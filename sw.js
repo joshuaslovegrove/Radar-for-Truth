@@ -1,4 +1,9 @@
-/* Radar for Truth — offline cache, follow the doctrine v6
+/* Radar for Truth — offline cache, doctrine back fix v7
+   (Back bar fixed to the bottom of the screen on every jump
+   path; it used to sit at the top of the page, off-screen
+   after a Read jump scrolled to the verse — Joshua's report,
+   Dec 23 2026).
+   Follow the doctrine v6 history:
    (Piece 5: Doctrine tab — five lines verbatim, 20 hinge words,
    daily check-in. data/doctrine.js joins the core; anchor quotes
    resolve from bundled book files, cached on first load).
@@ -20,7 +25,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-doctrine-v6";
+const CACHE = "radar-doctrine-back-v7";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   "data/bookmeta.js", "data/lexicon.js", "data/contexts.js", "data/doctrine.js",

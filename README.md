@@ -96,7 +96,13 @@ Library live in the household version.
    2 Thessalonians 2:13), exactly one Old Testament and one New
    Testament anchor each, echoes only. How-to-Use cleanup v5
    (stale roadmap section removed) landed just before this piece
-   and is kept.
+   and is kept. Doctrine back fix v7 (Dec 23, 2026, Joshua's
+   phone report): the Back bar after a Read jump sat at the top
+   of the page, off-screen once the jump scrolled to the verse;
+   it is now a big bar fixed to the bottom of the screen naming
+   its destination, on every jump path (Doctrine lines and
+   hinge words, plans, search, journal/check-in @ chips, study
+   tree), restoring the exact scroll spot left from.
    Personal Foundations, Psalm 119 — later pieces
 6. How to Use, offline, journal export/import
 7. GitHub Pages live; test on a real phone

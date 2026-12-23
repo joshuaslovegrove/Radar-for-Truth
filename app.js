@@ -6,6 +6,9 @@
    Piece 5: Follow the Doctrine — five lines verbatim, 20 hinge
    words, daily check-in. Anchor quotes resolve from the bundled
    BSB at runtime; data/doctrine.js stores references only.
+   Doctrine back fix v7: the Back bar is fixed to the bottom of
+   the screen on every jump path — it used to sit at the top of
+   the page, off-screen after a Read jump scrolled to the verse.
    Static, no server. Books and traced lexicons load on demand
    and cache on the device. Journal + place + theme in localStorage. */
 
@@ -156,6 +159,11 @@ $("fontDown").addEventListener("click", () => { fontScale -= 0.1; applyFont(); }
 
 /* ---------- tabs ---------- */
 function showView(view) {
+  /* Leaving the reader by tab means he found his own way back;
+     the fixed Back bar (v7) must not linger over other tabs.
+     The Back button itself clears before running its action,
+     so this never eats a real return. */
+  if (view !== "read") clearReturn();
   document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.view === view));
   ["read", "plans", "doctrine", "search", "journal", "howto"].forEach(v => {
     $("view-" + v).classList.toggle("hidden", v !== view);
@@ -168,16 +176,36 @@ document.querySelectorAll(".tab").forEach(tab => {
   tab.addEventListener("click", () => showView(tab.dataset.view));
 });
 
-/* ---------- return bar (Back to search / journal / study) ---------- */
+/* ---------- return bar (Back to Doctrine / plans / search / journal / study) ----------
+   Doctrine back fix v7 (Joshua, Dec 23 2026: "When I hit a read
+   Scripture in the Doctrine, there's no back option"): the bar
+   existed in the DOM but sat at the top of the page while Read
+   jumps scroll to the verse, so it was off-screen on his phone.
+   It is now fixed to the bottom of the screen (styles.css),
+   big, and names its destination in words. Every jump path
+   sets it; captureScrollReturn also restores the exact scroll
+   spot he left from. */
 let returnAction = null;
 function setReturn(label, action) {
   returnAction = action;
   els.returnBtn.textContent = "← Back to " + label;
+  els.returnBtn.setAttribute("aria-label", "Back to " + label);
   els.returnBar.classList.remove("hidden");
+  document.body.classList.add("has-return");
 }
 function clearReturn() {
   returnAction = null;
   els.returnBar.classList.add("hidden");
+  document.body.classList.remove("has-return");
+}
+/* Wrap a return action so Back also restores the exact scroll
+   position captured when the jump was tapped. */
+function withScrollRestore(action) {
+  const y = window.scrollY || 0;
+  return () => {
+    if (action) action();
+    window.scrollTo({ top: y, behavior: "auto" });
+  };
 }
 els.returnBtn.addEventListener("click", () => {
   const action = returnAction;
@@ -584,10 +612,10 @@ function appendRichText(parent, text, returnLabel, returnAction) {
       const stack = studyStack.slice(), origin = studyOrigin;
       jumpToRef([idx, ch, v], {
         endV, returnLabel,
-        returnAction: () => {
+        returnAction: withScrollRestore(() => {
           if (stack.length) { studyStack = stack; studyOrigin = origin; }
           if (returnAction) returnAction();
-        }
+        })
       });
     });
     parent.appendChild(chip);
@@ -671,7 +699,7 @@ function refChips(refs, limit) {
       const stack = studyStack.slice(), origin = studyOrigin;
       jumpToRef(r, {
         returnLabel: "study tree",
-        returnAction: () => { studyStack = stack; studyOrigin = origin; showPanel(); }
+        returnAction: withScrollRestore(() => { studyStack = stack; studyOrigin = origin; showPanel(); })
       });
     }));
   });
@@ -811,7 +839,7 @@ function renderPlainWord(word) {
         const stack = studyStack.slice(), origin = studyOrigin;
         jumpToRef([wi[1], wi[2], wi[3]], {
           returnLabel: "study tree",
-          returnAction: () => { studyStack = stack; studyOrigin = origin; showPanel(); }
+          returnAction: withScrollRestore(() => { studyStack = stack; studyOrigin = origin; showPanel(); })
         });
       }));
     list.appendChild(chipButton("Search “" + base(word) + "” in the Bible", null, () => {
@@ -903,7 +931,7 @@ function runSearch() {
     jumpToRef([ref.bookIdx, ref.ch, ref.v], {
       endV: ref.endCh === ref.ch ? ref.endV : ref.v,
       returnLabel: "search",
-      returnAction: () => showView("search")
+      returnAction: withScrollRestore(() => showView("search"))
     });
     return;
   }
@@ -928,7 +956,8 @@ function runSearch() {
       head.textContent = (i === 0 ? "★ " : "") + refText(r.ref) + (i === 0 ? " — first mention" : "");
       head.setAttribute("aria-label", "Go to " + refText(r.ref));
       head.addEventListener("click", () => {
-        jumpToRef(r.ref, { returnLabel: "search results", returnAction: () => showView("search") });
+        jumpToRef(r.ref, { returnLabel: "search results",
+          returnAction: withScrollRestore(() => showView("search")) });
       });
       const body = document.createElement("p");
       highlightMatch(body, r.text, query);
@@ -1076,7 +1105,7 @@ function nextUndoneDay(rec, days) {
 }
 function openPortion(days, day) {
   const p = planPortion(days, day);
-  setReturn("reading plan", () => showView("plans"));
+  setReturn("reading plan", withScrollRestore(() => showView("plans")));
   goTo(p.start[0], p.start[1], 1, { scrollTop: true });
 }
 function togglePortionDone(days, day) {
@@ -1303,7 +1332,8 @@ function doctrineAnchor(ref, returnLabel, returnAction) {
   read.setAttribute("aria-label", "Read " + doctrineRefLabel(ref) + " in the reader");
   read.addEventListener("click", () => {
     jumpToRef([idx, ref.ch, ref.v], {
-      endV: ref.endV || ref.v, returnLabel, returnAction
+      endV: ref.endV || ref.v, returnLabel,
+      returnAction: withScrollRestore(returnAction)
     });
   });
   div.append(head, quote, read);
@@ -1336,7 +1366,7 @@ function renderDoctrineLines() {
     explain.textContent = item.explain;
     div.append(h, explain);
     item.anchors.forEach(ref => {
-      div.appendChild(doctrineAnchor(ref, "doctrine", () => {
+      div.appendChild(doctrineAnchor(ref, "Doctrine line " + (i + 1), () => {
         showView("doctrine");
         const el = $("doctrine-line-" + (i + 1));
         if (el) el.scrollIntoView({ block: "start", behavior: "auto" });
@@ -1392,7 +1422,8 @@ function openDoctrineWord(word, scroll) {
   firstRead.addEventListener("click", () => {
     const idx = BOOKMETA.findIndex(b => b.name === item.first.book);
     jumpToRef([idx, item.first.ch, item.first.v], {
-      endV: item.first.v, returnLabel: "the word " + word, returnAction: backToWord
+      endV: item.first.v, returnLabel: "the word " + word,
+      returnAction: withScrollRestore(backToWord)
     });
   });
   const otHead = document.createElement("h4");

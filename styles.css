@@ -151,10 +151,32 @@ textarea{
 .ref-list{display:flex; flex-wrap:wrap; gap:8px; margin:8px 0}
 footer{max-width:900px; margin:0 auto; padding:0 16px 36px; color:var(--muted); font-size:.82em}
 
-/* Piece 3: search, return bar, @ reference chips */
+/* Piece 3: search, return bar, @ reference chips.
+   Doctrine back fix v7: the return bar used to sit in normal
+   flow at the top of the page, but Read jumps scroll straight
+   to the verse — so on a phone the Back button was far
+   off-screen (Joshua's report, Dec 23 2026). It is now a big
+   fixed bar pinned to the bottom of the screen, visible
+   without scrolling on every jump path (Doctrine lines and
+   hinge words, plans, search, journal/check-in @ chips,
+   study tree). Words name the destination, never color alone. */
 .return-bar{
-  max-width:900px; margin:12px auto 0; padding:0 16px;
+  position:fixed; left:0; right:0; bottom:0; z-index:25;
+  max-width:900px; margin:0 auto;
+  padding:10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
+  background:var(--surface);
+  border-top:4px solid var(--accent);
+  box-shadow:0 -6px 24px rgba(0,0,0,.45);
 }
+.return-bar .btn{
+  width:100%; min-height:68px; font-size:1.08em; font-weight:bold;
+  padding:14px 18px; text-align:center;
+  border:3px solid var(--accent);
+}
+body.has-return{padding-bottom:124px}
+/* anchored spots land clear of the sticky header on return */
+.doctrine-line, #doctrineWordDetail, .journal-entry,
+.search-result, .plan-row{scroll-margin-top:150px}
 .search-row{display:flex; gap:8px; flex-wrap:wrap; margin:8px 0}
 .search-row input{
   font:inherit; font-size:1em; flex:1 1 220px; min-height:52px;
