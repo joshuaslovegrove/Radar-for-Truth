@@ -54,8 +54,12 @@ Library live in the household version.
 
 ## Build order
 
-1. Repo + reader: Genesis, tappable words, study tree, journal
-2. Deeper: traced roots, name meanings, thread forward
+1. Repo + reader: Genesis, tappable words, study tree, journal — done,
+   verified on a real phone (Dec 23, 2026)
+2. Deeper: traced roots, name meanings, thread forward — done
+   (Dec 23, 2026): 831 traced entries (489 roots, 342 names) under
+   Genesis; about 77% of Genesis content words carry a deep dive,
+   the rest labeled not yet traced
 3. All 66 books + search + @ references
 4. Plans, Doctrine + Words, Personal Foundations, Psalm 119
 5. How to Use, offline, journal export/import
@@ -68,4 +72,8 @@ Nothing called done until the reader's side verifies it.
 ## Text
 
 Scripture text: Berean Standard Bible (BSB), public domain.
+Word meanings: Strong's Hebrew Dictionary (1894), public domain.
+Traced-layer alignment: STEPBible TAHOT, Tyndale House /
+STEPBible.org, CC BY 4.0. See ATTRIBUTION.md.
 Open domain only. Personal data never leaves the device.
+

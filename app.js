@@ -1,5 +1,6 @@
 "use strict";
-/* Radar for Truth — Piece 1 standalone reader (Genesis).
+/* Radar for Truth — standalone reader (Genesis).
+   Piece 1: reader. Piece 2: Deeper traced layer (roots + names).
    Static, no server. Journal + place + theme in localStorage. */
 
 const BOOKS = [
@@ -20,24 +21,28 @@ const BOOKS = [
 ];
 
 const GENESIS = window.RADAR_GENESIS;
-const LEXICON = window.RADAR_LEXICON || [];
+const LEXICON = window.RADAR_LEXICON || [];       /* starter layer */
+const DEEPER = window.RADAR_DEEPER || [];         /* Piece 2 traced layer */
 const CONTEXTS = window.RADAR_CONTEXTS || [];
+const ALL_ENTRIES = LEXICON.concat(DEEPER);
 const byId = {};
-LEXICON.forEach(e => { byId[e.id] = e; });
+ALL_ENTRIES.forEach(e => { byId[e.id] = e; });
 
-/* form -> entry. LORD / Lord are case-sensitive (YHWH vs Adonai). */
+/* form -> entry. Names are case-sensitive (LORD YHWH vs Lord Adonai
+   vs lowercase lord, a human master); keywords match any case. */
 const formMap = {};
 const exactMap = {};
-LEXICON.forEach(e => {
+ALL_ENTRIES.forEach(e => {
   e.forms.forEach(f => {
-    if (f === "LORD" || f === "Lord") exactMap[f] = e;
+    if (e.kind === "name") exactMap[f] = e;
     else formMap[f.toLowerCase()] = e;
   });
 });
 function entryForToken(token) {
   if (exactMap[token]) return exactMap[token];
-  const base = token.toLowerCase().replace(/'s$/, "").replace(/'$/, "");
-  return formMap[base] || null;
+  const bare = token.replace(/'s$/, "").replace(/'$/, "");
+  if (exactMap[bare]) return exactMap[bare];
+  return formMap[bare.toLowerCase()] || null;
 }
 
 /* Word index over Genesis: counts + first mention + refs, per form. */
@@ -55,7 +60,7 @@ function indexToken(token, ch, v) {
     if (!entryIndex[e.id]) entryIndex[e.id] = { count: 0, first: { ch, v }, refs: [] };
     const x = entryIndex[e.id];
     x.count++;
-    if (x.refs.length < 60 && !x.refs.some(r => r.ch === ch && r.v === v)) x.refs.push({ ch, v });
+    if (x.refs.length < 600 && !x.refs.some(r => r.ch === ch && r.v === v)) x.refs.push({ ch, v });
   }
 }
 GENESIS.chapters.forEach((verses, ci) => {
@@ -118,7 +123,7 @@ BOOKS.forEach(([name, chapters], i) => {
   els.bookSelect.appendChild(opt);
 });
 els.bookSelect.value = "Genesis";
-els.bookNote.textContent = "Piece 1: Genesis is live. The other 65 books are upcoming — marked plainly, no fake text.";
+els.bookNote.textContent = "Piece 2: Genesis is live with the deeper traced layer. The other 65 books are upcoming — marked plainly, no fake text.";
 for (let i = 1; i <= 50; i++) {
   const opt = document.createElement("option");
   opt.value = i; opt.textContent = "Genesis " + i;
@@ -307,7 +312,7 @@ function renderEntry(e) {
   cert.textContent = "Certainty: " + e.certainty;
   const layer = document.createElement("span");
   layer.className = "badge";
-  layer.textContent = "Starter layer";
+  layer.textContent = e.layer === "traced" ? "Traced layer" : "Starter layer";
   badges.append(cert, layer);
   const meaning = document.createElement("p");
   meaning.className = "meaning"; meaning.textContent = e.meaning;
@@ -324,6 +329,35 @@ function renderEntry(e) {
       list.appendChild(chipButton(refText(r), "Go to " + refText(r), () => jumpToRef(r)));
     });
     els.panelBody.append(rh, list);
+  }
+  if (e.layer === "traced") {
+    const credit = document.createElement("p");
+    credit.className = "note";
+    credit.textContent = "Traced layer: English form aligned to this Hebrew root with STEPBible TAHOT data (CC BY 4.0)" +
+      (typeof e.share === "number" ? " — this root stands behind \u201C" + e.label + "\u201D in about " + e.share + "% of its aligned Genesis occurrences" : "") +
+      ". Meaning: Strong's Hebrew Dictionary (1894), public domain.";
+    els.panelBody.appendChild(credit);
+  }
+  const later = idx.refs.filter(r => r.ch > studyOrigin.ch || (r.ch === studyOrigin.ch && r.v > studyOrigin.v));
+  const th = document.createElement("h3");
+  th.textContent = "Thread forward — where it travels next in Genesis";
+  els.panelBody.appendChild(th);
+  if (later.length) {
+    const list = document.createElement("div"); list.className = "ref-list";
+    later.slice(0, 6).forEach(r => {
+      list.appendChild(chipButton(refText(r), "Go to " + refText(r), () => jumpToRef(r)));
+    });
+    els.panelBody.appendChild(list);
+    const echo = document.createElement("p");
+    echo.className = "note";
+    echo.textContent = "Echoes to follow through the text — patterns to trace, not fulfillment claims.";
+    els.panelBody.appendChild(echo);
+  } else {
+    const p = document.createElement("p");
+    p.className = "note";
+    p.textContent = "No later mention in Genesis after " + refText(studyOrigin) +
+      ". The thread continues in later books — upcoming in a later piece.";
+    els.panelBody.appendChild(p);
   }
   const related = (e.related || []).filter(id => byId[id]);
   if (related.length) {
@@ -347,12 +381,12 @@ function renderPlainWord(word) {
   const h = document.createElement("h2"); h.textContent = word;
   const badges = document.createElement("p");
   const b = document.createElement("span");
-  b.className = "badge"; b.textContent = "Not yet traced — starter layer";
+  b.className = "badge"; b.textContent = "Not yet traced";
   badges.appendChild(b);
   const p = document.createElement("p");
   p.className = "meaning";
-  p.textContent = "This word is not in the starter traced set yet, so no meaning is shown — never guessed. " +
-    "The fuller traced layer comes in a later piece.";
+  p.textContent = "This word is not in the traced set yet, so no meaning is shown — never guessed. " +
+    "The traced layer grows piece by piece.";
   const facts = document.createElement("p");
   facts.textContent =
     (idx.first ? "First mention in Genesis: " + refText(idx.first) + ". " : "") +

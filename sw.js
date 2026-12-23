@@ -1,8 +1,8 @@
-/* Radar for Truth — offline cache for Piece 1 core files. */
-const CACHE = "radar-piece1-v1";
+/* Radar for Truth — offline cache, Piece 2 (Deeper). */
+const CACHE = "radar-piece2-v1";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
-  "data/genesis.js", "data/lexicon.js", "data/contexts.js"
+  "data/genesis.js", "data/lexicon.js", "data/contexts.js", "data/deeper.js"
 ];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
