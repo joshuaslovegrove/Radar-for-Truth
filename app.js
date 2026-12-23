@@ -2,6 +2,7 @@
 /* Radar for Truth — standalone reader, solo study edition.
    Piece 1: Genesis reader. Piece 2: Deeper traced layer.
    Piece 3: all 66 books + search + @ references.
+   Piece 4: reading plans — grace, no streaks.
    Static, no server. Books and traced lexicons load on demand
    and cache on the device. Journal + place + theme in localStorage. */
 
@@ -118,7 +119,11 @@ const els = {};
  "pickerBack","pickerCancel","nowReading","bookNote","contextCard","chapterHeading","verses",
  "panel","panelBackdrop","panelBody","panelTrail","journalRef","journalText",
  "journalList","journalStatus","themeToggle","searchInput","searchStatus",
- "searchResults","returnBar","returnBtn"].forEach(id => { els[id] = $(id); });
+ "searchResults","returnBar","returnBtn",
+ "planPicker","planStatus","planNextHeading","planNextRange","planNextNote",
+ "planReadBtn","planDoneBtn","planStartInput","planStartBtn","planStartStatus",
+ "planRestartBtn","planRestartConfirm","planRestartText","planRestartYes",
+ "planRestartNo","planListHeading","planJumpNext","planList"].forEach(id => { els[id] = $(id); });
 
 function savePlace() {
   store.set("place", { book: BOOKMETA[bookIdx].name, chapter, verse: anchorVerse });
@@ -147,10 +152,11 @@ $("fontDown").addEventListener("click", () => { fontScale -= 0.1; applyFont(); }
 /* ---------- tabs ---------- */
 function showView(view) {
   document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.view === view));
-  ["read", "search", "journal", "howto"].forEach(v => {
+  ["read", "plans", "search", "journal", "howto"].forEach(v => {
     $("view-" + v).classList.toggle("hidden", v !== view);
   });
   if (view === "journal") renderJournal();
+  if (view === "plans") renderPlans();
 }
 document.querySelectorAll(".tab").forEach(tab => {
   tab.addEventListener("click", () => showView(tab.dataset.view));
@@ -975,6 +981,287 @@ $("journalSave").addEventListener("click", () => {
   els.journalText.value = "";
   els.journalStatus.textContent = "Saved on this device.";
   renderJournal();
+});
+
+/* ---------- reading plans (Piece 4) ----------
+   Four plans through all 1,189 chapters, portions computed by
+   cumulative rounding over whole chapters: day d of N covers
+   global chapters floor((d-1)*1189/N)+1 .. floor(d*1189/N).
+   Every plan sums to exactly 1,189, none skipped or doubled.
+   Grace, no streaks: no counter, no badges, no pressure copy.
+   Missed days lose nothing; the next portion is simply the
+   next undone one. Finished portions stay checked off ✓. */
+const PLAN_DEFS = [
+  { days: 90,  name: "90-day plan",  pace: "about 13 chapters a day" },
+  { days: 180, name: "180-day plan", pace: "about 7 chapters a day" },
+  { days: 365, name: "1-year plan",  pace: "about 3–4 chapters a day" },
+  { days: 730, name: "2-year plan",  pace: "about 1–2 chapters a day" }
+];
+const TOTAL_CHAPTERS = BOOKMETA.reduce((sum, b) => sum + b.chapters, 0);
+const CHAPTER_OFFSETS = [];
+BOOKMETA.reduce((sum, b) => { CHAPTER_OFFSETS.push(sum); return sum + b.chapters; }, 0);
+function chapterRef(globalChapter) {
+  /* 1-based chapter across the whole Bible -> [bookIdx, chapter] */
+  let lo = 0, hi = BOOKMETA.length - 1;
+  while (lo < hi) {
+    const mid = Math.ceil((lo + hi) / 2);
+    if (CHAPTER_OFFSETS[mid] < globalChapter) lo = mid; else hi = mid - 1;
+  }
+  return [lo, globalChapter - CHAPTER_OFFSETS[lo]];
+}
+function planPortion(days, day) {
+  const from = Math.floor((day - 1) * TOTAL_CHAPTERS / days) + 1;
+  const to = Math.floor(day * TOTAL_CHAPTERS / days);
+  return { day, from, to, count: to - from + 1,
+           start: chapterRef(from), end: chapterRef(to) };
+}
+function portionLabel(p) {
+  const sb = BOOKMETA[p.start[0]].name, eb = BOOKMETA[p.end[0]].name;
+  if (p.start[0] === p.end[0]) {
+    return p.start[1] === p.end[1]
+      ? sb + " " + p.start[1]
+      : sb + " " + p.start[1] + "–" + p.end[1];
+  }
+  return sb + " " + p.start[1] + " – " + eb + " " + p.end[1];
+}
+/* exposed for verification and debugging; read-only helpers */
+window.RADAR_PLANS = { PLAN_DEFS, TOTAL_CHAPTERS, planPortion, portionLabel, chapterRef };
+
+function todayStr() {
+  const d = new Date();
+  const mm = String(d.getMonth() + 1).padStart(2, "0");
+  const dd = String(d.getDate()).padStart(2, "0");
+  return d.getFullYear() + "-" + mm + "-" + dd;
+}
+function dateStrToUTC(s) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || "");
+  return m ? Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])) : null;
+}
+function prettyDate(s) {
+  const utc = dateStrToUTC(s);
+  if (utc === null) return s;
+  return new Date(utc).toLocaleDateString(undefined,
+    { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
+}
+let planState = store.get("plans", null);
+if (!planState || typeof planState !== "object" || !planState.plans) {
+  planState = { active: 365, plans: {} };
+}
+if (!PLAN_DEFS.some(d => d.days === planState.active)) planState.active = 365;
+function planRecord(days) {
+  if (!planState.plans[days]) {
+    planState.plans[days] = { start: todayStr(), done: [] };
+  }
+  const rec = planState.plans[days];
+  if (!Array.isArray(rec.done)) rec.done = [];
+  if (dateStrToUTC(rec.start) === null) rec.start = todayStr();
+  return rec;
+}
+function savePlans() { store.set("plans", planState); }
+function calendarDay(rec) {
+  /* which plan day the calendar calls today; may be <1 or >days */
+  const start = dateStrToUTC(rec.start), today = dateStrToUTC(todayStr());
+  return Math.round((today - start) / 86400000) + 1;
+}
+function nextUndoneDay(rec, days) {
+  const done = new Set(rec.done);
+  for (let d = 1; d <= days; d++) if (!done.has(d)) return d;
+  return null;
+}
+function openPortion(days, day) {
+  const p = planPortion(days, day);
+  setReturn("reading plan", () => showView("plans"));
+  goTo(p.start[0], p.start[1], 1, { scrollTop: true });
+}
+function togglePortionDone(days, day) {
+  const rec = planRecord(days);
+  const i = rec.done.indexOf(day);
+  if (i >= 0) rec.done.splice(i, 1); else rec.done.push(day);
+  savePlans();
+  const y = window.scrollY || 0;
+  renderPlans();
+  window.scrollTo({ top: y, behavior: "auto" });
+}
+function renderPlans() {
+  const activeDef = PLAN_DEFS.find(d => d.days === planState.active);
+  const rec = planRecord(activeDef.days);
+  const doneSet = new Set(rec.done);
+  const nextDay = nextUndoneDay(rec, activeDef.days);
+  const calDay = calendarDay(rec);
+
+  /* plan picker: every plan, progress in words, ✓ on the one in use */
+  els.planPicker.innerHTML = "";
+  PLAN_DEFS.forEach(def => {
+    const r = planState.plans[def.days];
+    const doneCount = r && Array.isArray(r.done) ? r.done.length : 0;
+    const inUse = def.days === activeDef.days;
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "btn plan-btn" + (inUse ? " selected" : "");
+    b.setAttribute("aria-pressed", inUse ? "true" : "false");
+    b.textContent = (inUse ? "✓ " : "") + def.name + " — " + def.days +
+      " days, " + def.pace + ". " +
+      (r ? doneCount + " of " + def.days + " portions done ✓."
+         : "Not started yet.") +
+      (inUse ? " (in use)" : "");
+    b.setAttribute("aria-label", "Use the " + def.name +
+      (inUse ? " (in use)" : ""));
+    b.addEventListener("click", () => {
+      planState.active = def.days;
+      planRecord(def.days);
+      savePlans();
+      els.planRestartConfirm.classList.add("hidden");
+      els.planStartStatus.textContent = "";
+      renderPlans();
+    });
+    els.planPicker.appendChild(b);
+  });
+
+  els.planStatus.textContent = activeDef.name + " · started " +
+    prettyDate(rec.start) + " · " + doneSet.size + " of " +
+    activeDef.days + " portions done ✓. Progress is saved on this device.";
+
+  /* next portion card */
+  if (nextDay === null) {
+    els.planNextHeading.textContent = "✓ Plan finished";
+    els.planNextRange.textContent = "All " + activeDef.days +
+      " portions checked off — Genesis 1 through Revelation 22.";
+    els.planNextNote.textContent = "The journey through the whole Bible " +
+      "is complete on this plan. Rest, reread a portion below, or " +
+      "restart the plan whenever you like. Grace with setbacks. " +
+      "The journey always continues.";
+    els.planReadBtn.classList.add("hidden");
+    els.planDoneBtn.classList.add("hidden");
+  } else {
+    const p = planPortion(activeDef.days, nextDay);
+    els.planReadBtn.classList.remove("hidden");
+    els.planDoneBtn.classList.remove("hidden");
+    els.planNextHeading.textContent = "Next portion — Day " + nextDay +
+      " of " + activeDef.days +
+      (calDay === nextDay ? " (today's portion)" : "");
+    els.planNextRange.textContent = portionLabel(p) + " · " + p.count +
+      (p.count === 1 ? " chapter" : " chapters");
+    if (calDay < 1) {
+      els.planNextNote.textContent = "This plan starts " +
+        prettyDate(rec.start) + ". The first portion is here whenever " +
+        "you are ready — starting early loses nothing either.";
+    } else if (calDay > nextDay) {
+      els.planNextNote.textContent = "The calendar is on Day " + calDay +
+        ", and nothing is owed. Missed days lose nothing — this next " +
+        "portion is simply where the journey continues.";
+    } else if (calDay < nextDay) {
+      els.planNextNote.textContent = "Ahead of the calendar (Day " + calDay +
+        " today). Read on whenever you are ready, or rest — " +
+        "nothing is owed either way.";
+    } else {
+      els.planNextNote.textContent = "Today's portion. Read it in the " +
+        "reader, then check it off ✓. It stays checked off as " +
+        "reinforcement.";
+    }
+    els.planReadBtn.textContent = "Read " + portionLabel(p);
+    els.planReadBtn.onclick = () => openPortion(activeDef.days, nextDay);
+    els.planDoneBtn.textContent = "✓ Mark Day " + nextDay + " done";
+    els.planDoneBtn.onclick = () => togglePortionDone(activeDef.days, nextDay);
+  }
+
+  els.planStartInput.value = rec.start;
+  els.planRestartText.innerHTML = "";
+  const restartStrong = document.createElement("strong");
+  restartStrong.textContent = "Restart the " + activeDef.name + "? ";
+  els.planRestartText.append(restartStrong, document.createTextNode(
+    "Its " + doneSet.size + " finished check " +
+    (doneSet.size === 1 ? "mark" : "marks") +
+    " will be cleared and it starts again from today. " +
+    "Other plans keep their progress."));
+
+  /* portion list: finished stay visible, marks in words */
+  els.planListHeading.textContent = "All " + activeDef.days +
+    " portions — " + activeDef.name;
+  els.planList.innerHTML = "";
+  for (let day = 1; day <= activeDef.days; day++) {
+    const p = planPortion(activeDef.days, day);
+    const isDone = doneSet.has(day);
+    const marks = [];
+    if (isDone) marks.push("✓ done");
+    if (day === nextDay) marks.push("next portion");
+    if (day === calDay) marks.push("today");
+    const row = document.createElement("div");
+    row.className = "plan-row" + (isDone ? " done" : "") +
+      (day === nextDay ? " next" : "");
+    row.id = "plan-day-" + day;
+    const main = document.createElement("button");
+    main.type = "button";
+    main.className = "plan-row-main";
+    main.dataset.action = "read";
+    main.dataset.day = String(day);
+    main.textContent = "Day " + day + " — " + portionLabel(p) + " · " +
+      p.count + (p.count === 1 ? " chapter" : " chapters") +
+      (marks.length ? " · " + marks.join(" · ") : "");
+    main.setAttribute("aria-label", "Read Day " + day + " portion: " +
+      portionLabel(p) + (marks.length ? " (" + marks.join(", ") + ")" : ""));
+    const toggle = document.createElement("button");
+    toggle.type = "button";
+    toggle.className = "btn plan-row-toggle" + (isDone ? " selected" : "");
+    toggle.dataset.action = "toggle";
+    toggle.dataset.day = String(day);
+    toggle.setAttribute("aria-pressed", isDone ? "true" : "false");
+    toggle.textContent = isDone ? "✓ Done — tap to undo" : "✓ Mark done";
+    toggle.setAttribute("aria-label", isDone
+      ? "Day " + day + " is done. Tap to undo the check."
+      : "Mark Day " + day + " done");
+    row.append(main, toggle);
+    els.planList.appendChild(row);
+  }
+}
+els.planList.addEventListener("click", e => {
+  let node = e.target;
+  while (node && !(node.dataset && node.dataset.action)) node = node.parentNode;
+  if (!node) return;
+  const day = Number(node.dataset.day);
+  if (node.dataset.action === "read") openPortion(planState.active, day);
+  else if (node.dataset.action === "toggle") togglePortionDone(planState.active, day);
+});
+els.planJumpNext.addEventListener("click", () => {
+  const rec = planRecord(planState.active);
+  const nextDay = nextUndoneDay(rec, planState.active);
+  if (nextDay === null) {
+    els.planStatus.textContent = "Every portion is checked off ✓ — " +
+      "there is no next portion waiting.";
+    return;
+  }
+  const row = $("plan-day-" + nextDay);
+  if (row) row.scrollIntoView({ block: "center", behavior: "auto" });
+});
+els.planStartBtn.addEventListener("click", () => {
+  const value = els.planStartInput.value;
+  if (dateStrToUTC(value) === null) {
+    els.planStartStatus.textContent = "Pick a date first, then tap Set start date.";
+    return;
+  }
+  const rec = planRecord(planState.active);
+  rec.start = value;
+  savePlans();
+  renderPlans();
+  els.planStartStatus.textContent = "Start date set to " + prettyDate(value) +
+    ". Your check marks are unchanged — missed days lose nothing.";
+});
+els.planRestartBtn.addEventListener("click", () => {
+  els.planRestartConfirm.classList.remove("hidden");
+  els.planRestartConfirm.scrollIntoView({ block: "center", behavior: "auto" });
+});
+els.planRestartNo.addEventListener("click", () => {
+  els.planRestartConfirm.classList.add("hidden");
+  els.planStatus.textContent = "Progress kept. Nothing was cleared.";
+});
+els.planRestartYes.addEventListener("click", () => {
+  const rec = planRecord(planState.active);
+  rec.done = [];
+  rec.start = todayStr();
+  savePlans();
+  els.planRestartConfirm.classList.add("hidden");
+  renderPlans();
+  els.planStatus.textContent = "Plan restarted from today, Day 1. " +
+    "Grace with setbacks. The journey always continues.";
 });
 
 /* ---------- start ---------- */

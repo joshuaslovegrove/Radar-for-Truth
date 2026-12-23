@@ -1,7 +1,10 @@
-/* Radar for Truth — offline cache, Piece 3 picker grid switch v3
-   (List | Grid switch in the book/chapter picker, each step
-   remembering its form on the device; cache bumped so phones
-   pick up the new picker on the next load).
+/* Radar for Truth — offline cache, Piece 4 reading plans v4
+   (90/180/365/730-day plans, grace, no streaks; portions are
+   computed in app.js, progress in localStorage, so no new data
+   files. Cache bumped so phones pick up the Plans tab).
+   Piece 3 picker grid switch v3 history:
+   List | Grid switch in the book/chapter picker, each step
+   remembering its form on the device.
    Picker fix v2 history:
    Why v2: the old cache-first worker could strand a phone on a
    stale or mixed build (old picker with other books disabled),
@@ -12,7 +15,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-piece3-v3-pickergrid";
+const CACHE = "radar-piece4-v4-plans";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   "data/bookmeta.js", "data/lexicon.js", "data/contexts.js",

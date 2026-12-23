@@ -76,10 +76,18 @@ Library live in the household version.
    List | Grid switch; books and chapters each remember the form
    chosen for them on the device (books default to list rows,
    chapters to the number grid).
-4. Plans, Doctrine + Words, Personal Foundations, Psalm 119
-5. How to Use, offline, journal export/import
-6. GitHub Pages live; test on a real phone
-7. Android wrapper (APK), signed, direct share
+4. Reading plans — done (Dec 23, 2026): 90 / 180 / 365 / 730-day
+   plans, each covering all 1,189 chapters in whole-chapter
+   portions (cumulative rounding, verified: every plan sums to
+   exactly 1,189, Genesis 1 to Revelation 22). Grace, no streaks:
+   missed days lose nothing, the next portion is simply the next
+   undone one, finished portions stay checked off as
+   reinforcement. Each plan keeps its own progress on the device;
+   restart only by explicit tap and confirm.
+5. Doctrine + Words, Personal Foundations, Psalm 119
+6. How to Use, offline, journal export/import
+7. GitHub Pages live; test on a real phone
+8. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.

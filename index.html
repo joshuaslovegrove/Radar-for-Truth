@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Radar for Truth — Bible Reader</title>
-<meta name="description" content="Radar for Truth: a BSB Bible reader built to make a person dig. Solo study edition, Piece 3 — all 66 books with search.">
+<meta name="description" content="Radar for Truth: a BSB Bible reader built to make a person dig. Solo study edition, Piece 4 — all 66 books, search, and reading plans.">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="styles.css">
@@ -31,6 +31,7 @@
 
 <nav class="tabs" aria-label="Main">
   <button class="tab active" data-view="read" type="button">Read</button>
+  <button class="tab" data-view="plans" type="button">Plans</button>
   <button class="tab" data-view="search" type="button">Search</button>
   <button class="tab" data-view="journal" type="button">Journal</button>
   <button class="tab" data-view="howto" type="button">How to Use</button>
@@ -79,6 +80,65 @@
     </div>
   </section>
 
+  <section id="view-plans" class="view hidden">
+    <div class="card">
+      <h2>Reading plans</h2>
+      <p><strong>Grace with setbacks. The journey always continues.</strong></p>
+      <p class="note">Four plans through the whole Bible — all 1,189 chapters,
+        whole chapters only. Missed days lose nothing: portions wait,
+        finished ones stay checked off ✓ as reinforcement, and the next
+        portion is simply the next one whenever you come back.
+        Nothing is owed, ever.</p>
+      <h3>Choose a plan</h3>
+      <div id="planPicker" class="plan-picker" role="group" aria-label="Choose a reading plan"></div>
+      <p id="planStatus" class="note" role="status"></p>
+    </div>
+
+    <div class="card" id="planNextCard">
+      <h2 id="planNextHeading">Next portion</h2>
+      <p id="planNextRange" class="plan-range"></p>
+      <p id="planNextNote" class="note"></p>
+      <div class="chapter-nav">
+        <button id="planReadBtn" class="btn primary picker-btn" type="button">Read this portion</button>
+        <button id="planDoneBtn" class="btn picker-btn" type="button">✓ Mark this portion done</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Start date</h3>
+      <p class="note">The start date only sets which portion the calendar
+        calls today's. Changing it never moves your check marks.</p>
+      <label for="planStartInput"><strong>Plan start date</strong></label>
+      <div class="search-row">
+        <input id="planStartInput" type="date">
+        <button id="planStartBtn" class="btn" type="button">Set start date</button>
+      </div>
+      <p id="planStartStatus" class="note" role="status"></p>
+      <h3>Restart</h3>
+      <p class="note">Restarting clears this plan's check marks and starts
+        it again from today. Other plans keep their progress.
+        It only happens if you tap and confirm.</p>
+      <button id="planRestartBtn" class="btn" type="button">Restart this plan…</button>
+      <div id="planRestartConfirm" class="hidden">
+        <p id="planRestartText"><strong>Restart this plan?</strong>
+          Finished check marks for this plan will be cleared.</p>
+        <div class="chapter-nav">
+          <button id="planRestartYes" class="btn primary" type="button">Yes, restart it</button>
+          <button id="planRestartNo" class="btn" type="button">Keep my progress</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 id="planListHeading">All portions</h3>
+      <p class="note">Finished portions stay visible, checked off ✓ —
+        reinforcement, never deleted. Tap a portion to read it,
+        or tap its button to check it off (tap again to undo).</p>
+      <button id="planJumpNext" class="btn" type="button">Jump to next portion ↓</button>
+      <div id="planList" class="plan-list"></div>
+    </div>
+  </section>
+
   <section id="view-search" class="view hidden">
     <div class="card">
       <h2>Search the whole Bible</h2>
@@ -113,13 +173,38 @@
 
   <section id="view-howto" class="view hidden">
     <div class="card howto">
-      <h2>How to Use — Piece 3</h2>
+      <h2>How to Use — Piece 4</h2>
       <p><strong>What this is.</strong> The solo study edition of Radar for Truth,
         built to make a person dig. Piece 1 was the Genesis reader.
         Piece 2 was <strong>Deeper</strong>: traced roots and name meanings.
-        Piece 3 is <strong>all 66 books + search</strong>: the whole Berean
+        Piece 3 was <strong>all 66 books + search</strong>: the whole Berean
         Standard Bible (BSB) — 1,189 chapters, 31,102 verses — large print,
-        dark and light.</p>
+        dark and light. Piece 4 is <strong>reading plans</strong>.</p>
+      <h3>Reading plans</h3>
+      <ul>
+        <li>The <strong>Plans</strong> tab holds four plans through the whole
+          Bible: 90 days, 180 days, 1 year (365), and 2 years (730).
+          Every plan covers all 1,189 chapters, whole chapters only —
+          no chapter skipped, none doubled.</li>
+        <li>Pick a plan and it starts today, or set your own start date.
+          The start date only names which portion the calendar calls
+          today's; it never moves your check marks.</li>
+        <li><strong>Next portion</strong> is always the next one not yet
+          checked off. Tap <strong>Read this portion</strong> to open it
+          in the reader; <strong>← Back to reading plan</strong> returns you.</li>
+        <li>Tap <strong>✓ Mark this portion done</strong> when you finish.
+          Finished portions stay visible in the list, checked off ✓ —
+          reinforcement, never deleted. Tap again to undo a check.</li>
+        <li><strong>Grace with setbacks. The journey always continues.</strong>
+          Missed days lose nothing and nothing is owed. There is no
+          counter to break and no catching up to do — the next portion
+          simply waits.</li>
+        <li>Switch plans any time; each plan keeps its own progress.
+          Restarting a plan takes an explicit tap and a confirm,
+          and touches only that plan.</li>
+        <li>Plan progress is saved on this device, like your journal
+          and your place.</li>
+      </ul>
       <h3>Reading</h3>
       <ul>
         <li>Tap <strong>Book</strong> at the top, tap a book, then tap a
@@ -192,7 +277,7 @@
       <p>Dated entries, saved on this device only. The entry notes the book
         and chapter you were reading. Delete removes an entry for good.</p>
       <h3>Coming in later pieces</h3>
-      <p>Reading plans, Follow the Doctrine, Personal Foundations, and
+      <p>Follow the Doctrine, Personal Foundations, and
         Psalm 119. Family lane, Kids Trail, and Library stay in the
         household version.</p>
       <h3>Sources</h3>
@@ -218,7 +303,7 @@
 </aside>
 
 <footer>
-  <p>Radar for Truth — solo study edition, Piece 3 (all 66 books + search), picker grid switch v3.
+  <p>Radar for Truth — solo study edition, Piece 4 (reading plans v4).
      BSB text public domain. Strong's (1894/1890) public domain.
      Alignment: STEPBible TAHOT/TAGNT, CC BY 4.0.
      Your journal and place stay on this device.</p>
