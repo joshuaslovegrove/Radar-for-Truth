@@ -3,6 +3,9 @@
    Piece 1: Genesis reader. Piece 2: Deeper traced layer.
    Piece 3: all 66 books + search + @ references.
    Piece 4: reading plans — grace, no streaks.
+   Piece 5: Follow the Doctrine — five lines verbatim, 20 hinge
+   words, daily check-in. Anchor quotes resolve from the bundled
+   BSB at runtime; data/doctrine.js stores references only.
    Static, no server. Books and traced lexicons load on demand
    and cache on the device. Journal + place + theme in localStorage. */
 
@@ -123,7 +126,9 @@ const els = {};
  "planPicker","planStatus","planNextHeading","planNextRange","planNextNote",
  "planReadBtn","planDoneBtn","planStartInput","planStartBtn","planStartStatus",
  "planRestartBtn","planRestartConfirm","planRestartText","planRestartYes",
- "planRestartNo","planListHeading","planJumpNext","planList"].forEach(id => { els[id] = $(id); });
+ "planRestartNo","planListHeading","planJumpNext","planList",
+ "doctrineLines","doctrineWords","doctrineWordDetail",
+ "checkinText","checkinSave","checkinStatus","checkinList"].forEach(id => { els[id] = $(id); });
 
 function savePlace() {
   store.set("place", { book: BOOKMETA[bookIdx].name, chapter, verse: anchorVerse });
@@ -152,11 +157,12 @@ $("fontDown").addEventListener("click", () => { fontScale -= 0.1; applyFont(); }
 /* ---------- tabs ---------- */
 function showView(view) {
   document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.view === view));
-  ["read", "plans", "search", "journal", "howto"].forEach(v => {
+  ["read", "plans", "doctrine", "search", "journal", "howto"].forEach(v => {
     $("view-" + v).classList.toggle("hidden", v !== view);
   });
   if (view === "journal") renderJournal();
   if (view === "plans") renderPlans();
+  if (view === "doctrine") renderDoctrine();
 }
 document.querySelectorAll(".tab").forEach(tab => {
   tab.addEventListener("click", () => showView(tab.dataset.view));
@@ -1263,6 +1269,198 @@ els.planRestartYes.addEventListener("click", () => {
   els.planStatus.textContent = "Plan restarted from today, Day 1. " +
     "Grace with setbacks. The journey always continues.";
 });
+
+
+/* ---------- Follow the Doctrine (Piece 5) ----------
+   Five lines verbatim, each with plain explanation and anchor
+   verses quoted exact from the bundled BSB (references stored,
+   quotes resolved at runtime, never retyped). Twenty hinge
+   words: simple definition first in large print, root with
+   certainty label, first mention verified against the bundle,
+   one OT + one NT anchor, echoes only. Daily check-in dated,
+   on device, grace/no streaks. */
+const DOCTRINE = window.RADAR_DOCTRINE || { lines: [], words: [] };
+let doctrineOpenWord = null; /* word string whose detail is open */
+
+function doctrineRefLabel(ref) {
+  return ref.book + " " + ref.ch + ":" + ref.v +
+    (ref.endV && ref.endV !== ref.v ? "–" + ref.endV : "");
+}
+function doctrineAnchor(ref, returnLabel, returnAction) {
+  const idx = BOOKMETA.findIndex(b => b.name === ref.book);
+  const div = document.createElement("div");
+  div.className = "doctrine-anchor";
+  const head = document.createElement("p");
+  head.className = "doctrine-anchor-ref";
+  head.textContent = doctrineRefLabel(ref);
+  const quote = document.createElement("p");
+  quote.className = "doctrine-quote";
+  quote.textContent = "Loading verse…";
+  const read = document.createElement("button");
+  read.type = "button";
+  read.className = "btn";
+  read.textContent = "Read " + doctrineRefLabel(ref);
+  read.setAttribute("aria-label", "Read " + doctrineRefLabel(ref) + " in the reader");
+  read.addEventListener("click", () => {
+    jumpToRef([idx, ref.ch, ref.v], {
+      endV: ref.endV || ref.v, returnLabel, returnAction
+    });
+  });
+  div.append(head, quote, read);
+  if (idx >= 0) {
+    ensureBook(idx).then(() => {
+      const data = window.RADAR_BOOKS[ref.book];
+      const verses = (data && data.chapters[ref.ch - 1]) || [];
+      const parts = [];
+      for (let v = ref.v; v <= (ref.endV || ref.v); v++) {
+        if (verses[v - 1]) parts.push(verses[v - 1]);
+      }
+      quote.textContent = parts.length ? "“" + parts.join(" ") + "”"
+        : "Verse text could not be loaded.";
+    }).catch(() => {
+      quote.textContent = "Verse text could not be loaded — check the connection; Read still tries.";
+    });
+  }
+  return div;
+}
+function renderDoctrineLines() {
+  els.doctrineLines.innerHTML = "";
+  DOCTRINE.lines.forEach((item, i) => {
+    const div = document.createElement("div");
+    div.className = "doctrine-line";
+    div.id = "doctrine-line-" + (i + 1);
+    const h = document.createElement("h3");
+    h.className = "doctrine-line-title";
+    h.textContent = (i + 1) + ". " + item.line;
+    const explain = document.createElement("p");
+    explain.textContent = item.explain;
+    div.append(h, explain);
+    item.anchors.forEach(ref => {
+      div.appendChild(doctrineAnchor(ref, "doctrine", () => {
+        showView("doctrine");
+        const el = $("doctrine-line-" + (i + 1));
+        if (el) el.scrollIntoView({ block: "start", behavior: "auto" });
+      }));
+    });
+    els.doctrineLines.appendChild(div);
+  });
+}
+function renderDoctrineWords() {
+  els.doctrineWords.innerHTML = "";
+  DOCTRINE.words.forEach(item => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "btn doctrine-word-btn" +
+      (doctrineOpenWord === item.word ? " selected" : "");
+    b.textContent = (doctrineOpenWord === item.word ? "✓ " : "") + item.word;
+    b.setAttribute("aria-pressed", doctrineOpenWord === item.word ? "true" : "false");
+    b.setAttribute("aria-label", "Dig into the word " + item.word);
+    b.addEventListener("click", () => openDoctrineWord(item.word, true));
+    els.doctrineWords.appendChild(b);
+  });
+}
+function openDoctrineWord(word, scroll) {
+  doctrineOpenWord = word;
+  renderDoctrineWords();
+  const item = DOCTRINE.words.find(w => w.word === word);
+  const detail = els.doctrineWordDetail;
+  detail.innerHTML = "";
+  if (!item) return;
+  const backToWord = () => {
+    showView("doctrine");
+    openDoctrineWord(word, true);
+  };
+  const h = document.createElement("h3");
+  h.className = "doctrine-word-title";
+  h.textContent = item.word;
+  const def = document.createElement("p");
+  def.className = "doctrine-def";
+  def.textContent = item.word + " — " + item.def;
+  const root = document.createElement("p");
+  root.className = "doctrine-root";
+  root.textContent = "Root: " + item.root + " Certainty: " + item.certainty + ".";
+  const first = document.createElement("p");
+  first.className = "doctrine-first";
+  const firstStrong = document.createElement("strong");
+  firstStrong.textContent = "★ First mention: " + doctrineRefLabel(item.first) + ". ";
+  first.appendChild(firstStrong);
+  first.appendChild(document.createTextNode(item.first.note));
+  const firstRead = document.createElement("button");
+  firstRead.type = "button";
+  firstRead.className = "btn";
+  firstRead.textContent = "Read " + doctrineRefLabel(item.first);
+  firstRead.addEventListener("click", () => {
+    const idx = BOOKMETA.findIndex(b => b.name === item.first.book);
+    jumpToRef([idx, item.first.ch, item.first.v], {
+      endV: item.first.v, returnLabel: "the word " + word, returnAction: backToWord
+    });
+  });
+  const otHead = document.createElement("h4");
+  otHead.textContent = "Old Testament anchor";
+  const ntHead = document.createElement("h4");
+  ntHead.textContent = "New Testament anchor";
+  const echo = document.createElement("p");
+  echo.className = "note doctrine-echo";
+  echo.textContent = item.echo;
+  detail.append(h, def, root, first, firstRead, otHead,
+    doctrineAnchor(item.ot, "the word " + word, backToWord),
+    ntHead,
+    doctrineAnchor(item.nt, "the word " + word, backToWord),
+    echo);
+  if (scroll) detail.scrollIntoView({ block: "start", behavior: "auto" });
+}
+function checkinEntries() { return store.get("checkins", []); }
+function renderCheckins() {
+  const entries = checkinEntries();
+  els.checkinList.innerHTML = "";
+  if (!entries.length) {
+    const p = document.createElement("p");
+    p.className = "note";
+    p.textContent = "No check-ins yet. The first one will live here — whenever you come to it.";
+    els.checkinList.appendChild(p);
+    return;
+  }
+  entries.slice().reverse().forEach(entry => {
+    const div = document.createElement("div");
+    div.className = "journal-entry";
+    const meta = document.createElement("div");
+    meta.className = "meta";
+    meta.textContent = entry.date;
+    const body = document.createElement("p");
+    appendRichText(body, entry.text, "doctrine check-in", () => showView("doctrine"));
+    const del = document.createElement("button");
+    del.type = "button"; del.className = "btn"; del.textContent = "Delete check-in";
+    del.addEventListener("click", () => {
+      store.set("checkins", checkinEntries().filter(x => x.id !== entry.id));
+      renderCheckins();
+    });
+    div.append(meta, body, del);
+    els.checkinList.appendChild(div);
+  });
+}
+els.checkinSave.addEventListener("click", () => {
+  const text = els.checkinText.value.trim();
+  if (!text) { els.checkinStatus.textContent = "Write something first — even one line."; return; }
+  const entries = checkinEntries();
+  entries.push({
+    id: Date.now(),
+    date: new Date().toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" }),
+    text
+  });
+  store.set("checkins", entries);
+  els.checkinText.value = "";
+  els.checkinStatus.textContent = "Saved on this device. Grace with setbacks — the journey always continues.";
+  renderCheckins();
+});
+let doctrineRendered = false;
+function renderDoctrine() {
+  if (!doctrineRendered) {
+    renderDoctrineLines();
+    renderDoctrineWords();
+    doctrineRendered = true;
+  }
+  renderCheckins();
+}
 
 /* ---------- start ---------- */
 applyTheme();

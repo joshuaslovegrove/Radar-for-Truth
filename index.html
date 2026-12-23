@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Radar for Truth — Bible Reader</title>
-<meta name="description" content="Radar for Truth: a BSB Bible reader built to make a person dig. Solo study edition, Piece 4 — all 66 books, search, and reading plans.">
+<meta name="description" content="Radar for Truth: a BSB Bible reader built to make a person dig. Solo study edition, Piece 5 — all 66 books, search, reading plans, and Follow the Doctrine.">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="styles.css">
@@ -32,6 +32,7 @@
 <nav class="tabs" aria-label="Main">
   <button class="tab active" data-view="read" type="button">Read</button>
   <button class="tab" data-view="plans" type="button">Plans</button>
+  <button class="tab" data-view="doctrine" type="button">Doctrine</button>
   <button class="tab" data-view="search" type="button">Search</button>
   <button class="tab" data-view="journal" type="button">Journal</button>
   <button class="tab" data-view="howto" type="button">How to Use</button>
@@ -139,6 +140,39 @@
     </div>
   </section>
 
+
+  <section id="view-doctrine" class="view hidden">
+    <div class="card">
+      <h2>Follow the Doctrine</h2>
+      <p class="note">I know a lot of people don't know doctrine. Helping
+        them with it will anchor them. Especially in this modern world.</p>
+      <div id="doctrineLines"></div>
+    </div>
+
+    <div class="card">
+      <h2>Daily check-in</h2>
+      <p class="note">A dated note on where you walked today — which line
+        held you, what you noticed. Grace, no streaks: missed days lose
+        nothing, and nothing is owed. References like Romans 8:4 in a
+        note become tappable @ chips. Saved on this device only.</p>
+      <label for="checkinText"><strong>Today's check-in</strong></label>
+      <textarea id="checkinText" rows="4" placeholder="Where did the teaching meet your day?"></textarea>
+      <button id="checkinSave" class="btn primary" type="button">Save check-in</button>
+      <p id="checkinStatus" class="note" role="status"></p>
+      <div id="checkinList"></div>
+    </div>
+
+    <div class="card">
+      <h2>Words doctrine hangs on</h2>
+      <p class="note">Twenty load-bearing words. Each one: a simple
+        definition first, the Hebrew or Greek root with its certainty
+        label, the first mention in the Bible, and one Old Testament
+        and one New Testament anchor. Tap a word to dig.</p>
+      <div id="doctrineWords" class="doctrine-words" role="group" aria-label="Words doctrine hangs on"></div>
+      <div id="doctrineWordDetail"></div>
+    </div>
+  </section>
+
   <section id="view-search" class="view hidden">
     <div class="card">
       <h2>Search the whole Bible</h2>
@@ -173,13 +207,36 @@
 
   <section id="view-howto" class="view hidden">
     <div class="card howto">
-      <h2>How to Use — Piece 4</h2>
+      <h2>How to Use — Piece 5</h2>
       <p><strong>What this is.</strong> The solo study edition of Radar for Truth,
         built to make a person dig. Piece 1 was the Genesis reader.
         Piece 2 was <strong>Deeper</strong>: traced roots and name meanings.
         Piece 3 was <strong>all 66 books + search</strong>: the whole Berean
         Standard Bible (BSB) — 1,189 chapters, 31,102 verses — large print,
-        dark and light. Piece 4 is <strong>reading plans</strong>.</p>
+        dark and light. Piece 4 was <strong>reading plans</strong>. Piece 5 is <strong>Follow the Doctrine</strong>.</p>
+      <h3>Follow the Doctrine</h3>
+      <ul>
+        <li>The <strong>Doctrine</strong> tab holds the five lines:
+          root your beliefs in Scripture, abide in the teaching of
+          Christ, connect belief to daily behavior, watch your life
+          and teaching closely, and guard against false or divisive
+          teachings. Each line has a plain explanation and anchor
+          verses quoted exact from the BSB. Tap <strong>Read</strong>
+          to land on a verse; Back returns you to the line.</li>
+        <li><strong>Daily check-in</strong> is a dated note on where you
+          walked today. Grace, no streaks — missed days lose nothing
+          and nothing is owed. Check-ins stay on this device, and
+          references in a note become tappable @ chips.</li>
+        <li><strong>Words doctrine hangs on</strong>: twenty load-bearing
+          words — covenant, grace, faith, holiness, and the rest.
+          Each opens with a simple definition in large print, then
+          the Hebrew or Greek root with its certainty label, the
+          first mention in the Bible (with honest notes where the
+          English form and the root first appear in different
+          places), and exactly one Old Testament and one New
+          Testament anchor. Patterns are named as echoes to trace,
+          never as fulfillment claims.</li>
+      </ul>
       <h3>Reading plans</h3>
       <ul>
         <li>The <strong>Plans</strong> tab holds four plans through the whole
@@ -299,7 +356,7 @@
 </aside>
 
 <footer>
-  <p>Radar for Truth — solo study edition (how-to-use cleanup v5).
+  <p>Radar for Truth — solo study edition (follow the doctrine v6).
      BSB text public domain. Strong's (1894/1890) public domain.
      Alignment: STEPBible TAHOT/TAGNT, CC BY 4.0.
      Your journal and place stay on this device.</p>
@@ -308,6 +365,7 @@
 <script src="data/bookmeta.js"></script>
 <script src="data/lexicon.js"></script>
 <script src="data/contexts.js"></script>
+<script src="data/doctrine.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

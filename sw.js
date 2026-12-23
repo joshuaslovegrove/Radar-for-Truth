@@ -1,6 +1,9 @@
-/* Radar for Truth — offline cache, how-to-use cleanup v5
-   (removed a stale roadmap section from How to Use.
-   Cache bumped so phones pick up the cleanup).
+/* Radar for Truth — offline cache, follow the doctrine v6
+   (Piece 5: Doctrine tab — five lines verbatim, 20 hinge words,
+   daily check-in. data/doctrine.js joins the core; anchor quotes
+   resolve from bundled book files, cached on first load).
+   How-to-use cleanup v5 history:
+   removed a stale roadmap section from How to Use.
    Piece 4 reading plans v4 history:
    90/180/365/730-day plans, grace, no streaks; portions are
    computed in app.js, progress in localStorage.
@@ -17,15 +20,15 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-howto-cleanup-v5";
+const CACHE = "radar-doctrine-v6";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
-  "data/bookmeta.js", "data/lexicon.js", "data/contexts.js",
+  "data/bookmeta.js", "data/lexicon.js", "data/contexts.js", "data/doctrine.js",
   "data/books/genesis.js"
 ];
 const NETWORK_FIRST = [
   "/", "/index.html", "/styles.css", "/app.js", "/manifest.json",
-  "/data/bookmeta.js", "/data/lexicon.js", "/data/contexts.js"
+  "/data/bookmeta.js", "/data/lexicon.js", "/data/contexts.js", "/data/doctrine.js"
 ];
 function isNetworkFirst(url) {
   if (url.origin !== self.location.origin) return false;

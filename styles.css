@@ -225,3 +225,31 @@ input[type="date"]:focus-visible{outline:4px solid var(--accent); outline-offset
   border:4px solid var(--accent); font-weight:bold;
   text-decoration:underline; text-underline-offset:5px;
 }
+
+/* Piece 5: Follow the Doctrine — large print, marks in words */
+.doctrine-line{
+  border-top:2px solid var(--border); padding:16px 0 6px;
+}
+.doctrine-line-title{font-size:1.3em; margin:0 0 8px; text-decoration:underline; text-underline-offset:5px}
+.doctrine-anchor{
+  border:2px solid var(--border); border-radius:12px;
+  background:var(--bg); padding:12px 14px; margin:12px 0;
+}
+.doctrine-anchor-ref{font-weight:bold; margin:0 0 6px}
+.doctrine-quote{font-size:1.05em; margin:0 0 10px}
+.doctrine-words{display:flex; flex-wrap:wrap; gap:10px; margin:12px 0}
+.doctrine-word-btn{min-height:56px; font-size:1em; padding:12px 18px}
+.doctrine-word-btn.selected{
+  border:4px solid var(--accent); font-weight:bold;
+  text-decoration:underline; text-underline-offset:5px;
+}
+.doctrine-word-btn:focus-visible{outline:4px solid var(--accent); outline-offset:2px}
+#doctrineWordDetail{
+  border-top:3px solid var(--accent); margin-top:16px; padding-top:8px;
+}
+.doctrine-word-title{font-size:1.5em; margin:8px 0 4px}
+.doctrine-def{font-size:1.25em; font-weight:bold; line-height:1.5; margin:8px 0}
+.doctrine-root{color:var(--muted); font-size:.9em; margin:8px 0}
+.doctrine-first{margin:12px 0}
+#doctrineWordDetail h4{margin:18px 0 4px; font-size:1.05em; text-decoration:underline; text-underline-offset:5px}
+.doctrine-echo{font-size:.95em}

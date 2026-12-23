@@ -84,7 +84,20 @@ Library live in the household version.
    undone one, finished portions stay checked off as
    reinforcement. Each plan keeps its own progress on the device;
    restart only by explicit tap and confirm.
-5. Doctrine + Words, Personal Foundations, Psalm 119
+5. Follow the Doctrine — done (Dec 23, 2026): the five lines
+   verbatim, each with a plain explanation and anchor verses
+   quoted exact from the bundled BSB (references stored, quotes
+   resolved at runtime); daily check-in on the device, grace,
+   no streaks; Words doctrine hangs on — 20 hinge words, simple
+   definition first in large print, Hebrew/Greek root with
+   certainty label, first mention verified against the bundled
+   text with honest form notes (grace: noun first Ezra 9:8, root
+   chen first Genesis 6:8 as "favor"; sanctification: noun once,
+   2 Thessalonians 2:13), exactly one Old Testament and one New
+   Testament anchor each, echoes only. How-to-Use cleanup v5
+   (stale roadmap section removed) landed just before this piece
+   and is kept.
+   Personal Foundations, Psalm 119 — later pieces
 6. How to Use, offline, journal export/import
 7. GitHub Pages live; test on a real phone
 8. Android wrapper (APK), signed, direct share
