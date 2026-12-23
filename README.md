@@ -36,8 +36,7 @@ with it will anchor them. Especially in this modern world.
   New Testament anchor each
 - Personal Foundations worksheets that make a person dig:
   the answer stays locked until you try, or open the verse
-- Psalm 119 stanzas, all 22, plus the sanctification
-  algorithm (AI-filled, labeled plainly)
+- Psalm 119 stanzas, all 22, Aleph to Tau
 - Personal journal, dated, stored on your device
 - Works offline once loaded
 
@@ -115,10 +114,10 @@ Library live in the household version.
    progress on the device. Read jumps use the pinned bottom
    Back bar naming the worksheet and question.
 7. Psalm 119 book — done (Dec 23, 2026): Joshua's stanza
-   study, "Psalm 119 Stanzas — Re-Centered in Christ," 23
-   sections (22 stanzas Aleph–Tau, verses 1–176, plus the
-   sanctification algorithm, AI-filled and labeled in title
-   and opening — not his original writing). Carried
+   study, "Psalm 119 Stanzas — Re-Centered in Christ," the
+   22 stanzas Aleph–Tau, verses 1–176 (Joshua's word,
+   Dec 23, 2026: the book ships as the stanzas only).
+   Carried
    programmatically from the stanza source files, never
    retyped; each stanza heads with its verses resolved exact
    BSB from the bundled Psalm. Every word tappable, @ chips

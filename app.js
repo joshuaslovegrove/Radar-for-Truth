@@ -10,10 +10,10 @@
    person dig; reveal locked until a typed try or opening the
    verse; blanks exact BSB substrings, quotes resolved at
    runtime from data/foundations.js references.
-   Piece 7: Psalm 119 book — Joshua's stanza study, 23 sections,
-   lazy-loaded from data/psalm119.js; verse text resolves exact
-   BSB from the bundled Psalm at runtime; the sanctification
-   algorithm section is AI-filled and labeled.
+   Piece 7: Psalm 119 book — Joshua's stanza study, the 22
+   stanzas only (his word, Dec 23 2026), lazy-loaded from
+   data/psalm119.js; verse text resolves exact BSB from the
+   bundled Psalm at runtime.
    Doctrine back fix v7: the Back bar is fixed to the bottom of
    the screen on every jump path — it used to sit at the top of
    the page, off-screen after a Read jump scrolled to the verse.
@@ -2106,11 +2106,10 @@ function renderFoundationsReflect(ws, text, i) {
 
 /* ---------- Psalm 119 book (Piece 7) ----------
    Joshua's stanza study, built in — not a library upload.
-   23 sections lazy-loaded from data/psalm119.js; each stanza
-   heads with its verses resolved exact BSB from the bundled
-   Psalm. The sanctification algorithm is AI-filled, labeled
-   in its title and opening. Every word tappable; @ chips jump
-   with the pinned bottom Back bar naming the stanza (v7). */
+   The 22 stanzas only, lazy-loaded from data/psalm119.js;
+   each stanza heads with its verses resolved exact BSB from
+   the bundled Psalm. Every word tappable; @ chips jump with
+   the pinned bottom Back bar naming the stanza (v7). */
 const PSALM_IDX = BOOKMETA.findIndex(b => b.name === "Psalm");
 let psalm119Book = null;
 let p119OpenId = store.get("psalm119Place", null);
@@ -2124,13 +2123,11 @@ function ensurePsalm119() {
   });
 }
 function p119SectionLabel(sec) {
-  return sec.aiFilled
-    ? sec.name + " — AI-filled"
-    : sec.name + " (verses " + sec.verseFrom + "–" + sec.verseTo + ")";
+  return sec.name + " (verses " + sec.verseFrom + "–" + sec.verseTo + ")";
 }
 function p119Return(sec) {
   return {
-    label: "Psalm 119 — " + (sec.aiFilled ? sec.name : sec.name + " stanza"),
+    label: "Psalm 119 — " + sec.name + " stanza",
     action: () => showView("psalm119")
   };
 }
@@ -2179,8 +2176,13 @@ function renderP119Detail() {
   const detail = els.p119Detail;
   detail.innerHTML = "";
   if (!psalm119Book) return;
-  const sec = psalm119Book.sections.find(x => x.id === p119OpenId) ||
-    psalm119Book.sections[0];
+  let sec = psalm119Book.sections.find(x => x.id === p119OpenId);
+  if (!sec) {
+    /* A saved place from an older build (or none) clamps to the
+       last stanza, Tau — never a crash, never a missing section. */
+    sec = psalm119Book.sections[psalm119Book.sections.length - 1];
+    if (p119OpenId) { p119OpenId = sec.id; store.set("psalm119Place", sec.id); }
+  }
   const ret = p119Return(sec);
   const card = document.createElement("div");
   card.className = "card";
@@ -2197,14 +2199,7 @@ function renderP119Detail() {
     });
     card.appendChild(sub);
   }
-  if (sec.aiFilled) {
-    const ai = document.createElement("p");
-    ai.className = "note p119-ai-label";
-    ai.textContent = "AI-filled section — not Joshua's original writing. " +
-      "It stays labeled here and in the section list, never passed as his.";
-    card.appendChild(ai);
-  }
-  if (!sec.aiFilled) {
+  {
     const vh = document.createElement("h4");
     vh.className = "f-section";
     vh.textContent = "The verses — Psalm 119:" + sec.verseFrom + "–" +
@@ -2235,7 +2230,7 @@ function renderP119Detail() {
   }
   const sh = document.createElement("h4");
   sh.className = "f-section";
-  sh.textContent = sec.aiFilled ? "The algorithm — as written" : "The study — as written";
+  sh.textContent = "The study — as written";
   card.appendChild(sh);
   sec.paras.forEach(text => {
     const p = document.createElement("p");

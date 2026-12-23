@@ -322,7 +322,3 @@ input[type="date"]:focus-visible{outline:4px solid var(--accent); outline-offset
 /* Psalm 119 book (Piece 7) */
 .p119-verse{margin:0 0 12px}
 .p119-para{margin:0 0 14px; overflow-wrap:break-word}
-.p119-ai-label{
-  border:3px dashed var(--accent); border-radius:12px;
-  padding:10px 14px; font-weight:bold; color:var(--text);
-}
