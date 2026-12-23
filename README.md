@@ -72,6 +72,10 @@ Library live in the household version.
    grid, nothing disabled), core files load network-first so a
    stale capture heals itself, and a slow traced layer can no
    longer block reading.
+   Picker grid switch v3 (Dec 23, 2026): the picker carries a
+   List | Grid switch; books and chapters each remember the form
+   chosen for them on the device (books default to list rows,
+   chapters to the number grid).
 4. Plans, Doctrine + Words, Personal Foundations, Psalm 119
 5. How to Use, offline, journal export/import
 6. GitHub Pages live; test on a real phone

@@ -1,4 +1,8 @@
-/* Radar for Truth — offline cache, Piece 3 picker fix v2.
+/* Radar for Truth — offline cache, Piece 3 picker grid switch v3
+   (List | Grid switch in the book/chapter picker, each step
+   remembering its form on the device; cache bumped so phones
+   pick up the new picker on the next load).
+   Picker fix v2 history:
    Why v2: the old cache-first worker could strand a phone on a
    stale or mixed build (old picker with other books disabled),
    because precaching could capture HTTP-cached files and then
@@ -8,7 +12,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-piece3-v2-pickerfix";
+const CACHE = "radar-piece3-v3-pickergrid";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   "data/bookmeta.js", "data/lexicon.js", "data/contexts.js",

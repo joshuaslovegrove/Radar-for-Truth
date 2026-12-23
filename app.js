@@ -114,6 +114,7 @@ let theme = store.get("theme", "dark");
 const $ = id => document.getElementById(id);
 const els = {};
 ["bookPickerBtn","chapterPickerBtn","pickerPanel","pickerTitle","pickerBody",
+ "pickerFormLabel","pickerFormList","pickerFormGrid",
  "pickerBack","pickerCancel","nowReading","bookNote","contextCard","chapterHeading","verses",
  "panel","panelBackdrop","panelBody","panelTrail","journalRef","journalText",
  "journalList","journalStatus","themeToggle","searchInput","searchStatus",
@@ -175,7 +176,38 @@ els.returnBtn.addEventListener("click", () => {
 /* ---------- picker: two-step big-button list (book, then chapter) ----------
    Replaces the native <select> picker. Plain buttons, big targets,
    current place marked with ✓ and words, never color alone.
-   No option is ever disabled: all 66 books, every chapter. */
+   No option is ever disabled: all 66 books, every chapter.
+   List | Grid switch (v3, Joshua's ask): each step remembers its
+   own form on this device — books default to List rows, chapters
+   default to the Grid of numbers. Selected form carries ✓,
+   a thick border, and an underline; never color alone. */
+let pickerStep = "books"; /* "books" | "chapters" */
+let pickerChapterBook = 0; /* book whose chapters are showing */
+const pickerForms = {
+  books: store.get("pickerBookForm", "list") === "grid" ? "grid" : "list",
+  chapters: store.get("pickerChapterForm", "grid") === "list" ? "list" : "grid"
+};
+function updateFormSwitch() {
+  const form = pickerForms[pickerStep];
+  els.pickerFormLabel.textContent =
+    (pickerStep === "books" ? "Books" : "Chapters") + " shown as:";
+  [["pickerFormList", "list", "List"], ["pickerFormGrid", "grid", "Grid"]].forEach(([id, value, word]) => {
+    const btn = els[id];
+    const selected = form === value;
+    btn.textContent = (selected ? "✓ " : "") + word;
+    btn.classList.toggle("selected", selected);
+    btn.setAttribute("aria-pressed", selected ? "true" : "false");
+    btn.setAttribute("aria-label", word + " form" + (selected ? " (in use)" : ""));
+  });
+}
+function setPickerForm(form) {
+  pickerForms[pickerStep] = form;
+  store.set(pickerStep === "books" ? "pickerBookForm" : "pickerChapterForm", form);
+  if (pickerStep === "books") openBookPicker();
+  else openChapterPicker(pickerChapterBook);
+}
+els.pickerFormList.addEventListener("click", () => setPickerForm("list"));
+els.pickerFormGrid.addEventListener("click", () => setPickerForm("grid"));
 function updatePickerLabels() {
   const meta = BOOKMETA[bookIdx];
   els.nowReading.textContent = "Now reading: " + meta.name + " " + chapter;
@@ -204,40 +236,53 @@ function pickButton(label, aria, isCurrent, onTap) {
   return b;
 }
 function openBookPicker() {
+  pickerStep = "books";
+  const form = pickerForms.books;
   els.pickerTitle.textContent = "Choose a book";
   els.pickerBack.classList.add("hidden");
   els.pickerBody.innerHTML = "";
+  els.pickerBody.dataset.step = "books";
+  els.pickerBody.dataset.form = form;
   ["OT", "NT"].forEach(testament => {
     const h = document.createElement("h3");
     h.className = "picker-group";
     h.textContent = testament === "OT" ? "Old Testament" : "New Testament";
     els.pickerBody.appendChild(h);
-    const grid = document.createElement("div");
-    grid.className = "picker-grid books";
+    const box = document.createElement("div");
+    box.className = (form === "grid" ? "picker-grid" : "picker-list") + " books";
     BOOKMETA.forEach((meta, i) => {
       if (meta.testament !== testament) return;
-      grid.appendChild(pickButton(
+      box.appendChild(pickButton(
         meta.name + " (" + meta.chapters + (meta.chapters === 1 ? " chapter" : " chapters") + ")",
         "Choose " + meta.name, i === bookIdx,
         () => openChapterPicker(i)));
     });
-    els.pickerBody.appendChild(grid);
+    els.pickerBody.appendChild(box);
   });
+  updateFormSwitch();
   openPicker();
 }
 function openChapterPicker(b) {
+  pickerStep = "chapters";
+  pickerChapterBook = b;
+  const form = pickerForms.chapters;
   const meta = BOOKMETA[b];
   els.pickerTitle.textContent = "Choose a chapter — " + meta.name;
   els.pickerBack.classList.remove("hidden");
   els.pickerBody.innerHTML = "";
-  const grid = document.createElement("div");
-  grid.className = "picker-grid chapters";
+  els.pickerBody.dataset.step = "chapters";
+  els.pickerBody.dataset.form = form;
+  const box = document.createElement("div");
+  box.className = (form === "grid" ? "picker-grid" : "picker-list") + " chapters";
   for (let i = 1; i <= meta.chapters; i++) {
-    grid.appendChild(pickButton(String(i), meta.name + " chapter " + i,
+    box.appendChild(pickButton(
+      form === "list" ? "Chapter " + i : String(i),
+      meta.name + " chapter " + i,
       b === bookIdx && i === chapter,
       () => { closePicker(); goTo(b, i, 1, { scrollTop: true }); }));
   }
-  els.pickerBody.appendChild(grid);
+  els.pickerBody.appendChild(box);
+  updateFormSwitch();
   openPicker();
 }
 els.bookPickerBtn.addEventListener("click", openBookPicker);
