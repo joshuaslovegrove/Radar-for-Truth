@@ -110,6 +110,14 @@ main{max-width:900px; margin:0 auto; padding:0 16px 40px}
 .word{
   font:inherit; background:none; border:none; color:inherit; cursor:pointer;
   padding:2px 1px; margin:0; border-radius:6px; text-align:left;
+  position:relative;
+}
+/* Integrity fixes v13: tap target raised to 48px hit height
+   (about 37px visual at base size + 6px above and below)
+   without changing line spacing or the reading flow. The
+   overlay is invisible; the word itself does not move. */
+.word::after{
+  content:""; position:absolute; left:0; right:0; top:-6px; bottom:-6px;
 }
 .word:hover{text-decoration-line:underline; text-decoration-style:solid;
   text-decoration-thickness:3px; text-underline-offset:4px}
@@ -203,9 +211,10 @@ mark{
   font:inherit; font-size:.92em; font-weight:bold;
   border:2px solid var(--accent); border-radius:8px;
   background:var(--chip); color:var(--text);
-  padding:1px 8px; margin:0 1px;
+  padding:6px 10px; margin:0 1px;
   text-decoration:underline double; text-underline-offset:4px;
-  min-height:40px; cursor:pointer; vertical-align:baseline;
+  /* integrity fixes v13: 48px tap target, up from 40px */
+  min-height:48px; cursor:pointer; vertical-align:baseline;
 }
 .ref-chip-static{cursor:default; display:inline-block}
 .ref-chip:focus-visible{outline:4px solid var(--accent); outline-offset:2px}

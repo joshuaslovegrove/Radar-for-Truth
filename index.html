@@ -7,6 +7,7 @@
 <meta name="description" content="Radar for Truth: a BSB Bible reader built to make a person dig. Solo study edition, Piece 7 — all 66 books, search, reading plans, Follow the Doctrine, Personal Foundations worksheets, and the Psalm 119 stanza book.">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -241,7 +242,7 @@
     <div class="card">
       <h2>Personal journal</h2>
       <p class="note">Saved on this device only. No account, no server.
-        If this device is lost, entries go with it — export comes in a later piece.</p>
+        There is no export yet — if this device is lost, entries go with it.</p>
       <p id="journalRef" class="note"></p>
       <label for="journalText"><strong>New entry</strong></label>
       <textarea id="journalText" rows="6" placeholder="What did you notice? What will you dig into?"></textarea>
@@ -398,6 +399,12 @@
         <li>Case matters and is kept: LORD (the covenant name), Lord (the title),
           and lowercase lord (a human master) are distinct dives.
           So are Spirit and spirit, God and gods, Father and father.</li>
+        <li><strong>Counts and first mentions count a word standing on its own.</strong>
+          A word inside a hyphenated compound is not a mention of that word:
+          “law” inside “daughter-in-law” (Genesis 11:31) does not count, so the
+          first mention of “law” is Genesis 47:26, and “laws” first appears at
+          Genesis 26:5. Every deep dive names the English forms it counted.
+          A word that never stands alone — some hyphenated place names — says so plainly.</li>
         <li><strong>Thread forward</strong> in a deep dive shows where the word or
           name travels next in the Bible. Echoes to follow — patterns to trace,
           not fulfillment claims.</li>
@@ -410,7 +417,9 @@
       </ul>
       <h3>Search</h3>
       <ul>
-        <li>Word search matches the exact word form across the whole Bible.
+        <li>Word search matches the exact word form across the whole Bible,
+          standing on its own — a word inside a hyphenated compound
+          (“law” in “daughter-in-law”) is not a match.
           <strong>★</strong> marks the first mention — law of first mention,
           one tap away.</li>
         <li>Phrase search matches the exact phrase, like <em>steadfast love</em>.</li>
@@ -419,6 +428,14 @@
           highlighted, with a Back button to return.</li>
         <li>The first search loads all 66 books onto the device.
           After that, search and reading work offline.</li>
+        <li><strong>Offline, stated plainly:</strong> the core app, Genesis,
+          Doctrine, and Foundations are kept on the device from the start.
+          Every other book, the traced layers, the word index, and the
+          Psalm 119 book are kept once you have opened them. A book you
+          have never opened needs a connection the first time.
+          The real test is airplane mode on your phone: with the
+          connection off, try Genesis, a book you have opened, Doctrine,
+          Foundations, and Psalm 119.</li>
         <li>Word and phrase search also look inside the Psalm 119
           book; those matches are labeled <strong>Psalm 119
           book</strong> and open the section they were found in.</li>
@@ -460,7 +477,7 @@
 </aside>
 
 <footer>
-  <p>Radar for Truth — solo study edition (dim underline v12).
+  <p>Radar for Truth — solo study edition (integrity fixes v13).
      BSB text public domain. Strong's (1894/1890) public domain.
      Alignment: STEPBible TAHOT/TAGNT, CC BY 4.0.
      Your journal and place stay on this device.</p>

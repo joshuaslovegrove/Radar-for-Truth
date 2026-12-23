@@ -216,7 +216,7 @@ window.RADAR_DOCTRINE = {
       def: "God's instruction for how His people live",
       root: "Hebrew torah (תּוֹרָה, Strong's H8451) — instruction, teaching, law. Greek nomos (G3551).",
       certainty: "standard",
-      first: { book: "Genesis", ch: 47, v: 26, note: "The English word “law” first appears of Pharaoh's law in Egypt. God's “laws” appear earlier, Genesis 26:5 — Abraham kept them before Sinai." },
+      first: { book: "Genesis", ch: 47, v: 26, note: "The standalone English word “law” first appears of Pharaoh's law in Egypt. The letters appear earlier inside “daughter-in-law,” Genesis 11:31 — a compound word, not a mention of law itself. God's “laws” appear earlier, Genesis 26:5 — Abraham kept them before Sinai." },
       ot: { book: "Psalm", ch: 19, v: 7 },
       nt: { book: "Matthew", ch: 5, v: 17 },
       echo: "Echo to trace: instruction kept by Abraham, a Law that revives the soul, a Law fulfilled rather than abolished."

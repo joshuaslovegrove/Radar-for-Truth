@@ -38,7 +38,11 @@ with it will anchor them. Especially in this modern world.
   the answer stays locked until you try, or open the verse
 - Psalm 119 stanzas, all 22, Aleph to Tau
 - Personal journal, dated, stored on your device
-- Works offline once loaded
+- Offline: the core app, Genesis, Doctrine, and Foundations
+  are kept on the device from the start; every other book,
+  the traced layers, the word index, and the Psalm 119 book
+  are kept once opened. A book never opened needs a
+  connection the first time
 
 ## Method
 
@@ -57,13 +61,15 @@ Library live in the household version.
    verified on a real phone (Dec 23, 2026)
 2. Deeper: traced roots, name meanings, thread forward — done
    (Dec 23, 2026): 831 traced entries (489 roots, 342 names) under
-   Genesis; about 77% of Genesis content words carry a deep dive,
+   Genesis; with the Bible-wide traced layer (piece 3) measured
+   coverage is 83.6% of Genesis content words carrying a deep dive,
    the rest labeled not yet traced
 3. All 66 books + search + @ references — done (Dec 23, 2026):
    66 books / 1,189 chapters / 31,102 verses exact BSB, loaded book
    by book; traced layer Bible-wide (Hebrew roots OT, Greek roots NT,
-   name meanings) covering about 78% of content words in each
-   testament, the rest labeled not yet traced; word/phrase search
+   name meanings) covering 77.8% of Old Testament and 78.6% of
+   New Testament content words, the rest labeled not yet traced;
+   word/phrase search
    with first mention starred, reference search, @ reference chips.
    Picker fix v2 (Dec 23, 2026): a phone could be stranded on a
    stale cached build whose picker disabled every book but Genesis.
@@ -131,7 +137,21 @@ Library live in the household version.
    alone), untraced words stay plain, and every word
    remains tappable. Dim underline v12 (Dec 23, 2026,
    Joshua's word): the deep-word underline is dimmed 50%
-   for a cleaner reading flow.
+   for a cleaner reading flow. Integrity fixes v13
+   (Dec 23, 2026, full audit, Joshua: "Fix the whole
+   list"): standalone-word rule — a word inside a
+   hyphenated compound ("law" in "daughter-in-law") is
+   not a mention of that word, in search, the word index,
+   and panel counts/firsts/refs alike, so "law" first
+   mention agrees everywhere (Genesis 47:26; "laws"
+   Genesis 26:5); panel counts name their English forms;
+   words that never stand alone say so; stale journal
+   export line removed; offline claims stated plainly;
+   inline tap targets raised to 48px hit height without
+   changing the reading flow; 192/512 PNG icons generated
+   from the SVG and listed in the manifest for the install
+   prompt (files upload pending — the GitHub connector
+   cannot push binary files; the SVG icon serves meanwhile).
 8. How to Use, offline, journal export/import
 9. GitHub Pages live; test on a real phone
 10. Android wrapper (APK), signed, direct share

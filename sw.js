@@ -1,4 +1,16 @@
-/* Radar for Truth — offline cache, dim underline v12
+/* Radar for Truth — offline cache, integrity fixes v13
+   (Dec 23, 2026 full audit; Joshua: "Fix the whole list"):
+   standalone-word rule in search/word index/panel counts,
+   panel counts name their English forms, stale journal
+   export line removed, offline claims stated plainly,
+   inline tap targets 48px, 192/512 PNG icons in manifest
+   (upload pending; runtime-cached once present).
+   Offline truth: CORE below (app + Genesis + Doctrine +
+   Foundations + icons) is precached at install; every other
+   book, traced layer, word index, and the Psalm 119 book
+   cache on first load via the cache-first fetch rule.
+   The airplane-mode phone test remains Joshua's receipt.
+   Dim underline v12 history:
    (Joshua, Dec 23 2026: deep-word underline dimmed 50% —
    cleaner reading flow, cue still visible in both themes).
    Psalm 119 stanzas v11 history:
@@ -41,9 +53,14 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-dim-underline-v12";
+const CACHE = "radar-integrity-fixes-v13";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
+  /* icon-192.png / icon-512.png are listed in the manifest and
+     generated, but the GitHub connector cannot push binary files,
+     so they are not precached until uploaded to the repo — a 404
+     in addAll would fail the whole install. The cache-first fetch
+     rule below caches them on first load once they exist. */
   "data/bookmeta.js", "data/lexicon.js", "data/contexts.js", "data/doctrine.js",
   "data/foundations.js",
   "data/books/genesis.js"

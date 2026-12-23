@@ -17,6 +17,14 @@
    Doctrine back fix v7: the Back bar is fixed to the bottom of
    the screen on every jump path — it used to sit at the top of
    the page, off-screen after a Read jump scrolled to the verse.
+   Integrity fixes v13 (Dec 23, 2026 audit, Joshua: "Fix the
+   whole list"): standalone-word rule — a word inside a
+   hyphenated compound ("law" in "daughter-in-law") is not a
+   mention of that word, in search, the word index, and panel
+   counts/firsts/refs alike, so "law" first mention agrees
+   everywhere (Genesis 47:26; "laws" Genesis 26:5). Panel counts
+   name their English forms. Inline tap targets raised to 48px
+   hit height without changing the reading flow.
    Static, no server. Books and traced lexicons load on demand
    and cache on the device. Journal + place + theme in localStorage. */
 
@@ -29,6 +37,20 @@ const STOP = new Set(("the and of to in he she it was were is are be been being 
 const TOKEN_RE = /[A-Za-z]+(?:'[A-Za-z]+)?/g;
 const base = t => t.toLowerCase().replace(/'s$/, "").replace(/'$/, "");
 const bareForm = t => t.replace(/'s$/, "").replace(/'$/, "");
+/* Standalone-word rule (v13): tokens inside a hyphenated compound
+   are not mentions of the word — "law" in "daughter-in-law" does
+   not count. Compound parts stay tappable in the reader; search,
+   first mentions, and counts use standalone tokens only. */
+function standaloneTokens(text) {
+  const out = [];
+  const re = /[A-Za-z]+(?:'[A-Za-z]+)?/g;
+  let m;
+  while ((m = re.exec(text)) !== null) {
+    if (text[m.index - 1] === "-" || text[m.index + m[0].length] === "-") continue;
+    out.push(m[0]);
+  }
+  return out;
+}
 
 /* ---------- entries ---------- */
 const byId = {};
@@ -427,7 +449,7 @@ function topKeywords(book, ch) {
   if (!data || !lexiconLoaded[book.testament]) return [];
   const freq = {};
   (data.chapters[ch - 1] || []).forEach(text => {
-    (text.match(TOKEN_RE) || []).forEach(tok => {
+    standaloneTokens(text).forEach(tok => {
       if (STOP.has(base(tok))) return;
       const e = entryFor(tok, bookIdx);
       if (e) freq[e.id] = (freq[e.id] || 0) + 1;
@@ -744,13 +766,28 @@ function renderEntry(e) {
   const scopeName = e.scope === "Genesis" ? "Genesis"
     : e.scope === "OT" ? "the Old Testament" : "the New Testament";
   const facts = document.createElement("p");
+  /* Count basis stated plainly (v13): the count is occurrences of
+     the listed English forms standing on their own — a form inside
+     a hyphenated compound ("law" in "daughter-in-law") is not a
+     mention. Entries that never stand alone say so. */
+  const formsText = e.forms.join(", ");
   let factsText = "";
-  if (e.first) {
-    factsText += (e.scope === "NT" ? "First mention in the New Testament: " : "First mention: ") +
-      refText(e.first) + ". ";
+  if (e.compoundOnly) {
+    factsText += "This word never stands on its own in " + scopeName +
+      " — it appears only inside hyphenated words";
+    if (e.first) factsText += ", first at " + refText(e.first);
+    factsText += ". Appears " + e.count + (e.count === 1 ? " time" : " times") +
+      " in " + scopeName + ", always inside hyphenated words" +
+      " (English forms: " + formsText + ").";
+  } else {
+    if (e.first) {
+      factsText += (e.scope === "NT" ? "First mention in the New Testament: " : "First mention: ") +
+        refText(e.first) + ". ";
+    }
+    factsText += "Appears " + e.count + (e.count === 1 ? " time" : " times") +
+      " in " + scopeName + ", counting its English forms (" + formsText +
+      ") standing on their own — not inside hyphenated words.";
   }
-  factsText += "Appears " + e.count + (e.count === 1 ? " time" : " times") +
-    " in " + scopeName + " (all its English forms).";
   facts.textContent = factsText;
   els.panelBody.append(h, orig, badges, meaning, facts);
 
@@ -845,7 +882,8 @@ function renderPlainWord(word) {
   if (wi) {
     const facts = document.createElement("p");
     facts.textContent = "First mention: " + refText([wi[1], wi[2], wi[3]]) +
-      ". Appears " + wi[0] + (wi[0] === 1 ? " time" : " times") + " in the Bible.";
+      ". Appears " + wi[0] + (wi[0] === 1 ? " time" : " times") +
+      " in the Bible, standing on its own — not inside hyphenated words.";
     els.panelBody.appendChild(facts);
     const list = document.createElement("div");
     list.className = "ref-list";
@@ -864,6 +902,13 @@ function renderPlainWord(word) {
       runSearch();
     }));
     els.panelBody.appendChild(list);
+  } else if (wordIndex) {
+    const note = document.createElement("p");
+    note.className = "note";
+    note.textContent = "No standalone mention in the BSB text — this word " +
+      "appears only inside hyphenated words, or not in the Bible text. " +
+      "A word inside a hyphenated compound is not counted as a mention.";
+    els.panelBody.appendChild(note);
   } else {
     const note = document.createElement("p");
     note.className = "note";
@@ -905,7 +950,7 @@ function searchBible(query) {
     data.chapters.forEach((verses, ci) => verses.forEach((text, vi) => {
       let hit = false;
       if (isPhrase) hit = normalizeText(text).includes(needle);
-      else hit = (text.match(TOKEN_RE) || []).some(tok => base(tok) === wordBase);
+      else hit = standaloneTokens(text).some(tok => base(tok) === wordBase);
       if (hit) results.push({ ref: [bi, ci + 1, vi + 1], text });
     }));
   });
@@ -922,6 +967,8 @@ function highlightMatch(parent, text, query) {
     const re = new RegExp("[A-Za-z]+(?:'[A-Za-z]+)?", "g");
     let m;
     while ((m = re.exec(text)) !== null) {
+      /* standalone-word rule: do not highlight inside a hyphenated compound */
+      if (text[m.index - 1] === "-" || text[m.index + m[0].length] === "-") continue;
       if (base(m[0]) === base(q)) { idx = m.index; len = m[0].length; break; }
     }
   }
@@ -2303,7 +2350,7 @@ function searchPsalm119Book(query) {
   psalm119Book.sections.forEach(sec => sec.paras.forEach(para => {
     const hit = isPhrase
       ? normalizeText(para).includes(needle)
-      : (para.match(TOKEN_RE) || []).some(tok => base(tok) === wordBase);
+      : standaloneTokens(para).some(tok => base(tok) === wordBase);
     if (hit) out.push({ section: sec, para });
   }));
   return out;
