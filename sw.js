@@ -1,4 +1,8 @@
-/* Radar for Truth — offline cache, personal foundations v8
+/* Radar for Truth — offline cache, psalm 119 book v9
+   (Piece 7: Psalm 119 tab — Joshua's stanza book, 23 sections,
+   lazy-loaded data/psalm119.js cached on first load like the
+   book files; not in CORE so startup stays lean).
+   Personal foundations v8 history:
    (Piece 6: Foundations tab — 10 worksheets, dig design,
    reveal locked; data/foundations.js joins the core).
    Doctrine back fix v7 history:
@@ -28,7 +32,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-foundations-v8";
+const CACHE = "radar-psalm119-v9";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   "data/bookmeta.js", "data/lexicon.js", "data/contexts.js", "data/doctrine.js",

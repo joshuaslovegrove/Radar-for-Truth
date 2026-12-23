@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Radar for Truth — Bible Reader</title>
-<meta name="description" content="Radar for Truth: a BSB Bible reader built to make a person dig. Solo study edition, Piece 6 — all 66 books, search, reading plans, Follow the Doctrine, and Personal Foundations worksheets.">
+<meta name="description" content="Radar for Truth: a BSB Bible reader built to make a person dig. Solo study edition, Piece 7 — all 66 books, search, reading plans, Follow the Doctrine, Personal Foundations worksheets, and the Psalm 119 stanza book.">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="styles.css">
@@ -34,6 +34,7 @@
   <button class="tab" data-view="plans" type="button">Plans</button>
   <button class="tab" data-view="doctrine" type="button">Doctrine</button>
   <button class="tab" data-view="foundations" type="button">Foundations</button>
+  <button class="tab" data-view="psalm119" type="button">Psalm 119</button>
   <button class="tab" data-view="search" type="button">Search</button>
   <button class="tab" data-view="journal" type="button">Journal</button>
   <button class="tab" data-view="howto" type="button">How to Use</button>
@@ -195,6 +196,31 @@
     <div id="foundationsDetail"></div>
   </section>
 
+
+  <section id="view-psalm119" class="view hidden">
+    <div class="card">
+      <h2>Psalm 119 Stanzas — Re-Centered in Christ</h2>
+      <p><strong>Joshua Lovegrove</strong></p>
+      <p class="note">His stanza study of Psalm 119, Aleph to Tau —
+        all 176 verses, one stanza at a time, every law-word
+        re-read as embodied in Christ. Each stanza heads with its
+        verses in exact BSB. Declarations and prayers inside the
+        study are his words. The last section, the sanctification
+        algorithm, is <strong>AI-filled</strong> and labeled as
+        such — not his original writing. Every word is tappable,
+        and references become @ chips. Your place in the book
+        saves on this device.</p>
+      <div class="picker-form-switch" role="group" aria-label="Section picker form: list or grid">
+        <span id="p119FormLabel" class="picker-form-label">Sections shown as:</span>
+        <button id="p119FormList" class="btn form-btn" type="button" aria-pressed="true">List</button>
+        <button id="p119FormGrid" class="btn form-btn" type="button" aria-pressed="false">Grid</button>
+      </div>
+      <p id="p119Status" class="note" role="status"></p>
+      <div id="p119List" role="group" aria-label="Choose a Psalm 119 section"></div>
+    </div>
+    <div id="p119Detail"></div>
+  </section>
+
   <section id="view-search" class="view hidden">
     <div class="card">
       <h2>Search the whole Bible</h2>
@@ -229,15 +255,36 @@
 
   <section id="view-howto" class="view hidden">
     <div class="card howto">
-      <h2>How to Use — Piece 6</h2>
+      <h2>How to Use — Piece 7</h2>
       <p><strong>What this is.</strong> The solo study edition of Radar for Truth,
         built to make a person dig. Piece 1 was the Genesis reader.
         Piece 2 was <strong>Deeper</strong>: traced roots and name meanings.
         Piece 3 was <strong>all 66 books + search</strong>: the whole Berean
         Standard Bible (BSB) — 1,189 chapters, 31,102 verses — large print,
         dark and light. Piece 4 was <strong>reading plans</strong>. Piece 5 was <strong>Follow the Doctrine</strong>.
-        Piece 6 is <strong>Personal Foundations</strong>: ten worksheets
-        that make a person dig.</p>
+        Piece 6 was <strong>Personal Foundations</strong>: ten worksheets
+        that make a person dig. Piece 7 is the <strong>Psalm 119
+        book</strong>: Joshua's stanza study, built in.</p>
+      <h3>Psalm 119 book</h3>
+      <ul>
+        <li>The <strong>Psalm 119</strong> tab holds the book in 23
+          sections: the 22 stanzas, Aleph to Tau, verses 1–176,
+          plus the sanctification algorithm — that last section is
+          <strong>AI-filled</strong>, labeled in its title and opening,
+          not Joshua's original writing.</li>
+        <li>Each stanza heads with its verses in exact BSB, then the
+          study as written. Declarations and prayers are his words.</li>
+        <li>The section picker has the same <strong>List | Grid</strong>
+          switch as the book picker, and remembers your form.
+          Your place in the book saves on this device.</li>
+        <li>Every word is tappable into the deep-dive layer, and
+          references become @ chips. The big <strong>← Back</strong>
+          bar pinned at the bottom names the stanza and returns you
+          to the exact spot.</li>
+        <li>Search covers the book too: matches under
+          <strong>Psalm 119 book</strong> in the results open the
+          section they were found in.</li>
+      </ul>
       <h3>Personal Foundations</h3>
       <ul>
         <li>The <strong>Foundations</strong> tab holds ten worksheets for
@@ -377,6 +424,9 @@
           highlighted, with a Back button to return.</li>
         <li>The first search loads all 66 books onto the device.
           After that, search and reading work offline.</li>
+        <li>Word and phrase search also look inside the Psalm 119
+          book; those matches are labeled <strong>Psalm 119
+          book</strong> and open the section they were found in.</li>
       </ul>
       <h3>@ references</h3>
       <p>References written in journal entries — like Romans 8:4 — become
@@ -415,7 +465,7 @@
 </aside>
 
 <footer>
-  <p>Radar for Truth — solo study edition (personal foundations v8).
+  <p>Radar for Truth — solo study edition (psalm 119 book v9).
      BSB text public domain. Strong's (1894/1890) public domain.
      Alignment: STEPBible TAHOT/TAGNT, CC BY 4.0.
      Your journal and place stay on this device.</p>

@@ -114,10 +114,21 @@ Library live in the household version.
    prompts, reflect-to-journal, answers page, per-worksheet
    progress on the device. Read jumps use the pinned bottom
    Back bar naming the worksheet and question.
-   Psalm 119 — next piece
-7. How to Use, offline, journal export/import
-8. GitHub Pages live; test on a real phone
-9. Android wrapper (APK), signed, direct share
+7. Psalm 119 book — done (Dec 23, 2026): Joshua's stanza
+   study, "Psalm 119 Stanzas — Re-Centered in Christ," 23
+   sections (22 stanzas Aleph–Tau, verses 1–176, plus the
+   sanctification algorithm, AI-filled and labeled in title
+   and opening — not his original writing). Carried
+   programmatically from the stanza source files, never
+   retyped; each stanza heads with its verses resolved exact
+   BSB from the bundled Psalm. Every word tappable, @ chips
+   with the pinned bottom Back bar naming the stanza,
+   section picker with List | Grid switch, saved place in
+   the book, search covers the book text labeled
+   "Psalm 119 book." Lazy-loaded; offline after first open.
+8. How to Use, offline, journal export/import
+9. GitHub Pages live; test on a real phone
+10. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.
