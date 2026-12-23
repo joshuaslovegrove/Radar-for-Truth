@@ -1,7 +1,9 @@
-/* Radar for Truth — offline cache, Piece 4 reading plans v4
-   (90/180/365/730-day plans, grace, no streaks; portions are
-   computed in app.js, progress in localStorage, so no new data
-   files. Cache bumped so phones pick up the Plans tab).
+/* Radar for Truth — offline cache, how-to-use cleanup v5
+   (removed a stale roadmap section from How to Use.
+   Cache bumped so phones pick up the cleanup).
+   Piece 4 reading plans v4 history:
+   90/180/365/730-day plans, grace, no streaks; portions are
+   computed in app.js, progress in localStorage.
    Piece 3 picker grid switch v3 history:
    List | Grid switch in the book/chapter picker, each step
    remembering its form on the device.
@@ -15,7 +17,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-piece4-v4-plans";
+const CACHE = "radar-howto-cleanup-v5";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   "data/bookmeta.js", "data/lexicon.js", "data/contexts.js",
