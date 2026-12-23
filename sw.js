@@ -1,4 +1,7 @@
-/* Radar for Truth — offline cache, psalm 119 stanzas v11
+/* Radar for Truth — offline cache, dim underline v12
+   (Joshua, Dec 23 2026: deep-word underline dimmed 50% —
+   cleaner reading flow, cue still visible in both themes).
+   Psalm 119 stanzas v11 history:
    (Joshua, Dec 23 2026: the Psalm 119 book ships as the
    22 stanzas only).
    No-star tappable v10 history:
@@ -38,7 +41,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-psalm119-stanzas-v11";
+const CACHE = "radar-dim-underline-v12";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   "data/bookmeta.js", "data/lexicon.js", "data/contexts.js", "data/doctrine.js",

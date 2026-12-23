@@ -113,12 +113,14 @@ main{max-width:900px; margin:0 auto; padding:0 16px 40px}
 }
 .word:hover{text-decoration-line:underline; text-decoration-style:solid;
   text-decoration-thickness:3px; text-underline-offset:4px}
-/* Deep-dive cue is shape, never color alone: a solid underline.
+/* Deep-dive cue is shape, never color alone: a solid underline,
+   dimmed 50% at Joshua's word (Dec 23, 2026) for a cleaner
+   reading flow — still visible in both themes, just quieter.
    Untraced words stay plain, but every word remains tappable. */
 .word.deep-word, .chip.deep-word, .deep-example{
   text-decoration-line:underline; text-decoration-style:solid;
   text-decoration-thickness:2px; text-underline-offset:4px;
-  text-decoration-color:currentColor;
+  text-decoration-color:color-mix(in srgb, currentColor 50%, transparent);
 }
 textarea{
   width:100%; font:inherit; font-size:1em; padding:12px;

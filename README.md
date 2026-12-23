@@ -129,7 +129,9 @@ Library live in the household version.
    * beside key words is removed app-wide; deep-dive words
    carry a solid underline instead (shape, never color
    alone), untraced words stay plain, and every word
-   remains tappable.
+   remains tappable. Dim underline v12 (Dec 23, 2026,
+   Joshua's word): the deep-word underline is dimmed 50%
+   for a cleaner reading flow.
 8. How to Use, offline, journal export/import
 9. GitHub Pages live; test on a real phone
 10. Android wrapper (APK), signed, direct share
