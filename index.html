@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Radar for Truth — Bible Reader</title>
-<meta name="description" content="Radar for Truth: a BSB Bible reader built to make a person dig. Solo study edition, Piece 5 — all 66 books, search, reading plans, and Follow the Doctrine.">
+<meta name="description" content="Radar for Truth: a BSB Bible reader built to make a person dig. Solo study edition, Piece 6 — all 66 books, search, reading plans, Follow the Doctrine, and Personal Foundations worksheets.">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="styles.css">
@@ -33,6 +33,7 @@
   <button class="tab active" data-view="read" type="button">Read</button>
   <button class="tab" data-view="plans" type="button">Plans</button>
   <button class="tab" data-view="doctrine" type="button">Doctrine</button>
+  <button class="tab" data-view="foundations" type="button">Foundations</button>
   <button class="tab" data-view="search" type="button">Search</button>
   <button class="tab" data-view="journal" type="button">Journal</button>
   <button class="tab" data-view="howto" type="button">How to Use</button>
@@ -173,6 +174,27 @@
     </div>
   </section>
 
+  <section id="view-foundations" class="view hidden">
+    <div class="card">
+      <h2>Personal Foundations</h2>
+      <p><strong>It will have to make a person dig.</strong></p>
+      <p class="note">Ten worksheets for one person, one at a time.
+        Each one: a point first, plain questions, exact BSB verses
+        with blanks you type into. The answer stays locked until
+        you try a blank or open the verse with <strong>Read</strong> —
+        digging first is the design. Checking forgives articles,
+        case, and punctuation. A right answer earns the full verse
+        and a thread forward. Wrong blanks read (not yet), in plain
+        words. Progress, answers, and reflect notes save on this
+        device, per worksheet. Grace with setbacks — finished work
+        stays checked ✓ as reinforcement, and nothing is owed.</p>
+      <h3>The 10 foundations</h3>
+      <div id="foundationsList" class="plan-picker" role="group"
+        aria-label="Choose a foundations worksheet"></div>
+    </div>
+    <div id="foundationsDetail"></div>
+  </section>
+
   <section id="view-search" class="view hidden">
     <div class="card">
       <h2>Search the whole Bible</h2>
@@ -207,13 +229,46 @@
 
   <section id="view-howto" class="view hidden">
     <div class="card howto">
-      <h2>How to Use — Piece 5</h2>
+      <h2>How to Use — Piece 6</h2>
       <p><strong>What this is.</strong> The solo study edition of Radar for Truth,
         built to make a person dig. Piece 1 was the Genesis reader.
         Piece 2 was <strong>Deeper</strong>: traced roots and name meanings.
         Piece 3 was <strong>all 66 books + search</strong>: the whole Berean
         Standard Bible (BSB) — 1,189 chapters, 31,102 verses — large print,
-        dark and light. Piece 4 was <strong>reading plans</strong>. Piece 5 is <strong>Follow the Doctrine</strong>.</p>
+        dark and light. Piece 4 was <strong>reading plans</strong>. Piece 5 was <strong>Follow the Doctrine</strong>.
+        Piece 6 is <strong>Personal Foundations</strong>: ten worksheets
+        that make a person dig.</p>
+      <h3>Personal Foundations</h3>
+      <ul>
+        <li>The <strong>Foundations</strong> tab holds ten worksheets for
+          one person: God's care, interacting as a Christian, counting
+          blessings, forgiving, submitting your heart, overcoming
+          habits, worship, contentment, peace with the future, and
+          your true inheritance. Tap one to open it; the list shows
+          how many questions are done, in words.</li>
+        <li>Quote questions show an exact BSB verse with blanks.
+          Type your try into each blank, then tap
+          <strong>Check my answers</strong>. Checking forgives articles,
+          case, and punctuation — "devil" for "the devil" checks right.
+          A wrong blank reads <strong>(not yet)</strong>, in plain words.</li>
+        <li><strong>Reveal the verse</strong> stays locked until you type
+          a try or tap <strong>Read</strong> to open the verse. Digging
+          first is the design. A right answer — or a reveal after
+          digging — opens the full verse and a <strong>thread
+          forward</strong> to trace.</li>
+        <li><strong>Read</strong> lands you on the verse in the reader;
+          the big <strong>← Back</strong> bar pinned at the bottom of
+          the screen names the worksheet and question and returns you
+          to the exact spot, answers intact. Every word in the
+          worksheet is tappable, and references become @ chips.</li>
+        <li><strong>Dig deeper</strong> prompts send you to second
+          passages and first mentions. <strong>Reflect</strong> prompts
+          save to your journal with one tap. The <strong>Answers</strong>
+          button lists every blank's answer — dig first, then check there.</li>
+        <li>Progress saves on this device, separately for each
+          worksheet. Finished questions stay checked ✓. Missed days
+          lose nothing and nothing is owed.</li>
+      </ul>
       <h3>Follow the Doctrine</h3>
       <ul>
         <li>The <strong>Doctrine</strong> tab holds the five lines:
@@ -360,7 +415,7 @@
 </aside>
 
 <footer>
-  <p>Radar for Truth — solo study edition (doctrine back fix v7).
+  <p>Radar for Truth — solo study edition (personal foundations v8).
      BSB text public domain. Strong's (1894/1890) public domain.
      Alignment: STEPBible TAHOT/TAGNT, CC BY 4.0.
      Your journal and place stay on this device.</p>
@@ -370,6 +425,7 @@
 <script src="data/lexicon.js"></script>
 <script src="data/contexts.js"></script>
 <script src="data/doctrine.js"></script>
+<script src="data/foundations.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

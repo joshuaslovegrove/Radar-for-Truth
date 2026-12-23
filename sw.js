@@ -1,4 +1,7 @@
-/* Radar for Truth — offline cache, doctrine back fix v7
+/* Radar for Truth — offline cache, personal foundations v8
+   (Piece 6: Foundations tab — 10 worksheets, dig design,
+   reveal locked; data/foundations.js joins the core).
+   Doctrine back fix v7 history:
    (Back bar fixed to the bottom of the screen on every jump
    path; it used to sit at the top of the page, off-screen
    after a Read jump scrolled to the verse — Joshua's report,
@@ -25,15 +28,17 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-doctrine-back-v7";
+const CACHE = "radar-foundations-v8";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   "data/bookmeta.js", "data/lexicon.js", "data/contexts.js", "data/doctrine.js",
+  "data/foundations.js",
   "data/books/genesis.js"
 ];
 const NETWORK_FIRST = [
   "/", "/index.html", "/styles.css", "/app.js", "/manifest.json",
-  "/data/bookmeta.js", "/data/lexicon.js", "/data/contexts.js", "/data/doctrine.js"
+  "/data/bookmeta.js", "/data/lexicon.js", "/data/contexts.js", "/data/doctrine.js",
+  "/data/foundations.js"
 ];
 function isNetworkFirst(url) {
   if (url.origin !== self.location.origin) return false;

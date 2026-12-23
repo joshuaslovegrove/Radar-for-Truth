@@ -6,6 +6,10 @@
    Piece 5: Follow the Doctrine — five lines verbatim, 20 hinge
    words, daily check-in. Anchor quotes resolve from the bundled
    BSB at runtime; data/doctrine.js stores references only.
+   Piece 6: Personal Foundations — 10 worksheets that make a
+   person dig; reveal locked until a typed try or opening the
+   verse; blanks exact BSB substrings, quotes resolved at
+   runtime from data/foundations.js references.
    Doctrine back fix v7: the Back bar is fixed to the bottom of
    the screen on every jump path — it used to sit at the top of
    the page, off-screen after a Read jump scrolled to the verse.
@@ -131,7 +135,8 @@ const els = {};
  "planRestartBtn","planRestartConfirm","planRestartText","planRestartYes",
  "planRestartNo","planListHeading","planJumpNext","planList",
  "doctrineLines","doctrineWords","doctrineWordDetail",
- "checkinText","checkinSave","checkinStatus","checkinList"].forEach(id => { els[id] = $(id); });
+ "checkinText","checkinSave","checkinStatus","checkinList",
+ "foundationsList","foundationsDetail"].forEach(id => { els[id] = $(id); });
 
 function savePlace() {
   store.set("place", { book: BOOKMETA[bookIdx].name, chapter, verse: anchorVerse });
@@ -165,12 +170,13 @@ function showView(view) {
      so this never eats a real return. */
   if (view !== "read") clearReturn();
   document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.view === view));
-  ["read", "plans", "doctrine", "search", "journal", "howto"].forEach(v => {
+  ["read", "plans", "doctrine", "foundations", "search", "journal", "howto"].forEach(v => {
     $("view-" + v).classList.toggle("hidden", v !== view);
   });
   if (view === "journal") renderJournal();
   if (view === "plans") renderPlans();
   if (view === "doctrine") renderDoctrine();
+  if (view === "foundations") renderFoundations();
 }
 document.querySelectorAll(".tab").forEach(tab => {
   tab.addEventListener("click", () => showView(tab.dataset.view));
@@ -609,11 +615,11 @@ function appendRichText(parent, text, returnLabel, returnAction) {
     chip.textContent = "@" + m[0].replace(/\s+/g, " ");
     chip.setAttribute("aria-label", "Go to " + name + " " + ch + ":" + v);
     chip.addEventListener("click", () => {
-      const stack = studyStack.slice(), origin = studyOrigin;
+      const stack = studyStack.slice(), origin = studyOrigin, sra = studyReturnAction;
       jumpToRef([idx, ch, v], {
         endV, returnLabel,
         returnAction: withScrollRestore(() => {
-          if (stack.length) { studyStack = stack; studyOrigin = origin; }
+          if (stack.length) { studyStack = stack; studyOrigin = origin; studyReturnAction = sra; }
           if (returnAction) returnAction();
         })
       });
@@ -627,10 +633,13 @@ function appendRichText(parent, text, returnLabel, returnAction) {
 /* ---------- study tree ---------- */
 let studyStack = [];
 let studyOrigin = null; /* [bookIdx, ch, v] */
+let studyReturnAction = null; /* set when opened from a worksheet:
+   CLEAR returns there instead of jumping to the origin verse */
 
-function openStudy(node, origin) {
+function openStudy(node, origin, returnAction) {
   studyStack = [node];
   studyOrigin = origin || [bookIdx, chapter, anchorVerse];
+  studyReturnAction = returnAction || null;
   showPanel();
   ensureWordIndex().then(() => { if (studyStack.length) renderPanel(); }).catch(() => {});
 }
@@ -647,7 +656,10 @@ function closePanel(clearToOrigin) {
   els.panel.classList.add("hidden");
   els.panelBackdrop.classList.add("hidden");
   const origin = studyOrigin;
+  const returnAction = studyReturnAction;
   studyStack = [];
+  studyReturnAction = null;
+  if (clearToOrigin && returnAction) { returnAction(); return; }
   if (clearToOrigin && origin) {
     if (origin[0] !== bookIdx || origin[1] !== chapter) {
       goTo(origin[0], origin[1], origin[2], { highlight: { from: origin[2], to: origin[2] } });
@@ -696,10 +708,10 @@ function refChips(refs, limit) {
   list.className = "ref-list";
   refs.slice(0, limit).forEach(r => {
     list.appendChild(chipButton(refText(r), "Go to " + refText(r), () => {
-      const stack = studyStack.slice(), origin = studyOrigin;
+      const stack = studyStack.slice(), origin = studyOrigin, sra = studyReturnAction;
       jumpToRef(r, {
         returnLabel: "study tree",
-        returnAction: withScrollRestore(() => { studyStack = stack; studyOrigin = origin; showPanel(); })
+        returnAction: withScrollRestore(() => { studyStack = stack; studyOrigin = origin; studyReturnAction = sra; showPanel(); })
       });
     }));
   });
@@ -836,10 +848,10 @@ function renderPlainWord(word) {
     list.className = "ref-list";
     list.appendChild(chipButton(refText([wi[1], wi[2], wi[3]]),
       "Go to first mention", () => {
-        const stack = studyStack.slice(), origin = studyOrigin;
+        const stack = studyStack.slice(), origin = studyOrigin, sra = studyReturnAction;
         jumpToRef([wi[1], wi[2], wi[3]], {
           returnLabel: "study tree",
-          returnAction: withScrollRestore(() => { studyStack = stack; studyOrigin = origin; showPanel(); })
+          returnAction: withScrollRestore(() => { studyStack = stack; studyOrigin = origin; studyReturnAction = sra; showPanel(); })
         });
       }));
     list.appendChild(chipButton("Search “" + base(word) + "” in the Bible", null, () => {
@@ -1491,6 +1503,578 @@ function renderDoctrine() {
     doctrineRendered = true;
   }
   renderCheckins();
+}
+
+/* ---------- Personal Foundations (Piece 6) ----------
+   Ten worksheets that make a person dig (Joshua, Dec 22, 2026).
+   Original template; scripture stored as references + blanks in
+   data/foundations.js, quotes resolved from the bundled exact
+   BSB at runtime. Reveal stays locked until a typed try or
+   opening the verse. Checking forgives articles, case, and
+   punctuation ("devil" for "the devil" checks right — his bug
+   find). Wrong blanks read "(not yet)" in plain words; no
+   placeholder glyphs in text (his other bug find). Progress,
+   typed answers, and reflect notes save on this device, per
+   worksheet. Read jumps use the pinned bottom Back bar naming
+   the worksheet and question, exact-spot return (v7 lesson). */
+const FOUNDATIONS = (window.RADAR_FOUNDATIONS || {}).worksheets || [];
+let foundationsOpenId = null;
+let foundationsShowAnswers = false;
+let foundationsLexiconsRequested = false;
+
+function foundationsProgress() { return store.get("foundations", {}); }
+function saveFoundations(p) { store.set("foundations", p); }
+function wsRecord(p, id) {
+  if (!p[id]) p[id] = { q: {}, reflect: {} };
+  if (!p[id].q) p[id].q = {};
+  if (!p[id].reflect) p[id].reflect = {};
+  return p[id];
+}
+function qRecord(rec, n) {
+  if (!rec.q[n]) rec.q[n] = { t: [], r: false, c: [], w: "", opened: false, done: false };
+  return rec.q[n];
+}
+function wsDoneCount(ws, rec) {
+  return ws.questions.reduce((sum, q, i) =>
+    sum + (rec.q[i + 1] && rec.q[i + 1].done ? 1 : 0), 0);
+}
+function normalizeAnswer(s) {
+  return String(s || "").toLowerCase().replace(/[’‘]/g, "'")
+    .replace(/[^a-z0-9' ]+/g, " ").split(/\s+/)
+    .filter(w => w && w !== "the" && w !== "a" && w !== "an").join(" ");
+}
+function blankCorrect(typed, blank) {
+  const t = normalizeAnswer(typed);
+  return t !== "" && t === normalizeAnswer(blank);
+}
+function entryForAny(tok) {
+  return resolveIn(lexiconMaps.OT, tok) || resolveIn(lexiconMaps.NT, tok);
+}
+function foundationsRefLabel(ref) {
+  return ref.book + " " + ref.ch + ":" + ref.v +
+    (ref.endV && ref.endV !== ref.v ? "–" + ref.endV : "");
+}
+function foundationsReturn(ws, qn) {
+  return {
+    label: "worksheet " + ws.n + ", question " + qn,
+    action: () => showView("foundations")
+  };
+}
+/* Rich worksheet text: @ reference chips plus every word
+   tappable into the deep-dive layer. ctx: {bookIdx, originRef,
+   returnLabel, returnAction}. Word taps open the study tree;
+   CLEAR returns to the worksheet spot (studyReturnAction). */
+function appendFoundationsText(parent, text, ctx) {
+  ctx = ctx || {};
+  const appendWords = segment => {
+    segment.split(/([A-Za-z]+(?:'[A-Za-z]+)?)/g).forEach(part => {
+      if (/^[A-Za-z]/.test(part)) {
+        const entry = ctx.bookIdx != null && ctx.bookIdx >= 0
+          ? entryFor(part, ctx.bookIdx) : entryForAny(part);
+        const b = document.createElement("button");
+        b.type = "button"; b.className = "word";
+        b.textContent = part;
+        if (entry) {
+          const star = document.createElement("span");
+          star.className = "star"; star.textContent = "*";
+          star.setAttribute("aria-hidden", "true");
+          b.appendChild(star);
+          b.setAttribute("aria-label", part + ", key word, deep dive");
+        } else {
+          b.setAttribute("aria-label", part);
+        }
+        b.addEventListener("click", () => {
+          const origin = ctx.originRef || [bookIdx, chapter, anchorVerse];
+          const back = ctx.returnAction
+            ? withScrollRestore(ctx.returnAction) : null;
+          if (entry) openStudy({ type: "entry", id: entry.id }, origin, back);
+          else openStudy({ type: "word", word: part }, origin, back);
+        });
+        parent.appendChild(b);
+      } else if (part) {
+        parent.appendChild(document.createTextNode(part));
+      }
+    });
+  };
+  let last = 0, m;
+  REF_CHIP_RE.lastIndex = 0;
+  while ((m = REF_CHIP_RE.exec(text)) !== null) {
+    const name = m[1] === "Psalms" ? "Psalm" : m[1];
+    const idx = BOOKMETA.findIndex(b => b.name === name);
+    const ch = Number(m[2]), v = Number(m[3]), endV = m[4] ? Number(m[4]) : v;
+    if (idx < 0 || ch < 1 || ch > BOOKMETA[idx].chapters) continue;
+    if (m.index > last) {
+      /* authored "@Isaiah 40:3": the chip adds its own @,
+         so do not leave a second one standing before it */
+      let before = text.slice(last, m.index);
+      if (before.endsWith("@")) before = before.slice(0, -1);
+      appendWords(before);
+    }
+    const chip = document.createElement("button");
+    chip.type = "button";
+    chip.className = "ref-chip";
+    chip.textContent = "@" + m[0].replace(/\s+/g, " ");
+    chip.setAttribute("aria-label", "Go to " + name + " " + ch + ":" + v);
+    chip.addEventListener("click", () => {
+      jumpToRef([idx, ch, v], {
+        endV,
+        returnLabel: ctx.returnLabel || "Foundations",
+        returnAction: withScrollRestore(ctx.returnAction ||
+          (() => showView("foundations")))
+      });
+    });
+    parent.appendChild(chip);
+    last = m.index + m[0].length;
+  }
+  if (last < text.length) appendWords(text.slice(last));
+}
+function foundationsVerseText(ref) {
+  const data = window.RADAR_BOOKS[ref.book];
+  if (!data) return null;
+  const verses = data.chapters[ref.ch - 1] || [];
+  const parts = [];
+  for (let v = ref.v; v <= (ref.endV || ref.v); v++) {
+    if (verses[v - 1]) parts.push(verses[v - 1]);
+  }
+  return parts.length ? parts.join(" ") : null;
+}
+function renderFoundationsList(progress) {
+  els.foundationsList.innerHTML = "";
+  FOUNDATIONS.forEach(ws => {
+    const rec = wsRecord(progress, ws.id);
+    const done = wsDoneCount(ws, rec);
+    const total = ws.questions.length;
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "btn plan-btn f-ws-btn" +
+      (foundationsOpenId === ws.id ? " selected" : "");
+    b.textContent = (done === total ? "✓ " : "") + ws.n + ". " + ws.title +
+      " — " + (done === total
+        ? "complete, " + done + " of " + total + " done"
+        : done + " of " + total + " done");
+    b.setAttribute("aria-pressed", foundationsOpenId === ws.id ? "true" : "false");
+    b.setAttribute("aria-label", "Open worksheet " + ws.n + ": " + ws.title +
+      ", " + done + " of " + total + " done");
+    b.addEventListener("click", () => openWorksheet(ws.id));
+    els.foundationsList.appendChild(b);
+  });
+}
+function updateFoundationsProgressUI(ws) {
+  renderFoundationsList(foundationsProgress());
+  const line = $("foundationsProgressLine");
+  if (line && ws) {
+    const rec = wsRecord(foundationsProgress(), ws.id);
+    const done = wsDoneCount(ws, rec), total = ws.questions.length;
+    line.textContent = done === total
+      ? "✓ Worksheet complete — " + done + " of " + total + " done. Finished work stays checked, as reinforcement."
+      : done + " of " + total + " done. Grace with setbacks — the journey always continues.";
+  }
+}
+function openWorksheet(id) {
+  foundationsOpenId = id;
+  foundationsShowAnswers = false;
+  renderFoundations();
+  const detail = els.foundationsDetail;
+  if (detail) detail.scrollIntoView({ block: "start", behavior: "auto" });
+}
+function renderFoundations() {
+  if (!foundationsLexiconsRequested) {
+    foundationsLexiconsRequested = true;
+    /* Stars arrive when the traced layers land; never re-render
+       under his fingers while he is typing an answer. */
+    Promise.allSettled([ensureLexicon("OT"), ensureLexicon("NT")]).then(() => {
+      const view = $("view-foundations");
+      const active = document.activeElement;
+      const typing = active && view && view.contains(active) &&
+        (active.tagName === "INPUT" || active.tagName === "TEXTAREA");
+      if (!typing && view && !view.classList.contains("hidden")) renderFoundations();
+    });
+  }
+  renderFoundationsList(foundationsProgress());
+  renderFoundationsDetail();
+}
+function renderFoundationsDetail() {
+  const detail = els.foundationsDetail;
+  detail.innerHTML = "";
+  const ws = FOUNDATIONS.find(w => w.id === foundationsOpenId);
+  if (!ws) {
+    const p = document.createElement("p");
+    p.className = "note";
+    p.textContent = "Tap a foundation above to open its worksheet. One at a time, at your pace — progress saves on this device.";
+    detail.appendChild(p);
+    return;
+  }
+  const progress = foundationsProgress();
+  const rec = wsRecord(progress, ws.id);
+  const card = document.createElement("div");
+  card.className = "card";
+  const h = document.createElement("h3");
+  h.className = "f-title";
+  h.textContent = ws.n + ". " + ws.title;
+  const point = document.createElement("p");
+  point.className = "f-point";
+  appendFoundationsText(point, ws.point, {
+    returnLabel: "worksheet " + ws.n,
+    returnAction: () => showView("foundations")
+  });
+  card.append(h, point);
+  ws.intro.forEach(text => {
+    const p = document.createElement("p");
+    appendFoundationsText(p, text, {
+      returnLabel: "worksheet " + ws.n,
+      returnAction: () => showView("foundations")
+    });
+    card.appendChild(p);
+  });
+  const line = document.createElement("p");
+  line.id = "foundationsProgressLine";
+  line.className = "note";
+  line.setAttribute("role", "status");
+  card.appendChild(line);
+  const answersBtn = document.createElement("button");
+  answersBtn.type = "button";
+  answersBtn.className = "btn";
+  answersBtn.textContent = foundationsShowAnswers
+    ? "Hide answers" : "Answers — dig first, then check here";
+  answersBtn.setAttribute("aria-pressed", foundationsShowAnswers ? "true" : "false");
+  answersBtn.addEventListener("click", () => {
+    foundationsShowAnswers = !foundationsShowAnswers;
+    renderFoundationsDetail();
+  });
+  card.appendChild(answersBtn);
+  if (foundationsShowAnswers) card.appendChild(renderFoundationsAnswers(ws));
+  ws.questions.forEach((q, i) => {
+    card.appendChild(renderFoundationsQuestion(ws, q, i));
+  });
+  const digHead = document.createElement("h4");
+  digHead.className = "f-section";
+  digHead.textContent = "Dig deeper";
+  card.appendChild(digHead);
+  ws.dig.forEach(text => {
+    const p = document.createElement("p");
+    appendFoundationsText(p, text, {
+      returnLabel: "worksheet " + ws.n + ", dig deeper",
+      returnAction: () => showView("foundations")
+    });
+    card.appendChild(p);
+  });
+  const reflectHead = document.createElement("h4");
+  reflectHead.className = "f-section";
+  reflectHead.textContent = "Reflect";
+  card.appendChild(reflectHead);
+  ws.reflect.forEach((text, i) => {
+    card.appendChild(renderFoundationsReflect(ws, text, i));
+  });
+  ws.closing.forEach(text => {
+    const p = document.createElement("p");
+    p.className = "f-closing";
+    appendFoundationsText(p, text, {
+      returnLabel: "worksheet " + ws.n,
+      returnAction: () => showView("foundations")
+    });
+    card.appendChild(p);
+  });
+  const nav = document.createElement("div");
+  nav.className = "chapter-nav";
+  const backBtn = document.createElement("button");
+  backBtn.type = "button"; backBtn.className = "btn";
+  backBtn.textContent = "↑ Back to the 10 foundations";
+  backBtn.addEventListener("click", () => {
+    els.foundationsList.scrollIntoView({ block: "start", behavior: "auto" });
+  });
+  nav.appendChild(backBtn);
+  const next = FOUNDATIONS.find(w => w.n === ws.n + 1);
+  if (next) {
+    const nextBtn = document.createElement("button");
+    nextBtn.type = "button"; nextBtn.className = "btn primary";
+    nextBtn.textContent = "Next foundation: " + next.title + " →";
+    nextBtn.addEventListener("click", () => openWorksheet(next.id));
+    nav.appendChild(nextBtn);
+  }
+  card.appendChild(nav);
+  detail.appendChild(card);
+  updateFoundationsProgressUI(ws);
+}
+function renderFoundationsAnswers(ws) {
+  const box = document.createElement("div");
+  box.className = "f-answers";
+  const head = document.createElement("h4");
+  head.className = "f-section";
+  head.textContent = "Answers — " + ws.title;
+  box.appendChild(head);
+  ws.questions.forEach((q, i) => {
+    if (!q.blanks) return;
+    const p = document.createElement("p");
+    const strong = document.createElement("strong");
+    strong.textContent = "Question " + (i + 1) + " · " +
+      foundationsRefLabel(q.ref) + " — ";
+    p.appendChild(strong);
+    p.appendChild(document.createTextNode(q.blanks.join("  ·  ")));
+    const full = document.createElement("span");
+    full.className = "f-answer-verse";
+    p.appendChild(full);
+    const idx = BOOKMETA.findIndex(b => b.name === q.ref.book);
+    if (idx >= 0) {
+      ensureBook(idx).then(() => {
+        const text = foundationsVerseText(q.ref);
+        if (text) full.textContent = "  “" + text + "”";
+      }).catch(() => {});
+    }
+    box.appendChild(p);
+  });
+  return box;
+}
+function renderFoundationsQuestion(ws, q, i) {
+  const n = i + 1;
+  const progress = foundationsProgress();
+  const rec = wsRecord(progress, ws.id);
+  const r = qRecord(rec, n);
+  const refIdx = q.ref ? BOOKMETA.findIndex(b => b.name === q.ref.book) : -1;
+  const ret = foundationsReturn(ws, n);
+  const ctx = {
+    bookIdx: refIdx >= 0 ? refIdx : null,
+    originRef: q.ref && refIdx >= 0 ? [refIdx, q.ref.ch, q.ref.v] : null,
+    returnLabel: ret.label,
+    returnAction: ret.action
+  };
+  const div = document.createElement("div");
+  div.className = "f-q";
+  div.id = "fq-" + ws.id + "-" + n;
+  const head = document.createElement("h4");
+  head.className = "f-q-head";
+  const headText = document.createElement("span");
+  headText.textContent = "Question " + n;
+  const mark = document.createElement("span");
+  mark.className = "f-done-mark";
+  mark.textContent = r.done ? "  ✓ done" : "";
+  head.append(headText, mark);
+  div.appendChild(head);
+  const prompt = document.createElement("p");
+  prompt.className = "f-prompt";
+  appendFoundationsText(prompt, q.prompt, ctx);
+  div.appendChild(prompt);
+  const status = document.createElement("p");
+  status.className = "note f-status";
+  status.setAttribute("role", "status");
+  const persist = () => {
+    const p = foundationsProgress();
+    const rr = qRecord(wsRecord(p, ws.id), n);
+    Object.assign(rr, r);
+    saveFoundations(p);
+  };
+  if (q.ref) {
+    const refLine = document.createElement("p");
+    refLine.className = "f-ref-line";
+    const strong = document.createElement("strong");
+    strong.textContent = foundationsRefLabel(q.ref);
+    const read = document.createElement("button");
+    read.type = "button"; read.className = "btn";
+    read.textContent = "Read " + foundationsRefLabel(q.ref);
+    read.setAttribute("aria-label",
+      "Read " + foundationsRefLabel(q.ref) + " in the reader");
+    read.addEventListener("click", () => {
+      r.opened = true;
+      persist();
+      jumpToRef([refIdx, q.ref.ch, q.ref.v], {
+        endV: q.ref.endV || q.ref.v,
+        returnLabel: ret.label,
+        returnAction: withScrollRestore(ret.action)
+      });
+    });
+    refLine.append(strong, read);
+    div.appendChild(refLine);
+  }
+  if (q.blanks) {
+    const quote = document.createElement("p");
+    quote.className = "f-quote";
+    quote.textContent = "Loading verse…";
+    const revealed = document.createElement("div");
+    revealed.className = "f-revealed" + (r.r ? "" : " hidden");
+    const inputs = [];
+    const fillQuote = () => {
+      const text = foundationsVerseText(q.ref);
+      quote.innerHTML = "";
+      if (!text) {
+        quote.textContent = "Verse text could not be loaded — check the connection; Read still tries.";
+        return;
+      }
+      quote.appendChild(document.createTextNode("“"));
+      let pos = 0;
+      q.blanks.forEach((blank, bi) => {
+        const at = text.indexOf(blank, pos);
+        if (at > pos) appendFoundationsText(quote, text.slice(pos, at), ctx);
+        const input = document.createElement("input");
+        input.type = "text";
+        input.className = "f-blank" +
+          (r.c[bi] === true ? " correct" : r.c[bi] === false ? " notyet" : "");
+        input.value = r.t[bi] || "";
+        input.autocomplete = "off";
+        input.style.width =
+          Math.min(34, Math.max(10, blank.length + 2)) + "ch";
+        input.setAttribute("aria-label",
+          "Blank " + (bi + 1) + " of question " + n);
+        input.addEventListener("input", () => {
+          r.t[bi] = input.value;
+          persist();
+        });
+        inputs[bi] = input;
+        quote.appendChild(input);
+        pos = at + blank.length;
+      });
+      if (pos < text.length) appendFoundationsText(quote, text.slice(pos), ctx);
+      quote.appendChild(document.createTextNode("”"));
+      /* revealed: full verse + thread forward + answers */
+      revealed.innerHTML = "";
+      const fullHead = document.createElement("p");
+      const fh = document.createElement("strong");
+      fh.textContent = "Full verse — " + foundationsRefLabel(q.ref) + ": ";
+      fullHead.appendChild(fh);
+      appendFoundationsText(fullHead, "“" + text + "”", ctx);
+      revealed.appendChild(fullHead);
+      if (q.thread) {
+        const thread = document.createElement("p");
+        thread.className = "f-thread";
+        appendFoundationsText(thread, q.thread, ctx);
+        revealed.appendChild(thread);
+      }
+      const ans = document.createElement("p");
+      ans.className = "note";
+      ans.textContent = "Answers: " + q.blanks.join("  ·  ");
+      revealed.appendChild(ans);
+    };
+    if (refIdx >= 0) {
+      ensureBook(refIdx).then(fillQuote).catch(fillQuote);
+    }
+    const actions = document.createElement("div");
+    actions.className = "chapter-nav";
+    const checkBtn = document.createElement("button");
+    checkBtn.type = "button"; checkBtn.className = "btn primary";
+    checkBtn.textContent = "Check my answers";
+    const revealBtn = document.createElement("button");
+    revealBtn.type = "button"; revealBtn.className = "btn";
+    revealBtn.textContent = "Reveal the verse";
+    const doReveal = () => {
+      r.r = true;
+      r.done = true;
+      persist();
+      revealed.classList.remove("hidden");
+      mark.textContent = "  ✓ done";
+      updateFoundationsProgressUI(ws);
+    };
+    checkBtn.addEventListener("click", () => {
+      const results = q.blanks.map((blank, bi) =>
+        blankCorrect(inputs[bi] ? inputs[bi].value : r.t[bi], blank));
+      r.c = results;
+      q.blanks.forEach((blank, bi) => { r.t[bi] = inputs[bi] ? inputs[bi].value : r.t[bi]; });
+      persist();
+      results.forEach((ok, bi) => {
+        if (inputs[bi]) {
+          inputs[bi].classList.toggle("correct", ok);
+          inputs[bi].classList.toggle("notyet", !ok);
+        }
+      });
+      if (results.every(Boolean)) {
+        status.textContent = "✓ Right — every blank. The full verse and thread forward are open below.";
+        doReveal();
+      } else {
+        status.textContent = results.map((ok, bi) =>
+          "Blank " + (bi + 1) + (ok ? " ✓ right" : " (not yet)")).join(". ") +
+          ". Dig again, open the verse with Read, or Reveal when you are ready.";
+      }
+    });
+    revealBtn.addEventListener("click", () => {
+      const tried = q.blanks.some((blank, bi) =>
+        String((inputs[bi] ? inputs[bi].value : r.t[bi]) || "").trim() !== "");
+      if (!tried && !r.opened && !r.r) {
+        status.textContent = "Locked until you dig: type a try in a blank, or tap Read to open the verse. Then Reveal unlocks.";
+        return;
+      }
+      status.textContent = "Revealed. Read it whole, then trace the thread forward.";
+      doReveal();
+    });
+    actions.append(checkBtn, revealBtn);
+    div.append(quote, actions, status, revealed);
+  }
+  if (q.write) {
+    const area = document.createElement("textarea");
+    area.rows = 4;
+    area.value = r.w || "";
+    area.placeholder = "Write it plain, in your own words.";
+    area.setAttribute("aria-label", "Your answer to question " + n);
+    area.addEventListener("input", () => { r.w = area.value; persist(); });
+    const saveBtn = document.createElement("button");
+    saveBtn.type = "button"; saveBtn.className = "btn primary";
+    saveBtn.textContent = "Save answer";
+    saveBtn.addEventListener("click", () => {
+      r.w = area.value;
+      if (r.w.trim()) {
+        r.done = true;
+        mark.textContent = "  ✓ done";
+        status.textContent = "Saved on this device. ✓ done";
+      } else {
+        r.done = false;
+        mark.textContent = "";
+        status.textContent = "Write something first — even one honest line.";
+      }
+      persist();
+      updateFoundationsProgressUI(ws);
+    });
+    div.append(area, saveBtn, status);
+  }
+  return div;
+}
+function renderFoundationsReflect(ws, text, i) {
+  const progress = foundationsProgress();
+  const rec = wsRecord(progress, ws.id);
+  const saved = rec.reflect[i] || { text: "", saved: false };
+  const div = document.createElement("div");
+  div.className = "f-reflect";
+  const p = document.createElement("p");
+  appendFoundationsText(p, text, {
+    returnLabel: "worksheet " + ws.n + ", reflect",
+    returnAction: () => showView("foundations")
+  });
+  const area = document.createElement("textarea");
+  area.rows = 4;
+  area.value = saved.text || "";
+  area.placeholder = "Reflect in your own words.";
+  area.setAttribute("aria-label", "Reflect prompt " + (i + 1) +
+    " for worksheet " + ws.n);
+  const status = document.createElement("p");
+  status.className = "note";
+  status.setAttribute("role", "status");
+  status.textContent = saved.saved ? "✓ Saved to your journal." : "";
+  const persistReflect = isSaved => {
+    const pr = foundationsProgress();
+    const rr = wsRecord(pr, ws.id);
+    rr.reflect[i] = { text: area.value, saved: isSaved || saved.saved };
+    saveFoundations(pr);
+  };
+  area.addEventListener("input", () => persistReflect(false));
+  const saveBtn = document.createElement("button");
+  saveBtn.type = "button"; saveBtn.className = "btn primary";
+  saveBtn.textContent = "Save reflect to journal";
+  saveBtn.addEventListener("click", () => {
+    const body = area.value.trim();
+    if (!body) {
+      status.textContent = "Write something first — even one honest line.";
+      return;
+    }
+    const entries = journalEntries();
+    entries.push({
+      id: Date.now(),
+      date: new Date().toLocaleDateString(undefined,
+        { year: "numeric", month: "long", day: "numeric" }),
+      ref: "Foundations — " + ws.title,
+      text: text + "\n" + body
+    });
+    store.set("journal", entries);
+    saved.saved = true;
+    persistReflect(true);
+    status.textContent = "✓ Saved to your journal, on this device.";
+  });
+  div.append(p, area, saveBtn, status);
+  return div;
 }
 
 /* ---------- start ---------- */

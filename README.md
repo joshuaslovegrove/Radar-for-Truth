@@ -103,10 +103,21 @@ Library live in the household version.
    its destination, on every jump path (Doctrine lines and
    hinge words, plans, search, journal/check-in @ chips, study
    tree), restoring the exact scroll spot left from.
-   Personal Foundations, Psalm 119 — later pieces
-6. How to Use, offline, journal export/import
-7. GitHub Pages live; test on a real phone
-8. Android wrapper (APK), signed, direct share
+6. Personal Foundations — done (Dec 23, 2026): ten worksheets
+   for the individual (119 questions, 81 quote questions with
+   177 blanks), an original template that makes a person dig.
+   Quotes resolved from the bundled exact BSB at runtime;
+   every blank machine-checked as an exact in-order substring.
+   Reveal locked until a typed try or opening the verse;
+   checking forgives articles, case, and punctuation. Right
+   answers earn the full verse and a thread forward; dig-deeper
+   prompts, reflect-to-journal, answers page, per-worksheet
+   progress on the device. Read jumps use the pinned bottom
+   Back bar naming the worksheet and question.
+   Psalm 119 — next piece
+7. How to Use, offline, journal export/import
+8. GitHub Pages live; test on a real phone
+9. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.
