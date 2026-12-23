@@ -1,4 +1,8 @@
-/* Radar for Truth — offline cache, psalm 119 book v9
+/* Radar for Truth — offline cache, no-star tappable v10
+   (Joshua, Dec 23 2026: the * beside key words is gone;
+   deep-dive words carry a solid underline instead, and
+   every word stays tappable).
+   Psalm 119 book v9 history:
    (Piece 7: Psalm 119 tab — Joshua's stanza book, 23 sections,
    lazy-loaded data/psalm119.js cached on first load like the
    book files; not in CORE so startup stays lean).
@@ -32,7 +36,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-psalm119-v9";
+const CACHE = "radar-no-star-v10";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   "data/bookmeta.js", "data/lexicon.js", "data/contexts.js", "data/doctrine.js",

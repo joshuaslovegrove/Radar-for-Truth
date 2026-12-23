@@ -399,10 +399,10 @@ function goTo(b, ch, verse, opts) {
   });
   ensureLexicon(meta.testament).then(() => {
     if (token !== renderToken) return;
-    if (window.RADAR_BOOKS[meta.name]) renderChapter(); /* stars arrive */
+    if (window.RADAR_BOOKS[meta.name]) renderChapter(); /* deep-dive underlines arrive */
   }).catch(() => {
     if (token !== renderToken) return;
-    els.bookNote.textContent = "The traced layer did not load, so * deep dives are paused. Reading still works — tap Book or Chapter to choose.";
+    els.bookNote.textContent = "The traced layer did not load, so deep dives are paused. Reading still works — tap Book or Chapter to choose.";
   });
 }
 function scrollToVerse(v, flash) {
@@ -443,8 +443,8 @@ function keywordChips(entries) {
   chips.appendChild(kwLabel);
   entries.forEach(e => {
     const b = document.createElement("button");
-    b.type = "button"; b.className = "chip";
-    b.textContent = e.label + " *";
+    b.type = "button"; b.className = "chip deep-word";
+    b.textContent = e.label;
     b.setAttribute("aria-label", "Deep dive: " + e.label);
     b.addEventListener("click", () => openStudy({ type: "entry", id: e.id }, [bookIdx, chapter, anchorVerse]));
     chips.appendChild(b);
@@ -498,7 +498,7 @@ function renderChapter() {
   $("prevChapter").disabled = $("prevChapter2").disabled = atStart;
   $("nextChapter").disabled = $("nextChapter2").disabled = atEnd;
   els.bookNote.textContent = lexiconLoaded[meta.testament]
-    ? "All 66 books live. Tap Book or Chapter above to choose. Every word tappable; * marks a deep dive."
+    ? "All 66 books live. Tap Book or Chapter above to choose. Every word tappable; underlined words carry a deep dive."
     : "Loading the traced layer for the " + (meta.testament === "OT" ? "Old" : "New") + " Testament… reading works meanwhile.";
   renderContext();
   els.verses.innerHTML = "";
@@ -516,13 +516,10 @@ function renderChapter() {
       if (/^[A-Za-z]/.test(part)) {
         const entry = entryFor(part, bookIdx);
         const b = document.createElement("button");
-        b.type = "button"; b.className = "word";
+        b.type = "button";
+        b.className = entry ? "word deep-word" : "word";
         b.textContent = part;
         if (entry) {
-          const star = document.createElement("span");
-          star.className = "star"; star.textContent = "*";
-          star.setAttribute("aria-hidden", "true");
-          b.appendChild(star);
           b.setAttribute("aria-label", part + ", key word, deep dive");
         } else {
           b.setAttribute("aria-label", part);
@@ -688,7 +685,7 @@ document.addEventListener("keydown", e => {
 });
 
 function nodeLabel(node) {
-  return node.type === "entry" ? byId[node.id].label + " *" : node.word;
+  return node.type === "entry" ? byId[node.id].label : node.word;
 }
 function renderPanel() {
   const node = studyStack[studyStack.length - 1];
@@ -702,9 +699,9 @@ function renderPanel() {
   else renderPlainWord(node.word);
   els.panel.scrollTop = 0;
 }
-function chipButton(text, aria, onClick) {
+function chipButton(text, aria, onClick, className) {
   const b = document.createElement("button");
-  b.type = "button"; b.className = "chip"; b.textContent = text;
+  b.type = "button"; b.className = className || "chip"; b.textContent = text;
   if (aria) b.setAttribute("aria-label", aria);
   b.addEventListener("click", onClick);
   return b;
@@ -726,7 +723,7 @@ function refChips(refs, limit) {
 
 function renderEntry(e) {
   const h = document.createElement("h2");
-  h.textContent = e.label + " *";
+  h.textContent = e.label;
   const orig = document.createElement("p");
   orig.className = "hebrew";
   orig.textContent = (e.orig
@@ -822,8 +819,8 @@ function renderEntry(e) {
     const list = document.createElement("div");
     list.className = "ref-list";
     related.forEach(id => {
-      list.appendChild(chipButton(byId[id].label + " *", "Deep dive: " + byId[id].label,
-        () => branchStudy({ type: "entry", id })));
+      list.appendChild(chipButton(byId[id].label, "Deep dive: " + byId[id].label,
+        () => branchStudy({ type: "entry", id }), "chip deep-word"));
     });
     els.panelBody.append(rh, list);
   }
@@ -1605,13 +1602,10 @@ function appendFoundationsText(parent, text, ctx) {
         const entry = ctx.bookIdx != null && ctx.bookIdx >= 0
           ? entryFor(part, ctx.bookIdx) : entryForAny(part);
         const b = document.createElement("button");
-        b.type = "button"; b.className = "word";
+        b.type = "button";
+        b.className = entry ? "word deep-word" : "word";
         b.textContent = part;
         if (entry) {
-          const star = document.createElement("span");
-          star.className = "star"; star.textContent = "*";
-          star.setAttribute("aria-hidden", "true");
-          b.appendChild(star);
           b.setAttribute("aria-label", part + ", key word, deep dive");
         } else {
           b.setAttribute("aria-label", part);
@@ -1713,7 +1707,7 @@ function openWorksheet(id) {
 function renderFoundations() {
   if (!foundationsLexiconsRequested) {
     foundationsLexiconsRequested = true;
-    /* Stars arrive when the traced layers land; never re-render
+    /* Deep-dive underlines arrive when the traced layers land; never re-render
        under his fingers while he is typing an answer. */
     Promise.allSettled([ensureLexicon("OT"), ensureLexicon("NT")]).then(() => {
       const view = $("view-foundations");
@@ -2291,7 +2285,7 @@ function renderPsalm119() {
   }
   if (!p119ExtrasRequested) {
     p119ExtrasRequested = true;
-    /* Verses and * stars arrive when Psalm + traced layers land;
+    /* Verses and deep-dive underlines arrive when Psalm + traced layers land;
        re-render once so headings fill in. No typing here, so
        nothing is disturbed under his fingers. */
     Promise.allSettled([ensureBook(PSALM_IDX), ensureLexicon("OT"),

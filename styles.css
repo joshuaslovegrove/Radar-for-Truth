@@ -103,7 +103,6 @@ main{max-width:900px; margin:0 auto; padding:0 16px 40px}
 }
 .chip:hover{border-color:var(--accent)}
 .legend{font-size:.85em; color:var(--muted)}
-.star{color:var(--accent); font-weight:bold}
 .chapter-heading{font-size:1.5em; margin:18px 0 8px}
 .verses p{margin:0 0 14px}
 .verse-num{color:var(--verse-num); font-weight:bold; font-size:.78em; vertical-align:super; margin-right:6px}
@@ -112,8 +111,15 @@ main{max-width:900px; margin:0 auto; padding:0 16px 40px}
   font:inherit; background:none; border:none; color:inherit; cursor:pointer;
   padding:2px 1px; margin:0; border-radius:6px; text-align:left;
 }
-.word:hover{text-decoration:underline; text-underline-offset:4px}
-.word .star{font-size:.8em; vertical-align:super}
+.word:hover{text-decoration-line:underline; text-decoration-style:solid;
+  text-decoration-thickness:3px; text-underline-offset:4px}
+/* Deep-dive cue is shape, never color alone: a solid underline.
+   Untraced words stay plain, but every word remains tappable. */
+.word.deep-word, .chip.deep-word, .deep-example{
+  text-decoration-line:underline; text-decoration-style:solid;
+  text-decoration-thickness:2px; text-underline-offset:4px;
+  text-decoration-color:currentColor;
+}
 textarea{
   width:100%; font:inherit; font-size:1em; padding:12px;
   border:2px solid var(--border); border-radius:10px;

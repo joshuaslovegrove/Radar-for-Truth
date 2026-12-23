@@ -21,7 +21,7 @@ with it will anchor them. Especially in this modern world.
 
 - All 66 books, exact Berean Standard Bible (BSB) text
 - Large print, dark and light
-- Every word tappable; key words and names marked *
+- Every word tappable; key words and names underlined
   for a deep dive — meaning with certainty labeled,
   first mention, counts. Untraced roots are labeled
   "not yet traced," never guessed.
@@ -126,6 +126,11 @@ Library live in the household version.
    section picker with List | Grid switch, saved place in
    the book, search covers the book text labeled
    "Psalm 119 book." Lazy-loaded; offline after first open.
+   No-star tappable v10 (Dec 23, 2026, Joshua's word): the
+   * beside key words is removed app-wide; deep-dive words
+   carry a solid underline instead (shape, never color
+   alone), untraced words stay plain, and every word
+   remains tappable.
 8. How to Use, offline, journal export/import
 9. GitHub Pages live; test on a real phone
 10. Android wrapper (APK), signed, direct share
