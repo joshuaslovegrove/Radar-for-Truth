@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radar for Truth — Genesis Reader</title>
+<meta name="description" content="Radar for Truth: a BSB Bible reader built to make a person dig. Solo study edition, Piece 1 — Genesis.">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true">◎</span>
+    <div>
+      <h1>Radar for Truth</h1>
+      <p class="tagline">Complex underneath. Simple for a reader.</p>
+    </div>
+  </div>
+  <div class="top-actions">
+    <button id="fontDown" class="btn" type="button" aria-label="Smaller text">A−</button>
+    <button id="fontUp" class="btn" type="button" aria-label="Larger text">A+</button>
+    <button id="themeToggle" class="btn" type="button" aria-pressed="true">☀ Light</button>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Main">
+  <button class="tab active" data-view="read" type="button">Read</button>
+  <button class="tab" data-view="journal" type="button">Journal</button>
+  <button class="tab" data-view="howto" type="button">How to Use</button>
+</nav>
+
+<main>
+  <section id="view-read" class="view">
+    <div class="picker card">
+      <label for="bookSelect"><strong>Book</strong></label>
+      <select id="bookSelect" aria-label="Choose a book"></select>
+      <label for="chapterSelect"><strong>Chapter</strong></label>
+      <select id="chapterSelect" aria-label="Choose a chapter"></select>
+      <div class="chapter-nav">
+        <button id="prevChapter" class="btn" type="button">← Prev</button>
+        <button id="nextChapter" class="btn" type="button">Next →</button>
+      </div>
+      <p id="bookNote" class="note" role="status"></p>
+    </div>
+
+    <article id="contextCard" class="card context" aria-label="Chapter overview"></article>
+
+    <p class="legend"><span class="star" aria-hidden="true">*</span> = key word or name with a deep dive.
+      Every word is tappable. Words without <span class="star" aria-hidden="true">*</span> say plainly if they are not yet traced.</p>
+
+    <h2 id="chapterHeading" class="chapter-heading"></h2>
+    <div id="verses" class="verses" aria-live="off"></div>
+
+    <div class="chapter-nav bottom">
+      <button id="prevChapter2" class="btn" type="button">← Prev chapter</button>
+      <button id="nextChapter2" class="btn" type="button">Next chapter →</button>
+    </div>
+  </section>
+
+  <section id="view-journal" class="view hidden">
+    <div class="card">
+      <h2>Personal journal</h2>
+      <p class="note">Saved on this device only. No account, no server.
+        If this device is lost, entries go with it — export comes in a later piece.</p>
+      <p id="journalRef" class="note"></p>
+      <label for="journalText"><strong>New entry</strong></label>
+      <textarea id="journalText" rows="6" placeholder="What did you notice? What will you dig into?"></textarea>
+      <button id="journalSave" class="btn primary" type="button">Save entry</button>
+      <p id="journalStatus" class="note" role="status"></p>
+    </div>
+    <div id="journalList"></div>
+  </section>
+
+  <section id="view-howto" class="view hidden">
+    <div class="card howto">
+      <h2>How to Use — Piece 1</h2>
+      <p><strong>What this is.</strong> The solo study edition of Radar for Truth,
+        built to make a person dig. Piece 1 is the reader: Genesis 1–50 in the
+        Berean Standard Bible (BSB), large print, dark and light.</p>
+      <h3>Reading</h3>
+      <ul>
+        <li>Pick a book and chapter at the top. Genesis is live;
+          the other 65 books are marked <em>upcoming</em> — no fake text.</li>
+        <li>Your place is saved on this device and restored when you return.</li>
+        <li><strong>A− / A+</strong> changes text size. The ☀ / ☾ button switches light and dark.</li>
+      </ul>
+      <h3>Every word tappable</h3>
+      <ul>
+        <li>Tap any word. A word with <span class="star">*</span> opens a deep dive:
+          Hebrew word, Strong's number, meaning, certainty label, first mention
+          in Genesis, and how many times it appears in Genesis.</li>
+        <li>Certainty labels: <strong>text</strong> = Genesis itself shows the sense;
+          <strong>standard</strong> = standard Strong's gloss;
+          <strong>uncertain</strong> = debated. Nothing is guessed.</li>
+        <li>A word without <span class="star">*</span> is in the starter layer's
+          <em>not yet traced</em> set. It still shows its first mention and count in Genesis.</li>
+      </ul>
+      <h3>Study tree and CLEAR</h3>
+      <ul>
+        <li>Inside a deep dive, tap a related word or a verse reference to branch deeper.
+          The trail at the top shows where you have been; <strong>← Back one</strong> steps back.</li>
+        <li><strong>CLEAR</strong> closes the study tree and returns you to the exact verse you started from.</li>
+      </ul>
+      <h3>Chapter overview</h3>
+      <p>Each Genesis chapter opens with an overview card — setting, culture note,
+        and keywords. It is labeled <em>Overview — starter layer</em> because these are
+        starter summaries, not traced data. Keyword chips open the same deep dives.</p>
+      <h3>Journal</h3>
+      <p>Dated entries, saved on this device only. The entry notes the chapter
+        you were reading. Delete removes an entry for good.</p>
+      <h3>Coming in later pieces</h3>
+      <p>All 66 books, search, @ scripture references, reading plans,
+        Follow the Doctrine, Personal Foundations, and Psalm 119.
+        Family lane, Kids Trail, and Library stay in the household version.</p>
+      <h3>Sources</h3>
+      <p>Scripture: Berean Standard Bible, public domain (bereanbible.com).
+        Word meanings: Strong's Hebrew Dictionary (1894), public domain.
+        See ATTRIBUTION.md in the repository.</p>
+    </div>
+  </section>
+</main>
+
+<div id="panelBackdrop" class="backdrop hidden"></div>
+<aside id="panel" class="panel hidden" role="dialog" aria-modal="false" aria-label="Word study">
+  <div class="panel-head">
+    <div id="panelTrail" class="trail" aria-label="Study trail"></div>
+    <div class="panel-actions">
+      <button id="panelBack" class="btn" type="button">← Back one</button>
+      <button id="panelClear" class="btn primary" type="button">CLEAR</button>
+    </div>
+  </div>
+  <div id="panelBody" class="panel-body"></div>
+</aside>
+
+<footer>
+  <p>Radar for Truth — solo study edition, Piece 1 (Genesis reader).
+     BSB text public domain. Strong's (1894) public domain.
+     Your journal and place stay on this device.</p>
+</footer>
+
+<script src="data/genesis.js"></script>
+<script src="data/lexicon.js"></script>
+<script src="data/contexts.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
