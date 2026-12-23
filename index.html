@@ -39,15 +39,25 @@
 <main>
   <section id="view-read" class="view">
     <div class="picker card">
-      <label for="bookSelect"><strong>Book</strong></label>
-      <select id="bookSelect" aria-label="Choose a book"></select>
-      <label for="chapterSelect"><strong>Chapter</strong></label>
-      <select id="chapterSelect" aria-label="Choose a chapter"></select>
+      <p id="nowReading" class="now-reading" role="status"></p>
+      <button id="bookPickerBtn" class="btn primary picker-btn" type="button"
+        aria-haspopup="true" aria-expanded="false">Book: Genesis — tap to choose</button>
+      <button id="chapterPickerBtn" class="btn picker-btn" type="button"
+        aria-haspopup="true" aria-expanded="false">Chapter: 1 — tap to choose</button>
       <div class="chapter-nav">
         <button id="prevChapter" class="btn" type="button">← Prev</button>
         <button id="nextChapter" class="btn" type="button">Next →</button>
       </div>
       <p id="bookNote" class="note" role="status"></p>
+    </div>
+
+    <div id="pickerPanel" class="card picker-panel hidden" role="dialog" aria-label="Choose book and chapter">
+      <h2 id="pickerTitle">Choose a book</h2>
+      <div id="pickerBody"></div>
+      <div class="chapter-nav picker-actions">
+        <button id="pickerBack" class="btn hidden" type="button">← Back to books</button>
+        <button id="pickerCancel" class="btn" type="button">Cancel — keep reading</button>
+      </div>
     </div>
 
     <article id="contextCard" class="card context" aria-label="Chapter overview"></article>
@@ -107,8 +117,10 @@
         dark and light.</p>
       <h3>Reading</h3>
       <ul>
-        <li>Pick any of the 66 books and a chapter at the top.
-          Prev and Next walk across book boundaries.</li>
+        <li>Tap <strong>Book</strong> at the top, tap a book, then tap a
+          chapter number. Or tap <strong>Chapter</strong> to jump within
+          the book you are reading. Nothing is disabled — all 66 books,
+          every chapter. Prev and Next walk across book boundaries.</li>
         <li>Books load one at a time so the phone stays fast.
           A book you have opened stays on the device for offline reading.</li>
         <li>Your place is saved on this device and restored when you return.</li>
@@ -197,7 +209,7 @@
 </aside>
 
 <footer>
-  <p>Radar for Truth — solo study edition, Piece 3 (all 66 books + search).
+  <p>Radar for Truth — solo study edition, Piece 3 (all 66 books + search), picker fix v2.
      BSB text public domain. Strong's (1894/1890) public domain.
      Alignment: STEPBible TAHOT/TAGNT, CC BY 4.0.
      Your journal and place stay on this device.</p>

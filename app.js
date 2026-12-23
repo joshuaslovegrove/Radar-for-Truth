@@ -113,7 +113,8 @@ let theme = store.get("theme", "dark");
 
 const $ = id => document.getElementById(id);
 const els = {};
-["bookSelect","chapterSelect","bookNote","contextCard","chapterHeading","verses",
+["bookPickerBtn","chapterPickerBtn","pickerPanel","pickerTitle","pickerBody",
+ "pickerBack","pickerCancel","nowReading","bookNote","contextCard","chapterHeading","verses",
  "panel","panelBackdrop","panelBody","panelTrail","journalRef","journalText",
  "journalList","journalStatus","themeToggle","searchInput","searchStatus",
  "searchResults","returnBar","returnBtn"].forEach(id => { els[id] = $(id); });
@@ -171,32 +172,78 @@ els.returnBtn.addEventListener("click", () => {
   if (action) action();
 });
 
-/* ---------- picker ---------- */
-["OT", "NT"].forEach(testament => {
-  const group = document.createElement("optgroup");
-  group.label = testament === "OT" ? "Old Testament" : "New Testament";
-  BOOKMETA.forEach((meta, i) => {
-    if (meta.testament !== testament) return;
-    const opt = document.createElement("option");
-    opt.value = String(i);
-    opt.textContent = meta.name;
-    group.appendChild(opt);
-  });
-  els.bookSelect.appendChild(group);
-});
-function rebuildChapterSelect() {
-  els.chapterSelect.innerHTML = "";
+/* ---------- picker: two-step big-button list (book, then chapter) ----------
+   Replaces the native <select> picker. Plain buttons, big targets,
+   current place marked with ✓ and words, never color alone.
+   No option is ever disabled: all 66 books, every chapter. */
+function updatePickerLabels() {
   const meta = BOOKMETA[bookIdx];
-  for (let i = 1; i <= meta.chapters; i++) {
-    const opt = document.createElement("option");
-    opt.value = String(i);
-    opt.textContent = meta.name + " " + i;
-    els.chapterSelect.appendChild(opt);
-  }
-  els.chapterSelect.value = String(chapter);
+  els.nowReading.textContent = "Now reading: " + meta.name + " " + chapter;
+  els.bookPickerBtn.textContent = "Book: " + meta.name + " — tap to choose";
+  els.chapterPickerBtn.textContent = "Chapter: " + chapter + " of " + meta.chapters + " — tap to choose";
 }
-els.bookSelect.addEventListener("change", () => goTo(Number(els.bookSelect.value), 1, 1, { scrollTop: true }));
-els.chapterSelect.addEventListener("change", () => goTo(bookIdx, Number(els.chapterSelect.value), 1, { scrollTop: true }));
+function closePicker() {
+  els.pickerPanel.classList.add("hidden");
+  els.bookPickerBtn.setAttribute("aria-expanded", "false");
+  els.chapterPickerBtn.setAttribute("aria-expanded", "false");
+}
+function openPicker() {
+  els.pickerPanel.classList.remove("hidden");
+  els.bookPickerBtn.setAttribute("aria-expanded", "true");
+  els.chapterPickerBtn.setAttribute("aria-expanded", "true");
+  els.pickerPanel.scrollIntoView({ block: "start", behavior: "auto" });
+}
+function pickButton(label, aria, isCurrent, onTap) {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = "pick-btn" + (isCurrent ? " current" : "");
+  b.textContent = label + (isCurrent ? " ✓ now reading" : "");
+  b.setAttribute("aria-label", aria + (isCurrent ? " (now reading)" : ""));
+  if (isCurrent) b.setAttribute("aria-current", "true");
+  b.addEventListener("click", onTap);
+  return b;
+}
+function openBookPicker() {
+  els.pickerTitle.textContent = "Choose a book";
+  els.pickerBack.classList.add("hidden");
+  els.pickerBody.innerHTML = "";
+  ["OT", "NT"].forEach(testament => {
+    const h = document.createElement("h3");
+    h.className = "picker-group";
+    h.textContent = testament === "OT" ? "Old Testament" : "New Testament";
+    els.pickerBody.appendChild(h);
+    const grid = document.createElement("div");
+    grid.className = "picker-grid books";
+    BOOKMETA.forEach((meta, i) => {
+      if (meta.testament !== testament) return;
+      grid.appendChild(pickButton(
+        meta.name + " (" + meta.chapters + (meta.chapters === 1 ? " chapter" : " chapters") + ")",
+        "Choose " + meta.name, i === bookIdx,
+        () => openChapterPicker(i)));
+    });
+    els.pickerBody.appendChild(grid);
+  });
+  openPicker();
+}
+function openChapterPicker(b) {
+  const meta = BOOKMETA[b];
+  els.pickerTitle.textContent = "Choose a chapter — " + meta.name;
+  els.pickerBack.classList.remove("hidden");
+  els.pickerBody.innerHTML = "";
+  const grid = document.createElement("div");
+  grid.className = "picker-grid chapters";
+  for (let i = 1; i <= meta.chapters; i++) {
+    grid.appendChild(pickButton(String(i), meta.name + " chapter " + i,
+      b === bookIdx && i === chapter,
+      () => { closePicker(); goTo(b, i, 1, { scrollTop: true }); }));
+  }
+  els.pickerBody.appendChild(grid);
+  openPicker();
+}
+els.bookPickerBtn.addEventListener("click", openBookPicker);
+els.chapterPickerBtn.addEventListener("click", () => openChapterPicker(bookIdx));
+els.pickerBack.addEventListener("click", openBookPicker);
+els.pickerCancel.addEventListener("click", closePicker);
 function stepChapter(delta) {
   let b = bookIdx, ch = chapter + delta;
   if (ch < 1) { if (b === 0) return; b--; ch = BOOKMETA[b].chapters; }
@@ -218,36 +265,48 @@ function goTo(b, ch, verse, opts) {
   showView("read");
   const token = ++renderToken;
   const meta = BOOKMETA[bookIdx];
-  els.bookSelect.value = String(bookIdx);
-  rebuildChapterSelect();
+  updatePickerLabels();
   els.chapterHeading.textContent = meta.name + " " + chapter;
-  if (!window.RADAR_BOOKS[meta.name]) {
+  const scrollAfterRender = () => {
+    if (opts.scrollTop) window.scrollTo({ top: 0, behavior: "auto" });
+    else if (anchorVerse > 1 || highlight) scrollToVerse(anchorVerse, true);
+  };
+  if (window.RADAR_BOOKS[meta.name]) {
+    /* render immediately with whatever is already loaded */
+    renderChapter();
+    scrollAfterRender();
+  } else {
     els.verses.innerHTML = "";
     const p = document.createElement("p");
     p.className = "note";
     p.textContent = "Loading " + meta.name + "…";
     els.verses.appendChild(p);
   }
-  const jobs = [ensureBook(bookIdx), ensureLexicon(meta.testament)];
-  Promise.all(jobs).then(() => {
+  /* Book text and traced layer load separately: a slow or failed
+     lexicon must never block or wipe the chapter being read. */
+  ensureBook(bookIdx).then(() => {
     if (token !== renderToken) return;
     renderChapter();
-    if (opts.scrollTop) window.scrollTo({ top: 0, behavior: "auto" });
-    else if (anchorVerse > 1 || highlight) scrollToVerse(anchorVerse, true);
+    scrollAfterRender();
   }).catch(() => {
     if (token !== renderToken) return;
     els.verses.innerHTML = "";
     const p = document.createElement("p");
     p.className = "note";
-    p.textContent = "Could not load " + meta.name + ". Check the connection and try again — books already opened stay available offline.";
-    els.verses.appendChild(p);
+    p.textContent = "Could not load " + meta.name + ". Check the connection and tap Try again — books already opened stay available offline.";
+    const retry = document.createElement("button");
+    retry.type = "button"; retry.className = "btn primary";
+    retry.textContent = "Try again — load " + meta.name + " " + chapter;
+    retry.addEventListener("click", () => goTo(bookIdx, chapter, anchorVerse, opts));
+    els.verses.append(p, retry);
   });
-  /* render immediately with whatever is already loaded */
-  if (window.RADAR_BOOKS[meta.name]) {
-    renderChapter();
-    if (opts.scrollTop) window.scrollTo({ top: 0, behavior: "auto" });
-    else if (anchorVerse > 1 || highlight) scrollToVerse(anchorVerse, true);
-  }
+  ensureLexicon(meta.testament).then(() => {
+    if (token !== renderToken) return;
+    if (window.RADAR_BOOKS[meta.name]) renderChapter(); /* stars arrive */
+  }).catch(() => {
+    if (token !== renderToken) return;
+    els.bookNote.textContent = "The traced layer did not load, so * deep dives are paused. Reading still works — tap Book or Chapter to choose.";
+  });
 }
 function scrollToVerse(v, flash) {
   const el = $("verse-" + v);
@@ -335,16 +394,15 @@ function renderContext() {
 function renderChapter() {
   const meta = BOOKMETA[bookIdx];
   const data = window.RADAR_BOOKS[meta.name];
-  els.bookSelect.value = String(bookIdx);
-  els.chapterSelect.value = String(chapter);
+  updatePickerLabels();
   els.chapterHeading.textContent = meta.name + " " + chapter;
   const atStart = bookIdx === 0 && chapter === 1;
   const atEnd = bookIdx === BOOKMETA.length - 1 && chapter === meta.chapters;
   $("prevChapter").disabled = $("prevChapter2").disabled = atStart;
   $("nextChapter").disabled = $("nextChapter2").disabled = atEnd;
   els.bookNote.textContent = lexiconLoaded[meta.testament]
-    ? "All 66 books live. Every word tappable; * marks a deep dive."
-    : "Loading the traced layer for the " + (meta.testament === "OT" ? "Old" : "New") + " Testament…";
+    ? "All 66 books live. Tap Book or Chapter above to choose. Every word tappable; * marks a deep dive."
+    : "Loading the traced layer for the " + (meta.testament === "OT" ? "Old" : "New") + " Testament… reading works meanwhile.";
   renderContext();
   els.verses.innerHTML = "";
   if (!data) return;
@@ -568,8 +626,10 @@ function renderEntry(e) {
   h.textContent = e.label + " *";
   const orig = document.createElement("p");
   orig.className = "hebrew";
-  orig.textContent = (e.lang === "greek" ? "Greek: " : "Hebrew: ") + e.orig +
-    "  ·  Strong's " + e.strongs + "  ·  " + (e.kind === "name" ? "name or title" : "key word");
+  orig.textContent = (e.orig
+    ? (e.lang === "greek" ? "Greek: " : "Hebrew: ") + e.orig + "  ·  "
+    : (e.lang === "greek" ? "Greek" : "Hebrew") + "  ·  ") +
+    "Strong's " + e.strongs + "  ·  " + (e.kind === "name" ? "name or title" : "key word");
   const badges = document.createElement("p");
   const cert = document.createElement("span");
   cert.className = "badge";
@@ -875,8 +935,20 @@ $("journalSave").addEventListener("click", () => {
 /* ---------- start ---------- */
 applyTheme();
 applyFont();
-rebuildChapterSelect();
+updatePickerLabels();
 goTo(bookIdx, chapter, anchorVerse, {});
 if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
-  navigator.serviceWorker.register("sw.js").catch(() => {});
+  /* Force an update check every load and reload once when a new
+     worker takes over, so a stale cached build cannot strand the
+     reader on an old picker. Guarded against reload loops. */
+  let reloadedForUpdate = false;
+  try { reloadedForUpdate = sessionStorage.getItem("radar.swReloaded") === "1"; } catch (e) {}
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (reloadedForUpdate) return;
+    try { sessionStorage.setItem("radar.swReloaded", "1"); } catch (e) {}
+    location.reload();
+  });
+  navigator.serviceWorker.register("sw.js")
+    .then(reg => reg.update())
+    .catch(() => {});
 }

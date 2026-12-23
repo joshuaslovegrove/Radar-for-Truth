@@ -53,13 +53,24 @@ main{max-width:900px; margin:0 auto; padding:0 16px 40px}
 .view{background:var(--surface); border:2px solid var(--border); border-radius:0 14px 14px 14px; padding:18px}
 .hidden{display:none !important}
 .card{background:var(--surface2); border:2px solid var(--border); border-radius:14px; padding:16px; margin-bottom:16px}
-.picker{display:flex; flex-wrap:wrap; gap:10px; align-items:center}
-.picker label{font-size:.9em}
-select{
-  font:inherit; font-size:.9em; min-height:52px; padding:8px 12px;
-  border:2px solid var(--border); border-radius:10px;
-  background:var(--bg); color:var(--text); max-width:100%;
+.picker{display:flex; flex-direction:column; gap:10px; align-items:stretch}
+.now-reading{font-weight:bold; font-size:1.05em; margin:0}
+.picker-btn{width:100%; min-height:60px; font-size:1em; text-align:left; padding:14px 18px}
+.picker-panel h2{margin:0 0 8px; font-size:1.25em}
+.picker-group{margin:16px 0 8px; font-size:1em; text-decoration:underline; text-underline-offset:5px}
+.picker-grid{display:grid; gap:10px}
+.picker-grid.books{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
+.picker-grid.chapters{grid-template-columns:repeat(auto-fill,minmax(84px,1fr))}
+.pick-btn{
+  font:inherit; font-size:.92em; min-height:58px; padding:12px 14px;
+  border:2px solid var(--border); border-radius:12px;
+  background:var(--bg); color:var(--text); cursor:pointer; text-align:left;
 }
+.picker-grid.chapters .pick-btn{text-align:center; font-size:1.1em; font-weight:bold}
+.pick-btn:hover{border-color:var(--accent)}
+.pick-btn:focus-visible{outline:4px solid var(--accent); outline-offset:2px}
+.pick-btn.current{border:4px solid var(--accent); font-weight:bold; text-decoration:underline; text-underline-offset:4px}
+.picker-actions{margin-top:18px}
 .chapter-nav{display:flex; gap:8px; flex-wrap:wrap}
 .chapter-nav.bottom{justify-content:space-between; margin-top:24px}
 .note{color:var(--muted); font-size:.85em; width:100%; margin:4px 0}

@@ -65,7 +65,13 @@ Library live in the household version.
    by book; traced layer Bible-wide (Hebrew roots OT, Greek roots NT,
    name meanings) covering about 78% of content words in each
    testament, the rest labeled not yet traced; word/phrase search
-   with first mention starred, reference search, @ reference chips
+   with first mention starred, reference search, @ reference chips.
+   Picker fix v2 (Dec 23, 2026): a phone could be stranded on a
+   stale cached build whose picker disabled every book but Genesis.
+   The picker is now plain big buttons (book list, then chapter
+   grid, nothing disabled), core files load network-first so a
+   stale capture heals itself, and a slow traced layer can no
+   longer block reading.
 4. Plans, Doctrine + Words, Personal Foundations, Psalm 119
 5. How to Use, offline, journal export/import
 6. GitHub Pages live; test on a real phone

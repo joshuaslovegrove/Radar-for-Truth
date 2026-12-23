@@ -1,14 +1,34 @@
-/* Radar for Truth — offline cache, Piece 3 (all 66 books + search).
-   Core files precached. Book files, traced lexicons, and the word
-   index are cached on first load, then work offline. */
-const CACHE = "radar-piece3-v1";
+/* Radar for Truth — offline cache, Piece 3 picker fix v2.
+   Why v2: the old cache-first worker could strand a phone on a
+   stale or mixed build (old picker with other books disabled),
+   because precaching could capture HTTP-cached files and then
+   serve them forever. Now:
+   - precache bypasses the HTTP cache (cache: "reload"),
+   - core app files are network-first with cache fallback,
+     so a stale capture heals itself on the next online load,
+   - big data files (books, traced lexicons, word index) stay
+     cache-first once loaded, for fast offline reading. */
+const CACHE = "radar-piece3-v2-pickerfix";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   "data/bookmeta.js", "data/lexicon.js", "data/contexts.js",
   "data/books/genesis.js"
 ];
+const NETWORK_FIRST = [
+  "/", "/index.html", "/styles.css", "/app.js", "/manifest.json",
+  "/data/bookmeta.js", "/data/lexicon.js", "/data/contexts.js"
+];
+function isNetworkFirst(url) {
+  if (url.origin !== self.location.origin) return false;
+  const path = url.pathname;
+  return NETWORK_FIRST.some(p => path === p || path.endsWith(p));
+}
 self.addEventListener("install", e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
+  e.waitUntil(
+    caches.open(CACHE)
+      .then(c => c.addAll(CORE.map(u => new Request(u, { cache: "reload" }))))
+      .then(() => self.skipWaiting())
+  );
 });
 self.addEventListener("activate", e => {
   e.waitUntil(caches.keys().then(keys =>
@@ -17,9 +37,24 @@ self.addEventListener("activate", e => {
 });
 self.addEventListener("fetch", e => {
   if (e.request.method !== "GET") return;
+  const url = new URL(e.request.url);
+  if (url.origin !== self.location.origin) return;
+  if (isNetworkFirst(url) || e.request.mode === "navigate") {
+    e.respondWith(
+      fetch(e.request.url, { cache: "no-cache" }).then(res => {
+        if (res.ok) {
+          const copy = res.clone();
+          caches.open(CACHE).then(c => c.put(e.request, copy));
+        }
+        return res;
+      }).catch(() => caches.match(e.request, { ignoreSearch: true })
+        .then(hit => hit || caches.match("index.html")))
+    );
+    return;
+  }
   e.respondWith(
     caches.match(e.request).then(hit => hit || fetch(e.request).then(res => {
-      if (res.ok && new URL(e.request.url).origin === self.location.origin) {
+      if (res.ok) {
         const copy = res.clone();
         caches.open(CACHE).then(c => c.put(e.request, copy));
       }
