@@ -60,7 +60,12 @@ Library live in the household version.
    (Dec 23, 2026): 831 traced entries (489 roots, 342 names) under
    Genesis; about 77% of Genesis content words carry a deep dive,
    the rest labeled not yet traced
-3. All 66 books + search + @ references
+3. All 66 books + search + @ references — done (Dec 23, 2026):
+   66 books / 1,189 chapters / 31,102 verses exact BSB, loaded book
+   by book; traced layer Bible-wide (Hebrew roots OT, Greek roots NT,
+   name meanings) covering about 78% of content words in each
+   testament, the rest labeled not yet traced; word/phrase search
+   with first mention starred, reference search, @ reference chips
 4. Plans, Doctrine + Words, Personal Foundations, Psalm 119
 5. How to Use, offline, journal export/import
 6. GitHub Pages live; test on a real phone
@@ -72,8 +77,9 @@ Nothing called done until the reader's side verifies it.
 ## Text
 
 Scripture text: Berean Standard Bible (BSB), public domain.
-Word meanings: Strong's Hebrew Dictionary (1894), public domain.
-Traced-layer alignment: STEPBible TAHOT, Tyndale House /
+Word meanings: Strong's Hebrew (1894) and Greek (1890) dictionaries,
+public domain. Traced-layer alignment: STEPBible TAHOT/TAGNT,
+Tyndale House /
 STEPBible.org, CC BY 4.0. See ATTRIBUTION.md.
 Open domain only. Personal data never leaves the device.
 

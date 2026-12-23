@@ -1,73 +1,95 @@
 "use strict";
-/* Radar for Truth — standalone reader (Genesis).
-   Piece 1: reader. Piece 2: Deeper traced layer (roots + names).
-   Static, no server. Journal + place + theme in localStorage. */
+/* Radar for Truth — standalone reader, solo study edition.
+   Piece 1: Genesis reader. Piece 2: Deeper traced layer.
+   Piece 3: all 66 books + search + @ references.
+   Static, no server. Books and traced lexicons load on demand
+   and cache on the device. Journal + place + theme in localStorage. */
 
-const BOOKS = [
-  ["Genesis",50],["Exodus",40],["Leviticus",27],["Numbers",36],["Deuteronomy",34],
-  ["Joshua",24],["Judges",21],["Ruth",4],["1 Samuel",31],["2 Samuel",24],
-  ["1 Kings",22],["2 Kings",25],["1 Chronicles",29],["2 Chronicles",36],
-  ["Ezra",10],["Nehemiah",13],["Esther",10],["Job",42],["Psalms",150],
-  ["Proverbs",31],["Ecclesiastes",12],["Song of Solomon",8],["Isaiah",66],
-  ["Jeremiah",52],["Lamentations",5],["Ezekiel",48],["Daniel",12],["Hosea",14],
-  ["Joel",3],["Amos",9],["Obadiah",1],["Jonah",4],["Micah",7],["Nahum",3],
-  ["Habakkuk",3],["Zephaniah",3],["Haggai",2],["Zechariah",14],["Malachi",4],
-  ["Matthew",28],["Mark",16],["Luke",24],["John",21],["Acts",28],["Romans",16],
-  ["1 Corinthians",16],["2 Corinthians",13],["Galatians",6],["Ephesians",6],
-  ["Philippians",4],["Colossians",4],["1 Thessalonians",5],["2 Thessalonians",3],
-  ["1 Timothy",6],["2 Timothy",4],["Titus",3],["Philemon",1],["Hebrews",13],
-  ["James",5],["1 Peter",5],["2 Peter",3],["1 John",5],["2 John",1],["3 John",1],
-  ["Jude",1],["Revelation",22]
-];
+const BOOKMETA = window.RADAR_BOOKMETA || [];
+const STARTER = window.RADAR_LEXICON || [];       /* hand-traced, Genesis scope */
+const CONTEXTS = window.RADAR_CONTEXTS || [];     /* Genesis chapter cards */
+window.RADAR_BOOKS = window.RADAR_BOOKS || {};
 
-const GENESIS = window.RADAR_GENESIS;
-const LEXICON = window.RADAR_LEXICON || [];       /* starter layer */
-const DEEPER = window.RADAR_DEEPER || [];         /* Piece 2 traced layer */
-const CONTEXTS = window.RADAR_CONTEXTS || [];
-const ALL_ENTRIES = LEXICON.concat(DEEPER);
+const STOP = new Set(("the and of to in he she it was were is are be been being a an for with that this these those i you we they his her their my your our him them me us who whom which what when where there here then than so as at by on from into out up down over under after before between through against about upon among within without toward towards unto not no nor but or if because while until since though yet also very much many more most other another same such only own again further once all any both each few some can will would shall should may might must do does did done have has had having s am could why its o").split(" "));
+const TOKEN_RE = /[A-Za-z]+(?:'[A-Za-z]+)?/g;
+const base = t => t.toLowerCase().replace(/'s$/, "").replace(/'$/, "");
+const bareForm = t => t.replace(/'s$/, "").replace(/'$/, "");
+
+/* ---------- entries ---------- */
 const byId = {};
-ALL_ENTRIES.forEach(e => { byId[e.id] = e; });
-
-/* form -> entry. Names are case-sensitive (LORD YHWH vs Lord Adonai
-   vs lowercase lord, a human master); keywords match any case. */
-const formMap = {};
-const exactMap = {};
-ALL_ENTRIES.forEach(e => {
-  e.forms.forEach(f => {
-    if (e.kind === "name") exactMap[f] = e;
-    else formMap[f.toLowerCase()] = e;
-  });
-});
-function entryForToken(token) {
-  if (exactMap[token]) return exactMap[token];
-  const bare = token.replace(/'s$/, "").replace(/'$/, "");
-  if (exactMap[bare]) return exactMap[bare];
-  return formMap[bare.toLowerCase()] || null;
-}
-
-/* Word index over Genesis: counts + first mention + refs, per form. */
-const wordIndex = {};   /* lower form -> {count, first:{ch,v}, refs:[...]} */
-const entryIndex = {};  /* entry id -> {count, first, refs} */
-function indexToken(token, ch, v) {
-  const key = token.toLowerCase().replace(/'s$/, "").replace(/'$/, "");
-  if (!key) return;
-  if (!wordIndex[key]) wordIndex[key] = { count: 0, first: { ch, v }, refs: [] };
-  const w = wordIndex[key];
-  w.count++;
-  if (w.refs.length < 60 && !w.refs.some(r => r.ch === ch && r.v === v)) w.refs.push({ ch, v });
-  const e = entryForToken(token);
-  if (e) {
-    if (!entryIndex[e.id]) entryIndex[e.id] = { count: 0, first: { ch, v }, refs: [] };
-    const x = entryIndex[e.id];
-    x.count++;
-    if (x.refs.length < 600 && !x.refs.some(r => r.ch === ch && r.v === v)) x.refs.push({ ch, v });
+function parseRefs(e) {
+  if (typeof e.refs === "string") {
+    e.refs = e.refs ? e.refs.split(" ").map(s => s.split(".").map(Number)) : [];
   }
+  if (!e.refs) e.refs = [];
 }
-GENESIS.chapters.forEach((verses, ci) => {
-  verses.forEach((text, vi) => {
-    (text.match(/[A-Za-z]+(?:'[A-Za-z]+)?/g) || []).forEach(t => indexToken(t, ci + 1, vi + 1));
+STARTER.forEach(e => { parseRefs(e); byId[e.id] = e; });
+
+const lexiconLoaded = { OT: false, NT: false };
+const lexiconMaps = { OT: null, NT: null };
+function buildMaps(entries) {
+  const exact = {}, form = {};
+  entries.forEach(e => e.forms.forEach(f => {
+    if (e.kind === "name") { if (!exact[f]) exact[f] = e; }
+    else if (!form[f.toLowerCase()]) form[f.toLowerCase()] = e;
+  }));
+  return { exact, form };
+}
+const starterMaps = buildMaps(STARTER);
+function resolveIn(maps, tok) {
+  if (!maps) return null;
+  if (maps.exact[tok]) return maps.exact[tok];
+  const bare = bareForm(tok);
+  if (maps.exact[bare]) return maps.exact[bare];
+  return maps.form[base(tok)] || null;
+}
+function entryFor(tok, bookIdx) {
+  const meta = BOOKMETA[bookIdx];
+  if (!meta) return null;
+  if (meta.name === "Genesis") {
+    return resolveIn(starterMaps, tok) || resolveIn(lexiconMaps.OT, tok);
+  }
+  return resolveIn(lexiconMaps[meta.testament], tok);
+}
+
+/* ---------- lazy loading ---------- */
+const scriptCache = {};
+function loadScript(src) {
+  if (scriptCache[src]) return scriptCache[src];
+  scriptCache[src] = new Promise((resolve, reject) => {
+    const s = document.createElement("script");
+    s.src = src;
+    s.onload = () => resolve();
+    s.onerror = () => { delete scriptCache[src]; reject(new Error("load failed: " + src)); };
+    document.head.appendChild(s);
   });
-});
+  return scriptCache[src];
+}
+function ensureBook(bookIdx) {
+  const meta = BOOKMETA[bookIdx];
+  if (window.RADAR_BOOKS[meta.name]) return Promise.resolve();
+  return loadScript("data/books/" + meta.slug + ".js");
+}
+function ensureLexicon(testament) {
+  if (lexiconLoaded[testament]) return Promise.resolve();
+  return loadScript("data/lexicon-" + testament.toLowerCase() + ".js").then(() => {
+    const entries = window["RADAR_LEXICON_" + testament] || [];
+    entries.forEach(e => {
+      parseRefs(e);
+      e.scope = testament;
+      e.lang = testament === "OT" ? "hebrew" : "greek";
+      if (!e.layer) e.layer = "traced";
+      byId[e.id] = e;
+    });
+    lexiconMaps[testament] = buildMaps(entries);
+    lexiconLoaded[testament] = true;
+  });
+}
+let wordIndex = null;
+function ensureWordIndex() {
+  if (wordIndex) return Promise.resolve();
+  return loadScript("data/wordindex.js").then(() => { wordIndex = window.RADAR_WORDINDEX || {}; });
+}
 
 /* ---------- state ---------- */
 const store = {
@@ -77,8 +99,15 @@ const store = {
   },
   set(k, v) { try { localStorage.setItem("radar." + k, JSON.stringify(v)); } catch (e) {} }
 };
-let chapter = Math.min(50, Math.max(1, store.get("place", { chapter: 1 }).chapter || 1));
-let anchorVerse = store.get("place", {}).verse || 1;
+let place = store.get("place", {});
+let bookIdx = 0;
+if (place.book) {
+  const i = BOOKMETA.findIndex(b => b.name === place.book);
+  if (i >= 0) bookIdx = i;
+}
+let chapter = Math.min(BOOKMETA[bookIdx].chapters, Math.max(1, place.chapter || 1));
+let anchorVerse = place.verse || 1;
+let highlight = null; /* {from, to} verse range in current chapter */
 let fontScale = store.get("fontScale", 1);
 let theme = store.get("theme", "dark");
 
@@ -86,7 +115,17 @@ const $ = id => document.getElementById(id);
 const els = {};
 ["bookSelect","chapterSelect","bookNote","contextCard","chapterHeading","verses",
  "panel","panelBackdrop","panelBody","panelTrail","journalRef","journalText",
- "journalList","journalStatus","themeToggle"].forEach(id => { els[id] = $(id); });
+ "journalList","journalStatus","themeToggle","searchInput","searchStatus",
+ "searchResults","returnBar","returnBtn"].forEach(id => { els[id] = $(id); });
+
+function savePlace() {
+  store.set("place", { book: BOOKMETA[bookIdx].name, chapter, verse: anchorVerse });
+}
+function refText(r) {
+  /* r = [bookIdx, ch, v] */
+  return BOOKMETA[r[0]].name + " " + r[1] + ":" + r[2];
+}
+function cmpRef(a, b) { return a[0] - b[0] || a[1] - b[1] || a[2] - b[2]; }
 
 function applyTheme() {
   document.documentElement.dataset.theme = theme;
@@ -104,95 +143,223 @@ $("fontUp").addEventListener("click", () => { fontScale += 0.1; applyFont(); });
 $("fontDown").addEventListener("click", () => { fontScale -= 0.1; applyFont(); });
 
 /* ---------- tabs ---------- */
-document.querySelectorAll(".tab").forEach(tab => {
-  tab.addEventListener("click", () => {
-    document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t === tab));
-    ["read","journal","howto"].forEach(v => {
-      $("view-" + v).classList.toggle("hidden", v !== tab.dataset.view);
-    });
-    if (tab.dataset.view === "journal") renderJournal();
+function showView(view) {
+  document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.view === view));
+  ["read", "search", "journal", "howto"].forEach(v => {
+    $("view-" + v).classList.toggle("hidden", v !== view);
   });
+  if (view === "journal") renderJournal();
+}
+document.querySelectorAll(".tab").forEach(tab => {
+  tab.addEventListener("click", () => showView(tab.dataset.view));
+});
+
+/* ---------- return bar (Back to search / journal / study) ---------- */
+let returnAction = null;
+function setReturn(label, action) {
+  returnAction = action;
+  els.returnBtn.textContent = "← Back to " + label;
+  els.returnBar.classList.remove("hidden");
+}
+function clearReturn() {
+  returnAction = null;
+  els.returnBar.classList.add("hidden");
+}
+els.returnBtn.addEventListener("click", () => {
+  const action = returnAction;
+  clearReturn();
+  if (action) action();
 });
 
 /* ---------- picker ---------- */
-BOOKS.forEach(([name, chapters], i) => {
-  const opt = document.createElement("option");
-  opt.value = name;
-  opt.textContent = i === 0 ? name + " — live" : name + " — upcoming";
-  opt.disabled = i !== 0;
-  els.bookSelect.appendChild(opt);
+["OT", "NT"].forEach(testament => {
+  const group = document.createElement("optgroup");
+  group.label = testament === "OT" ? "Old Testament" : "New Testament";
+  BOOKMETA.forEach((meta, i) => {
+    if (meta.testament !== testament) return;
+    const opt = document.createElement("option");
+    opt.value = String(i);
+    opt.textContent = meta.name;
+    group.appendChild(opt);
+  });
+  els.bookSelect.appendChild(group);
 });
-els.bookSelect.value = "Genesis";
-els.bookNote.textContent = "Piece 2: Genesis is live with the deeper traced layer. The other 65 books are upcoming — marked plainly, no fake text.";
-for (let i = 1; i <= 50; i++) {
-  const opt = document.createElement("option");
-  opt.value = i; opt.textContent = "Genesis " + i;
-  els.chapterSelect.appendChild(opt);
+function rebuildChapterSelect() {
+  els.chapterSelect.innerHTML = "";
+  const meta = BOOKMETA[bookIdx];
+  for (let i = 1; i <= meta.chapters; i++) {
+    const opt = document.createElement("option");
+    opt.value = String(i);
+    opt.textContent = meta.name + " " + i;
+    els.chapterSelect.appendChild(opt);
+  }
+  els.chapterSelect.value = String(chapter);
 }
-els.chapterSelect.addEventListener("change", () => goChapter(Number(els.chapterSelect.value), 1, true));
-["prevChapter","prevChapter2"].forEach(id => $(id).addEventListener("click", () => goChapter(chapter - 1, 1, true)));
-["nextChapter","nextChapter2"].forEach(id => $(id).addEventListener("click", () => goChapter(chapter + 1, 1, true)));
+els.bookSelect.addEventListener("change", () => goTo(Number(els.bookSelect.value), 1, 1, { scrollTop: true }));
+els.chapterSelect.addEventListener("change", () => goTo(bookIdx, Number(els.chapterSelect.value), 1, { scrollTop: true }));
+function stepChapter(delta) {
+  let b = bookIdx, ch = chapter + delta;
+  if (ch < 1) { if (b === 0) return; b--; ch = BOOKMETA[b].chapters; }
+  if (ch > BOOKMETA[b].chapters) { if (b === BOOKMETA.length - 1) return; b++; ch = 1; }
+  goTo(b, ch, 1, { scrollTop: true });
+}
+["prevChapter", "prevChapter2"].forEach(id => $(id).addEventListener("click", () => stepChapter(-1)));
+["nextChapter", "nextChapter2"].forEach(id => $(id).addEventListener("click", () => stepChapter(1)));
 
-function savePlace() { store.set("place", { chapter, verse: anchorVerse }); }
-
-function goChapter(ch, verse, scrollTop) {
-  chapter = Math.min(50, Math.max(1, ch));
+/* ---------- navigation ---------- */
+let renderToken = 0;
+function goTo(b, ch, verse, opts) {
+  opts = opts || {};
+  bookIdx = Math.min(BOOKMETA.length - 1, Math.max(0, b));
+  chapter = Math.min(BOOKMETA[bookIdx].chapters, Math.max(1, ch));
   anchorVerse = verse || 1;
+  highlight = opts.highlight || null;
   savePlace();
-  renderChapter();
-  if (scrollTop) window.scrollTo({ top: 0, behavior: "auto" });
+  showView("read");
+  const token = ++renderToken;
+  const meta = BOOKMETA[bookIdx];
+  els.bookSelect.value = String(bookIdx);
+  rebuildChapterSelect();
+  els.chapterHeading.textContent = meta.name + " " + chapter;
+  if (!window.RADAR_BOOKS[meta.name]) {
+    els.verses.innerHTML = "";
+    const p = document.createElement("p");
+    p.className = "note";
+    p.textContent = "Loading " + meta.name + "…";
+    els.verses.appendChild(p);
+  }
+  const jobs = [ensureBook(bookIdx), ensureLexicon(meta.testament)];
+  Promise.all(jobs).then(() => {
+    if (token !== renderToken) return;
+    renderChapter();
+    if (opts.scrollTop) window.scrollTo({ top: 0, behavior: "auto" });
+    else if (anchorVerse > 1 || highlight) scrollToVerse(anchorVerse, true);
+  }).catch(() => {
+    if (token !== renderToken) return;
+    els.verses.innerHTML = "";
+    const p = document.createElement("p");
+    p.className = "note";
+    p.textContent = "Could not load " + meta.name + ". Check the connection and try again — books already opened stay available offline.";
+    els.verses.appendChild(p);
+  });
+  /* render immediately with whatever is already loaded */
+  if (window.RADAR_BOOKS[meta.name]) {
+    renderChapter();
+    if (opts.scrollTop) window.scrollTo({ top: 0, behavior: "auto" });
+    else if (anchorVerse > 1 || highlight) scrollToVerse(anchorVerse, true);
+  }
+}
+function scrollToVerse(v, flash) {
+  const el = $("verse-" + v);
+  if (!el) return;
+  el.scrollIntoView({ block: "center", behavior: "auto" });
+  if (flash) {
+    el.classList.add("flash");
+    setTimeout(() => el.classList.remove("flash"), 2600);
+  }
+}
+function jumpToRef(r, opts) {
+  /* r = [bookIdx, ch, v]; opts: {endV, returnLabel, returnAction} */
+  closePanel(false);
+  if (opts && opts.returnLabel) setReturn(opts.returnLabel, opts.returnAction);
+  goTo(r[0], r[1], r[2], { highlight: { from: r[2], to: (opts && opts.endV) || r[2] } });
 }
 
-/* ---------- reader ---------- */
-function renderContext() {
-  const ctx = CONTEXTS[chapter - 1];
-  els.contextCard.innerHTML = "";
-  if (!ctx) return;
-  const label = document.createElement("span");
-  label.className = "label"; label.textContent = ctx.label;
-  const h = document.createElement("h2");
-  h.textContent = "Genesis " + chapter + " — " + ctx.title;
-  const setting = document.createElement("p");
-  setting.innerHTML = "<strong>Setting:</strong> ";
-  setting.appendChild(document.createTextNode(ctx.setting));
-  const culture = document.createElement("p");
-  culture.innerHTML = "<strong>Culture note:</strong> ";
-  culture.appendChild(document.createTextNode(ctx.culture));
+/* ---------- chapter card ---------- */
+function topKeywords(book, ch) {
+  const data = window.RADAR_BOOKS[book.name];
+  if (!data || !lexiconLoaded[book.testament]) return [];
+  const freq = {};
+  (data.chapters[ch - 1] || []).forEach(text => {
+    (text.match(TOKEN_RE) || []).forEach(tok => {
+      if (STOP.has(base(tok))) return;
+      const e = entryFor(tok, bookIdx);
+      if (e) freq[e.id] = (freq[e.id] || 0) + 1;
+    });
+  });
+  return Object.entries(freq).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([id]) => byId[id]).filter(Boolean);
+}
+function keywordChips(entries) {
   const chips = document.createElement("div");
   chips.className = "chips";
   const kwLabel = document.createElement("strong");
   kwLabel.textContent = "Keywords:";
   chips.appendChild(kwLabel);
-  ctx.keywords.forEach(id => {
-    const e = byId[id]; if (!e) return;
+  entries.forEach(e => {
     const b = document.createElement("button");
     b.type = "button"; b.className = "chip";
     b.textContent = e.label + " *";
     b.setAttribute("aria-label", "Deep dive: " + e.label);
-    b.addEventListener("click", () => openStudy({ type: "entry", id }, { ch: chapter, v: anchorVerse }));
+    b.addEventListener("click", () => openStudy({ type: "entry", id: e.id }, [bookIdx, chapter, anchorVerse]));
     chips.appendChild(b);
   });
-  els.contextCard.append(label, h, setting, culture, chips);
+  return chips;
+}
+function labeledPara(label, text) {
+  const p = document.createElement("p");
+  const strong = document.createElement("strong");
+  strong.textContent = label + " ";
+  p.appendChild(strong);
+  appendRichText(p, text, "chapter overview", () => showView("read"));
+  return p;
+}
+function renderContext() {
+  const meta = BOOKMETA[bookIdx];
+  els.contextCard.innerHTML = "";
+  if (meta.name === "Genesis" && CONTEXTS[chapter - 1]) {
+    const ctx = CONTEXTS[chapter - 1];
+    const label = document.createElement("span");
+    label.className = "label"; label.textContent = ctx.label;
+    const h = document.createElement("h2");
+    h.textContent = "Genesis " + chapter + " — " + ctx.title;
+    els.contextCard.append(label, h,
+      labeledPara("Setting:", ctx.setting),
+      labeledPara("Culture note:", ctx.culture));
+    const entries = ctx.keywords.map(id => byId[id]).filter(Boolean);
+    if (entries.length) els.contextCard.appendChild(keywordChips(entries));
+    return;
+  }
+  const label = document.createElement("span");
+  label.className = "label"; label.textContent = "Overview";
+  const h = document.createElement("h2");
+  h.textContent = meta.name + " " + chapter + " — " + meta.group;
+  els.contextCard.append(label, h,
+    labeledPara("Setting:", meta.setting),
+    labeledPara("Author:", meta.author),
+    labeledPara("Watch:", meta.watch));
+  const entries = topKeywords(meta, chapter);
+  if (entries.length) els.contextCard.appendChild(keywordChips(entries));
 }
 
+/* ---------- reader ---------- */
 function renderChapter() {
+  const meta = BOOKMETA[bookIdx];
+  const data = window.RADAR_BOOKS[meta.name];
+  els.bookSelect.value = String(bookIdx);
   els.chapterSelect.value = String(chapter);
-  els.chapterHeading.textContent = "Genesis " + chapter;
-  $("prevChapter").disabled = $("prevChapter2").disabled = chapter <= 1;
-  $("nextChapter").disabled = $("nextChapter2").disabled = chapter >= 50;
+  els.chapterHeading.textContent = meta.name + " " + chapter;
+  const atStart = bookIdx === 0 && chapter === 1;
+  const atEnd = bookIdx === BOOKMETA.length - 1 && chapter === meta.chapters;
+  $("prevChapter").disabled = $("prevChapter2").disabled = atStart;
+  $("nextChapter").disabled = $("nextChapter2").disabled = atEnd;
+  els.bookNote.textContent = lexiconLoaded[meta.testament]
+    ? "All 66 books live. Every word tappable; * marks a deep dive."
+    : "Loading the traced layer for the " + (meta.testament === "OT" ? "Old" : "New") + " Testament…";
   renderContext();
   els.verses.innerHTML = "";
-  GENESIS.chapters[chapter - 1].forEach((text, vi) => {
+  if (!data) return;
+  (data.chapters[chapter - 1] || []).forEach((text, vi) => {
     const v = vi + 1;
     const p = document.createElement("p");
     p.className = "verse"; p.id = "verse-" + v;
+    if (highlight && v >= highlight.from && v <= highlight.to) p.classList.add("flash");
     const num = document.createElement("span");
     num.className = "verse-num"; num.textContent = v;
     num.setAttribute("aria-label", "Verse " + v);
     p.appendChild(num);
     text.split(/([A-Za-z]+(?:'[A-Za-z]+)?)/g).forEach(part => {
       if (/^[A-Za-z]/.test(part)) {
-        const entry = entryForToken(part);
+        const entry = entryFor(part, bookIdx);
         const b = document.createElement("button");
         b.type = "button"; b.className = "word";
         b.textContent = part;
@@ -207,8 +374,8 @@ function renderChapter() {
         }
         b.addEventListener("click", () => {
           anchorVerse = v; savePlace();
-          if (entry) openStudy({ type: "entry", id: entry.id }, { ch: chapter, v });
-          else openStudy({ type: "word", word: part }, { ch: chapter, v });
+          if (entry) openStudy({ type: "entry", id: entry.id }, [bookIdx, chapter, v]);
+          else openStudy({ type: "word", word: part }, [bookIdx, chapter, v]);
         });
         p.appendChild(b);
       } else if (part) {
@@ -217,19 +384,112 @@ function renderChapter() {
     });
     els.verses.appendChild(p);
   });
-  els.journalRef.textContent = "Reading: Genesis " + chapter + " (entries note the chapter).";
+  els.journalRef.textContent = "Reading: " + meta.name + " " + chapter + " (entries note the chapter).";
+}
+
+/* ---------- @ reference chips in plain text ---------- */
+const ABBREV = {
+  gen: "Genesis", exod: "Exodus", exo: "Exodus", lev: "Leviticus", num: "Numbers",
+  deut: "Deuteronomy", deu: "Deuteronomy", josh: "Joshua", jos: "Joshua",
+  judg: "Judges", jdg: "Judges", rut: "Ruth",
+  "1sam": "1 Samuel", "1sa": "1 Samuel", "2sam": "2 Samuel", "2sa": "2 Samuel",
+  "1kgs": "1 Kings", "1ki": "1 Kings", "2kgs": "2 Kings", "2ki": "2 Kings",
+  "1chr": "1 Chronicles", "1ch": "1 Chronicles", "2chr": "2 Chronicles", "2ch": "2 Chronicles",
+  ezr: "Ezra", neh: "Nehemiah", esth: "Esther", est: "Esther",
+  ps: "Psalm", psa: "Psalm", psalms: "Psalm", prov: "Proverbs", pro: "Proverbs",
+  eccl: "Ecclesiastes", ecc: "Ecclesiastes", song: "Song of Solomon", sng: "Song of Solomon",
+  isa: "Isaiah", jer: "Jeremiah", lam: "Lamentations", ezek: "Ezekiel", eze: "Ezekiel",
+  dan: "Daniel", hos: "Hosea", jol: "Joel", amo: "Amos", obad: "Obadiah", oba: "Obadiah",
+  jon: "Jonah", mic: "Micah", nah: "Nahum", hab: "Habakkuk", zeph: "Zephaniah", zep: "Zephaniah",
+  hag: "Haggai", zech: "Zechariah", zec: "Zechariah", mal: "Malachi",
+  matt: "Matthew", mat: "Matthew", mrk: "Mark", luk: "Luke", jhn: "John",
+  act: "Acts", rom: "Romans",
+  "1cor": "1 Corinthians", "1co": "1 Corinthians", "2cor": "2 Corinthians", "2co": "2 Corinthians",
+  gal: "Galatians", eph: "Ephesians", phil: "Philippians", php: "Philippians", col: "Colossians",
+  "1thess": "1 Thessalonians", "1th": "1 Thessalonians", "2thess": "2 Thessalonians", "2th": "2 Thessalonians",
+  "1tim": "1 Timothy", "1ti": "1 Timothy", "2tim": "2 Timothy", "2ti": "2 Timothy",
+  tit: "Titus", philem: "Philemon", phm: "Philemon", heb: "Hebrews", jas: "James",
+  "1pet": "1 Peter", "1pe": "1 Peter", "2pet": "2 Peter", "2pe": "2 Peter",
+  "1jn": "1 John", "2jn": "2 John", "3jn": "3 John", jud: "Jude", rev: "Revelation"
+};
+const BOOK_KEYS = [];
+BOOKMETA.forEach((meta, i) => {
+  BOOK_KEYS.push({ key: meta.name.toLowerCase(), idx: i });
+  BOOK_KEYS.push({ key: meta.name.toLowerCase().replace(/\s+/g, ""), idx: i });
+});
+Object.entries(ABBREV).forEach(([abbr, name]) => {
+  BOOK_KEYS.push({ key: abbr, idx: BOOKMETA.findIndex(b => b.name === name) });
+});
+BOOK_KEYS.sort((a, b) => b.key.length - a.key.length);
+
+function parseReference(input) {
+  const s = " " + input.toLowerCase().replace(/\./g, "").replace(/\s+/g, " ").trim() + " ";
+  for (const { key, idx } of BOOK_KEYS) {
+    const pos = s.indexOf(" " + key + " ");
+    let at = -1, keyLen = 0;
+    if (pos === 0) { at = 0; keyLen = key.length + 1; }
+    if (at < 0) continue;
+    const rest = s.slice(at + keyLen + 1).trim();
+    const m = rest.match(/^(\d+)(?::(\d+))?(?:\s*[-–]\s*(?:(\d+):)?(\d+))?$/);
+    if (!m) continue;
+    const meta = BOOKMETA[idx];
+    const ch = Math.min(meta.chapters, Math.max(1, Number(m[1])));
+    const v = m[2] ? Number(m[2]) : 1;
+    let endCh = ch, endV = v;
+    if (m[4]) {
+      if (m[3]) { endCh = Math.min(meta.chapters, Number(m[3])); endV = Number(m[4]); }
+      else endV = Number(m[4]);
+    }
+    return { bookIdx: idx, ch, v, endCh, endV };
+  }
+  return null;
+}
+
+const REF_CHIP_RE = (() => {
+  const names = BOOKMETA.map(b => b.name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
+    .concat(["Psalm"])
+    .sort((a, b) => b.length - a.length).join("|");
+  return new RegExp("\\b(" + names + ")\\s+(\\d+):(\\d+)(?:\\s*[-–]\\s*(\\d+))?", "g");
+})();
+function appendRichText(parent, text, returnLabel, returnAction) {
+  let last = 0, m;
+  REF_CHIP_RE.lastIndex = 0;
+  while ((m = REF_CHIP_RE.exec(text)) !== null) {
+    const name = m[1] === "Psalms" ? "Psalm" : m[1];
+    const idx = BOOKMETA.findIndex(b => b.name === name);
+    const ch = Number(m[2]), v = Number(m[3]), endV = m[4] ? Number(m[4]) : v;
+    if (idx < 0 || ch < 1 || ch > BOOKMETA[idx].chapters) continue;
+    if (m.index > last) parent.appendChild(document.createTextNode(text.slice(last, m.index)));
+    const chip = document.createElement("button");
+    chip.type = "button";
+    chip.className = "ref-chip";
+    chip.textContent = "@" + m[0].replace(/\s+/g, " ");
+    chip.setAttribute("aria-label", "Go to " + name + " " + ch + ":" + v);
+    chip.addEventListener("click", () => {
+      const stack = studyStack.slice(), origin = studyOrigin;
+      jumpToRef([idx, ch, v], {
+        endV, returnLabel,
+        returnAction: () => {
+          if (stack.length) { studyStack = stack; studyOrigin = origin; }
+          if (returnAction) returnAction();
+        }
+      });
+    });
+    parent.appendChild(chip);
+    last = m.index + m[0].length;
+  }
+  if (last < text.length) parent.appendChild(document.createTextNode(text.slice(last)));
 }
 
 /* ---------- study tree ---------- */
 let studyStack = [];
-let studyOrigin = null;
-
-function refText(r) { return "Genesis " + r.ch + ":" + r.v; }
+let studyOrigin = null; /* [bookIdx, ch, v] */
 
 function openStudy(node, origin) {
   studyStack = [node];
-  studyOrigin = origin || { ch: chapter, v: anchorVerse };
+  studyOrigin = origin || [bookIdx, chapter, anchorVerse];
   showPanel();
+  ensureWordIndex().then(() => { if (studyStack.length) renderPanel(); }).catch(() => {});
 }
 function branchStudy(node) {
   studyStack.push(node);
@@ -246,12 +506,13 @@ function closePanel(clearToOrigin) {
   const origin = studyOrigin;
   studyStack = [];
   if (clearToOrigin && origin) {
-    if (origin.ch !== chapter) { chapter = origin.ch; anchorVerse = origin.v; savePlace(); renderChapter(); }
-    const el = $("verse-" + origin.v);
-    if (el) {
-      el.scrollIntoView({ block: "center", behavior: "auto" });
-      el.classList.add("flash");
-      setTimeout(() => el.classList.remove("flash"), 2600);
+    if (origin[0] !== bookIdx || origin[1] !== chapter) {
+      goTo(origin[0], origin[1], origin[2], { highlight: { from: origin[2], to: origin[2] } });
+    } else {
+      anchorVerse = origin[2];
+      highlight = { from: origin[2], to: origin[2] };
+      renderChapter();
+      scrollToVerse(origin[2], true);
     }
   }
 }
@@ -268,9 +529,9 @@ document.addEventListener("keydown", e => {
 function nodeLabel(node) {
   return node.type === "entry" ? byId[node.id].label + " *" : node.word;
 }
-
 function renderPanel() {
   const node = studyStack[studyStack.length - 1];
+  if (!node) return;
   els.panelTrail.textContent =
     "Study tree: " + studyStack.map(nodeLabel).join("  →  ") +
     "   ·   started at " + refText(studyOrigin);
@@ -280,7 +541,6 @@ function renderPanel() {
   else renderPlainWord(node.word);
   els.panel.scrollTop = 0;
 }
-
 function chipButton(text, aria, onClick) {
   const b = document.createElement("button");
   b.type = "button"; b.className = "chip"; b.textContent = text;
@@ -288,24 +548,28 @@ function chipButton(text, aria, onClick) {
   b.addEventListener("click", onClick);
   return b;
 }
-function jumpToRef(r) {
-  closePanel(false);
-  chapter = r.ch; anchorVerse = r.v; savePlace(); renderChapter();
-  const el = $("verse-" + r.v);
-  if (el) {
-    el.scrollIntoView({ block: "center", behavior: "auto" });
-    el.classList.add("flash");
-    setTimeout(() => el.classList.remove("flash"), 2600);
-  }
+function refChips(refs, limit) {
+  const list = document.createElement("div");
+  list.className = "ref-list";
+  refs.slice(0, limit).forEach(r => {
+    list.appendChild(chipButton(refText(r), "Go to " + refText(r), () => {
+      const stack = studyStack.slice(), origin = studyOrigin;
+      jumpToRef(r, {
+        returnLabel: "study tree",
+        returnAction: () => { studyStack = stack; studyOrigin = origin; showPanel(); }
+      });
+    }));
+  });
+  return list;
 }
 
 function renderEntry(e) {
-  const idx = entryIndex[e.id] || { count: 0, first: null, refs: [] };
   const h = document.createElement("h2");
   h.textContent = e.label + " *";
-  const hebrew = document.createElement("p");
-  hebrew.className = "hebrew";
-  hebrew.textContent = "Hebrew: " + e.hebrew + "  ·  Strong's " + e.strongs + "  ·  " + e.kind;
+  const orig = document.createElement("p");
+  orig.className = "hebrew";
+  orig.textContent = (e.lang === "greek" ? "Greek: " : "Hebrew: ") + e.orig +
+    "  ·  Strong's " + e.strongs + "  ·  " + (e.kind === "name" ? "name or title" : "key word");
   const badges = document.createElement("p");
   const cert = document.createElement("span");
   cert.className = "badge";
@@ -315,39 +579,66 @@ function renderEntry(e) {
   layer.textContent = e.layer === "traced" ? "Traced layer" : "Starter layer";
   badges.append(cert, layer);
   const meaning = document.createElement("p");
-  meaning.className = "meaning"; meaning.textContent = e.meaning;
+  meaning.className = "meaning";
+  appendRichText(meaning, e.meaning, "study tree", () => showPanel());
+  const scopeName = e.scope === "Genesis" ? "Genesis"
+    : e.scope === "OT" ? "the Old Testament" : "the New Testament";
   const facts = document.createElement("p");
-  facts.textContent =
-    (idx.first ? "First mention in Genesis: " + refText(idx.first) + ". " : "") +
-    "Appears " + idx.count + (idx.count === 1 ? " time" : " times") + " in Genesis (all its forms).";
-  els.panelBody.append(h, hebrew, badges, meaning, facts);
+  let factsText = "";
+  if (e.first) {
+    factsText += (e.scope === "NT" ? "First mention in the New Testament: " : "First mention: ") +
+      refText(e.first) + ". ";
+  }
+  factsText += "Appears " + e.count + (e.count === 1 ? " time" : " times") +
+    " in " + scopeName + " (all its English forms).";
+  facts.textContent = factsText;
+  els.panelBody.append(h, orig, badges, meaning, facts);
 
-  if (idx.refs.length) {
-    const rh = document.createElement("h3"); rh.textContent = "See it in Genesis";
-    const list = document.createElement("div"); list.className = "ref-list";
-    idx.refs.slice(0, 24).forEach(r => {
-      list.appendChild(chipButton(refText(r), "Go to " + refText(r), () => jumpToRef(r)));
-    });
-    els.panelBody.append(rh, list);
+  /* NT entry whose English form appears earlier in the OT */
+  if (e.scope === "NT" && wordIndex) {
+    const wi = wordIndex[base(e.label)];
+    if (wi && BOOKMETA[wi[1]].testament === "OT") {
+      const note = document.createElement("p");
+      note.className = "note";
+      note.textContent = "The English form first appears in the Old Testament at " +
+        refText([wi[1], wi[2], wi[3]]) + " — a different root there. Echoes to trace.";
+      els.panelBody.appendChild(note);
+    }
+  }
+
+  if (e.refs.length) {
+    const rh = document.createElement("h3");
+    rh.textContent = e.scope === "Genesis" ? "See it in Genesis" : "See it in the Bible";
+    els.panelBody.append(rh, refChips(e.refs, 14));
+    if (e.refsSampled) {
+      const note = document.createElement("p");
+      note.className = "note";
+      note.textContent = "Showing a spread of its mentions across " + scopeName + ".";
+      els.panelBody.appendChild(note);
+    }
   }
   if (e.layer === "traced") {
     const credit = document.createElement("p");
     credit.className = "note";
-    credit.textContent = "Traced layer: English form aligned to this Hebrew root with STEPBible TAHOT data (CC BY 4.0)" +
-      (typeof e.share === "number" ? " — this root stands behind \u201C" + e.label + "\u201D in about " + e.share + "% of its aligned Genesis occurrences" : "") +
-      ". Meaning: Strong's Hebrew Dictionary (1894), public domain.";
+    credit.textContent = "Traced layer: English form aligned to this " +
+      (e.lang === "greek" ? "Greek" : "Hebrew") + " root with STEPBible " +
+      (e.scope === "NT" ? "TAGNT" : "TAHOT") + " data (CC BY 4.0)" +
+      (typeof e.share === "number"
+        ? " — this root stands behind “" + e.label + "” in about " + e.share + "% of its aligned " +
+          (e.scope === "NT" ? "New" : "Old") + " Testament occurrences"
+        : "") +
+      ". Meaning: Strong's " + (e.lang === "greek" ? "Greek Dictionary (1890)" : "Hebrew Dictionary (1894)") +
+      ", public domain.";
     els.panelBody.appendChild(credit);
   }
-  const later = idx.refs.filter(r => r.ch > studyOrigin.ch || (r.ch === studyOrigin.ch && r.v > studyOrigin.v));
+
+  const later = e.refs.filter(r => cmpRef(r, studyOrigin) > 0);
   const th = document.createElement("h3");
-  th.textContent = "Thread forward — where it travels next in Genesis";
+  th.textContent = "Thread forward — where it travels next" +
+    (e.scope === "Genesis" ? " in Genesis" : " in the Bible");
   els.panelBody.appendChild(th);
   if (later.length) {
-    const list = document.createElement("div"); list.className = "ref-list";
-    later.slice(0, 6).forEach(r => {
-      list.appendChild(chipButton(refText(r), "Go to " + refText(r), () => jumpToRef(r)));
-    });
-    els.panelBody.appendChild(list);
+    els.panelBody.appendChild(refChips(later, 6));
     const echo = document.createElement("p");
     echo.className = "note";
     echo.textContent = "Echoes to follow through the text — patterns to trace, not fulfillment claims.";
@@ -355,14 +646,18 @@ function renderEntry(e) {
   } else {
     const p = document.createElement("p");
     p.className = "note";
-    p.textContent = "No later mention in Genesis after " + refText(studyOrigin) +
-      ". The thread continues in later books — upcoming in a later piece.";
+    p.textContent = e.refsSampled
+      ? "No later mention in the spread shown after " + refText(studyOrigin) + "."
+      : "No later mention in " + scopeName + " after " + refText(studyOrigin) + ".";
     els.panelBody.appendChild(p);
   }
+
   const related = (e.related || []).filter(id => byId[id]);
   if (related.length) {
-    const rh = document.createElement("h3"); rh.textContent = "Branch the tree — related words";
-    const list = document.createElement("div"); list.className = "ref-list";
+    const rh = document.createElement("h3");
+    rh.textContent = "Branch the tree — related words";
+    const list = document.createElement("div");
+    list.className = "ref-list";
     related.forEach(id => {
       list.appendChild(chipButton(byId[id].label + " *", "Deep dive: " + byId[id].label,
         () => branchStudy({ type: "entry", id })));
@@ -376,8 +671,6 @@ function renderEntry(e) {
 }
 
 function renderPlainWord(word) {
-  const key = word.toLowerCase().replace(/'s$/, "").replace(/'$/, "");
-  const idx = wordIndex[key] || { count: 0, first: null, refs: [] };
   const h = document.createElement("h2"); h.textContent = word;
   const badges = document.createElement("p");
   const b = document.createElement("span");
@@ -387,25 +680,156 @@ function renderPlainWord(word) {
   p.className = "meaning";
   p.textContent = "This word is not in the traced set yet, so no meaning is shown — never guessed. " +
     "The traced layer grows piece by piece.";
-  const facts = document.createElement("p");
-  facts.textContent =
-    (idx.first ? "First mention in Genesis: " + refText(idx.first) + ". " : "") +
-    "Appears " + idx.count + (idx.count === 1 ? " time" : " times") + " in Genesis.";
-  els.panelBody.append(h, badges, p, facts);
-  if (idx.refs.length) {
-    const rh = document.createElement("h3"); rh.textContent = "See it in Genesis";
-    const list = document.createElement("div"); list.className = "ref-list";
-    idx.refs.slice(0, 24).forEach(r => {
-      list.appendChild(chipButton(refText(r), "Go to " + refText(r), () => jumpToRef(r)));
-    });
-    els.panelBody.append(rh, list);
+  els.panelBody.append(h, badges, p);
+  const wi = wordIndex && wordIndex[base(word)];
+  if (wi) {
+    const facts = document.createElement("p");
+    facts.textContent = "First mention: " + refText([wi[1], wi[2], wi[3]]) +
+      ". Appears " + wi[0] + (wi[0] === 1 ? " time" : " times") + " in the Bible.";
+    els.panelBody.appendChild(facts);
+    const list = document.createElement("div");
+    list.className = "ref-list";
+    list.appendChild(chipButton(refText([wi[1], wi[2], wi[3]]),
+      "Go to first mention", () => {
+        const stack = studyStack.slice(), origin = studyOrigin;
+        jumpToRef([wi[1], wi[2], wi[3]], {
+          returnLabel: "study tree",
+          returnAction: () => { studyStack = stack; studyOrigin = origin; showPanel(); }
+        });
+      }));
+    list.appendChild(chipButton("Search “" + base(word) + "” in the Bible", null, () => {
+      closePanel(false);
+      showView("search");
+      els.searchInput.value = base(word);
+      runSearch();
+    }));
+    els.panelBody.appendChild(list);
+  } else {
+    const note = document.createElement("p");
+    note.className = "note";
+    note.textContent = "Loading the word index…";
+    els.panelBody.appendChild(note);
   }
 }
+
+/* ---------- search ---------- */
+function normalizeText(s) {
+  return " " + s.toLowerCase().replace(/[’‘]/g, "'").replace(/[^a-z0-9']+/g, " ").replace(/\s+/g, " ").trim() + " ";
+}
+let allBooksLoading = null;
+function ensureAllBooks(onProgress) {
+  if (allBooksLoading) return allBooksLoading;
+  let done = BOOKMETA.filter(m => window.RADAR_BOOKS[m.name]).length;
+  const missing = BOOKMETA.map((m, i) => i).filter(i => !window.RADAR_BOOKS[BOOKMETA[i].name]);
+  let chain = Promise.resolve();
+  const batch = 8;
+  for (let s = 0; s < missing.length; s += batch) {
+    const slice = missing.slice(s, s + batch);
+    chain = chain.then(() => Promise.all(slice.map(i => ensureBook(i))).then(() => {
+      done += slice.length;
+      if (onProgress) onProgress(done, BOOKMETA.length);
+    }));
+  }
+  allBooksLoading = chain.catch(err => { allBooksLoading = null; throw err; });
+  return allBooksLoading;
+}
+function searchBible(query) {
+  const q = query.trim().toLowerCase();
+  const results = [];
+  const isPhrase = /\s/.test(q);
+  const needle = normalizeText(q);
+  const wordBase = base(q);
+  BOOKMETA.forEach((meta, bi) => {
+    const data = window.RADAR_BOOKS[meta.name];
+    if (!data) return;
+    data.chapters.forEach((verses, ci) => verses.forEach((text, vi) => {
+      let hit = false;
+      if (isPhrase) hit = normalizeText(text).includes(needle);
+      else hit = (text.match(TOKEN_RE) || []).some(tok => base(tok) === wordBase);
+      if (hit) results.push({ ref: [bi, ci + 1, vi + 1], text });
+    }));
+  });
+  return results;
+}
+function highlightMatch(parent, text, query) {
+  const q = query.trim();
+  const isPhrase = /\s/.test(q);
+  let idx = -1, len = 0;
+  if (isPhrase) {
+    idx = text.toLowerCase().indexOf(q.toLowerCase());
+    len = q.length;
+  } else {
+    const re = new RegExp("[A-Za-z]+(?:'[A-Za-z]+)?", "g");
+    let m;
+    while ((m = re.exec(text)) !== null) {
+      if (base(m[0]) === base(q)) { idx = m.index; len = m[0].length; break; }
+    }
+  }
+  if (idx < 0) { parent.appendChild(document.createTextNode(text)); return; }
+  parent.appendChild(document.createTextNode(text.slice(0, idx)));
+  const mark = document.createElement("mark");
+  mark.textContent = text.slice(idx, idx + len);
+  parent.appendChild(mark);
+  parent.appendChild(document.createTextNode(text.slice(idx + len)));
+}
+function runSearch() {
+  const query = els.searchInput.value.trim();
+  els.searchResults.innerHTML = "";
+  if (!query) {
+    els.searchStatus.textContent = "Type a word, a phrase, or a reference like John 3:16 or ps 23.";
+    return;
+  }
+  const ref = parseReference(query);
+  if (ref) {
+    els.searchStatus.textContent = "Reference found: " + BOOKMETA[ref.bookIdx].name + " " +
+      ref.ch + ":" + ref.v + (ref.endV !== ref.v || ref.endCh !== ref.ch ? "–" + (ref.endCh !== ref.ch ? ref.endCh + ":" : "") + ref.endV : "");
+    jumpToRef([ref.bookIdx, ref.ch, ref.v], {
+      endV: ref.endCh === ref.ch ? ref.endV : ref.v,
+      returnLabel: "search",
+      returnAction: () => showView("search")
+    });
+    return;
+  }
+  els.searchStatus.textContent = "Loading the whole Bible for search…";
+  ensureAllBooks((done, total) => {
+    els.searchStatus.textContent = "Loading the whole Bible for search… " + done + " of " + total + " books.";
+  }).then(() => {
+    const results = searchBible(query);
+    if (!results.length) {
+      els.searchStatus.textContent = "No match for “" + query + "” in the BSB text. Word search matches the exact word form — try another form.";
+      return;
+    }
+    els.searchStatus.textContent = results.length + (results.length === 1 ? " verse" : " verses") +
+      " match “" + query + "”. ★ marks the first mention." +
+      (results.length > 200 ? " Showing the first 200." : "");
+    results.slice(0, 200).forEach((r, i) => {
+      const div = document.createElement("div");
+      div.className = "search-result";
+      const head = document.createElement("button");
+      head.type = "button";
+      head.className = "chip";
+      head.textContent = (i === 0 ? "★ " : "") + refText(r.ref) + (i === 0 ? " — first mention" : "");
+      head.setAttribute("aria-label", "Go to " + refText(r.ref));
+      head.addEventListener("click", () => {
+        jumpToRef(r.ref, { returnLabel: "search results", returnAction: () => showView("search") });
+      });
+      const body = document.createElement("p");
+      highlightMatch(body, r.text, query);
+      div.append(head, body);
+      els.searchResults.appendChild(div);
+    });
+  }).catch(() => {
+    els.searchStatus.textContent = "Could not load all books for search. Check the connection and try again.";
+  });
+}
+$("searchGo").addEventListener("click", runSearch);
+els.searchInput.addEventListener("keydown", e => { if (e.key === "Enter") runSearch(); });
 
 /* ---------- journal ---------- */
 function journalEntries() { return store.get("journal", []); }
 function renderJournal() {
-  els.journalRef.textContent = "Reading: Genesis " + chapter + " (entries note the chapter).";
+  els.journalRef.textContent = "Reading: " + BOOKMETA[bookIdx].name + " " + chapter +
+    " (entries note the chapter). References like Romans 8:4 in an entry become tappable @ chips.";
   const entries = journalEntries();
   els.journalList.innerHTML = "";
   if (!entries.length) {
@@ -421,7 +845,7 @@ function renderJournal() {
     meta.className = "meta";
     meta.textContent = entry.date + "  ·  " + entry.ref;
     const body = document.createElement("p");
-    body.textContent = entry.text;
+    appendRichText(body, entry.text, "journal", () => showView("journal"));
     const del = document.createElement("button");
     del.type = "button"; del.className = "btn"; del.textContent = "Delete entry";
     del.addEventListener("click", () => {
@@ -439,7 +863,7 @@ $("journalSave").addEventListener("click", () => {
   entries.push({
     id: Date.now(),
     date: new Date().toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" }),
-    ref: "Genesis " + chapter,
+    ref: BOOKMETA[bookIdx].name + " " + chapter,
     text
   });
   store.set("journal", entries);
@@ -451,11 +875,8 @@ $("journalSave").addEventListener("click", () => {
 /* ---------- start ---------- */
 applyTheme();
 applyFont();
-renderChapter();
-if (anchorVerse > 1) {
-  const el = $("verse-" + anchorVerse);
-  if (el) el.scrollIntoView({ block: "center", behavior: "auto" });
-}
+rebuildChapterSelect();
+goTo(bookIdx, chapter, anchorVerse, {});
 if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
   navigator.serviceWorker.register("sw.js").catch(() => {});
 }

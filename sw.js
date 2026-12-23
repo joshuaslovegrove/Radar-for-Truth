@@ -1,8 +1,11 @@
-/* Radar for Truth — offline cache, Piece 2 (Deeper). */
-const CACHE = "radar-piece2-v1";
+/* Radar for Truth — offline cache, Piece 3 (all 66 books + search).
+   Core files precached. Book files, traced lexicons, and the word
+   index are cached on first load, then work offline. */
+const CACHE = "radar-piece3-v1";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
-  "data/genesis.js", "data/lexicon.js", "data/contexts.js", "data/deeper.js"
+  "data/bookmeta.js", "data/lexicon.js", "data/contexts.js",
+  "data/books/genesis.js"
 ];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
@@ -13,7 +16,14 @@ self.addEventListener("activate", e => {
   ).then(() => self.clients.claim()));
 });
 self.addEventListener("fetch", e => {
+  if (e.request.method !== "GET") return;
   e.respondWith(
-    caches.match(e.request).then(hit => hit || fetch(e.request))
+    caches.match(e.request).then(hit => hit || fetch(e.request).then(res => {
+      if (res.ok && new URL(e.request.url).origin === self.location.origin) {
+        const copy = res.clone();
+        caches.open(CACHE).then(c => c.put(e.request, copy));
+      }
+      return res;
+    }))
   );
 });

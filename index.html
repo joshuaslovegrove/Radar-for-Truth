@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Radar for Truth — Genesis Reader (Deeper)</title>
-<meta name="description" content="Radar for Truth: a BSB Bible reader built to make a person dig. Solo study edition, Piece 2 — Genesis with the deeper traced layer.">
+<title>Radar for Truth — Bible Reader</title>
+<meta name="description" content="Radar for Truth: a BSB Bible reader built to make a person dig. Solo study edition, Piece 3 — all 66 books with search.">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="styles.css">
@@ -25,8 +25,13 @@
   </div>
 </header>
 
+<div id="returnBar" class="return-bar hidden">
+  <button id="returnBtn" class="btn primary" type="button">← Back</button>
+</div>
+
 <nav class="tabs" aria-label="Main">
   <button class="tab active" data-view="read" type="button">Read</button>
+  <button class="tab" data-view="search" type="button">Search</button>
   <button class="tab" data-view="journal" type="button">Journal</button>
   <button class="tab" data-view="howto" type="button">How to Use</button>
 </nav>
@@ -59,6 +64,24 @@
     </div>
   </section>
 
+  <section id="view-search" class="view hidden">
+    <div class="card">
+      <h2>Search the whole Bible</h2>
+      <p class="note">A word, a phrase, or a reference — try <em>covenant</em>,
+        <em>steadfast love</em>, <em>John 3:16</em>, or <em>ps 23</em>.
+        ★ marks the first mention. The first search loads all 66 books
+        onto this device; after that, search works offline.</p>
+      <label for="searchInput"><strong>Search</strong></label>
+      <div class="search-row">
+        <input id="searchInput" type="search" autocomplete="off"
+          placeholder="Word, phrase, or reference">
+        <button id="searchGo" class="btn primary" type="button">Search</button>
+      </div>
+      <p id="searchStatus" class="note" role="status"></p>
+    </div>
+    <div id="searchResults"></div>
+  </section>
+
   <section id="view-journal" class="view hidden">
     <div class="card">
       <h2>Personal journal</h2>
@@ -75,40 +98,44 @@
 
   <section id="view-howto" class="view hidden">
     <div class="card howto">
-      <h2>How to Use — Piece 2</h2>
+      <h2>How to Use — Piece 3</h2>
       <p><strong>What this is.</strong> The solo study edition of Radar for Truth,
-        built to make a person dig. Piece 1 was the reader: Genesis 1–50 in the
-        Berean Standard Bible (BSB), large print, dark and light.
-        Piece 2 is <strong>Deeper</strong>: traced Hebrew roots and name meanings
-        under far more of Genesis.</p>
+        built to make a person dig. Piece 1 was the Genesis reader.
+        Piece 2 was <strong>Deeper</strong>: traced roots and name meanings.
+        Piece 3 is <strong>all 66 books + search</strong>: the whole Berean
+        Standard Bible (BSB) — 1,189 chapters, 31,102 verses — large print,
+        dark and light.</p>
       <h3>Reading</h3>
       <ul>
-        <li>Pick a book and chapter at the top. Genesis is live;
-          the other 65 books are marked <em>upcoming</em> — no fake text.</li>
+        <li>Pick any of the 66 books and a chapter at the top.
+          Prev and Next walk across book boundaries.</li>
+        <li>Books load one at a time so the phone stays fast.
+          A book you have opened stays on the device for offline reading.</li>
         <li>Your place is saved on this device and restored when you return.</li>
         <li><strong>A− / A+</strong> changes text size. The ☀ / ☾ button switches light and dark.</li>
       </ul>
       <h3>Every word tappable</h3>
       <ul>
         <li>Tap any word. A word with <span class="star">*</span> opens a deep dive:
-          Hebrew word, Strong's number, meaning, certainty label, first mention
-          in Genesis, and how many times it appears in Genesis.</li>
-        <li>Certainty labels: <strong>text</strong> = Genesis itself shows the sense;
+          Hebrew or Greek word, Strong's number, meaning, certainty label,
+          first mention, and how many times it appears.</li>
+        <li>Certainty labels: <strong>text</strong> = the text itself shows the sense;
           <strong>standard</strong> = standard Strong's gloss;
-          <strong>uncertain</strong> = debated. Nothing is guessed.</li>
+          <strong>uncertain</strong> = debated, or the English word renders
+          several roots and the main root is shown. Nothing is guessed.</li>
         <li>A word without <span class="star">*</span> is <em>not yet traced</em>.
-          It still shows its first mention and count in Genesis.</li>
+          It still shows its first mention and count in the whole Bible.</li>
         <li>Two layers, labeled in every deep dive: the hand-traced
-          <strong>starter layer</strong>, and the wider <strong>traced layer</strong>
-          (Piece 2) — English words aligned to their Hebrew roots with
-          STEPBible data, meanings from Strong's (1894). Where an English word
-          renders several Hebrew roots, the main root is shown and certainty
-          reads <strong>uncertain</strong>.</li>
-        <li>Names carry their meanings too — Laban, Canaan, Reuben and hundreds
-          more — with the same certainty labels. LORD (the covenant name),
-          Lord (the title), and lowercase lord (a human master) stay distinct.</li>
+          <strong>starter layer</strong> (Genesis), and the wider
+          <strong>traced layer</strong> — English words aligned to their
+          Hebrew roots (Old Testament) and Greek roots (New Testament)
+          with STEPBible data, meanings from Strong's. About 78% of
+          content words carry a deep dive; the rest say so plainly.</li>
+        <li>Case matters and is kept: LORD (the covenant name), Lord (the title),
+          and lowercase lord (a human master) are distinct dives.
+          So are Spirit and spirit, God and gods, Father and father.</li>
         <li><strong>Thread forward</strong> in a deep dive shows where the word or
-          name travels next in Genesis. Echoes to follow — patterns to trace,
+          name travels next in the Bible. Echoes to follow — patterns to trace,
           not fulfillment claims.</li>
       </ul>
       <h3>Study tree and CLEAR</h3>
@@ -117,22 +144,42 @@
           The trail at the top shows where you have been; <strong>← Back one</strong> steps back.</li>
         <li><strong>CLEAR</strong> closes the study tree and returns you to the exact verse you started from.</li>
       </ul>
+      <h3>Search</h3>
+      <ul>
+        <li>Word search matches the exact word form across the whole Bible.
+          <strong>★</strong> marks the first mention — law of first mention,
+          one tap away.</li>
+        <li>Phrase search matches the exact phrase, like <em>steadfast love</em>.</li>
+        <li>Reference search takes <em>John 3:16</em>, <em>ps 23</em>,
+          <em>Genesis 1:1-3</em>, and abbreviations. It lands on the verse,
+          highlighted, with a Back button to return.</li>
+        <li>The first search loads all 66 books onto the device.
+          After that, search and reading work offline.</li>
+      </ul>
+      <h3>@ references</h3>
+      <p>References written in journal entries — like Romans 8:4 — become
+        tappable <span class="ref-chip-static">@Romans 8:4</span> chips:
+        @ shape, outline, and double underline, never color alone.
+        Tap one to land on the verse; Back returns you to the exact entry.</p>
       <h3>Chapter overview</h3>
-      <p>Each Genesis chapter opens with an overview card — setting, culture note,
-        and keywords. It is labeled <em>Overview — starter layer</em> because these are
-        starter summaries, not traced data. Keyword chips open the same deep dives.</p>
+      <p>Each chapter opens with an overview card. Genesis cards are the
+        hand-written starter set; other chapters show the book overview —
+        setting, author held honestly where unnamed or debated, what to
+        watch for — plus the chapter's own top key words. Labeled
+        <em>Overview</em> because these are summaries, not traced data.</p>
       <h3>Journal</h3>
-      <p>Dated entries, saved on this device only. The entry notes the chapter
-        you were reading. Delete removes an entry for good.</p>
+      <p>Dated entries, saved on this device only. The entry notes the book
+        and chapter you were reading. Delete removes an entry for good.</p>
       <h3>Coming in later pieces</h3>
-      <p>All 66 books, search, @ scripture references, reading plans,
-        Follow the Doctrine, Personal Foundations, and Psalm 119.
-        Family lane, Kids Trail, and Library stay in the household version.</p>
+      <p>Reading plans, Follow the Doctrine, Personal Foundations, and
+        Psalm 119. Family lane, Kids Trail, and Library stay in the
+        household version.</p>
       <h3>Sources</h3>
       <p>Scripture: Berean Standard Bible, public domain (bereanbible.com).
-        Word meanings: Strong's Hebrew Dictionary (1894), public domain.
-        Traced-layer alignment: STEPBible TAHOT, Tyndale House /
-        STEPBible.org, CC BY 4.0. See ATTRIBUTION.md in the repository.</p>
+        Word meanings: Strong's Hebrew (1894) and Greek (1890) dictionaries,
+        public domain. Traced-layer alignment: STEPBible TAHOT and TAGNT,
+        Tyndale House / STEPBible.org, CC BY 4.0.
+        See ATTRIBUTION.md in the repository.</p>
     </div>
   </section>
 </main>
@@ -150,16 +197,15 @@
 </aside>
 
 <footer>
-  <p>Radar for Truth — solo study edition, Piece 2 (Genesis, Deeper).
-     BSB text public domain. Strong's (1894) public domain.
-     Alignment: STEPBible TAHOT, CC BY 4.0.
+  <p>Radar for Truth — solo study edition, Piece 3 (all 66 books + search).
+     BSB text public domain. Strong's (1894/1890) public domain.
+     Alignment: STEPBible TAHOT/TAGNT, CC BY 4.0.
      Your journal and place stay on this device.</p>
 </footer>
 
-<script src="data/genesis.js"></script>
+<script src="data/bookmeta.js"></script>
 <script src="data/lexicon.js"></script>
 <script src="data/contexts.js"></script>
-<script src="data/deeper.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
