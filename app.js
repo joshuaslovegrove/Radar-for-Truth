@@ -1,3 +1,21 @@
+/* Trail threads v53 (Joshua, Dec 24 2026, ~6 AM: cross-
+   connected study trees, step 1 — reopenable saved trails):
+   Save to Journal on a branched trail (2+ steps) now also
+   stores the trail as data inside today's journal entry
+   (entry.trails: steps with word, Strong's numbers, and
+   verse anchor, origin verse, date, auto-name first to
+   last, renameable) beside the unchanged text outline.
+   The journal entry shows one quiet "Reopen trail" line
+   per saved trail; tapping rebuilds the study tree exact
+   over the origin verse, branching continues, CLEAR
+   returns to the origin. Single-word saves unchanged;
+   old text-only entries stay readable with no fake
+   reopen. Trails ride inside radar.journal, so backup
+   export/import carries them and deleting the entry
+   removes its trail data with it. Steps keyed by
+   Strong's number, shaped for bridges/echoes/hubs later
+   (not in this build). No new files; Download All
+   manifest stays 95 files, about 14 MB. */
 /* Minimalist polish v51 (Joshua, Dec 24 2026, 5:36 AM):
    ••• trigger symbol-only (aria-label "Settings", drawer head
    "Settings ✕ Close"); grace-line subheader under the Plans
@@ -2321,6 +2339,89 @@ function trailJotLine() {
   });
   return lines.join("\n");
 }
+/* Trail threads v53: a branched trail saved to the journal
+   also stores its steps as data inside the same entry
+   (entry.trails), so the tree can be reopened exact and
+   branched onward. The text outline above is still written
+   word for word. Steps carry word, Strong's numbers, and a
+   verse anchor (first mention where traced, else the
+   origin), keyed by Strong's so later bridges, echoes, and
+   hubs can index them. Auto-name runs first word to last;
+   the reader can rename it in the journal. */
+function trailStepRecord(node) {
+  if (node.type !== "entry") {
+    const wi = wordIndex && wordIndex[base(node.word)];
+    return {
+      type: "word", word: node.word, label: node.word,
+      strongs: [],
+      anchor: wi ? [wi[1], wi[2], wi[3]] : studyOrigin.slice()
+    };
+  }
+  const e = byId[node.id];
+  return {
+    type: "entry", id: node.id, word: e.label, label: e.label,
+    strongs: parseStrongsNumbers(e.strongs),
+    anchor: (e.first && !e.compoundOnly) ? e.first.slice()
+      : studyOrigin.slice()
+  };
+}
+function saveTrailToJournal() {
+  const steps = studyStack.map(trailStepRecord);
+  const record = {
+    id: Date.now(),
+    name: steps[0].label + " \u2192 " + steps[steps.length - 1].label,
+    date: todayLabel(),
+    origin: studyOrigin.slice(),
+    steps
+  };
+  const entry = jotToJournal(trailJotLine());
+  const entries = store.get("journal", []);
+  const target = entries.find(x => x.id === entry.id) || entry;
+  if (!Array.isArray(target.trails)) target.trails = [];
+  target.trails.push(record);
+  store.set("journal", entries);
+  return record;
+}
+/* Reopen a saved trail: land on the origin verse in Read,
+   rebuild the stack exact, sheet open on the last step.
+   Lexicon layers load first so entry steps resolve; a step
+   whose entry cannot be found falls back to its stored
+   word honestly rather than breaking the trail. Branching
+   continues from there; CLEAR returns to the origin. */
+function reopenTrail(trail) {
+  if (!trail || !Array.isArray(trail.steps) || !trail.steps.length) return;
+  const origin = Array.isArray(trail.origin) && trail.origin.length === 3
+    ? trail.origin.slice() : [0, 1, 1];
+  Promise.allSettled([ensureLexicon("OT"), ensureLexicon("NT")])
+    .then(() => {
+      goTo(origin[0], origin[1], origin[2],
+        { highlight: { from: origin[2], to: origin[2] } });
+      studyStack = trail.steps.map(step =>
+        (step.type === "entry" && byId[step.id])
+          ? { type: "entry", id: step.id }
+          : { type: "word", word: step.word || step.label || "" });
+      studyOrigin = origin;
+      studyReturnAction = null;
+      sheetMark = null;
+      sheetView = "read";
+      showPanel();
+      ensureWordIndex().then(() => {
+        if (studyStack.length) renderPanel();
+      }).catch(() => {});
+    });
+}
+function renameTrail(entryId, trailId, name) {
+  const clean = String(name || "").trim();
+  if (!clean) return false;
+  const entries = store.get("journal", []);
+  const entry = entries.find(x => x.id === entryId);
+  const trail = entry && Array.isArray(entry.trails)
+    ? entry.trails.find(t => t.id === trailId) : null;
+  if (!trail) return false;
+  trail.name = clean;
+  store.set("journal", entries);
+  return true;
+}
 /* One quiet bridge row: button + plain-words confirmation.
    action() appends; the reader never moves. */
 function bridgeRow(label, aria, confirm, confirmAgain, action) {
@@ -2601,7 +2702,7 @@ function renderPanel() {
   saveBtn.addEventListener("click", () => {
     const trail = studyStack.length >= 2;
     if (trail) {
-      jotToJournal(trailJotLine());
+      saveTrailToJournal(); /* v53: text outline + trail data */
     } else if (node.type === "entry") {
       jotToJournal(entryJotLine(byId[node.id]));
     } else {
@@ -4206,11 +4307,14 @@ let journalFilter = "";
 function journalEntryMatches(entry, q) {
   if (!q) return true;
   const text = (entry.text || "") + "\n" + (entry.checkin || "");
-  const hay = (entry.date + " " + (entry.ref || "") + " " + text)
-    .toLowerCase();
+  const trailNames = Array.isArray(entry.trails)
+    ? entry.trails.map(t => t.name || "").join(" ") : "";
+  const hay = (entry.date + " " + (entry.ref || "") + " " + text +
+    " " + trailNames).toLowerCase();
   return q.split(/\s+/).every(tok => {
     if (tok === "#checkin") return !!(entry.checkin && entry.checkin.trim());
-    if (tok === "#word") return /@|\(H\d+\)|\(G\d+\)|study trail/i.test(text);
+    if (tok === "#word") return /@|\(H\d+\)|\(G\d+\)|study trail/i.test(text) ||
+      (Array.isArray(entry.trails) && entry.trails.length > 0);
     return hay.includes(tok);
   });
 }
@@ -4271,6 +4375,64 @@ function renderJournal() {
         () => showView("journal"));
       section.append(head2, checkinP);
       body.appendChild(section);
+    }
+    /* Trail threads v53: one quiet line per saved trail —
+       its name, Reopen trail, Rename. Old text-only entries
+       carry no trails array and show nothing extra. */
+    if (Array.isArray(entry.trails) && entry.trails.length) {
+      const trailsWrap = document.createElement("div");
+      trailsWrap.className = "trail-threads";
+      entry.trails.forEach(trail => {
+        const row = document.createElement("div");
+        row.className = "trail-thread-row";
+        const name = document.createElement("span");
+        name.className = "trail-thread-name";
+        name.textContent = "Study trail: " + (trail.name || "Saved trail");
+        const reopen = document.createElement("button");
+        reopen.type = "button";
+        reopen.className = "btn trail-reopen-btn";
+        reopen.textContent = "Reopen trail";
+        reopen.setAttribute("aria-label",
+          "Reopen study trail " + (trail.name || "") +
+          " and keep branching");
+        reopen.addEventListener("click", () => reopenTrail(trail));
+        const rename = document.createElement("button");
+        rename.type = "button";
+        rename.className = "btn trail-rename-btn";
+        rename.textContent = "Rename";
+        rename.setAttribute("aria-label",
+          "Rename study trail " + (trail.name || ""));
+        row.append(name, reopen, rename);
+        const editRow = document.createElement("div");
+        editRow.className = "trail-rename-row hidden";
+        const input = document.createElement("input");
+        input.type = "text";
+        input.className = "trail-rename-input";
+        input.value = trail.name || "";
+        input.setAttribute("aria-label", "New name for this study trail");
+        const saveName = document.createElement("button");
+        saveName.type = "button";
+        saveName.className = "btn trail-rename-save";
+        saveName.textContent = "Save name";
+        saveName.addEventListener("click", () => {
+          if (renameTrail(entry.id, trail.id, input.value)) renderJournal();
+        });
+        const cancelName = document.createElement("button");
+        cancelName.type = "button";
+        cancelName.className = "btn trail-rename-cancel";
+        cancelName.textContent = "Cancel";
+        cancelName.addEventListener("click", () => {
+          editRow.classList.add("hidden");
+          input.value = trail.name || "";
+        });
+        rename.addEventListener("click", () => {
+          editRow.classList.toggle("hidden");
+          if (!editRow.classList.contains("hidden")) input.focus();
+        });
+        editRow.append(input, saveName, cancelName);
+        trailsWrap.append(row, editRow);
+      });
+      body.appendChild(trailsWrap);
     }
     const del = document.createElement("button");
     del.type = "button"; del.className = "btn"; del.textContent = "Delete entry for good";
@@ -5860,8 +6022,15 @@ function backupCounts(data) {
      a separate checkins list. Count both, plainly. */
   const checkinSections = Array.isArray(data.journal)
     ? data.journal.filter(e => e && e.checkin).length : 0;
+  /* Trail threads v53: saved trails ride inside journal
+     entries; count them plainly so a restore says what it
+     carries. */
+  const trailCount = Array.isArray(data.journal)
+    ? data.journal.reduce((sum, e) => sum +
+        (e && Array.isArray(e.trails) ? e.trails.length : 0), 0) : 0;
   return {
     journal: n(data.journal),
+    trails: trailCount,
     checkins: checkinSections + n(data.checkins),
     planDays, planCount, wsCount,
     place: (data.place && data.place.book)
@@ -5873,6 +6042,8 @@ function countsInWords(c) {
     c.journal + (c.journal === 1 ? " journal entry" : " journal entries"),
     c.checkins + (c.checkins === 1 ? " check-in" : " check-ins")
   ];
+  if (c.trails) parts.push(c.trails +
+    (c.trails === 1 ? " saved study trail" : " saved study trails"));
   if (c.planDays) parts.push(c.planDays + " reading-plan portions done");
   if (c.wsCount) parts.push(c.wsCount +
     (c.wsCount === 1 ? " Foundations worksheet" : " Foundations worksheets") +
@@ -6044,7 +6215,7 @@ function setupBackup() {
    never by trusting a stored date alone: a browser may
    evict cache under storage pressure, and the button says
    so plainly. About 14 MB; Wi-Fi note in How to Use. */
-const OFFLINE_CACHE = "radar-touch-targets-v52";
+const OFFLINE_CACHE = "radar-trail-threads-v53";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

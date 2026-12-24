@@ -760,8 +760,26 @@ Library live in the household version.
     bar. HTML, JS, IDs, classes, theme variables, and
     BSB text untouched. No new files; Download All
     manifest stays 95 files, about 14 MB.
-44. GitHub Pages live; test on a real phone
-45. Android wrapper (APK), signed, direct share
+44. Trail threads v53 (Dec 24, 2026, Joshua's go:
+    cross-connected study trees, step 1). Saving a
+    branched trail to the journal now also stores the
+    trail as data inside that journal entry — steps
+    with word, Strong's numbers, and verse anchor,
+    origin verse, date, auto-name first to last,
+    renameable — beside the unchanged text outline.
+    The entry shows one quiet "Reopen trail" line per
+    saved trail; tapping rebuilds the study tree exact
+    over the origin verse, branching continues, CLEAR
+    returns to the origin. Single-word saves unchanged;
+    old text-only entries stay readable. Trails ride
+    inside the journal, so backup export/import carries
+    them (counted plainly) and deleting an entry
+    removes its trail data. Steps keyed by Strong's,
+    shaped for bridges/echoes/hubs later. No new
+    files; Download All manifest stays 95 files, about
+    14 MB.
+45. GitHub Pages live; test on a real phone
+46. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.

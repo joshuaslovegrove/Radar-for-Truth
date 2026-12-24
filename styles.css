@@ -1273,3 +1273,29 @@ button, summary, a, input, select, textarea, label{
 .panel{
   padding-bottom:calc(14px + env(safe-area-inset-bottom, 0px));
 }
+
+/* Trail threads v53 (Joshua, Dec 24 2026, ~6 AM):
+   one quiet line per saved trail in its journal entry —
+   name, Reopen trail, Rename. Words and shape, never
+   color alone; targets at least 48px, minimal chrome. */
+.trail-threads{margin:10px 0 4px}
+.trail-thread-row{
+  display:flex; flex-wrap:wrap; align-items:center;
+  gap:8px; margin:6px 0;
+}
+.trail-thread-name{font-weight:bold; margin-right:auto}
+.trail-reopen-btn,.trail-rename-btn,
+.trail-rename-save,.trail-rename-cancel{
+  min-height:48px; min-width:48px; font-size:.9em;
+  padding:10px 16px;
+}
+.trail-rename-row{
+  display:flex; flex-wrap:wrap; align-items:center;
+  gap:8px; margin:6px 0 10px;
+}
+.trail-rename-input{
+  flex:1 1 180px; min-height:48px; font:inherit;
+  font-size:1em; padding:10px 12px;
+  border:2px solid var(--control-border, var(--border));
+  border-radius:10px; background:var(--bg); color:var(--text);
+}

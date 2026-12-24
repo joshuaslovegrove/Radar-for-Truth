@@ -1,4 +1,4 @@
-/* Radar for Truth — offline cache, touch targets v52
+/* Radar for Truth — offline cache, trail threads v53
    (Joshua, Dec 24 2026, 5:43 AM: CSS-only touch-target
    audit — every primary control at least 44x44px, most
    already 48-76px and none shrunk; 8px minimum gaps
@@ -298,7 +298,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-touch-targets-v52";
+const CACHE = "radar-trail-threads-v53";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
