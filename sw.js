@@ -1,4 +1,10 @@
-/* Radar for Truth — offline cache, lexicon senses v18
+/* Radar for Truth — offline cache, starter expanded v19
+   (Joshua, Dec 24 2026: hand-traced starter layer expanded
+   beyond Genesis — 105 hand entries on anchor + hinge ground,
+   testament-scoped, ahead of the traced layer; hand overview
+   cards for 12 anchor chapters. data/starter-expanded.js
+   joins CORE + network-first.)
+   Lexicon senses v18 history:
    (Joshua, Dec 24 2026, ~2 AM: BDB 1906 / Abbott-Smith 1922
    distinct senses as short bullets in a collapsible, Greek
    folds carrying Septuagint links to the Hebrew lemma.
@@ -85,20 +91,22 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-lexicon-senses-v18";
+const CACHE = "radar-starter-expanded-v19";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
      and in the repo (uploaded Dec 23, 2026). They are not
      precached; the cache-first fetch rule below caches them
      on first load. */
-  "data/bookmeta.js", "data/lexicon.js", "data/contexts.js", "data/doctrine.js",
+  "data/bookmeta.js", "data/lexicon.js", "data/contexts.js",
+  "data/starter-expanded.js", "data/doctrine.js",
   "data/foundations.js",
   "data/books/genesis.js"
 ];
 const NETWORK_FIRST = [
   "/", "/index.html", "/styles.css", "/app.js", "/manifest.json",
-  "/data/bookmeta.js", "/data/lexicon.js", "/data/contexts.js", "/data/doctrine.js",
+  "/data/bookmeta.js", "/data/lexicon.js", "/data/contexts.js",
+  "/data/starter-expanded.js", "/data/doctrine.js",
   "/data/foundations.js"
 ];
 function isNetworkFirst(url) {

@@ -68,6 +68,12 @@
 const BOOKMETA = window.RADAR_BOOKMETA || [];
 const STARTER = window.RADAR_LEXICON || [];       /* hand-traced, Genesis scope */
 const CONTEXTS = window.RADAR_CONTEXTS || [];     /* Genesis chapter cards */
+/* Starter expanded v19 (Joshua, Dec 24 2026): hand-traced entries
+   beyond Genesis on anchor + hinge ground, testament-scoped,
+   resolving ahead of the traced layer; hand overview cards for
+   the 12 anchor chapters. Genesis starter still wins in Genesis. */
+const EXPANDED = window.RADAR_STARTER_EXPANDED || [];
+const CONTEXTS_EXPANDED = window.RADAR_CONTEXTS_EXPANDED || {};
 window.RADAR_BOOKS = window.RADAR_BOOKS || {};
 
 const STOP = new Set(("the and of to in he she it was were is are be been being a an for with that this these those i you we they his her their my your our him them me us who whom which what when where there here then than so as at by on from into out up down over under after before between through against about upon among within without toward towards unto not no nor but or if because while until since though yet also very much many more most other another same such only own again further once all any both each few some can will would shall should may might must do does did done have has had having s am could why its o").split(" "));
@@ -98,6 +104,7 @@ function parseRefs(e) {
   if (!e.refs) e.refs = [];
 }
 STARTER.forEach(e => { parseRefs(e); byId[e.id] = e; });
+EXPANDED.forEach(e => { parseRefs(e); byId[e.id] = e; });
 
 const lexiconLoaded = { OT: false, NT: false };
 const lexiconMaps = { OT: null, NT: null };
@@ -110,6 +117,10 @@ function buildMaps(entries) {
   return { exact, form };
 }
 const starterMaps = buildMaps(STARTER);
+const expandedMaps = {
+  OT: buildMaps(EXPANDED.filter(e => e.scope === "OT")),
+  NT: buildMaps(EXPANDED.filter(e => e.scope === "NT"))
+};
 function resolveIn(maps, tok) {
   if (!maps) return null;
   if (maps.exact[tok]) return maps.exact[tok];
@@ -121,9 +132,11 @@ function entryFor(tok, bookIdx) {
   const meta = BOOKMETA[bookIdx];
   if (!meta) return null;
   if (meta.name === "Genesis") {
-    return resolveIn(starterMaps, tok) || resolveIn(lexiconMaps.OT, tok);
+    return resolveIn(starterMaps, tok) || resolveIn(expandedMaps.OT, tok) ||
+      resolveIn(lexiconMaps.OT, tok);
   }
-  return resolveIn(lexiconMaps[meta.testament], tok);
+  return resolveIn(expandedMaps[meta.testament], tok) ||
+    resolveIn(lexiconMaps[meta.testament], tok);
 }
 
 /* ---------- lazy loading ---------- */
@@ -642,6 +655,19 @@ function renderContext() {
       labeledPara("Setting:", ctx.setting),
       labeledPara("Culture note:", ctx.culture));
     const entries = ctx.keywords.map(id => byId[id]).filter(Boolean);
+    if (entries.length) els.contextCard.appendChild(keywordChips(entries));
+    return;
+  }
+  const handCtx = CONTEXTS_EXPANDED[meta.name + ":" + chapter];
+  if (handCtx) {
+    const label = document.createElement("span");
+    label.className = "label"; label.textContent = handCtx.label;
+    const h = document.createElement("h2");
+    h.textContent = meta.name + " " + chapter + " — " + handCtx.title;
+    els.contextCard.append(label, h,
+      labeledPara("Setting:", handCtx.setting),
+      labeledPara("Culture note:", handCtx.culture));
+    const entries = handCtx.keywords.map(id => byId[id]).filter(Boolean);
     if (entries.length) els.contextCard.appendChild(keywordChips(entries));
     return;
   }
@@ -2455,7 +2481,8 @@ function blankCorrect(typed, blank) {
   return t !== "" && t === normalizeAnswer(blank);
 }
 function entryForAny(tok) {
-  return resolveIn(lexiconMaps.OT, tok) || resolveIn(lexiconMaps.NT, tok);
+  return resolveIn(expandedMaps.OT, tok) || resolveIn(expandedMaps.NT, tok) ||
+    resolveIn(lexiconMaps.OT, tok) || resolveIn(lexiconMaps.NT, tok);
 }
 function foundationsRefLabel(ref) {
   return ref.book + " " + ref.ch + ":" + ref.v +
