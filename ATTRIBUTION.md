@@ -34,6 +34,24 @@
   the English renderings (six high-traffic words hand-written
   and spot-checked). The exact Strong's gloss stays underneath,
   labeled with its dictionary and year.
+- **Lexicon senses (v18):** distinct senses shortened from
+  Brown-Driver-Briggs (1906, Old Testament) and Abbott-Smith
+  (1922, New Testament), both public domain. BDB structured
+  data: Open Scriptures Hebrew Bible Project
+  (github.com/openscriptures/HebrewLexicon), XML structure
+  and index licensed CC BY 4.0
+  (https://creativecommons.org/licenses/by/4.0/); the BDB
+  text itself is public domain. Abbott-Smith structured
+  data: Translatable Exegetical Tools
+  (github.com/translatable-exegetical-tools/Abbott-Smith),
+  public domain including the marked-up TEI version.
+  Senses are extracted from the lexicons' own sense
+  branches and shortened — never invented; uncertain
+  extraction is omitted. Abbott-Smith's Septuagint links
+  name the Hebrew words each Greek word renders; chips tap
+  to that Hebrew lemma where the Strong's number is given
+  in the source. Coverage: 8,535 Hebrew and 5,352 Greek
+  Strong's numbers; Septuagint links on 2,968 Greek words.
 - **Root pictures:** curated by Strong's number from standard
   lexicography; shown only where the concrete root meaning is
   well-established, framed as background. Debated etymologies

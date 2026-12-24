@@ -1150,6 +1150,103 @@ function appendMeaningBlock(parent, opts) {
     parent.append(glossLabel, meaning);
   }
   appendRootPictures(parent, opts.strongs);
+  appendSenses(parent, parseStrongsNumbers(opts.strongs), opts);
+}
+
+/* Lexicon senses v18 (Joshua, Dec 24 2026, ~2 AM): detailed
+   semantic branches, distinct senses only, short numbered
+   bullets inside a collapsible — never raw lexicon articles.
+   OT: Brown-Driver-Briggs (1906), public domain, structured
+   data via Open Scriptures Hebrew Bible Project (CC BY 4.0).
+   NT: Abbott-Smith (1922), public domain, with Septuagint
+   links back to the Hebrew words each Greek word renders.
+   Data lazy-loads by Strong's-number range, like the lemma
+   index; a word with no clean extraction shows no fold. */
+const SENSES_SHARDS = [
+  { file: "data/senses-ot-1.js", key: "RADAR_SENSES_OT_1", lo: 1, hi: 2323, lang: "H" },
+  { file: "data/senses-ot-2.js", key: "RADAR_SENSES_OT_2", lo: 2324, hi: 5352, lang: "H" },
+  { file: "data/senses-ot-3.js", key: "RADAR_SENSES_OT_3", lo: 5353, hi: 8674, lang: "H" },
+  { file: "data/senses-nt-1.js", key: "RADAR_SENSES_NT_1", lo: 1, hi: 2663, lang: "G" },
+  { file: "data/senses-nt-2.js", key: "RADAR_SENSES_NT_2", lo: 2664, hi: 7530, lang: "G" }
+];
+function ensureSenses(num) {
+  const lang = num[0], n = Number(num.slice(1));
+  const shard = SENSES_SHARDS.find(s => s.lang === lang && n >= s.lo && n <= s.hi);
+  if (!shard) return Promise.resolve(null);
+  if (window[shard.key]) return Promise.resolve(window[shard.key][num] || null);
+  return loadScript(shard.file).then(() => (window[shard.key] || {})[num] || null);
+}
+function appendSenses(parent, numbers, opts) {
+  numbers.forEach(num => {
+    const slot = document.createElement("div");
+    slot.className = "senses-slot";
+    parent.appendChild(slot);
+    ensureSenses(num).then(data => {
+      if (!data) { slot.remove(); return; }
+      const bullets = Array.isArray(data) ? data : (data.s || []);
+      if (!bullets.length) { slot.remove(); return; }
+      const hebrew = num[0] === "H";
+      const label = "Senses" + (numbers.length > 1 ? " " + num : "") +
+        (hebrew ? " — BDB (1906)" : " — Abbott-Smith (1922)");
+      const head = document.createElement("button");
+      head.type = "button";
+      head.className = "fold-head senses-head";
+      const body = document.createElement("div");
+      body.className = "fold-body senses-body";
+      const list = document.createElement("ol");
+      list.className = "senses-list";
+      bullets.forEach(b => {
+        const li = document.createElement("li");
+        li.textContent = b;
+        list.appendChild(li);
+      });
+      body.appendChild(list);
+      const note = document.createElement("p");
+      note.className = "note senses-note";
+      note.textContent = "Distinct senses shortened from the full " +
+        (hebrew ? "BDB" : "Abbott-Smith") +
+        " article. Context picks the sense in each verse.";
+      body.appendChild(note);
+      if (!hebrew && !Array.isArray(data) && data.x && data.x.length) {
+        const lxxLabel = document.createElement("p");
+        lxxLabel.className = "lxx-label";
+        lxxLabel.textContent =
+          "In the Septuagint (the Greek Old Testament), this word renders:";
+        body.appendChild(lxxLabel);
+        const row = document.createElement("div");
+        row.className = "strongs-row";
+        data.x.forEach(([hnum, heb]) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "btn strongs-chip";
+          b.textContent = heb + " · " + hnum + " — see every verse";
+          b.setAttribute("aria-label",
+            "See every verse tagged " + hnum + " in STEPBible alignment");
+          b.addEventListener("click", () => openLemma(hnum, {
+            returnLabel: opts.sensesReturnLabel || opts.returnLabel,
+            returnAction: opts.sensesReturnAction || opts.returnAction
+          }));
+          row.appendChild(b);
+        });
+        body.appendChild(row);
+      } else if (!hebrew && !Array.isArray(data) && data.l && data.l.length) {
+        const lxx = document.createElement("p");
+        lxx.className = "lxx-label";
+        lxx.textContent =
+          "In the Septuagint (the Greek Old Testament), this word renders Hebrew: " +
+          data.l.join(", ") + ".";
+        body.appendChild(lxx);
+      }
+      slot.append(head, body);
+      wireFold(head, body, "foldSenses", num, label, false);
+    }).catch(() => {
+      const p = document.createElement("p");
+      p.className = "note";
+      p.textContent = "Senses could not load — check the connection; " +
+        "senses already opened stay available offline.";
+      slot.appendChild(p);
+    });
+  });
 }
 
 function renderEntry(e) {
@@ -1183,7 +1280,12 @@ function renderEntry(e) {
   const meaningBlock = document.createElement("div");
   appendMeaningBlock(meaningBlock, {
     meaning: e.meaning, forms: e.forms, strongs: e.strongs,
-    returnLabel: "study tree", returnAction: () => showPanel()
+    returnLabel: "study tree", returnAction: () => showPanel(),
+    sensesReturnLabel: "study tree",
+    sensesReturnAction: () => {
+      studyStack = lemmaStack; studyOrigin = lemmaOrigin;
+      studyReturnAction = lemmaSra; showPanel();
+    }
   });
   const scopeName = e.scope === "Genesis" ? "Genesis"
     : e.scope === "OT" ? "the Old Testament" : "the New Testament";
@@ -1682,6 +1784,7 @@ function renderLemma(num, entry, hint) {
   const glossCounts = {};
   occRefs.forEach(o => { glossCounts[o.gloss] = (glossCounts[o.gloss] || 0) + 1; });
   const spread = Object.entries(glossCounts).sort((a, b) => b[1] - a[1]);
+  const stateAtRender = lemmaState;
   appendMeaningBlock(meaningBlock, {
     meaning: hint.meaning, forms: spread.slice(0, 3).map(([g]) => g),
     strongs: num, spreadTop: spread[0], occurrences: occRefs.length,
@@ -1689,7 +1792,12 @@ function renderLemma(num, entry, hint) {
     returnAction: () => {
       showView("lemma", true);
       if (lemmaState) setReturn(lemmaState.returnLabel, lemmaState.returnAction);
-    }
+    },
+    sensesReturnLabel: "every verse of " + num,
+    sensesReturnAction: () => openLemma(num, {
+      returnLabel: stateAtRender ? stateAtRender.returnLabel : "reading",
+      returnAction: stateAtRender ? stateAtRender.returnAction : undefined
+    })
   });
   const spreadP = document.createElement("p");
   spreadP.className = "lemma-spread";

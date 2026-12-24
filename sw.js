@@ -1,4 +1,10 @@
-/* Radar for Truth — offline cache, lemma search v17
+/* Radar for Truth — offline cache, lexicon senses v18
+   (Joshua, Dec 24 2026, ~2 AM: BDB 1906 / Abbott-Smith 1922
+   distinct senses as short bullets in a collapsible, Greek
+   folds carrying Septuagint links to the Hebrew lemma.
+   Senses shards data/senses-*.js lazy-load by number range
+   and cache on first open; not in CORE.)
+   Lemma search v17 history:
    (Joshua, Dec 24 2026, 1:45 AM: the Strong's number itself
    tappable — every verse tagged with that exact Hebrew or
    Greek lemma in STEPBible TAHOT/TAGNT alignment, whatever
@@ -79,7 +85,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-lemma-search-v17-root-picture";
+const CACHE = "radar-lexicon-senses-v18";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest

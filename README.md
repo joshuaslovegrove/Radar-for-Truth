@@ -35,6 +35,12 @@ with it will anchor them. Especially in this modern world.
   framed as background; debated roots omitted or marked
   uncertain — never the root fallacy of forcing ancient
   origin onto later usage
+- Senses fold (Joshua, Dec 24, 2026): distinct senses as
+  short numbered bullets in a collapsible — BDB (1906) for
+  Hebrew, Abbott-Smith (1922) for Greek, both public
+  domain, shortened from the full articles, never raw.
+  Greek folds show the Hebrew word rendered in the
+  Septuagint, tappable to that Hebrew lemma
 - Search by word or phrase (first mention starred),
   by scripture reference, and by Strong's number
 - The Strong's number in every deep dive is tappable:
@@ -204,9 +210,15 @@ Library live in the household version.
    pinned Back bar names the lemma and returns to the
    exact spot. Search accepts H2617/G26. Index shards
    lazy-load by number range and cache once opened.
-9. How to Use, offline, journal export/import
-10. GitHub Pages live; test on a real phone
-11. Android wrapper (APK), signed, direct share
+9. Lexicon senses v18 (Dec 24, 2026, Joshua's spec:
+   BDB/Abbott-Smith semantic branches, distinct senses
+   only as short bullets in a collapsible, Septuagint
+   links): 8,535 Hebrew + 5,352 Greek Strong's numbers,
+   Septuagint links on 2,968 Greek words, five lazy
+   shards (~1 MB total) caching once opened
+10. How to Use, offline, journal export/import
+11. GitHub Pages live; test on a real phone
+12. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.

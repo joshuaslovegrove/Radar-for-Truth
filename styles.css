@@ -386,3 +386,13 @@ input[type="date"]:focus-visible{outline:4px solid var(--accent); outline-offset
 }
 .plain-sense{font-size:1.05em; margin:2px 0 6px}
 .root-picture{font-style:italic; margin:10px 0 4px}
+
+/* Lexicon senses v18 (Joshua, Dec 24 2026): distinct senses
+   as short numbered bullets inside a fold, below Plain sense,
+   the exact Strong's gloss, and Root picture. Septuagint
+   links are big tappable chips. Words, never color alone. */
+.senses-head{margin-top:14px}
+.senses-list{margin:8px 0; padding-left:1.6em; line-height:1.65}
+.senses-list li{margin:8px 0}
+.senses-note{margin:8px 0}
+.lxx-label{font-weight:bold; margin:14px 0 4px; line-height:1.6}
