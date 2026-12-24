@@ -109,3 +109,14 @@
   translation (1854–55), both public domain. Context lines are
   plain summaries written for this app; disputed wording is
   labeled.
+
+- **Kid stories (v71):** Elsie E. Egermeier, *Bible-Story Book*
+  (Gospel Trumpet Company, Anderson, Indiana, 1922). US public
+  domain (published before 1931); digitized scan via Internet
+  Archive (biblestorybook00eger). Titles, references, and
+  shortened openings, cleaned from the scan and labeled in the
+  app as a retelling, never Scripture. Later revised editions
+  (1955 onward) are not public domain and were not used; the
+  Egermeier trademark is not claimed. Foster's *Story of the
+  Bible* (1911) and Doré's engravings (1866) were researched
+  and deferred — see README v71 entry.

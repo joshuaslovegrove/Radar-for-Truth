@@ -1660,3 +1660,10 @@ html[data-dive-mode="kid"] .panel-body .plain-sense{font-size:1.3em}
 .heavy-label{font-weight:bold; margin-top:16px}
 .heavy-entry{margin-top:4px}
 .heavy-note{color:var(--muted); font-size:.9em; margin-top:4px}
+
+/* Kid stories v71: Egermeier retelling card in the
+   Kid sheet, labeled retelling every time. */
+.kid-story-card{margin-top:20px}
+.kid-story-title{font-weight:bold; font-size:1.1em; margin-top:4px}
+.kid-story-excerpt{margin-top:4px}
+.kid-story-label{color:var(--muted); font-size:.9em; margin-top:4px}

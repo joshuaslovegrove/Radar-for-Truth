@@ -92,7 +92,7 @@ with it will anchor them. Especially in this modern world.
   the traced layers, the word index, and the Strong's-number
   verse lists are kept once opened. A book never opened
   needs a connection the first time. The Settings menu
-  carries one "Download All for Offline" button: all 124
+  carries one "Download All for Offline" button: all 125
   files (66 books and every layer, about 25 MB) kept in one
   tap, with plain progress and a re-check that counts what
   the cache really holds. Download All asks the browser for
@@ -1064,8 +1064,24 @@ Library live in the household version.
     could not be verified. 17 new lazy shards;
     Download All manifest grows to 124 files, about
     25 MB.
-62. GitHub Pages live; test on a real phone
-63. Android wrapper (APK), signed, direct share
+62. Kid stories v71 (Dec 24, 2026, modes stage 4 of
+    4). Kid mode gains a story card for the chapter
+    being read: Elsie E. Egermeier, Bible-Story Book
+    (1922, US public domain; later revised editions
+    not public domain, not used) — 232 stories,
+    shortened openings cleaned from the 1922 scan,
+    always labeled a retelling, never Scripture.
+    About a third of chapters have a story; no match
+    means no card, never a nearest wrong story.
+    Foster (1911) skipped for now (weaker scan,
+    missing pages); Dore engravings (1866) deferred —
+    binary images cannot ride the snapshot push,
+    hotlinking breaks offline, many plates are
+    frightening for Kid mode. 1 new lazy shard;
+    Download All manifest grows to 125 files, about
+    25 MB.
+63. GitHub Pages live; test on a real phone
+64. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.

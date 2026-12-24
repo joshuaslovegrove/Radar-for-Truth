@@ -1,3 +1,24 @@
+/* Kid stories v71 (Joshua, Dec 24 2026, 11:18 AM
+   modes, stage 4 of 4): Kid mode gains a story card
+   for the chapter being read — Elsie E. Egermeier,
+   Bible-Story Book (Gospel Trumpet Co., Anderson
+   Indiana, 1922; US public domain; later revised
+   editions are not public domain and were not
+   used). 232 stories with explicit references;
+   shortened openings cleaned from the 1922 scan,
+   excerpts too damaged by scan errors dropped to
+   title + reference only. Always labeled a
+   retelling, never Scripture. Coverage is honest:
+   about a third of chapters have a story; where
+   none matches, no card shows — never a nearest
+   wrong story. Broad whole-book stories show only
+   on their first chapter. Foster's Story of the
+   Bible (1911) was skipped for now (weaker scan,
+   missing pages); Dore engravings (1866) deferred:
+   binary images cannot ride the UTF-8 snapshot
+   push, hotlinking breaks offline, and many plates
+   are frightening for Kid mode. Download All grows
+   to 125 files, about 25 MB. */
 /* Heavy enrich v70 (Joshua, Dec 24 2026, 11:18 AM
    modes, stage 3 of 4): public-domain depth for
    Heavy mode only. Root & Lexicon gains Gesenius
@@ -5073,6 +5094,58 @@ function appendCommentary(thread, origin) {
   });
 }
 
+/* Kid stories v71: story card matched by the origin
+   chapter. Retelling labeled every time. */
+function appendKidStory(parent, origin) {
+  if (!origin) return;
+  const slot = document.createElement("div");
+  slot.className = "kid-story-slot";
+  parent.appendChild(slot);
+  ensureShardData("data/kid-stories.js", "RADAR_KID_STORIES")
+    .then(stories => {
+      const matches = (Array.isArray(stories) ? stories : [])
+        .filter(st => (st.g || []).some(range => {
+          if (range[0] !== origin[0]) return false;
+          const span = range[2] - range[1] + 1;
+          if (span > 10) return origin[1] === range[1];
+          return origin[1] >= range[1] && origin[1] <= range[2];
+        }))
+        .slice(0, 2);
+      matches.forEach(st => {
+        const card = document.createElement("div");
+        card.className = "kid-story-card";
+        const head = document.createElement("h3");
+        head.textContent = "Story for this chapter";
+        const title = document.createElement("p");
+        title.className = "kid-story-title";
+        title.textContent = st.t + " (" + st.r + ")";
+        card.append(head, title);
+        if (st.x) {
+          const ex = document.createElement("p");
+          ex.className = "kid-story-excerpt";
+          ex.textContent = st.x;
+          card.appendChild(ex);
+        }
+        const label = document.createElement("p");
+        label.className = "kid-story-label";
+        label.textContent = "Story retelling — Elsie E. Egermeier, " +
+          "Bible-Story Book (1922), shortened. A retelling, " +
+          "not Scripture.";
+        card.appendChild(label);
+        const range = (st.g || [])[0];
+        if (range) {
+          card.appendChild(chipButton(
+            "Read it in the Bible — " +
+              BOOKMETA[range[0]].name + " " + range[1],
+            "Read the story in the Bible at " +
+              BOOKMETA[range[0]].name + " chapter " + range[1],
+            () => refJump([range[0], range[1], 1])));
+        }
+        slot.appendChild(card);
+      });
+    }).catch(() => {});
+}
+
 /* Lexicon senses v18 (Joshua, Dec 24 2026, ~2 AM): detailed
    semantic branches, distinct senses only, short numbered
    bullets inside a collapsible — never raw lexicon articles.
@@ -5471,6 +5544,9 @@ function renderEntry(e) {
       seeBtn.setAttribute("aria-expanded", "false");
       els.panelBody.append(story, seeBtn, preview);
     }
+    /* Kid stories v71: Egermeier retelling card for
+       this chapter, where one honestly matches */
+    appendKidStory(els.panelBody, studyOrigin);
     if (typeof listenSupported !== "undefined" && listenSupported &&
         studyOrigin && studyOrigin[0] === bookIdx &&
         studyOrigin[1] === chapter) {
@@ -8740,7 +8816,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-heavy-enrich-v70";
+const OFFLINE_CACHE = "radar-kid-stories-v71";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
@@ -8771,7 +8847,9 @@ function offlineFileList() {
     "data/jfb-3.js", "data/jfb-4.js", "data/jfb-5.js",
     "data/jfb-6.js", "data/jfb-7.js", "data/jfb-8.js",
     "data/henry-ot.js", "data/henry-nt.js",
-    "data/isbe.js", "data/heavy-context.js"
+    "data/isbe.js", "data/heavy-context.js",
+    /* Kid stories v71 */
+    "data/kid-stories.js"
   ];
   BOOKMETA.forEach(b => files.push("data/books/" + b.slug + ".js"));
   return files;
