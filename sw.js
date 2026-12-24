@@ -1,4 +1,10 @@
-/* Radar for Truth — offline cache, study marks v27
+/* Radar for Truth — offline cache, try it cards v28
+   (Joshua, Dec 24 2026, 2:41 AM: How to Use bullet wall
+   replaced by five interactive Try-it cards; the whole
+   old guide relocates verbatim into one folded About &
+   Data Sources drawer, Download All button included.
+   No new files; Download All manifest stays 93 files.)
+   Study marks v27 history:
    (Joshua, Dec 24 2026, 2:38 AM: "Study marks: On | Off"
    toggle beside A− A+ — off hides deep-word underlines
    for calm reading, every word still tappable, state
@@ -143,7 +149,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-study-marks-v27";
+const CACHE = "radar-try-it-cards-v28";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest

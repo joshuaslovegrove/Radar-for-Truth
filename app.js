@@ -150,6 +150,20 @@
    with that section open, so every bridge and Back bar
    keeps its exact return; Back labels name the section.
    Nothing deleted; all saved state untouched.
+   Study marks v27 (Joshua, Dec 24 2026, 2:38 AM) sits
+   beside A− A+; see applyStudyMarks below.
+   Try-it cards v28 (Joshua, Dec 24 2026, 2:41 AM:
+   "Shorten the 'How to Use' Guide into Quick Visual
+   Examples"): the bullet wall becomes five interactive
+   Try-it cards — tap an underlined word, open the
+   drawers, @John 3:16 in the journal, search H2617,
+   Study by topic or plan — each landing the reader
+   where it happens. Every old fact relocates, verbatim,
+   into the single folded About & Data Sources drawer at
+   the bottom (attribution, offline mechanics with the
+   Download All button, backup notes, root-fallacy
+   guard, certainty honesty, edge cases). Nothing cut;
+   How to Use stays the first tab, app opens on Read.
    Static, no server. Books and traced lexicons load on demand
    and cache on the device. Journal + place + theme in localStorage. */
 
@@ -483,8 +497,10 @@ function makeDrawer(parent, layer, label) {
   wireFold(head, body, "foldDrawer", layer, label, false);
   return body;
 }
-/* How to Use: every h3 section folds. Default all closed, so
-   the page starts short — a contents list of headings. */
+/* How to Use (try-it cards v28): the five cards stay visible;
+   the one h3 — About & Data Sources — folds, default closed,
+   state remembered like every other section. Its body holds
+   the whole old guide, relocated verbatim. */
 const howtoFolds = [];
 function setupHowtoFolds() {
   const card = document.querySelector("#view-howto .howto");
@@ -521,6 +537,46 @@ function setupHowtoFolds() {
     () => howtoFolds.forEach(f => f.set(true)));
   if (closeAll) closeAll.addEventListener("click",
     () => howtoFolds.forEach(f => f.set(false)));
+}
+/* Try-it cards v28: each card does the thing or lands the
+   reader where it happens. Nothing here writes saved data:
+   the journal example is placed in the writing box for the
+   reader to keep, edit, or clear — never saved for them. */
+function setupTryItCards() {
+  const on = (id, fn) => { const b = $(id); if (b) b.addEventListener("click", fn); };
+  on("tryWord", () => {
+    goTo(0, 1, 1, { highlight: { from: 1, to: 1 } });
+    setReturn("How to Use", () => showView("howto"));
+  });
+  on("tryDrawers", () => {
+    goTo(0, 1, 1, { highlight: { from: 1, to: 1 } });
+    const entry = entryFor("God", 0);
+    if (entry) openStudy({ type: "entry", id: entry.id }, [0, 1, 1]);
+    else openStudy({ type: "word", word: "God" }, [0, 1, 1]);
+  });
+  on("tryJournal", () => {
+    showView("journal");
+    const box = els.journalText;
+    if (!box.value.includes("@John 3:16")) {
+      box.value = (box.value.trim() ? box.value.replace(/\s+$/, "") + "\n" : "") +
+        "@John 3:16 ";
+    }
+    els.journalStatus.textContent =
+      "Example ready in the writing box. Save it, add your own words, " +
+      "or clear it — then tap the @John 3:16 chip in the saved entry.";
+    box.focus();
+  });
+  on("trySearch", () => {
+    showView("search");
+    els.searchInput.value = "H2617";
+    runSearch();
+  });
+  on("tryStudy", () => {
+    showView("topics"); /* Study, Topics open */
+    if (studyFolds.plans) { studyFolds.plans.set(true); renderPlans(); }
+    const el = $("study-section-topics");
+    if (el && el.scrollIntoView) el.scrollIntoView();
+  });
 }
 /* Doctrine hinge words fold under their heading. Default
    closed: the five lines and check-in already fill the page,
@@ -3851,7 +3907,8 @@ function setupBackup() {
 
 /* ---------- Download All for Offline (v23) ----------
    Joshua, Dec 24 2026, 2:16 AM: one button in How to Use →
-   Offline caches all 66 books and every traced layer in one
+   About & Data Sources → Offline (moved there in v28)
+   caches all 66 books and every traced layer in one
    tap, before travel or a building with poor signal. Files
    go into the service worker's own cache (same name as
    sw.js CACHE — keep the two in step). Already-downloaded
@@ -3859,7 +3916,7 @@ function setupBackup() {
    never by trusting a stored date alone: a browser may
    evict cache under storage pressure, and the button says
    so plainly. About 13 MB; Wi-Fi note in How to Use. */
-const OFFLINE_CACHE = "radar-study-marks-v27";
+const OFFLINE_CACHE = "radar-try-it-cards-v28";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
@@ -3985,6 +4042,7 @@ function setupDownloadAll() {
 migrateCheckinsToJournal(); /* v25: fold old check-ins in, once */
 renderCheckinLines();
 setupHowtoFolds();
+setupTryItCards();
 setupDownloadAll();
 setupBackup();
 setupDoctrineWordsFold();

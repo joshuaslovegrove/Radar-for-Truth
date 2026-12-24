@@ -160,8 +160,31 @@ textarea{
 .checkin-lines li{margin-bottom:6px}
 .checkin-bridge-btn{min-height:64px; width:100%; text-align:left; font-size:1em}
 .howto h3{margin:20px 0 6px}
+.howto h4{margin:20px 0 6px; font-size:1em}
 .howto ul{margin:8px 0 14px; padding-left:1.3em}
 .howto li{margin-bottom:10px; line-height:1.55}
+/* Try-it cards v28 (Joshua, Dec 24 2026, 2:41 AM): five
+   quick visual examples replace the bullet wall; each card
+   is a big number, one plain line, and a real Try it that
+   lands the reader where it happens. The full guide lives
+   in the single folded About & Data Sources drawer below.
+   Words and shape, never color alone. */
+.try-cards{display:flex; flex-direction:column; gap:12px; margin:14px 0 6px}
+.try-card{
+  display:flex; gap:14px; align-items:flex-start;
+  border:2px solid var(--border); border-radius:14px;
+  background:var(--surface); padding:16px;
+}
+.try-num{
+  font-size:1.7em; font-weight:bold; line-height:1.1;
+  border:3px solid var(--accent); border-radius:999px;
+  min-width:56px; min-height:56px; text-align:center;
+  padding-top:8px;
+}
+.try-text{flex:1; min-width:0}
+.try-title{margin:2px 0 4px; font-weight:bold; font-size:1.08em; line-height:1.4}
+.try-line{margin:0 0 12px; color:var(--muted); line-height:1.45}
+.try-btn{width:100%; min-height:60px; font-size:1em; text-align:left; padding:14px 18px}
 .backdrop{
   position:fixed; inset:0; background:rgba(0,0,0,.55); z-index:30;
 }

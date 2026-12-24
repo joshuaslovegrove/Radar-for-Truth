@@ -357,8 +357,20 @@ Library live in the household version.
     unchanged; highlighted landing verse still shows.
     State in words, remembered on device, carried in the
     backup export. Download All manifest stays 93 files.
-19. GitHub Pages live; test on a real phone
-20. Android wrapper (APK), signed, direct share
+19. Try-it cards v28 (Dec 24, 2026, Joshua's spec: shorten
+    How to Use into quick visual examples): five interactive
+    Try-it cards — tap an underlined word (Genesis 1:1),
+    open the drawers (a live deep dive), @John 3:16 in the
+    journal, search H2617, Study by topic or plan — replace
+    the bullet wall. Every old fact relocates verbatim into
+    one folded About & Data Sources drawer at the bottom:
+    attribution, offline mechanics with the Download All
+    button, backup notes, root-fallacy guard, certainty
+    honesty, edge cases. Nothing cut. How to Use stays the
+    first tab; the app opens on Read. Download All manifest
+    stays 93 files.
+20. GitHub Pages live; test on a real phone
+21. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.
