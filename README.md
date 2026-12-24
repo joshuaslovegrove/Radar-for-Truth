@@ -825,8 +825,27 @@ Library live in the household version.
     new draft and prompt fields (validated on import);
     old entries safe; BSB text byte-true. No new files;
     Download All manifest stays 95 files, about 14 MB.
-47. GitHub Pages live; test on a real phone
-48. Android wrapper (APK), signed, direct share
+47. Listen v56 (Dec 24, 2026, Joshua's go: "They can
+    listen to it read." / "Go"). A quiet ▶ Listen bar in
+    Read reads the chapter verse by verse in the phone's
+    own voice (Web Speech synthesis — offline, free, no
+    account). Exact BSB verse text spoken, nothing
+    added: no verse numbers or headings, blank verses
+    skipped. The verse being read highlights and gently
+    scrolls into view (Pages mode turns to its page);
+    tapping a verse number starts there. Pause/Resume/
+    Stop and Slower/Normal/Faster, remembered and
+    carried in backup. Words stay tappable — diving
+    pauses, closing the sheet resumes; leaving the tab
+    pauses, returning resumes; changing chapter stops
+    clean. Chapter end stops with Listen again / Next
+    chapter offered, never a surprise auto-advance.
+    Unsupported browsers never see the bar. Voice
+    quality and lock-screen playback are the phone's;
+    BSB text byte-true. No new files; Download All
+    manifest stays 95 files, about 14 MB.
+48. GitHub Pages live; test on a real phone
+49. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.

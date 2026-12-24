@@ -1,4 +1,14 @@
-/* Radar for Truth — offline cache, seamless journal v55
+/* Radar for Truth — offline cache, listen v56
+   (Joshua, Dec 24 2026, ~6:20 AM: "They can listen to
+   it read." / "Go" — quiet ▶ Listen bar reads the
+   chapter verse by verse in the phone's own voice,
+   exact BSB text, highlight follows, tap a verse number
+   to start there, Pause/Resume/Stop, remembered speed,
+   dive/tab pauses resume, chapter end offers next
+   without auto-advance, unsupported browsers see no
+   bar. No new files; Download All manifest stays 95
+   files, about 14 MB.)
+   Seamless journal v55 history:
    (Joshua, Dec 24 2026, ~6:12 AM: all five journaling
    pieces sequenced — capture without leaving with chapter
    stamps, one today canvas with persisted drafts, voice
@@ -317,7 +327,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-seamless-journal-v55";
+const CACHE = "radar-listen-v56";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest

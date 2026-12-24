@@ -119,7 +119,7 @@
           only — context gives the meaning; debated roots are
           omitted or marked uncertain.</p>
       </div>
-        <p class="aa-version">Radar for Truth — seamless journal v55</p>
+        <p class="aa-version">Radar for Truth — listen v56</p>
       </details>
       </div>
     </div>
@@ -168,6 +168,29 @@
       Every word is tappable. Words without an underline say plainly if they are not yet traced.</p>
 
     <h2 id="chapterHeading" class="chapter-heading"></h2>
+    <!-- Listen v56: quiet read-aloud bar. One button when
+         idle; Pause/Stop/speed while the chapter is being
+         read in the phone's own voice. Hidden entirely
+         where the browser has no speech synthesis. -->
+    <div id="listenBar" class="listen-bar hidden" role="group"
+      aria-label="Listen to this chapter read aloud">
+      <button id="listenToggle" class="btn listen-main" type="button"
+        aria-label="Listen to this chapter read aloud">▶ Listen</button>
+      <button id="listenStop" class="btn hidden" type="button">■ Stop</button>
+      <div id="listenSpeed" class="listen-speed hidden" role="group"
+        aria-label="Listening speed">
+        <button class="btn listen-speed-btn" type="button"
+          data-speed="slower" aria-pressed="false">Slower</button>
+        <button class="btn listen-speed-btn" type="button"
+          data-speed="normal" aria-pressed="true">Normal</button>
+        <button class="btn listen-speed-btn" type="button"
+          data-speed="faster" aria-pressed="false">Faster</button>
+      </div>
+      <button id="listenNext" class="btn hidden" type="button">Next chapter →</button>
+      <button id="listenDismiss" class="btn hidden" type="button"
+        aria-label="Close the finished listening bar">✕</button>
+      <p id="listenStatus" class="note listen-status" role="status"></p>
+    </div>
     <div id="pageBar" class="page-bar hidden" role="group" aria-label="Turn the page">
       <button id="prevPage" class="btn page-btn" type="button">◀ Prev page</button>
       <span id="pageStatus" class="page-status" role="status"></span>
@@ -431,7 +454,7 @@
       </div>
       <h3>Quick reference</h3>
       <ol class="quick-reference">
-        <li>Tap any word for its Hebrew or Greek root; Plain sense comes first, and the two drawers hold the deeper study. Study marks live in <strong>Settings</strong>.</li>
+        <li>Tap any word for its Hebrew or Greek root; Plain sense comes first, and the two drawers hold the deeper study. Study marks live in <strong>Settings</strong>. Tap <strong>▶ Listen</strong> to hear the chapter read aloud; tap a verse number to start there.</li>
         <li>Save a word or trail to the Journal, or write a note right in the dive sheet or at a chapter's end; typed references like John 3:16 become tappable @ chips when you save.</li>
         <li>Search a word, phrase, reference, or Strong's number like H2617 to see every verse.</li>
         <li>Study holds plans, Doctrine, Foundations, and Topics; <strong>Settings</strong> holds display, offline download, backup, and sources.</li>

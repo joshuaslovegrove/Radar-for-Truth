@@ -1,3 +1,20 @@
+/* Listen v56 (Joshua, Dec 24 2026, ~6:20 AM: "They can
+   listen to it read." / "Go"): a quiet ▶ Listen bar in
+   Read reads the chapter verse by verse in the phone's
+   own voice (Web Speech synthesis — offline, free, no
+   account). Exact BSB verse text spoken, nothing added:
+   no verse numbers or headings, blank verses skipped.
+   The verse being read highlights and gently scrolls
+   into view (Pages mode turns to its page); tapping a
+   verse number starts there; Pause/Resume/Stop and
+   Slower/Normal/Faster (remembered, carried in backup).
+   Words stay tappable — diving pauses, closing the
+   sheet resumes; leaving the tab pauses, returning
+   resumes; changing chapter stops clean. Chapter end
+   stops with Listen again / Next chapter offered, never
+   a surprise auto-advance. Unsupported browsers never
+   see the bar. BSB text byte-true. No new files;
+   Download All manifest stays 95 files, about 14 MB. */
 /* Seamless journal v55 (Joshua, Dec 24 2026, ~6:12 AM:
    "Do all in the order that appropriate" — all five
    journaling pieces, sequenced). (1+4) Capture without
@@ -869,7 +886,9 @@ const els = {};
  "chapterNoteText","chapterNoteSave","chapterNoteStatus",
  "journalTodayLabel","journalPrompt","journalPromptText",
  "journalPromptDismiss","journalVoice","journalVoiceStatus",
- "journalPromptToggle"].forEach(id => { els[id] = $(id); });
+ "journalPromptToggle","listenBar","listenToggle","listenStop",
+ "listenSpeed","listenNext","listenDismiss","listenStatus"
+].forEach(id => { els[id] = $(id); });
 
 function savePlace() {
   store.set("place", { book: BOOKMETA[bookIdx].name, chapter,
@@ -1417,6 +1436,12 @@ function setupStudyFolds() {
 }
 function showView(view, keepReturn) {
   setAaOpen(false); /* v38: settings never linger over a new tab */
+  /* Listen v56: leaving Read pauses the reading; coming
+     back resumes it — only if leaving is what paused it.
+     A manual pause stays paused. */
+  if (typeof listenOnViewChange === "function") {
+    listenOnViewChange(STUDY_SECTIONS.includes(view) ? "study" : view);
+  }
   document.body.classList.remove("tabs-hidden"); /* v50 */
   /* Leaving the reader by tab means he found his own way back;
      the fixed Back bar (v7) must not linger over other tabs.
@@ -1646,6 +1671,7 @@ function exitWalk() {
 function setupGuidedWalk() {
   if (els.walkStart) {
     els.walkStart.addEventListener("click", () => {
+      if (typeof stopListen === "function") stopListen();
       walk = { step: 1,
         saved: { bookIdx, chapter, anchorVerse } };
       if (!els.panel.classList.contains("hidden")) closePanel(false);
@@ -1750,9 +1776,16 @@ function updatePickerLabels() {
 function closePicker() {
   els.pickerPanel.classList.add("hidden");
   els.placePillBtn.setAttribute("aria-expanded", "false");
+  /* Listen v56: choosing a chapter stops the reading via
+     goTo; cancelling resumes it. Deferred a tick so a
+     goTo in the same tap wins and no blip sounds. */
+  if (typeof listenResumeAfter === "function") {
+    listenResumeAfter("picker");
+  }
 }
 function openPicker(keepScroll) {
   document.body.classList.remove("tabs-hidden"); /* v50 */
+  if (typeof pauseListen === "function") pauseListen("picker");
   els.pickerPanel.classList.remove("hidden");
   els.placePillBtn.setAttribute("aria-expanded", "true");
   if (!keepScroll) {
@@ -1999,6 +2032,14 @@ $("nextChapter").addEventListener("click", () => stepChapter(1));
 let renderToken = 0;
 function goTo(b, ch, verse, opts) {
   opts = opts || {};
+  /* Listen v56: moving to another chapter stops the
+     reading clean; re-rendering this chapter keeps it. */
+  if (typeof listenOnChapterChange === "function") {
+    listenOnChapterChange(
+      Math.min(BOOKMETA.length - 1, Math.max(0, b)),
+      Math.min(BOOKMETA[Math.min(BOOKMETA.length - 1,
+        Math.max(0, b))].chapters, Math.max(1, ch)));
+  }
   bookIdx = Math.min(BOOKMETA.length - 1, Math.max(0, b));
   chapter = Math.min(BOOKMETA[bookIdx].chapters, Math.max(1, ch));
   anchorVerse = verse || 1;
@@ -2293,10 +2334,7 @@ function renderChapter() {
         if (!numbered.has(v)) {
           numbered.add(v);
           span.id = "verse-" + v;
-          const num = document.createElement("span");
-          num.className = "verse-num"; num.textContent = v;
-          num.setAttribute("aria-label", "Verse " + v);
-          span.appendChild(num);
+          span.appendChild(makeVerseNum(v));
         }
         if (highlight && v >= highlight.from && v <= highlight.to) {
           span.classList.add("flash");
@@ -2312,10 +2350,7 @@ function renderChapter() {
       const p = document.createElement("p");
       p.className = "verse"; p.id = "verse-" + v; p.dataset.verse = v;
       if (highlight && v >= highlight.from && v <= highlight.to) p.classList.add("flash");
-      const num = document.createElement("span");
-      num.className = "verse-num"; num.textContent = v;
-      num.setAttribute("aria-label", "Verse " + v);
-      p.appendChild(num);
+      p.appendChild(makeVerseNum(v));
       appendWords(p, text, v);
       els.verses.appendChild(p);
     });
@@ -2329,6 +2364,7 @@ function renderChapter() {
      not wipe the tapped verse/word mark under an open sheet. */
   if (typeof applySheetMark === "function") applySheetMark();
   if (typeof applyWalkTarget === "function") applyWalkTarget();
+  if (typeof applyListenMark === "function") applyListenMark();
 }
 
 /* ---------- @ reference chips in plain text ---------- */
@@ -2812,6 +2848,357 @@ if (els.chapterNoteSave) {
       "Saved in today's journal ✓";
   });
 }
+/* Listen v56 (Joshua, Dec 24 2026, ~6:20 AM: "They can
+   listen to it read." / "Go"): read-aloud for eye rest.
+   One quiet ▶ Listen bar under the chapter heading reads
+   the chapter verse by verse in the phone's own voice
+   (Web Speech synthesis — built into the browser, works
+   offline once voices are on the device, no cost, no
+   account). Exact BSB verse text is spoken and nothing
+   added: no verse numbers, no section headings, blank
+   verses skipped honestly. The verse being read
+   highlights and gently scrolls into view; in Pages mode
+   the page turns to follow. Tapping a verse number
+   starts there. Pause/Resume/Stop, and Slower/Normal/
+   Faster remembered on device (radar.listenSpeed, so
+   backup carries it). Words stay tappable while it
+   reads: diving pauses, closing the sheet resumes.
+   Leaving the Read tab pauses, returning resumes;
+   changing chapter stops clean. At the chapter's end it
+   stops and offers Listen again / Next chapter — never
+   a surprise auto-advance. Where the browser has no
+   speech synthesis the bar never shows: no dead end.
+   Honest weeds: voice quality is the phone's, Hebrew
+   names may be mangled, and lock-screen playback depends
+   on the browser — the installed app is the steadier
+   road for that, later. */
+const listenSupported =
+  typeof window !== "undefined" &&
+  "speechSynthesis" in window &&
+  typeof window.SpeechSynthesisUtterance === "function";
+const LISTEN_RATES = { slower: 0.8, normal: 1, faster: 1.25 };
+let listenSpeed = store.get("listenSpeed", "normal");
+if (!LISTEN_RATES[listenSpeed]) listenSpeed = "normal";
+/* mode: idle | playing | paused | done. token guards
+   utterance callbacks: cancel() can still fire onend in
+   some browsers, and a stale callback must never advance
+   a reading that was stopped, jumped, or restarted. */
+const listen = {
+  mode: "idle", book: -1, chapter: 0, verse: 1,
+  token: 0, pauseReason: null, restartOnResume: false,
+  note: ""
+};
+function listenRefText() {
+  return BOOKMETA[listen.book].name + " " + listen.chapter +
+    ":" + listen.verse;
+}
+function listenNextLabel() {
+  const meta = BOOKMETA[listen.book];
+  if (listen.chapter < meta.chapters) {
+    return meta.name + " " + (listen.chapter + 1);
+  }
+  if (listen.book < BOOKMETA.length - 1) {
+    return BOOKMETA[listen.book + 1].name + " 1";
+  }
+  return null;
+}
+function paintListen() {
+  if (!els.listenBar) return;
+  els.listenBar.classList.toggle("hidden", !listenSupported);
+  if (!listenSupported) return;
+  const active = listen.mode === "playing" ||
+    listen.mode === "paused";
+  els.listenBar.classList.toggle("listen-active",
+    active || listen.mode === "done");
+  const meta = BOOKMETA[bookIdx];
+  if (listen.mode === "playing") {
+    els.listenToggle.textContent = "⏸ Pause";
+    els.listenToggle.setAttribute("aria-label",
+      "Pause listening at " + listenRefText());
+    els.listenStatus.textContent =
+      "Listening — " + listenRefText();
+  } else if (listen.mode === "paused") {
+    els.listenToggle.textContent = "▶ Resume";
+    els.listenToggle.setAttribute("aria-label",
+      "Resume listening at " + listenRefText());
+    els.listenStatus.textContent =
+      "Paused — " + listenRefText();
+  } else if (listen.mode === "done") {
+    els.listenToggle.textContent = "▶ Listen again";
+    els.listenToggle.setAttribute("aria-label",
+      "Listen to " + BOOKMETA[listen.book].name + " " +
+      listen.chapter + " again from verse 1");
+    els.listenStatus.textContent = "Finished " +
+      BOOKMETA[listen.book].name + " " + listen.chapter + ".";
+  } else {
+    els.listenToggle.textContent = "▶ Listen";
+    els.listenToggle.setAttribute("aria-label",
+      "Listen to " + meta.name + " " + chapter +
+      " read aloud, from verse " + anchorVerse);
+    els.listenStatus.textContent = listen.note || "";
+  }
+  els.listenStop.classList.toggle("hidden", !active);
+  els.listenSpeed.classList.toggle("hidden", !active);
+  const next = listen.mode === "done" ? listenNextLabel() : null;
+  els.listenNext.classList.toggle("hidden", !next);
+  if (next) {
+    els.listenNext.textContent = "Next chapter: " + next + " →";
+    els.listenNext.setAttribute("aria-label",
+      "Go to " + next + ". Listening stops here; " +
+      "tap Listen there to keep hearing it read.");
+  }
+  els.listenDismiss.classList.toggle("hidden",
+    listen.mode !== "done");
+  els.listenSpeed.querySelectorAll(".listen-speed-btn")
+    .forEach(btn => {
+      const on = btn.dataset.speed === listenSpeed;
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+}
+function clearListenMark() {
+  document.querySelectorAll(".verse.listen-current")
+    .forEach(el => el.classList.remove("listen-current"));
+}
+/* Highlight the verse being read; re-applied after every
+   chapter re-render (traced layer arriving, mode switch)
+   so the mark never wipes under the voice. */
+function applyListenMark() {
+  clearListenMark();
+  if (listen.mode !== "playing" && listen.mode !== "paused") {
+    return;
+  }
+  if (listen.book !== bookIdx || listen.chapter !== chapter) {
+    return;
+  }
+  els.verses.querySelectorAll(
+    '.verse[data-verse="' + listen.verse + '"]')
+    .forEach(s => s.classList.add("listen-current"));
+}
+function followListenVerse(v) {
+  /* Pages mode: turn to the spoken verse's page. Scroll
+     mode: gentle scroll only when the verse has drifted
+     out of view, so the page never jumps under the eyes. */
+  let el = $("verse-" + v);
+  if (readingMode === "pages" && el &&
+      el.classList.contains("page-hidden")) {
+    pendingPageAnchor = v;
+    const data = validBookData(BOOKMETA[bookIdx]);
+    applyPagination(data ? (data.chapters[chapter - 1] || []) : []);
+    el = $("verse-" + v);
+  }
+  applyListenMark();
+  if (!el || !el.scrollIntoView) return;
+  const rect = el.getBoundingClientRect();
+  if (!rect.height) return; /* headless / not laid out */
+  const vh = window.innerHeight || 0;
+  if (rect.top < 90 || rect.bottom > vh - 110) {
+    const reduce = window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    el.scrollIntoView({ block: "center",
+      behavior: reduce ? "auto" : "smooth" });
+  }
+}
+function listenChapterTexts() {
+  const data = validBookData(BOOKMETA[bookIdx]);
+  return data ? (data.chapters[chapter - 1] || []) : null;
+}
+function speakListenVerse(v) {
+  const texts = listenChapterTexts();
+  if (!texts) { failListen(); return; }
+  /* Blank verses (16 in the BSB) are skipped, never
+     spoken as silence or invented words. */
+  while (v <= texts.length && !String(texts[v - 1]).trim()) v++;
+  if (v > texts.length) { finishListen(); return; }
+  listen.verse = v;
+  anchorVerse = v;
+  savePlace();
+  followListenVerse(v);
+  paintListen();
+  const token = ++listen.token;
+  let utt;
+  try {
+    utt = new window.SpeechSynthesisUtterance(texts[v - 1]);
+  } catch (e) { failListen(); return; }
+  utt.rate = LISTEN_RATES[listenSpeed];
+  utt.lang = navigator.language || "en-US";
+  utt.onend = () => {
+    if (token !== listen.token || listen.mode !== "playing") {
+      return;
+    }
+    speakListenVerse(v + 1);
+  };
+  utt.onerror = event => {
+    if (token !== listen.token) return;
+    const err = event && event.error;
+    /* Our own cancel (stop, jump, speed change) reports
+       as interrupted/canceled — not a failure. */
+    if (err === "interrupted" || err === "canceled") return;
+    failListen();
+  };
+  try {
+    window.speechSynthesis.speak(utt);
+  } catch (e) { failListen(); }
+}
+function startListen(fromVerse) {
+  if (!listenSupported) return;
+  const texts = listenChapterTexts();
+  if (!texts) {
+    listen.mode = "idle";
+    listen.note = "Still loading " + BOOKMETA[bookIdx].name +
+      " — tap Listen again in a moment.";
+    paintListen();
+    return;
+  }
+  listen.token++;
+  try { window.speechSynthesis.cancel(); } catch (e) {}
+  listen.book = bookIdx;
+  listen.chapter = chapter;
+  listen.mode = "playing";
+  listen.pauseReason = null;
+  listen.restartOnResume = false;
+  listen.note = "";
+  speakListenVerse(Math.min(texts.length,
+    Math.max(1, fromVerse || anchorVerse || 1)));
+}
+function pauseListen(reason) {
+  if (listen.mode !== "playing") return;
+  listen.mode = "paused";
+  listen.pauseReason = reason || "manual";
+  try { window.speechSynthesis.pause(); } catch (e) {}
+  paintListen();
+}
+function resumeListen() {
+  if (listen.mode !== "paused") return;
+  listen.mode = "playing";
+  listen.pauseReason = null;
+  /* A dive tap moved the saved place to the tapped word;
+     resuming puts the place back on the spoken verse. */
+  anchorVerse = listen.verse;
+  savePlace();
+  const synth = window.speechSynthesis;
+  const held = synth.speaking || synth.pending;
+  if (listen.restartOnResume || !held) {
+    /* Speed changed while paused, or the held utterance
+       quietly died: re-speak the current verse whole. */
+    listen.restartOnResume = false;
+    listen.token++;
+    try { synth.cancel(); } catch (e) {}
+    speakListenVerse(listen.verse);
+    return;
+  }
+  try { synth.resume(); } catch (e) {}
+  paintListen();
+}
+/* Resume only when the named interruption is what paused
+   the reading. Deferred a tick: a chapter change in the
+   same tap (picker choice, CLEAR travel, @ jump) stops
+   listening first and must win. */
+function listenResumeAfter(reason) {
+  setTimeout(() => {
+    if (listen.mode === "paused" &&
+        listen.pauseReason === reason &&
+        listen.book === bookIdx &&
+        listen.chapter === chapter) {
+      resumeListen();
+    }
+  }, 0);
+}
+function stopListen(note) {
+  if (listen.mode === "idle" && !note) return;
+  listen.token++;
+  if (listenSupported) {
+    try { window.speechSynthesis.cancel(); } catch (e) {}
+  }
+  listen.mode = "idle";
+  listen.pauseReason = null;
+  listen.restartOnResume = false;
+  listen.note = note || "";
+  clearListenMark();
+  paintListen();
+}
+function finishListen() {
+  listen.token++;
+  listen.mode = "done";
+  listen.pauseReason = null;
+  clearListenMark();
+  paintListen();
+}
+function failListen() {
+  stopListen("Listening stopped — the voice hit a " +
+    "problem. Tap Listen to try again.");
+}
+function listenOnChapterChange(b, ch) {
+  if (listen.mode === "idle") return;
+  if (listen.book === b && listen.chapter === ch) return;
+  stopListen();
+}
+function listenOnViewChange(shown) {
+  if (shown !== "read") {
+    pauseListen("tab");
+  } else if (listen.mode === "paused" &&
+      listen.pauseReason === "tab") {
+    resumeListen();
+  }
+  paintListen();
+}
+/* Verse numbers: a quiet button where speech exists —
+   tap to listen from that verse. Plain text otherwise,
+   exactly as before. */
+function makeVerseNum(v) {
+  const num = document.createElement(
+    listenSupported ? "button" : "span");
+  num.className = "verse-num";
+  num.textContent = v;
+  if (listenSupported) {
+    num.type = "button";
+    num.setAttribute("aria-label",
+      "Verse " + v + ". Listen from here.");
+    num.addEventListener("click", () => startListen(v));
+  } else {
+    num.setAttribute("aria-label", "Verse " + v);
+  }
+  return num;
+}
+if (els.listenToggle) {
+  els.listenToggle.addEventListener("click", () => {
+    if (listen.mode === "playing") pauseListen("manual");
+    else if (listen.mode === "paused") resumeListen();
+    else if (listen.mode === "done") startListen(1);
+    else startListen(anchorVerse);
+  });
+}
+if (els.listenStop) {
+  els.listenStop.addEventListener("click", () => stopListen());
+}
+if (els.listenNext) {
+  els.listenNext.addEventListener("click", () => stepChapter(1));
+}
+if (els.listenDismiss) {
+  els.listenDismiss.addEventListener("click", () => stopListen());
+}
+if (els.listenSpeed) {
+  els.listenSpeed.querySelectorAll(".listen-speed-btn")
+    .forEach(btn => {
+      btn.addEventListener("click", () => {
+        if (!LISTEN_RATES[btn.dataset.speed]) return;
+        listenSpeed = btn.dataset.speed;
+        store.set("listenSpeed", listenSpeed);
+        if (listen.mode === "playing") {
+          /* Restart the current verse at the new speed so
+             the change is heard at once, not next verse. */
+          listen.token++;
+          try { window.speechSynthesis.cancel(); } catch (e) {}
+          speakListenVerse(listen.verse);
+        } else if (listen.mode === "paused") {
+          listen.restartOnResume = true;
+          paintListen();
+        } else {
+          paintListen();
+        }
+      });
+    });
+}
+paintListen();
 /* Plain sense, short form for a jot line: first sentence,
    quiet case, capped so the journal line stays one line. */
 function plainShort(text) {
@@ -2989,6 +3376,9 @@ let studyReturnAction = null; /* set when opened from a worksheet:
 let sheetMark = null; /* {book, chapter, v, word, occ} tapped in Read (v32) */
 let sheetView = "read"; /* view the sheet opened over (v32) */
 function openStudy(node, origin, returnAction, mark) {
+  /* Listen v56: diving pauses the reading; closing the
+     sheet resumes it (closePanel). */
+  if (typeof pauseListen === "function") pauseListen("dive");
   const visible = document.querySelector(".view:not(.hidden)");
   if (visible) sheetView = visible.id.replace("view-", "");
   studyStack = [node];
@@ -3008,6 +3398,7 @@ function openStudy(node, origin, returnAction, mark) {
   ensureWordIndex().then(() => { if (studyStack.length) renderPanel(); }).catch(() => {});
 }
 function branchStudy(node) {
+  if (typeof pauseListen === "function") pauseListen("dive");
   dismissHint("dive"); /* branching retires the dive tip */
   if (walk && walk.step === 3) walk.step = 4;
   studyStack.push(node);
@@ -3097,6 +3488,13 @@ function closePanel(clearToOrigin) {
     }
   }
   paintWalkCoach();
+  /* Listen v56: the dive is done — resume the reading,
+     unless this close travelled to another chapter
+     (goTo already stopped it). Deferred a tick so a
+     jumpToRef in the same tap wins. */
+  if (typeof listenResumeAfter === "function") {
+    listenResumeAfter("dive");
+  }
 }
 $("panelClear").addEventListener("click", () => closePanel(true));
 $("panelClose").addEventListener("click", closeSheetKeepPlace);
@@ -7044,6 +7442,10 @@ function validateBackupData(data) {
   }
   if ("readingMode" in data && data.readingMode !== "scroll" &&
       data.readingMode !== "pages") return bad("settings");
+  /* Listen v56: remembered speed rides in the backup. */
+  if ("listenSpeed" in data && data.listenSpeed !== "slower" &&
+      data.listenSpeed !== "normal" &&
+      data.listenSpeed !== "faster") return bad("settings");
   if ("offlineDownloadedAt" in data &&
       typeof data.offlineDownloadedAt !== "string") {
     return bad("settings");
@@ -7244,7 +7646,7 @@ function setupBackup() {
    never by trusting a stored date alone: a browser may
    evict cache under storage pressure, and the button says
    so plainly. About 14 MB; Wi-Fi note in How to Use. */
-const OFFLINE_CACHE = "radar-seamless-journal-v55";
+const OFFLINE_CACHE = "radar-listen-v56";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
