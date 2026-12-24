@@ -1,4 +1,10 @@
-/* Radar for Truth — offline cache, verse previews v37
+/* Radar for Truth — offline cache, minimal reader v38
+   (Joshua, Dec 24 2026, 4:05 AM: ultra-minimalist reader
+   by default — Study marks off on first launch, subtitle
+   gone, overview a borderless link, pill + Aa popover top
+   bar, tabs fixed at the bottom, calmer Scripture spacing.
+   No new files; Download All manifest stays 93.)
+   Verse previews v37 history:
    (Joshua, Dec 24 2026, 3:16 AM: "Inline Verse Previews
    Inside the Study Tree" — study-tree references carry
    exact BSB verse text inline in the dive sheet, capped
@@ -199,7 +205,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-verse-previews-v37";
+const CACHE = "radar-minimal-reader-v38";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest

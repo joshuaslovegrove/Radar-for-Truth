@@ -21,10 +21,12 @@ with it will anchor them. Especially in this modern world.
 
 - All 66 books, exact Berean Standard Bible (BSB) text
 - Large print, dark and light
-- Every word tappable; key words and names underlined
-  for a deep dive — meaning with certainty labeled,
-  first mention, counts. Untraced roots are labeled
-  "not yet traced," never guessed.
+- Every word tappable for a deep dive — meaning with
+  certainty labeled, first mention, counts. The page
+  starts clean and un-underlined; Study marks (in the
+  Aa settings) turns the deep-word underlines on.
+  Untraced roots are labeled "not yet traced,"
+  never guessed.
 - Study trees with CLEAR back to the exact verse
 - Plain sense: a 1-2 sentence everyday-English summary above
   the exact Strong's gloss, labeled "Strong's Hebrew
@@ -482,8 +484,23 @@ Library live in the household version.
    (the rest stay as reference pills) with an honest
    "and N more" past the cap. Lemma view unchanged.
    No new files; Download All manifest stays 93.
-29. GitHub Pages live; test on a real phone
-30. Android wrapper (APK), signed, direct share
+29. Minimal reader v38 (Dec 24, 2026, Joshua's spec:
+    ultra-minimalist distraction-free reader by default,
+    deep study on demand): Study marks off on first
+    launch (saved choices preserved, every word still
+    tappable), subtitle removed, chapter overview a
+    subtle borderless text link, top bar holds only the
+    book/chapter pill and one compact Aa settings popover
+    (A−/A+, Study marks, Reading Scroll|Pages, Light/Dark),
+    main tabs (Read · Study · Search · Journal ·
+    How to Use) fixed at the bottom in thumb reach —
+    same bar on desktop — and Scripture line-height and
+    side margins increased. Back bar stacks above the
+    tabs; dive sheet covers them while open. Nothing
+    deleted. No new files; Download All manifest stays
+    93 files.
+30. GitHub Pages live; test on a real phone
+31. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.

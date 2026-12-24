@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark" data-study-marks="on" data-reading="scroll">
+<html lang="en" data-theme="dark" data-study-marks="off" data-reading="scroll">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,20 +11,41 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<!-- Minimal reader v38 (Joshua, Dec 24 2026, 4:05 AM):
+     the top bar holds only the book/chapter pill and one
+     compact Aa settings button. Text size, Study marks,
+     Reading mode, and Light/Dark live inside the Aa
+     popover, on demand. No subtitle, no brand block. -->
 <header class="topbar">
-  <div class="brand">
-    <span class="brand-mark" aria-hidden="true">◎</span>
-    <div>
-      <h1>Radar for Truth</h1>
-      <p class="tagline">Complex underneath. Simple for a reader.</p>
+  <h1 class="sr-only">Radar for Truth</h1>
+  <button id="placePillBtn" class="btn primary place-pill" type="button"
+    aria-haspopup="true" aria-expanded="false"
+    aria-label="Now reading Genesis chapter 1. Tap to choose a book and chapter.">Genesis 1 ▾</button>
+  <div class="aa-wrap">
+    <button id="aaBtn" class="btn aa-btn" type="button"
+      aria-haspopup="dialog" aria-expanded="false"
+      aria-controls="aaPopover"
+      aria-label="Reading settings">Aa</button>
+    <div id="aaPopover" class="aa-popover hidden" role="dialog"
+      aria-label="Reading settings">
+      <div class="aa-head">
+        <strong>Reading settings</strong>
+        <button id="aaClose" class="btn aa-close" type="button">✕ Close</button>
+      </div>
+      <p class="aa-label" id="aaFontLabel">Text size</p>
+      <div class="aa-row" role="group" aria-labelledby="aaFontLabel">
+        <button id="fontDown" class="btn aa-half" type="button" aria-label="Smaller text">A− Smaller</button>
+        <button id="fontUp" class="btn aa-half" type="button" aria-label="Larger text">A+ Larger</button>
+      </div>
+      <p class="aa-label">Study marks</p>
+      <button id="studyMarksToggle" class="btn aa-full" type="button" aria-pressed="false">Study marks: Off</button>
+      <p class="aa-note">Off keeps the page clean. Every word
+        stays tappable either way.</p>
+      <p class="aa-label">Reading mode</p>
+      <button id="readingModeToggle" class="btn aa-full" type="button" aria-pressed="false">Reading: Scroll</button>
+      <p class="aa-label">Light or dark</p>
+      <button id="themeToggle" class="btn aa-full" type="button" aria-pressed="true">Switch to Light</button>
     </div>
-  </div>
-  <div class="top-actions">
-    <button id="fontDown" class="btn" type="button" aria-label="Smaller text">A−</button>
-    <button id="fontUp" class="btn" type="button" aria-label="Larger text">A+</button>
-    <button id="studyMarksToggle" class="btn" type="button" aria-pressed="true">Study marks: On</button>
-    <button id="readingModeToggle" class="btn" type="button" aria-pressed="false">Reading: Scroll</button>
-    <button id="themeToggle" class="btn" type="button" aria-pressed="true">☀ Light</button>
   </div>
 </header>
 
@@ -32,20 +53,9 @@
   <button id="returnBtn" class="btn primary" type="button">← Back</button>
 </div>
 
-<nav class="tabs" aria-label="Main">
-  <button class="tab" data-view="howto" type="button">How to Use</button>
-  <button class="tab active" data-view="read" type="button">Read</button>
-  <button class="tab" data-view="study" type="button">Study</button>
-  <button class="tab" data-view="search" type="button">Search</button>
-  <button class="tab" data-view="journal" type="button">Journal</button>
-</nav>
-
 <main>
   <section id="view-read" class="view">
-    <div class="picker card">
-      <button id="placePillBtn" class="btn primary place-pill" type="button"
-        aria-haspopup="true" aria-expanded="false"
-        aria-label="Now reading Genesis chapter 1. Tap to choose a book and chapter.">Genesis 1 ▾</button>
+    <div class="picker">
       <div class="chapter-nav">
         <button id="prevChapter" class="btn" type="button">← Prev</button>
         <button id="nextChapter" class="btn" type="button">Next →</button>
@@ -77,7 +87,7 @@
     </div>
 
     <div class="overview-fold" id="overviewFold">
-      <button id="overviewToggle" class="fold-head overview-head" type="button"
+      <button id="overviewToggle" class="overview-link" type="button"
         aria-expanded="false" aria-controls="contextCard">▸ Chapter overview &amp; key words — tap to open</button>
       <article id="contextCard" class="card context hidden" aria-label="Chapter overview"></article>
     </div>
@@ -363,8 +373,10 @@
         <div class="try-card">
           <span class="try-num" aria-hidden="true">1</span>
           <div class="try-text">
-            <p class="try-title">Tap any <span class="deep-example">underlined word</span></p>
-            <p class="try-line">See its Hebrew or Greek root.</p>
+            <p class="try-title">Tap any word</p>
+            <p class="try-line">See its Hebrew or Greek root. The page
+              starts clean — turn <strong>Study marks</strong> on in
+              the <strong>Aa</strong> settings if you want underlines.</p>
             <button id="tryWord" class="btn primary try-btn" type="button">Try it — Genesis 1:1</button>
           </div>
         </div>
@@ -419,9 +431,13 @@
           1,189 chapters, 31,102 verses.</li>
         <li>Large print, dark and light.</li>
         <li>The app opens on <strong>Read</strong>, at your saved place.</li>
-        <li>The tabs: <strong>How to Use</strong> · <strong>Read</strong> ·
+        <li>The tabs sit in a bar at the bottom of the screen,
+          in thumb reach: <strong>Read</strong> ·
           <strong>Study</strong> · <strong>Search</strong> ·
-          <strong>Journal</strong>.</li>
+          <strong>Journal</strong> · <strong>How to Use</strong>.</li>
+        <li>The chosen tab is bold, underlined, and marked
+          with a thick line — said in shape and words,
+          never color alone.</li>
         <li><strong>Read</strong> is the Scripture, every word tappable.</li>
         <li><strong>Study</strong> groups the guided tools on one screen.</li>
         <li><strong>Search</strong> covers the whole Bible,
@@ -430,18 +446,21 @@
           and Backup/Export.</li>
         <li><strong>Sections fold like a contents list:</strong>
           tap a heading with ▸ to open it.</li>
-        <li>The top header sticks, then slides away as you
-          scroll down to read, so the text gets the screen.</li>
+        <li>The top bar holds only two things: the
+          book/chapter pill and one <strong>Aa</strong>
+          settings button.</li>
+        <li>It sticks, then slides away as you scroll down
+          to read, so the text gets the screen.</li>
         <li>Scroll up, or back to the top, and it returns.</li>
-        <li>The tabs stay at the top either way, so
+        <li>The bottom tabs stay put either way, so
           navigation is never lost.</li>
         <li>Tap the heading again to close it.</li>
         <li>The page remembers what you left open.</li>
       </ul>
 <h4>Reading</h4>
       <ul>
-        <li>The pill at the top of <strong>Read</strong> names your
-          place — <strong>Genesis 1 ▾</strong>. Tap it to choose
+        <li>The pill in the top bar names your place —
+          <strong>Genesis 1 ▾</strong>. Tap it to choose
           a book and chapter.</li>
         <li>Tap a book, then tap a chapter number.</li>
         <li>Or type in the <strong>Type a book…</strong> box:
@@ -490,14 +509,19 @@
         <li>A book you have opened stays on the device for offline reading.</li>
         <li>Your place is saved on this device.</li>
         <li>Your place is restored when you return.</li>
-        <li><strong>A− / A+</strong> changes text size.</li>
-        <li><strong>Study marks: On | Off</strong> sits beside A− / A+.
-          Off hides the underlines for calm, distraction-free reading.
-          Every word stays tappable either way.</li>
-        <li><strong>Reading: Scroll | Pages</strong> sits beside
-          Study marks. Scroll is the default. Pages is an optional
-          page-flip mode: the chapter is laid out page by page at
-          your text size.</li>
+        <li>Reading settings live behind the <strong>Aa</strong>
+          button at the top right. Tap it open; tap
+          <strong>✕ Close</strong> or tap outside it to shut it.</li>
+        <li><strong>A− Smaller / A+ Larger</strong> changes text size.</li>
+        <li><strong>Study marks: On | Off</strong> shows or hides
+          the deep-word underlines. A new reader starts with
+          them <strong>Off</strong> — clean, un-underlined text.
+          Every word stays tappable either way, and your own
+          choice is remembered on this device.</li>
+        <li><strong>Reading: Scroll | Pages</strong> is in the
+          same <strong>Aa</strong> settings. Scroll is the default.
+          Pages is an optional page-flip mode: the chapter is
+          laid out page by page at your text size.</li>
         <li>In Pages, turn with the big <strong>◀ Prev page</strong>
           and <strong>Next page ▶</strong> buttons, swipe sideways,
           or tap the edge of the text. The bar says where you are
@@ -515,8 +539,9 @@
         <li>Changing text size lays the pages out again and keeps
           your verse. The choice is remembered on this device and
           carried in your backup.</li>
-        <li>The ☀ / ☾ button switches light and dark.</li>
-        <li>Each chapter starts with one compact line:
+        <li><strong>Switch to Light / Switch to Dark</strong>
+          in the <strong>Aa</strong> settings changes the theme.</li>
+        <li>Each chapter starts with one quiet text link:
           <strong>▸ Chapter overview &amp; key words</strong>.</li>
         <li>It stays folded, so verse 1 sits right at eye level.</li>
         <li>Tap the line to open the overview and key words.
@@ -538,7 +563,9 @@
       <h4>Every word tappable</h4>
       <ul>
         <li>Tap any word.</li>
-        <li>An <span class="deep-example">underlined word</span> opens a deep dive.</li>
+        <li>A word with a deep dive behind it opens that dive
+          when tapped — underlined only if you turn
+          <strong>Study marks</strong> on in <strong>Aa</strong>.</li>
         <li>The dive opens as a sheet over the bottom half
           of the screen, so the verse you tapped stays
           highlighted above it, the word itself marked.</li>
@@ -615,7 +642,8 @@
         <li><strong>uncertain</strong> = debated, or the English word
           renders several roots and the main root is shown.</li>
         <li>Nothing is guessed.</li>
-        <li>A word without an underline is <em>not yet traced</em>.</li>
+        <li>A word that is <em>not yet traced</em> says so plainly
+          in its dive.</li>
         <li>It still shows its first mention in the whole Bible.</li>
         <li>It still shows its count in the whole Bible.</li>
         <li>Two layers are labeled in every deep dive.</li>
@@ -999,6 +1027,17 @@
   </section>
 </main>
 
+<!-- Minimal reader v38: main tabs fixed at the bottom,
+     thumb reach, labels in words. Same order on desktop —
+     one calm map at every width. -->
+<nav class="tabs" aria-label="Main">
+  <button class="tab active" data-view="read" type="button">Read</button>
+  <button class="tab" data-view="study" type="button">Study</button>
+  <button class="tab" data-view="search" type="button">Search</button>
+  <button class="tab" data-view="journal" type="button">Journal</button>
+  <button class="tab" data-view="howto" type="button">How to Use</button>
+</nav>
+
 <div id="panelBackdrop" class="backdrop hidden" aria-hidden="true"></div>
 <aside id="panel" class="panel hidden" role="dialog" aria-modal="false" aria-label="Word study">
   <div class="panel-close-row">
@@ -1017,7 +1056,7 @@
 </aside>
 
 <footer>
-  <p>Radar for Truth — solo study edition (verse previews v37).
+  <p>Radar for Truth — solo study edition (minimal reader v38).
      BSB text public domain. Strong's (1894/1890) public domain.
      Senses: BDB (1906) / Abbott-Smith (1922), public domain.
      Alignment: STEPBible TAHOT/TAGNT, CC BY 4.0.

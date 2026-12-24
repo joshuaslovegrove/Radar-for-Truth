@@ -1,3 +1,14 @@
+/* Minimal reader v38 (Joshua, Dec 24 2026, 4:05 AM):
+   ultra-minimalist distraction-free reader by default,
+   deep study on demand. Study marks OFF on first launch
+   (saved choices preserved); subtitle gone; chapter
+   overview a borderless text link; top bar holds only
+   the book/chapter pill + one Aa settings popover
+   (text size, Study marks, Reading mode, Light/Dark);
+   main tabs fixed at the bottom in thumb reach (same
+   bar on desktop); Scripture lines taller, margins
+   wider. Nothing deleted. No new files; Download All
+   manifest stays 93 files. */
 "use strict";
 /* Radar for Truth — standalone reader, solo study edition.
    Piece 1: Genesis reader. Piece 2: Deeper traced layer.
@@ -391,7 +402,7 @@ let anchorVerse = place.verse || 1;
 let highlight = null; /* {from, to} verse range in current chapter */
 let fontScale = store.get("fontScale", 1);
 let theme = store.get("theme", "dark");
-let studyMarks = store.get("studyMarks", true) !== false;
+let studyMarks = store.get("studyMarks", false) === true; /* v38: off on first launch; a saved choice wins */
 let readingMode = store.get("readingMode", "scroll") === "pages" ? "pages" : "scroll";
 let pageIndex = 0;        /* current page, 0-based (v34) */
 let pageRanges = [];      /* [[firstVerse, lastVerse], ...] (v34) */
@@ -406,7 +417,7 @@ const els = {};
  "pickerFormLabel","pickerFormList","pickerFormGrid",
  "pickerBack","pickerCancel","pickerFilterForm","pickerFilterInput","pickerFilterStatus","bookNote","overviewToggle","contextCard","chapterHeading","verses",
  "panel","panelBackdrop","panelBody","panelTrail","portionBar","journalRef","journalText",
- "journalList","journalStatus","themeToggle","studyMarksToggle","marksLegend",
+ "journalList","journalStatus","themeToggle","studyMarksToggle","marksLegend","aaBtn","aaPopover","aaClose",
  "readingModeToggle","overviewFold","pageBar","pageBarBottom",
  "prevPage","nextPage","prevPage2","nextPage2","pageStatus","pageStatus2",
  "searchInput","searchStatus",
@@ -432,7 +443,7 @@ function cmpRef(a, b) { return a[0] - b[0] || a[1] - b[1] || a[2] - b[2]; }
 
 function applyTheme() {
   document.documentElement.dataset.theme = theme;
-  els.themeToggle.textContent = theme === "dark" ? "☀ Light" : "☾ Dark";
+  els.themeToggle.textContent = theme === "dark" ? "☀ Switch to Light" : "☾ Switch to Dark";
   els.themeToggle.setAttribute("aria-pressed", theme === "dark" ? "true" : "false");
   store.set("theme", theme);
 }
@@ -486,15 +497,15 @@ function applyReadingMode() {
 function pageBudgetChars() {
   const w = Math.min(window.innerWidth || 390, 900);
   const h = window.innerHeight || 700;
-  const container = Math.max(280, w - 72);
+  const container = Math.max(280, w - 116); /* v38 wider margins */
   const charsPerLine = Math.max(24, container / (9.2 * fontScale));
   let pageH = Math.max(300, h - 340);
   const rect = els.verses && els.verses.getBoundingClientRect
     ? els.verses.getBoundingClientRect() : null;
   if (rect && rect.top > 0 && rect.top < h - 200) {
-    pageH = Math.max(280, h - rect.top - 110);
+    pageH = Math.max(280, h - rect.top - 200); /* v38 bottom tabs + page bar */
   }
-  const lines = Math.max(8, pageH / (33 * fontScale));
+  const lines = Math.max(8, pageH / (39 * fontScale)); /* v38 line-height 1.95 */
   return Math.max(420, Math.floor(charsPerLine * lines * 0.95));
 }
 function computePageRanges(texts) {
@@ -713,6 +724,35 @@ els.themeToggle.addEventListener("click", () => { theme = theme === "dark" ? "li
 $("fontUp").addEventListener("click", () => { fontScale += 0.1; applyFont(); });
 $("fontDown").addEventListener("click", () => { fontScale -= 0.1; applyFont(); });
 
+
+/* Minimal reader v38: Aa settings popover. All four
+   reading controls live here; settings apply live behind
+   it. Closes on ✕, outside tap, Escape, or a tab change.
+   The header never auto-hides while it is open. */
+function setAaOpen(open) {
+  els.aaPopover.classList.toggle("hidden", !open);
+  els.aaBtn.setAttribute("aria-expanded", open ? "true" : "false");
+  document.body.classList.toggle("aa-open", open);
+}
+els.aaBtn.addEventListener("click", e => {
+  e.stopPropagation();
+  setAaOpen(els.aaPopover.classList.contains("hidden"));
+});
+els.aaClose.addEventListener("click", () => setAaOpen(false));
+els.aaPopover.addEventListener("click", e => e.stopPropagation());
+document.addEventListener("click", e => {
+  if (els.aaPopover.classList.contains("hidden")) return;
+  if (!els.aaPopover.contains(e.target) && e.target !== els.aaBtn) {
+    setAaOpen(false);
+  }
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && !els.aaPopover.classList.contains("hidden")) {
+    setAaOpen(false);
+    els.aaBtn.focus();
+  }
+});
+
 /* Sticky header v30: auto-hide on scroll. The header is
    sticky in CSS; here a deliberate scroll down (48px in one
    direction, past the header itself) slides it away, a
@@ -751,6 +791,7 @@ $("fontDown").addEventListener("click", () => { fontScale -= 0.1; applyFont(); }
     if (dy > 0) {
       travel = travel > 0 ? travel + dy : dy;
       if (travel > 48 && y > header.offsetHeight + 40 &&
+          !document.body.classList.contains("aa-open") &&
           !header.contains(document.activeElement)) {
         setHidden(true);
       }
@@ -810,6 +851,7 @@ function setupStudyFolds() {
   });
 }
 function showView(view, keepReturn) {
+  setAaOpen(false); /* v38: settings never linger over a new tab */
   /* Leaving the reader by tab means he found his own way back;
      the fixed Back bar (v7) must not linger over other tabs.
      The Back button itself clears before running its action,
@@ -1241,6 +1283,8 @@ function openChapterPicker(b) {
   openPicker();
 }
 els.placePillBtn.addEventListener("click", () => {
+  setAaOpen(false);
+  if ($("view-read").classList.contains("hidden")) showView("read");
   if (!els.pickerPanel.classList.contains("hidden")) { closePicker(); return; }
   pickerQuery = "";
   els.pickerFilterInput.value = "";
@@ -1370,7 +1414,7 @@ function goTo(b, ch, verse, opts) {
     if (window.RADAR_BOOKS[meta.name]) renderChapter(); /* deep-dive underlines arrive */
   }).catch(() => {
     if (token !== renderToken) return;
-    els.bookNote.textContent = "The traced layer did not load, so deep dives are paused. Reading still works — tap Book or Chapter to choose.";
+    els.bookNote.textContent = "The traced layer did not load, so deep dives are paused. Reading still works — tap the book/chapter pill above to choose.";
   });
 }
 function scrollToVerse(v, flash) {
@@ -1514,7 +1558,7 @@ function renderChapter() {
   $("prevChapter").disabled = $("prevChapter2").disabled = atStart;
   $("nextChapter").disabled = $("nextChapter2").disabled = atEnd;
   els.bookNote.textContent = lexiconLoaded[meta.testament]
-    ? "All 66 books live. Tap Book or Chapter above to choose. Every word tappable; underlined words carry a deep dive."
+    ? ""
     : "Loading the traced layer for the " + (meta.testament === "OT" ? "Old" : "New") + " Testament… reading works meanwhile.";
   renderContext();
   els.verses.innerHTML = "";
@@ -4791,7 +4835,7 @@ function setupBackup() {
    never by trusting a stored date alone: a browser may
    evict cache under storage pressure, and the button says
    so plainly. About 13 MB; Wi-Fi note in How to Use. */
-const OFFLINE_CACHE = "radar-verse-previews-v37";
+const OFFLINE_CACHE = "radar-minimal-reader-v38";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
