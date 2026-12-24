@@ -30,6 +30,11 @@ with it will anchor them. Especially in this modern world.
   the exact Strong's gloss, labeled "Strong's Hebrew
   Dictionary (1894)" or "Strong's Greek Dictionary (1890)"
   (Joshua, Dec 24, 2026) — in every deep dive and lemma view
+- Root picture (Joshua, Dec 24, 2026): a concrete root
+  picture only where standard lexicography establishes it,
+  framed as background; debated roots omitted or marked
+  uncertain — never the root fallacy of forcing ancient
+  origin onto later usage
 - Search by word or phrase (first mention starred),
   by scripture reference, and by Strong's number
 - The Strong's number in every deep dive is tappable:

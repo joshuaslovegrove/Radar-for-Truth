@@ -34,6 +34,11 @@
   the English renderings (six high-traffic words hand-written
   and spot-checked). The exact Strong's gloss stays underneath,
   labeled with its dictionary and year.
+- **Root pictures:** curated by Strong's number from standard
+  lexicography; shown only where the concrete root meaning is
+  well-established, framed as background. Debated etymologies
+  are omitted or marked uncertain — ancient origin is never
+  forced onto later usage (the root fallacy).
 - **Chapter overview cards:** original starter summaries written for
   this app, labeled "Overview" in the reader. Author lines are held
   honestly where the text does not name its author.

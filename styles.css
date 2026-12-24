@@ -385,3 +385,4 @@ input[type="date"]:focus-visible{outline:4px solid var(--accent); outline-offset
   text-transform:uppercase; color:var(--muted); margin:14px 0 2px;
 }
 .plain-sense{font-size:1.05em; margin:2px 0 6px}
+.root-picture{font-style:italic; margin:10px 0 4px}

@@ -963,6 +963,163 @@ function plainSenseText(meaning, forms, strongs) {
    year named. When no Strong's gloss is known (lemma opened by
    number alone), Plain sense is built from the gloss spread and
    no gloss is invented. */
+
+/* Root picture (Joshua, Dec 24 2026, 1:55 AM): "Add an optional
+   'Root picture' line when the physical root meaning is
+   well-established — and explicitly omit it (or mark it
+   uncertain) when the etymology is debated, avoiding the
+   'root fallacy' where ancient origins get forced onto later
+   usage." Curated by Strong's number from standard lexicography
+   (BDB/HALOT/BDAG level): only concrete pictures scholars
+   broadly agree on. Debated roots are marked uncertain where
+   readers commonly assume a picture that is not established
+   (chesed, agape, ekklesia, rhema...); everything else is
+   omitted — silence, never a forced picture. The line is
+   framed as background every time; context gives the meaning
+   in each verse. */
+const ROOT_PICTURES = {
+  /* Hebrew — established concrete pictures */
+  H530: "firmness — something reliable that holds steady",
+  H571: "firmness — something reliable that holds steady",
+  H639: "the nose — anger pictured as hot breath through the nostrils",
+  H998: "telling things apart — distinguishing one thing from another",
+  H1870: "a road worn by walking",
+  H2077: "slaughter — an animal killed for sacrifice",
+  H2398: "missing the mark, like a slinger missing the target",
+  H2403: "missing the mark, like a slinger missing the target",
+  H2449: "being skillful and wise — a craftsman's know-how",
+  H2451: "a craftsman's skill — know-how applied to living well",
+  H3027: "the hand — power pictured as a hand at work",
+  H3384: "throwing or shooting, and pointing the way",
+  H3444: "wide open space — rescue out of a tight place",
+  H3467: "wide open space — rescue out of a tight place",
+  H3519: "weight, heaviness — what carries weight is honored",
+  H3820: "the physical heart in the chest — so the inner person: thoughts, will, feelings",
+  H3824: "the physical heart in the chest — so the inner person: thoughts, will, feelings",
+  H4150: "an appointed meeting — a set time and place to meet",
+  H4196: "a place of slaughter — where sacrifices were offered",
+  H4578: "the inner parts — deep feeling felt inside",
+  H4725: "a place where one stands",
+  H4908: "settling down to dwell — God's dwelling among His people",
+  H5144: "separating, setting apart",
+  H5315: "throat, and breath — the living being, the self",
+  H5337: "snatching away, pulling out of danger",
+  H5397: "breath — the breath of life",
+  H5647: "working, serving — the same word for serving God",
+  H5650: "one who works and serves",
+  H5771: "bent or twisted out of shape",
+  H5930: "what goes up — the offering rising in smoke",
+  H6106: "bone — one's very self and substance",
+  H6440: "the face — presence pictured as a face turned toward you",
+  H6697: "a rock cliff — solid shelter",
+  H7218: "the head — so chief, top, beginning",
+  H7225: "the head or top of a thing — so its beginning",
+  H7307: "breath or wind — air moving",
+  H7355: "tied to rechem, womb — a mother's compassion for her child",
+  H7356: "tied to rechem, womb — a mother's compassion for her child",
+  H3427: "sitting down and settling in a place",
+  H5375: "lifting up and carrying — forgiving pictured as lifting the load off",
+  H7676: "ceasing, stopping work — rest",
+  H7725: "turning around and going back",
+  H7812: "bowing down low",
+  H7854: "an adversary, an accuser",
+  H7965: "wholeness — nothing missing, nothing broken",
+  H8085: "hearing with the ears — in Hebrew, truly hearing includes obeying",
+  H8451: "from yarah, to point or direct — teaching that points the way",
+  H8668: "wide open space — rescue out of a tight place",
+  /* Greek — established concrete pictures */
+  G32: "a messenger, one sent with a message",
+  G59: "buying in the marketplace",
+  G266: "missing the mark",
+  G450: "standing up, rising up",
+  G601: "uncovering, taking the cover off",
+  G602: "uncovering, taking the cover off",
+  G652: "one sent out with a commission",
+  G863: "letting go, sending away — a debt released",
+  G907: "dipping, immersing in water",
+  G908: "dipping, immersion in water",
+  G1228: "a slanderer, an accuser",
+  G1377: "pursuing, chasing after",
+  G1453: "waking up, raising up",
+  G1994: "turning back around",
+  G2098: "good news, a glad message",
+  G2347: "pressing, squeezing — pressure",
+  G2424: "the name Yehoshua — YHWH saves",
+  G2511: "making clean",
+  G2588: "the physical heart — so the inner person",
+  G2782: "a herald's public announcement",
+  G2783: "a herald who announces publicly",
+  G2889: "order, arrangement — the ordered world",
+  G3004: "gathering or counting, and saying",
+  G3056: "its root verb could mean gather or count, and also say",
+  G3085: "ransom — release by a payment made",
+  G3089: "loosing, untying",
+  G3101: "a learner, one who follows to learn",
+  G3115: "long-tempered — slow to anger",
+  G3140: "bearing witness, testifying",
+  G3144: "a witness who testifies",
+  G4088: "bitterness, a bitter taste",
+  G4151: "breath or wind — air moving",
+  G4396: "speaking forth a message from God",
+  G4567: "an adversary, an accuser",
+  G4678: "skill, know-how — wisdom as practiced skill",
+  G4698: "the inner organs — deep compassion felt inside",
+  G4716: "an upright stake or post",
+  G4730: "a narrow, tight space",
+  G5012: "lowness of mind — thinking lowly of oneself",
+  G5281: "remaining under the load — enduring",
+  G5547: "anointed with oil",
+  G5590: "breath — the life-breath, so life and self"
+};
+/* Debated roots where a picture is commonly assumed but not
+   established: marked uncertain, never pictured. Optional
+   clause names the popular picture being guarded against. */
+const ROOT_PICTURE_UNCERTAIN = {
+  H120: "Genesis itself ties the name to adamah, ground, but the derivation is debated.",
+  H157: "",
+  H430: "",
+  H1121: "",
+  H1285: "",
+  H1288: "",
+  H2617: "",
+  H3034: "",
+  H3045: "",
+  H3068: "That includes its link to the verb 'to be'.",
+  H3722: "Whether it pictures covering or wiping away is debated.",
+  H5030: "",
+  H6664: "",
+  H6918: "",
+  H6944: "",
+  G25: "",
+  G26: "",
+  G40: "",
+  G225: "",
+  G1249: "The popular 'through the dust' picture is not established.",
+  G1343: "",
+  G1391: "Its background is reputation — what is seen and said of someone — not weight.",
+  G1577: "In use it simply means an assembly; 'called out' is not its meaning in a verse.",
+  G2316: "",
+  G3551: "",
+  G4487: "The sharp rhema-versus-logos distinction often preached is not in the word itself."
+};
+function appendRootPictures(parent, strongs) {
+  parseStrongsNumbers(strongs).forEach(num => {
+    let text = null;
+    if (ROOT_PICTURES[num]) {
+      text = "Root picture: " + ROOT_PICTURES[num] +
+        " (background only — context gives the meaning here).";
+    } else if (num in ROOT_PICTURE_UNCERTAIN) {
+      text = "Root picture: uncertain — scholars debate this root." +
+        (ROOT_PICTURE_UNCERTAIN[num] ? " " + ROOT_PICTURE_UNCERTAIN[num] : "");
+    }
+    if (!text) return; /* omitted — no forced picture */
+    const p = document.createElement("p");
+    p.className = "root-picture";
+    p.textContent = text;
+    parent.appendChild(p);
+  });
+}
+
 function appendMeaningBlock(parent, opts) {
   const label = document.createElement("p");
   label.className = "plain-label";
@@ -992,6 +1149,7 @@ function appendMeaningBlock(parent, opts) {
     appendRichText(meaning, opts.meaning, opts.returnLabel, opts.returnAction);
     parent.append(glossLabel, meaning);
   }
+  appendRootPictures(parent, opts.strongs);
 }
 
 function renderEntry(e) {
