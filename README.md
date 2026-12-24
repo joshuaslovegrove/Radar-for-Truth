@@ -646,8 +646,27 @@ Library live in the household version.
     audited section by section. ATTRIBUTION.md stays
     full. No new files; Download All manifest stays
     95 files, about 14 MB.
-38. GitHub Pages live; test on a real phone
-39. Android wrapper (APK), signed, direct share
+38. Guided walk v47 (Dec 24, 2026, Joshua's spec:
+    contextual learning that stays out of the way):
+    first-time whispers in Read ("Tap any word to inspect
+    its Hebrew or Greek root") and the dive sheet ("Tap a
+    linked word or \u2605 first mention to branch; CLEAR
+    returns you to your verse"), each dismissed permanently
+    by the action it teaches or its \u2715, flags in
+    localStorage and carried in backup; existing readers
+    with saved state never see them. Aa \u2192 How to Use
+    condenses the five Try-it cards into one interactive
+    60-Second Study Walk — Genesis 1:1, tap "created",
+    open Scripture Threads, branch to a related verse,
+    Back to the study tree, Save to Journal — exit anytime,
+    place restored, plus a 4-line quick reference carrying
+    the old cards' facts. "?" micro-tips beside the
+    Certainty label (text / standard / uncertain in plain
+    words) and Root picture (the root-fallacy guard) teach
+    in context. No new files; Download All manifest stays
+    95 files, about 14 MB.
+39. GitHub Pages live; test on a real phone
+40. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.

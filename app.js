@@ -1,3 +1,16 @@
+/* Guided walk v47 (Joshua, Dec 24 2026, ~5 AM):
+   contextual learning that stays out of the way — first-time
+   whispers in Read and the dive sheet, dismissed permanently
+   by the action they teach (or ✕) and never shown to existing
+   readers with saved state; Aa How to Use condenses the five
+   Try-it cards into one real 60-Second Study Walk (Genesis
+   1:1, tap "created", open Scripture Threads, branch to a
+   related verse, Save to Journal) with exit anytime and the
+   reader's place restored, plus a 4-line quick reference
+   carrying the old cards' facts; "?" micro-tips beside the
+   Certainty label and Root picture teach the certainty levels
+   and the root-fallacy guard in context. No new files;
+   Download All manifest stays 95 files, about 14 MB. */
 /* Compact credits v46 (Joshua, Dec 24 2026, 4:52 AM):
    Sources & Attribution inside Aa \u2192 Settings & Offline
    condenses to a clean credits block — BSB and BSB USFM
@@ -526,6 +539,31 @@ const store = {
   },
   set(k, v) { try { localStorage.setItem("radar." + k, JSON.stringify(v)); } catch (e) {} }
 };
+/* Guided walk v47: first-time whispers. Existing readers are
+   detected before this build writes anything: any saved
+   radar.* state means the hints are retired unseen, forever.
+   A brand-new reader sees each whisper once; the action it
+   teaches (or its ✕) stores the dismissal under radar.hints,
+   so the backup export carries it like every other setting. */
+const hadSavedState = (() => {
+  try {
+    return Object.keys(localStorage).some(k =>
+      k.indexOf("radar.") === 0 && k !== "radar.hints");
+  } catch (e) { return false; }
+})();
+let hints = store.get("hints", {});
+if (!hints || typeof hints !== "object" || Array.isArray(hints)) hints = {};
+if (hadSavedState && (!hints.read || !hints.dive)) {
+  hints.read = true;
+  hints.dive = true;
+  store.set("hints", hints);
+}
+function dismissHint(name) {
+  if (hints[name]) return;
+  hints[name] = true;
+  store.set("hints", hints);
+  paintReadWhisper();
+}
 let place = store.get("place", {});
 let bookIdx = 0;
 if (place.book) {
@@ -565,7 +603,7 @@ const els = {};
  "checkinLines","checkinIntro","journalModeNote","journalModeCheckin",
  "journalTextLabel","journalSave","studyDashboard","studySubHead",
  "studySubTitle","studyBackBtn","pickerFormSwitch",
- "checkinBridgeBtn",
+ "checkinBridgeBtn","readWhisper","readWhisperDismiss","walkCoach","walkCoachText","walkCoachAction","walkExit","walkStart",
  "foundationsList","foundationsDetail","lemmaBody","topicsList"].forEach(id => { els[id] = $(id); });
 
 function savePlace() {
@@ -578,6 +616,14 @@ function refText(r) {
 }
 function cmpRef(a, b) { return a[0] - b[0] || a[1] - b[1] || a[2] - b[2]; }
 
+function paintReadWhisper() {
+  if (!els.readWhisper) return;
+  const readVisible = !$("view-read").classList.contains("hidden");
+  els.readWhisper.classList.toggle("hidden", !!hints.read || !readVisible);
+}
+if (els.readWhisperDismiss) {
+  els.readWhisperDismiss.addEventListener("click", () => dismissHint("read"));
+}
 function applyTheme() {
   document.documentElement.dataset.theme = theme;
   els.themeToggle.textContent = theme === "dark" ? "☀ Switch to Light" : "☾ Switch to Dark";
@@ -1067,6 +1113,7 @@ function showView(view, keepReturn) {
   ["read", "study", "search", "journal", "howto", "lemma"].forEach(v => {
     $("view-" + v).classList.toggle("hidden", v !== shown);
   });
+  paintReadWhisper();
   if (shown === "journal") renderJournal();
   if (shown === "study") {
     /* Minimal screens v39: Study is a 2x2 dashboard; a named
@@ -1159,6 +1206,13 @@ function makeDrawer(parent, layer, label, legacyLayers) {
   const migrated = (legacyLayers || []).some(id =>
     foldIsOpen("foldDrawer", id, false));
   wireFold(head, body, "foldDrawer", layer, label, migrated);
+  head.addEventListener("click", () => {
+    if (layer === "threads" && walk && walk.step === 2 &&
+        head.getAttribute("aria-expanded") === "true") {
+      walk.step = 3;
+      paintWalkCoach();
+    }
+  });
   return body;
 }
 /* How to Use (try-it cards v28): the five cards stay visible;
@@ -1204,43 +1258,87 @@ function setupHowtoFolds() {
   if (closeAll) closeAll.addEventListener("click",
     () => howtoFolds.forEach(f => f.set(false)));
 }
-/* Try-it cards v28: each card does the thing or lands the
-   reader where it happens. Nothing here writes saved data:
-   the journal example is placed in the writing box for the
-   reader to keep, edit, or clear — never saved for them. */
-function setupTryItCards() {
-  const on = (id, fn) => { const b = $(id); if (b) b.addEventListener("click", fn); };
-  on("tryWord", () => {
-    goTo(0, 1, 1, { highlight: { from: 1, to: 1 } });
-    setReturn("How to Use", () => showView("howto"));
-  });
-  on("tryDrawers", () => {
-    goTo(0, 1, 1, { highlight: { from: 1, to: 1 } });
-    const entry = entryFor("God", 0);
-    if (entry) openStudy({ type: "entry", id: entry.id }, [0, 1, 1]);
-    else openStudy({ type: "word", word: "God" }, [0, 1, 1]);
-  });
-  on("tryJournal", () => {
-    showView("journal");
-    setJournalMode("note");
-    const box = els.journalText;
-    if (!box.value.includes("John 3:16")) {
-      box.value = (box.value.trim() ? box.value.replace(/\s+$/, "") + "\n" : "") +
-        "John 3:16 ";
-    }
-    els.journalStatus.textContent =
-      "Example ready in the writing box. Save it, add your own words, " +
-      "or clear it — saving turns John 3:16 into a tappable @ chip.";
-    box.focus();
-  });
-  on("trySearch", () => {
-    showView("search");
-    els.searchInput.value = "H2617";
-    runSearch();
-  });
-  on("tryStudy", () => {
-    showView("study"); /* the 2x2 dashboard cards */
-  });
+/* Guided walk v47: the five Try-it cards condense into one
+   real 60-Second Study Walk. Every step happens in the real
+   app — Genesis 1:1, tap "created" (H1254, starter layer,
+   Scripture Threads carries its related words and thread-
+   forward verses), open the Threads drawer, branch to a
+   related verse, come Back to the study tree, Save to
+   Journal. A quiet coach names the current step; Exit is
+   always there and the reader's place is restored after.
+   The 4-line quick reference under the walk card carries
+   the old cards' facts (word/drawers, journal @ chips,
+   search H2617, Study + Aa). */
+let walk = null; /* {step, saved:{bookIdx, chapter, anchorVerse}} */
+function paintWalkCoach() {
+  if (!els.walkCoach) return;
+  if (!walk) { els.walkCoach.classList.add("hidden"); return; }
+  const panelOpen = !els.panel.classList.contains("hidden");
+  const texts = {
+    1: "Step 1 of 4 — Tap “created” in Genesis 1:1.",
+    2: "Step 2 of 4 — Open ▸ Scripture Threads in the deep dive.",
+    3: "Step 3 of 4 — Tap a related verse in Thread forward, like Genesis 1:21.",
+    4: panelOpen
+      ? "Step 4 of 4 — Tap Save to Journal at the foot of the sheet."
+      : "Step 4 of 4 — Tap ← Back to study tree, then Save to Journal.",
+    5: "Walk complete ✓ Saved in today's journal. That is the whole dig: word, threads, verse, journal."
+  };
+  els.walkCoachText.textContent = texts[walk.step] || "";
+  els.walkCoach.classList.remove("hidden");
+  els.walkCoach.classList.toggle("walk-coach-top", walk.step >= 2);
+  const action = els.walkCoachAction;
+  if (walk.step === 4 && !panelOpen) {
+    action.textContent = "← Back to study tree";
+    action.classList.remove("hidden");
+  } else if (walk.step === 5) {
+    action.textContent = "Finish walk — back to my place";
+    action.classList.remove("hidden");
+  } else {
+    action.classList.add("hidden");
+  }
+  els.walkExit.textContent = walk.step === 5 ? "Close" : "Exit walk";
+}
+function applyWalkTarget() {
+  document.querySelectorAll(".word.walk-target")
+    .forEach(el => el.classList.remove("walk-target"));
+  if (!walk || walk.step !== 1) return;
+  if (bookIdx !== 0 || chapter !== 1) return;
+  const word = [...els.verses.querySelectorAll(
+    '.verse[data-verse="1"] .word')]
+    .find(el => el.textContent === "created");
+  if (word) word.classList.add("walk-target");
+}
+function exitWalk() {
+  if (!walk) return;
+  const saved = walk.saved;
+  walk = null;
+  paintWalkCoach();
+  applyWalkTarget();
+  if (!els.panel.classList.contains("hidden")) closePanel(false);
+  clearReturn();
+  goTo(saved.bookIdx, saved.chapter, saved.anchorVerse, {});
+  showView("howto");
+}
+function setupGuidedWalk() {
+  if (els.walkStart) {
+    els.walkStart.addEventListener("click", () => {
+      walk = { step: 1,
+        saved: { bookIdx, chapter, anchorVerse } };
+      if (!els.panel.classList.contains("hidden")) closePanel(false);
+      clearReturn();
+      goTo(0, 1, 1, { highlight: { from: 1, to: 1 } });
+      paintWalkCoach();
+      applyWalkTarget();
+    });
+  }
+  if (els.walkExit) els.walkExit.addEventListener("click", exitWalk);
+  if (els.walkCoachAction) {
+    els.walkCoachAction.addEventListener("click", () => {
+      if (!walk) return;
+      if (walk.step === 5) { exitWalk(); return; }
+      if (walk.step === 4) els.returnBtn.click();
+    });
+  }
 }
 /* Doctrine hinge words fold under their heading. Default
    closed: the five lines and check-in already fill the page,
@@ -1897,6 +1995,7 @@ function renderChapter() {
   /* Dive sheet v32: a re-render (traced layer arriving) must
      not wipe the tapped verse/word mark under an open sheet. */
   if (typeof applySheetMark === "function") applySheetMark();
+  if (typeof applyWalkTarget === "function") applyWalkTarget();
 }
 
 /* ---------- @ reference chips in plain text ---------- */
@@ -2210,9 +2309,18 @@ function openStudy(node, origin, returnAction, mark) {
     ? { book: bookIdx, chapter, v: mark.v, word: mark.word, occ: mark.occ }
     : null;
   showPanel();
+  dismissHint("read"); /* tapping a word retires the Read whisper */
+  if (walk && walk.step === 1 && node.type === "entry" &&
+      node.id === "created" && studyOrigin[0] === 0 &&
+      studyOrigin[1] === 1 && studyOrigin[2] === 1) {
+    walk.step = 2;
+    paintWalkCoach();
+  }
   ensureWordIndex().then(() => { if (studyStack.length) renderPanel(); }).catch(() => {});
 }
 function branchStudy(node) {
+  dismissHint("dive"); /* branching retires the dive tip */
+  if (walk && walk.step === 3) walk.step = 4;
   studyStack.push(node);
   showPanel();
 }
@@ -2226,6 +2334,7 @@ function showPanel() {
   document.body.classList.add("sheet-open");
   renderPanel();
   applySheetMark();
+  paintWalkCoach();
 }
 /* Dive sheet v32: mark the tapped verse + word above the
    sheet and, on a phone, scroll the verse into the top half
@@ -2297,6 +2406,7 @@ function closePanel(clearToOrigin) {
       scrollToVerse(origin[2], true);
     }
   }
+  paintWalkCoach();
 }
 $("panelClear").addEventListener("click", () => closePanel(true));
 $("panelClose").addEventListener("click", closeSheetKeepPlace);
@@ -2382,6 +2492,24 @@ function renderPanel() {
       { taps: b.dataset.taps || "0", text: st ? st.textContent : "" };
   });
   els.panelBody.innerHTML = "";
+  if (!hints.dive) {
+    const tip = document.createElement("div");
+    tip.className = "dive-whisper";
+    const tipText = document.createElement("span");
+    tipText.textContent =
+      "Tap a linked word or ★ first mention to branch; CLEAR returns you to your verse";
+    const tipDismiss = document.createElement("button");
+    tipDismiss.type = "button";
+    tipDismiss.className = "whisper-dismiss";
+    tipDismiss.textContent = "✕";
+    tipDismiss.setAttribute("aria-label", "Dismiss this tip");
+    tipDismiss.addEventListener("click", () => {
+      dismissHint("dive");
+      tip.remove();
+    });
+    tip.append(tipText, tipDismiss);
+    els.panelBody.appendChild(tip);
+  }
   if (node.type === "entry") renderEntry(byId[node.id]);
   else renderPlainWord(node.word);
   /* Smart save v43: one "Save to Journal" button at the
@@ -2414,6 +2542,10 @@ function renderPanel() {
       ? "Study trail saved in today's journal ✓"
       : "Saved in today's journal ✓") +
       (taps > 1 ? " (again)" : "");
+    if (walk && walk.step === 4) {
+      walk.step = 5;
+      paintWalkCoach();
+    }
   });
   foot.appendChild(saveRow);
   els.panelBody.appendChild(foot);
@@ -2425,6 +2557,15 @@ function renderPanel() {
     b.dataset.taps = saved.taps;
     if (st && saved.text) st.textContent = saved.text;
   });
+  if (walk && walk.step === 2) {
+    const threadsHead = [...els.panelBody.querySelectorAll(".drawer-head")]
+      .find(h => h.textContent.indexOf("Scripture Threads") >= 0);
+    if (threadsHead &&
+        threadsHead.getAttribute("aria-expanded") === "true") {
+      walk.step = 3;
+    }
+  }
+  paintWalkCoach();
   els.panelBody.scrollTop = 0; /* sheet scrolls inside itself (v32) */
 }
 function chipButton(text, aria, onClick, className) {
@@ -2479,11 +2620,14 @@ function markFormInPreview(parent, text, forms) {
   parent.appendChild(document.createTextNode(text.slice(best.index + best.len)));
 }
 function refJump(r) {
+  dismissHint("dive"); /* branching to a verse retires the tip */
+  if (walk && walk.step === 3) walk.step = 4;
   const stack = studyStack.slice(), origin = studyOrigin, sra = studyReturnAction;
   jumpToRef(r, {
     returnLabel: "study tree",
     returnAction: withScrollRestore(() => { studyStack = stack; studyOrigin = origin; studyReturnAction = sra; showPanel(); })
   });
+  paintWalkCoach();
 }
 function refPreviewItem(r, forms) {
   const item = document.createElement("div");
@@ -2833,6 +2977,65 @@ function firstLineBlock(ref, count, forms, scopeNote) {
   box.append(line, preview);
   return box;
 }
+/* Guided walk v47: "?" micro-tips — study principles learned
+   in context, beside the label they explain. Quiet button,
+   plain-words popover, closes on ✕, a second tap, or an
+   outside tap. Words and shape, never color alone. */
+function appendMicroTip(parent, label, text) {
+  const wrap = document.createElement("span");
+  wrap.className = "micro-tip-wrap";
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "micro-tip-btn";
+  btn.textContent = "?";
+  btn.setAttribute("aria-label", label);
+  btn.setAttribute("aria-expanded", "false");
+  const tip = document.createElement("span");
+  tip.className = "micro-tip hidden";
+  tip.setAttribute("role", "note");
+  const body = document.createElement("span");
+  body.textContent = text;
+  const close = document.createElement("button");
+  close.type = "button";
+  close.className = "micro-tip-close";
+  close.textContent = "✕ Close";
+  close.setAttribute("aria-label", "Close this tip");
+  const setOpen = open => {
+    tip.classList.toggle("hidden", !open);
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+  };
+  btn.addEventListener("click", e => {
+    e.stopPropagation();
+    setOpen(tip.classList.contains("hidden"));
+  });
+  close.addEventListener("click", e => {
+    e.stopPropagation();
+    setOpen(false);
+    btn.focus();
+  });
+  document.addEventListener("click", e => {
+    if (!wrap.isConnected) return;
+    if (!tip.classList.contains("hidden") && !wrap.contains(e.target)) {
+      setOpen(false);
+    }
+  });
+  tip.append(body, close);
+  wrap.append(btn, tip);
+  parent.appendChild(wrap);
+  return wrap;
+}
+const CERTAINTY_TIP =
+  "Certainty, in plain words — text: the Bible text itself " +
+  "ties the meaning or name down. Standard: the usual lexicon " +
+  "reading stands behind it. Uncertain: the evidence is less " +
+  "settled, or this English form can stand for more than one " +
+  "root — hold it loosely and let the context decide.";
+const ROOT_TIP =
+  "Root picture guard — a root's old physical picture is " +
+  "background only. It never forces the meaning in a later " +
+  "verse; context gives the meaning here. That forcing is " +
+  "the root fallacy, so debated roots are marked uncertain " +
+  "or left out entirely.";
 function appendMeaningBlock(parent, opts) {
   const label = document.createElement("p");
   label.className = "plain-label";
@@ -2866,10 +3069,13 @@ function appendMeaningBlock(parent, opts) {
     if (opts.facts) drawer.appendChild(opts.facts);
     appendSenses(drawer, parseStrongsNumbers(opts.strongs),
       Object.assign({}, opts, { inlineSenses: true, hideLxx: true }));
-    rootPictureTexts(opts.strongs).forEach(text => {
+    rootPictureTexts(opts.strongs).forEach((text, i) => {
       const rp = document.createElement("p");
       rp.className = "root-picture";
       rp.textContent = text;
+      if (i === 0) {
+        appendMicroTip(rp, "What the Root picture guard means", ROOT_TIP);
+      }
       drawer.appendChild(rp);
     });
     if (opts.meaning) {
@@ -2908,10 +3114,13 @@ function appendMeaningBlock(parent, opts) {
   const rootTexts = rootPictureTexts(opts.strongs);
   if (rootTexts.length) {
     const drawer = makeDrawer(parent, "root", "Root picture");
-    rootTexts.forEach(text => {
+    rootTexts.forEach((text, i) => {
       const rp = document.createElement("p");
       rp.className = "root-picture";
       rp.textContent = text;
+      if (i === 0) {
+        appendMicroTip(rp, "What the Root picture guard means", ROOT_TIP);
+      }
       drawer.appendChild(rp);
     });
   }
@@ -3042,6 +3251,7 @@ function entryForNumber(num) {
   return cands[0] || null;
 }
 function branchToNumber(num) {
+  dismissHint("dive");
   const testament = num[0] === "H" ? "OT" : "NT";
   const stack = studyStack.slice(), origin = studyOrigin,
     sra = studyReturnAction;
@@ -3233,7 +3443,9 @@ function renderEntry(e) {
   const kind = document.createElement("span");
   kind.className = "badge";
   kind.textContent = e.kind === "name" ? "Name or title" : "Key word";
-  badges.append(cert, layer, kind);
+  badges.appendChild(cert);
+  appendMicroTip(badges, "What the Certainty label means", CERTAINTY_TIP);
+  badges.append(layer, kind);
   const scopeName = e.scope === "Genesis" ? "Genesis"
     : e.scope === "OT" ? "the Old Testament" : "the New Testament";
   const facts = document.createElement("p");
@@ -5706,7 +5918,7 @@ function setupBackup() {
    never by trusting a stored date alone: a browser may
    evict cache under storage pressure, and the button says
    so plainly. About 14 MB; Wi-Fi note in How to Use. */
-const OFFLINE_CACHE = "radar-compact-credits-v46";
+const OFFLINE_CACHE = "radar-guided-walk-v47";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
@@ -5832,7 +6044,7 @@ function setupDownloadAll() {
 migrateCheckinsToJournal(); /* v25: fold old check-ins in, once */
 renderCheckinLines();
 setupHowtoFolds();
-setupTryItCards();
+setupGuidedWalk();
 setupDownloadAll();
 setupBackup();
 setupDoctrineWordsFold();

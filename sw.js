@@ -1,4 +1,12 @@
-/* Radar for Truth — offline cache, compact credits v46
+/* Radar for Truth — offline cache, guided walk v47
+   (Joshua, Dec 24 2026, ~5 AM: contextual learning —
+   first-time whispers dismissed permanently by the action
+   they teach, never shown to existing readers; How to Use
+   condenses to one 60-Second Study Walk plus a 4-line quick
+   reference; "?" micro-tips beside Certainty and Root
+   picture. No new files; Download All manifest stays 95
+   files, about 14 MB.)
+   Compact credits v46 history:
    (Joshua, Dec 24 2026, 4:52 AM: Sources & Attribution
    condensed to a compact credits block in Aa Settings;
    manual subsections retired, credits and CC BY lines
@@ -256,7 +264,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-compact-credits-v46";
+const CACHE = "radar-guided-walk-v47";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest

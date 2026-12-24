@@ -51,7 +51,7 @@
            every screen, so help stays one tap away on first
            launch too. -->
       <p class="aa-label">Help</p>
-      <button id="howtoBtn" class="btn aa-full" type="button">How to Use — five Try-it cards</button>
+      <button id="howtoBtn" class="btn aa-full" type="button">How to Use — 60-Second Study Walk</button>
       <div class="aa-settings" id="aaSettingsOffline">
         <p class="aa-label aa-settings-head">Settings &amp; Offline</p>
         <p class="aa-note">Download All for Offline, Backup &amp;
@@ -421,57 +421,39 @@
   <section id="view-howto" class="view hidden">
     <div class="card howto">
       <h2>How to Use</h2>
-      <p class="note">Five quick examples. Tap <strong>Try it</strong>
-        and do the thing. Settings, offline, backup, and sources
-        live in the <strong>Aa</strong> menu.</p>
-      <div class="try-cards">
-        <div class="try-card">
-          <span class="try-num" aria-hidden="true">1</span>
-          <div class="try-text">
-            <p class="try-title">Tap any word</p>
-            <p class="try-line">See its Hebrew or Greek root. The page
-              starts clean — turn <strong>Study marks</strong> on in
-              the <strong>Aa</strong> settings if you want underlines.</p>
-            <button id="tryWord" class="btn primary try-btn" type="button">Try it — Genesis 1:1</button>
-          </div>
-        </div>
-        <div class="try-card">
-          <span class="try-num" aria-hidden="true">2</span>
-          <div class="try-text">
-            <p class="try-title">Open the drawers</p>
-            <p class="try-line">Plain sense first. Dig deeper when you want.</p>
-            <button id="tryDrawers" class="btn primary try-btn" type="button">Try it — open a deep dive</button>
-          </div>
-        </div>
-        <div class="try-card">
-          <span class="try-num" aria-hidden="true">3</span>
-          <div class="try-text">
-            <p class="try-title">Type John 3:16 in your journal</p>
-            <p class="try-line">It becomes a tappable verse link.</p>
-            <button id="tryJournal" class="btn primary try-btn" type="button">Try it — Journal</button>
-          </div>
-        </div>
-        <div class="try-card">
-          <span class="try-num" aria-hidden="true">4</span>
-          <div class="try-text">
-            <p class="try-title">Search a word or H2617</p>
-            <p class="try-line">Every verse with that exact root.</p>
-            <button id="trySearch" class="btn primary try-btn" type="button">Try it — Search H2617</button>
-          </div>
-        </div>
-        <div class="try-card">
-          <span class="try-num" aria-hidden="true">5</span>
-          <div class="try-text">
-            <p class="try-title">Study by topic or plan</p>
-            <p class="try-line">Anxiety, Prayer, daily portions.</p>
-            <button id="tryStudy" class="btn primary try-btn" type="button">Try it — Study</button>
-          </div>
-        </div>
+      <div class="walk-card">
+        <p class="walk-kicker">Guided walk</p>
+        <h3>60-Second Study Walk</h3>
+        <p class="try-line">Start at Genesis 1:1. Tap
+          <strong>created</strong>, open <strong>Scripture
+          Threads</strong>, branch to a related verse, then
+          <strong>Save to Journal</strong>. Exit anytime;
+          your place is restored.</p>
+        <button id="walkStart" class="btn primary try-btn" type="button">Start the 60-Second Study Walk</button>
       </div>
-
+      <h3>Quick reference</h3>
+      <ol class="quick-reference">
+        <li>Tap any word for its Hebrew or Greek root; Plain sense comes first, and the two drawers hold the deeper study. Study marks live in <strong>Aa</strong>.</li>
+        <li>Save a word or trail to the Journal; typed references like John 3:16 become tappable @ chips when you save.</li>
+        <li>Search a word, phrase, reference, or Strong's number like H2617 to see every verse.</li>
+        <li>Study holds plans, Doctrine, Foundations, and Topics; <strong>Aa</strong> holds settings, offline download, backup, and sources.</li>
+      </ol>
     </div>
   </section>
 </main>
+
+<div id="readWhisper" class="whisper hidden" role="note">
+  <span>Tap any word to inspect its Hebrew or Greek root</span>
+  <button id="readWhisperDismiss" class="whisper-dismiss" type="button"
+    aria-label="Dismiss this hint">✕</button>
+</div>
+<div id="walkCoach" class="walk-coach hidden" role="status" aria-live="polite">
+  <p id="walkCoachText"></p>
+  <div class="walk-coach-actions">
+    <button id="walkCoachAction" class="btn primary hidden" type="button"></button>
+    <button id="walkExit" class="btn" type="button">Exit walk</button>
+  </div>
+</div>
 
 <!-- Minimal reader v38: main tabs fixed at the bottom,
      thumb reach, labels in words. Same order on desktop —
@@ -497,7 +479,7 @@
 </aside>
 
 <footer>
-  <p>Radar for Truth — solo study edition (compact credits v46).
+  <p>Radar for Truth — solo study edition (guided walk v47).
      BSB text public domain. Strong's (1894/1890) public domain.
      Senses: BDB (1906) / Abbott-Smith (1922), public domain.
      Alignment: STEPBible TAHOT/TAGNT, CC BY 4.0.
