@@ -1,3 +1,9 @@
+/* Thought weaving v89 (Joshua, Dec 24 2026, 2:10 PM:
+   one good question — a rotating plain reflection
+   prompt in the dive sheet, optional, never blocking,
+   with a Jot-an-answer road into the note line; Kid
+   story cards carry one think question each. No new
+   files; Download All stays 126 files, about 25 MB.) */
 /* Thought weaving v88 (Joshua, Dec 24 2026, 2:10 PM:
    trail bridges — saved trails that share a root, a
    word, or a verse name each other in the Journal;
@@ -5203,6 +5209,73 @@ function checkinBridgeRow(aria, lineFn) {
     () => jotToCheckin(lineFn()));
 }
 
+
+/* Thought weaving v89: one good question. A single
+   rotating plain prompt under the dive — optional,
+   never blocking, no right answer graded. Jot an
+   answer puts the question in the note line so the
+   reader's own words land in the Journal with it. */
+const DIVE_QUESTIONS = [
+  "What does “{w}” change about how you read this verse?",
+  "Where have you seen “{w}” at work in your own life?",
+  "What would be lost if “{w}” were not in this verse?",
+  "Who in this passage lives “{w}” out — and how?",
+  "What is one small way to practice “{w}” today?",
+  "What question does “{w}” leave open for you?",
+  "How does the first mention of “{w}” color this verse?"
+];
+const KID_QUESTIONS = [
+  "What did you notice most in this story?",
+  "Who in this story trusted God? How can you tell?",
+  "What would you have done in this story?",
+  "What does this story show about God?",
+  "What is one kind thing you can do like someone here?"
+];
+function diveQuestion(word, date) {
+  const n = dayNumberOf(date) +
+    String(word || "").split("").reduce((a, c) => a + c.charCodeAt(0), 0);
+  const q = DIVE_QUESTIONS[((n % DIVE_QUESTIONS.length) +
+    DIVE_QUESTIONS.length) % DIVE_QUESTIONS.length];
+  return q.replace("{w}", word || "this word");
+}
+function kidStoryQuestion(title) {
+  const n = String(title || "").split("")
+    .reduce((a, c) => a + c.charCodeAt(0), 0);
+  return KID_QUESTIONS[n % KID_QUESTIONS.length];
+}
+function buildOneGoodQuestion(node) {
+  const word = node.type === "entry"
+    ? (byId[node.id] && byId[node.id].label) : node.word;
+  const wrap = document.createElement("div");
+  wrap.className = "one-question";
+  const label = document.createElement("p");
+  label.className = "one-question-label";
+  label.textContent = "One good question";
+  const q = document.createElement("p");
+  q.className = "one-question-text";
+  q.textContent = diveMode === "kid"
+    ? "What did you notice about “" + (word || "this word") + "”?"
+    : diveQuestion(word);
+  const jot = document.createElement("button");
+  jot.type = "button";
+  jot.className = "btn one-question-jot";
+  jot.textContent = "Jot an answer";
+  jot.setAttribute("aria-label",
+    "Write an answer to this question in the note line below");
+  jot.addEventListener("click", () => {
+    const area = els.panelBody.querySelector(".sheet-capture .capture-text");
+    if (!area) return;
+    if (!area.value.trim()) {
+      area.value = q.textContent + " ";
+      area.dispatchEvent(new Event("input", { bubbles: true }));
+    }
+    area.focus();
+    area.scrollIntoView({ block: "center", behavior: "auto" });
+  });
+  wrap.append(label, q, jot);
+  return wrap;
+}
+
 /* ---------- study tree ---------- */
 let studyStack = [];
 let studyOrigin = null; /* [bookIdx, ch, v] */
@@ -5691,6 +5764,10 @@ function renderPanel() {
   shareBtn.addEventListener("click", () =>
     shareTextSnippet(wordShareText(node), shareBtn));
   foot.appendChild(shareBtn);
+  /* Thought weaving v89: one good question above the
+     note line — optional, never blocking. Hidden in a
+     guided walk so walk steps stay exact. */
+  if (!walk) foot.appendChild(buildOneGoodQuestion(node));
   /* Seamless journal v55: quiet Note line under Save —
      capture without leaving the sheet or the verse. */
   foot.appendChild(buildSheetCapture());
@@ -6736,6 +6813,12 @@ function appendKidStory(parent, origin) {
           "Bible-Story Book (1922)" + (st.x ? ", shortened" : "") +
           ". A retelling, not Scripture.";
         card.appendChild(label);
+        /* Thought weaving v89: one think question per
+           story — passive listening becomes digging. */
+        const think = document.createElement("p");
+        think.className = "kid-story-question";
+        think.textContent = "Think: " + kidStoryQuestion(st.t);
+        card.appendChild(think);
         const range = (st.g || [])[0];
         if (range) {
           card.appendChild(chipButton(
@@ -10656,7 +10739,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-trail-bridges-v88";
+const OFFLINE_CACHE = "radar-one-good-question-v89";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
