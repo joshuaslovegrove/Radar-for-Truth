@@ -1,4 +1,10 @@
-/* Radar for Truth — offline cache, minimal polish v40
+/* Radar for Truth — offline cache, trail flow v41
+   (Joshua, Dec 24 2026, 4:27 AM: deep-dive / study-tree
+   flow — breadcrumb trail pills, inline first-mention
+   preview, categorized branch chips (Same root /
+   OT ↔ NT link / Echoes), Save trail bullet outline.
+   No new files; Download All manifest stays 93.)
+   Minimal polish v40 history:
    (Joshua, Dec 24 2026, 4:22 AM: final minimalist polish —
    How to Use into the Aa menu above Settings & Offline,
    four clean bottom tabs, one Prev/Next bar in Read both
@@ -217,7 +223,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-minimal-polish-v40";
+const CACHE = "radar-trail-flow-v41";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest

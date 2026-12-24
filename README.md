@@ -542,7 +542,27 @@ Library live in the household version.
     Download All for Offline. Features intact; trimmed
     facts already carried in Aa/About or the placeholder.
     No new files; Download All manifest stays 93 files.
-32. GitHub Pages live; test on a real phone
+32. Trail flow v41 (Dec 24, 2026, Joshua's spec:
+    deep-dive / study-tree flow, minimalist progressive
+    disclosure kept): breadcrumb trail pills appear only
+    once a trail exists — horizontally scrollable, tap
+    jumps back to any earlier step and the trail
+    truncates honestly, origin pill returns to the
+    starting verse, current step marked \u2713. Inline
+    first-mention verse preview under the ★ reference in
+    the First mention & count drawer, exact BSB, gloss
+    form marked only where the BSB uses it, subtle Read
+    link landing highlighted with Back exact. Branch
+    chips categorized under quiet small-caps sub-labels —
+    Same root (same Strong's number), OT ↔ NT link
+    (Abbott-Smith Septuagint bridge data only, both
+    directions), Echoes (related words, never fulfillment
+    claims) — empty categories omitted. Save trail
+    appends an indented bullet outline to today's Journal
+    entry: origin verse, then each step with Strong's
+    number and tappable @verse first-mention chip.
+    No new files; Download All manifest stays 93 files.
+33. GitHub Pages live; test on a real phone
 33. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.

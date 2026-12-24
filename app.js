@@ -1,3 +1,16 @@
+/* Trail flow v41 (Joshua, Dec 24 2026, 4:27 AM):
+   deep-dive / study-tree flow, minimalist progressive
+   disclosure kept — breadcrumb trail pills appear only
+   once a trail exists (tap jumps back, trail truncates
+   honestly; origin pill returns to the starting verse);
+   inline first-mention verse preview under the star
+   reference in the First mention & count drawer with a
+   subtle Read link; branch chips categorized Same root /
+   OT \u2194 NT link (Septuagint bridge data only) / Echoes,
+   empty categories omitted; Save trail appends an
+   indented bullet outline with tappable @verse chips and
+   Strong's numbers per step. No new files; Download All
+   manifest stays 93 files. */
 /* Minimal polish v40 (Joshua, Dec 24 2026, 4:22 AM):
    final minimalist polish — How to Use moves out of the
    bottom tab bar into the Aa menu above Settings &
@@ -1856,14 +1869,32 @@ function entryJotLine(e) {
     (numbers.length ? " (" + numbers.join(", ") + ")" : "") +
     (plain ? ": " + plain : "");
 }
+/* Trail flow v41: Save trail appends a clean indented
+   bullet outline — origin verse first, then each step
+   walked with its Strong's number and its own first
+   mention as a tappable @verse chip (never implying a
+   branched word stands in the origin verse). Append,
+   never overwrite; journal text is pre-wrap, so the
+   outline keeps its shape and chips round-trip. */
 function trailJotLine() {
-  const steps = studyStack.map(node => {
-    if (node.type !== "entry") return node.word;
+  const lines = ["- Study trail from @" + refText(studyOrigin)];
+  studyStack.forEach((node, i) => {
+    const indent = "  ".repeat(i + 1);
+    if (node.type !== "entry") {
+      const wi = wordIndex && wordIndex[base(node.word)];
+      lines.push(indent + "- " + node.word +
+        (wi ? " — first mention @" + refText([wi[1], wi[2], wi[3]])
+            : " — not yet traced"));
+      return;
+    }
     const e = byId[node.id];
     const numbers = parseStrongsNumbers(e.strongs);
-    return e.label + (numbers.length ? " (" + numbers.join(", ") + ")" : "");
+    lines.push(indent + "- " + e.label +
+      (numbers.length ? " (" + numbers.join(", ") + ")" : "") +
+      (e.first && !e.compoundOnly
+        ? " — first mention @" + refText(e.first) : ""));
   });
-  return "@" + refText(studyOrigin) + " — study trail: " + steps.join(" → ");
+  return lines.join("\n");
 }
 /* One quiet bridge row: button + plain-words confirmation.
    action() appends; the reader never moves. */
@@ -2019,12 +2050,64 @@ document.addEventListener("keydown", e => {
 function nodeLabel(node) {
   return node.type === "entry" ? byId[node.id].label : node.word;
 }
+/* Trail flow v41: breadcrumb pills. No trail yet (single
+   word) = no clutter, the row stays hidden. Once branched,
+   each step is a tappable pill in a horizontally scrollable
+   row; tapping an earlier step jumps straight back to it
+   and the trail truncates honestly to that step. The
+   origin pill returns to the starting verse (CLEAR's road).
+   Current step carries \u2713 and aria-current — words/shape,
+   never color alone. */
+function renderTrail() {
+  const trail = els.panelTrail;
+  trail.innerHTML = "";
+  if (studyStack.length < 2) { trail.classList.add("hidden"); return; }
+  trail.classList.remove("hidden");
+  const row = document.createElement("div");
+  row.className = "trail-pills";
+  row.setAttribute("role", "group");
+  row.setAttribute("aria-label",
+    "Study trail — tap a step to jump back to it");
+  const originPill = document.createElement("button");
+  originPill.type = "button";
+  originPill.className = "trail-pill trail-origin";
+  originPill.textContent = "@" + refText(studyOrigin);
+  originPill.setAttribute("aria-label",
+    "Back to the starting verse, " + refText(studyOrigin));
+  originPill.addEventListener("click", () => closePanel(true));
+  row.appendChild(originPill);
+  studyStack.forEach((node, i) => {
+    const sep = document.createElement("span");
+    sep.className = "trail-sep";
+    sep.setAttribute("aria-hidden", "true");
+    sep.textContent = "→";
+    row.appendChild(sep);
+    const pill = document.createElement("button");
+    pill.type = "button";
+    const current = i === studyStack.length - 1;
+    pill.className = "trail-pill" + (current ? " trail-current" : "");
+    pill.textContent = nodeLabel(node) + (current ? " \u2713" : "");
+    if (current) {
+      pill.setAttribute("aria-current", "true");
+      pill.setAttribute("aria-label",
+        nodeLabel(node) + " — the step you are on");
+    } else {
+      pill.setAttribute("aria-label",
+        "Jump back to " + nodeLabel(node) + " in the study trail");
+      pill.addEventListener("click", () => {
+        studyStack = studyStack.slice(0, i + 1);
+        renderPanel();
+      });
+    }
+    row.appendChild(pill);
+  });
+  trail.appendChild(row);
+  row.scrollLeft = row.scrollWidth; /* current step in view */
+}
 function renderPanel() {
   const node = studyStack[studyStack.length - 1];
   if (!node) return;
-  els.panelTrail.textContent =
-    "Study tree: " + studyStack.map(nodeLabel).join("  →  ") +
-    "   ·   started at " + refText(studyOrigin);
+  renderTrail();
   $("panelBack").disabled = false;
   /* Bridge confirmations survive a re-render (the word index
      landing late re-renders the panel; a jot tapped before
@@ -2391,6 +2474,43 @@ function rootPictureTexts(strongs) {
   return out;
 }
 
+/* Trail flow v41: inline first-mention preview — exact BSB
+   verse text under the star reference, gloss form marked
+   only where the BSB uses it, subtle Read link landing
+   highlighted with Back returning to the sheet exact. */
+function firstMentionBlock(ref, forms, label) {
+  const box = document.createElement("div");
+  box.className = "first-mention";
+  const head = document.createElement("p");
+  head.className = "first-mention-ref";
+  const strong = document.createElement("strong");
+  strong.textContent = "\u2605 " + (label || "First mention") +
+    ": " + refText(ref);
+  head.appendChild(strong);
+  const p = document.createElement("p");
+  p.className = "ref-preview first-mention-preview";
+  p.textContent = "Loading verse\u2026";
+  const read = document.createElement("button");
+  read.type = "button";
+  read.className = "btn first-mention-read";
+  read.textContent = "Read " + refText(ref);
+  read.setAttribute("aria-label",
+    "Read " + refText(ref) + " in the chapter");
+  read.addEventListener("click", () => refJump(ref));
+  box.append(head, p, read);
+  ensureBook(ref[0]).then(() => {
+    const data = window.RADAR_BOOKS[BOOKMETA[ref[0]].name];
+    const t = data && data.chapters[ref[1] - 1] &&
+      data.chapters[ref[1] - 1][ref[2] - 1];
+    if (!t) { p.textContent = "Verse text could not be loaded."; return; }
+    p.innerHTML = "";
+    markFormInPreview(p, previewText(t), forms);
+  }).catch(() => {
+    p.textContent = "Verse text could not be loaded — check the " +
+      "connection; the Read link still tries.";
+  });
+  return box;
+}
 function appendMeaningBlock(parent, opts) {
   const label = document.createElement("p");
   label.className = "plain-label";
@@ -2417,6 +2537,7 @@ function appendMeaningBlock(parent, opts) {
        count, and badges wait in their own drawer row. */
     const drawer = makeDrawer(parent, "facts", "First mention & count");
     if (opts.badges) drawer.appendChild(opts.badges);
+    if (opts.firstMention) drawer.appendChild(opts.firstMention);
     drawer.appendChild(opts.facts);
   } else if (opts.facts) parent.appendChild(opts.facts);
   /* Journal bridge (v21): visible without opening drawers,
@@ -2547,6 +2668,163 @@ function appendSenses(parent, numbers, opts) {
   });
 }
 
+/* Trail flow v41: categorized branch chips. Quiet small-caps
+   sub-labels — Same root / OT ↔ NT link / Echoes — and a
+   category shows only where the data truly supports it:
+   Same root = another entry standing on the same Strong's
+   number; OT ↔ NT link = Abbott-Smith Septuagint bridge
+   data only (Greek word renders that Hebrew word in the
+   LXX, or the reverse); Echoes = the related words, his
+   word for patterns — never fulfillment claims. Empty
+   categories are omitted, never padded. Same-root and
+   bridge data load lazily when the thread drawer opens. */
+function preferEntry(a, b) {
+  const rank = e => (e.layer === "starter" ? 0 : 1);
+  return rank(a) - rank(b) || (b.count || 0) - (a.count || 0);
+}
+function entryForNumber(num) {
+  const cands = Object.values(byId).filter(x =>
+    parseStrongsNumbers(x.strongs).includes(num));
+  cands.sort(preferEntry);
+  return cands[0] || null;
+}
+function branchToNumber(num) {
+  const testament = num[0] === "H" ? "OT" : "NT";
+  const stack = studyStack.slice(), origin = studyOrigin,
+    sra = studyReturnAction;
+  ensureLexicon(testament).then(() => {
+    const target = entryForNumber(num);
+    if (target) { branchStudy({ type: "entry", id: target.id }); return; }
+    openLemma(num, {
+      returnLabel: "study tree",
+      returnAction: () => {
+        studyStack = stack; studyOrigin = origin;
+        studyReturnAction = sra; showPanel();
+      }
+    });
+  }).catch(() => {
+    openLemma(num, {
+      returnLabel: "study tree",
+      returnAction: () => {
+        studyStack = stack; studyOrigin = origin;
+        studyReturnAction = sra; showPanel();
+      }
+    });
+  });
+}
+function branchGroup(box, label) {
+  const g = document.createElement("div");
+  g.className = "branch-group hidden";
+  const h = document.createElement("p");
+  h.className = "branch-label";
+  h.textContent = label;
+  const list = document.createElement("div");
+  list.className = "ref-list pill-wrap branch-chips";
+  g.append(h, list);
+  box.appendChild(g);
+  return { list, show() { g.classList.remove("hidden"); } };
+}
+function appendBranchGroups(box, e, threadBody) {
+  const numbers = parseStrongsNumbers(e.strongs);
+  const sameRoot = branchGroup(box, "Same root");
+  const bridge = branchGroup(box, "OT ↔ NT link");
+  const echoes = branchGroup(box, "Echoes");
+  /* Echoes: related words that are not the same root —
+     already in hand, shown as soon as the drawer opens. */
+  const related = (e.related || []).map(id => byId[id]).filter(Boolean)
+    .filter(x => !parseStrongsNumbers(x.strongs)
+      .some(n => numbers.includes(n)));
+  if (related.length) {
+    related.forEach(x => {
+      echoes.list.appendChild(chipButton(x.label,
+        "Deep dive: " + x.label + " — an echo to trace",
+        () => branchStudy({ type: "entry", id: x.id }),
+        "chip deep-word"));
+    });
+    echoes.show();
+  }
+  let loaded = false;
+  const load = () => {
+    if (loaded) return;
+    loaded = true;
+    const testament = e.lang === "greek" ? "NT" : "OT";
+    ensureLexicon(testament).then(() => {
+      const seen = new Set([e.label]);
+      const cands = Object.values(byId)
+        .filter(x => x.id !== e.id &&
+          parseStrongsNumbers(x.strongs)
+            .some(n => numbers.includes(n)))
+        .sort(preferEntry)
+        .filter(x => {
+          const key = x.label;
+          if (seen.has(key)) return false;
+          seen.add(key);
+          return true;
+        })
+        .slice(0, 6);
+      cands.forEach(x => {
+        const num = parseStrongsNumbers(x.strongs)
+          .find(n => numbers.includes(n));
+        sameRoot.list.appendChild(chipButton(
+          x.label + " · " + num,
+          "Deep dive: " + x.label + " — same root, " + num,
+          () => branchStudy({ type: "entry", id: x.id }),
+          "chip deep-word"));
+      });
+      if (cands.length) sameRoot.show();
+    }).catch(() => {});
+    if (e.lang === "greek") {
+      /* Greek → Hebrew: Abbott-Smith LXX renders, per number. */
+      numbers.forEach(num => {
+        ensureSenses(num).then(data => {
+          if (!data || Array.isArray(data) || !data.x) return;
+          data.x.slice(0, 6).forEach(([hnum, heb]) => {
+            bridge.list.appendChild(chipButton(
+              heb + " · " + hnum,
+              "OT ↔ NT link: in the Septuagint, " + num +
+                " renders Hebrew " + hnum + " — deep dive",
+              () => branchToNumber(hnum), "chip deep-word"));
+          });
+          if (data.x.length) bridge.show();
+        }).catch(() => {});
+      });
+    } else {
+      /* Hebrew → Greek: reverse the bridge data — Greek
+         words Abbott-Smith says render this Hebrew word. */
+      Promise.all(SENSES_SHARDS.filter(sh => sh.lang === "G")
+        .map(sh => window[sh.key] ? Promise.resolve()
+          : loadScript(sh.file)))
+        .then(() => ensureLexicon("NT").catch(() => {}))
+        .then(() => {
+          const greek = [];
+          SENSES_SHARDS.filter(sh => sh.lang === "G").forEach(sh => {
+            Object.entries(window[sh.key] || {}).forEach(([g, d]) => {
+              if (d && !Array.isArray(d) && d.x &&
+                  d.x.some(([h]) => numbers.includes(h)) &&
+                  !greek.includes(g)) greek.push(g);
+            });
+          });
+          greek.sort((a, b) =>
+            Number(a.slice(1)) - Number(b.slice(1)));
+          greek.slice(0, 6).forEach(g => {
+            const target = entryForNumber(g);
+            bridge.list.appendChild(chipButton(
+              (target ? target.label + " · " : "") + g,
+              "OT ↔ NT link: in the Septuagint, Greek " + g +
+                " renders this Hebrew word — deep dive",
+              () => branchToNumber(g), "chip deep-word"));
+          });
+          if (greek.length) bridge.show();
+        }).catch(() => {});
+    }
+  };
+  if (foldIsOpen("foldDrawer", "thread", false)) load();
+  else {
+    const head = threadBody.previousElementSibling;
+    if (head) head.addEventListener("click", load, { once: true });
+  }
+}
+
 function renderEntry(e) {
   /* Deep dive stack v20: word + Plain sense + first
      mention/count visible; everything deeper is a labeled
@@ -2602,10 +2880,8 @@ function renderEntry(e) {
       " in " + scopeName + ", always inside hyphenated words" +
       " (English forms: " + formsText + ").";
   } else {
-    if (e.first) {
-      factsText += (e.scope === "NT" ? "First mention in the New Testament: " : "First mention: ") +
-        refText(e.first) + ". ";
-    }
+    /* Trail flow v41: the star preview above carries the
+       first mention; the count sentence stands on its own. */
     factsText += "Appears " + e.count + (e.count === 1 ? " time" : " times") +
       " in " + scopeName + ", counting its English forms (" + formsText +
       ") standing on their own — not inside hyphenated words.";
@@ -2615,6 +2891,11 @@ function renderEntry(e) {
   appendMeaningBlock(meaningBlock, {
     meaning: e.meaning, forms: e.forms, strongs: e.strongs, facts,
     factsInDrawer: true, badges,
+    firstMention: (e.first && !e.compoundOnly)
+      ? firstMentionBlock(e.first, e.forms,
+          e.scope === "NT" ? "First mention in the New Testament"
+                           : "First mention")
+      : null,
     bridge: journalBridgeRow("Jot in Journal",
       "Jot this word and verse into today's journal entry",
       () => entryJotLine(e)),
@@ -2690,18 +2971,12 @@ function renderEntry(e) {
       : "No later mention in " + scopeName + " after " + refText(studyOrigin) + ".";
     thread.appendChild(p);
   }
-  const related = (e.related || []).filter(id => byId[id]);
-  if (related.length) {
-    const rh = document.createElement("h3");
-    rh.textContent = "Branch the tree — related words";
-    const list = document.createElement("div");
-    list.className = "ref-list pill-wrap";
-    related.forEach(id => {
-      list.appendChild(chipButton(byId[id].label, "Deep dive: " + byId[id].label,
-        () => branchStudy({ type: "entry", id }), "chip deep-word"));
-    });
-    thread.append(rh, list);
-  }
+  const rh = document.createElement("h3");
+  rh.textContent = "Branch the tree";
+  const branchBox = document.createElement("div");
+  branchBox.className = "branch-groups";
+  thread.append(rh, branchBox);
+  appendBranchGroups(branchBox, e, thread);
   const note = document.createElement("p");
   note.className = "note";
   note.textContent = "CLEAR returns to " + refText(studyOrigin) + ", the exact verse you started from.";
@@ -2724,15 +2999,14 @@ function renderPlainWord(word) {
   const wi = wordIndex && wordIndex[base(word)];
   if (wi) {
     const facts = document.createElement("p");
-    facts.textContent = "First mention: " + refText([wi[1], wi[2], wi[3]]) +
-      ". Appears " + wi[0] + (wi[0] === 1 ? " time" : " times") +
+    facts.textContent = "Appears " + wi[0] + (wi[0] === 1 ? " time" : " times") +
       " in the Bible, standing on its own — not inside hyphenated words.";
     const drawer = makeDrawer(els.panelBody, "facts",
       "First mention & count");
-    drawer.append(badges, facts);
+    drawer.append(badges,
+      firstMentionBlock([wi[1], wi[2], wi[3]], [word]), facts);
     const list = document.createElement("div");
     list.className = "ref-list";
-    list.appendChild(refPreviewItem([wi[1], wi[2], wi[3]], [word]));
     list.appendChild(chipButton("Search “" + base(word) + "” in the Bible", null, () => {
       closePanel(false);
       showView("search");
@@ -5008,7 +5282,7 @@ function setupBackup() {
    never by trusting a stored date alone: a browser may
    evict cache under storage pressure, and the button says
    so plainly. About 13 MB; Wi-Fi note in How to Use. */
-const OFFLINE_CACHE = "radar-minimal-polish-v40";
+const OFFLINE_CACHE = "radar-trail-flow-v41";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
