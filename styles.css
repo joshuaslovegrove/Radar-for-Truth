@@ -672,3 +672,12 @@ html[data-reading="pages"] .verse.page-hidden{display:none}
 @media (prefers-reduced-motion: reduce){
   .page-bar .page-btn{transition:none}
 }
+
+/* Verse previews v37 (Joshua, Dec 24 2026): study-tree
+   references carry exact BSB text inline under the reference,
+   small and plain; the reference stays the heading. */
+.ref-preview-list{margin:8px 0}
+.ref-preview-item{border-top:2px solid var(--border); padding:10px 2px; flex:1 1 100%}
+.ref-preview-item:first-child{border-top:none; padding-top:2px}
+.ref-preview{margin:6px 0 0; font-size:.95em; line-height:1.55}
+.ref-more{margin:6px 0}

@@ -244,6 +244,18 @@
    Genesis 1 and Revelation 22 rest at the ends. Stepping
    inside a plan portion keeps its context; stepping out
    clears it. Saved place follows; overview collapsed.
+   Verse previews v37 (Joshua, Dec 24 2026, 3:16 AM:
+   "Inline Verse Previews Inside the Study Tree"): every
+   verse reference in the study tree — See it refs, thread-
+   forward echoes, the plain-word first mention — carries
+   its exact BSB verse text inline under the reference, in
+   the dive sheet. Long verses show the first lines with
+   "…"; tap still lands in Read highlighted, Back returns
+   to the sheet exact. The English form is marked only
+   where the BSB actually uses it. Previews are capped per
+   section (the rest stay as reference pills) with an
+   honest "and N more" where the list runs past the cap.
+   Lemma view unchanged.
    Static, no server. Books and traced lexicons load on demand
    and cache on the device. Journal + place + theme in localStorage. */
 
@@ -1937,19 +1949,100 @@ function chipButton(text, aria, onClick, className) {
   b.addEventListener("click", onClick);
   return b;
 }
-function refChips(refs, limit) {
-  const list = document.createElement("div");
-  list.className = "ref-list pill-wrap";
-  refs.slice(0, limit).forEach(r => {
-    list.appendChild(chipButton(refText(r), "Go to " + refText(r), () => {
-      const stack = studyStack.slice(), origin = studyOrigin, sra = studyReturnAction;
-      jumpToRef(r, {
-        returnLabel: "study tree",
-        returnAction: withScrollRestore(() => { studyStack = stack; studyOrigin = origin; studyReturnAction = sra; showPanel(); })
-      });
-    }));
+/* Verse previews v37 (Joshua, Dec 24 2026, 3:16 AM:
+   "Inline Verse Previews Inside the Study Tree"). A study-tree
+   reference carries its verse text inline, small and plain
+   under the reference — exact BSB from the bundle, loaded on
+   demand like the lemma rows. Long verses show the first
+   lines with "…"; the tap still lands in Read highlighted
+   and Back returns to the sheet exact — the preview never
+   replaces the landing. The English form is marked only
+   where the BSB actually uses it (lemma honesty rule).
+   Sheet stays calm: previews cap per section, the rest of
+   the shown references stay as pills, and a list that runs
+   past its cap says "and N more" in plain words. */
+const PREVIEW_CAP = 6;
+const PREVIEW_CHARS = 180;
+function previewText(t) {
+  if (t.length <= PREVIEW_CHARS) return t;
+  const cut = t.slice(0, PREVIEW_CHARS);
+  const at = cut.lastIndexOf(" ");
+  return (at > 60 ? cut.slice(0, at) : cut) + " \u2026";
+}
+function markFormInPreview(parent, text, forms) {
+  /* earliest standalone occurrence of any listed form wins;
+     no form in the verse = no mark, never forced */
+  let best = null;
+  (forms || []).forEach(f => {
+    const q = String(f).trim();
+    if (!q) return;
+    const re = /[A-Za-z]+(?:'[A-Za-z]+)?/g;
+    let m;
+    while ((m = re.exec(text)) !== null) {
+      if (text[m.index - 1] === "-" || text[m.index + m[0].length] === "-") continue;
+      if (base(m[0]) === base(q)) {
+        if (!best || m.index < best.index) best = { index: m.index, len: m[0].length };
+        break;
+      }
+    }
   });
-  return list;
+  if (!best) { parent.textContent = text; return; }
+  parent.appendChild(document.createTextNode(text.slice(0, best.index)));
+  const mark = document.createElement("mark");
+  mark.textContent = text.slice(best.index, best.index + best.len);
+  parent.appendChild(mark);
+  parent.appendChild(document.createTextNode(text.slice(best.index + best.len)));
+}
+function refJump(r) {
+  const stack = studyStack.slice(), origin = studyOrigin, sra = studyReturnAction;
+  jumpToRef(r, {
+    returnLabel: "study tree",
+    returnAction: withScrollRestore(() => { studyStack = stack; studyOrigin = origin; studyReturnAction = sra; showPanel(); })
+  });
+}
+function refPreviewItem(r, forms) {
+  const item = document.createElement("div");
+  item.className = "ref-preview-item";
+  item.appendChild(chipButton(refText(r), "Go to " + refText(r), () => refJump(r)));
+  const p = document.createElement("p");
+  p.className = "ref-preview";
+  p.textContent = "Loading verse\u2026";
+  item.appendChild(p);
+  ensureBook(r[0]).then(() => {
+    const data = window.RADAR_BOOKS[BOOKMETA[r[0]].name];
+    const t = data && data.chapters[r[1] - 1] && data.chapters[r[1] - 1][r[2] - 1];
+    if (!t) { p.textContent = "Verse text could not be loaded."; return; }
+    p.innerHTML = "";
+    markFormInPreview(p, previewText(t), forms);
+  }).catch(() => {
+    p.textContent = "Verse text could not be loaded \u2014 check the " +
+      "connection; the reference button still tries.";
+  });
+  return item;
+}
+function refChips(refs, limit, forms) {
+  const wrap = document.createElement("div");
+  const shown = refs.slice(0, limit);
+  const list = document.createElement("div");
+  list.className = "ref-preview-list";
+  shown.slice(0, PREVIEW_CAP).forEach(r => list.appendChild(refPreviewItem(r, forms)));
+  wrap.appendChild(list);
+  if (shown.length > PREVIEW_CAP) {
+    const pills = document.createElement("div");
+    pills.className = "ref-list pill-wrap";
+    shown.slice(PREVIEW_CAP).forEach(r => {
+      pills.appendChild(chipButton(refText(r), "Go to " + refText(r), () => refJump(r)));
+    });
+    wrap.appendChild(pills);
+  }
+  if (refs.length > shown.length) {
+    const more = document.createElement("p");
+    more.className = "note ref-more";
+    more.textContent = "and " + (refs.length - shown.length) +
+      " more not shown here \u2014 the Every verse drawer lists them all.";
+    wrap.appendChild(more);
+  }
+  return wrap;
 }
 
 
@@ -2425,7 +2518,7 @@ function renderEntry(e) {
   if (e.refs.length) {
     const rh = document.createElement("h3");
     rh.textContent = e.scope === "Genesis" ? "See it in Genesis" : "See it in the Bible";
-    thread.append(rh, refChips(e.refs, 14));
+    thread.append(rh, refChips(e.refs, 14, e.forms));
     if (e.refsSampled) {
       const note = document.createElement("p");
       note.className = "note";
@@ -2453,7 +2546,7 @@ function renderEntry(e) {
     (e.scope === "Genesis" ? " in Genesis" : " in the Bible");
   thread.appendChild(th);
   if (later.length) {
-    thread.appendChild(refChips(later, 6));
+    thread.appendChild(refChips(later, 6, e.forms));
     const echo = document.createElement("p");
     echo.className = "note";
     echo.textContent = "Echoes to follow through the text — patterns to trace, not fulfillment claims.";
@@ -2506,14 +2599,7 @@ function renderPlainWord(word) {
     els.panelBody.appendChild(facts);
     const list = document.createElement("div");
     list.className = "ref-list";
-    list.appendChild(chipButton(refText([wi[1], wi[2], wi[3]]),
-      "Go to first mention", () => {
-        const stack = studyStack.slice(), origin = studyOrigin, sra = studyReturnAction;
-        jumpToRef([wi[1], wi[2], wi[3]], {
-          returnLabel: "study tree",
-          returnAction: withScrollRestore(() => { studyStack = stack; studyOrigin = origin; studyReturnAction = sra; showPanel(); })
-        });
-      }));
+    list.appendChild(refPreviewItem([wi[1], wi[2], wi[3]], [word]));
     list.appendChild(chipButton("Search “" + base(word) + "” in the Bible", null, () => {
       closePanel(false);
       showView("search");
@@ -4705,7 +4791,7 @@ function setupBackup() {
    never by trusting a stored date alone: a browser may
    evict cache under storage pressure, and the button says
    so plainly. About 13 MB; Wi-Fi note in How to Use. */
-const OFFLINE_CACHE = "radar-swipe-chapters-v36";
+const OFFLINE_CACHE = "radar-verse-previews-v37";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

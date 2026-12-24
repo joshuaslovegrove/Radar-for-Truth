@@ -469,8 +469,21 @@ Library live in the household version.
     portion keeps its context; stepping out clears it.
     Saved place follows; overview collapsed on arrival.
     Download All manifest stays 93 files.
-28. GitHub Pages live; test on a real phone
-29. Android wrapper (APK), signed, direct share
+28. Verse previews v37 (Dec 24, 2026, Joshua's spec:
+   "Inline Verse Previews Inside the Study Tree"):
+   every verse reference in the study tree — See it
+   refs, thread-forward echoes, the plain-word first
+   mention — carries its exact BSB verse text inline
+   under the reference in the dive sheet. Long verses
+   show the first lines with "…"; tap still lands in
+   Read highlighted, Back returns to the sheet exact.
+   The English form is marked only where the BSB
+   actually uses it. Previews cap at six per section
+   (the rest stay as reference pills) with an honest
+   "and N more" past the cap. Lemma view unchanged.
+   No new files; Download All manifest stays 93.
+29. GitHub Pages live; test on a real phone
+30. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.

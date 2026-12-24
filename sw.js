@@ -1,4 +1,10 @@
-/* Radar for Truth — offline cache, swipe chapters v36
+/* Radar for Truth — offline cache, verse previews v37
+   (Joshua, Dec 24 2026, 3:16 AM: "Inline Verse Previews
+   Inside the Study Tree" — study-tree references carry
+   exact BSB verse text inline in the dive sheet, capped
+   per section with honest "and N more"; tap/Back exact.
+   No new files; Download All manifest stays 93.)
+   Swipe chapters v36 history:
    (Joshua, Dec 24 2026, 3:14 AM: "Swipe & Arrow-Key
    Chapter Navigation" — Scroll mode turns chapters by
    deliberate sideways swipe and ←/→ keys; Pages keeps
@@ -193,7 +199,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-swipe-chapters-v36";
+const CACHE = "radar-verse-previews-v37";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
