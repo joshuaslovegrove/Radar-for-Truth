@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Radar for Truth — Bible Reader</title>
-<meta name="description" content="Radar for Truth: a BSB Bible reader built to make a person dig. Solo study edition — all 66 books, search, and Study: reading plans, Follow the Doctrine, Personal Foundations, and Topics.">
+<meta name="description" content="Radar for Truth: a BSB Bible reader built to make a person dig. Solo study edition — all 66 books, search, and Study: Topics, reading plans, Follow the Doctrine, and Personal Foundations.">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -44,12 +44,12 @@
         <button id="fontDown" class="btn aa-half" type="button" aria-label="Smaller text">A− Smaller</button>
         <button id="fontUp" class="btn aa-half" type="button" aria-label="Larger text">A+ Larger</button>
       </div>
-      <p class="aa-label">Study marks</p>
-      <button id="studyMarksToggle" class="btn aa-full" type="button" aria-pressed="false" aria-label="Study marks">Off</button>
-      <p class="aa-label">Reading mode</p>
-      <button id="readingModeToggle" class="btn aa-full" type="button" aria-pressed="false" aria-label="Reading mode">Scroll</button>
       <p class="aa-label">Theme</p>
       <button id="themeToggle" class="btn aa-full" type="button" aria-pressed="true" aria-label="Theme: Dark">Dark</button>
+      <p class="aa-label">Reading mode</p>
+      <button id="readingModeToggle" class="btn aa-full" type="button" aria-pressed="false" aria-label="Reading mode">Scroll</button>
+      <p class="aa-label">Study marks</p>
+      <button id="studyMarksToggle" class="btn aa-full" type="button" aria-pressed="false" aria-label="Study marks">Off</button>
       <p class="aa-label">Journal prompts</p>
       <button id="journalPromptToggle" class="btn aa-full" type="button" aria-pressed="true" aria-label="Journal prompts">On</button>
       </details>
@@ -58,8 +58,6 @@
            four clean tabs. The Aa button sits top-right on
            every screen, so help stays one tap away on first
            launch too. -->
-      <p class="aa-label">Help</p>
-      <button id="howtoBtn" class="btn aa-full" type="button">How to Use — 60-Second Study Walk</button>
       <div class="aa-settings" id="aaSettingsOffline">
       <p class="aa-label">Data &amp; backup</p>
       <div class="offline-actions">
@@ -95,6 +93,9 @@
         </div>
         <p id="backupStatus" class="note" role="status"></p>
       </div>
+      </div>
+      <p class="aa-label">Help</p>
+      <button id="howtoBtn" class="btn aa-full" type="button">How to Use — 60-Second Study Walk</button>
       <details class="sources-details" id="sourcesDetails">
         <summary>Sources &amp; Attribution</summary>
       <div class="about-body credits-body">
@@ -128,9 +129,8 @@
           only — context gives the meaning; debated roots are
           omitted or marked uncertain.</p>
       </div>
-        <p class="aa-version">Radar for Truth — intuitive order v58</p>
+        <p class="aa-version">Radar for Truth — most used order v59</p>
       </details>
-      </div>
     </div>
   </div>
 </header>
@@ -268,14 +268,6 @@
       <button id="studyFold-plans" class="fold-head study-fold-head" type="button"
         aria-expanded="false" aria-controls="studyBody-plans">▸ Reading Plans</button>
       <div id="studyBody-plans" class="fold-body study-body hidden">
-    <div class="card" id="planChooseCard">
-      <h2>Reading plans</h2>
-      <p class="study-subtitle">Whole Bible at your own pace. No streaks or guilt.</p>
-      <h3>Choose a plan</h3>
-      <div id="planPicker" class="plan-picker" role="group" aria-label="Choose a reading plan"></div>
-      <p id="planStatus" class="note" role="status"></p>
-    </div>
-
     <div class="card" id="planNextCard">
       <h2 id="planNextHeading">Next portion</h2>
       <p id="planNextRange" class="plan-range"></p>
@@ -296,6 +288,14 @@
         <button id="planJumpNext" class="btn" type="button">Jump to next portion ↓</button>
         <div id="planList" class="plan-list"></div>
       </div>
+    </div>
+
+    <div class="card" id="planChooseCard">
+      <h2>Reading plans</h2>
+      <p class="study-subtitle">Whole Bible at your own pace. No streaks or guilt.</p>
+      <h3>Choose a plan</h3>
+      <div id="planPicker" class="plan-picker" role="group" aria-label="Choose a reading plan"></div>
+      <p id="planStatus" class="note" role="status"></p>
     </div>
 
     <div class="card" id="planStartCard">
@@ -475,7 +475,7 @@
         <li>Tap any word for its Hebrew or Greek root; Plain sense comes first, and the two drawers hold the deeper study. Study marks live in <strong>Settings</strong>. Tap <strong>▶ Listen</strong> to hear the chapter read aloud; tap a verse number to start there.</li>
         <li>Save a word or trail to the Journal, or write a note right in the dive sheet or at a chapter's end; typed references like John 3:16 become tappable @ chips when you save.</li>
         <li>Search a word, phrase, reference, or Strong's number like H2617 to see every verse.</li>
-        <li>Study holds plans, Doctrine, Foundations, and Topics; <strong>Settings</strong> holds display, offline download, backup, and sources.</li>
+        <li>Study holds Topics, plans, Doctrine, and Foundations; <strong>Settings</strong> holds display, offline download, backup, and sources.</li>
       </ol>
     </div>
   </section>
@@ -497,11 +497,15 @@
 <!-- Minimal reader v38: main tabs fixed at the bottom,
      thumb reach, labels in words. Same order on desktop —
      one calm map at every width. Minimal polish v40:
-     four clean tabs; How to Use lives in the Aa menu. -->
+     four clean tabs; How to Use lives in the Aa menu.
+     Most used order v59 (Joshua's law, Dec 24 2026:
+     "Everything should be ordered from mosted used to
+     least used. Based off web"): Read, Search, Study,
+     Journal — Search second, second most reached-for. -->
 <nav class="tabs" aria-label="Main">
   <button class="tab active" data-view="read" type="button">Read</button>
-  <button class="tab" data-view="study" type="button">Study</button>
   <button class="tab" data-view="search" type="button">Search</button>
+  <button class="tab" data-view="study" type="button">Study</button>
   <button class="tab" data-view="journal" type="button">Journal</button>
 </nav>
 

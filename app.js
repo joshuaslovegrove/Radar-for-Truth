@@ -1,3 +1,15 @@
+/* Most used order v59 (Joshua's law, Dec 24 2026, ~6:38 AM:
+   "Everything should be ordered from mosted used to least
+   used. Based off web"): bottom tabs run Read, Search,
+   Study, Journal; Settings groups run Display, Data &
+   backup, Help, Sources; Display runs text size, Theme,
+   Reading mode, Study marks, Journal prompts; Reading
+   Plans opens on Next portion, then schedule, Choose a
+   plan, Plan options. Dashboard, chips, dive sheet,
+   journal canvas, Topics, and Foundations already ran
+   most-to-least or in teaching sequence — audited, kept.
+   BSB text byte-true. No new files; Download All
+   manifest stays 95 files, about 14 MB. */
 /* Intuitive order v58 (Joshua, Dec 24 2026, ~6:35 AM:
    "Fix all. And put help where appropriate"): the walk's
    closing step teaches ▶ Listen; quiet Help lines sit
@@ -6351,7 +6363,10 @@ function setupPlanSettings() {
   const body = document.createElement("div");
   body.id = "planSettingsBody";
   body.className = "fold-body hidden";
-  next.after(btn, body);
+  /* Most used order v59: Next portion, schedule, then this
+     Choose fold, then Plan options — most reached-for first. */
+  const all = $("planAllCard");
+  (all || next).after(btn, body);
   body.append(choose); /* v51: start/restart live in Plan options below the schedule */
   let open = false;
   const paint = () => {

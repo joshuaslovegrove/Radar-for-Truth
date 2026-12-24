@@ -876,8 +876,21 @@ Library live in the household version.
     and version line intact. BSB text byte-true. No
     new files; Download All manifest stays 95 files,
     about 14 MB.
-50. GitHub Pages live; test on a real phone
-51. Android wrapper (APK), signed, direct share
+50. Most used order v59 (Dec 24, 2026, Joshua's law:
+    "Everything should be ordered from mosted used to
+    least used. Based off web"). Bottom tabs run Read,
+    Search, Study, Journal — Search second. Settings
+    groups run Display, Data & backup, Help, Sources;
+    Display runs text size, Theme, Reading mode, Study
+    marks, Journal prompts. Reading Plans opens on Next
+    portion, then schedule, Choose a plan, Plan options.
+    Dashboard, search chips, dive sheet, journal canvas,
+    Topics, and Foundations audited against the law and
+    kept — already most-to-least or in teaching
+    sequence. BSB text byte-true. No new files;
+    Download All manifest stays 95 files, about 14 MB.
+51. GitHub Pages live; test on a real phone
+52. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.
