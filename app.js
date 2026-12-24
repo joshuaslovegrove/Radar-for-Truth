@@ -7012,6 +7012,9 @@ function renderLemma(num, entry, hint) {
   appendMeaningBlock(meaningBlock, {
     meaning: hint.meaning, forms: spread.slice(0, 3).map(([g]) => g), facts,
     strongs: num, spreadTop: spread[0], occurrences: occRefs.length,
+    /* Lemma depth follows the mode (v80): Septuagint links
+       stand in Heavy only, as in the sheet. */
+    hideLxx: diveMode !== "heavy",
     returnLabel: "every verse of " + num,
     returnAction: () => {
       showView("lemma", true);
@@ -7060,6 +7063,14 @@ function renderLemma(num, entry, hint) {
       ? "Hebrew rows follow the text translators use (Qere over Ketiv)."
       : "Greek rows follow the Nestle-Aland reading most modern translators use.");
   body.appendChild(note);
+  /* Unreachable enrichment v80: Heavy lemma view carries
+     Gesenius/Thayer, ISBE, and ancient context for this
+     number — the same labeled stack as the sheet — so
+     those entries are reachable depth, not dead weight.
+     Light and Kid never see it (Kid cannot open lemma). */
+  appendHeavyLexicon(body, hint.label || (spread[0] && spread[0][0]),
+    spread.slice(0, 3).map(([g]) => g), num,
+    verses.length ? verses[0].ref : null);
 
   const GROUP_AT = 120;
   if (verses.length <= GROUP_AT) {
@@ -9677,7 +9688,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-plain-sense-and-senses-v79";
+const OFFLINE_CACHE = "radar-reachable-depth-v80";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

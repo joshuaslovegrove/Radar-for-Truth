@@ -1227,8 +1227,21 @@ Library live in the household version.
     now glosses them. The never-raw claim is corrected to
     shortened with shorthand expanded. No new files;
     Download All stays 125 files, about 25 MB.
-71. GitHub Pages live; test on a real phone
-72. Android wrapper (APK), signed, direct share
+71. Reachable depth v80 (Dec 24, 2026, fix-everything stage 5; audit ranked item 7).
+    Unreachable enrichment wired or pruned. Heavy lemma
+    view now carries the same labeled Gesenius/Thayer,
+    ISBE, and ancient-context stack as the sheet, so those
+    entries are reachable depth; Septuagint links in the
+    lemma view stand in Heavy only, as in the sheet.
+    Pruned what no path could reach: Easton 998, Smith
+    1,098, ISBE 20, Gesenius 238, Thayer 213, senses 345
+    (no entry or lemma, or emptied by cleaning), ancient-
+    context 10 lines — about 0.66 MB of dead weight out of
+    Download All. Every kept enrichment entry is now
+    reachable, verified by re-derivation. No new files;
+    Download All stays 125 files, about 25 MB.
+72. GitHub Pages live; test on a real phone
+73. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.
