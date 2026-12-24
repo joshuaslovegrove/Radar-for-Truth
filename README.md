@@ -1357,8 +1357,14 @@ Library live in the household version.
     pairs its Old and New Testament anchors. The pin
     rides the backup. No new files; Download All stays
     126 files, about 25 MB.
-82. GitHub Pages live; test on a real phone
-83. Android wrapper (APK), signed, direct share
+82. Thought weaving v91 (Dec 24, 2026; Joshua 2:10 PM).
+    Doctrine hinge hubs: each hinge word gathers the
+    saved trails, Topics, and Personal Foundations that
+    truly touch it, counts honest, empty named plainly.
+    No new files; Download All stays 126 files, about
+    25 MB.
+83. GitHub Pages live; test on a real phone
+84. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.

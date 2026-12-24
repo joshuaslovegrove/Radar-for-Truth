@@ -1,3 +1,8 @@
+/* Thought weaving v91 (Joshua, Dec 24 2026, 2:10 PM:
+   Doctrine hinge hubs — each hinge word gathers the
+   saved trails, Topics, and Foundations that truly
+   touch it, one quiet hub in the word detail. No new
+   files; Download All stays 126 files, about 25 MB.) */
 /* Thought weaving v90 (Joshua, Dec 24 2026, 2:10 PM:
    compare — pin a word in the dive sheet, tap another,
    and the two stand side by side (label, Strong's,
@@ -9431,6 +9436,88 @@ function renderDoctrineWords() {
     els.doctrineWords.appendChild(b);
   });
 }
+
+/* Thought weaving v91: Doctrine hinge hubs. A hinge
+   word gathers what truly touches it — saved trails
+   stepping through the word or its Strong's number,
+   Topics standing on the same number or anchor verse,
+   Foundations studying its anchor chapters. Counts
+   honest, caps named, empty says so plainly. */
+function hingeHubData(item) {
+  const nums = parseStrongsNumbers(item.root);
+  const word = item.word.toLowerCase();
+  const trails = allSavedTrails().filter(trail =>
+    (trail.steps || []).some(s =>
+      (s.label && String(s.label).toLowerCase() === word) ||
+      (s.strongs || []).some(n => nums.includes(n))));
+  const anchorRefs = [item.first, item.ot, item.nt]
+    .filter(Boolean)
+    .map(r => r.book + "|" + r.ch + "|" + r.v);
+  const anchorChapters = [item.first, item.ot, item.nt]
+    .filter(Boolean).map(r => r.book + "|" + r.ch);
+  const topics = (window.RADAR_TOPICS || []).filter(topic =>
+    (topic.hinge && nums.includes(topic.hinge.strongs)) ||
+    (topic.verses || []).some(v =>
+      anchorRefs.includes(v.book + "|" + v.ch + "|" + v.v)));
+  const sheets = ((window.RADAR_FOUNDATIONS &&
+    window.RADAR_FOUNDATIONS.worksheets) || []).filter(sheet =>
+    (sheet.questions || []).some(q => q.ref &&
+      anchorChapters.includes(q.ref.book + "|" + q.ref.ch)));
+  return { trails, topics, sheets };
+}
+function buildHingeHub(item) {
+  const data = hingeHubData(item);
+  const wrap = document.createElement("div");
+  wrap.className = "hinge-hub";
+  const head = document.createElement("h4");
+  head.className = "hinge-hub-head";
+  head.textContent = "Gathered around “" + item.word + "”";
+  wrap.appendChild(head);
+  const total = data.trails.length + data.topics.length +
+    data.sheets.length;
+  if (!total) {
+    const p = document.createElement("p");
+    p.className = "note hinge-hub-empty";
+    p.textContent = "Nothing gathered here yet — save a " +
+      "trail through this word and it will stand here.";
+    wrap.appendChild(p);
+    return wrap;
+  }
+  const addGroup = (label, items, textFn, openFn) => {
+    if (!items.length) return;
+    const lab = document.createElement("p");
+    lab.className = "hinge-hub-label";
+    lab.textContent = label + " (" + items.length + ")";
+    wrap.appendChild(lab);
+    items.slice(0, 3).forEach(it => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "btn hinge-hub-btn";
+      btn.textContent = textFn(it) + " →";
+      btn.setAttribute("aria-label", textFn(it) + ". Tap to open.");
+      btn.addEventListener("click", () => openFn(it));
+      wrap.appendChild(btn);
+    });
+    if (items.length > 3) {
+      const more = document.createElement("p");
+      more.className = "note hinge-hub-more";
+      more.textContent = "and " + (items.length - 3) + " more.";
+      wrap.appendChild(more);
+    }
+  };
+  addGroup("Your saved trails", data.trails,
+    t => "Study trail: " + (t.name || "Saved trail"),
+    t => reopenTrail(t));
+  addGroup("Topics", data.topics,
+    t => "Topic: " + t.name,
+    t => { showView("topics");
+      if (topicOpeners[t.id]) topicOpeners[t.id](true, true); });
+  addGroup("Personal Foundations", data.sheets,
+    s => "Foundations #" + s.n + " — " + s.title,
+    s => { showView("foundations"); openWorksheet(s.id); });
+  return wrap;
+}
+
 function openDoctrineWord(word, scroll, keepGridFolded) {
   doctrineOpenWord = word;
   if (typeof trackStudy === "function") {
@@ -9518,6 +9605,9 @@ function openDoctrineWord(word, scroll, keepGridFolded) {
     detail.append(otBlock, ntBlock);
   }
   detail.appendChild(echo);
+  /* Thought weaving v91: the hub gathers trails,
+     Topics, and Foundations touching this hinge. */
+  detail.appendChild(buildHingeHub(item));
   /* Zero dead ends v63: sequential Next beneath the word
      card, in hinge-list order; the twentieth ends
      honestly, back to Study. The grid fold stays as the
@@ -10861,7 +10951,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-compare-words-v90";
+const OFFLINE_CACHE = "radar-hinge-hubs-v91";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

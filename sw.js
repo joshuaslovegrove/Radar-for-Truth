@@ -1,4 +1,4 @@
-/* Radar for Truth — offline cache, compare words v90
+/* Radar for Truth — offline cache, hinge hubs v91
    (Joshua, Dec 24 2026, 2:07 PM: backup reminder,
    cache status line, keyboard shortcuts, Help copy.
    No new files; Download All stays 126 files, about
@@ -396,7 +396,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-compare-words-v90";
+const CACHE = "radar-hinge-hubs-v91";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest

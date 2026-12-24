@@ -2031,3 +2031,14 @@ html[data-dive-mode="heavy"] .panel-body .drawer-head{
 .compare-clear{min-height:52px; margin-top:8px}
 .anchor-pair{display:grid; grid-template-columns:1fr 1fr; gap:16px}
 @media (max-width:640px){.anchor-pair{grid-template-columns:1fr}}
+
+/* Thought weaving v91: hinge hubs. */
+.hinge-hub{margin:16px 0 4px; padding-top:12px;
+  border-top:1px solid var(--border)}
+.hinge-hub-head{margin:0 0 8px}
+.hinge-hub-label{color:var(--muted); font-weight:bold;
+  margin:12px 0 6px}
+.hinge-hub-btn{display:flex; width:100%; min-height:52px;
+  text-align:left; justify-content:flex-start;
+  line-height:1.45; margin:0 0 8px; overflow-wrap:break-word}
+.hinge-hub-more,.hinge-hub-empty{margin:0}
