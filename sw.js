@@ -1,4 +1,12 @@
-/* Radar for Truth — offline cache, hardened v49
+/* Radar for Truth — offline cache, strict minimal v50
+   (Joshua, Dec 24 2026, 5:24 AM: strict minimalism — labeled
+   Settings menu trigger, trimmed subtext, four exact Study
+   subtitles, one-line footer with version in the menu,
+   header + tab bar auto-hide in Read, Plan options drawer,
+   single journal filter, whitespace over borders/shadows.
+   No new files; Download All manifest stays 95 files,
+   about 14 MB.)
+   Hardened v49 history:
    (Joshua, Dec 24 2026, ~5 AM: final integrity hardening —
    credits-only Sources & Attribution and unified Save to
    Journal verified, Download All requests persistent
@@ -271,7 +279,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-hardened-v49";
+const CACHE = "radar-strict-minimal-v50";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest

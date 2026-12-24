@@ -1,3 +1,24 @@
+/* Strict minimal v50 (Joshua, Dec 24 2026, 5:24 AM): strict
+   minimalism across every screen, nothing functional removed.
+   The Aa button is now a labeled "••• Settings" menu trigger
+   housing display + data; toggle/backup subtext trimmed to
+   labels and one honesty line; Sources & Attribution stays a
+   folded accordion at the menu bottom (v46), version string
+   relocated to the menu foot; four exact Study subtitles on
+   dashboard cards and section heads; footer one line. Reader:
+   header (v30) and now the bottom tab bar auto-hide on a
+   deliberate scroll down in Read/Scroll mode, restored on
+   scroll up, top, center tap, focus, view change, sheet or
+   picker open — never hidden during sheet/picker/walk.
+   Typography already in spec range (66ch, 1.75, v44); study
+   marks still off by default, walk + whisper teach taps.
+   Plans: start date + restart fold into "Plan options";
+   Next portion + Schedule primary. Journal: one filter input
+   over past entries (keyword, date, #checkin, #word), canvas
+   never hidden. CSS: whitespace over borders/shadows, control
+   boundaries kept findable, contrast unchanged and measured.
+   IDs/classes/storage preserved; BSB text byte-true. No new
+   files; Download All manifest stays 95 files, about 14 MB. */
 /* Hardened v49 (Joshua, Dec 24 2026, ~5 AM): final integrity
    hardening — Sources & Attribution verified credits-only
    (manual subsections purged in v46, nothing drifted back)
@@ -631,7 +652,8 @@ const els = {};
  "journalTextLabel","journalSave","studyDashboard","studySubHead",
  "studySubTitle","studyBackBtn",
  "checkinBridgeBtn","readWhisper","readWhisperDismiss","walkCoach","walkCoachText","walkCoachAction","walkExit","walkStart",
- "foundationsList","foundationsDetail","lemmaBody","topicsList"].forEach(id => { els[id] = $(id); });
+ "foundationsList","foundationsDetail","lemmaBody","topicsList",
+ "journalFilter","journalFilterStatus"].forEach(id => { els[id] = $(id); });
 
 function savePlace() {
   store.set("place", { book: BOOKMETA[bookIdx].name, chapter,
@@ -1035,22 +1057,42 @@ document.addEventListener("keydown", e => {
     hidden = h;
     document.body.classList.toggle("header-hidden", h);
   };
+  /* Strict minimal v50: the bottom tab bar hides with the
+     header on a deliberate scroll down — Read view, Scroll
+     mode only, never while the dive sheet, picker, walk
+     coach, or Settings menu is open. Restored on scroll up,
+     at the top, on a center-screen tap on plain text, on
+     tab focus, and on any view change: navigation is never
+     more than one gesture away. */
+  const tabs = document.querySelector(".tabs");
+  const setTabsHidden = h =>
+    document.body.classList.toggle("tabs-hidden", h);
+  const chromeBusy = () =>
+    document.body.classList.contains("aa-open") ||
+    document.body.classList.contains("sheet-open") ||
+    !els.pickerPanel.classList.contains("hidden") ||
+    !!walk;
+  const restoreChrome = () => { setHidden(false); setTabsHidden(false); };
   const onScroll = () => {
     ticking = false;
     const y = Math.max(0, window.scrollY || 0);
     const dy = y - lastY;
     lastY = y;
-    if (y <= 8) { travel = 0; setHidden(false); return; }
+    if (y <= 8) { travel = 0; restoreChrome(); return; }
     if (dy > 0) {
       travel = travel > 0 ? travel + dy : dy;
       if (travel > 48 && y > header.offsetHeight + 40 &&
           !document.body.classList.contains("aa-open") &&
           !header.contains(document.activeElement)) {
         setHidden(true);
+        if (readingMode === "scroll" && !chromeBusy() &&
+            !$("view-read").classList.contains("hidden")) {
+          setTabsHidden(true);
+        }
       }
     } else if (dy < 0) {
       travel = travel < 0 ? travel + dy : dy;
-      if (travel < -24) setHidden(false);
+      if (travel < -24) restoreChrome();
     }
   };
   window.addEventListener("scroll", () => {
@@ -1062,7 +1104,17 @@ document.addEventListener("keydown", e => {
       onScroll();
     }
   }, { passive: true });
-  header.addEventListener("focusin", () => setHidden(false));
+  header.addEventListener("focusin", restoreChrome);
+  if (tabs) tabs.addEventListener("focusin", restoreChrome);
+  document.addEventListener("click", e => {
+    if (!document.body.classList.contains("tabs-hidden")) return;
+    const y = e.clientY || 0;
+    const h = window.innerHeight || 0;
+    if (!h || y < h / 3 || y > (2 * h) / 3) return;
+    if (e.target.closest &&
+        e.target.closest("button, a, input, textarea, select, .word, .chip, .ref-chip")) return;
+    restoreChrome();
+  });
 })();
 
 /* ---------- tabs ---------- */
@@ -1128,6 +1180,7 @@ function setupStudyFolds() {
 }
 function showView(view, keepReturn) {
   setAaOpen(false); /* v38: settings never linger over a new tab */
+  document.body.classList.remove("tabs-hidden"); /* v50 */
   /* Leaving the reader by tab means he found his own way back;
      the fixed Back bar (v7) must not linger over other tabs.
      The Back button itself clears before running its action,
@@ -1455,6 +1508,7 @@ function closePicker() {
   els.placePillBtn.setAttribute("aria-expanded", "false");
 }
 function openPicker(keepScroll) {
+  document.body.classList.remove("tabs-hidden"); /* v50 */
   els.pickerPanel.classList.remove("hidden");
   els.placePillBtn.setAttribute("aria-expanded", "true");
   if (!keepScroll) {
@@ -2328,6 +2382,7 @@ function showPanel() {
      over the view it started from, verse marked above it —
      never stranded over the lemma list itself. */
   if (!$("view-lemma").classList.contains("hidden")) showView(sheetView);
+  document.body.classList.remove("tabs-hidden"); /* v50 */
   els.panel.classList.remove("hidden");
   els.panelBackdrop.classList.remove("hidden");
   document.body.classList.add("sheet-open");
@@ -4124,14 +4179,46 @@ function renderLemma(num, entry, hint) {
 
 /* ---------- journal ---------- */
 function journalEntries() { return store.get("journal", []); }
+/* Strict minimal v50: one filter input over past entries.
+   Keyword matches text, check-in, reference, and date words;
+   #checkin keeps entries with a Daily check-in section;
+   #word keeps entries carrying a saved word/trail or @ chip.
+   Space-separated terms all must match. The writing canvas
+   above is never filtered or hidden; clearing restores all. */
+let journalFilter = "";
+function journalEntryMatches(entry, q) {
+  if (!q) return true;
+  const text = (entry.text || "") + "\n" + (entry.checkin || "");
+  const hay = (entry.date + " " + (entry.ref || "") + " " + text)
+    .toLowerCase();
+  return q.split(/\s+/).every(tok => {
+    if (tok === "#checkin") return !!(entry.checkin && entry.checkin.trim());
+    if (tok === "#word") return /@|\(H\d+\)|\(G\d+\)|study trail/i.test(text);
+    return hay.includes(tok);
+  });
+}
 function renderJournal() {
   els.journalRef.textContent = "Reading: " + BOOKMETA[bookIdx].name + " " + chapter +
     " (entries note the chapter). Type a reference like Rom 8:4 — saving turns it into a tappable @ chip.";
-  const entries = journalEntries();
+  const allEntries = journalEntries();
+  const entries = allEntries.filter(e => journalEntryMatches(e, journalFilter));
+  if (els.journalFilterStatus) {
+    els.journalFilterStatus.textContent = journalFilter
+      ? entries.length + " of " + allEntries.length +
+        (allEntries.length === 1 ? " entry" : " entries") + " match."
+      : "";
+  }
   els.journalList.innerHTML = "";
-  if (!entries.length) {
+  if (!allEntries.length) {
     const p = document.createElement("p");
     p.className = "note"; p.textContent = "No entries yet. Your first note will live here.";
+    els.journalList.appendChild(p);
+    return;
+  }
+  if (!entries.length) {
+    const p = document.createElement("p");
+    p.className = "note";
+    p.textContent = "No entries match that filter. Clear it to see all.";
     els.journalList.appendChild(p);
     return;
   }
@@ -4229,6 +4316,12 @@ if (els.journalModeNote) {
 }
 if (els.journalModeCheckin) {
   els.journalModeCheckin.addEventListener("click", () => setJournalMode("checkin"));
+  if (els.journalFilter) {
+    els.journalFilter.addEventListener("input", () => {
+      journalFilter = els.journalFilter.value.trim().toLowerCase();
+      renderJournal();
+    });
+  }
 }
 $("journalSave").addEventListener("click", () => {
   const rawText = els.journalText.value.trim();
@@ -4718,6 +4811,16 @@ function setupPlanScheduleFold() {
   if (!btn || !body) return;
   wireFold(btn, body, "foldPlans", "full-schedule",
     "View full schedule", false);
+}
+/* Strict minimal v50: start date + restart wait inside a
+   collapsed Plan options drawer; Next portion and Schedule
+   stay primary. State remembered like every fold. */
+function setupPlanOptionsFold() {
+  const btn = $("planOptionsFold");
+  const body = $("planOptionsBody");
+  if (!btn || !body) return;
+  wireFold(btn, body, "foldPlans", "plan-options",
+    "Plan options", false);
 }
 els.planJumpNext.addEventListener("click", () => {
   const rec = planRecord(planState.active);
@@ -5925,7 +6028,7 @@ function setupBackup() {
    never by trusting a stored date alone: a browser may
    evict cache under storage pressure, and the button says
    so plainly. About 14 MB; Wi-Fi note in How to Use. */
-const OFFLINE_CACHE = "radar-hardened-v49";
+const OFFLINE_CACHE = "radar-strict-minimal-v50";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
@@ -6084,6 +6187,7 @@ setupDoctrineWordsFold();
 setupStudyFolds();
 setupPlanSettings();
 setupPlanScheduleFold();
+setupPlanOptionsFold();
 setJournalMode("note");
 /* v39: past entries start as collapsed date rows — clear the
    old remembered opens once; a jot re-marks today open. */

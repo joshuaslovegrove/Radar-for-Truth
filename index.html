@@ -25,11 +25,11 @@
     <button id="aaBtn" class="btn aa-btn" type="button"
       aria-haspopup="dialog" aria-expanded="false"
       aria-controls="aaPopover"
-      aria-label="Aa settings and How to Use">Aa</button>
+      aria-label="Settings and How to Use">••• Settings</button>
     <div id="aaPopover" class="aa-popover hidden" role="dialog"
-      aria-label="Aa settings">
+      aria-label="Settings">
       <div class="aa-head">
-        <strong>Aa — Settings</strong>
+        <strong>Settings</strong>
         <button id="aaClose" class="btn aa-close" type="button">✕ Close</button>
       </div>
       <p class="aa-label" id="aaFontLabel">Text size</p>
@@ -39,8 +39,6 @@
       </div>
       <p class="aa-label">Study marks</p>
       <button id="studyMarksToggle" class="btn aa-full" type="button" aria-pressed="false">Study marks: Off</button>
-      <p class="aa-note">Off keeps the page clean. Every word
-        stays tappable either way.</p>
       <p class="aa-label">Reading mode</p>
       <button id="readingModeToggle" class="btn aa-full" type="button" aria-pressed="false">Reading: Scroll</button>
       <p class="aa-label">Light or dark</p>
@@ -53,22 +51,16 @@
       <p class="aa-label">Help</p>
       <button id="howtoBtn" class="btn aa-full" type="button">How to Use — 60-Second Study Walk</button>
       <div class="aa-settings" id="aaSettingsOffline">
-        <p class="aa-label aa-settings-head">Settings &amp; Offline</p>
-        <p class="aa-note">Download All for Offline, Backup &amp;
-          Export, and Sources &amp; Attribution live here now.</p>
       <div class="offline-actions">
         <button id="downloadAllBtn" class="btn primary" type="button">Download All for Offline</button>
         <p id="downloadAllStatus" class="note" role="status"></p>
       </div>
-      <p class="aa-label aa-backup-head">Backup &amp; Export</p>
       <button id="backupFoldHead" class="fold-head" type="button"
         aria-controls="backupFoldBody"></button>
       <div id="backupFoldBody" class="fold-body hidden">
-        <p class="note">One backup file holds everything: journal
-          (check-ins included), reading plans, Foundations answers, your place,
-          and settings. Keep it somewhere safe. On a new phone,
-          import it here and your whole study home is back.
-          Nothing leaves this device except by your own tap.</p>
+        <p class="note">One file holds journal, plans, answers,
+          place, and settings. Nothing leaves this device except
+          by your own tap.</p>
         <div class="backup-actions">
           <button id="exportBackupBtn" class="btn primary" type="button">Export Backup (.json)</button>
           <button id="shareBackupBtn" class="btn hidden" type="button">Share Backup file</button>
@@ -119,6 +111,7 @@
           omitted or marked uncertain.</p>
       </div>
       </div>
+      <p class="aa-version">Radar for Truth — strict minimal v50</p>
     </div>
   </div>
 </header>
@@ -192,19 +185,19 @@
       <div class="study-dashboard">
         <button class="study-card" type="button" data-study-open="plans">
           <strong>Reading Plans</strong>
-          <span>Daily portions. Grace with setbacks.</span>
+          <span>Whole Bible at your own pace. No streaks or guilt.</span>
         </button>
         <button class="study-card" type="button" data-study-open="doctrine">
           <strong>Follow the Doctrine</strong>
-          <span>Five lines, and the words they hang on.</span>
+          <span>Five core truths and the twenty words they rest on.</span>
         </button>
         <button class="study-card" type="button" data-study-open="foundations">
           <strong>Personal Foundations</strong>
-          <span>Ten worksheets that make a person dig.</span>
+          <span>Ten fill-in-the-blank Scripture studies.</span>
         </button>
         <button class="study-card" type="button" data-study-open="topics">
           <strong>Topics</strong>
-          <span>Everyday questions, dug into with Scripture.</span>
+          <span>Twelve everyday questions answered with Scripture.</span>
         </button>
       </div>
     </div>
@@ -218,12 +211,8 @@
       <div id="studyBody-plans" class="fold-body study-body hidden">
     <div class="card" id="planChooseCard">
       <h2>Reading plans</h2>
+      <p class="study-subtitle">Whole Bible at your own pace. No streaks or guilt.</p>
       <p><strong>Grace with setbacks. The journey always continues.</strong></p>
-      <p class="note">Four plans through the whole Bible — all 1,189 chapters,
-        whole chapters only. Missed days lose nothing: portions wait,
-        finished ones stay checked off ✓ as reinforcement, and the next
-        portion is simply the next one whenever you come back.
-        Nothing is owed, ever.</p>
       <h3>Choose a plan</h3>
       <div id="planPicker" class="plan-picker" role="group" aria-label="Choose a reading plan"></div>
       <p id="planStatus" class="note" role="status"></p>
@@ -240,9 +229,12 @@
     </div>
 
     <div class="card" id="planStartCard">
+      <button id="planOptionsFold" class="fold-head" type="button"
+        aria-expanded="false" aria-controls="planOptionsBody"></button>
+      <div id="planOptionsBody" class="fold-body hidden">
       <h3>Start date</h3>
-      <p class="note">The start date only sets which portion the calendar
-        calls today's. Changing it never moves your check marks.</p>
+      <p class="note">Sets which portion is today's. Never moves
+        your check marks.</p>
       <label for="planStartInput"><strong>Plan start date</strong></label>
       <div class="search-row">
         <input id="planStartInput" type="date">
@@ -250,9 +242,8 @@
       </div>
       <p id="planStartStatus" class="note" role="status"></p>
       <h3>Restart</h3>
-      <p class="note">Restarting clears this plan's check marks and starts
-        it again from today. Other plans keep their progress.
-        It only happens if you tap and confirm.</p>
+      <p class="note">Clears this plan's check marks, starts again
+        from today. Other plans keep their progress.</p>
       <button id="planRestartBtn" class="btn" type="button">Restart this plan…</button>
       <div id="planRestartConfirm" class="hidden">
         <p id="planRestartText"><strong>Restart this plan?</strong>
@@ -262,6 +253,7 @@
           <button id="planRestartNo" class="btn" type="button">Keep my progress</button>
         </div>
       </div>
+      </div>
     </div>
 
     <div class="card" id="planAllCard">
@@ -269,9 +261,8 @@
         aria-expanded="false" aria-controls="planScheduleBody">▸ View full schedule — tap to open</button>
       <div id="planScheduleBody" class="fold-body hidden">
         <h3 id="planListHeading">All portions</h3>
-        <p class="note">Finished portions stay visible, checked off ✓ —
-          reinforcement, never deleted. Tap a portion to read it,
-          or tap its button to check it off (tap again to undo).</p>
+        <p class="note">Finished portions stay checked off ✓.
+          Tap a portion to read it; tap again to undo.</p>
         <button id="planJumpNext" class="btn" type="button">Jump to next portion ↓</button>
         <div id="planList" class="plan-list"></div>
       </div>
@@ -284,6 +275,7 @@
       <div id="studyBody-doctrine" class="fold-body study-body hidden">
     <div class="card">
       <h2>Follow the Doctrine</h2>
+      <p class="study-subtitle">Five core truths and the twenty words they rest on.</p>
       <p class="note">I know a lot of people don't know doctrine. Helping
         them with it will anchor them. Especially in this modern world.</p>
       <div id="doctrineLines"></div>
@@ -291,24 +283,16 @@
 
     <div class="card">
       <h2>Daily check-in</h2>
-      <p class="note">A dated note on where you walked today — which line
-        held you, what you noticed. Grace, no streaks: missed days lose
-        nothing, and nothing is owed. It lives in your Journal now,
-        as a <strong>Daily check-in</strong> section inside the day's
-        entry — one journal, one place to look. Type a reference
-        like Rom 8:4 in a note — saving turns it into a tappable
-        @ chip. Saved on this
-        device only.</p>
+      <p class="note">Grace, no streaks. It lives in your Journal
+        as a <strong>Daily check-in</strong> section.</p>
       <button id="checkinBridgeBtn" class="btn primary checkin-bridge-btn"
         type="button">Today's check-in lives in your Journal →</button>
     </div>
 
     <div class="card">
       <h2>Words doctrine hangs on</h2>
-      <p class="note">Twenty load-bearing words. Each one: a simple
-        definition first, the Hebrew or Greek root with its certainty
-        label, the first mention in the Bible, and one Old Testament
-        and one New Testament anchor. Tap a word to dig.</p>
+      <p class="note">Definition first, root, first mention,
+        Old and New Testament anchors. Tap a word to dig.</p>
       <button id="doctrineWordsFold" class="fold-head" type="button"
         aria-expanded="false" aria-controls="doctrineWordsBody">▸ Browse all 20 hinge words — tap to open</button>
       <div id="doctrineWordsBody">
@@ -324,7 +308,7 @@
       <div id="studyBody-foundations" class="fold-body study-body hidden">
     <div class="card">
       <h2>Personal Foundations</h2>
-      <p><strong>It will have to make a person dig.</strong></p>
+      <p class="study-subtitle">Ten fill-in-the-blank Scripture studies.</p>
       <p class="note">Exact BSB verses with blanks—type your try or tap Read first to unlock the full passage.</p>
       <h3>The 10 foundations</h3>
       <div id="foundationsList" class="compact-grid foundations-grid" role="group"
@@ -339,19 +323,7 @@
       <div id="studyBody-topics" class="fold-body study-body hidden">
     <div class="card">
       <h2>Topics</h2>
-      <p class="note">Everyday-life questions, dug into with
-        Scripture. Twelve topics — Anxiety, Forgiveness, Wisdom,
-        Suffering, Prayer, Stewardship, Hope, Grief,
-        Marriage &amp; Family, Work, Money &amp; Debt, and Rest.
-        Each one groups 8–12 key verses, quoted exact from the
-        BSB, with one plain line on why the verse sits there.
-        Where a verse is commonly read against its passage,
-        a context line says so. The twelve topics sit in a
-        compact grid, verse count on each pill. Tap a topic
-        pill to open it below the grid, tap
-        <strong>Read</strong> to land on the verse — every word
-        stays tappable there — and the big <strong>← Back</strong>
-        bar brings you back to the topic.</p>
+      <p class="study-subtitle">Twelve everyday questions answered with Scripture.</p>
       <div id="topicsList"></div>
     </div>
       </div>
@@ -402,6 +374,12 @@
       <button id="journalSave" class="btn primary" type="button">Save entry</button>
       <p id="journalStatus" class="note" role="status"></p>
     </div>
+    <div class="journal-filter">
+      <label class="sr-only" for="journalFilter">Filter past entries</label>
+      <input id="journalFilter" type="search" autocomplete="off"
+        placeholder="Filter entries — word, date, #checkin, #word">
+      <p id="journalFilterStatus" class="note" role="status"></p>
+    </div>
     <div id="journalList"></div>
   </section>
 
@@ -420,10 +398,10 @@
       </div>
       <h3>Quick reference</h3>
       <ol class="quick-reference">
-        <li>Tap any word for its Hebrew or Greek root; Plain sense comes first, and the two drawers hold the deeper study. Study marks live in <strong>Aa</strong>.</li>
+        <li>Tap any word for its Hebrew or Greek root; Plain sense comes first, and the two drawers hold the deeper study. Study marks live in <strong>Settings</strong>.</li>
         <li>Save a word or trail to the Journal; typed references like John 3:16 become tappable @ chips when you save.</li>
         <li>Search a word, phrase, reference, or Strong's number like H2617 to see every verse.</li>
-        <li>Study holds plans, Doctrine, Foundations, and Topics; <strong>Aa</strong> holds settings, offline download, backup, and sources.</li>
+        <li>Study holds plans, Doctrine, Foundations, and Topics; <strong>Settings</strong> holds display, offline download, backup, and sources.</li>
       </ol>
     </div>
   </section>
@@ -466,11 +444,7 @@
 </aside>
 
 <footer>
-  <p>Radar for Truth — solo study edition (hardened v49).
-     BSB text public domain. Strong's (1894/1890) public domain.
-     Senses: BDB (1906) / Abbott-Smith (1922), public domain.
-     Alignment: STEPBible TAHOT/TAGNT, CC BY 4.0.
-     Your journal and place stay on this device.</p>
+  <p>Berean Standard Bible (BSB) · Local-first storage</p>
 </footer>
 
 <script src="data/bookmeta.js"></script>

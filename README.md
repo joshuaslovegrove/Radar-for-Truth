@@ -24,7 +24,7 @@ with it will anchor them. Especially in this modern world.
 - Every word tappable for a deep dive — meaning with
   certainty labeled, first mention, counts. The page
   starts clean and un-underlined; Study marks (in the
-  Aa settings) turns the deep-word underlines on.
+  Settings menu) turns the deep-word underlines on.
   Untraced roots are labeled "not yet traced,"
   never guessed.
 - Study trees with CLEAR back to the exact verse
@@ -91,7 +91,7 @@ with it will anchor them. Especially in this modern world.
   are kept on the device from the start; every other book,
   the traced layers, the word index, and the Strong's-number
   verse lists are kept once opened. A book never opened
-  needs a connection the first time. Aa → Settings & Offline
+  needs a connection the first time. The Settings menu
   carries one "Download All for Offline" button: all 95
   files (66 books and every layer, about 14 MB) kept in one
   tap, with plain progress and a re-check that counts what
@@ -700,8 +700,30 @@ Library live in the household version.
     deep, dive from a lemma verse, and Pages mode. No new
     files; Download All manifest stays 95 files, about
     14 MB.
-41. GitHub Pages live; test on a real phone
-42. Android wrapper (APK), signed, direct share
+41. Strict minimal v50 (Dec 24, 2026, Joshua's spec: strict
+    minimalism across every screen): the Aa button is a
+    labeled "••• Settings" menu trigger housing display and
+    data; toggle/backup subtext trimmed to labels and one
+    honesty line; Sources & Attribution stays a folded
+    accordion at the menu bottom, version string at the menu
+    foot; four exact Study subtitles on the dashboard cards
+    and section heads; footer one line ("Berean Standard
+    Bible (BSB) · Local-first storage"). In Read/Scroll the
+    header and bottom tab bar auto-hide on a deliberate
+    scroll down and return on scroll up, top, center tap,
+    focus, or view change — never hidden during sheet,
+    picker, or walk. Typography already in range (66ch,
+    1.75); study marks off by default, walk + whisper teach
+    taps. Plan start date and restart fold into "Plan
+    options"; Next portion and Schedule stay primary. One
+    journal filter input over past entries (keyword, date,
+    #checkin, #word); the writing canvas never hides.
+    Whitespace over borders/shadows; control boundaries and
+    contrast kept. IDs/classes/storage preserved. No new
+    files; Download All manifest stays 95 files, about
+    14 MB.
+42. GitHub Pages live; test on a real phone
+43. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.
