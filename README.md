@@ -948,8 +948,34 @@ Library live in the household version.
     IDs, classes, storage, and BSB text byte-true. No
     new files; Download All manifest stays 95 files,
     about 14 MB.
-55. GitHub Pages live; test on a real phone
-56. Android wrapper (APK), signed, direct share
+55. Focused deep dive v64 (Dec 24, 2026, Joshua: maximize
+    reader focus in the Word Deep-Dive sheet). A word tap
+    opens clean — word, Hebrew/Greek lemma and
+    transliteration where the data carries it, Strong's
+    number, quiet First line, Plain sense — then two
+    drawers collapsed by default: "Root & Lexicon"
+    (renamed from Meaning & Senses; certainty, senses,
+    root picture, and the exact gloss inside, honesty
+    labels kept) and "Scripture Threads". The drawers
+    are mutually exclusive, so lexical text never stacks
+    into a wall; a single remembered-open drawer still
+    opens. The backdrop dims the chapter — dark
+    rgba(0,0,0,0.45), soft scrim in light — with the
+    tapped verse and word lifted above the dim,
+    highlighted as before; tapping the backdrop closes
+    keeping the exact place. Sheet text holds a 56ch
+    measure at 1.65 line-height with 16-20px between
+    blocks. One calm header row: Back one, a compact
+    Trail (N) counter (tap for the trail list —
+    jump-back steps and CLEAR to the origin verse),
+    ? help, Close. Save to Journal is the sole primary
+    footer action with "Saved to Journal ✓" feedback;
+    the quiet note capture line stays beneath it. IDs,
+    classes, storage, and BSB text byte-true. No new
+    files; Download All manifest stays 95 files, about
+    14 MB.
+56. GitHub Pages live; test on a real phone
+57. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.

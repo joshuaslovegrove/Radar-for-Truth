@@ -1,3 +1,25 @@
+/* Focused deep dive v64 (Joshua, Dec 24 2026, 7:11 AM):
+   clean initial sheet — word, Hebrew/Greek lemma and
+   transliteration where the data carries it, Strong's
+   number, quiet First line, Plain sense — then two
+   drawers collapsed by default, "Root & Lexicon"
+   (renamed from Meaning & Senses; certainty, senses,
+   root picture, exact gloss inside, honesty labels
+   kept) and "Scripture Threads". The drawers are
+   mutually exclusive; a single remembered-open drawer
+   still opens, both-open memory resolves to one.
+   Backdrop dims the chapter (dark rgba(0,0,0,0.45),
+   soft scrim light) with the tapped verse/word lifted
+   above the dim; tap backdrop closes keeping place.
+   Sheet text 56ch, 1.65 line-height, 16-20px blocks.
+   One calm header row: Back one, Trail (N) counter
+   (tap opens the trail list — jump-back steps and
+   CLEAR to the origin verse), ? help, Close.
+   Save to Journal is the sole primary footer action,
+   feedback "Saved to Journal \u2713"; the quiet note
+   capture line stays beneath it. IDs, classes,
+   storage, BSB text byte-true. No new files;
+   Download All manifest stays 95 files, about 14 MB. */
 /* Zero dead ends v63 (Joshua, Dec 24 2026, 7:05 AM):
    (1) every jump into Read (Plans portion, Foundations
    Read, Topics/Doctrine anchors, Journal @ chips — and
@@ -962,7 +984,7 @@ const $ = id => document.getElementById(id);
 const els = {};
 ["placePillBtn","pickerPanel","pickerTitle","pickerBody",
  "pickerBack","pickerCancel","pickerFilterForm","pickerFilterInput","pickerFilterStatus","bookNote","overviewToggle","contextCard","chapterHeading","verses",
- "panel","panelBackdrop","panelBody","panelTrail","portionBar","journalRef","journalText",
+ "panel","panelBackdrop","panelBody","panelTrail","panelTrailBtn","panelHelp","portionBar","journalRef","journalText",
  "journalList","journalStatus","themeToggle","studyMarksToggle","marksLegend","aaBtn","aaPopover","aaClose",
  "readingModeToggle","overviewFold","pageBar","chapterNav",
  "prevChapter","nextChapter",
@@ -1696,13 +1718,14 @@ function paintFold(btn, body, label, open) {
     label + (open ? ", open." : ", closed."));
   if (body) body.classList.toggle("hidden", !open);
 }
-function wireFold(btn, body, key, id, label, fallback) {
+function wireFold(btn, body, key, id, label, fallback, onToggle) {
   let open = foldIsOpen(key, id, fallback);
   paintFold(btn, body, label, open);
   btn.addEventListener("click", () => {
     open = !open;
     foldSet(key, id, open);
     paintFold(btn, body, label, open);
+    if (onToggle) onToggle(open);
   });
   return {
     set(v) { open = !!v; foldSet(key, id, open); paintFold(btn, body, label, open); },
@@ -1715,6 +1738,12 @@ function wireFold(btn, body, key, id, label, fallback) {
    always opens Senses finds it open on the next word; a
    casual reader never pays for it. Default closed: only
    Plain sense + first mention/count show on a tap. */
+/* Focused deep dive v64: the sheet's two drawers are
+   mutually exclusive — opening one closes the other, so
+   lexical text never stacks into a wall. Registry is
+   reset on each renderPanel; lemma-view drawers (other
+   layers) keep their own stack. */
+let sheetDrawers = [];
 function makeDrawer(parent, layer, label, legacyLayers) {
   const head = document.createElement("button");
   head.type = "button";
@@ -1727,7 +1756,21 @@ function makeDrawer(parent, layer, label, legacyLayers) {
      drawer open, until they choose otherwise. */
   const migrated = (legacyLayers || []).some(id =>
     foldIsOpen("foldDrawer", id, false));
-  wireFold(head, body, "foldDrawer", layer, label, migrated);
+  const isSheetDrawer = layer === "meaning" || layer === "threads";
+  const fold = wireFold(head, body, "foldDrawer", layer, label,
+    migrated, open => {
+      if (open && isSheetDrawer) {
+        sheetDrawers.forEach(d => { if (d !== fold && d.open) d.set(false); });
+      }
+    });
+  if (isSheetDrawer) {
+    sheetDrawers.push(fold);
+    /* Both-open memory from before v64 resolves to the
+       first drawer; single-open memory is kept. */
+    if (fold.open && sheetDrawers.some(d => d !== fold && d.open)) {
+      fold.set(false);
+    }
+  }
   head.addEventListener("click", () => {
     if (layer === "threads" && walk && walk.step === 2 &&
         head.getAttribute("aria-expanded") === "true") {
@@ -3765,6 +3808,7 @@ function closeSheetKeepPlace() {
   if (marked && marked.focus) marked.focus({ preventScroll: true });
 }
 function closePanel(clearToOrigin) {
+  trailListOpen = false;
   els.panel.classList.add("hidden");
   els.panelBackdrop.classList.add("hidden");
   document.body.classList.remove("sheet-open");
@@ -3793,7 +3837,16 @@ function closePanel(clearToOrigin) {
     listenResumeAfter("dive");
   }
 }
-$("panelClear").addEventListener("click", () => closePanel(true));
+/* Focused deep dive v64: CLEAR lives in the Trail (N)
+   menu (renderTrail) beside the origin pill — one calm
+   header row, origin return never lost. */
+let trailListOpen = false;
+if (els.panelTrailBtn) {
+  els.panelTrailBtn.addEventListener("click", () => {
+    trailListOpen = !trailListOpen;
+    renderTrail();
+  });
+}
 $("panelClose").addEventListener("click", closeSheetKeepPlace);
 els.panelBackdrop.addEventListener("click", closeSheetKeepPlace);
 $("panelBack").addEventListener("click", () => {
@@ -3818,7 +3871,24 @@ function nodeLabel(node) {
 function renderTrail() {
   const trail = els.panelTrail;
   trail.innerHTML = "";
-  if (studyStack.length < 2) { trail.classList.add("hidden"); return; }
+  /* Focused deep dive v64: compact counter pill in the
+     header instead of a wrapping breadcrumb row. Tap it
+     for the trail list — origin pill (CLEAR's road),
+     jump-back steps, and CLEAR itself. */
+  if (els.panelTrailBtn) {
+    els.panelTrailBtn.textContent = "Trail (" + studyStack.length + ")";
+    els.panelTrailBtn.setAttribute("aria-expanded",
+      trailListOpen ? "true" : "false");
+    els.panelTrailBtn.setAttribute("aria-label",
+      "Study trail, " + studyStack.length +
+      (studyStack.length === 1 ? " step" : " steps") +
+      " — tap to " + (trailListOpen ? "hide" : "see") +
+      " the steps and CLEAR");
+  }
+  if (!trailListOpen || !studyStack.length) {
+    trail.classList.add("hidden");
+    return;
+  }
   trail.classList.remove("hidden");
   const row = document.createElement("div");
   row.className = "trail-pills";
@@ -3858,12 +3928,22 @@ function renderTrail() {
     }
     row.appendChild(pill);
   });
+  const clearBtn = document.createElement("button");
+  clearBtn.type = "button";
+  clearBtn.id = "panelClear";
+  clearBtn.className = "btn panel-top-btn trail-clear";
+  clearBtn.textContent = "CLEAR";
+  clearBtn.setAttribute("aria-label",
+    "CLEAR — return to " + refText(studyOrigin) +
+    ", the exact verse you started from");
+  clearBtn.addEventListener("click", () => closePanel(true));
+  row.appendChild(clearBtn);
   trail.appendChild(row);
-  row.scrollLeft = row.scrollWidth; /* current step in view */
 }
 function renderPanel() {
   const node = studyStack[studyStack.length - 1];
   if (!node) return;
+  sheetDrawers = []; /* v64 exclusive-drawer registry */
   renderTrail();
   $("panelBack").disabled = false;
   /* Bridge confirmations survive a re-render (the word index
@@ -3907,8 +3987,8 @@ function renderPanel() {
   foot.className = "panel-bridges";
   const saveRow = bridgeRow("Save to Journal",
     "Save this word — or the whole study trail — into today's journal entry",
-    "Saved in today's journal ✓",
-    "Saved again in today's journal ✓",
+    "Saved to Journal ✓",
+    "Saved to Journal ✓ (again)",
     () => {});
   const saveBtn = saveRow.querySelector(".bridge-btn");
   const saveStatus = saveRow.querySelector(".bridge-status");
@@ -3923,9 +4003,8 @@ function renderPanel() {
         ": not yet traced");
     }
     const taps = Number(saveBtn.dataset.taps || 0);
-    saveStatus.textContent = (trail
-      ? "Study trail saved in today's journal ✓"
-      : "Saved in today's journal ✓") +
+    /* Focused deep dive v64: subtle exact feedback. */
+    saveStatus.textContent = "Saved to Journal ✓" +
       (taps > 1 ? " (again)" : "");
     if (walk && walk.step === 4) {
       walk.step = 5;
@@ -4451,7 +4530,7 @@ function appendMeaningBlock(parent, opts) {
        v43: the one Save to Journal button waits at the
        quiet foot of the sheet (renderPanel). */
     if (opts.bridge) parent.appendChild(opts.bridge);
-    const drawer = makeDrawer(parent, "meaning", "Meaning & Senses",
+    const drawer = makeDrawer(parent, "meaning", "Root & Lexicon",
       ["facts", "strongs", "root", "senses"]);
     if (opts.badges) drawer.appendChild(opts.badges);
     if (opts.facts) drawer.appendChild(opts.facts);

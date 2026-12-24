@@ -1,4 +1,11 @@
-/* Radar for Truth — offline cache, zero dead ends v63
+/* Radar for Truth — offline cache, focused deep dive v64
+   (Joshua, Dec 24 2026, 7:11 AM: clean initial sheet,
+   exclusive Root & Lexicon / Scripture Threads drawers,
+   backdrop dim with tapped verse lifted above it, 56ch
+   measure, calm header row with Trail (N) counter and
+   ? help, Save to Journal sole primary footer. No new
+   files; Download All manifest stays 95 files.) */
+/* Zero dead ends v63
    (Joshua, Dec 24 2026, 7:05 AM: contextual return
    banner, Doctrine check-in return, sequential Next
    in study items, one-tap clear in Search and the
@@ -347,7 +354,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-zero-dead-ends-v63";
+const CACHE = "radar-focused-deep-dive-v64";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
