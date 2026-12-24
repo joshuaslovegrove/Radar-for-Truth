@@ -63,6 +63,9 @@ with it will anchor them. Especially in this modern world.
 - Personal Foundations worksheets that make a person dig:
   the answer stays locked until you try, or open the verse
 - Personal journal, dated, stored on your device
+- Export Backup (.json) restores everything on a new phone;
+  Export Journal (.md) is a dated, readable copy. Nothing leaves
+  the device except by your own tap into your own files
 - Offline: the core app, Genesis, Doctrine, and Foundations
   are kept on the device from the start; every other book,
   the traced layers, the word index, and the Strong's-number
@@ -259,7 +262,21 @@ Library live in the household version.
     without leaving the place. Append, never overwrite;
     today's entry created if none; confirmation in plain
     words beside the button; duplicate taps say "again."
-13. How to Use, offline, journal export/import
+13. Export backup v22 (Dec 24, 2026, Joshua's spec: a single
+    .json file to restore everything cleanly on a new phone,
+    alongside a human-readable .md export of the Journal):
+    every radar.* key on the device — journal, check-ins,
+    reading-plan progress and start dates, Foundations
+    answers, saved place, theme/text size, picker/fold/drawer
+    state — in one versioned, dated file. Import confirms
+    counts in plain words before replacing anything; a bad
+    file is refused untouched. Journal .md is dated entries,
+    @ references as plain text, readable anywhere. Buttons
+    sit in a folded "Backup and export" section on the
+    Journal tab; Share buttons appear where the device can
+    share files (the route inside wrappers that block
+    downloads). Nothing leaves the device except by the
+    reader's own tap.
 14. GitHub Pages live; test on a real phone
 15. Android wrapper (APK), signed, direct share
 

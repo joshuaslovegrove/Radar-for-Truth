@@ -230,12 +230,39 @@
     <div class="card">
       <h2>Personal journal</h2>
       <p class="note">Saved on this device only. No account, no server.
-        There is no export yet — if this device is lost, entries go with it.</p>
+        Back it up below — one file restores everything on a new phone.</p>
       <p id="journalRef" class="note"></p>
       <label for="journalText"><strong>New entry</strong></label>
       <textarea id="journalText" rows="6" placeholder="What did you notice? What will you dig into?"></textarea>
       <button id="journalSave" class="btn primary" type="button">Save entry</button>
       <p id="journalStatus" class="note" role="status"></p>
+    </div>
+    <div class="card">
+      <button id="backupFoldHead" class="fold-head" type="button"
+        aria-controls="backupFoldBody"></button>
+      <div id="backupFoldBody" class="fold-body hidden">
+        <p class="note">One backup file holds everything: journal,
+          check-ins, reading plans, Foundations answers, your place,
+          and settings. Keep it somewhere safe. On a new phone,
+          import it here and your whole study home is back.
+          Nothing leaves this device except by your own tap.</p>
+        <div class="backup-actions">
+          <button id="exportBackupBtn" class="btn primary" type="button">Export Backup (.json)</button>
+          <button id="shareBackupBtn" class="btn hidden" type="button">Share Backup file</button>
+          <button id="importBackupBtn" class="btn" type="button">Import Backup</button>
+          <button id="exportJournalBtn" class="btn" type="button">Export Journal (.md)</button>
+          <button id="shareJournalBtn" class="btn hidden" type="button">Share Journal file</button>
+        </div>
+        <input id="importBackupFile" type="file" accept=".json,application/json" class="hidden">
+        <div id="importConfirm" class="hidden">
+          <p id="importConfirmText" class="note"></p>
+          <div class="backup-actions">
+            <button id="importRestoreBtn" class="btn primary" type="button">Restore this backup</button>
+            <button id="importCancelBtn" class="btn" type="button">Cancel — keep what is here</button>
+          </div>
+        </div>
+        <p id="backupStatus" class="note" role="status"></p>
+      </div>
     </div>
     <div id="journalList"></div>
   </section>
@@ -576,8 +603,27 @@
         <li>They add below what you wrote. Nothing is
           overwritten.</li>
         <li>Delete removes an entry for good.</li>
-        <li><strong>There is no export yet.</strong></li>
-        <li>If this device is lost, entries go with it.</li>
+        <li><strong>Backup and export</strong> sit under the
+          writing box, folded.</li>
+        <li><strong>Export Backup (.json)</strong> makes one
+          file with everything.</li>
+        <li>Journal, check-ins, plans, Foundations answers,
+          your place, and settings.</li>
+        <li>Keep that file somewhere safe, off this device.</li>
+        <li><strong>Import Backup</strong> on a new phone
+          restores it all, clean.</li>
+        <li>It tells you in plain words what will be
+          replaced, before anything changes.</li>
+        <li>A wrong or damaged file is refused.
+          Nothing here is touched.</li>
+        <li><strong>Export Journal (.md)</strong> makes a
+          readable copy of your journal.</li>
+        <li>Dated entries, readable anywhere, printable.</li>
+        <li>Nothing leaves this device except by your
+          own tap, into your own files.</li>
+        <li>If a download does not land inside the installed
+          app, use <strong>Share</strong> if it shows, or open
+          Radar in your browser and export there.</li>
       </ul>
 
       <h3>Sources</h3>
@@ -635,7 +681,7 @@
 </aside>
 
 <footer>
-  <p>Radar for Truth — solo study edition (journal bridges v21).
+  <p>Radar for Truth — solo study edition (export backup v22).
      BSB text public domain. Strong's (1894/1890) public domain.
      Senses: BDB (1906) / Abbott-Smith (1922), public domain.
      Alignment: STEPBible TAHOT/TAGNT, CC BY 4.0.

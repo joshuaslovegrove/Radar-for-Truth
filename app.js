@@ -83,6 +83,17 @@
    @ verse chip + Strong's reference to today's entry,
    without leaving the place. Append, never overwrite;
    confirmation in plain words beside the button.
+   Export backup v22 (Joshua, Dec 24 2026, 2:14 AM:
+   "Add an Export Backup button that downloads a single
+   .json file (to restore everything cleanly on a new
+   phone) alongside a human-readable .md export of their
+   Journal"): every radar.* key on the device — journal,
+   check-ins, plans, Foundations, place, settings, fold
+   and drawer state — into one versioned .json; Import
+   confirms counts in plain words before replacing, and
+   a bad file is refused untouched. Journal also exports
+   as dated, readable .md. Nothing leaves the device
+   except by the reader's own tap into their own files.
    Static, no server. Books and traced lexicons load on demand
    and cache on the device. Journal + place + theme in localStorage. */
 
@@ -3239,8 +3250,223 @@ function renderFoundationsReflect(ws, text, i) {
   return div;
 }
 
+
+/* ---------- backup and export (v22) ----------
+   Joshua, Dec 24 2026, 2:14 AM: one .json file that restores
+   everything cleanly on a new phone, plus a human-readable
+   .md journal. All state already lives under radar.* keys,
+   so the backup is every such key, versioned and dated.
+   Import validates the whole file before touching anything,
+   confirms counts in plain words, then restores and reloads.
+   Downloads use a blob anchor (browser: lands in Downloads).
+   Where the device can share files, a Share button also shows
+   — the route that works inside wrappers that block downloads.
+   Nothing leaves the device except by the reader's own tap. */
+function backupData() {
+  const data = {};
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    if (!k || k.indexOf("radar.") !== 0) continue;
+    const raw = localStorage.getItem(k);
+    try { data[k.slice(6)] = JSON.parse(raw); }
+    catch (e) { data[k.slice(6)] = raw; }
+  }
+  return data;
+}
+function backupEnvelope() {
+  return {
+    app: "Radar for Truth",
+    kind: "radar-for-truth-backup",
+    version: 1,
+    exportedAt: new Date().toISOString(),
+    data: backupData()
+  };
+}
+function backupCounts(data) {
+  const n = v => Array.isArray(v) ? v.length : 0;
+  let planDays = 0, planCount = 0;
+  if (data.plans && data.plans.plans) {
+    Object.values(data.plans.plans).forEach(rec => {
+      if (rec && Array.isArray(rec.done) && rec.done.length) {
+        planCount++; planDays += rec.done.length;
+      }
+    });
+  }
+  let wsCount = 0;
+  if (data.foundations && typeof data.foundations === "object") {
+    Object.values(data.foundations).forEach(rec => {
+      const hasQ = rec && rec.q && Object.keys(rec.q).length;
+      const hasR = rec && rec.reflect &&
+        Object.values(rec.reflect).some(v => v && String(v).trim());
+      if (hasQ || hasR) wsCount++;
+    });
+  }
+  return {
+    journal: n(data.journal),
+    checkins: n(data.checkins),
+    planDays, planCount, wsCount,
+    place: (data.place && data.place.book)
+      ? data.place.book + " " + (data.place.chapter || 1) : null
+  };
+}
+function countsInWords(c) {
+  const parts = [
+    c.journal + (c.journal === 1 ? " journal entry" : " journal entries"),
+    c.checkins + (c.checkins === 1 ? " check-in" : " check-ins")
+  ];
+  if (c.planDays) parts.push(c.planDays + " reading-plan portions done");
+  if (c.wsCount) parts.push(c.wsCount +
+    (c.wsCount === 1 ? " Foundations worksheet" : " Foundations worksheets") +
+    " with answers");
+  if (c.place) parts.push("saved place at " + c.place);
+  return parts.join(", ");
+}
+function downloadTextFile(filename, text, mime) {
+  const blob = new Blob([text], { type: mime });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+}
+function shareTextFile(filename, text, mime) {
+  const file = new File([text], filename, { type: mime });
+  return navigator.share({ files: [file], title: filename });
+}
+function canShareFiles() {
+  try {
+    return !!(navigator.canShare && window.File &&
+      navigator.canShare({ files: [new File(["x"], "x.json",
+        { type: "application/json" })] }));
+  } catch (e) { return false; }
+}
+function journalMarkdown() {
+  const entries = journalEntries();
+  const lines = ["# Radar for Truth — Journal", "",
+    "Exported " + new Date().toLocaleDateString(undefined,
+      { year: "numeric", month: "long", day: "numeric" }) + ".", ""];
+  if (!entries.length) {
+    lines.push("No entries yet.", "");
+  } else {
+    entries.forEach(entry => {
+      lines.push("## " + entry.date + " · " + entry.ref, "",
+        String(entry.text || ""), "");
+    });
+  }
+  return lines.join("\n");
+}
+let pendingImport = null;
+function setupBackup() {
+  const head = $("backupFoldHead"), body = $("backupFoldBody");
+  if (!head || !body) return;
+  wireFold(head, body, "foldBackup", "backup", "Backup and export", false);
+  const status = $("backupStatus");
+  const say = msg => { status.textContent = msg; };
+  const backupName = () => "radar-for-truth-backup-" + todayStr() + ".json";
+  const journalName = () => "radar-for-truth-journal-" + todayStr() + ".md";
+
+  $("exportBackupBtn").addEventListener("click", () => {
+    const env = backupEnvelope();
+    downloadTextFile(backupName(), JSON.stringify(env, null, 2),
+      "application/json");
+    say("Backup file made: " + countsInWords(backupCounts(env.data)) +
+      ". Check your Downloads, and keep it somewhere safe. " +
+      "If nothing downloaded inside the installed app, use Share " +
+      "if it shows, or open Radar in your browser and export there.");
+  });
+  $("exportJournalBtn").addEventListener("click", () => {
+    downloadTextFile(journalName(), journalMarkdown(), "text/markdown");
+    say("Journal file made: " + journalEntries().length +
+      (journalEntries().length === 1 ? " entry" : " entries") +
+      ", dated and readable. Check your Downloads.");
+  });
+  if (canShareFiles()) {
+    const sb = $("shareBackupBtn"), sj = $("shareJournalBtn");
+    sb.classList.remove("hidden"); sj.classList.remove("hidden");
+    sb.addEventListener("click", () => {
+      shareTextFile(backupName(),
+        JSON.stringify(backupEnvelope(), null, 2), "application/json")
+        .then(() => say("Backup shared. Keep it somewhere safe."))
+        .catch(() => {});
+    });
+    sj.addEventListener("click", () => {
+      shareTextFile(journalName(), journalMarkdown(), "text/markdown")
+        .then(() => say("Journal shared."))
+        .catch(() => {});
+    });
+  }
+
+  const fileInput = $("importBackupFile");
+  const confirmBox = $("importConfirm");
+  $("importBackupBtn").addEventListener("click", () => fileInput.click());
+  $("importCancelBtn").addEventListener("click", () => {
+    pendingImport = null;
+    confirmBox.classList.add("hidden");
+    fileInput.value = "";
+    say("Import cancelled. Nothing here was touched.");
+  });
+  $("importRestoreBtn").addEventListener("click", () => {
+    if (!pendingImport) return;
+    const data = pendingImport.data;
+    const old = [];
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.indexOf("radar.") === 0) old.push(k);
+    }
+    old.forEach(k => localStorage.removeItem(k));
+    Object.keys(data).forEach(k => {
+      localStorage.setItem("radar." + k, JSON.stringify(data[k]));
+    });
+    pendingImport = null;
+    say("Restored. Reloading so everything stands in its place…");
+    setTimeout(() => location.reload(), 600);
+  });
+  fileInput.addEventListener("change", () => {
+    const file = fileInput.files && fileInput.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onerror = () => {
+      pendingImport = null;
+      confirmBox.classList.add("hidden");
+      say("That file could not be read. Nothing here was touched.");
+    };
+    reader.onload = () => {
+      let env = null;
+      try { env = JSON.parse(String(reader.result || "")); } catch (e) {}
+      const valid = env && env.kind === "radar-for-truth-backup" &&
+        env.version === 1 && env.data &&
+        typeof env.data === "object" && !Array.isArray(env.data) &&
+        Object.keys(env.data).every(k => /^[A-Za-z0-9_-]+$/.test(k));
+      if (!valid) {
+        pendingImport = null;
+        confirmBox.classList.add("hidden");
+        say("That is not a Radar for Truth backup file. " +
+          "Nothing here was touched.");
+        return;
+      }
+      pendingImport = env;
+      const when = env.exportedAt
+        ? new Date(env.exportedAt).toLocaleDateString(undefined,
+            { year: "numeric", month: "long", day: "numeric" })
+        : "an unknown date";
+      $("importConfirmText").textContent =
+        "This backup was made " + when + ". It holds " +
+        countsInWords(backupCounts(env.data)) + ". " +
+        "Restoring replaces everything on this device with " +
+        "the backup. What is here now: " +
+        countsInWords(backupCounts(backupData())) + ".";
+      confirmBox.classList.remove("hidden");
+      say("Read the counts above, then tap Restore — or Cancel.");
+    };
+    reader.readAsText(file);
+  });
+}
+
 /* ---------- start ---------- */
 setupHowtoFolds();
+setupBackup();
 setupDoctrineWordsFold();
 applyTheme();
 applyFont();

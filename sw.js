@@ -1,4 +1,4 @@
-/* Radar for Truth — offline cache, journal bridges v21
+/* Radar for Truth — offline cache, export backup v22
    (Joshua, Dec 24 2026, 2:10 AM: one-tap bridges — "Jot
    in Journal" in the deep dive, "Save trail" atop the
    Study Tree, "Jot in check-in" on Doctrine lines and
@@ -104,7 +104,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-journal-bridges-v21";
+const CACHE = "radar-export-backup-v22";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest

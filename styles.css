@@ -409,3 +409,7 @@ input[type="date"]:focus-visible{outline:4px solid var(--accent); outline-offset
 .drawer-body .strongs-label{margin-top:6px}
 .drawer-body .strongs-row{margin:6px 0}
 .dive-facts{margin:10px 0}
+
+/* Backup and export (v22): big plain buttons, one column. */
+.backup-actions{display:flex; flex-direction:column; gap:10px; margin:12px 0}
+.backup-actions .btn{min-height:56px; font-size:1em; text-align:left}
