@@ -6206,16 +6206,18 @@ function renderEntry(e) {
     : e.scope === "OT" ? "the Old Testament" : "the New Testament";
   const facts = document.createElement("p");
   facts.className = "dive-facts";
-  /* Count basis stated plainly and truly (v42, audit fail
-     closed in wording): the header count is mentions of the
-     listed English forms standing on their own in scope —
-     a form inside a hyphenated compound ("law" in
-     "daughter-in-law") is not a mention — and where the
-     same English word also renders other roots or names
-     (God/god, LORD/Lord/lord), this entry counts only the
-     mentions traced to this root, so its first shown is
-     the first of those traced mentions. Entries that never
-     stand alone say so. */
+  /* Count basis stated plainly and truly (v76, Dec 24 audit
+     fail 1 fixed in data and wording): every count/first was
+     recomputed from the bundled BSB on a declared basis.
+     Where BSB case separates entries (God/god, LORD/Lord/lord,
+     Father/father), the entry counts only its exact printed
+     forms — marked "basis":"exact" in the data, implied for
+     names — so uppercase GOD, which renders YHWH, is never
+     counted under "god" (H430). Otherwise the entry counts
+     its English forms in any case. Either way a form inside
+     a hyphenated compound ("law" in "daughter-in-law") is not
+     a mention, and the ★ first shown is the first mention on
+     that same basis. Entries that never stand alone say so. */
   const formsText = e.forms.join(", ");
   let factsText = "";
   if (e.compoundOnly) {
@@ -6225,13 +6227,18 @@ function renderEntry(e) {
     factsText += ". The count above is its appearances in " +
       scopeName + ", always inside hyphenated words" +
       " (English forms: " + formsText + ").";
+  } else if (e.basis === "exact" || e.kind === "name") {
+    factsText += "The count above is mentions of these exact " +
+      "printed forms (" + formsText + ") standing on their own in " +
+      scopeName + " — not inside hyphenated words, and not " +
+      "other cases of the same word, which BSB prints for a " +
+      "different entry. The \u2605 first shown is the first of " +
+      "these exact-form mentions.";
   } else {
     factsText += "The count above is mentions of its English forms (" +
-      formsText + ") standing on their own in " + scopeName +
-      " — not inside hyphenated words. Where the same English " +
-      "word also renders other roots or names, this entry counts " +
-      "only the mentions traced to this root, and the \u2605 first " +
-      "shown is the first of those traced mentions.";
+      formsText + ") in any case, standing on their own in " +
+      scopeName + " — not inside hyphenated words. The \u2605 " +
+      "first shown is the first of those mentions.";
   }
   facts.textContent = factsText;
   /* Dive modes v68 — Kid: word, the original word in
@@ -9596,7 +9603,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-quiet-polish-v75";
+const OFFLINE_CACHE = "radar-count-basis-v76";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

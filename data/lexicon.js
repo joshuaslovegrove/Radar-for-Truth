@@ -7,6 +7,13 @@
    Integrity fixes v13: count/first/refs follow the standalone-word
    rule — a word inside a hyphenated compound ("law" in
    "daughter-in-law") is not counted as a mention of that word. */
+/* Count basis v76: every count/first/refs recomputed from the
+   bundled BSB on a declared basis — exact printed forms where
+   BSB case separates entries (God/god, LORD/Lord/lord,
+   Father/father; marked "basis":"exact" on keyword entries,
+   implied for names), otherwise the English forms in any case.
+   Standalone-word rule throughout; compoundOnly entries count
+   hyphenated occurrences. The panel states the basis per entry. */
 window.RADAR_LEXICON = [
 {"id":"god","label":"God","kind":"name","forms":["God"],"strongs":"H430","meaning":"God; the Creator and covenant God in Genesis.","certainty":"standard","related":["lord","spirit","created","covenant"],"scope":"Genesis","lang":"hebrew","count":227,"first":[0,1,1],"refs":"0.1.1 0.1.2 0.1.3 0.1.4 0.1.5 0.1.6 0.1.7 0.1.8 0.1.9 0.1.10 0.1.11 0.1.12 0.1.14 0.1.16 0.1.17 0.1.27 0.2.8 0.3.3 0.3.23 0.6.12 0.9.6 0.14.20 0.17.18 0.20.17 0.21.23 0.23.6 0.27.20 0.28.22 0.31.7 0.31.53 0.33.11 0.35.14 0.41.39 0.45.5 0.48.11 0.50.25","refsSampled":true},
 {"id":"lord","label":"LORD","kind":"name","forms":["LORD"],"strongs":"H3068","meaning":"The LORD — God's covenant name, printed LORD in the BSB. Its ancient pronunciation is not certain.","certainty":"uncertain","related":["god","covenant","name"],"scope":"Genesis","lang":"hebrew","count":166,"first":[0,2,4],"refs":"0.2.4 0.2.5 0.2.7 0.2.8 0.2.9 0.2.15 0.2.16 0.2.18 0.2.19 0.2.21 0.2.22 0.3.1 0.3.8 0.3.9 0.3.11 0.4.1 0.4.13 0.6.5 0.8.20 0.11.8 0.12.17 0.15.1 0.15.13 0.16.11 0.18.14 0.18.29 0.19.27 0.22.15 0.24.26 0.24.44 0.25.21 0.26.25 0.28.16 0.30.24 0.38.7 0.49.18","refsSampled":true},

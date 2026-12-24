@@ -1165,8 +1165,25 @@ Library live in the household version.
     topic. Bookmarks and last-studied ride the .json
     backup, deep-validated on import. No new data
     files; Download All stays 125 files, about 25 MB.
-67. GitHub Pages live; test on a real phone
-68. Android wrapper (APK), signed, direct share
+67. Count basis v76 (Dec 24, 2026, Joshua: "Fixes everything. In stages as needed" — stage 1 of the Dec 24 integrity-audit fix run, ranked item 1).
+    Every lexicon count, first mention, and reference
+    spread recomputed from the bundled BSB on a declared
+    basis: exact printed forms where BSB case separates
+    entries (God/god, LORD/Lord/lord, Father/father —
+    marked in the data, implied for names), otherwise the
+    English forms in any case; standalone-word rule
+    throughout. The old "god" (H430) count included 315
+    uppercase GOD mentions that render YHWH; it now counts
+    311 lowercase god/gods mentions, first Genesis 31:30,
+    and capital God keeps its own entry (2,679, first
+    Genesis 1:1). Eighteen counts changed in all (lamb,
+    holy, word, man, son, king, lord, Jews, Greeks,
+    Sabbath, Nazareth, north, desert among them); the
+    deep-dive panel now states the basis that entry
+    actually used. No new files; Download All stays 125
+    files, about 25 MB.
+68. GitHub Pages live; test on a real phone
+69. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.
