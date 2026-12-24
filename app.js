@@ -37,6 +37,16 @@
    tappable words stay tappable. The Foundations list
    already reads as a contents page with progress visible,
    so it deliberately does not fold.
+   How to Use first v16 (Joshua, Dec 23 2026 late:
+   "simplify this with bullet points and put it in order.
+   Also put the how to use tab first in front of Read
+   tab" — "Open on read"): How to Use sections reordered
+   Reading → Every word tappable → Study tree and CLEAR
+   → Search → @ references → Reading plans → Follow the
+   Doctrine → Personal Foundations → Journal → Sources
+   → Offline, rewritten as short one-idea bullets,
+   folding kept; the How to Use tab sits first in the
+   row and the app still opens on Read, saved place.
    Static, no server. Books and traced lexicons load on demand
    and cache on the device. Journal + place + theme in localStorage. */
 

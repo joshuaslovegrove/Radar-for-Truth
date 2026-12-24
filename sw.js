@@ -1,4 +1,8 @@
-/* Radar for Truth — offline cache, psalm 119 parked v15
+/* Radar for Truth — offline cache, how to use first v16
+   (Joshua, Dec 23 2026 late: How to Use simplified to
+   short bullets in reading order, its tab moved first
+   in the row, app still opens on Read.)
+   Psalm 119 parked v15 history:
    (Joshua, Dec 23 2026 late: "remove the Psalm 119 tab for
    now" — Piece 7 book parked until another time; tab, view,
    search coverage, and data/psalm119.js removed. The study
@@ -17,7 +21,8 @@
    panel counts name their English forms, stale journal
    export line removed, offline claims stated plainly,
    inline tap targets 48px, 192/512 PNG icons in manifest
-   (upload pending; runtime-cached once present).
+   (uploaded to the repo Dec 23, 2026; runtime-cached
+   once present).
    Offline truth: CORE below (app + Genesis + Doctrine +
    Foundations + icons) is precached at install; every other
    book, traced layer, and the word index cache on first
@@ -66,7 +71,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-psalm119-parked-v15";
+const CACHE = "radar-howto-first-v16";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest

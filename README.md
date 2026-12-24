@@ -158,7 +158,18 @@ Library live in the household version.
    all on How to Use. Scripture never folds and tappable
    words stay tappable. The Foundations list already
    reads as a contents page with progress visible, so it
-   deliberately does not fold.
+   deliberately does not fold. How to Use first v16
+   (Dec 23, 2026 late, Joshua's word: simplify How to Use
+   with bullet points and put it in order; How to Use tab
+   first, in front of Read; open on Read): How to Use
+   sections reordered Reading → Every word tappable →
+   Study tree and CLEAR → Search → @ references → Reading
+   plans → Follow the Doctrine → Personal Foundations →
+   Journal → Sources → Offline, rewritten as short
+   one-idea bullets with folding kept; tab order is now
+   How to Use · Read · Plans · Doctrine · Foundations ·
+   Search · Journal, and the app still opens on Read at
+   the saved place.
 8. How to Use, offline, journal export/import
 9. GitHub Pages live; test on a real phone
 10. Android wrapper (APK), signed, direct share
