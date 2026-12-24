@@ -1197,8 +1197,24 @@ Library live in the household version.
     nonexistent-verse key (2 John 1:15) and 32 self-
     references removed. No new files; Download All stays
     125 files, about 25 MB.
-69. GitHub Pages live; test on a real phone
-70. Android wrapper (APK), signed, direct share
+69. Walks and kid gate v78 (Dec 24, 2026, fix-everything stage 3; audit ranked items 3-4).
+    The walks now teach what is actually on screen:
+    dictionary matching follows verb forms to their
+    headwords, so created finds Easton's creation entry in
+    the Light walk's own example (and the Josephus
+    creation context in Heavy); Josephus and Philo blocks
+    carry translator and year in the sheet (Whiston 1737,
+    Yonge 1854-55); root pictures name their curation; the
+    Heavy walk's label claim is exact. Kid mode gating: a
+    Strong's-number search in Kid mode no longer opens the
+    adult lemma view — it answers in kid words and points
+    to Help; no road into the lemma view stands open in
+    Kid mode, and an untraced Kid dive carries no badge,
+    count, or search machinery. The grows-piece-by-piece
+    line is retired. No new files; Download All stays 125
+    files, about 25 MB.
+70. GitHub Pages live; test on a real phone
+71. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.

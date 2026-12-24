@@ -2107,7 +2107,7 @@ const WALK_DEFS = {
     total: 5,
     steps: {
       1: "Step 1 of 5 — Tap “created” in Genesis 1:1. Plain sense comes first.",
-      2: "Step 2 of 5 — Open ▸ Root & Lexicon. Entries like Easton's sit inside where the word has one, labeled by source and year — background, not Scripture.",
+      2: "Step 2 of 5 — Open ▸ Root & Lexicon. Easton's \u201ccreation\u201d entry sits inside, labeled by source and year — background, not Scripture.",
       3: "Step 3 of 5 — Open ▸ Scripture Threads. One drawer at a time keeps the sheet calm; See also cross-references wait inside.",
       4: "Step 4 of 5 — Tap a related verse in Thread forward, like Genesis 1:21. It peeks open right here; tap Open in Read to go there.",
       5: "Step 5 of 5 — Tap ← Back to study tree, then Save to Journal at the foot of the sheet.",
@@ -2126,7 +2126,7 @@ const WALK_DEFS = {
     total: 4,
     steps: {
       1: "Step 1 of 4 — Tap “created” in Genesis 1:1.",
-      2: "Step 2 of 4 — Everything stands open: badges up top, both drawers together. Every source is labeled with name and year — background, never Scripture.",
+      2: "Step 2 of 4 — Everything stands open: badges up top, both drawers together. Every source is labeled — name and year where it has one — background, never Scripture.",
       3: "Step 3 of 4 — In Scripture Threads, tap the H1254 see-all pill: every verse tagged with this exact Hebrew word.",
       4: "Step 4 of 4 — Tap ← Back to study tree, then Save to Journal at the foot of the sheet.",
       5: "Walk complete ✓ Saved in today's journal. That is Heavy mode: nothing folded, every label in plain sight, the trail and lemma list one tap away."
@@ -5198,7 +5198,8 @@ function rootPictureTexts(strongs) {
   parseStrongsNumbers(strongs).forEach(num => {
     if (ROOT_PICTURES[num]) {
       out.push("Root picture: " + ROOT_PICTURES[num] +
-        " (background only — context gives the meaning here).");
+        " (curated for this app from standard lexicography; " +
+        "background only — context gives the meaning here).");
     } else if (num in ROOT_PICTURE_UNCERTAIN) {
       out.push("Root picture: uncertain — scholars debate this root." +
         (ROOT_PICTURE_UNCERTAIN[num] ? " " + ROOT_PICTURE_UNCERTAIN[num] : ""));
@@ -5474,6 +5475,22 @@ function dictCandidates(label, forms) {
     if (k.endsWith("ies") && k.length > 4) add(k.slice(0, -3) + "y");
     if (k.endsWith("es") && k.length > 3) add(k.slice(0, -2));
     if (k.endsWith("s") && k.length > 3) add(k.slice(0, -1));
+    /* Walks teach what's on screen v78: verb forms reach
+       their dictionary headwords — "created" finds Easton's
+       "creation" (the Light walk's own example), so the
+       guided first run shows what it points at. */
+    if (k.endsWith("ated") && k.length > 6) {
+      add(k.slice(0, -4) + "ation"); add(k.slice(0, -1));
+    }
+    if (k.endsWith("ating") && k.length > 7) {
+      add(k.slice(0, -5) + "ation"); add(k.slice(0, -3) + "e");
+    }
+    if (k.endsWith("ed") && k.length > 4) {
+      add(k.slice(0, -2)); add(k.slice(0, -1));
+    }
+    if (k.endsWith("ing") && k.length > 5) {
+      add(k.slice(0, -3)); add(k.slice(0, -3) + "e");
+    }
     const parts = k.split(" ");
     if (parts.length === 2) add(parts[1] + " " + parts[0]);
   });
@@ -5728,7 +5745,11 @@ function appendHeavyLexicon(drawer, label, forms, strongs, origin) {
         if (!wanted.includes(dictNormalize(entry.label))) return;
         if (origin && entry.books && !entry.books.includes(origin[0])) return;
         heavyBlock(ctxSlot,
-          entry.src + " — " + entry.cite + " (ancient context)",
+          entry.src + (entry.src === "Josephus"
+            ? " (Whiston translation, 1737)"
+            : entry.src === "Philo"
+              ? " (Yonge translation, 1854\u201355)" : "") +
+            " — " + entry.cite + " (ancient context)",
           entry.line,
           "Plain summary written for this app from the public " +
           "domain translation; background, not Scripture.");
@@ -6445,10 +6466,16 @@ function renderPlainWord(word) {
   /* Dive modes v68: Kid hears the same honesty in
      smaller words — not traced yet, never guessed. */
   p.textContent = diveMode === "kid"
-    ? "We have not traced this word yet, so we will not guess what it means. " +
-      "The tracing grows piece by piece."
-    : "This word is not in the traced set yet, so no meaning is shown — never guessed. " +
-      "The traced layer grows piece by piece.";
+    ? "We have not traced this word yet, so we will not guess what it means."
+    : "This word is not in the traced set yet, so no meaning is shown — never guessed.";
+  /* Kid gating v78: an untraced Kid dive carries no
+     badge/count/search machinery — same calm shape as
+     a traced Kid dive, story card included. */
+  if (diveMode === "kid") {
+    els.panelBody.append(h, p);
+    appendKidStory(els.panelBody, studyOrigin);
+    return;
+  }
   els.panelBody.append(h, badges, p);
   const wi = wordIndex && wordIndex[base(word)];
   if (wi) {
@@ -6564,10 +6591,24 @@ function runSearch() {
   const query = els.searchInput.value.trim();
   els.searchResults.innerHTML = "";
   if (!query) {
-    els.searchStatus.textContent = "Type a word, a phrase, a reference like John 3:16 or ps 23, or a Strong's number like H2617.";
+    els.searchStatus.textContent = diveMode === "kid"
+      ? "Type a word, or a reference like John 3:16."
+      : "Type a word, a phrase, a reference like John 3:16 or ps 23, or a Strong's number like H2617.";
     return;
   }
   const strongsMatch = /^\s*(?:strong'?s\s*)?([hg])\s*0*(\d{1,4})\s*$/i.exec(query);
+  if (strongsMatch && diveMode === "kid") {
+    /* Kid gating v78 (Dec 24 audit): a Strong's-number
+       search in Kid mode used to open the full adult
+       lemma view. Kid mode now answers in kid words and
+       stays in Kid depth; a grown-up can switch the
+       Deep dive mode in Help. */
+    els.searchStatus.textContent = "Strong's numbers are a " +
+      "grown-up study tool. In Kid mode, search a word like " +
+      "\u201clove\u201d — or ask a grown-up to switch Deep dive " +
+      "mode in Help (?).";
+    return;
+  }
   if (strongsMatch) {
     const num = strongsMatch[1].toUpperCase() + Number(strongsMatch[2]);
     els.searchStatus.textContent = "Strong's " + num +
@@ -6796,6 +6837,16 @@ function lemmaEntryHint(num, hint) {
 let lemmaState = null; /* {num, returnLabel, returnAction} */
 function openLemma(num, opts) {
   opts = opts || {};
+  if (diveMode === "kid") {
+    /* Kid gating v78: no road into the adult lemma view
+       stands open in Kid mode. */
+    showView("search");
+    els.searchStatus.textContent = "Strong's numbers are a " +
+      "grown-up study tool. In Kid mode, search a word like " +
+      "\u201clove\u201d — or ask a grown-up to switch Deep dive " +
+      "mode in Help (?).";
+    return;
+  }
   const originReturn = withScrollRestore(opts.returnAction || (() => showView("read")));
   lemmaState = { num, returnLabel: opts.returnLabel || "reading", returnAction: originReturn };
   closePanel(false);
@@ -9614,7 +9665,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-data-repairs-v77";
+const OFFLINE_CACHE = "radar-walks-and-kid-gate-v78";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
