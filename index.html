@@ -222,6 +222,12 @@
             editorial titles, not Egermeier's; story text
             is untouched. Later revised editions are not public
             domain and were not used.</li>
+          <li><strong>Kid word treasure:</strong> one of the
+            twenty hinge words each week in kid words, with a
+            picture-word line as a help for remembering —
+            labeled on the card, never Scripture. The verse
+            to carry is exact BSB, resolved from the bundled
+            text like every other quote.</li>
           <li><strong>Plain sense &amp; overviews:</strong> original
             wording written for this app.</li>
           <li><strong>Privacy &amp; Offline:</strong> local-first
@@ -237,7 +243,7 @@
           only — context gives the meaning; debated roots are
           omitted or marked uncertain.</p>
       </div>
-        <p class="aa-version">Radar for Truth — kid digging v98</p>
+        <p class="aa-version">Radar for Truth — kid treasure v99</p>
       </details>
     </div>
   </div>
@@ -399,6 +405,13 @@
       <div id="hingeHook" class="hinge-hook hidden">
         <button id="hingeHookBtn" class="btn hinge-hook-btn" type="button"></button>
       </div>
+      <!-- Kid treasure v99: Word treasure + Verse to
+           carry, Kid mode only, one of each per week.
+           Quiet cards, big targets, no score, no streak;
+           the picture word is labeled a remembering help,
+           never Scripture, and the verse is exact BSB
+           resolved from the bundled text. -->
+      <div id="kidStudyCards" class="kid-study-cards hidden"></div>
       <!-- Thought weaving v87: a saved word or trail
            returns gently, rotating by date, dismissible
            for the day. No streaks, nothing owed. -->
@@ -608,6 +621,12 @@
         <button id="journalPromptDismiss" class="whisper-dismiss" type="button"
           aria-label="Dismiss today's journal prompt">✕</button>
       </div>
+      <!-- Kid treasure v99: Draw or tell — an optional
+           Kid journal prompt. Draw on paper and write
+           what you drew, or tell the story back with
+           Speak note where the browser offers it; it
+           saves like any other journal entry. -->
+      <div id="kidDrawTell" class="kid-draw-tell hidden"></div>
       <div class="segmented" role="group" aria-label="Writing mode: note or check-in">
         <button id="journalModeNote" class="btn segment selected" type="button"
           aria-pressed="true">✓ Note</button>

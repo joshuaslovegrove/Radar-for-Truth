@@ -1422,8 +1422,28 @@ Library live in the household version.
     streak, dismissible, never blocks reading;
     Light/Heavy unchanged. No new files; Download
     All stays 126 files, about 25 MB.
-90. GitHub Pages live; test on a real phone
-91. Android wrapper (APK), signed, direct share
+90. Kid treasure v99 (Dec 24, 2026; Joshua 2:40 PM,
+    "Yes to all kid digging," stage 2 of 3 toward
+    v100). Study in Kid mode gains Word treasure —
+    one of the twenty hinge words a week in kid
+    words with a picture-word line labeled a help
+    for remembering, never Scripture; tap opens the
+    word's Kid dive — and Verse to carry, one short
+    exact-BSB verse a week in big print (references
+    stored, text resolved from the bundled BSB)
+    with a Listen repeat. The Journal in Kid mode
+    gains Draw or tell: draw what you heard on paper
+    and write what you drew, or tell the story back
+    with Speak note where supported; it saves like
+    any other entry, retelling labeled the kid's
+    own. Saving from a Kid dive offers a family
+    trail name the kid chooses (blank keeps the
+    word names); name and family flag ride the
+    backup, validated on import. No score, no
+    streak; Light/Heavy unchanged. No new files;
+    Download All stays 126 files, about 25 MB.
+91. GitHub Pages live; test on a real phone
+92. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.

@@ -2171,3 +2171,58 @@ html[data-easy="on"] .listen-speed{gap:12px}
   outline-offset:2px; background:var(--highlight);
   border-radius:6px}
 .word.find-found::before{content:"★ "}
+
+/* Kid treasure v99: Word treasure + Verse to carry
+   cards on Study, Draw or tell in the Journal, and
+   the family-trail name field in the Kid dive sheet.
+   Big targets (56px+), words and shape carry every
+   state — star, bold, outline — never color alone;
+   theme variables only, dark/light hold. */
+.kid-study-cards{margin:0 0 16px}
+.kid-card{margin:0 0 14px; padding:16px;
+  background:var(--surface); border:2px solid var(--border);
+  border-radius:16px}
+.kid-card-head{margin:0; font-weight:bold; font-size:1.1em;
+  line-height:1.4}
+.kid-treasure-word{margin:8px 0 0; font-weight:bold;
+  font-size:1.7em; line-height:1.25}
+.kid-treasure-kid{margin:8px 0 0; line-height:1.6;
+  font-size:1.1em}
+.kid-treasure-picture{margin:10px 0 0; line-height:1.6;
+  font-size:1.05em; padding:12px 14px;
+  background:var(--surface2); border:2px solid var(--border);
+  border-radius:12px}
+.kid-carry-verse{margin:10px 0 0; line-height:1.55;
+  font-family:var(--font-serif); font-size:1.45em;
+  font-weight:bold}
+.kid-carry-ref{margin:8px 0 0; font-weight:bold;
+  line-height:1.45}
+.kid-card-note{margin:10px 0 0; line-height:1.55}
+.kid-card-actions{display:flex; flex-wrap:wrap; gap:10px;
+  margin-top:12px}
+.kid-card-btn{min-height:56px; padding:12px 22px;
+  font-size:1em; font-weight:bold; line-height:1.4}
+.kid-draw-link{width:100%; text-align:left;
+  justify-content:flex-start}
+.kid-carry-status{margin:10px 0 0}
+.kid-draw-tell{margin:0 0 14px; padding:16px;
+  background:var(--surface2); border:2px solid var(--border);
+  border-radius:16px}
+.kid-draw-line{margin:8px 0 0; line-height:1.6;
+  font-size:1.05em}
+.kid-draw-status{margin:10px 0 0; line-height:1.55}
+.family-trail-name{flex:1 1 100%; margin:0 0 10px;
+  padding:14px; background:var(--surface2);
+  border:2px solid var(--border); border-radius:14px}
+.family-trail-label{display:block; font-weight:bold;
+  line-height:1.45}
+.family-trail-input{display:block; width:100%;
+  min-height:56px; margin-top:8px; font:inherit;
+  font-size:1.05em; padding:12px 14px;
+  border:2px solid var(--control-border);
+  border-radius:12px; background:var(--bg);
+  color:var(--text)}
+.family-trail-help{margin:8px 0 0; line-height:1.55}
+@media print{
+  .kid-study-cards,.kid-draw-tell{display:none !important}
+}

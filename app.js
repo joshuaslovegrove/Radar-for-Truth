@@ -1,3 +1,24 @@
+/* Kid treasure v99 (Joshua, Dec 24 2026, 2:40 PM:
+   "Yes to all kid digging" — stage 2 of 3 toward
+   v100. Study in Kid mode gains Word treasure (one
+   doctrine hinge word a week in kid words, with a
+   picture-word line labeled a remembering help,
+   never Scripture; tap opens the word's Kid dive)
+   and Verse to carry (one short exact-BSB verse a
+   week in big print, references stored and text
+   resolved from the bundled BSB, Listen repeat in
+   the reader's own voice). The Journal in Kid mode
+   gains Draw or tell — draw what you heard on paper
+   and write what you drew, or tell the story back
+   with Speak note where supported; it saves like
+   any other entry. Saving from a Kid dive offers
+   a family-trail name the kid chooses
+   (blank keeps the word names); the name and a
+   family flag ride inside the journal trail, so the
+   backup carries them, validated on import. No
+   score, no streak, nothing owed; Light/Heavy
+   unchanged. No new files; Download All stays 126
+   files, about 25 MB.) */
 /* Kid digging v98 (Joshua, Dec 24 2026, 2:40 PM:
    "Yes to all kid digging" — stage 1 of 3 toward
    v100. Kid story cards gain 1-2 dig-in questions
@@ -1486,6 +1507,17 @@ function setDiveMode(mode) {
   if (typeof paintKidFindIt === "function") {
     paintKidFindIt(currentChapterTexts());
   }
+  /* Kid treasure v99: Word treasure, Verse to carry,
+     and Draw or tell belong to Kid mode alone; the
+     daily hinge line stands down in Kid mode so the
+     weekly treasure is the one word card. */
+  if (typeof paintHingeHook === "function") paintHingeHook();
+  if (typeof paintKidStudyCards === "function") {
+    paintKidStudyCards();
+  }
+  if (typeof paintKidDrawTell === "function") {
+    paintKidDrawTell();
+  }
   if (studyStack.length &&
       !els.panel.classList.contains("hidden")) {
     crossfadePanelBody(() => renderPanel());
@@ -2082,6 +2114,9 @@ function showStudyDashboard() {
   studyOpenSection = null;
   if (typeof paintContinueStudy === "function") paintContinueStudy();
   if (typeof paintHingeHook === "function") paintHingeHook();
+  if (typeof paintKidStudyCards === "function") {
+    paintKidStudyCards();
+  }
   if (typeof paintSavedReturn === "function") paintSavedReturn();
   if (els.studyDashboard) els.studyDashboard.classList.remove("hidden");
   if (els.studySubHead) els.studySubHead.classList.add("hidden");
@@ -4869,6 +4904,14 @@ function hingeStrongs(item) {
 function paintHingeHook() {
   const box = $("hingeHook"), btn = $("hingeHookBtn");
   if (!box || !btn) return;
+  /* Kid treasure v99: in Kid mode the weekly Word
+     treasure card is the hinge-word card, so this
+     daily line stands down. Light/Heavy unchanged. */
+  if (diveMode === "kid") {
+    box.classList.add("hidden");
+    placeStudyDismiss();
+    return;
+  }
   const item = todaysHingeWord();
   box.classList.toggle("hidden", !item);
   if (!item) { placeStudyDismiss(); return; }
@@ -5119,6 +5162,414 @@ function paintChapterBridge(texts) {
   box.appendChild(btn);
 }
 
+/* Kid treasure v99: Word treasure + Verse to carry
+   on Study, Draw or tell in the Journal — Kid mode
+   only. One hinge word and one short verse a week,
+   chosen by the calendar week (Monday start), the
+   same for every reader that week: no score, no
+   streak, nothing owed if a week is missed — the
+   next week simply brings its own. Kid glosses are
+   plain renderings of the hinge definitions already
+   in data/doctrine.js, and each picture-word line
+   is tied to that word's root gloss there; the card
+   labels the picture a remembering help, never
+   Scripture. Verse references are stored, text is
+   resolved exact from the bundled BSB at runtime,
+   never retyped. */
+function kidWeekNumber(date) {
+  const d = date || new Date();
+  const mondayOffset = (d.getDay() + 6) % 7;
+  return Math.floor((dayNumberOf(d) - mondayOffset) / 7);
+}
+const KID_TREASURE_GLOSSES = {
+  covenant: {
+    kid: "God makes a strong promise and keeps it.",
+    picture: "berit — a promise God holds tight."
+  },
+  atonement: {
+    kid: "God covers sin so people can come near Him.",
+    picture: "kaphar — a covering put over sin."
+  },
+  righteousness: {
+    kid: "Being right with God, and living right.",
+    picture: "tsedaqah — rightness, standing right."
+  },
+  grace: {
+    kid: "God gives good favor freely. We do not earn it.",
+    picture: "chen — favor given as a gift."
+  },
+  faith: {
+    kid: "Trusting God and taking Him at His word.",
+    picture: "'emunah — firm trust that holds on."
+  },
+  repentance: {
+    kid: "Turning around — away from sin, back to God.",
+    picture: "shuv — turn and come back."
+  },
+  redemption: {
+    kid: "God buys people back and sets them free.",
+    picture: "ge'ullah — bought back and set free."
+  },
+  sanctification: {
+    kid: "God sets people apart for Himself and makes them holy.",
+    picture: "qadash — set apart for God."
+  },
+  justification: {
+    kid: "God says a person is right with Him.",
+    picture: "tsadaq — God's right verdict."
+  },
+  resurrection: {
+    kid: "Rising from the dead to life again.",
+    picture: "anastasis — standing up again."
+  },
+  kingdom: {
+    kid: "God rules as King over His people.",
+    picture: "malkuth — God's reign."
+  },
+  glory: {
+    kid: "God's great splendor — His presence made known.",
+    picture: "kavod — glory with real weight."
+  },
+  mercy: {
+    kid: "God is kind and helps people who need Him.",
+    picture: "chesed — steady love that keeps its word."
+  },
+  truth: {
+    kid: "What is real and can be trusted. God does not lie.",
+    picture: "'emet — truth that stands firm."
+  },
+  Spirit: {
+    kid: "God's own breath and presence at work.",
+    picture: "ruach — breath and wind."
+  },
+  law: {
+    kid: "God's teaching for how His people live.",
+    picture: "torah — teaching that shows the way."
+  },
+  sin: {
+    kid: "Missing God's mark and going against His way.",
+    picture: "hamartia — missing the mark."
+  },
+  sacrifice: {
+    kid: "Giving something valuable to God.",
+    picture: "zebach — an offering given to God."
+  },
+  blessing: {
+    kid: "God speaks and gives good favor.",
+    picture: "berakhah — a good word and gift from God."
+  },
+  holiness: {
+    kid: "Set apart and pure, belonging to God.",
+    picture: "qodesh — belonging to God, set apart."
+  }
+};
+function kidTreasureWord(date) {
+  const words = hingeWords();
+  if (!words.length) return null;
+  const n = kidWeekNumber(date);
+  return words[((n % words.length) + words.length) %
+    words.length];
+}
+/* Short verses to carry, by reference only. Each is
+   a complete, short BSB verse a kid can hold in the
+   heart; the text itself resolves from the bundle. */
+const KID_CARRY_VERSES = [
+  { book: "Genesis", ch: 1, v: 1 },
+  { book: "Psalm", ch: 56, v: 3 },
+  { book: "Psalm", ch: 118, v: 24 },
+  { book: "Psalm", ch: 119, v: 105 },
+  { book: "Psalm", ch: 121, v: 2 },
+  { book: "1 Chronicles", ch: 16, v: 34 },
+  { book: "Matthew", ch: 5, v: 14 },
+  { book: "Matthew", ch: 11, v: 28 },
+  { book: "John", ch: 1, v: 1 },
+  { book: "Philippians", ch: 4, v: 13 },
+  { book: "1 Peter", ch: 5, v: 7 },
+  { book: "1 John", ch: 4, v: 19 }
+];
+function kidCarryVerse(date) {
+  const n = kidWeekNumber(date);
+  return KID_CARRY_VERSES[
+    ((n % KID_CARRY_VERSES.length) +
+      KID_CARRY_VERSES.length) % KID_CARRY_VERSES.length];
+}
+let kidCarryToken = 0;
+function speakKidCarryVerse(text, status) {
+  if (!listenSupported || !text) return;
+  if (listen.mode === "playing" || listen.mode === "paused") {
+    stopListen();
+  }
+  const token = ++kidCarryToken;
+  let utt;
+  try {
+    utt = new window.SpeechSynthesisUtterance(text);
+  } catch (e) {
+    if (status) {
+      status.textContent =
+        "Listen could not start here — reading still works.";
+    }
+    return;
+  }
+  utt.rate = LISTEN_RATES[listenSpeed];
+  utt.lang = navigator.language || "en-US";
+  utt.onend = () => {
+    if (token !== kidCarryToken || !status) return;
+    status.textContent =
+      "You heard it. Tap Listen again anytime.";
+  };
+  utt.onerror = event => {
+    if (token !== kidCarryToken || !status) return;
+    const err = event && event.error;
+    if (err === "interrupted" || err === "canceled") return;
+    status.textContent =
+      "Listen stopped — tap Listen again to try once more.";
+  };
+  try {
+    window.speechSynthesis.cancel();
+    window.speechSynthesis.speak(utt);
+    if (status) status.textContent = "Listening…";
+  } catch (e) {
+    if (status) {
+      status.textContent =
+        "Listen could not start here — reading still works.";
+    }
+  }
+}
+function paintKidStudyCards() {
+  const box = $("kidStudyCards");
+  if (!box) return;
+  box.innerHTML = "";
+  const show = diveMode === "kid";
+  box.classList.toggle("hidden", !show);
+  if (!show) return;
+
+  /* Word treasure: this week's hinge word. */
+  const item = kidTreasureWord();
+  if (item) {
+    const gloss = KID_TREASURE_GLOSSES[item.word] || {
+      kid: item.def, picture: ""
+    };
+    const card = document.createElement("section");
+    card.className = "kid-card kid-treasure-card";
+    card.setAttribute("aria-label",
+      "Word treasure this week: " + item.word);
+    const head = document.createElement("p");
+    head.className = "kid-card-head";
+    head.textContent = "★ Word treasure this week";
+    const word = document.createElement("p");
+    word.className = "kid-treasure-word";
+    word.textContent = item.word;
+    const kid = document.createElement("p");
+    kid.className = "kid-treasure-kid";
+    kid.textContent = gloss.kid;
+    card.append(head, word, kid);
+    if (gloss.picture) {
+      const picture = document.createElement("p");
+      picture.className = "kid-treasure-picture";
+      const label = document.createElement("strong");
+      label.textContent = "Picture word: ";
+      picture.append(label,
+        document.createTextNode(gloss.picture));
+      card.appendChild(picture);
+    }
+    const note = document.createElement("p");
+    note.className = "note kid-card-note";
+    note.textContent = "The picture word is a help for " +
+      "remembering — not Scripture.";
+    const dig = document.createElement("button");
+    dig.type = "button";
+    dig.className = "btn primary kid-card-btn kid-treasure-dig";
+    dig.textContent = "Dig into “" + item.word + "” →";
+    dig.setAttribute("aria-label",
+      "Dig into this week's treasure word, " + item.word);
+    dig.addEventListener("click", () => openHingeDive(item));
+    card.append(note, dig);
+    box.appendChild(card);
+  }
+
+  /* Verse to carry: this week's short verse, big
+     print, exact BSB resolved from the bundle. */
+  const ref = kidCarryVerse();
+  const idx = BOOKMETA.findIndex(b => b.name === ref.book);
+  const refLabel = ref.book + " " + ref.ch + ":" + ref.v;
+  const card = document.createElement("section");
+  card.className = "kid-card kid-carry-card";
+  card.setAttribute("aria-label",
+    "Verse to carry this week: " + refLabel);
+  const head = document.createElement("p");
+  head.className = "kid-card-head";
+  head.textContent = "Verse to carry this week";
+  const verse = document.createElement("p");
+  verse.className = "kid-carry-verse";
+  verse.textContent = "Loading verse…";
+  const cite = document.createElement("p");
+  cite.className = "kid-carry-ref";
+  cite.textContent = "— " + refLabel + " (BSB)";
+  const note = document.createElement("p");
+  note.className = "note kid-card-note";
+  note.textContent = "Carry it in your heart this week. " +
+    "No test and no streak — just hear it again when you like.";
+  const actions = document.createElement("div");
+  actions.className = "kid-card-actions";
+  const status = document.createElement("p");
+  status.className = "note kid-carry-status";
+  status.setAttribute("role", "status");
+  let carryText = "";
+  if (listenSupported) {
+    const listenBtn = document.createElement("button");
+    listenBtn.type = "button";
+    listenBtn.className = "btn primary kid-card-btn kid-carry-listen";
+    listenBtn.textContent = "▶ Listen again";
+    listenBtn.setAttribute("aria-label",
+      "Listen to " + refLabel + " read aloud again");
+    listenBtn.addEventListener("click", () => {
+      if (!carryText) {
+        status.textContent =
+          "The verse is still loading — try again in a moment.";
+        return;
+      }
+      speakKidCarryVerse(carryText, status);
+    });
+    actions.appendChild(listenBtn);
+  }
+  const readBtn = document.createElement("button");
+  readBtn.type = "button";
+  readBtn.className = "btn kid-card-btn kid-carry-read";
+  readBtn.textContent = "Read it →";
+  readBtn.setAttribute("aria-label",
+    "Read " + refLabel + " in the reader");
+  readBtn.addEventListener("click", () => {
+    if (idx < 0) return;
+    jumpToRef([idx, ref.ch, ref.v], {
+      returnLabel: "Study — Verse to carry",
+      returnAction: () => showView("study")
+    });
+  });
+  actions.appendChild(readBtn);
+  card.append(head, verse, cite, note, actions, status);
+  box.appendChild(card);
+  if (idx >= 0) {
+    ensureBook(idx).then(() => {
+      const text = verseTextAt(idx, ref.ch, ref.v);
+      if (typeof text === "string" && text) {
+        carryText = text;
+        verse.textContent = text;
+      } else {
+        verse.textContent =
+          "Verse text could not be loaded.";
+      }
+    }).catch(() => {
+      verse.textContent = "Verse text could not be loaded — " +
+        "check the connection; Read it still tries.";
+    });
+  }
+
+  /* One quiet road to Draw or tell in the Journal. */
+  const drawBtn = document.createElement("button");
+  drawBtn.type = "button";
+  drawBtn.className = "btn kid-card-btn kid-draw-link";
+  drawBtn.textContent = "Draw or tell in Journal →";
+  drawBtn.setAttribute("aria-label",
+    "Open the Journal to draw what you heard or tell " +
+    "the story back");
+  drawBtn.addEventListener("click", () => {
+    showView("journal");
+    paintKidDrawTell();
+    const first = document.querySelector(
+      "#kidDrawTell .kid-draw-btn");
+    if (first) first.focus();
+  });
+  box.appendChild(drawBtn);
+}
+
+/* Draw or tell: an optional Kid journal prompt. The
+   drawing lives on paper; the journal keeps the
+   kid's own words about it, or the story told back
+   in their own words — a retelling, labeled as
+   theirs, never Scripture. Speak note is the voice
+   road where the browser offers it; typing always
+   works. Saving is the Journal's own Save entry. */
+let kidDrawTellStatus = "";
+function paintKidDrawTell() {
+  const box = $("kidDrawTell");
+  if (!box) return;
+  box.innerHTML = "";
+  const show = diveMode === "kid";
+  box.classList.toggle("hidden", !show);
+  if (!show) return;
+  const head = document.createElement("p");
+  head.className = "kid-card-head";
+  head.textContent = "Draw or tell";
+  const line = document.createElement("p");
+  line.className = "kid-draw-line";
+  line.textContent = "Draw what you heard on paper, or " +
+    "tell the story back in your own words. Your " +
+    "retelling is yours — not Scripture.";
+  const actions = document.createElement("div");
+  actions.className = "kid-card-actions";
+  const draw = document.createElement("button");
+  draw.type = "button";
+  draw.className = "btn kid-card-btn kid-draw-btn";
+  draw.textContent = "Draw what you heard";
+  draw.setAttribute("aria-label",
+    "Draw what you heard, then write about your drawing");
+  draw.addEventListener("click", () => startKidDrawTell("draw"));
+  const tell = document.createElement("button");
+  tell.type = "button";
+  tell.className = "btn kid-card-btn kid-tell-btn";
+  tell.textContent = "Tell the story back";
+  tell.setAttribute("aria-label",
+    "Tell the story back in your own words");
+  tell.addEventListener("click", () => startKidDrawTell("tell"));
+  actions.append(draw, tell);
+  const status = document.createElement("p");
+  status.className = "note kid-draw-status";
+  status.setAttribute("role", "status");
+  status.textContent = kidDrawTellStatus;
+  box.append(head, line, actions, status);
+}
+function startKidDrawTell(kind) {
+  if (!els.journalText) return;
+  setJournalMode("note");
+  const heading = kind === "draw"
+    ? "Draw what you heard " + readingPlaceRef() +
+      "\nMy drawing shows: "
+    : "Tell the story back " + readingPlaceRef() +
+      "\nIn my own words: ";
+  const current = els.journalText.value || "";
+  if (!current.includes(heading.split("\n")[0])) {
+    els.journalText.value = current.trim()
+      ? current.replace(/\s+$/, "") + "\n\n" + heading
+      : heading;
+    els.journalText.dispatchEvent(
+      new Event("input", { bubbles: true }));
+  }
+  const voiceReady = els.journalVoice &&
+    !els.journalVoice.classList.contains("hidden");
+  kidDrawTellStatus = kind === "draw"
+    ? "Draw on paper if you like. Then write what you " +
+      "drew below and tap Save entry."
+    : voiceReady
+      ? "Tap 🎙 Speak note below and tell it, or type. " +
+        "Then tap Save entry."
+      : "Type the story in your own words below, then " +
+        "tap Save entry.";
+  paintKidDrawTell();
+  if (kind === "tell" && voiceReady) {
+    els.journalVoice.focus();
+  } else {
+    els.journalText.focus();
+    const end = els.journalText.value.length;
+    try { els.journalText.setSelectionRange(end, end); }
+    catch (e) { /* focus alone still lands the kid right */ }
+  }
+}
+
+/* Family trail name draft: kept while the Kid dive
+   sheet re-renders (branching to another word), so a
+   name already typed is never lost. Cleared on save. */
+let kidFamilyTrailNameDraft = "";
+
 /* Kid digging v98: Find it — a quiet word hunt in
    the Kid reader. One chapter-end card offers the
    hunt; while it runs the card sticks above the tab
@@ -5297,8 +5748,13 @@ function entryJotLine(e) {
    branched word stands in the origin verse). Append,
    never overwrite; journal text is pre-wrap, so the
    outline keeps its shape and chips round-trip. */
-function trailJotLine() {
-  const lines = ["- Study trail from @" + refText(studyOrigin)];
+function trailJotLine(familyName) {
+  /* Kid treasure v99: a kid-named family trail says
+     so in the journal outline too, name and all. */
+  const lines = [familyName
+    ? "- Family trail “" + familyName + "” from @" +
+      refText(studyOrigin)
+    : "- Study trail from @" + refText(studyOrigin)];
   studyStack.forEach((node, i) => {
     const indent = "  ".repeat(i + 1);
     if (node.type !== "entry") {
@@ -5343,16 +5799,26 @@ function trailStepRecord(node) {
       : studyOrigin.slice()
   };
 }
-function saveTrailToJournal() {
+function saveTrailToJournal(chosenName) {
   const steps = studyStack.map(trailStepRecord);
+  /* Kid treasure v99: in Kid mode the kid may name
+     the family trail; blank keeps the word names.
+     The family flag rides in the record (and so in
+     the backup) so the journal can call it ours. */
+  const clean = String(chosenName || "").trim().slice(0, 80);
   const record = {
     id: Date.now(),
-    name: steps[0].label + " \u2192 " + steps[steps.length - 1].label,
+    name: clean || (steps.length === 1
+      ? steps[0].label
+      : steps[0].label + " \u2192 " +
+        steps[steps.length - 1].label),
     date: todayLabel(),
     origin: studyOrigin.slice(),
     steps
   };
-  const entry = jotToJournal(trailJotLine());
+  if (diveMode === "kid") record.family = true;
+  const entry = jotToJournal(
+    trailJotLine(diveMode === "kid" ? record.name : ""));
   const entries = journalEntries();
   const target = entries.find(x => x.id === entry.id) || entry;
   if (!Array.isArray(target.trails)) target.trails = [];
@@ -6259,6 +6725,42 @@ function renderPanel() {
      confirmation names which shape saved. */
   const foot = document.createElement("div");
   foot.className = "panel-bridges";
+  /* Kid treasure v99: saving from a Kid dive is a
+     family trail — one word or a branched path the
+     family walked together — and the kid may name
+     it before saving. Blank keeps the word names;
+     the draft survives sheet re-renders. */
+  let familyNameInput = null;
+  if (diveMode === "kid" && studyStack.length >= 1) {
+    const wrap = document.createElement("div");
+    wrap.className = "family-trail-name";
+    const label = document.createElement("label");
+    label.className = "family-trail-label";
+    label.textContent = "Name your family trail";
+    familyNameInput = document.createElement("input");
+    familyNameInput.type = "text";
+    familyNameInput.className = "family-trail-input";
+    familyNameInput.maxLength = 80;
+    familyNameInput.autocomplete = "off";
+    familyNameInput.value = kidFamilyTrailNameDraft;
+    familyNameInput.placeholder = studyStack.length === 1
+      ? nodeLabel(studyStack[0])
+      : nodeLabel(studyStack[0]) + " \u2192 " +
+        nodeLabel(studyStack[studyStack.length - 1]);
+    familyNameInput.setAttribute("aria-label",
+      "Name your family trail. Leave it blank to keep " +
+      "the word names.");
+    familyNameInput.addEventListener("input", () => {
+      kidFamilyTrailNameDraft = familyNameInput.value;
+    });
+    label.appendChild(familyNameInput);
+    const help = document.createElement("p");
+    help.className = "note family-trail-help";
+    help.textContent = "Leave it blank and we will keep " +
+      "the word names. Then tap Save to Journal together.";
+    wrap.append(label, help);
+    foot.appendChild(wrap);
+  }
   const saveRow = bridgeRow("Save to Journal",
     "Save this word — or the whole study trail — into today's journal entry",
     "Saved to Journal ✓",
@@ -6267,9 +6769,18 @@ function renderPanel() {
   const saveBtn = saveRow.querySelector(".bridge-btn");
   const saveStatus = saveRow.querySelector(".bridge-status");
   saveBtn.addEventListener("click", () => {
-    const trail = studyStack.length >= 2;
+    const trail = studyStack.length >= 2 ||
+      diveMode === "kid";
+    let savedTrail = null;
     if (trail) {
-      saveTrailToJournal(); /* v53: text outline + trail data */
+      /* v53: text outline + trail data; v99: the kid's
+         family-trail name where one was chosen. */
+      savedTrail = saveTrailToJournal(
+        familyNameInput ? familyNameInput.value : "");
+      if (familyNameInput) {
+        kidFamilyTrailNameDraft = "";
+        familyNameInput.value = "";
+      }
     } else if (node.type === "entry") {
       jotToJournal(entryJotLine(byId[node.id]));
     } else {
@@ -6278,8 +6789,10 @@ function renderPanel() {
     }
     const taps = Number(saveBtn.dataset.taps || 0);
     /* Focused deep dive v64: subtle exact feedback. */
-    saveStatus.textContent = "Saved to Journal ✓" +
-      (taps > 1 ? " (again)" : "");
+    saveStatus.textContent = savedTrail && savedTrail.family
+      ? "Saved our family trail “" + savedTrail.name + "” ✓" +
+        (taps > 1 ? " (again)" : "")
+      : "Saved to Journal ✓" + (taps > 1 ? " (again)" : "");
     if (walk && ((walk.mode === "light" && walk.step === 5) ||
         (walk.mode === "heavy" && walk.step === 4))) {
       walk.step += 1;
@@ -8831,6 +9344,9 @@ function renderJournal() {
     els.journalTodayLabel.textContent = "Today · " + todayLabel();
   }
   paintJournalPrompt();
+  /* Kid treasure v99: Draw or tell stands with the
+     canvas in Kid mode only. */
+  if (typeof paintKidDrawTell === "function") paintKidDrawTell();
   els.journalRef.textContent = "Reading: " + BOOKMETA[bookIdx].name + " " + chapter +
     " (entries note the chapter). Tap @verse, or type @ or a reference like Rom 8:4 — saving turns it into a tappable verse link.";
   if (journalMode === "note" && els.journalText) {
@@ -8988,13 +9504,20 @@ function renderJournal() {
         row.className = "trail-thread-row";
         const name = document.createElement("span");
         name.className = "trail-thread-name";
-        name.textContent = "Study trail: " + (trail.name || "Saved trail");
+        /* Kid treasure v99: a family trail keeps its
+           kid-chosen name and its family label in any
+           mode, so parent and kid find it together. */
+        name.textContent = (trail.family
+          ? "Family trail: " : "Study trail: ") +
+          (trail.name || "Saved trail");
         const reopen = document.createElement("button");
         reopen.type = "button";
         reopen.className = "btn trail-reopen-btn";
-        reopen.textContent = "Reopen trail";
+        reopen.textContent = trail.family
+          ? "Open our trail" : "Reopen trail";
         reopen.setAttribute("aria-label",
-          "Reopen study trail " + (trail.name || "") +
+          (trail.family ? "Open our family trail " :
+            "Reopen study trail ") + (trail.name || "") +
           " and keep branching");
         reopen.addEventListener("click", () => reopenTrail(trail));
         const rename = document.createElement("button");
@@ -11107,6 +11630,11 @@ function validateBackupData(data) {
           if ("name" in t && typeof t.name !== "string") {
             return bad("journal");
           }
+          /* Kid treasure v99: the family-trail flag
+             rides the backup, validated like the name. */
+          if ("family" in t && typeof t.family !== "boolean") {
+            return bad("journal");
+          }
         }
       }
     }
@@ -11466,7 +11994,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-kid-digging-v98";
+const OFFLINE_CACHE = "radar-kid-treasure-v99";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
