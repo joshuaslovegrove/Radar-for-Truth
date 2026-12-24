@@ -171,7 +171,11 @@
         definition first, the Hebrew or Greek root with its certainty
         label, the first mention in the Bible, and one Old Testament
         and one New Testament anchor. Tap a word to dig.</p>
-      <div id="doctrineWords" class="doctrine-words" role="group" aria-label="Words doctrine hangs on"></div>
+      <button id="doctrineWordsFold" class="fold-head" type="button"
+        aria-expanded="false" aria-controls="doctrineWordsBody">▸ The 20 words — tap to open</button>
+      <div id="doctrineWordsBody">
+        <div id="doctrineWords" class="doctrine-words" role="group" aria-label="Words doctrine hangs on"></div>
+      </div>
       <div id="doctrineWordDetail"></div>
     </div>
   </section>
@@ -264,6 +268,13 @@
         Piece 6 was <strong>Personal Foundations</strong>: ten worksheets
         that make a person dig. Piece 7 is the <strong>Psalm 119
         book</strong>: Joshua's stanza study, built in.</p>
+      <p><strong>Sections fold like a contents list:</strong> tap a
+        heading with ▸ to open that section, tap it again to close
+        it. The page remembers what you left open.</p>
+      <div class="fold-controls">
+        <button id="howtoOpenAll" class="btn" type="button">Open all sections</button>
+        <button id="howtoCloseAll" class="btn" type="button">Close all sections</button>
+      </div>
       <h3>Psalm 119 book</h3>
       <ul>
         <li>The <strong>Psalm 119</strong> tab holds the book in
@@ -477,7 +488,7 @@
 </aside>
 
 <footer>
-  <p>Radar for Truth — solo study edition (integrity fixes v13).
+  <p>Radar for Truth — solo study edition (folding sections v14).
      BSB text public domain. Strong's (1894/1890) public domain.
      Alignment: STEPBible TAHOT/TAGNT, CC BY 4.0.
      Your journal and place stay on this device.</p>

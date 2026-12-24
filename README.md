@@ -149,9 +149,18 @@ Library live in the household version.
    export line removed; offline claims stated plainly;
    inline tap targets raised to 48px hit height without
    changing the reading flow; 192/512 PNG icons generated
-   from the SVG and listed in the manifest for the install
-   prompt (files upload pending — the GitHub connector
-   cannot push binary files; the SVG icon serves meanwhile).
+   from the SVG, listed in the manifest, and uploaded to
+   the repo for the install prompt. Folding sections v14
+   (Dec 23, 2026, Joshua's word: "simplify some of the
+   scrolling especially in places like How to use. Kinda
+   like content menu" — "sections fold, words stay"): How
+   to Use sections, the Doctrine hinge-word list, and
+   journal entries fold under big heading rows (arrow +
+   words), state remembered on device; Open all / Close
+   all on How to Use. Scripture never folds and tappable
+   words stay tappable. Foundations and Psalm 119 lists
+   already read as contents pages with progress/place
+   visible, so they deliberately do not fold.
 8. How to Use, offline, journal export/import
 9. GitHub Pages live; test on a real phone
 10. Android wrapper (APK), signed, direct share

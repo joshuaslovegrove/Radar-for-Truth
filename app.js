@@ -25,6 +25,15 @@
    everywhere (Genesis 47:26; "laws" Genesis 26:5). Panel counts
    name their English forms. Inline tap targets raised to 48px
    hit height without changing the reading flow.
+   Folding sections v14 (Joshua, Dec 23 2026: "simplify some
+   of the scrolling especially in places like How to use.
+   Kinda like content menu" — "sections fold, words stay"):
+   How to Use sections, the Doctrine hinge-word list, and
+   journal entries fold under big heading rows (arrow + words);
+   state remembered on device. Scripture never folds and
+   tappable words stay tappable. Foundations and Psalm 119
+   lists already read as contents pages with progress/place
+   visible, so they deliberately do not fold.
    Static, no server. Books and traced lexicons load on demand
    and cache on the device. Journal + place + theme in localStorage. */
 
@@ -209,6 +218,119 @@ function showView(view) {
 document.querySelectorAll(".tab").forEach(tab => {
   tab.addEventListener("click", () => showView(tab.dataset.view));
 });
+
+/* ---------- folding sections (v14) ----------
+   Joshua, Dec 23 2026: "simplify some of the scrolling
+   especially in places like How to use. Kinda like content
+   menu." Then: "Build it — sections fold, words stay."
+   Long content folds under big heading rows: "▸ Reading
+   plans — tap to open" closed, "▾ Reading plans — tap to
+   close" open. Arrow + words, never color alone; rows are
+   64px. Folding hides, never removes — content stays in the
+   page, search is unaffected, and every tappable word stays
+   tappable. Open/closed state is remembered on this device
+   per section. Scripture text never folds.
+   Where it applies: every How to Use section; the Doctrine
+   20 hinge words under their heading (the five lines stay
+   visible — they are the anchor; an opened word's detail
+   stays below the fold so Read/Back never lose it); journal
+   entries, one fold each, writing box always visible.
+   Deliberately not folded: Foundations worksheet list and
+   Psalm 119 section picker already read as contents pages
+   and carry progress/place words that must stay visible;
+   Psalm 119 study text and reader verses are Scripture and
+   study — they do not fold. */
+function foldMap(key) {
+  const m = store.get(key, {});
+  return (m && typeof m === "object" && !Array.isArray(m)) ? m : {};
+}
+function foldIsOpen(key, id, fallback) {
+  const m = foldMap(key);
+  return Object.prototype.hasOwnProperty.call(m, id) ? !!m[id] : !!fallback;
+}
+function foldSet(key, id, open) {
+  const m = foldMap(key);
+  m[id] = !!open;
+  store.set(key, m);
+}
+function paintFold(btn, body, label, open) {
+  btn.setAttribute("aria-expanded", open ? "true" : "false");
+  btn.textContent = (open ? "▾ " : "▸ ") + label +
+    (open ? " — tap to close" : " — tap to open");
+  btn.setAttribute("aria-label",
+    label + (open ? ", open. Tap to close." : ", closed. Tap to open."));
+  if (body) body.classList.toggle("hidden", !open);
+}
+function wireFold(btn, body, key, id, label, fallback) {
+  let open = foldIsOpen(key, id, fallback);
+  paintFold(btn, body, label, open);
+  btn.addEventListener("click", () => {
+    open = !open;
+    foldSet(key, id, open);
+    paintFold(btn, body, label, open);
+  });
+  return {
+    set(v) { open = !!v; foldSet(key, id, open); paintFold(btn, body, label, open); },
+    get open() { return open; }
+  };
+}
+/* How to Use: every h3 section folds. Default all closed, so
+   the page starts short — a contents list of headings. */
+const howtoFolds = [];
+function setupHowtoFolds() {
+  const card = document.querySelector("#view-howto .howto");
+  if (!card) return;
+  const heads = Array.from(card.querySelectorAll(":scope > h3"));
+  heads.forEach(h => {
+    const label = h.textContent.trim();
+    const id = label.toLowerCase().replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "");
+    const body = document.createElement("div");
+    body.className = "fold-body";
+    body.id = "howto-fold-" + id;
+    let n = h.nextSibling;
+    const nodes = [];
+    while (n && !(n.nodeType === 1 && n.tagName === "H3")) {
+      const next = n.nextSibling;
+      nodes.push(n);
+      n = next;
+    }
+    nodes.forEach(node => body.appendChild(node));
+    h.after(body);
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "fold-head";
+    btn.setAttribute("aria-controls", body.id);
+    h.textContent = "";
+    h.className = "fold-h";
+    h.appendChild(btn);
+    howtoFolds.push(wireFold(btn, body, "foldHowto", id, label, false));
+  });
+  const openAll = $("howtoOpenAll");
+  const closeAll = $("howtoCloseAll");
+  if (openAll) openAll.addEventListener("click",
+    () => howtoFolds.forEach(f => f.set(true)));
+  if (closeAll) closeAll.addEventListener("click",
+    () => howtoFolds.forEach(f => f.set(false)));
+}
+/* Doctrine hinge words fold under their heading. Default
+   closed: the five lines and check-in already fill the page,
+   and the note above the fold says what the words are. The
+   opened word's detail lives outside the fold, so folding
+   the list never hides a study in progress. */
+let doctrineWordsFold = null;
+function setupDoctrineWordsFold() {
+  const btn = $("doctrineWordsFold");
+  const body = $("doctrineWordsBody");
+  if (!btn || !body) return;
+  doctrineWordsFold = wireFold(btn, body, "foldDoctrine",
+    "hinge-words", "The 20 words", false);
+}
+function ensureDoctrineWordsOpen() {
+  if (doctrineWordsFold && !doctrineWordsFold.open) {
+    doctrineWordsFold.set(true);
+  }
+}
 
 /* ---------- return bar (Back to Doctrine / plans / search / journal / study) ----------
    Doctrine back fix v7 (Joshua, Dec 23 2026: "When I hit a read
@@ -1073,21 +1195,35 @@ function renderJournal() {
     els.journalList.appendChild(p);
     return;
   }
-  entries.slice().reverse().forEach(entry => {
+  /* Entries fold one by one (v14) so a long journal starts
+     short; the newest entry starts open, older ones closed,
+     and each remembers its state on this device. The writing
+     box above always stays visible. */
+  entries.slice().reverse().forEach((entry, i) => {
     const div = document.createElement("div");
     div.className = "journal-entry";
-    const meta = document.createElement("div");
-    meta.className = "meta";
-    meta.textContent = entry.date + "  ·  " + entry.ref;
+    const head = document.createElement("button");
+    head.type = "button";
+    head.className = "fold-head";
+    const bodyWrap = document.createElement("div");
+    bodyWrap.className = "fold-body";
+    bodyWrap.id = "journal-fold-" + entry.id;
+    head.setAttribute("aria-controls", bodyWrap.id);
     const body = document.createElement("p");
     appendRichText(body, entry.text, "journal", () => showView("journal"));
     const del = document.createElement("button");
     del.type = "button"; del.className = "btn"; del.textContent = "Delete entry";
     del.addEventListener("click", () => {
       store.set("journal", journalEntries().filter(x => x.id !== entry.id));
+      const m = foldMap("foldJournal");
+      delete m[String(entry.id)];
+      store.set("foldJournal", m);
       renderJournal();
     });
-    div.append(meta, body, del);
+    bodyWrap.append(body, del);
+    div.append(head, bodyWrap);
+    wireFold(head, bodyWrap, "foldJournal", String(entry.id),
+      entry.date + "  ·  " + entry.ref, i === 0);
     els.journalList.appendChild(div);
   });
 }
@@ -1480,6 +1616,9 @@ function renderDoctrineWords() {
 }
 function openDoctrineWord(word, scroll) {
   doctrineOpenWord = word;
+  /* Returning from a Read jump lands back on the word with
+     its list open, so the ✓ selected word is visible too. */
+  ensureDoctrineWordsOpen();
   renderDoctrineWords();
   const item = DOCTRINE.words.find(w => w.word === word);
   const detail = els.doctrineWordDetail;
@@ -2357,6 +2496,8 @@ function searchPsalm119Book(query) {
 }
 
 /* ---------- start ---------- */
+setupHowtoFolds();
+setupDoctrineWordsFold();
 applyTheme();
 applyFont();
 updatePickerLabels();

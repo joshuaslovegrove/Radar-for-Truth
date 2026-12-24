@@ -1,4 +1,11 @@
-/* Radar for Truth — offline cache, integrity fixes v13
+/* Radar for Truth — offline cache, folding sections v14
+   (Joshua, Dec 23 2026: "simplify some of the scrolling
+   especially in places like How to use. Kinda like content
+   menu" — "sections fold, words stay"): How to Use sections,
+   the Doctrine hinge-word list, and journal entries fold
+   under big heading rows, state remembered on device.
+   Scripture never folds; tappable words stay tappable.
+   Integrity fixes v13 history:
    (Dec 23, 2026 full audit; Joshua: "Fix the whole list"):
    standalone-word rule in search/word index/panel counts,
    panel counts name their English forms, stale journal
@@ -53,14 +60,13 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-integrity-fixes-v13";
+const CACHE = "radar-folding-sections-v14";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
-  /* icon-192.png / icon-512.png are listed in the manifest and
-     generated, but the GitHub connector cannot push binary files,
-     so they are not precached until uploaded to the repo — a 404
-     in addAll would fail the whole install. The cache-first fetch
-     rule below caches them on first load once they exist. */
+  /* icon-192.png / icon-512.png are listed in the manifest
+     and in the repo (uploaded Dec 23, 2026). They are not
+     precached; the cache-first fetch rule below caches them
+     on first load. */
   "data/bookmeta.js", "data/lexicon.js", "data/contexts.js", "data/doctrine.js",
   "data/foundations.js",
   "data/books/genesis.js"
