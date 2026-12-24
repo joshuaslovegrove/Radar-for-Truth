@@ -1,4 +1,12 @@
-/* Radar for Truth — offline cache, listen v56
+/* Radar for Truth — offline cache, note placeholder v57
+   (Joshua, Dec 24 2026, ~6:24 AM: "Inline Note Reference
+   Placeholder" / "Yes" — "@verse" insert button beside
+   every note box; typed "@" or "{{ref}}" resolves to
+   that box's context on save as a tappable @ chip;
+   literal @ never mangled; drafts unresolved until
+   save. No new files; Download All manifest stays 95
+   files, about 14 MB.)
+/* Listen v56
    (Joshua, Dec 24 2026, ~6:20 AM: "They can listen to
    it read." / "Go" — quiet ▶ Listen bar reads the
    chapter verse by verse in the phone's own voice,
@@ -327,7 +335,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-listen-v56";
+const CACHE = "radar-note-placeholder-v57";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest

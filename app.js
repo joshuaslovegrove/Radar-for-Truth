@@ -1,3 +1,15 @@
+/* Note placeholder v57 (Joshua, Dec 24 2026, ~6:24 AM:
+   "Inline Note Reference Placeholder" / "Yes"): a quiet
+   "@verse" button beside every note box (dive sheet,
+   chapter end, journal canvas) inserts the reference
+   for where the reader is, at the cursor; a typed bare
+   "@" or "{{ref}}" resolves to that box's context on
+   save as a tappable @ chip. Literal @ in prose (email-
+   like, @verse, authored @John 3:16) never mangled;
+   drafts stay unresolved until save; the sentence-
+   starter is placeholder hint text only. BSB text
+   byte-true. No new files; Download All manifest stays
+   95 files, about 14 MB. */
 /* Listen v56 (Joshua, Dec 24 2026, ~6:20 AM: "They can
    listen to it read." / "Go"): a quiet ▶ Listen bar in
    Read reads the chapter verse by verse in the phone's
@@ -883,7 +895,8 @@ const els = {};
  "checkinBridgeBtn","readWhisper","readWhisperDismiss","walkCoach","walkCoachText","walkCoachAction","walkExit","walkStart",
  "foundationsList","foundationsDetail","lemmaBody","topicsList",
  "journalFilter","journalFilterStatus","chapterNote","chapterNoteLabel",
- "chapterNoteText","chapterNoteSave","chapterNoteStatus",
+ "chapterNoteText","chapterNoteSave","chapterNoteStatus","chapterNoteRef",
+ "journalRefInsert",
  "journalTodayLabel","journalPrompt","journalPromptText",
  "journalPromptDismiss","journalVoice","journalVoiceStatus",
  "journalPromptToggle","listenBar","listenToggle","listenStop",
@@ -2615,6 +2628,64 @@ function autoAtRefs(text) {
       return refInRange(idx, ch, v, endV) ? "@" + m : m;
     });
 }
+
+/* Note placeholder v57 (Joshua, Dec 24 2026, ~6:24 AM:
+   "Inline Note Reference Placeholder" / "Yes"): every note
+   box — dive sheet, chapter end, journal canvas — gets a
+   quiet "@verse" button that inserts the reference for
+   where the reader is, at the cursor. Typing a bare "@"
+   or "{{ref}}" in the note does the same on save: it
+   resolves to that box's context (sheet = dive verse,
+   chapter end = chapter, canvas = current reading place)
+   and lands as a tappable @ chip. Conservative literal-@
+   safety: only a standalone "@" (start or after space/
+   bracket/quote, before space/punctuation/end) resolves —
+   an email-like "a@b", "@verse", or an authored "@John
+   3:16" is never touched, and v43 chip detection is
+   unchanged. Drafts keep the placeholder unresolved
+   until save; the sentence-starter hint is placeholder
+   text only, never forced into the saved note. */
+function readingPlaceRef() {
+  return "@" + refText([bookIdx, chapter, anchorVerse]);
+}
+function resolveNotePlaceholders(text, ref) {
+  const raw = String(text || "");
+  if (!ref) return raw;
+  return raw
+    .replace(/\{\{\s*ref\s*\}\}/gi, ref)
+    .replace(/(^|[\s(\["'“‘])@(?=$|[\s)\].,;:!?'"”’])/g,
+      (m, before) => before + ref);
+}
+function insertRefAtCursor(area, ref) {
+  if (!area || !ref) return;
+  const start = typeof area.selectionStart === "number"
+    ? area.selectionStart : area.value.length;
+  const end = typeof area.selectionEnd === "number"
+    ? area.selectionEnd : start;
+  const before = area.value.slice(0, start);
+  const after = area.value.slice(end);
+  const lead = before && !/[\s(\["'“‘]$/.test(before) ? " " : "";
+  const trail = after === "" ? " "
+    : /^[\s)\].,;:!?'"”’]/.test(after) ? "" : " ";
+  const inserted = lead + ref + trail;
+  area.value = before + inserted + after;
+  const cursor = start + inserted.length;
+  area.focus();
+  try { area.setSelectionRange(cursor, cursor); } catch (e) {}
+  area.dispatchEvent(new Event("input", { bubbles: true }));
+}
+function makeRefInsertButton(area, refFn) {
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "btn ref-insert-btn";
+  btn.textContent = "@verse";
+  btn.setAttribute("aria-label",
+    "Insert reference to where you are reading");
+  btn.addEventListener("click", () =>
+    insertRefAtCursor(area, refFn()));
+  return btn;
+}
+
 function appendRichText(parent, text, returnLabel, returnAction) {
   let last = 0, m;
   REF_CHIP_RE.lastIndex = 0;
@@ -2735,8 +2806,9 @@ function setCaptureDraft(key, text) {
   else delete captureDrafts[key];
   store.set("captureDrafts", captureDrafts);
 }
-function saveCaptureNote(rawText, stampLine) {
-  const text = autoAtRefs(String(rawText || "").trim());
+function saveCaptureNote(rawText, stampLine, contextRef) {
+  const text = autoAtRefs(resolveNotePlaceholders(
+    String(rawText || "").trim(), contextRef));
   if (!text) return false;
   jotToJournal(stampLine(text));
   return true;
@@ -2760,7 +2832,10 @@ function buildSheetCapture() {
   const area = document.createElement("textarea");
   area.rows = 2;
   area.className = "capture-text";
-  area.placeholder = "Write a thought — it saves to today's journal.";
+  const contextRef = origin ? "@" + refText(origin)
+    : readingPlaceRef();
+  area.placeholder = "At " + contextRef +
+    ", I notice… (type @ for the reference)";
   area.setAttribute("aria-label",
     "Note on this word, saved to today's journal");
   area.value = captureDraft(key);
@@ -2784,7 +2859,7 @@ function buildSheetCapture() {
         BOOKMETA[origin[0]].name + " " + origin[1]
       : chapterStamp();
     if (!saveCaptureNote(area.value,
-        text => stamp + " — " + text)) {
+        text => stamp + " — " + text, contextRef)) {
       status.textContent = "Write something first — even one line.";
       area.focus();
       return;
@@ -2793,7 +2868,9 @@ function buildSheetCapture() {
     setCaptureDraft(key, "");
     status.textContent = "Saved in today's journal ✓";
   });
-  actions.append(saveBtn, status);
+  actions.append(
+    makeRefInsertButton(area, () => contextRef),
+    saveBtn, status);
   wrap.append(label, area, actions);
   return wrap;
 }
@@ -2817,6 +2894,10 @@ function paintChapterNote() {
     els.chapterNoteLabel.innerHTML =
       "<strong>Note — " + chapterStamp() + "</strong>";
   }
+  if (els.chapterNoteText) {
+    els.chapterNoteText.placeholder = "At @" + chapterStamp() +
+      ", I notice… (type @ for the reference)";
+  }
   if (chapterNoteKey !== key) {
     chapterNoteKey = key;
     if (els.chapterNoteText) {
@@ -2836,7 +2917,7 @@ if (els.chapterNoteSave) {
   els.chapterNoteSave.addEventListener("click", () => {
     const stamp = chapterStamp();
     if (!saveCaptureNote(els.chapterNoteText.value,
-        text => stamp + " — " + text)) {
+        text => stamp + " — " + text, "@" + stamp)) {
       els.chapterNoteStatus.textContent =
         "Write something first — even one line.";
       els.chapterNoteText.focus();
@@ -2847,6 +2928,17 @@ if (els.chapterNoteSave) {
     els.chapterNoteStatus.textContent =
       "Saved in today's journal ✓";
   });
+}
+/* Note placeholder v57: chapter-end and journal-canvas
+   "@verse" insert buttons (the sheet builds its own). */
+if (els.chapterNoteRef && els.chapterNoteText) {
+  els.chapterNoteRef.addEventListener("click", () =>
+    insertRefAtCursor(els.chapterNoteText,
+      "@" + chapterStamp()));
+}
+if (els.journalRefInsert && els.journalText) {
+  els.journalRefInsert.addEventListener("click", () =>
+    insertRefAtCursor(els.journalText, readingPlaceRef()));
 }
 /* Listen v56 (Joshua, Dec 24 2026, ~6:20 AM: "They can
    listen to it read." / "Go"): read-aloud for eye rest.
@@ -5380,7 +5472,12 @@ function renderJournal() {
   }
   paintJournalPrompt();
   els.journalRef.textContent = "Reading: " + BOOKMETA[bookIdx].name + " " + chapter +
-    " (entries note the chapter). Type a reference like Rom 8:4 — saving turns it into a tappable @ chip.";
+    " (entries note the chapter). Tap @verse, or type @ or a reference like Rom 8:4 — saving turns it into a tappable @ chip.";
+  if (journalMode === "note" && els.journalText) {
+    els.journalText.placeholder = "At " + readingPlaceRef() +
+      ", I notice… (type @ for the reference). " +
+      "Saved on this device only.";
+  }
   const state = journalState();
   const allEntries = state.entries;
   const entries = allEntries.filter(e => journalEntryMatches(e, journalFilter));
@@ -5642,7 +5739,8 @@ function setJournalMode(mode) {
     ? "Where did the teaching meet your day — which line held you, " +
       "what you noticed? Grace, no streaks. Saves under Daily " +
       "check-in in today's entry."
-    : "What did you notice? What will you dig into? " +
+    : "At " + readingPlaceRef() +
+      ", I notice… (type @ for the reference). " +
       "Saved on this device only.";
   if (els.journalSave) {
     els.journalSave.textContent = checkin ? "Save check-in" : "Save entry";
@@ -5666,7 +5764,8 @@ $("journalSave").addEventListener("click", () => {
   if (!rawText) { els.journalStatus.textContent = "Write something first — even one line."; return; }
   /* Smart save v43: typed references (John 3:16, Rom 8:4)
      become tappable @ chips on save — no "@" to type. */
-  const text = autoAtRefs(rawText);
+  const text = autoAtRefs(resolveNotePlaceholders(
+    rawText, readingPlaceRef()));
   const chipped = (text !== rawText
     ? " References became tappable @ chips." : "") +
     (wasDamaged

@@ -1345,6 +1345,9 @@ button, summary, a, input, select, textarea, label{
   margin-top:8px;
 }
 .capture-save{min-height:48px; min-width:48px; padding:10px 18px}
+/* Note placeholder v57: quiet "@verse" insert beside every
+   note box — words+symbol, 48px target, no extra chrome. */
+.ref-insert-btn{min-height:48px; min-width:48px; padding:10px 14px}
 .capture-status{margin:0}
 .sheet-capture{
   flex:1 1 100%; border-top:1px solid var(--border);

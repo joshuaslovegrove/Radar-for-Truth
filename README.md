@@ -844,8 +844,23 @@ Library live in the household version.
     quality and lock-screen playback are the phone's;
     BSB text byte-true. No new files; Download All
     manifest stays 95 files, about 14 MB.
-48. GitHub Pages live; test on a real phone
-49. Android wrapper (APK), signed, direct share
+48. Note placeholder v57 (Dec 24, 2026, Joshua's go:
+    "Inline Note Reference Placeholder" / "Yes"). A quiet
+    "@verse" button beside every note box — dive sheet,
+    chapter end, journal canvas — inserts the reference
+    for where the reader is, at the cursor. Typing a bare
+    "@" or "{{ref}}" in a note resolves on save to that
+    box's context (dive verse, chapter, or current
+    reading place) as a tappable @ chip. Literal @ in
+    prose — email-like text, "@verse", an authored
+    "@John 3:16" — is never mangled; drafts keep the
+    placeholder unresolved until save; the sentence-
+    starter ("At @Genesis 1:1, I notice…") is placeholder
+    hint text only, never forced into the saved note.
+    BSB text byte-true. No new files; Download All
+    manifest stays 95 files, about 14 MB.
+49. GitHub Pages live; test on a real phone
+50. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.
