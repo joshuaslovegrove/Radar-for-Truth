@@ -1,4 +1,10 @@
-/* Radar for Truth — offline cache, page flip v34
+/* Radar for Truth — offline cache, header pill v35
+   (Joshua, Dec 24 2026, 3:08 AM: "Unified Book/Chapter
+   Header Pill + Type-to-Filter Box" — one pill names the
+   place ("Genesis 1 ▾"), type-to-filter narrows the books
+   by name/abbreviation, typed references go straight there.
+   No new files; Download All manifest stays 93 files.)
+   Page flip v34 history:
    (Joshua, Dec 24 2026, 3:00 AM: optional Pagination /
    Page-Flip mode — Reading: Scroll | Pages beside Study
    marks, Scroll default, Pages remembered and carried in
@@ -180,7 +186,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-page-flip-v34";
+const CACHE = "radar-header-pill-v35";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest

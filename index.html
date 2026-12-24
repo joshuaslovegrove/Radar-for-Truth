@@ -43,11 +43,9 @@
 <main>
   <section id="view-read" class="view">
     <div class="picker card">
-      <p id="nowReading" class="now-reading" role="status"></p>
-      <button id="bookPickerBtn" class="btn primary picker-btn" type="button"
-        aria-haspopup="true" aria-expanded="false">Book: Genesis — tap to choose</button>
-      <button id="chapterPickerBtn" class="btn picker-btn" type="button"
-        aria-haspopup="true" aria-expanded="false">Chapter: 1 — tap to choose</button>
+      <button id="placePillBtn" class="btn primary place-pill" type="button"
+        aria-haspopup="true" aria-expanded="false"
+        aria-label="Now reading Genesis chapter 1. Tap to choose a book and chapter.">Genesis 1 ▾</button>
       <div class="chapter-nav">
         <button id="prevChapter" class="btn" type="button">← Prev</button>
         <button id="nextChapter" class="btn" type="button">Next →</button>
@@ -57,6 +55,15 @@
 
     <div id="pickerPanel" class="card picker-panel hidden" role="dialog" aria-label="Choose book and chapter">
       <h2 id="pickerTitle">Choose a book</h2>
+      <form id="pickerFilterForm" class="picker-filter-form">
+        <label for="pickerFilterInput"><strong>Type a book or reference</strong></label>
+        <div class="search-row picker-filter-row">
+          <input id="pickerFilterInput" type="search" autocomplete="off"
+            enterkeyhint="go" placeholder="Type a book… (gen, 1 cor, Ps 23:1)">
+          <button id="pickerGoBtn" class="btn primary" type="submit">Go</button>
+        </div>
+        <p id="pickerFilterStatus" class="note" role="status"></p>
+      </form>
       <div class="picker-form-switch" role="group" aria-label="Picker form: list or grid">
         <span id="pickerFormLabel" class="picker-form-label">Books shown as:</span>
         <button id="pickerFormList" class="btn form-btn" type="button" aria-pressed="false">List</button>
@@ -65,7 +72,7 @@
       <div id="pickerBody"></div>
       <div class="chapter-nav picker-actions">
         <button id="pickerBack" class="btn hidden" type="button">← Back to books</button>
-        <button id="pickerCancel" class="btn" type="button">Cancel — keep reading</button>
+        <button id="pickerCancel" class="btn" type="button">✕ Close — keep my place</button>
       </div>
     </div>
 
@@ -433,10 +440,19 @@
       </ul>
 <h4>Reading</h4>
       <ul>
-        <li>Tap <strong>Book</strong> at the top.</li>
+        <li>The pill at the top of <strong>Read</strong> names your
+          place — <strong>Genesis 1 ▾</strong>. Tap it to choose
+          a book and chapter.</li>
         <li>Tap a book, then tap a chapter number.</li>
-        <li>Or tap <strong>Chapter</strong> to jump within the book
-          you are reading.</li>
+        <li>Or type in the <strong>Type a book…</strong> box:
+          a name or short form like <strong>gen</strong>,
+          <strong>1 cor</strong>, or <strong>ps</strong> narrows
+          the books as you type.</li>
+        <li>Type a reference like <strong>John 3</strong> or
+          <strong>Ps 23:1</strong> and tap <strong>Go</strong>
+          to land straight there.</li>
+        <li><strong>✕ Close — keep my place</strong> shuts the
+          picker without moving you.</li>
         <li>Nothing is disabled: all 66 books, every chapter.</li>
         <li><strong>Prev</strong> and <strong>Next</strong> walk across
           book boundaries.</li>
@@ -976,7 +992,7 @@
 </aside>
 
 <footer>
-  <p>Radar for Truth — solo study edition (page flip v34).
+  <p>Radar for Truth — solo study edition (header pill v35).
      BSB text public domain. Strong's (1894/1890) public domain.
      Senses: BDB (1906) / Abbott-Smith (1922), public domain.
      Alignment: STEPBible TAHOT/TAGNT, CC BY 4.0.

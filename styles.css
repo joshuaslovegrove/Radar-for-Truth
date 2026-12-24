@@ -82,6 +82,20 @@ main{max-width:900px; margin:0 auto; padding:0 16px 40px}
 .picker{display:flex; flex-direction:column; gap:10px; align-items:stretch}
 .now-reading{font-weight:bold; font-size:1.05em; margin:0}
 .picker-btn{width:100%; min-height:60px; font-size:1em; text-align:left; padding:14px 18px}
+/* Header pill v35: one pill names the place; type-to-filter
+   box at the top of the picker. Big targets, words not color. */
+.place-pill{
+  width:100%; min-height:64px; border-radius:999px;
+  font-size:1.15em; font-weight:bold; text-align:center;
+  padding:14px 22px;
+}
+.picker-filter-form{margin:10px 0 4px}
+.picker-filter-form label{font-size:.95em}
+.picker-filter-row{margin:6px 0 2px}
+.picker-filter-row input{min-height:56px}
+.picker-filter-row .btn{min-height:56px; min-width:84px; font-weight:bold}
+#pickerFilterStatus{margin:4px 0 0; min-height:1.2em}
+.picker-none{margin:14px 0 4px}
 .picker-panel h2{margin:0 0 8px; font-size:1.25em}
 .picker-form-switch{
   display:flex; flex-wrap:wrap; gap:8px; align-items:center;

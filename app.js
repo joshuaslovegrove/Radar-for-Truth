@@ -225,6 +225,14 @@
    cleanly; saved place remembers chapter + page (place.page,
    anchor verse first on the page); a text-size change reflows
    keeping the verse anchor. Calm instant turn, no animation.
+   Header pill v35 (Joshua, Dec 24 2026, 3:08 AM: "Unified
+   Book/Chapter Header Pill + Type-to-Filter Box"): one pill
+   at the top of Read names the place ("Genesis 1 ▾") and
+   opens the picker; a type-to-filter box narrows the books
+   as he types (name or abbreviation — gen, 1 cor, ps), and
+   a typed reference ("John 3", "Ps 23:1") goes straight
+   there with the same parsing as search. Book grid/list and
+   chapter grid unchanged; ✕ Close keeps the place.
    Static, no server. Books and traced lexicons load on demand
    and cache on the device. Journal + place + theme in localStorage. */
 
@@ -371,9 +379,9 @@ let planContext = null; /* {days, day} while reading a plan portion (v29) */
 
 const $ = id => document.getElementById(id);
 const els = {};
-["bookPickerBtn","chapterPickerBtn","pickerPanel","pickerTitle","pickerBody",
+["placePillBtn","pickerPanel","pickerTitle","pickerBody",
  "pickerFormLabel","pickerFormList","pickerFormGrid",
- "pickerBack","pickerCancel","nowReading","bookNote","overviewToggle","contextCard","chapterHeading","verses",
+ "pickerBack","pickerCancel","pickerFilterForm","pickerFilterInput","pickerFilterStatus","bookNote","overviewToggle","contextCard","chapterHeading","verses",
  "panel","panelBackdrop","panelBody","panelTrail","portionBar","journalRef","journalText",
  "journalList","journalStatus","themeToggle","studyMarksToggle","marksLegend",
  "readingModeToggle","overviewFold","pageBar","pageBarBottom",
@@ -996,10 +1004,16 @@ els.returnBtn.addEventListener("click", () => {
    pills/grids; a saved List choice still wins), chapters to the
    Grid of numbers. A horizontal pill row filters All books /
    Old Testament / New Testament. Selected form and filter carry
-   ✓, a thick border, and an underline; never color alone. */
+   ✓, a thick border, and an underline; never color alone.
+   Header pill v35: the two old Book/Chapter buttons become one
+   pill naming the place ("Genesis 1 ▾"); the picker gains a
+   type-to-filter box (name/abbreviation narrows the books as
+   he types) and typed references go straight there, parsed
+   exactly as search parses them. */
 let pickerStep = "books"; /* "books" | "chapters" */
 let pickerChapterBook = 0; /* book whose chapters are showing */
 let pickerFilter = "all"; /* "all" | "OT" | "NT" (v33 pill row) */
+let pickerQuery = ""; /* type-to-filter text (v35) */
 const pickerForms = {
   books: store.get("pickerBookForm", "grid") === "list" ? "list" : "grid",
   chapters: store.get("pickerChapterForm", "grid") === "list" ? "list" : "grid"
@@ -1027,20 +1041,55 @@ els.pickerFormList.addEventListener("click", () => setPickerForm("list"));
 els.pickerFormGrid.addEventListener("click", () => setPickerForm("grid"));
 function updatePickerLabels() {
   const meta = BOOKMETA[bookIdx];
-  els.nowReading.textContent = "Now reading: " + meta.name + " " + chapter;
-  els.bookPickerBtn.textContent = "Book: " + meta.name + " — tap to choose";
-  els.chapterPickerBtn.textContent = "Chapter: " + chapter + " of " + meta.chapters + " — tap to choose";
+  els.placePillBtn.textContent = meta.name + " " + chapter + " ▾";
+  els.placePillBtn.setAttribute("aria-label",
+    "Now reading " + meta.name + " chapter " + chapter + " of " +
+    meta.chapters + ". Tap to choose a book and chapter.");
 }
 function closePicker() {
   els.pickerPanel.classList.add("hidden");
-  els.bookPickerBtn.setAttribute("aria-expanded", "false");
-  els.chapterPickerBtn.setAttribute("aria-expanded", "false");
+  els.placePillBtn.setAttribute("aria-expanded", "false");
 }
-function openPicker() {
+function openPicker(keepScroll) {
   els.pickerPanel.classList.remove("hidden");
-  els.bookPickerBtn.setAttribute("aria-expanded", "true");
-  els.chapterPickerBtn.setAttribute("aria-expanded", "true");
-  els.pickerPanel.scrollIntoView({ block: "start", behavior: "auto" });
+  els.placePillBtn.setAttribute("aria-expanded", "true");
+  if (!keepScroll) {
+    els.pickerPanel.scrollIntoView({ block: "start", behavior: "auto" });
+  }
+}
+/* Type-to-filter matching (v35): name or abbreviation, spaces
+   and punctuation ignored — "gen", "1 cor", and "ps" all land.
+   ABBREV is defined with the search reference parser below;
+   the picker only runs after the whole script has loaded. */
+const normBookKey = s => s.toLowerCase().replace(/[^a-z0-9]/g, "");
+function bookMatchesQuery(meta, i, q) {
+  if (!q) return true;
+  const name = normBookKey(meta.name);
+  if (name.startsWith(q) || name.includes(q)) return true;
+  return Object.entries(ABBREV).some(([abbr, full]) =>
+    full === meta.name && normBookKey(abbr).startsWith(q));
+}
+function pickerMatches() {
+  const q = normBookKey(pickerQuery);
+  const ref = pickerQuery.trim() ? parseReference(pickerQuery) : null;
+  return BOOKMETA.map((meta, i) => i).filter(i =>
+    (pickerFilter === "all" || BOOKMETA[i].testament === pickerFilter) &&
+    (ref ? i === ref.bookIdx : bookMatchesQuery(BOOKMETA[i], i, q)));
+}
+function pickerStatusText(matches) {
+  const query = pickerQuery.trim();
+  if (!query) return "";
+  const ref = parseReference(query);
+  if (ref) {
+    return "Tap Go to open " + BOOKMETA[ref.bookIdx].name + " " + ref.ch +
+      (ref.v > 1 || query.includes(":") ? ":" + ref.v : "") + ".";
+  }
+  if (!matches.length) {
+    return "No book matches \u201C" + query + "\u201D. " +
+      "Try a short form like gen, 1 cor, or ps.";
+  }
+  return matches.length + (matches.length === 1 ? " book matches" : " books match") +
+    " \u201C" + query + "\u201D.";
 }
 function pickButton(label, aria, isCurrent, onTap) {
   const b = document.createElement("button");
@@ -1052,7 +1101,7 @@ function pickButton(label, aria, isCurrent, onTap) {
   b.addEventListener("click", onTap);
   return b;
 }
-function openBookPicker() {
+function openBookPicker(keepScroll) {
   pickerStep = "books";
   const form = pickerForms.books;
   els.pickerTitle.textContent = "Choose a book";
@@ -1080,13 +1129,23 @@ function openBookPicker() {
         ", " + count + " books" + (selected ? " (showing now)" : ""));
       pill.addEventListener("click", () => {
         pickerFilter = value;
-        openBookPicker();
+        openBookPicker(true);
       });
       filterRow.appendChild(pill);
     });
   els.pickerBody.appendChild(filterRow);
+  const matches = pickerMatches();
+  els.pickerFilterStatus.textContent = pickerStatusText(matches);
+  if (pickerQuery.trim() && !matches.length) {
+    const none = document.createElement("p");
+    none.className = "note picker-none";
+    none.textContent = "No books to show for that typing. " +
+      "Clear the box to see all 66 books again.";
+    els.pickerBody.appendChild(none);
+  }
   ["OT", "NT"].forEach(testament => {
     if (pickerFilter !== "all" && pickerFilter !== testament) return;
+    if (!matches.some(i => BOOKMETA[i].testament === testament)) return;
     const h = document.createElement("h3");
     h.className = "picker-group";
     h.textContent = testament === "OT" ? "Old Testament" : "New Testament";
@@ -1094,7 +1153,7 @@ function openBookPicker() {
     const box = document.createElement("div");
     box.className = (form === "grid" ? "picker-grid" : "picker-list") + " books";
     BOOKMETA.forEach((meta, i) => {
-      if (meta.testament !== testament) return;
+      if (meta.testament !== testament || !matches.includes(i)) return;
       box.appendChild(pickButton(
         meta.name + " (" + meta.chapters + (meta.chapters === 1 ? " chapter" : " chapters") + ")",
         "Choose " + meta.name, i === bookIdx,
@@ -1103,7 +1162,7 @@ function openBookPicker() {
     els.pickerBody.appendChild(box);
   });
   updateFormSwitch();
-  openPicker();
+  openPicker(keepScroll);
 }
 function openChapterPicker(b) {
   pickerStep = "chapters";
@@ -1111,6 +1170,9 @@ function openChapterPicker(b) {
   const form = pickerForms.chapters;
   const meta = BOOKMETA[b];
   els.pickerTitle.textContent = "Choose a chapter — " + meta.name;
+  els.pickerFilterStatus.textContent =
+    meta.name + " has " + meta.chapters +
+    (meta.chapters === 1 ? " chapter" : " chapters") + " — tap one.";
   els.pickerBack.classList.remove("hidden");
   els.pickerBody.innerHTML = "";
   els.pickerBody.dataset.step = "chapters";
@@ -1128,10 +1190,41 @@ function openChapterPicker(b) {
   updateFormSwitch();
   openPicker();
 }
-els.bookPickerBtn.addEventListener("click", openBookPicker);
-els.chapterPickerBtn.addEventListener("click", () => openChapterPicker(bookIdx));
-els.pickerBack.addEventListener("click", openBookPicker);
+els.placePillBtn.addEventListener("click", () => {
+  if (!els.pickerPanel.classList.contains("hidden")) { closePicker(); return; }
+  pickerQuery = "";
+  els.pickerFilterInput.value = "";
+  pickerFilter = "all";
+  openBookPicker();
+});
+els.pickerBack.addEventListener("click", () => openBookPicker());
 els.pickerCancel.addEventListener("click", closePicker);
+/* Typing narrows the books in place (input lives outside the
+   re-rendered body, so focus and caret stay put). Typing while
+   chapters show returns to the book step, filtered. */
+els.pickerFilterInput.addEventListener("input", () => {
+  pickerQuery = els.pickerFilterInput.value;
+  openBookPicker(true);
+});
+els.pickerFilterForm.addEventListener("submit", e => {
+  e.preventDefault();
+  const query = els.pickerFilterInput.value.trim();
+  const ref = query ? parseReference(query) : null;
+  if (ref) {
+    closePicker();
+    planContext = null;
+    goTo(ref.bookIdx, ref.ch, ref.v,
+      { highlight: { from: ref.v, to: ref.endV || ref.v } });
+    return;
+  }
+  const matches = pickerMatches();
+  if (query && matches.length === 1) { openChapterPicker(matches[0]); return; }
+  els.pickerFilterStatus.textContent = query
+    ? "Type a reference like John 3 or Ps 23:1 and tap Go, " +
+      "or tap a book below."
+    : "Type a book name, a short form like gen or ps, " +
+      "or a reference like John 3.";
+});
 function stepChapter(delta) {
   let b = bookIdx, ch = chapter + delta;
   if (ch < 1) { if (b === 0) return; b--; ch = BOOKMETA[b].chapters; }
@@ -4547,7 +4640,7 @@ function setupBackup() {
    never by trusting a stored date alone: a browser may
    evict cache under storage pressure, and the button says
    so plainly. About 13 MB; Wi-Fi note in How to Use. */
-const OFFLINE_CACHE = "radar-pills-grids-v33";
+const OFFLINE_CACHE = "radar-header-pill-v35";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

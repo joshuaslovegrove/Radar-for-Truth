@@ -446,8 +446,18 @@ Library live in the household version.
     remembers chapter + page, text-size change reflows
     keeping the verse anchor. Calm instant turn, no
     animation. Download All manifest stays 93 files.
-26. GitHub Pages live; test on a real phone
-27. Android wrapper (APK), signed, direct share
+26. Header pill v35 (Dec 24, 2026, Joshua's spec: "Unified
+    Book/Chapter Header Pill + Type-to-Filter Box"): one
+    pill at the top of Read names the place ("Genesis 1 ▾")
+    and opens the picker; the type-to-filter box narrows
+    the books as he types (name or abbreviation — gen,
+    1 cor, ps); a typed reference ("John 3", "Ps 23:1")
+    goes straight there, parsed as search parses it. Book
+    List|Grid, testament pills, and chapter grid preserved;
+    ✕ Close keeps the place. Download All manifest stays
+    93 files.
+27. GitHub Pages live; test on a real phone
+28. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.
