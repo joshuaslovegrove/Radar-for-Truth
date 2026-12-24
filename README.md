@@ -859,8 +859,25 @@ Library live in the household version.
     hint text only, never forced into the saved note.
     BSB text byte-true. No new files; Download All
     manifest stays 95 files, about 14 MB.
-49. GitHub Pages live; test on a real phone
-50. Android wrapper (APK), signed, direct share
+49. Intuitive order v58 (Dec 24, 2026, Joshua's go:
+    "Fix all. And put help where appropriate"). The
+    60-Second Study Walk's closing step teaches
+    ▶ Listen; quiet Help lines sit where a stranger
+    would look — Study dashboard foot, Search, Journal
+    foot, dive-sheet foot — each opening How to Use,
+    never modal, never a nag. The Study dashboard runs
+    in use order: Topics, Reading Plans, Follow the
+    Doctrine, Personal Foundations. Search example
+    chips lead plain (covenant, John 3:16, steadfast
+    love), Strong's last and labeled "H2617 · word
+    study". Settings opens compact: Display folded
+    closed, Help and Data & backup in plain sight,
+    every control within two taps, Sources accordion
+    and version line intact. BSB text byte-true. No
+    new files; Download All manifest stays 95 files,
+    about 14 MB.
+50. GitHub Pages live; test on a real phone
+51. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.

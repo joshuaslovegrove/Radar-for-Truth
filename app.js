@@ -1,3 +1,16 @@
+/* Intuitive order v58 (Joshua, Dec 24 2026, ~6:35 AM:
+   "Fix all. And put help where appropriate"): the walk's
+   closing step teaches ▶ Listen; quiet Help lines sit
+   where a stranger would look — Study dashboard foot,
+   Search, Journal foot, dive-sheet foot — each opening
+   How to Use, never modal, never a nag; the Study
+   dashboard runs in use order (Topics, Reading Plans,
+   Follow the Doctrine, Personal Foundations); search
+   example chips lead plain, Strong's last and labeled;
+   Settings opens compact with Display folded and Help
+   plus Data & backup in plain sight, every control
+   within two taps. BSB text byte-true. No new files;
+   Download All manifest stays 95 files, about 14 MB. */
 /* Note placeholder v57 (Joshua, Dec 24 2026, ~6:24 AM:
    "Inline Note Reference Placeholder" / "Yes"): a quiet
    "@verse" button beside every note box (dive sheet,
@@ -1283,6 +1296,16 @@ els.aaClose.addEventListener("click", () => setAaOpen(false));
 if (els.howtoBtn) {
   els.howtoBtn.addEventListener("click", () => showView("howto"));
 }
+/* Intuitive order v58: quiet Help lines where a stranger
+   would look. Each opens How to Use (the walk lives
+   there); the dive sheet closes first so help is never
+   trapped under it, and the verse place is untouched. */
+document.querySelectorAll("[data-help-link]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    if (!els.panel.classList.contains("hidden")) closePanel(false);
+    showView("howto");
+  });
+});
 els.aaPopover.addEventListener("click", e => e.stopPropagation());
 document.addEventListener("click", e => {
   if (els.aaPopover.classList.contains("hidden")) return;
@@ -1643,7 +1666,7 @@ function paintWalkCoach() {
     4: panelOpen
       ? "Step 4 of 4 — Tap Save to Journal at the foot of the sheet."
       : "Step 4 of 4 — Tap ← Back to study tree, then Save to Journal.",
-    5: "Walk complete ✓ Saved in today's journal. That is the whole dig: word, threads, verse, journal."
+    5: "Walk complete ✓ Saved in today's journal. That is the whole dig: word, threads, verse, journal. One more: ▶ Listen under the chapter heading reads it aloud — tap a verse number to start there."
   };
   els.walkCoachText.textContent = texts[walk.step] || "";
   els.walkCoach.classList.remove("hidden");

@@ -32,6 +32,13 @@
         <strong>Settings</strong>
         <button id="aaClose" class="btn aa-close" type="button">✕ Close</button>
       </div>
+      <!-- Intuitive order v58: Settings opens compact.
+           Display folds closed; Help stays visible; Data &
+           backup keeps Download, the backup fold, and
+           Sources each one tap from the open drawer, so
+           every control is within two taps. -->
+      <details class="settings-details" id="displayDetails">
+        <summary>Display</summary>
       <p class="aa-label" id="aaFontLabel">Text size</p>
       <div class="aa-row" role="group" aria-labelledby="aaFontLabel">
         <button id="fontDown" class="btn aa-half" type="button" aria-label="Smaller text">A− Smaller</button>
@@ -45,6 +52,7 @@
       <button id="themeToggle" class="btn aa-full" type="button" aria-pressed="true" aria-label="Theme: Dark">Dark</button>
       <p class="aa-label">Journal prompts</p>
       <button id="journalPromptToggle" class="btn aa-full" type="button" aria-pressed="true" aria-label="Journal prompts">On</button>
+      </details>
       <!-- Minimal polish v40: How to Use lives in the Aa menu,
            above Settings & Offline, so the bottom bar holds
            four clean tabs. The Aa button sits top-right on
@@ -53,6 +61,7 @@
       <p class="aa-label">Help</p>
       <button id="howtoBtn" class="btn aa-full" type="button">How to Use — 60-Second Study Walk</button>
       <div class="aa-settings" id="aaSettingsOffline">
+      <p class="aa-label">Data &amp; backup</p>
       <div class="offline-actions">
         <button id="downloadAllBtn" class="btn primary" type="button">Download All for Offline</button>
         <p id="downloadAllStatus" class="note" role="status"></p>
@@ -119,7 +128,7 @@
           only — context gives the meaning; debated roots are
           omitted or marked uncertain.</p>
       </div>
-        <p class="aa-version">Radar for Truth — note placeholder v57</p>
+        <p class="aa-version">Radar for Truth — intuitive order v58</p>
       </details>
       </div>
     </div>
@@ -232,6 +241,10 @@
     <div id="studyDashboard">
       <h2>Study</h2>
       <div class="study-dashboard">
+        <button class="study-card" type="button" data-study-open="topics">
+          <strong>Topics</strong>
+          <span>Twelve everyday questions answered with Scripture.</span>
+        </button>
         <button class="study-card" type="button" data-study-open="plans">
           <strong>Reading Plans</strong>
           <span>Whole Bible at your own pace. No streaks or guilt.</span>
@@ -244,11 +257,8 @@
           <strong>Personal Foundations</strong>
           <span>Ten fill-in-the-blank Scripture studies.</span>
         </button>
-        <button class="study-card" type="button" data-study-open="topics">
-          <strong>Topics</strong>
-          <span>Twelve everyday questions answered with Scripture.</span>
-        </button>
       </div>
+      <button class="btn help-link" type="button" data-help-link>Help — how Study works</button>
     </div>
     <div id="studySubHead" class="study-sub-head hidden">
       <button id="studyBackBtn" class="btn study-back-btn" type="button">← Back to Study</button>
@@ -389,10 +399,11 @@
       <div class="search-examples" role="group" aria-label="Example searches">
         <button class="pill search-example" type="button" data-q="covenant">covenant</button>
         <button class="pill search-example" type="button" data-q="John 3:16">John 3:16</button>
-        <button class="pill search-example" type="button" data-q="H2617">H2617</button>
         <button class="pill search-example" type="button" data-q="steadfast love">steadfast love</button>
+        <button class="pill search-example" type="button" data-q="H2617">H2617 · word study</button>
       </div>
       <p id="searchStatus" class="note" role="status"></p>
+      <button class="btn help-link" type="button" data-help-link>Help — how search works</button>
     </div>
     <div id="searchResults"></div>
   </section>
@@ -441,6 +452,7 @@
       <p id="journalFilterStatus" class="note" role="status"></p>
     </div>
     <div id="journalList"></div>
+    <button class="btn help-link" type="button" data-help-link>Help — how the Journal works</button>
   </section>
 
   <section id="view-howto" class="view hidden">
@@ -453,7 +465,9 @@
           <strong>created</strong>, open <strong>Scripture
           Threads</strong>, branch to a related verse, then
           <strong>Save to Journal</strong>. Exit anytime;
-          your place is restored.</p>
+          your place is restored. Then try
+          <strong>▶ Listen</strong> under the chapter heading
+          to hear it read aloud.</p>
         <button id="walkStart" class="btn primary try-btn" type="button">Start the 60-Second Study Walk</button>
       </div>
       <h3>Quick reference</h3>
@@ -501,6 +515,7 @@
   </div>
   <div id="panelTrail" class="trail" aria-label="Study trail"></div>
   <div id="panelBody" class="panel-body"></div>
+  <button class="btn help-link panel-help" type="button" data-help-link>Help — how the deep dive works</button>
 </aside>
 
 <footer>
