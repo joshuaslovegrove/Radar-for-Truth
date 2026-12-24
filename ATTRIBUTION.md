@@ -114,15 +114,20 @@
   (Gospel Trumpet Company, Anderson, Indiana, 1922). US public
   domain (published before 1931); digitized scan via Internet
   Archive (biblestorybook00eger). Titles, references, and
-  shortened openings, cleaned from the scan and labeled in the
-  app as a retelling, never Scripture. Fine tune v73
+  shortened openings (217 of 232; 15 openings were too
+  scan-damaged and stand as title + reference, with the card
+  saying so), cleaned from the scan and labeled in the app
+  as a retelling, never Scripture. A story card matches
+  345 of 1,189 chapters (about three in ten). Fine tune v73
   (Joshua, Dec 24 2026: "Rename titles. Keep them plain"):
   30 dated/frank 1922 titles renamed editorially in plain,
   kind, kid-clear words; each renamed card is labeled
   "Title simplified from the 1922 original" so the new
   title is never claimed as Egermeier's. Story text,
   references, and chapter matching are untouched; the
-  other 202 titles stand as printed. Later revised editions
+  other titles stand as printed. Data repairs v77 repaired
+  4 scan-damaged titles in plain words under the same
+  simplified-title label (34 flagged in all). Later revised editions
   (1955 onward) are not public domain and were not used; the
   Egermeier trademark is not claimed. Foster's *Story of the
   Bible* (1911) and Doré's engravings (1866) were researched

@@ -66,7 +66,8 @@
    excerpts too damaged by scan errors dropped to
    title + reference only. Always labeled a
    retelling, never Scripture. Coverage is honest:
-   about a third of chapters have a story; where
+   345 of 1,189 chapters have a story (about three
+   in ten, corrected v77); where
    none matches, no card shows — never a nearest
    wrong story. Broad whole-book stories show only
    on their first chapter. Foster's Story of the
@@ -5836,12 +5837,22 @@ function appendKidStory(parent, origin) {
           ex.className = "kid-story-excerpt";
           ex.textContent = st.x;
           card.appendChild(ex);
+        } else {
+          /* Data repairs v77: 15 of 232 openings were too
+             scan-damaged to print cleanly. The card says
+             so plainly instead of standing silent. */
+          const ex = document.createElement("p");
+          ex.className = "kid-story-excerpt";
+          ex.textContent = "The opening of this story was " +
+            "too damaged in the old scan to print cleanly. " +
+            "You can read it in the Bible below.";
+          card.appendChild(ex);
         }
         const label = document.createElement("p");
         label.className = "kid-story-label";
         label.textContent = "Story retelling — Elsie E. Egermeier, " +
-          "Bible-Story Book (1922), shortened. A retelling, " +
-          "not Scripture.";
+          "Bible-Story Book (1922)" + (st.x ? ", shortened" : "") +
+          ". A retelling, not Scripture.";
         card.appendChild(label);
         const range = (st.g || [])[0];
         if (range) {
@@ -9603,7 +9614,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-count-basis-v76";
+const OFFLINE_CACHE = "radar-data-repairs-v77";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

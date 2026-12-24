@@ -1182,8 +1182,23 @@ Library live in the household version.
     deep-dive panel now states the basis that entry
     actually used. No new files; Download All stays 125
     files, about 25 MB.
-68. GitHub Pages live; test on a real phone
-69. Android wrapper (APK), signed, direct share
+68. Data repairs v77 (Dec 24, 2026, fix-everything stage 2; audit ranked items 2 and part of 7/10).
+    ISBE: stray NUL characters stripped from 549 of 1,541
+    entries, wording otherwise untouched. Kid stories: 4
+    scan-damaged titles repaired in plain words under the
+    simplified-title label (34 flagged in all, e.g. the
+    truncated Forty Years title now reads Forty Years in
+    the Wilderness); the 15 stories whose openings were
+    too scan-damaged to print now say so plainly on the
+    card instead of standing silent, and their label no
+    longer claims shortened; coverage stated exactly — a
+    story card matches 345 of 1,189 chapters, about three
+    in ten, not about a third. Treasury: the one
+    nonexistent-verse key (2 John 1:15) and 32 self-
+    references removed. No new files; Download All stays
+    125 files, about 25 MB.
+69. GitHub Pages live; test on a real phone
+70. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.
