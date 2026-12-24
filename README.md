@@ -60,6 +60,11 @@ with it will anchor them. Especially in this modern world.
 - Words doctrine hangs on: 20 load-bearing words,
   simple definition first, one Old Testament and one
   New Testament anchor each
+- Study tab (Joshua, Dec 24, 2026): the guided tools grouped
+  on one screen — Reading Plans, Follow the Doctrine,
+  Personal Foundations, and Topics as four collapsible
+  sections, state remembered. Tabs: How to Use · Read ·
+  Study · Search · Journal; opens on Read at the saved place
 - Topics drawer (Joshua, Dec 24, 2026): twelve everyday-life
   topics — Anxiety, Forgiveness, Wisdom, Suffering, Prayer,
   Stewardship, Hope, Grief, Marriage & Family, Work,
@@ -332,8 +337,21 @@ Library live in the household version.
     old-format backup imports never duplicate. Journal .md
     carries the check-in sections. Grace, no streaks.
     Download All manifest stays 93 files.
-17. GitHub Pages live; test on a real phone
-18. Android wrapper (APK), signed, direct share
+17. Study grouped v26 (Dec 24, 2026, Joshua's spec: "Group
+    the guided study tools together"): tab bar How to Use ·
+    Read · Study · Search · Journal, opening on Read at the
+    saved place. Study holds Reading Plans, Follow the
+    Doctrine, Personal Foundations, and Topics (placed here
+    as guided study) as four collapsible sections on one
+    screen, open state remembered on device; Reading Plans
+    starts open. Every older destination lands in Study
+    with its section open, Back bars name the section
+    ("← Back to Study — Topics"), exact returns hold.
+    Nothing deleted, all saved state untouched; How to Use
+    rewritten to the new map. Download All manifest stays
+    93 files.
+18. GitHub Pages live; test on a real phone
+19. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.

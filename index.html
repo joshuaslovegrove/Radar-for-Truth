@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Radar for Truth — Bible Reader</title>
-<meta name="description" content="Radar for Truth: a BSB Bible reader built to make a person dig. Solo study edition — all 66 books, search, reading plans, Follow the Doctrine, Topics, and Personal Foundations worksheets.">
+<meta name="description" content="Radar for Truth: a BSB Bible reader built to make a person dig. Solo study edition — all 66 books, search, and Study: reading plans, Follow the Doctrine, Personal Foundations, and Topics.">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -33,10 +33,7 @@
 <nav class="tabs" aria-label="Main">
   <button class="tab" data-view="howto" type="button">How to Use</button>
   <button class="tab active" data-view="read" type="button">Read</button>
-  <button class="tab" data-view="plans" type="button">Plans</button>
-  <button class="tab" data-view="doctrine" type="button">Doctrine</button>
-  <button class="tab" data-view="topics" type="button">Topics</button>
-  <button class="tab" data-view="foundations" type="button">Foundations</button>
+  <button class="tab" data-view="study" type="button">Study</button>
   <button class="tab" data-view="search" type="button">Search</button>
   <button class="tab" data-view="journal" type="button">Journal</button>
 </nav>
@@ -84,7 +81,25 @@
     </div>
   </section>
 
-  <section id="view-plans" class="view hidden">
+
+
+
+
+
+
+  <section id="view-study" class="view hidden">
+    <div class="card">
+      <h2>Study</h2>
+      <p class="note">The guided study tools, grouped on one screen:
+        <strong>Reading Plans</strong>, <strong>Follow the Doctrine</strong>,
+        <strong>Personal Foundations</strong>, and <strong>Topics</strong>.
+        Tap a heading to open it; tap again to close it.
+        The page remembers what you left open.</p>
+    </div>
+    <div class="study-section" id="study-section-plans">
+      <button id="studyFold-plans" class="fold-head study-fold-head" type="button"
+        aria-expanded="false" aria-controls="studyBody-plans">▸ Reading Plans — tap to open</button>
+      <div id="studyBody-plans" class="fold-body study-body hidden">
     <div class="card">
       <h2>Reading plans</h2>
       <p><strong>Grace with setbacks. The journey always continues.</strong></p>
@@ -141,10 +156,12 @@
       <button id="planJumpNext" class="btn" type="button">Jump to next portion ↓</button>
       <div id="planList" class="plan-list"></div>
     </div>
-  </section>
-
-
-  <section id="view-doctrine" class="view hidden">
+      </div>
+    </div>
+    <div class="study-section" id="study-section-doctrine">
+      <button id="studyFold-doctrine" class="fold-head study-fold-head" type="button"
+        aria-expanded="false" aria-controls="studyBody-doctrine">▸ Follow the Doctrine — tap to open</button>
+      <div id="studyBody-doctrine" class="fold-body study-body hidden">
     <div class="card">
       <h2>Follow the Doctrine</h2>
       <p class="note">I know a lot of people don't know doctrine. Helping
@@ -178,27 +195,12 @@
       </div>
       <div id="doctrineWordDetail"></div>
     </div>
-  </section>
-
-  <section id="view-topics" class="view hidden">
-    <div class="card">
-      <h2>Topics</h2>
-      <p class="note">Everyday-life questions, dug into with
-        Scripture. Twelve topics — Anxiety, Forgiveness, Wisdom,
-        Suffering, Prayer, Stewardship, Hope, Grief,
-        Marriage &amp; Family, Work, Money &amp; Debt, and Rest.
-        Each one groups 8–12 key verses, quoted exact from the
-        BSB, with one plain line on why the verse sits there.
-        Where a verse is commonly read against its passage,
-        a context line says so. Tap a topic to open it, tap
-        <strong>Read</strong> to land on the verse — every word
-        stays tappable there — and the big <strong>← Back</strong>
-        bar brings you back to the topic.</p>
-      <div id="topicsList"></div>
+      </div>
     </div>
-  </section>
-
-  <section id="view-foundations" class="view hidden">
+    <div class="study-section" id="study-section-foundations">
+      <button id="studyFold-foundations" class="fold-head study-fold-head" type="button"
+        aria-expanded="false" aria-controls="studyBody-foundations">▸ Personal Foundations — tap to open</button>
+      <div id="studyBody-foundations" class="fold-body study-body hidden">
     <div class="card">
       <h2>Personal Foundations</h2>
       <p><strong>It will have to make a person dig.</strong></p>
@@ -217,8 +219,30 @@
         aria-label="Choose a foundations worksheet"></div>
     </div>
     <div id="foundationsDetail"></div>
+      </div>
+    </div>
+    <div class="study-section" id="study-section-topics">
+      <button id="studyFold-topics" class="fold-head study-fold-head" type="button"
+        aria-expanded="false" aria-controls="studyBody-topics">▸ Topics — tap to open</button>
+      <div id="studyBody-topics" class="fold-body study-body hidden">
+    <div class="card">
+      <h2>Topics</h2>
+      <p class="note">Everyday-life questions, dug into with
+        Scripture. Twelve topics — Anxiety, Forgiveness, Wisdom,
+        Suffering, Prayer, Stewardship, Hope, Grief,
+        Marriage &amp; Family, Work, Money &amp; Debt, and Rest.
+        Each one groups 8–12 key verses, quoted exact from the
+        BSB, with one plain line on why the verse sits there.
+        Where a verse is commonly read against its passage,
+        a context line says so. Tap a topic to open it, tap
+        <strong>Read</strong> to land on the verse — every word
+        stays tappable there — and the big <strong>← Back</strong>
+        bar brings you back to the topic.</p>
+      <div id="topicsList"></div>
+    </div>
+      </div>
+    </div>
   </section>
-
 
   <section id="view-search" class="view hidden">
     <div class="card">
@@ -311,6 +335,15 @@
           1,189 chapters, 31,102 verses.</li>
         <li>Large print, dark and light.</li>
         <li>The app opens on <strong>Read</strong>, at your saved place.</li>
+        <li>The tabs: <strong>How to Use</strong> · <strong>Read</strong> ·
+          <strong>Study</strong> · <strong>Search</strong> ·
+          <strong>Journal</strong>.</li>
+        <li><strong>Read</strong> is the Scripture, every word tappable.</li>
+        <li><strong>Study</strong> groups the guided tools on one screen.</li>
+        <li><strong>Search</strong> covers the whole Bible,
+          and Strong's numbers.</li>
+        <li><strong>Journal</strong> holds your notes, check-ins,
+          and Backup/Export.</li>
         <li><strong>Sections fold like a contents list:</strong>
           tap a heading with ▸ to open it.</li>
         <li>Tap the heading again to close it.</li>
@@ -497,9 +530,26 @@
         <li>Back returns you to the exact entry.</li>
       </ul>
 
+      <h3>Study</h3>
+      <ul>
+        <li>The <strong>Study</strong> tab groups the guided tools
+          on one screen.</li>
+        <li>Four sections fold like a contents list:</li>
+        <li><strong>▸ Reading Plans</strong></li>
+        <li><strong>▸ Follow the Doctrine</strong></li>
+        <li><strong>▸ Personal Foundations</strong></li>
+        <li><strong>▸ Topics</strong></li>
+        <li>Tap a heading to open it. Tap again to close it.</li>
+        <li>The page remembers what you left open.</li>
+        <li>Nothing was removed in the grouping.</li>
+        <li>Every tool is where it was, under its heading.</li>
+        <li>Back bars name the section they return to,
+          like <strong>← Back to Study — Topics</strong>.</li>
+      </ul>
+
       <h3>Reading plans</h3>
       <ul>
-        <li>The <strong>Plans</strong> tab holds four plans.</li>
+        <li><strong>Study → Reading Plans</strong> holds four plans.</li>
         <li>90 days. 180 days. 1 year (365). 2 years (730).</li>
         <li>Every plan covers all 1,189 chapters.</li>
         <li>Whole chapters only.</li>
@@ -512,7 +562,7 @@
         <li><strong>Next portion</strong> is always the next one
           not yet checked off.</li>
         <li>Tap <strong>Read this portion</strong> to open it in the reader.</li>
-        <li><strong>← Back to reading plan</strong> returns you.</li>
+        <li><strong>← Back to Study — Reading Plans</strong> returns you.</li>
         <li>Tap <strong>✓ Mark this portion done</strong> when you finish.</li>
         <li>Finished portions stay visible, checked off ✓.</li>
         <li>Reinforcement, never deleted.</li>
@@ -533,7 +583,7 @@
 
       <h3>Follow the Doctrine</h3>
       <ul>
-        <li>The <strong>Doctrine</strong> tab holds the five lines.</li>
+        <li><strong>Study → Follow the Doctrine</strong> holds the five lines.</li>
         <li>Root Your Beliefs in Scripture.</li>
         <li>Abide in the Teaching of Christ.</li>
         <li>Connect Belief to Daily Behavior.</li>
@@ -581,39 +631,10 @@
         <li>Never as fulfillment claims.</li>
       </ul>
 
-      <h3>Topics</h3>
-      <ul>
-        <li>The <strong>Topics</strong> tab sits after Doctrine.</li>
-        <li>Twelve everyday-life topics.</li>
-        <li>Anxiety. Forgiveness. Wisdom. Suffering.</li>
-        <li>Prayer. Stewardship. Hope. Grief.</li>
-        <li>Marriage &amp; Family. Work. Money &amp; Debt. Rest.</li>
-        <li>Each topic folds like a contents list.</li>
-        <li>Tap a topic heading to open it.</li>
-        <li>The page remembers what you left open.</li>
-        <li>Each topic groups 8–12 key verses.</li>
-        <li>Quoted exact from the BSB.</li>
-        <li>One plain line says why each verse sits there.</li>
-        <li>Where a verse is commonly misread,
-          a <strong>Context</strong> line says so plainly.</li>
-        <li>No verse is used against its passage.</li>
-        <li>No health or money promises are added.</li>
-        <li>Each topic names its hinge word.</li>
-        <li>The Strong's chip opens every verse
-          tagged with that Hebrew or Greek word.</li>
-        <li>Tap <strong>Read</strong> to land on a verse,
-          highlighted.</li>
-        <li>Every word there stays tappable.</li>
-        <li>The big <strong>← Back</strong> bar names the topic.</li>
-        <li>It returns you to the exact spot.</li>
-        <li><strong>Jot in Journal</strong> sits on each verse.</li>
-        <li>One tap adds it to today's entry.
-          You stay where you are.</li>
-      </ul>
 
       <h3>Personal Foundations</h3>
       <ul>
-        <li>The <strong>Foundations</strong> tab holds ten worksheets.</li>
+        <li><strong>Study → Personal Foundations</strong> holds ten worksheets.</li>
         <li>For one person.</li>
         <li>God's care. Interacting as a Christian. Counting blessings.</li>
         <li>Forgiving. Submitting your heart. Overcoming habits.</li>
@@ -651,6 +672,37 @@
         <li>Separately for each worksheet.</li>
         <li>Finished questions stay checked ✓.</li>
         <li>Missed days lose nothing, and nothing is owed.</li>
+      </ul>
+
+      <h3>Topics</h3>
+      <ul>
+        <li><strong>Topics</strong> lives in <strong>Study</strong>,
+          after Personal Foundations.</li>
+        <li>Twelve everyday-life topics.</li>
+        <li>Anxiety. Forgiveness. Wisdom. Suffering.</li>
+        <li>Prayer. Stewardship. Hope. Grief.</li>
+        <li>Marriage &amp; Family. Work. Money &amp; Debt. Rest.</li>
+        <li>Each topic folds like a contents list.</li>
+        <li>Tap a topic heading to open it.</li>
+        <li>The page remembers what you left open.</li>
+        <li>Each topic groups 8–12 key verses.</li>
+        <li>Quoted exact from the BSB.</li>
+        <li>One plain line says why each verse sits there.</li>
+        <li>Where a verse is commonly misread,
+          a <strong>Context</strong> line says so plainly.</li>
+        <li>No verse is used against its passage.</li>
+        <li>No health or money promises are added.</li>
+        <li>Each topic names its hinge word.</li>
+        <li>The Strong's chip opens every verse
+          tagged with that Hebrew or Greek word.</li>
+        <li>Tap <strong>Read</strong> to land on a verse,
+          highlighted.</li>
+        <li>Every word there stays tappable.</li>
+        <li>The big <strong>← Back</strong> bar names the topic.</li>
+        <li>It returns you to the exact spot.</li>
+        <li><strong>Jot in Journal</strong> sits on each verse.</li>
+        <li>One tap adds it to today's entry.
+          You stay where you are.</li>
       </ul>
 
       <h3>Journal</h3>
@@ -776,7 +828,7 @@
 </aside>
 
 <footer>
-  <p>Radar for Truth — solo study edition (one journal v25).
+  <p>Radar for Truth — solo study edition (study grouped v26).
      BSB text public domain. Strong's (1894/1890) public domain.
      Senses: BDB (1906) / Abbott-Smith (1922), public domain.
      Alignment: STEPBible TAHOT/TAGNT, CC BY 4.0.

@@ -437,3 +437,11 @@ input[type="date"]:focus-visible{outline:4px solid var(--accent); outline-offset
 .topic-why{margin:0 0 8px}
 .topic-context{margin:0 0 10px; color:var(--muted)}
 .topic-verse .bridge-row{margin-bottom:2px}
+
+/* Study grouped v26: Plans, Doctrine, Foundations, and
+   Topics as four remembered folds on one Study screen.
+   Heading rows reuse .fold-head (64px, arrow + words). */
+.study-section{margin-top:14px}
+.study-fold-head{margin-top:0}
+.study-body{padding:14px 0 2px}
+.study-body .card:last-child{margin-bottom:0}

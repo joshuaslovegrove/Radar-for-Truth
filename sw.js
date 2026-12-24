@@ -1,4 +1,11 @@
-/* Radar for Truth — offline cache, one journal v25
+/* Radar for Truth — offline cache, study grouped v26
+   (Joshua, Dec 24 2026, 2:37 AM: "Group the guided study
+   tools together" — tab bar How to Use · Read · Study ·
+   Search · Journal; Study holds Reading Plans, Follow the
+   Doctrine, Personal Foundations, and Topics as four
+   remembered collapsible sections on one screen. No new
+   files; Download All manifest stays 93 files.)
+   One journal v25 history:
    (Joshua, Dec 24 2026, 2:34 AM: "Merge the Two Note
    Systems (Daily check-in + Personal journal)" — one
    Journal; the daily check-in is a labeled section inside
@@ -130,7 +137,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-one-journal-v25";
+const CACHE = "radar-study-grouped-v26";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest

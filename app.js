@@ -134,6 +134,22 @@
    and old-format backup imports never duplicate. Grace,
    no streaks, language preserved. Journal .md carries
    the check-in sections.
+   Study grouped v26 (Joshua, Dec 24 2026, 2:37 AM:
+   "Group the guided study tools together: 1. Read
+   (Scripture + inline word deep dives) 2. Study (Combine
+   Plans, Doctrine, and Foundations as three clean
+   collapsible ▸ sections on one screen) 3. Search
+   (Whole-Bible search + Strong's lookup) 4. Journal
+   (Notes, check-ins, and Backup/Export)"): tab bar is
+   How to Use · Read · Study · Search · Journal, still
+   opening on Read at the saved place. Study holds four
+   remembered folds — Reading Plans, Follow the Doctrine,
+   Personal Foundations, Topics (Topics placed here as
+   guided study). Old destinations (showView "plans" /
+   "doctrine" / "foundations" / "topics") land in Study
+   with that section open, so every bridge and Back bar
+   keeps its exact return; Back labels name the section.
+   Nothing deleted; all saved state untouched.
    Static, no server. Books and traced lexicons load on demand
    and cache on the device. Journal + place + theme in localStorage. */
 
@@ -312,6 +328,43 @@ $("fontUp").addEventListener("click", () => { fontScale += 0.1; applyFont(); });
 $("fontDown").addEventListener("click", () => { fontScale -= 0.1; applyFont(); });
 
 /* ---------- tabs ---------- */
+/* Study grouped v26 (Joshua, Dec 24 2026, 2:37 AM): the
+   guided tools group under one Study tab — Reading Plans,
+   Follow the Doctrine, Personal Foundations, and Topics as
+   four collapsible ▸ sections on one screen, state
+   remembered on device (foldStudy). Tab bar: How to Use ·
+   Read · Study · Search · Journal; the app still opens on
+   Read at the saved place. Every older destination still
+   works: showView("plans" | "doctrine" | "foundations" |
+   "topics") lands in Study with that section open, so
+   bridges and Back bars keep their exact returns. */
+const STUDY_SECTIONS = ["plans", "doctrine", "foundations", "topics"];
+const studyFolds = {};
+function renderStudySection(id) {
+  if (id === "plans") renderPlans();
+  if (id === "doctrine") renderDoctrine();
+  if (id === "topics") renderTopics();
+  if (id === "foundations") renderFoundations();
+}
+function setupStudyFolds() {
+  const labels = { plans: "Reading Plans",
+    doctrine: "Follow the Doctrine",
+    foundations: "Personal Foundations", topics: "Topics" };
+  STUDY_SECTIONS.forEach(id => {
+    const btn = $("studyFold-" + id);
+    const body = $("studyBody-" + id);
+    if (!btn || !body) return;
+    /* Reading Plans starts open (the daily portion, same
+       taps as its old tab); the rest start folded like a
+       contents list. Whatever he leaves open is remembered. */
+    const fold = wireFold(btn, body, "foldStudy", id,
+      labels[id], id === "plans");
+    studyFolds[id] = fold;
+    btn.addEventListener("click", () => {
+      if (fold.open) renderStudySection(id);
+    });
+  });
+}
 function showView(view, keepReturn) {
   /* Leaving the reader by tab means he found his own way back;
      the fixed Back bar (v7) must not linger over other tabs.
@@ -319,15 +372,23 @@ function showView(view, keepReturn) {
      so this never eats a real return. keepReturn is for the
      lemma view (v17), which manages its own Back bar. */
   if (view !== "read" && !keepReturn) clearReturn();
-  document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.view === view));
-  ["read", "plans", "doctrine", "topics", "foundations", "search", "journal", "howto", "lemma"].forEach(v => {
-    $("view-" + v).classList.toggle("hidden", v !== view);
+  const studySection = STUDY_SECTIONS.includes(view) ? view : null;
+  const shown = studySection ? "study" : view;
+  document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.view === shown));
+  ["read", "study", "search", "journal", "howto", "lemma"].forEach(v => {
+    $("view-" + v).classList.toggle("hidden", v !== shown);
   });
-  if (view === "journal") renderJournal();
-  if (view === "plans") renderPlans();
-  if (view === "doctrine") renderDoctrine();
-  if (view === "topics") renderTopics();
-  if (view === "foundations") renderFoundations();
+  if (shown === "journal") renderJournal();
+  if (shown === "study") {
+    if (studySection && studyFolds[studySection]) {
+      studyFolds[studySection].set(true);
+      renderStudySection(studySection);
+    } else {
+      STUDY_SECTIONS.forEach(id => {
+        if (studyFolds[id] && studyFolds[id].open) renderStudySection(id);
+      });
+    }
+  }
 }
 document.querySelectorAll(".tab").forEach(tab => {
   tab.addEventListener("click", () => showView(tab.dataset.view));
@@ -2449,7 +2510,7 @@ function nextUndoneDay(rec, days) {
 }
 function openPortion(days, day) {
   const p = planPortion(days, day);
-  setReturn("reading plan", withScrollRestore(() => showView("plans")));
+  setReturn("Study — Reading Plans", withScrollRestore(() => showView("plans")));
   goTo(p.start[0], p.start[1], 1, { scrollTop: true });
 }
 function togglePortionDone(days, day) {
@@ -2715,7 +2776,7 @@ function renderDoctrineLines() {
       () => "@" + doctrineRefLabel(item.anchors[0]) + " — " + item.line +
         ": " + plainShort(item.explain)));
     item.anchors.forEach(ref => {
-      div.appendChild(doctrineAnchor(ref, "Doctrine line " + (i + 1), () => {
+      div.appendChild(doctrineAnchor(ref, "Study — Doctrine line " + (i + 1), () => {
         showView("doctrine");
         const el = $("doctrine-line-" + (i + 1));
         if (el) el.scrollIntoView({ block: "start", behavior: "auto" });
@@ -2774,7 +2835,7 @@ function openDoctrineWord(word, scroll) {
   firstRead.addEventListener("click", () => {
     const idx = BOOKMETA.findIndex(b => b.name === item.first.book);
     jumpToRef([idx, item.first.ch, item.first.v], {
-      endV: item.first.v, returnLabel: "the word " + word,
+      endV: item.first.v, returnLabel: "Study — the word " + word,
       returnAction: withScrollRestore(backToWord)
     });
   });
@@ -2786,7 +2847,7 @@ function openDoctrineWord(word, scroll) {
   echo.className = "note doctrine-echo";
   echo.textContent = item.echo;
   const doctrineChips = strongsChips(parseStrongsNumbers(item.root),
-    { label: item.word }, "the word " + word, backToWord);
+    { label: item.word }, "Study — the word " + word, backToWord);
   const numbers = parseStrongsNumbers(item.root);
   const jot = checkinBridgeRow(
     "Jot this word into today's check-in in your Journal",
@@ -2794,9 +2855,9 @@ function openDoctrineWord(word, scroll) {
       (numbers.length ? " (" + numbers.join(", ") + ")" : "") +
       ": " + plainShort(item.def));
   detail.append(h, def, jot, root, doctrineChips, first, firstRead, otHead,
-    doctrineAnchor(item.ot, "the word " + word, backToWord),
+    doctrineAnchor(item.ot, "Study — the word " + word, backToWord),
     ntHead,
-    doctrineAnchor(item.nt, "the word " + word, backToWord),
+    doctrineAnchor(item.nt, "Study — the word " + word, backToWord),
     echo);
   if (scroll) detail.scrollIntoView({ block: "start", behavior: "auto" });
 }
@@ -2847,8 +2908,9 @@ function renderDoctrine() {
 /* ---------- Topics drawer (v24) ----------
    Joshua, Dec 24 2026, ~2:30 AM: a curated Topics drawer
    grouping 8–12 key BSB verses per everyday-life subject,
-   dug into with the Read and ← Back loop. Topics tab sits
-   after Doctrine, before Foundations; the app still opens
+   dug into with the Read and ← Back loop. Topics sat as
+   its own tab after Doctrine until v26 grouped it into
+   Study, after Personal Foundations; the app still opens
    on Read. Twelve topics fold like a contents list (state
    remembered on device). Verses are references in
    data/topics.js, quotes resolved exact from the bundled
@@ -2900,7 +2962,7 @@ function topicVerseCard(topic, ref) {
   read.addEventListener("click", () => {
     jumpToRef([idx, ref.ch, ref.v], {
       endV: ref.endV || ref.v,
-      returnLabel: "Topics — " + topic.name,
+      returnLabel: "Study — Topics — " + topic.name,
       returnAction: withScrollRestore(backToTopic)
     });
   });
@@ -2956,7 +3018,7 @@ function renderTopics() {
       body.appendChild(hinge);
       body.appendChild(strongsChips([topic.hinge.strongs],
         { label: topic.hinge.word, orig: topic.hinge.orig },
-        "Topics — " + topic.name, () => showView("topics")));
+        "Study — Topics — " + topic.name, () => showView("topics")));
     }
     topic.verses.forEach(ref =>
       body.appendChild(topicVerseCard(topic, ref)));
@@ -3019,7 +3081,7 @@ function foundationsRefLabel(ref) {
 }
 function foundationsReturn(ws, qn) {
   return {
-    label: "worksheet " + ws.n + ", question " + qn,
+    label: "Study — worksheet " + ws.n + ", question " + qn,
     action: () => showView("foundations")
   };
 }
@@ -3078,7 +3140,7 @@ function appendFoundationsText(parent, text, ctx) {
     chip.addEventListener("click", () => {
       jumpToRef([idx, ch, v], {
         endV,
-        returnLabel: ctx.returnLabel || "Foundations",
+        returnLabel: ctx.returnLabel || "Study — Foundations",
         returnAction: withScrollRestore(ctx.returnAction ||
           (() => showView("foundations")))
       });
@@ -3143,11 +3205,13 @@ function renderFoundations() {
     /* Deep-dive underlines arrive when the traced layers land; never re-render
        under his fingers while he is typing an answer. */
     Promise.allSettled([ensureLexicon("OT"), ensureLexicon("NT")]).then(() => {
-      const view = $("view-foundations");
+      const view = $("view-study");
+      const body = $("studyBody-foundations");
       const active = document.activeElement;
       const typing = active && view && view.contains(active) &&
         (active.tagName === "INPUT" || active.tagName === "TEXTAREA");
-      if (!typing && view && !view.classList.contains("hidden")) renderFoundations();
+      if (!typing && view && !view.classList.contains("hidden") &&
+          body && !body.classList.contains("hidden")) renderFoundations();
     });
   }
   renderFoundationsList(foundationsProgress());
@@ -3174,14 +3238,14 @@ function renderFoundationsDetail() {
   const point = document.createElement("p");
   point.className = "f-point";
   appendFoundationsText(point, ws.point, {
-    returnLabel: "worksheet " + ws.n,
+    returnLabel: "Study — worksheet " + ws.n,
     returnAction: () => showView("foundations")
   });
   card.append(h, point);
   ws.intro.forEach(text => {
     const p = document.createElement("p");
     appendFoundationsText(p, text, {
-      returnLabel: "worksheet " + ws.n,
+      returnLabel: "Study — worksheet " + ws.n,
       returnAction: () => showView("foundations")
     });
     card.appendChild(p);
@@ -3213,7 +3277,7 @@ function renderFoundationsDetail() {
   ws.dig.forEach(text => {
     const p = document.createElement("p");
     appendFoundationsText(p, text, {
-      returnLabel: "worksheet " + ws.n + ", dig deeper",
+      returnLabel: "Study — worksheet " + ws.n + ", dig deeper",
       returnAction: () => showView("foundations")
     });
     card.appendChild(p);
@@ -3229,7 +3293,7 @@ function renderFoundationsDetail() {
     const p = document.createElement("p");
     p.className = "f-closing";
     appendFoundationsText(p, text, {
-      returnLabel: "worksheet " + ws.n,
+      returnLabel: "Study — worksheet " + ws.n,
       returnAction: () => showView("foundations")
     });
     card.appendChild(p);
@@ -3491,7 +3555,7 @@ function renderFoundationsReflect(ws, text, i) {
   div.className = "f-reflect";
   const p = document.createElement("p");
   appendFoundationsText(p, text, {
-    returnLabel: "worksheet " + ws.n + ", reflect",
+    returnLabel: "Study — worksheet " + ws.n + ", reflect",
     returnAction: () => showView("foundations")
   });
   const area = document.createElement("textarea");
@@ -3776,7 +3840,7 @@ function setupBackup() {
    never by trusting a stored date alone: a browser may
    evict cache under storage pressure, and the button says
    so plainly. About 13 MB; Wi-Fi note in How to Use. */
-const OFFLINE_CACHE = "radar-one-journal-v25";
+const OFFLINE_CACHE = "radar-study-grouped-v26";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
@@ -3905,6 +3969,7 @@ setupHowtoFolds();
 setupDownloadAll();
 setupBackup();
 setupDoctrineWordsFold();
+setupStudyFolds();
 applyTheme();
 applyFont();
 updatePickerLabels();
