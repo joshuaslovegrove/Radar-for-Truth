@@ -2077,3 +2077,57 @@ html[data-easy="on"] body.tabs-hidden .tabs{
   transform:none; pointer-events:auto}
 html[data-easy="on"] .aa-note{font-size:.92em; line-height:1.6}
 html[data-easy="on"] .note{font-size:.92em; line-height:1.6}
+
+/* Easy listening and print v97 (Joshua, Dec 24 2026,
+   2:35 PM): high contrast while Easy reading is on —
+   pure black/white grounds, stronger muted/border/
+   accent — plus bigger Listen controls. Contrast pairs
+   measured in the harness, all >= 7:1. Accent still
+   rides with bold/underline/shape, never color alone. */
+html[data-easy="on"][data-theme="dark"]{
+  --bg:#000000; --surface:#0A0A0A; --surface2:#161616;
+  --text:#FFFFFF; --muted:#E8E4DC; --border:#6B655A;
+  --control-border:#CFC8BA;
+  --accent:#FFC766; --accent-text:#000000; --link:#BFE0FF;
+  --verse-num:#FFC766; --highlight:#5A4310; --chip:#1E1C18;
+}
+html[data-easy="on"][data-theme="light"]{
+  --bg:#FFFFFF; --surface:#FFFFFF; --surface2:#F2F2F2;
+  --text:#000000; --muted:#26221C; --border:#8A8378;
+  --control-border:#4A453C;
+  --accent:#5A3400; --accent-text:#FFFFFF; --link:#003D75;
+  --verse-num:#5A3400; --highlight:#FFE9A8; --chip:#F5EFD8;
+}
+html[data-easy="on"] .listen-bar .btn{
+  min-height:64px; padding:12px 20px; font-size:1.02em}
+html[data-easy="on"] .listen-main{font-size:1.08em}
+html[data-easy="on"] .listen-speed{gap:12px}
+/* Print footer shows on paper only. */
+.print-footer{display:none}
+/* Easy print v97: the chapter alone on paper, large
+   print, black on white — no chrome, no buttons, no
+   underlines. Works from any mode; the button itself
+   shows only with Easy reading on. */
+@media print{
+  @page{margin:18mm}
+  body{background:#FFFFFF; color:#000000; padding:0;
+    font-size:20pt; line-height:1.7}
+  .topbar,.tabs,.chapter-nav,.picker,.overview-fold,
+  .legend,.page-bar,.portion-bar,.chapter-bridge,
+  .capture-note,.return-bar,.aa-popover,.walk-coach,
+  #panel,#panelBackdrop,#pickerPanel{display:none !important}
+  section.view:not(#view-read){display:none !important}
+  .chapter-heading{font-size:26pt; margin:0 0 14pt; color:#000000}
+  .verses{font-size:20pt; line-height:1.7; max-width:none;
+    padding:0; color:#000000}
+  .verses p{margin:0 0 14pt}
+  .verse-num{color:#000000; font-size:.8em}
+  button.verse-num{min-width:0; min-height:0; padding:0;
+    margin:0 .35em 0 0}
+  .word{padding:0; text-decoration:none !important}
+  .word::after{display:none}
+  .verse.flash,.verse.sheet-mark,.verse.listen-current,
+  .verse.bookmarked{background:none; box-shadow:none; padding:0}
+  .print-footer{display:block; margin:24pt 0 0;
+    font-family:var(--font-ui); font-size:12pt; color:#000000}
+}

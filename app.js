@@ -1319,7 +1319,8 @@ const els = {};
  "walkTitle","walkDesc","walkOther",
  "listenBar","listenToggle","listenStop",
  "listenSpeed","listenNext","listenDismiss","listenStatus","listenStopAfter",
- "easyOff","easyOn","easyNote","helpEasyOff","helpEasyOn","helpEasyNote"
+ "easyOff","easyOn","easyNote","helpEasyOff","helpEasyOn","helpEasyNote",
+ "printChapterBtn","printFooter"
 ].forEach(id => { els[id] = $(id); });
 
 function savePlace() {
@@ -1346,7 +1347,9 @@ function applyTheme() {
      theme, not just the OS. */
   const themeMeta = document.querySelector('meta[name="theme-color"]');
   if (themeMeta) themeMeta.setAttribute("content",
-    theme === "dark" ? "#141413" : "#FAF8F5");
+    easyReading
+      ? (theme === "dark" ? "#000000" : "#FFFFFF")
+      : (theme === "dark" ? "#141413" : "#FAF8F5"));
   els.themeToggle.textContent = theme === "dark" ? "Dark" : "Light";
   els.themeToggle.setAttribute("aria-label",
     theme === "dark" ? "Theme: Dark" : "Theme: Light");
@@ -1504,6 +1507,11 @@ function applyEasyReading() {
       "buttons, and the top bar stays put.";
   if (els.easyNote) els.easyNote.textContent = note;
   if (els.helpEasyNote) els.helpEasyNote.textContent = note;
+  /* Easy print v97: the Print chapter button stands
+     only while Easy reading is on. */
+  if (els.printChapterBtn) {
+    els.printChapterBtn.classList.toggle("hidden", !easyReading);
+  }
   store.set("easyReading", easyReading);
 }
 function setEasyReading(on) {
@@ -1511,7 +1519,9 @@ function setEasyReading(on) {
   easyReading = on;
   if (on && fontScale < 1.4) fontScale = 1.4;
   applyEasyReading();
+  applyTheme(); /* browser chrome follows the contrast */
   applyFont();
+  if (typeof paintListen === "function") paintListen();
   if (on) {
     document.body.classList.remove("header-hidden");
     document.body.classList.remove("tabs-hidden");
@@ -1523,6 +1533,20 @@ function setEasyReading(on) {
   if (!btn) return;
   btn.addEventListener("click", () => setEasyReading(on));
 });
+/* Easy print v97: large-print chapter on paper. The
+   print stylesheet strips every control; the footer
+   names the text and its public-domain standing. */
+if (els.printChapterBtn) {
+  els.printChapterBtn.addEventListener("click", () => {
+    if (els.printFooter) {
+      els.printFooter.textContent =
+        BOOKMETA[bookIdx].name + " " + chapter +
+        " — Berean Standard Bible (BSB), public domain. " +
+        "Printed from Radar for Truth.";
+    }
+    window.print();
+  });
+}
 function pageBudgetChars() {
   const w = Math.min(window.innerWidth || 390, 900);
   const h = window.innerHeight || 700;
@@ -3967,7 +3991,7 @@ const listenSupported =
   typeof window !== "undefined" &&
   "speechSynthesis" in window &&
   typeof window.SpeechSynthesisUtterance === "function";
-const LISTEN_RATES = { slower: 0.8, normal: 1, faster: 1.25 };
+const LISTEN_RATES = { slowest: 0.65, slower: 0.8, normal: 1, faster: 1.25 };
 let listenSpeed = store.get("listenSpeed", "normal");
 if (!LISTEN_RATES[listenSpeed]) listenSpeed = "normal";
 /* Quiet polish v75: stop-after-chapter, on by default —
@@ -4073,6 +4097,13 @@ function paintListen() {
     .forEach(btn => {
       const on = btn.dataset.speed === listenSpeed;
       btn.setAttribute("aria-pressed", on ? "true" : "false");
+      /* Easy listening v97: Slowest stands with Easy
+         reading on, or while it is the chosen speed —
+         a choice is never hidden from its chooser. */
+      if (btn.dataset.speed === "slowest") {
+        btn.classList.toggle("hidden",
+          !easyReading && listenSpeed !== "slowest");
+      }
     });
 }
 /* Quiet polish v75: lock-screen / headphone controls
@@ -10833,7 +10864,8 @@ function validateBackupData(data) {
     return bad("settings");
   }
   /* Listen v56: remembered speed rides in the backup. */
-  if ("listenSpeed" in data && data.listenSpeed !== "slower" &&
+  if ("listenSpeed" in data && data.listenSpeed !== "slowest" &&
+      data.listenSpeed !== "slower" &&
       data.listenSpeed !== "normal" &&
       data.listenSpeed !== "faster") return bad("settings");
   /* Quiet polish v75: bookmarks, last-studied, and the
@@ -11121,7 +11153,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-easy-reading-v96";
+const OFFLINE_CACHE = "radar-easy-listening-print-v97";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

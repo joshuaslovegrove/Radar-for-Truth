@@ -237,7 +237,7 @@
           only — context gives the meaning; debated roots are
           omitted or marked uncertain.</p>
       </div>
-        <p class="aa-version">Radar for Truth — easy reading v96</p>
+        <p class="aa-version">Radar for Truth — easy listening and print v97</p>
       </details>
     </div>
   </div>
@@ -271,6 +271,12 @@
       <div class="chapter-nav" id="chapterNav">
         <button id="prevChapter" class="btn" type="button">← Prev</button>
         <button id="nextChapter" class="btn" type="button">Next →</button>
+        <!-- Easy print v97 (Joshua, Dec 24 2026, 2:35 PM):
+             large-print chapter on paper for no-tech days.
+             Shows only with Easy reading on, so the row
+             stays clean for everyone else. -->
+        <button id="printChapterBtn" class="btn hidden" type="button"
+          aria-label="Print this chapter in large print">Print chapter</button>
         <div id="listenBar" class="listen-bar hidden" role="group"
           aria-label="Listen to this chapter read aloud">
           <button id="listenToggle" class="btn listen-main" type="button"
@@ -278,6 +284,11 @@
           <button id="listenStop" class="btn hidden" type="button">■ Stop</button>
           <div id="listenSpeed" class="listen-speed hidden" role="group"
             aria-label="Listening speed">
+            <!-- Easy listening v97: a Slowest step for
+                 older ears, shown with Easy reading on
+                 (or while it is the chosen speed). -->
+            <button class="btn listen-speed-btn" type="button"
+              data-speed="slowest" aria-pressed="false">Slowest</button>
             <button class="btn listen-speed-btn" type="button"
               data-speed="slower" aria-pressed="false">Slower</button>
             <button class="btn listen-speed-btn" type="button"
@@ -330,6 +341,7 @@
       <button id="nextPage" class="btn page-btn" type="button">Next page ▶</button>
     </div>
     <div id="verses" class="verses" aria-live="off"></div>
+    <p id="printFooter" class="print-footer"></p>
 
     <div id="portionBar" class="portion-bar hidden"></div>
 
@@ -720,6 +732,16 @@
           clean. Every word is tappable either way. Turn marks
           on in <strong>Settings → Display → Study marks</strong>
           to underline the traced words.</p>
+      </details>
+      <details class="faq-details">
+        <summary>Words or buttons too small?</summary>
+        <p class="note">Turn on <strong>Easy reading</strong> at
+          the top of this Help page, or in
+          <strong>Settings → Display</strong>. Words and buttons
+          grow, contrast strengthens, the top bar stays put,
+          Listen gains a Slowest speed, and a
+          <strong>Print chapter</strong> button puts the chapter
+          on paper in large print. One tap turns it back off.</p>
       </details>
       <details class="faq-details">
         <summary>The Listen voice sounds odd — or is missing</summary>

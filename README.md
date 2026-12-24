@@ -1398,8 +1398,17 @@ Library live in the household version.
     depth suggested, never forced. Remembered and
     carried in backup. No new files; Download All
     stays 126 files, about 25 MB.
-88. GitHub Pages live; test on a real phone
-89. Android wrapper (APK), signed, direct share
+88. Easy listening and print v97 (Dec 24, 2026;
+    Joshua 2:35 PM). With Easy reading on: high
+    contrast both themes (pairs measured >= 7:1),
+    bigger Listen controls with a Slowest speed
+    (0.65), and a Print chapter button — the chapter
+    alone on paper in 20pt large print, BSB footer.
+    Common questions gains "Words or buttons too
+    small?" No new files; Download All stays 126
+    files, about 25 MB.
+89. GitHub Pages live; test on a real phone
+90. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.

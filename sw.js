@@ -1,4 +1,4 @@
-/* Radar for Truth — offline cache, easy reading v96
+/* Radar for Truth — offline cache, easy listening and print v97
    (Joshua, Dec 24 2026, 2:31 PM: single ✕ beneath
    Study, fourth search chip shortened to H2617.
    No new files; Download All stays 126 files, about
@@ -396,7 +396,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-easy-reading-v96";
+const CACHE = "radar-easy-listening-print-v97";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
