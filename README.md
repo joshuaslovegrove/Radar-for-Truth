@@ -1370,8 +1370,14 @@ Library live in the household version.
     source trust — plain answers, folded. First-open hint
     points at the 60-second walk. No new files; Download
     All stays 126 files, about 25 MB.
-84. GitHub Pages live; test on a real phone
-85. Android wrapper (APK), signed, direct share
+84. Complaint preemption v93 (Dec 24, 2026; Joshua 2:13 PM).
+    Search rescue: a no-match search offers real alternate
+    word forms verified against the BSB word index as
+    tappable chips; a phrase gets the fewer-words road.
+    No new files; Download All stays 126 files, about
+    25 MB.
+85. GitHub Pages live; test on a real phone
+86. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.

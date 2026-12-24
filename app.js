@@ -7745,7 +7745,71 @@ function runSearch() {
   }).then(() => {
     const results = searchBible(query);
     if (!results.length) {
-      els.searchStatus.textContent = "No match for “" + query + "” in the BSB text. Word search matches the exact word form — try another form.";
+      /* Complaint preemption v93 (Joshua, Dec 24 2026,
+         2:13 PM): a no-match search used to end at a
+         sentence. Now it rescues — real alternate forms
+         that stand in the BSB word index, as tappable
+         chips; a phrase gets the fewer-words road. Every
+         suggestion is verified against the index, never
+         a guessed spelling. */
+      const isPhrase = /\s/.test(query.trim());
+      els.searchStatus.textContent = "No match for “" + query +
+        "” in the BSB text. " + (isPhrase
+          ? "Phrase search matches the exact phrase — try fewer words, or one word on its own."
+          : "Word search matches the exact word form — a close form below may be the one the BSB uses.");
+      const rescue = forms => {
+        const seen = new Set();
+        const chips = forms.filter(f =>
+          f && f !== base(query.trim()) && !seen.has(f) && seen.add(f))
+          .slice(0, 4);
+        if (!chips.length) return;
+        const div = document.createElement("div");
+        div.className = "search-result search-rescue";
+        const label = document.createElement("p");
+        label.className = "note";
+        label.textContent = "Try a form that stands in the text:";
+        div.appendChild(label);
+        chips.forEach(f => {
+          const head = document.createElement("button");
+          head.type = "button";
+          head.className = "chip";
+          head.textContent = "Search “" + f + "”";
+          head.setAttribute("aria-label", "Search for " + f);
+          head.addEventListener("click", () => {
+            els.searchInput.value = f;
+            runSearch();
+          });
+          div.appendChild(head);
+        });
+        els.searchResults.appendChild(div);
+      };
+      if (isPhrase) {
+        const longest = query.trim().toLowerCase().split(/\s+/)
+          .sort((a, b) => b.length - a.length)[0];
+        ensureWordIndex().then(() =>
+          rescue(wordIndex[base(longest)] ? [base(longest)] : [])
+        ).catch(() => {});
+      } else {
+        ensureWordIndex().then(() => {
+          const q = base(query.trim());
+          const forms = [];
+          const push = f => { if (f && wordIndex[f]) forms.push(f); };
+          [q.replace(/ies$/, "y"), q.replace(/es$/, ""),
+           q.replace(/s$/, ""), q.replace(/ing$/, ""),
+           q.replace(/ing$/, "e"), q.replace(/ed$/, ""),
+           q.replace(/ed$/, "e"), q.replace(/ly$/, ""),
+           q + "s", q + "es", q + "d", q + "ed", q + "ing",
+           q.replace(/y$/, "ies")].forEach(push);
+          if (forms.length < 4 && q.length >= 5) {
+            const stem = q.slice(0, 5);
+            Object.keys(wordIndex)
+              .filter(k => k.startsWith(stem) && k !== q)
+              .sort((a, b) => wordIndex[b][0] - wordIndex[a][0])
+              .forEach(push);
+          }
+          rescue(forms);
+        }).catch(() => {});
+      }
       return;
     }
     els.searchStatus.textContent = results.length + (results.length === 1 ? " verse" : " verses") +
@@ -10951,7 +11015,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-common-questions-v92";
+const OFFLINE_CACHE = "radar-search-rescue-v93";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
