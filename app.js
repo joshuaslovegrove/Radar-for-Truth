@@ -1,3 +1,20 @@
+/* Two drawers v42 (Joshua, Dec 24 2026, 4:35 AM):
+   prune the deep-dive sheet from six drawers to two
+   high-meaning drawers, all data preserved — First
+   mention promoted to a subtle header line ("First:
+   \u2605 ref \u00b7 Nx", star toggles the inline verse
+   preview); Strong's gloss + Root picture + Senses merge
+   into "\u25b8 Meaning & Senses" (numbered BDB /
+   Abbott-Smith senses first, verified Root picture with
+   the root-fallacy guard, exact Strong's gloss muted at
+   the bottom); Every verse + Thread forward merge into
+   "\u25b8 Scripture Threads" (OT \u2194 NT link chips,
+   Echoes & related words with inline previews, see-all
+   pill with the true verse count at the bottom).
+   Certainty/layer labels and the count-basis sentence
+   live at the top of Meaning & Senses; drawer memory
+   migrates from the old six layers. No new files;
+   Download All manifest stays 93 files. */
 /* Trail flow v41 (Joshua, Dec 24 2026, 4:27 AM):
    deep-dive / study-tree flow, minimalist progressive
    disclosure kept — breadcrumb trail pills appear only
@@ -1014,14 +1031,19 @@ function wireFold(btn, body, key, id, label, fallback) {
    always opens Senses finds it open on the next word; a
    casual reader never pays for it. Default closed: only
    Plain sense + first mention/count show on a tap. */
-function makeDrawer(parent, layer, label) {
+function makeDrawer(parent, layer, label, legacyLayers) {
   const head = document.createElement("button");
   head.type = "button";
   head.className = "fold-head drawer-head";
   const body = document.createElement("div");
   body.className = "fold-body drawer-body";
   parent.append(head, body);
-  wireFold(head, body, "foldDrawer", layer, label, false);
+  /* Two drawers v42: drawer memory migrates — a reader who
+     left any of the old six drawers open finds the merged
+     drawer open, until they choose otherwise. */
+  const migrated = (legacyLayers || []).some(id =>
+    foldIsOpen("foldDrawer", id, false));
+  wireFold(head, body, "foldDrawer", layer, label, migrated);
   return body;
 }
 /* How to Use (try-it cards v28): the five cards stay visible;
@@ -2242,7 +2264,7 @@ function refChips(refs, limit, forms) {
     const more = document.createElement("p");
     more.className = "note ref-more";
     more.textContent = "and " + (refs.length - shown.length) +
-      " more not shown here \u2014 the Every verse drawer lists them all.";
+      " more not shown here \u2014 the see-all pill below lists them all.";
     wrap.appendChild(more);
   }
   return wrap;
@@ -2478,15 +2500,9 @@ function rootPictureTexts(strongs) {
    verse text under the star reference, gloss form marked
    only where the BSB uses it, subtle Read link landing
    highlighted with Back returning to the sheet exact. */
-function firstMentionBlock(ref, forms, label) {
+function firstMentionPreview(ref, forms) {
   const box = document.createElement("div");
-  box.className = "first-mention";
-  const head = document.createElement("p");
-  head.className = "first-mention-ref";
-  const strong = document.createElement("strong");
-  strong.textContent = "\u2605 " + (label || "First mention") +
-    ": " + refText(ref);
-  head.appendChild(strong);
+  box.className = "first-mention-preview-box";
   const p = document.createElement("p");
   p.className = "ref-preview first-mention-preview";
   p.textContent = "Loading verse\u2026";
@@ -2497,7 +2513,7 @@ function firstMentionBlock(ref, forms, label) {
   read.setAttribute("aria-label",
     "Read " + refText(ref) + " in the chapter");
   read.addEventListener("click", () => refJump(ref));
-  box.append(head, p, read);
+  box.append(p, read);
   ensureBook(ref[0]).then(() => {
     const data = window.RADAR_BOOKS[BOOKMETA[ref[0]].name];
     const t = data && data.chapters[ref[1] - 1] &&
@@ -2506,9 +2522,55 @@ function firstMentionBlock(ref, forms, label) {
     p.innerHTML = "";
     markFormInPreview(p, previewText(t), forms);
   }).catch(() => {
-    p.textContent = "Verse text could not be loaded — check the " +
+    p.textContent = "Verse text could not be loaded \u2014 check the " +
       "connection; the Read link still tries.";
   });
+  return box;
+}
+function firstMentionBlock(ref, forms, label) {
+  const box = document.createElement("div");
+  box.className = "first-mention";
+  const head = document.createElement("p");
+  head.className = "first-mention-ref";
+  const strong = document.createElement("strong");
+  strong.textContent = "\u2605 " + (label || "First mention") +
+    ": " + refText(ref);
+  head.appendChild(strong);
+  box.append(head, firstMentionPreview(ref, forms));
+  return box;
+}
+/* Two drawers v42: First mention promoted to the sheet
+   header — one subtle metadata line under the root and
+   Strong's number. The \u2605 reference is tappable and
+   toggles the inline verse preview right below the line;
+   the count basis is stated in Meaning & Senses. */
+function firstLineBlock(ref, count, forms, scopeNote) {
+  const box = document.createElement("div");
+  box.className = "first-line-box";
+  const line = document.createElement("p");
+  line.className = "first-line";
+  line.appendChild(document.createTextNode("First: "));
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "first-ref";
+  btn.textContent = "\u2605 " + refText(ref);
+  btn.setAttribute("aria-expanded", "false");
+  btn.setAttribute("aria-label", "First mention " + refText(ref) +
+    (scopeNote ? " " + scopeNote : "") +
+    " — tap to show the verse");
+  line.appendChild(btn);
+  line.appendChild(document.createTextNode(
+    " \u00b7 " + Number(count).toLocaleString("en-US") + "x"));
+  const preview = firstMentionPreview(ref, forms);
+  preview.classList.add("hidden");
+  btn.addEventListener("click", () => {
+    const open = preview.classList.toggle("hidden") === false;
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+    btn.setAttribute("aria-label", "First mention " + refText(ref) +
+      (scopeNote ? " " + scopeNote : "") +
+      (open ? " — tap to hide the verse" : " — tap to show the verse"));
+  });
+  box.append(line, preview);
   return box;
 }
 function appendMeaningBlock(parent, opts) {
@@ -2528,22 +2590,46 @@ function appendMeaningBlock(parent, opts) {
       "with the gloss used there.";
   }
   parent.append(label, plain);
-  /* Layer 2 of the stack: first mention + count, visible.
-     The caller hands it in as opts.facts so it sits between
-     Plain sense and the drawers. */
-  if (opts.facts && opts.factsInDrawer) {
-    /* Minimal screens v39: the sheet opens with only word,
-       root, Strong's number, and Plain sense; first mention,
-       count, and badges wait in their own drawer row. */
-    const drawer = makeDrawer(parent, "facts", "First mention & count");
+  if (opts.sheet) {
+    /* Two drawers v42 (sheet): one "\u25b8 Meaning & Senses"
+       drawer — certainty/layer labels and the count-basis
+       sentence first (findable, honest), then the numbered
+       BDB / Abbott-Smith senses, then the verified Root
+       picture with its guard, then the exact Strong's gloss
+       as a muted reference line at the bottom. The journal
+       bridge still rides along; renderPanel moves it to the
+       quiet foot of the sheet. */
+    if (opts.bridge) parent.appendChild(opts.bridge);
+    const drawer = makeDrawer(parent, "meaning", "Meaning & Senses",
+      ["facts", "strongs", "root", "senses"]);
     if (opts.badges) drawer.appendChild(opts.badges);
-    if (opts.firstMention) drawer.appendChild(opts.firstMention);
-    drawer.appendChild(opts.facts);
-  } else if (opts.facts) parent.appendChild(opts.facts);
-  /* Journal bridge (v21): visible without opening drawers,
-     below Plain sense + facts, above the drawer stack. */
+    if (opts.facts) drawer.appendChild(opts.facts);
+    appendSenses(drawer, parseStrongsNumbers(opts.strongs),
+      Object.assign({}, opts, { inlineSenses: true, hideLxx: true }));
+    rootPictureTexts(opts.strongs).forEach(text => {
+      const rp = document.createElement("p");
+      rp.className = "root-picture";
+      rp.textContent = text;
+      drawer.appendChild(rp);
+    });
+    if (opts.meaning) {
+      const hebrew = /^H/.test(String(opts.strongs || "H"));
+      const glossLabel = document.createElement("p");
+      glossLabel.className = "strongs-label muted-gloss-label";
+      glossLabel.textContent = hebrew
+        ? "Strong's Hebrew Dictionary (1894)"
+        : "Strong's Greek Dictionary (1890)";
+      const meaning = document.createElement("p");
+      meaning.className = "meaning muted-gloss";
+      appendRichText(meaning, opts.meaning, opts.returnLabel, opts.returnAction);
+      drawer.append(glossLabel, meaning);
+    }
+    return;
+  }
+  /* Lemma view keeps its stack: facts visible, then gloss,
+     root picture, and senses drawers. */
+  if (opts.facts) parent.appendChild(opts.facts);
   if (opts.bridge) parent.appendChild(opts.bridge);
-  /* Drawers, simplest to deepest. Nothing deleted — folded. */
   if (opts.meaning) {
     const hebrew = /^H/.test(String(opts.strongs || "H"));
     const drawer = makeDrawer(parent, "strongs",
@@ -2607,11 +2693,17 @@ function appendSenses(parent, numbers, opts) {
       const hebrew = num[0] === "H";
       const label = "Senses" + (numbers.length > 1 ? " " + num : "") +
         (hebrew ? " — BDB (1906)" : " — Abbott-Smith (1922)");
-      const head = document.createElement("button");
-      head.type = "button";
-      head.className = "fold-head senses-head";
+      /* Two drawers v42: inside Meaning & Senses the senses
+         stand open under their own quiet label — the drawer
+         is the fold, no second fold inside it. */
+      const head = document.createElement(opts.inlineSenses ? "p" : "button");
+      if (!opts.inlineSenses) head.type = "button";
+      head.className = opts.inlineSenses
+        ? "senses-label" : "fold-head senses-head";
+      if (opts.inlineSenses) head.textContent = label;
       const body = document.createElement("div");
-      body.className = "fold-body senses-body";
+      body.className = opts.inlineSenses
+        ? "senses-body" : "fold-body senses-body";
       const list = document.createElement("ol");
       list.className = "senses-list";
       bullets.forEach(b => {
@@ -2626,7 +2718,7 @@ function appendSenses(parent, numbers, opts) {
         (hebrew ? "BDB" : "Abbott-Smith") +
         " article. Context picks the sense in each verse.";
       body.appendChild(note);
-      if (!hebrew && !Array.isArray(data) && data.x && data.x.length) {
+      if (!opts.hideLxx && !hebrew && !Array.isArray(data) && data.x && data.x.length) {
         const lxxLabel = document.createElement("p");
         lxxLabel.className = "lxx-label";
         lxxLabel.textContent =
@@ -2648,7 +2740,7 @@ function appendSenses(parent, numbers, opts) {
           row.appendChild(b);
         });
         body.appendChild(row);
-      } else if (!hebrew && !Array.isArray(data) && data.l && data.l.length) {
+      } else if (!opts.hideLxx && !hebrew && !Array.isArray(data) && data.l && data.l.length) {
         const lxx = document.createElement("p");
         lxx.className = "lxx-label";
         lxx.textContent =
@@ -2657,7 +2749,8 @@ function appendSenses(parent, numbers, opts) {
         body.appendChild(lxx);
       }
       slot.append(head, body);
-      wireFold(head, body, "foldDrawer", "senses", label, false);
+      if (!opts.inlineSenses)
+        wireFold(head, body, "foldDrawer", "senses", label, false);
     }).catch(() => {
       const p = document.createElement("p");
       p.className = "note";
@@ -2726,9 +2819,21 @@ function branchGroup(box, label) {
 }
 function appendBranchGroups(box, e, threadBody) {
   const numbers = parseStrongsNumbers(e.strongs);
-  const sameRoot = branchGroup(box, "Same root");
+  /* Two drawers v42: Scripture Threads order — the
+     OT \u2194 NT link first, then Echoes & related words
+     (Same root and Echoes keep their quiet sub-labels).
+     The caller fills the echoes section with the See-it /
+     thread-forward previews and notes, then the see-all
+     pill closes the drawer. */
   const bridge = branchGroup(box, "OT ↔ NT link");
-  const echoes = branchGroup(box, "Echoes");
+  const echoesSection = document.createElement("div");
+  echoesSection.className = "threads-echoes";
+  const eh = document.createElement("h3");
+  eh.textContent = "Echoes & related words";
+  echoesSection.appendChild(eh);
+  box.appendChild(echoesSection);
+  const sameRoot = branchGroup(echoesSection, "Same root");
+  const echoes = branchGroup(echoesSection, "Echoes");
   /* Echoes: related words that are not the same root —
      already in hand, shown as soon as the drawer opens. */
   const related = (e.related || []).map(id => byId[id]).filter(Boolean)
@@ -2777,7 +2882,19 @@ function appendBranchGroups(box, e, threadBody) {
       /* Greek → Hebrew: Abbott-Smith LXX renders, per number. */
       numbers.forEach(num => {
         ensureSenses(num).then(data => {
-          if (!data || Array.isArray(data) || !data.x) return;
+          if (!data || Array.isArray(data)) return;
+          if (!data.x || !data.x.length) {
+            if (data.l && data.l.length) {
+              const line = document.createElement("p");
+              line.className = "note lxx-line";
+              line.textContent = "In the Septuagint (the Greek Old " +
+                "Testament), this word renders Hebrew: " +
+                data.l.join(", ") + ".";
+              bridge.list.appendChild(line);
+              bridge.show();
+            }
+            return;
+          }
           data.x.slice(0, 6).forEach(([hnum, heb]) => {
             bridge.list.appendChild(chipButton(
               heb + " · " + hnum,
@@ -2818,18 +2935,22 @@ function appendBranchGroups(box, e, threadBody) {
         }).catch(() => {});
     }
   };
-  if (foldIsOpen("foldDrawer", "thread", false)) load();
+  if (foldIsOpen("foldDrawer", "threads", false) ||
+      foldIsOpen("foldDrawer", "thread", false) ||
+      foldIsOpen("foldDrawer", "every-verse", false)) load();
   else {
     const head = threadBody.previousElementSibling;
     if (head) head.addEventListener("click", load, { once: true });
   }
+  return echoesSection;
 }
 
 function renderEntry(e) {
-  /* Deep dive stack v20: word + Plain sense + first
-     mention/count visible; everything deeper is a labeled
-     drawer (Strong's gloss, Root picture, Senses, Every
-     verse, Thread forward / related). Nothing deleted. */
+  /* Two drawers v42: the sheet opens with the word, its
+     Hebrew/Greek root and Strong's number, the subtle
+     First line, and Plain sense — then exactly two
+     drawers: Meaning & Senses, Scripture Threads.
+     Nothing deleted; everything deeper waits folded. */
   const h = document.createElement("h2");
   h.textContent = e.label;
   const orig = document.createElement("p");
@@ -2841,16 +2962,7 @@ function renderEntry(e) {
   const lemmaStack = studyStack.slice();
   const lemmaOrigin = studyOrigin;
   const lemmaSra = studyReturnAction;
-  /* Lemma search v17: the Strong's number itself is tappable.
-     Stack v20: the chip lives in the Every verse drawer. */
   const numbers = parseStrongsNumbers(e.strongs);
-  const lemmaChips = strongsChips(numbers,
-    { orig: e.orig, meaning: e.meaning, label: e.label },
-    "study tree",
-    () => {
-      studyStack = lemmaStack; studyOrigin = lemmaOrigin;
-      studyReturnAction = lemmaSra; showPanel();
-    });
   const badges = document.createElement("p");
   const cert = document.createElement("span");
   cert.className = "badge";
@@ -2866,36 +2978,39 @@ function renderEntry(e) {
     : e.scope === "OT" ? "the Old Testament" : "the New Testament";
   const facts = document.createElement("p");
   facts.className = "dive-facts";
-  /* Count basis stated plainly (v13): the count is occurrences of
-     the listed English forms standing on their own — a form inside
-     a hyphenated compound ("law" in "daughter-in-law") is not a
-     mention. Entries that never stand alone say so. */
+  /* Count basis stated plainly and truly (v42, audit fail
+     closed in wording): the header count is mentions of the
+     listed English forms standing on their own in scope —
+     a form inside a hyphenated compound ("law" in
+     "daughter-in-law") is not a mention — and where the
+     same English word also renders other roots or names
+     (God/god, LORD/Lord/lord), this entry counts only the
+     mentions traced to this root, so its first shown is
+     the first of those traced mentions. Entries that never
+     stand alone say so. */
   const formsText = e.forms.join(", ");
   let factsText = "";
   if (e.compoundOnly) {
     factsText += "This word never stands on its own in " + scopeName +
       " — it appears only inside hyphenated words";
     if (e.first) factsText += ", first at " + refText(e.first);
-    factsText += ". Appears " + e.count + (e.count === 1 ? " time" : " times") +
-      " in " + scopeName + ", always inside hyphenated words" +
+    factsText += ". The count above is its appearances in " +
+      scopeName + ", always inside hyphenated words" +
       " (English forms: " + formsText + ").";
   } else {
-    /* Trail flow v41: the star preview above carries the
-       first mention; the count sentence stands on its own. */
-    factsText += "Appears " + e.count + (e.count === 1 ? " time" : " times") +
-      " in " + scopeName + ", counting its English forms (" + formsText +
-      ") standing on their own — not inside hyphenated words.";
+    factsText += "The count above is mentions of its English forms (" +
+      formsText + ") standing on their own in " + scopeName +
+      " — not inside hyphenated words. Where the same English " +
+      "word also renders other roots or names, this entry counts " +
+      "only the mentions traced to this root, and the \u2605 first " +
+      "shown is the first of those traced mentions.";
   }
   facts.textContent = factsText;
   const meaningBlock = document.createElement("div");
   appendMeaningBlock(meaningBlock, {
+    sheet: true,
     meaning: e.meaning, forms: e.forms, strongs: e.strongs, facts,
-    factsInDrawer: true, badges,
-    firstMention: (e.first && !e.compoundOnly)
-      ? firstMentionBlock(e.first, e.forms,
-          e.scope === "NT" ? "First mention in the New Testament"
-                           : "First mention")
-      : null,
+    badges,
     bridge: journalBridgeRow("Jot in Journal",
       "Jot this word and verse into today's journal entry",
       () => entryJotLine(e)),
@@ -2906,16 +3021,24 @@ function renderEntry(e) {
       studyReturnAction = lemmaSra; showPanel();
     }
   });
-  els.panelBody.append(h, orig, meaningBlock);
-
-  if (numbers.length) {
-    const drawer = makeDrawer(els.panelBody, "every-verse",
-      "Every verse — " + numbers.join(", "));
-    drawer.appendChild(lemmaChips);
+  els.panelBody.append(h, orig);
+  if (e.first) {
+    els.panelBody.appendChild(firstLineBlock(e.first, e.count, e.forms,
+      e.scope === "NT" ? "in the New Testament"
+        : e.scope === "Genesis" ? "in Genesis" : "in the Old Testament"));
   }
+  els.panelBody.appendChild(meaningBlock);
 
-  const thread = makeDrawer(els.panelBody, "thread",
-    "Thread forward / related words");
+  /* Scripture Threads: OT \u2194 NT link chips first, then
+     Echoes & related words (branch chips, See-it and
+     thread-forward previews, notes), then the see-all
+     pill with the true verse count at the bottom. */
+  const thread = makeDrawer(els.panelBody, "threads",
+    "Scripture Threads", ["every-verse", "thread"]);
+  const branchBox = document.createElement("div");
+  branchBox.className = "branch-groups";
+  thread.appendChild(branchBox);
+  const echoes = appendBranchGroups(branchBox, e, thread);
   /* NT entry whose English form appears earlier in the OT */
   if (e.scope === "NT" && wordIndex) {
     const wi = wordIndex[base(e.label)];
@@ -2924,18 +3047,18 @@ function renderEntry(e) {
       note.className = "note";
       note.textContent = "The English form first appears in the Old Testament at " +
         refText([wi[1], wi[2], wi[3]]) + " — a different root there. Echoes to trace.";
-      thread.appendChild(note);
+      echoes.appendChild(note);
     }
   }
   if (e.refs.length) {
     const rh = document.createElement("h3");
     rh.textContent = e.scope === "Genesis" ? "See it in Genesis" : "See it in the Bible";
-    thread.append(rh, refChips(e.refs, 14, e.forms));
+    echoes.append(rh, refChips(e.refs, 14, e.forms));
     if (e.refsSampled) {
       const note = document.createElement("p");
       note.className = "note";
       note.textContent = "Showing a spread of its mentions across " + scopeName + ".";
-      thread.appendChild(note);
+      echoes.appendChild(note);
     }
   }
   if (e.layer === "traced") {
@@ -2950,37 +3073,40 @@ function renderEntry(e) {
         : "") +
       ". Meaning: Strong's " + (e.lang === "greek" ? "Greek Dictionary (1890)" : "Hebrew Dictionary (1894)") +
       ", public domain.";
-    thread.appendChild(credit);
+    echoes.appendChild(credit);
   }
   const later = e.refs.filter(r => cmpRef(r, studyOrigin) > 0);
   const th = document.createElement("h3");
   th.textContent = "Thread forward — where it travels next" +
     (e.scope === "Genesis" ? " in Genesis" : " in the Bible");
-  thread.appendChild(th);
+  echoes.appendChild(th);
   if (later.length) {
-    thread.appendChild(refChips(later, 6, e.forms));
+    echoes.appendChild(refChips(later, 6, e.forms));
     const echo = document.createElement("p");
     echo.className = "note";
     echo.textContent = "Echoes to follow through the text — patterns to trace, not fulfillment claims.";
-    thread.appendChild(echo);
+    echoes.appendChild(echo);
   } else {
     const p = document.createElement("p");
     p.className = "note";
     p.textContent = e.refsSampled
       ? "No later mention in the spread shown after " + refText(studyOrigin) + "."
       : "No later mention in " + scopeName + " after " + refText(studyOrigin) + ".";
-    thread.appendChild(p);
+    echoes.appendChild(p);
   }
-  const rh = document.createElement("h3");
-  rh.textContent = "Branch the tree";
-  const branchBox = document.createElement("div");
-  branchBox.className = "branch-groups";
-  thread.append(rh, branchBox);
-  appendBranchGroups(branchBox, e, thread);
   const note = document.createElement("p");
   note.className = "note";
   note.textContent = "CLEAR returns to " + refText(studyOrigin) + ", the exact verse you started from.";
-  thread.appendChild(note);
+  echoes.appendChild(note);
+  if (numbers.length) {
+    thread.appendChild(seeAllPills(numbers,
+      { orig: e.orig, meaning: e.meaning, label: e.label },
+      "study tree",
+      () => {
+        studyStack = lemmaStack; studyOrigin = lemmaOrigin;
+        studyReturnAction = lemmaSra; showPanel();
+      }));
+  }
 }
 function renderPlainWord(word) {
   const h = document.createElement("h2"); h.textContent = word;
@@ -2992,19 +3118,24 @@ function renderPlainWord(word) {
   p.className = "meaning";
   p.textContent = "This word is not in the traced set yet, so no meaning is shown — never guessed. " +
     "The traced layer grows piece by piece.";
-  els.panelBody.append(h, p);
+  els.panelBody.append(h, badges, p);
   els.panelBody.appendChild(journalBridgeRow("Jot in Journal",
     "Jot this word and verse into today's journal entry",
     () => "@" + refText(studyOrigin) + " — " + word + ": not yet traced"));
   const wi = wordIndex && wordIndex[base(word)];
   if (wi) {
+    /* Two drawers v42: same header First line as a traced
+       dive — star toggles the verse preview; no drawers
+       where there is nothing deeper to fold. */
+    els.panelBody.appendChild(
+      firstLineBlock([wi[1], wi[2], wi[3]], wi[0], [word],
+        "in the whole Bible"));
     const facts = document.createElement("p");
-    facts.textContent = "Appears " + wi[0] + (wi[0] === 1 ? " time" : " times") +
-      " in the Bible, standing on its own — not inside hyphenated words.";
-    const drawer = makeDrawer(els.panelBody, "facts",
-      "First mention & count");
-    drawer.append(badges,
-      firstMentionBlock([wi[1], wi[2], wi[3]], [word]), facts);
+    facts.className = "dive-facts";
+    facts.textContent = "The count above is mentions of this word " +
+      "standing on its own in the whole Bible — not inside " +
+      "hyphenated words.";
+    els.panelBody.appendChild(facts);
     const list = document.createElement("div");
     list.className = "ref-list";
     list.appendChild(chipButton("Search “" + base(word) + "” in the Bible", null, () => {
@@ -3013,7 +3144,7 @@ function renderPlainWord(word) {
       els.searchInput.value = base(word);
       runSearch();
     }));
-    drawer.appendChild(list);
+    els.panelBody.appendChild(list);
   } else if (wordIndex) {
     const note = document.createElement("p");
     note.className = "note";
@@ -3219,6 +3350,38 @@ function strongsChips(numbers, hint, returnLabel, returnAction) {
     b.addEventListener("click", () =>
       openLemma(num, { hint, returnLabel, returnAction }));
     row.appendChild(b);
+  });
+  return row;
+}
+/* Two drawers v42: the see-all pill closing Scripture
+   Threads — "[Strong's #] — see all [N] verses", N the
+   true verse count from the lemma index (unique verses,
+   not occurrences). Until the index answers, the pill
+   says "see every verse" — no invented number. */
+function seeAllPills(numbers, hint, returnLabel, returnAction) {
+  const row = document.createElement("div");
+  row.className = "strongs-row see-all-row";
+  numbers.forEach(num => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "btn strongs-chip see-all-pill";
+    b.textContent = num + " — see every verse";
+    b.setAttribute("aria-label",
+      "See every verse tagged " + num + " in STEPBible alignment");
+    b.addEventListener("click", () =>
+      openLemma(num, { hint, returnLabel, returnAction }));
+    row.appendChild(b);
+    ensureLemma(num).then(entry => {
+      if (!entry || !entry.v) return;
+      const verses = new Set(entry.v.split(" ")
+        .map(part => part.split(":")[0])).size;
+      b.textContent = num + " — see all " +
+        verses.toLocaleString("en-US") +
+        (verses === 1 ? " verse" : " verses");
+      b.setAttribute("aria-label", "See all " +
+        verses.toLocaleString("en-US") + " verses tagged " + num +
+        " in STEPBible alignment");
+    }).catch(() => { /* pill keeps its honest words */ });
   });
   return row;
 }
@@ -5282,7 +5445,7 @@ function setupBackup() {
    never by trusting a stored date alone: a browser may
    evict cache under storage pressure, and the button says
    so plainly. About 13 MB; Wi-Fi note in How to Use. */
-const OFFLINE_CACHE = "radar-trail-flow-v41";
+const OFFLINE_CACHE = "radar-two-drawers-v42";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

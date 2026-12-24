@@ -562,8 +562,25 @@ Library live in the household version.
     entry: origin verse, then each step with Strong's
     number and tappable @verse first-mention chip.
     No new files; Download All manifest stays 93 files.
-33. GitHub Pages live; test on a real phone
-33. Android wrapper (APK), signed, direct share
+33. Two drawers v42 (Dec 24, 2026, Joshua's spec: prune
+    the deep-dive sheet from six drawers to two, all data
+    preserved): First mention promoted to a subtle header
+    line ("First: \u2605 ref \u00b7 Nx") beneath root and
+    Strong's number, the star toggling the inline verse
+    preview; Strong's gloss + Root picture + Senses merge
+    into "\u25b8 Meaning & Senses" — numbered BDB /
+    Abbott-Smith senses first, verified Root picture with
+    the root-fallacy guard, exact Strong's gloss muted at
+    the bottom, certainty/layer labels and the count-basis
+    sentence at the top; Every verse + Thread forward
+    merge into "\u25b8 Scripture Threads" — OT \u2194 NT
+    link chips, Echoes & related words with inline verse
+    previews, see-all pill with the true verse count at
+    the bottom launching the full list, Back exact.
+    Drawer memory migrates from the old six layers.
+    No new files; Download All manifest stays 93 files.
+34. GitHub Pages live; test on a real phone
+35. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.

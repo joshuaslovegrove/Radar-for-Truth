@@ -1,8 +1,17 @@
-/* Radar for Truth — offline cache, trail flow v41
+/* Radar for Truth — offline cache, two drawers v42
+   (Joshua, Dec 24 2026, 4:35 AM: deep-dive sheet pruned
+   from six drawers to two — First mention in the header
+   line with tappable star preview; Meaning & Senses
+   (senses, root picture guard, muted Strong's gloss);
+   Scripture Threads (OT \u2194 NT link, Echoes & related
+   words, see-all pill with true count). All data,
+   certainty labels, and the root-fallacy guard preserved.
+   No new files; Download All manifest stays 93.)
+   Trail flow v41 history:
    (Joshua, Dec 24 2026, 4:27 AM: deep-dive / study-tree
    flow — breadcrumb trail pills, inline first-mention
    preview, categorized branch chips (Same root /
-   OT ↔ NT link / Echoes), Save trail bullet outline.
+   OT \u2194 NT link / Echoes), Save trail bullet outline.
    No new files; Download All manifest stays 93.)
    Minimal polish v40 history:
    (Joshua, Dec 24 2026, 4:22 AM: final minimalist polish —
@@ -223,7 +232,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-trail-flow-v41";
+const CACHE = "radar-two-drawers-v42";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
