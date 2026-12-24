@@ -25,11 +25,11 @@
     <button id="aaBtn" class="btn aa-btn" type="button"
       aria-haspopup="dialog" aria-expanded="false"
       aria-controls="aaPopover"
-      aria-label="Reading settings">Aa</button>
+      aria-label="Aa settings">Aa</button>
     <div id="aaPopover" class="aa-popover hidden" role="dialog"
-      aria-label="Reading settings">
+      aria-label="Aa settings">
       <div class="aa-head">
-        <strong>Reading settings</strong>
+        <strong>Aa — Settings</strong>
         <button id="aaClose" class="btn aa-close" type="button">✕ Close</button>
       </div>
       <p class="aa-label" id="aaFontLabel">Text size</p>
@@ -45,295 +45,14 @@
       <button id="readingModeToggle" class="btn aa-full" type="button" aria-pressed="false">Reading: Scroll</button>
       <p class="aa-label">Light or dark</p>
       <button id="themeToggle" class="btn aa-full" type="button" aria-pressed="true">Switch to Light</button>
-    </div>
-  </div>
-</header>
-
-<div id="returnBar" class="return-bar hidden">
-  <button id="returnBtn" class="btn primary" type="button">← Back</button>
-</div>
-
-<main>
-  <section id="view-read" class="view">
-    <div class="picker">
-      <div class="chapter-nav">
-        <button id="prevChapter" class="btn" type="button">← Prev</button>
-        <button id="nextChapter" class="btn" type="button">Next →</button>
+      <div class="aa-settings" id="aaSettingsOffline">
+        <p class="aa-label aa-settings-head">Settings &amp; Offline</p>
+        <p class="aa-note">Download All for Offline, Backup &amp;
+          Export, and Sources &amp; Attribution live here now.</p>
+      <div class="offline-actions">
+        <button id="downloadAllBtn" class="btn primary" type="button">Download All for Offline</button>
+        <p id="downloadAllStatus" class="note" role="status"></p>
       </div>
-      <p id="bookNote" class="note" role="status"></p>
-    </div>
-
-    <div id="pickerPanel" class="card picker-panel hidden" role="dialog" aria-label="Choose book and chapter">
-      <h2 id="pickerTitle">Choose a book</h2>
-      <form id="pickerFilterForm" class="picker-filter-form">
-        <label for="pickerFilterInput"><strong>Type a book or reference</strong></label>
-        <div class="search-row picker-filter-row">
-          <input id="pickerFilterInput" type="search" autocomplete="off"
-            enterkeyhint="go" placeholder="Type a book… (gen, 1 cor, Ps 23:1)">
-          <button id="pickerGoBtn" class="btn primary" type="submit">Go</button>
-        </div>
-        <p id="pickerFilterStatus" class="note" role="status"></p>
-      </form>
-      <div class="picker-form-switch" role="group" aria-label="Picker form: list or grid">
-        <span id="pickerFormLabel" class="picker-form-label">Books shown as:</span>
-        <button id="pickerFormList" class="btn form-btn" type="button" aria-pressed="false">List</button>
-        <button id="pickerFormGrid" class="btn form-btn selected" type="button" aria-pressed="true">✓ Grid</button>
-      </div>
-      <div id="pickerBody"></div>
-      <div class="chapter-nav picker-actions">
-        <button id="pickerBack" class="btn hidden" type="button">← Back to books</button>
-        <button id="pickerCancel" class="btn" type="button">✕ Close — keep my place</button>
-      </div>
-    </div>
-
-    <div class="overview-fold" id="overviewFold">
-      <button id="overviewToggle" class="overview-link" type="button"
-        aria-expanded="false" aria-controls="contextCard">▸ Chapter overview &amp; key words — tap to open</button>
-      <article id="contextCard" class="card context hidden" aria-label="Chapter overview"></article>
-    </div>
-
-    <p class="legend" id="marksLegend"><span class="deep-example">Underlined words</span> carry a deep dive.
-      Every word is tappable. Words without an underline say plainly if they are not yet traced.</p>
-
-    <h2 id="chapterHeading" class="chapter-heading"></h2>
-    <div id="pageBar" class="page-bar hidden" role="group" aria-label="Turn the page">
-      <button id="prevPage" class="btn page-btn" type="button">◀ Prev page</button>
-      <span id="pageStatus" class="page-status" role="status"></span>
-      <button id="nextPage" class="btn page-btn" type="button">Next page ▶</button>
-    </div>
-    <div id="verses" class="verses" aria-live="off"></div>
-
-    <div id="portionBar" class="portion-bar hidden"></div>
-
-    <div id="pageBarBottom" class="page-bar hidden" role="group" aria-label="Turn the page">
-      <button id="prevPage2" class="btn page-btn" type="button">◀ Prev page</button>
-      <span id="pageStatus2" class="page-status" role="status"></span>
-      <button id="nextPage2" class="btn page-btn" type="button">Next page ▶</button>
-    </div>
-
-    <div class="chapter-nav bottom">
-      <button id="prevChapter2" class="btn" type="button">← Prev chapter</button>
-      <button id="nextChapter2" class="btn" type="button">Next chapter →</button>
-    </div>
-  </section>
-
-
-
-
-
-
-
-  <section id="view-study" class="view hidden">
-    <div class="card">
-      <h2>Study</h2>
-      <p class="note">The guided study tools, grouped on one screen:
-        <strong>Reading Plans</strong>, <strong>Follow the Doctrine</strong>,
-        <strong>Personal Foundations</strong>, and <strong>Topics</strong>.
-        Tap a heading to open it; tap again to close it.
-        The page remembers what you left open.</p>
-    </div>
-    <div class="study-section" id="study-section-plans">
-      <button id="studyFold-plans" class="fold-head study-fold-head" type="button"
-        aria-expanded="false" aria-controls="studyBody-plans">▸ Reading Plans — tap to open</button>
-      <div id="studyBody-plans" class="fold-body study-body hidden">
-    <div class="card">
-      <h2>Reading plans</h2>
-      <p><strong>Grace with setbacks. The journey always continues.</strong></p>
-      <p class="note">Four plans through the whole Bible — all 1,189 chapters,
-        whole chapters only. Missed days lose nothing: portions wait,
-        finished ones stay checked off ✓ as reinforcement, and the next
-        portion is simply the next one whenever you come back.
-        Nothing is owed, ever.</p>
-      <h3>Choose a plan</h3>
-      <div id="planPicker" class="plan-picker" role="group" aria-label="Choose a reading plan"></div>
-      <p id="planStatus" class="note" role="status"></p>
-    </div>
-
-    <div class="card" id="planNextCard">
-      <h2 id="planNextHeading">Next portion</h2>
-      <p id="planNextRange" class="plan-range"></p>
-      <p id="planNextNote" class="note"></p>
-      <div class="chapter-nav">
-        <button id="planReadBtn" class="btn primary picker-btn" type="button">Read this portion</button>
-        <button id="planDoneBtn" class="btn picker-btn" type="button">✓ Mark this portion done</button>
-      </div>
-    </div>
-
-    <div class="card">
-      <h3>Start date</h3>
-      <p class="note">The start date only sets which portion the calendar
-        calls today's. Changing it never moves your check marks.</p>
-      <label for="planStartInput"><strong>Plan start date</strong></label>
-      <div class="search-row">
-        <input id="planStartInput" type="date">
-        <button id="planStartBtn" class="btn" type="button">Set start date</button>
-      </div>
-      <p id="planStartStatus" class="note" role="status"></p>
-      <h3>Restart</h3>
-      <p class="note">Restarting clears this plan's check marks and starts
-        it again from today. Other plans keep their progress.
-        It only happens if you tap and confirm.</p>
-      <button id="planRestartBtn" class="btn" type="button">Restart this plan…</button>
-      <div id="planRestartConfirm" class="hidden">
-        <p id="planRestartText"><strong>Restart this plan?</strong>
-          Finished check marks for this plan will be cleared.</p>
-        <div class="chapter-nav">
-          <button id="planRestartYes" class="btn primary" type="button">Yes, restart it</button>
-          <button id="planRestartNo" class="btn" type="button">Keep my progress</button>
-        </div>
-      </div>
-    </div>
-
-    <div class="card">
-      <h3 id="planListHeading">All portions</h3>
-      <p class="note">Finished portions stay visible, checked off ✓ —
-        reinforcement, never deleted. Tap a portion to read it,
-        or tap its button to check it off (tap again to undo).</p>
-      <button id="planJumpNext" class="btn" type="button">Jump to next portion ↓</button>
-      <div id="planList" class="plan-list"></div>
-    </div>
-      </div>
-    </div>
-    <div class="study-section" id="study-section-doctrine">
-      <button id="studyFold-doctrine" class="fold-head study-fold-head" type="button"
-        aria-expanded="false" aria-controls="studyBody-doctrine">▸ Follow the Doctrine — tap to open</button>
-      <div id="studyBody-doctrine" class="fold-body study-body hidden">
-    <div class="card">
-      <h2>Follow the Doctrine</h2>
-      <p class="note">I know a lot of people don't know doctrine. Helping
-        them with it will anchor them. Especially in this modern world.</p>
-      <div id="doctrineLines"></div>
-    </div>
-
-    <div class="card">
-      <h2>Daily check-in</h2>
-      <p class="note">A dated note on where you walked today — which line
-        held you, what you noticed. Grace, no streaks: missed days lose
-        nothing, and nothing is owed. It lives in your Journal now,
-        as a <strong>Daily check-in</strong> section inside the day's
-        entry — one journal, one place to look. References like
-        Romans 8:4 in a note become tappable @ chips. Saved on this
-        device only.</p>
-      <button id="checkinBridgeBtn" class="btn primary checkin-bridge-btn"
-        type="button">Today's check-in lives in your Journal →</button>
-    </div>
-
-    <div class="card">
-      <h2>Words doctrine hangs on</h2>
-      <p class="note">Twenty load-bearing words. Each one: a simple
-        definition first, the Hebrew or Greek root with its certainty
-        label, the first mention in the Bible, and one Old Testament
-        and one New Testament anchor. Tap a word to dig.</p>
-      <button id="doctrineWordsFold" class="fold-head" type="button"
-        aria-expanded="false" aria-controls="doctrineWordsBody">▸ The 20 words — tap to open</button>
-      <div id="doctrineWordsBody">
-        <div id="doctrineWords" class="doctrine-words" role="group" aria-label="Words doctrine hangs on"></div>
-      </div>
-      <div id="doctrineWordDetail"></div>
-    </div>
-      </div>
-    </div>
-    <div class="study-section" id="study-section-foundations">
-      <button id="studyFold-foundations" class="fold-head study-fold-head" type="button"
-        aria-expanded="false" aria-controls="studyBody-foundations">▸ Personal Foundations — tap to open</button>
-      <div id="studyBody-foundations" class="fold-body study-body hidden">
-    <div class="card">
-      <h2>Personal Foundations</h2>
-      <p><strong>It will have to make a person dig.</strong></p>
-      <p class="note">Ten worksheets for one person, one at a time.
-        Each one: a point first, plain questions, exact BSB verses
-        with blanks you type into. The answer stays locked until
-        you try a blank or open the verse with <strong>Read</strong> —
-        digging first is the design. Checking forgives articles,
-        case, and punctuation. A right answer earns the full verse
-        and a thread forward. Wrong blanks read (not yet), in plain
-        words. Progress, answers, and reflect notes save on this
-        device, per worksheet. Grace with setbacks — finished work
-        stays checked ✓ as reinforcement, and nothing is owed.</p>
-      <h3>The 10 foundations</h3>
-      <div id="foundationsList" class="compact-grid foundations-grid" role="group"
-        aria-label="Choose a foundations worksheet"></div>
-    </div>
-    <div id="foundationsDetail"></div>
-      </div>
-    </div>
-    <div class="study-section" id="study-section-topics">
-      <button id="studyFold-topics" class="fold-head study-fold-head" type="button"
-        aria-expanded="false" aria-controls="studyBody-topics">▸ Topics — tap to open</button>
-      <div id="studyBody-topics" class="fold-body study-body hidden">
-    <div class="card">
-      <h2>Topics</h2>
-      <p class="note">Everyday-life questions, dug into with
-        Scripture. Twelve topics — Anxiety, Forgiveness, Wisdom,
-        Suffering, Prayer, Stewardship, Hope, Grief,
-        Marriage &amp; Family, Work, Money &amp; Debt, and Rest.
-        Each one groups 8–12 key verses, quoted exact from the
-        BSB, with one plain line on why the verse sits there.
-        Where a verse is commonly read against its passage,
-        a context line says so. The twelve topics sit in a
-        compact grid, verse count on each pill. Tap a topic
-        pill to open it below the grid, tap
-        <strong>Read</strong> to land on the verse — every word
-        stays tappable there — and the big <strong>← Back</strong>
-        bar brings you back to the topic.</p>
-      <div id="topicsList"></div>
-    </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="view-search" class="view hidden">
-    <div class="card">
-      <h2>Search the whole Bible</h2>
-      <p class="note">A word, a phrase, a reference, or a Strong's
-        number — try <em>covenant</em>, <em>steadfast love</em>,
-        <em>John 3:16</em>, <em>ps 23</em>, or <em>H2617</em>.
-        ★ marks the first mention. The first search loads all 66 books
-        onto this device; after that, search works offline.</p>
-      <label for="searchInput"><strong>Search</strong></label>
-      <div class="search-row">
-        <input id="searchInput" type="search" autocomplete="off"
-          placeholder="Word, phrase, or reference">
-        <button id="searchGo" class="btn primary" type="button">Search</button>
-      </div>
-      <p id="searchStatus" class="note" role="status"></p>
-    </div>
-    <div id="searchResults"></div>
-  </section>
-
-  <section id="view-lemma" class="view hidden">
-    <div class="card">
-      <div id="lemmaBody"></div>
-    </div>
-  </section>
-
-  <section id="view-journal" class="view hidden">
-    <div class="card">
-      <h2>Journal</h2>
-      <p class="note">One journal: your entries and your daily
-        check-in together, the check-in as a labeled section inside
-        the day's entry. Saved on this device only. No account, no
-        server. Back it up below — one file restores everything on
-        a new phone.</p>
-      <p id="journalRef" class="note"></p>
-      <label for="journalText"><strong>New entry</strong></label>
-      <textarea id="journalText" rows="6" placeholder="What did you notice? What will you dig into?"></textarea>
-      <button id="journalSave" class="btn primary" type="button">Save entry</button>
-      <p id="journalStatus" class="note" role="status"></p>
-    </div>
-    <div class="card" id="checkinCard">
-      <h2>Today's check-in</h2>
-      <p class="note">Where did the teaching meet your day — which
-        line held you, what you noticed. Grace, no streaks: missed
-        days lose nothing, and nothing is owed. Saving puts it in
-        today's journal entry, under <strong>Daily check-in</strong>.</p>
-      <ol id="checkinLines" class="checkin-lines"></ol>
-      <label for="checkinText"><strong>Today's check-in</strong></label>
-      <textarea id="checkinText" rows="4" placeholder="Where did the teaching meet your day?"></textarea>
-      <button id="checkinSave" class="btn primary" type="button">Save check-in</button>
-      <p id="checkinStatus" class="note" role="status"></p>
-    </div>
-    <div class="card">
       <button id="backupFoldHead" class="fold-head" type="button"
         aria-controls="backupFoldBody"></button>
       <div id="backupFoldBody" class="fold-body hidden">
@@ -359,70 +78,15 @@
         </div>
         <p id="backupStatus" class="note" role="status"></p>
       </div>
-    </div>
-    <div id="journalList"></div>
-  </section>
-
-  <section id="view-howto" class="view hidden">
-    <div class="card howto">
-      <h2>How to Use</h2>
-      <p class="note">Five quick examples. Tap <strong>Try it</strong>
-        and do the thing — the full guide waits in the folded
-        drawer at the bottom.</p>
-      <div class="try-cards">
-        <div class="try-card">
-          <span class="try-num" aria-hidden="true">1</span>
-          <div class="try-text">
-            <p class="try-title">Tap any word</p>
-            <p class="try-line">See its Hebrew or Greek root. The page
-              starts clean — turn <strong>Study marks</strong> on in
-              the <strong>Aa</strong> settings if you want underlines.</p>
-            <button id="tryWord" class="btn primary try-btn" type="button">Try it — Genesis 1:1</button>
-          </div>
-        </div>
-        <div class="try-card">
-          <span class="try-num" aria-hidden="true">2</span>
-          <div class="try-text">
-            <p class="try-title">Open the drawers</p>
-            <p class="try-line">Plain sense first. Dig deeper when you want.</p>
-            <button id="tryDrawers" class="btn primary try-btn" type="button">Try it — open a deep dive</button>
-          </div>
-        </div>
-        <div class="try-card">
-          <span class="try-num" aria-hidden="true">3</span>
-          <div class="try-text">
-            <p class="try-title">Type @John 3:16 in your journal</p>
-            <p class="try-line">It becomes a tappable verse link.</p>
-            <button id="tryJournal" class="btn primary try-btn" type="button">Try it — Journal</button>
-          </div>
-        </div>
-        <div class="try-card">
-          <span class="try-num" aria-hidden="true">4</span>
-          <div class="try-text">
-            <p class="try-title">Search a word or H2617</p>
-            <p class="try-line">Every verse with that exact root.</p>
-            <button id="trySearch" class="btn primary try-btn" type="button">Try it — Search H2617</button>
-          </div>
-        </div>
-        <div class="try-card">
-          <span class="try-num" aria-hidden="true">5</span>
-          <div class="try-text">
-            <p class="try-title">Study by topic or plan</p>
-            <p class="try-line">Anxiety, Prayer, daily portions.</p>
-            <button id="tryStudy" class="btn primary try-btn" type="button">Try it — Study</button>
-          </div>
-        </div>
-      </div>
-
-      <h3>About &amp; Data Sources</h3>
+      <h3>Sources &amp; Attribution</h3>
       <div class="about-body">
         <p class="note">Everything the old long guide carried lives
           here now: what this is, reading, word dives, the root-fallacy
           guard, certainty and layer honesty, search, Study, plans,
           Doctrine, Foundations, Topics, Journal and backup, sources,
-          and offline. <strong>Download All for Offline</strong> lives
-          here too, under <strong>Offline</strong> at the bottom of
-          this drawer.</p>
+          and offline. <strong>Download All for Offline</strong> and
+          <strong>Backup and export</strong> live just above this
+          section, in <strong>Settings &amp; Offline</strong>.</p>
         <h4>What this is and the tabs</h4>
         <ul>
         <li><strong>What this is:</strong> the solo study edition of
@@ -442,8 +106,8 @@
         <li><strong>Study</strong> groups the guided tools on one screen.</li>
         <li><strong>Search</strong> covers the whole Bible,
           and Strong's numbers.</li>
-        <li><strong>Journal</strong> holds your notes, check-ins,
-          and Backup/Export.</li>
+        <li><strong>Journal</strong> holds your notes and check-ins.
+          Backup/Export lives in <strong>Aa → Settings &amp; Offline</strong>.</li>
         <li><strong>Sections fold like a contents list:</strong>
           tap a heading with ▸ to open it.</li>
         <li>The top bar holds only two things: the
@@ -463,7 +127,7 @@
           <strong>Genesis 1 ▾</strong>. Tap it to choose
           a book and chapter.</li>
         <li>Tap a book, then tap a chapter number.</li>
-        <li>Or type in the <strong>Type a book…</strong> box:
+        <li>Or type in the <strong>Jump to book or verse...</strong> box:
           a name or short form like <strong>gen</strong>,
           <strong>1 cor</strong>, or <strong>ps</strong> narrows
           the books as you type.</li>
@@ -489,7 +153,10 @@
           are never taken while you are typing.</li>
         <li>Genesis 1 and Revelation 22 rest at the ends —
           there is no chapter beyond them.</li>
-        <li>The picker has a <strong>List | Grid</strong> switch at the top.</li>
+        <li>The picker opens straight into a spacious grid of books.
+          A compact filter row holds the <strong>List | Grid</strong>
+          switch and the testament pills, so the grid takes
+          center stage.</li>
         <li>Books open as a <strong>grid</strong> of compact cards;
           chapters as a grid of numbers.</li>
         <li>A pill row above the books filters
@@ -573,7 +240,7 @@
           and the chapter makes room beside it.</li>
         <li>The sheet scrolls inside itself. The page behind
           stays put.</li>
-        <li><strong>✕ Close — keep my place</strong> shuts the
+        <li><strong>✕ Close</strong> in the sheet's top bar shuts the
           sheet exactly where you were. Tapping the Scripture
           above the sheet does the same.</li>
         <li><strong>CLEAR</strong> still returns to the exact
@@ -584,13 +251,19 @@
         <li>A deep dive shows the Hebrew or Greek word.</li>
         <li>It shows the Strong's number and the meaning.</li>
         <li><strong>Plain sense</strong> is a short summary in everyday English.</li>
-        <li>Tap a word. Plain sense first.</li>
-        <li>First mention and count show with it.</li>
-        <li>Everything deeper sits in labeled drawers.</li>
+        <li>Tap a word. The sheet shows only the word, its
+          Hebrew or Greek root, its Strong's number, and
+          <strong>Plain sense</strong> first.</li>
+        <li>Everything deeper sits in clean, borderless
+          accordion rows.</li>
         <li>Open drawers to dig. Nothing shows all at once.</li>
-        <li>Drawers, simplest to deepest: Strong's gloss,
-          Root picture, Senses, Every verse,
-          Thread forward / related words.</li>
+        <li>Drawers, simplest to deepest: First mention &amp;
+          count, Strong's gloss, Root picture, Senses,
+          Every verse, Thread forward / related words.</li>
+        <li><strong>← Back one</strong> and <strong>CLEAR</strong>
+          sit in the sheet's top bar;
+          <strong>Jot in Journal</strong> waits quietly at
+          the bottom.</li>
         <li>The app remembers which drawers you leave open.</li>
         <li>In the <strong>▸ Strong's gloss</strong> drawer,
           the exact gloss is labeled:
@@ -702,6 +375,9 @@
 
       <h4>Search</h4>
       <ul>
+        <li>Example chips under the search bar —
+          <strong>covenant</strong>, <strong>John 3:16</strong>,
+          <strong>H2617</strong> — run real searches in one tap.</li>
         <li>Word search matches the exact word form.</li>
         <li>It searches the whole Bible.</li>
         <li>The word must stand on its own.</li>
@@ -736,17 +412,16 @@
 
       <h4>Study</h4>
       <ul>
-        <li>The <strong>Study</strong> tab groups the guided tools
-          on one screen.</li>
-        <li>Four sections fold like a contents list:</li>
-        <li><strong>▸ Reading Plans</strong></li>
-        <li><strong>▸ Follow the Doctrine</strong></li>
-        <li><strong>▸ Personal Foundations</strong></li>
-        <li><strong>▸ Topics</strong></li>
-        <li>Tap a heading to open it. Tap again to close it.</li>
-        <li>The page remembers what you left open.</li>
+        <li>The <strong>Study</strong> tab is a clean 2x2 dashboard
+          of four cards:</li>
+        <li><strong>Reading Plans</strong></li>
+        <li><strong>Follow the Doctrine</strong></li>
+        <li><strong>Personal Foundations</strong></li>
+        <li><strong>Topics</strong></li>
+        <li>Tap a card to open its own uncluttered screen.</li>
+        <li><strong>← Back to Study</strong> returns to the cards.</li>
         <li>Nothing was removed in the grouping.</li>
-        <li>Every tool is where it was, under its heading.</li>
+        <li>Every tool is where it was, inside its card.</li>
         <li>Back bars name the section they return to,
           like <strong>← Back to Study — Topics</strong>.</li>
       </ul>
@@ -759,6 +434,10 @@
         <li>Whole chapters only.</li>
         <li>No chapter skipped, none doubled.</li>
         <li>Pick a plan and it starts today.</li>
+        <li>Once a plan is active, <strong>Choose a plan</strong>,
+          <strong>Start date</strong>, and <strong>Restart</strong>
+          wait behind <strong>Plan Settings</strong>, so
+          <strong>Next portion</strong> stands first.</li>
         <li>Or set your own start date.</li>
         <li>The start date only names which portion the calendar
           calls today's.</li>
@@ -924,29 +603,31 @@
         <li>The check-in sits inside the day's entry,
           under its own <strong>Daily check-in</strong>
           heading.</li>
-        <li><strong>Today's check-in</strong> card sits
-          under the writing box.</li>
-        <li>The five lines stand above its writing space.</li>
+        <li>One writing canvas, with a <strong>Note | Check-in</strong>
+          switch at the top — only one text box on the screen.</li>
+        <li>In <strong>Check-in</strong>, the five lines stand
+          above the writing space.</li>
         <li>Saved on this device only.</li>
         <li>No account, no server.</li>
         <li>Each entry notes the book and chapter you were reading.</li>
         <li>Entries fold under their date.</li>
-        <li>The newest starts open; older ones start closed.</li>
+        <li>Past entries sit collapsed as single-line date rows.</li>
         <li>Tap an entry heading to open or close it.</li>
         <li>The writing box is always visible.</li>
         <li><strong>Jot in Journal</strong> sits in every
           word's deep dive.</li>
         <li>One tap adds the verse, word, and Strong's
           number to today's entry.</li>
-        <li><strong>Save trail</strong> sits at the top of
-          the Study Tree.</li>
+        <li><strong>Save trail</strong> sits at the bottom of
+          the deep dive, beside <strong>Jot in Journal</strong>.</li>
         <li>One tap saves the whole trail you walked.</li>
         <li>Both keep you right where you are.</li>
         <li>They add below what you wrote. Nothing is
           overwritten.</li>
         <li>Delete removes an entry for good.</li>
-        <li><strong>Backup and export</strong> sit under the
-          writing box, folded.</li>
+        <li><strong>Backup and export</strong> live in the
+          <strong>Aa</strong> menu, under
+          <strong>Settings &amp; Offline</strong>, folded.</li>
         <li><strong>Export Backup (.json)</strong> makes one
           file with everything.</li>
         <li>Journal with its check-in sections, plans,
@@ -1004,7 +685,7 @@
           the first time.</li>
         <li>The first search loads all 66 books onto the device.</li>
         <li>After that, search and reading work offline.</li>
-        <li><strong>Download All for Offline</strong> below keeps
+        <li><strong>Download All for Offline</strong> above keeps
           everything in one tap.</li>
         <li>All 66 books, the traced layers, the word index, Topics.</li>
         <li>The Strong's-number lists and the Senses folds too.</li>
@@ -1018,11 +699,372 @@
         <li>Try a book you have never opened.</li>
         <li>Try Doctrine and Foundations.</li>
       </ul>
-      <div class="offline-actions">
-        <button id="downloadAllBtn" class="btn primary" type="button">Download All for Offline</button>
-        <p id="downloadAllStatus" class="note" role="status"></p>
       </div>
       </div>
+    </div>
+  </div>
+</header>
+
+<div id="returnBar" class="return-bar hidden">
+  <button id="returnBtn" class="btn primary" type="button">← Back</button>
+</div>
+
+<main>
+  <section id="view-read" class="view">
+    <div class="picker">
+      <div class="chapter-nav">
+        <button id="prevChapter" class="btn" type="button">← Prev</button>
+        <button id="nextChapter" class="btn" type="button">Next →</button>
+      </div>
+      <p id="bookNote" class="note" role="status"></p>
+    </div>
+
+    <div id="pickerPanel" class="picker-panel hidden" role="dialog" aria-label="Choose book and chapter">
+      <h2 id="pickerTitle">Choose a book</h2>
+      <form id="pickerFilterForm" class="picker-filter-form">
+        <label class="sr-only" for="pickerFilterInput">Jump to book or verse</label>
+        <div class="search-row picker-filter-row">
+          <input id="pickerFilterInput" type="search" autocomplete="off"
+            enterkeyhint="go" placeholder="Jump to book or verse...">
+          <button id="pickerGoBtn" class="btn primary" type="submit">Go</button>
+        </div>
+        <p id="pickerFilterStatus" class="note" role="status"></p>
+      </form>
+      <div id="pickerFormSwitch" class="picker-form-switch" role="group" aria-label="Picker form: list or grid">
+        <span id="pickerFormLabel" class="picker-form-label">Books shown as:</span>
+        <button id="pickerFormList" class="btn form-btn" type="button" aria-pressed="false">List</button>
+        <button id="pickerFormGrid" class="btn form-btn selected" type="button" aria-pressed="true">✓ Grid</button>
+      </div>
+      <div id="pickerBody"></div>
+      <div class="chapter-nav picker-actions">
+        <button id="pickerBack" class="btn hidden" type="button">← Back to books</button>
+        <button id="pickerCancel" class="btn" type="button">✕ Close — keep my place</button>
+      </div>
+    </div>
+
+    <div class="overview-fold" id="overviewFold">
+      <button id="overviewToggle" class="overview-link" type="button"
+        aria-expanded="false" aria-controls="contextCard">▸ Chapter overview &amp; key words — tap to open</button>
+      <article id="contextCard" class="card context hidden" aria-label="Chapter overview"></article>
+    </div>
+
+    <p class="legend" id="marksLegend"><span class="deep-example">Underlined words</span> carry a deep dive.
+      Every word is tappable. Words without an underline say plainly if they are not yet traced.</p>
+
+    <h2 id="chapterHeading" class="chapter-heading"></h2>
+    <div id="pageBar" class="page-bar hidden" role="group" aria-label="Turn the page">
+      <button id="prevPage" class="btn page-btn" type="button">◀ Prev page</button>
+      <span id="pageStatus" class="page-status" role="status"></span>
+      <button id="nextPage" class="btn page-btn" type="button">Next page ▶</button>
+    </div>
+    <div id="verses" class="verses" aria-live="off"></div>
+
+    <div id="portionBar" class="portion-bar hidden"></div>
+
+    <div id="pageBarBottom" class="page-bar hidden" role="group" aria-label="Turn the page">
+      <button id="prevPage2" class="btn page-btn" type="button">◀ Prev page</button>
+      <span id="pageStatus2" class="page-status" role="status"></span>
+      <button id="nextPage2" class="btn page-btn" type="button">Next page ▶</button>
+    </div>
+
+    <div class="chapter-nav bottom">
+      <button id="prevChapter2" class="btn" type="button">← Prev chapter</button>
+      <button id="nextChapter2" class="btn" type="button">Next chapter →</button>
+    </div>
+  </section>
+
+
+
+
+
+
+
+  <section id="view-study" class="view hidden">
+    <div id="studyDashboard">
+      <h2>Study</h2>
+      <p class="note">Four guided tools. Tap one to open it.</p>
+      <div class="study-dashboard">
+        <button class="study-card" type="button" data-study-open="plans">
+          <strong>Reading Plans</strong>
+          <span>Daily portions. Grace with setbacks.</span>
+        </button>
+        <button class="study-card" type="button" data-study-open="doctrine">
+          <strong>Follow the Doctrine</strong>
+          <span>Five lines, and the words they hang on.</span>
+        </button>
+        <button class="study-card" type="button" data-study-open="foundations">
+          <strong>Personal Foundations</strong>
+          <span>Ten worksheets that make a person dig.</span>
+        </button>
+        <button class="study-card" type="button" data-study-open="topics">
+          <strong>Topics</strong>
+          <span>Everyday questions, dug into with Scripture.</span>
+        </button>
+      </div>
+    </div>
+    <div id="studySubHead" class="study-sub-head hidden">
+      <button id="studyBackBtn" class="btn study-back-btn" type="button">← Back to Study</button>
+      <h2 id="studySubTitle"></h2>
+    </div>
+    <div class="study-section hidden" id="study-section-plans">
+      <button id="studyFold-plans" class="fold-head study-fold-head" type="button"
+        aria-expanded="false" aria-controls="studyBody-plans">▸ Reading Plans — tap to open</button>
+      <div id="studyBody-plans" class="fold-body study-body hidden">
+    <div class="card" id="planChooseCard">
+      <h2>Reading plans</h2>
+      <p><strong>Grace with setbacks. The journey always continues.</strong></p>
+      <p class="note">Four plans through the whole Bible — all 1,189 chapters,
+        whole chapters only. Missed days lose nothing: portions wait,
+        finished ones stay checked off ✓ as reinforcement, and the next
+        portion is simply the next one whenever you come back.
+        Nothing is owed, ever.</p>
+      <h3>Choose a plan</h3>
+      <div id="planPicker" class="plan-picker" role="group" aria-label="Choose a reading plan"></div>
+      <p id="planStatus" class="note" role="status"></p>
+    </div>
+
+    <div class="card" id="planNextCard">
+      <h2 id="planNextHeading">Next portion</h2>
+      <p id="planNextRange" class="plan-range"></p>
+      <p id="planNextNote" class="note"></p>
+      <div class="chapter-nav">
+        <button id="planReadBtn" class="btn primary picker-btn" type="button">Read this portion</button>
+        <button id="planDoneBtn" class="btn picker-btn" type="button">✓ Mark this portion done</button>
+      </div>
+    </div>
+
+    <div class="card" id="planStartCard">
+      <h3>Start date</h3>
+      <p class="note">The start date only sets which portion the calendar
+        calls today's. Changing it never moves your check marks.</p>
+      <label for="planStartInput"><strong>Plan start date</strong></label>
+      <div class="search-row">
+        <input id="planStartInput" type="date">
+        <button id="planStartBtn" class="btn" type="button">Set start date</button>
+      </div>
+      <p id="planStartStatus" class="note" role="status"></p>
+      <h3>Restart</h3>
+      <p class="note">Restarting clears this plan's check marks and starts
+        it again from today. Other plans keep their progress.
+        It only happens if you tap and confirm.</p>
+      <button id="planRestartBtn" class="btn" type="button">Restart this plan…</button>
+      <div id="planRestartConfirm" class="hidden">
+        <p id="planRestartText"><strong>Restart this plan?</strong>
+          Finished check marks for this plan will be cleared.</p>
+        <div class="chapter-nav">
+          <button id="planRestartYes" class="btn primary" type="button">Yes, restart it</button>
+          <button id="planRestartNo" class="btn" type="button">Keep my progress</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" id="planAllCard">
+      <h3 id="planListHeading">All portions</h3>
+      <p class="note">Finished portions stay visible, checked off ✓ —
+        reinforcement, never deleted. Tap a portion to read it,
+        or tap its button to check it off (tap again to undo).</p>
+      <button id="planJumpNext" class="btn" type="button">Jump to next portion ↓</button>
+      <div id="planList" class="plan-list"></div>
+    </div>
+      </div>
+    </div>
+    <div class="study-section hidden" id="study-section-doctrine">
+      <button id="studyFold-doctrine" class="fold-head study-fold-head" type="button"
+        aria-expanded="false" aria-controls="studyBody-doctrine">▸ Follow the Doctrine — tap to open</button>
+      <div id="studyBody-doctrine" class="fold-body study-body hidden">
+    <div class="card">
+      <h2>Follow the Doctrine</h2>
+      <p class="note">I know a lot of people don't know doctrine. Helping
+        them with it will anchor them. Especially in this modern world.</p>
+      <div id="doctrineLines"></div>
+    </div>
+
+    <div class="card">
+      <h2>Daily check-in</h2>
+      <p class="note">A dated note on where you walked today — which line
+        held you, what you noticed. Grace, no streaks: missed days lose
+        nothing, and nothing is owed. It lives in your Journal now,
+        as a <strong>Daily check-in</strong> section inside the day's
+        entry — one journal, one place to look. References like
+        Romans 8:4 in a note become tappable @ chips. Saved on this
+        device only.</p>
+      <button id="checkinBridgeBtn" class="btn primary checkin-bridge-btn"
+        type="button">Today's check-in lives in your Journal →</button>
+    </div>
+
+    <div class="card">
+      <h2>Words doctrine hangs on</h2>
+      <p class="note">Twenty load-bearing words. Each one: a simple
+        definition first, the Hebrew or Greek root with its certainty
+        label, the first mention in the Bible, and one Old Testament
+        and one New Testament anchor. Tap a word to dig.</p>
+      <button id="doctrineWordsFold" class="fold-head" type="button"
+        aria-expanded="false" aria-controls="doctrineWordsBody">▸ The 20 words — tap to open</button>
+      <div id="doctrineWordsBody">
+        <div id="doctrineWords" class="doctrine-words" role="group" aria-label="Words doctrine hangs on"></div>
+      </div>
+      <div id="doctrineWordDetail"></div>
+    </div>
+      </div>
+    </div>
+    <div class="study-section hidden" id="study-section-foundations">
+      <button id="studyFold-foundations" class="fold-head study-fold-head" type="button"
+        aria-expanded="false" aria-controls="studyBody-foundations">▸ Personal Foundations — tap to open</button>
+      <div id="studyBody-foundations" class="fold-body study-body hidden">
+    <div class="card">
+      <h2>Personal Foundations</h2>
+      <p><strong>It will have to make a person dig.</strong></p>
+      <p class="note">Ten worksheets for one person, one at a time.
+        Each one: a point first, plain questions, exact BSB verses
+        with blanks you type into. The answer stays locked until
+        you try a blank or open the verse with <strong>Read</strong> —
+        digging first is the design. Checking forgives articles,
+        case, and punctuation. A right answer earns the full verse
+        and a thread forward. Wrong blanks read (not yet), in plain
+        words. Progress, answers, and reflect notes save on this
+        device, per worksheet. Grace with setbacks — finished work
+        stays checked ✓ as reinforcement, and nothing is owed.</p>
+      <h3>The 10 foundations</h3>
+      <div id="foundationsList" class="compact-grid foundations-grid" role="group"
+        aria-label="Choose a foundations worksheet"></div>
+    </div>
+    <div id="foundationsDetail"></div>
+      </div>
+    </div>
+    <div class="study-section hidden" id="study-section-topics">
+      <button id="studyFold-topics" class="fold-head study-fold-head" type="button"
+        aria-expanded="false" aria-controls="studyBody-topics">▸ Topics — tap to open</button>
+      <div id="studyBody-topics" class="fold-body study-body hidden">
+    <div class="card">
+      <h2>Topics</h2>
+      <p class="note">Everyday-life questions, dug into with
+        Scripture. Twelve topics — Anxiety, Forgiveness, Wisdom,
+        Suffering, Prayer, Stewardship, Hope, Grief,
+        Marriage &amp; Family, Work, Money &amp; Debt, and Rest.
+        Each one groups 8–12 key verses, quoted exact from the
+        BSB, with one plain line on why the verse sits there.
+        Where a verse is commonly read against its passage,
+        a context line says so. The twelve topics sit in a
+        compact grid, verse count on each pill. Tap a topic
+        pill to open it below the grid, tap
+        <strong>Read</strong> to land on the verse — every word
+        stays tappable there — and the big <strong>← Back</strong>
+        bar brings you back to the topic.</p>
+      <div id="topicsList"></div>
+    </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="view-search" class="view hidden">
+    <div class="search-hero">
+      <h2>Search</h2>
+      <label class="sr-only" for="searchInput">Search the whole Bible</label>
+      <div class="search-row search-main-row">
+        <input id="searchInput" type="search" autocomplete="off"
+          placeholder="Word, phrase, reference, or H2617">
+        <button id="searchGo" class="btn primary" type="button">Search</button>
+      </div>
+      <div class="search-examples" role="group" aria-label="Example searches">
+        <button class="pill search-example" type="button" data-q="covenant">covenant</button>
+        <button class="pill search-example" type="button" data-q="John 3:16">John 3:16</button>
+        <button class="pill search-example" type="button" data-q="H2617">H2617</button>
+        <button class="pill search-example" type="button" data-q="steadfast love">steadfast love</button>
+      </div>
+      <p class="note search-note">A word, a phrase, a reference, or a
+        Strong's number. ★ marks the first mention.</p>
+      <p id="searchStatus" class="note" role="status"></p>
+    </div>
+    <div id="searchResults"></div>
+  </section>
+
+  <section id="view-lemma" class="view hidden">
+    <div class="card">
+      <div id="lemmaBody"></div>
+    </div>
+  </section>
+
+  <section id="view-journal" class="view hidden">
+    <div class="card journal-canvas">
+      <h2>Journal</h2>
+      <p class="note">One journal: notes and the daily check-in
+        together, the check-in as a labeled section inside the
+        day's entry. Saved on this device only. Backup &amp; export
+        live in the <strong>Aa</strong> menu, under
+        <strong>Settings &amp; Offline</strong>.</p>
+      <div class="segmented" role="group" aria-label="Writing mode: note or check-in">
+        <button id="journalModeNote" class="btn segment selected" type="button"
+          aria-pressed="true">✓ Note</button>
+        <button id="journalModeCheckin" class="btn segment" type="button"
+          aria-pressed="false">Check-in</button>
+      </div>
+      <p id="journalRef" class="note"></p>
+      <div id="checkinIntro" class="hidden">
+        <p class="note">Where did the teaching meet your day — which
+          line held you, what you noticed. Grace, no streaks: missed
+          days lose nothing, and nothing is owed. Saving puts it in
+          today's journal entry, under <strong>Daily check-in</strong>.</p>
+        <ol id="checkinLines" class="checkin-lines"></ol>
+      </div>
+      <label id="journalTextLabel" for="journalText"><strong>New entry</strong></label>
+      <textarea id="journalText" rows="6" placeholder="What did you notice? What will you dig into?"></textarea>
+      <button id="journalSave" class="btn primary" type="button">Save entry</button>
+      <p id="journalStatus" class="note" role="status"></p>
+    </div>
+    <div id="journalList"></div>
+  </section>
+
+  <section id="view-howto" class="view hidden">
+    <div class="card howto">
+      <h2>How to Use</h2>
+      <p class="note">Five quick examples. Tap <strong>Try it</strong>
+        and do the thing. Settings, offline, backup, and sources
+        live in the <strong>Aa</strong> menu.</p>
+      <div class="try-cards">
+        <div class="try-card">
+          <span class="try-num" aria-hidden="true">1</span>
+          <div class="try-text">
+            <p class="try-title">Tap any word</p>
+            <p class="try-line">See its Hebrew or Greek root. The page
+              starts clean — turn <strong>Study marks</strong> on in
+              the <strong>Aa</strong> settings if you want underlines.</p>
+            <button id="tryWord" class="btn primary try-btn" type="button">Try it — Genesis 1:1</button>
+          </div>
+        </div>
+        <div class="try-card">
+          <span class="try-num" aria-hidden="true">2</span>
+          <div class="try-text">
+            <p class="try-title">Open the drawers</p>
+            <p class="try-line">Plain sense first. Dig deeper when you want.</p>
+            <button id="tryDrawers" class="btn primary try-btn" type="button">Try it — open a deep dive</button>
+          </div>
+        </div>
+        <div class="try-card">
+          <span class="try-num" aria-hidden="true">3</span>
+          <div class="try-text">
+            <p class="try-title">Type @John 3:16 in your journal</p>
+            <p class="try-line">It becomes a tappable verse link.</p>
+            <button id="tryJournal" class="btn primary try-btn" type="button">Try it — Journal</button>
+          </div>
+        </div>
+        <div class="try-card">
+          <span class="try-num" aria-hidden="true">4</span>
+          <div class="try-text">
+            <p class="try-title">Search a word or H2617</p>
+            <p class="try-line">Every verse with that exact root.</p>
+            <button id="trySearch" class="btn primary try-btn" type="button">Try it — Search H2617</button>
+          </div>
+        </div>
+        <div class="try-card">
+          <span class="try-num" aria-hidden="true">5</span>
+          <div class="try-text">
+            <p class="try-title">Study by topic or plan</p>
+            <p class="try-line">Anxiety, Prayer, daily portions.</p>
+            <button id="tryStudy" class="btn primary try-btn" type="button">Try it — Study</button>
+          </div>
+        </div>
+      </div>
+
     </div>
   </section>
 </main>
@@ -1040,23 +1082,18 @@
 
 <div id="panelBackdrop" class="backdrop hidden" aria-hidden="true"></div>
 <aside id="panel" class="panel hidden" role="dialog" aria-modal="false" aria-label="Word study">
-  <div class="panel-close-row">
-    <span class="sheet-grip" aria-hidden="true"></span>
-    <button id="panelClose" class="btn sheet-close" type="button"
-      aria-label="Close the deep dive and keep my place">✕ Close — keep my place</button>
+  <div class="panel-topbar">
+    <button id="panelBack" class="btn panel-top-btn" type="button">← Back one</button>
+    <button id="panelClear" class="btn panel-top-btn" type="button">CLEAR</button>
+    <button id="panelClose" class="btn panel-top-btn panel-close-btn" type="button"
+      aria-label="Close the deep dive and keep my place">✕ Close</button>
   </div>
-  <div class="panel-head">
-    <div id="panelTrail" class="trail" aria-label="Study trail"></div>
-    <div class="panel-actions">
-      <button id="panelBack" class="btn" type="button">← Back one</button>
-      <button id="panelClear" class="btn primary" type="button">CLEAR</button>
-    </div>
-  </div>
+  <div id="panelTrail" class="trail" aria-label="Study trail"></div>
   <div id="panelBody" class="panel-body"></div>
 </aside>
 
 <footer>
-  <p>Radar for Truth — solo study edition (minimal reader v38).
+  <p>Radar for Truth — solo study edition (minimal screens v39).
      BSB text public domain. Strong's (1894/1890) public domain.
      Senses: BDB (1906) / Abbott-Smith (1922), public domain.
      Alignment: STEPBible TAHOT/TAGNT, CC BY 4.0.

@@ -499,8 +499,33 @@ Library live in the household version.
     tabs; dive sheet covers them while open. Nothing
     deleted. No new files; Download All manifest stays
     93 files.
-30. GitHub Pages live; test on a real phone
-31. Android wrapper (APK), signed, direct share
+30. Minimal screens v39 (Dec 24, 2026, Joshua's spec:
+    minimalist redesign across all remaining screens):
+    dive sheet opens with only the word, root, Strong's
+    number, and Plain sense — borderless accordion
+    drawers, Back one + CLEAR in a clean top bar, Jot in
+    Journal and Save trail subtle at the bottom. Picker
+    opens into a spacious book grid, minimal "Jump to
+    book or verse..." input, List|Grid and testament
+    pills in one compact filter row. Study is a clean
+    2x2 dashboard (Reading Plans, Follow the Doctrine,
+    Personal Foundations, Topics) opening dedicated
+    sub-views with ← Back to Study; Plan Settings folds
+    choose/start/restart once a plan is active so Next
+    portion stands first; Foundations/Topics whitespace
+    up, secondary notes compact. Search centers a clean
+    bar with example chips (covenant, John 3:16, H2617)
+    over an airy results list. Journal merges note and
+    check-in into one writing canvas behind a Note |
+    Check-in segmented toggle, past entries collapsed
+    single-line date rows. How to Use is the five Try-it
+    cards only; Download All for Offline, Backup &
+    Export, and Sources & Attribution live in Settings
+    & Offline inside the Aa menu. Nothing deleted;
+    bridges land true. No new files; Download All
+    manifest stays 93 files.
+31. GitHub Pages live; test on a real phone
+32. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.

@@ -1,3 +1,19 @@
+/* Minimal screens v39 (Joshua, Dec 24 2026, 4:05 AM):
+   the minimalist redesign across all remaining screens —
+   dive sheet opens with only word, root, Strong's number,
+   and Plain sense (borderless accordion drawers, Back one
+   + CLEAR top bar, Jot/Save trail subtle at the bottom);
+   picker opens into a spacious book grid with a minimal
+   "Jump to book or verse..." box and a compact filter row;
+   Study is a clean 2x2 dashboard opening dedicated
+   sub-views (Plan Settings folds choose/start/restart);
+   Search centers its bar with example chips over airy
+   results; Journal is one writing canvas behind a
+   Note | Check-in toggle, past entries single-line date
+   rows; How to Use is the five Try-it cards only, with
+   Download All, Backup & Export, and Sources &
+   Attribution in Settings & Offline inside the Aa menu.
+   Nothing deleted; bridges and Back bars land true. */
 /* Minimal reader v38 (Joshua, Dec 24 2026, 4:05 AM):
    ultra-minimalist distraction-free reader by default,
    deep study on demand. Study marks OFF on first launch
@@ -427,7 +443,9 @@ const els = {};
  "planRestartBtn","planRestartConfirm","planRestartText","planRestartYes",
  "planRestartNo","planListHeading","planJumpNext","planList",
  "doctrineLines","doctrineWords","doctrineWordDetail",
- "checkinText","checkinSave","checkinStatus","checkinLines",
+ "checkinLines","checkinIntro","journalModeNote","journalModeCheckin",
+ "journalTextLabel","journalSave","studyDashboard","studySubHead",
+ "studySubTitle","studyBackBtn","pickerFormSwitch",
  "checkinBridgeBtn",
  "foundationsList","foundationsDetail","lemmaBody","topicsList"].forEach(id => { els[id] = $(id); });
 
@@ -831,10 +849,33 @@ function renderStudySection(id) {
   if (id === "topics") renderTopics();
   if (id === "foundations") renderFoundations();
 }
+const STUDY_LABELS = { plans: "Reading Plans",
+  doctrine: "Follow the Doctrine",
+  foundations: "Personal Foundations", topics: "Topics" };
+let studyOpenSection = null;
+function showStudyDashboard() {
+  studyOpenSection = null;
+  if (els.studyDashboard) els.studyDashboard.classList.remove("hidden");
+  if (els.studySubHead) els.studySubHead.classList.add("hidden");
+  STUDY_SECTIONS.forEach(id => {
+    const sec = $("study-section-" + id);
+    if (sec) sec.classList.add("hidden");
+  });
+}
+function openStudySection(id) {
+  studyOpenSection = id;
+  if (els.studyDashboard) els.studyDashboard.classList.add("hidden");
+  if (els.studySubHead) els.studySubHead.classList.remove("hidden");
+  if (els.studySubTitle) els.studySubTitle.textContent = STUDY_LABELS[id];
+  STUDY_SECTIONS.forEach(other => {
+    const sec = $("study-section-" + other);
+    if (sec) sec.classList.toggle("hidden", other !== id);
+  });
+  if (studyFolds[id]) studyFolds[id].set(true);
+  renderStudySection(id);
+}
 function setupStudyFolds() {
-  const labels = { plans: "Reading Plans",
-    doctrine: "Follow the Doctrine",
-    foundations: "Personal Foundations", topics: "Topics" };
+  const labels = STUDY_LABELS;
   STUDY_SECTIONS.forEach(id => {
     const btn = $("studyFold-" + id);
     const body = $("studyBody-" + id);
@@ -866,19 +907,22 @@ function showView(view, keepReturn) {
   });
   if (shown === "journal") renderJournal();
   if (shown === "study") {
-    if (studySection && studyFolds[studySection]) {
-      studyFolds[studySection].set(true);
-      renderStudySection(studySection);
-    } else {
-      STUDY_SECTIONS.forEach(id => {
-        if (studyFolds[id] && studyFolds[id].open) renderStudySection(id);
-      });
-    }
+    /* Minimal screens v39: Study is a 2x2 dashboard; a named
+       section (bridge, Back bar, card) opens its dedicated
+       sub-view, the plain Study tab lands on the cards. */
+    if (studySection) openStudySection(studySection);
+    else showStudyDashboard();
   }
 }
 document.querySelectorAll(".tab").forEach(tab => {
   tab.addEventListener("click", () => showView(tab.dataset.view));
 });
+document.querySelectorAll("[data-study-open]").forEach(card => {
+  card.addEventListener("click", () => showView(card.dataset.studyOpen));
+});
+if (els.studyBackBtn) {
+  els.studyBackBtn.addEventListener("click", () => showView("study"));
+}
 
 /* ---------- folding sections (v14) ----------
    Joshua, Dec 23 2026: "simplify some of the scrolling
@@ -956,7 +1000,9 @@ function makeDrawer(parent, layer, label) {
    the whole old guide, relocated verbatim. */
 const howtoFolds = [];
 function setupHowtoFolds() {
-  const card = document.querySelector("#view-howto .howto");
+  /* Minimal screens v39: How to Use is the five Try-it cards
+     only; Sources & Attribution folds inside Aa Settings. */
+  const card = $("aaSettingsOffline");
   if (!card) return;
   const heads = Array.from(card.querySelectorAll(":scope > h3"));
   heads.forEach(h => {
@@ -1009,6 +1055,7 @@ function setupTryItCards() {
   });
   on("tryJournal", () => {
     showView("journal");
+    setJournalMode("note");
     const box = els.journalText;
     if (!box.value.includes("@John 3:16")) {
       box.value = (box.value.trim() ? box.value.replace(/\s+$/, "") + "\n" : "") +
@@ -1025,10 +1072,7 @@ function setupTryItCards() {
     runSearch();
   });
   on("tryStudy", () => {
-    showView("topics"); /* Study, Topics open */
-    if (studyFolds.plans) { studyFolds.plans.set(true); renderPlans(); }
-    const el = $("study-section-topics");
-    if (el && el.scrollIntoView) el.scrollIntoView();
+    showView("study"); /* the 2x2 dashboard cards */
   });
 }
 /* Doctrine hinge words fold under their heading. Default
@@ -1225,6 +1269,9 @@ function openBookPicker(keepScroll) {
       });
       filterRow.appendChild(pill);
     });
+  /* Minimal screens v39: List|Grid rides in the same compact
+     filter row as the testament pills; grid center stage. */
+  if (els.pickerFormSwitch) filterRow.appendChild(els.pickerFormSwitch);
   els.pickerBody.appendChild(filterRow);
   const matches = pickerMatches();
   els.pickerFilterStatus.textContent = pickerStatusText(matches);
@@ -1269,6 +1316,10 @@ function openChapterPicker(b) {
   els.pickerBody.innerHTML = "";
   els.pickerBody.dataset.step = "chapters";
   els.pickerBody.dataset.form = form;
+  const filterRow = document.createElement("div");
+  filterRow.className = "pill-row picker-filter";
+  if (els.pickerFormSwitch) filterRow.appendChild(els.pickerFormSwitch);
+  els.pickerBody.appendChild(filterRow);
   const box = document.createElement("div");
   box.className = (form === "grid" ? "picker-grid" : "picker-list") + " chapters";
   for (let i = 1; i <= meta.chapters; i++) {
@@ -1959,30 +2010,36 @@ function renderPanel() {
   /* Bridge confirmations survive a re-render (the word index
      landing late re-renders the panel; a jot tapped before
      that must not lose its plain-words confirmation). */
-  const bridgeState = [...els.panelBody.querySelectorAll(".bridge-row")]
-    .map(row => {
-      const b = row.querySelector(".bridge-btn");
-      const s = row.querySelector(".bridge-status");
-      return { taps: b ? b.dataset.taps || "0" : "0",
-               text: s ? s.textContent : "" };
-    });
+  const bridgeState = {};
+  [...els.panelBody.querySelectorAll(".bridge-row")].forEach(row => {
+    const b = row.querySelector(".bridge-btn");
+    const st = row.querySelector(".bridge-status");
+    if (b) bridgeState[b.textContent] =
+      { taps: b.dataset.taps || "0", text: st ? st.textContent : "" };
+  });
   els.panelBody.innerHTML = "";
-  /* Save trail (v21): top of the Study Tree, one tap appends
-     the whole trail walked to today's journal entry. */
-  els.panelBody.appendChild(bridgeRow("Save trail",
+  if (node.type === "entry") renderEntry(byId[node.id]);
+  else renderPlainWord(node.word);
+  /* Minimal screens v39: Jot in Journal and Save trail wait
+     quietly at the bottom of the sheet, subtle text buttons.
+     Append, never overwrite; the reader never moves. */
+  const foot = document.createElement("div");
+  foot.className = "panel-bridges";
+  [...els.panelBody.querySelectorAll(".bridge-row")]
+    .forEach(row => foot.appendChild(row));
+  foot.appendChild(bridgeRow("Save trail",
     "Save this study trail into today's journal entry",
     "Trail saved in today's journal ✓",
     "Trail saved again in today's journal ✓",
     () => jotToJournal(trailJotLine())));
-  if (node.type === "entry") renderEntry(byId[node.id]);
-  else renderPlainWord(node.word);
-  [...els.panelBody.querySelectorAll(".bridge-row")].forEach((row, i) => {
-    const saved = bridgeState[i];
-    if (!saved) return;
+  els.panelBody.appendChild(foot);
+  [...els.panelBody.querySelectorAll(".bridge-row")].forEach(row => {
     const b = row.querySelector(".bridge-btn");
-    const s = row.querySelector(".bridge-status");
-    if (b) b.dataset.taps = saved.taps;
-    if (s && saved.text) s.textContent = saved.text;
+    const st = row.querySelector(".bridge-status");
+    const saved = b && bridgeState[b.textContent];
+    if (!saved) return;
+    b.dataset.taps = saved.taps;
+    if (st && saved.text) st.textContent = saved.text;
   });
   els.panelBody.scrollTop = 0; /* sheet scrolls inside itself (v32) */
 }
@@ -2335,7 +2392,14 @@ function appendMeaningBlock(parent, opts) {
   /* Layer 2 of the stack: first mention + count, visible.
      The caller hands it in as opts.facts so it sits between
      Plain sense and the drawers. */
-  if (opts.facts) parent.appendChild(opts.facts);
+  if (opts.facts && opts.factsInDrawer) {
+    /* Minimal screens v39: the sheet opens with only word,
+       root, Strong's number, and Plain sense; first mention,
+       count, and badges wait in their own drawer row. */
+    const drawer = makeDrawer(parent, "facts", "First mention & count");
+    if (opts.badges) drawer.appendChild(opts.badges);
+    drawer.appendChild(opts.facts);
+  } else if (opts.facts) parent.appendChild(opts.facts);
   /* Journal bridge (v21): visible without opening drawers,
      below Plain sense + facts, above the drawer stack. */
   if (opts.bridge) parent.appendChild(opts.bridge);
@@ -2476,7 +2540,7 @@ function renderEntry(e) {
   orig.textContent = (e.orig
     ? (e.lang === "greek" ? "Greek: " : "Hebrew: ") + e.orig + "  ·  "
     : (e.lang === "greek" ? "Greek" : "Hebrew") + "  ·  ") +
-    "Strong's " + e.strongs + "  ·  " + (e.kind === "name" ? "name or title" : "key word");
+    "Strong's " + e.strongs;
   const lemmaStack = studyStack.slice();
   const lemmaOrigin = studyOrigin;
   const lemmaSra = studyReturnAction;
@@ -2497,7 +2561,10 @@ function renderEntry(e) {
   const layer = document.createElement("span");
   layer.className = "badge";
   layer.textContent = e.layer === "traced" ? "Traced layer" : "Starter layer";
-  badges.append(cert, layer);
+  const kind = document.createElement("span");
+  kind.className = "badge";
+  kind.textContent = e.kind === "name" ? "Name or title" : "Key word";
+  badges.append(cert, layer, kind);
   const scopeName = e.scope === "Genesis" ? "Genesis"
     : e.scope === "OT" ? "the Old Testament" : "the New Testament";
   const facts = document.createElement("p");
@@ -2528,6 +2595,7 @@ function renderEntry(e) {
   const meaningBlock = document.createElement("div");
   appendMeaningBlock(meaningBlock, {
     meaning: e.meaning, forms: e.forms, strongs: e.strongs, facts,
+    factsInDrawer: true, badges,
     bridge: journalBridgeRow("Jot in Journal",
       "Jot this word and verse into today's journal entry",
       () => entryJotLine(e)),
@@ -2538,7 +2606,7 @@ function renderEntry(e) {
       studyReturnAction = lemmaSra; showPanel();
     }
   });
-  els.panelBody.append(h, orig, badges, meaningBlock);
+  els.panelBody.append(h, orig, meaningBlock);
 
   if (numbers.length) {
     const drawer = makeDrawer(els.panelBody, "every-verse",
@@ -2618,7 +2686,7 @@ function renderEntry(e) {
   const note = document.createElement("p");
   note.className = "note";
   note.textContent = "CLEAR returns to " + refText(studyOrigin) + ", the exact verse you started from.";
-  els.panelBody.appendChild(note);
+  thread.appendChild(note);
 }
 function renderPlainWord(word) {
   const h = document.createElement("h2"); h.textContent = word;
@@ -2630,7 +2698,7 @@ function renderPlainWord(word) {
   p.className = "meaning";
   p.textContent = "This word is not in the traced set yet, so no meaning is shown — never guessed. " +
     "The traced layer grows piece by piece.";
-  els.panelBody.append(h, badges, p);
+  els.panelBody.append(h, p);
   els.panelBody.appendChild(journalBridgeRow("Jot in Journal",
     "Jot this word and verse into today's journal entry",
     () => "@" + refText(studyOrigin) + " — " + word + ": not yet traced"));
@@ -2640,7 +2708,9 @@ function renderPlainWord(word) {
     facts.textContent = "First mention: " + refText([wi[1], wi[2], wi[3]]) +
       ". Appears " + wi[0] + (wi[0] === 1 ? " time" : " times") +
       " in the Bible, standing on its own — not inside hyphenated words.";
-    els.panelBody.appendChild(facts);
+    const drawer = makeDrawer(els.panelBody, "facts",
+      "First mention & count");
+    drawer.append(badges, facts);
     const list = document.createElement("div");
     list.className = "ref-list";
     list.appendChild(refPreviewItem([wi[1], wi[2], wi[3]], [word]));
@@ -2650,7 +2720,7 @@ function renderPlainWord(word) {
       els.searchInput.value = base(word);
       runSearch();
     }));
-    els.panelBody.appendChild(list);
+    drawer.appendChild(list);
   } else if (wordIndex) {
     const note = document.createElement("p");
     note.className = "note";
@@ -2790,6 +2860,12 @@ function runSearch() {
   });
 }
 $("searchGo").addEventListener("click", runSearch);
+document.querySelectorAll(".search-example").forEach(chip => {
+  chip.addEventListener("click", () => {
+    els.searchInput.value = chip.dataset.q;
+    runSearch();
+  });
+});
 els.searchInput.addEventListener("keydown", e => { if (e.key === "Enter") runSearch(); });
 
 /* ---------- Strong's-number lemma search (v17) ----------
@@ -3134,10 +3210,11 @@ function renderJournal() {
     els.journalList.appendChild(p);
     return;
   }
-  /* Entries fold one by one (v14) so a long journal starts
-     short; the newest entry starts open, older ones closed,
-     and each remembers its state on this device. The writing
-     box above always stays visible. */
+  /* Entries fold one by one (v14); minimal screens v39 keeps
+     past entries collapsed as clean single-line date rows,
+     tap to open, each remembering its state on this device.
+     A jot still marks today's entry open so it is findable.
+     The writing canvas above always stays visible. */
   entries.slice().reverse().forEach((entry, i) => {
     const div = document.createElement("div");
     div.className = "journal-entry";
@@ -3178,13 +3255,66 @@ function renderJournal() {
     bodyWrap.append(body, del);
     div.append(head, bodyWrap);
     wireFold(head, bodyWrap, "foldJournal", String(entry.id),
-      entry.date + "  ·  " + entry.ref, i === 0);
+      entry.date + "  ·  " + entry.ref, false);
     els.journalList.appendChild(div);
   });
+}
+/* Minimal screens v39: one writing canvas. Note and Check-in
+   share the single text box behind a segmented toggle; each
+   mode keeps its own unsaved draft, so switching never mixes
+   or loses words. The check-in still saves under the
+   "Daily check-in" heading in today's one entry, five lines
+   standing above the box in Check-in mode. */
+let journalMode = "note";
+const journalDrafts = { note: "", checkin: "" };
+function setJournalMode(mode) {
+  if (mode !== journalMode) {
+    journalDrafts[journalMode] = els.journalText.value;
+    journalMode = mode;
+    els.journalText.value = journalDrafts[mode];
+    els.journalStatus.textContent = "";
+  }
+  const checkin = journalMode === "checkin";
+  [[els.journalModeNote, !checkin, "Note"],
+   [els.journalModeCheckin, checkin, "Check-in"]].forEach(([btn, on, word]) => {
+    if (!btn) return;
+    btn.classList.toggle("selected", on);
+    btn.setAttribute("aria-pressed", on ? "true" : "false");
+    btn.textContent = (on ? "✓ " : "") + word;
+  });
+  if (els.checkinIntro) els.checkinIntro.classList.toggle("hidden", !checkin);
+  if (els.journalTextLabel) {
+    els.journalTextLabel.innerHTML = checkin
+      ? "<strong>Today's check-in</strong>" : "<strong>New entry</strong>";
+  }
+  els.journalText.placeholder = checkin
+    ? "Where did the teaching meet your day?"
+    : "What did you notice? What will you dig into?";
+  if (els.journalSave) {
+    els.journalSave.textContent = checkin ? "Save check-in" : "Save entry";
+  }
+}
+if (els.journalModeNote) {
+  els.journalModeNote.addEventListener("click", () => setJournalMode("note"));
+}
+if (els.journalModeCheckin) {
+  els.journalModeCheckin.addEventListener("click", () => setJournalMode("checkin"));
 }
 $("journalSave").addEventListener("click", () => {
   const text = els.journalText.value.trim();
   if (!text) { els.journalStatus.textContent = "Write something first — even one line."; return; }
+  if (journalMode === "checkin") {
+    const entries = journalEntries();
+    const entry = ensureTodayEntry(entries);
+    entry.checkin = entry.checkin ? entry.checkin + "\n" + text : text;
+    store.set("journal", entries);
+    foldSet("foldJournal", String(entry.id), true);
+    els.journalText.value = "";
+    journalDrafts.checkin = "";
+    els.journalStatus.textContent = "Saved in today's journal entry, under Daily check-in. Grace with setbacks — the journey always continues.";
+    renderJournal();
+    return;
+  }
   const entries = journalEntries();
   /* One journal (v25): if today's entry so far holds only a
      check-in section, this writing joins that same entry —
@@ -3194,6 +3324,7 @@ $("journalSave").addEventListener("click", () => {
     todayEntry.text = text;
     store.set("journal", entries);
     els.journalText.value = "";
+    journalDrafts.note = "";
     els.journalStatus.textContent = "Saved on this device.";
     renderJournal();
     return;
@@ -3613,6 +3744,35 @@ els.planList.addEventListener("click", e => {
   if (node.dataset.action === "read") openPortion(planState.active, day);
   else if (node.dataset.action === "toggle") togglePortionDone(planState.active, day);
 });
+/* Minimal screens v39: once a plan is active, Choose a plan,
+   Start date, and Restart wait behind one Plan Settings
+   button, so Next portion stands first. Nothing deleted. */
+function setupPlanSettings() {
+  const next = $("planNextCard");
+  const choose = $("planChooseCard");
+  const start = $("planStartCard");
+  if (!next || !choose || !start || $("planSettingsBtn")) return;
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.id = "planSettingsBtn";
+  btn.className = "fold-head plan-settings-head";
+  btn.setAttribute("aria-controls", "planSettingsBody");
+  const body = document.createElement("div");
+  body.id = "planSettingsBody";
+  body.className = "fold-body hidden";
+  next.after(btn, body);
+  body.append(choose, start);
+  let open = false;
+  const paint = () => {
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+    btn.textContent = (open ? "▾ " : "▸ ") +
+      "Plan Settings — choose, start date, restart" +
+      (open ? " — tap to close" : " — tap to open");
+    body.classList.toggle("hidden", !open);
+  };
+  btn.addEventListener("click", () => { open = !open; paint(); });
+  paint();
+}
 els.planJumpNext.addEventListener("click", () => {
   const rec = planRecord(planState.active);
   const nextDay = nextUndoneDay(rec, planState.active);
@@ -3826,26 +3986,15 @@ function renderCheckinLines() {
     els.checkinLines.appendChild(li);
   });
 }
-els.checkinSave.addEventListener("click", () => {
-  const text = els.checkinText.value.trim();
-  if (!text) { els.checkinStatus.textContent = "Write something first — even one line."; return; }
-  const entries = journalEntries();
-  const entry = ensureTodayEntry(entries);
-  entry.checkin = entry.checkin ? entry.checkin + "\n" + text : text;
-  store.set("journal", entries);
-  foldSet("foldJournal", String(entry.id), true);
-  els.checkinText.value = "";
-  els.checkinStatus.textContent = "Saved in today's journal entry, under Daily check-in. Grace with setbacks — the journey always continues.";
-  renderJournal();
-});
 /* Doctrine bridge (v25): one tap lands on Today's check-in
    in the Journal, writing space ready. */
 if (els.checkinBridgeBtn) {
   els.checkinBridgeBtn.addEventListener("click", () => {
     showView("journal");
-    const card = $("checkinCard");
-    if (card) card.scrollIntoView({ block: "start", behavior: "auto" });
-    if (els.checkinText) els.checkinText.focus();
+    setJournalMode("checkin");
+    const canvas = document.querySelector(".journal-canvas");
+    if (canvas) canvas.scrollIntoView({ block: "start", behavior: "auto" });
+    els.journalText.focus();
   });
 }
 let doctrineRendered = false;
@@ -4835,7 +4984,7 @@ function setupBackup() {
    never by trusting a stored date alone: a browser may
    evict cache under storage pressure, and the button says
    so plainly. About 13 MB; Wi-Fi note in How to Use. */
-const OFFLINE_CACHE = "radar-minimal-reader-v38";
+const OFFLINE_CACHE = "radar-minimal-screens-v39";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
@@ -4966,6 +5115,14 @@ setupDownloadAll();
 setupBackup();
 setupDoctrineWordsFold();
 setupStudyFolds();
+setupPlanSettings();
+setJournalMode("note");
+/* v39: past entries start as collapsed date rows — clear the
+   old remembered opens once; a jot re-marks today open. */
+if (!store.get("minimalScreensV39", false)) {
+  store.set("foldJournal", {});
+  store.set("minimalScreensV39", true);
+}
 applyTheme();
 applyFont();
 applyStudyMarks();

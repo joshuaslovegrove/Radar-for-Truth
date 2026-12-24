@@ -1,4 +1,9 @@
-/* Radar for Truth — offline cache, minimal reader v38
+/* Radar for Truth — offline cache, minimal screens v39
+   (Joshua, Dec 24 2026, 4:05 AM: minimalist redesign across
+   all remaining screens — sheet, picker, Study 2x2, Search,
+   Journal one canvas, Aa Settings & Offline. No new files;
+   Download All manifest stays 93.)
+   Minimal reader v38 history:
    (Joshua, Dec 24 2026, 4:05 AM: ultra-minimalist reader
    by default — Study marks off on first launch, subtitle
    gone, overview a borderless link, pill + Aa popover top
@@ -205,7 +210,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-minimal-reader-v38";
+const CACHE = "radar-minimal-screens-v39";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest

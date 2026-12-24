@@ -752,3 +752,162 @@ html[data-reading="pages"] .verse.page-hidden{display:none}
 .ref-preview-item:first-child{border-top:none; padding-top:2px}
 .ref-preview{margin:6px 0 0; font-size:.95em; line-height:1.55}
 .ref-more{margin:6px 0}
+
+/* Minimal screens v39 (Joshua, Dec 24 2026, 4:05 AM):
+   calm, spacious, borderless surfaces across every screen.
+   Words and shape carry state, never color alone; every
+   target stays ≥48px; dark/light ride the same variables. */
+
+/* Aa / Settings: wider, scrolls; Settings & Offline inside */
+.aa-popover{width:min(560px, calc(100vw - 24px))}
+.aa-settings{border-top:2px solid var(--border); margin-top:18px; padding-top:4px}
+.aa-settings-head{font-size:1.05em}
+.aa-settings .fold-head{min-height:56px}
+.aa-settings .about-body{font-size:.92em; line-height:1.6}
+.aa-settings .offline-actions .btn{width:100%}
+
+/* 1. Dive sheet: clean top bar, borderless accordion rows,
+   subtle bridges at the bottom */
+.panel-topbar{
+  flex:none; display:flex; gap:6px; align-items:center;
+  padding:8px 2px; border-bottom:1px solid var(--border);
+}
+.panel-top-btn{
+  min-height:52px; border:none; background:transparent;
+  font-weight:bold; padding:10px 14px; border-radius:8px;
+}
+.panel-top-btn:hover{text-decoration:underline; text-underline-offset:5px}
+.panel-close-btn{margin-left:auto; color:var(--muted)}
+#panelClear{text-decoration:underline; text-underline-offset:5px}
+.panel .trail{color:var(--muted); font-size:.85em; padding:8px 2px 0}
+.panel-body{padding:6px 6px 20px}
+.panel .drawer-head, .panel .senses-head,
+#view-lemma .drawer-head, #view-lemma .senses-head{
+  border:none; border-bottom:1px solid var(--border);
+  border-radius:0; background:transparent;
+  min-height:56px; margin-top:0; padding:14px 4px;
+}
+.panel .drawer-head[aria-expanded="true"],
+.panel .senses-head[aria-expanded="true"],
+#view-lemma .drawer-head[aria-expanded="true"],
+#view-lemma .senses-head[aria-expanded="true"]{
+  border:none; border-bottom:1px solid var(--border);
+  text-decoration:underline; text-underline-offset:5px;
+}
+.panel .drawer-body, .panel .senses-body{padding:10px 4px 18px}
+.panel-bridges{
+  border-top:1px solid var(--border); margin-top:18px;
+  padding-top:10px; display:flex; flex-wrap:wrap; gap:6px 18px;
+}
+.panel-bridges .bridge-row{margin:0}
+.panel-bridges .bridge-btn{
+  border:none; background:transparent; min-height:52px;
+  padding:10px 6px; text-decoration:underline;
+  text-underline-offset:5px; color:var(--link);
+}
+
+/* 2. Picker: spacious grid center stage, compact filter row */
+.picker-panel{padding:10px 4px 18px}
+.picker-panel h2{font-size:1.15em; margin:6px 0 10px}
+.picker-filter-form{margin:0}
+.picker-filter-row input{border-radius:999px; padding:12px 20px}
+.picker-filter{align-items:center; gap:8px}
+.picker-form-switch{
+  display:inline-flex; align-items:center; gap:6px;
+  flex:0 0 auto; margin:0;
+}
+.picker-form-label{font-size:.85em; color:var(--muted)}
+.picker-form-switch .form-btn{min-height:52px; padding:10px 16px; border-radius:999px}
+.picker-grid.books{
+  grid-template-columns:repeat(auto-fill,minmax(158px,1fr)); gap:14px;
+}
+.picker-grid.books .pick-btn{
+  min-height:88px; padding:16px; border-radius:16px;
+  background:var(--surface); line-height:1.5;
+}
+.picker-group{border:none; text-decoration:none; color:var(--muted);
+  font-size:.9em; letter-spacing:.04em; text-transform:uppercase;
+  margin:22px 0 10px}
+
+/* 3. Study 2x2 dashboard + sub-views */
+#view-study{background:transparent; border:none; padding:10px 4px}
+#studyDashboard h2{font-size:1.5em; margin:8px 0 4px}
+.study-dashboard{
+  display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:18px;
+}
+.study-card{
+  min-height:132px; padding:20px 18px; text-align:left;
+  font:inherit; color:var(--text); cursor:pointer;
+  background:var(--surface); border:2px solid var(--border);
+  border-radius:18px; display:flex; flex-direction:column;
+  gap:8px; justify-content:center; line-height:1.45;
+}
+.study-card strong{font-size:1.08em}
+.study-card span{color:var(--muted); font-size:.9em}
+.study-card:hover{border-color:var(--accent)}
+.study-card:focus-visible{outline:4px solid var(--accent); outline-offset:2px}
+.study-sub-head{margin:4px 0 14px}
+.study-back-btn{
+  border:none; background:transparent; min-height:56px;
+  padding:10px 6px; font-weight:bold; font-size:1em;
+  text-decoration:underline; text-underline-offset:5px;
+}
+#studySubTitle{font-size:1.45em; margin:2px 0 0}
+.study-section .study-fold-head{display:none}
+.study-body{padding:0}
+.plan-settings-head{margin:0 0 16px}
+#studyBody-foundations .card, #studyBody-topics .card{padding:22px}
+.topic-verse{padding:22px 6px}
+.topic-why{margin:10px 0}
+.topic-context{font-size:.88em; line-height:1.55}
+.f-q{padding:18px 0}
+.f-thread, .f-reflect{font-size:.92em; line-height:1.6}
+
+/* 4. Search: centered bar, example chips, airy results */
+#view-search{background:transparent; border:none; padding:18px 4px}
+.search-hero{max-width:640px; margin:0 auto; text-align:center}
+.search-hero h2{font-size:1.6em; margin:14px 0 18px}
+.search-main-row{flex-wrap:nowrap; justify-content:center}
+.search-main-row input{
+  min-height:60px; border-radius:999px; padding:12px 22px;
+  font-size:1.02em; text-align:center;
+}
+.search-main-row .btn{min-height:60px; border-radius:999px; padding:12px 26px}
+.search-examples{
+  display:flex; flex-wrap:wrap; gap:8px; justify-content:center;
+  margin:14px 0 6px;
+}
+.search-example{min-height:52px}
+.search-note{color:var(--muted)}
+#searchResults{max-width:720px; margin:18px auto 0}
+.search-result{padding:24px 6px; line-height:1.7}
+.search-result .chip{min-height:52px; font-weight:bold; margin-bottom:8px}
+.search-result p{margin:0; font-size:1.02em}
+
+/* 5. Journal: one canvas, segmented toggle, date rows */
+.journal-canvas{padding:22px}
+.segmented{
+  display:flex; gap:0; margin:16px 0 8px;
+  border:2px solid var(--border); border-radius:999px; overflow:hidden;
+}
+.segment{
+  flex:1 1 0; min-height:56px; border:none; border-radius:0;
+  background:transparent; font-weight:bold; font-size:1em;
+}
+.segment.selected{
+  background:var(--accent); color:var(--accent-text);
+  text-decoration:underline; text-underline-offset:5px;
+}
+.journal-canvas textarea{width:100%; margin:8px 0 12px; line-height:1.65}
+.journal-entry{border-top:1px solid var(--border); padding:4px 2px}
+.journal-entry .fold-head{
+  border:none; background:transparent; min-height:56px;
+  padding:12px 6px; white-space:nowrap; overflow:hidden;
+  text-overflow:ellipsis;
+}
+.journal-entry .fold-head[aria-expanded="true"]{
+  border:none; text-decoration:underline; text-underline-offset:5px;
+}
+
+/* 6. How to Use: five cards, room to breathe */
+#view-howto{background:transparent; border:none; padding:10px 4px}
