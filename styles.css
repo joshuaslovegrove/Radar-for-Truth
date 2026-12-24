@@ -130,6 +130,17 @@ main{max-width:900px; margin:0 auto; padding:0 16px 40px}
   text-decoration-thickness:2px; text-underline-offset:4px;
   text-decoration-color:color-mix(in srgb, currentColor 50%, transparent);
 }
+/* Study marks v27 (Joshua, Dec 24 2026, 2:38 AM): toggle
+   beside A− A+. Off = underlines disappear for calm,
+   distraction-free reading; every word remains tappable
+   and the highlighted landing verse still shows. Scoped
+   to the verses and the Read legend; How to Use examples
+   and other UI underlines are untouched. */
+html[data-study-marks="off"] #verses .word.deep-word,
+html[data-study-marks="off"] #verses .word:hover,
+html[data-study-marks="off"] #marksLegend .deep-example{
+  text-decoration-line:none;
+}
 textarea{
   width:100%; font:inherit; font-size:1em; padding:12px;
   border:2px solid var(--border); border-radius:10px;

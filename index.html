@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="dark" data-study-marks="on">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -22,6 +22,7 @@
   <div class="top-actions">
     <button id="fontDown" class="btn" type="button" aria-label="Smaller text">A−</button>
     <button id="fontUp" class="btn" type="button" aria-label="Larger text">A+</button>
+    <button id="studyMarksToggle" class="btn" type="button" aria-pressed="true">Study marks: On</button>
     <button id="themeToggle" class="btn" type="button" aria-pressed="true">☀ Light</button>
   </div>
 </header>
@@ -69,7 +70,7 @@
 
     <article id="contextCard" class="card context" aria-label="Chapter overview"></article>
 
-    <p class="legend"><span class="deep-example">Underlined words</span> carry a deep dive.
+    <p class="legend" id="marksLegend"><span class="deep-example">Underlined words</span> carry a deep dive.
       Every word is tappable. Words without an underline say plainly if they are not yet traced.</p>
 
     <h2 id="chapterHeading" class="chapter-heading"></h2>
@@ -371,6 +372,9 @@
         <li>Your place is saved on this device.</li>
         <li>Your place is restored when you return.</li>
         <li><strong>A− / A+</strong> changes text size.</li>
+        <li><strong>Study marks: On | Off</strong> sits beside A− / A+.
+          Off hides the underlines for calm, distraction-free reading.
+          Every word stays tappable either way.</li>
         <li>The ☀ / ☾ button switches light and dark.</li>
         <li>Each chapter opens with an <strong>overview card</strong>.</li>
         <li>Genesis cards are the hand-written starter set.</li>
@@ -828,7 +832,7 @@
 </aside>
 
 <footer>
-  <p>Radar for Truth — solo study edition (study grouped v26).
+  <p>Radar for Truth — solo study edition (study marks v27).
      BSB text public domain. Strong's (1894/1890) public domain.
      Senses: BDB (1906) / Abbott-Smith (1922), public domain.
      Alignment: STEPBible TAHOT/TAGNT, CC BY 4.0.

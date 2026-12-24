@@ -285,6 +285,7 @@ let anchorVerse = place.verse || 1;
 let highlight = null; /* {from, to} verse range in current chapter */
 let fontScale = store.get("fontScale", 1);
 let theme = store.get("theme", "dark");
+let studyMarks = store.get("studyMarks", true) !== false;
 
 const $ = id => document.getElementById(id);
 const els = {};
@@ -292,7 +293,8 @@ const els = {};
  "pickerFormLabel","pickerFormList","pickerFormGrid",
  "pickerBack","pickerCancel","nowReading","bookNote","contextCard","chapterHeading","verses",
  "panel","panelBackdrop","panelBody","panelTrail","journalRef","journalText",
- "journalList","journalStatus","themeToggle","searchInput","searchStatus",
+ "journalList","journalStatus","themeToggle","studyMarksToggle","marksLegend",
+ "searchInput","searchStatus",
  "searchResults","returnBar","returnBtn",
  "planPicker","planStatus","planNextHeading","planNextRange","planNextNote",
  "planReadBtn","planDoneBtn","planStartInput","planStartBtn","planStartStatus",
@@ -323,6 +325,23 @@ function applyFont() {
   document.documentElement.style.setProperty("--font-scale", fontScale);
   store.set("fontScale", fontScale);
 }
+/* Study marks v27 (Joshua, Dec 24 2026, 2:38 AM): On shows
+   the 50%-dim deep-word underlines; Off hides them for calm
+   reading. Words stay tappable either way; the dive is
+   unchanged. Remembered on device under radar.studyMarks,
+   so the backup export carries it like theme and text size. */
+function applyStudyMarks() {
+  document.documentElement.dataset.studyMarks = studyMarks ? "on" : "off";
+  els.studyMarksToggle.textContent = studyMarks ? "Study marks: On" : "Study marks: Off";
+  els.studyMarksToggle.setAttribute("aria-pressed", studyMarks ? "true" : "false");
+  els.marksLegend.innerHTML = studyMarks
+    ? '<span class="deep-example">Underlined words</span> carry a deep dive. ' +
+      'Every word is tappable. Words without an underline say plainly if they are not yet traced.'
+    : 'Study marks are off for calm reading. Every word is still tappable — ' +
+      'tap any word if curiosity strikes.';
+  store.set("studyMarks", studyMarks);
+}
+els.studyMarksToggle.addEventListener("click", () => { studyMarks = !studyMarks; applyStudyMarks(); });
 els.themeToggle.addEventListener("click", () => { theme = theme === "dark" ? "light" : "dark"; applyTheme(); });
 $("fontUp").addEventListener("click", () => { fontScale += 0.1; applyFont(); });
 $("fontDown").addEventListener("click", () => { fontScale -= 0.1; applyFont(); });
@@ -3840,7 +3859,7 @@ function setupBackup() {
    never by trusting a stored date alone: a browser may
    evict cache under storage pressure, and the button says
    so plainly. About 13 MB; Wi-Fi note in How to Use. */
-const OFFLINE_CACHE = "radar-study-grouped-v26";
+const OFFLINE_CACHE = "radar-study-marks-v27";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
@@ -3972,6 +3991,7 @@ setupDoctrineWordsFold();
 setupStudyFolds();
 applyTheme();
 applyFont();
+applyStudyMarks();
 updatePickerLabels();
 goTo(bookIdx, chapter, anchorVerse, {});
 if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {

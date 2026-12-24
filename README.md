@@ -350,8 +350,15 @@ Library live in the household version.
     Nothing deleted, all saved state untouched; How to Use
     rewritten to the new map. Download All manifest stays
     93 files.
-18. GitHub Pages live; test on a real phone
-19. Android wrapper (APK), signed, direct share
+18. Study marks v27 (Dec 24, 2026, Joshua's spec: "Study
+    marks: On | Off" toggle beside A− A+): off hides the
+    deep-word underlines for calm, distraction-free
+    reading; every word remains tappable and the dive is
+    unchanged; highlighted landing verse still shows.
+    State in words, remembered on device, carried in the
+    backup export. Download All manifest stays 93 files.
+19. GitHub Pages live; test on a real phone
+20. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.
