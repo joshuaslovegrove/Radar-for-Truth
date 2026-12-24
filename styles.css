@@ -410,7 +410,7 @@ textarea{
 }
 .panel{
   position:fixed; z-index:40; left:0; right:0; bottom:0;
-  height:48vh; height:48dvh; max-height:48vh; max-height:48dvh;
+  height:60vh; height:60dvh; max-height:60vh; max-height:60dvh;
   display:flex; flex-direction:column; overflow:hidden;
   background:var(--surface); color:var(--text);
   border-top:4px solid var(--accent); border-radius:18px 18px 0 0;
@@ -1620,3 +1620,15 @@ html[data-theme="light"] .backdrop{background:rgba(31,30,28,.28)}
   .topbar .place-pill{padding:10px 12px}
   .panel-top-btn{font-size:min(.88em,20px)}
 }
+
+/* Taller dive v67 (Joshua, Dec 24 2026, 7:45 AM, with
+   screenshot: "I can have deep dive box a little bit
+   taller"). Mobile sheet 48dvh -> 60dvh above; the
+   tapped verse still rides above it (app.js scroll
+   threshold moved with the sheet). Wide-screen side
+   panel unchanged. The screenshot also showed the
+   "Not yet traced" badge clipped at the sheet's top
+   edge: body top padding + scroll padding keep the
+   word block and its badges clear of the header. */
+.panel-body{padding-top:12px; scroll-padding-top:12px}
+.panel-body .badge{margin-top:8px}

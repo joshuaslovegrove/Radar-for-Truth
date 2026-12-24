@@ -1001,8 +1001,18 @@ Library live in the household version.
     sheet header wraps only when it must. IDs, classes,
     storage, and BSB text byte-true. No new files;
     Download All manifest stays 95 files, about 14 MB.
-58. GitHub Pages live; test on a real phone
-59. Android wrapper (APK), signed, direct share
+58. Taller dive v67 (Dec 24, 2026, Joshua, with
+    screenshot: "I can have deep dive box a little bit
+    taller"). Mobile deep-dive sheet 48dvh -> 60dvh;
+    tapped verse scroll threshold moved with it so the
+    verse stays visible above the sheet; wide-screen
+    side panel unchanged. "Not yet traced" badge
+    clipping at the sheet top edge fixed with body top
+    padding + scroll padding. IDs, classes, storage,
+    and BSB text byte-true. No new files; Download All
+    manifest stays 95 files, about 14 MB.
+59. GitHub Pages live; test on a real phone
+60. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.

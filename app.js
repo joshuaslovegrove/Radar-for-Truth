@@ -3816,9 +3816,10 @@ function applySheetMark() {
   if (!rect.height) return; /* headless / not laid out yet */
   const vh = window.innerHeight || 0;
   if (window.innerWidth < 760) {
-    /* top half: clear of the sticky header/tabs, above the sheet */
-    if (rect.top < 84 || rect.bottom > vh * 0.5) {
-      window.scrollBy({ top: rect.top - vh * 0.18, behavior: "auto" });
+    /* Taller dive v67: sheet takes the bottom ~60%, so the
+       verse must clear the top ~40% to stay in view. */
+    if (rect.top < 84 || rect.bottom > vh * 0.38) {
+      window.scrollBy({ top: rect.top - vh * 0.14, behavior: "auto" });
     }
   } else if (rect.top < 0 || rect.bottom > vh) {
     window.scrollBy({ top: rect.top - vh * 0.18, behavior: "auto" });
