@@ -187,7 +187,7 @@
           only — context gives the meaning; debated roots are
           omitted or marked uncertain.</p>
       </div>
-        <p class="aa-version">Radar for Truth — functionality v74</p>
+        <p class="aa-version">Radar for Truth — quiet polish v75</p>
       </details>
     </div>
   </div>
@@ -235,6 +235,8 @@
             <button class="btn listen-speed-btn" type="button"
               data-speed="faster" aria-pressed="false">Faster</button>
           </div>
+          <button id="listenStopAfter" class="btn listen-stop-after hidden" type="button"
+            aria-pressed="true" aria-label="Stop listening at the end of this chapter">✓ Stop after chapter</button>
           <button id="listenNext" class="btn hidden" type="button">Next chapter →</button>
           <button id="listenDismiss" class="btn hidden" type="button"
             aria-label="Close the finished listening bar">✕</button>
@@ -312,6 +314,11 @@
   <section id="view-study" class="view hidden">
     <div id="studyDashboard">
       <h2>Study</h2>
+      <div id="continueStudy" class="continue-study hidden">
+        <button id="continueStudyBtn" class="btn continue-study-btn" type="button"></button>
+        <button id="continueStudyDismiss" class="btn continue-study-dismiss" type="button"
+          aria-label="Dismiss the continue line">✕</button>
+      </div>
       <div class="study-dashboard">
         <button class="study-card" type="button" data-study-open="topics">
           <strong>Topics</strong>

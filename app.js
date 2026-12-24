@@ -1,3 +1,10 @@
+/* Quiet polish v75 (Joshua, Dec 24 2026, 12:41 PM:
+   verse-number action pill, inline cross-reference
+   peek, stop-after-chapter + Media Session, Continue
+   Study line; bookmarks + last-studied in backup.
+   Numbered v75 because fine tune/functionality took
+   v73/v74 in the run ahead of it. No new data;
+   Download All stays 125 files, about 25 MB.) */
 /* Functionality v74 (Joshua, Dec 24 2026, 12:05 PM
    stage 2 of 3, whole-app functionality check; 12:14
    PM Help visual-order catch; 12:15 PM Sources
@@ -1155,7 +1162,7 @@ const els = {};
  "helpDiveModeHeavy","helpDiveModeNote","walkKicker",
  "walkTitle","walkDesc","walkOther",
  "listenBar","listenToggle","listenStop",
- "listenSpeed","listenNext","listenDismiss","listenStatus"
+ "listenSpeed","listenNext","listenDismiss","listenStatus","listenStopAfter"
 ].forEach(id => { els[id] = $(id); });
 
 function savePlace() {
@@ -1776,6 +1783,7 @@ const STUDY_LABELS = { plans: "Reading Plans",
 let studyOpenSection = null;
 function showStudyDashboard() {
   studyOpenSection = null;
+  if (typeof paintContinueStudy === "function") paintContinueStudy();
   if (els.studyDashboard) els.studyDashboard.classList.remove("hidden");
   if (els.studySubHead) els.studySubHead.classList.add("hidden");
   STUDY_SECTIONS.forEach(id => {
@@ -2100,7 +2108,7 @@ const WALK_DEFS = {
       1: "Step 1 of 5 — Tap “created” in Genesis 1:1. Plain sense comes first.",
       2: "Step 2 of 5 — Open ▸ Root & Lexicon. Entries like Easton's sit inside where the word has one, labeled by source and year — background, not Scripture.",
       3: "Step 3 of 5 — Open ▸ Scripture Threads. One drawer at a time keeps the sheet calm; See also cross-references wait inside.",
-      4: "Step 4 of 5 — Tap a related verse in Thread forward, like Genesis 1:21.",
+      4: "Step 4 of 5 — Tap a related verse in Thread forward, like Genesis 1:21. It peeks open right here; tap Open in Read to go there.",
       5: "Step 5 of 5 — Tap ← Back to study tree, then Save to Journal at the foot of the sheet.",
       6: "Walk complete ✓ Saved in today's journal. That is Light mode: Plain sense first, one drawer at a time, every source labeled. ▶ Listen right of Next reads the chapter aloud."
     }
@@ -2497,6 +2505,50 @@ function openBookPicker(keepScroll) {
       filterRow.appendChild(pill);
     });
   els.pickerBody.appendChild(filterRow);
+  /* Quiet polish v75: saved bookmarks, collapsed drawer
+     inside Choose a book — nothing permanent on the page. */
+  if (typeof bookmarks !== "undefined") {
+    const bmWrap = document.createElement("div");
+    bmWrap.className = "picker-bookmarks";
+    const bmHead = document.createElement("button");
+    bmHead.type = "button";
+    bmHead.className = "btn picker-bookmarks-head";
+    bmHead.setAttribute("aria-expanded", "false");
+    bmHead.textContent = "▸ Bookmarks (" + bookmarks.length + ")";
+    const bmBody = document.createElement("div");
+    bmBody.className = "picker-bookmarks-body hidden";
+    if (!bookmarks.length) {
+      const none = document.createElement("p");
+      none.className = "note";
+      none.textContent = "No bookmarks yet — tap a verse " +
+        "number in the reader, then ⚑ Bookmark.";
+      bmBody.appendChild(none);
+    }
+    bookmarks.forEach(m => {
+      const item = document.createElement("button");
+      item.type = "button";
+      item.className = "btn picker-bookmark-item";
+      const ref = BOOKMETA[m.b].name + " " + m.c + ":" + m.v;
+      item.textContent = "⚑ " + ref;
+      item.setAttribute("aria-label", "Go to bookmark " + ref);
+      item.addEventListener("click", () => {
+        closePicker();
+        planContext = null;
+        clearReturn();
+        goTo(m.b, m.c, m.v,
+          { highlight: { from: m.v, to: m.v } });
+      });
+      bmBody.appendChild(item);
+    });
+    bmHead.addEventListener("click", () => {
+      const open = bmBody.classList.toggle("hidden") === false;
+      bmHead.setAttribute("aria-expanded", open ? "true" : "false");
+      bmHead.textContent = (open ? "▾" : "▸") +
+        " Bookmarks (" + bookmarks.length + ")";
+    });
+    bmWrap.append(bmHead, bmBody);
+    els.pickerBody.appendChild(bmWrap);
+  }
   const matches = pickerMatches();
   els.pickerFilterStatus.textContent = pickerStatusText(matches);
   if (pickerQuery.trim() && !matches.length) {
@@ -2968,6 +3020,7 @@ function renderChapter() {
   if (typeof applySheetMark === "function") applySheetMark();
   if (typeof applyWalkTarget === "function") applyWalkTarget();
   if (typeof applyListenMark === "function") applyListenMark();
+  if (typeof applyBookmarkMarks === "function") applyBookmarkMarks();
 }
 
 /* ---------- @ reference chips in plain text ---------- */
@@ -3276,7 +3329,7 @@ function makeRefInsertButton(area, refFn) {
   return btn;
 }
 
-function appendRichText(parent, text, returnLabel, returnAction) {
+function appendRichText(parent, text, returnLabel, returnAction, peekFirst) {
   let last = 0, m;
   REF_CHIP_RE.lastIndex = 0;
   while ((m = REF_CHIP_RE.exec(text)) !== null) {
@@ -3294,16 +3347,26 @@ function appendRichText(parent, text, returnLabel, returnAction) {
     chip.type = "button";
     chip.className = "ref-chip";
     chip.textContent = "@" + m[0].replace(/\s+/g, " ");
-    chip.setAttribute("aria-label", "Go to " + name + " " + ch + ":" + v);
+    chip.setAttribute("aria-label", (peekFirst ? "Preview " : "Go to ") + name + " " + ch + ":" + v);
     chip.addEventListener("click", () => {
-      const stack = studyStack.slice(), origin = studyOrigin, sra = studyReturnAction;
-      jumpToRef([idx, ch, v], {
-        endV, returnLabel,
-        returnAction: withScrollRestore(() => {
-          if (stack.length) { studyStack = stack; studyOrigin = origin; studyReturnAction = sra; }
-          if (returnAction) returnAction();
-        })
-      });
+      const doJump = () => {
+        const stack = studyStack.slice(), origin = studyOrigin, sra = studyReturnAction;
+        jumpToRef([idx, ch, v], {
+          endV, returnLabel,
+          returnAction: withScrollRestore(() => {
+            if (stack.length) { studyStack = stack; studyOrigin = origin; studyReturnAction = sra; }
+            if (returnAction) returnAction();
+          })
+        });
+      };
+      /* Quiet polish v75: Journal @ chips peek first —
+         stay in your place; Open in Read keeps the old
+         jump and its return banner exactly. */
+      if (peekFirst && typeof togglePeek === "function") {
+        togglePeek(parent, [idx, ch, v], endV, doJump);
+      } else {
+        doJump();
+      }
     });
     parent.appendChild(chip);
     last = m.index + m[0].length;
@@ -3562,6 +3625,11 @@ const listenSupported =
 const LISTEN_RATES = { slower: 0.8, normal: 1, faster: 1.25 };
 let listenSpeed = store.get("listenSpeed", "normal");
 if (!LISTEN_RATES[listenSpeed]) listenSpeed = "normal";
+/* Quiet polish v75: stop-after-chapter, on by default —
+   exactly the old behavior. Turning it off honestly
+   continues into the next chapter. Remembered, and
+   carried in backup like the speed. */
+let listenStopAfter = store.get("listenStopAfter", true) !== false;
 /* mode: idle | playing | paused | done. token guards
    utterance callbacks: cancel() can still fire onend in
    some browsers, and a stale callback must never advance
@@ -3638,6 +3706,14 @@ function paintListen() {
   }
   els.listenStop.classList.toggle("hidden", !active);
   els.listenSpeed.classList.toggle("hidden", !active);
+  if (els.listenStopAfter) {
+    els.listenStopAfter.classList.toggle("hidden", !active);
+    els.listenStopAfter.setAttribute("aria-pressed",
+      listenStopAfter ? "true" : "false");
+    els.listenStopAfter.textContent =
+      (listenStopAfter ? "✓ " : "") + "Stop after chapter";
+  }
+  paintMediaSession();
   const next = listen.mode === "done" ? listenNextLabel() : null;
   els.listenNext.classList.toggle("hidden", !next);
   if (next) {
@@ -3653,6 +3729,61 @@ function paintListen() {
       const on = btn.dataset.speed === listenSpeed;
       btn.setAttribute("aria-pressed", on ? "true" : "false");
     });
+}
+/* Quiet polish v75: lock-screen / headphone controls
+   through the Media Session API, guarded everywhere —
+   unsupported browsers simply never see it. */
+function paintMediaSession() {
+  if (!("mediaSession" in navigator)) return;
+  try {
+    const ms = navigator.mediaSession;
+    if (listen.mode === "idle" || listen.book < 0) {
+      ms.playbackState = "none";
+      return;
+    }
+    if (typeof window.MediaMetadata === "function") {
+      ms.metadata = new window.MediaMetadata({
+        title: BOOKMETA[listen.book].name + " " + listen.chapter,
+        artist: "Radar for Truth — Berean Standard Bible",
+        album: "Listen"
+      });
+    }
+    ms.playbackState = listen.mode === "playing"
+      ? "playing" : "paused";
+    const set = (action, fn) => {
+      try { ms.setActionHandler(action, fn); } catch (e) {}
+    };
+    set("play", () => {
+      if (listen.mode === "paused") resumeListen();
+      else if (listen.mode === "done") startListen(1);
+    });
+    set("pause", () => pauseListen("manual"));
+    set("stop", () => stopListen());
+    set("nexttrack", () => {
+      const wasPlaying = listen.mode === "playing";
+      const next = listenNextRef();
+      if (!next) { stopListen(); return; }
+      listen.mode = "idle";
+      listen.token++;
+      try { window.speechSynthesis.cancel(); } catch (e) {}
+      ensureBook(next[0]).then(() => {
+        goTo(next[0], next[1], 1, { scrollTop: true });
+        if (wasPlaying) startListen(1);
+        else paintListen();
+      }).catch(() => paintListen());
+    });
+  } catch (e) { /* lock-screen controls are a bonus */ }
+}
+function listenNextRef() {
+  const meta = BOOKMETA[listen.book];
+  if (!meta) return null;
+  if (listen.chapter < meta.chapters) {
+    return [listen.book, listen.chapter + 1];
+  }
+  if (listen.book < BOOKMETA.length - 1) {
+    return [listen.book + 1, 1];
+  }
+  return null;
 }
 function clearListenMark() {
   document.querySelectorAll(".verse.listen-current")
@@ -3817,6 +3948,28 @@ function stopListen(note) {
 }
 function finishListen() {
   listen.token++;
+  /* Quiet polish v75: stop-after-chapter off means the
+     reader chose to keep hearing — roll into the next
+     chapter. On (the default) stops here, as always.
+     Revelation 22 ends honestly either way. */
+  if (!listenStopAfter) {
+    const next = listenNextRef();
+    if (next) {
+      const token = listen.token;
+      listen.mode = "idle";
+      clearListenMark();
+      ensureBook(next[0]).then(() => {
+        if (token !== listen.token) return;
+        goTo(next[0], next[1], 1, { scrollTop: true });
+        startListen(1);
+      }).catch(() => {
+        listen.mode = "done";
+        paintListen();
+      });
+      paintListen();
+      return;
+    }
+  }
   listen.mode = "done";
   listen.pauseReason = null;
   clearListenMark();
@@ -3844,18 +3997,20 @@ function listenOnViewChange(shown) {
    tap to listen from that verse. Plain text otherwise,
    exactly as before. */
 function makeVerseNum(v) {
-  const num = document.createElement(
-    listenSupported ? "button" : "span");
+  /* Quiet polish v75: the verse number opens the action
+     pill (Listen from here / Copy / Bookmark / Note) —
+     a button even where speech is unsupported, since
+     copy, bookmark, and note still stand. */
+  const num = document.createElement("button");
+  num.type = "button";
   num.className = "verse-num";
   num.textContent = v;
-  if (listenSupported) {
-    num.type = "button";
-    num.setAttribute("aria-label",
-      "Verse " + v + ". Listen from here.");
-    num.addEventListener("click", () => startListen(v));
-  } else {
-    num.setAttribute("aria-label", "Verse " + v);
-  }
+  num.setAttribute("aria-label", "Verse " + v +
+    ". Tap for listen, copy, bookmark, and note.");
+  num.addEventListener("click", ev => {
+    ev.stopPropagation();
+    openVersePill(v, num);
+  });
   return num;
 }
 if (els.listenToggle) {
@@ -3897,7 +4052,309 @@ if (els.listenSpeed) {
       });
     });
 }
+if (els.listenStopAfter) {
+  els.listenStopAfter.addEventListener("click", () => {
+    listenStopAfter = !listenStopAfter;
+    store.set("listenStopAfter", listenStopAfter);
+    paintListen();
+  });
+}
 paintListen();
+
+/* ---------- quiet polish v75 ----------
+   Joshua, Dec 24 2026, 12:41 PM: four zero-clutter
+   additions. (1) Verse-number action pill — the tap
+   that used to start Listen now opens Listen from
+   here / Copy / Bookmark / Note, nothing permanent
+   on the page. (2) Inline cross-reference peek in
+   Scripture Threads and Journal @ chips — stay in
+   your place, Open in Read only by choice.
+   (3) Stop-after-chapter toggle (on by default,
+   exactly the old behavior; off honestly continues
+   to the next chapter) + Media Session lock-screen
+   controls where supported. (4) One quiet Continue
+   line atop Study. Bookmarks and last-studied ride
+   radar.* storage, so backup carries them. */
+let bookmarks = store.get("bookmarks", []);
+if (!Array.isArray(bookmarks)) bookmarks = [];
+bookmarks = bookmarks.filter(m => m &&
+  Number.isInteger(m.b) && m.b >= 0 && m.b < BOOKMETA.length &&
+  Number.isInteger(m.c) && m.c >= 1 &&
+  m.c <= BOOKMETA[m.b].chapters &&
+  Number.isInteger(m.v) && m.v >= 1);
+function isBookmarked(b, c, v) {
+  return bookmarks.some(m => m.b === b && m.c === c && m.v === v);
+}
+function saveBookmarks() { store.set("bookmarks", bookmarks); }
+function applyBookmarkMarks() {
+  if (!els.verses) return;
+  els.verses.querySelectorAll(".verse").forEach(span => {
+    const v = Number(span.dataset.verse);
+    const on = isBookmarked(bookIdx, chapter, v);
+    span.classList.toggle("bookmarked", on);
+    const num = span.querySelector(".verse-num");
+    if (num) {
+      num.setAttribute("aria-label", "Verse " + v +
+        (on ? ", bookmarked" : "") +
+        ". Tap for listen, copy, bookmark, and note.");
+    }
+  });
+}
+function verseTextAt(b, c, v) {
+  const data = window.RADAR_BOOKS[BOOKMETA[b].name];
+  const t = data && data.chapters[c - 1] &&
+    data.chapters[c - 1][v - 1];
+  return typeof t === "string" ? t : null;
+}
+let versePillEl = null;
+function closeVersePill() {
+  if (versePillEl) { versePillEl.remove(); versePillEl = null; }
+}
+function openVersePill(v, numEl) {
+  const wasOpen = versePillEl &&
+    versePillEl.dataset.verse === String(v) &&
+    versePillEl.dataset.book === String(bookIdx) &&
+    versePillEl.dataset.chapter === String(chapter);
+  closeVersePill();
+  if (wasOpen) return; /* second tap on the number closes */
+  const b = bookIdx, c = chapter;
+  const ref = BOOKMETA[b].name + " " + c + ":" + v;
+  const pill = document.createElement("div");
+  pill.className = "verse-pill";
+  pill.dataset.verse = v;
+  pill.dataset.book = b;
+  pill.dataset.chapter = c;
+  pill.setAttribute("role", "group");
+  pill.setAttribute("aria-label", "Actions for " + ref);
+  const label = document.createElement("span");
+  label.className = "verse-pill-ref";
+  label.textContent = ref;
+  pill.appendChild(label);
+  const mk = (text, aria, onTap) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "btn verse-pill-btn";
+    btn.textContent = text;
+    if (aria) btn.setAttribute("aria-label", aria);
+    btn.addEventListener("click", ev => {
+      ev.stopPropagation();
+      onTap(btn);
+    });
+    pill.appendChild(btn);
+    return btn;
+  };
+  if (listenSupported) {
+    mk("▶ Listen from here", "Listen from " + ref, () => {
+      closeVersePill();
+      startListen(v);
+    });
+  }
+  mk("Copy", "Copy " + ref + " with citation", btn => {
+    const text = verseTextAt(b, c, v);
+    if (text === null) {
+      btn.textContent = "Copy failed";
+      return;
+    }
+    const payload = ref + " — " + text + " (BSB)";
+    const done = ok => {
+      btn.textContent = ok ? "Copied ✓" : "Copy failed";
+      setTimeout(() => {
+        if (btn.isConnected) btn.textContent = "Copy";
+      }, 1800);
+    };
+    if (navigator.clipboard &&
+        navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(payload)
+        .then(() => done(true)).catch(() => done(false));
+    } else {
+      /* Older browsers: temporary textarea road. */
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = payload;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand("copy");
+        ta.remove();
+        done(!!ok);
+      } catch (e) { done(false); }
+    }
+  });
+  const bmBtn = mk("", "", btn => {
+    if (isBookmarked(b, c, v)) {
+      bookmarks = bookmarks.filter(m =>
+        !(m.b === b && m.c === c && m.v === v));
+    } else {
+      bookmarks.push({ b, c, v });
+      bookmarks.sort((x, y) =>
+        x.b - y.b || x.c - y.c || x.v - y.v);
+    }
+    saveBookmarks();
+    applyBookmarkMarks();
+    paintBmBtn();
+  });
+  function paintBmBtn() {
+    const on = isBookmarked(b, c, v);
+    bmBtn.textContent = on ? "⚑ Bookmarked ✓" : "⚑ Bookmark";
+    bmBtn.setAttribute("aria-pressed", on ? "true" : "false");
+    bmBtn.setAttribute("aria-label",
+      (on ? "Remove bookmark from " : "Bookmark ") + ref);
+  }
+  paintBmBtn();
+  mk("Note", "Write a journal note on " + ref, () => {
+    closeVersePill();
+    showView("journal");
+    setJournalMode("note");
+    const chip = "@" + ref + " ";
+    const cur = els.journalText.value || "";
+    if (!cur.includes("@" + ref)) {
+      els.journalText.value = chip + cur;
+      els.journalText.dispatchEvent(
+        new Event("input", { bubbles: true }));
+    }
+    try { els.journalText.focus({ preventScroll: true }); }
+    catch (e) { els.journalText.focus(); }
+  });
+  mk("✕", "Close verse actions", () => closeVersePill());
+  /* Inline, right below the block holding the verse —
+     no permanent icons, nothing floats over text. */
+  const host = numEl.closest("p") || numEl.parentElement;
+  if (host && host.parentElement) {
+    host.after(pill);
+  } else {
+    els.verses.appendChild(pill);
+  }
+  versePillEl = pill;
+}
+/* Dismiss cleanly: tap outside, scroll, or Escape. */
+document.addEventListener("click", ev => {
+  if (versePillEl && !versePillEl.contains(ev.target) &&
+      !ev.target.closest(".verse-num")) {
+    closeVersePill();
+  }
+});
+window.addEventListener("scroll", () => {
+  if (versePillEl) closeVersePill();
+}, { passive: true });
+document.addEventListener("keydown", ev => {
+  if (ev.key === "Escape" && versePillEl) closeVersePill();
+});
+
+/* Inline peek card: full exact BSB text where the
+   reader already stands; Open in Read is the only
+   road out, and it keeps the old jump + return. */
+function versePeekCard(r, endV, openFn) {
+  const card = document.createElement("div");
+  card.className = "verse-peek";
+  card.dataset.ref = r.join(".");
+  const head = document.createElement("div");
+  head.className = "verse-peek-head";
+  const title = document.createElement("strong");
+  title.textContent = refText(r) +
+    (endV && endV > r[2] ? "–" + endV : "") + " (BSB)";
+  const close = document.createElement("button");
+  close.type = "button";
+  close.className = "btn verse-peek-close";
+  close.textContent = "✕";
+  close.setAttribute("aria-label",
+    "Close preview of " + refText(r));
+  close.addEventListener("click", () => card.remove());
+  head.append(title, close);
+  const body = document.createElement("p");
+  body.className = "verse-peek-text";
+  body.textContent = "Loading verse…";
+  const open = document.createElement("button");
+  open.type = "button";
+  open.className = "btn verse-peek-open";
+  open.textContent = "Open in Read →";
+  open.setAttribute("aria-label",
+    "Open " + refText(r) + " in the reader");
+  open.addEventListener("click", () => openFn());
+  card.append(head, body, open);
+  ensureBook(r[0]).then(() => {
+    const last = Math.max(r[2], endV || r[2]);
+    const parts = [];
+    for (let v = r[2]; v <= last; v++) {
+      const t = verseTextAt(r[0], r[1], v);
+      if (t === null) { parts.length = 0; break; }
+      parts.push(t);
+    }
+    body.textContent = parts.length
+      ? parts.join(" ")
+      : "Verse text could not be loaded.";
+  }).catch(() => {
+    body.textContent = "Verse text could not be loaded — " +
+      "check the connection; Open in Read still tries.";
+  });
+  return card;
+}
+function togglePeek(host, r, endV, openFn) {
+  const existing = host.querySelector(
+    '.verse-peek[data-ref="' + r.join(".") + '"]');
+  if (existing) { existing.remove(); return; }
+  host.querySelectorAll(".verse-peek")
+    .forEach(p => p.remove());
+  host.appendChild(versePeekCard(r, endV, openFn));
+}
+
+/* Continue Study: most recently opened study item,
+   one quiet dismissible line atop the Study tab. */
+let lastStudy = store.get("lastStudy", null);
+if (!lastStudy || typeof lastStudy !== "object" ||
+    typeof lastStudy.kind !== "string" ||
+    typeof lastStudy.label !== "string") {
+  lastStudy = null;
+}
+function trackStudy(kind, label, data) {
+  lastStudy = Object.assign(
+    { kind, label, dismissed: false }, data || {});
+  store.set("lastStudy", lastStudy);
+  paintContinueStudy();
+}
+function paintContinueStudy() {
+  const box = $("continueStudy");
+  if (!box) return;
+  const show = !!lastStudy && !lastStudy.dismissed;
+  box.classList.toggle("hidden", !show);
+  if (show) {
+    $("continueStudyBtn").textContent =
+      "Continue: " + lastStudy.label + " →";
+    $("continueStudyBtn").setAttribute("aria-label",
+      "Continue where you left off: " + lastStudy.label);
+  }
+}
+function openLastStudy() {
+  if (!lastStudy) return;
+  const s = lastStudy;
+  if (s.kind === "foundations" && s.id) {
+    showView("foundations");
+    openWorksheet(s.id);
+  } else if (s.kind === "topics" && s.id) {
+    showView("topics");
+    if (topicOpeners[s.id]) topicOpeners[s.id](true, true);
+  } else if (s.kind === "doctrine" && s.word) {
+    showView("doctrine");
+    openDoctrineWord(s.word, true, true);
+  } else if (s.kind === "plans" && s.days && s.day) {
+    openPortion(s.days, s.day);
+  } else {
+    showView("study");
+  }
+}
+if ($("continueStudyBtn")) {
+  $("continueStudyBtn").addEventListener(
+    "click", openLastStudy);
+  $("continueStudyDismiss").addEventListener("click", () => {
+    if (lastStudy) {
+      lastStudy.dismissed = true;
+      store.set("lastStudy", lastStudy);
+    }
+    paintContinueStudy();
+  });
+}
+paintContinueStudy();
+
 /* Plain sense, short form for a jot line: first sentence,
    quiet case, capped so the journal line stays one line. */
 function plainShort(text) {
@@ -4474,7 +4931,13 @@ function refJump(r) {
 function refPreviewItem(r, forms) {
   const item = document.createElement("div");
   item.className = "ref-preview-item";
-  item.appendChild(chipButton(refText(r), "Go to " + refText(r), () => refJump(r)));
+  /* Quiet polish v75: tap peeks at the full verse right
+     here; Open in Read inside the peek keeps the jump. */
+  item.appendChild(chipButton(refText(r),
+    "Preview " + refText(r), () => {
+      const endV = Number(item.dataset.endV) || r[2];
+      togglePeek(item, r, endV, () => refJump(r));
+    }));
   const p = document.createElement("p");
   p.className = "ref-preview";
   p.textContent = "Loading verse\u2026";
@@ -4502,7 +4965,9 @@ function refChips(refs, limit, forms) {
     const pills = document.createElement("div");
     pills.className = "ref-list pill-wrap";
     shown.slice(PREVIEW_CAP).forEach(r => {
-      pills.appendChild(chipButton(refText(r), "Go to " + refText(r), () => refJump(r)));
+      pills.appendChild(chipButton(refText(r),
+        "Preview " + refText(r), () =>
+          togglePeek(wrap, r, r[2], () => refJump(r))));
     });
     wrap.appendChild(pills);
   }
@@ -5149,10 +5614,11 @@ function appendTreasury(thread, origin, forms) {
       const item = refPreviewItem([r[0], r[1], r[2]], forms);
       if (r[3] && r[3] > r[2]) {
         const btn = item.querySelector("button");
+        item.dataset.endV = r[3];
         if (btn) {
           btn.textContent = refText([r[0], r[1], r[2]]) + "–" + r[3];
           btn.setAttribute("aria-label",
-            "Go to " + refText([r[0], r[1], r[2]]) + " to verse " + r[3]);
+            "Preview " + refText([r[0], r[1], r[2]]) + " to verse " + r[3]);
         }
       }
       list.appendChild(item);
@@ -6818,7 +7284,7 @@ function renderJournal() {
     const body = document.createElement("div");
     if (entry.text) {
       const textP = document.createElement("p");
-      appendRichText(textP, entry.text, "Journal", () => showView("journal"));
+      appendRichText(textP, entry.text, "Journal", () => showView("journal"), true);
       body.appendChild(textP);
     }
     if (entry.checkin) {
@@ -6829,7 +7295,7 @@ function renderJournal() {
       head2.textContent = "Daily check-in";
       const checkinP = document.createElement("p");
       appendRichText(checkinP, entry.checkin, "Journal",
-        () => showView("journal"));
+        () => showView("journal"), true);
       section.append(head2, checkinP);
       body.appendChild(section);
     }
@@ -7331,6 +7797,11 @@ function nextUndoneDay(rec, days) {
 }
 function openPortion(days, day) {
   const p = planPortion(days, day);
+  if (typeof trackStudy === "function") {
+    trackStudy("plans",
+      "Reading Plans — Day " + day + " of " + days,
+      { days, day });
+  }
   planContext = { days, day };
   setReturn("Study — Reading Plans", withScrollRestore(() => showView("plans")));
   goTo(p.start[0], p.start[1], 1, { scrollTop: true });
@@ -7773,6 +8244,10 @@ function renderDoctrineWords() {
 }
 function openDoctrineWord(word, scroll, keepGridFolded) {
   doctrineOpenWord = word;
+  if (typeof trackStudy === "function") {
+    trackStudy("doctrine",
+      "Follow the Doctrine — " + word, { word });
+  }
   /* Smart save v43: a hinge pill inside a line card opens
      the word detail without unfolding the full grid at the
      bottom; opening from the grid itself keeps it open. */
@@ -8099,6 +8574,10 @@ function renderTopics() {
       open = !!wantOpen;
       foldSet("foldTopics", topic.id, open);
       paint();
+      if (open && typeof trackStudy === "function") {
+        trackStudy("topics", "Topics — " + topic.name,
+          { id: topic.id });
+      }
       if (open && scroll) {
         wrap.scrollIntoView({ block: "start", behavior: "auto" });
       }
@@ -8107,6 +8586,10 @@ function renderTopics() {
       open = !open;
       foldSet("foldTopics", topic.id, open);
       paint();
+      if (open && typeof trackStudy === "function") {
+        trackStudy("topics", "Topics — " + topic.name,
+          { id: topic.id });
+      }
       if (open) wrap.scrollIntoView({ block: "start", behavior: "auto" });
     });
   });
@@ -8277,6 +8760,11 @@ function updateFoundationsProgressUI(ws) {
 }
 function openWorksheet(id) {
   foundationsOpenId = id;
+  const wsTrack = FOUNDATIONS.find(w => w.id === id);
+  if (wsTrack && typeof trackStudy === "function") {
+    trackStudy("foundations",
+      "Personal Foundations #" + wsTrack.n, { id });
+  }
   renderFoundations();
   const detail = els.foundationsDetail;
   if (detail) detail.scrollIntoView({ block: "start", behavior: "auto" });
@@ -8724,6 +9212,7 @@ function backupCounts(data) {
     trails: trailCount,
     checkins: checkinSections + n(data.checkins),
     planDays, planCount, wsCount,
+    bookmarks: n(data.bookmarks),
     place: (data.place && data.place.book)
       ? data.place.book + " " + (data.place.chapter || 1) : null
   };
@@ -8739,6 +9228,8 @@ function countsInWords(c) {
   if (c.wsCount) parts.push(c.wsCount +
     (c.wsCount === 1 ? " Foundations worksheet" : " Foundations worksheets") +
     " with answers");
+  if (c.bookmarks) parts.push(c.bookmarks +
+    (c.bookmarks === 1 ? " bookmark" : " bookmarks"));
   if (c.place) parts.push("saved place at " + c.place);
   return parts.join(", ");
 }
@@ -8880,6 +9371,27 @@ function validateBackupData(data) {
   if ("listenSpeed" in data && data.listenSpeed !== "slower" &&
       data.listenSpeed !== "normal" &&
       data.listenSpeed !== "faster") return bad("settings");
+  /* Quiet polish v75: bookmarks, last-studied, and the
+     stop-after-chapter choice ride the backup. */
+  if ("bookmarks" in data) {
+    if (!Array.isArray(data.bookmarks) ||
+        data.bookmarks.some(m => !plain(m) ||
+          typeof m.b !== "number" || typeof m.c !== "number" ||
+          typeof m.v !== "number")) {
+      return bad("bookmarks");
+    }
+  }
+  if ("lastStudy" in data && data.lastStudy !== null) {
+    if (!plain(data.lastStudy) ||
+        typeof data.lastStudy.kind !== "string" ||
+        typeof data.lastStudy.label !== "string") {
+      return bad("settings");
+    }
+  }
+  if ("listenStopAfter" in data &&
+      typeof data.listenStopAfter !== "boolean") {
+    return bad("settings");
+  }
   if ("offlineDownloadedAt" in data &&
       typeof data.offlineDownloadedAt !== "string") {
     return bad("settings");
@@ -9084,7 +9596,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-functionality-v74";
+const OFFLINE_CACHE = "radar-quiet-polish-v75";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

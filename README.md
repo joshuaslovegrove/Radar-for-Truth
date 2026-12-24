@@ -1144,8 +1144,29 @@ Library live in the household version.
     zones stand cleanly apart. Walk coach action
     carries a default label. No new data files;
     Download All stays 125 files, about 25 MB.
-66. GitHub Pages live; test on a real phone
-67. Android wrapper (APK), signed, direct share
+66. Quiet polish v75 (Dec 24, 2026, Joshua: four
+    zero-clutter features; numbered v75 because fine
+    tune/functionality took v73/v74 ahead of it).
+    Verse-number tap opens a quiet action pill —
+    Listen from here, Copy with citation, Bookmark,
+    Note — dismissing on outside tap, scroll, or ✕;
+    bookmarks carry a ⚑ mark plus tint (never color
+    alone) and list in a collapsed Bookmarks drawer
+    inside Choose a book. Cross-references in
+    Scripture Threads and Journal @ chips peek open
+    inline with the full BSB verse; Open in Read
+    keeps the old jump and return banner. Listen
+    gains a Stop after chapter toggle (on by default,
+    the old behavior; off continues to the next
+    chapter) and Media Session lock-screen controls
+    where supported. Study opens with one quiet,
+    dismissible Continue line for the most recently
+    opened plan portion, hinge word, foundation, or
+    topic. Bookmarks and last-studied ride the .json
+    backup, deep-validated on import. No new data
+    files; Download All stays 125 files, about 25 MB.
+67. GitHub Pages live; test on a real phone
+68. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.
