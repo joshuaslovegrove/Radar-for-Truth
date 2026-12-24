@@ -1783,3 +1783,30 @@ html[data-dive-mode="heavy"] .panel-body .drawer-head{
   color:var(--muted); font-size:.88em; line-height:1.5;
   margin-top:4px;
 }
+
+/* Functionality v74 (Joshua, Dec 24 2026, stage 2 of 3;
+   12:14 PM Help visual order, 12:15 PM Sources tap-zone
+   separator, 12:19 PM mode sweep): the "Other walks"
+   explanation stands as a divided subheading directly
+   above its buttons, so the order reads heading,
+   explanation, buttons, Quick reference — exact at
+   320-412. A subtle centered dot separates How to Use
+   from Sources & Attribution in Settings; both rows
+   keep their 56px tap zones, cleanly apart. The Kid
+   "More stories" button keeps the story-card chip
+   measure. Theme variables only; dark/light hold. */
+.walk-other-label{
+  margin:18px 0 10px; padding-top:14px;
+  border-top:2px solid var(--border);
+  font-size:1em; font-weight:bold; color:var(--text);
+  line-height:1.45;
+}
+.aa-separator{
+  margin:2px 0; text-align:center; color:var(--muted);
+  font-size:1.1em; line-height:1.2; user-select:none;
+}
+.kid-story-more{
+  min-height:52px; padding:10px 18px; margin-top:10px;
+  font-size:.9em; font-weight:bold; line-height:1.4;
+  text-align:left; overflow-wrap:break-word;
+}

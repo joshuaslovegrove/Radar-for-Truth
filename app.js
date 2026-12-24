@@ -1,3 +1,19 @@
+/* Functionality v74 (Joshua, Dec 24 2026, 12:05 PM
+   stage 2 of 3, whole-app functionality check; 12:14
+   PM Help visual-order catch; 12:15 PM Sources
+   tap-zone separator; 12:19 PM mode sweep): Kid story
+   cards past the second are no longer silently
+   dropped — a quiet "More stories for this chapter"
+   button reveals them (25 chapters; the renamed
+   Zechariah/Little Girl/Tabitha stories stand
+   reachable again). Help order made exact: walk-card
+   heading, "Other walks" explanation as a divided
+   subheading, walk buttons, then Quick reference.
+   Settings gains a subtle separator between How to
+   Use and Sources & Attribution so their tap zones
+   stand cleanly apart. Walk coach action carries a
+   default label. No new data; Download All stays
+   125 files, about 25 MB. */
 /* Fine tune v73 (Joshua, Dec 24 2026, 12:05 PM:
    "Go ahead with fine tuning, then check all for
    functionality, then integrity audit" — stage 1 of 3,
@@ -5318,9 +5334,15 @@ function appendKidStory(parent, origin) {
           const span = range[2] - range[1] + 1;
           if (span > 10) return origin[1] === range[1];
           return origin[1] >= range[1] && origin[1] <= range[2];
-        }))
-        .slice(0, 2);
-      matches.forEach(st => {
+        }));
+      /* Functionality v74 (Joshua, Dec 24 2026, stage 2
+         of 3): two cards stand first, as before, but a
+         chapter with more matching stories now says so
+         — one quiet button reveals the rest. Before,
+         matches past the second were silently dropped
+         and unreachable anywhere in the app (25 chapters
+         affected, Luke 1's Zechariah story among them). */
+      const renderCard = st => {
         const card = document.createElement("div");
         card.className = "kid-story-card";
         const head = document.createElement("h3");
@@ -5365,7 +5387,19 @@ function appendKidStory(parent, origin) {
             () => refJump([range[0], range[1], 1])));
         }
         slot.appendChild(card);
-      });
+      };
+      matches.slice(0, 2).forEach(renderCard);
+      if (matches.length > 2) {
+        const rest = matches.slice(2);
+        const more = chipButton(
+          "More stories for this chapter (" + rest.length +
+            " more)",
+          "Show " + rest.length +
+            " more story retellings for this chapter",
+          () => { more.remove(); rest.forEach(renderCard); },
+          "chip kid-story-more");
+        slot.appendChild(more);
+      }
     }).catch(() => {});
 }
 
@@ -9050,7 +9084,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-fine-tune-v73";
+const OFFLINE_CACHE = "radar-functionality-v74";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

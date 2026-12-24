@@ -119,6 +119,11 @@
       </div>
       <p class="aa-label">Help</p>
       <button id="howtoBtn" class="btn aa-full" type="button">How to Use — modes &amp; guided walks</button>
+      <!-- Functionality v74 (Joshua, Dec 24 2026, 12:15 PM
+           tap-zone catch): a subtle separator so the How
+           to Use and Sources & Attribution tap zones stand
+           cleanly apart, never adjacent. -->
+      <p class="aa-separator" aria-hidden="true">·</p>
       <details class="sources-details" id="sourcesDetails">
         <summary>Sources &amp; Attribution</summary>
       <div class="about-body credits-body">
@@ -182,7 +187,7 @@
           only — context gives the meaning; debated roots are
           omitted or marked uncertain.</p>
       </div>
-        <p class="aa-version">Radar for Truth — fine tune v73</p>
+        <p class="aa-version">Radar for Truth — functionality v74</p>
       </details>
     </div>
   </div>
@@ -562,7 +567,12 @@
           <strong>Save to Journal</strong>. Exit anytime;
           your place is restored.</p>
         <button id="walkStart" class="btn primary try-btn" type="button">Start the Light walk</button>
-        <p class="walk-other-label">Other walks — tapping one switches mode and starts it:</p>
+        <!-- Functionality v74 (Joshua, Dec 24 2026, 12:14 PM
+             visual-order catch): the explanation stands as
+             a divided subheading directly above the walk
+             buttons — heading, explanation, buttons, then
+             Quick reference, exact. -->
+        <h4 class="walk-other-label">Other walks — tapping one switches mode and starts it:</h4>
         <div id="walkOther" class="walk-other"></div>
       </div>
       <h3>Quick reference</h3>
@@ -584,7 +594,7 @@
 <div id="walkCoach" class="walk-coach hidden" role="status" aria-live="polite">
   <p id="walkCoachText"></p>
   <div class="walk-coach-actions">
-    <button id="walkCoachAction" class="btn primary hidden" type="button"></button>
+    <button id="walkCoachAction" class="btn primary hidden" type="button">Next</button>
     <button id="walkExit" class="btn" type="button">Exit walk</button>
   </div>
 </div>

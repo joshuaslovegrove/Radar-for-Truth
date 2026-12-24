@@ -1125,8 +1125,27 @@ Library live in the household version.
     Joshua for his check. No new data files;
     Download All stays 125 files,
     about 25 MB.
-65. GitHub Pages live; test on a real phone
-66. Android wrapper (APK), signed, direct share
+65. Functionality v74 (Dec 24, 2026, Joshua: "Go
+    ahead with fine tuning, then check all for
+    functionality, then integrity audit" — stage 2
+    of 3, whole-app functionality check, plus his
+    12:14 PM Help visual-order catch, 12:15 PM
+    Sources tap-zone separator, and 12:19 PM mode
+    sweep). Kid story cards past the second for a
+    chapter are no longer silently dropped: a quiet
+    "More stories for this chapter" button reveals
+    them (25 chapters; the renamed Zechariah,
+    Little Girl, and Tabitha stories stand reachable
+    again). Help order exact: walk-card heading,
+    "Other walks" explanation as a divided
+    subheading, walk buttons, then Quick reference.
+    Settings gains a subtle separator between How
+    to Use and Sources & Attribution so their tap
+    zones stand cleanly apart. Walk coach action
+    carries a default label. No new data files;
+    Download All stays 125 files, about 25 MB.
+66. GitHub Pages live; test on a real phone
+67. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.
