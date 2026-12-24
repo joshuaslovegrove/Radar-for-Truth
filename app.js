@@ -1,3 +1,24 @@
+/* Seamless journal v55 (Joshua, Dec 24 2026, ~6:12 AM:
+   "Do all in the order that appropriate" — all five
+   journaling pieces, sequenced). (1+4) Capture without
+   leaving: a quiet Note line in the dive sheet and at the
+   chapter's end appends to today's journal entry with the
+   chapter stamped on the line (and the @verse in the
+   sheet); the reader stays on the verse, drafts survive
+   closing the sheet. (2) One canvas, always today: the
+   Journal opens into today's writing space with the
+   cursor ready, past entries folded below, Note/Check-in
+   a small toggle; canvas drafts now persist on device.
+   (3) Voice-first: a Speak note button on the canvas uses
+   the phone's dictation where the browser offers it —
+   text only, editable before saving, no audio stored;
+   unsupported browsers simply never see the button.
+   (5) Gentle prompts: one rotating line atop today's
+   canvas, dismissible for the day, off forever in
+   Settings, never streak language. Backup carries the
+   new draft/prompt fields; old entries safe; BSB text
+   byte-true. No new files; Download All manifest stays
+   95 files, about 14 MB. */
 /* Dead ends fixed v54 (Joshua, Dec 24 2026, ~6 AM: "And do
    all fixes" — every finding from the dead-end audit).
    (1) Malformed journal data no longer breaks the Journal
@@ -738,6 +759,61 @@ function dismissHint(name) {
   store.set("hints", hints);
   paintReadWhisper();
 }
+/* Seamless journal v55: gentle prompt state. One rotating
+   line a day atop today's canvas; dismissing hides it for
+   that day only, Settings turns prompts off for good.
+   Stored under radar.journalPrompts so backup carries it.
+   No streaks, no guilt — a prompt is an invitation. */
+let journalPromptState = store.get("journalPrompts", {});
+if (!journalPromptState || typeof journalPromptState !== "object" ||
+    Array.isArray(journalPromptState)) journalPromptState = {};
+const JOURNAL_PROMPTS = [
+  "What stood out?",
+  "What will you dig into next?",
+  "Which verse will you carry today?",
+  "What did the text actually say — before what it means?",
+  "Where did you see grace in the reading?",
+  "What question are you bringing back tomorrow?",
+  "Which word do you want to trace?",
+  "What is one small step this reading points to?",
+  "Who could this passage help you encourage?",
+  "What surprised you?",
+  "Where does this connect to what you read before?",
+  "What are you thankful for in this chapter?",
+  "What needs to change — gently, one thing?",
+  "What will you pray from this reading?"
+];
+function journalPromptDayKey(d) {
+  const x = d || new Date();
+  return x.getFullYear() + "-" +
+    String(x.getMonth() + 1).padStart(2, "0") + "-" +
+    String(x.getDate()).padStart(2, "0");
+}
+function journalPromptToday() {
+  if (journalPromptState.off) return null;
+  if (journalPromptState.dismissed === journalPromptDayKey()) return null;
+  const now = new Date();
+  const ordinal = Math.floor(Date.UTC(now.getFullYear(),
+    now.getMonth(), now.getDate()) / 86400000);
+  return JOURNAL_PROMPTS[((ordinal % JOURNAL_PROMPTS.length) +
+    JOURNAL_PROMPTS.length) % JOURNAL_PROMPTS.length];
+}
+function paintJournalPrompt() {
+  if (!els.journalPrompt) return;
+  const text = journalPromptToday();
+  els.journalPrompt.classList.toggle("hidden", !text);
+  if (text && els.journalPromptText) {
+    els.journalPromptText.textContent = text;
+  }
+  if (els.journalPromptToggle) {
+    const on = !journalPromptState.off;
+    els.journalPromptToggle.textContent = on ? "On" : "Off";
+    els.journalPromptToggle.setAttribute("aria-pressed",
+      on ? "true" : "false");
+    els.journalPromptToggle.setAttribute("aria-label",
+      "Journal prompts: " + (on ? "On" : "Off"));
+  }
+}
 let place = store.get("place", {});
 if (!place || typeof place !== "object" || Array.isArray(place)) place = {};
 let bookIdx = 0;
@@ -789,7 +865,11 @@ const els = {};
  "studySubTitle","studyBackBtn",
  "checkinBridgeBtn","readWhisper","readWhisperDismiss","walkCoach","walkCoachText","walkCoachAction","walkExit","walkStart",
  "foundationsList","foundationsDetail","lemmaBody","topicsList",
- "journalFilter","journalFilterStatus"].forEach(id => { els[id] = $(id); });
+ "journalFilter","journalFilterStatus","chapterNote","chapterNoteLabel",
+ "chapterNoteText","chapterNoteSave","chapterNoteStatus",
+ "journalTodayLabel","journalPrompt","journalPromptText",
+ "journalPromptDismiss","journalVoice","journalVoiceStatus",
+ "journalPromptToggle"].forEach(id => { els[id] = $(id); });
 
 function savePlace() {
   store.set("place", { book: BOOKMETA[bookIdx].name, chapter,
@@ -946,6 +1026,7 @@ function paintPage() {
       .forEach(el => el.classList.remove("page-hidden"));
     els.overviewFold.classList.remove("hidden");
     els.marksLegend.classList.remove("hidden");
+    paintChapterNote();
     return;
   }
   pageIndex = Math.min(pageRanges.length - 1, Math.max(0, pageIndex));
@@ -986,6 +1067,7 @@ function paintPage() {
   /* The portion bar waits on the final page of its chapter. */
   if (pageIndex === pageRanges.length - 1) renderPortionBar();
   else els.portionBar.classList.add("hidden");
+  paintChapterNote();
   savePlace();
 }
 function applyPagination(texts) {
@@ -1129,6 +1211,23 @@ els.readingModeToggle.addEventListener("click", () => {
   }
 });
 els.themeToggle.addEventListener("click", () => { theme = theme === "dark" ? "light" : "dark"; applyTheme(); });
+/* Seamless journal v55: prompts off forever lives here in
+   Settings; dismissing on the canvas hides one day only. */
+if (els.journalPromptToggle) {
+  els.journalPromptToggle.addEventListener("click", () => {
+    journalPromptState.off = !journalPromptState.off;
+    store.set("journalPrompts", journalPromptState);
+    paintJournalPrompt();
+  });
+}
+if (els.journalPromptDismiss) {
+  els.journalPromptDismiss.addEventListener("click", () => {
+    journalPromptState.dismissed = journalPromptDayKey();
+    store.set("journalPrompts", journalPromptState);
+    paintJournalPrompt();
+    if (els.journalText) els.journalText.focus();
+  });
+}
 $("fontUp").addEventListener("click", () => { fontScale += 0.1; applyFont(); });
 $("fontDown").addEventListener("click", () => { fontScale -= 0.1; applyFont(); });
 
@@ -1332,7 +1431,15 @@ function showView(view, keepReturn) {
     $("view-" + v).classList.toggle("hidden", v !== shown);
   });
   paintReadWhisper();
-  if (shown === "journal") renderJournal();
+  if (shown === "journal") {
+    renderJournal();
+    /* Seamless journal v55: one canvas, always today —
+       the writing space is ready, cursor in place. */
+    if (els.journalText) {
+      try { els.journalText.focus({ preventScroll: true }); }
+      catch (e) { els.journalText.focus(); }
+    }
+  }
   if (shown === "study") {
     /* Minimal screens v39: Study is a 2x2 dashboard; a named
        section (bridge, Back bar, card) opens its dedicated
@@ -2105,7 +2212,11 @@ function renderChapter() {
       : "Loading the traced layer for the " + (meta.testament === "OT" ? "Old" : "New") + " Testament… reading works meanwhile.";
   renderContext();
   els.verses.innerHTML = "";
-  if (!data) return;
+  if (!data) {
+    chapterDataReady = false;
+    paintChapterNote();
+    return;
+  }
   const texts = data.chapters[chapter - 1] || [];
   /* BSB structure v45: render the BSB's own paragraph
      groupings, poetic lines, lists, and editorial section
@@ -2210,8 +2321,10 @@ function renderChapter() {
     });
   }
   els.journalRef.textContent = "Reading: " + meta.name + " " + chapter + " (entries note the chapter).";
+  chapterDataReady = true;
   renderPortionBar();
   applyPagination(data.chapters[chapter - 1] || []);
+  paintChapterNote();
   /* Dive sheet v32: a re-render (traced layer arriving) must
      not wipe the tapped verse/word mark under an open sheet. */
   if (typeof applySheetMark === "function") applySheetMark();
@@ -2561,6 +2674,143 @@ function jotToCheckin(line) {
   saveJournal(entries);
   foldSet("foldJournal", String(entry.id), true);
   return entry;
+}
+/* Seamless journal v55 (1+4): capture without leaving,
+   auto-context stamped. A quiet Note line in the dive
+   sheet and at the chapter's end appends to today's entry
+   — sheet notes carry the @verse and chapter, chapter
+   notes carry the chapter — and the reader never moves.
+   Drafts persist on device (radar.captureDrafts, carried
+   in backup) keyed by where they were written, so closing
+   the sheet or turning the chapter never loses words.
+   Empty saves are a guided no-op, never a blank line. */
+function chapterStamp() {
+  return BOOKMETA[bookIdx].name + " " + chapter;
+}
+let captureDrafts = store.get("captureDrafts", {});
+if (!captureDrafts || typeof captureDrafts !== "object" ||
+    Array.isArray(captureDrafts)) captureDrafts = {};
+function captureDraft(key) {
+  const v = captureDrafts[key];
+  return typeof v === "string" ? v : "";
+}
+function setCaptureDraft(key, text) {
+  if (text) captureDrafts[key] = text;
+  else delete captureDrafts[key];
+  store.set("captureDrafts", captureDrafts);
+}
+function saveCaptureNote(rawText, stampLine) {
+  const text = autoAtRefs(String(rawText || "").trim());
+  if (!text) return false;
+  jotToJournal(stampLine(text));
+  return true;
+}
+function sheetCaptureKey() {
+  const steps = studyStack.map(node =>
+    node.type === "entry" ? node.id : "w:" + node.word).join(">");
+  return "sheet:" + (studyOrigin ? studyOrigin.join(".") : "") +
+    ":" + steps;
+}
+function buildSheetCapture() {
+  const key = sheetCaptureKey();
+  const origin = studyOrigin ? studyOrigin.slice() : null;
+  const wrap = document.createElement("div");
+  wrap.className = "capture-note sheet-capture";
+  const label = document.createElement("label");
+  label.className = "capture-label";
+  const labelStrong = document.createElement("strong");
+  labelStrong.textContent = "Note";
+  label.appendChild(labelStrong);
+  const area = document.createElement("textarea");
+  area.rows = 2;
+  area.className = "capture-text";
+  area.placeholder = "Write a thought — it saves to today's journal.";
+  area.setAttribute("aria-label",
+    "Note on this word, saved to today's journal");
+  area.value = captureDraft(key);
+  label.htmlFor = "";
+  area.id = "sheetNoteText";
+  label.htmlFor = area.id;
+  area.addEventListener("input", () =>
+    setCaptureDraft(key, area.value));
+  const actions = document.createElement("div");
+  actions.className = "capture-actions";
+  const saveBtn = document.createElement("button");
+  saveBtn.type = "button";
+  saveBtn.className = "btn capture-save";
+  saveBtn.textContent = "Save note";
+  const status = document.createElement("p");
+  status.className = "note capture-status";
+  status.setAttribute("role", "status");
+  saveBtn.addEventListener("click", () => {
+    const stamp = origin
+      ? "@" + refText(origin) + " · " +
+        BOOKMETA[origin[0]].name + " " + origin[1]
+      : chapterStamp();
+    if (!saveCaptureNote(area.value,
+        text => stamp + " — " + text)) {
+      status.textContent = "Write something first — even one line.";
+      area.focus();
+      return;
+    }
+    area.value = "";
+    setCaptureDraft(key, "");
+    status.textContent = "Saved in today's journal ✓";
+  });
+  actions.append(saveBtn, status);
+  wrap.append(label, area, actions);
+  return wrap;
+}
+/* Chapter-end capture: one static note line under the
+   verses. In Pages mode it waits on the final page, like
+   the portion bar; in Scroll it sits at the chapter's end.
+   The draft is keyed by chapter, so turning away and back
+   finds the words still there. */
+let chapterNoteKey = null;
+let chapterDataReady = false;
+function paintChapterNote() {
+  if (!els.chapterNote) return;
+  const pages = readingMode === "pages";
+  const onFinalPage = !pages ||
+    pageIndex === Math.max(0, pageRanges.length - 1);
+  els.chapterNote.classList.toggle("hidden",
+    !(chapterDataReady && onFinalPage));
+  if (!chapterDataReady) return;
+  const key = "chapter:" + bookIdx + "." + chapter;
+  if (els.chapterNoteLabel) {
+    els.chapterNoteLabel.innerHTML =
+      "<strong>Note — " + chapterStamp() + "</strong>";
+  }
+  if (chapterNoteKey !== key) {
+    chapterNoteKey = key;
+    if (els.chapterNoteText) {
+      els.chapterNoteText.value = captureDraft(key);
+    }
+    if (els.chapterNoteStatus) els.chapterNoteStatus.textContent = "";
+  }
+}
+if (els.chapterNoteText) {
+  els.chapterNoteText.addEventListener("input", () => {
+    if (chapterNoteKey) {
+      setCaptureDraft(chapterNoteKey, els.chapterNoteText.value);
+    }
+  });
+}
+if (els.chapterNoteSave) {
+  els.chapterNoteSave.addEventListener("click", () => {
+    const stamp = chapterStamp();
+    if (!saveCaptureNote(els.chapterNoteText.value,
+        text => stamp + " — " + text)) {
+      els.chapterNoteStatus.textContent =
+        "Write something first — even one line.";
+      els.chapterNoteText.focus();
+      return;
+    }
+    els.chapterNoteText.value = "";
+    if (chapterNoteKey) setCaptureDraft(chapterNoteKey, "");
+    els.chapterNoteStatus.textContent =
+      "Saved in today's journal ✓";
+  });
 }
 /* Plain sense, short form for a jot line: first sentence,
    quiet case, capped so the journal line stays one line. */
@@ -2988,6 +3238,9 @@ function renderPanel() {
     }
   });
   foot.appendChild(saveRow);
+  /* Seamless journal v55: quiet Note line under Save —
+     capture without leaving the sheet or the verse. */
+  foot.appendChild(buildSheetCapture());
   els.panelBody.appendChild(foot);
   [...els.panelBody.querySelectorAll(".bridge-row")].forEach(row => {
     const b = row.querySelector(".bridge-btn");
@@ -4724,6 +4977,10 @@ function journalEntryMatches(entry, q) {
   });
 }
 function renderJournal() {
+  if (els.journalTodayLabel) {
+    els.journalTodayLabel.textContent = "Today · " + todayLabel();
+  }
+  paintJournalPrompt();
   els.journalRef.textContent = "Reading: " + BOOKMETA[bookIdx].name + " " + chapter +
     " (entries note the chapter). Type a reference like Rom 8:4 — saving turns it into a tappable @ chip.";
   const state = journalState();
@@ -4939,12 +5196,33 @@ function renderJournal() {
    "Daily check-in" heading in today's one entry, five lines
    standing above the box in Check-in mode. */
 let journalMode = "note";
-const journalDrafts = { note: "", checkin: "" };
+/* Seamless journal v55: canvas drafts persist on device
+   (radar.journalDrafts, carried in backup), each mode its
+   own — leaving mid-thought never loses the words. */
+const savedJournalDrafts = store.get("journalDrafts", {});
+const journalDrafts = {
+  note: savedJournalDrafts && typeof savedJournalDrafts.note === "string"
+    ? savedJournalDrafts.note : "",
+  checkin: savedJournalDrafts &&
+    typeof savedJournalDrafts.checkin === "string"
+    ? savedJournalDrafts.checkin : ""
+};
+function persistJournalDrafts() {
+  store.set("journalDrafts", journalDrafts);
+}
+if (els.journalText) {
+  els.journalText.value = journalDrafts.note;
+  els.journalText.addEventListener("input", () => {
+    journalDrafts[journalMode] = els.journalText.value;
+    persistJournalDrafts();
+  });
+}
 function setJournalMode(mode) {
   if (mode !== journalMode) {
     journalDrafts[journalMode] = els.journalText.value;
     journalMode = mode;
     els.journalText.value = journalDrafts[mode];
+    persistJournalDrafts();
     els.journalStatus.textContent = "";
   }
   const checkin = journalMode === "checkin";
@@ -4958,7 +5236,7 @@ function setJournalMode(mode) {
   if (els.checkinIntro) els.checkinIntro.classList.toggle("hidden", !checkin);
   if (els.journalTextLabel) {
     els.journalTextLabel.innerHTML = checkin
-      ? "<strong>Today's check-in</strong>" : "<strong>New entry</strong>";
+      ? "<strong>Today's check-in</strong>" : "<strong>Today's note</strong>";
   }
   /* Minimal polish v40: the explanation paragraphs are
      gone; the placeholder carries the guidance, both modes. */
@@ -5004,35 +5282,135 @@ $("journalSave").addEventListener("click", () => {
     foldSet("foldJournal", String(entry.id), true);
     els.journalText.value = "";
     journalDrafts.checkin = "";
+    persistJournalDrafts();
     els.journalStatus.textContent = "Saved in today's journal entry, under Daily check-in. Grace with setbacks — the journey always continues." + chipped;
     renderJournal();
     return;
   }
   const entries = journalEntries();
-  /* One journal (v25): if today's entry so far holds only a
-     check-in section, this writing joins that same entry —
-     one day, one entry, nothing split across two places. */
+  /* One journal (v25), seamless canvas v55: today's writing
+     joins today's one entry — appended below what is there,
+     never a second entry for the same day. When the reading
+     has moved to another chapter since the entry began, the
+     line carries its chapter stamp (auto-context); a fresh
+     entry's heading already names the chapter. */
   const todayEntry = todayJournalEntry(entries);
-  if (todayEntry && !todayEntry.text && todayEntry.checkin) {
-    todayEntry.text = text;
+  if (todayEntry) {
+    const stamp = chapterStamp();
+    const line = todayEntry.text && todayEntry.ref !== stamp
+      ? stamp + " — " + text : text;
+    todayEntry.text = todayEntry.text
+      ? todayEntry.text + "\n" + line : line;
+    if (!todayEntry.ref) todayEntry.ref = stamp;
     saveJournal(entries);
+    foldSet("foldJournal", String(todayEntry.id), true);
     els.journalText.value = "";
     journalDrafts.note = "";
-    els.journalStatus.textContent = "Saved on this device." + chipped;
+    persistJournalDrafts();
+    els.journalStatus.textContent =
+      "Saved in today's journal entry." + chipped;
     renderJournal();
     return;
   }
   entries.push({
     id: Date.now(),
-    date: new Date().toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" }),
-    ref: BOOKMETA[bookIdx].name + " " + chapter,
+    date: todayLabel(),
+    ref: chapterStamp(),
     text
   });
   saveJournal(entries);
   els.journalText.value = "";
+  journalDrafts.note = "";
+  persistJournalDrafts();
   els.journalStatus.textContent = "Saved on this device." + chipped;
   renderJournal();
 });
+
+/* Seamless journal v55 (3): voice-first on the canvas.
+   The Speak note button appears only where the browser
+   offers dictation (Web Speech API); elsewhere it never
+   shows, so there is no dead end. Speech becomes text in
+   the writing box, editable before saving — no audio is
+   recorded or stored by this app. Listening state is
+   plain words on the button and status line. */
+(function setupJournalVoice() {
+  const btn = els.journalVoice;
+  const status = els.journalVoiceStatus;
+  if (!btn || !els.journalText) return;
+  const Recognition = window.SpeechRecognition ||
+    window.webkitSpeechRecognition;
+  if (!Recognition) return; /* unsupported: no button */
+  btn.classList.remove("hidden");
+  let recognition = null;
+  let listening = false;
+  const paint = () => {
+    btn.textContent = listening ? "■ Stop listening" : "🎙 Speak note";
+    btn.setAttribute("aria-pressed", listening ? "true" : "false");
+    btn.setAttribute("aria-label", listening
+      ? "Stop listening" : "Speak your journal note");
+    btn.classList.toggle("listening", listening);
+  };
+  btn.addEventListener("click", () => {
+    if (listening && recognition) {
+      try { recognition.stop(); } catch (e) {}
+      return;
+    }
+    try {
+      recognition = new Recognition();
+    } catch (e) {
+      if (status) status.textContent =
+        "Dictation could not start here — typing still works.";
+      return;
+    }
+    recognition.lang = navigator.language || "en-US";
+    recognition.interimResults = false;
+    recognition.continuous = false;
+    recognition.onresult = event => {
+      let heard = "";
+      for (let i = event.resultIndex || 0;
+           i < event.results.length; i++) {
+        const result = event.results[i];
+        if (result && result.isFinal && result[0]) {
+          heard += result[0].transcript;
+        }
+      }
+      heard = heard.trim();
+      if (!heard) return;
+      const current = els.journalText.value;
+      els.journalText.value = current
+        ? current.replace(/\s+$/, "") + " " + heard : heard;
+      journalDrafts[journalMode] = els.journalText.value;
+      persistJournalDrafts();
+      if (status) status.textContent =
+        "Heard you — check the words, then Save.";
+    };
+    recognition.onerror = event => {
+      listening = false;
+      paint();
+      if (status) status.textContent =
+        event && event.error === "not-allowed"
+          ? "Microphone permission was not given — typing still works."
+          : "Dictation stopped — typing still works.";
+    };
+    recognition.onend = () => {
+      listening = false;
+      paint();
+    };
+    try {
+      recognition.start();
+      listening = true;
+      paint();
+      if (status) status.textContent =
+        "Listening… speak, then tap Stop listening.";
+    } catch (e) {
+      listening = false;
+      paint();
+      if (status) status.textContent =
+        "Dictation could not start here — typing still works.";
+    }
+  });
+  paint();
+})();
 
 /* ---------- one journal migration (v25) ----------
    Lossless, verified before anything is written: existing
@@ -6661,10 +7039,46 @@ function validateBackupData(data) {
        data.fontScale < 0.5 || data.fontScale > 3)) {
     return bad("text size");
   }
-  for (const f of ["studyMarks", "readingMode", "offlineDownloadedAt"]) {
-    if (f in data && typeof data[f] !== "string") return bad("settings");
+  if ("studyMarks" in data && typeof data.studyMarks !== "boolean") {
+    return bad("settings");
+  }
+  if ("readingMode" in data && data.readingMode !== "scroll" &&
+      data.readingMode !== "pages") return bad("settings");
+  if ("offlineDownloadedAt" in data &&
+      typeof data.offlineDownloadedAt !== "string") {
+    return bad("settings");
   }
   if ("hints" in data && !plain(data.hints)) return bad("settings");
+  /* Seamless journal v55: drafts and prompt state ride in
+     the backup like every other setting — validated with
+     the same plain refusal when damaged. */
+  if ("journalPrompts" in data) {
+    if (!plain(data.journalPrompts)) return bad("settings");
+    if ("off" in data.journalPrompts &&
+        typeof data.journalPrompts.off !== "boolean") {
+      return bad("settings");
+    }
+    if ("dismissed" in data.journalPrompts &&
+        typeof data.journalPrompts.dismissed !== "string") {
+      return bad("settings");
+    }
+  }
+  if ("journalDrafts" in data) {
+    if (!plain(data.journalDrafts)) return bad("journal drafts");
+    for (const f of ["note", "checkin"]) {
+      if (f in data.journalDrafts &&
+          typeof data.journalDrafts[f] !== "string") {
+        return bad("journal drafts");
+      }
+    }
+  }
+  if ("captureDrafts" in data) {
+    if (!plain(data.captureDrafts) ||
+        Object.values(data.captureDrafts)
+          .some(v => typeof v !== "string")) {
+      return bad("journal drafts");
+    }
+  }
   if ("notesMerged" in data && !plain(data.notesMerged)) {
     return bad("settings");
   }
@@ -6830,7 +7244,7 @@ function setupBackup() {
    never by trusting a stored date alone: a browser may
    evict cache under storage pressure, and the button says
    so plainly. About 14 MB; Wi-Fi note in How to Use. */
-const OFFLINE_CACHE = "radar-dead-ends-fixed-v54";
+const OFFLINE_CACHE = "radar-seamless-journal-v55";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
@@ -6998,6 +7412,7 @@ if (!store.get("minimalScreensV39", false)) {
   store.set("minimalScreensV39", true);
 }
 applyTheme();
+paintJournalPrompt();
 applyFont();
 applyStudyMarks();
 applyReadingMode();

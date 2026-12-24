@@ -802,8 +802,31 @@ Library live in the household version.
     Valid paths, storage shapes, and BSB text unchanged.
     No new files; Download All manifest stays 95 files,
     about 14 MB.
-46. GitHub Pages live; test on a real phone
-47. Android wrapper (APK), signed, direct share
+46. Seamless journal v55 (Dec 24, 2026, Joshua's go:
+    "Do all in the order that appropriate" — all five
+    journaling pieces, sequenced). Capture without
+    leaving: a quiet Note line in the dive sheet and at
+    the chapter's end appends to today's journal entry
+    with the chapter stamped on the line (the @verse too
+    in the sheet), and the reader stays on the verse;
+    drafts persist on device keyed by where they were
+    written, so closing the sheet loses nothing. One
+    canvas, always today: the Journal opens into today's
+    writing space with the cursor ready, past entries
+    folded below, Note/Check-in a small toggle, canvas
+    drafts persisted per mode, today's writing joining
+    today's one entry. Voice-first: a Speak note button
+    uses the phone's dictation where the browser offers
+    it — text only, editable before saving, no audio
+    stored; unsupported browsers never see the button.
+    Gentle prompts: one rotating line atop today's
+    canvas, dismissible for the day, off forever in
+    Settings, never streak language. Backup carries the
+    new draft and prompt fields (validated on import);
+    old entries safe; BSB text byte-true. No new files;
+    Download All manifest stays 95 files, about 14 MB.
+47. GitHub Pages live; test on a real phone
+48. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.

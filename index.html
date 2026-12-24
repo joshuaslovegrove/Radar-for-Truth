@@ -43,6 +43,8 @@
       <button id="readingModeToggle" class="btn aa-full" type="button" aria-pressed="false" aria-label="Reading mode">Scroll</button>
       <p class="aa-label">Theme</p>
       <button id="themeToggle" class="btn aa-full" type="button" aria-pressed="true" aria-label="Theme: Dark">Dark</button>
+      <p class="aa-label">Journal prompts</p>
+      <button id="journalPromptToggle" class="btn aa-full" type="button" aria-pressed="true" aria-label="Journal prompts">On</button>
       <!-- Minimal polish v40: How to Use lives in the Aa menu,
            above Settings & Offline, so the bottom bar holds
            four clean tabs. The Aa button sits top-right on
@@ -117,7 +119,7 @@
           only — context gives the meaning; debated roots are
           omitted or marked uncertain.</p>
       </div>
-        <p class="aa-version">Radar for Truth — dead ends fixed v54</p>
+        <p class="aa-version">Radar for Truth — seamless journal v55</p>
       </details>
       </div>
     </div>
@@ -174,6 +176,20 @@
     <div id="verses" class="verses" aria-live="off"></div>
 
     <div id="portionBar" class="portion-bar hidden"></div>
+
+    <!-- Seamless journal v55: capture without leaving.
+         One quiet note line at the chapter's end; saving
+         appends to today's journal entry with this chapter
+         stamped on the line, and the reader stays put. -->
+    <div id="chapterNote" class="capture-note hidden">
+      <label id="chapterNoteLabel" for="chapterNoteText"><strong>Note</strong></label>
+      <textarea id="chapterNoteText" rows="2"
+        placeholder="Write a thought — it saves to today's journal."></textarea>
+      <div class="capture-actions">
+        <button id="chapterNoteSave" class="btn" type="button">Save note</button>
+        <p id="chapterNoteStatus" class="note capture-status" role="status"></p>
+      </div>
+    </div>
 
     <!-- Minimal polish v40: one Prev/Next bar in Read, both
          modes — the chapter bar in Scroll, the page bar in
@@ -365,6 +381,12 @@
   <section id="view-journal" class="view hidden">
     <div class="card journal-canvas">
       <h2>Journal</h2>
+      <p id="journalTodayLabel" class="journal-today-label"></p>
+      <div id="journalPrompt" class="journal-prompt hidden">
+        <span id="journalPromptText"></span>
+        <button id="journalPromptDismiss" class="whisper-dismiss" type="button"
+          aria-label="Dismiss today's journal prompt">✕</button>
+      </div>
       <div class="segmented" role="group" aria-label="Writing mode: note or check-in">
         <button id="journalModeNote" class="btn segment selected" type="button"
           aria-pressed="true">✓ Note</button>
@@ -375,9 +397,14 @@
       <div id="checkinIntro" class="hidden">
         <ol id="checkinLines" class="checkin-lines"></ol>
       </div>
-      <label id="journalTextLabel" for="journalText"><strong>New entry</strong></label>
+      <label id="journalTextLabel" for="journalText"><strong>Today's note</strong></label>
       <textarea id="journalText" rows="6" placeholder="What did you notice? What will you dig into? Saved on this device only."></textarea>
-      <button id="journalSave" class="btn primary" type="button">Save entry</button>
+      <div class="journal-save-row">
+        <button id="journalSave" class="btn primary" type="button">Save entry</button>
+        <button id="journalVoice" class="btn hidden" type="button"
+          aria-pressed="false" aria-label="Speak your journal note">🎙 Speak note</button>
+      </div>
+      <p id="journalVoiceStatus" class="note" role="status"></p>
       <p id="journalStatus" class="note" role="status"></p>
     </div>
     <div class="journal-filter">
@@ -405,7 +432,7 @@
       <h3>Quick reference</h3>
       <ol class="quick-reference">
         <li>Tap any word for its Hebrew or Greek root; Plain sense comes first, and the two drawers hold the deeper study. Study marks live in <strong>Settings</strong>.</li>
-        <li>Save a word or trail to the Journal; typed references like John 3:16 become tappable @ chips when you save.</li>
+        <li>Save a word or trail to the Journal, or write a note right in the dive sheet or at a chapter's end; typed references like John 3:16 become tappable @ chips when you save.</li>
         <li>Search a word, phrase, reference, or Strong's number like H2617 to see every verse.</li>
         <li>Study holds plans, Doctrine, Foundations, and Topics; <strong>Settings</strong> holds display, offline download, backup, and sources.</li>
       </ol>

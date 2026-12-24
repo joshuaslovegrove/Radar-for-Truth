@@ -1,4 +1,11 @@
-/* Radar for Truth — offline cache, dead ends fixed v54
+/* Radar for Truth — offline cache, seamless journal v55
+   (Joshua, Dec 24 2026, ~6:12 AM: all five journaling
+   pieces sequenced — capture without leaving with chapter
+   stamps, one today canvas with persisted drafts, voice
+   dictation where the browser offers it, gentle rotating
+   prompts with a Settings off switch. No new files;
+   Download All manifest stays 95 files, about 14 MB.)
+   Dead ends fixed v54 history:
    (Joshua, Dec 24 2026, ~6 AM: "And do all fixes" — every
    dead-end audit finding. Malformed journal data refused
    plainly on import and guarded in rendering, damaged
@@ -310,7 +317,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-dead-ends-fixed-v54";
+const CACHE = "radar-seamless-journal-v55";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
