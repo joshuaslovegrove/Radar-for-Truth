@@ -25,7 +25,7 @@
     <button id="aaBtn" class="btn aa-btn" type="button"
       aria-haspopup="dialog" aria-expanded="false"
       aria-controls="aaPopover"
-      aria-label="Settings and How to Use">••• Settings</button>
+      aria-label="Settings">•••</button>
     <div id="aaPopover" class="aa-popover hidden" role="dialog"
       aria-label="Settings">
       <div class="aa-head">
@@ -38,11 +38,11 @@
         <button id="fontUp" class="btn aa-half" type="button" aria-label="Larger text">A+ Larger</button>
       </div>
       <p class="aa-label">Study marks</p>
-      <button id="studyMarksToggle" class="btn aa-full" type="button" aria-pressed="false">Study marks: Off</button>
+      <button id="studyMarksToggle" class="btn aa-full" type="button" aria-pressed="false" aria-label="Study marks">Off</button>
       <p class="aa-label">Reading mode</p>
-      <button id="readingModeToggle" class="btn aa-full" type="button" aria-pressed="false">Reading: Scroll</button>
-      <p class="aa-label">Light or dark</p>
-      <button id="themeToggle" class="btn aa-full" type="button" aria-pressed="true">Switch to Light</button>
+      <button id="readingModeToggle" class="btn aa-full" type="button" aria-pressed="false" aria-label="Reading mode">Scroll</button>
+      <p class="aa-label">Theme</p>
+      <button id="themeToggle" class="btn aa-full" type="button" aria-pressed="true" aria-label="Theme: Dark">Dark</button>
       <!-- Minimal polish v40: How to Use lives in the Aa menu,
            above Settings & Offline, so the bottom bar holds
            four clean tabs. The Aa button sits top-right on
@@ -62,11 +62,17 @@
           place, and settings. Nothing leaves this device except
           by your own tap.</p>
         <div class="backup-actions">
-          <button id="exportBackupBtn" class="btn primary" type="button">Export Backup (.json)</button>
-          <button id="shareBackupBtn" class="btn hidden" type="button">Share Backup file</button>
-          <button id="importBackupBtn" class="btn" type="button">Import Backup</button>
-          <button id="exportJournalBtn" class="btn" type="button">Export Journal (.md)</button>
-          <button id="shareJournalBtn" class="btn hidden" type="button">Share Journal file</button>
+          <div class="backup-row">
+            <span class="backup-row-label">App backup:</span>
+            <button id="exportBackupBtn" class="btn primary" type="button" aria-label="Export app backup (.json)">Export (.json)</button>
+            <button id="shareBackupBtn" class="btn hidden" type="button" aria-label="Share app backup file">Share</button>
+            <button id="importBackupBtn" class="btn" type="button" aria-label="Import app backup">Import</button>
+          </div>
+          <div class="backup-row">
+            <span class="backup-row-label">Journal:</span>
+            <button id="exportJournalBtn" class="btn" type="button" aria-label="Export journal (.md)">Export (.md)</button>
+            <button id="shareJournalBtn" class="btn hidden" type="button" aria-label="Share journal file">Share</button>
+          </div>
         </div>
         <input id="importBackupFile" type="file" accept=".json,application/json" class="hidden">
         <div id="importConfirm" class="hidden">
@@ -78,7 +84,8 @@
         </div>
         <p id="backupStatus" class="note" role="status"></p>
       </div>
-      <h3>Sources &amp; Attribution</h3>
+      <details class="sources-details" id="sourcesDetails">
+        <summary>Sources &amp; Attribution</summary>
       <div class="about-body credits-body">
         <ul class="credits-list">
           <li><strong>Scripture:</strong> Berean Standard Bible
@@ -110,8 +117,9 @@
           only — context gives the meaning; debated roots are
           omitted or marked uncertain.</p>
       </div>
+        <p class="aa-version">Radar for Truth — strict minimal v51</p>
+      </details>
       </div>
-      <p class="aa-version">Radar for Truth — strict minimal v50</p>
     </div>
   </div>
 </header>
@@ -207,12 +215,11 @@
     </div>
     <div class="study-section hidden" id="study-section-plans">
       <button id="studyFold-plans" class="fold-head study-fold-head" type="button"
-        aria-expanded="false" aria-controls="studyBody-plans">▸ Reading Plans — tap to open</button>
+        aria-expanded="false" aria-controls="studyBody-plans">▸ Reading Plans</button>
       <div id="studyBody-plans" class="fold-body study-body hidden">
     <div class="card" id="planChooseCard">
       <h2>Reading plans</h2>
       <p class="study-subtitle">Whole Bible at your own pace. No streaks or guilt.</p>
-      <p><strong>Grace with setbacks. The journey always continues.</strong></p>
       <h3>Choose a plan</h3>
       <div id="planPicker" class="plan-picker" role="group" aria-label="Choose a reading plan"></div>
       <p id="planStatus" class="note" role="status"></p>
@@ -228,10 +235,22 @@
       </div>
     </div>
 
+    <div class="card" id="planAllCard">
+      <button id="planScheduleFold" class="fold-head" type="button"
+        aria-expanded="false" aria-controls="planScheduleBody">▸ View full schedule</button>
+      <div id="planScheduleBody" class="fold-body hidden">
+        <h3 id="planListHeading">All portions</h3>
+        <p class="note">Finished portions stay checked off ✓.
+          Tap a portion to read it; tap again to undo.</p>
+        <button id="planJumpNext" class="btn" type="button">Jump to next portion ↓</button>
+        <div id="planList" class="plan-list"></div>
+      </div>
+    </div>
+
     <div class="card" id="planStartCard">
-      <button id="planOptionsFold" class="fold-head" type="button"
-        aria-expanded="false" aria-controls="planOptionsBody"></button>
-      <div id="planOptionsBody" class="fold-body hidden">
+      <details class="plan-options-details" id="planOptionsDetails">
+        <summary>Plan options</summary>
+      <div id="planOptionsBody" class="fold-body">
       <h3>Start date</h3>
       <p class="note">Sets which portion is today's. Never moves
         your check marks.</p>
@@ -254,30 +273,17 @@
         </div>
       </div>
       </div>
-    </div>
-
-    <div class="card" id="planAllCard">
-      <button id="planScheduleFold" class="fold-head" type="button"
-        aria-expanded="false" aria-controls="planScheduleBody">▸ View full schedule — tap to open</button>
-      <div id="planScheduleBody" class="fold-body hidden">
-        <h3 id="planListHeading">All portions</h3>
-        <p class="note">Finished portions stay checked off ✓.
-          Tap a portion to read it; tap again to undo.</p>
-        <button id="planJumpNext" class="btn" type="button">Jump to next portion ↓</button>
-        <div id="planList" class="plan-list"></div>
-      </div>
+      </details>
     </div>
       </div>
     </div>
     <div class="study-section hidden" id="study-section-doctrine">
       <button id="studyFold-doctrine" class="fold-head study-fold-head" type="button"
-        aria-expanded="false" aria-controls="studyBody-doctrine">▸ Follow the Doctrine — tap to open</button>
+        aria-expanded="false" aria-controls="studyBody-doctrine">▸ Follow the Doctrine</button>
       <div id="studyBody-doctrine" class="fold-body study-body hidden">
     <div class="card">
       <h2>Follow the Doctrine</h2>
       <p class="study-subtitle">Five core truths and the twenty words they rest on.</p>
-      <p class="note">I know a lot of people don't know doctrine. Helping
-        them with it will anchor them. Especially in this modern world.</p>
       <div id="doctrineLines"></div>
     </div>
 
@@ -294,7 +300,7 @@
       <p class="note">Definition first, root, first mention,
         Old and New Testament anchors. Tap a word to dig.</p>
       <button id="doctrineWordsFold" class="fold-head" type="button"
-        aria-expanded="false" aria-controls="doctrineWordsBody">▸ Browse all 20 hinge words — tap to open</button>
+        aria-expanded="false" aria-controls="doctrineWordsBody">▸ Browse all 20 hinge words</button>
       <div id="doctrineWordsBody">
         <div id="doctrineWords" class="doctrine-words" role="group" aria-label="Words doctrine hangs on"></div>
       </div>
@@ -304,7 +310,7 @@
     </div>
     <div class="study-section hidden" id="study-section-foundations">
       <button id="studyFold-foundations" class="fold-head study-fold-head" type="button"
-        aria-expanded="false" aria-controls="studyBody-foundations">▸ Personal Foundations — tap to open</button>
+        aria-expanded="false" aria-controls="studyBody-foundations">▸ Personal Foundations</button>
       <div id="studyBody-foundations" class="fold-body study-body hidden">
     <div class="card">
       <h2>Personal Foundations</h2>
@@ -319,7 +325,7 @@
     </div>
     <div class="study-section hidden" id="study-section-topics">
       <button id="studyFold-topics" class="fold-head study-fold-head" type="button"
-        aria-expanded="false" aria-controls="studyBody-topics">▸ Topics — tap to open</button>
+        aria-expanded="false" aria-controls="studyBody-topics">▸ Topics</button>
       <div id="studyBody-topics" class="fold-body study-body hidden">
     <div class="card">
       <h2>Topics</h2>

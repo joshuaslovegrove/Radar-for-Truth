@@ -1,4 +1,12 @@
-/* Radar for Truth — offline cache, strict minimal v50
+/* Radar for Truth — offline cache, strict minimal v51
+   (Joshua, Dec 24 2026, 5:36 AM: minimalist polish — •••
+   symbol-only trigger, duplicate copy removed, "— tap to
+   open" retired from fold headers, Sources & Attribution
+   and Plan options as closed details accordions, toggle
+   buttons read state only, backup buttons in two rows.
+   No new files; Download All manifest stays 95 files,
+   about 14 MB.)
+   Strict minimal v50 history:
    (Joshua, Dec 24 2026, 5:24 AM: strict minimalism — labeled
    Settings menu trigger, trimmed subtext, four exact Study
    subtitles, one-line footer with version in the menu,
@@ -279,7 +287,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-strict-minimal-v50";
+const CACHE = "radar-strict-minimal-v51";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest

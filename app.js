@@ -1,3 +1,19 @@
+/* Minimalist polish v51 (Joshua, Dec 24 2026, 5:36 AM):
+   ••• trigger symbol-only (aria-label "Settings", drawer head
+   "Settings ✕ Close"); grace-line subheader under the Plans
+   subtitle and creator paragraph under the Doctrine subtitle
+   removed (his words, his call — contextual grace lines in
+   status messages stay); "— tap to open/close" retired from
+   every fold header, arrow carries it; Sources & Attribution
+   with the version line inside a closed details accordion at
+   the Settings bottom; Plan options a closed details below
+   Next portion and View full schedule, open state remembered
+   under the same foldPlans key; toggle buttons read state
+   only (Off/On, Scroll/Paged, Theme Dark/Light); backup
+   buttons in two labeled rows (App backup / Journal),
+   handlers unchanged. IDs/classes/storage preserved; BSB
+   text byte-true. No new files; Download All manifest stays
+   95 files, about 14 MB. */
 /* Strict minimal v50 (Joshua, Dec 24 2026, 5:24 AM): strict
    minimalism across every screen, nothing functional removed.
    The Aa button is now a labeled "••• Settings" menu trigger
@@ -675,7 +691,9 @@ if (els.readWhisperDismiss) {
 }
 function applyTheme() {
   document.documentElement.dataset.theme = theme;
-  els.themeToggle.textContent = theme === "dark" ? "☀ Switch to Light" : "☾ Switch to Dark";
+  els.themeToggle.textContent = theme === "dark" ? "Dark" : "Light";
+  els.themeToggle.setAttribute("aria-label",
+    theme === "dark" ? "Theme: Dark" : "Theme: Light");
   els.themeToggle.setAttribute("aria-pressed", theme === "dark" ? "true" : "false");
   store.set("theme", theme);
 }
@@ -698,7 +716,7 @@ function applyFont() {
    so the backup export carries it like theme and text size. */
 function applyStudyMarks() {
   document.documentElement.dataset.studyMarks = studyMarks ? "on" : "off";
-  els.studyMarksToggle.textContent = studyMarks ? "Study marks: On" : "Study marks: Off";
+  els.studyMarksToggle.textContent = studyMarks ? "On" : "Off";
   els.studyMarksToggle.setAttribute("aria-pressed", studyMarks ? "true" : "false");
   els.marksLegend.innerHTML = studyMarks
     ? '<span class="deep-example">Underlined words</span> carry a deep dive. ' +
@@ -721,7 +739,7 @@ els.studyMarksToggle.addEventListener("click", () => { studyMarks = !studyMarks;
 function applyReadingMode() {
   document.documentElement.dataset.reading = readingMode;
   els.readingModeToggle.textContent =
-    readingMode === "pages" ? "Reading: Pages" : "Reading: Scroll";
+    readingMode === "pages" ? "Paged" : "Scroll";
   els.readingModeToggle.setAttribute("aria-pressed",
     readingMode === "pages" ? "true" : "false");
   store.set("readingMode", readingMode);
@@ -1248,10 +1266,9 @@ function foldSet(key, id, open) {
 }
 function paintFold(btn, body, label, open) {
   btn.setAttribute("aria-expanded", open ? "true" : "false");
-  btn.textContent = (open ? "▾ " : "▸ ") + label +
-    (open ? " — tap to close" : " — tap to open");
+  btn.textContent = (open ? "▾ " : "▸ ") + label;
   btn.setAttribute("aria-label",
-    label + (open ? ", open. Tap to close." : ", closed. Tap to open."));
+    label + (open ? ", open." : ", closed."));
   if (body) body.classList.toggle("hidden", !open);
 }
 function wireFold(btn, body, key, id, label, fallback) {
@@ -4789,13 +4806,12 @@ function setupPlanSettings() {
   body.id = "planSettingsBody";
   body.className = "fold-body hidden";
   next.after(btn, body);
-  body.append(choose, start);
+  body.append(choose); /* v51: start/restart live in Plan options below the schedule */
   let open = false;
   const paint = () => {
     btn.setAttribute("aria-expanded", open ? "true" : "false");
     btn.textContent = (open ? "▾ " : "▸ ") +
-      "Plan Settings — choose, start date, restart" +
-      (open ? " — tap to close" : " — tap to open");
+      "Plan Settings — choose a plan";
     body.classList.toggle("hidden", !open);
   };
   btn.addEventListener("click", () => { open = !open; paint(); });
@@ -4816,11 +4832,12 @@ function setupPlanScheduleFold() {
    collapsed Plan options drawer; Next portion and Schedule
    stay primary. State remembered like every fold. */
 function setupPlanOptionsFold() {
-  const btn = $("planOptionsFold");
-  const body = $("planOptionsBody");
-  if (!btn || !body) return;
-  wireFold(btn, body, "foldPlans", "plan-options",
-    "Plan options", false);
+  const details = $("planOptionsDetails");
+  if (!details) return;
+  details.open = foldIsOpen("foldPlans", "plan-options", false);
+  details.addEventListener("toggle", () => {
+    foldSet("foldPlans", "plan-options", details.open);
+  });
 }
 els.planJumpNext.addEventListener("click", () => {
   const rec = planRecord(planState.active);
@@ -5240,12 +5257,11 @@ function renderTopics() {
         topic.verses.length + " verses";
       const state = document.createElement("span");
       state.className = "topic-pill-state";
-      state.textContent = open ? "▾ open — tap to close"
-        : "▸ closed — tap to open";
+      state.textContent = open ? "▾ open" : "▸ closed";
       head.append(name, state);
       head.setAttribute("aria-label", topic.name + ", " +
         topic.verses.length + " verses" +
-        (open ? ", open. Tap to close." : ", closed. Tap to open."));
+        (open ? ", open." : ", closed."));
       body.classList.toggle("hidden", !open);
     };
     paint();
@@ -6028,7 +6044,7 @@ function setupBackup() {
    never by trusting a stored date alone: a browser may
    evict cache under storage pressure, and the button says
    so plainly. About 14 MB; Wi-Fi note in How to Use. */
-const OFFLINE_CACHE = "radar-strict-minimal-v50";
+const OFFLINE_CACHE = "radar-strict-minimal-v51";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

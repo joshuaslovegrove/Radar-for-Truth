@@ -722,8 +722,27 @@ Library live in the household version.
     contrast kept. IDs/classes/storage preserved. No new
     files; Download All manifest stays 95 files, about
     14 MB.
-42. GitHub Pages live; test on a real phone
-43. Android wrapper (APK), signed, direct share
+42. Minimalist polish v51 (Dec 24, 2026, Joshua's spec):
+    the Settings trigger is "•••" only (aria-label
+    "Settings"; drawer head "Settings ✕ Close"); the
+    grace-line subheader under the Reading Plans subtitle
+    and the creator paragraph under the Follow the
+    Doctrine subtitle are removed; "— tap to open" is
+    retired from every collapsible header — the arrow
+    carries it. Sources & Attribution, version line
+    included, sits inside a closed details accordion at
+    the bottom of Settings; Plan options (start date,
+    restart) is a closed details accordion below Next
+    portion and View full schedule. Toggle buttons read
+    state only — Study marks Off/On, Reading mode
+    Scroll/Paged, Theme Dark/Light — and backup buttons
+    sit in two labeled rows (App backup: Export (.json),
+    Share, Import; Journal: Export (.md), Share).
+    Handlers, IDs, classes, and storage unchanged; BSB
+    text byte-true. No new files; Download All manifest
+    stays 95 files, about 14 MB.
+43. GitHub Pages live; test on a real phone
+44. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.
