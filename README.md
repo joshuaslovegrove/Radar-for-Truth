@@ -1266,8 +1266,17 @@ Library live in the household version.
     say blank in the BSB, and a first word search states
     its about-4-MB load before the tap. No new files;
     Download All stays 125 files, about 25 MB.
-73. GitHub Pages live; test on a real phone
-74. Android wrapper (APK), signed, direct share
+73. Install check v82 (Dec 24, 2026; Joshua screenshot:
+    "Make sure the install and create shortcut is
+    functional"). Manifest completed (id, scope, lang,
+    display_override, categories) with maskable icon
+    padded inside the safe zone; iOS standalone
+    meta added; quiet install guidance in Settings with
+    an Install button shown only when the browser offers
+    it — no banner. Download All grows to 126 files,
+    about 25 MB.
+74. GitHub Pages live; test on a real phone
+75. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.

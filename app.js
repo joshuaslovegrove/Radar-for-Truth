@@ -9730,11 +9730,12 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-truth-pass-and-targets-v81";
+const OFFLINE_CACHE = "radar-install-check-v82";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
     "icon.svg", "icon-192.png", "icon-512.png",
+    "icon-maskable.svg",
     "data/bookmeta.js", "data/lexicon.js", "data/contexts.js",
     "data/starter-expanded.js", "data/doctrine.js",
     "data/topics.js",
@@ -9922,6 +9923,43 @@ applyReadingMode();
 applyDiveMode();
 updatePickerLabels();
 goTo(bookIdx, chapter, anchorVerse, {});
+/* Install v82: capture the browser's install offer and
+   surface it only as the quiet Settings button — never a
+   banner. Already installed (standalone) hides the button
+   and says so plainly. */
+(function setupInstall() {
+  const btn = document.getElementById("installAppBtn");
+  const note = document.getElementById("installNote");
+  if (!btn || !note) return;
+  const standalone = window.matchMedia("(display-mode: standalone)").matches ||
+    window.navigator.standalone === true;
+  if (standalone) {
+    note.textContent = "Radar is installed on this device and " +
+      "opening full-screen. Your place, journal, and settings " +
+      "live in this same storage.";
+    return;
+  }
+  let deferred = null;
+  window.addEventListener("beforeinstallprompt", e => {
+    e.preventDefault();
+    deferred = e;
+    btn.classList.remove("hidden");
+  });
+  btn.addEventListener("click", async () => {
+    if (!deferred) return;
+    deferred.prompt();
+    try { await deferred.userChoice; } catch (e) {}
+    deferred = null;
+    btn.classList.add("hidden");
+  });
+  window.addEventListener("appinstalled", () => {
+    deferred = null;
+    btn.classList.add("hidden");
+    note.textContent = "Installed ✓ — Radar is on your home " +
+      "screen now, opening full-screen. Your place, journal, " +
+      "and settings carry over.";
+  });
+})();
 if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
   /* Force an update check every load and reload once when a new
      worker takes over, so a stale cached build cannot strand the

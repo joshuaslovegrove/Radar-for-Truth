@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#141413">
+<!-- Install v82: standalone meta so Add to Home Screen
+     opens app-like on iOS too; title stays short. -->
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Radar">
 <title>Radar for Truth — Bible Reader</title>
 <meta name="description" content="Radar for Truth: a BSB Bible reader built to make a person dig. Solo study edition — all 66 books, search, and Study: Topics, reading plans, Follow the Doctrine, and Personal Foundations.">
 <link rel="manifest" href="manifest.json">
@@ -87,6 +93,17 @@
         <button id="downloadAllBtn" class="btn primary" type="button">Download All for Offline</button>
         <p id="downloadAllStatus" class="note" role="status"></p>
       </div>
+      <!-- Install v82 (Joshua, Dec 24 2026, 1:28 PM):
+           quiet guidance only, no banner. The button
+           appears only when the browser offers install;
+           the note names the menu road either way. -->
+      <p class="aa-label">Install on this device</p>
+      <button id="installAppBtn" class="btn aa-full hidden" type="button">Install Radar for Truth</button>
+      <p class="note" id="installNote">Chrome menu ⋮ → “Install and create
+        shortcut” puts Radar on your home screen, opening
+        full-screen like an app. On iPhone/iPad: Share →
+        “Add to Home Screen.” Your place, journal, and
+        settings carry over — same storage, nothing copied.</p>
       <button id="backupFoldHead" class="fold-head" type="button"
         aria-controls="backupFoldBody"></button>
       <div id="backupFoldBody" class="fold-body hidden">
@@ -189,7 +206,7 @@
           only — context gives the meaning; debated roots are
           omitted or marked uncertain.</p>
       </div>
-        <p class="aa-version">Radar for Truth — truth pass and targets v81</p>
+        <p class="aa-version">Radar for Truth — install check v82</p>
       </details>
     </div>
   </div>
