@@ -1407,8 +1407,23 @@ Library live in the household version.
     Common questions gains "Words or buttons too
     small?" No new files; Download All stays 126
     files, about 25 MB.
-89. GitHub Pages live; test on a real phone
-90. Android wrapper (APK), signed, direct share
+89. Kid digging v98 (Dec 24, 2026; Joshua 2:40 PM,
+    "Yes to all kid digging," stage 1 of 3 toward
+    v100). Kid story cards gain 1-2 dig-in questions
+    with hidden answers, tap to reveal, drawn only
+    from the story opening shown (names to find, a
+    missing word); stories whose opening was too
+    scan-damaged to print keep their Think question
+    with a talk-about-it-together reveal. Kid reader
+    gains Find it: a quiet chapter-end word hunt —
+    "Can you find the word ...?" with its verse
+    named, a find earns a star and kind words, a
+    miss kind words and another try. No score, no
+    streak, dismissible, never blocks reading;
+    Light/Heavy unchanged. No new files; Download
+    All stays 126 files, about 25 MB.
+90. GitHub Pages live; test on a real phone
+91. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.

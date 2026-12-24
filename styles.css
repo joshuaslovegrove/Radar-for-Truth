@@ -2114,7 +2114,7 @@ html[data-easy="on"] .listen-speed{gap:12px}
     font-size:20pt; line-height:1.7}
   .topbar,.tabs,.chapter-nav,.picker,.overview-fold,
   .legend,.page-bar,.portion-bar,.chapter-bridge,
-  .capture-note,.return-bar,.aa-popover,.walk-coach,
+  .kid-find,.capture-note,.return-bar,.aa-popover,.walk-coach,
   #panel,#panelBackdrop,#pickerPanel{display:none !important}
   section.view:not(#view-read){display:none !important}
   .chapter-heading{font-size:26pt; margin:0 0 14pt; color:#000000}
@@ -2131,3 +2131,43 @@ html[data-easy="on"] .listen-speed{gap:12px}
   .print-footer{display:block; margin:24pt 0 0;
     font-family:var(--font-ui); font-size:12pt; color:#000000}
 }
+
+/* Kid digging v98: story questions + Find it hunt.
+   Big targets (buttons 56px+), marks are words and
+   shape — star, bold, outline — never color alone;
+   theme variables only, dark/light hold. */
+.kid-questions{margin-top:16px; padding-top:12px;
+  border-top:2px solid var(--border)}
+.kid-questions-head{margin:0 0 4px; font-weight:bold;
+  line-height:1.45}
+.kid-q{margin-top:12px}
+.kid-q-text{margin:0 0 8px; line-height:1.6; font-size:1.05em}
+.kid-q-reveal{min-height:56px; padding:12px 20px;
+  font-size:1em; font-weight:bold; line-height:1.4}
+.kid-q-answer{margin:10px 0 0; line-height:1.6; font-size:1.05em;
+  padding:12px 14px; background:var(--surface2);
+  border:2px solid var(--border); border-radius:12px}
+.kid-find{margin:18px 0 4px; padding:16px;
+  background:var(--surface); border:2px solid var(--border);
+  border-radius:16px}
+.kid-find.hunting{position:sticky;
+  bottom:calc(var(--tabbar-h) + 10px); z-index:18;
+  box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.kid-find-head{margin:0; font-weight:bold; font-size:1.1em;
+  line-height:1.4}
+.kid-find-line{margin:6px 0 0; line-height:1.6; font-size:1.1em}
+.kid-find-actions{display:flex; flex-wrap:wrap; gap:10px;
+  margin-top:12px}
+.kid-find-btn{min-height:56px; padding:12px 22px;
+  font-size:1em; font-weight:bold; line-height:1.4}
+/* While a hunt runs, every verse word carries a
+   bigger invisible tap area; the words themselves
+   do not move and the BSB text never changes. */
+.verses.hunting .word::after{top:-16px; bottom:-16px;
+  left:-5px; right:-5px}
+/* A found word: star + bold + outline + fill —
+   shape and words, never color alone. */
+.word.find-found{font-weight:bold; outline:3px solid var(--accent);
+  outline-offset:2px; background:var(--highlight);
+  border-radius:6px}
+.word.find-found::before{content:"★ "}

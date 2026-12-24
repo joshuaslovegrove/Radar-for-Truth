@@ -1,8 +1,10 @@
-/* Radar for Truth — offline cache, easy listening and print v97
-   (Joshua, Dec 24 2026, 2:31 PM: single ✕ beneath
-   Study, fourth search chip shortened to H2617.
-   No new files; Download All stays 126 files, about
-   25 MB.) */
+/* Radar for Truth — offline cache, kid digging v98
+   (Joshua, Dec 24 2026, 2:40 PM: "Yes to all kid
+   digging," stage 1 of 3 — story questions with
+   hidden answers on Kid story cards, and the Find
+   it word hunt in the Kid reader. No score, no
+   streak. No new files; Download All stays 126
+   files, about 25 MB.) */
 /* Gentle engagement v84
    (Joshua, Dec 24 2026, 11:54 AM: dive modes in the
    Help menu, each with its own guided walk. No new
@@ -396,7 +398,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-easy-listening-print-v97";
+const CACHE = "radar-kid-digging-v98";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest

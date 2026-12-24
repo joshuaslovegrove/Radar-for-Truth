@@ -1,3 +1,21 @@
+/* Kid digging v98 (Joshua, Dec 24 2026, 2:40 PM:
+   "Yes to all kid digging" — stage 1 of 3 toward
+   v100. Kid story cards gain 1-2 dig-in questions
+   with hidden answers, tap to reveal, drawn only
+   from the story opening shown (names to find, a
+   missing word); a story whose opening was too
+   scan-damaged to print keeps its Think question
+   with a talk-about-it-together reveal instead of
+   invented facts. Kid reader gains Find it: a quiet
+   chapter-end word hunt — "Can you find the word
+   ...?" with its verse named, word taps answer the
+   hunt instead of opening the sheet, a find earns a
+   star and kind words, a miss earns kind words and
+   another try. No score, no streak, dismissible,
+   never blocks reading. Light/Heavy unchanged; BSB
+   words never altered; no new stored state, so the
+   backup shape is unchanged. No new files; Download
+   All stays 126 files, about 25 MB.) */
 /* Thought weaving v91 (Joshua, Dec 24 2026, 2:10 PM:
    Doctrine hinge hubs — each hinge word gathers the
    saved trails, Topics, and Foundations that truly
@@ -1462,6 +1480,12 @@ function setDiveMode(mode) {
   if (diveMode === mode) { applyDiveMode(); return; }
   diveMode = mode;
   applyDiveMode();
+  /* Kid digging v98: the Find it card belongs to Kid
+     mode alone — it stands or falls with the switch,
+     and a running hunt ends outside Kid mode. */
+  if (typeof paintKidFindIt === "function") {
+    paintKidFindIt(currentChapterTexts());
+  }
   if (studyStack.length &&
       !els.panel.classList.contains("hidden")) {
     crossfadePanelBody(() => renderPanel());
@@ -3235,6 +3259,9 @@ function renderChapter() {
     if (typeof paintChapterBridge === "function") {
       paintChapterBridge(null);
     }
+    if (typeof paintKidFindIt === "function") {
+      paintKidFindIt(null);
+    }
     paintChapterNote();
     return;
   }
@@ -3256,6 +3283,12 @@ function renderChapter() {
         b.setAttribute("aria-label",
           entry ? part + ", key word, deep dive" : part);
         b.addEventListener("click", () => {
+          /* Kid digging v98: while a Find it hunt runs,
+             a word tap answers the hunt instead of
+             opening the sheet. Reading itself — scroll,
+             pages, chapters — is never blocked. */
+          if (typeof kidHuntTap === "function" &&
+              kidHuntTap(part, v, b)) return;
           anchorVerse = v; savePlace();
           const all = [...els.verses.querySelectorAll(
             '.verse[data-verse="' + v + '"] .word')];
@@ -3381,6 +3414,9 @@ function renderChapter() {
   renderPortionBar();
   if (typeof paintChapterBridge === "function") {
     paintChapterBridge(texts);
+  }
+  if (typeof paintKidFindIt === "function") {
+    paintKidFindIt(texts);
   }
   applyPagination(data.chapters[chapter - 1] || []);
   paintChapterNote();
@@ -5082,6 +5118,145 @@ function paintChapterBridge(texts) {
   }
   box.appendChild(btn);
 }
+
+/* Kid digging v98: Find it — a quiet word hunt in
+   the Kid reader. One chapter-end card offers the
+   hunt; while it runs the card sticks above the tab
+   bar, word taps answer the hunt instead of opening
+   the sheet, a find earns a star and kind words, a
+   miss earns kind words and another try. The target
+   is a real word standing in this chapter, its verse
+   named up front so the hunt is scanning, not
+   guessing. Any standing of the word counts. No
+   score, no streak, no stored state — a dismissal
+   lasts the visit, and the backup shape is
+   unchanged. Light/Heavy never see it; BSB words
+   are never altered, only marked. */
+let kidHunt = null; /* {key, word, verse, found, miss} */
+const kidFindDismissed = new Set();
+const KID_HUNT_SKIP = new Set(("the and for with that this from were was are had has have not but all one two who whom whose their they them then than into upon over under about would could should there here when what which while where been being will shall may might must can did does done said says say unto thee thou thy thine your yours our ours his her hers its itself himself themselves because before after again against between through though still even much many another first also just very more most other some such only own same too out off per via let lets").split(" "));
+function kidHuntKey() { return bookIdx + ":" + chapter; }
+function kidHuntCandidates(texts) {
+  const seen = new Map();
+  (texts || []).forEach((text, vi) => {
+    standaloneTokens(text || "").forEach(tok => {
+      if (!/^[A-Za-z]+$/.test(tok)) return;
+      if (tok.length < 4 || tok.length > 9) return;
+      const low = tok.toLowerCase();
+      if (KID_HUNT_SKIP.has(low)) return;
+      const hit = seen.get(low);
+      if (hit) hit.count++;
+      else seen.set(low, { word: tok, verse: vi + 1, count: 1 });
+    });
+  });
+  return [...seen.values()].filter(c => c.count <= 4);
+}
+function currentChapterTexts() {
+  const data = validBookData(BOOKMETA[bookIdx]);
+  return data ? (data.chapters[chapter - 1] || []) : null;
+}
+function paintKidFindIt(texts) {
+  const box = $("kidFindIt");
+  if (!box) return;
+  if (kidHunt && kidHunt.key !== kidHuntKey()) kidHunt = null;
+  const show = diveMode === "kid" && texts && texts.length &&
+    !kidFindDismissed.has(kidHuntKey()) &&
+    (kidHunt || kidHuntCandidates(texts).length > 0);
+  box.innerHTML = "";
+  box.classList.toggle("hidden", !show);
+  box.classList.toggle("hunting", !!(show && kidHunt));
+  if (els.verses) {
+    els.verses.classList.toggle("hunting", !!(show && kidHunt));
+  }
+  if (!show) {
+    if (diveMode !== "kid") kidHunt = null;
+    return;
+  }
+  const head = document.createElement("p");
+  head.className = "kid-find-head";
+  head.textContent = "★ Find it";
+  const line = document.createElement("p");
+  line.className = "kid-find-line";
+  line.setAttribute("role", "status");
+  const actions = document.createElement("div");
+  actions.className = "kid-find-actions";
+  const addBtn = (label, aria, onClick, primary) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "btn kid-find-btn" + (primary ? " primary" : "");
+    b.textContent = label;
+    b.setAttribute("aria-label", aria);
+    b.addEventListener("click", onClick);
+    actions.appendChild(b);
+    return b;
+  };
+  if (!kidHunt) {
+    line.textContent =
+      "Want to hunt for a word hiding in this chapter?";
+    addBtn("Start the hunt",
+      "Start the Find it word hunt in this chapter",
+      () => startKidHunt(texts), true);
+    addBtn("Not now",
+      "Not now — hide the Find it hunt for this chapter",
+      () => {
+        kidFindDismissed.add(kidHuntKey());
+        paintKidFindIt(texts);
+      });
+  } else if (kidHunt.found) {
+    line.textContent = "★ You found “" + kidHunt.word +
+      "” in verse " + kidHunt.found.verse +
+      "! Well done, digger.";
+    addBtn("Hunt again",
+      "Hunt for another word in this chapter",
+      () => startKidHunt(texts), true);
+    addBtn("Done", "Done hunting — back to reading",
+      () => { kidHunt = null; paintKidFindIt(texts); });
+    /* A re-render (traced layer arriving) must not
+       wipe the star off the found word. */
+    const words = els.verses.querySelectorAll(
+      '.verse[data-verse="' + kidHunt.found.verse + '"] .word');
+    const hit = words[kidHunt.found.occ];
+    if (hit) hit.classList.add("find-found");
+  } else {
+    line.textContent = kidHunt.miss
+      ? "That word was “" + kidHunt.miss +
+        ".” Keep looking for “" + kidHunt.word +
+        "” in verse " + kidHunt.verse +
+        " — you are doing great."
+      : "Can you find the word “" + kidHunt.word +
+        "”? Look in verse " + kidHunt.verse +
+        ", then tap the word.";
+    addBtn("Stop the hunt",
+      "Stop the Find it hunt — back to reading and " +
+        "tapping words for their meanings",
+      () => { kidHunt = null; paintKidFindIt(texts); });
+  }
+  box.append(head, line, actions);
+}
+function startKidHunt(texts) {
+  const candidates = kidHuntCandidates(texts);
+  if (!candidates.length) { kidHunt = null; paintKidFindIt(texts); return; }
+  const pick = candidates[
+    Math.floor(Math.random() * candidates.length)];
+  kidHunt = { key: kidHuntKey(), word: pick.word,
+    verse: pick.verse, found: null, miss: null };
+  paintKidFindIt(texts);
+}
+function kidHuntTap(word, verse, btn) {
+  if (!kidHunt || kidHunt.key !== kidHuntKey() ||
+      kidHunt.found) return false;
+  if (String(word).toLowerCase() === kidHunt.word.toLowerCase()) {
+    const all = [...els.verses.querySelectorAll(
+      '.verse[data-verse="' + verse + '"] .word')];
+    kidHunt.found = { verse, occ: all.indexOf(btn) };
+    kidHunt.miss = null;
+    btn.classList.add("find-found");
+  } else {
+    kidHunt.miss = word;
+  }
+  paintKidFindIt(currentChapterTexts());
+  return true;
+}
 function wordShareText(node) {
   const ref = refText(studyOrigin);
   if (node.type !== "entry") {
@@ -5382,6 +5557,139 @@ function kidStoryQuestion(title) {
   const n = String(title || "").split("")
     .reduce((a, c) => a + c.charCodeAt(0), 0);
   return KID_QUESTIONS[n % KID_QUESTIONS.length];
+}
+
+/* Kid digging v98: story questions. Every question
+   is drawn only from the story opening printed on
+   the card, so a kid can always dig the answer out
+   of words already in front of them — names to
+   find, and one missing word from a sentence shown
+   with a blank. Nothing is invented: a story whose
+   opening was too scan-damaged to print gets no
+   derived question at all, only its Think question
+   with a talk-about-it-together reveal. Hidden
+   answers, tap to reveal, no score, no streak. */
+const KID_CLOZE_SKIP = new Set(("the and for with that this from were was are had has have not but all one two who whom whose their they them then than into upon over under about would could should there here when what which while where been being will shall may might must can did does done made make like also just very more most other some such only own same too himself herself itself themselves began begin great little every before after again against between through because though still even much many another first").split(" "));
+const KID_NAME_SKIP = new Set(("During After Before When Then Now Here There But And For The This That It He She They We In On At To As By If So No Yes One Two All Many Much More Most Every Each Some Such What Who Why How").split(" "));
+function kidStoryNames(text) {
+  const raw = String(text || "");
+  const out = [];
+  raw.split(/(?<=[.!?])\s+/).forEach(sentence => {
+    sentence.split(/\s+/).forEach((tok, i) => {
+      const w = tok.replace(/[^A-Za-z'’-]/g, "");
+      /* A name counts only standing clean in the
+         printed opening — scan fragments like
+         "E(glon" or a stray sentence-starter never
+         become a question a kid cannot answer. */
+      if (i > 0 && /^[A-Z][a-z]+$/.test(w) &&
+          !KID_NAME_SKIP.has(w) && !out.includes(w) &&
+          new RegExp("\\b" + w + "\\b").test(raw)) {
+        out.push(w);
+      }
+    });
+  });
+  return out.slice(0, 4);
+}
+function kidStoryCloze(story) {
+  const text = String((story && story.x) || "");
+  const sentences = text.split(/(?<=[.!?])\s+/)
+    .filter(s => s.length >= 40 && s.length <= 160);
+  if (!sentences.length) return null;
+  const seed = String(story.t || "").split("")
+    .reduce((a, c) => a + c.charCodeAt(0), 0);
+  for (let k = 0; k < sentences.length; k++) {
+    const sentence = sentences[(seed + k) % sentences.length];
+    const words = sentence.match(/[A-Za-z]+/g) || [];
+    const candidates = words.filter((w, i) =>
+      i > 0 && i < words.length - 1 &&
+      w.length >= 5 && w.length <= 10 &&
+      w === w.toLowerCase() && !KID_CLOZE_SKIP.has(w) &&
+      /* Scan garbage ("tjhink", "wlould") never becomes
+         a kid's missing word: where the BSB word index
+         has loaded, the word must stand in it. */
+      (!wordIndex || wordIndex[w]) &&
+      text.toLowerCase().split(w).length - 1 === 1);
+    if (!candidates.length) continue;
+    candidates.sort((a, b) => b.length - a.length);
+    const word = candidates[0];
+    return { sentence, word,
+      blanked: sentence.replace(
+        new RegExp("\\b" + word + "\\b"), "______") };
+  }
+  return null;
+}
+function kidRevealQuestion(question, answer, labels) {
+  const showLabel = (labels && labels.show) || "Show the answer";
+  const hideLabel = (labels && labels.hide) || "Hide the answer";
+  const wrap = document.createElement("div");
+  wrap.className = "kid-q";
+  const q = document.createElement("p");
+  q.className = "kid-q-text";
+  q.textContent = question;
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "btn kid-q-reveal";
+  btn.textContent = showLabel;
+  btn.setAttribute("aria-expanded", "false");
+  btn.setAttribute("aria-label", showLabel + " — " + question);
+  const a = document.createElement("p");
+  a.className = "kid-q-answer hidden";
+  a.textContent = answer;
+  btn.addEventListener("click", () => {
+    const open = a.classList.toggle("hidden") === false;
+    btn.textContent = open ? hideLabel : showLabel;
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+    btn.setAttribute("aria-label",
+      (open ? hideLabel : showLabel) + " — " + question);
+  });
+  wrap.append(q, btn, a);
+  return wrap;
+}
+function buildKidStoryQuestions(story) {
+  const wrap = document.createElement("div");
+  wrap.className = "kid-questions";
+  const head = document.createElement("p");
+  head.className = "kid-questions-head";
+  head.textContent = "Dig in — questions from this story";
+  wrap.appendChild(head);
+  if (!story.x) {
+    /* No opening printed, so no honest derived
+       question: the Think question above stands,
+       with a reveal that invites talk instead of
+       pretending one right answer. */
+    wrap.appendChild(kidRevealQuestion(
+      "Talk about it together",
+      "There is no one right answer. Say what you " +
+      "think, and listen to each other. Then read " +
+      "the story in the Bible together.",
+      { show: "How to talk about it", hide: "Hide that" }));
+    return wrap;
+  }
+  const names = kidStoryNames(story.x);
+  if (names.length) {
+    wrap.appendChild(kidRevealQuestion(
+      "What names can you find in the story opening?",
+      "Names in the opening: " + names.join(", ") + "."));
+  }
+  const cloze = kidStoryCloze(story);
+  if (cloze) {
+    wrap.appendChild(kidRevealQuestion(
+      "One word is missing. Can you find it in the " +
+        "story opening? “" + cloze.blanked + "”",
+      "The missing word is “" + cloze.word +
+        ".” Look — it is right there in the opening."));
+  }
+  if (!names.length && !cloze) {
+    /* Opening printed but nothing clean to derive:
+       the one honest question left is where the
+       story lives, answered by the reference the
+       card already shows. */
+    wrap.appendChild(kidRevealQuestion(
+      "Where in the Bible does this story live?",
+      "It lives at " + story.r + ". Tap “Read it in " +
+        "the Bible” below to see it there."));
+  }
+  return wrap;
 }
 function buildOneGoodQuestion(node) {
   const word = node.type === "entry"
@@ -7053,6 +7361,11 @@ function appendKidStory(parent, origin) {
         think.className = "kid-story-question";
         think.textContent = "Think: " + kidStoryQuestion(st.t);
         card.appendChild(think);
+        /* Kid digging v98: 1-2 dig-in questions with
+           hidden answers, drawn only from the opening
+           shown above (or the talk-together reveal
+           where no opening could print). */
+        card.appendChild(buildKidStoryQuestions(st));
         const range = (st.g || [])[0];
         if (range) {
           card.appendChild(chipButton(
@@ -11153,7 +11466,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-easy-listening-print-v97";
+const OFFLINE_CACHE = "radar-kid-digging-v98";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
