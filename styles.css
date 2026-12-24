@@ -1055,3 +1055,31 @@ main{padding:12px 10px 40px}
 /* Star first-mention marker rides the accent, with bold +
    underline so it is never color alone. */
 .first-ref{color:var(--accent)}
+
+/* BSB structure v45: the BSB's own paragraphs, poetic
+   lines with hanging indents, lists, and editorial
+   section headings. Scripture serif throughout; headings
+   small-caps/italic with generous top margin, never
+   mistaken for Scripture text. */
+.bsb-block{margin:0 0 18px}
+.bsb-lf{margin:0 0 10px}
+.bsb-q1{margin:0 0 2px; padding-left:1.7em; text-indent:-1.7em}
+.bsb-q2{margin:0 0 2px; padding-left:3.1em; text-indent:-1.4em}
+.bsb-qr{margin:0 0 10px; text-align:right; font-style:italic}
+.bsb-li1{margin:0 0 8px; padding-left:2em; text-indent:-1em}
+.bsb-li2{margin:0 0 8px; padding-left:3.2em; text-indent:-1em}
+.bsb-pc{margin:0 0 14px; text-align:center}
+.bsb-d{margin:0 0 12px; font-style:italic; color:var(--muted)}
+.bsb-blank{height:.9em}
+.bsb-heading{
+  font-family:var(--font-serif); font-variant:small-caps;
+  letter-spacing:.06em; font-size:1.08em; font-weight:bold;
+  margin:1.7em 0 .65em; color:var(--text);
+}
+.bsb-heading-s2{font-style:italic; font-variant:normal; font-size:1em}
+.bsb-heading-ms{text-align:center; font-size:1.25em; margin-top:2em}
+.bsb-heading-qa{text-align:center; margin:1.4em 0 .4em}
+.verse.flash,.verse.sheet-mark{
+  -webkit-box-decoration-break:clone; box-decoration-break:clone;
+}
+.bsb-block.page-hidden,.bsb-heading.page-hidden,.bsb-blank.page-hidden{display:none}

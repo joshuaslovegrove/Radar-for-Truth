@@ -92,8 +92,8 @@ with it will anchor them. Especially in this modern world.
   the traced layers, the word index, and the Strong's-number
   verse lists are kept once opened. A book never opened
   needs a connection the first time. How to Use → Offline
-  carries one "Download All for Offline" button: all 93
-  files (66 books and every layer, about 13 MB) kept in one
+  carries one "Download All for Offline" button: all 95
+  files (66 books and every layer, about 14 MB) kept in one
   tap, with plain progress and a re-check that counts what
   the cache really holds — a browser may evict cache under
   storage pressure, and the page says so.
@@ -609,8 +609,27 @@ Library live in the household version.
     amber accent #D4A359 with bold/underline/shape, never
     color alone. Controls keep stronger borders for low
     vision. No new files; Download All manifest stays 93.
-36. GitHub Pages live; test on a real phone
-37. Android wrapper (APK), signed, direct share
+36. BSB structure v45 (Dec 24, 2026, Joshua's spec: exact
+    BSB structure and text fidelity): the reader honors the
+    BSB's own paragraph groupings instead of one verse per
+    line, preserves poetic line breaks with hanging indents
+    (Psalms, Proverbs, Job, prophetic poetry), and styles
+    BSB editorial section headings as small-caps/italic
+    serif with generous top margin — headings labeled
+    editorial in About, never Scripture text. Structure
+    (12,274 paragraphs, 24,112 poetry lines, 3,150 headings)
+    comes from the official public-domain BSB USFM
+    (bereanbible.com/bsb_usfm.zip), verified verse by verse
+    against the bundled text; shards store only block types
+    and offsets into the bundled verse, so no word,
+    punctuation mark, or capital is ever altered (LORD /
+    Lord / lord stay distinct). Verse numbers superscript
+    inline, every word tappable in paragraph and poetry;
+    page-flip breaks at block boundaries where it honestly
+    can. Two new lazy structure shards; Download All
+    manifest grows to 95 files, about 14 MB.
+37. GitHub Pages live; test on a real phone
+38. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.

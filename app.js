@@ -1,3 +1,18 @@
+/* BSB structure v45 (Joshua, Dec 24 2026, 4:48 AM):
+   exact BSB structure and text fidelity — paragraph
+   groupings, poetic line breaks with hanging indents,
+   and BSB editorial section headings (small-caps/italic
+   serif, labeled editorial in About, never Scripture
+   text) from the official public-domain BSB USFM
+   (bereanbible.com/bsb_usfm.zip), verified verse by
+   verse against the bundled text. Structure shards store
+   only block types and offsets into the bundled verse,
+   so rendering never alters a word, punctuation mark,
+   or capital (LORD / Lord / lord stay distinct). Verse
+   numbers superscript inline; every word tappable in
+   paragraph and poetry alike; page-flip breaks at block
+   boundaries where it honestly can. Two new lazy shards;
+   Download All manifest grows to 95 files, about 14 MB. */
 /* Print calm v44 (Joshua, Dec 24 2026, 4:44 AM):
    typography, spacing, palette — serif stack (Literata /
    Charter / Georgia, system only, no webfont) for Scripture,
@@ -471,6 +486,17 @@ function ensureLexicon(testament) {
     lexiconLoaded[testament] = true;
   });
 }
+const structureLoaded = { OT: false, NT: false };
+function ensureStructure(testament) {
+  if (structureLoaded[testament]) return Promise.resolve();
+  return loadScript("data/structure-" + testament.toLowerCase() + ".js")
+    .then(() => { structureLoaded[testament] = true; });
+}
+function chapterBlocks(meta) {
+  const all = window.RADAR_STRUCTURE || {};
+  const book = all[meta.name];
+  return book ? (book[chapter - 1] || null) : null;
+}
 let wordIndex = null;
 function ensureWordIndex() {
   if (wordIndex) return Promise.resolve();
@@ -610,16 +636,43 @@ function pageBudgetChars() {
 }
 function computePageRanges(texts) {
   const budget = pageBudgetChars();
+  /* BSB structure v45: paginate by paragraph/poetry block
+     honestly — prefer a page break at a block boundary;
+     a block longer than a page still splits at a verse. */
+  const blocks = chapterBlocks(BOOKMETA[bookIdx]) || [];
+  const blockStarts = new Set();
+  const headingCost = {};
+  let nextVerse = 1;
+  blocks.forEach(block => {
+    if (typeof block[1] === "string") {
+      headingCost[nextVerse] = (headingCost[nextVerse] || 0) + 90;
+    } else if (block[0] !== "b") {
+      const first = block[1].find(seg => seg[0] >= nextVerse);
+      if (first) { blockStarts.add(first[0]); nextVerse = Math.max(nextVerse, ...block[1].map(s => s[0])); }
+    }
+  });
   const ranges = [];
-  let from = 1, used = 0;
+  let from = 1, used = 0, lastBlockBreak = 0, usedAtBreak = 0;
   texts.forEach((text, i) => {
     const v = i + 1;
-    /* verse number + paragraph margin ride along in the cost */
-    const cost = text.length + 30;
+    if (v > from && blockStarts.has(v)) { lastBlockBreak = v; usedAtBreak = used; }
+    const cost = text.length + 14 + (headingCost[v] || 0);
     const limit = ranges.length === 0 ? budget * 0.85 : budget;
     if (used > 0 && used + cost > limit) {
-      ranges.push([from, v - 1]);
-      from = v; used = 0;
+      if (lastBlockBreak > from && usedAtBreak >= limit * 0.5) {
+        ranges.push([from, lastBlockBreak - 1]);
+        /* verses between the block break and here ride the
+           next page; recount their cost honestly */
+        used = 0;
+        for (let u = lastBlockBreak; u < v; u++) {
+          used += texts[u - 1].length + 14 + (headingCost[u] || 0);
+        }
+        from = lastBlockBreak;
+      } else {
+        ranges.push([from, v - 1]);
+        from = v; used = 0;
+      }
+      lastBlockBreak = 0;
     }
     used += cost;
   });
@@ -641,7 +694,7 @@ function paintPage() {
      chapters), the chapter bar in Scroll. */
   if (els.chapterNav) els.chapterNav.classList.toggle("hidden", pages);
   if (!pages) {
-    els.verses.querySelectorAll(".verse.page-hidden")
+    els.verses.querySelectorAll(".page-hidden")
       .forEach(el => el.classList.remove("page-hidden"));
     els.overviewFold.classList.remove("hidden");
     els.marksLegend.classList.remove("hidden");
@@ -650,8 +703,19 @@ function paintPage() {
   pageIndex = Math.min(pageRanges.length - 1, Math.max(0, pageIndex));
   const range = pageRanges[pageIndex];
   els.verses.querySelectorAll(".verse").forEach(el => {
-    const v = Number(el.id.replace("verse-", ""));
+    const v = Number(el.dataset.verse || el.id.replace("verse-", ""));
     el.classList.toggle("page-hidden", v < range[0] || v > range[1]);
+  });
+  /* Headings/blanks ride with the verse that follows them;
+     a block hides only when every verse in it is off-page. */
+  els.verses.querySelectorAll("[data-next-verse]").forEach(el => {
+    const v = Number(el.dataset.nextVerse);
+    el.classList.toggle("page-hidden", v < range[0] || v > range[1]);
+  });
+  els.verses.querySelectorAll(".bsb-block").forEach(el => {
+    const segs = el.querySelectorAll(".verse");
+    const anyVisible = [...segs].some(s => !s.classList.contains("page-hidden"));
+    el.classList.toggle("page-hidden", segs.length > 0 && !anyVisible);
   });
   /* Overview line and legend sit on page 1 only. */
   els.overviewFold.classList.toggle("hidden", pageIndex !== 0);
@@ -801,7 +865,7 @@ els.readingModeToggle.addEventListener("click", () => {
       const r = el.getBoundingClientRect();
       return r.height && r.bottom > 120;
     });
-    if (visible) anchorVerse = Number(visible.id.replace("verse-", ""));
+    if (visible) anchorVerse = Number(visible.dataset.verse || visible.id.replace("verse-", ""));
     readingMode = "pages";
     pendingPageAnchor = anchorVerse;
     applyReadingMode();
@@ -1547,6 +1611,10 @@ function goTo(b, ch, verse, opts) {
     retry.addEventListener("click", () => goTo(bookIdx, chapter, anchorVerse, opts));
     els.verses.append(p, retry);
   });
+  ensureStructure(meta.testament).then(() => {
+    if (token !== renderToken) return;
+    if (window.RADAR_BOOKS[meta.name]) renderChapter(); /* BSB paragraphs/poetry/headings arrive */
+  }).catch(() => { /* verse-line fallback stays honest */ });
   ensureLexicon(meta.testament).then(() => {
     if (token !== renderToken) return;
     if (window.RADAR_BOOKS[meta.name]) renderChapter(); /* deep-dive underlines arrive */
@@ -1573,8 +1641,9 @@ function scrollToVerse(v, flash) {
     el.scrollIntoView({ block: "center", behavior: "auto" });
   }
   if (flash) {
-    el.classList.add("flash");
-    setTimeout(() => el.classList.remove("flash"), 2600);
+    const segs = els.verses.querySelectorAll('.verse[data-verse="' + v + '"]');
+    segs.forEach(s => s.classList.add("flash"));
+    setTimeout(() => segs.forEach(s => s.classList.remove("flash")), 2600);
   }
 }
 function jumpToRef(r, opts) {
@@ -1704,43 +1773,109 @@ function renderChapter() {
   renderContext();
   els.verses.innerHTML = "";
   if (!data) return;
-  (data.chapters[chapter - 1] || []).forEach((text, vi) => {
-    const v = vi + 1;
-    const p = document.createElement("p");
-    p.className = "verse"; p.id = "verse-" + v;
-    if (highlight && v >= highlight.from && v <= highlight.to) p.classList.add("flash");
-    const num = document.createElement("span");
-    num.className = "verse-num"; num.textContent = v;
-    num.setAttribute("aria-label", "Verse " + v);
-    p.appendChild(num);
-    text.split(/([A-Za-z]+(?:'[A-Za-z]+)?)/g).forEach(part => {
+  const texts = data.chapters[chapter - 1] || [];
+  /* BSB structure v45: render the BSB's own paragraph
+     groupings, poetic lines, lists, and editorial section
+     headings. Segments slice the bundled verse text by
+     offset — words, punctuation, and casing (LORD / Lord /
+     lord) are never altered. Until the structure shard
+     arrives, verses render one per line as before. */
+  const appendWords = (parent, text, v) => {
+    text.split(/([A-Za-z]+(?:['\u2019][A-Za-z]+)?)/g).forEach(part => {
       if (/^[A-Za-z]/.test(part)) {
         const entry = entryFor(part, bookIdx);
         const b = document.createElement("button");
         b.type = "button";
         b.className = entry ? "word deep-word" : "word";
         b.textContent = part;
-        if (entry) {
-          b.setAttribute("aria-label", part + ", key word, deep dive");
-        } else {
-          b.setAttribute("aria-label", part);
-        }
+        b.setAttribute("aria-label",
+          entry ? part + ", key word, deep dive" : part);
         b.addEventListener("click", () => {
           anchorVerse = v; savePlace();
-          /* Dive sheet v32: remember the exact tapped word so
-             the verse + word stay marked above the sheet. */
-          const occ = [...p.querySelectorAll(".word")].indexOf(b);
-          const mark = { v, word: part, occ };
+          const all = [...els.verses.querySelectorAll(
+            '.verse[data-verse="' + v + '"] .word')];
+          const mark = { v, word: part, occ: all.indexOf(b) };
           if (entry) openStudy({ type: "entry", id: entry.id }, [bookIdx, chapter, v], null, mark);
           else openStudy({ type: "word", word: part }, [bookIdx, chapter, v], null, mark);
         });
-        p.appendChild(b);
+        parent.appendChild(b);
       } else if (part) {
-        p.appendChild(document.createTextNode(part));
+        parent.appendChild(document.createTextNode(part));
       }
     });
-    els.verses.appendChild(p);
-  });
+  };
+  const blocks = chapterBlocks(meta);
+  if (blocks) {
+    const numbered = new Set();
+    /* next verse after each heading/blank, for page-flip */
+    const nextVerseAfter = blocks.map((block, i) => {
+      for (let j = i + 1; j < blocks.length; j++) {
+        if (Array.isArray(blocks[j][1]) && blocks[j][1].length) {
+          return blocks[j][1][0][0];
+        }
+      }
+      return texts.length;
+    });
+    blocks.forEach((block, bi) => {
+      const type = block[0];
+      if (typeof block[1] === "string") {
+        const h = document.createElement("h3");
+        h.className = "bsb-heading bsb-heading-" + type;
+        h.textContent = block[1];
+        h.dataset.nextVerse = nextVerseAfter[bi];
+        h.setAttribute("aria-label",
+          "BSB section heading: " + block[1]);
+        els.verses.appendChild(h);
+        return;
+      }
+      if (type === "b") {
+        const blank = document.createElement("div");
+        blank.className = "bsb-blank";
+        blank.dataset.nextVerse = nextVerseAfter[bi];
+        blank.setAttribute("aria-hidden", "true");
+        els.verses.appendChild(blank);
+        return;
+      }
+      const p = document.createElement("p");
+      p.className = "bsb-block bsb-" + type;
+      block[1].forEach(seg => {
+        const v = seg[0];
+        const full = texts[v - 1] || "";
+        const start = seg.length > 1 ? seg[1] : 0;
+        const end = seg.length > 2 ? seg[2] : full.length;
+        const span = document.createElement("span");
+        span.className = "verse";
+        span.dataset.verse = v;
+        if (!numbered.has(v)) {
+          numbered.add(v);
+          span.id = "verse-" + v;
+          const num = document.createElement("span");
+          num.className = "verse-num"; num.textContent = v;
+          num.setAttribute("aria-label", "Verse " + v);
+          span.appendChild(num);
+        }
+        if (highlight && v >= highlight.from && v <= highlight.to) {
+          span.classList.add("flash");
+        }
+        appendWords(span, full.slice(start, end), v);
+        p.appendChild(span);
+      });
+      els.verses.appendChild(p);
+    });
+  } else {
+    texts.forEach((text, vi) => {
+      const v = vi + 1;
+      const p = document.createElement("p");
+      p.className = "verse"; p.id = "verse-" + v; p.dataset.verse = v;
+      if (highlight && v >= highlight.from && v <= highlight.to) p.classList.add("flash");
+      const num = document.createElement("span");
+      num.className = "verse-num"; num.textContent = v;
+      num.setAttribute("aria-label", "Verse " + v);
+      p.appendChild(num);
+      appendWords(p, text, v);
+      els.verses.appendChild(p);
+    });
+  }
   els.journalRef.textContent = "Reading: " + meta.name + " " + chapter + " (entries note the chapter).";
   renderPortionBar();
   applyPagination(data.chapters[chapter - 1] || []);
@@ -2092,8 +2227,10 @@ function applySheetMark() {
   if (sheetMark.book !== bookIdx || sheetMark.chapter !== chapter) return;
   const verseEl = $("verse-" + sheetMark.v);
   if (!verseEl) return;
-  verseEl.classList.add("sheet-mark");
-  const words = [...verseEl.querySelectorAll(".word")];
+  els.verses.querySelectorAll('.verse[data-verse="' + sheetMark.v + '"]')
+    .forEach(s => s.classList.add("sheet-mark"));
+  const words = [...els.verses.querySelectorAll(
+    '.verse[data-verse="' + sheetMark.v + '"] .word')];
   const wordEl = (words[sheetMark.occ] &&
       words[sheetMark.occ].textContent === sheetMark.word)
     ? words[sheetMark.occ]
@@ -5553,8 +5690,8 @@ function setupBackup() {
    is detected by counting what the cache really holds,
    never by trusting a stored date alone: a browser may
    evict cache under storage pressure, and the button says
-   so plainly. About 13 MB; Wi-Fi note in How to Use. */
-const OFFLINE_CACHE = "radar-print-calm-v44";
+   so plainly. About 14 MB; Wi-Fi note in How to Use. */
+const OFFLINE_CACHE = "radar-bsb-structure-v45";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
@@ -5562,7 +5699,8 @@ function offlineFileList() {
     "data/bookmeta.js", "data/lexicon.js", "data/contexts.js",
     "data/starter-expanded.js", "data/doctrine.js",
     "data/topics.js",
-    "data/foundations.js", "data/lexicon-ot.js",
+    "data/foundations.js", "data/structure-ot.js",
+    "data/structure-nt.js", "data/lexicon-ot.js",
     "data/lexicon-nt.js", "data/wordindex.js",
     "data/lemma-ot-1.js", "data/lemma-ot-2.js",
     "data/lemma-ot-3.js", "data/lemma-nt-1.js",
@@ -5619,11 +5757,11 @@ function setupDownloadAll() {
       btn.textContent = "Download All for Offline";
       say(kept + " of " + total + " files are already kept " +
         "on this device. One tap keeps the rest — about " +
-        "13 MB in all. Wi-Fi is best.");
+        "14 MB in all. Wi-Fi is best.");
     } else {
       btn.textContent = "Download All for Offline";
       say("One tap keeps all " + total + " files — about " +
-        "13 MB in all. Wi-Fi is best.");
+        "14 MB in all. Wi-Fi is best.");
     }
   }
   btn.addEventListener("click", async () => {

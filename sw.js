@@ -1,4 +1,10 @@
-/* Radar for Truth — offline cache, print calm v44
+/* Radar for Truth — offline cache, bsb structure v45
+   (Joshua, Dec 24 2026, 4:48 AM: BSB paragraphs, poetic
+   lines, editorial headings from official BSB USFM;
+   offsets only, text never altered. Two structure shards;
+   Download All manifest grows to 95 files, about 14 MB.
+   OT structure precached with Genesis.)
+   Print calm v44 history:
    (Joshua, Dec 24 2026, 4:44 AM: typography/spacing/
    palette — serif Scripture vs sans chrome, 66ch measure,
    1.75 lines, warm paper / matte charcoal, amber accent.
@@ -244,7 +250,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-print-calm-v44";
+const CACHE = "radar-bsb-structure-v45";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
@@ -254,7 +260,7 @@ const CORE = [
   "data/bookmeta.js", "data/lexicon.js", "data/contexts.js",
   "data/starter-expanded.js", "data/doctrine.js",
   "data/topics.js", "data/foundations.js",
-  "data/books/genesis.js"
+  "data/structure-ot.js", "data/books/genesis.js"
 ];
 const NETWORK_FIRST = [
   "/", "/index.html", "/styles.css", "/app.js", "/manifest.json",

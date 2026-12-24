@@ -4,6 +4,14 @@
   public domain. Source text: https://bereanbible.com/bsb.txt
   All 66 books are bundled programmatically from that source,
   never retyped.
+- **BSB structure (v45):** paragraph groupings, poetic line
+  breaks, lists, and section headings from the official
+  public-domain BSB USFM (https://bereanbible.com/bsb_usfm.zip),
+  verified verse by verse against the bundled text. Only
+  block types and offsets into the bundled verse are stored,
+  so rendering never alters a word, punctuation mark, or
+  capital. Section headings are BSB editorial headings,
+  not Scripture text.
 - **Word meanings and roots:** Strong's Hebrew Dictionary (1894)
   and Strong's Greek Dictionary (1890), public domain. The starter
   layer is a hand-traced set for Genesis, with certainty labels
