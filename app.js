@@ -1,3 +1,18 @@
+/* Compact credits v46 (Joshua, Dec 24 2026, 4:52 AM):
+   Sources & Attribution inside Aa \u2192 Settings & Offline
+   condenses to a clean credits block — BSB and BSB USFM
+   structure public domain (editorial headings labeled,
+   never Scripture text), Strong's 1894/1890 public
+   domain, BDB 1906 via Open Scriptures Hebrew Bible
+   Project CC BY 4.0, Abbott-Smith 1922 public domain,
+   STEPBible TAHOT/TAGNT Tyndale House CC BY 4.0,
+   original Plain sense/overviews, local-first privacy
+   and offline limits. The multi-paragraph manual
+   subsections retire (the five Try-it cards cover the
+   features); honesty-critical facts live contextually
+   in the UI or as one-line notes in the credits block,
+   audited section by section. ATTRIBUTION.md stays
+   full. No new files; Download All manifest stays 95. */
 /* BSB structure v45 (Joshua, Dec 24 2026, 4:48 AM):
    exact BSB structure and text fidelity — paragraph
    groupings, poetic line breaks with hanging indents,
@@ -5691,7 +5706,7 @@ function setupBackup() {
    never by trusting a stored date alone: a browser may
    evict cache under storage pressure, and the button says
    so plainly. About 14 MB; Wi-Fi note in How to Use. */
-const OFFLINE_CACHE = "radar-bsb-structure-v45";
+const OFFLINE_CACHE = "radar-compact-credits-v46";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
@@ -5742,8 +5757,7 @@ function setupDownloadAll() {
     if (!("caches" in window)) {
       btn.disabled = true;
       say("Keeping files for offline is not available in " +
-        "this browser copy. The installed app already " +
-        "carries everything.");
+        "this browser copy.");
       return;
     }
     const kept = await keptCount();

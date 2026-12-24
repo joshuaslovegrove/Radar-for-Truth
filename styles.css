@@ -784,6 +784,9 @@ html[data-reading="pages"] .verse.page-hidden{display:none}
   border-top:1px solid var(--border); padding-top:14px}
 .aa-settings .fold-head{min-height:56px}
 .aa-settings .about-body{font-size:.92em; line-height:1.6}
+/* Compact credits v46: clean, scannable credits list */
+.credits-list{margin:6px 0; padding-left:1.2em}
+.credits-list li{margin:8px 0}
 .aa-settings .offline-actions .btn{width:100%}
 
 /* 1. Dive sheet: clean top bar, borderless accordion rows,

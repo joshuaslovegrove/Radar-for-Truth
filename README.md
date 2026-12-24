@@ -628,8 +628,26 @@ Library live in the household version.
     page-flip breaks at block boundaries where it honestly
     can. Two new lazy structure shards; Download All
     manifest grows to 95 files, about 14 MB.
-37. GitHub Pages live; test on a real phone
-38. Android wrapper (APK), signed, direct share
+37. Compact credits v46 (Dec 24, 2026, Joshua's spec:
+    condense Sources & Attribution): the multi-paragraph
+    manual subsections inside Aa \u2192 Settings & Offline
+    retire — the five Try-it cards cover the features.
+    Sources & Attribution stays folded by default and
+    opens to a compact credits block only: BSB and BSB
+    USFM structure public domain (editorial headings
+    labeled, never Scripture text), Strong's 1894/1890
+    public domain, BDB 1906 via Open Scriptures Hebrew
+    Bible Project CC BY 4.0, Abbott-Smith 1922 public
+    domain, STEPBible TAHOT/TAGNT Tyndale House
+    CC BY 4.0, original Plain sense/overviews, and
+    local-first privacy/offline limits. Honesty-critical
+    facts from the retired sections live contextually in
+    the UI or as one-line notes in the credits block,
+    audited section by section. ATTRIBUTION.md stays
+    full. No new files; Download All manifest stays
+    95 files, about 14 MB.
+38. GitHub Pages live; test on a real phone
+39. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.
