@@ -45,7 +45,8 @@ with it will anchor them. Especially in this modern world.
 - Senses fold (Joshua, Dec 24, 2026): distinct senses as
   short numbered bullets in a collapsible — BDB (1906) for
   Hebrew, Abbott-Smith (1922) for Greek, both public
-  domain, shortened from the full articles, never raw.
+  domain, shortened from the full articles with shorthand
+  expanded in plain words (v79).
   Greek folds show the Hebrew word rendered in the
   Septuagint, tappable to that Hebrew lemma
 - Search by word or phrase (first mention starred),
@@ -1213,8 +1214,21 @@ Library live in the household version.
     count, or search machinery. The grows-piece-by-piece
     line is retired. No new files; Download All stays 125
     files, about 25 MB.
-70. GitHub Pages live; test on a real phone
-71. Android wrapper (APK), signed, direct share
+70. Plain sense and senses v79 (Dec 24, 2026, fix-everything stage 4; audit ranked items 5-6).
+    Plain sense now stands at 1-2 sentences as claimed,
+    verified across all 5,824 entries (559 ran 3-4
+    before): a two-sentence core keeps both sentences and
+    drops the renderings line, a longer core caps at two.
+    Senses: lexicon shorthand expanded in plain words in
+    1,064 bullets (compare, perhaps, Septuagint,
+    Qere/Ketiv and kin), 64 pure-scrap bullets dropped,
+    long bullets capped with an ellipsis; Hebrew stem
+    names (Qal, Piel, Hiphil) stand and the senses note
+    now glosses them. The never-raw claim is corrected to
+    shortened with shorthand expanded. No new files;
+    Download All stays 125 files, about 25 MB.
+71. GitHub Pages live; test on a real phone
+72. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.

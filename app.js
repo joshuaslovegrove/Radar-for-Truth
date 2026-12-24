@@ -5044,7 +5044,14 @@ function plainSenseText(meaning, forms, strongs) {
   });
   const top = seen.slice(0, 3);
   const fresh = top.filter(f => !core.toLowerCase().includes(f.toLowerCase()));
-  if (top.length && (fresh.length || core.split(" ").length <= 3)) {
+  /* Plain sense cap v79 (Dec 24 audit): the summary stands
+     at 1-2 sentences, as claimed. A core that already runs
+     two sentences keeps both and drops the renderings line;
+     a longer core is capped at two. */
+  const sentences = core.split(/(?<=[.!?])\s+/).filter(Boolean);
+  if (sentences.length > 2) core = sentences.slice(0, 2).join(" ");
+  if (sentences.length < 2 && top.length &&
+      (fresh.length || core.split(" ").length <= 3)) {
     core += (core ? " " : "") + "You will see it rendered " +
       top.map(f => "\u201C" + f + "\u201D").join(", ") + ".";
   }
@@ -5903,7 +5910,9 @@ function appendKidStory(parent, origin) {
 
 /* Lexicon senses v18 (Joshua, Dec 24 2026, ~2 AM): detailed
    semantic branches, distinct senses only, short numbered
-   bullets inside a collapsible — never raw lexicon articles.
+   bullets inside a collapsible — shortened from the full
+   articles, shorthand expanded in plain words (v79); stem
+   names stand and are glossed in the note.
    OT: Brown-Driver-Briggs (1906), public domain, structured
    data via Open Scriptures Hebrew Bible Project (CC BY 4.0).
    NT: Abbott-Smith (1922), public domain, with Septuagint
@@ -5972,7 +5981,10 @@ function appendSenses(parent, numbers, opts) {
       note.className = "note senses-note";
       note.textContent = "Distinct senses shortened from the full " +
         (hebrew ? "BDB" : "Abbott-Smith") +
-        " article. Context picks the sense in each verse.";
+        " article; shorthand expanded in plain words" +
+        (hebrew ? " — Qal, Piel, Hiphil and kin are Hebrew " +
+          "verb stems, shapes of the verb" : "") +
+        ". Context picks the sense in each verse.";
       body.appendChild(note);
       if (!opts.hideLxx && !hebrew && !Array.isArray(data) && data.x && data.x.length) {
         const lxxLabel = document.createElement("p");
@@ -9665,7 +9677,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-walks-and-kid-gate-v78";
+const OFFLINE_CACHE = "radar-plain-sense-and-senses-v79";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
