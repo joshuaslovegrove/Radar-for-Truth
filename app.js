@@ -8390,7 +8390,7 @@ function renderJournal() {
   }
   paintJournalPrompt();
   els.journalRef.textContent = "Reading: " + BOOKMETA[bookIdx].name + " " + chapter +
-    " (entries note the chapter). Tap @verse, or type @ or a reference like Rom 8:4 — saving turns it into a tappable @ chip.";
+    " (entries note the chapter). Tap @verse, or type @ or a reference like Rom 8:4 — saving turns it into a tappable verse link.";
   if (journalMode === "note" && els.journalText) {
     els.journalText.placeholder = "At " + readingPlaceRef() +
       ", I notice… (type @ for the reference). " +
@@ -8487,7 +8487,10 @@ function renderJournal() {
   }
   if (!allEntries.length) {
     const p = document.createElement("p");
-    p.className = "note"; p.textContent = "No entries yet. Your first note will live here.";
+    p.className = "note"; p.textContent = "No entries yet. " +
+      "Write above and tap Save entry — your first note will " +
+      "live here, on this device only. Back it up anytime in " +
+      "Settings → Data & backup.";
     els.journalList.appendChild(p);
     return;
   }
@@ -11015,7 +11018,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-search-rescue-v93";
+const OFFLINE_CACHE = "radar-calm-updates-v94";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
@@ -11352,7 +11355,28 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
   navigator.serviceWorker.addEventListener("controllerchange", () => {
     if (reloadedForUpdate) return;
     try { sessionStorage.setItem("radar.swReloaded", "1"); } catch (e) {}
-    location.reload();
+    /* Complaint preemption v94 (Joshua, Dec 24 2026,
+       2:13 PM): an update used to reload the page on the
+       spot — mid-dive, mid-note, mid-listen it read as
+       "the app jumped." Busy readers get a quiet note
+       and choose the moment; idle readers reload as
+       before. Place and journal are kept either way. */
+    const panel = document.getElementById("panel");
+    const ae = document.activeElement;
+    const typing = ae && (ae.tagName === "TEXTAREA" ||
+      ae.tagName === "INPUT" || ae.isContentEditable);
+    const busy = (panel && !panel.classList.contains("hidden")) ||
+      typing ||
+      (typeof listen !== "undefined" && listen.mode !== "idle");
+    const note = document.getElementById("updateNote");
+    if (!busy || !note) { location.reload(); return; }
+    note.classList.remove("hidden");
+    const reloadBtn = document.getElementById("updateReload");
+    const laterBtn = document.getElementById("updateLater");
+    if (reloadBtn) reloadBtn.addEventListener("click",
+      () => location.reload());
+    if (laterBtn) laterBtn.addEventListener("click",
+      () => note.classList.add("hidden"));
   });
   navigator.serviceWorker.register("sw.js")
     .then(reg => reg.update())

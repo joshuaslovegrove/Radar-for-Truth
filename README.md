@@ -1376,8 +1376,14 @@ Library live in the household version.
     tappable chips; a phrase gets the fewer-words road.
     No new files; Download All stays 126 files, about
     25 MB.
-85. GitHub Pages live; test on a real phone
-86. Android wrapper (APK), signed, direct share
+85. Complaint preemption v94 (Dec 24, 2026; Joshua 2:13 PM).
+    Calm updates: a new version never reloads mid-dive,
+    mid-note, or mid-listen — a quiet Update ready note
+    lets the reader choose. Journal empty state guides
+    to Save entry and backup. No new files; Download All
+    stays 126 files, about 25 MB.
+86. GitHub Pages live; test on a real phone
+87. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.
