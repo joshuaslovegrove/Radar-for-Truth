@@ -184,6 +184,20 @@
    header, rising to the top when the header hides.
    Humane thresholds, no flicker; reduced motion
    respected; the bottom Back bar is unchanged.
+   Dive sheet v32 (Joshua, Dec 24 2026, 2:57 AM: "Open word
+   deep dives in a pinned bottom sheet (taking up ~45–50% of
+   the screen height on mobile, or a side panel on desktop)
+   while keeping the tapped verse highlighted in the top half
+   of the screen"): the study panel is a pinned bottom sheet
+   (~48% height) on a phone and a side panel on wide screens.
+   A word tap in Read marks the tapped verse + word and
+   scrolls the verse into the top half; the clear backdrop
+   leaves the Scripture readable above the sheet and tapping
+   it (or ✕ Close) shuts the sheet keeping the exact place.
+   The whole stack lives inside: Plain sense, Jot, drawers,
+   branching, Back one, CLEAR (CLEAR still returns to the
+   origin verse). Every-verse lemma lists stay full view —
+   the list is long — with ← Back returning to the sheet.
    Static, no server. Books and traced lexicons load on demand
    and cache on the device. Journal + place + theme in localStorage. */
 
@@ -1050,8 +1064,12 @@ function renderChapter() {
         }
         b.addEventListener("click", () => {
           anchorVerse = v; savePlace();
-          if (entry) openStudy({ type: "entry", id: entry.id }, [bookIdx, chapter, v]);
-          else openStudy({ type: "word", word: part }, [bookIdx, chapter, v]);
+          /* Dive sheet v32: remember the exact tapped word so
+             the verse + word stay marked above the sheet. */
+          const occ = [...p.querySelectorAll(".word")].indexOf(b);
+          const mark = { v, word: part, occ };
+          if (entry) openStudy({ type: "entry", id: entry.id }, [bookIdx, chapter, v], null, mark);
+          else openStudy({ type: "word", word: part }, [bookIdx, chapter, v], null, mark);
         });
         p.appendChild(b);
       } else if (part) {
@@ -1062,6 +1080,9 @@ function renderChapter() {
   });
   els.journalRef.textContent = "Reading: " + meta.name + " " + chapter + " (entries note the chapter).";
   renderPortionBar();
+  /* Dive sheet v32: a re-render (traced layer arriving) must
+     not wipe the tapped verse/word mark under an open sheet. */
+  if (typeof applySheetMark === "function") applySheetMark();
 }
 
 /* ---------- @ reference chips in plain text ---------- */
@@ -1293,10 +1314,17 @@ let studyOrigin = null; /* [bookIdx, ch, v] */
 let studyReturnAction = null; /* set when opened from a worksheet:
    CLEAR returns there instead of jumping to the origin verse */
 
-function openStudy(node, origin, returnAction) {
+let sheetMark = null; /* {book, chapter, v, word, occ} tapped in Read (v32) */
+let sheetView = "read"; /* view the sheet opened over (v32) */
+function openStudy(node, origin, returnAction, mark) {
+  const visible = document.querySelector(".view:not(.hidden)");
+  if (visible) sheetView = visible.id.replace("view-", "");
   studyStack = [node];
   studyOrigin = origin || [bookIdx, chapter, anchorVerse];
   studyReturnAction = returnAction || null;
+  sheetMark = mark
+    ? { book: bookIdx, chapter, v: mark.v, word: mark.word, occ: mark.occ }
+    : null;
   showPanel();
   ensureWordIndex().then(() => { if (studyStack.length) renderPanel(); }).catch(() => {});
 }
@@ -1305,13 +1333,69 @@ function branchStudy(node) {
   showPanel();
 }
 function showPanel() {
+  /* Returning from a full-view lemma list: the sheet reopens
+     over the view it started from, verse marked above it —
+     never stranded over the lemma list itself. */
+  if (!$("view-lemma").classList.contains("hidden")) showView(sheetView);
   els.panel.classList.remove("hidden");
   els.panelBackdrop.classList.remove("hidden");
+  document.body.classList.add("sheet-open");
   renderPanel();
+  applySheetMark();
+}
+/* Dive sheet v32: mark the tapped verse + word above the
+   sheet and, on a phone, scroll the verse into the top half
+   so it stays readable while the dive is open. Re-applied
+   when the sheet reopens (e.g. ← Back from a lemma list);
+   the mark data survives closing, the paint does not. */
+function applySheetMark() {
+  document.querySelectorAll(".verse.sheet-mark")
+    .forEach(el => el.classList.remove("sheet-mark"));
+  document.querySelectorAll(".word.sheet-word")
+    .forEach(el => el.classList.remove("sheet-word"));
+  if (!sheetMark) return;
+  if (els.panel.classList.contains("hidden")) return;
+  if (sheetMark.book !== bookIdx || sheetMark.chapter !== chapter) return;
+  const verseEl = $("verse-" + sheetMark.v);
+  if (!verseEl) return;
+  verseEl.classList.add("sheet-mark");
+  const words = [...verseEl.querySelectorAll(".word")];
+  const wordEl = (words[sheetMark.occ] &&
+      words[sheetMark.occ].textContent === sheetMark.word)
+    ? words[sheetMark.occ]
+    : words.find(el => el.textContent === sheetMark.word);
+  if (wordEl) wordEl.classList.add("sheet-word");
+  const rect = verseEl.getBoundingClientRect();
+  if (!rect.height) return; /* headless / not laid out yet */
+  const vh = window.innerHeight || 0;
+  if (window.innerWidth < 760) {
+    /* top half: clear of the sticky header/tabs, above the sheet */
+    if (rect.top < 84 || rect.bottom > vh * 0.5) {
+      window.scrollBy({ top: rect.top - vh * 0.18, behavior: "auto" });
+    }
+  } else if (rect.top < 0 || rect.bottom > vh) {
+    window.scrollBy({ top: rect.top - vh * 0.18, behavior: "auto" });
+  }
+}
+function clearSheetMarkPaint() {
+  document.querySelectorAll(".verse.sheet-mark")
+    .forEach(el => el.classList.remove("sheet-mark"));
+  document.querySelectorAll(".word.sheet-word")
+    .forEach(el => el.classList.remove("sheet-word"));
+}
+/* ✕ Close / tap the Scripture above the sheet: shut the
+   sheet, keep the exact place, highlight fades. CLEAR is
+   the one that travels back to the origin verse. */
+function closeSheetKeepPlace() {
+  const marked = document.querySelector(".word.sheet-word");
+  closePanel(false);
+  if (marked && marked.focus) marked.focus({ preventScroll: true });
 }
 function closePanel(clearToOrigin) {
   els.panel.classList.add("hidden");
   els.panelBackdrop.classList.add("hidden");
+  document.body.classList.remove("sheet-open");
+  clearSheetMarkPaint();
   const origin = studyOrigin;
   const returnAction = studyReturnAction;
   studyStack = [];
@@ -1329,13 +1413,14 @@ function closePanel(clearToOrigin) {
   }
 }
 $("panelClear").addEventListener("click", () => closePanel(true));
-els.panelBackdrop.addEventListener("click", () => closePanel(true));
+$("panelClose").addEventListener("click", closeSheetKeepPlace);
+els.panelBackdrop.addEventListener("click", closeSheetKeepPlace);
 $("panelBack").addEventListener("click", () => {
   if (studyStack.length > 1) { studyStack.pop(); renderPanel(); }
   else closePanel(true);
 });
 document.addEventListener("keydown", e => {
-  if (e.key === "Escape" && !els.panel.classList.contains("hidden")) closePanel(true);
+  if (e.key === "Escape" && !els.panel.classList.contains("hidden")) closeSheetKeepPlace();
 });
 
 function nodeLabel(node) {
@@ -1376,7 +1461,7 @@ function renderPanel() {
     if (b) b.dataset.taps = saved.taps;
     if (s && saved.text) s.textContent = saved.text;
   });
-  els.panel.scrollTop = 0;
+  els.panelBody.scrollTop = 0; /* sheet scrolls inside itself (v32) */
 }
 function chipButton(text, aria, onClick, className) {
   const b = document.createElement("button");
@@ -4090,7 +4175,7 @@ function setupBackup() {
    never by trusting a stored date alone: a browser may
    evict cache under storage pressure, and the button says
    so plainly. About 13 MB; Wi-Fi note in How to Use. */
-const OFFLINE_CACHE = "radar-overview-line-v31";
+const OFFLINE_CACHE = "radar-dive-sheet-v32";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

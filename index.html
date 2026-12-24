@@ -461,6 +461,21 @@
       <ul>
         <li>Tap any word.</li>
         <li>An <span class="deep-example">underlined word</span> opens a deep dive.</li>
+        <li>The dive opens as a sheet over the bottom half
+          of the screen, so the verse you tapped stays
+          highlighted above it, the word itself marked.</li>
+        <li>On a wide screen the dive is a side panel instead,
+          and the chapter makes room beside it.</li>
+        <li>The sheet scrolls inside itself. The page behind
+          stays put.</li>
+        <li><strong>✕ Close — keep my place</strong> shuts the
+          sheet exactly where you were. Tapping the Scripture
+          above the sheet does the same.</li>
+        <li><strong>CLEAR</strong> still returns to the exact
+          verse you started from.</li>
+        <li>Every-verse lists (a Strong's number) open full
+          screen — the list is long — and <strong>← Back</strong>
+          returns to the sheet.</li>
         <li>A deep dive shows the Hebrew or Greek word.</li>
         <li>It shows the Strong's number and the meaning.</li>
         <li><strong>Plain sense</strong> is a short summary in everyday English.</li>
@@ -895,8 +910,13 @@
   </section>
 </main>
 
-<div id="panelBackdrop" class="backdrop hidden"></div>
+<div id="panelBackdrop" class="backdrop hidden" aria-hidden="true"></div>
 <aside id="panel" class="panel hidden" role="dialog" aria-modal="false" aria-label="Word study">
+  <div class="panel-close-row">
+    <span class="sheet-grip" aria-hidden="true"></span>
+    <button id="panelClose" class="btn sheet-close" type="button"
+      aria-label="Close the deep dive and keep my place">✕ Close — keep my place</button>
+  </div>
   <div class="panel-head">
     <div id="panelTrail" class="trail" aria-label="Study trail"></div>
     <div class="panel-actions">
@@ -908,7 +928,7 @@
 </aside>
 
 <footer>
-  <p>Radar for Truth — solo study edition (overview line v31).
+  <p>Radar for Truth — solo study edition (dive sheet v32).
      BSB text public domain. Strong's (1894/1890) public domain.
      Senses: BDB (1906) / Abbott-Smith (1922), public domain.
      Alignment: STEPBible TAHOT/TAGNT, CC BY 4.0.

@@ -399,8 +399,24 @@ Library live in the household version.
     labeled honest elsewhere) and tappable key words, tap
     again closes. Nothing deleted. Download All manifest
     stays 93 files.
-23. GitHub Pages live; test on a real phone
-24. Android wrapper (APK), signed, direct share
+23. Dive sheet v32 (Dec 24, 2026, Joshua's spec: "Open word
+    deep dives in a pinned bottom sheet (taking up ~45–50%
+    of the screen height on mobile, or a side panel on
+    desktop) while keeping the tapped verse highlighted in
+    the top half of the screen"): the study panel is a
+    pinned bottom sheet (~48% height) on a phone, a side
+    panel on wide screens with the page making room. A word
+    tap in Read marks the tapped verse + word and scrolls
+    the verse into the top half; the backdrop is clear so
+    the Scripture reads above the sheet, and tapping it or
+    ✕ Close shuts the sheet keeping the exact place. The
+    whole stack lives inside — Plain sense, Jot, drawers,
+    branching study tree, Back one, CLEAR (CLEAR still
+    returns to the origin verse). Every-verse lemma lists
+    stay full view, ← Back returning to the sheet.
+    Download All manifest stays 93 files.
+24. GitHub Pages live; test on a real phone
+25. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.

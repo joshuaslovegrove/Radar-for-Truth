@@ -153,6 +153,13 @@ main{max-width:900px; margin:0 auto; padding:0 16px 40px}
 .verses p{margin:0 0 14px}
 .verse-num{color:var(--verse-num); font-weight:bold; font-size:.78em; vertical-align:super; margin-right:6px}
 .verse.flash{background:var(--highlight); border-radius:8px; padding:4px 6px}
+/* Dive sheet v32: the tapped verse stays highlighted above
+   the sheet while the dive is open; the tapped word itself
+   is marked with outline + weight, never color alone. */
+.verse.sheet-mark{background:var(--highlight); border-radius:8px;
+  padding:4px 6px; box-shadow:inset 4px 0 0 var(--accent)}
+.word.sheet-word{font-weight:bold; outline:3px solid var(--accent);
+  outline-offset:1px; background:var(--highlight)}
 .word{
   font:inherit; background:none; border:none; color:inherit; cursor:pointer;
   padding:2px 1px; margin:0; border-radius:6px; text-align:left;
@@ -231,19 +238,45 @@ textarea{
 .try-title{margin:2px 0 4px; font-weight:bold; font-size:1.08em; line-height:1.4}
 .try-line{margin:0 0 12px; color:var(--muted); line-height:1.45}
 .try-btn{width:100%; min-height:60px; font-size:1em; text-align:left; padding:14px 18px}
+/* Dive sheet v32 (Joshua, Dec 24 2026, 2:57 AM: "Open word
+   deep dives in a pinned bottom sheet (taking up ~45–50% of
+   the screen height on mobile, or a side panel on desktop)
+   while keeping the tapped verse highlighted in the top half
+   of the screen"): the dive is a pinned sheet over the bottom
+   ~48% on a phone; the backdrop is clear so the highlighted
+   verse reads above it, and tapping that Scripture closes
+   the sheet keeping the exact place. The sheet scrolls
+   inside itself; its head (Close, trail, Back one, CLEAR)
+   stays pinned. On wide screens it is a side panel and the
+   page makes room beside it. */
 .backdrop{
-  position:fixed; inset:0; background:rgba(0,0,0,.55); z-index:30;
+  position:fixed; inset:0; background:transparent; z-index:30;
 }
 .panel{
   position:fixed; z-index:40; left:0; right:0; bottom:0;
-  max-height:82vh; overflow:auto;
+  height:48vh; height:48dvh; max-height:48vh; max-height:48dvh;
+  display:flex; flex-direction:column; overflow:hidden;
   background:var(--surface); color:var(--text);
   border-top:4px solid var(--accent); border-radius:18px 18px 0 0;
-  padding:16px 18px 28px;
+  padding:8px 18px 14px;
+  box-shadow:0 -8px 32px rgba(0,0,0,.45);
 }
+.panel-close-row{
+  flex:none; min-height:56px; display:flex; align-items:center;
+  justify-content:space-between; gap:12px;
+}
+.sheet-grip{
+  width:56px; height:6px; border-radius:999px; flex:none;
+  background:var(--border); margin-left:8px;
+}
+.sheet-close{min-height:56px; font-weight:bold}
+.panel-head{flex:none}
+.panel-body{flex:1; min-height:0; overflow:auto; padding-bottom:16px}
 @media (min-width:760px){
-  .panel{left:auto; width:min(560px,92vw); top:0; bottom:0; max-height:none;
+  .panel{left:auto; width:min(480px,44vw); top:0; bottom:0;
+    height:auto; max-height:none;
     border-top:none; border-left:4px solid var(--accent); border-radius:0}
+  body.sheet-open{padding-right:min(480px,44vw)}
 }
 .panel-head{display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between}
 .trail{font-size:.82em; color:var(--muted); font-weight:bold}

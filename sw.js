@@ -1,7 +1,12 @@
-/* Radar for Truth — offline cache, overview line v31
-   (Joshua, Dec 24 2026, 2:56 AM: chapter overview card
-   becomes one compact folded line, collapsed by default.
+/* Radar for Truth — offline cache, dive sheet v32
+   (Joshua, Dec 24 2026, 2:57 AM: word deep dives open in a
+   pinned bottom sheet ~48% height on mobile, side panel on
+   desktop, tapped verse highlighted in the top half, word
+   marked, ✕ Close / tap above keeps the exact place.
    No new files; Download All manifest stays 93 files.)
+   Overview line v31 history:
+   (Joshua, Dec 24 2026, 2:56 AM: chapter overview card
+   becomes one compact folded line, collapsed by default.)
    Sticky header v30 history:
    Portion bar v29 history:
    (Joshua, Dec 24 2026, 2:48 AM: calm "✓ Portion
@@ -159,7 +164,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-overview-line-v31";
+const CACHE = "radar-dive-sheet-v32";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
