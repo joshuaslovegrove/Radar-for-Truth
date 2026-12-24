@@ -1275,8 +1275,15 @@ Library live in the household version.
     an Install button shown only when the browser offers
     it — no banner. Download All grows to 126 files,
     about 25 MB.
-74. GitHub Pages live; test on a real phone
-75. Android wrapper (APK), signed, direct share
+74. Install polish v83 (Dec 24, 2026; Joshua 1:39 PM
+    copy polish). Manual browser install steps fold
+    into a closed "Manual install steps" disclosure
+    under the Install button; installed copy still
+    stands in plain sight. Backup summary tightened
+    to one sentence. No new files; Download All
+    stays 126 files, about 25 MB.
+75. GitHub Pages live; test on a real phone
+76. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.

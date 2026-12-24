@@ -9730,7 +9730,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-install-check-v82";
+const OFFLINE_CACHE = "radar-install-polish-v83";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
@@ -9930,13 +9930,24 @@ goTo(bookIdx, chapter, anchorVerse, {});
 (function setupInstall() {
   const btn = document.getElementById("installAppBtn");
   const note = document.getElementById("installNote");
+  const steps = document.getElementById("installSteps");
   if (!btn || !note) return;
+  /* Install polish v83: manual steps sit folded; once
+     installed, the plain installed copy stands outside
+     the fold and the fold goes away. */
+  function showInstalled(text) {
+    note.textContent = text;
+    if (steps && steps.parentNode) {
+      steps.parentNode.insertBefore(note, steps);
+      steps.classList.add("hidden");
+    }
+  }
   const standalone = window.matchMedia("(display-mode: standalone)").matches ||
     window.navigator.standalone === true;
   if (standalone) {
-    note.textContent = "Radar is installed on this device and " +
+    showInstalled("Radar is installed on this device and " +
       "opening full-screen. Your place, journal, and settings " +
-      "live in this same storage.";
+      "live in this same storage.");
     return;
   }
   let deferred = null;
@@ -9955,9 +9966,9 @@ goTo(bookIdx, chapter, anchorVerse, {});
   window.addEventListener("appinstalled", () => {
     deferred = null;
     btn.classList.add("hidden");
-    note.textContent = "Installed ✓ — Radar is on your home " +
+    showInstalled("Installed ✓ — Radar is on your home " +
       "screen now, opening full-screen. Your place, journal, " +
-      "and settings carry over.";
+      "and settings carry over.");
   });
 })();
 if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {

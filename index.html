@@ -95,21 +95,26 @@
       </div>
       <!-- Install v82 (Joshua, Dec 24 2026, 1:28 PM):
            quiet guidance only, no banner. The button
-           appears only when the browser offers install;
-           the note names the menu road either way. -->
+           appears only when the browser offers install.
+           Install polish v83 (1:39 PM): the manual
+           browser steps fold into a closed disclosure
+           so Data & backup stays compact; the installed
+           copy still stands in plain sight (app.js
+           lifts it out of the fold). -->
       <p class="aa-label">Install on this device</p>
       <button id="installAppBtn" class="btn aa-full hidden" type="button">Install Radar for Truth</button>
-      <p class="note" id="installNote">Chrome menu ⋮ → “Install and create
-        shortcut” puts Radar on your home screen, opening
-        full-screen like an app. On iPhone/iPad: Share →
-        “Add to Home Screen.” Your place, journal, and
-        settings carry over — same storage, nothing copied.</p>
+      <details class="install-steps-details" id="installSteps">
+        <summary>Manual install steps</summary>
+        <p class="note" id="installNote">Chrome menu ⋮ → “Install and create
+          shortcut” puts Radar on your home screen, opening
+          full-screen like an app. On iPhone/iPad: Share →
+          “Add to Home Screen.” Your place, journal, and
+          settings carry over — same storage, nothing copied.</p>
+      </details>
       <button id="backupFoldHead" class="fold-head" type="button"
         aria-controls="backupFoldBody"></button>
       <div id="backupFoldBody" class="fold-body hidden">
-        <p class="note">One file holds journal, plans, answers,
-          place, and settings. Nothing leaves this device except
-          by your own tap.</p>
+        <p class="note">Same device storage. One backup file holds your place, journal, plans, and settings—nothing leaves this device unless you export it.</p>
         <div class="backup-actions">
           <div class="backup-row">
             <span class="backup-row-label">App backup:</span>
@@ -206,7 +211,7 @@
           only — context gives the meaning; debated roots are
           omitted or marked uncertain.</p>
       </div>
-        <p class="aa-version">Radar for Truth — install check v82</p>
+        <p class="aa-version">Radar for Truth — install polish v83</p>
       </details>
     </div>
   </div>
