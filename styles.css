@@ -558,3 +558,79 @@ input[type="date"]:focus-visible{outline:4px solid var(--accent); outline-offset
 .study-fold-head{margin-top:0}
 .study-body{padding:14px 0 2px}
 .study-body .card:last-child{margin-bottom:0}
+
+/* Pills grids v33 (Joshua, Dec 24 2026, 2:58 AM: "Use
+   Horizontal Pills & Compact Grids Instead of Long Lists").
+   Scanning surfaces become pills/grids; text stays lists.
+   Selected/open state in words + shape, never color alone;
+   every target ≥48px; dark/light ride the same variables. */
+.pill-row{
+  display:flex; gap:8px; overflow-x:auto; padding:6px 2px 12px;
+  -webkit-overflow-scrolling:touch; scrollbar-width:thin;
+}
+.pill{
+  flex:0 0 auto; min-height:52px; padding:10px 18px;
+  font:inherit; font-size:.95em;
+  border:2px solid var(--border); border-radius:999px;
+  background:var(--chip); color:var(--text); cursor:pointer;
+  display:inline-flex; align-items:center;
+}
+.pill:hover{border-color:var(--accent)}
+.pill:focus-visible{outline:4px solid var(--accent); outline-offset:2px}
+.pill.selected{
+  border:4px solid var(--accent); font-weight:bold;
+  text-decoration:underline; text-underline-offset:5px;
+}
+.pill-static{cursor:default}
+.pill-wrap{flex-wrap:wrap; overflow:visible; padding:0}
+.pill-wrap .chip{min-height:52px; padding:10px 18px; font-size:.9em}
+.picker-filter{margin:8px 0 2px}
+.compact-grid{
+  display:grid; gap:10px;
+  grid-template-columns:repeat(auto-fill,minmax(150px,1fr));
+}
+/* Tighter picker grids, targets kept big. */
+.picker-grid{gap:8px}
+.picker-grid.books{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+.picker-grid.chapters{grid-template-columns:repeat(auto-fill,minmax(72px,1fr))}
+.picker-grid.books .pick-btn{min-height:68px}
+/* Topics: 12 subject pills in a compact grid. */
+.topics-grid{margin:12px 0 4px}
+.topic-pill{
+  min-height:72px; padding:12px 14px; text-align:left;
+  font:inherit; color:var(--text); cursor:pointer;
+  border:2px solid var(--border); border-radius:16px;
+  background:var(--bg);
+  display:flex; flex-direction:column; gap:4px; justify-content:center;
+}
+.topic-pill:hover{border-color:var(--accent)}
+.topic-pill:focus-visible{outline:4px solid var(--accent); outline-offset:2px}
+.topic-pill.selected{
+  border:4px solid var(--accent);
+}
+.topic-pill-name{font-weight:bold; font-size:1em; line-height:1.35}
+.topic-pill.selected .topic-pill-name{
+  text-decoration:underline; text-underline-offset:5px;
+}
+.topic-pill-state{font-size:.82em; color:var(--muted)}
+.topic-body{padding-top:8px}
+.topic-body-title{
+  font-size:1.2em; margin:14px 0 4px;
+  text-decoration:underline; text-underline-offset:5px;
+}
+/* Doctrine hinge words: pill grid. */
+.doctrine-words{
+  display:grid; gap:10px; margin:12px 0;
+  grid-template-columns:repeat(auto-fill,minmax(150px,1fr));
+}
+.doctrine-word-btn{border-radius:999px; min-height:56px}
+/* Foundations: compact grid cards, progress in words. */
+.foundations-grid{margin:12px 0}
+.foundations-grid .f-ws-btn{
+  width:auto; min-height:84px; font-size:.95em;
+  padding:12px 14px; line-height:1.45; border-radius:16px;
+}
+/* Lemma gloss spread: label + horizontal pill row. */
+.lemma-spread{margin:10px 0}
+.lemma-spread-label{font-weight:bold; margin:0 0 2px}
+.lemma-spread .pill-row{padding-bottom:8px}

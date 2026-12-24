@@ -198,6 +198,18 @@
    branching, Back one, CLEAR (CLEAR still returns to the
    origin verse). Every-verse lemma lists stay full view —
    the list is long — with ← Back returning to the sheet.
+   Pills grids v33 (Joshua, Dec 24 2026, 2:58 AM: "Use Horizontal
+   Pills & Compact Grids Instead of Long Lists"): book picker opens
+   as a grid by default (a saved List choice still wins) with a
+   horizontal All / Old Testament / New Testament pill row; chapter
+   numbers a tighter grid; Topics a compact grid of 12 subject
+   pills with verse counts, bodies below, fold state remembered;
+   Doctrine's 20 hinge words a pill grid; Foundations 10 compact
+   grid cards with progress in words; lemma gloss spread a
+   horizontal pill row with counts; branch/thread words pill rows.
+   Search results, journal entries, and Scripture stay lists —
+   text needs room. Selected state in words/shape (✓, open/closed),
+   never color alone; targets ≥48px.
    Static, no server. Books and traced lexicons load on demand
    and cache on the device. Journal + place + theme in localStorage. */
 
@@ -732,13 +744,16 @@ els.returnBtn.addEventListener("click", () => {
    current place marked with ✓ and words, never color alone.
    No option is ever disabled: all 66 books, every chapter.
    List | Grid switch (v3, Joshua's ask): each step remembers its
-   own form on this device — books default to List rows, chapters
-   default to the Grid of numbers. Selected form carries ✓,
-   a thick border, and an underline; never color alone. */
+   own form on this device — books default to the Grid (v33,
+   pills/grids; a saved List choice still wins), chapters to the
+   Grid of numbers. A horizontal pill row filters All books /
+   Old Testament / New Testament. Selected form and filter carry
+   ✓, a thick border, and an underline; never color alone. */
 let pickerStep = "books"; /* "books" | "chapters" */
 let pickerChapterBook = 0; /* book whose chapters are showing */
+let pickerFilter = "all"; /* "all" | "OT" | "NT" (v33 pill row) */
 const pickerForms = {
-  books: store.get("pickerBookForm", "list") === "grid" ? "grid" : "list",
+  books: store.get("pickerBookForm", "grid") === "list" ? "list" : "grid",
   chapters: store.get("pickerChapterForm", "grid") === "list" ? "list" : "grid"
 };
 function updateFormSwitch() {
@@ -797,7 +812,33 @@ function openBookPicker() {
   els.pickerBody.innerHTML = "";
   els.pickerBody.dataset.step = "books";
   els.pickerBody.dataset.form = form;
+  /* Testament filter pills (v33): one horizontal row that
+     scrolls sideways; selected pill carries ✓ + words. */
+  const filterRow = document.createElement("div");
+  filterRow.className = "pill-row picker-filter";
+  filterRow.setAttribute("role", "group");
+  filterRow.setAttribute("aria-label", "Filter books by testament");
+  [["all", "All books"], ["OT", "Old Testament"], ["NT", "New Testament"]]
+    .forEach(([value, word]) => {
+      const count = value === "all" ? BOOKMETA.length
+        : BOOKMETA.filter(m => m.testament === value).length;
+      const pill = document.createElement("button");
+      pill.type = "button";
+      const selected = pickerFilter === value;
+      pill.className = "pill" + (selected ? " selected" : "");
+      pill.textContent = (selected ? "✓ " : "") + word + " (" + count + ")";
+      pill.setAttribute("aria-pressed", selected ? "true" : "false");
+      pill.setAttribute("aria-label", "Show " + word.toLowerCase() +
+        ", " + count + " books" + (selected ? " (showing now)" : ""));
+      pill.addEventListener("click", () => {
+        pickerFilter = value;
+        openBookPicker();
+      });
+      filterRow.appendChild(pill);
+    });
+  els.pickerBody.appendChild(filterRow);
   ["OT", "NT"].forEach(testament => {
+    if (pickerFilter !== "all" && pickerFilter !== testament) return;
     const h = document.createElement("h3");
     h.className = "picker-group";
     h.textContent = testament === "OT" ? "Old Testament" : "New Testament";
@@ -1472,7 +1513,7 @@ function chipButton(text, aria, onClick, className) {
 }
 function refChips(refs, limit) {
   const list = document.createElement("div");
-  list.className = "ref-list";
+  list.className = "ref-list pill-wrap";
   refs.slice(0, limit).forEach(r => {
     list.appendChild(chipButton(refText(r), "Go to " + refText(r), () => {
       const stack = studyStack.slice(), origin = studyOrigin, sra = studyReturnAction;
@@ -2004,7 +2045,7 @@ function renderEntry(e) {
     const rh = document.createElement("h3");
     rh.textContent = "Branch the tree — related words";
     const list = document.createElement("div");
-    list.className = "ref-list";
+    list.className = "ref-list pill-wrap";
     related.forEach(id => {
       list.appendChild(chipButton(byId[id].label, "Deep dive: " + byId[id].label,
         () => branchStudy({ type: "entry", id }), "chip deep-word"));
@@ -2431,12 +2472,33 @@ function renderLemma(num, entry, hint) {
     })
   });
   body.appendChild(meaningBlock);
-  const spreadP = document.createElement("p");
-  spreadP.className = "lemma-spread";
-  spreadP.textContent = "English glosses in the alignment: " +
-    spread.slice(0, 8).map(([g, n]) => g + " ×" + n.toLocaleString("en-US")).join(" · ") +
-    (spread.length > 8 ? " · and " + (spread.length - 8) + " more" : "") + ".";
-  body.appendChild(spreadP);
+  /* Gloss spread as a horizontal pill row (v33): counts on
+     each pill, row scrolls sideways; pills are labels, not
+     buttons — nothing to tap, nothing pretending. */
+  const spreadBox = document.createElement("div");
+  spreadBox.className = "lemma-spread";
+  const spreadLabel = document.createElement("p");
+  spreadLabel.className = "lemma-spread-label";
+  spreadLabel.textContent = "English glosses in the alignment:";
+  const spreadRow = document.createElement("div");
+  spreadRow.className = "pill-row";
+  spreadRow.setAttribute("role", "group");
+  spreadRow.setAttribute("aria-label",
+    "English glosses in the alignment, with counts");
+  spread.slice(0, 8).forEach(([g, n]) => {
+    const pill = document.createElement("span");
+    pill.className = "pill pill-static";
+    pill.textContent = g + " ×" + n.toLocaleString("en-US");
+    spreadRow.appendChild(pill);
+  });
+  if (spread.length > 8) {
+    const more = document.createElement("span");
+    more.className = "pill pill-static";
+    more.textContent = "and " + (spread.length - 8) + " more";
+    spreadRow.appendChild(more);
+  }
+  spreadBox.append(spreadLabel, spreadRow);
+  body.appendChild(spreadBox);
   const note = document.createElement("p");
   note.className = "note";
   note.textContent = "Glosses are STEPBible's English for this word. " +
@@ -3326,17 +3388,33 @@ function topicVerseCard(topic, ref) {
 function renderTopics() {
   if (topicsRendered || !els.topicsList) return;
   topicsRendered = true;
+  /* Compact grid of subject pills (v33): 12 topics scannable
+     at once, verse count on each pill, open/closed in words.
+     Bodies sit below the grid; fold state remembered per
+     topic exactly as the old fold rows kept it. */
+  const grid = document.createElement("div");
+  grid.className = "compact-grid topics-grid";
+  grid.setAttribute("role", "group");
+  grid.setAttribute("aria-label", "Choose a topic");
+  const bodies = document.createElement("div");
+  bodies.className = "topic-bodies";
+  els.topicsList.append(grid, bodies);
   TOPICS.forEach(topic => {
     const wrap = document.createElement("div");
     wrap.className = "topic";
     wrap.id = "topic-" + topic.id;
     const head = document.createElement("button");
     head.type = "button";
-    head.className = "fold-head";
+    head.className = "topic-pill";
     head.setAttribute("aria-controls", "topic-body-" + topic.id);
     const body = document.createElement("div");
-    body.className = "fold-body";
+    body.className = "fold-body topic-body";
     body.id = "topic-body-" + topic.id;
+    const bodyTitle = document.createElement("h3");
+    bodyTitle.className = "topic-body-title";
+    bodyTitle.textContent = topic.name + " — " +
+      topic.verses.length + " verses";
+    body.appendChild(bodyTitle);
     const intro = document.createElement("p");
     intro.className = "topic-intro";
     intro.textContent = topic.intro;
@@ -3356,10 +3434,35 @@ function renderTopics() {
     }
     topic.verses.forEach(ref =>
       body.appendChild(topicVerseCard(topic, ref)));
-    wrap.append(head, body);
-    els.topicsList.appendChild(wrap);
-    wireFold(head, body, "foldTopics", topic.id,
-      topic.name + " — " + topic.verses.length + " verses", false);
+    wrap.appendChild(body);
+    bodies.appendChild(wrap);
+    grid.appendChild(head);
+    let open = foldIsOpen("foldTopics", topic.id, false);
+    const paint = () => {
+      head.setAttribute("aria-expanded", open ? "true" : "false");
+      head.classList.toggle("selected", open);
+      head.textContent = "";
+      const name = document.createElement("span");
+      name.className = "topic-pill-name";
+      name.textContent = topic.name + " · " +
+        topic.verses.length + " verses";
+      const state = document.createElement("span");
+      state.className = "topic-pill-state";
+      state.textContent = open ? "▾ open — tap to close"
+        : "▸ closed — tap to open";
+      head.append(name, state);
+      head.setAttribute("aria-label", topic.name + ", " +
+        topic.verses.length + " verses" +
+        (open ? ", open. Tap to close." : ", closed. Tap to open."));
+      body.classList.toggle("hidden", !open);
+    };
+    paint();
+    head.addEventListener("click", () => {
+      open = !open;
+      foldSet("foldTopics", topic.id, open);
+      paint();
+      if (open) wrap.scrollIntoView({ block: "start", behavior: "auto" });
+    });
   });
 }
 
@@ -3504,7 +3607,8 @@ function renderFoundationsList(progress) {
     b.type = "button";
     b.className = "btn plan-btn f-ws-btn" +
       (foundationsOpenId === ws.id ? " selected" : "");
-    b.textContent = (done === total ? "✓ " : "") + ws.n + ". " + ws.title +
+    b.textContent = (foundationsOpenId === ws.id ? "✓ Open now: "
+      : done === total ? "✓ " : "") + ws.n + ". " + ws.title +
       " — " + (done === total
         ? "complete, " + done + " of " + total + " done"
         : done + " of " + total + " done");
@@ -4175,7 +4279,7 @@ function setupBackup() {
    never by trusting a stored date alone: a browser may
    evict cache under storage pressure, and the button says
    so plainly. About 13 MB; Wi-Fi note in How to Use. */
-const OFFLINE_CACHE = "radar-dive-sheet-v32";
+const OFFLINE_CACHE = "radar-pills-grids-v33";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

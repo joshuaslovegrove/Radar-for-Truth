@@ -415,8 +415,22 @@ Library live in the household version.
     returns to the origin verse). Every-verse lemma lists
     stay full view, ← Back returning to the sheet.
     Download All manifest stays 93 files.
-24. GitHub Pages live; test on a real phone
-25. Android wrapper (APK), signed, direct share
+24. Pills grids v33 (Dec 24, 2026, Joshua's spec: "Use
+    Horizontal Pills & Compact Grids Instead of Long
+    Lists"): book picker grid by default (saved List still
+    wins) with a horizontal All / Old Testament / New
+    Testament pill row; tighter chapter number grid;
+    Topics a compact grid of 12 subject pills with verse
+    counts and open/closed in words, bodies below, fold
+    state remembered; Doctrine's 20 hinge words a pill
+    grid; Foundations 10 compact grid cards, progress in
+    words, open worksheet marked ✓ Open now; lemma gloss
+    spread a horizontal pill row with counts; branch and
+    thread words pill rows. Search results, journal, and
+    Scripture stay lists. Selected state in words/shape,
+    targets ≥48px. Download All manifest stays 93 files.
+25. GitHub Pages live; test on a real phone
+26. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.

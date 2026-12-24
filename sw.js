@@ -1,4 +1,10 @@
-/* Radar for Truth — offline cache, dive sheet v32
+/* Radar for Truth — offline cache, pills grids v33
+   (Joshua, Dec 24 2026, 2:58 AM: "Use Horizontal Pills &
+   Compact Grids Instead of Long Lists" — book grid default +
+   testament filter pills, Topics/hinge/Foundations grids,
+   gloss + branch pill rows; text lists stay lists.
+   No new files; Download All manifest stays 93 files.)
+   Dive sheet v32 history:
    (Joshua, Dec 24 2026, 2:57 AM: word deep dives open in a
    pinned bottom sheet ~48% height on mobile, side panel on
    desktop, tapped verse highlighted in the top half, word
@@ -164,7 +170,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-dive-sheet-v32";
+const CACHE = "radar-pills-grids-v33";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
