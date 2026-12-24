@@ -10,10 +10,13 @@
    person dig; reveal locked until a typed try or opening the
    verse; blanks exact BSB substrings, quotes resolved at
    runtime from data/foundations.js references.
-   Piece 7: Psalm 119 book — Joshua's stanza study, the 22
-   stanzas only (his word, Dec 23 2026), lazy-loaded from
-   data/psalm119.js; verse text resolves exact BSB from the
-   bundled Psalm at runtime.
+   Piece 7 was the Psalm 119 book (Joshua's stanza study);
+   built Dec 23, 2026 and parked the same day at his word
+   ("remove the Psalm 119 tab for now") — tab, view, search
+   coverage, and data/psalm119.js removed in v15. The study
+   stays safe in his source files and repo history and
+   returns whole on his word, another time. Psalm 119 the
+   Scripture stays in the reader, all 176 verses.
    Doctrine back fix v7: the Back bar is fixed to the bottom of
    the screen on every jump path — it used to sit at the top of
    the page, off-screen after a Read jump scrolled to the verse.
@@ -31,9 +34,9 @@
    How to Use sections, the Doctrine hinge-word list, and
    journal entries fold under big heading rows (arrow + words);
    state remembered on device. Scripture never folds and
-   tappable words stay tappable. Foundations and Psalm 119
-   lists already read as contents pages with progress/place
-   visible, so they deliberately do not fold.
+   tappable words stay tappable. The Foundations list
+   already reads as a contents page with progress visible,
+   so it deliberately does not fold.
    Static, no server. Books and traced lexicons load on demand
    and cache on the device. Journal + place + theme in localStorage. */
 
@@ -171,8 +174,7 @@ const els = {};
  "planRestartNo","planListHeading","planJumpNext","planList",
  "doctrineLines","doctrineWords","doctrineWordDetail",
  "checkinText","checkinSave","checkinStatus","checkinList",
- "foundationsList","foundationsDetail",
- "p119FormList","p119FormGrid","p119Status","p119List","p119Detail"].forEach(id => { els[id] = $(id); });
+ "foundationsList","foundationsDetail"].forEach(id => { els[id] = $(id); });
 
 function savePlace() {
   store.set("place", { book: BOOKMETA[bookIdx].name, chapter, verse: anchorVerse });
@@ -206,14 +208,13 @@ function showView(view) {
      so this never eats a real return. */
   if (view !== "read") clearReturn();
   document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.view === view));
-  ["read", "plans", "doctrine", "foundations", "psalm119", "search", "journal", "howto"].forEach(v => {
+  ["read", "plans", "doctrine", "foundations", "search", "journal", "howto"].forEach(v => {
     $("view-" + v).classList.toggle("hidden", v !== view);
   });
   if (view === "journal") renderJournal();
   if (view === "plans") renderPlans();
   if (view === "doctrine") renderDoctrine();
   if (view === "foundations") renderFoundations();
-  if (view === "psalm119") renderPsalm119();
 }
 document.querySelectorAll(".tab").forEach(tab => {
   tab.addEventListener("click", () => showView(tab.dataset.view));
@@ -235,11 +236,10 @@ document.querySelectorAll(".tab").forEach(tab => {
    visible — they are the anchor; an opened word's detail
    stays below the fold so Read/Back never lose it); journal
    entries, one fold each, writing box always visible.
-   Deliberately not folded: Foundations worksheet list and
-   Psalm 119 section picker already read as contents pages
-   and carry progress/place words that must stay visible;
-   Psalm 119 study text and reader verses are Scripture and
-   study — they do not fold. */
+   Deliberately not folded: the Foundations worksheet list
+   already reads as a contents page and carries progress
+   words that must stay visible; reader verses are
+   Scripture — they do not fold. */
 function foldMap(key) {
   const m = store.get(key, {});
   return (m && typeof m === "object" && !Array.isArray(m)) ? m : {};
@@ -1122,18 +1122,15 @@ function runSearch() {
   els.searchStatus.textContent = "Loading the whole Bible for search…";
   ensureAllBooks((done, total) => {
     els.searchStatus.textContent = "Loading the whole Bible for search… " + done + " of " + total + " books.";
-  }).then(() => ensurePsalm119().catch(() => {})).then(() => {
+  }).then(() => {
     const results = searchBible(query);
-    const bookResults = searchPsalm119Book(query);
-    if (!results.length && !bookResults.length) {
-      els.searchStatus.textContent = "No match for “" + query + "” in the BSB text or the Psalm 119 book. Word search matches the exact word form — try another form.";
+    if (!results.length) {
+      els.searchStatus.textContent = "No match for “" + query + "” in the BSB text. Word search matches the exact word form — try another form.";
       return;
     }
     els.searchStatus.textContent = results.length + (results.length === 1 ? " verse" : " verses") +
       " match “" + query + "”. ★ marks the first mention." +
-      (results.length > 200 ? " Showing the first 200." : "") +
-      (bookResults.length ? " " + bookResults.length + (bookResults.length === 1 ? " match" : " matches") +
-        " in the Psalm 119 book, labeled below." : "");
+      (results.length > 200 ? " Showing the first 200." : "");
     results.slice(0, 200).forEach((r, i) => {
       const div = document.createElement("div");
       div.className = "search-result";
@@ -1151,30 +1148,6 @@ function runSearch() {
       div.append(head, body);
       els.searchResults.appendChild(div);
     });
-    if (bookResults.length) {
-      const h = document.createElement("h3");
-      h.textContent = "Psalm 119 book";
-      els.searchResults.appendChild(h);
-      bookResults.slice(0, 50).forEach(r => {
-        const div = document.createElement("div");
-        div.className = "search-result";
-        const head = document.createElement("button");
-        head.type = "button";
-        head.className = "chip";
-        head.textContent = "Psalm 119 book — " + p119SectionLabel(r.section);
-        head.setAttribute("aria-label", "Open Psalm 119 book section " + r.section.name);
-        head.addEventListener("click", () => {
-          const back = withScrollRestore(() => showView("search"));
-          showView("psalm119");
-          openP119Section(r.section.id);
-          setReturn("search results", back);
-        });
-        const body = document.createElement("p");
-        highlightMatch(body, r.para, query);
-        div.append(head, body);
-        els.searchResults.appendChild(div);
-      });
-    }
   }).catch(() => {
     els.searchStatus.textContent = "Could not load all books for search. Check the connection and try again.";
   });
@@ -2288,211 +2261,6 @@ function renderFoundationsReflect(ws, text, i) {
   });
   div.append(p, area, saveBtn, status);
   return div;
-}
-
-/* ---------- Psalm 119 book (Piece 7) ----------
-   Joshua's stanza study, built in — not a library upload.
-   The 22 stanzas only, lazy-loaded from data/psalm119.js;
-   each stanza heads with its verses resolved exact BSB from
-   the bundled Psalm. Every word tappable; @ chips jump with
-   the pinned bottom Back bar naming the stanza (v7). */
-const PSALM_IDX = BOOKMETA.findIndex(b => b.name === "Psalm");
-let psalm119Book = null;
-let p119OpenId = store.get("psalm119Place", null);
-let p119Form = store.get("psalm119Form", "list") === "grid" ? "grid" : "list";
-let p119ExtrasRequested = false;
-function ensurePsalm119() {
-  if (psalm119Book) return Promise.resolve();
-  return loadScript("data/psalm119.js").then(() => {
-    psalm119Book = window.RADAR_PSALM119 || null;
-    if (!psalm119Book) throw new Error("psalm119 data missing");
-  });
-}
-function p119SectionLabel(sec) {
-  return sec.name + " (verses " + sec.verseFrom + "–" + sec.verseTo + ")";
-}
-function p119Return(sec) {
-  return {
-    label: "Psalm 119 — " + sec.name + " stanza",
-    action: () => showView("psalm119")
-  };
-}
-function updateP119FormSwitch() {
-  [["p119FormList", "list", "List"], ["p119FormGrid", "grid", "Grid"]].forEach(([id, value, word]) => {
-    const btn = els[id];
-    const selected = p119Form === value;
-    btn.textContent = (selected ? "✓ " : "") + word;
-    btn.classList.toggle("selected", selected);
-    btn.setAttribute("aria-pressed", selected ? "true" : "false");
-    btn.setAttribute("aria-label", word + " form" + (selected ? " (in use)" : ""));
-  });
-}
-function setP119Form(form) {
-  p119Form = form;
-  store.set("psalm119Form", form);
-  renderP119List();
-}
-els.p119FormList.addEventListener("click", () => setP119Form("list"));
-els.p119FormGrid.addEventListener("click", () => setP119Form("grid"));
-function renderP119List() {
-  updateP119FormSwitch();
-  els.p119List.innerHTML = "";
-  if (!psalm119Book) return;
-  const box = document.createElement("div");
-  box.className = (p119Form === "grid" ? "picker-grid" : "picker-list") + " books";
-  box.dataset.form = p119Form;
-  psalm119Book.sections.forEach(sec => {
-    const label = sec.n + ". " + p119SectionLabel(sec) +
-      (sec.hebrew ? " (" + sec.hebrew + ")" : "");
-    box.appendChild(pickButton(label,
-      "Open Psalm 119 section " + sec.n + ": " + sec.name,
-      sec.id === p119OpenId,
-      () => openP119Section(sec.id)));
-  });
-  els.p119List.appendChild(box);
-}
-function openP119Section(id) {
-  p119OpenId = id;
-  store.set("psalm119Place", id);
-  renderP119List();
-  renderP119Detail();
-  if (els.p119Detail) els.p119Detail.scrollIntoView({ block: "start", behavior: "auto" });
-}
-function renderP119Detail() {
-  const detail = els.p119Detail;
-  detail.innerHTML = "";
-  if (!psalm119Book) return;
-  let sec = psalm119Book.sections.find(x => x.id === p119OpenId);
-  if (!sec) {
-    /* A saved place from an older build (or none) clamps to the
-       last stanza, Tau — never a crash, never a missing section. */
-    sec = psalm119Book.sections[psalm119Book.sections.length - 1];
-    if (p119OpenId) { p119OpenId = sec.id; store.set("psalm119Place", sec.id); }
-  }
-  const ret = p119Return(sec);
-  const card = document.createElement("div");
-  card.className = "card";
-  const h = document.createElement("h3");
-  h.className = "f-title";
-  h.textContent = sec.n + ". " + p119SectionLabel(sec) +
-    (sec.hebrew ? " (" + sec.hebrew + ")" : "");
-  card.appendChild(h);
-  if (sec.subtitle) {
-    const sub = document.createElement("p");
-    sub.className = "f-point";
-    appendFoundationsText(sub, sec.subtitle, {
-      returnLabel: ret.label, returnAction: ret.action
-    });
-    card.appendChild(sub);
-  }
-  {
-    const vh = document.createElement("h4");
-    vh.className = "f-section";
-    vh.textContent = "The verses — Psalm 119:" + sec.verseFrom + "–" +
-      sec.verseTo + ", exact BSB";
-    card.appendChild(vh);
-    const data = window.RADAR_BOOKS["Psalm"];
-    const verses = data ? (data.chapters[118] || []) : null;
-    if (verses) {
-      for (let v = sec.verseFrom; v <= sec.verseTo; v++) {
-        const p = document.createElement("p");
-        p.className = "p119-verse";
-        const num = document.createElement("span");
-        num.className = "verse-num";
-        num.textContent = "119:" + v;
-        p.appendChild(num);
-        appendFoundationsText(p, verses[v - 1] || "", {
-          bookIdx: PSALM_IDX, originRef: [PSALM_IDX, 119, v],
-          returnLabel: ret.label, returnAction: ret.action
-        });
-        card.appendChild(p);
-      }
-    } else {
-      const p = document.createElement("p");
-      p.className = "note";
-      p.textContent = "Loading the verses…";
-      card.appendChild(p);
-    }
-  }
-  const sh = document.createElement("h4");
-  sh.className = "f-section";
-  sh.textContent = "The study — as written";
-  card.appendChild(sh);
-  sec.paras.forEach(text => {
-    const p = document.createElement("p");
-    p.className = "p119-para";
-    appendFoundationsText(p, text, {
-      originRef: [PSALM_IDX, 119, sec.verseFrom || 1],
-      returnLabel: ret.label, returnAction: ret.action
-    });
-    card.appendChild(p);
-  });
-  const nav = document.createElement("div");
-  nav.className = "chapter-nav bottom";
-  const idx = psalm119Book.sections.indexOf(sec);
-  if (idx > 0) {
-    const prev = document.createElement("button");
-    prev.type = "button"; prev.className = "btn";
-    prev.textContent = "← " + psalm119Book.sections[idx - 1].name;
-    prev.addEventListener("click", () => openP119Section(psalm119Book.sections[idx - 1].id));
-    nav.appendChild(prev);
-  }
-  if (idx < psalm119Book.sections.length - 1) {
-    const next = document.createElement("button");
-    next.type = "button"; next.className = "btn";
-    next.textContent = psalm119Book.sections[idx + 1].name + " →";
-    next.addEventListener("click", () => openP119Section(psalm119Book.sections[idx + 1].id));
-    nav.appendChild(next);
-  }
-  card.appendChild(nav);
-  detail.appendChild(card);
-}
-function renderPsalm119() {
-  if (!psalm119Book) {
-    els.p119Status.textContent = "Loading the Psalm 119 book…";
-    ensurePsalm119().then(() => {
-      els.p119Status.textContent = "";
-      renderP119List();
-      renderP119Detail();
-    }).catch(() => {
-      els.p119Status.textContent = "Could not load the Psalm 119 book. " +
-        "Check the connection and tap the Psalm 119 tab again — " +
-        "once opened, it stays on this device for offline reading.";
-    });
-  } else {
-    els.p119Status.textContent = "";
-    renderP119List();
-    renderP119Detail();
-  }
-  if (!p119ExtrasRequested) {
-    p119ExtrasRequested = true;
-    /* Verses and deep-dive underlines arrive when Psalm + traced layers land;
-       re-render once so headings fill in. No typing here, so
-       nothing is disturbed under his fingers. */
-    Promise.allSettled([ensureBook(PSALM_IDX), ensureLexicon("OT"),
-      ensureLexicon("NT")]).then(() => {
-      const view = $("view-psalm119");
-      if (psalm119Book && view && !view.classList.contains("hidden")) {
-        renderP119List();
-        renderP119Detail();
-      }
-    });
-  }
-}
-function searchPsalm119Book(query) {
-  if (!psalm119Book) return [];
-  const q = query.trim().toLowerCase();
-  const isPhrase = /\s/.test(q);
-  const needle = normalizeText(q);
-  const wordBase = base(q);
-  const out = [];
-  psalm119Book.sections.forEach(sec => sec.paras.forEach(para => {
-    const hit = isPhrase
-      ? normalizeText(para).includes(needle)
-      : standaloneTokens(para).some(tok => base(tok) === wordBase);
-    if (hit) out.push({ section: sec, para });
-  }));
-  return out;
 }
 
 /* ---------- start ---------- */

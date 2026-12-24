@@ -36,13 +36,12 @@ with it will anchor them. Especially in this modern world.
   New Testament anchor each
 - Personal Foundations worksheets that make a person dig:
   the answer stays locked until you try, or open the verse
-- Psalm 119 stanzas, all 22, Aleph to Tau
 - Personal journal, dated, stored on your device
 - Offline: the core app, Genesis, Doctrine, and Foundations
   are kept on the device from the start; every other book,
-  the traced layers, the word index, and the Psalm 119 book
-  are kept once opened. A book never opened needs a
-  connection the first time
+  the traced layers, and the word index are kept once
+  opened. A book never opened needs a connection the
+  first time
 
 ## Method
 
@@ -119,18 +118,17 @@ Library live in the household version.
    prompts, reflect-to-journal, answers page, per-worksheet
    progress on the device. Read jumps use the pinned bottom
    Back bar naming the worksheet and question.
-7. Psalm 119 book — done (Dec 23, 2026): Joshua's stanza
-   study, "Psalm 119 Stanzas — Re-Centered in Christ," the
-   22 stanzas Aleph–Tau, verses 1–176 (Joshua's word,
-   Dec 23, 2026: the book ships as the stanzas only).
-   Carried
+7. Psalm 119 book — built Dec 23, 2026, then parked the
+   same day at Joshua's direction until another time
+   (v15, "psalm 119 parked"): Joshua's stanza study,
+   "Psalm 119 Stanzas — Re-Centered in Christ," the
+   22 stanzas Aleph–Tau, verses 1–176, carried
    programmatically from the stanza source files, never
-   retyped; each stanza heads with its verses resolved exact
-   BSB from the bundled Psalm. Every word tappable, @ chips
-   with the pinned bottom Back bar naming the stanza,
-   section picker with List | Grid switch, saved place in
-   the book, search covers the book text labeled
-   "Psalm 119 book." Lazy-loaded; offline after first open.
+   retyped. The tab, view, search coverage, and
+   data/psalm119.js are removed from the build; the study
+   stays safe in his source files and in this repo's
+   history, and returns whole on his word. Psalm 119 the
+   Scripture stays in the reader, all 176 verses.
    No-star tappable v10 (Dec 23, 2026, Joshua's word): the
    * beside key words is removed app-wide; deep-dive words
    carry a solid underline instead (shape, never color
@@ -158,9 +156,9 @@ Library live in the household version.
    journal entries fold under big heading rows (arrow +
    words), state remembered on device; Open all / Close
    all on How to Use. Scripture never folds and tappable
-   words stay tappable. Foundations and Psalm 119 lists
-   already read as contents pages with progress/place
-   visible, so they deliberately do not fold.
+   words stay tappable. The Foundations list already
+   reads as a contents page with progress visible, so it
+   deliberately does not fold.
 8. How to Use, offline, journal export/import
 9. GitHub Pages live; test on a real phone
 10. Android wrapper (APK), signed, direct share

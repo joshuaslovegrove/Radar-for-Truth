@@ -1,4 +1,10 @@
-/* Radar for Truth — offline cache, folding sections v14
+/* Radar for Truth — offline cache, psalm 119 parked v15
+   (Joshua, Dec 23 2026 late: "remove the Psalm 119 tab for
+   now" — Piece 7 book parked until another time; tab, view,
+   search coverage, and data/psalm119.js removed. The study
+   stays in his source files and repo history. Psalm 119
+   the Scripture stays in the reader.)
+   Folding sections v14 history:
    (Joshua, Dec 23 2026: "simplify some of the scrolling
    especially in places like How to use. Kinda like content
    menu" — "sections fold, words stay"): How to Use sections,
@@ -14,8 +20,8 @@
    (upload pending; runtime-cached once present).
    Offline truth: CORE below (app + Genesis + Doctrine +
    Foundations + icons) is precached at install; every other
-   book, traced layer, word index, and the Psalm 119 book
-   cache on first load via the cache-first fetch rule.
+   book, traced layer, and the word index cache on first
+   load via the cache-first fetch rule.
    The airplane-mode phone test remains Joshua's receipt.
    Dim underline v12 history:
    (Joshua, Dec 23 2026: deep-word underline dimmed 50% —
@@ -60,7 +66,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-folding-sections-v14";
+const CACHE = "radar-psalm119-parked-v15";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest

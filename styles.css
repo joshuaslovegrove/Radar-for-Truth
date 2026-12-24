@@ -330,10 +330,6 @@ input[type="date"]:focus-visible{outline:4px solid var(--accent); outline-offset
 .f-answer-verse{color:var(--muted)}
 .f-reflect{border-top:2px solid var(--border); padding:12px 0 4px}
 .f-closing{font-weight:bold; margin-top:18px}
-/* Psalm 119 book (Piece 7) */
-.p119-verse{margin:0 0 12px}
-.p119-para{margin:0 0 14px; overflow-wrap:break-word}
-
 /* Folding sections v14 (Joshua, Dec 23 2026: "simplify some
    of the scrolling especially in places like How to use.
    Kinda like content menu" — "sections fold, words stay").
