@@ -1363,8 +1363,15 @@ Library live in the household version.
     truly touch it, counts honest, empty named plainly.
     No new files; Download All stays 126 files, about
     25 MB.
-83. GitHub Pages live; test on a real phone
-84. Android wrapper (APK), signed, direct share
+83. Complaint preemption v92 (Dec 24, 2026; Joshua 2:13 PM).
+    Common questions in Help: free/no account/privacy,
+    journal backup fear, untraced words, study marks off,
+    Listen voice, Kid story gaps, download size, updates,
+    source trust — plain answers, folded. First-open hint
+    points at the 60-second walk. No new files; Download
+    All stays 126 files, about 25 MB.
+84. GitHub Pages live; test on a real phone
+85. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.
