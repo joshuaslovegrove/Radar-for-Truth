@@ -1,3 +1,28 @@
+/* Zero dead ends v63 (Joshua, Dec 24 2026, 7:05 AM):
+   (1) every jump into Read (Plans portion, Foundations
+   Read, Topics/Doctrine anchors, Journal @ chips — and
+   Search, lemma, Help) shows one contextual return
+   banner at the top, "← Back to [Origin] ✕", sticky
+   under the header; the label restores the exact tab,
+   section, and scroll spot, ✕ dismisses and stays,
+   and picking a book/chapter by hand in the place
+   pill clears the origin — he found his own way, as a
+   manual tab switch away already did. Earlier Back
+   bars unify into this banner; never two bars.
+   (2) Doctrine's check-in bridge records its origin;
+   after the check-in saves in the Journal, a quiet
+   "← Return to Follow the Doctrine" link stands below
+   the confirmation — only on that road in.
+   (3) Sequential Next at the bottom of study items:
+   "Next foundation →" (the 10th ends honestly with
+   Back to Study), "Next topic →" (12th likewise),
+   "Next hinge word →" (20th likewise).
+   (4) One-tap ✕ clear beside Search (starter chips
+   restored) and the Journal filter (full feed back),
+   shown only while text stands, focus returns.
+   IDs, classes, storage, BSB text byte-true. No new
+   files; Download All manifest stays 95 files, about
+   14 MB. */
 /* Listen row v62 (Joshua screenshot, Dec 24 2026,
    6:56 AM: "Listen to the right of next"): the idle
    ▶ Listen button lives in the Prev/Next row, right
@@ -942,8 +967,8 @@ const els = {};
  "readingModeToggle","overviewFold","pageBar","chapterNav",
  "prevChapter","nextChapter",
  "prevPage","nextPage","pageStatus","howtoBtn","helpBtn",
- "searchInput","searchStatus",
- "searchResults","returnBar","returnBtn",
+ "searchInput","searchStatus","searchClear",
+ "searchResults","returnBar","returnBtn","returnDismiss",
  "planPicker","planStatus","planNextHeading","planNextRange","planNextNote",
  "planReadBtn","planDoneBtn","planStartInput","planStartBtn","planStartStatus",
  "planRestartBtn","planRestartConfirm","planRestartText","planRestartYes",
@@ -952,7 +977,7 @@ const els = {};
  "checkinLines","checkinIntro","journalModeNote","journalModeCheckin",
  "journalTextLabel","journalSave","studyDashboard","studySubHead",
  "studySubTitle","studyBackBtn",
- "checkinBridgeBtn","readWhisper","readWhisperDismiss","walkCoach","walkCoachText","walkCoachAction","walkExit","walkStart",
+ "checkinBridgeBtn","checkinReturnLink","journalFilterClear","readWhisper","readWhisperDismiss","walkCoach","walkCoachText","walkCoachAction","walkExit","walkStart",
  "foundationsList","foundationsDetail","lemmaBody","topicsList",
  "journalFilter","journalFilterStatus","chapterNote","chapterNoteLabel",
  "chapterNoteText","chapterNoteSave","chapterNoteStatus","chapterNoteRef",
@@ -1349,6 +1374,10 @@ els.aaClose.addEventListener("click", () => setAaOpen(false));
    place left (view, study section, scroll spot, and any
    earlier Back that was standing) and returns to it. */
 let helpReturnActive = false;
+/* Zero dead ends v63: true only while a Journal visit
+   began at Doctrine's check-in bridge; the return link
+   shows after that check-in saves, and nowhere else. */
+let checkinFromDoctrine = false;
 function openHelp() {
   /* Mid-walk, Help exits the walk: place restored, How
      to Use shown — the walk's own road home. */
@@ -1584,6 +1613,15 @@ function showView(view, keepReturn) {
     clearReturn();
   }
   if (view !== "read" && !keepReturn) clearReturn();
+  /* Zero dead ends v63: leaving the Journal by tab retires
+     a Doctrine check-in origin, so a later check-in typed
+     on his own never grows a return link it did not earn. */
+  if (view !== "journal" && checkinFromDoctrine) {
+    checkinFromDoctrine = false;
+    if (els.checkinReturnLink) {
+      els.checkinReturnLink.classList.add("hidden");
+    }
+  }
   const studySection = STUDY_SECTIONS.includes(view) ? view : null;
   const shown = studySection ? "study" : view;
   document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.view === shown));
@@ -1844,15 +1882,18 @@ function ensureDoctrineWordsOpen() {
   }
 }
 
-/* ---------- return bar (Back to Doctrine / plans / search / journal / study) ----------
-   Doctrine back fix v7 (Joshua, Dec 23 2026: "When I hit a read
-   Scripture in the Doctrine, there's no back option"): the bar
-   existed in the DOM but sat at the top of the page while Read
-   jumps scroll to the verse, so it was off-screen on his phone.
-   It is now fixed to the bottom of the screen (styles.css),
-   big, and names its destination in words. Every jump path
-   sets it; captureScrollReturn also restores the exact scroll
-   spot he left from. */
+/* ---------- return banner (Back to [Origin] ✕) ----------
+   Doctrine back fix v7 (Joshua, Dec 23 2026: "When I hit a
+   read Scripture in the Doctrine, there's no back option"):
+   the return must stay visible after a jump scrolls to the
+   verse. Zero dead ends v63: one contextual banner at the
+   top of the view, sticky under the header (styles.css),
+   naming the origin in words, dismissible with ✕. Every
+   jump path sets it — Plans, Foundations, Topics,
+   Doctrine, Journal @ chips, Search, lemma, Help — and
+   withScrollRestore restores the exact scroll spot he
+   left from. Picking a book/chapter by hand clears the
+   origin; a manual tab switch away already did. */
 let returnAction = null;
 function setReturn(label, action) {
   returnAction = action;
@@ -1880,6 +1921,11 @@ els.returnBtn.addEventListener("click", () => {
   clearReturn();
   if (action) action();
 });
+/* Zero dead ends v63: ✕ dismisses the banner and stays —
+   the origin is forgotten, the verse is not. */
+if (els.returnDismiss) {
+  els.returnDismiss.addEventListener("click", () => clearReturn());
+}
 
 /* ---------- picker: two-step big-button list (book, then chapter) ----------
    Replaces the native <select> picker. Plain buttons, big targets,
@@ -2100,7 +2146,7 @@ function openChapterPicker(b) {
       String(i),
       meta.name + " chapter " + i,
       b === bookIdx && i === chapter,
-      () => { closePicker(); planContext = null; goTo(b, i, 1, { scrollTop: true }); }));
+      () => { closePicker(); planContext = null; clearReturn(); goTo(b, i, 1, { scrollTop: true }); }));
   }
   els.pickerBody.appendChild(box);
   openPicker();
@@ -2134,6 +2180,7 @@ els.pickerFilterForm.addEventListener("submit", e => {
     const ref = refProblem(parsed) ? nearestRef(parsed) : parsed;
     closePicker();
     planContext = null;
+    clearReturn(); /* v63: hand-picked place clears the origin */
     goTo(ref.bookIdx, ref.ch, ref.v,
       { highlight: { from: ref.v, to: ref.endV || ref.v } });
     return;
@@ -5046,7 +5093,17 @@ function highlightMatch(parent, text, query) {
   parent.appendChild(mark);
   parent.appendChild(document.createTextNode(text.slice(idx + len)));
 }
+/* Zero dead ends v63: the ✕ clear stands beside Search
+   only while text stands; one tap empties the box,
+   resets results, and the starter chips stand again. */
+function paintSearchClear() {
+  if (els.searchClear) {
+    els.searchClear.classList.toggle("hidden",
+      !els.searchInput.value);
+  }
+}
 function runSearch() {
+  paintSearchClear();
   const query = els.searchInput.value.trim();
   els.searchResults.innerHTML = "";
   if (!query) {
@@ -5059,7 +5116,7 @@ function runSearch() {
     els.searchStatus.textContent = "Strong's " + num +
       " — every verse tagged with that exact " +
       (num[0] === "H" ? "Hebrew" : "Greek") + " word.";
-    openLemma(num, { returnLabel: "search",
+    openLemma(num, { returnLabel: "Search",
       returnAction: () => showView("search") });
     return;
   }
@@ -5083,7 +5140,7 @@ function runSearch() {
       head.addEventListener("click", () => {
         jumpToRef([near.bookIdx, near.ch, near.v], {
           endV: near.endCh === near.ch ? near.endV : near.v,
-          returnLabel: "search",
+          returnLabel: "Search",
           returnAction: withScrollRestore(() => showView("search"))
         });
       });
@@ -5094,7 +5151,7 @@ function runSearch() {
     els.searchStatus.textContent = "Reference found: " + refInWords(ref);
     jumpToRef([ref.bookIdx, ref.ch, ref.v], {
       endV: ref.endCh === ref.ch ? ref.endV : ref.v,
-      returnLabel: "search",
+      returnLabel: "Search",
       returnAction: withScrollRestore(() => showView("search"))
     });
     return;
@@ -5120,7 +5177,7 @@ function runSearch() {
       head.textContent = (i === 0 ? "★ " : "") + refText(r.ref) + (i === 0 ? " — first mention" : "");
       head.setAttribute("aria-label", "Go to " + refText(r.ref));
       head.addEventListener("click", () => {
-        jumpToRef(r.ref, { returnLabel: "search results",
+        jumpToRef(r.ref, { returnLabel: "Search results",
           returnAction: withScrollRestore(() => showView("search")) });
       });
       const body = document.createElement("p");
@@ -5140,6 +5197,17 @@ document.querySelectorAll(".search-example").forEach(chip => {
   });
 });
 els.searchInput.addEventListener("keydown", e => { if (e.key === "Enter") runSearch(); });
+els.searchInput.addEventListener("input", paintSearchClear);
+if (els.searchClear) {
+  els.searchClear.addEventListener("click", () => {
+    els.searchInput.value = "";
+    els.searchResults.innerHTML = "";
+    els.searchStatus.textContent = "";
+    paintSearchClear();
+    els.searchInput.focus();
+  });
+}
+paintSearchClear();
 
 /* ---------- Strong's-number lemma search (v17) ----------
    Joshua, Dec 24, 2026: "Make the Strong's number itself
@@ -5624,7 +5692,25 @@ function journalEntryMatches(entry, q) {
     return hay.includes(tok);
   });
 }
+/* Zero dead ends v63: ✕ beside the Journal filter while
+   filter text stands; one tap brings the full feed back. */
+function paintJournalFilterClear() {
+  if (els.journalFilterClear && els.journalFilter) {
+    els.journalFilterClear.classList.toggle("hidden",
+      !els.journalFilter.value);
+  }
+}
+if (els.journalFilterClear) {
+  els.journalFilterClear.addEventListener("click", () => {
+    els.journalFilter.value = "";
+    journalFilter = "";
+    paintJournalFilterClear();
+    renderJournal();
+    els.journalFilter.focus();
+  });
+}
 function renderJournal() {
+  paintJournalFilterClear();
   if (els.journalTodayLabel) {
     els.journalTodayLabel.textContent = "Today · " + todayLabel();
   }
@@ -5753,7 +5839,7 @@ function renderJournal() {
     const body = document.createElement("div");
     if (entry.text) {
       const textP = document.createElement("p");
-      appendRichText(textP, entry.text, "journal", () => showView("journal"));
+      appendRichText(textP, entry.text, "Journal", () => showView("journal"));
       body.appendChild(textP);
     }
     if (entry.checkin) {
@@ -5763,7 +5849,7 @@ function renderJournal() {
       head2.className = "checkin-section-head";
       head2.textContent = "Daily check-in";
       const checkinP = document.createElement("p");
-      appendRichText(checkinP, entry.checkin, "journal",
+      appendRichText(checkinP, entry.checkin, "Journal",
         () => showView("journal"));
       section.append(head2, checkinP);
       body.appendChild(section);
@@ -5912,6 +5998,7 @@ if (els.journalModeCheckin) {
   if (els.journalFilter) {
     els.journalFilter.addEventListener("input", () => {
       journalFilter = els.journalFilter.value.trim().toLowerCase();
+      paintJournalFilterClear();
       renderJournal();
     });
   }
@@ -5940,7 +6027,15 @@ $("journalSave").addEventListener("click", () => {
     persistJournalDrafts();
     els.journalStatus.textContent = "Saved in today's journal entry, under Daily check-in. Grace with setbacks — the journey always continues." + chipped;
     renderJournal();
+    /* Zero dead ends v63: came from Doctrine, saved the
+       check-in — the road back stands below the words. */
+    if (checkinFromDoctrine && els.checkinReturnLink) {
+      els.checkinReturnLink.classList.remove("hidden");
+    }
     return;
+  }
+  if (els.checkinReturnLink) {
+    els.checkinReturnLink.classList.add("hidden");
   }
   const entries = journalEntries();
   /* One journal (v25), seamless canvas v55: today's writing
@@ -5980,6 +6075,15 @@ $("journalSave").addEventListener("click", () => {
   els.journalStatus.textContent = "Saved on this device." + chipped;
   renderJournal();
 });
+
+/* Zero dead ends v63: the check-in return link itself. */
+if (els.checkinReturnLink) {
+  els.checkinReturnLink.addEventListener("click", () => {
+    checkinFromDoctrine = false;
+    els.checkinReturnLink.classList.add("hidden");
+    showView("doctrine");
+  });
+}
 
 /* Seamless journal v55 (3): voice-first on the canvas.
    The Speak note button appears only where the browser
@@ -6755,6 +6859,33 @@ function openDoctrineWord(word, scroll, keepGridFolded) {
     ntHead,
     doctrineAnchor(item.nt, "Study — the word " + word, backToWord),
     echo);
+  /* Zero dead ends v63: sequential Next beneath the word
+     card, in hinge-list order; the twentieth ends
+     honestly, back to Study. The grid fold stays as the
+     reader left it. */
+  const wordIdx = DOCTRINE.words.findIndex(w => w.word === word);
+  const nextWord = DOCTRINE.words[wordIdx + 1];
+  const nextRow = document.createElement("div");
+  nextRow.className = "next-item-row";
+  const nextBtn = document.createElement("button");
+  nextBtn.type = "button";
+  nextBtn.className = "btn primary next-item-btn";
+  if (nextWord) {
+    nextBtn.textContent = "Next hinge word →";
+    nextBtn.setAttribute("aria-label",
+      "Next hinge word: " + nextWord.word);
+    nextBtn.addEventListener("click", () => {
+      const gridOpen = !!(doctrineWordsFold && doctrineWordsFold.open);
+      openDoctrineWord(nextWord.word, true, !gridOpen);
+    });
+  } else {
+    nextBtn.textContent = "← Back to Study";
+    nextBtn.setAttribute("aria-label",
+      "Last hinge word — back to the Study dashboard");
+    nextBtn.addEventListener("click", () => showView("study"));
+  }
+  nextRow.appendChild(nextBtn);
+  detail.appendChild(nextRow);
   if (scroll) detail.scrollIntoView({ block: "start", behavior: "auto" });
 }
 /* One journal (v25): the five lines stand in the Today's
@@ -6775,6 +6906,12 @@ function renderCheckinLines() {
 if (els.checkinBridgeBtn) {
   els.checkinBridgeBtn.addEventListener("click", () => {
     showView("journal");
+    /* Zero dead ends v63: record the origin, so saving
+       the check-in reveals the road back to Doctrine. */
+    checkinFromDoctrine = true;
+    if (els.checkinReturnLink) {
+      els.checkinReturnLink.classList.add("hidden");
+    }
     setJournalMode("checkin");
     const canvas = document.querySelector(".journal-canvas");
     if (canvas) canvas.scrollIntoView({ block: "start", behavior: "auto" });
@@ -6812,6 +6949,10 @@ function renderDoctrine() {
    Journal rides each verse (v21 bridge pattern). */
 const TOPICS = window.RADAR_TOPICS || [];
 let topicsRendered = false;
+/* Zero dead ends v63: each topic registers how to open and
+   close itself, so "Next topic →" at a topic's foot can
+   close this one and open the next in sequence. */
+const topicOpeners = {};
 function topicVerseCard(topic, ref) {
   const idx = BOOKMETA.findIndex(b => b.name === ref.book);
   const label = doctrineRefLabel(ref);
@@ -6892,7 +7033,7 @@ function renderTopics() {
   const bodies = document.createElement("div");
   bodies.className = "topic-bodies";
   els.topicsList.append(grid, bodies);
-  TOPICS.forEach(topic => {
+  TOPICS.forEach((topic, topicIdx) => {
     const wrap = document.createElement("div");
     wrap.className = "topic";
     wrap.id = "topic-" + topic.id;
@@ -6927,6 +7068,32 @@ function renderTopics() {
     }
     topic.verses.forEach(ref =>
       body.appendChild(topicVerseCard(topic, ref)));
+    /* Zero dead ends v63: sequential Next at the topic's
+       foot; the twelfth ends honestly, back to Study. */
+    const nextRow = document.createElement("div");
+    nextRow.className = "next-item-row";
+    const nextTopic = TOPICS[topicIdx + 1];
+    const nextBtn = document.createElement("button");
+    nextBtn.type = "button";
+    nextBtn.className = "btn primary next-item-btn";
+    if (nextTopic) {
+      nextBtn.textContent = "Next topic →";
+      nextBtn.setAttribute("aria-label",
+        "Next topic: " + nextTopic.name);
+      nextBtn.addEventListener("click", () => {
+        if (topicOpeners[topic.id]) topicOpeners[topic.id](false);
+        if (topicOpeners[nextTopic.id]) {
+          topicOpeners[nextTopic.id](true, true);
+        }
+      });
+    } else {
+      nextBtn.textContent = "← Back to Study";
+      nextBtn.setAttribute("aria-label",
+        "Last topic — back to the Study dashboard");
+      nextBtn.addEventListener("click", () => showView("study"));
+    }
+    nextRow.appendChild(nextBtn);
+    body.appendChild(nextRow);
     wrap.appendChild(body);
     bodies.appendChild(wrap);
     grid.appendChild(head);
@@ -6949,6 +7116,14 @@ function renderTopics() {
       body.classList.toggle("hidden", !open);
     };
     paint();
+    topicOpeners[topic.id] = (wantOpen, scroll) => {
+      open = !!wantOpen;
+      foldSet("foldTopics", topic.id, open);
+      paint();
+      if (open && scroll) {
+        wrap.scrollIntoView({ block: "start", behavior: "auto" });
+      }
+    };
     head.addEventListener("click", () => {
       open = !open;
       foldSet("foldTopics", topic.id, open);
@@ -7223,13 +7398,28 @@ function renderFoundationsDetail() {
     els.foundationsList.scrollIntoView({ block: "start", behavior: "auto" });
   });
   nav.appendChild(backBtn);
+  /* Zero dead ends v63: sequential Next at the bottom of
+     every worksheet; the tenth ends honestly, back to
+     Study — no silent bottom of the card. */
   const next = FOUNDATIONS.find(w => w.n === ws.n + 1);
   if (next) {
     const nextBtn = document.createElement("button");
-    nextBtn.type = "button"; nextBtn.className = "btn primary";
-    nextBtn.textContent = "Next foundation: " + next.title + " →";
+    nextBtn.type = "button";
+    nextBtn.className = "btn primary next-item-btn";
+    nextBtn.textContent = "Next foundation →";
+    nextBtn.setAttribute("aria-label",
+      "Next foundation: " + next.n + ". " + next.title);
     nextBtn.addEventListener("click", () => openWorksheet(next.id));
     nav.appendChild(nextBtn);
+  } else {
+    const endBtn = document.createElement("button");
+    endBtn.type = "button";
+    endBtn.className = "btn primary next-item-btn";
+    endBtn.textContent = "← Back to Study";
+    endBtn.setAttribute("aria-label",
+      "Last foundation — back to the Study dashboard");
+    endBtn.addEventListener("click", () => showView("study"));
+    nav.appendChild(endBtn);
   }
   card.appendChild(nav);
   detail.appendChild(card);

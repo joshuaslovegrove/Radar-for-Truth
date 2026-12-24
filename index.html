@@ -139,14 +139,24 @@
           only — context gives the meaning; debated roots are
           omitted or marked uncertain.</p>
       </div>
-        <p class="aa-version">Radar for Truth — listen row v62</p>
+        <p class="aa-version">Radar for Truth — zero dead ends v63</p>
       </details>
     </div>
   </div>
 </header>
 
+<!-- Zero dead ends v63 (Joshua, Dec 24 2026, 7:05 AM):
+     one contextual return banner at the top of the view,
+     naming the origin a jump came from, dismissible with
+     ✕. It unifies every earlier Back bar — Plans,
+     Foundations, Topics, Doctrine, Journal @ chips,
+     Search, lemma, Help — into this single banner, so
+     there are never two bars. Sticky under the header,
+     so it stays in reach after a jump scrolls to a verse. -->
 <div id="returnBar" class="return-bar hidden">
   <button id="returnBtn" class="btn primary" type="button">← Back</button>
+  <button id="returnDismiss" class="btn return-dismiss" type="button"
+    aria-label="Dismiss the back banner and stay here">✕</button>
 </div>
 
 <main>
@@ -408,6 +418,8 @@
       <div class="search-row search-main-row">
         <input id="searchInput" type="search" autocomplete="off"
           placeholder="Word, phrase, reference, or H2617">
+        <button id="searchClear" class="btn clear-btn hidden" type="button"
+          aria-label="Clear the search and show the starter examples">✕</button>
         <button id="searchGo" class="btn primary" type="button">Search</button>
       </div>
       <div class="search-examples" role="group" aria-label="Example searches">
@@ -458,11 +470,21 @@
       </div>
       <p id="journalVoiceStatus" class="note" role="status"></p>
       <p id="journalStatus" class="note" role="status"></p>
+      <!-- Zero dead ends v63: shown only after a check-in
+           saved on a visit that came from Follow the
+           Doctrine, right below the saved confirmation. -->
+      <button id="checkinReturnLink" class="btn help-link hidden"
+        type="button">← Return to Follow the Doctrine</button>
     </div>
     <div class="journal-filter">
       <label class="sr-only" for="journalFilter">Filter past entries</label>
-      <input id="journalFilter" type="search" autocomplete="off"
-        placeholder="Filter entries — word, date, #checkin, #word">
+      <div class="journal-filter-row">
+        <input id="journalFilter" type="search" autocomplete="off"
+          placeholder="Filter entries — word, date, #checkin, #word">
+        <button id="journalFilterClear" class="btn clear-btn hidden"
+          type="button"
+          aria-label="Clear the filter and show all entries">✕</button>
+      </div>
       <p id="journalFilterStatus" class="note" role="status"></p>
     </div>
     <div id="journalList"></div>

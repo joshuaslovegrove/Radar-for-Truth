@@ -452,33 +452,49 @@ textarea{
 .ref-list{display:flex; flex-wrap:wrap; gap:8px; margin:8px 0}
 footer{max-width:900px; margin:0 auto; padding:0 16px 36px; color:var(--muted); font-size:.82em}
 
-/* Piece 3: search, return bar, @ reference chips.
-   Doctrine back fix v7: the return bar used to sit in normal
-   flow at the top of the page, but Read jumps scroll straight
-   to the verse — so on a phone the Back button was far
-   off-screen (Joshua's report, Dec 23 2026). It is now a big
-   fixed bar pinned to the bottom of the screen, visible
-   without scrolling on every jump path (Doctrine lines and
-   hinge words, plans, search, journal/check-in @ chips,
-   study tree). Words name the destination, never color alone. */
+/* Piece 3: search, return banner, @ reference chips.
+   Doctrine back fix v7: the Back bar must stay visible after
+   a jump scrolls straight to the verse. Zero dead ends v63
+   (Joshua, Dec 24 2026, 7:05 AM) unifies every Back bar into
+   one contextual return banner at the top of the view —
+   "← Back to [Origin] ✕" — sticky under the header so it
+   is in reach on every jump path (Plans, Foundations,
+   Topics, Doctrine, Journal @ chips, Search, lemma, Help),
+   never two bars. ✕ dismisses it and stays. Words name the
+   destination, never color alone. */
 .return-bar{
-  /* v38: stacks above the fixed bottom tab bar, so both
-     the Back destination and the tabs stay reachable. */
-  position:fixed; left:0; right:0;
-  bottom:calc(var(--tabbar-h) + env(safe-area-inset-bottom, 0px));
-  z-index:26;
+  position:sticky; top:var(--header-h); z-index:19;
+  display:flex; gap:8px; align-items:stretch;
   max-width:900px; margin:0 auto;
-  padding:10px 16px;
+  padding:8px 14px;
   background:var(--surface);
-  border-top:4px solid var(--accent);
-  box-shadow:0 -6px 24px rgba(0,0,0,.45);
+  border-bottom:3px solid var(--accent);
+  transition:top .28s ease;
 }
+body.header-hidden .return-bar{top:0}
+.return-bar.hidden{display:none}
 .return-bar .btn{
-  width:100%; min-height:68px; font-size:1.08em; font-weight:bold;
-  padding:14px 18px; text-align:center;
-  border:3px solid var(--accent);
+  min-height:52px; font-size:1.02em; font-weight:bold;
+  padding:10px 16px; text-align:center;
+  border:3px solid var(--accent); border-radius:999px;
 }
-body.has-return{padding-bottom:calc(var(--tabbar-h) + 124px + env(safe-area-inset-bottom, 0px))}
+.return-bar #returnBtn{flex:1 1 auto; min-width:0}
+.return-bar .return-dismiss{
+  flex:none; width:52px; min-width:52px; padding:10px 0;
+}
+/* Zero dead ends v63: one-tap ✕ clear beside Search and
+   the Journal filter — 52px, shown only while text stands. */
+.clear-btn{
+  flex:none; width:52px; min-width:52px; min-height:52px;
+  padding:10px 0; border-radius:999px; font-weight:bold;
+  align-self:center;
+}
+.journal-filter-row{display:flex; gap:8px; align-items:stretch}
+.journal-filter-row input{flex:1 1 auto; min-width:0}
+/* Zero dead ends v63: sequential Next at the bottom of
+   study items — one quiet full-width step onward. */
+.next-item-row{margin:18px 0 4px}
+.next-item-btn{width:100%; min-height:56px; font-weight:bold}
 /* anchored spots land clear of the sticky header on return */
 .doctrine-line, #doctrineWordDetail, .journal-entry,
 .search-result, .plan-row{scroll-margin-top:calc(var(--header-h) + 16px)}

@@ -1,5 +1,11 @@
-/* Radar for Truth — offline cache, listen row v62
-   (Joshua screenshot, Dec 24 2026, 6:56 AM: "Listen
+/* Radar for Truth — offline cache, zero dead ends v63
+   (Joshua, Dec 24 2026, 7:05 AM: contextual return
+   banner, Doctrine check-in return, sequential Next
+   in study items, one-tap clear in Search and the
+   Journal filter. No new files; Download All manifest
+   stays 95 files.) */
+/* Listen row v62 (Joshua screenshot, Dec 24 2026,
+   6:56 AM: "Listen
    to the right of next" — idle ▶ Listen lives in the
    Prev/Next row; the listening bar sticks under the
    chapter heading as before. No new files; Download
@@ -341,7 +347,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-listen-row-v62";
+const CACHE = "radar-zero-dead-ends-v63";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest

@@ -925,8 +925,31 @@ Library live in the household version.
     stays reachable there too. BSB text byte-true. No
     new files; Download All manifest stays 95 files,
     about 14 MB.
-54. GitHub Pages live; test on a real phone
-55. Android wrapper (APK), signed, direct share
+54. Zero dead ends v63 (Dec 24, 2026, Joshua: eliminate
+    all navigation dead ends across Read, Study, Search,
+    and Journal). One contextual return banner at the
+    top of the view — "← Back to [Origin] ✕", sticky
+    under the header — unifies every earlier Back bar:
+    jumps from Reading Plans, Personal Foundations,
+    Topics and Doctrine anchors, and Journal @ chips
+    (Search, lemma, and Help too) name their origin,
+    restore the exact tab, section, and scroll spot,
+    dismiss with ✕, and forget the origin when a book
+    or chapter is picked by hand. Doctrine's check-in
+    bridge records its origin, and saving the check-in
+    in the Journal reveals "← Return to Follow the
+    Doctrine" below the confirmation. Sequential Next
+    stands at the bottom of study items — "Next
+    foundation →", "Next topic →", "Next hinge word
+    →" — with the final item in each ending honestly
+    at Back to Study. One-tap ✕ clear beside Search
+    (starter chips restored) and the Journal filter
+    (full feed back), shown only while text stands.
+    IDs, classes, storage, and BSB text byte-true. No
+    new files; Download All manifest stays 95 files,
+    about 14 MB.
+55. GitHub Pages live; test on a real phone
+56. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.
