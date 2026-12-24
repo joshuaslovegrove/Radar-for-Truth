@@ -1,4 +1,11 @@
-/* Radar for Truth — offline cache, starter expanded v19
+/* Radar for Truth — offline cache, deep dive stack v20
+   (Joshua, Dec 24 2026, 2:05 AM: "Never show everything at
+   once when a user taps a word" — deep dive stacked simplest
+   to deepest: word + Plain sense + first mention/count
+   visible; Strong's gloss, Root picture, Senses, Every
+   verse, Thread forward / related as labeled drawers,
+   open-state remembered per layer type. Lemma top same.)
+   Starter expanded v19 history:
    (Joshua, Dec 24 2026: hand-traced starter layer expanded
    beyond Genesis — 105 hand entries on anchor + hinge ground,
    testament-scoped, ahead of the traced layer; hand overview
@@ -91,7 +98,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-starter-expanded-v19";
+const CACHE = "radar-deep-dive-stack-v20";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest

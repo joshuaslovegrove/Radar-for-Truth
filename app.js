@@ -62,6 +62,18 @@
    → Offline, rewritten as short one-idea bullets,
    folding kept; the How to Use tab sits first in the
    row and the app still opens on Read, saved place.
+   Deep dive stack v20 (Joshua, Dec 24 2026, 2:05 AM:
+   "Never show everything at once when a user taps a word.
+   Stack the deep dive from simplest to deepest so a casual
+   reader gets what they need in 2 seconds, while a digger
+   can keep opening drawers"): a word tap shows only the
+   word, Plain sense, and the first-mention/count line.
+   Below, labeled drawers in simple-to-deep order: Strong's
+   gloss (exact, labeled), Root picture (guard intact),
+   Senses, Every verse, Thread forward / related words.
+   Drawer open-state is remembered per layer type on this
+   device. Lemma view top gets the same stack. Nothing is
+   deleted; untraced words stay plain, no empty drawers.
    Static, no server. Books and traced lexicons load on demand
    and cache on the device. Journal + place + theme in localStorage. */
 
@@ -312,6 +324,22 @@ function wireFold(btn, body, key, id, label, fallback) {
     set(v) { open = !!v; foldSet(key, id, open); paintFold(btn, body, label, open); },
     get open() { return open; }
   };
+}
+/* Deep dive stack v20: one labeled drawer row + body.
+   Open-state is remembered per layer type (strongs, root,
+   senses, every-verse, thread), not per word — a digger who
+   always opens Senses finds it open on the next word; a
+   casual reader never pays for it. Default closed: only
+   Plain sense + first mention/count show on a tap. */
+function makeDrawer(parent, layer, label) {
+  const head = document.createElement("button");
+  head.type = "button";
+  head.className = "fold-head drawer-head";
+  const body = document.createElement("div");
+  body.className = "fold-body drawer-body";
+  parent.append(head, body);
+  wireFold(head, body, "foldDrawer", layer, label, false);
+  return body;
 }
 /* How to Use: every h3 section folds. Default all closed, so
    the page starts short — a contents list of headings. */
@@ -1128,22 +1156,19 @@ const ROOT_PICTURE_UNCERTAIN = {
   G3551: "",
   G4487: "The sharp rhema-versus-logos distinction often preached is not in the word itself."
 };
-function appendRootPictures(parent, strongs) {
+function rootPictureTexts(strongs) {
+  const out = [];
   parseStrongsNumbers(strongs).forEach(num => {
-    let text = null;
     if (ROOT_PICTURES[num]) {
-      text = "Root picture: " + ROOT_PICTURES[num] +
-        " (background only — context gives the meaning here).";
+      out.push("Root picture: " + ROOT_PICTURES[num] +
+        " (background only — context gives the meaning here).");
     } else if (num in ROOT_PICTURE_UNCERTAIN) {
-      text = "Root picture: uncertain — scholars debate this root." +
-        (ROOT_PICTURE_UNCERTAIN[num] ? " " + ROOT_PICTURE_UNCERTAIN[num] : "");
+      out.push("Root picture: uncertain — scholars debate this root." +
+        (ROOT_PICTURE_UNCERTAIN[num] ? " " + ROOT_PICTURE_UNCERTAIN[num] : ""));
     }
-    if (!text) return; /* omitted — no forced picture */
-    const p = document.createElement("p");
-    p.className = "root-picture";
-    p.textContent = text;
-    parent.appendChild(p);
+    /* else omitted — no forced picture, no empty drawer */
   });
+  return out;
 }
 
 function appendMeaningBlock(parent, opts) {
@@ -1163,8 +1188,16 @@ function appendMeaningBlock(parent, opts) {
       "with the gloss used there.";
   }
   parent.append(label, plain);
+  /* Layer 2 of the stack: first mention + count, visible.
+     The caller hands it in as opts.facts so it sits between
+     Plain sense and the drawers. */
+  if (opts.facts) parent.appendChild(opts.facts);
+  /* Drawers, simplest to deepest. Nothing deleted — folded. */
   if (opts.meaning) {
     const hebrew = /^H/.test(String(opts.strongs || "H"));
+    const drawer = makeDrawer(parent, "strongs",
+      hebrew ? "Strong's gloss — Hebrew Dictionary (1894)"
+             : "Strong's gloss — Greek Dictionary (1890)");
     const glossLabel = document.createElement("p");
     glossLabel.className = "strongs-label";
     glossLabel.textContent = hebrew
@@ -1173,9 +1206,18 @@ function appendMeaningBlock(parent, opts) {
     const meaning = document.createElement("p");
     meaning.className = "meaning";
     appendRichText(meaning, opts.meaning, opts.returnLabel, opts.returnAction);
-    parent.append(glossLabel, meaning);
+    drawer.append(glossLabel, meaning);
   }
-  appendRootPictures(parent, opts.strongs);
+  const rootTexts = rootPictureTexts(opts.strongs);
+  if (rootTexts.length) {
+    const drawer = makeDrawer(parent, "root", "Root picture");
+    rootTexts.forEach(text => {
+      const rp = document.createElement("p");
+      rp.className = "root-picture";
+      rp.textContent = text;
+      drawer.appendChild(rp);
+    });
+  }
   appendSenses(parent, parseStrongsNumbers(opts.strongs), opts);
 }
 
@@ -1264,7 +1306,7 @@ function appendSenses(parent, numbers, opts) {
         body.appendChild(lxx);
       }
       slot.append(head, body);
-      wireFold(head, body, "foldSenses", num, label, false);
+      wireFold(head, body, "foldDrawer", "senses", label, false);
     }).catch(() => {
       const p = document.createElement("p");
       p.className = "note";
@@ -1276,6 +1318,10 @@ function appendSenses(parent, numbers, opts) {
 }
 
 function renderEntry(e) {
+  /* Deep dive stack v20: word + Plain sense + first
+     mention/count visible; everything deeper is a labeled
+     drawer (Strong's gloss, Root picture, Senses, Every
+     verse, Thread forward / related). Nothing deleted. */
   const h = document.createElement("h2");
   h.textContent = e.label;
   const orig = document.createElement("p");
@@ -1284,17 +1330,19 @@ function renderEntry(e) {
     ? (e.lang === "greek" ? "Greek: " : "Hebrew: ") + e.orig + "  ·  "
     : (e.lang === "greek" ? "Greek" : "Hebrew") + "  ·  ") +
     "Strong's " + e.strongs + "  ·  " + (e.kind === "name" ? "name or title" : "key word");
-  /* Lemma search v17: the Strong's number itself is tappable. */
-  const lemmaChips = strongsChips(parseStrongsNumbers(e.strongs),
+  const lemmaStack = studyStack.slice();
+  const lemmaOrigin = studyOrigin;
+  const lemmaSra = studyReturnAction;
+  /* Lemma search v17: the Strong's number itself is tappable.
+     Stack v20: the chip lives in the Every verse drawer. */
+  const numbers = parseStrongsNumbers(e.strongs);
+  const lemmaChips = strongsChips(numbers,
     { orig: e.orig, meaning: e.meaning, label: e.label },
     "study tree",
     () => {
       studyStack = lemmaStack; studyOrigin = lemmaOrigin;
       studyReturnAction = lemmaSra; showPanel();
     });
-  const lemmaStack = studyStack.slice();
-  const lemmaOrigin = studyOrigin;
-  const lemmaSra = studyReturnAction;
   const badges = document.createElement("p");
   const cert = document.createElement("span");
   cert.className = "badge";
@@ -1303,19 +1351,10 @@ function renderEntry(e) {
   layer.className = "badge";
   layer.textContent = e.layer === "traced" ? "Traced layer" : "Starter layer";
   badges.append(cert, layer);
-  const meaningBlock = document.createElement("div");
-  appendMeaningBlock(meaningBlock, {
-    meaning: e.meaning, forms: e.forms, strongs: e.strongs,
-    returnLabel: "study tree", returnAction: () => showPanel(),
-    sensesReturnLabel: "study tree",
-    sensesReturnAction: () => {
-      studyStack = lemmaStack; studyOrigin = lemmaOrigin;
-      studyReturnAction = lemmaSra; showPanel();
-    }
-  });
   const scopeName = e.scope === "Genesis" ? "Genesis"
     : e.scope === "OT" ? "the Old Testament" : "the New Testament";
   const facts = document.createElement("p");
+  facts.className = "dive-facts";
   /* Count basis stated plainly (v13): the count is occurrences of
      the listed English forms standing on their own — a form inside
      a hyphenated compound ("law" in "daughter-in-law") is not a
@@ -1339,8 +1378,26 @@ function renderEntry(e) {
       ") standing on their own — not inside hyphenated words.";
   }
   facts.textContent = factsText;
-  els.panelBody.append(h, orig, lemmaChips, badges, meaningBlock, facts);
+  const meaningBlock = document.createElement("div");
+  appendMeaningBlock(meaningBlock, {
+    meaning: e.meaning, forms: e.forms, strongs: e.strongs, facts,
+    returnLabel: "study tree", returnAction: () => showPanel(),
+    sensesReturnLabel: "study tree",
+    sensesReturnAction: () => {
+      studyStack = lemmaStack; studyOrigin = lemmaOrigin;
+      studyReturnAction = lemmaSra; showPanel();
+    }
+  });
+  els.panelBody.append(h, orig, badges, meaningBlock);
 
+  if (numbers.length) {
+    const drawer = makeDrawer(els.panelBody, "every-verse",
+      "Every verse — " + numbers.join(", "));
+    drawer.appendChild(lemmaChips);
+  }
+
+  const thread = makeDrawer(els.panelBody, "thread",
+    "Thread forward / related words");
   /* NT entry whose English form appears earlier in the OT */
   if (e.scope === "NT" && wordIndex) {
     const wi = wordIndex[base(e.label)];
@@ -1349,19 +1406,18 @@ function renderEntry(e) {
       note.className = "note";
       note.textContent = "The English form first appears in the Old Testament at " +
         refText([wi[1], wi[2], wi[3]]) + " — a different root there. Echoes to trace.";
-      els.panelBody.appendChild(note);
+      thread.appendChild(note);
     }
   }
-
   if (e.refs.length) {
     const rh = document.createElement("h3");
     rh.textContent = e.scope === "Genesis" ? "See it in Genesis" : "See it in the Bible";
-    els.panelBody.append(rh, refChips(e.refs, 14));
+    thread.append(rh, refChips(e.refs, 14));
     if (e.refsSampled) {
       const note = document.createElement("p");
       note.className = "note";
       note.textContent = "Showing a spread of its mentions across " + scopeName + ".";
-      els.panelBody.appendChild(note);
+      thread.appendChild(note);
     }
   }
   if (e.layer === "traced") {
@@ -1376,29 +1432,27 @@ function renderEntry(e) {
         : "") +
       ". Meaning: Strong's " + (e.lang === "greek" ? "Greek Dictionary (1890)" : "Hebrew Dictionary (1894)") +
       ", public domain.";
-    els.panelBody.appendChild(credit);
+    thread.appendChild(credit);
   }
-
   const later = e.refs.filter(r => cmpRef(r, studyOrigin) > 0);
   const th = document.createElement("h3");
   th.textContent = "Thread forward — where it travels next" +
     (e.scope === "Genesis" ? " in Genesis" : " in the Bible");
-  els.panelBody.appendChild(th);
+  thread.appendChild(th);
   if (later.length) {
-    els.panelBody.appendChild(refChips(later, 6));
+    thread.appendChild(refChips(later, 6));
     const echo = document.createElement("p");
     echo.className = "note";
     echo.textContent = "Echoes to follow through the text — patterns to trace, not fulfillment claims.";
-    els.panelBody.appendChild(echo);
+    thread.appendChild(echo);
   } else {
     const p = document.createElement("p");
     p.className = "note";
     p.textContent = e.refsSampled
       ? "No later mention in the spread shown after " + refText(studyOrigin) + "."
       : "No later mention in " + scopeName + " after " + refText(studyOrigin) + ".";
-    els.panelBody.appendChild(p);
+    thread.appendChild(p);
   }
-
   const related = (e.related || []).filter(id => byId[id]);
   if (related.length) {
     const rh = document.createElement("h3");
@@ -1409,14 +1463,13 @@ function renderEntry(e) {
       list.appendChild(chipButton(byId[id].label, "Deep dive: " + byId[id].label,
         () => branchStudy({ type: "entry", id }), "chip deep-word"));
     });
-    els.panelBody.append(rh, list);
+    thread.append(rh, list);
   }
   const note = document.createElement("p");
   note.className = "note";
   note.textContent = "CLEAR returns to " + refText(studyOrigin) + ", the exact verse you started from.";
   els.panelBody.appendChild(note);
 }
-
 function renderPlainWord(word) {
   const h = document.createElement("h2"); h.textContent = word;
   const badges = document.createElement("p");
@@ -1769,8 +1822,6 @@ function renderLemma(num, entry, hint) {
     (hint.orig ? ": " + hint.orig : entry.o ? ": " + entry.o : "") +
     "  ·  Strong's " + num;
   body.appendChild(orig);
-  const meaningBlock = document.createElement("div");
-  body.appendChild(meaningBlock);
   /* occurrences -> verses, canonical order kept */
   const occRefs = entry.v.split(" ").map(s => {
     const [ref, gi] = s.split(":");
@@ -1797,7 +1848,11 @@ function renderLemma(num, entry, hint) {
     (occRefs.length === 1 ? " occurrence" : " occurrences") +
     " — verses tagged " + num + " in STEPBible alignment (" +
     (hebrew ? "TAHOT" : "TAGNT") + ").";
-  body.appendChild(counts);
+  /* Stack v20: Plain sense + counts/first mention visible at
+     the top; gloss, root picture, and senses are drawers. */
+  const facts = document.createElement("div");
+  facts.className = "dive-facts";
+  facts.appendChild(counts);
   if (verses.length) {
     const first = document.createElement("p");
     const strong = document.createElement("strong");
@@ -1805,14 +1860,15 @@ function renderLemma(num, entry, hint) {
     first.appendChild(strong);
     first.appendChild(document.createTextNode(
       "Gloss there: " + verses[0].glosses.join(" · ") + "."));
-    body.appendChild(first);
+    facts.appendChild(first);
   }
   const glossCounts = {};
   occRefs.forEach(o => { glossCounts[o.gloss] = (glossCounts[o.gloss] || 0) + 1; });
   const spread = Object.entries(glossCounts).sort((a, b) => b[1] - a[1]);
   const stateAtRender = lemmaState;
+  const meaningBlock = document.createElement("div");
   appendMeaningBlock(meaningBlock, {
-    meaning: hint.meaning, forms: spread.slice(0, 3).map(([g]) => g),
+    meaning: hint.meaning, forms: spread.slice(0, 3).map(([g]) => g), facts,
     strongs: num, spreadTop: spread[0], occurrences: occRefs.length,
     returnLabel: "every verse of " + num,
     returnAction: () => {
@@ -1825,6 +1881,7 @@ function renderLemma(num, entry, hint) {
       returnAction: stateAtRender ? stateAtRender.returnAction : undefined
     })
   });
+  body.appendChild(meaningBlock);
   const spreadP = document.createElement("p");
   spreadP.className = "lemma-spread";
   spreadP.textContent = "English glosses in the alignment: " +

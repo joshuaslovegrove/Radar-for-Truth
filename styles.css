@@ -396,3 +396,11 @@ input[type="date"]:focus-visible{outline:4px solid var(--accent); outline-offset
 .senses-list li{margin:8px 0}
 .senses-note{margin:8px 0}
 .lxx-label{font-weight:bold; margin:14px 0 4px; line-height:1.6}
+
+/* Deep dive stack v20 (Joshua, Dec 24 2026): simplest first,
+   drawers below. Drawer rows reuse .fold-head (64px, arrow +
+   words, never color alone). */
+.drawer-head{margin-top:12px}
+.drawer-body .strongs-label{margin-top:6px}
+.drawer-body .strongs-row{margin:6px 0}
+.dive-facts{margin:10px 0}

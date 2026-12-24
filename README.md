@@ -238,9 +238,20 @@ Library live in the household version.
     starter share of content words rose from 5.7% to 9.4%
     (OT) and 2.6% to 8.5% (NT). Stopping line: anchor +
     hinge ground only, no bulk filler wearing a hand label.
-11. How to Use, offline, journal export/import
-12. GitHub Pages live; test on a real phone
-13. Android wrapper (APK), signed, direct share
+11. Deep dive stack v20 (Dec 24, 2026, Joshua's spec:
+    "Never show everything at once when a user taps a word.
+    Stack the deep dive from simplest to deepest"): a tap
+    shows only the word, Plain sense, and the
+    first-mention/count line; below, labeled drawers in
+    order — Strong's gloss (exact, labeled 1894/1890),
+    Root picture (guard intact), Senses (BDB/Abbott-Smith),
+    Every verse (the lemma chip), Thread forward / related
+    words. Drawer open-state remembered per layer type on
+    device. Lemma view top gets the same stack. Nothing
+    deleted; untraced words stay plain, no empty drawers.
+12. How to Use, offline, journal export/import
+13. GitHub Pages live; test on a real phone
+14. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.
