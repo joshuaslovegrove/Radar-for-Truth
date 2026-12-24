@@ -6044,7 +6044,7 @@ function setupBackup() {
    never by trusting a stored date alone: a browser may
    evict cache under storage pressure, and the button says
    so plainly. About 14 MB; Wi-Fi note in How to Use. */
-const OFFLINE_CACHE = "radar-strict-minimal-v51";
+const OFFLINE_CACHE = "radar-touch-targets-v52";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

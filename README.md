@@ -741,8 +741,27 @@ Library live in the household version.
     Handlers, IDs, classes, and storage unchanged; BSB
     text byte-true. No new files; Download All manifest
     stays 95 files, about 14 MB.
-43. GitHub Pages live; test on a real phone
-44. Android wrapper (APK), signed, direct share
+43. Touch targets v52 (Dec 24, 2026, Joshua's spec):
+    CSS-only audit pass. Every primary control meets
+    the 44x44px mobile standard — most already stood
+    at 48-76px and none is shrunk — with invisible
+    padding and inline-flex centering on short-label
+    controls, left-aligned buttons keeping their edge.
+    Adjacent controls keep at least 8px of thumb room:
+    Settings and backup rows, Prev/Next, topic and
+    Foundation grids already did; the journal
+    Note/Check-in toggle is now two separated pills,
+    and the dive-sheet top bar, bridges, and trail
+    pills rose from 6px to 8px. Inline Scripture words
+    are not boxed: 1.75 line-height, 4px vertical tap
+    padding, sentence flow intact. touch-action
+    manipulation removes the double-tap delay; the
+    dive sheet pads for the safe area like the tab
+    bar. HTML, JS, IDs, classes, theme variables, and
+    BSB text untouched. No new files; Download All
+    manifest stays 95 files, about 14 MB.
+44. GitHub Pages live; test on a real phone
+45. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.

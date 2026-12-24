@@ -1,4 +1,15 @@
-/* Radar for Truth — offline cache, strict minimal v51
+/* Radar for Truth — offline cache, touch targets v52
+   (Joshua, Dec 24 2026, 5:43 AM: CSS-only touch-target
+   audit — every primary control at least 44x44px, most
+   already 48-76px and none shrunk; 8px minimum gaps
+   between adjacent controls (journal Note/Check-in now
+   two separated pills); inline Scripture words keep
+   sentence flow with 4px vertical tap padding at 1.75
+   line-height; touch-action manipulation throughout;
+   dive sheet pads for the safe area like the tab bar.
+   HTML/JS/BSB untouched. No new files; Download All
+   manifest stays 95 files, about 14 MB.)
+   Minimalist polish v51 history:
    (Joshua, Dec 24 2026, 5:36 AM: minimalist polish — •••
    symbol-only trigger, duplicate copy removed, "— tap to
    open" retired from fold headers, Sources & Attribution
@@ -287,7 +298,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-strict-minimal-v51";
+const CACHE = "radar-touch-targets-v52";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest

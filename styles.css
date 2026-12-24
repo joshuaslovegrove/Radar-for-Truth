@@ -1195,3 +1195,81 @@ main{padding:12px 10px 40px}
   font:inherit; font-weight:bold; cursor:pointer; padding:10px 6px;
   text-decoration:underline; text-underline-offset:5px;
 }
+
+/* Touch targets v52 (Joshua, Dec 24 2026, 5:43 AM):
+   CSS-only audit pass. Every primary control meets the
+   44x44px mobile standard — most already stood at
+   48-76px and none is shrunk — adjacent controls keep
+   at least 8px of thumb room, inline Scripture words
+   stay in sentence flow, and tap polish (no double-tap
+   delay, safe areas) is added without new borders,
+   shadows, or visible bulk. HTML, JS, IDs, classes,
+   theme variables, and BSB text untouched. */
+
+/* 1. Global minimums + tap polish: buttons (Scripture
+   words excepted, see §3), summaries, and form fields
+   never fall below 44px either way; touch-action
+   removes the mobile double-tap delay on every
+   interactive element, links included. */
+/* :where() keeps specificity at zero, so every
+   existing larger target (48-76px) wins over this
+   floor and nothing ever shrinks. */
+:where(button:not(.word), summary){
+  min-height:44px; min-width:44px;
+}
+:where(input, select){min-height:44px}
+button, summary, a, input, select, textarea, label{
+  touch-action:manipulation;
+}
+
+/* Centered short-label controls: invisible padding and
+   inline-flex centering carry the target, icons and
+   labels keep their size. Left-aligned full-width
+   buttons keep their left edge (large-print reading). */
+.btn, .chip, .pill, .tab, .aa-btn, .aa-close,
+.sheet-close, .panel-top-btn, .segment, .trail-pill,
+.whisper-dismiss, .micro-tip-btn{
+  display:inline-flex; align-items:center;
+  justify-content:center;
+}
+.aa-full, .backup-actions .btn, .offline-actions .btn,
+.try-btn, .picker-btn, .plan-btn, .f-ws-btn,
+.checkin-bridge-btn, .fold-head, .pick-btn{
+  justify-content:flex-start;
+}
+.tab{min-width:44px} /* was 0; bar segments stay wide */
+
+/* 2. Adjacent-control spacing, 8px floor. Already at
+   or above it: Settings rows (.aa-row 8px), backup
+   rows (8px), Prev/Next (.chapter-nav 8px, .page-bar
+   10px), topic/Foundation/doctrine grids (10px),
+   chips and pill rows (8px). Raised in this pass: */
+.panel-topbar{gap:8px}        /* was 6px */
+.panel-bridges{gap:8px 18px}  /* row gap was 6px */
+.trail-pills{gap:8px}         /* was 6px */
+/* Journal Note | Check-in: was a gapless segmented
+   pill; now two separated pills with 8px between,
+   same classes, same selected shape (accent + bold +
+   underline, never color alone). */
+.segmented{gap:8px; border:none; overflow:visible}
+.segment{
+  border:2px solid var(--control-border);
+  border-radius:999px;
+}
+.segment.selected{border-color:var(--accent)}
+
+/* 3. Inline Scripture words: no 44px boxes, sentence
+   flow intact. Line-height stays 1.75; word spans
+   take 4px vertical tap padding, and the invisible
+   ::after overlay from v13 still extends the hit
+   area above and below without moving the text. */
+.verses{line-height:1.75}
+.word{padding:4px 0}
+
+/* 4. Safe areas: the bottom tab bar already pads for
+   env(safe-area-inset-bottom), as do the return bar,
+   whisper, and walk coach offsets. The dive sheet
+   now does too, so its foot clears the home bar. */
+.panel{
+  padding-bottom:calc(14px + env(safe-area-inset-bottom, 0px));
+}
