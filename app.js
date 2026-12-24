@@ -4590,6 +4590,30 @@ function paintContinueStudy() {
     $("continueStudyBtn").setAttribute("aria-label",
       "Continue where you left off: " + lastStudy.label);
   }
+  placeStudyDismiss();
+}
+/* Clean polish v95 (Joshua, Dec 24 2026, 2:31 PM):
+   the Continue line and the saved-word line each
+   carried their own ✕, stacked beneath Study like a
+   duplicate. One ✕ now rides the topmost visible
+   quiet line and dismisses the lines showing; its
+   label names exactly what it dismisses. */
+function placeStudyDismiss() {
+  const dismiss = $("continueStudyDismiss");
+  if (!dismiss) return;
+  const cont = $("continueStudy"), saved = $("savedReturn");
+  const contShow = !!cont && !cont.classList.contains("hidden");
+  const savedShow = !!saved && !saved.classList.contains("hidden");
+  const host = contShow ? cont : (savedShow ? saved : null);
+  if (host && dismiss.parentNode !== host) {
+    host.appendChild(dismiss);
+  }
+  dismiss.setAttribute("aria-label",
+    contShow && savedShow
+      ? "Dismiss the continue and saved word lines"
+      : contShow
+        ? "Dismiss the continue line"
+        : "Dismiss the saved word line for today");
 }
 function openLastStudy() {
   if (!lastStudy) return;
@@ -4613,11 +4637,21 @@ if ($("continueStudyBtn")) {
   $("continueStudyBtn").addEventListener(
     "click", openLastStudy);
   $("continueStudyDismiss").addEventListener("click", () => {
-    if (lastStudy) {
+    const cont = $("continueStudy"), saved = $("savedReturn");
+    const contShow = !!cont &&
+      !cont.classList.contains("hidden");
+    const savedShow = !!saved &&
+      !saved.classList.contains("hidden");
+    if (contShow && lastStudy) {
       lastStudy.dismissed = true;
       store.set("lastStudy", lastStudy);
     }
+    if (savedShow) {
+      store.set("savedWordReturn",
+        { dismissedDay: dayNumberOf(new Date()) });
+    }
     paintContinueStudy();
+    paintSavedReturn();
   });
 }
 paintContinueStudy();
@@ -4701,7 +4735,7 @@ function paintHingeHook() {
   if (!box || !btn) return;
   const item = todaysHingeWord();
   box.classList.toggle("hidden", !item);
-  if (!item) return;
+  if (!item) { placeStudyDismiss(); return; }
   const sid = hingeStrongs(item);
   btn.textContent = "Today's hinge word: " + item.word +
     (sid ? " (" + sid + ")" : "") + " — " + item.def + " →";
@@ -4886,12 +4920,7 @@ function paintSavedReturn() {
     if (hinge) { openHingeDive(hinge); return; }
     showView("journal");
   };
-  const dismiss = $("savedReturnDismiss");
-  if (dismiss) dismiss.onclick = () => {
-    store.set("savedWordReturn",
-      { dismissedDay: dayNumberOf(new Date()) });
-    paintSavedReturn();
-  };
+  placeStudyDismiss();
 }
 
 /* Chapter-end bridge: true-only. A hinge word counts
@@ -11018,7 +11047,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-calm-updates-v94";
+const OFFLINE_CACHE = "radar-clean-polish-v95";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

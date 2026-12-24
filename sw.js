@@ -1,6 +1,6 @@
-/* Radar for Truth — offline cache, calm updates v94
-   (Joshua, Dec 24 2026, 2:07 PM: backup reminder,
-   cache status line, keyboard shortcuts, Help copy.
+/* Radar for Truth — offline cache, clean polish v95
+   (Joshua, Dec 24 2026, 2:31 PM: single ✕ beneath
+   Study, fourth search chip shortened to H2617.
    No new files; Download All stays 126 files, about
    25 MB.) */
 /* Gentle engagement v84
@@ -396,7 +396,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-calm-updates-v94";
+const CACHE = "radar-clean-polish-v95";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest

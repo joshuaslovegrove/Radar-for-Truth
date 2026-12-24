@@ -1382,8 +1382,16 @@ Library live in the household version.
     lets the reader choose. Journal empty state guides
     to Save entry and backup. No new files; Download All
     stays 126 files, about 25 MB.
-86. GitHub Pages live; test on a real phone
-87. Android wrapper (APK), signed, direct share
+86. Clean polish v95 (Dec 24, 2026; Joshua 2:31 PM).
+    One ✕ beneath Study (Continue and saved-word
+    dismisses merged into a single button riding the
+    topmost visible quiet line, label naming what it
+    dismisses); fourth search starter chip shortened
+    to "H2617" (aria-label keeps "word study").
+    No new files; Download All stays 126 files, about
+    25 MB.
+87. GitHub Pages live; test on a real phone
+88. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.

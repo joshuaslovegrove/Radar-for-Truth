@@ -224,7 +224,7 @@
           only — context gives the meaning; debated roots are
           omitted or marked uncertain.</p>
       </div>
-        <p class="aa-version">Radar for Truth — calm updates v94</p>
+        <p class="aa-version">Radar for Truth — clean polish v95</p>
       </details>
     </div>
   </div>
@@ -370,10 +370,15 @@
       <!-- Thought weaving v87: a saved word or trail
            returns gently, rotating by date, dismissible
            for the day. No streaks, nothing owed. -->
+      <!-- Clean polish v95: one ✕ only beneath Study.
+           The Continue and saved-word lines each had
+           their own dismiss, stacked at the right edge
+           like a duplicate; now the single
+           continueStudyDismiss button rides the topmost
+           visible line and dismisses the quiet lines
+           showing (see placeStudyDismiss in app.js). -->
       <div id="savedReturn" class="saved-return hidden">
         <button id="savedReturnBtn" class="btn saved-return-btn" type="button"></button>
-        <button id="savedReturnDismiss" class="btn saved-return-dismiss" type="button"
-          aria-label="Dismiss the saved word line for today">✕</button>
       </div>
       <div class="study-dashboard">
         <button class="study-card" type="button" data-study-open="topics">
@@ -547,7 +552,8 @@
         <button class="pill search-example" type="button" data-q="covenant">covenant</button>
         <button class="pill search-example" type="button" data-q="John 3:16">John 3:16</button>
         <button class="pill search-example" type="button" data-q="steadfast love">steadfast love</button>
-        <button class="pill search-example" type="button" data-q="H2617">H2617 · word study</button>
+        <button class="pill search-example" type="button" data-q="H2617"
+          aria-label="H2617 · word study">H2617</button>
       </div>
       <p id="searchStatus" class="note" role="status"></p>
       <button class="btn help-link" type="button" data-help-link>Help — how search works</button>
