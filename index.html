@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark" data-study-marks="on">
+<html lang="en" data-theme="dark" data-study-marks="on" data-reading="scroll">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -23,6 +23,7 @@
     <button id="fontDown" class="btn" type="button" aria-label="Smaller text">A−</button>
     <button id="fontUp" class="btn" type="button" aria-label="Larger text">A+</button>
     <button id="studyMarksToggle" class="btn" type="button" aria-pressed="true">Study marks: On</button>
+    <button id="readingModeToggle" class="btn" type="button" aria-pressed="false">Reading: Scroll</button>
     <button id="themeToggle" class="btn" type="button" aria-pressed="true">☀ Light</button>
   </div>
 </header>
@@ -68,7 +69,7 @@
       </div>
     </div>
 
-    <div class="overview-fold">
+    <div class="overview-fold" id="overviewFold">
       <button id="overviewToggle" class="fold-head overview-head" type="button"
         aria-expanded="false" aria-controls="contextCard">▸ Chapter overview &amp; key words — tap to open</button>
       <article id="contextCard" class="card context hidden" aria-label="Chapter overview"></article>
@@ -78,9 +79,20 @@
       Every word is tappable. Words without an underline say plainly if they are not yet traced.</p>
 
     <h2 id="chapterHeading" class="chapter-heading"></h2>
+    <div id="pageBar" class="page-bar hidden" role="group" aria-label="Turn the page">
+      <button id="prevPage" class="btn page-btn" type="button">◀ Prev page</button>
+      <span id="pageStatus" class="page-status" role="status"></span>
+      <button id="nextPage" class="btn page-btn" type="button">Next page ▶</button>
+    </div>
     <div id="verses" class="verses" aria-live="off"></div>
 
     <div id="portionBar" class="portion-bar hidden"></div>
+
+    <div id="pageBarBottom" class="page-bar hidden" role="group" aria-label="Turn the page">
+      <button id="prevPage2" class="btn page-btn" type="button">◀ Prev page</button>
+      <span id="pageStatus2" class="page-status" role="status"></span>
+      <button id="nextPage2" class="btn page-btn" type="button">Next page ▶</button>
+    </div>
 
     <div class="chapter-nav bottom">
       <button id="prevChapter2" class="btn" type="button">← Prev chapter</button>
@@ -452,6 +464,27 @@
         <li><strong>Study marks: On | Off</strong> sits beside A− / A+.
           Off hides the underlines for calm, distraction-free reading.
           Every word stays tappable either way.</li>
+        <li><strong>Reading: Scroll | Pages</strong> sits beside
+          Study marks. Scroll is the default. Pages is an optional
+          page-flip mode: the chapter is laid out page by page at
+          your text size.</li>
+        <li>In Pages, turn with the big <strong>◀ Prev page</strong>
+          and <strong>Next page ▶</strong> buttons, swipe sideways,
+          or tap the edge of the text. The bar says where you are
+          in words: <strong>Page 2 of 5 — Genesis 1</strong>.</li>
+        <li>Words stay tappable on every page, and the dive sheet
+          opens over the page. A verse you jump to opens on its
+          own page, highlighted.</li>
+        <li>The chapter overview line sits on page 1. A reading
+          plan's portion bar waits on the final page of its final
+          chapter.</li>
+        <li>Turning past the last page walks into the next chapter;
+          turning back from page 1 returns to the last page of the
+          chapter before. Your saved place remembers the chapter
+          and the page.</li>
+        <li>Changing text size lays the pages out again and keeps
+          your verse. The choice is remembered on this device and
+          carried in your backup.</li>
         <li>The ☀ / ☾ button switches light and dark.</li>
         <li>Each chapter starts with one compact line:
           <strong>▸ Chapter overview &amp; key words</strong>.</li>
@@ -943,7 +976,7 @@
 </aside>
 
 <footer>
-  <p>Radar for Truth — solo study edition (pills grids v33).
+  <p>Radar for Truth — solo study edition (page flip v34).
      BSB text public domain. Strong's (1894/1890) public domain.
      Senses: BDB (1906) / Abbott-Smith (1922), public domain.
      Alignment: STEPBible TAHOT/TAGNT, CC BY 4.0.

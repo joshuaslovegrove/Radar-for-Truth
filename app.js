@@ -210,6 +210,21 @@
    Search results, journal entries, and Scripture stay lists —
    text needs room. Selected state in words/shape (✓, open/closed),
    never color alone; targets ≥48px.
+   Page flip v34 (Joshua, Dec 24 2026, 3:00 AM: "Use Pagination /
+   'Page-Flip' Mode as an Optional Setting"): Reading: Scroll |
+   Pages toggle beside Study marks, Scroll the default, Pages
+   opt-in and remembered (radar.readingMode, carried in backup).
+   Pages lays the chapter out page by page at the current text
+   size — whole verses grouped by a character budget from screen
+   and text size — with big ◀ ▶ buttons top and bottom, swipe,
+   and edge tap; "Page 2 of 5 — Genesis 1" in words. Words stay
+   tappable on every page and the dive sheet opens over the
+   page; a landing verse opens on its own page highlighted; the
+   overview line sits on page 1; the portion bar waits on the
+   final page of a portion's final chapter; turns cross chapters
+   cleanly; saved place remembers chapter + page (place.page,
+   anchor verse first on the page); a text-size change reflows
+   keeping the verse anchor. Calm instant turn, no animation.
    Static, no server. Books and traced lexicons load on demand
    and cache on the device. Journal + place + theme in localStorage. */
 
@@ -346,6 +361,12 @@ let highlight = null; /* {from, to} verse range in current chapter */
 let fontScale = store.get("fontScale", 1);
 let theme = store.get("theme", "dark");
 let studyMarks = store.get("studyMarks", true) !== false;
+let readingMode = store.get("readingMode", "scroll") === "pages" ? "pages" : "scroll";
+let pageIndex = 0;        /* current page, 0-based (v34) */
+let pageRanges = [];      /* [[firstVerse, lastVerse], ...] (v34) */
+let pageChapterKey = null;
+let pendingPageAnchor = null; /* verse whose page to open (v34) */
+let pendingLastPage = false;  /* open on the final page (v34) */
 let planContext = null; /* {days, day} while reading a plan portion (v29) */
 
 const $ = id => document.getElementById(id);
@@ -355,6 +376,8 @@ const els = {};
  "pickerBack","pickerCancel","nowReading","bookNote","overviewToggle","contextCard","chapterHeading","verses",
  "panel","panelBackdrop","panelBody","panelTrail","portionBar","journalRef","journalText",
  "journalList","journalStatus","themeToggle","studyMarksToggle","marksLegend",
+ "readingModeToggle","overviewFold","pageBar","pageBarBottom",
+ "prevPage","nextPage","prevPage2","nextPage2","pageStatus","pageStatus2",
  "searchInput","searchStatus",
  "searchResults","returnBar","returnBtn",
  "planPicker","planStatus","planNextHeading","planNextRange","planNextNote",
@@ -367,7 +390,8 @@ const els = {};
  "foundationsList","foundationsDetail","lemmaBody","topicsList"].forEach(id => { els[id] = $(id); });
 
 function savePlace() {
-  store.set("place", { book: BOOKMETA[bookIdx].name, chapter, verse: anchorVerse });
+  store.set("place", { book: BOOKMETA[bookIdx].name, chapter,
+    verse: anchorVerse, page: pageIndex + 1 });
 }
 function refText(r) {
   /* r = [bookIdx, ch, v] */
@@ -385,6 +409,13 @@ function applyFont() {
   fontScale = Math.min(1.6, Math.max(0.85, fontScale));
   document.documentElement.style.setProperty("--font-scale", fontScale);
   store.set("fontScale", fontScale);
+  /* Page flip v34: a text-size change lays the pages out
+     again, keeping the verse the reader is anchored on. */
+  if (readingMode === "pages" && els.verses &&
+      els.verses.querySelector(".verse")) {
+    pendingPageAnchor = anchorVerse;
+    renderChapter();
+  }
 }
 /* Study marks v27 (Joshua, Dec 24 2026, 2:38 AM): On shows
    the 50%-dim deep-word underlines; Off hides them for calm
@@ -403,6 +434,223 @@ function applyStudyMarks() {
   store.set("studyMarks", studyMarks);
 }
 els.studyMarksToggle.addEventListener("click", () => { studyMarks = !studyMarks; applyStudyMarks(); });
+
+/* Page flip v34 (Joshua, Dec 24 2026, 3:00 AM): optional
+   pagination. "Reading: Scroll | Pages" beside Study marks;
+   Scroll is the default and stays the default. Pages groups
+   whole verses into pages by a character budget drawn from
+   the screen size and the current text size, so larger text
+   honestly means fewer verses a page. Big ◀ ▶ buttons top
+   and bottom, swipe sideways, or tap the edge of the text.
+   Page count in words. Words stay tappable; the dive sheet
+   opens over the page; a landing verse opens on its page. */
+function applyReadingMode() {
+  document.documentElement.dataset.reading = readingMode;
+  els.readingModeToggle.textContent =
+    readingMode === "pages" ? "Reading: Pages" : "Reading: Scroll";
+  els.readingModeToggle.setAttribute("aria-pressed",
+    readingMode === "pages" ? "true" : "false");
+  store.set("readingMode", readingMode);
+}
+function pageBudgetChars() {
+  const w = Math.min(window.innerWidth || 390, 900);
+  const h = window.innerHeight || 700;
+  const container = Math.max(280, w - 72);
+  const charsPerLine = Math.max(24, container / (9.2 * fontScale));
+  let pageH = Math.max(300, h - 340);
+  const rect = els.verses && els.verses.getBoundingClientRect
+    ? els.verses.getBoundingClientRect() : null;
+  if (rect && rect.top > 0 && rect.top < h - 200) {
+    pageH = Math.max(280, h - rect.top - 110);
+  }
+  const lines = Math.max(8, pageH / (33 * fontScale));
+  return Math.max(420, Math.floor(charsPerLine * lines * 0.95));
+}
+function computePageRanges(texts) {
+  const budget = pageBudgetChars();
+  const ranges = [];
+  let from = 1, used = 0;
+  texts.forEach((text, i) => {
+    const v = i + 1;
+    /* verse number + paragraph margin ride along in the cost */
+    const cost = text.length + 30;
+    const limit = ranges.length === 0 ? budget * 0.85 : budget;
+    if (used > 0 && used + cost > limit) {
+      ranges.push([from, v - 1]);
+      from = v; used = 0;
+    }
+    used += cost;
+  });
+  if (texts.length) ranges.push([from, texts.length]);
+  return ranges.length ? ranges : [[1, Math.max(1, texts.length)]];
+}
+function pageOfVerse(v) {
+  for (let i = 0; i < pageRanges.length; i++) {
+    if (v >= pageRanges[i][0] && v <= pageRanges[i][1]) return i;
+  }
+  return v < 1 ? 0 : pageRanges.length - 1;
+}
+function paintPage() {
+  const pages = readingMode === "pages" && pageRanges.length > 0;
+  const meta = BOOKMETA[bookIdx];
+  els.pageBar.classList.toggle("hidden", !pages);
+  els.pageBarBottom.classList.toggle("hidden", !pages);
+  const bottomNav = document.querySelector(".chapter-nav.bottom");
+  if (bottomNav) bottomNav.classList.toggle("hidden", pages);
+  if (!pages) {
+    els.verses.querySelectorAll(".verse.page-hidden")
+      .forEach(el => el.classList.remove("page-hidden"));
+    els.overviewFold.classList.remove("hidden");
+    els.marksLegend.classList.remove("hidden");
+    return;
+  }
+  pageIndex = Math.min(pageRanges.length - 1, Math.max(0, pageIndex));
+  const range = pageRanges[pageIndex];
+  els.verses.querySelectorAll(".verse").forEach(el => {
+    const v = Number(el.id.replace("verse-", ""));
+    el.classList.toggle("page-hidden", v < range[0] || v > range[1]);
+  });
+  /* Overview line and legend sit on page 1 only. */
+  els.overviewFold.classList.toggle("hidden", pageIndex !== 0);
+  els.marksLegend.classList.toggle("hidden", pageIndex !== 0);
+  const atStart = bookIdx === 0 && chapter === 1 && pageIndex === 0;
+  const atEnd = bookIdx === BOOKMETA.length - 1 &&
+    chapter === meta.chapters && pageIndex === pageRanges.length - 1;
+  const status = "Page " + (pageIndex + 1) + " of " + pageRanges.length +
+    " — " + meta.name + " " + chapter;
+  els.pageStatus.textContent = status;
+  els.pageStatus2.textContent = status;
+  const prevLabel = pageIndex > 0 ? "◀ Prev page" : "◀ Prev chapter";
+  const nextLabel = pageIndex < pageRanges.length - 1
+    ? "Next page ▶" : "Next chapter ▶";
+  [els.prevPage, els.prevPage2].forEach(b => {
+    b.textContent = prevLabel; b.disabled = atStart;
+    b.setAttribute("aria-label", prevLabel + " (" + status + ")");
+  });
+  [els.nextPage, els.nextPage2].forEach(b => {
+    b.textContent = nextLabel; b.disabled = atEnd;
+    b.setAttribute("aria-label", nextLabel + " (" + status + ")");
+  });
+  /* The portion bar waits on the final page of its chapter. */
+  if (pageIndex === pageRanges.length - 1) renderPortionBar();
+  else els.portionBar.classList.add("hidden");
+  savePlace();
+}
+function applyPagination(texts) {
+  if (readingMode !== "pages") { pageRanges = []; paintPage(); return; }
+  pageRanges = computePageRanges(texts || []);
+  const key = BOOKMETA[bookIdx].name + ":" + chapter;
+  if (pendingLastPage) {
+    pageIndex = pageRanges.length - 1;
+    anchorVerse = pageRanges[pageIndex][0];
+  } else if (pendingPageAnchor !== null) {
+    pageIndex = pageOfVerse(pendingPageAnchor);
+  } else if (key !== pageChapterKey) {
+    pageIndex = pageOfVerse(anchorVerse);
+  }
+  pendingLastPage = false;
+  pendingPageAnchor = null;
+  pageChapterKey = key;
+  paintPage();
+}
+function turnPage(delta) {
+  if (readingMode !== "pages" || !pageRanges.length) return;
+  const next = pageIndex + delta;
+  if (next >= 0 && next < pageRanges.length) {
+    pageIndex = next;
+    anchorVerse = pageRanges[pageIndex][0];
+    paintPage();
+    if (els.chapterHeading.scrollIntoView) {
+      els.chapterHeading.scrollIntoView({ block: "start", behavior: "auto" });
+    }
+    return;
+  }
+  /* Crossing chapters: forward lands on page 1 of the next
+     chapter, back lands on the last page of the one before. */
+  if (delta > 0) {
+    if (bookIdx === BOOKMETA.length - 1 &&
+        chapter === BOOKMETA[bookIdx].chapters) return;
+    stepChapter(1);
+  } else {
+    if (bookIdx === 0 && chapter === 1) return;
+    let b = bookIdx, ch = chapter - 1;
+    if (ch < 1) { b--; ch = BOOKMETA[b].chapters; }
+    goTo(b, ch, 1, { scrollTop: true, pageLast: true });
+  }
+}
+[els.prevPage, els.prevPage2].forEach(b =>
+  b.addEventListener("click", () => turnPage(-1)));
+[els.nextPage, els.nextPage2].forEach(b =>
+  b.addEventListener("click", () => turnPage(1)));
+/* Swipe sideways, or tap the edge of the text (never a word:
+   words are buttons and keep their dive). */
+let touchStart = null;
+els.verses.addEventListener("touchstart", e => {
+  const t = e.changedTouches && e.changedTouches[0];
+  touchStart = t ? { x: t.clientX, y: t.clientY } : null;
+}, { passive: true });
+els.verses.addEventListener("touchend", e => {
+  if (!touchStart || readingMode !== "pages") return;
+  const t = e.changedTouches && e.changedTouches[0];
+  if (!t) return;
+  const dx = t.clientX - touchStart.x, dy = t.clientY - touchStart.y;
+  touchStart = null;
+  if (Math.abs(dx) > 56 && Math.abs(dx) > Math.abs(dy) * 1.6) {
+    turnPage(dx < 0 ? 1 : -1);
+  }
+}, { passive: true });
+els.verses.addEventListener("click", e => {
+  if (readingMode !== "pages") return;
+  if (e.target.closest && e.target.closest("button")) return;
+  const w = window.innerWidth || 0;
+  if (!w) return;
+  if (e.clientX < w * 0.14) turnPage(-1);
+  else if (e.clientX > w * 0.86) turnPage(1);
+});
+document.addEventListener("keydown", e => {
+  if (readingMode !== "pages") return;
+  if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+  const t = e.target;
+  if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" ||
+      t.tagName === "SELECT" || t.isContentEditable)) return;
+  if ($("view-read").classList.contains("hidden")) return;
+  if (!els.panel.classList.contains("hidden")) return;
+  turnPage(e.key === "ArrowRight" ? 1 : -1);
+});
+let pageResizeTimer = null;
+window.addEventListener("resize", () => {
+  if (readingMode !== "pages") return;
+  clearTimeout(pageResizeTimer);
+  pageResizeTimer = setTimeout(() => {
+    if (els.verses.querySelector(".verse")) {
+      pendingPageAnchor = anchorVerse;
+      renderChapter();
+    }
+  }, 220);
+});
+els.readingModeToggle.addEventListener("click", () => {
+  if (readingMode === "scroll") {
+    /* Anchor on the first verse actually on screen. */
+    const verses = [...els.verses.querySelectorAll(".verse")];
+    const visible = verses.find(el => {
+      const r = el.getBoundingClientRect();
+      return r.height && r.bottom > 120;
+    });
+    if (visible) anchorVerse = Number(visible.id.replace("verse-", ""));
+    readingMode = "pages";
+    pendingPageAnchor = anchorVerse;
+    applyReadingMode();
+    renderChapter();
+    if (els.chapterHeading.scrollIntoView) {
+      els.chapterHeading.scrollIntoView({ block: "start", behavior: "auto" });
+    }
+  } else {
+    readingMode = "scroll";
+    applyReadingMode();
+    renderChapter();
+    scrollToVerse(anchorVerse, false);
+  }
+});
 els.themeToggle.addEventListener("click", () => { theme = theme === "dark" ? "light" : "dark"; applyTheme(); });
 $("fontUp").addEventListener("click", () => { fontScale += 0.1; applyFont(); });
 $("fontDown").addEventListener("click", () => { fontScale -= 0.1; applyFont(); });
@@ -901,6 +1149,10 @@ function goTo(b, ch, verse, opts) {
   chapter = Math.min(BOOKMETA[bookIdx].chapters, Math.max(1, ch));
   anchorVerse = verse || 1;
   highlight = opts.highlight || null;
+  /* Page flip v34: a landing verse opens on its own page;
+     turning back across a chapter opens on its last page. */
+  pendingLastPage = !!opts.pageLast;
+  pendingPageAnchor = opts.pageLast ? null : anchorVerse;
   savePlace();
   showView("read");
   const token = ++renderToken;
@@ -918,6 +1170,8 @@ function goTo(b, ch, verse, opts) {
     scrollAfterRender();
   } else {
     els.verses.innerHTML = "";
+    els.pageBar.classList.add("hidden");
+    els.pageBarBottom.classList.add("hidden");
     const p = document.createElement("p");
     p.className = "note";
     p.textContent = "Loading " + meta.name + "…";
@@ -950,9 +1204,22 @@ function goTo(b, ch, verse, opts) {
   });
 }
 function scrollToVerse(v, flash) {
-  const el = $("verse-" + v);
+  let el = $("verse-" + v);
   if (!el) return;
-  el.scrollIntoView({ block: "center", behavior: "auto" });
+  if (readingMode === "pages" && el.classList.contains("page-hidden")) {
+    pendingPageAnchor = v;
+    const data = window.RADAR_BOOKS[BOOKMETA[bookIdx].name];
+    applyPagination(data ? (data.chapters[chapter - 1] || []) : []);
+    el = $("verse-" + v);
+    if (!el) return;
+  }
+  if (readingMode === "pages") {
+    if (els.chapterHeading.scrollIntoView) {
+      els.chapterHeading.scrollIntoView({ block: "start", behavior: "auto" });
+    }
+  } else if (el.scrollIntoView) {
+    el.scrollIntoView({ block: "center", behavior: "auto" });
+  }
   if (flash) {
     el.classList.add("flash");
     setTimeout(() => el.classList.remove("flash"), 2600);
@@ -1121,6 +1388,7 @@ function renderChapter() {
   });
   els.journalRef.textContent = "Reading: " + meta.name + " " + chapter + " (entries note the chapter).";
   renderPortionBar();
+  applyPagination(data.chapters[chapter - 1] || []);
   /* Dive sheet v32: a re-render (traced layer arriving) must
      not wipe the tapped verse/word mark under an open sheet. */
   if (typeof applySheetMark === "function") applySheetMark();
@@ -4413,6 +4681,7 @@ setupStudyFolds();
 applyTheme();
 applyFont();
 applyStudyMarks();
+applyReadingMode();
 updatePickerLabels();
 goTo(bookIdx, chapter, anchorVerse, {});
 if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {

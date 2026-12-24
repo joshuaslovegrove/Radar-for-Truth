@@ -1,4 +1,14 @@
-/* Radar for Truth — offline cache, pills grids v33
+/* Radar for Truth — offline cache, page flip v34
+   (Joshua, Dec 24 2026, 3:00 AM: optional Pagination /
+   Page-Flip mode — Reading: Scroll | Pages beside Study
+   marks, Scroll default, Pages remembered and carried in
+   backup; chapter paged at current text size, big ◀ ▶
+   buttons + swipe + edge tap, Page N of M in words, words
+   tappable, dive sheet over the page, landing verse on its
+   page, overview on page 1, portion bar on the final page,
+   saved place chapter + page.
+   No new files; Download All manifest stays 93 files.)
+   Pills grids v33 history:
    (Joshua, Dec 24 2026, 2:58 AM: "Use Horizontal Pills &
    Compact Grids Instead of Long Lists" — book grid default +
    testament filter pills, Topics/hinge/Foundations grids,
@@ -170,7 +180,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-pills-grids-v33";
+const CACHE = "radar-page-flip-v34";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest

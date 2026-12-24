@@ -429,8 +429,25 @@ Library live in the household version.
     thread words pill rows. Search results, journal, and
     Scripture stay lists. Selected state in words/shape,
     targets ≥48px. Download All manifest stays 93 files.
-25. GitHub Pages live; test on a real phone
-26. Android wrapper (APK), signed, direct share
+25. Page flip v34 (Dec 24, 2026, Joshua's spec: "Use
+    Pagination / 'Page-Flip' Mode as an Optional
+    Setting"): Reading: Scroll | Pages toggle beside
+    Study marks, Scroll the default, Pages opt-in,
+    remembered on device and carried in backup. Pages
+    lays the chapter out page by page at the current
+    text size (whole verses, budget from screen size
+    and text size); big ◀ ▶ buttons top and bottom,
+    swipe, and edge tap turn; "Page 2 of 5 — Genesis 1"
+    in words. Words tappable on every page, dive sheet
+    over the page, landing verse opens on its page
+    highlighted, overview line on page 1, portion bar
+    on the final page of a portion's final chapter,
+    page turns cross chapters cleanly, saved place
+    remembers chapter + page, text-size change reflows
+    keeping the verse anchor. Calm instant turn, no
+    animation. Download All manifest stays 93 files.
+26. GitHub Pages live; test on a real phone
+27. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.

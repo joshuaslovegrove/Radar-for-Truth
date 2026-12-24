@@ -634,3 +634,27 @@ input[type="date"]:focus-visible{outline:4px solid var(--accent); outline-offset
 .lemma-spread{margin:10px 0}
 .lemma-spread-label{font-weight:bold; margin:0 0 2px}
 .lemma-spread .pill-row{padding-bottom:8px}
+
+/* Page flip v34 (Joshua, Dec 24 2026, 3:00 AM): optional
+   pagination. Scroll stays default; Pages shows one page of
+   verses at a time with big turn buttons top and bottom,
+   page count in words. No animation to respect or break —
+   the turn is calm and instant, reduced-motion safe. */
+.page-bar{
+  display:flex; gap:10px; align-items:stretch;
+  margin:10px 0 16px;
+}
+.page-bar .page-btn{
+  flex:1 1 0; min-height:60px; font-size:1em; font-weight:bold;
+  padding:12px 10px;
+}
+.page-bar .page-status{
+  flex:1.4 1 0; display:flex; align-items:center; justify-content:center;
+  text-align:center; font-weight:bold; font-size:.95em;
+  padding:8px 4px;
+}
+html[data-reading="pages"] .verses{min-height:42vh}
+html[data-reading="pages"] .verse.page-hidden{display:none}
+@media (prefers-reduced-motion: reduce){
+  .page-bar .page-btn{transition:none}
+}
