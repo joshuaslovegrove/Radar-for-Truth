@@ -249,9 +249,19 @@ Library live in the household version.
     words. Drawer open-state remembered per layer type on
     device. Lemma view top gets the same stack. Nothing
     deleted; untraced words stay plain, no empty drawers.
-12. How to Use, offline, journal export/import
-13. GitHub Pages live; test on a real phone
-14. Android wrapper (APK), signed, direct share
+12. Journal bridges v21 (Dec 24, 2026, Joshua's spec:
+    one-tap bridges to Journal & Check-in): a quiet
+    "Jot in Journal" button in the deep dive, visible
+    without opening drawers; "Save trail" at the top of
+    the Study Tree; "Jot in check-in" on Doctrine lines
+    and hinge words. One tap appends a pre-formatted
+    @ verse chip + Strong's reference to today's entry,
+    without leaving the place. Append, never overwrite;
+    today's entry created if none; confirmation in plain
+    words beside the button; duplicate taps say "again."
+13. How to Use, offline, journal export/import
+14. GitHub Pages live; test on a real phone
+15. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.

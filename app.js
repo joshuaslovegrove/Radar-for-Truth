@@ -74,6 +74,15 @@
    Drawer open-state is remembered per layer type on this
    device. Lemma view top gets the same stack. Nothing is
    deleted; untraced words stay plain, no empty drawers.
+   Journal bridges v21 (Joshua, Dec 24 2026, 2:10 AM:
+   "One-Tap Bridges to Journal & Check-in"): a quiet
+   "Jot in Journal" button in the deep dive (visible
+   without opening drawers), "Save trail" at the top of
+   the Study Tree, and "Jot in check-in" on Doctrine
+   lines and hinge words. One tap appends a pre-formatted
+   @ verse chip + Strong's reference to today's entry,
+   without leaving the place. Append, never overwrite;
+   confirmation in plain words beside the button.
    Static, no server. Books and traced lexicons load on demand
    and cache on the device. Journal + place + theme in localStorage. */
 
@@ -835,7 +844,12 @@ function appendRichText(parent, text, returnLabel, returnAction) {
     const idx = BOOKMETA.findIndex(b => b.name === name);
     const ch = Number(m[2]), v = Number(m[3]), endV = m[4] ? Number(m[4]) : v;
     if (idx < 0 || ch < 1 || ch > BOOKMETA[idx].chapters) continue;
-    if (m.index > last) parent.appendChild(document.createTextNode(text.slice(last, m.index)));
+    /* An authored "@" right before the reference is part of
+       the chip, not extra text — never print "@@". */
+    let textEnd = m.index;
+    if (textEnd > last && text[textEnd - 1] === "@" &&
+        (textEnd - 1 === 0 || /\s/.test(text[textEnd - 2]))) textEnd--;
+    if (textEnd > last) parent.appendChild(document.createTextNode(text.slice(last, textEnd)));
     const chip = document.createElement("button");
     chip.type = "button";
     chip.className = "ref-chip";
@@ -855,6 +869,121 @@ function appendRichText(parent, text, returnLabel, returnAction) {
     last = m.index + m[0].length;
   }
   if (last < text.length) parent.appendChild(document.createTextNode(text.slice(last)));
+}
+
+/* ---------- journal bridges (v21) ----------
+   Joshua, Dec 24 2026, 2:10 AM: "Put a subtle 'Jot in
+   Journal' or 'Save trail' button inside the deep dive and
+   at the top of the Study Tree. Tapping it appends a
+   pre-formatted @ verse chip and Strong's reference
+   straight into today's entry without leaving their
+   place." Doctrine lines and hinge words get the same
+   bridge into today's check-in. Append, never overwrite:
+   today's entry is created if none exists, existing text
+   untouched, the new line goes below. Confirmation is
+   plain words beside the button — no navigation, no
+   popup stealing the read. Duplicate taps are allowed;
+   the confirmation says "again" so a double-jot is never
+   silent. */
+function todayLabel() {
+  return new Date().toLocaleDateString(undefined,
+    { year: "numeric", month: "long", day: "numeric" });
+}
+function appendToToday(key, line, makeEntry) {
+  const entries = store.get(key, []);
+  const today = todayLabel();
+  let entry = null;
+  for (let i = entries.length - 1; i >= 0; i--) {
+    if (entries[i].date === today) { entry = entries[i]; break; }
+  }
+  if (!entry) {
+    entry = makeEntry(today, line);
+    entries.push(entry);
+  } else {
+    entry.text = entry.text ? entry.text + "\n" + line : line;
+  }
+  store.set(key, entries);
+  return entry;
+}
+function jotToJournal(line) {
+  const entry = appendToToday("journal", line, (date, text) => ({
+    id: Date.now(), date,
+    ref: BOOKMETA[bookIdx].name + " " + chapter,
+    text
+  }));
+  /* Today's entry opens on the next Journal visit, so the
+     jot is findable even if it was folded shut before. */
+  foldSet("foldJournal", String(entry.id), true);
+  return entry;
+}
+function jotToCheckin(line) {
+  const entry = appendToToday("checkins", line, (date, text) => ({
+    id: Date.now(), date, text
+  }));
+  renderCheckins(); /* list below updates; no scroll, place kept */
+  return entry;
+}
+/* Plain sense, short form for a jot line: first sentence,
+   quiet case, capped so the journal line stays one line. */
+function plainShort(text) {
+  let s = String(text || "").trim().split(/(?<=[.!?])\s+/)[0]
+    .replace(/[.!?]+$/, "").trim();
+  if (s.length > 110) s = s.slice(0, 107).replace(/\s+\S*$/, "") + "…";
+  if (s && !/^[A-Z][A-Z]/.test(s) && !/^(God|Jesus|Christ|I)\b/.test(s)) {
+    s = s[0].toLowerCase() + s.slice(1);
+  }
+  return s;
+}
+function entryJotLine(e) {
+  const numbers = parseStrongsNumbers(e.strongs);
+  const plain = plainShort(plainSenseText(e.meaning, e.forms, e.strongs));
+  return "@" + refText(studyOrigin) + " — " + e.label +
+    (numbers.length ? " (" + numbers.join(", ") + ")" : "") +
+    (plain ? ": " + plain : "");
+}
+function trailJotLine() {
+  const steps = studyStack.map(node => {
+    if (node.type !== "entry") return node.word;
+    const e = byId[node.id];
+    const numbers = parseStrongsNumbers(e.strongs);
+    return e.label + (numbers.length ? " (" + numbers.join(", ") + ")" : "");
+  });
+  return "@" + refText(studyOrigin) + " — study trail: " + steps.join(" → ");
+}
+/* One quiet bridge row: button + plain-words confirmation.
+   action() appends; the reader never moves. */
+function bridgeRow(label, aria, confirm, confirmAgain, action) {
+  const row = document.createElement("div");
+  row.className = "bridge-row";
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "btn bridge-btn";
+  btn.textContent = label;
+  btn.setAttribute("aria-label", aria);
+  const status = document.createElement("p");
+  status.className = "note bridge-status";
+  status.setAttribute("role", "status");
+  status.setAttribute("aria-live", "polite");
+  btn.addEventListener("click", () => {
+    action();
+    const taps = Number(btn.dataset.taps || 0) + 1;
+    btn.dataset.taps = String(taps);
+    status.textContent = taps > 1 ? confirmAgain : confirm;
+  });
+  row.append(btn, status);
+  return row;
+}
+function journalBridgeRow(label, aria, lineFn) {
+  return bridgeRow(label, aria,
+    "Jotted in today's journal ✓",
+    "Jotted again in today's journal ✓",
+    () => jotToJournal(lineFn()));
+}
+function checkinBridgeRow(aria, lineFn) {
+  return bridgeRow("Jot in check-in", aria,
+    "Jotted in today's check-in ✓",
+    "Jotted again in today's check-in ✓",
+    () => jotToCheckin(lineFn()));
 }
 
 /* ---------- study tree ---------- */
@@ -918,9 +1047,34 @@ function renderPanel() {
     "Study tree: " + studyStack.map(nodeLabel).join("  →  ") +
     "   ·   started at " + refText(studyOrigin);
   $("panelBack").disabled = false;
+  /* Bridge confirmations survive a re-render (the word index
+     landing late re-renders the panel; a jot tapped before
+     that must not lose its plain-words confirmation). */
+  const bridgeState = [...els.panelBody.querySelectorAll(".bridge-row")]
+    .map(row => {
+      const b = row.querySelector(".bridge-btn");
+      const s = row.querySelector(".bridge-status");
+      return { taps: b ? b.dataset.taps || "0" : "0",
+               text: s ? s.textContent : "" };
+    });
   els.panelBody.innerHTML = "";
+  /* Save trail (v21): top of the Study Tree, one tap appends
+     the whole trail walked to today's journal entry. */
+  els.panelBody.appendChild(bridgeRow("Save trail",
+    "Save this study trail into today's journal entry",
+    "Trail saved in today's journal ✓",
+    "Trail saved again in today's journal ✓",
+    () => jotToJournal(trailJotLine())));
   if (node.type === "entry") renderEntry(byId[node.id]);
   else renderPlainWord(node.word);
+  [...els.panelBody.querySelectorAll(".bridge-row")].forEach((row, i) => {
+    const saved = bridgeState[i];
+    if (!saved) return;
+    const b = row.querySelector(".bridge-btn");
+    const s = row.querySelector(".bridge-status");
+    if (b) b.dataset.taps = saved.taps;
+    if (s && saved.text) s.textContent = saved.text;
+  });
   els.panel.scrollTop = 0;
 }
 function chipButton(text, aria, onClick, className) {
@@ -1192,6 +1346,9 @@ function appendMeaningBlock(parent, opts) {
      The caller hands it in as opts.facts so it sits between
      Plain sense and the drawers. */
   if (opts.facts) parent.appendChild(opts.facts);
+  /* Journal bridge (v21): visible without opening drawers,
+     below Plain sense + facts, above the drawer stack. */
+  if (opts.bridge) parent.appendChild(opts.bridge);
   /* Drawers, simplest to deepest. Nothing deleted — folded. */
   if (opts.meaning) {
     const hebrew = /^H/.test(String(opts.strongs || "H"));
@@ -1381,6 +1538,9 @@ function renderEntry(e) {
   const meaningBlock = document.createElement("div");
   appendMeaningBlock(meaningBlock, {
     meaning: e.meaning, forms: e.forms, strongs: e.strongs, facts,
+    bridge: journalBridgeRow("Jot in Journal",
+      "Jot this word and verse into today's journal entry",
+      () => entryJotLine(e)),
     returnLabel: "study tree", returnAction: () => showPanel(),
     sensesReturnLabel: "study tree",
     sensesReturnAction: () => {
@@ -1481,6 +1641,9 @@ function renderPlainWord(word) {
   p.textContent = "This word is not in the traced set yet, so no meaning is shown — never guessed. " +
     "The traced layer grows piece by piece.";
   els.panelBody.append(h, badges, p);
+  els.panelBody.appendChild(journalBridgeRow("Jot in Journal",
+    "Jot this word and verse into today's journal entry",
+    () => "@" + refText(studyOrigin) + " — " + word + ": not yet traced"));
   const wi = wordIndex && wordIndex[base(word)];
   if (wi) {
     const facts = document.createElement("p");
@@ -2362,6 +2525,11 @@ function renderDoctrineLines() {
     const explain = document.createElement("p");
     explain.textContent = item.explain;
     div.append(h, explain);
+    /* Check-in bridge (v21): one tap, today's check-in note. */
+    div.appendChild(checkinBridgeRow(
+      "Jot this doctrine line into today's check-in",
+      () => "@" + doctrineRefLabel(item.anchors[0]) + " — " + item.line +
+        ": " + plainShort(item.explain)));
     item.anchors.forEach(ref => {
       div.appendChild(doctrineAnchor(ref, "Doctrine line " + (i + 1), () => {
         showView("doctrine");
@@ -2435,7 +2603,13 @@ function openDoctrineWord(word, scroll) {
   echo.textContent = item.echo;
   const doctrineChips = strongsChips(parseStrongsNumbers(item.root),
     { label: item.word }, "the word " + word, backToWord);
-  detail.append(h, def, root, doctrineChips, first, firstRead, otHead,
+  const numbers = parseStrongsNumbers(item.root);
+  const jot = checkinBridgeRow(
+    "Jot this word into today's check-in",
+    () => "@" + doctrineRefLabel(item.first) + " — " + item.word +
+      (numbers.length ? " (" + numbers.join(", ") + ")" : "") +
+      ": " + plainShort(item.def));
+  detail.append(h, def, jot, root, doctrineChips, first, firstRead, otHead,
     doctrineAnchor(item.ot, "the word " + word, backToWord),
     ntHead,
     doctrineAnchor(item.nt, "the word " + word, backToWord),

@@ -1,4 +1,10 @@
-/* Radar for Truth — offline cache, deep dive stack v20
+/* Radar for Truth — offline cache, journal bridges v21
+   (Joshua, Dec 24 2026, 2:10 AM: one-tap bridges — "Jot
+   in Journal" in the deep dive, "Save trail" atop the
+   Study Tree, "Jot in check-in" on Doctrine lines and
+   hinge words; appends @ verse + Strong's to today's
+   entry without leaving the place.)
+   Deep dive stack v20 history:
    (Joshua, Dec 24 2026, 2:05 AM: "Never show everything at
    once when a user taps a word" — deep dive stacked simplest
    to deepest: word + Plain sense + first mention/count
@@ -98,7 +104,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-deep-dive-stack-v20";
+const CACHE = "radar-journal-bridges-v21";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest

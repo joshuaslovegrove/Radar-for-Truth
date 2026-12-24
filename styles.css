@@ -157,6 +157,11 @@ textarea{
 }
 .panel-head{display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between}
 .trail{font-size:.82em; color:var(--muted); font-weight:bold}
+/* Journal bridges v21: quiet button, big target, plain-words
+   confirmation beside it. Words, never color alone. */
+.bridge-row{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:10px 0}
+.bridge-btn{min-height:48px; font-size:.85em; padding:10px 16px}
+.bridge-status{margin:0; font-weight:bold}
 .panel-actions{display:flex; gap:8px}
 .panel-body h2{margin:12px 0 4px; font-size:1.45em}
 .panel-body .hebrew{font-size:1.05em; color:var(--muted)}
