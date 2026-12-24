@@ -1,3 +1,12 @@
+/* Gentle engagement v84 (Joshua, Dec 24 2026, 1:46 PM:
+   five streak-free, guilt-free hooks — Today's hinge
+   word rotating by date under Continue on Study, From
+   Your Journal recall (7+ days, session-dismissible),
+   cumulative plan progress under Next portion,
+   chapter-end Dig deeper bridge only where true, and
+   native Share for verse and word with clipboard
+   fallback. No new data; Download All stays 126
+   files, about 25 MB.) */
 /* Quiet polish v75 (Joshua, Dec 24 2026, 12:41 PM:
    verse-number action pill, inline cross-reference
    peek, stop-after-chapter + Media Session, Continue
@@ -1785,6 +1794,7 @@ let studyOpenSection = null;
 function showStudyDashboard() {
   studyOpenSection = null;
   if (typeof paintContinueStudy === "function") paintContinueStudy();
+  if (typeof paintHingeHook === "function") paintHingeHook();
   if (els.studyDashboard) els.studyDashboard.classList.remove("hidden");
   if (els.studySubHead) els.studySubHead.classList.add("hidden");
   STUDY_SECTIONS.forEach(id => {
@@ -2911,6 +2921,9 @@ function renderChapter() {
   els.verses.innerHTML = "";
   if (!data) {
     chapterDataReady = false;
+    if (typeof paintChapterBridge === "function") {
+      paintChapterBridge(null);
+    }
     paintChapterNote();
     return;
   }
@@ -3055,6 +3068,9 @@ function renderChapter() {
   els.journalRef.textContent = "Reading: " + meta.name + " " + chapter + " (entries note the chapter).";
   chapterDataReady = true;
   renderPortionBar();
+  if (typeof paintChapterBridge === "function") {
+    paintChapterBridge(texts);
+  }
   applyPagination(data.chapters[chapter - 1] || []);
   paintChapterNote();
   /* Dive sheet v32: a re-render (traced layer arriving) must
@@ -4048,7 +4064,7 @@ function makeVerseNum(v) {
   num.className = "verse-num";
   num.textContent = v;
   num.setAttribute("aria-label", "Verse " + v +
-    ". Tap for listen, copy, bookmark, and note.");
+    ". Tap for listen, copy, share, bookmark, and note.");
   num.addEventListener("click", ev => {
     ev.stopPropagation();
     openVersePill(v, num);
@@ -4138,7 +4154,7 @@ function applyBookmarkMarks() {
     if (num) {
       num.setAttribute("aria-label", "Verse " + v +
         (on ? ", bookmarked" : "") +
-        ". Tap for listen, copy, bookmark, and note.");
+        ". Tap for listen, copy, share, bookmark, and note.");
     }
   });
 }
@@ -4198,30 +4214,23 @@ function openVersePill(v, numEl) {
       return;
     }
     const payload = ref + " — " + text + " (BSB)";
-    const done = ok => {
+    copyTextToClipboard(payload).then(ok => {
       btn.textContent = ok ? "Copied ✓" : "Copy failed";
       setTimeout(() => {
         if (btn.isConnected) btn.textContent = "Copy";
       }, 1800);
-    };
-    if (navigator.clipboard &&
-        navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(payload)
-        .then(() => done(true)).catch(() => done(false));
-    } else {
-      /* Older browsers: temporary textarea road. */
-      try {
-        const ta = document.createElement("textarea");
-        ta.value = payload;
-        ta.style.position = "fixed";
-        ta.style.opacity = "0";
-        document.body.appendChild(ta);
-        ta.select();
-        const ok = document.execCommand("copy");
-        ta.remove();
-        done(!!ok);
-      } catch (e) { done(false); }
+    });
+  });
+  /* Gentle engagement v84: native Share beside Copy,
+     exact snippet format, clipboard fallback honest. */
+  mk("Share", "Share " + ref, btn => {
+    const text = verseTextAt(b, c, v);
+    if (text === null) {
+      btn.textContent = "Share failed";
+      return;
     }
+    shareTextSnippet(
+      '"' + text + '" — ' + ref + " (BSB)", btn);
   });
   const bmBtn = mk("", "", btn => {
     if (isBookmarked(b, c, v)) {
@@ -4396,6 +4405,279 @@ if ($("continueStudyBtn")) {
   });
 }
 paintContinueStudy();
+
+/* ---------- gentle engagement v84 ----------
+   Joshua, Dec 24 2026, 1:46 PM: five streak-free,
+   guilt-free hooks. (1) Today's hinge word rotates
+   deterministically by calendar date through the 20
+   doctrine hinge words, one quiet line under Continue
+   on Study (Continue is personal and most-used, so it
+   stands first), tapping opens that word's deep dive.
+   (2) From Your Journal recall: one entry 7+ days old,
+   rotating by date, dismissible for the session.
+   (3) Cumulative plan progress lives in renderPlans.
+   (4) Chapter-end Dig deeper bridge, only when the
+   chapter truly holds a hinge word or a Foundations
+   link, one link at most. (5) Native Share for verse
+   and word, clipboard fallback honest. Grace law
+   throughout: no streaks, nothing owed. */
+function copyTextToClipboard(text) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    return navigator.clipboard.writeText(text)
+      .then(() => true).catch(() => false);
+  }
+  try {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    const ok = document.execCommand("copy");
+    ta.remove();
+    return Promise.resolve(!!ok);
+  } catch (e) { return Promise.resolve(false); }
+}
+function shareTextSnippet(text, btn) {
+  const restore = btn ? btn.textContent : "";
+  const feedback = msg => {
+    if (!btn) return;
+    btn.textContent = msg;
+    setTimeout(() => {
+      if (btn.isConnected) btn.textContent = restore;
+    }, 1800);
+  };
+  const fallback = () => copyTextToClipboard(text)
+    .then(ok => feedback(ok ? "Copied ✓" : "Share failed"));
+  if (navigator.share) {
+    return navigator.share({ text })
+      .then(() => feedback("Shared ✓"))
+      .catch(err => {
+        /* The reader chose not to share — respect it,
+           never copy behind their back. */
+        if (err && err.name === "AbortError") return;
+        return fallback();
+      });
+  }
+  return fallback();
+}
+function hingeWords() {
+  return (window.RADAR_DOCTRINE &&
+    window.RADAR_DOCTRINE.words) || [];
+}
+function dayNumberOf(date) {
+  const d = date || new Date();
+  return Math.floor(Date.UTC(
+    d.getFullYear(), d.getMonth(), d.getDate()) / 86400000);
+}
+function todaysHingeWord(date) {
+  const words = hingeWords();
+  if (!words.length) return null;
+  const n = dayNumberOf(date);
+  return words[((n % words.length) + words.length) % words.length];
+}
+function hingeStrongs(item) {
+  const m = String(item.root || "").match(/[HG]\d+/);
+  return m ? m[0] : "";
+}
+function paintHingeHook() {
+  const box = $("hingeHook"), btn = $("hingeHookBtn");
+  if (!box || !btn) return;
+  const item = todaysHingeWord();
+  box.classList.toggle("hidden", !item);
+  if (!item) return;
+  const sid = hingeStrongs(item);
+  btn.textContent = "Today's hinge word: " + item.word +
+    (sid ? " (" + sid + ")" : "") + " — " + item.def + " →";
+  btn.setAttribute("aria-label", "Today's hinge word: " +
+    item.word + " — " + item.def + ". Open its deep dive.");
+  btn.onclick = () => openHingeDive(item);
+}
+function openHingeDive(item, origin) {
+  if (typeof trackStudy === "function") {
+    trackStudy("doctrine",
+      "Follow the Doctrine — " + item.word, { word: item.word });
+  }
+  const firstIdx = BOOKMETA.findIndex(
+    b => b.name === item.first.book);
+  const diveOrigin = origin ||
+    [firstIdx >= 0 ? firstIdx : bookIdx,
+     item.first.ch, item.first.v];
+  const backToStudy = () => showView("study");
+  const tryOpen = () => {
+    const entry = entryFor(item.word, diveOrigin[0]);
+    if (!entry) return false;
+    openStudy({ type: "entry", id: entry.id },
+      diveOrigin, backToStudy);
+    return true;
+  };
+  if (tryOpen()) return;
+  /* The traced layer for that testament may not be
+     loaded yet — load it, then dive; Doctrine detail
+     is the honest fallback, never a dead end. */
+  const testament = BOOKMETA[diveOrigin[0]] &&
+    BOOKMETA[diveOrigin[0]].testament;
+  const fallback = () => {
+    showView("doctrine");
+    openDoctrineWord(item.word, true, true);
+  };
+  if (!testament) { fallback(); return; }
+  ensureLexicon(testament)
+    .then(() => { if (!tryOpen()) fallback(); })
+    .catch(fallback);
+}
+/* From Your Journal recall: session-dismissible, one
+   card, entry at least 7 days old, rotating by date
+   so different memories surface on different days. */
+let journalRecallDismissed = false;
+function journalRecallEntry(entries) {
+  const today = dayNumberOf(new Date());
+  const old = (entries || []).filter(e => {
+    const t = Date.parse(e.date);
+    if (isNaN(t)) return false;
+    if (today - dayNumberOf(new Date(t)) < 7) return false;
+    return !!((e.text && e.text.trim()) ||
+      (e.checkin && e.checkin.trim()) ||
+      (Array.isArray(e.trails) && e.trails.length));
+  });
+  if (!old.length) return null;
+  const n = dayNumberOf(new Date());
+  return old[((n % old.length) + old.length) % old.length];
+}
+function paintJournalRecall(allEntries) {
+  const box = $("journalRecall");
+  if (!box) return;
+  box.innerHTML = "";
+  const entry = journalRecallDismissed
+    ? null : journalRecallEntry(allEntries);
+  box.classList.toggle("hidden", !entry);
+  if (!entry) return;
+  let snippet = "";
+  const raw = (entry.text && entry.text.trim())
+    ? entry.text : (entry.checkin || "");
+  if (raw.trim()) {
+    snippet = raw.replace(/\s+/g, " ").trim()
+      .replace(/^- /, "");
+    if (snippet.length > 90) {
+      snippet = snippet.slice(0, 87)
+        .replace(/\s+\S*$/, "") + "…";
+    }
+  } else if (Array.isArray(entry.trails) &&
+      entry.trails.length) {
+    snippet = "Study trail: " +
+      (entry.trails[0].name || "Saved trail");
+  }
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "btn journal-recall-btn";
+  btn.textContent = "From your journal · " + entry.date +
+    ": " + snippet + " →";
+  btn.setAttribute("aria-label", "From your journal, " +
+    entry.date + ": " + snippet +
+    ". Tap to open that entry.");
+  btn.addEventListener("click", () => {
+    journalFilter = "";
+    if (els.journalFilter) els.journalFilter.value = "";
+    foldSet("foldJournal", String(entry.id), true);
+    renderJournal();
+    const el = els.journalList.querySelector(
+      '[data-entry-id="' + entry.id + '"]');
+    if (el) {
+      const reduce = window.matchMedia &&
+        window.matchMedia(
+          "(prefers-reduced-motion: reduce)").matches;
+      el.scrollIntoView({ block: "start",
+        behavior: reduce ? "auto" : "smooth" });
+      const head = el.querySelector(".fold-head");
+      if (head) head.focus({ preventScroll: true });
+    }
+  });
+  const dismiss = document.createElement("button");
+  dismiss.type = "button";
+  dismiss.className = "btn journal-recall-dismiss";
+  dismiss.textContent = "✕";
+  dismiss.setAttribute("aria-label",
+    "Dismiss this journal memory for now");
+  dismiss.addEventListener("click", () => {
+    journalRecallDismissed = true;
+    box.classList.add("hidden");
+    box.innerHTML = "";
+  });
+  box.append(btn, dismiss);
+}
+/* Chapter-end bridge: true-only. A hinge word counts
+   only as its exact standalone form in this chapter
+   ("Spirit" case-true); a Foundations link counts
+   only where a worksheet question truly cites this
+   chapter. One quiet link at most. */
+function chapterBridgeTarget(texts) {
+  for (const item of hingeWords()) {
+    for (let vi = 0; vi < texts.length; vi++) {
+      const hit = standaloneTokens(texts[vi] || "")
+        .some(tok => item.word === "Spirit"
+          ? tok === "Spirit"
+          : base(tok) === item.word.toLowerCase());
+      if (hit) return { kind: "hinge", item, verse: vi + 1 };
+    }
+  }
+  const sheets = (window.RADAR_FOUNDATIONS &&
+    window.RADAR_FOUNDATIONS.worksheets) || [];
+  const bookName = BOOKMETA[bookIdx].name;
+  for (const sheet of sheets) {
+    const linked = (sheet.questions || []).some(q =>
+      q.ref && q.ref.book === bookName && q.ref.ch === chapter);
+    if (linked) return { kind: "foundation", sheet };
+  }
+  return null;
+}
+function paintChapterBridge(texts) {
+  const box = $("chapterBridge");
+  if (!box) return;
+  box.innerHTML = "";
+  const target = texts && texts.length
+    ? chapterBridgeTarget(texts) : null;
+  box.classList.toggle("hidden", !target);
+  if (!target) return;
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "btn chapter-bridge-btn";
+  if (target.kind === "hinge") {
+    const sid = hingeStrongs(target.item);
+    btn.textContent = "Dig deeper: " + target.item.word +
+      (sid ? " (" + sid + ")" : "") + " →";
+    btn.setAttribute("aria-label", "Dig deeper: " +
+      target.item.word + ", a hinge word in this chapter" +
+      " at verse " + target.verse + ". Open its deep dive.");
+    const origin = [bookIdx, chapter, target.verse];
+    btn.addEventListener("click", () =>
+      openHingeDive(target.item, origin));
+  } else {
+    btn.textContent = "Dig deeper: Personal Foundations #" +
+      target.sheet.n + " — " + target.sheet.title + " →";
+    btn.setAttribute("aria-label", "Dig deeper: Personal " +
+      "Foundations number " + target.sheet.n + ", " +
+      target.sheet.title + ", which studies this chapter.");
+    btn.addEventListener("click", () => {
+      showView("foundations");
+      openWorksheet(target.sheet.id);
+    });
+  }
+  box.appendChild(btn);
+}
+function wordShareText(node) {
+  const ref = refText(studyOrigin);
+  if (node.type !== "entry") {
+    return '"' + node.word + '": not yet traced — ' +
+      ref + " (BSB)";
+  }
+  const e = byId[node.id];
+  const numbers = parseStrongsNumbers(e.strongs);
+  const lemma = e.orig || e.label;
+  const plain = plainSenseText(e.meaning, e.forms, e.strongs);
+  return '"' + e.label + '" (' + lemma +
+    (numbers.length ? " / " + numbers.join(", ") : "") +
+    "): " + plain + " — " + ref + " (BSB)";
+}
 
 /* Plain sense, short form for a jot line: first sentence,
    quiet case, capped so the journal line stays one line. */
@@ -4881,6 +5163,19 @@ function renderPanel() {
     }
   });
   foot.appendChild(saveRow);
+  /* Gentle engagement v84: Share beside Save — Save
+     stays the sole primary footer action, Share is
+     the quiet second. Exact word snippet format;
+     clipboard fallback honest. */
+  const shareBtn = document.createElement("button");
+  shareBtn.type = "button";
+  shareBtn.className = "btn bridge-btn share-btn";
+  shareBtn.textContent = "Share";
+  shareBtn.setAttribute("aria-label",
+    "Share this word insight");
+  shareBtn.addEventListener("click", () =>
+    shareTextSnippet(wordShareText(node), shareBtn));
+  foot.appendChild(shareBtn);
   /* Seamless journal v55: quiet Note line under Save —
      capture without leaving the sheet or the verse. */
   foot.appendChild(buildSheetCapture());
@@ -7303,6 +7598,9 @@ function renderJournal() {
   }
   const state = journalState();
   const allEntries = state.entries;
+  if (typeof paintJournalRecall === "function") {
+    paintJournalRecall(allEntries);
+  }
   const entries = allEntries.filter(e => journalEntryMatches(e, journalFilter));
   if (els.journalFilterStatus) {
     els.journalFilterStatus.textContent = journalFilter
@@ -7408,6 +7706,7 @@ function renderJournal() {
   entries.slice().reverse().forEach((entry, i) => {
     const div = document.createElement("div");
     div.className = "journal-entry";
+    div.dataset.entryId = entry.id;
     const head = document.createElement("button");
     head.type = "button";
     head.className = "fold-head";
@@ -8025,6 +8324,28 @@ function renderPlans() {
   const doneSet = new Set(rec.done);
   const nextDay = nextUndoneDay(rec, activeDef.days);
   const calDay = calendarDay(rec);
+
+  /* Gentle engagement v84: cumulative progress under
+     Next portion — total portions read with a thin
+     bar, celebrating what is done, never consecutive
+     days and never what is owed. */
+  if ($("planProgressText")) {
+    $("planProgressText").textContent = doneSet.size +
+      " of " + activeDef.days + " portions read";
+  }
+  if ($("planProgressTrack")) {
+    const track = $("planProgressTrack");
+    track.setAttribute("aria-valuemax", String(activeDef.days));
+    track.setAttribute("aria-valuenow", String(doneSet.size));
+    track.setAttribute("aria-valuetext", doneSet.size +
+      " of " + activeDef.days + " portions read");
+  }
+  if ($("planProgressFill")) {
+    $("planProgressFill").style.width =
+      (activeDef.days
+        ? Math.round(doneSet.size / activeDef.days * 100)
+        : 0) + "%";
+  }
 
   /* plan picker: every plan, progress in words, ✓ on the one in use */
   els.planPicker.innerHTML = "";
@@ -9730,7 +10051,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-install-polish-v83";
+const OFFLINE_CACHE = "radar-gentle-engagement-v84";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

@@ -1282,8 +1282,25 @@ Library live in the household version.
     stands in plain sight. Backup summary tightened
     to one sentence. No new files; Download All
     stays 126 files, about 25 MB.
-75. GitHub Pages live; test on a real phone
-76. Android wrapper (APK), signed, direct share
+75. Gentle engagement v84 (Dec 24, 2026; Joshua 1:46 PM
+    five streak-free hooks). Today's hinge word rotates
+    by calendar date through the 20 doctrine hinge
+    words, one quiet line under Continue on Study,
+    tapping opens its deep dive. From Your Journal
+    recall surfaces one entry 7+ days old above past
+    entries, dismissible for the session. Reading Plans
+    shows cumulative portions read with a thin bar
+    under Next portion — total progress, never
+    consecutive days. Chapter end gains one Dig deeper
+    bridge only where the chapter truly holds a hinge
+    word or a Personal Foundations link. Verse pill
+    and deep-dive footer gain native Share with exact
+    snippet formats and honest clipboard fallback;
+    Save to Journal stays the sole primary footer
+    action. No new files; Download All stays 126
+    files, about 25 MB.
+76. GitHub Pages live; test on a real phone
+77. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.

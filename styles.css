@@ -1862,3 +1862,28 @@ html[data-dive-mode="heavy"] .panel-body .drawer-head{
 
 /* Small honesty lines v81: blank BSB verse numbers say so. */
 .blank-verse-note{color:var(--muted); font-style:italic}
+
+/* Gentle engagement v84: hinge hook, journal recall,
+   cumulative plan progress, chapter-end bridge, Share.
+   Quiet lines only; targets at least 48px; progress is
+   words plus a thin bar, never color alone. */
+.hinge-hook{margin:0 0 16px}
+.hinge-hook-btn{width:100%; min-height:52px; text-align:left;
+  justify-content:flex-start; line-height:1.45}
+.journal-recall{display:flex; align-items:stretch; gap:8px;
+  margin:0 0 14px}
+.journal-recall-btn{flex:1; min-height:52px; text-align:left;
+  justify-content:flex-start; line-height:1.45;
+  overflow-wrap:break-word}
+.journal-recall-dismiss{min-height:52px; min-width:52px}
+.plan-progress{margin:12px 0 4px}
+.plan-progress-text{color:var(--muted); margin:0 0 6px}
+.plan-progress-track{height:6px; border-radius:999px;
+  background:var(--chip); border:1px solid var(--border);
+  overflow:hidden}
+.plan-progress-fill{height:100%; width:0; background:var(--accent);
+  border-radius:999px}
+.chapter-bridge{margin:18px 0 4px}
+.chapter-bridge-btn{min-height:52px; text-align:left;
+  justify-content:flex-start; line-height:1.45}
+.panel-bridges .share-btn{min-height:52px; min-width:48px}

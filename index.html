@@ -211,7 +211,7 @@
           only — context gives the meaning; debated roots are
           omitted or marked uncertain.</p>
       </div>
-        <p class="aa-version">Radar for Truth — install polish v83</p>
+        <p class="aa-version">Radar for Truth — gentle engagement v84</p>
       </details>
     </div>
   </div>
@@ -307,6 +307,11 @@
 
     <div id="portionBar" class="portion-bar hidden"></div>
 
+    <!-- Gentle engagement v84: one quiet chapter-end
+         bridge, only when this chapter truly holds a
+         hinge word or a Foundations link. -->
+    <div id="chapterBridge" class="chapter-bridge hidden"></div>
+
     <!-- Seamless journal v55: capture without leaving.
          One quiet note line at the chapter's end; saving
          appends to today's journal entry with this chapter
@@ -343,6 +348,12 @@
         <button id="continueStudyDismiss" class="btn continue-study-dismiss" type="button"
           aria-label="Dismiss the continue line">✕</button>
       </div>
+      <!-- Gentle engagement v84: Continue (personal,
+           most-used) first, then today's hinge word —
+           one quiet line each, no streaks, no guilt. -->
+      <div id="hingeHook" class="hinge-hook hidden">
+        <button id="hingeHookBtn" class="btn hinge-hook-btn" type="button"></button>
+      </div>
       <div class="study-dashboard">
         <button class="study-card" type="button" data-study-open="topics">
           <strong>Topics</strong>
@@ -375,6 +386,16 @@
       <h2 id="planNextHeading">Next portion</h2>
       <p id="planNextRange" class="plan-range"></p>
       <p id="planNextNote" class="note"></p>
+      <!-- Gentle engagement v84: cumulative progress —
+           total portions read, never consecutive days. -->
+      <div id="planProgress" class="plan-progress">
+        <p id="planProgressText" class="plan-progress-text"></p>
+        <div id="planProgressTrack" class="plan-progress-track"
+          role="progressbar" aria-label="Portions read in this plan"
+          aria-valuemin="0" aria-valuemax="365" aria-valuenow="0">
+          <div id="planProgressFill" class="plan-progress-fill"></div>
+        </div>
+      </div>
       <div class="chapter-nav">
         <button id="planReadBtn" class="btn primary picker-btn" type="button">Read this portion</button>
         <button id="planDoneBtn" class="btn picker-btn" type="button">✓ Mark this portion done</button>
@@ -566,6 +587,10 @@
       </div>
       <p id="journalFilterStatus" class="note" role="status"></p>
     </div>
+    <!-- Gentle engagement v84: one quiet recall card
+         above past entries, only for an entry 7+ days
+         old; dismissible for the session. -->
+    <div id="journalRecall" class="journal-recall hidden"></div>
     <div id="journalList"></div>
     <button class="btn help-link" type="button" data-help-link>Help — how the Journal works</button>
   </section>
