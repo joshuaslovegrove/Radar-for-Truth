@@ -2018,3 +2018,16 @@ html[data-dive-mode="heavy"] .panel-body .drawer-head{
 .one-question-text{line-height:1.65; margin:0 0 8px}
 .one-question-jot{min-height:52px}
 .kid-story-question{line-height:1.65; font-weight:bold}
+
+/* Thought weaving v90: compare card + anchor pair. */
+.compare-card{margin:16px 0 4px; padding-top:12px;
+  border-top:1px solid var(--border)}
+.compare-head{color:var(--muted); font-weight:bold; margin:0 0 8px}
+.compare-grid{display:grid; grid-template-columns:1fr 1fr; gap:16px}
+@media (max-width:480px){.compare-grid{grid-template-columns:1fr}}
+.compare-word{margin:0 0 4px; line-height:1.45}
+.compare-plain{line-height:1.65; margin:0 0 4px}
+.compare-first{color:var(--muted); margin:0}
+.compare-clear{min-height:52px; margin-top:8px}
+.anchor-pair{display:grid; grid-template-columns:1fr 1fr; gap:16px}
+@media (max-width:640px){.anchor-pair{grid-template-columns:1fr}}

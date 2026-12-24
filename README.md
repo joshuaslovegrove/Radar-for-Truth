@@ -1350,8 +1350,15 @@ Library live in the household version.
     Jot an answer into the note line; Kid story cards
     carry one think question each. No new files; Download
     All stays 126 files, about 25 MB.
-81. GitHub Pages live; test on a real phone
-82. Android wrapper (APK), signed, direct share
+81. Thought weaving v90 (Dec 24, 2026; Joshua 2:10 PM).
+    Compare: pin a word in the dive sheet, tap another,
+    and the two stand side by side — label, Strong's,
+    Plain sense, first mention. Heavy doctrine detail
+    pairs its Old and New Testament anchors. The pin
+    rides the backup. No new files; Download All stays
+    126 files, about 25 MB.
+82. GitHub Pages live; test on a real phone
+83. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.

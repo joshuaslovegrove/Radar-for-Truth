@@ -1,3 +1,9 @@
+/* Thought weaving v90 (Joshua, Dec 24 2026, 2:10 PM:
+   compare — pin a word in the dive sheet, tap another,
+   and the two stand side by side (label, Strong's,
+   Plain sense, first mention); Heavy doctrine detail
+   pairs its OT and NT anchors. Pin rides the backup.
+   No new files; Download All stays 126 files, ~25 MB.) */
 /* Thought weaving v89 (Joshua, Dec 24 2026, 2:10 PM:
    one good question — a rotating plain reflection
    prompt in the dive sheet, optional, never blocking,
@@ -5276,6 +5282,94 @@ function buildOneGoodQuestion(node) {
   return wrap;
 }
 
+
+/* Thought weaving v90: compare two words. Pin one in
+   the dive sheet; the next different word dived stands
+   beside it — label, Strong's, Plain sense, first
+   mention, nothing invented. Light and Heavy; Kid
+   keeps one word at a time. The pin is a snapshot
+   under radar.comparePin, carried in the backup. */
+let comparePin = store.get("comparePin", null);
+if (!comparePin || typeof comparePin !== "object" ||
+    typeof comparePin.label !== "string") comparePin = null;
+function compareSnapshot(e) {
+  return { id: e.id, label: e.label,
+    strongs: parseStrongsNumbers(e.strongs).join(", "),
+    plain: plainSenseText(e.meaning, e.forms, e.strongs),
+    first: (e.first && !e.compoundOnly) ? e.first.slice() : null,
+    count: e.count || null };
+}
+function compareColumn(title, snap) {
+  const col = document.createElement("div");
+  col.className = "compare-col";
+  const h = document.createElement("h4");
+  h.className = "compare-word";
+  h.textContent = snap.label +
+    (snap.strongs ? " (" + snap.strongs + ")" : "");
+  const plain = document.createElement("p");
+  plain.className = "compare-plain";
+  plain.textContent = snap.plain || "";
+  col.append(h, plain);
+  if (snap.first) {
+    const first = document.createElement("p");
+    first.className = "compare-first";
+    first.textContent = "★ First: " + refText(snap.first) +
+      (snap.count ? " · " +
+        Number(snap.count).toLocaleString("en-US") + "×" : "");
+    col.appendChild(first);
+  }
+  col.setAttribute("aria-label", title + ": " + snap.label);
+  return col;
+}
+function buildCompareCard(node) {
+  if (diveMode === "kid" || !comparePin ||
+      node.type !== "entry" || comparePin.id === node.id) {
+    return null;
+  }
+  const e = byId[node.id];
+  if (!e) return null;
+  const card = document.createElement("div");
+  card.className = "compare-card";
+  const head = document.createElement("p");
+  head.className = "compare-head";
+  head.textContent = "Side by side";
+  const grid = document.createElement("div");
+  grid.className = "compare-grid";
+  grid.append(compareColumn("Pinned word", comparePin),
+    compareColumn("This word", compareSnapshot(e)));
+  const clear = document.createElement("button");
+  clear.type = "button";
+  clear.className = "btn compare-clear";
+  clear.textContent = "Clear compare pin";
+  clear.addEventListener("click", () => {
+    comparePin = null;
+    store.set("comparePin", null);
+    renderPanel();
+  });
+  card.append(head, grid, clear);
+  return card;
+}
+function buildCompareButton(node) {
+  if (diveMode === "kid" || node.type !== "entry") return null;
+  const e = byId[node.id];
+  if (!e) return null;
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "btn bridge-btn compare-btn";
+  const pinned = comparePin && comparePin.id === node.id;
+  btn.textContent = pinned ? "Pinned for compare ✓" : "Compare";
+  btn.setAttribute("aria-pressed", pinned ? "true" : "false");
+  btn.setAttribute("aria-label", pinned
+    ? e.label + " is pinned — tap another word to stand beside it, or tap to unpin"
+    : "Pin " + e.label + " to compare with the next word you tap");
+  btn.addEventListener("click", () => {
+    comparePin = pinned ? null : compareSnapshot(e);
+    store.set("comparePin", comparePin);
+    renderPanel();
+  });
+  return btn;
+}
+
 /* ---------- study tree ---------- */
 let studyStack = [];
 let studyOrigin = null; /* [bookIdx, ch, v] */
@@ -5764,6 +5858,12 @@ function renderPanel() {
   shareBtn.addEventListener("click", () =>
     shareTextSnippet(wordShareText(node), shareBtn));
   foot.appendChild(shareBtn);
+  /* Thought weaving v90: compare pin beside Share;
+     the side-by-side card stands above the foot. */
+  const compareBtn = buildCompareButton(node);
+  if (compareBtn) foot.appendChild(compareBtn);
+  const compareCard = buildCompareCard(node);
+  if (compareCard) els.panelBody.appendChild(compareCard);
   /* Thought weaving v89: one good question above the
      note line — optional, never blocking. Hidden in a
      guided walk so walk steps stay exact. */
@@ -9397,11 +9497,27 @@ function openDoctrineWord(word, scroll, keepGridFolded) {
     () => "@" + doctrineRefLabel(item.first) + " — " + item.word +
       (numbers.length ? " (" + numbers.join(", ") + ")" : "") +
       ": " + plainShort(item.def));
-  detail.append(h, def, jot, root, doctrineChips, first, firstRead, otHead,
-    doctrineAnchor(item.ot, "Study — the word " + word, backToWord),
-    ntHead,
-    doctrineAnchor(item.nt, "Study — the word " + word, backToWord),
-    echo);
+  detail.append(h, def, jot, root, doctrineChips, first, firstRead);
+  /* Thought weaving v90: Heavy pairs the OT and NT
+     anchors side by side so the eye can hold both;
+     Light and Kid keep the calm single column. */
+  const otBlock = document.createElement("div");
+  otBlock.className = "anchor-col";
+  otBlock.append(otHead,
+    doctrineAnchor(item.ot, "Study — the word " + word, backToWord));
+  const ntBlock = document.createElement("div");
+  ntBlock.className = "anchor-col";
+  ntBlock.append(ntHead,
+    doctrineAnchor(item.nt, "Study — the word " + word, backToWord));
+  if (diveMode === "heavy") {
+    const pair = document.createElement("div");
+    pair.className = "anchor-pair";
+    pair.append(otBlock, ntBlock);
+    detail.appendChild(pair);
+  } else {
+    detail.append(otBlock, ntBlock);
+  }
+  detail.appendChild(echo);
   /* Zero dead ends v63: sequential Next beneath the word
      card, in hinge-list order; the twentieth ends
      honestly, back to Study. The grid fold stays as the
@@ -10493,6 +10609,12 @@ function validateBackupData(data) {
         data[k] < 0)) return bad("settings");
   }
   if ("hints" in data && !plain(data.hints)) return bad("settings");
+  /* Thought weaving v90: compare pin rides the backup. */
+  if ("comparePin" in data && data.comparePin !== null &&
+      (!plain(data.comparePin) ||
+       typeof data.comparePin.label !== "string")) {
+    return bad("settings");
+  }
   /* Thought weaving v87: saved-return dismissal rides
      the backup, validated like every setting. */
   if ("savedWordReturn" in data &&
@@ -10739,7 +10861,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-one-good-question-v89";
+const OFFLINE_CACHE = "radar-compare-words-v90";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
