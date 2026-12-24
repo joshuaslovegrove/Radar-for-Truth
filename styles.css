@@ -1195,6 +1195,9 @@ main{padding:12px 10px 40px}
   letter-spacing:.06em; text-transform:uppercase;
 }
 .walk-card h3{margin:4px 0 8px; font-size:1.25em}
+.walk-other-label{margin:16px 0 8px; color:var(--muted); line-height:1.45}
+.walk-other{display:flex; flex-direction:column; gap:8px}
+.walk-other .btn{width:100%; min-height:52px; text-align:left; font-weight:bold}
 .quick-reference{margin:8px 0 6px; padding-left:1.35em; line-height:1.6}
 .quick-reference li{margin-bottom:10px}
 .walk-coach{

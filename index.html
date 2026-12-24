@@ -118,7 +118,7 @@
       </div>
       </div>
       <p class="aa-label">Help</p>
-      <button id="howtoBtn" class="btn aa-full" type="button">How to Use — 60-Second Study Walk</button>
+      <button id="howtoBtn" class="btn aa-full" type="button">How to Use — modes &amp; guided walks</button>
       <details class="sources-details" id="sourcesDetails">
         <summary>Sources &amp; Attribution</summary>
       <div class="about-body credits-body">
@@ -178,7 +178,7 @@
           only — context gives the meaning; debated roots are
           omitted or marked uncertain.</p>
       </div>
-        <p class="aa-version">Radar for Truth — kid stories v71</p>
+        <p class="aa-version">Radar for Truth — mode walks v72</p>
       </details>
     </div>
   </div>
@@ -533,21 +533,37 @@
   <section id="view-howto" class="view hidden">
     <div class="card howto">
       <h2>How to Use</h2>
+      <!-- Mode walks v72 (Joshua, Dec 24 2026, 11:54 AM:
+           "I would like the modes in help menu. And each
+           get there own guided walk"): the Kid / Light /
+           Heavy switcher lives here at the top of Help,
+           one state with Settings (radar.diveMode) — the
+           two controls can never disagree. Each mode has
+           its own guided walk; the current mode's walk is
+           offered first, the other two quiet beneath. -->
+      <p class="aa-label" id="helpDiveModeLabel">Deep dive mode</p>
+      <div class="aa-row dive-mode-row" role="group" aria-labelledby="helpDiveModeLabel">
+        <button id="helpDiveModeKid" class="btn aa-third" type="button" aria-pressed="false" aria-label="Deep dive mode: Kid">Kid</button>
+        <button id="helpDiveModeLight" class="btn aa-third" type="button" aria-pressed="true" aria-label="Deep dive mode: Light">Light</button>
+        <button id="helpDiveModeHeavy" class="btn aa-third" type="button" aria-pressed="false" aria-label="Deep dive mode: Heavy">Heavy</button>
+      </div>
+      <p class="aa-note" id="helpDiveModeNote">Light: Plain sense first, deeper drawers on tap.</p>
       <div class="walk-card">
-        <p class="walk-kicker">Guided walk</p>
-        <h3>60-Second Study Walk</h3>
-        <p class="try-line">Start at Genesis 1:1. Tap
-          <strong>created</strong>, open <strong>Scripture
-          Threads</strong>, branch to a related verse, then
+        <p class="walk-kicker" id="walkKicker">Guided walk — Light mode</p>
+        <h3 id="walkTitle">60-Second Study Walk</h3>
+        <p class="try-line" id="walkDesc">Start at Genesis 1:1. Tap
+          <strong>created</strong>, open <strong>Root &amp;
+          Lexicon</strong>, then <strong>Scripture
+          Threads</strong>, follow a related verse, and
           <strong>Save to Journal</strong>. Exit anytime;
-          your place is restored. Then try
-          <strong>▶ Listen</strong> right of <strong>Next</strong>
-          to hear it read aloud.</p>
-        <button id="walkStart" class="btn primary try-btn" type="button">Start the 60-Second Study Walk</button>
+          your place is restored.</p>
+        <button id="walkStart" class="btn primary try-btn" type="button">Start the Light walk</button>
+        <p class="walk-other-label">Other walks — tapping one switches mode and starts it:</p>
+        <div id="walkOther" class="walk-other"></div>
       </div>
       <h3>Quick reference</h3>
       <ol class="quick-reference">
-        <li>Tap any word for its Hebrew or Greek root; Plain sense comes first, and the two drawers hold the deeper study. Study marks live in <strong>Settings</strong>. Tap <strong>▶ Listen</strong> to hear the chapter read aloud; tap a verse number to start there.</li>
+        <li>Tap any word for its Hebrew or Greek root. <strong>Deep dive mode</strong> — Kid, Light, or Heavy, switchable above or in <strong>Settings</strong> — sets how deep the dive goes; the BSB words never change. Tap <strong>▶ Listen</strong> to hear the chapter read aloud; tap a verse number to start there.</li>
         <li>Save a word or trail to the Journal, or write a note right in the dive sheet or at a chapter's end; typed references like John 3:16 become tappable @ chips when you save.</li>
         <li>Search a word, phrase, reference, or Strong's number like H2617 to see every verse.</li>
         <li>Study holds Topics, plans, Doctrine, and Foundations; <strong>Settings</strong> holds display, offline download, backup, and sources.</li>

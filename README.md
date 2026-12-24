@@ -1080,8 +1080,22 @@ Library live in the household version.
     frightening for Kid mode. 1 new lazy shard;
     Download All manifest grows to 125 files, about
     25 MB.
-63. GitHub Pages live; test on a real phone
-64. Android wrapper (APK), signed, direct share
+63. Mode walks v72 (Dec 24, 2026, Joshua: "I would
+    like the modes in help menu. And each get there
+    own guided walk"). Help gains the Kid / Light /
+    Heavy switcher at top — one state with Settings,
+    never disagreeing — and each mode its own guided
+    walk from Genesis 1:1: Kid (What it means, story
+    card with its retelling label taught, star Path,
+    Listen), Light (60-Second Study Walk retuned:
+    Plain sense, Root & Lexicon, Scripture Threads,
+    related verse, Save), Heavy (everything open,
+    labeled sources taught, see-all lemma list,
+    Save). Current mode's walk offered first, the
+    other two quiet beneath. No new data files;
+    Download All stays 125 files, about 25 MB.
+64. GitHub Pages live; test on a real phone
+65. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.
