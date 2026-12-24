@@ -1,3 +1,24 @@
+/* Heavy enrich v70 (Joshua, Dec 24 2026, 11:18 AM
+   modes, stage 3 of 4): public-domain depth for
+   Heavy mode only. Root & Lexicon gains Gesenius
+   (Tregelles tr. 1847, public domain; short extracts
+   via Real Bible Translation Project, CC BY 4.0,
+   labeled unchecked) for Hebrew numbers and Thayer
+   (1889, public domain) sense excerpts for Greek,
+   keyed by Strong's number; an ISBE original-edition
+   (1915, public domain) subset entry by label, dated
+   label required; and Josephus (Whiston 1737) /
+   Philo (Yonge 1854-55) context lines matched by
+   label and book. Scripture Threads gains commentary
+   excerpts for the origin verse — Jamieson-Fausset-
+   Brown (1871) and Matthew Henry Complete
+   (1706-1721), both public domain via CrossWire/
+   CCEL — labeled commentary, never Scripture, with
+   the note's own first verse named. Henry's Concise
+   was skipped: its abridgement's public-domain
+   status could not be verified. All lazy shards;
+   a missing excerpt shows nothing. Download All
+   grows to 124 files, about 25 MB. */
 /* Light enrich v69 (Joshua, Dec 24 2026, 11:18 AM
    modes, stage 2 of 4): public-domain enrichment for
    Light (and Heavy, whose drawers stand open). Root &
@@ -4674,6 +4695,9 @@ function appendMeaningBlock(parent, opts) {
     /* Light enrich v69: Easton + Smith dictionary
        entries for this English label, inside the drawer */
     if (opts.label) appendDictionaryEntries(drawer, opts.label, opts.forms);
+    /* Heavy enrich v70: Gesenius/Thayer, ISBE, context */
+    if (opts.label) appendHeavyLexicon(drawer, opts.label,
+      opts.forms, opts.strongs, opts.origin);
     rootPictureTexts(opts.strongs).forEach((text, i) => {
       const rp = document.createElement("p");
       rp.className = "root-picture";
@@ -4906,6 +4930,146 @@ function appendTreasury(thread, origin, forms) {
       "check the connection; verses already opened stay " +
       "available offline.";
     slot.appendChild(p);
+  });
+}
+
+/* Heavy enrich v70 machinery: one sanity-checked
+   lazy-shard loader for every Heavy source. */
+function ensureShardData(file, key) {
+  const held = window[key];
+  if (held && typeof held === "object" && Object.keys(held).length) {
+    return Promise.resolve(held);
+  }
+  if (held) delete window[key];
+  return loadShard(file).then(() => {
+    const data = window[key];
+    if (!data || typeof data !== "object" || !Object.keys(data).length) {
+      delete window[key];
+      forgetShard(file);
+      throw new Error("empty or damaged shard file: " + file);
+    }
+    shardRetry.delete(file);
+    return data;
+  });
+}
+function heavyBlock(slot, label, text, note) {
+  const head = document.createElement("p");
+  head.className = "heavy-label";
+  head.textContent = label;
+  const body = document.createElement("p");
+  body.className = "heavy-entry";
+  body.textContent = text;
+  slot.append(head, body);
+  if (note) {
+    const n = document.createElement("p");
+    n.className = "heavy-note";
+    n.textContent = note;
+    slot.appendChild(n);
+  }
+}
+function appendHeavyLexicon(drawer, label, forms, strongs, origin) {
+  if (diveMode !== "heavy") return;
+  const slot = document.createElement("div");
+  slot.className = "heavy-slot";
+  drawer.appendChild(slot);
+  parseStrongsNumbers(strongs).forEach(num => {
+    const hebrew = num[0] === "H";
+    const n = Number(num.slice(1));
+    const suffix = hebrew
+      ? (n <= 3000 ? "h1" : n <= 6000 ? "h2" : "h3")
+      : (n <= 3000 ? "g1" : "g2");
+    const file = "data/" + (hebrew ? "gesenius-" : "thayer-") +
+      suffix + ".js";
+    const key = (hebrew ? "RADAR_GESENIUS_" : "RADAR_THAYER_") +
+      suffix.toUpperCase();
+    ensureShardData(file, key).then(data => {
+      if (!data[num]) return; /* honest absence */
+      heavyBlock(slot,
+        (hebrew
+          ? "Gesenius Hebrew Lexicon (1847) — " + num + ", short extract"
+          : "Thayer's Greek Lexicon (1889) — " + num + ", sense excerpt"),
+        data[num],
+        hebrew
+          ? "Public domain lexicon; extract via Real Bible " +
+            "Translation Project (CC BY 4.0), not proofread — " +
+            "hold it beside BDB, not above it."
+          : "Public domain lexicon excerpt, shortened — " +
+            "context picks the sense in each verse.");
+    }).catch(() => {});
+  });
+  /* ISBE 1915 subset, by English label */
+  ensureShardData("data/isbe.js", "RADAR_ISBE").then(data => {
+    for (const k of dictCandidates(label, forms)) {
+      if (data[k]) {
+        heavyBlock(slot,
+          "ISBE (1915) — “" + k + "”, opening, dated scholarship",
+          data[k],
+          "International Standard Bible Encyclopedia, original " +
+          "edition (1915, public domain), subset only. Dated " +
+          "background, not Scripture.");
+        break;
+      }
+    }
+  }).catch(() => {});
+  /* Josephus / Philo context, by label and book */
+  ensureShardData("data/heavy-context.js", "RADAR_HEAVY_CONTEXT")
+    .then(lines => {
+      const wanted = dictCandidates(label, forms);
+      (Array.isArray(lines) ? lines : []).forEach(entry => {
+        if (!wanted.includes(dictNormalize(entry.label))) return;
+        if (origin && entry.books && !entry.books.includes(origin[0])) return;
+        heavyBlock(slot,
+          entry.src + " — " + entry.cite + " (ancient context)",
+          entry.line,
+          "Plain summary written for this app from the public " +
+          "domain translation; background, not Scripture.");
+      });
+    }).catch(() => {});
+}
+const JFB_GROUPS = [[0,4],[5,10],[11,16],[17,21],[22,38],[39,43],[44,56],[57,65]];
+function commentaryLookup(data, origin) {
+  /* exact verse, else nearest preceding note in the
+     chapter; at a chapter head whose first note sits
+     a verse or two in (book introductions were
+     dropped from the excerpts), the first following
+     note answers — labeled with its own true verse. */
+  let best = null, first = null;
+  Object.keys(data).forEach(k => {
+    const parts = k.split(".").map(Number);
+    if (parts[0] !== origin[0] || parts[1] !== origin[1]) return;
+    if (parts[2] <= origin[2] && (!best || parts[2] > best.v)) {
+      best = { v: parts[2], text: data[k] };
+    }
+    if (!first || parts[2] < first.v) {
+      first = { v: parts[2], text: data[k] };
+    }
+  });
+  return best || first;
+}
+function appendCommentary(thread, origin) {
+  if (diveMode !== "heavy" || !origin) return;
+  const slot = document.createElement("div");
+  slot.className = "commentary-slot";
+  thread.appendChild(slot);
+  const gi = JFB_GROUPS.findIndex(g => origin[0] >= g[0] && origin[0] <= g[1]);
+  const sources = [
+    { file: "data/jfb-" + (gi + 1) + ".js", key: "RADAR_JFB_" + (gi + 1),
+      name: "Jamieson-Fausset-Brown Commentary (1871)" },
+    { file: "data/henry-" + (origin[0] <= 38 ? "ot" : "nt") + ".js",
+      key: "RADAR_HENRY_" + (origin[0] <= 38 ? "OT" : "NT"),
+      name: "Matthew Henry's Complete Commentary (1706–1721)" }
+  ];
+  sources.forEach(src => {
+    ensureShardData(src.file, src.key).then(data => {
+      const hit = commentaryLookup(data, origin);
+      if (!hit) return;
+      heavyBlock(slot,
+        src.name + " — on " +
+          refText([origin[0], origin[1], hit.v]) + ", excerpt",
+        hit.text,
+        "Commentary, not Scripture. Public domain, shortened; " +
+        "the note may cover a range of verses.");
+    }).catch(() => {});
   });
 }
 
@@ -5329,7 +5493,7 @@ function renderEntry(e) {
   const heavy = diveMode === "heavy";
   const meaningBlock = document.createElement("div");
   appendMeaningBlock(meaningBlock, {
-    sheet: true, label: e.label,
+    sheet: true, label: e.label, origin: studyOrigin,
     meaning: e.meaning, forms: e.forms, strongs: e.strongs,
     /* Heavy: badges + count basis stand visible above
        the drawers instead of inside Root & Lexicon */
@@ -5432,6 +5596,9 @@ function renderEntry(e) {
   note.className = "note";
   note.textContent = "CLEAR returns to " + refText(studyOrigin) + ", the exact verse you started from.";
   echoes.appendChild(note);
+  /* Heavy enrich v70: commentary excerpts for the
+     origin verse (Heavy only, inside the function) */
+  appendCommentary(thread, studyOrigin);
   /* Light enrich v69: Treasury see-also for the
      origin verse, above the see-all pill */
   appendTreasury(thread, studyOrigin, e.forms);
@@ -8573,7 +8740,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-light-enrich-v69";
+const OFFLINE_CACHE = "radar-heavy-enrich-v70";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
@@ -8596,7 +8763,15 @@ function offlineFileList() {
     "data/smith-ad.js", "data/smith-ek.js",
     "data/smith-lr.js", "data/smith-sz.js",
     "data/tsk-ot1.js", "data/tsk-ot2.js",
-    "data/tsk-nt1.js", "data/tsk-nt2.js"
+    "data/tsk-nt1.js", "data/tsk-nt2.js",
+    /* Heavy enrich v70 shards */
+    "data/gesenius-h1.js", "data/gesenius-h2.js",
+    "data/gesenius-h3.js", "data/thayer-g1.js",
+    "data/thayer-g2.js", "data/jfb-1.js", "data/jfb-2.js",
+    "data/jfb-3.js", "data/jfb-4.js", "data/jfb-5.js",
+    "data/jfb-6.js", "data/jfb-7.js", "data/jfb-8.js",
+    "data/henry-ot.js", "data/henry-nt.js",
+    "data/isbe.js", "data/heavy-context.js"
   ];
   BOOKMETA.forEach(b => files.push("data/books/" + b.slug + ".js"));
   return files;
@@ -8645,11 +8820,11 @@ function setupDownloadAll() {
       btn.textContent = "Download All for Offline";
       say(kept + " of " + total + " files are already kept " +
         "on this device. One tap keeps the rest — about " +
-        "18 MB in all. Wi-Fi is best.");
+        "25 MB in all. Wi-Fi is best.");
     } else {
       btn.textContent = "Download All for Offline";
       say("One tap keeps all " + total + " files — about " +
-        "18 MB in all. Wi-Fi is best.");
+        "25 MB in all. Wi-Fi is best.");
     }
   }
   /* Hardened v49: ask the browser to keep the offline files

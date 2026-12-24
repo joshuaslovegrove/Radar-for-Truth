@@ -1,4 +1,11 @@
-/* Radar for Truth — offline cache, light enrich v69
+/* Radar for Truth — offline cache, heavy enrich v70
+   (Joshua, Dec 24 2026, 11:18 AM modes; stage 3:
+   Gesenius/Thayer excerpts, JFB + Matthew Henry
+   commentary excerpts, ISBE 1915 subset, Josephus/
+   Philo context — Heavy mode only, 17 new lazy
+   shards. Download All manifest grows to 124 files,
+   about 25 MB.) */
+/* Light enrich v69
    (Joshua, Dec 24 2026, 11:18 AM modes; stage 2:
    Easton 1897 + Smith 1884 dictionary entries in
    Root & Lexicon, Treasury of Scripture Knowledge
@@ -372,7 +379,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-light-enrich-v69";
+const CACHE = "radar-heavy-enrich-v70";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest

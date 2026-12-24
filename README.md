@@ -92,8 +92,8 @@ with it will anchor them. Especially in this modern world.
   the traced layers, the word index, and the Strong's-number
   verse lists are kept once opened. A book never opened
   needs a connection the first time. The Settings menu
-  carries one "Download All for Offline" button: all 107
-  files (66 books and every layer, about 18 MB) kept in one
+  carries one "Download All for Offline" button: all 124
+  files (66 books and every layer, about 25 MB) kept in one
   tap, with plain progress and a re-check that counts what
   the cache really holds. Download All asks the browser for
   persistent storage so the files are not evicted under
@@ -1048,8 +1048,24 @@ Library live in the household version.
     entry shows nothing. Kid mode shows none of it.
     12 new files; Download All manifest grows to 107
     files, about 18 MB.
-61. GitHub Pages live; test on a real phone
-62. Android wrapper (APK), signed, direct share
+61. Heavy enrich v70 (Dec 24, 2026, modes stage 3 of
+    4). Public-domain depth for Heavy mode only:
+    Gesenius (Tregelles tr. 1847) short extracts via
+    Real Bible Translation Project (CC BY 4.0, labeled
+    unchecked) and Thayer (1889) sense excerpts keyed
+    by Strong's number; ISBE original edition (1915)
+    subset by label, dated label required; Josephus
+    (Whiston 1737) / Philo (Yonge 1854-55) context
+    lines by label and book; Jamieson-Fausset-Brown
+    (1871) and Matthew Henry Complete (1706-1721)
+    commentary excerpts for the origin verse, labeled
+    commentary never Scripture. Henry's Concise
+    skipped — its abridgement's public-domain status
+    could not be verified. 17 new lazy shards;
+    Download All manifest grows to 124 files, about
+    25 MB.
+62. GitHub Pages live; test on a real phone
+63. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.

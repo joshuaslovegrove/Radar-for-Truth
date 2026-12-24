@@ -1654,3 +1654,9 @@ html[data-dive-mode="kid"] .panel-body .plain-sense{font-size:1.3em}
 .dict-entry{margin-top:4px}
 .dict-note{color:var(--muted); font-size:.9em; margin-top:4px}
 .tsk-head{margin-top:16px}
+
+/* Heavy enrich v70: lexicon excerpts, commentary,
+   ISBE, and ancient context — Heavy mode only. */
+.heavy-label{font-weight:bold; margin-top:16px}
+.heavy-entry{margin-top:4px}
+.heavy-note{color:var(--muted); font-size:.9em; margin-top:4px}

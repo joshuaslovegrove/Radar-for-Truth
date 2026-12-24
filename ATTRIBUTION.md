@@ -84,3 +84,28 @@
   (https://www.openbible.info/labs/cross-references/). Top six
   references per verse shown; verse text resolved from the
   bundled BSB at runtime.
+
+- **Heavy lexicons (v70):** Gesenius' Hebrew Lexicon, Wilhelm
+  Gesenius, English translation by Samuel Prideaux Tregelles
+  (1847), public domain; short extracts via the Real Bible
+  Translation Project (realbible.tech), CC BY 4.0, labeled
+  unchecked in the app. Thayer's Greek-English Lexicon, Joseph
+  Henry Thayer (1889), public domain; Every Promise edition,
+  CC0. Excerpts only, keyed by Strong's number.
+- **Commentary (v70):** Jamieson-Fausset-Brown, *Commentary
+  Critical and Explanatory on the Whole Bible* (1871), public
+  domain; Matthew Henry, *Complete Commentary* (1706–1721),
+  public domain. Digitized via CrossWire SWORD modules from
+  CCEL texts. Shown as labeled commentary excerpts, never
+  Scripture. Henry's Concise Commentary was not used: the
+  abridgement's public-domain status could not be verified.
+- **ISBE (v70):** *International Standard Bible Encyclopedia*,
+  original edition edited by James Orr (1915), public domain,
+  via CrossWire SWORD. Subset of headwords only, openings
+  shortened, labeled dated scholarship. The 1979–1995 revised
+  edition is copyrighted and was not used.
+- **Ancient context (v70):** Josephus in William Whiston's
+  translation (1737) and Philo in Charles Duke Yonge's
+  translation (1854–55), both public domain. Context lines are
+  plain summaries written for this app; disputed wording is
+  labeled.
