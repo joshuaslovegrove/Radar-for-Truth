@@ -356,3 +356,32 @@ input[type="date"]:focus-visible{outline:4px solid var(--accent); outline-offset
 }
 .fold-body{padding:4px 2px 10px}
 .journal-entry .fold-head{margin:0}
+
+/* Lemma search v17 (Joshua, Dec 24 2026): the Strong's number
+   itself is a big tappable chip; the lemma view lists every
+   verse tagged with that exact Hebrew/Greek word, book-folded
+   when long. Words name everything, never color alone. */
+.strongs-row{display:flex; flex-wrap:wrap; gap:10px; margin:10px 0}
+.strongs-chip{
+  min-height:56px; font-size:1em; font-weight:bold;
+  padding:12px 20px; border:3px solid var(--accent);
+  text-decoration:underline; text-underline-offset:5px;
+}
+.lemma-title{font-size:1.5em; margin:8px 0 4px}
+.lemma-orig{font-size:1.05em; color:var(--muted); margin:4px 0}
+.lemma-counts{font-weight:bold; margin:10px 0}
+.lemma-spread{margin:10px 0; line-height:1.6}
+.lemma-verse{border-top:2px solid var(--border); padding:14px 4px}
+.lemma-ref{min-height:52px; font-size:.95em; font-weight:bold; padding:10px 18px}
+.lemma-gloss{color:var(--muted); font-size:.88em; font-weight:bold; margin:8px 0 4px}
+.lemma-text{margin:4px 0 0}
+#view-lemma .fold-head{margin-top:12px}
+
+/* Plain sense (Joshua, Dec 24 2026): everyday-English summary
+   above the exact Strong's gloss, labeled with dictionary+year.
+   Labels carry the meaning in words, never color alone. */
+.plain-label,.strongs-label{
+  font-weight:bold; font-size:.85em; letter-spacing:.04em;
+  text-transform:uppercase; color:var(--muted); margin:14px 0 2px;
+}
+.plain-sense{font-size:1.05em; margin:2px 0 6px}

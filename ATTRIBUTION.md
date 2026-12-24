@@ -18,6 +18,22 @@
   share. Meanings and transliterations shown with those roots are
   Strong's (1894/1890), public domain — STEPBible's own definitions
   are not copied.
+- **Strong's-number lemma index (v17):** derived from the same
+  STEPBible TAHOT/TAGNT alignment (CC BY 4.0): every verse
+  tagged with each Strong's number, with STEPBible's English
+  gloss there, cleaned of supplied-word brackets and grammar
+  markers. Hebrew rows follow the text translators use
+  (Leningrad/Qere/restored); Greek rows follow the
+  Nestle-Aland reading. Psalm-title occurrences sit in
+  verse 1, where the BSB prints the title; 3 John 1:15 and
+  Revelation 12:18 sit inside BSB 3 John 1:14 and
+  Revelation 12:17. Verse text is the bundled BSB, resolved
+  at runtime.
+- **Plain sense summaries:** original plain-English wording
+  written for this app, generated from the Strong's gloss and
+  the English renderings (six high-traffic words hand-written
+  and spot-checked). The exact Strong's gloss stays underneath,
+  labeled with its dictionary and year.
 - **Chapter overview cards:** original starter summaries written for
   this app, labeled "Overview" in the reader. Author lines are held
   honestly where the text does not name its author.

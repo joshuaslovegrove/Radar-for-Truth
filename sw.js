@@ -1,4 +1,12 @@
-/* Radar for Truth — offline cache, how to use first v16
+/* Radar for Truth — offline cache, lemma search v17
+   (Joshua, Dec 24 2026, 1:45 AM: the Strong's number itself
+   tappable — every verse tagged with that exact Hebrew or
+   Greek lemma in STEPBible TAHOT/TAGNT alignment, whatever
+   English word the BSB chose. Index shards data/lemma-*.js
+   lazy-load by number range and cache on first open via
+   the cache-first rule, like the traced layers; not in
+   CORE, so startup stays lean.)
+   How to use first v16 history:
    (Joshua, Dec 23 2026 late: How to Use simplified to
    short bullets in reading order, its tab moved first
    in the row, app still opens on Read.)
@@ -25,8 +33,8 @@
    once present).
    Offline truth: CORE below (app + Genesis + Doctrine +
    Foundations + icons) is precached at install; every other
-   book, traced layer, and the word index cache on first
-   load via the cache-first fetch rule.
+   book, traced layer, the word index, and the lemma index
+   shards cache on first load via the cache-first fetch rule.
    The airplane-mode phone test remains Joshua's receipt.
    Dim underline v12 history:
    (Joshua, Dec 23 2026: deep-word underline dimmed 50% —
@@ -71,7 +79,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-howto-first-v16";
+const CACHE = "radar-lemma-search-v17";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest

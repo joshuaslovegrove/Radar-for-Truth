@@ -204,8 +204,9 @@
   <section id="view-search" class="view hidden">
     <div class="card">
       <h2>Search the whole Bible</h2>
-      <p class="note">A word, a phrase, or a reference — try <em>covenant</em>,
-        <em>steadfast love</em>, <em>John 3:16</em>, or <em>ps 23</em>.
+      <p class="note">A word, a phrase, a reference, or a Strong's
+        number — try <em>covenant</em>, <em>steadfast love</em>,
+        <em>John 3:16</em>, <em>ps 23</em>, or <em>H2617</em>.
         ★ marks the first mention. The first search loads all 66 books
         onto this device; after that, search works offline.</p>
       <label for="searchInput"><strong>Search</strong></label>
@@ -217,6 +218,12 @@
       <p id="searchStatus" class="note" role="status"></p>
     </div>
     <div id="searchResults"></div>
+  </section>
+
+  <section id="view-lemma" class="view hidden">
+    <div class="card">
+      <div id="lemmaBody"></div>
+    </div>
   </section>
 
   <section id="view-journal" class="view hidden">
@@ -286,6 +293,22 @@
         <li>An <span class="deep-example">underlined word</span> opens a deep dive.</li>
         <li>A deep dive shows the Hebrew or Greek word.</li>
         <li>It shows the Strong's number and the meaning.</li>
+        <li><strong>Plain sense</strong> is a short summary in everyday English.</li>
+        <li>Under it, the exact Strong's gloss is labeled:
+          Strong's Hebrew Dictionary (1894),
+          or Strong's Greek Dictionary (1890).</li>
+        <li>The Strong's number itself is tappable:
+          <strong>H2617 — see every verse</strong>.</li>
+        <li>It shows every verse tagged with that exact Hebrew
+          or Greek word in STEPBible alignment.</li>
+        <li>Whatever English word the BSB chose there.</li>
+        <li>The list shows the verse count and the first mention ★.</li>
+        <li>It shows the English glosses, with counts.</li>
+        <li>Glosses are STEPBible's English for the word.</li>
+        <li>The BSB may choose a different English word.</li>
+        <li>Tap a verse to read it in the BSB, highlighted.</li>
+        <li>The big <strong>← Back</strong> bar returns you
+          to the exact spot.</li>
         <li>It shows a certainty label.</li>
         <li>It shows the first mention.</li>
         <li>It shows how many times the word appears.</li>
@@ -348,6 +371,10 @@
         <li>Reference search takes <em>John 3:16</em>.</li>
         <li>It takes <em>ps 23</em> and other abbreviations.</li>
         <li>It takes ranges, like <em>Genesis 1:1-3</em>.</li>
+        <li>It takes a Strong's number, like <em>H2617</em>
+          or <em>G26</em>.</li>
+        <li>That opens every verse tagged with that exact
+          Hebrew or Greek word.</li>
         <li>It lands on the verse, highlighted.</li>
         <li>A Back button returns you to the results.</li>
         <li>The first search loads all 66 books onto the device.</li>
@@ -513,6 +540,9 @@
         <li>Every other book is kept once you have opened it.</li>
         <li>The traced layers are kept once opened.</li>
         <li>The word index is kept once opened.</li>
+        <li>The Strong's-number verse lists are kept once opened.</li>
+        <li>Only the part you opened — Hebrew or Greek,
+          by number range.</li>
         <li>A book you have never opened needs a connection
           the first time.</li>
         <li>The first search loads all 66 books onto the device.</li>
@@ -539,7 +569,7 @@
 </aside>
 
 <footer>
-  <p>Radar for Truth — solo study edition (how to use first v16).
+  <p>Radar for Truth — solo study edition (lemma search v17).
      BSB text public domain. Strong's (1894/1890) public domain.
      Alignment: STEPBible TAHOT/TAGNT, CC BY 4.0.
      Your journal and place stay on this device.</p>

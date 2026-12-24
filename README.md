@@ -26,8 +26,18 @@ with it will anchor them. Especially in this modern world.
   first mention, counts. Untraced roots are labeled
   "not yet traced," never guessed.
 - Study trees with CLEAR back to the exact verse
-- Search by word or phrase (first mention starred)
-  and by scripture reference
+- Plain sense: a 1-2 sentence everyday-English summary above
+  the exact Strong's gloss, labeled "Strong's Hebrew
+  Dictionary (1894)" or "Strong's Greek Dictionary (1890)"
+  (Joshua, Dec 24, 2026) — in every deep dive and lemma view
+- Search by word or phrase (first mention starred),
+  by scripture reference, and by Strong's number
+- The Strong's number in every deep dive is tappable:
+  every verse tagged with that exact Hebrew or Greek
+  word in STEPBible alignment, whatever English word
+  the BSB chose — verse and occurrence counts, first
+  mention starred, English gloss spread, book-folded
+  lists for long results
 - @ scripture-reference chips that tap straight to the verse
 - Reading plans: 90 / 180 / 1-year / 2-year.
   Grace, no streaks. The journey always continues.
@@ -39,9 +49,9 @@ with it will anchor them. Especially in this modern world.
 - Personal journal, dated, stored on your device
 - Offline: the core app, Genesis, Doctrine, and Foundations
   are kept on the device from the start; every other book,
-  the traced layers, and the word index are kept once
-  opened. A book never opened needs a connection the
-  first time
+  the traced layers, the word index, and the Strong's-number
+  verse lists are kept once opened. A book never opened
+  needs a connection the first time
 
 ## Method
 
@@ -170,9 +180,28 @@ Library live in the household version.
    How to Use · Read · Plans · Doctrine · Foundations ·
    Search · Journal, and the app still opens on Read at
    the saved place.
-8. How to Use, offline, journal export/import
-9. GitHub Pages live; test on a real phone
-10. Android wrapper (APK), signed, direct share
+8. Lemma search v17 (Dec 24, 2026, Joshua's spec: "Make
+   the Strong's number itself (e.g., H2617 or G26) tappable
+   to show every verse in the BSB translated from that
+   exact Hebrew or Greek lemma, regardless of which
+   English word the BSB translators chose"): the Strong's
+   number in every deep dive and Doctrine hinge word is a
+   big chip opening every verse tagged with that lemma in
+   STEPBible TAHOT/TAGNT alignment (13,892 lemmas, 436,598
+   occurrences; Hebrew rows follow the text translators
+   use, Greek rows the Nestle-Aland reading; Psalm titles
+   sit in verse 1 where the BSB prints them). Counts in
+   verses and occurrences, first mention starred, English
+   gloss spread with counts — glosses labeled STEPBible's,
+   since the BSB may choose a different English word
+   (H3068 gloss "Yahweh," BSB prints "LORD"). Long lists
+   fold by book; verse text resolves from the bundled BSB;
+   pinned Back bar names the lemma and returns to the
+   exact spot. Search accepts H2617/G26. Index shards
+   lazy-load by number range and cache once opened.
+9. How to Use, offline, journal export/import
+10. GitHub Pages live; test on a real phone
+11. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.
