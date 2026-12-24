@@ -1,4 +1,10 @@
-/* Radar for Truth — offline cache, compact picker v61
+/* Radar for Truth — offline cache, listen row v62
+   (Joshua screenshot, Dec 24 2026, 6:56 AM: "Listen
+   to the right of next" — idle ▶ Listen lives in the
+   Prev/Next row; the listening bar sticks under the
+   chapter heading as before. No new files; Download
+   All manifest stays 95 files, about 14 MB.)
+/* Compact picker v61
    (Joshua, Dec 24 2026, ~6:24 AM: "Inline Note Reference
    Placeholder" / "Yes" — "@verse" insert button beside
    every note box; typed "@" or "{{ref}}" resolves to
@@ -335,7 +341,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-compact-picker-v61";
+const CACHE = "radar-listen-row-v62";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest

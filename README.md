@@ -914,8 +914,19 @@ Library live in the household version.
     marked ✓ + words. BSB text byte-true. No new
     files; Download All manifest stays 95 files, about
     14 MB.
-53. GitHub Pages live; test on a real phone
-54. Android wrapper (APK), signed, direct share
+53. Listen row v62 (Dec 24, 2026, Joshua's screenshot:
+    "Listen to the right of next"). The idle ▶ Listen
+    button lives in the Prev/Next row, right of Next —
+    one row, verse higher on screen. While listening
+    (or finished) the bar sits under the chapter
+    heading and sticks as before; Stop or dismiss
+    returns the button to the row. Pages mode hides
+    only the Prev/Next chapter buttons, so Listen
+    stays reachable there too. BSB text byte-true. No
+    new files; Download All manifest stays 95 files,
+    about 14 MB.
+54. GitHub Pages live; test on a real phone
+55. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.

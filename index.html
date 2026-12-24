@@ -139,7 +139,7 @@
           only — context gives the meaning; debated roots are
           omitted or marked uncertain.</p>
       </div>
-        <p class="aa-version">Radar for Truth — compact picker v61</p>
+        <p class="aa-version">Radar for Truth — listen row v62</p>
       </details>
     </div>
   </div>
@@ -152,9 +152,36 @@
 <main>
   <section id="view-read" class="view">
     <div class="picker">
+      <!-- Listen row v62 (Joshua screenshot, Dec 24 2026,
+           6:56 AM: "Listen to the right of next"): the
+           idle ▶ Listen button lives in this row, right
+           of Next. While listening (or finished) the bar
+           moves under the chapter heading, where it
+           sticks as before; Stop/dismiss returns it here.
+           Hidden entirely where the browser has no
+           speech synthesis. -->
       <div class="chapter-nav" id="chapterNav">
         <button id="prevChapter" class="btn" type="button">← Prev</button>
         <button id="nextChapter" class="btn" type="button">Next →</button>
+        <div id="listenBar" class="listen-bar hidden" role="group"
+          aria-label="Listen to this chapter read aloud">
+          <button id="listenToggle" class="btn listen-main" type="button"
+            aria-label="Listen to this chapter read aloud">▶ Listen</button>
+          <button id="listenStop" class="btn hidden" type="button">■ Stop</button>
+          <div id="listenSpeed" class="listen-speed hidden" role="group"
+            aria-label="Listening speed">
+            <button class="btn listen-speed-btn" type="button"
+              data-speed="slower" aria-pressed="false">Slower</button>
+            <button class="btn listen-speed-btn" type="button"
+              data-speed="normal" aria-pressed="true">Normal</button>
+            <button class="btn listen-speed-btn" type="button"
+              data-speed="faster" aria-pressed="false">Faster</button>
+          </div>
+          <button id="listenNext" class="btn hidden" type="button">Next chapter →</button>
+          <button id="listenDismiss" class="btn hidden" type="button"
+            aria-label="Close the finished listening bar">✕</button>
+          <p id="listenStatus" class="note listen-status" role="status"></p>
+        </div>
       </div>
       <p id="bookNote" class="note" role="status"></p>
     </div>
@@ -187,29 +214,6 @@
       Every word is tappable. Words without an underline say plainly if they are not yet traced.</p>
 
     <h2 id="chapterHeading" class="chapter-heading"></h2>
-    <!-- Listen v56: quiet read-aloud bar. One button when
-         idle; Pause/Stop/speed while the chapter is being
-         read in the phone's own voice. Hidden entirely
-         where the browser has no speech synthesis. -->
-    <div id="listenBar" class="listen-bar hidden" role="group"
-      aria-label="Listen to this chapter read aloud">
-      <button id="listenToggle" class="btn listen-main" type="button"
-        aria-label="Listen to this chapter read aloud">▶ Listen</button>
-      <button id="listenStop" class="btn hidden" type="button">■ Stop</button>
-      <div id="listenSpeed" class="listen-speed hidden" role="group"
-        aria-label="Listening speed">
-        <button class="btn listen-speed-btn" type="button"
-          data-speed="slower" aria-pressed="false">Slower</button>
-        <button class="btn listen-speed-btn" type="button"
-          data-speed="normal" aria-pressed="true">Normal</button>
-        <button class="btn listen-speed-btn" type="button"
-          data-speed="faster" aria-pressed="false">Faster</button>
-      </div>
-      <button id="listenNext" class="btn hidden" type="button">Next chapter →</button>
-      <button id="listenDismiss" class="btn hidden" type="button"
-        aria-label="Close the finished listening bar">✕</button>
-      <p id="listenStatus" class="note listen-status" role="status"></p>
-    </div>
     <div id="pageBar" class="page-bar hidden" role="group" aria-label="Turn the page">
       <button id="prevPage" class="btn page-btn" type="button">◀ Prev page</button>
       <span id="pageStatus" class="page-status" role="status"></span>
@@ -476,7 +480,7 @@
           Threads</strong>, branch to a related verse, then
           <strong>Save to Journal</strong>. Exit anytime;
           your place is restored. Then try
-          <strong>▶ Listen</strong> under the chapter heading
+          <strong>▶ Listen</strong> right of <strong>Next</strong>
           to hear it read aloud.</p>
         <button id="walkStart" class="btn primary try-btn" type="button">Start the 60-Second Study Walk</button>
       </div>

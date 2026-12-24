@@ -1379,14 +1379,22 @@ button, summary, a, input, select, textarea, label{
   text-decoration:underline; text-underline-offset:5px;
   font-weight:bold;
 }
-/* Listen v56: quiet bar under the chapter heading. Idle it
-   is one button in the flow; while reading (or finished)
-   it sticks under the header so Pause/Stop stay one tap
-   away even as the highlight auto-scrolls and the chrome
-   auto-hides. Targets >=48px, gaps >=8px, words+symbols. */
+/* Listen v56 + listen row v62: idle, ▶ Listen is one
+   button in the Prev/Next row, right of Next; while
+   reading (or finished) the bar sits under the chapter
+   heading and sticks under the header so Pause/Stop
+   stay one tap away even as the highlight auto-scrolls
+   and the chrome auto-hides. Targets >=48px, gaps
+   >=8px, words+symbols. */
 .listen-bar{
   display:flex; flex-wrap:wrap; align-items:center; gap:8px;
-  margin:2px 6px 12px;
+  margin:0;
+}
+.listen-bar.listen-active{margin:2px 6px 12px}
+@media (max-width:380px){
+  /* Row fits narrow phones: padding shrinks, targets don't. */
+  .chapter-nav .btn{padding:10px 12px}
+  .chapter-nav .listen-bar .btn{padding:10px 12px}
 }
 .listen-bar .btn{min-height:52px; padding:10px 18px; font-weight:bold}
 .listen-main{font-size:.95em}

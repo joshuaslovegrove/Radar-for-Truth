@@ -1,3 +1,14 @@
+/* Listen row v62 (Joshua screenshot, Dec 24 2026,
+   6:56 AM: "Listen to the right of next"): the idle
+   ▶ Listen button lives in the Prev/Next row, right
+   of Next — one row, verse higher on screen. While
+   listening (or finished) the bar moves under the
+   chapter heading, where it sticks as in v56;
+   Stop/dismiss returns it to the row. Pages mode
+   hides only the Prev/Next chapter buttons, so
+   Listen stays reachable there too. BSB text
+   byte-true. No new files; Download All manifest
+   stays 95 files, about 14 MB. */
 /* Compact picker v61 (Joshua screenshot, Dec 24 2026,
    6:49 AM: "This needs to be more compact if
    possible"): book cards shrink to name-big /
@@ -929,6 +940,7 @@ const els = {};
  "panel","panelBackdrop","panelBody","panelTrail","portionBar","journalRef","journalText",
  "journalList","journalStatus","themeToggle","studyMarksToggle","marksLegend","aaBtn","aaPopover","aaClose",
  "readingModeToggle","overviewFold","pageBar","chapterNav",
+ "prevChapter","nextChapter",
  "prevPage","nextPage","pageStatus","howtoBtn","helpBtn",
  "searchInput","searchStatus",
  "searchResults","returnBar","returnBtn",
@@ -1099,8 +1111,12 @@ function paintPage() {
   els.pageBar.classList.toggle("hidden", !pages);
   /* Minimal polish v40: one Prev/Next bar in Read, both
      modes — the page bar in Pages (its edge buttons walk
-     chapters), the chapter bar in Scroll. */
-  if (els.chapterNav) els.chapterNav.classList.toggle("hidden", pages);
+     chapters), the chapter bar in Scroll. Listen row
+     v62: only the Prev/Next chapter buttons hide in
+     Pages, so ▶ Listen (right of Next) stays reachable
+     in both modes. */
+  if (els.prevChapter) els.prevChapter.classList.toggle("hidden", pages);
+  if (els.nextChapter) els.nextChapter.classList.toggle("hidden", pages);
   if (!pages) {
     els.verses.querySelectorAll(".page-hidden")
       .forEach(el => el.classList.remove("page-hidden"));
@@ -1749,7 +1765,7 @@ function paintWalkCoach() {
     4: panelOpen
       ? "Step 4 of 4 — Tap Save to Journal at the foot of the sheet."
       : "Step 4 of 4 — Tap ← Back to study tree, then Save to Journal.",
-    5: "Walk complete ✓ Saved in today's journal. That is the whole dig: word, threads, verse, journal. One more: ▶ Listen under the chapter heading reads it aloud — tap a verse number to start there."
+    5: "Walk complete ✓ Saved in today's journal. That is the whole dig: word, threads, verse, journal. One more: ▶ Listen right of Next reads it aloud — tap a verse number to start there."
   };
   els.walkCoachText.textContent = texts[walk.step] || "";
   els.walkCoach.classList.remove("hidden");
@@ -3067,8 +3083,9 @@ if (els.journalRefInsert && els.journalText) {
 }
 /* Listen v56 (Joshua, Dec 24 2026, ~6:20 AM: "They can
    listen to it read." / "Go"): read-aloud for eye rest.
-   One quiet ▶ Listen bar under the chapter heading reads
-   the chapter verse by verse in the phone's own voice
+   One quiet ▶ Listen button right of Next (v62; the
+   listening bar sticks under the chapter heading)
+   reads the chapter verse by verse in the phone's own voice
    (Web Speech synthesis — built into the browser, works
    offline once voices are on the device, no cost, no
    account). Exact BSB verse text is spoken and nothing
@@ -3127,6 +3144,22 @@ function paintListen() {
     listen.mode === "paused";
   els.listenBar.classList.toggle("listen-active",
     active || listen.mode === "done");
+  /* Listen row v62: idle, the bar is just the ▶ Listen
+     button in the Prev/Next row, right of Next. While
+     listening or finished it sits under the chapter
+     heading, where the sticky bar (v56) keeps Pause/
+     Stop one tap away. Moving the node keeps every
+     listener and id; Stop/dismiss paints idle and the
+     button returns to the row. */
+  if (listen.mode === "idle") {
+    if (els.chapterNav &&
+        els.listenBar.parentNode !== els.chapterNav) {
+      els.chapterNav.appendChild(els.listenBar);
+    }
+  } else if (els.chapterHeading &&
+      els.listenBar.parentNode === els.chapterNav) {
+    els.chapterHeading.after(els.listenBar);
+  }
   const meta = BOOKMETA[bookIdx];
   if (listen.mode === "playing") {
     els.listenToggle.textContent = "⏸ Pause";
