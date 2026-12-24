@@ -51,7 +51,7 @@
   name the Hebrew words each Greek word renders; chips tap
   to that Hebrew lemma where the Strong's number is given
   in the source. Coverage: 8,535 Hebrew and 5,352 Greek
-  Strong's numbers; Septuagint links on 2,968 Greek words.
+  Strong's numbers; Septuagint links on 2,967 Greek words.
 - **Root pictures:** curated by Strong's number from standard
   lexicography; shown only where the concrete root meaning is
   well-established, framed as background. Debated etymologies

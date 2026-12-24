@@ -35,6 +35,11 @@ with it will anchor them. Especially in this modern world.
   framed as background; debated roots omitted or marked
   uncertain — never the root fallacy of forcing ancient
   origin onto later usage
+- Hand-traced starter layer beyond Genesis (Joshua,
+  Dec 24, 2026): 105 hand-written entries on anchor
+  chapters and load-bearing words, certainty labeled,
+  counts machine-checked; hand overview cards for
+  12 anchor chapters
 - Senses fold (Joshua, Dec 24, 2026): distinct senses as
   short numbered bullets in a collapsible — BDB (1906) for
   Hebrew, Abbott-Smith (1922) for Greek, both public
@@ -214,11 +219,28 @@ Library live in the household version.
    BDB/Abbott-Smith semantic branches, distinct senses
    only as short bullets in a collapsible, Septuagint
    links): 8,535 Hebrew + 5,352 Greek Strong's numbers,
-   Septuagint links on 2,968 Greek words, five lazy
+   Septuagint links on 2,967 Greek words, five lazy
    shards (~1 MB total) caching once opened
-10. How to Use, offline, journal export/import
-11. GitHub Pages live; test on a real phone
-12. Android wrapper (APK), signed, direct share
+10. Starter expanded v19 (Dec 24, 2026, Joshua's spec:
+    "Expand Hand-Traced Starter Layers Beyond Genesis to
+    rest of bible where it is appropriate"): 105 hand-written
+    entries (45 Old Testament, 60 New Testament) on anchor
+    chapters (Exodus 3, Psalm 23, Psalm 119, Proverbs 3,
+    Isaiah 53, John 1, John 3, Romans 8, 1 Corinthians 13,
+    Hebrews 11, Revelation 21-22) and the hinge/doctrine
+    vocabulary, testament-scoped ahead of the traced layer,
+    counts and first mentions machine-checked against the
+    bundled BSB, certainty labeled where an English form
+    renders several roots; hand overview cards for the
+    12 anchor chapters. Coverage re-measured: deep dives on
+    78.2% of Old Testament and 78.8% of New Testament
+    content words (83.7% in Genesis); the hand-traced
+    starter share of content words rose from 5.7% to 9.4%
+    (OT) and 2.6% to 8.5% (NT). Stopping line: anchor +
+    hinge ground only, no bulk filler wearing a hand label.
+11. How to Use, offline, journal export/import
+12. GitHub Pages live; test on a real phone
+13. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.
