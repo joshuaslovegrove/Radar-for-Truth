@@ -899,8 +899,23 @@ Library live in the household version.
     share the same return. BSB text byte-true. No new
     files; Download All manifest stays 95 files, about
     14 MB.
-52. GitHub Pages live; test on a real phone
-53. Android wrapper (APK), signed, direct share
+52. Compact picker v61 (Dec 24, 2026, Joshua's
+    screenshot: "This needs to be more compact if
+    possible"). Book cards shrink to name big, chapter
+    count small and muted under it, in a denser grid —
+    three across where the width reads well, two on
+    narrow phones — so far more books stand on one
+    screen. Testament pills fit one row (All · 66,
+    Old · 39, New · 27; full words in the label a
+    screen reader hears), the "Choose a book" heading
+    clears the sticky header, and the chapter grid and
+    search row tighten the same way. Targets stay at
+    least 48px, names never truncated, current book
+    marked ✓ + words. BSB text byte-true. No new
+    files; Download All manifest stays 95 files, about
+    14 MB.
+53. GitHub Pages live; test on a real phone
+54. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.

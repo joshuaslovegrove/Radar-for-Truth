@@ -1,3 +1,15 @@
+/* Compact picker v61 (Joshua screenshot, Dec 24 2026,
+   6:49 AM: "This needs to be more compact if
+   possible"): book cards shrink to name-big /
+   count-small in a denser grid (3 across where the
+   width reads well, 2 on narrow phones), testament
+   pills fit one row with no cut-off, the "Choose a
+   book" heading clears the sticky header, chapter
+   grid and search row tighten the same way. Targets
+   stay ≥48px, names never truncated, current book
+   marked ✓ + words. BSB text byte-true. No new
+   files; Download All manifest stays 95 files, about
+   14 MB. */
 /* Help button v60 (Joshua, Dec 24 2026, 6:47 AM: "Can
    there be a help button on opposite side of settings
    button"): quiet "? Help" top-left, opposite the •••
@@ -1948,7 +1960,7 @@ function pickerStatusText(matches) {
           " Testament book matches \u201C" + query + "\u201D — " +
           meta.name + " is " +
           (meta.testament === "OT" ? "Old" : "New") +
-          " Testament. Tap All books above to see it.";
+          " Testament. Tap All above to see it.";
       }
       return "No " + (pickerFilter === "NT" ? "New" : "Old") +
         " Testament book matches \u201C" + query + "\u201D. Try a " +
@@ -1963,11 +1975,25 @@ function pickerStatusText(matches) {
   return matches.length + (matches.length === 1 ? " book matches" : " books match") +
     " \u201C" + query + "\u201D.";
 }
-function pickButton(label, aria, isCurrent, onTap) {
+function pickButton(label, aria, isCurrent, onTap, sub) {
   const b = document.createElement("button");
   b.type = "button";
   b.className = "pick-btn" + (isCurrent ? " current" : "");
-  b.textContent = label + (isCurrent ? " ✓ now reading" : "");
+  if (sub) {
+    /* Compact picker v61: name big on its own line,
+       chapter count small and muted under it — the
+       count never wraps the card tall. Current book
+       keeps ✓ + words, never color alone. */
+    const name = document.createElement("span");
+    name.className = "pick-name";
+    name.textContent = label;
+    const meta = document.createElement("span");
+    meta.className = "pick-meta";
+    meta.textContent = sub + (isCurrent ? " · ✓ now reading" : "");
+    b.append(name, meta);
+  } else {
+    b.textContent = label + (isCurrent ? " ✓ now reading" : "");
+  }
   b.setAttribute("aria-label", aria + (isCurrent ? " (now reading)" : ""));
   if (isCurrent) b.setAttribute("aria-current", "true");
   b.addEventListener("click", onTap);
@@ -1986,7 +2012,7 @@ function openBookPicker(keepScroll) {
   filterRow.className = "pill-row picker-filter";
   filterRow.setAttribute("role", "group");
   filterRow.setAttribute("aria-label", "Filter books by testament");
-  [["all", "All books"], ["OT", "Old Testament"], ["NT", "New Testament"]]
+  [["all", "All"], ["OT", "Old"], ["NT", "New"]]
     .forEach(([value, word]) => {
       const count = value === "all" ? BOOKMETA.length
         : BOOKMETA.filter(m => m.testament === value).length;
@@ -1994,9 +2020,11 @@ function openBookPicker(keepScroll) {
       pill.type = "button";
       const selected = pickerFilter === value;
       pill.className = "pill" + (selected ? " selected" : "");
-      pill.textContent = (selected ? "✓ " : "") + word + " (" + count + ")";
+      pill.textContent = (selected ? "✓ " : "") + word + " · " + count;
       pill.setAttribute("aria-pressed", selected ? "true" : "false");
-      pill.setAttribute("aria-label", "Show " + word.toLowerCase() +
+      pill.setAttribute("aria-label", "Show " +
+        (value === "all" ? "all books"
+          : value === "OT" ? "old testament" : "new testament") +
         ", " + count + " books" + (selected ? " (showing now)" : ""));
       pill.addEventListener("click", () => {
         pickerFilter = value;
@@ -2026,9 +2054,12 @@ function openBookPicker(keepScroll) {
     BOOKMETA.forEach((meta, i) => {
       if (meta.testament !== testament || !matches.includes(i)) return;
       box.appendChild(pickButton(
-        meta.name + " (" + meta.chapters + (meta.chapters === 1 ? " chapter" : " chapters") + ")",
-        "Choose " + meta.name, i === bookIdx,
-        () => openChapterPicker(i)));
+        meta.name,
+        "Choose " + meta.name + ", " + meta.chapters +
+          (meta.chapters === 1 ? " chapter" : " chapters"),
+        i === bookIdx,
+        () => openChapterPicker(i),
+        meta.chapters + (meta.chapters === 1 ? " chapter" : " chapters")));
     });
     els.pickerBody.appendChild(box);
   });
