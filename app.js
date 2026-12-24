@@ -1,3 +1,18 @@
+/* Hardened v49 (Joshua, Dec 24 2026, ~5 AM): final integrity
+   hardening — Sources & Attribution verified credits-only
+   (manual subsections purged in v46, nothing drifted back)
+   and "Save to Journal" verified unified across Doctrine
+   and Topics (v48); Download All now asks the browser for
+   persistent storage (navigator.storage.persist) so the
+   ~14 MB offline cache is not evicted under storage
+   pressure, result stated plainly, unsupported browsers
+   degrade silent; opening the full-screen Strong's
+   concordance from a branched Study Tree preserves the
+   trail and the original Read anchor — Back returns to the
+   sheet exact, CLEAR lands the starting verse (tested
+   branched 2+ deep, dive from a lemma verse, Pages mode).
+   No new files; Download All manifest stays 95 files,
+   about 14 MB. */
 /* Micro polish v48 (Joshua, Dec 24 2026, ~5 AM): final
    micro-polish — the Book & Chapter picker is the compact
    grid only (List | Grid toggle retired; a saved List choice
@@ -3467,7 +3482,11 @@ function renderEntry(e) {
     sheet: true,
     meaning: e.meaning, forms: e.forms, strongs: e.strongs, facts,
     badges,
-    returnLabel: "study tree", returnAction: () => showPanel(),
+    returnLabel: "study tree",
+    returnAction: () => {
+      studyStack = lemmaStack; studyOrigin = lemmaOrigin;
+      studyReturnAction = lemmaSra; showPanel();
+    },
     sensesReturnLabel: "study tree",
     sensesReturnAction: () => {
       studyStack = lemmaStack; studyOrigin = lemmaOrigin;
@@ -5906,7 +5925,7 @@ function setupBackup() {
    never by trusting a stored date alone: a browser may
    evict cache under storage pressure, and the button says
    so plainly. About 14 MB; Wi-Fi note in How to Use. */
-const OFFLINE_CACHE = "radar-micro-polish-v48";
+const OFFLINE_CACHE = "radar-hardened-v49";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
@@ -5978,10 +5997,36 @@ function setupDownloadAll() {
         "14 MB in all. Wi-Fi is best.");
     }
   }
+  /* Hardened v49: ask the browser to keep the offline files
+     under storage pressure. Granted / refused is stated
+     plainly in the status; a browser without the API (or one
+     that throws) degrades silent — the download itself is
+     unchanged either way. */
+  async function requestPersistentStorage() {
+    try {
+      if (navigator.storage && navigator.storage.persist) {
+        return await navigator.storage.persist();
+      }
+    } catch (e) { /* silent: status simply says nothing */ }
+    return null;
+  }
+  function persistNote(granted) {
+    if (granted === true) {
+      return " Persistent storage granted — the browser will" +
+        " keep these files under storage pressure.";
+    }
+    if (granted === false) {
+      return " The browser decides whether to keep these" +
+        " files — it may clear them if storage runs low, so" +
+        " re-check before you travel.";
+    }
+    return "";
+  }
   btn.addEventListener("click", async () => {
     if (running) return;
     if (!("caches" in window)) { paint(); return; }
     running = true;
+    const persistGranted = await requestPersistentStorage();
     btn.disabled = true;
     btn.textContent = "Downloading…";
     const failed = [];
@@ -6015,14 +6060,14 @@ function setupDownloadAll() {
       btn.textContent = "All downloaded ✓ — tap to re-check";
       say("All downloaded ✓ — the whole app works offline. " +
         "Downloaded " + doneDate() + ". " + total + " of " +
-        total + " files kept.");
+        total + " files kept." + persistNote(persistGranted));
     } else {
       btn.textContent = "Try again — Download All for Offline";
       say("Not finished: " + failed.length + " of " + total +
         " files did not download (" + failed.slice(0, 3).join(", ") +
         (failed.length > 3 ? ", and more" : "") +
         "). Check the connection and tap Try again — files " +
-        "already kept stay kept.");
+        "already kept stay kept." + persistNote(persistGranted));
     }
   });
   paint();

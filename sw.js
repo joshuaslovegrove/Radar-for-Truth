@@ -1,4 +1,11 @@
-/* Radar for Truth — offline cache, micro polish v48
+/* Radar for Truth — offline cache, hardened v49
+   (Joshua, Dec 24 2026, ~5 AM: final integrity hardening —
+   credits-only Sources & Attribution and unified Save to
+   Journal verified, Download All requests persistent
+   storage, lemma-list navigation from a branched Study
+   Tree preserves trail + starting verse. No new files;
+   Download All manifest stays 95 files, about 14 MB.)
+   Micro polish v48 history:
    (Joshua, Dec 24 2026, ~5 AM: contextual learning —
    first-time whispers dismissed permanently by the action
    they teach, never shown to existing readers; How to Use
@@ -264,7 +271,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-micro-polish-v48";
+const CACHE = "radar-hardened-v49";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest

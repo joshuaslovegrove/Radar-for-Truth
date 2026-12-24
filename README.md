@@ -91,12 +91,14 @@ with it will anchor them. Especially in this modern world.
   are kept on the device from the start; every other book,
   the traced layers, the word index, and the Strong's-number
   verse lists are kept once opened. A book never opened
-  needs a connection the first time. How to Use → Offline
+  needs a connection the first time. Aa → Settings & Offline
   carries one "Download All for Offline" button: all 95
   files (66 books and every layer, about 14 MB) kept in one
   tap, with plain progress and a re-check that counts what
-  the cache really holds — a browser may evict cache under
-  storage pressure, and the page says so.
+  the cache really holds. Download All asks the browser for
+  persistent storage so the files are not evicted under
+  storage pressure, and the status says plainly whether the
+  browser granted it or decides for itself.
 
 ## Method
 
@@ -681,8 +683,25 @@ Library live in the household version.
     first to unlock the full passage." Reveal lock untouched.
     No new files; Download All manifest stays 95 files,
     about 14 MB.
-40. GitHub Pages live; test on a real phone
-41. Android wrapper (APK), signed, direct share
+40. Hardened v49 (Dec 24, 2026, Joshua's spec: final
+    integrity hardening): Sources & Attribution verified
+    credits-only (manual subsections purged in v46, no
+    drift back) and "Save to Journal" verified unified
+    across Follow the Doctrine and Topics (v48). Download
+    All requests persistent storage
+    (navigator.storage.persist) so the ~14 MB offline cache
+    is not evicted under storage pressure — granted or
+    browser-decides stated plainly in the status,
+    unsupported browsers degrade silent. Opening the
+    full-screen Strong's concordance ("see all N verses")
+    from a branched Study Tree preserves the trail and the
+    original Read anchor: Back returns to the sheet exact,
+    CLEAR lands the starting verse — tested branched 2+
+    deep, dive from a lemma verse, and Pages mode. No new
+    files; Download All manifest stays 95 files, about
+    14 MB.
+41. GitHub Pages live; test on a real phone
+42. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.
