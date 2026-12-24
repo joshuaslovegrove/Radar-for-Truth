@@ -1094,8 +1094,39 @@ Library live in the household version.
     Save). Current mode's walk offered first, the
     other two quiet beneath. No new data files;
     Download All stays 125 files, about 25 MB.
-64. GitHub Pages live; test on a real phone
-65. Android wrapper (APK), signed, direct share
+64. Fine tune v73 (Dec 24, 2026, Joshua: "Go ahead
+    with fine tuning, then check all for
+    functionality, then integrity audit" — stage 1
+    of 3, polish only). Source blocks reserve their
+    place in most-used-first order before lazy shards
+    land (Easton before Smith; Gesenius/Thayer
+    before ISBE and ancient context; JFB before
+    Henry), so load speed never reorders the stack.
+    Walk coach long steps trimmed to one breath,
+    labels untouched. Sheet gains a short calm rise,
+    still under reduced motion. Help switcher, walk
+    card/coach, Kid story card, and source labels
+    get narrow-width (320-412) spacing/hierarchy;
+    targets stay at least 48px, selected state stays
+    bold + underline + thick border. Rename titles
+    folded in (Joshua, Dec 24 2026, 12:07 PM:
+    "Rename titles. Keep them plain"): the 30 flagged
+    dated/frank 1922 Egermeier titles renamed in
+    plain, kind, kid-clear words (e.g. "How the Dumb
+    Priest and His Wife Named Their Child" becomes
+    "Zechariah Could Not Speak"; "How Jesus Healed a
+    Cripple and a Man Whose Hand Was Withered"
+    becomes "Jesus Healed Two Men"), each renamed
+    card labeled "Title simplified from the 1922
+    original" — editorial, never claimed as
+    Egermeier's own title. Story text, references,
+    and chapter matching untouched; other 202 titles
+    as printed. Full old-to-new list reported to
+    Joshua for his check. No new data files;
+    Download All stays 125 files,
+    about 25 MB.
+65. GitHub Pages live; test on a real phone
+66. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.

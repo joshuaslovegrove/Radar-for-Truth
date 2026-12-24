@@ -1,3 +1,22 @@
+/* Fine tune v73 (Joshua, Dec 24 2026, 12:05 PM:
+   "Go ahead with fine tuning, then check all for
+   functionality, then integrity audit" — stage 1 of 3,
+   polish only): source blocks now reserve their place
+   in most-used-first order before lazy shards land, so
+   Easton never trails Smith, Gesenius/Thayer never
+   trails ISBE/context, and JFB never trails Henry by
+   load race; walk coach long steps trimmed to one
+   breath each, labels untouched; sheet gains a short
+   calm rise (reduced-motion still); Help switcher,
+   walk card/coach, Kid story card, and source labels
+   get narrow-width (320-412) spacing and hierarchy.
+   Rename titles folded in (Joshua, 12:07 PM:
+   "Rename titles. Keep them plain"): the 30 flagged
+   dated/frank 1922 titles renamed in plain, kind,
+   kid-clear words, card-labeled "Title simplified
+   from the 1922 original"; story text untouched,
+   other 202 titles as printed. No new
+   data; Download All stays 125 files, about 25 MB. */
 /* Mode walks v72 (Joshua, Dec 24 2026, 11:54 AM:
    "I would like the modes in help menu. And each get
    there own guided walk"): Help gains the Kid / Light /
@@ -2046,7 +2065,7 @@ const WALK_DEFS = {
     total: 4,
     steps: {
       1: "Step 1 of 4 — Tap “created” in Genesis 1:1.",
-      2: "Step 2 of 4 — Read “What it means.” Below it, the story card retells the chapter in story words — it says “A retelling, not Scripture,” because the Bible words themselves are up in the verse.",
+      2: "Step 2 of 4 — Read “What it means.” Below it, the story card retells the chapter — labeled “A retelling, not Scripture.” The Bible words are up in the verse.",
       3: "Step 3 of 4 — Tap Path (1) at the top of the box. The ★ star shows the word you visited.",
       4: "Step 4 of 4 — Tap ▶ Listen to this chapter and hear Genesis 1 read aloud.",
       5: "Walk complete ✓ That is Kid mode: tap a word, read what it means, enjoy the story — a retelling, not Scripture — and listen. The Bible words never change."
@@ -2063,7 +2082,7 @@ const WALK_DEFS = {
     total: 5,
     steps: {
       1: "Step 1 of 5 — Tap “created” in Genesis 1:1. Plain sense comes first.",
-      2: "Step 2 of 5 — Open ▸ Root & Lexicon. Dictionary entries like Easton's sit inside where the word has one, labeled with source and year — background, not Scripture.",
+      2: "Step 2 of 5 — Open ▸ Root & Lexicon. Entries like Easton's sit inside where the word has one, labeled by source and year — background, not Scripture.",
       3: "Step 3 of 5 — Open ▸ Scripture Threads. One drawer at a time keeps the sheet calm; See also cross-references wait inside.",
       4: "Step 4 of 5 — Tap a related verse in Thread forward, like Genesis 1:21.",
       5: "Step 5 of 5 — Tap ← Back to study tree, then Save to Journal at the foot of the sheet.",
@@ -2082,7 +2101,7 @@ const WALK_DEFS = {
     total: 4,
     steps: {
       1: "Step 1 of 4 — Tap “created” in Genesis 1:1.",
-      2: "Step 2 of 4 — Everything stands open: badges and count basis up top, both drawers together. Gesenius, Thayer, and commentary excerpts are labeled with source and year — background, never Scripture.",
+      2: "Step 2 of 4 — Everything stands open: badges up top, both drawers together. Every source is labeled with name and year — background, never Scripture.",
       3: "Step 3 of 4 — In Scripture Threads, tap the H1254 see-all pill: every verse tagged with this exact Hebrew word.",
       4: "Step 4 of 4 — Tap ← Back to study tree, then Save to Journal at the foot of the sheet.",
       5: "Walk complete ✓ Saved in today's journal. That is Heavy mode: nothing folded, every label in plain sight, the trail and lemma list one tap away."
@@ -5023,6 +5042,12 @@ function appendDictionaryEntries(drawer, label, forms) {
     { kind: "smith", name: "Smith's Bible Dictionary (1884)" }
   ];
   sources.forEach(src => {
+    /* Fine tune v73: reserve each source's place in
+       most-used-first order (Easton, then Smith) before
+       its shard lands — load speed never reorders them. */
+    const srcSlot = document.createElement("div");
+    srcSlot.className = "dict-src dict-src-" + src.kind;
+    slot.appendChild(srcSlot);
     ensureDictEntry(src.kind, label, forms).then(hit => {
       if (!hit) return; /* honest miss: no entry, no padding */
       const head = document.createElement("p");
@@ -5044,18 +5069,18 @@ function appendDictionaryEntries(drawer, label, forms) {
         const foldBody = document.createElement("div");
         foldBody.className = "fold-body";
         foldBody.append(body, note);
-        slot.append(foldHead, foldBody);
+        srcSlot.append(foldHead, foldBody);
         wireFold(foldHead, foldBody, "foldDrawer", "smith",
           src.name + " — second voice", false);
       } else {
-        slot.append(head, body, note);
+        srcSlot.append(head, body, note);
       }
     }).catch(() => {
       const p = document.createElement("p");
       p.className = "note";
       p.textContent = src.name + " could not load — check the " +
         "connection; entries already opened stay available offline.";
-      slot.appendChild(p);
+      srcSlot.appendChild(p);
     });
   });
 }
@@ -5166,6 +5191,13 @@ function appendHeavyLexicon(drawer, label, forms, strongs, origin) {
   const slot = document.createElement("div");
   slot.className = "heavy-slot";
   drawer.appendChild(slot);
+  /* Fine tune v73: most-used first, by reservation —
+     lexicon (Gesenius/Thayer), then ISBE, then ancient
+     context — whatever order the shards arrive in. */
+  const lexSlot = document.createElement("div");
+  const isbeSlot = document.createElement("div");
+  const ctxSlot = document.createElement("div");
+  slot.append(lexSlot, isbeSlot, ctxSlot);
   parseStrongsNumbers(strongs).forEach(num => {
     const hebrew = num[0] === "H";
     const n = Number(num.slice(1));
@@ -5178,7 +5210,7 @@ function appendHeavyLexicon(drawer, label, forms, strongs, origin) {
       suffix.toUpperCase();
     ensureShardData(file, key).then(data => {
       if (!data[num]) return; /* honest absence */
-      heavyBlock(slot,
+      heavyBlock(lexSlot,
         (hebrew
           ? "Gesenius Hebrew Lexicon (1847) — " + num + ", short extract"
           : "Thayer's Greek Lexicon (1889) — " + num + ", sense excerpt"),
@@ -5195,7 +5227,7 @@ function appendHeavyLexicon(drawer, label, forms, strongs, origin) {
   ensureShardData("data/isbe.js", "RADAR_ISBE").then(data => {
     for (const k of dictCandidates(label, forms)) {
       if (data[k]) {
-        heavyBlock(slot,
+        heavyBlock(isbeSlot,
           "ISBE (1915) — “" + k + "”, opening, dated scholarship",
           data[k],
           "International Standard Bible Encyclopedia, original " +
@@ -5212,7 +5244,7 @@ function appendHeavyLexicon(drawer, label, forms, strongs, origin) {
       (Array.isArray(lines) ? lines : []).forEach(entry => {
         if (!wanted.includes(dictNormalize(entry.label))) return;
         if (origin && entry.books && !entry.books.includes(origin[0])) return;
-        heavyBlock(slot,
+        heavyBlock(ctxSlot,
           entry.src + " — " + entry.cite + " (ancient context)",
           entry.line,
           "Plain summary written for this app from the public " +
@@ -5254,10 +5286,14 @@ function appendCommentary(thread, origin) {
       name: "Matthew Henry's Complete Commentary (1706–1721)" }
   ];
   sources.forEach(src => {
+    /* Fine tune v73: JFB's place reserved before Henry's,
+       so the stack order never depends on load speed. */
+    const srcSlot = document.createElement("div");
+    slot.appendChild(srcSlot);
     ensureShardData(src.file, src.key).then(data => {
       const hit = commentaryLookup(data, origin);
       if (!hit) return;
-      heavyBlock(slot,
+      heavyBlock(srcSlot,
         src.name + " — on " +
           refText([origin[0], origin[1], hit.v]) + ", excerpt",
         hit.text,
@@ -5288,11 +5324,25 @@ function appendKidStory(parent, origin) {
         const card = document.createElement("div");
         card.className = "kid-story-card";
         const head = document.createElement("h3");
+        head.className = "kid-story-head";
         head.textContent = "Story for this chapter";
         const title = document.createElement("p");
         title.className = "kid-story-title";
         title.textContent = st.t + " (" + st.r + ")";
         card.append(head, title);
+        if (st.s) {
+          /* Rename titles v73 (Joshua, Dec 24 2026,
+             12:07 PM: "Rename titles. Keep them
+             plain"): 30 dated/frank 1922 titles in
+             plain words, labeled editorial — never
+             claimed as Egermeier's own title. Story
+             text untouched. */
+          const simp = document.createElement("p");
+          simp.className = "kid-story-simplified";
+          simp.textContent =
+            "Title simplified from the 1922 original.";
+          card.appendChild(simp);
+        }
         if (st.x) {
           const ex = document.createElement("p");
           ex.className = "kid-story-excerpt";
@@ -9000,7 +9050,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-mode-walks-v72";
+const OFFLINE_CACHE = "radar-fine-tune-v73";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

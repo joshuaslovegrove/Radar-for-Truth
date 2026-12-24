@@ -1,4 +1,4 @@
-/* Radar for Truth — offline cache, mode walks v72
+/* Radar for Truth — offline cache, fine tune v73
    (Joshua, Dec 24 2026, 11:54 AM: dive modes in the
    Help menu, each with its own guided walk. No new
    data files; Download All stays 125 files, ~25 MB.) */
@@ -391,7 +391,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-mode-walks-v72";
+const CACHE = "radar-fine-tune-v73";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest

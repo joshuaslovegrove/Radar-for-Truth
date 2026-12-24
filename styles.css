@@ -1670,3 +1670,116 @@ html[data-dive-mode="kid"] .panel-body .plain-sense{font-size:1.3em}
 .kid-story-title{font-weight:bold; font-size:1.1em; margin-top:4px}
 .kid-story-excerpt{margin-top:4px}
 .kid-story-label{color:var(--muted); font-size:.9em; margin-top:4px}
+
+/* Fine tune v73 (Joshua, Dec 24 2026, 12:05 PM, stage 1
+   of 3 — polish only): mode sheet hierarchy per mode,
+   Help switcher balance, walk card/coach rhythm, source
+   label layout, Kid story card typography, drawer
+   motion, narrow widths 320-412. Minimal chrome kept;
+   targets stay >=48px; selected state stays bold +
+   underline + thick border (never color alone); theme
+   variables untouched, so dark/light both hold. */
+
+/* Drawer motion: a short calm rise when the sheet opens
+   (hidden class removed), backdrop fades with it.
+   Re-renders inside an open sheet do not replay it.
+   Reduced motion: still, as before. */
+@keyframes sheet-rise{
+  from{transform:translateY(14px); opacity:.6}
+  to{transform:translateY(0); opacity:1}
+}
+@keyframes backdrop-fade{from{opacity:0} to{opacity:1}}
+.panel:not(.hidden){animation:sheet-rise .22s ease-out}
+.backdrop:not(.hidden){animation:backdrop-fade .18s ease-out}
+@media (prefers-reduced-motion: reduce){
+  .panel:not(.hidden), .backdrop:not(.hidden){animation:none}
+}
+
+/* Help + Settings mode switcher: three equal shares that
+   never squeeze their words at 320px or max text size —
+   chrome type caps like v66, padding gives, targets do
+   not (56px kept). Note reads as one calm line under. */
+.aa-third{
+  min-width:0; padding:10px 6px; line-height:1.25;
+  font-size:min(.95em,22px); overflow-wrap:break-word;
+}
+.dive-mode-row{gap:8px}
+#helpDiveModeNote, #diveModeNote{line-height:1.5; margin-top:8px}
+
+/* Walk card + coach rhythm: title/desc/other-walks keep
+   the 8/16 spacing ladder; other-walk buttons wrap their
+   long titles inside the card at narrow widths; coach
+   actions share the row instead of stranding one. */
+.walk-card{padding:16px}
+.walk-card .try-line{line-height:1.6; margin:0 0 12px}
+.walk-other .btn{
+  line-height:1.4; padding:12px 14px;
+  justify-content:flex-start; overflow-wrap:break-word;
+}
+.walk-coach p{line-height:1.55; margin-bottom:10px}
+.walk-coach-actions .btn{flex:1 1 auto; line-height:1.35}
+@media (max-width:380px){
+  .walk-card{padding:14px}
+  .walk-coach{left:8px; right:8px; padding:12px 14px}
+}
+
+/* Source stack labels (Easton/Smith/Treasury/Heavy):
+   long source names wrap cleanly, never clip; entry and
+   note keep distinct rungs — label, text, quiet note. */
+.dict-label, .heavy-label, .tsk-head{
+  line-height:1.45; overflow-wrap:break-word;
+}
+.dict-entry, .heavy-entry{line-height:1.65}
+.dict-note, .heavy-note{line-height:1.5; margin-top:6px}
+.dict-src .fold-head{margin-top:16px}
+.tsk-slot .ref-preview-item .chip{
+  min-height:52px; padding:10px 16px;
+}
+
+/* Kid sheet + story card typography: meaning first and
+   biggest, story head quiet, 1922 title bold on its own
+   rung (title text exactly as printed — untouched),
+   excerpt in the serif reading face, retelling label
+   clear beneath, Read chip a full calm target. */
+html[data-dive-mode="kid"] .panel-body .plain-label{
+  font-size:.95em; margin-top:16px;
+}
+html[data-dive-mode="kid"] .panel-body .plain-sense{line-height:1.6}
+.kid-story{line-height:1.55}
+.kid-story-card{
+  border-top:2px solid var(--border);
+  padding-top:16px; margin-top:24px;
+}
+.kid-story-head{
+  margin:0; font-size:.85em; font-weight:bold;
+  letter-spacing:.04em; text-transform:uppercase;
+  color:var(--muted); line-height:1.4;
+}
+.kid-story-title{
+  font-size:1.15em; line-height:1.4; margin-top:8px;
+  overflow-wrap:break-word;
+}
+.kid-story-excerpt{
+  font-family:var(--font-serif); font-size:1.05em;
+  line-height:1.7; margin-top:8px;
+}
+.kid-story-label{line-height:1.55; margin-top:10px}
+.kid-story-card .chip{
+  min-height:52px; padding:10px 18px; margin-top:12px;
+  font-size:.9em; font-weight:bold; line-height:1.4;
+  text-align:left; overflow-wrap:break-word;
+}
+
+/* Heavy sheet hierarchy: badges/count basis/first
+   mention stand open above the drawers — give that
+   stack one even ladder so it reads top-down. */
+html[data-dive-mode="heavy"] .panel-body .heavy-facts{
+  line-height:1.6;
+}
+html[data-dive-mode="heavy"] .panel-body .drawer-head{
+  margin-top:8px;
+}
+.kid-story-simplified{
+  color:var(--muted); font-size:.88em; line-height:1.5;
+  margin-top:4px;
+}
