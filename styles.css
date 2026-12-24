@@ -1993,3 +1993,11 @@ html[data-dive-mode="heavy"] .panel-body .drawer-head{
 .backup-reminder .btn{min-height:48px}
 .backup-reminder span{flex:1 1 100%}
 .offline-cache-line{margin:0}
+
+/* Thought weaving v87: saved-word return quiet line. */
+.saved-return{display:flex; align-items:stretch; gap:8px;
+  margin:0 0 16px}
+.saved-return-btn{flex:1; min-height:52px; text-align:left;
+  justify-content:flex-start; line-height:1.45;
+  overflow-wrap:break-word}
+.saved-return-dismiss{min-height:52px; min-width:52px}

@@ -1,3 +1,8 @@
+/* Thought weaving v87 (Joshua, Dec 24 2026, 2:10 PM:
+   saved-word return — a word or trail the reader saved
+   resurfaces on Study, rotating by date, dismissible
+   for the day, streak-free. No new files; Download
+   All stays 126 files, about 25 MB.) */
 /* Quiet reliability v86 (Joshua, Dec 24 2026, 2:07 PM:
    backup reminder after 10+ unbacked-up updates, quiet
    offline cache status line, invisible keyboard
@@ -1937,6 +1942,7 @@ function showStudyDashboard() {
   studyOpenSection = null;
   if (typeof paintContinueStudy === "function") paintContinueStudy();
   if (typeof paintHingeHook === "function") paintHingeHook();
+  if (typeof paintSavedReturn === "function") paintSavedReturn();
   if (els.studyDashboard) els.studyDashboard.classList.remove("hidden");
   if (els.studySubHead) els.studySubHead.classList.add("hidden");
   STUDY_SECTIONS.forEach(id => {
@@ -4792,6 +4798,79 @@ function paintJournalRecall(allEntries) {
   });
   box.append(btn, dismiss);
 }
+
+/* Thought weaving v87: saved-word return. Words and
+   trails the reader saved to the Journal resurface one
+   at a time on Study, rotating deterministically by
+   date — spaced return, never a streak, nothing owed.
+   Dismissing rests the line for that day only; the
+   choice rides radar.savedWordReturn in the backup. */
+function savedWordReturns() {
+  const out = [];
+  let entries = [];
+  try { entries = journalEntries(); } catch (e) { entries = []; }
+  (entries || []).forEach(entry => {
+    (Array.isArray(entry.trails) ? entry.trails : [])
+      .forEach(trail => {
+        if (!trail || !Array.isArray(trail.steps) ||
+            !trail.steps.length) return;
+        const last = trail.steps[trail.steps.length - 1];
+        out.push({ kind: "trail", trail, date: entry.date || "",
+          label: trail.name || last.label || "Saved trail",
+          word: last.label || last.word || "",
+          strongs: (last.strongs || []).join(", ") });
+      });
+    String(entry.text || "").split("\n").forEach(line => {
+      const m = line.match(
+        /^@(.+?) — ([^(:]+?)(?: \(([HG][0-9, ]+)\))?: (.+)$/);
+      if (m && !/Study trail/.test(line)) {
+        out.push({ kind: "word", date: entry.date || "",
+          label: m[2].trim(), word: m[2].trim(),
+          strongs: (m[3] || "").trim(), plain: m[4].trim(),
+          ref: m[1].trim() });
+      }
+    });
+  });
+  return out;
+}
+function todaysSavedReturn(date) {
+  const items = savedWordReturns();
+  if (!items.length) return null;
+  const n = dayNumberOf(date);
+  return items[((n % items.length) + items.length) % items.length];
+}
+function paintSavedReturn() {
+  const box = $("savedReturn"), btn = $("savedReturnBtn");
+  if (!box || !btn) return;
+  const state = store.get("savedWordReturn", {});
+  const dismissed = state && state.dismissedDay ===
+    dayNumberOf(new Date());
+  const item = dismissed ? null : todaysSavedReturn();
+  box.classList.toggle("hidden", !item);
+  if (!item) return;
+  const when = item.date ? " · " + item.date : "";
+  btn.textContent = item.kind === "trail"
+    ? "A trail you saved" + when + ": " + item.label + " →"
+    : "A word you saved" + when + ": " + item.word +
+      (item.strongs ? " (" + item.strongs + ")" : "") +
+      (item.plain ? " — " + item.plain : "") + " →";
+  btn.setAttribute("aria-label", btn.textContent +
+    " Tap to return to it.");
+  btn.onclick = () => {
+    if (item.kind === "trail") { reopenTrail(item.trail); return; }
+    const hinge = hingeWords().find(w =>
+      w.word.toLowerCase() === item.word.toLowerCase());
+    if (hinge) { openHingeDive(hinge); return; }
+    showView("journal");
+  };
+  const dismiss = $("savedReturnDismiss");
+  if (dismiss) dismiss.onclick = () => {
+    store.set("savedWordReturn",
+      { dismissedDay: dayNumberOf(new Date()) });
+    paintSavedReturn();
+  };
+}
+
 /* Chapter-end bridge: true-only. A hinge word counts
    only as its exact standalone form in this chapter
    ("Spirit" case-true); a Foundations link counts
@@ -10238,6 +10317,14 @@ function validateBackupData(data) {
         data[k] < 0)) return bad("settings");
   }
   if ("hints" in data && !plain(data.hints)) return bad("settings");
+  /* Thought weaving v87: saved-return dismissal rides
+     the backup, validated like every setting. */
+  if ("savedWordReturn" in data &&
+      (!plain(data.savedWordReturn) ||
+       ("dismissedDay" in data.savedWordReturn &&
+        typeof data.savedWordReturn.dismissedDay !== "number"))) {
+    return bad("settings");
+  }
   /* Seamless journal v55: drafts and prompt state ride in
      the backup like every other setting — validated with
      the same plain refusal when damaged. */
@@ -10476,7 +10563,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-quiet-reliability-v86";
+const OFFLINE_CACHE = "radar-saved-word-return-v87";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

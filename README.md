@@ -1330,8 +1330,15 @@ Library live in the household version.
     never stealing a focused button's Space. Help copy
     says "tappable verse links". No new files; Download
     All stays 126 files, about 25 MB.
-78. GitHub Pages live; test on a real phone
-79. Android wrapper (APK), signed, direct share
+78. Thought weaving v87 (Dec 24, 2026; Joshua 2:10 PM).
+    Saved-word return: one word or study trail the reader
+    saved to the Journal resurfaces on Study, rotating by
+    date, dismissible for the day — spaced return, no
+    streaks, nothing owed. Tapping reopens the trail or
+    the word. Dismissal rides the backup. No new files;
+    Download All stays 126 files, about 25 MB.
+79. GitHub Pages live; test on a real phone
+80. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.
