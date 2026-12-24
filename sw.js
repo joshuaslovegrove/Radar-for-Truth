@@ -1,4 +1,9 @@
-/* Radar for Truth — offline cache, smart save v43
+/* Radar for Truth — offline cache, print calm v44
+   (Joshua, Dec 24 2026, 4:44 AM: typography/spacing/
+   palette — serif Scripture vs sans chrome, 66ch measure,
+   1.75 lines, warm paper / matte charcoal, amber accent.
+   No new files; Download All manifest stays 93.)
+   Smart save v43 history:
    (Joshua, Dec 24 2026, 4:38 AM: Study/Journal prune —
    full schedule folded, hinge pills in Doctrine line
    cards, Foundations Answers button removed, one Save to
@@ -239,7 +244,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-smart-save-v43";
+const CACHE = "radar-print-calm-v44";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest

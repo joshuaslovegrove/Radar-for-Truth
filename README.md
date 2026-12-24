@@ -596,8 +596,21 @@ Library live in the household version.
     (John 3:16, Rom 8:4) into tappable @ chips —
     conservative parser, times/ratios/dates stay plain.
     No new files; Download All manifest stays 93 files.
-35. GitHub Pages live; test on a real phone
-36. Android wrapper (APK), signed, direct share
+35. Print calm v44 (Dec 24, 2026, Joshua's spec: calm
+    print study Bible feel, accessibility intact): serif
+    stack (Literata/Charter/Georgia, system only) for
+    Scripture, verse previews, and chapter overviews;
+    system sans for tabs, buttons, Strong's numbers, and
+    controls. Reading column 66ch centered, 22px mobile
+    padding, Scripture line-height 1.75, verse numbers
+    0.72em muted superscripts. Light warm paper #FAF8F5,
+    ink #1F1E1C, stone borders #E6E1D6; dark matte
+    charcoal #141413, text #E8E4DC, borders #2A2927,
+    amber accent #D4A359 with bold/underline/shape, never
+    color alone. Controls keep stronger borders for low
+    vision. No new files; Download All manifest stays 93.
+36. GitHub Pages live; test on a real phone
+37. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.

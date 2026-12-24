@@ -1,3 +1,16 @@
+/* Print calm v44 (Joshua, Dec 24 2026, 4:44 AM):
+   typography, spacing, palette — serif stack (Literata /
+   Charter / Georgia, system only, no webfont) for Scripture,
+   verse previews, and chapter overviews; system sans for
+   tabs, buttons, Strong's numbers, and controls. Reading
+   column 66ch centered, 22px mobile padding, Scripture
+   line-height 1.75, verse numbers 0.72em muted superscripts.
+   Light warm paper #FAF8F5 / ink #1F1E1C / stone #E6E1D6;
+   dark matte charcoal #141413 / #E8E4DC / #2A2927 with
+   amber #D4A359 accent (bold/underline/shape ride with it,
+   never color alone). Controls keep stronger borders for
+   low vision. Page-flip budget reflowed for the measure
+   and 1.75 lines. No new files; manifest stays 93. */
 /* Smart save v43 (Joshua, Dec 24 2026, 4:38 AM):
    prune Study/Journal clutter, deepen study-to-reflection —
    Reading Plans full schedule behind a quiet
@@ -580,7 +593,11 @@ function applyReadingMode() {
 function pageBudgetChars() {
   const w = Math.min(window.innerWidth || 390, 900);
   const h = window.innerHeight || 700;
-  const container = Math.max(280, w - 116); /* v38 wider margins */
+  /* v44: 66ch measure (about 660px at base size) less the
+     22px column padding each side; narrow screens use the
+     width they have, less main + column padding. */
+  const container = Math.max(260,
+    Math.min(w - 64, 660 * fontScale - 44));
   const charsPerLine = Math.max(24, container / (9.2 * fontScale));
   let pageH = Math.max(300, h - 340);
   const rect = els.verses && els.verses.getBoundingClientRect
@@ -588,7 +605,7 @@ function pageBudgetChars() {
   if (rect && rect.top > 0 && rect.top < h - 200) {
     pageH = Math.max(280, h - rect.top - 200); /* v38 bottom tabs + page bar */
   }
-  const lines = Math.max(8, pageH / (39 * fontScale)); /* v38 line-height 1.95 */
+  const lines = Math.max(8, pageH / (35 * fontScale)); /* v44 line-height 1.75 */
   return Math.max(420, Math.floor(charsPerLine * lines * 0.95));
 }
 function computePageRanges(texts) {
@@ -5537,7 +5554,7 @@ function setupBackup() {
    never by trusting a stored date alone: a browser may
    evict cache under storage pressure, and the button says
    so plainly. About 13 MB; Wi-Fi note in How to Use. */
-const OFFLINE_CACHE = "radar-smart-save-v43";
+const OFFLINE_CACHE = "radar-print-calm-v44";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
