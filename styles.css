@@ -88,6 +88,21 @@ main{max-width:900px; margin:0 auto; padding:0 16px 40px}
 .picker-actions{margin-top:18px}
 .chapter-nav{display:flex; gap:8px; flex-wrap:wrap}
 .chapter-nav.bottom{justify-content:space-between; margin-top:24px}
+/* Portion complete bar v29: calm, subtle, words not color.
+   Sits at the bottom of a plan portion's final chapter. */
+.portion-bar{margin-top:28px}
+.portion-bar .portion-note{color:var(--muted); font-size:.85em; margin:0 0 8px}
+.portion-bar .portion-btn{
+  width:100%; min-height:64px; font-size:1em; font-weight:bold;
+  padding:14px 18px; text-align:center;
+  background:var(--surface2); color:var(--text);
+  border:2px solid var(--border); border-radius:14px; cursor:pointer;
+}
+.portion-bar .portion-done{
+  margin:0; padding:16px 18px; text-align:center; font-weight:bold;
+  background:var(--surface2); border:2px solid var(--border);
+  border-radius:14px;
+}
 .note{color:var(--muted); font-size:.85em; width:100%; margin:4px 0}
 .context h2{margin:0 0 6px; font-size:1.15em}
 .context .label{

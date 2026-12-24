@@ -164,6 +164,17 @@
    Download All button, backup notes, root-fallacy
    guard, certainty honesty, edge cases). Nothing cut;
    How to Use stays the first tab, app opens on Read.
+   Portion bar v29 (Joshua, Dec 24 2026, 2:48 AM: "When
+   a user opens a chapter from a Reading Plan, place a
+   calm, subtle bar right at the bottom of the final
+   chapter in that portion: ✓ Portion complete — Mark
+   done & continue to next"): opening a portion carries
+   plan context into Read; the bar shows only on the
+   portion's final chapter, one tap checks it off in the
+   same plan state and loads the next portion in Read,
+   no bounce back to Study. Final portion rests in grace
+   words; an already-done portion continues without
+   unchecking; reading outside a plan shows no bar.
    Static, no server. Books and traced lexicons load on demand
    and cache on the device. Journal + place + theme in localStorage. */
 
@@ -300,13 +311,14 @@ let highlight = null; /* {from, to} verse range in current chapter */
 let fontScale = store.get("fontScale", 1);
 let theme = store.get("theme", "dark");
 let studyMarks = store.get("studyMarks", true) !== false;
+let planContext = null; /* {days, day} while reading a plan portion (v29) */
 
 const $ = id => document.getElementById(id);
 const els = {};
 ["bookPickerBtn","chapterPickerBtn","pickerPanel","pickerTitle","pickerBody",
  "pickerFormLabel","pickerFormList","pickerFormGrid",
  "pickerBack","pickerCancel","nowReading","bookNote","contextCard","chapterHeading","verses",
- "panel","panelBackdrop","panelBody","panelTrail","journalRef","journalText",
+ "panel","panelBackdrop","panelBody","panelTrail","portionBar","journalRef","journalText",
  "journalList","journalStatus","themeToggle","studyMarksToggle","marksLegend",
  "searchInput","searchStatus",
  "searchResults","returnBar","returnBtn",
@@ -740,7 +752,7 @@ function openChapterPicker(b) {
       form === "list" ? "Chapter " + i : String(i),
       meta.name + " chapter " + i,
       b === bookIdx && i === chapter,
-      () => { closePicker(); goTo(b, i, 1, { scrollTop: true }); }));
+      () => { closePicker(); planContext = null; goTo(b, i, 1, { scrollTop: true }); }));
   }
   els.pickerBody.appendChild(box);
   updateFormSwitch();
@@ -773,6 +785,7 @@ function goTo(b, ch, verse, opts) {
   const meta = BOOKMETA[bookIdx];
   updatePickerLabels();
   els.chapterHeading.textContent = meta.name + " " + chapter;
+  renderPortionBar();
   const scrollAfterRender = () => {
     if (opts.scrollTop) window.scrollTo({ top: 0, behavior: "auto" });
     else if (anchorVerse > 1 || highlight) scrollToVerse(anchorVerse, true);
@@ -959,6 +972,7 @@ function renderChapter() {
     els.verses.appendChild(p);
   });
   els.journalRef.textContent = "Reading: " + meta.name + " " + chapter + " (entries note the chapter).";
+  renderPortionBar();
 }
 
 /* ---------- @ reference chips in plain text ---------- */
@@ -2585,8 +2599,79 @@ function nextUndoneDay(rec, days) {
 }
 function openPortion(days, day) {
   const p = planPortion(days, day);
+  planContext = { days, day };
   setReturn("Study — Reading Plans", withScrollRestore(() => showView("plans")));
   goTo(p.start[0], p.start[1], 1, { scrollTop: true });
+}
+/* Portion complete bar v29 (Joshua, Dec 24 2026, 2:48 AM):
+   plan context rides into Read; a calm bar sits at the
+   bottom of the portion's FINAL chapter only. One tap
+   checks the portion off in the same plan state the Plans
+   list uses and loads the next portion in Read — no bounce
+   back to Study. The final portion rests in grace words,
+   no streaks. An already-done portion shows its done
+   state and continues without unchecking. Reading outside
+   a plan (no context) shows no bar; word dives and
+   branching never clear the context, and stepping chapter
+   to chapter inside the portion keeps it. Picking a book
+   or chapter by hand is deliberate new reading and clears
+   it. */
+function renderPortionBar() {
+  const bar = els.portionBar;
+  if (!bar) return;
+  bar.innerHTML = "";
+  if (!planContext) { bar.classList.add("hidden"); return; }
+  const p = planPortion(planContext.days, planContext.day);
+  const here = CHAPTER_OFFSETS[bookIdx] + chapter;
+  if (here !== p.to) { bar.classList.add("hidden"); return; }
+  bar.classList.remove("hidden");
+  const rec = planRecord(planContext.days);
+  const isDone = rec.done.includes(planContext.day);
+  const isFinal = planContext.day >= planContext.days;
+  const note = document.createElement("p");
+  note.className = "portion-note";
+  note.textContent = "Reading plan · Day " + planContext.day + " of " +
+    planContext.days + " · " + portionLabel(p) +
+    (isDone ? " · ✓ done" : "");
+  bar.appendChild(note);
+  if (isFinal && isDone) {
+    const done = document.createElement("p");
+    done.className = "portion-done";
+    done.setAttribute("role", "status");
+    done.textContent = "✓ Plan complete — Genesis 1 through " +
+      "Revelation 22. Grace with setbacks. " +
+      "The journey always continues.";
+    bar.appendChild(done);
+    return;
+  }
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "portion-btn";
+  btn.id = "portionBarBtn";
+  btn.textContent = isFinal
+    ? "✓ Final portion complete — Mark done. The journey always continues."
+    : isDone
+      ? "✓ Portion done — Continue to next portion"
+      : "✓ Portion complete — Mark done & continue to next";
+  btn.setAttribute("aria-label", btn.textContent +
+    " (Day " + planContext.day + " of " + planContext.days +
+    ", " + portionLabel(p) + ")");
+  btn.addEventListener("click", portionBarTap);
+  bar.appendChild(btn);
+}
+function portionBarTap() {
+  if (!planContext) return;
+  const rec = planRecord(planContext.days);
+  if (!rec.done.includes(planContext.day)) {
+    rec.done.push(planContext.day);
+    savePlans();
+    renderPlans(); /* Study list stays true behind the reader */
+  }
+  if (planContext.day < planContext.days) {
+    openPortion(planContext.days, planContext.day + 1);
+  } else {
+    renderPortionBar(); /* final portion: marked, and rests */
+  }
 }
 function togglePortionDone(days, day) {
   const rec = planRecord(days);
@@ -3916,7 +4001,7 @@ function setupBackup() {
    never by trusting a stored date alone: a browser may
    evict cache under storage pressure, and the button says
    so plainly. About 13 MB; Wi-Fi note in How to Use. */
-const OFFLINE_CACHE = "radar-try-it-cards-v28";
+const OFFLINE_CACHE = "radar-portion-bar-v29";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

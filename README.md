@@ -369,8 +369,19 @@ Library live in the household version.
     honesty, edge cases. Nothing cut. How to Use stays the
     first tab; the app opens on Read. Download All manifest
     stays 93 files.
-20. GitHub Pages live; test on a real phone
-21. Android wrapper (APK), signed, direct share
+20. Portion bar v29 (Dec 24, 2026, Joshua's spec: "When a
+    user opens a chapter from a Reading Plan, place a calm,
+    subtle bar right at the bottom of the final chapter in
+    that portion: ✓ Portion complete — Mark done & continue
+    to next"): plan context rides into Read, the bar shows
+    only on the portion's final chapter, one tap checks it
+    off in the same plan state and loads the next portion
+    in Read without bouncing back to Study. Final portion
+    rests in grace words, no streaks; already-done portions
+    continue without unchecking; reading outside a plan
+    shows no bar. Download All manifest stays 93 files.
+21. GitHub Pages live; test on a real phone
+22. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.
