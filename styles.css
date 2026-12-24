@@ -1632,3 +1632,18 @@ html[data-theme="light"] .backdrop{background:rgba(31,30,28,.28)}
    word block and its badges clear of the header. */
 .panel-body{padding-top:12px; scroll-padding-top:12px}
 .panel-body .badge{margin-top:8px}
+
+/* Dive modes v68 (Joshua, Dec 24 2026, 11:18 AM): Kid /
+   Light / Heavy depth gating. Selected mode = bold +
+   underline + thick border (shape, never color alone);
+   targets stay >=48px. Kid Plain sense reads bigger;
+   the story line and Listen button sit calm under it. */
+.aa-third{flex:1 1 0; min-height:56px; font-size:.95em; font-weight:bold}
+.aa-third[aria-pressed="true"]{
+  border-width:4px; text-decoration:underline;
+  text-underline-offset:5px;
+}
+html[data-dive-mode="kid"] .panel-body .plain-sense{font-size:1.3em}
+.kid-story{font-size:1.05em}
+.kid-listen{width:100%; min-height:56px; font-weight:bold}
+.heavy-facts{margin-top:12px}

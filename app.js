@@ -1,5 +1,26 @@
-/* Dive fine tune v65 (Joshua, Dec 24 2026, 7:14 AM:
-   "fine tune it if need be" — small polish on the v64
+/* Dive modes v68 (Joshua, Dec 24 2026, 11:18 AM: "add
+   modes to the deep dives. Kid mode. Light thinker
+   mode, heavy thinker mode"). Stage 1 of 4: the mode
+   switch + depth gating, no new data. Settings ->
+   Display -> Deep dive mode: Kid / Light / Heavy,
+   remembered under radar.diveMode, carried in backup,
+   validated on import. Light is the default; existing
+   readers keep the current depth until they choose.
+   Kid: one short warm Plain sense line ("What it
+   means"), no drawers, a story line at the first
+   mention, Listen offered in the sheet, trail as a
+   star path. Light: the v64 focused sheet as tuned.
+   Heavy: everything open — badges and count basis
+   visible, first-mention verse shown, both drawers
+   open and no longer mutually exclusive, Septuagint
+   links shown in the senses. Mode changes depth
+   shown, never the BSB words or honesty labels.
+   Also fixed: OFFLINE_CACHE had drifted behind the
+   service worker CACHE name, so a worker update could
+   delete Download All files; the two names move
+   together from here. No new files; Download All
+   manifest stays 95 files, about 14 MB. */
+/* Dive fine tune v65
    sheet only: exclusive-drawer switch anchors the tapped
    head so the scroll spot is not lost, drawer spacing
    rhythm, sheet scroll contained, narrow-phone header
@@ -980,6 +1001,11 @@ fontScale = Math.min(1.6, Math.max(0.85, fontScale));
 let theme = store.get("theme", "dark") === "light" ? "light" : "dark";
 let studyMarks = store.get("studyMarks", false) === true; /* v38: off on first launch; a saved choice wins */
 let readingMode = store.get("readingMode", "scroll") === "pages" ? "pages" : "scroll";
+/* Dive modes v68: Kid / Light / Heavy depth gating.
+   Default Light — new readers and existing readers
+   alike keep the current sheet until they choose. */
+let diveMode = ["kid", "light", "heavy"].includes(store.get("diveMode", "light"))
+  ? store.get("diveMode", "light") : "light";
 let pageIndex = 0;        /* current page, 0-based (v34) */
 let pageRanges = [];      /* [[firstVerse, lastVerse], ...] (v34) */
 let pageChapterKey = null;
@@ -1013,7 +1039,8 @@ const els = {};
  "journalRefInsert",
  "journalTodayLabel","journalPrompt","journalPromptText",
  "journalPromptDismiss","journalVoice","journalVoiceStatus",
- "journalPromptToggle","listenBar","listenToggle","listenStop",
+ "journalPromptToggle","diveModeKid","diveModeLight","diveModeHeavy",
+ "diveModeNote","listenBar","listenToggle","listenStop",
  "listenSpeed","listenNext","listenDismiss","listenStatus"
 ].forEach(id => { els[id] = $(id); });
 
@@ -1095,6 +1122,40 @@ function applyReadingMode() {
     readingMode === "pages" ? "true" : "false");
   store.set("readingMode", readingMode);
 }
+/* Dive modes v68: paint the Settings control, remember
+   the choice, and re-render an open sheet in the new
+   depth at once — the reader sees the change land. */
+const DIVE_MODE_NOTES = {
+  kid: "Kid: one short meaning, a story line, and Listen. No drawers.",
+  light: "Light: Plain sense first, deeper drawers on tap.",
+  heavy: "Heavy: everything open — senses, threads, and links together."
+};
+function applyDiveMode() {
+  document.documentElement.dataset.diveMode = diveMode;
+  [["kid", els.diveModeKid], ["light", els.diveModeLight],
+   ["heavy", els.diveModeHeavy]].forEach(([mode, btn]) => {
+    if (!btn) return;
+    btn.setAttribute("aria-pressed",
+      diveMode === mode ? "true" : "false");
+    btn.setAttribute("aria-label", "Deep dive mode: " +
+      mode[0].toUpperCase() + mode.slice(1) +
+      (diveMode === mode ? " (chosen)" : ""));
+  });
+  if (els.diveModeNote) els.diveModeNote.textContent =
+    DIVE_MODE_NOTES[diveMode];
+  store.set("diveMode", diveMode);
+}
+[["kid", els.diveModeKid], ["light", els.diveModeLight],
+ ["heavy", els.diveModeHeavy]].forEach(([mode, btn]) => {
+  if (!btn) return;
+  btn.addEventListener("click", () => {
+    if (diveMode === mode) return;
+    diveMode = mode;
+    applyDiveMode();
+    if (studyStack.length &&
+        !els.panel.classList.contains("hidden")) renderPanel();
+  });
+});
 function pageBudgetChars() {
   const w = Math.min(window.innerWidth || 390, 900);
   const h = window.innerHeight || 700;
@@ -1730,8 +1791,11 @@ function paintFold(btn, body, label, open) {
     label + (open ? ", open." : ", closed."));
   if (body) body.classList.toggle("hidden", !open);
 }
-function wireFold(btn, body, key, id, label, fallback, onToggle) {
-  let open = foldIsOpen(key, id, fallback);
+function wireFold(btn, body, key, id, label, fallback, onToggle, forceOpen) {
+  /* Dive modes v68: Heavy opens sheet drawers outright;
+     the forced open is not written to fold memory, so
+     Light keeps the reader's own remembered state. */
+  let open = forceOpen ? true : foldIsOpen(key, id, fallback);
   paintFold(btn, body, label, open);
   btn.addEventListener("click", () => {
     open = !open;
@@ -1773,9 +1837,12 @@ function makeDrawer(parent, layer, label, legacyLayers) {
   const migrated = (legacyLayers || []).some(id =>
     foldIsOpen("foldDrawer", id, false));
   const isSheetDrawer = layer === "meaning" || layer === "threads";
+  const heavySheet = isSheetDrawer && diveMode === "heavy";
   const fold = wireFold(head, body, "foldDrawer", layer, label,
     migrated, open => {
-      if (open && isSheetDrawer) {
+      /* Dive modes v68: exclusive drawers are Light's
+         calm; Heavy lets both stand open together. */
+      if (open && isSheetDrawer && diveMode !== "heavy") {
         const closedAbove = sheetDrawers.some(d => d !== fold && d.open &&
           sheetDrawers.indexOf(d) < sheetDrawers.indexOf(fold));
         sheetDrawers.forEach(d => { if (d !== fold && d.open) d.set(false); });
@@ -1793,12 +1860,13 @@ function makeDrawer(parent, layer, label, legacyLayers) {
           }
         }
       }
-    });
+    }, heavySheet);
   if (isSheetDrawer) {
     sheetDrawers.push(fold);
     /* Both-open memory from before v64 resolves to the
        first drawer; single-open memory is kept. */
-    if (fold.open && sheetDrawers.some(d => d !== fold && d.open)) {
+    if (diveMode !== "heavy" && fold.open &&
+        sheetDrawers.some(d => d !== fold && d.open)) {
       fold.set(false);
     }
   }
@@ -3908,11 +3976,14 @@ function renderTrail() {
      for the trail list — origin pill (CLEAR's road),
      jump-back steps, and CLEAR itself. */
   if (els.panelTrailBtn) {
-    els.panelTrailBtn.textContent = "Trail (" + studyStack.length + ")";
+    /* Dive modes v68: Kid walks a star path, not a trail */
+    const kidPath = diveMode === "kid";
+    els.panelTrailBtn.textContent =
+      (kidPath ? "Path (" : "Trail (") + studyStack.length + ")";
     els.panelTrailBtn.setAttribute("aria-expanded",
       trailListOpen ? "true" : "false");
     els.panelTrailBtn.setAttribute("aria-label",
-      "Study trail, " + studyStack.length +
+      (kidPath ? "Word path, " : "Study trail, ") + studyStack.length +
       (studyStack.length === 1 ? " step" : " steps") +
       " — tap to " + (trailListOpen ? "hide" : "see") +
       " the steps and CLEAR");
@@ -3939,7 +4010,7 @@ function renderTrail() {
     const sep = document.createElement("span");
     sep.className = "trail-sep";
     sep.setAttribute("aria-hidden", "true");
-    sep.textContent = "→";
+    sep.textContent = diveMode === "kid" ? "\u2605" : "→";
     row.appendChild(sep);
     const pill = document.createElement("button");
     pill.type = "button";
@@ -4056,6 +4127,9 @@ function renderPanel() {
     b.dataset.taps = saved.taps;
     if (st && saved.text) st.textContent = saved.text;
   });
+  /* Dive modes v68: Kid mode has no Scripture Threads
+     drawer, so the guided walk steps past it to Save. */
+  if (walk && walk.step === 2 && diveMode === "kid") walk.step = 4;
   if (walk && walk.step === 2) {
     const threadsHead = [...els.panelBody.querySelectorAll(".drawer-head")]
       .find(h => h.textContent.indexOf("Scripture Threads") >= 0);
@@ -4538,11 +4612,18 @@ const ROOT_TIP =
 function appendMeaningBlock(parent, opts) {
   const label = document.createElement("p");
   label.className = "plain-label";
-  label.textContent = "Plain sense";
+  /* Dive modes v68: Kid hears "What it means" and one
+     short sentence; the full Plain sense stays Light's
+     and Heavy's. Nothing is reworded — the first
+     sentence stands as written. */
+  label.textContent = opts.kid ? "What it means" : "Plain sense";
   const plain = document.createElement("p");
   plain.className = "plain-sense";
   if (opts.meaning) {
-    plain.textContent = plainSenseText(opts.meaning, opts.forms, opts.strongs);
+    const full = plainSenseText(opts.meaning, opts.forms, opts.strongs);
+    plain.textContent = opts.kid
+      ? (full.split(/(?<=[.!?])\s+/)[0] || full)
+      : full;
   } else if (opts.spreadTop) {
     plain.textContent = "This word is most often glossed \u201C" +
       opts.spreadTop[0] + "\u201D by STEPBible (" +
@@ -4552,6 +4633,7 @@ function appendMeaningBlock(parent, opts) {
       "with the gloss used there.";
   }
   parent.append(label, plain);
+  if (opts.kid) return; /* Kid: no drawers, no gloss wall */
   if (opts.sheet) {
     /* Two drawers v42 (sheet): one "\u25b8 Meaning & Senses"
        drawer — certainty/layer labels and the count-basis
@@ -4567,7 +4649,9 @@ function appendMeaningBlock(parent, opts) {
     if (opts.badges) drawer.appendChild(opts.badges);
     if (opts.facts) drawer.appendChild(opts.facts);
     appendSenses(drawer, parseStrongsNumbers(opts.strongs),
-      Object.assign({}, opts, { inlineSenses: true, hideLxx: true }));
+      Object.assign({}, opts, { inlineSenses: true,
+        /* Heavy shows the Septuagint links in-sheet */
+        hideLxx: diveMode !== "heavy" }));
     rootPictureTexts(opts.strongs).forEach((text, i) => {
       const rp = document.createElement("p");
       rp.className = "root-picture";
@@ -4917,7 +5001,8 @@ function appendBranchGroups(box, e, threadBody) {
         }).catch(() => {});
     }
   };
-  if (foldIsOpen("foldDrawer", "threads", false) ||
+  if (diveMode === "heavy" ||
+      foldIsOpen("foldDrawer", "threads", false) ||
       foldIsOpen("foldDrawer", "thread", false) ||
       foldIsOpen("foldDrawer", "every-verse", false)) load();
   else {
@@ -4990,11 +5075,67 @@ function renderEntry(e) {
       "shown is the first of those traced mentions.";
   }
   facts.textContent = factsText;
+  /* Dive modes v68 — Kid: word, the original word in
+     plain sight, one short meaning, a story line at
+     the first mention, and Listen. No drawers, no
+     badges, no count machinery. The BSB verse in the
+     story preview is exact, like everywhere else. */
+  if (diveMode === "kid") {
+    orig.textContent = e.orig
+      ? (e.lang === "greek" ? "Greek word: " : "Hebrew word: ") + e.orig
+      : (e.lang === "greek" ? "A Greek word" : "A Hebrew word");
+    const kidBlock = document.createElement("div");
+    appendMeaningBlock(kidBlock, {
+      kid: true,
+      meaning: e.meaning, forms: e.forms, strongs: e.strongs
+    });
+    els.panelBody.append(h, orig, kidBlock);
+    if (e.first) {
+      const story = document.createElement("p");
+      story.className = "kid-story";
+      story.textContent = "\u2605 This word first shows up at " +
+        refText(e.first) + ".";
+      const preview = firstMentionPreview(e.first, e.forms);
+      preview.classList.add("hidden");
+      const seeBtn = chipButton("See that verse",
+        "See the first verse this word shows up in, " +
+          refText(e.first),
+        () => {
+          const open = preview.classList.toggle("hidden") === false;
+          seeBtn.textContent = open ? "Hide that verse" : "See that verse";
+          seeBtn.setAttribute("aria-expanded", open ? "true" : "false");
+        });
+      seeBtn.setAttribute("aria-expanded", "false");
+      els.panelBody.append(story, seeBtn, preview);
+    }
+    if (typeof listenSupported !== "undefined" && listenSupported &&
+        studyOrigin && studyOrigin[0] === bookIdx &&
+        studyOrigin[1] === chapter) {
+      const listenBtn = document.createElement("button");
+      listenBtn.type = "button";
+      listenBtn.className = "btn primary kid-listen";
+      listenBtn.textContent = "\u25b6 Listen to this chapter";
+      listenBtn.setAttribute("aria-label",
+        "Listen to " + BOOKMETA[bookIdx].name + " chapter " +
+        chapter + " read aloud from verse " + studyOrigin[2]);
+      listenBtn.addEventListener("click", () => {
+        const from = studyOrigin[2];
+        closePanel(false);
+        startListen(from);
+      });
+      els.panelBody.appendChild(listenBtn);
+    }
+    return;
+  }
+  const heavy = diveMode === "heavy";
   const meaningBlock = document.createElement("div");
   appendMeaningBlock(meaningBlock, {
     sheet: true,
-    meaning: e.meaning, forms: e.forms, strongs: e.strongs, facts,
-    badges,
+    meaning: e.meaning, forms: e.forms, strongs: e.strongs,
+    /* Heavy: badges + count basis stand visible above
+       the drawers instead of inside Root & Lexicon */
+    facts: heavy ? null : facts,
+    badges: heavy ? null : badges,
     returnLabel: "study tree",
     returnAction: () => {
       studyStack = lemmaStack; studyOrigin = lemmaOrigin;
@@ -5007,10 +5148,19 @@ function renderEntry(e) {
     }
   });
   els.panelBody.append(h, orig);
+  if (heavy) {
+    facts.classList.add("heavy-facts");
+    els.panelBody.append(badges, facts);
+  }
   if (e.first) {
-    els.panelBody.appendChild(firstLineBlock(e.first, e.count, e.forms,
-      e.scope === "NT" ? "in the New Testament"
-        : e.scope === "Genesis" ? "in Genesis" : "in the Old Testament"));
+    /* Heavy: the first-mention verse stands open;
+       Light keeps the quiet tappable First line. */
+    els.panelBody.appendChild(heavy
+      ? firstMentionBlock(e.first, e.forms)
+      : firstLineBlock(e.first, e.count, e.forms,
+          e.scope === "NT" ? "in the New Testament"
+            : e.scope === "Genesis" ? "in Genesis"
+            : "in the Old Testament"));
   }
   els.panelBody.appendChild(meaningBlock);
 
@@ -5101,8 +5251,13 @@ function renderPlainWord(word) {
   badges.appendChild(b);
   const p = document.createElement("p");
   p.className = "meaning";
-  p.textContent = "This word is not in the traced set yet, so no meaning is shown — never guessed. " +
-    "The traced layer grows piece by piece.";
+  /* Dive modes v68: Kid hears the same honesty in
+     smaller words — not traced yet, never guessed. */
+  p.textContent = diveMode === "kid"
+    ? "We have not traced this word yet, so we will not guess what it means. " +
+      "The tracing grows piece by piece."
+    : "This word is not in the traced set yet, so no meaning is shown — never guessed. " +
+      "The traced layer grows piece by piece.";
   els.panelBody.append(h, badges, p);
   const wi = wordIndex && wordIndex[base(word)];
   if (wi) {
@@ -8003,6 +8158,11 @@ function validateBackupData(data) {
   }
   if ("readingMode" in data && data.readingMode !== "scroll" &&
       data.readingMode !== "pages") return bad("settings");
+  /* Dive modes v68: the mode rides in the backup. */
+  if ("diveMode" in data && data.diveMode !== "kid" &&
+      data.diveMode !== "light" && data.diveMode !== "heavy") {
+    return bad("settings");
+  }
   /* Listen v56: remembered speed rides in the backup. */
   if ("listenSpeed" in data && data.listenSpeed !== "slower" &&
       data.listenSpeed !== "normal" &&
@@ -8207,7 +8367,11 @@ function setupBackup() {
    never by trusting a stored date alone: a browser may
    evict cache under storage pressure, and the button says
    so plainly. About 14 MB; Wi-Fi note in How to Use. */
-const OFFLINE_CACHE = "radar-listen-v56";
+/* Dive modes v68: this name must match sw.js CACHE —
+   it had drifted (v56 vs v67), and a service-worker
+   update deletes every other cache, Download All
+   files included. Bump both together, every version. */
+const OFFLINE_CACHE = "radar-dive-modes-v68";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
@@ -8379,6 +8543,7 @@ paintJournalPrompt();
 applyFont();
 applyStudyMarks();
 applyReadingMode();
+applyDiveMode();
 updatePickerLabels();
 goTo(bookIdx, chapter, anchorVerse, {});
 if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {

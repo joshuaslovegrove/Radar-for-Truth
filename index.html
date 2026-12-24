@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark" data-study-marks="off" data-reading="scroll">
+<html lang="en" data-theme="dark" data-study-marks="off" data-reading="scroll" data-dive-mode="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -61,6 +61,18 @@
       <button id="readingModeToggle" class="btn aa-full" type="button" aria-pressed="false" aria-label="Reading mode">Scroll</button>
       <p class="aa-label">Study marks</p>
       <button id="studyMarksToggle" class="btn aa-full" type="button" aria-pressed="false" aria-label="Study marks">Off</button>
+      <!-- Dive modes v68 (Joshua, Dec 24 2026, 11:18 AM):
+           Kid / Light / Heavy change how deep a word dive
+           goes — never the BSB words themselves. Light is
+           the default and the depth existing readers keep
+           until they choose otherwise. -->
+      <p class="aa-label" id="aaDiveModeLabel">Deep dive mode</p>
+      <div class="aa-row dive-mode-row" role="group" aria-labelledby="aaDiveModeLabel">
+        <button id="diveModeKid" class="btn aa-third" type="button" aria-pressed="false" aria-label="Deep dive mode: Kid">Kid</button>
+        <button id="diveModeLight" class="btn aa-third" type="button" aria-pressed="true" aria-label="Deep dive mode: Light">Light</button>
+        <button id="diveModeHeavy" class="btn aa-third" type="button" aria-pressed="false" aria-label="Deep dive mode: Heavy">Heavy</button>
+      </div>
+      <p class="aa-note" id="diveModeNote">Light: Plain sense first, deeper drawers on tap.</p>
       <p class="aa-label">Journal prompts</p>
       <button id="journalPromptToggle" class="btn aa-full" type="button" aria-pressed="true" aria-label="Journal prompts">On</button>
       </details>
@@ -140,7 +152,7 @@
           only — context gives the meaning; debated roots are
           omitted or marked uncertain.</p>
       </div>
-        <p class="aa-version">Radar for Truth — taller dive v67</p>
+        <p class="aa-version">Radar for Truth — dive modes v68</p>
       </details>
     </div>
   </div>

@@ -1011,8 +1011,27 @@ Library live in the household version.
     padding + scroll padding. IDs, classes, storage,
     and BSB text byte-true. No new files; Download All
     manifest stays 95 files, about 14 MB.
-59. GitHub Pages live; test on a real phone
-60. Android wrapper (APK), signed, direct share
+59. Dive modes v68 (Dec 24, 2026, Joshua: "add modes
+    to the deep dives. Kid mode. Light thinker mode,
+    heavy thinker mode"). Stage 1 of 4: Settings ->
+    Display -> Deep dive mode Kid / Light / Heavy,
+    remembered, carried in backup; Light default,
+    existing readers keep current depth until they
+    choose. Kid: one short "What it means" line, no
+    drawers, story line at the first mention, Listen
+    in the sheet, trail as a star path. Light: the
+    focused sheet as tuned. Heavy: everything open —
+    badges and count basis visible, first-mention
+    verse shown, both drawers open together,
+    Septuagint links in the senses. Mode changes
+    depth shown, never the BSB words. Also fixed:
+    the Download All cache name had drifted behind
+    the service worker's, so a worker update could
+    delete downloaded files; the names move together
+    now. No new files; Download All manifest stays
+    95 files, about 14 MB.
+60. GitHub Pages live; test on a real phone
+61. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.
