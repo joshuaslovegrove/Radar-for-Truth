@@ -380,8 +380,17 @@ Library live in the household version.
     rests in grace words, no streaks; already-done portions
     continue without unchecking; reading outside a plan
     shows no bar. Download All manifest stays 93 files.
-21. GitHub Pages live; test on a real phone
-22. Android wrapper (APK), signed, direct share
+21. Sticky header v30 (Dec 24, 2026, Joshua's spec: "Make
+    the Top Header Sticky (and Auto-Hiding on Scroll"):
+    the header sticks, slides away on a deliberate scroll
+    down (48px, past the header) so the text gets the
+    screen, returns on a deliberate scroll up (24px) or at
+    the top. The tab bar stays reachable — sticky under
+    the header, rising to the top while it is hidden.
+    Reduced motion respected; bottom Back bar unchanged.
+    Download All manifest stays 93 files.
+22. GitHub Pages live; test on a real phone
+23. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.

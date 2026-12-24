@@ -1,6 +1,8 @@
 :root{
   --font-scale:1;
+  --header-h:0px; /* measured in app.js; tabs stick under header */
 }
+html{scroll-padding-top:calc(var(--header-h) + 84px)}
 html[data-theme="dark"]{
   --bg:#0d1117; --surface:#161c26; --surface2:#1e2735;
   --text:#f2f5f9; --muted:#c3cedb; --border:#3d4c63;
@@ -24,6 +26,16 @@ body{
   justify-content:space-between; padding:14px 16px;
   border-bottom:3px solid var(--border); background:var(--surface);
   position:sticky; top:0; z-index:20;
+  /* Sticky header v30 (Joshua, Dec 24 2026, 2:55 AM): the
+     header sticks, then slides away on a deliberate scroll
+     down so the text gets the screen; it returns on scroll
+     up or at the top. Calm transform, no layout shift. */
+  transition:transform .28s ease;
+  will-change:transform;
+}
+body.header-hidden .topbar{
+  transform:translateY(-105%);
+  pointer-events:none;
 }
 .brand{display:flex; gap:12px; align-items:center}
 .brand-mark{font-size:2em; line-height:1; color:var(--accent)}
@@ -42,7 +54,21 @@ textarea:focus-visible, .word:focus-visible, .chip:focus-visible{
 }
 .btn.primary{background:var(--accent); color:var(--accent-text); border-color:var(--accent); font-weight:bold}
 .btn:disabled{opacity:.45; cursor:not-allowed}
-.tabs{display:flex; flex-wrap:wrap; gap:8px; padding:12px 16px 0; max-width:900px; margin:0 auto}
+.tabs{
+  display:flex; flex-wrap:wrap; gap:8px; padding:12px 16px 0;
+  max-width:900px; margin:0 auto;
+  /* Tabs stay reachable (v30): sticky under the header, and
+     they rise to the top when the header slides away.
+     Navigation is never lost. Background covers text
+     scrolling beneath. */
+  position:sticky; top:var(--header-h); z-index:19;
+  background:var(--bg);
+  transition:top .28s ease;
+}
+body.header-hidden .tabs{top:0}
+@media (prefers-reduced-motion: reduce){
+  .topbar, .tabs{transition:none}
+}
 .tab{
   font:inherit; font-size:.9em; min-height:52px; padding:10px 20px;
   border:2px solid var(--border); border-bottom:none; border-radius:12px 12px 0 0;
@@ -257,7 +283,7 @@ footer{max-width:900px; margin:0 auto; padding:0 16px 36px; color:var(--muted); 
 body.has-return{padding-bottom:124px}
 /* anchored spots land clear of the sticky header on return */
 .doctrine-line, #doctrineWordDetail, .journal-entry,
-.search-result, .plan-row{scroll-margin-top:150px}
+.search-result, .plan-row{scroll-margin-top:calc(var(--header-h) + 84px)}
 .search-row{display:flex; gap:8px; flex-wrap:wrap; margin:8px 0}
 .search-row input{
   font:inherit; font-size:1em; flex:1 1 220px; min-height:52px;
@@ -365,7 +391,7 @@ input[type="date"]:focus-visible{outline:4px solid var(--accent); outline-offset
 .f-title{font-size:1.4em; margin:0 0 8px; text-decoration:underline; text-underline-offset:5px}
 .f-point{font-size:1.2em; font-weight:bold; line-height:1.5; margin:8px 0}
 .f-section{margin:22px 0 6px; font-size:1.1em; text-decoration:underline; text-underline-offset:5px}
-.f-q{border-top:2px solid var(--border); padding:16px 0 10px; scroll-margin-top:150px}
+.f-q{border-top:2px solid var(--border); padding:16px 0 10px; scroll-margin-top:calc(var(--header-h) + 84px)}
 .f-q-head{margin:0 0 6px; font-size:1.05em}
 .f-done-mark{font-weight:bold}
 .f-prompt{margin:6px 0}

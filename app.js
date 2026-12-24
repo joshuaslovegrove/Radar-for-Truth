@@ -175,6 +175,15 @@
    no bounce back to Study. Final portion rests in grace
    words; an already-done portion continues without
    unchecking; reading outside a plan shows no bar.
+   Sticky header v30 (Joshua, Dec 24 2026, 2:55 AM:
+   "Make the Top Header Sticky (and Auto-Hiding on
+   Scroll"): the top header sticks, slides away on a
+   deliberate scroll down so the text gets the whole
+   screen, and returns on scroll up or at the top.
+   The tab bar stays reachable — sticky under the
+   header, rising to the top when the header hides.
+   Humane thresholds, no flicker; reduced motion
+   respected; the bottom Back bar is unchanged.
    Static, no server. Books and traced lexicons load on demand
    and cache on the device. Journal + place + theme in localStorage. */
 
@@ -371,6 +380,64 @@ els.studyMarksToggle.addEventListener("click", () => { studyMarks = !studyMarks;
 els.themeToggle.addEventListener("click", () => { theme = theme === "dark" ? "light" : "dark"; applyTheme(); });
 $("fontUp").addEventListener("click", () => { fontScale += 0.1; applyFont(); });
 $("fontDown").addEventListener("click", () => { fontScale -= 0.1; applyFont(); });
+
+/* Sticky header v30: auto-hide on scroll. The header is
+   sticky in CSS; here a deliberate scroll down (48px in one
+   direction, past the header itself) slides it away, a
+   deliberate scroll up (24px) or reaching the top brings
+   it back. Small scrolls never flicker it. The tabs stay
+   sticky underneath and rise to the top while it is gone,
+   so navigation is never lost. Focus inside the header
+   keeps it shown. Reduced motion is handled in CSS. */
+(function setupStickyHeader() {
+  const header = document.querySelector(".topbar");
+  if (!header) return;
+  const measure = () => {
+    document.documentElement.style.setProperty(
+      "--header-h", header.offsetHeight + "px");
+  };
+  measure();
+  window.addEventListener("resize", measure);
+  if (typeof ResizeObserver !== "undefined") {
+    new ResizeObserver(measure).observe(header);
+  }
+  let lastY = Math.max(0, window.scrollY || 0);
+  let travel = 0; /* signed px since last direction change */
+  let hidden = false;
+  let ticking = false;
+  const setHidden = h => {
+    if (h === hidden) return;
+    hidden = h;
+    document.body.classList.toggle("header-hidden", h);
+  };
+  const onScroll = () => {
+    ticking = false;
+    const y = Math.max(0, window.scrollY || 0);
+    const dy = y - lastY;
+    lastY = y;
+    if (y <= 8) { travel = 0; setHidden(false); return; }
+    if (dy > 0) {
+      travel = travel > 0 ? travel + dy : dy;
+      if (travel > 48 && y > header.offsetHeight + 40 &&
+          !header.contains(document.activeElement)) {
+        setHidden(true);
+      }
+    } else if (dy < 0) {
+      travel = travel < 0 ? travel + dy : dy;
+      if (travel < -24) setHidden(false);
+    }
+  };
+  window.addEventListener("scroll", () => {
+    if (ticking) return;
+    ticking = true;
+    if (window.requestAnimationFrame) {
+      window.requestAnimationFrame(onScroll);
+    } else {
+      onScroll();
+    }
+  }, { passive: true });
+  header.addEventListener("focusin", () => setHidden(false));
+})();
 
 /* ---------- tabs ---------- */
 /* Study grouped v26 (Joshua, Dec 24 2026, 2:37 AM): the
@@ -4001,7 +4068,7 @@ function setupBackup() {
    never by trusting a stored date alone: a browser may
    evict cache under storage pressure, and the button says
    so plainly. About 13 MB; Wi-Fi note in How to Use. */
-const OFFLINE_CACHE = "radar-portion-bar-v29";
+const OFFLINE_CACHE = "radar-sticky-header-v30";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

@@ -1,9 +1,12 @@
-/* Radar for Truth — offline cache, portion bar v29
+/* Radar for Truth — offline cache, sticky header v30
+   (Joshua, Dec 24 2026, 2:55 AM: top header sticky and
+   auto-hiding on scroll; tabs stay reachable.
+   No new files; Download All manifest stays 93 files.)
+   Portion bar v29 history:
    (Joshua, Dec 24 2026, 2:48 AM: calm "✓ Portion
    complete — Mark done & continue to next" bar at the
    bottom of a plan portion's final chapter; one tap
-   checks it off and loads the next portion in Read.
-   No new files; Download All manifest stays 93 files.)
+   checks it off and loads the next portion in Read.)
    Try-it cards v28 history:
    (Joshua, Dec 24 2026, 2:41 AM: How to Use bullet wall
    replaced by five interactive Try-it cards; the whole
@@ -155,7 +158,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-portion-bar-v29";
+const CACHE = "radar-sticky-header-v30";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
