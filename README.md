@@ -524,8 +524,26 @@ Library live in the household version.
     & Offline inside the Aa menu. Nothing deleted;
     bridges land true. No new files; Download All
     manifest stays 93 files.
-31. GitHub Pages live; test on a real phone
-32. Android wrapper (APK), signed, direct share
+31. Minimal polish v40 (Dec 24, 2026, Joshua's spec:
+    final minimalist polish): How to Use moves out of
+    the bottom tab bar into the Aa menu above Settings
+    & Offline, leaving four clean tabs (Read · Study ·
+    Search · Journal) — Aa sits top-right on every
+    screen, so help stays findable on first launch.
+    Duplicate bottom Prev/Next bars removed: Read holds
+    one bar in both modes (chapter bar in Scroll, page
+    bar in Pages; portion bar untouched). Overview line
+    shortened to "▸ Overview & key words". Study
+    subtitle, Search helper sentence, and Journal
+    explanation paragraphs trimmed; journal guidance
+    rides in the placeholder in both Note and Check-in
+    modes, five lines preserved. "Backup & Export"
+    subheading in Settings & Offline, separate from
+    Download All for Offline. Features intact; trimmed
+    facts already carried in Aa/About or the placeholder.
+    No new files; Download All manifest stays 93 files.
+32. GitHub Pages live; test on a real phone
+33. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.

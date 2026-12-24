@@ -1,4 +1,11 @@
-/* Radar for Truth — offline cache, minimal screens v39
+/* Radar for Truth — offline cache, minimal polish v40
+   (Joshua, Dec 24 2026, 4:22 AM: final minimalist polish —
+   How to Use into the Aa menu above Settings & Offline,
+   four clean bottom tabs, one Prev/Next bar in Read both
+   modes, short overview line, micro-copy trimmed, Backup
+   & Export subheading. No new files; Download All
+   manifest stays 93.)
+   Minimal screens v39 history:
    (Joshua, Dec 24 2026, 4:05 AM: minimalist redesign across
    all remaining screens — sheet, picker, Study 2x2, Search,
    Journal one canvas, Aa Settings & Offline. No new files;
@@ -210,7 +217,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-minimal-screens-v39";
+const CACHE = "radar-minimal-polish-v40";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest

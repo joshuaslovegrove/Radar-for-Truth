@@ -174,7 +174,6 @@ main{max-width:900px; margin:0 auto; padding:12px 16px 40px}
 .pick-btn.current{border:4px solid var(--accent); font-weight:bold; text-decoration:underline; text-underline-offset:4px}
 .picker-actions{margin-top:18px}
 .chapter-nav{display:flex; gap:8px; flex-wrap:wrap}
-.chapter-nav.bottom{justify-content:space-between; margin-top:24px}
 /* Portion complete bar v29: calm, subtle, words not color.
    Sits at the bottom of a plan portion's final chapter. */
 .portion-bar{margin-top:28px}
@@ -762,6 +761,10 @@ html[data-reading="pages"] .verse.page-hidden{display:none}
 .aa-popover{width:min(560px, calc(100vw - 24px))}
 .aa-settings{border-top:2px solid var(--border); margin-top:18px; padding-top:4px}
 .aa-settings-head{font-size:1.05em}
+/* Minimal polish v40: Backup & Export subheading, visually
+   separate from Download All for Offline above it. */
+.aa-backup-head{font-size:1.05em; margin-top:22px;
+  border-top:1px solid var(--border); padding-top:14px}
 .aa-settings .fold-head{min-height:56px}
 .aa-settings .about-body{font-size:.92em; line-height:1.6}
 .aa-settings .offline-actions .btn{width:100%}
@@ -878,7 +881,6 @@ html[data-reading="pages"] .verse.page-hidden{display:none}
   margin:14px 0 6px;
 }
 .search-example{min-height:52px}
-.search-note{color:var(--muted)}
 #searchResults{max-width:720px; margin:18px auto 0}
 .search-result{padding:24px 6px; line-height:1.7}
 .search-result .chip{min-height:52px; font-weight:bold; margin-bottom:8px}

@@ -25,7 +25,7 @@
     <button id="aaBtn" class="btn aa-btn" type="button"
       aria-haspopup="dialog" aria-expanded="false"
       aria-controls="aaPopover"
-      aria-label="Aa settings">Aa</button>
+      aria-label="Aa settings and How to Use">Aa</button>
     <div id="aaPopover" class="aa-popover hidden" role="dialog"
       aria-label="Aa settings">
       <div class="aa-head">
@@ -45,6 +45,13 @@
       <button id="readingModeToggle" class="btn aa-full" type="button" aria-pressed="false">Reading: Scroll</button>
       <p class="aa-label">Light or dark</p>
       <button id="themeToggle" class="btn aa-full" type="button" aria-pressed="true">Switch to Light</button>
+      <!-- Minimal polish v40: How to Use lives in the Aa menu,
+           above Settings & Offline, so the bottom bar holds
+           four clean tabs. The Aa button sits top-right on
+           every screen, so help stays one tap away on first
+           launch too. -->
+      <p class="aa-label">Help</p>
+      <button id="howtoBtn" class="btn aa-full" type="button">How to Use — five Try-it cards</button>
       <div class="aa-settings" id="aaSettingsOffline">
         <p class="aa-label aa-settings-head">Settings &amp; Offline</p>
         <p class="aa-note">Download All for Offline, Backup &amp;
@@ -53,6 +60,7 @@
         <button id="downloadAllBtn" class="btn primary" type="button">Download All for Offline</button>
         <p id="downloadAllStatus" class="note" role="status"></p>
       </div>
+      <p class="aa-label aa-backup-head">Backup &amp; Export</p>
       <button id="backupFoldHead" class="fold-head" type="button"
         aria-controls="backupFoldBody"></button>
       <div id="backupFoldBody" class="fold-body hidden">
@@ -95,10 +103,13 @@
           1,189 chapters, 31,102 verses.</li>
         <li>Large print, dark and light.</li>
         <li>The app opens on <strong>Read</strong>, at your saved place.</li>
-        <li>The tabs sit in a bar at the bottom of the screen,
+        <li>Four tabs sit in a bar at the bottom of the screen,
           in thumb reach: <strong>Read</strong> ·
           <strong>Study</strong> · <strong>Search</strong> ·
-          <strong>Journal</strong> · <strong>How to Use</strong>.</li>
+          <strong>Journal</strong>. <strong>How to Use</strong>
+          lives in the <strong>Aa</strong> menu at the top right,
+          above <strong>Settings &amp; Offline</strong> — one tap
+          from any screen, first launch included.</li>
         <li>The chosen tab is bold, underlined, and marked
           with a thick line — said in shape and words,
           never color alone.</li>
@@ -209,7 +220,7 @@
         <li><strong>Switch to Light / Switch to Dark</strong>
           in the <strong>Aa</strong> settings changes the theme.</li>
         <li>Each chapter starts with one quiet text link:
-          <strong>▸ Chapter overview &amp; key words</strong>.</li>
+          <strong>▸ Overview &amp; key words</strong>.</li>
         <li>It stays folded, so verse 1 sits right at eye level.</li>
         <li>Tap the line to open the overview and key words.
           Tap again to close it.</li>
@@ -712,7 +723,7 @@
 <main>
   <section id="view-read" class="view">
     <div class="picker">
-      <div class="chapter-nav">
+      <div class="chapter-nav" id="chapterNav">
         <button id="prevChapter" class="btn" type="button">← Prev</button>
         <button id="nextChapter" class="btn" type="button">Next →</button>
       </div>
@@ -744,7 +755,7 @@
 
     <div class="overview-fold" id="overviewFold">
       <button id="overviewToggle" class="overview-link" type="button"
-        aria-expanded="false" aria-controls="contextCard">▸ Chapter overview &amp; key words — tap to open</button>
+        aria-expanded="false" aria-controls="contextCard">▸ Overview &amp; key words</button>
       <article id="contextCard" class="card context hidden" aria-label="Chapter overview"></article>
     </div>
 
@@ -761,16 +772,10 @@
 
     <div id="portionBar" class="portion-bar hidden"></div>
 
-    <div id="pageBarBottom" class="page-bar hidden" role="group" aria-label="Turn the page">
-      <button id="prevPage2" class="btn page-btn" type="button">◀ Prev page</button>
-      <span id="pageStatus2" class="page-status" role="status"></span>
-      <button id="nextPage2" class="btn page-btn" type="button">Next page ▶</button>
-    </div>
-
-    <div class="chapter-nav bottom">
-      <button id="prevChapter2" class="btn" type="button">← Prev chapter</button>
-      <button id="nextChapter2" class="btn" type="button">Next chapter →</button>
-    </div>
+    <!-- Minimal polish v40: one Prev/Next bar in Read, both
+         modes — the chapter bar in Scroll, the page bar in
+         Pages. The duplicate bottom bars are gone; swipe,
+         arrow keys, and the portion bar are untouched. -->
   </section>
 
 
@@ -782,7 +787,6 @@
   <section id="view-study" class="view hidden">
     <div id="studyDashboard">
       <h2>Study</h2>
-      <p class="note">Four guided tools. Tap one to open it.</p>
       <div class="study-dashboard">
         <button class="study-card" type="button" data-study-open="plans">
           <strong>Reading Plans</strong>
@@ -971,8 +975,6 @@
         <button class="pill search-example" type="button" data-q="H2617">H2617</button>
         <button class="pill search-example" type="button" data-q="steadfast love">steadfast love</button>
       </div>
-      <p class="note search-note">A word, a phrase, a reference, or a
-        Strong's number. ★ marks the first mention.</p>
       <p id="searchStatus" class="note" role="status"></p>
     </div>
     <div id="searchResults"></div>
@@ -987,11 +989,6 @@
   <section id="view-journal" class="view hidden">
     <div class="card journal-canvas">
       <h2>Journal</h2>
-      <p class="note">One journal: notes and the daily check-in
-        together, the check-in as a labeled section inside the
-        day's entry. Saved on this device only. Backup &amp; export
-        live in the <strong>Aa</strong> menu, under
-        <strong>Settings &amp; Offline</strong>.</p>
       <div class="segmented" role="group" aria-label="Writing mode: note or check-in">
         <button id="journalModeNote" class="btn segment selected" type="button"
           aria-pressed="true">✓ Note</button>
@@ -1000,14 +997,10 @@
       </div>
       <p id="journalRef" class="note"></p>
       <div id="checkinIntro" class="hidden">
-        <p class="note">Where did the teaching meet your day — which
-          line held you, what you noticed. Grace, no streaks: missed
-          days lose nothing, and nothing is owed. Saving puts it in
-          today's journal entry, under <strong>Daily check-in</strong>.</p>
         <ol id="checkinLines" class="checkin-lines"></ol>
       </div>
       <label id="journalTextLabel" for="journalText"><strong>New entry</strong></label>
-      <textarea id="journalText" rows="6" placeholder="What did you notice? What will you dig into?"></textarea>
+      <textarea id="journalText" rows="6" placeholder="What did you notice? What will you dig into? Saved on this device only."></textarea>
       <button id="journalSave" class="btn primary" type="button">Save entry</button>
       <p id="journalStatus" class="note" role="status"></p>
     </div>
@@ -1071,13 +1064,13 @@
 
 <!-- Minimal reader v38: main tabs fixed at the bottom,
      thumb reach, labels in words. Same order on desktop —
-     one calm map at every width. -->
+     one calm map at every width. Minimal polish v40:
+     four clean tabs; How to Use lives in the Aa menu. -->
 <nav class="tabs" aria-label="Main">
   <button class="tab active" data-view="read" type="button">Read</button>
   <button class="tab" data-view="study" type="button">Study</button>
   <button class="tab" data-view="search" type="button">Search</button>
   <button class="tab" data-view="journal" type="button">Journal</button>
-  <button class="tab" data-view="howto" type="button">How to Use</button>
 </nav>
 
 <div id="panelBackdrop" class="backdrop hidden" aria-hidden="true"></div>
@@ -1093,7 +1086,7 @@
 </aside>
 
 <footer>
-  <p>Radar for Truth — solo study edition (minimal screens v39).
+  <p>Radar for Truth — solo study edition (minimal polish v40).
      BSB text public domain. Strong's (1894/1890) public domain.
      Senses: BDB (1906) / Abbott-Smith (1922), public domain.
      Alignment: STEPBible TAHOT/TAGNT, CC BY 4.0.

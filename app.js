@@ -1,3 +1,19 @@
+/* Minimal polish v40 (Joshua, Dec 24 2026, 4:22 AM):
+   final minimalist polish — How to Use moves out of the
+   bottom tab bar into the Aa menu above Settings &
+   Offline (four clean tabs: Read, Study, Search,
+   Journal; Aa sits top-right on every screen, so help
+   stays findable on first launch); duplicate bottom
+   Prev/Next bars removed so Read holds one bar in both
+   modes (chapter bar in Scroll, page bar in Pages,
+   portion bar untouched); overview line shortened to
+   "▸ Overview & key words"; Study subtitle, Search
+   helper, and Journal explanation trimmed (journal
+   guidance rides in the placeholder, both modes; the
+   five lines stay); "Backup & Export" subheading in
+   Settings & Offline. Features intact, facts relocated
+   or already carried in Aa/About. No new files;
+   Download All manifest stays 93 files. */
 /* Minimal screens v39 (Joshua, Dec 24 2026, 4:05 AM):
    the minimalist redesign across all remaining screens —
    dive sheet opens with only word, root, Strong's number,
@@ -434,8 +450,8 @@ const els = {};
  "pickerBack","pickerCancel","pickerFilterForm","pickerFilterInput","pickerFilterStatus","bookNote","overviewToggle","contextCard","chapterHeading","verses",
  "panel","panelBackdrop","panelBody","panelTrail","portionBar","journalRef","journalText",
  "journalList","journalStatus","themeToggle","studyMarksToggle","marksLegend","aaBtn","aaPopover","aaClose",
- "readingModeToggle","overviewFold","pageBar","pageBarBottom",
- "prevPage","nextPage","prevPage2","nextPage2","pageStatus","pageStatus2",
+ "readingModeToggle","overviewFold","pageBar","chapterNav",
+ "prevPage","nextPage","pageStatus","howtoBtn",
  "searchInput","searchStatus",
  "searchResults","returnBar","returnBtn",
  "planPicker","planStatus","planNextHeading","planNextRange","planNextNote",
@@ -554,9 +570,10 @@ function paintPage() {
   const pages = readingMode === "pages" && pageRanges.length > 0;
   const meta = BOOKMETA[bookIdx];
   els.pageBar.classList.toggle("hidden", !pages);
-  els.pageBarBottom.classList.toggle("hidden", !pages);
-  const bottomNav = document.querySelector(".chapter-nav.bottom");
-  if (bottomNav) bottomNav.classList.toggle("hidden", pages);
+  /* Minimal polish v40: one Prev/Next bar in Read, both
+     modes — the page bar in Pages (its edge buttons walk
+     chapters), the chapter bar in Scroll. */
+  if (els.chapterNav) els.chapterNav.classList.toggle("hidden", pages);
   if (!pages) {
     els.verses.querySelectorAll(".verse.page-hidden")
       .forEach(el => el.classList.remove("page-hidden"));
@@ -579,18 +596,15 @@ function paintPage() {
   const status = "Page " + (pageIndex + 1) + " of " + pageRanges.length +
     " — " + meta.name + " " + chapter;
   els.pageStatus.textContent = status;
-  els.pageStatus2.textContent = status;
   const prevLabel = pageIndex > 0 ? "◀ Prev page" : "◀ Prev chapter";
   const nextLabel = pageIndex < pageRanges.length - 1
     ? "Next page ▶" : "Next chapter ▶";
-  [els.prevPage, els.prevPage2].forEach(b => {
-    b.textContent = prevLabel; b.disabled = atStart;
-    b.setAttribute("aria-label", prevLabel + " (" + status + ")");
-  });
-  [els.nextPage, els.nextPage2].forEach(b => {
-    b.textContent = nextLabel; b.disabled = atEnd;
-    b.setAttribute("aria-label", nextLabel + " (" + status + ")");
-  });
+  els.prevPage.textContent = prevLabel;
+  els.prevPage.disabled = atStart;
+  els.prevPage.setAttribute("aria-label", prevLabel + " (" + status + ")");
+  els.nextPage.textContent = nextLabel;
+  els.nextPage.disabled = atEnd;
+  els.nextPage.setAttribute("aria-label", nextLabel + " (" + status + ")");
   /* The portion bar waits on the final page of its chapter. */
   if (pageIndex === pageRanges.length - 1) renderPortionBar();
   else els.portionBar.classList.add("hidden");
@@ -639,10 +653,8 @@ function turnPage(delta) {
     goTo(b, ch, 1, { scrollTop: true, pageLast: true });
   }
 }
-[els.prevPage, els.prevPage2].forEach(b =>
-  b.addEventListener("click", () => turnPage(-1)));
-[els.nextPage, els.nextPage2].forEach(b =>
-  b.addEventListener("click", () => turnPage(1)));
+els.prevPage.addEventListener("click", () => turnPage(-1));
+els.nextPage.addEventListener("click", () => turnPage(1));
 /* Swipe chapters v36 (Joshua, Dec 24 2026, 3:14 AM:
    "Swipe & Arrow-Key Chapter Navigation"). Pages mode
    keeps its page swipe. Scroll mode gains chapter swipe:
@@ -757,6 +769,11 @@ els.aaBtn.addEventListener("click", e => {
   setAaOpen(els.aaPopover.classList.contains("hidden"));
 });
 els.aaClose.addEventListener("click", () => setAaOpen(false));
+/* Minimal polish v40: How to Use in the Aa menu, above
+   Settings & Offline. showView closes the popover. */
+if (els.howtoBtn) {
+  els.howtoBtn.addEventListener("click", () => showView("howto"));
+}
 els.aaPopover.addEventListener("click", e => e.stopPropagation());
 document.addEventListener("click", e => {
   if (els.aaPopover.classList.contains("hidden")) return;
@@ -1403,8 +1420,8 @@ function stepChapter(delta) {
   clearPlanContextIfSteppingOut(b, ch);
   goTo(b, ch, 1, { scrollTop: true });
 }
-["prevChapter", "prevChapter2"].forEach(id => $(id).addEventListener("click", () => stepChapter(-1)));
-["nextChapter", "nextChapter2"].forEach(id => $(id).addEventListener("click", () => stepChapter(1)));
+$("prevChapter").addEventListener("click", () => stepChapter(-1));
+$("nextChapter").addEventListener("click", () => stepChapter(1));
 
 /* ---------- navigation ---------- */
 let renderToken = 0;
@@ -1436,7 +1453,6 @@ function goTo(b, ch, verse, opts) {
   } else {
     els.verses.innerHTML = "";
     els.pageBar.classList.add("hidden");
-    els.pageBarBottom.classList.add("hidden");
     const p = document.createElement("p");
     p.className = "note";
     p.textContent = "Loading " + meta.name + "…";
@@ -1545,8 +1561,11 @@ let overviewChapterKey = null;
 function setOverviewOpen(open) {
   els.overviewToggle.setAttribute("aria-expanded", open ? "true" : "false");
   els.overviewToggle.textContent = open
-    ? "▾ Chapter overview & key words — tap to close"
-    : "▸ Chapter overview & key words — tap to open";
+    ? "▾ Overview & key words"
+    : "▸ Overview & key words";
+  els.overviewToggle.setAttribute("aria-label",
+    "Overview and key words" +
+    (open ? ", open. Tap to close." : ", closed. Tap to open."));
   els.contextCard.classList.toggle("hidden", !open);
 }
 els.overviewToggle.addEventListener("click", () => {
@@ -1606,8 +1625,8 @@ function renderChapter() {
   els.chapterHeading.textContent = meta.name + " " + chapter;
   const atStart = bookIdx === 0 && chapter === 1;
   const atEnd = bookIdx === BOOKMETA.length - 1 && chapter === meta.chapters;
-  $("prevChapter").disabled = $("prevChapter2").disabled = atStart;
-  $("nextChapter").disabled = $("nextChapter2").disabled = atEnd;
+  $("prevChapter").disabled = atStart;
+  $("nextChapter").disabled = atEnd;
   els.bookNote.textContent = lexiconLoaded[meta.testament]
     ? ""
     : "Loading the traced layer for the " + (meta.testament === "OT" ? "Old" : "New") + " Testament… reading works meanwhile.";
@@ -3287,9 +3306,14 @@ function setJournalMode(mode) {
     els.journalTextLabel.innerHTML = checkin
       ? "<strong>Today's check-in</strong>" : "<strong>New entry</strong>";
   }
+  /* Minimal polish v40: the explanation paragraphs are
+     gone; the placeholder carries the guidance, both modes. */
   els.journalText.placeholder = checkin
-    ? "Where did the teaching meet your day?"
-    : "What did you notice? What will you dig into?";
+    ? "Where did the teaching meet your day — which line held you, " +
+      "what you noticed? Grace, no streaks. Saves under Daily " +
+      "check-in in today's entry."
+    : "What did you notice? What will you dig into? " +
+      "Saved on this device only.";
   if (els.journalSave) {
     els.journalSave.textContent = checkin ? "Save check-in" : "Save entry";
   }
@@ -4984,7 +5008,7 @@ function setupBackup() {
    never by trusting a stored date alone: a browser may
    evict cache under storage pressure, and the button says
    so plainly. About 13 MB; Wi-Fi note in How to Use. */
-const OFFLINE_CACHE = "radar-minimal-screens-v39";
+const OFFLINE_CACHE = "radar-minimal-polish-v40";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
