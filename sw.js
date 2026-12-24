@@ -1,4 +1,4 @@
-/* Radar for Truth — offline cache, most used order v59
+/* Radar for Truth — offline cache, help button v60
    (Joshua, Dec 24 2026, ~6:24 AM: "Inline Note Reference
    Placeholder" / "Yes" — "@verse" insert button beside
    every note box; typed "@" or "{{ref}}" resolves to
@@ -335,7 +335,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-most-used-order-v59";
+const CACHE = "radar-help-button-v60";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest

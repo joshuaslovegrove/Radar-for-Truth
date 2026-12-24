@@ -63,7 +63,14 @@ h1{font-size:1.35em; margin:0}
    Every reading control lives in the Aa popover. */
 .topbar .place-pill{
   flex:1 1 auto; width:auto; max-width:560px; min-height:56px;
-  font-size:1.05em; padding:10px 20px;
+  min-width:0; font-size:1.05em; padding:10px 20px;
+}
+/* Help button v60: "? Help" opposite the ••• Settings
+   button, same quiet pill shape and target size. */
+.help-btn{
+  flex:none; min-width:60px; min-height:56px;
+  border-radius:999px; font-size:1em; font-weight:bold;
+  padding:10px 16px; white-space:nowrap;
 }
 .aa-wrap{position:relative; flex:none}
 .aa-btn{

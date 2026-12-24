@@ -889,8 +889,18 @@ Library live in the household version.
     kept — already most-to-least or in teaching
     sequence. BSB text byte-true. No new files;
     Download All manifest stays 95 files, about 14 MB.
-51. GitHub Pages live; test on a real phone
-52. Android wrapper (APK), signed, direct share
+51. Help button v60 (Dec 24, 2026, Joshua: "Can there
+    be a help button on opposite side of settings
+    button"). A quiet "? Help" button sits top-left,
+    opposite the ••• Settings button, place pill
+    between them. It opens How to Use from any screen;
+    the Back bar names the exact place left and
+    returns to it. The contextual Help lines stay and
+    share the same return. BSB text byte-true. No new
+    files; Download All manifest stays 95 files, about
+    14 MB.
+52. GitHub Pages live; test on a real phone
+53. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.

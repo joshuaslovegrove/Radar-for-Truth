@@ -18,6 +18,13 @@
      popover, on demand. No subtitle, no brand block. -->
 <header class="topbar">
   <h1 class="sr-only">Radar for Truth</h1>
+  <!-- Help button v60 (Joshua, Dec 24 2026, 6:47 AM: "Can
+       there be a help button on opposite side of settings
+       button"): quiet "? Help" top-left, opposite the •••
+       Settings button top-right, place pill between them.
+       Opens How to Use directly; Back returns exact place. -->
+  <button id="helpBtn" class="btn help-btn" type="button"
+    aria-label="Help — How to Use">? Help</button>
   <button id="placePillBtn" class="btn primary place-pill" type="button"
     aria-haspopup="true" aria-expanded="false"
     aria-label="Now reading Genesis chapter 1. Tap to choose a book and chapter.">Genesis 1 ▾</button>
@@ -129,7 +136,7 @@
           only — context gives the meaning; debated roots are
           omitted or marked uncertain.</p>
       </div>
-        <p class="aa-version">Radar for Truth — most used order v59</p>
+        <p class="aa-version">Radar for Truth — help button v60</p>
       </details>
     </div>
   </div>

@@ -1,3 +1,14 @@
+/* Help button v60 (Joshua, Dec 24 2026, 6:47 AM: "Can
+   there be a help button on opposite side of settings
+   button"): quiet "? Help" top-left, opposite the •••
+   Settings button, place pill between them. Opens How
+   to Use directly from any screen; the Back bar names
+   the exact place left and returns to it, scroll spot
+   and any earlier Back included. The v58 contextual
+   Help lines stay — they name their screen's help —
+   and now share the same return. BSB text byte-true.
+   No new files; Download All manifest stays 95 files,
+   about 14 MB. */
 /* Most used order v59 (Joshua's law, Dec 24 2026, ~6:38 AM:
    "Everything should be ordered from mosted used to least
    used. Based off web"): bottom tabs run Read, Search,
@@ -906,7 +917,7 @@ const els = {};
  "panel","panelBackdrop","panelBody","panelTrail","portionBar","journalRef","journalText",
  "journalList","journalStatus","themeToggle","studyMarksToggle","marksLegend","aaBtn","aaPopover","aaClose",
  "readingModeToggle","overviewFold","pageBar","chapterNav",
- "prevPage","nextPage","pageStatus","howtoBtn",
+ "prevPage","nextPage","pageStatus","howtoBtn","helpBtn",
  "searchInput","searchStatus",
  "searchResults","returnBar","returnBtn",
  "planPicker","planStatus","planNextHeading","planNextRange","planNextNote",
@@ -1303,20 +1314,61 @@ els.aaBtn.addEventListener("click", e => {
   setAaOpen(els.aaPopover.classList.contains("hidden"));
 });
 els.aaClose.addEventListener("click", () => setAaOpen(false));
-/* Minimal polish v40: How to Use in the Aa menu, above
-   Settings & Offline. showView closes the popover. */
+/* Help button v60: one door to How to Use from anywhere —
+   the "? Help" top-bar button opposite Settings, the
+   Settings entry, and the v58 contextual Help lines all
+   open it the same way, and the Back bar names the exact
+   place left (view, study section, scroll spot, and any
+   earlier Back that was standing) and returns to it. */
+let helpReturnActive = false;
+function openHelp() {
+  /* Mid-walk, Help exits the walk: place restored, How
+     to Use shown — the walk's own road home. */
+  if (walk) { exitWalk(); return; }
+  const views = ["read", "study", "search", "journal",
+    "howto", "lemma"];
+  const cur = views.find(v =>
+    !$("view-" + v).classList.contains("hidden")) || "read";
+  if (cur === "howto") {
+    window.scrollTo({ top: 0, behavior: "auto" });
+    return;
+  }
+  /* The dive sheet closes first so help is never trapped
+     under it; the verse place is untouched. */
+  if (!els.panel.classList.contains("hidden")) closePanel(false);
+  const prevAction = returnAction;
+  const prevLabel = prevAction
+    ? els.returnBtn.textContent.replace(/^← Back to /, "")
+    : null;
+  const dest = cur === "study" && studyOpenSection
+    ? studyOpenSection : cur;
+  const label = cur === "read"
+    ? "Read — " + els.placePillBtn.textContent.replace(/ ▾$/, "")
+    : cur === "study"
+      ? (studyOpenSection ? STUDY_LABELS[studyOpenSection]
+        : "Study")
+      : cur === "lemma" ? "the word study"
+      : cur[0].toUpperCase() + cur.slice(1);
+  const back = withScrollRestore(() => {
+    helpReturnActive = false;
+    showView(dest);
+    if (prevAction) setReturn(prevLabel, prevAction);
+  });
+  showView("howto", true);
+  helpReturnActive = true;
+  setReturn(label, back);
+}
+if (els.helpBtn) {
+  els.helpBtn.addEventListener("click", openHelp);
+}
 if (els.howtoBtn) {
-  els.howtoBtn.addEventListener("click", () => showView("howto"));
+  els.howtoBtn.addEventListener("click", openHelp);
 }
 /* Intuitive order v58: quiet Help lines where a stranger
    would look. Each opens How to Use (the walk lives
-   there); the dive sheet closes first so help is never
-   trapped under it, and the verse place is untouched. */
+   there) through the same door as the top-bar button. */
 document.querySelectorAll("[data-help-link]").forEach(btn => {
-  btn.addEventListener("click", () => {
-    if (!els.panel.classList.contains("hidden")) closePanel(false);
-    showView("howto");
-  });
+  btn.addEventListener("click", openHelp);
 });
 els.aaPopover.addEventListener("click", e => e.stopPropagation());
 document.addEventListener("click", e => {
@@ -1496,6 +1548,13 @@ function showView(view, keepReturn) {
      The Back button itself clears before running its action,
      so this never eats a real return. keepReturn is for the
      lemma view (v17), which manages its own Back bar. */
+  /* Help button v60: leaving How to Use by tab (not by its
+     Back bar, which clears the flag first) retires the
+     help return so it never lingers over the reader. */
+  if (helpReturnActive && view !== "howto" && !keepReturn) {
+    helpReturnActive = false;
+    clearReturn();
+  }
   if (view !== "read" && !keepReturn) clearReturn();
   const studySection = STUDY_SECTIONS.includes(view) ? view : null;
   const shown = studySection ? "study" : view;
