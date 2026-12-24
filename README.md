@@ -974,8 +974,23 @@ Library live in the household version.
     classes, storage, and BSB text byte-true. No new
     files; Download All manifest stays 95 files, about
     14 MB.
-56. GitHub Pages live; test on a real phone
-57. Android wrapper (APK), signed, direct share
+56. Dive fine tune v65 (Dec 24, 2026, Joshua: "fine tune
+    it if need be" after v64). Small polish only, no
+    redesign: switching exclusive drawers anchors the
+    tapped drawer head near the top of the sheet body so
+    closing the drawer above no longer loses the scroll
+    spot; drawer bottom spacing returns to the 16-20px
+    block rhythm; sheet scroll is contained so it never
+    chains into the chapter behind; the header row fits
+    narrow phones (padding and type shrink, targets stay
+    at least 48px); sheet shadow softened; drawer heads
+    name their bodies with aria-controls. Backdrop weight,
+    Plain sense hierarchy, and the Save/note footer stack
+    audited and left alone. IDs, classes, storage, and
+    BSB text byte-true. No new files; Download All
+    manifest stays 95 files, about 14 MB.
+57. GitHub Pages live; test on a real phone
+58. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.

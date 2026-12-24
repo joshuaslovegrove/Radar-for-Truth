@@ -1,3 +1,10 @@
+/* Dive fine tune v65 (Joshua, Dec 24 2026, 7:14 AM:
+   "fine tune it if need be" — small polish on the v64
+   sheet only: exclusive-drawer switch anchors the tapped
+   head so the scroll spot is not lost, drawer spacing
+   rhythm, sheet scroll contained, narrow-phone header
+   fit, softer sheet shadow, drawer aria-controls. No
+   redesign, no features; BSB text byte-true. */
 /* Focused deep dive v64 (Joshua, Dec 24 2026, 7:11 AM):
    clean initial sheet — word, Hebrew/Greek lemma and
    transliteration where the data carries it, Strong's
@@ -1750,6 +1757,10 @@ function makeDrawer(parent, layer, label, legacyLayers) {
   head.className = "fold-head drawer-head";
   const body = document.createElement("div");
   body.className = "fold-body drawer-body";
+  /* Dive fine tune v65: drawer head names its body for
+     assistive tech, like the Trail counter already does. */
+  body.id = "drawer-" + layer;
+  head.setAttribute("aria-controls", body.id);
   parent.append(head, body);
   /* Two drawers v42: drawer memory migrates — a reader who
      left any of the old six drawers open finds the merged
@@ -1760,7 +1771,22 @@ function makeDrawer(parent, layer, label, legacyLayers) {
   const fold = wireFold(head, body, "foldDrawer", layer, label,
     migrated, open => {
       if (open && isSheetDrawer) {
+        const closedAbove = sheetDrawers.some(d => d !== fold && d.open &&
+          sheetDrawers.indexOf(d) < sheetDrawers.indexOf(fold));
         sheetDrawers.forEach(d => { if (d !== fold && d.open) d.set(false); });
+        /* Dive fine tune v65: switching drawers closes the
+           one above, so this head jumps up the sheet and the
+           scroll spot lands mid-body. Anchor the tapped head
+           near the top of the sheet body instead — the reader
+           keeps their place in the flow. Instant, never
+           animated, so reduced motion is honored by shape. */
+        if (closedAbove && els.panelBody) {
+          const bodyRect = els.panelBody.getBoundingClientRect();
+          const headRect = head.getBoundingClientRect();
+          if (bodyRect.height && headRect.height) {
+            els.panelBody.scrollTop += headRect.top - bodyRect.top - 8;
+          }
+        }
       }
     });
   if (isSheetDrawer) {

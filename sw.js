@@ -1,4 +1,10 @@
-/* Radar for Truth — offline cache, focused deep dive v64
+/* Radar for Truth — offline cache, dive fine tune v65
+   (Joshua, Dec 24 2026, 7:14 AM: small polish on the v64
+   sheet — drawer-switch scroll anchor, spacing rhythm,
+   contained sheet scroll, narrow header fit, softer
+   shadow, drawer aria-controls. No new files; Download
+   All manifest stays 95 files.) */
+/* Focused deep dive v64
    (Joshua, Dec 24 2026, 7:11 AM: clean initial sheet,
    exclusive Root & Lexicon / Scripture Threads drawers,
    backdrop dim with tapped verse lifted above it, 56ch
@@ -354,7 +360,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-focused-deep-dive-v64";
+const CACHE = "radar-dive-fine-tune-v65";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest

@@ -1582,3 +1582,22 @@ html[data-theme="light"] .backdrop{background:rgba(31,30,28,.28)}
 @media (prefers-reduced-motion: reduce){
   .backdrop, .panel{transition:none}
 }
+
+/* Dive fine tune v65 (Joshua, Dec 24 2026, 7:14 AM):
+   small polish on the focused sheet — spacing rhythm,
+   contained scroll, calmer edge, narrow-phone header.
+   Targets stay >=48px; contrast variables untouched. */
+.panel{box-shadow:0 -6px 24px rgba(0,0,0,.32)}
+.panel-body{overscroll-behavior:contain}
+.panel .trail{flex:none}
+/* Drawer body bottom 18px + next head margin 16px broke
+   the 16-20px block rhythm (34px gap); 4px + 16px = 20px. */
+.panel-body .drawer-body{padding-bottom:4px}
+@media (max-width:380px){
+  /* Header row fits narrow phones: padding and type
+     shrink, targets do not. */
+  .panel{padding-left:10px; padding-right:10px}
+  .panel-top-btn{padding:10px 6px; font-size:.88em}
+  .panel-trail-btn{padding:10px 8px}
+  .panel-help-btn{padding:10px 8px}
+}
