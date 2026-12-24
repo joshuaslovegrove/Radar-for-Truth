@@ -211,7 +211,7 @@
           only — context gives the meaning; debated roots are
           omitted or marked uncertain.</p>
       </div>
-        <p class="aa-version">Radar for Truth — gentle engagement v84</p>
+        <p class="aa-version">Radar for Truth — smooth deep dive v85</p>
       </details>
     </div>
   </div>
@@ -678,6 +678,12 @@
        Close. Save to Journal is the sole primary footer
        action inside the sheet body; the note capture line
        stays quiet beneath it. -->
+  <!-- Smooth deep dive v85 (Joshua, Dec 24 2026, 1:58 PM):
+       drag handle + swipe-down dismiss, word stepping,
+       in-place Kid / Light / Heavy switcher. -->
+  <div id="panelDrag" class="panel-drag" aria-hidden="true">
+    <span class="panel-drag-pill"></span>
+  </div>
   <div class="panel-topbar">
     <button id="panelBack" class="btn panel-top-btn" type="button">← Back one</button>
     <button id="panelTrailBtn" class="btn panel-top-btn panel-trail-btn" type="button"
@@ -687,6 +693,21 @@
       data-help-link aria-label="Help — how the deep dive works">?</button>
     <button id="panelClose" class="btn panel-top-btn panel-close-btn" type="button"
       aria-label="Close the deep dive and keep my place">✕ Close</button>
+  </div>
+  <div id="panelSubbar" class="panel-subbar">
+    <button id="panelWordPrev" class="btn panel-step-btn hidden" type="button"
+      aria-label="Previous word in this verse">← Prev</button>
+    <div class="panel-mode-switch" role="group"
+      aria-label="Deep dive mode">
+      <button id="panelModeKid" class="panel-mode-btn" type="button"
+        aria-pressed="false" aria-label="Deep dive mode: Kid">Kid</button>
+      <button id="panelModeLight" class="panel-mode-btn" type="button"
+        aria-pressed="true" aria-label="Deep dive mode: Light">Light</button>
+      <button id="panelModeHeavy" class="panel-mode-btn" type="button"
+        aria-pressed="false" aria-label="Deep dive mode: Heavy">Heavy</button>
+    </div>
+    <button id="panelWordNext" class="btn panel-step-btn hidden" type="button"
+      aria-label="Next word in this verse">Next →</button>
   </div>
   <div id="panelTrail" class="trail hidden" aria-label="Study trail"></div>
   <div id="panelBody" class="panel-body"></div>

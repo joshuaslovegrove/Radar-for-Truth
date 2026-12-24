@@ -1,3 +1,14 @@
+/* Smooth deep dive v85 (Joshua, Dec 24 2026, 1:58 PM:
+   drag handle + real swipe-down dismiss, 240ms ease-out
+   sheet entry/exit with backdrop fade, Prev/Next word
+   stepping across the verse (highlight follows, scroll
+   resets under a 150ms crossfade), in-place Kid / Light
+   / Heavy pill in the sheet (one state with Help and
+   Settings), one consolidated metadata line (lemma,
+   transliteration, Strong's, count) with the star first
+   mention still reachable, smooth exclusive drawers
+   (v65 anchor preserved). Reduced motion stills it all.
+   No new data; Download All stays 126 files, ~25 MB.) */
 /* Gentle engagement v84 (Joshua, Dec 24 2026, 1:46 PM:
    five streak-free, guilt-free hooks — Today's hinge
    word rotating by date under Continue on Study, From
@@ -1145,7 +1156,9 @@ const $ = id => document.getElementById(id);
 const els = {};
 ["placePillBtn","pickerPanel","pickerTitle","pickerBody",
  "pickerBack","pickerCancel","pickerFilterForm","pickerFilterInput","pickerFilterStatus","bookNote","overviewToggle","contextCard","chapterHeading","verses",
- "panel","panelBackdrop","panelBody","panelTrail","panelTrailBtn","panelHelp","portionBar","journalRef","journalText",
+ "panel","panelBackdrop","panelBody","panelTrail","panelTrailBtn","panelHelp",
+ "panelDrag","panelSubbar","panelWordPrev","panelWordNext",
+ "panelModeKid","panelModeLight","panelModeHeavy","portionBar","journalRef","journalText",
  "journalList","journalStatus","themeToggle","studyMarksToggle","marksLegend","aaBtn","aaPopover","aaClose",
  "readingModeToggle","overviewFold","pageBar","chapterNav",
  "prevChapter","nextChapter",
@@ -1269,7 +1282,10 @@ function applyDiveMode() {
    ["heavy", els.diveModeHeavy],
    ["kid", els.helpDiveModeKid],
    ["light", els.helpDiveModeLight],
-   ["heavy", els.helpDiveModeHeavy]].forEach(([mode, btn]) => {
+   ["heavy", els.helpDiveModeHeavy],
+   ["kid", els.panelModeKid],
+   ["light", els.panelModeLight],
+   ["heavy", els.panelModeHeavy]].forEach(([mode, btn]) => {
     if (!btn) return;
     btn.setAttribute("aria-pressed",
       diveMode === mode ? "true" : "false");
@@ -1284,18 +1300,41 @@ function applyDiveMode() {
   store.set("diveMode", diveMode);
   paintHelpModes();
 }
+/* Smooth deep dive v85: 150ms opacity crossfade on the
+   sheet body when depth or word changes, so content
+   never swaps jarringly. Reduced motion: instant. */
+function reducedMotion() {
+  return !!(window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+}
+let panelFadeTimer = null;
+function crossfadePanelBody(update) {
+  if (!els.panelBody || reducedMotion() ||
+      els.panel.classList.contains("hidden")) { update(); return; }
+  els.panelBody.classList.add("panel-fading");
+  clearTimeout(panelFadeTimer);
+  panelFadeTimer = setTimeout(() => {
+    update();
+    els.panelBody.classList.remove("panel-fading");
+  }, 75);
+}
 function setDiveMode(mode) {
   if (diveMode === mode) { applyDiveMode(); return; }
   diveMode = mode;
   applyDiveMode();
   if (studyStack.length &&
-      !els.panel.classList.contains("hidden")) renderPanel();
+      !els.panel.classList.contains("hidden")) {
+    crossfadePanelBody(() => renderPanel());
+  }
 }
 [["kid", els.diveModeKid], ["light", els.diveModeLight],
  ["heavy", els.diveModeHeavy],
  ["kid", els.helpDiveModeKid],
  ["light", els.helpDiveModeLight],
- ["heavy", els.helpDiveModeHeavy]].forEach(([mode, btn]) => {
+ ["heavy", els.helpDiveModeHeavy],
+ ["kid", els.panelModeKid],
+ ["light", els.panelModeLight],
+ ["heavy", els.panelModeHeavy]].forEach(([mode, btn]) => {
   if (!btn) return;
   btn.addEventListener("click", () => setDiveMode(mode));
 });
@@ -1929,12 +1968,50 @@ function foldSet(key, id, open) {
   m[id] = !!open;
   store.set(key, m);
 }
-function paintFold(btn, body, label, open) {
+function paintFold(btn, body, label, open, animate) {
   btn.setAttribute("aria-expanded", open ? "true" : "false");
   btn.textContent = (open ? "▾ " : "▸ ") + label;
   btn.setAttribute("aria-label",
     label + (open ? ", open." : ", closed."));
-  if (body) body.classList.toggle("hidden", !open);
+  if (!body) return;
+  /* Smooth deep dive v85: sheet drawers (Root & Lexicon /
+     Scripture Threads) open with a short fade/rise and
+     collapse by height, never an abrupt wall swap.
+     Other folds keep the instant toggle they always had;
+     reduced motion and no-WAAPI keep it instant too.
+     The exclusive-switch path passes animate=false for
+     the drawer closing above, so the v65 head anchor
+     math still lands exact. */
+  const isSheetDrawer = body.classList.contains("drawer-body") &&
+    (body.id === "drawer-meaning" || body.id === "drawer-threads");
+  if (!animate || !isSheetDrawer || reducedMotion() ||
+      typeof body.animate !== "function") {
+    if (body.getAnimations) body.getAnimations().forEach(a => a.cancel());
+    body.style.overflow = "";
+    body.classList.toggle("hidden", !open);
+    return;
+  }
+  if (body.getAnimations) body.getAnimations().forEach(a => a.cancel());
+  if (open) {
+    body.classList.remove("hidden");
+    body.style.overflow = "";
+    body.animate([
+      { opacity: 0, transform: "translateY(-4px)" },
+      { opacity: 1, transform: "translateY(0)" }
+    ], { duration: 180, easing: "ease-out" });
+  } else if (!body.classList.contains("hidden")) {
+    const h = body.scrollHeight;
+    body.style.overflow = "hidden";
+    const anim = body.animate([
+      { height: h + "px", opacity: 1 },
+      { height: "0px", opacity: 0 }
+    ], { duration: 180, easing: "ease-out" });
+    anim.onfinish = () => {
+      body.classList.add("hidden");
+      body.style.overflow = "";
+    };
+    anim.oncancel = () => { body.style.overflow = ""; };
+  }
 }
 function wireFold(btn, body, key, id, label, fallback, onToggle, forceOpen) {
   /* Dive modes v68: Heavy opens sheet drawers outright;
@@ -1945,11 +2022,14 @@ function wireFold(btn, body, key, id, label, fallback, onToggle, forceOpen) {
   btn.addEventListener("click", () => {
     open = !open;
     foldSet(key, id, open);
-    paintFold(btn, body, label, open);
+    paintFold(btn, body, label, open, true);
     if (onToggle) onToggle(open);
   });
   return {
-    set(v) { open = !!v; foldSet(key, id, open); paintFold(btn, body, label, open); },
+    set(v, opts) {
+      open = !!v; foldSet(key, id, open);
+      paintFold(btn, body, label, open, !(opts && opts.instant));
+    },
     get open() { return open; }
   };
 }
@@ -1990,7 +2070,13 @@ function makeDrawer(parent, layer, label, legacyLayers) {
       if (open && isSheetDrawer && diveMode !== "heavy") {
         const closedAbove = sheetDrawers.some(d => d !== fold && d.open &&
           sheetDrawers.indexOf(d) < sheetDrawers.indexOf(fold));
-        sheetDrawers.forEach(d => { if (d !== fold && d.open) d.set(false); });
+        sheetDrawers.forEach(d => {
+          if (d !== fold && d.open) {
+            const above = sheetDrawers.indexOf(d) <
+              sheetDrawers.indexOf(fold);
+            d.set(false, above ? { instant: true } : undefined);
+          }
+        });
         /* Dive fine tune v65: switching drawers closes the
            one above, so this head jumps up the sheet and the
            scroll spot lands mid-body. Anchor the tapped head
@@ -2012,7 +2098,7 @@ function makeDrawer(parent, layer, label, legacyLayers) {
        first drawer; single-open memory is kept. */
     if (diveMode !== "heavy" && fold.open &&
         sheetDrawers.some(d => d !== fold && d.open)) {
-      fold.set(false);
+      fold.set(false, { instant: true });
     }
   }
   head.addEventListener("click", () => {
@@ -4882,7 +4968,78 @@ function branchStudy(node) {
   dismissHint("dive"); /* branching retires the dive tip */
   if (walk && walk.mode === "light" && walk.step === 4) walk.step = 5;
   studyStack.push(node);
-  showPanel();
+  /* Smooth deep dive v85: a Scripture Thread change
+     crossfades and resets sheet scroll (renderPanel). */
+  if (!els.panel.classList.contains("hidden")) {
+    crossfadePanelBody(() => { showPanel(); });
+  } else showPanel();
+}
+/* Smooth deep dive v85: Prev/Next word stepping across
+   the tapped verse, plus the in-place mode pill. The
+   subbar hides during a guided walk so walk steps stay
+   exact; stepping is offered only where a verse word
+   context truly stands (tapped in Read, same chapter),
+   and the verse bounds disable honestly — no wrap, no
+   silent jump to another verse. Stepping starts a fresh
+   dive on that word at the same verse (trail resets). */
+function verseWordEls(v) {
+  return [...els.verses.querySelectorAll(
+    '.verse[data-verse="' + v + '"] .word')];
+}
+function paintPanelControls() {
+  if (els.panelSubbar) {
+    els.panelSubbar.classList.toggle("hidden", !!walk);
+  }
+  const prev = els.panelWordPrev, next = els.panelWordNext;
+  if (!prev || !next) return;
+  const words = (sheetMark && sheetMark.book === bookIdx &&
+      sheetMark.chapter === chapter && studyStack.length)
+    ? verseWordEls(sheetMark.v) : [];
+  const show = !walk && words.length > 1 &&
+    sheetMark.occ >= 0 && sheetMark.occ < words.length;
+  prev.classList.toggle("hidden", !show);
+  next.classList.toggle("hidden", !show);
+  if (!show) return;
+  const ref = refText([bookIdx, chapter, sheetMark.v]);
+  prev.disabled = sheetMark.occ <= 0;
+  next.disabled = sheetMark.occ >= words.length - 1;
+  prev.setAttribute("aria-label", prev.disabled
+    ? "Previous word — " + words[sheetMark.occ].textContent +
+      " is the first word of " + ref
+    : "Previous word in " + ref + ": " +
+      words[sheetMark.occ - 1].textContent);
+  next.setAttribute("aria-label", next.disabled
+    ? "Next word — " + words[sheetMark.occ].textContent +
+      " is the last word of " + ref
+    : "Next word in " + ref + ": " +
+      words[sheetMark.occ + 1].textContent);
+}
+function stepWord(delta) {
+  if (!sheetMark || sheetMark.book !== bookIdx ||
+      sheetMark.chapter !== chapter || !studyStack.length) return;
+  const words = verseWordEls(sheetMark.v);
+  const occ = sheetMark.occ + delta;
+  if (occ < 0 || occ >= words.length) return;
+  const part = words[occ].textContent;
+  const v = sheetMark.v;
+  crossfadePanelBody(() => {
+    anchorVerse = v; savePlace();
+    sheetMark = { book: bookIdx, chapter, v, word: part, occ };
+    studyOrigin = [bookIdx, chapter, v];
+    studyReturnAction = null;
+    const entry = entryFor(part, bookIdx);
+    studyStack = [entry
+      ? { type: "entry", id: entry.id }
+      : { type: "word", word: part }];
+    renderPanel();
+    applySheetMark(); /* highlight follows, verse in view */
+  });
+}
+if (els.panelWordPrev) {
+  els.panelWordPrev.addEventListener("click", () => stepWord(-1));
+}
+if (els.panelWordNext) {
+  els.panelWordNext.addEventListener("click", () => stepWord(1));
 }
 function showPanel() {
   /* Returning from a full-view lemma list: the sheet reopens
@@ -4890,6 +5047,14 @@ function showPanel() {
      never stranded over the lemma list itself. */
   if (!$("view-lemma").classList.contains("hidden")) showView(sheetView);
   document.body.classList.remove("tabs-hidden"); /* v50 */
+  /* Smooth deep dive v85: reopening mid-exit cancels the
+     exit — the sheet glides back instead of vanishing. */
+  clearTimeout(sheetExitTimer); sheetExitTimer = null;
+  els.panel.classList.remove("sheet-closing", "panel-dragging");
+  els.panelBackdrop.classList.remove("sheet-closing", "panel-dragging");
+  els.panel.style.transform = "";
+  els.panel.style.opacity = "";
+  els.panelBackdrop.style.opacity = "";
   els.panel.classList.remove("hidden");
   els.panelBackdrop.classList.remove("hidden");
   document.body.classList.add("sheet-open");
@@ -4943,17 +5108,49 @@ function clearSheetMarkPaint() {
 /* ✕ Close / tap the Scripture above the sheet: shut the
    sheet, keep the exact place, highlight fades. CLEAR is
    the one that travels back to the origin verse. */
-function closeSheetKeepPlace() {
+function closeSheetKeepPlace(dragY) {
   const marked = document.querySelector(".word.sheet-word");
-  closePanel(false);
+  closePanel(false, dragY);
   if (marked && marked.focus) marked.focus({ preventScroll: true });
 }
-function closePanel(clearToOrigin) {
-  trailListOpen = false;
+/* Smooth deep dive v85: exit glides 240ms ease-out with
+   the backdrop fading; logic (stack, origin, Listen
+   resume) settles at once, only the paint lingers.
+   Reopening cancels the exit (showPanel); reduced
+   motion closes instantly, as before. */
+let sheetExitTimer = null;
+function finishSheetClose() {
+  sheetExitTimer = null;
   els.panel.classList.add("hidden");
   els.panelBackdrop.classList.add("hidden");
+  els.panel.classList.remove("sheet-closing", "panel-dragging");
+  els.panelBackdrop.classList.remove("sheet-closing", "panel-dragging");
+  els.panel.style.transform = "";
+  els.panel.style.opacity = "";
+  els.panelBackdrop.style.opacity = "";
   document.body.classList.remove("sheet-open");
+}
+function closePanel(clearToOrigin, dragY) {
+  if (els.panel.classList.contains("sheet-closing") &&
+      !studyStack.length) return;
+  trailListOpen = false;
+  const wasOpen = !els.panel.classList.contains("hidden");
   clearSheetMarkPaint();
+  if (wasOpen && !reducedMotion()) {
+    els.panel.classList.remove("panel-dragging");
+    els.panelBackdrop.classList.remove("panel-dragging");
+    els.panel.classList.add("sheet-closing");
+    els.panelBackdrop.classList.add("sheet-closing");
+    if (dragY) {
+      els.panel.style.transform =
+        "translateY(" + Math.round(dragY + 80) + "px)";
+    }
+    els.panelBackdrop.style.opacity = "0";
+    clearTimeout(sheetExitTimer);
+    sheetExitTimer = setTimeout(finishSheetClose, 240);
+  } else {
+    finishSheetClose();
+  }
   const origin = studyOrigin;
   const returnAction = studyReturnAction;
   studyStack = [];
@@ -4997,9 +5194,59 @@ if (els.panelTrailBtn) {
 $("panelClose").addEventListener("click", closeSheetKeepPlace);
 els.panelBackdrop.addEventListener("click", closeSheetKeepPlace);
 $("panelBack").addEventListener("click", () => {
-  if (studyStack.length > 1) { studyStack.pop(); renderPanel(); }
-  else closePanel(true);
+  if (studyStack.length > 1) {
+    studyStack.pop();
+    crossfadePanelBody(() => renderPanel());
+  } else closePanel(true);
 });
+/* Smooth deep dive v85: real swipe-down dismiss from
+   the drag handle (or the header row's bare ground) on
+   phones — the sheet follows the thumb, the backdrop
+   thins, a deliberate pull (72px, or a quick flick)
+   closes keeping place, anything less snaps back.
+   Wide side panel keeps Close/backdrop/Escape. */
+(function wireSheetDrag() {
+  let drag = null;
+  const start = e => {
+    if (window.innerWidth >= 760) return;
+    if (els.panel.classList.contains("hidden") ||
+        els.panel.classList.contains("sheet-closing")) return;
+    if (e.target.closest && e.target.closest("button")) return;
+    drag = { id: e.pointerId, y: e.clientY, dy: 0,
+      t: Date.now() };
+    els.panel.classList.add("panel-dragging");
+    els.panelBackdrop.classList.add("panel-dragging");
+  };
+  const move = e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    drag.dy = Math.max(0, e.clientY - drag.y);
+    els.panel.style.transform =
+      "translateY(" + Math.round(drag.dy) + "px)";
+    els.panelBackdrop.style.opacity =
+      String(Math.max(0, 1 - drag.dy / 240));
+  };
+  const end = e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dy = drag.dy;
+    const velocity = dy / Math.max(1, Date.now() - drag.t);
+    drag = null;
+    if (dy > 72 || (dy > 36 && velocity > 0.5)) {
+      closeSheetKeepPlace(dy);
+    } else {
+      els.panel.classList.remove("panel-dragging");
+      els.panelBackdrop.classList.remove("panel-dragging");
+      els.panel.style.transform = "";
+      els.panelBackdrop.style.opacity = "";
+    }
+  };
+  [els.panelDrag, document.querySelector(".panel-topbar")]
+    .forEach(el => {
+      if (el) el.addEventListener("pointerdown", start);
+    });
+  window.addEventListener("pointermove", move);
+  window.addEventListener("pointerup", end);
+  window.addEventListener("pointercancel", end);
+})();
 document.addEventListener("keydown", e => {
   if (e.key === "Escape" && !els.panel.classList.contains("hidden")) closeSheetKeepPlace();
 });
@@ -5073,7 +5320,7 @@ function renderTrail() {
         "Jump back to " + nodeLabel(node) + " in the study trail");
       pill.addEventListener("click", () => {
         studyStack = studyStack.slice(0, i + 1);
-        renderPanel();
+        crossfadePanelBody(() => renderPanel());
       });
     }
     row.appendChild(pill);
@@ -5202,6 +5449,7 @@ function renderPanel() {
     if (walk.step === 3 && openHead("Scripture Threads")) walk.step = 4;
   }
   paintWalkCoach();
+  paintPanelControls(); /* v85 stepping + mode pill state */
   els.panelBody.scrollTop = 0; /* sheet scrolls inside itself (v32) */
 }
 function chipButton(text, aria, onClick, className) {
@@ -5600,7 +5848,7 @@ function firstMentionBlock(ref, forms, label) {
    Strong's number. The \u2605 reference is tappable and
    toggles the inline verse preview right below the line;
    the count basis is stated in Meaning & Senses. */
-function firstLineBlock(ref, count, forms, scopeNote) {
+function firstLineBlock(ref, count, forms, scopeNote, hideCount) {
   const box = document.createElement("div");
   box.className = "first-line-box";
   const line = document.createElement("p");
@@ -5615,8 +5863,10 @@ function firstLineBlock(ref, count, forms, scopeNote) {
     (scopeNote ? " " + scopeNote : "") +
     " — tap to show the verse");
   line.appendChild(btn);
-  line.appendChild(document.createTextNode(
-    " \u00b7 " + Number(count).toLocaleString("en-US") + "x"));
+  if (!hideCount) {
+    line.appendChild(document.createTextNode(
+      " \u00b7 " + Number(count).toLocaleString("en-US") + "x"));
+  }
   const preview = firstMentionPreview(ref, forms);
   preview.classList.add("hidden");
   btn.addEventListener("click", () => {
@@ -6560,11 +6810,39 @@ function renderEntry(e) {
   const h = document.createElement("h2");
   h.textContent = e.label;
   const orig = document.createElement("p");
-  orig.className = "hebrew";
-  orig.textContent = (e.orig
-    ? (e.lang === "greek" ? "Greek: " : "Hebrew: ") + e.orig + "  ·  "
-    : (e.lang === "greek" ? "Greek" : "Hebrew") + "  ·  ") +
-    "Strong's " + e.strongs;
+  orig.className = "hebrew dive-meta";
+  /* Smooth deep dive v85: one calm metadata line right
+     under the English word — lemma, transliteration,
+     Strong's number, count — so the eye moves straight
+     to Plain sense. orig data carries "translit lemma";
+     the line prints lemma first, as Joshua specced.
+     Starter entries carry no orig: language stands in,
+     nothing invented. Kid keeps its plainer line below. */
+  if (e.orig) {
+    /* Multiword names carry matching halves:
+       "beyth millow" + two Hebrew words. */
+    const parts = e.orig.split(" ");
+    const half = Math.floor(parts.length / 2);
+    const translit = half ? parts.slice(0, half).join(" ") : "";
+    const lemma = half ? parts.slice(half).join(" ") : e.orig;
+    const lemmaSpan = document.createElement("span");
+    lemmaSpan.className = "dive-meta-lemma";
+    lemmaSpan.textContent = lemma;
+    orig.appendChild(lemmaSpan);
+    orig.appendChild(document.createTextNode(
+      (translit ? " \u00b7 " + translit : "") +
+      " \u00b7 " + e.strongs +
+      " \u00b7 " + Number(e.count).toLocaleString("en-US") + "\u00d7"));
+    orig.setAttribute("aria-label",
+      (e.lang === "greek" ? "Greek" : "Hebrew") + " " + lemma +
+      (translit ? ", transliteration " + translit : "") +
+      ", Strong's " + e.strongs + ", " +
+      Number(e.count).toLocaleString("en-US") + " mentions");
+  } else {
+    orig.textContent = (e.lang === "greek" ? "Greek" : "Hebrew") +
+      " \u00b7 " + e.strongs +
+      " \u00b7 " + Number(e.count).toLocaleString("en-US") + "\u00d7";
+  }
   const lemmaStack = studyStack.slice();
   const lemmaOrigin = studyOrigin;
   const lemmaSra = studyReturnAction;
@@ -6627,6 +6905,8 @@ function renderEntry(e) {
      badges, no count machinery. The BSB verse in the
      story preview is exact, like everywhere else. */
   if (diveMode === "kid") {
+    orig.className = "hebrew";
+    orig.removeAttribute("aria-label");
     orig.textContent = e.orig
       ? (e.lang === "greek" ? "Greek word: " : "Hebrew word: ") + e.orig
       : (e.lang === "greek" ? "A Greek word" : "A Hebrew word");
@@ -6714,7 +6994,7 @@ function renderEntry(e) {
       : firstLineBlock(e.first, e.count, e.forms,
           e.scope === "NT" ? "in the New Testament"
             : e.scope === "Genesis" ? "in Genesis"
-            : "in the Old Testament"));
+            : "in the Old Testament", true));
   }
   els.panelBody.appendChild(meaningBlock);
 
@@ -10051,7 +10331,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-gentle-engagement-v84";
+const OFFLINE_CACHE = "radar-smooth-dive-v85";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

@@ -1,4 +1,11 @@
-/* Radar for Truth — offline cache, gentle engagement v84
+/* Radar for Truth — offline cache, smooth deep dive v85
+   (Joshua, Dec 24 2026, 1:58 PM: drag handle + swipe-down
+   dismiss, 240ms ease-out sheet motion, Prev/Next word
+   stepping, in-place Kid/Light/Heavy pill with 150ms
+   crossfade, one metadata line, smooth exclusive
+   drawers. No new files; Download All stays 126 files,
+   about 25 MB.) */
+/* Gentle engagement v84
    (Joshua, Dec 24 2026, 11:54 AM: dive modes in the
    Help menu, each with its own guided walk. No new
    data files; Download All stays 125 files, ~25 MB.) */
@@ -391,7 +398,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-gentle-engagement-v84";
+const CACHE = "radar-smooth-dive-v85";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest

@@ -1299,8 +1299,23 @@ Library live in the household version.
     Save to Journal stays the sole primary footer
     action. No new files; Download All stays 126
     files, about 25 MB.
-76. GitHub Pages live; test on a real phone
-77. Android wrapper (APK), signed, direct share
+76. Smooth deep dive v85 (Dec 24, 2026; Joshua 1:58 PM
+    calm, fluid, tactile sheet). Drag handle pill +
+    real swipe-down dismiss from handle/header, 240ms
+    ease-out entry/exit with backdrop fade, Prev/Next
+    word stepping across the tapped verse (highlight
+    follows, bounds disable honestly, scroll resets
+    under a 150ms crossfade), in-place Kid / Light /
+    Heavy segmented pill in the sheet (one state with
+    Help and Settings; hidden during guided walks so
+    steps stay exact), one metadata line (lemma,
+    transliteration, Strong's, count) with the star
+    first mention still tappable beneath, smooth
+    exclusive drawers with the v65 anchor preserved.
+    Reduced motion stills it all. No new files;
+    Download All stays 126 files, about 25 MB.
+77. GitHub Pages live; test on a real phone
+78. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.
