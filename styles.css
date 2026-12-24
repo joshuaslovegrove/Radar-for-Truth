@@ -1299,3 +1299,10 @@ button, summary, a, input, select, textarea, label{
   border:2px solid var(--control-border, var(--border));
   border-radius:10px; background:var(--bg); color:var(--text);
 }
+/* Dead ends fixed v54: damaged-journal notice — plain
+   words, big buttons, whitespace carries it. */
+.journal-damaged{margin:14px 0}
+.journal-damaged .btn{
+  min-height:48px; min-width:48px; margin:6px 8px 0 0;
+  padding:10px 16px;
+}

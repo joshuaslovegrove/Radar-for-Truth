@@ -1,4 +1,16 @@
-/* Radar for Truth — offline cache, trail threads v53
+/* Radar for Truth — offline cache, dead ends fixed v54
+   (Joshua, Dec 24 2026, ~6 AM: "And do all fixes" — every
+   dead-end audit finding. Malformed journal data refused
+   plainly on import and guarded in rendering, damaged
+   copy kept aside never destroyed silently; empty/corrupt
+   shards route to "Could not load… Try again" instead of
+   blank chapters or false zero verse lists; out-of-range
+   references validated against real BSB chapter/verse
+   counts with the nearest valid place offered honestly;
+   picker suggestion respects its testament filter;
+   journal filter understands "today". No new files;
+   Download All manifest stays 95 files, about 14 MB.)
+   Trail threads v53 history:
    (Joshua, Dec 24 2026, 5:43 AM: CSS-only touch-target
    audit — every primary control at least 44x44px, most
    already 48-76px and none shrunk; 8px minimum gaps
@@ -298,7 +310,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-trail-threads-v53";
+const CACHE = "radar-dead-ends-fixed-v54";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest

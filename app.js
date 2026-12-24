@@ -1,3 +1,28 @@
+/* Dead ends fixed v54 (Joshua, Dec 24 2026, ~6 AM: "And do
+   all fixes" — every finding from the dead-end audit).
+   (1) Malformed journal data no longer breaks the Journal
+   silently: import deep-validates every store and refuses
+   damaged files plainly with storage untouched; rendering
+   never throws on corrupt seeds, shows a plain message,
+   and any write first keeps the damaged copy aside under
+   its own key — nothing is destroyed silently, and the
+   kept copy can be exported or deleted from the Journal.
+   Restore rolls back if a write fails midway.
+   (2) Empty/corrupt data shards (book, lexicon, structure,
+   word index, lemma, senses) are sanity-checked on load
+   and route to the existing "Could not load… Try again"
+   path instead of a blank chapter or a false "No verses
+   are tagged"; a retry re-fetches past the cache.
+   (3) Out-of-range references (John 99:99, John 3:999) are
+   validated against the BSB's real chapter/verse counts:
+   a plain message names the real range and the nearest
+   valid place is offered honestly — a verse that does not
+   exist is never claimed. @ chips use the same exact
+   counts. Near-misses: the picker no longer suggests a
+   book its testament filter hides, and the journal filter
+   understands "today" and "yesterday". Valid paths,
+   storage shapes, and BSB text unchanged. No new files;
+   Download All manifest stays 95 files, about 14 MB. */
 /* Trail threads v53 (Joshua, Dec 24 2026, ~6 AM: cross-
    connected study trees, step 1 — reopenable saved trails):
    Save to Journal on a branched trail (2+ steps) now also
@@ -532,6 +557,7 @@ STARTER.forEach(e => { parseRefs(e); byId[e.id] = e; });
 EXPANDED.forEach(e => { parseRefs(e); byId[e.id] = e; });
 
 const lexiconLoaded = { OT: false, NT: false };
+const lexiconFailed = { OT: false, NT: false }; /* v54: note survives re-render */
 const lexiconMaps = { OT: null, NT: null };
 function buildMaps(entries) {
   const exact = {}, form = {};
@@ -577,15 +603,63 @@ function loadScript(src) {
   });
   return scriptCache[src];
 }
+/* Dead ends fixed v54: a shard that arrives empty or
+   malformed (corrupt cache, a bad reply with a success
+   status) used to resolve as if it had loaded — blank
+   chapter, no retry, or a false "No verses are tagged".
+   Every lazy shard is sanity-checked after load; a bad
+   shard is forgotten and the load rejects, so the
+   existing "Could not load… Try again" paths answer.
+   The retry re-fetches with a fresh query so a corrupt
+   cached copy cannot answer twice. */
+const shardRetry = new Set();
+function loadShard(src) {
+  const url = shardRetry.has(src) ? src + "?r=" + Date.now() : src;
+  return loadScript(url).catch(err => {
+    shardRetry.add(src);
+    throw err;
+  });
+}
+function forgetShard(src) {
+  delete scriptCache[src];
+  shardRetry.add(src);
+}
+function validBookData(meta) {
+  const data = window.RADAR_BOOKS[meta.name];
+  if (!data || !Array.isArray(data.chapters) ||
+      data.chapters.length !== meta.chapters) return null;
+  for (const verses of data.chapters) {
+    if (!Array.isArray(verses) || !verses.length ||
+        verses.some(t => typeof t !== "string")) return null;
+  }
+  return data;
+}
 function ensureBook(bookIdx) {
   const meta = BOOKMETA[bookIdx];
-  if (window.RADAR_BOOKS[meta.name]) return Promise.resolve();
-  return loadScript("data/books/" + meta.slug + ".js");
+  if (validBookData(meta)) return Promise.resolve();
+  if (window.RADAR_BOOKS[meta.name]) delete window.RADAR_BOOKS[meta.name];
+  const src = "data/books/" + meta.slug + ".js";
+  return loadShard(src).then(() => {
+    if (!validBookData(meta)) {
+      delete window.RADAR_BOOKS[meta.name];
+      forgetShard(src);
+      throw new Error("empty or damaged book file: " + src);
+    }
+    shardRetry.delete(src);
+  });
 }
 function ensureLexicon(testament) {
   if (lexiconLoaded[testament]) return Promise.resolve();
-  return loadScript("data/lexicon-" + testament.toLowerCase() + ".js").then(() => {
-    const entries = window["RADAR_LEXICON_" + testament] || [];
+  const src = "data/lexicon-" + testament.toLowerCase() + ".js";
+  return loadShard(src).then(() => {
+    const entries = window["RADAR_LEXICON_" + testament];
+    if (!Array.isArray(entries) || !entries.length ||
+        entries.some(e => !e || !Array.isArray(e.forms))) {
+      delete window["RADAR_LEXICON_" + testament];
+      forgetShard(src);
+      throw new Error("empty or damaged lexicon file: " + src);
+    }
+    shardRetry.delete(src);
     entries.forEach(e => {
       parseRefs(e);
       e.scope = testament;
@@ -595,13 +669,22 @@ function ensureLexicon(testament) {
     });
     lexiconMaps[testament] = buildMaps(entries);
     lexiconLoaded[testament] = true;
+    lexiconFailed[testament] = false;
   });
 }
 const structureLoaded = { OT: false, NT: false };
 function ensureStructure(testament) {
   if (structureLoaded[testament]) return Promise.resolve();
-  return loadScript("data/structure-" + testament.toLowerCase() + ".js")
-    .then(() => { structureLoaded[testament] = true; });
+  const src = "data/structure-" + testament.toLowerCase() + ".js";
+  return loadShard(src).then(() => {
+    const all = window.RADAR_STRUCTURE;
+    if (!all || typeof all !== "object" || !Object.keys(all).length) {
+      forgetShard(src);
+      throw new Error("empty or damaged structure file: " + src);
+    }
+    shardRetry.delete(src);
+    structureLoaded[testament] = true;
+  });
 }
 function chapterBlocks(meta) {
   const all = window.RADAR_STRUCTURE || {};
@@ -611,7 +694,15 @@ function chapterBlocks(meta) {
 let wordIndex = null;
 function ensureWordIndex() {
   if (wordIndex) return Promise.resolve();
-  return loadScript("data/wordindex.js").then(() => { wordIndex = window.RADAR_WORDINDEX || {}; });
+  return loadShard("data/wordindex.js").then(() => {
+    const idx = window.RADAR_WORDINDEX;
+    if (!idx || typeof idx !== "object" || !Object.keys(idx).length) {
+      forgetShard("data/wordindex.js");
+      throw new Error("empty or damaged word index file");
+    }
+    shardRetry.delete("data/wordindex.js");
+    wordIndex = idx;
+  });
 }
 
 /* ---------- state ---------- */
@@ -648,16 +739,27 @@ function dismissHint(name) {
   paintReadWhisper();
 }
 let place = store.get("place", {});
+if (!place || typeof place !== "object" || Array.isArray(place)) place = {};
 let bookIdx = 0;
-if (place.book) {
+if (typeof place.book === "string" && place.book) {
   const i = BOOKMETA.findIndex(b => b.name === place.book);
   if (i >= 0) bookIdx = i;
 }
-let chapter = Math.min(BOOKMETA[bookIdx].chapters, Math.max(1, place.chapter || 1));
-let anchorVerse = place.verse || 1;
+/* Dead ends fixed v54: a corrupt saved place (chapter as
+   text, verse as junk) must never strand the reader on a
+   blank chapter — fall back to chapter 1, verse 1. */
+const savedChapter = Number(place.chapter);
+let chapter = isFinite(savedChapter)
+  ? Math.min(BOOKMETA[bookIdx].chapters, Math.max(1, Math.floor(savedChapter)))
+  : 1;
+const savedVerse = Number(place.verse);
+let anchorVerse = isFinite(savedVerse) && savedVerse >= 1
+  ? Math.floor(savedVerse) : 1;
 let highlight = null; /* {from, to} verse range in current chapter */
 let fontScale = store.get("fontScale", 1);
-let theme = store.get("theme", "dark");
+if (typeof fontScale !== "number" || !isFinite(fontScale)) fontScale = 1;
+fontScale = Math.min(1.6, Math.max(0.85, fontScale));
+let theme = store.get("theme", "dark") === "light" ? "light" : "dark";
 let studyMarks = store.get("studyMarks", false) === true; /* v38: off on first launch; a saved choice wins */
 let readingMode = store.get("readingMode", "scroll") === "pages" ? "pages" : "scroll";
 let pageIndex = 0;        /* current page, 0-based (v34) */
@@ -1574,10 +1676,40 @@ function pickerStatusText(matches) {
   if (!query) return "";
   const ref = parseReference(query);
   if (ref) {
+    const problem = refProblem(ref);
+    if (problem) {
+      return problem + " Tap Go to open " +
+        refInWords(nearestRef(ref)) + " instead — the nearest " +
+        "place that stands.";
+    }
     return "Tap Go to open " + BOOKMETA[ref.bookIdx].name + " " + ref.ch +
       (ref.v > 1 || query.includes(":") ? ":" + ref.v : "") + ".";
   }
   if (!matches.length) {
+    /* Dead ends fixed v54: never suggest a book the
+       testament filter is hiding (New Testament pill +
+       "gen" used to answer "try gen"). */
+    if (pickerFilter !== "all") {
+      const q = normBookKey(query);
+      const elsewhere = BOOKMETA.findIndex((meta, i) =>
+        meta.testament !== pickerFilter &&
+        bookMatchesQuery(meta, i, q));
+      if (elsewhere >= 0) {
+        const meta = BOOKMETA[elsewhere];
+        return "No " +
+          (pickerFilter === "NT" ? "New" : "Old") +
+          " Testament book matches \u201C" + query + "\u201D — " +
+          meta.name + " is " +
+          (meta.testament === "OT" ? "Old" : "New") +
+          " Testament. Tap All books above to see it.";
+      }
+      return "No " + (pickerFilter === "NT" ? "New" : "Old") +
+        " Testament book matches \u201C" + query + "\u201D. Try a " +
+        (pickerFilter === "NT"
+          ? "short form like matt, rom, or rev"
+          : "short form like gen, ps, or isa") +
+        ", or tap All books above.";
+    }
     return "No book matches \u201C" + query + "\u201D. " +
       "Try a short form like gen, 1 cor, or ps.";
   }
@@ -1700,8 +1832,12 @@ els.pickerFilterInput.addEventListener("input", () => {
 els.pickerFilterForm.addEventListener("submit", e => {
   e.preventDefault();
   const query = els.pickerFilterInput.value.trim();
-  const ref = query ? parseReference(query) : null;
-  if (ref) {
+  const parsed = query ? parseReference(query) : null;
+  if (parsed) {
+    /* Out of range: the status line already named the real
+       range and promised Go opens the nearest place that
+       stands — keep that promise, claim nothing else. */
+    const ref = refProblem(parsed) ? nearestRef(parsed) : parsed;
     closePicker();
     planContext = null;
     goTo(ref.bookIdx, ref.ch, ref.v,
@@ -1775,7 +1911,7 @@ function goTo(b, ch, verse, opts) {
     if (opts.scrollTop) window.scrollTo({ top: 0, behavior: "auto" });
     else if (anchorVerse > 1 || highlight) scrollToVerse(anchorVerse, true);
   };
-  if (window.RADAR_BOOKS[meta.name]) {
+  if (validBookData(meta)) {
     /* render immediately with whatever is already loaded */
     renderChapter();
     scrollAfterRender();
@@ -1807,13 +1943,14 @@ function goTo(b, ch, verse, opts) {
   });
   ensureStructure(meta.testament).then(() => {
     if (token !== renderToken) return;
-    if (window.RADAR_BOOKS[meta.name]) renderChapter(); /* BSB paragraphs/poetry/headings arrive */
+    if (validBookData(meta)) renderChapter(); /* BSB paragraphs/poetry/headings arrive */
   }).catch(() => { /* verse-line fallback stays honest */ });
   ensureLexicon(meta.testament).then(() => {
     if (token !== renderToken) return;
-    if (window.RADAR_BOOKS[meta.name]) renderChapter(); /* deep-dive underlines arrive */
+    if (validBookData(meta)) renderChapter(); /* deep-dive underlines arrive */
   }).catch(() => {
     if (token !== renderToken) return;
+    lexiconFailed[meta.testament] = true;
     els.bookNote.textContent = "The traced layer did not load, so deep dives are paused. Reading still works — tap the book/chapter pill above to choose.";
   });
 }
@@ -1954,7 +2091,7 @@ function renderContext() {
 /* ---------- reader ---------- */
 function renderChapter() {
   const meta = BOOKMETA[bookIdx];
-  const data = window.RADAR_BOOKS[meta.name];
+  const data = validBookData(meta);
   updatePickerLabels();
   els.chapterHeading.textContent = meta.name + " " + chapter;
   const atStart = bookIdx === 0 && chapter === 1;
@@ -1963,7 +2100,9 @@ function renderChapter() {
   $("nextChapter").disabled = atEnd;
   els.bookNote.textContent = lexiconLoaded[meta.testament]
     ? ""
-    : "Loading the traced layer for the " + (meta.testament === "OT" ? "Old" : "New") + " Testament… reading works meanwhile.";
+    : lexiconFailed[meta.testament]
+      ? "The traced layer did not load, so deep dives are paused. Reading still works — tap the book/chapter pill above to choose."
+      : "Loading the traced layer for the " + (meta.testament === "OT" ? "Old" : "New") + " Testament… reading works meanwhile.";
   renderContext();
   els.verses.innerHTML = "";
   if (!data) return;
@@ -2114,6 +2253,84 @@ Object.entries(ABBREV).forEach(([abbr, name]) => {
 });
 BOOK_KEYS.sort((a, b) => b.key.length - a.key.length);
 
+/* Dead ends fixed v54: verse counts per chapter, counted
+   from the bundled BSB shards themselves (66 books, 1,189
+   chapters, 31,102 verses) so a typed reference can be
+   checked against the real range before anything claims
+   it exists. John 99:99 used to land silently on John 21
+   with no verse and no explanation. */
+const VERSE_COUNTS = [
+[31,25,24,26,32,22,24,22,29,32,32,20,18,24,21,16,27,33,38,18,34,24,20,67,34,35,46,22,35,43,55,32,20,31,29,43,36,30,23,23,57,38,34,34,28,34,31,22,33,26],
+[22,25,22,31,23,30,25,32,35,29,10,51,22,31,27,36,16,27,25,26,36,31,33,18,40,37,21,43,46,38,18,35,23,35,35,38,29,31,43,38],
+[17,16,17,35,19,30,38,36,24,20,47,8,59,57,33,34,16,30,37,27,24,33,44,23,55,46,34],
+[54,34,51,49,31,27,89,26,23,36,35,16,33,45,41,50,13,32,22,29,35,41,30,25,18,65,23,31,40,16,54,42,56,29,34,13],
+[46,37,29,49,33,25,26,20,29,22,32,32,18,29,23,22,20,22,21,20,23,30,25,22,19,19,26,68,29,20,30,52,29,12],
+[18,24,17,24,15,27,26,35,27,43,23,24,33,15,63,10,18,28,51,9,45,34,16,33],
+[36,23,31,24,31,40,25,35,57,18,40,15,25,20,20,31,13,31,30,48,25],
+[22,23,18,22],
+[28,36,21,22,12,21,17,22,27,27,15,25,23,52,35,23,58,30,24,42,15,23,29,22,44,25,12,25,11,31,13],
+[27,32,39,12,25,23,29,18,13,19,27,31,39,33,37,23,29,33,43,26,22,51,39,25],
+[53,46,28,34,18,38,51,66,28,29,43,33,34,31,34,34,24,46,21,43,29,53],
+[18,25,27,44,27,33,20,29,37,36,21,21,25,29,38,20,41,37,37,21,26,20,37,20,30],
+[54,55,24,43,26,81,40,40,44,14,47,40,14,17,29,43,27,17,19,8,30,19,32,31,31,32,34,21,30],
+[17,18,17,22,14,42,22,18,31,19,23,16,22,15,19,14,19,34,11,37,20,12,21,27,28,23,9,27,36,27,21,33,25,33,27,23],
+[11,70,13,24,17,22,28,36,15,44],
+[11,20,32,23,19,19,73,18,38,39,36,47,31],
+[22,23,15,17,14,14,10,17,32,3],
+[22,13,26,21,27,30,21,22,35,22,20,25,28,22,35,22,16,21,29,29,34,30,17,25,6,14,23,28,25,31,40,22,33,37,16,33,24,41,30,24,34,17],
+[6,12,8,8,12,10,17,9,20,18,7,8,6,7,5,11,15,50,14,9,13,31,6,10,22,12,14,9,11,12,24,11,22,22,28,12,40,22,13,17,13,11,5,26,17,11,9,14,20,23,19,9,6,7,23,13,11,11,17,12,8,12,11,10,13,20,7,35,36,5,24,20,28,23,10,12,20,72,13,19,16,8,18,12,13,17,7,18,52,17,16,15,5,23,11,13,12,9,9,5,8,28,22,35,45,48,43,13,31,7,10,10,9,8,18,19,2,29,176,7,8,9,4,8,5,6,5,6,8,8,3,18,3,3,21,26,9,8,24,13,10,7,12,15,21,10,20,14,9,6],
+[33,22,35,27,23,35,27,36,18,32,31,28,25,35,33,33,28,24,29,30,31,29,35,34,28,28,27,28,27,33,31],
+[18,26,22,16,20,12,29,17,18,20,10,14],
+[17,17,11,16,16,13,13,14],
+[31,22,26,6,30,13,25,22,21,34,16,6,22,32,9,14,14,7,25,6,17,25,18,23,12,21,13,29,24,33,9,20,24,17,10,22,38,22,8,31,29,25,28,28,25,13,15,22,26,11,23,15,12,17,13,12,21,14,21,22,11,12,19,12,25,24],
+[19,37,25,31,31,30,34,22,26,25,23,17,27,22,21,21,27,23,15,18,14,30,40,10,38,24,22,17,32,24,40,44,26,22,19,32,21,28,18,16,18,22,13,30,5,28,7,47,39,46,64,34],
+[22,22,66,22,22],
+[28,10,27,17,17,14,27,18,11,22,25,28,23,23,8,63,24,32,14,49,32,31,49,27,17,21,36,26,21,26,18,32,33,31,15,38,28,23,29,49,26,20,27,31,25,24,23,35],
+[21,49,30,37,31,28,28,27,27,21,45,13],
+[11,23,5,19,15,11,16,14,17,15,12,14,16,9],
+[20,32,21],
+[15,16,15,13,27,14,17,14,15],
+[21],
+[17,10,10,11],
+[16,13,12,13,15,16,20],
+[15,13,19],
+[17,20,19],
+[18,15,20],
+[15,23],
+[21,13,10,14,11,15,14,23,17,12,17,14,9,21],
+[14,17,18,6],
+[25,23,17,25,48,34,29,34,38,42,30,50,58,36,39,28,27,35,30,34,46,46,39,51,46,75,66,20],
+[45,28,35,41,43,56,37,38,50,52,33,44,37,72,47,20],
+[80,52,38,44,39,49,50,56,62,42,54,59,35,35,32,31,37,43,48,47,38,71,56,53],
+[51,25,36,54,47,71,53,59,41,42,57,50,38,31,27,33,26,40,42,31,25],
+[26,47,26,37,42,15,60,40,43,48,30,25,52,28,41,40,34,28,41,38,40,30,35,27,27,32,44,31],
+[32,29,31,25,21,23,25,39,33,21,36,21,14,23,33,27],
+[31,16,23,21,13,20,40,13,27,33,34,31,13,40,58,24],
+[24,17,18,18,21,18,16,24,15,18,33,21,14],
+[24,21,29,31,26,18],
+[23,22,21,32,33,24],
+[30,30,21,23],
+[29,23,25,18],
+[10,20,13,18,28],
+[12,17,18],
+[20,15,16,16,25,21],
+[18,26,17,22],
+[16,15,15],
+[25],
+[14,18,19,16,14,20,28,13,28,39,40,29,25],
+[27,26,18,17,20],
+[25,25,22,19,14],
+[21,22,18],
+[10,29,24,21,21],
+[13],
+[14],
+[25],
+[20,29,22,11,14,17,17,13,21,11,19,17,18,20,8,21,18,24,21,15,27,21]
+];
+function verseCount(idx, ch) {
+  const book = VERSE_COUNTS[idx];
+  return book && ch >= 1 && ch <= book.length ? book[ch - 1] : 0;
+}
 function parseReference(input) {
   const s = " " + input.toLowerCase().replace(/\./g, "").replace(/\s+/g, " ").trim() + " ";
   for (const { key, idx } of BOOK_KEYS) {
@@ -2124,17 +2341,65 @@ function parseReference(input) {
     const rest = s.slice(at + keyLen + 1).trim();
     const m = rest.match(/^(\d+)(?::(\d+))?(?:\s*[-–]\s*(?:(\d+):)?(\d+))?$/);
     if (!m) continue;
-    const meta = BOOKMETA[idx];
-    const ch = Math.min(meta.chapters, Math.max(1, Number(m[1])));
+    /* Raw numbers, never silently clamped: refProblem below
+       names the real range, nearestRef offers the nearest
+       valid place honestly. */
+    const ch = Number(m[1]);
     const v = m[2] ? Number(m[2]) : 1;
     let endCh = ch, endV = v;
     if (m[4]) {
-      if (m[3]) { endCh = Math.min(meta.chapters, Number(m[3])); endV = Number(m[4]); }
+      if (m[3]) { endCh = Number(m[3]); endV = Number(m[4]); }
       else endV = Number(m[4]);
     }
     return { bookIdx: idx, ch, v, endCh, endV };
   }
   return null;
+}
+/* Plain words for a reference outside the BSB's real range,
+   or null when it stands. Never claims a verse that does
+   not exist. */
+function refProblem(ref) {
+  const meta = BOOKMETA[ref.bookIdx];
+  if (ref.ch < 1 || ref.ch > meta.chapters) {
+    return meta.name + " has " + meta.chapters +
+      (meta.chapters === 1 ? " chapter" : " chapters") +
+      " — there is no " + meta.name + " " + ref.ch + ".";
+  }
+  const verses = verseCount(ref.bookIdx, ref.ch);
+  if (ref.v < 1 || ref.v > verses) {
+    return meta.name + " " + ref.ch + " has " + verses +
+      (verses === 1 ? " verse" : " verses") +
+      " — there is no " + meta.name + " " + ref.ch + ":" + ref.v + ".";
+  }
+  if (ref.endCh < ref.ch || ref.endCh > meta.chapters) {
+    return meta.name + " has " + meta.chapters +
+      (meta.chapters === 1 ? " chapter" : " chapters") +
+      " — the range cannot end at " + meta.name + " " + ref.endCh + ".";
+  }
+  const endVerses = verseCount(ref.bookIdx, ref.endCh);
+  if (ref.endV < 1 || ref.endV > endVerses ||
+      (ref.endCh === ref.ch && ref.endV < ref.v)) {
+    return meta.name + " " + ref.endCh + " has " + endVerses +
+      (endVerses === 1 ? " verse" : " verses") +
+      " — the range cannot end at " + meta.name + " " +
+      ref.endCh + ":" + ref.endV + ".";
+  }
+  return null;
+}
+function nearestRef(ref) {
+  const meta = BOOKMETA[ref.bookIdx];
+  const ch = Math.min(meta.chapters, Math.max(1, ref.ch));
+  const v = Math.min(verseCount(ref.bookIdx, ch), Math.max(1, ref.v));
+  const endCh = Math.min(meta.chapters, Math.max(ch, ref.endCh));
+  const endV = Math.min(verseCount(ref.bookIdx, endCh),
+    Math.max(endCh === ch ? v : 1, ref.endV));
+  return { bookIdx: ref.bookIdx, ch, v, endCh, endV };
+}
+function refInWords(ref) {
+  return BOOKMETA[ref.bookIdx].name + " " + ref.ch + ":" + ref.v +
+    (ref.endV !== ref.v || ref.endCh !== ref.ch
+      ? "–" + (ref.endCh !== ref.ch ? ref.endCh + ":" : "") + ref.endV
+      : "");
 }
 
 /* Smart save v43: reference forms for @ chips — full book
@@ -2159,8 +2424,11 @@ function refBookIndex(form) {
     ? REF_FORM_INDEX[key] : -1;
 }
 function refInRange(idx, ch, v, endV) {
-  return idx >= 0 && ch >= 1 && ch <= BOOKMETA[idx].chapters &&
-    v >= 1 && v <= 176 && endV >= v && endV <= 176;
+  /* Exact counts (v54): John 3:999 is not a chip, Psalm
+     119:176 still is. */
+  const verses = idx >= 0 ? verseCount(idx, ch) : 0;
+  return verses > 0 && v >= 1 && v <= verses &&
+    endV >= v && endV <= verses;
 }
 const REF_CHIP_RE = (() => {
   const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -2277,20 +2545,20 @@ function ensureTodayEntry(entries) {
   return entry;
 }
 function jotToJournal(line) {
-  const entries = store.get("journal", []);
+  const entries = journalEntries();
   const entry = ensureTodayEntry(entries);
   entry.text = entry.text ? entry.text + "\n" + line : line;
-  store.set("journal", entries);
+  saveJournal(entries);
   /* Today's entry opens on the next Journal visit, so the
      jot is findable even if it was folded shut before. */
   foldSet("foldJournal", String(entry.id), true);
   return entry;
 }
 function jotToCheckin(line) {
-  const entries = store.get("journal", []);
+  const entries = journalEntries();
   const entry = ensureTodayEntry(entries);
   entry.checkin = entry.checkin ? entry.checkin + "\n" + line : line;
-  store.set("journal", entries);
+  saveJournal(entries);
   foldSet("foldJournal", String(entry.id), true);
   return entry;
 }
@@ -2375,11 +2643,11 @@ function saveTrailToJournal() {
     steps
   };
   const entry = jotToJournal(trailJotLine());
-  const entries = store.get("journal", []);
+  const entries = journalEntries();
   const target = entries.find(x => x.id === entry.id) || entry;
   if (!Array.isArray(target.trails)) target.trails = [];
   target.trails.push(record);
-  store.set("journal", entries);
+  saveJournal(entries);
   return record;
 }
 /* Reopen a saved trail: land on the origin verse in Read,
@@ -2413,13 +2681,13 @@ function reopenTrail(trail) {
 function renameTrail(entryId, trailId, name) {
   const clean = String(name || "").trim();
   if (!clean) return false;
-  const entries = store.get("journal", []);
+  const entries = journalEntries();
   const entry = entries.find(x => x.id === entryId);
   const trail = entry && Array.isArray(entry.trails)
     ? entry.trails.find(t => t.id === trailId) : null;
   if (!trail) return false;
   trail.name = clean;
-  store.set("journal", entries);
+  saveJournal(entries);
   return true;
 }
 /* One quiet bridge row: button + plain-words confirmation.
@@ -3319,8 +3587,21 @@ function ensureSenses(num) {
   const lang = num[0], n = Number(num.slice(1));
   const shard = SENSES_SHARDS.find(s => s.lang === lang && n >= s.lo && n <= s.hi);
   if (!shard) return Promise.resolve(null);
-  if (window[shard.key]) return Promise.resolve(window[shard.key][num] || null);
-  return loadScript(shard.file).then(() => (window[shard.key] || {})[num] || null);
+  const held = window[shard.key];
+  if (held && typeof held === "object" && Object.keys(held).length) {
+    return Promise.resolve(held[num] || null);
+  }
+  if (held) delete window[shard.key];
+  return loadShard(shard.file).then(() => {
+    const data = window[shard.key];
+    if (!data || typeof data !== "object" || !Object.keys(data).length) {
+      delete window[shard.key];
+      forgetShard(shard.file);
+      throw new Error("empty or damaged senses file: " + shard.file);
+    }
+    shardRetry.delete(shard.file);
+    return data[num] || null;
+  });
 }
 function appendSenses(parent, numbers, opts) {
   numbers.forEach(num => {
@@ -3809,8 +4090,8 @@ function normalizeText(s) {
 let allBooksLoading = null;
 function ensureAllBooks(onProgress) {
   if (allBooksLoading) return allBooksLoading;
-  let done = BOOKMETA.filter(m => window.RADAR_BOOKS[m.name]).length;
-  const missing = BOOKMETA.map((m, i) => i).filter(i => !window.RADAR_BOOKS[BOOKMETA[i].name]);
+  let done = BOOKMETA.filter(m => validBookData(m)).length;
+  const missing = BOOKMETA.map((m, i) => i).filter(i => !validBookData(BOOKMETA[i]));
   let chain = Promise.resolve();
   const batch = 8;
   for (let s = 0; s < missing.length; s += batch) {
@@ -3883,8 +4164,33 @@ function runSearch() {
   }
   const ref = parseReference(query);
   if (ref) {
-    els.searchStatus.textContent = "Reference found: " + BOOKMETA[ref.bookIdx].name + " " +
-      ref.ch + ":" + ref.v + (ref.endV !== ref.v || ref.endCh !== ref.ch ? "–" + (ref.endCh !== ref.ch ? ref.endCh + ":" : "") + ref.endV : "");
+    const problem = refProblem(ref);
+    if (problem) {
+      /* Dead ends fixed v54: name the real range and offer
+         the nearest place that stands — never land silently
+         on a verse that does not exist. */
+      const near = nearestRef(ref);
+      els.searchStatus.textContent = problem +
+        " The nearest place that stands is " + refInWords(near) + ".";
+      const div = document.createElement("div");
+      div.className = "search-result";
+      const head = document.createElement("button");
+      head.type = "button";
+      head.className = "chip";
+      head.textContent = "Open " + refInWords(near);
+      head.setAttribute("aria-label", "Go to " + refInWords(near));
+      head.addEventListener("click", () => {
+        jumpToRef([near.bookIdx, near.ch, near.v], {
+          endV: near.endCh === near.ch ? near.endV : near.v,
+          returnLabel: "search",
+          returnAction: withScrollRestore(() => showView("search"))
+        });
+      });
+      div.appendChild(head);
+      els.searchResults.appendChild(div);
+      return;
+    }
+    els.searchStatus.textContent = "Reference found: " + refInWords(ref);
     jumpToRef([ref.bookIdx, ref.ch, ref.v], {
       endV: ref.endCh === ref.ch ? ref.endV : ref.v,
       returnLabel: "search",
@@ -3964,8 +4270,29 @@ function lemmaShardFor(num) {
 function ensureLemma(num) {
   const shard = lemmaShardFor(num);
   if (!shard) return Promise.resolve(null);
-  if (window[shard.key]) return Promise.resolve(window[shard.key][num] || null);
-  return loadScript(shard.file).then(() => (window[shard.key] || {})[num] || null);
+  const held = window[shard.key];
+  if (held && typeof held === "object" && Object.keys(held).length) {
+    const entry = held[num] || null;
+    if (entry && typeof entry.v !== "string") {
+      return Promise.reject(new Error("damaged lemma entry: " + num));
+    }
+    return Promise.resolve(entry);
+  }
+  if (held) delete window[shard.key];
+  return loadShard(shard.file).then(() => {
+    const data = window[shard.key];
+    if (!data || typeof data !== "object" || !Object.keys(data).length) {
+      delete window[shard.key];
+      forgetShard(shard.file);
+      throw new Error("empty or damaged lemma file: " + shard.file);
+    }
+    shardRetry.delete(shard.file);
+    const entry = data[num] || null;
+    if (entry && typeof entry.v !== "string") {
+      throw new Error("damaged lemma entry: " + num);
+    }
+    return entry;
+  });
 }
 function parseStrongsNumbers(text) {
   const out = [];
@@ -4296,7 +4623,76 @@ function renderLemma(num, entry, hint) {
 }
 
 /* ---------- journal ---------- */
-function journalEntries() { return store.get("journal", []); }
+/* Dead ends fixed v54: malformed journal data (a damaged
+   backup restored, corrupted storage) used to break the
+   Journal silently — blank list, dead Save, console throw.
+   Reading never throws now: entries are normalized copies,
+   anything unreadable is flagged damaged, and the raw
+   stored text is kept untouched until a write — and every
+   write first keeps the damaged copy aside under its own
+   key, so nothing is ever destroyed silently. The kept
+   copy can be exported or deleted from the Journal list. */
+function journalRawText() {
+  try { return localStorage.getItem("radar.journal"); }
+  catch (e) { return null; }
+}
+function normalizeJournalEntry(e) {
+  if (!e || typeof e !== "object" || Array.isArray(e)) return null;
+  const out = Object.assign({}, e);
+  out.date = typeof e.date === "string" && e.date
+    ? e.date : "Date not recorded";
+  out.ref = typeof e.ref === "string" ? e.ref : "";
+  out.text = typeof e.text === "string" ? e.text : "";
+  if (e.checkin !== undefined) {
+    out.checkin = typeof e.checkin === "string" ? e.checkin : "";
+  }
+  if (!Array.isArray(e.trails)) delete out.trails;
+  return out;
+}
+function journalState() {
+  const raw = journalRawText();
+  if (raw === null) return { entries: [], damaged: false };
+  let parsed = null;
+  try { parsed = JSON.parse(raw); } catch (e) { /* damaged */ }
+  if (!Array.isArray(parsed)) return { entries: [], damaged: true };
+  const entries = [];
+  let damaged = false;
+  parsed.forEach(e => {
+    const clean = normalizeJournalEntry(e);
+    if (clean) entries.push(clean);
+    else damaged = true;
+  });
+  return { entries, damaged };
+}
+function journalEntries() { return journalState().entries; }
+function journalDamaged() { return journalState().damaged; }
+function keptDamagedKeys() {
+  const keys = [];
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.indexOf("radar.journalDamaged") === 0) keys.push(k);
+    }
+  } catch (e) { /* storage unavailable: nothing kept */ }
+  return keys.sort();
+}
+function keepDamagedJournalCopy() {
+  const raw = journalRawText();
+  if (raw === null || !journalDamaged()) return false;
+  try {
+    const already = keptDamagedKeys().some(k =>
+      localStorage.getItem(k) === raw);
+    if (!already) {
+      localStorage.setItem(
+        "radar.journalDamaged" + Date.now(), JSON.stringify(raw));
+    }
+    return true;
+  } catch (e) { return false; }
+}
+function saveJournal(entries) {
+  keepDamagedJournalCopy();
+  store.set("journal", entries);
+}
 /* Strict minimal v50: one filter input over past entries.
    Keyword matches text, check-in, reference, and date words;
    #checkin keeps entries with a Daily check-in section;
@@ -4312,6 +4708,15 @@ function journalEntryMatches(entry, q) {
   const hay = (entry.date + " " + (entry.ref || "") + " " + text +
     " " + trailNames).toLowerCase();
   return q.split(/\s+/).every(tok => {
+    /* Dead ends fixed v54: "today" (and "yesterday") mean
+       the date, not a word to find in the text. */
+    if (tok === "today") return entry.date === todayLabel();
+    if (tok === "yesterday") {
+      const d = new Date();
+      d.setDate(d.getDate() - 1);
+      return entry.date === d.toLocaleDateString(undefined,
+        { year: "numeric", month: "long", day: "numeric" });
+    }
     if (tok === "#checkin") return !!(entry.checkin && entry.checkin.trim());
     if (tok === "#word") return /@|\(H\d+\)|\(G\d+\)|study trail/i.test(text) ||
       (Array.isArray(entry.trails) && entry.trails.length > 0);
@@ -4321,7 +4726,8 @@ function journalEntryMatches(entry, q) {
 function renderJournal() {
   els.journalRef.textContent = "Reading: " + BOOKMETA[bookIdx].name + " " + chapter +
     " (entries note the chapter). Type a reference like Rom 8:4 — saving turns it into a tappable @ chip.";
-  const allEntries = journalEntries();
+  const state = journalState();
+  const allEntries = state.entries;
   const entries = allEntries.filter(e => journalEntryMatches(e, journalFilter));
   if (els.journalFilterStatus) {
     els.journalFilterStatus.textContent = journalFilter
@@ -4330,6 +4736,82 @@ function renderJournal() {
       : "";
   }
   els.journalList.innerHTML = "";
+  if (state.damaged) {
+    const warn = document.createElement("div");
+    warn.className = "journal-damaged";
+    const wp = document.createElement("p");
+    wp.className = "note";
+    wp.textContent = "Your saved journal data on this device " +
+      "is damaged and could not be read in full. Nothing has " +
+      "been deleted: the damaged copy stays kept aside, and " +
+      "saving above still works. You can export the damaged " +
+      "copy to look at it, or start a fresh journal list — " +
+      "the kept copy remains either way until you delete it.";
+    const exportBtn = document.createElement("button");
+    exportBtn.type = "button";
+    exportBtn.className = "btn";
+    exportBtn.textContent = "Export damaged copy";
+    exportBtn.addEventListener("click", () => {
+      downloadTextFile("radar-for-truth-journal-damaged.json",
+        journalRawText() || "", "application/json");
+    });
+    const freshBtn = document.createElement("button");
+    freshBtn.type = "button";
+    freshBtn.className = "btn";
+    freshBtn.textContent = "Start fresh journal list";
+    let armed = false;
+    freshBtn.addEventListener("click", () => {
+      if (!armed) {
+        armed = true;
+        freshBtn.textContent =
+          "Tap again to start fresh — damaged copy stays kept";
+        return;
+      }
+      saveJournal(allEntries);
+      renderJournal();
+    });
+    warn.append(wp, exportBtn, freshBtn);
+    els.journalList.appendChild(warn);
+  } else if (keptDamagedKeys().length) {
+    const kept = document.createElement("div");
+    kept.className = "journal-damaged";
+    const kp = document.createElement("p");
+    kp.className = "note";
+    kp.textContent = "A damaged journal copy from earlier is " +
+      "kept on this device — not deleted, and carried in " +
+      "your backup file. Export it to look at it, or delete " +
+      "the kept copy for good.";
+    const exportBtn = document.createElement("button");
+    exportBtn.type = "button";
+    exportBtn.className = "btn";
+    exportBtn.textContent = "Export kept damaged copy";
+    exportBtn.addEventListener("click", () => {
+      const parts = keptDamagedKeys().map(k => {
+        try { return JSON.parse(localStorage.getItem(k)); }
+        catch (e) { return localStorage.getItem(k); }
+      });
+      downloadTextFile("radar-for-truth-journal-damaged.json",
+        parts.join("\n"), "application/json");
+    });
+    const delBtn = document.createElement("button");
+    delBtn.type = "button";
+    delBtn.className = "btn";
+    delBtn.textContent = "Delete kept copy";
+    let armed = false;
+    delBtn.addEventListener("click", () => {
+      if (!armed) {
+        armed = true;
+        delBtn.textContent = "Tap again to delete the kept copy for good";
+        return;
+      }
+      keptDamagedKeys().forEach(k => {
+        try { localStorage.removeItem(k); } catch (e) {}
+      });
+      renderJournal();
+    });
+    kept.append(kp, exportBtn, delBtn);
+    els.journalList.appendChild(kept);
+  }
   if (!allEntries.length) {
     const p = document.createElement("p");
     p.className = "note"; p.textContent = "No entries yet. Your first note will live here.";
@@ -4437,7 +4919,7 @@ function renderJournal() {
     const del = document.createElement("button");
     del.type = "button"; del.className = "btn"; del.textContent = "Delete entry for good";
     del.addEventListener("click", () => {
-      store.set("journal", journalEntries().filter(x => x.id !== entry.id));
+      saveJournal(journalEntries().filter(x => x.id !== entry.id));
       const m = foldMap("foldJournal");
       delete m[String(entry.id)];
       store.set("foldJournal", m);
@@ -4503,18 +4985,22 @@ if (els.journalModeCheckin) {
   }
 }
 $("journalSave").addEventListener("click", () => {
+  const wasDamaged = journalDamaged();
   const rawText = els.journalText.value.trim();
   if (!rawText) { els.journalStatus.textContent = "Write something first — even one line."; return; }
   /* Smart save v43: typed references (John 3:16, Rom 8:4)
      become tappable @ chips on save — no "@" to type. */
   const text = autoAtRefs(rawText);
-  const chipped = text !== rawText
-    ? " References became tappable @ chips." : "";
+  const chipped = (text !== rawText
+    ? " References became tappable @ chips." : "") +
+    (wasDamaged
+      ? " Your damaged journal copy was kept aside, not deleted."
+      : "");
   if (journalMode === "checkin") {
     const entries = journalEntries();
     const entry = ensureTodayEntry(entries);
     entry.checkin = entry.checkin ? entry.checkin + "\n" + text : text;
-    store.set("journal", entries);
+    saveJournal(entries);
     foldSet("foldJournal", String(entry.id), true);
     els.journalText.value = "";
     journalDrafts.checkin = "";
@@ -4529,7 +5015,7 @@ $("journalSave").addEventListener("click", () => {
   const todayEntry = todayJournalEntry(entries);
   if (todayEntry && !todayEntry.text && todayEntry.checkin) {
     todayEntry.text = text;
-    store.set("journal", entries);
+    saveJournal(entries);
     els.journalText.value = "";
     journalDrafts.note = "";
     els.journalStatus.textContent = "Saved on this device." + chipped;
@@ -4542,7 +5028,7 @@ $("journalSave").addEventListener("click", () => {
     ref: BOOKMETA[bookIdx].name + " " + chapter,
     text
   });
-  store.set("journal", entries);
+  saveJournal(entries);
   els.journalText.value = "";
   els.journalStatus.textContent = "Saved on this device." + chipped;
   renderJournal();
@@ -4629,7 +5115,7 @@ function migrateCheckinsToJournal() {
   movedTexts.filter(Boolean).forEach(t => { wanted[t] = (wanted[t] || 0) + 1; });
   const verified = Object.keys(wanted).every(t => segmentCount(t) >= wanted[t]);
   if (!verified) return null; /* keep both systems untouched */
-  store.set("journal", merged);
+  saveJournal(merged);
   try { localStorage.removeItem("radar.checkins"); } catch (e) {}
   const receipt = {
     at: new Date().toISOString(),
@@ -5957,7 +6443,7 @@ function renderFoundationsReflect(ws, text, i) {
       ref: "Foundations — " + ws.title,
       text: text + "\n" + body
     });
-    store.set("journal", entries);
+    saveJournal(entries);
     saved.saved = true;
     persistReflect(true);
     status.textContent = "✓ Saved to your journal, on this device.";
@@ -6090,6 +6576,105 @@ function journalMarkdown() {
   }
   return lines.join("\n");
 }
+/* Dead ends fixed v54: import deep-validates every known
+   store before anything is touched. A backup whose journal
+   is not a list of entries (or whose plans, place, theme…
+   are the wrong shape) is refused with a plain reason and
+   storage stays exactly as it was. Unknown keys pass
+   through for forward compatibility; old-format backups
+   (separate checkins list) still restore and fold. */
+function validateBackupData(data) {
+  const plain = v => !!v && typeof v === "object" && !Array.isArray(v);
+  const bad = part => "That backup's " + part +
+    " section is damaged, so it cannot be restored safely. " +
+    "Nothing here was touched.";
+  if ("journal" in data) {
+    if (!Array.isArray(data.journal)) return bad("journal");
+    for (const e of data.journal) {
+      if (!plain(e)) return bad("journal");
+      for (const f of ["date", "ref", "text", "checkin"]) {
+        if (f in e && typeof e[f] !== "string") return bad("journal");
+      }
+      if ("id" in e && typeof e.id !== "number" &&
+          typeof e.id !== "string") return bad("journal");
+      if ("trails" in e) {
+        if (!Array.isArray(e.trails)) return bad("journal");
+        for (const t of e.trails) {
+          if (!plain(t)) return bad("journal");
+          if ("steps" in t && !Array.isArray(t.steps)) {
+            return bad("journal");
+          }
+          if ("name" in t && typeof t.name !== "string") {
+            return bad("journal");
+          }
+        }
+      }
+    }
+  }
+  if ("checkins" in data) {
+    if (!Array.isArray(data.checkins)) return bad("check-ins");
+    for (const c of data.checkins) {
+      if (typeof c !== "string" &&
+          !(plain(c) && typeof c.text === "string")) {
+        return bad("check-ins");
+      }
+    }
+  }
+  if ("plans" in data) {
+    if (!plain(data.plans)) return bad("reading plans");
+    if ("plans" in data.plans) {
+      if (!plain(data.plans.plans)) return bad("reading plans");
+      for (const rec of Object.values(data.plans.plans)) {
+        if (!plain(rec)) return bad("reading plans");
+        if ("done" in rec && (!Array.isArray(rec.done) ||
+            rec.done.some(n => typeof n !== "number"))) {
+          return bad("reading plans");
+        }
+        if ("start" in rec && typeof rec.start !== "string") {
+          return bad("reading plans");
+        }
+      }
+    }
+  }
+  if ("foundations" in data) {
+    if (!plain(data.foundations) ||
+        Object.values(data.foundations).some(v => !plain(v))) {
+      return bad("Foundations");
+    }
+  }
+  if ("place" in data) {
+    if (!plain(data.place)) return bad("saved place");
+    if ("book" in data.place && typeof data.place.book !== "string") {
+      return bad("saved place");
+    }
+    for (const f of ["chapter", "verse"]) {
+      if (f in data.place && typeof data.place[f] !== "number") {
+        return bad("saved place");
+      }
+    }
+  }
+  if ("theme" in data && data.theme !== "dark" && data.theme !== "light") {
+    return bad("theme");
+  }
+  if ("fontScale" in data &&
+      (typeof data.fontScale !== "number" ||
+       data.fontScale < 0.5 || data.fontScale > 3)) {
+    return bad("text size");
+  }
+  for (const f of ["studyMarks", "readingMode", "offlineDownloadedAt"]) {
+    if (f in data && typeof data[f] !== "string") return bad("settings");
+  }
+  if ("hints" in data && !plain(data.hints)) return bad("settings");
+  if ("notesMerged" in data && !plain(data.notesMerged)) {
+    return bad("settings");
+  }
+  for (const k of Object.keys(data)) {
+    if (k.indexOf("fold") === 0 && !plain(data[k])) {
+      return bad("settings");
+    }
+  }
+  return null;
+}
 let pendingImport = null;
 function setupBackup() {
   const head = $("backupFoldHead"), body = $("backupFoldBody");
@@ -6143,15 +6728,38 @@ function setupBackup() {
   $("importRestoreBtn").addEventListener("click", () => {
     if (!pendingImport) return;
     const data = pendingImport.data;
-    const old = [];
+    /* Dead ends fixed v54: snapshot first; if a write fails
+       midway, put everything back exactly as it was rather
+       than leaving a half-restored device. */
+    const snapshot = {};
     for (let i = 0; i < localStorage.length; i++) {
       const k = localStorage.key(i);
-      if (k && k.indexOf("radar.") === 0) old.push(k);
+      if (k && k.indexOf("radar.") === 0) {
+        snapshot[k] = localStorage.getItem(k);
+      }
     }
-    old.forEach(k => localStorage.removeItem(k));
-    Object.keys(data).forEach(k => {
-      localStorage.setItem("radar." + k, JSON.stringify(data[k]));
-    });
+    try {
+      Object.keys(snapshot).forEach(k => localStorage.removeItem(k));
+      Object.keys(data).forEach(k => {
+        localStorage.setItem("radar." + k, JSON.stringify(data[k]));
+      });
+    } catch (e) {
+      try {
+        const now = [];
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          if (k && k.indexOf("radar.") === 0) now.push(k);
+        }
+        now.forEach(k => localStorage.removeItem(k));
+        Object.keys(snapshot).forEach(k =>
+          localStorage.setItem(k, snapshot[k]));
+      } catch (e2) { /* storage itself is failing; say so */ }
+      pendingImport = null;
+      confirmBox.classList.add("hidden");
+      say("Restore could not finish — this device's storage " +
+        "refused a write. What was here before was put back.");
+      return;
+    }
     pendingImport = null;
     say("Restored. Reloading so everything stands in its place…");
     setTimeout(() => location.reload(), 600);
@@ -6177,6 +6785,13 @@ function setupBackup() {
         confirmBox.classList.add("hidden");
         say("That is not a Radar for Truth backup file. " +
           "Nothing here was touched.");
+        return;
+      }
+      const problem = validateBackupData(env.data);
+      if (problem) {
+        pendingImport = null;
+        confirmBox.classList.add("hidden");
+        say(problem);
         return;
       }
       pendingImport = env;
@@ -6215,7 +6830,7 @@ function setupBackup() {
    never by trusting a stored date alone: a browser may
    evict cache under storage pressure, and the button says
    so plainly. About 14 MB; Wi-Fi note in How to Use. */
-const OFFLINE_CACHE = "radar-trail-threads-v53";
+const OFFLINE_CACHE = "radar-dead-ends-fixed-v54";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

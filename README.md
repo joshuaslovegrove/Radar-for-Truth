@@ -778,8 +778,32 @@ Library live in the household version.
     shaped for bridges/echoes/hubs later. No new
     files; Download All manifest stays 95 files, about
     14 MB.
-45. GitHub Pages live; test on a real phone
-46. Android wrapper (APK), signed, direct share
+45. Dead ends fixed v54 (Dec 24, 2026, Joshua's go: "And
+    do all fixes" — every finding from the dead-end
+    audit). Malformed journal data no longer breaks the
+    Journal silently: backup import deep-validates every
+    store and refuses damaged files plainly with storage
+    untouched, rendering never throws on corrupt data,
+    and any write first keeps the damaged copy aside —
+    exportable or deletable from the Journal, never
+    destroyed silently; restore rolls back if a write
+    fails midway. Empty or corrupt data shards (book,
+    lexicon, structure, word index, lemma, senses) are
+    sanity-checked on load and answer "Could not load…
+    Try again" instead of a blank chapter or a false
+    "No verses are tagged". Out-of-range references
+    (John 99:99, John 3:999) are checked against the
+    BSB's real chapter and verse counts — a plain
+    message names the real range and the nearest valid
+    place is offered honestly; a verse that does not
+    exist is never claimed. The picker no longer
+    suggests a book its testament filter hides, and the
+    journal filter understands "today" and "yesterday".
+    Valid paths, storage shapes, and BSB text unchanged.
+    No new files; Download All manifest stays 95 files,
+    about 14 MB.
+46. GitHub Pages live; test on a real phone
+47. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.
