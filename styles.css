@@ -2001,3 +2001,11 @@ html[data-dive-mode="heavy"] .panel-body .drawer-head{
   justify-content:flex-start; line-height:1.45;
   overflow-wrap:break-word}
 .saved-return-dismiss{min-height:52px; min-width:52px}
+
+/* Thought weaving v88: trail bridges in the Journal. */
+.trail-bridges{display:flex; flex-direction:column; gap:8px;
+  margin:8px 0 4px}
+.trail-bridge-btn{min-height:52px; text-align:left;
+  justify-content:flex-start; line-height:1.45;
+  overflow-wrap:break-word}
+.trail-bridge-more{margin:0}

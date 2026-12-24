@@ -1337,8 +1337,15 @@ Library live in the household version.
     streaks, nothing owed. Tapping reopens the trail or
     the word. Dismissal rides the backup. No new files;
     Download All stays 126 files, about 25 MB.
-79. GitHub Pages live; test on a real phone
-80. Android wrapper (APK), signed, direct share
+79. Thought weaving v88 (Dec 24, 2026; Joshua 2:10 PM).
+    Trail bridges: saved trails that share a Strong's
+    root, an English word, or an anchor verse name each
+    other in the Journal — root family, bridge, echo.
+    Heavy shows up to three, Light one quiet line, Kid
+    none. Tapping reopens the other trail. No new files;
+    Download All stays 126 files, about 25 MB.
+80. GitHub Pages live; test on a real phone
+81. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.

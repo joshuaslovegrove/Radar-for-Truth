@@ -1,3 +1,9 @@
+/* Thought weaving v88 (Joshua, Dec 24 2026, 2:10 PM:
+   trail bridges — saved trails that share a root, a
+   word, or a verse name each other in the Journal;
+   Heavy shows up to three, Light one quiet line, Kid
+   none. Echoes, never fulfillment claims. No new
+   files; Download All stays 126 files, about 25 MB.) */
 /* Thought weaving v87 (Joshua, Dec 24 2026, 2:10 PM:
    saved-word return — a word or trail the reader saved
    resurfaces on Study, rotating by date, dismissible
@@ -5033,6 +5039,90 @@ function saveTrailToJournal() {
   saveJournal(entries);
   return record;
 }
+
+/* Thought weaving v88: trail bridges. Saved trails
+   weave where they truly touch: same Strong's number
+   is root family, same English word is a bridge, same
+   anchor verse is an echo (Joshua's word for patterns,
+   never a fulfillment claim). Heavy shows up to three,
+   Light one quiet line, Kid none — mode changes depth
+   only. Tapping a bridge reopens the other trail. */
+function allSavedTrails() {
+  const out = [];
+  let entries = [];
+  try { entries = journalEntries(); } catch (e) { entries = []; }
+  (entries || []).forEach(entry => {
+    (Array.isArray(entry.trails) ? entry.trails : [])
+      .forEach(trail => { if (trail) out.push(trail); });
+  });
+  return out;
+}
+function trailBridges(trail, all) {
+  const mine = Array.isArray(trail.steps) ? trail.steps : [];
+  const myNums = new Set(), myWords = new Set(), myRefs = new Set();
+  mine.forEach(s => {
+    (s.strongs || []).forEach(n => myNums.add(n));
+    if (s.label) myWords.add(String(s.label).toLowerCase());
+    if (Array.isArray(s.anchor)) myRefs.add(s.anchor.join("."));
+  });
+  if (Array.isArray(trail.origin)) myRefs.add(trail.origin.join("."));
+  const found = [];
+  (all || []).forEach(other => {
+    if (!other || other.id === trail.id) return;
+    const steps = Array.isArray(other.steps) ? other.steps : [];
+    let hit = null;
+    for (const s of steps) {
+      const shared = (s.strongs || []).find(n => myNums.has(n));
+      if (shared) { hit = { kind: "root", detail: shared }; break; }
+    }
+    if (!hit) for (const s of steps) {
+      if (s.label && myWords.has(String(s.label).toLowerCase())) {
+        hit = { kind: "bridge", detail: s.label }; break;
+      }
+    }
+    if (!hit) for (const s of steps) {
+      if (Array.isArray(s.anchor) && myRefs.has(s.anchor.join("."))) {
+        hit = { kind: "echo", detail: refText(s.anchor) }; break;
+      }
+    }
+    if (hit) found.push(Object.assign({ other }, hit));
+  });
+  const rank = { root: 0, bridge: 1, echo: 2 };
+  return found.sort((a, b) => rank[a.kind] - rank[b.kind]);
+}
+function trailBridgeRow(trail) {
+  if (diveMode === "kid") return null;
+  const bridges = trailBridges(trail, allSavedTrails());
+  if (!bridges.length) return null;
+  const cap = diveMode === "heavy" ? 3 : 1;
+  const wrap = document.createElement("div");
+  wrap.className = "trail-bridges";
+  bridges.slice(0, cap).forEach(b => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "btn trail-bridge-btn";
+    const name = b.other.name || "Saved trail";
+    btn.textContent = (b.kind === "root"
+      ? "Root family · " + b.detail + " also in trail “" + name + "”"
+      : b.kind === "bridge"
+        ? "Bridge · “" + b.detail + "” also in trail “" + name + "”"
+        : "Echo · " + b.detail + " also anchors trail “" + name + "”") + " →";
+    btn.setAttribute("aria-label", btn.textContent +
+      " Tap to reopen that trail.");
+    btn.addEventListener("click", () => reopenTrail(b.other));
+    wrap.appendChild(btn);
+  });
+  if (bridges.length > cap) {
+    const more = document.createElement("p");
+    more.className = "note trail-bridge-more";
+    more.textContent = "and " + (bridges.length - cap) +
+      " more woven trail" + (bridges.length - cap === 1 ? "" : "s") +
+      (diveMode === "heavy" ? "." : " — Heavy mode shows more.");
+    wrap.appendChild(more);
+  }
+  return wrap;
+}
+
 /* Reopen a saved trail: land on the origin verse in Read,
    rebuild the stack exact, sheet open on the last step.
    Lexicon layers load first so entry steps resolve; a step
@@ -8245,6 +8335,9 @@ function renderJournal() {
         });
         editRow.append(input, saveName, cancelName);
         trailsWrap.append(row, editRow);
+        const bridgeRowEl = (typeof trailBridgeRow === "function")
+          ? trailBridgeRow(trail) : null;
+        if (bridgeRowEl) trailsWrap.appendChild(bridgeRowEl);
       });
       body.appendChild(trailsWrap);
     }
@@ -10563,7 +10656,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-saved-word-return-v87";
+const OFFLINE_CACHE = "radar-trail-bridges-v88";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
