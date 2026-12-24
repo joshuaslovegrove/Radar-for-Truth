@@ -1,4 +1,15 @@
-/* Radar for Truth — offline cache, export backup v22
+/* Radar for Truth — offline cache, download all v23
+   (Joshua, Dec 24 2026, 2:16 AM: a single "Download All
+   for Offline" button in How to Use → Offline caches all
+   66 books and every traced layer in one tap, before
+   travel or a building with poor signal. The button
+   fetches each file and puts it in this same cache;
+   progress, done, failure, and already-downloaded states
+   in plain words. About 13 MB; Wi-Fi note stated. A
+   browser may evict cache under storage pressure — the
+   button re-checks what is really kept, never trusts a
+   date alone.)
+   Export backup v22 history:
    (Joshua, Dec 24 2026, 2:10 AM: one-tap bridges — "Jot
    in Journal" in the deep dive, "Save trail" atop the
    Study Tree, "Jot in check-in" on Doctrine lines and
@@ -104,7 +115,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-export-backup-v22";
+const CACHE = "radar-download-all-v23";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest

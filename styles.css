@@ -413,3 +413,8 @@ input[type="date"]:focus-visible{outline:4px solid var(--accent); outline-offset
 /* Backup and export (v22): big plain buttons, one column. */
 .backup-actions{display:flex; flex-direction:column; gap:10px; margin:12px 0}
 .backup-actions .btn{min-height:56px; font-size:1em; text-align:left}
+
+/* Download All for Offline (v23): one big button, plain status. */
+.offline-actions{display:flex; flex-direction:column; gap:10px; margin:12px 0}
+.offline-actions .btn{min-height:64px; font-size:1em; text-align:left}
+.offline-actions .note{margin:0}

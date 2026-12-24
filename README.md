@@ -70,7 +70,12 @@ with it will anchor them. Especially in this modern world.
   are kept on the device from the start; every other book,
   the traced layers, the word index, and the Strong's-number
   verse lists are kept once opened. A book never opened
-  needs a connection the first time
+  needs a connection the first time. How to Use → Offline
+  carries one "Download All for Offline" button: all 92
+  files (66 books and every layer, about 13 MB) kept in one
+  tap, with plain progress and a re-check that counts what
+  the cache really holds — a browser may evict cache under
+  storage pressure, and the page says so.
 
 ## Method
 
@@ -277,8 +282,17 @@ Library live in the household version.
     share files (the route inside wrappers that block
     downloads). Nothing leaves the device except by the
     reader's own tap.
-14. GitHub Pages live; test on a real phone
-15. Android wrapper (APK), signed, direct share
+14. Download all v23 (Dec 24, 2026, Joshua's spec: a single
+    "Download All for Offline" button in the Offline section
+    so users can cache all 66 books and traced layers in one
+    tap before traveling or sitting in a building with poor
+    signal): 92 files, about 13 MB, into the service worker
+    cache; size and Wi-Fi note before the tap; progress,
+    done-with-date, failure-with-retry, and already-downloaded
+    states in plain words; already-downloaded is detected by
+    counting the cache itself, never a stored date alone.
+15. GitHub Pages live; test on a real phone
+16. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.

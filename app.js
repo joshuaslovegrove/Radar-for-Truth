@@ -94,6 +94,13 @@
    a bad file is refused untouched. Journal also exports
    as dated, readable .md. Nothing leaves the device
    except by the reader's own tap into their own files.
+   Download all v23 (Joshua, Dec 24 2026, 2:16 AM: a single
+   "Download All for Offline" button in the Offline section
+   so users can cache all 66 books and traced layers in one
+   tap before traveling or sitting in a building with poor
+   signal): 92 files, about 13 MB, into the service
+   worker's cache; progress/done/failure/already states in
+   plain words; eviction honesty stated.
    Static, no server. Books and traced lexicons load on demand
    and cache on the device. Journal + place + theme in localStorage. */
 
@@ -3464,8 +3471,140 @@ function setupBackup() {
   });
 }
 
+/* ---------- Download All for Offline (v23) ----------
+   Joshua, Dec 24 2026, 2:16 AM: one button in How to Use →
+   Offline caches all 66 books and every traced layer in one
+   tap, before travel or a building with poor signal. Files
+   go into the service worker's own cache (same name as
+   sw.js CACHE — keep the two in step). Already-downloaded
+   is detected by counting what the cache really holds,
+   never by trusting a stored date alone: a browser may
+   evict cache under storage pressure, and the button says
+   so plainly. About 13 MB; Wi-Fi note in How to Use. */
+const OFFLINE_CACHE = "radar-download-all-v23";
+function offlineFileList() {
+  const files = [
+    "index.html", "styles.css", "app.js", "manifest.json",
+    "icon.svg", "icon-192.png", "icon-512.png",
+    "data/bookmeta.js", "data/lexicon.js", "data/contexts.js",
+    "data/starter-expanded.js", "data/doctrine.js",
+    "data/foundations.js", "data/lexicon-ot.js",
+    "data/lexicon-nt.js", "data/wordindex.js",
+    "data/lemma-ot-1.js", "data/lemma-ot-2.js",
+    "data/lemma-ot-3.js", "data/lemma-nt-1.js",
+    "data/lemma-nt-2.js",
+    "data/senses-ot-1.js", "data/senses-ot-2.js",
+    "data/senses-ot-3.js", "data/senses-nt-1.js",
+    "data/senses-nt-2.js"
+  ];
+  BOOKMETA.forEach(b => files.push("data/books/" + b.slug + ".js"));
+  return files;
+}
+function setupDownloadAll() {
+  const btn = $("downloadAllBtn");
+  const status = $("downloadAllStatus");
+  if (!btn || !status) return;
+  const files = offlineFileList();
+  const total = files.length;
+  let running = false;
+  function say(text) { status.textContent = text; }
+  function doneDate() {
+    const iso = store.get("offlineDownloadedAt", "");
+    if (!iso) return "";
+    const d = new Date(iso);
+    if (isNaN(d)) return "";
+    return d.toLocaleDateString(undefined,
+      { year: "numeric", month: "long", day: "numeric" });
+  }
+  async function keptCount() {
+    if (!("caches" in window)) return 0;
+    let kept = 0;
+    for (const f of files) {
+      try { if (await caches.match(f, { ignoreSearch: true })) kept++; }
+      catch (e) {}
+    }
+    return kept;
+  }
+  async function paint() {
+    if (running) return;
+    if (!("caches" in window)) {
+      btn.disabled = true;
+      say("Keeping files for offline is not available in " +
+        "this browser copy. The installed app already " +
+        "carries everything.");
+      return;
+    }
+    const kept = await keptCount();
+    if (kept >= total) {
+      btn.textContent = "All downloaded ✓ — tap to re-check";
+      const when = doneDate();
+      say("All downloaded ✓ — the whole app works offline." +
+        (when ? " Downloaded " + when + "." : "") +
+        " " + total + " of " + total + " files kept.");
+    } else if (kept > 0) {
+      btn.textContent = "Download All for Offline";
+      say(kept + " of " + total + " files are already kept " +
+        "on this device. One tap keeps the rest — about " +
+        "13 MB in all. Wi-Fi is best.");
+    } else {
+      btn.textContent = "Download All for Offline";
+      say("One tap keeps all " + total + " files — about " +
+        "13 MB in all. Wi-Fi is best.");
+    }
+  }
+  btn.addEventListener("click", async () => {
+    if (running) return;
+    if (!("caches" in window)) { paint(); return; }
+    running = true;
+    btn.disabled = true;
+    btn.textContent = "Downloading…";
+    const failed = [];
+    let done = 0;
+    try {
+      const cache = await caches.open(OFFLINE_CACHE);
+      const queue = files.slice();
+      async function worker() {
+        while (queue.length) {
+          const f = queue.shift();
+          try {
+            const hit = await cache.match(f, { ignoreSearch: true });
+            if (!hit) {
+              const res = await fetch(f, { cache: "reload" });
+              if (!res.ok) throw new Error("HTTP " + res.status);
+              await cache.put(f, res);
+            }
+          } catch (e) { failed.push(f); }
+          done++;
+          say("Downloading… " + done + " of " + total + " files");
+        }
+      }
+      await Promise.all([worker(), worker(), worker(), worker()]);
+    } catch (e) {
+      failed.push("the offline store itself");
+    }
+    running = false;
+    btn.disabled = false;
+    if (!failed.length) {
+      store.set("offlineDownloadedAt", new Date().toISOString());
+      btn.textContent = "All downloaded ✓ — tap to re-check";
+      say("All downloaded ✓ — the whole app works offline. " +
+        "Downloaded " + doneDate() + ". " + total + " of " +
+        total + " files kept.");
+    } else {
+      btn.textContent = "Try again — Download All for Offline";
+      say("Not finished: " + failed.length + " of " + total +
+        " files did not download (" + failed.slice(0, 3).join(", ") +
+        (failed.length > 3 ? ", and more" : "") +
+        "). Check the connection and tap Try again — files " +
+        "already kept stay kept.");
+    }
+  });
+  paint();
+}
+
 /* ---------- start ---------- */
 setupHowtoFolds();
+setupDownloadAll();
 setupBackup();
 setupDoctrineWordsFold();
 applyTheme();
