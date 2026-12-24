@@ -3954,7 +3954,7 @@ function renderJournal() {
       body.appendChild(section);
     }
     const del = document.createElement("button");
-    del.type = "button"; del.className = "btn"; del.textContent = "Delete entry";
+    del.type = "button"; del.className = "btn"; del.textContent = "Delete entry for good";
     del.addEventListener("click", () => {
       store.set("journal", journalEntries().filter(x => x.id !== entry.id));
       const m = foldMap("foldJournal");
