@@ -1,3 +1,22 @@
+/* Smart save v43 (Joshua, Dec 24 2026, 4:38 AM):
+   prune Study/Journal clutter, deepen study-to-reflection —
+   Reading Plans full schedule behind a quiet
+   "\u25b8 View full schedule" fold (Next portion only by
+   default, fold remembered); each Doctrine line surfaces
+   its key hinge words as tappable pills inside its card
+   (all 20, once each), full grid folded at the bottom as
+   "\u25b8 Browse all 20 hinge words"; Foundations standalone
+   Answers button removed — blanks + Read link carry the
+   work, reveal-after-try lock preserved exactly. One
+   "Save to Journal" button in the dive sheet: one word
+   saves a single line, 2+ steps save the indented Study
+   Trail outline, confirmation names the shape. Journal
+   saving auto-detects typed references (John 3:16,
+   Rom 8:4) and stores them as tappable @ chips — a
+   conservative parser: capitalized book/abbreviation,
+   chapter and verse in range, so times, ratios, and
+   dates stay plain. No new files; Download All manifest
+   stays 93 files. */
 /* Two drawers v42 (Joshua, Dec 24 2026, 4:35 AM):
    prune the deep-dive sheet from six drawers to two
    high-meaning drawers, all data preserved — First
@@ -1109,13 +1128,13 @@ function setupTryItCards() {
     showView("journal");
     setJournalMode("note");
     const box = els.journalText;
-    if (!box.value.includes("@John 3:16")) {
+    if (!box.value.includes("John 3:16")) {
       box.value = (box.value.trim() ? box.value.replace(/\s+$/, "") + "\n" : "") +
-        "@John 3:16 ";
+        "John 3:16 ";
     }
     els.journalStatus.textContent =
       "Example ready in the writing box. Save it, add your own words, " +
-      "or clear it — then tap the @John 3:16 chip in the saved entry.";
+      "or clear it — saving turns John 3:16 into a tappable @ chip.";
     box.focus();
   });
   on("trySearch", () => {
@@ -1138,7 +1157,7 @@ function setupDoctrineWordsFold() {
   const body = $("doctrineWordsBody");
   if (!btn || !body) return;
   doctrineWordsFold = wireFold(btn, body, "foldDoctrine",
-    "hinge-words", "The 20 words", false);
+    "hinge-words", "Browse all 20 hinge words", false);
 }
 function ensureDoctrineWordsOpen() {
   if (doctrineWordsFold && !doctrineWordsFold.open) {
@@ -1771,20 +1790,72 @@ function parseReference(input) {
   return null;
 }
 
+/* Smart save v43: reference forms for @ chips — full book
+   names plus capitalized abbreviations (Rom, Ps, 1 Cor).
+   Case-sensitive on purpose: a lowercase common word
+   ("mark 3:16" in ordinary prose) stays plain text. */
+const REF_FORM_INDEX = {};
+BOOKMETA.forEach((b, i) => {
+  REF_FORM_INDEX[b.name.toLowerCase().replace(/\s+/g, "")] = i;
+});
+REF_FORM_INDEX["psalm"] = BOOKMETA.findIndex(b => b.name === "Psalms");
+REF_FORM_INDEX["psalms"] = REF_FORM_INDEX["psalm"];
+Object.entries(ABBREV).forEach(([abbr, name]) => {
+  REF_FORM_INDEX[abbr] = BOOKMETA.findIndex(b => b.name === name);
+});
+function refBookIndex(form) {
+  const key = String(form || "").toLowerCase().replace(/[\s.]+/g, "");
+  return Object.prototype.hasOwnProperty.call(REF_FORM_INDEX, key)
+    ? REF_FORM_INDEX[key] : -1;
+}
+function refInRange(idx, ch, v, endV) {
+  return idx >= 0 && ch >= 1 && ch <= BOOKMETA[idx].chapters &&
+    v >= 1 && v <= 176 && endV >= v && endV <= 176;
+}
 const REF_CHIP_RE = (() => {
-  const names = BOOKMETA.map(b => b.name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
-    .concat(["Psalm"])
-    .sort((a, b) => b.length - a.length).join("|");
-  return new RegExp("\\b(" + names + ")\\s+(\\d+):(\\d+)(?:\\s*[-–]\\s*(\\d+))?", "g");
+  const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const names = BOOKMETA.map(b => b.name).concat(["Psalm"]);
+  const abbrevs = [];
+  Object.keys(ABBREV).forEach(k => {
+    if (/^\d/.test(k)) {
+      abbrevs.push(k[0] + " " + k[1].toUpperCase() + k.slice(2));
+      abbrevs.push(k[0] + k[1].toUpperCase() + k.slice(2));
+    } else {
+      abbrevs.push(k[0].toUpperCase() + k.slice(1));
+    }
+  });
+  const nameAlt = [...new Set(names)].sort((a, b) => b.length - a.length)
+    .map(esc).join("|");
+  const abbrAlt = [...new Set(abbrevs)].sort((a, b) => b.length - a.length)
+    .map(esc).join("|");
+  return new RegExp(
+    "\\b(" + nameAlt + "|" + abbrAlt + "\\.?)\\s+(\\d+):(\\d+)" +
+    "(?:\\s*[-–]\\s*(\\d+))?", "g");
 })();
+/* Smart save v43: on Journal save, typed references become
+   @ chips without typing "@". Conservative: capitalized
+   book or abbreviation, chapter/verse in range — a time
+   ("3:16"), a ratio, a date, or an out-of-range reference
+   stays exactly as written. Existing @ chips untouched. */
+function autoAtRefs(text) {
+  REF_CHIP_RE.lastIndex = 0;
+  return String(text || "").replace(REF_CHIP_RE,
+    (m, form, chS, vS, endS, offset, whole) => {
+      if (offset > 0 && whole[offset - 1] === "@") return m;
+      const idx = refBookIndex(form);
+      const ch = Number(chS), v = Number(vS);
+      const endV = endS ? Number(endS) : v;
+      return refInRange(idx, ch, v, endV) ? "@" + m : m;
+    });
+}
 function appendRichText(parent, text, returnLabel, returnAction) {
   let last = 0, m;
   REF_CHIP_RE.lastIndex = 0;
   while ((m = REF_CHIP_RE.exec(text)) !== null) {
-    const name = m[1] === "Psalms" ? "Psalm" : m[1];
-    const idx = BOOKMETA.findIndex(b => b.name === name);
+    const idx = refBookIndex(m[1]);
+    const name = idx >= 0 ? BOOKMETA[idx].name : m[1];
     const ch = Number(m[2]), v = Number(m[3]), endV = m[4] ? Number(m[4]) : v;
-    if (idx < 0 || ch < 1 || ch > BOOKMETA[idx].chapters) continue;
+    if (!refInRange(idx, ch, v, endV)) continue;
     /* An authored "@" right before the reference is part of
        the chip, not extra text — never print "@@". */
     let textEnd = m.index;
@@ -2144,18 +2215,38 @@ function renderPanel() {
   els.panelBody.innerHTML = "";
   if (node.type === "entry") renderEntry(byId[node.id]);
   else renderPlainWord(node.word);
-  /* Minimal screens v39: Jot in Journal and Save trail wait
-     quietly at the bottom of the sheet, subtle text buttons.
-     Append, never overwrite; the reader never moves. */
+  /* Smart save v43: one "Save to Journal" button at the
+     quiet foot of the sheet replaces Jot in Journal + Save
+     trail. One word inspected = a concise single line;
+     branched 2+ steps = the indented Study Trail outline.
+     Append, never overwrite; the reader never moves; the
+     confirmation names which shape saved. */
   const foot = document.createElement("div");
   foot.className = "panel-bridges";
-  [...els.panelBody.querySelectorAll(".bridge-row")]
-    .forEach(row => foot.appendChild(row));
-  foot.appendChild(bridgeRow("Save trail",
-    "Save this study trail into today's journal entry",
-    "Trail saved in today's journal ✓",
-    "Trail saved again in today's journal ✓",
-    () => jotToJournal(trailJotLine())));
+  const saveRow = bridgeRow("Save to Journal",
+    "Save this word — or the whole study trail — into today's journal entry",
+    "Saved in today's journal ✓",
+    "Saved again in today's journal ✓",
+    () => {});
+  const saveBtn = saveRow.querySelector(".bridge-btn");
+  const saveStatus = saveRow.querySelector(".bridge-status");
+  saveBtn.addEventListener("click", () => {
+    const trail = studyStack.length >= 2;
+    if (trail) {
+      jotToJournal(trailJotLine());
+    } else if (node.type === "entry") {
+      jotToJournal(entryJotLine(byId[node.id]));
+    } else {
+      jotToJournal("@" + refText(studyOrigin) + " — " + node.word +
+        ": not yet traced");
+    }
+    const taps = Number(saveBtn.dataset.taps || 0);
+    saveStatus.textContent = (trail
+      ? "Study trail saved in today's journal ✓"
+      : "Saved in today's journal ✓") +
+      (taps > 1 ? " (again)" : "");
+  });
+  foot.appendChild(saveRow);
   els.panelBody.appendChild(foot);
   [...els.panelBody.querySelectorAll(".bridge-row")].forEach(row => {
     const b = row.querySelector(".bridge-btn");
@@ -2596,9 +2687,9 @@ function appendMeaningBlock(parent, opts) {
        sentence first (findable, honest), then the numbered
        BDB / Abbott-Smith senses, then the verified Root
        picture with its guard, then the exact Strong's gloss
-       as a muted reference line at the bottom. The journal
-       bridge still rides along; renderPanel moves it to the
-       quiet foot of the sheet. */
+       as a muted reference line at the bottom. Smart save
+       v43: the one Save to Journal button waits at the
+       quiet foot of the sheet (renderPanel). */
     if (opts.bridge) parent.appendChild(opts.bridge);
     const drawer = makeDrawer(parent, "meaning", "Meaning & Senses",
       ["facts", "strongs", "root", "senses"]);
@@ -3011,9 +3102,6 @@ function renderEntry(e) {
     sheet: true,
     meaning: e.meaning, forms: e.forms, strongs: e.strongs, facts,
     badges,
-    bridge: journalBridgeRow("Jot in Journal",
-      "Jot this word and verse into today's journal entry",
-      () => entryJotLine(e)),
     returnLabel: "study tree", returnAction: () => showPanel(),
     sensesReturnLabel: "study tree",
     sensesReturnAction: () => {
@@ -3119,9 +3207,6 @@ function renderPlainWord(word) {
   p.textContent = "This word is not in the traced set yet, so no meaning is shown — never guessed. " +
     "The traced layer grows piece by piece.";
   els.panelBody.append(h, badges, p);
-  els.panelBody.appendChild(journalBridgeRow("Jot in Journal",
-    "Jot this word and verse into today's journal entry",
-    () => "@" + refText(studyOrigin) + " — " + word + ": not yet traced"));
   const wi = wordIndex && wordIndex[base(word)];
   if (wi) {
     /* Two drawers v42: same header First line as a traced
@@ -3657,7 +3742,7 @@ function renderLemma(num, entry, hint) {
 function journalEntries() { return store.get("journal", []); }
 function renderJournal() {
   els.journalRef.textContent = "Reading: " + BOOKMETA[bookIdx].name + " " + chapter +
-    " (entries note the chapter). References like Romans 8:4 in an entry become tappable @ chips.";
+    " (entries note the chapter). Type a reference like Rom 8:4 — saving turns it into a tappable @ chip.";
   const entries = journalEntries();
   els.journalList.innerHTML = "";
   if (!entries.length) {
@@ -3762,8 +3847,13 @@ if (els.journalModeCheckin) {
   els.journalModeCheckin.addEventListener("click", () => setJournalMode("checkin"));
 }
 $("journalSave").addEventListener("click", () => {
-  const text = els.journalText.value.trim();
-  if (!text) { els.journalStatus.textContent = "Write something first — even one line."; return; }
+  const rawText = els.journalText.value.trim();
+  if (!rawText) { els.journalStatus.textContent = "Write something first — even one line."; return; }
+  /* Smart save v43: typed references (John 3:16, Rom 8:4)
+     become tappable @ chips on save — no "@" to type. */
+  const text = autoAtRefs(rawText);
+  const chipped = text !== rawText
+    ? " References became tappable @ chips." : "";
   if (journalMode === "checkin") {
     const entries = journalEntries();
     const entry = ensureTodayEntry(entries);
@@ -3772,7 +3862,7 @@ $("journalSave").addEventListener("click", () => {
     foldSet("foldJournal", String(entry.id), true);
     els.journalText.value = "";
     journalDrafts.checkin = "";
-    els.journalStatus.textContent = "Saved in today's journal entry, under Daily check-in. Grace with setbacks — the journey always continues.";
+    els.journalStatus.textContent = "Saved in today's journal entry, under Daily check-in. Grace with setbacks — the journey always continues." + chipped;
     renderJournal();
     return;
   }
@@ -3786,7 +3876,7 @@ $("journalSave").addEventListener("click", () => {
     store.set("journal", entries);
     els.journalText.value = "";
     journalDrafts.note = "";
-    els.journalStatus.textContent = "Saved on this device.";
+    els.journalStatus.textContent = "Saved on this device." + chipped;
     renderJournal();
     return;
   }
@@ -3798,7 +3888,7 @@ $("journalSave").addEventListener("click", () => {
   });
   store.set("journal", entries);
   els.journalText.value = "";
-  els.journalStatus.textContent = "Saved on this device.";
+  els.journalStatus.textContent = "Saved on this device." + chipped;
   renderJournal();
 });
 
@@ -4111,9 +4201,9 @@ function renderPlans() {
     els.planNextRange.textContent = "All " + activeDef.days +
       " portions checked off — Genesis 1 through Revelation 22.";
     els.planNextNote.textContent = "The journey through the whole Bible " +
-      "is complete on this plan. Rest, reread a portion below, or " +
-      "restart the plan whenever you like. Grace with setbacks. " +
-      "The journey always continues.";
+      "is complete on this plan. Rest, open the full schedule below " +
+      "to reread a portion, or restart the plan whenever you like. " +
+      "Grace with setbacks. The journey always continues.";
     els.planReadBtn.classList.add("hidden");
     els.planDoneBtn.classList.add("hidden");
   } else {
@@ -4234,6 +4324,17 @@ function setupPlanSettings() {
   btn.addEventListener("click", () => { open = !open; paint(); });
   paint();
 }
+/* Smart save v43: the full schedule folds away — Next
+   portion stands alone by default; the whole list waits
+   behind one quiet fold, state remembered. Mark-done and
+   read paths inside are unchanged. */
+function setupPlanScheduleFold() {
+  const btn = $("planScheduleFold");
+  const body = $("planScheduleBody");
+  if (!btn || !body) return;
+  wireFold(btn, body, "foldPlans", "full-schedule",
+    "View full schedule", false);
+}
 els.planJumpNext.addEventListener("click", () => {
   const rec = planRecord(planState.active);
   const nextDay = nextUndoneDay(rec, planState.active);
@@ -4331,6 +4432,17 @@ function doctrineAnchor(ref, returnLabel, returnAction) {
   }
   return div;
 }
+/* Smart save v43: each line surfaces its key hinge words
+   as tappable pills inside its card — all 20 words, once
+   each, true to the hinge list; the full grid folds at
+   the bottom as "Browse all 20 hinge words". */
+const DOCTRINE_LINE_WORDS = [
+  ["truth", "law", "faith", "covenant"],
+  ["grace", "holiness", "Spirit", "kingdom"],
+  ["righteousness", "mercy", "blessing", "sanctification"],
+  ["repentance", "sin", "sacrifice", "glory"],
+  ["atonement", "redemption", "justification", "resurrection"]
+];
 function renderDoctrineLines() {
   els.doctrineLines.innerHTML = "";
   DOCTRINE.lines.forEach((item, i) => {
@@ -4343,6 +4455,22 @@ function renderDoctrineLines() {
     const explain = document.createElement("p");
     explain.textContent = item.explain;
     div.append(h, explain);
+    const pillRow = document.createElement("div");
+    pillRow.className = "pill-row pill-wrap doctrine-line-pills";
+    pillRow.setAttribute("role", "group");
+    pillRow.setAttribute("aria-label",
+      "Key hinge words for line " + (i + 1) + ": " + item.line);
+    (DOCTRINE_LINE_WORDS[i] || []).forEach(word => {
+      const pill = document.createElement("button");
+      pill.type = "button";
+      pill.className = "pill doctrine-line-pill";
+      pill.dataset.word = word;
+      pill.textContent = word;
+      pill.setAttribute("aria-label", "Dig into the word " + word);
+      pill.addEventListener("click", () => openDoctrineWord(word, true, true));
+      pillRow.appendChild(pill);
+    });
+    div.appendChild(pillRow);
     /* Check-in bridge (v21): one tap, today's check-in note. */
     div.appendChild(checkinBridgeRow(
       "Jot this doctrine line into today's check-in in your Journal",
@@ -4372,19 +4500,26 @@ function renderDoctrineWords() {
     els.doctrineWords.appendChild(b);
   });
 }
-function openDoctrineWord(word, scroll) {
+function openDoctrineWord(word, scroll, keepGridFolded) {
   doctrineOpenWord = word;
-  /* Returning from a Read jump lands back on the word with
-     its list open, so the ✓ selected word is visible too. */
-  ensureDoctrineWordsOpen();
+  /* Smart save v43: a hinge pill inside a line card opens
+     the word detail without unfolding the full grid at the
+     bottom; opening from the grid itself keeps it open. */
+  if (!keepGridFolded) ensureDoctrineWordsOpen();
   renderDoctrineWords();
+  document.querySelectorAll(".doctrine-line-pill").forEach(pill => {
+    const on = pill.dataset.word === word;
+    pill.classList.toggle("selected", on);
+    pill.textContent = (on ? "✓ " : "") + pill.dataset.word;
+    pill.setAttribute("aria-pressed", on ? "true" : "false");
+  });
   const item = DOCTRINE.words.find(w => w.word === word);
   const detail = els.doctrineWordDetail;
   detail.innerHTML = "";
   if (!item) return;
   const backToWord = () => {
     showView("doctrine");
-    openDoctrineWord(word, true);
+    openDoctrineWord(word, true, true);
   };
   const h = document.createElement("h3");
   h.className = "doctrine-word-title";
@@ -4646,7 +4781,6 @@ function renderTopics() {
    the worksheet and question, exact-spot return (v7 lesson). */
 const FOUNDATIONS = (window.RADAR_FOUNDATIONS || {}).worksheets || [];
 let foundationsOpenId = null;
-let foundationsShowAnswers = false;
 let foundationsLexiconsRequested = false;
 
 function foundationsProgress() { return store.get("foundations", {}); }
@@ -4724,10 +4858,10 @@ function appendFoundationsText(parent, text, ctx) {
   let last = 0, m;
   REF_CHIP_RE.lastIndex = 0;
   while ((m = REF_CHIP_RE.exec(text)) !== null) {
-    const name = m[1] === "Psalms" ? "Psalm" : m[1];
-    const idx = BOOKMETA.findIndex(b => b.name === name);
+    const idx = refBookIndex(m[1]);
+    const name = idx >= 0 ? BOOKMETA[idx].name : m[1];
     const ch = Number(m[2]), v = Number(m[3]), endV = m[4] ? Number(m[4]) : v;
-    if (idx < 0 || ch < 1 || ch > BOOKMETA[idx].chapters) continue;
+    if (!refInRange(idx, ch, v, endV)) continue;
     if (m.index > last) {
       /* authored "@Isaiah 40:3": the chip adds its own @,
          so do not leave a second one standing before it */
@@ -4798,7 +4932,6 @@ function updateFoundationsProgressUI(ws) {
 }
 function openWorksheet(id) {
   foundationsOpenId = id;
-  foundationsShowAnswers = false;
   renderFoundations();
   const detail = els.foundationsDetail;
   if (detail) detail.scrollIntoView({ block: "start", behavior: "auto" });
@@ -4859,18 +4992,6 @@ function renderFoundationsDetail() {
   line.className = "note";
   line.setAttribute("role", "status");
   card.appendChild(line);
-  const answersBtn = document.createElement("button");
-  answersBtn.type = "button";
-  answersBtn.className = "btn";
-  answersBtn.textContent = foundationsShowAnswers
-    ? "Hide answers" : "Answers — dig first, then check here";
-  answersBtn.setAttribute("aria-pressed", foundationsShowAnswers ? "true" : "false");
-  answersBtn.addEventListener("click", () => {
-    foundationsShowAnswers = !foundationsShowAnswers;
-    renderFoundationsDetail();
-  });
-  card.appendChild(answersBtn);
-  if (foundationsShowAnswers) card.appendChild(renderFoundationsAnswers(ws));
   ws.questions.forEach((q, i) => {
     card.appendChild(renderFoundationsQuestion(ws, q, i));
   });
@@ -4922,35 +5043,6 @@ function renderFoundationsDetail() {
   card.appendChild(nav);
   detail.appendChild(card);
   updateFoundationsProgressUI(ws);
-}
-function renderFoundationsAnswers(ws) {
-  const box = document.createElement("div");
-  box.className = "f-answers";
-  const head = document.createElement("h4");
-  head.className = "f-section";
-  head.textContent = "Answers — " + ws.title;
-  box.appendChild(head);
-  ws.questions.forEach((q, i) => {
-    if (!q.blanks) return;
-    const p = document.createElement("p");
-    const strong = document.createElement("strong");
-    strong.textContent = "Question " + (i + 1) + " · " +
-      foundationsRefLabel(q.ref) + " — ";
-    p.appendChild(strong);
-    p.appendChild(document.createTextNode(q.blanks.join("  ·  ")));
-    const full = document.createElement("span");
-    full.className = "f-answer-verse";
-    p.appendChild(full);
-    const idx = BOOKMETA.findIndex(b => b.name === q.ref.book);
-    if (idx >= 0) {
-      ensureBook(idx).then(() => {
-        const text = foundationsVerseText(q.ref);
-        if (text) full.textContent = "  “" + text + "”";
-      }).catch(() => {});
-    }
-    box.appendChild(p);
-  });
-  return box;
 }
 function renderFoundationsQuestion(ws, q, i) {
   const n = i + 1;
@@ -5445,7 +5537,7 @@ function setupBackup() {
    never by trusting a stored date alone: a browser may
    evict cache under storage pressure, and the button says
    so plainly. About 13 MB; Wi-Fi note in How to Use. */
-const OFFLINE_CACHE = "radar-two-drawers-v42";
+const OFFLINE_CACHE = "radar-smart-save-v43";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
@@ -5577,6 +5669,7 @@ setupBackup();
 setupDoctrineWordsFold();
 setupStudyFolds();
 setupPlanSettings();
+setupPlanScheduleFold();
 setJournalMode("note");
 /* v39: past entries start as collapsed date rows — clear the
    old remembered opens once; a jot re-marks today open. */

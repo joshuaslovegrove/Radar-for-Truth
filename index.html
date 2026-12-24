@@ -274,8 +274,9 @@
         <li>Open a drawer to dig. Nothing shows all at once.</li>
         <li><strong>← Back one</strong> and <strong>CLEAR</strong>
           sit in the sheet's top bar;
-          <strong>Jot in Journal</strong> waits quietly at
-          the bottom.</li>
+          <strong>Save to Journal</strong> waits quietly at
+          the bottom — one word saves a single line; a
+          branched trail saves the whole outline.</li>
         <li>The app remembers which drawers you leave open.</li>
         <li>At the bottom of <strong>▸ Meaning &amp; Senses</strong>,
           the exact Strong's gloss sits as a quiet reference
@@ -488,7 +489,10 @@
           right there in Read.</li>
         <li>The bar only appears when you opened the portion
           from a plan.</li>
-        <li>Finished portions stay visible, checked off ✓.</li>
+        <li>The full schedule waits behind
+          <strong>▸ View full schedule</strong>, so
+          <strong>Next portion</strong> stands alone.</li>
+        <li>Finished portions stay visible there, checked off ✓.</li>
         <li>Reinforcement, never deleted.</li>
         <li>Tap again to undo a check.</li>
         <li><strong>Grace with setbacks. The journey always continues.</strong></li>
@@ -543,7 +547,11 @@
         <li><strong>Words doctrine hangs on</strong>: twenty
           load-bearing words.</li>
         <li>Covenant, grace, faith, holiness, and the rest.</li>
-        <li>Tap <strong>The 20 words</strong> to open the list.</li>
+        <li>Each line card carries its key hinge words as
+          tappable pills.</li>
+        <li>Tap one to dig into that word.</li>
+        <li>The full list waits at the bottom, behind
+          <strong>▸ Browse all 20 hinge words</strong>.</li>
         <li>Each word opens with a simple definition, in large print.</li>
         <li>Then the Hebrew or Greek root, with its certainty label.</li>
         <li>Then the first mention in the Bible.</li>
@@ -590,8 +598,9 @@
         <li>And to first mentions.</li>
         <li><strong>Reflect</strong> prompts save to your journal
           with one tap.</li>
-        <li>The <strong>Answers</strong> button lists every blank's answer.</li>
-        <li>Dig first, then check there.</li>
+        <li>There is no standalone Answers button.</li>
+        <li>The blanks and the <strong>Read</strong> link
+          carry the work — dig first, then reveal.</li>
         <li>Progress saves on this device.</li>
         <li>Separately for each worksheet.</li>
         <li>Finished questions stay checked ✓.</li>
@@ -648,17 +657,22 @@
         <li>Past entries sit collapsed as single-line date rows.</li>
         <li>Tap an entry heading to open or close it.</li>
         <li>The writing box is always visible.</li>
-        <li><strong>Jot in Journal</strong> sits in every
-          word's deep dive.</li>
-        <li>One tap adds the verse, word, and Strong's
-          number to today's entry.</li>
-        <li><strong>Save trail</strong> sits at the bottom of
-          the deep dive, beside <strong>Jot in Journal</strong>.</li>
-        <li>One tap saves the whole trail you walked, as a
-          clean indented outline — each step with its
-          Strong's number and a tappable @verse chip for
-          its first mention.</li>
-        <li>Both keep you right where you are.</li>
+        <li><strong>Save to Journal</strong> sits at the
+          bottom of every word's deep dive.</li>
+        <li>One word inspected: one tap adds a single line —
+          verse, word, Strong's number, Plain sense — to
+          today's entry.</li>
+        <li>Branched across two or more steps: the same tap
+          saves the whole trail you walked, as a clean
+          indented outline — each step with its Strong's
+          number and a tappable @verse chip for its first
+          mention.</li>
+        <li>It keeps you right where you are.</li>
+        <li>Type a reference like <strong>John 3:16</strong>
+          or <strong>Rom 8:4</strong> in a note.</li>
+        <li>Saving turns it into a tappable @ chip.</li>
+        <li>No need to type the @ yourself.</li>
+        <li>Times, ratios, and dates stay plain text.</li>
         <li>They add below what you wrote. Nothing is
           overwritten.</li>
         <li>Delete removes an entry for good.</li>
@@ -889,12 +903,16 @@
     </div>
 
     <div class="card" id="planAllCard">
-      <h3 id="planListHeading">All portions</h3>
-      <p class="note">Finished portions stay visible, checked off ✓ —
-        reinforcement, never deleted. Tap a portion to read it,
-        or tap its button to check it off (tap again to undo).</p>
-      <button id="planJumpNext" class="btn" type="button">Jump to next portion ↓</button>
-      <div id="planList" class="plan-list"></div>
+      <button id="planScheduleFold" class="fold-head" type="button"
+        aria-expanded="false" aria-controls="planScheduleBody">▸ View full schedule — tap to open</button>
+      <div id="planScheduleBody" class="fold-body hidden">
+        <h3 id="planListHeading">All portions</h3>
+        <p class="note">Finished portions stay visible, checked off ✓ —
+          reinforcement, never deleted. Tap a portion to read it,
+          or tap its button to check it off (tap again to undo).</p>
+        <button id="planJumpNext" class="btn" type="button">Jump to next portion ↓</button>
+        <div id="planList" class="plan-list"></div>
+      </div>
     </div>
       </div>
     </div>
@@ -915,8 +933,9 @@
         held you, what you noticed. Grace, no streaks: missed days lose
         nothing, and nothing is owed. It lives in your Journal now,
         as a <strong>Daily check-in</strong> section inside the day's
-        entry — one journal, one place to look. References like
-        Romans 8:4 in a note become tappable @ chips. Saved on this
+        entry — one journal, one place to look. Type a reference
+        like Rom 8:4 in a note — saving turns it into a tappable
+        @ chip. Saved on this
         device only.</p>
       <button id="checkinBridgeBtn" class="btn primary checkin-bridge-btn"
         type="button">Today's check-in lives in your Journal →</button>
@@ -929,7 +948,7 @@
         label, the first mention in the Bible, and one Old Testament
         and one New Testament anchor. Tap a word to dig.</p>
       <button id="doctrineWordsFold" class="fold-head" type="button"
-        aria-expanded="false" aria-controls="doctrineWordsBody">▸ The 20 words — tap to open</button>
+        aria-expanded="false" aria-controls="doctrineWordsBody">▸ Browse all 20 hinge words — tap to open</button>
       <div id="doctrineWordsBody">
         <div id="doctrineWords" class="doctrine-words" role="group" aria-label="Words doctrine hangs on"></div>
       </div>
@@ -1061,7 +1080,7 @@
         <div class="try-card">
           <span class="try-num" aria-hidden="true">3</span>
           <div class="try-text">
-            <p class="try-title">Type @John 3:16 in your journal</p>
+            <p class="try-title">Type John 3:16 in your journal</p>
             <p class="try-line">It becomes a tappable verse link.</p>
             <button id="tryJournal" class="btn primary try-btn" type="button">Try it — Journal</button>
           </div>
@@ -1112,7 +1131,7 @@
 </aside>
 
 <footer>
-  <p>Radar for Truth — solo study edition (two drawers v42).
+  <p>Radar for Truth — solo study edition (smart save v43).
      BSB text public domain. Strong's (1894/1890) public domain.
      Senses: BDB (1906) / Abbott-Smith (1922), public domain.
      Alignment: STEPBible TAHOT/TAGNT, CC BY 4.0.

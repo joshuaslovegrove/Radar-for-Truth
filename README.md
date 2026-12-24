@@ -579,8 +579,25 @@ Library live in the household version.
     the bottom launching the full list, Back exact.
     Drawer memory migrates from the old six layers.
     No new files; Download All manifest stays 93 files.
-34. GitHub Pages live; test on a real phone
-35. Android wrapper (APK), signed, direct share
+34. Smart save v43 (Dec 24, 2026, Joshua's spec: prune
+    Study/Journal clutter, deepen study-to-reflection):
+    Reading Plans full schedule behind a quiet
+    "\u25b8 View full schedule" fold, Next portion only by
+    default, fold remembered; each Doctrine line surfaces
+    its key hinge words as tappable pills inside its card
+    (all 20, once each), full grid folded at the bottom
+    as "\u25b8 Browse all 20 hinge words"; Foundations
+    standalone Answers button removed — blanks + Read
+    link carry the work, reveal-after-try lock preserved.
+    One "Save to Journal" button in the dive sheet: one
+    word saves a single line, 2+ steps save the indented
+    Study Trail outline, confirmation names the shape.
+    Journal saving auto-detects typed references
+    (John 3:16, Rom 8:4) into tappable @ chips —
+    conservative parser, times/ratios/dates stay plain.
+    No new files; Download All manifest stays 93 files.
+35. GitHub Pages live; test on a real phone
+36. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.

@@ -1,4 +1,11 @@
-/* Radar for Truth — offline cache, two drawers v42
+/* Radar for Truth — offline cache, smart save v43
+   (Joshua, Dec 24 2026, 4:38 AM: Study/Journal prune —
+   full schedule folded, hinge pills in Doctrine line
+   cards, Foundations Answers button removed, one Save to
+   Journal button (single line or trail outline), typed
+   journal references auto-chip on save. No new files;
+   Download All manifest stays 93.)
+   Two drawers v42 history:
    (Joshua, Dec 24 2026, 4:35 AM: deep-dive sheet pruned
    from six drawers to two — First mention in the header
    line with tappable star preview; Meaning & Senses
@@ -232,7 +239,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-two-drawers-v42";
+const CACHE = "radar-smart-save-v43";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest

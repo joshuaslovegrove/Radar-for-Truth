@@ -982,3 +982,9 @@ html[data-reading="pages"] .verse.page-hidden{display:none}
 .see-all-row{margin:18px 0 6px}
 .see-all-pill{min-height:56px; font-weight:bold}
 .lxx-line{margin:4px 0}
+
+/* Smart save v43: hinge pills inside Doctrine line cards;
+   quiet schedule fold. Targets stay big, words carry state. */
+.doctrine-line-pills{margin:10px 0 4px}
+.doctrine-line-pill{min-height:52px; padding:10px 18px; font-size:.95em}
+#planScheduleFold{min-height:56px}
