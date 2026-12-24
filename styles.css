@@ -2047,3 +2047,33 @@ html[data-dive-mode="heavy"] .panel-body .drawer-head{
   text-align:left; justify-content:flex-start;
   line-height:1.45; margin:0 0 8px; overflow-wrap:break-word}
 .hinge-hub-more,.hinge-hub-empty{margin:0}
+
+/* Easy reading v96 (Joshua, Dec 24 2026, 2:35 PM): one
+   switch for older readers. Off changes nothing here —
+   every rule hangs off html[data-easy="on"]. On: roomier
+   lines and spacing, 60px+ targets with wider gaps,
+   larger verse numbers, and the header/tab bar never
+   auto-hide (JS guards the scroll handler too), so
+   navigation is never lost. Chrome type caps from v66
+   stay, so the frame survives the biggest text on a
+   narrow phone. */
+html[data-easy="on"] body{line-height:1.75}
+html[data-easy="on"] .verses{line-height:1.95; padding:0 18px}
+html[data-easy="on"] .verses p{margin-bottom:26px}
+html[data-easy="on"] .verse-num{font-size:.88em}
+html[data-easy="on"] button.verse-num{min-width:56px; min-height:56px}
+html[data-easy="on"] .btn{min-height:60px}
+html[data-easy="on"] .aa-half,html[data-easy="on"] .aa-full,
+html[data-easy="on"] .aa-third{min-height:64px}
+html[data-easy="on"] .aa-row{gap:14px}
+html[data-easy="on"] .tab{min-height:64px}
+html[data-easy="on"] .topbar .place-pill{min-height:64px}
+html[data-easy="on"] .help-btn,html[data-easy="on"] .aa-btn{min-height:60px; min-width:60px}
+html[data-easy="on"] .word{padding:4px 2px}
+html[data-easy="on"] .word::after{top:-12px; bottom:-12px}
+html[data-easy="on"] body.header-hidden .topbar{
+  transform:none; pointer-events:auto}
+html[data-easy="on"] body.tabs-hidden .tabs{
+  transform:none; pointer-events:auto}
+html[data-easy="on"] .aa-note{font-size:.92em; line-height:1.6}
+html[data-easy="on"] .note{font-size:.92em; line-height:1.6}

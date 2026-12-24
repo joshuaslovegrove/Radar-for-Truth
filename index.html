@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark" data-study-marks="off" data-reading="scroll" data-dive-mode="light">
+<html lang="en" data-theme="dark" data-study-marks="off" data-reading="scroll" data-dive-mode="light" data-easy="off">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -56,6 +56,19 @@
            every control is within two taps. -->
       <details class="settings-details" id="displayDetails">
         <summary>Display</summary>
+      <!-- Easy reading v96 (Joshua, Dec 24 2026, 2:35 PM:
+           "Can anything be done for older people" -> Yes):
+           one switch for older readers — bigger words,
+           bigger buttons, roomier spacing, and the top bar
+           stays put. Off is the app unchanged; one tap
+           turns it back off. Light depth is suggested in
+           the note, never forced. -->
+      <p class="aa-label" id="aaEasyLabel">Easy reading</p>
+      <div class="aa-row" role="group" aria-labelledby="aaEasyLabel">
+        <button id="easyOff" class="btn aa-half" type="button" aria-pressed="true" aria-label="Easy reading: Off">Off</button>
+        <button id="easyOn" class="btn aa-half" type="button" aria-pressed="false" aria-label="Easy reading: On">On</button>
+      </div>
+      <p class="aa-note" id="easyNote">For older eyes and hands: bigger words and buttons, and the top bar stays put.</p>
       <p class="aa-label" id="aaFontLabel">Text size</p>
       <div class="aa-row" role="group" aria-labelledby="aaFontLabel">
         <button id="fontDown" class="btn aa-half" type="button" aria-label="Smaller text">A− Smaller</button>
@@ -224,7 +237,7 @@
           only — context gives the meaning; debated roots are
           omitted or marked uncertain.</p>
       </div>
-        <p class="aa-version">Radar for Truth — clean polish v95</p>
+        <p class="aa-version">Radar for Truth — easy reading v96</p>
       </details>
     </div>
   </div>
@@ -633,6 +646,15 @@
            two controls can never disagree. Each mode has
            its own guided walk; the current mode's walk is
            offered first, the other two quiet beneath. -->
+      <!-- Easy reading v96: the same switch as Settings,
+           one state (radar.easyReading) — older readers
+           find it here first, above the depth modes. -->
+      <p class="aa-label" id="helpEasyLabel">Easy reading</p>
+      <div class="aa-row" role="group" aria-labelledby="helpEasyLabel">
+        <button id="helpEasyOff" class="btn aa-half" type="button" aria-pressed="true" aria-label="Easy reading: Off">Off</button>
+        <button id="helpEasyOn" class="btn aa-half" type="button" aria-pressed="false" aria-label="Easy reading: On">On</button>
+      </div>
+      <p class="aa-note" id="helpEasyNote">For older eyes and hands: bigger words and buttons, and the top bar stays put.</p>
       <p class="aa-label" id="helpDiveModeLabel">Deep dive mode</p>
       <div class="aa-row dive-mode-row" role="group" aria-labelledby="helpDiveModeLabel">
         <button id="helpDiveModeKid" class="btn aa-third" type="button" aria-pressed="false" aria-label="Deep dive mode: Kid">Kid</button>

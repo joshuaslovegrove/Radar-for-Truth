@@ -1390,8 +1390,16 @@ Library live in the household version.
     to "H2617" (aria-label keeps "word study").
     No new files; Download All stays 126 files, about
     25 MB.
-87. GitHub Pages live; test on a real phone
-88. Android wrapper (APK), signed, direct share
+87. Easy reading v96 (Dec 24, 2026; Joshua 2:35 PM).
+    One switch in Settings and Help for older readers:
+    text floor 1.4 and cap 2.0, roomier spacing, 60px+
+    targets, larger verse numbers, header and tab bar
+    never auto-hide. Off is the app unchanged; Light
+    depth suggested, never forced. Remembered and
+    carried in backup. No new files; Download All
+    stays 126 files, about 25 MB.
+88. GitHub Pages live; test on a real phone
+89. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.

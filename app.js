@@ -1271,6 +1271,13 @@ let readingMode = store.get("readingMode", "scroll") === "pages" ? "pages" : "sc
    alike keep the current sheet until they choose. */
 let diveMode = ["kid", "light", "heavy"].includes(store.get("diveMode", "light"))
   ? store.get("diveMode", "light") : "light";
+/* Easy reading v96 (Joshua, Dec 24 2026, 2:35 PM): one
+   switch for older readers. Off is the app unchanged.
+   On: text floor raised and cap lifted (applyFont),
+   roomier spacing and 60px+ targets (styles.css),
+   header/tab bar never auto-hide. Remembered under
+   radar.easyReading, carried in backup. */
+let easyReading = store.get("easyReading", false) === true;
 let pageIndex = 0;        /* current page, 0-based (v34) */
 let pageRanges = [];      /* [[firstVerse, lastVerse], ...] (v34) */
 let pageChapterKey = null;
@@ -1311,7 +1318,8 @@ const els = {};
  "helpDiveModeHeavy","helpDiveModeNote","walkKicker",
  "walkTitle","walkDesc","walkOther",
  "listenBar","listenToggle","listenStop",
- "listenSpeed","listenNext","listenDismiss","listenStatus","listenStopAfter"
+ "listenSpeed","listenNext","listenDismiss","listenStatus","listenStopAfter",
+ "easyOff","easyOn","easyNote","helpEasyOff","helpEasyOn","helpEasyNote"
 ].forEach(id => { els[id] = $(id); });
 
 function savePlace() {
@@ -1346,7 +1354,10 @@ function applyTheme() {
   store.set("theme", theme);
 }
 function applyFont() {
-  fontScale = Math.min(1.6, Math.max(0.85, fontScale));
+  /* Easy reading v96: the cap lifts to 2.0 while On so
+     A+ keeps growing past the usual biggest step. */
+  fontScale = Math.min(easyReading ? 2.0 : 1.6,
+    Math.max(0.85, fontScale));
   document.documentElement.style.setProperty("--font-scale", fontScale);
   store.set("fontScale", fontScale);
   /* Page flip v34: a text-size change lays the pages out
@@ -1463,6 +1474,54 @@ function setDiveMode(mode) {
  ["heavy", els.panelModeHeavy]].forEach(([mode, btn]) => {
   if (!btn) return;
   btn.addEventListener("click", () => setDiveMode(mode));
+});
+/* Easy reading v96: Settings and Help paint from the
+   same state — one source of truth, never disagree.
+   Turning On lifts small text to a readable floor at
+   once and brings the header/tab bar back; the reader
+   can still A- down or turn it off in one tap. Light
+   depth is suggested in the note, never forced. */
+function applyEasyReading() {
+  document.documentElement.dataset.easy =
+    easyReading ? "on" : "off";
+  [[false, els.easyOff], [true, els.easyOn],
+   [false, els.helpEasyOff], [true, els.helpEasyOn]
+  ].forEach(([on, btn]) => {
+    if (!btn) return;
+    btn.setAttribute("aria-pressed",
+      easyReading === on ? "true" : "false");
+    btn.setAttribute("aria-label", "Easy reading: " +
+      (on ? "On" : "Off") +
+      (easyReading === on ? " (chosen)" : ""));
+  });
+  const note = easyReading
+    ? "Easy reading is on: bigger words and buttons, " +
+      "and the top bar stays put." +
+      (diveMode === "light" ? "" :
+        " Tip: Light depth keeps the word sheet " +
+        "simplest — your choice, switch anytime.")
+    : "For older eyes and hands: bigger words and " +
+      "buttons, and the top bar stays put.";
+  if (els.easyNote) els.easyNote.textContent = note;
+  if (els.helpEasyNote) els.helpEasyNote.textContent = note;
+  store.set("easyReading", easyReading);
+}
+function setEasyReading(on) {
+  if (easyReading === on) { applyEasyReading(); return; }
+  easyReading = on;
+  if (on && fontScale < 1.4) fontScale = 1.4;
+  applyEasyReading();
+  applyFont();
+  if (on) {
+    document.body.classList.remove("header-hidden");
+    document.body.classList.remove("tabs-hidden");
+  }
+}
+[[false, els.easyOff], [true, els.easyOn],
+ [false, els.helpEasyOff], [true, els.helpEasyOn]
+].forEach(([on, btn]) => {
+  if (!btn) return;
+  btn.addEventListener("click", () => setEasyReading(on));
 });
 function pageBudgetChars() {
   const w = Math.min(window.innerWidth || 390, 900);
@@ -1893,9 +1952,19 @@ document.addEventListener("click", e => {
     document.body.classList.contains("sheet-open") ||
     !els.pickerPanel.classList.contains("hidden") ||
     !!walk;
-  const restoreChrome = () => { setHidden(false); setTabsHidden(false); };
+  const restoreChrome = () => {
+    setHidden(false); setTabsHidden(false);
+    document.body.classList.remove("header-hidden");
+    document.body.classList.remove("tabs-hidden");
+  };
   const onScroll = () => {
     ticking = false;
+    /* Easy reading v96: the header and tab bar never
+       auto-hide — navigation is never lost. */
+    if (easyReading) {
+      lastY = Math.max(0, window.scrollY || 0);
+      travel = 0; restoreChrome(); return;
+    }
     const y = Math.max(0, window.scrollY || 0);
     const dy = y - lastY;
     lastY = y;
@@ -10758,6 +10827,11 @@ function validateBackupData(data) {
       data.diveMode !== "light" && data.diveMode !== "heavy") {
     return bad("settings");
   }
+  /* Easy reading v96: the switch rides in the backup. */
+  if ("easyReading" in data &&
+      typeof data.easyReading !== "boolean") {
+    return bad("settings");
+  }
   /* Listen v56: remembered speed rides in the backup. */
   if ("listenSpeed" in data && data.listenSpeed !== "slower" &&
       data.listenSpeed !== "normal" &&
@@ -11047,7 +11121,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-clean-polish-v95";
+const OFFLINE_CACHE = "radar-easy-reading-v96";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
@@ -11321,6 +11395,7 @@ if (!store.get("minimalScreensV39", false)) {
 }
 applyTheme();
 paintJournalPrompt();
+applyEasyReading();
 applyFont();
 applyStudyMarks();
 applyReadingMode();
