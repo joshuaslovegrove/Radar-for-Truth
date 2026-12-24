@@ -1,4 +1,12 @@
-/* Radar for Truth — offline cache, topics v24
+/* Radar for Truth — offline cache, one journal v25
+   (Joshua, Dec 24 2026, 2:34 AM: "Merge the Two Note
+   Systems (Daily check-in + Personal journal)" — one
+   Journal; the daily check-in is a labeled section inside
+   the day's entry, five lines + writing space on the
+   Journal tab, Doctrine card becomes a bridge, migration
+   lossless and verified, old backups fold in on import.
+   No new files; Download All manifest stays 93 files.)
+   Topics v24 history:
    (Joshua, Dec 24 2026, ~2:30 AM: curated Topics drawer —
    twelve everyday-life topics, 8–12 key BSB verses each,
    references in data/topics.js resolved exact from the
@@ -122,7 +130,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-topics-v24";
+const CACHE = "radar-one-journal-v25";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest

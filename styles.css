@@ -138,6 +138,16 @@ textarea{
 .journal-entry{border-top:2px solid var(--border); padding:14px 4px}
 .journal-entry .meta{color:var(--muted); font-size:.82em; font-weight:bold}
 .journal-entry p{white-space:pre-wrap; margin:6px 0}
+/* One journal v25 (Joshua, Dec 24 2026): the daily check-in
+   is a labeled section inside the day's journal entry; the
+   five lines stand above the writing space in Today's
+   check-in; the Doctrine bridge is one big plain button.
+   Words and borders, never color alone. */
+.checkin-section{border-top:2px dashed var(--border); margin-top:12px; padding-top:4px}
+.checkin-section-head{margin:8px 0 2px; font-size:1.05em}
+.checkin-lines{margin:10px 0 14px; padding-left:1.4em; line-height:1.6}
+.checkin-lines li{margin-bottom:6px}
+.checkin-bridge-btn{min-height:64px; width:100%; text-align:left; font-size:1em}
 .howto h3{margin:20px 0 6px}
 .howto ul{margin:8px 0 14px; padding-left:1.3em}
 .howto li{margin-bottom:10px; line-height:1.55}

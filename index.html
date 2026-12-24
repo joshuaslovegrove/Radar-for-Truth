@@ -156,13 +156,13 @@
       <h2>Daily check-in</h2>
       <p class="note">A dated note on where you walked today — which line
         held you, what you noticed. Grace, no streaks: missed days lose
-        nothing, and nothing is owed. References like Romans 8:4 in a
-        note become tappable @ chips. Saved on this device only.</p>
-      <label for="checkinText"><strong>Today's check-in</strong></label>
-      <textarea id="checkinText" rows="4" placeholder="Where did the teaching meet your day?"></textarea>
-      <button id="checkinSave" class="btn primary" type="button">Save check-in</button>
-      <p id="checkinStatus" class="note" role="status"></p>
-      <div id="checkinList"></div>
+        nothing, and nothing is owed. It lives in your Journal now,
+        as a <strong>Daily check-in</strong> section inside the day's
+        entry — one journal, one place to look. References like
+        Romans 8:4 in a note become tappable @ chips. Saved on this
+        device only.</p>
+      <button id="checkinBridgeBtn" class="btn primary checkin-bridge-btn"
+        type="button">Today's check-in lives in your Journal →</button>
     </div>
 
     <div class="card">
@@ -247,21 +247,36 @@
 
   <section id="view-journal" class="view hidden">
     <div class="card">
-      <h2>Personal journal</h2>
-      <p class="note">Saved on this device only. No account, no server.
-        Back it up below — one file restores everything on a new phone.</p>
+      <h2>Journal</h2>
+      <p class="note">One journal: your entries and your daily
+        check-in together, the check-in as a labeled section inside
+        the day's entry. Saved on this device only. No account, no
+        server. Back it up below — one file restores everything on
+        a new phone.</p>
       <p id="journalRef" class="note"></p>
       <label for="journalText"><strong>New entry</strong></label>
       <textarea id="journalText" rows="6" placeholder="What did you notice? What will you dig into?"></textarea>
       <button id="journalSave" class="btn primary" type="button">Save entry</button>
       <p id="journalStatus" class="note" role="status"></p>
     </div>
+    <div class="card" id="checkinCard">
+      <h2>Today's check-in</h2>
+      <p class="note">Where did the teaching meet your day — which
+        line held you, what you noticed. Grace, no streaks: missed
+        days lose nothing, and nothing is owed. Saving puts it in
+        today's journal entry, under <strong>Daily check-in</strong>.</p>
+      <ol id="checkinLines" class="checkin-lines"></ol>
+      <label for="checkinText"><strong>Today's check-in</strong></label>
+      <textarea id="checkinText" rows="4" placeholder="Where did the teaching meet your day?"></textarea>
+      <button id="checkinSave" class="btn primary" type="button">Save check-in</button>
+      <p id="checkinStatus" class="note" role="status"></p>
+    </div>
     <div class="card">
       <button id="backupFoldHead" class="fold-head" type="button"
         aria-controls="backupFoldBody"></button>
       <div id="backupFoldBody" class="fold-body hidden">
-        <p class="note">One backup file holds everything: journal,
-          check-ins, reading plans, Foundations answers, your place,
+        <p class="note">One backup file holds everything: journal
+          (check-ins included), reading plans, Foundations answers, your place,
           and settings. Keep it somewhere safe. On a new phone,
           import it here and your whole study home is back.
           Nothing leaves this device except by your own tap.</p>
@@ -535,10 +550,17 @@
         <li>It appears for reading plans, search results, and @ chips.</li>
         <li><strong>Daily check-in</strong> is a dated note.</li>
         <li>It notes where you walked today.</li>
+        <li>It lives in your <strong>Journal</strong> now.</li>
+        <li>One journal, one place to look.</li>
+        <li>The check-in is a labeled section inside
+          the day's entry.</li>
+        <li><strong>Today's check-in lives in your
+          Journal →</strong> takes you straight there.</li>
+        <li>The five lines stand above the writing space.</li>
         <li><strong>Jot in check-in</strong> sits on each line
           and each hinge word.</li>
-        <li>One tap adds the verse and word to today's
-          check-in.</li>
+        <li>One tap adds the verse and word under
+          <strong>Daily check-in</strong> in today's entry.</li>
         <li>You stay right where you are.</li>
         <li>Grace, no streaks.</li>
         <li>Missed days lose nothing, and nothing is owed.</li>
@@ -633,7 +655,15 @@
 
       <h3>Journal</h3>
       <ul>
+        <li>One journal.</li>
+        <li>Entries and the daily check-in together.</li>
         <li>Dated entries.</li>
+        <li>The check-in sits inside the day's entry,
+          under its own <strong>Daily check-in</strong>
+          heading.</li>
+        <li><strong>Today's check-in</strong> card sits
+          under the writing box.</li>
+        <li>The five lines stand above its writing space.</li>
         <li>Saved on this device only.</li>
         <li>No account, no server.</li>
         <li>Each entry notes the book and chapter you were reading.</li>
@@ -656,8 +686,10 @@
           writing box, folded.</li>
         <li><strong>Export Backup (.json)</strong> makes one
           file with everything.</li>
-        <li>Journal, check-ins, plans, Foundations answers,
-          your place, and settings.</li>
+        <li>Journal with its check-in sections, plans,
+          Foundations answers, your place, and settings.</li>
+        <li>An older backup's check-ins fold into the
+          Journal by date when restored. Nothing is lost.</li>
         <li>Keep that file somewhere safe, off this device.</li>
         <li><strong>Import Backup</strong> on a new phone
           restores it all, clean.</li>
@@ -667,7 +699,8 @@
           Nothing here is touched.</li>
         <li><strong>Export Journal (.md)</strong> makes a
           readable copy of your journal.</li>
-        <li>Dated entries, readable anywhere, printable.</li>
+        <li>Dated entries, check-in sections included,
+          readable anywhere, printable.</li>
         <li>Nothing leaves this device except by your
           own tap, into your own files.</li>
         <li>If a download does not land inside the installed
@@ -743,7 +776,7 @@
 </aside>
 
 <footer>
-  <p>Radar for Truth — solo study edition (topics v24).
+  <p>Radar for Truth — solo study edition (one journal v25).
      BSB text public domain. Strong's (1894/1890) public domain.
      Senses: BDB (1906) / Abbott-Smith (1922), public domain.
      Alignment: STEPBible TAHOT/TAGNT, CC BY 4.0.

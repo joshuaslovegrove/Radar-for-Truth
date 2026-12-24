@@ -71,7 +71,12 @@ with it will anchor them. Especially in this modern world.
   or financial promises
 - Personal Foundations worksheets that make a person dig:
   the answer stays locked until you try, or open the verse
-- Personal journal, dated, stored on your device
+- One journal, dated, stored on your device: entries and the
+  daily check-in together, the check-in a labeled section
+  inside the day's entry (five lines above the writing space
+  on the Journal tab; Doctrine bridges straight there).
+  Grace, no streaks. Older check-ins folded in by date,
+  verified, nothing lost; old backups fold in on import
 - Export Backup (.json) restores everything on a new phone;
   Export Journal (.md) is a dated, readable copy. Nothing leaves
   the device except by your own tap into your own files
@@ -310,8 +315,25 @@ Library live in the household version.
     where commonly misread, hinge word + Strong's chip per
     topic, Jot in Journal per verse. Download All manifest
     grows to 93 files; topics data precached in the core.
-16. GitHub Pages live; test on a real phone
-17. Android wrapper (APK), signed, direct share
+16. One journal v25 (Dec 24, 2026, Joshua's spec: "Merge
+    the Two Note Systems (Daily check-in + Personal
+    journal)"): one Journal — the daily check-in becomes a
+    labeled "Daily check-in" section inside the day's entry,
+    five lines present above the writing space in a Today's
+    check-in card on the Journal tab. Doctrine keeps the
+    five lines and hinge words; its check-in card is a
+    bridge ("Today's check-in lives in your Journal →").
+    "Jot in check-in" appends under the check-in heading in
+    today's entry. Migration lossless and verified in
+    memory before writing: existing check-ins fold into
+    journal entries by date, uncertain dates keep their own
+    labeled entry, old checkins key removed only after
+    every text is confirmed present — re-runs and
+    old-format backup imports never duplicate. Journal .md
+    carries the check-in sections. Grace, no streaks.
+    Download All manifest stays 93 files.
+17. GitHub Pages live; test on a real phone
+18. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.

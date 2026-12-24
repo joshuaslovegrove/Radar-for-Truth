@@ -115,6 +115,25 @@
    the topic, Jot in Journal per verse. No proof-texting,
    no health/financial promises. Download All manifest
    grows to 93 files.
+   One journal v25 (Joshua, Dec 24 2026, 2:34 AM: "Merge
+   the Two Note Systems (Daily check-in + Personal
+   journal"): one Journal. The daily check-in is a labeled
+   "Daily check-in" section inside the day's journal entry
+   (entry.checkin), with the five lines and writing space
+   in a Today's check-in card on the Journal tab. Doctrine
+   keeps the five lines + hinge words; its check-in card
+   is now a bridge into the Journal. "Jot in check-in"
+   appends under the check-in heading in today's entry.
+   Migration is lossless and verified in memory before
+   anything is written: existing check-ins fold into
+   journal entries by date (joined to that day's entry,
+   or a new entry created), an uncertain date keeps its
+   text in its own labeled entry, and the old checkins
+   key is removed only after every check-in text is
+   confirmed present in the merged journal — so re-runs
+   and old-format backup imports never duplicate. Grace,
+   no streaks, language preserved. Journal .md carries
+   the check-in sections.
    Static, no server. Books and traced lexicons load on demand
    and cache on the device. Journal + place + theme in localStorage. */
 
@@ -264,7 +283,8 @@ const els = {};
  "planRestartBtn","planRestartConfirm","planRestartText","planRestartYes",
  "planRestartNo","planListHeading","planJumpNext","planList",
  "doctrineLines","doctrineWords","doctrineWordDetail",
- "checkinText","checkinSave","checkinStatus","checkinList",
+ "checkinText","checkinSave","checkinStatus","checkinLines",
+ "checkinBridgeBtn",
  "foundationsList","foundationsDetail","lemmaBody","topicsList"].forEach(id => { els[id] = $(id); });
 
 function savePlace() {
@@ -922,38 +942,47 @@ function todayLabel() {
   return new Date().toLocaleDateString(undefined,
     { year: "numeric", month: "long", day: "numeric" });
 }
-function appendToToday(key, line, makeEntry) {
-  const entries = store.get(key, []);
+/* One journal (v25): a journal entry may carry a labeled
+   check-in section (entry.checkin) beside its journal text
+   (entry.text). Both bridges land in today's one entry —
+   Jot in Journal appends to the text, Jot in check-in
+   appends under the "Daily check-in" heading. Append,
+   never overwrite; today's entry is created if none. */
+function todayJournalEntry(entries) {
   const today = todayLabel();
-  let entry = null;
   for (let i = entries.length - 1; i >= 0; i--) {
-    if (entries[i].date === today) { entry = entries[i]; break; }
+    if (entries[i].date === today) return entries[i];
   }
+  return null;
+}
+function ensureTodayEntry(entries) {
+  let entry = todayJournalEntry(entries);
   if (!entry) {
-    entry = makeEntry(today, line);
+    entry = {
+      id: Date.now(), date: todayLabel(),
+      ref: BOOKMETA[bookIdx].name + " " + chapter,
+      text: ""
+    };
     entries.push(entry);
-  } else {
-    entry.text = entry.text ? entry.text + "\n" + line : line;
   }
-  store.set(key, entries);
   return entry;
 }
 function jotToJournal(line) {
-  const entry = appendToToday("journal", line, (date, text) => ({
-    id: Date.now(), date,
-    ref: BOOKMETA[bookIdx].name + " " + chapter,
-    text
-  }));
+  const entries = store.get("journal", []);
+  const entry = ensureTodayEntry(entries);
+  entry.text = entry.text ? entry.text + "\n" + line : line;
+  store.set("journal", entries);
   /* Today's entry opens on the next Journal visit, so the
      jot is findable even if it was folded shut before. */
   foldSet("foldJournal", String(entry.id), true);
   return entry;
 }
 function jotToCheckin(line) {
-  const entry = appendToToday("checkins", line, (date, text) => ({
-    id: Date.now(), date, text
-  }));
-  renderCheckins(); /* list below updates; no scroll, place kept */
+  const entries = store.get("journal", []);
+  const entry = ensureTodayEntry(entries);
+  entry.checkin = entry.checkin ? entry.checkin + "\n" + line : line;
+  store.set("journal", entries);
+  foldSet("foldJournal", String(entry.id), true);
   return entry;
 }
 /* Plain sense, short form for a jot line: first sentence,
@@ -1014,8 +1043,8 @@ function journalBridgeRow(label, aria, lineFn) {
 }
 function checkinBridgeRow(aria, lineFn) {
   return bridgeRow("Jot in check-in", aria,
-    "Jotted in today's check-in ✓",
-    "Jotted again in today's check-in ✓",
+    "Jotted in today's check-in in your Journal ✓",
+    "Jotted again in today's check-in in your Journal ✓",
     () => jotToCheckin(lineFn()));
 }
 
@@ -2177,8 +2206,24 @@ function renderJournal() {
     bodyWrap.className = "fold-body";
     bodyWrap.id = "journal-fold-" + entry.id;
     head.setAttribute("aria-controls", bodyWrap.id);
-    const body = document.createElement("p");
-    appendRichText(body, entry.text, "journal", () => showView("journal"));
+    const body = document.createElement("div");
+    if (entry.text) {
+      const textP = document.createElement("p");
+      appendRichText(textP, entry.text, "journal", () => showView("journal"));
+      body.appendChild(textP);
+    }
+    if (entry.checkin) {
+      const section = document.createElement("div");
+      section.className = "checkin-section";
+      const head2 = document.createElement("h3");
+      head2.className = "checkin-section-head";
+      head2.textContent = "Daily check-in";
+      const checkinP = document.createElement("p");
+      appendRichText(checkinP, entry.checkin, "journal",
+        () => showView("journal"));
+      section.append(head2, checkinP);
+      body.appendChild(section);
+    }
     const del = document.createElement("button");
     del.type = "button"; del.className = "btn"; del.textContent = "Delete entry";
     del.addEventListener("click", () => {
@@ -2199,6 +2244,18 @@ $("journalSave").addEventListener("click", () => {
   const text = els.journalText.value.trim();
   if (!text) { els.journalStatus.textContent = "Write something first — even one line."; return; }
   const entries = journalEntries();
+  /* One journal (v25): if today's entry so far holds only a
+     check-in section, this writing joins that same entry —
+     one day, one entry, nothing split across two places. */
+  const todayEntry = todayJournalEntry(entries);
+  if (todayEntry && !todayEntry.text && todayEntry.checkin) {
+    todayEntry.text = text;
+    store.set("journal", entries);
+    els.journalText.value = "";
+    els.journalStatus.textContent = "Saved on this device.";
+    renderJournal();
+    return;
+  }
   entries.push({
     id: Date.now(),
     date: new Date().toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" }),
@@ -2210,6 +2267,100 @@ $("journalSave").addEventListener("click", () => {
   els.journalStatus.textContent = "Saved on this device.";
   renderJournal();
 });
+
+/* ---------- one journal migration (v25) ----------
+   Lossless, verified before anything is written: existing
+   check-ins fold into journal entries by date — joined to
+   that day's entry under its "Daily check-in" heading, or
+   a new entry created for that date. An uncertain date is
+   never guessed: its text keeps its own labeled entry.
+   The merged journal is built and checked in memory first
+   (every check-in text confirmed present, counted); only
+   then is it saved and the old checkins key removed. If
+   anything does not verify, both systems stay untouched.
+   Re-runs find no checkins key and do nothing; an
+   old-format backup import restores the key and this same
+   migration folds it on the reload — never duplicated. */
+function migrateCheckinsToJournal() {
+  const checkins = store.get("checkins", null);
+  if (checkins === null) return null;
+  if (Array.isArray(checkins) && !checkins.length) {
+    try { localStorage.removeItem("radar.checkins"); } catch (e) {}
+    return null;
+  }
+  if (!Array.isArray(checkins)) return null; /* unknown shape: keep both */
+  const journal = store.get("journal", []);
+  if (!Array.isArray(journal)) return null; /* keep both, untouched */
+  const merged = JSON.parse(JSON.stringify(journal));
+  const usedIds = new Set(merged.map(e => String(e && e.id)));
+  let joined = 0, created = 0, uncertain = 0;
+  const movedTexts = [];
+  checkins.forEach(c => {
+    const text = typeof c === "string" ? c
+      : (c && typeof c.text === "string" ? c.text : "");
+    if (!text) { movedTexts.push(text); return; }
+    const date = (c && typeof c.date === "string") ? c.date.trim() : "";
+    const dateOk = !!date && !isNaN(Date.parse(date));
+    let target = null;
+    if (dateOk) {
+      for (let i = merged.length - 1; i >= 0; i--) {
+        if (merged[i] && merged[i].date === date) { target = merged[i]; break; }
+      }
+    }
+    if (target) {
+      target.checkin = target.checkin ? target.checkin + "\n" + text : text;
+      joined++;
+    } else {
+      let idNum = Number(c && c.id);
+      if (!isFinite(idNum) || !idNum) idNum = Date.now();
+      while (usedIds.has(String(idNum))) idNum++;
+      usedIds.add(String(idNum));
+      merged.push({
+        id: idNum,
+        date: date || "Date not recorded",
+        ref: dateOk ? "Daily check-in"
+          : "Daily check-in (date uncertain — kept as written)",
+        text: "",
+        checkin: text
+      });
+      created++;
+      if (!dateOk) uncertain++;
+    }
+    movedTexts.push(text);
+  });
+  /* Verify: every moved text present in a check-in section,
+     as many times as it appeared — counts before/after. */
+  const sections = merged.map(e =>
+    (e && typeof e.checkin === "string") ? e.checkin : "");
+  function segmentCount(t) {
+    let n = 0;
+    sections.forEach(s => {
+      if (s === t) n++;
+      else if (s) {
+        if (s.startsWith(t + "\n")) n++;
+        if (s.endsWith("\n" + t)) n++;
+        let i = s.indexOf("\n" + t + "\n");
+        while (i >= 0) { n++; i = s.indexOf("\n" + t + "\n", i + 1); }
+      }
+    });
+    return n;
+  }
+  const wanted = {};
+  movedTexts.filter(Boolean).forEach(t => { wanted[t] = (wanted[t] || 0) + 1; });
+  const verified = Object.keys(wanted).every(t => segmentCount(t) >= wanted[t]);
+  if (!verified) return null; /* keep both systems untouched */
+  store.set("journal", merged);
+  try { localStorage.removeItem("radar.checkins"); } catch (e) {}
+  const receipt = {
+    at: new Date().toISOString(),
+    checkinsMoved: checkins.length,
+    joined, created, uncertain,
+    journalBefore: journal.length,
+    journalAfter: merged.length
+  };
+  store.set("notesMerged", receipt);
+  return receipt;
+}
 
 /* ---------- reading plans (Piece 4) ----------
    Four plans through all 1,189 chapters, portions computed by
@@ -2560,7 +2711,7 @@ function renderDoctrineLines() {
     div.append(h, explain);
     /* Check-in bridge (v21): one tap, today's check-in note. */
     div.appendChild(checkinBridgeRow(
-      "Jot this doctrine line into today's check-in",
+      "Jot this doctrine line into today's check-in in your Journal",
       () => "@" + doctrineRefLabel(item.anchors[0]) + " — " + item.line +
         ": " + plainShort(item.explain)));
     item.anchors.forEach(ref => {
@@ -2638,7 +2789,7 @@ function openDoctrineWord(word, scroll) {
     { label: item.word }, "the word " + word, backToWord);
   const numbers = parseStrongsNumbers(item.root);
   const jot = checkinBridgeRow(
-    "Jot this word into today's check-in",
+    "Jot this word into today's check-in in your Journal",
     () => "@" + doctrineRefLabel(item.first) + " — " + item.word +
       (numbers.length ? " (" + numbers.join(", ") + ")" : "") +
       ": " + plainShort(item.def));
@@ -2649,49 +2800,41 @@ function openDoctrineWord(word, scroll) {
     echo);
   if (scroll) detail.scrollIntoView({ block: "start", behavior: "auto" });
 }
-function checkinEntries() { return store.get("checkins", []); }
-function renderCheckins() {
-  const entries = checkinEntries();
-  els.checkinList.innerHTML = "";
-  if (!entries.length) {
-    const p = document.createElement("p");
-    p.className = "note";
-    p.textContent = "No check-ins yet. The first one will live here — whenever you come to it.";
-    els.checkinList.appendChild(p);
-    return;
-  }
-  entries.slice().reverse().forEach(entry => {
-    const div = document.createElement("div");
-    div.className = "journal-entry";
-    const meta = document.createElement("div");
-    meta.className = "meta";
-    meta.textContent = entry.date;
-    const body = document.createElement("p");
-    appendRichText(body, entry.text, "doctrine check-in", () => showView("doctrine"));
-    const del = document.createElement("button");
-    del.type = "button"; del.className = "btn"; del.textContent = "Delete check-in";
-    del.addEventListener("click", () => {
-      store.set("checkins", checkinEntries().filter(x => x.id !== entry.id));
-      renderCheckins();
-    });
-    div.append(meta, body, del);
-    els.checkinList.appendChild(div);
+/* One journal (v25): the five lines stand in the Today's
+   check-in card on the Journal tab, writing space below
+   them; saving appends under the "Daily check-in" heading
+   in today's journal entry. Grace, no streaks. */
+function renderCheckinLines() {
+  if (!els.checkinLines) return;
+  els.checkinLines.innerHTML = "";
+  DOCTRINE.lines.forEach(item => {
+    const li = document.createElement("li");
+    li.textContent = item.line;
+    els.checkinLines.appendChild(li);
   });
 }
 els.checkinSave.addEventListener("click", () => {
   const text = els.checkinText.value.trim();
   if (!text) { els.checkinStatus.textContent = "Write something first — even one line."; return; }
-  const entries = checkinEntries();
-  entries.push({
-    id: Date.now(),
-    date: new Date().toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" }),
-    text
-  });
-  store.set("checkins", entries);
+  const entries = journalEntries();
+  const entry = ensureTodayEntry(entries);
+  entry.checkin = entry.checkin ? entry.checkin + "\n" + text : text;
+  store.set("journal", entries);
+  foldSet("foldJournal", String(entry.id), true);
   els.checkinText.value = "";
-  els.checkinStatus.textContent = "Saved on this device. Grace with setbacks — the journey always continues.";
-  renderCheckins();
+  els.checkinStatus.textContent = "Saved in today's journal entry, under Daily check-in. Grace with setbacks — the journey always continues.";
+  renderJournal();
 });
+/* Doctrine bridge (v25): one tap lands on Today's check-in
+   in the Journal, writing space ready. */
+if (els.checkinBridgeBtn) {
+  els.checkinBridgeBtn.addEventListener("click", () => {
+    showView("journal");
+    const card = $("checkinCard");
+    if (card) card.scrollIntoView({ block: "start", behavior: "auto" });
+    if (els.checkinText) els.checkinText.focus();
+  });
+}
 let doctrineRendered = false;
 function renderDoctrine() {
   if (!doctrineRendered) {
@@ -2699,7 +2842,6 @@ function renderDoctrine() {
     renderDoctrineWords();
     doctrineRendered = true;
   }
-  renderCheckins();
 }
 
 /* ---------- Topics drawer (v24) ----------
@@ -3446,9 +3588,14 @@ function backupCounts(data) {
       if (hasQ || hasR) wsCount++;
     });
   }
+  /* One journal (v25): check-ins live as sections inside
+     journal entries; an old-format backup may still carry
+     a separate checkins list. Count both, plainly. */
+  const checkinSections = Array.isArray(data.journal)
+    ? data.journal.filter(e => e && e.checkin).length : 0;
   return {
     journal: n(data.journal),
-    checkins: n(data.checkins),
+    checkins: checkinSections + n(data.checkins),
     planDays, planCount, wsCount,
     place: (data.place && data.place.book)
       ? data.place.book + " " + (data.place.chapter || 1) : null
@@ -3496,8 +3643,11 @@ function journalMarkdown() {
     lines.push("No entries yet.", "");
   } else {
     entries.forEach(entry => {
-      lines.push("## " + entry.date + " · " + entry.ref, "",
-        String(entry.text || ""), "");
+      lines.push("## " + entry.date + " · " + entry.ref, "");
+      if (entry.text) lines.push(String(entry.text), "");
+      if (entry.checkin) {
+        lines.push("### Daily check-in", "", String(entry.checkin), "");
+      }
     });
   }
   return lines.join("\n");
@@ -3596,12 +3746,19 @@ function setupBackup() {
         ? new Date(env.exportedAt).toLocaleDateString(undefined,
             { year: "numeric", month: "long", day: "numeric" })
         : "an unknown date";
+      const oldCheckins = Array.isArray(env.data.checkins)
+        ? env.data.checkins.length : 0;
       $("importConfirmText").textContent =
         "This backup was made " + when + ". It holds " +
         countsInWords(backupCounts(env.data)) + ". " +
         "Restoring replaces everything on this device with " +
         "the backup. What is here now: " +
-        countsInWords(backupCounts(backupData())) + ".";
+        countsInWords(backupCounts(backupData())) + "." +
+        (oldCheckins
+          ? " This is an older backup: its " + oldCheckins +
+            (oldCheckins === 1 ? " check-in" : " check-ins") +
+            " will fold into the Journal by date, nothing lost."
+          : "");
       confirmBox.classList.remove("hidden");
       say("Read the counts above, then tap Restore — or Cancel.");
     };
@@ -3619,7 +3776,7 @@ function setupBackup() {
    never by trusting a stored date alone: a browser may
    evict cache under storage pressure, and the button says
    so plainly. About 13 MB; Wi-Fi note in How to Use. */
-const OFFLINE_CACHE = "radar-topics-v24";
+const OFFLINE_CACHE = "radar-one-journal-v25";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
@@ -3742,6 +3899,8 @@ function setupDownloadAll() {
 }
 
 /* ---------- start ---------- */
+migrateCheckinsToJournal(); /* v25: fold old check-ins in, once */
+renderCheckinLines();
 setupHowtoFolds();
 setupDownloadAll();
 setupBackup();
