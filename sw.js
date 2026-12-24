@@ -1,4 +1,11 @@
-/* Radar for Truth — offline cache, download all v23
+/* Radar for Truth — offline cache, topics v24
+   (Joshua, Dec 24 2026, ~2:30 AM: curated Topics drawer —
+   twelve everyday-life topics, 8–12 key BSB verses each,
+   references in data/topics.js resolved exact from the
+   bundle, why/context lines, hinge Strong's chips, Read
+   and ← Back loop. data/topics.js joins CORE +
+   network-first; Download All manifest grows to 93 files.)
+   Download all v23 history:
    (Joshua, Dec 24 2026, 2:16 AM: a single "Download All
    for Offline" button in How to Use → Offline caches all
    66 books and every traced layer in one tap, before
@@ -115,7 +122,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-download-all-v23";
+const CACHE = "radar-topics-v24";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
@@ -124,14 +131,14 @@ const CORE = [
      on first load. */
   "data/bookmeta.js", "data/lexicon.js", "data/contexts.js",
   "data/starter-expanded.js", "data/doctrine.js",
-  "data/foundations.js",
+  "data/topics.js", "data/foundations.js",
   "data/books/genesis.js"
 ];
 const NETWORK_FIRST = [
   "/", "/index.html", "/styles.css", "/app.js", "/manifest.json",
   "/data/bookmeta.js", "/data/lexicon.js", "/data/contexts.js",
   "/data/starter-expanded.js", "/data/doctrine.js",
-  "/data/foundations.js"
+  "/data/topics.js", "/data/foundations.js"
 ];
 function isNetworkFirst(url) {
   if (url.origin !== self.location.origin) return false;

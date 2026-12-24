@@ -101,6 +101,20 @@
    signal): 92 files, about 13 MB, into the service
    worker's cache; progress/done/failure/already states in
    plain words; eviction honesty stated.
+   Topics v24 (Joshua, Dec 24 2026, ~2:30 AM: "Add a
+   curated 'Topics' drawer (e.g., Anxiety, Forgiveness,
+   Wisdom, Suffering, Prayer, Stewardship) that groups
+   8–12 key BSB verses per subject—giving readers a fast
+   way to dig into everyday life questions using the Read
+   and ← Back loop"): Topics tab after Doctrine, twelve
+   everyday-life topics folding like contents, 8–12 key
+   verses each stored as references in data/topics.js and
+   resolved exact from the bundled BSB, one plain why-line
+   per verse, context line where commonly misread, hinge
+   word + Strong's chip per topic, Read/Back loop naming
+   the topic, Jot in Journal per verse. No proof-texting,
+   no health/financial promises. Download All manifest
+   grows to 93 files.
    Static, no server. Books and traced lexicons load on demand
    and cache on the device. Journal + place + theme in localStorage. */
 
@@ -251,7 +265,7 @@ const els = {};
  "planRestartNo","planListHeading","planJumpNext","planList",
  "doctrineLines","doctrineWords","doctrineWordDetail",
  "checkinText","checkinSave","checkinStatus","checkinList",
- "foundationsList","foundationsDetail","lemmaBody"].forEach(id => { els[id] = $(id); });
+ "foundationsList","foundationsDetail","lemmaBody","topicsList"].forEach(id => { els[id] = $(id); });
 
 function savePlace() {
   store.set("place", { book: BOOKMETA[bookIdx].name, chapter, verse: anchorVerse });
@@ -286,12 +300,13 @@ function showView(view, keepReturn) {
      lemma view (v17), which manages its own Back bar. */
   if (view !== "read" && !keepReturn) clearReturn();
   document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.view === view));
-  ["read", "plans", "doctrine", "foundations", "search", "journal", "howto", "lemma"].forEach(v => {
+  ["read", "plans", "doctrine", "topics", "foundations", "search", "journal", "howto", "lemma"].forEach(v => {
     $("view-" + v).classList.toggle("hidden", v !== view);
   });
   if (view === "journal") renderJournal();
   if (view === "plans") renderPlans();
   if (view === "doctrine") renderDoctrine();
+  if (view === "topics") renderTopics();
   if (view === "foundations") renderFoundations();
 }
 document.querySelectorAll(".tab").forEach(tab => {
@@ -2687,6 +2702,129 @@ function renderDoctrine() {
   renderCheckins();
 }
 
+/* ---------- Topics drawer (v24) ----------
+   Joshua, Dec 24 2026, ~2:30 AM: a curated Topics drawer
+   grouping 8–12 key BSB verses per everyday-life subject,
+   dug into with the Read and ← Back loop. Topics tab sits
+   after Doctrine, before Foundations; the app still opens
+   on Read. Twelve topics fold like a contents list (state
+   remembered on device). Verses are references in
+   data/topics.js, quotes resolved exact from the bundled
+   BSB at runtime like Doctrine anchors — never retyped.
+   One plain why-line per verse; a context line where a
+   verse is commonly read against its passage. No
+   proof-texting, no health or financial promises, no
+   prosperity framing; anxiety and suffering verses stay
+   honest and never shame. Each topic names its hinge
+   word with a Strong's chip into the lemma view. Verse
+   Read jumps land highlighted with the pinned Back bar
+   naming the topic and returning to the exact spot;
+   words stay tappable in Read — the dig loop. Jot in
+   Journal rides each verse (v21 bridge pattern). */
+const TOPICS = window.RADAR_TOPICS || [];
+let topicsRendered = false;
+function topicVerseCard(topic, ref) {
+  const idx = BOOKMETA.findIndex(b => b.name === ref.book);
+  const label = doctrineRefLabel(ref);
+  const backToTopic = () => showView("topics");
+  const div = document.createElement("div");
+  div.className = "doctrine-anchor topic-verse";
+  const head = document.createElement("p");
+  head.className = "doctrine-anchor-ref";
+  head.textContent = label;
+  const quote = document.createElement("p");
+  quote.className = "doctrine-quote";
+  quote.textContent = "Loading verse…";
+  const why = document.createElement("p");
+  why.className = "topic-why";
+  const whyStrong = document.createElement("strong");
+  whyStrong.textContent = "Why here: ";
+  why.append(whyStrong, document.createTextNode(ref.why));
+  div.append(head, quote, why);
+  if (ref.context) {
+    const ctx = document.createElement("p");
+    ctx.className = "topic-context";
+    const ctxStrong = document.createElement("strong");
+    ctxStrong.textContent = "Context: ";
+    ctx.append(ctxStrong, document.createTextNode(ref.context));
+    div.appendChild(ctx);
+  }
+  const read = document.createElement("button");
+  read.type = "button";
+  read.className = "btn";
+  read.textContent = "Read " + label;
+  read.setAttribute("aria-label",
+    "Read " + label + " in the reader, from Topics — " + topic.name);
+  read.addEventListener("click", () => {
+    jumpToRef([idx, ref.ch, ref.v], {
+      endV: ref.endV || ref.v,
+      returnLabel: "Topics — " + topic.name,
+      returnAction: withScrollRestore(backToTopic)
+    });
+  });
+  div.appendChild(read);
+  div.appendChild(journalBridgeRow("Jot in Journal",
+    "Jot " + label + " from Topics — " + topic.name +
+      " into today's journal",
+    () => "@" + label + " — " + topic.name + ": " +
+      plainShort(ref.why)));
+  if (idx >= 0) {
+    ensureBook(idx).then(() => {
+      const data = window.RADAR_BOOKS[ref.book];
+      const verses = (data && data.chapters[ref.ch - 1]) || [];
+      const parts = [];
+      for (let v = ref.v; v <= (ref.endV || ref.v); v++) {
+        if (verses[v - 1]) parts.push(verses[v - 1]);
+      }
+      quote.textContent = parts.length ? "“" + parts.join(" ") + "”"
+        : "Verse text could not be loaded.";
+    }).catch(() => {
+      quote.textContent = "Verse text could not be loaded — " +
+        "check the connection; Read still tries.";
+    });
+  }
+  return div;
+}
+function renderTopics() {
+  if (topicsRendered || !els.topicsList) return;
+  topicsRendered = true;
+  TOPICS.forEach(topic => {
+    const wrap = document.createElement("div");
+    wrap.className = "topic";
+    wrap.id = "topic-" + topic.id;
+    const head = document.createElement("button");
+    head.type = "button";
+    head.className = "fold-head";
+    head.setAttribute("aria-controls", "topic-body-" + topic.id);
+    const body = document.createElement("div");
+    body.className = "fold-body";
+    body.id = "topic-body-" + topic.id;
+    const intro = document.createElement("p");
+    intro.className = "topic-intro";
+    intro.textContent = topic.intro;
+    body.appendChild(intro);
+    if (topic.hinge) {
+      const hinge = document.createElement("p");
+      hinge.className = "topic-hinge";
+      const hingeStrong = document.createElement("strong");
+      hingeStrong.textContent = "Hinge word: ";
+      hinge.append(hingeStrong, document.createTextNode(
+        topic.hinge.word + " (" + topic.hinge.orig + ") — " +
+        topic.hinge.note + "."));
+      body.appendChild(hinge);
+      body.appendChild(strongsChips([topic.hinge.strongs],
+        { label: topic.hinge.word, orig: topic.hinge.orig },
+        "Topics — " + topic.name, () => showView("topics")));
+    }
+    topic.verses.forEach(ref =>
+      body.appendChild(topicVerseCard(topic, ref)));
+    wrap.append(head, body);
+    els.topicsList.appendChild(wrap);
+    wireFold(head, body, "foldTopics", topic.id,
+      topic.name + " — " + topic.verses.length + " verses", false);
+  });
+}
+
 /* ---------- Personal Foundations (Piece 6) ----------
    Ten worksheets that make a person dig (Joshua, Dec 22, 2026).
    Original template; scripture stored as references + blanks in
@@ -3481,13 +3619,14 @@ function setupBackup() {
    never by trusting a stored date alone: a browser may
    evict cache under storage pressure, and the button says
    so plainly. About 13 MB; Wi-Fi note in How to Use. */
-const OFFLINE_CACHE = "radar-download-all-v23";
+const OFFLINE_CACHE = "radar-topics-v24";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
     "icon.svg", "icon-192.png", "icon-512.png",
     "data/bookmeta.js", "data/lexicon.js", "data/contexts.js",
     "data/starter-expanded.js", "data/doctrine.js",
+    "data/topics.js",
     "data/foundations.js", "data/lexicon-ot.js",
     "data/lexicon-nt.js", "data/wordindex.js",
     "data/lemma-ot-1.js", "data/lemma-ot-2.js",

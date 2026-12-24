@@ -60,18 +60,27 @@ with it will anchor them. Especially in this modern world.
 - Words doctrine hangs on: 20 load-bearing words,
   simple definition first, one Old Testament and one
   New Testament anchor each
+- Topics drawer (Joshua, Dec 24, 2026): twelve everyday-life
+  topics — Anxiety, Forgiveness, Wisdom, Suffering, Prayer,
+  Stewardship, Hope, Grief, Marriage & Family, Work,
+  Money & Debt, Rest — each grouping 8–12 key verses quoted
+  exact from the BSB, one plain why-line per verse, a
+  context line where a verse is commonly misread, and a
+  hinge word with its Strong's chip. Read lands highlighted;
+  the Back bar names the topic. No proof-texting, no health
+  or financial promises
 - Personal Foundations worksheets that make a person dig:
   the answer stays locked until you try, or open the verse
 - Personal journal, dated, stored on your device
 - Export Backup (.json) restores everything on a new phone;
   Export Journal (.md) is a dated, readable copy. Nothing leaves
   the device except by your own tap into your own files
-- Offline: the core app, Genesis, Doctrine, and Foundations
+- Offline: the core app, Genesis, Doctrine, Topics, and Foundations
   are kept on the device from the start; every other book,
   the traced layers, the word index, and the Strong's-number
   verse lists are kept once opened. A book never opened
   needs a connection the first time. How to Use → Offline
-  carries one "Download All for Offline" button: all 92
+  carries one "Download All for Offline" button: all 93
   files (66 books and every layer, about 13 MB) kept in one
   tap, with plain progress and a re-check that counts what
   the cache really holds — a browser may evict cache under
@@ -291,8 +300,18 @@ Library live in the household version.
     done-with-date, failure-with-retry, and already-downloaded
     states in plain words; already-downloaded is detected by
     counting the cache itself, never a stored date alone.
-15. GitHub Pages live; test on a real phone
-16. Android wrapper (APK), signed, direct share
+15. Topics v24 (Dec 24, 2026, Joshua's spec: a curated
+    "Topics" drawer grouping 8–12 key BSB verses per
+    everyday-life subject, dug into with the Read and
+    ← Back loop): Topics tab after Doctrine, twelve topics
+    folding like a contents list, 138 verse entries stored
+    as references in data/topics.js and resolved exact from
+    the bundled BSB, one plain why-line each, context lines
+    where commonly misread, hinge word + Strong's chip per
+    topic, Jot in Journal per verse. Download All manifest
+    grows to 93 files; topics data precached in the core.
+16. GitHub Pages live; test on a real phone
+17. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.

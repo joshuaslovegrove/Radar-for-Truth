@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Radar for Truth — Bible Reader</title>
-<meta name="description" content="Radar for Truth: a BSB Bible reader built to make a person dig. Solo study edition — all 66 books, search, reading plans, Follow the Doctrine, and Personal Foundations worksheets.">
+<meta name="description" content="Radar for Truth: a BSB Bible reader built to make a person dig. Solo study edition — all 66 books, search, reading plans, Follow the Doctrine, Topics, and Personal Foundations worksheets.">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -35,6 +35,7 @@
   <button class="tab active" data-view="read" type="button">Read</button>
   <button class="tab" data-view="plans" type="button">Plans</button>
   <button class="tab" data-view="doctrine" type="button">Doctrine</button>
+  <button class="tab" data-view="topics" type="button">Topics</button>
   <button class="tab" data-view="foundations" type="button">Foundations</button>
   <button class="tab" data-view="search" type="button">Search</button>
   <button class="tab" data-view="journal" type="button">Journal</button>
@@ -176,6 +177,24 @@
         <div id="doctrineWords" class="doctrine-words" role="group" aria-label="Words doctrine hangs on"></div>
       </div>
       <div id="doctrineWordDetail"></div>
+    </div>
+  </section>
+
+  <section id="view-topics" class="view hidden">
+    <div class="card">
+      <h2>Topics</h2>
+      <p class="note">Everyday-life questions, dug into with
+        Scripture. Twelve topics — Anxiety, Forgiveness, Wisdom,
+        Suffering, Prayer, Stewardship, Hope, Grief,
+        Marriage &amp; Family, Work, Money &amp; Debt, and Rest.
+        Each one groups 8–12 key verses, quoted exact from the
+        BSB, with one plain line on why the verse sits there.
+        Where a verse is commonly read against its passage,
+        a context line says so. Tap a topic to open it, tap
+        <strong>Read</strong> to land on the verse — every word
+        stays tappable there — and the big <strong>← Back</strong>
+        bar brings you back to the topic.</p>
+      <div id="topicsList"></div>
     </div>
   </section>
 
@@ -540,6 +559,36 @@
         <li>Never as fulfillment claims.</li>
       </ul>
 
+      <h3>Topics</h3>
+      <ul>
+        <li>The <strong>Topics</strong> tab sits after Doctrine.</li>
+        <li>Twelve everyday-life topics.</li>
+        <li>Anxiety. Forgiveness. Wisdom. Suffering.</li>
+        <li>Prayer. Stewardship. Hope. Grief.</li>
+        <li>Marriage &amp; Family. Work. Money &amp; Debt. Rest.</li>
+        <li>Each topic folds like a contents list.</li>
+        <li>Tap a topic heading to open it.</li>
+        <li>The page remembers what you left open.</li>
+        <li>Each topic groups 8–12 key verses.</li>
+        <li>Quoted exact from the BSB.</li>
+        <li>One plain line says why each verse sits there.</li>
+        <li>Where a verse is commonly misread,
+          a <strong>Context</strong> line says so plainly.</li>
+        <li>No verse is used against its passage.</li>
+        <li>No health or money promises are added.</li>
+        <li>Each topic names its hinge word.</li>
+        <li>The Strong's chip opens every verse
+          tagged with that Hebrew or Greek word.</li>
+        <li>Tap <strong>Read</strong> to land on a verse,
+          highlighted.</li>
+        <li>Every word there stays tappable.</li>
+        <li>The big <strong>← Back</strong> bar names the topic.</li>
+        <li>It returns you to the exact spot.</li>
+        <li><strong>Jot in Journal</strong> sits on each verse.</li>
+        <li>One tap adds it to today's entry.
+          You stay where you are.</li>
+      </ul>
+
       <h3>Personal Foundations</h3>
       <ul>
         <li>The <strong>Foundations</strong> tab holds ten worksheets.</li>
@@ -647,7 +696,7 @@
       <ul>
         <li><strong>Offline, stated plainly:</strong></li>
         <li>The core app is kept on the device from the start.</li>
-        <li>Genesis, Doctrine, and Foundations are kept from the start.</li>
+        <li>Genesis, Doctrine, Topics, and Foundations are kept from the start.</li>
         <li>Every other book is kept once you have opened it.</li>
         <li>The traced layers are kept once opened.</li>
         <li>The word index is kept once opened.</li>
@@ -661,7 +710,7 @@
         <li>After that, search and reading work offline.</li>
         <li><strong>Download All for Offline</strong> below keeps
           everything in one tap.</li>
-        <li>All 66 books, the traced layers, the word index.</li>
+        <li>All 66 books, the traced layers, the word index, Topics.</li>
         <li>The Strong's-number lists and the Senses folds too.</li>
         <li>About 13 MB in all. Wi-Fi is best for this tap.</li>
         <li>Good before travel, or a building with poor signal.</li>
@@ -694,7 +743,7 @@
 </aside>
 
 <footer>
-  <p>Radar for Truth — solo study edition (download all v23).
+  <p>Radar for Truth — solo study edition (topics v24).
      BSB text public domain. Strong's (1894/1890) public domain.
      Senses: BDB (1906) / Abbott-Smith (1922), public domain.
      Alignment: STEPBible TAHOT/TAGNT, CC BY 4.0.
@@ -706,6 +755,7 @@
 <script src="data/contexts.js"></script>
 <script src="data/starter-expanded.js"></script>
 <script src="data/doctrine.js"></script>
+<script src="data/topics.js"></script>
 <script src="data/foundations.js"></script>
 <script src="app.js"></script>
 </body>

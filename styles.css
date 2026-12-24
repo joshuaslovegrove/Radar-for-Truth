@@ -418,3 +418,12 @@ input[type="date"]:focus-visible{outline:4px solid var(--accent); outline-offset
 .offline-actions{display:flex; flex-direction:column; gap:10px; margin:12px 0}
 .offline-actions .btn{min-height:64px; font-size:1em; text-align:left}
 .offline-actions .note{margin:0}
+
+/* Topics drawer v24 (Joshua, Dec 24 2026): twelve folded
+   topics, verse cards reusing the Doctrine anchor shape,
+   why/context lines in words, never color alone. */
+.topic-intro{font-size:1.05em; margin:10px 0}
+.topic-hinge{margin:10px 0}
+.topic-why{margin:0 0 8px}
+.topic-context{margin:0 0 10px; color:var(--muted)}
+.topic-verse .bridge-row{margin-bottom:2px}
