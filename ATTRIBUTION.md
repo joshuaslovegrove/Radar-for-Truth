@@ -14,8 +14,11 @@
   not Scripture text.
 - **Word meanings and roots:** Strong's Hebrew Dictionary (1894)
   and Strong's Greek Dictionary (1890), public domain. The starter
-  layer is a hand-traced set for Genesis, with certainty labels
-  (text / standard / uncertain). Words outside the traced sets are
+  layer is hand-traced: 122 entries for Genesis plus 105 expanded
+  hand-written entries on anchor chapters and load-bearing words
+  across the Bible (v19), with certainty labels
+  (text / standard / uncertain) and machine-checked counts.
+  Words outside the traced sets are
   labeled "not yet traced" — never guessed.
 - **Traced-layer alignment (Pieces 2–3, Deeper):** STEPBible TAHOT
   (Translators Amalgamated Hebrew OT) and TAGNT (Translators
@@ -58,8 +61,10 @@
   extraction is omitted. Abbott-Smith's Septuagint links
   name the Hebrew words each Greek word renders; chips tap
   to that Hebrew lemma where the Strong's number is given
-  in the source. Coverage: 8,535 Hebrew and 5,352 Greek
-  Strong's numbers; Septuagint links on 2,967 Greek words.
+  in the source. Coverage after the v80 reachable-depth prune: senses stand
+  for every Strong's number a reader can reach (13,542 entries);
+  Septuagint links tap through on 2,932 Greek words, with
+  59 more carrying text-only links (2,991 linked in all).
 - **Root pictures:** curated by Strong's number from standard
   lexicography; shown only where the concrete root meaning is
   well-established, framed as background. Debated etymologies
@@ -68,6 +73,11 @@
 - **Chapter overview cards:** original starter summaries written for
   this app, labeled "Overview" in the reader. Author lines are held
   honestly where the text does not name its author.
+- **Doctrine, Topics, Foundations:** the five Doctrine lines are
+  Joshua's own framing; hinge-word definitions, Topic why-lines
+  and context lines, and Personal Foundations worksheets are
+  original wording written for this app. Scripture quoted in
+  them is exact BSB, resolved from the bundled text.
 
 - **Dictionaries (v69):** Easton's Bible Dictionary, M.G. Easton,
   *Illustrated Bible Dictionary* 3rd edition (Thomas Nelson, 1897),
@@ -75,7 +85,8 @@
   Easton. Smith's Bible Dictionary, edited by William Smith
   (1863; digitized text is the 1884 one-volume edition), public
   domain; CrossWire SWORD module Smith. Entries are shortened,
-  pruned to headwords attested in the BSB text, and labeled in
+  pruned to headwords a reader can actually reach from a deep
+  dive (v80), and labeled in
   the app with source and year. Dated scholarship — background,
   not Scripture.
 - **Cross-references (v69):** Treasury of Scripture Knowledge

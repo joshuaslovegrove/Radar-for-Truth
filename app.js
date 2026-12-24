@@ -2948,6 +2948,33 @@ function renderChapter() {
   const blocks = chapterBlocks(meta);
   if (blocks) {
     const numbered = new Set();
+    /* Small honesty lines v81: blank BSB verse numbers
+       (16 of them) are absent from the structure data,
+       so the reader used to jump past them silently.
+       Each stands in verse order with its number and a
+       plain note — the BSB itself prints nothing there. */
+    const blankVerses = texts
+      .map((t, i) => (t ? 0 : i + 1)).filter(Boolean);
+    let blankShown = 0;
+    const showBlankVersesBefore = nextV => {
+      while (blankShown < blankVerses.length &&
+             blankVerses[blankShown] < nextV) {
+        const v = blankVerses[blankShown++];
+        const p = document.createElement("p");
+        p.className = "verse blank-verse";
+        p.id = "verse-" + v; p.dataset.verse = v;
+        if (highlight && v >= highlight.from && v <= highlight.to) {
+          p.classList.add("flash");
+        }
+        p.appendChild(makeVerseNum(v));
+        const bn = document.createElement("span");
+        bn.className = "blank-verse-note";
+        bn.textContent = "(blank in the BSB)";
+        p.appendChild(bn);
+        els.verses.appendChild(p);
+        numbered.add(v);
+      }
+    };
     /* next verse after each heading/blank, for page-flip */
     const nextVerseAfter = blocks.map((block, i) => {
       for (let j = i + 1; j < blocks.length; j++) {
@@ -2977,6 +3004,7 @@ function renderChapter() {
         els.verses.appendChild(blank);
         return;
       }
+      if (block[1].length) showBlankVersesBefore(block[1][0][0]);
       const p = document.createElement("p");
       p.className = "bsb-block bsb-" + type;
       block[1].forEach(seg => {
@@ -2996,10 +3024,17 @@ function renderChapter() {
           span.classList.add("flash");
         }
         appendWords(span, full.slice(start, end), v);
+        if (!full) {
+          const bn = document.createElement("span");
+          bn.className = "blank-verse-note";
+          bn.textContent = "(blank in the BSB)";
+          span.appendChild(bn);
+        }
         p.appendChild(span);
       });
       els.verses.appendChild(p);
     });
+    showBlankVersesBefore(texts.length + 1);
   } else {
     texts.forEach((text, vi) => {
       const v = vi + 1;
@@ -3008,6 +3043,12 @@ function renderChapter() {
       if (highlight && v >= highlight.from && v <= highlight.to) p.classList.add("flash");
       p.appendChild(makeVerseNum(v));
       appendWords(p, text, v);
+      if (!text) {
+        const bn = document.createElement("span");
+        bn.className = "blank-verse-note";
+        bn.textContent = "(blank in the BSB)";
+        p.appendChild(bn);
+      }
       els.verses.appendChild(p);
     });
   }
@@ -6605,7 +6646,8 @@ function runSearch() {
   if (!query) {
     els.searchStatus.textContent = diveMode === "kid"
       ? "Type a word, or a reference like John 3:16."
-      : "Type a word, a phrase, a reference like John 3:16 or ps 23, or a Strong's number like H2617.";
+      : "Type a word, a phrase, a reference like John 3:16 or ps 23, or a Strong's number like H2617. " +
+        "A first word search loads the whole Bible, about 4 MB; after that it is kept on this device.";
     return;
   }
   const strongsMatch = /^\s*(?:strong'?s\s*)?([hg])\s*0*(\d{1,4})\s*$/i.exec(query);
@@ -9688,7 +9730,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reachable-depth-v80";
+const OFFLINE_CACHE = "radar-truth-pass-and-targets-v81";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

@@ -66,8 +66,9 @@ with it will anchor them. Especially in this modern world.
 - Study tab (Joshua, Dec 24, 2026): the guided tools grouped
   on one screen — Reading Plans, Follow the Doctrine,
   Personal Foundations, and Topics as four collapsible
-  sections, state remembered. Tabs: How to Use · Read ·
-  Study · Search · Journal; opens on Read at the saved place
+  sections, state remembered. Tabs: Read · Search · Study ·
+  Journal, with Help (?) and Settings (•••) in the top bar;
+  opens on Read at the saved place
 - Topics drawer (Joshua, Dec 24, 2026): twelve everyday-life
   topics — Anxiety, Forgiveness, Wisdom, Suffering, Prayer,
   Stewardship, Hope, Grief, Marriage & Family, Work,
@@ -90,8 +91,9 @@ with it will anchor them. Especially in this modern world.
   the device except by your own tap into your own files
 - Offline: the core app, Genesis, Doctrine, Topics, and Foundations
   are kept on the device from the start; every other book,
-  the traced layers, the word index, and the Strong's-number
-  verse lists are kept once opened. A book never opened
+  the traced layers, the word index, the Strong's-number
+  verse lists, dictionary, Treasury, Heavy-mode, and Kid-story
+  shards are kept once opened. A book never opened
   needs a connection the first time. The Settings menu
   carries one "Download All for Offline" button: all 125
   files (66 books and every layer, about 25 MB) kept in one
@@ -118,7 +120,8 @@ Library live in the household version.
    verified on a real phone (Dec 23, 2026)
 2. Deeper: traced roots, name meanings, thread forward — done
    (Dec 23, 2026): 831 traced entries (489 roots, 342 names) under
-   Genesis; with the Bible-wide traced layer (piece 3) measured
+   Genesis (that day's count; the Bible-wide traced layer now
+   stands at 3,618 OT and 1,979 NT entries, corrected v81); with the Bible-wide traced layer (piece 3) measured
    coverage is 83.6% of Genesis content words carrying a deep dive,
    the rest labeled not yet traced
 3. All 66 books + search + @ references — done (Dec 23, 2026):
@@ -251,7 +254,8 @@ Library live in the household version.
    BDB/Abbott-Smith semantic branches, distinct senses
    only as short bullets in a collapsible, Septuagint
    links): 8,535 Hebrew + 5,352 Greek Strong's numbers,
-   Septuagint links on 2,967 Greek words, five lazy
+   Septuagint links on 2,967 Greek words (after the v80
+   prune: tappable on 2,932, text-only on 59 more), five lazy
    shards (~1 MB total) caching once opened
 10. Starter expanded v19 (Dec 24, 2026, Joshua's spec:
     "Expand Hand-Traced Starter Layers Beyond Genesis to
@@ -266,9 +270,12 @@ Library live in the household version.
     renders several roots; hand overview cards for the
     12 anchor chapters. Coverage re-measured: deep dives on
     78.2% of Old Testament and 78.8% of New Testament
-    content words (83.7% in Genesis); the hand-traced
-    starter share of content words rose from 5.7% to 9.4%
-    (OT) and 2.6% to 8.5% (NT). Stopping line: anchor +
+    content words (83.7% in Genesis; basis: every content
+    word token, hyphenated-compound parts counted, stop
+    words excluded — stated plainly v81). The hand-traced
+    share on that same basis measures 5.8% (OT) and 5.9%
+    (NT) of content words; the 9.4/8.5 figures first printed
+    here did not reproduce and are corrected v81. Stopping line: anchor +
     hinge ground only, no bulk filler wearing a hand label.
 11. Deep dive stack v20 (Dec 24, 2026, Joshua's spec:
     "Never show everything at once when a user taps a word.
@@ -1240,8 +1247,27 @@ Library live in the household version.
     Download All. Every kept enrichment entry is now
     reachable, verified by re-derivation. No new files;
     Download All stays 125 files, about 25 MB.
-72. GitHub Pages live; test on a real phone
-73. Android wrapper (APK), signed, direct share
+72. Truth pass and targets v81 (Dec 24, 2026, fix-everything stage 6; audit ranked items 8-10).
+    Attribution and README truth pass: expanded hand-
+    traced starter credited (122 Genesis + 105 expanded),
+    Doctrine/Topics/Foundations original wording credited,
+    Gesenius unchecked and Thayer CC0 named in the Sources
+    drawer, Septuagint link counts exact after the prune
+    (tappable on 2,932 Greek words, text-only on 59), tab
+    order current (Read, Search, Study, Journal; Help and
+    Settings in the top bar), offline sentence complete,
+    coverage basis stated (content-word tokens, compound
+    parts counted, stop words excluded; 78.2 OT, 78.8 NT,
+    83.7 Genesis), hand-traced share corrected to 5.8/5.9
+    percent, the old 831 figure dated. Targets to the
+    fence: CSS floor and verse numbers 44 to 48px, inline-
+    word hit overlay taller; inline words stay sentence
+    flow. Small honesty lines: blank BSB verse numbers now
+    say blank in the BSB, and a first word search states
+    its about-4-MB load before the tap. No new files;
+    Download All stays 125 files, about 25 MB.
+73. GitHub Pages live; test on a real phone
+74. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.
