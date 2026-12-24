@@ -1,3 +1,22 @@
+/* Light enrich v69 (Joshua, Dec 24 2026, 11:18 AM
+   modes, stage 2 of 4): public-domain enrichment for
+   Light (and Heavy, whose drawers stand open). Root &
+   Lexicon gains dictionary entries matched on the
+   English label — Easton's Bible Dictionary (1897,
+   public domain) standing open in the drawer, Smith's
+   Bible Dictionary (1884 edition of the 1863 work,
+   public domain) as a folded second voice — each
+   labeled with source and year and marked shortened.
+   Scripture Threads gains "See also" chips for the
+   origin verse from the Treasury of Scripture
+   Knowledge (c. 1830, public domain) via the
+   OpenBible.info cross-reference set (CC BY 4.0),
+   top six per verse. Entries are pruned to headwords
+   attested in the BSB text and split into lazy
+   shards by initial letter / book range; a label
+   with no entry shows nothing — a miss is honest,
+   never padded. Kid mode shows none of this.
+   Download All grows to 107 files, about 18 MB. */
 /* Dive modes v68 (Joshua, Dec 24 2026, 11:18 AM: "add
    modes to the deep dives. Kid mode. Light thinker
    mode, heavy thinker mode"). Stage 1 of 4: the mode
@@ -4652,6 +4671,9 @@ function appendMeaningBlock(parent, opts) {
       Object.assign({}, opts, { inlineSenses: true,
         /* Heavy shows the Septuagint links in-sheet */
         hideLxx: diveMode !== "heavy" }));
+    /* Light enrich v69: Easton + Smith dictionary
+       entries for this English label, inside the drawer */
+    if (opts.label) appendDictionaryEntries(drawer, opts.label, opts.forms);
     rootPictureTexts(opts.strongs).forEach((text, i) => {
       const rp = document.createElement("p");
       rp.className = "root-picture";
@@ -4708,6 +4730,183 @@ function appendMeaningBlock(parent, opts) {
     });
   }
   appendSenses(parent, parseStrongsNumbers(opts.strongs), opts);
+}
+
+/* Light enrich v69: dictionary shards by initial
+   letter, Treasury shards by book range. All lazy;
+   sanity-checked like every shard (v54). */
+const DICT_SHARD_GROUPS = [
+  { suffix: "ad", test: c => c <= "d" },
+  { suffix: "ek", test: c => c >= "e" && c <= "k" },
+  { suffix: "lr", test: c => c >= "l" && c <= "r" },
+  { suffix: "sz", test: c => c >= "s" }
+];
+function dictNormalize(s) {
+  return String(s || "").toLowerCase().replace(/['’]/g, "")
+    .replace(/[-_]+/g, " ").replace(/[^a-z0-9 ]+/g, "")
+    .replace(/\s+/g, " ").trim();
+}
+function dictCandidates(label, forms) {
+  const out = [];
+  const add = k => { if (k && !out.includes(k)) out.push(k); };
+  [label].concat(forms || []).forEach(raw => {
+    const k = dictNormalize(raw);
+    add(k);
+    if (k.endsWith("ies") && k.length > 4) add(k.slice(0, -3) + "y");
+    if (k.endsWith("es") && k.length > 3) add(k.slice(0, -2));
+    if (k.endsWith("s") && k.length > 3) add(k.slice(0, -1));
+    const parts = k.split(" ");
+    if (parts.length === 2) add(parts[1] + " " + parts[0]);
+  });
+  return out;
+}
+function ensureDictEntry(kind, label, forms) {
+  const varBase = kind === "easton" ? "RADAR_EASTON" : "RADAR_SMITH";
+  const candidates = dictCandidates(label, forms);
+  const byGroup = {};
+  candidates.forEach(k => {
+    const g = DICT_SHARD_GROUPS.find(x => x.test(k[0] || "a"));
+    (byGroup[g.suffix] = byGroup[g.suffix] || []).push(k);
+  });
+  const loads = Object.keys(byGroup).map(suffix => {
+    const file = "data/" + kind + "-" + suffix + ".js";
+    const key = varBase + "_" + suffix.toUpperCase();
+    const held = window[key];
+    if (held && typeof held === "object" && Object.keys(held).length) {
+      return Promise.resolve(held);
+    }
+    if (held) delete window[key];
+    return loadShard(file).then(() => {
+      const data = window[key];
+      if (!data || typeof data !== "object" || !Object.keys(data).length) {
+        delete window[key];
+        forgetShard(file);
+        throw new Error("empty or damaged dictionary file: " + file);
+      }
+      shardRetry.delete(file);
+      return data;
+    });
+  });
+  return Promise.all(loads).then(shards => {
+    for (const k of candidates) {
+      for (const shard of shards) {
+        if (shard[k]) return { key: k, text: shard[k] };
+      }
+    }
+    return null;
+  });
+}
+function appendDictionaryEntries(drawer, label, forms) {
+  const slot = document.createElement("div");
+  slot.className = "dict-slot";
+  drawer.appendChild(slot);
+  const sources = [
+    { kind: "easton", name: "Easton's Bible Dictionary (1897)" },
+    { kind: "smith", name: "Smith's Bible Dictionary (1884)" }
+  ];
+  sources.forEach(src => {
+    ensureDictEntry(src.kind, label, forms).then(hit => {
+      if (!hit) return; /* honest miss: no entry, no padding */
+      const head = document.createElement("p");
+      head.className = "dict-label";
+      head.textContent = src.name + " — “" + hit.key + "”, shortened";
+      const body = document.createElement("p");
+      body.className = "dict-entry";
+      body.textContent = hit.text;
+      const note = document.createElement("p");
+      note.className = "dict-note";
+      note.textContent = "Public domain dictionary entry, dated " +
+        "scholarship — background, not Scripture.";
+      if (src.kind === "smith" && diveMode !== "heavy") {
+        /* Smith is the second voice: folded in Light,
+           standing open in Heavy. */
+        const foldHead = document.createElement("button");
+        foldHead.type = "button";
+        foldHead.className = "fold-head dict-fold-head";
+        const foldBody = document.createElement("div");
+        foldBody.className = "fold-body";
+        foldBody.append(body, note);
+        slot.append(foldHead, foldBody);
+        wireFold(foldHead, foldBody, "foldDrawer", "smith",
+          src.name + " — second voice", false);
+      } else {
+        slot.append(head, body, note);
+      }
+    }).catch(() => {
+      const p = document.createElement("p");
+      p.className = "note";
+      p.textContent = src.name + " could not load — check the " +
+        "connection; entries already opened stay available offline.";
+      slot.appendChild(p);
+    });
+  });
+}
+const TSK_SHARDS = [
+  { suffix: "ot1", lo: 0, hi: 16 }, { suffix: "ot2", lo: 17, hi: 38 },
+  { suffix: "nt1", lo: 39, hi: 51 }, { suffix: "nt2", lo: 52, hi: 65 }
+];
+function appendTreasury(thread, origin, forms) {
+  if (!origin) return;
+  const slot = document.createElement("div");
+  slot.className = "tsk-slot";
+  thread.appendChild(slot);
+  const shard = TSK_SHARDS.find(s => origin[0] >= s.lo && origin[0] <= s.hi);
+  if (!shard) return;
+  const file = "data/tsk-" + shard.suffix + ".js";
+  const key = "RADAR_TSK_" + shard.suffix.toUpperCase();
+  const load = () => {
+    const held = window[key];
+    if (held && typeof held === "object" && Object.keys(held).length) {
+      return Promise.resolve(held);
+    }
+    if (held) delete window[key];
+    return loadShard(file).then(() => {
+      const data = window[key];
+      if (!data || typeof data !== "object" || !Object.keys(data).length) {
+        delete window[key];
+        forgetShard(file);
+        throw new Error("empty or damaged cross-reference file: " + file);
+      }
+      shardRetry.delete(file);
+      return data;
+    });
+  };
+  load().then(data => {
+    const refs = data[origin[0] + "." + origin[1] + "." + origin[2]];
+    if (!refs || !refs.length) return;
+    const head = document.createElement("h3");
+    head.className = "tsk-head";
+    head.textContent = "See also — Treasury of Scripture Knowledge";
+    const note = document.createElement("p");
+    note.className = "note";
+    note.textContent = "Cross-references for " + refText(origin) +
+      " from the Treasury of Scripture Knowledge (c. 1830, " +
+      "public domain), via OpenBible.info (CC BY 4.0). " +
+      "Top references shown; verse text is exact BSB.";
+    slot.append(head, note);
+    const list = document.createElement("div");
+    list.className = "ref-preview-list";
+    refs.slice(0, 6).forEach(r => {
+      const item = refPreviewItem([r[0], r[1], r[2]], forms);
+      if (r[3] && r[3] > r[2]) {
+        const btn = item.querySelector("button");
+        if (btn) {
+          btn.textContent = refText([r[0], r[1], r[2]]) + "–" + r[3];
+          btn.setAttribute("aria-label",
+            "Go to " + refText([r[0], r[1], r[2]]) + " to verse " + r[3]);
+        }
+      }
+      list.appendChild(item);
+    });
+    slot.appendChild(list);
+  }).catch(() => {
+    const p = document.createElement("p");
+    p.className = "note";
+    p.textContent = "Treasury cross-references could not load — " +
+      "check the connection; verses already opened stay " +
+      "available offline.";
+    slot.appendChild(p);
+  });
 }
 
 /* Lexicon senses v18 (Joshua, Dec 24 2026, ~2 AM): detailed
@@ -5130,7 +5329,7 @@ function renderEntry(e) {
   const heavy = diveMode === "heavy";
   const meaningBlock = document.createElement("div");
   appendMeaningBlock(meaningBlock, {
-    sheet: true,
+    sheet: true, label: e.label,
     meaning: e.meaning, forms: e.forms, strongs: e.strongs,
     /* Heavy: badges + count basis stand visible above
        the drawers instead of inside Root & Lexicon */
@@ -5233,6 +5432,9 @@ function renderEntry(e) {
   note.className = "note";
   note.textContent = "CLEAR returns to " + refText(studyOrigin) + ", the exact verse you started from.";
   echoes.appendChild(note);
+  /* Light enrich v69: Treasury see-also for the
+     origin verse, above the see-all pill */
+  appendTreasury(thread, studyOrigin, e.forms);
   if (numbers.length) {
     thread.appendChild(seeAllPills(numbers,
       { orig: e.orig, meaning: e.meaning, label: e.label },
@@ -8371,7 +8573,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-dive-modes-v68";
+const OFFLINE_CACHE = "radar-light-enrich-v69";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
@@ -8387,7 +8589,14 @@ function offlineFileList() {
     "data/lemma-nt-2.js",
     "data/senses-ot-1.js", "data/senses-ot-2.js",
     "data/senses-ot-3.js", "data/senses-nt-1.js",
-    "data/senses-nt-2.js"
+    "data/senses-nt-2.js",
+    /* Light enrich v69 shards */
+    "data/easton-ad.js", "data/easton-ek.js",
+    "data/easton-lr.js", "data/easton-sz.js",
+    "data/smith-ad.js", "data/smith-ek.js",
+    "data/smith-lr.js", "data/smith-sz.js",
+    "data/tsk-ot1.js", "data/tsk-ot2.js",
+    "data/tsk-nt1.js", "data/tsk-nt2.js"
   ];
   BOOKMETA.forEach(b => files.push("data/books/" + b.slug + ".js"));
   return files;
@@ -8436,11 +8645,11 @@ function setupDownloadAll() {
       btn.textContent = "Download All for Offline";
       say(kept + " of " + total + " files are already kept " +
         "on this device. One tap keeps the rest — about " +
-        "14 MB in all. Wi-Fi is best.");
+        "18 MB in all. Wi-Fi is best.");
     } else {
       btn.textContent = "Download All for Offline";
       say("One tap keeps all " + total + " files — about " +
-        "14 MB in all. Wi-Fi is best.");
+        "18 MB in all. Wi-Fi is best.");
     }
   }
   /* Hardened v49: ask the browser to keep the offline files

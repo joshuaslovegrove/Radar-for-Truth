@@ -92,8 +92,8 @@ with it will anchor them. Especially in this modern world.
   the traced layers, the word index, and the Strong's-number
   verse lists are kept once opened. A book never opened
   needs a connection the first time. The Settings menu
-  carries one "Download All for Offline" button: all 95
-  files (66 books and every layer, about 14 MB) kept in one
+  carries one "Download All for Offline" button: all 107
+  files (66 books and every layer, about 18 MB) kept in one
   tap, with plain progress and a re-check that counts what
   the cache really holds. Download All asks the browser for
   persistent storage so the files are not evicted under
@@ -1030,8 +1030,26 @@ Library live in the household version.
     delete downloaded files; the names move together
     now. No new files; Download All manifest stays
     95 files, about 14 MB.
-60. GitHub Pages live; test on a real phone
-61. Android wrapper (APK), signed, direct share
+60. Light enrich v69 (Dec 24, 2026, modes stage 2 of
+    4). Public-domain enrichment for Light (Heavy
+    shares it, drawers open): Root & Lexicon gains
+    dictionary entries matched on the English label —
+    Easton's Bible Dictionary (1897) standing open in
+    the drawer, Smith's Bible Dictionary (1884 edition
+    of the 1863 work) folded as a second voice — each
+    labeled source + year, marked shortened, dated
+    scholarship never presented as Scripture.
+    Scripture Threads gains Treasury of Scripture
+    Knowledge (c. 1830) "See also" chips for the
+    origin verse, top six, via OpenBible.info
+    (CC BY 4.0), verse previews exact BSB. Entries
+    pruned to BSB-attested headwords, lazy shards by
+    initial letter / book range; a label with no
+    entry shows nothing. Kid mode shows none of it.
+    12 new files; Download All manifest grows to 107
+    files, about 18 MB.
+61. GitHub Pages live; test on a real phone
+62. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.

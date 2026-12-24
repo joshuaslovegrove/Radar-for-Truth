@@ -1,4 +1,11 @@
-/* Radar for Truth — offline cache, dive modes v68
+/* Radar for Truth — offline cache, light enrich v69
+   (Joshua, Dec 24 2026, 11:18 AM modes; stage 2:
+   Easton 1897 + Smith 1884 dictionary entries in
+   Root & Lexicon, Treasury of Scripture Knowledge
+   see-also chips in Scripture Threads. 12 new lazy
+   shards; Download All manifest grows to 107 files,
+   about 18 MB.) */
+/* Dive modes v68
    (Joshua, Dec 24 2026, 11:18 AM: Kid / Light / Heavy
    deep-dive modes — depth gating only, no new data
    files yet. Download All manifest stays 95 files,
@@ -365,7 +372,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-dive-modes-v68";
+const CACHE = "radar-light-enrich-v69";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest

@@ -1647,3 +1647,10 @@ html[data-dive-mode="kid"] .panel-body .plain-sense{font-size:1.3em}
 .kid-story{font-size:1.05em}
 .kid-listen{width:100%; min-height:56px; font-weight:bold}
 .heavy-facts{margin-top:12px}
+
+/* Light enrich v69: dictionary entries and Treasury
+   see-also inside the drawers, labeled by source. */
+.dict-label{font-weight:bold; margin-top:16px}
+.dict-entry{margin-top:4px}
+.dict-note{color:var(--muted); font-size:.9em; margin-top:4px}
+.tsk-head{margin-top:16px}

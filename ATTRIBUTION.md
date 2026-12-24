@@ -68,3 +68,19 @@
 - **Chapter overview cards:** original starter summaries written for
   this app, labeled "Overview" in the reader. Author lines are held
   honestly where the text does not name its author.
+
+- **Dictionaries (v69):** Easton's Bible Dictionary, M.G. Easton,
+  *Illustrated Bible Dictionary* 3rd edition (Thomas Nelson, 1897),
+  public domain; digitized text via CCEL / CrossWire SWORD module
+  Easton. Smith's Bible Dictionary, edited by William Smith
+  (1863; digitized text is the 1884 one-volume edition), public
+  domain; CrossWire SWORD module Smith. Entries are shortened,
+  pruned to headwords attested in the BSB text, and labeled in
+  the app with source and year. Dated scholarship — background,
+  not Scripture.
+- **Cross-references (v69):** Treasury of Scripture Knowledge
+  (first published c. 1830, Samuel Bagster), public domain, via
+  the OpenBible.info cross-reference set, licensed CC BY 4.0
+  (https://www.openbible.info/labs/cross-references/). Top six
+  references per verse shown; verse text resolved from the
+  bundled BSB at runtime.
