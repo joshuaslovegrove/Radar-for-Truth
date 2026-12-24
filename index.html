@@ -68,7 +68,11 @@
       </div>
     </div>
 
-    <article id="contextCard" class="card context" aria-label="Chapter overview"></article>
+    <div class="overview-fold">
+      <button id="overviewToggle" class="fold-head overview-head" type="button"
+        aria-expanded="false" aria-controls="contextCard">▸ Chapter overview &amp; key words — tap to open</button>
+      <article id="contextCard" class="card context hidden" aria-label="Chapter overview"></article>
+    </div>
 
     <p class="legend" id="marksLegend"><span class="deep-example">Underlined words</span> carry a deep dive.
       Every word is tappable. Words without an underline say plainly if they are not yet traced.</p>
@@ -434,7 +438,12 @@
           Off hides the underlines for calm, distraction-free reading.
           Every word stays tappable either way.</li>
         <li>The ☀ / ☾ button switches light and dark.</li>
-        <li>Each chapter opens with an <strong>overview card</strong>.</li>
+        <li>Each chapter starts with one compact line:
+          <strong>▸ Chapter overview &amp; key words</strong>.</li>
+        <li>It stays folded, so verse 1 sits right at eye level.</li>
+        <li>Tap the line to open the overview and key words.
+          Tap again to close it.</li>
+        <li>Every chapter starts folded again.</li>
         <li>Genesis cards are the hand-written starter set.</li>
         <li>Anchor chapters carry hand-written cards too:
           Exodus 3, Psalm 23, Psalm 119, Proverbs 3, Isaiah 53,
@@ -443,8 +452,9 @@
         <li>Other chapters show the book overview: setting, author,
           and what to watch for.</li>
         <li>The author is held honestly where unnamed or debated.</li>
-        <li>The card also shows the chapter's own top key words.</li>
-        <li>Cards are labeled <em>Overview</em>: summaries, not traced data.</li>
+        <li>Inside are the chapter's own top key words,
+          tappable into deep dives.</li>
+        <li>Overviews are labeled <em>Overview</em>: summaries, not traced data.</li>
       </ul>
 
       <h4>Every word tappable</h4>
@@ -898,7 +908,7 @@
 </aside>
 
 <footer>
-  <p>Radar for Truth — solo study edition (sticky header v30).
+  <p>Radar for Truth — solo study edition (overview line v31).
      BSB text public domain. Strong's (1894/1890) public domain.
      Senses: BDB (1906) / Abbott-Smith (1922), public domain.
      Alignment: STEPBible TAHOT/TAGNT, CC BY 4.0.

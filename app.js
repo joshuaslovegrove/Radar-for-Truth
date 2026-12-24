@@ -326,7 +326,7 @@ const $ = id => document.getElementById(id);
 const els = {};
 ["bookPickerBtn","chapterPickerBtn","pickerPanel","pickerTitle","pickerBody",
  "pickerFormLabel","pickerFormList","pickerFormGrid",
- "pickerBack","pickerCancel","nowReading","bookNote","contextCard","chapterHeading","verses",
+ "pickerBack","pickerCancel","nowReading","bookNote","overviewToggle","contextCard","chapterHeading","verses",
  "panel","panelBackdrop","panelBody","panelTrail","portionBar","journalRef","journalText",
  "journalList","journalStatus","themeToggle","studyMarksToggle","marksLegend",
  "searchInput","searchStatus",
@@ -948,8 +948,30 @@ function labeledPara(label, text) {
   appendRichText(p, text, "chapter overview", () => showView("read"));
   return p;
 }
+/* Overview line v31 (Joshua, Dec 24 2026): one compact folded
+   line atop the chapter, collapsed by default on every new
+   chapter so verse 1 sits at eye level. Tap opens the overview
+   and key words; tap again closes. Re-renders of the same
+   chapter (traced layer arriving, study marks) never fold it
+   back under the reader. */
+let overviewChapterKey = null;
+function setOverviewOpen(open) {
+  els.overviewToggle.setAttribute("aria-expanded", open ? "true" : "false");
+  els.overviewToggle.textContent = open
+    ? "▾ Chapter overview & key words — tap to close"
+    : "▸ Chapter overview & key words — tap to open";
+  els.contextCard.classList.toggle("hidden", !open);
+}
+els.overviewToggle.addEventListener("click", () => {
+  setOverviewOpen(els.overviewToggle.getAttribute("aria-expanded") !== "true");
+});
 function renderContext() {
   const meta = BOOKMETA[bookIdx];
+  const key = meta.name + ":" + chapter;
+  if (key !== overviewChapterKey) {
+    overviewChapterKey = key;
+    setOverviewOpen(false);
+  }
   els.contextCard.innerHTML = "";
   if (meta.name === "Genesis" && CONTEXTS[chapter - 1]) {
     const ctx = CONTEXTS[chapter - 1];
@@ -4068,7 +4090,7 @@ function setupBackup() {
    never by trusting a stored date alone: a browser may
    evict cache under storage pressure, and the button says
    so plainly. About 13 MB; Wi-Fi note in How to Use. */
-const OFFLINE_CACHE = "radar-sticky-header-v30";
+const OFFLINE_CACHE = "radar-overview-line-v31";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

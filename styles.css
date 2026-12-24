@@ -130,6 +130,11 @@ main{max-width:900px; margin:0 auto; padding:0 16px 40px}
   border-radius:14px;
 }
 .note{color:var(--muted); font-size:.85em; width:100%; margin:4px 0}
+/* Overview line v31: one compact folded row atop the chapter,
+   collapsed by default so verse 1 sits at eye level. */
+.overview-fold{margin-bottom:4px}
+.overview-head{margin:0 0 12px; min-height:56px}
+.overview-fold .context{margin-bottom:16px}
 .context h2{margin:0 0 6px; font-size:1.15em}
 .context .label{
   display:inline-block; font-size:.72em; font-weight:bold; letter-spacing:.04em;

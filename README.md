@@ -389,8 +389,18 @@ Library live in the household version.
     the header, rising to the top while it is hidden.
     Reduced motion respected; bottom Back bar unchanged.
     Download All manifest stays 93 files.
-22. GitHub Pages live; test on a real phone
-23. Android wrapper (APK), signed, direct share
+22. Overview line v31 (Dec 24, 2026, Joshua's spec: "Turn
+    the Overview card into a single compact line at the top
+    of the chapter: ▸ Chapter overview & key words. Keep it
+    collapsed by default so verse 1 sits right at eye
+    level"): one folded row atop every chapter, collapsed
+    on each new chapter; tap opens the overview (hand
+    starter labeled where it exists, computed book overview
+    labeled honest elsewhere) and tappable key words, tap
+    again closes. Nothing deleted. Download All manifest
+    stays 93 files.
+23. GitHub Pages live; test on a real phone
+24. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.

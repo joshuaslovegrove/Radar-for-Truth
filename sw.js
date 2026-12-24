@@ -1,7 +1,8 @@
-/* Radar for Truth — offline cache, sticky header v30
-   (Joshua, Dec 24 2026, 2:55 AM: top header sticky and
-   auto-hiding on scroll; tabs stay reachable.
+/* Radar for Truth — offline cache, overview line v31
+   (Joshua, Dec 24 2026, 2:56 AM: chapter overview card
+   becomes one compact folded line, collapsed by default.
    No new files; Download All manifest stays 93 files.)
+   Sticky header v30 history:
    Portion bar v29 history:
    (Joshua, Dec 24 2026, 2:48 AM: calm "✓ Portion
    complete — Mark done & continue to next" bar at the
@@ -158,7 +159,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-sticky-header-v30";
+const CACHE = "radar-overview-line-v31";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
