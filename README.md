@@ -1442,8 +1442,34 @@ Library live in the household version.
     backup, validated on import. No score, no
     streak; Light/Heavy unchanged. No new files;
     Download All stays 126 files, about 25 MB.
-91. GitHub Pages live; test on a real phone
-92. Android wrapper (APK), signed, direct share
+91. Kid digging v100 (Dec 24, 2026; Joshua 2:40 PM,
+    "Yes to all kid digging," stage 3 of 3 — the
+    v100 gate). Kid dives gain Who/Where cards:
+    when the tapped word is a person or place in
+    a kid-plain subset and Easton's Bible
+    Dictionary (1897) truly carries that
+    headword, a quiet card says who they were or
+    where it is in 1-2 short kid sentences — an
+    honest shortening of the Easton entry as
+    carried here, labeled background help, not
+    Scripture; no clean shortening or no Easton
+    entry shows no card rather than a guess.
+    Names that can mean more than one person or
+    place say so and invite asking together. A
+    story road stands only where a story title
+    truly names the person or place, and reads
+    that story in the Bible. Untraced Kid words
+    now say "This is a grown-up word — ask
+    together," with the first-mention road and
+    chapter story card where honestly available;
+    no badge, count, or search machinery in Kid.
+    No score, no streak; Light/Heavy unchanged;
+    no new stored state. No new files; Download
+    All stays 126 files, about 25 MB. This
+    reaches the v100 gate — the APK update waits
+    on Joshua's word.
+92. GitHub Pages live; test on a real phone
+93. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.

@@ -1,3 +1,25 @@
+/* Kid digging v100 (Joshua, Dec 24 2026, 2:40 PM:
+   "Yes to all kid digging" — stage 3 of 3, the
+   v100 gate). Kid mode gains Who/Where cards:
+   when a Kid dive word is a person or place in a
+   kid-plain subset and Easton's Bible Dictionary
+   (1897) truly carries that headword, a quiet
+   card says who they were or where it is in 1-2
+   short kid sentences — an honest shortening of
+   the Easton entry as carried here, labeled
+   background help, not Scripture; no clean
+   shortening or no entry shows no card. A story
+   road stands only where a story title truly
+   names the person or place. Untraced Kid words
+   now say "This is a grown-up word — ask
+   together," with the first-mention road and
+   story card where honestly available; no
+   badge, count, or search machinery in Kid.
+   Light/Heavy unchanged; no new stored state,
+   so the backup shape is unchanged. No new
+   files; Download All stays 126 files, about
+   25 MB. The APK update waits on Joshua's word
+   at this v100 gate.) */
 /* Kid treasure v99 (Joshua, Dec 24 2026, 2:40 PM:
    "Yes to all kid digging" — stage 2 of 3 toward
    v100. Study in Kid mode gains Word treasure (one
@@ -7576,6 +7598,466 @@ function appendDictionaryEntries(drawer, label, forms) {
     });
   });
 }
+/* Kid digging v100 (Joshua, Dec 24 2026, 2:40 PM:
+   "Yes to all kid digging" — stage 3 of 3, the
+   v100 gate). Who/Where cards in Kid mode: when a
+   Kid dive word is a person or place in the
+   kid-plain subset below AND Easton's Bible
+   Dictionary (1897) truly carries an entry under
+   that headword (checked at runtime through the
+   same lazy shards Light reads), a quiet card
+   says who they were or where it is in 1-2 short
+   kid sentences, labeled background help from
+   Easton, not Scripture. Every kid sentence is an
+   honest shortening of the Easton entry as this
+   app carries it — no fact the entry does not
+   hold, however well known (Moses' card says only
+   what his shortened entry says). A name with no
+   clean kid shortening, or no Easton entry, shows
+   no card rather than a guess. Names that can
+   mean more than one person or place say so and
+   invite asking together; Joseph and Saul are
+   gated to their Hebrew entries, where the
+   Easton entry truly describes that man. A story
+   road stands only where an Egermeier story
+   title truly names the person or place, and it
+   reads the story in the Bible, never the
+   retelling as Scripture. */
+const KID_WHO_WHERE = {
+  adam: { kind: "who", text: "Adam was the first man God " +
+    "created. His story is told at the start of Genesis." },
+  eve: { kind: "who", text: "Eve was Adam\u2019s wife. Adam " +
+    "gave her the name Eve, which means life." },
+  cain: { kind: "who", text: "Cain was Adam and Eve\u2019s " +
+    "first son. He worked the ground as a farmer." },
+  abel: { kind: "who", text: "Abel was Adam and Eve\u2019s " +
+    "second son. He was a shepherd who kept sheep." },
+  seth: { kind: "who", text: "Seth was Adam and Eve\u2019s " +
+    "third son. His mother said God had given him in " +
+    "place of Abel." },
+  noah: { kind: "who", text: "Noah was Lamech\u2019s son. " +
+    "Easton calls him a link between the old world and " +
+    "the new world." },
+  abraham: { kind: "who", text: "Abraham was the father of " +
+    "a great multitude God promised. God called him, and " +
+    "he left his home in Ur to follow." },
+  sarah: { kind: "who", text: "Sarah was Abraham\u2019s wife. " +
+    "God promised that she would be the mother of the " +
+    "promised child." },
+  hagar: { kind: "who", text: "Hagar was an Egyptian woman " +
+    "who served Sarah. When she ran away into the desert, " +
+    "the angel of the Lord found her." },
+  ishmael: { kind: "who", text: "Ishmael was Abraham\u2019s " +
+    "oldest son, and his mother was Hagar. He grew up in " +
+    "the desert." },
+  isaac: { kind: "who", text: "Isaac was the son of Abraham " +
+    "and Sarah. His name means laughter." },
+  rebekah: { kind: "who", text: "Rebekah was Isaac\u2019s " +
+    "wife. She left her father\u2019s house to marry Isaac." },
+  esau: { kind: "who", text: "Esau was Rebekah\u2019s first " +
+    "twin son, born before Jacob. He was also called " +
+    "Edom, which means red." },
+  jacob: { kind: "who", text: "Jacob was Isaac and " +
+    "Rebekah\u2019s younger twin son. He grew up as a " +
+    "shepherd." },
+  rachel: { kind: "who", text: "Rachel was Laban\u2019s " +
+    "younger daughter and one of Jacob\u2019s wives. She " +
+    "was Joseph\u2019s mother." },
+  leah: { kind: "who", text: "Leah was Rachel\u2019s older " +
+    "sister. She was Jacob\u2019s wife and the mother of " +
+    "six sons and a daughter." },
+  joseph: { kind: "who", only: "H", text: "Joseph was Jacob " +
+    "and Rachel\u2019s son. He was about six years old when " +
+    "his family came back to live in Canaan." },
+  benjamin: { kind: "who", text: "Benjamin was Jacob and " +
+    "Rachel\u2019s younger son. His name means son of my " +
+    "right hand." },
+  judah: { kind: "who", story: false, text: "Judah was " +
+    "Jacob\u2019s fourth son, and his mother was Leah. He " +
+    "helped save his brother Joseph\u2019s life \u2014 ask " +
+    "together if this verse means the man or the land." },
+  israel: { kind: "who", text: "Israel was Jacob\u2019s new " +
+    "name after he wrestled in prayer at Peniel. " +
+    "Jacob\u2019s children and their children were also " +
+    "called Israel." },
+  moses: { kind: "who", text: "Moses was born long after " +
+    "Jacob\u2019s family went down to live in Egypt. " +
+    "Easton says his name means drawn out." },
+  aaron: { kind: "who", text: "Aaron was Moses\u2019 older " +
+    "brother, and Miriam was their sister. He was born " +
+    "in Egypt." },
+  miriam: { kind: "who", text: "Miriam was the sister of " +
+    "Moses and Aaron. She led the singing after God\u2019s " +
+    "people crossed the Red Sea." },
+  joshua: { kind: "who", text: "Joshua was the son of Nun. " +
+    "He became the leader of Israel after Moses." },
+  deborah: { kind: "who", text: "Deborah was a prophetess " +
+    "\u2014 a woman who spoke God\u2019s message. She " +
+    "stirred God\u2019s people to stand up when King Jabin " +
+    "held them down." },
+  gideon: { kind: "who", text: "Gideon was one of " +
+    "Israel\u2019s judges. In his time, raiders kept " +
+    "coming to steal Israel\u2019s food." },
+  samson: { kind: "who", text: "Samson was Manoah\u2019s " +
+    "son. He was set apart for God from his birth, as a " +
+    "Nazarite." },
+  ruth: { kind: "who", text: "Ruth came from Moab and would " +
+    "not leave Naomi. She went with Naomi to Bethlehem " +
+    "and later married Boaz." },
+  naomi: { kind: "who", text: "Naomi was Ruth\u2019s " +
+    "mother-in-law. After great sadness in Moab, she " +
+    "went back home to Bethlehem." },
+  boaz: { kind: "who", text: "Boaz was a rich man of " +
+    "Bethlehem and a relative of Naomi\u2019s family. He " +
+    "married Ruth." },
+  samuel: { kind: "who", text: "Samuel\u2019s mother Hannah " +
+    "prayed for a son, and God answered. She brought " +
+    "young Samuel to Shiloh and gave him to the Lord." },
+  saul: { kind: "who", only: "H", text: "Saul, the son of " +
+    "Kish, was Israel\u2019s first king. He came from the " +
+    "tribe of Benjamin." },
+  david: { kind: "who", text: "David was Jesse\u2019s " +
+    "youngest son, from Bethlehem. As a boy he tended " +
+    "his father\u2019s sheep." },
+  solomon: { kind: "who", text: "Solomon was David\u2019s " +
+    "son. He became king while he was still young." },
+  elijah: { kind: "who", text: "Elijah brought the " +
+    "Lord\u2019s message to King Ahab. God fed him by a " +
+    "stream, with ravens bringing his food." },
+  elisha: { kind: "who", text: "Elisha was Elijah\u2019s " +
+    "helper and student. God chose him to take " +
+    "Elijah\u2019s place." },
+  isaiah: { kind: "who", text: "Isaiah was a prophet who " +
+    "spoke for God in the days of King Hezekiah and " +
+    "other kings." },
+  jeremiah: { kind: "who", text: "Jeremiah was one of the " +
+    "great prophets. He was the son of Hilkiah, a priest " +
+    "of Anathoth." },
+  ezekiel: { kind: "who", text: "Ezekiel was one of the " +
+    "great prophets. He lived with God\u2019s people who " +
+    "had been taken away to a far land." },
+  daniel: { kind: "who", text: "Daniel, in the Book of " +
+    "Daniel, was one of the great prophets. He came from " +
+    "an important family of Judah." },
+  jonah: { kind: "who", text: "Jonah was a prophet of " +
+    "Israel, and his father\u2019s name was Amittai. His " +
+    "story is told in the Book of Jonah." },
+  job: { kind: "who", text: "Job lived in the land of Uz. " +
+    "He went through very hard trials and still held on " +
+    "to God." },
+  esther: { kind: "who", text: "Esther was a queen, and a " +
+    "book of the Bible carries her name. Her " +
+    "father\u2019s name was Abihail." },
+  mordecai: { kind: "who", text: "Mordecai lived in Susa, " +
+    "the great city of Persia. He was from the tribe of " +
+    "Benjamin." },
+  haman: { kind: "who", text: "Haman was the top helper of " +
+    "King Ahasuerus of Persia. He made a cruel plan " +
+    "against Mordecai." },
+  nehemiah: { kind: "who", text: "Nehemiah\u2019s family " +
+    "belonged to Jerusalem. He served as cup-bearer in " +
+    "the king\u2019s palace at Shushan." },
+  ezra: { kind: "who", text: "Ezra was a scribe who led " +
+    "God\u2019s people back from Babylon to Jerusalem. A " +
+    "book of the Bible carries his name." },
+  hezekiah: { kind: "who", text: "Hezekiah was a king of " +
+    "Judah who reigned for twenty-nine years. Easton " +
+    "calls him a great and good king." },
+  josiah: { kind: "who", text: "Josiah became king of " +
+    "Judah when he was only eight years old. He did what " +
+    "was right in the sight of the Lord." },
+  ahab: { kind: "who", text: "Ahab was a king of Israel, " +
+    "and Jezebel was his wife. The prophet Elijah warned " +
+    "him about his wickedness." },
+  nebuchadnezzar: { kind: "who", text: "Nebuchadnezzar was " +
+    "the greatest king of Babylon. He was the son of " +
+    "Nabopolassar." },
+  cyrus: { kind: "who", text: "Cyrus was the king of Persia " +
+    "who conquered Babylon. He set God\u2019s people free " +
+    "to go home." },
+  gabriel: { kind: "who", head: "Who is Gabriel?", text:
+    "Gabriel is an angel who stands in the presence of " +
+    "God. He announced the births of John the Baptist " +
+    "and of Jesus." },
+  michael: { kind: "who", head: "Who is Michael?", text:
+    "Michael is one of the chief angels. Easton says he " +
+    "had special care of Israel." },
+  pharaoh: { kind: "who", head: "Who is Pharaoh?", text:
+    "Pharaoh was the title of Egypt\u2019s kings. It was " +
+    "not just one man\u2019s name." },
+  jesus: { kind: "who", head: "Who is Jesus?", text:
+    "Jesus is our Lord, and he is called Jesus of " +
+    "Nazareth. His name is the Greek form of the name " +
+    "Joshua." },
+  mary: { kind: "who", story: false, text: "Mary was the " +
+    "mother of Jesus and the wife of Joseph. Other women " +
+    "in the Bible were also named Mary, so ask together " +
+    "which Mary this verse means." },
+  peter: { kind: "who", text: "Peter was first called " +
+    "Simon, and Andrew was his brother. He was a " +
+    "fisherman from Bethsaida, by the Sea of Galilee." },
+  andrew: { kind: "who", text: "Andrew was Simon " +
+    "Peter\u2019s brother and one of Jesus\u2019 apostles. " +
+    "He was the first to follow Jesus, and he brought " +
+    "Peter to him." },
+  philip: { kind: "who", story: false, text: "Philip was " +
+    "one of the twelve apostles, from Bethsaida. He " +
+    "brought Nathanael to Jesus \u2014 ask together if " +
+    "this verse means Philip the apostle or another " +
+    "Philip." },
+  thomas: { kind: "who", text: "Thomas was one of the " +
+    "twelve apostles. He was also called Didymus, which " +
+    "means twin." },
+  matthew: { kind: "who", text: "Matthew collected taxes " +
+    "at Capernaum. Jesus said, \u201cFollow me,\u201d and " +
+    "Matthew became his disciple." },
+  mark: { kind: "who", text: "Mark was also called John, " +
+    "and Barnabas was his cousin. He probably grew up " +
+    "in Jerusalem, where his mother lived." },
+  luke: { kind: "who", text: "Luke was an evangelist who " +
+    "traveled with Paul. Easton says he was probably a " +
+    "doctor." },
+  paul: { kind: "who", text: "Paul was also called Saul. " +
+    "He came from Tarsus, the chief city of Cilicia." },
+  barnabas: { kind: "who", text: "Barnabas was a good man " +
+    "from the island of Cyprus. He was a teacher in the " +
+    "church at Antioch." },
+  timothy: { kind: "who", text: "Timothy was a young " +
+    "disciple who traveled with Paul. His mother Eunice " +
+    "and grandmother Lois were remembered for their " +
+    "strong faith." },
+  stephen: { kind: "who", text: "Stephen was one of seven " +
+    "helpers chosen to serve, and he preached the good " +
+    "news. Easton calls him the first Christian martyr." },
+  martha: { kind: "who", text: "Martha lived in Bethany " +
+    "with her brother Lazarus and her sister Mary. She " +
+    "was busy and eager to help Jesus." },
+  lazarus: { kind: "who", text: "Lazarus of Bethany was " +
+    "the brother of Mary and Martha. Jesus raised him " +
+    "from the dead after four days in the tomb." },
+  zacchaeus: { kind: "who", text: "Zacchaeus collected " +
+    "taxes in Jericho, and he was a rich man. Because he " +
+    "was short, he climbed a tree to see Jesus." },
+  judas: { kind: "who", text: "Judas Iscariot was one of " +
+    "Jesus\u2019 apostles. He betrayed Jesus." },
+  eden: { kind: "where", text: "Eden was the garden where " +
+    "Adam and Eve first lived." },
+  bethel: { kind: "where", text: "Bethel means house of " +
+    "God. It was a place about ten miles north of " +
+    "Jerusalem, first called Luz." },
+  egypt: { kind: "where", text: "Egypt is the land of the " +
+    "Nile River and the pyramids. Easton calls it the " +
+    "oldest kingdom we have records of." },
+  canaan: { kind: "where", text: "Canaan was a land by " +
+    "the sea near Sidon. It was named after Canaan, " +
+    "Ham\u2019s son." },
+  sodom: { kind: "where", text: "Sodom was a city that was " +
+    "destroyed because of its people\u2019s wickedness." },
+  sinai: { kind: "where", text: "Sinai, also called Horeb, " +
+    "is a mountain land. God\u2019s people camped there " +
+    "for about a year after the Exodus." },
+  jordan: { kind: "where", text: "The Jordan is the chief " +
+    "river of the land. It flows from north to south, " +
+    "down to the Dead Sea." },
+  jericho: { kind: "where", text: "Jericho was a walled " +
+    "city among palm trees near the Jordan River." },
+  jerusalem: { kind: "where", text: "Jerusalem is called " +
+    "the city of God and the holy city. It was built on " +
+    "the mountains Zion and Moriah." },
+  bethlehem: { kind: "where", text: "Bethlehem was a city " +
+    "in the hills of Judah, and its name means house of " +
+    "bread. It was called the city of David." },
+  galilee: { kind: "where", text: "Galilee was hilly land " +
+    "among the mountains of Naphtali. It was also called " +
+    "Galilee of the Gentiles." },
+  bethany: { kind: "where", text: "Bethany was a village " +
+    "about two miles east of Jerusalem. Lazarus and his " +
+    "sisters lived there." },
+  capernaum: { kind: "where", text: "Capernaum was a city " +
+    "in Galilee. Jesus made it his own city for a while." },
+  samaria: { kind: "where", text: "Samaria was a city King " +
+    "Omri built on a hill. It became the capital of his " +
+    "kingdom." },
+  damascus: { kind: "where", text: "Damascus was the " +
+    "capital city of Syria, far north of Jerusalem. It " +
+    "is a very ancient city." },
+  babylon: { kind: "where", text: "Babylon was a city on " +
+    "the Euphrates River. Its name means the gate of " +
+    "God." },
+  assyria: { kind: "where", text: "Assyria was a mountain " +
+    "country along the Tigris River, north of Babylonia." },
+  persia: { kind: "where", text: "Persia was a very large " +
+    "ancient empire." },
+  moab: { kind: "where", text: "Moab was land east of the " +
+    "Jordan River and the Dead Sea. The people who lived " +
+    "there were also called Moab." },
+  edom: { kind: "where", text: "Edom was Esau\u2019s land. " +
+    "It was a mountain land, also called Seir." },
+  tyre: { kind: "where", text: "Tyre was an old Phoenician " +
+    "trading city. Goods from all over the world were " +
+    "gathered there." },
+  gaza: { kind: "where", text: "Gaza was an old city on " +
+    "the shore of the Mediterranean Sea. Much trade with " +
+    "Egypt passed through it." },
+  hebron: { kind: "where", text: "Hebron was one of the " +
+    "oldest cities in the world. It stood between " +
+    "Jerusalem and Beersheba." },
+  shechem: { kind: "where", text: "Shechem was a city in " +
+    "Samaria, between two mountains. Abraham built his " +
+    "first altar in the promised land there \u2014 a man " +
+    "was also named Shechem, so ask together which one " +
+    "this verse means." },
+  zion: { kind: "where", text: "Zion was a hill in " +
+    "Jerusalem. When David took it, it became called " +
+    "the city of David." },
+  moriah: { kind: "where", text: "Easton says Moriah was " +
+    "probably a hill in Jerusalem, where Solomon built " +
+    "the temple. Abraham went to the land of Moriah to " +
+    "offer Isaac." },
+  carmel: { kind: "where", text: "Carmel was a line of " +
+    "hills reaching to the sea." },
+  lebanon: { kind: "where", text: "Lebanon is a high " +
+    "mountain range in Syria. Its name means white." },
+  euphrates: { kind: "where", text: "The Euphrates is a " +
+    "great river. It is one of the rivers named at the " +
+    "beginning, in Genesis." },
+  antioch: { kind: "where", text: "Antioch was a great " +
+    "city in Syria. Jesus\u2019 followers were first " +
+    "called Christians there." },
+  corinth: { kind: "where", text: "Corinth was a Greek " +
+    "city west of Athens." },
+  ephesus: { kind: "where", text: "Ephesus was a great " +
+    "city in Asia Minor. It had a famous temple of " +
+    "Diana." },
+  rome: { kind: "where", text: "Rome was the most famous " +
+    "city in the world in Jesus\u2019 time. Very many " +
+    "people from many nations lived there." },
+  athens: { kind: "where", text: "Athens was a famous " +
+    "Greek city. Paul visited it on his travels." },
+  philippi: { kind: "where", text: "Philippi was a city " +
+    "in Macedonia. It became a Roman colony, a town of " +
+    "Roman soldiers." },
+  judea: { kind: "where", text: "Judea was the southern " +
+    "part of the land west of the Jordan River." },
+  golgotha: { kind: "where", text: "Golgotha was the place " +
+    "where Jesus was crucified. Its name means place " +
+    "of a skull." },
+  gethsemane: { kind: "where", text: "Gethsemane was an " +
+    "olive garden at the foot of the Mount of Olives. " +
+    "Jesus often went there with his disciples." },
+  caesarea: { kind: "where", text: "Caesarea by the sea " +
+    "was a city on the shore of the Mediterranean. King " +
+    "Herod built it and named it after Caesar." },
+  joppa: { kind: "where", text: "Joppa was a seaport town " +
+    "of Judea. Jonah took a ship from there." },
+  tarsus: { kind: "where", text: "Tarsus was the chief " +
+    "city of Cilicia. It was Paul\u2019s home city." },
+  cyprus: { kind: "where", text: "Cyprus is a large island " +
+    "in the Mediterranean Sea." },
+  crete: { kind: "where", text: "Crete is a large island " +
+    "in the Mediterranean Sea." },
+  patmos: { kind: "where", text: "Patmos is a small rocky " +
+    "island. John was sent there, and there he received " +
+    "the Revelation." }
+};
+function kidWhoWhereFor(label, strongs) {
+  const info = KID_WHO_WHERE[dictNormalize(label)];
+  if (!info) return null;
+  /* A gated name shows its card only where the entry
+     truly is that man (Hebrew Joseph, Hebrew Saul);
+     an untraced tap cannot tell, so it shows none. */
+  if (info.only && (!strongs ||
+      String(strongs).charAt(0) !== info.only)) return null;
+  return info;
+}
+function appendKidWhoWhere(parent, label, forms, strongs) {
+  const info = kidWhoWhereFor(label, strongs);
+  if (!info) return false;
+  const slot = document.createElement("div");
+  slot.className = "kid-who-where-slot";
+  parent.appendChild(slot);
+  ensureDictEntry("easton", label, forms).then(hit => {
+    /* Honest gate: the card stands only where Easton
+       truly carries this headword — a near miss or a
+       failed load shows nothing, never a guess. */
+    if (!hit || hit.key !== dictNormalize(label)) return;
+    const card = document.createElement("div");
+    card.className = "kid-card kid-who-where-card";
+    const head = document.createElement("h3");
+    head.className = "kid-card-head kid-who-where-head";
+    head.textContent = info.head ||
+      (info.kind === "who" ? "Who was " : "Where is ") +
+      label + "?";
+    const body = document.createElement("p");
+    body.className = "kid-who-where-text";
+    body.textContent = info.text;
+    const note = document.createElement("p");
+    note.className = "kid-card-note kid-who-where-label";
+    note.textContent = "Background help from Easton\u2019s " +
+      "Bible Dictionary (1897), shortened into kid words. " +
+      "Not Scripture.";
+    card.append(head, body, note);
+    slot.appendChild(card);
+    if (info.story === false) return;
+    /* Story road: only where a story title truly names
+       this person or place; the tap reads that story
+       in the Bible itself. */
+    ensureShardData("data/kid-stories.js", "RADAR_KID_STORIES")
+      .then(stories => {
+        const name = dictNormalize(label)
+          .replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        const re = new RegExp("\\b" + name + "\\b", "i");
+        const st = (Array.isArray(stories) ? stories : [])
+          .find(s => s && s.t && re.test(s.t) &&
+            (s.g || []).length);
+        if (!st) return;
+        const range = st.g[0];
+        const btn = chipButton(
+          "Story road \u2014 read \u201c" + st.t + "\u201d (" +
+            st.r + ") in the Bible",
+          "Read the story \u201c" + st.t + "\u201d in the " +
+            "Bible at " + BOOKMETA[range[0]].name +
+            " chapter " + range[1],
+          () => refJump([range[0], range[1], 1]),
+          "chip kid-who-where-story");
+        card.appendChild(btn);
+      }).catch(() => {});
+  }).catch(() => {});
+  return true;
+}
+/* Kid digging v100: an untraced Kid word gets the
+   first-mention road where the word index honestly
+   holds one — star line and See that verse, the
+   same quiet shape as a traced Kid dive. No badge,
+   no count, no search machinery. */
+function appendKidFirstRoad(parent, word) {
+  const slot = document.createElement("div");
+  slot.className = "kid-first-road-slot";
+  parent.appendChild(slot);
+  ensureWordIndex().then(() => {
+    const wi = wordIndex && wordIndex[base(word)];
+    if (!wi) return;
+    const ref = [wi[1], wi[2], wi[3]];
+    const story = document.createElement("p");
+    story.className = "kid-story";
+    story.textContent = "\u2605 This word first shows up " +
+      "at " + refText(ref) + ".";
+    const preview = firstMentionPreview(ref, [word]);
+    preview.classList.add("hidden");
+    const seeBtn = chipButton("See that verse",
+      "See the first verse this word shows up in, " +
+        refText(ref),
+      () => {
+        const open = preview.classList.toggle("hidden") === false;
+        seeBtn.textContent = open ? "Hide that verse" :
+          "See that verse";
+        seeBtn.setAttribute("aria-expanded",
+          open ? "true" : "false");
+      });
+    seeBtn.setAttribute("aria-expanded", "false");
+    slot.append(story, seeBtn, preview);
+  }).catch(() => {});
+}
 const TSK_SHARDS = [
   { suffix: "ot1", lo: 0, hi: 16 }, { suffix: "ot2", lo: 17, hi: 38 },
   { suffix: "nt1", lo: 39, hi: 51 }, { suffix: "nt2", lo: 52, hi: 65 }
@@ -8327,6 +8809,13 @@ function renderEntry(e) {
       meaning: e.meaning, forms: e.forms, strongs: e.strongs
     });
     els.panelBody.append(h, orig, kidBlock);
+    /* Kid digging v100: Who/Where card for a person
+       or place name, Easton-gated inside; key words
+       that merely share a name's spelling get none. */
+    if (e.kind === "name") {
+      appendKidWhoWhere(els.panelBody, e.label, e.forms,
+        e.strongs);
+    }
     if (e.first) {
       const story = document.createElement("p");
       story.className = "kid-story";
@@ -8504,14 +8993,31 @@ function renderPlainWord(word) {
   p.className = "meaning";
   /* Dive modes v68: Kid hears the same honesty in
      smaller words — not traced yet, never guessed. */
+  /* Kid digging v100: an untraced Kid word is a
+     grown-up word to ask about together — never
+     guessed, never dressed in adult machinery. */
   p.textContent = diveMode === "kid"
-    ? "We have not traced this word yet, so we will not guess what it means."
+    ? "This is a grown-up word \u2014 ask together. We " +
+      "have not traced it yet, so we will not guess " +
+      "what it means."
     : "This word is not in the traced set yet, so no meaning is shown — never guessed.";
   /* Kid gating v78: an untraced Kid dive carries no
      badge/count/search machinery — same calm shape as
-     a traced Kid dive, story card included. */
+     a traced Kid dive, story card included. Kid
+     digging v100 completes it: a Who/Where card
+     where the word is a person or place Easton
+     truly carries (a capital letter is the name
+     signal in the BSB text), the first-mention
+     road where the word index honestly holds
+     one, then the chapter story card. */
   if (diveMode === "kid") {
+    p.className = "meaning kid-grown-up";
     els.panelBody.append(h, p);
+    if (/^[A-Z]/.test(word)) {
+      appendKidWhoWhere(els.panelBody, bareForm(word),
+        [word], null);
+    }
+    appendKidFirstRoad(els.panelBody, word);
     appendKidStory(els.panelBody, studyOrigin);
     return;
   }
@@ -11994,7 +12500,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-kid-treasure-v99";
+const OFFLINE_CACHE = "radar-kid-digging-v100";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

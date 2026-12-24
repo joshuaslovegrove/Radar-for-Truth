@@ -1,10 +1,12 @@
-/* Radar for Truth — offline cache, kid treasure v99
+/* Radar for Truth — offline cache, kid digging v100
    (Joshua, Dec 24 2026, 2:40 PM: "Yes to all kid
-   digging," stage 2 of 3 — Word treasure and Verse
-   to carry on Study in Kid mode, Draw or tell in
-   the Kid Journal, and family trails a kid names.
-   No score, no streak. No new files; Download All
-   stays 126 files, about 25 MB.) */
+   digging," stage 3 of 3, the v100 gate — Who/Where
+   cards in Kid dives from Easton's Bible Dictionary
+   (1897) in kid words, labeled background not
+   Scripture, and untraced Kid words as grown-up
+   words to ask about together. No score, no streak.
+   No new files; Download All stays 126 files, about
+   25 MB. APK update on Joshua's word.) */
 /* Gentle engagement v84
    (Joshua, Dec 24 2026, 11:54 AM: dive modes in the
    Help menu, each with its own guided walk. No new
@@ -398,7 +400,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-kid-treasure-v99";
+const CACHE = "radar-kid-digging-v100";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest

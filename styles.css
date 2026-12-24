@@ -2223,6 +2223,19 @@ html[data-easy="on"] .listen-speed{gap:12px}
   border-radius:12px; background:var(--bg);
   color:var(--text)}
 .family-trail-help{margin:8px 0 0; line-height:1.55}
+/* Kid digging v100: Who/Where card in the Kid dive
+   sheet and the grown-up-word line for untraced
+   words. Quiet card, big story-road target (56px),
+   words carry the meaning — never color alone;
+   theme variables only, dark/light hold. */
+.kid-who-where-card{margin-top:16px}
+.kid-who-where-text{margin:8px 0 0; line-height:1.6;
+  font-size:1.1em}
+.kid-who-where-story{min-height:56px; padding:12px 20px;
+  margin-top:12px; font-size:1em; font-weight:bold;
+  line-height:1.4; text-align:left;
+  overflow-wrap:break-word}
+.kid-grown-up{line-height:1.6; font-size:1.1em}
 @media print{
   .kid-study-cards,.kid-draw-tell{display:none !important}
 }
