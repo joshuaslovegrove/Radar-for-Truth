@@ -1,4 +1,4 @@
-/* Radar for Truth — offline cache, guided walk v47
+/* Radar for Truth — offline cache, micro polish v48
    (Joshua, Dec 24 2026, ~5 AM: contextual learning —
    first-time whispers dismissed permanently by the action
    they teach, never shown to existing readers; How to Use
@@ -264,7 +264,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-guided-walk-v47";
+const CACHE = "radar-micro-polish-v48";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest

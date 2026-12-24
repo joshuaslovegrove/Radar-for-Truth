@@ -665,8 +665,24 @@ Library live in the household version.
     words) and Root picture (the root-fallacy guard) teach
     in context. No new files; Download All manifest stays
     95 files, about 14 MB.
-39. GitHub Pages live; test on a real phone
-40. Android wrapper (APK), signed, direct share
+39. Micro polish v48 (Dec 24, 2026, Joshua's spec: final
+    micro-polish): the Book & Chapter picker is the compact
+    grid only — the List | Grid toggle retires, a saved List
+    choice migrates to grid cleanly, search box and testament
+    pills stay at the top. One save verb app-wide: "Save to
+    Journal" on Doctrine lines and hinge words and on Topics
+    verses, matching the dive sheet; Doctrine saves still
+    route into the Daily check-in section of today's entry
+    and confirmations name the true destination. A Topics
+    verse save carries the Topic title, the full why note,
+    and the context note where one stands, beside the @verse
+    chip. The Personal Foundations intro is one sentence:
+    "Exact BSB verses with blanks\u2014type your try or tap Read
+    first to unlock the full passage." Reveal lock untouched.
+    No new files; Download All manifest stays 95 files,
+    about 14 MB.
+40. GitHub Pages live; test on a real phone
+41. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.

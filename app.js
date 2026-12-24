@@ -1,4 +1,17 @@
-/* Guided walk v47 (Joshua, Dec 24 2026, ~5 AM):
+/* Micro polish v48 (Joshua, Dec 24 2026, ~5 AM): final
+   micro-polish — the Book & Chapter picker is the compact
+   grid only (List | Grid toggle retired; a saved List choice
+   migrates to grid cleanly, search box + testament pills stay
+   at the top); the save verb is "Save to Journal" everywhere
+   (Doctrine lines/words and Topics verses match the dive
+   sheet; Doctrine saves still route into the Daily check-in
+   section of today's entry, confirmations name the true
+   destination); a Topics verse save carries the Topic title,
+   the full why note, and the context note where one stands,
+   beside the @verse chip; the Personal Foundations intro is
+   one sentence. No new files; Download All manifest stays
+   95 files, about 14 MB. */
+/* Guided walk v47
    contextual learning that stays out of the way — first-time
    whispers in Read and the dive sheet, dismissed permanently
    by the action they teach (or ✕) and never shown to existing
@@ -587,7 +600,6 @@ let planContext = null; /* {days, day} while reading a plan portion (v29) */
 const $ = id => document.getElementById(id);
 const els = {};
 ["placePillBtn","pickerPanel","pickerTitle","pickerBody",
- "pickerFormLabel","pickerFormList","pickerFormGrid",
  "pickerBack","pickerCancel","pickerFilterForm","pickerFilterInput","pickerFilterStatus","bookNote","overviewToggle","contextCard","chapterHeading","verses",
  "panel","panelBackdrop","panelBody","panelTrail","portionBar","journalRef","journalText",
  "journalList","journalStatus","themeToggle","studyMarksToggle","marksLegend","aaBtn","aaPopover","aaClose",
@@ -602,7 +614,7 @@ const els = {};
  "doctrineLines","doctrineWords","doctrineWordDetail",
  "checkinLines","checkinIntro","journalModeNote","journalModeCheckin",
  "journalTextLabel","journalSave","studyDashboard","studySubHead",
- "studySubTitle","studyBackBtn","pickerFormSwitch",
+ "studySubTitle","studyBackBtn",
  "checkinBridgeBtn","readWhisper","readWhisperDismiss","walkCoach","walkCoachText","walkCoachAction","walkExit","walkStart",
  "foundationsList","foundationsDetail","lemmaBody","topicsList"].forEach(id => { els[id] = $(id); });
 
@@ -1400,12 +1412,13 @@ els.returnBtn.addEventListener("click", () => {
    Replaces the native <select> picker. Plain buttons, big targets,
    current place marked with ✓ and words, never color alone.
    No option is ever disabled: all 66 books, every chapter.
-   List | Grid switch (v3, Joshua's ask): each step remembers its
-   own form on this device — books default to the Grid (v33,
-   pills/grids; a saved List choice still wins), chapters to the
-   Grid of numbers. A horizontal pill row filters All books /
-   Old Testament / New Testament. Selected form and filter carry
-   ✓, a thick border, and an underline; never color alone.
+   Compact grid only (v48, Joshua's final micro-polish: the
+   List | Grid toggle retires — books and chapter numbers both
+   show as the grid; a saved List choice from earlier versions
+   migrates to grid cleanly and is simply no longer read).
+   A horizontal pill row filters All books / Old Testament /
+   New Testament; the selected pill carries ✓, a thick border,
+   and an underline; never color alone.
    Header pill v35: the two old Book/Chapter buttons become one
    pill naming the place ("Genesis 1 ▾"); the picker gains a
    type-to-filter box (name/abbreviation narrows the books as
@@ -1415,31 +1428,6 @@ let pickerStep = "books"; /* "books" | "chapters" */
 let pickerChapterBook = 0; /* book whose chapters are showing */
 let pickerFilter = "all"; /* "all" | "OT" | "NT" (v33 pill row) */
 let pickerQuery = ""; /* type-to-filter text (v35) */
-const pickerForms = {
-  books: store.get("pickerBookForm", "grid") === "list" ? "list" : "grid",
-  chapters: store.get("pickerChapterForm", "grid") === "list" ? "list" : "grid"
-};
-function updateFormSwitch() {
-  const form = pickerForms[pickerStep];
-  els.pickerFormLabel.textContent =
-    (pickerStep === "books" ? "Books" : "Chapters") + " shown as:";
-  [["pickerFormList", "list", "List"], ["pickerFormGrid", "grid", "Grid"]].forEach(([id, value, word]) => {
-    const btn = els[id];
-    const selected = form === value;
-    btn.textContent = (selected ? "✓ " : "") + word;
-    btn.classList.toggle("selected", selected);
-    btn.setAttribute("aria-pressed", selected ? "true" : "false");
-    btn.setAttribute("aria-label", word + " form" + (selected ? " (in use)" : ""));
-  });
-}
-function setPickerForm(form) {
-  pickerForms[pickerStep] = form;
-  store.set(pickerStep === "books" ? "pickerBookForm" : "pickerChapterForm", form);
-  if (pickerStep === "books") openBookPicker();
-  else openChapterPicker(pickerChapterBook);
-}
-els.pickerFormList.addEventListener("click", () => setPickerForm("list"));
-els.pickerFormGrid.addEventListener("click", () => setPickerForm("grid"));
 function updatePickerLabels() {
   const meta = BOOKMETA[bookIdx];
   els.placePillBtn.textContent = meta.name + " " + chapter + " ▾";
@@ -1504,12 +1492,11 @@ function pickButton(label, aria, isCurrent, onTap) {
 }
 function openBookPicker(keepScroll) {
   pickerStep = "books";
-  const form = pickerForms.books;
   els.pickerTitle.textContent = "Choose a book";
   els.pickerBack.classList.add("hidden");
   els.pickerBody.innerHTML = "";
   els.pickerBody.dataset.step = "books";
-  els.pickerBody.dataset.form = form;
+  els.pickerBody.dataset.form = "grid";
   /* Testament filter pills (v33): one horizontal row that
      scrolls sideways; selected pill carries ✓ + words. */
   const filterRow = document.createElement("div");
@@ -1534,9 +1521,6 @@ function openBookPicker(keepScroll) {
       });
       filterRow.appendChild(pill);
     });
-  /* Minimal screens v39: List|Grid rides in the same compact
-     filter row as the testament pills; grid center stage. */
-  if (els.pickerFormSwitch) filterRow.appendChild(els.pickerFormSwitch);
   els.pickerBody.appendChild(filterRow);
   const matches = pickerMatches();
   els.pickerFilterStatus.textContent = pickerStatusText(matches);
@@ -1555,7 +1539,7 @@ function openBookPicker(keepScroll) {
     h.textContent = testament === "OT" ? "Old Testament" : "New Testament";
     els.pickerBody.appendChild(h);
     const box = document.createElement("div");
-    box.className = (form === "grid" ? "picker-grid" : "picker-list") + " books";
+    box.className = "picker-grid books";
     BOOKMETA.forEach((meta, i) => {
       if (meta.testament !== testament || !matches.includes(i)) return;
       box.appendChild(pickButton(
@@ -1565,13 +1549,11 @@ function openBookPicker(keepScroll) {
     });
     els.pickerBody.appendChild(box);
   });
-  updateFormSwitch();
   openPicker(keepScroll);
 }
 function openChapterPicker(b) {
   pickerStep = "chapters";
   pickerChapterBook = b;
-  const form = pickerForms.chapters;
   const meta = BOOKMETA[b];
   els.pickerTitle.textContent = "Choose a chapter — " + meta.name;
   els.pickerFilterStatus.textContent =
@@ -1580,22 +1562,17 @@ function openChapterPicker(b) {
   els.pickerBack.classList.remove("hidden");
   els.pickerBody.innerHTML = "";
   els.pickerBody.dataset.step = "chapters";
-  els.pickerBody.dataset.form = form;
-  const filterRow = document.createElement("div");
-  filterRow.className = "pill-row picker-filter";
-  if (els.pickerFormSwitch) filterRow.appendChild(els.pickerFormSwitch);
-  els.pickerBody.appendChild(filterRow);
+  els.pickerBody.dataset.form = "grid";
   const box = document.createElement("div");
-  box.className = (form === "grid" ? "picker-grid" : "picker-list") + " chapters";
+  box.className = "picker-grid chapters";
   for (let i = 1; i <= meta.chapters; i++) {
     box.appendChild(pickButton(
-      form === "list" ? "Chapter " + i : String(i),
+      String(i),
       meta.name + " chapter " + i,
       b === bookIdx && i === chapter,
       () => { closePicker(); planContext = null; goTo(b, i, 1, { scrollTop: true }); }));
   }
   els.pickerBody.appendChild(box);
-  updateFormSwitch();
   openPicker();
 }
 els.placePillBtn.addEventListener("click", () => {
@@ -2064,7 +2041,10 @@ const REF_FORM_INDEX = {};
 BOOKMETA.forEach((b, i) => {
   REF_FORM_INDEX[b.name.toLowerCase().replace(/\s+/g, "")] = i;
 });
-REF_FORM_INDEX["psalm"] = BOOKMETA.findIndex(b => b.name === "Psalms");
+/* Micro polish v48 fix: the book's name is "Psalm", so the
+   old "Psalms" lookup stored -1 and "@Psalm 55:22" saved
+   from Topics never became a tappable chip. */
+REF_FORM_INDEX["psalm"] = BOOKMETA.findIndex(b => b.name === "Psalm");
 REF_FORM_INDEX["psalms"] = REF_FORM_INDEX["psalm"];
 Object.entries(ABBREV).forEach(([abbr, name]) => {
   REF_FORM_INDEX[abbr] = BOOKMETA.findIndex(b => b.name === name);
@@ -2280,14 +2260,18 @@ function bridgeRow(label, aria, confirm, confirmAgain, action) {
 }
 function journalBridgeRow(label, aria, lineFn) {
   return bridgeRow(label, aria,
-    "Jotted in today's journal ✓",
-    "Jotted again in today's journal ✓",
+    "Saved in today's journal ✓",
+    "Saved again in today's journal ✓",
     () => jotToJournal(lineFn()));
 }
+/* Micro polish v48: one save verb app-wide — "Save to
+   Journal" here too; routing is unchanged, Doctrine saves
+   still land in the Daily check-in section of today's entry,
+   and the confirmation names that destination true. */
 function checkinBridgeRow(aria, lineFn) {
-  return bridgeRow("Jot in check-in", aria,
-    "Jotted in today's check-in in your Journal ✓",
-    "Jotted again in today's check-in in your Journal ✓",
+  return bridgeRow("Save to Journal", aria,
+    "Saved in today's check-in in your Journal ✓",
+    "Saved again in today's check-in in your Journal ✓",
     () => jotToCheckin(lineFn()));
 }
 
@@ -4854,7 +4838,7 @@ function renderDoctrineLines() {
     div.appendChild(pillRow);
     /* Check-in bridge (v21): one tap, today's check-in note. */
     div.appendChild(checkinBridgeRow(
-      "Jot this doctrine line into today's check-in in your Journal",
+      "Save this doctrine line to today's check-in in your Journal",
       () => "@" + doctrineRefLabel(item.anchors[0]) + " — " + item.line +
         ": " + plainShort(item.explain)));
     item.anchors.forEach(ref => {
@@ -4939,7 +4923,7 @@ function openDoctrineWord(word, scroll, keepGridFolded) {
     { label: item.word }, "Study — the word " + word, backToWord);
   const numbers = parseStrongsNumbers(item.root);
   const jot = checkinBridgeRow(
-    "Jot this word into today's check-in in your Journal",
+    "Save this word to today's check-in in your Journal",
     () => "@" + doctrineRefLabel(item.first) + " — " + item.word +
       (numbers.length ? " (" + numbers.join(", ") + ")" : "") +
       ": " + plainShort(item.def));
@@ -5045,11 +5029,15 @@ function topicVerseCard(topic, ref) {
     });
   });
   div.appendChild(read);
-  div.appendChild(journalBridgeRow("Jot in Journal",
-    "Jot " + label + " from Topics — " + topic.name +
-      " into today's journal",
-    () => "@" + label + " — " + topic.name + ": " +
-      plainShort(ref.why)));
+  /* Micro polish v48: "Save to Journal" like the dive sheet,
+     and the saved line carries the Topic title, the full
+     why note, and the context note where one stands, beside
+     the @verse chip. Append-only; chip round-trips. */
+  div.appendChild(journalBridgeRow("Save to Journal",
+    "Save " + label + " from Topics — " + topic.name +
+      " to today's journal",
+    () => "@" + label + " — " + topic.name + ": " + ref.why +
+      (ref.context ? " Context: " + ref.context : "")));
   if (idx >= 0) {
     ensureBook(idx).then(() => {
       const data = window.RADAR_BOOKS[ref.book];
@@ -5918,7 +5906,7 @@ function setupBackup() {
    never by trusting a stored date alone: a browser may
    evict cache under storage pressure, and the button says
    so plainly. About 14 MB; Wi-Fi note in How to Use. */
-const OFFLINE_CACHE = "radar-guided-walk-v47";
+const OFFLINE_CACHE = "radar-micro-polish-v48";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
