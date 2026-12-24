@@ -1,3 +1,8 @@
+/* Quiet reliability v86 (Joshua, Dec 24 2026, 2:07 PM:
+   backup reminder after 10+ unbacked-up updates, quiet
+   offline cache status line, invisible keyboard
+   shortcuts, plain-language Help copy. No new files;
+   Download All stays 126 files, about 25 MB.) */
 /* Smooth deep dive v85 (Joshua, Dec 24 2026, 1:58 PM:
    drag handle + real swipe-down dismiss, 240ms ease-out
    sheet entry/exit with backdrop fade, Prev/Next word
@@ -1029,12 +1034,105 @@ function ensureWordIndex() {
 }
 
 /* ---------- state ---------- */
+/* Quiet reliability v86: count real activity since the
+   last .json backup — new or grown journal entries,
+   plan check-marks added, Foundation answers added —
+   by diffing the three stores at write time, so every
+   road in counts and deletions never do. The counter
+   rides radar.* storage, so the backup carries it;
+   Export (.json) resets it. Existing readers start at
+   zero: only new activity counts, nothing retroactive. */
+function unbackedCount() {
+  try {
+    const v = JSON.parse(
+      localStorage.getItem("radar.unbackedChanges") || "0");
+    return typeof v === "number" && v > 0 ? Math.floor(v) : 0;
+  } catch (e) { return 0; }
+}
+function setUnbacked(n) {
+  try {
+    localStorage.setItem("radar.unbackedChanges",
+      JSON.stringify(Math.max(0, Math.floor(n))));
+  } catch (e) {}
+  if (typeof paintBackupReminder === "function") {
+    paintBackupReminder();
+  }
+}
+function journalGrowth(oldV, newV) {
+  if (!Array.isArray(newV)) return 0;
+  const old = Array.isArray(oldV) ? oldV : [];
+  const key = e => String(e && e.id != null ? e.id
+    : (e && e.date) || "");
+  const size = e => String((e && e.text) || "").length +
+    String((e && e.checkin) || "").length +
+    (e && Array.isArray(e.trails) ? e.trails.length : 0);
+  const before = new Map(old.map(e => [key(e), size(e)]));
+  let added = 0;
+  for (const e of newV) {
+    if (!before.has(key(e))) added++;
+    else if (size(e) > before.get(key(e))) added++;
+  }
+  return added;
+}
+function planGrowth(oldV, newV) {
+  const total = v => {
+    let n = 0;
+    if (v && v.plans) {
+      Object.values(v.plans).forEach(rec => {
+        if (rec && Array.isArray(rec.done)) n += rec.done.length;
+      });
+    }
+    return n;
+  };
+  return Math.max(0, total(newV) - total(oldV));
+}
+function foundationsGrowth(oldV, newV) {
+  const total = v => {
+    let n = 0;
+    if (v && typeof v === "object") {
+      Object.values(v).forEach(rec => {
+        if (!rec) return;
+        if (rec.q) {
+          Object.values(rec.q).forEach(q => {
+            if (q && Array.isArray(q.t)) {
+              q.t.forEach(t => {
+                if (String(t || "").trim()) n++;
+              });
+            }
+          });
+        }
+        if (rec.reflect) {
+          Object.values(rec.reflect).forEach(r => {
+            if (r && r.saved) n++;
+          });
+        }
+      });
+    }
+    return n;
+  };
+  return Math.max(0, total(newV) - total(oldV));
+}
 const store = {
   get(k, fallback) {
     try { const v = localStorage.getItem("radar." + k); return v === null ? fallback : JSON.parse(v); }
     catch (e) { return fallback; }
   },
-  set(k, v) { try { localStorage.setItem("radar." + k, JSON.stringify(v)); } catch (e) {} }
+  set(k, v) {
+    let added = 0;
+    if (k === "journal" || k === "plans" ||
+        k === "foundations") {
+      let oldV = null;
+      try {
+        const raw = localStorage.getItem("radar." + k);
+        oldV = raw === null ? null : JSON.parse(raw);
+      } catch (e) { oldV = null; }
+      added = k === "journal" ? journalGrowth(oldV, v)
+        : k === "plans" ? planGrowth(oldV, v)
+        : foundationsGrowth(oldV, v);
+    }
+    try { localStorage.setItem("radar." + k, JSON.stringify(v)); } catch (e) {}
+    if (added > 0) setUnbacked(unbackedCount() + added);
+  }
 };
 /* Guided walk v47: first-time whispers. Existing readers are
    detected before this build writes anything: any saved
@@ -1566,11 +1664,19 @@ document.addEventListener("keydown", e => {
   const t = e.target;
   if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" ||
       t.tagName === "SELECT" || t.isContentEditable)) return;
-  if ($("view-read").classList.contains("hidden")) return;
-  if (!els.panel.classList.contains("hidden")) return;
   if (!els.pickerPanel.classList.contains("hidden")) return;
-  e.preventDefault();
   const delta = e.key === "ArrowRight" ? 1 : -1;
+  /* Quiet reliability v86: with the deep-dive sheet
+     open, arrows step word by word across the verse
+     (same road as the Prev/Next controls); otherwise
+     they turn pages or chapters as before. */
+  if (!els.panel.classList.contains("hidden")) {
+    e.preventDefault();
+    stepWord(delta);
+    return;
+  }
+  if ($("view-read").classList.contains("hidden")) return;
+  e.preventDefault();
   if (readingMode === "pages") turnPage(delta);
   else stepChapter(delta);
 });
@@ -1711,12 +1817,9 @@ document.addEventListener("click", e => {
     setAaOpen(false);
   }
 });
-document.addEventListener("keydown", e => {
-  if (e.key === "Escape" && !els.aaPopover.classList.contains("hidden")) {
-    setAaOpen(false);
-    els.aaBtn.focus();
-  }
-});
+/* Quiet reliability v86: Escape lives in the one
+   keyboard-shortcuts handler near the start section,
+   topmost surface first — never two closes at once. */
 
 /* Sticky header v30: auto-hide on scroll. The header is
    sticky in CSS; here a deliberate scroll down (48px in one
@@ -4374,9 +4477,7 @@ document.addEventListener("click", ev => {
 window.addEventListener("scroll", () => {
   if (versePillEl) closeVersePill();
 }, { passive: true });
-document.addEventListener("keydown", ev => {
-  if (ev.key === "Escape" && versePillEl) closeVersePill();
-});
+/* Escape: central handler (quiet reliability v86). */
 
 /* Inline peek card: full exact BSB text where the
    reader already stands; Open in Read is the only
@@ -5247,9 +5348,7 @@ $("panelBack").addEventListener("click", () => {
   window.addEventListener("pointerup", end);
   window.addEventListener("pointercancel", end);
 })();
-document.addEventListener("keydown", e => {
-  if (e.key === "Escape" && !els.panel.classList.contains("hidden")) closeSheetKeepPlace();
-});
+/* Escape: central handler (quiet reliability v86). */
 
 function nodeLabel(node) {
   return node.type === "entry" ? byId[node.id].label : node.word;
@@ -10131,6 +10230,13 @@ function validateBackupData(data) {
       typeof data.offlineDownloadedAt !== "string") {
     return bad("settings");
   }
+  /* Quiet reliability v86: backup-reminder counter
+     rides the backup, validated like every setting. */
+  for (const k of ["unbackedChanges",
+      "backupReminderDismissedAt"]) {
+    if (k in data && (typeof data[k] !== "number" ||
+        data[k] < 0)) return bad("settings");
+  }
   if ("hints" in data && !plain(data.hints)) return bad("settings");
   /* Seamless journal v55: drafts and prompt state ride in
      the backup like every other setting — validated with
@@ -10173,9 +10279,44 @@ function validateBackupData(data) {
   return null;
 }
 let pendingImport = null;
+/* Quiet reliability v86: the reminder shows only at
+   10+ unbacked-up updates. Dismissing rests it until
+   10 more accumulate — quiet, never nagging. */
+function paintBackupReminder() {
+  const box = document.getElementById("backupReminder");
+  if (!box) return;
+  const n = unbackedCount();
+  const dismissedAt =
+    store.get("backupReminderDismissedAt", 0) || 0;
+  const show = n >= 10 && n - dismissedAt >= 10;
+  box.classList.toggle("hidden", !show);
+  if (show) {
+    document.getElementById("backupReminderText")
+      .textContent = "You've added " + n +
+        " updates since your last backup ·";
+  }
+}
+function resetUnbacked() {
+  store.set("backupReminderDismissedAt", 0);
+  setUnbacked(0);
+}
 function setupBackup() {
   const head = $("backupFoldHead"), body = $("backupFoldBody");
   if (!head || !body) return;
+  paintBackupReminder();
+  const reminderExport = $("backupReminderExport");
+  if (reminderExport) {
+    reminderExport.addEventListener("click", () =>
+      $("exportBackupBtn").click());
+  }
+  const reminderDismiss = $("backupReminderDismiss");
+  if (reminderDismiss) {
+    reminderDismiss.addEventListener("click", () => {
+      store.set("backupReminderDismissedAt",
+        unbackedCount());
+      paintBackupReminder();
+    });
+  }
   wireFold(head, body, "foldBackup", "backup", "Backup and export", false);
   const status = $("backupStatus");
   const say = msg => { status.textContent = msg; };
@@ -10183,6 +10324,7 @@ function setupBackup() {
   const journalName = () => "radar-for-truth-journal-" + todayStr() + ".md";
 
   $("exportBackupBtn").addEventListener("click", () => {
+    resetUnbacked(); /* v86: backup made, counter rests */
     const env = backupEnvelope();
     downloadTextFile(backupName(), JSON.stringify(env, null, 2),
       "application/json");
@@ -10203,7 +10345,10 @@ function setupBackup() {
     sb.addEventListener("click", () => {
       shareTextFile(backupName(),
         JSON.stringify(backupEnvelope(), null, 2), "application/json")
-        .then(() => say("Backup shared. Keep it somewhere safe."))
+        .then(() => {
+          resetUnbacked(); /* v86: shared backup counts too */
+          say("Backup shared. Keep it somewhere safe.");
+        })
         .catch(() => {});
     });
     sj.addEventListener("click", () => {
@@ -10331,7 +10476,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-smooth-dive-v85";
+const OFFLINE_CACHE = "radar-quiet-reliability-v86";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
@@ -10395,15 +10540,43 @@ function setupDownloadAll() {
     }
     return kept;
   }
+  /* Quiet reliability v86: one quiet line, true to the
+     cache — all 66 books only when every book file is
+     really kept; otherwise chapters caching as read
+     (the service worker's cache-first rule), with the
+     honest book count once some are kept. */
+  const cacheLine = $("offlineCacheLine");
+  async function paintCacheLine() {
+    if (!cacheLine) return;
+    if (!("caches" in window)) {
+      cacheLine.textContent = "";
+      return;
+    }
+    let books = 0;
+    for (const b of BOOKMETA) {
+      try {
+        if (await caches.match("data/books/" + b.slug + ".js",
+            { ignoreSearch: true })) books++;
+      } catch (e) {}
+    }
+    cacheLine.textContent = books >= BOOKMETA.length
+      ? "All 66 books cached offline ✓"
+      : books > 0
+        ? books + " of 66 books cached offline — " +
+          "chapters cache automatically as you read"
+        : "Chapters cache automatically as you read";
+  }
   async function paint() {
     if (running) return;
     if (!("caches" in window)) {
       btn.disabled = true;
       say("Keeping files for offline is not available in " +
         "this browser copy.");
+      paintCacheLine();
       return;
     }
     const kept = await keptCount();
+    paintCacheLine();
     if (kept >= total) {
       btn.textContent = "All downloaded ✓ — tap to re-check";
       const when = doneDate();
@@ -10504,6 +10677,65 @@ setupHowtoFolds();
 setupGuidedWalk();
 setupDownloadAll();
 setupBackup();
+/* Quiet reliability v86: invisible keyboard shortcuts
+   for desktop and tablet. Nothing shows on screen;
+   nothing hijacks typing. "/" opens Search and focuses
+   its input; Escape closes the topmost surface only
+   (verse pill, deep-dive sheet, Choose a book,
+   Settings, Help); Space toggles Listen only while
+   playback is active and focus is not on a button or
+   link, whose own Space activation always wins.
+   Arrows live in the reader handler above: word
+   stepping with the sheet open, chapters otherwise. */
+document.addEventListener("keydown", e => {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  const t = e.target;
+  const typing = t && (t.tagName === "INPUT" ||
+    t.tagName === "TEXTAREA" || t.tagName === "SELECT" ||
+    t.isContentEditable);
+  if (e.key === "Escape") {
+    if (versePillEl) { closeVersePill(); return; }
+    if (!els.panel.classList.contains("hidden")) {
+      closeSheetKeepPlace(); return;
+    }
+    if (!els.pickerPanel.classList.contains("hidden")) {
+      closePicker(); return;
+    }
+    if (!els.aaPopover.classList.contains("hidden")) {
+      setAaOpen(false);
+      els.aaBtn.focus();
+      return;
+    }
+    if (!$("view-howto").classList.contains("hidden") &&
+        helpReturnActive) {
+      els.returnBtn.click();
+    }
+    return;
+  }
+  if (typing) return;
+  if (e.key === "/") {
+    e.preventDefault();
+    if (!els.panel.classList.contains("hidden")) {
+      closeSheetKeepPlace();
+    }
+    if (!els.pickerPanel.classList.contains("hidden")) {
+      closePicker();
+    }
+    showView("search");
+    if (els.searchInput) els.searchInput.focus();
+    return;
+  }
+  if (e.key === " " || e.key === "Spacebar") {
+    if (listen.mode !== "playing" &&
+        listen.mode !== "paused") return;
+    if (t && (t.tagName === "BUTTON" || t.tagName === "A")) {
+      return; /* the focused control keeps its Space */
+    }
+    e.preventDefault();
+    if (listen.mode === "playing") pauseListen("manual");
+    else resumeListen();
+  }
+});
 setupDoctrineWordsFold();
 setupStudyFolds();
 setupPlanSettings();

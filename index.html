@@ -92,6 +92,10 @@
       <div class="offline-actions">
         <button id="downloadAllBtn" class="btn primary" type="button">Download All for Offline</button>
         <p id="downloadAllStatus" class="note" role="status"></p>
+        <!-- Quiet reliability v86 (Joshua, Dec 24 2026,
+             2:07 PM): one quiet cache status line, true
+             to what the cache really holds. -->
+        <p id="offlineCacheLine" class="note offline-cache-line" role="status"></p>
       </div>
       <!-- Install v82 (Joshua, Dec 24 2026, 1:28 PM):
            quiet guidance only, no banner. The button
@@ -111,6 +115,15 @@
           “Add to Home Screen.” Your place, journal, and
           settings carry over — same storage, nothing copied.</p>
       </details>
+      <!-- Quiet reliability v86: backup reminder stands
+           above the Backup and export fold so it is seen
+           in Settings even while the fold is closed; it
+           shows only after 10+ unbacked-up updates. -->
+      <div id="backupReminder" class="backup-reminder hidden">
+        <span id="backupReminderText"></span>
+        <button id="backupReminderExport" class="btn primary" type="button">Export (.json)</button>
+        <button id="backupReminderDismiss" class="btn" type="button" aria-label="Dismiss backup reminder">✕</button>
+      </div>
       <button id="backupFoldHead" class="fold-head" type="button"
         aria-controls="backupFoldBody"></button>
       <div id="backupFoldBody" class="fold-body hidden">
@@ -211,7 +224,7 @@
           only — context gives the meaning; debated roots are
           omitted or marked uncertain.</p>
       </div>
-        <p class="aa-version">Radar for Truth — smooth deep dive v85</p>
+        <p class="aa-version">Radar for Truth — quiet reliability v86</p>
       </details>
     </div>
   </div>
@@ -634,7 +647,7 @@
       <h3>Quick reference</h3>
       <ol class="quick-reference">
         <li>Tap any word for its Hebrew or Greek root. <strong>Deep dive mode</strong> — Kid, Light, or Heavy, switchable above or in <strong>Settings</strong> — sets how deep the dive goes; the BSB words never change. Tap <strong>▶ Listen</strong> to hear the chapter read aloud; tap a verse number to start there.</li>
-        <li>Save a word or trail to the Journal, or write a note right in the dive sheet or at a chapter's end; typed references like John 3:16 become tappable @ chips when you save.</li>
+        <li>Save a word or trail to the Journal, or write a note right in the dive sheet or at a chapter's end; typed references like John 3:16 become tappable verse links when you save.</li>
         <li>Search a word, phrase, reference, or Strong's number like H2617 to see every verse.</li>
         <li>Study holds Topics, plans, Doctrine, and Foundations; <strong>Settings</strong> holds display, offline download, backup, and sources.</li>
       </ol>

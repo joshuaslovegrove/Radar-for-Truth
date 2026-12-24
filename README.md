@@ -1314,8 +1314,24 @@ Library live in the household version.
     exclusive drawers with the v65 anchor preserved.
     Reduced motion stills it all. No new files;
     Download All stays 126 files, about 25 MB.
-77. GitHub Pages live; test on a real phone
-78. Android wrapper (APK), signed, direct share
+77. Quiet reliability v86 (Dec 24, 2026; Joshua 2:07 PM).
+    Backup reminder in Settings only after 10+ unbacked-up
+    updates (new/grown journal entries, plan check-marks,
+    Foundation answers counted by diff at write time;
+    Export (.json) or a shared backup resets it; dismiss
+    rests it until 10 more). One quiet offline cache line
+    true to the cache ("All 66 books cached offline ✓"
+    only when every book file is kept, otherwise chapters
+    caching as read with the honest book count). Invisible
+    keyboard shortcuts: "/" opens Search focused, Escape
+    closes the topmost surface only, arrows step words
+    with the sheet open or chapters otherwise, Space
+    toggles Listen while active — never while typing,
+    never stealing a focused button's Space. Help copy
+    says "tappable verse links". No new files; Download
+    All stays 126 files, about 25 MB.
+78. GitHub Pages live; test on a real phone
+79. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.
