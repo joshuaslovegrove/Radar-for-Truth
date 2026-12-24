@@ -233,6 +233,17 @@
    a typed reference ("John 3", "Ps 23:1") goes straight
    there with the same parsing as search. Book grid/list and
    chapter grid unchanged; ✕ Close keeps the place.
+   Swipe chapters v36 (Joshua, Dec 24 2026, 3:14 AM:
+   "Swipe & Arrow-Key Chapter Navigation"): in Scroll mode
+   a deliberate sideways swipe on the Scripture turns the
+   chapter (left next, right previous; horizontal travel
+   must clearly beat vertical, so reading scroll never
+   triggers it), and ←/→ arrow keys turn chapters too.
+   Pages mode keeps its page turns. The dive sheet open
+   blocks chapter turns; arrows never hijack typing.
+   Genesis 1 and Revelation 22 rest at the ends. Stepping
+   inside a plan portion keeps its context; stepping out
+   clears it. Saved place follows; overview collapsed.
    Static, no server. Books and traced lexicons load on demand
    and cache on the device. Journal + place + theme in localStorage. */
 
@@ -583,6 +594,7 @@ function turnPage(delta) {
     if (bookIdx === 0 && chapter === 1) return;
     let b = bookIdx, ch = chapter - 1;
     if (ch < 1) { b--; ch = BOOKMETA[b].chapters; }
+    clearPlanContextIfSteppingOut(b, ch);
     goTo(b, ch, 1, { scrollTop: true, pageLast: true });
   }
 }
@@ -590,21 +602,39 @@ function turnPage(delta) {
   b.addEventListener("click", () => turnPage(-1)));
 [els.nextPage, els.nextPage2].forEach(b =>
   b.addEventListener("click", () => turnPage(1)));
-/* Swipe sideways, or tap the edge of the text (never a word:
+/* Swipe chapters v36 (Joshua, Dec 24 2026, 3:14 AM:
+   "Swipe & Arrow-Key Chapter Navigation"). Pages mode
+   keeps its page swipe. Scroll mode gains chapter swipe:
+   left next chapter, right previous — deliberate only,
+   horizontal travel clearly beating vertical, so ordinary
+   reading scroll never turns a chapter by accident. The
+   dive sheet open blocks it (the swipe belongs to the
+   sheet), as does the book picker. Multi-touch cancels.
+   Tap-the-edge stays a Pages-only turn (never a word:
    words are buttons and keep their dive). */
 let touchStart = null;
 els.verses.addEventListener("touchstart", e => {
+  if (e.touches && e.touches.length > 1) { touchStart = null; return; }
   const t = e.changedTouches && e.changedTouches[0];
   touchStart = t ? { x: t.clientX, y: t.clientY } : null;
 }, { passive: true });
+els.verses.addEventListener("touchcancel", () => { touchStart = null; },
+  { passive: true });
 els.verses.addEventListener("touchend", e => {
-  if (!touchStart || readingMode !== "pages") return;
+  if (!touchStart) return;
   const t = e.changedTouches && e.changedTouches[0];
-  if (!t) return;
+  if (!t) { touchStart = null; return; }
   const dx = t.clientX - touchStart.x, dy = t.clientY - touchStart.y;
   touchStart = null;
-  if (Math.abs(dx) > 56 && Math.abs(dx) > Math.abs(dy) * 1.6) {
-    turnPage(dx < 0 ? 1 : -1);
+  if ($("view-read").classList.contains("hidden")) return;
+  if (!els.panel.classList.contains("hidden")) return;
+  if (!els.pickerPanel.classList.contains("hidden")) return;
+  if (readingMode === "pages") {
+    if (Math.abs(dx) > 56 && Math.abs(dx) > Math.abs(dy) * 1.6) {
+      turnPage(dx < 0 ? 1 : -1);
+    }
+  } else if (Math.abs(dx) > 72 && Math.abs(dx) > Math.abs(dy) * 2) {
+    stepChapter(dx < 0 ? 1 : -1);
   }
 }, { passive: true });
 els.verses.addEventListener("click", e => {
@@ -615,15 +645,23 @@ els.verses.addEventListener("click", e => {
   if (e.clientX < w * 0.14) turnPage(-1);
   else if (e.clientX > w * 0.86) turnPage(1);
 });
+/* Arrow keys: Pages turns pages (crossing chapters at the
+   edges, as shipped); Scroll turns chapters (v36). Never
+   hijack arrows while typing, never behind the dive sheet
+   or the picker, never with a modifier held. */
 document.addEventListener("keydown", e => {
-  if (readingMode !== "pages") return;
   if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
   const t = e.target;
   if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" ||
       t.tagName === "SELECT" || t.isContentEditable)) return;
   if ($("view-read").classList.contains("hidden")) return;
   if (!els.panel.classList.contains("hidden")) return;
-  turnPage(e.key === "ArrowRight" ? 1 : -1);
+  if (!els.pickerPanel.classList.contains("hidden")) return;
+  e.preventDefault();
+  const delta = e.key === "ArrowRight" ? 1 : -1;
+  if (readingMode === "pages") turnPage(delta);
+  else stepChapter(delta);
 });
 let pageResizeTimer = null;
 window.addEventListener("resize", () => {
@@ -1225,10 +1263,37 @@ els.pickerFilterForm.addEventListener("submit", e => {
     : "Type a book name, a short form like gen or ps, " +
       "or a reference like John 3.";
 });
+/* Plan context (v29/v36): stepping chapter to chapter
+   inside the portion keeps it, portion bar logic intact;
+   stepping out of the portion clears it, as picking a
+   book or chapter by hand already does. */
+function clearPlanContextIfSteppingOut(b, ch) {
+  if (!planContext) return;
+  const offset = i => BOOKMETA.slice(0, i)
+    .reduce((sum, book) => sum + book.chapters, 0);
+  const target = offset(b) + ch;
+  const p = planPortion(planContext.days, planContext.day);
+  if (target < p.from || target > p.to) planContext = null;
+}
 function stepChapter(delta) {
   let b = bookIdx, ch = chapter + delta;
-  if (ch < 1) { if (b === 0) return; b--; ch = BOOKMETA[b].chapters; }
-  if (ch > BOOKMETA[b].chapters) { if (b === BOOKMETA.length - 1) return; b++; ch = 1; }
+  if (ch < 1) {
+    if (b === 0) {
+      els.bookNote.textContent =
+        "Genesis 1 — the first chapter. There is no chapter before it.";
+      return;
+    }
+    b--; ch = BOOKMETA[b].chapters;
+  }
+  if (ch > BOOKMETA[b].chapters) {
+    if (b === BOOKMETA.length - 1) {
+      els.bookNote.textContent =
+        "Revelation 22 — the last chapter. There is no chapter after it.";
+      return;
+    }
+    b++; ch = 1;
+  }
+  clearPlanContextIfSteppingOut(b, ch);
   goTo(b, ch, 1, { scrollTop: true });
 }
 ["prevChapter", "prevChapter2"].forEach(id => $(id).addEventListener("click", () => stepChapter(-1)));
@@ -4640,7 +4705,7 @@ function setupBackup() {
    never by trusting a stored date alone: a browser may
    evict cache under storage pressure, and the button says
    so plainly. About 13 MB; Wi-Fi note in How to Use. */
-const OFFLINE_CACHE = "radar-header-pill-v35";
+const OFFLINE_CACHE = "radar-swipe-chapters-v36";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

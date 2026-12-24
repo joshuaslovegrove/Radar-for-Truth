@@ -456,8 +456,21 @@ Library live in the household version.
     List|Grid, testament pills, and chapter grid preserved;
     ✕ Close keeps the place. Download All manifest stays
     93 files.
-27. GitHub Pages live; test on a real phone
-28. Android wrapper (APK), signed, direct share
+27. Swipe chapters v36 (Dec 24, 2026, Joshua's spec:
+    "Swipe & Arrow-Key Chapter Navigation"): in Scroll
+    reading a deliberate sideways swipe on the Scripture
+    turns the chapter (left next, right previous;
+    horizontal travel must clearly beat vertical, so
+    reading scroll never triggers it), and ←/→ arrow keys
+    turn chapters too. Pages keeps its page turns. The
+    dive sheet open blocks chapter turns; arrows never
+    hijack typing. Genesis 1 and Revelation 22 rest at
+    the ends with a plain note. Stepping inside a plan
+    portion keeps its context; stepping out clears it.
+    Saved place follows; overview collapsed on arrival.
+    Download All manifest stays 93 files.
+28. GitHub Pages live; test on a real phone
+29. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.

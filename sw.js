@@ -1,4 +1,11 @@
-/* Radar for Truth — offline cache, header pill v35
+/* Radar for Truth — offline cache, swipe chapters v36
+   (Joshua, Dec 24 2026, 3:14 AM: "Swipe & Arrow-Key
+   Chapter Navigation" — Scroll mode turns chapters by
+   deliberate sideways swipe and ←/→ keys; Pages keeps
+   page turns; dive sheet and typing guards; ends rest;
+   plan context kept inside a portion, cleared stepping
+   out. No new files; Download All manifest stays 93.)
+   Header pill v35 history:
    (Joshua, Dec 24 2026, 3:08 AM: "Unified Book/Chapter
    Header Pill + Type-to-Filter Box" — one pill names the
    place ("Genesis 1 ▾"), type-to-filter narrows the books
@@ -186,7 +193,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-header-pill-v35";
+const CACHE = "radar-swipe-chapters-v36";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
