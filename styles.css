@@ -1601,3 +1601,22 @@ html[data-theme="light"] .backdrop{background:rgba(31,30,28,.28)}
   .panel-trail-btn{padding:10px 8px}
   .panel-help-btn{padding:10px 8px}
 }
+
+/* Mobile check v66 (Joshua, Dec 24 2026, 7:25 AM:
+   "Now just check mobile behavior"). Width math at
+   320px and max text size (1.6) found chrome type
+   squeezing the place pill and clipping the sheet
+   header. Chrome type caps so Scripture can grow
+   without breaking the frame; targets stay >=48px,
+   words never clip. */
+.help-btn, .aa-btn{font-size:min(1em,22px)}
+.topbar .place-pill{font-size:min(1.05em,24px)}
+.tab{font-size:min(.85em,21px)}
+.panel-top-btn{font-size:min(.92em,20px)}
+.panel-topbar{flex-wrap:wrap}
+@media (max-width:380px){
+  .topbar{padding:10px; gap:8px}
+  .help-btn, .aa-btn{padding:10px 10px}
+  .topbar .place-pill{padding:10px 12px}
+  .panel-top-btn{font-size:min(.88em,20px)}
+}

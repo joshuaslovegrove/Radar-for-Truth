@@ -1037,6 +1037,11 @@ if (els.readWhisperDismiss) {
 }
 function applyTheme() {
   document.documentElement.dataset.theme = theme;
+  /* Mobile check v66: browser chrome follows the app
+     theme, not just the OS. */
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+  if (themeMeta) themeMeta.setAttribute("content",
+    theme === "dark" ? "#141413" : "#FAF8F5");
   els.themeToggle.textContent = theme === "dark" ? "Dark" : "Light";
   els.themeToggle.setAttribute("aria-label",
     theme === "dark" ? "Theme: Dark" : "Theme: Light");

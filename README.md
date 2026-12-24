@@ -989,8 +989,20 @@ Library live in the household version.
     audited and left alone. IDs, classes, storage, and
     BSB text byte-true. No new files; Download All
     manifest stays 95 files, about 14 MB.
-57. GitHub Pages live; test on a real phone
-58. Android wrapper (APK), signed, direct share
+57. Mobile check v66 (Dec 24, 2026, Joshua: "Now just
+    check mobile behavior"). Behavior verified headless
+    (swipe, auto-hide, sheet/backdrop, picker, settings,
+    search clear, journal, listen); small breaks fixed:
+    viewport-fit=cover so safe-area insets actually
+    apply on notched phones, theme-color follows the
+    app theme, manifest colors match the v44 palette,
+    chrome type capped so max text size cannot squeeze
+    the place pill or clip the sheet header at 320px,
+    sheet header wraps only when it must. IDs, classes,
+    storage, and BSB text byte-true. No new files;
+    Download All manifest stays 95 files, about 14 MB.
+58. GitHub Pages live; test on a real phone
+59. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.
