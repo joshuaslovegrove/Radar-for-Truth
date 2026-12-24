@@ -1321,8 +1321,15 @@ const savedVerse = Number(place.verse);
 let anchorVerse = isFinite(savedVerse) && savedVerse >= 1
   ? Math.floor(savedVerse) : 1;
 let highlight = null; /* {from, to} verse range in current chapter */
-let fontScale = store.get("fontScale", 1);
-if (typeof fontScale !== "number" || !isFinite(fontScale)) fontScale = 1;
+/* Default text v101 (Joshua, Dec 24 2026, 3:48 PM:
+   "Probably want the text size to smallest by
+   default"). New readers start at the smallest step
+   (0.85); applyFont stores the size at boot, so every
+   existing reader already carries a saved choice and
+   is never shrunk. A+ grows from there; the Easy
+   reading floor still lifts when switched on. */
+let fontScale = store.get("fontScale", 0.85);
+if (typeof fontScale !== "number" || !isFinite(fontScale)) fontScale = 0.85;
 fontScale = Math.min(1.6, Math.max(0.85, fontScale));
 let theme = store.get("theme", "dark") === "light" ? "light" : "dark";
 let studyMarks = store.get("studyMarks", false) === true; /* v38: off on first launch; a saved choice wins */
@@ -12500,7 +12507,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-kid-digging-v100";
+const OFFLINE_CACHE = "radar-header-wrap-v101";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

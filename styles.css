@@ -2239,3 +2239,35 @@ html[data-easy="on"] .listen-speed{gap:12px}
 @media print{
   .kid-study-cards,.kid-draw-tell{display:none !important}
 }
+
+/* Header wrap v101 (Joshua screenshot, Dec 24 2026,
+   3:45 PM: John 1 "beginning" dive at large text —
+   Close dropped to a second header row and "Heavy"
+   broke mid-word in the mode pill). Header stays one
+   calm row: chrome type/padding shrink at narrow
+   widths, targets never below 48px. Subbar becomes
+   two planned rows on phones — Kid/Light/Heavy full
+   width, Prev/Next halves beneath — so mode labels
+   never break. Words never wrap mid-word. */
+.panel-topbar{flex-wrap:nowrap}
+.panel-mode-btn{white-space:nowrap; overflow-wrap:normal}
+.aa-third{white-space:nowrap}
+@media (max-width:480px){
+  .panel-topbar{gap:4px}
+  .panel-top-btn{padding:10px 6px; font-size:min(.88em,17px)}
+  .panel-trail-btn{padding:10px 10px}
+  .panel-help-btn{min-width:48px; padding:10px 6px}
+  .panel-subbar{flex-wrap:wrap}
+  .panel-mode-switch{
+    order:-1; flex:1 1 100%; max-width:none;
+  }
+  .panel-mode-btn{padding:10px 6px; font-size:min(.92em,20px)}
+  .panel-step-btn{flex:1 1 0; min-width:0}
+}
+@media (max-width:380px){
+  .panel-topbar{gap:2px}
+  .panel-top-btn{padding:10px 4px; font-size:min(.85em,15px)}
+  .panel-trail-btn{padding:10px 6px}
+}
+html[data-easy="on"] .panel-mode-btn,
+html[data-easy="on"] .panel-step-btn{min-height:60px}

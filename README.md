@@ -1468,8 +1468,20 @@ Library live in the household version.
     All stays 126 files, about 25 MB. This
     reaches the v100 gate — the APK update waits
     on Joshua's word.
-92. GitHub Pages live; test on a real phone
-93. Android wrapper (APK), signed, direct share
+92. Header wrap v101 (Dec 24, 2026; Joshua 3:45 PM
+    screenshot). Deep-dive header stays one calm
+    row at large text — Close no longer drops to
+    a second row — and the subbar becomes two
+    planned rows on phones: Kid/Light/Heavy full
+    width, Prev/Next halves beneath, so "Heavy"
+    never breaks mid-word. Targets stay 48px and
+    up (60px with Easy reading). New readers now
+    start at the smallest text size; a saved size
+    is never shrunk, and the Easy reading floor
+    still lifts. Web fix; the
+    installed APK carries it in a later update.
+93. GitHub Pages live; test on a real phone
+94. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.

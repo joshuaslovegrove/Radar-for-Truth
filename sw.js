@@ -1,4 +1,9 @@
-/* Radar for Truth — offline cache, kid digging v100
+/* Radar for Truth — offline cache, header wrap v101
+   (Joshua screenshot, Dec 24 2026, 3:45 PM: deep-dive
+   header one calm row at large text, subbar two
+   planned rows on phones, "Heavy" never breaks
+   mid-word. Web fix; APK carries a later update.) */
+/* Kid digging v100
    (Joshua, Dec 24 2026, 2:40 PM: "Yes to all kid
    digging," stage 3 of 3, the v100 gate — Who/Where
    cards in Kid dives from Easton's Bible Dictionary
@@ -400,7 +405,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-kid-digging-v100";
+const CACHE = "radar-header-wrap-v101";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
