@@ -1,3 +1,17 @@
+/* Hinge badge v139 (Joshua, Dec 25 2026,
+   3:09 AM): Study engagement stage 3 — when a
+   panel word is one of the 20 Follow the
+   Doctrine hinge words, matched by Strong's
+   root number (never English spelling; Spirit
+   case-true, untraced words carry no badge), a
+   quiet badge in the at-a-glance card links to
+   that hinge word in Doctrine, with an exact
+   return road back to the same dive — stack,
+   origin, mark, and panel scroll restored.
+   Kid and guided walks rest the badge; the
+   chapter-end Foundations bridge stays true-only,
+   never duplicated. No new files; Download All
+   stays 126 files, about 25 MB. */
 /* Next step v138 (Joshua, Dec 25 2026, 3:09 AM):
    Study engagement stage 2 — one clear next-step
    card atop Study merges the old Continue, hinge,
@@ -12430,6 +12444,69 @@ function appendBranchGroups(box, e, threadBody) {
   return echoesSection;
 }
 
+/* Hinge badge v139: match by Strong's root
+   number against the 20 hinge words. A hinge
+   word printed with a capital (Spirit) badges
+   only an entry carrying that exact-case form —
+   lowercase spirit never claims it. */
+function hingeForEntry(e) {
+  if (!e || diveMode === "kid" || walk) return null;
+  const nums = parseStrongsNumbers(e.strongs);
+  if (!nums.length) return null;
+  for (const item of hingeWords()) {
+    const roots = parseStrongsNumbers(item.root);
+    if (!roots.some(r => nums.includes(r))) continue;
+    if (/^[A-Z]/.test(item.word) &&
+        !(e.forms || []).includes(item.word)) continue;
+    return item;
+  }
+  return null;
+}
+function buildHingeBadge(e) {
+  const item = hingeForEntry(e);
+  if (!item) return null;
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "btn hinge-badge-btn";
+  btn.textContent = "\u25ce Hinge word — Follow the " +
+    "Doctrine: " + item.word + " \u2192";
+  btn.setAttribute("aria-label",
+    e.label + " is a hinge word. Open " + item.word +
+    " in Follow the Doctrine. Back returns to this dive.");
+  btn.addEventListener("click", () => {
+    /* Exact return: snapshot the whole dive. */
+    const snap = {
+      stack: studyStack.slice(),
+      origin: studyOrigin ? studyOrigin.slice() : null,
+      sra: studyReturnAction,
+      mark: sheetMark ? Object.assign({}, sheetMark) : null,
+      view: sheetView,
+      fresh: sheetFreshDive,
+      panelScroll: els.panelBody ? els.panelBody.scrollTop : 0,
+      returnScroll: panelReturnScroll
+    };
+    closeSeedPopup(false);
+    finishSheetClose();
+    document.body.classList.remove("sheet-open");
+    showView("doctrine", true);
+    openDoctrineWord(item.word, true, true);
+    setReturn("word panel — " + e.label, () => {
+      studyStack = snap.stack;
+      studyOrigin = snap.origin;
+      studyReturnAction = snap.sra;
+      sheetMark = snap.mark;
+      sheetView = snap.view;
+      sheetFreshDive = snap.fresh;
+      showView(snap.view === "lemma" ? "read" : snap.view, true);
+      showPanel();
+      panelReturnScroll = snap.returnScroll;
+      if (els.panelBody) {
+        els.panelBody.scrollTop = snap.panelScroll;
+      }
+    });
+  });
+  return btn;
+}
 function renderEntry(e) {
   /* Two drawers v42: the sheet opens with the word, its
      Hebrew/Greek root and Strong's number, the subtle
@@ -12612,6 +12689,8 @@ function renderEntry(e) {
       studyReturnAction = lemmaSra; showPanel();
     }
   });
+  const hingeBadge = buildHingeBadge(e);
+  if (hingeBadge) glance.appendChild(hingeBadge);
   els.panelBody.appendChild(glance);
   if (heavy) {
     facts.classList.add("heavy-facts");

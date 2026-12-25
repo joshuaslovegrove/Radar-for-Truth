@@ -1,3 +1,8 @@
+/* Radar for Truth — offline cache, Hinge badge
+   v139 (Joshua, Dec 25 2026, 3:09 AM: hinge
+   badge in the word panel, Doctrine link, exact
+   return). No new files; Download All stays 126
+   files, about 25 MB.) */
 /* Radar for Truth — offline cache, Next step
    v138 (Joshua, Dec 25 2026, 3:09 AM: one
    next-step card atop Study, Continue Reading
@@ -530,7 +535,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-next-step-v138";
+const CACHE = "radar-hinge-badge-v139";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest

@@ -1953,8 +1953,21 @@ Library live in the household version.
     line. Kid treasure cards untouched. No new
     files; Download All stays 126 files, about
     25 MB.
-130. GitHub Pages live; test on a real phone
-131. Android wrapper (APK), signed, direct share
+130. Hinge badge v139 (Dec 25, 2026; Joshua
+    3:09 AM). Study engagement stage 3: when a
+    panel word is one of the 20 Follow the
+    Doctrine hinge words — matched by Strong's
+    root number, never English spelling, Spirit
+    case-true, untraced words unbadged — a quiet
+    badge in the at-a-glance card links to that
+    hinge word in Doctrine, and Back returns to
+    the exact dive: stack, origin, mark, and
+    panel scroll restored. Kid and guided walks
+    rest the badge; the chapter-end Foundations
+    bridge stays true-only. No new files;
+    Download All stays 126 files, about 25 MB.
+131. GitHub Pages live; test on a real phone
+132. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.

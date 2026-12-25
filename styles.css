@@ -3311,6 +3311,14 @@ html[data-easy="on"] .kid-read-story-btn{min-height:68px}
 .word-glance .glance-search{margin-top:10px}
 .word-glance .glance-search .chip{min-height:52px;font-weight:bold}
 html[data-easy="on"] .word-glance .glance-search .chip{min-height:64px}
+.word-glance .hinge-badge-btn{
+  display:block; margin:10px auto 2px; min-height:52px;
+  padding:10px 18px; font-weight:bold; border-radius:999px;
+  border:2px solid var(--accent); background:var(--chip);
+  color:var(--text); cursor:pointer; max-width:100%;
+  white-space:normal; line-height:1.4;
+}
+html[data-easy="on"] .word-glance .hinge-badge-btn{min-height:64px}
 .flow-stage-dot{font-size:.72em;color:var(--muted);line-height:1}
 .flow-explored .flow-stage-dot{color:var(--accent);font-weight:bold}
 .flow-explored .flow-label{text-decoration:underline dotted;text-underline-offset:4px}
