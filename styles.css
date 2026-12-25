@@ -2546,3 +2546,74 @@ html[data-easy="on"] .topbar .aa-btn{min-height:64px}
   .flow-node{flex:1 1 40%}
   .flow-node-top{font-size:min(.85em,15px)}
 }
+
+/* Full-screen panel v110 (Joshua, Dec 24 2026,
+   8:20-8:22 PM: "Not sure if panel need to be
+   like full screen. Until they are ready to go
+   back to reading" — "Yes seems more logical.
+   Like something is on their radar"). The dive
+   takes the whole screen on phone and desktop
+   alike; content keeps a calm centered measure.
+   The verse pins at the panel top with the
+   tapped word marked (outline + weight + fill,
+   never color alone). Back one / Close /
+   swipe-down / Escape return to the exact
+   reading place. Background scroll locks while
+   digging; targets stay >=48px. */
+.panel{
+  left:0; right:0; top:0; bottom:0;
+  width:auto; height:100vh; height:100dvh;
+  max-height:none;
+  border-top:4px solid var(--accent);
+  border-left:none; border-radius:0;
+  padding:calc(8px + env(safe-area-inset-top, 0px)) 18px
+    calc(14px + env(safe-area-inset-bottom, 0px));
+}
+body.sheet-open{padding-right:0; overflow:hidden}
+.panel-drag, .panel-topbar, .panel-verse,
+.panel-subbar, .panel .trail, .panel-foot{
+  width:min(760px, 100%); margin-inline:auto;
+}
+.panel-verse{
+  flex:none; margin-top:2px; margin-bottom:8px;
+  border:2px solid var(--control-border);
+  border-radius:14px; background:var(--surface2);
+  padding:10px 14px; max-height:7.5em; overflow:auto;
+  overscroll-behavior:contain;
+}
+.panel-verse-ref{
+  display:block; font-weight:bold; font-size:.82em;
+  letter-spacing:.05em; text-transform:uppercase;
+  color:var(--muted); margin-bottom:2px;
+}
+.panel-verse-text{
+  display:block; font-family:var(--font-serif);
+  font-size:1.05em; line-height:1.55;
+}
+.panel-verse-word{
+  background:var(--highlight); color:inherit;
+  font-weight:bold; border-radius:6px;
+  outline:3px solid var(--accent); outline-offset:1px;
+  padding:0 2px;
+}
+@keyframes sheet-rise{
+  from{transform:translateY(48px); opacity:.4}
+  to{transform:translateY(0); opacity:1}
+}
+.panel.sheet-closing{transform:translateY(64px)}
+@media (min-width:760px){
+  .panel{left:0; width:auto; border-left:none}
+  .panel-drag{display:none}
+}
+@media (max-width:380px){
+  .panel{padding-left:10px; padding-right:10px}
+}
+/* Walk coach rides below the full-screen header
+   and pinned verse, never covering them. */
+body.sheet-open .walk-coach-top{
+  top:min(36dvh, 320px);
+}
+@media (prefers-reduced-motion: reduce){
+  .panel, .backdrop, .panel-body{transition:none}
+  .panel:not(.hidden), .backdrop:not(.hidden){animation:none}
+}

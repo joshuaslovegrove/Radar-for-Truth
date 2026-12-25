@@ -1,3 +1,13 @@
+/* Full-screen panel v110 (Joshua, Dec 24 2026,
+   8:20-8:22 PM: panel full screen until ready to
+   go back to reading — "Like something is on
+   their radar"). The dive takes the whole screen;
+   the verse pins at the panel top with the tapped
+   word marked; Back one / Close / swipe-down /
+   Escape return to the exact reading place,
+   verse highlighted. Left/right stepping kept.
+   No new files; Download All stays 126 files,
+   about 25 MB.) */
 /* Seed garden v106 (Joshua, Dec 24 2026, 7:48 PM:
    stage 3 of 3). Every dive plants a seed
    (radar.seeds, backup-carried, validated); return
@@ -1416,7 +1426,7 @@ const $ = id => document.getElementById(id);
 const els = {};
 ["placePillBtn","pickerPanel","pickerTitle","pickerBody",
  "pickerBack","pickerCancel","pickerFilterForm","pickerFilterInput","pickerFilterStatus","bookNote","overviewToggle","contextCard","chapterHeading","verses",
- "panel","panelBackdrop","panelBody","panelFoot","panelTrail","panelTrailBtn","panelHelp",
+ "panel","panelBackdrop","panelBody","panelFoot","panelVerse","panelTrail","panelTrailBtn","panelHelp",
  "panelDrag","panelSubbar","panelWordPrev","panelWordNext",
  "panelModeKid","panelModeLight","panelModeHeavy","portionBar","journalRef","journalText",
  "journalList","journalStatus","themeToggle","studyMarksToggle","marksLegend","aaBtn","aaPopover","aaClose",
@@ -6826,6 +6836,110 @@ if (els.panelWordPrev) {
 if (els.panelWordNext) {
   els.panelWordNext.addEventListener("click", () => stepWord(1));
 }
+/* Full-screen panel v110: the verse pins at the
+   panel top — on their radar — with the tapped
+   word marked, exact BSB text, reference named.
+   Branching keeps the origin verse pinned (the
+   place they will return to); stepping re-pins
+   the same verse with the new word marked. A
+   verse whose book shard has not loaded yet
+   shows its reference and fills in when it lands;
+   nothing is guessed. */
+let panelReturnScroll = null;
+let panelReturnTimer = null;
+function panelVerseRef() {
+  if (sheetMark) return [sheetMark.book, sheetMark.chapter, sheetMark.v];
+  return studyOrigin;
+}
+function paintPanelVerse() {
+  if (!els.panelVerse) return;
+  const ref = panelVerseRef();
+  if (!ref || !studyStack.length) {
+    els.panelVerse.classList.add("hidden");
+    els.panelVerse.innerHTML = "";
+    return;
+  }
+  const text = verseTextAt(ref[0], ref[1], ref[2]);
+  els.panelVerse.innerHTML = "";
+  const label = document.createElement("span");
+  label.className = "panel-verse-ref";
+  label.textContent = "\u25ce On your radar \u00b7 " + refText(ref);
+  els.panelVerse.appendChild(label);
+  if (text === null) {
+    els.panelVerse.classList.remove("hidden");
+    ensureBook(ref[0]).then(() => {
+      const now = panelVerseRef();
+      if (!els.panel.classList.contains("hidden") && now &&
+          now[0] === ref[0] && now[1] === ref[1] &&
+          now[2] === ref[2] &&
+          verseTextAt(ref[0], ref[1], ref[2]) !== null) {
+        paintPanelVerse();
+      }
+    }).catch(() => {});
+    return;
+  }
+  const line = document.createElement("span");
+  line.className = "panel-verse-text";
+  if (text === "") {
+    line.textContent = "(blank in the BSB)";
+  } else {
+    let occ = -1;
+    text.split(/([A-Za-z]+(?:['\u2019][A-Za-z]+)?)/g).forEach(part => {
+      if (/^[A-Za-z]/.test(part)) {
+        occ += 1;
+        if (sheetMark && sheetMark.book === ref[0] &&
+            sheetMark.chapter === ref[1] &&
+            sheetMark.v === ref[2] &&
+            occ === sheetMark.occ &&
+            part === sheetMark.word) {
+          const mark = document.createElement("mark");
+          mark.className = "panel-verse-word";
+          mark.textContent = part;
+          line.appendChild(mark);
+          return;
+        }
+      }
+      if (part) line.appendChild(document.createTextNode(part));
+    });
+  }
+  els.panelVerse.appendChild(line);
+  els.panelVerse.classList.remove("hidden");
+}
+/* Full-screen panel v110: returning lands on the
+   exact reading place — scroll restored as it
+   stood when the panel opened, verse and word
+   highlighted so the eye finds its place. The
+   highlight rests a few seconds, then fades by
+   removal; reopening the panel repaints it. */
+function paintReturnHighlight(ref, mark) {
+  clearSheetMarkPaint();
+  if (!ref || ref[0] !== bookIdx || ref[1] !== chapter) return;
+  els.verses.querySelectorAll('.verse[data-verse="' + ref[2] + '"]')
+    .forEach(el => el.classList.add("sheet-mark"));
+  if (mark && mark.book === ref[0] &&
+      mark.chapter === ref[1] && mark.v === ref[2]) {
+    const words = verseWordEls(ref[2]);
+    const wordEl = (words[mark.occ] &&
+        words[mark.occ].textContent === mark.word)
+      ? words[mark.occ]
+      : words.find(el => el.textContent === mark.word);
+    if (wordEl) wordEl.classList.add("sheet-word");
+  }
+  clearTimeout(panelReturnTimer);
+  panelReturnTimer = setTimeout(() => {
+    panelReturnTimer = null;
+    if (els.panel.classList.contains("hidden")) {
+      clearSheetMarkPaint();
+    }
+  }, 3200);
+}
+function restoreExactPlace(ref, mark) {
+  document.body.classList.remove("sheet-open");
+  if (panelReturnScroll !== null) {
+    window.scrollTo(0, panelReturnScroll);
+  }
+  if (sheetView === "read") paintReturnHighlight(ref, mark);
+}
 function showPanel() {
   /* Returning from a full-view lemma list: the sheet reopens
      over the view it started from, verse marked above it —
@@ -6840,6 +6954,12 @@ function showPanel() {
   els.panel.style.transform = "";
   els.panel.style.opacity = "";
   els.panelBackdrop.style.opacity = "";
+  if (els.panel.classList.contains("hidden") ||
+      els.panel.classList.contains("sheet-closing")) {
+    /* v110: remember the exact place to return to */
+    panelReturnScroll = window.scrollY || 0;
+    clearTimeout(panelReturnTimer); panelReturnTimer = null;
+  }
   els.panel.classList.remove("hidden");
   els.panelBackdrop.classList.remove("hidden");
   document.body.classList.add("sheet-open");
@@ -6871,18 +6991,9 @@ function applySheetMark() {
     ? words[sheetMark.occ]
     : words.find(el => el.textContent === sheetMark.word);
   if (wordEl) wordEl.classList.add("sheet-word");
-  const rect = verseEl.getBoundingClientRect();
-  if (!rect.height) return; /* headless / not laid out yet */
-  const vh = window.innerHeight || 0;
-  if (window.innerWidth < 760) {
-    /* Taller dive v67: sheet takes the bottom ~60%, so the
-       verse must clear the top ~40% to stay in view. */
-    if (rect.top < 84 || rect.bottom > vh * 0.38) {
-      window.scrollBy({ top: rect.top - vh * 0.14, behavior: "auto" });
-    }
-  } else if (rect.top < 0 || rect.bottom > vh) {
-    window.scrollBy({ top: rect.top - vh * 0.18, behavior: "auto" });
-  }
+  /* Full-screen panel v110: the reader underneath
+     never moves — the verse rides pinned in the
+     panel, and Close returns to the exact place. */
 }
 function clearSheetMarkPaint() {
   document.querySelectorAll(".verse.sheet-mark")
@@ -6895,7 +7006,7 @@ function clearSheetMarkPaint() {
    the one that travels back to the origin verse. */
 function closeSheetKeepPlace(dragY) {
   const marked = document.querySelector(".word.sheet-word");
-  closePanel(false, dragY);
+  closePanel(false, dragY, true);
   if (marked && marked.focus) marked.focus({ preventScroll: true });
 }
 /* Smooth deep dive v85: exit glides 240ms ease-out with
@@ -6915,7 +7026,7 @@ function finishSheetClose() {
   els.panelBackdrop.style.opacity = "";
   document.body.classList.remove("sheet-open");
 }
-function closePanel(clearToOrigin, dragY) {
+function closePanel(clearToOrigin, dragY, exactReturn) {
   if (els.panel.classList.contains("sheet-closing") &&
       !studyStack.length) return;
   if (els.panelFoot) els.panelFoot.innerHTML = "";
@@ -6939,11 +7050,17 @@ function closePanel(clearToOrigin, dragY) {
   }
   const origin = studyOrigin;
   const returnAction = studyReturnAction;
+  const mark = sheetMark;
   studyStack = [];
   studyReturnAction = null;
   if (clearToOrigin && returnAction) { returnAction(); return; }
   if (clearToOrigin && origin) {
-    if (origin[0] !== bookIdx || origin[1] !== chapter) {
+    if (exactReturn && sheetView === "read" &&
+        origin[0] === bookIdx && origin[1] === chapter) {
+      /* v110: Back one / CLEAR home to the exact place */
+      anchorVerse = origin[2];
+      restoreExactPlace(origin, mark);
+    } else if (origin[0] !== bookIdx || origin[1] !== chapter) {
       goTo(origin[0], origin[1], origin[2], { highlight: { from: origin[2], to: origin[2] } });
     } else {
       anchorVerse = origin[2];
@@ -6951,6 +7068,10 @@ function closePanel(clearToOrigin, dragY) {
       renderChapter();
       scrollToVerse(origin[2], true);
     }
+  } else if (exactReturn) {
+    /* v110: Close keeps the exact place, highlighted */
+    restoreExactPlace(
+      mark ? [mark.book, mark.chapter, mark.v] : origin, mark);
   }
   paintWalkCoach();
   /* Listen v56: the dive is done — resume the reading,
@@ -6977,7 +7098,7 @@ $("panelBack").addEventListener("click", () => {
   if (studyStack.length > 1) {
     studyStack.pop();
     crossfadePanelBody(() => renderPanel());
-  } else closePanel(true);
+  } else closePanel(true, null, true);
 });
 /* Smooth deep dive v85: real swipe-down dismiss from
    the drag handle (or the header row's bare ground) on
@@ -7140,7 +7261,7 @@ function renderTrail() {
   originPill.textContent = "@" + refText(studyOrigin);
   originPill.setAttribute("aria-label",
     "Back to the starting verse, " + refText(studyOrigin));
-  originPill.addEventListener("click", () => closePanel(true));
+  originPill.addEventListener("click", () => closePanel(true, null, true));
   row.appendChild(originPill);
   studyStack.forEach((node, i) => {
     const sep = document.createElement("span");
@@ -7175,7 +7296,7 @@ function renderTrail() {
   clearBtn.setAttribute("aria-label",
     "CLEAR — return to " + refText(studyOrigin) +
     ", the exact verse you started from");
-  clearBtn.addEventListener("click", () => closePanel(true));
+  clearBtn.addEventListener("click", () => closePanel(true, null, true));
   row.appendChild(clearBtn);
   trail.appendChild(row);
 }
@@ -7361,6 +7482,7 @@ function renderPanel() {
   if (!node) return;
   sheetDrawers = []; /* v64 exclusive-drawer registry */
   renderTrail();
+  paintPanelVerse(); /* v110 pinned verse */
   $("panelBack").disabled = false;
   /* Bridge confirmations survive a re-render (the word index
      landing late re-renders the panel; a jot tapped before
@@ -13493,7 +13615,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-root-path-fix-v109";
+const OFFLINE_CACHE = "radar-fullscreen-panel-v110";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

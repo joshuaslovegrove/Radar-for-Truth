@@ -1588,8 +1588,19 @@ Library live in the household version.
     two-row trail at 380px and under). No new
     files; Download All stays 126 files, about
     25 MB.
-101. GitHub Pages live; test on a real phone
-102. Android wrapper (APK), signed, direct share
+101. Full-screen panel v110 (Dec 24, 2026; Joshua
+    8:22 PM: "Yes seems more logical. Like
+    something is on their radar"). The deep dive
+    takes the whole screen while digging, verse
+    pinned at the panel top with the tapped word
+    marked; Back one / Close / swipe-down /
+    Escape return to the exact reading place,
+    verse highlighted. Left/right word stepping
+    kept; more room, less scrolling. No new
+    files; Download All stays 126 files, about
+    25 MB.
+102. GitHub Pages live; test on a real phone
+103. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.
