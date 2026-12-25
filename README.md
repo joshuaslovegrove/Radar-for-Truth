@@ -2958,6 +2958,22 @@ Library live in the household version.
     retries instead of stranding the highlight if
     the panel has reopened. No new files; Download
     All stays 126.
+170ak. Orphan-pointer sweep v220 (Dec 25, 2026; Joshua,
+    ~1:20 PM screenshot: "Count above?" — the Root popup
+    named a count that stood only in the panel glance
+    behind it): a compact Count pill now stands directly
+    above its basis sentence inside the Root popup in
+    Guided and in the panel stack in Reference, and the
+    basis names the ★ First mention pill in the Plain
+    sense box instead of an orphan "first shown". Every
+    popup-moved pointer audited across panel, Study,
+    Settings, Guide, and Journal: stale drawer/sheet/
+    study-cards/Data & backup names and above/below
+    orphans (Offline/Sources cross-seed pointers, Guide
+    Save-below and Word Walks-above, garden location,
+    see-all in Branch, Fruit/jot aria) reworded to name
+    their true place. No new files; Download All
+    stays 126.
 171. GitHub Pages live; test on a real phone
 172. Android wrapper (APK), signed, direct share
 

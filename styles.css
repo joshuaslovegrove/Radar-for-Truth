@@ -4653,3 +4653,9 @@ html[data-easy="on"] .guide-walk-seed{min-height:76px}
 .study-popup-choice.primary .study-popup-state{
   color:var(--accent-text);
 }
+
+/* Orphan-pointer sweep v220: count pill stands with
+   its basis sentence in the Root popup / Reference
+   panel stack — compact, words named. */
+.count-line{margin:8px 0 2px}
+.count-pill{margin:0}

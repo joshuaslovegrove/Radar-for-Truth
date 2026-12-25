@@ -1,3 +1,13 @@
+/* Orphan-pointer sweep v220 (Joshua, Dec 25 2026,
+   ~1:20 PM screenshot: "Count above?" — Root popup
+   named a count that stood only in the panel glance
+   behind it): count pill + basis stand together in
+   the Root popup (Guided) and panel (Reference);
+   every popup-moved pointer audited — drawer/sheet/
+   study-cards/Data & backup stale names and above/
+   below orphans across panel, Study, Settings,
+   Guide, Journal reworded to name their true place.
+   No new files; Download All stays 126. */
 /* Tap-any-word fix v219 (Joshua, Dec 25 2026,
    ~1:08 PM screenshot: "Tap any word seems
    broken"): the return-highlight verse carried
@@ -2652,7 +2662,7 @@ function storageFailText() {
     "refused to keep the words (it may be full or blocked). " +
     "Your words stay in the box; nothing was marked " +
     "saved. Export a .json backup in Settings " +
-    "→ Data & backup, or free some space, then " +
+    "→ Backup, or free some space, then " +
     "tap Save again.";
 }
 function showStorageFailure() {
@@ -3846,7 +3856,7 @@ const MODE_LABELS = {
   kid: "Kid", light: "Guided", heavy: "Reference"
 };
 const DIVE_MODE_NOTES = {
-  kid: "Kid: one short meaning, a story line, and Listen. No drawers.",
+  kid: "Kid: one short meaning, a story line, and Listen. No Root or Branch popups.",
   light: "Guided: Plain sense first, deeper popups on tap — the teacher classroom.",
   heavy: "Reference: every source one pill away — senses, dictionaries, commentary, threads in pill chains."
 };
@@ -4056,7 +4066,7 @@ function applyEasyReading() {
     ? "Easy reading is on: bigger words and buttons, " +
       "and the top bar stays put." +
       (diveMode === "light" ? "" :
-        " Tip: Guided depth keeps the word sheet " +
+        " Tip: Guided depth keeps the word panel " +
         "simplest — your choice, switch anytime.")
     : "For older eyes and hands: bigger words and " +
       "buttons, and the top bar stays put.";
@@ -6934,7 +6944,7 @@ const WALK_DEFS = {
     place: [0, 1, 1],
     steps: {
       1: "Step 1 of 4 — Tap “created” in Genesis 1:1. The panel opens full screen, the verse pinned at the top — ◎ On your radar, your word marked.",
-      2: "Step 2 of 4 — Tap Root — original word in the path up top. It opens the original-word drawer, where the word came from. Any ? explains its part in place.",
+      2: "Step 2 of 4 — Tap Root — original word in the path up top. It opens the Root popup, where the word came from. Any ? explains its part in place.",
       3: "Step 3 of 4 — Tap Branch — related verses in the path up top. It opens related verses, where the word travels.",
       4: "Step 4 of 4 — Tap Save to Journal, pinned at the foot of the panel. Saving keeps this word in Saved words on Study.",
       5: "Walk complete ✓ Word, original word, related verses, save. Your ✓ Completed badge stands on the Word Walks pill in the Guide. Swipe the panel left or right to step word to word; Close returns you to your exact place in reading."
@@ -12102,7 +12112,7 @@ function buildOneGoodQuestion(node) {
   jot.className = "btn one-question-jot";
   jot.textContent = "Jot an answer";
   jot.setAttribute("aria-label",
-    "Write an answer to this question in the note line below");
+    "Write an answer to this question in the note line");
   jot.addEventListener("click", () => {
     const area = els.panelBody.querySelector(".sheet-capture .capture-text");
     if (!area) return;
@@ -13833,7 +13843,7 @@ function buildJumpBar(node) {
       (diveMode === "kid"
         ? "Tell: one question and the note line"
         : "Save and note (Fruit): one good question, " +
-          "the note line, and Save below") +
+          "the note line, and Save to Journal") +
           (walk ? " — jump there and open it"
                 : " — tap to open its popup"),
       () => {
@@ -14568,7 +14578,7 @@ function refChips(refs, limit, forms, previewCap, opts) {
     const more = document.createElement("p");
     more.className = "note ref-more";
     more.textContent = "and " + (refs.length - shown.length) +
-      " more not shown here \u2014 the see-all pill below lists them all.";
+      " more not shown here \u2014 the see-all pill in Branch lists them all.";
     wrap.appendChild(more);
   }
   return wrap;
@@ -15023,7 +15033,7 @@ const PANEL_EXPLAINERS = {
     heavy: "Original word (lemma), how it sounds " +
       "(transliteration), Strong's number, and mention " +
       "count by the counting rule stated " +
-      "in the original-word drawer (Root & Lexicon). The number is the shared " +
+      "in the Root popup (Original word — Root & Lexicon). The number is the shared " +
       "key: search it for every verse with this word. " +
       "The English-to-original-word match comes from " +
       "STEPBible TAHOT/TAGNT word matching, not a " +
@@ -15040,12 +15050,12 @@ const PANEL_EXPLAINERS = {
       "English, written for this app from the " +
       "dictionary meaning — a summary to start from, " +
       "never Scripture. The exact dictionary wording waits in " +
-      "the original-word drawer (Root & Lexicon), labeled with its year.",
+      "the Root popup (Original word — Root & Lexicon), labeled with its year.",
     heavy: "Plain sense: original summary wording, " +
       "1-2 sentences, generated from the Strong's " +
       "meaning at its core and checked against it. The dictionary wording " +
       "itself, senses, and dictionaries stand labeled " +
-      "in the original-word drawer (Root & Lexicon) below."
+      "in the Root popup (Original word — Root & Lexicon)."
   },
   first: {
     kid: "The star pill beside Listen shows the " +
@@ -15188,8 +15198,8 @@ const PANEL_EXPLAINERS = {
       "write a note and it roots. Time away costs " +
       "nothing, even if you are away a long time. " +
       "Your " +
-      "garden is on the Study page, below the " +
-      "study cards — tap its pill to open it.",
+      "garden is on Study, last — tap the " +
+      "Saved words pill to open it.",
     light: "Every dive keeps the word in Saved " +
       "words on this device — the seed picture. " +
       "Returning another day or following related " +
@@ -15198,8 +15208,8 @@ const PANEL_EXPLAINERS = {
       "kept — time away costs nothing, and saved " +
       "words ride the backup; clearing browser " +
       "storage without a backup can still lose " +
-      "them. Saved words stand on Study below " +
-      "the study cards, behind their pill.",
+      "them. Saved words stand last on Study, " +
+      "behind the Saved words pill.",
     heavy: "Seed state per word (radar.seeds, " +
       "backup-carried): planted date, distinct " +
       "return days, branches, saved/noted flags. " +
@@ -15325,6 +15335,7 @@ function appendMeaningBlock(parent, opts) {
       "Original word — Root & Lexicon",
       ["facts", "strongs", "root", "senses"], "root");
     if (opts.badges) drawer.appendChild(opts.badges);
+    if (opts.countLine) drawer.appendChild(opts.countLine);
     if (opts.facts) drawer.appendChild(opts.facts);
     appendSenses(drawer, parseStrongsNumbers(opts.strongs),
       Object.assign({}, opts, { inlineSenses: true,
@@ -17215,6 +17226,19 @@ function renderEntry(e) {
   badges.append(layer, kind);
   const scopeName = e.scope === "Genesis" ? "Genesis"
     : e.scope === "OT" ? "the Old Testament" : "the New Testament";
+  /* Orphan-pointer sweep v220: the count stands with
+     its basis — a compact pill directly above the
+     basis sentence, inside the Root popup in Guided
+     and in the panel stack in Reference. The glance
+     meta line keeps its N\u00d7 too; neither orphans. */
+  const countLine = document.createElement("p");
+  countLine.className = "count-line";
+  const countPill = document.createElement("span");
+  countPill.className = "badge count-pill";
+  countPill.textContent = "Count: " +
+    Number(e.count).toLocaleString("en-US") + "\u00d7 in " +
+    scopeName;
+  countLine.appendChild(countPill);
   const facts = document.createElement("p");
   facts.className = "dive-facts";
   /* Count basis stated plainly and truly (v76, Dec 24 audit
@@ -17235,21 +17259,23 @@ function renderEntry(e) {
     factsText += "This word never stands on its own in " + scopeName +
       " — it appears only inside hyphenated words";
     if (e.first) factsText += ", first at " + refText(e.first);
-    factsText += ". The count above is its appearances in " +
+    factsText += ". That count is its appearances in " +
       scopeName + ", always inside hyphenated words" +
       " (English forms: " + formsText + ").";
   } else if (e.basis === "exact" || e.kind === "name") {
-    factsText += "The count above is mentions of these exact " +
+    factsText += "That count is mentions of these exact " +
       "printed forms (" + formsText + ") standing on their own in " +
       scopeName + " — not inside hyphenated words, and not " +
       "other cases of the same word, which BSB prints for a " +
-      "different entry. The \u2605 first shown is the first of " +
+      "different entry. The \u2605 First mention pill in " +
+      "the Plain sense box is the first of " +
       "these exact-form mentions.";
   } else {
-    factsText += "The count above is mentions of its English forms (" +
+    factsText += "That count is mentions of its English forms (" +
       formsText + ") in any case, standing on their own in " +
       scopeName + " — not inside hyphenated words. The \u2605 " +
-      "first shown is the first of those mentions.";
+      "First mention pill in the Plain sense box is the " +
+      "first of those mentions.";
   }
   facts.textContent = factsText;
   /* Dive modes v68 — Kid: word, the original word in
@@ -17317,6 +17343,7 @@ function renderEntry(e) {
        the drawers instead of inside Root & Lexicon */
     facts: heavy ? null : facts,
     badges: heavy ? null : badges,
+    countLine: heavy ? null : countLine,
     returnLabel: "study tree",
     returnAction: () => {
       studyStack = lemmaStack; studyOrigin = lemmaOrigin;
@@ -17334,7 +17361,7 @@ function renderEntry(e) {
   els.panelBody.appendChild(glance);
   if (heavy) {
     facts.classList.add("heavy-facts");
-    els.panelBody.append(badges, facts);
+    els.panelBody.append(badges, countLine, facts);
   }
   if (e.first) {
     /* v204: First mention pill beside Listen in
@@ -18721,7 +18748,7 @@ function renderJournal() {
     p.className = "note"; p.textContent = "No entries yet. " +
       "Write above and tap Save entry — your first note will " +
       "live here, on this device only. Back it up anytime in " +
-      "Settings → Data & backup.";
+      "Settings → Backup.";
     els.journalList.appendChild(p);
     return;
   }
@@ -21692,7 +21719,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-tap-word-fix-v219";
+const OFFLINE_CACHE = "radar-orphan-pointer-sweep-v220";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
@@ -21823,7 +21850,7 @@ function setupDownloadAll() {
         "still live only on this device. Android cloud " +
         "backup and device transfer are off for this app, " +
         "so nothing leaves by itself — export a .json " +
-        "backup below now and then; it is the only copy that " +
+        "backup in Settings \u2192 Backup now and then; it is the only copy that " +
         "survives losing the phone. The file is plain " +
         "readable, so store it somewhere private, like the " +
         "journal itself.";
