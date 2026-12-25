@@ -1,3 +1,7 @@
+/* Unified panel header v159 (Joshua, Dec 25 2026,
+   5:28 AM): Saved path left, Back and ? beside it,
+   close right, one calm row. Header only; nothing
+   else touched. No new files; Download All 126. */
 /* Guided and Reference v158 (Joshua, Dec 25 2026,
    5:21 AM): Light renamed Guided (focused teacher
    classroom), Heavy renamed Reference (everything
@@ -17863,7 +17867,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-guided-reference-v158";
+const OFFLINE_CACHE = "radar-unified-panel-header-v159";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

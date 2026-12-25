@@ -1,3 +1,7 @@
+/* Radar for Truth — offline cache, Unified panel
+   header v159 (Joshua, Dec 25 2026, 5:28 AM):
+   Saved path left, close right, one row only.
+   No new files; Download All 126. */
 /* Radar for Truth — offline cache, Guided and
    Reference v158 (Joshua, Dec 25 2026, 5:21 AM):
    Light renamed Guided, Heavy renamed Reference,
@@ -644,7 +648,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-guided-reference-v158";
+const CACHE = "radar-unified-panel-header-v159";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest

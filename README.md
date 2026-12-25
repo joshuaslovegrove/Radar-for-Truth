@@ -2250,8 +2250,17 @@ Library live in the household version.
     stay light/heavy so old backups import
     unchanged. Kid unchanged. No new files;
     Download All stays 126 files.
-150. GitHub Pages live; test on a real phone
-151. Android wrapper (APK), signed, direct share
+150. Unified panel header v159 (Dec 25, 2026;
+    Joshua, 5:28 AM: "Maybe try the unified panel
+    header. Only it. Nothing else touched"). Word
+    panel top chrome is one calm row: Saved path
+    left, Back and ? beside it, close right. No
+    mode row; pinned verse, glance, flow, drawers,
+    seed pills, stepping, Save footer, walks, and
+    classroom untouched. No new files; Download
+    All stays 126 files.
+151. GitHub Pages live; test on a real phone
+152. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.
