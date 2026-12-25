@@ -1,3 +1,14 @@
+/* Verse-text verify step v237 (Joshua pasted
+   Meta AI Dec 25 2026 ~2:47 PM, scorecard
+   closed): verify.mjs checks every traced
+   entry's listed English form stands in its
+   anchored BSB verse (3,897 aligned first,
+   1,304 first aligned with English-first verse
+   checked too, 396 alignNone caution reported,
+   13 case-variant anchors named); absent form
+   exits nonzero. README names the check, its
+   limit, and next-release sample method (new
+   seed each release). Download All stays 126. */
 /* Count label + new sample v236 (Joshua pasted
    Meta AI Dec 25 2026 ~2:43 PM): count named
    English-form everywhere it stands — pill,
@@ -22560,7 +22571,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-count-label-sample-v236";
+const OFFLINE_CACHE = "radar-verse-text-verify-v237";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

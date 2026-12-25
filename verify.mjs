@@ -6,8 +6,12 @@
        data/books/*.js, diffs the per-book table
        against README, recomputes the bundle checksum,
        checks the Download All manifest (126 files,
-       all present), and counts traced entries
-       (3,618 OT / 1,979 NT). Any drift exits 1.
+       all present), counts traced entries
+       (3,618 OT / 1,979 NT), and checks every
+       traced entry's listed English form actually
+       stands in its anchored BSB verse (first
+       mention, or first aligned mention where the
+       panel names one). Any drift exits 1.
      node verify.mjs path/to/bsb.txt
        Also diffs every bundled verse against a fresh
        bereanbible.com/bsb.txt download, verse by
@@ -34,6 +38,8 @@ const files = readdirSync(booksDir)
 const EXPECTED = {
   books: 66, chapters: 1189, verses: 31102,
   downloadAll: 126, tracedOT: 3618, tracedNT: 1979,
+  alignedFirst: 3897, firstAlign: 1304, alignNone: 396,
+  caseVariantAnchors: 13,
   checksum:
     "1adaf2bdeaeaff96a9cb7ffefc42a67f95cc5282a5a8780f6702d3ca7edae81c"
 };
@@ -154,6 +160,7 @@ check("Download All files exist on disk",
   (missingFiles.length ? "; e.g. " + missingFiles.slice(0, 5).join(", ") : ""));
 
 /* Traced-entry counts vs the stated 3,618 OT / 1,979 NT. */
+const traced = [];
 for (const [file, key, label, expected] of [
   ["lexicon-ot.js", "RADAR_LEXICON_OT", "traced OT entries", EXPECTED.tracedOT],
   ["lexicon-nt.js", "RADAR_LEXICON_NT", "traced NT entries", EXPECTED.tracedNT]
@@ -161,9 +168,108 @@ for (const [file, key, label, expected] of [
   vm.runInContext(
     readFileSync(join(root, "data", file), "utf8"),
     sandbox, { filename: file });
-  const count = (sandbox.window[key] || []).length;
-  check(label, count === expected, count + " entries");
+  const entries = sandbox.window[key] || [];
+  traced.push(...entries);
+  check(label, entries.length === expected,
+    entries.length + " entries");
 }
+
+/* Verse-text anchors (v237): every traced entry's
+   listed English form must actually stand in the
+   BSB verse the panel anchors it to — the first
+   aligned mention where firstAlign stands, else
+   the first mention. Where firstAlign stands, the
+   earlier English-form first verse the panel names
+   is checked too. Matching follows the count
+   basis: standalone word, not inside a hyphenated
+   compound (compoundOnly entries count hyphenated
+   occurrences); exact-basis and name entries match
+   the exact printed form, with a case-variant-only
+   anchor (the form printed capitalized, e.g. "God"
+   for the god entry at Genesis 1:1) reported as a
+   named exception, never silently passed. The 396
+   alignNone entries are the caution class: no verse
+   has form and lemma tagged together, certainty
+   uncertain, panel caution stands — reported here,
+   and their English-form first verse is still
+   checked like every other anchor. A form absent
+   from its anchored verse in any case is true
+   drift and exits nonzero. Limit, stated plainly:
+   this proves the English form stands in the
+   anchored verse, not token-level proof it renders
+   that lemma there. */
+const escRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const formStands = (entry, text, anyCase) => {
+  const exact = !anyCase &&
+    (entry.basis === "exact" || entry.kind === "name");
+  for (const form of entry.forms || []) {
+    const flags = exact ? "" : "i";
+    const standalone = new RegExp(
+      "(?<![A-Za-z'\\-])" + escRe(form) +
+      "(?![A-Za-z'\\-])", flags);
+    if (standalone.test(text)) return true;
+    if (entry.compoundOnly && new RegExp(
+      "(?<![A-Za-z'])" + escRe(form) +
+      "(?![A-Za-z'])", flags).test(text)) return true;
+  }
+  return false;
+};
+const verseText = ref => {
+  const meta = bookmeta[ref[0]];
+  const book = meta && books[meta.name];
+  return book && book.chapters[ref[1] - 1] &&
+    book.chapters[ref[1] - 1][ref[2] - 1];
+};
+const refName = ref => bookmeta[ref[0]].name + " " +
+  ref[1] + ":" + ref[2];
+const classes = { aligned: 0, firstAlign: 0, alignNone: 0 };
+let anchorMisses = 0, caseVariants = 0;
+const anchorExamples = [], caseExamples = [];
+for (const entry of traced) {
+  const cls = entry.alignNone ? "alignNone"
+    : entry.firstAlign ? "firstAlign" : "aligned";
+  classes[cls]++;
+  const anchors = entry.firstAlign && entry.first
+    ? [entry.firstAlign, entry.first]
+    : [entry.firstAlign || entry.first];
+  for (const anchor of anchors) {
+    const text = anchor && verseText(anchor);
+    if (text === undefined || !formStands(entry, text, true)) {
+      anchorMisses++;
+      if (anchorExamples.length < 5) anchorExamples.push(
+        entry.label + " " + entry.strongs + " forms [" +
+        (entry.forms || []).join(", ") + "] not in " +
+        (anchor ? refName(anchor) : "no anchor"));
+    } else if (!formStands(entry, text, false)) {
+      caseVariants++;
+      if (caseExamples.length < 3) caseExamples.push(
+        entry.label + " " + entry.strongs + " at " +
+        refName(anchor));
+    }
+  }
+}
+check("verse-text anchors",
+  anchorMisses === 0 &&
+    classes.aligned === EXPECTED.alignedFirst &&
+    classes.firstAlign === EXPECTED.firstAlign &&
+    classes.alignNone === EXPECTED.alignNone,
+  traced.length + " entries, form stands in anchored " +
+  "verse (" + classes.aligned + " aligned first, " +
+  classes.firstAlign + " first aligned, " +
+  classes.alignNone + " alignNone caution); " +
+  anchorMisses + " absent" +
+  (anchorExamples.length
+    ? "; e.g. " + anchorExamples.join("; ") : ""));
+check("verse-text case-variant anchors",
+  caseVariants === EXPECTED.caseVariantAnchors,
+  caseVariants + " exact-basis anchors where only the " +
+  "capitalized form stands" +
+  (caseExamples.length
+    ? "; e.g. " + caseExamples.join("; ") : ""));
+console.log("info alignNone caution class — " +
+  classes.alignNone + " entries, no verse has form " +
+  "and lemma tagged together; certainty uncertain, " +
+  "panel alignment caution stands");
 
 /* Optional verse-by-verse diff against fresh bsb.txt. */
 const bsbPath = process.argv[2];

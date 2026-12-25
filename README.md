@@ -3214,6 +3214,27 @@ Library live in the household version.
     etymologies Sirion/Jabneel/Gabbai/
     Misrephoth labeled traditional/uncertain
     instead of flat. Download All stays 126.
+170bb. Verse-text verify step v237 (Dec 25, 2026;
+    Joshua pasted Meta AI ~2:47 PM, scorecard
+    closed): verify.mjs now checks every traced
+    entry's listed English form actually stands in
+    its anchored BSB verse — first aligned mention
+    where named (1,304, English-form first verse
+    checked too), else first mention (3,897
+    aligned) — with the 396 alignNone entries
+    reported as the caution class (uncertain, panel
+    caution stands, anchor still checked) and 13
+    exact-basis case-variant anchors (capitalized
+    form only, e.g. "God" for god H430 at Genesis
+    1:1) reported as named exceptions. A form
+    absent in any case exits nonzero; negative test
+    on a broken copy failed naming the entry.
+    README Verify section names the check, its
+    limit (form in verse, not token-level proof),
+    and the plain-sense sample method for the next
+    release: new seed each release, 20 unique,
+    gloss + verse + form-in-verse. Download All
+    stays 126.
 171. GitHub Pages live; test on a real phone
 172. Android wrapper (APK), signed, direct share
 
@@ -3230,11 +3251,43 @@ books/chapters/verses (66 / 1,189 / 31,102), diffs
 the per-book table below against the bundle,
 recomputes the bundle checksum published below,
 checks the Download All manifest (126 files, every
-one present on disk), and counts the traced entries
-(3,618 OT / 1,979 NT). Any drift exits nonzero.
+one present on disk), counts the traced entries
+(3,618 OT / 1,979 NT), and checks every traced
+entry's listed English form actually stands in the
+BSB verse the panel anchors it to — the first
+aligned mention where one is named (1,304 entries;
+the earlier English-form first verse is checked
+too), else the first mention (3,897 aligned). The
+396 alignNone entries are reported as the caution
+class: no verse has form and lemma tagged together,
+certainty uncertain, panel alignment caution
+stands, and their English-form first verse is still
+checked. Thirteen exact-basis anchors stand only in
+capitalized form in the anchored verse (for example
+"God" for the god entry at Genesis 1:1) and are
+reported as case-variant exceptions, never silently
+passed. A form absent from its anchored verse in
+any case is true drift and exits nonzero. This
+proves the English form stands in the anchored
+verse, not token-level proof it renders that lemma
+there. Any drift exits nonzero.
 That per-book table matching this README proves
 internal consistency, not correctness against the
 canon.
+
+Plain-sense sample method, each release: draw 20
+unique traced entries with mulberry32 under a new
+seed each release (seed 20261225, then 20261226),
+and check each Plain sense against its Strong's
+gloss, the anchored verse, and whether the listed
+English form actually appears in that verse.
+Flag any summary adding interpretation, dropping
+the operative sense, or anchored where the form
+renders a different word without the panel saying
+so. The verse-text anchor check above now runs
+that last test across all 5,597 entries on every
+verify run; the sample keeps the gloss-and-verse
+reading human.
 
 `node verify.mjs path/to/bsb.txt` — download a
 fresh `bsb.txt` from bereanbible.com first, then
