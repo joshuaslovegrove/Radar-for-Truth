@@ -1,3 +1,9 @@
+/* Header calm v200 (Joshua, Dec 25 2026,
+   ~8:06 AM): the lone reader-header Easy
+   button is removed — it sat crammed above
+   Guide / place / Settings. Easy reading
+   stays in Settings and at the Guide top,
+   one shared state. Trust bar stands alone. */
 /* Copy & backup v199 (Joshua, Dec 25 2026,
    8:02 AM): repeated privacy/offline warnings
    stand as one sentence plus a Learn more
@@ -3846,16 +3852,6 @@ function applyEasyReading() {
     : "For older eyes and hands: bigger words and " +
       "buttons, and the top bar stays put.";
   if (els.easyNote) els.easyNote.textContent = note;
-  const headerEasy = document.getElementById(
-    "headerEasyToggle");
-  if (headerEasy) {
-    headerEasy.setAttribute("aria-pressed",
-      easyReading ? "true" : "false");
-    headerEasy.setAttribute("aria-label",
-      "Easy reading: " + (easyReading ? "On" : "Off"));
-    headerEasy.textContent = easyReading
-      ? "Easy ✓" : "Easy";
-  }
   /* Easy print v97: the Print chapter button stands
      only while Easy reading is on. */
   if (els.printChapterBtn) {
@@ -3883,12 +3879,6 @@ function setEasyReading(on) {
   if (!btn) return;
   btn.addEventListener("click", () => setEasyReading(on));
 });
-const headerEasyToggle = document.getElementById(
-  "headerEasyToggle");
-if (headerEasyToggle) {
-  headerEasyToggle.addEventListener("click", () =>
-    setEasyReading(!easyReading));
-}
 /* ? lesson v112: Settings and Help paint from the
    same state. Hiding is one tap in any explainer
    ("Don't show ? again") or here; showing again
@@ -20366,7 +20356,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-copy-backup-v199";
+const OFFLINE_CACHE = "radar-header-calm-v200";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

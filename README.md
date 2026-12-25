@@ -2679,6 +2679,13 @@ Library live in the household version.
     Journal, and Guide; backup nudge at >=5
     saved items and never/30+ days. No new
     files; Download All stays 126.
+170q. Header calm v200 (Dec 25, 2026; Joshua,
+    ~8:06 AM): the lone reader-header Easy
+    button from v195 is removed — crammed
+    above Guide / place / Settings. Easy
+    reading stays in Settings and at the
+    Guide top, one shared state; trust bar
+    stands alone. No new files; 126 stay.
 171. GitHub Pages live; test on a real phone
 172. Android wrapper (APK), signed, direct share
 
