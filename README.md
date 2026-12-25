@@ -2710,6 +2710,20 @@ Library live in the household version.
     save status keeps its own centered line
     and the Top chip stays clear above the
     footer. CSS only. No new files; 126 stay.
+170t. Panel controls v203 (Dec 25, 2026; Joshua,
+    ~11:29 AM screenshot): the Prev/Listen/Next row
+    under the pinned verse retires. Prev and Next
+    stand as hollow pills left and right of Compare
+    in the pinned footer's second row — Save /
+    Share / Copy Link above — and Listen stands as
+    a pill inside the Plain sense box, right under
+    the meaning. Same handlers and state; Kid,
+    Guided, Reference, and untraced each carry one
+    Listen, never two; where Compare rests (Kid,
+    untraced) Prev and Next center as a pair, and
+    in a walk they rest hidden. Swipe and keyboard
+    stepping unchanged; Guide and the Kid walk name
+    the new places. No new files; 126 stay.
 171. GitHub Pages live; test on a real phone
 172. Android wrapper (APK), signed, direct share
 

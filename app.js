@@ -1,3 +1,11 @@
+/* Panel controls v203 (Joshua, Dec 25 2026,
+   ~11:29 AM screenshot): the Prev/Listen/Next row
+   under the pinned verse retires. Prev and Next
+   stand as hollow pills left and right of Compare
+   in the pinned footer's second row (Save / Share /
+   Copy Link above), and Listen stands as a pill
+   inside the Plain sense box. Same handlers, same
+   state; swipe and keyboard stepping unchanged. */
 /* Footer pills v202 (Joshua, Dec 25 2026,
    ~11:19 AM screenshot): Compare hung alone
    below bare Share / Copy Link links. The
@@ -3182,7 +3190,7 @@ const els = {};
  "pickerBack","pickerCancel","pickerFilterForm","pickerFilterInput","pickerFilterStatus","bookNote","overviewToggle","contextCard","chapterHeading","verses",
  "panel","panelBackdrop","panelBody","panelFoot","panelVerse","panelTrail","panelTrailBtn",
  "panelModeSwitch","panelModeGuided","panelModeReference",
- "panelDrag","panelSubbar","panelWordPrev","panelListen","panelWordNext",
+ "panelDrag",
  "portionBar","journalRef","journalText",
  "journalList","journalStatus","themeToggle","studyMarksToggle","marksLegend","aaBtn","aaPopover","aaClose",
  "readingModeToggle","overviewFold","pageBar","chapterNav",
@@ -5865,7 +5873,7 @@ const WALK_DEFS = {
       1: "Step 1 of 4 — Tap Read story, up top under the chapter buttons. It is a retelling, not Scripture.",
       2: "Step 2 of 4 — Tap Read it in the Bible on the story card, and see the true words in Genesis.",
       3: "Step 3 of 4 — Tap Study below, then Dig into the Word Treasure word.",
-      4: "Step 4 of 4 — Tap ▶ Listen, between Prev and Next, and hear the chapter read aloud.",
+      4: "Step 4 of 4 — Tap ▶ Listen, in the What it means box, and hear the chapter read aloud.",
       5: "Walk complete ✓ Story, Bible, treasure, listen. Your ✓ Completed badge stands in How to Use. Close brings you back to your exact place in reading, and every ? in the panel will teach its part whenever you tap it."
     }
   },
@@ -5941,7 +5949,7 @@ function paintWalkCoach() {
   if (walk.step >= walkFinalStep()) markWalkComplete(walk.mode);
   if (walk.mode === "kid" && walk.step === 4 &&
       typeof listenSupported !== "undefined" && !listenSupported) {
-    text = "Step 4 of 4 — Listen is not offered on this device, so this step is just knowing where it lives: ▶ Listen between Prev and Next, above the chapter.";
+    text = "Step 4 of 4 — Listen is not offered on this device, so this step is just knowing where it lives: ▶ Listen in the What it means box.";
   }
   els.walkCoachText.textContent = text;
   els.walkCoach.classList.remove("hidden");
@@ -11771,21 +11779,23 @@ function paintPanelControls() {
       els.panelBody.scrollTop <= 600) {
     topBtn.classList.add("hidden");
   }
-  const prev = els.panelWordPrev, next = els.panelWordNext;
-  if (!prev || !next) return;
+  /* v203: Prev/Next rebuild with the footer each
+     render and Listen with the glance card, so
+     paint finds them fresh by id. */
   const words = (sheetMark && sheetMark.book === bookIdx &&
       sheetMark.chapter === chapter && studyStack.length)
     ? verseWordEls(sheetMark.v) : [];
   const show = !walk && words.length > 1 &&
     sheetMark.occ >= 0 && sheetMark.occ < words.length;
-  /* v117: Listen stands between Prev and Next,
-     centered. It reads the pinned verse's chapter
-     aloud from that verse, so it stands only where
-     that verse truly is the chapter under the
-     panel — never a guessed chapter. In a walk it
-     stands only for the Kid walk's Listen step,
-     Prev/Next still resting so steps stay exact. */
-  const listenBtn = els.panelListen;
+  /* v203: Listen stands as a pill inside the
+     Plain sense box. It reads the pinned verse's
+     chapter aloud from that verse, so it stands
+     only where that verse truly is the chapter
+     under the panel — never a guessed chapter.
+     In a walk it stands only for the Kid walk's
+     Listen step, Prev/Next still resting so
+     steps stay exact. */
+  const listenBtn = $("panelListen");
   const pinned = panelVerseRef();
   const kidWalkListen = walk && walk.mode === "kid" &&
     walk.step === 4;
@@ -11803,16 +11813,10 @@ function paintPanelControls() {
         " — closes the panel and returns to reading");
     }
   }
-  /* v116: no mode row in the panel; the stepping
-     row itself rests hidden when there is nothing
-     to step to and no Listen to stand. */
-  if (els.panelSubbar) {
-    els.panelSubbar.classList.toggle("hidden",
-      !show && !showListen);
-  }
-  prev.classList.toggle("hidden", !show);
-  next.classList.toggle("hidden", !show);
-  if (!show) return;
+  const prev = $("panelWordPrev"), next = $("panelWordNext");
+  if (prev) prev.classList.toggle("hidden", !show);
+  if (next) next.classList.toggle("hidden", !show);
+  if (!show || !prev || !next) return;
   const ref = refText([bookIdx, chapter, sheetMark.v]);
   prev.disabled = sheetMark.occ <= 0;
   next.disabled = sheetMark.occ >= words.length - 1;
@@ -11870,34 +11874,64 @@ function stepWord(delta) {
   jumpToPinnedWord([bookIdx, chapter, sheetMark.v],
     occ, words[occ].textContent);
 }
-if (els.panelWordPrev) {
-  els.panelWordPrev.addEventListener("click", () => stepWord(-1));
+/* Panel controls v203: Prev/Next rebuild as hollow
+   pills in the footer each render (left and right
+   of Compare); Listen rebuilds as a pill inside
+   the Plain sense box. One of each, ever — the
+   glance and footer are rebuilt whole, so no
+   duplicate can stand. */
+function buildStepButton(delta) {
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.id = delta < 0 ? "panelWordPrev" : "panelWordNext";
+  btn.className = "btn bridge-btn panel-step-btn hidden";
+  btn.innerHTML = delta < 0
+    ? "\u2190 <span class=\"step-word\">Prev</span>"
+    : "<span class=\"step-word\">Next</span> \u2192";
+  btn.setAttribute("aria-label", delta < 0
+    ? "Previous word in this verse"
+    : "Next word in this verse");
+  btn.addEventListener("click", () => stepWord(delta));
+  return btn;
 }
-if (els.panelWordNext) {
-  els.panelWordNext.addEventListener("click", () => stepWord(1));
+function panelListenTap() {
+  const pinned = panelVerseRef();
+  const kidWalkDone = walk && walk.mode === "kid" &&
+    walk.step === 4;
+  if (!pinned || ((pinned[0] !== bookIdx ||
+      pinned[1] !== chapter) && !kidWalkDone)) return;
+  /* Kid walk treasure dive may pin another chapter;
+     Listen then reads the chapter under the panel
+     from the reading anchor — never a dead end. */
+  const from = (pinned[0] === bookIdx &&
+    pinned[1] === chapter) ? pinned[2] : anchorVerse;
+  if (kidWalkDone) walk.step = 5;
+  closePanel(false);
+  startListen(from);
+  if (kidWalkDone) paintWalkCoach();
 }
-/* Panel Listen centered v117: tap Listen and the
-   panel gives way to reading aloud from the pinned
-   verse — the same road the Kid body button took,
-   now between Prev and Next in every mode. The Kid
-   walk finishes on this tap. */
-if (els.panelListen) {
-  els.panelListen.addEventListener("click", () => {
-    const pinned = panelVerseRef();
-    const kidWalkDone = walk && walk.mode === "kid" &&
-      walk.step === 4;
-    if (!pinned || ((pinned[0] !== bookIdx ||
-        pinned[1] !== chapter) && !kidWalkDone)) return;
-    /* Kid walk treasure dive may pin another chapter;
-       Listen then reads the chapter under the panel
-       from the reading anchor — never a dead end. */
-    const from = (pinned[0] === bookIdx &&
-      pinned[1] === chapter) ? pinned[2] : anchorVerse;
-    if (kidWalkDone) walk.step = 5;
-    closePanel(false);
-    startListen(from);
-    if (kidWalkDone) paintWalkCoach();
-  });
+function buildGlanceListen() {
+  const glance = els.panelBody
+    ? els.panelBody.querySelector(".word-glance") : null;
+  if (!glance || glance.querySelector("#panelListen")) return;
+  const row = document.createElement("div");
+  row.className = "glance-listen-row";
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.id = "panelListen";
+  btn.className = "btn panel-listen-btn hidden";
+  btn.textContent = "\u25b6 Listen";
+  btn.setAttribute("aria-label",
+    "Listen to this chapter read aloud");
+  btn.addEventListener("click", panelListenTap);
+  row.appendChild(btn);
+  /* Inside the box, right under the meaning —
+     Plain sense traced/Kid, the honest line
+     untraced. */
+  const anchor = glance.querySelector(".plain-sense") ||
+    glance.querySelector(".meaning");
+  if (anchor) anchor.after(row);
+  else glance.appendChild(row);
 }
 /* Full-screen panel v110: the verse pins at the
    panel top — on their radar — with the tapped
@@ -12294,7 +12328,8 @@ $("panelBack").addEventListener("click", () => {
     const el = e.target;
     if (el && el.closest && el.closest(
         "input, textarea, select, .flow-bar, " +
-        ".trail-pills, .pill-row, .panel-subbar")) {
+        ".trail-pills, .pill-row, .panel-foot, " +
+        ".glance-listen-row")) {
       start = null; return;
     }
     start = { x: t.clientX, y: t.clientY, t: Date.now() };
@@ -12768,6 +12803,7 @@ function renderPanel() {
   }
   if (node.type === "entry") renderEntry(byId[node.id]);
   else renderPlainWord(node.word);
+  buildGlanceListen(); /* v203: Listen in the box */
   classroomRestoreLiveHints();
   /* Heavy expand all v130: quiet toggle atop the
      Root & Lexicon drawer; commentary pills in
@@ -13031,8 +13067,20 @@ function renderPanel() {
       "return to reading.";
     els.panelFoot.appendChild(tip);
   }
-  if (els.panelFoot) els.panelFoot.appendChild(saveRow);
-  else foot.appendChild(saveRow);
+  /* Panel controls v203: two centered pill rows —
+     Save / Share / Copy Link, then Prev / Compare /
+     Next, Prev and Next hollow like Compare. Where
+     Compare rests (Kid, untraced) Prev and Next
+     center as a pair; in a walk they rest hidden
+     and Compare stands alone. */
+  const footRow1 = document.createElement("div");
+  footRow1.className = "panel-foot-row";
+  const footRow2 = document.createElement("div");
+  footRow2.className = "panel-foot-row panel-foot-row-step";
+  if (els.panelFoot) {
+    els.panelFoot.append(footRow1, footRow2);
+    footRow1.appendChild(saveRow);
+  } else foot.appendChild(saveRow);
   /* Gentle engagement v84: Share beside Save — Save
      stays the sole primary footer action, Share is
      the quiet second. Exact word snippet format;
@@ -13048,7 +13096,7 @@ function renderPanel() {
       deepLinkUrl(studyOrigin[0], studyOrigin[1],
         studyOrigin[2], currentDiveStrongs()),
       shareBtn));
-  if (els.panelFoot) els.panelFoot.appendChild(shareBtn);
+  if (els.panelFoot) footRow1.appendChild(shareBtn);
   else foot.appendChild(shareBtn);
   /* Micro-UX v198: explicit Copy Link in the Word
      Panel too, exact verse + Strong's deep link. */
@@ -13073,18 +13121,19 @@ function renderPanel() {
       }, 1800);
     });
   });
-  if (els.panelFoot) els.panelFoot.appendChild(copyLinkBtn);
+  if (els.panelFoot) footRow1.appendChild(copyLinkBtn);
   else foot.appendChild(copyLinkBtn);
   /* Thought weaving v90: compare pin beside Share;
      the side-by-side card stands above the foot. */
   const compareBtn = buildCompareButton(node);
-  if (compareBtn) {
-    if (els.panelFoot) els.panelFoot.appendChild(compareBtn);
-    else foot.appendChild(compareBtn);
-  }
+  if (els.panelFoot) {
+    footRow2.appendChild(buildStepButton(-1));
+    if (compareBtn) footRow2.appendChild(compareBtn);
+    footRow2.appendChild(buildStepButton(1));
+  } else if (compareBtn) foot.appendChild(compareBtn);
   /* Seed explainers v102: ? for the pinned foot itself */
   if (els.panelFoot) {
-    appendExplainer(els.panelFoot, "save",
+    appendExplainer(footRow1, "save",
       "What Save, Share, and Compare do");
   }
   const compareCard = buildCompareCard(node);
@@ -14043,8 +14092,9 @@ const PANEL_EXPLAINERS = {
       "journal entry, without moving you. Saving " +
       "again never duplicates the word; a new note " +
       "saves by itself. Share sends the word " +
-      "insight; Compare pins this word beside the " +
-      "next one you tap.",
+      "insight; Prev and Next step word to word " +
+      "in your verse, and Compare pins this word " +
+      "beside the next one you tap.",
     heavy: "Save to Journal appends the word or " +
       "full trail outline plus any pending note " +
       "and tags to today's entry, once — repeats " +
@@ -16150,9 +16200,8 @@ function renderEntry(e) {
     /* Kid stories v71: Egermeier retelling card for
        this chapter, where one honestly matches */
     appendKidStory(els.panelBody, studyOrigin);
-    /* v117: Listen stands between Prev and Next in
-       the stepping row (paintPanelControls) — the
-       big body button retires, panel calmer. */
+    /* v203: Listen stands in the What it means
+       box (buildGlanceListen) — one pill, calm. */
     return;
   }
   const heavy = diveMode === "heavy";
@@ -20498,7 +20547,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-footer-pills-v202";
+const OFFLINE_CACHE = "radar-panel-controls-v203";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
