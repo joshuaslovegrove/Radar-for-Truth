@@ -1,3 +1,12 @@
+/* Garden reassurance v150 (Joshua, Dec 25 2026,
+   4:11 AM): one tiny line inside the Garden
+   area on Study, standing with the preview
+   counts before the pill opens, empty and
+   seeded alike — "Your garden only grows
+   forward — nothing withers when you take a
+   break." Studies stay above the garden;
+   preview stays compact. No new files;
+   Download All stays 126 files. */
 /* Editorial selections v149 (Joshua, Dec 25 2026,
    4:09 AM): Topics, Personal Foundations, and
    Reading Plans named original editorial
@@ -17415,7 +17424,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-editorial-selections-v149";
+const OFFLINE_CACHE = "radar-garden-reassurance-v150";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

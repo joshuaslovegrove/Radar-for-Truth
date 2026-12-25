@@ -2142,8 +2142,18 @@ Library live in the household version.
     heads; Help quick reference, README, and
     ATTRIBUTION matched. No new files;
     Download All stays 126 files.
-141. GitHub Pages live; test on a real phone
-142. Android wrapper (APK), signed, direct share
+141. Garden reassurance v150 (Dec 25, 2026;
+    Joshua 4:11 AM). One tiny line stands
+    inside the Garden area on Study, with the
+    preview counts before the pill opens,
+    empty garden and seeded alike: "Your
+    garden only grows forward — nothing
+    withers when you take a break." Studies
+    stay above the garden; preview stays
+    compact. No new files; Download All
+    stays 126 files.
+142. GitHub Pages live; test on a real phone
+143. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.

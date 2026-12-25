@@ -1,3 +1,10 @@
+/* Radar for Truth — offline cache, Garden
+   reassurance v150 (Joshua, Dec 25 2026,
+   4:11 AM: one tiny line with the garden
+   preview on Study — only grows forward,
+   nothing withers on a break; visible before
+   the pill opens, empty and seeded alike).
+   No new files; Download All stays 126. */
 /* Radar for Truth — offline cache, Editorial
    selections v149 (Joshua, Dec 25 2026, 4:09 AM:
    Topics, Personal Foundations, Reading Plans
@@ -604,7 +611,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-editorial-selections-v149";
+const CACHE = "radar-garden-reassurance-v150";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest

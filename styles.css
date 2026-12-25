@@ -2521,6 +2521,14 @@ html[data-easy="on"] .study-next-btn{min-height:64px}
   font-size:.95em; line-height:1.5; font-weight:bold;
 }
 html[data-easy="on"] .garden-preview{font-size:1em}
+/* Garden reassurance v150: one tiny grace line
+   with the preview, before the pill opens;
+   wraps clean in Easy reading. */
+.garden-reassurance{
+  margin:4px auto 0; text-align:center;
+  color:var(--muted); font-size:.9em; line-height:1.45;
+}
+html[data-easy="on"] .garden-reassurance{font-size:1em}
 /* Studies above garden v123: garden pill centered
    below the cards; body breathes when open. */
 .seed-garden .seed-pill-row{margin-top:0}
