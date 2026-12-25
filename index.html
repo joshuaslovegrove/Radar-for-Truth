@@ -140,7 +140,9 @@
       <select id="listenVoice" class="btn aa-full" aria-labelledby="aaVoiceLabel">
         <option value="">Device default voice</option>
       </select>
+      <button id="listenVoiceTest" class="btn aa-full" type="button">Test voice</button>
       <p class="aa-note" id="listenVoiceNote">Voices come from this device, so quality varies. If no voices are listed, Listen uses the device default.</p>
+      <p class="aa-note" id="listenVoiceTestStatus" role="status"></p>
       <p class="aa-label">Journal prompts</p>
       <button id="journalPromptToggle" class="btn aa-full" type="button" aria-pressed="true" aria-label="Journal prompts">On</button>
       </details>
@@ -152,7 +154,7 @@
       <div class="aa-settings" id="aaSettingsOffline">
       <p class="aa-label">Data &amp; backup</p>
       <div class="offline-actions">
-        <p id="offlineStatusLine" class="note offline-status-line" role="status">Offline status: checking…</p>
+        <p id="offlineStatusLine" class="note offline-status-line" role="status">Offline: checking…</p>
         <button id="downloadAllBtn" class="btn primary" type="button">Download All for Offline</button>
         <!-- Offline honesty v147, layered v156 (Joshua,
              Dec 25 2026, 4:54 AM): one quiet line where
@@ -377,7 +379,7 @@
           only — context gives the meaning; debated roots are
           omitted or marked uncertain.</p>
       </div>
-        <p class="aa-version">Radar for Truth — Guide Save &amp; note v197</p>
+        <p class="aa-version">Radar for Truth — Micro-UX v198</p>
       </details>
     </div>
   </div>

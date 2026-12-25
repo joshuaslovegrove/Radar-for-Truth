@@ -2667,6 +2667,12 @@ Library live in the household version.
     to word / Getting back; depth and ?
     retirement corrected to current app.
     No new files; Download All stays 126.
+170o. Micro-UX v198 (Dec 25, 2026; Joshua,
+    8:02 AM): Word Panel Copy Link beside
+    Share; Test voice previews chosen Listen
+    voice at current speed; one compact
+    Offline: badge in Settings and Read.
+    No new files; Download All stays 126.
 171. GitHub Pages live; test on a real phone
 172. Android wrapper (APK), signed, direct share
 

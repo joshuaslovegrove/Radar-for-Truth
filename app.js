@@ -1,3 +1,10 @@
+/* Micro-UX v198 (Joshua, Dec 25 2026, 8:02 AM):
+   Word Panel Copy Link beside Share; Test voice
+   previews the chosen Listen voice at the current
+   speed; one compact Offline: badge wording in
+   Settings and Read. Deep-link parsing, verse
+   Copy Link/Share, and Listen highlight/follow
+   already stood from v176/v186/v182. */
 /* Guide Save & note v197 (audit): in-page
    description/OG/Twitter/canonical follow the
    verse for browsers that read them live;
@@ -7982,6 +7989,58 @@ function setupListenVoice() {
     listenVoice = sel.value;
     store.set("listenVoice", listenVoice);
   });
+  const testBtn = document.getElementById("listenVoiceTest");
+  const testStatus = document.getElementById(
+    "listenVoiceTestStatus");
+  if (testBtn && !testBtn.dataset.wired) {
+    testBtn.dataset.wired = "1";
+    if (!listenSupported) {
+      testBtn.disabled = true;
+      if (testStatus) testStatus.textContent =
+        "Voice preview is not available in this browser.";
+    }
+    testBtn.addEventListener("click", () => {
+      if (!listenSupported) return;
+      if (typeof listen !== "undefined" &&
+          (listen.mode === "playing" ||
+           listen.mode === "paused")) {
+        if (testStatus) testStatus.textContent =
+          "Stop Listen first, then test the voice.";
+        return;
+      }
+      let utt;
+      try {
+        utt = new window.SpeechSynthesisUtterance(
+          "Radar for Truth. Tap any word for its root.");
+      } catch (e) {
+        if (testStatus) testStatus.textContent =
+          "Voice preview could not start here.";
+        return;
+      }
+      utt.rate = LISTEN_RATES[listenSpeed] || 1;
+      utt.lang = navigator.language || "en-US";
+      applyListenVoice(utt);
+      utt.onend = () => {
+        if (testStatus) testStatus.textContent =
+          "Voice preview finished.";
+      };
+      utt.onerror = event => {
+        const err = event && event.error;
+        if (err === "interrupted" || err === "canceled") return;
+        if (testStatus) testStatus.textContent =
+          "Voice preview could not play here.";
+      };
+      try {
+        window.speechSynthesis.cancel();
+        window.speechSynthesis.speak(utt);
+        if (testStatus) testStatus.textContent =
+          "Playing voice preview at the current Listen speed…";
+      } catch (e) {
+        if (testStatus) testStatus.textContent =
+          "Voice preview could not start here.";
+      }
+    });
+  }
 }
 /* Quiet polish v75: stop-after-chapter, on by default —
    exactly the old behavior. Turning it off honestly
@@ -12857,6 +12916,31 @@ function renderPanel() {
       shareBtn));
   if (els.panelFoot) els.panelFoot.appendChild(shareBtn);
   else foot.appendChild(shareBtn);
+  /* Micro-UX v198: explicit Copy Link in the Word
+     Panel too, exact verse + Strong's deep link. */
+  const copyLinkBtn = document.createElement("button");
+  copyLinkBtn.type = "button";
+  copyLinkBtn.className = "btn bridge-btn copy-link-btn";
+  copyLinkBtn.textContent = "Copy Link";
+  copyLinkBtn.setAttribute("aria-label",
+    "Copy link to " + refText(studyOrigin) +
+    (currentDiveStrongs()
+      ? " and " + currentDiveStrongs() : ""));
+  copyLinkBtn.addEventListener("click", () => {
+    copyTextToClipboard(deepLinkUrl(studyOrigin[0],
+      studyOrigin[1], studyOrigin[2],
+      currentDiveStrongs())).then(ok => {
+      copyLinkBtn.textContent = ok
+        ? "Link copied \u2713" : "Copy failed";
+      setTimeout(() => {
+        if (copyLinkBtn.isConnected) {
+          copyLinkBtn.textContent = "Copy Link";
+        }
+      }, 1800);
+    });
+  });
+  if (els.panelFoot) els.panelFoot.appendChild(copyLinkBtn);
+  else foot.appendChild(copyLinkBtn);
   /* Thought weaving v90: compare pin beside Share;
      the side-by-side card stands above the foot. */
   const compareBtn = buildCompareButton(node);
@@ -20269,7 +20353,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-guide-save-note-v197";
+const OFFLINE_CACHE = "radar-micro-ux-v198";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
@@ -20319,35 +20403,28 @@ function offlineFileList() {
 function offlineStatusText(kept, total, downloaded,
     inApk, kid) {
   if (inApk) {
-    return kid
-      ? "Offline ready \u2713 — built into this app"
-      : "Offline ready — files are built into " +
-        "this installed app";
+    return "Offline: ready \u2713 — built into this app";
   }
   if (kept >= total) {
-    return kid
-      ? "Offline ready \u2713 — kept for now"
-      : "Offline ready — all " + total +
-        " files kept for now";
+    return "Offline: ready \u2713 — kept for now (" +
+      total + " files)";
   }
   if (downloaded) {
     return kid
-      ? "Ask a grown-up to download again " +
-        "for offline"
-      : "Update downloaded, re-download for " +
-        "offline — " + kept + " of " + total +
-        " files kept for now";
+      ? "Offline: ask a grown-up to download again"
+      : "Offline: update downloaded — re-download (" +
+        kept + " of " + total + " kept)";
   }
   if (kept > 0) {
     return kid
-      ? "Partly downloaded for offline"
-      : "Partially downloaded — " + kept + " of " +
-        total + " files kept for now";
+      ? "Offline: partly downloaded"
+      : "Offline: partially downloaded — " + kept +
+        " of " + total + " kept";
   }
   return kid
-    ? "Not downloaded for offline yet"
-    : "Not downloaded for offline yet — " +
-      "Download All keeps about 25 MB";
+    ? "Offline: not downloaded yet"
+    : "Offline: not downloaded yet — Download All " +
+      "keeps about 25 MB";
 }
 let offlineKeptLast = null;
 /* Editorial labels v179 (Joshua, Dec 25 2026,
@@ -20370,10 +20447,7 @@ function paintOfflineStatus() {
   const kid = typeof diveMode !== "undefined" &&
     diveMode === "kid";
   const text = !("caches" in window) && !inApk
-    ? (kid
-      ? "Offline download is not offered here"
-      : "Offline download is not available in " +
-        "this browser copy")
+    ? "Offline: not available in this browser copy"
     : offlineStatusText(offlineKeptLast || 0, total,
         !!store.get("offlineDownloadedAt", ""),
         inApk, kid);
