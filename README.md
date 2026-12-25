@@ -1751,8 +1751,20 @@ Library live in the household version.
     stay inline; guided walks keep pills inline
     open to teach. No new files; Download All
     stays 126 files, about 25 MB.
-113. GitHub Pages live; test on a real phone
-114. Android wrapper (APK), signed, direct share
+113. ? lesson, gentle v122 (Dec 24, 2026;
+    Joshua 10:48 PM: first ? tap, pressed don't
+    show again, all disappeared before learning
+    the panel). Each ? retires on its own ("Got
+    it — hide this ?"); "Don't show any ? again"
+    stands only after three different ? opened
+    and asks a plain confirm naming the restore
+    road. Settings / Help Show brings every ?
+    back, retired ones included; readers already
+    hidden get one quiet restore whisper. Per-?
+    state rides the backup. No new files;
+    Download All stays 126 files, about 25 MB.
+114. GitHub Pages live; test on a real phone
+115. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.

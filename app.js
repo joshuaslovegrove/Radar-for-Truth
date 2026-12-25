@@ -1,3 +1,15 @@
+/* ? lesson, gentle v122 (Joshua, Dec 24 2026,
+   10:48 PM: first ? tap, pressed don't show
+   again, all disappeared before learning the
+   panel). Each ? now retires on its own ("Got
+   it — hide this ?"); "Don't show any ? again"
+   stands only after three different ? opened
+   and asks a plain confirm naming the restore
+   road. Settings / Help Show brings every ?
+   back, retired ones included. Readers already
+   hidden get one quiet restore whisper. No new
+   files; Download All stays 126 files, about
+   25 MB. */
 /* Seed popups v121 (Joshua, Dec 24 2026,
    10:41-10:43 PM: pills open their own popup
    panel — "Seems like a better utilization").
@@ -1560,6 +1572,20 @@ let easyReading = store.get("easyReading", false) === true;
    questionMarks, carried in backup) and shown
    again in Settings / Help. Default: shown. */
 let questionMarks = store.get("questionMarks", true) !== false;
+/* ? lesson, gentle v122: per-? learned state.
+   questionSeen records which explainers were
+   opened; questionRetired which retired on
+   their own. Both ride the backup. */
+let questionSeen = store.get("questionSeen", {});
+if (!questionSeen || typeof questionSeen !== "object" ||
+    Array.isArray(questionSeen)) questionSeen = {};
+let questionRetired = store.get("questionRetired", {});
+if (!questionRetired || typeof questionRetired !== "object" ||
+    Array.isArray(questionRetired)) questionRetired = {};
+function questionSeenCount() {
+  return Object.keys(questionSeen)
+    .filter(k => questionSeen[k]).length;
+}
 let pageIndex = 0;        /* current page, 0-based (v34) */
 let pageRanges = [];      /* [[firstVerse, lastVerse], ...] (v34) */
 let pageChapterKey = null;
@@ -1851,15 +1877,25 @@ function applyQuestionMarks() {
   const note = questionMarks
     ? "Small ? circles on the left explain each " +
       "part of the panel. New here? Tap a ? first " +
-      "— that is the lesson."
-    : "? marks are hidden. You learned the panel. " +
-      "Tap Show to bring them back anytime.";
+      "— that is the lesson. Each ? can retire " +
+      "on its own once learned."
+    : "? marks are hidden. Tap Show to bring " +
+      "every ? back anytime.";
   if (els.questionNote) els.questionNote.textContent = note;
   if (els.helpQuestionNote) els.helpQuestionNote.textContent = note;
   store.set("questionMarks", questionMarks);
 }
 function setQuestionMarks(show) {
   questionMarks = !!show;
+  if (questionMarks) {
+    /* v122 restore road: Show brings every ?
+       back, ones retired one by one included. */
+    questionRetired = {};
+    store.set("questionRetired", questionRetired);
+    document.querySelectorAll(".micro-tip-retired")
+      .forEach(w => w.classList.remove("micro-tip-retired"));
+    dismissHint("questionRestore");
+  }
   applyQuestionMarks();
 }
 [[true, els.questionShow], [false, els.questionHide],
@@ -7980,13 +8016,20 @@ function renderPanel() {
   });
   els.panelBody.innerHTML = "";
   if (els.panelFoot) els.panelFoot.innerHTML = "";
-  if (!hints.dive || (!hints.question && questionMarks)) {
+  const questionRestore =
+    !questionMarks && !hints.questionRestore;
+  if (!hints.dive || (!hints.question && questionMarks) ||
+      questionRestore) {
     const tip = document.createElement("div");
     tip.className = "dive-whisper";
     const tipText = document.createElement("span");
     /* ? lesson v112 (Joshua 8:43 PM): they'll see
        and tap ? first — that is the lesson. */
-    tipText.textContent = !hints.question && questionMarks
+    tipText.textContent = questionRestore
+      ? "Your ? lesson marks are hidden. Bring " +
+        "them back anytime: Settings or Help, " +
+        "then tap Show."
+      : !hints.question && questionMarks
       ? (diveMode === "kid"
         ? "New here? Tap a ? first — it tells you " +
           "what each part does."
@@ -8001,6 +8044,7 @@ function renderPanel() {
     tipDismiss.addEventListener("click", () => {
       dismissHint("dive");
       dismissHint("question");
+      dismissHint("questionRestore");
       tip.remove();
     });
     tip.append(tipText, tipDismiss);
@@ -8685,9 +8729,15 @@ function firstLineBlock(ref, count, forms, scopeNote, hideCount) {
    in context, beside the label they explain. Quiet button,
    plain-words popover, closes on ✕, a second tap, or an
    outside tap. Words and shape, never color alone. */
-function appendMicroTip(parent, label, text) {
+function appendMicroTip(parent, label, text, key) {
   const wrap = document.createElement("span");
   wrap.className = "micro-tip-wrap";
+  if (key) {
+    wrap.dataset.questionKey = key;
+    if (questionRetired[key]) {
+      wrap.classList.add("micro-tip-retired");
+    }
+  }
   const btn = document.createElement("button");
   btn.type = "button";
   btn.className = "micro-tip-btn";
@@ -8704,25 +8754,84 @@ function appendMicroTip(parent, label, text) {
   close.className = "micro-tip-close";
   close.textContent = "✕ Close";
   close.setAttribute("aria-label", "Close this tip");
-  /* ? lesson v112: once learned, don't show again.
-     Reversible in Settings / Help ("? lesson
-     marks: Show"). Kid plain words, same label. */
-  const hide = document.createElement("button");
-  hide.type = "button";
-  hide.className = "micro-tip-hide";
-  hide.textContent = "Don't show ? again";
-  hide.setAttribute("aria-label",
-    "Don't show ? again — bring them back in Settings or Help");
-  hide.addEventListener("click", e => {
+  /* ? lesson, gentle v122: this ? retires on
+     its own first. Hiding every ? stands only
+     after three different ? opened, and asks a
+     plain confirm naming the restore road — the
+     first lesson can never ambush the rest. */
+  const hideThis = document.createElement("button");
+  hideThis.type = "button";
+  hideThis.className = "micro-tip-hide micro-tip-hide-this";
+  hideThis.textContent = "Got it — hide this ?";
+  hideThis.setAttribute("aria-label",
+    "Got it — hide this ? only; the other ? " +
+    "marks stay. Bring it back in Settings or Help");
+  hideThis.addEventListener("click", e => {
+    e.stopPropagation();
+    if (key) {
+      questionRetired[key] = true;
+      questionSeen[key] = true;
+      store.set("questionRetired", questionRetired);
+      store.set("questionSeen", questionSeen);
+    }
+    setOpen(false);
+    wrap.classList.add("micro-tip-retired");
+  });
+  const hideAll = document.createElement("button");
+  hideAll.type = "button";
+  hideAll.className = "micro-tip-hide micro-tip-hide-all";
+  hideAll.textContent = "Don't show any ? again";
+  hideAll.setAttribute("aria-label",
+    "Don't show any ? again — every ? mark hides");
+  const confirm = document.createElement("span");
+  confirm.className = "micro-tip-confirm hidden";
+  const confirmText = document.createElement("span");
+  confirmText.className = "micro-tip-confirm-text";
+  confirmText.textContent =
+    "Hide every ? in the panel? Bring them back " +
+    "anytime in Settings or Help — tap Show.";
+  const confirmYes = document.createElement("button");
+  confirmYes.type = "button";
+  confirmYes.className = "micro-tip-hide micro-tip-confirm-yes";
+  confirmYes.textContent = "Hide every ?";
+  const confirmNo = document.createElement("button");
+  confirmNo.type = "button";
+  confirmNo.className = "micro-tip-hide micro-tip-confirm-no";
+  confirmNo.textContent = "Keep them";
+  confirm.append(confirmText, confirmYes, confirmNo);
+  const paintHideAll = () => {
+    hideAll.classList.toggle("hidden",
+      questionSeenCount() < 3 ||
+      !confirm.classList.contains("hidden"));
+  };
+  hideAll.addEventListener("click", e => {
+    e.stopPropagation();
+    confirm.classList.remove("hidden");
+    paintHideAll();
+    confirmNo.focus();
+  });
+  confirmNo.addEventListener("click", e => {
+    e.stopPropagation();
+    confirm.classList.add("hidden");
+    paintHideAll();
+    hideAll.focus();
+  });
+  confirmYes.addEventListener("click", e => {
     e.stopPropagation();
     setQuestionMarks(false);
   });
+  paintHideAll();
   const setOpen = open => {
     tip.classList.toggle("hidden", !open);
     btn.setAttribute("aria-expanded", open ? "true" : "false");
   };
   btn.addEventListener("click", e => {
     e.stopPropagation();
+    if (key && !questionSeen[key]) {
+      questionSeen[key] = true;
+      store.set("questionSeen", questionSeen);
+    }
+    paintHideAll();
     dismissHint("question"); /* lesson tapped, learned */
     const qw = document.querySelector(".dive-whisper");
     if (qw) qw.remove();
@@ -8739,7 +8848,7 @@ function appendMicroTip(parent, label, text) {
       setOpen(false);
     }
   });
-  tip.append(body, close, hide);
+  tip.append(body, close, hideThis, hideAll, confirm);
   wrap.append(btn, tip);
   /* ? smaller, all left v112: the ? stands at the
      left edge of its row, first in sight and in
@@ -8945,7 +9054,7 @@ function explainerText(key) {
   return e[diveMode] || e.light || "";
 }
 function appendExplainer(parent, key, label) {
-  return appendMicroTip(parent, label, explainerText(key));
+  return appendMicroTip(parent, label, explainerText(key), key);
 }
 
 function appendMeaningBlock(parent, opts) {
@@ -9009,7 +9118,7 @@ function appendMeaningBlock(parent, opts) {
       rp.className = "root-picture";
       rp.textContent = text;
       if (i === 0) {
-        appendMicroTip(rp, "What the Root picture guard means", ROOT_TIP);
+        appendMicroTip(rp, "What the Root picture guard means", ROOT_TIP, "rootpicture");
       }
       drawer.appendChild(rp);
     });
@@ -9054,7 +9163,7 @@ function appendMeaningBlock(parent, opts) {
       rp.className = "root-picture";
       rp.textContent = text;
       if (i === 0) {
-        appendMicroTip(rp, "What the Root picture guard means", ROOT_TIP);
+        appendMicroTip(rp, "What the Root picture guard means", ROOT_TIP, "rootpicture");
       }
       drawer.appendChild(rp);
     });
@@ -10442,7 +10551,7 @@ function renderEntry(e) {
   kind.className = "badge";
   kind.textContent = e.kind === "name" ? "Name or title" : "Key word";
   badges.appendChild(cert);
-  appendMicroTip(badges, "What the Certainty label means", CERTAINTY_TIP);
+  appendMicroTip(badges, "What the Certainty label means", CERTAINTY_TIP, "certainty");
   badges.append(layer, kind);
   const scopeName = e.scope === "Genesis" ? "Genesis"
     : e.scope === "OT" ? "the Old Testament" : "the New Testament";
@@ -13976,6 +14085,14 @@ function validateBackupData(data) {
       typeof data.questionMarks !== "boolean") {
     return bad("settings");
   }
+  /* ? lesson, gentle v122: per-? state rides too. */
+  for (const k of ["questionSeen", "questionRetired"]) {
+    if (k in data && (!plain(data[k]) ||
+        Object.values(data[k])
+          .some(v => typeof v !== "boolean"))) {
+      return bad("settings");
+    }
+  }
   /* Listen v56: remembered speed rides in the backup. */
   if ("listenSpeed" in data && data.listenSpeed !== "slowest" &&
       data.listenSpeed !== "slower" &&
@@ -14285,7 +14402,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-seed-popups-v121";
+const OFFLINE_CACHE = "radar-question-lesson-v122";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

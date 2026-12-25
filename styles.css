@@ -2666,6 +2666,15 @@ html[data-questions="off"] .micro-tip-wrap{display:none}
 html[data-questions="off"] body.walk-on .micro-tip-wrap{
   display:inline-block;
 }
+/* ? lesson, gentle v122: a retired ? rests alone;
+   walks show every ? and hide the hide buttons —
+   the walk is the lesson. */
+.micro-tip-retired{display:none}
+body.walk-on .micro-tip-retired{display:inline-block}
+body.walk-on .micro-tip-hide{display:none}
+.micro-tip-confirm{display:block; margin-top:6px}
+.micro-tip-confirm.hidden{display:none}
+.micro-tip-confirm-text{display:block; line-height:1.55}
 .micro-tip-hide{
   display:block; min-height:48px; margin-top:2px;
   border:none; background:transparent; color:var(--muted);
