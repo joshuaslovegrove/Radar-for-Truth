@@ -1,4 +1,4 @@
-/* Dynamic share meta v196 (audit): in-page
+/* Guide Save & note v197 (audit): in-page
    description/OG/Twitter/canonical follow the
    verse for browsers that read them live;
    GitHub Pages social previews stay static. */
@@ -20269,7 +20269,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-dynamic-meta-v196";
+const OFFLINE_CACHE = "radar-guide-save-note-v197";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

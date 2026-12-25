@@ -2661,6 +2661,12 @@ Library live in the household version.
     and canonical follow the current verse/deep
     link. GitHub Pages social previews remain
     the static app card. No new files; 126 stay.
+170n. Guide Save & note v197 (Dec 25, 2026;
+    Meta AI drop-in, facts verified): panel
+    answer split Save & note / Stepping word
+    to word / Getting back; depth and ?
+    retirement corrected to current app.
+    No new files; Download All stays 126.
 171. GitHub Pages live; test on a real phone
 172. Android wrapper (APK), signed, direct share
 
