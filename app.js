@@ -1,3 +1,22 @@
+/* Seed explainers v102 (Joshua, Dec 24 2026, 7:48 PM:
+   "Deep dive needs more '?' explaining how things work
+   within the panel. Also needs better flows like roots.
+   I do to much scrolling. Needs a seed system like the
+   app is planting seed" — stage 1 of 3). Every part of
+   the dive sheet carries a small ? that explains it in
+   place, in the reader's own mode words (Kid plain,
+   Light plain, Heavy exact) — no leaving the panel.
+   Scroll cut: a sticky jump bar (word name + Meaning /
+   Root / Threads / Ask chips) rides the top of the
+   sheet; Save / Share / Compare pin to the sheet foot,
+   always in thumb reach; a fresh Light dive starts
+   calm with both drawers folded (branching keeps the
+   reader's drawer state); long lists cap with a plain
+   "More" expander (mentions, thread-forward, Treasury,
+   senses in Light) and dictionary entries fold in
+   Light, standing open in Heavy. Nothing deleted,
+   BSB untouched, no new stored state. No new files;
+   Download All stays 126 files, about 25 MB.) */
 /* Kid digging v100 (Joshua, Dec 24 2026, 2:40 PM:
    "Yes to all kid digging" — stage 3 of 3, the
    v100 gate). Kid mode gains Who/Where cards:
@@ -1357,7 +1376,7 @@ const $ = id => document.getElementById(id);
 const els = {};
 ["placePillBtn","pickerPanel","pickerTitle","pickerBody",
  "pickerBack","pickerCancel","pickerFilterForm","pickerFilterInput","pickerFilterStatus","bookNote","overviewToggle","contextCard","chapterHeading","verses",
- "panel","panelBackdrop","panelBody","panelTrail","panelTrailBtn","panelHelp",
+ "panel","panelBackdrop","panelBody","panelFoot","panelTrail","panelTrailBtn","panelHelp",
  "panelDrag","panelSubbar","panelWordPrev","panelWordNext",
  "panelModeKid","panelModeLight","panelModeHeavy","portionBar","journalRef","journalText",
  "journalList","journalStatus","themeToggle","studyMarksToggle","marksLegend","aaBtn","aaPopover","aaClose",
@@ -2326,11 +2345,16 @@ function paintFold(btn, body, label, open, animate) {
     anim.oncancel = () => { body.style.overflow = ""; };
   }
 }
-function wireFold(btn, body, key, id, label, fallback, onToggle, forceOpen) {
+function wireFold(btn, body, key, id, label, fallback, onToggle, forceOpen, forceClosed) {
   /* Dive modes v68: Heavy opens sheet drawers outright;
      the forced open is not written to fold memory, so
-     Light keeps the reader's own remembered state. */
-  let open = forceOpen ? true : foldIsOpen(key, id, fallback);
+     Light keeps the reader's own remembered state.
+     Seed explainers v102: a fresh Light dive starts
+     calm — drawers folded, memory untouched — so a
+     remembered-open drawer never greets the next word
+     as a wall of scrolling. */
+  let open = forceOpen ? true : forceClosed ? false
+    : foldIsOpen(key, id, fallback);
   paintFold(btn, body, label, open);
   btn.addEventListener("click", () => {
     open = !open;
@@ -2358,7 +2382,11 @@ function wireFold(btn, body, key, id, label, fallback, onToggle, forceOpen) {
    reset on each renderPanel; lemma-view drawers (other
    layers) keep their own stack. */
 let sheetDrawers = [];
-function makeDrawer(parent, layer, label, legacyLayers) {
+/* Seed explainers v102: true only for the first render
+   of a fresh dive (word tap, word stepping); branching
+   along a trail keeps the reader's drawer state. */
+let sheetFreshDive = false;
+function makeDrawer(parent, layer, label, legacyLayers, explainerKey) {
   const head = document.createElement("button");
   head.type = "button";
   head.className = "fold-head drawer-head";
@@ -2368,7 +2396,20 @@ function makeDrawer(parent, layer, label, legacyLayers) {
      assistive tech, like the Trail counter already does. */
   body.id = "drawer-" + layer;
   head.setAttribute("aria-controls", body.id);
-  parent.append(head, body);
+  body._head = head;
+  if (explainerKey) {
+    /* Seed explainers v102: a ? beside the drawer head
+       explains the drawer in place — the head itself
+       stays one clean button, walk copy untouched. */
+    const row = document.createElement("div");
+    row.className = "drawer-row";
+    row.appendChild(head);
+    appendExplainer(row, explainerKey,
+      "What " + label + " is and how it works");
+    parent.append(row, body);
+  } else {
+    parent.append(head, body);
+  }
   /* Two drawers v42: drawer memory migrates — a reader who
      left any of the old six drawers open finds the merged
      drawer open, until they choose otherwise. */
@@ -2404,8 +2445,12 @@ function makeDrawer(parent, layer, label, legacyLayers) {
           }
         }
       }
-    }, heavySheet);
+    }, heavySheet,
+    /* Seed explainers v102: fresh Light dive, calm start */
+    isSheetDrawer && diveMode === "light" && sheetFreshDive);
   if (isSheetDrawer) {
+    fold.head = head;
+    fold.layer = layer;
     sheetDrawers.push(fold);
     /* Both-open memory from before v64 resolves to the
        first drawer; single-open memory is kept. */
@@ -2415,6 +2460,7 @@ function makeDrawer(parent, layer, label, legacyLayers) {
     }
   }
   head.addEventListener("click", () => {
+    sheetFreshDive = false; /* v102: reader chose a drawer */
     /* Mode walks v72: Light walk drawer steps — Root &
        Lexicon (step 2), then Scripture Threads (step 3).
        Heavy drawers stand open; no drawer step there. */
@@ -3964,6 +4010,12 @@ function buildSheetCapture() {
   label.htmlFor = "";
   area.id = "sheetNoteText";
   label.htmlFor = area.id;
+  /* Seed explainers v102: ? beside the Note label */
+  const labelRow = document.createElement("div");
+  labelRow.className = "plain-label-row";
+  labelRow.appendChild(label);
+  appendExplainer(labelRow, "note",
+    "What the Note line is and how it works");
   area.addEventListener("input", () =>
     setCaptureDraft(key, area.value));
   const actions = document.createElement("div");
@@ -3993,7 +4045,7 @@ function buildSheetCapture() {
   actions.append(
     makeRefInsertButton(area, () => contextRef),
     saveBtn, status);
-  wrap.append(label, area, actions);
+  wrap.append(labelRow, area, actions);
   return wrap;
 }
 /* Chapter-end capture: one static note line under the
@@ -6194,6 +6246,11 @@ function buildOneGoodQuestion(node) {
   const label = document.createElement("p");
   label.className = "one-question-label";
   label.textContent = "One good question";
+  const labelRow = document.createElement("div");
+  labelRow.className = "plain-label-row";
+  labelRow.appendChild(label);
+  appendExplainer(labelRow, "question",
+    "What One good question is and how it works");
   const q = document.createElement("p");
   q.className = "one-question-text";
   q.textContent = diveMode === "kid"
@@ -6215,7 +6272,7 @@ function buildOneGoodQuestion(node) {
     area.focus();
     area.scrollIntoView({ block: "center", behavior: "auto" });
   });
-  wrap.append(label, q, jot);
+  wrap.append(labelRow, q, jot);
   return wrap;
 }
 
@@ -6316,6 +6373,7 @@ let studyReturnAction = null; /* set when opened from a worksheet:
 let sheetMark = null; /* {book, chapter, v, word, occ} tapped in Read (v32) */
 let sheetView = "read"; /* view the sheet opened over (v32) */
 function openStudy(node, origin, returnAction, mark) {
+  sheetFreshDive = true; /* v102: fresh dive starts calm */
   /* Listen v56: diving pauses the reading; closing the
      sheet resumes it (closePanel). */
   if (typeof pauseListen === "function") pauseListen("dive");
@@ -6338,6 +6396,7 @@ function openStudy(node, origin, returnAction, mark) {
   ensureWordIndex().then(() => { if (studyStack.length) renderPanel(); }).catch(() => {});
 }
 function branchStudy(node) {
+  sheetFreshDive = false; /* v102: trail keeps drawer state */
   if (typeof pauseListen === "function") pauseListen("dive");
   dismissHint("dive"); /* branching retires the dive tip */
   if (walk && walk.mode === "light" && walk.step === 4) walk.step = 5;
@@ -6396,6 +6455,7 @@ function stepWord(delta) {
   if (occ < 0 || occ >= words.length) return;
   const part = words[occ].textContent;
   const v = sheetMark.v;
+  sheetFreshDive = true; /* v102: stepped word starts calm */
   crossfadePanelBody(() => {
     anchorVerse = v; savePlace();
     sheetMark = { book: bookIdx, chapter, v, word: part, occ };
@@ -6507,6 +6567,7 @@ function finishSheetClose() {
 function closePanel(clearToOrigin, dragY) {
   if (els.panel.classList.contains("sheet-closing") &&
       !studyStack.length) return;
+  if (els.panelFoot) els.panelFoot.innerHTML = "";
   trailListOpen = false;
   const wasOpen = !els.panel.classList.contains("hidden");
   clearSheetMarkPaint();
@@ -6709,6 +6770,93 @@ function renderTrail() {
   row.appendChild(clearBtn);
   trail.appendChild(row);
 }
+
+/* Seed explainers v102 scroll cut: a sticky jump bar
+   rides the top of the sheet — the word's name stays
+   in sight, and one tap lands on Meaning, Root,
+   Threads, or Ask instead of a long scroll. Drawer
+   chips open their drawer first. Hidden in a guided
+   walk so walk steps stay exact. */
+let currentJumpBar = null;
+function jumpToPanelTarget(target) {
+  if (!target || !els.panelBody) return;
+  const bar = currentJumpBar;
+  const barH = bar ? bar.offsetHeight : 0;
+  els.panelBody.scrollTop =
+    Math.max(0, target.offsetTop - barH - 10);
+}
+function addJumpChip(key, label, aria, action) {
+  const bar = currentJumpBar;
+  if (!bar || bar.querySelector('[data-jump="' + key + '"]')) {
+    return;
+  }
+  const chip = document.createElement("button");
+  chip.type = "button";
+  chip.className = "jump-chip";
+  chip.dataset.jump = key;
+  chip.textContent = label;
+  chip.setAttribute("aria-label", aria);
+  chip.addEventListener("click", action);
+  const ask = bar.querySelector('[data-jump="ask"]');
+  if (ask && key !== "ask") bar.insertBefore(chip, ask);
+  else bar.appendChild(chip);
+}
+function buildJumpBar(node) {
+  currentJumpBar = null;
+  if (walk) return null;
+  const bar = document.createElement("div");
+  bar.className = "jump-bar";
+  bar.setAttribute("role", "group");
+  bar.setAttribute("aria-label",
+    "Jump to a part of this word study");
+  const name = document.createElement("span");
+  name.className = "jump-word";
+  name.textContent = nodeLabel(node);
+  bar.appendChild(name);
+  currentJumpBar = bar;
+  const meaning = els.panelBody.querySelector(".plain-label-row");
+  if (meaning) {
+    addJumpChip("meaning",
+      diveMode === "kid" ? "Meaning" : "Meaning",
+      "Jump to " + (diveMode === "kid"
+        ? "What it means" : "Plain sense"),
+      () => jumpToPanelTarget(meaning));
+  }
+  const first = els.panelBody.querySelector(
+    ".first-line-box, .first-mention, .kid-story");
+  if (diveMode === "kid" && first) {
+    addJumpChip("first", "\u2605 First",
+      "Jump to where this word first shows up",
+      () => jumpToPanelTarget(first));
+  }
+  sheetDrawers.forEach(d => {
+    if (!d.head) return;
+    const isRoot = d.layer === "meaning";
+    addJumpChip(isRoot ? "root" : "threads",
+      isRoot ? "Root" : "Threads",
+      "Jump to " + (isRoot
+        ? "Root & Lexicon" : "Scripture Threads") +
+        " and open it",
+      () => {
+        if (d.head.getAttribute("aria-expanded") !== "true") {
+          d.head.click();
+        }
+        jumpToPanelTarget(
+          d.head.closest(".drawer-row") || d.head);
+      });
+  });
+  const ask = els.panelBody.querySelector(".one-question");
+  if (ask) {
+    addJumpChip("ask", "Ask",
+      "Jump to One good question and the note line",
+      () => jumpToPanelTarget(ask));
+  }
+  if (bar.querySelectorAll(".jump-chip").length < 2) {
+    currentJumpBar = null;
+    return null;
+  }
+  return bar;
+}
 function renderPanel() {
   const node = studyStack[studyStack.length - 1];
   if (!node) return;
@@ -6719,13 +6867,15 @@ function renderPanel() {
      landing late re-renders the panel; a jot tapped before
      that must not lose its plain-words confirmation). */
   const bridgeState = {};
-  [...els.panelBody.querySelectorAll(".bridge-row")].forEach(row => {
+  [...document.querySelectorAll(
+    "#panelBody .bridge-row, #panelFoot .bridge-row")].forEach(row => {
     const b = row.querySelector(".bridge-btn");
     const st = row.querySelector(".bridge-status");
     if (b) bridgeState[b.textContent] =
       { taps: b.dataset.taps || "0", text: st ? st.textContent : "" };
   });
   els.panelBody.innerHTML = "";
+  if (els.panelFoot) els.panelFoot.innerHTML = "";
   if (!hints.dive) {
     const tip = document.createElement("div");
     tip.className = "dive-whisper";
@@ -6788,7 +6938,10 @@ function renderPanel() {
     help.textContent = "Leave it blank and we will keep " +
       "the word names. Then tap Save to Journal together.";
     wrap.append(label, help);
-    foot.appendChild(wrap);
+    /* Seed explainers v102: the family name rides the
+       pinned foot with Save, always in reach. */
+    if (els.panelFoot) els.panelFoot.appendChild(wrap);
+    else foot.appendChild(wrap);
   }
   const saveRow = bridgeRow("Save to Journal",
     "Save this word — or the whole study trail — into today's journal entry",
@@ -6828,7 +6981,10 @@ function renderPanel() {
       paintWalkCoach();
     }
   });
-  foot.appendChild(saveRow);
+  /* Seed explainers v102: Save pins to the sheet foot */
+  saveBtn.classList.add("save-journal-btn");
+  if (els.panelFoot) els.panelFoot.appendChild(saveRow);
+  else foot.appendChild(saveRow);
   /* Gentle engagement v84: Share beside Save — Save
      stays the sole primary footer action, Share is
      the quiet second. Exact word snippet format;
@@ -6841,11 +6997,20 @@ function renderPanel() {
     "Share this word insight");
   shareBtn.addEventListener("click", () =>
     shareTextSnippet(wordShareText(node), shareBtn));
-  foot.appendChild(shareBtn);
+  if (els.panelFoot) els.panelFoot.appendChild(shareBtn);
+  else foot.appendChild(shareBtn);
   /* Thought weaving v90: compare pin beside Share;
      the side-by-side card stands above the foot. */
   const compareBtn = buildCompareButton(node);
-  if (compareBtn) foot.appendChild(compareBtn);
+  if (compareBtn) {
+    if (els.panelFoot) els.panelFoot.appendChild(compareBtn);
+    else foot.appendChild(compareBtn);
+  }
+  /* Seed explainers v102: ? for the pinned foot itself */
+  if (els.panelFoot) {
+    appendExplainer(els.panelFoot, "save",
+      "What Save, Share, and Compare do");
+  }
   const compareCard = buildCompareCard(node);
   if (compareCard) els.panelBody.appendChild(compareCard);
   /* Thought weaving v89: one good question above the
@@ -6856,7 +7021,15 @@ function renderPanel() {
      capture without leaving the sheet or the verse. */
   foot.appendChild(buildSheetCapture());
   els.panelBody.appendChild(foot);
-  [...els.panelBody.querySelectorAll(".bridge-row")].forEach(row => {
+  /* Seed explainers v102: sticky jump bar at the top */
+  const jumpBar = buildJumpBar(node);
+  if (jumpBar) {
+    const tip = els.panelBody.querySelector(".dive-whisper");
+    if (tip) tip.after(jumpBar);
+    else els.panelBody.prepend(jumpBar);
+  }
+  [...document.querySelectorAll(
+    "#panelBody .bridge-row, #panelFoot .bridge-row")].forEach(row => {
     const b = row.querySelector(".bridge-btn");
     const st = row.querySelector(".bridge-status");
     const saved = b && bridgeState[b.textContent];
@@ -6880,6 +7053,9 @@ function renderPanel() {
   paintWalkCoach();
   paintPanelControls(); /* v85 stepping + mode pill state */
   els.panelBody.scrollTop = 0; /* sheet scrolls inside itself (v32) */
+  /* v102: the calm start holds across late re-renders
+     (word index landing) until the reader toggles a
+     drawer or branches — see makeDrawer/branchStudy. */
 }
 function chipButton(text, aria, onClick, className) {
   const b = document.createElement("button");
@@ -6968,21 +7144,34 @@ function refPreviewItem(r, forms) {
   });
   return item;
 }
-function refChips(refs, limit, forms) {
+function refChips(refs, limit, forms, previewCap) {
+  /* Seed explainers v102 scroll cut: fewer tall verse
+     previews up front, extra reference pills behind a
+     plain More button — everything still reachable,
+     nothing deleted. */
+  const cap = previewCap || PREVIEW_CAP;
   const wrap = document.createElement("div");
   const shown = refs.slice(0, limit);
   const list = document.createElement("div");
   list.className = "ref-preview-list";
-  shown.slice(0, PREVIEW_CAP).forEach(r => list.appendChild(refPreviewItem(r, forms)));
+  shown.slice(0, cap).forEach(r => list.appendChild(refPreviewItem(r, forms)));
   wrap.appendChild(list);
-  if (shown.length > PREVIEW_CAP) {
+  if (shown.length > cap) {
     const pills = document.createElement("div");
     pills.className = "ref-list pill-wrap";
-    shown.slice(PREVIEW_CAP).forEach(r => {
-      pills.appendChild(chipButton(refText(r),
-        "Preview " + refText(r), () =>
-          togglePeek(wrap, r, r[2], () => refJump(r))));
-    });
+    const rest = shown.slice(cap);
+    const addPill = r => pills.appendChild(chipButton(refText(r),
+      "Preview " + refText(r), () =>
+        togglePeek(wrap, r, r[2], () => refJump(r))));
+    rest.slice(0, 4).forEach(addPill);
+    if (rest.length > 4) {
+      const moreBtn = chipButton(
+        "More mentions (" + (rest.length - 4) + " more)",
+        "Show " + (rest.length - 4) + " more mention references",
+        () => { moreBtn.remove(); rest.slice(4).forEach(addPill); },
+        "chip more-mentions");
+      pills.appendChild(moreBtn);
+    }
     wrap.appendChild(pills);
   }
   if (refs.length > shown.length) {
@@ -7269,6 +7458,8 @@ function firstMentionBlock(ref, forms, label) {
   strong.textContent = "\u2605 " + (label || "First mention") +
     ": " + refText(ref);
   head.appendChild(strong);
+  appendExplainer(head, "first",
+    "What the first mention is and how it works");
   box.append(head, firstMentionPreview(ref, forms));
   return box;
 }
@@ -7296,6 +7487,9 @@ function firstLineBlock(ref, count, forms, scopeNote, hideCount) {
     line.appendChild(document.createTextNode(
       " \u00b7 " + Number(count).toLocaleString("en-US") + "x"));
   }
+  /* Seed explainers v102: ? beside First */
+  appendExplainer(line, "first",
+    "What the first mention is and how it works");
   const preview = firstMentionPreview(ref, forms);
   preview.classList.add("hidden");
   btn.addEventListener("click", () => {
@@ -7367,6 +7561,151 @@ const ROOT_TIP =
   "verse; context gives the meaning here. That forcing is " +
   "the root fallacy, so debated roots are marked uncertain " +
   "or left out entirely.";
+/* Seed explainers v102 (Joshua, Dec 24 2026, 7:48 PM):
+   a ? beside every part of the panel, explaining how
+   that part works right where it stands — no leaving,
+   no hunting Help. Words follow the reader's mode:
+   Kid plain and short, Light plain, Heavy exact.
+   Honesty labels stay: Scripture is Scripture, and
+   everything else names itself background. */
+const PANEL_EXPLAINERS = {
+  meta: {
+    kid: "This is the word in the Bible's first " +
+      "language — Hebrew or Greek. The Bible was " +
+      "written in those words first.",
+    light: "The Hebrew or Greek word behind the " +
+      "English, how it sounds (transliteration), its " +
+      "Strong's number — the catalog number every " +
+      "study tool shares — and how many times it " +
+      "stands in this Testament. Search the number " +
+      "(like H2617) to see every verse.",
+    heavy: "Lemma, transliteration, Strong's number, " +
+      "and mention count on the declared basis stated " +
+      "in Root & Lexicon. The number is the shared " +
+      "key: search it for the full lemma verse list."
+  },
+  plain: {
+    kid: "What the word means, in small words. " +
+      "The Bible words themselves are up in the verse.",
+    light: "Plain sense: the meaning in everyday " +
+      "English, written for this app from the " +
+      "dictionary gloss — a summary to start from, " +
+      "never Scripture. The exact gloss waits in " +
+      "Root & Lexicon, labeled with its year.",
+    heavy: "Plain sense: original summary wording, " +
+      "1-2 sentences, generated from the Strong's " +
+      "gloss core and checked against it. The gloss " +
+      "itself, senses, and dictionaries stand labeled " +
+      "in Root & Lexicon below."
+  },
+  first: {
+    kid: "The star shows the first place this word " +
+      "shows up in the Bible. Tap it to peek at " +
+      "that verse.",
+    light: "First mention: where this word first " +
+      "stands in the text — the law of first mention " +
+      "starts tracing here. Tap the star reference " +
+      "to peek at the verse without leaving.",
+    heavy: "First mention on the same declared basis " +
+      "as the count — first exact-form mention, not " +
+      "a hyphenated compound. Tap to peek; the " +
+      "preview is exact BSB."
+  },
+  root: {
+    kid: "The word's roots — where it came from.",
+    light: "Root & Lexicon: the deeper word study — " +
+      "certainty labels, the count's basis, numbered " +
+      "senses from BDB (1906) or Abbott-Smith (1922), " +
+      "dictionary entries labeled by source and year, " +
+      "and the exact Strong's gloss. All background " +
+      "help, never Scripture. One drawer at a time " +
+      "keeps the sheet calm.",
+    heavy: "Root & Lexicon stands open in Heavy: " +
+      "badges and count basis, BDB/Abbott-Smith " +
+      "senses with Septuagint links, Easton and " +
+      "Smith, Gesenius or Thayer, ISBE and context " +
+      "where they truly carry the word, root picture " +
+      "with its guard, exact Strong's gloss. Every " +
+      "source labeled; dated scholarship, not proof."
+  },
+  threads: {
+    kid: "Other verses where this word travels.",
+    light: "Scripture Threads: where this word " +
+      "travels — related words to branch into, " +
+      "verses that show it, where it goes next, and " +
+      "Treasury cross-references for your verse. " +
+      "Patterns are echoes to trace, never " +
+      "fulfillment claims. Tap a verse to peek; " +
+      "Open in Read travels there.",
+    heavy: "Scripture Threads stands open in Heavy: " +
+      "OT \u2194 NT Septuagint links, same-root and " +
+      "echo branch chips, mention previews, thread " +
+      "forward, commentary excerpts labeled as " +
+      "commentary, Treasury see-also, and the " +
+      "see-all lemma pill. Echoes, never claims."
+  },
+  question: {
+    kid: "One question to think about. There is no " +
+      "wrong answer — say what you noticed.",
+    light: "One good question: a single plain prompt " +
+      "to think with, rotating by day. Optional, " +
+      "never graded. Jot an answer drops it into " +
+      "the note line so your own words land in " +
+      "the Journal.",
+    heavy: "One good question: rotating reflection " +
+      "prompt, optional and ungraded. Jot an answer " +
+      "seeds the note line; saving writes to " +
+      "today's journal entry."
+  },
+  note: {
+    kid: "Write what you noticed. It saves in " +
+      "today's journal, and you stay right here.",
+    light: "Note: capture without leaving. Saving " +
+      "appends to today's journal entry stamped " +
+      "with this verse; typed references like " +
+      "John 3:16 become tappable verse links. " +
+      "Drafts keep on this device until saved.",
+    heavy: "Note: in-sheet capture into today's " +
+      "journal entry, verse-stamped. @verse inserts " +
+      "the reference; drafts persist per trail " +
+      "until saved or cleared."
+  },
+  story: {
+    kid: "A story about this chapter, told in " +
+      "small words. It is a retelling — the Bible " +
+      "words are in the verse. Tap Read it in the " +
+      "Bible to hear the real words.",
+    light: "Story card: Egermeier's 1922 retelling " +
+      "for this chapter, labeled a retelling, " +
+      "never Scripture.",
+    heavy: "Story card: Egermeier (1922) retelling, " +
+      "labeled, with dig-in questions drawn only " +
+      "from the opening shown."
+  },
+  save: {
+    kid: "Save keeps this word in today's journal. " +
+      "Share sends it to someone. You stay right here.",
+    light: "Save to Journal keeps this word — or " +
+      "the whole trail you branched — in today's " +
+      "journal entry, without moving you. Share " +
+      "sends the word insight; Compare pins this " +
+      "word to stand beside the next one you tap.",
+    heavy: "Save to Journal appends the word or " +
+      "full trail outline to today's entry; Share " +
+      "sends the exact snippet; Compare pins a " +
+      "snapshot (label, Strong's, Plain sense, " +
+      "first mention) beside the next dive."
+  }
+};
+function explainerText(key) {
+  const e = PANEL_EXPLAINERS[key];
+  if (!e) return "";
+  return e[diveMode] || e.light || "";
+}
+function appendExplainer(parent, key, label) {
+  return appendMicroTip(parent, label, explainerText(key));
+}
+
 function appendMeaningBlock(parent, opts) {
   const label = document.createElement("p");
   label.className = "plain-label";
@@ -7375,6 +7714,13 @@ function appendMeaningBlock(parent, opts) {
      and Heavy's. Nothing is reworded — the first
      sentence stands as written. */
   label.textContent = opts.kid ? "What it means" : "Plain sense";
+  /* Seed explainers v102: ? beside the meaning label */
+  const labelRow = document.createElement("div");
+  labelRow.className = "plain-label-row";
+  labelRow.appendChild(label);
+  appendExplainer(labelRow, "plain",
+    opts.kid ? "What this part is" :
+      "What Plain sense is and how it works");
   const plain = document.createElement("p");
   plain.className = "plain-sense";
   if (opts.meaning) {
@@ -7390,7 +7736,7 @@ function appendMeaningBlock(parent, opts) {
       " occurrences). The verse list below shows every place, " +
       "with the gloss used there.";
   }
-  parent.append(label, plain);
+  parent.append(labelRow, plain);
   if (opts.kid) return; /* Kid: no drawers, no gloss wall */
   if (opts.sheet) {
     /* Two drawers v42 (sheet): one "\u25b8 Meaning & Senses"
@@ -7403,7 +7749,7 @@ function appendMeaningBlock(parent, opts) {
        quiet foot of the sheet (renderPanel). */
     if (opts.bridge) parent.appendChild(opts.bridge);
     const drawer = makeDrawer(parent, "meaning", "Root & Lexicon",
-      ["facts", "strongs", "root", "senses"]);
+      ["facts", "strongs", "root", "senses"], "root");
     if (opts.badges) drawer.appendChild(opts.badges);
     if (opts.facts) drawer.appendChild(opts.facts);
     appendSenses(drawer, parseStrongsNumbers(opts.strongs),
@@ -7581,9 +7927,11 @@ function appendDictionaryEntries(drawer, label, forms) {
       note.className = "dict-note";
       note.textContent = "Public domain dictionary entry, dated " +
         "scholarship — background, not Scripture.";
-      if (src.kind === "smith" && diveMode !== "heavy") {
-        /* Smith is the second voice: folded in Light,
-           standing open in Heavy. */
+      if (diveMode !== "heavy") {
+        /* Seed explainers v102 scroll cut: dictionary
+           entries fold in Light — Easton first voice,
+           Smith second — standing open in Heavy. The
+           drawer stays a place to dig, not a wall. */
         const foldHead = document.createElement("button");
         foldHead.type = "button";
         foldHead.className = "fold-head dict-fold-head";
@@ -7591,8 +7939,10 @@ function appendDictionaryEntries(drawer, label, forms) {
         foldBody.className = "fold-body";
         foldBody.append(body, note);
         srcSlot.append(foldHead, foldBody);
-        wireFold(foldHead, foldBody, "foldDrawer", "smith",
-          src.name + " — second voice", false);
+        wireFold(foldHead, foldBody, "foldDrawer", src.kind,
+          src.name + (src.kind === "smith"
+            ? " — second voice" : "") +
+            " — \u201c" + hit.key + "\u201d, shortened", false);
       } else {
         srcSlot.append(head, body, note);
       }
@@ -8110,7 +8460,10 @@ function appendTreasury(thread, origin, forms) {
     slot.append(head, note);
     const list = document.createElement("div");
     list.className = "ref-preview-list";
-    refs.slice(0, 6).forEach(r => {
+    /* Seed explainers v102 scroll cut: three see-also
+       previews up front in Light, rest behind More. */
+    const tskCap = diveMode === "heavy" ? 6 : 3;
+    const addRef = r => {
       const item = refPreviewItem([r[0], r[1], r[2]], forms);
       if (r[3] && r[3] > r[2]) {
         const btn = item.querySelector("button");
@@ -8122,8 +8475,20 @@ function appendTreasury(thread, origin, forms) {
         }
       }
       list.appendChild(item);
-    });
+    };
+    refs.slice(0, tskCap).forEach(addRef);
     slot.appendChild(list);
+    if (refs.length > tskCap) {
+      const moreBtn = chipButton(
+        "More see-also (" +
+          (Math.min(refs.length, 6) - tskCap) + " more)",
+        "Show more Treasury cross-references",
+        () => {
+          moreBtn.remove();
+          refs.slice(tskCap, 6).forEach(addRef);
+        }, "chip more-tsk");
+      slot.appendChild(moreBtn);
+    }
   }).catch(() => {
     const p = document.createElement("p");
     p.className = "note";
@@ -8318,10 +8683,15 @@ function appendKidStory(parent, origin) {
         const head = document.createElement("h3");
         head.className = "kid-story-head";
         head.textContent = "Story for this chapter";
+        const headRow = document.createElement("div");
+        headRow.className = "plain-label-row";
+        headRow.appendChild(head);
+        appendExplainer(headRow, "story",
+          "What the story card is");
         const title = document.createElement("p");
         title.className = "kid-story-title";
         title.textContent = st.t + " (" + st.r + ")";
-        card.append(head, title);
+        card.append(headRow, title);
         if (st.s) {
           /* Rename titles v73 (Joshua, Dec 24 2026,
              12:07 PM: "Rename titles. Keep them
@@ -8378,6 +8748,11 @@ function appendKidStory(parent, origin) {
             () => refJump([range[0], range[1], 1])));
         }
         slot.appendChild(card);
+        /* Seed explainers v102: Story joins the jump
+           bar only where a story truly stands. */
+        addJumpChip("story", "Story",
+          "Jump to the story for this chapter",
+          () => jumpToPanelTarget(slot));
       };
       matches.slice(0, 2).forEach(renderCard);
       if (matches.length > 2) {
@@ -8457,12 +8832,27 @@ function appendSenses(parent, numbers, opts) {
         ? "senses-body" : "fold-body senses-body";
       const list = document.createElement("ol");
       list.className = "senses-list";
-      bullets.forEach(b => {
+      const addBullet = b => {
         const li = document.createElement("li");
         li.textContent = b;
         list.appendChild(li);
-      });
+      };
+      /* Seed explainers v102 scroll cut: Light shows
+         the first senses, the rest behind More;
+         Heavy stands complete. */
+      const senseCap = diveMode === "heavy" ? bullets.length : 5;
+      bullets.slice(0, senseCap).forEach(addBullet);
       body.appendChild(list);
+      if (bullets.length > senseCap) {
+        const moreBtn = chipButton(
+          "More senses (" + (bullets.length - senseCap) + " more)",
+          "Show all " + bullets.length + " senses",
+          () => {
+            moreBtn.remove();
+            bullets.slice(senseCap).forEach(addBullet);
+          }, "chip more-senses");
+        body.appendChild(moreBtn);
+      }
       const note = document.createElement("p");
       note.className = "note senses-note";
       note.textContent = "Distinct senses shortened from the full " +
@@ -8695,7 +9085,8 @@ function appendBranchGroups(box, e, threadBody) {
       foldIsOpen("foldDrawer", "thread", false) ||
       foldIsOpen("foldDrawer", "every-verse", false)) load();
   else {
-    const head = threadBody.previousElementSibling;
+    const head = threadBody._head ||
+      threadBody.previousElementSibling;
     if (head) head.addEventListener("click", load, { once: true });
   }
   return echoesSection;
@@ -8804,6 +9195,10 @@ function renderEntry(e) {
      the first mention, and Listen. No drawers, no
      badges, no count machinery. The BSB verse in the
      story preview is exact, like everywhere else. */
+  /* Seed explainers v102: ? on the metadata line */
+  appendExplainer(orig, "meta",
+    "What this line means — the original word, " +
+    "its number, and its count");
   if (diveMode === "kid") {
     orig.className = "hebrew";
     orig.removeAttribute("aria-label");
@@ -8910,7 +9305,7 @@ function renderEntry(e) {
      thread-forward previews, notes), then the see-all
      pill with the true verse count at the bottom. */
   const thread = makeDrawer(els.panelBody, "threads",
-    "Scripture Threads", ["every-verse", "thread"]);
+    "Scripture Threads", ["every-verse", "thread"], "threads");
   const branchBox = document.createElement("div");
   branchBox.className = "branch-groups";
   thread.appendChild(branchBox);
@@ -8929,7 +9324,7 @@ function renderEntry(e) {
   if (e.refs.length) {
     const rh = document.createElement("h3");
     rh.textContent = e.scope === "Genesis" ? "See it in Genesis" : "See it in the Bible";
-    echoes.append(rh, refChips(e.refs, 14, e.forms));
+    echoes.append(rh, refChips(e.refs, 14, e.forms, 4));
     if (e.refsSampled) {
       const note = document.createElement("p");
       note.className = "note";
@@ -8957,7 +9352,7 @@ function renderEntry(e) {
     (e.scope === "Genesis" ? " in Genesis" : " in the Bible");
   echoes.appendChild(th);
   if (later.length) {
-    echoes.appendChild(refChips(later, 6, e.forms));
+    echoes.appendChild(refChips(later, 6, e.forms, 3));
     const echo = document.createElement("p");
     echo.className = "note";
     echo.textContent = "Echoes to follow through the text — patterns to trace, not fulfillment claims.";
@@ -12507,7 +12902,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-header-wrap-v101";
+const OFFLINE_CACHE = "radar-seed-explainers-v102";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

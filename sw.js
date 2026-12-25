@@ -1,4 +1,12 @@
-/* Radar for Truth — offline cache, header wrap v101
+/* Radar for Truth — offline cache, seed explainers v102
+   (Joshua, Dec 24 2026, 7:48 PM: "Deep dive needs more
+   '?' explaining how things work within the panel. Also
+   needs better flows like roots. I do to much scrolling.
+   Needs a seed system like the app is planting seed" —
+   stage 1 of 3: ? explainers in the panel, jump chips,
+   pinned Save foot, fresh dives start folded. No new
+   files; Download All stays 126 files, about 25 MB.) */
+/* Header wrap v101
    (Joshua screenshot, Dec 24 2026, 3:45 PM: deep-dive
    header one calm row at large text, subbar two
    planned rows on phones, "Heavy" never breaks
@@ -405,7 +413,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-header-wrap-v101";
+const CACHE = "radar-seed-explainers-v102";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest

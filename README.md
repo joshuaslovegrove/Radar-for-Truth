@@ -1480,8 +1480,27 @@ Library live in the household version.
     is never shrunk, and the Easy reading floor
     still lifts. Web fix; the
     installed APK carries it in a later update.
-93. GitHub Pages live; test on a real phone
-94. Android wrapper (APK), signed, direct share
+93. Seed explainers v102 (Dec 24, 2026; Joshua
+    7:48 PM: "Deep dive needs more '?' explaining
+    how things work within the panel. Also needs
+    better flows like roots. I do to much
+    scrolling. Needs a seed system like the app
+    is planting seed" — stage 1 of 3). Every part
+    of the dive sheet carries a small ? explaining
+    it in place, in the reader's mode words (Kid
+    plain, Light plain, Heavy exact). Scroll cut:
+    sticky jump bar (word name + Meaning / Root /
+    Threads / Ask chips; Story joins in Kid only
+    where a story truly stands), Save / Share /
+    Compare pinned to the sheet foot, fresh Light
+    dives start calm with drawers folded, long
+    lists cap behind plain More buttons, and
+    dictionary entries fold in Light. Nothing
+    deleted; BSB untouched; no new stored state.
+    No new files; Download All stays 126 files,
+    about 25 MB.
+94. GitHub Pages live; test on a real phone
+95. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.
