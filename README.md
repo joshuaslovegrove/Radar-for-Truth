@@ -2126,8 +2126,24 @@ Library live in the household version.
     Journal, Help FAQ, Sources, Speak
     status/aria, and the first-backup prompt.
     No new files; Download All stays 126.
-140. GitHub Pages live; test on a real phone
-141. Android wrapper (APK), signed, direct share
+140. Editorial selections v149 (Dec 25, 2026;
+    Joshua 4:09 AM). Sources & Attribution now
+    names Topics, Personal Foundations, and
+    Reading Plans as original editorial
+    selections written for Radar for Truth —
+    which verses are chosen (and left out) is
+    human curation, even where a topic is
+    answered with Scripture; the five Doctrine
+    lines and twenty hinge words likewise a
+    chosen summary and selection, Plain sense
+    and overviews original wording, quoted
+    Scripture exact BSB. Brief editorial lines
+    in the Topics, Foundations, and Plans
+    heads; Help quick reference, README, and
+    ATTRIBUTION matched. No new files;
+    Download All stays 126 files.
+141. GitHub Pages live; test on a real phone
+142. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.
@@ -2139,6 +2155,10 @@ Word meanings: Strong's Hebrew (1894) and Greek (1890) dictionaries,
 public domain. Traced-layer alignment: STEPBible TAHOT/TAGNT,
 Tyndale House /
 STEPBible.org, CC BY 4.0. See ATTRIBUTION.md.
+Topics, Personal Foundations, and Reading Plans are
+original editorial selections written for Radar for
+Truth — which verses are chosen (and left out) is
+human curation; quoted Scripture is exact BSB.
 Open domain only. Personal data stays on the device
 except what the reader starts: a backup or share, or
 Speak dictation, where the browser may send voice to

@@ -1,3 +1,14 @@
+/* Editorial selections v149 (Joshua, Dec 25 2026,
+   4:09 AM): Topics, Personal Foundations, and
+   Reading Plans named original editorial
+   selections written for Radar in Sources &
+   Attribution — verses chosen and left out is
+   human curation, quoted Scripture exact BSB;
+   Doctrine five and hinge twenty likewise
+   chosen. Brief lines in Study heads, Help
+   matched. OFFLINE_CACHE realigned to v149
+   (had drifted to v146). No new files;
+   Download All stays 126 files. */
 /* Privacy clarity v148 (Joshua, Dec 25 2026,
    4:06 AM): copy claims no more than the
    machinery proves. No account/ads/tracking/
@@ -17404,7 +17415,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-gesenius-verification-v146";
+const OFFLINE_CACHE = "radar-editorial-selections-v149";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

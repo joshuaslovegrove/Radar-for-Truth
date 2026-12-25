@@ -1,3 +1,11 @@
+/* Radar for Truth — offline cache, Editorial
+   selections v149 (Joshua, Dec 25 2026, 4:09 AM:
+   Topics, Personal Foundations, Reading Plans
+   named original editorial selections in
+   Sources; verses chosen and left out is human
+   curation, quoted Scripture exact BSB; Study
+   heads, Help, README, ATTRIBUTION matched).
+   No new files; Download All stays 126 files. */
 /* Radar for Truth — offline cache, Privacy
    clarity v148 (Joshua, Dec 25 2026, 4:06 AM:
    host sees the visit, Speak dictation may
@@ -596,7 +604,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-privacy-clarity-v148";
+const CACHE = "radar-editorial-selections-v149";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest

@@ -73,11 +73,17 @@
 - **Chapter overview cards:** original starter summaries written for
   this app, labeled "Overview" in the reader. Author lines are held
   honestly where the text does not name its author.
-- **Doctrine, Topics, Foundations:** the five Doctrine lines are
-  Joshua's own framing; hinge-word definitions, Topic why-lines
-  and context lines, and Personal Foundations worksheets are
-  original wording written for this app. Scripture quoted in
-  them is exact BSB, resolved from the bundled text.
+- **Doctrine, Topics, Foundations, Reading Plans:** original
+  editorial selections written for Radar for Truth. The five
+  Doctrine lines are Joshua's own framing and the twenty hinge
+  words a chosen selection; hinge-word definitions, Topic
+  questions, why-lines and context lines, Personal Foundations
+  worksheets, and Reading Plan divisions are original wording
+  and arrangement written for this app. Which verses are chosen
+  — and left out — is human curation, even where a topic is
+  answered with Scripture. Scripture quoted in them is exact
+  BSB, resolved from the bundled text; the selection around it
+  is editorial and is labeled as such in the app.
 
 - **Dictionaries (v69):** Easton's Bible Dictionary, M.G. Easton,
   *Illustrated Bible Dictionary* 3rd edition (Thomas Nelson, 1897),
