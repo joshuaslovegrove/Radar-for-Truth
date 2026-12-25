@@ -1,3 +1,12 @@
+/* Streamlined Help v127 (Joshua, Dec 25 2026,
+   1:26 AM): Easy reading, Deep dive mode, and ?
+   lesson marks live only in Settings; How to Use
+   keeps simple action links opening Settings at
+   the right control, guided walks still switch
+   mode when started, and all 12 common questions
+   group into Reading, Word Dives & Garden, and
+   Offline & Backups accordions. No new files;
+   Download All stays 126 files, about 25 MB. */
 /* Less friction v126 (Joshua, Dec 25 2026,
    1:26 AM): drafts auto-save in every Note /
    Journal box and clear on save; + Current Verse
@@ -1705,14 +1714,13 @@ const els = {};
  "journalTodayLabel","journalPrompt","journalPromptText",
  "journalPromptDismiss","journalVoice","journalVoiceStatus",
  "journalPromptToggle","diveModeKid","diveModeLight","diveModeHeavy",
- "diveModeNote","helpDiveModeKid","helpDiveModeLight",
- "helpDiveModeHeavy","helpDiveModeNote","walkKicker",
+ "diveModeNote","walkKicker",
  "walkTitle","walkDesc","walkOther",
  "listenBar","listenToggle","listenStop",
  "listenSpeed","listenNext","listenDismiss","listenStatus","listenStopAfter",
- "easyOff","easyOn","easyNote","helpEasyOff","helpEasyOn","helpEasyNote",
+ "easyOff","easyOn","easyNote",
  "questionShow","questionHide","questionNote",
- "helpQuestionShow","helpQuestionHide","helpQuestionNote",
+ 
  "printChapterBtn","printFooter","listenMini","listenMiniToggle","listenMiniBack","listenMiniSpeed","listenMiniRef","backupNudge","backupNudgeText","backupNudgeExport","backupNudgeDismiss"
 ].forEach(id => { els[id] = $(id); });
 
@@ -1817,9 +1825,6 @@ function applyDiveMode() {
      same state — one source of truth, never disagree. */
   [["kid", els.diveModeKid], ["light", els.diveModeLight],
    ["heavy", els.diveModeHeavy],
-   ["kid", els.helpDiveModeKid],
-   ["light", els.helpDiveModeLight],
-   ["heavy", els.helpDiveModeHeavy],
    ].forEach(([mode, btn]) => {
     if (!btn) return;
     btn.setAttribute("aria-pressed",
@@ -1829,8 +1834,6 @@ function applyDiveMode() {
       (diveMode === mode ? " (chosen)" : ""));
   });
   if (els.diveModeNote) els.diveModeNote.textContent =
-    DIVE_MODE_NOTES[diveMode];
-  if (els.helpDiveModeNote) els.helpDiveModeNote.textContent =
     DIVE_MODE_NOTES[diveMode];
   store.set("diveMode", diveMode);
   paintHelpModes();
@@ -1881,9 +1884,6 @@ function setDiveMode(mode) {
 }
 [["kid", els.diveModeKid], ["light", els.diveModeLight],
  ["heavy", els.diveModeHeavy],
- ["kid", els.helpDiveModeKid],
- ["light", els.helpDiveModeLight],
- ["heavy", els.helpDiveModeHeavy],
  ].forEach(([mode, btn]) => {
   if (!btn) return;
   btn.addEventListener("click", () => setDiveMode(mode));
@@ -1898,7 +1898,6 @@ function applyEasyReading() {
   document.documentElement.dataset.easy =
     easyReading ? "on" : "off";
   [[false, els.easyOff], [true, els.easyOn],
-   [false, els.helpEasyOff], [true, els.helpEasyOn]
   ].forEach(([on, btn]) => {
     if (!btn) return;
     btn.setAttribute("aria-pressed",
@@ -1916,7 +1915,6 @@ function applyEasyReading() {
     : "For older eyes and hands: bigger words and " +
       "buttons, and the top bar stays put.";
   if (els.easyNote) els.easyNote.textContent = note;
-  if (els.helpEasyNote) els.helpEasyNote.textContent = note;
   /* Easy print v97: the Print chapter button stands
      only while Easy reading is on. */
   if (els.printChapterBtn) {
@@ -1938,7 +1936,6 @@ function setEasyReading(on) {
   }
 }
 [[false, els.easyOff], [true, els.easyOn],
- [false, els.helpEasyOff], [true, els.helpEasyOn]
 ].forEach(([on, btn]) => {
   if (!btn) return;
   btn.addEventListener("click", () => setEasyReading(on));
@@ -1952,7 +1949,6 @@ function applyQuestionMarks() {
   document.documentElement.dataset.questions =
     questionMarks ? "on" : "off";
   [[true, els.questionShow], [false, els.questionHide],
-   [true, els.helpQuestionShow], [false, els.helpQuestionHide]
   ].forEach(([show, btn]) => {
     if (!btn) return;
     btn.setAttribute("aria-pressed",
@@ -1969,7 +1965,6 @@ function applyQuestionMarks() {
     : "? marks are hidden. Tap Show to bring " +
       "every ? back anytime.";
   if (els.questionNote) els.questionNote.textContent = note;
-  if (els.helpQuestionNote) els.helpQuestionNote.textContent = note;
   store.set("questionMarks", questionMarks);
 }
 function setQuestionMarks(show) {
@@ -1986,7 +1981,6 @@ function setQuestionMarks(show) {
   applyQuestionMarks();
 }
 [[true, els.questionShow], [false, els.questionHide],
- [true, els.helpQuestionShow], [false, els.helpQuestionHide]
 ].forEach(([show, btn]) => {
   if (!btn) return;
   btn.addEventListener("click", () => setQuestionMarks(show));
@@ -2378,6 +2372,30 @@ if (els.howtoBtn) {
    there) through the same door as the top-bar button. */
 document.querySelectorAll("[data-help-link]").forEach(btn => {
   btn.addEventListener("click", openHelp);
+});
+/* Streamlined Help v127: action links open Settings
+   at the right control — Display unfolded, the
+   chosen button focused and scrolled into view. */
+function openSettingsAt(which) {
+  setAaOpen(true);
+  const details = document.getElementById("displayDetails");
+  if (details) details.open = true;
+  const target = which === "easy"
+    ? (easyReading ? els.easyOn : els.easyOff)
+    : which === "mode"
+    ? ({ kid: els.diveModeKid, light: els.diveModeLight,
+         heavy: els.diveModeHeavy })[diveMode]
+    : (questionMarks ? els.questionShow : els.questionHide);
+  if (target) {
+    target.scrollIntoView({ block: "center" });
+    target.focus({ preventScroll: true });
+  }
+}
+document.querySelectorAll("[data-settings-link]").forEach(btn => {
+  btn.addEventListener("click", e => {
+    e.stopPropagation();
+    openSettingsAt(btn.dataset.settingsLink);
+  });
 });
 els.aaPopover.addEventListener("click", e => e.stopPropagation());
 document.addEventListener("click", e => {
@@ -8363,7 +8381,7 @@ function renderPanel() {
        and tap ? first — that is the lesson. */
     tipText.textContent = questionRestore
       ? "Your ? lesson marks are hidden. Bring " +
-        "them back anytime: Settings or Help, " +
+        "them back anytime in Settings, " +
         "then tap Show."
       : !hints.question && questionMarks
       ? (diveMode === "kid"
@@ -14695,7 +14713,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-less-friction-v126";
+const OFFLINE_CACHE = "radar-streamlined-help-v127";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

@@ -259,7 +259,7 @@
           only — context gives the meaning; debated roots are
           omitted or marked uncertain.</p>
       </div>
-        <p class="aa-version">Radar for Truth — Less friction v126</p>
+        <p class="aa-version">Radar for Truth — Streamlined Help v127</p>
       </details>
     </div>
   </div>
@@ -734,25 +734,22 @@
       <!-- Easy reading v96: the same switch as Settings,
            one state (radar.easyReading) — older readers
            find it here first, above the depth modes. -->
-      <p class="aa-label" id="helpEasyLabel">Easy reading</p>
-      <div class="aa-row" role="group" aria-labelledby="helpEasyLabel">
-        <button id="helpEasyOff" class="btn aa-half" type="button" aria-pressed="true" aria-label="Easy reading: Off">Off</button>
-        <button id="helpEasyOn" class="btn aa-half" type="button" aria-pressed="false" aria-label="Easy reading: On">On</button>
+      <!-- Streamline How to Use v127 (Joshua, Dec 25
+           2026, 1:26 AM): Easy reading, Deep dive
+           mode, and ? lesson marks live only in
+           Settings now. Help keeps simple action
+           links that open Settings at the right
+           control; guided walks below still switch
+           mode honestly when one starts. -->
+      <div class="help-settings-links" role="group"
+        aria-label="Settings shortcuts">
+        <button class="btn help-settings-link" type="button"
+          data-settings-link="easy">Easy reading — open in Settings →</button>
+        <button class="btn help-settings-link" type="button"
+          data-settings-link="mode">Deep dive mode — open in Settings →</button>
+        <button class="btn help-settings-link" type="button"
+          data-settings-link="question">? lesson marks — open in Settings →</button>
       </div>
-      <p class="aa-note" id="helpEasyNote">For older eyes and hands: bigger words and buttons, and the top bar stays put.</p>
-      <p class="aa-label" id="helpDiveModeLabel">Deep dive mode</p>
-      <div class="aa-row dive-mode-row" role="group" aria-labelledby="helpDiveModeLabel">
-        <button id="helpDiveModeKid" class="btn aa-third" type="button" aria-pressed="false" aria-label="Deep dive mode: Kid">Kid</button>
-        <button id="helpDiveModeLight" class="btn aa-third" type="button" aria-pressed="true" aria-label="Deep dive mode: Light">Light</button>
-        <button id="helpDiveModeHeavy" class="btn aa-third" type="button" aria-pressed="false" aria-label="Deep dive mode: Heavy">Heavy</button>
-      </div>
-      <p class="aa-note" id="helpDiveModeNote">Light: Plain sense first, deeper drawers on tap.</p>
-      <p class="aa-label" id="helpQuestionLabel">? lesson marks</p>
-      <div class="aa-row" role="group" aria-labelledby="helpQuestionLabel">
-        <button id="helpQuestionShow" class="btn aa-half" type="button" aria-pressed="true" aria-label="? lesson marks: Show">Show</button>
-        <button id="helpQuestionHide" class="btn aa-half" type="button" aria-pressed="false" aria-label="? lesson marks: Hide">Hide</button>
-      </div>
-      <p class="aa-note" id="helpQuestionNote">Small ? circles on the left explain each part of the panel. New here? Tap a ? first — that is the lesson.</p>
       <div class="walk-card">
         <p class="walk-kicker" id="walkKicker">Guided walk — Light mode</p>
         <h3 id="walkTitle">Seed Walk — Plant, Root, Branch, Fruit</h3>
@@ -775,7 +772,7 @@
       </div>
       <h3>Quick reference</h3>
       <ol class="quick-reference">
-        <li>Tap any word for its Hebrew or Greek root. <strong>Deep dive mode</strong> — Kid, Light, or Heavy, switchable above or in <strong>Settings</strong> — sets how deep the dive goes; the BSB words never change. Tap <strong>▶ Listen</strong> to hear the chapter read aloud; tap a verse number to start there.</li>
+        <li>Tap any word for its Hebrew or Greek root. <strong>Deep dive mode</strong> — Kid, Light, or Heavy, switchable in <strong>Settings</strong> — sets how deep the dive goes; the BSB words never change. Tap <strong>▶ Listen</strong> to hear the chapter read aloud; tap a verse number to start there.</li>
         <li>Save a word or trail to the Journal, or write a note right in the full-screen panel or at a chapter's end; typed references like John 3:16 become tappable verse links when you save.</li>
         <li>Search a word, phrase, reference, or Strong's number like H2617 to see every verse.</li>
         <li>Study holds Topics, plans, Doctrine, and Foundations; <strong>Settings</strong> holds display, offline download, backup, and sources.</li>
@@ -785,28 +782,8 @@
            sailing): plain answers where words are the fix,
            folded so Help stays calm. -->
       <h3>Common questions</h3>
-      <details class="faq-details">
-        <summary>Is Radar free? Do I need an account?</summary>
-        <p class="note">Free, no account, no ads, no tracking.
-          Your journal, place, plans, and settings live on this
-          device only — nothing is sent anywhere. The only way
-          anything leaves is a backup or share you start.</p>
-      </details>
-      <details class="faq-details">
-        <summary>Where is my journal? Could I lose it?</summary>
-        <p class="note">On this device, in the browser's storage.
-          Clearing browser data, or switching phones without a
-          backup, can erase it. <strong>Settings → Data &amp;
-          backup → Export (.json)</strong> saves one file that
-          holds everything; Import brings it back.</p>
-      </details>
-      <details class="faq-details">
-        <summary>A word says “Not yet traced.” Why?</summary>
-        <p class="note">About 4 in 5 words are traced to their
-          Hebrew or Greek root so far. The rest say so plainly —
-          a meaning is never guessed. Search still finds every
-          verse with that word.</p>
-      </details>
+      <details class="faq-group">
+        <summary>Reading</summary>
       <details class="faq-details">
         <summary>Why are there no underlines on the page?</summary>
         <p class="note">Study marks start off so the page reads
@@ -816,13 +793,32 @@
       </details>
       <details class="faq-details">
         <summary>Words or buttons too small?</summary>
-        <p class="note">Turn on <strong>Easy reading</strong> at
-          the top of this Help page, or in
-          <strong>Settings → Display</strong>. Words and buttons
+        <p class="note">Turn on <strong>Easy reading</strong> in
+          <strong>Settings → Display</strong> — the
+          link at the top of this Help page opens
+          Settings right there. Words and buttons
           grow, contrast strengthens, the top bar stays put,
           Listen gains a Slowest speed, and a
           <strong>Print chapter</strong> button puts the chapter
           on paper in large print. One tap turns it back off.</p>
+      </details>
+      <details class="faq-details">
+        <summary>The Listen voice sounds odd — or is missing</summary>
+        <p class="note">Listen uses your device's own voice, so
+          quality and name pronunciation vary by phone. Slower /
+          Normal / Faster sits beside the controls. If your
+          browser has no voice, the Listen button hides rather
+          than fail.</p>
+      </details>
+      </details>
+      <details class="faq-group">
+        <summary>Word Dives &amp; Garden</summary>
+      <details class="faq-details">
+        <summary>A word says “Not yet traced.” Why?</summary>
+        <p class="note">About 4 in 5 words are traced to their
+          Hebrew or Greek root so far. The rest say so plainly —
+          a meaning is never guessed. Search still finds every
+          verse with that word.</p>
       </details>
       <details class="faq-details">
         <summary>The panel is long — how do I get around it?</summary>
@@ -852,7 +848,8 @@
           chapter aloud from that verse; the panel's other
           pills stand centered too. Depth (Kid, Light,
           Heavy) is chosen
-          in <strong>Help</strong> or <strong>Settings</strong>,
+          in <strong>Settings</strong> (or by starting
+          a guided walk in Help),
           so the panel itself stays calm; a long pinned verse
           rests at two lines — tap <strong>More</strong> to
           open it whole. The path stays pinned while you
@@ -877,20 +874,38 @@
           Seeds live on this device and ride your backup.</p>
       </details>
       <details class="faq-details">
-        <summary>The Listen voice sounds odd — or is missing</summary>
-        <p class="note">Listen uses your device's own voice, so
-          quality and name pronunciation vary by phone. Slower /
-          Normal / Faster sits beside the controls. If your
-          browser has no voice, the Listen button hides rather
-          than fail.</p>
-      </details>
-      <details class="faq-details">
         <summary>Kid mode: why is there no story here?</summary>
         <p class="note">The 1922 story book covers about a third
           of chapters (345 of 1,189). Where no story stands, no
           card shows — nothing is made up. Every story is
           labeled a retelling, not Scripture, with a jump to
           read it in the Bible.</p>
+      </details>
+      <details class="faq-details">
+        <summary>Can I trust the text and the sources?</summary>
+        <p class="note">Scripture is the exact Berean Standard
+          Bible (BSB), public domain. Dictionaries, commentary,
+          and retellings are always labeled with source and year
+          and never dressed as Scripture. Full credits:
+          <strong>Settings → Sources &amp; Attribution</strong>.</p>
+      </details>
+      </details>
+      <details class="faq-group">
+        <summary>Offline &amp; Backups</summary>
+      <details class="faq-details">
+        <summary>Is Radar free? Do I need an account?</summary>
+        <p class="note">Free, no account, no ads, no tracking.
+          Your journal, place, plans, and settings live on this
+          device only — nothing is sent anywhere. The only way
+          anything leaves is a backup or share you start.</p>
+      </details>
+      <details class="faq-details">
+        <summary>Where is my journal? Could I lose it?</summary>
+        <p class="note">On this device, in the browser's storage.
+          Clearing browser data, or switching phones without a
+          backup, can erase it. <strong>Settings → Data &amp;
+          backup → Export (.json)</strong> saves one file that
+          holds everything; Import brings it back.</p>
       </details>
       <details class="faq-details">
         <summary>How big is the download? Does it work offline?</summary>
@@ -909,13 +924,6 @@
           Radar; the version line sits in
           <strong>Settings → Sources &amp; Attribution</strong>.</p>
       </details>
-      <details class="faq-details">
-        <summary>Can I trust the text and the sources?</summary>
-        <p class="note">Scripture is the exact Berean Standard
-          Bible (BSB), public domain. Dictionaries, commentary,
-          and retellings are always labeled with source and year
-          and never dressed as Scripture. Full credits:
-          <strong>Settings → Sources &amp; Attribution</strong>.</p>
       </details>
     </div>
   </section>

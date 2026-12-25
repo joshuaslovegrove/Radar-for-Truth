@@ -1813,8 +1813,18 @@ Library live in the household version.
     backup, dismissible until five more. No new
     files; Download All stays 126 files, about
     25 MB.
-118. GitHub Pages live; test on a real phone
-119. Android wrapper (APK), signed, direct share
+118. Streamlined Help v127 (Dec 25, 2026; Joshua
+    1:26 AM). Easy reading, Deep dive mode, and
+    ? lesson marks live only in Settings; How to
+    Use keeps simple action links opening
+    Settings at the right control, guided walks
+    still switch mode when started, and all 12
+    common questions group into Reading, Word
+    Dives & Garden, and Offline & Backups
+    accordions. No new files; Download All stays
+    126 files, about 25 MB.
+119. GitHub Pages live; test on a real phone
+120. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.

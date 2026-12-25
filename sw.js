@@ -1,3 +1,8 @@
+/* Radar for Truth — offline cache, Streamlined
+   Help v127 (Joshua, Dec 25 2026, 1:26 AM:
+   Settings-only toggles, Help action links,
+   grouped questions). No new files; Download
+   All stays 126 files, about 25 MB.) */
 /* Radar for Truth — offline cache, Less friction
    v126 (Joshua, Dec 25 2026, 1:26 AM: drafts,
    Current Verse, search chips, Listen mini-player,
@@ -489,7 +494,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-less-friction-v126";
+const CACHE = "radar-streamlined-help-v127";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest

@@ -3257,3 +3257,12 @@ html[data-easy="on"] .listen-mini-btn{min-height:64px}
   .listen-mini{border-radius:22px; gap:6px}
   .listen-mini-ref{flex:1 1 100%; text-align:center}
 }
+
+/* Streamlined Help v127: Settings action links and
+   grouped question accordions. */
+.help-settings-links{display:flex;flex-direction:column;gap:8px;margin:10px 0 14px}
+.help-settings-link{min-height:52px;text-align:left;font-weight:bold;border-radius:14px}
+.faq-group{border:2px solid var(--control-border);border-radius:16px;padding:6px 12px;margin:10px 0;background:var(--surface)}
+.faq-group>summary{cursor:pointer;font-weight:bold;font-size:1.08em;padding:10px 2px;min-height:48px;display:flex;align-items:center}
+.faq-group .faq-details{margin:6px 0}
+html[data-easy="on"] .help-settings-link{min-height:64px}
