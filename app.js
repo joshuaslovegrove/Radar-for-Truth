@@ -1,3 +1,5 @@
+/* Guide search v177 (Joshua, Dec 25 2026,
+   7:00 AM): filter + anchor chips in Guide. */
 /* Deep links v176 (Joshua, Dec 25 2026,
    6:58 AM): verse/word links, URL reflects
    place and dive, Share verse carries link. */
@@ -19760,7 +19762,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-deep-links-v176";
+const OFFLINE_CACHE = "radar-guide-search-v177";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
@@ -20261,11 +20263,102 @@ window.addEventListener("popstate", () => {
   }
 });
 
+/* Guide search v177 (Joshua, Dec 25 2026,
+   7:00 AM): filter box at the top of Common
+   questions, collapsible questions seed-style
+   (details), anchor chips jump straight to
+   offline / backup / not-yet-traced / Kid
+   answers. Hash anchors (#guide-offline) sit
+   beside verse query links without conflict. */
+function openGuideAnchor(id) {
+  const target = document.getElementById(id);
+  if (!target) return false;
+  const details = target.closest("details");
+  if (details) details.open = true;
+  const group = details && details.parentElement &&
+    details.parentElement.closest
+    ? details.closest(".faq-group") : null;
+  document.querySelectorAll(".faq-group")
+    .forEach(g => {
+      if (g.contains(target)) g.open = true;
+    });
+  showView("howto", true);
+  target.scrollIntoView({ block: "start" });
+  if (target.focus) {
+    target.setAttribute("tabindex", "-1");
+    target.focus({ preventScroll: true });
+  }
+  try {
+    history.replaceState(null, "",
+      location.pathname + location.search + "#" + id);
+  } catch (e) {}
+  return true;
+}
+function setupGuideSearch() {
+  const input = $("guideFilter");
+  const clear = $("guideFilterClear");
+  const status = $("guideFilterStatus");
+  if (!input) return;
+  const questions = [...document.querySelectorAll(
+    ".howto .faq-details")];
+  const groups = [...document.querySelectorAll(
+    ".howto .faq-group")];
+  function paint() {
+    const q = input.value.trim().toLowerCase();
+    let shown = 0;
+    questions.forEach(d => {
+      const hit = !q ||
+        d.textContent.toLowerCase().includes(q);
+      d.classList.toggle("hidden", !hit);
+      if (hit) shown++;
+    });
+    groups.forEach(g => {
+      const any = [...g.querySelectorAll(".faq-details")]
+        .some(d => !d.classList.contains("hidden"));
+      g.classList.toggle("hidden", !!q && !any);
+      if (q && any) g.open = true;
+    });
+    if (clear) clear.classList.toggle("hidden", !q);
+    if (status) {
+      status.textContent = !q ? ""
+        : shown === 0
+          ? "No Guide answer matches \u201c" +
+            input.value.trim() + "\u201d. Try a " +
+            "shorter word, or clear the filter."
+          : shown + (shown === 1
+            ? " answer matches." : " answers match.");
+    }
+  }
+  input.addEventListener("input", paint);
+  if (clear) {
+    clear.addEventListener("click", () => {
+      input.value = "";
+      paint();
+      input.focus();
+    });
+  }
+  document.querySelectorAll("[data-guide-anchor]")
+    .forEach(btn => {
+      btn.addEventListener("click", () =>
+        openGuideAnchor(btn.dataset.guideAnchor));
+    });
+  paint();
+  if (location.hash.indexOf("#guide-") === 0) {
+    openGuideAnchor(location.hash.slice(1));
+  }
+}
+window.addEventListener("hashchange", () => {
+  if (location.hash.indexOf("#guide-") === 0) {
+    openGuideAnchor(location.hash.slice(1));
+  }
+});
+
 /* ---------- start ---------- */
 migrateCheckinsToJournal(); /* v25: fold old check-ins in, once */
 renderCheckinLines();
 setupHowtoFolds();
 setupGuidedWalk();
+setupGuideSearch();
 setupDownloadAll();
 setupBackup();
 /* Quiet reliability v86: invisible keyboard shortcuts

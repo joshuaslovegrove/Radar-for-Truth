@@ -2522,8 +2522,20 @@ Library live in the household version.
     writes guarded; APK share links use
     the public address. No new files;
     Download All stays 126.
-167. GitHub Pages live; test on a real phone
-168. Android wrapper (APK), signed, direct share
+167. Guide search v177 (Dec 25, 2026;
+    Joshua, 7:00 AM). Search inside the
+    Guide: live filter box at the top of
+    Common questions, collapsible
+    questions, and anchor chips (Offline,
+    Backup, Not yet traced, Kid mode)
+    jumping straight to the answer, open.
+    Hash anchors (#guide-offline) sit
+    beside verse query links without
+    conflict; keyboard and screen-reader
+    sane, Easy targets. No new files;
+    Download All stays 126.
+168. GitHub Pages live; test on a real phone
+169. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.

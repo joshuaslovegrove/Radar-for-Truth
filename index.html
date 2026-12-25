@@ -360,7 +360,7 @@
           only — context gives the meaning; debated roots are
           omitted or marked uncertain.</p>
       </div>
-        <p class="aa-version">Radar for Truth — Deep links v176</p>
+        <p class="aa-version">Radar for Truth — Guide search v177</p>
       </details>
     </div>
   </div>
@@ -1009,6 +1009,25 @@
            sailing): plain answers where words are the fix,
            folded so Help stays calm. -->
       <h3>Common questions</h3>
+      <!-- Guide search v177: filter + anchor chips
+           jump straight to an answer. -->
+      <div class="guide-search">
+        <label for="guideFilter"><strong>Search the Guide</strong></label>
+        <div class="journal-filter-row">
+          <input id="guideFilter" type="search" autocomplete="off"
+            placeholder="Type a word — offline, backup, traced…"
+            aria-describedby="guideFilterStatus">
+          <button id="guideFilterClear" class="btn clear-btn hidden"
+            type="button" aria-label="Clear the Guide filter and show all questions">✕</button>
+        </div>
+        <p id="guideFilterStatus" class="note" role="status"></p>
+        <div class="guide-chips" role="group" aria-label="Jump to a Guide answer">
+          <button class="btn guide-chip" type="button" data-guide-anchor="guide-offline">Offline</button>
+          <button class="btn guide-chip" type="button" data-guide-anchor="guide-backup">Backup</button>
+          <button class="btn guide-chip" type="button" data-guide-anchor="guide-untraced">Not yet traced</button>
+          <button class="btn guide-chip" type="button" data-guide-anchor="guide-kid">Kid mode</button>
+        </div>
+      </div>
       <details class="faq-group">
         <summary>Reading</summary>
       <details class="faq-details">
@@ -1052,7 +1071,7 @@
       <details class="faq-group">
         <summary>Word Dives &amp; Garden</summary>
       <details class="faq-details">
-        <summary>A word says “Not yet traced.” Why?</summary>
+        <summary id="guide-untraced">A word says “Not yet traced.” Why?</summary>
         <p class="note">Traced means a word's Hebrew or
           Greek root has been verified. About 78 in 100
           content words are traced so far — most of the
@@ -1181,7 +1200,7 @@
           entry. Trail progress rides your backup.</p>
       </details>
       <details class="faq-details">
-        <summary>Kid mode: why is there no story here?</summary>
+        <summary id="guide-kid">Kid mode: why is there no story here?</summary>
         <p class="note">The 1922 story book covers about a third
           of chapters (345 of 1,189). Where no story stands, no
           card shows — nothing is made up. Every story is
@@ -1221,7 +1240,7 @@
           (Radar stores no audio; you can type instead).</p>
       </details>
       <details class="faq-details">
-        <summary>Where is my journal? Could I lose it?</summary>
+        <summary id="guide-backup">Where is my journal? Could I lose it?</summary>
         <p class="note">On this device, kept by your browser.
           Clearing browser data, switching phones without a
           backup, or a browser clearing what it keeps when space runs
@@ -1239,7 +1258,7 @@
           read the journal here too.</p>
       </details>
       <details class="faq-details">
-        <summary>How big is the download? Does it work offline?</summary>
+        <summary id="guide-offline">How big is the download? Does it work offline?</summary>
         <p class="note">The reader itself is small; chapters are kept
           as you read. <strong>Download All for Offline</strong>
           in Settings keeps the whole app for now — about 25 MB,
