@@ -2556,8 +2556,24 @@ Library live in the household version.
     Bible words exact."), merged with the
     existing section heads, no clutter
     stack. No new files; 126 stay.
-170. GitHub Pages live; test on a real phone
-171. Android wrapper (APK), signed, direct share
+170. Why this meaning v180 (Dec 25, 2026;
+    Joshua, 7:02 AM). Word dives carry a
+    compact "Why this meaning?" row:
+    source dictionary and year, Strong's
+    number, original word (lemma), and
+    the true status per entry — Traced
+    layer matched with STEPBible word
+    matching, or Starter layer hand-traced
+    — plus the existing Certainty label.
+    No invented confidence percent.
+    Untraced words gain Request / report
+    this word: copies reference, word,
+    and link to the clipboard (no
+    account), plain confirmation, share
+    fallback. Kid simple. No new files;
+    Download All stays 126.
+171. GitHub Pages live; test on a real phone
+172. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.

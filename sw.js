@@ -1,3 +1,4 @@
+/* Why this meaning v180. No new files. */
 /* Editorial labels v179. No new files. */
 /* Coverage notes v178. No new files; 126. */
 /* Guide search v177. No new files; 126. */
@@ -707,7 +708,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-editorial-labels-v179";
+const CACHE = "radar-why-meaning-v180";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest

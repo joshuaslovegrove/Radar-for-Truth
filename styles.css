@@ -3957,3 +3957,8 @@ html[data-easy="on"] .guide-chip{min-height:60px}
 
 /* Editorial labels v179: quiet small line */
 .study-card-editorial{display:block;font-size:.82em;color:var(--muted);margin-top:2px}
+
+/* Why this meaning v180 */
+.why-meaning{margin-top:8px}
+.request-word-btn{min-height:48px}
+html[data-easy="on"] .request-word-btn{min-height:60px}

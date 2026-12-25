@@ -1,3 +1,5 @@
+/* Why this meaning v180 (Joshua, Dec 25
+   2026, 7:02 AM): source row + request word. */
 /* Editorial labels v179: Study card lines. */
 /* Coverage notes v178 (Joshua, Dec 25 2026,
    7:00 AM): untagged passages labeled in Read
@@ -15322,6 +15324,84 @@ function buildHingeBadge(e) {
   });
   return btn;
 }
+
+/* Why this meaning v180 (Joshua, Dec 25 2026,
+   7:02 AM): one compact row in the glance —
+   source, Strong's, original word, and the
+   true verification status per entry. No
+   invented confidence percent, ever. */
+function buildWhyMeaning(e) {
+  const row = document.createElement("p");
+  row.className = "note why-meaning";
+  if (diveMode === "kid") {
+    row.textContent = "Why this meaning? A Bible " +
+      "dictionary, checked against the Bible's " +
+      "first word.";
+    return row;
+  }
+  const source = e.lang === "greek"
+    ? "Strong's Greek Dictionary (1890)"
+    : "Strong's Hebrew Dictionary (1894)";
+  const lemma = e.orig
+    ? e.orig.split(" ").slice(
+        Math.floor(e.orig.split(" ").length / 2))
+        .join(" ")
+    : "";
+  const status = e.layer === "traced"
+    ? "Traced layer — matched with STEPBible " +
+      "word matching"
+    : "Starter layer — hand-traced entry";
+  row.textContent = "Why this meaning? Source: " +
+    source + " \u00b7 " + e.strongs +
+    (lemma ? " \u00b7 original word (lemma) " + lemma : "") +
+    " \u00b7 " + status +
+    (e.certainty ? " \u00b7 Certainty: " + e.certainty : "");
+  return row;
+}
+function buildRequestWord(word, statusEl) {
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "btn chip untraced-dig-chip request-word-btn";
+  btn.textContent = diveMode === "kid"
+    ? "Ask for this word"
+    : "Request / report this word";
+  btn.setAttribute("aria-label",
+    "Copy a request to trace the word " + word +
+    " at " + refText(studyOrigin) +
+    " — no account needed");
+  btn.addEventListener("click", () => {
+    const text = "Please trace this word: \u201c" +
+      word + "\u201d at " + refText(studyOrigin) +
+      " (BSB) \u2014 Radar for Truth. " +
+      deepLinkUrl(studyOrigin[0], studyOrigin[1],
+        studyOrigin[2], "");
+    copyTextToClipboard(text).then(ok => {
+      if (ok) {
+        if (statusEl) {
+          statusEl.textContent =
+            "Copied \u2713 Paste it anywhere to send " +
+            "the request — no account needed.";
+        }
+        btn.textContent = "Copied \u2713";
+        setTimeout(() => {
+          if (btn.isConnected) {
+            btn.textContent = diveMode === "kid"
+              ? "Ask for this word"
+              : "Request / report this word";
+          }
+        }, 2200);
+      } else {
+        shareTextSnippet(text, btn);
+        if (statusEl) {
+          statusEl.textContent =
+            "Copy did not work here, so sharing " +
+            "opened instead.";
+        }
+      }
+    });
+  });
+  return btn;
+}
 function renderEntry(e) {
   /* Two drawers v42: the sheet opens with the word, its
      Hebrew/Greek root and Strong's number, the subtle
@@ -15448,6 +15528,7 @@ function renderEntry(e) {
       kid: true, glanceHost: glance,
       meaning: e.meaning, forms: e.forms, strongs: e.strongs
     });
+    glance.appendChild(buildWhyMeaning(e));
     els.panelBody.append(glance, kidBlock);
     /* Kid digging v100: Who/Where card for a person
        or place name, Easton-gated inside; key words
@@ -15511,6 +15592,7 @@ function renderEntry(e) {
   });
   const hingeBadge = buildHingeBadge(e);
   if (hingeBadge) glance.appendChild(hingeBadge);
+  glance.appendChild(buildWhyMeaning(e));
   els.panelBody.appendChild(glance);
   if (heavy) {
     facts.classList.add("heavy-facts");
@@ -15722,6 +15804,11 @@ function renderPlainWord(word) {
     const glance = document.createElement("div");
     glance.className = "word-glance";
     glance.append(h, p);
+    const kidReqStatus = document.createElement("p");
+    kidReqStatus.className = "note";
+    kidReqStatus.setAttribute("role", "status");
+    glance.append(buildRequestWord(word, kidReqStatus),
+      kidReqStatus);
     els.panelBody.appendChild(glance);
     if (/^[A-Z]/.test(word)) {
       appendKidWhoWhere(els.panelBody, bareForm(word),
@@ -15834,6 +15921,7 @@ function renderPlainWord(word) {
         "\u25ce Save & note opened \u2014 Fruit: you saved a word.",
         { exploredFruit: true });
     }, "chip untraced-dig-chip"));
+  digRow.appendChild(buildRequestWord(word, saveStatus));
   dig.append(digLabel, digRow, saveStatus);
   const dictSlot = document.createElement("div");
   dictSlot.className = "dict-slot untraced-dict";
@@ -19811,7 +19899,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-editorial-labels-v179";
+const OFFLINE_CACHE = "radar-why-meaning-v180";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
