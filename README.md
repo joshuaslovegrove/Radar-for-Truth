@@ -2217,8 +2217,19 @@ Library live in the household version.
     re-bundle waits on Joshua confirming the web
     and ordering it. No new files; Download All
     stays 126 files.
-147. GitHub Pages live; test on a real phone
-148. Android wrapper (APK), signed, direct share
+147. Honesty declutter v156 (Dec 25, 2026;
+    Joshua 4:54 AM). Layer the truth: one quiet
+    line at the point of use, the why folded one
+    tap deeper, full record unchanged in
+    Sources/Help. Journal head, Speak status,
+    Download All block, Settings backup note,
+    Doctrine lens, and the untraced why line
+    shorten on the surface; every full truth
+    stands in its fold, aria-label, or Sources.
+    No truth removed, only depth moved. No new
+    files; Download All stays 126 files.
+148. GitHub Pages live; test on a real phone
+149. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.

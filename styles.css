@@ -118,6 +118,32 @@ h1{font-size:1.35em; margin:0}
   outline:4px solid var(--accent); outline-offset:2px;
 }
 .install-steps-details .note, .faq-details .note{margin:10px 2px 2px}
+/* Honesty declutter v156 (Joshua, Dec 25 2026,
+   4:54 AM): layer the truth — one quiet line at
+   the point of use, the why folded one tap deeper,
+   full record in Sources/Help. The fold summary
+   stays a calm 48px target, muted, no box, so the
+   surface reads devotional, not legal. Easy
+   reading grows it with the notes around it. */
+.honesty-fold{margin:2px 0 6px}
+.honesty-fold > summary{
+  font:inherit; font-size:.85em; color:var(--muted);
+  cursor:pointer; min-height:48px; display:flex;
+  align-items:center; gap:8px; padding:6px 2px;
+  list-style:none; text-decoration:underline;
+  text-underline-offset:4px;
+}
+.honesty-fold > summary::-webkit-details-marker{display:none}
+.honesty-fold > summary::before{content:"▸"; flex:none}
+.honesty-fold[open] > summary::before{content:"▾"}
+.honesty-fold > summary:focus-visible{
+  outline:4px solid var(--accent); outline-offset:2px;
+  border-radius:8px;
+}
+.honesty-fold .note{margin:2px 2px 6px; line-height:1.5}
+html[data-easy="on"] .honesty-fold > summary{
+  font-size:.92em; min-height:56px;
+}
 .backup-row{display:flex; flex-wrap:wrap; align-items:center; gap:8px}
 .backup-row-label{font-weight:bold; flex:1 1 100%}
 .backup-row .btn{flex:1 1 auto; text-align:center}

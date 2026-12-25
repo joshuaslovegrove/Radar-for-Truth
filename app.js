@@ -1,3 +1,14 @@
+/* Honesty declutter v156 (Joshua, Dec 25 2026,
+   4:54 AM): layer the truth — one quiet line at
+   the point of use, the why folded one tap
+   deeper (details honesty-fold / panel ?), full
+   record unchanged in Sources/Help. Journal
+   head, Speak status, Download All block,
+   Settings backup note, Doctrine lens, and the
+   untraced why line all shorten on the surface;
+   every full truth stands in its fold, aria, or
+   Sources. No truth removed, only depth moved.
+   No new files; Download All stays 126 files. */
 /* Audit fixes stage 3 copy v155 (Joshua, Dec 25
    2026, 4:36 AM): APK wrapper source now has
    allowBackup=false + extraction exclusions;
@@ -5837,6 +5848,27 @@ const SPEAK_PRIVACY = "🎙 Speak uses the browser's " +
   "dictation, which may send your voice to the " +
   "browser maker's service to make text. Radar " +
   "stores no audio — you can type instead.";
+/* Honesty declutter v156: the status surface is
+   one short line before first use; the full
+   wording stands in the fold under it, the
+   button's aria-label/title, Help, and Sources. */
+const SPEAK_PRIVACY_SHORT = "🎙 Speak may send your " +
+  "voice to the browser maker — you can type instead.";
+function ensureSpeakPrivacyFold(status) {
+  if (!status || !status.parentNode) return;
+  const next = status.nextElementSibling;
+  if (next && next.classList &&
+      next.classList.contains("speak-privacy-fold")) return;
+  const fold = document.createElement("details");
+  fold.className = "honesty-fold speak-privacy-fold";
+  const summary = document.createElement("summary");
+  summary.textContent = "About Speak privacy";
+  const body = document.createElement("p");
+  body.className = "note";
+  body.textContent = SPEAK_PRIVACY;
+  fold.append(summary, body);
+  status.after(fold);
+}
 function setupSpeakButton(btn, area, status) {
   if (!btn || !area) return false;
   const Recognition = window.SpeechRecognition ||
@@ -5845,8 +5877,9 @@ function setupSpeakButton(btn, area, status) {
   btn.classList.remove("hidden");
   btn.title = SPEAK_PRIVACY;
   if (status && !status.textContent) {
-    status.textContent = SPEAK_PRIVACY;
+    status.textContent = SPEAK_PRIVACY_SHORT;
   }
+  ensureSpeakPrivacyFold(status);
   let recognition = null;
   let listening = false;
   const paint = () => {
@@ -5858,6 +5891,9 @@ function setupSpeakButton(btn, area, status) {
     btn.classList.toggle("listening", listening);
   };
   btn.addEventListener("click", () => {
+    /* Panel capture status gains its parent after
+       setup; stand the privacy fold by first use. */
+    ensureSpeakPrivacyFold(status);
     if (listening && recognition) {
       try { recognition.stop(); } catch (e) {}
       return;
@@ -6211,6 +6247,7 @@ function buildSheetCapture() {
   actions.append(left, saveBtn);
   wrap.append(labelRow, tagRow,
     buildSentenceStarterRow(area), area, actions, status);
+  ensureSpeakPrivacyFold(status);
   return wrap;
 }
 /* Chapter-end capture: one static note line under the
@@ -6245,7 +6282,8 @@ function paintChapterNote() {
     /* Privacy clarity v148: repainting the chapter
        note never erases the Speak privacy line. */
     if (els.chapterNoteStatus &&
-        els.chapterNoteStatus.textContent !== SPEAK_PRIVACY) {
+        els.chapterNoteStatus.textContent !==
+          SPEAK_PRIVACY_SHORT) {
       els.chapterNoteStatus.textContent = "";
     }
   }
@@ -11572,12 +11610,22 @@ const PANEL_EXPLAINERS = {
       "dictionary background where a dated " +
       "dictionary truly carries this exact " +
       "headword, or save it as a question. The " +
-      "empty space is honesty, not a failure.",
+      "empty space is honesty, not a failure. " +
+      "Most untraced words are names, places, or " +
+      "everyday connector words. About 78 in 100 " +
+      "content words are traced so far (78.3% Old " +
+      "Testament, 78.9% New Testament), and the " +
+      "traced set grows by verification, not by " +
+      "filling blanks.",
     heavy: "Not yet traced on the declared basis: " +
       "78.3% of Old Testament and 78.9% of New " +
       "Testament content-word tokens carry a " +
       "verified root (compound parts counted, " +
-      "stop words excluded). No lemma, senses, " +
+      "stop words excluded). Most untraced words " +
+      "are names, places, or everyday connector " +
+      "words, and the traced set grows by " +
+      "verification, not by filling blanks. No " +
+      "lemma, senses, " +
       "or root picture is claimed here. Dictionary " +
       "pills stand only on an exact Easton (1897) " +
       "or Smith (1884) headword match, labeled " +
@@ -13823,15 +13871,11 @@ function renderPlainWord(word) {
   badgeRow.appendChild(badges);
   appendExplainer(badgeRow, "untraced",
     "What not yet traced means and how to dig anyway");
-  const why = document.createElement("p");
-  why.className = "note untraced-why";
-  why.textContent = "Most untraced words are names, " +
-    "places, or everyday connector words. About " +
-    "78 in 100 content words are traced so far " +
-    "(78.3% Old Testament, 78.9% New Testament), " +
-    "and the traced set grows by verification, " +
-    "not by filling blanks.";
-  glance.append(h, badgeRow, p, why);
+  /* Honesty declutter v156: the why/coverage
+     paragraph moved into the ? explainer above —
+     the glance surface keeps one calm meaning
+     line and the dig row. */
+  glance.append(h, badgeRow, p);
   els.panelBody.appendChild(glance);
   const wi = wordIndex && wordIndex[base(word)];
   /* Untraced clarity v144: "You can still dig" —
@@ -17785,7 +17829,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-audit-fixes-v155";
+const OFFLINE_CACHE = "radar-honesty-declutter-v156";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
@@ -17835,16 +17879,26 @@ function setupDownloadAll() {
   const inApk = !!window.RadarAndroid;
   const honesty = $("offlineHonesty");
   if (inApk && honesty) {
-    honesty.textContent = "This installed app copy carries " +
-      "its files bundled with the app, so no download is " +
-      "needed for offline reading. Your journal and place " +
-      "still live only on this device. Android cloud " +
-      "backup and device transfer are off for this app, " +
-      "so nothing leaves by itself — export a .json " +
-      "backup below now and then; it is the only copy that " +
-      "survives losing the phone. The file is plain " +
-      "readable, so store it somewhere private, like the " +
-      "journal itself.";
+    /* Layered v156: short surface, full detail in
+       the fold — bundled files never evictable. */
+    honesty.textContent = "Files are bundled with this " +
+      "installed app — no download needed offline.";
+    const detail = $("offlineHonestyDetail");
+    if (detail) {
+      detail.textContent = "This installed app copy carries " +
+        "its files bundled with the app, so no download is " +
+        "needed for offline reading. Your journal and place " +
+        "still live only on this device. Android cloud " +
+        "backup and device transfer are off for this app, " +
+        "so nothing leaves by itself — export a .json " +
+        "backup below now and then; it is the only copy that " +
+        "survives losing the phone. The file is plain " +
+        "readable, so store it somewhere private, like the " +
+        "journal itself.";
+    }
+    const fold = $("offlineHonestyFold");
+    const summary = fold && fold.querySelector("summary");
+    if (summary) summary.textContent = "About this app copy";
   }
   const files = offlineFileList();
   const total = files.length;

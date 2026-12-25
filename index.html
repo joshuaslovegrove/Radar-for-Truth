@@ -125,18 +125,24 @@
       <p class="aa-label">Data &amp; backup</p>
       <div class="offline-actions">
         <button id="downloadAllBtn" class="btn primary" type="button">Download All for Offline</button>
-        <!-- Offline honesty v147 (Joshua, Dec 25 2026,
-             3:58 AM): the limit stands where the promise
-             stands — kept files are not permanent. -->
-        <p id="offlineHonesty" class="note offline-honesty">Kept in
-          this browser's storage — not permanent. Browsers (Safari
-          especially) may clear kept files if space runs low or
-          Radar sits unopened for weeks, so re-download before
-          travel. Three protections help: install Radar on your
-          home screen, open it now and then, and export a .json
-          backup below — your journal and place are separate from
-          these offline files, and the backup is the only copy a
-          browser cannot clear.</p>
+        <!-- Offline honesty v147, layered v156 (Joshua,
+             Dec 25 2026, 4:54 AM): one quiet line where
+             the promise stands; the why folds one tap
+             deeper. No truth removed, only depth moved. -->
+        <p id="offlineHonesty" class="note offline-honesty">Kept
+          for now, not permanent — re-download before travel.</p>
+        <details class="honesty-fold" id="offlineHonestyFold">
+          <summary>Why kept is not permanent</summary>
+          <p class="note" id="offlineHonestyDetail">Kept in this
+            browser's storage — not permanent. Browsers (Safari
+            especially) may clear kept files if space runs low or
+            Radar sits unopened for weeks, so re-download before
+            travel. Three protections help: install Radar on your
+            home screen, open it now and then, and export a .json
+            backup below — your journal and place are separate from
+            these offline files, and the backup is the only copy a
+            browser cannot clear.</p>
+        </details>
         <p id="downloadAllStatus" class="note" role="status"></p>
         <!-- Quiet reliability v86 (Joshua, Dec 24 2026,
              2:07 PM): one quiet cache status line, true
@@ -173,13 +179,20 @@
       <button id="backupFoldHead" class="fold-head" type="button"
         aria-controls="backupFoldBody"></button>
       <div id="backupFoldBody" class="fold-body hidden">
-        <p class="note">Same device storage. One backup file holds your
-          place, journal, plans, and settings. The .json file is
-          plain readable — anyone who has it can read your journal
-          or import it — so treat it like the journal itself and
-          store it somewhere private. Radar has no lock or PIN:
-          anyone who opens Radar on this device or browser profile
-          can read the journal.</p>
+        <!-- Honesty declutter v156: one line at the
+             point of use; the key-and-lock detail folds. -->
+        <p class="note">The .json backup is plain readable —
+          treat it like the journal itself, somewhere private.</p>
+        <details class="honesty-fold">
+          <summary>About this backup file</summary>
+          <p class="note">Same device storage. One backup file holds
+            your place, journal, plans, and settings. The .json file
+            is plain readable — anyone who has it can read your
+            journal or import it — so treat it like the journal
+            itself and store it somewhere private. Radar has no lock
+            or PIN: anyone who opens Radar on this device or browser
+            profile can read the journal.</p>
+        </details>
         <div class="backup-actions">
           <div class="backup-row">
             <span class="backup-row-label">App backup:</span>
@@ -332,7 +345,7 @@
           only — context gives the meaning; debated roots are
           omitted or marked uncertain.</p>
       </div>
-        <p class="aa-version">Radar for Truth — Audit fixes v155</p>
+        <p class="aa-version">Radar for Truth — Honesty declutter v156</p>
       </details>
     </div>
   </div>
@@ -689,12 +702,20 @@
            not the only way Christians summarize
            Scripture. No denomination claimed; the
            five lines stay Joshua's verbatim. -->
-      <p class="note doctrine-lens-note">About these five: they are
-        one plain summary, chosen to anchor daily discipleship —
-        not a creed and not the only way Christians summarize
-        Scripture. The lens here is simple: let Scripture interpret
-        Scripture, stay in Christ's teaching, and check every line
-        against its anchor verses below.</p>
+      <!-- Layered v156: one calm line stands; the
+           full lens note folds one tap deeper. -->
+      <p class="note doctrine-lens-note">About these five: one
+        plain summary, not a creed — check each line against
+        its anchor verses below.</p>
+      <details class="honesty-fold">
+        <summary>About this lens</summary>
+        <p class="note">About these five: they are one plain
+          summary, chosen to anchor daily discipleship — not a
+          creed and not the only way Christians summarize
+          Scripture. The lens here is simple: let Scripture
+          interpret Scripture, stay in Christ's teaching, and
+          check every line against its anchor verses below.</p>
+      </details>
       <div id="doctrineLines"></div>
     </div>
 
@@ -792,12 +813,23 @@
   <section id="view-journal" class="view hidden">
     <div class="card journal-canvas">
       <h2>Journal</h2>
+      <!-- Honesty declutter v156: one quiet line at
+           the journal head; shared-device, Speak, and
+           backup detail folds one tap deeper. -->
       <p class="note journal-privacy">Saved on this device.
-        Radar has no lock or PIN — anyone who opens Radar on
-        this device or browser profile can read this journal.
-        If you tap 🎙 Speak, the browser's dictation may send
-        your voice to the browser maker's service to make text;
-        Radar stores no audio, and you can type instead.</p>
+        Radar has no lock or PIN.</p>
+      <details class="honesty-fold">
+        <summary>About journal privacy</summary>
+        <p class="note">Saved on this device. Radar has no lock
+          or PIN — anyone who opens Radar on this device or
+          browser profile can read this journal. If you tap
+          🎙 Speak, the browser's dictation may send your voice
+          to the browser maker's service to make text; Radar
+          stores no audio, and you can type instead. An exported
+          .json backup is plain readable — anyone who has it can
+          read or import it — so store it somewhere private,
+          like the journal itself.</p>
+      </details>
       <p id="journalTodayLabel" class="journal-today-label"></p>
       <div id="journalPrompt" class="journal-prompt hidden">
         <span id="journalPromptText"></span>

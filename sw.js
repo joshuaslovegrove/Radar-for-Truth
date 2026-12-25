@@ -1,6 +1,8 @@
-/* Radar for Truth — offline cache, Audit
-   fixes stage 3 copy v155. No new files;
-   Download All 126. */
+/* Radar for Truth — offline cache, Honesty
+   declutter v156 (Joshua, Dec 25 2026,
+   4:54 AM): layered honesty copy — one quiet
+   line, why folded, Sources/Help complete.
+   No new files; Download All 126. */
 /* Radar for Truth — offline cache, Audit
    fixes stage 2 v154 (Joshua, Dec 25 2026,
    4:36 AM). No new files; Download All 126. */
@@ -633,7 +635,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-audit-fixes-v155";
+const CACHE = "radar-honesty-declutter-v156";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
