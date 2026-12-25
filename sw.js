@@ -1,4 +1,8 @@
-/* Radar for Truth — offline cache, seed walk v104
+/* Radar for Truth — offline cache, seed pills v105
+   (Joshua, Dec 24 2026, 7:59 PM: compact seed pills
+   that break open. No new files; Download All stays
+   126 files, about 25 MB.) */
+/* Seed walk v104
    (Joshua, Dec 24 2026, 7:52-7:56 PM: walks retold
    as the seed story, shorter; panel swipes step
    words. No new files; Download All stays 126
@@ -423,7 +427,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-seed-walk-v104";
+const CACHE = "radar-seed-pills-v105";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest

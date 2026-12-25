@@ -1529,8 +1529,22 @@ Library live in the household version.
     pill rows, text fields, and live text
     selection are never stolen. No new files;
     Download All stays 126 files, about 25 MB.
-96. GitHub Pages live; test on a real phone
-97. Android wrapper (APK), signed, direct share
+96. Seed pills v105 (Dec 24, 2026; Joshua
+    7:59 PM: "more compact with pills (seeds).
+    And when they open them its like the seed is
+    breaking open"). Drawer heads become compact
+    seed pills; Fruit (one good question + note)
+    and the Kid story fold behind seed pills,
+    closed on a fresh dive, standing open in
+    Heavy and in guided walks. Tapping a pill
+    breaks it open — content grows out of the
+    pill, 220ms ease-out; reduced motion opens
+    plainly and instantly. Closed state is one
+    pill row, cutting scroll in Kid, Light, and
+    Heavy alike. No new files; Download All
+    stays 126 files, about 25 MB.
+97. GitHub Pages live; test on a real phone
+98. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.

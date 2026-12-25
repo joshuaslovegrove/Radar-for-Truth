@@ -1,3 +1,14 @@
+/* Seed pills v105 (Joshua, Dec 24 2026, 7:59 PM:
+   "I'm hoping it's more compact with pills (seeds).
+   And when they open them its like the seed is
+   breaking open"). Drawer heads become compact seed
+   pills; Fruit (question + note) and the Kid story
+   fold behind seed pills, closed on a fresh dive,
+   open in Heavy and in guided walks. Tapping a pill
+   breaks it open — content grows out of the pill,
+   220ms ease-out; reduced motion opens plainly.
+   No new files; Download All stays 126 files,
+   about 25 MB.) */
 /* Seed walk v104 (Joshua, Dec 24 2026, 7:52-7:56 PM,
    folded into the seed run): guided walks retold as
    the seed story and shortened — Kid 3 steps, Light
@@ -2346,12 +2357,19 @@ function paintFold(btn, body, label, open, animate) {
   }
   if (body.getAnimations) body.getAnimations().forEach(a => a.cancel());
   if (open) {
+    /* Seed pills v105: the drawer breaks open like a
+       seed — content grows out of its pill. */
     body.classList.remove("hidden");
-    body.style.overflow = "";
-    body.animate([
-      { opacity: 0, transform: "translateY(-4px)" },
-      { opacity: 1, transform: "translateY(0)" }
-    ], { duration: 180, easing: "ease-out" });
+    const h = body.scrollHeight;
+    body.style.overflow = "hidden";
+    const anim = body.animate([
+      { height: "0px", opacity: 0,
+        transform: "scaleY(0.97)" },
+      { height: h + "px", opacity: 1,
+        transform: "scaleY(1)" }
+    ], { duration: 220, easing: "ease-out" });
+    anim.onfinish = () => { body.style.overflow = ""; };
+    anim.oncancel = () => { body.style.overflow = ""; };
   } else if (!body.classList.contains("hidden")) {
     const h = body.scrollHeight;
     body.style.overflow = "hidden";
@@ -2492,6 +2510,106 @@ function makeDrawer(parent, layer, label, legacyLayers, explainerKey) {
     paintWalkCoach();
   });
   return body;
+}
+
+/* Seed pills v105 (Joshua, Dec 24 2026, 7:59 PM:
+   "I'm hoping it's more compact with pills (seeds).
+   And when they open them its like the seed is
+   breaking open"). Panel sections fold behind
+   compact seed pills; tapping one breaks it open —
+   content grows out of the pill with a gentle
+   height/opacity unfold, transform-origin at the
+   pill, 220ms ease-out. Reduced motion (or no
+   WAAPI) opens plainly, instantly. Closed state is
+   one pill row, so the sheet stays compact and
+   scrolling shrinks. Kid, Light, and Heavy all
+   honor it; Heavy stands open, as Heavy does. */
+function seedPill(parent, key, glyph, label, opts) {
+  opts = opts || {};
+  const row = document.createElement("div");
+  row.className = "seed-pill-row";
+  const head = document.createElement("button");
+  head.type = "button";
+  head.className = "seed-pill seed-pill-" + key;
+  const g = document.createElement("span");
+  g.className = "seed-pill-glyph";
+  g.setAttribute("aria-hidden", "true");
+  const lab = document.createElement("span");
+  lab.className = "seed-pill-label";
+  lab.textContent = label;
+  const state = document.createElement("span");
+  state.className = "seed-pill-state";
+  state.setAttribute("aria-hidden", "true");
+  head.append(g, lab, state);
+  const body = document.createElement("div");
+  body.className = "seed-pill-body";
+  body.id = "seed-pill-" + key;
+  head.setAttribute("aria-controls", body.id);
+  let open = opts.forceOpen ? true
+    : (opts.freshClosed && sheetFreshDive) ? false
+    : foldIsOpen("foldSeedPill", key, !!opts.defaultOpen);
+  const paint = () => {
+    head.setAttribute("aria-expanded", open ? "true" : "false");
+    head.setAttribute("aria-label",
+      label + (open ? ", open — tap to close"
+                    : ", closed — tap to open"));
+    g.textContent = open ? "\u25d0" : glyph;
+    state.textContent = open ? "\u25be" : "\u25b8";
+    head.classList.toggle("seed-pill-open", open);
+  };
+  const set = (v, instant) => {
+    open = !!v;
+    if (!opts.forceOpen) foldSet("foldSeedPill", key, open);
+    paint();
+    if (instant || reducedMotion() ||
+        typeof body.animate !== "function") {
+      if (body.getAnimations) {
+        body.getAnimations().forEach(a => a.cancel());
+      }
+      body.style.overflow = "";
+      body.classList.toggle("hidden", !open);
+      return;
+    }
+    if (body.getAnimations) {
+      body.getAnimations().forEach(a => a.cancel());
+    }
+    if (open) {
+      body.classList.remove("hidden");
+      const h = body.scrollHeight;
+      body.style.overflow = "hidden";
+      const anim = body.animate([
+        { height: "0px", opacity: 0,
+          transform: "scaleY(0.97)" },
+        { height: h + "px", opacity: 1,
+          transform: "scaleY(1)" }
+      ], { duration: 220, easing: "ease-out" });
+      anim.onfinish = () => { body.style.overflow = ""; };
+      anim.oncancel = () => { body.style.overflow = ""; };
+    } else if (!body.classList.contains("hidden")) {
+      const h = body.scrollHeight;
+      body.style.overflow = "hidden";
+      const anim = body.animate([
+        { height: h + "px", opacity: 1 },
+        { height: "0px", opacity: 0 }
+      ], { duration: 180, easing: "ease-out" });
+      anim.onfinish = () => {
+        body.classList.add("hidden");
+        body.style.overflow = "";
+      };
+      anim.oncancel = () => { body.style.overflow = ""; };
+    }
+  };
+  head.addEventListener("click", () => set(!open));
+  row.appendChild(head);
+  if (opts.explainerKey) {
+    appendExplainer(row, opts.explainerKey,
+      "What " + label + " is and how it works");
+  }
+  parent.append(row, body);
+  paint();
+  body.classList.toggle("hidden", !open);
+  return { head, body, set,
+    get open() { return open; } };
 }
 /* How to Use (try-it cards v28): the five cards stay visible;
    the one h3 — About & Data Sources — folds, default closed,
@@ -6997,7 +7115,8 @@ function buildJumpBar(node) {
         () => jumpToPanelTarget(first));
     }
   }
-  const ask = els.panelBody.querySelector(".one-question");
+  const ask = els.panelBody.querySelector(
+    ".seed-pill-fruit, .one-question");
   if (ask) {
     addFlowNode("ask", "\u25ce",
       diveMode === "kid" ? "Tell" : "Fruit",
@@ -7005,8 +7124,15 @@ function buildJumpBar(node) {
       (diveMode === "kid"
         ? "Tell: one question and the note line"
         : "Fruit: One good question, the note line, " +
-          "and Save below") + " — jump there",
-      () => jumpToPanelTarget(ask));
+          "and Save below") + " — jump there and open it",
+      () => {
+        if (ask.classList.contains("seed-pill") &&
+            ask.getAttribute("aria-expanded") !== "true") {
+          ask.click();
+        }
+        jumpToPanelTarget(
+          ask.closest(".seed-pill-row") || ask);
+      });
   }
   if (bar.querySelectorAll(".flow-node").length < 2) {
     currentJumpBar = null;
@@ -7174,13 +7300,25 @@ function renderPanel() {
   }
   const compareCard = buildCompareCard(node);
   if (compareCard) els.panelBody.appendChild(compareCard);
-  /* Thought weaving v89: one good question above the
-     note line — optional, never blocking. Hidden in a
-     guided walk so walk steps stay exact. */
-  if (!walk) foot.appendChild(buildOneGoodQuestion(node));
-  /* Seamless journal v55: quiet Note line under Save —
-     capture without leaving the sheet or the verse. */
-  foot.appendChild(buildSheetCapture());
+  /* Seed pills v105: question + note fold behind a
+     compact Fruit seed pill — closed on a fresh
+     dive, open in Heavy, plain in a guided walk so
+     walk steps stay exact. The Fruit flow node
+     breaks it open. */
+  if (walk) {
+    foot.appendChild(buildSheetCapture());
+  } else {
+    const fruit = seedPill(foot, "fruit", "\u25ce",
+      diveMode === "kid" ? "Tell — question & note"
+                         : "Fruit — question & note",
+      { freshClosed: true,
+        forceOpen: diveMode === "heavy",
+        explainerKey: "question" });
+    fruit.body.appendChild(buildOneGoodQuestion(node));
+    /* Seamless journal v55: quiet Note line —
+       capture without leaving the sheet or verse. */
+    fruit.body.appendChild(buildSheetCapture());
+  }
   els.panelBody.appendChild(foot);
   /* Seed explainers v102: sticky jump bar at the top */
   const jumpBar = buildJumpBar(node);
@@ -8839,6 +8977,15 @@ function appendKidStory(parent, origin) {
   const slot = document.createElement("div");
   slot.className = "kid-story-slot";
   parent.appendChild(slot);
+  /* Seed pills v105: the story folds behind a seed
+     pill in Kid mode — compact until tapped open.
+     A guided Kid walk stands it open, steps exact. */
+  const storyPill = seedPill(slot, "kid-story", "\u25cf",
+    "Story for this chapter",
+    { freshClosed: true,
+      forceOpen: !!(walk && walk.mode === "kid"),
+      explainerKey: "story" });
+  const storyBody = storyPill.body;
   ensureShardData("data/kid-stories.js", "RADAR_KID_STORIES")
     .then(stories => {
       const matches = (Array.isArray(stories) ? stories : [])
@@ -8864,8 +9011,6 @@ function appendKidStory(parent, origin) {
         const headRow = document.createElement("div");
         headRow.className = "plain-label-row";
         headRow.appendChild(head);
-        appendExplainer(headRow, "story",
-          "What the story card is");
         const title = document.createElement("p");
         title.className = "kid-story-title";
         title.textContent = st.t + " (" + st.r + ")";
@@ -8925,13 +9070,18 @@ function appendKidStory(parent, origin) {
               BOOKMETA[range[0]].name + " chapter " + range[1],
             () => refJump([range[0], range[1], 1])));
         }
-        slot.appendChild(card);
-        /* Seed explainers v102: Story joins the jump
-           bar only where a story truly stands. */
+        storyBody.appendChild(card);
+        /* Seed explainers v102: Story joins the flow
+           path only where a story truly stands;
+           v105: the node breaks the seed pill open. */
         addJumpChip("story", "Story",
-          "Jump to the story for this chapter",
-          () => jumpToPanelTarget(slot));
+          "Jump to the story for this chapter and open it",
+          () => {
+            if (!storyPill.open) storyPill.head.click();
+            jumpToPanelTarget(slot);
+          });
       };
+      if (!matches.length) { slot.remove(); return; }
       matches.slice(0, 2).forEach(renderCard);
       if (matches.length > 2) {
         const rest = matches.slice(2);
@@ -8942,9 +9092,9 @@ function appendKidStory(parent, origin) {
             " more story retellings for this chapter",
           () => { more.remove(); rest.forEach(renderCard); },
           "chip kid-story-more");
-        slot.appendChild(more);
+        storyBody.appendChild(more);
       }
-    }).catch(() => {});
+    }).catch(() => { slot.remove(); });
 }
 
 /* Lexicon senses v18 (Joshua, Dec 24 2026, ~2 AM): detailed
@@ -13080,7 +13230,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-seed-walk-v104";
+const OFFLINE_CACHE = "radar-seed-pills-v105";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
