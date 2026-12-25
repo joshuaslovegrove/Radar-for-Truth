@@ -150,18 +150,23 @@
   Archive (biblestorybook00eger). Titles, references, and
   shortened openings (217 of 232; 15 openings were too
   scan-damaged and stand as title + reference, with the card
-  saying so), cleaned from the scan and labeled in the app
-  as a retelling, never Scripture. A story card matches
+  saying so), cleaned from the scan. Cards with an opening
+  are labeled in the app "Retelling, shortened and cleaned
+  from Egermeier (1922). Not Scripture"; damaged-opening
+  cards do not claim shortened. Think and Dig-in questions
+  are Radar questions, and Dig-in answers name the story
+  opening as their source. A story card matches
   345 of 1,189 chapters (about three in ten). Fine tune v73
   (Joshua, Dec 24 2026: "Rename titles. Keep them plain"):
   30 dated/frank 1922 titles renamed editorially in plain,
   kind, kid-clear words; each renamed card is labeled
   "Title simplified from the 1922 original" so the new
   title is never claimed as Egermeier's. Story text,
-  references, and chapter matching are untouched; the
-  other titles stand as printed. Data repairs v77 repaired
-  4 scan-damaged titles in plain words under the same
-  simplified-title label (34 flagged in all). Later revised editions
+  references, and chapter matching are untouched. Data
+  repairs v77 repaired 4 scan-damaged titles in plain words
+  under the same simplified-title label — 34 simplified
+  titles in all (30 + 4), and the other 198 titles stand
+  as printed. Later revised editions
   (1955 onward) are not public domain and were not used; the
   Egermeier trademark is not claimed. Foster's *Story of the
   Bible* (1911) and Doré's engravings (1866) were researched

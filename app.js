@@ -1,3 +1,21 @@
+/* Kid honesty audit v238 (Joshua pasted Meta AI
+   Dec 25 2026 ~2:56 PM): all 232 Kid cards audited
+   (217 shortened/cleaned openings, 15 scan-damaged
+   title+reference, 34 simplified titles = 30 plain
+   renames + 4 scan repairs, 198 titles as printed;
+   More-stories cards use the same renderCard, so
+   labels stand past the second too). Card and
+   retell-check labels now say shortened and cleaned
+   from Egermeier (1922), not Scripture; damaged
+   cards do not claim shortened. Dig-in names/cloze
+   answers name the story opening as their source
+   (missing word from the story, not Bible wording);
+   Think/Talk questions are Radar questions, labeled
+   so on every card. Generation audit: names 214,
+   cloze 202, both 199 of 217 printed openings, every
+   name/sentence/word verified inside the displayed
+   opening; damaged openings derive none. verify.mjs
+   pins the counts. Download All stays 126. */
 /* Verse-text verify step v237 (Joshua pasted
    Meta AI Dec 25 2026 ~2:47 PM, scorecard
    closed): verify.mjs checks every traced
@@ -12601,7 +12619,7 @@ function buildKidStoryQuestions(story) {
   wrap.className = "kid-questions";
   const head = document.createElement("p");
   head.className = "kid-questions-head";
-  head.textContent = "Dig in — questions from this story";
+  head.textContent = "Dig in — Radar questions from this story opening";
   wrap.appendChild(head);
   if (!story.x) {
     /* No opening printed, so no honest derived
@@ -12609,7 +12627,7 @@ function buildKidStoryQuestions(story) {
        with a reveal that invites talk instead of
        pretending one right answer. */
     wrap.appendChild(kidRevealQuestion(
-      "Talk about it together",
+      "Radar question — talk about it together",
       "There is no one right answer. Say what you " +
       "think, and listen to each other. Then read " +
       "the story in the Bible together.",
@@ -12620,15 +12638,18 @@ function buildKidStoryQuestions(story) {
   if (names.length) {
     wrap.appendChild(kidRevealQuestion(
       "What names can you find in the story opening?",
-      "Names in the opening: " + names.join(", ") + "."));
+      "Names in the story opening: " + names.join(", ") +
+      ". These are names in the retelling opening shown."));
   }
   const cloze = kidStoryCloze(story);
   if (cloze) {
     wrap.appendChild(kidRevealQuestion(
-      "One word is missing. Can you find it in the " +
-        "story opening? “" + cloze.blanked + "”",
-      "The missing word is “" + cloze.word +
-        ".” Look — it is right there in the opening."));
+      "One word from the story is missing. Can you " +
+        "find it in the story opening? “" +
+        cloze.blanked + "”",
+      "The missing word from the story is “" +
+        cloze.word + ".” That is the storyteller's " +
+        "word in the opening shown, not Bible wording."));
   }
   if (!names.length && !cloze) {
     /* Opening printed but nothing clean to derive:
@@ -17117,7 +17138,7 @@ function appendKidRetellCheck(card, st) {
   retellBlock.className = "kid-check-block kid-check-retelling";
   const retellHead = document.createElement("h4");
   retellHead.className = "kid-check-head";
-  retellHead.textContent = "Retelling (1922)";
+  retellHead.textContent = st.x ? "Retelling, shortened and cleaned (1922)" : "Retelling title and reference (1922)";
   const retellText = document.createElement("p");
   retellText.className = "kid-check-text";
   retellText.textContent = st.x ? st.x
@@ -17126,9 +17147,12 @@ function appendKidRetellCheck(card, st) {
       "words still stand below.";
   const retellLabel = document.createElement("p");
   retellLabel.className = "kid-story-label";
-  retellLabel.textContent = "Elsie E. Egermeier, " +
-    "Bible-Story Book (1922)" + (st.x ? ", shortened" : "") +
-    ". A retelling, not Scripture.";
+  retellLabel.textContent = st.x
+    ? "Retelling, shortened and cleaned from Elsie E. " +
+      "Egermeier, Bible-Story Book (1922). Not Scripture."
+    : "Story title and reference from Elsie E. " +
+      "Egermeier, Bible-Story Book (1922); opening too " +
+      "scan-damaged to print. A retelling, not Scripture.";
   retellBlock.append(retellHead, retellText, retellLabel);
 
   const scriptureBlock = document.createElement("div");
@@ -17304,15 +17328,19 @@ function appendKidStory(parent, origin, opts) {
         }
         const label = document.createElement("p");
         label.className = "kid-story-label";
-        label.textContent = "Story retelling — Elsie E. Egermeier, " +
-          "Bible-Story Book (1922)" + (st.x ? ", shortened" : "") +
-          ". A retelling, not Scripture.";
+        label.textContent = st.x
+          ? "Retelling, shortened and cleaned from " +
+            "Egermeier (1922). Not Scripture."
+          : "Retelling title and reference from " +
+            "Egermeier (1922); opening too scan-damaged " +
+            "to print. Not Scripture.";
         card.appendChild(label);
         /* Thought weaving v89: one think question per
            story — passive listening becomes digging. */
         const think = document.createElement("p");
         think.className = "kid-story-question";
-        think.textContent = "Think: " + kidStoryQuestion(st.t);
+        think.textContent = "Radar question — Think: " +
+          kidStoryQuestion(st.t);
         card.appendChild(think);
         /* Kid digging v98: 1-2 dig-in questions with
            hidden answers, drawn only from the opening
@@ -22571,7 +22599,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-verse-text-verify-v237";
+const OFFLINE_CACHE = "radar-kid-honesty-v238";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

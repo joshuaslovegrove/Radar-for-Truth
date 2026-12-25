@@ -3235,6 +3235,31 @@ Library live in the household version.
     release: new seed each release, 20 unique,
     gloss + verse + form-in-verse. Download All
     stays 126.
+170bc. Kid honesty audit v238 (Dec 25, 2026;
+    Joshua pasted Meta AI ~2:56 PM): all 232 Kid
+    story cards audited in the shipped shard —
+    217 printed openings shortened and cleaned
+    from the 1922 scan, 15 scan-damaged openings
+    standing as title + reference, 34 simplified
+    titles (30 plain renames + 4 scan repairs;
+    other 198 as printed), and "More stories"
+    cards rendering through the same card path
+    (25 chapters, 32 cards past the second) so
+    labels stand there too. Card and retell-check
+    labels now say "Retelling, shortened and
+    cleaned from Egermeier (1922). Not Scripture";
+    damaged-opening cards do not claim shortened.
+    Dig-in answers name the story opening as their
+    source — the missing word is the storyteller's
+    word, not Bible wording — and Think/Talk
+    questions are labeled Radar questions on every
+    card. Generation audit over the 217 printed
+    openings: names on 214, missing-word on 202,
+    both on 199, every name/sentence/word verified
+    inside the displayed opening; damaged openings
+    derive no question from unseen text.
+    verify.mjs pins the counts and label strings.
+    Download All stays 126.
 171. GitHub Pages live; test on a real phone
 172. Android wrapper (APK), signed, direct share
 
@@ -3252,7 +3277,10 @@ the per-book table below against the bundle,
 recomputes the bundle checksum published below,
 checks the Download All manifest (126 files, every
 one present on disk), counts the traced entries
-(3,618 OT / 1,979 NT), and checks every traced
+(3,618 OT / 1,979 NT), pins Kid story counts and
+honesty labels (232 cards; 217 printed shortened/
+cleaned openings, 15 scan-damaged, 34 simplified
+titles), and checks every traced
 entry's listed English form actually stands in the
 BSB verse the panel anchors it to — the first
 aligned mention where one is named (1,304 entries;

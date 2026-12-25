@@ -7,7 +7,11 @@
        against README, recomputes the bundle checksum,
        checks the Download All manifest (126 files,
        all present), counts traced entries
-       (3,618 OT / 1,979 NT), and checks every
+       (3,618 OT / 1,979 NT), checks Kid story
+       counts/labels (232 cards, 217 printed
+       shortened/cleaned openings, 15 scan-damaged
+       title+reference, 34 simplified titles), and
+       checks every
        traced entry's listed English form actually
        stands in its anchored BSB verse (first
        mention, or first aligned mention where the
@@ -40,6 +44,8 @@ const EXPECTED = {
   downloadAll: 126, tracedOT: 3618, tracedNT: 1979,
   alignedFirst: 3897, firstAlign: 1304, alignNone: 396,
   caseVariantAnchors: 13,
+  kidStories: 232, kidPrinted: 217, kidDamaged: 15,
+  kidSimplified: 34,
   checksum:
     "1adaf2bdeaeaff96a9cb7ffefc42a67f95cc5282a5a8780f6702d3ca7edae81c"
 };
@@ -270,6 +276,54 @@ console.log("info alignNone caution class — " +
   classes.alignNone + " entries, no verse has form " +
   "and lemma tagged together; certainty uncertain, " +
   "panel alignment caution stands");
+
+
+/* Kid honesty (v238): pin the Egermeier card counts
+   and the labels every card carries — including
+   "More stories" cards, which render through the
+   same renderCard path in app.js. 34 simplified
+   titles = 30 plain renames + 4 scan repairs; the
+   other 198 stand as printed. Printed openings are
+   shortened and cleaned, and the card/retell-check
+   labels must say so; damaged openings must not
+   claim shortened. Dig-in answers name the story
+   opening as source; Think/Talk are Radar questions. */
+vm.runInContext(
+  readFileSync(join(root, "data", "kid-stories.js"), "utf8"),
+  sandbox, { filename: "kid-stories.js" });
+const kidStories = sandbox.window.RADAR_KID_STORIES || [];
+const kidPrinted = kidStories.filter(st => st.x).length;
+const kidDamaged = kidStories.filter(st => !st.x).length;
+const kidSimplified = kidStories.filter(st => st.s).length;
+check("Kid story counts",
+  kidStories.length === EXPECTED.kidStories &&
+    kidPrinted === EXPECTED.kidPrinted &&
+    kidDamaged === EXPECTED.kidDamaged &&
+    kidSimplified === EXPECTED.kidSimplified &&
+    kidStories.every(st => st.t && st.r && st.g && st.g.length),
+  kidStories.length + " cards, " + kidPrinted +
+  " printed shortened/cleaned openings, " + kidDamaged +
+  " scan-damaged title+reference, " + kidSimplified +
+  " simplified titles (30 renames + 4 repairs), " +
+  (kidStories.length - kidSimplified) + " as printed");
+const kidLabels = [
+  "Retelling, shortened and cleaned from",
+  "Egermeier (1922). Not Scripture.",
+  "opening too scan-damaged",
+  "Title simplified from the 1922 original.",
+  "Radar question — Think:",
+  "Radar questions from this story opening",
+  "missing word from the story is",
+  "not Bible wording",
+  "More stories for this chapter"
+];
+const kidLabelMisses = kidLabels.filter(t => !appJs.includes(t));
+check("Kid honesty labels",
+  kidLabelMisses.length === 0,
+  kidLabelMisses.length
+    ? "missing: " + kidLabelMisses.join("; ")
+    : "shortened/cleaned, damaged, simplified-title, " +
+      "Radar-question, and story-source labels stand");
 
 /* Optional verse-by-verse diff against fresh bsb.txt. */
 const bsbPath = process.argv[2];
