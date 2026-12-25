@@ -1,4 +1,4 @@
-/* Radar for Truth — offline cache, centered nav v107
+/* Radar for Truth — offline cache, three pills v108
    (Joshua, Dec 24 2026, 7:48 PM, stage 3 of 3:
    seeds plant on every dive and grow in the Study
    garden, grace no guilt. No new files; Download
@@ -432,7 +432,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-centered-nav-v107";
+const CACHE = "radar-three-pills-v108";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest

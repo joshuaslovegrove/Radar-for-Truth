@@ -2470,3 +2470,38 @@ html[data-easy="on"] .seed-chip{min-height:60px}
 @media (max-width:380px){
   .topbar{padding:10px; gap:8px}
 }
+
+/* Three pills v108 (Joshua, Dec 24 2026, 8:10 PM:
+   "Top panel can be 3 pills Help, Book, Settings").
+   The top panel is three compact, even pills in a
+   centered row, 560px measure at most: ? Help,
+   the Book place pill, and a plain Settings pill
+   (word, not dots — clearer for every reader).
+   Equal columns, equal height, targets >=56px
+   (64px with Easy reading); chrome type caps keep
+   narrow phones and large text whole — a long
+   book name wraps inside its pill, never clips.
+   Chapter row stays Prev · Listen · Next centered
+   (v107). */
+.topbar{
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  align-items:stretch; gap:8px;
+  padding:10px max(14px, calc((100% - 560px) / 2));
+}
+.topbar .help-btn{justify-self:stretch}
+.topbar .aa-wrap{justify-self:stretch; display:flex}
+.topbar .help-btn,.topbar .place-pill,.topbar .aa-btn{
+  width:100%; min-height:56px; border-radius:999px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:min(1em,20px); padding:10px 8px;
+  text-align:center; white-space:normal;
+}
+.topbar .aa-btn{flex:1 1 auto}
+html[data-easy="on"] .topbar .help-btn,
+html[data-easy="on"] .topbar .place-pill,
+html[data-easy="on"] .topbar .aa-btn{min-height:64px}
+@media (max-width:380px){
+  .topbar{padding:10px; gap:6px}
+  .topbar .help-btn,.topbar .place-pill,.topbar .aa-btn{
+    font-size:min(.92em,17px); padding:10px 4px}
+}

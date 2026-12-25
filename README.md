@@ -1567,8 +1567,17 @@ Library live in the household version.
     between Prev and Next after every listen.
     No new files; Download All stays 126 files,
     about 25 MB.
-99. GitHub Pages live; test on a real phone
-100. Android wrapper (APK), signed, direct share
+99. Three pills v108 (Dec 24, 2026; Joshua
+    8:10 PM: "Top panel can be 3 pills Help,
+    Book, Settings"). The top panel is three
+    compact, even pills centered — ? Help, the
+    Book place pill, plain Settings word — equal
+    columns and height, 560px measure at most.
+    Chapter row stays Prev · Listen · Next
+    centered. No new files; Download All stays
+    126 files, about 25 MB.
+100. GitHub Pages live; test on a real phone
+101. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.

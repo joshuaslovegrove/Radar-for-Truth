@@ -13493,7 +13493,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-centered-nav-v107";
+const OFFLINE_CACHE = "radar-three-pills-v108";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
