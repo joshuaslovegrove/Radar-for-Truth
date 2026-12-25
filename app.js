@@ -1,3 +1,9 @@
+/* Grammar sweep v170 (Joshua, Dec 25 2026, 6:35 AM):
+   user-facing copy swept for agreement, articles,
+   punctuation, capitalization, and fragments that
+   read as errors; intentional short labels stand.
+   Scripture, quotations, and source extracts
+   untouched. */
 /* One prompt, one dismiss v169 (Joshua, Dec 25 2026,
    6:32 AM): duplicate Export (.json)/✕ blocks cleaned
    for screen readers and keyboard. The first-backup
@@ -1848,7 +1854,7 @@ function ensureLexicon(testament) {
         entries.some(e => !e || !Array.isArray(e.forms))) {
       delete window["RADAR_LEXICON_" + testament];
       forgetShard(src);
-      throw new Error("empty or damaged lexicon file: " + src);
+      throw new Error("empty or damaged dictionary file: " + src);
     }
     shardRetry.delete(src);
     entries.forEach(e => {
@@ -2191,8 +2197,8 @@ function foundationsGrowth(oldV, newV) {
    success. Draft words stay in their box. */
 let storageFailureDismissed = false;
 function storageFailText() {
-  return "Could not save on this device — storage " +
-    "refused the write (it may be full or blocked). " +
+  return "Could not save on this device — it " +
+    "refused to keep the words (it may be full or blocked). " +
     "Your words stay in the box; nothing was marked " +
     "saved. Export a .json backup in Settings " +
     "→ Data & backup, or free some space, then " +
@@ -2214,7 +2220,7 @@ function showStorageFailure() {
       btn.className = "btn storage-failure-dismiss";
       btn.textContent = "\u2715";
       btn.setAttribute("aria-label",
-        "Dismiss the storage warning");
+        "Dismiss the saving warning");
       btn.addEventListener("click", () => {
         storageFailureDismissed = true;
         box.classList.add("hidden");
@@ -3270,7 +3276,7 @@ function paintClassroomSettings() {
     els.classroomNote.textContent = open
       ? "Everything in the Word Panel is open. " +
         "Explore at your own pace."
-      : "Starter guidance opens Branch and Fruit " +
+      : "Starter guidance opens Related verses (Branch) and Save & note (Fruit) " +
         "as your curiosity reaches them. Scripture, " +
         "Listen, Save, and Search are never locked.";
   }
@@ -4204,7 +4210,7 @@ function renderGuidedTrailList(box) {
   const note = document.createElement("p");
   note.className = "note";
   note.textContent = "An original editorial selection written " +
-    "for Radar: which stops are chosen — and left out — is " +
+    "for Radar: the choice of which stops are chosen — and left out — is " +
     "human curation. Quoted Scripture is exact BSB. Leave " +
     "anytime and resume where you left; nothing is owed.";
   card.append(h, sub, note);
@@ -5320,10 +5326,10 @@ const WALK_DEFS = {
     place: [1, 34, 6],
     steps: {
       1: "Step 1 of 4 — Tap “devotion” in Exodus 34:6 — “loving devotion” in the BSB (H2617, chesed; steadfast love in other translations). The panel opens full screen, verse pinned — ◎ On your radar.",
-      2: "Step 2 of 4 — Open the Senses — BDB (1906) pill. BDB is the lexicon here; no Gesenius extract for H2617 stands in the bundle, so none is claimed. Labeled background, never Scripture.",
+      2: "Step 2 of 4 — Open the Senses — BDB (1906) pill. Brown-Driver-Briggs (BDB) is the dictionary here; no Gesenius piece for H2617 is built into the app, so none is claimed. Labeled background, never Scripture.",
       3: "Step 3 of 4 — Close the popup with ✕, up top on the right. Your place in the panel is kept.",
       4: "Step 4 of 4 — Tap a ? lesson mark, small circle on the left. It explains its part right where it stands — that is the lesson.",
-      5: "Walk complete ✓ Lexicon opened, popup closed, ? lesson learned. Your ✓ Completed badge stands in How to Use. Close returns you to your exact place in reading; depth is chosen in Settings, so the panel itself stays quiet."
+      5: "Walk complete ✓ Dictionary opened, popup closed, ? lesson learned. Your ✓ Completed badge stands in How to Use. Close returns you to your exact place in reading; depth is chosen in Settings, so the panel itself stays quiet."
     }
   }
 };
@@ -10529,7 +10535,7 @@ function buildMetBeforeNote(node) {
         returnScroll: panelReturnScroll
       };
       jumpToRef(ref, {
-        returnLabel: "word panel — " + entry.label,
+        returnLabel: "Word Panel — " + entry.label,
         returnAction: () => {
           studyStack = snap.stack;
           studyOrigin = snap.origin;
@@ -12834,12 +12840,12 @@ const PANEL_EXPLAINERS = {
       "The Bible words themselves are up in the verse.",
     light: "Plain sense: the meaning in everyday " +
       "English, written for this app from the " +
-      "dictionary gloss — a summary to start from, " +
-      "never Scripture. The exact gloss waits in " +
+      "dictionary meaning — a summary to start from, " +
+      "never Scripture. The exact dictionary wording waits in " +
       "the original-word drawer (Root & Lexicon), labeled with its year.",
     heavy: "Plain sense: original summary wording, " +
       "1-2 sentences, generated from the Strong's " +
-      "gloss core and checked against it. The gloss " +
+      "meaning at its core and checked against it. The dictionary wording " +
       "itself, senses, and dictionaries stand labeled " +
       "in the original-word drawer (Root & Lexicon) below."
   },
@@ -12864,14 +12870,14 @@ const PANEL_EXPLAINERS = {
       "senses from BDB (1906) or Abbott-Smith (1922), " +
       "dictionary entries labeled by source and year " +
       "behind their own pills, closed until needed, " +
-      "and the exact Strong's gloss. All background " +
+      "and the exact Strong's dictionary wording. All background " +
       "help, never Scripture. One drawer at a time " +
       "keeps the sheet calm.",
     heavy: "Original word — Root & Lexicon stands open in Reference: " +
-      "badges and count basis, BDB/Abbott-Smith " +
-      "senses with Septuagint links, root picture " +
-      "with its guard, exact Strong's gloss; Easton, " +
-      "Smith, Gesenius or Thayer, ISBE, and context " +
+      "badges and how the count is figured, BDB/Abbott-Smith " +
+      "senses with Greek Old Testament (Septuagint) links, root picture " +
+      "with its guard, exact Strong's dictionary wording; Easton, " +
+      "Smith, Gesenius or Thayer, the ISBE encyclopedia, and context " +
       "fold behind pills, closed until needed. " +
       "Every source labeled; dated scholarship, " +
       "not proof."
@@ -12889,7 +12895,7 @@ const PANEL_EXPLAINERS = {
       "fulfillment claims. Tap a verse to peek; " +
       "Open in Read travels there.",
     heavy: "Related verses — Branch · Scripture Threads stands open in Reference: " +
-      "OT \u2194 NT Septuagint links, mention previews, " +
+      "OT \u2194 NT Greek Old Testament (Septuagint) links, mention previews, " +
       "commentary excerpts labeled as commentary, " +
       "and the see-all-verses pill. Echoes, Thread " +
       "forward, and Treasury fold behind pills, " +
@@ -12901,11 +12907,11 @@ const PANEL_EXPLAINERS = {
       "wrong answer — say what you noticed.",
     light: "One good question: a single plain prompt " +
       "to think with, rotating by day. Optional, " +
-      "never graded. Jot an answer drops it into " +
+      "never graded. Jotting an answer drops it into " +
       "the note line so your own words land in " +
       "the Journal.",
     heavy: "One good question: rotating reflection " +
-      "prompt, optional and ungraded. Jot an answer " +
+      "prompt, optional and ungraded. Jotting an answer " +
       "seeds the note line; saving writes to " +
       "today's journal entry."
   },
@@ -12975,7 +12981,7 @@ const PANEL_EXPLAINERS = {
       "words on this device — the seed picture. " +
       "Returning another day or following related " +
       "verses sprouts it; saving or noting roots " +
-      "it; saved and noted fruits. No streak is " +
+      "it; saved and noted, it fruits. No streak is " +
       "kept — time away costs nothing, and saved " +
       "words ride the backup; clearing browser " +
       "storage without a backup can still lose " +
@@ -13011,14 +13017,14 @@ const PANEL_EXPLAINERS = {
       "guess. Ask together, peek at where it first " +
       "shows up, and enjoy the story.",
     light: "Not yet traced: traced means a word's " +
-      "Hebrew or Greek root stands verified. This " +
+      "Hebrew or Greek root has been verified. This " +
       "one is not verified yet, so no meaning is " +
       "shown — never guessed, and no similar word " +
       "is suggested in its place. You can still " +
       "dig: first mention, every occurrence, " +
       "dictionary background where a dated " +
       "dictionary truly carries this exact " +
-      "headword, or save it as a question. The " +
+      "entry word, or save it as a question. The " +
       "empty space is honesty, not a failure. " +
       "Most untraced words are names, places, or " +
       "everyday connector words. About 78 in 100 " +
@@ -13037,7 +13043,7 @@ const PANEL_EXPLAINERS = {
       "original word, senses, " +
       "or root picture is claimed here. Dictionary " +
       "pills stand only on an exact Easton (1897) " +
-      "or Smith (1884) headword match, labeled " +
+      "or Smith (1884) entry-word match, labeled " +
       "background, not Scripture."
   }
 };
@@ -13862,7 +13868,7 @@ function ensureShardData(file, key) {
     if (!data || typeof data !== "object" || !Object.keys(data).length) {
       delete window[key];
       forgetShard(file);
-      throw new Error("empty or damaged shard file: " + file);
+      throw new Error("empty or damaged part of the app: " + file);
     }
     shardRetry.delete(file);
     return data;
@@ -13943,20 +13949,20 @@ function appendHeavyLexicon(drawer, label, forms, strongs, origin) {
         data[num],
         hebrew
           ? (GESENIUS_CHECKED.has(num)
-            ? "Public domain lexicon; extract via Real Bible " +
+            ? "Public domain dictionary; short piece via Real Bible " +
               "Translation Project (CC BY 4.0). Checked " +
               "against BDB (1906) and cited verses in the " +
               "BSB" + (GESENIUS_CORRECTED.has(num)
                 ? "; extract corrected in checking " +
-                  "(homograph lead trimmed or reference " +
+                  "(same-spelling lead trimmed or reference " +
                   "numbering aligned to the BSB)" : "") +
               " — hold it beside BDB, not above it."
-            : "Public domain lexicon; extract via Real Bible " +
+            : "Public domain dictionary; short piece via Real Bible " +
               "Translation Project (CC BY 4.0), not proofread; " +
               "its references are unchecked and may follow " +
               "Hebrew numbering — hold it beside BDB, " +
               "not above it.")
-          : "Public domain lexicon excerpt, shortened — " +
+          : "Public domain dictionary piece, shortened — " +
             "context picks the sense in each verse.",
         hebrew ? "gesenius" : "thayer");
     }).catch(() => {});
@@ -14847,7 +14853,7 @@ function buildHingeBadge(e) {
     document.body.classList.remove("sheet-open");
     showView("doctrine", true);
     openDoctrineWord(item.word, true, true);
-    setReturn("word panel — " + e.label, () => {
+    setReturn("Word Panel — " + e.label, () => {
       studyStack = snap.stack;
       studyOrigin = snap.origin;
       studyReturnAction = snap.sra;
@@ -14898,7 +14904,7 @@ function renderEntry(e) {
       " \u00b7 " + Number(e.count).toLocaleString("en-US") + "\u00d7"));
     orig.setAttribute("aria-label",
       (e.lang === "greek" ? "Greek" : "Hebrew") + " " + lemma +
-      (translit ? ", transliteration " + translit : "") +
+      (translit ? ", how it sounds: " + translit : "") +
       ", Strong's " + e.strongs + ", " +
       Number(e.count).toLocaleString("en-US") + " mentions");
   } else {
@@ -15209,7 +15215,7 @@ function appendUntracedDictionary(parent, word) {
       note.className = "dict-note";
       note.textContent = "Public domain dictionary entry, dated " +
         "scholarship — background, not Scripture. " +
-        "It describes the English headword; this " +
+        "It describes the English entry word; this " +
         "word's root is still not traced.";
       const dictPill = seedPill(srcSlot, "dict-" + src.kind,
         "\u25cf",
@@ -15799,7 +15805,7 @@ function ensureLemma(num) {
   if (held && typeof held === "object" && Object.keys(held).length) {
     const entry = held[num] || null;
     if (entry && typeof entry.v !== "string") {
-      return Promise.reject(new Error("damaged lemma entry: " + num));
+      return Promise.reject(new Error("damaged original-word entry: " + num));
     }
     return Promise.resolve(entry);
   }
@@ -15809,12 +15815,12 @@ function ensureLemma(num) {
     if (!data || typeof data !== "object" || !Object.keys(data).length) {
       delete window[shard.key];
       forgetShard(shard.file);
-      throw new Error("empty or damaged lemma file: " + shard.file);
+      throw new Error("empty or damaged original-word file: " + shard.file);
     }
     shardRetry.delete(shard.file);
     const entry = data[num] || null;
     if (entry && typeof entry.v !== "string") {
-      throw new Error("damaged lemma entry: " + num);
+      throw new Error("damaged original-word entry: " + num);
     }
     return entry;
   });
@@ -15840,7 +15846,7 @@ function strongsChips(numbers, hint, returnLabel, returnAction) {
     b.className = "btn strongs-chip";
     b.textContent = num + " — see every verse";
     b.setAttribute("aria-label",
-      "See every verse tagged " + num + " in STEPBible alignment");
+      "See every verse tagged " + num + " in STEPBible's word matching");
     b.addEventListener("click", () =>
       openLemma(num, { hint, returnLabel, returnAction }));
     row.appendChild(b);
@@ -15861,7 +15867,7 @@ function seeAllPills(numbers, hint, returnLabel, returnAction) {
     b.className = "btn strongs-chip see-all-pill";
     b.textContent = num + " — see every verse";
     b.setAttribute("aria-label",
-      "See every verse tagged " + num + " in STEPBible alignment");
+      "See every verse tagged " + num + " in STEPBible's word matching");
     b.addEventListener("click", () => {
       openLemma(num, { hint, returnLabel, returnAction });
       paintWalkCoach();
@@ -15876,7 +15882,7 @@ function seeAllPills(numbers, hint, returnLabel, returnAction) {
         (verses === 1 ? " verse" : " verses");
       b.setAttribute("aria-label", "See all " +
         verses.toLocaleString("en-US") + " verses tagged " + num +
-        " in STEPBible alignment");
+        " in STEPBible's word matching");
     }).catch(() => { /* pill keeps its honest words */ });
   });
   return row;
@@ -15997,7 +16003,7 @@ function renderLemma(num, entry, hint) {
     const p = document.createElement("p");
     p.className = "note";
     p.textContent = "No verses are tagged " + num + " in STEPBible " +
-      "alignment. Check the number and try again — nothing is guessed.";
+      "word matching. Check the number and try again — nothing is guessed.";
     body.appendChild(p);
     return;
   }
@@ -16031,7 +16037,7 @@ function renderLemma(num, entry, hint) {
     (verses.length === 1 ? " verse" : " verses") +
     " · " + occRefs.length.toLocaleString("en-US") +
     (occRefs.length === 1 ? " occurrence" : " occurrences") +
-    " — verses tagged " + num + " in STEPBible alignment (" +
+    " — verses tagged " + num + " in STEPBible's word matching (" +
     (hebrew ? "TAHOT" : "TAGNT") + ").";
   /* Stack v20: Plain sense + counts/first mention visible at
      the top; gloss, root picture, and senses are drawers. */
@@ -16077,12 +16083,12 @@ function renderLemma(num, entry, hint) {
   spreadBox.className = "lemma-spread";
   const spreadLabel = document.createElement("p");
   spreadLabel.className = "lemma-spread-label";
-  spreadLabel.textContent = "English glosses in the alignment:";
+  spreadLabel.textContent = "English glosses in the word matching:";
   const spreadRow = document.createElement("div");
   spreadRow.className = "pill-row";
   spreadRow.setAttribute("role", "group");
   spreadRow.setAttribute("aria-label",
-    "English glosses in the alignment, with counts");
+    "English glosses in the word matching, with counts");
   spread.slice(0, 8).forEach(([g, n]) => {
     const pill = document.createElement("span");
     pill.className = "pill pill-static";
@@ -16103,9 +16109,9 @@ function renderLemma(num, entry, hint) {
     "The BSB may choose a different English word in the verse — " +
     "tap a verse to read it in the BSB, highlighted. " +
     (hebrew
-      ? "Hebrew rows follow the text translators use (Qere over Ketiv)."
-      : "Greek rows follow the Nestle-Aland reading most modern translators use. " +
-        "Three passages carry no tags in this alignment — " +
+      ? "Hebrew rows follow the reading translators use (Qere, the read form, over Ketiv, the written form)."
+      : "Greek rows follow the standard Greek text most modern translators use (Nestle-Aland). " +
+        "Three passages carry no tags in this matching — " +
         "Mark 16:9–20, John 7:53–8:11, and " +
         "2 Corinthians 13:14 — so occurrences there are " +
         "omitted from these lists, never guessed.");
@@ -18339,7 +18345,7 @@ function renderFoundationsQuestion(ws, q, i) {
       } else {
         status.textContent = results.map((ok, bi) =>
           "Blank " + (bi + 1) + (ok ? " ✓ right" : " (not yet)")).join(". ") +
-          ". Dig again, open the verse with Read, or Reveal when you are ready.";
+          ". Dig again, open the verse in Read, or Reveal when you are ready.";
       }
     });
     revealBtn.addEventListener("click", () => {
@@ -19296,7 +19302,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-one-prompt-v169";
+const OFFLINE_CACHE = "radar-grammar-sweep-v170";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
@@ -19428,7 +19434,7 @@ function setupDownloadAll() {
       say(inApk
         ? "Installed app copy — files are built into " +
           "the app; nothing to download."
-        : "Keeping files for offline is not available in " +
+        : "Keeping files for offline use is not available in " +
           "this browser copy.");
       paintCacheLine();
       return;

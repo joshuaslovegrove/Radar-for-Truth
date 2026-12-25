@@ -2422,8 +2422,21 @@ Library live in the household version.
     heading / active tab. Every export
     and dismiss road still works. No new
     files; Download All stays 126.
-161. GitHub Pages live; test on a real phone
-162. Android wrapper (APK), signed, direct share
+161. Grammar sweep v170 (Dec 25, 2026;
+    Joshua, 6:35 AM). User-facing copy
+    swept for agreement, articles,
+    punctuation, capitalization, and
+    fragments reading as errors; short
+    labels stand. Second pass: technical
+    leftovers swapped or plain-glossed
+    (shard/lemma/alignment/headword/
+    homograph/extract/gloss/storage/
+    lexicon/Septuagint/Qere/Nestle-Aland/
+    BDB/ISBE/curation). Scripture, quotations,
+    and source extracts untouched. No
+    new files; Download All stays 126.
+162. GitHub Pages live; test on a real phone
+163. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.
