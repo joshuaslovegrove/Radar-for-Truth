@@ -2505,3 +2505,44 @@ html[data-easy="on"] .topbar .aa-btn{min-height:64px}
   .topbar .help-btn,.topbar .place-pill,.topbar .aa-btn{
     font-size:min(.92em,17px); padding:10px 4px}
 }
+
+/* Root path fix v109 (Joshua screenshot, Dec 24 2026,
+   8:18 PM: "Not sure what's going here" — Seed/First/
+   Fruit squeezed into vertical bars, explainer card
+   clipped right). Cause: the open ? explainer sat
+   inside the flex flow bar as a flex:none item with
+   no width cap, so its long text claimed the whole
+   row, the step nodes shrank to bars, and the card
+   ran off the sheet inside the bar's overflow-x:auto.
+   Fix: the bar wraps instead of scrolling sideways;
+   an open explainer takes its own full row beneath
+   whatever row holds its ? (every panel row, not
+   just the path); step labels never break or spill —
+   glyph stacks over the label on phones, chrome type
+   caps like the v101 header, arrows rest at narrow
+   widths, and at 380px and under the path turns as
+   a planned two-row trail so four steps and the ?
+   all fit whole. Targets stay 48px and up. */
+.flow-bar{flex-wrap:wrap; overflow-x:visible}
+.flow-label{white-space:nowrap; overflow-wrap:normal}
+.flow-bar .micro-tip-btn{margin:0}
+.micro-tip{max-width:100%; overflow-wrap:break-word}
+.drawer-row,.seed-line,.seed-pill-row{flex-wrap:wrap}
+*:has(> .micro-tip-wrap > .micro-tip:not(.hidden))
+  > .micro-tip-wrap{
+  flex:1 1 100%; order:99; min-width:0;
+}
+@media (max-width:480px){
+  .flow-bar{gap:4px}
+  .flow-sep{display:none}
+  .flow-node{padding:6px 2px}
+  .flow-node-top{
+    flex-direction:column; gap:0; text-align:center;
+    font-size:min(.88em,16px);
+  }
+  .flow-sub{font-size:min(.72em,13px)}
+}
+@media (max-width:380px){
+  .flow-node{flex:1 1 40%}
+  .flow-node-top{font-size:min(.85em,15px)}
+}

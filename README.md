@@ -1576,8 +1576,20 @@ Library live in the household version.
     Chapter row stays Prev · Listen · Next
     centered. No new files; Download All stays
     126 files, about 25 MB.
-100. GitHub Pages live; test on a real phone
-101. Android wrapper (APK), signed, direct share
+100. Root path fix v109 (Dec 24, 2026; Joshua
+    8:18 PM screenshot: Seed/First/Fruit squeezed
+    into vertical bars, explainer clipped right).
+    Cause: the open ? explainer sat in the flex
+    flow bar uncapped and claimed the row. The
+    bar now wraps, an open explainer takes its
+    own full row under its ? everywhere in the
+    panel, step labels stay whole (glyph over
+    label on phones, chrome caps, planned
+    two-row trail at 380px and under). No new
+    files; Download All stays 126 files, about
+    25 MB.
+101. GitHub Pages live; test on a real phone
+102. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.
