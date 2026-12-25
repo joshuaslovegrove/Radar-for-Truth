@@ -1,3 +1,6 @@
+/* Deep links v176 (Joshua, Dec 25 2026,
+   6:58 AM): verse/word links, URL reflects
+   place and dive, Share verse carries link. */
 /* Offline status v175 (Joshua, Dec 25 2026,
    6:58 AM): persistent Settings line + quiet
    Read pill, true to current-cache count. */
@@ -6381,6 +6384,9 @@ function goTo(b, ch, verse, opts) {
   pendingPageAnchor = opts.pageLast ? null : anchorVerse;
   savePlace();
   recordRecentBook(); /* v164: true recent books */
+  if (typeof syncDeepLink === "function") {
+    syncDeepLink(true);
+  }
   showView("read");
   const token = ++renderToken;
   const meta = BOOKMETA[bookIdx];
@@ -8381,7 +8387,8 @@ function openVersePill(v, numEl) {
       return;
     }
     shareTextSnippet(
-      '"' + text + '" — ' + ref + " (BSB)", btn);
+      '"' + text + '" — ' + ref + " (BSB)\n" +
+      deepLinkUrl(b, c, v, ""), btn);
   });
   const bmBtn = mk("", "", btn => {
     if (isBookmarked(b, c, v)) {
@@ -11166,6 +11173,9 @@ function openStudy(node, origin, returnAction, mark) {
   recordDive(node, studyOrigin,
     mark ? mark.word : null, mark ? mark.occ : -1);
   showPanel();
+  if (typeof syncDeepLink === "function") {
+    syncDeepLink(true);
+  }
   dismissHint("read"); /* tapping a word retires the Read whisper */
   if (node.type === "entry" && node.id === "created" &&
       studyOrigin[0] === 0 && studyOrigin[1] === 1 &&
@@ -11639,6 +11649,9 @@ function closePanel(clearToOrigin, dragY, exactReturn) {
       mark ? [mark.book, mark.chapter, mark.v] : origin, mark);
   }
   paintWalkCoach();
+  if (typeof syncDeepLink === "function") {
+    syncDeepLink(false);
+  }
   /* Listen v56: the dive is done — resume the reading,
      unless this close travelled to another chapter
      (goTo already stopped it). Deferred a tick so a
@@ -12430,7 +12443,10 @@ function renderPanel() {
   shareBtn.setAttribute("aria-label",
     "Share this word insight");
   shareBtn.addEventListener("click", () =>
-    shareTextSnippet(wordShareText(node), shareBtn));
+    shareTextSnippet(wordShareText(node) + "\n" +
+      deepLinkUrl(studyOrigin[0], studyOrigin[1],
+        studyOrigin[2], currentDiveStrongs()),
+      shareBtn));
   if (els.panelFoot) els.panelFoot.appendChild(shareBtn);
   else foot.appendChild(shareBtn);
   /* Thought weaving v90: compare pin beside Share;
@@ -19744,7 +19760,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-offline-status-v175";
+const OFFLINE_CACHE = "radar-deep-links-v176";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
@@ -20077,6 +20093,174 @@ function setupDownloadAll() {
   paint();
 }
 
+/* Deep links v176 (Joshua, Dec 25 2026, 6:58
+   AM): every verse and word has a link —
+   ?book=John&chapter=3&verse=16 and
+   ?strongs=H2617 — for sharing, bookmarking,
+   and browser back/forward. The URL reflects
+   the current place and open dive; opening a
+   link lands on the verse highlighted or the
+   word dive open. Invalid parts fall back
+   plainly to the saved place with a note.
+   GitHub Pages serves one page for all links,
+   so no per-verse search pages are claimed.
+   Offline/PWA/APK: history writes are guarded
+   and share links use the public address. */
+let deepLinkSuppress = false;
+let deepLinkLastPlace = "";
+let deepLinkNote = "";
+function deepLinkBase() {
+  if (location.protocol.indexOf("http") === 0) {
+    return location.origin + location.pathname;
+  }
+  return "https://joshuaslovegrove.github.io/" +
+    "Radar-for-Truth/";
+}
+function deepLinkUrl(b, c, v, strongs) {
+  const q = new URLSearchParams();
+  q.set("book", BOOKMETA[b].name);
+  q.set("chapter", String(c));
+  q.set("verse", String(v || 1));
+  if (strongs) q.set("strongs", strongs);
+  return deepLinkBase() + "?" + q.toString();
+}
+function currentDiveStrongs() {
+  if (!studyStack.length) return "";
+  const node = studyStack[studyStack.length - 1];
+  if (!node || node.type !== "entry") return "";
+  const e = byId[node.id];
+  if (!e) return "";
+  const nums = parseStrongsNumbers(e.strongs);
+  return nums.length ? nums[0] : "";
+}
+function syncDeepLink(push) {
+  if (deepLinkSuppress) return;
+  if (location.protocol.indexOf("http") !== 0) return;
+  const strongs = currentDiveStrongs();
+  const url = deepLinkUrl(bookIdx, chapter,
+    anchorVerse, strongs);
+  const placeKey = bookIdx + "." + chapter + "." +
+    anchorVerse + "." + strongs;
+  try {
+    if (push && placeKey !== deepLinkLastPlace) {
+      history.pushState({ radar: placeKey }, "", url);
+    } else {
+      history.replaceState({ radar: placeKey }, "", url);
+    }
+  } catch (e) { /* history unavailable: reading stands */ }
+  deepLinkLastPlace = placeKey;
+}
+function parseDeepLink(search) {
+  const q = new URLSearchParams(search || "");
+  const out = { bookIdx: -1, chapter: 0, verse: 0,
+    strongs: "", invalid: false, any: false };
+  const bookRaw = (q.get("book") || "").trim();
+  const chRaw = (q.get("chapter") || "").trim();
+  const vRaw = (q.get("verse") || "").trim();
+  const sRaw = (q.get("strongs") || "").trim();
+  if (bookRaw || chRaw || vRaw || sRaw) out.any = true;
+  if (bookRaw) {
+    const key = bookRaw.toLowerCase()
+      .replace(/[^a-z0-9]/g, "");
+    let i = BOOKMETA.findIndex(b =>
+      b.name.toLowerCase().replace(/[^a-z0-9]/g, "") ===
+        key);
+    if (i < 0 && ABBREV[key]) {
+      i = BOOKMETA.findIndex(b => b.name === ABBREV[key]);
+    }
+    if (i < 0) out.invalid = true;
+    else out.bookIdx = i;
+  }
+  if (chRaw) {
+    const n = Number(chRaw);
+    if (!Number.isInteger(n) || n < 1) out.invalid = true;
+    else out.chapter = n;
+  }
+  if (vRaw) {
+    const n = Number(vRaw);
+    if (!Number.isInteger(n) || n < 1 || n > 200) {
+      out.invalid = true;
+    } else out.verse = n;
+  }
+  if (sRaw) {
+    const nums = parseStrongsNumbers(sRaw);
+    if (!nums.length) out.invalid = true;
+    else out.strongs = nums[0];
+  }
+  if (out.bookIdx >= 0 && out.chapter >
+      BOOKMETA[out.bookIdx].chapters) {
+    out.invalid = true;
+    out.chapter = BOOKMETA[out.bookIdx].chapters;
+  }
+  return out;
+}
+function entryForStrongs(num) {
+  const cands = Object.values(byId).filter(x =>
+    parseStrongsNumbers(x.strongs).includes(num));
+  return cands.length ? cands[0] : null;
+}
+function openDeepLinkDive(strongs) {
+  const e = entryForStrongs(strongs);
+  if (!e) {
+    deepLinkNote = "That word link (" + strongs +
+      ") could not be found — showing the verse.";
+    paintDeepLinkNote();
+    return false;
+  }
+  openStudy({ type: "entry", id: e.id },
+    [bookIdx, chapter, anchorVerse], null,
+    { v: anchorVerse, word: e.label, occ: 0 });
+  return true;
+}
+function paintDeepLinkNote() {
+  if (deepLinkNote && els.bookNote) {
+    els.bookNote.textContent = deepLinkNote;
+  }
+}
+function applyDeepLinkBoot() {
+  const link = parseDeepLink(location.search);
+  if (!link.any) return "";
+  if (link.invalid && link.bookIdx < 0 &&
+      !link.strongs) {
+    deepLinkNote = "That link could not be read — " +
+      "showing your saved place.";
+    return "";
+  }
+  if (link.bookIdx >= 0) {
+    bookIdx = link.bookIdx;
+    chapter = link.chapter || 1;
+    anchorVerse = link.verse || 1;
+    highlight = { from: anchorVerse, to: anchorVerse };
+  }
+  if (link.invalid) {
+    deepLinkNote = "Part of that link could not be " +
+      "read — showing the nearest true place.";
+  }
+  return link.strongs;
+}
+window.addEventListener("popstate", () => {
+  const link = parseDeepLink(location.search);
+  deepLinkSuppress = true;
+  try {
+    if (link.bookIdx >= 0) {
+      goTo(link.bookIdx, link.chapter || 1,
+        link.verse || 1,
+        { highlight: { from: link.verse || 1,
+          to: link.verse || 1 } });
+    }
+    if (link.strongs) {
+      setTimeout(() => openDeepLinkDive(link.strongs),
+        350);
+    } else if (!els.panel.classList.contains("hidden")) {
+      closePanel(false);
+    }
+  } finally {
+    deepLinkSuppress = false;
+    deepLinkLastPlace = bookIdx + "." + chapter +
+      "." + anchorVerse + "." + currentDiveStrongs();
+  }
+});
+
 /* ---------- start ---------- */
 migrateCheckinsToJournal(); /* v25: fold old check-ins in, once */
 renderCheckinLines();
@@ -20164,7 +20348,14 @@ applyStudyMarks();
 applyReadingMode();
 applyDiveMode();
 updatePickerLabels();
-goTo(bookIdx, chapter, anchorVerse, {});
+const bootStrongs = applyDeepLinkBoot();
+goTo(bookIdx, chapter, anchorVerse,
+  highlight ? { highlight } : {});
+paintDeepLinkNote();
+setTimeout(paintDeepLinkNote, 700);
+if (bootStrongs) {
+  setTimeout(() => openDeepLinkDive(bootStrongs), 600);
+}
 setupFirstChapter();
 /* Install v82: capture the browser's install offer and
    surface it only as the quiet Settings button — never a

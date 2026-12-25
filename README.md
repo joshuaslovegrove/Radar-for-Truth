@@ -2502,8 +2502,28 @@ Library live in the household version.
     distinct (built in), Kid wording
     plain. No nagging. No new files;
     Download All stays 126.
-166. GitHub Pages live; test on a real phone
-167. Android wrapper (APK), signed, direct share
+166. Deep links v176 (Dec 25, 2026; Joshua,
+    6:58 AM). Every verse and word has a
+    link: ?book=John&chapter=3&verse=16
+    lands on the verse highlighted;
+    ?strongs=H2617 opens the word dive.
+    The URL reflects the current place
+    and open dive; browser back/forward
+    walk places and dives without loops;
+    invalid parts fall back plainly with
+    a note. Share verse (verse actions
+    and panel) copies exact BSB text,
+    reference, and link, native share
+    with clipboard fallback. Canonical
+    and social meta are one honest static
+    description — GitHub Pages serves one
+    page for all links, so no per-verse
+    search pages are claimed. History
+    writes guarded; APK share links use
+    the public address. No new files;
+    Download All stays 126.
+167. GitHub Pages live; test on a real phone
+168. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.
