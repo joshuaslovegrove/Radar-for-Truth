@@ -4659,3 +4659,16 @@ html[data-easy="on"] .guide-walk-seed{min-height:76px}
    panel stack — compact, words named. */
 .count-line{margin:8px 0 2px}
 .count-pill{margin:0}
+
+/* Exact BSB pinned v223: per-book count table inside
+   the nested Sources popup. Numbers right-aligned,
+   total row bold with a top rule — never color alone. */
+.bsb-counts{width:100%; border-collapse:collapse; margin:8px 0}
+.bsb-counts th,.bsb-counts td{padding:6px 8px; text-align:left}
+.bsb-counts th:nth-child(2),.bsb-counts th:nth-child(3),
+.bsb-counts td:nth-child(2),.bsb-counts td:nth-child(3){
+  text-align:right; font-variant-numeric:tabular-nums}
+.bsb-counts thead th{border-bottom:2px solid var(--control-border)}
+.bsb-counts tbody tr{border-bottom:1px solid var(--border)}
+.bsb-counts tfoot td{font-weight:bold;
+  border-top:2px solid var(--control-border)}

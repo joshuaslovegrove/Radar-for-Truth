@@ -3,7 +3,15 @@
 - **Scripture text:** Berean Standard Bible (BSB), dedicated to the
   public domain. Source text: https://bereanbible.com/bsb.txt
   All 66 books are bundled programmatically from that source,
-  never retyped.
+  never retyped. No upstream BSB release number or original
+  pull date was recorded when bundled, so none is claimed;
+  fresh bsb.txt copies downloaded for audits Dec 23 and
+  Dec 24, 2026 diffed against the bundle at 0 mismatches,
+  0 missing, 0 extra. Words, punctuation, and capitalization
+  are never altered. Bundle checksum and per-book
+  chapter/verse counts (66 books, 1,189 chapters, 31,102
+  verses) are pinned in README "Text" and in the app under
+  Settings -> Sources & credits.
 - **BSB structure (v45):** paragraph groupings, poetic line
   breaks, lists, and section headings from the official
   public-domain BSB USFM (https://bereanbible.com/bsb_usfm.zip),

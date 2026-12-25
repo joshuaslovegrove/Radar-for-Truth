@@ -3013,6 +3013,21 @@ Library live in the household version.
     etymology as standard \u2014 text sound-tie named,
     derivation debated. No new files; Download All
     stays 126.
+170an. Exact BSB pinned v223 (Dec 25, 2026; Joshua
+    pasted a third-party note ~1:46 PM): Sources and
+    README now pin the claim — release/version not
+    recorded and none claimed, source files bsb.txt /
+    bsb_usfm.zip, original pull date not recorded with
+    Dec 23-24, 2026 fresh-source full diffs at 0
+    mismatches on record, normalization stated (words,
+    punctuation, capitalization never altered; structure
+    offsets only), bundle checksum recomputed matched.
+    Per-book chapter/verse counts (66 books, 1,189
+    chapters, 31,102 verses, counted from the bundle)
+    stand in README and behind one choice pill inside
+    Sources opening a nested popup table, so Sources
+    scroll does not grow. BSB text unchanged; no new
+    files; Download All stays 126.
 171. GitHub Pages live; test on a real phone
 172. Android wrapper (APK), signed, direct share
 
@@ -3022,15 +3037,62 @@ Nothing called done until the reader's side verifies it.
 ## Text
 
 Scripture text: Berean Standard Bible (BSB), public domain.
-Bundled from bereanbible.com/bsb.txt, structure from
-bsb_usfm.zip. No upstream BSB release number or date
-was recorded when bundled, so none is claimed.
-Bundle checksum, computed Dec 25, 2026 — SHA-256 over
-the 66 bundled book files (data/books/*.js) in filename
-order, each preceded by its filename and a newline,
-content followed by a newline:
-`1adaf2bdeaeaff96a9cb7ffefc42a67f95cc5282a5a8780f6702d3ca7edae81c`
-It pins this app's copy, not an upstream release.
+The exact BSB claim, pinned (v223):
+- Release/version: no upstream BSB release number was
+  recorded when this copy was bundled, so none is claimed.
+  "Exact" means exact to the source files below, not to a
+  numbered release.
+- Source files: verse text bundled programmatically from
+  bereanbible.com/bsb.txt, never retyped; paragraph
+  groupings, poetic lines, lists, and section headings
+  from the official public-domain BSB USFM (bsb_usfm.zip).
+- Date pulled: the original pull date was not recorded.
+  On record: fresh bsb.txt copies downloaded for audits
+  Dec 23 and Dec 24, 2026; full verse-by-verse diff
+  against this bundle 0 mismatches, 0 missing, 0 extra.
+- Normalization: words, punctuation, and capitalization
+  are never altered. Only block types and offsets into
+  each bundled verse are stored for structure, so
+  rendering cannot change a word, punctuation mark, or
+  capital; structure reconstruction audited at
+  0 mismatches. Section headings are BSB editorial
+  headings, not Scripture, labeled so. Sixteen verses
+  blank in the BSB stay blank, labeled "(blank in the
+  BSB)" in the reader, and counted as verse places.
+- Bundle checksum, computed Dec 25, 2026 and recomputed
+  matched the same day — SHA-256 over the 66 bundled
+  book files (data/books/*.js) in filename order, each
+  preceded by its filename and a newline, content
+  followed by a newline:
+  `1adaf2bdeaeaff96a9cb7ffefc42a67f95cc5282a5a8780f6702d3ca7edae81c`
+  It pins this app's copy, not an upstream release.
+- Completeness, counted from the bundle Dec 25, 2026:
+  66 books, 1,189 chapters, 31,102 verses. Per book
+  (chapters/verses), also in the app under
+  Settings -> Sources & credits -> All 66 books:
+Genesis 50/1,533 · Exodus 40/1,213 · Leviticus 27/859
+Numbers 36/1,288 · Deuteronomy 34/959 · Joshua 24/658
+Judges 21/618 · Ruth 4/85 · 1 Samuel 31/810
+2 Samuel 24/695 · 1 Kings 22/816 · 2 Kings 25/719
+1 Chronicles 29/942 · 2 Chronicles 36/822 · Ezra 10/280
+Nehemiah 13/406 · Esther 10/167 · Job 42/1,070
+Psalms 150/2,461 · Proverbs 31/915 · Ecclesiastes 12/222
+Song of Solomon 8/117 · Isaiah 66/1,292 · Jeremiah 52/1,364
+Lamentations 5/154 · Ezekiel 48/1,273 · Daniel 12/357
+Hosea 14/197 · Joel 3/73 · Amos 9/146
+Obadiah 1/21 · Jonah 4/48 · Micah 7/105
+Nahum 3/47 · Habakkuk 3/56 · Zephaniah 3/53
+Haggai 2/38 · Zechariah 14/211 · Malachi 4/55
+Matthew 28/1,071 · Mark 16/678 · Luke 24/1,151
+John 21/879 · Acts 28/1,007 · Romans 16/433
+1 Corinthians 16/437 · 2 Corinthians 13/257 · Galatians 6/149
+Ephesians 6/155 · Philippians 4/104 · Colossians 4/95
+1 Thessalonians 5/89 · 2 Thessalonians 3/47 · 1 Timothy 6/113
+2 Timothy 4/83 · Titus 3/46 · Philemon 1/25
+Hebrews 13/303 · James 5/108 · 1 Peter 5/105
+2 Peter 3/61 · 1 John 5/105 · 2 John 1/13
+3 John 1/14 · Jude 1/25 · Revelation 22/404
+  Total 66 books · 1,189 chapters · 31,102 verses.
 Word meanings: Strong's Hebrew (1894) and Greek (1890) dictionaries,
 public domain. Traced-layer alignment: STEPBible TAHOT/TAGNT,
 Tyndale House /

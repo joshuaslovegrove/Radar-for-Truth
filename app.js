@@ -1,3 +1,15 @@
+/* Exact BSB pinned v223 (Joshua pasted third-party
+   note Dec 25 2026 ~1:46 PM): Sources Scripture entry
+   now pins release/version (not recorded, none claimed),
+   source files (bsb.txt text, bsb_usfm.zip structure),
+   date pulled (original not recorded; fresh-source
+   audits Dec 23-24 2026, full diff 0), normalization
+   (words/punctuation/capitalization never altered;
+   structure offsets only), bundle checksum recomputed
+   matched, and a nested choice pill in Sources opening
+   the per-book chapter/verse count table (66 books,
+   1,189 chapters, 31,102 verses counted from bundle).
+   BSB text unchanged. No new files; Download All 126. */
 /* Stress-test verses v222 (Joshua pasted list Dec 25
    2026 ~1:42 PM, third-party): Gen 1:2 tohu va-vohu /
    ruach, Gen 2:7 adam/adamah, Ex 3:14 Ehyeh, John 1:1
@@ -4675,6 +4687,23 @@ SETTINGS_SEEDS.forEach(([key, seedId]) => {
   if (seed) seed.addEventListener("click", () =>
     openSettingsSeed(key));
 });
+/* Exact BSB pinned v223: per-book counts stand behind
+   one choice pill inside Sources, opening the shared
+   popup one nested level — the table never lengthens
+   the Sources scroll. Close returns to Sources exact. */
+(function setupBsbCounts() {
+  const choice = document.getElementById("bsbCountsChoice");
+  const body = document.getElementById("bsbCountsBody");
+  if (!choice || !body) return;
+  choice.addEventListener("click", () => {
+    choice.setAttribute("aria-expanded", "true");
+    const ok = openSeedPopup(choice, body,
+      "All 66 books — verse counts", () =>
+        choice.setAttribute("aria-expanded", "false"),
+      { nested: true });
+    if (!ok) choice.setAttribute("aria-expanded", "false");
+  });
+})();
 document.querySelectorAll(".settings-speed-btn")
   .forEach(btn => {
     btn.addEventListener("click", () => {
@@ -21766,7 +21795,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-stress-test-v222";
+const OFFLINE_CACHE = "radar-exact-bsb-pinned-v223";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
