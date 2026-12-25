@@ -330,7 +330,18 @@ html[data-study-marks="off"] #marksLegend{display:none}
   font-weight:bold; font-size:.72em; letter-spacing:.04em;
   vertical-align:super; margin-right:.35em;
 }
-.verse.flash{background:var(--highlight); border-radius:8px; padding:4px 6px}
+.verse{scroll-margin-top:calc(var(--header-h) + 16px)}
+.verse.flash{background:var(--highlight); border-radius:8px; padding:4px 6px;
+  box-shadow:inset 4px 0 0 var(--accent);
+  animation:verse-focus-pulse 1.1s ease-in-out 2}
+.verse.flash .verse-num{text-decoration:underline; text-underline-offset:3px}
+@keyframes verse-focus-pulse{
+  0%,100%{outline:0 solid transparent; outline-offset:0}
+  50%{outline:3px solid var(--accent); outline-offset:2px}
+}
+@media (prefers-reduced-motion: reduce){
+  .verse.flash{animation:none}
+}
 /* Dive sheet v32: the tapped verse stays highlighted above
    the sheet while the dive is open; the tapped word itself
    is marked with outline + weight, never color alone. */

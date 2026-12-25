@@ -2587,6 +2587,16 @@ Library live in the household version.
     in it), manifest/README visitor lines.
     Crawler files are not app files; Download
     All stays 126. OFFLINE_CACHE realigned.
+170c. Deep-link verse focus v186 (Dec 25, 2026;
+    Joshua screenshot, third-party audit):
+    landing on a verse link smooth-scrolls to
+    the exact verse under the header (steady
+    for reduced motion); focus mark is accent
+    bar + underlined number + gentle pulse,
+    never color alone. Verse-number actions
+    gain explicit Copy Link beside Share
+    (exact text + link) and Listen from here.
+    No new files; Download All stays 126.
 171. GitHub Pages live; test on a real phone
 172. Android wrapper (APK), signed, direct share
 

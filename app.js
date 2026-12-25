@@ -1,3 +1,10 @@
+/* Deep-link verse focus v186 (Joshua screenshot,
+   Dec 25 2026, ~7:22 AM, third-party audit):
+   landing smooth-scrolls to the exact verse
+   under the header, focus mark is accent bar +
+   underlined number + gentle pulse (steady for
+   reduced motion), verse actions gain explicit
+   Copy Link beside Share and Listen from here. */
 /* Discoverability v185 (Joshua, Dec 25 2026,
    ~7:12 AM): searcher-language title/meta,
    OG/Twitter preview, honest JSON-LD,
@@ -6495,7 +6502,13 @@ function scrollToVerse(v, flash) {
       els.chapterHeading.scrollIntoView({ block: "start", behavior: "auto" });
     }
   } else if (el.scrollIntoView) {
-    el.scrollIntoView({ block: "center", behavior: "auto" });
+    /* Verse focus v186: smooth landing on the exact
+       verse; html scroll-padding-top keeps it under
+       the header. Reduced motion lands steady. */
+    const reduced = window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    el.scrollIntoView({ block: "start",
+      behavior: reduced ? "auto" : "smooth" });
   }
   if (flash) {
     const segs = els.verses.querySelectorAll('.verse[data-verse="' + v + '"]');
@@ -8340,7 +8353,7 @@ function makeVerseNum(v) {
   num.className = "verse-num";
   num.textContent = v;
   num.setAttribute("aria-label", "Verse " + v +
-    ". Tap for listen, copy, share, bookmark, and note.");
+    ". Tap for listen, copy, copy link, share, bookmark, and note.");
   num.addEventListener("click", ev => {
     ev.stopPropagation();
     openVersePill(v, num);
@@ -8427,7 +8440,7 @@ function applyBookmarkMarks() {
     if (num) {
       num.setAttribute("aria-label", "Verse " + v +
         (on ? ", bookmarked" : "") +
-        ". Tap for listen, copy, share, bookmark, and note.");
+        ". Tap for listen, copy, copy link, share, bookmark, and note.");
     }
   });
 }
@@ -8536,6 +8549,14 @@ function openVersePill(v, numEl) {
   });
   /* Gentle engagement v84: native Share beside Copy,
      exact snippet format, clipboard fallback honest. */
+  mk("Copy Link", "Copy link to " + ref, btn => {
+    copyTextToClipboard(deepLinkUrl(b, c, v, "")).then(ok => {
+      btn.textContent = ok ? "Link copied ✓" : "Copy failed";
+      setTimeout(() => {
+        if (btn.isConnected) btn.textContent = "Copy Link";
+      }, 1800);
+    });
+  });
   mk("Share", "Share " + ref, btn => {
     const text = verseTextAt(b, c, v);
     if (text === null) {
@@ -20018,7 +20039,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-discoverability-v185";
+const OFFLINE_CACHE = "radar-verse-focus-v186";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
