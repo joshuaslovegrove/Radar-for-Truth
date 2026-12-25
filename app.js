@@ -1,3 +1,17 @@
+/* Study seeds v206 (Joshua, Dec 25 2026,
+   ~11:51 AM: "There's a lot of scrolling in
+   Study screen"): one next-step card, then four
+   centered seed pills — Trails, Doctrine,
+   Topics & Foundations, Plans. A seed breaks
+   open in place below the pills, one at a time;
+   the section itself stands inside its panel
+   (moved there at setup, never duplicated).
+   Topics & Foundations first shows its two entry
+   cards. Back to Study folds the seed; deep
+   links and bridges open the same seed in place.
+   Pickup rests after the seeds, garden last,
+   Guide tab pill rests while a seed stands open.
+   Kid cards, progress, and check-in preserved. */
 /* Guide tab pills v205 (Joshua, Dec 25 2026,
    ~11:45 AM screenshot): Study / Search / Journal
    Guide links stand as centered hollow pills docked
@@ -4528,8 +4542,80 @@ const STUDY_LABELS = { plans: "Reading Plans",
   foundations: "Personal Foundations", topics: "Topics",
   trails: "Guided Trails" };
 let studyOpenSection = null;
+/* Study seeds v206: seed -> sections it holds. */
+const STUDY_SEED_OF = { trails: "trails",
+  doctrine: "doctrine", topics: "topics-foundations",
+  foundations: "topics-foundations", plans: "plans" };
+const STUDY_SEED_SECTION = { trails: "trails",
+  doctrine: "doctrine", plans: "plans" };
+let studyOpenSeed = null;
+function paintStudySeeds() {
+  document.querySelectorAll("[data-study-seed]")
+    .forEach(pill => {
+      const open = pill.dataset.studySeed === studyOpenSeed;
+      pill.setAttribute("aria-expanded",
+        open ? "true" : "false");
+      pill.classList.toggle("open", open);
+    });
+  ["trails", "doctrine", "topics-foundations", "plans"]
+    .forEach(seed => {
+      const panel = $("studySeedPanel-" + seed);
+      if (panel) panel.classList.toggle("hidden",
+        seed !== studyOpenSeed);
+    });
+  /* Guide tab pill v205 rests while a seed stands
+     open, as it rested in a study section. */
+  const guide = document.querySelector(
+    "#studyDashboard .guide-tab-pill");
+  if (guide) guide.classList.toggle("hidden",
+    !!studyOpenSeed);
+}
+function setupStudySeeds() {
+  /* Move each section inside its seed panel once;
+     the same node, handlers, and state — in place,
+     never a copy. */
+  STUDY_SECTIONS.forEach(id => {
+    const sec = $("study-section-" + id);
+    const panel = $("studySeedPanel-" + STUDY_SEED_OF[id]);
+    if (sec && panel && sec.parentNode !== panel) {
+      panel.appendChild(sec);
+    }
+  });
+  document.querySelectorAll("[data-study-seed]")
+    .forEach(pill => {
+      pill.addEventListener("click", () => {
+        const seed = pill.dataset.studySeed;
+        if (seed === studyOpenSeed) {
+          showStudyDashboard();
+          pill.focus({ preventScroll: true });
+          return;
+        }
+        const section = STUDY_SEED_SECTION[seed];
+        if (section) { openStudySection(section); return; }
+        /* Topics & Foundations: entry cards first. */
+        studyOpenSeed = seed;
+        studyOpenSection = null;
+        if (els.studyDashboard) {
+          els.studyDashboard.classList.remove("hidden");
+        }
+        if (els.studySubHead) {
+          els.studySubHead.classList.add("hidden");
+        }
+        STUDY_SECTIONS.forEach(id => {
+          const sec = $("study-section-" + id);
+          if (sec) sec.classList.add("hidden");
+        });
+        paintStudySeeds();
+        if (typeof paintStudyCardProgress === "function") {
+          paintStudyCardProgress();
+        }
+      });
+    });
+  paintStudySeeds();
+}
 function showStudyDashboard() {
   studyOpenSection = null;
+  studyOpenSeed = null;
   if (typeof paintKidStudyCards === "function") {
     paintKidStudyCards();
   }
@@ -4549,16 +4635,28 @@ function showStudyDashboard() {
     const sec = $("study-section-" + id);
     if (sec) sec.classList.add("hidden");
   });
+  paintStudySeeds();
 }
 function openStudySection(id) {
   studyOpenSection = id;
-  if (els.studyDashboard) els.studyDashboard.classList.add("hidden");
-  if (els.studySubHead) els.studySubHead.classList.remove("hidden");
+  studyOpenSeed = STUDY_SEED_OF[id] || null;
+  /* In place v206: dashboard, next step, and seed
+     pills stay; the section breaks open inside its
+     seed panel, one seed at a time. Back to Study
+     folds it. Deep links land the same way. */
+  if (els.studyDashboard) els.studyDashboard.classList.remove("hidden");
+  const panel = $("studySeedPanel-" + studyOpenSeed);
+  const sec = $("study-section-" + id);
+  if (els.studySubHead && panel && sec) {
+    panel.insertBefore(els.studySubHead, sec);
+    els.studySubHead.classList.remove("hidden");
+  }
   if (els.studySubTitle) els.studySubTitle.textContent = STUDY_LABELS[id];
   STUDY_SECTIONS.forEach(other => {
-    const sec = $("study-section-" + other);
-    if (sec) sec.classList.toggle("hidden", other !== id);
+    const s = $("study-section-" + other);
+    if (s) s.classList.toggle("hidden", other !== id);
   });
+  paintStudySeeds();
   if (studyFolds[id]) studyFolds[id].set(true);
   renderStudySection(id);
 }
@@ -5297,9 +5395,10 @@ function showView(view, keepReturn) {
     }
   }
   if (shown === "study") {
-    /* Minimal screens v39: Study is a 2x2 dashboard; a named
-       section (bridge, Back bar, card) opens its dedicated
-       sub-view, the plain Study tab lands on the cards. */
+    /* Study seeds v206: a named section (bridge, Back
+       bar, entry card, deep link) breaks open inside
+       its seed panel; the plain Study tab lands on
+       the next step and folded seed pills. */
     if (studySection) openStudySection(studySection);
     else showStudyDashboard();
   }
@@ -20536,7 +20635,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-guide-tab-pills-v205";
+const OFFLINE_CACHE = "radar-study-seeds-v206";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
@@ -21453,6 +21552,7 @@ document.addEventListener("keydown", e => {
 });
 setupDoctrineWordsFold();
 setupStudyFolds();
+setupStudySeeds();
 setupPlanSettings();
 setupPlanScheduleFold();
 setupPlanOptionsFold();

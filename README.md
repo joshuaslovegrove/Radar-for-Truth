@@ -2752,6 +2752,22 @@ Library live in the household version.
     nudge, and storage banner instead of hiding
     under them. Same openHelp handler. No new
     files; Download All stays 126.
+170w. Study seeds v206 (Dec 25, 2026; Joshua,
+    ~11:51 AM): Study simplifies to one next-step
+    card, then four centered seed pills — Trails,
+    Doctrine, Topics & Foundations, Plans. A seed
+    breaks open in place below the pills, one at a
+    time, its section standing inside the panel;
+    Topics & Foundations first shows its two entry
+    cards. Back to Study folds the seed; deep links
+    and bridges open the same seed in place. Pickup
+    rests after the seeds, the saved-words garden
+    last, and the Guide tab pill rests while a seed
+    stands open. Kid cards, progress lines, and the
+    daily check-in preserved; descriptions and the
+    editorial line ride the pills. Targets 48px,
+    60px Easy, aria-expanded on every seed. No new
+    files; Download All stays 126.
 171. GitHub Pages live; test on a real phone
 172. Android wrapper (APK), signed, direct share
 

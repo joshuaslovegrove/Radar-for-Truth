@@ -379,7 +379,7 @@
           only — context gives the meaning; debated roots are
           omitted or marked uncertain.</p>
       </div>
-        <p class="aa-version">Radar for Truth — Guide tab pills v205</p>
+        <p class="aa-version">Radar for Truth — Study seeds v206</p>
       </details>
     </div>
   </div>
@@ -656,49 +656,65 @@
       <div id="savedReturn" class="saved-return hidden">
         <button id="savedReturnBtn" class="btn saved-return-btn" type="button"></button>
       </div>
+      <!-- Study seeds v206 (Joshua, Dec 25 2026,
+           ~11:51 AM: "There's a lot of scrolling in
+           Study screen"): next step first, then four
+           centered seed pills — Trails, Doctrine,
+           Topics & Foundations, Plans. A seed breaks
+           open in place, one at a time; its section
+           stands inside the panel below the pills.
+           Pickup and the garden rest after the seeds,
+           garden last. No content lost: descriptions,
+           editorial line, and progress ride the pills
+           and entry cards. -->
+      <p class="study-seeds-note">Radar selection · Scripture quoted exactly.</p>
+      <div class="study-seeds" role="group" aria-label="Study sections">
+        <button class="study-seed-pill" type="button" data-study-seed="trails"
+          aria-expanded="false" aria-controls="studySeedPanel-trails">
+          <strong>Trails</strong>
+          <span>Walk a theme, stop by stop.</span>
+          <span class="study-card-progress" data-study-progress="trails"></span>
+        </button>
+        <button class="study-seed-pill" type="button" data-study-seed="doctrine"
+          aria-expanded="false" aria-controls="studySeedPanel-doctrine">
+          <strong>Doctrine</strong>
+          <span>Five core truths, twenty hinge words.</span>
+          <span class="study-card-progress" data-study-progress="doctrine"></span>
+        </button>
+        <button class="study-seed-pill" type="button" data-study-seed="topics-foundations"
+          aria-expanded="false" aria-controls="studySeedPanel-topics-foundations">
+          <strong>Topics &amp; Foundations</strong>
+          <span>Twelve topics · ten worksheets.</span>
+        </button>
+        <button class="study-seed-pill" type="button" data-study-seed="plans"
+          aria-expanded="false" aria-controls="studySeedPanel-plans">
+          <strong>Plans</strong>
+          <span>Whole Bible at your own pace.</span>
+          <span class="study-card-progress" data-study-progress="plans"></span>
+        </button>
+      </div>
+      <div class="study-seed-panel hidden" id="studySeedPanel-trails"></div>
+      <div class="study-seed-panel hidden" id="studySeedPanel-doctrine"></div>
+      <div class="study-seed-panel hidden" id="studySeedPanel-topics-foundations">
+        <div class="study-seed-entries">
+          <button class="study-card" type="button" data-study-open="topics">
+            <strong>Topics</strong>
+            <span>Twelve everyday questions answered with Scripture.</span>
+            <span class="study-card-editorial">Radar selection · Scripture quoted exactly.</span>
+            <span class="study-card-progress" data-study-progress="topics"></span>
+          </button>
+          <button class="study-card" type="button" data-study-open="foundations">
+            <strong>Personal Foundations</strong>
+            <span>Ten fill-in-the-blank Scripture studies.</span>
+            <span class="study-card-editorial">Radar selection · Scripture quoted exactly.</span>
+            <span class="study-card-progress" data-study-progress="foundations"></span>
+          </button>
+        </div>
+      </div>
+      <div class="study-seed-panel hidden" id="studySeedPanel-plans"></div>
       <div id="pickupCard" class="pickup-card hidden">
         <p class="pickup-head">Pick up where you left off</p>
         <div id="pickupBody" class="pickup-body"></div>
-      </div>
-      <!-- Studies above garden v123 (Joshua, Dec 24 2026,
-           11:06 PM: "Put studies above garden. I have to
-           scroll to find them"): the four study cards
-           stand first, most-used order; the seed garden
-           rests below them behind its own pill. -->
-      <div class="study-dashboard">
-        <button class="study-card" type="button" data-study-open="topics">
-          <strong>Topics</strong>
-          <span>Twelve everyday questions answered with Scripture.</span>
-          <span class="study-card-editorial">Radar selection · Scripture quoted exactly.</span>
-          <span class="study-card-progress" data-study-progress="topics"></span>
-        </button>
-        <button class="study-card" type="button" data-study-open="plans">
-          <strong>Reading Plans</strong>
-          <span>Whole Bible at your own pace. No streaks or guilt.</span>
-          <span class="study-card-editorial">Radar selection · Scripture quoted exactly.</span>
-          <span class="study-card-progress" data-study-progress="plans"></span>
-        </button>
-        <button class="study-card" type="button" data-study-open="doctrine">
-          <strong>Follow the Doctrine</strong>
-          <span>Five core truths and the twenty words they rest on.</span>
-          <span class="study-card-editorial">Radar selection · Scripture quoted exactly.</span>
-          <span class="study-card-progress" data-study-progress="doctrine"></span>
-        </button>
-        <button class="study-card" type="button" data-study-open="foundations">
-          <strong>Personal Foundations</strong>
-          <span>Ten fill-in-the-blank Scripture studies.</span>
-          <span class="study-card-editorial">Radar selection · Scripture quoted exactly.</span>
-          <span class="study-card-progress" data-study-progress="foundations"></span>
-        </button>
-        <!-- Guided Trails v161: fifth study card, wide
-             below the four; next-step card still first,
-             studies still above the garden. -->
-        <button class="study-card study-card-wide" type="button" data-study-open="trails">
-          <strong>Guided Trails</strong>
-          <span>Walk a theme, stop by stop — verse, word, question.</span>
-          <span class="study-card-editorial">Radar selection · Scripture quoted exactly.</span>
-          <span class="study-card-progress" data-study-progress="trails"></span>
-        </button>
       </div>
       <!-- Seed garden v106, below the studies since v123:
            every word dive plants a seed here; return,
@@ -1102,7 +1118,7 @@
           <p>Tap <strong>▶ Listen</strong> to hear the chapter. Tap a verse number to start there.</p>
           <p>Search a word, phrase, reference, or Strong's number like H2617.</p></section>
         <section class="guide-chunk"><h4>Study &amp; Settings</h4>
-          <p>Study holds Topics, Reading Plans, Doctrine, Foundations, and Guided Trails.</p>
+          <p>Study opens with one next step, then four seed pills — Trails, Doctrine, Topics &amp; Foundations, and Plans. Tap a seed and it breaks open in place, one at a time; your saved-words garden rests last.</p>
           <p>Radar selection · Scripture quoted exactly. Settings holds display, offline download, backup, and sources.</p></section>
       </div>
       <h3 id="guide-shortcuts">Keyboard shortcuts</h3>

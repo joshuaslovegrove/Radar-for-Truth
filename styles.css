@@ -4242,3 +4242,51 @@ body:has(.storage-failure:not(.hidden)) .guide-tab-pill{
 @media print{
   .guide-tab-pill{display:none !important}
 }
+
+/* Study seeds v206 (Joshua, Dec 25 2026): one
+   next step, four centered seed pills, one seed
+   open in place at a time, garden last. Pills
+   48px targets, 60px Easy; open seed underlined
+   with accent border, never color alone. */
+.study-seeds-note{
+  margin:14px 0 8px; text-align:center;
+  color:var(--muted); font-size:.88em;
+}
+.study-seeds{
+  display:flex; flex-wrap:wrap; justify-content:center;
+  gap:10px; margin:0 auto 6px; max-width:720px;
+}
+.study-seed-pill{
+  flex:1 1 200px; max-width:340px; min-height:56px;
+  padding:10px 16px; border-radius:999px;
+  border:2px solid var(--control-border);
+  background:var(--chip); color:var(--text);
+  font:inherit; cursor:pointer; text-align:center;
+  display:flex; flex-direction:column; align-items:center;
+  justify-content:center; gap:2px; line-height:1.35;
+}
+.study-seed-pill strong{font-size:1.02em}
+.study-seed-pill span{color:var(--muted); font-size:.86em}
+.study-seed-pill .study-card-progress{
+  color:var(--text); font-weight:bold; font-size:.84em;
+}
+.study-seed-pill:hover{border-color:var(--accent)}
+.study-seed-pill:focus-visible{
+  outline:4px solid var(--accent); outline-offset:2px;
+}
+.study-seed-pill.open{
+  border-color:var(--accent); background:var(--surface);
+}
+.study-seed-pill.open strong{
+  text-decoration:underline; text-underline-offset:4px;
+}
+html[data-easy="on"] .study-seed-pill{min-height:64px}
+.study-seed-panel{margin:12px auto 4px; max-width:760px}
+.study-seed-entries{
+  display:grid; grid-template-columns:1fr 1fr; gap:12px;
+}
+.study-seed-entries .study-card{min-height:112px}
+@media (max-width:560px){
+  .study-seed-entries{grid-template-columns:1fr}
+  .study-seed-pill{flex-basis:150px}
+}
