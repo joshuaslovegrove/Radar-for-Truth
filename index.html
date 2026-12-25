@@ -40,6 +40,11 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<script>/* Smooth switch v247: Trail arrival paints guarded from
+   the first frame — no flash of tabs/Settings before app.js. */
+try{var q=new URLSearchParams(location.search);
+if(q.get('from')==='trail'){document.body.classList.add('trail-return-on');
+if(q.get('mode')==='kid')document.body.classList.add('trail-focus');}}catch(e){}</script>
 <!-- Minimal reader v38 (Joshua, Dec 24 2026, 4:05 AM):
      the top bar holds only the book/chapter pill and one
      compact Aa settings button. Text size, Study marks,
@@ -531,7 +536,7 @@
           only — context gives the meaning; debated roots are
           omitted or marked uncertain.</p>
       </div>
-        <p class="aa-version">Radar for Truth — Trail return dock v246</p>
+        <p class="aa-version">Radar for Truth — Smooth Trail switch v247</p>
       </div>
       </div>
     </div>
@@ -694,7 +699,14 @@
           ? "Greek" : "Hebrew";
         var hint = document.getElementById("deepLinkHint");
         document.getElementById("deepLinkHintText").textContent =
-          "Tap any word for its " + language + " root.";
+          q.get("from") === "trail" && q.get("mode") === "kid"
+          ? "Kid mode for this visit \u2014 your saved mode is unchanged. " +
+            "Tap any word for its " + language + " root. The Back to " +
+            "Adventure Trail pill stands at the bottom and returns to " +
+            "your milestone \u2014 no scrolling up. Focus guard on for " +
+            "this visit: verse, story, Listen, and word taps stay; " +
+            "other roads rest. Grown-ups can hold the exit pill to lift it."
+          : "Tap any word for its " + language + " root.";
         hint.classList.remove("hidden");
         hint.removeAttribute("hidden");
       } catch (e) {}

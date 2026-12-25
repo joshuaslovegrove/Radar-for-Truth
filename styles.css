@@ -5016,3 +5016,14 @@ body.trail-return-on:has(
 @media print{
   .trail-return-dock{display:none !important}
 }
+
+/* Smooth switch v247 no-shake (Joshua: "screen kinda
+   shakes"): stable scrollbar, no scroll anchoring jump,
+   no chrome/dock transitions on a Trail visit, landing
+   note height reserved so verses never get pushed. */
+html{scrollbar-gutter:stable}
+body{overflow-anchor:none}
+body.trail-return-on .topbar,
+body.trail-return-on .tabs,
+body.trail-return-on .trail-return-dock{transition:none}
+body.trail-focus .deep-link-hint{min-height:132px}

@@ -720,7 +720,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-trail-return-dock-v246";
+const CACHE = "radar-smooth-switch-v247";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
@@ -760,15 +760,22 @@ self.addEventListener("fetch", e => {
   const url = new URL(e.request.url);
   if (url.origin !== self.location.origin) return;
   if (isNetworkFirst(url) || e.request.mode === "navigate") {
+    /* Smooth switch v247: serve the cached shell instantly
+       (Trail<->Radar never waits on the network), refresh
+       it in the background for the next visit. */
     e.respondWith(
-      fetch(e.request.url, { cache: "no-cache" }).then(res => {
-        if (res.ok) {
-          const copy = res.clone();
-          caches.open(CACHE).then(c => c.put(e.request, copy));
-        }
-        return res;
-      }).catch(() => caches.match(e.request, { ignoreSearch: true })
-        .then(hit => hit || caches.match("index.html")))
+      caches.match(e.request, { ignoreSearch: true }).then(hit => {
+        const refresh = fetch(e.request.url, { cache: "no-cache" })
+          .then(res => {
+            if (res.ok) {
+              const copy = res.clone();
+              caches.open(CACHE).then(c => c.put(e.request, copy));
+            }
+            return res;
+          });
+        if (hit) { e.waitUntil(refresh.catch(() => {})); return hit; }
+        return refresh.catch(() => caches.match("index.html"));
+      })
     );
     return;
   }

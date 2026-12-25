@@ -3349,6 +3349,18 @@ Library live in the household version.
     panel still covers it so no panel footer sits
     under it. Dismissing the note never hides
     the dock. Download All stays 126.
+170bl. Smooth Trail switch v247 (Dec 25, 2026;
+    Joshua: "Switching between apps kinda is
+    glitchy"): Trail arrival paints focus-guarded
+    from the first frame (no tabs/Settings flash),
+    the Back dock and landing note paint with the
+    chapter instead of popping in late, navigation
+    serves the cached shell instantly and refreshes
+    behind it, and a service-worker update never
+    reloads mid Trail visit. Trail side: proper
+    worker lifecycle, instant cached return, saved
+    theme first frame, scroll restored to where
+    they left. Download All stays 126.
 171. GitHub Pages live; test on a real phone
 172. Android wrapper (APK), signed, direct share
 

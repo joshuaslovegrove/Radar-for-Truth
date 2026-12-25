@@ -1,4 +1,4 @@
-/* Trail return dock v246 (Joshua, Dec 25 2026,
+/* Smooth Trail switch v247 (Joshua, Dec 25 2026,
    ~4:51 PM: "Back to Trail should have float.
    So they don't have to scroll all the way up
    again"): the Back pill and grown-up exit move
@@ -5226,7 +5226,9 @@ document.addEventListener("click", e => {
     ticking = false;
     /* Easy reading v96: the header and tab bar never
        auto-hide — navigation is never lost. */
-    if (easyReading) {
+    if (easyReading || trailReturn) {
+      /* v247 no-shake: landing scroll must not slide
+         header/tabs away mid-switch. */
       lastY = Math.max(0, window.scrollY || 0);
       travel = 0; restoreChrome(); return;
     }
@@ -24142,7 +24144,7 @@ updatePickerLabels();
 goTo(bookIdx, chapter, anchorVerse,
   highlight ? { highlight } : {});
 paintTrailFocus();
-setTimeout(paintDeepLinkNote, 700);
+paintDeepLinkNote(); /* v247: dock/note paint with the chapter, no 700ms pop-in */
 if (bootStrongs) {
   setTimeout(() => openDeepLinkDive(bootStrongs), 600);
 }
@@ -24218,7 +24220,11 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
       typing ||
       (typeof listen !== "undefined" && listen.mode !== "idle");
     const note = document.getElementById("updateNote");
-    if (!busy || !note) { location.reload(); return; }
+    /* v247: never reload mid Trail visit — switching apps
+       must not jump; the update lands next ordinary visit. */
+    const onTrailVisit = /[?&]from=trail(&|$)/.test(location.search);
+    if (onTrailVisit && note) { note.classList.remove("hidden"); }
+    else if (!busy || !note) { location.reload(); return; }
     note.classList.remove("hidden");
     const reloadBtn = document.getElementById("updateReload");
     const laterBtn = document.getElementById("updateLater");

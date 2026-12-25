@@ -344,6 +344,7 @@ check("Kid label before retelling",
    and footer — never floating over text or buttons
    (Joshua screenshot Dec 25, 2026, Kid Story). */
 const idxHtml = readFileSync("index.html", "utf8");
+const swJs = readFileSync("sw.js", "utf8");
 const stylesCss = readFileSync("styles.css", "utf8");
 const topBtnAt = idxHtml.indexOf('id="panelTopBtn"');
 const panelFootAt = idxHtml.indexOf('id="panelFoot"');
@@ -429,6 +430,18 @@ check("Trail return dock",
   "bottom band, safe-area aware; mini-player/" +
   "backup/storage/Guide lift above it; content " +
   "clearance grows; panel covers it");
+
+/* v247: smooth Trail switch — guarded first paint,
+   instant cached navigation, no mid-visit reload. */
+check("Smooth Trail switch",
+  idxHtml.includes("trail-focus") && idxHtml.includes("from") &&
+  appJs.includes("paintDeepLinkNote(); /* v247") &&
+  appJs.includes("onTrailVisit") &&
+  swJs.includes("radar-smooth-switch-v247") &&
+  swJs.includes("e.waitUntil(refresh") &&
+  stylesCss.includes("scrollbar-gutter:stable") &&
+  stylesCss.includes("body.trail-focus .deep-link-hint{min-height:132px}") &&
+  appJs.includes("easyReading || trailReturn"));
 
 /* Optional verse-by-verse diff against fresh bsb.txt. */
 const bsbPath = process.argv[2];
