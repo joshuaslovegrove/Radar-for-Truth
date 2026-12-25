@@ -124,6 +124,7 @@
       <div class="aa-settings" id="aaSettingsOffline">
       <p class="aa-label">Data &amp; backup</p>
       <div class="offline-actions">
+        <p id="offlineStatusLine" class="note offline-status-line" role="status">Offline status: checking…</p>
         <button id="downloadAllBtn" class="btn primary" type="button">Download All for Offline</button>
         <!-- Offline honesty v147, layered v156 (Joshua,
              Dec 25 2026, 4:54 AM): one quiet line where
@@ -348,7 +349,7 @@
           only — context gives the meaning; debated roots are
           omitted or marked uncertain.</p>
       </div>
-        <p class="aa-version">Radar for Truth — Backup safety v174</p>
+        <p class="aa-version">Radar for Truth — Offline status v175</p>
       </details>
     </div>
   </div>
@@ -421,6 +422,13 @@
           aria-label="Print this chapter in large print">Print chapter</button>
       </div>
       <p id="bookNote" class="note" role="status"></p>
+      <!-- Offline status v175: one quiet pill on
+           Read, true to the kept files; tap opens
+           Settings at Download All. No nagging. -->
+      <div class="offline-pill-row">
+        <button id="offlinePill" class="btn offline-pill" type="button"
+          aria-label="Offline status — open Settings to download for offline">Offline: checking…</button>
+      </div>
       <!-- Guided walks v128: Kid mode chapters with a
            true story match carry a plain Read story
            button up top; no match, no button. -->

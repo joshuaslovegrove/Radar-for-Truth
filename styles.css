@@ -3940,3 +3940,9 @@ html[data-easy="on"] .picker-grid.chapters .pick-btn{
     grid-template-columns:repeat(auto-fill,minmax(96px,1fr));
   }
 }
+
+/* Offline status v175: quiet pill, honest target */
+.offline-pill-row{display:flex;justify-content:center;margin:6px 0 2px}
+.offline-pill{min-height:48px;border-radius:999px;padding:8px 18px;font-weight:bold}
+html[data-easy="on"] .offline-pill{min-height:60px}
+.offline-status-line{font-weight:bold}

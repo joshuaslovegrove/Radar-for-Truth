@@ -1,3 +1,6 @@
+/* Offline status v175 (Joshua, Dec 25 2026,
+   6:58 AM): persistent Settings line + quiet
+   Read pill, true to current-cache count. */
 /* Backup safety v174 (Joshua, Dec 25 2026,
    6:55 AM): gentle prompt after 5 journal
    entries or 14 days since last export;
@@ -3579,6 +3582,9 @@ function setDiveMode(mode, opts) {
   if (typeof paintKidReadStory === "function") {
     paintKidReadStory();
   }
+  if (typeof paintOfflineStatus === "function") {
+    paintOfflineStatus();
+  }
   if (studyStack.length &&
       !els.panel.classList.contains("hidden")) {
     crossfadePanelBody(() => renderPanel());
@@ -4155,6 +4161,8 @@ function openSettingsAt(which) {
     : which === "mode"
     ? ({ kid: els.diveModeKid, light: els.diveModeLight,
          heavy: els.diveModeHeavy })[diveMode]
+    : which === "offline"
+    ? document.getElementById("downloadAllBtn")
     : which === "classroom"
     ? els.classroomOpenBtn
     : (questionMarks ? els.questionShow : els.questionHide);
@@ -19736,7 +19744,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-backup-safety-v174";
+const OFFLINE_CACHE = "radar-offline-status-v175";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
@@ -19775,6 +19783,71 @@ function offlineFileList() {
   BOOKMETA.forEach(b => files.push("data/books/" + b.slug + ".js"));
   return files;
 }
+/* Offline status v175 (Joshua, Dec 25 2026,
+   6:58 AM): Download All is about 25 MB and an
+   update refreshes the kept files, so the state
+   stands visible before travel — persistent
+   line in Settings, one quiet pill on Read.
+   Plain variants, true to the count in the
+   current cache only; kept-for-now honesty
+   kept; the installed app copy is distinct. */
+function offlineStatusText(kept, total, downloaded,
+    inApk, kid) {
+  if (inApk) {
+    return kid
+      ? "Offline ready \u2713 — built into this app"
+      : "Offline ready — files are built into " +
+        "this installed app";
+  }
+  if (kept >= total) {
+    return kid
+      ? "Offline ready \u2713 — kept for now"
+      : "Offline ready — all " + total +
+        " files kept for now";
+  }
+  if (downloaded) {
+    return kid
+      ? "Ask a grown-up to download again " +
+        "for offline"
+      : "Update downloaded, re-download for " +
+        "offline — " + kept + " of " + total +
+        " files kept for now";
+  }
+  if (kept > 0) {
+    return kid
+      ? "Partly downloaded for offline"
+      : "Partially downloaded — " + kept + " of " +
+        total + " files kept for now";
+  }
+  return kid
+    ? "Not downloaded for offline yet"
+    : "Not downloaded for offline yet — " +
+      "Download All keeps about 25 MB";
+}
+let offlineKeptLast = null;
+function paintOfflineStatus() {
+  const inApk = !!window.RadarAndroid;
+  const total = offlineFileList().length;
+  const kid = typeof diveMode !== "undefined" &&
+    diveMode === "kid";
+  const text = !("caches" in window) && !inApk
+    ? (kid
+      ? "Offline download is not offered here"
+      : "Offline download is not available in " +
+        "this browser copy")
+    : offlineStatusText(offlineKeptLast || 0, total,
+        !!store.get("offlineDownloadedAt", ""),
+        inApk, kid);
+  const line = document.getElementById(
+    "offlineStatusLine");
+  if (line) line.textContent = text;
+  const pill = document.getElementById("offlinePill");
+  if (pill) {
+    pill.textContent = text;
+    pill.setAttribute("aria-label", text +
+      " — open Settings to download for offline");
+  }
+}
 function setupDownloadAll() {
   const btn = $("downloadAllBtn");
   const status = $("downloadAllStatus");
@@ -19810,6 +19883,14 @@ function setupDownloadAll() {
   const files = offlineFileList();
   const total = files.length;
   let running = false;
+  const pill = $("offlinePill");
+  if (pill) {
+    pill.addEventListener("click", e => {
+      e.stopPropagation();
+      openSettingsAt("offline");
+    });
+  }
+  paintOfflineStatus();
   function say(text) { status.textContent = text; }
   function doneDate() {
     const iso = store.get("offlineDownloadedAt", "");
@@ -19874,6 +19955,8 @@ function setupDownloadAll() {
       return;
     }
     const kept = await keptCount();
+    offlineKeptLast = kept;
+    paintOfflineStatus();
     paintCacheLine();
     if (kept >= total) {
       btn.textContent = "All kept for now ✓ — tap to re-check";
@@ -19972,6 +20055,9 @@ function setupDownloadAll() {
     }
     running = false;
     btn.disabled = false;
+    offlineKeptLast = await keptCount();
+    paintOfflineStatus();
+    paintCacheLine();
     if (!failed.length) {
       store.set("offlineDownloadedAt", new Date().toISOString());
       btn.textContent = "All kept for now ✓ — tap to re-check";

@@ -2487,8 +2487,23 @@ Library live in the household version.
     14 more days; Kid wording asks a
     grown-up. State rides the backup,
     validated. No new files; 126 stay.
-165. GitHub Pages live; test on a real phone
-166. Android wrapper (APK), signed, direct share
+165. Offline status v175 (Dec 25, 2026;
+    Joshua, 6:58 AM). Download All (about
+    25 MB) state stands visible before
+    travel: a persistent line in Settings
+    and one quiet pill on Read, tap opens
+    Settings at Download All. Plain
+    variants true to the count in the
+    current cache only — Offline ready,
+    Partially downloaded, Update
+    downloaded re-download for offline,
+    Not downloaded yet — kept-for-now
+    honesty kept, installed app copy
+    distinct (built in), Kid wording
+    plain. No nagging. No new files;
+    Download All stays 126.
+166. GitHub Pages live; test on a real phone
+167. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.
