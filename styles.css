@@ -1618,7 +1618,18 @@ body.header-hidden .listen-bar.listen-active{top:8px}
 html[data-theme="dark"] .backdrop{background:rgba(0,0,0,.45)}
 html[data-theme="light"] .backdrop{background:rgba(31,30,28,.28)}
 .verse.sheet-mark{
-  position:relative; z-index:31; pointer-events:none;
+  /* Tap-any-word fix v219 (Joshua, Dec 25 2026,
+     ~1:08 PM screenshot: "Tap any word seems
+     broken"): this mark once carried
+     pointer-events:none so a tap on the lifted
+     verse fell through to the backdrop and closed
+     the old bottom sheet. The panel is full-screen
+     now, and the same mark paints the return
+     highlight after Close — pointer-events:none
+     there made every word (and the verse number)
+     in the highlighted verse tap-dead. The mark
+     is paint only; words stay tappable. */
+  position:relative; z-index:31;
   background:var(--highlight);
 }
 .word.sheet-word{position:relative; z-index:31}

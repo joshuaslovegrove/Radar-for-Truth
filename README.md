@@ -2947,6 +2947,17 @@ Library live in the household version.
     replay line names the Word Walks pill instead of
     the retired walk card. No new files; Download
     All stays 126.
+170aj. Tap-any-word fix v219 (Dec 25, 2026; Joshua,
+    ~1:08 PM screenshot: "Tap any word seems
+    broken"): the return-highlight verse still
+    carried pointer-events:none from the old
+    bottom-sheet days, so every word and the verse
+    number in the highlighted verse were tap-dead
+    after closing the panel. The mark is paint only
+    now — words stay tappable — and its fade timer
+    retries instead of stranding the highlight if
+    the panel has reopened. No new files; Download
+    All stays 126.
 171. GitHub Pages live; test on a real phone
 172. Android wrapper (APK), signed, direct share
 

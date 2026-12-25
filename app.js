@@ -1,5 +1,11 @@
-/* Guide walk seed v218: FAQ replay line names
-   the Word Walks pill, not the retired walk card. */
+/* Tap-any-word fix v219 (Joshua, Dec 25 2026,
+   ~1:08 PM screenshot: "Tap any word seems
+   broken"): the return-highlight verse carried
+   pointer-events:none from the old bottom-sheet
+   days, so every word in the highlighted verse
+   was tap-dead after Close. The mark is paint
+   only now, and its fade timer retries instead
+   of stranding the highlight. */
 /* Guide walk seed v217 (Joshua, Dec 25 2026,
    ~12:59 PM screenshot: "Can this get simplified
    and possibly pilled"): the tall Guide walk card
@@ -13187,12 +13193,20 @@ function paintReturnHighlight(ref, mark) {
     if (wordEl) wordEl.classList.add("sheet-word");
   }
   clearTimeout(panelReturnTimer);
-  panelReturnTimer = setTimeout(() => {
-    panelReturnTimer = null;
+  /* Tap-any-word fix v219: the fade timer must
+     never strand the mark. If the panel has
+     reopened when it fires, wait and check again
+     instead of giving up — the highlight always
+     clears once the reader is back in Read. */
+  const fadeReturnMark = () => {
     if (els.panel.classList.contains("hidden")) {
+      panelReturnTimer = null;
       clearSheetMarkPaint();
+    } else {
+      panelReturnTimer = setTimeout(fadeReturnMark, 800);
     }
-  }, 3200);
+  };
+  panelReturnTimer = setTimeout(fadeReturnMark, 3200);
 }
 function restoreExactPlace(ref, mark) {
   document.body.classList.remove("sheet-open");
@@ -21678,7 +21692,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-guide-walk-seed-v218";
+const OFFLINE_CACHE = "radar-tap-word-fix-v219";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
