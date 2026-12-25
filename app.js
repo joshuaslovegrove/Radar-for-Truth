@@ -1,3 +1,22 @@
+/* Starter unlock v135 (Joshua, Dec 25 2026,
+   2:41 AM): guilt-free classroom stage 2 — a
+   new reader starts with Seed + Root, Listen,
+   Save, and ? marks; Branch and Fruit stand as
+   quiet locked seeds naming how they open.
+   Curiosity unlocks, never time, points, or
+   streaks: open Root and Branch opens; peek a
+   cross-reference, save a word, or write a note
+   and Fruit opens; explore Branch and Fruit and
+   Heavy is offered, never forced. Scripture,
+   Listen, Save, Search, Settings, place, and
+   backup are never locked; Open everything is
+   one tap on the locked seed and in Settings.
+   Existing readers grandfathered fully open;
+   Kid is its own mode, not a rung; walks open
+   what they teach and keep exact steps. Unlock
+   moments are one quiet line naming what opened
+   and why; nothing re-locks. No new files;
+   Download All stays 126 files, about 25 MB. */
 /* Panel teacher v134 (Joshua, Dec 25 2026,
    2:41 AM): guilt-free classroom stage 1 — the
    panel teaches itself without a wizard. First
@@ -1742,6 +1761,10 @@ function classroomHintsActive() {
    A prior Hide choice always wins; nothing is
    resurrected against the reader's word. */
 function classroomNoteDive() {
+  classroomUnlockNote = null;
+  for (const k of Object.keys(classroomHintLive)) {
+    delete classroomHintLive[k];
+  }
   if (!classroomActive()) return;
   classroom.dives += 1;
   if (classroom.dives <= 3 && !classroom.qChoice &&
@@ -1765,12 +1788,8 @@ const CLASSROOM_HINTS = {
    muted line at the top of the section, small
    dismiss. Seen is saved when shown, so it
    teaches once and then declutters for good. */
-function classroomSectionHint(key, body) {
-  if (!classroomTeacherActive() || !body) return;
-  if (classroom.hintsSeen[key]) return;
-  if (body.querySelector(".classroom-hint")) return;
-  classroom.hintsSeen[key] = true;
-  saveClassroom();
+const classroomHintLive = {};
+function buildClassroomHint(key) {
   const hint = document.createElement("div");
   hint.className = "classroom-hint";
   hint.dataset.hint = key;
@@ -1782,9 +1801,38 @@ function classroomSectionHint(key, body) {
   dismiss.textContent = "\u2715";
   dismiss.setAttribute("aria-label",
     "Dismiss this hint");
-  dismiss.addEventListener("click", () => hint.remove());
+  dismiss.addEventListener("click", () => {
+    delete classroomHintLive[key];
+    hint.remove();
+  });
   hint.append(text, dismiss);
-  body.prepend(hint);
+  return hint;
+}
+function classroomSectionHint(key, body) {
+  if (!classroomTeacherActive() || !body) return;
+  if (classroom.hintsSeen[key]) return;
+  if (body.querySelector(".classroom-hint")) return;
+  classroom.hintsSeen[key] = true;
+  classroomHintLive[key] = true;
+  saveClassroom();
+  body.prepend(buildClassroomHint(key));
+}
+/* A hint shown this dive survives the unlock
+   re-render that follows it (Root opens Branch):
+   seen-once in storage, still readable on screen
+   until dismissed or the dive ends. */
+function classroomRestoreLiveHints() {
+  const bodies = {
+    root: els.panelBody.querySelector("#drawer-meaning"),
+    branch: els.panelBody.querySelector("#drawer-threads")
+  };
+  for (const key of ["root", "branch"]) {
+    const body = bodies[key];
+    if (classroomHintLive[key] && body &&
+        !body.querySelector(".classroom-hint")) {
+      body.prepend(buildClassroomHint(key));
+    }
+  }
 }
 function classroomHideHintsButton() {
   const btn = document.createElement("button");
@@ -1839,6 +1887,244 @@ function buildClassroomBanner() {
   }
   banner.append(text, actions);
   return banner;
+}
+/* Starter unlock v135: locks stand only for a
+   new reader in Light, outside a walk, who has
+   not opened everything. Heavy chosen explicitly
+   in Settings wins outright; Kid never locks;
+   a walk opens what it teaches. */
+let classroomUnlockNote = null;
+function classroomLocksActive() {
+  return classroomActive() &&
+    !classroom.openEverything &&
+    diveMode === "light" && !walk;
+}
+function classroomBranchLocked() {
+  return classroomLocksActive() &&
+    !classroom.unlocks.branch;
+}
+function classroomFruitLocked() {
+  return classroomLocksActive() &&
+    !classroom.unlocks.fruit;
+}
+function classroomRerenderPanel() {
+  if (!studyStack.length ||
+      els.panel.classList.contains("hidden")) return;
+  const y = els.panelBody.scrollTop;
+  renderPanel();
+  els.panelBody.scrollTop = y;
+}
+function buildClassroomUnlockNote() {
+  const note = document.createElement("div");
+  note.className = "classroom-unlock-note";
+  note.setAttribute("role", "status");
+  const text = document.createElement("span");
+  text.textContent = classroomUnlockNote;
+  const dismiss = document.createElement("button");
+  dismiss.type = "button";
+  dismiss.className = "classroom-hint-dismiss";
+  dismiss.textContent = "\u2715";
+  dismiss.setAttribute("aria-label",
+    "Dismiss this note");
+  dismiss.addEventListener("click", () => {
+    classroomUnlockNote = null;
+    note.remove();
+  });
+  note.append(text, dismiss);
+  return note;
+}
+function classroomPaintUnlockNoteLive() {
+  if (!classroomUnlockNote || walk || !els.panelFoot) return;
+  const standing = els.panelFoot.querySelector(
+    ".classroom-unlock-note span");
+  if (standing) {
+    standing.textContent = classroomUnlockNote;
+    return;
+  }
+  els.panelFoot.prepend(buildClassroomUnlockNote());
+}
+/* A locked seed whose section just opened by a
+   deferred road (a cross-reference peek) refreshes
+   in place — the peek itself is never disturbed. */
+function classroomRefreshLockedSeeds() {
+  document.querySelectorAll(".locked-seed")
+    .forEach(el => {
+      const kind = el.dataset.locked;
+      if (!classroom.unlocks[kind]) return;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "btn classroom-opened-seed " +
+        "classroom-opened-" + kind;
+      btn.textContent = (kind === "branch"
+        ? "\u25b2 Branch — Scripture Threads"
+        : "\u25ce Fruit — question & note") +
+        " — opened, tap to open it here";
+      btn.addEventListener("click", () => {
+        classroomRerenderPanel();
+        const node = document.querySelector(
+          '[data-jump="' +
+          (kind === "branch" ? "branch" : "ask") + '"]');
+        if (node) node.click();
+      });
+      el.replaceWith(btn);
+    });
+}
+function classroomHeavyOfferPending() {
+  return classroomActive() &&
+    !classroom.openEverything &&
+    classroom.unlocks.heavy &&
+    !classroom.heavyOffered &&
+    diveMode === "light" && !walk;
+}
+function buildClassroomHeavyOffer() {
+  const card = document.createElement("div");
+  card.className = "classroom-heavy-offer";
+  card.setAttribute("role", "note");
+  const text = document.createElement("p");
+  text.className = "classroom-banner-text";
+  text.textContent = "Heavy depth is open — you " +
+    "explored Branch and Fruit. Senses, threads, " +
+    "and labeled sources stand together there. " +
+    "Try it when you are ready, or stay in Light; " +
+    "switch anytime in Settings.";
+  const actions = document.createElement("div");
+  actions.className = "classroom-banner-actions";
+  const tryBtn = document.createElement("button");
+  tryBtn.type = "button";
+  tryBtn.className = "btn primary classroom-try-heavy";
+  tryBtn.textContent = "Try Heavy";
+  tryBtn.addEventListener("click", () => {
+    classroom.heavyOffered = true;
+    saveClassroom();
+    setDiveMode("heavy", { explicit: true });
+  });
+  const later = document.createElement("button");
+  later.type = "button";
+  later.className = "btn classroom-heavy-later";
+  later.textContent = "Stay in Light";
+  later.setAttribute("aria-label",
+    "Stay in Light — Heavy stays available in Settings");
+  later.addEventListener("click", () => {
+    classroom.heavyOffered = true;
+    saveClassroom();
+    card.remove();
+  });
+  actions.append(tryBtn, later);
+  card.append(text, actions);
+  return card;
+}
+/* Explore Branch and Fruit and Heavy is offered
+   — a guide, never a gate: Settings Heavy was
+   always one explicit tap away. */
+function classroomMaybeHeavyOffer() {
+  if (!classroomActive() || classroom.openEverything ||
+      classroom.unlocks.heavy ||
+      !classroom.exploredBranch ||
+      !classroom.exploredFruit) return;
+  classroom.unlocks.heavy = true;
+  saveClassroom();
+  if (classroomHeavyOfferPending() && els.panelBody &&
+      !els.panel.classList.contains("hidden") &&
+      !els.panelBody.querySelector(
+        ".classroom-heavy-offer")) {
+    const bar = els.panelBody.querySelector(".jump-bar");
+    const offer = buildClassroomHeavyOffer();
+    if (bar) bar.after(offer);
+    else els.panelBody.prepend(offer);
+  }
+}
+function classroomExplored(kind) {
+  if (!classroomActive()) return;
+  const key = kind === "branch"
+    ? "exploredBranch" : "exploredFruit";
+  if (!classroom[key]) {
+    classroom[key] = true;
+    saveClassroom();
+  }
+  classroomMaybeHeavyOffer();
+}
+function classroomUnlock(kind, noteText, opts) {
+  opts = opts || {};
+  if (!classroomActive()) return false;
+  if (opts.exploredFruit) classroom.exploredFruit = true;
+  if (classroom.unlocks[kind]) {
+    saveClassroom();
+    classroomMaybeHeavyOffer();
+    return false;
+  }
+  classroom.unlocks[kind] = true;
+  saveClassroom();
+  if (!walk) classroomUnlockNote = noteText;
+  classroomMaybeHeavyOffer();
+  if (opts.deferRender) {
+    classroomRefreshLockedSeeds();
+    classroomPaintUnlockNoteLive();
+  } else if (!walk && diveMode === "light") {
+    classroomRerenderPanel();
+  }
+  return true;
+}
+/* Open everything v135: always one tap, on the
+   locked seed itself and in Settings. Unlock
+   guides; it never withholds Scripture. */
+function classroomOpenEverything(opts) {
+  opts = opts || {};
+  if (!classroomActive() || classroom.openEverything) {
+    return;
+  }
+  classroom.openEverything = true;
+  classroom.unlocks = { branch: true, fruit: true,
+    heavy: true };
+  classroom.heavyOffered = true;
+  saveClassroom();
+  if (typeof paintClassroomSettings === "function") {
+    paintClassroomSettings();
+  }
+  if (opts.quiet) return;
+  if (!walk) {
+    classroomUnlockNote = "Everything is open — " +
+      "explore at your own pace.";
+  }
+  if (!walk && diveMode === "light") {
+    classroomRerenderPanel();
+  }
+}
+/* Locked seed v135: visible, quiet, naming how
+   it opens — never hidden treasure, never guilt. */
+function buildLockedSeed(kind) {
+  const wrap = document.createElement("div");
+  wrap.className = "locked-seed locked-seed-" + kind;
+  wrap.dataset.locked = kind;
+  const row = document.createElement("div");
+  row.className = "seed-pill-row locked-seed-row";
+  const head = document.createElement("span");
+  head.className = "seed-pill locked-seed-head";
+  head.textContent = kind === "branch"
+    ? "\u25b2 Branch — Scripture Threads"
+    : "\u25ce Fruit — question & note";
+  row.appendChild(head);
+  appendExplainer(row,
+    kind === "branch" ? "threads" : "question",
+    kind === "branch"
+      ? "What Scripture Threads is and how it works"
+      : "What Fruit — question & note is and how it works");
+  const line = document.createElement("p");
+  line.className = "locked-seed-line";
+  line.textContent = kind === "branch"
+    ? "A locked seed. It opens when you tap Root " +
+      "and look around."
+    : "A locked seed. It opens when you peek at a " +
+      "cross-reference, save a word, or write a note.";
+  const openBtn = document.createElement("button");
+  openBtn.type = "button";
+  openBtn.className = "btn locked-seed-open";
+  openBtn.textContent = "Open everything";
+  openBtn.setAttribute("aria-label",
+    "Open everything in the Word Panel now");
+  openBtn.addEventListener("click", () =>
+    classroomOpenEverything());
+  wrap.append(row, line, openBtn);
+  return wrap;
 }
 /* Seamless journal v55: gentle prompt state. One rotating
    line a day atop today's canvas; dismissing hides it for
@@ -1993,7 +2279,8 @@ const els = {};
  "journalTodayLabel","journalPrompt","journalPromptText",
  "journalPromptDismiss","journalVoice","journalVoiceStatus",
  "journalPromptToggle","diveModeKid","diveModeLight","diveModeHeavy",
- "diveModeNote","walkKicker",
+ "diveModeNote","classroomOpenBtn","classroomNote",
+ "walkKicker",
  "walkTitle","walkDesc","walkOther","walkBadge","kidReadStory",
  "listenBar","listenToggle","listenStop",
  "listenSpeed","listenNext","listenDismiss","listenStatus","listenStopAfter",
@@ -2231,7 +2518,14 @@ function crossfadePanelBody(update) {
     els.panelBody.classList.remove("panel-fading");
   }, 75);
 }
-function setDiveMode(mode) {
+function setDiveMode(mode, opts) {
+  /* Classroom v135: an explicit Heavy choice in
+     Settings always wins — everything opens and
+     never re-locks. A guided walk switching mode
+     to teach is not that choice. */
+  if (opts && opts.explicit && mode === "heavy") {
+    classroomOpenEverything({ quiet: true });
+  }
   if (diveMode === mode) { applyDiveMode(); return; }
   diveMode = mode;
   applyDiveMode();
@@ -2264,8 +2558,35 @@ function setDiveMode(mode) {
  ["heavy", els.diveModeHeavy],
  ].forEach(([mode, btn]) => {
   if (!btn) return;
-  btn.addEventListener("click", () => setDiveMode(mode));
+  btn.addEventListener("click", () =>
+    setDiveMode(mode, { explicit: true }));
 });
+/* Classroom v135: Settings Open everything —
+   the lasting home beside the locked seed. */
+function paintClassroomSettings() {
+  if (!els.classroomOpenBtn) return;
+  const open = classroom.grandfathered ||
+    classroom.openEverything;
+  els.classroomOpenBtn.textContent = open
+    ? "Everything open \u2713" : "Open everything";
+  els.classroomOpenBtn.disabled = open;
+  els.classroomOpenBtn.setAttribute("aria-label", open
+    ? "Everything in the Word Panel is open"
+    : "Open everything in the Word Panel now");
+  if (els.classroomNote) {
+    els.classroomNote.textContent = open
+      ? "Everything in the Word Panel is open. " +
+        "Explore at your own pace."
+      : "Starter guidance opens Branch and Fruit " +
+        "as your curiosity reaches them. Scripture, " +
+        "Listen, Save, and Search are never locked.";
+  }
+}
+if (els.classroomOpenBtn) {
+  els.classroomOpenBtn.addEventListener("click", () =>
+    classroomOpenEverything());
+}
+paintClassroomSettings();
 /* Easy reading v96: Settings and Help paint from the
    same state — one source of truth, never disagree.
    Turning On lifts small text to a readable floor at
@@ -3235,6 +3556,16 @@ function makeDrawer(parent, layer, label, legacyLayers, explainerKey) {
          teaches itself with a one-line hint. */
       classroomSectionHint(
         layer === "meaning" ? "root" : "branch", body);
+      /* Starter unlock v135: curiosity opens the
+         next seed. Root looked around -> Branch;
+         Branch expanded -> explored toward Heavy. */
+      if (layer === "meaning") {
+        classroomUnlock("branch",
+          "\u25b2 Branch opened — you tapped Root " +
+          "and looked around.");
+      } else {
+        classroomExplored("branch");
+      }
     }
     /* Mode walks v72: Light walk drawer steps — Root &
        Lexicon (step 2), then Scripture Threads (step 3).
@@ -3421,6 +3752,7 @@ function seedPill(parent, key, glyph, label, opts) {
       paintStageDots();
       /* Classroom v134: first Fruit expansion hint. */
       classroomSectionHint("fruit", body);
+      classroomExplored("fruit"); /* v135 */
     }
     if (popupMode && !inlineAll) {
       open = !!v;
@@ -5172,6 +5504,11 @@ function saveCaptureNote(rawText, stampLine, contextRef) {
   if (!text) return false;
   jotToJournal(stampLine(text));
   noteWordSaved();
+  /* Starter unlock v135: a written note opens
+     Fruit and counts as Fruit explored. */
+  classroomUnlock("fruit",
+    "\u25ce Fruit opened — you wrote a note.",
+    { exploredFruit: true, deferRender: true });
   return true;
 }
 function sheetCaptureKey() {
@@ -6298,6 +6635,14 @@ function togglePeek(host, r, endV, openFn) {
   host.querySelectorAll(".verse-peek")
     .forEach(p => p.remove());
   host.appendChild(versePeekCard(r, endV, openFn));
+  /* Starter unlock v135: peeking at a cross-
+     reference is Branch explored, and Fruit
+     opens — deferred render so the peek the
+     reader just opened is never disturbed. */
+  classroomExplored("branch");
+  classroomUnlock("fruit",
+    "\u25ce Fruit opened — you peeked at a " +
+    "cross-reference.", { deferRender: true });
 }
 
 /* Continue Study: most recently opened study item,
@@ -9094,6 +9439,19 @@ function buildJumpBar(node) {
             d.head.closest(".drawer-row") || d.head);
         }, d.head.closest(".drawer-row") || d.head);
     });
+    const lockedBranch = els.panelBody.querySelector(
+      ".locked-seed-branch");
+    if (lockedBranch) {
+      /* Starter unlock v135: Branch stands in the
+         path as a locked seed, honestly labeled. */
+      addFlowNode("branch", "\u25b2", "Branch",
+        "locked seed",
+        "Branch: Scripture Threads — a locked seed; " +
+          "tap Root and look around, or open " +
+          "everything, to open it",
+        () => jumpToPanelTarget(lockedBranch),
+        lockedBranch);
+    }
     if (!entry && first) {
       /* Untraced word: no Root or Branch to claim —
          the first mention stands in their place. */
@@ -9103,11 +9461,14 @@ function buildJumpBar(node) {
     }
   }
   const ask = els.panelBody.querySelector(
-    ".seed-pill-fruit, .one-question");
+    ".seed-pill-fruit, .one-question, " +
+    ".locked-seed-fruit, .classroom-opened-fruit");
   if (ask) {
     addFlowNode("ask", "\u25ce",
       diveMode === "kid" ? "Tell" : "Fruit",
-      diveMode === "kid" ? "say what you noticed" : "jot · save",
+      diveMode === "kid" ? "say what you noticed"
+        : ask.classList.contains("locked-seed")
+          ? "locked seed" : "jot · save",
       (diveMode === "kid"
         ? "Tell: one question and the note line"
         : "Fruit: One good question, the note line, " +
@@ -9212,6 +9573,7 @@ function renderPanel() {
   }
   if (node.type === "entry") renderEntry(byId[node.id]);
   else renderPlainWord(node.word);
+  classroomRestoreLiveHints();
   /* Heavy expand all v130: quiet toggle atop the
      Root & Lexicon drawer; commentary pills in
      Branch answer to the same switch. */
@@ -9378,6 +9740,12 @@ function renderPanel() {
       walk.step += 1;
       paintWalkCoach();
     }
+    /* Starter unlock v135: saving a word opens
+       Fruit. In a walk the state opens quietly
+       and the coach keeps its exact steps. */
+    classroomUnlock("fruit",
+      "\u25ce Fruit opened — you saved a word.",
+      { exploredFruit: true });
   });
   /* Seed explainers v102: Save pins to the sheet foot */
   saveBtn.classList.add("save-journal-btn");
@@ -9386,6 +9754,10 @@ function renderPanel() {
      their exact steps stand alone. One quiet
      line; Save and the note footer keep their
      room in Easy reading. */
+  if (els.panelFoot && classroomUnlockNote && !walk) {
+    els.panelFoot.appendChild(
+      buildClassroomUnlockNote());
+  }
   if (els.panelFoot && classroomFirstSession && !walk) {
     const tip = document.createElement("p");
     tip.className = "classroom-footer-tip";
@@ -9434,6 +9806,10 @@ function renderPanel() {
        the Fruit/Tell path node is real and introduced. */
     foot.appendChild(buildOneGoodQuestion(node));
     foot.appendChild(buildSheetCapture());
+  } else if (classroomFruitLocked()) {
+    /* Starter unlock v135: Fruit waits as a
+       locked seed; Save above it never locks. */
+    foot.appendChild(buildLockedSeed("fruit"));
   } else {
     const fruit = seedPill(foot, "fruit", "\u25ce",
       diveMode === "kid" ? "Tell — question & note"
@@ -9461,6 +9837,17 @@ function renderPanel() {
   if (seedLine) {
     if (jumpBar) jumpBar.after(seedLine);
     else els.panelBody.prepend(seedLine);
+  }
+  /* Starter unlock v135: Heavy offer stands under
+     the path until tried or rested — never nagged
+     again after either answer. */
+  if (classroomHeavyOfferPending() &&
+      !els.panelBody.querySelector(
+        ".classroom-heavy-offer")) {
+    const offer = buildClassroomHeavyOffer();
+    if (seedLine) seedLine.after(offer);
+    else if (jumpBar) jumpBar.after(offer);
+    else els.panelBody.prepend(offer);
   }
   [...document.querySelectorAll(
     "#panelBody .bridge-row, #panelFoot .bridge-row")].forEach(row => {
@@ -11995,6 +12382,12 @@ function renderEntry(e) {
      behind their own seed pill (v118), See-it
      previews standing between, then the see-all
      pill with the true verse count at the bottom. */
+  if (classroomBranchLocked()) {
+    /* Starter unlock v135: Branch waits as a
+       locked seed naming how it opens. */
+    els.panelBody.appendChild(buildLockedSeed("branch"));
+    return;
+  }
   const thread = makeDrawer(els.panelBody, "threads",
     "Scripture Threads", ["every-verse", "thread"], "threads");
   const branchBox = document.createElement("div");
@@ -13351,6 +13744,9 @@ $("journalSave").addEventListener("click", () => {
   const text = autoAtRefs(resolveNotePlaceholders(
     rawText, readingPlaceRef()));
   noteWordSaved();
+  classroomUnlock("fruit",
+    "\u25ce Fruit opened — you wrote a note.",
+    { exploredFruit: true, deferRender: true });
   const chipped = (text !== rawText
     ? " References became tappable @ chips." : "") +
     (wasDamaged
@@ -15717,7 +16113,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-panel-teacher-v134";
+const OFFLINE_CACHE = "radar-starter-unlock-v135";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

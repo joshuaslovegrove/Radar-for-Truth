@@ -3455,3 +3455,55 @@ html[data-easy="on"] .classroom-hide-hints{min-height:64px}
 html[data-easy="on"] .classroom-hint-dismiss{
   min-width:56px; min-height:56px}
 html[data-easy="on"] .classroom-banner{padding:16px}
+
+/* Starter unlock v135 (Joshua, Dec 25 2026,
+   2:41 AM): locked seeds, unlock note, Heavy
+   offer. Calm, centered, honest targets. */
+.locked-seed{
+  border:2px dashed var(--control-border);
+  border-radius:16px; padding:10px 14px 12px;
+  margin-top:12px; text-align:center;
+}
+.locked-seed-row{justify-content:center; margin-top:0}
+.locked-seed-head{
+  cursor:default; opacity:.85;
+  justify-content:center; text-align:center;
+}
+.locked-seed-line{
+  color:var(--muted); line-height:1.55;
+  margin:8px 0 10px;
+}
+.locked-seed-open,.classroom-opened-seed{
+  min-height:52px; border-radius:999px;
+  font-weight:bold; padding:10px 20px;
+  max-width:100%; white-space:normal;
+}
+.classroom-opened-seed{display:block; margin:12px auto 0}
+.locked-seed-open:focus-visible,
+.classroom-opened-seed:focus-visible,
+.classroom-try-heavy:focus-visible,
+.classroom-heavy-later:focus-visible{
+  outline:4px solid var(--accent); outline-offset:2px;
+}
+.classroom-unlock-note{
+  flex:1 1 100%; display:flex; align-items:center;
+  gap:10px; color:var(--text); line-height:1.5;
+  border:2px solid var(--accent); border-radius:14px;
+  padding:8px 12px; margin:2px 0 4px;
+}
+.classroom-unlock-note span{flex:1 1 auto}
+.classroom-heavy-offer{
+  border:2px solid var(--accent);
+  border-radius:16px; background:var(--surface2);
+  padding:12px 14px; margin:10px 0 4px;
+}
+.classroom-try-heavy,.classroom-heavy-later{
+  min-height:52px; border-radius:999px;
+  font-weight:bold; padding:10px 20px;
+}
+html[data-easy="on"] .locked-seed-open,
+html[data-easy="on"] .classroom-opened-seed,
+html[data-easy="on"] .classroom-try-heavy,
+html[data-easy="on"] .classroom-heavy-later{min-height:64px}
+html[data-easy="on"] .locked-seed,
+html[data-easy="on"] .classroom-heavy-offer{padding:16px}

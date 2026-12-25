@@ -1893,8 +1893,28 @@ Library live in the household version.
     changes. Classroom state rides the backup,
     validated. No new files; Download All stays
     126 files, about 25 MB.
-126. GitHub Pages live; test on a real phone
-127. Android wrapper (APK), signed, direct share
+126. Starter unlock v135 (Dec 25, 2026; Joshua
+    2:41 AM). Guilt-free classroom stage 2: a
+    new reader starts with Seed and Root, Listen,
+    Save, and ? marks; Branch and Fruit stand as
+    quiet locked seeds naming how they open.
+    Curiosity unlocks, never time, points, or
+    streaks: open Root and Branch opens; peek a
+    cross-reference, save a word, or write a note
+    and Fruit opens; explore Branch and Fruit and
+    Heavy is offered, never forced. Scripture,
+    Listen, Save, Search, Settings, place, and
+    backup are never locked; Open everything is
+    one tap on the locked seed and in Settings,
+    and an explicit Heavy choice wins outright.
+    Existing readers grandfathered fully open;
+    Kid is its own mode, not a rung; walks open
+    what they teach with exact steps. Unlock
+    moments are one quiet line naming what opened
+    and why; nothing re-locks. No new files;
+    Download All stays 126 files, about 25 MB.
+127. GitHub Pages live; test on a real phone
+128. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.
