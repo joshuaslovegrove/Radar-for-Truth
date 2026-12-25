@@ -3222,3 +3222,38 @@ html[data-easy="on"] .note-footer .btn{min-height:64px}
   .note-footer-left{gap:6px}
   .note-footer .btn{padding-inline:12px}
 }
+
+/* Less friction v126: docked Listen mini-player and
+   gentle backup nudge above the bottom nav. */
+.listen-mini{
+  position:fixed; left:50%; transform:translateX(-50%);
+  bottom:calc(var(--tabbar-h) + env(safe-area-inset-bottom,0px) + 8px);
+  z-index:70; display:flex; align-items:center; justify-content:center;
+  gap:8px; flex-wrap:wrap; width:min(680px,calc(100vw - 16px));
+  padding:8px; border:2px solid var(--control-border);
+  border-radius:999px; background:var(--surface);
+  box-shadow:0 6px 22px rgba(0,0,0,.38);
+}
+.listen-mini.hidden{display:none}
+.listen-mini-btn{min-height:52px; border-radius:999px; font-weight:bold; white-space:nowrap}
+.listen-mini-ref{font-weight:bold; color:var(--muted); white-space:nowrap}
+body.listen-mini-on main{padding-bottom:92px}
+.backup-nudge{
+  position:fixed; left:50%; transform:translateX(-50%);
+  bottom:calc(var(--tabbar-h) + env(safe-area-inset-bottom,0px) + 8px);
+  z-index:71; display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+  width:min(680px,calc(100vw - 16px)); padding:10px 12px;
+  border:2px solid var(--accent); border-radius:16px;
+  background:var(--surface); color:var(--text);
+  box-shadow:0 6px 22px rgba(0,0,0,.38); line-height:1.45;
+}
+.backup-nudge.hidden{display:none}
+.backup-nudge span{flex:1 1 240px}
+body.listen-mini-on .backup-nudge{
+  bottom:calc(var(--tabbar-h) + env(safe-area-inset-bottom,0px) + 84px);
+}
+html[data-easy="on"] .listen-mini-btn{min-height:64px}
+@media (max-width:430px){
+  .listen-mini{border-radius:22px; gap:6px}
+  .listen-mini-ref{flex:1 1 100%; text-align:center}
+}

@@ -1,3 +1,18 @@
+/* Less friction v126 (Joshua, Dec 25 2026,
+   1:26 AM): drafts auto-save in every Note /
+   Journal box and clear on save; + Current Verse
+   inserts the spoken or anchored verse; Search
+   examples are grace, John 3:16, H2617; a slim
+   Listen mini-player docks above the bottom nav
+   while active (Play/Pause, -10s approximate by
+   restarting an earlier verse — speech cannot
+   truly seek — and Speed); a gentle .json backup
+   nudge stands after the 5th saved note or word
+   since backup, dismissible, resting until five
+   more. The older 10-update Settings reminder
+   stays reconciled beside it; export rests both.
+   No new files; Download All stays 126 files,
+   about 25 MB. */
 /* Uniform UI v125 (Joshua, Dec 25 2026, 1:26 AM):
    every modal/panel wears the same top header —
    ← Back left only inside a sub-view, title or
@@ -1402,6 +1417,40 @@ function setUnbacked(n) {
     paintBackupReminder();
   }
 }
+/* Less friction v126: saved notes/words since the
+   last .json backup, counted at the save roads
+   themselves. Existing readers start at zero —
+   nothing retroactive, no nag loop. */
+function savedNoteWordCount() {
+  try {
+    const v = JSON.parse(localStorage.getItem(
+      "radar.savedNotesWords") || "0");
+    return typeof v === "number" && v > 0 ? Math.floor(v) : 0;
+  } catch (e) { return 0; }
+}
+function paintBackupNudge() {
+  const box = document.getElementById("backupNudge");
+  if (!box) return;
+  const n = savedNoteWordCount();
+  const dismissedAt =
+    store.get("backupNudgeDismissedAt", 0) || 0;
+  const show = n >= 5 && n - dismissedAt >= 5;
+  box.classList.toggle("hidden", !show);
+  document.body.classList.toggle("backup-nudge-on", show);
+  if (show) {
+    document.getElementById("backupNudgeText").textContent =
+      "You've saved " + n + " notes or words since " +
+      "your last backup. Export a .json backup when " +
+      "you're ready — no rush.";
+  }
+}
+function noteWordSaved() {
+  try {
+    localStorage.setItem("radar.savedNotesWords",
+      JSON.stringify(savedNoteWordCount() + 1));
+  } catch (e) {}
+  paintBackupNudge();
+}
 function journalGrowth(oldV, newV) {
   if (!Array.isArray(newV)) return 0;
   const old = Array.isArray(oldV) ? oldV : [];
@@ -1664,7 +1713,7 @@ const els = {};
  "easyOff","easyOn","easyNote","helpEasyOff","helpEasyOn","helpEasyNote",
  "questionShow","questionHide","questionNote",
  "helpQuestionShow","helpQuestionHide","helpQuestionNote",
- "printChapterBtn","printFooter"
+ "printChapterBtn","printFooter","listenMini","listenMiniToggle","listenMiniBack","listenMiniSpeed","listenMiniRef","backupNudge","backupNudgeText","backupNudgeExport","backupNudgeDismiss"
 ].forEach(id => { els[id] = $(id); });
 
 function savePlace() {
@@ -4643,6 +4692,7 @@ function saveCaptureNote(rawText, stampLine, contextRef) {
     String(rawText || "").trim(), contextRef));
   if (!text) return false;
   jotToJournal(stampLine(text));
+  noteWordSaved();
   return true;
 }
 function sheetCaptureKey() {
@@ -4841,6 +4891,7 @@ let listenStopAfter = store.get("listenStopAfter", true) !== false;
    a reading that was stopped, jumped, or restarted. */
 const listen = {
   mode: "idle", book: -1, chapter: 0, verse: 1,
+  verseStartedAt: 0, pausedAt: 0, elapsedBeforePause: 0,
   token: 0, pauseReason: null, restartOnResume: false,
   note: ""
 };
@@ -4857,6 +4908,96 @@ function listenNextLabel() {
     return BOOKMETA[listen.book + 1].name + " 1";
   }
   return null;
+}
+const LISTEN_SPEED_ORDER = ["slowest", "slower", "normal", "faster"];
+const LISTEN_SPEED_LABELS = {
+  slowest: "Slowest", slower: "Slower",
+  normal: "Normal", faster: "Faster"
+};
+function paintListenMini(active) {
+  if (!els.listenMini) return;
+  const show = !!active && listenSupported;
+  els.listenMini.classList.toggle("hidden", !show);
+  document.body.classList.toggle("listen-mini-on", show);
+  if (!show) return;
+  if (els.listenMiniToggle) {
+    els.listenMiniToggle.textContent =
+      listen.mode === "playing" ? "⏸ Pause" : "▶ Play";
+    els.listenMiniToggle.setAttribute("aria-label",
+      (listen.mode === "playing" ? "Pause" : "Play") +
+      " listening at " + listenRefText());
+  }
+  if (els.listenMiniSpeed) {
+    els.listenMiniSpeed.textContent =
+      "Speed: " + LISTEN_SPEED_LABELS[listenSpeed];
+    els.listenMiniSpeed.setAttribute("aria-label",
+      "Listening speed: " + LISTEN_SPEED_LABELS[listenSpeed] +
+      ". Tap to change speed.");
+  }
+  if (els.listenMiniRef) {
+    els.listenMiniRef.textContent = listenRefText();
+  }
+}
+function setListenSpeed(speed) {
+  if (!LISTEN_RATES[speed]) return;
+  listenSpeed = speed;
+  store.set("listenSpeed", listenSpeed);
+  if (listen.mode === "playing") {
+    listen.token++;
+    try { window.speechSynthesis.cancel(); } catch (e) {}
+    speakListenVerse(listen.verse);
+  } else if (listen.mode === "paused") {
+    listen.restartOnResume = true;
+    paintListen();
+  } else paintListen();
+}
+function cycleListenSpeed() {
+  const order = LISTEN_SPEED_ORDER.filter(speed =>
+    speed !== "slowest" || easyReading ||
+    listenSpeed === "slowest");
+  const i = order.indexOf(listenSpeed);
+  setListenSpeed(order[(i + 1) % order.length]);
+}
+/* -10s, honest approximation: speech synthesis has
+   no seek, so estimate elapsed listening from verse
+   lengths and rate, then restart at the earlier
+   verse that estimate lands in. Never exact. */
+function listenVerseSeconds(text) {
+  const chars = Math.max(1, String(text || "").trim().length);
+  return chars / (15 * (LISTEN_RATES[listenSpeed] || 1));
+}
+function back10Listen() {
+  if (listen.mode !== "playing" && listen.mode !== "paused") return;
+  const data = validBookData(BOOKMETA[listen.book]);
+  const texts = data ? (data.chapters[listen.chapter - 1] || []) : null;
+  if (!texts || !texts.length) return;
+  const now = Date.now();
+  let elapsedInVerse = listen.elapsedBeforePause || 0;
+  if (listen.mode === "playing" && listen.verseStartedAt) {
+    elapsedInVerse += Math.max(0,
+      (now - listen.verseStartedAt) / 1000);
+  }
+  let elapsed = elapsedInVerse;
+  for (let v = 1; v < listen.verse; v++) {
+    elapsed += listenVerseSeconds(texts[v - 1]);
+  }
+  let targetElapsed = Math.max(0, elapsed - 10);
+  let target = 1;
+  while (target < texts.length) {
+    const dur = listenVerseSeconds(texts[target - 1]);
+    if (targetElapsed < dur) break;
+    targetElapsed -= dur;
+    target++;
+  }
+  while (target > 1 && !String(texts[target - 1]).trim()) target--;
+  const wasPaused = listen.mode === "paused";
+  listen.token++;
+  try { window.speechSynthesis.cancel(); } catch (e) {}
+  listen.mode = "playing";
+  listen.pauseReason = null;
+  listen.restartOnResume = false;
+  speakListenVerse(target);
+  if (wasPaused) pauseListen("manual");
 }
 function paintListen() {
   if (!els.listenBar) return;
@@ -4927,6 +5068,7 @@ function paintListen() {
     els.listenStopAfter.textContent =
       (listenStopAfter ? "✓ " : "") + "Stop after chapter";
   }
+  paintListenMini(active);
   paintMediaSession();
   const next = listen.mode === "done" ? listenNextLabel() : null;
   els.listenNext.classList.toggle("hidden", !next);
@@ -5061,6 +5203,9 @@ function speakListenVerse(v) {
   while (v <= texts.length && !String(texts[v - 1]).trim()) v++;
   if (v > texts.length) { finishListen(); return; }
   listen.verse = v;
+  listen.verseStartedAt = Date.now();
+  listen.pausedAt = 0;
+  listen.elapsedBeforePause = 0;
   anchorVerse = v;
   savePlace();
   followListenVerse(v);
@@ -5113,6 +5258,12 @@ function startListen(fromVerse) {
 }
 function pauseListen(reason) {
   if (listen.mode !== "playing") return;
+  if (listen.verseStartedAt) {
+    listen.elapsedBeforePause =
+      (listen.elapsedBeforePause || 0) +
+      Math.max(0, (Date.now() - listen.verseStartedAt) / 1000);
+  }
+  listen.pausedAt = Date.now();
   listen.mode = "paused";
   listen.pauseReason = reason || "manual";
   try { window.speechSynthesis.pause(); } catch (e) {}
@@ -5122,6 +5273,8 @@ function resumeListen() {
   if (listen.mode !== "paused") return;
   listen.mode = "playing";
   listen.pauseReason = null;
+  listen.verseStartedAt = Date.now();
+  listen.pausedAt = 0;
   /* A dive tap moved the saved place to the tapped word;
      resuming puts the place back on the spoken verse. */
   anchorVerse = listen.verse;
@@ -5254,23 +5407,8 @@ if (els.listenDismiss) {
 if (els.listenSpeed) {
   els.listenSpeed.querySelectorAll(".listen-speed-btn")
     .forEach(btn => {
-      btn.addEventListener("click", () => {
-        if (!LISTEN_RATES[btn.dataset.speed]) return;
-        listenSpeed = btn.dataset.speed;
-        store.set("listenSpeed", listenSpeed);
-        if (listen.mode === "playing") {
-          /* Restart the current verse at the new speed so
-             the change is heard at once, not next verse. */
-          listen.token++;
-          try { window.speechSynthesis.cancel(); } catch (e) {}
-          speakListenVerse(listen.verse);
-        } else if (listen.mode === "paused") {
-          listen.restartOnResume = true;
-          paintListen();
-        } else {
-          paintListen();
-        }
-      });
+      btn.addEventListener("click", () =>
+        setListenSpeed(btn.dataset.speed));
     });
 }
 if (els.listenStopAfter) {
@@ -5279,6 +5417,18 @@ if (els.listenStopAfter) {
     store.set("listenStopAfter", listenStopAfter);
     paintListen();
   });
+}
+if (els.listenMiniToggle) {
+  els.listenMiniToggle.addEventListener("click", () => {
+    if (listen.mode === "playing") pauseListen("manual");
+    else if (listen.mode === "paused") resumeListen();
+  });
+}
+if (els.listenMiniBack) {
+  els.listenMiniBack.addEventListener("click", back10Listen);
+}
+if (els.listenMiniSpeed) {
+  els.listenMiniSpeed.addEventListener("click", cycleListenSpeed);
 }
 paintListen();
 
@@ -6416,7 +6566,7 @@ function startKidDrawTell(kind) {
 /* Family trail name draft: kept while the Kid dive
    sheet re-renders (branching to another word), so a
    name already typed is never lost. Cleared on save. */
-let kidFamilyTrailNameDraft = "";
+let kidFamilyTrailNameDraft = store.get("familyTrailNameDraft", "") || "";
 
 /* Kid digging v98: Find it — a quiet word hunt in
    the Kid reader. One chapter-end card offers the
@@ -6825,7 +6975,7 @@ function journalBridgeRow(label, aria, lineFn) {
   return bridgeRow(label, aria,
     "Saved in today's journal ✓",
     "Saved again in today's journal ✓",
-    () => jotToJournal(lineFn()));
+    () => { jotToJournal(lineFn()); noteWordSaved(); });
 }
 /* Micro polish v48: one save verb app-wide — "Save to
    Journal" here too; routing is unchanged, Doctrine saves
@@ -6835,7 +6985,7 @@ function checkinBridgeRow(aria, lineFn) {
   return bridgeRow("Save to Journal", aria,
     "Saved in today's check-in in your Journal ✓",
     "Saved again in today's check-in in your Journal ✓",
-    () => jotToCheckin(lineFn()));
+    () => { jotToCheckin(lineFn()); noteWordSaved(); });
 }
 
 
@@ -8309,6 +8459,8 @@ function renderPanel() {
       "the word names.");
     familyNameInput.addEventListener("input", () => {
       kidFamilyTrailNameDraft = familyNameInput.value;
+      store.set("familyTrailNameDraft",
+        kidFamilyTrailNameDraft);
       paintTrailPill();
     });
     label.appendChild(familyNameInput);
@@ -8339,6 +8491,7 @@ function renderPanel() {
         familyNameInput ? familyNameInput.value : "");
       if (familyNameInput) {
         kidFamilyTrailNameDraft = "";
+        store.set("familyTrailNameDraft", "");
         familyNameInput.value = "";
         if (familyTrailWrap) {
           familyTrailWrap.classList.add("hidden");
@@ -8359,6 +8512,7 @@ function renderPanel() {
     /* v106: saving roots every seed on the trail */
     studyStack.forEach(n => touchSeed(n, "save"));
     paintSeedLine();
+    noteWordSaved();
     const taps = Number(saveBtn.dataset.taps || 0);
     /* Focused deep dive v64: subtle exact feedback. */
     saveStatus.textContent = savedTrail && savedTrail.family
@@ -12222,6 +12376,7 @@ $("journalSave").addEventListener("click", () => {
      become tappable @ chips on save — no "@" to type. */
   const text = autoAtRefs(resolveNotePlaceholders(
     rawText, readingPlaceRef()));
+  noteWordSaved();
   const chipped = (text !== rawText
     ? " References became tappable @ chips." : "") +
     (wasDamaged
@@ -13950,6 +14105,7 @@ function renderFoundationsReflect(ws, text, i) {
       text: text + "\n" + body
     });
     saveJournal(entries);
+    noteWordSaved();
     saved.saved = true;
     persistReflect(true);
     status.textContent = "✓ Saved to your journal, on this device.";
@@ -14240,7 +14396,8 @@ function validateBackupData(data) {
   /* Quiet reliability v86: backup-reminder counter
      rides the backup, validated like every setting. */
   for (const k of ["unbackedChanges",
-      "backupReminderDismissedAt"]) {
+      "backupReminderDismissedAt", "savedNotesWords",
+      "backupNudgeDismissedAt"]) {
     if (k in data && (typeof data[k] !== "number" ||
         data[k] < 0)) return bad("settings");
   }
@@ -14301,6 +14458,10 @@ function validateBackupData(data) {
       }
     }
   }
+  if ("familyTrailNameDraft" in data &&
+      typeof data.familyTrailNameDraft !== "string") {
+    return bad("journal drafts");
+  }
   if ("captureDrafts" in data) {
     if (!plain(data.captureDrafts) ||
         Object.values(data.captureDrafts)
@@ -14338,12 +14499,30 @@ function paintBackupReminder() {
 }
 function resetUnbacked() {
   store.set("backupReminderDismissedAt", 0);
+  store.set("backupNudgeDismissedAt", 0);
+  try { localStorage.setItem("radar.savedNotesWords", "0"); }
+  catch (e) {}
   setUnbacked(0);
+  paintBackupNudge();
 }
 function setupBackup() {
   const head = $("backupFoldHead"), body = $("backupFoldBody");
   if (!head || !body) return;
   paintBackupReminder();
+  paintBackupNudge();
+  const nudgeExport = $("backupNudgeExport");
+  if (nudgeExport) {
+    nudgeExport.addEventListener("click", () =>
+      $("exportBackupBtn").click());
+  }
+  const nudgeDismiss = $("backupNudgeDismiss");
+  if (nudgeDismiss) {
+    nudgeDismiss.addEventListener("click", () => {
+      store.set("backupNudgeDismissedAt",
+        savedNoteWordCount());
+      paintBackupNudge();
+    });
+  }
   const reminderExport = $("backupReminderExport");
   if (reminderExport) {
     reminderExport.addEventListener("click", () =>
@@ -14516,7 +14695,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-uniform-ui-v125";
+const OFFLINE_CACHE = "radar-less-friction-v126";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

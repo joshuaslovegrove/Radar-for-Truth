@@ -1800,8 +1800,21 @@ Library live in the household version.
     Exact return/place behavior kept. No new
     files; Download All stays 126 files, about
     25 MB.
-117. GitHub Pages live; test on a real phone
-118. Android wrapper (APK), signed, direct share
+117. Less friction v126 (Dec 25, 2026; Joshua
+    1:26 AM). Drafts auto-save in every Note /
+    Journal box and clear on save; + Current
+    Verse inserts the spoken or anchored verse;
+    Search examples are grace, John 3:16, H2617;
+    a slim Listen mini-player docks above the
+    bottom nav while active (Play/Pause, -10s
+    approximate by restarting an earlier verse,
+    Speed); a gentle .json backup nudge stands
+    after the 5th saved note or word since
+    backup, dismissible until five more. No new
+    files; Download All stays 126 files, about
+    25 MB.
+118. GitHub Pages live; test on a real phone
+119. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.

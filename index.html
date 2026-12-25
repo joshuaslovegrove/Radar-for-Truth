@@ -259,7 +259,7 @@
           only — context gives the meaning; debated roots are
           omitted or marked uncertain.</p>
       </div>
-        <p class="aa-version">Radar for Truth — Uniform UI v125</p>
+        <p class="aa-version">Radar for Truth — Less friction v126</p>
       </details>
     </div>
   </div>
@@ -637,9 +637,8 @@
         <button id="searchGo" class="btn primary" type="button">Search</button>
       </div>
       <div class="search-examples" role="group" aria-label="Example searches">
-        <button class="pill search-example" type="button" data-q="covenant">covenant</button>
+        <button class="pill search-example" type="button" data-q="grace">grace</button>
         <button class="pill search-example" type="button" data-q="John 3:16">John 3:16</button>
-        <button class="pill search-example" type="button" data-q="steadfast love">steadfast love</button>
         <button class="pill search-example" type="button" data-q="H2617"
           aria-label="H2617 · word study">H2617</button>
       </div>
@@ -950,6 +949,21 @@
      "Everything should be ordered from mosted used to
      least used. Based off web"): Read, Search, Study,
      Journal — Search second, second most reached-for. -->
+<div id="backupNudge" class="backup-nudge hidden" role="status">
+  <span id="backupNudgeText"></span>
+  <button id="backupNudgeExport" class="btn primary" type="button">Export (.json)</button>
+  <button id="backupNudgeDismiss" class="btn uniform-close" type="button"
+    aria-label="Dismiss backup reminder">✕</button>
+</div>
+<div id="listenMini" class="listen-mini hidden" role="group"
+  aria-label="Listening controls">
+  <button id="listenMiniToggle" class="btn listen-mini-btn" type="button">⏸ Pause</button>
+  <button id="listenMiniBack" class="btn listen-mini-btn" type="button"
+    aria-label="Back about 10 seconds — approximate, restarts at an earlier verse">-10s</button>
+  <button id="listenMiniSpeed" class="btn listen-mini-btn" type="button"
+    aria-label="Listening speed: Normal. Tap to change speed.">Speed: Normal</button>
+  <span id="listenMiniRef" class="listen-mini-ref" aria-hidden="true"></span>
+</div>
 <nav class="tabs" aria-label="Main">
   <button class="tab active" data-view="read" type="button">Read</button>
   <button class="tab" data-view="search" type="button">Search</button>
