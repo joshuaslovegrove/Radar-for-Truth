@@ -23320,6 +23320,17 @@ function paintDeepLinkNote() {
   if (!hint || !text) return;
   const back = document.getElementById(
     "deepLinkTrailReturn");
+  if (back && !back.dataset.returnWired) {
+    back.dataset.returnWired = "1";
+    back.addEventListener("click", () => {
+      /* Instant feedback v249: tap answers at once while
+         Trail commits — no frozen dock, no double tap. */
+      if (back.dataset.returning) return;
+      back.dataset.returning = "1";
+      back.setAttribute("aria-busy", "true");
+      back.textContent = "▲ Returning to Trail…";
+    });
+  }
   if (back) {
     back.hidden = !trailReturn;
     if (trailReturn) {

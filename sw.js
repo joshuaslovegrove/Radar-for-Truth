@@ -720,7 +720,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-still-landing-v248";
+const CACHE = "radar-instant-trail-return-v249";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
@@ -759,10 +759,13 @@ self.addEventListener("fetch", e => {
   if (e.request.method !== "GET") return;
   const url = new URL(e.request.url);
   if (url.origin !== self.location.origin) return;
-  if (isNetworkFirst(url) || e.request.mode === "navigate") {
-    /* Smooth switch v247: serve the cached shell instantly
-       (Trail<->Radar never waits on the network), refresh
-       it in the background for the next visit. */
+  if (e.request.mode === "navigate") {
+    /* Instant Trail return v249: serve the cached shell
+       instantly and refresh only the navigation behind it.
+       Core assets below are cache-first with no background
+       fetch storm — a dozen no-cache revalidations on every
+       Trail switch was the return hang. New builds arrive
+       by cache-version bump + install precache (reload). */
     e.respondWith(
       caches.match(e.request, { ignoreSearch: true }).then(hit => {
         const refresh = fetch(e.request.url, { cache: "no-cache" })
