@@ -3072,6 +3072,18 @@ Library live in the household version.
     nothing. Verse numbers keep 48px targets (56
     Easy) with right-side hit room. No new files;
     Download All stays 126.
+170ar. Panel dismissal / layered back v227
+    (Dec 25, 2026; Joshua ~2:06 PM): browser and
+    Android back close the topmost surface first —
+    seed popup one level, picker, Settings, panel,
+    Guide — restoring the history entry consumed,
+    so the next back truly leaves and nothing traps.
+    Back closes the panel before it leaves the
+    chapter, untraced dives included (same-URL
+    history entry). Manual dismissal by X, backdrop,
+    swipe, or Escape consumes the dive's history
+    entries exactly; exact scroll and focus return
+    stand. No new files; Download All stays 126.
 171. GitHub Pages live; test on a real phone
 172. Android wrapper (APK), signed, direct share
 

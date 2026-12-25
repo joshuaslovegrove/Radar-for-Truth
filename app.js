@@ -1,3 +1,19 @@
+/* Panel dismissal / layered back v227 (Joshua
+   Dec 25 2026 ~2:06 PM): tap another word,
+   outside, back, Escape predictable; back closes
+   the panel before it leaves the chapter.
+   Browser/Android back now closes the topmost
+   surface first — seed popup (one level), picker,
+   Settings, panel, Guide — restoring the history
+   entry it consumed, so the next back truly
+   leaves. Untraced dives push a history entry too
+   (same URL), so back never skips the panel.
+   Manual panel dismissal (X, backdrop, swipe,
+   Escape) consumes the dive's history entries
+   exactly — no duplicate place entry trapping
+   the next back. Exact scroll/focus return
+   stands from v110/v224. No new files; Download
+   All stays 126. */
 /* Small-word tap targets v226 (Joshua Dec 25 2026
    ~2:05 PM): in/the/and at large text, tight
    spacing. Word hit overlay grows sideways into
@@ -13120,7 +13136,17 @@ function openStudy(node, origin, returnAction, mark) {
     mark ? mark.word : null, mark ? mark.occ : -1);
   showPanel();
   if (typeof syncDeepLink === "function") {
-    syncDeepLink(true);
+    if (syncDeepLink(true)) panelHistoryDepth += 1;
+    else if (location.protocol.indexOf("http") === 0) {
+      /* Untraced dive: same URL, still its own
+         history entry so back closes the panel
+         before it leaves the chapter. */
+      try {
+        history.pushState({ radarLayer: "panel" }, "",
+          location.href);
+        panelHistoryDepth += 1;
+      } catch (e) { /* history unavailable */ }
+    }
   }
   dismissHint("read"); /* tapping a word retires the Read whisper */
   if (node.type === "entry" && node.id === "created" &&
@@ -13154,6 +13180,8 @@ function branchStudy(node) {
   if (typeof pauseListen === "function") pauseListen("dive");
   dismissHint("dive"); /* branching retires the dive tip */
   studyStack.push(node);
+  if (typeof syncDeepLink === "function" &&
+      syncDeepLink(true)) panelHistoryDepth += 1;
   /* Smooth deep dive v85: a Scripture Thread change
      crossfades and resets sheet scroll (renderPanel). */
   if (!els.panel.classList.contains("hidden")) {
@@ -13625,9 +13653,23 @@ function clearSheetMarkPaint() {
 /* ✕ Close / tap the Scripture above the sheet: shut the
    sheet, keep the exact place, highlight fades. CLEAR is
    the one that travels back to the origin verse. */
-function closeSheetKeepPlace(dragY) {
+function closeSheetKeepPlace(dragY, fromBack) {
   const marked = document.querySelector(".word.sheet-word");
-  closePanel(false, dragY, true);
+  const depth = panelHistoryDepth;
+  closePanel(false,
+    typeof dragY === "number" ? dragY : null, true);
+  /* Manual dismissal consumes the dive's own
+     history entries exactly, so the next back
+     truly leaves — no duplicate-place trap.
+     Dismissal by back itself consumes nothing:
+     the back press already did. */
+  if (!fromBack && depth > 0 &&
+      location.protocol.indexOf("http") === 0) {
+    suppressPopstate += 1;
+    try { history.go(-depth); } catch (e) {
+      suppressPopstate = Math.max(0, suppressPopstate - 1);
+    }
+  }
   /* Focus return v224: back to the tapped word exact;
      a dive opened by link or search has no marked word,
      so focus lands on the place pill, never nowhere. */
@@ -13702,6 +13744,7 @@ function closePanel(clearToOrigin, dragY, exactReturn) {
       mark ? [mark.book, mark.chapter, mark.v] : origin, mark);
   }
   paintWalkCoach();
+  panelHistoryDepth = 0;
   if (typeof syncDeepLink === "function") {
     syncDeepLink(false);
   }
@@ -13723,8 +13766,8 @@ if (els.panelTrailBtn) {
     renderTrail();
   });
 }
-$("panelClose").addEventListener("click", closeSheetKeepPlace);
-els.panelBackdrop.addEventListener("click", closeSheetKeepPlace);
+$("panelClose").addEventListener("click", () => closeSheetKeepPlace());
+els.panelBackdrop.addEventListener("click", () => closeSheetKeepPlace());
 $("panelBack").addEventListener("click", () => {
   if (studyStack.length > 1) {
     studyStack.pop();
@@ -22144,7 +22187,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-small-word-tap-targets-v226";
+const OFFLINE_CACHE = "radar-layered-back-v227";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
@@ -22559,23 +22602,28 @@ function updateDocumentTitle() {
     'link[rel="canonical"]');
   if (canonical) canonical.setAttribute("href", url);
 }
+let panelHistoryDepth = 0;
+let suppressPopstate = 0;
 function syncDeepLink(push) {
   updateDocumentTitle();
-  if (deepLinkSuppress) return;
-  if (location.protocol.indexOf("http") !== 0) return;
+  if (deepLinkSuppress) return false;
+  if (location.protocol.indexOf("http") !== 0) return false;
   const strongs = currentDiveStrongs();
   const url = deepLinkUrl(bookIdx, chapter,
     anchorVerse, strongs);
   const placeKey = bookIdx + "." + chapter + "." +
     anchorVerse + "." + strongs;
+  let pushed = false;
   try {
     if (push && placeKey !== deepLinkLastPlace) {
       history.pushState({ radar: placeKey }, "", url);
+      pushed = true;
     } else {
       history.replaceState({ radar: placeKey }, "", url);
     }
   } catch (e) { /* history unavailable: reading stands */ }
   deepLinkLastPlace = placeKey;
+  return pushed;
 }
 function parseDeepLink(search) {
   /* Bad-input v225: strict whole numbers only (3.5
@@ -22759,6 +22807,62 @@ function applyDeepLinkBoot() {
   return link.strongs;
 }
 window.addEventListener("popstate", () => {
+  /* Layered back v227: our own history consumption
+     (manual panel dismissal) lands here once and
+     changes nothing else. */
+  if (suppressPopstate > 0) {
+    suppressPopstate -= 1;
+    deepLinkLastPlace = bookIdx + "." + chapter + "." +
+      anchorVerse + "." + currentDiveStrongs();
+    return;
+  }
+  /* Back closes the topmost surface first and
+     restores the entry it consumed, so the next
+     back truly leaves. Order: seed popup (one
+     level), picker, Settings, panel, Guide. */
+  const restoreEntry = () => {
+    try {
+      history.pushState({ radarLayer: "restore" }, "",
+        deepLinkUrl(bookIdx, chapter, anchorVerse,
+          currentDiveStrongs()));
+      deepLinkLastPlace = bookIdx + "." + chapter + "." +
+        anchorVerse + "." + currentDiveStrongs();
+    } catch (e) { /* history unavailable */ }
+  };
+  if (typeof seedPopupState !== "undefined" &&
+      seedPopupState) {
+    closeSeedPopup();
+    restoreEntry();
+    return;
+  }
+  if (!els.pickerPanel.classList.contains("hidden")) {
+    closePicker();
+    restoreEntry();
+    return;
+  }
+  if (!els.aaPopover.classList.contains("hidden")) {
+    setAaOpen(false);
+    if (els.aaBtn.focus) els.aaBtn.focus();
+    restoreEntry();
+    return;
+  }
+  if (!els.panel.classList.contains("hidden")) {
+    const linkNow = parseDeepLink(location.search);
+    const sameDive = !linkNow.strongs ||
+      linkNow.strongs === currentDiveStrongs();
+    if (sameDive) {
+      closeSheetKeepPlace(null, true);
+      return;
+    }
+    /* A different dive in history (branch/forward)
+       falls through to the link handling below. */
+  }
+  if (!$("view-howto").classList.contains("hidden") &&
+      helpReturnActive) {
+    els.returnBtn.click();
+    restoreEntry();
+    return;
+  }
   const link = parseDeepLink(location.search);
   deepLinkSuppress = true;
   try {
