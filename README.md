@@ -2928,6 +2928,21 @@ Library live in the household version.
     Original cards/questions remain the source of
     truth in hidden bodies. No new files; Download
     All stays 126.
+170ah. Guide walk seed v217 (Dec 25, 2026; Joshua,
+    ~12:59 PM screenshot: "Can this get simplified
+    and possibly pilled"): the tall Guide walk card
+    — long title, long instruction, Start / Replay /
+    other-walk pills — folds into one Word Walks
+    seed pill breaking open into the shared centered
+    popup. One short line inside, then compact
+    choice pills: current mode first as the filled
+    Start primary, the other walks naming their mode
+    switch honestly, Replay first chapter last.
+    Completed badges ride the seed status and each
+    choice status line. Choosing closes the popup,
+    then the walk starts in the real app; detail
+    lives in the walk itself. No new files; Download
+    All stays 126.
 171. GitHub Pages live; test on a real phone
 172. Android wrapper (APK), signed, direct share
 

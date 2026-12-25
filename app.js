@@ -1,3 +1,17 @@
+/* Guide walk seed v217 (Joshua, Dec 25 2026,
+   ~12:59 PM screenshot: "Can this get simplified
+   and possibly pilled"): the tall Guide walk card
+   — long title, long instruction, Start / Replay /
+   other-walk pills — folds into one Word Walks
+   seed pill. It breaks open into the shared
+   centered popup: one short line, then compact
+   choice pills — current mode first as the filled
+   Start primary, the other walks naming their
+   mode switch honestly, Replay first chapter last.
+   Completed badges ride the seed status and each
+   choice's status line. Detail lives in the walk
+   itself; choosing closes the popup first, then
+   the walk starts in the real app as before. */
 /* Guide seeds v216 (Joshua, Dec 25
    2026, ~12:45 PM screenshot: "Word panel classroom
    need options"): Settings carries Starter unlocks
@@ -3345,7 +3359,7 @@ const els = {};
  "checkinLines","checkinIntro","journalModeNote","journalModeCheckin",
  "journalTextLabel","journalRefHelp","journalSave","studyDashboard","studySubHead",
  "studySubTitle","studyBackBtn",
- "checkinBridgeBtn","checkinReturnLink","journalFilterClear","readWhisper","readWhisperDismiss","readWhisperWord","readWhisperWalk","firstChapterCoach","firstChapterText","firstChapterAction","firstChapterSkip","firstChapterReplay","walkCoach","walkCoachText","walkCoachAction","walkExit","walkStart",
+ "checkinBridgeBtn","checkinReturnLink","journalFilterClear","readWhisper","readWhisperDismiss","readWhisperWord","readWhisperWalk","firstChapterCoach","firstChapterText","firstChapterAction","firstChapterSkip","walkCoach","walkCoachText","walkCoachAction","walkExit",
  "foundationsList","foundationsDetail","lemmaBody","topicsList",
  "journalFilter","journalFilterStatus","chapterNote","chapterNoteLabel","chapterNoteStarters","journalStarters",
  "chapterNoteText","chapterNoteSave","chapterNoteStatus","chapterNoteRef",
@@ -3354,8 +3368,7 @@ const els = {};
  "journalPromptDismiss","journalVoice","journalVoiceStatus",
  "journalPromptToggle","diveModeKid","diveModeLight","diveModeHeavy",
  "diveModeNote","classroomStarterBtn","classroomOpenBtn","classroomNote",
- "walkKicker",
- "walkTitle","walkDesc","walkOther","walkBadge","kidReadStory",
+ "guideWalkSeed","walkSeedStatus","guideWalkBody","walkChoices","kidReadStory",
  "listenBar","listenToggle","listenStop",
  "listenSpeed","listenNext","listenDismiss","listenStatus","listenStopAfter",
  "easySwitch","easyNote",
@@ -3610,10 +3623,6 @@ function setupFirstChapter() {
       paintFirstChapter();
       pulseCreated();
     });
-  if (els.firstChapterReplay) {
-    els.firstChapterReplay.addEventListener("click",
-      () => startFirstChapter(true));
-  }
   if (!firstChapter) {
     if (deepLinkLanding || deepLinkSessionOpen) {
       /* Link arrival: first chapter rests this
@@ -4833,7 +4842,8 @@ function studyPopupChoice(title, detail, state, action, selected, opts) {
   const btn = document.createElement("button");
   btn.type = "button";
   btn.className = "study-popup-choice" +
-    (selected ? " selected" : "");
+    (selected ? " selected" : "") +
+    (opts.primary ? " primary" : "");
   const strong = document.createElement("strong");
   strong.textContent = (selected ? "✓ " : "") + title;
   btn.appendChild(strong);
@@ -4849,7 +4859,9 @@ function studyPopupChoice(title, detail, state, action, selected, opts) {
   }
   btn.setAttribute("aria-label",
     [title, state].filter(Boolean).join(". ") + ".");
-  if (selected) btn.setAttribute("aria-current", "true");
+  if (selected || opts.primary) {
+    btn.setAttribute("aria-current", "true");
+  }
   if (opts.preview) {
     btn.setAttribute("aria-haspopup", "dialog");
     btn.setAttribute("aria-controls", "seedPopup");
@@ -6878,6 +6890,8 @@ function setupHowtoFolds() {
 const WALK_DEFS = {
   kid: {
     title: "Kid Walk — Story, Treasure, Listen",
+    shortName: "Kid walk",
+    stepsShort: "Story · Bible · Treasure · Listen",
     desc: "Start in <strong>Genesis 6:1</strong>. Tap " +
       "<strong>Read story</strong>, then " +
       "<strong>Read it in the Bible</strong>, dig the " +
@@ -6893,11 +6907,13 @@ const WALK_DEFS = {
       2: "Step 2 of 4 — Tap Read it in the Bible on the story card, and see the true words in Genesis.",
       3: "Step 3 of 4 — Tap Study below, then Dig into the Word Treasure word.",
       4: "Step 4 of 4 — Tap ▶ Listen, in the What it means box, and hear the chapter read aloud.",
-      5: "Walk complete ✓ Story, Bible, treasure, listen. Your ✓ Completed badge stands in How to Use. Close brings you back to your exact place in reading, and every ? in the panel will teach its part whenever you tap it."
+      5: "Walk complete ✓ Story, Bible, treasure, listen. Your ✓ Completed badge stands on the Word Walks pill in the Guide. Close brings you back to your exact place in reading, and every ? in the panel will teach its part whenever you tap it."
     }
   },
   light: {
     title: "Word Walk — Word, Original Word, Related Verses, Save",
+    shortName: "Guided walk",
+    stepsShort: "Word · Root · Branch · Save",
     desc: "Tap <strong>created</strong> in Genesis 1:1. " +
       "The panel opens full screen, verse pinned at " +
       "the top — <strong>◎ On your radar</strong> — " +
@@ -6913,11 +6929,13 @@ const WALK_DEFS = {
       2: "Step 2 of 4 — Tap Root — original word in the path up top. It opens the original-word drawer, where the word came from. Any ? explains its part in place.",
       3: "Step 3 of 4 — Tap Branch — related verses in the path up top. It opens related verses, where the word travels.",
       4: "Step 4 of 4 — Tap Save to Journal, pinned at the foot of the panel. Saving keeps this word in Saved words on Study.",
-      5: "Walk complete ✓ Word, original word, related verses, save. Your ✓ Completed badge stands in How to Use. Swipe the panel left or right to step word to word; Close returns you to your exact place in reading."
+      5: "Walk complete ✓ Word, original word, related verses, save. Your ✓ Completed badge stands on the Word Walks pill in the Guide. Swipe the panel left or right to step word to word; Close returns you to your exact place in reading."
     }
   },
   heavy: {
     title: "Reference Walk — Lexicon and the ? Lesson",
+    shortName: "Reference walk",
+    stepsShort: "devotion · BDB senses · ? lesson",
     desc: "Start in <strong>Exodus 34:6</strong>. Tap " +
       "<strong>devotion</strong> — “loving devotion” in " +
       "the BSB, steadfast love in other translations — " +
@@ -6934,7 +6952,7 @@ const WALK_DEFS = {
       2: "Step 2 of 4 — Open the Senses — BDB (1906) pill. Brown-Driver-Briggs (BDB) is the dictionary here; no Gesenius piece for H2617 is built into the app, so none is claimed. Labeled background, never Scripture.",
       3: "Step 3 of 4 — Close the popup with ✕, up top on the right. Your place in the panel is kept.",
       4: "Step 4 of 4 — Tap a ? lesson mark, small circle on the left. It explains its part right where it stands — that is the lesson.",
-      5: "Walk complete ✓ Dictionary opened, popup closed, ? lesson learned. Your ✓ Completed badge stands in How to Use. Close returns you to your exact place in reading; depth is chosen in Settings, so the panel itself stays quiet."
+      5: "Walk complete ✓ Dictionary opened, popup closed, ? lesson learned. Your ✓ Completed badge stands on the Word Walks pill in the Guide. Close returns you to your exact place in reading; depth is chosen in Settings, so the panel itself stays quiet."
     }
   }
 };
@@ -7022,40 +7040,56 @@ function exitWalk() {
    current mode's walk offered, other two quiet beneath.
    Called from applyDiveMode, so Settings, Help, and
    the card always agree. */
+function openGuideWalkSeed() {
+  const seed = els.guideWalkSeed;
+  const body = els.guideWalkBody;
+  if (!seed || !body) return false;
+  paintHelpModes();
+  seed.setAttribute("aria-expanded", "true");
+  seed.classList.add("open");
+  const ok = openSeedPopup(seed, body,
+    "Word Walks — choose one", () => {
+      seed.setAttribute("aria-expanded", "false");
+      seed.classList.remove("open");
+    });
+  if (!ok) {
+    seed.setAttribute("aria-expanded", "false");
+    seed.classList.remove("open");
+  }
+  return ok;
+}
 function paintHelpModes() {
-  const def = WALK_DEFS[diveMode];
-  if (!def) return;
-  if (els.walkKicker) els.walkKicker.textContent =
-    "Walk — " + MODE_LABELS[diveMode] + " mode";
-  if (els.walkTitle) els.walkTitle.textContent = def.title;
-  if (els.walkDesc) els.walkDesc.innerHTML = def.desc;
-  if (els.walkStart) els.walkStart.textContent = def.start;
   const badges = walkBadges();
-  if (els.walkBadge) {
-    els.walkBadge.textContent = badges[diveMode]
-      ? "✓ Completed — walk it again anytime" : "";
-    els.walkBadge.classList.toggle("hidden", !badges[diveMode]);
+  if (els.walkSeedStatus) {
+    els.walkSeedStatus.textContent =
+      MODE_LABELS[diveMode] + " \u00b7 4 steps" +
+      (badges[diveMode] ? " \u00b7 \u2713 completed" : "");
   }
-  if (els.walkOther) {
-    els.walkOther.innerHTML = "";
-    ["kid", "light", "heavy"]
-      .filter(mode => mode !== diveMode)
-      .forEach(mode => {
-        const b = document.createElement("button");
-        b.type = "button";
-        b.className = "btn";
-        b.dataset.walkMode = mode;
-        b.textContent = WALK_DEFS[mode].title +
-          (badges[mode] ? " ✓ Completed" : "") +
-          " — switch to " +
-          MODE_LABELS[mode] + " and start";
-        b.setAttribute("aria-label",
-          "Switch deep dive mode to " + MODE_LABELS[mode] +
-          " and start its guided walk");
-        b.addEventListener("click", () => startWalk(mode));
-        els.walkOther.appendChild(b);
-      });
-  }
+  if (!els.walkChoices) return;
+  els.walkChoices.innerHTML = "";
+  /* Current mode first, filled Start primary; the
+     other walks name their mode switch in the
+     status line before the tap — never a surprise.
+     Choosing closes the popup first (the shared
+     choice road), then the walk starts. */
+  [diveMode, ...["kid", "light", "heavy"]
+    .filter(mode => mode !== diveMode)]
+    .forEach(mode => {
+      const def = WALK_DEFS[mode];
+      const current = mode === diveMode;
+      const state = def.stepsShort +
+        (current ? " \u00b7 current mode"
+          : " \u00b7 switches to " + MODE_LABELS[mode]) +
+        (badges[mode] ? " \u00b7 \u2713 completed" : "");
+      els.walkChoices.appendChild(studyPopupChoice(
+        (current ? "Start " : "") + def.shortName,
+        null, state, () => startWalk(mode), false,
+        current ? { primary: true } : undefined));
+    });
+  els.walkChoices.appendChild(studyPopupChoice(
+    "Replay first chapter", null,
+    "30 seconds \u00b7 tap a word, save it",
+    () => startFirstChapter(true), false));
 }
 function startWalk(mode) {
   if (firstChapterActive() || firstChapterDoneShowing) {
@@ -7085,9 +7119,9 @@ function startWalk(mode) {
   applyWalkTarget();
 }
 function setupGuidedWalk() {
-  if (els.walkStart) {
-    els.walkStart.addEventListener("click", () =>
-      startWalk(diveMode));
+  if (els.guideWalkSeed) {
+    els.guideWalkSeed.addEventListener("click",
+      openGuideWalkSeed);
   }
   if (els.walkExit) els.walkExit.addEventListener("click", exitWalk);
   if (els.walkCoachAction) {
@@ -21642,7 +21676,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-guide-seeds-v216";
+const OFFLINE_CACHE = "radar-guide-walk-seed-v217";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
@@ -22241,8 +22275,8 @@ window.addEventListener("popstate", () => {
    answers. Hash anchors (#guide-offline) sit
    beside verse query links without conflict. */
 /* Guide seeds v216 (Joshua, Dec 25 2026, ~12:51 PM):
-   same treatment as Settings. Easy switch and walks
-   stay on top; Quick reference, Keyboard shortcuts,
+   same treatment as Settings. Easy switch and the
+   Word Walks seed (v217) stay on top; Quick reference, Keyboard shortcuts,
    and the three question groups are seed pills
    breaking open into centered popups. Inside, each
    card/question is a choice pill opening one nested

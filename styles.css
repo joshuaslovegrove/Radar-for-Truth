@@ -4626,3 +4626,19 @@ html[data-easy="on"] .settings-seeds{gap:12px}
 .guide-answer-body p{line-height:1.6}
 .guide-easy-row{border-radius:24px}
 html[data-easy="on"] .guide-search-results{gap:12px}
+
+/* Guide walk seed v217: one full-width Word Walks
+   seed on top of the Guide; choices inside reuse
+   the compact study-popup-choice family, current
+   mode filled primary. */
+.guide-walk-seeds{grid-template-columns:1fr; margin-top:10px}
+.guide-walk-seed{min-height:64px}
+html[data-easy="on"] .guide-walk-seed{min-height:76px}
+.study-popup-choice.primary{
+  background:var(--accent); color:var(--accent-text);
+  border-color:var(--accent);
+}
+.study-popup-choice.primary span,
+.study-popup-choice.primary .study-popup-state{
+  color:var(--accent-text);
+}

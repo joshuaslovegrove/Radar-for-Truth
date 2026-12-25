@@ -389,7 +389,7 @@
           only — context gives the meaning; debated roots are
           omitted or marked uncertain.</p>
       </div>
-        <p class="aa-version">Radar for Truth — Guide seeds v216</p>
+        <p class="aa-version">Radar for Truth — Guide walk seed v217</p>
       </div>
       </div>
     </div>
@@ -1103,33 +1103,24 @@
         <button class="btn help-settings-link" type="button"
           data-settings-link="classroom">Word Panel classroom — open in Settings →</button>
       </div>
-      <div class="walk-card">
-        <p class="walk-kicker" id="walkKicker">Walk — Guided mode</p>
-        <h3 id="walkTitle">Word Walk — Word, Original Word, Related Verses, Save</h3>
-        <p class="try-line" id="walkDesc">Tap <strong>created</strong>.
-          The panel opens full screen, verse
-          pinned at the top — <strong>◎ On your radar</strong> —
-          then tap <strong>Root — original word</strong>,
-          <strong>Branch — related verses</strong>, and
-          <strong>Save to Journal</strong>.
-          You learn the panel inside the panel: every
-          <strong>?</strong> explains its part. Exit anytime;
-          your place is restored.</p>
-        <p id="walkBadge" class="walk-badge hidden" role="status"></p>
-        <button id="walkStart" class="btn primary try-btn" type="button">Start the Guided walk</button>
-        <button id="firstChapterReplay" class="btn try-btn" type="button"
-          aria-label="Replay the 30-second first chapter: tap a word, open the original word, save it">Replay the 30-second first chapter</button>
-        <!-- Functionality v74 (Joshua, Dec 24 2026, 12:14 PM
-             visual-order catch): the explanation stands as
-             a divided subheading directly above the walk
-             buttons — heading, explanation, buttons, then
-             Quick reference, exact. -->
-        <h4 class="walk-other-label">Other walks — tapping one switches mode and starts it:</h4>
-        <div id="walkOther" class="walk-other"></div>
+      <!-- Guide walk seed v217 (Joshua, Dec 25 2026,
+           ~12:59 PM screenshot): the tall walk card
+           folds into one Word Walks seed pill breaking
+           open into a popup — compact walk choices,
+           current mode Start primary, completed badges
+           on the status lines, Replay last. -->
+      <div class="settings-seeds guide-walk-seeds" role="group"
+        aria-label="Guided walks">
+        <button id="guideWalkSeed" class="settings-seed-pill guide-seed-pill guide-walk-seed" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="seedPopup"><strong>Word Walks</strong><span id="walkSeedStatus">Guided · 4 steps</span></button>
+      </div>
+      <div id="guideWalkBody" class="guide-popup-body hidden">
+        <p class="study-popup-intro">Four short steps each. Exit anytime; your place is restored.</p>
+        <div id="walkChoices" class="study-popup-choices guide-choices" role="group" aria-label="Choose a walk"></div>
       </div>
       <!-- Guide seeds v216 (Joshua, Dec 25 2026,
            ~12:51 PM): same treatment as Settings.
-           Easy switch and walks stay on top; Quick
+           Easy switch and the Word Walks seed stay
+           on top; Quick
            reference, shortcuts, and the three question
            groups stand as seed pills breaking open
            into centered popups, choices inside, one
