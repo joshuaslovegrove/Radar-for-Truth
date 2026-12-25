@@ -4039,6 +4039,45 @@ select:focus-visible, textarea:focus-visible,
   background:var(--accent); color:var(--accent-text);
   font-weight:bold; text-decoration:none; white-space:nowrap}
 .trail-return-pill[hidden]{display:none}
+/* Kid focus guard v245: Trail Kid arrival rests
+   wandering roads this visit; verse, chapter
+   Prev/Listen/Next, story, word taps, Back pill
+   stay. Hidden, never removed — grown-up exit
+   restores all. */
+body.trail-focus .tabs,
+body.trail-focus #helpBtn,
+body.trail-focus .aa-wrap,
+body.trail-focus #placePillBtn,
+body.trail-focus .offline-pill-row,
+body.trail-focus #chapterNote,
+body.trail-focus .guide-tab-pill,
+body.trail-focus #continueCard,
+body.trail-focus .chapter-bridge,
+body.trail-focus #backupPrompt,
+body.trail-focus .overview-fold,
+body.trail-focus #marksLegend,
+body.trail-focus #kidFindIt,
+body.trail-focus #portionBar,
+body.trail-focus #readWhisper,
+body.trail-focus #firstChapterCoach,
+body.trail-focus .panel-foot-row:not(.panel-foot-row-step),
+body.trail-focus .compare-btn,
+body.trail-focus .seed-pill-fruit{display:none !important}
+body.trail-focus{padding-bottom:0}
+body.trail-focus .deep-link-hint{flex-wrap:wrap}
+.grown-up-exit-pill{display:inline-flex; align-items:center;
+  min-height:48px; padding:8px 14px; border-radius:999px;
+  border:1px solid var(--border); background:transparent;
+  color:var(--muted); font:inherit; font-size:.9em;
+  cursor:pointer; touch-action:none; user-select:none;
+  -webkit-user-select:none}
+.grown-up-exit-pill[hidden]{display:none}
+.grown-up-exit-pill.holding{border-color:var(--accent);
+  color:var(--text)}
+.grown-up-confirm{display:inline-flex; align-items:center;
+  flex-wrap:wrap; gap:8px}
+.grown-up-confirm[hidden]{display:none}
+.grown-up-confirm .btn{min-height:48px}
 html[data-easy="on"] .deep-link-hint{font-size:1em; line-height:1.6}
 
 /* Trust + first actions v192: one quiet trust line

@@ -1,3 +1,17 @@
+/* Kid focus guard v245 (Joshua, Dec 25 2026,
+   ~4:31 PM: keep kids from wandering off in
+   Radar, keep them focused): a Trail arrival
+   in Kid mode rests the wandering roads for
+   this visit — tabs, Guide, Settings, book
+   picker, offline pill, chapter note, panel
+   Save/Share/Copy/Compare/Tell. Verse, chapter
+   Prev/Listen/Next, story, word taps, and the
+   Back to Adventure Trail pill stay. Scripture
+   is never trapped: chapter roads stay open,
+   and a grown-up exit (hold the pill, then
+   confirm) lifts the guard for the visit.
+   Session-only; saved mode unchanged.
+   Download All stays 126. */
 /* Trail return road v244 (Joshua, Dec 25 2026,
    ~4:28 PM): Verse opened Radar with no way
    back. Trail links now carry from=trail and
@@ -3635,6 +3649,13 @@ let sessionDiveMode = "";
    from=trail; milestone is the exact Trail stop
    to return to ("" when none named). */
 let trailReturn = null;
+/* Kid focus guard v245: true only for a Trail
+   arrival in Kid mode, this visit only. Never
+   stored; a grown-up exit or leaving by the
+   Back pill ends it. */
+let trailFocus = false;
+let grownUpHoldTimer = null;
+let grownUpArmed = false;
 /* Easy reading v96 (Joshua, Dec 24 2026, 2:35 PM): one
    switch for older readers. Off is the app unchanged.
    On: text floor raised and cap lifted (applyFont),
@@ -3705,6 +3726,7 @@ const els = {};
  "easySwitch","easyNote",
  "questionSwitch","questionNote",
  
+ "deepLinkGrownUpExit","deepLinkGrownUpConfirm",
  "printChapterBtn","printFooter","listenMini","listenMiniToggle","listenMiniBack","listenMiniSpeed","listenMiniRef","backupPrompt","backupPromptText","backupPromptExport","backupPromptDismiss"
 ].forEach(id => { els[id] = $(id); });
 
@@ -4890,6 +4912,7 @@ $("fontDown").addEventListener("click", () => { fontScale -= 0.1; applyFont(); }
    it. Closes on ✕, outside tap, Escape, or a tab change.
    The header never auto-hides while it is open. */
 function setAaOpen(open) {
+  if (open && trailFocus) open = false;
   if (open && typeof paintSettingsSeeds === "function") {
     paintSettingsSeeds();
   }
@@ -4917,6 +4940,7 @@ let helpReturnActive = false;
    shows after that check-in saves, and nowhere else. */
 let checkinFromDoctrine = false;
 function openHelp() {
+  if (trailFocus) return;
   /* Mid-walk, Help exits the walk: place restored, How
      to Use shown — the walk's own road home. */
   if (walk) { exitWalk(); return; }
@@ -6555,6 +6579,7 @@ function finishGuidedTrail(trail) {
 }
 
 function showView(view, keepReturn) {
+  if (trailFocus && view !== "read") view = "read";
   if (typeof paintContinuity === "function") {
     try { paintContinuity(); } catch (e) {}
   }
@@ -7746,6 +7771,7 @@ function closePicker(restorePlace) {
   }
 }
 function openPicker(keepScroll) {
+  if (trailFocus) return;
   const wasHidden =
     els.pickerPanel.classList.contains("hidden");
   if (wasHidden) {
@@ -23276,6 +23302,12 @@ function paintDeepLinkNote() {
   /* Dismissing the note never hides the return
      pill — the road back stands while the
      Trail visit stands. */
+  const exit = document.getElementById(
+    "deepLinkGrownUpExit");
+  if (exit) exit.hidden = !trailFocus;
+  const confirm = document.getElementById(
+    "deepLinkGrownUpConfirm");
+  if (confirm && !trailFocus) confirm.hidden = true;
   const showNote = !!deepLinkNote &&
     !deepLinkHintDismissed;
   const show = showNote || !!trailReturn;
@@ -23283,6 +23315,98 @@ function paintDeepLinkNote() {
   hint.hidden = !show;
   text.hidden = !showNote;
   if (showNote) text.textContent = deepLinkNote;
+}
+/* Kid focus guard v245: paint + grown-up exit.
+   Hold the exit pill about two seconds (or
+   press and hold Enter/Space), then confirm —
+   a plain two-step a tapping child is unlikely
+   to finish, a grown-up can. No PIN, no trap:
+   Back to Adventure Trail always stands, and
+   chapter Prev/Listen/Next never rest. */
+function paintTrailFocus() {
+  document.body.classList.toggle(
+    "trail-focus", trailFocus);
+  if (trailFocus) {
+    setAaOpen(false);
+    if (!els.pickerPanel.classList.contains("hidden"))
+      closePicker(false);
+    const read = $("view-read");
+    if (read && read.classList.contains("hidden"))
+      showView("read");
+  }
+  paintDeepLinkNote();
+}
+function liftTrailFocus() {
+  trailFocus = false;
+  grownUpArmed = false;
+  const confirm = document.getElementById(
+    "deepLinkGrownUpConfirm");
+  if (confirm) confirm.hidden = true;
+  paintTrailFocus();
+  deepLinkNote = "Focus guard lifted for this " +
+    "visit — everything stands open. " +
+    "Back to Adventure Trail still returns " +
+    "to your milestone.";
+  deepLinkHintDismissed = false;
+  paintDeepLinkNote();
+}
+function setupGrownUpExit() {
+  const exit = document.getElementById(
+    "deepLinkGrownUpExit");
+  const confirm = document.getElementById(
+    "deepLinkGrownUpConfirm");
+  const yes = document.getElementById(
+    "deepLinkGrownUpYes");
+  const no = document.getElementById(
+    "deepLinkGrownUpNo");
+  if (!exit || exit.dataset.wired) return;
+  exit.dataset.wired = "1";
+  const arm = () => {
+    grownUpArmed = true;
+    if (confirm) confirm.hidden = false;
+    if (yes && yes.focus) yes.focus();
+  };
+  const start = e => {
+    if (!trailFocus) return;
+    if (e && e.type === "keydown" && e.repeat) return;
+    clearTimeout(grownUpHoldTimer);
+    exit.classList.add("holding");
+    grownUpHoldTimer = setTimeout(() => {
+      exit.classList.remove("holding");
+      arm();
+    }, 1800);
+  };
+  const stop = () => {
+    clearTimeout(grownUpHoldTimer);
+    exit.classList.remove("holding");
+  };
+  exit.addEventListener("pointerdown", start);
+  exit.addEventListener("pointerup", stop);
+  exit.addEventListener("pointerleave", stop);
+  exit.addEventListener("pointercancel", stop);
+  exit.addEventListener("keydown", e => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault(); start(e);
+    }
+  });
+  exit.addEventListener("keyup", stop);
+  exit.addEventListener("click", e => {
+    e.preventDefault();
+    if (!grownUpArmed && confirm) {
+      deepLinkNote = "Grown-ups: hold that pill " +
+        "about two seconds to lift the focus " +
+        "guard. Kids: tap a word, listen, or " +
+        "head Back to Adventure Trail.";
+      deepLinkHintDismissed = false;
+      paintDeepLinkNote();
+    }
+  });
+  if (yes) yes.addEventListener("click", liftTrailFocus);
+  if (no) no.addEventListener("click", () => {
+    grownUpArmed = false;
+    if (confirm) confirm.hidden = true;
+    if (exit.focus) exit.focus();
+  });
 }
 function setupDeepLinkHint() {
   const dismiss = document.getElementById(
@@ -23293,6 +23417,7 @@ function setupDeepLinkHint() {
     deepLinkHintDismissed = true;
     paintDeepLinkNote();
   });
+  setupGrownUpExit();
 }
 function deepLinkHintText(link) {
   const language = link.strongs
@@ -23310,6 +23435,12 @@ function deepLinkHintText(link) {
       ? " Back to Adventure Trail pill returns" +
         " to your milestone."
       : "") +
+    (link.fromTrail && link.mode === "kid"
+      ? " Focus guard on for this visit: verse," +
+        " story, Listen, and word taps stay;" +
+        " other roads rest. Grown-ups can hold" +
+        " the exit pill to lift it."
+      : "") +
     (deepLinkSessionOpen
       ? " Everything stands open for this visit."
       : "");
@@ -23323,6 +23454,8 @@ function applyDeepLinkBoot() {
   }
   if (link.fromTrail)
     trailReturn = { milestone: link.milestone };
+  trailFocus = !!(link.fromTrail &&
+    link.mode === "kid");
   if ((link.bookIdx >= 0 || link.strongs) &&
       classroomActive() && !classroom.openEverything) {
     deepLinkSessionOpen = true;
@@ -23425,6 +23558,9 @@ window.addEventListener("popstate", () => {
     }
     trailReturn = link.fromTrail
       ? { milestone: link.milestone } : null;
+    trailFocus = !!(link.fromTrail &&
+      link.mode === "kid");
+    grownUpArmed = false;
     deepLinkLanding = link.bookIdx >= 0 ||
       !!link.strongs || !!link.mode;
     if (deepLinkLanding) {
@@ -23451,7 +23587,7 @@ window.addEventListener("popstate", () => {
     } else {
       deepLinkNote = "";
     }
-    paintDeepLinkNote();
+    paintTrailFocus();
     paintReadWhisper();
     paintFirstChapter();
     if (link.bookIdx >= 0) {
@@ -23922,6 +24058,7 @@ document.addEventListener("keydown", e => {
   }
   if (typing) return;
   if (e.key === "?") {
+    if (trailFocus) return;
     e.preventDefault();
     if (typeof openGuideAnchor === "function") {
       openGuideAnchor("guide-shortcuts");
@@ -23931,6 +24068,7 @@ document.addEventListener("keydown", e => {
     return;
   }
   if (e.key === "/") {
+    if (trailFocus) return;
     e.preventDefault();
     if (!els.panel.classList.contains("hidden")) {
       closeSheetKeepPlace();
@@ -23977,7 +24115,7 @@ applyDiveMode();
 updatePickerLabels();
 goTo(bookIdx, chapter, anchorVerse,
   highlight ? { highlight } : {});
-paintDeepLinkNote();
+paintTrailFocus();
 setTimeout(paintDeepLinkNote, 700);
 if (bootStrongs) {
   setTimeout(() => openDeepLinkDive(bootStrongs), 600);

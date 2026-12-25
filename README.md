@@ -3321,6 +3321,19 @@ Library live in the household version.
     ways, history back as fallback, dismissing
     the note never hides the return pill.
     Download All stays 126.
+170bj. Kid focus guard v245 (Dec 25, 2026;
+    Joshua: keep kids from wandering off in
+    Radar, keep them focused): a Trail arrival
+    in Kid mode rests the wandering roads for
+    this visit — tabs (Search/Study/Journal),
+    Guide, Settings, book picker, offline pill,
+    chapter note, backup prompt. Verse, chapter
+    Prev/Listen/Next, story, word taps, and the
+    Back to Adventure Trail pill stay; Scripture
+    is never trapped. Grown-ups hold the exit
+    pill about two seconds, then confirm, to
+    lift the guard for the visit. Session-only;
+    saved mode unchanged. Download All stays 126.
 171. GitHub Pages live; test on a real phone
 172. Android wrapper (APK), signed, direct share
 

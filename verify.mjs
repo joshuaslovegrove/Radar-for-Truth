@@ -403,6 +403,19 @@ check("Trail return road",
   "from=trail&milestone=N landing carries Back " +
   "to Adventure Trail pill to exact milestone");
 
+/* v245: Kid focus guard — Trail Kid arrival
+   rests wandering roads, grown-up hold exit. */
+check("Kid focus guard",
+  appJs.includes("trailFocus") &&
+    appJs.includes("paintTrailFocus") &&
+    appJs.includes("liftTrailFocus") &&
+    appJs.includes("Focus guard on for this visit") &&
+    idxHtml.includes("deepLinkGrownUpExit") &&
+    idxHtml.includes("hold to exit focus"),
+  "from=trail&mode=kid rests tabs/Guide/Settings/" +
+  "picker; verse/story/Listen/word taps/Back stay; " +
+  "grown-up hold+confirm lifts it, session-only");
+
 /* Optional verse-by-verse diff against fresh bsb.txt. */
 const bsbPath = process.argv[2];
 if (bsbPath) {
