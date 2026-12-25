@@ -2642,6 +2642,10 @@ Library live in the household version.
     Read / Listen / Tap a word merged into the
     first-chapter coach. No new files; Download
     All stays 126.
+170j. Backup prompts v193 (Dec 25, 2026; audit):
+    first Save asks once, then 10 entries or
+    7 days; Journal header says Never backed up.
+    One shared prompt. No new files; 126 stay.
 171. GitHub Pages live; test on a real phone
 172. Android wrapper (APK), signed, direct share
 

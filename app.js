@@ -1,3 +1,7 @@
+/* Backup prompts v193 (Meta AI audit): first
+   Save asks once; then 10 entries or 7 days;
+   Journal header names Never backed up. One
+   shared prompt, merged with v174. */
 /* Trust + first actions v192 (Meta AI audit,
    Dec 25 2026): exact trust line under the title;
    new visitor sees Read / Listen / Tap a word
@@ -2090,7 +2094,7 @@ function journalEntriesRaw() {
 }
 function lastBackupText() {
   const s = backupSafetyState();
-  if (!s.lastExportAt) return "Last backup: never";
+  if (!s.lastExportAt) return "Never backed up";
   const days = Math.floor((Date.now() -
     Date.parse(s.lastExportAt)) / 86400000);
   if (days <= 0) return "Last backup: today";
@@ -2112,15 +2116,15 @@ function backupSafetyDue() {
   const s = backupSafetyState();
   const base = Math.max(s.entriesAtExport,
     s.dismissedAt ? s.entriesAtDismiss : 0);
-  if (count - base >= 5) return true;
+  if (count - base >= 10) return true;
   const now = Date.now();
   if (s.dismissedAt &&
-      now - Date.parse(s.dismissedAt) < 14 * 86400000) {
+      now - Date.parse(s.dismissedAt) < 7 * 86400000) {
     return false;
   }
   if (s.lastExportAt) {
     return now - Date.parse(s.lastExportAt) >=
-      14 * 86400000;
+      7 * 86400000;
   }
   /* Never exported: 14 days since the oldest
      meaningful entry was written. */
@@ -2137,7 +2141,7 @@ function backupSafetyDue() {
     }
   });
   return oldest !== null &&
-    now - oldest >= 14 * 86400000;
+    now - oldest >= 7 * 86400000;
 }
 function recordBackupExport() {
   const s = backupSafetyState();
@@ -2201,7 +2205,7 @@ function paintBackupNudge() {
   const n = savedNoteWordCount();
   const dismissedAt =
     store.get("backupNudgeDismissedAt", 0) || 0;
-  const show = n >= 5 && n - dismissedAt >= 5;
+  const show = n >= 10 && n - dismissedAt >= 10;
   if (show) {
     backupPromptMode = "nudge";
     box.classList.remove("hidden");
@@ -2225,6 +2229,10 @@ function noteWordSaved() {
       JSON.stringify(savedNoteWordCount() + 1));
   } catch (e) {}
   paintBackupNudge();
+  if (typeof maybeShowFirstBackupPrompt === "function") {
+    maybeShowFirstBackupPrompt("save",
+      meaningfulJournalCount(journalEntriesRaw()));
+  }
 }
 /* First-backup prompt v142: boot snapshot taken
    before this build writes anything, so an
@@ -2292,7 +2300,7 @@ function initFirstBackupPrompt() {
       shown: saved.shown === true
     };
   } else {
-    const pastMilestone = firstBackupBoot.entries >= 3 ||
+    const pastMilestone = firstBackupBoot.entries >= 1 ||
       firstBackupBoot.portions >= 1;
     const countersRest = firstBackupBoot.unbacked === 0 &&
       firstBackupBoot.savedWords === 0;
@@ -2336,7 +2344,11 @@ function maybeShowFirstBackupPrompt(reason, entryCount) {
   const state = initFirstBackupPrompt();
   if (state.done || state.shown) return false;
   if (typeof walk !== "undefined" && walk) return false;
-  if (reason === "journal" && entryCount < 3) return false;
+  if (typeof firstChapterActive === "function" &&
+      (firstChapterActive() || firstChapterDoneShowing)) {
+    return false;
+  }
+  if (reason === "journal" && entryCount < 1) return false;
   state.shown = true;
   saveFirstBackupPrompt();
   const n = savedNoteWordCount();
@@ -2363,20 +2375,10 @@ function maybeShowFirstBackupPrompt(reason, entryCount) {
       ".json backup to keep your reading and " +
       "notes safe, and store it somewhere " +
       "private. No rush."
-    : reason === "portion"
-    ? "Portion complete \u2014 well done. Export a " +
-      ".json backup when you're ready, so your " +
-      "progress and journal can travel with you " +
-      "to another device. The file is plain " +
-      "readable, so store it somewhere private, " +
-      "like the journal itself. No rush."
-    : "You've written " + entryCount +
-      " journal entries \u2014 a small garden is " +
-      "growing. Export a .json backup when " +
-      "you're ready, so it can travel with you " +
-      "to another device. The file is plain " +
-      "readable, so store it somewhere private, " +
-      "like the journal itself. No rush.";
+    : "Saved on this device. Export a backup? " +
+      "The .json file is plain readable, so store " +
+      "it somewhere private, like the journal " +
+      "itself. No rush.";
   firstBackupPromptVisible = true;
   backupPromptMode = "first";
   document.getElementById("backupPromptDismiss")
@@ -3317,6 +3319,10 @@ function endFirstChapter(restore) {
     goTo(back.bookIdx, back.chapter,
       back.anchorVerse, {});
     showView("read");
+  }
+  if (typeof maybeShowFirstBackupPrompt === "function") {
+    maybeShowFirstBackupPrompt("save",
+      meaningfulJournalCount(journalEntriesRaw()));
   }
 }
 function skipFirstChapter() {
@@ -20230,7 +20236,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-trust-first-actions-v192";
+const OFFLINE_CACHE = "radar-backup-prompts-v193";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
