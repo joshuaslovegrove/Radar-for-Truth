@@ -2831,6 +2831,15 @@ Library live in the household version.
     under the header while entries scroll, clear of
     the Guide pill and tab bar. No new files;
     Download All stays 126.
+170ab. Journal Save pill row + Guide clearance v211
+    (Dec 25, 2026; Joshua, ~12:23 PM screenshot):
+    Save stood off to the side alone; it now centers
+    as a primary pill in one uniform row with @verse,
+    + Current Verse, and Speak, wrapping calm. End
+    clearance exceeds the docked Guide pill height,
+    so the last line scrolls fully clear on Journal,
+    Search, and Study. No new files; Download All
+    stays 126.
 171. GitHub Pages live; test on a real phone
 172. Android wrapper (APK), signed, direct share
 

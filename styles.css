@@ -4379,3 +4379,35 @@ html[data-easy="on"] .journal-day{
 @media print{
   .journal-filter{position:static}
 }
+
+/* Journal Save pill row + Guide clearance v211
+   (Joshua, Dec 25 2026, ~12:23 PM screenshot):
+   Save centers as a primary pill with @verse,
+   + Current Verse, and Speak — one uniform row,
+   wrapping calm, never alone off to the side.
+   Chapter-note footer keeps its own layout. */
+.journal-save-row{justify-content:center}
+.journal-save-row .note-footer-left{
+  justify-content:center}
+.journal-save-row .btn{
+  border-radius:999px; padding-inline:20px}
+.journal-save-row .note-save-btn{margin-left:0}
+@media (max-width:430px){
+  .journal-save-row .btn{padding-inline:16px}
+}
+/* Guide clearance v211: the docked Guide pill is
+   sticky, so while scrolling it stands over the
+   content beneath it; end clearance must exceed
+   its height or the last line (filter chips, the
+   no-entries line) can never scroll clear of it.
+   v208 trimmed this to 32px — too little. */
+body:has(#view-study:not(.hidden)) footer,
+body:has(#view-search:not(.hidden)) footer,
+body:has(#view-journal:not(.hidden)) footer{
+  padding-bottom:104px;
+}
+html[data-easy="on"] body:has(#view-study:not(.hidden)) footer,
+html[data-easy="on"] body:has(#view-search:not(.hidden)) footer,
+html[data-easy="on"] body:has(#view-journal:not(.hidden)) footer{
+  padding-bottom:120px;
+}

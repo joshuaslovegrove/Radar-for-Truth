@@ -1,3 +1,12 @@
+/* Journal Save pill row + Guide clearance v211
+   (Joshua, Dec 25 2026, ~12:23 PM screenshot): Save
+   stood off to the side alone. It now centers as a
+   primary pill in one uniform row with @verse,
+   + Current Verse, and Speak, wrapping calm. The
+   Guide tab pill covered the filter/no-entries
+   line while scrolling; end clearance now exceeds
+   the docked pill height so the last line scrolls
+   fully clear on Journal, Search, and Study. */
 /* Journal day seeds + pinned filters v210 (Joshua,
    Dec 25 2026, ~12:22 PM: "Go ahead and do those.
    It will tighten it up a little"): entries group
@@ -21292,7 +21301,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-journal-day-seeds-v210";
+const OFFLINE_CACHE = "radar-journal-save-pill-v211";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
