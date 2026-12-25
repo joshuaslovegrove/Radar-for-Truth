@@ -720,7 +720,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-instant-trail-return-v249";
+const CACHE = "radar-verse-popup-return-v250";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
@@ -760,7 +760,7 @@ self.addEventListener("fetch", e => {
   const url = new URL(e.request.url);
   if (url.origin !== self.location.origin) return;
   if (e.request.mode === "navigate") {
-    /* Instant Trail return v249: serve the cached shell
+    /* Verse popup return v250: serve the cached shell
        instantly and refresh only the navigation behind it.
        Core assets below are cache-first with no background
        fetch storm — a dozen no-cache revalidations on every

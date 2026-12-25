@@ -437,7 +437,7 @@ check("Smooth Trail switch",
   idxHtml.includes("trail-focus") && idxHtml.includes("from") &&
   appJs.includes("paintDeepLinkNote(); /* v247") &&
   appJs.includes("onTrailVisit") &&
-  swJs.includes("radar-instant-trail-return-v249") &&
+  swJs.includes("radar-verse-popup-return-v250") &&
   swJs.includes("e.waitUntil(refresh") &&
   stylesCss.includes("scrollbar-gutter:stable") &&
   stylesCss.includes("body.trail-focus .deep-link-hint{min-height:132px}") &&
@@ -451,7 +451,7 @@ check("Still Trail landing",
   stylesCss.includes(".verse.flash.steady{animation:none}") &&
   !stylesCss.includes(".verse.flash{background:var(--highlight); border-radius:8px; padding") &&
   idxHtml.includes("Adventure-Bible-Trail-/") &&
-  swJs.includes("radar-instant-trail-return-v249"));
+  swJs.includes("radar-verse-popup-return-v250"));
 
 /* v249: instant Trail return — no fetch storm, tap feedback. */
 check("Instant Trail return",
@@ -459,7 +459,15 @@ check("Instant Trail return",
   !swJs.includes("isNetworkFirst(url) ||") &&
   appJs.includes("Returning to Trail…") &&
   appJs.includes("returnWired") &&
-  swJs.includes("radar-instant-trail-return-v249"));
+  swJs.includes("radar-verse-popup-return-v250"));
+
+/* v250: Verse popup rides the return URL. */
+check("Verse popup return road",
+  appJs.includes('out.popup = "verse"') &&
+  appJs.includes('"&popup=" + trailReturn.popup') &&
+  swJs.includes("radar-verse-popup-return-v250"),
+  "popup=verse survives Trail->Radar->Trail; " +
+  "Back pill returns ?milestone=N&popup=verse");
 
 /* Optional verse-by-verse diff against fresh bsb.txt. */
 const bsbPath = process.argv[2];

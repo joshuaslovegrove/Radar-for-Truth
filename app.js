@@ -23107,6 +23107,8 @@ function deepLinkUrl(b, c, v, strongs) {
     q.set("from", "trail");
     if (trailReturn.milestone !== "")
       q.set("milestone", String(trailReturn.milestone));
+    if (trailReturn.popup)
+      q.set("popup", trailReturn.popup);
   }
   return deepLinkBase() + "?" + q.toString();
 }
@@ -23190,7 +23192,7 @@ function parseDeepLink(search) {
   const out = { bookIdx: -1, chapter: 0, verse: 0,
     strongs: "", mode: "", invalid: false,
     any: false, problems: [], suggestion: -1,
-    fromTrail: false, milestone: "" };
+    fromTrail: false, milestone: "", popup: "" };
   const has = k => q.has(k);
   const bookRaw = (q.get("book") || "").trim();
   const chRaw = normalizeDigits(q.get("chapter") || "").trim();
@@ -23205,6 +23207,8 @@ function parseDeepLink(search) {
       q.get("milestone") || "").trim();
     if (/^\d+$/.test(ms))
       out.milestone = Math.min(9999, Number(ms));
+    if ((q.get("popup") || "").trim().toLowerCase() ===
+        "verse") out.popup = "verse";
   }
   if (has("mode")) {
     const mRaw = (q.get("mode") || "").trim()
@@ -23323,7 +23327,7 @@ function paintDeepLinkNote() {
   if (back && !back.dataset.returnWired) {
     back.dataset.returnWired = "1";
     back.addEventListener("click", () => {
-      /* Instant feedback v249: tap answers at once while
+      /* Instant feedback v249/v250: tap answers at once while
          Trail commits — no frozen dock, no double tap. */
       if (back.dataset.returning) return;
       back.dataset.returning = "1";
@@ -23337,7 +23341,9 @@ function paintDeepLinkNote() {
       back.href = "https://joshuaslovegrove." +
         "github.io/Adventure-Bible-Trail-/" +
         (trailReturn.milestone !== ""
-          ? "?milestone=" + trailReturn.milestone
+          ? "?milestone=" + trailReturn.milestone +
+            (trailReturn.popup
+              ? "&popup=" + trailReturn.popup : "")
           : "");
     }
   }
@@ -23509,7 +23515,8 @@ function applyDeepLinkBoot() {
     diveMode = link.mode;
   }
   if (link.fromTrail)
-    trailReturn = { milestone: link.milestone };
+    trailReturn = { milestone: link.milestone,
+      popup: link.popup || "" };
   trailFocus = !!(link.fromTrail &&
     link.mode === "kid");
   if ((link.bookIdx >= 0 || link.strongs) &&
@@ -23613,7 +23620,8 @@ window.addEventListener("popstate", () => {
       } else applyDiveMode();
     }
     trailReturn = link.fromTrail
-      ? { milestone: link.milestone } : null;
+      ? { milestone: link.milestone,
+          popup: link.popup || "" } : null;
     trailFocus = !!(link.fromTrail &&
       link.mode === "kid");
     grownUpArmed = false;
