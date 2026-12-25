@@ -3997,3 +3997,9 @@ select:focus-visible, textarea:focus-visible,
 .journal-filter-chips{display:flex;flex-wrap:wrap;gap:8px;
   justify-content:center;margin:6px 0}
 .journal-chip{min-height:48px;border-radius:999px}
+
+/* Word-by-word peek v188 */
+.word-by-word{flex-basis:100%;text-align:left;margin-top:8px}
+.wbw-list{display:flex;flex-direction:column;gap:6px}
+.wbw-row{padding:8px 10px;border:1px solid var(--border);border-radius:10px;line-height:1.5}
+.wbw-untraced{opacity:.85}

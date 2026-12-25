@@ -1,3 +1,10 @@
+/* Word-by-word peek v188 (Joshua screenshot,
+   Dec 25 2026, ~7:24 AM audit): single-verse
+   interlinear-style peek from data truly in
+   the app. Lemma index maps Strong's to verses
+   with NO per-verse original token order, so
+   rows stand in English (BSB) order and say so
+   plainly — original order never invented. */
 /* Dynamic title v187 (Joshua screenshot, Dec 25
    2026, ~7:24 AM audit): document.title follows
    place/verse/dive for tabs and bookmarks.
@@ -8554,6 +8561,53 @@ function openVersePill(v, numEl) {
   });
   /* Gentle engagement v84: native Share beside Copy,
      exact snippet format, clipboard fallback honest. */
+
+  mk("Word-by-word", "Word-by-word peek for " + ref, btn => {
+    let box = pill.querySelector(".word-by-word");
+    if (box) { box.remove(); btn.setAttribute("aria-expanded","false"); return; }
+    btn.setAttribute("aria-expanded","true");
+    box = document.createElement("div");
+    box.className = "word-by-word";
+    const note = document.createElement("p");
+    note.className = "note";
+    const untagged = (typeof untaggedPassageHere === "function" &&
+      bookIdx === b && chapter === c) ? untaggedPassageHere() : "";
+    note.textContent = untagged
+      ? "Tracing note: " + untagged + " carries no root tags in the app's data, so words below may stand untraced. Nothing is guessed."
+      : "English order, as the BSB prints it. The app's data does not carry the original Hebrew/Greek word order for a verse, so none is shown or invented. Each traced word names the original word it maps to and why.";
+    box.appendChild(note);
+    const text = verseTextAt(b, c, v) || "";
+    const list = document.createElement("div");
+    list.className = "wbw-list";
+    standaloneTokens(text).forEach(tok => {
+      const row = document.createElement("div");
+      row.className = "wbw-row";
+      const e = entryFor(tok, b);
+      const en = document.createElement("strong");
+      en.textContent = tok;
+      row.appendChild(en);
+      const detail = document.createElement("span");
+      if (e && e.strongs) {
+        const parts = e.orig ? e.orig.split(" ") : [];
+        const half = Math.floor(parts.length / 2);
+        const translit = half ? parts.slice(0, half).join(" ") : "";
+        const lemma = half ? parts.slice(half).join(" ") : (e.orig || "");
+        detail.textContent = " \u2192 " +
+          (lemma ? lemma + " " : "") +
+          (translit ? "(" + translit + ") " : "") +
+          e.strongs + " \u00b7 " +
+          (e.layer === "traced" ? "traced, STEPBible word matching" : "starter, hand-traced") +
+          (e.certainty ? " \u00b7 certainty: " + e.certainty : "");
+      } else {
+        detail.textContent = " \u2192 not yet traced \u2014 no meaning guessed";
+        row.classList.add("wbw-untraced");
+      }
+      row.appendChild(detail);
+      list.appendChild(row);
+    });
+    box.appendChild(list);
+    pill.appendChild(box);
+  });
   mk("Copy Link", "Copy link to " + ref, btn => {
     copyTextToClipboard(deepLinkUrl(b, c, v, "")).then(ok => {
       btn.textContent = ok ? "Link copied ✓" : "Copy failed";
@@ -20044,7 +20098,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-dynamic-title-v187";
+const OFFLINE_CACHE = "radar-word-by-word-v188";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

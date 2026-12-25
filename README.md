@@ -2605,6 +2605,16 @@ Library live in the household version.
     one page serves every link, so previews
     name the app, not the verse. No new files;
     Download All stays 126.
+170e. Word-by-word peek v188 (Dec 25, 2026;
+    audit): verse actions gain a single-verse
+    word map in English (BSB) order — each
+    traced word names its original word,
+    Strong's, layer, and certainty; untraced
+    words say so. The app's lemma data carries
+    no per-verse original token order, so the
+    peek says that plainly and invents none.
+    Untagged passages named in the peek.
+    No new files; Download All stays 126.
 171. GitHub Pages live; test on a real phone
 172. Android wrapper (APK), signed, direct share
 
