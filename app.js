@@ -1,3 +1,16 @@
+/* Count label + new sample v236 (Joshua pasted
+   Meta AI Dec 25 2026 ~2:43 PM): count named
+   English-form everywhere it stands — pill,
+   glance aria, meta explainer, compare card,
+   Guide/Sources — never lemma occurrences
+   (peri 19x is its English forms, not peri).
+   New plain-sense sample seed 20261226 drawn,
+   self-checked: generator keeps generally
+   clauses (22 entries), overrides for teeth
+   ivory, easier, acceptable, and name
+   etymologies Sirion/Jabneel/Gabbai/Misrephoth
+   labeled traditional/uncertain. Download
+   All stays 126. */
 /* Plain-sense audit v235 (Joshua pasted Meta AI
    Dec 25 2026 ~2:36 PM): regarding remapped to
    peri G4012, phroneo entry now regards; instructed
@@ -12688,7 +12701,7 @@ function compareColumn(title, snap) {
     const first = document.createElement("p");
     first.className = "compare-first";
     first.textContent = "★ First: " + refText(snap.first) +
-      (snap.count ? " · " +
+      (snap.count ? " · English forms " +
         Number(snap.count).toLocaleString("en-US") + "×" : "");
     col.appendChild(first);
   }
@@ -15228,7 +15241,31 @@ const PLAIN_SENSE_OVERRIDES = {
     "\u201Cregarding\u201D is peri, concerning Herodias and " +
     "concerning the evil deeds.",
   H2400: "A sinner, one accounted guilty. You will see it " +
-    "rendered \u201Csinners\u201D, \u201Csinful\u201D."
+    "rendered \u201Csinners\u201D, \u201Csinful\u201D.",
+  /* New sample seed 20261226 self-check v236:
+     usage kept (teeth/ivory), plain words
+     (easier/acceptable), name etymologies
+     labeled traditional, never flat. */
+  H8127: "A tooth; specifically ivory, the material " +
+    "of tusks. You will see it rendered " +
+    "\u201Cteeth\u201D, \u201Civory\u201D, \u201Ctooth\u201D.",
+  G2123: "Easier — less trouble to do or bear. " +
+    "You will see it rendered \u201Ceasier\u201D.",
+  G1184: "Approved and welcome — acceptable. " +
+    "You will see it rendered \u201Cacceptable\u201D.",
+  H8303: "Sirion, a peak of the Lebanon. " +
+    "\u201CJah has prevailed\u201D is the traditional " +
+    "gloss; name derivations are often uncertain.",
+  H2995: "Jabneel, the name of two places in " +
+    "Palestine. \u201CBuilt of God\u201D is the " +
+    "traditional gloss; name derivations are " +
+    "often uncertain.",
+  H1373: "Gabbai, an Israelite. \u201CCollective\u201D " +
+    "is the traditional gloss; name derivations " +
+    "are often uncertain.",
+  H4956: "Misrephoth-maim, a place in Palestine. " +
+    "\u201CBurnings of water\u201D is the traditional " +
+    "gloss; name derivations are often uncertain."
 };
 function plainSenseText(meaning, forms, strongs) {
   const num = (String(strongs || "").match(/[HG]\d+/) || [])[0];
@@ -15262,10 +15299,10 @@ function plainSenseText(meaning, forms, strongs) {
       "\\w*", "i").test(part)) &&
     !formWords.some(f => core.toLowerCase().includes(f)));
   const hence = parts.slice(1).find(part =>
-    /^hence\b/i.test(part));
+    /^(hence|generally)\b/i.test(part));
   if (hence && !later) {
     core = core.trim() + "; " + hence.replace(
-      /^hence,?\s*(\(generally\)\s*)?/i, "").replace(/\.$/, "");
+      /^(hence|generally),?\s*(\(generally\)\s*)?/i, "").replace(/\.$/, "");
   } else if (later) {
     core = core.trim() + "; " + later.replace(
       /^(by implication|hence|especially),?\s*/i, "")
@@ -15681,8 +15718,11 @@ const PANEL_EXPLAINERS = {
     light: "The Hebrew or Greek word behind the " +
       "English, how it sounds (transliteration), its " +
       "Strong's number — the catalog number every " +
-      "study tool shares — and how many times it " +
-      "stands in this Testament. Search the number " +
+      "study tool shares — and how many times its " +
+      "English forms stand in this Testament. That " +
+      "is an English-form count, not how often the " +
+      "Hebrew or Greek word itself occurs. Search " +
+      "the number " +
       "(like H2617) to see every verse. English " +
       "words are matched to their underlying " +
       "Hebrew or Greek original word (lemma) " +
@@ -15696,8 +15736,9 @@ const PANEL_EXPLAINERS = {
       "So do not read English " +
       "phrasing as rigid Hebrew or Greek grammar.",
     heavy: "Original word (lemma), how it sounds " +
-      "(transliteration), Strong's number, and mention " +
-      "count by the counting rule stated " +
+      "(transliteration), Strong's number, and English-" +
+      "form mention count by the counting rule stated " +
+      "(not a lemma occurrence count) " +
       "in the Root popup (Original word — Root & Lexicon). The number is the shared " +
       "key: search it for every verse with this word. " +
       "The English-to-original-word match comes from " +
@@ -17871,7 +17912,8 @@ function renderEntry(e) {
       (e.lang === "greek" ? "Greek" : "Hebrew") + " " + lemma +
       (translit ? ", how it sounds: " + translit : "") +
       ", Strong's " + e.strongs + ", " +
-      Number(e.count).toLocaleString("en-US") + " mentions");
+      Number(e.count).toLocaleString("en-US") +
+      " mentions of its English forms");
   } else {
     orig.textContent = (e.lang === "greek" ? "Greek" : "Hebrew") +
       " \u00b7 " + e.strongs +
@@ -17905,7 +17947,7 @@ function renderEntry(e) {
   countLine.className = "count-line";
   const countPill = document.createElement("span");
   countPill.className = "badge count-pill";
-  countPill.textContent = "Count: " +
+  countPill.textContent = "English forms: " +
     Number(e.count).toLocaleString("en-US") + "\u00d7 in " +
     scopeName;
   countLine.appendChild(countPill);
@@ -22518,7 +22560,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-plain-sense-audit-v235";
+const OFFLINE_CACHE = "radar-count-label-sample-v236";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

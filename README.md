@@ -3191,6 +3191,29 @@ Library live in the household version.
     no aligned verse in the bundle, downgraded to
     uncertain with an alignment caution in the
     panel. Download All stays 126.
+170ba. Count label + new sample v236 (Dec 25,
+    2026; Joshua pasted Meta AI ~2:43 PM): the
+    panel count is named English-form everywhere
+    it stands — count pill ("English forms:
+    N× in ..."), glance aria label, meta
+    explainer (Guided and Reference), compare
+    card, Guide and Sources — never a lemma
+    occurrence count (peri 19× counts its
+    English forms concerning/regarding, not
+    every peri in the New Testament). Basis
+    sentence under the pill already named the
+    English forms; the labels now match it at
+    first sight. New plain-sense sample drawn,
+    seed 20261226, same method (mulberry32, 20
+    unique from 5,597 traced), self-checked:
+    generator now keeps generally clauses as
+    well as hence (22 entries changed, usage
+    kept — provinces gains "; a region");
+    overrides keep teeth/ivory usage, plain
+    words for easier/acceptable, and name
+    etymologies Sirion/Jabneel/Gabbai/
+    Misrephoth labeled traditional/uncertain
+    instead of flat. Download All stays 126.
 171. GitHub Pages live; test on a real phone
 172. Android wrapper (APK), signed, direct share
 
