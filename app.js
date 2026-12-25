@@ -1,3 +1,11 @@
+/* Trail Kid link v242 (Joshua, Dec 25 2026,
+   ~3:32 PM): Adventure Bible Trail Verse seeds
+   link ?mode=kid so Radar opens in Kid mode
+   automatically. Session-only: the reader's
+   saved mode is never overwritten by a link;
+   choosing a mode in Settings keeps it.
+   guided/reference (light/heavy) also read.
+   Download All stays 126. */
 /* Guide pill dock v241 (Joshua screenshot Dec 25,
    2026 ~3:14 PM, Study): the sticky Guide pill
    covered Recent word dives scrolling beneath
@@ -3602,6 +3610,13 @@ let readingMode = store.get("readingMode", "scroll") === "pages" ? "pages" : "sc
    alike keep the current sheet until they choose. */
 let diveMode = ["kid", "light", "heavy"].includes(store.get("diveMode", "light"))
   ? store.get("diveMode", "light") : "light";
+/* Trail Kid link v242: a ?mode= link sets the
+   mode for this visit only. sessionDiveMode
+   stands while it does; applyDiveMode does not
+   persist it, so the saved preference survives.
+   An explicit Settings/panel choice clears it
+   and persists, as always. */
+let sessionDiveMode = "";
 /* Easy reading v96 (Joshua, Dec 24 2026, 2:35 PM): one
    switch for older readers. Off is the app unchanged.
    On: text floor raised and cap lifted (applyFont),
@@ -4155,9 +4170,15 @@ function applyDiveMode() {
       (diveMode === mode ? " (chosen)" : ""));
   });
   if (els.diveModeNote) els.diveModeNote.textContent =
-    DIVE_MODE_NOTES[diveMode];
+    DIVE_MODE_NOTES[diveMode] +
+    (sessionDiveMode
+      ? " " + MODE_LABELS[diveMode] +
+        " for this visit (from a link) — your saved" +
+        " mode is unchanged. Choose a mode here" +
+        " to keep it."
+      : "");
   paintPanelModeSwitch();
-  store.set("diveMode", diveMode);
+  if (!sessionDiveMode) store.set("diveMode", diveMode);
   paintHelpModes();
   /* Sentence starters v141: Kid wording follows
      the mode in the two standing note boxes. */
@@ -4188,6 +4209,7 @@ function setDiveMode(mode, opts) {
      Settings always wins — everything opens and
      never re-locks. A guided walk switching mode
      to teach is not that choice. */
+  if (opts && opts.explicit) sessionDiveMode = "";
   if (opts && opts.explicit && mode === "heavy") {
     classroomOpenEverything({ quiet: true });
   }
@@ -22622,7 +22644,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-guide-pill-dock-v241";
+const OFFLINE_CACHE = "radar-trail-kid-link-v242";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
@@ -22990,6 +23012,10 @@ function deepLinkUrl(b, c, v, strongs) {
   q.set("chapter", String(c));
   q.set("verse", String(v || 1));
   if (strongs) q.set("strongs", strongs);
+  if (sessionDiveMode) {
+    q.set("mode", { kid: "kid", light: "guided",
+      heavy: "reference" }[sessionDiveMode]);
+  }
   return deepLinkBase() + "?" + q.toString();
 }
 function currentDiveStrongs() {
@@ -23047,7 +23073,8 @@ function syncDeepLink(push) {
   const url = deepLinkUrl(bookIdx, chapter,
     anchorVerse, strongs);
   const placeKey = bookIdx + "." + chapter + "." +
-    anchorVerse + "." + strongs;
+    anchorVerse + "." + strongs + "." +
+    sessionDiveMode;
   let pushed = false;
   try {
     if (push && placeKey !== deepLinkLastPlace) {
@@ -23069,15 +23096,27 @@ function parseDeepLink(search) {
      problems[] holds plain words for the note. */
   const q = new URLSearchParams(search || "");
   const out = { bookIdx: -1, chapter: 0, verse: 0,
-    strongs: "", invalid: false, any: false,
-    problems: [], suggestion: -1 };
+    strongs: "", mode: "", invalid: false,
+    any: false, problems: [], suggestion: -1 };
   const has = k => q.has(k);
   const bookRaw = (q.get("book") || "").trim();
   const chRaw = normalizeDigits(q.get("chapter") || "").trim();
   const vRaw = normalizeDigits(q.get("verse") || "").trim();
   const sRaw = normalizeDigits(q.get("strongs") || "").trim();
   if (has("book") || has("chapter") || has("verse") ||
-      has("strongs")) out.any = true;
+      has("strongs") || has("mode")) out.any = true;
+  if (has("mode")) {
+    const mRaw = (q.get("mode") || "").trim()
+      .toLowerCase();
+    const modes = { kid: "kid", guided: "light",
+      light: "light", reference: "heavy",
+      heavy: "heavy" };
+    if (modes[mRaw]) out.mode = modes[mRaw];
+    else {
+      out.invalid = true;
+      out.problems.push("the mode could not be read");
+    }
+  }
   const whole = raw => /^-?\d+$/.test(raw)
     ? Math.max(-999999, Math.min(999999, Number(raw)))
     : null;
@@ -23199,7 +23238,12 @@ function deepLinkHintText(link) {
     : (link.bookIdx >= 0 &&
         BOOKMETA[link.bookIdx].testament === "NT"
         ? "Greek" : "Hebrew");
-  return "Tap any word for its " + language + " root." +
+  return (link.mode
+      ? MODE_LABELS[link.mode] +
+        " mode for this visit — your saved mode" +
+        " is unchanged. "
+      : "") +
+    "Tap any word for its " + language + " root." +
     (deepLinkSessionOpen
       ? " Everything stands open for this visit."
       : "");
@@ -23207,12 +23251,16 @@ function deepLinkHintText(link) {
 function applyDeepLinkBoot() {
   const link = parseDeepLink(location.search);
   if (!link.any) return "";
+  if (link.mode) {
+    sessionDiveMode = link.mode;
+    diveMode = link.mode;
+  }
   if ((link.bookIdx >= 0 || link.strongs) &&
       classroomActive() && !classroom.openEverything) {
     deepLinkSessionOpen = true;
   }
   if (link.invalid && link.bookIdx < 0 &&
-      !link.strongs) {
+      !link.strongs && !link.mode) {
     deepLinkNote = "That link could not be read" +
       (link.problems.length
         ? " (" + link.problems.join("; ") + ")"
@@ -23220,7 +23268,7 @@ function applyDeepLinkBoot() {
       " — showing your saved place.";
     return "";
   }
-  if (link.bookIdx >= 0 || link.strongs) {
+  if (link.bookIdx >= 0 || link.strongs || link.mode) {
     deepLinkLanding = true;
     deepLinkNote = deepLinkHintText(link);
   }
@@ -23301,7 +23349,14 @@ window.addEventListener("popstate", () => {
   const link = parseDeepLink(location.search);
   deepLinkSuppress = true;
   try {
-    deepLinkLanding = link.bookIdx >= 0 || !!link.strongs;
+    if (link.mode) {
+      sessionDiveMode = link.mode;
+      if (diveMode !== link.mode) {
+        setDiveMode(link.mode);
+      } else applyDiveMode();
+    }
+    deepLinkLanding = link.bookIdx >= 0 ||
+      !!link.strongs || !!link.mode;
     if (deepLinkLanding) {
       if (classroomActive() && !classroom.openEverything) {
         deepLinkSessionOpen = true;

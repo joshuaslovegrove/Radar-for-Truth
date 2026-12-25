@@ -3294,6 +3294,16 @@ Library live in the household version.
     backup, and storage lifts, which keep their
     places. verify.mjs pins the band and lift
     heights. Download All stays 126.
+170bg. Trail Kid link v242 (Dec 25, 2026; Joshua,
+    Adventure Bible Trail): deep links read
+    ?mode=kid (guided/reference too, light/heavy
+    accepted), so Trail Verse seeds open Radar
+    in Kid mode automatically. Session-only —
+    a link never overwrites the reader's saved
+    mode; the landing note and Settings say so,
+    and choosing a mode in Settings keeps it.
+    The URL carries the session mode so refresh
+    and back keep it. Download All stays 126.
 171. GitHub Pages live; test on a real phone
 172. Android wrapper (APK), signed, direct share
 

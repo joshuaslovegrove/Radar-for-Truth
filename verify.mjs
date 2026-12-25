@@ -372,6 +372,18 @@ check("Guide pill dock band",
   "opaque dock band behind Guide pill; band and " +
   "footer clearance grow with bottom-dock lifts");
 
+/* v242: Trail Kid link — ?mode=kid opens Kid
+   session-only; saved mode never overwritten. */
+check("Trail Kid link session mode",
+  appJs.includes('sessionDiveMode = link.mode') &&
+    appJs.includes('if (!sessionDiveMode) ' +
+      'store.set("diveMode", diveMode)') &&
+    appJs.includes('guided: "light"') &&
+    appJs.includes('reference: "heavy"') &&
+    appJs.includes("mode for this visit"),
+  "?mode=kid/guided/reference session-only; " +
+  "saved mode unchanged; note names it");
+
 /* Optional verse-by-verse diff against fresh bsb.txt. */
 const bsbPath = process.argv[2];
 if (bsbPath) {
