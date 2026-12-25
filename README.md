@@ -1980,8 +1980,20 @@ Library live in the household version.
     Doctrine data bundled, offline. No new
     files; Download All stays 126 files, about
     25 MB.
-132. GitHub Pages live; test on a real phone
-133. Android wrapper (APK), signed, direct share
+132. Journal sentence starters v141 (Dec 25,
+    2026; Joshua 3:23 AM). Guilt-free journaling:
+    three quiet starter chips in the Journal
+    today note, chapter-end Note, and panel Fruit
+    note, rotating by date (stable all day; Kid
+    simpler words). Tap inserts without
+    overwriting a draft, cursor ready, draft
+    auto-save firing; optional always, no nag,
+    no streak. Check-in rests them; @verse,
+    + Current Verse, Speak, Save, Fruit tags,
+    and stamps untouched. No new files; Download
+    All stays 126 files, about 25 MB.
+133. GitHub Pages live; test on a real phone
+134. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.

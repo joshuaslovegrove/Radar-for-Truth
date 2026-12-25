@@ -1,3 +1,21 @@
+/* Journal sentence starters v141 (Joshua, Dec 25
+   2026, 3:23 AM): guilt-free journaling — one
+   line is a complete entry, and the blank page
+   is the enemy. Three quiet starter chips stand
+   in the Journal today note, the chapter-end
+   Note, and the panel Fruit note, rotating by
+   date (stable all day, never reshuffled per
+   render; Kid hears simpler words). Tap inserts
+   the starter without overwriting a draft —
+   empty box at the start, else at the cursor or
+   appended with honest spacing — cursor ready
+   to type, draft auto-save firing as usual.
+   Optional always: ignoring them costs nothing,
+   no nag, no streak. Check-in mode rests them;
+   @verse, + Current Verse, Speak, Save, Fruit
+   tags, and save stamps untouched. No new
+   files; Download All stays 126 files, about
+   25 MB. */
 /* Hinge words on Search v140 (Joshua, Dec 25
    2026, 3:19 AM): under the Search example chips,
    one quiet seed pill — "Hinge words — 20 words
@@ -2334,7 +2352,7 @@ const els = {};
  "studySubTitle","studyBackBtn",
  "checkinBridgeBtn","checkinReturnLink","journalFilterClear","readWhisper","readWhisperDismiss","readWhisperWord","readWhisperWalk","walkCoach","walkCoachText","walkCoachAction","walkExit","walkStart",
  "foundationsList","foundationsDetail","lemmaBody","topicsList",
- "journalFilter","journalFilterStatus","chapterNote","chapterNoteLabel",
+ "journalFilter","journalFilterStatus","chapterNote","chapterNoteLabel","chapterNoteStarters","journalStarters",
  "chapterNoteText","chapterNoteSave","chapterNoteStatus","chapterNoteRef",
  "journalRefInsert","journalCurrentVerse","chapterNoteCurrent","chapterNoteVoice","returnLabel",
  "journalTodayLabel","journalPrompt","journalPromptText",
@@ -2560,6 +2578,11 @@ function applyDiveMode() {
     DIVE_MODE_NOTES[diveMode];
   store.set("diveMode", diveMode);
   paintHelpModes();
+  /* Sentence starters v141: Kid wording follows
+     the mode in the two standing note boxes. */
+  if (typeof paintSentenceStarters === "function") {
+    paintSentenceStarters();
+  }
 }
 /* Smooth deep dive v85: 150ms opacity crossfade on the
    sheet body when depth or word changes, so content
@@ -5343,6 +5366,83 @@ function makeCurrentVerseButton(area) {
     insertRefAtCursor(area, currentVerseRef()));
   return btn;
 }
+/* Journal sentence starters v141: three quiet
+   chips, rotating by date like the journal
+   prompt — stable all day in every note box,
+   never reshuffled per render. Kid words stay
+   simple. Tap inserts, never overwrites. */
+const SENTENCE_STARTERS = [
+  "I notice\u2026", "This echoes\u2026",
+  "My question is\u2026", "Today I will\u2026",
+  "Thank You for\u2026", "I wonder\u2026"
+];
+const SENTENCE_STARTERS_KID = [
+  "I saw\u2026", "I wonder\u2026",
+  "Thank You for\u2026", "I liked\u2026",
+  "I learned\u2026", "I will\u2026"
+];
+function sentenceStartersToday() {
+  const pool = diveMode === "kid"
+    ? SENTENCE_STARTERS_KID : SENTENCE_STARTERS;
+  const now = new Date();
+  const ordinal = Math.floor(Date.UTC(now.getFullYear(),
+    now.getMonth(), now.getDate()) / 86400000);
+  const at = ((ordinal % pool.length) + pool.length) %
+    pool.length;
+  return [0, 1, 2].map(i => pool[(at + i) % pool.length]);
+}
+function insertSentenceStarter(area, starter) {
+  if (!area || !starter) return;
+  const words = starter.replace(/\u2026$/, "").trim();
+  const focused = document.activeElement === area;
+  let start = focused &&
+      typeof area.selectionStart === "number"
+    ? area.selectionStart : area.value.length;
+  if (!area.value) start = 0;
+  const before = area.value.slice(0, start);
+  const after = area.value.slice(start);
+  const lead = before && !/[\s(\["'\u201c\u2018]$/.test(before)
+    ? " " : "";
+  const trail = after && /^[\s)\].,;:!?'\u201d\u2019]/.test(after)
+    ? "" : " ";
+  const inserted = lead + words + trail;
+  area.value = before + inserted + after;
+  const cursor = start + inserted.length;
+  area.focus();
+  try { area.setSelectionRange(cursor, cursor); } catch (e) {}
+  area.dispatchEvent(new Event("input", { bubbles: true }));
+}
+function fillSentenceStarterRow(row, area) {
+  if (!row || !area) return;
+  row.innerHTML = "";
+  row.setAttribute("role", "group");
+  row.setAttribute("aria-label",
+    "Optional sentence starters — one line is a " +
+    "complete entry");
+  sentenceStartersToday().forEach(starter => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "sentence-starter-chip";
+    b.textContent = starter;
+    b.setAttribute("aria-label",
+      "Start my note with \u201c" + starter + "\u201d");
+    b.addEventListener("click", () =>
+      insertSentenceStarter(area, starter));
+    row.appendChild(b);
+  });
+}
+function buildSentenceStarterRow(area) {
+  const row = document.createElement("div");
+  row.className = "sentence-starters";
+  fillSentenceStarterRow(row, area);
+  return row;
+}
+function paintSentenceStarters() {
+  fillSentenceStarterRow(els.journalStarters,
+    els.journalText);
+  fillSentenceStarterRow(els.chapterNoteStarters,
+    els.chapterNoteText);
+}
 /* One Speak road for every Note/Journal box. The
    button stands only where dictation truly exists;
    speech becomes editable text, no audio stored. */
@@ -5710,7 +5810,8 @@ function buildSheetCapture() {
     makeCurrentVerseButton(area),
     makeSpeakButton(area, status));
   actions.append(left, saveBtn);
-  wrap.append(labelRow, tagRow, area, actions, status);
+  wrap.append(labelRow, tagRow,
+    buildSentenceStarterRow(area), area, actions, status);
   return wrap;
 }
 /* Chapter-end capture: one static note line under the
@@ -14122,6 +14223,11 @@ function setJournalMode(mode) {
     btn.textContent = (on ? "✓ " : "") + word;
   });
   if (els.checkinIntro) els.checkinIntro.classList.toggle("hidden", !checkin);
+  /* Sentence starters v141: Note mode only;
+     check-in keeps its own five lines. */
+  if (els.journalStarters) {
+    els.journalStarters.classList.toggle("hidden", checkin);
+  }
   if (els.journalTextLabel) {
     els.journalTextLabel.innerHTML = checkin
       ? "<strong>Today's check-in</strong>" : "<strong>Today's note</strong>";

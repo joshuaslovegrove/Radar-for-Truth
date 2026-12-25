@@ -1,3 +1,10 @@
+/* Radar for Truth — offline cache, Journal
+   sentence starters v141 (Joshua, Dec 25 2026,
+   3:23 AM: three date-rotating starter chips in
+   Journal, chapter Note, and panel Fruit; tap
+   inserts, never overwrites; Kid simpler words;
+   check-in rests them). No new files; Download
+   All stays 126 files, about 25 MB.) */
 /* Radar for Truth — offline cache, Hinge words
    on Search v140 (Joshua, Dec 25 2026, 3:19 AM:
    hinge seed pill under Search examples, 20-word
@@ -541,7 +548,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-hinge-search-v140";
+const CACHE = "radar-sentence-starters-v141";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
