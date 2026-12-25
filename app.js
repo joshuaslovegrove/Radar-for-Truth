@@ -1,3 +1,14 @@
+/* Alignment honesty v151 (Joshua, Dec 25 2026,
+   4:13 AM): tapping an English word shows the
+   underlying tagged lemma from STEPBible's
+   alignment, not a one-to-one dictionary
+   match — one original word may span several
+   English words, implied words may stand
+   untranslated. Named in the panel meta ?
+   explainer (Kid plain, Light plain, Heavy
+   exact), Help FAQ, Sources Word Alignment,
+   ATTRIBUTION. Attribution/license wording
+   unchanged. No new files; Download All 126. */
 /* Garden reassurance v150 (Joshua, Dec 25 2026,
    4:11 AM): one tiny line inside the Garden
    area on Study, standing with the preview
@@ -11227,17 +11238,34 @@ const PANEL_EXPLAINERS = {
   meta: {
     kid: "This is the word in the Bible's first " +
       "language — Hebrew or Greek. The Bible was " +
-      "written in those words first.",
+      "written in those words first. One Bible " +
+      "word can take a few English words to say, " +
+      "so tapping one English word may show a " +
+      "bigger Bible word.",
     light: "The Hebrew or Greek word behind the " +
       "English, how it sounds (transliteration), its " +
       "Strong's number — the catalog number every " +
       "study tool shares — and how many times it " +
       "stands in this Testament. Search the number " +
-      "(like H2617) to see every verse.",
+      "(like H2617) to see every verse. English " +
+      "words are matched to their underlying " +
+      "Hebrew or Greek lemma through STEPBible's " +
+      "alignment — not a one-to-one dictionary " +
+      "match. One original word may span several " +
+      "English words, and some implied words " +
+      "stand untranslated, so do not read English " +
+      "phrasing as rigid Hebrew or Greek grammar.",
     heavy: "Lemma, transliteration, Strong's number, " +
       "and mention count on the declared basis stated " +
       "in Root & Lexicon. The number is the shared " +
-      "key: search it for the full lemma verse list."
+      "key: search it for the full lemma verse list. " +
+      "The English-to-lemma match comes from " +
+      "STEPBible TAHOT/TAGNT alignment, not a " +
+      "one-to-one dictionary match: one original " +
+      "word may span several English words, and " +
+      "implied words may stand untranslated. " +
+      "English phrasing is not rigid Hebrew or " +
+      "Greek grammar."
   },
   plain: {
     kid: "What the word means, in small words. " +
@@ -13331,6 +13359,11 @@ function renderEntry(e) {
     orig.textContent = e.orig
       ? (e.lang === "greek" ? "Greek word: " : "Hebrew word: ") + e.orig
       : (e.lang === "greek" ? "A Greek word" : "A Hebrew word");
+    /* Alignment honesty v151: the textContent
+       above wiped the meta ? child, so Kid never
+       saw it — re-stand it in kid words. */
+    appendExplainer(orig, "meta",
+      "What this line means — the Bible's first word");
     const glance = document.createElement("div");
     glance.className = "word-glance";
     glance.append(h, orig);
@@ -17424,7 +17457,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-garden-reassurance-v150";
+const OFFLINE_CACHE = "radar-alignment-honesty-v151";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

@@ -2152,8 +2152,20 @@ Library live in the household version.
     stay above the garden; preview stays
     compact. No new files; Download All
     stays 126 files.
-142. GitHub Pages live; test on a real phone
-143. Android wrapper (APK), signed, direct share
+142. Alignment honesty v151 (Dec 25, 2026;
+    Joshua 4:13 AM). Tapping an English word
+    shows the underlying tagged lemma from
+    STEPBible's alignment, not a one-to-one
+    dictionary match — one original word may
+    span several English words, implied words
+    may stand untranslated. Named in the panel
+    meta ? explainer (Kid plain, Light plain,
+    Heavy exact), a Help FAQ, Sources Word
+    Alignment, and ATTRIBUTION; STEPBible
+    attribution/license wording unchanged.
+    No new files; Download All stays 126 files.
+143. GitHub Pages live; test on a real phone
+144. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.
@@ -2164,7 +2176,10 @@ Scripture text: Berean Standard Bible (BSB), public domain.
 Word meanings: Strong's Hebrew (1894) and Greek (1890) dictionaries,
 public domain. Traced-layer alignment: STEPBible TAHOT/TAGNT,
 Tyndale House /
-STEPBible.org, CC BY 4.0. See ATTRIBUTION.md.
+STEPBible.org, CC BY 4.0. English-to-lemma matching
+is alignment, not one-to-one: one original word may
+span several English words, and implied words may
+stand untranslated. See ATTRIBUTION.md.
 Topics, Personal Foundations, and Reading Plans are
 original editorial selections written for Radar for
 Truth — which verses are chosen (and left out) is

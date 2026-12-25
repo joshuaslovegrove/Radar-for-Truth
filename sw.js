@@ -1,3 +1,9 @@
+/* Radar for Truth — offline cache, Alignment
+   honesty v151 (Joshua, Dec 25 2026, 4:13 AM:
+   English-to-lemma match named as STEPBible
+   alignment, not one-to-one; panel ? explainer,
+   Help FAQ, Sources matched).
+   No new files; Download All stays 126. */
 /* Radar for Truth — offline cache, Garden
    reassurance v150 (Joshua, Dec 25 2026,
    4:11 AM: one tiny line with the garden
@@ -611,7 +617,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-garden-reassurance-v150";
+const CACHE = "radar-alignment-honesty-v151";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest

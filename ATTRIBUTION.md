@@ -26,7 +26,10 @@
   licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
   English forms are traced to their dominant Hebrew or Greek root
   by aggregating TAHOT/TAGNT glosses; each entry carries its gloss
-  share. Meanings and transliterations shown with those roots are
+  share. That match is alignment, not a one-to-one dictionary
+  match: one original word may span several English words, and
+  some implied words stand untranslated, so English phrasing is
+  not rigid Hebrew or Greek grammar. Meanings and transliterations shown with those roots are
   Strong's (1894/1890), public domain — STEPBible's own definitions
   are not copied.
 - **Strong's-number lemma index (v17):** derived from the same
