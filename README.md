@@ -2447,8 +2447,30 @@ Library live in the household version.
     full-name-plus-abbreviation style.
     ATTRIBUTION matched. Copy only; no
     new files; Download All stays 126.
-163. GitHub Pages live; test on a real phone
-164. Android wrapper (APK), signed, direct share
+163. First chapter v172-v173 (Dec 25, 2026;
+    Joshua, 6:52 AM). The long first-run
+    guide is replaced by a 30-second guided
+    first chapter: a new reader taps
+    "created" in Genesis 1:1 (welcome
+    pulse), opens Root — original word,
+    and saves it to the Journal. One quiet
+    coach, Step X of 3, Skip always
+    standing, Scripture never gated, exact
+    place kept; the welcome prompt and
+    classroom banner rest so nothing
+    stacks. Done names the saved word and
+    Saved words — your garden — plainly,
+    then retires; replay stands in the
+    Guide beside the Word Walk, which
+    remains the longer road. Existing
+    readers are grandfathered unseen; Kid
+    wording is simple (First, not Root).
+    Guide FAQ names the three steps;
+    coach state rides the backup,
+    validated. No new files; Download
+    All stays 126.
+164. GitHub Pages live; test on a real phone
+165. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.

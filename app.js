@@ -1,3 +1,6 @@
+/* First chapter v173 (Joshua, Dec 25 2026,
+   6:52 AM): Guide FAQ names the three steps;
+   coach state backup-validated. */
 /* First chapter v172 (Joshua, Dec 25 2026,
    6:52 AM): 30-second guided first chapter —
    tap created, open Root (original word), save
@@ -19181,6 +19184,17 @@ function validateBackupData(data) {
       return bad("dive history");
     }
   }
+  /* First chapter v173: coach state rides the
+     backup, validated like every setting. */
+  if ("firstChapter" in data) {
+    const f = data.firstChapter;
+    if (!plain(f) ||
+        ("step" in f && !intIn(f.step, 0, 4)) ||
+        ["done", "skipped", "grandfathered"].some(k =>
+          k in f && typeof f[k] !== "boolean")) {
+      return bad("settings");
+    }
+  }
   if ("walkBadges" in data) {
     const wb = data.walkBadges;
     if (!wb || typeof wb !== "object" || Array.isArray(wb) ||
@@ -19530,7 +19544,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-first-chapter-v172";
+const OFFLINE_CACHE = "radar-first-chapter-v173";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
