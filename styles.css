@@ -4188,10 +4188,15 @@ html[data-easy="on"] .glance-action-row .glance-first-pill{
    48px target, 60px Easy; footer clearance below
    lets results and the BSB line scroll clear. */
 .guide-tab-pill{
-  position:fixed; left:50%; transform:translateX(-50%);
+  /* v208: sticky in-flow, not fixed — the pill
+     reserves its own layout space, so pickup,
+     recent, garden, results, and entries scroll
+     fully clear and nothing is covered at rest.
+     It still docks just above the tab bar. */
+  position:sticky;
   bottom:calc(var(--tabbar-h) +
     env(safe-area-inset-bottom, 0px) + 10px);
-  z-index:26; margin:0;
+  z-index:26; display:block; margin:18px auto 10px;
   width:max-content; max-width:calc(100vw - 24px);
   min-height:48px; padding:10px 20px;
   border:2px solid var(--control-border);
@@ -4210,12 +4215,12 @@ html[data-easy="on"] .guide-tab-pill{
 body:has(#view-study:not(.hidden)) footer,
 body:has(#view-search:not(.hidden)) footer,
 body:has(#view-journal:not(.hidden)) footer{
-  padding-bottom:88px;
+  padding-bottom:32px;
 }
 html[data-easy="on"] body:has(#view-study:not(.hidden)) footer,
 html[data-easy="on"] body:has(#view-search:not(.hidden)) footer,
 html[data-easy="on"] body:has(#view-journal:not(.hidden)) footer{
-  padding-bottom:100px;
+  padding-bottom:40px;
 }
 /* Other bottom docks keep their place; the Guide
    pill lifts above them instead of hiding under. */
@@ -4255,12 +4260,16 @@ body:has(.storage-failure:not(.hidden)) .guide-tab-pill{
   color:var(--muted); font-size:.88em;
 }
 .study-seeds{
-  display:flex; flex-wrap:wrap; justify-content:center;
-  gap:10px; margin:0 auto 6px; max-width:720px;
+  /* v208 compact 2x2: title + short progress only,
+     descriptions in the popup intros. Rounded
+     rectangles, never huge ovals; text wraps inside
+     at Joshua's text size and in Easy. */
+  display:grid; grid-template-columns:1fr 1fr;
+  gap:10px; margin:0 auto 6px; max-width:560px;
 }
 .study-seed-pill{
-  flex:1 1 200px; max-width:340px; min-height:56px;
-  padding:10px 16px; border-radius:999px;
+  min-height:72px; min-width:0;
+  padding:12px 14px; border-radius:24px;
   border:2px solid var(--control-border);
   background:var(--chip); color:var(--text);
   font:inherit; cursor:pointer; text-align:center;
@@ -4268,7 +4277,8 @@ body:has(.storage-failure:not(.hidden)) .guide-tab-pill{
   justify-content:center; gap:2px; line-height:1.35;
 }
 .study-seed-pill strong{font-size:1.02em}
-.study-seed-pill span{color:var(--muted); font-size:.86em}
+.study-seed-pill span{color:var(--muted); font-size:.86em;
+  overflow-wrap:anywhere}
 .study-seed-pill .study-card-progress{
   color:var(--text); font-weight:bold; font-size:.84em;
 }
@@ -4282,7 +4292,7 @@ body:has(.storage-failure:not(.hidden)) .guide-tab-pill{
 .study-seed-pill.open strong{
   text-decoration:underline; text-underline-offset:4px;
 }
-html[data-easy="on"] .study-seed-pill{min-height:64px}
+html[data-easy="on"] .study-seed-pill{min-height:88px; padding:14px 16px}
 .study-seed-panel{margin:12px auto 4px; max-width:760px}
 .study-popup-intro{
   margin:10px auto 4px; text-align:center;
@@ -4323,6 +4333,5 @@ html[data-easy="on"] .study-seed-pill{min-height:64px}
 }
 html[data-easy="on"] .study-popup-choice{min-height:64px}
 @media (max-width:560px){
-  .study-seed-pill{flex-basis:150px}
   .study-popup-choice{width:100%}
 }

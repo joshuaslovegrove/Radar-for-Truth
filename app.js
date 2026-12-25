@@ -1,3 +1,10 @@
+/* Compact Study seeds v208 (Joshua, Dec 25 2026,
+   ~12:04 PM screenshot): seed pills carry title +
+   short progress only in a calm 2x2 grid — the
+   descriptions already stand in each popup intro,
+   so nothing is lost. Guide tab pill is sticky
+   in-flow (styles.css), reserving its own space
+   so pickup/recent/garden scroll fully clear. */
 /* Study seed popups v207 (Joshua, Dec 25 2026,
    ~11:56 AM: "I think the pilled popup system
    could work here in Study. Each popup would
@@ -12187,9 +12194,8 @@ function paintStudyCardProgress() {
     const done = rec && Array.isArray(rec.done)
       ? new Set(rec.done).size : 0;
     set("plans", done
-      ? done + " of " + planState.active +
-        " portions read \u2713"
-      : "Begin anytime — no streaks, nothing owed");
+      ? done + " of " + planState.active + " portions \u2713"
+      : "Begin anytime");
     const progress = foundationsProgress();
     let complete = 0, questions = 0;
     FOUNDATIONS.forEach(ws => {
@@ -12208,17 +12214,12 @@ function paintStudyCardProgress() {
       ((trailState[t.id].visited || []).length ||
        trailState[t.id].stop > 0)).length;
     set("trails", trailsDone || trailsStarted
-      ? trailsDone + " of " + GUIDED_TRAILS.length +
-        " trails walked" +
+      ? trailsDone + " of " + GUIDED_TRAILS.length + " walked" +
         (trailsStarted ? " \u00b7 " + trailsStarted +
-          " in progress — resume anytime" : "")
-      : GUIDED_TRAILS.length +
-        " trails — begin with any stop");
+          " in progress" : "")
+      : GUIDED_TRAILS.length + " trails");
     set("topics-foundations", topics + " topics \u00b7 " +
-      (complete || questions
-        ? complete + " of " + FOUNDATIONS.length +
-          " foundations complete"
-        : FOUNDATIONS.length + " foundations"));
+      complete + " of " + FOUNDATIONS.length + " done");
     set("foundations", complete || questions
       ? complete + " of " + FOUNDATIONS.length +
         " studies complete \u00b7 " + questions +
@@ -21244,7 +21245,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-study-seed-popups-v207";
+const OFFLINE_CACHE = "radar-compact-study-seeds-v208";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

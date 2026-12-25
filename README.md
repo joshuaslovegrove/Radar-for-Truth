@@ -2792,6 +2792,21 @@ Library live in the household version.
     with labelled title and Tab kept inside; targets
     56px, 64px Easy. No new files; Download All
     stays 126.
+170y. Compact Study seeds v208 (Dec 25, 2026; Joshua,
+    ~12:04 PM screenshot): the four Study seed pills
+    stood as huge ovals with Topics text spilling the
+    bottom edge, and the fixed Guide pill covered the
+    Recent chapters pills. Seeds now carry title plus
+    short progress only in a calm 2x2 grid of rounded
+    rectangles — descriptions already stand in each
+    popup intro, so nothing is lost — and progress
+    lines are shortened ("4 trails", "12 topics · 0 of
+    10 done", "23 of 365 portions ✓"). The Guide tab
+    pill is sticky in-flow instead of fixed: it
+    reserves its own space and still docks just above
+    the tab bar, so pickup, recent, garden, results,
+    and entries scroll fully clear with nothing covered
+    at rest. No new files; Download All stays 126.
 171. GitHub Pages live; test on a real phone
 172. Android wrapper (APK), signed, direct share
 
