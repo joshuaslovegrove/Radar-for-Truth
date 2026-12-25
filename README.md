@@ -2820,6 +2820,17 @@ Library live in the household version.
     are one short line. Five Trails choices fit one
     screen at Joshua's text size where possible. No new
     files; Download All stays 126.
+170aa. Journal day seeds + pinned filters v210 (Dec 25,
+    2026; Joshua, ~12:22 PM, "Go ahead and do those"):
+    entries group by day as seed pills — Today open,
+    older days folded with counts, tap breaks a day
+    open in place; entries render only when their day
+    opens, and a filter opens every matching day. The
+    filter row (search plus Today / Yesterday / Words
+    / Check-ins / current-book chips) pins sticky
+    under the header while entries scroll, clear of
+    the Guide pill and tab bar. No new files;
+    Download All stays 126.
 171. GitHub Pages live; test on a real phone
 172. Android wrapper (APK), signed, direct share
 

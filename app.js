@@ -1,3 +1,16 @@
+/* Journal day seeds + pinned filters v210 (Joshua,
+   Dec 25 2026, ~12:22 PM: "Go ahead and do those.
+   It will tighten it up a little"): entries group
+   by day as seed pills — Today open, older days
+   folded with counts, tap breaks a day open in
+   place; entries render only when their day opens,
+   so the long entry scroll is gone. A filter opens
+   every matching day. The filter row (search +
+   Today/Yesterday/Words/Check-ins/current-book
+   chips) pins sticky under the header while
+   entries scroll; Guide pill and tab bar keep
+   their places. Edit/delete/export/backup/drafts
+   untouched. */
 /* Compact Study popup choices v209 (Joshua, Dec 25 2026,
    ~12:08 PM Trails popup screenshot): popup choices
    stood as huge ovals and the popup scrolled, which
@@ -18165,6 +18178,11 @@ function saveJournal(entries) {
    Space-separated terms all must match. The writing canvas
    above is never filtered or hidden; clearing restores all. */
 let journalFilter = "";
+/* Journal day seeds v210: which days stand open this
+   session. Fresh load: Today open, older days folded.
+   Toggling a day is remembered for the session only,
+   so tomorrow Today is open again and the rest rest. */
+const journalDayOpen = new Map();
 function journalEntryMatches(entry, q) {
   if (!q) return true;
   const text = (entry.text || "") + "\n" + (entry.checkin || "");
@@ -18332,10 +18350,10 @@ function renderJournal() {
      tap to open, each remembering its state on this device.
      A jot still marks today's entry open so it is findable.
      The writing canvas above always stays visible. */
-  /* Scroll sweep v120: journal rows cap behind an
-     honest More button — newest 30 first. */
+  /* Day seeds v210 replace the v120 More cap: folded
+     days are the cap, and every day is one tap away. */
   const orderedEntries = entries.slice().reverse();
-  const renderEntryRow = entry => {
+  const renderEntryRow = (entry, container) => {
     const div = document.createElement("div");
     div.className = "journal-entry";
     div.dataset.entryId = entry.id;
@@ -18444,27 +18462,67 @@ function renderJournal() {
     bodyWrap.append(body, del);
     div.append(head, bodyWrap);
     wireFold(head, bodyWrap, "foldJournal", String(entry.id),
-      entry.date + "  ·  " + entry.ref, false);
-    els.journalList.appendChild(div);
+      (entry.ref || "Entry") +
+        (entry.checkin && entry.checkin.trim()
+          ? "  ·  check-in" : ""), false);
+    container.appendChild(div);
   };
-  let journalShown = 0;
-  const addJournalRows = () => {
-    orderedEntries.slice(journalShown, journalShown + 30)
-      .forEach(renderEntryRow);
-    journalShown = Math.min(orderedEntries.length,
-      journalShown + 30);
-    const old = els.journalList.querySelector(".journal-more");
-    if (old) old.remove();
-    if (journalShown < orderedEntries.length) {
-      const more = chipButton(
-        "More entries (" +
-          (orderedEntries.length - journalShown) + " more)",
-        "Show more journal entries",
-        addJournalRows, "chip journal-more");
-      els.journalList.appendChild(more);
+  /* Journal day seeds v210: group by day, newest day
+     first. Each day is one seed pill with its count;
+     entries render only when the day breaks open, so
+     a long journal is a short list of days. Today
+     stands open; a filter opens every matching day
+     so matches are never hidden inside a fold. */
+  const journalDays = [];
+  const journalDayByDate = new Map();
+  orderedEntries.forEach(entry => {
+    if (!journalDayByDate.has(entry.date)) {
+      const day = { date: entry.date, entries: [] };
+      journalDayByDate.set(entry.date, day);
+      journalDays.push(day);
     }
-  };
-  addJournalRows();
+    journalDayByDate.get(entry.date).entries.push(entry);
+  });
+  const journalToday = todayLabel();
+  const journalYesterdayDate = new Date();
+  journalYesterdayDate.setDate(journalYesterdayDate.getDate() - 1);
+  const journalYesterday = journalYesterdayDate.toLocaleDateString(
+    undefined, { year: "numeric", month: "long", day: "numeric" });
+  journalDays.forEach((day, dayIdx) => {
+    const wrap = document.createElement("div");
+    wrap.className = "journal-day";
+    const head = document.createElement("button");
+    head.type = "button";
+    head.className = "btn journal-day-seed";
+    const body = document.createElement("div");
+    body.className = "journal-day-body";
+    body.id = "journal-day-" + dayIdx;
+    head.setAttribute("aria-controls", body.id);
+    const label = (day.date === journalToday ? "Today · "
+      : day.date === journalYesterday ? "Yesterday · " : "") +
+      day.date + " · " + day.entries.length +
+      (day.entries.length === 1 ? " entry" : " entries");
+    let rendered = false;
+    const renderDay = () => {
+      if (rendered) return;
+      rendered = true;
+      day.entries.forEach(entry => renderEntryRow(entry, body));
+    };
+    let open = journalFilter ? true
+      : journalDayOpen.has(day.date)
+        ? journalDayOpen.get(day.date)
+        : day.date === journalToday;
+    paintFold(head, body, label, open);
+    if (open) renderDay();
+    head.addEventListener("click", () => {
+      open = !open;
+      journalDayOpen.set(day.date, open);
+      paintFold(head, body, label, open);
+      if (open) renderDay();
+    });
+    wrap.append(head, body);
+    els.journalList.appendChild(wrap);
+  });
 }
 /* Minimal screens v39: one writing canvas. Note and Check-in
    share the single text box behind a segmented toggle; each
@@ -21234,7 +21292,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-compact-study-popup-choices-v209";
+const OFFLINE_CACHE = "radar-journal-day-seeds-v210";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
