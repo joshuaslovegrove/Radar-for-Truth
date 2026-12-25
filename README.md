@@ -4,10 +4,15 @@
 Hebrew or Greek root.**
 Live: https://joshuaslovegrove.github.io/Radar-for-Truth/
 
-All 66 books in large print, honest labels on every
+All 66 books in adjustable large text (starts 17px,
+A-/A+ about 12-32px, Easy reading at least 28px to
+40px, before browser zoom), honest labels on every
 layer, a journal that lives on your device.
-No account, no ads, no tracking, no cost.
-Works offline; verse and word links open right
+No account, no ads, no tracking built into the app
+(the GitHub Pages host logs basic visit details), no cost.
+Works offline after Download All (chapters are kept
+as read before that; the Offline status line in
+Settings states what is actually kept); verse and word links open right
 at the verse (try `?book=John&chapter=3&verse=16`
 or `?strongs=H2617`).
 
@@ -2974,6 +2979,21 @@ Library live in the household version.
     see-all in Branch, Fruit/jot aria) reworded to name
     their true place. No new files; Download All
     stays 126.
+170al. Genesis 1:1 audit v221 (Dec 25, 2026; Joshua
+    pasted a third-party audit ~1:33 PM, fact-checked
+    against source): BSB bundle checksum published in
+    Sources/README with scope and the honest note that
+    no upstream release number/date was recorded when
+    bundled; Hebrew prefix (be-/ha-/ve-) and object
+    marker et explanation in panel meta ? and Guide,
+    untraced never means absent; Elohim plural-form /
+    singular-verb note on H430; lemma named as
+    dictionary headword form; no-tracking qualified
+    as built-into-the-app with host logging named;
+    text sizes stated (17px start, 12-32px A-/A+,
+    Easy 28-40px); offline wording states Download
+    All first and the status line as proof. No new
+    files; Download All stays 126.
 171. GitHub Pages live; test on a real phone
 172. Android wrapper (APK), signed, direct share
 
@@ -2983,6 +3003,15 @@ Nothing called done until the reader's side verifies it.
 ## Text
 
 Scripture text: Berean Standard Bible (BSB), public domain.
+Bundled from bereanbible.com/bsb.txt, structure from
+bsb_usfm.zip. No upstream BSB release number or date
+was recorded when bundled, so none is claimed.
+Bundle checksum, computed Dec 25, 2026 — SHA-256 over
+the 66 bundled book files (data/books/*.js) in filename
+order, each preceded by its filename and a newline,
+content followed by a newline:
+`1adaf2bdeaeaff96a9cb7ffefc42a67f95cc5282a5a8780f6702d3ca7edae81c`
+It pins this app's copy, not an upstream release.
 Word meanings: Strong's Hebrew (1894) and Greek (1890) dictionaries,
 public domain. Traced-layer alignment: STEPBible TAHOT/TAGNT,
 Tyndale House /

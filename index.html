@@ -11,12 +11,12 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Radar">
 <title>Radar for Truth — Free BSB Bible Study with Hebrew &amp; Greek Word Roots</title>
-<meta name="description" content="Free Bible study in the Berean Standard Bible (BSB): all 66 books in large print, tap any word to see its Hebrew or Greek root and meaning, honest labels, a journal on your device. No account, no ads, works offline.">
+<meta name="description" content="Free Bible study in the Berean Standard Bible (BSB): all 66 books in adjustable large text, tap any word to see its Hebrew or Greek root and meaning, honest labels, a journal on your device. No account, no ads, works offline.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://joshuaslovegrove.github.io/Radar-for-Truth/">
 <meta property="og:site_name" content="Radar for Truth">
 <meta property="og:title" content="Radar for Truth — Free BSB Bible Study with Hebrew &amp; Greek Word Roots">
-<meta property="og:description" content="Tap any word in the BSB Bible to see its Hebrew or Greek root. Free, no account, no ads, large print, works offline.">
+<meta property="og:description" content="Tap any word in the BSB Bible to see its Hebrew or Greek root. Free, no account, no ads, adjustable large text, works offline after Download All.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://joshuaslovegrove.github.io/Radar-for-Truth/">
 <meta property="og:image" content="https://joshuaslovegrove.github.io/Radar-for-Truth/icon-512.png">
@@ -26,7 +26,7 @@
 <meta name="twitter:description" content="Tap any word in the BSB Bible to see its Hebrew or Greek root. Free, no account, no ads, works offline.">
 <meta name="twitter:image" content="https://joshuaslovegrove.github.io/Radar-for-Truth/icon-512.png">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"Radar for Truth","url":"https://joshuaslovegrove.github.io/Radar-for-Truth/","description":"Free BSB Bible study: all 66 books in large print, tap any word to see its Hebrew or Greek root and meaning, honest labels, journal on your device. No account, no ads, works offline.","applicationCategory":"EducationalApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires JavaScript","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Joshua Lovegrove"}}
+{"@context":"https://schema.org","@type":"WebApplication","name":"Radar for Truth","url":"https://joshuaslovegrove.github.io/Radar-for-Truth/","description":"Free BSB Bible study: all 66 books in adjustable large text, tap any word to see its Hebrew or Greek root and meaning, honest labels, journal on your device. No account, no ads, works offline.","applicationCategory":"EducationalApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires JavaScript","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Joshua Lovegrove"}}
 </script>
 <!-- Deep links v176: GitHub Pages serves this one
      page for every verse/word link, so search
@@ -122,6 +122,7 @@
       <div id="settingsReadingBody" class="settings-popup-body hidden">
         <p class="study-popup-intro">Text, theme, depth, and the classroom.</p>
       <p class="aa-label" id="aaFontLabel">Text size</p>
+      <p class="aa-note">Reading text starts at 17px. A− / A+ run about 12–32px; Easy reading lifts it to at least 28px and allows 40px. Your browser zoom or phone font size can multiply these.</p>
       <div class="aa-row" role="group" aria-labelledby="aaFontLabel">
         <button id="fontDown" class="btn aa-half" type="button" aria-label="Smaller text">A− Smaller</button>
         <button id="fontUp" class="btn aa-half" type="button" aria-label="Larger text">A+ Larger</button>
@@ -276,7 +277,15 @@
             poetic lines, and section headings follow the official
             BSB text files (USFM), public domain. Section headings are BSB
             editorial headings, not Scripture text; words,
-            punctuation, and capitalization are never altered.</li>
+            punctuation, and capitalization are never altered.
+            Bundled from bereanbible.com/bsb.txt with structure
+            from bsb_usfm.zip; no upstream BSB release number
+            or date was recorded when bundled, so none is
+            claimed. Bundle checksum (SHA-256 over the 66
+            bundled book files in filename order, each preceded
+            by its filename, computed Dec 25, 2026):
+            <code>1adaf2bdeaeaff96a9cb7ffefc42a67f95cc5282a5a8780f6702d3ca7edae81c</code> — it pins this app's copy,
+            not an upstream release.</li>
           <li><strong>Lexicons &amp; Meanings:</strong> Strong's
             Hebrew (1894) &amp; Greek (1890) Dictionaries, public
             domain; Brown-Driver-Briggs (BDB, 1906) via Open Scriptures
@@ -289,8 +298,10 @@
             (lemma) through that matching — not a one-to-one
             dictionary match. One original word may
             span several English words, and some
-            implied words stand untranslated, so
-            English phrasing is not rigid Hebrew or
+            some Hebrew pieces have no separate English word —
+            prefixes carry in (be-), the (ha-), and (ve-), and
+            the object marker et stands untranslated before a
+            definite object — so English phrasing is not rigid Hebrew or
             Greek grammar. Mark 16:9–20, John 7:53–8:11,
             and 2 Corinthians 13:14 carry no tags in
             this matching, so Strong's verse lists omit
@@ -354,7 +365,7 @@
             is ours and is labeled as such.</li>
           <li><strong>Privacy &amp; Offline:</strong> Hosted on
             GitHub Pages with no tracking built into the app
-            and no cookies — no account, no ads, no tracking. Your
+            and no cookies — no account, no ads, and no tracking built into the app (the host still logs basic visit details, below). Your
             journal, place, plans, and seeds are kept by this
             browser on this device; Radar sends none
             of them anywhere. GitHub, like any host, logs basic
@@ -389,7 +400,7 @@
           only — context gives the meaning; debated roots are
           omitted or marked uncertain.</p>
       </div>
-        <p class="aa-version">Radar for Truth — Orphan-pointer sweep v220</p>
+        <p class="aa-version">Radar for Truth — Genesis 1:1 audit v221</p>
       </div>
       </div>
     </div>
@@ -1215,7 +1226,10 @@
           the top of this Guide page, or in
           <strong>Settings</strong> — both
           switches share the one setting. Words and buttons
-          grow, contrast strengthens, the top bar stays put,
+          grow (reading text starts at 17px; A− / A+ run about
+          12–32px, Easy reading lifts to at least 28px and
+          allows 40px, before browser zoom or phone font size),
+          contrast strengthens, the top bar stays put,
           Listen gains a Slowest speed, and a
           <strong>Print chapter</strong> button puts the chapter
           on paper in large print. One tap turns it back off.</p>
@@ -1252,8 +1266,17 @@
           to their underlying Hebrew or Greek original word
           (lemma) through STEPBible's word matching — not a one-to-one dictionary
           match. One original word may span several English
-          words, and some implied words stand untranslated.
-          So a tap shows the tagged original word behind the
+          words, and some Hebrew pieces have no separate
+          English word: prefixes carry in (be-), the (ha-),
+          and (ve-) — Genesis 1:1 bereshit is be- + reshith,
+          hashamayim is ha- + shamayim — and the object
+          marker et stands untranslated before a definite
+          object (et hashamayim, ve'et ha'aretz). A small
+          English word standing untraced may ride on such a
+          prefix; untraced never means absent from the Hebrew.
+          So a tap shows the tagged original word (lemma — the
+          dictionary headword form, not always the exact form
+          in the verse) behind the
           English;
           do not read English phrasing as rigid Hebrew or
           Greek grammar. Three passages — Mark 16:9–20,
@@ -1428,8 +1451,10 @@
         <summary>Offline &amp; Backups</summary>
       <details class="faq-details">
         <summary>Is Radar free? Do I need an account?</summary>
-        <p class="note">Free, with no account, ads, tracking, or
-          cookies — your words stay on this device unless you start
+        <p class="note">Free, with no account, ads, cookies, or
+          tracking built into the app — the GitHub Pages host
+          still logs basic visit details when the site loads.
+          Your words stay on this device unless you start
           a backup, share, or Speak dictation.</p>
         <details class="honesty-fold"><summary>Learn more</summary>
         <p class="note">Your journal, place,
@@ -1471,8 +1496,11 @@
       </details>
       <details class="faq-details">
         <summary id="guide-offline">How big is the download? Does it work offline?</summary>
-        <p class="note">Download All keeps the whole app for offline
-          reading — about 25 MB, kept for now rather than permanent.</p>
+        <p class="note">After Download All, the whole app is kept
+          on this device for offline reading — about 25 MB, kept
+          for now rather than permanent. Before that download,
+          chapters are kept as you read them; offline is proven
+          by the Offline status line in Settings, not assumed.</p>
         <details class="honesty-fold"><summary>Learn more</summary>
         <p class="note">The reader itself is small; chapters are kept
           as you read. <strong>Download All for Offline</strong>

@@ -1,3 +1,11 @@
+/* Genesis 1:1 audit v221 (Joshua pasted third-party
+   audit Dec 25 2026 ~1:33 PM; fact-checked, true
+   items fixed): BSB bundle checksum + unrecorded-
+   release honesty in Sources/README, Hebrew prefix/
+   et-marker explanation, Elohim plural-form note,
+   form/lemma/gloss label precision, no-tracking
+   qualifier, stated text sizes, offline wording.
+   No new files; Download All stays 126. */
 /* Orphan-pointer sweep v220 (Joshua, Dec 25 2026,
    ~1:20 PM screenshot: "Count above?" — Root popup
    named a count that stood only in the panel glance
@@ -15027,8 +15035,11 @@ const PANEL_EXPLAINERS = {
       "through STEPBible's word matching — not a " +
       "one-to-one dictionary " +
       "match. One original word may span several " +
-      "English words, and some implied words " +
-      "stand untranslated, so do not read English " +
+      "English words, and some Hebrew pieces have no " +
+      "separate English word: prefixes carry in (be-), " +
+      "the (ha-), and (ve-), and the object marker et " +
+      "stands untranslated before a definite object. " +
+      "So do not read English " +
       "phrasing as rigid Hebrew or Greek grammar.",
     heavy: "Original word (lemma), how it sounds " +
       "(transliteration), Strong's number, and mention " +
@@ -15038,8 +15049,11 @@ const PANEL_EXPLAINERS = {
       "The English-to-original-word match comes from " +
       "STEPBible TAHOT/TAGNT word matching, not a " +
       "one-to-one dictionary match: one original " +
-      "word may span several English words, and " +
-      "implied words may stand untranslated. " +
+      "word may span several English words, and some " +
+      "Hebrew pieces have no separate English word: " +
+      "prefixes carry in (be-), the (ha-), and (ve-), " +
+      "and the object marker et stands untranslated " +
+      "before a definite object. " +
       "English phrasing is not rigid Hebrew or " +
       "Greek grammar."
   },
@@ -17114,7 +17128,7 @@ function buildWhyMeaning(e) {
     ? "Traced layer — matched with STEPBible " +
       "word matching"
     : "Starter layer — hand-traced entry";
-  row.textContent = "Why this meaning? Source: " +
+  row.textContent = "Why this meaning? Dictionary source: " +
     source + " \u00b7 " + e.strongs +
     (lemma ? " \u00b7 original word (lemma) " + lemma : "") +
     " \u00b7 " + status +
@@ -17276,6 +17290,13 @@ function renderEntry(e) {
       scopeName + " — not inside hyphenated words. The \u2605 " +
       "First mention pill in the Plain sense box is the " +
       "first of those mentions.";
+  }
+  if (e.strongs === "H430") {
+    factsText += " Elohim is plural in form; in " +
+      "Genesis 1:1 the verb created (bara) is singular, " +
+      "and BSB prints \u201cGod.\u201d Form and grammar are " +
+      "named as they stand \u2014 no doctrine is built on " +
+      "the ending alone here.";
   }
   facts.textContent = factsText;
   /* Dive modes v68 — Kid: word, the original word in
@@ -21719,7 +21740,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-orphan-pointer-sweep-v220";
+const OFFLINE_CACHE = "radar-genesis-audit-v221";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
