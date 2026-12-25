@@ -1,3 +1,16 @@
+/* Hinge words on Search v140 (Joshua, Dec 25
+   2026, 3:19 AM): under the Search example chips,
+   one quiet seed pill — "Hinge words — 20 words
+   doctrine hangs on" — closed by default, opens
+   the 20 hinge words as a pill grid with today's
+   hinge first and marked. Tap runs that word's
+   search in place; a running search folds the
+   examples and hinge pill away so results own
+   the screen, and Clear restores the starters
+   closed. Kid mode shows words only, no Strong's
+   machinery. Doctrine data is bundled, so it
+   works offline. No new files; Download All
+   stays 126 files, about 25 MB. */
 /* Hinge badge v139 (Joshua, Dec 25 2026,
    3:09 AM): Study engagement stage 3 — when a
    panel word is one of the 20 Follow the
@@ -2309,7 +2322,7 @@ const els = {};
  "readingModeToggle","overviewFold","pageBar","chapterNav",
  "prevChapter","nextChapter",
  "prevPage","nextPage","pageStatus","howtoBtn","helpBtn",
- "searchInput","searchStatus","searchClear",
+ "searchInput","searchStatus","searchClear","searchHinge",
  "searchResults","returnBar","returnBtn","returnDismiss",
  "planPicker","planStatus","planNextHeading","planNextRange","planNextNote",
  "planReadBtn","planDoneBtn","planStartInput","planStartBtn","planStartStatus",
@@ -2588,6 +2601,9 @@ function setDiveMode(mode, opts) {
      daily hinge line stands down in Kid mode so the
      weekly treasure is the one word card. */
   if (typeof paintHingeHook === "function") paintHingeHook();
+  if (typeof paintSearchHinge === "function") {
+    paintSearchHinge();
+  }
   if (typeof paintKidStudyCards === "function") {
     paintKidStudyCards();
   }
@@ -3788,6 +3804,7 @@ function seedPill(parent, key, glyph, label, opts) {
   let inlineAll = expandable && heavyExpandAll &&
     diveMode === "heavy" && !walk;
   let open = inlineAll ? true : popupMode ? false
+    : opts.alwaysClosed ? false
     : opts.forceOpen ? true
     : (opts.freshClosed && sheetFreshDive) ? false
     : foldIsOpen("foldSeedPill", key, !!opts.defaultOpen);
@@ -3825,7 +3842,8 @@ function seedPill(parent, key, glyph, label, opts) {
       return;
     }
     open = !!v;
-    if (!opts.forceOpen && !opts.popup) {
+    if (!opts.forceOpen && !opts.popup &&
+        !opts.alwaysClosed) {
       foldSet("foldSeedPill", key, open);
     }
     paint();
@@ -12973,10 +12991,75 @@ function paintSearchClear() {
       !els.searchInput.value);
   }
 }
+/* Hinge words on Search v140: the starter road —
+   example chips plus the hinge seed pill — stands
+   while no search is running, folds away once one
+   runs so results own the screen, and Clear brings
+   it back with the hinge pill closed again. */
+let searchStartersFolded = false;
+function paintSearchStarters() {
+  const examples = document.querySelector(
+    ".search-examples");
+  if (examples) {
+    examples.classList.toggle("hidden",
+      searchStartersFolded);
+  }
+  if (els.searchHinge) {
+    els.searchHinge.classList.toggle("hidden",
+      searchStartersFolded);
+  }
+}
+function paintSearchHinge() {
+  const box = els.searchHinge;
+  if (!box) return;
+  box.innerHTML = "";
+  const words = hingeWords();
+  if (!words.length) return;
+  const today = todaysHingeWord();
+  const pill = seedPill(box, "search-hinge", "\u25cf",
+    "Hinge words — 20 words doctrine hangs on",
+    { alwaysClosed: true });
+  pill.head.classList.add("search-hinge-head");
+  const grid = document.createElement("div");
+  grid.className = "search-hinge-grid";
+  grid.setAttribute("role", "group");
+  grid.setAttribute("aria-label",
+    "Hinge words — tap one to search it");
+  const ordered = today
+    ? [today].concat(words.filter(w => w !== today))
+    : words.slice();
+  ordered.forEach(item => {
+    const isToday = !!today && item === today;
+    const sid = diveMode === "kid"
+      ? "" : hingeStrongs(item);
+    const chip = document.createElement("button");
+    chip.type = "button";
+    chip.className = "pill search-hinge-chip" +
+      (isToday ? " search-hinge-today" : "");
+    chip.textContent = (isToday ? "\u2605 " : "") +
+      item.word + (sid ? " \u00b7 " + sid : "") +
+      (isToday ? " \u00b7 today" : "");
+    chip.setAttribute("aria-label",
+      "Search \u201c" + item.word + "\u201d" +
+      (isToday ? " — today's hinge word" : ", a hinge word") +
+      (sid ? " (" + sid + ")" : ""));
+    chip.addEventListener("click", () => {
+      els.searchInput.value = item.word;
+      runSearch();
+    });
+    grid.appendChild(chip);
+  });
+  pill.body.appendChild(grid);
+  paintSearchStarters();
+}
 function runSearch() {
   paintSearchClear();
   const query = els.searchInput.value.trim();
   els.searchResults.innerHTML = "";
+  /* v140: a running search folds the starters away;
+     an empty search leaves them standing. */
+  searchStartersFolded = !!query;
+  paintSearchStarters();
   if (!query) {
     els.searchStatus.textContent = diveMode === "kid"
       ? "Type a word, or a reference like John 3:16."
@@ -13182,11 +13265,16 @@ if (els.searchClear) {
     els.searchInput.value = "";
     els.searchResults.innerHTML = "";
     els.searchStatus.textContent = "";
+    /* v140: Clear restores the starters, hinge
+       pill closed again. */
+    searchStartersFolded = false;
+    paintSearchHinge();
     paintSearchClear();
     els.searchInput.focus();
   });
 }
 paintSearchClear();
+paintSearchHinge();
 
 /* ---------- Strong's-number lemma search (v17) ----------
    Joshua, Dec 24, 2026: "Make the Strong's number itself

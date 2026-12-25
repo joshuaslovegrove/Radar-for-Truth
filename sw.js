@@ -1,3 +1,9 @@
+/* Radar for Truth — offline cache, Hinge words
+   on Search v140 (Joshua, Dec 25 2026, 3:19 AM:
+   hinge seed pill under Search examples, 20-word
+   grid, today marked, tap searches). No new
+   files; Download All stays 126 files, about
+   25 MB.) */
 /* Radar for Truth — offline cache, Hinge badge
    v139 (Joshua, Dec 25 2026, 3:09 AM: hinge
    badge in the word panel, Doctrine link, exact
@@ -535,7 +541,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-hinge-badge-v139";
+const CACHE = "radar-hinge-search-v140";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest

@@ -1966,8 +1966,22 @@ Library live in the household version.
     rest the badge; the chapter-end Foundations
     bridge stays true-only. No new files;
     Download All stays 126 files, about 25 MB.
-131. GitHub Pages live; test on a real phone
-132. Android wrapper (APK), signed, direct share
+131. Hinge words on Search v140 (Dec 25, 2026;
+    Joshua 3:19 AM). Under the Search example
+    chips, one quiet seed pill — "Hinge words —
+    20 words doctrine hangs on" — closed by
+    default, opens the 20 hinge words as a pill
+    grid with today's hinge first and marked.
+    Tap runs that word's search in place; a
+    running search folds the examples and hinge
+    pill away so results own the screen, and
+    Clear restores the starters closed. Kid mode
+    shows words only, no Strong's machinery.
+    Doctrine data bundled, offline. No new
+    files; Download All stays 126 files, about
+    25 MB.
+132. GitHub Pages live; test on a real phone
+133. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.
