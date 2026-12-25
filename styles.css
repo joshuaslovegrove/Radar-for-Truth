@@ -1664,7 +1664,6 @@ html[data-theme="light"] .backdrop{background:rgba(31,30,28,.28)}
 }
 html[data-dive-mode="kid"] .panel-body .plain-sense{font-size:1.3em}
 .kid-story{font-size:1.05em}
-.kid-listen{width:100%; min-height:56px; font-weight:bold}
 .heavy-facts{margin-top:12px}
 
 /* Light enrich v69: dictionary entries and Treasury
@@ -2968,3 +2967,52 @@ html[data-easy="on"] .panel-top-return{min-height:60px}
 .panel-subbar{justify-content:space-between}
 .panel-step-btn{min-width:96px; padding:10px 14px}
 .panel-step-btn .step-word{display:inline}
+
+/* Panel Listen centered v117 (Joshua, Dec 24
+   2026, 10:16 PM: "Listen can go in between
+   Prev and Next. The other pills can be
+   centered"). One centered row — Prev, Listen,
+   Next — three even pills, Listen amber so the
+   thumb finds it at night. Seed pills, drawer
+   heads, the family-trail pill, path, trail
+   pills, chips, and the foot center in their
+   rows; the ? column stays left (v112), pills
+   centering in the room beside it. Targets
+   stay 48px and up; Easy reading keeps its
+   room. */
+.panel-subbar{justify-content:center}
+.panel-step-btn,.panel-listen-btn{
+  flex:1 1 0; min-width:0; max-width:160px;
+  min-height:48px; padding:10px 8px;
+  white-space:nowrap; overflow:hidden;
+  font-size:min(.95em,17px);
+}
+.panel-step-btn .step-word{display:inline}
+.panel-listen-btn{
+  background:var(--accent); color:var(--accent-text);
+  border-color:var(--accent); font-weight:bold;
+  border-radius:999px;
+}
+html[data-easy="on"] .panel-step-btn,
+html[data-easy="on"] .panel-listen-btn{min-height:60px}
+.flow-bar{justify-content:center}
+.seed-pill-row,.drawer-row{justify-content:center}
+.seed-pill-row .seed-pill,
+.drawer-row .drawer-head{
+  flex:0 1 auto; width:min(320px,100%);
+  margin-inline:auto;
+}
+.panel .drawer-head{display:block; margin-inline:auto}
+.family-trail-pill{
+  display:flex; width:fit-content; max-width:100%;
+  margin-inline:auto;
+}
+.panel .trail-pills{justify-content:center}
+.panel .pill-row,.panel .ref-list{
+  justify-content:safe center;
+}
+.panel-body > .chip{
+  display:block; width:fit-content; max-width:100%;
+  margin-inline:auto;
+}
+.panel-foot{justify-content:center}

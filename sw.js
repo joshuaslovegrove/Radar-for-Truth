@@ -1,3 +1,8 @@
+/* Radar for Truth — offline cache, Panel Listen
+   centered v117 (Joshua, Dec 24 2026, 10:16 PM:
+   "Listen can go in between Prev and Next. The
+   other pills can be centered"). No new files;
+   Download All stays 126 files, about 25 MB.) */
 /* Radar for Truth — offline cache, Panel
    navigation ease v116 (Joshua, Dec 24 2026,
    10:04 PM: navigation hard in the panel).
@@ -441,7 +446,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-panel-navigation-ease-v116";
+const CACHE = "radar-panel-listen-centered-v117";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest

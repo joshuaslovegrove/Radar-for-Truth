@@ -1681,8 +1681,22 @@ Library live in the household version.
     the stepping row hides when there is no word
     to step to. No new files; Download
     All stays 126 files, about 25 MB.
-108. GitHub Pages live; test on a real phone
-109. Android wrapper (APK), signed, direct share
+108. Panel Listen centered v117 (Dec 24, 2026;
+    Joshua 10:16 PM: "Listen can go in between
+    Prev and Next. The other pills can be
+    centered"). The stepping row centers as
+    Prev, Listen, Next; Listen reads the pinned
+    verse's chapter aloud from that verse and
+    returns to reading, in every mode — the Kid
+    big Listen button in the body retires up
+    here, and the Kid walk taps this Listen.
+    Seed pills, drawer heads, the family-trail
+    pill, path, trail pills, chips, and the foot
+    center in their rows; the ? column stays
+    left. No new files; Download All stays 126
+    files, about 25 MB.
+109. GitHub Pages live; test on a real phone
+110. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.

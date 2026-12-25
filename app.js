@@ -1,3 +1,15 @@
+/* Panel Listen centered v117 (Joshua, Dec 24
+   2026, 10:16 PM: "Listen can go in between Prev
+   and Next. The other pills can be centered").
+   The stepping row centers as Prev, Listen, Next;
+   Listen reads the pinned verse's chapter aloud
+   from that verse and returns to reading (the Kid
+   big Listen button in the body retires up here,
+   and the Kid walk taps this Listen). Seed pills,
+   drawer heads, family-trail pill, path, trail
+   pills, chips, and the foot center in their rows;
+   the ? column stays left (v112). No new files;
+   Download All stays 126 files, about 25 MB. */
 /* Panel navigation ease v116 (Joshua, Dec 24
    2026, 10:04 PM: "it won't let me navigate in
    the panel that well at all"). Stage 2 of 2:
@@ -1508,7 +1520,7 @@ const els = {};
 ["placePillBtn","pickerPanel","pickerTitle","pickerBody",
  "pickerBack","pickerCancel","pickerFilterForm","pickerFilterInput","pickerFilterStatus","bookNote","overviewToggle","contextCard","chapterHeading","verses",
  "panel","panelBackdrop","panelBody","panelFoot","panelVerse","panelTrail","panelTrailBtn","panelHelp",
- "panelDrag","panelSubbar","panelWordPrev","panelWordNext",
+ "panelDrag","panelSubbar","panelWordPrev","panelListen","panelWordNext",
  "portionBar","journalRef","journalText",
  "journalList","journalStatus","themeToggle","studyMarksToggle","marksLegend","aaBtn","aaPopover","aaClose",
  "readingModeToggle","overviewFold","pageBar","chapterNav",
@@ -2828,7 +2840,7 @@ const WALK_DEFS = {
     steps: {
       1: "Step 1 of 3 — Plant a seed: tap “created” in Genesis 1:1. The panel will open full screen.",
       2: "Step 2 of 3 — On your radar: the verse stays pinned at the top, your word marked. The path goes Seed, First, Story, Tell. Seed pills break open when tapped, and any ? explains its part — you learn the panel inside the panel. “What it means” first, then the story card — a retelling, not Scripture.",
-      3: "Step 3 of 3 — Fruit: tap ▶ Listen to this chapter and hear Genesis 1 read aloud.",
+      3: "Step 3 of 3 — Fruit: tap ▶ Listen, between Prev and Next, and hear Genesis 1 read aloud.",
       4: "Walk complete ✓ Plant, grow, listen. Swipe the panel left or right to step word to word; Close brings you back to your exact place in reading. Your seed is growing in the garden on Study — and every ? in the panel will teach its part whenever you tap it. Depth (Kid, Light, Heavy) is chosen in Help or Settings; the panel itself stays quiet."
     }
   },
@@ -3010,6 +3022,11 @@ function setupGuidedWalk() {
           (walk.mode === "heavy" && walk.step === 2)) {
         walk.step += 1;
         paintWalkCoach();
+        /* v117: Kid step 3 stands the panel Listen
+           between Prev and Next. */
+        if (typeof paintPanelControls === "function") {
+          paintPanelControls();
+        }
         return;
       }
       if ((walk.mode === "light" && walk.step === 4) ||
@@ -6984,11 +7001,36 @@ function paintPanelControls() {
     ? verseWordEls(sheetMark.v) : [];
   const show = !walk && words.length > 1 &&
     sheetMark.occ >= 0 && sheetMark.occ < words.length;
+  /* v117: Listen stands between Prev and Next,
+     centered. It reads the pinned verse's chapter
+     aloud from that verse, so it stands only where
+     that verse truly is the chapter under the
+     panel — never a guessed chapter. In a walk it
+     stands only for the Kid walk's Listen step,
+     Prev/Next still resting so steps stay exact. */
+  const listenBtn = els.panelListen;
+  const pinned = panelVerseRef();
+  const kidWalkListen = walk && walk.mode === "kid" &&
+    walk.step === 3;
+  const showListen = !!listenBtn && listenSupported &&
+    !!pinned && studyStack.length > 0 &&
+    pinned[0] === bookIdx && pinned[1] === chapter &&
+    (!walk || kidWalkListen);
+  if (listenBtn) {
+    listenBtn.classList.toggle("hidden", !showListen);
+    if (showListen) {
+      listenBtn.setAttribute("aria-label",
+        "Listen to " + BOOKMETA[bookIdx].name + " " +
+        chapter + " read aloud from verse " + pinned[2] +
+        " — closes the panel and returns to reading");
+    }
+  }
   /* v116: no mode row in the panel; the stepping
-     row itself rests hidden when there is no
-     verse word to step to. */
+     row itself rests hidden when there is nothing
+     to step to and no Listen to stand. */
   if (els.panelSubbar) {
-    els.panelSubbar.classList.toggle("hidden", !show);
+    els.panelSubbar.classList.toggle("hidden",
+      !show && !showListen);
   }
   prev.classList.toggle("hidden", !show);
   next.classList.toggle("hidden", !show);
@@ -7035,6 +7077,25 @@ if (els.panelWordPrev) {
 }
 if (els.panelWordNext) {
   els.panelWordNext.addEventListener("click", () => stepWord(1));
+}
+/* Panel Listen centered v117: tap Listen and the
+   panel gives way to reading aloud from the pinned
+   verse — the same road the Kid body button took,
+   now between Prev and Next in every mode. The Kid
+   walk finishes on this tap. */
+if (els.panelListen) {
+  els.panelListen.addEventListener("click", () => {
+    const pinned = panelVerseRef();
+    if (!pinned || pinned[0] !== bookIdx ||
+        pinned[1] !== chapter) return;
+    const from = pinned[2];
+    const kidWalkDone = walk && walk.mode === "kid" &&
+      walk.step === 3;
+    if (kidWalkDone) walk.step = 4;
+    closePanel(false);
+    startListen(from);
+    if (kidWalkDone) paintWalkCoach();
+  });
 }
 /* Full-screen panel v110: the verse pins at the
    panel top — on their radar — with the tapped
@@ -10253,28 +10314,9 @@ function renderEntry(e) {
     /* Kid stories v71: Egermeier retelling card for
        this chapter, where one honestly matches */
     appendKidStory(els.panelBody, studyOrigin);
-    if (typeof listenSupported !== "undefined" && listenSupported &&
-        studyOrigin && studyOrigin[0] === bookIdx &&
-        studyOrigin[1] === chapter) {
-      const listenBtn = document.createElement("button");
-      listenBtn.type = "button";
-      listenBtn.className = "btn primary kid-listen";
-      listenBtn.textContent = "\u25b6 Listen to this chapter";
-      listenBtn.setAttribute("aria-label",
-        "Listen to " + BOOKMETA[bookIdx].name + " chapter " +
-        chapter + " read aloud from verse " + studyOrigin[2]);
-      listenBtn.addEventListener("click", () => {
-        const from = studyOrigin[2];
-        /* Mode walks v72: Kid walk finishes on Listen. */
-        const kidWalkDone = walk && walk.mode === "kid" &&
-          walk.step === 3;
-        if (kidWalkDone) walk.step = 4;
-        closePanel(false);
-        startListen(from);
-        if (kidWalkDone) paintWalkCoach();
-      });
-      els.panelBody.appendChild(listenBtn);
-    }
+    /* v117: Listen stands between Prev and Next in
+       the stepping row (paintPanelControls) — the
+       big body button retires, panel calmer. */
     return;
   }
   const heavy = diveMode === "heavy";
@@ -13944,7 +13986,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-panel-navigation-ease-v116";
+const OFFLINE_CACHE = "radar-panel-listen-centered-v117";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
