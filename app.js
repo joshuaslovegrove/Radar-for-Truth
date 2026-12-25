@@ -1,3 +1,11 @@
+/* Compact Study popup choices v209 (Joshua, Dec 25 2026,
+   ~12:08 PM Trails popup screenshot): popup choices
+   stood as huge ovals and the popup scrolled, which
+   defeats the popup. Every Study popup choice now
+   carries title + short progress/status only in a
+   compact rounded rectangle; descriptions stand in
+   the nested preview intro or the section itself.
+   Popup intros are one short line. */
 /* Compact Study seeds v208 (Joshua, Dec 25 2026,
    ~12:04 PM screenshot): seed pills carry title +
    short progress only in a calm 2x2 grid — the
@@ -4605,11 +4613,10 @@ function studyPopupChoice(title, detail, state, action, selected, opts) {
   const strong = document.createElement("strong");
   strong.textContent = (selected ? "✓ " : "") + title;
   btn.appendChild(strong);
-  if (detail) {
-    const span = document.createElement("span");
-    span.textContent = detail;
-    btn.appendChild(span);
-  }
+  /* v209: detail is description, not choice copy.
+     It belongs in the nested preview intro or the
+     section itself; the choice carries title +
+     short progress/status only. */
   if (state) {
     const small = document.createElement("span");
     small.className = "study-popup-state";
@@ -4617,7 +4624,7 @@ function studyPopupChoice(title, detail, state, action, selected, opts) {
     btn.appendChild(small);
   }
   btn.setAttribute("aria-label",
-    [title, detail, state].filter(Boolean).join(". ") + ".");
+    [title, state].filter(Boolean).join(". ") + ".");
   if (selected) btn.setAttribute("aria-current", "true");
   if (opts.preview) {
     btn.setAttribute("aria-haspopup", "dialog");
@@ -4690,7 +4697,7 @@ function buildTrailPreview(trail, rec, kid) {
       ? "Resume at stop " + (rec.stop + 1) + " of " +
         trail.stops.length + " — nothing owed."
       : trail.stops.length + " stops — begin anytime.";
-  const body = studyPreviewBody(trail.sub + " " + state);
+  const body = studyPreviewBody(trail.sub);
   const start = studyPopupGroup(body, "Start here");
   start.appendChild(studyPopupChoice(
     rec && rec.finished ? "Walk it again"
@@ -4710,24 +4717,21 @@ function buildTrailPreview(trail, rec, kid) {
       (now ? "◎ " : visited ? "● " : "○ ") +
         "Stop " + (i + 1) + " — " + stop.title,
       kid ? stop.kidQ : stop.q,
-      guidedTrailRefText(stop) + " · word: " + stop.word +
-        (now ? " · now" : visited ? " · visited" : " · ahead"),
+      guidedTrailRefText(stop) + " · " + stop.word +
+        (now ? " · now" : visited ? " · visited" : ""),
       () => openTrailChoice(trail, i),
       now));
   });
   return body;
 }
 function buildTopicPreview(topic) {
-  const body = studyPreviewBody(topic.intro +
-    (topic.hinge
-      ? " Hinge word: " + topic.hinge.word +
-        " (" + topic.hinge.orig + ") — " + topic.hinge.note + "."
-      : ""));
+  const body = studyPreviewBody(topic.intro);
   const start = studyPopupGroup(body, "Start here");
   start.appendChild(studyPopupChoice(
     "Open " + topic.name,
     "Every verse with its why line, in Study.",
-    topic.verses.length + " verses · exact BSB",
+    topic.verses.length + " verses" +
+      (topic.hinge ? " · hinge: " + topic.hinge.word : ""),
     () => {
       openStudySection("topics");
       if (topicOpeners[topic.id]) topicOpeners[topic.id](true, true);
@@ -4739,7 +4743,7 @@ function buildTopicPreview(topic) {
     verses.appendChild(studyPopupChoice(
       doctrineRefLabel(ref),
       ref.why,
-      ref.context ? "Context note inside" : "Exact BSB inside",
+      ref.context ? "Context note" : "Exact BSB",
       () => {
         openStudySection("topics");
         if (topicOpeners[topic.id]) {
@@ -4756,11 +4760,7 @@ function buildTopicPreview(topic) {
 }
 function buildWorksheetPreview(ws, doneCount) {
   const total = ws.questions.length;
-  const body = studyPreviewBody(ws.point + " " +
-    (doneCount === total
-      ? "Complete ✓ — finished work stays checked."
-      : doneCount + " of " + total +
-        " done. Grace with setbacks."));
+  const body = studyPreviewBody(ws.point);
   const start = studyPopupGroup(body, "Start here");
   start.appendChild(studyPopupChoice(
     doneCount ? "Continue worksheet " + ws.n
@@ -4775,9 +4775,10 @@ function buildWorksheetPreview(ws, doneCount) {
   const prompts = studyPopupGroup(body, "First prompts");
   ws.questions.slice(0, 4).forEach((q, i) => {
     prompts.appendChild(studyPopupChoice(
-      "Question " + (i + 1),
       q.prompt,
-      q.ref ? foundationsRefLabel(q.ref) : "Write it plain",
+      "",
+      "Question " + (i + 1) +
+        (q.ref ? " · " + foundationsRefLabel(q.ref) : ""),
       () => {
         openStudySection("foundations");
         openWorksheet(ws.id);
@@ -4825,15 +4826,13 @@ function buildPlanPreview(def) {
     : "Next portion: Day " + nextDay + " — " +
       portionLabel(planPortion(def.days, nextDay)) + ".";
   const body = studyPreviewBody(
-    def.days + " days, " + def.pace +
-    ", through all 1,189 chapters. " + nextText +
-    (rec ? " Started " + prettyDate(rec.start) + "." : ""));
+    def.days + " days · " + def.pace + ".");
   const start = studyPopupGroup(body, "Plan detail");
   start.appendChild(studyPopupChoice(
     inUse ? "Open this plan"
       : "Use this plan and open it",
     nextText,
-    doneCount + " of " + def.days + " portions done ✓" +
+    doneCount + " of " + def.days + " done ✓" +
       (inUse ? " · in use" : ""),
     () => choosePlanLength(def, false),
     inUse));
@@ -4856,9 +4855,8 @@ function buildStudyPopupBody(seed) {
 
   if (seed === "trails") {
     intro.textContent = kid
-      ? "Pick a trail. A verse, a word, and a question at every stop."
-      : "Pick a trail — verse, word, question at every stop. " +
-        "Leave anytime and resume where you left; nothing is owed.";
+      ? "A verse, a word, a question at every stop."
+      : "Verse, word, question at every stop.";
     const progress = guidedTrailProgress();
     const done = GUIDED_TRAILS.filter(t =>
       progress[t.id] && progress[t.id].finished).length;
@@ -4872,8 +4870,8 @@ function buildStudyPopupBody(seed) {
       "See the whole list in Study.",
       done || started
         ? done + " of " + GUIDED_TRAILS.length + " walked" +
-          (started ? " · " + started + " in progress" : "")
-        : GUIDED_TRAILS.length + " trails — begin with any stop",
+          (started ? " · " + started + " started" : "")
+        : GUIDED_TRAILS.length + " trails",
       () => {
         guidedTrailOpen = null;
         openStudySection("trails");
@@ -4883,14 +4881,13 @@ function buildStudyPopupBody(seed) {
     GUIDED_TRAILS.forEach(trail => {
       const rec = progress[trail.id];
       const state = rec && rec.finished
-        ? "Walked ✓ · " + trail.stops.length +
-          " stops — walk it again anytime"
+        ? "Walked ✓ · " + trail.stops.length + " stops"
         : rec && (rec.visited.length || rec.stop > 0)
-          ? "Resume at stop " + (rec.stop + 1) + " of " +
-            trail.stops.length + " — nothing owed"
-          : trail.stops.length + " stops — begin anytime";
+          ? "Resume stop " + (rec.stop + 1) + " of " +
+            trail.stops.length
+          : trail.stops.length + " stops";
       list.appendChild(studyPopupChoice(
-        trail.name, trail.sub, state + " · tap for stops preview",
+        trail.name, trail.sub, state,
         btn => openNestedStudyPopup(btn,
           buildTrailPreview(trail, rec, kid),
           trail.name + " — stops preview"),
@@ -4901,9 +4898,7 @@ function buildStudyPopupBody(seed) {
   }
 
   if (seed === "doctrine") {
-    intro.textContent =
-      "Five core truths and the twenty words they rest on. " +
-      "Radar selection · Scripture quoted exactly.";
+    intro.textContent = "Five truths · twenty hinge words.";
     const start = studyPopupGroup(body, "Start here");
     start.appendChild(studyPopupChoice(
       "Today's check-in",
@@ -4916,7 +4911,7 @@ function buildStudyPopupBody(seed) {
       start.appendChild(studyPopupChoice(
         "Today's hinge word — " + today.word,
         today.def,
-        hingeWords().length + " hinge words in all",
+        hingeWords().length + " hinge words",
         () => {
           openStudySection("doctrine");
           openDoctrineWord(today.word, true, false);
@@ -4926,7 +4921,7 @@ function buildStudyPopupBody(seed) {
     start.appendChild(studyPopupChoice(
       "Browse all " + hingeWords().length + " hinge words",
       "Definition first, root, first mention, anchors.",
-      "Words doctrine hangs on",
+      "Definition · root · anchors",
       () => {
         openStudySection("doctrine");
         ensureDoctrineWordsOpen();
@@ -4941,7 +4936,7 @@ function buildStudyPopupBody(seed) {
         lines.appendChild(studyPopupChoice(
           (i + 1) + ". " + item.line,
           item.explain,
-          anchors ? "Anchors: " + anchors : "",
+          anchors, 
           () => {
             openStudySection("doctrine");
             focusStudyTarget($("doctrine-line-" + (i + 1)));
@@ -4961,14 +4956,12 @@ function buildStudyPopupBody(seed) {
   }
 
   if (seed === "topics-foundations") {
-    intro.textContent =
-      "Twelve topics and ten worksheets. " +
-      "Radar selection · Scripture quoted exactly.";
+    intro.textContent = "12 topics · 10 worksheets.";
     const topics = studyPopupGroup(body, "Topics");
     topics.appendChild(studyPopupChoice(
       "All Topics",
       "Twelve everyday questions answered with Scripture.",
-      TOPICS.length + " topics to explore",
+      TOPICS.length + " topics",
       () => {
         openStudySection("topics");
         focusStudyTarget($("topicsList"));
@@ -4980,8 +4973,8 @@ function buildStudyPopupBody(seed) {
         topic.name,
         topic.intro,
         topic.verses.length + " verses" +
-          (topic.hinge ? " · hinge word: " + topic.hinge.word : "") +
-          (open ? " · open now" : "") + " · tap for verse entries",
+          (topic.hinge ? " · hinge: " + topic.hinge.word : "") +
+          (open ? " · open" : ""),
         btn => openNestedStudyPopup(btn,
           buildTopicPreview(topic),
           topic.name + " — verse entries"),
@@ -5002,10 +4995,9 @@ function buildStudyPopupBody(seed) {
       "All Personal Foundations",
       "Ten fill-in-the-blank Scripture studies.",
       complete || questions
-        ? complete + " of " + FOUNDATIONS.length +
-          " studies complete · " + questions +
-          (questions === 1 ? " question" : " questions") + " done ✓"
-        : FOUNDATIONS.length + " studies — begin with the first",
+        ? complete + " of " + FOUNDATIONS.length + " done · " +
+          questions + (questions === 1 ? " question" : " questions")
+        : FOUNDATIONS.length + " studies",
       () => {
         openStudySection("foundations");
         focusStudyTarget($("foundationsList"));
@@ -5018,10 +5010,9 @@ function buildStudyPopupBody(seed) {
       foundations.appendChild(studyPopupChoice(
         ws.n + ". " + ws.title,
         ws.point,
-        (doneCount === total
-          ? "Complete ✓ · " + doneCount + " of " + total + " done"
-          : doneCount + " of " + total + " done") +
-          " · tap for worksheet preview",
+        doneCount === total
+          ? "Complete ✓ · " + doneCount + " of " + total
+          : doneCount + " of " + total + " done",
         btn => openNestedStudyPopup(btn,
           buildWorksheetPreview(ws, doneCount),
           ws.n + ". " + ws.title + " — preview"),
@@ -5031,9 +5022,7 @@ function buildStudyPopupBody(seed) {
   }
 
   /* Plans */
-  intro.textContent =
-    "Whole Bible at your own pace. No streaks or guilt — " +
-    "missed days lose nothing.";
+  intro.textContent = "Whole Bible, your pace.";
   const activeDef = PLAN_DEFS.find(d => d.days === planState.active) ||
     PLAN_DEFS[2];
   const activeRec = planState.plans[activeDef.days];
@@ -5049,7 +5038,7 @@ function buildStudyPopupBody(seed) {
     nextDay === null
       ? "Genesis 1 through Revelation 22, checked off."
       : portionLabel(planPortion(activeDef.days, nextDay)),
-    activeDone + " of " + activeDef.days + " portions read ✓",
+    activeDone + " of " + activeDef.days + " read ✓",
     () => {
       openStudySection("plans");
       focusStudyTarget($("planNextCard"));
@@ -5064,9 +5053,9 @@ function buildStudyPopupBody(seed) {
     lengths.appendChild(studyPopupChoice(
       def.name,
       def.days + " days, " + def.pace + ".",
-      (rec ? doneCount + " of " + def.days + " portions done ✓"
-           : "Not started yet") +
-        (inUse ? " · in use" : "") + " · tap for plan detail",
+      (rec ? doneCount + " of " + def.days + " done ✓"
+           : "Not started") +
+        (inUse ? " · in use" : ""),
       btn => openNestedStudyPopup(btn,
         buildPlanPreview(def),
         def.name + " — plan detail"),
@@ -21245,7 +21234,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-compact-study-seeds-v208";
+const OFFLINE_CACHE = "radar-compact-study-popup-choices-v209";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

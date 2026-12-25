@@ -2807,6 +2807,19 @@ Library live in the household version.
     the tab bar, so pickup, recent, garden, results,
     and entries scroll fully clear with nothing covered
     at rest. No new files; Download All stays 126.
+170z. Compact Study popup choices v209 (Dec 25, 2026;
+    Joshua, ~12:08 PM Trails popup screenshot): popup
+    choices stood as huge ovals with the fourth cut off
+    and the popup scrolling, defeating the popup. Every
+    Study popup choice — Trails, Doctrine, Topics &
+    Foundations, Plans, and nested previews — now stands
+    as a compact rounded rectangle carrying title plus
+    short progress/status only (56px, 64px Easy, no
+    spill). Descriptions move to the nested preview
+    intro or stand in the section itself; popup intros
+    are one short line. Five Trails choices fit one
+    screen at Joshua's text size where possible. No new
+    files; Download All stays 126.
 171. GitHub Pages live; test on a real phone
 172. Android wrapper (APK), signed, direct share
 
