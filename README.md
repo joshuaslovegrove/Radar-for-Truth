@@ -2402,8 +2402,28 @@ Library live in the household version.
     every truth unchanged; README stays
     technical. No new files; Download
     All stays 126.
-160. GitHub Pages live; test on a real phone
-161. Android wrapper (APK), signed, direct share
+160. One prompt, one dismiss v169 (Dec 25,
+    2026; Joshua, 6:32 AM). Duplicate
+    Export (.json)/✕ DOM blocks cleaned
+    for screen readers and keyboard: the
+    first-backup prompt and saved-notes
+    nudge share one bottom element (mode
+    in app.js, never stack); the Settings
+    backup reminder drops its duplicate
+    Export/✕ for a plain "Not now" with
+    export in the fold right below; Study
+    carries one shared ✕ moved to
+    whichever quiet line stands (next-step
+    card, Continue, saved return), aria
+    naming what it dismisses. Hidden
+    blocks are display:none, out of tab
+    order and the accessibility tree;
+    dismissing moves focus to the Study
+    heading / active tab. Every export
+    and dismiss road still works. No new
+    files; Download All stays 126.
+161. GitHub Pages live; test on a real phone
+162. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.

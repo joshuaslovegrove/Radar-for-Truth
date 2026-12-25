@@ -1951,7 +1951,7 @@ html[data-easy="on"] .kid-check-q-list{line-height:1.85}
   margin:0 0 16px}
 .continue-study-btn{flex:1; min-height:52px; text-align:left;
   font-weight:bold}
-.continue-study-dismiss{min-height:52px; min-width:52px}
+.study-dismiss{min-height:52px; min-width:52px}
 .listen-stop-after[aria-pressed="true"]{
   border:4px solid var(--accent);
   text-decoration:underline; text-underline-offset:5px}
@@ -2540,7 +2540,7 @@ html[data-easy="on"] .panel .drawer-head{min-height:60px}
   border:2px solid var(--accent); border-radius:14px;
   background:var(--surface); padding:12px 16px; line-height:1.45;
 }
-.study-next-dismiss{min-height:56px; min-width:52px}
+.study-next .study-dismiss{min-height:56px}
 html[data-easy="on"] .study-next-btn{min-height:64px}
 .garden-preview{
   margin:18px 0 0; text-align:center; color:var(--muted);
@@ -3657,8 +3657,8 @@ html[data-easy="on"] .sentence-starter-chip{min-height:64px}
 
 /* First-backup prompt v142: shares the quiet
    nudge card; targets stay honest in Easy. */
-.first-backup-prompt .btn{min-height:52px}
-html[data-easy="on"] .first-backup-prompt .btn{min-height:64px}
+.backup-nudge .btn{min-height:52px}
+html[data-easy="on"] .backup-nudge .btn{min-height:64px}
 
 /* Doctrine lens note v143 (Joshua, Dec 25 2026,
    3:38 AM): brief transparent note under the

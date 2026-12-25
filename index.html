@@ -173,8 +173,8 @@
            shows only after 10+ unbacked-up updates. -->
       <div id="backupReminder" class="backup-reminder hidden">
         <span id="backupReminderText"></span>
-        <button id="backupReminderExport" class="btn primary" type="button">Export (.json)</button>
-        <button id="backupReminderDismiss" class="btn" type="button" aria-label="Dismiss backup reminder">✕</button>
+        <button id="backupReminderDismiss" class="btn" type="button"
+          aria-label="Not now — dismiss this backup reminder in Settings">Not now</button>
       </div>
       <button id="backupFoldHead" class="fold-head" type="button"
         aria-controls="backupFoldBody"></button>
@@ -347,7 +347,7 @@
           only — context gives the meaning; debated roots are
           omitted or marked uncertain.</p>
       </div>
-        <p class="aa-version">Radar for Truth — Plain language v168</p>
+        <p class="aa-version">Radar for Truth — One prompt, one dismiss v169</p>
       </details>
     </div>
   </div>
@@ -526,7 +526,7 @@
 
   <section id="view-study" class="view hidden">
     <div id="studyDashboard">
-      <h2>Study</h2>
+      <h2 id="studyHeading" tabindex="-1">Study</h2>
       <!-- Next step v138: one clear card atop Study —
            Continue Reading when a plan is truly
            started, else Continue / saved return /
@@ -534,13 +534,15 @@
            merge into this one card. -->
       <div id="studyNext" class="study-next hidden">
         <button id="studyNextBtn" class="btn study-next-btn" type="button"></button>
-        <button id="studyNextDismiss" class="btn study-next-dismiss hidden" type="button"
+        <!-- One shared Study dismiss v169: this single
+             ✕ is moved to whichever quiet line stands
+             (next-step card, Continue, saved return);
+             no second ✕ in the Study header. -->
+        <button id="studyDismiss" class="btn study-dismiss hidden" type="button"
           aria-label="Dismiss this next step">✕</button>
       </div>
       <div id="continueStudy" class="continue-study hidden">
         <button id="continueStudyBtn" class="btn continue-study-btn" type="button"></button>
-        <button id="continueStudyDismiss" class="btn continue-study-dismiss" type="button"
-          aria-label="Dismiss the continue line">✕</button>
       </div>
       <!-- Gentle engagement v84: Continue (personal,
            most-used) first, then today's hinge word —
@@ -562,7 +564,7 @@
            The Continue and saved-word lines each had
            their own dismiss, stacked at the right edge
            like a duplicate; now the single
-           continueStudyDismiss button rides the topmost
+           shared studyDismiss button rides the topmost
            visible line and dismisses the quiet lines
            showing (see placeStudyDismiss in app.js). -->
       <div id="savedReturn" class="saved-return hidden">
@@ -1271,16 +1273,15 @@
      the 3rd journal entry or a completed portion.
      Quiet card, never modal; dismiss or export
      retires it for good. -->
-<div id="firstBackupPrompt" class="backup-nudge first-backup-prompt hidden" role="status">
-  <span id="firstBackupPromptText"></span>
-  <button id="firstBackupPromptExport" class="btn primary" type="button">Export (.json)</button>
-  <button id="firstBackupPromptDismiss" class="btn uniform-close" type="button"
-    aria-label="Dismiss backup prompt">✕</button>
-</div>
-<div id="backupNudge" class="backup-nudge hidden" role="status">
-  <span id="backupNudgeText"></span>
-  <button id="backupNudgeExport" class="btn primary" type="button">Export (.json)</button>
-  <button id="backupNudgeDismiss" class="btn uniform-close" type="button"
+<!-- One backup prompt v169: the first-backup prompt
+     and the saved-notes nudge share this single
+     element (mode set in app.js); they never stack
+     and no duplicate Export/✕ stands in the DOM. -->
+<div id="backupPrompt" class="backup-nudge hidden" role="status">
+  <span id="backupPromptText"></span>
+  <button id="backupPromptExport" class="btn primary" type="button"
+    aria-label="Export backup (.json) from this reminder">Export (.json)</button>
+  <button id="backupPromptDismiss" class="btn uniform-close" type="button"
     aria-label="Dismiss backup reminder">✕</button>
 </div>
 <div id="listenMini" class="listen-mini hidden" role="group"

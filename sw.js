@@ -1,3 +1,8 @@
+/* One prompt, one dismiss v169 (Joshua, Dec 25 2026,
+   6:32 AM): duplicate Export/✕ DOM blocks merged —
+   one bottom backup prompt, Settings reminder plain
+   "Not now", one shared Study ✕. No new files;
+   Download All stays 126 files. */
 /* Plain language v168 (Joshua, Dec 25 2026, 6:26 AM):
    Guide/FAQ/Sources/Settings jargon swept to everyday
    words, truths/licenses/years unchanged. */
@@ -680,7 +685,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-plain-language-v168";
+const CACHE = "radar-one-prompt-v169";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest

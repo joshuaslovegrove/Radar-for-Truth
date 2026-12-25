@@ -1,3 +1,16 @@
+/* One prompt, one dismiss v169 (Joshua, Dec 25 2026,
+   6:32 AM): duplicate Export (.json)/✕ blocks cleaned
+   for screen readers and keyboard. The first-backup
+   prompt and saved-notes nudge now share ONE bottom
+   element (backupPromptMode: "first" | "nudge"); the
+   Settings reminder drops its duplicate Export/✕ and
+   keeps a plain "Not now" (export stands in the fold
+   right below); Study carries ONE shared ✕ moved to
+   whichever quiet line stands. Hidden blocks are
+   display:none — out of the tab order and the
+   accessibility tree — and dismissing moves focus to
+   a named place instead of dropping it. No behavior
+   loss: every export and dismiss road still works. */
 /* Plain language v168 (Joshua, Dec 25 2026, 6:26 AM):
    Guide/FAQ/Sources/Settings jargon swept to everyday
    words, truths/licenses/years unchanged. */
@@ -1919,24 +1932,33 @@ function savedNoteWordCount() {
     return typeof v === "number" && v > 0 ? Math.floor(v) : 0;
   } catch (e) { return 0; }
 }
+let backupPromptMode = null; /* "first" | "nudge" */
 function paintBackupNudge() {
-  const box = document.getElementById("backupNudge");
+  const box = document.getElementById("backupPrompt");
   if (!box) return;
   const n = savedNoteWordCount();
   const dismissedAt =
     store.get("backupNudgeDismissedAt", 0) || 0;
   /* First-backup prompt v142 takes precedence:
-     backup prompts never stack. */
+     backup prompts never stack — one element. */
   const show = !firstBackupPromptVisible &&
     n >= 5 && n - dismissedAt >= 5;
-  box.classList.toggle("hidden", !show);
-  document.body.classList.toggle("backup-nudge-on", show);
   if (show) {
-    document.getElementById("backupNudgeText").textContent =
+    backupPromptMode = "nudge";
+    box.classList.remove("hidden");
+    document.getElementById("backupPromptText").textContent =
       "You've saved " + n + " notes or words since " +
       "your last backup. Export a .json backup when " +
       "you're ready — no rush.";
+    document.getElementById("backupPromptDismiss")
+      .setAttribute("aria-label",
+        "Dismiss backup reminder");
+  } else if (backupPromptMode === "nudge") {
+    backupPromptMode = null;
+    box.classList.add("hidden");
   }
+  document.body.classList.toggle("backup-nudge-on",
+    !box.classList.contains("hidden"));
 }
 function noteWordSaved() {
   try {
@@ -2030,9 +2052,12 @@ function saveFirstBackupPrompt() {
 }
 function hideFirstBackupPrompt() {
   firstBackupPromptVisible = false;
-  const box = document.getElementById("firstBackupPrompt");
-  if (box) box.classList.add("hidden");
-  document.body.classList.remove("backup-nudge-on");
+  const box = document.getElementById("backupPrompt");
+  if (box && backupPromptMode === "first") {
+    backupPromptMode = null;
+    box.classList.add("hidden");
+    document.body.classList.remove("backup-nudge-on");
+  }
 }
 function retireFirstBackupPrompt() {
   const state = initFirstBackupPrompt();
@@ -2068,9 +2093,9 @@ function maybeShowFirstBackupPrompt(reason, entryCount) {
       unbacked - reminderDismissed >= 10) {
     store.set("backupReminderDismissedAt", unbacked);
   }
-  const box = document.getElementById("firstBackupPrompt");
+  const box = document.getElementById("backupPrompt");
   const text = document.getElementById(
-    "firstBackupPromptText");
+    "backupPromptText");
   if (!box || !text) return false;
   const kid = typeof diveMode !== "undefined" &&
     diveMode === "kid";
@@ -2094,6 +2119,9 @@ function maybeShowFirstBackupPrompt(reason, entryCount) {
       "readable, so store it somewhere private, " +
       "like the journal itself. No rush.";
   firstBackupPromptVisible = true;
+  backupPromptMode = "first";
+  document.getElementById("backupPromptDismiss")
+    .setAttribute("aria-label", "Dismiss backup prompt");
   box.classList.remove("hidden");
   document.body.classList.add("backup-nudge-on");
   paintBackupNudge();
@@ -2868,7 +2896,7 @@ const els = {};
  "easyOff","easyOn","easyNote",
  "questionShow","questionHide","questionNote",
  
- "printChapterBtn","printFooter","listenMini","listenMiniToggle","listenMiniBack","listenMiniSpeed","listenMiniRef","backupNudge","backupNudgeText","backupNudgeExport","backupNudgeDismiss"
+ "printChapterBtn","printFooter","listenMini","listenMiniToggle","listenMiniBack","listenMiniSpeed","listenMiniRef","backupPrompt","backupPromptText","backupPromptExport","backupPromptDismiss"
 ].forEach(id => { els[id] = $(id); });
 
 function savePlace() {
@@ -8220,15 +8248,23 @@ function paintContinueStudy() {
    quiet line and dismisses the lines showing; its
    label names exactly what it dismisses. */
 function placeStudyDismiss() {
-  const dismiss = $("continueStudyDismiss");
+  const dismiss = $("studyDismiss");
   if (!dismiss) return;
   const cont = $("continueStudy"), saved = $("savedReturn");
+  const next = $("studyNext");
+  /* The next-step card owns the shared ✕ while it
+     stands (Guided/Reference); quiet-line painters
+     must not steal or hide it. */
+  if (next && !next.classList.contains("hidden") &&
+      dismiss.parentNode === next) return;
   const contShow = !!cont && !cont.classList.contains("hidden");
   const savedShow = !!saved && !saved.classList.contains("hidden");
   const host = contShow ? cont : (savedShow ? saved : null);
   if (host && dismiss.parentNode !== host) {
     host.appendChild(dismiss);
   }
+  dismiss.classList.toggle("hidden", !host);
+  dismiss.onclick = host ? dismissStudyLines : null;
   dismiss.setAttribute("aria-label",
     contShow && savedShow
       ? "Dismiss the continue and saved word lines"
@@ -8254,26 +8290,30 @@ function openLastStudy() {
     showView("study");
   }
 }
+function dismissStudyLines() {
+  const cont = $("continueStudy"), saved = $("savedReturn");
+  const contShow = !!cont &&
+    !cont.classList.contains("hidden");
+  const savedShow = !!saved &&
+    !saved.classList.contains("hidden");
+  if (contShow && lastStudy) {
+    lastStudy.dismissed = true;
+    store.set("lastStudy", lastStudy);
+  }
+  if (savedShow) {
+    store.set("savedWordReturn",
+      { dismissedDay: dayNumberOf(new Date()) });
+  }
+  paintContinueStudy();
+  paintSavedReturn();
+  /* Focus lands on the Study heading, never dropped
+     to the top of the page when the line closes. */
+  const head = $("studyHeading");
+  if (head) head.focus({ preventScroll: true });
+}
 if ($("continueStudyBtn")) {
   $("continueStudyBtn").addEventListener(
     "click", openLastStudy);
-  $("continueStudyDismiss").addEventListener("click", () => {
-    const cont = $("continueStudy"), saved = $("savedReturn");
-    const contShow = !!cont &&
-      !cont.classList.contains("hidden");
-    const savedShow = !!saved &&
-      !saved.classList.contains("hidden");
-    if (contShow && lastStudy) {
-      lastStudy.dismissed = true;
-      store.set("lastStudy", lastStudy);
-    }
-    if (savedShow) {
-      store.set("savedWordReturn",
-        { dismissedDay: dayNumberOf(new Date()) });
-    }
-    paintContinueStudy();
-    paintSavedReturn();
-  });
 }
 paintContinueStudy();
 
@@ -8590,7 +8630,7 @@ function quickStartToday(date) {
 }
 function paintStudyNext() {
   const box = $("studyNext"), btn = $("studyNextBtn"),
-    dismiss = $("studyNextDismiss");
+    dismiss = $("studyDismiss");
   if (!box || !btn) return;
   if (diveMode === "kid") {
     /* Kid treasure untouched; old lines stand. */
@@ -8610,8 +8650,15 @@ function paintStudyNext() {
     btn.setAttribute("aria-label", aria);
     btn.onclick = onClick;
     if (dismiss) {
+      if (dismiss.parentNode !== box) box.appendChild(dismiss);
       dismiss.classList.toggle("hidden", !onDismiss);
-      dismiss.onclick = onDismiss || null;
+      dismiss.setAttribute("aria-label",
+        "Dismiss this next step");
+      dismiss.onclick = onDismiss ? () => {
+        onDismiss();
+        const head = $("studyHeading");
+        if (head) head.focus({ preventScroll: true });
+      } : null;
     }
   };
   const plan = startedPlan();
@@ -18996,7 +19043,9 @@ function paintBackupReminder() {
   if (show) {
     document.getElementById("backupReminderText")
       .textContent = "You've added " + n +
-        " updates since your last backup ·";
+        " updates since your last backup. " +
+        "Export (.json) stands in Backup and " +
+        "export, right below.";
   }
 }
 function resetUnbacked() {
@@ -19014,36 +19063,29 @@ function setupBackup() {
   initFirstBackupPrompt();
   paintBackupReminder();
   paintBackupNudge();
-  const firstExport = $("firstBackupPromptExport");
-  if (firstExport) {
-    firstExport.addEventListener("click", () =>
+  const promptExport = $("backupPromptExport");
+  if (promptExport) {
+    promptExport.addEventListener("click", () =>
       $("exportBackupBtn").click());
   }
-  const firstDismiss = $("firstBackupPromptDismiss");
-  if (firstDismiss) {
-    firstDismiss.addEventListener("click", () => {
-      retireFirstBackupPrompt();
-      paintBackupNudge();
-      paintBackupReminder();
+  const promptDismiss = $("backupPromptDismiss");
+  if (promptDismiss) {
+    promptDismiss.addEventListener("click", () => {
+      if (backupPromptMode === "first") {
+        retireFirstBackupPrompt();
+        paintBackupNudge();
+        paintBackupReminder();
+      } else {
+        store.set("backupNudgeDismissedAt",
+          savedNoteWordCount());
+        paintBackupNudge();
+      }
+      /* Focus returns to the active tab, never
+         dropped when the prompt closes. */
+      const tab = document.querySelector(
+        ".tab.active");
+      if (tab) tab.focus({ preventScroll: true });
     });
-  }
-  const nudgeExport = $("backupNudgeExport");
-  if (nudgeExport) {
-    nudgeExport.addEventListener("click", () =>
-      $("exportBackupBtn").click());
-  }
-  const nudgeDismiss = $("backupNudgeDismiss");
-  if (nudgeDismiss) {
-    nudgeDismiss.addEventListener("click", () => {
-      store.set("backupNudgeDismissedAt",
-        savedNoteWordCount());
-      paintBackupNudge();
-    });
-  }
-  const reminderExport = $("backupReminderExport");
-  if (reminderExport) {
-    reminderExport.addEventListener("click", () =>
-      $("exportBackupBtn").click());
   }
   const reminderDismiss = $("backupReminderDismiss");
   if (reminderDismiss) {
@@ -19051,6 +19093,7 @@ function setupBackup() {
       store.set("backupReminderDismissedAt",
         unbackedCount());
       paintBackupReminder();
+      head.focus({ preventScroll: true });
     });
   }
   wireFold(head, body, "foldBackup", "backup", "Backup and export", false);
@@ -19253,7 +19296,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-plain-language-v168";
+const OFFLINE_CACHE = "radar-one-prompt-v169";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
