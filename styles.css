@@ -4142,3 +4142,36 @@ html[data-easy="on"] .glance-listen-row .panel-listen-btn{
     min-width:84px; padding:10px 12px;
   }
 }
+
+/* First-mention pill v204 (Joshua, Dec 25 2026,
+   ~11:36 AM): Listen and the star First mention
+   pill stand centered in one row inside the
+   Plain sense box, wrapping calm on narrow
+   screens; the peeked verse opens under the row,
+   still inside the box. Hollow pill, same family
+   as Compare; open state underlined, never color
+   alone. Targets 48px, 60px Easy. */
+.glance-action-row{
+  flex-wrap:wrap; align-items:center; gap:10px;
+}
+.glance-action-row .glance-first-pill{
+  flex:none; max-width:100%;
+  min-height:48px; padding:10px 18px;
+  border:2px solid var(--control-border);
+  border-radius:999px; background:var(--chip);
+  color:var(--text); font-weight:bold;
+  white-space:normal; line-height:1.35;
+}
+.glance-action-row .glance-first-pill[aria-expanded="true"]{
+  border-color:var(--accent);
+  text-decoration:underline; text-underline-offset:5px;
+}
+.glance-action-row .micro-tip-wrap{flex:none}
+.glance-action-row .micro-tip-wrap:has(.micro-tip:not(.hidden)){
+  flex:1 1 100%;
+}
+.glance-action-row .micro-tip-btn{margin:0}
+.glance-first-preview{margin-top:8px; text-align:left}
+html[data-easy="on"] .glance-action-row .glance-first-pill{
+  min-height:60px; padding:12px 20px;
+}

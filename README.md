@@ -2724,6 +2724,21 @@ Library live in the household version.
     in a walk they rest hidden. Swipe and keyboard
     stepping unchanged; Guide and the Kid walk name
     the new places. No new files; 126 stay.
+170u. First-mention pill v204 (Dec 25, 2026; Joshua,
+    ~11:36 AM): first mention moves into the Plain
+    sense box as a hollow pill beside Listen,
+    reference named on the pill — tap peeks the
+    exact BSB verse inside the box, Read travels
+    there with exact return. Kid reads "First
+    shows up"; Reference starts open as its verse
+    stood open before; untraced keeps its honest
+    English-form first mention and count basis;
+    no first mention, no pill. The old First line,
+    open block, Kid story line, and untraced dig
+    chip retire — one road, in the box. Guide and
+    the ? explainers name the new place. Targets
+    48px, 60px Easy, row wraps calm. No new files;
+    Download All stays 126.
 171. GitHub Pages live; test on a real phone
 172. Android wrapper (APK), signed, direct share
 

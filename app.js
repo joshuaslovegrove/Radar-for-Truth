@@ -1,3 +1,13 @@
+/* First-mention pill v204 (Joshua, Dec 25 2026,
+   ~11:36 AM): first mention moves into the Plain
+   sense box as a pill beside Listen — reference
+   named on the pill, tap peeks the exact verse
+   inside the box, Read travels with exact return.
+   Kid words plain ("First shows up"); Reference
+   starts open as before; no first mention, no
+   pill. The old First line / open block / Kid
+   story line / untraced dig chip retire — one
+   first-mention road, in the box. */
 /* Panel controls v203 (Joshua, Dec 25 2026,
    ~11:29 AM screenshot): the Prev/Listen/Next row
    under the pinned verse retires. Prev and Next
@@ -11910,12 +11920,63 @@ function panelListenTap() {
   startListen(from);
   if (kidWalkDone) paintWalkCoach();
 }
-function buildGlanceListen() {
+/* First-mention pill v204: renderers name the
+   first mention here; the pill stands beside
+   Listen in the Plain sense box. Reset each
+   showPanel so a stale word never lends its
+   first mention to the next dive. */
+let glanceFirst = null;
+function setGlanceFirst(info) {
+  glanceFirst = info;
+  const glance = els.panelBody
+    ? els.panelBody.querySelector(".word-glance") : null;
+  if (glance) insertFirstPill(glance, info);
+}
+function insertFirstPill(glance, info) {
+  const row = glance.querySelector(".glance-action-row");
+  const wrap = glance.querySelector(".glance-actions");
+  if (!row || !wrap || !info || !info.ref ||
+      row.querySelector(".glance-first-pill")) return;
+  const ref = refText(info.ref);
+  const preview = firstMentionPreview(info.ref, info.forms);
+  preview.id = "glanceFirstPreview";
+  preview.classList.add("glance-first-preview");
+  if (!info.openDefault) preview.classList.add("hidden");
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "btn glance-first-pill";
+  btn.textContent = "\u2605 " + (info.kid
+    ? "First shows up \u00b7 " : "First mention \u00b7 ") + ref;
+  btn.setAttribute("aria-controls", "glanceFirstPreview");
+  const paint = () => {
+    const open = !preview.classList.contains("hidden");
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+    btn.setAttribute("aria-label", info.kid
+      ? (open ? "Hide the first verse this word shows up in, "
+              : "See the first verse this word shows up in, ") + ref
+      : "First mention " + ref +
+        (info.scopeNote ? " " + info.scopeNote : "") +
+        (open ? " — tap to hide the verse"
+              : " — tap to peek at the verse"));
+  };
+  btn.addEventListener("click", () => {
+    preview.classList.toggle("hidden");
+    paint();
+  });
+  paint();
+  row.appendChild(btn);
+  appendExplainer(row, "first",
+    "What the first mention is and how it works");
+  wrap.appendChild(preview);
+}
+function buildGlanceActions() {
   const glance = els.panelBody
     ? els.panelBody.querySelector(".word-glance") : null;
   if (!glance || glance.querySelector("#panelListen")) return;
+  const wrap = document.createElement("div");
+  wrap.className = "glance-actions";
   const row = document.createElement("div");
-  row.className = "glance-listen-row";
+  row.className = "glance-action-row glance-listen-row";
   const btn = document.createElement("button");
   btn.type = "button";
   btn.id = "panelListen";
@@ -11925,13 +11986,16 @@ function buildGlanceListen() {
     "Listen to this chapter read aloud");
   btn.addEventListener("click", panelListenTap);
   row.appendChild(btn);
+  wrap.appendChild(row);
   /* Inside the box, right under the meaning —
      Plain sense traced/Kid, the honest line
-     untraced. */
+     untraced. Listen and First mention stand
+     as centered pills in one row (v204). */
   const anchor = glance.querySelector(".plain-sense") ||
     glance.querySelector(".meaning");
-  if (anchor) anchor.after(row);
-  else glance.appendChild(row);
+  if (anchor) anchor.after(wrap);
+  else glance.appendChild(wrap);
+  if (glanceFirst) insertFirstPill(glance, glanceFirst);
 }
 /* Full-screen panel v110: the verse pins at the
    panel top — on their radar — with the tapped
@@ -12626,7 +12690,7 @@ function buildJumpBar(node) {
   const entry = node.type === "entry" ? byId[node.id] : null;
   const meaning = els.panelBody.querySelector(".plain-label-row");
   const first = els.panelBody.querySelector(
-    ".first-line-box, .first-mention, .kid-story");
+    ".glance-first-pill"); /* v204: pill in the box */
   /* Seed: the word itself and what it means */
   addFlowNode("seed", "\u25cf",
     diveMode === "kid" ? "Seed" : "Word", nodeLabel(node),
@@ -12656,7 +12720,7 @@ function buildJumpBar(node) {
         isRoot ? "Root" : "Branch",
         isRoot ? "original word" : "related verses",
         (isRoot
-          ? "Original word (Root): first mention, senses, and lexicon"
+          ? "Original word (Root): senses and lexicon"
           : "Related verses (Branch): Scripture Threads and echoes") +
           " — jump there and open it",
         () => {
@@ -12752,6 +12816,7 @@ function renderPanel() {
   els.panelBody.innerHTML = "";
   if (els.panelFoot) els.panelFoot.innerHTML = "";
   panelNoteCapture = null; /* v201: rebuilt below */
+  glanceFirst = null; /* v204: rebuilt by render */
   const questionRestore =
     !questionMarks && !hints.questionRestore;
   /* Classroom v134: the welcome banner replaces
@@ -12803,7 +12868,7 @@ function renderPanel() {
   }
   if (node.type === "entry") renderEntry(byId[node.id]);
   else renderPlainWord(node.word);
-  buildGlanceListen(); /* v203: Listen in the box */
+  buildGlanceActions(); /* v204: Listen + First pills in the box */
   classroomRestoreLiveHints();
   /* Heavy expand all v130: quiet toggle atop the
      Root & Lexicon drawer; commentary pills in
@@ -13680,59 +13745,6 @@ function firstMentionPreview(ref, forms) {
   });
   return box;
 }
-function firstMentionBlock(ref, forms, label) {
-  const box = document.createElement("div");
-  box.className = "first-mention";
-  const head = document.createElement("p");
-  head.className = "first-mention-ref";
-  const strong = document.createElement("strong");
-  strong.textContent = "\u2605 " + (label || "First mention") +
-    ": " + refText(ref);
-  head.appendChild(strong);
-  appendExplainer(head, "first",
-    "What the first mention is and how it works");
-  box.append(head, firstMentionPreview(ref, forms));
-  return box;
-}
-/* Two drawers v42: First mention promoted to the sheet
-   header — one subtle metadata line under the root and
-   Strong's number. The \u2605 reference is tappable and
-   toggles the inline verse preview right below the line;
-   the count basis is stated in Meaning & Senses. */
-function firstLineBlock(ref, count, forms, scopeNote, hideCount) {
-  const box = document.createElement("div");
-  box.className = "first-line-box";
-  const line = document.createElement("p");
-  line.className = "first-line";
-  line.appendChild(document.createTextNode("First: "));
-  const btn = document.createElement("button");
-  btn.type = "button";
-  btn.className = "first-ref";
-  btn.textContent = "\u2605 " + refText(ref);
-  btn.setAttribute("aria-expanded", "false");
-  btn.setAttribute("aria-label", "First mention " + refText(ref) +
-    (scopeNote ? " " + scopeNote : "") +
-    " — tap to show the verse");
-  line.appendChild(btn);
-  if (!hideCount) {
-    line.appendChild(document.createTextNode(
-      " \u00b7 " + Number(count).toLocaleString("en-US") + "x"));
-  }
-  /* Seed explainers v102: ? beside First */
-  appendExplainer(line, "first",
-    "What the first mention is and how it works");
-  const preview = firstMentionPreview(ref, forms);
-  preview.classList.add("hidden");
-  btn.addEventListener("click", () => {
-    const open = preview.classList.toggle("hidden") === false;
-    btn.setAttribute("aria-expanded", open ? "true" : "false");
-    btn.setAttribute("aria-label", "First mention " + refText(ref) +
-      (scopeNote ? " " + scopeNote : "") +
-      (open ? " — tap to hide the verse" : " — tap to show the verse"));
-  });
-  box.append(line, preview);
-  return box;
-}
 /* Guided walk v47: "?" micro-tips — study principles learned
    in context, beside the label they explain. Quiet button,
    plain-words popover, closes on ✕, a second tap, or an
@@ -13937,17 +13949,20 @@ const PANEL_EXPLAINERS = {
       "in the original-word drawer (Root & Lexicon) below."
   },
   first: {
-    kid: "The star shows the first place this word " +
-      "shows up in the Bible. Tap it to peek at " +
-      "that verse.",
+    kid: "The star pill beside Listen shows the " +
+      "first place this word shows up in the Bible. " +
+      "Tap it to peek at that verse.",
     light: "First mention: where this word first " +
       "stands in the text — the law of first mention " +
-      "starts tracing here. Tap the star reference " +
-      "to peek at the verse without leaving.",
+      "starts tracing here. The star pill beside " +
+      "Listen, inside the Plain sense box, peeks at " +
+      "the verse without leaving; Read travels " +
+      "there, and Close returns you exact.",
     heavy: "First mention by the same counting rule " +
       "as the count — first exact-form mention, not " +
-      "a hyphenated compound. Tap to peek; the " +
-      "preview is exact BSB."
+      "a hyphenated compound. The pill beside Listen " +
+      "in the Plain sense box stands open here in " +
+      "Reference; the preview is exact BSB."
   },
   root: {
     kid: "The word's roots — where it came from.",
@@ -14039,7 +14054,9 @@ const PANEL_EXPLAINERS = {
       "what you noticed. Tap any step to jump there.",
     light: "The word path: Word (Seed) is the word " +
       "and its Plain sense. Root — original word " +
-      "digs to the first mention and the lexicon. " +
+      "digs to the lexicon; the \u2605 First mention " +
+      "pill beside Listen peeks at where the word " +
+      "first stands. " +
       "Branch — related verses follows threads and " +
       "echoes where the word travels. Fruit — save " +
       "and note is where it lands in your life — " +
@@ -14049,8 +14066,8 @@ const PANEL_EXPLAINERS = {
       "A filled dot on a step means you have " +
       "explored that part for this word.",
     heavy: "Word path navigation: Word/Seed (Plain " +
-      "sense), Root — original word (first mention, " +
-      "lexicon open), Branch — related verses " +
+      "sense, Listen and First mention pills), Root — " +
+      "original word (lexicon open), Branch — related verses " +
       "(Scripture Threads, echoes, commentary), " +
       "Fruit — save and note (question, note, " +
       "pinned Save). The " +
@@ -14832,31 +14849,17 @@ function appendKidWhoWhere(parent, label, forms, strongs) {
    same quiet shape as a traced Kid dive. No badge,
    no count, no search machinery. */
 function appendKidFirstRoad(parent, word) {
-  const slot = document.createElement("div");
-  slot.className = "kid-first-road-slot";
-  parent.appendChild(slot);
+  /* v204: the Kid untraced first road is the
+     pill in the What it means box, beside
+     Listen — inserted when the word index
+     lands, only into the glance it began in. */
+  const glance = parent.querySelector(".word-glance");
   ensureWordIndex().then(() => {
     const wi = wordIndex && wordIndex[base(word)];
-    if (!wi) return;
-    const ref = [wi[1], wi[2], wi[3]];
-    const story = document.createElement("p");
-    story.className = "kid-story";
-    story.textContent = "\u2605 This word first shows up " +
-      "at " + refText(ref) + ".";
-    const preview = firstMentionPreview(ref, [word]);
-    preview.classList.add("hidden");
-    const seeBtn = chipButton("See that verse",
-      "See the first verse this word shows up in, " +
-        refText(ref),
-      () => {
-        const open = preview.classList.toggle("hidden") === false;
-        seeBtn.textContent = open ? "Hide that verse" :
-          "See that verse";
-        seeBtn.setAttribute("aria-expanded",
-          open ? "true" : "false");
-      });
-    seeBtn.setAttribute("aria-expanded", "false");
-    slot.append(story, seeBtn, preview);
+    if (!wi || !glance || !glance.isConnected) return;
+    insertFirstPill(glance, {
+      ref: [wi[1], wi[2], wi[3]], forms: [word], kid: true
+    });
   }).catch(() => {});
 }
 const TSK_SHARDS = [
@@ -16180,28 +16183,15 @@ function renderEntry(e) {
         e.strongs);
     }
     if (e.first) {
-      const story = document.createElement("p");
-      story.className = "kid-story";
-      story.textContent = "\u2605 This word first shows up at " +
-        refText(e.first) + ".";
-      const preview = firstMentionPreview(e.first, e.forms);
-      preview.classList.add("hidden");
-      const seeBtn = chipButton("See that verse",
-        "See the first verse this word shows up in, " +
-          refText(e.first),
-        () => {
-          const open = preview.classList.toggle("hidden") === false;
-          seeBtn.textContent = open ? "Hide that verse" : "See that verse";
-          seeBtn.setAttribute("aria-expanded", open ? "true" : "false");
-        });
-      seeBtn.setAttribute("aria-expanded", "false");
-      els.panelBody.append(story, seeBtn, preview);
+      /* v204: First shows up pill beside Listen
+         in the What it means box. */
+      setGlanceFirst({ ref: e.first, forms: e.forms, kid: true });
     }
     /* Kid stories v71: Egermeier retelling card for
        this chapter, where one honestly matches */
     appendKidStory(els.panelBody, studyOrigin);
-    /* v203: Listen stands in the What it means
-       box (buildGlanceListen) — one pill, calm. */
+    /* v204: Listen + First shows up pills stand
+       in the What it means box — calm, one row. */
     return;
   }
   const heavy = diveMode === "heavy";
@@ -16240,14 +16230,16 @@ function renderEntry(e) {
     els.panelBody.append(badges, facts);
   }
   if (e.first) {
-    /* Heavy: the first-mention verse stands open;
-       Light keeps the quiet tappable First line. */
-    els.panelBody.appendChild(heavy
-      ? firstMentionBlock(e.first, e.forms)
-      : firstLineBlock(e.first, e.count, e.forms,
-          e.scope === "NT" ? "in the New Testament"
-            : e.scope === "Genesis" ? "in Genesis"
-            : "in the Old Testament", true));
+    /* v204: First mention pill beside Listen in
+       the Plain sense box. Reference starts open,
+       as its verse stood open before; Guided
+       peeks on tap. No first, no pill. */
+    setGlanceFirst({
+      ref: e.first, forms: e.forms, openDefault: heavy,
+      scopeNote: e.scope === "NT" ? "in the New Testament"
+        : e.scope === "Genesis" ? "in Genesis"
+        : "in the Old Testament"
+    });
   }
   els.panelBody.appendChild(meaningBlock);
 
@@ -16493,24 +16485,8 @@ function renderPlainWord(word) {
   digRow.setAttribute("aria-label",
     "Ways to dig into this untraced word");
   if (wi) {
-    digRow.appendChild(chipButton(
-      "\u2605 First mention \u00b7 " +
-        refText([wi[1], wi[2], wi[3]]),
-      "Show the first mention verse, " +
-        refText([wi[1], wi[2], wi[3]]),
-      () => {
-        const box = els.panelBody.querySelector(
-          ".first-line-box");
-        if (!box) return;
-        const btn = box.querySelector(".first-ref");
-        const preview = box.querySelector(
-          ".first-mention-preview-box");
-        if (btn && preview &&
-            preview.classList.contains("hidden")) {
-          btn.click();
-        }
-        jumpToPanelTarget(box);
-      }, "chip untraced-dig-chip"));
+    /* v204: first mention is the pill beside
+       Listen in the box — no duplicate chip. */
     digRow.appendChild(chipButton(
       "Search all occurrences of \u201C" +
         base(word) + "\u201D",
@@ -16570,17 +16546,21 @@ function renderPlainWord(word) {
   appendUntracedDictionary(dictSlot, word);
   glance.appendChild(dig);
   if (wi) {
-    /* Two drawers v42: same header First line as a traced
-       dive — star toggles the verse preview; no drawers
-       where there is nothing deeper to fold. */
-    els.panelBody.appendChild(
-      firstLineBlock([wi[1], wi[2], wi[3]], wi[0], [word],
-        "in the whole Bible"));
+    /* v204: First mention pill beside Listen in
+       the box; the count stands in the facts
+       line below, basis named plainly. */
+    setGlanceFirst({
+      ref: [wi[1], wi[2], wi[3]], forms: [word],
+      scopeNote: "in the whole Bible"
+    });
     const facts = document.createElement("p");
     facts.className = "dive-facts";
-    facts.textContent = "The count above is mentions of this word " +
-      "standing on its own in the whole Bible — not inside " +
-      "hyphenated words.";
+    facts.textContent = "This English word stands on its own " +
+      Number(wi[0]).toLocaleString("en-US") +
+      "x in the whole Bible — not inside hyphenated " +
+      "words. The \u2605 first mention in the box above " +
+      "is the first of those mentions; its root is " +
+      "still not traced.";
     els.panelBody.appendChild(facts);
   } else if (wordIndex) {
     const note = document.createElement("p");
@@ -20547,7 +20527,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-panel-controls-v203";
+const OFFLINE_CACHE = "radar-first-pill-v204";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
