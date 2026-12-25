@@ -2656,6 +2656,11 @@ Library live in the household version.
     header, one shared state; ? opens keyboard
     shortcuts, never while typing. No new files;
     Download All stays 126.
+170m. Dynamic share meta v196 (Dec 25, 2026;
+    audit): in-page description, OG, Twitter,
+    and canonical follow the current verse/deep
+    link. GitHub Pages social previews remain
+    the static app card. No new files; 126 stay.
 171. GitHub Pages live; test on a real phone
 172. Android wrapper (APK), signed, direct share
 

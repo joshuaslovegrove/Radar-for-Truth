@@ -1,3 +1,7 @@
+/* Dynamic share meta v196 (audit): in-page
+   description/OG/Twitter/canonical follow the
+   verse for browsers that read them live;
+   GitHub Pages social previews stay static. */
 /* Easy toggles + ? shortcut v195 (audit):
    Guide top and reader header share the one
    Easy state; ? opens shortcuts, never typing. */
@@ -6964,6 +6968,9 @@ function renderChapter() {
     });
   }
   els.journalRef.textContent = "Reading: " + meta.name + " " + chapter + " (entries note the chapter).";
+  if (typeof updateDocumentTitle === "function") {
+    updateDocumentTitle();
+  }
   chapterDataReady = true;
   renderPortionBar();
   if (typeof paintChapterBridge === "function") {
@@ -20262,7 +20269,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-easy-toggles-v195";
+const OFFLINE_CACHE = "radar-dynamic-meta-v196";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
@@ -20658,6 +20665,34 @@ function updateDocumentTitle() {
   document.title = ref +
     (strongs ? " (" + strongs + ")" : "") +
     " \u2014 Radar for Truth";
+  const data = window.RADAR_BOOKS &&
+    window.RADAR_BOOKS[BOOKMETA[bookIdx].name];
+  const verseText = data && data.chapters &&
+    data.chapters[chapter - 1]
+    ? String(data.chapters[chapter - 1][anchorVerse - 1] || "")
+    : "";
+  const desc = ref + (verseText
+    ? " \u2014 \u201c" + verseText.slice(0, 180) + "\u201d"
+    : "") + " Tap any word for its " +
+    (BOOKMETA[bookIdx].testament === "NT"
+      ? "Greek" : "Hebrew") +
+    " root. Exact BSB text, sources labeled, " +
+    "no account.";
+  const url = deepLinkUrl(bookIdx, chapter,
+    anchorVerse, strongs);
+  const setMeta = (sel, value) => {
+    const el = document.querySelector(sel);
+    if (el) el.setAttribute("content", value);
+  };
+  setMeta('meta[name="description"]', desc);
+  setMeta('meta[property="og:title"]', document.title);
+  setMeta('meta[property="og:description"]', desc);
+  setMeta('meta[property="og:url"]', url);
+  setMeta('meta[name="twitter:title"]', document.title);
+  setMeta('meta[name="twitter:description"]', desc);
+  const canonical = document.querySelector(
+    'link[rel="canonical"]');
+  if (canonical) canonical.setAttribute("href", url);
 }
 function syncDeepLink(push) {
   updateDocumentTitle();
