@@ -1,3 +1,12 @@
+/* MIT license v232 (Joshua chose MIT Dec 25 2026
+   ~2:17 PM): LICENSE added — MIT, Joshua
+   Lovegrove, covering his own code and original
+   editorial material. Third-party material keeps
+   its own terms, named in the LICENSE scope note,
+   ATTRIBUTION, README, and Sources: BSB and
+   Strong's public domain, STEPBible and Treasury
+   CC BY 4.0. No new offline files; Download All
+   stays 126. */
 /* Meta repo audit v231 (Joshua pasted Dec 25
    2026 ~2:16 PM): meta descriptions sync to the
    qualified offline claim — "works offline after
@@ -22392,7 +22401,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-meta-repo-audit-v231";
+const OFFLINE_CACHE = "radar-mit-license-v232";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

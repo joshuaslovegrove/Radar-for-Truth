@@ -1,0 +1,34 @@
+MIT License
+
+Copyright (c) 2026 Joshua Lovegrove
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+Scope note (not part of the MIT text above): this license covers Joshua
+Lovegrove's own code and original editorial material in this repository
+(the app code, Plain sense wording, study selections, and documentation).
+Third-party material bundled or referenced here keeps its own terms and is
+not relicensed by this file: the Berean Standard Bible text and structure
+are public domain; Strong's dictionaries and the other dated dictionaries
+and commentaries named in ATTRIBUTION.md are public domain; STEPBible
+TAHOT/TAGNT alignment data is CC BY 4.0 (Tyndale House / STEPBible.org);
+Treasury of Scripture Knowledge cross-references via OpenBible.info are
+CC BY 4.0. See ATTRIBUTION.md for the full list and terms.

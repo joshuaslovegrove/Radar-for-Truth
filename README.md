@@ -3137,6 +3137,14 @@ Library live in the household version.
     labeled above the exact Strong's gloss.
     LICENSE awaits Joshua's choice. Script not in
     offline cache; Download All stays 126.
+170aw. MIT license v232 (Dec 25, 2026; Joshua
+    chose MIT ~2:17 PM): LICENSE added for his own
+    code and original editorial material.
+    Third-party material keeps its own terms —
+    BSB and Strong's public domain, STEPBible and
+    Treasury CC BY 4.0 — named in LICENSE scope
+    note, ATTRIBUTION, README License section,
+    and Sources. Download All stays 126.
 171. GitHub Pages live; test on a real phone
 172. Android wrapper (APK), signed, direct share
 
@@ -3235,3 +3243,15 @@ in this README and ATTRIBUTION.md open third-party
 sites, leaving Radar's local-first sandbox; inside
 the app, source names are plain text.
 
+
+## License
+
+MIT — see [LICENSE](LICENSE). It covers Joshua
+Lovegrove's own code and original editorial material
+(app code, Plain sense wording, study selections,
+documentation). Third-party material keeps its own
+terms and is not relicensed: BSB text/structure and
+Strong's dictionaries are public domain; STEPBible
+TAHOT/TAGNT alignment and Treasury cross-references
+via OpenBible.info are CC BY 4.0. Full list in
+[ATTRIBUTION.md](ATTRIBUTION.md).

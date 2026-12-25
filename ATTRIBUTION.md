@@ -183,3 +183,10 @@
   The .json backup is plain readable — anyone with
   the file can read or import it — and Radar has no
   lock or PIN on a shared device.
+
+- **License (v232):** Joshua Lovegrove's own code and
+  original editorial material are MIT-licensed (see
+  LICENSE, chosen Dec 25, 2026). Everything above
+  keeps its own terms — public domain stays public
+  domain, CC BY 4.0 stays CC BY 4.0 — and is not
+  relicensed by the MIT file.
