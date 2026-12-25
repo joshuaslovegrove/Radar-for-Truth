@@ -1,3 +1,8 @@
+/* Radar for Truth — offline cache, Seed popups
+   v121 (Joshua, Dec 24 2026, 10:41-10:43 PM:
+   pills open their own popup panel). No new
+   files; Download All stays 126 files, about
+   25 MB.) */
 /* Radar for Truth — offline cache, Scroll sweep
    v120 (Joshua, Dec 24 2026, 10:38 PM: "minimize
    scrolling wherever you can find it
@@ -461,7 +466,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-scroll-sweep-v120";
+const CACHE = "radar-seed-popups-v121";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest

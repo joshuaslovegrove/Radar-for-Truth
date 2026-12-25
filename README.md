@@ -1737,8 +1737,22 @@ Library live in the household version.
     hidden without a named road back. No new
     files; Download All stays 126 files, about
     25 MB.
-112. GitHub Pages live; test on a real phone
-113. Android wrapper (APK), signed, direct share
+112. Seed popups v121 (Dec 24, 2026;
+    Joshua 10:41-10:43 PM: pills open their own
+    popup panel — "Seems like a better
+    utilization"). Dictionary, Treasury, Echoes,
+    Thread Forward, See-it, senses, and
+    commentary pills break open into a centered
+    calm popup; Close, swipe down, backdrop tap,
+    or Escape returns to the seed and the exact
+    reading place, panel scroll never lost.
+    Branching from inside closes the popup
+    first, trail honest. Fruit note and Kid story
+    stay inline; guided walks keep pills inline
+    open to teach. No new files; Download All
+    stays 126 files, about 25 MB.
+113. GitHub Pages live; test on a real phone
+114. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.

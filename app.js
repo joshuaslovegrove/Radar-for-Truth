@@ -1,3 +1,16 @@
+/* Seed popups v121 (Joshua, Dec 24 2026,
+   10:41-10:43 PM: pills open their own popup
+   panel — "Seems like a better utilization").
+   Dictionary, Treasury, Echoes, Thread Forward,
+   See-it, senses, and commentary pills break
+   open into a centered calm popup; Close, swipe
+   down, backdrop tap, or Escape returns to the
+   seed and the exact reading place, panel scroll
+   never lost. Branching from inside closes the
+   popup first, trail honest. Fruit note and Kid
+   story stay inline; guided walks keep pills
+   inline open to teach. No new files; Download
+   All stays 126 files, about 25 MB. */
 /* Scroll sweep v120 (Joshua, Dec 24 2026,
    10:38 PM: "Make sure to minimize scrolling
    wherever you can find it appropriate").
@@ -2711,6 +2724,108 @@ function makeDrawer(parent, layer, label, legacyLayers, explainerKey) {
    one pill row, so the sheet stays compact and
    scrolling shrinks. Kid, Light, and Heavy all
    honor it; Heavy stands open, as Heavy does. */
+/* Seed popups v121: one centered popup, reused.
+   The pill body itself moves into the popup (live
+   handlers keep working) and moves back on close,
+   hidden — the panel underneath never scrolls or
+   re-renders, so the reader's place is exact. */
+let seedPopupState = null;
+function ensureSeedPopup() {
+  let overlay = document.getElementById("seedPopup");
+  if (overlay) return overlay;
+  overlay = document.createElement("div");
+  overlay.id = "seedPopup";
+  overlay.className = "seed-popup-overlay hidden";
+  const card = document.createElement("div");
+  card.className = "seed-popup-card";
+  card.setAttribute("role", "dialog");
+  card.setAttribute("aria-modal", "true");
+  const headRow = document.createElement("div");
+  headRow.className = "seed-popup-head";
+  const handle = document.createElement("div");
+  handle.className = "seed-popup-handle";
+  handle.setAttribute("aria-hidden", "true");
+  const title = document.createElement("p");
+  title.className = "seed-popup-title";
+  const closeBtn = document.createElement("button");
+  closeBtn.type = "button";
+  closeBtn.className = "seed-popup-close";
+  closeBtn.textContent = "\u2715 Close";
+  closeBtn.setAttribute("aria-label",
+    "Close this popup and return to the seed");
+  closeBtn.addEventListener("click", () => closeSeedPopup());
+  headRow.append(handle, title, closeBtn);
+  const slot = document.createElement("div");
+  slot.className = "seed-popup-slot";
+  card.append(headRow, slot);
+  overlay.appendChild(card);
+  document.body.appendChild(overlay);
+  overlay.addEventListener("click", e => {
+    if (e.target === overlay) closeSeedPopup();
+  });
+  overlay.addEventListener("touchmove", e => {
+    if (e.target === overlay) e.preventDefault();
+  }, { passive: false });
+  let touchY = null;
+  headRow.addEventListener("touchstart", e => {
+    touchY = e.touches[0].clientY;
+  }, { passive: true });
+  headRow.addEventListener("touchend", e => {
+    if (touchY === null) return;
+    const dy = e.changedTouches[0].clientY - touchY;
+    touchY = null;
+    if (dy > 56) closeSeedPopup();
+  }, { passive: true });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && seedPopupState) {
+      e.stopPropagation();
+      closeSeedPopup();
+    }
+  }, true);
+  return overlay;
+}
+function openSeedPopup(head, body, label, onClose) {
+  if (seedPopupState) closeSeedPopup(false);
+  const overlay = ensureSeedPopup();
+  const card = overlay.querySelector(".seed-popup-card");
+  const slot = overlay.querySelector(".seed-popup-slot");
+  overlay.querySelector(".seed-popup-title").textContent = label;
+  card.setAttribute("aria-label", label);
+  seedPopupState = {
+    head, body, onClose,
+    homeParent: body.parentNode,
+    homeNext: body.nextSibling
+  };
+  body.classList.remove("hidden");
+  slot.appendChild(body);
+  slot.scrollTop = 0;
+  overlay.classList.remove("hidden");
+  if (!reducedMotion() && typeof card.animate === "function") {
+    card.animate([
+      { opacity: 0, transform: "scale(0.96) translateY(10px)" },
+      { opacity: 1, transform: "scale(1) translateY(0)" }
+    ], { duration: 220, easing: "ease-out" });
+  }
+  overlay.querySelector(".seed-popup-close").focus();
+}
+function closeSeedPopup(refocus) {
+  if (!seedPopupState) return;
+  const st = seedPopupState;
+  seedPopupState = null;
+  const overlay = document.getElementById("seedPopup");
+  if (overlay) overlay.classList.add("hidden");
+  st.body.classList.add("hidden");
+  if (st.homeParent) {
+    if (st.homeNext && st.homeNext.parentNode === st.homeParent) {
+      st.homeParent.insertBefore(st.body, st.homeNext);
+    } else {
+      st.homeParent.appendChild(st.body);
+    }
+  }
+  if (st.onClose) st.onClose();
+  if (refocus !== false && st.head &&
+      document.contains(st.head)) st.head.focus();
+}
 function seedPill(parent, key, glyph, label, opts) {
   opts = opts || {};
   const row = document.createElement("div");
@@ -2732,7 +2847,12 @@ function seedPill(parent, key, glyph, label, opts) {
   body.className = "seed-pill-body";
   body.id = "seed-pill-" + key;
   head.setAttribute("aria-controls", body.id);
-  let open = opts.forceOpen ? true
+  /* Seed popups v121: popup pills always start
+     closed (momentary, never remembered open);
+     guided walks keep them inline open to teach. */
+  const popupMode = !!opts.popup && !walk;
+  let open = popupMode ? false
+    : opts.forceOpen ? true
     : (opts.freshClosed && sheetFreshDive) ? false
     : foldIsOpen("foldSeedPill", key, !!opts.defaultOpen);
   const paint = () => {
@@ -2745,6 +2865,18 @@ function seedPill(parent, key, glyph, label, opts) {
     head.classList.toggle("seed-pill-open", open);
   };
   const set = (v, instant) => {
+    if (popupMode) {
+      open = !!v;
+      paint();
+      if (open) {
+        openSeedPopup(head, body, label, () => {
+          open = false; paint();
+        });
+      } else {
+        closeSeedPopup();
+      }
+      return;
+    }
     open = !!v;
     if (!opts.forceOpen) foldSet("foldSeedPill", key, open);
     paint();
@@ -3585,6 +3717,7 @@ function scrollToVerse(v, flash) {
 }
 function jumpToRef(r, opts) {
   /* r = [bookIdx, ch, v]; opts: {endV, returnLabel, returnAction} */
+  closeSeedPopup(false); /* v121: nested branch closes popup first */
   closePanel(false);
   if (opts && opts.returnLabel) setReturn(opts.returnLabel, opts.returnAction);
   goTo(r[0], r[1], r[2], { highlight: { from: r[2], to: (opts && opts.endV) || r[2] } });
@@ -6998,6 +7131,7 @@ function openStudy(node, origin, returnAction, mark) {
   ensureWordIndex().then(() => { if (studyStack.length) renderPanel(); }).catch(() => {});
 }
 function branchStudy(node) {
+  closeSeedPopup(false); /* v121: nested branch closes popup first */
   sheetFreshDive = false; /* v102: trail keeps drawer state */
   /* v106: branching grows the seed you branched from,
      and plants the word you branch to. */
@@ -9044,7 +9178,7 @@ function appendDictionaryEntries(drawer, label, forms) {
         src.name + (src.kind === "smith"
           ? " — second voice" : "") +
           " — \u201c" + hit.key + "\u201d, shortened",
-        { freshClosed: true, forceOpen: !!walk });
+        { freshClosed: true, popup: true, forceOpen: !!walk });
       dictPill.body.append(body, note);
     }).catch(() => {
       const p = document.createElement("p");
@@ -9557,7 +9691,7 @@ function appendTreasury(thread, origin, forms) {
       "\u25ce",
       "See also — Treasury of Scripture Knowledge" +
         " \u00b7 " + refs.length,
-      { freshClosed: true,
+      { freshClosed: true, popup: true,
         forceOpen: !!walk });
     const note = document.createElement("p");
     note.className = "note";
@@ -9635,7 +9769,7 @@ function heavyBlock(slot, label, text, note, key) {
      when info is needed; walks open to teach. */
   const pill = seedPill(slot, key || "heavy-block",
     "\u25cf", label,
-    { freshClosed: true, forceOpen: !!walk });
+    { freshClosed: true, popup: true, forceOpen: !!walk });
   const body = document.createElement("p");
   body.className = "heavy-entry";
   body.textContent = text;
@@ -10029,7 +10163,7 @@ function appendSenses(parent, numbers, opts) {
           "\u25cf",
           label + " \u00b7 " + bullets.length +
             (bullets.length === 1 ? " sense" : " senses"),
-          { freshClosed: true, forceOpen: !!walk });
+          { freshClosed: true, popup: true, forceOpen: !!walk });
         sensesPill.body.appendChild(body);
       } else {
         slot.append(head, body);
@@ -10126,7 +10260,7 @@ function appendBranchGroups(box, e, threadBody) {
     "\u25b2",
     "Echoes & related words" +
       (related.length ? " \u00b7 " + related.length : ""),
-    { freshClosed: true,
+    { freshClosed: true, popup: true,
       forceOpen: !!walk });
   const echoesSection = echoesPill.body;
   echoesSection.classList.add("threads-echoes");
@@ -10470,7 +10604,7 @@ function renderEntry(e) {
       (e.scope === "Genesis" ? "See it in Genesis"
                              : "See it in the Bible") +
         " \u00b7 " + e.refs.length,
-      { freshClosed: true, forceOpen: !!walk });
+      { freshClosed: true, popup: true, forceOpen: !!walk });
     seePill.body.appendChild(refChips(e.refs, 14, e.forms, 4));
     if (e.refsSampled) {
       const note = document.createElement("p");
@@ -10502,7 +10636,7 @@ function renderEntry(e) {
     "Thread forward — where it travels next" +
       (e.scope === "Genesis" ? " in Genesis" : "") +
       (later.length ? " \u00b7 " + later.length : ""),
-    { freshClosed: true,
+    { freshClosed: true, popup: true,
       forceOpen: !!walk });
   if (later.length) {
     fwdPill.body.appendChild(refChips(later, 6, e.forms, 3));
@@ -11030,6 +11164,7 @@ function lemmaEntryHint(num, hint) {
 }
 let lemmaState = null; /* {num, returnLabel, returnAction} */
 function openLemma(num, opts) {
+  closeSeedPopup(false); /* v121: nested branch closes popup first */
   opts = opts || {};
   if (diveMode === "kid") {
     /* Kid gating v78: no road into the adult lemma view
@@ -14150,7 +14285,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-scroll-sweep-v120";
+const OFFLINE_CACHE = "radar-seed-popups-v121";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
