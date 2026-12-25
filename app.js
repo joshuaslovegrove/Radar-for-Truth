@@ -1,3 +1,15 @@
+/* Scroll sweep v120 (Joshua, Dec 24 2026,
+   10:38 PM: "Make sure to minimize scrolling
+   wherever you can find it appropriate").
+   Appropriate places only: See-it previews and
+   numbered senses fold behind seed pills in the
+   panel (closed fresh, walks open to teach);
+   search results, journal rows, and lemma verse
+   rows cap behind honest More buttons. Reading,
+   targets, and Easy room preserved; nothing
+   hidden without a named road back. No new
+   files; Download All stays 126 files, about
+   25 MB. */
 /* Dictionary pills v119 (Joshua, Dec 24 2026,
    10:34 PM: "Thayers and Easton get pilled").
    Dictionary and background sections fold behind
@@ -9938,9 +9950,10 @@ function appendSenses(parent, numbers, opts) {
       const hebrew = num[0] === "H";
       const label = "Senses" + (numbers.length > 1 ? " " + num : "") +
         (hebrew ? " — BDB (1906)" : " — Abbott-Smith (1922)");
-      /* Two drawers v42: inside Meaning & Senses the senses
-         stand open under their own quiet label — the drawer
-         is the fold, no second fold inside it. */
+      /* Scroll sweep v120: inline senses fold
+         behind their own seed pill too — closed
+         fresh, walks open to teach, count honest.
+         Lemma view keeps its fold-head drawer. */
       const head = document.createElement(opts.inlineSenses ? "p" : "button");
       if (!opts.inlineSenses) head.type = "button";
       head.className = opts.inlineSenses
@@ -10011,9 +10024,17 @@ function appendSenses(parent, numbers, opts) {
           data.l.join(", ") + ".";
         body.appendChild(lxx);
       }
-      slot.append(head, body);
-      if (!opts.inlineSenses)
+      if (opts.inlineSenses) {
+        const sensesPill = seedPill(slot, "senses-" + num,
+          "\u25cf",
+          label + " \u00b7 " + bullets.length +
+            (bullets.length === 1 ? " sense" : " senses"),
+          { freshClosed: true, forceOpen: !!walk });
+        sensesPill.body.appendChild(body);
+      } else {
+        slot.append(head, body);
         wireFold(head, body, "foldDrawer", "senses", label, false);
+      }
     }).catch(() => {
       const p = document.createElement("p");
       p.className = "note";
@@ -10442,14 +10463,20 @@ function renderEntry(e) {
     }
   }
   if (e.refs.length) {
-    const rh = document.createElement("h3");
-    rh.textContent = e.scope === "Genesis" ? "See it in Genesis" : "See it in the Bible";
-    thread.append(rh, refChips(e.refs, 14, e.forms, 4));
+    /* Scroll sweep v120: See-it previews fold
+       behind their own pill, count honest. */
+    const seePill = seedPill(thread, "threads-see-it",
+      "\u25cf",
+      (e.scope === "Genesis" ? "See it in Genesis"
+                             : "See it in the Bible") +
+        " \u00b7 " + e.refs.length,
+      { freshClosed: true, forceOpen: !!walk });
+    seePill.body.appendChild(refChips(e.refs, 14, e.forms, 4));
     if (e.refsSampled) {
       const note = document.createElement("p");
       note.className = "note";
       note.textContent = "Showing a spread of its mentions across " + scopeName + ".";
-      thread.appendChild(note);
+      seePill.body.appendChild(note);
     }
   }
   if (e.layer === "traced") {
@@ -10801,26 +10828,55 @@ function runSearch() {
       }
       return;
     }
-    els.searchStatus.textContent = results.length + (results.length === 1 ? " verse" : " verses") +
-      " match “" + query + "”. ★ marks the first mention." +
-      (results.length > 200 ? " Showing the first 200." : "");
-    results.slice(0, 200).forEach((r, i) => {
-      const div = document.createElement("div");
-      div.className = "search-result";
-      const head = document.createElement("button");
-      head.type = "button";
-      head.className = "chip";
-      head.textContent = (i === 0 ? "★ " : "") + refText(r.ref) + (i === 0 ? " — first mention" : "");
-      head.setAttribute("aria-label", "Go to " + refText(r.ref));
-      head.addEventListener("click", () => {
-        jumpToRef(r.ref, { returnLabel: "Search results",
-          returnAction: withScrollRestore(() => showView("search")) });
+    /* Scroll sweep v120: results cap behind an
+       honest More button — 25 at a time, count
+       always named, nothing unreachable. */
+    const capped = results.slice(0, 200);
+    let shownCount = 0;
+    const paintStatus = () => {
+      els.searchStatus.textContent = results.length +
+        (results.length === 1 ? " verse" : " verses") +
+        " match “" + query + "”. ★ marks the first mention." +
+        (results.length > capped.length
+          ? " Showing the first " + capped.length + "."
+          : "") +
+        (shownCount < capped.length
+          ? " " + shownCount + " shown — tap More results below."
+          : "");
+    };
+    const addResults = () => {
+      const next = capped.slice(shownCount, shownCount + 25);
+      next.forEach((r, j) => {
+        const i = shownCount + j;
+        const div = document.createElement("div");
+        div.className = "search-result";
+        const head = document.createElement("button");
+        head.type = "button";
+        head.className = "chip";
+        head.textContent = (i === 0 ? "★ " : "") + refText(r.ref) + (i === 0 ? " — first mention" : "");
+        head.setAttribute("aria-label", "Go to " + refText(r.ref));
+        head.addEventListener("click", () => {
+          jumpToRef(r.ref, { returnLabel: "Search results",
+            returnAction: withScrollRestore(() => showView("search")) });
+        });
+        const body = document.createElement("p");
+        highlightMatch(body, r.text, query);
+        div.append(head, body);
+        els.searchResults.appendChild(div);
       });
-      const body = document.createElement("p");
-      highlightMatch(body, r.text, query);
-      div.append(head, body);
-      els.searchResults.appendChild(div);
-    });
+      shownCount += next.length;
+      const old = els.searchResults.querySelector(".search-more");
+      if (old) old.remove();
+      if (shownCount < capped.length) {
+        const more = chipButton(
+          "More results (" + (capped.length - shownCount) + " more)",
+          "Show more search results",
+          addResults, "chip search-more");
+        els.searchResults.appendChild(more);
+      }
+      paintStatus();
+    };
+    addResults();
   }).catch(() => {
     els.searchStatus.textContent = "Could not load all books for search. Check the connection and try again.";
   });
@@ -11200,7 +11256,24 @@ function renderLemma(num, entry, hint) {
 
   const GROUP_AT = 120;
   if (verses.length <= GROUP_AT) {
-    verses.forEach(v => body.appendChild(lemmaVerseRow(v)));
+    /* Scroll sweep v120: verse rows cap behind an
+       honest More button — 30 at a time. */
+    let lemmaShown = 0;
+    const addLemmaRows = () => {
+      verses.slice(lemmaShown, lemmaShown + 30)
+        .forEach(v => body.appendChild(lemmaVerseRow(v)));
+      lemmaShown = Math.min(verses.length, lemmaShown + 30);
+      const old = body.querySelector(".lemma-more");
+      if (old) old.remove();
+      if (lemmaShown < verses.length) {
+        const more = chipButton(
+          "More verses (" + (verses.length - lemmaShown) + " more)",
+          "Show more verses for this word",
+          addLemmaRows, "chip lemma-more");
+        body.appendChild(more);
+      }
+    };
+    addLemmaRows();
     return;
   }
   /* Long lists fold by book so H3068-scale stays usable.
@@ -11498,7 +11571,10 @@ function renderJournal() {
      tap to open, each remembering its state on this device.
      A jot still marks today's entry open so it is findable.
      The writing canvas above always stays visible. */
-  entries.slice().reverse().forEach((entry, i) => {
+  /* Scroll sweep v120: journal rows cap behind an
+     honest More button — newest 30 first. */
+  const orderedEntries = entries.slice().reverse();
+  const renderEntryRow = entry => {
     const div = document.createElement("div");
     div.className = "journal-entry";
     div.dataset.entryId = entry.id;
@@ -11609,7 +11685,25 @@ function renderJournal() {
     wireFold(head, bodyWrap, "foldJournal", String(entry.id),
       entry.date + "  ·  " + entry.ref, false);
     els.journalList.appendChild(div);
-  });
+  };
+  let journalShown = 0;
+  const addJournalRows = () => {
+    orderedEntries.slice(journalShown, journalShown + 30)
+      .forEach(renderEntryRow);
+    journalShown = Math.min(orderedEntries.length,
+      journalShown + 30);
+    const old = els.journalList.querySelector(".journal-more");
+    if (old) old.remove();
+    if (journalShown < orderedEntries.length) {
+      const more = chipButton(
+        "More entries (" +
+          (orderedEntries.length - journalShown) + " more)",
+        "Show more journal entries",
+        addJournalRows, "chip journal-more");
+      els.journalList.appendChild(more);
+    }
+  };
+  addJournalRows();
 }
 /* Minimal screens v39: one writing canvas. Note and Check-in
    share the single text box behind a segmented toggle; each
@@ -14056,7 +14150,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-dictionary-pills-v119";
+const OFFLINE_CACHE = "radar-scroll-sweep-v120";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

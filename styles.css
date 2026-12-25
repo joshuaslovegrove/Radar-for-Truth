@@ -3036,3 +3036,16 @@ html[data-easy="on"] .panel-listen-btn{min-height:60px}
 .dict-slot .seed-pill-row,
 .heavy-slot .seed-pill-row,
 .commentary-slot .seed-pill-row{margin-top:14px}
+
+/* Scroll sweep v120 (Joshua, Dec 24 2026,
+   10:38 PM: "minimize scrolling wherever you can
+   find it appropriate"). See-it and senses pills
+   in the panel; search, journal, and lemma rows
+   cap behind centered honest More buttons. */
+.search-more,.journal-more,.lemma-more{
+  display:block; width:fit-content; max-width:100%;
+  margin:14px auto; min-height:48px;
+}
+html[data-easy="on"] .search-more,
+html[data-easy="on"] .journal-more,
+html[data-easy="on"] .lemma-more{min-height:60px}

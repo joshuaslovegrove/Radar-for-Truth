@@ -1724,8 +1724,21 @@ Library live in the household version.
     Root & Lexicon drawer's main job. No new
     files; Download All stays 126 files, about
     25 MB.
-111. GitHub Pages live; test on a real phone
-112. Android wrapper (APK), signed, direct share
+111. Scroll sweep v120 (Dec 24, 2026;
+    Joshua 10:38 PM: "Make sure to minimize
+    scrolling wherever you can find it
+    appropriate"). Appropriate places only:
+    See-it previews and numbered senses fold
+    behind seed pills in the panel (closed fresh,
+    walks open to teach); search results, journal
+    rows, and lemma verse rows cap behind honest
+    More buttons, counts always named. Reading,
+    targets, and Easy room preserved; nothing
+    hidden without a named road back. No new
+    files; Download All stays 126 files, about
+    25 MB.
+112. GitHub Pages live; test on a real phone
+113. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.

@@ -1,3 +1,8 @@
+/* Radar for Truth — offline cache, Scroll sweep
+   v120 (Joshua, Dec 24 2026, 10:38 PM: "minimize
+   scrolling wherever you can find it
+   appropriate"). No new files; Download All
+   stays 126 files, about 25 MB.) */
 /* Radar for Truth — offline cache, Dictionary
    pills v119 (Joshua, Dec 24 2026, 10:34 PM:
    "Thayers and Easton get pilled"). No new
@@ -456,7 +461,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-dictionary-pills-v119";
+const CACHE = "radar-scroll-sweep-v120";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
