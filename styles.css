@@ -1850,6 +1850,47 @@ html[data-dive-mode="heavy"] .panel-body .drawer-head{
   font-size:.9em; font-weight:bold; line-height:1.4;
   text-align:left; overflow-wrap:break-word;
 }
+/* Kid retell-check v145: retelling and Scripture
+   in two labeled blocks, never blended; check
+   questions and a grown-up line beneath. Targets
+   stay 52px, 60px in Easy reading; text wraps
+   at large sizes, never color alone. */
+.kid-check-body{margin-top:4px}
+.kid-check-block{
+  border:2px solid var(--border); border-radius:14px;
+  padding:12px 14px; margin-top:12px;
+  overflow-wrap:break-word;
+}
+.kid-check-head{
+  margin:0; font-size:.9em; font-weight:bold;
+  letter-spacing:.04em; text-transform:uppercase;
+  color:var(--muted); line-height:1.4;
+}
+.kid-check-text{
+  font-family:var(--font-serif); font-size:1.02em;
+  line-height:1.65; margin-top:8px;
+}
+.kid-check-note{line-height:1.55; margin-top:8px}
+.kid-check-range{
+  font-weight:bold; line-height:1.45; margin-top:8px;
+}
+.kid-check-verse{line-height:1.65; margin-top:10px}
+.kid-check-verse-ref{font-weight:bold}
+.kid-story-card .chip.kid-check-keep{
+  min-height:52px; text-align:left;
+}
+html[data-easy="on"] .kid-story-card .chip.kid-check-keep{
+  min-height:60px;
+}
+.kid-check-questions{margin-top:16px}
+.kid-check-q-list{line-height:1.65; margin:8px 0 0;
+  padding-left:1.4em}
+.kid-check-grown{
+  color:var(--muted); line-height:1.55; margin-top:12px;
+}
+html[data-easy="on"] .kid-check-text,
+html[data-easy="on"] .kid-check-verse,
+html[data-easy="on"] .kid-check-q-list{line-height:1.85}
 
 /* Quiet polish v75: verse pill, peek card, bookmarks,
    continue line. Nothing permanent on the page;

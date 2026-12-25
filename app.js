@@ -1,3 +1,20 @@
+/* Kid retell-check v145 (Joshua, Dec 25 2026,
+   3:49 AM): every Kid story card gains a
+   "Check it in Scripture" seed pill — the
+   retelling (Egermeier 1922) and the exact BSB
+   passage stand in two labeled blocks, never
+   blended, with three kid check questions and
+   a grown-up line. Single reference ranges
+   parse exact; multi-part or unparseable
+   references show the chapter opening from
+   the story's chapter range and say so plainly
+   — never claiming a range not shown. Long
+   passages cap at the opening verses with a
+   Keep reading road. Damaged openings still
+   check: Scripture stands, damage named. The
+   pill rests during guided walks so the Kid
+   walk stays exact. No new files; Download
+   All stays 126 files, about 25 MB. */
 /* Untraced clarity v144 (Joshua, Dec 25 2026,
    3:44 AM): an untraced word explains itself —
    traced means the Hebrew/Greek root stands
@@ -11236,8 +11253,9 @@ const PANEL_EXPLAINERS = {
   story: {
     kid: "A story about this chapter, told in " +
       "small words. It is a retelling — the Bible " +
-      "words are in the verse. Tap Read it in the " +
-      "Bible to hear the real words.",
+      "words are in the verse. Tap Check it in " +
+      "Scripture to see both side by side, or Read " +
+      "it in the Bible to hear the real words.",
     light: "Story card: Egermeier's 1922 retelling " +
       "for this chapter, labeled a retelling, " +
       "never Scripture.",
@@ -12320,6 +12338,238 @@ function appendCommentary(thread, origin) {
 
 /* Kid stories v71: story card matched by the origin
    chapter. Retelling labeled every time. */
+/* Kid retell-check v145 (Joshua, Dec 25 2026,
+   3:49 AM): checking a retelling against
+   Scripture is the habit — label what it is,
+   show the source, teach the check. The
+   passage parse is honest: a single reference
+   range stands exact; a multi-part or
+   unparseable reference falls back to the
+   opening of the story's first chapter and
+   says so in plain words, never claiming a
+   range that is not shown. */
+const KID_CHECK_CAP = 8;
+const KID_STORY_BOOK_ALIASES = {
+  gen: "Genesis", exod: "Exodus", num: "Numbers",
+  deut: "Deuteronomy", josh: "Joshua", judg: "Judges",
+  "1 sam": "1 Samuel", "2 sam": "2 Samuel",
+  "1 chron": "1 Chronicles", "2 chron": "2 Chronicles",
+  neh: "Nehemiah", matt: "Matthew"
+};
+function kidStoryPassage(st) {
+  const fallback = kind => {
+    const range = (st.g || [])[0];
+    if (!range) return null;
+    return { bookIdx: range[0], ch: range[1], v: 1,
+      endCh: range[1],
+      endV: verseCount(range[0], range[1]),
+      exact: false, kind };
+  };
+  const raw = String(st.r || "").trim();
+  if (!raw || raw.includes(";")) return fallback("multi");
+  const s = raw.toLowerCase().replace(/\./g, "")
+    .replace(/[—–]/g, "-").replace(/\s+/g, " ")
+    .replace(/\s*-\s*/g, "-").trim();
+  let bookIdx = -1, rest = "";
+  for (const [alias, name] of
+       Object.entries(KID_STORY_BOOK_ALIASES)) {
+    if (s.startsWith(alias + " ")) {
+      bookIdx = BOOKMETA.findIndex(b => b.name === name);
+      rest = s.slice(alias.length + 1);
+      break;
+    }
+  }
+  if (bookIdx < 0) {
+    for (const { key, idx } of BOOK_KEYS) {
+      if (s.startsWith(key + " ")) {
+        bookIdx = idx; rest = s.slice(key.length + 1);
+        break;
+      }
+    }
+  }
+  if (bookIdx < 0 || !rest) return fallback("unclear");
+  let ref = null;
+  let m = rest.match(/^(\d+):(\d+)-(\d+):(\d+)$/);
+  if (m) ref = { bookIdx, ch: +m[1], v: +m[2],
+    endCh: +m[3], endV: +m[4] };
+  if (!ref && (m = rest.match(/^(\d+):(\d+)-(\d+)$/))) {
+    ref = { bookIdx, ch: +m[1], v: +m[2],
+      endCh: +m[1], endV: +m[3] };
+  }
+  if (!ref && (m = rest.match(/^(\d+):(\d+)$/))) {
+    ref = { bookIdx, ch: +m[1], v: +m[2],
+      endCh: +m[1], endV: +m[2] };
+  }
+  if (!ref && (m = rest.match(/^(\d+)-(\d+)$/))) {
+    /* Chapter range, no verses named: whole
+       chapters, first verse to last. */
+    ref = { bookIdx, ch: +m[1], v: 1, endCh: +m[2],
+      endV: verseCount(bookIdx, +m[2]) };
+  }
+  if (!ref && (m = rest.match(/^(\d+(?:, \d+)+)$/))) {
+    const chs = m[1].split(", ").map(Number);
+    const consecutive = chs.every((n, i) =>
+      i === 0 || n === chs[i - 1] + 1);
+    if (consecutive) {
+      ref = { bookIdx, ch: chs[0], v: 1,
+        endCh: chs[chs.length - 1],
+        endV: verseCount(bookIdx, chs[chs.length - 1]) };
+    }
+  }
+  if (!ref && (m = rest.match(/^(\d+)$/))) {
+    ref = { bookIdx, ch: +m[1], v: 1, endCh: +m[1],
+      endV: verseCount(bookIdx, +m[1]) };
+  }
+  if (!ref || refProblem(ref)) return fallback("unclear");
+  ref.exact = true;
+  return ref;
+}
+function kidPassageVerses(ref) {
+  /* Ordered [chapter, verse] list for the whole
+     passage; the card shows the opening cap. */
+  const out = [];
+  for (let ch = ref.ch; ch <= ref.endCh; ch++) {
+    const last = ch === ref.endCh
+      ? ref.endV : verseCount(ref.bookIdx, ch);
+    for (let v = ch === ref.ch ? ref.v : 1; v <= last; v++) {
+      out.push([ch, v]);
+    }
+  }
+  return out;
+}
+let kidCheckSeq = 0;
+function appendKidRetellCheck(card, st) {
+  /* Rests during guided walks: the Kid walk's
+     four steps stay exact, no extra target. */
+  if (walk) return;
+  const passage = kidStoryPassage(st);
+  if (!passage) return;
+  const pill = seedPill(card, "kid-check", "●",
+    "Check it in Scripture",
+    { alwaysClosed: true });
+  /* Several story cards can stand together;
+     each check body keeps its own id. */
+  pill.body.id = "seed-pill-kid-check-" + (++kidCheckSeq);
+  pill.head.setAttribute("aria-controls", pill.body.id);
+  const body = pill.body;
+  body.classList.add("kid-check-body");
+
+  const retellBlock = document.createElement("div");
+  retellBlock.className = "kid-check-block kid-check-retelling";
+  const retellHead = document.createElement("h4");
+  retellHead.className = "kid-check-head";
+  retellHead.textContent = "Retelling (1922)";
+  const retellText = document.createElement("p");
+  retellText.className = "kid-check-text";
+  retellText.textContent = st.x ? st.x
+    : "The opening of this story was too damaged " +
+      "in the old scan to print cleanly. The true " +
+      "words still stand below.";
+  const retellLabel = document.createElement("p");
+  retellLabel.className = "kid-story-label";
+  retellLabel.textContent = "Elsie E. Egermeier, " +
+    "Bible-Story Book (1922)" + (st.x ? ", shortened" : "") +
+    ". A retelling, not Scripture.";
+  retellBlock.append(retellHead, retellText, retellLabel);
+
+  const scriptureBlock = document.createElement("div");
+  scriptureBlock.className =
+    "kid-check-block kid-check-scripture";
+  const scriptureHead = document.createElement("h4");
+  scriptureHead.className = "kid-check-head";
+  scriptureHead.textContent = "Scripture (BSB)";
+  scriptureBlock.appendChild(scriptureHead);
+  const bookName = BOOKMETA[passage.bookIdx].name;
+  if (!passage.exact) {
+    const note = document.createElement("p");
+    note.className = "kid-check-note";
+    note.textContent = passage.kind === "multi"
+      ? "This story draws from more than one place " +
+        "in Scripture (" + st.r + "). Here is the " +
+        "opening of " + bookName + " " + passage.ch +
+        " to start checking."
+      : "The story's reference (" + st.r + ") does " +
+        "not name one clear passage, so here is the " +
+        "opening of " + bookName + " " + passage.ch +
+        " to start checking.";
+    scriptureBlock.appendChild(note);
+  }
+  const verses = kidPassageVerses(passage);
+  const shown = verses.slice(0, KID_CHECK_CAP);
+  const capped = verses.length > shown.length;
+  const rangeLine = document.createElement("p");
+  rangeLine.className = "kid-check-range";
+  rangeLine.textContent = capped
+    ? "First " + shown.length + " verses of " +
+      refInWords(passage) + " — the passage goes on."
+    : refInWords(passage);
+  scriptureBlock.appendChild(rangeLine);
+  const verseBox = document.createElement("div");
+  verseBox.className = "kid-check-verses";
+  const loading = document.createElement("p");
+  loading.className = "kid-check-text";
+  loading.textContent = "Loading the true words…";
+  verseBox.appendChild(loading);
+  scriptureBlock.appendChild(verseBox);
+  if (capped || !passage.exact) {
+    scriptureBlock.appendChild(chipButton(
+      "Keep reading in the Bible — " + bookName +
+        " " + passage.ch + " →",
+      "Keep reading in the Bible at " + bookName +
+        " chapter " + passage.ch,
+      () => refJump([passage.bookIdx, passage.ch,
+        passage.v]),
+      "chip kid-check-keep"));
+  }
+  ensureBook(passage.bookIdx).then(() => {
+    verseBox.innerHTML = "";
+    shown.forEach(([ch, v]) => {
+      const p = document.createElement("p");
+      p.className = "kid-check-verse";
+      const ref = document.createElement("strong");
+      ref.className = "kid-check-verse-ref";
+      ref.textContent = bookName + " " + ch + ":" + v + " ";
+      const t = verseTextAt(passage.bookIdx, ch, v);
+      p.append(ref, document.createTextNode(
+        t === "" ? "(blank in the BSB)"
+          : t || "Verse text could not be loaded."));
+      verseBox.appendChild(p);
+    });
+  }).catch(() => {
+    verseBox.innerHTML = "";
+    const p = document.createElement("p");
+    p.className = "kid-check-text";
+    p.textContent = "The true words could not load " +
+      "here — Keep reading in the Bible still tries.";
+    verseBox.appendChild(p);
+  });
+
+  const questions = document.createElement("div");
+  questions.className = "kid-check-questions";
+  const qHead = document.createElement("h4");
+  qHead.className = "kid-check-head";
+  qHead.textContent = "Check together";
+  questions.appendChild(qHead);
+  const qList = document.createElement("ol");
+  qList.className = "kid-check-q-list";
+  ["What is the same in both?",
+   "What words did the storyteller add?",
+   "Who and where — do the names match?"
+  ].forEach(q => {
+    const li = document.createElement("li");
+    li.textContent = q;
+    qList.appendChild(li);
+  });
+  questions.appendChild(qList);
+  const grown = document.createElement("p");
+  grown.className = "kid-check-grown";
+  grown.textContent = "For grown-ups: retellings " +
+    "help us picture it. Scripture is the true " +
+    "words. Checking together is the habit.";
+  questions.appendChild(grown);
+
+  body.append(retellBlock, scriptureBlock, questions);
+}
 function appendKidStory(parent, origin, opts) {
   if (!origin) return;
   const slot = document.createElement("div");
@@ -12410,6 +12660,10 @@ function appendKidStory(parent, origin, opts) {
            shown above (or the talk-together reveal
            where no opening could print). */
         card.appendChild(buildKidStoryQuestions(st));
+        /* Kid retell-check v145: retelling and
+           Scripture side by side, labeled, with
+           check questions. Rests during walks. */
+        appendKidRetellCheck(card, st);
         const range = (st.g || [])[0];
         if (range) {
           card.appendChild(chipButton(

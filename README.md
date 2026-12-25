@@ -2044,8 +2044,28 @@ Library live in the household version.
     No root, meaning, or similar word ever
     suggested. No new files; Download All
     stays 126 files, about 25 MB.
-136. GitHub Pages live; test on a real phone
-137. Android wrapper (APK), signed, direct share
+136. Kid retell-check v145 (Dec 25, 2026;
+    Joshua 3:49 AM). Every Kid story card
+    gains a "Check it in Scripture" seed pill:
+    the Egermeier 1922 retelling and the exact
+    BSB passage stand in two labeled blocks,
+    never blended, with three kid check
+    questions (same in both, storyteller's
+    added words, names match) and a grown-up
+    line — retellings help us picture it,
+    Scripture is the true words, checking
+    together is the habit. Single reference
+    ranges parse exact; multi-part or unclear
+    references show the chapter opening and
+    say so plainly, never claiming a range
+    not shown. Long passages cap at the first
+    8 verses with a Keep reading road.
+    Damaged openings still check. The pill
+    rests during guided walks. No new files;
+    Download All stays 126 files, about
+    25 MB.
+137. GitHub Pages live; test on a real phone
+138. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.

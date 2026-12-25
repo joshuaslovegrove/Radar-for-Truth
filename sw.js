@@ -1,3 +1,10 @@
+/* Radar for Truth — offline cache, Kid
+   retell-check v145 (Joshua, Dec 25 2026,
+   3:49 AM: Check it in Scripture pill on Kid
+   story cards; retelling and exact BSB side
+   by side, labeled, check questions). No new
+   files; Download All stays 126 files, about
+   25 MB. */
 /* Radar for Truth — offline cache, Untraced
    clarity v144 (Joshua, Dec 25 2026, 3:44 AM:
    untraced words explain traced, honest why,
@@ -567,7 +574,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-untraced-clarity-v144";
+const CACHE = "radar-kid-retell-check-v145";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
