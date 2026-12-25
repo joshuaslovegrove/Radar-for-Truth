@@ -1,3 +1,4 @@
+/* Editorial labels v179: Study card lines. */
 /* Coverage notes v178 (Joshua, Dec 25 2026,
    7:00 AM): untagged passages labeled in Read
    and Strong's header. */
@@ -3592,6 +3593,9 @@ function setDiveMode(mode, opts) {
   }
   if (typeof paintOfflineStatus === "function") {
     paintOfflineStatus();
+  }
+  if (typeof paintEditorialLabels === "function") {
+    paintEditorialLabels();
   }
   if (studyStack.length &&
       !els.panel.classList.contains("hidden")) {
@@ -19807,7 +19811,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-coverage-notes-v178";
+const OFFLINE_CACHE = "radar-editorial-labels-v179";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
@@ -19888,6 +19892,20 @@ function offlineStatusText(kept, total, downloaded,
       "Download All keeps about 25 MB";
 }
 let offlineKeptLast = null;
+/* Editorial labels v179 (Joshua, Dec 25 2026,
+   7:01 AM): short label at point of use on
+   each Study card, merged with existing
+   section heads — no clutter stack. */
+function paintEditorialLabels() {
+  const kid = typeof diveMode !== "undefined" &&
+    diveMode === "kid";
+  document.querySelectorAll(".study-card-editorial")
+    .forEach(el => {
+      el.textContent = kid
+        ? "Picked by Radar \u00b7 Bible words exact."
+        : "Radar selection \u00b7 Scripture quoted exactly.";
+    });
+}
 function paintOfflineStatus() {
   const inApk = !!window.RadarAndroid;
   const total = offlineFileList().length;
@@ -20404,6 +20422,7 @@ renderCheckinLines();
 setupHowtoFolds();
 setupGuidedWalk();
 setupGuideSearch();
+paintEditorialLabels();
 setupDownloadAll();
 setupBackup();
 /* Quiet reliability v86: invisible keyboard shortcuts

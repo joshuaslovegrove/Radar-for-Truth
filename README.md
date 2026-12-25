@@ -2546,8 +2546,18 @@ Library live in the household version.
     13:14 are not included." No FAQ
     dependence. No new files; Download
     All stays 126.
-169. GitHub Pages live; test on a real phone
-170. Android wrapper (APK), signed, direct share
+169. Editorial labels v179 (Dec 25, 2026;
+    Joshua, 7:01 AM). Short label at point
+    of use on each Study card — Topics,
+    Reading Plans, Doctrine, Foundations,
+    Guided Trails: "Radar selection ·
+    Scripture quoted exactly." Quiet small
+    line, Kid plain ("Picked by Radar ·
+    Bible words exact."), merged with the
+    existing section heads, no clutter
+    stack. No new files; 126 stay.
+170. GitHub Pages live; test on a real phone
+171. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.
