@@ -1,3 +1,12 @@
+/* Footer pills v202 (Joshua, Dec 25 2026,
+   ~11:19 AM screenshot): Compare hung alone
+   below bare Share / Copy Link links. The
+   pinned footer is one uniform centered pill
+   row now — Save to Journal primary filled,
+   Share / Copy Link / Compare the same pill
+   family, 48px (60px Easy), wrapping calm;
+   status keeps its own line, Top stays clear.
+   CSS only; handlers untouched. */
 /* One save v201 (Joshua, Dec 25 2026,
    ~11:11 AM): the Fruit note box carried its
    own Save beside the pinned Save to Journal,
@@ -20489,7 +20498,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-one-save-v201";
+const OFFLINE_CACHE = "radar-footer-pills-v202";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

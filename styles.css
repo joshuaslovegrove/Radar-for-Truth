@@ -4053,3 +4053,44 @@ html[data-easy="on"] .guide-easy-row .btn{min-height:60px}
 .panel-foot .bridge-row{flex:1 1 auto; min-width:0}
 .panel-foot .bridge-status{flex:1 1 100%; margin:0}
 .panel-foot .bridge-status:empty{display:none}
+
+/* Footer pills v202 (Joshua, Dec 25 2026,
+   ~11:19 AM screenshot): Save to Journal stood
+   as a pill while Share / Copy Link read as
+   bare links and Compare hung alone below.
+   One uniform centered pill row now — Save
+   primary filled, Share / Copy Link / Compare
+   the same pill family, 48px targets (60px
+   Easy), wrapping calm on narrow screens.
+   The save status keeps its own centered line
+   under the pills; the Top chip still floats
+   above the whole footer in JS. */
+.panel-foot{gap:8px; padding:8px 2px 4px}
+.panel-foot .bridge-row{display:contents}
+.panel-foot .bridge-btn{
+  min-height:48px; padding:10px 18px;
+  border:2px solid var(--control-border);
+  border-radius:999px; background:var(--chip);
+  color:var(--text); text-decoration:none;
+  font-weight:bold; white-space:nowrap;
+}
+.panel-foot .save-journal-btn{
+  background:var(--accent); color:var(--accent-text);
+  border-color:var(--accent); padding:10px 22px;
+}
+.panel-foot .compare-btn[aria-pressed="true"]{
+  border-color:var(--accent);
+  text-decoration:underline; text-underline-offset:4px;
+}
+.panel-foot .bridge-status{
+  order:10; flex:1 1 100%; margin:0;
+  text-align:center;
+}
+.panel-foot .micro-tip-wrap{flex:none}
+.panel-foot .micro-tip-wrap:has(.micro-tip:not(.hidden)){
+  flex:1 1 100%;
+}
+.panel-foot .micro-tip-btn{margin:0}
+html[data-easy="on"] .panel-foot .bridge-btn{
+  min-height:60px; padding:12px 22px;
+}

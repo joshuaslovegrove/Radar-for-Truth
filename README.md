@@ -2699,6 +2699,17 @@ Library live in the household version.
     so plainly. Top chip stands above the
     footer, clear of Share/Copy Link/Compare.
     No new files; Download All stays 126.
+170s. Footer pills v202 (Dec 25, 2026; Joshua,
+    ~11:19 AM screenshot): Compare hung alone
+    below bare Share / Copy Link links in the
+    pinned panel footer. One uniform centered
+    pill row now — Save to Journal primary
+    filled, Share / Copy Link / Compare the
+    same pill family, 48px targets (60px
+    Easy), wrapping calm on narrow screens;
+    save status keeps its own centered line
+    and the Top chip stays clear above the
+    footer. CSS only. No new files; 126 stay.
 171. GitHub Pages live; test on a real phone
 172. Android wrapper (APK), signed, direct share
 
