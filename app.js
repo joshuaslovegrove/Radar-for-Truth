@@ -1,3 +1,8 @@
+/* Backup safety v174 (Joshua, Dec 25 2026,
+   6:55 AM): gentle prompt after 5 journal
+   entries or 14 days since last export;
+   Last backup line in Settings and Journal;
+   one shared prompt, no stacking/nagging. */
 /* First chapter v173 (Joshua, Dec 25 2026,
    6:52 AM): Guide FAQ names the three steps;
    coach state backup-validated. */
@@ -1951,17 +1956,168 @@ function savedNoteWordCount() {
     return typeof v === "number" && v > 0 ? Math.floor(v) : 0;
   } catch (e) { return 0; }
 }
-let backupPromptMode = null; /* "first" | "nudge" */
+
+/* Backup safety net v174 (Joshua, Dec 25 2026,
+   6:55 AM): a gentle, non-nagging prompt after
+   5 journal entries since the last export or
+   14 days since it — "Your journal only lives
+   here. Export a copy?" One shared prompt
+   element with the first-backup prompt and the
+   5-save nudge: first, then safety, then nudge,
+   never stacked. Dismiss rests it until 5 more
+   entries or 14 more days. The export time is
+   recorded only when a download truly
+   dispatches or a share truly completes.
+   State rides radar.backupSafety in backup. */
+function backupSafetyState() {
+  const s = store.get("backupSafety", null);
+  const out = { lastExportAt: null,
+    entriesAtExport: 0, dismissedAt: null,
+    entriesAtDismiss: 0 };
+  if (s && typeof s === "object" && !Array.isArray(s)) {
+    if (typeof s.lastExportAt === "string" &&
+        !isNaN(Date.parse(s.lastExportAt))) {
+      out.lastExportAt = s.lastExportAt;
+    }
+    if (Number.isInteger(s.entriesAtExport) &&
+        s.entriesAtExport >= 0) {
+      out.entriesAtExport = s.entriesAtExport;
+    }
+    if (typeof s.dismissedAt === "string" &&
+        !isNaN(Date.parse(s.dismissedAt))) {
+      out.dismissedAt = s.dismissedAt;
+    }
+    if (Number.isInteger(s.entriesAtDismiss) &&
+        s.entriesAtDismiss >= 0) {
+      out.entriesAtDismiss = s.entriesAtDismiss;
+    }
+  }
+  return out;
+}
+function saveBackupSafety(state) {
+  store.set("backupSafety", state);
+}
+function journalEntriesRaw() {
+  try {
+    const v = JSON.parse(
+      localStorage.getItem("radar.journal") || "[]");
+    return Array.isArray(v) ? v : [];
+  } catch (e) { return []; }
+}
+function lastBackupText() {
+  const s = backupSafetyState();
+  if (!s.lastExportAt) return "Last backup: never";
+  const days = Math.floor((Date.now() -
+    Date.parse(s.lastExportAt)) / 86400000);
+  if (days <= 0) return "Last backup: today";
+  if (days === 1) return "Last backup: yesterday";
+  return "Last backup: " + days + " days ago";
+}
+function paintLastBackup() {
+  const text = lastBackupText();
+  ["settingsLastBackup", "journalLastBackup"]
+    .forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = text;
+    });
+}
+function backupSafetyDue() {
+  const entries = journalEntriesRaw();
+  const count = meaningfulJournalCount(entries);
+  if (!count) return false;
+  const s = backupSafetyState();
+  const base = Math.max(s.entriesAtExport,
+    s.dismissedAt ? s.entriesAtDismiss : 0);
+  if (count - base >= 5) return true;
+  const now = Date.now();
+  if (s.dismissedAt &&
+      now - Date.parse(s.dismissedAt) < 14 * 86400000) {
+    return false;
+  }
+  if (s.lastExportAt) {
+    return now - Date.parse(s.lastExportAt) >=
+      14 * 86400000;
+  }
+  /* Never exported: 14 days since the oldest
+     meaningful entry was written. */
+  let oldest = null;
+  entries.forEach(e => {
+    if (!e || !(String(e.text || "").trim() ||
+        String(e.checkin || "").trim() ||
+        (Array.isArray(e.trails) && e.trails.length))) {
+      return;
+    }
+    const t = Date.parse(e.date || "");
+    if (!isNaN(t) && (oldest === null || t < oldest)) {
+      oldest = t;
+    }
+  });
+  return oldest !== null &&
+    now - oldest >= 14 * 86400000;
+}
+function recordBackupExport() {
+  const s = backupSafetyState();
+  s.lastExportAt = new Date().toISOString();
+  s.entriesAtExport =
+    meaningfulJournalCount(journalEntriesRaw());
+  s.dismissedAt = null;
+  s.entriesAtDismiss = 0;
+  saveBackupSafety(s);
+  paintLastBackup();
+  return s;
+}
+function dismissBackupSafety() {
+  const s = backupSafetyState();
+  s.dismissedAt = new Date().toISOString();
+  s.entriesAtDismiss =
+    meaningfulJournalCount(journalEntriesRaw());
+  saveBackupSafety(s);
+}
+let backupPromptMode = null; /* "first" | "safety" | "nudge" */
 function paintBackupNudge() {
   const box = document.getElementById("backupPrompt");
   if (!box) return;
+  paintLastBackup();
+  if (firstBackupPromptVisible) {
+    document.body.classList.toggle("backup-nudge-on",
+      !box.classList.contains("hidden"));
+    return;
+  }
+  const walkOn = typeof walk !== "undefined" && walk;
+  const firstChapterOn =
+    typeof firstChapterActive === "function" &&
+    (firstChapterActive() || firstChapterDoneShowing);
+  /* Safety net v174 stands between the first
+     prompt and the 5-save nudge — one element,
+     never stacked, resting during walks and
+     the first chapter. */
+  if (!walkOn && !firstChapterOn && backupSafetyDue()) {
+    backupPromptMode = "safety";
+    box.classList.remove("hidden");
+    const kid = typeof diveMode !== "undefined" &&
+      diveMode === "kid";
+    document.getElementById("backupPromptText").textContent =
+      kid
+      ? "Your journal only lives here. A grown-up " +
+        "can export a copy to keep it safe. " +
+        lastBackupText() + "."
+      : "Your journal only lives here. Export a " +
+        "copy? " + lastBackupText() + ". No rush — " +
+        "the file is plain readable, so store it " +
+        "somewhere private.";
+    document.getElementById("backupPromptDismiss")
+      .setAttribute("aria-label",
+        "Dismiss backup safety prompt");
+    document.body.classList.add("backup-nudge-on");
+    if (typeof paintBackupReminder === "function") {
+      paintBackupReminder();
+    }
+    return;
+  }
   const n = savedNoteWordCount();
   const dismissedAt =
     store.get("backupNudgeDismissedAt", 0) || 0;
-  /* First-backup prompt v142 takes precedence:
-     backup prompts never stack — one element. */
-  const show = !firstBackupPromptVisible &&
-    n >= 5 && n - dismissedAt >= 5;
+  const show = n >= 5 && n - dismissedAt >= 5;
   if (show) {
     backupPromptMode = "nudge";
     box.classList.remove("hidden");
@@ -1972,7 +2128,7 @@ function paintBackupNudge() {
     document.getElementById("backupPromptDismiss")
       .setAttribute("aria-label",
         "Dismiss backup reminder");
-  } else if (backupPromptMode === "nudge") {
+  } else {
     backupPromptMode = null;
     box.classList.add("hidden");
   }
@@ -16507,6 +16663,7 @@ function saveJournal(entries) {
   if (journalWeight(entries) > beforeWeight) {
     maybeShowFirstBackupPrompt("journal",
       meaningfulJournalCount(entries));
+    paintBackupNudge();
   }
   return true;
 }
@@ -19195,6 +19352,21 @@ function validateBackupData(data) {
       return bad("settings");
     }
   }
+  /* Backup safety v174: export/dismiss state
+     rides the backup, validated plainly. */
+  if ("backupSafety" in data) {
+    const s = data.backupSafety;
+    if (!plain(s) ||
+        ["lastExportAt", "dismissedAt"].some(k =>
+          k in s && s[k] !== null &&
+          (typeof s[k] !== "string" ||
+           isNaN(Date.parse(s[k])))) ||
+        ["entriesAtExport", "entriesAtDismiss"].some(k =>
+          k in s && (!Number.isInteger(s[k]) ||
+            s[k] < 0))) {
+      return bad("settings");
+    }
+  }
   if ("walkBadges" in data) {
     const wb = data.walkBadges;
     if (!wb || typeof wb !== "object" || Array.isArray(wb) ||
@@ -19286,6 +19458,7 @@ function paintBackupReminder() {
   const dismissedAt =
     store.get("backupReminderDismissedAt", 0) || 0;
   const show = !firstBackupPromptVisible &&
+    backupPromptMode !== "safety" &&
     n >= 10 && n - dismissedAt >= 10;
   box.classList.toggle("hidden", !show);
   if (show) {
@@ -19297,6 +19470,7 @@ function paintBackupReminder() {
   }
 }
 function resetUnbacked() {
+  recordBackupExport();
   retireFirstBackupPrompt();
   store.set("backupReminderDismissedAt", 0);
   store.set("backupNudgeDismissedAt", 0);
@@ -19309,6 +19483,7 @@ function setupBackup() {
   const head = $("backupFoldHead"), body = $("backupFoldBody");
   if (!head || !body) return;
   initFirstBackupPrompt();
+  paintLastBackup();
   paintBackupReminder();
   paintBackupNudge();
   const promptExport = $("backupPromptExport");
@@ -19321,6 +19496,11 @@ function setupBackup() {
     promptDismiss.addEventListener("click", () => {
       if (backupPromptMode === "first") {
         retireFirstBackupPrompt();
+        paintBackupNudge();
+        paintBackupReminder();
+      } else if (backupPromptMode === "safety") {
+        dismissBackupSafety();
+        backupPromptMode = null;
         paintBackupNudge();
         paintBackupReminder();
       } else {
@@ -19362,6 +19542,12 @@ function setupBackup() {
     if (env.data.firstBackupPrompt) {
       env.data.firstBackupPrompt = { done: true, shown: true };
     }
+    env.data.backupSafety = {
+      lastExportAt: new Date().toISOString(),
+      entriesAtExport:
+        meaningfulJournalCount(journalEntriesRaw()),
+      dismissedAt: null, entriesAtDismiss: 0
+    };
     const dispatched = downloadTextFile(backupName(),
       JSON.stringify(env, null, 2), "application/json");
     if (!dispatched) {
@@ -19397,6 +19583,12 @@ function setupBackup() {
         env.data.firstBackupPrompt =
           { done: true, shown: true };
       }
+      env.data.backupSafety = {
+        lastExportAt: new Date().toISOString(),
+        entriesAtExport:
+          meaningfulJournalCount(journalEntriesRaw()),
+        dismissedAt: null, entriesAtDismiss: 0
+      };
       shareTextFile(backupName(),
         JSON.stringify(env, null, 2), "application/json")
         .then(() => {
@@ -19544,7 +19736,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-first-chapter-v173";
+const OFFLINE_CACHE = "radar-backup-safety-v174";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

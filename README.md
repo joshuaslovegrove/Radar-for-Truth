@@ -2469,8 +2469,26 @@ Library live in the household version.
     coach state rides the backup,
     validated. No new files; Download
     All stays 126.
-164. GitHub Pages live; test on a real phone
-165. Android wrapper (APK), signed, direct share
+164. Backup safety v174 (Dec 25, 2026;
+    Joshua, 6:55 AM). Gentle non-nagging
+    prompt after 5 journal entries since
+    the last export or 14 days since it:
+    "Your journal only lives here. Export
+    a copy?" Last backup: never / today /
+    yesterday / N days ago stands in
+    Settings and on the Journal screen
+    itself. One shared prompt element with
+    the first-backup and 5-save prompts —
+    first, then safety, then nudge, never
+    stacked; Settings 10-update reminder
+    rests while safety stands. Export time
+    recorded only on true dispatch/share;
+    dismiss rests until 5 more entries or
+    14 more days; Kid wording asks a
+    grown-up. State rides the backup,
+    validated. No new files; 126 stay.
+165. GitHub Pages live; test on a real phone
+166. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.

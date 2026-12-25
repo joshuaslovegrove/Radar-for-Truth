@@ -1,3 +1,5 @@
+/* Backup safety v174: prompt + Last backup
+   lines. No new files; 126 stay. */
 /* First chapter v173: Guide FAQ + backup
    validation. No new files; 126 stay. */
 /* First chapter v172 (Joshua, Dec 25 2026,
@@ -698,7 +700,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-first-chapter-v173";
+const CACHE = "radar-backup-safety-v174";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
