@@ -1,3 +1,9 @@
+/* Guided and Reference v158 (Joshua, Dec 25 2026,
+   5:21 AM): Light renamed Guided (focused teacher
+   classroom), Heavy renamed Reference (everything
+   open). Visible labels only; stored values stay
+   light/heavy for backup compatibility. Kid
+   unchanged. No new files; Download All 126. */
 /* Plain-first labels v157 (Joshua, Dec 25 2026,
    5:00 AM): plain words lead, metaphor second —
    Word/Seed, Root — original word, Branch —
@@ -2464,18 +2470,18 @@ function buildClassroomHeavyOffer() {
   card.setAttribute("role", "note");
   const text = document.createElement("p");
   text.className = "classroom-banner-text";
-  text.textContent = "Heavy depth is open — you " +
+  text.textContent = "Reference depth is open — you " +
     "explored Related verses and Save & note. " +
     "Senses, threads, " +
     "and labeled sources stand together there. " +
-    "Try it when you are ready, or stay in Light; " +
+    "Try it when you are ready, or stay in Guided; " +
     "switch anytime in Settings.";
   const actions = document.createElement("div");
   actions.className = "classroom-banner-actions";
   const tryBtn = document.createElement("button");
   tryBtn.type = "button";
   tryBtn.className = "btn primary classroom-try-heavy";
-  tryBtn.textContent = "Try Heavy";
+  tryBtn.textContent = "Try Reference";
   tryBtn.addEventListener("click", () => {
     classroom.heavyOffered = true;
     saveClassroom();
@@ -2484,9 +2490,9 @@ function buildClassroomHeavyOffer() {
   const later = document.createElement("button");
   later.type = "button";
   later.className = "btn classroom-heavy-later";
-  later.textContent = "Stay in Light";
+  later.textContent = "Stay in Guided";
   later.setAttribute("aria-label",
-    "Stay in Light — Heavy stays available in Settings");
+    "Stay in Guided — Reference stays available in Settings");
   later.addEventListener("click", () => {
     classroom.heavyOffered = true;
     saveClassroom();
@@ -2959,10 +2965,16 @@ function applyReadingMode() {
 /* Dive modes v68: paint the Settings control, remember
    the choice, and re-render an open sheet in the new
    depth at once — the reader sees the change land. */
+/* Guided/Reference rename v158: visible labels only;
+   stored values stay light/heavy so old backups
+   import unchanged. */
+const MODE_LABELS = {
+  kid: "Kid", light: "Guided", heavy: "Reference"
+};
 const DIVE_MODE_NOTES = {
   kid: "Kid: one short meaning, a story line, and Listen. No drawers.",
-  light: "Light: Plain sense first, deeper drawers on tap.",
-  heavy: "Heavy: everything open — senses, threads, and links together."
+  light: "Guided: Plain sense first, deeper drawers on tap — the teacher classroom.",
+  heavy: "Reference: everything open — senses, threads, and links together."
 };
 function applyDiveMode() {
   document.documentElement.dataset.diveMode = diveMode;
@@ -2975,7 +2987,7 @@ function applyDiveMode() {
     btn.setAttribute("aria-pressed",
       diveMode === mode ? "true" : "false");
     btn.setAttribute("aria-label", "Deep dive mode: " +
-      mode[0].toUpperCase() + mode.slice(1) +
+      MODE_LABELS[mode] +
       (diveMode === mode ? " (chosen)" : ""));
   });
   if (els.diveModeNote) els.diveModeNote.textContent =
@@ -3100,7 +3112,7 @@ function applyEasyReading() {
     ? "Easy reading is on: bigger words and buttons, " +
       "and the top bar stays put." +
       (diveMode === "light" ? "" :
-        " Tip: Light depth keeps the word sheet " +
+        " Tip: Guided depth keeps the word sheet " +
         "simplest — your choice, switch anytime.")
     : "For older eyes and hands: bigger words and " +
       "buttons, and the top bar stays put.";
@@ -4436,7 +4448,7 @@ const WALK_DEFS = {
       "tap <strong>Branch — related verses</strong>, " +
       "and <strong>Save to Journal</strong>. Exit " +
       "anytime; your place is restored.",
-    start: "Start the Light walk",
+    start: "Start the Guided walk",
     total: 4,
     place: [0, 1, 1],
     steps: {
@@ -4448,7 +4460,7 @@ const WALK_DEFS = {
     }
   },
   heavy: {
-    title: "Heavy Walk — Lexicon and the ? Lesson",
+    title: "Reference Walk — Lexicon and the ? Lesson",
     desc: "Start in <strong>Exodus 34:6</strong>. Tap " +
       "<strong>devotion</strong> — “loving devotion” in " +
       "the BSB, steadfast love in other translations — " +
@@ -4457,7 +4469,7 @@ const WALK_DEFS = {
       "<strong>?</strong> lesson mark. Every source is " +
       "labeled background, never Scripture. Exit " +
       "anytime; your place is restored.",
-    start: "Start the Heavy walk",
+    start: "Start the Reference walk",
     total: 4,
     place: [1, 34, 6],
     steps: {
@@ -4556,8 +4568,7 @@ function paintHelpModes() {
   const def = WALK_DEFS[diveMode];
   if (!def) return;
   if (els.walkKicker) els.walkKicker.textContent =
-    "Guided walk — " +
-    diveMode[0].toUpperCase() + diveMode.slice(1) + " mode";
+    "Walk — " + MODE_LABELS[diveMode] + " mode";
   if (els.walkTitle) els.walkTitle.textContent = def.title;
   if (els.walkDesc) els.walkDesc.innerHTML = def.desc;
   if (els.walkStart) els.walkStart.textContent = def.start;
@@ -4579,9 +4590,9 @@ function paintHelpModes() {
         b.textContent = WALK_DEFS[mode].title +
           (badges[mode] ? " ✓ Completed" : "") +
           " — switch to " +
-          mode[0].toUpperCase() + mode.slice(1) + " and start";
+          MODE_LABELS[mode] + " and start";
         b.setAttribute("aria-label",
-          "Switch deep dive mode to " + mode +
+          "Switch deep dive mode to " + MODE_LABELS[mode] +
           " and start its guided walk");
         b.addEventListener("click", () => startWalk(mode));
         els.walkOther.appendChild(b);
@@ -8640,7 +8651,7 @@ function trailBridgeRow(trail) {
     more.className = "note trail-bridge-more";
     more.textContent = "and " + (bridges.length - cap) +
       " more woven trail" + (bridges.length - cap === 1 ? "" : "s") +
-      (diveMode === "heavy" ? "." : " — Heavy mode shows more.");
+      (diveMode === "heavy" ? "." : " — Reference mode shows more.");
     wrap.appendChild(more);
   }
   return wrap;
@@ -11479,7 +11490,7 @@ const PANEL_EXPLAINERS = {
       "and the exact Strong's gloss. All background " +
       "help, never Scripture. One drawer at a time " +
       "keeps the sheet calm.",
-    heavy: "Original word — Root & Lexicon stands open in Heavy: " +
+    heavy: "Original word — Root & Lexicon stands open in Reference: " +
       "badges and count basis, BDB/Abbott-Smith " +
       "senses with Septuagint links, root picture " +
       "with its guard, exact Strong's gloss; Easton, " +
@@ -11500,7 +11511,7 @@ const PANEL_EXPLAINERS = {
       "Patterns are echoes to trace, never " +
       "fulfillment claims. Tap a verse to peek; " +
       "Open in Read travels there.",
-    heavy: "Related verses — Branch · Scripture Threads stands open in Heavy: " +
+    heavy: "Related verses — Branch · Scripture Threads stands open in Reference: " +
       "OT \u2194 NT Septuagint links, mention previews, " +
       "commentary excerpts labeled as commentary, " +
       "and the see-all lemma pill. Echoes, Thread " +
@@ -17852,7 +17863,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-plain-labels-v157";
+const OFFLINE_CACHE = "radar-guided-reference-v158";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

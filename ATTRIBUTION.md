@@ -105,7 +105,7 @@
   references per verse shown; verse text resolved from the
   bundled BSB at runtime.
 
-- **Heavy lexicons (v70):** Gesenius' Hebrew Lexicon, Wilhelm
+- **Reference lexicons (v70):** Gesenius' Hebrew Lexicon, Wilhelm
   Gesenius, English translation by Samuel Prideaux Tregelles
   (1847), public domain; short extracts via the Real Bible
   Translation Project (realbible.tech), CC BY 4.0. 152

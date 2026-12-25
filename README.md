@@ -92,7 +92,7 @@ with it will anchor them. Especially in this modern world.
 - Offline: the core app, Genesis, Doctrine, Topics, and Foundations
   are kept on the device from the start; every other book,
   the traced layers, the word index, the Strong's-number
-  verse lists, dictionary, Treasury, Heavy-mode, and Kid-story
+  verse lists, dictionary, Treasury, Reference-mode, and Kid-story
   shards are kept once opened. A book never opened
   needs a connection the first time. The Settings menu
   carries one "Download All for Offline" button: all 126
@@ -2239,8 +2239,19 @@ Library live in the household version.
     kept; walks, Help, and ? explainers matched,
     steps exact. No new files; Download All
     stays 126 files.
-149. GitHub Pages live; test on a real phone
-150. Android wrapper (APK), signed, direct share
+149. Guided and Reference v158 (Dec 25, 2026;
+    Joshua, 5:21 AM: "Let's rename light and
+    heavy. Guided and Reference"). Light renamed
+    Guided — the focused teacher classroom;
+    Heavy renamed Reference — everything open.
+    Visible labels only across Settings, Help
+    walks and FAQ, classroom unlock offer,
+    Sources, and panel explainers; stored values
+    stay light/heavy so old backups import
+    unchanged. Kid unchanged. No new files;
+    Download All stays 126 files.
+150. GitHub Pages live; test on a real phone
+151. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.
