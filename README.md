@@ -1599,8 +1599,22 @@ Library live in the household version.
     kept; more room, less scrolling. No new
     files; Download All stays 126 files, about
     25 MB.
-102. GitHub Pages live; test on a real phone
-103. Android wrapper (APK), signed, direct share
+102. Walk teaches panel v111 (Dec 24, 2026; Joshua
+    8:28 PM: "All this should be introduced into
+    the guided walks. And even told learn the
+    functionality of panel within"). Kid/Light/Heavy
+    walks introduce the full-screen panel, pinned
+    On your radar verse, root path, seed pills
+    breaking open, ? explainers, swipes, garden,
+    return to reading — told plainly: you learn
+    the panel inside the panel. Root path stands
+    during walks; One good question stands plain
+    in the walk foot so Fruit/Tell is real. Help
+    FAQ teaches the panel the same way. No new
+    files; Download All stays 126 files, about
+    25 MB.
+103. GitHub Pages live; test on a real phone
+104. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.

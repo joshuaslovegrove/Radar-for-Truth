@@ -1,3 +1,17 @@
+/* Walk teaches panel v111 (Joshua, Dec 24 2026,
+   8:28 PM: "All this should be introduced into
+   the guided walks. And even told learn the
+   functionality of panel within"). Kid/Light/
+   Heavy walks introduce the full-screen panel,
+   pinned On your radar verse, root path, seed
+   pills breaking open, ? explainers, swipes,
+   garden, return to reading — and tell plainly:
+   you learn the panel inside the panel. The root
+   path now stands during walks (was hidden), and
+   One good question stands plain in the walk foot
+   so the Fruit/Tell path node is real. Step counts
+   and mechanics unchanged. No new files; Download
+   All stays 126 files, about 25 MB.) */
 /* Full-screen panel v110 (Joshua, Dec 24 2026,
    8:20-8:22 PM: panel full screen until ready to
    go back to reading — "Like something is on
@@ -2698,51 +2712,61 @@ function setupHowtoFolds() {
 const WALK_DEFS = {
   kid: {
     title: "Kid Walk — Plant a Seed",
-    desc: "Tap <strong>created</strong> in Genesis 1:1 " +
-      "to plant a seed, see what it means and hear " +
-      "the story, then <strong>▶ Listen</strong>. " +
-      "Every <strong>?</strong> in the box explains " +
-      "its part. Exit anytime; your place is restored.",
+    desc: "Tap <strong>created</strong> in Genesis 1:1. " +
+      "The panel opens full screen, the verse pinned " +
+      "at the top — <strong>◎ On your radar</strong>. " +
+      "See what the word means, hear the story, then " +
+      "<strong>▶ Listen</strong>. You learn the panel " +
+      "inside the panel: every <strong>?</strong> " +
+      "explains its part. Exit anytime; your place " +
+      "is restored.",
     start: "Start the Kid walk",
     total: 3,
     steps: {
-      1: "Step 1 of 3 — Plant a seed: tap “created” in Genesis 1:1.",
-      2: "Step 2 of 3 — The seed opens: “What it means,” then the story card — a retelling, not Scripture. The path up top goes Seed, First, Story, Tell; any ? explains its part.",
+      1: "Step 1 of 3 — Plant a seed: tap “created” in Genesis 1:1. The panel will open full screen.",
+      2: "Step 2 of 3 — On your radar: the verse stays pinned at the top, your word marked. The path goes Seed, First, Story, Tell. Seed pills break open when tapped, and any ? explains its part — you learn the panel inside the panel. “What it means” first, then the story card — a retelling, not Scripture.",
       3: "Step 3 of 3 — Fruit: tap ▶ Listen to this chapter and hear Genesis 1 read aloud.",
-      4: "Walk complete ✓ Plant, grow, listen. That is Kid mode — and every ? in the box will teach its part whenever you tap it."
+      4: "Walk complete ✓ Plant, grow, listen. Swipe the panel left or right to step word to word; Close brings you back to your exact place in reading. Your seed is growing in the garden on Study — and every ? in the panel will teach its part whenever you tap it."
     }
   },
   light: {
     title: "Seed Walk — Plant, Root, Branch, Fruit",
-    desc: "Tap <strong>created</strong> to plant a seed, " +
-      "dig its <strong>Root</strong>, follow a " +
-      "<strong>Branch</strong>, and save the " +
-      "<strong>Fruit</strong>. Every <strong>?</strong> " +
-      "in the panel explains its part, so the walk " +
-      "stays short. Exit anytime; your place is restored.",
+    desc: "Tap <strong>created</strong> to plant a seed. " +
+      "The panel opens full screen, verse pinned at " +
+      "the top — <strong>◎ On your radar</strong> — " +
+      "then dig its <strong>Root</strong>, follow a " +
+      "<strong>Branch</strong>, save the " +
+      "<strong>Fruit</strong>. You learn the panel " +
+      "inside the panel: every <strong>?</strong> " +
+      "explains its part. Exit anytime; your place " +
+      "is restored.",
     start: "Start the Light walk",
     total: 4,
     steps: {
-      1: "Step 1 of 4 — Plant a seed: tap “created” in Genesis 1:1. Plain sense is the seed opening.",
-      2: "Step 2 of 4 — Root: open ▸ Root & Lexicon and dig where the word came from. Tap any ? to learn that part in place.",
-      3: "Step 3 of 4 — Branch: open ▸ Scripture Threads, then tap a related verse, like Genesis 1:21, to follow where the word travels.",
-      4: "Step 4 of 4 — Fruit: tap ← Back to study tree, then Save to Journal — pinned at the foot, no scrolling to find it.",
-      5: "Walk complete ✓ Plant, root, branch, fruit. Swipe the panel left or right to step word to word; the ? explainers carry the daily teaching from here."
+      1: "Step 1 of 4 — Plant a seed: tap “created” in Genesis 1:1. The panel opens full screen, the verse pinned at the top — ◎ On your radar, your word marked. Plain sense is the seed opening.",
+      2: "Step 2 of 4 — Root: the path up top goes Seed, Root, Branch, Fruit. Open the ▸ Root & Lexicon seed pill — it breaks open — and dig where the word came from. Tap any ? to learn that part in place; you learn the panel inside the panel.",
+      3: "Step 3 of 4 — Branch: open ▸ Scripture Threads, then tap a related verse, like Genesis 1:21, to follow where the word travels. The pinned verse stays your home place.",
+      4: "Step 4 of 4 — Fruit: tap ← Back to study tree, then Save to Journal — pinned at the foot, no scrolling to find it. Saving roots your seed in the garden on Study.",
+      5: "Walk complete ✓ Plant, root, branch, fruit. Swipe the panel left or right to step word to word; swipe down or Close returns you to your exact place in reading. The ? explainers carry the daily teaching from here."
     }
   },
   heavy: {
     title: "Heavy Walk — The Whole Plant, Open",
-    desc: "Tap <strong>created</strong> and the whole " +
-      "plant stands open — root and branch together, " +
-      "every source labeled. Then save the fruit. " +
-      "Exit anytime; your place is restored.",
+    desc: "Tap <strong>created</strong> and the panel " +
+      "opens full screen — verse pinned at the top, " +
+      "<strong>◎ On your radar</strong> — the whole " +
+      "plant open, root and branch together, every " +
+      "source labeled. You learn the panel inside " +
+      "the panel: every <strong>?</strong> explains " +
+      "its part. Then save the fruit. Exit anytime; " +
+      "your place is restored.",
     start: "Start the Heavy walk",
     total: 3,
     steps: {
-      1: "Step 1 of 3 — Plant a seed: tap “created” in Genesis 1:1.",
-      2: "Step 2 of 3 — Root and branch stand open together: senses, threads, labeled sources — background, never Scripture. The H1254 see-all pill lists every verse.",
-      3: "Step 3 of 3 — Fruit: tap ← Back to study tree, then Save to Journal at the foot of the sheet.",
-      4: "Walk complete ✓ The whole plant, open and labeled. Swipe the panel to step words; every ? explains its part in place."
+      1: "Step 1 of 3 — Plant a seed: tap “created” in Genesis 1:1. The panel opens full screen, verse pinned at the top — ◎ On your radar.",
+      2: "Step 2 of 3 — Root and branch stand open together under the Seed, Root, Branch, Fruit path: senses, threads, labeled sources — background, never Scripture. Seed pills break open on tap; any ? explains its part in place. The H1254 see-all pill lists every verse.",
+      3: "Step 3 of 3 — Fruit: tap ← Back to study tree, then Save to Journal at the foot of the panel. Saving roots your seed in the garden on Study.",
+      4: "Walk complete ✓ The whole plant, open and labeled. Swipe the panel left or right to step words; Close returns you to your exact place in reading. Every ? explains its part in place — the panel teaches itself."
     }
   }
 };
@@ -2753,18 +2777,22 @@ function walkFinalStep() {
 function paintWalkCoach() {
   if (!els.walkCoach) return;
   if (!walk) { els.walkCoach.classList.add("hidden"); return; }
-  const panelOpen = !els.panel.classList.contains("hidden");
+  /* v111: a panel in its close glide is closed for
+     walk purposes — else step 4 hides its Back action
+     and dead-ends (found headless, Light walk). */
+  const panelOpen = !els.panel.classList.contains("hidden") &&
+    !els.panel.classList.contains("sheet-closing");
   const def = WALK_DEFS[walk.mode];
   let text = def.steps[walk.step] || "";
   if (walk.mode === "light" && walk.step === 4 && panelOpen) {
-    text = "Step 4 of 4 — Fruit: tap Save to Journal, pinned at the foot of the sheet.";
+    text = "Step 4 of 4 — Fruit: tap Save to Journal, pinned at the foot of the panel. Saving roots your seed in the garden on Study.";
   }
   if (walk.mode === "heavy" && walk.step === 3 && panelOpen) {
-    text = "Step 3 of 3 — Fruit: tap Save to Journal, pinned at the foot of the sheet.";
+    text = "Step 3 of 3 — Fruit: tap Save to Journal, pinned at the foot of the panel. Saving roots your seed in the garden on Study.";
   }
   if (walk.mode === "kid" && walk.step === 3 &&
       typeof listenSupported !== "undefined" && !listenSupported) {
-    text = "Step 3 of 3 — Listen is not offered on this device, so this step is just knowing where it lives: ▶ Listen right of Next, above the chapter.";
+    text = "Step 3 of 3 — Listen is not offered on this device, so this step is just knowing where it lives: ▶ Listen between Prev and Next, above the chapter.";
   }
   els.walkCoachText.textContent = text;
   els.walkCoach.classList.remove("hidden");
@@ -7313,8 +7341,10 @@ function renderTrail() {
    Kid walks Seed -> First -> Story -> Tell in plain
    words; an untraced word honestly shows no Root or
    Branch it does not have. Drawer nodes open their
-   drawer first. Hidden in a guided walk so walk
-   steps stay exact. */
+   drawer first. Walk teaches panel v111: the path
+   stands during guided walks too, so the walk
+   introduces it live; its taps open drawers and
+   jump in place, walk steps stay exact. */
 let currentJumpBar = null;
 function jumpToPanelTarget(target) {
   if (!target || !els.panelBody) return;
@@ -7385,7 +7415,8 @@ function addJumpChip(key, label, aria, action) {
 }
 function buildJumpBar(node) {
   currentJumpBar = null;
-  if (walk) return null;
+  /* v111: shown in guided walks — the walk introduces
+     the root path inside the panel itself. */
   const bar = document.createElement("div");
   bar.className = "jump-bar flow-bar";
   bar.setAttribute("role", "group");
@@ -7643,6 +7674,9 @@ function renderPanel() {
      walk steps stay exact. The Fruit flow node
      breaks it open. */
   if (walk) {
+    /* v111: question + note stand plain in a walk, so
+       the Fruit/Tell path node is real and introduced. */
+    foot.appendChild(buildOneGoodQuestion(node));
     foot.appendChild(buildSheetCapture());
   } else {
     const fruit = seedPill(foot, "fruit", "\u25ce",
@@ -13615,7 +13649,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-fullscreen-panel-v110";
+const OFFLINE_CACHE = "radar-walk-teaches-panel-v111";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
