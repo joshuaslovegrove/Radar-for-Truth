@@ -1,3 +1,9 @@
+/* Radar for Truth — offline cache, Guide
+   pill v166 (Joshua screenshot, Dec 25 2026,
+   6:11 AM): top-left "? Help" renamed
+   "Guide", references naming it matched,
+   ? lesson marks untouched. No new files;
+   Download All stays 126 files. */
 /* Radar for Truth — offline cache, Picker
    Continue fix v165 (Joshua screenshot, Dec 25
    2026, 6:05 AM). No new files; Download All
@@ -665,7 +671,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-picker-continue-v165";
+const CACHE = "radar-guide-pill-v166";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest

@@ -1,3 +1,14 @@
+/* Guide pill v166 (Joshua screenshot, Dec 25
+   2026, 6:11 AM): top-left "? Help" renamed
+   "Guide" — the ? read as part of the ?
+   lesson marks and confused. Aria "Guide —
+   how to use Radar"; title inside stays How
+   to Use. Visible references naming that
+   pill/place rename with it (Settings Guide
+   label, Guide — how … links, Settings or
+   Guide, mode in Guide); generic help
+   wording and ? lesson marks untouched.
+   No new files; Download All 126. */
 /* Picker Continue fix v165 (Joshua screenshot,
    Dec 25 2026, 6:05 AM): the gold Continue pill
    clipped to a sliver under the jump box because
@@ -12337,7 +12348,7 @@ function appendMicroTip(parent, label, text, key) {
   hideThis.textContent = "Got it — hide this ?";
   hideThis.setAttribute("aria-label",
     "Got it — hide this ? only; the other ? " +
-    "marks stay. Bring it back in Settings or Help");
+    "marks stay. Bring it back in Settings or Guide");
   hideThis.addEventListener("click", e => {
     e.stopPropagation();
     if (key) {
@@ -12361,7 +12372,7 @@ function appendMicroTip(parent, label, text, key) {
   confirmText.className = "micro-tip-confirm-text";
   confirmText.textContent =
     "Hide every ? in the panel? Bring them back " +
-    "anytime in Settings or Help — tap Show.";
+    "anytime in Settings or Guide — tap Show.";
   const confirmYes = document.createElement("button");
   confirmYes.type = "button";
   confirmYes.className = "micro-tip-hide micro-tip-confirm-yes";
@@ -15220,7 +15231,7 @@ function runSearch() {
     els.searchStatus.textContent = "Strong's numbers are a " +
       "grown-up study tool. In Kid mode, search a word like " +
       "\u201clove\u201d — or ask a grown-up to switch Deep dive " +
-      "mode in Help (?).";
+      "mode in Guide.";
     return;
   }
   if (strongsMatch) {
@@ -15552,7 +15563,7 @@ function openLemma(num, opts) {
     els.searchStatus.textContent = "Strong's numbers are a " +
       "grown-up study tool. In Kid mode, search a word like " +
       "\u201clove\u201d — or ask a grown-up to switch Deep dive " +
-      "mode in Help (?).";
+      "mode in Guide.";
     return;
   }
   const originReturn = withScrollRestore(opts.returnAction || (() => showView("read")));
@@ -18953,7 +18964,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-picker-continue-v165";
+const OFFLINE_CACHE = "radar-guide-pill-v166";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

@@ -2346,8 +2346,22 @@ Library live in the household version.
     any scroll, sticky filters below it, Easy
     and narrow wrap. No new files; Download
     All stays 126 files.
-157. GitHub Pages live; test on a real phone
-158. Android wrapper (APK), signed, direct share
+157. Guide pill v166 (Dec 25, 2026; Joshua
+    screenshot, 6:11 AM). The top-left
+    "? Help" pill is renamed "Guide" — the
+    ? read as part of the ? lesson marks
+    and confused. Aria reads "Guide — how
+    to use Radar"; the title inside stays
+    How to Use. Visible references naming
+    that pill or place rename with it:
+    Settings Guide label, Guide — how
+    Study/search/Journal works links,
+    "Settings or Guide", "mode in Guide".
+    Generic help wording and the ? lesson
+    marks are untouched. No new files;
+    Download All stays 126 files.
+158. GitHub Pages live; test on a real phone
+159. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.
