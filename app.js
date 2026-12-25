@@ -1,3 +1,13 @@
+/* Picker Continue fix v165 (Joshua screenshot,
+   Dec 25 2026, 6:05 AM): the gold Continue pill
+   clipped to a sliver under the jump box because
+   the quick row lived inside the scrolling picker
+   body and slid half-under while the sticky
+   All/Old/New filter stood below it. The row now
+   stands fixed under the jump box, outside the
+   scroll body — fully visible at any scroll,
+   sticky filters below it in the body. Easy and
+   narrow wrap. No new files; Download All 126. */
 /* Simple book picker v164 (Joshua, Dec 25
    2026, 6:01 AM): Choose a book takes the
    whole screen like the word panel — title
@@ -2788,7 +2798,7 @@ let planContext = null; /* {days, day} while reading a plan portion (v29) */
 
 const $ = id => document.getElementById(id);
 const els = {};
-["placePillBtn","pickerPanel","pickerTitle","pickerBody",
+["placePillBtn","pickerPanel","pickerTitle","pickerBody","pickerQuick",
  "pickerBack","pickerCancel","pickerFilterForm","pickerFilterInput","pickerFilterStatus","bookNote","overviewToggle","contextCard","chapterHeading","verses",
  "panel","panelBackdrop","panelBody","panelFoot","panelVerse","panelTrail","panelTrailBtn",
  "panelModeSwitch","panelModeGuided","panelModeReference",
@@ -5642,13 +5652,16 @@ function openBookPicker(keepScroll) {
   els.pickerTitle.textContent = "Choose a book";
   els.pickerBack.classList.add("hidden");
   els.pickerBody.innerHTML = "";
+  if (els.pickerQuick) els.pickerQuick.innerHTML = "";
   els.pickerBody.dataset.step = "books";
   els.pickerBody.dataset.form = "grid";
   const searching = !!pickerQuery.trim();
   if (!searching) {
-    /* Most-used first v164: Continue the chapter
-       being read, then recent books — one quiet
-       wrapping row under the jump box. */
+    /* Most-used first v164, fixed v165: Continue
+       the chapter being read, then recent books —
+       one quiet wrapping row standing fixed under
+       the jump box, outside the scrolling body,
+       so it never clips at any scroll. */
     const quick = document.createElement("div");
     quick.className = "picker-quick";
     quick.setAttribute("role", "group");
@@ -5685,7 +5698,7 @@ function openBookPicker(keepScroll) {
         });
         quick.appendChild(pill);
       });
-    els.pickerBody.appendChild(quick);
+    (els.pickerQuick || els.pickerBody).appendChild(quick);
     /* Bookmarks stand only when one exists —
        no box announcing nothing. */
     if (typeof bookmarks !== "undefined" && bookmarks.length) {
@@ -5797,6 +5810,7 @@ function openChapterPicker(b) {
     meta.name + " has " + meta.chapters +
     (meta.chapters === 1 ? " chapter" : " chapters") + " — tap one.";
   els.pickerBack.classList.remove("hidden");
+  if (els.pickerQuick) els.pickerQuick.innerHTML = "";
   els.pickerBody.innerHTML = "";
   els.pickerBody.dataset.step = "chapters";
   els.pickerBody.dataset.form = "grid";
@@ -18939,7 +18953,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-simple-picker-v164";
+const OFFLINE_CACHE = "radar-picker-continue-v165";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

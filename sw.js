@@ -1,6 +1,7 @@
-/* Radar for Truth — offline cache, Simple
-   book picker v164 (Joshua, Dec 25 2026,
-   6:01 AM). No new files; Download All 126. */
+/* Radar for Truth — offline cache, Picker
+   Continue fix v165 (Joshua screenshot, Dec 25
+   2026, 6:05 AM). No new files; Download All
+   stays 126 files. */
 /* Radar for Truth — offline cache, Met this
    word before v163 (Joshua, Dec 25 2026).
    No new files; Download All 126. */
@@ -664,7 +665,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-simple-picker-v164";
+const CACHE = "radar-picker-continue-v165";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest

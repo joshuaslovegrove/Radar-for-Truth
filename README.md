@@ -2334,8 +2334,20 @@ Library live in the household version.
     Chapter step behavior unchanged; Kid
     plain. No new files; Download All stays
     126 files.
-156. GitHub Pages live; test on a real phone
-157. Android wrapper (APK), signed, direct share
+156. Picker Continue fix v165 (Dec 25, 2026;
+    Joshua screenshot, 6:05 AM). The gold
+    Continue pill clipped to a sliver under
+    the jump box because the Continue/recent
+    row lived inside the scrolling picker body
+    and slid half-under while the sticky
+    All / Old / New filter stood below it. The
+    row now stands fixed under the jump box,
+    outside the scroll body — fully visible at
+    any scroll, sticky filters below it, Easy
+    and narrow wrap. No new files; Download
+    All stays 126 files.
+157. GitHub Pages live; test on a real phone
+158. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.

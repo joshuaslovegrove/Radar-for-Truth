@@ -3823,6 +3823,14 @@ html[data-easy="on"] .guided-trail-save-note{min-height:68px}
 .met-before .verse-peek{margin:8px 0}
 html[data-easy="on"] .met-before-btn{min-height:60px}
 
+/* Picker Continue fix v165: quick row fixed
+   under the jump box, outside the scroll body. */
+.picker-quick-wrap{
+  flex:none; width:min(900px,100%); margin-inline:auto;
+}
+.picker-quick-wrap:empty{display:none}
+.picker-quick-wrap .picker-quick{margin:8px 0 2px}
+
 /* Simple book picker v164 (Joshua, Dec 25 2026,
    6:01 AM screenshot): Choose a book takes the
    whole screen like the word panel — Read chrome
