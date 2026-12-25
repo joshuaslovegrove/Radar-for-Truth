@@ -1,3 +1,14 @@
+/* Small-word tap targets v226 (Joshua Dec 25 2026
+   ~2:05 PM): in/the/and at large text, tight
+   spacing. Word hit overlay grows sideways into
+   the spaces and further up/down without moving
+   a glyph or changing line layout; Easy and Kid
+   grow more. A tap landing in a space or on
+   punctuation inside a verse opens the nearest
+   word within a plain tolerance instead of dying.
+   Verse numbers keep 48px (56 Easy) and gain
+   right-side hit room. No new files; Download
+   All stays 126. */
 /* Bad-input recovery v225 (Joshua pasted Dec 25 2026
    ~2:03 PM): chapter 99, verse 0, misspelled book,
    empty params — plain-language recovery, never a
@@ -4426,8 +4437,32 @@ els.verses.addEventListener("touchend", e => {
   }
 }, { passive: true });
 els.verses.addEventListener("click", e => {
-  if (readingMode !== "pages") return;
   if (e.target.closest && e.target.closest("button")) return;
+  /* Small-word tolerance v226: a tap in the space
+     beside in/the/and (or on punctuation) opens
+     the nearest word in that verse when it lands
+     within a plain tolerance — 24px, 32 in Easy
+     or Kid. Farther than that, nothing opens:
+     the tap was not aimed at a word. */
+  const verseEl = e.target.closest
+    ? e.target.closest(".verse") : null;
+  if (verseEl && typeof e.clientX === "number") {
+    const tol = (easyReading || diveMode === "kid")
+      ? 32 : 24;
+    let best = null, bestDist = tol;
+    verseEl.querySelectorAll(".word").forEach(wd => {
+      const r = wd.getBoundingClientRect();
+      if (!r.width && !r.height) return;
+      const dx = e.clientX < r.left ? r.left - e.clientX
+        : e.clientX > r.right ? e.clientX - r.right : 0;
+      const dy = e.clientY < r.top ? r.top - e.clientY
+        : e.clientY > r.bottom ? e.clientY - r.bottom : 0;
+      const dist = Math.hypot(dx, dy);
+      if (dist <= bestDist) { bestDist = dist; best = wd; }
+    });
+    if (best) { best.click(); return; }
+  }
+  if (readingMode !== "pages") return;
   const w = window.innerWidth || 0;
   if (!w) return;
   if (e.clientX < w * 0.14) turnPage(-1);
@@ -22109,7 +22144,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-bad-input-recovery-v225";
+const OFFLINE_CACHE = "radar-small-word-tap-targets-v226";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

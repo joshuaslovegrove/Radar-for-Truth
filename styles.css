@@ -359,7 +359,7 @@ html[data-study-marks="off"] #marksLegend{display:none}
   text-decoration:underline; text-underline-offset:3px}
 button.verse-num{
   background:none; border:none; cursor:pointer;
-  padding:12px 10px; margin:-12px 0 -12px -10px;
+  padding:12px 10px; margin:-12px -6px -12px -10px;
   min-width:48px; min-height:48px; text-align:left;
 }
 button.verse-num:focus-visible{
@@ -376,7 +376,16 @@ button.verse-num:focus-visible{
    without changing line spacing or the reading flow. The
    overlay is invisible; the word itself does not move. */
 .word::after{
-  content:""; position:absolute; left:0; right:0; top:-8px; bottom:-8px;
+  content:""; position:absolute; left:-5px; right:-5px;
+  top:-10px; bottom:-10px;
+}
+/* Small-word targets v226: the invisible hit overlay
+   reaches into the spaces beside in/the/and and
+   further up/down — glyphs and line layout never
+   move. Kid lines breathe taller and hit wider. */
+html[data-dive-mode="kid"] .verses{line-height:1.9}
+html[data-dive-mode="kid"] .word::after{
+  left:-7px; right:-7px; top:-13px; bottom:-13px;
 }
 .word:hover{text-decoration-line:underline; text-decoration-style:solid;
   text-decoration-thickness:3px; text-underline-offset:4px}
@@ -2183,7 +2192,7 @@ html[data-easy="on"] .tab{min-height:64px}
 html[data-easy="on"] .topbar .place-pill{min-height:64px}
 html[data-easy="on"] .help-btn,html[data-easy="on"] .aa-btn{min-height:60px; min-width:60px}
 html[data-easy="on"] .word{padding:4px 2px}
-html[data-easy="on"] .word::after{top:-12px; bottom:-12px}
+html[data-easy="on"] .word::after{left:-7px; right:-7px; top:-14px; bottom:-14px}
 html[data-easy="on"] body.header-hidden .topbar{
   transform:none; pointer-events:auto}
 html[data-easy="on"] body.tabs-hidden .tabs{

@@ -3060,6 +3060,18 @@ Library live in the household version.
     the save status. goTo clamps the anchor verse so
     title, URL, and saved place never claim a false
     verse. No new files; Download All stays 126.
+170aq. Small-word tap targets v226 (Dec 25, 2026;
+    Joshua ~2:05 PM): in/the/and at large text with
+    tight spacing. The word hit overlay reaches
+    into the spaces beside small words and further
+    up/down without moving a glyph or changing line
+    layout; Easy and Kid reach further, Kid lines
+    breathe taller. A tap landing in a space or on
+    punctuation inside a verse opens the nearest
+    word within 24px (32 Easy/Kid); farther opens
+    nothing. Verse numbers keep 48px targets (56
+    Easy) with right-side hit room. No new files;
+    Download All stays 126.
 171. GitHub Pages live; test on a real phone
 172. Android wrapper (APK), signed, direct share
 
