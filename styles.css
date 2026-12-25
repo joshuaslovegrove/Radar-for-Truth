@@ -3661,3 +3661,11 @@ html[data-easy="on"] .doctrine-lens-note{line-height:1.65}
 .untraced-dict .seed-pill-row{margin-top:10px}
 html[data-easy="on"] .untraced-dig-chip{min-height:64px}
 html[data-easy="on"] .untraced-why{line-height:1.65}
+
+/* Audit fixes v153: storage refusal banner */
+.storage-failure{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:120;display:flex;gap:12px;align-items:center;padding:14px 16px;border:2px solid var(--accent);border-radius:14px;background:var(--surface);color:var(--text);box-shadow:0 8px 28px rgba(0,0,0,.35);font-size:1rem;line-height:1.45}
+.storage-failure.hidden{display:none}
+.storage-failure span{flex:1}
+.storage-failure-dismiss{min-width:52px;min-height:52px}
+html[data-easy="on"] .storage-failure{font-size:1.15rem;line-height:1.55}
+html[data-easy="on"] .storage-failure-dismiss{min-height:64px}

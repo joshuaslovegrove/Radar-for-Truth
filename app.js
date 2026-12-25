@@ -1,3 +1,12 @@
+/* Audit fixes stage 1 v153 (Joshua, Dec 25 2026,
+   4:36 AM): lemma untagged passages labeled;
+   storage write failures surface plainly and
+   Saved stands only on success; export resets
+   reminders only after dispatch; Download All
+   counts current cache only; search/garden caps
+   gain More roads; backup validation refuses
+   empty and range-checks inner refs. No new
+   files; Download All stays 126 files. */
 /* Hosting privacy v152 (Joshua, Dec 25 2026,
    4:15 AM): hosted on GitHub Pages with zero
    app-level analytics or cookies; GitHub logs
@@ -2017,6 +2026,47 @@ function foundationsGrowth(oldV, newV) {
   };
   return Math.max(0, total(newV) - total(oldV));
 }
+/* Audit fixes v153: a refused write is never
+   silent. store.set returns true only when the
+   write landed; a plain banner names the export
+   road, and save confirmations stand only on
+   success. Draft words stay in their box. */
+let storageFailureDismissed = false;
+function storageFailText() {
+  return "Could not save on this device — storage " +
+    "refused the write (it may be full or blocked). " +
+    "Your words stay in the box; nothing was marked " +
+    "saved. Export a .json backup in Settings " +
+    "→ Data & backup, or free some space, then " +
+    "tap Save again.";
+}
+function showStorageFailure() {
+  if (storageFailureDismissed) return;
+  try {
+    let box = document.getElementById("storageFailure");
+    if (!box) {
+      box = document.createElement("div");
+      box.id = "storageFailure";
+      box.className = "storage-failure";
+      box.setAttribute("role", "alert");
+      const text = document.createElement("span");
+      text.textContent = storageFailText();
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "btn storage-failure-dismiss";
+      btn.textContent = "\u2715";
+      btn.setAttribute("aria-label",
+        "Dismiss the storage warning");
+      btn.addEventListener("click", () => {
+        storageFailureDismissed = true;
+        box.classList.add("hidden");
+      });
+      box.append(text, btn);
+      document.body.appendChild(box);
+    }
+    box.classList.remove("hidden");
+  } catch (e) { /* banner is best-effort */ }
+}
 const store = {
   get(k, fallback) {
     try { const v = localStorage.getItem("radar." + k); return v === null ? fallback : JSON.parse(v); }
@@ -2035,8 +2085,17 @@ const store = {
         : k === "plans" ? planGrowth(oldV, v)
         : foundationsGrowth(oldV, v);
     }
-    try { localStorage.setItem("radar." + k, JSON.stringify(v)); } catch (e) {}
+    try {
+      localStorage.setItem("radar." + k, JSON.stringify(v));
+    } catch (e) {
+      showStorageFailure();
+      return false;
+    }
+    storageFailureDismissed = false;
+    const box = document.getElementById("storageFailure");
+    if (box) box.classList.add("hidden");
     if (added > 0) setUnbacked(unbackedCount() + added);
+    return true;
   }
 };
 /* Guided walk v47: first-time whispers. Existing readers are
@@ -5942,7 +6001,7 @@ function jotToJournal(line) {
   const entries = journalEntries();
   const entry = ensureTodayEntry(entries);
   entry.text = entry.text ? entry.text + "\n" + line : line;
-  saveJournal(entries);
+  if (!saveJournal(entries)) return null;
   /* Today's entry opens on the next Journal visit, so the
      jot is findable even if it was folded shut before. */
   foldSet("foldJournal", String(entry.id), true);
@@ -5952,7 +6011,7 @@ function jotToCheckin(line) {
   const entries = journalEntries();
   const entry = ensureTodayEntry(entries);
   entry.checkin = entry.checkin ? entry.checkin + "\n" + line : line;
-  saveJournal(entries);
+  if (!saveJournal(entries)) return null;
   foldSet("foldJournal", String(entry.id), true);
   return entry;
 }
@@ -6000,7 +6059,7 @@ function saveCaptureNote(rawText, stampLine, contextRef) {
   const text = autoAtRefs(resolveNotePlaceholders(
     String(rawText || "").trim(), contextRef));
   if (!text) return false;
-  jotToJournal(stampLine(text));
+  if (!jotToJournal(stampLine(text))) return null;
   noteWordSaved();
   /* Starter unlock v135: a written note opens
      Fruit and counts as Fruit explored. */
@@ -6094,12 +6153,15 @@ function buildSheetCapture() {
         BOOKMETA[origin[0]].name + " " + origin[1]
       : chapterStamp();
     const savedTags = tags.slice();
-    if (!saveCaptureNote(area.value,
+    const captureSaved = saveCaptureNote(area.value,
         text => stamp + " — " + text +
           (savedTags.length
             ? " [Tags: " + savedTags.join(", ") + "]" : ""),
-        contextRef)) {
-      status.textContent = "Write something first — even one line.";
+        contextRef);
+    if (!captureSaved) {
+      status.textContent = captureSaved === null
+        ? storageFailText()
+        : "Write something first — even one line.";
       area.focus();
       return;
     }
@@ -6185,10 +6247,13 @@ if (els.chapterNoteText) {
 if (els.chapterNoteSave) {
   els.chapterNoteSave.addEventListener("click", () => {
     const stamp = chapterStamp();
-    if (!saveCaptureNote(els.chapterNoteText.value,
-        text => stamp + " — " + text, "@" + stamp)) {
+    const chapterSaved = saveCaptureNote(
+        els.chapterNoteText.value,
+        text => stamp + " — " + text, "@" + stamp);
+    if (!chapterSaved) {
       els.chapterNoteStatus.textContent =
-        "Write something first — even one line.";
+        chapterSaved === null ? storageFailText()
+        : "Write something first — even one line.";
       els.chapterNoteText.focus();
       return;
     }
@@ -8427,11 +8492,12 @@ function saveTrailToJournal(chosenName) {
   if (diveMode === "kid") record.family = true;
   const entry = jotToJournal(
     trailJotLine(diveMode === "kid" ? record.name : ""));
+  if (!entry) return null;
   const entries = journalEntries();
   const target = entries.find(x => x.id === entry.id) || entry;
   if (!Array.isArray(target.trails)) target.trails = [];
   target.trails.push(record);
-  saveJournal(entries);
+  if (!saveJournal(entries)) return null;
   return record;
 }
 
@@ -8555,8 +8621,7 @@ function renameTrail(entryId, trailId, name) {
     ? entry.trails.find(t => t.id === trailId) : null;
   if (!trail) return false;
   trail.name = clean;
-  saveJournal(entries);
-  return true;
+  return saveJournal(entries);
 }
 /* One quiet bridge row: button + plain-words confirmation.
    action() appends; the reader never moves. */
@@ -8573,7 +8638,10 @@ function bridgeRow(label, aria, confirm, confirmAgain, action) {
   status.setAttribute("role", "status");
   status.setAttribute("aria-live", "polite");
   btn.addEventListener("click", () => {
-    action();
+    if (action() === false) {
+      status.textContent = storageFailText();
+      return;
+    }
     const taps = Number(btn.dataset.taps || 0) + 1;
     btn.dataset.taps = String(taps);
     status.textContent = taps > 1 ? confirmAgain : confirm;
@@ -8585,7 +8653,11 @@ function journalBridgeRow(label, aria, lineFn) {
   return bridgeRow(label, aria,
     "Saved in today's journal ✓",
     "Saved again in today's journal ✓",
-    () => { jotToJournal(lineFn()); noteWordSaved(); });
+    () => {
+      if (!jotToJournal(lineFn())) return false;
+      noteWordSaved();
+      return true;
+    });
 }
 /* Micro polish v48: one save verb app-wide — "Save to
    Journal" here too; routing is unchanged, Doctrine saves
@@ -8595,7 +8667,11 @@ function checkinBridgeRow(aria, lineFn) {
   return bridgeRow("Save to Journal", aria,
     "Saved in today's check-in in your Journal ✓",
     "Saved again in today's check-in in your Journal ✓",
-    () => { jotToCheckin(lineFn()); noteWordSaved(); });
+    () => {
+      if (!jotToCheckin(lineFn())) return false;
+      noteWordSaved();
+      return true;
+    });
 }
 
 
@@ -9176,7 +9252,10 @@ function paintSeedGarden() {
     gbody.appendChild(label);
     const row = document.createElement("div");
     row.className = "ref-list pill-wrap seed-garden-row";
-    group.slice(0, 12).forEach(([key, rec]) => {
+    let gardenShown = 0;
+    const addGardenChips = () => {
+    group.slice(gardenShown, gardenShown + 12)
+      .forEach(([key, rec]) => {
       const chip = chipButton(
         stage.glyph + " " + rec.label +
           (rec.strongs ? " · " + rec.strongs : ""),
@@ -9193,13 +9272,21 @@ function paintSeedGarden() {
         }, "chip seed-chip");
       row.appendChild(chip);
     });
-    if (group.length > 12) {
-      const more = document.createElement("span");
-      more.className = "note seed-garden-more";
-      more.textContent = "and " + (group.length - 12) +
-        " more growing quietly";
+    gardenShown = Math.min(group.length,
+      gardenShown + 12);
+    const oldMore = row.querySelector(".seed-garden-more");
+    if (oldMore) oldMore.remove();
+    if (gardenShown < group.length) {
+      const more = chipButton(
+        "More seeds (" + (group.length - gardenShown) +
+          " more growing quietly)",
+        "Show more " + stage.label.toLowerCase() +
+          " seeds in the garden",
+        addGardenChips, "chip seed-garden-more");
       row.appendChild(more);
     }
+    };
+    addGardenChips();
     gbody.appendChild(row);
   });
 }
@@ -10415,11 +10502,13 @@ function renderPanel() {
     const trail = studyStack.length >= 2 ||
       diveMode === "kid";
     let savedTrail = null;
+    let saveOk = true;
     if (trail) {
       /* v53: text outline + trail data; v99: the kid's
          family-trail name where one was chosen. */
       savedTrail = saveTrailToJournal(
         familyNameInput ? familyNameInput.value : "");
+      saveOk = !!savedTrail;
       if (familyNameInput) {
         kidFamilyTrailNameDraft = "";
         store.set("familyTrailNameDraft", "");
@@ -10435,10 +10524,14 @@ function renderPanel() {
         }
       }
     } else if (node.type === "entry") {
-      jotToJournal(entryJotLine(byId[node.id]));
+      saveOk = !!jotToJournal(entryJotLine(byId[node.id]));
     } else {
-      jotToJournal("@" + refText(studyOrigin) + " — " + node.word +
-        ": not yet traced");
+      saveOk = !!jotToJournal("@" + refText(studyOrigin) +
+        " — " + node.word + ": not yet traced");
+    }
+    if (!saveOk) {
+      saveStatus.textContent = storageFailText();
+      return;
     }
     /* v106: saving roots every seed on the trail */
     studyStack.forEach(n => touchSeed(n, "save"));
@@ -13742,10 +13835,13 @@ function renderPlainWord(word) {
     "Save this untraced word to today's journal " +
       "tagged as a question",
     () => {
-      saveTaps += 1;
-      jotToJournal("@" + refText(studyOrigin) +
+      if (!jotToJournal("@" + refText(studyOrigin) +
         " \u2014 " + word +
-        ": not yet traced [Tags: Question]");
+        ": not yet traced [Tags: Question]")) {
+        saveStatus.textContent = storageFailText();
+        return;
+      }
+      saveTaps += 1;
       const top = studyStack[studyStack.length - 1];
       if (top) {
         touchSeed(top, "save");
@@ -14081,18 +14177,17 @@ function runSearch() {
       }
       return;
     }
-    /* Scroll sweep v120: results cap behind an
-       honest More button — 25 at a time, count
-       always named, nothing unreachable. */
-    const capped = results.slice(0, 200);
+    /* Scroll sweep v120 + audit fixes v153:
+       results stand behind an honest More button
+       — 25 at a time, count always named, and
+       every match reachable, past 200 included. */
+    const capped = results;
     let shownCount = 0;
     const paintStatus = () => {
       els.searchStatus.textContent = results.length +
         (results.length === 1 ? " verse" : " verses") +
         " match “" + query + "”. ★ marks the first mention." +
-        (results.length > capped.length
-          ? " Showing the first " + capped.length + "."
-          : "") +
+        "" +
         (shownCount < capped.length
           ? " " + shownCount + " shown — tap More results below."
           : "");
@@ -14498,7 +14593,11 @@ function renderLemma(num, entry, hint) {
     "tap a verse to read it in the BSB, highlighted. " +
     (hebrew
       ? "Hebrew rows follow the text translators use (Qere over Ketiv)."
-      : "Greek rows follow the Nestle-Aland reading most modern translators use.");
+      : "Greek rows follow the Nestle-Aland reading most modern translators use. " +
+        "Three passages carry no tags in this alignment — " +
+        "Mark 16:9–20, John 7:53–8:11, and " +
+        "2 Corinthians 13:14 — so occurrences there are " +
+        "omitted from these lists, never guessed.");
   body.appendChild(note);
   /* Unreachable enrichment v80: Heavy lemma view carries
      Gesenius/Thayer, ISBE, and ancient context for this
@@ -14652,7 +14751,7 @@ function keepDamagedJournalCopy() {
 function saveJournal(entries) {
   const beforeWeight = journalWeight(journalEntries());
   keepDamagedJournalCopy();
-  store.set("journal", entries);
+  if (!store.set("journal", entries)) return false;
   /* First-backup prompt v142: writing growth
      reaching 3 meaningful entries (or the next
      entry for a reader already past it) shows
@@ -14661,6 +14760,7 @@ function saveJournal(entries) {
     maybeShowFirstBackupPrompt("journal",
       meaningfulJournalCount(entries));
   }
+  return true;
 }
 /* Strict minimal v50: one filter input over past entries.
    Keyword matches text, check-in, reference, and date words;
@@ -15059,10 +15159,6 @@ $("journalSave").addEventListener("click", () => {
      become tappable @ chips on save — no "@" to type. */
   const text = autoAtRefs(resolveNotePlaceholders(
     rawText, readingPlaceRef()));
-  noteWordSaved();
-  classroomUnlock("fruit",
-    "\u25ce Fruit opened — you wrote a note.",
-    { exploredFruit: true, deferRender: true });
   const chipped = (text !== rawText
     ? " References became tappable @ chips." : "") +
     (wasDamaged
@@ -15072,7 +15168,14 @@ $("journalSave").addEventListener("click", () => {
     const entries = journalEntries();
     const entry = ensureTodayEntry(entries);
     entry.checkin = entry.checkin ? entry.checkin + "\n" + text : text;
-    saveJournal(entries);
+    if (!saveJournal(entries)) {
+      els.journalStatus.textContent = storageFailText();
+      return;
+    }
+    noteWordSaved();
+    classroomUnlock("fruit",
+      "\u25ce Fruit opened — you wrote a note.",
+      { exploredFruit: true, deferRender: true });
     foldSet("foldJournal", String(entry.id), true);
     els.journalText.value = "";
     journalDrafts.checkin = "";
@@ -15104,7 +15207,14 @@ $("journalSave").addEventListener("click", () => {
     todayEntry.text = todayEntry.text
       ? todayEntry.text + "\n" + line : line;
     if (!todayEntry.ref) todayEntry.ref = stamp;
-    saveJournal(entries);
+    if (!saveJournal(entries)) {
+      els.journalStatus.textContent = storageFailText();
+      return;
+    }
+    noteWordSaved();
+    classroomUnlock("fruit",
+      "\u25ce Fruit opened — you wrote a note.",
+      { exploredFruit: true, deferRender: true });
     foldSet("foldJournal", String(todayEntry.id), true);
     els.journalText.value = "";
     journalDrafts.note = "";
@@ -15120,7 +15230,14 @@ $("journalSave").addEventListener("click", () => {
     ref: chapterStamp(),
     text
   });
-  saveJournal(entries);
+  if (!saveJournal(entries)) {
+    els.journalStatus.textContent = storageFailText();
+    return;
+  }
+  noteWordSaved();
+  classroomUnlock("fruit",
+    "\u25ce Fruit opened — you wrote a note.",
+    { exploredFruit: true, deferRender: true });
   els.journalText.value = "";
   journalDrafts.note = "";
   persistJournalDrafts();
@@ -16903,14 +17020,17 @@ function countsInWords(c) {
   return parts.join(", ");
 }
 function downloadTextFile(filename, text, mime) {
-  const blob = new Blob([text], { type: mime });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url; a.download = filename;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 4000);
+  try {
+    const blob = new Blob([text], { type: mime });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+    return true;
+  } catch (e) { return false; }
 }
 function shareTextFile(filename, text, mime) {
   const file = new File([text], filename, { type: mime });
@@ -16953,6 +17073,21 @@ function validateBackupData(data) {
   const bad = part => "That backup's " + part +
     " section is damaged, so it cannot be restored safely. " +
     "Nothing here was touched.";
+  /* Audit fixes v153: an empty backup is refused
+     plainly — restoring it would only wipe this
+     device. Inner shapes and reference ranges
+     are checked; old valid backups still pass. */
+  if (!plain(data) || !Object.keys(data).length) {
+    return "That backup file is empty, so there is " +
+      "nothing to restore. Nothing here was touched.";
+  }
+  const intIn = (n, lo, hi) =>
+    Number.isInteger(n) && n >= lo && n <= hi;
+  const validRef = ref => Array.isArray(ref) &&
+    ref.length === 3 &&
+    intIn(ref[0], 0, BOOKMETA.length - 1) &&
+    intIn(ref[1], 1, BOOKMETA[ref[0]].chapters) &&
+    intIn(ref[2], 1, 200);
   if ("journal" in data) {
     if (!Array.isArray(data.journal)) return bad("journal");
     for (const e of data.journal) {
@@ -16977,6 +17112,28 @@ function validateBackupData(data) {
           if ("family" in t && typeof t.family !== "boolean") {
             return bad("journal");
           }
+          if ("origin" in t && !validRef(t.origin)) {
+            return bad("journal");
+          }
+          if (Array.isArray(t.steps)) {
+            for (const step of t.steps) {
+              if (!plain(step)) return bad("journal");
+              for (const f of ["type", "label", "word", "id"]) {
+                if (f in step && typeof step[f] !== "string") {
+                  return bad("journal");
+                }
+              }
+              if ("strongs" in step &&
+                  (!Array.isArray(step.strongs) ||
+                   step.strongs.some(x =>
+                     typeof x !== "string"))) {
+                return bad("journal");
+              }
+              if ("anchor" in step && !validRef(step.anchor)) {
+                return bad("journal");
+              }
+            }
+          }
         }
       }
     }
@@ -16994,10 +17151,14 @@ function validateBackupData(data) {
     if (!plain(data.plans)) return bad("reading plans");
     if ("plans" in data.plans) {
       if (!plain(data.plans.plans)) return bad("reading plans");
-      for (const rec of Object.values(data.plans.plans)) {
+      for (const [planKey, rec] of
+          Object.entries(data.plans.plans)) {
         if (!plain(rec)) return bad("reading plans");
+        const planDays = Number(planKey);
+        const doneMax = [90, 180, 365, 730].includes(planDays)
+          ? planDays : 730;
         if ("done" in rec && (!Array.isArray(rec.done) ||
-            rec.done.some(n => typeof n !== "number"))) {
+            rec.done.some(n => !intIn(n, 1, doneMax)))) {
           return bad("reading plans");
         }
         if ("start" in rec && typeof rec.start !== "string") {
@@ -17007,20 +17168,63 @@ function validateBackupData(data) {
     }
   }
   if ("foundations" in data) {
-    if (!plain(data.foundations) ||
-        Object.values(data.foundations).some(v => !plain(v))) {
-      return bad("Foundations");
+    if (!plain(data.foundations)) return bad("Foundations");
+    for (const rec of Object.values(data.foundations)) {
+      if (!plain(rec)) return bad("Foundations");
+      if ("q" in rec) {
+        if (!plain(rec.q)) return bad("Foundations");
+        for (const q of Object.values(rec.q)) {
+          if (!plain(q)) return bad("Foundations");
+          for (const f of ["t", "c"]) {
+            if (f in q && (!Array.isArray(q[f]) ||
+                q[f].some(x => typeof x !== "string"))) {
+              return bad("Foundations");
+            }
+          }
+          for (const f of ["r", "opened", "done"]) {
+            if (f in q && typeof q[f] !== "boolean") {
+              return bad("Foundations");
+            }
+          }
+          if ("w" in q && typeof q.w !== "string") {
+            return bad("Foundations");
+          }
+        }
+      }
+      if ("reflect" in rec) {
+        if (!plain(rec.reflect)) return bad("Foundations");
+        for (const r of Object.values(rec.reflect)) {
+          if (typeof r === "string") continue;
+          if (!plain(r)) return bad("Foundations");
+          if ("text" in r && typeof r.text !== "string") {
+            return bad("Foundations");
+          }
+          if ("saved" in r && typeof r.saved !== "boolean") {
+            return bad("Foundations");
+          }
+        }
+      }
     }
   }
   if ("place" in data) {
     if (!plain(data.place)) return bad("saved place");
-    if ("book" in data.place && typeof data.place.book !== "string") {
-      return bad("saved place");
-    }
-    for (const f of ["chapter", "verse"]) {
-      if (f in data.place && typeof data.place[f] !== "number") {
+    let placeBook = null;
+    if ("book" in data.place) {
+      if (typeof data.place.book !== "string") {
         return bad("saved place");
       }
+      placeBook = BOOKMETA.find(b =>
+        b.name === data.place.book) || null;
+      if (!placeBook) return bad("saved place");
+    }
+    if ("chapter" in data.place &&
+        !intIn(data.place.chapter, 1,
+          placeBook ? placeBook.chapters : 150)) {
+      return bad("saved place");
+    }
+    if ("verse" in data.place &&
+        !intIn(data.place.verse, 1, 200)) {
+      return bad("saved place");
     }
   }
   if ("theme" in data && data.theme !== "dark" && data.theme !== "light") {
@@ -17069,8 +17273,7 @@ function validateBackupData(data) {
   if ("bookmarks" in data) {
     if (!Array.isArray(data.bookmarks) ||
         data.bookmarks.some(m => !plain(m) ||
-          typeof m.b !== "number" || typeof m.c !== "number" ||
-          typeof m.v !== "number")) {
+          !validRef([m.b, m.c, m.v]))) {
       return bad("bookmarks");
     }
   }
@@ -17105,7 +17308,11 @@ function validateBackupData(data) {
     if (k in data && (typeof data[k] !== "number" ||
         data[k] < 0)) return bad("settings");
   }
-  if ("hints" in data && !plain(data.hints)) return bad("settings");
+  if ("hints" in data && (!plain(data.hints) ||
+      Object.values(data.hints).some(v =>
+        typeof v !== "boolean" && typeof v !== "string"))) {
+    return bad("settings");
+  }
   /* Guilt-free classroom v134: teacher/unlock
      state rides the backup, validated plainly. */
   if ("classroom" in data) {
@@ -17143,16 +17350,28 @@ function validateBackupData(data) {
         return bad("seeds");
       }
       for (const f of ["days", "branches"]) {
-        if (f in rec && typeof rec[f] !== "number") {
+        if (f in rec && (!Number.isInteger(rec[f]) ||
+            rec[f] < 0)) {
           return bad("seeds");
         }
+      }
+      for (const f of ["firstDay", "lastDay", "strongs"]) {
+        if (f in rec && typeof rec[f] !== "string") {
+          return bad("seeds");
+        }
+      }
+      if ("first" in rec && rec.first !== null &&
+          !validRef(rec.first)) {
+        return bad("seeds");
       }
       for (const f of ["saved", "noted"]) {
         if (f in rec && typeof rec[f] !== "boolean") {
           return bad("seeds");
         }
       }
-      if ("explored" in rec && !plain(rec.explored)) {
+      if ("explored" in rec && (!plain(rec.explored) ||
+          Object.values(rec.explored).some(v =>
+            typeof v !== "boolean"))) {
         return bad("seeds");
       }
       if ("tags" in rec && (!Array.isArray(rec.tags) ||
@@ -17195,9 +17414,16 @@ function validateBackupData(data) {
   if ("diveHistory" in data) {
     const dh = data.diveHistory;
     if (!Array.isArray(dh) || dh.some(h => !plain(h) ||
-        !Array.isArray(h.ref) || h.ref.length !== 3 ||
-        h.ref.some(n => typeof n !== "number") ||
-        typeof h.word !== "string")) {
+        !validRef(h.ref) ||
+        typeof h.word !== "string" ||
+        ("occ" in h && typeof h.occ !== "number") ||
+        ("node" in h && (!plain(h.node) ||
+          (h.node.type !== "entry" &&
+           h.node.type !== "word") ||
+          ("id" in h.node &&
+           typeof h.node.id !== "string") ||
+          ("word" in h.node &&
+           typeof h.node.word !== "string"))))) {
       return bad("dive history");
     }
   }
@@ -17311,17 +17537,39 @@ function setupBackup() {
   const journalName = () => "radar-for-truth-journal-" + todayStr() + ".md";
 
   $("exportBackupBtn").addEventListener("click", () => {
-    resetUnbacked(); /* v86: backup made, counter rests */
     const env = backupEnvelope();
-    downloadTextFile(backupName(), JSON.stringify(env, null, 2),
-      "application/json");
+    /* The file itself carries rested counters;
+       local reminders rest only after the download
+       is dispatched (audit fixes v153). */
+    env.data.unbackedChanges = 0;
+    env.data.savedNotesWords = 0;
+    env.data.backupReminderDismissedAt = 0;
+    env.data.backupNudgeDismissedAt = 0;
+    if (env.data.firstBackupPrompt) {
+      env.data.firstBackupPrompt = { done: true, shown: true };
+    }
+    const dispatched = downloadTextFile(backupName(),
+      JSON.stringify(env, null, 2), "application/json");
+    if (!dispatched) {
+      say("The backup download was blocked, so backup " +
+        "reminders stay on. Use Share if it shows, or " +
+        "open Radar in your browser and export there.");
+      return;
+    }
+    resetUnbacked(); /* backup dispatched, counter rests */
     say("Backup file made: " + countsInWords(backupCounts(env.data)) +
       ". Check your Downloads, and keep it somewhere safe. " +
       "If nothing downloaded inside the installed app, use Share " +
       "if it shows, or open Radar in your browser and export there.");
   });
   $("exportJournalBtn").addEventListener("click", () => {
-    downloadTextFile(journalName(), journalMarkdown(), "text/markdown");
+    if (!downloadTextFile(journalName(), journalMarkdown(),
+        "text/markdown")) {
+      say("The journal download was blocked. Use Share " +
+        "if it shows, or open Radar in your browser " +
+        "and export there.");
+      return;
+    }
     say("Journal file made: " + journalEntries().length +
       (journalEntries().length === 1 ? " entry" : " entries") +
       ", dated and readable. Check your Downloads.");
@@ -17378,6 +17626,7 @@ function setupBackup() {
         localStorage.setItem("radar." + k, JSON.stringify(data[k]));
       });
     } catch (e) {
+      let rolledBack = true;
       try {
         const now = [];
         for (let i = 0; i < localStorage.length; i++) {
@@ -17387,11 +17636,15 @@ function setupBackup() {
         now.forEach(k => localStorage.removeItem(k));
         Object.keys(snapshot).forEach(k =>
           localStorage.setItem(k, snapshot[k]));
-      } catch (e2) { /* storage itself is failing; say so */ }
+      } catch (e2) { rolledBack = false; }
       pendingImport = null;
       confirmBox.classList.add("hidden");
       say("Restore could not finish — this device's storage " +
-        "refused a write. What was here before was put back.");
+        "refused a write. " + (rolledBack
+          ? "What was here before was put back."
+          : "Putting back what was here also failed — " +
+            "storage is refusing writes. Free some space, " +
+            "then import your backup file again."));
       return;
     }
     pendingImport = null;
@@ -17401,6 +17654,13 @@ function setupBackup() {
   fileInput.addEventListener("change", () => {
     const file = fileInput.files && fileInput.files[0];
     if (!file) return;
+    if (file.size > 50 * 1024 * 1024) {
+      pendingImport = null;
+      confirmBox.classList.add("hidden");
+      say("That file is too large to be a Radar backup. " +
+        "Nothing here was touched.");
+      return;
+    }
     const reader = new FileReader();
     reader.onerror = () => {
       pendingImport = null;
@@ -17429,8 +17689,10 @@ function setupBackup() {
         return;
       }
       pendingImport = env;
-      const when = env.exportedAt
-        ? new Date(env.exportedAt).toLocaleDateString(undefined,
+      const exportedDate = env.exportedAt
+        ? new Date(env.exportedAt) : null;
+      const when = exportedDate && !isNaN(exportedDate)
+        ? exportedDate.toLocaleDateString(undefined,
             { year: "numeric", month: "long", day: "numeric" })
         : "an unknown date";
       const oldCheckins = Array.isArray(env.data.checkins)
@@ -17468,7 +17730,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-hosting-privacy-v152";
+const OFFLINE_CACHE = "radar-audit-fixes-v153";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
@@ -17542,10 +17804,14 @@ function setupDownloadAll() {
   async function keptCount() {
     if (!("caches" in window)) return 0;
     let kept = 0;
-    for (const f of files) {
-      try { if (await caches.match(f, { ignoreSearch: true })) kept++; }
-      catch (e) {}
-    }
+    try {
+      const cache = await caches.open(OFFLINE_CACHE);
+      for (const f of files) {
+        try {
+          if (await cache.match(f, { ignoreSearch: true })) kept++;
+        } catch (e) {}
+      }
+    } catch (e) { return 0; }
     return kept;
   }
   /* Quiet reliability v86: one quiet line, true to the
@@ -17561,12 +17827,15 @@ function setupDownloadAll() {
       return;
     }
     let books = 0;
-    for (const b of BOOKMETA) {
-      try {
-        if (await caches.match("data/books/" + b.slug + ".js",
-            { ignoreSearch: true })) books++;
-      } catch (e) {}
-    }
+    try {
+      const cache = await caches.open(OFFLINE_CACHE);
+      for (const b of BOOKMETA) {
+        try {
+          if (await cache.match("data/books/" + b.slug + ".js",
+              { ignoreSearch: true })) books++;
+        } catch (e) {}
+      }
+    } catch (e) { books = 0; }
     cacheLine.textContent = books >= BOOKMETA.length
       ? "All 66 books kept offline for now ✓"
       : books > 0

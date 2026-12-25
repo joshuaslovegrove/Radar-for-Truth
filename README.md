@@ -2178,7 +2178,22 @@ Library live in the household version.
     README/ATTRIBUTION. README and ATTRIBUTION
     matched. No new files; Download All stays
     126 files.
-144. GitHub Pages live; test on a real phone
+144. Audit fixes stage 1 v153 (Dec 25, 2026;
+    Joshua 4:36 AM). Mark 16:9–20, John 7:53–8:11,
+    and 2 Corinthians 13:14 named untagged in the
+    STEPBible alignment (lemma lists omit them,
+    never guessed) in the lemma view, Help, and
+    Sources. Storage write failures surface
+    plainly; Saved stands only on success and
+    draft words stay in their box. Export rests
+    backup reminders only after dispatch.
+    Download All counts the current cache only.
+    Search More reaches past 200; garden More
+    reaches every seed chip. Backup validation
+    refuses an empty file and range-checks inner
+    references; old valid backups still pass.
+    No new files; Download All stays 126 files.
+145. GitHub Pages live; test on a real phone
 145. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.

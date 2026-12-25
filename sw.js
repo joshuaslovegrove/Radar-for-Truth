@@ -1,3 +1,6 @@
+/* Radar for Truth — offline cache, Audit
+   fixes stage 1 v153 (Joshua, Dec 25 2026,
+   4:36 AM). No new files; Download All 126. */
 /* Radar for Truth — offline cache, Hosting
    privacy v152 (Joshua, Dec 25 2026, 4:15 AM:
    GitHub Pages hosting, zero app-level
@@ -624,7 +627,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-hosting-privacy-v152";
+const CACHE = "radar-audit-fixes-v153";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
