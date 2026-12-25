@@ -3016,3 +3016,13 @@ html[data-easy="on"] .panel-listen-btn{min-height:60px}
   margin-inline:auto;
 }
 .panel-foot{justify-content:center}
+
+/* Threads pills v118 (Joshua, Dec 24 2026,
+   10:31 PM: "Echoes, Thread Forward and Treasury
+   needs to have collapsing pills"). The three
+   Scripture Threads sections fold behind centered
+   seed pills; bodies breathe, closed rows stay
+   one quiet pill. ? column stays left (v112). */
+.drawer-body .seed-pill-row{margin-top:14px}
+.drawer-body .seed-pill-body{padding:4px 2px 8px}
+.drawer-body .seed-pill-body > *:first-child{margin-top:6px}

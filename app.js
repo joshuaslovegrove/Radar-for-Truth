@@ -1,3 +1,17 @@
+/* Threads pills v118 (Joshua, Dec 24 2026,
+   10:31 PM: "Echoes, Thread Forward and Treasury
+   needs to have collapsing pills"). Inside
+   Scripture Threads, Echoes & related words,
+   Thread forward, and Treasury See also each
+   fold behind their own centered seed pill with
+   an honest count — closed on a fresh dive in
+   Light and Heavy alike (Joshua 10:33 PM: "Less
+   scrolling. Opening pill when info is needed"),
+   open in guided walks to teach, state
+   remembered while branching. See it in the
+   Bible, the CLEAR note, commentary, and the
+   see-all pill stand as before. No new files;
+   Download All stays 126 files, about 25 MB. */
 /* Panel Listen centered v117 (Joshua, Dec 24
    2026, 10:16 PM: "Listen can go in between Prev
    and Next. The other pills can be centered").
@@ -8659,15 +8673,19 @@ const PANEL_EXPLAINERS = {
       "travels — related words to branch into, " +
       "verses that show it, where it goes next, and " +
       "Treasury cross-references for your verse. " +
+      "Echoes, Thread forward, and Treasury each " +
+      "fold behind their own pill — tap one to " +
+      "break it open. " +
       "Patterns are echoes to trace, never " +
       "fulfillment claims. Tap a verse to peek; " +
       "Open in Read travels there.",
     heavy: "Scripture Threads stands open in Heavy: " +
-      "OT \u2194 NT Septuagint links, same-root and " +
-      "echo branch chips, mention previews, thread " +
-      "forward, commentary excerpts labeled as " +
-      "commentary, Treasury see-also, and the " +
-      "see-all lemma pill. Echoes, never claims."
+      "OT \u2194 NT Septuagint links, mention previews, " +
+      "commentary excerpts labeled as commentary, " +
+      "and the see-all lemma pill. Echoes, Thread " +
+      "forward, and Treasury fold behind pills, " +
+      "closed until needed — less scrolling, depth " +
+      "one tap away. Echoes, never claims."
   },
   question: {
     kid: "One question to think about. There is no " +
@@ -9511,16 +9529,24 @@ function appendTreasury(thread, origin, forms) {
   load().then(data => {
     const refs = data[origin[0] + "." + origin[1] + "." + origin[2]];
     if (!refs || !refs.length) return;
-    const head = document.createElement("h3");
-    head.className = "tsk-head";
-    head.textContent = "See also — Treasury of Scripture Knowledge";
+    /* Threads pills v118: Treasury folds behind
+       its own centered seed pill, count honest —
+       cross-references in hand for this verse,
+       top ones shown inside. Closed fresh in
+       Light and Heavy; walks open to teach. */
+    const tskPill = seedPill(slot, "threads-treasury",
+      "\u25ce",
+      "See also — Treasury of Scripture Knowledge" +
+        " \u00b7 " + refs.length,
+      { freshClosed: true,
+        forceOpen: !!walk });
     const note = document.createElement("p");
     note.className = "note";
     note.textContent = "Cross-references for " + refText(origin) +
       " from the Treasury of Scripture Knowledge (c. 1830, " +
       "public domain), via OpenBible.info (CC BY 4.0). " +
       "Top references shown; verse text is exact BSB.";
-    slot.append(head, note);
+    tskPill.body.appendChild(note);
     const list = document.createElement("div");
     list.className = "ref-preview-list";
     /* Seed explainers v102 scroll cut: three see-also
@@ -9540,7 +9566,7 @@ function appendTreasury(thread, origin, forms) {
       list.appendChild(item);
     };
     refs.slice(0, tskCap).forEach(addRef);
-    slot.appendChild(list);
+    tskPill.body.appendChild(list);
     if (refs.length > tskCap) {
       const moreBtn = chipButton(
         "More see-also (" +
@@ -9550,7 +9576,7 @@ function appendTreasury(thread, origin, forms) {
           moreBtn.remove();
           refs.slice(tskCap, 6).forEach(addRef);
         }, "chip more-tsk");
-      slot.appendChild(moreBtn);
+      tskPill.body.appendChild(moreBtn);
     }
   }).catch(() => {
     const p = document.createElement("p");
@@ -10046,19 +10072,27 @@ function appendBranchGroups(box, e, threadBody) {
      thread-forward previews and notes, then the see-all
      pill closes the drawer. */
   const bridge = branchGroup(box, "OT ↔ NT link");
-  const echoesSection = document.createElement("div");
-  echoesSection.className = "threads-echoes";
-  const eh = document.createElement("h3");
-  eh.textContent = "Echoes & related words";
-  echoesSection.appendChild(eh);
-  box.appendChild(echoesSection);
-  const sameRoot = branchGroup(echoesSection, "Same root");
-  const echoes = branchGroup(echoesSection, "Echoes");
   /* Echoes: related words that are not the same root —
      already in hand, shown as soon as the drawer opens. */
   const related = (e.related || []).map(id => byId[id]).filter(Boolean)
     .filter(x => !parseStrongsNumbers(x.strongs)
       .some(n => numbers.includes(n)));
+  /* Threads pills v118 (Joshua, Dec 24 2026,
+     10:31 PM): Echoes folds behind its own
+     centered seed pill, count honest (related
+     echoes in hand; same-root words stand under
+     their own sub-label inside). Closed on a
+     fresh dive, Light and Heavy; walks teach. */
+  const echoesPill = seedPill(box, "threads-echoes",
+    "\u25b2",
+    "Echoes & related words" +
+      (related.length ? " \u00b7 " + related.length : ""),
+    { freshClosed: true,
+      forceOpen: !!walk });
+  const echoesSection = echoesPill.body;
+  echoesSection.classList.add("threads-echoes");
+  const sameRoot = branchGroup(echoesSection, "Same root");
+  const echoes = branchGroup(echoesSection, "Echoes");
   if (related.length) {
     related.forEach(x => {
       echoes.list.appendChild(chipButton(x.label,
@@ -10067,6 +10101,13 @@ function appendBranchGroups(box, e, threadBody) {
         "chip deep-word"));
     });
     echoes.show();
+  } else {
+    const none = document.createElement("p");
+    none.className = "note echoes-empty";
+    none.textContent = "No related echoes traced for " +
+      "this word yet — same-root words, where they " +
+      "stand, show here.";
+    echoesSection.appendChild(none);
   }
   let loaded = false;
   const load = () => {
@@ -10096,7 +10137,11 @@ function appendBranchGroups(box, e, threadBody) {
           () => branchStudy({ type: "entry", id: x.id }),
           "chip deep-word"));
       });
-      if (cands.length) sameRoot.show();
+      if (cands.length) {
+        sameRoot.show();
+        const en = echoesSection.querySelector(".echoes-empty");
+        if (en) en.remove();
+      }
     }).catch(() => {});
     if (e.lang === "greek") {
       /* Greek → Hebrew: Abbott-Smith LXX renders, per number. */
@@ -10357,8 +10402,9 @@ function renderEntry(e) {
   els.panelBody.appendChild(meaningBlock);
 
   /* Scripture Threads: OT \u2194 NT link chips first, then
-     Echoes & related words (branch chips, See-it and
-     thread-forward previews, notes), then the see-all
+     Echoes, Thread forward, and Treasury each fold
+     behind their own seed pill (v118), See-it
+     previews standing between, then the see-all
      pill with the true verse count at the bottom. */
   const thread = makeDrawer(els.panelBody, "threads",
     "Scripture Threads", ["every-verse", "thread"], "threads");
@@ -10380,12 +10426,12 @@ function renderEntry(e) {
   if (e.refs.length) {
     const rh = document.createElement("h3");
     rh.textContent = e.scope === "Genesis" ? "See it in Genesis" : "See it in the Bible";
-    echoes.append(rh, refChips(e.refs, 14, e.forms, 4));
+    thread.append(rh, refChips(e.refs, 14, e.forms, 4));
     if (e.refsSampled) {
       const note = document.createElement("p");
       note.className = "note";
       note.textContent = "Showing a spread of its mentions across " + scopeName + ".";
-      echoes.appendChild(note);
+      thread.appendChild(note);
     }
   }
   if (e.layer === "traced") {
@@ -10400,31 +10446,37 @@ function renderEntry(e) {
         : "") +
       ". Meaning: Strong's " + (e.lang === "greek" ? "Greek Dictionary (1890)" : "Hebrew Dictionary (1894)") +
       ", public domain.";
-    echoes.appendChild(credit);
+    thread.appendChild(credit);
   }
   const later = e.refs.filter(r => cmpRef(r, studyOrigin) > 0);
-  const th = document.createElement("h3");
-  th.textContent = "Thread forward — where it travels next" +
-    (e.scope === "Genesis" ? " in Genesis" : " in the Bible");
-  echoes.appendChild(th);
+  /* Threads pills v118: Thread forward folds
+     behind its own centered seed pill, count
+     honest — later mentions in hand, or none. */
+  const fwdPill = seedPill(thread, "threads-forward",
+    "\u2192",
+    "Thread forward — where it travels next" +
+      (e.scope === "Genesis" ? " in Genesis" : "") +
+      (later.length ? " \u00b7 " + later.length : ""),
+    { freshClosed: true,
+      forceOpen: !!walk });
   if (later.length) {
-    echoes.appendChild(refChips(later, 6, e.forms, 3));
+    fwdPill.body.appendChild(refChips(later, 6, e.forms, 3));
     const echo = document.createElement("p");
     echo.className = "note";
     echo.textContent = "Echoes to follow through the text — patterns to trace, not fulfillment claims.";
-    echoes.appendChild(echo);
+    fwdPill.body.appendChild(echo);
   } else {
     const p = document.createElement("p");
     p.className = "note";
     p.textContent = e.refsSampled
       ? "No later mention in the spread shown after " + refText(studyOrigin) + "."
       : "No later mention in " + scopeName + " after " + refText(studyOrigin) + ".";
-    echoes.appendChild(p);
+    fwdPill.body.appendChild(p);
   }
   const note = document.createElement("p");
   note.className = "note";
   note.textContent = "CLEAR returns to " + refText(studyOrigin) + ", the exact verse you started from.";
-  echoes.appendChild(note);
+  thread.appendChild(note);
   /* Heavy enrich v70: commentary excerpts for the
      origin verse (Heavy only, inside the function) */
   appendCommentary(thread, studyOrigin);
@@ -13986,7 +14038,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-panel-listen-centered-v117";
+const OFFLINE_CACHE = "radar-threads-pills-v118";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

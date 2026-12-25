@@ -1695,8 +1695,23 @@ Library live in the household version.
     center in their rows; the ? column stays
     left. No new files; Download All stays 126
     files, about 25 MB.
-109. GitHub Pages live; test on a real phone
-110. Android wrapper (APK), signed, direct share
+109. Threads pills v118 (Dec 24, 2026;
+    Joshua 10:31 PM: "Echoes, Thread Forward and
+    Treasury needs to have collapsing pills").
+    Inside Scripture Threads, Echoes & related
+    words, Thread forward, and Treasury See also
+    each fold behind their own centered seed pill
+    with an honest count — closed on a fresh
+    dive in Light and Heavy alike (Joshua
+    10:33 PM: "Less scrolling. Opening pill when
+    info is needed"), open in guided walks to
+    teach, state remembered while branching.
+    See it in the Bible, the CLEAR note,
+    commentary, and the see-all pill stand as
+    before. No new files; Download All stays 126
+    files, about 25 MB.
+110. GitHub Pages live; test on a real phone
+111. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.
