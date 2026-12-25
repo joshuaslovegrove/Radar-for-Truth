@@ -3962,3 +3962,11 @@ html[data-easy="on"] .guide-chip{min-height:60px}
 .why-meaning{margin-top:8px}
 .request-word-btn{min-height:48px}
 html[data-easy="on"] .request-word-btn{min-height:60px}
+
+/* Keyboard/desktop v181: every interactive element
+   shows the same clear focus ring. */
+button:focus-visible, a:focus-visible,
+summary:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible,
+[tabindex]:focus-visible{
+  outline:4px solid var(--accent); outline-offset:2px}

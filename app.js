@@ -1,3 +1,8 @@
+/* Keyboard/desktop v181 (Joshua, Dec 25 2026,
+   ~7:03 AM): audit found arrows, /, Esc, Space
+   already shipped (v36/v86); completed with a
+   universal focus-visible ring and a plain Guide
+   shortcut list. */
 /* Why this meaning v180 (Joshua, Dec 25
    2026, 7:02 AM): source row + request word. */
 /* Editorial labels v179: Study card lines. */
