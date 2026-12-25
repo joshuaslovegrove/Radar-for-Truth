@@ -1,3 +1,13 @@
+/* Seed walk v104 (Joshua, Dec 24 2026, 7:52-7:56 PM,
+   folded into the seed run): guided walks retold as
+   the seed story and shortened — Kid 3 steps, Light
+   4, Heavy 3 — because the ? explainers carry the
+   daily teaching in the panel. Panel left/right
+   swipes step prev/next word like the buttons;
+   swipe-down dismiss kept, buttons stay, reduced
+   motion respected, sheet scroll and text selection
+   never stolen. No new files; Download All stays
+   126 files, about 25 MB.) */
 /* Root flow v103 (Joshua, Dec 24 2026, 7:48 PM:
    "needs better flows like roots" — stage 2 of 3).
    The jump bar becomes a tappable root path riding
@@ -2478,7 +2488,6 @@ function makeDrawer(parent, layer, label, legacyLayers, explainerKey) {
     if (!walk || walk.mode !== "light") return;
     if (head.getAttribute("aria-expanded") !== "true") return;
     if (layer === "meaning" && walk.step === 2) walk.step = 3;
-    else if (layer === "threads" && walk.step === 3) walk.step = 4;
     else return;
     paintWalkCoach();
   });
@@ -2544,58 +2553,59 @@ function setupHowtoFolds() {
    tapped. A quiet coach names the current step; Exit
    is always there and the reader's place is restored
    after (mid-walk Help exits the same road, v60). */
+/* Seed walk v104 (Joshua, Dec 24 2026, 7:52 PM:
+   guided walk updated to the seed story, shorter;
+   the ? explainers carry the daily teaching in the
+   panel, so the walk only plants the pattern —
+   plant, root, branch, fruit — and lets go). */
 const WALK_DEFS = {
   kid: {
-    title: "Kid Walk — Words, Story, Listen",
-    desc: "Start at Genesis 1:1. Tap <strong>created</strong> " +
-      "to see <strong>What it means</strong> and the " +
-      "<strong>story card</strong>, peek at your star " +
-      "<strong>Path</strong>, then <strong>▶ Listen</strong> " +
-      "to the chapter. Exit anytime; your place is restored.",
+    title: "Kid Walk — Plant a Seed",
+    desc: "Tap <strong>created</strong> in Genesis 1:1 " +
+      "to plant a seed, see what it means and hear " +
+      "the story, then <strong>▶ Listen</strong>. " +
+      "Every <strong>?</strong> in the box explains " +
+      "its part. Exit anytime; your place is restored.",
     start: "Start the Kid walk",
-    total: 4,
+    total: 3,
     steps: {
-      1: "Step 1 of 4 — Tap “created” in Genesis 1:1.",
-      2: "Step 2 of 4 — Read “What it means.” Below it, the story card retells the chapter — labeled “A retelling, not Scripture.” The Bible words are up in the verse.",
-      3: "Step 3 of 4 — Tap Path (1) at the top of the box. The ★ star shows the word you visited.",
-      4: "Step 4 of 4 — Tap ▶ Listen to this chapter and hear Genesis 1 read aloud.",
-      5: "Walk complete ✓ That is Kid mode: tap a word, read what it means, enjoy the story — a retelling, not Scripture — and listen. The Bible words never change."
+      1: "Step 1 of 3 — Plant a seed: tap “created” in Genesis 1:1.",
+      2: "Step 2 of 3 — The seed opens: “What it means,” then the story card — a retelling, not Scripture. The path up top goes Seed, First, Story, Tell; any ? explains its part.",
+      3: "Step 3 of 3 — Fruit: tap ▶ Listen to this chapter and hear Genesis 1 read aloud.",
+      4: "Walk complete ✓ Plant, grow, listen. That is Kid mode — and every ? in the box will teach its part whenever you tap it."
     }
   },
   light: {
-    title: "60-Second Study Walk",
-    desc: "Start at Genesis 1:1. Tap <strong>created</strong>, " +
-      "open <strong>Root &amp; Lexicon</strong>, then " +
-      "<strong>Scripture Threads</strong>, follow a related " +
-      "verse, and <strong>Save to Journal</strong>. Exit " +
-      "anytime; your place is restored.",
+    title: "Seed Walk — Plant, Root, Branch, Fruit",
+    desc: "Tap <strong>created</strong> to plant a seed, " +
+      "dig its <strong>Root</strong>, follow a " +
+      "<strong>Branch</strong>, and save the " +
+      "<strong>Fruit</strong>. Every <strong>?</strong> " +
+      "in the panel explains its part, so the walk " +
+      "stays short. Exit anytime; your place is restored.",
     start: "Start the Light walk",
-    total: 5,
+    total: 4,
     steps: {
-      1: "Step 1 of 5 — Tap “created” in Genesis 1:1. Plain sense comes first.",
-      2: "Step 2 of 5 — Open ▸ Root & Lexicon. Easton's \u201ccreation\u201d entry sits inside, labeled by source and year — background, not Scripture.",
-      3: "Step 3 of 5 — Open ▸ Scripture Threads. One drawer at a time keeps the sheet calm; See also cross-references wait inside.",
-      4: "Step 4 of 5 — Tap a related verse in Thread forward, like Genesis 1:21. It peeks open right here; tap Open in Read to go there.",
-      5: "Step 5 of 5 — Tap ← Back to study tree, then Save to Journal at the foot of the sheet.",
-      6: "Walk complete ✓ Saved in today's journal. That is Light mode: Plain sense first, one drawer at a time, every source labeled. ▶ Listen right of Next reads the chapter aloud."
+      1: "Step 1 of 4 — Plant a seed: tap “created” in Genesis 1:1. Plain sense is the seed opening.",
+      2: "Step 2 of 4 — Root: open ▸ Root & Lexicon and dig where the word came from. Tap any ? to learn that part in place.",
+      3: "Step 3 of 4 — Branch: open ▸ Scripture Threads, then tap a related verse, like Genesis 1:21, to follow where the word travels.",
+      4: "Step 4 of 4 — Fruit: tap ← Back to study tree, then Save to Journal — pinned at the foot, no scrolling to find it.",
+      5: "Walk complete ✓ Plant, root, branch, fruit. Swipe the panel left or right to step word to word; the ? explainers carry the daily teaching from here."
     }
   },
   heavy: {
-    title: "Heavy Walk — Everything Open",
-    desc: "Start at Genesis 1:1. Tap <strong>created</strong> " +
-      "and both drawers stand open together — senses, " +
-      "threads, labeled sources. Then the <strong>see-all " +
-      "verse list</strong> for its Strong's number, and " +
-      "<strong>Save to Journal</strong>. Exit anytime; your " +
-      "place is restored.",
+    title: "Heavy Walk — The Whole Plant, Open",
+    desc: "Tap <strong>created</strong> and the whole " +
+      "plant stands open — root and branch together, " +
+      "every source labeled. Then save the fruit. " +
+      "Exit anytime; your place is restored.",
     start: "Start the Heavy walk",
-    total: 4,
+    total: 3,
     steps: {
-      1: "Step 1 of 4 — Tap “created” in Genesis 1:1.",
-      2: "Step 2 of 4 — Everything stands open: badges up top, both drawers together. Every source is labeled — name and year where it has one — background, never Scripture.",
-      3: "Step 3 of 4 — In Scripture Threads, tap the H1254 see-all pill: every verse tagged with this exact Hebrew word.",
-      4: "Step 4 of 4 — Tap ← Back to study tree, then Save to Journal at the foot of the sheet.",
-      5: "Walk complete ✓ Saved in today's journal. That is Heavy mode: nothing folded, every label in plain sight, the trail and lemma list one tap away."
+      1: "Step 1 of 3 — Plant a seed: tap “created” in Genesis 1:1.",
+      2: "Step 2 of 3 — Root and branch stand open together: senses, threads, labeled sources — background, never Scripture. The H1254 see-all pill lists every verse.",
+      3: "Step 3 of 3 — Fruit: tap ← Back to study tree, then Save to Journal at the foot of the sheet.",
+      4: "Walk complete ✓ The whole plant, open and labeled. Swipe the panel to step words; every ? explains its part in place."
     }
   }
 };
@@ -2609,15 +2619,15 @@ function paintWalkCoach() {
   const panelOpen = !els.panel.classList.contains("hidden");
   const def = WALK_DEFS[walk.mode];
   let text = def.steps[walk.step] || "";
-  if (walk.mode === "light" && walk.step === 5 && panelOpen) {
-    text = "Step 5 of 5 — Tap Save to Journal at the foot of the sheet.";
+  if (walk.mode === "light" && walk.step === 4 && panelOpen) {
+    text = "Step 4 of 4 — Fruit: tap Save to Journal, pinned at the foot of the sheet.";
   }
-  if (walk.mode === "heavy" && walk.step === 4 && panelOpen) {
-    text = "Step 4 of 4 — Tap Save to Journal at the foot of the sheet.";
+  if (walk.mode === "heavy" && walk.step === 3 && panelOpen) {
+    text = "Step 3 of 3 — Fruit: tap Save to Journal, pinned at the foot of the sheet.";
   }
-  if (walk.mode === "kid" && walk.step === 4 &&
+  if (walk.mode === "kid" && walk.step === 3 &&
       typeof listenSupported !== "undefined" && !listenSupported) {
-    text = "Step 4 of 4 — Listen is not offered on this device, so this step is just knowing where it lives: ▶ Listen right of Next, above the chapter.";
+    text = "Step 3 of 3 — Listen is not offered on this device, so this step is just knowing where it lives: ▶ Listen right of Next, above the chapter.";
   }
   els.walkCoachText.textContent = text;
   els.walkCoach.classList.remove("hidden");
@@ -2632,13 +2642,13 @@ function paintWalkCoach() {
     action.textContent = walk.mode === "kid"
       ? "I see it — next" : "I see the labels — next";
     action.classList.remove("hidden");
-  } else if (walk.mode === "kid" && walk.step === 4 &&
+  } else if (walk.mode === "kid" && walk.step === 3 &&
              typeof listenSupported !== "undefined" &&
              !listenSupported) {
     action.textContent = "Next — finish the walk";
     action.classList.remove("hidden");
-  } else if (((walk.mode === "light" && walk.step === 5) ||
-              (walk.mode === "heavy" && walk.step === 4)) &&
+  } else if (((walk.mode === "light" && walk.step === 4) ||
+              (walk.mode === "heavy" && walk.step === 3)) &&
              !panelOpen) {
     action.textContent = "← Back to study tree";
     action.classList.remove("hidden");
@@ -2726,14 +2736,14 @@ function setupGuidedWalk() {
       if (!walk) return;
       if (walk.step >= walkFinalStep()) { exitWalk(); return; }
       if ((walk.mode === "kid" &&
-           (walk.step === 2 || walk.step === 4)) ||
+           (walk.step === 2 || walk.step === 3)) ||
           (walk.mode === "heavy" && walk.step === 2)) {
         walk.step += 1;
         paintWalkCoach();
         return;
       }
-      if ((walk.mode === "light" && walk.step === 5) ||
-          (walk.mode === "heavy" && walk.step === 4)) {
+      if ((walk.mode === "light" && walk.step === 4) ||
+          (walk.mode === "heavy" && walk.step === 3)) {
         els.returnBtn.click();
       }
     });
@@ -6410,7 +6420,7 @@ function branchStudy(node) {
   sheetFreshDive = false; /* v102: trail keeps drawer state */
   if (typeof pauseListen === "function") pauseListen("dive");
   dismissHint("dive"); /* branching retires the dive tip */
-  if (walk && walk.mode === "light" && walk.step === 4) walk.step = 5;
+  if (walk && walk.mode === "light" && walk.step === 3) walk.step = 4;
   studyStack.push(node);
   /* Smooth deep dive v85: a Scripture Thread change
      crossfades and resets sheet scroll (renderPanel). */
@@ -6629,12 +6639,6 @@ if (els.panelTrailBtn) {
   els.panelTrailBtn.addEventListener("click", () => {
     trailListOpen = !trailListOpen;
     renderTrail();
-    /* Mode walks v72: Kid walk — opening the star Path. */
-    if (walk && walk.mode === "kid" && walk.step === 3 &&
-        trailListOpen) {
-      walk.step = 4;
-      paintWalkCoach();
-    }
   });
 }
 $("panelClose").addEventListener("click", closeSheetKeepPlace);
@@ -6693,6 +6697,70 @@ $("panelBack").addEventListener("click", () => {
   window.addEventListener("pointerup", end);
   window.addEventListener("pointercancel", end);
 })();
+/* Seed walk v104 (Joshua, Dec 24 2026, 7:56 PM):
+   panel left/right swipes step word to word, same
+   road as the Prev/Next buttons — swipe left for
+   the next word, right for the previous, bounds
+   honest, no wrap. Buttons stay for readers who do
+   not swipe; swipe-down dismiss above is untouched;
+   reduced motion stills the crossfade inside
+   stepWord. Deliberate only: horizontal travel must
+   clearly beat vertical, so sheet scrolling never
+   steps a word by accident. Swipes starting in a
+   text field, the flow bar, or a sideways-scrolling
+   pill row belong to those controls; a live text
+   selection is never stolen; multi-touch cancels;
+   the guided walk keeps its exact steps. The click
+   a swipe would otherwise fire on a chip beneath
+   the thumb is swallowed once. */
+(function wirePanelSwipe() {
+  let start = null;
+  let swallowClickUntil = 0;
+  els.panel.addEventListener("touchstart", e => {
+    if (e.touches && e.touches.length > 1) {
+      start = null; return;
+    }
+    const t = e.changedTouches && e.changedTouches[0];
+    if (!t) { start = null; return; }
+    const el = e.target;
+    if (el && el.closest && el.closest(
+        "input, textarea, select, .flow-bar, " +
+        ".trail-pills, .pill-row, .panel-subbar")) {
+      start = null; return;
+    }
+    start = { x: t.clientX, y: t.clientY, t: Date.now() };
+  }, { passive: true });
+  els.panel.addEventListener("touchcancel", () => {
+    start = null;
+  }, { passive: true });
+  els.panel.addEventListener("touchend", e => {
+    if (!start) return;
+    const t = e.changedTouches && e.changedTouches[0];
+    const dx = t ? t.clientX - start.x : 0;
+    const dy = t ? t.clientY - start.y : 0;
+    const dt = Date.now() - start.t;
+    start = null;
+    if (walk) return;
+    if (els.panel.classList.contains("hidden") ||
+        els.panel.classList.contains("sheet-closing")) return;
+    if (dt > 800) return;
+    if (Math.abs(dx) <= 64 ||
+        Math.abs(dx) <= Math.abs(dy) * 2) return;
+    const sel = window.getSelection &&
+      window.getSelection();
+    if (sel && !sel.isCollapsed &&
+        String(sel).trim()) return;
+    swallowClickUntil = Date.now() + 350;
+    stepWord(dx < 0 ? 1 : -1);
+  }, { passive: true });
+  els.panel.addEventListener("click", e => {
+    if (Date.now() < swallowClickUntil) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+  }, true);
+})();
+
 /* Escape: central handler (quiet reliability v86). */
 
 function nodeLabel(node) {
@@ -7068,8 +7136,8 @@ function renderPanel() {
       ? "Saved our family trail “" + savedTrail.name + "” ✓" +
         (taps > 1 ? " (again)" : "")
       : "Saved to Journal ✓" + (taps > 1 ? " (again)" : "");
-    if (walk && ((walk.mode === "light" && walk.step === 5) ||
-        (walk.mode === "heavy" && walk.step === 4))) {
+    if (walk && ((walk.mode === "light" && walk.step === 4) ||
+        (walk.mode === "heavy" && walk.step === 3))) {
       walk.step += 1;
       paintWalkCoach();
     }
@@ -7133,15 +7201,13 @@ function renderPanel() {
   /* Mode walks v72: if drawer memory already stands
      open where the Light walk is headed, step past it —
      the reader is never told to open an open drawer. */
-  if (walk && walk.mode === "light" &&
-      (walk.step === 2 || walk.step === 3)) {
+  if (walk && walk.mode === "light" && walk.step === 2) {
     const heads = [...els.panelBody.querySelectorAll(".drawer-head")];
     const openHead = name => {
       const h = heads.find(x => x.textContent.indexOf(name) >= 0);
       return h && h.getAttribute("aria-expanded") === "true";
     };
-    if (walk.step === 2 && openHead("Root & Lexicon")) walk.step = 3;
-    if (walk.step === 3 && openHead("Scripture Threads")) walk.step = 4;
+    if (openHead("Root & Lexicon")) walk.step = 3;
   }
   paintWalkCoach();
   paintPanelControls(); /* v85 stepping + mode pill state */
@@ -7203,7 +7269,7 @@ function markFormInPreview(parent, text, forms) {
 }
 function refJump(r) {
   dismissHint("dive"); /* branching to a verse retires the tip */
-  if (walk && walk.mode === "light" && walk.step === 4) walk.step = 5;
+  if (walk && walk.mode === "light" && walk.step === 3) walk.step = 4;
   const stack = studyStack.slice(), origin = studyOrigin, sra = studyReturnAction;
   jumpToRef(r, {
     returnLabel: "study tree",
@@ -9365,8 +9431,8 @@ function renderEntry(e) {
         const from = studyOrigin[2];
         /* Mode walks v72: Kid walk finishes on Listen. */
         const kidWalkDone = walk && walk.mode === "kid" &&
-          walk.step === 4;
-        if (kidWalkDone) walk.step = 5;
+          walk.step === 3;
+        if (kidWalkDone) walk.step = 4;
         closePanel(false);
         startListen(from);
         if (kidWalkDone) paintWalkCoach();
@@ -13014,7 +13080,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-root-flow-v103";
+const OFFLINE_CACHE = "radar-seed-walk-v104";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

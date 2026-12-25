@@ -1,4 +1,9 @@
-/* Radar for Truth — offline cache, root flow v103
+/* Radar for Truth — offline cache, seed walk v104
+   (Joshua, Dec 24 2026, 7:52-7:56 PM: walks retold
+   as the seed story, shorter; panel swipes step
+   words. No new files; Download All stays 126
+   files, about 25 MB.) */
+/* Root flow v103
    (Joshua, Dec 24 2026, 7:48 PM, stage 2 of 3: the
    jump bar becomes a tappable Seed -> Root -> Branch
    -> Fruit path. No new files; Download All stays
@@ -418,7 +423,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-root-flow-v103";
+const CACHE = "radar-seed-walk-v104";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest

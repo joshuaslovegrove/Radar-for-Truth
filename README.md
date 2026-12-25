@@ -1514,8 +1514,23 @@ Library live in the household version.
     not have. A ? at the path's end explains it in
     mode words. No new files; Download All stays
     126 files, about 25 MB.
-95. GitHub Pages live; test on a real phone
-96. Android wrapper (APK), signed, direct share
+95. Seed walk v104 (Dec 24, 2026; Joshua
+    7:52-7:56 PM, folded into the seed run).
+    Guided walks retold as the seed story and
+    shortened — Kid 3 steps (plant, open, listen),
+    Light 4 (plant, root, branch, fruit), Heavy 3
+    (plant, whole plant open, fruit) — because
+    the ? explainers carry the daily teaching in
+    the panel. Panel left/right swipes step
+    prev/next word on the same road as the
+    buttons, bounds honest; swipe-down dismiss
+    kept, buttons stay for non-swipers, reduced
+    motion respected, and sheet scroll, sideways
+    pill rows, text fields, and live text
+    selection are never stolen. No new files;
+    Download All stays 126 files, about 25 MB.
+96. GitHub Pages live; test on a real phone
+97. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.
