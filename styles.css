@@ -3811,3 +3811,14 @@ html[data-easy="on"] .guided-trail-nav .btn{min-height:68px}
 html[data-easy="on"] .guided-trail-verse{line-height:1.8}
 .guided-trail-save-note{min-height:56px;margin-top:10px}
 html[data-easy="on"] .guided-trail-save-note{min-height:68px}
+
+/* Met this word before v163: one quiet line. */
+.met-before{margin:8px 0 2px}
+.met-before-btn{
+  min-height:48px;padding:10px 14px;text-align:left;
+  color:var(--muted);background:transparent;border:none;
+  font-weight:bold;line-height:1.45;overflow-wrap:anywhere;
+}
+.met-before-btn:hover{text-decoration:underline;text-underline-offset:4px}
+.met-before .verse-peek{margin:8px 0}
+html[data-easy="on"] .met-before-btn{min-height:60px}

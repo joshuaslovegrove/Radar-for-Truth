@@ -1,3 +1,6 @@
+/* Radar for Truth — offline cache, Met this
+   word before v163 (Joshua, Dec 25 2026).
+   No new files; Download All 126. */
 /* Radar for Truth — offline cache, Guided
    Trails stage 2 v162 (Joshua, Dec 25 2026).
    No new files; Download All 126. */
@@ -658,7 +661,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-guided-trails-v162";
+const CACHE = "radar-met-before-v163";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest

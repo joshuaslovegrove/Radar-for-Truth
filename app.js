@@ -1,3 +1,16 @@
+/* Met this word before v163 (Joshua, Dec 25
+   2026, 5:43 AM): tapping a Hebrew/Greek word
+   already explored in another book shows one
+   quiet line at the top of the panel — "🌱
+   You've met this word before in Ruth 1:8" —
+   by Strong's root, earliest other-book meeting
+   named exact. Tap peeks the verse; Open in
+   Read returns exact to the dive. No note on a
+   first meeting or same-book only. Meetings
+   ride the seed record in the backup; dive
+   history and saved trails answer for older
+   exploring. Kid wording simpler. No new
+   files; Download All stays 126 files. */
 /* Guided Trails stage 2 v162 (Joshua, Dec 25
    2026, 5:40 AM): trail note saves to Journal,
    progress backup-validated, Help FAQ and
@@ -9812,7 +9825,7 @@ function seedStage(rec) {
   if (rec.days >= 2 || rec.branches >= 1) return "sprout";
   return "seed";
 }
-function touchSeed(node, action) {
+function touchSeed(node, action, ref) {
   if (!node) return null;
   const seeds = seedStore();
   const key = seedKeyOf(node);
@@ -9829,6 +9842,27 @@ function touchSeed(node, action) {
       explored: { seed: true }
     };
     seeds[key] = rec;
+  }
+  /* Met-before v163: exact tapped-verse meetings
+     ride the seed record (backup-carried), earliest
+     kept. Only roads that truly tapped the word in
+     that verse pass a ref — branching and keyword
+     chips never invent a meeting place. */
+  const entryNow = node.type === "entry" ? byId[node.id] : null;
+  if (entryNow && entryNow.strongs) rec.strongs = entryNow.strongs;
+  if (action === "dive" && Array.isArray(ref) &&
+      ref.length === 3 && Number.isInteger(ref[0]) &&
+      ref[0] >= 0 && ref[0] < BOOKMETA.length &&
+      Number.isInteger(ref[1]) && ref[1] >= 1 &&
+      ref[1] <= BOOKMETA[ref[0]].chapters &&
+      Number.isInteger(ref[2]) && ref[2] >= 1) {
+    if (!Array.isArray(rec.meetings)) rec.meetings = [];
+    const key = ref.join(".");
+    if (!rec.meetings.some(m => m && Array.isArray(m.ref) &&
+        m.ref.join(".") === key) &&
+        rec.meetings.length < 24) {
+      rec.meetings.push({ ref: ref.slice(), day: today });
+    }
   }
   if (action === "dive" && rec.lastDay !== today) {
     rec.days = (rec.days || 1) + 1;
@@ -9921,6 +9955,123 @@ function buildSeedLine(node) {
   appendExplainer(line, "seed",
     "How saved words grow — the seed picture");
   return line;
+}
+/* Met this word before v163: earliest other-book
+   meeting by Strong's root, from seed meetings
+   first, then dive history and saved trails for
+   exploring that predates meeting records. Only
+   truly explored before, only a different book —
+   first meetings and same-book returns stay quiet. */
+function metBeforeRef(node) {
+  if (!node || node.type !== "entry" || walk) return null;
+  const entry = byId[node.id];
+  if (!entry || !entry.strongs) return null;
+  const numbers = parseStrongsNumbers(entry.strongs);
+  if (!numbers.length) return null;
+  const current = panelVerseRef();
+  if (!current) return null;
+  const shares = strongs =>
+    parseStrongsNumbers(strongs || "")
+      .some(n => numbers.includes(n));
+  const candidates = [];
+  const seen = new Set();
+  const add = ref => {
+    if (!Array.isArray(ref) || ref.length !== 3) return;
+    if (!Number.isInteger(ref[0]) || ref[0] < 0 ||
+        ref[0] >= BOOKMETA.length) return;
+    if (ref[0] === current[0]) return; /* other book only */
+    const key = ref.join(".");
+    if (seen.has(key)) return;
+    seen.add(key);
+    candidates.push(ref.slice());
+  };
+  const seeds = seedStore();
+  const meetings = [];
+  Object.values(seeds).forEach(rec => {
+    if (!rec || !shares(rec.strongs)) return;
+    (Array.isArray(rec.meetings) ? rec.meetings : [])
+      .forEach(m => {
+        if (m && Array.isArray(m.ref)) {
+          meetings.push({ ref: m.ref,
+            day: typeof m.day === "string" ? m.day : "" });
+        }
+      });
+  });
+  meetings.sort((a, b) => a.day < b.day ? -1 :
+    a.day > b.day ? 1 : 0);
+  meetings.forEach(m => add(m.ref));
+  /* Older exploring: dive history, oldest first. */
+  diveHistory().slice().reverse().forEach(h => {
+    let strongs = "";
+    if (h.node && h.node.type === "entry") {
+      const e = byId[h.node.id];
+      const rec = seeds[h.node.id];
+      strongs = (e && e.strongs) || (rec && rec.strongs) || "";
+    }
+    if (shares(strongs)) add(h.ref);
+  });
+  /* Saved trails: steps carry Strong's + anchor. */
+  allSavedTrails().forEach(trail => {
+    (Array.isArray(trail.steps) ? trail.steps : [])
+      .forEach(step => {
+        if (step && Array.isArray(step.strongs) &&
+            step.strongs.some(n => numbers.includes(n))) {
+          add(step.anchor);
+        }
+      });
+  });
+  return candidates.length ? candidates[0] : null;
+}
+function buildMetBeforeNote(node) {
+  const ref = metBeforeRef(node);
+  if (!ref) return null;
+  const entry = byId[node.id];
+  const wrap = document.createElement("div");
+  wrap.className = "met-before";
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "btn met-before-btn";
+  btn.textContent = diveMode === "kid"
+    ? "\u{1F331} You saw this word before in " +
+      refText(ref)
+    : "\u{1F331} You've met this word before in " +
+      refText(ref);
+  btn.setAttribute("aria-label", btn.textContent +
+    ". Tap to peek at that verse; Open in Read " +
+    "returns exact to this dive.");
+  btn.addEventListener("click", () => {
+    togglePeek(wrap, ref, null, () => {
+      const snap = {
+        stack: studyStack.slice(),
+        origin: studyOrigin ? studyOrigin.slice() : null,
+        sra: studyReturnAction,
+        mark: sheetMark ? Object.assign({}, sheetMark) : null,
+        view: sheetView,
+        fresh: sheetFreshDive,
+        panelScroll: els.panelBody ? els.panelBody.scrollTop : 0,
+        returnScroll: panelReturnScroll
+      };
+      jumpToRef(ref, {
+        returnLabel: "word panel — " + entry.label,
+        returnAction: () => {
+          studyStack = snap.stack;
+          studyOrigin = snap.origin;
+          studyReturnAction = snap.sra;
+          sheetMark = snap.mark;
+          sheetView = snap.view;
+          sheetFreshDive = snap.fresh;
+          showView(snap.view === "lemma" ? "read" : snap.view, true);
+          showPanel();
+          panelReturnScroll = snap.returnScroll;
+          if (els.panelBody) {
+            els.panelBody.scrollTop = snap.panelScroll;
+          }
+        }
+      });
+    });
+  });
+  wrap.appendChild(btn);
+  return wrap;
 }
 /* Study growth v137: honest progress on each
    study card — real counts from saved state,
@@ -10129,7 +10280,10 @@ function recordDive(node, ref, word, occ) {
 function openStudy(node, origin, returnAction, mark) {
   classroomNoteDive(); /* v134: first-3-dives ? lesson */
   sheetFreshDive = true; /* v102: fresh dive starts calm */
-  touchSeed(node, "dive"); /* v106: plant / return */
+  /* v163: a mark means the word was truly tapped
+     in that verse — record the meeting there. */
+  touchSeed(node, "dive", mark
+    ? (origin || [bookIdx, chapter, anchorVerse]) : null);
   /* Listen v56: diving pauses the reading; closing the
      sheet resumes it (closePanel). */
   if (typeof pauseListen === "function") pauseListen("dive");
@@ -10279,7 +10433,7 @@ function jumpToPinnedWord(ref, occ, part) {
     studyStack = [entry
       ? { type: "entry", id: entry.id }
       : { type: "word", word: part }];
-    touchSeed(studyStack[0], "dive");
+    touchSeed(studyStack[0], "dive", ref);
     recordDive(studyStack[0], ref, part, occ);
     trailListOpen = false;
     renderPanel();
@@ -10877,7 +11031,7 @@ function renderTrail() {
           ? { book: h.ref[0], chapter: h.ref[1],
               v: h.ref[2], word: h.word, occ: h.occ }
           : null;
-        touchSeed(node, "dive");
+        touchSeed(node, "dive", h.occ >= 0 ? h.ref : null);
         recordDive(node, h.ref, h.word, h.occ);
         trailListOpen = false;
         crossfadePanelBody(() => {
@@ -11451,6 +11605,13 @@ function renderPanel() {
     if (tip) tip.after(jumpBar);
     else els.panelBody.prepend(jumpBar);
   }
+  /* Met-before v163: one quiet line above the
+     glance, under the word path. */
+  const metBefore = buildMetBeforeNote(node);
+  if (metBefore) {
+    if (jumpBar) jumpBar.after(metBefore);
+    else els.panelBody.prepend(metBefore);
+  }
   /* Seed garden v106: quiet growth line under the path */
   const seedLine = buildSeedLine(node);
   if (seedLine) {
@@ -11465,6 +11626,7 @@ function renderPanel() {
         ".classroom-heavy-offer")) {
     const offer = buildClassroomHeavyOffer();
     if (seedLine) seedLine.after(offer);
+    else if (metBefore) metBefore.after(offer);
     else if (jumpBar) jumpBar.after(offer);
     else els.panelBody.prepend(offer);
   }
@@ -18246,6 +18408,15 @@ function validateBackupData(data) {
           rec.tags.some(t => typeof t !== "string"))) {
         return bad("seeds");
       }
+      if ("meetings" in rec) {
+        if (!Array.isArray(rec.meetings) ||
+            rec.meetings.length > 24 ||
+            rec.meetings.some(m => !plain(m) ||
+              !validRef(m.ref) ||
+              ("day" in m && typeof m.day !== "string"))) {
+          return bad("seeds");
+        }
+      }
     }
   }
   /* Thought weaving v87: saved-return dismissal rides
@@ -18634,7 +18805,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-guided-trails-v162";
+const OFFLINE_CACHE = "radar-met-before-v163";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

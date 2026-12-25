@@ -2300,8 +2300,23 @@ Library live in the household version.
     editorial selections now name Guided Trails
     beside Topics, Foundations, and Reading Plans.
     No new files; Download All stays 126 files.
-154. GitHub Pages live; test on a real phone
-155. Android wrapper (APK), signed, direct share
+154. Met this word before v163 (Dec 25, 2026;
+    Joshua, 5:43 AM). Tapping a Hebrew/Greek word
+    already explored in another book shows one
+    quiet line at the top of the panel: "🌱
+    You've met this word before in Ruth 1:8" —
+    matched by Strong's root (hesed, H2617),
+    earliest other-book meeting named exact. Tap
+    peeks the verse with context; Open in Read
+    returns exact to the dive. First meetings and
+    same-book returns stay quiet; Kid wording is
+    simpler; walks rest the note. Exact tapped-
+    verse meetings ride the seed record in the
+    backup (validated); dive history and saved
+    trails answer for older exploring. No new
+    files; Download All stays 126 files.
+155. GitHub Pages live; test on a real phone
+156. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.
