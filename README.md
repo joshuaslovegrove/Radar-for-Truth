@@ -1613,8 +1613,21 @@ Library live in the household version.
     FAQ teaches the panel the same way. No new
     files; Download All stays 126 files, about
     25 MB.
-103. GitHub Pages live; test on a real phone
-104. Android wrapper (APK), signed, direct share
+103. ? smaller, all left v112 (Dec 24, 2026; Joshua
+    8:39 PM screenshot: "Make ? Smaller circle.
+    All on left"). Every ? explainer stands at the
+    left edge of its row — one quiet column — as a
+    smaller visual circle with an honest 44px hit
+    area (52px with Easy reading); explainer rows
+    still open full width beneath. The ? is the
+    first lesson: a quiet first-dive hint invites
+    the tap, every explainer offers "Don't show ?
+    again" once learned (remembered, in backup),
+    Settings / Help show them again anytime, and
+    guided walks always show them. No new files;
+    Download All stays 126 files, about 25 MB.
+104. GitHub Pages live; test on a real phone
+105. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.

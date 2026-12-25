@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark" data-study-marks="off" data-reading="scroll" data-dive-mode="light" data-easy="off">
+<html lang="en" data-theme="dark" data-study-marks="off" data-reading="scroll" data-dive-mode="light" data-easy="off" data-questions="on">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -96,6 +96,15 @@
         <button id="diveModeHeavy" class="btn aa-third" type="button" aria-pressed="false" aria-label="Deep dive mode: Heavy">Heavy</button>
       </div>
       <p class="aa-note" id="diveModeNote">Light: Plain sense first, deeper drawers on tap.</p>
+      <!-- ? lesson v112 (Joshua, Dec 24 2026, 8:43 PM):
+           they'll see and tap ? first — that's the lesson;
+           once learned, don't show again, reversible here. -->
+      <p class="aa-label" id="aaQuestionLabel">? lesson marks</p>
+      <div class="aa-row" role="group" aria-labelledby="aaQuestionLabel">
+        <button id="questionShow" class="btn aa-half" type="button" aria-pressed="true" aria-label="? lesson marks: Show">Show</button>
+        <button id="questionHide" class="btn aa-half" type="button" aria-pressed="false" aria-label="? lesson marks: Hide">Hide</button>
+      </div>
+      <p class="aa-note" id="questionNote">Small ? circles on the left explain each part of the panel. New here? Tap a ? first — that is the lesson.</p>
       <p class="aa-label">Journal prompts</p>
       <button id="journalPromptToggle" class="btn aa-full" type="button" aria-pressed="true" aria-label="Journal prompts">On</button>
       </details>
@@ -247,7 +256,7 @@
           only — context gives the meaning; debated roots are
           omitted or marked uncertain.</p>
       </div>
-        <p class="aa-version">Radar for Truth — walk teaches panel v111</p>
+        <p class="aa-version">Radar for Truth — ? smaller, all left v112</p>
       </details>
     </div>
   </div>
@@ -714,6 +723,12 @@
         <button id="helpDiveModeHeavy" class="btn aa-third" type="button" aria-pressed="false" aria-label="Deep dive mode: Heavy">Heavy</button>
       </div>
       <p class="aa-note" id="helpDiveModeNote">Light: Plain sense first, deeper drawers on tap.</p>
+      <p class="aa-label" id="helpQuestionLabel">? lesson marks</p>
+      <div class="aa-row" role="group" aria-labelledby="helpQuestionLabel">
+        <button id="helpQuestionShow" class="btn aa-half" type="button" aria-pressed="true" aria-label="? lesson marks: Show">Show</button>
+        <button id="helpQuestionHide" class="btn aa-half" type="button" aria-pressed="false" aria-label="? lesson marks: Hide">Hide</button>
+      </div>
+      <p class="aa-note" id="helpQuestionNote">Small ? circles on the left explain each part of the panel. New here? Tap a ? first — that is the lesson.</p>
       <div class="walk-card">
         <p class="walk-kicker" id="walkKicker">Guided walk — Light mode</p>
         <h3 id="walkTitle">Seed Walk — Plant, Root, Branch, Fruit</h3>

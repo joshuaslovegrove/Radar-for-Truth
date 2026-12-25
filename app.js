@@ -1,3 +1,21 @@
+/* ? smaller, all left v112 (Joshua, Dec 24 2026,
+   8:39 PM screenshot: "Make ? Smaller circle.
+   All on left"). Every ? explainer now stands at
+   the left edge of its row — one quiet column —
+   as a smaller visual circle with an honest 44px
+   hit area (52px with Easy reading). Explainer
+   rows still open full width beneath. Joshua
+   8:43 PM: "They'll see and tap ? First. So
+   people that don't know what is going on that's
+   the lesson. They can even choose a option
+   don't show again once they learn" — a quiet
+   first-dive hint invites the ? tap, every
+   explainer offers "Don't show ? again"
+   (remembered, backup-carried), and Settings /
+   Help show them again anytime. Walks always
+   show the ?. No new
+   files; Download All stays 126 files, about
+   25 MB. */
 /* Walk teaches panel v111 (Joshua, Dec 24 2026,
    8:28 PM: "All this should be introduced into
    the guided walks. And even told learn the
@@ -1429,6 +1447,11 @@ let diveMode = ["kid", "light", "heavy"].includes(store.get("diveMode", "light")
    header/tab bar never auto-hide. Remembered under
    radar.easyReading, carried in backup. */
 let easyReading = store.get("easyReading", false) === true;
+/* ? lesson v112: small ? marks teach the panel;
+   once learned they can be hidden (radar.
+   questionMarks, carried in backup) and shown
+   again in Settings / Help. Default: shown. */
+let questionMarks = store.get("questionMarks", true) !== false;
 let pageIndex = 0;        /* current page, 0-based (v34) */
 let pageRanges = [];      /* [[firstVerse, lastVerse], ...] (v34) */
 let pageChapterKey = null;
@@ -1471,6 +1494,8 @@ const els = {};
  "listenBar","listenToggle","listenStop",
  "listenSpeed","listenNext","listenDismiss","listenStatus","listenStopAfter",
  "easyOff","easyOn","easyNote","helpEasyOff","helpEasyOn","helpEasyNote",
+ "questionShow","questionHide","questionNote",
+ "helpQuestionShow","helpQuestionHide","helpQuestionNote",
  "printChapterBtn","printFooter"
 ].forEach(id => { els[id] = $(id); });
 
@@ -1700,6 +1725,44 @@ function setEasyReading(on) {
 ].forEach(([on, btn]) => {
   if (!btn) return;
   btn.addEventListener("click", () => setEasyReading(on));
+});
+/* ? lesson v112: Settings and Help paint from the
+   same state. Hiding is one tap in any explainer
+   ("Don't show ? again") or here; showing again
+   is always one tap here. Guided walks always
+   show the ? — the walk is the lesson. */
+function applyQuestionMarks() {
+  document.documentElement.dataset.questions =
+    questionMarks ? "on" : "off";
+  [[true, els.questionShow], [false, els.questionHide],
+   [true, els.helpQuestionShow], [false, els.helpQuestionHide]
+  ].forEach(([show, btn]) => {
+    if (!btn) return;
+    btn.setAttribute("aria-pressed",
+      questionMarks === show ? "true" : "false");
+    btn.setAttribute("aria-label", "? lesson marks: " +
+      (show ? "Show" : "Hide") +
+      (questionMarks === show ? " (chosen)" : ""));
+  });
+  const note = questionMarks
+    ? "Small ? circles on the left explain each " +
+      "part of the panel. New here? Tap a ? first " +
+      "— that is the lesson."
+    : "? marks are hidden. You learned the panel. " +
+      "Tap Show to bring them back anytime.";
+  if (els.questionNote) els.questionNote.textContent = note;
+  if (els.helpQuestionNote) els.helpQuestionNote.textContent = note;
+  store.set("questionMarks", questionMarks);
+}
+function setQuestionMarks(show) {
+  questionMarks = !!show;
+  applyQuestionMarks();
+}
+[[true, els.questionShow], [false, els.questionHide],
+ [true, els.helpQuestionShow], [false, els.helpQuestionHide]
+].forEach(([show, btn]) => {
+  if (!btn) return;
+  btn.addEventListener("click", () => setQuestionMarks(show));
 });
 /* Easy print v97: large-print chapter on paper. The
    print stylesheet strips every control; the footer
@@ -2775,6 +2838,8 @@ function walkFinalStep() {
   return walk ? WALK_DEFS[walk.mode].total + 1 : 0;
 }
 function paintWalkCoach() {
+  /* ? lesson v112: walks always show the ?. */
+  document.body.classList.toggle("walk-on", !!walk);
   if (!els.walkCoach) return;
   if (!walk) { els.walkCoach.classList.add("hidden"); return; }
   /* v111: a panel in its close glide is closed for
@@ -7528,12 +7593,19 @@ function renderPanel() {
   });
   els.panelBody.innerHTML = "";
   if (els.panelFoot) els.panelFoot.innerHTML = "";
-  if (!hints.dive) {
+  if (!hints.dive || (!hints.question && questionMarks)) {
     const tip = document.createElement("div");
     tip.className = "dive-whisper";
     const tipText = document.createElement("span");
-    tipText.textContent =
-      "Tap a linked word or ★ first mention to branch; CLEAR returns you to your verse";
+    /* ? lesson v112 (Joshua 8:43 PM): they'll see
+       and tap ? first — that is the lesson. */
+    tipText.textContent = !hints.question && questionMarks
+      ? (diveMode === "kid"
+        ? "New here? Tap a ? first — it tells you " +
+          "what each part does."
+        : "New here? Tap a ? first — each one " +
+          "explains its part, right where it stands.")
+      : "Tap a linked word or ★ first mention to branch; CLEAR returns you to your verse";
     const tipDismiss = document.createElement("button");
     tipDismiss.type = "button";
     tipDismiss.className = "whisper-dismiss";
@@ -7541,6 +7613,7 @@ function renderPanel() {
     tipDismiss.setAttribute("aria-label", "Dismiss this tip");
     tipDismiss.addEventListener("click", () => {
       dismissHint("dive");
+      dismissHint("question");
       tip.remove();
     });
     tip.append(tipText, tipDismiss);
@@ -8199,12 +8272,28 @@ function appendMicroTip(parent, label, text) {
   close.className = "micro-tip-close";
   close.textContent = "✕ Close";
   close.setAttribute("aria-label", "Close this tip");
+  /* ? lesson v112: once learned, don't show again.
+     Reversible in Settings / Help ("? lesson
+     marks: Show"). Kid plain words, same label. */
+  const hide = document.createElement("button");
+  hide.type = "button";
+  hide.className = "micro-tip-hide";
+  hide.textContent = "Don't show ? again";
+  hide.setAttribute("aria-label",
+    "Don't show ? again — bring them back in Settings or Help");
+  hide.addEventListener("click", e => {
+    e.stopPropagation();
+    setQuestionMarks(false);
+  });
   const setOpen = open => {
     tip.classList.toggle("hidden", !open);
     btn.setAttribute("aria-expanded", open ? "true" : "false");
   };
   btn.addEventListener("click", e => {
     e.stopPropagation();
+    dismissHint("question"); /* lesson tapped, learned */
+    const qw = document.querySelector(".dive-whisper");
+    if (qw) qw.remove();
     setOpen(tip.classList.contains("hidden"));
   });
   close.addEventListener("click", e => {
@@ -8218,9 +8307,12 @@ function appendMicroTip(parent, label, text) {
       setOpen(false);
     }
   });
-  tip.append(body, close);
+  tip.append(body, close, hide);
   wrap.append(btn, tip);
-  parent.appendChild(wrap);
+  /* ? smaller, all left v112: the ? stands at the
+     left edge of its row, first in sight and in
+     tab order alike. */
+  parent.prepend(wrap);
   return wrap;
 }
 const CERTAINTY_TIP =
@@ -13340,6 +13432,11 @@ function validateBackupData(data) {
       typeof data.easyReading !== "boolean") {
     return bad("settings");
   }
+  /* ? lesson v112: the show/hide choice rides too. */
+  if ("questionMarks" in data &&
+      typeof data.questionMarks !== "boolean") {
+    return bad("settings");
+  }
   /* Listen v56: remembered speed rides in the backup. */
   if ("listenSpeed" in data && data.listenSpeed !== "slowest" &&
       data.listenSpeed !== "slower" &&
@@ -13649,7 +13746,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-walk-teaches-panel-v111";
+const OFFLINE_CACHE = "radar-question-left-v112";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
@@ -13924,6 +14021,7 @@ if (!store.get("minimalScreensV39", false)) {
 applyTheme();
 paintJournalPrompt();
 applyEasyReading();
+applyQuestionMarks();
 applyFont();
 applyStudyMarks();
 applyReadingMode();

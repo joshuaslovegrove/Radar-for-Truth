@@ -1,8 +1,7 @@
-/* Radar for Truth — offline cache, walk teaches panel v111
-   (Joshua, Dec 24 2026, 8:28 PM: guided walks introduce
-   the full-screen panel; learn the panel within it.
-   No new files; Download All stays 126 files, about
-   25 MB.) */
+/* Radar for Truth — offline cache, ? smaller, all
+   left v112 (Joshua, Dec 24 2026, 8:39 PM: "Make ?
+   Smaller circle. All on left"). No new files;
+   Download All stays 126 files, about 25 MB.) */
 /* Full-screen panel v110
    (Joshua, Dec 24 2026, 7:48 PM, stage 3 of 3:
    seeds plant on every dive and grow in the Study
@@ -437,7 +436,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-walk-teaches-panel-v111";
+const CACHE = "radar-question-left-v112";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
