@@ -1,3 +1,21 @@
+/* Guided walks v128 (Joshua, Dec 25 2026,
+   1:26 AM): each walk is four exact steps with a
+   Step X of 4 coach and a saved Completed badge
+   in How to Use (rides backup, validated).
+   Light, Genesis 1:1: created, Root, Branch,
+   Save to Journal. Kid, Genesis 6:1: Read story
+   (new Kid Read-view button where a story truly
+   matches), Read it in the Bible (the story
+   card's own label), Word Treasure on Study,
+   Listen. Heavy, Exodus 34:6: devotion — BSB
+   "loving devotion", H2617 chesed, steadfast
+   love in other translations — then the BDB
+   senses pill (no Gesenius extract for H2617
+   stands in the bundle, so none is claimed),
+   close the popup with ✕, tap a ? mark.
+   Exit and exact place restore stand. No new
+   files; Download All stays 126 files, about
+   25 MB. */
 /* Streamlined Help v127 (Joshua, Dec 25 2026,
    1:26 AM): Easy reading, Deep dive mode, and ?
    lesson marks live only in Settings; How to Use
@@ -1715,7 +1733,7 @@ const els = {};
  "journalPromptDismiss","journalVoice","journalVoiceStatus",
  "journalPromptToggle","diveModeKid","diveModeLight","diveModeHeavy",
  "diveModeNote","walkKicker",
- "walkTitle","walkDesc","walkOther",
+ "walkTitle","walkDesc","walkOther","walkBadge","kidReadStory",
  "listenBar","listenToggle","listenStop",
  "listenSpeed","listenNext","listenDismiss","listenStatus","listenStopAfter",
  "easyOff","easyOn","easyNote",
@@ -1876,6 +1894,9 @@ function setDiveMode(mode) {
   }
   if (typeof paintKidDrawTell === "function") {
     paintKidDrawTell();
+  }
+  if (typeof paintKidReadStory === "function") {
+    paintKidReadStory();
   }
   if (studyStack.length &&
       !els.panel.classList.contains("hidden")) {
@@ -2844,11 +2865,7 @@ function makeDrawer(parent, layer, label, legacyLayers, explainerKey) {
     /* Mode walks v72: Light walk drawer steps — Root &
        Lexicon (step 2), then Scripture Threads (step 3).
        Heavy drawers stand open; no drawer step there. */
-    if (!walk || walk.mode !== "light") return;
-    if (head.getAttribute("aria-expanded") !== "true") return;
-    if (layer === "meaning" && walk.step === 2) walk.step = 3;
-    else return;
-    paintWalkCoach();
+    return;
   });
   return body;
 }
@@ -2995,7 +3012,8 @@ function seedPill(parent, key, glyph, label, opts) {
   /* Seed popups v121: popup pills always start
      closed (momentary, never remembered open);
      guided walks keep them inline open to teach. */
-  const popupMode = !!opts.popup && !walk;
+  const popupMode = !!opts.popup &&
+    (!walk || walk.mode === "heavy");
   let open = popupMode ? false
     : opts.forceOpen ? true
     : (opts.freshClosed && sheetFreshDive) ? false
@@ -3013,9 +3031,11 @@ function seedPill(parent, key, glyph, label, opts) {
     if (popupMode) {
       open = !!v;
       paint();
+      if (opts.onToggle) opts.onToggle(open, key);
       if (open) {
         openSeedPopup(head, body, label, () => {
           open = false; paint();
+          if (opts.onToggle) opts.onToggle(false, key);
         });
       } else {
         closeSeedPopup();
@@ -3142,68 +3162,81 @@ function setupHowtoFolds() {
    plant, root, branch, fruit — and lets go). */
 const WALK_DEFS = {
   kid: {
-    title: "Kid Walk — Plant a Seed",
-    desc: "Tap <strong>created</strong> in Genesis 1:1. " +
-      "The panel opens full screen, the verse pinned " +
-      "at the top — <strong>◎ On your radar</strong>. " +
-      "See what the word means, hear the story, then " +
-      "<strong>▶ Listen</strong>. You learn the panel " +
-      "inside the panel: every <strong>?</strong> " +
-      "explains its part. Exit anytime; your place " +
-      "is restored.",
+    title: "Kid Walk — Story, Treasure, Listen",
+    desc: "Start in <strong>Genesis 6:1</strong>. Tap " +
+      "<strong>Read story</strong>, then " +
+      "<strong>Read it in the Bible</strong>, dig the " +
+      "<strong>Word Treasure</strong> on Study, and " +
+      "tap <strong>▶ Listen</strong>. The story is a " +
+      "retelling, not Scripture — it says so. Exit " +
+      "anytime; your place is restored.",
     start: "Start the Kid walk",
-    total: 3,
+    total: 4,
+    place: [0, 6, 1],
     steps: {
-      1: "Step 1 of 3 — Plant a seed: tap “created” in Genesis 1:1. The panel will open full screen.",
-      2: "Step 2 of 3 — On your radar: the verse stays pinned at the top, your word marked. The path goes Seed, First, Story, Tell. Seed pills break open when tapped, and any ? explains its part — you learn the panel inside the panel. “What it means” first, then the story card — a retelling, not Scripture.",
-      3: "Step 3 of 3 — Fruit: tap ▶ Listen, between Prev and Next, and hear Genesis 1 read aloud.",
-      4: "Walk complete ✓ Plant, grow, listen. Swipe the panel left or right to step word to word; Close brings you back to your exact place in reading. Your seed is growing in the garden on Study — and every ? in the panel will teach its part whenever you tap it. Depth (Kid, Light, Heavy) is chosen in Help or Settings; the panel itself stays quiet."
+      1: "Step 1 of 4 — Tap Read story, up top under the chapter buttons. It is a retelling, not Scripture.",
+      2: "Step 2 of 4 — Tap Read it in the Bible on the story card, and see the true words in Genesis.",
+      3: "Step 3 of 4 — Tap Study below, then Dig into the Word Treasure word.",
+      4: "Step 4 of 4 — Tap ▶ Listen, between Prev and Next, and hear the chapter read aloud.",
+      5: "Walk complete ✓ Story, Bible, treasure, listen. Your ✓ Completed badge stands in How to Use. Close brings you back to your exact place in reading, and every ? in the panel will teach its part whenever you tap it."
     }
   },
   light: {
     title: "Seed Walk — Plant, Root, Branch, Fruit",
-    desc: "Tap <strong>created</strong> to plant a seed. " +
-      "The panel opens full screen, verse pinned at " +
-      "the top — <strong>◎ On your radar</strong> — " +
-      "then dig its <strong>Root</strong>, follow a " +
-      "<strong>Branch</strong>, save the " +
-      "<strong>Fruit</strong>. You learn the panel " +
-      "inside the panel: every <strong>?</strong> " +
-      "explains its part. Exit anytime; your place " +
-      "is restored.",
+    desc: "Tap <strong>created</strong> in Genesis 1:1 to " +
+      "plant a seed. The panel opens full screen, verse " +
+      "pinned at the top — <strong>◎ On your radar</strong> " +
+      "— then tap <strong>Root</strong>, tap " +
+      "<strong>Branch</strong>, and " +
+      "<strong>Save to Journal</strong>. Exit anytime; " +
+      "your place is restored.",
     start: "Start the Light walk",
     total: 4,
+    place: [0, 1, 1],
     steps: {
-      1: "Step 1 of 4 — Plant a seed: tap “created” in Genesis 1:1. The panel opens full screen, the verse pinned at the top — ◎ On your radar, your word marked. Plain sense is the seed opening.",
-      2: "Step 2 of 4 — Root: the path up top goes Seed, Root, Branch, Fruit. Open the ▸ Root & Lexicon seed pill — it breaks open — and dig where the word came from. Tap any ? to learn that part in place; you learn the panel inside the panel.",
-      3: "Step 3 of 4 — Branch: open ▸ Scripture Threads, then tap a related verse, like Genesis 1:21, to follow where the word travels. The pinned verse stays your home place.",
-      4: "Step 4 of 4 — Fruit: tap ← Back to study tree, then Save to Journal — pinned at the foot, no scrolling to find it. Saving roots your seed in the garden on Study.",
-      5: "Walk complete ✓ Plant, root, branch, fruit. Swipe the panel left or right to step word to word; swipe down or Close returns you to your exact place in reading. The ? explainers carry the daily teaching from here. Depth (Kid, Light, Heavy) is chosen in Help or Settings; the panel itself stays quiet."
+      1: "Step 1 of 4 — Plant a seed: tap “created” in Genesis 1:1. The panel opens full screen, the verse pinned at the top — ◎ On your radar, your word marked.",
+      2: "Step 2 of 4 — Tap Root in the path up top. It opens Root & Lexicon, where the word came from. Any ? explains its part in place.",
+      3: "Step 3 of 4 — Tap Branch in the path up top. It opens Scripture Threads, where the word travels.",
+      4: "Step 4 of 4 — Tap Save to Journal, pinned at the foot of the panel. Saving roots your seed in the garden on Study.",
+      5: "Walk complete ✓ Plant, root, branch, fruit. Your ✓ Completed badge stands in How to Use. Swipe the panel left or right to step word to word; Close returns you to your exact place in reading."
     }
   },
   heavy: {
-    title: "Heavy Walk — The Whole Plant, Open",
-    desc: "Tap <strong>created</strong> and the panel " +
-      "opens full screen — verse pinned at the top, " +
-      "<strong>◎ On your radar</strong> — the whole " +
-      "plant open, root and branch together, every " +
-      "source labeled. You learn the panel inside " +
-      "the panel: every <strong>?</strong> explains " +
-      "its part. Then save the fruit. Exit anytime; " +
-      "your place is restored.",
+    title: "Heavy Walk — Lexicon and the ? Lesson",
+    desc: "Start in <strong>Exodus 34:6</strong>. Tap " +
+      "<strong>devotion</strong> — “loving devotion” in " +
+      "the BSB, steadfast love in other translations — " +
+      "open the <strong>BDB senses</strong> pill, close " +
+      "its popup with <strong>✕</strong>, then tap a " +
+      "<strong>?</strong> lesson mark. Every source is " +
+      "labeled background, never Scripture. Exit " +
+      "anytime; your place is restored.",
     start: "Start the Heavy walk",
-    total: 3,
+    total: 4,
+    place: [1, 34, 6],
     steps: {
-      1: "Step 1 of 3 — Plant a seed: tap “created” in Genesis 1:1. The panel opens full screen, verse pinned at the top — ◎ On your radar.",
-      2: "Step 2 of 3 — Root and branch stand open together under the Seed, Root, Branch, Fruit path: senses, threads, labeled sources — background, never Scripture. Seed pills break open on tap; any ? explains its part in place. The H1254 see-all pill lists every verse.",
-      3: "Step 3 of 3 — Fruit: tap ← Back to study tree, then Save to Journal at the foot of the panel. Saving roots your seed in the garden on Study.",
-      4: "Walk complete ✓ The whole plant, open and labeled. Swipe the panel left or right to step words; Close returns you to your exact place in reading. Every ? explains its part in place — the panel teaches itself. Depth (Kid, Light, Heavy) is chosen in Help or Settings; the panel itself stays quiet."
+      1: "Step 1 of 4 — Tap “devotion” in Exodus 34:6 — “loving devotion” in the BSB (H2617, chesed; steadfast love in other translations). The panel opens full screen, verse pinned — ◎ On your radar.",
+      2: "Step 2 of 4 — Open the Senses — BDB (1906) pill. BDB is the lexicon here; no Gesenius extract for H2617 stands in the bundle, so none is claimed. Labeled background, never Scripture.",
+      3: "Step 3 of 4 — Close the popup with ✕, up top on the right. Your place in the panel is kept.",
+      4: "Step 4 of 4 — Tap a ? lesson mark, small circle on the left. It explains its part right where it stands — that is the lesson.",
+      5: "Walk complete ✓ Lexicon opened, popup closed, ? lesson learned. Your ✓ Completed badge stands in How to Use. Close returns you to your exact place in reading; depth is chosen in Settings, so the panel itself stays quiet."
     }
   }
 };
 let walk = null; /* {mode, step, saved:{bookIdx, chapter, anchorVerse}} */
 function walkFinalStep() {
   return walk ? WALK_DEFS[walk.mode].total + 1 : 0;
+}
+function walkBadges() {
+  const v = store.get("walkBadges", {});
+  return (v && typeof v === "object" && !Array.isArray(v)) ? v : {};
+}
+function markWalkComplete(mode) {
+  const badges = walkBadges();
+  if (badges[mode]) return;
+  badges[mode] = true;
+  store.set("walkBadges", badges);
+  if (typeof paintHelpModes === "function") paintHelpModes();
 }
 function paintWalkCoach() {
   /* ? lesson v112: walks always show the ?. */
@@ -3217,15 +3250,10 @@ function paintWalkCoach() {
     !els.panel.classList.contains("sheet-closing");
   const def = WALK_DEFS[walk.mode];
   let text = def.steps[walk.step] || "";
-  if (walk.mode === "light" && walk.step === 4 && panelOpen) {
-    text = "Step 4 of 4 — Fruit: tap Save to Journal, pinned at the foot of the panel. Saving roots your seed in the garden on Study.";
-  }
-  if (walk.mode === "heavy" && walk.step === 3 && panelOpen) {
-    text = "Step 3 of 3 — Fruit: tap Save to Journal, pinned at the foot of the panel. Saving roots your seed in the garden on Study.";
-  }
-  if (walk.mode === "kid" && walk.step === 3 &&
+  if (walk.step >= walkFinalStep()) markWalkComplete(walk.mode);
+  if (walk.mode === "kid" && walk.step === 4 &&
       typeof listenSupported !== "undefined" && !listenSupported) {
-    text = "Step 3 of 3 — Listen is not offered on this device, so this step is just knowing where it lives: ▶ Listen between Prev and Next, above the chapter.";
+    text = "Step 4 of 4 — Listen is not offered on this device, so this step is just knowing where it lives: ▶ Listen between Prev and Next, above the chapter.";
   }
   els.walkCoachText.textContent = text;
   els.walkCoach.classList.remove("hidden");
@@ -3235,20 +3263,10 @@ function paintWalkCoach() {
   if (final) {
     action.textContent = "Finish walk — back to my place";
     action.classList.remove("hidden");
-  } else if ((walk.mode === "kid" && walk.step === 2) ||
-             (walk.mode === "heavy" && walk.step === 2)) {
-    action.textContent = walk.mode === "kid"
-      ? "I see it — next" : "I see the labels — next";
-    action.classList.remove("hidden");
-  } else if (walk.mode === "kid" && walk.step === 3 &&
+  } else if (walk.mode === "kid" && walk.step === 4 &&
              typeof listenSupported !== "undefined" &&
              !listenSupported) {
     action.textContent = "Next — finish the walk";
-    action.classList.remove("hidden");
-  } else if (((walk.mode === "light" && walk.step === 4) ||
-              (walk.mode === "heavy" && walk.step === 3)) &&
-             !panelOpen) {
-    action.textContent = "← Back to study tree";
     action.classList.remove("hidden");
   } else {
     action.classList.add("hidden");
@@ -3259,10 +3277,17 @@ function applyWalkTarget() {
   document.querySelectorAll(".word.walk-target")
     .forEach(el => el.classList.remove("walk-target"));
   if (!walk || walk.step !== 1) return;
-  if (bookIdx !== 0 || chapter !== 1) return;
+  const place = WALK_DEFS[walk.mode].place;
+  if (bookIdx !== place[0] || chapter !== place[1]) return;
+  if (walk.mode === "kid") {
+    const btn = document.querySelector(".kid-read-story-btn");
+    if (btn) btn.classList.add("walk-target");
+    return;
+  }
+  const wanted = walk.mode === "heavy" ? "devotion" : "created";
   const word = [...els.verses.querySelectorAll(
-    '.verse[data-verse="1"] .word')]
-    .find(el => el.textContent === "created");
+    '.verse[data-verse="' + place[2] + '"] .word')]
+    .find(el => el.textContent === wanted);
   if (word) word.classList.add("walk-target");
 }
 function exitWalk() {
@@ -3290,6 +3315,12 @@ function paintHelpModes() {
   if (els.walkTitle) els.walkTitle.textContent = def.title;
   if (els.walkDesc) els.walkDesc.innerHTML = def.desc;
   if (els.walkStart) els.walkStart.textContent = def.start;
+  const badges = walkBadges();
+  if (els.walkBadge) {
+    els.walkBadge.textContent = badges[diveMode]
+      ? "✓ Completed — walk it again anytime" : "";
+    els.walkBadge.classList.toggle("hidden", !badges[diveMode]);
+  }
   if (els.walkOther) {
     els.walkOther.innerHTML = "";
     ["kid", "light", "heavy"]
@@ -3300,6 +3331,7 @@ function paintHelpModes() {
         b.className = "btn";
         b.dataset.walkMode = mode;
         b.textContent = WALK_DEFS[mode].title +
+          (badges[mode] ? " ✓ Completed" : "") +
           " — switch to " +
           mode[0].toUpperCase() + mode.slice(1) + " and start";
         b.setAttribute("aria-label",
@@ -3319,7 +3351,9 @@ function startWalk(mode) {
     saved: { bookIdx, chapter, anchorVerse } };
   if (!els.panel.classList.contains("hidden")) closePanel(false);
   clearReturn();
-  goTo(0, 1, 1, { highlight: { from: 1, to: 1 } });
+  const place = WALK_DEFS[mode].place;
+  goTo(place[0], place[1], place[2],
+    { highlight: { from: place[2], to: place[2] } });
   paintWalkCoach();
   applyWalkTarget();
 }
@@ -3333,21 +3367,9 @@ function setupGuidedWalk() {
     els.walkCoachAction.addEventListener("click", () => {
       if (!walk) return;
       if (walk.step >= walkFinalStep()) { exitWalk(); return; }
-      if ((walk.mode === "kid" &&
-           (walk.step === 2 || walk.step === 3)) ||
-          (walk.mode === "heavy" && walk.step === 2)) {
+      if (walk.mode === "kid" && walk.step === 4) {
         walk.step += 1;
         paintWalkCoach();
-        /* v117: Kid step 3 stands the panel Listen
-           between Prev and Next. */
-        if (typeof paintPanelControls === "function") {
-          paintPanelControls();
-        }
-        return;
-      }
-      if ((walk.mode === "light" && walk.step === 4) ||
-          (walk.mode === "heavy" && walk.step === 3)) {
-        els.returnBtn.click();
       }
     });
   }
@@ -4154,6 +4176,9 @@ function renderChapter() {
   }
   if (typeof paintKidFindIt === "function") {
     paintKidFindIt(texts);
+  }
+  if (typeof paintKidReadStory === "function") {
+    paintKidReadStory();
   }
   applyPagination(data.chapters[chapter - 1] || []);
   paintChapterNote();
@@ -6351,6 +6376,55 @@ function speakKidCarryVerse(text, status) {
     }
   }
 }
+/* Guided walks v128: Kid Read-view story button.
+   Shows only in Kid mode where a story truly
+   matches this chapter; opens the labeled
+   retelling card in a popup. No match, no button,
+   nothing invented. */
+let kidReadStoryToken = 0;
+function paintKidReadStory() {
+  const box = els.kidReadStory;
+  if (!box) return;
+  const token = ++kidReadStoryToken;
+  box.innerHTML = "";
+  box.classList.add("hidden");
+  if (diveMode !== "kid") return;
+  const atBook = bookIdx, atChapter = chapter;
+  ensureShardData("data/kid-stories.js", "RADAR_KID_STORIES")
+    .then(stories => {
+      if (token !== kidReadStoryToken || diveMode !== "kid" ||
+          bookIdx !== atBook || chapter !== atChapter) return;
+      const match = (Array.isArray(stories) ? stories : [])
+        .find(st => (st.g || []).some(range => {
+          if (range[0] !== atBook) return false;
+          const span = range[2] - range[1] + 1;
+          if (span > 10) return atChapter === range[1];
+          return atChapter >= range[1] && atChapter <= range[2];
+        }));
+      if (!match) return;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "btn primary kid-read-story-btn";
+      btn.textContent = "Read story — " + match.t;
+      btn.setAttribute("aria-label",
+        "Read story: " + match.t +
+        ". A retelling, not Scripture.");
+      btn.addEventListener("click", () => {
+        const body = document.createElement("div");
+        body.className = "kid-read-story-body";
+        appendKidStory(body, [atBook, atChapter, anchorVerse],
+          { forceOpen: true });
+        openSeedPopup(btn, body, "Read story", null);
+        if (walk && walk.mode === "kid" && walk.step === 1) {
+          walk.step = 2;
+          paintWalkCoach();
+        }
+      });
+      box.appendChild(btn);
+      box.classList.remove("hidden");
+      if (typeof applyWalkTarget === "function") applyWalkTarget();
+    }).catch(() => {});
+}
 function paintKidStudyCards() {
   const box = $("kidStudyCards");
   if (!box) return;
@@ -6398,7 +6472,16 @@ function paintKidStudyCards() {
     dig.textContent = "Dig into “" + item.word + "” →";
     dig.setAttribute("aria-label",
       "Dig into this week's treasure word, " + item.word);
-    dig.addEventListener("click", () => openHingeDive(item));
+    dig.addEventListener("click", () => {
+      openHingeDive(item);
+      if (walk && walk.mode === "kid" && walk.step === 3) {
+        walk.step = 4;
+        paintWalkCoach();
+        if (typeof paintPanelControls === "function") {
+          paintPanelControls();
+        }
+      }
+    });
     card.append(note, dig);
     box.appendChild(card);
   }
@@ -7513,8 +7596,12 @@ function openStudy(node, origin, returnAction, mark) {
   showPanel();
   dismissHint("read"); /* tapping a word retires the Read whisper */
   if (walk && walk.step === 1 && node.type === "entry" &&
-      node.id === "created" && studyOrigin[0] === 0 &&
-      studyOrigin[1] === 1 && studyOrigin[2] === 1) {
+      ((walk.mode === "light" && node.id === "created" &&
+        studyOrigin[0] === 0 && studyOrigin[1] === 1 &&
+        studyOrigin[2] === 1) ||
+       (walk.mode === "heavy" && mark &&
+        mark.word === "devotion" && studyOrigin[0] === 1 &&
+        studyOrigin[1] === 34 && studyOrigin[2] === 6))) {
     walk.step = 2;
     paintWalkCoach();
   }
@@ -7531,7 +7618,6 @@ function branchStudy(node) {
   touchSeed(node, "dive");
   if (typeof pauseListen === "function") pauseListen("dive");
   dismissHint("dive"); /* branching retires the dive tip */
-  if (walk && walk.mode === "light" && walk.step === 3) walk.step = 4;
   studyStack.push(node);
   /* Smooth deep dive v85: a Scripture Thread change
      crossfades and resets sheet scroll (renderPanel). */
@@ -7574,10 +7660,11 @@ function paintPanelControls() {
   const listenBtn = els.panelListen;
   const pinned = panelVerseRef();
   const kidWalkListen = walk && walk.mode === "kid" &&
-    walk.step === 3;
+    walk.step === 4;
   const showListen = !!listenBtn && listenSupported &&
     !!pinned && studyStack.length > 0 &&
-    pinned[0] === bookIdx && pinned[1] === chapter &&
+    ((pinned[0] === bookIdx && pinned[1] === chapter) ||
+     kidWalkListen) &&
     (!walk || kidWalkListen);
   if (listenBtn) {
     listenBtn.classList.toggle("hidden", !showListen);
@@ -7649,12 +7736,16 @@ if (els.panelWordNext) {
 if (els.panelListen) {
   els.panelListen.addEventListener("click", () => {
     const pinned = panelVerseRef();
-    if (!pinned || pinned[0] !== bookIdx ||
-        pinned[1] !== chapter) return;
-    const from = pinned[2];
     const kidWalkDone = walk && walk.mode === "kid" &&
-      walk.step === 3;
-    if (kidWalkDone) walk.step = 4;
+      walk.step === 4;
+    if (!pinned || ((pinned[0] !== bookIdx ||
+        pinned[1] !== chapter) && !kidWalkDone)) return;
+    /* Kid walk treasure dive may pin another chapter;
+       Listen then reads the chapter under the panel
+       from the reading anchor — never a dead end. */
+    const from = (pinned[0] === bookIdx &&
+      pinned[1] === chapter) ? pinned[2] : anchorVerse;
+    if (kidWalkDone) walk.step = 5;
     closePanel(false);
     startListen(from);
     if (kidWalkDone) paintWalkCoach();
@@ -8238,6 +8329,12 @@ function addFlowNode(key, glyph, label, sub, aria, action,
   btn.addEventListener("click", () => {
     paintFlowCurrent(key);
     action();
+    if (walk && walk.mode === "light" &&
+        ((key === "root" && walk.step === 2) ||
+         (key === "branch" && walk.step === 3))) {
+      walk.step += 1;
+      paintWalkCoach();
+    }
   });
   const ask = bar.querySelector('[data-jump="ask"]');
   if (ask && key !== "ask") {
@@ -8537,8 +8634,7 @@ function renderPanel() {
       ? "Saved our family trail “" + savedTrail.name + "” ✓" +
         (taps > 1 ? " (again)" : "")
       : "Saved to Journal ✓" + (taps > 1 ? " (again)" : "");
-    if (walk && ((walk.mode === "light" && walk.step === 4) ||
-        (walk.mode === "heavy" && walk.step === 3))) {
+    if (walk && walk.mode === "light" && walk.step === 4) {
       walk.step += 1;
       paintWalkCoach();
     }
@@ -8623,14 +8719,6 @@ function renderPanel() {
   /* Mode walks v72: if drawer memory already stands
      open where the Light walk is headed, step past it —
      the reader is never told to open an open drawer. */
-  if (walk && walk.mode === "light" && walk.step === 2) {
-    const heads = [...els.panelBody.querySelectorAll(".drawer-head")];
-    const openHead = name => {
-      const h = heads.find(x => x.textContent.indexOf(name) >= 0);
-      return h && h.getAttribute("aria-expanded") === "true";
-    };
-    if (openHead("Root & Lexicon")) walk.step = 3;
-  }
   paintWalkCoach();
   paintPanelControls(); /* v85 stepping + mode pill state */
   els.panelBody.scrollTop = 0; /* sheet scrolls inside itself (v32) */
@@ -8691,7 +8779,8 @@ function markFormInPreview(parent, text, forms) {
 }
 function refJump(r) {
   dismissHint("dive"); /* branching to a verse retires the tip */
-  if (walk && walk.mode === "light" && walk.step === 3) walk.step = 4;
+  closeSeedPopup(false);
+  if (walk && walk.mode === "kid" && walk.step === 2) walk.step = 3;
   const stack = studyStack.slice(), origin = studyOrigin, sra = studyReturnAction;
   jumpToRef(r, {
     returnLabel: "study tree",
@@ -9191,6 +9280,10 @@ function appendMicroTip(parent, label, text, key) {
     }
     paintHideAll();
     dismissHint("question"); /* lesson tapped, learned */
+    if (walk && walk.mode === "heavy" && walk.step === 4) {
+      walk.step = 5;
+      paintWalkCoach();
+    }
     const qw = document.querySelector(".dive-whisper");
     if (qw) qw.remove();
     setOpen(tip.classList.contains("hidden"));
@@ -9647,7 +9740,9 @@ function appendDictionaryEntries(drawer, label, forms) {
         src.name + (src.kind === "smith"
           ? " — second voice" : "") +
           " — \u201c" + hit.key + "\u201d, shortened",
-        { freshClosed: true, popup: true, forceOpen: !!walk });
+        { freshClosed: true, popup: true,
+      forceOpen: !!walk && walk.mode !== "heavy",
+      onToggle: lexiconWalkToggle });
       dictPill.body.append(body, note);
     }).catch(() => {
       const p = document.createElement("p");
@@ -10229,6 +10324,19 @@ function ensureShardData(file, key) {
     return data;
   });
 }
+/* Guided walks v128: Heavy steps 2-3 ride the
+   lexicon pill itself — open advances, ✕ close
+   advances. Only BDB senses / Gesenius count. */
+function lexiconWalkToggle(open, key) {
+  if (!walk || walk.mode !== "heavy") return;
+  const lexicon = key === "gesenius" ||
+    String(key).indexOf("senses-") === 0;
+  if (!lexicon) return;
+  if (open && walk.step === 2) walk.step = 3;
+  else if (!open && walk.step === 3) walk.step = 4;
+  else return;
+  paintWalkCoach();
+}
 function heavyBlock(slot, label, text, note, key) {
   /* Dictionary pills v119: every Heavy background
      section — Gesenius, Thayer, ISBE, ancient
@@ -10378,7 +10486,7 @@ function appendCommentary(thread, origin) {
 
 /* Kid stories v71: story card matched by the origin
    chapter. Retelling labeled every time. */
-function appendKidStory(parent, origin) {
+function appendKidStory(parent, origin, opts) {
   if (!origin) return;
   const slot = document.createElement("div");
   slot.className = "kid-story-slot";
@@ -10389,7 +10497,8 @@ function appendKidStory(parent, origin) {
   const storyPill = seedPill(slot, "kid-story", "\u25cf",
     "Story for this chapter",
     { freshClosed: true,
-      forceOpen: !!(walk && walk.mode === "kid"),
+      forceOpen: !!(opts && opts.forceOpen) ||
+        !!(walk && walk.mode === "kid"),
       explainerKey: "story" });
   const storyBody = storyPill.body;
   ensureShardData("data/kid-stories.js", "RADAR_KID_STORIES")
@@ -10632,7 +10741,9 @@ function appendSenses(parent, numbers, opts) {
           "\u25cf",
           label + " \u00b7 " + bullets.length +
             (bullets.length === 1 ? " sense" : " senses"),
-          { freshClosed: true, popup: true, forceOpen: !!walk });
+          { freshClosed: true, popup: true,
+            forceOpen: !!walk && walk.mode !== "heavy",
+            onToggle: lexiconWalkToggle });
         sensesPill.body.appendChild(body);
       } else {
         slot.append(head, body);
@@ -11602,10 +11713,6 @@ function seeAllPills(numbers, hint, returnLabel, returnAction) {
     b.setAttribute("aria-label",
       "See every verse tagged " + num + " in STEPBible alignment");
     b.addEventListener("click", () => {
-      /* Mode walks v72: Heavy walk — into the lemma list. */
-      if (walk && walk.mode === "heavy" && walk.step === 3) {
-        walk.step = 4;
-      }
       openLemma(num, { hint, returnLabel, returnAction });
       paintWalkCoach();
     });
@@ -14476,6 +14583,15 @@ function validateBackupData(data) {
       }
     }
   }
+  if ("walkBadges" in data) {
+    const wb = data.walkBadges;
+    if (!wb || typeof wb !== "object" || Array.isArray(wb) ||
+        Object.keys(wb).some(k =>
+          !["kid", "light", "heavy"].includes(k) ||
+          typeof wb[k] !== "boolean")) {
+      return bad("walk badges");
+    }
+  }
   if ("familyTrailNameDraft" in data &&
       typeof data.familyTrailNameDraft !== "string") {
     return bad("journal drafts");
@@ -14713,7 +14829,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-streamlined-help-v127";
+const OFFLINE_CACHE = "radar-guided-walks-v128";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

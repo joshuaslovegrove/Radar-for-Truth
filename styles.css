@@ -3266,3 +3266,11 @@ html[data-easy="on"] .listen-mini-btn{min-height:64px}
 .faq-group>summary{cursor:pointer;font-weight:bold;font-size:1.08em;padding:10px 2px;min-height:48px;display:flex;align-items:center}
 .faq-group .faq-details{margin:6px 0}
 html[data-easy="on"] .help-settings-link{min-height:64px}
+
+/* Guided walks v128: Kid Read story button, walk badge. */
+.kid-read-story{display:flex;justify-content:center;margin:8px 0 2px}
+.kid-read-story.hidden{display:none}
+.kid-read-story-btn{min-height:56px;border-radius:999px;font-weight:bold;max-width:100%}
+.walk-badge{font-weight:bold;color:var(--accent);margin:8px 0}
+.walk-badge.hidden{display:none}
+html[data-easy="on"] .kid-read-story-btn{min-height:68px}

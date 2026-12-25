@@ -259,7 +259,7 @@
           only — context gives the meaning; debated roots are
           omitted or marked uncertain.</p>
       </div>
-        <p class="aa-version">Radar for Truth — Streamlined Help v127</p>
+        <p class="aa-version">Radar for Truth — Guided walks v128</p>
       </details>
     </div>
   </div>
@@ -332,6 +332,10 @@
           aria-label="Print this chapter in large print">Print chapter</button>
       </div>
       <p id="bookNote" class="note" role="status"></p>
+      <!-- Guided walks v128: Kid mode chapters with a
+           true story match carry a plain Read story
+           button up top; no match, no button. -->
+      <div id="kidReadStory" class="kid-read-story hidden"></div>
     </div>
 
     <div id="pickerPanel" class="picker-panel hidden" role="dialog" aria-label="Choose book and chapter">
@@ -761,6 +765,7 @@
           You learn the panel inside the panel: every
           <strong>?</strong> explains its part. Exit anytime;
           your place is restored.</p>
+        <p id="walkBadge" class="walk-badge hidden" role="status"></p>
         <button id="walkStart" class="btn primary try-btn" type="button">Start the Light walk</button>
         <!-- Functionality v74 (Joshua, Dec 24 2026, 12:14 PM
              visual-order catch): the explanation stands as

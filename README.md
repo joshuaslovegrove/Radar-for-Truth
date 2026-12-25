@@ -1823,8 +1823,18 @@ Library live in the household version.
     Dives & Garden, and Offline & Backups
     accordions. No new files; Download All stays
     126 files, about 25 MB.
-119. GitHub Pages live; test on a real phone
-120. Android wrapper (APK), signed, direct share
+119. Guided walks v128 (Dec 25, 2026; Joshua
+    1:26 AM). Each walk is four exact steps with
+    a Step X of 4 coach and a saved Completed
+    badge in How to Use, riding backup. Light
+    Genesis 1:1 created, Root, Branch, Save.
+    Kid Genesis 6:1 Read story, Read it in the
+    Bible, Word Treasure, Listen. Heavy Exodus
+    34:6 devotion (loving devotion, H2617), BDB
+    senses pill, popup ✕, ? mark. No new files;
+    Download All stays 126 files, about 25 MB.
+120. GitHub Pages live; test on a real phone
+121. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.
