@@ -379,7 +379,7 @@
           only — context gives the meaning; debated roots are
           omitted or marked uncertain.</p>
       </div>
-        <p class="aa-version">Radar for Truth — Journal Save pill v211</p>
+        <p class="aa-version">Radar for Truth — Journal top tightened v212</p>
       </details>
     </div>
   </div>
@@ -952,24 +952,28 @@
   <section id="view-journal" class="view hidden" hidden aria-hidden="true" inert>
     <div class="card journal-canvas">
       <h2>Journal</h2>
-      <!-- Honesty declutter v156: one quiet line at
-           the journal head; shared-device, Speak, and
-           backup detail folds one tap deeper. -->
-      <p class="note journal-privacy">Saved on this device.
-        Radar has no lock or PIN.</p>
-      <p class="note" id="journalLastBackup">Never backed up</p>
-      <details class="honesty-fold">
-        <summary>Learn more — about journal privacy</summary>
-        <p class="note">Saved on this device. Radar has no lock
-          or PIN — anyone who opens Radar on this device or in this
-          same browser can read this journal. If you tap
-          🎙 Speak, the browser's dictation may send your voice
-          to the browser maker's service to make text; Radar
-          stores no audio, and you can type instead. An exported
-          .json backup is plain readable — anyone who has it can
-          read or import it — so store it somewhere private,
-          like the journal itself.</p>
-      </details>
+      <!-- Journal top tightened v212 (Joshua, Dec 25
+           2026, ~12:27 PM screenshot): privacy and
+           backup stand on one quiet line; the full
+           shared-device, Speak, and backup truth folds
+           behind a small Learn more pill. -->
+      <div class="journal-privacy-row">
+        <p class="note journal-privacy-line">Saved on this device
+          · no lock or PIN · <span id="journalLastBackup">Never
+          backed up</span></p>
+        <details class="honesty-fold journal-privacy-fold">
+          <summary>Learn more</summary>
+          <p class="note">Saved on this device. Radar has no lock
+            or PIN — anyone who opens Radar on this device or in this
+            same browser can read this journal. If you tap
+            🎙 Speak, the browser's dictation may send your voice
+            to the browser maker's service to make text; Radar
+            stores no audio, and you can type instead. An exported
+            .json backup is plain readable — anyone who has it can
+            read or import it — so store it somewhere private,
+            like the journal itself.</p>
+        </details>
+      </div>
       <p id="journalTodayLabel" class="journal-today-label"></p>
       <div id="journalPrompt" class="journal-prompt hidden">
         <span id="journalPromptText"></span>
@@ -988,11 +992,21 @@
         <button id="journalModeCheckin" class="btn segment" type="button"
           aria-pressed="false">Check-in</button>
       </div>
-      <p id="journalRef" class="note"></p>
       <div id="checkinIntro" class="hidden">
         <ol id="checkinLines" class="checkin-lines"></ol>
       </div>
-      <label id="journalTextLabel" for="journalText"><strong>Today's note</strong></label>
+      <!-- Journal top tightened v212: the reading /
+           @verse instruction folds behind a ? beside
+           Today's note instead of standing three lines
+           tall on every visit. -->
+      <div class="journal-note-head">
+        <label id="journalTextLabel" for="journalText"><strong>Today's note</strong></label>
+        <button id="journalRefHelp" class="journal-ref-help"
+          type="button" aria-expanded="false"
+          aria-controls="journalRef"
+          aria-label="How verse references work in today's note">?</button>
+        <p id="journalRef" class="note journal-ref-note hidden"></p>
+      </div>
       <!-- Sentence starters v141: Note mode only;
            check-in rests them. -->
       <div id="journalStarters" class="sentence-starters"></div>

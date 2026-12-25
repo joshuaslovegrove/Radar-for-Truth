@@ -2840,6 +2840,24 @@ Library live in the household version.
     so the last line scrolls fully clear on Journal,
     Search, and Study. No new files; Download All
     stays 126.
+170ac. Journal top tightened v212 (Dec 25, 2026;
+    Joshua, ~12:27 PM screenshot, approved ~12:28 PM;
+    keyboard note ~12:29 PM): privacy and backup stand
+    on one quiet line — "Saved on this device · no
+    lock or PIN · Never backed up" (or last backup) —
+    with a small Learn more pill carrying the full
+    shared-device, Speak, and plain-readable .json
+    truth. The reading/@verse instruction folds behind
+    a ? beside Today's note. Sentence starters stand
+    in one smaller pill row. The Guide tab pill rests
+    while a Journal text field has keyboard focus and
+    returns on blur, so it never covers writing.
+    Opening the Journal tab no longer autofocuses the
+    note box — the keyboard rises only when the reader
+    taps the box; Read, Study, and Search were audited
+    and open without text-field focus. Note/Check-in,
+    drafts, day seeds, and pinned filters preserved.
+    No new files; Download All stays 126.
 171. GitHub Pages live; test on a real phone
 172. Android wrapper (APK), signed, direct share
 

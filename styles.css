@@ -4411,3 +4411,87 @@ html[data-easy="on"] body:has(#view-search:not(.hidden)) footer,
 html[data-easy="on"] body:has(#view-journal:not(.hidden)) footer{
   padding-bottom:120px;
 }
+
+/* Journal top tightened v212 (Joshua, Dec 25 2026,
+   ~12:27 PM screenshot): explanation stood before
+   the writing. Privacy + backup share one quiet
+   line with a small Learn more pill; the reading
+   instruction folds behind a ? beside Today's
+   note; starters stand in one smaller pill row;
+   the Guide pill rests while writing so it never
+   covers the note box. Targets stay honest:
+   48px, larger in Easy reading. */
+.journal-privacy-row{
+  display:flex; flex-wrap:wrap; align-items:center;
+  gap:4px 10px; margin:2px 0 8px;
+}
+.journal-privacy-line{flex:1 1 230px; margin:0}
+.journal-privacy-fold{flex:0 1 auto; margin:0}
+.journal-privacy-fold > summary{
+  min-height:48px; padding:8px 16px;
+  border:2px solid var(--control-border);
+  border-radius:999px; background:var(--chip);
+  color:var(--text); font-weight:bold;
+  text-decoration:none; white-space:nowrap;
+}
+.journal-privacy-fold[open]{flex:1 1 100%}
+.journal-privacy-fold[open] > summary{
+  width:max-content; max-width:100%;
+  border-color:var(--accent);
+  text-decoration:underline; text-underline-offset:4px;
+}
+html[data-easy="on"] .journal-privacy-fold > summary{
+  min-height:60px; padding:10px 20px;
+}
+.journal-note-head{
+  display:flex; flex-wrap:wrap; align-items:center;
+  gap:4px 10px; margin-top:6px;
+}
+.journal-note-head label{flex:1 1 auto}
+.journal-ref-help{
+  flex:none; width:48px; height:48px; min-width:48px;
+  min-height:48px; padding:0; border-radius:50%;
+  border:2px solid var(--control-border);
+  background:var(--chip); color:var(--text);
+  font:inherit; font-weight:bold; cursor:pointer;
+}
+.journal-ref-help:hover{border-color:var(--accent)}
+.journal-ref-help:focus-visible{
+  outline:4px solid var(--accent); outline-offset:2px;
+}
+.journal-ref-help.open{
+  border-color:var(--accent);
+  text-decoration:underline; text-underline-offset:4px;
+}
+.journal-ref-note{flex:1 1 100%; margin:2px 0 4px}
+html[data-easy="on"] .journal-ref-help{
+  width:60px; height:60px; min-width:60px; min-height:60px;
+}
+/* Starters: one row, smaller pills. The row may
+   slide sideways at large text sizes instead of
+   stacking taller; height targets stay honest. */
+#journalStarters{
+  flex-wrap:nowrap; justify-content:flex-start;
+  overflow-x:auto; overflow-y:hidden;
+  padding:2px 2px 6px; margin:4px 0 6px;
+  scrollbar-width:thin;
+}
+#journalStarters .sentence-starter-chip{
+  flex:0 0 auto; min-height:48px;
+  padding:8px 13px; font-size:.92em;
+  white-space:nowrap;
+}
+html[data-easy="on"] #journalStarters .sentence-starter-chip{
+  min-height:60px; padding:10px 16px; font-size:1em;
+}
+/* Guide pill rests while writing: sticky layout
+   space is kept (visibility, not display), so
+   nothing jumps when it returns on blur. */
+body:has(#view-journal:not(.hidden)
+    :is(textarea, input):focus)
+  #view-journal .guide-tab-pill{
+  visibility:hidden; pointer-events:none;
+}
+@media print{
+  .journal-ref-help{display:none !important}
+}

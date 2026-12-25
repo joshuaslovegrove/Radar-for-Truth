@@ -1,3 +1,14 @@
+/* Journal top tightened v212 (Joshua, Dec 25 2026,
+   ~12:27 PM screenshot): privacy + backup stand on
+   one line with a small Learn more pill carrying
+   the full truth; the reading/@verse instruction
+   folds behind a ? beside Today's note; sentence
+   starters stand in one smaller pill row; the
+   Guide tab pill rests while the note box (or any
+   Journal text field) has keyboard focus and
+   returns on blur, so it never covers writing.
+   Note/Check-in, drafts, day seeds, and pinned
+   filters preserved. */
 /* Journal Save pill row + Guide clearance v211
    (Joshua, Dec 25 2026, ~12:23 PM screenshot): Save
    stood off to the side alone. It now centers as a
@@ -3278,7 +3289,7 @@ const els = {};
  "planRestartNo","planListHeading","planJumpNext","planList",
  "doctrineLines","doctrineWords","doctrineWordDetail",
  "checkinLines","checkinIntro","journalModeNote","journalModeCheckin",
- "journalTextLabel","journalSave","studyDashboard","studySubHead",
+ "journalTextLabel","journalRefHelp","journalSave","studyDashboard","studySubHead",
  "studySubTitle","studyBackBtn",
  "checkinBridgeBtn","checkinReturnLink","journalFilterClear","readWhisper","readWhisperDismiss","readWhisperWord","readWhisperWalk","firstChapterCoach","firstChapterText","firstChapterAction","firstChapterSkip","firstChapterReplay","walkCoach","walkCoachText","walkCoachAction","walkExit","walkStart",
  "foundationsList","foundationsDetail","lemmaBody","topicsList",
@@ -5918,12 +5929,13 @@ function showView(view, keepReturn) {
   paintReadWhisper();
   if (shown === "journal") {
     renderJournal();
-    /* Seamless journal v55: one canvas, always today —
-       the writing space is ready, cursor in place. */
-    if (els.journalText) {
-      try { els.journalText.focus({ preventScroll: true }); }
-      catch (e) { els.journalText.focus(); }
-    }
+    /* Journal top tightened v212 (Joshua, Dec 25
+       2026, ~12:29 PM): no autofocus on tab open —
+       the keyboard rises only when he taps the
+       note box himself. Other tabs audited: Read,
+       Study, and Search open without focusing a
+       text field (the desktop "/" shortcut still
+       focuses Search, by keyboard intent). */
   }
   if (shown === "study") {
     /* Study seed popups v207: a named section
@@ -7742,7 +7754,8 @@ function renderChapter() {
       els.verses.appendChild(p);
     });
   }
-  els.journalRef.textContent = "Reading: " + meta.name + " " + chapter + " (entries note the chapter).";
+  els.journalRef.textContent = "Reading: " + meta.name + " " + chapter +
+    " (entries note the chapter). Tap @verse, or type @ or a reference like Rom 8:4 — saving turns it into a tappable verse link.";
   if (typeof updateDocumentTitle === "function") {
     updateDocumentTitle();
   }
@@ -18561,6 +18574,17 @@ if (els.journalText) {
     persistJournalDrafts();
   });
 }
+/* Journal top tightened v212: ? beside Today's
+   note folds the reading/@verse instruction in
+   and out; closed by default every load. */
+if (els.journalRefHelp && els.journalRef) {
+  els.journalRefHelp.addEventListener("click", () => {
+    const open = els.journalRef.classList.toggle("hidden") === false;
+    els.journalRefHelp.setAttribute("aria-expanded",
+      open ? "true" : "false");
+    els.journalRefHelp.classList.toggle("open", open);
+  });
+}
 function setJournalMode(mode) {
   if (mode !== journalMode) {
     journalDrafts[journalMode] = els.journalText.value;
@@ -21301,7 +21325,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-journal-save-pill-v211";
+const OFFLINE_CACHE = "radar-journal-top-v212";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
