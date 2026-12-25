@@ -1,3 +1,6 @@
+/* Guide chunks v194 (Meta AI audit): Quick
+   reference and the longest panel answer split
+   into short headed chunks; filter/anchors stay. */
 /* Backup prompts v193 (Meta AI audit): first
    Save asks once; then 10 entries or 7 days;
    Journal header names Never backed up. One
@@ -20236,7 +20239,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-backup-prompts-v193";
+const OFFLINE_CACHE = "radar-guide-chunks-v194";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

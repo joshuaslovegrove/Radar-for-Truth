@@ -2646,6 +2646,11 @@ Library live in the household version.
     first Save asks once, then 10 entries or
     7 days; Journal header says Never backed up.
     One shared prompt. No new files; 126 stay.
+170k. Guide chunks v194 (Dec 25, 2026; audit):
+    Quick reference split into Opening a word /
+    Root / Related verses / Save & note and more;
+    longest panel answer chunked. No screenshots.
+    No new files; Download All stays 126.
 171. GitHub Pages live; test on a real phone
 172. Android wrapper (APK), signed, direct share
 

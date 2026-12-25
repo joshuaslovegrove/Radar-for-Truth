@@ -4026,3 +4026,12 @@ html[data-easy="on"] .deep-link-hint{font-size:1em; line-height:1.6}
 .first-chapter-choices .btn{flex:1 1 30%; min-height:52px; font-weight:bold}
 html[data-easy="on"] .trust-bar{font-size:.88em; line-height:1.5}
 html[data-easy="on"] .first-chapter-choices .btn{min-height:64px}
+
+/* Guide chunks v194: short scannable sections,
+   no screenshot wall. */
+.guide-chunks{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px; margin:10px 0 16px}
+.guide-chunk{border:1px solid var(--border); border-radius:14px; padding:12px 14px; background:var(--surface2)}
+.guide-chunk h4,.guide-minihead{margin:0 0 6px; font-size:1em}
+.guide-chunk p{margin:0 0 8px; line-height:1.55}
+.guide-chunk p:last-child{margin-bottom:0}
+.guide-minihead{margin-top:14px}
