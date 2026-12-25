@@ -3822,3 +3822,113 @@ html[data-easy="on"] .guided-trail-save-note{min-height:68px}
 .met-before-btn:hover{text-decoration:underline;text-underline-offset:4px}
 .met-before .verse-peek{margin:8px 0}
 html[data-easy="on"] .met-before-btn{min-height:60px}
+
+/* Simple book picker v164 (Joshua, Dec 25 2026,
+   6:01 AM screenshot): Choose a book takes the
+   whole screen like the word panel — Read chrome
+   rests underneath, one header, jump first,
+   Continue/recent pills, Bookmarks only when one
+   exists, slim sticky All/Old/New, tighter grid
+   with lighter borders. Targets >=48px; Easy
+   reading larger. Kid plain, same screen. */
+body.picker-open{overflow:hidden}
+.picker-panel{
+  position:fixed; inset:0; z-index:80;
+  display:flex; flex-direction:column;
+  background:var(--bg); color:var(--text);
+  padding:calc(8px + env(safe-area-inset-top, 0px)) 14px
+    calc(10px + env(safe-area-inset-bottom, 0px));
+  margin:0; scroll-margin-top:0;
+}
+.picker-panel.hidden{display:none}
+.picker-head,.picker-filter-form{
+  flex:none; width:min(900px,100%); margin-inline:auto;
+}
+.picker-head{margin-top:0; margin-bottom:8px}
+.picker-head .uniform-title{outline:none}
+.picker-filter-form{margin-bottom:2px}
+.picker-filter-row input{min-height:56px; font-size:1em}
+.picker-filter-row .btn{min-height:56px; min-width:72px}
+.picker-body{
+  flex:1 1 auto; min-height:0; overflow-y:auto;
+  overscroll-behavior:contain;
+  width:min(900px,100%); margin-inline:auto;
+  padding:4px 2px 22px;
+}
+.picker-quick{
+  display:flex; flex-wrap:wrap; gap:8px;
+  margin:8px 0 4px;
+}
+.picker-quick-btn{
+  min-height:48px; border-radius:999px;
+  padding:8px 16px; font-weight:bold;
+  white-space:normal; text-align:center;
+}
+.picker-bookmarks{margin:8px 0 2px}
+.picker-bookmarks-head{min-height:48px}
+.picker-filter{
+  position:sticky; top:0; z-index:5;
+  display:flex; flex-wrap:nowrap; gap:0;
+  margin:10px 0 4px; padding:6px 0;
+  background:var(--bg);
+}
+.picker-filter .pill{
+  flex:1 1 0; min-width:0; min-height:48px;
+  padding:6px 4px; border-radius:0;
+  border:1px solid var(--control-border);
+  justify-content:center; text-align:center;
+  white-space:nowrap;
+}
+.picker-filter .pill:first-child{border-radius:999px 0 0 999px}
+.picker-filter .pill:last-child{border-radius:0 999px 999px 0}
+.picker-filter .pill + .pill{border-left:none}
+.picker-filter .pill.selected{
+  border:3px solid var(--accent);
+  text-decoration:underline; text-underline-offset:4px;
+  font-weight:bold;
+}
+.picker-group{margin:14px 2px 6px}
+.picker-grid{gap:6px}
+.picker-grid.books{
+  grid-template-columns:repeat(auto-fill,minmax(104px,1fr));
+}
+.picker-grid.books .pick-btn{
+  min-height:56px; padding:7px 9px; border-radius:10px;
+  border:1px solid var(--border);
+  background:var(--surface);
+  display:flex; flex-direction:column; justify-content:center;
+  gap:0; line-height:1.2;
+}
+.picker-grid.books .pick-btn.current{
+  border:3px solid var(--accent);
+}
+.picker-grid.chapters{
+  grid-template-columns:repeat(auto-fill,minmax(56px,1fr));
+}
+.picker-grid.chapters .pick-btn{
+  min-height:52px; border:1px solid var(--border);
+  background:var(--surface);
+}
+.picker-grid.chapters .pick-btn.current{
+  border:3px solid var(--accent);
+}
+html[data-easy="on"] .picker-filter-row input,
+html[data-easy="on"] .picker-filter-row .btn{min-height:64px}
+html[data-easy="on"] .picker-quick-btn,
+html[data-easy="on"] .picker-bookmarks-head,
+html[data-easy="on"] .picker-filter .pill{min-height:60px}
+html[data-easy="on"] .picker-grid.books{
+  grid-template-columns:repeat(auto-fill,minmax(128px,1fr));
+}
+html[data-easy="on"] .picker-grid.books .pick-btn{
+  min-height:72px; padding:10px 12px;
+}
+html[data-easy="on"] .picker-grid.chapters .pick-btn{
+  min-height:64px;
+}
+@media (max-width:380px){
+  .picker-panel{padding-left:10px; padding-right:10px}
+  .picker-grid.books{
+    grid-template-columns:repeat(auto-fill,minmax(96px,1fr));
+  }
+}

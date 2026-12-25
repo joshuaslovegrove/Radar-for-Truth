@@ -1,3 +1,14 @@
+/* Simple book picker v164 (Joshua, Dec 25
+   2026, 6:01 AM): Choose a book takes the
+   whole screen like the word panel — title
+   centered, ✕ right, Read chrome resting,
+   exact place/scroll restored on close.
+   Jump first, Continue + recent books under
+   it, Bookmarks only when one exists, slim
+   sticky All/Old/New, tighter lighter grid.
+   Recent books ride radar.recentBooks in the
+   backup, seeded current only. No new files;
+   Download All stays 126 files. */
 /* Met this word before v163 (Joshua, Dec 25
    2026, 5:43 AM): tapping a Hebrew/Greek word
    already explored in another book shows one
@@ -2820,6 +2831,41 @@ function savePlace() {
   store.set("place", { book: BOOKMETA[bookIdx].name, chapter,
     verse: anchorVerse, page: pageIndex + 1 });
 }
+/* Simple book picker v164: recent books are a
+   small true record — book + last chapter read
+   there, most recent first, six at most. No
+   record yet seeds from the current place only;
+   nothing is invented. Rides the backup under
+   radar.recentBooks, validated on import. */
+function cleanRecentBooks(value) {
+  if (!Array.isArray(value)) return [];
+  const seen = new Set();
+  const out = [];
+  for (const rec of value) {
+    if (!rec || typeof rec !== "object" ||
+        Array.isArray(rec)) continue;
+    const i = BOOKMETA.findIndex(b => b.name === rec.book);
+    if (i < 0 || seen.has(i)) continue;
+    const ch = Number(rec.chapter);
+    if (!Number.isInteger(ch) || ch < 1 ||
+        ch > BOOKMETA[i].chapters) continue;
+    seen.add(i);
+    out.push({ book: BOOKMETA[i].name, chapter: ch });
+    if (out.length >= 6) break;
+  }
+  return out;
+}
+function recentBooks() {
+  const saved = cleanRecentBooks(store.get("recentBooks", null));
+  if (saved.length) return saved;
+  return [{ book: BOOKMETA[bookIdx].name, chapter }];
+}
+function recordRecentBook() {
+  const current = { book: BOOKMETA[bookIdx].name, chapter };
+  const rest = cleanRecentBooks(store.get("recentBooks", null))
+    .filter(rec => rec.book !== current.book);
+  store.set("recentBooks", [current, ...rest].slice(0, 6));
+}
 function refText(r) {
   /* r = [bookIdx, ch, v] */
   return BOOKMETA[r[0]].name + " " + r[1] + ":" + r[2];
@@ -5455,9 +5501,26 @@ function updatePickerLabels() {
     "Now reading " + meta.name + " chapter " + chapter + " of " +
     meta.chapters + ". Tap to choose a book and chapter.");
 }
-function closePicker() {
+let pickerReturnScroll = 0;
+let pickerWasOpen = false;
+function closePicker(restorePlace) {
+  const wasOpen = pickerWasOpen ||
+    !els.pickerPanel.classList.contains("hidden");
+  pickerWasOpen = false;
   els.pickerPanel.classList.add("hidden");
+  document.body.classList.remove("picker-open");
   els.placePillBtn.setAttribute("aria-expanded", "false");
+  if (wasOpen && restorePlace !== false) {
+    /* Cancel / Continue / Escape / backdrop: the
+       reading place and scroll return exact. A
+       chosen chapter calls goTo right after and
+       lands where the reader picked instead. */
+    window.scrollTo({ top: pickerReturnScroll,
+      behavior: "auto" });
+    if (els.placePillBtn.focus) {
+      els.placePillBtn.focus({ preventScroll: true });
+    }
+  }
   /* Listen v56: choosing a chapter stops the reading via
      goTo; cancelling resumes it. Deferred a tick so a
      goTo in the same tap wins and no blip sounds. */
@@ -5466,12 +5529,22 @@ function closePicker() {
   }
 }
 function openPicker(keepScroll) {
+  const wasHidden =
+    els.pickerPanel.classList.contains("hidden");
+  if (wasHidden) {
+    pickerReturnScroll = window.scrollY || 0;
+    pickerWasOpen = true;
+  }
   document.body.classList.remove("tabs-hidden"); /* v50 */
+  document.body.classList.add("picker-open");
   if (typeof pauseListen === "function") pauseListen("picker");
   els.pickerPanel.classList.remove("hidden");
   els.placePillBtn.setAttribute("aria-expanded", "true");
-  if (!keepScroll) {
-    els.pickerPanel.scrollIntoView({ block: "start", behavior: "auto" });
+  if (!keepScroll && els.pickerBody) {
+    els.pickerBody.scrollTop = 0;
+  }
+  if (wasHidden && els.pickerTitle.focus) {
+    els.pickerTitle.focus({ preventScroll: true });
   }
 }
 /* Type-to-filter matching (v35): name or abbreviation, spaces
@@ -5563,14 +5636,98 @@ function pickButton(label, aria, isCurrent, onTap, sub) {
   return b;
 }
 function openBookPicker(keepScroll) {
+  const bodyScroll = keepScroll && els.pickerBody
+    ? els.pickerBody.scrollTop : 0;
   pickerStep = "books";
   els.pickerTitle.textContent = "Choose a book";
   els.pickerBack.classList.add("hidden");
   els.pickerBody.innerHTML = "";
   els.pickerBody.dataset.step = "books";
   els.pickerBody.dataset.form = "grid";
-  /* Testament filter pills (v33): one horizontal row that
-     scrolls sideways; selected pill carries ✓ + words. */
+  const searching = !!pickerQuery.trim();
+  if (!searching) {
+    /* Most-used first v164: Continue the chapter
+       being read, then recent books — one quiet
+       wrapping row under the jump box. */
+    const quick = document.createElement("div");
+    quick.className = "picker-quick";
+    quick.setAttribute("role", "group");
+    quick.setAttribute("aria-label",
+      "Continue or recent books");
+    const cont = document.createElement("button");
+    cont.type = "button";
+    cont.className = "btn picker-quick-btn primary";
+    cont.textContent = "Continue " +
+      BOOKMETA[bookIdx].name + " " + chapter;
+    cont.setAttribute("aria-label", "Continue reading " +
+      BOOKMETA[bookIdx].name + " chapter " + chapter +
+      " — close the picker and keep my place");
+    cont.addEventListener("click", () => closePicker());
+    quick.appendChild(cont);
+    recentBooks()
+      .filter(rec => rec.book !== BOOKMETA[bookIdx].name)
+      .slice(0, 5)
+      .forEach(rec => {
+        const i = BOOKMETA.findIndex(b => b.name === rec.book);
+        if (i < 0) return;
+        const pill = document.createElement("button");
+        pill.type = "button";
+        pill.className = "btn picker-quick-btn";
+        pill.textContent = rec.book + " " + rec.chapter;
+        pill.setAttribute("aria-label",
+          "Go to " + rec.book + " chapter " + rec.chapter +
+          ", recently read");
+        pill.addEventListener("click", () => {
+          closePicker(false);
+          planContext = null;
+          clearReturn();
+          goTo(i, rec.chapter, 1, { scrollTop: true });
+        });
+        quick.appendChild(pill);
+      });
+    els.pickerBody.appendChild(quick);
+    /* Bookmarks stand only when one exists —
+       no box announcing nothing. */
+    if (typeof bookmarks !== "undefined" && bookmarks.length) {
+      const bmWrap = document.createElement("div");
+      bmWrap.className = "picker-bookmarks";
+      const bmHead = document.createElement("button");
+      bmHead.type = "button";
+      bmHead.className = "btn picker-bookmarks-head";
+      bmHead.setAttribute("aria-expanded", "false");
+      bmHead.textContent = "▸ Bookmarks (" + bookmarks.length + ")";
+      const bmBody = document.createElement("div");
+      bmBody.className = "picker-bookmarks-body hidden";
+      bookmarks.forEach(m => {
+        const item = document.createElement("button");
+        item.type = "button";
+        item.className = "btn picker-bookmark-item";
+        const ref = BOOKMETA[m.b].name + " " + m.c + ":" + m.v;
+        item.textContent = "⚑ " + ref;
+        item.setAttribute("aria-label", "Go to bookmark " + ref);
+        item.addEventListener("click", () => {
+          closePicker(false);
+          planContext = null;
+          clearReturn();
+          goTo(m.b, m.c, m.v,
+            { highlight: { from: m.v, to: m.v } });
+        });
+        bmBody.appendChild(item);
+      });
+      bmHead.addEventListener("click", () => {
+        const open = bmBody.classList.toggle("hidden") === false;
+        bmHead.setAttribute("aria-expanded", open ? "true" : "false");
+        bmHead.textContent = (open ? "▾" : "▸") +
+          " Bookmarks (" + bookmarks.length + ")";
+      });
+      bmWrap.append(bmHead, bmBody);
+      els.pickerBody.appendChild(bmWrap);
+    }
+  }
+  /* Slim sticky segmented filter v164: All / Old /
+     New with counts, chosen = ✓ + underline +
+     thick border, never color alone. It sticks
+     under the jump box while the grid scrolls. */
   const filterRow = document.createElement("div");
   filterRow.className = "pill-row picker-filter";
   filterRow.setAttribute("role", "group");
@@ -5596,50 +5753,6 @@ function openBookPicker(keepScroll) {
       filterRow.appendChild(pill);
     });
   els.pickerBody.appendChild(filterRow);
-  /* Quiet polish v75: saved bookmarks, collapsed drawer
-     inside Choose a book — nothing permanent on the page. */
-  if (typeof bookmarks !== "undefined") {
-    const bmWrap = document.createElement("div");
-    bmWrap.className = "picker-bookmarks";
-    const bmHead = document.createElement("button");
-    bmHead.type = "button";
-    bmHead.className = "btn picker-bookmarks-head";
-    bmHead.setAttribute("aria-expanded", "false");
-    bmHead.textContent = "▸ Bookmarks (" + bookmarks.length + ")";
-    const bmBody = document.createElement("div");
-    bmBody.className = "picker-bookmarks-body hidden";
-    if (!bookmarks.length) {
-      const none = document.createElement("p");
-      none.className = "note";
-      none.textContent = "No bookmarks yet — tap a verse " +
-        "number in the reader, then ⚑ Bookmark.";
-      bmBody.appendChild(none);
-    }
-    bookmarks.forEach(m => {
-      const item = document.createElement("button");
-      item.type = "button";
-      item.className = "btn picker-bookmark-item";
-      const ref = BOOKMETA[m.b].name + " " + m.c + ":" + m.v;
-      item.textContent = "⚑ " + ref;
-      item.setAttribute("aria-label", "Go to bookmark " + ref);
-      item.addEventListener("click", () => {
-        closePicker();
-        planContext = null;
-        clearReturn();
-        goTo(m.b, m.c, m.v,
-          { highlight: { from: m.v, to: m.v } });
-      });
-      bmBody.appendChild(item);
-    });
-    bmHead.addEventListener("click", () => {
-      const open = bmBody.classList.toggle("hidden") === false;
-      bmHead.setAttribute("aria-expanded", open ? "true" : "false");
-      bmHead.textContent = (open ? "▾" : "▸") +
-        " Bookmarks (" + bookmarks.length + ")";
-    });
-    bmWrap.append(bmHead, bmBody);
-    els.pickerBody.appendChild(bmWrap);
-  }
   const matches = pickerMatches();
   els.pickerFilterStatus.textContent = pickerStatusText(matches);
   if (pickerQuery.trim() && !matches.length) {
@@ -5671,6 +5784,9 @@ function openBookPicker(keepScroll) {
     els.pickerBody.appendChild(box);
   });
   openPicker(keepScroll);
+  if (keepScroll && els.pickerBody) {
+    els.pickerBody.scrollTop = bodyScroll;
+  }
 }
 function openChapterPicker(b) {
   pickerStep = "chapters";
@@ -5691,7 +5807,7 @@ function openChapterPicker(b) {
       String(i),
       meta.name + " chapter " + i,
       b === bookIdx && i === chapter,
-      () => { closePicker(); planContext = null; clearReturn(); goTo(b, i, 1, { scrollTop: true }); }));
+      () => { closePicker(false); planContext = null; clearReturn(); goTo(b, i, 1, { scrollTop: true }); }));
   }
   els.pickerBody.appendChild(box);
   openPicker();
@@ -5706,7 +5822,10 @@ els.placePillBtn.addEventListener("click", () => {
   openBookPicker();
 });
 els.pickerBack.addEventListener("click", () => openBookPicker());
-els.pickerCancel.addEventListener("click", closePicker);
+els.pickerCancel.addEventListener("click", () => closePicker());
+els.pickerPanel.addEventListener("click", e => {
+  if (e.target === els.pickerPanel) closePicker();
+});
 /* Typing narrows the books in place (input lives outside the
    re-rendered body, so focus and caret stay put). Typing while
    chapters show returns to the book step, filtered. */
@@ -5723,7 +5842,7 @@ els.pickerFilterForm.addEventListener("submit", e => {
        range and promised Go opens the nearest place that
        stands — keep that promise, claim nothing else. */
     const ref = refProblem(parsed) ? nearestRef(parsed) : parsed;
-    closePicker();
+    closePicker(false);
     planContext = null;
     clearReturn(); /* v63: hand-picked place clears the origin */
     goTo(ref.bookIdx, ref.ch, ref.v,
@@ -5795,6 +5914,7 @@ function goTo(b, ch, verse, opts) {
   pendingLastPage = !!opts.pageLast;
   pendingPageAnchor = opts.pageLast ? null : anchorVerse;
   savePlace();
+  recordRecentBook(); /* v164: true recent books */
   showView("read");
   const token = ++renderToken;
   const meta = BOOKMETA[bookIdx];
@@ -18515,6 +18635,20 @@ function validateBackupData(data) {
       }
     }
   }
+  /* Simple book picker v164: recent books ride
+     the backup, validated like every setting. */
+  if ("recentBooks" in data) {
+    if (!Array.isArray(data.recentBooks) ||
+        data.recentBooks.length > 6 ||
+        data.recentBooks.some(rec => !plain(rec) ||
+          typeof rec.book !== "string" ||
+          !BOOKMETA.some(b => b.name === rec.book) ||
+          !intIn(rec.chapter, 1,
+            (BOOKMETA.find(b => b.name === rec.book) ||
+              { chapters: 0 }).chapters))) {
+      return bad("recent books");
+    }
+  }
   if ("captureDrafts" in data) {
     if (!plain(data.captureDrafts) ||
         Object.values(data.captureDrafts)
@@ -18805,7 +18939,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-met-before-v163";
+const OFFLINE_CACHE = "radar-simple-picker-v164";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

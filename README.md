@@ -2315,8 +2315,27 @@ Library live in the household version.
     backup (validated); dive history and saved
     trails answer for older exploring. No new
     files; Download All stays 126 files.
-155. GitHub Pages live; test on a real phone
-156. Android wrapper (APK), signed, direct share
+155. Simple book picker v164 (Dec 25, 2026;
+    Joshua, 6:01 AM). Choose a book takes the
+    whole screen — title centered, ✕ right,
+    Read chrome resting underneath, exact
+    place and scroll restored on close. Jump
+    box first; Continue current chapter and
+    recent-book pills under it (recent books
+    remembered on device, backup-validated,
+    seeded from the current place only — never
+    invented). Bookmarks stand only when at
+    least one exists. All / Old / New is one
+    slim sticky segmented row with counts
+    66 / 39 / 27; the book grid is tighter
+    with lighter borders, canonical order and
+    Old/New Testament heads kept, targets at
+    least 48px and larger in Easy reading.
+    Chapter step behavior unchanged; Kid
+    plain. No new files; Download All stays
+    126 files.
+156. GitHub Pages live; test on a real phone
+157. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.

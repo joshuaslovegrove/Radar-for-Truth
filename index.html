@@ -346,7 +346,7 @@
           only — context gives the meaning; debated roots are
           omitted or marked uncertain.</p>
       </div>
-        <p class="aa-version">Radar for Truth — Met this word before v163</p>
+        <p class="aa-version">Radar for Truth — Simple book picker v164</p>
       </details>
     </div>
   </div>
@@ -425,13 +425,13 @@
       <div id="kidReadStory" class="kid-read-story hidden"></div>
     </div>
 
-    <div id="pickerPanel" class="picker-panel hidden" role="dialog" aria-label="Choose book and chapter">
+    <div id="pickerPanel" class="picker-panel hidden" role="dialog" aria-modal="true" aria-label="Choose book and chapter">
       <div class="uniform-head picker-head">
         <span class="uniform-head-slot">
           <button id="pickerBack" class="btn uniform-back hidden" type="button"
             aria-label="Back to books">← Back</button>
         </span>
-        <h2 id="pickerTitle" class="uniform-title">Choose a book</h2>
+        <h2 id="pickerTitle" class="uniform-title" tabindex="-1">Choose a book</h2>
         <button id="pickerCancel" class="btn uniform-close" type="button"
           aria-label="Close book picker — keep my place">✕</button>
       </div>
@@ -444,7 +444,7 @@
         </div>
         <p id="pickerFilterStatus" class="note" role="status"></p>
       </form>
-      <div id="pickerBody"></div>
+      <div id="pickerBody" class="picker-body"></div>
     </div>
 
     <div class="overview-fold" id="overviewFold">
