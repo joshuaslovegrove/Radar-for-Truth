@@ -95,7 +95,7 @@ with it will anchor them. Especially in this modern world.
   verse lists, dictionary, Treasury, Heavy-mode, and Kid-story
   shards are kept once opened. A book never opened
   needs a connection the first time. The Settings menu
-  carries one "Download All for Offline" button: all 125
+  carries one "Download All for Offline" button: all 126
   files (66 books and every layer, about 25 MB) kept in one
   tap, with plain progress and a re-check that counts what
   the cache really holds. Download All asks the browser for
@@ -122,12 +122,12 @@ Library live in the household version.
    (Dec 23, 2026): 831 traced entries (489 roots, 342 names) under
    Genesis (that day's count; the Bible-wide traced layer now
    stands at 3,618 OT and 1,979 NT entries, corrected v81); with the Bible-wide traced layer (piece 3) measured
-   coverage is 83.6% of Genesis content words carrying a deep dive,
+   coverage is 83.9% of Genesis content words carrying a deep dive,
    the rest labeled not yet traced
 3. All 66 books + search + @ references — done (Dec 23, 2026):
    66 books / 1,189 chapters / 31,102 verses exact BSB, loaded book
    by book; traced layer Bible-wide (Hebrew roots OT, Greek roots NT,
-   name meanings) covering 77.8% of Old Testament and 78.6% of
+   name meanings) covering 78.3% of Old Testament and 78.9% of
    New Testament content words, the rest labeled not yet traced;
    word/phrase search
    with first mention starred, reference search, @ reference chips.
@@ -269,7 +269,7 @@ Library live in the household version.
     bundled BSB, certainty labeled where an English form
     renders several roots; hand overview cards for the
     12 anchor chapters. Coverage re-measured: deep dives on
-    78.2% of Old Testament and 78.8% of New Testament
+    78.3% of Old Testament and 78.9% of New Testament
     content words (83.7% in Genesis; basis: every content
     word token, hyphenated-compound parts counted, stop
     words excluded — stated plainly v81). The hand-traced
@@ -1257,7 +1257,7 @@ Library live in the household version.
     order current (Read, Search, Study, Journal; Help and
     Settings in the top bar), offline sentence complete,
     coverage basis stated (content-word tokens, compound
-    parts counted, stop words excluded; 78.2 OT, 78.8 NT,
+    parts counted, stop words excluded; 78.3 OT, 78.9 NT,
     83.7 Genesis), hand-traced share corrected to 5.8/5.9
     percent, the old 831 figure dated. Targets to the
     fence: CSS floor and verse numbers 44 to 48px, inline-
@@ -2030,8 +2030,8 @@ Library live in the household version.
     verified yet, so no meaning is shown and
     none is guessed. Honest why — most
     untraced words are names, places, or
-    everyday connectors; 78.2% of Old
-    Testament and 78.8% of New Testament
+    everyday connectors; 78.3% of Old
+    Testament and 78.9% of New Testament
     content words traced on the declared
     basis — a ? explainer in the left lesson
     column, and a "You can still dig" row:
@@ -2193,8 +2193,22 @@ Library live in the household version.
     refuses an empty file and range-checks inner
     references; old valid backups still pass.
     No new files; Download All stays 126 files.
-145. GitHub Pages live; test on a real phone
-145. Android wrapper (APK), signed, direct share
+145. Audit fixes stage 2 v154 (Dec 25, 2026;
+    Joshua 4:36 AM). Wording tail: README file
+    count and coverage percentages true (126
+    files; Genesis 83.9%, OT 78.3%, NT 78.9%);
+    Plain sense braces/comma-period/etc./an-
+    consonant artefacts cleaned in generation;
+    senses shorthand expanded in plain words at
+    render; seeds/place/typing absolutes
+    softened; panel verse tap and toggle raised
+    to the 48px floor. Unchecked Gesenius
+    extracts left standing, labeled not
+    proofread with unchecked references named;
+    checked set stays 0 dead references.
+    No new files; Download All stays 126 files.
+146. GitHub Pages live; test on a real phone
+147. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.

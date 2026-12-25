@@ -1,3 +1,11 @@
+/* Audit fixes stage 2 v154 (Joshua, Dec 25 2026,
+   4:36 AM): wording tail — README/coverage
+   true, Plain sense artefacts cleaned in
+   generation, senses shorthand expanded at
+   render, absolutes softened, small targets
+   raised to the 48px floor, unchecked Gesenius
+   label names unchecked references. No new
+   files; Download All stays 126 files. */
 /* Audit fixes stage 1 v153 (Joshua, Dec 25 2026,
    4:36 AM): lemma untagged passages labeled;
    storage write failures surface plainly and
@@ -112,7 +120,7 @@
    verified; this word is not verified yet, so
    no meaning is shown and none is guessed.
    Honest why (names, places, connectors;
-   78.2% OT / 78.8% NT content words traced,
+   78.3% OT / 78.9% NT content words traced,
    the v81 declared basis), a ? explainer in
    the left lesson column, and a "You can still
    dig" row: first mention, search all
@@ -5823,7 +5831,7 @@ function paintSentenceStarters() {
 const SPEAK_PRIVACY = "🎙 Speak uses the browser's " +
   "dictation, which may send your voice to the " +
   "browser maker's service to make text. Radar " +
-  "stores no audio — typing always works.";
+  "stores no audio — you can type instead.";
 function setupSpeakButton(btn, area, status) {
   if (!btn || !area) return false;
   const Recognition = window.SpeechRecognition ||
@@ -9061,7 +9069,7 @@ function seedLineText(rec) {
   const meta = SEED_STAGES.find(s => s.key === stage);
   if (diveMode === "kid") {
     return meta.glyph + " " + meta.kid + ". " +
-      "Seeds never die — come back anytime.";
+      "Time away costs nothing — come back anytime.";
   }
   const words = {
     seed: "Seed planted — dig, branch, or save and it grows.",
@@ -9070,7 +9078,7 @@ function seedLineText(rec) {
     fruiting: "Fruiting — saved, noted, and growing."
   };
   return meta.glyph + " " + words[stage] +
-    " Seeds never die; nothing is owed.";
+    " Time away costs nothing; nothing is owed.";
 }
 function paintSeedLine() {
   const line = els.panelBody &&
@@ -9226,7 +9234,7 @@ function paintSeedGarden() {
         "planted here, and it grows when you come back."
       : "Tap any word while reading and a seed is " +
         "planted here. Come back, branch, save, or " +
-        "note, and it grows — seeds never die, and " +
+        "note, and it grows — time away costs nothing, and " +
         "nothing is owed.";
     gbody.appendChild(p);
     return;
@@ -9235,7 +9243,7 @@ function paintSeedGarden() {
   note.className = "note seed-garden-note";
   note.textContent = entries.length +
     (entries.length === 1 ? " seed planted" : " seeds planted") +
-    " · tap one to dig again. Seeds never die.";
+    " · tap one to dig again. Time away costs nothing.";
   gbody.appendChild(note);
   SEED_STAGES.forEach(stage => {
     const group = entries
@@ -10906,7 +10914,11 @@ function plainSenseText(meaning, forms, strongs) {
   }
   core = core
     .replace(/^(Properly|Intensively),\s*/i, "")
-    .replace(/\betc\./g, "and so on")
+    .replace(/[{}]/g, "")
+    .replace(/,\s*\./g, ".")
+    .replace(/\betc\b\.?/g, "and so on")
+    .replace(/\bAn (?=[bcdfgjklmnpqrstvwxz])/g, "A ")
+    .replace(/\ban (?=[bcdfgjklmnpqrstvwxz])/g, "a ")
     .replace(/\bi\.e\.,?/g, "that is,")
     .replace(/\be\.g\.,?/g, "for example,")
     .replace(/\besp\./g, "especially")
@@ -10915,7 +10927,8 @@ function plainSenseText(meaning, forms, strongs) {
     .replace(/\blit\./g, "literally,")
     .replace(/\s+,/g, ",")
     .replace(/\s+/g, " ")
-    .replace(/[.;,]+$/, "").trim();
+    .replace(/\s*[.;,]+\s*$/, "").trim()
+    .replace(/,\s*\./g, ".");
   /* derivation-only glosses ("Perhaps akin to G142") say nothing
      plain — the renderings sentence carries the sense instead */
   if (/^(perhaps )?(akin to|compare|from)\b/i.test(core) ||
@@ -11503,18 +11516,19 @@ const PANEL_EXPLAINERS = {
   seed: {
     kid: "Every word you tap plants a seed. Come " +
       "back another day and it sprouts. Save it or " +
-      "write a note and it roots. Seeds never die, " +
-      "even if you are away a long time. Your " +
+      "write a note and it roots. Time away costs " +
+      "nothing, even if you are away a long time. " +
+      "Your " +
       "garden is on the Study page, below the " +
       "study cards — tap its pill to open it.",
     light: "Every dive plants a seed on this device. " +
       "Returning another day or branching sprouts " +
       "it; saving or noting roots it; saved and " +
-      "noted fruits. Seeds never die and no streak " +
-      "is kept — time away costs nothing. Your " +
-      "garden stands on Study below the study " +
-      "cards, behind its pill, and seeds ride the " +
-      "backup like everything else.",
+      "noted fruits. No streak is kept — time away " +
+      "costs nothing, and seeds ride the backup; " +
+      "clearing browser storage without a backup " +
+      "can still lose them. Your garden stands on " +
+      "Study below the study cards, behind its pill.",
     heavy: "Seed state per word (radar.seeds, " +
       "backup-carried): planted date, distinct " +
       "return days, branches, saved/noted flags. " +
@@ -11555,7 +11569,7 @@ const PANEL_EXPLAINERS = {
       "headword, or save it as a question. The " +
       "empty space is honesty, not a failure.",
     heavy: "Not yet traced on the declared basis: " +
-      "78.2% of Old Testament and 78.8% of New " +
+      "78.3% of Old Testament and 78.9% of New " +
       "Testament content-word tokens carry a " +
       "verified root (compound parts counted, " +
       "stop words excluded). No lemma, senses, " +
@@ -12475,8 +12489,10 @@ function appendHeavyLexicon(drawer, label, forms, strongs, origin) {
                   "numbering aligned to the BSB)" : "") +
               " — hold it beside BDB, not above it."
             : "Public domain lexicon; extract via Real Bible " +
-              "Translation Project (CC BY 4.0), not proofread — " +
-              "hold it beside BDB, not above it.")
+              "Translation Project (CC BY 4.0), not proofread; " +
+              "its references are unchecked and may follow " +
+              "Hebrew numbering — hold it beside BDB, " +
+              "not above it.")
           : "Public domain lexicon excerpt, shortened — " +
             "context picks the sense in each verse.",
         hebrew ? "gesenius" : "thayer");
@@ -12972,6 +12988,40 @@ function ensureSenses(num) {
     return data[num] || null;
   });
 }
+/* Audit fixes v154: senses shorthand expanded
+   in plain words at render — safe abbreviations
+   only; stem names (Qal, Piel, Hiphil kin),
+   proper names, and book abbreviations stand. */
+const SENSE_ABBREV = {
+  prob: "probably", metaph: "metaphorically",
+  orig: "originally", perh: "perhaps",
+  usu: "usually", absol: "absolutely",
+  neut: "neuter", causat: "causative",
+  intens: "intensive", abstr: "abstract",
+  pron: "pronoun", esp: "especially",
+  emph: "emphatic", fig: "figuratively",
+  lit: "literally", spec: "specifically",
+  appar: "apparently", coll: "collective",
+  cstr: "construct", mng: "meaning",
+  meton: "metonymy", intrans: "intransitive",
+  trans: "transitive", subst: "substantive",
+  onomatop: "onomatopoetic", sts: "sometimes",
+  sc: "namely", cf: "compare"
+};
+function expandSenseShorthand(text) {
+  return String(text || "")
+    .replace(/[{}]/g, "")
+    .replace(/\bq\.v\./gi, "see")
+    .replace(/\bi\.e\.,?/gi, "that is,")
+    .replace(/\be\.g\.,?/gi, "for example,")
+    .replace(/\b([A-Za-z]+)\./g, (whole, word) => {
+      const plain = SENSE_ABBREV[word.toLowerCase()];
+      if (!plain) return whole;
+      return /^[A-Z]/.test(word)
+        ? plain[0].toUpperCase() + plain.slice(1)
+        : plain;
+    });
+}
 function appendSenses(parent, numbers, opts) {
   numbers.forEach(num => {
     const slot = document.createElement("div");
@@ -13000,7 +13050,7 @@ function appendSenses(parent, numbers, opts) {
       list.className = "senses-list";
       const addBullet = b => {
         const li = document.createElement("li");
-        li.textContent = b;
+        li.textContent = expandSenseShorthand(b);
         list.appendChild(li);
       };
       /* Seed explainers v102 scroll cut: Light shows
@@ -13773,7 +13823,7 @@ function renderPlainWord(word) {
   why.textContent = "Most untraced words are names, " +
     "places, or everyday connector words. About " +
     "78 in 100 content words are traced so far " +
-    "(78.2% Old Testament, 78.8% New Testament), " +
+    "(78.3% Old Testament, 78.9% New Testament), " +
     "and the traced set grows by verification, " +
     "not by filling blanks.";
   glance.append(h, badgeRow, p, why);
@@ -17730,7 +17780,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-audit-fixes-v153";
+const OFFLINE_CACHE = "radar-audit-fixes-v154";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
