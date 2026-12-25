@@ -3260,6 +3260,18 @@ Library live in the household version.
     derive no question from unseen text.
     verify.mjs pins the counts and label strings.
     Download All stays 126.
+170bd. Kid panel Story labels v239 (Dec 25, 2026;
+    Joshua screenshot Genesis 1:1 Kid panel):
+    screenshot showed old label wording under the
+    retelling, and the honesty label stood after
+    the excerpt either way. Label now stands
+    before the retelling on the story card and in
+    retell-check, so "Not Scripture" reads first.
+    Tell and trail Think questions labeled Radar
+    question; story explainer and Read-story
+    button name shortened and cleaned from
+    Egermeier (1922). verify.mjs pins
+    label-before-excerpt order. Download All 126.
 171. GitHub Pages live; test on a real phone
 172. Android wrapper (APK), signed, direct share
 

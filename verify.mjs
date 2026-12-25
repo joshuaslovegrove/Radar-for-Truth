@@ -324,6 +324,21 @@ check("Kid honesty labels",
     ? "missing: " + kidLabelMisses.join("; ")
     : "shortened/cleaned, damaged, simplified-title, " +
       "Radar-question, and story-source labels stand");
+/* v239: honesty label stands BEFORE the retelling
+   excerpt on the story card and in retell-check, so
+   "Not Scripture" is read first (Joshua screenshot
+   Dec 25 2026, Genesis 1:1 Kid panel). */
+const cardLabelAt = appJs.indexOf(
+  'label.className = "kid-story-label"');
+const cardExcerptAt = appJs.indexOf(
+  'ex.className = "kid-story-excerpt"', cardLabelAt);
+const checkOrderAt = appJs.indexOf(
+  "retellBlock.append(retellHead, retellLabel, retellText)");
+check("Kid label before retelling",
+  cardLabelAt > 0 && cardExcerptAt > cardLabelAt &&
+    checkOrderAt > 0,
+  "story-card label precedes excerpt; retell-check " +
+  "label precedes retelling text");
 
 /* Optional verse-by-verse diff against fresh bsb.txt. */
 const bsbPath = process.argv[2];

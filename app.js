@@ -1,3 +1,15 @@
+/* Kid panel Story labels v239 (Joshua screenshot
+   Dec 25 2026 ~3:05 PM, Genesis 1:1 Kid panel):
+   screenshot showed old label wording under the
+   retelling (cache or pre-v238 copy), and hierarchy
+   was wrong either way — the honesty label stood
+   AFTER the excerpt. Label now stands before the
+   retelling on the story card and in retell-check,
+   so "Not Scripture" is read before the story.
+   Tell/trail Think questions labeled Radar
+   question; story explainer and Read-story button
+   name shortened and cleaned. verify.mjs pins
+   label-before-excerpt order. Download All 126. */
 /* Kid honesty audit v238 (Joshua pasted Meta AI
    Dec 25 2026 ~2:56 PM): all 232 Kid cards audited
    (217 shortened/cleaned openings, 15 scan-damaged
@@ -6213,7 +6225,8 @@ function renderGuidedTrailStop(box) {
   const q = document.createElement("p");
   q.className = "guided-trail-question";
   const qLabel = document.createElement("strong");
-  qLabel.textContent = kid ? "Think: " : "Question: ";
+  qLabel.textContent = kid ? "Radar question — Think: "
+    : "Question: ";
   q.append(qLabel,
     document.createTextNode(kid ? stop.kidQ : stop.q));
   card.appendChild(q);
@@ -11801,7 +11814,8 @@ function paintKidReadStory() {
       btn.textContent = "Read story — " + match.t;
       btn.setAttribute("aria-label",
         "Read story: " + match.t +
-        ". A retelling, not Scripture.");
+        ". Retelling, shortened and cleaned from " +
+        "Egermeier (1922). Not Scripture.");
       btn.addEventListener("click", () => {
         const body = document.createElement("div");
         body.className = "kid-read-story-body";
@@ -12670,7 +12684,8 @@ function buildOneGoodQuestion(node) {
   wrap.className = "one-question";
   const label = document.createElement("p");
   label.className = "one-question-label";
-  label.textContent = "One good question";
+  label.textContent = diveMode === "kid"
+    ? "Radar question — Think" : "One good question";
   const labelRow = document.createElement("div");
   labelRow.className = "plain-label-row";
   labelRow.appendChild(label);
@@ -15894,16 +15909,20 @@ const PANEL_EXPLAINERS = {
   },
   story: {
     kid: "A story about this chapter, told in " +
-      "small words. It is a retelling — the Bible " +
-      "words are in the verse. Tap Check it in " +
+      "small words. It is a retelling, shortened " +
+      "and cleaned from Egermeier (1922) — not " +
+      "Scripture. The Bible words are in the verse. " +
+      "Tap Check it in " +
       "Scripture to see both side by side, or Read " +
       "it in the Bible to hear the real words.",
     light: "Story card: Egermeier's 1922 retelling " +
-      "for this chapter, labeled a retelling, " +
-      "never Scripture.",
+      "for this chapter, shortened and cleaned, " +
+      "labeled before the story: not Scripture. " +
+      "Think and Dig-in are Radar questions.",
     heavy: "Story card: Egermeier (1922) retelling, " +
-      "labeled, with dig-in questions drawn only " +
-      "from the opening shown."
+      "shortened and cleaned, honesty label before " +
+      "the excerpt, Radar Think/Dig-in questions " +
+      "drawn only from the opening shown."
   },
   flow: {
     kid: "The path at the top: Seed is the word. " +
@@ -17153,7 +17172,7 @@ function appendKidRetellCheck(card, st) {
     : "Story title and reference from Elsie E. " +
       "Egermeier, Bible-Story Book (1922); opening too " +
       "scan-damaged to print. A retelling, not Scripture.";
-  retellBlock.append(retellHead, retellText, retellLabel);
+  retellBlock.append(retellHead, retellLabel, retellText);
 
   const scriptureBlock = document.createElement("div");
   scriptureBlock.className =
@@ -17310,6 +17329,17 @@ function appendKidStory(parent, origin, opts) {
             "Title simplified from the 1922 original.";
           card.appendChild(simp);
         }
+        /* v239: honesty label BEFORE the retelling,
+           so "Not Scripture" is read first. */
+        const label = document.createElement("p");
+        label.className = "kid-story-label";
+        label.textContent = st.x
+          ? "Retelling, shortened and cleaned from " +
+            "Egermeier (1922). Not Scripture."
+          : "Retelling title and reference from " +
+            "Egermeier (1922); opening too scan-damaged " +
+            "to print. Not Scripture.";
+        card.appendChild(label);
         if (st.x) {
           const ex = document.createElement("p");
           ex.className = "kid-story-excerpt";
@@ -17326,15 +17356,6 @@ function appendKidStory(parent, origin, opts) {
             "You can read it in the Bible below.";
           card.appendChild(ex);
         }
-        const label = document.createElement("p");
-        label.className = "kid-story-label";
-        label.textContent = st.x
-          ? "Retelling, shortened and cleaned from " +
-            "Egermeier (1922). Not Scripture."
-          : "Retelling title and reference from " +
-            "Egermeier (1922); opening too scan-damaged " +
-            "to print. Not Scripture.";
-        card.appendChild(label);
         /* Thought weaving v89: one think question per
            story — passive listening becomes digging. */
         const think = document.createElement("p");
@@ -22599,7 +22620,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-kid-honesty-v238";
+const OFFLINE_CACHE = "radar-kid-panel-labels-v239";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
