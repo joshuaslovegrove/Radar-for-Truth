@@ -3247,7 +3247,7 @@ html[data-easy="on"] .lemma-more{min-height:60px}
 }
 .seed-popup-slot{
   overflow-y:auto; padding:6px 18px 18px;
-  line-height:1.65;
+  line-height:1.65; overscroll-behavior:contain;
 }
 .seed-popup-slot .seed-pill-body{padding:2px 0 6px}
 html[data-easy="on"] .seed-popup-close{min-height:60px}
@@ -4243,11 +4243,13 @@ body:has(.storage-failure:not(.hidden)) .guide-tab-pill{
   .guide-tab-pill{display:none !important}
 }
 
-/* Study seeds v206 (Joshua, Dec 25 2026): one
-   next step, four centered seed pills, one seed
-   open in place at a time, garden last. Pills
-   48px targets, 60px Easy; open seed underlined
-   with accent border, never color alone. */
+/* Study seed popups v207 (Joshua, Dec 25 2026):
+   one next step, four centered seed pills, each
+   breaking open into the centered popup with
+   choices inside; garden last. Pills and choices
+   honest targets, larger in Easy; open or chosen
+   underlined with accent border and words, never
+   color alone. */
 .study-seeds-note{
   margin:14px 0 8px; text-align:center;
   color:var(--muted); font-size:.88em;
@@ -4282,11 +4284,45 @@ body:has(.storage-failure:not(.hidden)) .guide-tab-pill{
 }
 html[data-easy="on"] .study-seed-pill{min-height:64px}
 .study-seed-panel{margin:12px auto 4px; max-width:760px}
-.study-seed-entries{
-  display:grid; grid-template-columns:1fr 1fr; gap:12px;
+.study-popup-intro{
+  margin:10px auto 4px; text-align:center;
+  color:var(--muted); line-height:1.55;
 }
-.study-seed-entries .study-card{min-height:112px}
+.study-popup-group{
+  margin:18px 0 8px; text-align:center;
+  font-size:1em; line-height:1.35;
+}
+.study-popup-choices{
+  display:flex; flex-direction:column;
+  align-items:center; gap:10px;
+}
+.study-popup-choice{
+  width:min(100%,460px); min-height:56px;
+  padding:10px 18px; border-radius:999px;
+  border:2px solid var(--control-border);
+  background:var(--chip); color:var(--text);
+  font:inherit; cursor:pointer; text-align:center;
+  display:flex; flex-direction:column; align-items:center;
+  justify-content:center; gap:2px; line-height:1.4;
+  overflow-wrap:anywhere;
+}
+.study-popup-choice strong{font-size:1em}
+.study-popup-choice span{color:var(--muted); font-size:.88em}
+.study-popup-choice .study-popup-state{
+  color:var(--text); font-weight:bold; font-size:.84em;
+}
+.study-popup-choice:hover{border-color:var(--accent)}
+.study-popup-choice:focus-visible{
+  outline:4px solid var(--accent); outline-offset:2px;
+}
+.study-popup-choice.selected{
+  border-color:var(--accent); background:var(--surface);
+}
+.study-popup-choice.selected strong{
+  text-decoration:underline; text-underline-offset:4px;
+}
+html[data-easy="on"] .study-popup-choice{min-height:64px}
 @media (max-width:560px){
-  .study-seed-entries{grid-template-columns:1fr}
   .study-seed-pill{flex-basis:150px}
+  .study-popup-choice{width:100%}
 }

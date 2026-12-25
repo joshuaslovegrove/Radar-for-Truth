@@ -379,7 +379,7 @@
           only — context gives the meaning; debated roots are
           omitted or marked uncertain.</p>
       </div>
-        <p class="aa-version">Radar for Truth — Study seeds v206</p>
+        <p class="aa-version">Radar for Truth — Study seed popups v207</p>
       </details>
     </div>
   </div>
@@ -656,38 +656,40 @@
       <div id="savedReturn" class="saved-return hidden">
         <button id="savedReturnBtn" class="btn saved-return-btn" type="button"></button>
       </div>
-      <!-- Study seeds v206 (Joshua, Dec 25 2026,
-           ~11:51 AM: "There's a lot of scrolling in
-           Study screen"): next step first, then four
-           centered seed pills — Trails, Doctrine,
-           Topics & Foundations, Plans. A seed breaks
-           open in place, one at a time; its section
-           stands inside the panel below the pills.
-           Pickup and the garden rest after the seeds,
-           garden last. No content lost: descriptions,
-           editorial line, and progress ride the pills
-           and entry cards. -->
+      <!-- Study seed popups v207 (Joshua, Dec 25
+           2026, ~11:56 AM: "I think the pilled popup
+           system could work here in Study. Each popup
+           would have choices within"): next step
+           first, then four centered seed pills —
+           Trails, Doctrine, Topics & Foundations,
+           Plans. A seed breaks open into the centered
+           popup with choices inside; choosing opens
+           that exact section or item in the panel
+           below the pills. Close returns to the seed,
+           Study untouched underneath. Pickup and the
+           garden rest after the seeds, garden last. -->
       <p class="study-seeds-note">Radar selection · Scripture quoted exactly.</p>
       <div class="study-seeds" role="group" aria-label="Study sections">
-        <button class="study-seed-pill" type="button" data-study-seed="trails"
-          aria-expanded="false" aria-controls="studySeedPanel-trails">
+        <button class="study-seed-pill" type="button" data-study-seed="trails" aria-haspopup="dialog"
+          aria-expanded="false" aria-controls="seedPopup">
           <strong>Trails</strong>
           <span>Walk a theme, stop by stop.</span>
           <span class="study-card-progress" data-study-progress="trails"></span>
         </button>
-        <button class="study-seed-pill" type="button" data-study-seed="doctrine"
-          aria-expanded="false" aria-controls="studySeedPanel-doctrine">
+        <button class="study-seed-pill" type="button" data-study-seed="doctrine" aria-haspopup="dialog"
+          aria-expanded="false" aria-controls="seedPopup">
           <strong>Doctrine</strong>
           <span>Five core truths, twenty hinge words.</span>
           <span class="study-card-progress" data-study-progress="doctrine"></span>
         </button>
-        <button class="study-seed-pill" type="button" data-study-seed="topics-foundations"
-          aria-expanded="false" aria-controls="studySeedPanel-topics-foundations">
+        <button class="study-seed-pill" type="button" data-study-seed="topics-foundations" aria-haspopup="dialog"
+          aria-expanded="false" aria-controls="seedPopup">
           <strong>Topics &amp; Foundations</strong>
           <span>Twelve topics · ten worksheets.</span>
+          <span class="study-card-progress" data-study-progress="topics-foundations"></span>
         </button>
-        <button class="study-seed-pill" type="button" data-study-seed="plans"
-          aria-expanded="false" aria-controls="studySeedPanel-plans">
+        <button class="study-seed-pill" type="button" data-study-seed="plans" aria-haspopup="dialog"
+          aria-expanded="false" aria-controls="seedPopup">
           <strong>Plans</strong>
           <span>Whole Bible at your own pace.</span>
           <span class="study-card-progress" data-study-progress="plans"></span>
@@ -695,22 +697,7 @@
       </div>
       <div class="study-seed-panel hidden" id="studySeedPanel-trails"></div>
       <div class="study-seed-panel hidden" id="studySeedPanel-doctrine"></div>
-      <div class="study-seed-panel hidden" id="studySeedPanel-topics-foundations">
-        <div class="study-seed-entries">
-          <button class="study-card" type="button" data-study-open="topics">
-            <strong>Topics</strong>
-            <span>Twelve everyday questions answered with Scripture.</span>
-            <span class="study-card-editorial">Radar selection · Scripture quoted exactly.</span>
-            <span class="study-card-progress" data-study-progress="topics"></span>
-          </button>
-          <button class="study-card" type="button" data-study-open="foundations">
-            <strong>Personal Foundations</strong>
-            <span>Ten fill-in-the-blank Scripture studies.</span>
-            <span class="study-card-editorial">Radar selection · Scripture quoted exactly.</span>
-            <span class="study-card-progress" data-study-progress="foundations"></span>
-          </button>
-        </div>
-      </div>
+      <div class="study-seed-panel hidden" id="studySeedPanel-topics-foundations"></div>
       <div class="study-seed-panel hidden" id="studySeedPanel-plans"></div>
       <div id="pickupCard" class="pickup-card hidden">
         <p class="pickup-head">Pick up where you left off</p>
@@ -1118,7 +1105,7 @@
           <p>Tap <strong>▶ Listen</strong> to hear the chapter. Tap a verse number to start there.</p>
           <p>Search a word, phrase, reference, or Strong's number like H2617.</p></section>
         <section class="guide-chunk"><h4>Study &amp; Settings</h4>
-          <p>Study opens with one next step, then four seed pills — Trails, Doctrine, Topics &amp; Foundations, and Plans. Tap a seed and it breaks open in place, one at a time; your saved-words garden rests last.</p>
+          <p>Study opens with one next step, then four seed pills — Trails, Doctrine, Topics &amp; Foundations, and Plans. Tap a seed and it breaks open into a popup with choices inside. Some choices open one preview popup — trail stops, plan detail, topic verses — and Close returns to the first popup; direct choices stay direct. Pick one and that section opens. Your saved-words garden rests last.</p>
           <p>Radar selection · Scripture quoted exactly. Settings holds display, offline download, backup, and sources.</p></section>
       </div>
       <h3 id="guide-shortcuts">Keyboard shortcuts</h3>

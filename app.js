@@ -1,17 +1,23 @@
-/* Study seeds v206 (Joshua, Dec 25 2026,
-   ~11:51 AM: "There's a lot of scrolling in
-   Study screen"): one next-step card, then four
-   centered seed pills — Trails, Doctrine,
-   Topics & Foundations, Plans. A seed breaks
-   open in place below the pills, one at a time;
-   the section itself stands inside its panel
-   (moved there at setup, never duplicated).
-   Topics & Foundations first shows its two entry
-   cards. Back to Study folds the seed; deep
-   links and bridges open the same seed in place.
-   Pickup rests after the seeds, garden last,
-   Guide tab pill rests while a seed stands open.
-   Kid cards, progress, and check-in preserved. */
+/* Study seed popups v207 (Joshua, Dec 25 2026,
+   ~11:56 AM: "I think the pilled popup system
+   could work here in Study. Each popup would
+   have choices within"): the four Study seed
+   pills break open into the same centered popup
+   as panel seeds, choices inside — trail list,
+   Doctrine lines / hinge words / check-in,
+   Topics and Foundations entries, plan lengths
+   with progress. Choosing opens that exact
+   section or item in place below the pills;
+   Close, swipe, backdrop, or Escape returns to
+   the seed with Study underneath untouched.
+   Deep links and bridges still open their named
+   section directly. Kid cards, Guide pill, and
+   honest progress preserved. Choice pills open
+   one nested preview popup only where it helps
+   (trail stops, plan detail, topic/worksheet
+   entries); direct choices stay direct, never a
+   popup maze, and Close returns to the parent
+   popup exact. */
 /* Guide tab pills v205 (Joshua, Dec 25 2026,
    ~11:45 AM screenshot): Study / Search / Journal
    Guide links stand as centered hollow pills docked
@@ -4542,20 +4548,32 @@ const STUDY_LABELS = { plans: "Reading Plans",
   foundations: "Personal Foundations", topics: "Topics",
   trails: "Guided Trails" };
 let studyOpenSection = null;
-/* Study seeds v206: seed -> sections it holds. */
+/* Study seeds: seed -> sections it holds. */
 const STUDY_SEED_OF = { trails: "trails",
   doctrine: "doctrine", topics: "topics-foundations",
   foundations: "topics-foundations", plans: "plans" };
-const STUDY_SEED_SECTION = { trails: "trails",
-  doctrine: "doctrine", plans: "plans" };
+const STUDY_SEED_TITLES = {
+  trails: "Trails — choose a trail",
+  doctrine: "Doctrine — choose where to start",
+  "topics-foundations": "Topics & Foundations — choose one",
+  plans: "Plans — choose a pace"
+};
 let studyOpenSeed = null;
+let studyPopupSeed = null;
+let studyPopupChoosing = false;
+let studyPopupScrollY = 0;
+let studyPopupPrevOverflow = null;
 function paintStudySeeds() {
   document.querySelectorAll("[data-study-seed]")
     .forEach(pill => {
-      const open = pill.dataset.studySeed === studyOpenSeed;
+      const seed = pill.dataset.studySeed;
+      const popupOpen = seed === studyPopupSeed;
+      const sectionOpen = seed === studyOpenSeed;
       pill.setAttribute("aria-expanded",
-        open ? "true" : "false");
-      pill.classList.toggle("open", open);
+        popupOpen ? "true" : "false");
+      if (sectionOpen) pill.setAttribute("aria-current", "true");
+      else pill.removeAttribute("aria-current");
+      pill.classList.toggle("open", popupOpen || sectionOpen);
     });
   ["trails", "doctrine", "topics-foundations", "plans"]
     .forEach(seed => {
@@ -4563,17 +4581,534 @@ function paintStudySeeds() {
       if (panel) panel.classList.toggle("hidden",
         seed !== studyOpenSeed);
     });
-  /* Guide tab pill v205 rests while a seed stands
-     open, as it rested in a study section. */
+  /* Guide tab pill v205 rests while a chosen section
+     stands open; the popup itself changes nothing
+     underneath, Guide pill included. */
   const guide = document.querySelector(
     "#studyDashboard .guide-tab-pill");
   if (guide) guide.classList.toggle("hidden",
     !!studyOpenSeed);
 }
+function studyPopupChoice(title, detail, state, action, selected, opts) {
+  opts = opts || {};
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "study-popup-choice" +
+    (selected ? " selected" : "");
+  const strong = document.createElement("strong");
+  strong.textContent = (selected ? "✓ " : "") + title;
+  btn.appendChild(strong);
+  if (detail) {
+    const span = document.createElement("span");
+    span.textContent = detail;
+    btn.appendChild(span);
+  }
+  if (state) {
+    const small = document.createElement("span");
+    small.className = "study-popup-state";
+    small.textContent = state;
+    btn.appendChild(small);
+  }
+  btn.setAttribute("aria-label",
+    [title, detail, state].filter(Boolean).join(". ") + ".");
+  if (selected) btn.setAttribute("aria-current", "true");
+  if (opts.preview) {
+    btn.setAttribute("aria-haspopup", "dialog");
+    btn.setAttribute("aria-controls", "seedPopup");
+    btn.setAttribute("aria-expanded", "false");
+    btn.addEventListener("click", () => action(btn));
+  } else {
+    btn.addEventListener("click", () => {
+      studyPopupChoosing = true;
+      closeAllSeedPopups(false);
+      action();
+    });
+  }
+  return btn;
+}
+function studyPopupGroup(body, label) {
+  const h = document.createElement("h3");
+  h.className = "study-popup-group";
+  h.textContent = label;
+  body.appendChild(h);
+  const list = document.createElement("div");
+  list.className = "study-popup-choices";
+  list.setAttribute("role", "group");
+  list.setAttribute("aria-label", label);
+  body.appendChild(list);
+  return list;
+}
+function focusStudyTarget(el) {
+  if (!el) return;
+  el.scrollIntoView({ block: "start", behavior: "auto" });
+  if (!el.hasAttribute("tabindex")) {
+    el.setAttribute("tabindex", "-1");
+  }
+  try { el.focus({ preventScroll: true }); }
+  catch (e) { el.focus(); }
+}
+function openNestedStudyPopup(head, body, label) {
+  head.setAttribute("aria-expanded", "true");
+  const opened = openSeedPopup(head, body, label, () => {
+    head.setAttribute("aria-expanded", "false");
+  }, { nested: true });
+  if (!opened) head.setAttribute("aria-expanded", "false");
+  return opened;
+}
+function studyPreviewBody(introText) {
+  const body = document.createElement("div");
+  body.className = "study-seed-popup-body study-preview-body";
+  const intro = document.createElement("p");
+  intro.className = "study-popup-intro";
+  intro.textContent = introText;
+  body.appendChild(intro);
+  return body;
+}
+function openTrailChoice(trail, stopIdx) {
+  const all = guidedTrailProgress();
+  const rec = guidedTrailRecord(all, trail);
+  const stop = stopIdx == null
+    ? (rec.finished ? trail.stops.length - 1 : rec.stop)
+    : stopIdx;
+  guidedTrailOpen = { id: trail.id, stop };
+  rec.stop = stop;
+  saveGuidedTrailProgress(all);
+  openStudySection("trails");
+  focusStudyTarget($("guidedTrails"));
+}
+function buildTrailPreview(trail, rec, kid) {
+  const state = rec && rec.finished
+    ? "Walked ✓ — walk it again anytime."
+    : rec && (rec.visited.length || rec.stop > 0)
+      ? "Resume at stop " + (rec.stop + 1) + " of " +
+        trail.stops.length + " — nothing owed."
+      : trail.stops.length + " stops — begin anytime.";
+  const body = studyPreviewBody(trail.sub + " " + state);
+  const start = studyPopupGroup(body, "Start here");
+  start.appendChild(studyPopupChoice(
+    rec && rec.finished ? "Walk it again"
+      : rec && (rec.visited.length || rec.stop > 0)
+        ? "Resume at stop " + (rec.stop + 1)
+        : "Begin at stop 1",
+    trail.stops[rec && !rec.finished ? rec.stop : 0].title,
+    guidedTrailRefText(
+      trail.stops[rec && !rec.finished ? rec.stop : 0]),
+    () => openTrailChoice(trail),
+    false));
+  const stops = studyPopupGroup(body, "Stops preview");
+  trail.stops.forEach((stop, i) => {
+    const visited = !!(rec && rec.visited.includes(i));
+    const now = !!(rec && !rec.finished && rec.stop === i);
+    stops.appendChild(studyPopupChoice(
+      (now ? "◎ " : visited ? "● " : "○ ") +
+        "Stop " + (i + 1) + " — " + stop.title,
+      kid ? stop.kidQ : stop.q,
+      guidedTrailRefText(stop) + " · word: " + stop.word +
+        (now ? " · now" : visited ? " · visited" : " · ahead"),
+      () => openTrailChoice(trail, i),
+      now));
+  });
+  return body;
+}
+function buildTopicPreview(topic) {
+  const body = studyPreviewBody(topic.intro +
+    (topic.hinge
+      ? " Hinge word: " + topic.hinge.word +
+        " (" + topic.hinge.orig + ") — " + topic.hinge.note + "."
+      : ""));
+  const start = studyPopupGroup(body, "Start here");
+  start.appendChild(studyPopupChoice(
+    "Open " + topic.name,
+    "Every verse with its why line, in Study.",
+    topic.verses.length + " verses · exact BSB",
+    () => {
+      openStudySection("topics");
+      if (topicOpeners[topic.id]) topicOpeners[topic.id](true, true);
+      focusStudyTarget($("topic-" + topic.id));
+    },
+    foldIsOpen("foldTopics", topic.id, false)));
+  const verses = studyPopupGroup(body, "Verse entries");
+  topic.verses.forEach((ref, i) => {
+    verses.appendChild(studyPopupChoice(
+      doctrineRefLabel(ref),
+      ref.why,
+      ref.context ? "Context note inside" : "Exact BSB inside",
+      () => {
+        openStudySection("topics");
+        if (topicOpeners[topic.id]) {
+          topicOpeners[topic.id](true, false);
+        }
+        const wrap = $("topic-" + topic.id);
+        const card = wrap
+          ? wrap.querySelectorAll(".topic-verse")[i] : null;
+        focusStudyTarget(card || wrap);
+      },
+      false));
+  });
+  return body;
+}
+function buildWorksheetPreview(ws, doneCount) {
+  const total = ws.questions.length;
+  const body = studyPreviewBody(ws.point + " " +
+    (doneCount === total
+      ? "Complete ✓ — finished work stays checked."
+      : doneCount + " of " + total +
+        " done. Grace with setbacks."));
+  const start = studyPopupGroup(body, "Start here");
+  start.appendChild(studyPopupChoice(
+    doneCount ? "Continue worksheet " + ws.n
+      : "Begin worksheet " + ws.n,
+    ws.title,
+    doneCount + " of " + total + " done",
+    () => {
+      openStudySection("foundations");
+      openWorksheet(ws.id);
+    },
+    foundationsOpenId === ws.id));
+  const prompts = studyPopupGroup(body, "First prompts");
+  ws.questions.slice(0, 4).forEach((q, i) => {
+    prompts.appendChild(studyPopupChoice(
+      "Question " + (i + 1),
+      q.prompt,
+      q.ref ? foundationsRefLabel(q.ref) : "Write it plain",
+      () => {
+        openStudySection("foundations");
+        openWorksheet(ws.id);
+      },
+      false));
+  });
+  if (total > 4) {
+    const note = document.createElement("p");
+    note.className = "study-popup-intro";
+    note.textContent = "And " + (total - 4) +
+      " more questions inside the worksheet.";
+    body.appendChild(note);
+  }
+  return body;
+}
+function choosePlanLength(def, viewSchedule) {
+  planState.active = def.days;
+  planRecord(def.days);
+  savePlans();
+  if (els.planRestartConfirm) {
+    els.planRestartConfirm.classList.add("hidden");
+  }
+  if (els.planStartStatus) els.planStartStatus.textContent = "";
+  openStudySection("plans");
+  if (viewSchedule) {
+    const foldBtn = $("planScheduleFold");
+    const foldBody = $("planScheduleBody");
+    if (foldBtn && foldBody &&
+        foldBody.classList.contains("hidden")) {
+      foldBtn.click();
+    }
+    focusStudyTarget(foldBtn || $("planAllCard"));
+  } else {
+    focusStudyTarget($("planNextCard"));
+  }
+}
+function buildPlanPreview(def) {
+  const rec = planState.plans[def.days];
+  const doneCount = rec && Array.isArray(rec.done)
+    ? new Set(rec.done).size : 0;
+  const inUse = def.days === planState.active;
+  const nextDay = rec ? nextUndoneDay(rec, def.days) : 1;
+  const nextText = nextDay === null
+    ? "All portions checked off — Genesis 1 through Revelation 22."
+    : "Next portion: Day " + nextDay + " — " +
+      portionLabel(planPortion(def.days, nextDay)) + ".";
+  const body = studyPreviewBody(
+    def.days + " days, " + def.pace +
+    ", through all 1,189 chapters. " + nextText +
+    (rec ? " Started " + prettyDate(rec.start) + "." : ""));
+  const start = studyPopupGroup(body, "Plan detail");
+  start.appendChild(studyPopupChoice(
+    inUse ? "Open this plan"
+      : "Use this plan and open it",
+    nextText,
+    doneCount + " of " + def.days + " portions done ✓" +
+      (inUse ? " · in use" : ""),
+    () => choosePlanLength(def, false),
+    inUse));
+  start.appendChild(studyPopupChoice(
+    inUse ? "View full schedule"
+      : "Use this plan and view schedule",
+    "Every portion, finished ones checked off ✓.",
+    def.days + " portions",
+    () => choosePlanLength(def, true),
+    false));
+  return body;
+}
+function buildStudyPopupBody(seed) {
+  const body = document.createElement("div");
+  body.className = "study-seed-popup-body";
+  const intro = document.createElement("p");
+  intro.className = "study-popup-intro";
+  body.appendChild(intro);
+  const kid = diveMode === "kid";
+
+  if (seed === "trails") {
+    intro.textContent = kid
+      ? "Pick a trail. A verse, a word, and a question at every stop."
+      : "Pick a trail — verse, word, question at every stop. " +
+        "Leave anytime and resume where you left; nothing is owed.";
+    const progress = guidedTrailProgress();
+    const done = GUIDED_TRAILS.filter(t =>
+      progress[t.id] && progress[t.id].finished).length;
+    const started = GUIDED_TRAILS.filter(t =>
+      progress[t.id] && !progress[t.id].finished &&
+      ((progress[t.id].visited || []).length ||
+       progress[t.id].stop > 0)).length;
+    const list = studyPopupGroup(body, "Guided Trails");
+    list.appendChild(studyPopupChoice(
+      "All trails",
+      "See the whole list in Study.",
+      done || started
+        ? done + " of " + GUIDED_TRAILS.length + " walked" +
+          (started ? " · " + started + " in progress" : "")
+        : GUIDED_TRAILS.length + " trails — begin with any stop",
+      () => {
+        guidedTrailOpen = null;
+        openStudySection("trails");
+        focusStudyTarget($("guidedTrails"));
+      },
+      !guidedTrailOpen && studyOpenSection === "trails"));
+    GUIDED_TRAILS.forEach(trail => {
+      const rec = progress[trail.id];
+      const state = rec && rec.finished
+        ? "Walked ✓ · " + trail.stops.length +
+          " stops — walk it again anytime"
+        : rec && (rec.visited.length || rec.stop > 0)
+          ? "Resume at stop " + (rec.stop + 1) + " of " +
+            trail.stops.length + " — nothing owed"
+          : trail.stops.length + " stops — begin anytime";
+      list.appendChild(studyPopupChoice(
+        trail.name, trail.sub, state + " · tap for stops preview",
+        btn => openNestedStudyPopup(btn,
+          buildTrailPreview(trail, rec, kid),
+          trail.name + " — stops preview"),
+        !!guidedTrailOpen && guidedTrailOpen.id === trail.id,
+        { preview: true }));
+    });
+    return body;
+  }
+
+  if (seed === "doctrine") {
+    intro.textContent =
+      "Five core truths and the twenty words they rest on. " +
+      "Radar selection · Scripture quoted exactly.";
+    const start = studyPopupGroup(body, "Start here");
+    start.appendChild(studyPopupChoice(
+      "Today's check-in",
+      "Grace, no streaks — it lives in your Journal.",
+      "Daily check-in",
+      () => { if (els.checkinBridgeBtn) els.checkinBridgeBtn.click(); },
+      false));
+    const today = todaysHingeWord();
+    if (today) {
+      start.appendChild(studyPopupChoice(
+        "Today's hinge word — " + today.word,
+        today.def,
+        hingeWords().length + " hinge words in all",
+        () => {
+          openStudySection("doctrine");
+          openDoctrineWord(today.word, true, false);
+        },
+        doctrineOpenWord === today.word));
+    }
+    start.appendChild(studyPopupChoice(
+      "Browse all " + hingeWords().length + " hinge words",
+      "Definition first, root, first mention, anchors.",
+      "Words doctrine hangs on",
+      () => {
+        openStudySection("doctrine");
+        ensureDoctrineWordsOpen();
+        focusStudyTarget($("doctrineWordsFold"));
+      },
+      false));
+    const lines = studyPopupGroup(body, "The five lines");
+    if (DOCTRINE.lines.length) {
+      DOCTRINE.lines.forEach((item, i) => {
+        const anchors = (item.anchors || [])
+          .map(ref => doctrineRefLabel(ref)).join(" · ");
+        lines.appendChild(studyPopupChoice(
+          (i + 1) + ". " + item.line,
+          item.explain,
+          anchors ? "Anchors: " + anchors : "",
+          () => {
+            openStudySection("doctrine");
+            focusStudyTarget($("doctrine-line-" + (i + 1)));
+          },
+          false));
+      });
+    } else {
+      lines.appendChild(studyPopupChoice(
+        "Follow the Doctrine",
+        "Open the Doctrine section in Study.", "",
+        () => {
+          openStudySection("doctrine");
+          focusStudyTarget($("study-section-doctrine"));
+        }, studyOpenSection === "doctrine"));
+    }
+    return body;
+  }
+
+  if (seed === "topics-foundations") {
+    intro.textContent =
+      "Twelve topics and ten worksheets. " +
+      "Radar selection · Scripture quoted exactly.";
+    const topics = studyPopupGroup(body, "Topics");
+    topics.appendChild(studyPopupChoice(
+      "All Topics",
+      "Twelve everyday questions answered with Scripture.",
+      TOPICS.length + " topics to explore",
+      () => {
+        openStudySection("topics");
+        focusStudyTarget($("topicsList"));
+      },
+      studyOpenSection === "topics"));
+    TOPICS.forEach(topic => {
+      const open = foldIsOpen("foldTopics", topic.id, false);
+      topics.appendChild(studyPopupChoice(
+        topic.name,
+        topic.intro,
+        topic.verses.length + " verses" +
+          (topic.hinge ? " · hinge word: " + topic.hinge.word : "") +
+          (open ? " · open now" : "") + " · tap for verse entries",
+        btn => openNestedStudyPopup(btn,
+          buildTopicPreview(topic),
+          topic.name + " — verse entries"),
+        open, { preview: true }));
+    });
+    const foundations = studyPopupGroup(body, "Personal Foundations");
+    const progress = foundationsProgress();
+    let complete = 0, questions = 0;
+    FOUNDATIONS.forEach(ws => {
+      const rec = progress[ws.id];
+      const doneCount = rec ? wsDoneCount(ws, { q: rec.q || {} }) : 0;
+      questions += doneCount;
+      if (ws.questions.length && doneCount === ws.questions.length) {
+        complete += 1;
+      }
+    });
+    foundations.appendChild(studyPopupChoice(
+      "All Personal Foundations",
+      "Ten fill-in-the-blank Scripture studies.",
+      complete || questions
+        ? complete + " of " + FOUNDATIONS.length +
+          " studies complete · " + questions +
+          (questions === 1 ? " question" : " questions") + " done ✓"
+        : FOUNDATIONS.length + " studies — begin with the first",
+      () => {
+        openStudySection("foundations");
+        focusStudyTarget($("foundationsList"));
+      },
+      studyOpenSection === "foundations" && !foundationsOpenId));
+    FOUNDATIONS.forEach(ws => {
+      const rec = progress[ws.id];
+      const doneCount = rec ? wsDoneCount(ws, { q: rec.q || {} }) : 0;
+      const total = ws.questions.length;
+      foundations.appendChild(studyPopupChoice(
+        ws.n + ". " + ws.title,
+        ws.point,
+        (doneCount === total
+          ? "Complete ✓ · " + doneCount + " of " + total + " done"
+          : doneCount + " of " + total + " done") +
+          " · tap for worksheet preview",
+        btn => openNestedStudyPopup(btn,
+          buildWorksheetPreview(ws, doneCount),
+          ws.n + ". " + ws.title + " — preview"),
+        foundationsOpenId === ws.id, { preview: true }));
+    });
+    return body;
+  }
+
+  /* Plans */
+  intro.textContent =
+    "Whole Bible at your own pace. No streaks or guilt — " +
+    "missed days lose nothing.";
+  const activeDef = PLAN_DEFS.find(d => d.days === planState.active) ||
+    PLAN_DEFS[2];
+  const activeRec = planState.plans[activeDef.days];
+  const activeDone = activeRec && Array.isArray(activeRec.done)
+    ? new Set(activeRec.done).size : 0;
+  const nextDay = activeRec
+    ? nextUndoneDay(activeRec, activeDef.days) : 1;
+  const start = studyPopupGroup(body, "Keep going");
+  start.appendChild(studyPopupChoice(
+    nextDay === null
+      ? "✓ Plan finished — " + activeDef.name
+      : "Next portion — Day " + nextDay + " of " + activeDef.days,
+    nextDay === null
+      ? "Genesis 1 through Revelation 22, checked off."
+      : portionLabel(planPortion(activeDef.days, nextDay)),
+    activeDone + " of " + activeDef.days + " portions read ✓",
+    () => {
+      openStudySection("plans");
+      focusStudyTarget($("planNextCard"));
+    },
+    studyOpenSection === "plans"));
+  const lengths = studyPopupGroup(body, "Choose a plan length");
+  PLAN_DEFS.forEach(def => {
+    const rec = planState.plans[def.days];
+    const doneCount = rec && Array.isArray(rec.done)
+      ? new Set(rec.done).size : 0;
+    const inUse = def.days === planState.active;
+    lengths.appendChild(studyPopupChoice(
+      def.name,
+      def.days + " days, " + def.pace + ".",
+      (rec ? doneCount + " of " + def.days + " portions done ✓"
+           : "Not started yet") +
+        (inUse ? " · in use" : "") + " · tap for plan detail",
+      btn => openNestedStudyPopup(btn,
+        buildPlanPreview(def),
+        def.name + " — plan detail"),
+      inUse, { preview: true }));
+  });
+  return body;
+}
+function openStudySeedPopup(seed, pill) {
+  /* No repaint underneath: popup choices read current
+     progress directly; pill progress already paints
+     when Study or a section renders. */
+  const body = buildStudyPopupBody(seed);
+  studyPopupSeed = seed;
+  studyPopupChoosing = false;
+  studyPopupScrollY = window.scrollY || 0;
+  studyPopupPrevOverflow = {
+    html: document.documentElement.style.overflow,
+    body: document.body.style.overflow
+  };
+  document.documentElement.style.overflow = "hidden";
+  document.body.style.overflow = "hidden";
+  paintStudySeeds();
+  openSeedPopup(pill, body, STUDY_SEED_TITLES[seed] || "Study", () => {
+    if (studyPopupPrevOverflow) {
+      document.documentElement.style.overflow =
+        studyPopupPrevOverflow.html;
+      document.body.style.overflow =
+        studyPopupPrevOverflow.body;
+      studyPopupPrevOverflow = null;
+    }
+    const choosing = studyPopupChoosing;
+    studyPopupSeed = null;
+    studyPopupChoosing = false;
+    paintStudySeeds();
+    /* Dismissing returns to the exact Study place:
+       no scroll, no re-render underneath. Choosing
+       is the one road that travels on purpose. */
+    if (!choosing &&
+        Math.abs((window.scrollY || 0) - studyPopupScrollY) > 1) {
+      window.scrollTo({ top: studyPopupScrollY, behavior: "auto" });
+    }
+  });
+}
 function setupStudySeeds() {
   /* Move each section inside its seed panel once;
-     the same node, handlers, and state — in place,
-     never a copy. */
+     the same node, handlers, and state — a chosen
+     section stands in place, never a copy. The
+     seed tap itself opens the popup, not the
+     section, so Study keeps its place. */
   STUDY_SECTIONS.forEach(id => {
     const sec = $("study-section-" + id);
     const panel = $("studySeedPanel-" + STUDY_SEED_OF[id]);
@@ -4583,32 +5118,10 @@ function setupStudySeeds() {
   });
   document.querySelectorAll("[data-study-seed]")
     .forEach(pill => {
+      pill.setAttribute("aria-haspopup", "dialog");
+      pill.setAttribute("aria-controls", "seedPopup");
       pill.addEventListener("click", () => {
-        const seed = pill.dataset.studySeed;
-        if (seed === studyOpenSeed) {
-          showStudyDashboard();
-          pill.focus({ preventScroll: true });
-          return;
-        }
-        const section = STUDY_SEED_SECTION[seed];
-        if (section) { openStudySection(section); return; }
-        /* Topics & Foundations: entry cards first. */
-        studyOpenSeed = seed;
-        studyOpenSection = null;
-        if (els.studyDashboard) {
-          els.studyDashboard.classList.remove("hidden");
-        }
-        if (els.studySubHead) {
-          els.studySubHead.classList.add("hidden");
-        }
-        STUDY_SECTIONS.forEach(id => {
-          const sec = $("study-section-" + id);
-          if (sec) sec.classList.add("hidden");
-        });
-        paintStudySeeds();
-        if (typeof paintStudyCardProgress === "function") {
-          paintStudyCardProgress();
-        }
+        openStudySeedPopup(pill.dataset.studySeed, pill);
       });
     });
   paintStudySeeds();
@@ -4640,10 +5153,10 @@ function showStudyDashboard() {
 function openStudySection(id) {
   studyOpenSection = id;
   studyOpenSeed = STUDY_SEED_OF[id] || null;
-  /* In place v206: dashboard, next step, and seed
-     pills stay; the section breaks open inside its
-     seed panel, one seed at a time. Back to Study
-     folds it. Deep links land the same way. */
+  /* In place: dashboard, next step, and seed pills
+     stay; the chosen section stands inside its seed
+     panel, one seed at a time. Back to Study folds
+     it. Deep links land the same way, directly. */
   if (els.studyDashboard) els.studyDashboard.classList.remove("hidden");
   const panel = $("studySeedPanel-" + studyOpenSeed);
   const sec = $("study-section-" + id);
@@ -5395,10 +5908,11 @@ function showView(view, keepReturn) {
     }
   }
   if (shown === "study") {
-    /* Study seeds v206: a named section (bridge, Back
-       bar, entry card, deep link) breaks open inside
-       its seed panel; the plain Study tab lands on
-       the next step and folded seed pills. */
+    /* Study seed popups v207: a named section
+       (bridge, Back bar, deep link) opens directly
+       inside its seed panel; the plain Study tab
+       lands on the next step and seed pills, each
+       pill opening its choices popup. */
     if (studySection) openStudySection(studySection);
     else showStudyDashboard();
   }
@@ -5659,8 +6173,14 @@ function makeDrawer(parent, layer, label, legacyLayers, explainerKey) {
    The pill body itself moves into the popup (live
    handlers keep working) and moves back on close,
    hidden — the panel underneath never scrolls or
-   re-renders, so the reader's place is exact. */
+   re-renders, so the reader's place is exact.
+   Study v207 adds one nested level only: a parent
+   popup and its preview. Close, swipe, backdrop,
+   or Escape closes the top level and returns to
+   the parent exact — title, body, scroll, focus.
+   No third level ever opens. */
 let seedPopupState = null;
+let seedPopupStack = [];
 function ensureSeedPopup() {
   let overlay = document.getElementById("seedPopup");
   if (overlay) return overlay;
@@ -5671,6 +6191,7 @@ function ensureSeedPopup() {
   card.className = "seed-popup-card";
   card.setAttribute("role", "dialog");
   card.setAttribute("aria-modal", "true");
+  card.setAttribute("aria-labelledby", "seedPopupTitle");
   const headRow = document.createElement("div");
   headRow.className = "seed-popup-head uniform-head";
   const handle = document.createElement("div");
@@ -5678,6 +6199,7 @@ function ensureSeedPopup() {
   handle.setAttribute("aria-hidden", "true");
   const title = document.createElement("p");
   title.className = "seed-popup-title";
+  title.id = "seedPopupTitle";
   const closeBtn = document.createElement("button");
   closeBtn.type = "button";
   closeBtn.className = "seed-popup-close uniform-close";
@@ -5712,43 +6234,104 @@ function ensureSeedPopup() {
     if (dy > 56) closeSeedPopup();
   }, { passive: true });
   document.addEventListener("keydown", e => {
-    if (e.key === "Escape" && seedPopupState) {
+    if (!seedPopupState) return;
+    if (e.key === "Escape") {
       e.stopPropagation();
       closeSeedPopup();
+      return;
+    }
+    /* Modal means modal: Tab cycles inside the popup
+       until Close, swipe, backdrop, or Escape. */
+    if (e.key === "Tab") {
+      const focusable = [...card.querySelectorAll(
+        'button, [href], input, select, textarea, ' +
+        '[tabindex]:not([tabindex="-1"])')]
+        .filter(el => !el.disabled &&
+          !el.classList.contains("hidden") &&
+          el.offsetParent !== null);
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey &&
+          document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
     }
   }, true);
   return overlay;
 }
-function openSeedPopup(head, body, label, onClose) {
-  if (seedPopupState) closeSeedPopup(false);
+function paintSeedPopupHead() {
+  const overlay = document.getElementById("seedPopup");
+  if (!overlay || !seedPopupState) return;
+  overlay.querySelector(".seed-popup-title").textContent =
+    seedPopupState.label;
+  const card = overlay.querySelector(".seed-popup-card");
+  card.setAttribute("aria-label", seedPopupState.label);
+  overlay.querySelector(".seed-popup-close").setAttribute(
+    "aria-label", seedPopupStack.length > 1
+      ? "Close this preview and return to the previous popup"
+      : "Close this popup and return to the seed");
+}
+function openSeedPopup(head, body, label, onClose, opts) {
+  opts = opts || {};
+  if (seedPopupState && !opts.nested) {
+    closeAllSeedPopups(false);
+  }
+  if (opts.nested && seedPopupStack.length >= 2) {
+    return false; /* one nested level, never a maze */
+  }
   const overlay = ensureSeedPopup();
   const card = overlay.querySelector(".seed-popup-card");
   const slot = overlay.querySelector(".seed-popup-slot");
-  overlay.querySelector(".seed-popup-title").textContent = label;
-  card.setAttribute("aria-label", label);
-  seedPopupState = {
-    head, body, onClose,
-    homeParent: body.parentNode,
-    homeNext: body.nextSibling
+  const parent = seedPopupState;
+  if (parent) {
+    parent.slotScrollTop = slot.scrollTop;
+    parent.body.classList.add("hidden");
+  } else {
+    /* A detached popup body (Study choices) has no
+       home to return to; never let old choices
+       accumulate in the shared slot. */
+    slot.replaceChildren();
+  }
+  const st = {
+    head, body, label, onClose,
+    homeParent: body.parentNode === slot ? null : body.parentNode,
+    homeNext: body.parentNode === slot ? null : body.nextSibling,
+    slotScrollTop: 0
   };
+  seedPopupStack.push(st);
+  seedPopupState = st;
   body.classList.remove("hidden");
   slot.appendChild(body);
   slot.scrollTop = 0;
   overlay.classList.remove("hidden");
+  paintSeedPopupHead();
   if (!reducedMotion() && typeof card.animate === "function") {
     card.animate([
       { opacity: 0, transform: "scale(0.96) translateY(10px)" },
       { opacity: 1, transform: "scale(1) translateY(0)" }
     ], { duration: 220, easing: "ease-out" });
   }
-  overlay.querySelector(".seed-popup-close").focus();
+  try {
+    overlay.querySelector(".seed-popup-close")
+      .focus({ preventScroll: true });
+  } catch (e) {
+    overlay.querySelector(".seed-popup-close").focus();
+  }
+  return true;
 }
 function closeSeedPopup(refocus) {
   if (!seedPopupState) return;
-  const st = seedPopupState;
-  seedPopupState = null;
+  const st = seedPopupStack.pop();
+  seedPopupState = seedPopupStack.length
+    ? seedPopupStack[seedPopupStack.length - 1] : null;
   const overlay = document.getElementById("seedPopup");
-  if (overlay) overlay.classList.add("hidden");
+  const slot = overlay
+    ? overlay.querySelector(".seed-popup-slot") : null;
   st.body.classList.add("hidden");
   if (st.homeParent) {
     if (st.homeNext && st.homeNext.parentNode === st.homeParent) {
@@ -5756,10 +6339,31 @@ function closeSeedPopup(refocus) {
     } else {
       st.homeParent.appendChild(st.body);
     }
+  } else if (st.body.parentNode) {
+    st.body.remove();
+  }
+  if (seedPopupState) {
+    /* Nested close returns to the parent popup exact:
+       same body, same title, same slot scroll. */
+    seedPopupState.body.classList.remove("hidden");
+    if (slot) slot.scrollTop = seedPopupState.slotScrollTop || 0;
+    paintSeedPopupHead();
+  } else if (overlay) {
+    overlay.classList.add("hidden");
   }
   if (st.onClose) st.onClose();
   if (refocus !== false && st.head &&
-      document.contains(st.head)) st.head.focus();
+      document.contains(st.head)) {
+    try { st.head.focus({ preventScroll: true }); }
+    catch (e) { st.head.focus(); }
+  }
+}
+function closeAllSeedPopups(refocus) {
+  while (seedPopupState) closeSeedPopup(false);
+  if (refocus && refocus.focus && document.contains(refocus)) {
+    try { refocus.focus({ preventScroll: true }); }
+    catch (e) { refocus.focus(); }
+  }
 }
 /* Heavy expand all v130: lexicon + commentary
    pills can stand inline open in one continuous
@@ -11610,6 +12214,11 @@ function paintStudyCardProgress() {
           " in progress — resume anytime" : "")
       : GUIDED_TRAILS.length +
         " trails — begin with any stop");
+    set("topics-foundations", topics + " topics \u00b7 " +
+      (complete || questions
+        ? complete + " of " + FOUNDATIONS.length +
+          " foundations complete"
+        : FOUNDATIONS.length + " foundations"));
     set("foundations", complete || questions
       ? complete + " of " + FOUNDATIONS.length +
         " studies complete \u00b7 " + questions +
@@ -20635,7 +21244,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-study-seeds-v206";
+const OFFLINE_CACHE = "radar-study-seed-popups-v207";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

@@ -2768,6 +2768,30 @@ Library live in the household version.
     editorial line ride the pills. Targets 48px,
     60px Easy, aria-expanded on every seed. No new
     files; Download All stays 126.
+170x. Study seed popups v207 (Dec 25, 2026; Joshua,
+    ~11:56 AM): the four Study seed pills break open
+    into the same centered popup as panel seeds, each
+    with choices inside — the trail list with resume
+    state, Doctrine check-in / hinge words / five
+    lines, every Topic and Foundations worksheet
+    with progress, and plan lengths with portions
+    done. Choosing opens that exact section or item
+    in place below the pills; Close, swipe down,
+    backdrop, or Escape returns to the seed with
+    Study underneath unscrolled and unrendered.
+    Choice pills open one nested preview popup
+    only where a preview or confirm helps — trail
+    stops, plan detail, topic verse entries,
+    worksheet prompts — while direct choices stay
+    direct. No popup maze: one nested level max,
+    and closing it returns to the parent popup
+    exact, title, scroll, and focus included.
+    Deep links and bridges still open their named
+    section directly; Kid cards, the Guide tab pill,
+    and honest progress preserved. Dialog is modal
+    with labelled title and Tab kept inside; targets
+    56px, 64px Easy. No new files; Download All
+    stays 126.
 171. GitHub Pages live; test on a real phone
 172. Android wrapper (APK), signed, direct share
 
