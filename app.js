@@ -1,3 +1,9 @@
+/* Discoverability v185 (Joshua, Dec 25 2026,
+   ~7:12 AM): searcher-language title/meta,
+   OG/Twitter preview, honest JSON-LD,
+   robots/sitemap. Crawler files are not app
+   files; Download All stays 126. OFFLINE_CACHE
+   realigned v180 -> v185 with sw.js. */
 /* Copy/Journal filter v184 (Joshua, Dec 25
    2026, ~7:06 AM): Copy with roots (traced
    only, labeled), chapter-note .txt export,
@@ -20012,7 +20018,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-why-meaning-v180";
+const OFFLINE_CACHE = "radar-discoverability-v185";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

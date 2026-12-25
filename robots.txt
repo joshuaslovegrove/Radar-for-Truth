@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+# Radar for Truth is one app page; verse and word
+# deep links (?book=John&chapter=3&verse=16,
+# ?strongs=H2617) open in that same page.
+Sitemap: https://joshuaslovegrove.github.io/Radar-for-Truth/sitemap.xml

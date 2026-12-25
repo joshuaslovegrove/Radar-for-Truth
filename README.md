@@ -1,8 +1,15 @@
 # Radar for Truth
 
-A BSB Bible reader built to make a person dig.
-Solo study edition — standalone, data on the device,
-no account, no ads, no tracking, no cost.
+**Free BSB Bible study — tap any word to see its
+Hebrew or Greek root.**
+Live: https://joshuaslovegrove.github.io/Radar-for-Truth/
+
+All 66 books in large print, honest labels on every
+layer, a journal that lives on your device.
+No account, no ads, no tracking, no cost.
+Works offline; verse and word links open right
+at the verse (try `?book=John&chapter=3&verse=16`
+or `?strongs=H2617`).
 
 Design law: **complex underneath and simple for a reader.**
 
@@ -2572,6 +2579,14 @@ Library live in the household version.
     account), plain confirmation, share
     fallback. Kid simple. No new files;
     Download All stays 126.
+170b. Discoverability v185 (Dec 25, 2026;
+    Joshua): searcher-language title/meta,
+    OG/Twitter preview with app icon, honest
+    JSON-LD (free, no ratings), robots.txt +
+    sitemap.xml (one app page; deep links open
+    in it), manifest/README visitor lines.
+    Crawler files are not app files; Download
+    All stays 126. OFFLINE_CACHE realigned.
 171. GitHub Pages live; test on a real phone
 172. Android wrapper (APK), signed, direct share
 

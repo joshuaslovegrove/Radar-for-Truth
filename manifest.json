@@ -1,7 +1,7 @@
 {
   "name": "Radar for Truth",
   "short_name": "Radar",
-  "description": "A BSB Bible reader built to make a person dig. Solo study edition.",
+  "description": "Free BSB Bible study: tap any word to see its Hebrew or Greek root. Large print, no account, no ads, works offline.",
   "id": "./",
   "start_url": "index.html",
   "scope": "./",
