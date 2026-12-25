@@ -3084,6 +3084,19 @@ Library live in the household version.
     swipe, or Escape consumes the dive's history
     entries exactly; exact scroll and focus return
     stand. No new files; Download All stays 126.
+170as. Untraced words plain v228 (Dec 25, 2026;
+    Joshua ~2:07 PM): sampled OT/NT/Kid prefix and
+    small words — panel stands honest with Listen,
+    First mention, Search occurrences, Save as a
+    question, Request/report, Fruit, and Save to
+    Journal; no empty panel, no guessed root. OT
+    small words now say on the surface that they
+    often ride as a Hebrew prefix (be-/ha-/ve-);
+    NT small words are named connectors without a
+    prefix claim; Kid hears it in small words. A
+    failed word-index load answers plainly with a
+    Try again road instead of loading forever. No
+    new files; Download All stays 126.
 171. GitHub Pages live; test on a real phone
 172. Android wrapper (APK), signed, direct share
 

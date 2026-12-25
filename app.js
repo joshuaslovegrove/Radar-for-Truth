@@ -1,3 +1,18 @@
+/* Untraced words plain v228 (Joshua Dec 25 2026
+   ~2:07 PM): no empty panel, no spinner forever,
+   no guessed root. Sampled OT/NT/Kid prefix and
+   small words (In/the/and/was): panel already
+   stood honest with Listen, First mention,
+   Search occurrences, Save as a question,
+   Request/report, Fruit, Save to Journal. Gaps
+   fixed: OT small words now say on the surface
+   that they often ride as a Hebrew prefix
+   (be-/ha-/ve-), NT small words named connectors
+   without a prefix claim, Kid hears the same in
+   small words, and a failed word-index load
+   answers plainly with a Try again road instead
+   of "Loading…" forever. No new files; Download
+   All stays 126. */
 /* Panel dismissal / layered back v227 (Joshua
    Dec 25 2026 ~2:06 PM): tap another word,
    outside, back, Escape predictable; back closes
@@ -2281,6 +2296,7 @@ function chapterBlocks(meta) {
   return book ? (book[chapter - 1] || null) : null;
 }
 let wordIndex = null;
+let wordIndexFailed = false;
 function ensureWordIndex() {
   if (wordIndex) return Promise.resolve();
   return loadShard("data/wordindex.js").then(() => {
@@ -2291,7 +2307,8 @@ function ensureWordIndex() {
     }
     shardRetry.delete("data/wordindex.js");
     wordIndex = idx;
-  });
+    wordIndexFailed = false;
+  }).catch(err => { wordIndexFailed = true; throw err; });
 }
 
 /* ---------- state ---------- */
@@ -13164,7 +13181,7 @@ function openStudy(node, origin, returnAction, mark) {
     walk.step = 2;
     paintWalkCoach();
   }
-  ensureWordIndex().then(() => { if (studyStack.length) renderPanel(); }).catch(() => {});
+  ensureWordIndex().then(() => { if (studyStack.length) renderPanel(); }).catch(() => { if (studyStack.length) renderPanel(); });
 }
 function branchStudy(node) {
   classroomNoteDive(); /* v134 */
@@ -17981,11 +17998,44 @@ function renderPlainWord(word) {
      signal in the BSB text), the first-mention
      road where the word index honestly holds
      one, then the chapter story card. */
+  /* Untraced v228: small connector words say why
+     they stand untraced, on the surface. OT: often
+     a Hebrew prefix on the next word. NT: a small
+     connector — no prefix claim made. */
+  const smallWord = ["in","the","and","of","to","a",
+    "an","for","with","by","on","at","from","was","is"]
+    .includes(base(word));
+  const originTestament = studyOrigin &&
+    BOOKMETA[studyOrigin[0]]
+    ? BOOKMETA[studyOrigin[0]].testament : "";
+  let smallNote = null;
+  if (smallWord && originTestament === "OT") {
+    smallNote = document.createElement("p");
+    smallNote.className = "note untraced-small-note";
+    smallNote.textContent = diveMode === "kid"
+      ? "Little words like this often stick onto " +
+        "the next Hebrew word, like a handle. That " +
+        "is why this one has no root of its own here."
+      : "In Hebrew, small words like this often " +
+        "ride as a prefix on the next word \u2014 " +
+        "be- (in), ha- (the), ve- (and). Untraced " +
+        "here never means absent from the Hebrew.";
+  } else if (smallWord && originTestament === "NT") {
+    smallNote = document.createElement("p");
+    smallNote.className = "note untraced-small-note";
+    smallNote.textContent = diveMode === "kid"
+      ? "This is a little joining word. We have " +
+        "not traced it yet, so we will not guess."
+      : "This is a small connector word. Its " +
+        "Greek root has not been verified in this " +
+        "app yet, so no meaning is shown.";
+  }
   if (diveMode === "kid") {
     p.className = "meaning kid-grown-up";
     const glance = document.createElement("div");
     glance.className = "word-glance";
     glance.append(h, p);
+    if (smallNote) glance.appendChild(smallNote);
     const kidReqStatus = document.createElement("p");
     kidReqStatus.className = "note";
     kidReqStatus.setAttribute("role", "status");
@@ -18015,6 +18065,7 @@ function renderPlainWord(word) {
      the glance surface keeps one calm meaning
      line and the dig row. */
   glance.append(h, badgeRow, p);
+  if (smallNote) glance.appendChild(smallNote);
   els.panelBody.appendChild(glance);
   const wi = wordIndex && wordIndex[base(word)];
   /* Untraced clarity v144: "You can still dig" —
@@ -18118,6 +18169,20 @@ function renderPlainWord(word) {
       "appears only inside hyphenated words, or not in the Bible text. " +
       "A word inside a hyphenated compound is not counted as a mention.";
     els.panelBody.appendChild(note);
+  } else if (wordIndexFailed) {
+    const note = document.createElement("p");
+    note.className = "note";
+    note.textContent = "The word index could not load, " +
+      "so first mention and occurrence search pause " +
+      "here. Listen, Save as a question, and " +
+      "Request / report still stand.";
+    const retry = chipButton("Try again — load word index",
+      "Try loading the word index again",
+      () => ensureWordIndex()
+        .then(() => { if (studyStack.length) renderPanel(); })
+        .catch(() => { if (studyStack.length) renderPanel(); }),
+      "chip untraced-dig-chip");
+    els.panelBody.append(note, retry);
   } else {
     const note = document.createElement("p");
     note.className = "note";
@@ -22187,7 +22252,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-layered-back-v227";
+const OFFLINE_CACHE = "radar-untraced-plain-v228";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
