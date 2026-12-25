@@ -340,6 +340,22 @@ check("Kid label before retelling",
   "story-card label precedes excerpt; retell-check " +
   "label precedes retelling text");
 
+/* v240: Top pill docks in flow between panel body
+   and footer — never floating over text or buttons
+   (Joshua screenshot Dec 25, 2026, Kid Story). */
+const idxHtml = readFileSync("index.html", "utf8");
+const stylesCss = readFileSync("styles.css", "utf8");
+const topBtnAt = idxHtml.indexOf('id="panelTopBtn"');
+const panelFootAt = idxHtml.indexOf('id="panelFoot"');
+const panelBodyAt = idxHtml.indexOf('id="panelBody"');
+check("Top pill docked, not floating",
+  panelBodyAt > 0 && topBtnAt > panelBodyAt &&
+    panelFootAt > topBtnAt &&
+    stylesCss.includes(".panel-top-return{\n  position:static") &&
+    !appJs.includes("positionPanelTopBtn"),
+  "Top pill row stands between panel body and " +
+  "footer; position static; no float positioning");
+
 /* Optional verse-by-verse diff against fresh bsb.txt. */
 const bsbPath = process.argv[2];
 if (bsbPath) {

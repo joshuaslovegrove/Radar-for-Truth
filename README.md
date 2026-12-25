@@ -3272,6 +3272,17 @@ Library live in the household version.
     button name shortened and cleaned from
     Egermeier (1922). verify.mjs pins
     label-before-excerpt order. Download All 126.
+170be. Top pill dock v240 (Dec 25, 2026; Joshua
+    screenshot Genesis 1:1 Kid Story): the floating
+    Top chip covered the Radar question Think text.
+    It now docks in its own row between the
+    scrolling panel body and the pinned footer,
+    right-aligned in the 760px measure, clear of
+    words and buttons in Kid, Guided, and
+    Reference; panel safe-area padding stands
+    below the footer. Float-positioning code
+    removed; verify.mjs pins dock order and static
+    position. Download All stays 126.
 171. GitHub Pages live; test on a real phone
 172. Android wrapper (APK), signed, direct share
 

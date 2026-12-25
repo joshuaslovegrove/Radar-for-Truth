@@ -1,3 +1,11 @@
+/* Top pill dock v240 (Joshua screenshot Dec 25,
+   2026 ~3:07 PM, Genesis 1:1 Kid Story): the
+   floating Top chip covered the Think question
+   text. It docks in its own row between panel
+   body and footer (index.html/styles.css), so
+   no mode's words or buttons sit under it; the
+   old float-positioning code is gone. Download
+   All stays 126. */
 /* Kid panel Story labels v239 (Joshua screenshot
    Dec 25 2026 ~3:05 PM, Genesis 1:1 Kid panel):
    screenshot showed old label wording under the
@@ -10612,16 +10620,9 @@ function paintFlowFromScroll() {
   }
   if (best) paintFlowCurrent(best);
 }
-/* One save v201: the Top chip floats above the
-   pinned footer, however tall it wraps \u2014 never
-   over Save, Share, Copy Link, or Compare. */
-function positionPanelTopBtn() {
-  const topBtn = $("panelTopBtn");
-  if (!topBtn) return;
-  const footH = els.panelFoot
-    ? els.panelFoot.offsetHeight : 0;
-  topBtn.style.bottom = (footH + 18) + "px";
-}
+/* Top pill dock v240: the chip stands in flow
+   above the pinned footer — nothing to position,
+   nothing covered. */
 (function wirePanelScroll() {
   if (!els.panelBody) return;
   const topBtn = $("panelTopBtn");
@@ -10634,7 +10635,6 @@ function positionPanelTopBtn() {
         !els.panel.classList.contains("hidden") &&
         els.panelBody.scrollTop > 600;
       topBtn.classList.toggle("hidden", !show);
-      if (show) positionPanelTopBtn();
     }
   };
   els.panelBody.addEventListener("scroll", () => {
@@ -14737,7 +14737,6 @@ function renderPanel() {
     if (alreadySaved && !notePending) {
       saveStatus.textContent =
         "Already saved to Journal \u2713";
-      positionPanelTopBtn();
       return;
     }
     let savedTrail = null;
@@ -14771,7 +14770,6 @@ function renderPanel() {
       }
       if (!saveOk) {
         saveStatus.textContent = storageFailText();
-        positionPanelTopBtn();
         return;
       }
       wordSaved = true;
@@ -14790,7 +14788,6 @@ function renderPanel() {
            in the box for one more tap. */
         saveStatus.textContent = storageFailText() +
           " Your note is still in the box.";
-        positionPanelTopBtn();
         return;
       }
     }
@@ -14818,7 +14815,6 @@ function renderPanel() {
       saveStatus.textContent =
         "Tagged \u2713 \u2014 word already saved." + tagText;
     }
-    positionPanelTopBtn();
     if (node.type === "entry" && node.id === "created") {
       firstChapterAdvance(3);
     }
@@ -14832,7 +14828,6 @@ function renderPanel() {
     classroomUnlock("fruit",
       "\u25ce Save & note opened \u2014 Fruit: you saved a word.",
       { exploredFruit: true });
-    positionPanelTopBtn();
   });
   /* Seed explainers v102: Save pins to the sheet foot */
   saveBtn.classList.add("save-journal-btn");
@@ -15024,7 +15019,6 @@ function renderPanel() {
      the reader is never told to open an open drawer. */
   paintWalkCoach();
   paintPanelControls(); /* v85 stepping + mode pill state */
-  positionPanelTopBtn(); /* v201: above the footer */
   els.panelBody.scrollTop = 0; /* sheet scrolls inside itself (v32) */
   /* v102: the calm start holds across late re-renders
      (word index landing) until the reader toggles a
@@ -22620,7 +22614,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-kid-panel-labels-v239";
+const OFFLINE_CACHE = "radar-top-pill-dock-v240";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
