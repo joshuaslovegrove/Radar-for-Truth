@@ -2444,3 +2444,29 @@ html[data-easy="on"] .panel .drawer-head{min-height:60px}
 .seed-garden-row{margin-top:0}
 .seed-chip{min-height:52px}
 html[data-easy="on"] .seed-chip{min-height:60px}
+
+/* Centered nav v107 (Joshua, Dec 24 2026, 8:08 PM:
+   "Top panel centered. Prev, Listen, Next in that
+   order centered also"). The top panel centers as
+   one calm row on the same 900px measure as main
+   and the tabs: Help left, place pill truly
+   centered between equal sides, Settings right.
+   The chapter row reads Prev · Listen · Next,
+   centered, superseding v62. Targets stay >=48px
+   (60px+ with Easy reading); chrome type caps from
+   v66 still hold, so large text and narrow phones
+   keep the row whole — it wraps centered, never
+   clipped, if space runs out. */
+.topbar{
+  display:grid; grid-template-columns:1fr minmax(0,560px) 1fr;
+  align-items:center;
+  padding:10px max(14px, calc((100% - 900px) / 2 + 14px));
+}
+.topbar .help-btn{justify-self:start}
+.topbar .place-pill{justify-self:center; width:100%}
+.topbar .aa-wrap{justify-self:end}
+#chapterNav{justify-content:center; align-items:center}
+.listen-bar{justify-content:center}
+@media (max-width:380px){
+  .topbar{padding:10px; gap:8px}
+}

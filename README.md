@@ -1556,8 +1556,19 @@ Library live in the household version.
     Grace law: seeds never die or wilt, no
     streak, nothing owed. No new files;
     Download All stays 126 files, about 25 MB.
-98. GitHub Pages live; test on a real phone
-99. Android wrapper (APK), signed, direct share
+98. Centered nav v107 (Dec 24, 2026; Joshua
+    8:08 PM: "Top panel centered. Prev, Listen,
+    Next in that order centered also"). The top
+    panel centers on the 900px measure — Help
+    left, place pill truly centered, Settings
+    right — and the chapter row reads Prev ·
+    Listen · Next, centered, superseding the v62
+    Listen-right-of-Next order. Listen returns
+    between Prev and Next after every listen.
+    No new files; Download All stays 126 files,
+    about 25 MB.
+99. GitHub Pages live; test on a real phone
+100. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.

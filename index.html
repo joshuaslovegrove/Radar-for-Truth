@@ -243,7 +243,7 @@
           only — context gives the meaning; debated roots are
           omitted or marked uncertain.</p>
       </div>
-        <p class="aa-version">Radar for Truth — seed garden v106</p>
+        <p class="aa-version">Radar for Truth — centered nav v107</p>
       </details>
     </div>
   </div>
@@ -266,23 +266,20 @@
 <main>
   <section id="view-read" class="view">
     <div class="picker">
-      <!-- Listen row v62 (Joshua screenshot, Dec 24 2026,
-           6:56 AM: "Listen to the right of next"): the
-           idle ▶ Listen button lives in this row, right
-           of Next. While listening (or finished) the bar
-           moves under the chapter heading, where it
-           sticks as before; Stop/dismiss returns it here.
+      <!-- Centered nav v107 (Joshua, Dec 24 2026,
+           8:08 PM: "Top panel centered. Prev, Listen,
+           Next in that order centered also"): the row
+           reads Prev · Listen · Next, centered —
+           supersedes the v62 Listen-right-of-Next
+           order. Print chapter (Easy only) stands
+           after Next. While listening (or finished)
+           the bar moves under the chapter heading,
+           where it sticks as before; Stop/dismiss
+           returns it here, between Prev and Next.
            Hidden entirely where the browser has no
            speech synthesis. -->
       <div class="chapter-nav" id="chapterNav">
         <button id="prevChapter" class="btn" type="button">← Prev</button>
-        <button id="nextChapter" class="btn" type="button">Next →</button>
-        <!-- Easy print v97 (Joshua, Dec 24 2026, 2:35 PM):
-             large-print chapter on paper for no-tech days.
-             Shows only with Easy reading on, so the row
-             stays clean for everyone else. -->
-        <button id="printChapterBtn" class="btn hidden" type="button"
-          aria-label="Print this chapter in large print">Print chapter</button>
         <div id="listenBar" class="listen-bar hidden" role="group"
           aria-label="Listen to this chapter read aloud">
           <button id="listenToggle" class="btn listen-main" type="button"
@@ -309,6 +306,13 @@
             aria-label="Close the finished listening bar">✕</button>
           <p id="listenStatus" class="note listen-status" role="status"></p>
         </div>
+        <button id="nextChapter" class="btn" type="button">Next →</button>
+        <!-- Easy print v97 (Joshua, Dec 24 2026, 2:35 PM):
+             large-print chapter on paper for no-tech days.
+             Shows only with Easy reading on, so the row
+             stays clean for everyone else. -->
+        <button id="printChapterBtn" class="btn hidden" type="button"
+          aria-label="Print this chapter in large print">Print chapter</button>
       </div>
       <p id="bookNote" class="note" role="status"></p>
     </div>

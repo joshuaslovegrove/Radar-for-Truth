@@ -4335,17 +4335,26 @@ function paintListen() {
     listen.mode === "paused";
   els.listenBar.classList.toggle("listen-active",
     active || listen.mode === "done");
-  /* Listen row v62: idle, the bar is just the ▶ Listen
-     button in the Prev/Next row, right of Next. While
-     listening or finished it sits under the chapter
-     heading, where the sticky bar (v56) keeps Pause/
-     Stop one tap away. Moving the node keeps every
-     listener and id; Stop/dismiss paints idle and the
-     button returns to the row. */
+  /* Centered nav v107: idle, the bar is just the
+     ▶ Listen button in the centered row, between
+     Prev and Next (Joshua, Dec 24 2026, 8:08 PM).
+     While listening or finished it sits under the
+     chapter heading, where the sticky bar (v56)
+     keeps Pause/Stop one tap away. Moving the node
+     keeps every listener and id; Stop/dismiss
+     paints idle and the button returns between
+     Prev and Next — inserted, never appended, so
+     the order holds after every listen. */
   if (listen.mode === "idle") {
     if (els.chapterNav &&
         els.listenBar.parentNode !== els.chapterNav) {
-      els.chapterNav.appendChild(els.listenBar);
+      if (els.nextChapter &&
+          els.nextChapter.parentNode === els.chapterNav) {
+        els.chapterNav.insertBefore(els.listenBar,
+          els.nextChapter);
+      } else {
+        els.chapterNav.appendChild(els.listenBar);
+      }
     }
   } else if (els.chapterHeading &&
       els.listenBar.parentNode === els.chapterNav) {
@@ -13484,7 +13493,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-seed-garden-v106";
+const OFFLINE_CACHE = "radar-centered-nav-v107";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
