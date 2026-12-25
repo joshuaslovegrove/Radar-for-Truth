@@ -4003,3 +4003,5 @@ select:focus-visible, textarea:focus-visible,
 .wbw-list{display:flex;flex-direction:column;gap:6px}
 .wbw-row{padding:8px 10px;border:1px solid var(--border);border-radius:10px;line-height:1.5}
 .wbw-untraced{opacity:.85}
+
+.garden-filter-pill.selected{border:4px solid var(--accent);font-weight:bold;text-decoration:underline;text-underline-offset:3px}

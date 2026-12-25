@@ -2615,6 +2615,12 @@ Library live in the household version.
     peek says that plainly and invents none.
     Untagged passages named in the peek.
     No new files; Download All stays 126.
+170f. Garden filters v189 (Dec 25, 2026; audit):
+    Saved Words quick-filter pills All /
+    Current Book / Needs Note (saved, no note
+    yet) / Saved+noted (Fruiting), true counts,
+    empty filter named plainly. No new files;
+    Download All stays 126.
 171. GitHub Pages live; test on a real phone
 172. Android wrapper (APK), signed, direct share
 

@@ -1,3 +1,9 @@
+/* Garden filters v189 (Joshua screenshot,
+   Dec 25 2026, ~7:24 AM audit): Saved Words
+   quick-filter pills — All / Current Book /
+   Needs Note (saved, no note yet) / Saved+noted
+   (Fruiting, plain-first) — so 50+ words stay
+   navigable. Counts true; empty filter says so. */
 /* Word-by-word peek v188 (Joshua screenshot,
    Dec 25 2026, ~7:24 AM audit): single-verse
    interlinear-style peek from data truly in
@@ -11268,6 +11274,22 @@ function paintGardenPreview(entries) {
     " saved or noted, " + counts.fruiting +
     " saved and noted");
 }
+let gardenFilter = "all";
+function gardenFilterMatch(rec) {
+  if (gardenFilter === "book") {
+    const inBook = r => Array.isArray(r) && r[0] === bookIdx;
+    return inBook(rec.first) ||
+      (Array.isArray(rec.meetings) &&
+        rec.meetings.some(m => m && inBook(m.ref)));
+  }
+  if (gardenFilter === "needs-note") {
+    return !!rec.saved && !rec.noted;
+  }
+  if (gardenFilter === "fruiting") {
+    return seedStage(rec) === "fruiting";
+  }
+  return true;
+}
 function paintSeedGarden() {
   const box = $("seedGarden");
   if (!box) return;
@@ -11309,8 +11331,44 @@ function paintSeedGarden() {
     (entries.length === 1 ? " saved word" : " saved words") +
     " · tap one to dig again. Time away costs nothing.";
   gbody.appendChild(note);
+  const filterRow = document.createElement("div");
+  filterRow.className = "ref-list pill-wrap garden-filter-row";
+  filterRow.setAttribute("role", "group");
+  filterRow.setAttribute("aria-label", "Filter saved words");
+  const savedFilter = gardenFilter;
+  const filterDefs = [
+    ["all", "All"],
+    ["book", "Current Book (" + BOOKMETA[bookIdx].name + ")"],
+    ["needs-note", "Needs Note"],
+    ["fruiting", "Saved+noted (Fruiting)"]
+  ];
+  filterDefs.forEach(([key, label]) => {
+    gardenFilter = key;
+    const count = entries.filter(([, r]) =>
+      gardenFilterMatch(r)).length;
+    const pill = chipButton(
+      (savedFilter === key ? "\u2713 " : "") + label +
+        " \u00b7 " + count,
+      "Show " + label + " saved words, " + count,
+      () => { gardenFilter = key; paintSeedGarden(); },
+      "chip garden-filter-pill" +
+        (savedFilter === key ? " selected" : ""));
+    pill.setAttribute("aria-pressed",
+      savedFilter === key ? "true" : "false");
+    filterRow.appendChild(pill);
+  });
+  gardenFilter = savedFilter;
+  gbody.appendChild(filterRow);
+  const shownEntries = entries.filter(([, r]) =>
+    gardenFilterMatch(r));
+  if (!shownEntries.length) {
+    const p = document.createElement("p");
+    p.className = "note";
+    p.textContent = "No saved words match this filter yet \u2014 tap All to see every word.";
+    gbody.appendChild(p);
+  }
   SEED_STAGES.forEach(stage => {
-    const group = entries
+    const group = shownEntries
       .filter(([, r]) => seedStage(r) === stage.key)
       .sort((a, b) =>
         String(b[1].lastDay || "").localeCompare(
@@ -20098,7 +20156,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-word-by-word-v188";
+const OFFLINE_CACHE = "radar-garden-filters-v189";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
