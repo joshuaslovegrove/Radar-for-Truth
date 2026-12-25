@@ -3809,3 +3809,5 @@ html[data-easy="on"] .guided-trail-starter{min-height:64px}
 html[data-easy="on"] .guided-trail-actions .btn,
 html[data-easy="on"] .guided-trail-nav .btn{min-height:68px}
 html[data-easy="on"] .guided-trail-verse{line-height:1.8}
+.guided-trail-save-note{min-height:56px;margin-top:10px}
+html[data-easy="on"] .guided-trail-save-note{min-height:68px}

@@ -76,12 +76,13 @@
 - **Chapter overview cards:** original starter summaries written for
   this app, labeled "Overview" in the reader. Author lines are held
   honestly where the text does not name its author.
-- **Doctrine, Topics, Foundations, Reading Plans:** original
-  editorial selections written for Radar for Truth. The five
-  Doctrine lines are Joshua's own framing and the twenty hinge
-  words a chosen selection; hinge-word definitions, Topic
-  questions, why-lines and context lines, Personal Foundations
-  worksheets, and Reading Plan divisions are original wording
+- **Doctrine, Topics, Foundations, Reading Plans, Guided
+  Trails:** original editorial selections written for Radar
+  for Truth. The five Doctrine lines are Joshua's own framing
+  and the twenty hinge words a chosen selection; hinge-word
+  definitions, Topic questions, why-lines and context lines,
+  Personal Foundations worksheets, Reading Plan divisions,
+  and Guided Trail stops and questions are original wording
   and arrangement written for this app. Which verses are chosen
   — and left out — is human curation, even where a topic is
   answered with Scripture. Scripture quoted in them is exact

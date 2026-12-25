@@ -1,3 +1,8 @@
+/* Guided Trails stage 2 v162 (Joshua, Dec 25
+   2026, 5:40 AM): trail note saves to Journal,
+   progress backup-validated, Help FAQ and
+   Sources editorial selections name Guided
+   Trails. No new files; Download All 126. */
 /* Guided Trails stage 1 v161 (Joshua, Dec 25
    2026, 5:40 AM): four starter trails in Study —
    Covenant, Mercy (chesed), Follow the Doctrine,
@@ -4297,8 +4302,41 @@ function renderGuidedTrailStop(box) {
   const noteStatus = document.createElement("p");
   noteStatus.className = "note guided-trail-note-status";
   noteStatus.setAttribute("role", "status");
+  const saveNote = document.createElement("button");
+  saveNote.type = "button";
+  saveNote.className = "btn guided-trail-save-note";
+  saveNote.textContent = kid
+    ? "Save note to Journal" : "Save note to Journal";
+  saveNote.setAttribute("aria-label",
+    "Save this trail note to today's Journal entry");
+  saveNote.addEventListener("click", () => {
+    const text = noteBox.value.trim();
+    if (!text) {
+      noteStatus.textContent = kid
+        ? "Write a little first — one line is enough."
+        : "Write a line first — one line is complete.";
+      noteBox.focus();
+      return;
+    }
+    const line = "Guided Trail — " + trail.name +
+      ", stop " + (stopIdx + 1) + " (@" +
+      guidedTrailRefText(stop) + "): " + text;
+    const saved = jotToJournal(line);
+    if (!saved) {
+      noteStatus.textContent = "The note could not be " +
+        "saved — storage may be full or blocked. " +
+        "Your draft stays here.";
+      return;
+    }
+    noteBox.value = "";
+    const all = guidedTrailProgress();
+    const r = guidedTrailRecord(all, trail);
+    delete r.notes[stopIdx];
+    saveGuidedTrailProgress(all);
+    noteStatus.textContent = "Saved to today's Journal ✓";
+  });
+  card.appendChild(saveNote);
   card.appendChild(noteStatus);
-  card._trailNote = { box: noteBox, status: noteStatus };
 
   const nav = document.createElement("div");
   nav.className = "guided-trail-nav";
@@ -18270,6 +18308,42 @@ function validateBackupData(data) {
       typeof data.familyTrailNameDraft !== "string") {
     return bad("journal drafts");
   }
+  /* Guided Trails v162: progress rides the
+     backup, validated like every setting. */
+  if ("guidedTrails" in data) {
+    if (!plain(data.guidedTrails)) {
+      return bad("Guided Trails");
+    }
+    for (const [id, rec] of
+        Object.entries(data.guidedTrails)) {
+      const trail = GUIDED_TRAILS.find(t => t.id === id);
+      const maxStop = trail ? trail.stops.length - 1 : 50;
+      if (!plain(rec)) return bad("Guided Trails");
+      if ("stop" in rec &&
+          !intIn(rec.stop, 0, maxStop)) {
+        return bad("Guided Trails");
+      }
+      if ("visited" in rec &&
+          (!Array.isArray(rec.visited) ||
+           rec.visited.some(n => !intIn(n, 0, maxStop)))) {
+        return bad("Guided Trails");
+      }
+      if ("finished" in rec &&
+          typeof rec.finished !== "boolean") {
+        return bad("Guided Trails");
+      }
+      if ("notes" in rec) {
+        if (!plain(rec.notes)) return bad("Guided Trails");
+        for (const [k, v] of Object.entries(rec.notes)) {
+          if (!intIn(Number(k), 0, maxStop) ||
+              String(Number(k)) !== k ||
+              typeof v !== "string") {
+            return bad("Guided Trails");
+          }
+        }
+      }
+    }
+  }
   if ("captureDrafts" in data) {
     if (!plain(data.captureDrafts) ||
         Object.values(data.captureDrafts)
@@ -18560,7 +18634,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-guided-trails-v161";
+const OFFLINE_CACHE = "radar-guided-trails-v162";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

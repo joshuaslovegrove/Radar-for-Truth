@@ -2288,8 +2288,20 @@ Library live in the household version.
     walked as one Journal entry. Stops chosen and
     left out are labeled human curation. No new
     files; Download All stays 126 files.
-153. GitHub Pages live; test on a real phone
-154. Android wrapper (APK), signed, direct share
+153. Guided Trails stage 2 v162 (Dec 25, 2026;
+    Joshua, 5:40 AM). A trail-stop note saves to
+    today's Journal with trail, stop, and verse
+    named; the draft clears only on a true save.
+    Trail progress (stop, visited, finished, note
+    drafts) is backup-validated — damaged trail
+    data is refused plainly, old backups without
+    it still pass. Help gains "What are Guided
+    Trails?"; Sources, README, and ATTRIBUTION
+    editorial selections now name Guided Trails
+    beside Topics, Foundations, and Reading Plans.
+    No new files; Download All stays 126 files.
+154. GitHub Pages live; test on a real phone
+155. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.
@@ -2304,8 +2316,9 @@ STEPBible.org, CC BY 4.0. English-to-lemma matching
 is alignment, not one-to-one: one original word may
 span several English words, and implied words may
 stand untranslated. See ATTRIBUTION.md.
-Topics, Personal Foundations, and Reading Plans are
-original editorial selections written for Radar for
+Topics, Personal Foundations, Reading Plans, and
+Guided Trails are original editorial selections
+written for Radar for
 Truth — which verses are chosen (and left out) is
 human curation; quoted Scripture is exact BSB.
 Open domain only. Personal data stays on the device
