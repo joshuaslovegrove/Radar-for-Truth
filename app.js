@@ -1,3 +1,11 @@
+/* Deep-link classroom v190 (Joshua screenshot,
+   Dec 25 2026, ~7:24 AM audit): a specific
+   chapter/verse/Strong's link is curiosity
+   already shown — classroom locks rest for
+   that session, first chapter rests, plain
+   note names it. Session only, never persisted
+   as openEverything; Open everything remains
+   one tap in Settings/locked seeds normally. */
 /* Garden filters v189 (Joshua screenshot,
    Dec 25 2026, ~7:24 AM audit): Saved Words
    quick-filter pills — All / Current Book /
@@ -2596,6 +2604,7 @@ function classroomActive() {
    a guided walk teaches its own exact steps. */
 function classroomTeacherActive() {
   return classroomActive() && diveMode === "light" &&
+    !deepLinkSessionOpen &&
     !walk && !firstChapterActive() &&
     !firstChapterDoneShowing;
 }
@@ -2742,9 +2751,11 @@ function buildClassroomBanner() {
    in Settings wins outright; Kid never locks;
    a walk opens what it teaches. */
 let classroomUnlockNote = null;
+let deepLinkSessionOpen = false;
 function classroomLocksActive() {
   return classroomActive() &&
     !classroom.openEverything &&
+    !deepLinkSessionOpen &&
     diveMode === "light" && !walk;
 }
 function classroomBranchLocked() {
@@ -3357,6 +3368,13 @@ function setupFirstChapter() {
       () => startFirstChapter(true));
   }
   if (!firstChapter) {
+    if (deepLinkSessionOpen) {
+      /* Link arrival: first chapter rests this
+         visit, unstarted — never a trap, and it
+         can still greet a plain first open. */
+      paintFirstChapter();
+      return;
+    }
     if (hadSavedState) {
       /* Existing readers are never ambushed. */
       firstChapter = { step: 0, done: true,
@@ -20156,7 +20174,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-garden-filters-v189";
+const OFFLINE_CACHE = "radar-deeplink-classroom-v190";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
@@ -20639,6 +20657,13 @@ function paintDeepLinkNote() {
 function applyDeepLinkBoot() {
   const link = parseDeepLink(location.search);
   if (!link.any) return "";
+  if ((link.bookIdx >= 0 || link.strongs) &&
+      classroomActive() && !classroom.openEverything) {
+    deepLinkSessionOpen = true;
+    deepLinkNote = "You came by a link, so everything " +
+      "stands open for this visit \u2014 nothing is locked. " +
+      "Open everything for good anytime in Settings.";
+  }
   if (link.invalid && link.bookIdx < 0 &&
       !link.strongs) {
     deepLinkNote = "That link could not be read — " +
@@ -20653,7 +20678,10 @@ function applyDeepLinkBoot() {
   }
   if (link.invalid) {
     deepLinkNote = "Part of that link could not be " +
-      "read — showing the nearest true place.";
+      "read — showing the nearest true place." +
+      (deepLinkSessionOpen
+        ? " Everything stands open for this visit."
+        : "");
   }
   return link.strongs;
 }

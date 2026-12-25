@@ -2621,6 +2621,13 @@ Library live in the household version.
     yet) / Saved+noted (Fruiting), true counts,
     empty filter named plainly. No new files;
     Download All stays 126.
+170g. Deep-link classroom v190 (Dec 25, 2026;
+    audit): arriving by a specific verse/word
+    link rests classroom locks for that session
+    and rests the first chapter, with a plain
+    note. Session only; Open everything for
+    good stays one tap in Settings. No new
+    files; Download All stays 126.
 171. GitHub Pages live; test on a real phone
 172. Android wrapper (APK), signed, direct share
 
