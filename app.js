@@ -1,3 +1,16 @@
+/* Word Panel classroom options v214 (Joshua, Dec 25
+   2026, ~12:45 PM screenshot: "Word panel classroom
+   need options"): Settings carries Starter unlocks
+   and Everything open as two real pill choices,
+   selected = check + underline + aria-pressed.
+   Choosing Starter resets only classroom unlock
+   state (grandfathered/openEverything/unlocks/
+   explored/heavy-offer); saved words, journal,
+   progress, hints, and dives stay. Existing readers
+   still start grandfathered fully open, named
+   honestly in the Settings note. Starter locks
+   stand in Guided only; Kid and Reference never
+   lock. */
 /* Panel drawer popups v213 (Joshua, Dec 25 2026,
    ~12:32 PM screenshot: "Can original word,
    related verses and save & note get their own
@@ -3124,6 +3137,35 @@ function classroomOpenEverything(opts) {
     classroomRerenderPanel();
   }
 }
+/* Starter choice v214: switching back resets only
+   classroom unlock state. Saved words, journal,
+   progress, hints, dives, and question-mark choice
+   are untouched. A grandfathered reader choosing
+   Starter leaves grandfathered-open by their own
+   tap; Everything open remains one tap back. */
+function classroomSetStarter() {
+  if (!classroom.grandfathered &&
+      !classroom.openEverything) return;
+  classroom.grandfathered = false;
+  classroom.openEverything = false;
+  classroom.unlocks = { branch: false, fruit: false,
+    heavy: false };
+  classroom.exploredBranch = false;
+  classroom.exploredFruit = false;
+  classroom.heavyOffered = false;
+  saveClassroom();
+  if (typeof paintClassroomSettings === "function") {
+    paintClassroomSettings();
+  }
+  if (!walk) {
+    classroomUnlockNote = "Starter unlocks are on — " +
+      "Related verses and Save & note open as your " +
+      "curiosity reaches them.";
+  }
+  if (!walk && diveMode === "light") {
+    classroomRerenderPanel();
+  }
+}
 /* Locked seed v135: visible, quiet, naming how
    it opens — never hidden treasure, never guilt. */
 function buildLockedSeed(kind) {
@@ -3315,7 +3357,7 @@ const els = {};
  "journalTodayLabel","journalPrompt","journalPromptText",
  "journalPromptDismiss","journalVoice","journalVoiceStatus",
  "journalPromptToggle","diveModeKid","diveModeLight","diveModeHeavy",
- "diveModeNote","classroomOpenBtn","classroomNote",
+ "diveModeNote","classroomStarterBtn","classroomOpenBtn","classroomNote",
  "walkKicker",
  "walkTitle","walkDesc","walkOther","walkBadge","kidReadStory",
  "listenBar","listenToggle","listenStop",
@@ -3925,26 +3967,61 @@ function paintPanelModeSwitch() {
     setDiveMode(mode, { explicit: true });
   });
 });
-/* Classroom v135: Settings Open everything —
-   the lasting home beside the locked seed. */
+/* Classroom options v214: Settings carries both
+   choices as pills — Starter unlocks (curiosity)
+   and Everything open. Selected stands with check
+   + underline + aria-pressed, never color alone,
+   and neither pill is disabled. */
 function paintClassroomSettings() {
-  if (!els.classroomOpenBtn) return;
   const open = classroom.grandfathered ||
     classroom.openEverything;
-  els.classroomOpenBtn.textContent = open
-    ? "Everything open \u2713" : "Open everything";
-  els.classroomOpenBtn.disabled = open;
-  els.classroomOpenBtn.setAttribute("aria-label", open
-    ? "Everything in the Word Panel is open"
-    : "Open everything in the Word Panel now");
-  if (els.classroomNote) {
-    els.classroomNote.textContent = open
-      ? "Everything in the Word Panel is open. " +
-        "Explore at your own pace."
-      : "Starter guidance opens Related verses (Branch) and Save & note (Fruit) " +
-        "as your curiosity reaches them. Scripture, " +
-        "Listen, Save, and Search are never locked.";
+  const starterBtn = els.classroomStarterBtn;
+  const openBtn = els.classroomOpenBtn;
+  if (starterBtn) {
+    starterBtn.textContent = open
+      ? "Starter unlocks" : "\u2713 Starter unlocks";
+    starterBtn.disabled = false;
+    starterBtn.setAttribute("aria-pressed",
+      open ? "false" : "true");
+    starterBtn.setAttribute("aria-label",
+      "Word Panel classroom: Starter unlocks" +
+      (open
+        ? " — resets only classroom unlocks; " +
+          "saved words, journal, and progress stay"
+        : " (chosen)"));
   }
+  if (openBtn) {
+    openBtn.textContent = open
+      ? "\u2713 Everything open" : "Everything open";
+    openBtn.disabled = false;
+    openBtn.setAttribute("aria-pressed",
+      open ? "true" : "false");
+    openBtn.setAttribute("aria-label",
+      "Word Panel classroom: Everything open" +
+      (open ? " (chosen)" : ""));
+  }
+  if (els.classroomNote) {
+    els.classroomNote.textContent = classroom.grandfathered
+      ? "You started fully open as an existing reader. " +
+        "Choosing Starter resets only classroom " +
+        "unlocks; saved words, journal, and progress " +
+        "stay. Starter locks stand in Guided only — " +
+        "Kid and Reference never lock."
+      : open
+      ? "Everything open is on. Choosing Starter " +
+        "resets only classroom unlocks; saved words, " +
+        "journal, and progress stay. Starter locks " +
+        "stand in Guided only — Kid and Reference " +
+        "never lock."
+      : "Starter unlocks is on. Switching changes " +
+        "only panel locks; saved words, journal, and " +
+        "progress stay. Scripture, Listen, Save, and " +
+        "Search are never locked.";
+  }
+}
+if (els.classroomStarterBtn) {
+  els.classroomStarterBtn.addEventListener("click", () =>
+    classroomSetStarter());
 }
 if (els.classroomOpenBtn) {
   els.classroomOpenBtn.addEventListener("click", () =>
@@ -4464,7 +4541,10 @@ function openSettingsAt(which) {
     : which === "offline"
     ? document.getElementById("downloadAllBtn")
     : which === "classroom"
-    ? els.classroomOpenBtn
+    ? ((classroom.grandfathered ||
+        classroom.openEverything)
+        ? els.classroomOpenBtn
+        : els.classroomStarterBtn)
     : (questionMarks ? els.questionShow : els.questionHide);
   if (target) {
     target.scrollIntoView({ block: "center" });
@@ -21461,7 +21541,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-panel-drawer-popups-v213";
+const OFFLINE_CACHE = "radar-classroom-options-v214";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

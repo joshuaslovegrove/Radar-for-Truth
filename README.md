@@ -2882,6 +2882,20 @@ Library live in the household version.
     classroom locks/unlocks, ? marks, Compare, and
     Top preserved. No new files; Download All
     stays 126.
+170ae. Word Panel classroom options v214 (Dec 25, 2026;
+    Joshua, ~12:45 PM screenshot: "Word panel classroom
+    need options"): Settings no longer shows one
+    disabled-looking "Everything open ✓" pill.
+    Starter unlocks and Everything open stand as two
+    real pill choices, selected with check + underline
+    + aria-pressed, one plain line each. Existing
+    readers still start grandfathered fully open, named
+    honestly; choosing Starter resets only classroom
+    unlock state — saved words, journal, progress,
+    hints, and dives stay. Starter locks stand in
+    Guided only; Kid and Reference never lock. Guide
+    FAQ names both choices. No new files; Download All
+    stays 126.
 171. GitHub Pages live; test on a real phone
 172. Android wrapper (APK), signed, direct share
 

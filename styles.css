@@ -4518,3 +4518,12 @@ html[data-easy="on"] .fruit-save-btn{min-height:64px}
 .seed-popup-overlay:focus-within .seed-popup-card{
   max-height:calc(100dvh - 24px);
 }
+
+/* Classroom options v214: selected pill = check in
+   the label + underline + thick border, never color
+   alone; both choices stay tappable. */
+.classroom-option[aria-pressed="true"]{
+  border-width:4px; text-decoration:underline;
+  text-underline-offset:5px;
+}
+.classroom-option{min-width:0; overflow-wrap:break-word}

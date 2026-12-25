@@ -121,12 +121,20 @@
         <button id="diveModeHeavy" class="btn aa-third" type="button" aria-pressed="false" aria-label="Deep dive mode: Reference">Reference</button>
       </div>
       <p class="aa-note" id="diveModeNote">Guided: Plain sense first, deeper popups on tap — the teacher classroom.</p>
-      <!-- Starter unlock v135: guidance opens as
-           curiosity reaches it; Open everything is
-           always one tap. Scripture never locks. -->
-      <p class="aa-label">Word Panel classroom</p>
-      <button id="classroomOpenBtn" class="btn aa-full" type="button">Open everything</button>
-      <p class="aa-note" id="classroomNote">Starter guidance opens Related verses (Branch) and Save &amp; note (Fruit) as your curiosity reaches them. Scripture, Listen, Save, and Search are never locked.</p>
+      <!-- Classroom options v214 (Joshua, Dec 25 2026,
+           ~12:45 PM screenshot: "Word panel classroom
+           need options"): Starter unlocks and Everything
+           open stand as two real choices. Choosing Starter
+           resets only classroom unlocks; saved words,
+           journal, and progress stay. Scripture never locks. -->
+      <p class="aa-label" id="aaClassroomLabel">Word Panel classroom</p>
+      <div class="aa-row classroom-row" role="group" aria-labelledby="aaClassroomLabel">
+        <button id="classroomStarterBtn" class="btn aa-half classroom-option" type="button" aria-pressed="false" aria-label="Word Panel classroom: Starter unlocks">Starter unlocks</button>
+        <button id="classroomOpenBtn" class="btn aa-half classroom-option" type="button" aria-pressed="true" aria-label="Word Panel classroom: Everything open (chosen)">✓ Everything open</button>
+      </div>
+      <p class="aa-note"><strong>Starter unlocks</strong> — Related verses and Save &amp; note open as your curiosity reaches them.</p>
+      <p class="aa-note"><strong>Everything open</strong> — every Word Panel part stands open now.</p>
+      <p class="aa-note" id="classroomNote" role="status">Switching changes only panel locks; saved words, journal, and progress stay. Scripture, Listen, Save, and Search are never locked.</p>
       <!-- ? lesson v112 (Joshua, Dec 24 2026, 8:43 PM):
            they'll see and tap ? first — that's the lesson;
            once learned, don't show again, reversible here. -->
@@ -379,7 +387,7 @@
           only — context gives the meaning; debated roots are
           omitted or marked uncertain.</p>
       </div>
-        <p class="aa-version">Radar for Truth — Panel drawer popups v213</p>
+        <p class="aa-version">Radar for Truth — Word Panel classroom options v214</p>
       </details>
     </div>
   </div>
@@ -1337,14 +1345,17 @@
           peek at a cross-reference, save a word, or write a
           note and save &amp; note opens; explore both and
           <strong>Reference</strong> depth is offered, never forced.
-          Nothing is scored and nothing re-locks. Scripture,
-          Listen, Save, Search, Settings, your place, and
-          backup are never locked, and
-          <strong>Open everything</strong> is always one tap —
-          on the locked section itself, or in
-          <strong>Settings → Word Panel classroom</strong>.
-          Readers who were already here start with everything
-          open.</p>
+          Nothing is scored. Scripture, Listen, Save,
+          Search, Settings, your place, and backup are
+          never locked. <strong>Settings → Word Panel
+          classroom</strong> carries two choices:
+          <strong>Starter unlocks</strong> and
+          <strong>Everything open</strong>.
+          <strong>Open everything</strong> is also one tap on
+          a locked section itself. Readers who were already
+          here start with everything open; choosing Starter
+          resets only the classroom unlocks, never saved
+          words, journal, or progress.</p>
       </details>
       <details class="faq-details">
         <summary>What are saved words and the garden?</summary>
