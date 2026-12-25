@@ -1,3 +1,10 @@
+/* Radar for Truth — offline cache, Gesenius
+   verification v146 (Joshua, Dec 25 2026,
+   3:53 AM: 152 high-traffic extracts checked
+   against BDB and cited BSB verses, labeled
+   checked; 15 corrected, 9 pulled; rest
+   unchecked). No new files; Download All
+   stays 126 files, about 25 MB. */
 /* Radar for Truth — offline cache, Kid
    retell-check v145 (Joshua, Dec 25 2026,
    3:49 AM: Check it in Scripture pill on Kid
@@ -574,7 +581,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-kid-retell-check-v145";
+const CACHE = "radar-gesenius-verification-v146";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest

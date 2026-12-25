@@ -99,8 +99,13 @@
 - **Heavy lexicons (v70):** Gesenius' Hebrew Lexicon, Wilhelm
   Gesenius, English translation by Samuel Prideaux Tregelles
   (1847), public domain; short extracts via the Real Bible
-  Translation Project (realbible.tech), CC BY 4.0, labeled
-  unchecked in the app. Thayer's Greek-English Lexicon, Joseph
+  Translation Project (realbible.tech), CC BY 4.0. 152
+  high-traffic extracts checked against BDB (1906), traced
+  Plain sense, and cited verses in exact BSB, labeled
+  checked in the app (15 corrected in checking: homograph
+  leads trimmed or Hebrew reference numbering aligned to
+  the BSB; 9 wrong-core extracts pulled); the rest labeled
+  unchecked. Thayer's Greek-English Lexicon, Joseph
   Henry Thayer (1889), public domain; Every Promise edition,
   CC0. Excerpts only, keyed by Strong's number.
 - **Commentary (v70):** Jamieson-Fausset-Brown, *Commentary

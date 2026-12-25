@@ -2064,8 +2064,35 @@ Library live in the household version.
     rests during guided walks. No new files;
     Download All stays 126 files, about
     25 MB.
-137. GitHub Pages live; test on a real phone
-138. Android wrapper (APK), signed, direct share
+137. Gesenius verification v146 (Dec 25, 2026;
+    Joshua 3:53 AM). 161 high-traffic extracts
+    checked three ways — BDB (1906) senses,
+    traced Plain sense, cited references in
+    exact BSB with lemma confirmation: hinge
+    roots (15 present; H3722, H2617, H571 have
+    no extract), top 50 content lemmas, 118
+    Genesis starter roots, deduped. 152 stand
+    checked and labeled so in Heavy ("Checked
+    against BDB (1906) and cited verses in
+    the BSB"); 15 corrected in checking
+    (homograph leads trimmed — blessing,
+    Moses, Cain, Seth, Sarah, bread, silver,
+    river, fear; Hebrew reference numbering
+    aligned to BSB — Ezek. 21:30, Ps. 70:5,
+    47:9, 55:23, 20:1, Ezek. 21:21, each
+    lemma-confirmed); 9 wrong-core extracts
+    pulled (H6666 page artifact, H8033 name
+    for "there", H1893 breath for Abel, H1288
+    Baruch for blessed, H1008 preposition for
+    Bethel, H5470 rounding for prison, H1696/
+    H1697 pestilence lead with speak/word
+    truncated away, H121 man for Adam). Every
+    other extract keeps the unchecked label;
+    no blanket upgrade. Cross-check basis,
+    not original-scan proofread. No new
+    files; Download All stays 126 files.
+138. GitHub Pages live; test on a real phone
+139. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.

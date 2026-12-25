@@ -1,3 +1,16 @@
+/* Gesenius verification v146 (Joshua, Dec 25
+   2026, 3:53 AM): 161 high-traffic extracts
+   checked three ways — BDB (1906) senses,
+   traced Plain sense, cited references in
+   exact BSB with lemma confirmation. 152
+   stand checked and labeled so in Heavy;
+   15 of those corrected in checking
+   (homograph leads trimmed, Hebrew
+   reference numbering aligned to BSB);
+   9 wrong-core extracts pulled. Every
+   other extract keeps the unchecked label.
+   No blanket upgrade. No new files;
+   Download All stays 126 files. */
 /* Kid retell-check v145 (Joshua, Dec 25 2026,
    3:49 AM): every Kid story card gains a
    "Check it in Scripture" seed pill — the
@@ -12210,6 +12223,16 @@ function heavyBlock(slot, label, text, note, key) {
     pill.body.appendChild(n);
   }
 }
+/* Gesenius verification v146: the checked set —
+   152 high-traffic extracts verified against
+   BDB (1906), traced Plain sense, and cited
+   verses in exact BSB. Corrected subset had
+   homograph leads trimmed or Hebrew reference
+   numbering aligned to BSB in checking. Any
+   H-number not listed keeps the unchecked
+   label exactly. */
+const GESENIUS_CHECKED = new Set(("H1 H85 H87 H120 H127 H136 H157 H168 H216 H226 H251 H259 H310 H376 H398 H408 H430 H517 H530 H539 H559 H589 H776 H779 H784 H875 H894 H935 H1004 H1058 H1060 H1062 H1144 H1254 H1285 H1293 H1320 H1353 H1471 H1571 H1588 H1732 H1818 H1823 H1904 H1961 H1980 H2009 H2022 H2077 H2088 H2142 H2233 H2332 H2403 H2416 H2472 H2580 H2585 H2822 H2896 H3045 H3063 H3068 H3117 H3130 H3220 H3290 H3318 H3327 H3372 H3427 H3519 H3532 H3605 H3651 H3701 H3820 H3899 H3915 H3947 H3999 H4100 H4135 H4191 H4196 H4325 H4397 H4428 H4438 H4503 H4643 H4714 H4872 H5030 H5088 H5104 H5175 H5315 H5397 H5414 H5467 H5551 H5650 H5828 H5869 H5892 H5927 H5930 H5971 H6083 H6086 H6106 H6213 H6215 H6327 H6529 H6547 H6629 H6662 H6663 H6754 H6942 H6944 H6963 H7014 H7121 H7198 H7200 H7225 H7259 H7307 H7354 H7451 H7458 H7621 H7626 H7650 H7725 H7971 H8034 H8064 H8085 H8141 H8147 H8193 H8198 H8283 H8297 H8352 H8392 H8451").split(" "));
+const GESENIUS_CORRECTED = new Set(("H85 H1254 H1293 H3290 H3372 H3701 H3899 H4872 H5104 H517 H5828 H7014 H8283 H8352 H875").split(" "));
 function appendHeavyLexicon(drawer, label, forms, strongs, origin) {
   if (diveMode !== "heavy") return;
   const slot = document.createElement("div");
@@ -12240,9 +12263,18 @@ function appendHeavyLexicon(drawer, label, forms, strongs, origin) {
           : "Thayer's Greek Lexicon (1889) — " + num + ", sense excerpt"),
         data[num],
         hebrew
-          ? "Public domain lexicon; extract via Real Bible " +
-            "Translation Project (CC BY 4.0), not proofread — " +
-            "hold it beside BDB, not above it."
+          ? (GESENIUS_CHECKED.has(num)
+            ? "Public domain lexicon; extract via Real Bible " +
+              "Translation Project (CC BY 4.0). Checked " +
+              "against BDB (1906) and cited verses in the " +
+              "BSB" + (GESENIUS_CORRECTED.has(num)
+                ? "; extract corrected in checking " +
+                  "(homograph lead trimmed or reference " +
+                  "numbering aligned to the BSB)" : "") +
+              " — hold it beside BDB, not above it."
+            : "Public domain lexicon; extract via Real Bible " +
+              "Translation Project (CC BY 4.0), not proofread — " +
+              "hold it beside BDB, not above it.")
           : "Public domain lexicon excerpt, shortened — " +
             "context picks the sense in each verse.",
         hebrew ? "gesenius" : "thayer");
@@ -17322,7 +17354,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-classroom-v136";
+const OFFLINE_CACHE = "radar-gesenius-verification-v146";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
