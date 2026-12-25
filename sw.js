@@ -1,3 +1,9 @@
+/* Radar for Truth — offline cache, Untraced
+   clarity v144 (Joshua, Dec 25 2026, 3:44 AM:
+   untraced words explain traced, honest why,
+   dig pills, exact-headword dictionary only).
+   No new files; Download All stays 126 files,
+   about 25 MB.) */
 /* Radar for Truth — offline cache, Doctrine
    lens note v143 (Joshua, Dec 25 2026, 3:38 AM:
    transparent note on the lens behind the five
@@ -561,7 +567,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-doctrine-lens-v143";
+const CACHE = "radar-untraced-clarity-v144";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest

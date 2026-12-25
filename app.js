@@ -1,3 +1,22 @@
+/* Untraced clarity v144 (Joshua, Dec 25 2026,
+   3:44 AM): an untraced word explains itself —
+   traced means the Hebrew/Greek root stands
+   verified; this word is not verified yet, so
+   no meaning is shown and none is guessed.
+   Honest why (names, places, connectors;
+   78.2% OT / 78.8% NT content words traced,
+   the v81 declared basis), a ? explainer in
+   the left lesson column, and a "You can still
+   dig" row: first mention, search all
+   occurrences, dictionary background only
+   where Easton/Smith truly carry the exact
+   headword (seed pill popup, labeled
+   background, not Scripture), and Save as a
+   question through the existing save road.
+   Kid stays grown-up-word simple. No root,
+   meaning, or similar word ever suggested.
+   No new files; Download All stays 126
+   files, about 25 MB. */
 /* Doctrine lens note v143 (Joshua, Dec 25
    2026, 3:38 AM): a brief transparent note
    under the Follow the Doctrine heading names
@@ -11282,6 +11301,35 @@ const PANEL_EXPLAINERS = {
       "sends the exact snippet; Compare pins a " +
       "snapshot (label, Strong's, Plain sense, " +
       "first mention) beside the next dive."
+  },
+  /* Untraced clarity v144: the ? beside the
+     Not yet traced badge — what traced means,
+     why the space stands empty, and how to
+     dig anyway without a guessed meaning. */
+  untraced: {
+    kid: "Some words are not traced yet — checked " +
+      "in the Bible's first language. We will not " +
+      "guess. Ask together, peek at where it first " +
+      "shows up, and enjoy the story.",
+    light: "Not yet traced: traced means a word's " +
+      "Hebrew or Greek root stands verified. This " +
+      "one is not verified yet, so no meaning is " +
+      "shown — never guessed, and no similar word " +
+      "is suggested in its place. You can still " +
+      "dig: first mention, every occurrence, " +
+      "dictionary background where a dated " +
+      "dictionary truly carries this exact " +
+      "headword, or save it as a question. The " +
+      "empty space is honesty, not a failure.",
+    heavy: "Not yet traced on the declared basis: " +
+      "78.2% of Old Testament and 78.8% of New " +
+      "Testament content-word tokens carry a " +
+      "verified root (compound parts counted, " +
+      "stop words excluded). No lemma, senses, " +
+      "or root picture is claimed here. Dictionary " +
+      "pills stand only on an exact Easton (1897) " +
+      "or Smith (1884) headword match, labeled " +
+      "background, not Scripture."
   }
 };
 function explainerText(key) {
@@ -13121,6 +13169,57 @@ function renderEntry(e) {
       }));
   }
 }
+/* Untraced clarity v144: dictionary background
+   for an untraced word stands ONLY where Easton
+   or Smith truly carry this exact headword —
+   no verb-form or similar-word reach, because
+   nothing here may imply a root relation that
+   has not been verified. ensureDictEntry checks
+   the exact candidate first; any other hit is
+   discarded. Absent headword = no pill, never
+   invented. Pill popup, source and year in the
+   label, background not Scripture — the same
+   honest shape as a traced dive's dictionary. */
+function appendUntracedDictionary(parent, word) {
+  const exact = dictNormalize(base(word));
+  if (!exact) return;
+  const sources = [
+    { kind: "easton", name: "Easton's Bible Dictionary (1897)" },
+    { kind: "smith", name: "Smith's Bible Dictionary (1884)" }
+  ];
+  sources.forEach(src => {
+    const srcSlot = document.createElement("div");
+    srcSlot.className = "dict-src dict-src-" + src.kind;
+    parent.appendChild(srcSlot);
+    ensureDictEntry(src.kind, exact, []).then(hit => {
+      if (!hit || hit.key !== exact) return;
+      if (!srcSlot.isConnected) return;
+      const body = document.createElement("p");
+      body.className = "dict-entry";
+      body.textContent = hit.text;
+      const note = document.createElement("p");
+      note.className = "dict-note";
+      note.textContent = "Public domain dictionary entry, dated " +
+        "scholarship — background, not Scripture. " +
+        "It describes the English headword; this " +
+        "word's root is still not traced.";
+      const dictPill = seedPill(srcSlot, "dict-" + src.kind,
+        "\u25cf",
+        src.name + (src.kind === "smith"
+          ? " — second voice" : "") +
+          " — \u201c" + hit.key + "\u201d, shortened",
+        { freshClosed: true, popup: true });
+      dictPill.body.append(body, note);
+    }).catch(() => {
+      if (!srcSlot.isConnected) return;
+      const p = document.createElement("p");
+      p.className = "note";
+      p.textContent = src.name + " could not load — check the " +
+        "connection; entries already opened stay available offline.";
+      srcSlot.appendChild(p);
+    });
+  });
+}
 function renderPlainWord(word) {
   const h = document.createElement("h2"); h.textContent = word;
   const badges = document.createElement("p");
@@ -13136,9 +13235,13 @@ function renderPlainWord(word) {
      guessed, never dressed in adult machinery. */
   p.textContent = diveMode === "kid"
     ? "This is a grown-up word \u2014 ask together. We " +
-      "have not traced it yet, so we will not guess " +
-      "what it means."
-    : "This word is not in the traced set yet, so no meaning is shown — never guessed.";
+      "have not traced it yet \u2014 checked its root " +
+      "in the Bible's first language \u2014 so we will " +
+      "not guess what it means."
+    : "Traced means this word's Hebrew or Greek " +
+      "root has been verified. This word has not " +
+      "been verified yet, so no meaning is shown " +
+      "\u2014 we will not guess.";
   /* Kid gating v78: an untraced Kid dive carries no
      badge/count/search machinery — same calm shape as
      a traced Kid dive, story card included. Kid
@@ -13163,10 +13266,115 @@ function renderPlainWord(word) {
     return;
   }
   const glance = document.createElement("div");
-  glance.className = "word-glance";
-  glance.append(h, badges, p);
+  glance.className = "word-glance untraced-glance";
+  /* Untraced clarity v144: ? in the left lesson
+     column beside the badge, same individual-
+     retire mechanics as every panel explainer. */
+  const badgeRow = document.createElement("div");
+  badgeRow.className = "plain-label-row untraced-badge-row";
+  badgeRow.appendChild(badges);
+  appendExplainer(badgeRow, "untraced",
+    "What not yet traced means and how to dig anyway");
+  const why = document.createElement("p");
+  why.className = "note untraced-why";
+  why.textContent = "Most untraced words are names, " +
+    "places, or everyday connector words. About " +
+    "78 in 100 content words are traced so far " +
+    "(78.2% Old Testament, 78.8% New Testament), " +
+    "and the traced set grows by verification, " +
+    "not by filling blanks.";
+  glance.append(h, badgeRow, p, why);
   els.panelBody.appendChild(glance);
   const wi = wordIndex && wordIndex[base(word)];
+  /* Untraced clarity v144: "You can still dig" —
+     the empty space teaches, and every road
+     below is real: first mention, occurrences,
+     exact-headword dictionary background, and
+     Save as a question. Nothing suggested,
+     nothing guessed. */
+  const dig = document.createElement("div");
+  dig.className = "untraced-dig";
+  const digLabel = document.createElement("p");
+  digLabel.className = "untraced-dig-label";
+  digLabel.textContent = "You can still dig";
+  const digRow = document.createElement("div");
+  digRow.className = "ref-list untraced-dig-row";
+  digRow.setAttribute("role", "group");
+  digRow.setAttribute("aria-label",
+    "Ways to dig into this untraced word");
+  if (wi) {
+    digRow.appendChild(chipButton(
+      "\u2605 First mention \u00b7 " +
+        refText([wi[1], wi[2], wi[3]]),
+      "Show the first mention verse, " +
+        refText([wi[1], wi[2], wi[3]]),
+      () => {
+        const box = els.panelBody.querySelector(
+          ".first-line-box");
+        if (!box) return;
+        const btn = box.querySelector(".first-ref");
+        const preview = box.querySelector(
+          ".first-mention-preview-box");
+        if (btn && preview &&
+            preview.classList.contains("hidden")) {
+          btn.click();
+        }
+        jumpToPanelTarget(box);
+      }, "chip untraced-dig-chip"));
+    digRow.appendChild(chipButton(
+      "Search all occurrences of \u201C" +
+        base(word) + "\u201D",
+      "Search the Bible for every occurrence of " +
+        base(word),
+      () => {
+        closePanel(false);
+        showView("search");
+        els.searchInput.value = base(word);
+        runSearch();
+      }, "chip untraced-dig-chip"));
+  }
+  const saveStatus = document.createElement("p");
+  saveStatus.className = "note untraced-save-status";
+  saveStatus.setAttribute("role", "status");
+  let saveTaps = 0;
+  digRow.appendChild(chipButton(
+    "\u25ce Save as a question",
+    "Save this untraced word to today's journal " +
+      "tagged as a question",
+    () => {
+      saveTaps += 1;
+      jotToJournal("@" + refText(studyOrigin) +
+        " \u2014 " + word +
+        ": not yet traced [Tags: Question]");
+      const top = studyStack[studyStack.length - 1];
+      if (top) {
+        touchSeed(top, "save");
+        const seeds = seedStore();
+        const rec = seeds[seedKeyOf(top)];
+        if (rec) {
+          rec.tags = Array.from(new Set(
+            (Array.isArray(rec.tags) ? rec.tags : [])
+              .concat("Question")));
+          store.set("seeds", seeds);
+        }
+      }
+      paintSeedLine();
+      noteWordSaved();
+      saveStatus.textContent =
+        "Saved as a question \u2713" +
+        (saveTaps > 1 ? " (again)" : "");
+      /* Starter unlock v135: saving a word opens
+         Fruit — Save never locks, here included. */
+      classroomUnlock("fruit",
+        "\u25ce Fruit opened \u2014 you saved a word.",
+        { exploredFruit: true });
+    }, "chip untraced-dig-chip"));
+  dig.append(digLabel, digRow, saveStatus);
+  const dictSlot = document.createElement("div");
+  dictSlot.className = "dict-slot untraced-dict";
+  dig.appendChild(dictSlot);
+  appendUntracedDictionary(dictSlot, word);
+  glance.appendChild(dig);
   if (wi) {
     /* Two drawers v42: same header First line as a traced
        dive — star toggles the verse preview; no drawers
@@ -13180,20 +13388,6 @@ function renderPlainWord(word) {
       "standing on its own in the whole Bible — not inside " +
       "hyphenated words.";
     els.panelBody.appendChild(facts);
-    /* At-a-glance v129: untraced fallback stands
-       inside the card, one tap to every occurrence. */
-    const list = document.createElement("div");
-    list.className = "ref-list glance-search";
-    list.appendChild(chipButton(
-      "Search all occurrences of \u201C" + base(word) + "\u201D",
-      "Search the Bible for every occurrence of " + base(word),
-      () => {
-        closePanel(false);
-        showView("search");
-        els.searchInput.value = base(word);
-        runSearch();
-      }));
-    glance.appendChild(list);
   } else if (wordIndex) {
     const note = document.createElement("p");
     note.className = "note";

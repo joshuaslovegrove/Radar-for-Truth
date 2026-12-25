@@ -2023,8 +2023,29 @@ Library live in the household version.
     verbatim, anchors, check-in, and hinge
     words untouched. No new files; Download
     All stays 126 files, about 25 MB.
-135. GitHub Pages live; test on a real phone
-136. Android wrapper (APK), signed, direct share
+135. Untraced clarity v144 (Dec 25, 2026;
+    Joshua 3:44 AM). An untraced word explains
+    itself: traced means the Hebrew or Greek
+    root stands verified; this word is not
+    verified yet, so no meaning is shown and
+    none is guessed. Honest why — most
+    untraced words are names, places, or
+    everyday connectors; 78.2% of Old
+    Testament and 78.8% of New Testament
+    content words traced on the declared
+    basis — a ? explainer in the left lesson
+    column, and a "You can still dig" row:
+    first mention, search all occurrences,
+    dictionary background only where Easton
+    (1897) or Smith (1884) truly carry the
+    exact headword (seed pill popup, labeled
+    background, not Scripture), and Save as a
+    question. Kid stays grown-up-word simple.
+    No root, meaning, or similar word ever
+    suggested. No new files; Download All
+    stays 126 files, about 25 MB.
+136. GitHub Pages live; test on a real phone
+137. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.
