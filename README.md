@@ -3042,6 +3042,24 @@ Library live in the household version.
     its button; tabs name the current one for screen
     readers. Guide keyboard list names the model. No
     new files; Download All stays 126.
+170ap. Bad-input recovery v225 (Dec 25, 2026;
+    Joshua pasted ~2:03 PM): chapter 99, verse 0,
+    misspelled book, empty params — plain-language
+    recovery, never a white screen. Deep links parse
+    strictly (whole numbers only; 3.5 and 1e2 are not
+    chapters; unicode digits read), clamp chapter AND
+    verse to the nearest true place and name it,
+    suggest the nearest book spelling, keep the saved
+    place when nothing true stands, and check the
+    Strong's range. Search and the book picker take
+    negative/zero/huge/unicode reference numbers into
+    the same plain range answer; misspelled books get
+    a suggestion chip/status; out-of-range Strong's
+    numbers answer plainly. Journal @ references that
+    cannot stand stay exactly as written, named in
+    the save status. goTo clamps the anchor verse so
+    title, URL, and saved place never claim a false
+    verse. No new files; Download All stays 126.
 171. GitHub Pages live; test on a real phone
 172. Android wrapper (APK), signed, direct share
 

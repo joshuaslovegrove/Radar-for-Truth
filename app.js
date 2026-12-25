@@ -1,3 +1,22 @@
+/* Bad-input recovery v225 (Joshua pasted Dec 25 2026
+   ~2:03 PM): chapter 99, verse 0, misspelled book,
+   empty params — plain-language recovery, never a
+   white screen. Deep links parse strictly (whole
+   numbers only, unicode digits read), clamp to the
+   nearest true chapter AND verse, name what was
+   wrong, suggest the nearest book spelling, and
+   keep the saved place when nothing true stands.
+   Search/picker accept negative/zero/huge/unicode
+   reference numbers into the same plain range
+   answer with nearest place; misspelled books get
+   a suggestion chip/status. Strong's numbers
+   outside H1-H8674 / G1-G7530 answer plainly
+   instead of opening an empty list. Journal @
+   references that cannot stand stay exactly as
+   written and the save status says so. goTo clamps
+   the anchor verse to the chapter's real count so
+   title/URL/saved place never claim a false verse.
+   No new files; Download All stays 126. */
 /* Keyboard/screen reader v224 (Joshua Dec 25 2026
    ~1:47 PM): roving word focus — one Tab stop into the
    chapter's words and one into verse numbers, arrows
@@ -7439,6 +7458,19 @@ function pickerStatusText(matches) {
       (ref.v > 1 || query.includes(":") ? ":" + ref.v : "") + ".";
   }
   if (!matches.length) {
+    /* Bad-input v225: a misspelled book names its
+       nearest spelling plainly. */
+    const sug = suggestedReference(query) ||
+      (() => { const i = bookSuggestion(query);
+        return i >= 0 ? { bookIdx: i, ch: 1, v: 1 } : null; })();
+    if (sug) {
+      return "No book matches \u201C" + query + "\u201D. " +
+        "Did you mean " + BOOKMETA[sug.bookIdx].name +
+        "? Type " + refInWords(nearestRef(
+          { bookIdx: sug.bookIdx, ch: sug.ch, v: sug.v,
+            endCh: sug.ch, endV: sug.v })) +
+        " and tap Go, or tap All books above.";
+    }
     /* Dead ends fixed v54: never suggest a book the
        testament filter is hiding (New Testament pill +
        "gen" used to answer "try gen"). */
@@ -7769,8 +7801,25 @@ function goTo(b, ch, verse, opts) {
   }
   bookIdx = Math.min(BOOKMETA.length - 1, Math.max(0, b));
   chapter = Math.min(BOOKMETA[bookIdx].chapters, Math.max(1, ch));
-  anchorVerse = verse || 1;
+  /* Bad-input v225: anchor never claims a verse the
+     chapter does not have (title/URL/saved place
+     stay true even from a malformed link/place). */
+  const maxVerse = (typeof verseCount === "function" &&
+    verseCount(bookIdx, chapter)) || 200;
+  const wantVerse = Math.floor(Number(verse)) || 1;
+  anchorVerse = Math.min(maxVerse, Math.max(1, wantVerse));
   highlight = opts.highlight || null;
+  if (highlight) {
+    highlight = {
+      from: Math.min(maxVerse, Math.max(1,
+        Math.floor(Number(highlight.from)) || anchorVerse)),
+      to: Math.min(maxVerse, Math.max(1,
+        Math.floor(Number(highlight.to)) || anchorVerse))
+    };
+    if (highlight.to < highlight.from) {
+      highlight.to = highlight.from;
+    }
+  }
   /* Page flip v34: a landing verse opens on its own page;
      turning back across a chapter opens on its last page. */
   pendingLastPage = !!opts.pageLast;
@@ -8344,25 +8393,122 @@ function verseCount(idx, ch) {
   const book = VERSE_COUNTS[idx];
   return book && ch >= 1 && ch <= book.length ? book[ch - 1] : 0;
 }
+/* Bad-input v225 helpers: unicode digits read as
+   numbers (fullwidth, Arabic-Indic, Devanagari),
+   accents folded for book names, nearest-spelling
+   suggestion by edit distance — a suggestion is
+   offered, never silently substituted. */
+function normalizeDigits(s) {
+  return String(s || "").replace(
+    /[\u0660-\u0669\u06f0-\u06f9\u0966-\u096f\uff10-\uff19]/g,
+    ch => {
+      const c = ch.codePointAt(0);
+      const base = c >= 0xff10 ? 0xff10
+        : c >= 0x0966 ? 0x0966
+        : c >= 0x06f0 ? 0x06f0 : 0x0660;
+      return String(c - base);
+    });
+}
+function foldBookKey(s) {
+  return normalizeDigits(s).toLowerCase()
+    .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]/g, "");
+}
+function editDistance(a, b) {
+  const rows = Array.from({ length: a.length + 1 },
+    (_, i) => [i]);
+  for (let j = 1; j <= b.length; j++) rows[0][j] = j;
+  for (let i = 1; i <= a.length; i++) {
+    for (let j = 1; j <= b.length; j++) {
+      rows[i][j] = Math.min(
+        rows[i - 1][j] + 1, rows[i][j - 1] + 1,
+        rows[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      /* swapped neighbours ("Jonh") count one step */
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] &&
+          a[i - 2] === b[j - 1]) {
+        rows[i][j] = Math.min(rows[i][j],
+          rows[i - 2][j - 2] + 1);
+      }
+    }
+  }
+  return rows[a.length][b.length];
+}
+function bookSuggestion(raw, ch, v) {
+  const key = foldBookKey(raw);
+  if (key.length < 3) return -1;
+  const cands = [];
+  BOOKMETA.forEach((meta, i) => {
+    const d = editDistance(key, foldBookKey(meta.name));
+    if (d <= 2) cands.push({ i, d });
+  });
+  Object.entries(ABBREV).forEach(([abbr, name]) => {
+    if (abbr.length < 3) return;
+    const d = editDistance(key, abbr);
+    if (d <= 2) {
+      const i = BOOKMETA.findIndex(b => b.name === name);
+      const held = cands.find(c => c.i === i);
+      if (held) held.d = Math.min(held.d, d);
+      else cands.push({ i, d });
+    }
+  });
+  if (!cands.length) return -1;
+  cands.sort((a, b) => a.d - b.d);
+  /* "Jonh 3:16": Jonah is one letter closer, but
+     Jonah 3 has no verse 16 and John 3 does — when
+     a chapter/verse stands in the ask, a book where
+     that place truly stands wins within one letter. */
+  if (ch >= 1 && v >= 1) {
+    const fits = cands.filter(c =>
+      c.d <= cands[0].d + 1 &&
+      ch <= BOOKMETA[c.i].chapters &&
+      v <= verseCount(c.i, ch));
+    if (fits.length) return fits[0].i;
+  }
+  return cands[0].i;
+}
+/* A typed thing that looks like a reference but whose
+   book is misspelled: "Jonh 3:16" -> suggestion ref
+   for John 3:16 (clamped nearest), or null. */
+function suggestedReference(input, requireVerse) {
+  const s = normalizeDigits(input).trim()
+    .replace(/\s+/g, " ");
+  const m = s.match(
+    /^([1-3]?\s*[A-Za-z\u00c0-\u024f]+(?:\s+[A-Za-z\u00c0-\u024f]+)?)\s+(-?\d+)(?::(-?\d+))?$/);
+  if (!m || (requireVerse && !m[3])) return null;
+  const idx = bookSuggestion(m[1],
+    Number(m[2]), m[3] ? Number(m[3]) : 1);
+  if (idx < 0) return null;
+  const cap = n => Math.max(-999999,
+    Math.min(999999, Number(n) || 0));
+  return nearestRef({ bookIdx: idx, ch: cap(m[2]),
+    v: m[3] ? cap(m[3]) : 1,
+    endCh: cap(m[2]), endV: m[3] ? cap(m[3]) : 1 });
+}
 function parseReference(input) {
-  const s = " " + input.toLowerCase().replace(/\./g, "").replace(/\s+/g, " ").trim() + " ";
+  const s = " " + normalizeDigits(input).toLowerCase()
+    .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .replace(/\./g, "").replace(/\s+/g, " ").trim() + " ";
   for (const { key, idx } of BOOK_KEYS) {
     const pos = s.indexOf(" " + key + " ");
     let at = -1, keyLen = 0;
     if (pos === 0) { at = 0; keyLen = key.length + 1; }
     if (at < 0) continue;
     const rest = s.slice(at + keyLen + 1).trim();
-    const m = rest.match(/^(\d+)(?::(\d+))?(?:\s*[-–]\s*(?:(\d+):)?(\d+))?$/);
+    /* Bad-input v225: negative and zero numbers parse
+       too, so they get the plain range answer instead
+       of falling through to a word search. Huge digit
+       strings cap at a sentinel — never Infinity in
+       the reader's face. */
+    const m = rest.match(/^(-?\d+)(?::(-?\d+))?(?:\s*[-–]\s*(?:(-?\d+):)?(-?\d+))?$/);
     if (!m) continue;
-    /* Raw numbers, never silently clamped: refProblem below
-       names the real range, nearestRef offers the nearest
-       valid place honestly. */
-    const ch = Number(m[1]);
-    const v = m[2] ? Number(m[2]) : 1;
+    const cap = n => Math.max(-999999,
+      Math.min(999999, Number(n) || 0));
+    const ch = cap(m[1]);
+    const v = m[2] ? cap(m[2]) : 1;
     let endCh = ch, endV = v;
     if (m[4]) {
-      if (m[3]) { endCh = Number(m[3]); endV = Number(m[4]); }
-      else endV = Number(m[4]);
+      if (m[3]) { endCh = cap(m[3]); endV = cap(m[4]); }
+      else endV = cap(m[4]);
     }
     return { bookIdx: idx, ch, v, endCh, endV };
   }
@@ -8373,21 +8519,23 @@ function parseReference(input) {
    not exist. */
 function refProblem(ref) {
   const meta = BOOKMETA[ref.bookIdx];
+  const shown = n => Math.abs(n) > 9999
+    ? "that number" : String(n);
   if (ref.ch < 1 || ref.ch > meta.chapters) {
     return meta.name + " has " + meta.chapters +
       (meta.chapters === 1 ? " chapter" : " chapters") +
-      " — there is no " + meta.name + " " + ref.ch + ".";
+      " — there is no " + meta.name + " " + shown(ref.ch) + ".";
   }
   const verses = verseCount(ref.bookIdx, ref.ch);
   if (ref.v < 1 || ref.v > verses) {
     return meta.name + " " + ref.ch + " has " + verses +
       (verses === 1 ? " verse" : " verses") +
-      " — there is no " + meta.name + " " + ref.ch + ":" + ref.v + ".";
+      " — there is no " + meta.name + " " + ref.ch + ":" + shown(ref.v) + ".";
   }
   if (ref.endCh < ref.ch || ref.endCh > meta.chapters) {
     return meta.name + " has " + meta.chapters +
       (meta.chapters === 1 ? " chapter" : " chapters") +
-      " — the range cannot end at " + meta.name + " " + ref.endCh + ".";
+      " — the range cannot end at " + meta.name + " " + shown(ref.endCh) + ".";
   }
   const endVerses = verseCount(ref.bookIdx, ref.endCh);
   if (ref.endV < 1 || ref.endV > endVerses ||
@@ -8395,7 +8543,7 @@ function refProblem(ref) {
     return meta.name + " " + ref.endCh + " has " + endVerses +
       (endVerses === 1 ? " verse" : " verses") +
       " — the range cannot end at " + meta.name + " " +
-      ref.endCh + ":" + ref.endV + ".";
+      ref.endCh + ":" + shown(ref.endV) + ".";
   }
   return null;
 }
@@ -18047,7 +18195,7 @@ function runSearch() {
         "A first word search loads the whole Bible, about 4 MB; after that it is kept on this device.";
     return;
   }
-  const strongsMatch = /^\s*(?:strong'?s\s*)?([hg])\s*0*(\d{1,4})\s*$/i.exec(query);
+  const strongsMatch = /^\s*(?:strong'?s\s*)?([hg])\s*0*(\d{1,6})\s*$/i.exec(normalizeDigits(query));
   if (strongsMatch && diveMode === "kid") {
     /* Kid gating v78 (Dec 24 audit): a Strong's-number
        search in Kid mode used to open the full adult
@@ -18062,6 +18210,19 @@ function runSearch() {
   }
   if (strongsMatch) {
     const num = strongsMatch[1].toUpperCase() + Number(strongsMatch[2]);
+    /* Bad-input v225: a number outside the Strong's
+       range answers plainly — no empty lemma list
+       dressed as a result. */
+    const maxStrong = num[0] === "H" ? 8674 : 7530;
+    if (Number(num.slice(1)) < 1 ||
+        Number(num.slice(1)) > maxStrong) {
+      els.searchStatus.textContent = "There is no Strong's " +
+        num + ". " + (num[0] === "H" ? "Hebrew" : "Greek") +
+        " numbers here run " + num[0] + "1 to " + num[0] +
+        maxStrong + " — check the number and try again. " +
+        "Nothing is guessed.";
+      return;
+    }
     els.searchStatus.textContent = "Strong's " + num +
       " — every verse tagged with that exact " +
       (num[0] === "H" ? "Hebrew" : "Greek") + " word.";
@@ -18103,6 +18264,31 @@ function runSearch() {
       returnLabel: "Search",
       returnAction: withScrollRestore(() => showView("search"))
     });
+    return;
+  }
+  /* Bad-input v225: "Jonh 3:16" gets a plain
+     suggestion chip, not a silent word search. */
+  const sugRef = suggestedReference(query, true);
+  if (sugRef) {
+    els.searchStatus.textContent =
+      "That book name could not be read. Did you mean " +
+      refInWords(sugRef) + "?";
+    const div = document.createElement("div");
+    div.className = "search-result";
+    const head = document.createElement("button");
+    head.type = "button";
+    head.className = "chip";
+    head.textContent = "Open " + refInWords(sugRef);
+    head.setAttribute("aria-label",
+      "Go to " + refInWords(sugRef));
+    head.addEventListener("click", () => {
+      jumpToRef([sugRef.bookIdx, sugRef.ch, sugRef.v], {
+        returnLabel: "Search",
+        returnAction: withScrollRestore(() => showView("search"))
+      });
+    });
+    div.appendChild(head);
+    els.searchResults.appendChild(div);
     return;
   }
   els.searchStatus.textContent = "Loading the whole Bible for search…";
@@ -19228,8 +19414,22 @@ $("journalSave").addEventListener("click", () => {
      become tappable @ chips on save — no "@" to type. */
   const text = autoAtRefs(resolveNotePlaceholders(
     rawText, readingPlaceRef()));
+  /* Bad-input v225: a typed @ reference that cannot
+     stand (misspelled book, chapter/verse out of
+     range) stays exactly as written — and the save
+     status says so plainly, never silent. */
+  const unstood = (rawText.match(
+    /@[1-3]?\s*[A-Za-z]+(?:\s+[A-Za-z]+)?\s+-?\d+:-?\d+/g) || [])
+    .filter(tok => {
+      const r = parseReference(tok.slice(1));
+      return !r || !!refProblem(r);
+    });
   const chipped = (text !== rawText
     ? " References became tappable @ chips." : "") +
+    (unstood.length
+      ? " \u201C" + unstood[0] + "\u201D could not be read as " +
+        "a verse reference, so it stayed exactly as written."
+      : "") +
     (wasDamaged
       ? " Your damaged journal copy was kept aside, not deleted."
       : "");
@@ -21909,7 +22109,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-keyboard-screen-reader-v224";
+const OFFLINE_CACHE = "radar-bad-input-recovery-v225";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
@@ -22343,46 +22543,98 @@ function syncDeepLink(push) {
   deepLinkLastPlace = placeKey;
 }
 function parseDeepLink(search) {
+  /* Bad-input v225: strict whole numbers only (3.5
+     and 1e2 are not chapters), unicode digits read,
+     empty params named, chapter AND verse clamped
+     to the nearest true place, misspelled book
+     carries a suggestion, Strong's range checked.
+     problems[] holds plain words for the note. */
   const q = new URLSearchParams(search || "");
   const out = { bookIdx: -1, chapter: 0, verse: 0,
-    strongs: "", invalid: false, any: false };
+    strongs: "", invalid: false, any: false,
+    problems: [], suggestion: -1 };
+  const has = k => q.has(k);
   const bookRaw = (q.get("book") || "").trim();
-  const chRaw = (q.get("chapter") || "").trim();
-  const vRaw = (q.get("verse") || "").trim();
-  const sRaw = (q.get("strongs") || "").trim();
-  if (bookRaw || chRaw || vRaw || sRaw) out.any = true;
-  if (bookRaw) {
-    const key = bookRaw.toLowerCase()
-      .replace(/[^a-z0-9]/g, "");
+  const chRaw = normalizeDigits(q.get("chapter") || "").trim();
+  const vRaw = normalizeDigits(q.get("verse") || "").trim();
+  const sRaw = normalizeDigits(q.get("strongs") || "").trim();
+  if (has("book") || has("chapter") || has("verse") ||
+      has("strongs")) out.any = true;
+  const whole = raw => /^-?\d+$/.test(raw)
+    ? Math.max(-999999, Math.min(999999, Number(raw)))
+    : null;
+  if (has("book") && !bookRaw) {
+    out.invalid = true;
+    out.problems.push("the link named no book");
+  } else if (bookRaw) {
+    const key = foldBookKey(bookRaw);
     let i = BOOKMETA.findIndex(b =>
-      b.name.toLowerCase().replace(/[^a-z0-9]/g, "") ===
-        key);
+      foldBookKey(b.name) === key);
     if (i < 0 && ABBREV[key]) {
       i = BOOKMETA.findIndex(b => b.name === ABBREV[key]);
     }
-    if (i < 0) out.invalid = true;
-    else out.bookIdx = i;
-  }
-  if (chRaw) {
-    const n = Number(chRaw);
-    if (!Number.isInteger(n) || n < 1) out.invalid = true;
-    else out.chapter = n;
-  }
-  if (vRaw) {
-    const n = Number(vRaw);
-    if (!Number.isInteger(n) || n < 1 || n > 200) {
+    if (i < 0) {
       out.invalid = true;
-    } else out.verse = n;
+      out.suggestion = bookSuggestion(bookRaw,
+        whole(chRaw) || 0, whole(vRaw) || 0);
+      out.problems.push("the book name could not be read" +
+        (out.suggestion >= 0
+          ? " — did you mean " +
+            BOOKMETA[out.suggestion].name + "?"
+          : ""));
+    } else out.bookIdx = i;
   }
-  if (sRaw) {
-    const nums = parseStrongsNumbers(sRaw);
-    if (!nums.length) out.invalid = true;
-    else out.strongs = nums[0];
+  let chParsed = false, vParsed = false;
+  if (has("chapter")) {
+    const n = chRaw ? whole(chRaw) : null;
+    if (n === null) {
+      out.invalid = true;
+      out.problems.push("the chapter could not be read");
+    } else { out.chapter = n; chParsed = true; }
   }
-  if (out.bookIdx >= 0 && out.chapter >
-      BOOKMETA[out.bookIdx].chapters) {
+  if (has("verse")) {
+    const n = vRaw ? whole(vRaw) : null;
+    if (n === null) {
+      out.invalid = true;
+      out.problems.push("the verse could not be read");
+    } else { out.verse = n; vParsed = true; }
+  }
+  if (has("strongs")) {
+    const m = sRaw.match(/^([HGhg])0*(\d{1,5})$/);
+    const n = m ? Number(m[2]) : 0;
+    const maxStrong = m && m[1].toUpperCase() === "H"
+      ? 8674 : 7530;
+    if (!m || n < 1 || n > maxStrong) {
+      out.invalid = true;
+      out.problems.push(sRaw
+        ? "the word number could not be read"
+        : "the link named no word number");
+    } else out.strongs = m[1].toUpperCase() + n;
+  }
+  if (out.bookIdx >= 0) {
+    const meta = BOOKMETA[out.bookIdx];
+    if (chParsed && (out.chapter < 1 ||
+        out.chapter > meta.chapters)) {
+      out.invalid = true;
+      out.problems.push(meta.name + " has " +
+        meta.chapters + " chapters");
+      out.chapter = Math.min(meta.chapters,
+        Math.max(1, out.chapter));
+    }
+    if (!out.chapter) out.chapter = 1;
+    const verses = verseCount(out.bookIdx, out.chapter);
+    if (vParsed && (out.verse < 1 || out.verse > verses)) {
+      out.invalid = true;
+      out.problems.push(meta.name + " " + out.chapter +
+        " has " + verses + " verses");
+      out.verse = Math.min(verses, Math.max(1, out.verse));
+    }
+    if (!out.verse) out.verse = 1;
+  } else if ((has("chapter") || has("verse")) &&
+      !out.strongs && !has("book")) {
     out.invalid = true;
-    out.chapter = BOOKMETA[out.bookIdx].chapters;
+    out.problems.push(
+      "the link named a chapter or verse but no book");
   }
   return out;
 }
@@ -22443,8 +22695,11 @@ function applyDeepLinkBoot() {
   }
   if (link.invalid && link.bookIdx < 0 &&
       !link.strongs) {
-    deepLinkNote = "That link could not be read — " +
-      "showing your saved place.";
+    deepLinkNote = "That link could not be read" +
+      (link.problems.length
+        ? " (" + link.problems.join("; ") + ")"
+        : "") +
+      " — showing your saved place.";
     return "";
   }
   if (link.bookIdx >= 0 || link.strongs) {
@@ -22459,8 +22714,12 @@ function applyDeepLinkBoot() {
   }
   if (link.invalid) {
     deepLinkNote = "Part of that link could not be " +
-      "read — showing the nearest true place. " +
-      deepLinkHintText(link);
+      "read" + (link.problems.length
+        ? " (" + link.problems.join("; ") + ")"
+        : "") +
+      " — showing the nearest true place, " +
+      BOOKMETA[bookIdx].name + " " + chapter + ":" +
+      anchorVerse + ". " + deepLinkHintText(link);
   }
   return link.strongs;
 }
@@ -22474,7 +22733,22 @@ window.addEventListener("popstate", () => {
         deepLinkSessionOpen = true;
       }
       deepLinkHintDismissed = false;
-      deepLinkNote = deepLinkHintText(link);
+      deepLinkNote = link.invalid
+        ? "Part of that link could not be read" +
+          (link.problems.length
+            ? " (" + link.problems.join("; ") + ")"
+            : "") +
+          " — showing the nearest true place. " +
+          deepLinkHintText(link)
+        : deepLinkHintText(link);
+    } else if (link.any && link.invalid) {
+      /* Bad-input v225: a malformed history link keeps
+         the current place and says so plainly. */
+      deepLinkHintDismissed = false;
+      deepLinkNote = "That link could not be read" +
+        (link.problems.length
+          ? " (" + link.problems.join("; ") + ")"
+          : "") + " — staying where you are.";
     } else {
       deepLinkNote = "";
     }
