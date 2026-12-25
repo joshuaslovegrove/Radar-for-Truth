@@ -4035,3 +4035,13 @@ html[data-easy="on"] .first-chapter-choices .btn{min-height:64px}
 .guide-chunk p{margin:0 0 8px; line-height:1.55}
 .guide-chunk p:last-child{margin-bottom:0}
 .guide-minihead{margin-top:14px}
+
+/* Easy toggles v195 */
+.trust-bar{display:flex; align-items:center; justify-content:center; gap:10px; flex-wrap:wrap}
+.header-easy-toggle{min-height:48px; border-radius:999px; padding:6px 14px; font-size:.9em; font-weight:bold}
+.header-easy-toggle[aria-pressed="true"]{background:var(--accent); color:var(--on-accent, #141413); text-decoration:underline; text-underline-offset:3px}
+.guide-easy-row{display:flex; align-items:center; gap:8px; flex-wrap:wrap; border:1px solid var(--border); border-radius:14px; padding:10px 12px}
+.guide-easy-row span{flex:1 1 180px; line-height:1.35}
+.guide-easy-row .btn{min-width:72px; min-height:52px; font-weight:bold}
+.guide-easy-row .btn[aria-pressed="true"]{background:var(--accent); color:var(--on-accent, #141413); text-decoration:underline; text-underline-offset:3px}
+html[data-easy="on"] .header-easy-toggle,html[data-easy="on"] .guide-easy-row .btn{min-height:60px}

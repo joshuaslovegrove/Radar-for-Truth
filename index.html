@@ -59,7 +59,7 @@
        button"): quiet "? Help" top-left, opposite the •••
        Settings button top-right, place pill between them.
        Opens How to Use directly; Back returns exact place. -->
-  <p class="trust-bar">Exact BSB text · Sources labeled · No guessed meanings · No account</p>
+  <div class="trust-bar"><span>Exact BSB text · Sources labeled · No guessed meanings · No account</span><button id="headerEasyToggle" class="btn header-easy-toggle" type="button" aria-pressed="false" aria-label="Easy reading: Off">Easy</button></div>
   <button id="helpBtn" class="btn help-btn" type="button"
     aria-label="Guide — how to use Radar">Guide</button>
   <button id="placePillBtn" class="btn primary place-pill" type="button"
@@ -377,7 +377,7 @@
           only — context gives the meaning; debated roots are
           omitted or marked uncertain.</p>
       </div>
-        <p class="aa-version">Radar for Truth — Guide chunks v194</p>
+        <p class="aa-version">Radar for Truth — Easy toggles v195</p>
       </details>
     </div>
   </div>
@@ -1039,8 +1039,11 @@
            mode honestly when one starts. -->
       <div class="help-settings-links" role="group"
         aria-label="Settings shortcuts">
-        <button class="btn help-settings-link" type="button"
-          data-settings-link="easy">Easy reading — open in Settings →</button>
+        <div class="guide-easy-row" role="group" aria-label="Easy reading">
+          <span><strong>Easy reading</strong><br><small>Bigger words and buttons.</small></span>
+          <button id="guideEasyOff" class="btn" type="button" aria-pressed="true" aria-label="Easy reading: Off">Off</button>
+          <button id="guideEasyOn" class="btn" type="button" aria-pressed="false" aria-label="Easy reading: On">On</button>
+        </div>
         <button class="btn help-settings-link" type="button"
           data-settings-link="mode">Deep dive mode — open in Settings →</button>
         <button class="btn help-settings-link" type="button"
@@ -1093,9 +1096,10 @@
           <p>Study holds Topics, Reading Plans, Doctrine, Foundations, and Guided Trails.</p>
           <p>Radar selection · Scripture quoted exactly. Settings holds display, offline download, backup, and sources.</p></section>
       </div>
-      <h3>Keyboard shortcuts</h3>
+      <h3 id="guide-shortcuts">Keyboard shortcuts</h3>
       <ul class="quick-reference">
         <li><strong>←</strong> and <strong>→</strong> — previous or next chapter while reading; previous or next word while a word panel is open.</li>
+        <li><strong>?</strong> — open this shortcut list. It never fires while you are typing, and it is separate from the small <strong>?</strong> lesson marks in the word panel.</li>
         <li><strong>/</strong> — open Search and put the cursor in the search box. It never fires while you are typing.</li>
         <li><strong>Esc</strong> — close the topmost open thing: a popup, the word panel, the book picker, Settings, or this Guide.</li>
         <li><strong>Space</strong> — pause or resume Listen while it is playing, unless a button is focused (then Space presses that button, as usual).</li>

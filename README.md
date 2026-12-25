@@ -2651,6 +2651,11 @@ Library live in the household version.
     Root / Related verses / Save & note and more;
     longest panel answer chunked. No screenshots.
     No new files; Download All stays 126.
+170l. Easy toggles v195 (Dec 25, 2026; audit):
+    Easy reading toggle in Guide top and reader
+    header, one shared state; ? opens keyboard
+    shortcuts, never while typing. No new files;
+    Download All stays 126.
 171. GitHub Pages live; test on a real phone
 172. Android wrapper (APK), signed, direct share
 

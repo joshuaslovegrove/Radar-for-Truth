@@ -1,3 +1,6 @@
+/* Easy toggles + ? shortcut v195 (audit):
+   Guide top and reader header share the one
+   Easy state; ? opens shortcuts, never typing. */
 /* Guide chunks v194 (Meta AI audit): Quick
    reference and the longest panel answer split
    into short headed chunks; filter/anchors stay. */
@@ -3802,6 +3805,8 @@ function applyEasyReading() {
   document.documentElement.dataset.easy =
     easyReading ? "on" : "off";
   [[false, els.easyOff], [true, els.easyOn],
+   [false, document.getElementById("guideEasyOff")],
+   [true, document.getElementById("guideEasyOn")],
   ].forEach(([on, btn]) => {
     if (!btn) return;
     btn.setAttribute("aria-pressed",
@@ -3819,6 +3824,16 @@ function applyEasyReading() {
     : "For older eyes and hands: bigger words and " +
       "buttons, and the top bar stays put.";
   if (els.easyNote) els.easyNote.textContent = note;
+  const headerEasy = document.getElementById(
+    "headerEasyToggle");
+  if (headerEasy) {
+    headerEasy.setAttribute("aria-pressed",
+      easyReading ? "true" : "false");
+    headerEasy.setAttribute("aria-label",
+      "Easy reading: " + (easyReading ? "On" : "Off"));
+    headerEasy.textContent = easyReading
+      ? "Easy ✓" : "Easy";
+  }
   /* Easy print v97: the Print chapter button stands
      only while Easy reading is on. */
   if (els.printChapterBtn) {
@@ -3840,10 +3855,18 @@ function setEasyReading(on) {
   }
 }
 [[false, els.easyOff], [true, els.easyOn],
+ [false, document.getElementById("guideEasyOff")],
+ [true, document.getElementById("guideEasyOn")],
 ].forEach(([on, btn]) => {
   if (!btn) return;
   btn.addEventListener("click", () => setEasyReading(on));
 });
+const headerEasyToggle = document.getElementById(
+  "headerEasyToggle");
+if (headerEasyToggle) {
+  headerEasyToggle.addEventListener("click", () =>
+    setEasyReading(!easyReading));
+}
 /* ? lesson v112: Settings and Help paint from the
    same state. Hiding is one tap in any explainer
    ("Don't show ? again") or here; showing again
@@ -20239,7 +20262,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-guide-chunks-v194";
+const OFFLINE_CACHE = "radar-easy-toggles-v195";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
@@ -21104,6 +21127,15 @@ document.addEventListener("keydown", e => {
     return;
   }
   if (typing) return;
+  if (e.key === "?") {
+    e.preventDefault();
+    if (typeof openGuideAnchor === "function") {
+      openGuideAnchor("guide-shortcuts");
+    } else {
+      showView("howto", true);
+    }
+    return;
+  }
   if (e.key === "/") {
     e.preventDefault();
     if (!els.panel.classList.contains("hidden")) {
