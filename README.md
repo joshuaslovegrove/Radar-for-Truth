@@ -3145,6 +3145,17 @@ Library live in the household version.
     Treasury CC BY 4.0 — named in LICENSE scope
     note, ATTRIBUTION, README License section,
     and Sources. Download All stays 126.
+170ax. Verify criteria v233 (Dec 25, 2026; Joshua
+    pasted Meta AI done criteria ~2:27 PM):
+    verify.mjs extended — per-book table diffed
+    against README, Download All manifest checked
+    at 126 files all present, traced counts
+    3,618 OT / 1,979 NT, nonzero exit on drift
+    (failure path tested). Plain-sense random-20
+    sample flagged impurity, instructed, and
+    blessings; derivation-lead glosses now carry
+    the rendered sense instead of misleading or
+    emptying. Download All stays 126.
 171. GitHub Pages live; test on a real phone
 172. Android wrapper (APK), signed, direct share
 
@@ -3154,8 +3165,12 @@ Nothing called done until the reader's side verifies it.
 ## Verify it yourself
 
 `node verify.mjs` — no dependencies. It counts the
-bundled books/chapters/verses (66 / 1,189 / 31,102)
-and recomputes the bundle checksum published below.
+bundled books/chapters/verses (66 / 1,189 / 31,102),
+diffs the per-book table below against the bundle,
+recomputes the bundle checksum published below,
+checks the Download All manifest (126 files, every
+one present on disk), and counts the traced entries
+(3,618 OT / 1,979 NT). Any drift exits nonzero.
 Download a fresh `bsb.txt` from bereanbible.com and
 run `node verify.mjs path/to/bsb.txt` to diff every
 bundled verse against it, verse by verse.

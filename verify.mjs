@@ -3,8 +3,11 @@
    No dependencies. Usage:
      node verify.mjs
        Counts books/chapters/verses from the bundled
-       data/books/*.js and recomputes the bundle
-       checksum published in README / Sources.
+       data/books/*.js, diffs the per-book table
+       against README, recomputes the bundle checksum,
+       checks the Download All manifest (126 files,
+       all present), and counts traced entries
+       (3,618 OT / 1,979 NT). Any drift exits 1.
      node verify.mjs path/to/bsb.txt
        Also diffs every bundled verse against a fresh
        bereanbible.com/bsb.txt download, verse by
@@ -13,7 +16,7 @@
        words, punctuation, and capitalization are not.
    Exit code 0 = every check passed. */
 import { createHash } from "node:crypto";
-import { readFileSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import vm from "node:vm";
@@ -25,6 +28,7 @@ const files = readdirSync(booksDir)
 
 const EXPECTED = {
   books: 66, chapters: 1189, verses: 31102,
+  downloadAll: 126, tracedOT: 3618, tracedNT: 1979,
   checksum:
     "1adaf2bdeaeaff96a9cb7ffefc42a67f95cc5282a5a8780f6702d3ca7edae81c"
 };
@@ -73,6 +77,80 @@ for (const f of files) {
 const checksum = hash.digest("hex");
 check("bundle checksum", checksum === EXPECTED.checksum,
   checksum);
+
+
+/* Per-book table vs README: parse the published
+   "Genesis 50/1,533 · ..." completeness list and
+   diff every book against the bundle. */
+const readme = readFileSync(join(root, "README.md"), "utf8");
+const tableStart = readme.indexOf("Genesis 50/1,533");
+const tableEnd = readme.indexOf("Total 66 books", tableStart);
+const tableText = tableStart >= 0 && tableEnd > tableStart
+  ? readme.slice(tableStart, tableEnd) : "";
+const published = new Map();
+for (const m of tableText.matchAll(
+    /([1-3]? ?[A-Za-z]+(?: of [A-Za-z]+)?) (\d+)\/([\d,]+)/g)) {
+  published.set(m[1].trim(),
+    [Number(m[2]), Number(m[3].replace(/,/g, ""))]);
+}
+let tableMismatch = 0;
+const tableExamples = [];
+for (const name of names) {
+  const ch = books[name].chapters.length;
+  const vs = books[name].chapters.reduce((a, c) => a + c.length, 0);
+  const pub = published.get(name) ||
+    (name === "Psalm" ? published.get("Psalms") : undefined);
+  if (!pub || pub[0] !== ch || pub[1] !== vs) {
+    tableMismatch++;
+    if (tableExamples.length < 5) tableExamples.push(
+      name + " bundle " + ch + "/" + vs +
+      " vs README " + (pub ? pub.join("/") : "missing"));
+  }
+}
+check("per-book table matches README",
+  published.size === EXPECTED.books && tableMismatch === 0,
+  published.size + " published rows, " + tableMismatch +
+  " mismatches" + (tableExamples.length
+    ? "; e.g. " + tableExamples.join("; ") : ""));
+
+/* Download All manifest: the offlineFileList() array in
+   app.js plus one data/books/<slug>.js per BOOKMETA entry
+   must total 126, and every listed file must exist. */
+const appJs = readFileSync(join(root, "app.js"), "utf8");
+const listMatch = appJs.match(
+  /function offlineFileList\(\) \{([\s\S]*?)\n\}/);
+const listed = listMatch
+  ? [...listMatch[1].matchAll(/"([^"]+)"/g)].map(m => m[1])
+      .filter(f => /\.(html|css|js|json|svg|png)$/.test(f) &&
+        f !== ".js" && !f.endsWith("/"))
+  : [];
+vm.runInContext(
+  readFileSync(join(root, "data", "bookmeta.js"), "utf8"),
+  sandbox, { filename: "bookmeta.js" });
+const bookmeta = sandbox.window.RADAR_BOOKMETA || [];
+const manifest = listed.concat(
+  bookmeta.map(b => "data/books/" + b.slug + ".js"));
+const missingFiles = manifest.filter(f => !existsSync(join(root, f)));
+check("Download All manifest = 126 files",
+  manifest.length === EXPECTED.downloadAll,
+  manifest.length + " listed (" + listed.length +
+  " named + " + bookmeta.length + " books)");
+check("Download All files exist on disk",
+  missingFiles.length === 0,
+  missingFiles.length + " missing" +
+  (missingFiles.length ? "; e.g. " + missingFiles.slice(0, 5).join(", ") : ""));
+
+/* Traced-entry counts vs the stated 3,618 OT / 1,979 NT. */
+for (const [file, key, label, expected] of [
+  ["lexicon-ot.js", "RADAR_LEXICON_OT", "traced OT entries", EXPECTED.tracedOT],
+  ["lexicon-nt.js", "RADAR_LEXICON_NT", "traced NT entries", EXPECTED.tracedNT]
+]) {
+  vm.runInContext(
+    readFileSync(join(root, "data", file), "utf8"),
+    sandbox, { filename: file });
+  const count = (sandbox.window[key] || []).length;
+  check(label, count === expected, count + " entries");
+}
 
 /* Optional verse-by-verse diff against fresh bsb.txt. */
 const bsbPath = process.argv[2];

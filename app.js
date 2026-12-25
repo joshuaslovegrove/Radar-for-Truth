@@ -1,3 +1,13 @@
+/* Verify criteria v233 (Joshua pasted Meta AI done
+   criteria Dec 25 2026 ~2:27 PM): verify.mjs now
+   diffs the per-book table against README, checks
+   the Download All manifest (126 files, all present
+   on disk), and counts traced entries (3,618 OT /
+   1,979 NT); any drift exits nonzero (failure path
+   tested). Plain-sense random-20 sample (seed
+   20261225) flagged impurity/instructed/blessings;
+   derivation-lead glosses now carry the rendered
+   sense. No new offline files; Download All 126. */
 /* MIT license v232 (Joshua chose MIT Dec 25 2026
    ~2:17 PM): LICENSE added — MIT, Joshua
    Lovegrove, covering his own code and original
@@ -15179,7 +15189,25 @@ function plainSenseText(meaning, forms, strongs) {
     .replace(/\s+/g, " ").trim();
   const parts = core.split(/;\s*/).filter(Boolean);
   core = parts[0] || "";
-  if (core.length < 30 && parts[1] &&
+  /* Plain-sense sample v233: a gloss may lead with a
+     derivation or a narrow sense and name the rendered
+     sense after a semicolon ("Properly, rejection; by
+     implication, impurity..."). When a later part names
+     a rendered form the core lacks, carry that part too
+     instead of letting the first fragment mislead. */
+  const formWords = (forms || []).map(f =>
+    String(f).trim().toLowerCase()
+      .replace(/(ing|ed|es|s)$/, "")).filter(f => f.length >= 4);
+  const later = parts.slice(1).find(part =>
+    formWords.some(f => new RegExp(
+      "\\b" + f.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") +
+      "\\w*", "i").test(part)) &&
+    !formWords.some(f => core.toLowerCase().includes(f)));
+  if (later) {
+    core = core.trim() + "; " + later.replace(
+      /^(by implication|hence|especially),?\s*/i, "")
+      .replace(/\.$/, "");
+  } else if (core.length < 30 && parts[1] &&
       !/^(by |especially|figuratively|literally|abstractly|specifically)/i.test(parts[1])) {
     core += ", " + parts[1].replace(/\.$/, "");
   }
@@ -15202,6 +15230,11 @@ function plainSenseText(meaning, forms, strongs) {
     .replace(/,\s*\./g, ".");
   /* derivation-only glosses ("Perhaps akin to G142") say nothing
      plain — the renderings sentence carries the sense instead */
+  /* Derivation lead-ins naming another Strong's number
+     ("And from G40 ..., i.e. hallowed") keep the sense
+     after "i.e." instead of emptying the summary. */
+  core = core.replace(
+    /^.*\b[HG]\d+\b[^.;]*,?\s*(?:that is|i\.e\.),?\s*/i, "");
   if (/^(perhaps )?(akin to|compare|from)\b/i.test(core) ||
       /\b[HG]\d+\b/.test(core)) core = "";
   if (core) core = core[0].toUpperCase() + core.slice(1) + ".";
@@ -22401,7 +22434,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-mit-license-v232";
+const OFFLINE_CACHE = "radar-verify-criteria-v233";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
