@@ -2433,7 +2433,18 @@ html[data-easy="on"] .panel .drawer-head{min-height:60px}
   color:var(--muted); font-size:.9em; line-height:1.45;
   padding:6px 2px 2px;
 }
-.seed-garden{margin-top:18px}
+.seed-garden{margin-top:10px}
+/* Study growth v137: card progress + garden
+   preview — words and counts, never color alone;
+   Easy reading wraps the preview to two lines. */
+.study-card .study-card-progress{
+  color:var(--text); font-weight:bold; font-size:.88em;
+}
+.garden-preview{
+  margin:18px 0 0; text-align:center; color:var(--muted);
+  font-size:.95em; line-height:1.5; font-weight:bold;
+}
+html[data-easy="on"] .garden-preview{font-size:1em}
 /* Studies above garden v123: garden pill centered
    below the cards; body breathes when open. */
 .seed-garden .seed-pill-row{margin-top:0}

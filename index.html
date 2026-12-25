@@ -265,7 +265,7 @@
           only — context gives the meaning; debated roots are
           omitted or marked uncertain.</p>
       </div>
-        <p class="aa-version">Radar for Truth — Guilt-free classroom v136</p>
+        <p class="aa-version">Radar for Truth — Study growth v137</p>
       </details>
     </div>
   </div>
@@ -476,24 +476,32 @@
         <button class="study-card" type="button" data-study-open="topics">
           <strong>Topics</strong>
           <span>Twelve everyday questions answered with Scripture.</span>
+          <span class="study-card-progress" data-study-progress="topics"></span>
         </button>
         <button class="study-card" type="button" data-study-open="plans">
           <strong>Reading Plans</strong>
           <span>Whole Bible at your own pace. No streaks or guilt.</span>
+          <span class="study-card-progress" data-study-progress="plans"></span>
         </button>
         <button class="study-card" type="button" data-study-open="doctrine">
           <strong>Follow the Doctrine</strong>
           <span>Five core truths and the twenty words they rest on.</span>
+          <span class="study-card-progress" data-study-progress="doctrine"></span>
         </button>
         <button class="study-card" type="button" data-study-open="foundations">
           <strong>Personal Foundations</strong>
           <span>Ten fill-in-the-blank Scripture studies.</span>
+          <span class="study-card-progress" data-study-progress="foundations"></span>
         </button>
       </div>
       <!-- Seed garden v106, below the studies since v123:
            every word dive plants a seed here; return,
            branch, save, and note grow it. Seeds never
            die; nothing is owed. -->
+      <!-- Garden preview v137: stage counts stand
+           visible in one compact line; the pill below
+           still opens the full garden. -->
+      <p id="gardenPreview" class="garden-preview" role="status"></p>
       <div id="seedGarden" class="seed-garden"></div>
       <button class="btn help-link" type="button" data-help-link>Help — how Study works</button>
     </div>

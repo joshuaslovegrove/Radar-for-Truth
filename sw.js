@@ -1,3 +1,8 @@
+/* Radar for Truth — offline cache, Study
+   growth v137 (Joshua, Dec 25 2026, 3:09 AM:
+   garden preview counts, study card progress).
+   No new files; Download All stays 126 files,
+   about 25 MB.) */
 /* Radar for Truth — offline cache, Guilt-free
    classroom v136 (Joshua, Dec 25 2026, 2:41 AM:
    Help locked-seed answer, Settings link,
@@ -520,7 +525,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-classroom-v136";
+const CACHE = "radar-study-growth-v137";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest

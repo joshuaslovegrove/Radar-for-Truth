@@ -1,3 +1,14 @@
+/* Study growth v137 (Joshua, Dec 25 2026,
+   3:09 AM): Study engagement stage 1 — garden
+   stage counts stand visible in one compact
+   preview line above the garden pill, and each
+   study card carries an honest progress line
+   (plans portions, Foundations complete and
+   questions done, Topics and Doctrine counts
+   named plainly, never invented completion).
+   Studies stay above the garden; nothing owed.
+   No new files; Download All stays 126 files,
+   about 25 MB. */
 /* Classroom integration v136 (Joshua, Dec 25
    2026, 2:41 AM): guilt-free classroom stage 3 —
    Help answers the locked-seed question plainly
@@ -3256,6 +3267,9 @@ function showStudyDashboard() {
   }
   if (typeof paintSavedReturn === "function") paintSavedReturn();
   if (typeof paintSeedGarden === "function") paintSeedGarden();
+  if (typeof paintStudyCardProgress === "function") {
+    paintStudyCardProgress();
+  }
   if (els.studyDashboard) els.studyDashboard.classList.remove("hidden");
   if (els.studySubHead) els.studySubHead.classList.add("hidden");
   STUDY_SECTIONS.forEach(id => {
@@ -8419,6 +8433,76 @@ function buildSeedLine(node) {
     "How seeds grow in Radar");
   return line;
 }
+/* Study growth v137: honest progress on each
+   study card — real counts from saved state,
+   repainted when Study opens and after plan or
+   Foundations changes. Topics and Doctrine have
+   no completion state, so their counts are named
+   plainly; nothing is invented, nothing owed. */
+function paintStudyCardProgress() {
+  const set = (id, text) => {
+    const el = document.querySelector(
+      '[data-study-progress="' + id + '"]');
+    if (el) el.textContent = text;
+  };
+  try {
+    const topics = (window.RADAR_TOPICS || []).length;
+    set("topics", topics + " topics to explore");
+    const hinge = hingeWords().length;
+    set("doctrine", hinge + " hinge words to dig");
+    const rec = planState.plans[planState.active];
+    const done = rec && Array.isArray(rec.done)
+      ? new Set(rec.done).size : 0;
+    set("plans", done
+      ? done + " of " + planState.active +
+        " portions read \u2713"
+      : "Begin anytime — no streaks, nothing owed");
+    const progress = foundationsProgress();
+    let complete = 0, questions = 0;
+    FOUNDATIONS.forEach(ws => {
+      const r = progress[ws.id];
+      const d = r ? wsDoneCount(ws, { q: r.q || {} }) : 0;
+      questions += d;
+      if (ws.questions.length && d === ws.questions.length) {
+        complete += 1;
+      }
+    });
+    set("foundations", complete || questions
+      ? complete + " of " + FOUNDATIONS.length +
+        " studies complete \u00b7 " + questions +
+        (questions === 1 ? " question" : " questions") +
+        " done \u2713"
+      : FOUNDATIONS.length +
+        " studies — begin with the first");
+  } catch (e) { /* counts rest until data stands */ }
+}
+/* Garden preview v137: Seed, Sprout, Rooted, and
+   Fruiting counts in one compact line on Study —
+   growth visible without opening the pill. An
+   empty garden invites planting; never zeroes. */
+function paintGardenPreview(entries) {
+  const el = $("gardenPreview");
+  if (!el) return;
+  if (!entries.length) {
+    el.textContent = diveMode === "kid"
+      ? "Your garden is ready — tap any word while " +
+        "reading and a seed is planted."
+      : "Your garden is ready — tap any word while " +
+        "reading and a seed is planted here.";
+    return;
+  }
+  const counts = { seed: 0, sprout: 0, rooted: 0, fruiting: 0 };
+  entries.forEach(([, r]) => { counts[seedStage(r)] += 1; });
+  el.textContent =
+    "\u25cf Seed " + counts.seed +
+    " \u00b7 \u25d0 Sprout " + counts.sprout +
+    " \u00b7 \u25bc Rooted " + counts.rooted +
+    " \u00b7 \u25ce Fruiting " + counts.fruiting;
+  el.setAttribute("aria-label",
+    "Your garden: " + counts.seed + " seed, " +
+    counts.sprout + " sprout, " + counts.rooted +
+    " rooted, " + counts.fruiting + " fruiting");
+}
 function paintSeedGarden() {
   const box = $("seedGarden");
   if (!box) return;
@@ -8426,6 +8510,7 @@ function paintSeedGarden() {
   const entries = Object.entries(seeds)
     .filter(([, r]) => r && typeof r === "object" &&
       typeof r.label === "string");
+  paintGardenPreview(entries);
   box.innerHTML = "";
   /* Studies above garden v123: the garden folds
      behind its own centered seed pill below the
@@ -14112,6 +14197,9 @@ function togglePortionDone(days, day) {
   window.scrollTo({ top: y, behavior: "auto" });
 }
 function renderPlans() {
+  if (typeof paintStudyCardProgress === "function") {
+    paintStudyCardProgress();
+  }
   const activeDef = PLAN_DEFS.find(d => d.days === planState.active);
   const rec = planRecord(activeDef.days);
   const doneSet = new Set(rec.done);
@@ -15098,6 +15186,9 @@ function renderFoundationsList(progress) {
 }
 function updateFoundationsProgressUI(ws) {
   renderFoundationsList(foundationsProgress());
+  if (typeof paintStudyCardProgress === "function") {
+    paintStudyCardProgress();
+  }
   const line = $("foundationsProgressLine");
   if (line && ws) {
     const rec = wsRecord(foundationsProgress(), ws.id);

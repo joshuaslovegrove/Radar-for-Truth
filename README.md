@@ -1925,8 +1925,21 @@ Library live in the household version.
     grouping regression-swept clean. No new
     files; Download All stays 126 files, about
     25 MB.
-128. GitHub Pages live; test on a real phone
-129. Android wrapper (APK), signed, direct share
+128. Study growth v137 (Dec 25, 2026; Joshua
+    3:09 AM). Study engagement stage 1: garden
+    stage counts (Seed, Sprout, Rooted, Fruiting)
+    stand visible in one compact preview line
+    above the garden pill, which still opens the
+    full garden; an empty garden invites planting,
+    never zeroes. Each study card carries an
+    honest progress line — plan portions read,
+    Foundations studies complete and questions
+    done, Topics and hinge-word counts named
+    plainly, never invented completion. Studies
+    stay above the garden. No new files; Download
+    All stays 126 files, about 25 MB.
+129. GitHub Pages live; test on a real phone
+130. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.
