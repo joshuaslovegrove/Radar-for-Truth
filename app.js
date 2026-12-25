@@ -1,3 +1,16 @@
+/* Journal persistence v229 (Joshua Dec 25 2026
+   ~2:07 PM): write, close, reopen, verse tie
+   verified standing (drafts persist, @ chips
+   round-trip). Gap fixed at the promise point:
+   journal save status now names the verse tie
+   and, while never backed up (or 30+ days),
+   plainly warns that clearing site data would
+   erase it and names the export road
+   (Settings -> Backup). Saving also asks the
+   browser for persistent storage, best effort,
+   never promised. First-save backup prompt and
+   reminders stand from v142/v174. No new files;
+   Download All stays 126. */
 /* Untraced words plain v228 (Joshua Dec 25 2026
    ~2:07 PM): no empty panel, no spinner forever,
    no guessed root. Sampled OT/NT/Kid prefix and
@@ -2398,6 +2411,29 @@ function journalEntriesRaw() {
       localStorage.getItem("radar.journal") || "[]");
     return Array.isArray(v) ? v : [];
   } catch (e) { return []; }
+}
+/* Journal persistence v229: the eviction warning
+   stands at the save promise, not only in a fold. */
+function evictionSaveNote() {
+  const s = backupSafetyState();
+  const stale = !s.lastExportAt ||
+    Date.now() - Date.parse(s.lastExportAt) >=
+      30 * 86400000;
+  return stale
+    ? " Clearing this browser's site data would " +
+      "erase it \u2014 export a backup " +
+      "(Settings \u2192 Backup) to keep a copy."
+    : "";
+}
+let persistAsked = false;
+function askPersistentStorage() {
+  if (persistAsked) return;
+  persistAsked = true;
+  try {
+    if (navigator.storage && navigator.storage.persist) {
+      navigator.storage.persist().catch(() => {});
+    }
+  } catch (e) { /* best effort, never promised */ }
 }
 function lastBackupText() {
   const s = backupSafetyState();
@@ -19592,7 +19628,8 @@ $("journalSave").addEventListener("click", () => {
     els.journalText.value = "";
     journalDrafts.checkin = "";
     persistJournalDrafts();
-    els.journalStatus.textContent = "Saved in today's journal entry, under Daily check-in. Grace with setbacks — the journey always continues." + chipped;
+    askPersistentStorage();
+    els.journalStatus.textContent = "Saved in today's journal entry, under Daily check-in. Grace with setbacks — the journey always continues." + chipped + evictionSaveNote();
     renderJournal();
     /* Zero dead ends v63: came from Doctrine, saved the
        check-in — the road back stands below the words. */
@@ -19631,8 +19668,11 @@ $("journalSave").addEventListener("click", () => {
     els.journalText.value = "";
     journalDrafts.note = "";
     persistJournalDrafts();
+    askPersistentStorage();
     els.journalStatus.textContent =
-      "Saved in today's journal entry." + chipped;
+      "Saved in today's journal entry (" +
+      chapterStamp() + ")." + chipped +
+      evictionSaveNote();
     renderJournal();
     return;
   }
@@ -19653,7 +19693,10 @@ $("journalSave").addEventListener("click", () => {
   els.journalText.value = "";
   journalDrafts.note = "";
   persistJournalDrafts();
-  els.journalStatus.textContent = "Saved on this device." + chipped;
+  askPersistentStorage();
+  els.journalStatus.textContent =
+    "Saved on this device (" + chapterStamp() + ")." +
+    chipped + evictionSaveNote();
   renderJournal();
 });
 
@@ -22252,7 +22295,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-untraced-plain-v228";
+const OFFLINE_CACHE = "radar-journal-persistence-v229";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

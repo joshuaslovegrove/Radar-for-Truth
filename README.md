@@ -3097,6 +3097,18 @@ Library live in the household version.
     failed word-index load answers plainly with a
     Try again road instead of loading forever. No
     new files; Download All stays 126.
+170at. Journal persistence v229 (Dec 25, 2026;
+    Joshua ~2:07 PM): write/close/reopen and verse
+    tie verified — drafts persist, @ chips round-
+    trip. Save status now names the verse tie and,
+    while never backed up or 30+ days since export,
+    warns plainly at the promise point that
+    clearing site data would erase the journal and
+    names Settings -> Backup as the copy road.
+    Saving asks the browser for persistent storage,
+    best effort, never promised. First-save prompt
+    and reminders stand. No new files; Download
+    All stays 126.
 171. GitHub Pages live; test on a real phone
 172. Android wrapper (APK), signed, direct share
 
