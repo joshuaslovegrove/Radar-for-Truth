@@ -1,3 +1,8 @@
+/* Reading continuity v183 (Joshua, Dec 25
+   2026, ~7:05 AM): Continue card on launch,
+   recent chapters + recent dives, Saved path
+   surfaced on Study — built on recentBooks and
+   diveHistory, no duplicate stacking. */
 /* Listen voice v182 (Joshua, Dec 25 2026,
    ~7:04 AM): highlight/follow/speed already
    shipped; completed with a voice picker where
@@ -5042,6 +5047,9 @@ function finishGuidedTrail(trail) {
 }
 
 function showView(view, keepReturn) {
+  if (typeof paintContinuity === "function") {
+    try { paintContinuity(); } catch (e) {}
+  }
   setAaOpen(false); /* v38: settings never linger over a new tab */
   /* Listen v56: leaving Read pauses the reading; coming
      back resumes it — only if leaving is what paused it.
@@ -20584,8 +20592,101 @@ setupGuidedWalk();
 setupGuideSearch();
 paintEditorialLabels();
 setupDownloadAll();
+/* Reading continuity v183 */
+let continueDismissed = false;
+function reopenDive(h) {
+  const node = h.node && h.node.type === "entry" &&
+      byId[h.node.id]
+    ? { type: "entry", id: h.node.id }
+    : { type: "word", word: h.word };
+  openStudy(node, h.ref.slice(), null,
+    h.occ >= 0 ? { v: h.ref[2], word: h.word, occ: h.occ }
+      : null);
+}
+function paintContinuity() {
+  const card = document.getElementById("continueCard");
+  if (card) {
+    const place = store.get("place", null);
+    const show = !continueDismissed && hadSavedState &&
+      place && place.book &&
+      !(place.book === "Genesis" && place.chapter === 1 &&
+        (!place.verse || place.verse === 1));
+    card.classList.toggle("hidden", !show);
+    if (show) {
+      const btn = document.getElementById("continueCardBtn");
+      btn.textContent = (diveMode === "kid"
+        ? "Keep reading — " : "Continue where you left off — ") +
+        place.book + " " + place.chapter +
+        (place.verse ? ":" + place.verse : "");
+    }
+  }
+  const pickup = document.getElementById("pickupCard");
+  const body = document.getElementById("pickupBody");
+  if (!pickup || !body) return;
+  body.innerHTML = "";
+  const chapters = recentBooks().slice(0, 4);
+  const dives = diveHistory().slice(0, 4);
+  if (!chapters.length && !dives.length) {
+    pickup.classList.add("hidden"); return;
+  }
+  pickup.classList.remove("hidden");
+  const row = (label, items) => {
+    if (!items.length) return;
+    const p = document.createElement("p");
+    p.className = "pickup-label"; p.textContent = label;
+    body.appendChild(p);
+    const wrap = document.createElement("div");
+    wrap.className = "pickup-row";
+    items.forEach(b => wrap.appendChild(b));
+    body.appendChild(wrap);
+  };
+  row(diveMode === "kid" ? "Chapters we read" : "Recent chapters",
+    chapters.map(rec => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "btn pickup-pill";
+      b.textContent = rec.book + " " + rec.chapter;
+      b.addEventListener("click", () => {
+        const i = BOOKMETA.findIndex(x => x.name === rec.book);
+        if (i >= 0) { showView("read"); goTo(i, rec.chapter, 1); }
+      });
+      return b;
+    }));
+  row(diveMode === "kid" ? "Words we dug" : "Recent word dives",
+    dives.map(h => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "btn pickup-pill";
+      b.textContent = h.word + " · " + refText(h.ref);
+      b.addEventListener("click", () => reopenDive(h));
+      return b;
+    }));
+  if (dives.length) {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "btn pickup-saved";
+    b.textContent = (diveMode === "kid" ? "Path — last word: "
+      : "Saved path — last word: ") + dives[0].word +
+      " at " + refText(dives[0].ref);
+    b.addEventListener("click", () => reopenDive(dives[0]));
+    body.appendChild(b);
+  }
+}
+function setupContinuity() {
+  const btn = document.getElementById("continueCardBtn");
+  const dis = document.getElementById("continueCardDismiss");
+  if (btn) btn.addEventListener("click", () => {
+    continueDismissed = true; paintContinuity();
+    const el = els.verses.querySelector(
+      '.verse[data-verse="' + anchorVerse + '"]');
+    if (el) el.scrollIntoView({ block: "center" });
+  });
+  if (dis) dis.addEventListener("click", () => {
+    continueDismissed = true; paintContinuity();
+  });
+  paintContinuity();
+}
+
 setupBackup();
 setupListenVoice();
+setupContinuity();
 /* Quiet reliability v86: invisible keyboard shortcuts
    for desktop and tablet. Nothing shows on screen;
    nothing hijacks typing. "/" opens Search and focuses

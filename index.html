@@ -365,7 +365,7 @@
           only — context gives the meaning; debated roots are
           omitted or marked uncertain.</p>
       </div>
-        <p class="aa-version">Radar for Truth — Listen voice v182</p>
+        <p class="aa-version">Radar for Truth — Reading continuity v183</p>
       </details>
     </div>
   </div>
@@ -388,6 +388,11 @@
 
 <main>
   <section id="view-read" class="view">
+    <div id="continueCard" class="continue-card hidden">
+      <button id="continueCardBtn" class="btn continue-card-btn" type="button"></button>
+      <button id="continueCardDismiss" class="btn" type="button"
+        aria-label="Dismiss — stay here">✕</button>
+    </div>
     <div class="picker">
       <!-- Centered nav v107 (Joshua, Dec 24 2026,
            8:08 PM: "Top panel centered. Prev, Listen,
@@ -594,6 +599,10 @@
            showing (see placeStudyDismiss in app.js). -->
       <div id="savedReturn" class="saved-return hidden">
         <button id="savedReturnBtn" class="btn saved-return-btn" type="button"></button>
+      </div>
+      <div id="pickupCard" class="pickup-card hidden">
+        <p class="pickup-head">Pick up where you left off</p>
+        <div id="pickupBody" class="pickup-body"></div>
       </div>
       <!-- Studies above garden v123 (Joshua, Dec 24 2026,
            11:06 PM: "Put studies above garden. I have to
