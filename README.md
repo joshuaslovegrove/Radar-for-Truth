@@ -1543,8 +1543,21 @@ Library live in the household version.
     pill row, cutting scroll in Kid, Light, and
     Heavy alike. No new files; Download All
     stays 126 files, about 25 MB.
-97. GitHub Pages live; test on a real phone
-98. Android wrapper (APK), signed, direct share
+97. Seed garden v106 (Dec 24, 2026; Joshua
+    7:48 PM, stage 3 of 3). Every word dive
+    plants a seed on the device (radar.seeds,
+    carried in the backup and validated on
+    import). Seeds grow by real return actions
+    only: another day or a branch sprouts,
+    saving or noting roots, saved and noted
+    fruits. A quiet growth line stands in the
+    sheet; the garden on Study groups seeds by
+    stage with honest counts, tap to dig again.
+    Grace law: seeds never die or wilt, no
+    streak, nothing owed. No new files;
+    Download All stays 126 files, about 25 MB.
+98. GitHub Pages live; test on a real phone
+99. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.

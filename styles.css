@@ -2426,3 +2426,21 @@ html[data-easy="on"] .flow-node{min-height:64px}
 .drawer-row{margin-top:0}
 html[data-easy="on"] .seed-pill,
 html[data-easy="on"] .panel .drawer-head{min-height:60px}
+
+/* Seed garden v106: quiet growth line in the sheet,
+   garden grouped by stage on Study. */
+.seed-line{
+  display:flex; align-items:center; gap:4px;
+  color:var(--muted); font-size:.9em; line-height:1.45;
+  padding:6px 2px 2px;
+}
+.seed-garden{margin-top:18px}
+.seed-garden-head{margin:0 0 4px; font-size:1.15em}
+.seed-garden-note,.seed-garden-empty{margin:0 0 8px}
+.seed-garden-stage{
+  font-weight:bold; margin:14px 0 6px;
+  letter-spacing:.02em;
+}
+.seed-garden-row{margin-top:0}
+.seed-chip{min-height:52px}
+html[data-easy="on"] .seed-chip{min-height:60px}

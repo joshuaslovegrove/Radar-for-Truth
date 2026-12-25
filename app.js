@@ -1,3 +1,11 @@
+/* Seed garden v106 (Joshua, Dec 24 2026, 7:48 PM:
+   stage 3 of 3). Every dive plants a seed
+   (radar.seeds, backup-carried, validated); return
+   days and branches sprout, save/note roots, saved
+   and noted fruits. Garden on Study grouped by
+   stage, tap to dig again. Grace: never dies, no
+   streak, nothing owed. No new files; Download All
+   stays 126 files, about 25 MB.) */
 /* Seed pills v105 (Joshua, Dec 24 2026, 7:59 PM:
    "I'm hoping it's more compact with pills (seeds).
    And when they open them its like the seed is
@@ -2198,6 +2206,7 @@ function showStudyDashboard() {
     paintKidStudyCards();
   }
   if (typeof paintSavedReturn === "function") paintSavedReturn();
+  if (typeof paintSeedGarden === "function") paintSeedGarden();
   if (els.studyDashboard) els.studyDashboard.classList.remove("hidden");
   if (els.studySubHead) els.studySubHead.classList.add("hidden");
   STUDY_SECTIONS.forEach(id => {
@@ -4179,6 +4188,11 @@ function buildSheetCapture() {
     }
     area.value = "";
     setCaptureDraft(key, "");
+    /* v106: noting roots the seed you are digging */
+    if (studyStack.length) {
+      touchSeed(studyStack[studyStack.length - 1], "note");
+      paintSeedLine();
+    }
     status.textContent = "Saved in today's journal ✓";
   });
   actions.append(
@@ -6511,8 +6525,190 @@ let studyReturnAction = null; /* set when opened from a worksheet:
 
 let sheetMark = null; /* {book, chapter, v, word, occ} tapped in Read (v32) */
 let sheetView = "read"; /* view the sheet opened over (v32) */
+
+/* Seed garden v106 (Joshua, Dec 24 2026, 7:48 PM:
+   "Needs a seed system like the app is planting
+   seed" — stage 3 of 3). Every word dive plants a
+   seed on this device (radar.seeds, carried in the
+   backup). Seeds grow by real return actions only:
+   coming back another day or branching sprouts;
+   saving or noting roots; saved and noted (or
+   saved across three days) fruits. Grace law:
+   a seed never dies, never wilts, nothing is owed
+   and no streak is kept — time away costs nothing.
+   The garden stands quiet on Study; tapping a seed
+   reopens its dive. */
+const SEED_STAGES = [
+  { key: "fruiting", glyph: "\u25ce", label: "Fruiting",
+    kid: "Fruit — saved and noted" },
+  { key: "rooted", glyph: "\u25bc", label: "Rooted",
+    kid: "Rooted — kept in your journal" },
+  { key: "sprout", glyph: "\u25d0", label: "Sprout",
+    kid: "Sprouting — you came back" },
+  { key: "seed", glyph: "\u25cf", label: "Seed",
+    kid: "Seed — just planted" }
+];
+function seedStore() {
+  const s = store.get("seeds", {});
+  return (s && typeof s === "object" && !Array.isArray(s))
+    ? s : {};
+}
+function seedKeyOf(node) {
+  return node.type === "entry" ? node.id
+    : "w:" + base(node.word);
+}
+function seedStage(rec) {
+  if (!rec) return "seed";
+  if ((rec.saved && rec.noted) ||
+      (rec.saved && rec.days >= 3)) return "fruiting";
+  if (rec.saved || rec.noted) return "rooted";
+  if (rec.days >= 2 || rec.branches >= 1) return "sprout";
+  return "seed";
+}
+function touchSeed(node, action) {
+  if (!node) return null;
+  const seeds = seedStore();
+  const key = seedKeyOf(node);
+  const today = todayStr();
+  let rec = seeds[key];
+  if (!rec || typeof rec !== "object") {
+    const entry = node.type === "entry" ? byId[node.id] : null;
+    rec = {
+      label: nodeLabel(node),
+      strongs: entry ? entry.strongs : "",
+      first: entry && entry.first ? entry.first.slice() : null,
+      planted: today, lastDay: today, days: 1,
+      branches: 0, saved: false, noted: false
+    };
+    seeds[key] = rec;
+  }
+  if (action === "dive" && rec.lastDay !== today) {
+    rec.days = (rec.days || 1) + 1;
+    rec.lastDay = today;
+  }
+  if (action === "branch") {
+    rec.branches = (rec.branches || 0) + 1;
+    rec.lastDay = today;
+  }
+  if (action === "save") { rec.saved = true; rec.lastDay = today; }
+  if (action === "note") { rec.noted = true; rec.lastDay = today; }
+  store.set("seeds", seeds);
+  return rec;
+}
+function seedLineText(rec) {
+  const stage = seedStage(rec);
+  const meta = SEED_STAGES.find(s => s.key === stage);
+  if (diveMode === "kid") {
+    return meta.glyph + " " + meta.kid + ". " +
+      "Seeds never die — come back anytime.";
+  }
+  const words = {
+    seed: "Seed planted — dig, branch, or save and it grows.",
+    sprout: "Sprout — you came back to this word.",
+    rooted: "Rooted — kept in your journal.",
+    fruiting: "Fruiting — saved, noted, and growing."
+  };
+  return meta.glyph + " " + words[stage] +
+    " Seeds never die; nothing is owed.";
+}
+function paintSeedLine() {
+  const line = els.panelBody &&
+    els.panelBody.querySelector(".seed-line");
+  if (!line || !studyStack.length) return;
+  const node = studyStack[studyStack.length - 1];
+  const rec = seedStore()[seedKeyOf(node)];
+  const text = line.querySelector(".seed-line-text");
+  if (text && rec) text.textContent = seedLineText(rec);
+}
+function buildSeedLine(node) {
+  const rec = seedStore()[seedKeyOf(node)];
+  if (!rec) return null;
+  const line = document.createElement("div");
+  line.className = "seed-line";
+  const text = document.createElement("span");
+  text.className = "seed-line-text";
+  text.textContent = seedLineText(rec);
+  line.appendChild(text);
+  appendExplainer(line, "seed",
+    "How seeds grow in Radar");
+  return line;
+}
+function paintSeedGarden() {
+  const box = $("seedGarden");
+  if (!box) return;
+  const seeds = seedStore();
+  const entries = Object.entries(seeds)
+    .filter(([, r]) => r && typeof r === "object" &&
+      typeof r.label === "string");
+  box.innerHTML = "";
+  const head = document.createElement("h3");
+  head.className = "seed-garden-head";
+  head.textContent = "Your garden";
+  box.appendChild(head);
+  if (!entries.length) {
+    const p = document.createElement("p");
+    p.className = "note seed-garden-empty";
+    p.textContent = diveMode === "kid"
+      ? "Tap any word while reading — a seed is " +
+        "planted here, and it grows when you come back."
+      : "Tap any word while reading and a seed is " +
+        "planted here. Come back, branch, save, or " +
+        "note, and it grows — seeds never die, and " +
+        "nothing is owed.";
+    box.appendChild(p);
+    return;
+  }
+  const note = document.createElement("p");
+  note.className = "note seed-garden-note";
+  note.textContent = entries.length +
+    (entries.length === 1 ? " seed planted" : " seeds planted") +
+    " · tap one to dig again. Seeds never die.";
+  box.appendChild(note);
+  SEED_STAGES.forEach(stage => {
+    const group = entries
+      .filter(([, r]) => seedStage(r) === stage.key)
+      .sort((a, b) =>
+        String(b[1].lastDay || "").localeCompare(
+          String(a[1].lastDay || "")));
+    if (!group.length) return;
+    const label = document.createElement("p");
+    label.className = "seed-garden-stage";
+    label.textContent = stage.glyph + " " +
+      (diveMode === "kid" ? stage.kid : stage.label) +
+      " (" + group.length + ")";
+    box.appendChild(label);
+    const row = document.createElement("div");
+    row.className = "ref-list pill-wrap seed-garden-row";
+    group.slice(0, 12).forEach(([key, rec]) => {
+      const chip = chipButton(
+        stage.glyph + " " + rec.label +
+          (rec.strongs ? " · " + rec.strongs : ""),
+        "Dig again: " + rec.label + ", " +
+          stage.label.toLowerCase() + " seed",
+        () => {
+          const node = key.indexOf("w:") === 0
+            ? { type: "word", word: rec.label }
+            : { type: "entry", id: key };
+          if (node.type === "entry" && !byId[key]) return;
+          openStudy(node,
+            rec.first || [bookIdx, chapter, anchorVerse],
+            null, null);
+        }, "chip seed-chip");
+      row.appendChild(chip);
+    });
+    if (group.length > 12) {
+      const more = document.createElement("span");
+      more.className = "note seed-garden-more";
+      more.textContent = "and " + (group.length - 12) +
+        " more growing quietly";
+      row.appendChild(more);
+    }
+    box.appendChild(row);
+  });
+}
 function openStudy(node, origin, returnAction, mark) {
   sheetFreshDive = true; /* v102: fresh dive starts calm */
+  touchSeed(node, "dive"); /* v106: plant / return */
   /* Listen v56: diving pauses the reading; closing the
      sheet resumes it (closePanel). */
   if (typeof pauseListen === "function") pauseListen("dive");
@@ -6536,6 +6732,12 @@ function openStudy(node, origin, returnAction, mark) {
 }
 function branchStudy(node) {
   sheetFreshDive = false; /* v102: trail keeps drawer state */
+  /* v106: branching grows the seed you branched from,
+     and plants the word you branch to. */
+  if (studyStack.length) {
+    touchSeed(studyStack[studyStack.length - 1], "branch");
+  }
+  touchSeed(node, "dive");
   if (typeof pauseListen === "function") pauseListen("dive");
   dismissHint("dive"); /* branching retires the dive tip */
   if (walk && walk.mode === "light" && walk.step === 3) walk.step = 4;
@@ -6604,6 +6806,7 @@ function stepWord(delta) {
     studyStack = [entry
       ? { type: "entry", id: entry.id }
       : { type: "word", word: part }];
+    touchSeed(studyStack[0], "dive"); /* v106 */
     renderPanel();
     applySheetMark(); /* highlight follows, verse in view */
   });
@@ -7256,6 +7459,9 @@ function renderPanel() {
       jotToJournal("@" + refText(studyOrigin) + " — " + node.word +
         ": not yet traced");
     }
+    /* v106: saving roots every seed on the trail */
+    studyStack.forEach(n => touchSeed(n, "save"));
+    paintSeedLine();
     const taps = Number(saveBtn.dataset.taps || 0);
     /* Focused deep dive v64: subtle exact feedback. */
     saveStatus.textContent = savedTrail && savedTrail.family
@@ -7326,6 +7532,12 @@ function renderPanel() {
     const tip = els.panelBody.querySelector(".dive-whisper");
     if (tip) tip.after(jumpBar);
     else els.panelBody.prepend(jumpBar);
+  }
+  /* Seed garden v106: quiet growth line under the path */
+  const seedLine = buildSeedLine(node);
+  if (seedLine) {
+    if (jumpBar) jumpBar.after(seedLine);
+    else els.panelBody.prepend(seedLine);
   }
   [...document.querySelectorAll(
     "#panelBody .bridge-row, #panelFoot .bridge-row")].forEach(row => {
@@ -7997,6 +8209,25 @@ const PANEL_EXPLAINERS = {
       "Fruit (question, note, pinned Save). The " +
       "current step carries a ring and underline — " +
       "shape and words, never color alone."
+  },
+  seed: {
+    kid: "Every word you tap plants a seed. Come " +
+      "back another day and it sprouts. Save it or " +
+      "write a note and it roots. Seeds never die, " +
+      "even if you are away a long time. Your " +
+      "garden is on the Study page.",
+    light: "Every dive plants a seed on this device. " +
+      "Returning another day or branching sprouts " +
+      "it; saving or noting roots it; saved and " +
+      "noted fruits. Seeds never die and no streak " +
+      "is kept — time away costs nothing. Your " +
+      "garden stands on Study, and seeds ride the " +
+      "backup like everything else.",
+    heavy: "Seed state per word (radar.seeds, " +
+      "backup-carried): planted date, distinct " +
+      "return days, branches, saved/noted flags. " +
+      "Stage derives from those real actions only; " +
+      "no decay, no streak, no score."
   },
   save: {
     kid: "Save keeps this word in today's journal. " +
@@ -12771,6 +13002,8 @@ function backupCounts(data) {
     ? data.journal.reduce((sum, e) => sum +
         (e && Array.isArray(e.trails) ? e.trails.length : 0), 0) : 0;
   return {
+    seeds: data.seeds && typeof data.seeds === "object"
+      ? Object.keys(data.seeds).length : 0,
     journal: n(data.journal),
     trails: trailCount,
     checkins: checkinSections + n(data.checkins),
@@ -12793,6 +13026,8 @@ function countsInWords(c) {
     " with answers");
   if (c.bookmarks) parts.push(c.bookmarks +
     (c.bookmarks === 1 ? " bookmark" : " bookmarks"));
+  if (c.seeds) parts.push(c.seeds +
+    (c.seeds === 1 ? " planted seed" : " planted seeds"));
   if (c.place) parts.push("saved place at " + c.place);
   return parts.join(", ");
 }
@@ -12983,6 +13218,25 @@ function validateBackupData(data) {
       (!plain(data.comparePin) ||
        typeof data.comparePin.label !== "string")) {
     return bad("settings");
+  }
+  /* Seed garden v106: seeds ride the backup. */
+  if ("seeds" in data) {
+    if (!plain(data.seeds)) return bad("seeds");
+    for (const rec of Object.values(data.seeds)) {
+      if (!plain(rec) || typeof rec.label !== "string") {
+        return bad("seeds");
+      }
+      for (const f of ["days", "branches"]) {
+        if (f in rec && typeof rec[f] !== "number") {
+          return bad("seeds");
+        }
+      }
+      for (const f of ["saved", "noted"]) {
+        if (f in rec && typeof rec[f] !== "boolean") {
+          return bad("seeds");
+        }
+      }
+    }
   }
   /* Thought weaving v87: saved-return dismissal rides
      the backup, validated like every setting. */
@@ -13230,7 +13484,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-seed-pills-v105";
+const OFFLINE_CACHE = "radar-seed-garden-v106";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
