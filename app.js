@@ -1,3 +1,5 @@
+/* Guide walk seed v218: FAQ replay line names
+   the Word Walks pill, not the retired walk card. */
 /* Guide walk seed v217 (Joshua, Dec 25 2026,
    ~12:59 PM screenshot: "Can this get simplified
    and possibly pilled"): the tall Guide walk card
@@ -21676,7 +21678,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-guide-walk-seed-v217";
+const OFFLINE_CACHE = "radar-guide-walk-seed-v218";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

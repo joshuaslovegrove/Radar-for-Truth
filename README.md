@@ -2943,6 +2943,10 @@ Library live in the household version.
     then the walk starts in the real app; detail
     lives in the walk itself. No new files; Download
     All stays 126.
+170ai. Guide walk seed v218: the first-chapter FAQ
+    replay line names the Word Walks pill instead of
+    the retired walk card. No new files; Download
+    All stays 126.
 171. GitHub Pages live; test on a real phone
 172. Android wrapper (APK), signed, direct share
 
