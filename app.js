@@ -1,3 +1,13 @@
+/* Branch scope v131 (Joshua, Dec 25 2026,
+   1:40 AM): Deep Dive Panel stage 3 — scope
+   filter chips (All | Same Book | OT | NT, counts
+   honest) above the Branch verse lists where
+   multiple occurrences stand, and context peek
+   on cross-references: one verse before and one
+   after inside the preview, exact BSB, chapter
+   edges named plainly, Open in Read kept. No new
+   files; Download All stays 126 files, about
+   25 MB. */
 /* Panel navigation v130 (Joshua, Dec 25 2026,
    1:40 AM): Deep Dive Panel stage 2 — every word
    in the pinned verse tappable, active word
@@ -5827,9 +5837,45 @@ function versePeekCard(r, endV, openFn) {
       if (t === null) { parts.length = 0; break; }
       parts.push(t);
     }
-    body.textContent = parts.length
-      ? parts.join(" ")
-      : "Verse text could not be loaded.";
+    if (!parts.length) {
+      body.textContent = "Verse text could not be loaded.";
+      return;
+    }
+    /* Context peek v131: one verse before and one
+       after, exact BSB, so surrounding context
+       checks without leaving the dive. Chapter
+       edges say so plainly. */
+    body.innerHTML = "";
+    const data = window.RADAR_BOOKS[BOOKMETA[r[0]].name];
+    const chapterLen = data && data.chapters[r[1] - 1]
+      ? data.chapters[r[1] - 1].length : last;
+    const contextLine = (v, label) => {
+      const p = document.createElement("span");
+      p.className = "verse-peek-context";
+      const t = verseTextAt(r[0], r[1], v);
+      p.textContent = label + " " + v + ": " +
+        (t === "" ? "(blank in the BSB)" : t);
+      return p;
+    };
+    const edgeLine = text => {
+      const p = document.createElement("span");
+      p.className = "verse-peek-context verse-peek-edge";
+      p.textContent = text;
+      return p;
+    };
+    if (r[2] > 1) body.appendChild(contextLine(r[2] - 1, "Before ·"));
+    else body.appendChild(edgeLine(
+      "Start of the chapter — no verse before."));
+    const main = document.createElement("span");
+    main.className = "verse-peek-main";
+    main.textContent = parts.join(" ") || "(blank in the BSB)";
+    body.appendChild(main);
+    if (last < chapterLen) {
+      body.appendChild(contextLine(last + 1, "After ·"));
+    } else {
+      body.appendChild(edgeLine(
+        "End of the chapter — no verse after."));
+    }
   }).catch(() => {
     body.textContent = "Verse text could not be loaded — " +
       "check the connection; Open in Read still tries.";
@@ -9081,13 +9127,76 @@ function refPreviewItem(r, forms) {
   });
   return item;
 }
-function refChips(refs, limit, forms, previewCap) {
+function refChips(refs, limit, forms, previewCap, opts) {
   /* Seed explainers v102 scroll cut: fewer tall verse
      previews up front, extra reference pills behind a
      plain More button — everything still reachable,
      nothing deleted. */
   const cap = previewCap || PREVIEW_CAP;
   const wrap = document.createElement("div");
+  /* Branch scope filters v131: All | Same Book |
+     OT | NT above the verse list where multiple
+     occurrences stand, counts honest. */
+  if (opts && opts.scopeFilters && refs.length > 1) {
+    const originBook = studyOrigin ? studyOrigin[0] : -1;
+    const scopes = [
+      { key: "all", label: "All",
+        test: () => true },
+      { key: "book", label: "Same Book",
+        test: r => r[0] === originBook },
+      { key: "ot", label: "OT",
+        test: r => BOOKMETA[r[0]].testament === "OT" },
+      { key: "nt", label: "NT",
+        test: r => BOOKMETA[r[0]].testament === "NT" }
+    ];
+    const bar = document.createElement("div");
+    bar.className = "branch-scope-filters";
+    bar.setAttribute("role", "group");
+    bar.setAttribute("aria-label",
+      "Filter these verses by scope");
+    const host = document.createElement("div");
+    host.className = "branch-scope-host";
+    let active = "all";
+    const paintBar = () => {
+      bar.innerHTML = "";
+      scopes.forEach(sc => {
+        const n = refs.filter(sc.test).length;
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "branch-scope-chip" +
+          (active === sc.key ? " branch-scope-on" : "");
+        b.textContent = sc.label + " · " + n;
+        b.setAttribute("aria-pressed",
+          active === sc.key ? "true" : "false");
+        b.setAttribute("aria-label",
+          "Show " + sc.label + " verses, " + n + " in this list");
+        b.addEventListener("click", () => {
+          active = sc.key;
+          paintBar();
+          paintList();
+        });
+        bar.appendChild(b);
+      });
+    };
+    const paintList = () => {
+      host.innerHTML = "";
+      const sc = scopes.find(s => s.key === active);
+      const filtered = refs.filter(sc.test);
+      if (!filtered.length) {
+        const p = document.createElement("p");
+        p.className = "note branch-scope-empty";
+        p.textContent = "No verses in this scope " +
+          "in the list shown here.";
+        host.appendChild(p);
+        return;
+      }
+      host.appendChild(refChips(filtered, limit, forms, cap));
+    };
+    paintBar();
+    paintList();
+    wrap.append(bar, host);
+    return wrap;
+  }
   const shown = refs.slice(0, limit);
   const list = document.createElement("div");
   list.className = "ref-preview-list";
@@ -11468,7 +11577,8 @@ function renderEntry(e) {
                              : "See it in the Bible") +
         " \u00b7 " + e.refs.length,
       { freshClosed: true, popup: true, forceOpen: !!walk });
-    seePill.body.appendChild(refChips(e.refs, 14, e.forms, 4));
+    seePill.body.appendChild(refChips(e.refs, 14, e.forms, 4,
+      { scopeFilters: true }));
     if (e.refsSampled) {
       const note = document.createElement("p");
       note.className = "note";
@@ -11502,7 +11612,8 @@ function renderEntry(e) {
     { freshClosed: true, popup: true,
       forceOpen: !!walk });
   if (later.length) {
-    fwdPill.body.appendChild(refChips(later, 6, e.forms, 3));
+    fwdPill.body.appendChild(refChips(later, 6, e.forms, 3,
+      { scopeFilters: true }));
     const echo = document.createElement("p");
     echo.className = "note";
     echo.textContent = "Echoes to follow through the text — patterns to trace, not fulfillment claims.";
@@ -15135,7 +15246,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-panel-nav-v130";
+const OFFLINE_CACHE = "radar-branch-scope-v131";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

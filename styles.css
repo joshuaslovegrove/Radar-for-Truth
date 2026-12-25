@@ -3321,3 +3321,29 @@ html[data-easy="on"] .trail-history-btn{min-height:64px}
 .expand-all-row{display:flex;justify-content:center;margin:4px 0 8px}
 .expand-all-btn{min-height:52px;border-radius:999px;font-weight:bold;padding:8px 20px}
 html[data-easy="on"] .expand-all-btn{min-height:64px}
+
+/* Branch scope + context peek v131 (Joshua,
+   Dec 25 2026, 1:40 AM). */
+.branch-scope-filters{
+  display:flex;flex-wrap:wrap;gap:8px;justify-content:center;
+  margin:6px 0 10px;
+}
+.branch-scope-chip{
+  min-height:52px;padding:8px 16px;font:inherit;font-weight:bold;
+  border:2px solid var(--control-border);border-radius:999px;
+  background:var(--chip);color:var(--text);cursor:pointer;
+}
+.branch-scope-chip:hover{border-color:var(--accent)}
+.branch-scope-chip:focus-visible{outline:4px solid var(--accent);outline-offset:2px}
+.branch-scope-on{
+  border:4px solid var(--accent);background:var(--surface2);
+  text-decoration:underline;text-underline-offset:4px;
+}
+html[data-easy="on"] .branch-scope-chip{min-height:64px}
+.verse-peek-text{display:block}
+.verse-peek-context{
+  display:block;color:var(--muted);font-size:.92em;
+  line-height:1.55;margin:4px 0;
+}
+.verse-peek-main{display:block;line-height:1.6;margin:6px 0}
+.verse-peek-edge{font-style:italic}

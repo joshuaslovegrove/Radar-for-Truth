@@ -1850,8 +1850,15 @@ Library live in the household version.
     Heavy Expand all / Collapse all for lexicon
     and commentary in one scroll. No new files;
     Download All stays 126 files, about 25 MB.
-122. GitHub Pages live; test on a real phone
-123. Android wrapper (APK), signed, direct share
+122. Branch scope v131 (Dec 25, 2026; Joshua
+    1:40 AM). Deep Dive Panel stage 3: scope
+    filter chips (All, Same Book, OT, NT) above
+    Branch verse lists; context peek shows one
+    verse before and after, exact BSB. No new
+    files; Download All stays 126 files, about
+    25 MB.
+123. GitHub Pages live; test on a real phone
+124. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.
