@@ -1638,8 +1638,20 @@ Library live in the household version.
     still grows pills and notes back for older eyes
     and hands. No new files; Download All stays 126
     files, about 25 MB.
-105. GitHub Pages live; test on a real phone
-106. Android wrapper (APK), signed, direct share
+105. Settings tighten v114 (Dec 24, 2026; Joshua
+    8:54 PM screenshot: "Same with settings menu").
+    The Settings popover takes the How to Use
+    tighten language — smaller honest 48px
+    rows/pills (Download All, backup fold and
+    actions, install/Sources summaries), spacing
+    pulled in, notes closer; order and state
+    unchanged, Easy reading room kept. The offline
+    status and FAQ say plainly that an update
+    refreshes offline files, so Download All should
+    be tapped again before travel. No new files;
+    Download All stays 126 files, about 25 MB.
+106. GitHub Pages live; test on a real phone
+107. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.

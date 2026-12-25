@@ -1,8 +1,7 @@
-/* Radar for Truth — offline cache, How to Use
-   tighten v113 (Joshua, Dec 24 2026, 8:51 PM:
-   "Can the How to use spacing be tightened and
-   smaller pills"). No new files; Download All
-   stays 126 files, about 25 MB.) */
+/* Radar for Truth — offline cache, Settings
+   tighten v114 (Joshua, Dec 24 2026, 8:54 PM:
+   "Same with settings menu"). No new files;
+   Download All stays 126 files, about 25 MB.) */
 /* Radar for Truth — offline cache, ? smaller, all
    left v112 (Joshua, Dec 24 2026, 8:39 PM: "Make ?
    Smaller circle. All on left"). No new files;
@@ -441,7 +440,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-howto-tighten-v113";
+const CACHE = "radar-settings-tighten-v114";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest

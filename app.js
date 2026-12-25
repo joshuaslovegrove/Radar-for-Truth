@@ -1,11 +1,14 @@
-/* How to Use tighten v113 (Joshua, Dec 24 2026,
-   8:51 PM screenshot: "Can the How to use spacing
-   be tightened and smaller pills"). Compact shared
-   Settings/Help pills (honest 48px targets), labels
-   and notes closer, How to Use spacing ladder
-   tightened in styles.css; order, copy, and state
-   untouched, Easy reading room kept. No new files;
-   Download All stays 126 files, about 25 MB. */
+/* Settings tighten v114 (Joshua, Dec 24 2026,
+   8:54 PM screenshot: "Same with settings menu").
+   The Settings popover takes the How to Use v113
+   tighten language — smaller 48px rows/pills,
+   spacing pulled in, notes closer, Easy reading
+   room kept, order and state unchanged. The
+   offline status and FAQ now say plainly that an
+   update refreshes offline files, so Download All
+   should be tapped again before travel. No new
+   files; Download All stays 126 files, about
+   25 MB. */
 /* ? smaller, all left v112 (Joshua, Dec 24 2026,
    8:39 PM screenshot: "Make ? Smaller circle.
    All on left"). Every ? explainer now stands at
@@ -13754,7 +13757,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-howto-tighten-v113";
+const OFFLINE_CACHE = "radar-settings-tighten-v114";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
@@ -13865,11 +13868,15 @@ function setupDownloadAll() {
       btn.textContent = "Download All for Offline";
       say(kept + " of " + total + " files are already kept " +
         "on this device. One tap keeps the rest — about " +
-        "25 MB in all. Wi-Fi is best.");
+        "25 MB in all. Wi-Fi is best. After an app update, " +
+        "tap Download All again — the update refreshes " +
+        "the offline files.");
     } else {
       btn.textContent = "Download All for Offline";
       say("One tap keeps all " + total + " files — about " +
-        "25 MB in all. Wi-Fi is best.");
+        "25 MB in all. Wi-Fi is best. After an app update, " +
+        "tap Download All again — the update refreshes " +
+        "the offline files.");
     }
   }
   /* Hardened v49: ask the browser to keep the offline files

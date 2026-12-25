@@ -2749,3 +2749,73 @@ html[data-easy="on"] .aa-note{line-height:1.6}
 html[data-easy="on"] .howto .try-btn,
 html[data-easy="on"] .howto .walk-other .btn,
 html[data-easy="on"] .howto .faq-details > summary{min-height:60px}
+
+/* Settings tighten v114 (Joshua, Dec 24 2026,
+   8:54 PM screenshot: "Same with settings menu").
+   The popover still stood tall below Display:
+   Download All at 64px, the backup fold at 56px,
+   wide gaps between every row. Now the whole
+   Settings menu takes the How to Use v113 tighten
+   language — honest 48px rows/pills, spacing
+   pulled in, notes closer to their controls.
+   Scoped to #aaPopover so How to Use and the
+   rest of the app do not move. Order, copy, and
+   state are unchanged (the re-download note lives
+   in app.js/index.html). Easy reading keeps its
+   room: rows grow back to 64px, gaps and notes
+   roomier, for older eyes and hands. */
+#aaPopover{padding:10px}
+#aaPopover .aa-head{margin-bottom:0}
+#aaPopover .settings-details{margin-top:4px}
+#aaPopover .aa-settings{margin-top:6px; padding-top:0}
+#aaPopover .aa-label{margin:8px 0 4px}
+#aaPopover .settings-details .aa-label{margin:8px 0 4px}
+#aaPopover .offline-actions{gap:6px; margin:6px 0}
+#aaPopover .offline-actions .btn{
+  min-height:48px; padding:6px 14px;
+  border-radius:999px; line-height:1.3;
+}
+#aaPopover .offline-actions .note{line-height:1.45}
+#aaPopover .install-steps-details,
+#aaPopover .sources-details{margin-top:6px}
+#aaPopover .install-steps-details > summary,
+#aaPopover .sources-details > summary{
+  padding:8px 14px; border-radius:999px; line-height:1.3;
+}
+#aaPopover .install-steps-details .note{
+  margin:6px 2px 2px; line-height:1.5;
+}
+#aaPopover .backup-reminder{gap:6px; margin:8px 0}
+#aaPopover .backup-reminder .btn{
+  padding:6px 12px; border-radius:999px;
+}
+#aaPopover .aa-settings .fold-head{
+  min-height:48px; margin-top:6px; padding:8px 14px;
+  border-radius:999px; line-height:1.3;
+}
+#aaPopover .fold-body{padding:2px 2px 6px}
+#aaPopover .fold-body .note{line-height:1.45}
+#aaPopover .backup-actions{gap:6px; margin:8px 0}
+#aaPopover .backup-actions .btn{
+  min-height:48px; padding:6px 14px;
+  border-radius:999px; line-height:1.3;
+}
+#aaPopover .backup-row{gap:6px}
+#aaPopover .aa-separator{margin:0; font-size:.9em; line-height:.9}
+#aaPopover .aa-settings .about-body{line-height:1.5}
+#aaPopover .credits-list{margin:4px 0}
+#aaPopover .credits-list li{margin:6px 0}
+#aaPopover .aa-version{margin:12px 0 0; padding-top:8px}
+/* Easy reading keeps its room in Settings too. */
+html[data-easy="on"] #aaPopover{padding:14px}
+html[data-easy="on"] #aaPopover .aa-label{margin:14px 0 6px}
+html[data-easy="on"] #aaPopover .offline-actions,
+html[data-easy="on"] #aaPopover .backup-actions{gap:12px; margin:12px 0}
+html[data-easy="on"] #aaPopover .offline-actions .btn,
+html[data-easy="on"] #aaPopover .backup-actions .btn,
+html[data-easy="on"] #aaPopover .aa-settings .fold-head,
+html[data-easy="on"] #aaPopover .install-steps-details > summary,
+html[data-easy="on"] #aaPopover .sources-details > summary{min-height:64px}
+html[data-easy="on"] #aaPopover .offline-actions .note,
+html[data-easy="on"] #aaPopover .fold-body .note{line-height:1.6}
+html[data-easy="on"] #aaPopover .aa-separator{margin:4px 0}
