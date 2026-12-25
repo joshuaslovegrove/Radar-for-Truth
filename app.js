@@ -1,3 +1,13 @@
+/* Fruit tags v132 (Joshua, Dec 25 2026,
+   1:40 AM): Deep Dive Panel stage 4 — quick-tag
+   chips (Key Word, Question, Doctrine) above the
+   panel note, optional and toggleable, draft-kept
+   with the words; saved tags ride the journal
+   line and the seed record, backup-carried.
+   Fruit draft auto-save verified end to end:
+   every keystroke to localStorage, restored on
+   reopen, cleared on save. No new files;
+   Download All stays 126 files, about 25 MB. */
 /* Branch scope v131 (Joshua, Dec 25 2026,
    1:40 AM): Deep Dive Panel stage 3 — scope
    filter chips (All | Same Book | OT | NT, counts
@@ -4808,6 +4818,22 @@ function setCaptureDraft(key, text) {
   else delete captureDrafts[key];
   store.set("captureDrafts", captureDrafts);
 }
+/* Fruit quick tags v132: optional one-tap tags on
+   the panel note — draft state rides captureDrafts
+   beside the words, saved tags ride the journal
+   line and the seed record. */
+const FRUIT_TAGS = ["Key Word", "Question", "Doctrine"];
+function captureTags(key) {
+  try {
+    const v = JSON.parse(captureDrafts[key + ":tags"] || "[]");
+    return Array.isArray(v)
+      ? v.filter(t => FRUIT_TAGS.includes(t)) : [];
+  } catch (e) { return []; }
+}
+function setCaptureTags(key, tags) {
+  setCaptureDraft(key + ":tags",
+    tags.length ? JSON.stringify(tags) : "");
+}
 function saveCaptureNote(rawText, stampLine, contextRef) {
   const text = autoAtRefs(resolveNotePlaceholders(
     String(rawText || "").trim(), contextRef));
@@ -4853,6 +4879,36 @@ function buildSheetCapture() {
     "What the Note line is and how it works");
   area.addEventListener("input", () =>
     setCaptureDraft(key, area.value));
+  /* Fruit quick tags v132: chips above the note,
+     toggle on/off, draft-kept with the words. */
+  let tags = captureTags(key);
+  const tagRow = document.createElement("div");
+  tagRow.className = "fruit-tag-chips";
+  tagRow.setAttribute("role", "group");
+  tagRow.setAttribute("aria-label",
+    "Optional tags for this note");
+  const paintTags = () => {
+    tagRow.innerHTML = "";
+    FRUIT_TAGS.forEach(tag => {
+      const on = tags.includes(tag);
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "fruit-tag-chip" +
+        (on ? " fruit-tag-on" : "");
+      b.textContent = (on ? "\u2713 " : "") + tag;
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      b.setAttribute("aria-label",
+        (on ? "Remove tag " : "Tag this note as ") + tag);
+      b.addEventListener("click", () => {
+        tags = on ? tags.filter(t => t !== tag)
+                  : tags.concat(tag);
+        setCaptureTags(key, tags);
+        paintTags();
+      });
+      tagRow.appendChild(b);
+    });
+  };
+  paintTags();
   const actions = document.createElement("div");
   actions.className = "capture-actions note-footer";
   const left = document.createElement("div");
@@ -4870,27 +4926,48 @@ function buildSheetCapture() {
       ? "@" + refText(origin) + " · " +
         BOOKMETA[origin[0]].name + " " + origin[1]
       : chapterStamp();
+    const savedTags = tags.slice();
     if (!saveCaptureNote(area.value,
-        text => stamp + " — " + text, contextRef)) {
+        text => stamp + " — " + text +
+          (savedTags.length
+            ? " [Tags: " + savedTags.join(", ") + "]" : ""),
+        contextRef)) {
       status.textContent = "Write something first — even one line.";
       area.focus();
       return;
     }
     area.value = "";
     setCaptureDraft(key, "");
+    tags = [];
+    setCaptureTags(key, tags);
+    paintTags();
+    if (savedTags.length && studyStack.length) {
+      const seeds = seedStore();
+      const skey = seedKeyOf(
+        studyStack[studyStack.length - 1]);
+      const rec = seeds[skey];
+      if (rec) {
+        rec.tags = Array.from(new Set(
+          (Array.isArray(rec.tags) ? rec.tags : [])
+            .concat(savedTags)));
+        store.set("seeds", seeds);
+      }
+    }
     /* v106: noting roots the seed you are digging */
     if (studyStack.length) {
       touchSeed(studyStack[studyStack.length - 1], "note");
       paintSeedLine();
     }
-    status.textContent = "Saved in today's journal ✓";
+    status.textContent = "Saved in today's journal ✓" +
+      (savedTags.length
+        ? " Tagged: " + savedTags.join(", ") + "." : "");
   });
   left.append(
     makeRefInsertButton(area, () => contextRef),
     makeCurrentVerseButton(area),
     makeSpeakButton(area, status));
   actions.append(left, saveBtn);
-  wrap.append(labelRow, area, actions, status);
+  wrap.append(labelRow, tagRow, area, actions, status);
   return wrap;
 }
 /* Chapter-end capture: one static note line under the
@@ -9804,11 +9881,13 @@ const PANEL_EXPLAINERS = {
       "appends to today's journal entry stamped " +
       "with this verse; typed references like " +
       "John 3:16 become tappable verse links. " +
-      "Drafts keep on this device until saved.",
+      "Drafts keep on this device until saved. " +
+      "Tag chips above the box are optional.",
     heavy: "Note: in-sheet capture into today's " +
       "journal entry, verse-stamped. @verse inserts " +
       "the reference; drafts persist per trail " +
-      "until saved or cleared."
+      "until saved or cleared; quick tags ride " +
+      "the saved line and the seed."
   },
   story: {
     kid: "A story about this chapter, told in " +
@@ -14958,6 +15037,10 @@ function validateBackupData(data) {
       if ("explored" in rec && !plain(rec.explored)) {
         return bad("seeds");
       }
+      if ("tags" in rec && (!Array.isArray(rec.tags) ||
+          rec.tags.some(t => typeof t !== "string"))) {
+        return bad("seeds");
+      }
     }
   }
   /* Thought weaving v87: saved-return dismissal rides
@@ -15246,7 +15329,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-branch-scope-v131";
+const OFFLINE_CACHE = "radar-fruit-tags-v132";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

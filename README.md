@@ -1857,8 +1857,16 @@ Library live in the household version.
     verse before and after, exact BSB. No new
     files; Download All stays 126 files, about
     25 MB.
-123. GitHub Pages live; test on a real phone
-124. Android wrapper (APK), signed, direct share
+123. Fruit tags v132 (Dec 25, 2026; Joshua
+    1:40 AM). Deep Dive Panel stage 4: quick-tag
+    chips (Key Word, Question, Doctrine) above
+    the panel note, draft-kept, saved tags on the
+    journal line and seed; Fruit draft auto-save
+    verified close/reopen/save-clear. No new
+    files; Download All stays 126 files, about
+    25 MB.
+124. GitHub Pages live; test on a real phone
+125. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.

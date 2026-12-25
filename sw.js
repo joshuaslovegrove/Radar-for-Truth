@@ -1,7 +1,7 @@
-/* Radar for Truth — offline cache, Branch scope
-   v131 (Joshua, Dec 25 2026, 1:40 AM: scope
-   filters, context peek). No new files; Download
-   All stays 126 files, about 25 MB.) */
+/* Radar for Truth — offline cache, Fruit tags
+   v132 (Joshua, Dec 25 2026, 1:40 AM: quick tags,
+   draft verified). No new files; Download All
+   stays 126 files, about 25 MB.) */
 /* Radar for Truth — offline cache, Streamlined
    Help v127 (Joshua, Dec 25 2026, 1:26 AM:
    Settings-only toggles, Help action links,
@@ -498,7 +498,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-branch-scope-v131";
+const CACHE = "radar-fruit-tags-v132";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
