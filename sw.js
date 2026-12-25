@@ -1,3 +1,8 @@
+/* Radar for Truth — offline cache, Uniform UI
+   v125 (Joshua, Dec 25 2026, 1:26 AM: same header
+   everywhere, short confirmations, matching Note
+   footers). No new files; Download All stays 126
+   files, about 25 MB.) */
 /* Radar for Truth — offline cache, Text scale,
    truly small v124 (Joshua, Dec 24 2026, 11:25 PM:
    smallest still huge in the APK). No new files;
@@ -479,7 +484,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-text-scale-v124";
+const CACHE = "radar-uniform-ui-v125";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest

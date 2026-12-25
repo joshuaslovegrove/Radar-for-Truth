@@ -1787,8 +1787,21 @@ Library live in the household version.
     textZoom 100 — the app carries its own
     size control. No new files; Download All
     stays 126 files, about 25 MB.
-116. GitHub Pages live; test on a real phone
-117. Android wrapper (APK), signed, direct share
+116. Uniform UI v125 (Dec 25, 2026; Joshua
+    1:26 AM). Every modal/panel wears the same
+    top header — ← Back left only inside a
+    sub-view, ✕ right — Settings, picker, deep
+    panel, seed popup, verse actions/peek,
+    return banner, and ? tips. Confirmations
+    read Restart plan / Cancel and Restore
+    backup / Cancel. Journal, chapter-end, and
+    sheet Note footers match: @verse,
+    + Current Verse, 🎙 Speak left; Save right.
+    Exact return/place behavior kept. No new
+    files; Download All stays 126 files, about
+    25 MB.
+117. GitHub Pages live; test on a real phone
+118. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.

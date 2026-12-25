@@ -3171,3 +3171,54 @@ html:not([data-easy="on"]) .search-main-row .btn{
   min-height:52px; padding:10px 18px; font-size:min(1em,20px)}
 html:not([data-easy="on"]) .search-example{min-height:48px}
 html[data-easy="on"]{--tabbar-h:76px}
+
+/* Uniform UI v125: one header grammar everywhere.
+   Back slot left (empty when no sub-view), title or
+   quiet center, ✕ right. Targets stay honest;
+   Easy reading keeps larger room. */
+.uniform-head{
+  display:grid; grid-template-columns:minmax(72px,1fr) auto minmax(72px,1fr);
+  align-items:center; gap:8px; width:100%;
+}
+.uniform-head-slot{display:flex; justify-content:flex-start; min-width:0}
+.uniform-head-center{display:flex; align-items:center; justify-content:center; gap:6px; min-width:0}
+.uniform-title{text-align:center; min-width:0; overflow-wrap:anywhere}
+.uniform-back{justify-self:start; white-space:nowrap}
+.uniform-close{
+  justify-self:end; min-width:52px; min-height:52px;
+  padding:8px 12px; border-radius:999px; font-weight:bold;
+  line-height:1;
+}
+.aa-head.uniform-head{margin-bottom:8px}
+.picker-head{margin:2px 0 10px}
+.picker-head .uniform-title{margin:0; font-size:1.15em}
+.return-bar.uniform-head{display:grid}
+.return-bar.hidden{display:none}
+.return-bar #returnBtn{flex:none}
+.return-bar .uniform-title{font-weight:bold; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.panel-topbar.uniform-head{display:grid; flex-wrap:nowrap}
+.seed-popup-head.uniform-head{position:relative}
+.seed-popup-head .uniform-head-slot{justify-content:center}
+.verse-pill-head{flex:1 1 100%}
+.verse-pill-close{min-height:48px}
+.verse-peek-head.uniform-head{display:grid}
+.micro-tip .uniform-close{float:right; margin:0 0 6px 8px}
+.confirm-btn{white-space:nowrap; flex:1 1 0; min-width:0}
+#planRestartConfirm .chapter-nav,
+#importConfirm .backup-actions{display:flex; flex-wrap:nowrap; gap:8px}
+.note-footer{
+  display:flex; align-items:center; justify-content:space-between;
+  gap:10px; flex-wrap:wrap; width:100%;
+}
+.note-footer-left{display:flex; align-items:center; gap:8px; flex-wrap:wrap; min-width:0}
+.note-footer .btn{min-height:52px; font-weight:bold}
+.note-save-btn{margin-left:auto; white-space:nowrap}
+.current-verse-btn,.note-voice-btn{white-space:nowrap}
+html[data-easy="on"] .uniform-close{min-width:60px; min-height:60px}
+html[data-easy="on"] .note-footer .btn{min-height:64px}
+@media (max-width:430px){
+  .uniform-head{grid-template-columns:minmax(64px,1fr) auto minmax(52px,1fr); gap:4px}
+  .uniform-back{padding-inline:10px}
+  .note-footer-left{gap:6px}
+  .note-footer .btn{padding-inline:12px}
+}

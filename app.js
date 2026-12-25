@@ -1,3 +1,16 @@
+/* Uniform UI v125 (Joshua, Dec 25 2026, 1:26 AM):
+   every modal/panel wears the same top header —
+   ← Back left only inside a sub-view, title or
+   quiet center, ✕ right — Settings, picker, deep
+   panel, seed popup, verse actions, verse peek,
+   return banner, and ? tips. Confirmations read
+   Restart plan / Cancel and Restore backup /
+   Cancel, short enough not to wrap in large text.
+   Journal, chapter-end, and sheet Note footers
+   match: @verse, + Current Verse, 🎙 Speak left;
+   Save right. Exact return/place behavior kept.
+   No new files; Download All stays 126 files,
+   about 25 MB. */
 /* Text scale, truly small v124 (Joshua, Dec 24 2026,
    11:25 PM, APK screenshots: "Text size is as low as
    I can get it. Things still seem huge"). Cause:
@@ -1639,7 +1652,7 @@ const els = {};
  "foundationsList","foundationsDetail","lemmaBody","topicsList",
  "journalFilter","journalFilterStatus","chapterNote","chapterNoteLabel",
  "chapterNoteText","chapterNoteSave","chapterNoteStatus","chapterNoteRef",
- "journalRefInsert",
+ "journalRefInsert","journalCurrentVerse","chapterNoteCurrent","chapterNoteVoice","returnLabel",
  "journalTodayLabel","journalPrompt","journalPromptText",
  "journalPromptDismiss","journalVoice","journalVoiceStatus",
  "journalPromptToggle","diveModeKid","diveModeLight","diveModeHeavy",
@@ -2285,7 +2298,7 @@ function openHelp() {
   if (!els.panel.classList.contains("hidden")) closePanel(false);
   const prevAction = returnAction;
   const prevLabel = prevAction
-    ? els.returnBtn.textContent.replace(/^← Back to /, "")
+    ? (els.returnLabel ? els.returnLabel.textContent : "")
     : null;
   const dest = cur === "study" && studyOpenSection
     ? studyOpenSection : cur;
@@ -2802,7 +2815,7 @@ function ensureSeedPopup() {
   card.setAttribute("role", "dialog");
   card.setAttribute("aria-modal", "true");
   const headRow = document.createElement("div");
-  headRow.className = "seed-popup-head";
+  headRow.className = "seed-popup-head uniform-head";
   const handle = document.createElement("div");
   handle.className = "seed-popup-handle";
   handle.setAttribute("aria-hidden", "true");
@@ -2810,12 +2823,16 @@ function ensureSeedPopup() {
   title.className = "seed-popup-title";
   const closeBtn = document.createElement("button");
   closeBtn.type = "button";
-  closeBtn.className = "seed-popup-close";
-  closeBtn.textContent = "\u2715 Close";
+  closeBtn.className = "seed-popup-close uniform-close";
+  closeBtn.textContent = "\u2715";
   closeBtn.setAttribute("aria-label",
     "Close this popup and return to the seed");
   closeBtn.addEventListener("click", () => closeSeedPopup());
-  headRow.append(handle, title, closeBtn);
+  const headSlot = document.createElement("span");
+  headSlot.className = "uniform-head-slot";
+  headSlot.appendChild(handle);
+  title.classList.add("uniform-title");
+  headRow.append(headSlot, title, closeBtn);
   const slot = document.createElement("div");
   slot.className = "seed-popup-slot";
   card.append(headRow, slot);
@@ -3303,13 +3320,15 @@ function ensureDoctrineWordsOpen() {
 let returnAction = null;
 function setReturn(label, action) {
   returnAction = action;
-  els.returnBtn.textContent = "← Back to " + label;
+  els.returnBtn.textContent = "← Back";
   els.returnBtn.setAttribute("aria-label", "Back to " + label);
+  if (els.returnLabel) els.returnLabel.textContent = label;
   els.returnBar.classList.remove("hidden");
   document.body.classList.add("has-return");
 }
 function clearReturn() {
   returnAction = null;
+  if (els.returnLabel) els.returnLabel.textContent = "";
   els.returnBar.classList.add("hidden");
   document.body.classList.remove("has-return");
 }
@@ -4384,6 +4403,110 @@ function makeRefInsertButton(area, refFn) {
     insertRefAtCursor(area, refFn()));
   return btn;
 }
+/* Uniform UI v125: + Current Verse names the verse
+   truly in hand — the spoken verse while Listen is
+   active, else the reading anchor. */
+function currentVerseRef() {
+  if (typeof listen !== "undefined" && listen &&
+      (listen.mode === "playing" || listen.mode === "paused") &&
+      listen.book >= 0) {
+    return "@" + refText([listen.book, listen.chapter,
+      listen.verse]);
+  }
+  return readingPlaceRef();
+}
+function makeCurrentVerseButton(area) {
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "btn current-verse-btn";
+  btn.textContent = "+ Current Verse";
+  btn.setAttribute("aria-label", "Insert the current verse");
+  btn.addEventListener("click", () =>
+    insertRefAtCursor(area, currentVerseRef()));
+  return btn;
+}
+/* One Speak road for every Note/Journal box. The
+   button stands only where dictation truly exists;
+   speech becomes editable text, no audio stored. */
+function setupSpeakButton(btn, area, status) {
+  if (!btn || !area) return false;
+  const Recognition = window.SpeechRecognition ||
+    window.webkitSpeechRecognition;
+  if (!Recognition) { btn.classList.add("hidden"); return false; }
+  btn.classList.remove("hidden");
+  let recognition = null;
+  let listening = false;
+  const paint = () => {
+    btn.textContent = listening ? "■ Stop" : "🎙 Speak";
+    btn.setAttribute("aria-pressed", listening ? "true" : "false");
+    btn.setAttribute("aria-label", listening
+      ? "Stop listening" : "Speak your note");
+    btn.classList.toggle("listening", listening);
+  };
+  btn.addEventListener("click", () => {
+    if (listening && recognition) {
+      try { recognition.stop(); } catch (e) {}
+      return;
+    }
+    try { recognition = new Recognition(); }
+    catch (e) {
+      if (status) status.textContent =
+        "Dictation could not start here — typing still works.";
+      return;
+    }
+    recognition.lang = navigator.language || "en-US";
+    recognition.interimResults = false;
+    recognition.continuous = false;
+    recognition.onresult = event => {
+      let heard = "";
+      for (let i = event.resultIndex || 0;
+           i < event.results.length; i++) {
+        const result = event.results[i];
+        if (result && result.isFinal && result[0]) {
+          heard += result[0].transcript;
+        }
+      }
+      heard = heard.trim();
+      if (!heard) return;
+      const current = area.value;
+      area.value = current
+        ? current.replace(/\s+$/, "") + " " + heard : heard;
+      area.dispatchEvent(new Event("input", { bubbles: true }));
+      if (status) status.textContent =
+        "Heard you — check the words, then Save.";
+    };
+    recognition.onerror = event => {
+      listening = false; paint();
+      if (status) status.textContent =
+        event && event.error === "not-allowed"
+          ? "Microphone permission was not given — typing still works."
+          : "Dictation stopped — typing still works.";
+    };
+    recognition.onend = () => { listening = false; paint(); };
+    try {
+      recognition.start();
+      listening = true; paint();
+      if (status) status.textContent =
+        "Listening… speak, then tap Stop.";
+    } catch (e) {
+      listening = false; paint();
+      if (status) status.textContent =
+        "Dictation could not start here — typing still works.";
+    }
+  });
+  paint();
+  return true;
+}
+function makeSpeakButton(area, status) {
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "btn note-voice-btn hidden";
+  btn.textContent = "🎙 Speak";
+  btn.setAttribute("aria-pressed", "false");
+  btn.setAttribute("aria-label", "Speak your note");
+  setupSpeakButton(btn, area, status);
+  return btn;
+}
 
 function appendRichText(parent, text, returnLabel, returnAction, peekFirst) {
   let last = 0, m;
@@ -4560,11 +4683,14 @@ function buildSheetCapture() {
   area.addEventListener("input", () =>
     setCaptureDraft(key, area.value));
   const actions = document.createElement("div");
-  actions.className = "capture-actions";
+  actions.className = "capture-actions note-footer";
+  const left = document.createElement("div");
+  left.className = "note-footer-left";
   const saveBtn = document.createElement("button");
   saveBtn.type = "button";
-  saveBtn.className = "btn capture-save";
-  saveBtn.textContent = "Save note";
+  saveBtn.className = "btn capture-save note-save-btn";
+  saveBtn.textContent = "Save";
+  saveBtn.setAttribute("aria-label", "Save note");
   const status = document.createElement("p");
   status.className = "note capture-status";
   status.setAttribute("role", "status");
@@ -4588,10 +4714,12 @@ function buildSheetCapture() {
     }
     status.textContent = "Saved in today's journal ✓";
   });
-  actions.append(
+  left.append(
     makeRefInsertButton(area, () => contextRef),
-    saveBtn, status);
-  wrap.append(labelRow, area, actions);
+    makeCurrentVerseButton(area),
+    makeSpeakButton(area, status));
+  actions.append(left, saveBtn);
+  wrap.append(labelRow, area, actions, status);
   return wrap;
 }
 /* Chapter-end capture: one static note line under the
@@ -4660,6 +4788,16 @@ if (els.journalRefInsert && els.journalText) {
   els.journalRefInsert.addEventListener("click", () =>
     insertRefAtCursor(els.journalText, readingPlaceRef()));
 }
+if (els.chapterNoteCurrent && els.chapterNoteText) {
+  els.chapterNoteCurrent.addEventListener("click", () =>
+    insertRefAtCursor(els.chapterNoteText, currentVerseRef()));
+}
+if (els.journalCurrentVerse && els.journalText) {
+  els.journalCurrentVerse.addEventListener("click", () =>
+    insertRefAtCursor(els.journalText, currentVerseRef()));
+}
+setupSpeakButton(els.chapterNoteVoice, els.chapterNoteText,
+  els.chapterNoteStatus);
 /* Listen v56 (Joshua, Dec 24 2026, ~6:20 AM: "They can
    listen to it read." / "Go"): read-aloud for eye rest.
    One quiet ▶ Listen button right of Next (v62; the
@@ -5209,10 +5347,23 @@ function openVersePill(v, numEl) {
   pill.dataset.chapter = c;
   pill.setAttribute("role", "group");
   pill.setAttribute("aria-label", "Actions for " + ref);
+  const head = document.createElement("div");
+  head.className = "verse-pill-head uniform-head";
+  const headSlot = document.createElement("span");
+  headSlot.className = "uniform-head-slot";
   const label = document.createElement("span");
-  label.className = "verse-pill-ref";
+  label.className = "verse-pill-ref uniform-title";
   label.textContent = ref;
-  pill.appendChild(label);
+  const headClose = document.createElement("button");
+  headClose.type = "button";
+  headClose.className = "btn verse-pill-close uniform-close";
+  headClose.textContent = "✕";
+  headClose.setAttribute("aria-label", "Close verse actions");
+  headClose.addEventListener("click", ev => {
+    ev.stopPropagation(); closeVersePill();
+  });
+  head.append(headSlot, label, headClose);
+  pill.appendChild(head);
   const mk = (text, aria, onTap) => {
     const btn = document.createElement("button");
     btn.type = "button";
@@ -5292,7 +5443,6 @@ function openVersePill(v, numEl) {
     try { els.journalText.focus({ preventScroll: true }); }
     catch (e) { els.journalText.focus(); }
   });
-  mk("✕", "Close verse actions", () => closeVersePill());
   /* Inline, right below the block holding the verse —
      no permanent icons, nothing floats over text. */
   const host = numEl.closest("p") || numEl.parentElement;
@@ -5382,18 +5532,21 @@ function versePeekCard(r, endV, openFn) {
   card.className = "verse-peek";
   card.dataset.ref = r.join(".");
   const head = document.createElement("div");
-  head.className = "verse-peek-head";
+  head.className = "verse-peek-head uniform-head";
+  const headSlot = document.createElement("span");
+  headSlot.className = "uniform-head-slot";
   const title = document.createElement("strong");
+  title.className = "uniform-title";
   title.textContent = refText(r) +
     (endV && endV > r[2] ? "–" + endV : "") + " (BSB)";
   const close = document.createElement("button");
   close.type = "button";
-  close.className = "btn verse-peek-close";
+  close.className = "btn verse-peek-close uniform-close";
   close.textContent = "✕";
   close.setAttribute("aria-label",
     "Close preview of " + refText(r));
   close.addEventListener("click", () => card.remove());
-  head.append(title, close);
+  head.append(headSlot, title, close);
   const body = document.createElement("p");
   body.className = "verse-peek-text";
   body.textContent = "Loading verse…";
@@ -8784,8 +8937,8 @@ function appendMicroTip(parent, label, text, key) {
   body.textContent = text;
   const close = document.createElement("button");
   close.type = "button";
-  close.className = "micro-tip-close";
-  close.textContent = "✕ Close";
+  close.className = "micro-tip-close uniform-close";
+  close.textContent = "✕";
   close.setAttribute("aria-label", "Close this tip");
   /* ? lesson, gentle v122: this ? retires on
      its own first. Hiding every ? stands only
@@ -12043,7 +12196,9 @@ function setJournalMode(mode) {
       ", I notice… (type @ for the reference). " +
       "Saved on this device only.";
   if (els.journalSave) {
-    els.journalSave.textContent = checkin ? "Save check-in" : "Save entry";
+    els.journalSave.textContent = "Save";
+    els.journalSave.setAttribute("aria-label",
+      checkin ? "Save check-in" : "Save entry");
   }
 }
 if (els.journalModeNote) {
@@ -12148,84 +12303,8 @@ if (els.checkinReturnLink) {
    the writing box, editable before saving — no audio is
    recorded or stored by this app. Listening state is
    plain words on the button and status line. */
-(function setupJournalVoice() {
-  const btn = els.journalVoice;
-  const status = els.journalVoiceStatus;
-  if (!btn || !els.journalText) return;
-  const Recognition = window.SpeechRecognition ||
-    window.webkitSpeechRecognition;
-  if (!Recognition) return; /* unsupported: no button */
-  btn.classList.remove("hidden");
-  let recognition = null;
-  let listening = false;
-  const paint = () => {
-    btn.textContent = listening ? "■ Stop listening" : "🎙 Speak note";
-    btn.setAttribute("aria-pressed", listening ? "true" : "false");
-    btn.setAttribute("aria-label", listening
-      ? "Stop listening" : "Speak your journal note");
-    btn.classList.toggle("listening", listening);
-  };
-  btn.addEventListener("click", () => {
-    if (listening && recognition) {
-      try { recognition.stop(); } catch (e) {}
-      return;
-    }
-    try {
-      recognition = new Recognition();
-    } catch (e) {
-      if (status) status.textContent =
-        "Dictation could not start here — typing still works.";
-      return;
-    }
-    recognition.lang = navigator.language || "en-US";
-    recognition.interimResults = false;
-    recognition.continuous = false;
-    recognition.onresult = event => {
-      let heard = "";
-      for (let i = event.resultIndex || 0;
-           i < event.results.length; i++) {
-        const result = event.results[i];
-        if (result && result.isFinal && result[0]) {
-          heard += result[0].transcript;
-        }
-      }
-      heard = heard.trim();
-      if (!heard) return;
-      const current = els.journalText.value;
-      els.journalText.value = current
-        ? current.replace(/\s+$/, "") + " " + heard : heard;
-      journalDrafts[journalMode] = els.journalText.value;
-      persistJournalDrafts();
-      if (status) status.textContent =
-        "Heard you — check the words, then Save.";
-    };
-    recognition.onerror = event => {
-      listening = false;
-      paint();
-      if (status) status.textContent =
-        event && event.error === "not-allowed"
-          ? "Microphone permission was not given — typing still works."
-          : "Dictation stopped — typing still works.";
-    };
-    recognition.onend = () => {
-      listening = false;
-      paint();
-    };
-    try {
-      recognition.start();
-      listening = true;
-      paint();
-      if (status) status.textContent =
-        "Listening… speak, then tap Stop listening.";
-    } catch (e) {
-      listening = false;
-      paint();
-      if (status) status.textContent =
-        "Dictation could not start here — typing still works.";
-    }
-  });
-  paint();
-})();
+setupSpeakButton(els.journalVoice, els.journalText,
+  els.journalVoiceStatus);
 
 /* ---------- one journal migration (v25) ----------
    Lossless, verified before anything is written: existing
@@ -14437,7 +14516,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-text-scale-v124";
+const OFFLINE_CACHE = "radar-uniform-ui-v125";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

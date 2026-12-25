@@ -49,9 +49,11 @@
       aria-label="Settings">Settings</button>
     <div id="aaPopover" class="aa-popover hidden" role="dialog"
       aria-label="Settings">
-      <div class="aa-head">
-        <strong>Settings</strong>
-        <button id="aaClose" class="btn aa-close" type="button">✕ Close</button>
+      <div class="aa-head uniform-head">
+        <span class="uniform-head-slot" aria-hidden="true"></span>
+        <strong class="uniform-title">Settings</strong>
+        <button id="aaClose" class="btn aa-close uniform-close" type="button"
+          aria-label="Close Settings">✕</button>
       </div>
       <!-- Intuitive order v58: Settings opens compact.
            Display folds closed; Help stays visible; Data &
@@ -171,8 +173,9 @@
         <div id="importConfirm" class="hidden">
           <p id="importConfirmText" class="note"></p>
           <div class="backup-actions">
-            <button id="importRestoreBtn" class="btn primary" type="button">Restore this backup</button>
-            <button id="importCancelBtn" class="btn" type="button">Cancel — keep what is here</button>
+            <button id="importRestoreBtn" class="btn primary confirm-btn" type="button">Restore backup</button>
+            <button id="importCancelBtn" class="btn confirm-btn" type="button"
+              aria-label="Cancel — keep what is here">Cancel</button>
           </div>
         </div>
         <p id="backupStatus" class="note" role="status"></p>
@@ -256,7 +259,7 @@
           only — context gives the meaning; debated roots are
           omitted or marked uncertain.</p>
       </div>
-        <p class="aa-version">Radar for Truth — Text scale, truly small v124</p>
+        <p class="aa-version">Radar for Truth — Uniform UI v125</p>
       </details>
     </div>
   </div>
@@ -270,9 +273,10 @@
      Search, lemma, Help — into this single banner, so
      there are never two bars. Sticky under the header,
      so it stays in reach after a jump scrolls to a verse. -->
-<div id="returnBar" class="return-bar hidden">
-  <button id="returnBtn" class="btn primary" type="button">← Back</button>
-  <button id="returnDismiss" class="btn return-dismiss" type="button"
+<div id="returnBar" class="return-bar uniform-head hidden">
+  <button id="returnBtn" class="btn primary uniform-back" type="button">← Back</button>
+  <span id="returnLabel" class="uniform-title" aria-hidden="true"></span>
+  <button id="returnDismiss" class="btn return-dismiss uniform-close" type="button"
     aria-label="Dismiss the back banner and stay here">✕</button>
 </div>
 
@@ -331,7 +335,15 @@
     </div>
 
     <div id="pickerPanel" class="picker-panel hidden" role="dialog" aria-label="Choose book and chapter">
-      <h2 id="pickerTitle">Choose a book</h2>
+      <div class="uniform-head picker-head">
+        <span class="uniform-head-slot">
+          <button id="pickerBack" class="btn uniform-back hidden" type="button"
+            aria-label="Back to books">← Back</button>
+        </span>
+        <h2 id="pickerTitle" class="uniform-title">Choose a book</h2>
+        <button id="pickerCancel" class="btn uniform-close" type="button"
+          aria-label="Close book picker — keep my place">✕</button>
+      </div>
       <form id="pickerFilterForm" class="picker-filter-form">
         <label class="sr-only" for="pickerFilterInput">Jump to book or verse</label>
         <div class="search-row picker-filter-row">
@@ -342,10 +354,6 @@
         <p id="pickerFilterStatus" class="note" role="status"></p>
       </form>
       <div id="pickerBody"></div>
-      <div class="chapter-nav picker-actions">
-        <button id="pickerBack" class="btn hidden" type="button">← Back to books</button>
-        <button id="pickerCancel" class="btn" type="button">✕ Close — keep my place</button>
-      </div>
     </div>
 
     <div class="overview-fold" id="overviewFold">
@@ -388,12 +396,19 @@
       <label id="chapterNoteLabel" for="chapterNoteText"><strong>Note</strong></label>
       <textarea id="chapterNoteText" rows="2"
         placeholder="Write a thought — it saves to today's journal."></textarea>
-      <div class="capture-actions">
-        <button id="chapterNoteRef" class="btn ref-insert-btn" type="button"
-          aria-label="Insert reference to this chapter">@verse</button>
-        <button id="chapterNoteSave" class="btn" type="button">Save note</button>
-        <p id="chapterNoteStatus" class="note capture-status" role="status"></p>
+      <div class="capture-actions note-footer">
+        <div class="note-footer-left">
+          <button id="chapterNoteRef" class="btn ref-insert-btn" type="button"
+            aria-label="Insert reference to this chapter">@verse</button>
+          <button id="chapterNoteCurrent" class="btn current-verse-btn" type="button"
+            aria-label="Insert the current verse">+ Current Verse</button>
+          <button id="chapterNoteVoice" class="btn note-voice-btn hidden" type="button"
+            aria-pressed="false" aria-label="Speak your note">🎙 Speak</button>
+        </div>
+        <button id="chapterNoteSave" class="btn note-save-btn" type="button"
+          aria-label="Save note">Save</button>
       </div>
+      <p id="chapterNoteStatus" class="note capture-status" role="status"></p>
     </div>
 
     <!-- Minimal polish v40: one Prev/Next bar in Read, both
@@ -541,8 +556,9 @@
         <p id="planRestartText"><strong>Restart this plan?</strong>
           Finished check marks for this plan will be cleared.</p>
         <div class="chapter-nav">
-          <button id="planRestartYes" class="btn primary" type="button">Yes, restart it</button>
-          <button id="planRestartNo" class="btn" type="button">Keep my progress</button>
+          <button id="planRestartYes" class="btn primary confirm-btn" type="button">Restart plan</button>
+          <button id="planRestartNo" class="btn confirm-btn" type="button"
+            aria-label="Cancel — keep my progress">Cancel</button>
         </div>
       </div>
       </div>
@@ -666,12 +682,17 @@
       </div>
       <label id="journalTextLabel" for="journalText"><strong>Today's note</strong></label>
       <textarea id="journalText" rows="6" placeholder="What did you notice? What will you dig into? Saved on this device only."></textarea>
-      <div class="journal-save-row">
-        <button id="journalSave" class="btn primary" type="button">Save entry</button>
-        <button id="journalRefInsert" class="btn ref-insert-btn" type="button"
-          aria-label="Insert reference to where you are reading">@verse</button>
-        <button id="journalVoice" class="btn hidden" type="button"
-          aria-pressed="false" aria-label="Speak your journal note">🎙 Speak note</button>
+      <div class="journal-save-row note-footer">
+        <div class="note-footer-left">
+          <button id="journalRefInsert" class="btn ref-insert-btn" type="button"
+            aria-label="Insert reference to where you are reading">@verse</button>
+          <button id="journalCurrentVerse" class="btn current-verse-btn" type="button"
+            aria-label="Insert the current verse">+ Current Verse</button>
+          <button id="journalVoice" class="btn note-voice-btn hidden" type="button"
+            aria-pressed="false" aria-label="Speak your journal note">🎙 Speak</button>
+        </div>
+        <button id="journalSave" class="btn primary note-save-btn" type="button"
+          aria-label="Save entry">Save</button>
       </div>
       <p id="journalVoiceStatus" class="note" role="status"></p>
       <p id="journalStatus" class="note" role="status"></p>
@@ -950,15 +971,18 @@
   <div id="panelDrag" class="panel-drag" aria-hidden="true">
     <span class="panel-drag-pill"></span>
   </div>
-  <div class="panel-topbar">
-    <button id="panelBack" class="btn panel-top-btn" type="button">← Back one</button>
-    <button id="panelTrailBtn" class="btn panel-top-btn panel-trail-btn" type="button"
-      aria-expanded="false" aria-controls="panelTrail"
-      aria-label="Study trail — tap to see the steps and CLEAR">Trail (1)</button>
-    <button id="panelHelp" class="btn panel-top-btn panel-help-btn" type="button"
-      data-help-link aria-label="Help — how the deep dive works">?</button>
-    <button id="panelClose" class="btn panel-top-btn panel-close-btn" type="button"
-      aria-label="Close the deep dive and keep my place">✕ Close</button>
+  <div class="panel-topbar uniform-head">
+    <button id="panelBack" class="btn panel-top-btn uniform-back" type="button"
+      aria-label="Back one step in the study trail">← Back</button>
+    <span class="uniform-head-center">
+      <button id="panelTrailBtn" class="btn panel-top-btn panel-trail-btn" type="button"
+        aria-expanded="false" aria-controls="panelTrail"
+        aria-label="Study trail — tap to see the steps and CLEAR">Trail (1)</button>
+      <button id="panelHelp" class="btn panel-top-btn panel-help-btn" type="button"
+        data-help-link aria-label="Help — how the deep dive works">?</button>
+    </span>
+    <button id="panelClose" class="btn panel-top-btn panel-close-btn uniform-close" type="button"
+      aria-label="Close the deep dive and keep my place">✕</button>
   </div>
   <!-- Full-screen panel v110 (Joshua, Dec 24 2026,
        8:22 PM: "Yes seems more logical. Like
