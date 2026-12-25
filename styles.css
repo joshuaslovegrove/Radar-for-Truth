@@ -3120,3 +3120,54 @@ html[data-easy="on"] .lemma-more{min-height:60px}
 .seed-popup-slot .seed-pill-body{padding:2px 0 6px}
 html[data-easy="on"] .seed-popup-close{min-height:60px}
 html[data-easy="on"] .seed-popup-slot{line-height:1.8}
+
+/* Text scale, truly small v124 (Joshua, Dec 24 2026,
+   11:25 PM, APK screenshots: smallest text, things
+   still huge — giant top ovals, search clipped
+   right, tall cards, enormous Scripture). Cause:
+   compounding (20px base x 0.85 floor x APK
+   textZoom mirroring system font up to 150%).
+   Steps now reach 0.6 in app.js; here chrome type
+   caps lower, pills slim to honest 48px, search
+   row fits the screen, cards compact, headings
+   calmer. Easy reading keeps its large room —
+   every slim rule hangs off :not(easy). Largest
+   steps stay large print: Scripture still grows
+   with the scale, only chrome caps. */
+:root{--tabbar-h:62px}
+html:not([data-easy="on"]) .topbar{padding:8px 10px; gap:8px}
+html:not([data-easy="on"]) .help-btn,
+html:not([data-easy="on"]) .aa-btn{
+  min-height:48px; min-width:0; padding:8px 14px;
+  font-size:min(.92em,19px)}
+html:not([data-easy="on"]) .topbar .place-pill{
+  min-height:48px; padding:8px 14px;
+  font-size:min(1em,20px); white-space:nowrap;
+  overflow:hidden; text-overflow:ellipsis}
+html:not([data-easy="on"]) .tab{
+  font-size:min(.82em,18px); padding:8px 4px}
+html:not([data-easy="on"]) .chapter-nav .btn,
+html:not([data-easy="on"]) .picker .chapter-nav .btn{
+  min-height:48px; padding:8px 16px;
+  font-size:min(.95em,20px)}
+html:not([data-easy="on"]) .chapter-heading{font-size:1.25em}
+html:not([data-easy="on"]) .search-hero h2{font-size:1.3em; margin:8px 0 12px}
+html:not([data-easy="on"]) #studyDashboard h2{font-size:1.3em}
+html:not([data-easy="on"]) .view{padding:14px}
+html:not([data-easy="on"]) .card{padding:14px; margin-bottom:12px}
+html:not([data-easy="on"]) .study-dashboard{gap:10px; margin-top:12px}
+html:not([data-easy="on"]) .study-card{
+  min-height:96px; padding:14px; gap:6px; border-radius:14px}
+html:not([data-easy="on"]) .study-card strong{font-size:1em}
+html:not([data-easy="on"]) .study-card span{font-size:.85em}
+/* Search row fits at every size: input shrinks,
+   button never clips off the right edge. */
+.search-main-row{max-width:100%}
+.search-main-row input{flex:1 1 auto; min-width:0}
+.search-main-row .btn{flex:none}
+html:not([data-easy="on"]) .search-main-row input{
+  min-height:52px; padding:10px 16px; font-size:min(1em,20px)}
+html:not([data-easy="on"]) .search-main-row .btn{
+  min-height:52px; padding:10px 18px; font-size:min(1em,20px)}
+html:not([data-easy="on"]) .search-example{min-height:48px}
+html[data-easy="on"]{--tabbar-h:76px}

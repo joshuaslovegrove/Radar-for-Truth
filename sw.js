@@ -1,3 +1,7 @@
+/* Radar for Truth — offline cache, Text scale,
+   truly small v124 (Joshua, Dec 24 2026, 11:25 PM:
+   smallest still huge in the APK). No new files;
+   Download All stays 126 files, about 25 MB.) */
 /* Radar for Truth — offline cache, Studies above
    garden v123 (Joshua, Dec 24 2026, 11:06 PM:
    studies first, garden pill below). No new files;
@@ -475,7 +479,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-studies-above-garden-v123";
+const CACHE = "radar-text-scale-v124";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest

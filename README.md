@@ -1774,8 +1774,21 @@ Library live in the household version.
     lines keep their order above the cards.
     No new files; Download All stays 126 files,
     about 25 MB.
-115. GitHub Pages live; test on a real phone
-116. Android wrapper (APK), signed, direct share
+115. Text scale, truly small v124 (Dec 24, 2026;
+    Joshua 11:25 PM APK screenshots: smallest
+    text, things still huge). Cause: compounding
+    — 20px base x 0.85 floor x APK textZoom
+    mirroring the phone system font up to 150%.
+    Steps now reach 0.6; chrome type capped,
+    top pills slim 48px one line, search row
+    fits, study cards compact, tab bar 62px.
+    Easy reading and largest steps stay large
+    print. Wrapper cure at APK re-bundle:
+    textZoom 100 — the app carries its own
+    size control. No new files; Download All
+    stays 126 files, about 25 MB.
+116. GitHub Pages live; test on a real phone
+117. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.

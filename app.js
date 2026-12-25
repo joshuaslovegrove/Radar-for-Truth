@@ -1,3 +1,15 @@
+/* Text scale, truly small v124 (Joshua, Dec 24 2026,
+   11:25 PM, APK screenshots: "Text size is as low as
+   I can get it. Things still seem huge"). Cause:
+   compounding — body base 20px x app scale (floor
+   0.85) x the APK wrapper's textZoom, which mirrors
+   the phone system font size up to 150%. Fix here:
+   steps reach 0.6, chrome type capped and slimmed
+   in styles.css, search row fits, cards compact.
+   Easy reading and the largest steps stay large
+   print. Wrapper cure at re-bundle: textZoom 100,
+   the app carries its own size control. No new
+   files; Download All stays 126 files, ~25 MB. */
 /* Studies above garden v123 (Joshua, Dec 24 2026,
    11:06 PM: "Put studies above garden. I have to
    scroll to find them"). The four study cards stand
@@ -1560,7 +1572,7 @@ let highlight = null; /* {from, to} verse range in current chapter */
    reading floor still lifts when switched on. */
 let fontScale = store.get("fontScale", 0.85);
 if (typeof fontScale !== "number" || !isFinite(fontScale)) fontScale = 0.85;
-fontScale = Math.min(1.6, Math.max(0.85, fontScale));
+fontScale = Math.min(1.6, Math.max(0.6, fontScale));
 let theme = store.get("theme", "dark") === "light" ? "light" : "dark";
 let studyMarks = store.get("studyMarks", false) === true; /* v38: off on first launch; a saved choice wins */
 let readingMode = store.get("readingMode", "scroll") === "pages" ? "pages" : "scroll";
@@ -1678,8 +1690,12 @@ function applyTheme() {
 function applyFont() {
   /* Easy reading v96: the cap lifts to 2.0 while On so
      A+ keeps growing past the usual biggest step. */
-  fontScale = Math.min(easyReading ? 2.0 : 1.6,
-    Math.max(0.85, fontScale));
+  /* Text scale v124: steps now reach 0.6 — the old
+     0.85 floor still read huge in the APK, where the
+     wrapper multiplies the phone's system font size
+     (textZoom up to 150%) on top of this scale. */
+  fontScale = Math.round(Math.min(easyReading ? 2.0 : 1.6,
+    Math.max(0.6, fontScale)) * 100) / 100;
   document.documentElement.style.setProperty("--font-scale", fontScale);
   store.set("fontScale", fontScale);
   /* Page flip v34: a text-size change lays the pages out
@@ -14421,7 +14437,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-studies-above-garden-v123";
+const OFFLINE_CACHE = "radar-text-scale-v124";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
