@@ -1,3 +1,21 @@
+/* Navigation audit v230 (Joshua pasted Dec 25
+   2026 ~2:09 PM): where am I mid-scroll in
+   Psalm 119, deep link marked, panel verse
+   known; picker abbreviations Gen/Ps/1Sam/Rev;
+   URL forgiving case/Psalm/Psalms/numbered
+   spaces; chapter/verse jump; labeled prev/next
+   crossing books, dead ends disabled; layered
+   back; trail/journal return exact; scroll
+   memory. Pass standing: deep-link flash,
+   pinned panel verse, abbreviations, forgiving
+   URL, jumps, disabled dead ends, layered back
+   v227, exact returns. Fixed: Prev/Next name
+   their destination chapter (crossing books
+   named in the label itself), and the place
+   pill tracks the verse at the top of the
+   scroll — Psalm 119:105 mid-chapter — saving
+   place and URL as you read. No new files;
+   Download All stays 126. */
 /* Journal persistence v229 (Joshua Dec 25 2026
    ~2:07 PM): write, close, reopen, verse tie
    verified standing (drafts persist, @ chips
@@ -4612,6 +4630,40 @@ document.addEventListener("keydown", e => {
   if (readingMode === "pages") turnPage(delta);
   else stepChapter(delta);
 });
+/* Navigation v230: mid-scroll where-am-I. As the
+   reader scrolls a long chapter (Psalm 119), the
+   anchor verse follows the verse at the top of
+   the screen; place pill, saved place, title,
+   and URL follow quietly (replace, never push).
+   Rests while panel/picker stands open. */
+let scrollAnchorTimer = null;
+window.addEventListener("scroll", () => {
+  if (scrollAnchorTimer) return;
+  scrollAnchorTimer = setTimeout(() => {
+    scrollAnchorTimer = null;
+    if (readingMode !== "scroll") return;
+    if (!els.panel.classList.contains("hidden") ||
+        !els.pickerPanel.classList.contains("hidden")) return;
+    if ($("view-read").classList.contains("hidden")) return;
+    const verses = els.verses.querySelectorAll(".verse");
+    for (const el of verses) {
+      const r = el.getBoundingClientRect();
+      if (r.height && r.bottom > 140) {
+        const v = Number(el.dataset.verse ||
+          el.id.replace("verse-", ""));
+        if (v >= 1 && v !== anchorVerse) {
+          anchorVerse = v;
+          savePlace();
+          updatePickerLabels();
+          if (typeof syncDeepLink === "function") {
+            syncDeepLink(false);
+          }
+        }
+        break;
+      }
+    }
+  }, 180);
+}, { passive: true });
 let pageResizeTimer = null;
 window.addEventListener("resize", () => {
   if (readingMode !== "pages") return;
@@ -7477,10 +7529,16 @@ let pickerFilter = "all"; /* "all" | "OT" | "NT" (v33 pill row) */
 let pickerQuery = ""; /* type-to-filter text (v35) */
 function updatePickerLabels() {
   const meta = BOOKMETA[bookIdx];
-  els.placePillBtn.textContent = meta.name + " " + chapter + " ▾";
+  /* Navigation v230: where am I, mid-scroll —
+     the pill names the verse at the top of the
+     scroll once past verse 1. */
+  els.placePillBtn.textContent = meta.name + " " + chapter +
+    (anchorVerse > 1 ? ":" + anchorVerse : "") + " ▾";
   els.placePillBtn.setAttribute("aria-label",
-    "Now reading " + meta.name + " chapter " + chapter + " of " +
-    meta.chapters + ". Tap to choose a book and chapter.");
+    "Now reading " + meta.name + " chapter " + chapter +
+    (anchorVerse > 1 ? ", verse " + anchorVerse : "") +
+    " of " + meta.chapters +
+    " chapters. Tap to choose a book and chapter.");
 }
 let pickerReturnScroll = 0;
 let pickerWasOpen = false;
@@ -8155,6 +8213,29 @@ function renderChapter() {
   const atEnd = bookIdx === BOOKMETA.length - 1 && chapter === meta.chapters;
   $("prevChapter").disabled = atStart;
   $("nextChapter").disabled = atEnd;
+  /* Navigation v230: Prev/Next name where they go;
+     crossing a book boundary says so in the label. */
+  const prevDest = atStart ? null
+    : chapter > 1 ? [bookIdx, chapter - 1]
+    : [bookIdx - 1, BOOKMETA[bookIdx - 1].chapters];
+  const nextDest = atEnd ? null
+    : chapter < meta.chapters ? [bookIdx, chapter + 1]
+    : [bookIdx + 1, 1];
+  const destName = d => BOOKMETA[d[0]].name + " " + d[1];
+  $("prevChapter").textContent = prevDest
+    ? "\u2190 " + (prevDest[0] !== bookIdx
+        ? destName(prevDest) : "Prev")
+    : "\u2190 Prev";
+  $("nextChapter").textContent = nextDest
+    ? (nextDest[0] !== bookIdx
+        ? destName(nextDest) : "Next") + " \u2192"
+    : "Next \u2192";
+  $("prevChapter").setAttribute("aria-label", prevDest
+    ? "Previous chapter: " + destName(prevDest)
+    : "Previous chapter — Genesis 1 is the first chapter");
+  $("nextChapter").setAttribute("aria-label", nextDest
+    ? "Next chapter: " + destName(nextDest)
+    : "Next chapter — Revelation 22 is the last chapter");
   els.bookNote.textContent = lexiconLoaded[meta.testament]
     ? ""
     : lexiconFailed[meta.testament]
@@ -22295,7 +22376,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-journal-persistence-v229";
+const OFFLINE_CACHE = "radar-navigation-audit-v230";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

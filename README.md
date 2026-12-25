@@ -3109,6 +3109,19 @@ Library live in the household version.
     best effort, never promised. First-save prompt
     and reminders stand. No new files; Download
     All stays 126.
+170au. Navigation audit v230 (Dec 25, 2026;
+    Joshua pasted ~2:09 PM): pass standing —
+    deep-link verse marked, panel pinned verse,
+    picker abbreviations Gen/Ps/1Sam/Rev, forgiving
+    URL case/Psalm/Psalms/numbered-book spaces,
+    chapter/verse jump, disabled dead ends,
+    layered back, trail/journal exact return,
+    scroll memory. Fixed: Prev/Next name their
+    destination chapter, crossing a book boundary
+    in the label itself; the place pill tracks the
+    verse at the top of the scroll (Psalm 119:105
+    mid-chapter), saving place and URL quietly as
+    you read. No new files; Download All stays 126.
 171. GitHub Pages live; test on a real phone
 172. Android wrapper (APK), signed, direct share
 
