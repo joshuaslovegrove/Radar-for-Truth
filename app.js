@@ -1,3 +1,14 @@
+/* Hosting privacy v152 (Joshua, Dec 25 2026,
+   4:15 AM): hosted on GitHub Pages with zero
+   app-level analytics or cookies; GitHub logs
+   basic connection metadata (IP, time, files)
+   like any host; external attribution links
+   (README/ATTRIBUTION — in-app source names
+   are plain text, no external hrefs) open
+   third-party sites, leaving the local-first
+   sandbox. Sources Privacy & Offline, Help
+   FAQ, README, ATTRIBUTION matched. No new
+   files; Download All stays 126 files. */
 /* Alignment honesty v151 (Joshua, Dec 25 2026,
    4:13 AM): tapping an English word shows the
    underlying tagged lemma from STEPBible's
@@ -17457,7 +17468,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-alignment-honesty-v151";
+const OFFLINE_CACHE = "radar-hosting-privacy-v152";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

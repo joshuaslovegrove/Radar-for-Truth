@@ -2164,8 +2164,22 @@ Library live in the household version.
     Alignment, and ATTRIBUTION; STEPBible
     attribution/license wording unchanged.
     No new files; Download All stays 126 files.
-143. GitHub Pages live; test on a real phone
-144. Android wrapper (APK), signed, direct share
+143. Hosting privacy v152 (Dec 25, 2026;
+    Joshua 4:15 AM). Privacy & Offline and Help
+    FAQ name the hosting plainly: GitHub Pages
+    with zero app-level analytics or cookies,
+    GitHub logs basic connection metadata (IP
+    address, time, files requested) like any
+    host, and external attribution links open
+    third-party sites, leaving the local-first
+    sandbox. Wording matched to actual surfaces:
+    no external links inside the app (source
+    names are plain text); live links stand in
+    README/ATTRIBUTION. README and ATTRIBUTION
+    matched. No new files; Download All stays
+    126 files.
+144. GitHub Pages live; test on a real phone
+145. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.
@@ -2187,6 +2201,12 @@ human curation; quoted Scripture is exact BSB.
 Open domain only. Personal data stays on the device
 except what the reader starts: a backup or share, or
 Speak dictation, where the browser may send voice to
-the browser maker's service to make text. The host
-(GitHub Pages) sees the visit like any website.
+the browser maker's service to make text. Hosted on
+GitHub Pages with zero app-level analytics or
+cookies; GitHub, like any host, logs basic
+connection metadata (IP address, time, files
+requested) when the site loads. Attribution links
+in this README and ATTRIBUTION.md open third-party
+sites, leaving Radar's local-first sandbox; inside
+the app, source names are plain text.
 

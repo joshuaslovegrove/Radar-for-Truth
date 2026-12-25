@@ -1,3 +1,10 @@
+/* Radar for Truth — offline cache, Hosting
+   privacy v152 (Joshua, Dec 25 2026, 4:15 AM:
+   GitHub Pages hosting, zero app-level
+   analytics/cookies, host connection metadata
+   and external attribution links named in
+   Sources/Help). No new files; Download All
+   stays 126. */
 /* Radar for Truth — offline cache, Alignment
    honesty v151 (Joshua, Dec 25 2026, 4:13 AM:
    English-to-lemma match named as STEPBible
@@ -617,7 +624,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-alignment-honesty-v151";
+const CACHE = "radar-hosting-privacy-v152";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
