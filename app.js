@@ -1,3 +1,10 @@
+/* Copy & backup v199 (Joshua, Dec 25 2026,
+   8:02 AM): repeated privacy/offline warnings
+   stand as one sentence plus a Learn more
+   disclosure in Settings, Journal, and Guide;
+   backup nudge aligns to >=5 saved items and
+   never backed up or 30+ days since export,
+   dismissible and never stacked. */
 /* Micro-UX v198 (Joshua, Dec 25 2026, 8:02 AM):
    Word Panel Copy Link beside Share; Test voice
    previews the chosen Listen voice at the current
@@ -2078,7 +2085,7 @@ function backupSafetyState() {
   const s = store.get("backupSafety", null);
   const out = { lastExportAt: null,
     entriesAtExport: 0, dismissedAt: null,
-    entriesAtDismiss: 0 };
+    entriesAtDismiss: 0, itemsAtDismiss: 0 };
   if (s && typeof s === "object" && !Array.isArray(s)) {
     if (typeof s.lastExportAt === "string" &&
         !isNaN(Date.parse(s.lastExportAt))) {
@@ -2095,6 +2102,10 @@ function backupSafetyState() {
     if (Number.isInteger(s.entriesAtDismiss) &&
         s.entriesAtDismiss >= 0) {
       out.entriesAtDismiss = s.entriesAtDismiss;
+    }
+    if (Number.isInteger(s.itemsAtDismiss) &&
+        s.itemsAtDismiss >= 0) {
+      out.itemsAtDismiss = s.itemsAtDismiss;
     }
   }
   return out;
@@ -2126,39 +2137,36 @@ function paintLastBackup() {
       if (el) el.textContent = text;
     });
 }
-function backupSafetyDue() {
-  const entries = journalEntriesRaw();
-  const count = meaningfulJournalCount(entries);
-  if (!count) return false;
+function savedItemsSinceExport() {
   const s = backupSafetyState();
-  const base = Math.max(s.entriesAtExport,
-    s.dismissedAt ? s.entriesAtDismiss : 0);
-  if (count - base >= 10) return true;
+  const journalNew = Math.max(0,
+    meaningfulJournalCount(journalEntriesRaw()) -
+    s.entriesAtExport);
+  return journalNew + savedNoteWordCount();
+}
+function backupSafetyDue() {
+  /* v199: >=5 saved items (journal entries and
+     saved notes/words since export) and never
+     backed up or 30+ days since the last export.
+     Dismiss rests until 5 more items or 30 days. */
+  const items = savedItemsSinceExport();
+  if (items < 5) return false;
+  const s = backupSafetyState();
   const now = Date.now();
-  if (s.dismissedAt &&
-      now - Date.parse(s.dismissedAt) < 7 * 86400000) {
+  if (s.lastExportAt &&
+      now - Date.parse(s.lastExportAt) < 30 * 86400000) {
     return false;
   }
-  if (s.lastExportAt) {
-    return now - Date.parse(s.lastExportAt) >=
-      7 * 86400000;
+  if (s.dismissedAt) {
+    const base = s.itemsAtDismiss ||
+      s.entriesAtDismiss || 0;
+    if (items - base < 5 &&
+        now - Date.parse(s.dismissedAt) <
+          30 * 86400000) {
+      return false;
+    }
   }
-  /* Never exported: 14 days since the oldest
-     meaningful entry was written. */
-  let oldest = null;
-  entries.forEach(e => {
-    if (!e || !(String(e.text || "").trim() ||
-        String(e.checkin || "").trim() ||
-        (Array.isArray(e.trails) && e.trails.length))) {
-      return;
-    }
-    const t = Date.parse(e.date || "");
-    if (!isNaN(t) && (oldest === null || t < oldest)) {
-      oldest = t;
-    }
-  });
-  return oldest !== null &&
-    now - oldest >= 7 * 86400000;
+  return true;
 }
 function recordBackupExport() {
   const s = backupSafetyState();
@@ -2167,6 +2175,7 @@ function recordBackupExport() {
     meaningfulJournalCount(journalEntriesRaw());
   s.dismissedAt = null;
   s.entriesAtDismiss = 0;
+  s.itemsAtDismiss = 0;
   saveBackupSafety(s);
   paintLastBackup();
   return s;
@@ -2176,6 +2185,7 @@ function dismissBackupSafety() {
   s.dismissedAt = new Date().toISOString();
   s.entriesAtDismiss =
     meaningfulJournalCount(journalEntriesRaw());
+  s.itemsAtDismiss = savedItemsSinceExport();
   saveBackupSafety(s);
 }
 let backupPromptMode = null; /* "first" | "safety" | "nudge" */
@@ -2222,7 +2232,8 @@ function paintBackupNudge() {
   const n = savedNoteWordCount();
   const dismissedAt =
     store.get("backupNudgeDismissedAt", 0) || 0;
-  const show = n >= 10 && n - dismissedAt >= 10;
+  const show = backupSafetyDue() && n >= 5 &&
+    n - dismissedAt >= 5;
   if (show) {
     backupPromptMode = "nudge";
     box.classList.remove("hidden");
@@ -7429,7 +7440,7 @@ function ensureSpeakPrivacyFold(status) {
   const fold = document.createElement("details");
   fold.className = "honesty-fold speak-privacy-fold";
   const summary = document.createElement("summary");
-  summary.textContent = "About Speak privacy";
+  summary.textContent = "Learn more — Speak privacy";
   const body = document.createElement("p");
   body.className = "note";
   body.textContent = SPEAK_PRIVACY;
@@ -19978,7 +19989,8 @@ function validateBackupData(data) {
           k in s && s[k] !== null &&
           (typeof s[k] !== "string" ||
            isNaN(Date.parse(s[k])))) ||
-        ["entriesAtExport", "entriesAtDismiss"].some(k =>
+        ["entriesAtExport", "entriesAtDismiss",
+          "itemsAtDismiss"].some(k =>
           k in s && (!Number.isInteger(s[k]) ||
             s[k] < 0))) {
       return bad("settings");
@@ -20163,7 +20175,8 @@ function setupBackup() {
       lastExportAt: new Date().toISOString(),
       entriesAtExport:
         meaningfulJournalCount(journalEntriesRaw()),
-      dismissedAt: null, entriesAtDismiss: 0
+      dismissedAt: null, entriesAtDismiss: 0,
+      itemsAtDismiss: 0
     };
     const dispatched = downloadTextFile(backupName(),
       JSON.stringify(env, null, 2), "application/json");
@@ -20353,7 +20366,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-micro-ux-v198";
+const OFFLINE_CACHE = "radar-copy-backup-v199";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
@@ -20491,7 +20504,7 @@ function setupDownloadAll() {
     }
     const fold = $("offlineHonestyFold");
     const summary = fold && fold.querySelector("summary");
-    if (summary) summary.textContent = "About this app copy";
+    if (summary) summary.textContent = "Learn more — about this app copy";
   }
   const files = offlineFileList();
   const total = files.length;

@@ -2673,6 +2673,12 @@ Library live in the household version.
     voice at current speed; one compact
     Offline: badge in Settings and Read.
     No new files; Download All stays 126.
+170p. Copy & backup v199 (Dec 25, 2026;
+    Joshua, 8:02 AM): privacy/offline warnings
+    one sentence plus Learn more in Settings,
+    Journal, and Guide; backup nudge at >=5
+    saved items and never/30+ days. No new
+    files; Download All stays 126.
 171. GitHub Pages live; test on a real phone
 172. Android wrapper (APK), signed, direct share
 
