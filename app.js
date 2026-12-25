@@ -1,3 +1,11 @@
+/* Guide pill dock v241 (Joshua screenshot Dec 25,
+   2026 ~3:14 PM, Study): the sticky Guide pill
+   covered Recent word dives scrolling beneath
+   it. An opaque dock band now stands behind the
+   pill on Search/Study/Journal, growing with
+   the mini-player/backup/storage lifts, footer
+   clearance with it (styles.css only). Download
+   All stays 126. */
 /* Top pill dock v240 (Joshua screenshot Dec 25,
    2026 ~3:07 PM, Genesis 1:1 Kid Story): the
    floating Top chip covered the Think question
@@ -22614,7 +22622,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-top-pill-dock-v240";
+const OFFLINE_CACHE = "radar-guide-pill-dock-v241";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

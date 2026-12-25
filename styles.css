@@ -4230,17 +4230,42 @@ html[data-easy="on"] .glance-action-row .glance-first-pill{
 html[data-easy="on"] .guide-tab-pill{
   min-height:60px; padding:12px 22px;
 }
+/* Guide pill dock band v241 (Joshua screenshot
+   Dec 25, 2026, ~3:14 PM Study): the sticky pill
+   alone covered Recent word dives scrolling
+   beneath it. An opaque band, like the tab bar
+   itself, now stands behind the pill across the
+   full width, so content scrolls under a clean
+   dock edge instead of colliding with the pill
+   at any scroll position. The band grows with
+   the mini-player / backup / storage lifts
+   below, and footer clearance grows with it, so
+   the last result, entry, and BSB line scroll
+   fully clear. Journal writing rests the pill
+   with visibility, band included. */
+.guide-tab-pill::before{
+  content:""; position:fixed; left:0; right:0;
+  bottom:calc(var(--tabbar-h) +
+    env(safe-area-inset-bottom, 0px));
+  height:68px; z-index:-1; pointer-events:none;
+  background:var(--bg);
+  border-top:1px solid var(--border);
+  transition:height .28s ease;
+}
+html[data-easy="on"] .guide-tab-pill::before{
+  height:80px;
+}
 /* Room to scroll the last result / entry and the
-   BSB footer line clear of the docked pill. */
+   BSB footer line clear of the dock band. */
 body:has(#view-study:not(.hidden)) footer,
 body:has(#view-search:not(.hidden)) footer,
 body:has(#view-journal:not(.hidden)) footer{
-  padding-bottom:32px;
+  padding-bottom:84px;
 }
 html[data-easy="on"] body:has(#view-study:not(.hidden)) footer,
 html[data-easy="on"] body:has(#view-search:not(.hidden)) footer,
 html[data-easy="on"] body:has(#view-journal:not(.hidden)) footer{
-  padding-bottom:40px;
+  padding-bottom:96px;
 }
 /* Other bottom docks keep their place; the Guide
    pill lifts above them instead of hiding under. */
@@ -4261,8 +4286,43 @@ body:has(.storage-failure:not(.hidden)) .guide-tab-pill{
   bottom:calc(var(--tabbar-h) +
     env(safe-area-inset-bottom, 0px) + 196px);
 }
+/* v241: the dock band and footer clearance grow
+   with each lift, so the stacked docks sit on one
+   clean band and the end of the content still
+   scrolls clear of the whole stack. */
+body.listen-mini-on .guide-tab-pill::before{height:152px}
+body:has(#backupPrompt:not(.hidden))
+  .guide-tab-pill::before{height:208px}
+body.listen-mini-on:has(#backupPrompt:not(.hidden))
+  .guide-tab-pill::before{height:292px}
+body:has(.storage-failure:not(.hidden))
+  .guide-tab-pill::before{height:254px}
+html[data-easy="on"] body.listen-mini-on
+  .guide-tab-pill::before{height:164px}
+html[data-easy="on"]
+  body:has(#backupPrompt:not(.hidden))
+  .guide-tab-pill::before{height:220px}
+html[data-easy="on"]
+  body.listen-mini-on:has(#backupPrompt:not(.hidden))
+  .guide-tab-pill::before{height:304px}
+html[data-easy="on"]
+  body:has(.storage-failure:not(.hidden))
+  .guide-tab-pill::before{height:266px}
+body.listen-mini-on:has(
+  #view-study:not(.hidden), #view-search:not(.hidden),
+  #view-journal:not(.hidden)) footer{padding-bottom:168px}
+body:has(#backupPrompt:not(.hidden)):has(
+  #view-study:not(.hidden), #view-search:not(.hidden),
+  #view-journal:not(.hidden)) footer{padding-bottom:224px}
+body.listen-mini-on:has(#backupPrompt:not(.hidden)):has(
+  #view-study:not(.hidden), #view-search:not(.hidden),
+  #view-journal:not(.hidden)) footer{padding-bottom:308px}
+body:has(.storage-failure:not(.hidden)):has(
+  #view-study:not(.hidden), #view-search:not(.hidden),
+  #view-journal:not(.hidden)) footer{padding-bottom:270px}
 @media (prefers-reduced-motion: reduce){
-  .guide-tab-pill{transition:none}
+  .guide-tab-pill, .guide-tab-pill::before{
+    transition:none}
 }
 @media print{
   .guide-tab-pill{display:none !important}

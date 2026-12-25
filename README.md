@@ -3283,6 +3283,17 @@ Library live in the household version.
     below the footer. Float-positioning code
     removed; verify.mjs pins dock order and static
     position. Download All stays 126.
+170bf. Guide pill dock v241 (Dec 25, 2026; Joshua
+    screenshot Study): the sticky Guide pill
+    covered Recent word dives scrolling beneath
+    it. An opaque dock band now stands behind
+    the pill on Search, Study, and Journal, so
+    content scrolls under a clean dock edge at
+    any scroll position; the band and footer
+    clearance grow with the Listen mini-player,
+    backup, and storage lifts, which keep their
+    places. verify.mjs pins the band and lift
+    heights. Download All stays 126.
 171. GitHub Pages live; test on a real phone
 172. Android wrapper (APK), signed, direct share
 

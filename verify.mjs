@@ -356,6 +356,22 @@ check("Top pill docked, not floating",
   "Top pill row stands between panel body and " +
   "footer; position static; no float positioning");
 
+/* v241: Guide pill dock band — opaque band behind
+   the sticky pill on Search/Study/Journal, growing
+   with mini-player/backup/storage lifts, so content
+   never collides with the pill mid-scroll (Joshua
+   screenshot Dec 25, 2026, Study). */
+check("Guide pill dock band",
+  stylesCss.includes(".guide-tab-pill::before{") &&
+    stylesCss.includes("height:68px; z-index:-1") &&
+    stylesCss.includes(
+      "body.listen-mini-on .guide-tab-pill::before" +
+      "{height:152px}") &&
+    stylesCss.includes("height:292px") &&
+    stylesCss.includes("padding-bottom:84px"),
+  "opaque dock band behind Guide pill; band and " +
+  "footer clearance grow with bottom-dock lifts");
+
 /* Optional verse-by-verse diff against fresh bsb.txt. */
 const bsbPath = process.argv[2];
 if (bsbPath) {
