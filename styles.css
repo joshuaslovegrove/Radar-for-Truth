@@ -4609,3 +4609,20 @@ html[data-easy="on"] .settings-switch{min-height:60px}
 html[data-easy="on"] .settings-seed-pill{min-height:88px; padding:14px 16px}
 html[data-easy="on"] .settings-toggles,
 html[data-easy="on"] .settings-seeds{gap:12px}
+
+/* Guide seeds v216: search results and choices
+   stand as centered pills; seeds reuse the
+   Settings seed family in a two-column grid. */
+.guide-seeds{margin-top:10px}
+.guide-search-results{
+  display:flex; flex-direction:column; align-items:center;
+  gap:8px; margin:10px 0 4px;
+}
+.guide-search-results.hidden{display:none}
+.guide-choices{margin-top:10px}
+.guide-choice strong{font-weight:bold}
+.guide-answer-body .note{line-height:1.6}
+.guide-answer-body h4{margin:10px 0 4px}
+.guide-answer-body p{line-height:1.6}
+.guide-easy-row{border-radius:24px}
+html[data-easy="on"] .guide-search-results{gap:12px}

@@ -1,4 +1,4 @@
-/* Settings toggles and seeds v215 (Joshua, Dec 25
+/* Guide seeds v216 (Joshua, Dec 25
    2026, ~12:45 PM screenshot: "Word panel classroom
    need options"): Settings carries Starter unlocks
    and Everything open as two real pill choices,
@@ -4032,16 +4032,8 @@ paintClassroomSettings();
 function applyEasyReading() {
   document.documentElement.dataset.easy =
     easyReading ? "on" : "off";
-  [[false, document.getElementById("guideEasyOff")],
-   [true, document.getElementById("guideEasyOn")],
-  ].forEach(([on, btn]) => {
-    if (!btn) return;
-    btn.setAttribute("aria-pressed",
-      easyReading === on ? "true" : "false");
-    btn.setAttribute("aria-label", "Easy reading: " +
-      (on ? "On" : "Off") +
-      (easyReading === on ? " (chosen)" : ""));
-  });
+  paintSwitch(document.getElementById("guideEasySwitch"),
+    easyReading);
   paintSwitch(els.easySwitch, easyReading);
   const note = easyReading
     ? "Easy reading is on: bigger words and buttons, " +
@@ -4072,12 +4064,12 @@ function setEasyReading(on) {
     document.body.classList.remove("tabs-hidden");
   }
 }
-[[false, document.getElementById("guideEasyOff")],
- [true, document.getElementById("guideEasyOn")],
-].forEach(([on, btn]) => {
-  if (!btn) return;
-  btn.addEventListener("click", () => setEasyReading(on));
-});
+const guideEasySwitch =
+  document.getElementById("guideEasySwitch");
+if (guideEasySwitch) {
+  guideEasySwitch.addEventListener("click", () =>
+    setEasyReading(!easyReading));
+}
 if (els.easySwitch) {
   els.easySwitch.addEventListener("click", () =>
     setEasyReading(!easyReading));
@@ -4552,7 +4544,7 @@ document.querySelectorAll("[data-settings-link]").forEach(btn => {
     openSettingsAt(btn.dataset.settingsLink);
   });
 });
-/* Settings toggles and seeds v215 (Joshua, Dec 25
+/* Guide seeds v216 (Joshua, Dec 25
    2026, ~12:50 PM): true on/off choices are toggle
    switches — knob position plus the On/Off word,
    never color alone, role="switch". The rest stand
@@ -21650,7 +21642,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-settings-seeds-v215";
+const OFFLINE_CACHE = "radar-guide-seeds-v216";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
@@ -22248,63 +22240,191 @@ window.addEventListener("popstate", () => {
    offline / backup / not-yet-traced / Kid
    answers. Hash anchors (#guide-offline) sit
    beside verse query links without conflict. */
+/* Guide seeds v216 (Joshua, Dec 25 2026, ~12:51 PM):
+   same treatment as Settings. Easy switch and walks
+   stay on top; Quick reference, Keyboard shortcuts,
+   and the three question groups are seed pills
+   breaking open into centered popups. Inside, each
+   card/question is a choice pill opening one nested
+   answer popup; Close returns to the parent exact.
+   Search stands above the seeds: matches answer as
+   pills opening the exact answer. Anchor chips and
+   #guide- hash links open the exact answer popup.
+   Original cards/questions stay in hidden bodies as
+   the source of truth — answers clone from them,
+   ids stripped, nothing duplicated in the page. */
+const GUIDE_SEEDS = [
+  ["quick", "guideQuickSeed", "guideQuickBody",
+   "Quick reference"],
+  ["shortcuts", "guideShortcutsSeed", "guideShortcutsBody",
+   "Keyboard shortcuts"],
+  ["reading", "guideReadingSeed", "guideReadingBody",
+   "Reading — common questions"],
+  ["dives", "guideDivesSeed", "guideDivesBody",
+   "Word Dives & Garden — common questions"],
+  ["offline", "guideOfflineSeed", "guideOfflineBody",
+   "Offline & Backups — common questions"]
+];
+function guideAnswerBody(sourceEl, skipSummary) {
+  const body = document.createElement("div");
+  body.className = "guide-answer-body";
+  [...sourceEl.childNodes].forEach(node => {
+    if (skipSummary && node.nodeType === 1 &&
+        node.tagName === "SUMMARY") return;
+    body.appendChild(node.cloneNode(true));
+  });
+  body.querySelectorAll("[id]").forEach(el =>
+    el.removeAttribute("id"));
+  return body;
+}
+function openGuideAnswer(head, details, nested) {
+  const summary = details.querySelector(":scope > summary");
+  const label = summary
+    ? summary.textContent.trim() : "Guide answer";
+  return openSeedPopup(head,
+    guideAnswerBody(details, true), label, null,
+    nested ? { nested: true } : undefined);
+}
+function openGuideSeed(key) {
+  const row = GUIDE_SEEDS.find(r => r[0] === key);
+  if (!row) return false;
+  const seed = document.getElementById(row[1]);
+  const body = document.getElementById(row[2]);
+  if (!seed || !body) return false;
+  seed.setAttribute("aria-expanded", "true");
+  seed.classList.add("open");
+  const ok = openSeedPopup(seed, body, row[3], () => {
+    seed.setAttribute("aria-expanded", "false");
+    seed.classList.remove("open");
+  });
+  if (!ok) {
+    seed.setAttribute("aria-expanded", "false");
+    seed.classList.remove("open");
+  }
+  return ok;
+}
+function buildGuideChoices() {
+  /* Quick reference cards -> choice pills. */
+  const quick = document.getElementById("guideQuickBody");
+  if (quick && !quick.querySelector(".guide-choices")) {
+    const choices = document.createElement("div");
+    choices.className = "study-popup-choices guide-choices";
+    quick.querySelectorAll(".guide-chunk").forEach(chunk => {
+      const h = chunk.querySelector("h4");
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "study-popup-choice guide-choice";
+      btn.setAttribute("aria-haspopup", "dialog");
+      const strong = document.createElement("strong");
+      strong.textContent = h ? h.textContent.trim() : "Card";
+      btn.appendChild(strong);
+      btn.addEventListener("click", () => {
+        openSeedPopup(btn, guideAnswerBody(chunk, false),
+          strong.textContent, null, { nested: true });
+      });
+      choices.appendChild(btn);
+      chunk.classList.add("hidden");
+    });
+    quick.appendChild(choices);
+  }
+  /* Question groups -> choice pills; the original
+     details stay hidden as the answer source. */
+  GUIDE_SEEDS.slice(2).forEach(([, , bodyId]) => {
+    const body = document.getElementById(bodyId);
+    if (!body || body.querySelector(".guide-choices")) return;
+    const choices = document.createElement("div");
+    choices.className = "study-popup-choices guide-choices";
+    body.querySelectorAll(".faq-details").forEach(details => {
+      const summary =
+        details.querySelector(":scope > summary");
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "study-popup-choice guide-choice";
+      btn.setAttribute("aria-haspopup", "dialog");
+      const strong = document.createElement("strong");
+      strong.textContent = summary
+        ? summary.textContent.trim() : "Question";
+      btn.appendChild(strong);
+      btn.addEventListener("click", () =>
+        openGuideAnswer(btn, details, true));
+      choices.appendChild(btn);
+    });
+    body.querySelectorAll(".faq-group")
+      .forEach(g => g.classList.add("hidden"));
+    body.appendChild(choices);
+  });
+}
 function openGuideAnchor(id) {
+  if (id === "guide-shortcuts") {
+    showView("howto", true);
+    return openGuideSeed("shortcuts");
+  }
   const target = document.getElementById(id);
   if (!target) return false;
-  const details = target.closest("details");
-  if (details) details.open = true;
-  const group = details && details.parentElement &&
-    details.parentElement.closest
-    ? details.closest(".faq-group") : null;
-  document.querySelectorAll(".faq-group")
-    .forEach(g => {
-      if (g.contains(target)) g.open = true;
-    });
+  const details = target.closest(".faq-details");
+  if (!details) return false;
   showView("howto", true);
-  target.scrollIntoView({ block: "start" });
-  if (target.focus) {
-    target.setAttribute("tabindex", "-1");
-    target.focus({ preventScroll: true });
+  const chip = document.querySelector(
+    '[data-guide-anchor="' + id + '"]');
+  const ok = openGuideAnswer(chip || target, details, false);
+  if (ok) {
+    try {
+      history.replaceState(null, "",
+        location.pathname + location.search + "#" + id);
+    } catch (e) {}
   }
-  try {
-    history.replaceState(null, "",
-      location.pathname + location.search + "#" + id);
-  } catch (e) {}
-  return true;
+  return ok;
 }
 function setupGuideSearch() {
+  buildGuideChoices();
+  GUIDE_SEEDS.forEach(([key, seedId]) => {
+    const seed = document.getElementById(seedId);
+    if (seed) seed.addEventListener("click", () =>
+      openGuideSeed(key));
+  });
   const input = $("guideFilter");
   const clear = $("guideFilterClear");
   const status = $("guideFilterStatus");
+  const results = document.getElementById("guideSearchResults");
   if (!input) return;
   const questions = [...document.querySelectorAll(
     ".howto .faq-details")];
-  const groups = [...document.querySelectorAll(
-    ".howto .faq-group")];
   function paint() {
     const q = input.value.trim().toLowerCase();
-    let shown = 0;
-    questions.forEach(d => {
-      const hit = !q ||
-        d.textContent.toLowerCase().includes(q);
-      d.classList.toggle("hidden", !hit);
-      if (hit) shown++;
-    });
-    groups.forEach(g => {
-      const any = [...g.querySelectorAll(".faq-details")]
-        .some(d => !d.classList.contains("hidden"));
-      g.classList.toggle("hidden", !!q && !any);
-      if (q && any) g.open = true;
-    });
     if (clear) clear.classList.toggle("hidden", !q);
+    if (!results) return;
+    results.replaceChildren();
+    if (!q) {
+      results.classList.add("hidden");
+      if (status) status.textContent = "";
+      return;
+    }
+    const hits = questions.filter(d =>
+      d.textContent.toLowerCase().includes(q));
+    hits.forEach(details => {
+      const summary =
+        details.querySelector(":scope > summary");
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "study-popup-choice guide-choice";
+      btn.setAttribute("aria-haspopup", "dialog");
+      const strong = document.createElement("strong");
+      strong.textContent = summary
+        ? summary.textContent.trim() : "Question";
+      btn.appendChild(strong);
+      btn.addEventListener("click", () =>
+        openGuideAnswer(btn, details, false));
+      results.appendChild(btn);
+    });
+    results.classList.toggle("hidden", !hits.length);
     if (status) {
-      status.textContent = !q ? ""
-        : shown === 0
-          ? "No Guide answer matches \u201c" +
-            input.value.trim() + "\u201d. Try a " +
-            "shorter word, or clear the filter."
-          : shown + (shown === 1
-            ? " answer matches." : " answers match.");
+      status.textContent = hits.length === 0
+        ? "No Guide answer matches \u201c" +
+          input.value.trim() + "\u201d. Try a " +
+          "shorter word, or clear the filter."
+        : hits.length + (hits.length === 1
+          ? " answer matches — tap it to open."
+          : " answers match — tap one to open.");
     }
   }
   input.addEventListener("input", paint);

@@ -389,7 +389,7 @@
           only — context gives the meaning; debated roots are
           omitted or marked uncertain.</p>
       </div>
-        <p class="aa-version">Radar for Truth — Settings toggles and seeds v215</p>
+        <p class="aa-version">Radar for Truth — Guide seeds v216</p>
       </div>
       </div>
     </div>
@@ -1092,10 +1092,9 @@
            mode honestly when one starts. -->
       <div class="help-settings-links" role="group"
         aria-label="Settings shortcuts">
-        <div class="guide-easy-row" role="group" aria-label="Easy reading">
-          <span><strong>Easy reading</strong><br><small>Bigger words and buttons.</small></span>
-          <button id="guideEasyOff" class="btn" type="button" aria-pressed="true" aria-label="Easy reading: Off">Off</button>
-          <button id="guideEasyOn" class="btn" type="button" aria-pressed="false" aria-label="Easy reading: On">On</button>
+        <div class="settings-switch-row guide-easy-row">
+          <span class="settings-switch-label" id="guideEasySwitchLabel">Easy reading<br><small>Bigger words and buttons.</small></span>
+          <button id="guideEasySwitch" class="settings-switch" type="button" role="switch" aria-checked="false" aria-labelledby="guideEasySwitchLabel"><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span><span class="switch-word">Off</span></button>
         </div>
         <button class="btn help-settings-link" type="button"
           data-settings-link="mode">Deep dive mode — open in Settings →</button>
@@ -1128,7 +1127,43 @@
         <h4 class="walk-other-label">Other walks — tapping one switches mode and starts it:</h4>
         <div id="walkOther" class="walk-other"></div>
       </div>
-      <h3>Quick reference</h3>
+      <!-- Guide seeds v216 (Joshua, Dec 25 2026,
+           ~12:51 PM): same treatment as Settings.
+           Easy switch and walks stay on top; Quick
+           reference, shortcuts, and the three question
+           groups stand as seed pills breaking open
+           into centered popups, choices inside, one
+           nested answer level. Search stands above
+           the seeds and answers as matching pills. -->
+      <h3>Common questions</h3>
+      <div class="guide-search">
+        <label for="guideFilter"><strong>Search the Guide</strong></label>
+        <div class="journal-filter-row">
+          <input id="guideFilter" type="search" autocomplete="off"
+            placeholder="Type a word — offline, backup, traced…"
+            aria-describedby="guideFilterStatus">
+          <button id="guideFilterClear" class="btn clear-btn hidden"
+            type="button" aria-label="Clear the Guide filter and show all questions">✕</button>
+        </div>
+        <p id="guideFilterStatus" class="note" role="status"></p>
+        <div class="guide-chips" role="group" aria-label="Jump to a Guide answer">
+          <button class="btn guide-chip" type="button" data-guide-anchor="guide-offline">Offline</button>
+          <button class="btn guide-chip" type="button" data-guide-anchor="guide-backup">Backup</button>
+          <button class="btn guide-chip" type="button" data-guide-anchor="guide-untraced">Not yet traced</button>
+          <button class="btn guide-chip" type="button" data-guide-anchor="guide-kid">Kid mode</button>
+        </div>
+      </div>
+      <div id="guideSearchResults" class="guide-search-results hidden" role="group" aria-label="Matching Guide answers"></div>
+      <div class="settings-seeds guide-seeds" role="group" aria-label="Guide sections">
+        <button id="guideQuickSeed" class="settings-seed-pill guide-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Quick reference</strong><span>6 short cards</span></button>
+        <button id="guideShortcutsSeed" class="settings-seed-pill guide-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Keyboard shortcuts</strong><span>Keys that help</span></button>
+        <button id="guideReadingSeed" class="settings-seed-pill guide-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Reading</strong><span>4 questions</span></button>
+        <button id="guideDivesSeed" class="settings-seed-pill guide-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Word Dives &amp; Garden</strong><span>8 questions</span></button>
+        <button id="guideOfflineSeed" class="settings-seed-pill guide-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Offline &amp; Backups</strong><span>4 questions</span></button>
+      </div>
+      <div class="guide-popup-bodies">
+      <div id="guideQuickBody" class="guide-popup-body hidden">
+        <p class="study-popup-intro">Pick a card — it opens on its own.</p>
       <div class="guide-chunks">
         <section class="guide-chunk"><h4>Opening a word</h4>
           <p>Tap any word. The panel opens full screen, your verse pinned at the top.</p>
@@ -1147,8 +1182,10 @@
           <p>Search a word, phrase, reference, or Strong's number like H2617.</p></section>
         <section class="guide-chunk"><h4>Study &amp; Settings</h4>
           <p>Study opens with one next step, then four seed pills — Trails, Doctrine, Topics &amp; Foundations, and Plans. Tap a seed and it breaks open into a popup with choices inside. Some choices open one preview popup — trail stops, plan detail, topic verses — and Close returns to the first popup; direct choices stay direct. Pick one and that section opens. Your saved-words garden rests last.</p>
-          <p>Radar selection · Scripture quoted exactly. Settings holds display, offline download, backup, and sources.</p></section>
+          <p>Radar selection · Scripture quoted exactly. Settings opens with On/Off switches, then seed pills — Reading, Listen, Backup, Offline, and Sources &amp; credits — each breaking open into a popup.</p></section>
       </div>
+      </div>
+      <div id="guideShortcutsBody" class="guide-popup-body hidden">
       <h3 id="guide-shortcuts">Keyboard shortcuts</h3>
       <ul class="quick-reference">
         <li><strong>←</strong> and <strong>→</strong> — previous or next chapter while reading; previous or next word while a word panel is open.</li>
@@ -1158,30 +1195,9 @@
         <li><strong>Space</strong> — pause or resume Listen while it is playing, unless a button is focused (then Space presses that button, as usual).</li>
         <li><strong>Tab</strong> moves through buttons and links; the focused one shows a clear outline ring.</li>
       </ul>
-      <!-- Complaint preemption v92 (Joshua, Dec 24 2026,
-           2:13 PM: possible end-user complaints, smooth
-           sailing): plain answers where words are the fix,
-           folded so Help stays calm. -->
-      <h3>Common questions</h3>
-      <!-- Guide search v177: filter + anchor chips
-           jump straight to an answer. -->
-      <div class="guide-search">
-        <label for="guideFilter"><strong>Search the Guide</strong></label>
-        <div class="journal-filter-row">
-          <input id="guideFilter" type="search" autocomplete="off"
-            placeholder="Type a word — offline, backup, traced…"
-            aria-describedby="guideFilterStatus">
-          <button id="guideFilterClear" class="btn clear-btn hidden"
-            type="button" aria-label="Clear the Guide filter and show all questions">✕</button>
-        </div>
-        <p id="guideFilterStatus" class="note" role="status"></p>
-        <div class="guide-chips" role="group" aria-label="Jump to a Guide answer">
-          <button class="btn guide-chip" type="button" data-guide-anchor="guide-offline">Offline</button>
-          <button class="btn guide-chip" type="button" data-guide-anchor="guide-backup">Backup</button>
-          <button class="btn guide-chip" type="button" data-guide-anchor="guide-untraced">Not yet traced</button>
-          <button class="btn guide-chip" type="button" data-guide-anchor="guide-kid">Kid mode</button>
-        </div>
       </div>
+      <div id="guideReadingBody" class="guide-popup-body hidden">
+        <p class="study-popup-intro">Pick a question — the answer opens on its own.</p>
       <details class="faq-group">
         <summary>Reading</summary>
       <details class="faq-details">
@@ -1222,6 +1238,9 @@
           than fail.</p>
       </details>
       </details>
+      </div>
+      <div id="guideDivesBody" class="guide-popup-body hidden">
+        <p class="study-popup-intro">Pick a question — the answer opens on its own.</p>
       <details class="faq-group">
         <summary>Word Dives &amp; Garden</summary>
       <details class="faq-details">
@@ -1411,6 +1430,9 @@
           <strong>Settings → Sources &amp; credits</strong>.</p>
       </details>
       </details>
+      </div>
+      <div id="guideOfflineBody" class="guide-popup-body hidden">
+        <p class="study-popup-intro">Pick a question — the answer opens on its own.</p>
       <details class="faq-group">
         <summary>Offline &amp; Backups</summary>
       <details class="faq-details">
@@ -1484,6 +1506,8 @@
           <strong>Settings → Sources &amp; credits</strong>.</p>
       </details>
       </details>
+      </div>
+      </div>
     </div>
   </section>
 </main>

@@ -2913,6 +2913,21 @@ Library live in the household version.
     state; Guide shortcuts land on the switch or
     inside the right popup. No new files; Download
     All stays 126.
+170ag. Guide seeds v216 (Dec 25, 2026; Joshua,
+    ~12:51 PM, same treatment as Settings): Easy
+    reading stands as an On/Off switch on top with
+    the walks; Quick reference, Keyboard shortcuts,
+    Reading, Word Dives & Garden, and Offline &
+    Backups stand as seed pills breaking open into
+    centered popups. Cards and questions inside are
+    choice pills opening one nested answer popup;
+    Close returns to the parent exact. Search stands
+    above the seeds — matches answer as pills opening
+    the exact answer; anchor chips and #guide- links
+    open the exact answer popup, ? opens shortcuts.
+    Original cards/questions remain the source of
+    truth in hidden bodies. No new files; Download
+    All stays 126.
 171. GitHub Pages live; test on a real phone
 172. Android wrapper (APK), signed, direct share
 
