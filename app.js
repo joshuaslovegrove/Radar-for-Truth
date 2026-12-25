@@ -1,3 +1,12 @@
+/* One save v201 (Joshua, Dec 25 2026,
+   ~11:11 AM): the Fruit note box carried its
+   own Save beside the pinned Save to Journal,
+   and neither did the other's job. One clear
+   action now: Save to Journal saves the word
+   or trail and any note + tags together;
+   empty note saves the word alone; a note
+   added after saving never duplicates the
+   word. Top chip stands above the footer. */
 /* Header calm v200 (Joshua, Dec 25 2026,
    ~8:06 AM): the lone reader-header Easy
    button is removed — it sat crammed above
@@ -2683,9 +2692,10 @@ const CLASSROOM_HINTS = {
     "and how often it appears in Scripture.",
   branch: "Related verses: tap any cross-reference " +
     "to peek at surrounding verses.",
-  fruit: "Save & note: save this word, add a tag, " +
-    "or write a note — it grows in Saved words " +
-    "under Study."
+  fruit: "Save & note: write a note or add a tag " +
+    "if you like, then Save to Journal below " +
+    "saves word + note together — it grows in " +
+    "Saved words under Study."
 };
 /* Section hint v134: first expansion only, one
    muted line at the top of the section, small
@@ -7691,6 +7701,12 @@ function sheetCaptureKey() {
   return "sheet:" + (studyOrigin ? studyOrigin.join(".") : "") +
     ":" + steps;
 }
+/* One save v201: the sheet note registers here so
+   the pinned Save to Journal (renderPanel) saves
+   word/trail + note + tags in one tap. The note
+   box carries no Save button of its own. */
+let panelNoteCapture = null;
+const panelSavedKeys = new Set();
 function buildSheetCapture() {
   const key = sheetCaptureKey();
   const origin = studyOrigin ? studyOrigin.slice() : null;
@@ -7720,8 +7736,11 @@ function buildSheetCapture() {
   labelRow.appendChild(label);
   appendExplainer(labelRow, "note",
     "What the Note line is and how it works");
-  area.addEventListener("input", () =>
-    setCaptureDraft(key, area.value));
+  let noteDirty = false;
+  area.addEventListener("input", () => {
+    noteDirty = true;
+    setCaptureDraft(key, area.value);
+  });
   /* Fruit quick tags v132: chips above the note,
      toggle on/off, draft-kept with the words. */
   let tags = captureTags(key);
@@ -7756,65 +7775,97 @@ function buildSheetCapture() {
   actions.className = "capture-actions note-footer";
   const left = document.createElement("div");
   left.className = "note-footer-left";
-  const saveBtn = document.createElement("button");
-  saveBtn.type = "button";
-  saveBtn.className = "btn capture-save note-save-btn";
-  saveBtn.textContent = "Save";
-  saveBtn.setAttribute("aria-label", "Save note");
   const status = document.createElement("p");
   status.className = "note capture-status";
   status.setAttribute("role", "status");
-  saveBtn.addEventListener("click", () => {
+  /* One save v201: called by the pinned footer
+     Save to Journal. Saves the note (with tags)
+     or, with no words written, applies tags
+     alone. A pre-existing draft counts only
+     while Fruit stands open or the reader has
+     typed this visit — a closed Fruit never
+     smuggles an old draft into a word save. */
+  const applyTagsToSeed = savedTags => {
+    if (!savedTags.length || !studyStack.length) return;
+    const seeds = seedStore();
+    const skey = seedKeyOf(
+      studyStack[studyStack.length - 1]);
+    const rec = seeds[skey];
+    if (rec) {
+      rec.tags = Array.from(new Set(
+        (Array.isArray(rec.tags) ? rec.tags : [])
+          .concat(savedTags)));
+      store.set("seeds", seeds);
+    }
+  };
+  const saveNote = () => {
+    const savedTags = tags.slice();
+    if (!area.value.trim()) {
+      if (!savedTags.length) return { ok: false, empty: true };
+      applyTagsToSeed(savedTags);
+      tags = [];
+      setCaptureTags(key, tags);
+      paintTags();
+      noteDirty = false;
+      status.textContent = "Tagged: " +
+        savedTags.join(", ") + " \u2713";
+      return { ok: true, tagsOnly: true, tags: savedTags };
+    }
     const stamp = origin
-      ? "@" + refText(origin) + " · " +
+      ? "@" + refText(origin) + " \u00b7 " +
         BOOKMETA[origin[0]].name + " " + origin[1]
       : chapterStamp();
-    const savedTags = tags.slice();
     const captureSaved = saveCaptureNote(area.value,
-        text => stamp + " — " + text +
+        text => stamp + " \u2014 " + text +
           (savedTags.length
             ? " [Tags: " + savedTags.join(", ") + "]" : ""),
         contextRef);
     if (!captureSaved) {
-      status.textContent = captureSaved === null
-        ? storageFailText()
-        : "Write something first — even one line.";
-      area.focus();
-      return;
+      status.textContent = storageFailText();
+      return { ok: false, storage: true };
     }
     area.value = "";
     setCaptureDraft(key, "");
+    noteDirty = false;
     tags = [];
     setCaptureTags(key, tags);
     paintTags();
-    if (savedTags.length && studyStack.length) {
-      const seeds = seedStore();
-      const skey = seedKeyOf(
-        studyStack[studyStack.length - 1]);
-      const rec = seeds[skey];
-      if (rec) {
-        rec.tags = Array.from(new Set(
-          (Array.isArray(rec.tags) ? rec.tags : [])
-            .concat(savedTags)));
-        store.set("seeds", seeds);
-      }
-    }
+    applyTagsToSeed(savedTags);
     /* v106: noting roots the seed you are digging */
     if (studyStack.length) {
       touchSeed(studyStack[studyStack.length - 1], "note");
       paintSeedLine();
     }
-    status.textContent = "Saved in today's journal ✓" +
+    status.textContent = "Saved in today's journal \u2713" +
       (savedTags.length
         ? " Tagged: " + savedTags.join(", ") + "." : "");
-  });
+    return { ok: true, note: true, tags: savedTags };
+  };
+  panelNoteCapture = {
+    pending() {
+      if (!wrap.isConnected) return false;
+      const body = wrap.closest(".seed-pill-body");
+      const open = !body || !body.classList.contains("hidden");
+      return (open || noteDirty) &&
+        !!(area.value.trim() || tags.length);
+    },
+    save: saveNote
+  };
+  const saveHint = document.createElement("p");
+  saveHint.className = "note capture-save-hint";
+  saveHint.textContent = diveMode === "kid"
+    ? "Tap Save to Journal below \u2014 it keeps " +
+      "this word and your note together."
+    : "One tap below \u2014 Save to Journal saves " +
+      "this word and your note together.";
   left.append(
     makeRefInsertButton(area, () => contextRef),
     makeCurrentVerseButton(area),
     makeSpeakButton(area, status));
-  actions.append(left, saveBtn);
+  actions.append(left);
   wrap.append(labelRow, tagRow,
-    buildSentenceStarterRow(area), area, actions, status);
+    buildSentenceStarterRow(area), area, actions,
+    saveHint, status);
   ensureSpeakPrivacyFold(status);
   return wrap;
 }
@@ -8884,6 +8935,16 @@ function paintFlowFromScroll() {
   }
   if (best) paintFlowCurrent(best);
 }
+/* One save v201: the Top chip floats above the
+   pinned footer, however tall it wraps \u2014 never
+   over Save, Share, Copy Link, or Compare. */
+function positionPanelTopBtn() {
+  const topBtn = $("panelTopBtn");
+  if (!topBtn) return;
+  const footH = els.panelFoot
+    ? els.panelFoot.offsetHeight : 0;
+  topBtn.style.bottom = (footH + 18) + "px";
+}
 (function wirePanelScroll() {
   if (!els.panelBody) return;
   const topBtn = $("panelTopBtn");
@@ -8896,6 +8957,7 @@ function paintFlowFromScroll() {
         !els.panel.classList.contains("hidden") &&
         els.panelBody.scrollTop > 600;
       topBtn.classList.toggle("hidden", !show);
+      if (show) positionPanelTopBtn();
     }
   };
   els.panelBody.addEventListener("scroll", () => {
@@ -12645,6 +12707,7 @@ function renderPanel() {
   });
   els.panelBody.innerHTML = "";
   if (els.panelFoot) els.panelFoot.innerHTML = "";
+  panelNoteCapture = null; /* v201: rebuilt below */
   const questionRestore =
     !questionMarks && !hints.questionRestore;
   /* Classroom v134: the welcome banner replaces
@@ -12814,57 +12877,117 @@ function renderPanel() {
     foot.append(familyTrailPill, wrap);
   }
   const saveRow = bridgeRow("Save to Journal",
-    "Save this word — or the whole study trail — into today's journal entry",
-    "Saved to Journal ✓",
-    "Saved to Journal ✓ (again)",
+    "Save this word \u2014 or the whole study trail \u2014 " +
+      "and any note you wrote, into today's journal entry",
+    "Saved to Journal \u2713",
+    "Saved to Journal \u2713",
     () => {});
   const saveBtn = saveRow.querySelector(".bridge-btn");
   const saveStatus = saveRow.querySelector(".bridge-status");
   saveBtn.addEventListener("click", () => {
+    /* One save v201: word/trail + note + tags in
+       one tap. Empty note saves the word alone.
+       The same word at the same verse, saved this
+       sitting, never duplicates \u2014 a later note
+       saves by itself and says so plainly. */
     const trail = studyStack.length >= 2 ||
       diveMode === "kid";
-    let savedTrail = null;
-    let saveOk = true;
-    if (trail) {
-      /* v53: text outline + trail data; v99: the kid's
-         family-trail name where one was chosen. */
-      savedTrail = saveTrailToJournal(
-        familyNameInput ? familyNameInput.value : "");
-      saveOk = !!savedTrail;
-      if (familyNameInput) {
-        kidFamilyTrailNameDraft = "";
-        store.set("familyTrailNameDraft", "");
-        familyNameInput.value = "";
-        if (familyTrailWrap) {
-          familyTrailWrap.classList.add("hidden");
-        }
-        if (familyTrailPill) {
-          familyTrailPill.setAttribute(
-            "aria-expanded", "false");
-          familyTrailPill.textContent =
-            "\u25cf Name our family trail";
-        }
-      }
-    } else if (node.type === "entry") {
-      saveOk = !!jotToJournal(entryJotLine(byId[node.id]));
-    } else {
-      saveOk = !!jotToJournal("@" + refText(studyOrigin) +
-        " — " + node.word + ": not yet traced");
-    }
-    if (!saveOk) {
-      saveStatus.textContent = storageFailText();
+    const familyName = familyNameInput
+      ? familyNameInput.value.trim() : "";
+    const saveKey = (studyOrigin ? studyOrigin.join(".") : "") +
+      "|" + studyStack.map(n => n.type === "entry"
+        ? n.id : "w:" + n.word).join(">") +
+      "|" + familyName;
+    const blankNameKey = saveKey.replace(/\|[^|]*$/, "|");
+    const alreadySaved = panelSavedKeys.has(saveKey) ||
+      panelSavedKeys.has(blankNameKey);
+    const notePending = !!(panelNoteCapture &&
+      panelNoteCapture.pending());
+    if (alreadySaved && !notePending) {
+      saveStatus.textContent =
+        "Already saved to Journal \u2713";
+      positionPanelTopBtn();
       return;
     }
-    /* v106: saving roots every seed on the trail */
-    studyStack.forEach(n => touchSeed(n, "save"));
-    paintSeedLine();
-    noteWordSaved();
-    const taps = Number(saveBtn.dataset.taps || 0);
-    /* Focused deep dive v64: subtle exact feedback. */
-    saveStatus.textContent = savedTrail && savedTrail.family
-      ? "Saved our family trail “" + savedTrail.name + "” ✓" +
-        (taps > 1 ? " (again)" : "")
-      : "Saved to Journal ✓" + (taps > 1 ? " (again)" : "");
+    let savedTrail = null;
+    let wordSaved = false;
+    if (!alreadySaved) {
+      let saveOk = true;
+      if (trail) {
+        /* v53: text outline + trail data; v99: the kid's
+           family-trail name where one was chosen. */
+        savedTrail = saveTrailToJournal(familyName);
+        saveOk = !!savedTrail;
+        if (saveOk && familyNameInput) {
+          kidFamilyTrailNameDraft = "";
+          store.set("familyTrailNameDraft", "");
+          familyNameInput.value = "";
+          if (familyTrailWrap) {
+            familyTrailWrap.classList.add("hidden");
+          }
+          if (familyTrailPill) {
+            familyTrailPill.setAttribute(
+              "aria-expanded", "false");
+            familyTrailPill.textContent =
+              "\u25cf Name our family trail";
+          }
+        }
+      } else if (node.type === "entry") {
+        saveOk = !!jotToJournal(entryJotLine(byId[node.id]));
+      } else {
+        saveOk = !!jotToJournal("@" + refText(studyOrigin) +
+          " \u2014 " + node.word + ": not yet traced");
+      }
+      if (!saveOk) {
+        saveStatus.textContent = storageFailText();
+        positionPanelTopBtn();
+        return;
+      }
+      wordSaved = true;
+      panelSavedKeys.add(saveKey);
+      panelSavedKeys.add(blankNameKey);
+      /* v106: saving roots every seed on the trail */
+      studyStack.forEach(n => touchSeed(n, "save"));
+      paintSeedLine();
+      noteWordSaved();
+    }
+    let noteResult = null;
+    if (notePending) {
+      noteResult = panelNoteCapture.save();
+      if (!noteResult.ok) {
+        /* Word stands saved; the note draft stays
+           in the box for one more tap. */
+        saveStatus.textContent = storageFailText() +
+          " Your note is still in the box.";
+        positionPanelTopBtn();
+        return;
+      }
+    }
+    const tagText = noteResult && noteResult.tags &&
+        noteResult.tags.length
+      ? " Tagged: " + noteResult.tags.join(", ") + "."
+      : "";
+    if (wordSaved && noteResult && noteResult.note) {
+      saveStatus.textContent = savedTrail && savedTrail.family
+        ? "Saved our family trail \u201c" + savedTrail.name +
+          "\u201d + note \u2713" + tagText
+        : trail
+        ? "Saved trail + note to Journal \u2713" + tagText
+        : "Saved word + note to Journal \u2713" + tagText;
+    } else if (wordSaved) {
+      saveStatus.textContent = savedTrail && savedTrail.family
+        ? "Saved our family trail \u201c" + savedTrail.name +
+          "\u201d \u2713" + tagText
+        : "Saved to Journal \u2713" + tagText;
+    } else if (noteResult && noteResult.note) {
+      saveStatus.textContent =
+        "Note saved to Journal \u2713 \u2014 word already saved." +
+        tagText;
+    } else {
+      saveStatus.textContent =
+        "Tagged \u2713 \u2014 word already saved." + tagText;
+    }
+    positionPanelTopBtn();
     if (node.type === "entry" && node.id === "created") {
       firstChapterAdvance(3);
     }
@@ -12876,8 +12999,9 @@ function renderPanel() {
        Fruit. In a walk the state opens quietly
        and the coach keeps its exact steps. */
     classroomUnlock("fruit",
-      "\u25ce Save & note opened — Fruit: you saved a word.",
+      "\u25ce Save & note opened \u2014 Fruit: you saved a word.",
       { exploredFruit: true });
+    positionPanelTopBtn();
   });
   /* Seed explainers v102: Save pins to the sheet foot */
   saveBtn.classList.add("save-journal-btn");
@@ -13031,6 +13155,7 @@ function renderPanel() {
      the reader is never told to open an open drawer. */
   paintWalkCoach();
   paintPanelControls(); /* v85 stepping + mode pill state */
+  positionPanelTopBtn(); /* v201: above the footer */
   els.panelBody.scrollTop = 0; /* sheet scrolls inside itself (v32) */
   /* v102: the calm start holds across late re-renders
      (word index landing) until the reader toggles a
@@ -13820,19 +13945,21 @@ const PANEL_EXPLAINERS = {
       "today's journal entry."
   },
   note: {
-    kid: "Write what you noticed. It saves in " +
-      "today's journal, and you stay right here.",
-    light: "Note: capture without leaving. Saving " +
-      "appends to today's journal entry stamped " +
-      "with this verse; typed references like " +
-      "John 3:16 become tappable verse links. " +
-      "Drafts keep on this device until saved. " +
-      "Tag chips above the box are optional.",
-    heavy: "Note: in-sheet capture into today's " +
-      "journal entry, verse-stamped. @verse inserts " +
-      "the reference; drafts persist per trail " +
-      "until saved or cleared; quick tags ride " +
-      "the saved line and the seed."
+    kid: "Write what you noticed, then tap Save " +
+      "to Journal below. It keeps this word and " +
+      "your note together, and you stay right here.",
+    light: "Note: capture without leaving. There " +
+      "is no separate Save in this box — the pinned " +
+      "Save to Journal below saves the word and " +
+      "your note together, stamped with this verse. " +
+      "Typed references like John 3:16 become " +
+      "tappable verse links. Drafts keep on this " +
+      "device until saved. Tag chips are optional.",
+    heavy: "Note: in-sheet capture, verse-stamped. " +
+      "One save only: pinned Save to Journal " +
+      "appends word/trail + note + tags together. " +
+      "@verse inserts the reference; drafts persist " +
+      "per trail until saved or cleared."
   },
   story: {
     kid: "A story about this chapter, told in " +
@@ -13898,16 +14025,22 @@ const PANEL_EXPLAINERS = {
       "no decay, no streak, no score."
   },
   save: {
-    kid: "Save keeps this word in today's journal. " +
+    kid: "Save to Journal keeps this word and " +
+      "your note together in today's journal. " +
       "Share sends it to someone. You stay right here.",
-    light: "Save to Journal keeps this word — or " +
-      "the whole trail you branched — in today's " +
-      "journal entry, without moving you. Share " +
-      "sends the word insight; Compare pins this " +
-      "word to stand beside the next one you tap.",
+    light: "Save to Journal is the one save: it " +
+      "keeps this word — or the whole trail — and " +
+      "any note you wrote, together in today's " +
+      "journal entry, without moving you. Saving " +
+      "again never duplicates the word; a new note " +
+      "saves by itself. Share sends the word " +
+      "insight; Compare pins this word beside the " +
+      "next one you tap.",
     heavy: "Save to Journal appends the word or " +
-      "full trail outline to today's entry; Share " +
-      "sends the exact snippet; Compare pins a " +
+      "full trail outline plus any pending note " +
+      "and tags to today's entry, once — repeats " +
+      "never duplicate the word. Share sends the " +
+      "exact snippet; Compare pins a " +
       "snapshot (label, Strong's, Plain sense, " +
       "first mention) beside the next dive."
   },
@@ -20356,7 +20489,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-header-calm-v200";
+const OFFLINE_CACHE = "radar-one-save-v201";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

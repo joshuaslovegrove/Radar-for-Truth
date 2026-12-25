@@ -2686,6 +2686,19 @@ Library live in the household version.
     reading stays in Settings and at the
     Guide top, one shared state; trust bar
     stands alone. No new files; 126 stay.
+170r. One save v201 (Dec 25, 2026; Joshua,
+    ~11:11 AM screenshot): the Fruit note box
+    carried its own Save beside the pinned
+    Save to Journal, and neither did the
+    other's job — note-only vs word/trail-only.
+    One clear action now: Save to Journal
+    saves word/trail + note + tags together;
+    empty note saves the word alone; a note
+    added after saving never duplicates the
+    word; already-saved with nothing new says
+    so plainly. Top chip stands above the
+    footer, clear of Share/Copy Link/Compare.
+    No new files; Download All stays 126.
 171. GitHub Pages live; test on a real phone
 172. Android wrapper (APK), signed, direct share
 
