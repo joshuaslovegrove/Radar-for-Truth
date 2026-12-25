@@ -1,3 +1,19 @@
+/* Panel chrome slim v115 (Joshua, Dec 24 2026,
+   10:04 PM: "I was trying to slow down for the
+   night by reading but all modes ind the panel
+   are in the way. Also it won't let me navigate
+   in the panel that well at all. Seems cramped
+   still"). Stage 1 of 2: the mode switch and
+   word stepping merge into one quiet row on
+   phones (arrows only, words in the aria-labels;
+   v101's two planned rows retire), the header
+   and drag handle slim, the pinned verse clamps
+   to two lines with a More/Less toggle (never
+   hiding the marked word), and the root path
+   stands as slim pills in one row. Content gets
+   the room back; targets stay 48px and up,
+   Easy reading keeps its room. No new files;
+   Download All stays 126 files, about 25 MB. */
 /* Settings tighten v114 (Joshua, Dec 24 2026,
    8:54 PM screenshot: "Same with settings menu").
    The Settings popover takes the How to Use v113
@@ -6965,10 +6981,16 @@ function paintPanelVerse() {
   }
   const text = verseTextAt(ref[0], ref[1], ref[2]);
   els.panelVerse.innerHTML = "";
+  els.panelVerse.classList.remove("verse-clamped", "verse-open");
+  /* Panel chrome slim v115: ref and the More/Less
+     toggle share one quiet head row. */
+  const head = document.createElement("div");
+  head.className = "panel-verse-head";
   const label = document.createElement("span");
   label.className = "panel-verse-ref";
   label.textContent = "\u25ce On your radar \u00b7 " + refText(ref);
-  els.panelVerse.appendChild(label);
+  head.appendChild(label);
+  els.panelVerse.appendChild(head);
   if (text === null) {
     els.panelVerse.classList.remove("hidden");
     ensureBook(ref[0]).then(() => {
@@ -6988,6 +7010,7 @@ function paintPanelVerse() {
     line.textContent = "(blank in the BSB)";
   } else {
     let occ = -1;
+    let markAt = -1, seen = 0;
     text.split(/([A-Za-z]+(?:['\u2019][A-Za-z]+)?)/g).forEach(part => {
       if (/^[A-Za-z]/.test(part)) {
         occ += 1;
@@ -6996,15 +7019,46 @@ function paintPanelVerse() {
             sheetMark.v === ref[2] &&
             occ === sheetMark.occ &&
             part === sheetMark.word) {
+          markAt = seen;
           const mark = document.createElement("mark");
           mark.className = "panel-verse-word";
           mark.textContent = part;
           line.appendChild(mark);
+          seen += part.length;
           return;
         }
       }
-      if (part) line.appendChild(document.createTextNode(part));
+      if (part) {
+        line.appendChild(document.createTextNode(part));
+        seen += part.length;
+      }
     });
+    /* Panel chrome slim v115: a long pinned verse
+       rests at two lines so the panel breathes;
+       More opens it whole, Less rests it again.
+       The clamp never hides the marked word — a
+       word standing late in its verse keeps the
+       verse open as it was. */
+    if (text.length > 110 && markAt <= 64) {
+      els.panelVerse.classList.add("verse-clamped");
+      const toggle = document.createElement("button");
+      toggle.type = "button";
+      toggle.className = "panel-verse-toggle";
+      toggle.textContent = "More \u25be";
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.setAttribute("aria-label",
+        "Show the whole pinned verse");
+      toggle.addEventListener("click", () => {
+        const open = els.panelVerse.classList
+          .toggle("verse-open");
+        toggle.textContent = open ? "Less \u25b4" : "More \u25be";
+        toggle.setAttribute("aria-expanded", String(open));
+        toggle.setAttribute("aria-label", open
+          ? "Rest the pinned verse at two lines"
+          : "Show the whole pinned verse");
+      });
+      head.appendChild(toggle);
+    }
   }
   els.panelVerse.appendChild(line);
   els.panelVerse.classList.remove("hidden");
@@ -7646,9 +7700,45 @@ function renderPanel() {
      it before saving. Blank keeps the word names;
      the draft survives sheet re-renders. */
   let familyNameInput = null;
+  let familyTrailPill = null, familyTrailWrap = null;
   if (diveMode === "kid" && studyStack.length >= 1) {
+    /* Panel chrome slim v115 (Joshua screenshot,
+       Dec 24 2026, 10:06 PM: the name card "won't
+       go away — it sits always-open above Save,
+       eating panel"). Naming now folds behind a
+       quiet seed pill in the scrolling body,
+       closed by default; Save and reading are
+       never blocked. The draft survives folding. */
+    familyTrailPill = document.createElement("button");
+    familyTrailPill.type = "button";
+    familyTrailPill.className = "family-trail-pill";
+    familyTrailPill.setAttribute("aria-expanded", "false");
+    familyTrailPill.setAttribute("aria-controls",
+      "familyTrailName");
+    const paintTrailPill = () => {
+      const open = familyTrailPill
+        .getAttribute("aria-expanded") === "true";
+      const name = kidFamilyTrailNameDraft.trim();
+      familyTrailPill.textContent = (open
+        ? "\u25d0 " : "\u25cf ") + (name
+        ? "Trail name: " + name
+        : "Name our family trail");
+      familyTrailPill.setAttribute("aria-label", open
+        ? "Tuck the family trail name away"
+        : "Name our family trail — optional, " +
+          "tap to open");
+    };
     const wrap = document.createElement("div");
-    wrap.className = "family-trail-name";
+    wrap.className = "family-trail-name hidden";
+    wrap.id = "familyTrailName";
+    familyTrailWrap = wrap;
+    familyTrailPill.addEventListener("click", () => {
+      const open = wrap.classList.toggle("hidden") === false;
+      familyTrailPill.setAttribute("aria-expanded",
+        String(open));
+      paintTrailPill();
+      if (open && familyNameInput) familyNameInput.focus();
+    });
     const label = document.createElement("label");
     label.className = "family-trail-label";
     label.textContent = "Name your family trail";
@@ -7667,17 +7757,17 @@ function renderPanel() {
       "the word names.");
     familyNameInput.addEventListener("input", () => {
       kidFamilyTrailNameDraft = familyNameInput.value;
+      paintTrailPill();
     });
     label.appendChild(familyNameInput);
     const help = document.createElement("p");
     help.className = "note family-trail-help";
     help.textContent = "Leave it blank and we will keep " +
-      "the word names. Then tap Save to Journal together.";
+      "the word names. Then tap Save to Journal " +
+      "together. Tap the pill again to tuck this away.";
     wrap.append(label, help);
-    /* Seed explainers v102: the family name rides the
-       pinned foot with Save, always in reach. */
-    if (els.panelFoot) els.panelFoot.appendChild(wrap);
-    else foot.appendChild(wrap);
+    paintTrailPill();
+    foot.append(familyTrailPill, wrap);
   }
   const saveRow = bridgeRow("Save to Journal",
     "Save this word — or the whole study trail — into today's journal entry",
@@ -7698,6 +7788,15 @@ function renderPanel() {
       if (familyNameInput) {
         kidFamilyTrailNameDraft = "";
         familyNameInput.value = "";
+        if (familyTrailWrap) {
+          familyTrailWrap.classList.add("hidden");
+        }
+        if (familyTrailPill) {
+          familyTrailPill.setAttribute(
+            "aria-expanded", "false");
+          familyTrailPill.textContent =
+            "\u25cf Name our family trail";
+        }
       }
     } else if (node.type === "entry") {
       jotToJournal(entryJotLine(byId[node.id]));
@@ -13757,7 +13856,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-settings-tighten-v114";
+const OFFLINE_CACHE = "radar-panel-chrome-slim-v115";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

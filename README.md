@@ -1650,8 +1650,23 @@ Library live in the household version.
     refreshes offline files, so Download All should
     be tapped again before travel. No new files;
     Download All stays 126 files, about 25 MB.
-106. GitHub Pages live; test on a real phone
-107. Android wrapper (APK), signed, direct share
+106. Panel chrome slim v115 (Dec 24, 2026; Joshua
+    10:04 PM: panel modes in the way, cramped at
+    night). Stage 1 of 2: header, mode switch,
+    and word stepping merge into quiet compact
+    rows — one merged stepping/mode row on phones
+    (arrows only, words in the aria-labels), the
+    pinned verse rests at two lines with More/Less
+    (never hiding the marked word), and the root
+    path stands as slim pills in one row, and Kid
+    family-trail naming folds behind a quiet pill
+    (closed by default, never blocking Save).
+    Content
+    gets the room back; targets stay 48px and up,
+    Easy reading keeps its room. No new files;
+    Download All stays 126 files, about 25 MB.
+107. GitHub Pages live; test on a real phone
+108. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.
