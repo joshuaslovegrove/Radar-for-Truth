@@ -1,3 +1,8 @@
+/* Listen voice v182 (Joshua, Dec 25 2026,
+   ~7:04 AM): highlight/follow/speed already
+   shipped; completed with a voice picker where
+   the browser exposes voices, remembered on
+   device and carried in backup. */
 /* Keyboard/desktop v181 (Joshua, Dec 25 2026,
    ~7:03 AM): audit found arrows, /, Esc, Space
    already shipped (v36/v86); completed with a
@@ -7759,6 +7764,62 @@ const listenSupported =
 const LISTEN_RATES = { slowest: 0.65, slower: 0.8, normal: 1, faster: 1.25 };
 let listenSpeed = store.get("listenSpeed", "normal");
 if (!LISTEN_RATES[listenSpeed]) listenSpeed = "normal";
+/* Listen voice v182: chosen voice by name+language,
+   remembered; absent voice falls back honestly to
+   the device default. */
+let listenVoice = store.get("listenVoice", "");
+if (typeof listenVoice !== "string") listenVoice = "";
+function listenVoices() {
+  try {
+    return (window.speechSynthesis.getVoices() || [])
+      .filter(v => v && v.name);
+  } catch (e) { return []; }
+}
+function applyListenVoice(utt) {
+  if (!listenVoice) return;
+  const v = listenVoices().find(x =>
+    (x.name + "|" + (x.lang || "")) === listenVoice);
+  if (v) { utt.voice = v; if (v.lang) utt.lang = v.lang; }
+}
+function paintListenVoices() {
+  const sel = document.getElementById("listenVoice");
+  if (!sel) return;
+  const voices = listenVoices();
+  const cur = sel.value;
+  sel.innerHTML = "";
+  const def = document.createElement("option");
+  def.value = ""; def.textContent = "Device default voice";
+  sel.appendChild(def);
+  voices.forEach(v => {
+    const o = document.createElement("option");
+    o.value = v.name + "|" + (v.lang || "");
+    o.textContent = v.name + (v.lang ? " (" + v.lang + ")" : "");
+    sel.appendChild(o);
+  });
+  sel.value = voices.some(v =>
+    (v.name + "|" + (v.lang || "")) === listenVoice)
+    ? listenVoice : "";
+  const note = document.getElementById("listenVoiceNote");
+  if (note) note.textContent = voices.length
+    ? "Voices come from this device, so quality varies. " +
+      "Your choice is remembered on this device."
+    : "No voice list from this browser — Listen uses " +
+      "the device default voice.";
+}
+function setupListenVoice() {
+  const sel = document.getElementById("listenVoice");
+  if (!sel) return;
+  paintListenVoices();
+  if (listenSupported &&
+      typeof window.speechSynthesis.addEventListener === "function") {
+    window.speechSynthesis.addEventListener(
+      "voiceschanged", paintListenVoices);
+  }
+  sel.addEventListener("change", () => {
+    listenVoice = sel.value;
+    store.set("listenVoice", listenVoice);
+  });
+}
 /* Quiet polish v75: stop-after-chapter, on by default —
    exactly the old behavior. Turning it off honestly
    continues into the next chapter. Remembered, and
@@ -8096,6 +8157,7 @@ function speakListenVerse(v) {
   } catch (e) { failListen(); return; }
   utt.rate = LISTEN_RATES[listenSpeed];
   utt.lang = navigator.language || "en-US";
+  applyListenVoice(utt);
   utt.onend = () => {
     if (token !== listen.token || listen.mode !== "playing") {
       return;
@@ -9652,6 +9714,7 @@ function speakKidCarryVerse(text, status) {
   }
   utt.rate = LISTEN_RATES[listenSpeed];
   utt.lang = navigator.language || "en-US";
+  applyListenVoice(utt);
   utt.onend = () => {
     if (token !== kidCarryToken || !status) return;
     status.textContent =
@@ -19337,6 +19400,10 @@ function validateBackupData(data) {
     }
   }
   /* Listen v56: remembered speed rides in the backup. */
+  if ("listenVoice" in data &&
+      typeof data.listenVoice !== "string") {
+    return bad("settings");
+  }
   if ("listenSpeed" in data && data.listenSpeed !== "slowest" &&
       data.listenSpeed !== "slower" &&
       data.listenSpeed !== "normal" &&
@@ -20518,6 +20585,7 @@ setupGuideSearch();
 paintEditorialLabels();
 setupDownloadAll();
 setupBackup();
+setupListenVoice();
 /* Quiet reliability v86: invisible keyboard shortcuts
    for desktop and tablet. Nothing shows on screen;
    nothing hijacks typing. "/" opens Search and focuses

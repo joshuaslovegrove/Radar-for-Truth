@@ -1,3 +1,4 @@
+/* Listen voice v182. No new files. */
 /* Keyboard/desktop v181. No new files. */
 /* Why this meaning v180. No new files. */
 /* Editorial labels v179. No new files. */
@@ -709,7 +710,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-keyboard-v181";
+const CACHE = "radar-listen-voice-v182";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
