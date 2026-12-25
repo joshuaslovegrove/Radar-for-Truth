@@ -2994,6 +2994,25 @@ Library live in the household version.
     Easy 28-40px); offline wording states Download
     All first and the status line as proof. No new
     files; Download All stays 126.
+170am. Stress-test verses v222 (Dec 25, 2026; Joshua
+    pasted a third-party list ~1:42 PM): Genesis 1:2
+    formless (tohu H8414), void (bohu H922), deep
+    (tehom H8415), hovering (rachaph H7363) and
+    Genesis 2:7 breathed (naphach H5301) were untraced
+    in Genesis \u2014 hand entries added, tohu va-vohu
+    pair named, deep-sleep and breathed-his-last
+    different-word notes honest; ruach Plain sense
+    holds breath/wind/Spirit together. Adam/adamah
+    wordplay named on man and ground, derivation
+    debated. Exodus 3:14 I AM was untraced \u2014 Ehyeh
+    hand entry (OT exact-form AM, Exodus 3:14 only)
+    names the imperfect I am / I will be debate.
+    John 1:1 theos Plain sense names word order and
+    the missing article. Cain, Noah, and Moses name
+    glosses outside Genesis no longer present folk
+    etymology as standard \u2014 text sound-tie named,
+    derivation debated. No new files; Download All
+    stays 126.
 171. GitHub Pages live; test on a real phone
 172. Android wrapper (APK), signed, direct share
 

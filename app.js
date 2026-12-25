@@ -1,3 +1,13 @@
+/* Stress-test verses v222 (Joshua pasted list Dec 25
+   2026 ~1:42 PM, third-party): Gen 1:2 tohu va-vohu /
+   ruach, Gen 2:7 adam/adamah, Ex 3:14 Ehyeh, John 1:1
+   theos article/order, Gen 4:1 + 5:29 name roots.
+   Found: formless/void/deep/hovering/breathed untraced
+   in Genesis, I AM untraced (Ehyeh unreachable), theos
+   flat, Cain/Noah/Moses folk glosses standard outside
+   Genesis. Fixed with hand entries + plain-sense notes;
+   name derivations labeled debated. No new files;
+   Download All stays 126. */
 /* Genesis 1:1 audit v221 (Joshua pasted third-party
    audit Dec 25 2026 ~1:33 PM; fact-checked, true
    items fixed): BSB bundle checksum + unrecorded-
@@ -14614,6 +14624,22 @@ const PLAIN_SENSE_OVERRIDES = {
     "It can mean a message, a statement, or the reason for something.",
   H559: "To say or speak. It is the everyday Hebrew word for " +
     "saying something, used very widely.",
+  H7307: "Breath, wind, or Spirit \u2014 one Hebrew word, " +
+    "ruach; context decides which. Genesis 1:2 prints " +
+    "\u201Cthe Spirit of God\u201D; the same word is wind and " +
+    "breath elsewhere.",
+  H120: "Man, mankind, or Adam by context \u2014 adam. " +
+    "Genesis 2:7 sounds adam against adamah, ground; " +
+    "English hides the wordplay, and the derivation " +
+    "is debated.",
+  H127: "Ground or soil \u2014 adamah. Genesis 2:7 ties " +
+    "adam (man) to adamah (ground) by sound; the " +
+    "derivation is debated.",
+  G2316: "God \u2014 theos. In John 1:1 the last clause " +
+    "puts theos first with no \u201Cthe\u201D before it (the " +
+    "Word was God): the word order and missing article " +
+    "stress what the Word is, not a second god; " +
+    "scholars debate the exact shade.",
   G4102: "Trust that rests on what is true — being persuaded " +
     "and relying on it, especially reliance on Christ for salvation."
 };
@@ -14811,7 +14837,7 @@ const ROOT_PICTURE_UNCERTAIN = {
   G1343: "",
   G1391: "Its background is reputation — what is seen and said of someone — not weight.",
   G1577: "In use it simply means an assembly; 'called out' is not its meaning in a verse.",
-  G2316: "",
+  G2316: "In John 1:1 theos stands first in its clause with no article \u2014 see the Plain sense note.",
   G3551: "",
   G4487: "The sharp rhema-versus-logos distinction often preached is not in the word itself."
 };
@@ -21740,7 +21766,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-genesis-audit-v221";
+const OFFLINE_CACHE = "radar-stress-test-v222";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
