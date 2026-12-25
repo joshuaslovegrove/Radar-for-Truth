@@ -1,3 +1,9 @@
+/* Trail reciprocal link v243 (Joshua, Dec 25 2026,
+   ~3:39 PM): Adventure Bible Trail repo created
+   (Adventure-Bible-Trail-); Study Trails popup and
+   Guide carry a pill to the game, new tab, so
+   reading place stays put. Trail Verse seeds link
+   back here in Kid mode (v242). Download All 126. */
 /* Trail Kid link v242 (Joshua, Dec 25 2026,
    ~3:32 PM): Adventure Bible Trail Verse seeds
    link ?mode=kid so Radar opens in Kid mode
@@ -5577,6 +5583,18 @@ function buildStudyPopupBody(seed) {
         !!guidedTrailOpen && guidedTrailOpen.id === trail.id,
         { preview: true }));
     });
+    /* v243: reciprocal link to the Trail game. */
+    const game = studyPopupGroup(body,
+      "Adventure Bible Trail — the game");
+    game.appendChild(studyPopupChoice(
+      "▲ Play Adventure Bible Trail",
+      "Genesis, milestone by milestone. Grace with " +
+        "setbacks, no game over. Opens in a new tab.",
+      "Genesis game · new tab",
+      () => window.open(
+        "https://joshuaslovegrove.github.io/" +
+        "Adventure-Bible-Trail-/", "_blank", "noopener"),
+      false));
     return body;
   }
 
@@ -22644,7 +22662,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-trail-kid-link-v242";
+const OFFLINE_CACHE = "radar-trail-reciprocal-v243";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

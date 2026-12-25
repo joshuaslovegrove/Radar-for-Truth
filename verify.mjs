@@ -384,6 +384,15 @@ check("Trail Kid link session mode",
   "?mode=kid/guided/reference session-only; " +
   "saved mode unchanged; note names it");
 
+/* v243: reciprocal Trail link in Study + Guide. */
+check("Trail reciprocal link",
+  appJs.includes("Adventure-Bible-Trail-/") &&
+    appJs.includes("Play Adventure Bible Trail") &&
+    idxHtml.includes("Adventure-Bible-Trail-/") &&
+    idxHtml.includes("Adventure Bible Trail"),
+  "Study Trails popup and Guide pill open the " +
+  "Trail game in a new tab");
+
 /* Optional verse-by-verse diff against fresh bsb.txt. */
 const bsbPath = process.argv[2];
 if (bsbPath) {

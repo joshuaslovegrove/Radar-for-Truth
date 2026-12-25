@@ -3304,6 +3304,14 @@ Library live in the household version.
     and choosing a mode in Settings keeps it.
     The URL carries the session mode so refresh
     and back keep it. Download All stays 126.
+170bh. Trail reciprocal link v243 (Dec 25, 2026;
+    Joshua created the Adventure-Bible-Trail-
+    repo): Study Trails popup and Guide carry a
+    pill to Adventure Bible Trail, the Genesis
+    game (grace with setbacks, no game over),
+    opening in a new tab so reading place stays
+    put. Trail Verse seeds link back here in Kid
+    mode. Download All stays 126.
 171. GitHub Pages live; test on a real phone
 172. Android wrapper (APK), signed, direct share
 
