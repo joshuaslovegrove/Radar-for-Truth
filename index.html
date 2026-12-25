@@ -265,7 +265,7 @@
           only — context gives the meaning; debated roots are
           omitted or marked uncertain.</p>
       </div>
-        <p class="aa-version">Radar for Truth — Journal sentence starters v141</p>
+        <p class="aa-version">Radar for Truth — First-backup prompt v142</p>
       </details>
     </div>
   </div>
@@ -1042,6 +1042,16 @@
      "Everything should be ordered from mosted used to
      least used. Based off web"): Read, Search, Study,
      Journal — Search second, second most reached-for. -->
+<!-- First-backup prompt v142: once only, after
+     the 3rd journal entry or a completed portion.
+     Quiet card, never modal; dismiss or export
+     retires it for good. -->
+<div id="firstBackupPrompt" class="backup-nudge first-backup-prompt hidden" role="status">
+  <span id="firstBackupPromptText"></span>
+  <button id="firstBackupPromptExport" class="btn primary" type="button">Export (.json)</button>
+  <button id="firstBackupPromptDismiss" class="btn uniform-close" type="button"
+    aria-label="Dismiss backup prompt">✕</button>
+</div>
 <div id="backupNudge" class="backup-nudge hidden" role="status">
   <span id="backupNudgeText"></span>
   <button id="backupNudgeExport" class="btn primary" type="button">Export (.json)</button>

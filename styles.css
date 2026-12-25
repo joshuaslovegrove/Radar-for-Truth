@@ -3579,3 +3579,8 @@ html[data-easy="on"] .classroom-heavy-offer{padding:16px}
 .sentence-starter-chip:focus-visible{
   outline:4px solid var(--accent);outline-offset:2px}
 html[data-easy="on"] .sentence-starter-chip{min-height:64px}
+
+/* First-backup prompt v142: shares the quiet
+   nudge card; targets stay honest in Easy. */
+.first-backup-prompt .btn{min-height:52px}
+html[data-easy="on"] .first-backup-prompt .btn{min-height:64px}

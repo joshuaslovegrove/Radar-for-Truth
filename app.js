@@ -1,3 +1,23 @@
+/* First-backup prompt v142 (Joshua, Dec 25
+   2026, 3:31 AM): one gentle, non-intrusive
+   prompt, once only, after the reader writes
+   their 3rd journal entry or completes a study
+   plan portion — whichever first. Quiet card,
+   Export (.json) + dismiss, never modal, never
+   interrupting typing, saving, or the portion
+   flow. Dismiss or export retires it for good;
+   it rests during guided walks and takes
+   precedence over the v126 five-save nudge and
+   the Settings ten-update reminder so backup
+   prompts never stack. Existing readers past
+   the milestone with counters at rest (a backup
+   already exported) never see it; those who
+   never exported meet it once at their next
+   entry or portion, never as a boot ambush.
+   Kid wording names a grown-up, never scares.
+   State rides radar.firstBackupPrompt in the
+   backup, validated. No new files; Download
+   All stays 126 files, about 25 MB. */
 /* Journal sentence starters v141 (Joshua, Dec 25
    2026, 3:23 AM): guilt-free journaling — one
    line is a complete entry, and the blank page
@@ -1635,7 +1655,10 @@ function paintBackupNudge() {
   const n = savedNoteWordCount();
   const dismissedAt =
     store.get("backupNudgeDismissedAt", 0) || 0;
-  const show = n >= 5 && n - dismissedAt >= 5;
+  /* First-backup prompt v142 takes precedence:
+     backup prompts never stack. */
+  const show = !firstBackupPromptVisible &&
+    n >= 5 && n - dismissedAt >= 5;
   box.classList.toggle("hidden", !show);
   document.body.classList.toggle("backup-nudge-on", show);
   if (show) {
@@ -1651,6 +1674,158 @@ function noteWordSaved() {
       JSON.stringify(savedNoteWordCount() + 1));
   } catch (e) {}
   paintBackupNudge();
+}
+/* First-backup prompt v142: boot snapshot taken
+   before this build writes anything, so an
+   existing reader past the milestone whose
+   backup counters rest at zero (a backup was
+   already exported — export resets them) is
+   retired unseen, while one who never exported
+   (counters standing) meets the prompt once at
+   their next entry or portion. */
+const firstBackupBoot = (() => {
+  const out = { hadSaved: false, entries: 0,
+    portions: 0, unbacked: 0, savedWords: 0 };
+  try {
+    out.hadSaved = Object.keys(localStorage).some(k =>
+      k.indexOf("radar.") === 0 && k !== "radar.hints");
+    const journal = JSON.parse(
+      localStorage.getItem("radar.journal") || "[]");
+    if (Array.isArray(journal)) {
+      out.entries = journal.filter(e => e &&
+        (String(e.text || "").trim() ||
+         String(e.checkin || "").trim() ||
+         (Array.isArray(e.trails) && e.trails.length)))
+        .length;
+    }
+    const plans = JSON.parse(
+      localStorage.getItem("radar.plans") || "null");
+    if (plans && plans.plans) {
+      Object.values(plans.plans).forEach(rec => {
+        if (rec && Array.isArray(rec.done)) {
+          out.portions += rec.done.length;
+        }
+      });
+    }
+    out.unbacked = unbackedCount();
+    out.savedWords = savedNoteWordCount();
+  } catch (e) { /* damaged storage: stay quiet */ }
+  return out;
+})();
+let firstBackupPromptState = null;
+let firstBackupPromptVisible = false;
+let firstBackupReady = false;
+function meaningfulJournalCount(entries) {
+  return (Array.isArray(entries) ? entries : [])
+    .filter(e => e &&
+      (String(e.text || "").trim() ||
+       String(e.checkin || "").trim() ||
+       (Array.isArray(e.trails) && e.trails.length)))
+    .length;
+}
+function journalWeight(entries) {
+  return (Array.isArray(entries) ? entries : [])
+    .reduce((sum, e) => sum +
+      String((e && e.text) || "").length +
+      String((e && e.checkin) || "").length +
+      (e && Array.isArray(e.trails)
+        ? e.trails.length : 0), 0);
+}
+function initFirstBackupPrompt() {
+  if (firstBackupPromptState) return firstBackupPromptState;
+  const saved = store.get("firstBackupPrompt", null);
+  if (saved && typeof saved === "object" &&
+      !Array.isArray(saved)) {
+    firstBackupPromptState = {
+      done: saved.done === true,
+      shown: saved.shown === true
+    };
+  } else {
+    const pastMilestone = firstBackupBoot.entries >= 3 ||
+      firstBackupBoot.portions >= 1;
+    const countersRest = firstBackupBoot.unbacked === 0 &&
+      firstBackupBoot.savedWords === 0;
+    firstBackupPromptState = {
+      done: !!(firstBackupBoot.hadSaved &&
+        pastMilestone && countersRest),
+      shown: false
+    };
+    store.set("firstBackupPrompt", firstBackupPromptState);
+  }
+  firstBackupReady = true;
+  return firstBackupPromptState;
+}
+function saveFirstBackupPrompt() {
+  store.set("firstBackupPrompt", firstBackupPromptState);
+}
+function hideFirstBackupPrompt() {
+  firstBackupPromptVisible = false;
+  const box = document.getElementById("firstBackupPrompt");
+  if (box) box.classList.add("hidden");
+  document.body.classList.remove("backup-nudge-on");
+}
+function retireFirstBackupPrompt() {
+  const state = initFirstBackupPrompt();
+  if (!state.done) {
+    state.done = true;
+    saveFirstBackupPrompt();
+  }
+  hideFirstBackupPrompt();
+}
+/* Once only, after the save or portion truly
+   completes. Rests during guided walks (the
+   next qualifying save after the walk can still
+   show it) and rests any due v126/Settings
+   reminder so prompts never stack. */
+function maybeShowFirstBackupPrompt(reason, entryCount) {
+  if (!firstBackupReady) return false;
+  const state = initFirstBackupPrompt();
+  if (state.done || state.shown) return false;
+  if (typeof walk !== "undefined" && walk) return false;
+  if (reason === "journal" && entryCount < 3) return false;
+  state.shown = true;
+  saveFirstBackupPrompt();
+  const n = savedNoteWordCount();
+  const nudgeDismissed =
+    store.get("backupNudgeDismissedAt", 0) || 0;
+  if (n >= 5 && n - nudgeDismissed >= 5) {
+    store.set("backupNudgeDismissedAt", n);
+  }
+  const unbacked = unbackedCount();
+  const reminderDismissed =
+    store.get("backupReminderDismissedAt", 0) || 0;
+  if (unbacked >= 10 &&
+      unbacked - reminderDismissed >= 10) {
+    store.set("backupReminderDismissedAt", unbacked);
+  }
+  const box = document.getElementById("firstBackupPrompt");
+  const text = document.getElementById(
+    "firstBackupPromptText");
+  if (!box || !text) return false;
+  const kid = typeof diveMode !== "undefined" &&
+    diveMode === "kid";
+  text.textContent = kid
+    ? "You did it! A grown-up can export a " +
+      ".json backup to keep your reading and " +
+      "notes safe. No rush."
+    : reason === "portion"
+    ? "Portion complete \u2014 well done. Export a " +
+      ".json backup when you're ready, so your " +
+      "progress and journal can travel with you " +
+      "to another device. No rush."
+    : "You've written " + entryCount +
+      " journal entries \u2014 a small garden is " +
+      "growing. Export a .json backup when " +
+      "you're ready, so it can travel with you " +
+      "to another device. No rush.";
+  firstBackupPromptVisible = true;
+  box.classList.remove("hidden");
+  document.body.classList.add("backup-nudge-on");
+  paintBackupNudge();
+  if (typeof paintBackupReminder === "function") {
+    paintBackupReminder();
+  }
+  return true;
 }
 function journalGrowth(oldV, newV) {
   if (!Array.isArray(newV)) return 0;
@@ -13868,8 +14043,17 @@ function keepDamagedJournalCopy() {
   } catch (e) { return false; }
 }
 function saveJournal(entries) {
+  const beforeWeight = journalWeight(journalEntries());
   keepDamagedJournalCopy();
   store.set("journal", entries);
+  /* First-backup prompt v142: writing growth
+     reaching 3 meaningful entries (or the next
+     entry for a reader already past it) shows
+     the one gentle prompt, after the save. */
+  if (journalWeight(entries) > beforeWeight) {
+    maybeShowFirstBackupPrompt("journal",
+      meaningfulJournalCount(entries));
+  }
 }
 /* Strict minimal v50: one filter input over past entries.
    Keyword matches text, check-in, reference, and date words;
@@ -14609,6 +14793,9 @@ function portionBarTap() {
     rec.done.push(planContext.day);
     savePlans();
     renderPlans(); /* Study list stays true behind the reader */
+    /* First-backup prompt v142: a newly completed
+       portion, after it truly completes. */
+    maybeShowFirstBackupPrompt("portion");
   }
   if (planContext.day < planContext.days) {
     openPortion(planContext.days, planContext.day + 1);
@@ -14624,6 +14811,7 @@ function togglePortionDone(days, day) {
   const y = window.scrollY || 0;
   renderPlans();
   window.scrollTo({ top: y, behavior: "auto" });
+  if (i < 0) maybeShowFirstBackupPrompt("portion");
 }
 function renderPlans() {
   if (typeof paintStudyCardProgress === "function") {
@@ -16296,6 +16484,14 @@ function validateBackupData(data) {
   }
   /* Quiet reliability v86: backup-reminder counter
      rides the backup, validated like every setting. */
+  if ("firstBackupPrompt" in data) {
+    const f = data.firstBackupPrompt;
+    if (!plain(f) ||
+        ("done" in f && typeof f.done !== "boolean") ||
+        ("shown" in f && typeof f.shown !== "boolean")) {
+      return bad("settings");
+    }
+  }
   for (const k of ["unbackedChanges",
       "backupReminderDismissedAt", "savedNotesWords",
       "backupNudgeDismissedAt"]) {
@@ -16438,7 +16634,8 @@ function paintBackupReminder() {
   const n = unbackedCount();
   const dismissedAt =
     store.get("backupReminderDismissedAt", 0) || 0;
-  const show = n >= 10 && n - dismissedAt >= 10;
+  const show = !firstBackupPromptVisible &&
+    n >= 10 && n - dismissedAt >= 10;
   box.classList.toggle("hidden", !show);
   if (show) {
     document.getElementById("backupReminderText")
@@ -16447,6 +16644,7 @@ function paintBackupReminder() {
   }
 }
 function resetUnbacked() {
+  retireFirstBackupPrompt();
   store.set("backupReminderDismissedAt", 0);
   store.set("backupNudgeDismissedAt", 0);
   try { localStorage.setItem("radar.savedNotesWords", "0"); }
@@ -16457,8 +16655,22 @@ function resetUnbacked() {
 function setupBackup() {
   const head = $("backupFoldHead"), body = $("backupFoldBody");
   if (!head || !body) return;
+  initFirstBackupPrompt();
   paintBackupReminder();
   paintBackupNudge();
+  const firstExport = $("firstBackupPromptExport");
+  if (firstExport) {
+    firstExport.addEventListener("click", () =>
+      $("exportBackupBtn").click());
+  }
+  const firstDismiss = $("firstBackupPromptDismiss");
+  if (firstDismiss) {
+    firstDismiss.addEventListener("click", () => {
+      retireFirstBackupPrompt();
+      paintBackupNudge();
+      paintBackupReminder();
+    });
+  }
   const nudgeExport = $("backupNudgeExport");
   if (nudgeExport) {
     nudgeExport.addEventListener("click", () =>
@@ -16511,8 +16723,13 @@ function setupBackup() {
     const sb = $("shareBackupBtn"), sj = $("shareJournalBtn");
     sb.classList.remove("hidden"); sj.classList.remove("hidden");
     sb.addEventListener("click", () => {
+      const env = backupEnvelope();
+      if (env.data.firstBackupPrompt) {
+        env.data.firstBackupPrompt =
+          { done: true, shown: true };
+      }
       shareTextFile(backupName(),
-        JSON.stringify(backupEnvelope(), null, 2), "application/json")
+        JSON.stringify(env, null, 2), "application/json")
         .then(() => {
           resetUnbacked(); /* v86: shared backup counts too */
           say("Backup shared. Keep it somewhere safe.");

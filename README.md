@@ -1992,8 +1992,25 @@ Library live in the household version.
     + Current Verse, Speak, Save, Fruit tags,
     and stamps untouched. No new files; Download
     All stays 126 files, about 25 MB.
-133. GitHub Pages live; test on a real phone
-134. Android wrapper (APK), signed, direct share
+133. First-backup prompt v142 (Dec 25, 2026;
+    Joshua 3:31 AM). One gentle, non-intrusive
+    prompt, once only, after the reader writes
+    their 3rd journal entry or completes a
+    study plan portion — whichever first.
+    Quiet card with Export (.json) and dismiss,
+    never modal, never interrupting typing,
+    saving, or the portion flow. Dismiss or
+    export retires it for good; it rests during
+    guided walks and takes precedence over the
+    five-save nudge and Settings reminder so
+    backup prompts never stack. Existing
+    readers who already exported never see it;
+    those who never did meet it once at their
+    next entry or portion. Kid wording names a
+    grown-up. No new files; Download All stays
+    126 files, about 25 MB.
+134. GitHub Pages live; test on a real phone
+135. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.

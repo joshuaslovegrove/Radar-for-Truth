@@ -1,3 +1,10 @@
+/* Radar for Truth — offline cache, First-backup
+   prompt v142 (Joshua, Dec 25 2026, 3:31 AM:
+   one gentle prompt once only after the 3rd
+   journal entry or a completed plan portion;
+   dismiss/export retires; never stacks with
+   other backup reminders). No new files;
+   Download All stays 126 files, about 25 MB.) */
 /* Radar for Truth — offline cache, Journal
    sentence starters v141 (Joshua, Dec 25 2026,
    3:23 AM: three date-rotating starter chips in
@@ -548,7 +555,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-sentence-starters-v141";
+const CACHE = "radar-first-backup-v142";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
