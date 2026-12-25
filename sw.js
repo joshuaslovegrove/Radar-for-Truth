@@ -1,3 +1,11 @@
+/* Radar for Truth — offline cache, Offline
+   honesty v147 (Joshua, Dec 25 2026, 3:58 AM:
+   kept is not permanent — plain line under
+   Download All, kept-for-now status naming
+   persistent granted vs browser decides,
+   protections together, FAQ/Sources matched,
+   APK copy conditional). No new files;
+   Download All stays 126 files, about 25 MB. */
 /* Radar for Truth — offline cache, Gesenius
    verification v146 (Joshua, Dec 25 2026,
    3:53 AM: 152 high-traffic extracts checked
@@ -581,7 +589,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-gesenius-verification-v146";
+const CACHE = "radar-offline-honesty-v147";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest

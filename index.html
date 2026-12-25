@@ -125,6 +125,18 @@
       <p class="aa-label">Data &amp; backup</p>
       <div class="offline-actions">
         <button id="downloadAllBtn" class="btn primary" type="button">Download All for Offline</button>
+        <!-- Offline honesty v147 (Joshua, Dec 25 2026,
+             3:58 AM): the limit stands where the promise
+             stands — kept files are not permanent. -->
+        <p id="offlineHonesty" class="note offline-honesty">Kept in
+          this browser's storage — not permanent. Browsers (Safari
+          especially) may clear kept files if space runs low or
+          Radar sits unopened for weeks, so re-download before
+          travel. Three protections help: install Radar on your
+          home screen, open it now and then, and export a .json
+          backup below — your journal and place are separate from
+          these offline files, and the backup is the only copy a
+          browser cannot clear.</p>
         <p id="downloadAllStatus" class="note" role="status"></p>
         <!-- Quiet reliability v86 (Joshua, Dec 24 2026,
              2:07 PM): one quiet cache status line, true
@@ -259,16 +271,21 @@
             storage on this device only (see ATTRIBUTION.md in
             the repository). Files are kept once opened, or all
             at once with Download All above, which asks the
-            browser for persistent storage; where the browser
-            decides, it can clear kept files if storage runs
-            low, so re-check before you travel.</li>
+            browser for persistent storage. Kept is not
+            permanent: browsers (Safari especially) may clear
+            kept files if space runs low or Radar sits unopened
+            for weeks, so re-download before travel. Installing
+            Radar on the home screen and opening it now and then
+            help; your journal and place are separate from the
+            offline files, and an exported .json backup is the
+            only copy a browser cannot clear.</li>
         </ul>
         <p class="note">Word dives label certainty and layer, and
           name the count's basis. Root pictures are background
           only — context gives the meaning; debated roots are
           omitted or marked uncertain.</p>
       </div>
-        <p class="aa-version">Radar for Truth — Gesenius verification v146</p>
+        <p class="aa-version">Radar for Truth — Offline honesty v147</p>
       </details>
     </div>
   </div>
@@ -1002,17 +1019,27 @@
       <details class="faq-details">
         <summary>Where is my journal? Could I lose it?</summary>
         <p class="note">On this device, in the browser's storage.
-          Clearing browser data, or switching phones without a
-          backup, can erase it. <strong>Settings → Data &amp;
-          backup → Export (.json)</strong> saves one file that
-          holds everything; Import brings it back.</p>
+          Clearing browser data, switching phones without a
+          backup, or a browser clearing storage when space runs
+          low (Safari especially, or after weeks unopened) can
+          erase it. Your journal and place are separate from the
+          offline files. <strong>Settings → Data &amp; backup →
+          Export (.json)</strong> saves one file that holds
+          everything — the only copy a browser cannot clear;
+          Import brings it back.</p>
       </details>
       <details class="faq-details">
         <summary>How big is the download? Does it work offline?</summary>
         <p class="note">The reader itself is small; chapters cache
           as you read. <strong>Download All for Offline</strong>
-          in Settings keeps the whole app — about 25 MB, best on
-          Wi-Fi — so everything works with no connection.</p>
+          in Settings keeps the whole app for now — about 25 MB,
+          best on Wi-Fi — so everything works with no connection.
+          Kept is not permanent: browsers (Safari especially) may
+          clear kept files if space runs low or Radar sits
+          unopened for weeks, so re-download before travel.
+          Installing Radar on your home screen and opening it now
+          and then help, and an exported .json backup is the only
+          copy a browser cannot clear.</p>
       </details>
       <details class="faq-details">
         <summary>The app refreshed, or looks old</summary>

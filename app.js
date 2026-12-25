@@ -1,3 +1,15 @@
+/* Offline honesty v147 (Joshua, Dec 25 2026,
+   3:58 AM): Download All no longer implies
+   permanent. Plain line under the button:
+   kept in browser storage, browsers (Safari
+   especially) may clear low-space or weeks-
+   unopened, re-download before travel; three
+   protections named together; status says
+   kept for now and names persistent granted
+   vs browser decides; FAQ and Sources tell
+   the same story. APK copy conditional —
+   bundled files are never called evictable.
+   No new files; Download All stays 126. */
 /* Gesenius verification v146 (Joshua, Dec 25
    2026, 3:53 AM): 161 high-traffic extracts
    checked three ways — BDB (1906) senses,
@@ -17397,6 +17409,20 @@ function setupDownloadAll() {
   const btn = $("downloadAllBtn");
   const status = $("downloadAllStatus");
   if (!btn || !status) return;
+  /* Offline honesty v147: the installed APK carries
+     its files bundled in the app — browser eviction
+     wording must never claim those files can be
+     cleared by a browser. */
+  const inApk = !!window.RadarAndroid;
+  const honesty = $("offlineHonesty");
+  if (inApk && honesty) {
+    honesty.textContent = "This installed app copy carries " +
+      "its files bundled with the app, so no download is " +
+      "needed for offline reading. Your journal and place " +
+      "still live only on this device — export a .json " +
+      "backup below now and then; it is the only copy that " +
+      "survives losing the phone.";
+  }
   const files = offlineFileList();
   const total = files.length;
   let running = false;
@@ -17438,29 +17464,33 @@ function setupDownloadAll() {
       } catch (e) {}
     }
     cacheLine.textContent = books >= BOOKMETA.length
-      ? "All 66 books cached offline ✓"
+      ? "All 66 books kept offline for now ✓"
       : books > 0
-        ? books + " of 66 books cached offline — " +
-          "chapters cache automatically as you read"
-        : "Chapters cache automatically as you read";
+        ? books + " of 66 books kept offline for now — " +
+          "chapters are kept automatically as you read"
+        : "Chapters are kept automatically as you read";
   }
   async function paint() {
     if (running) return;
     if (!("caches" in window)) {
       btn.disabled = true;
-      say("Keeping files for offline is not available in " +
-        "this browser copy.");
+      say(inApk
+        ? "Installed app copy — files are bundled with " +
+          "the app; nothing to download."
+        : "Keeping files for offline is not available in " +
+          "this browser copy.");
       paintCacheLine();
       return;
     }
     const kept = await keptCount();
     paintCacheLine();
     if (kept >= total) {
-      btn.textContent = "All downloaded ✓ — tap to re-check";
+      btn.textContent = "All kept for now ✓ — tap to re-check";
       const when = doneDate();
-      say("All downloaded ✓ — the whole app works offline." +
+      say("All " + total + " files kept for now — the whole " +
+        "app works offline." +
         (when ? " Downloaded " + when + "." : "") +
-        " " + total + " of " + total + " files kept.");
+        await persistedNote());
     } else if (kept > 0) {
       btn.textContent = "Download All for Offline";
       say(kept + " of " + total + " files are already kept " +
@@ -17481,6 +17511,18 @@ function setupDownloadAll() {
      plainly in the status; a browser without the API (or one
      that throws) degrades silent — the download itself is
      unchanged either way. */
+  /* Offline honesty v147: name the browser's actual
+     storage decision in the status, not just after a
+     fresh download. */
+  async function persistedNote() {
+    if (inApk) return "";
+    try {
+      if (navigator.storage && navigator.storage.persisted) {
+        return persistNote(await navigator.storage.persisted());
+      }
+    } catch (e) {}
+    return persistNote(null);
+  }
   async function requestPersistentStorage() {
     try {
       if (navigator.storage && navigator.storage.persist) {
@@ -17490,16 +17532,21 @@ function setupDownloadAll() {
     return null;
   }
   function persistNote(granted) {
+    if (inApk) return "";
     if (granted === true) {
-      return " Persistent storage granted — the browser will" +
-        " keep these files under storage pressure.";
+      return " Persistent storage granted — the browser " +
+        "agreed to keep these files under storage pressure, " +
+        "though clearing browser data still removes them.";
     }
     if (granted === false) {
-      return " The browser decides whether to keep these" +
-        " files — it may clear them if storage runs low, so" +
-        " re-check before you travel.";
+      return " Persistent storage not granted — the browser " +
+        "decides whether to keep these files, and may clear " +
+        "them if space runs low or Radar sits unopened for " +
+        "weeks. Re-download before travel.";
     }
-    return "";
+    return " This browser does not say whether storage is " +
+      "persistent, so treat kept files as kept for now — " +
+      "re-download before travel.";
   }
   btn.addEventListener("click", async () => {
     if (running) return;
@@ -17536,17 +17583,18 @@ function setupDownloadAll() {
     btn.disabled = false;
     if (!failed.length) {
       store.set("offlineDownloadedAt", new Date().toISOString());
-      btn.textContent = "All downloaded ✓ — tap to re-check";
-      say("All downloaded ✓ — the whole app works offline. " +
-        "Downloaded " + doneDate() + ". " + total + " of " +
-        total + " files kept." + persistNote(persistGranted));
+      btn.textContent = "All kept for now ✓ — tap to re-check";
+      say("All " + total + " files kept for now — the whole " +
+        "app works offline. Downloaded " + doneDate() + "." +
+        persistNote(persistGranted));
     } else {
       btn.textContent = "Try again — Download All for Offline";
       say("Not finished: " + failed.length + " of " + total +
         " files did not download (" + failed.slice(0, 3).join(", ") +
         (failed.length > 3 ? ", and more" : "") +
         "). Check the connection and tap Try again — files " +
-        "already kept stay kept." + persistNote(persistGranted));
+        "already kept stay kept for now." +
+        persistNote(persistGranted));
     }
   });
   paint();

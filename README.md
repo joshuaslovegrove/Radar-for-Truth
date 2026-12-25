@@ -2091,8 +2091,26 @@ Library live in the household version.
     no blanket upgrade. Cross-check basis,
     not original-scan proofread. No new
     files; Download All stays 126 files.
-138. GitHub Pages live; test on a real phone
-139. Android wrapper (APK), signed, direct share
+138. Offline honesty v147 (Dec 25, 2026;
+    Joshua 3:58 AM). Download All no longer
+    implies permanent: a plain line under the
+    button says kept files live in browser
+    storage and browsers (Safari especially)
+    may clear them if space runs low or Radar
+    sits unopened for weeks — re-download
+    before travel. Three protections named
+    together (install on home screen, open now
+    and then, export .json backup — journal and
+    place separate from offline files, backup
+    the only copy a browser cannot clear).
+    Status says kept for now and names
+    persistent storage granted vs browser
+    decides; FAQ and Sources tell the same
+    story. Installed APK copy conditional —
+    bundled files never called evictable. No
+    new files; Download All stays 126 files.
+139. GitHub Pages live; test on a real phone
+140. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.
