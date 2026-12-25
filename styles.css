@@ -2434,6 +2434,10 @@ html[data-easy="on"] .panel .drawer-head{min-height:60px}
   padding:6px 2px 2px;
 }
 .seed-garden{margin-top:18px}
+/* Studies above garden v123: garden pill centered
+   below the cards; body breathes when open. */
+.seed-garden .seed-pill-row{margin-top:0}
+.seed-garden-body{margin-top:10px}
 .seed-garden-head{margin:0 0 4px; font-size:1.15em}
 .seed-garden-note,.seed-garden-empty{margin:0 0 8px}
 .seed-garden-stage{

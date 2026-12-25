@@ -1,3 +1,12 @@
+/* Studies above garden v123 (Joshua, Dec 24 2026,
+   11:06 PM: "Put studies above garden. I have to
+   scroll to find them"). The four study cards stand
+   first on Study; the seed garden rests below them
+   behind a centered collapsing pill with an honest
+   seed count, closed fresh, state remembered.
+   Continue / hinge / saved quiet lines keep their
+   most-used order above the cards. No new files;
+   Download All stays 126 files, about 25 MB. */
 /* ? lesson, gentle v122 (Joshua, Dec 24 2026,
    10:48 PM: first ? tap, pressed don't show
    again, all disappeared before learning the
@@ -7077,10 +7086,18 @@ function paintSeedGarden() {
     .filter(([, r]) => r && typeof r === "object" &&
       typeof r.label === "string");
   box.innerHTML = "";
-  const head = document.createElement("h3");
-  head.className = "seed-garden-head";
-  head.textContent = "Your garden";
-  box.appendChild(head);
+  /* Studies above garden v123: the garden folds
+     behind its own centered seed pill below the
+     study cards — closed fresh, state remembered,
+     honest count in the label. */
+  const pillLabel = "Your garden" + (entries.length
+    ? " · " + entries.length +
+      (entries.length === 1 ? " seed" : " seeds")
+    : "");
+  const gardenPill = seedPill(box, "garden",
+    "\u25cf", pillLabel, {});
+  const gbody = gardenPill.body;
+  gbody.classList.add("seed-garden-body");
   if (!entries.length) {
     const p = document.createElement("p");
     p.className = "note seed-garden-empty";
@@ -7091,7 +7108,7 @@ function paintSeedGarden() {
         "planted here. Come back, branch, save, or " +
         "note, and it grows — seeds never die, and " +
         "nothing is owed.";
-    box.appendChild(p);
+    gbody.appendChild(p);
     return;
   }
   const note = document.createElement("p");
@@ -7099,7 +7116,7 @@ function paintSeedGarden() {
   note.textContent = entries.length +
     (entries.length === 1 ? " seed planted" : " seeds planted") +
     " · tap one to dig again. Seeds never die.";
-  box.appendChild(note);
+  gbody.appendChild(note);
   SEED_STAGES.forEach(stage => {
     const group = entries
       .filter(([, r]) => seedStage(r) === stage.key)
@@ -7112,7 +7129,7 @@ function paintSeedGarden() {
     label.textContent = stage.glyph + " " +
       (diveMode === "kid" ? stage.kid : stage.label) +
       " (" + group.length + ")";
-    box.appendChild(label);
+    gbody.appendChild(label);
     const row = document.createElement("div");
     row.className = "ref-list pill-wrap seed-garden-row";
     group.slice(0, 12).forEach(([key, rec]) => {
@@ -7139,7 +7156,7 @@ function paintSeedGarden() {
         " more growing quietly";
       row.appendChild(more);
     }
-    box.appendChild(row);
+    gbody.appendChild(row);
   });
 }
 function openStudy(node, origin, returnAction, mark) {
@@ -9019,13 +9036,15 @@ const PANEL_EXPLAINERS = {
       "back another day and it sprouts. Save it or " +
       "write a note and it roots. Seeds never die, " +
       "even if you are away a long time. Your " +
-      "garden is on the Study page.",
+      "garden is on the Study page, below the " +
+      "study cards — tap its pill to open it.",
     light: "Every dive plants a seed on this device. " +
       "Returning another day or branching sprouts " +
       "it; saving or noting roots it; saved and " +
       "noted fruits. Seeds never die and no streak " +
       "is kept — time away costs nothing. Your " +
-      "garden stands on Study, and seeds ride the " +
+      "garden stands on Study below the study " +
+      "cards, behind its pill, and seeds ride the " +
       "backup like everything else.",
     heavy: "Seed state per word (radar.seeds, " +
       "backup-carried): planted date, distinct " +
@@ -14402,7 +14421,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-question-lesson-v122";
+const OFFLINE_CACHE = "radar-studies-above-garden-v123";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

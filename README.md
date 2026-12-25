@@ -1763,8 +1763,19 @@ Library live in the household version.
     hidden get one quiet restore whisper. Per-?
     state rides the backup. No new files;
     Download All stays 126 files, about 25 MB.
-114. GitHub Pages live; test on a real phone
-115. Android wrapper (APK), signed, direct share
+114. Studies above garden v123 (Dec 24, 2026;
+    Joshua 11:06 PM: "Put studies above garden.
+    I have to scroll to find them"). The four
+    study cards stand first on Study, most-used
+    order; the seed garden rests below them
+    behind a centered collapsing pill with an
+    honest seed count, closed fresh, state
+    remembered. Continue / hinge / saved quiet
+    lines keep their order above the cards.
+    No new files; Download All stays 126 files,
+    about 25 MB.
+115. GitHub Pages live; test on a real phone
+116. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.
