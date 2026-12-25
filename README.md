@@ -1865,8 +1865,18 @@ Library live in the household version.
     verified close/reopen/save-clear. No new
     files; Download All stays 126 files, about
     25 MB.
-124. GitHub Pages live; test on a real phone
-125. Android wrapper (APK), signed, direct share
+124. Welcome pulse v133 (Dec 25, 2026; Joshua
+    2:24 AM). First-time prompt, two doors: word
+    half soft-pulses "created" in Genesis 1:1
+    (outline + weight, three pulses then resting
+    outline, steady under reduced motion), Seed
+    Walk half starts the Light walk. Tapping
+    created, the walk, or dismiss retires it;
+    off Genesis 1 the jump keeps a Back road to
+    the exact place. No new files; Download All
+    stays 126 files, about 25 MB.
+125. GitHub Pages live; test on a real phone
+126. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.

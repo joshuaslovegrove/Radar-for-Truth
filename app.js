@@ -1,3 +1,16 @@
+/* Welcome pulse v133 (Joshua, Dec 25 2026,
+   2:24 AM): first-time prompt — "Tap any word to
+   see its Hebrew/Greek root — or take a quick
+   Seed Walk" — two doors: the word half soft-
+   pulses "created" in Genesis 1:1 (outline +
+   weight, 3 pulses then a quiet resting outline,
+   steady under reduced motion), the Seed Walk
+   half starts the Light walk. Tapping created,
+   starting the walk, or the dismiss retires the
+   prompt for good (hints.read); off Genesis 1
+   the word door jumps there with a Back road to
+   the exact place left. No new files; Download
+   All stays 126 files, about 25 MB. */
 /* Fruit tags v132 (Joshua, Dec 25 2026,
    1:40 AM): Deep Dive Panel stage 4 — quick-tag
    chips (Key Word, Question, Doctrine) above the
@@ -1770,7 +1783,7 @@ const els = {};
  "checkinLines","checkinIntro","journalModeNote","journalModeCheckin",
  "journalTextLabel","journalSave","studyDashboard","studySubHead",
  "studySubTitle","studyBackBtn",
- "checkinBridgeBtn","checkinReturnLink","journalFilterClear","readWhisper","readWhisperDismiss","walkCoach","walkCoachText","walkCoachAction","walkExit","walkStart",
+ "checkinBridgeBtn","checkinReturnLink","journalFilterClear","readWhisper","readWhisperDismiss","readWhisperWord","readWhisperWalk","walkCoach","walkCoachText","walkCoachAction","walkExit","walkStart",
  "foundationsList","foundationsDetail","lemmaBody","topicsList",
  "journalFilter","journalFilterStatus","chapterNote","chapterNoteLabel",
  "chapterNoteText","chapterNoteSave","chapterNoteStatus","chapterNoteRef",
@@ -1801,10 +1814,106 @@ function cmpRef(a, b) { return a[0] - b[0] || a[1] - b[1] || a[2] - b[2]; }
 function paintReadWhisper() {
   if (!els.readWhisper) return;
   const readVisible = !$("view-read").classList.contains("hidden");
-  els.readWhisper.classList.toggle("hidden", !!hints.read || !readVisible);
+  /* Welcome pulse v133: the prompt rests while a
+     guided walk runs — coach and pulse never fight. */
+  els.readWhisper.classList.toggle("hidden",
+    !!hints.read || !readVisible || !!walk);
+}
+/* Welcome pulse v133: soft pulse on "created" —
+   outline + weight, never color alone. Three
+   gentle pulses (CSS), then the class rests as a
+   quiet outline until the word is tapped or the
+   prompt dismissed. Reduced motion: steady
+   outline, no pulse. Re-renders (traced layer
+   arriving) re-apply with a negative animation
+   delay so the pulse never restarts past three. */
+let welcomePulseAt = 0;
+const WELCOME_PULSE_MS = 2700;
+function clearWelcomePulse() {
+  welcomePulseAt = 0;
+  document.querySelectorAll(".word.welcome-pulse")
+    .forEach(el => {
+      el.classList.remove("welcome-pulse");
+      el.style.animationDelay = "";
+    });
+}
+function applyWelcomePulse() {
+  if (!welcomePulseAt || hints.read || walk) return;
+  if (bookIdx !== 0 || chapter !== 1) return;
+  const word = [...els.verses.querySelectorAll(
+    '.verse[data-verse="1"] .word')]
+    .find(el => el.textContent === "created");
+  if (!word || word.classList.contains("welcome-pulse")) return;
+  const elapsed = Date.now() - welcomePulseAt;
+  if (!reducedMotion() && elapsed < WELCOME_PULSE_MS) {
+    word.style.animationDelay = (-elapsed) + "ms";
+  } else {
+    word.style.animationDelay = "";
+  }
+  word.classList.add("welcome-pulse");
+}
+function pulseCreated() {
+  if (hints.read || walk) return;
+  welcomePulseAt = Date.now();
+  document.querySelectorAll(".word.welcome-pulse")
+    .forEach(el => {
+      el.classList.remove("welcome-pulse");
+      el.style.animationDelay = "";
+    });
+  /* Genesis may still be loading on a slow first
+     visit — wait for the word, honestly bounded,
+     and only while the reader stands in Genesis 1
+     with the prompt still up. */
+  let tries = 0;
+  const tryPulse = () => {
+    if (!welcomePulseAt || hints.read || walk) return;
+    if (bookIdx !== 0 || chapter !== 1) return;
+    applyWelcomePulse();
+    const word = els.verses.querySelector(".word.welcome-pulse");
+    if (word) {
+      if (word.scrollIntoView) {
+        try { word.scrollIntoView({ block: "center", behavior: "auto" }); }
+        catch (e) { word.scrollIntoView(); }
+      }
+      return;
+    }
+    if (++tries < 60) setTimeout(tryPulse, 200);
+  };
+  tryPulse();
+}
+if (els.readWhisperWord) {
+  els.readWhisperWord.addEventListener("click", () => {
+    if (hints.read || walk) return;
+    if (bookIdx !== 0 || chapter !== 1) {
+      /* Exact place kept: Back road names where the
+         reader stood and restores scroll too. */
+      const saved = { bookIdx, chapter, anchorVerse };
+      const label = "your place — " +
+        BOOKMETA[saved.bookIdx].name + " " + saved.chapter +
+        ":" + saved.anchorVerse;
+      goTo(0, 1, 1, {});
+      setReturn(label, withScrollRestore(() => {
+        clearWelcomePulse();
+        goTo(saved.bookIdx, saved.chapter, saved.anchorVerse, {});
+      }));
+    } else {
+      showView("read");
+    }
+    pulseCreated();
+  });
+}
+if (els.readWhisperWalk) {
+  els.readWhisperWalk.addEventListener("click", () => {
+    clearWelcomePulse();
+    dismissHint("read");
+    startWalk("light");
+  });
 }
 if (els.readWhisperDismiss) {
-  els.readWhisperDismiss.addEventListener("click", () => dismissHint("read"));
+  els.readWhisperDismiss.addEventListener("click", () => {
+    clearWelcomePulse();
+    dismissHint("read");
+  });
 }
 function applyTheme() {
   document.documentElement.dataset.theme = theme;
@@ -4136,6 +4245,13 @@ function renderChapter() {
              pages, chapters — is never blocked. */
           if (typeof kidHuntTap === "function" &&
               kidHuntTap(part, v, b)) return;
+          /* Welcome pulse v133: tapping "created"
+             itself retires the first-time prompt. */
+          if (bookIdx === 0 && chapter === 1 && v === 1 &&
+              part === "created" && !hints.read) {
+            clearWelcomePulse();
+            dismissHint("read");
+          }
           anchorVerse = v; savePlace();
           const all = [...els.verses.querySelectorAll(
             '.verse[data-verse="' + v + '"] .word')];
@@ -4274,6 +4390,7 @@ function renderChapter() {
      not wipe the tapped verse/word mark under an open sheet. */
   if (typeof applySheetMark === "function") applySheetMark();
   if (typeof applyWalkTarget === "function") applyWalkTarget();
+  if (typeof applyWelcomePulse === "function") applyWelcomePulse();
   if (typeof applyListenMark === "function") applyListenMark();
   if (typeof applyBookmarkMarks === "function") applyBookmarkMarks();
 }
@@ -15329,7 +15446,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-fruit-tags-v132";
+const OFFLINE_CACHE = "radar-welcome-pulse-v133";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
