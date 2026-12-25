@@ -1,3 +1,11 @@
+/* How to Use tighten v113 (Joshua, Dec 24 2026,
+   8:51 PM screenshot: "Can the How to use spacing
+   be tightened and smaller pills"). Compact shared
+   Settings/Help pills (honest 48px targets), labels
+   and notes closer, How to Use spacing ladder
+   tightened in styles.css; order, copy, and state
+   untouched, Easy reading room kept. No new files;
+   Download All stays 126 files, about 25 MB. */
 /* ? smaller, all left v112 (Joshua, Dec 24 2026,
    8:39 PM screenshot: "Make ? Smaller circle.
    All on left"). Every ? explainer now stands at
@@ -13746,7 +13754,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-question-left-v112";
+const OFFLINE_CACHE = "radar-howto-tighten-v113";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

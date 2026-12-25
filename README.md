@@ -1626,8 +1626,20 @@ Library live in the household version.
     Settings / Help show them again anytime, and
     guided walks always show them. No new files;
     Download All stays 126 files, about 25 MB.
-104. GitHub Pages live; test on a real phone
-105. Android wrapper (APK), signed, direct share
+104. How to Use tighten v113 (Dec 24, 2026; Joshua
+    8:51 PM screenshot: "Can the How to use spacing
+    be tightened and smaller pills"). The shared
+    Settings/Help switch pills are compact — honest
+    48px targets, pill shape, less padding — labels
+    and notes sit closer to their controls, and the
+    How to Use page (walk card, Quick reference,
+    Common questions) tightens its spacing ladder.
+    Order, copy, and state untouched; Easy reading
+    still grows pills and notes back for older eyes
+    and hands. No new files; Download All stays 126
+    files, about 25 MB.
+105. GitHub Pages live; test on a real phone
+106. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.

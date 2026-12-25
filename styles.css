@@ -2677,3 +2677,75 @@ html[data-questions="off"] body.walk-on .micro-tip-wrap{
 .micro-tip-hide:focus-visible{
   outline:4px solid var(--accent); outline-offset:2px;
 }
+
+/* How to Use tighten v113 (Joshua, Dec 24 2026,
+   8:51 PM screenshot: "Can the How to use spacing
+   be tightened and smaller pills"). The three
+   switch groups stood as tall pills with wide
+   gaps and a long scroll beneath. Now the shared
+   Settings/Help pills are compact — honest 48px
+   targets, pill shape, less padding — labels and
+   notes sit closer to their controls, and the
+   whole How to Use page (walk card, Quick
+   reference, Common questions) tightens its
+   spacing ladder. Order, copy, and state are
+   untouched. Easy reading still grows everything
+   back (64px pills, roomier notes) for older
+   eyes and hands — tightening never takes that
+   away. */
+.aa-label{margin:12px 0 4px; line-height:1.35}
+.settings-details .aa-label{margin:10px 0 4px}
+.aa-note{margin:4px 0 0; line-height:1.45}
+.aa-row{gap:6px}
+.aa-half,.aa-third{
+  min-height:48px; padding:6px 10px;
+  border-radius:999px; line-height:1.25;
+}
+.aa-third{padding:6px 6px}
+.aa-full{
+  min-height:48px; padding:6px 14px;
+  border-radius:999px; line-height:1.3;
+}
+.aa-popover{padding:12px}
+.aa-head{margin-bottom:2px}
+.aa-close{min-height:48px; padding:6px 12px; border-radius:999px}
+.settings-details{margin-top:8px}
+.settings-details > summary{
+  min-height:48px; padding:8px 14px; border-radius:999px;
+}
+.aa-settings{margin-top:12px}
+.sources-details,.install-steps-details{margin-top:10px}
+.sources-details > summary,.install-steps-details > summary{
+  min-height:48px; padding:8px 14px;
+}
+#view-howto{padding:12px}
+.howto{padding:12px; margin-bottom:8px}
+.howto h2{margin:0 0 2px; line-height:1.25}
+.howto > .aa-label:first-of-type{margin-top:8px}
+.howto h3{margin:14px 0 4px; line-height:1.3}
+.howto h4{margin:12px 0 4px}
+.howto .walk-card{padding:12px; margin:10px 0 4px}
+.howto .walk-card h3{margin:2px 0 4px}
+.howto .walk-card .try-line{margin:0 0 8px; line-height:1.45}
+.howto .try-btn{min-height:48px; padding:8px 14px; border-radius:999px}
+.howto .walk-other-label{margin:10px 0 6px; padding-top:10px}
+.howto .walk-other{gap:6px}
+.howto .walk-other .btn{
+  min-height:48px; padding:8px 12px; border-radius:999px;
+}
+.howto .quick-reference{margin:4px 0 2px; line-height:1.5}
+.howto .quick-reference li{margin-bottom:6px}
+.howto .faq-details{margin-top:8px}
+.howto .faq-details > summary{
+  min-height:48px; padding:8px 12px; line-height:1.35;
+}
+.howto .faq-details .note{margin:6px 2px 2px; line-height:1.5}
+/* Easy reading keeps its room: bigger pills and
+   notes stand exactly as v96/v97 set them. */
+html[data-easy="on"] .aa-half,html[data-easy="on"] .aa-full,
+html[data-easy="on"] .aa-third{min-height:64px}
+html[data-easy="on"] .aa-row{gap:14px}
+html[data-easy="on"] .aa-note{line-height:1.6}
+html[data-easy="on"] .howto .try-btn,
+html[data-easy="on"] .howto .walk-other .btn,
+html[data-easy="on"] .howto .faq-details > summary{min-height:60px}
