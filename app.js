@@ -1,3 +1,6 @@
+/* Coverage notes v178 (Joshua, Dec 25 2026,
+   7:00 AM): untagged passages labeled in Read
+   and Strong's header. */
 /* Guide search v177 (Joshua, Dec 25 2026,
    7:00 AM): filter + anchor chips in Guide. */
 /* Deep links v176 (Joshua, Dec 25 2026,
@@ -6578,6 +6581,24 @@ function renderContext() {
 }
 
 /* ---------- reader ---------- */
+/* Coverage notes v178 (Joshua, Dec 25 2026,
+   7:00 AM): the three untagged passages name
+   themselves where they stand in Read, and
+   Strong's results carry the exact exclusion
+   line in the header — no FAQ dependence. */
+function untaggedPassageHere() {
+  const name = BOOKMETA[bookIdx].name;
+  if (name === "Mark" && chapter === 16) {
+    return "Mark 16:9\u201320";
+  }
+  if (name === "John" && (chapter === 7 || chapter === 8)) {
+    return "John 7:53\u20138:11";
+  }
+  if (name === "2 Corinthians" && chapter === 13) {
+    return "2 Cor 13:14";
+  }
+  return "";
+}
 function renderChapter() {
   const meta = BOOKMETA[bookIdx];
   const data = validBookData(meta);
@@ -6592,6 +6613,20 @@ function renderChapter() {
     : lexiconFailed[meta.testament]
       ? "The traced layer did not load, so deep dives are paused. Reading still works — tap the book/chapter pill above to choose."
       : "Loading the traced layer for the " + (meta.testament === "OT" ? "Old" : "New") + " Testament… reading works meanwhile.";
+  const untaggedHere = untaggedPassageHere();
+  if (untaggedHere) {
+    const noteText = diveMode === "kid"
+      ? "Words in " + untaggedHere + " have no root " +
+        "tags yet, so we do not guess. The Bible " +
+        "words stand exact."
+      : "Tracing note: " + untaggedHere + " carries " +
+        "no word tags in the matching Radar uses, " +
+        "so words here show no root \u2014 nothing is " +
+        "guessed. The BSB text stands exact.";
+    els.bookNote.textContent = els.bookNote.textContent
+      ? els.bookNote.textContent + " " + noteText
+      : noteText;
+  }
   renderContext();
   els.verses.innerHTML = "";
   if (!data) {
@@ -16466,6 +16501,16 @@ function renderLemma(num, entry, hint) {
       "Gloss there: " + verses[0].glosses.join(" · ") + "."));
     facts.appendChild(first);
   }
+  if (!hebrew) {
+    const excluded = document.createElement("p");
+    excluded.className = "note lemma-untagged-note";
+    excluded.textContent =
+      "Occurrences in Mark 16:9-20, John 7:53-8:11, " +
+      "and 2 Cor 13:14 are not included. Those " +
+      "passages carry no tags in the word matching, " +
+      "so they are left out, never guessed.";
+    facts.appendChild(excluded);
+  }
   const glossCounts = {};
   occRefs.forEach(o => { glossCounts[o.gloss] = (glossCounts[o.gloss] || 0) + 1; });
   const spread = Object.entries(glossCounts).sort((a, b) => b[1] - a[1]);
@@ -19762,7 +19807,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-guide-search-v177";
+const OFFLINE_CACHE = "radar-coverage-notes-v178";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

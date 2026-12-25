@@ -1,3 +1,4 @@
+/* Coverage notes v178. No new files; 126. */
 /* Guide search v177. No new files; 126. */
 /* Deep links v176: verse/word URLs.
    No new files; 126 stay. */
@@ -705,7 +706,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-guide-search-v177";
+const CACHE = "radar-coverage-notes-v178";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest

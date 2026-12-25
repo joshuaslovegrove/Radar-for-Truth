@@ -2534,8 +2534,20 @@ Library live in the household version.
     conflict; keyboard and screen-reader
     sane, Easy targets. No new files;
     Download All stays 126.
-168. GitHub Pages live; test on a real phone
-169. Android wrapper (APK), signed, direct share
+168. Coverage notes v178 (Dec 25, 2026;
+    Joshua, 7:00 AM). Tracing coverage
+    where it matters: Mark 16, John 7-8,
+    and 2 Corinthians 13 carry a small
+    note in Read naming the untagged
+    passage, plain why, Kid simple; the
+    Strong's results header carries the
+    exact line "Occurrences in Mark
+    16:9-20, John 7:53-8:11, and 2 Cor
+    13:14 are not included." No FAQ
+    dependence. No new files; Download
+    All stays 126.
+169. GitHub Pages live; test on a real phone
+170. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.
