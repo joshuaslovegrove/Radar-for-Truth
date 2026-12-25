@@ -1,3 +1,12 @@
+/* Plain-first labels v157 (Joshua, Dec 25 2026,
+   5:00 AM): plain words lead, metaphor second —
+   Word/Seed, Root — original word, Branch —
+   related verses, Fruit — save & note, Saved
+   words — your garden with true stage glosses,
+   Saved path for Trail. Aria literal first.
+   Kid Seed/First/Story/Tell kept. Walks/Help/?
+   matched, steps exact. No new files; Download
+   All stays 126 files. */
 /* Honesty declutter v156 (Joshua, Dec 25 2026,
    4:54 AM): layer the truth — one quiet line at
    the point of use, the why folded one tap
@@ -2248,13 +2257,12 @@ function classroomNoteDive() {
   saveClassroom();
 }
 const CLASSROOM_HINTS = {
-  root: "Original Hebrew or Greek meaning and " +
-    "how often it appears in Scripture.",
-  branch: "Related words and Scripture " +
-    "Threads\u2014tap any cross-reference to peek " +
-    "at surrounding verses.",
-  fruit: "Save this word, add a Fruit tag, or " +
-    "write a note\u2014it grows in your Garden " +
+  root: "Original word: Hebrew or Greek meaning " +
+    "and how often it appears in Scripture.",
+  branch: "Related verses: tap any cross-reference " +
+    "to peek at surrounding verses.",
+  fruit: "Save & note: save this word, add a tag, " +
+    "or write a note — it grows in Saved words " +
     "under Study."
 };
 /* Section hint v134: first expansion only, one
@@ -2336,8 +2344,9 @@ function buildClassroomBanner() {
   text.className = "classroom-banner-text";
   text.textContent = "Welcome to your Word Panel. " +
     "Everything starts folded so you only open " +
-    "what you need. Tap Root to see the original " +
-    "language, or tap any ? to learn what a " +
+    "what you need. Tap Root — original word to " +
+    "see the original language, or tap any ? to " +
+    "learn what a " +
     "section does.";
   const actions = document.createElement("div");
   actions.className = "classroom-banner-actions";
@@ -2429,8 +2438,8 @@ function classroomRefreshLockedSeeds() {
       btn.className = "btn classroom-opened-seed " +
         "classroom-opened-" + kind;
       btn.textContent = (kind === "branch"
-        ? "\u25b2 Branch — Scripture Threads"
-        : "\u25ce Fruit — question & note") +
+        ? "\u25b2 Related verses — Branch"
+        : "\u25ce Save & note — Fruit") +
         " — opened, tap to open it here";
       btn.addEventListener("click", () => {
         classroomRerenderPanel();
@@ -2456,7 +2465,8 @@ function buildClassroomHeavyOffer() {
   const text = document.createElement("p");
   text.className = "classroom-banner-text";
   text.textContent = "Heavy depth is open — you " +
-    "explored Branch and Fruit. Senses, threads, " +
+    "explored Related verses and Save & note. " +
+    "Senses, threads, " +
     "and labeled sources stand together there. " +
     "Try it when you are ready, or stay in Light; " +
     "switch anytime in Settings.";
@@ -2573,20 +2583,20 @@ function buildLockedSeed(kind) {
   const head = document.createElement("span");
   head.className = "seed-pill locked-seed-head";
   head.textContent = kind === "branch"
-    ? "\u25b2 Branch — Scripture Threads"
-    : "\u25ce Fruit — question & note";
+    ? "\u25b2 Related verses — Branch (locked)"
+    : "\u25ce Save & note — Fruit (locked)";
   row.appendChild(head);
   appendExplainer(row,
     kind === "branch" ? "threads" : "question",
     kind === "branch"
-      ? "What Scripture Threads is and how it works"
-      : "What Fruit — question & note is and how it works");
+      ? "What Related verses (Branch) is and how it works"
+      : "What Save & note (Fruit) is and how it works");
   const line = document.createElement("p");
   line.className = "locked-seed-line";
   line.textContent = kind === "branch"
-    ? "A locked seed. It opens when you tap Root " +
-      "and look around."
-    : "A locked seed. It opens when you peek at a " +
+    ? "Locked for now. It opens when you tap " +
+      "Root — original word and look around."
+    : "Locked for now. It opens when you peek at a " +
       "cross-reference, save a word, or write a note.";
   const openBtn = document.createElement("button");
   openBtn.type = "button";
@@ -4050,7 +4060,8 @@ function makeDrawer(parent, layer, label, legacyLayers, explainerKey) {
          Branch expanded -> explored toward Heavy. */
       if (layer === "meaning") {
         classroomUnlock("branch",
-          "\u25b2 Branch opened — you tapped Root " +
+          "\u25b2 Related verses opened — Branch: " +
+          "you tapped Root " +
           "and looked around.");
       } else {
         classroomExplored("branch");
@@ -4417,23 +4428,23 @@ const WALK_DEFS = {
     }
   },
   light: {
-    title: "Seed Walk — Plant, Root, Branch, Fruit",
-    desc: "Tap <strong>created</strong> in Genesis 1:1 to " +
-      "plant a seed. The panel opens full screen, verse " +
-      "pinned at the top — <strong>◎ On your radar</strong> " +
-      "— then tap <strong>Root</strong>, tap " +
-      "<strong>Branch</strong>, and " +
-      "<strong>Save to Journal</strong>. Exit anytime; " +
-      "your place is restored.",
+    title: "Word Walk — Word, Original Word, Related Verses, Save",
+    desc: "Tap <strong>created</strong> in Genesis 1:1. " +
+      "The panel opens full screen, verse pinned at " +
+      "the top — <strong>◎ On your radar</strong> — " +
+      "then tap <strong>Root — original word</strong>, " +
+      "tap <strong>Branch — related verses</strong>, " +
+      "and <strong>Save to Journal</strong>. Exit " +
+      "anytime; your place is restored.",
     start: "Start the Light walk",
     total: 4,
     place: [0, 1, 1],
     steps: {
-      1: "Step 1 of 4 — Plant a seed: tap “created” in Genesis 1:1. The panel opens full screen, the verse pinned at the top — ◎ On your radar, your word marked.",
-      2: "Step 2 of 4 — Tap Root in the path up top. It opens Root & Lexicon, where the word came from. Any ? explains its part in place.",
-      3: "Step 3 of 4 — Tap Branch in the path up top. It opens Scripture Threads, where the word travels.",
-      4: "Step 4 of 4 — Tap Save to Journal, pinned at the foot of the panel. Saving roots your seed in the garden on Study.",
-      5: "Walk complete ✓ Plant, root, branch, fruit. Your ✓ Completed badge stands in How to Use. Swipe the panel left or right to step word to word; Close returns you to your exact place in reading."
+      1: "Step 1 of 4 — Tap “created” in Genesis 1:1. The panel opens full screen, the verse pinned at the top — ◎ On your radar, your word marked.",
+      2: "Step 2 of 4 — Tap Root — original word in the path up top. It opens the original-word drawer, where the word came from. Any ? explains its part in place.",
+      3: "Step 3 of 4 — Tap Branch — related verses in the path up top. It opens related verses, where the word travels.",
+      4: "Step 4 of 4 — Tap Save to Journal, pinned at the foot of the panel. Saving keeps this word in Saved words on Study.",
+      5: "Walk complete ✓ Word, original word, related verses, save. Your ✓ Completed badge stands in How to Use. Swipe the panel left or right to step word to word; Close returns you to your exact place in reading."
     }
   },
   heavy: {
@@ -6113,7 +6124,7 @@ function saveCaptureNote(rawText, stampLine, contextRef) {
   /* Starter unlock v135: a written note opens
      Fruit and counts as Fruit explored. */
   classroomUnlock("fruit",
-    "\u25ce Fruit opened — you wrote a note.",
+    "\u25ce Save & note opened — Fruit: you wrote a note.",
     { exploredFruit: true, deferRender: true });
   return true;
 }
@@ -7261,7 +7272,7 @@ function togglePeek(host, r, endV, openFn) {
      reader just opened is never disturbed. */
   classroomExplored("branch");
   classroomUnlock("fruit",
-    "\u25ce Fruit opened — you peeked at a " +
+    "\u25ce Save & note opened — Fruit: you peeked at a " +
     "cross-reference.", { deferRender: true });
 }
 
@@ -7523,7 +7534,7 @@ function paintJournalRecall(allEntries) {
     }
   } else if (Array.isArray(entry.trails) &&
       entry.trails.length) {
-    snippet = "Study trail: " +
+    snippet = "Saved path: " +
       (entry.trails[0].name || "Saved trail");
   }
   const btn = document.createElement("button");
@@ -7582,7 +7593,7 @@ function savedWordReturns() {
             !trail.steps.length) return;
         const last = trail.steps[trail.steps.length - 1];
         out.push({ kind: "trail", trail, date: entry.date || "",
-          label: trail.name || last.label || "Saved trail",
+          label: trail.name || last.label || "Saved path",
           word: last.label || last.word || "",
           strongs: (last.strongs || []).join(", ") });
       });
@@ -7616,7 +7627,7 @@ function paintSavedReturn() {
   if (!item) return;
   const when = item.date ? " · " + item.date : "";
   btn.textContent = item.kind === "trail"
-    ? "A trail you saved" + when + ": " + item.label + " →"
+    ? "A saved path" + when + ": " + item.label + " →"
     : "A word you saved" + when + ": " + item.word +
       (item.strongs ? " (" + item.strongs + ")" : "") +
       (item.plain ? " — " + item.plain : "") + " →";
@@ -7724,7 +7735,7 @@ function paintStudyNext() {
   if (saved) {
     const when = saved.date ? " \u00b7 " + saved.date : "";
     const text = saved.kind === "trail"
-      ? "A trail you saved" + when + ": " + saved.label
+      ? "A saved path" + when + ": " + saved.label
       : "A word you saved" + when + ": " + saved.word +
         (saved.strongs ? " (" + saved.strongs + ")" : "") +
         (saved.plain ? " — " + saved.plain : "");
@@ -9040,14 +9051,21 @@ let sheetView = "read"; /* view the sheet opened over (v32) */
    The garden stands quiet on Study; tapping a seed
    reopens its dive. */
 const SEED_STAGES = [
-  { key: "fruiting", glyph: "\u25ce", label: "Fruiting",
-    kid: "Fruit — saved and noted" },
-  { key: "rooted", glyph: "\u25bc", label: "Rooted",
-    kid: "Rooted — kept in your journal" },
-  { key: "sprout", glyph: "\u25d0", label: "Sprout",
-    kid: "Sprouting — you came back" },
-  { key: "seed", glyph: "\u25cf", label: "Seed",
-    kid: "Seed — just planted" }
+  { key: "fruiting", glyph: "\u25ce",
+    label: "Saved + noted — Fruiting",
+    plain: "saved and noted",
+    kid: "Saved and noted — Fruit" },
+  { key: "rooted", glyph: "\u25bc",
+    label: "Saved or noted — Rooted",
+    plain: "saved or noted",
+    kid: "Kept in your journal — Rooted" },
+  { key: "sprout", glyph: "\u25d0",
+    label: "Came back — Sprout",
+    plain: "came back",
+    kid: "You came back — Sprouting" },
+  { key: "seed", glyph: "\u25cf",
+    label: "New — Seed", plain: "new",
+    kid: "Just planted — Seed" }
 ];
 function seedStore() {
   const s = store.get("seeds", {});
@@ -9115,10 +9133,10 @@ function seedLineText(rec) {
       "Time away costs nothing — come back anytime.";
   }
   const words = {
-    seed: "Seed planted — dig, branch, or save and it grows.",
-    sprout: "Sprout — you came back to this word.",
-    rooted: "Rooted — kept in your journal.",
-    fruiting: "Fruiting — saved, noted, and growing."
+    seed: "New word — Seed. Dig, follow related verses, or save and it grows.",
+    sprout: "Came back — Sprout. You returned to this word.",
+    rooted: "Saved or noted — Rooted. Kept in your journal.",
+    fruiting: "Saved and noted — Fruiting, and growing."
   };
   return meta.glyph + " " + words[stage] +
     " Time away costs nothing; nothing is owed.";
@@ -9173,7 +9191,7 @@ function buildSeedLine(node) {
   text.textContent = seedLineText(rec);
   line.appendChild(text);
   appendExplainer(line, "seed",
-    "How seeds grow in Radar");
+    "How saved words grow — the seed picture");
   return line;
 }
 /* Study growth v137: honest progress on each
@@ -9229,24 +9247,22 @@ function paintGardenPreview(entries) {
   const el = $("gardenPreview");
   if (!el) return;
   if (!entries.length) {
-    el.textContent = diveMode === "kid"
-      ? "Your garden is ready — tap any word while " +
-        "reading and a seed is planted."
-      : "Your garden is ready — tap any word while " +
-        "reading and a seed is planted here.";
+    el.textContent = "Saved words will stand here — " +
+      "tap any word while reading to keep it.";
     return;
   }
   const counts = { seed: 0, sprout: 0, rooted: 0, fruiting: 0 };
   entries.forEach(([, r]) => { counts[seedStage(r)] += 1; });
   el.textContent =
-    "\u25cf Seed " + counts.seed +
-    " \u00b7 \u25d0 Sprout " + counts.sprout +
-    " \u00b7 \u25bc Rooted " + counts.rooted +
-    " \u00b7 \u25ce Fruiting " + counts.fruiting;
+    "\u25cf New (Seed) " + counts.seed +
+    " \u00b7 \u25d0 Came back (Sprout) " + counts.sprout +
+    " \u00b7 \u25bc Saved/noted (Rooted) " + counts.rooted +
+    " \u00b7 \u25ce Saved+noted (Fruiting) " + counts.fruiting;
   el.setAttribute("aria-label",
-    "Your garden: " + counts.seed + " seed, " +
-    counts.sprout + " sprout, " + counts.rooted +
-    " rooted, " + counts.fruiting + " fruiting");
+    "Saved words: " + counts.seed + " new, " +
+    counts.sprout + " came back, " + counts.rooted +
+    " saved or noted, " + counts.fruiting +
+    " saved and noted");
 }
 function paintSeedGarden() {
   const box = $("seedGarden");
@@ -9261,10 +9277,11 @@ function paintSeedGarden() {
      behind its own centered seed pill below the
      study cards — closed fresh, state remembered,
      honest count in the label. */
-  const pillLabel = "Your garden" + (entries.length
-    ? " · " + entries.length +
-      (entries.length === 1 ? " seed" : " seeds")
-    : "");
+  const pillLabel = "Saved words — your garden" +
+    (entries.length
+      ? " · " + entries.length +
+        (entries.length === 1 ? " word" : " words")
+      : "");
   const gardenPill = seedPill(box, "garden",
     "\u25cf", pillLabel, {});
   const gbody = gardenPill.body;
@@ -9273,19 +9290,19 @@ function paintSeedGarden() {
     const p = document.createElement("p");
     p.className = "note seed-garden-empty";
     p.textContent = diveMode === "kid"
-      ? "Tap any word while reading — a seed is " +
-        "planted here, and it grows when you come back."
-      : "Tap any word while reading and a seed is " +
-        "planted here. Come back, branch, save, or " +
-        "note, and it grows — time away costs nothing, and " +
-        "nothing is owed.";
+      ? "Tap any word while reading — it is kept " +
+        "here, and it grows when you come back."
+      : "Tap any word while reading and it is kept " +
+        "here. Come back, follow related verses, " +
+        "save, or note, and it grows — time away " +
+        "costs nothing, and nothing is owed.";
     gbody.appendChild(p);
     return;
   }
   const note = document.createElement("p");
   note.className = "note seed-garden-note";
   note.textContent = entries.length +
-    (entries.length === 1 ? " seed planted" : " seeds planted") +
+    (entries.length === 1 ? " saved word" : " saved words") +
     " · tap one to dig again. Time away costs nothing.";
   gbody.appendChild(note);
   SEED_STAGES.forEach(stage => {
@@ -9310,8 +9327,8 @@ function paintSeedGarden() {
       const chip = chipButton(
         stage.glyph + " " + rec.label +
           (rec.strongs ? " · " + rec.strongs : ""),
-        "Dig again: " + rec.label + ", " +
-          stage.label.toLowerCase() + " seed",
+        "Dig again: " + rec.label + " — " +
+          stage.plain + " (" + stage.key + ")",
         () => {
           const node = key.indexOf("w:") === 0
             ? { type: "word", word: rec.label }
@@ -9329,10 +9346,10 @@ function paintSeedGarden() {
     if (oldMore) oldMore.remove();
     if (gardenShown < group.length) {
       const more = chipButton(
-        "More seeds (" + (group.length - gardenShown) +
-          " more growing quietly)",
-        "Show more " + stage.label.toLowerCase() +
-          " seeds in the garden",
+        "More saved words (" +
+          (group.length - gardenShown) + " more)",
+        "Show more " + stage.plain +
+          " saved words",
         addGardenChips, "chip seed-garden-more");
       row.appendChild(more);
     }
@@ -10016,11 +10033,11 @@ function renderTrail() {
     /* Dive modes v68: Kid walks a star path, not a trail */
     const kidPath = diveMode === "kid";
     els.panelTrailBtn.textContent =
-      (kidPath ? "Path (" : "Trail (") + studyStack.length + ")";
+      (kidPath ? "Path (" : "Saved path (") + studyStack.length + ")";
     els.panelTrailBtn.setAttribute("aria-expanded",
       trailListOpen ? "true" : "false");
     els.panelTrailBtn.setAttribute("aria-label",
-      (kidPath ? "Word path, " : "Study trail, ") + studyStack.length +
+      (kidPath ? "Word path, " : "Saved path (study trail), ") + studyStack.length +
       (studyStack.length === 1 ? " step" : " steps") +
       " — tap to " + (trailListOpen ? "hide" : "see") +
       " the steps and CLEAR");
@@ -10034,7 +10051,7 @@ function renderTrail() {
   row.className = "trail-pills";
   row.setAttribute("role", "group");
   row.setAttribute("aria-label",
-    "Study trail — tap a step to jump back to it");
+    "Saved path — tap a step to jump back to it");
   const originPill = document.createElement("button");
   originPill.type = "button";
   originPill.className = "trail-pill trail-origin";
@@ -10060,7 +10077,7 @@ function renderTrail() {
         nodeLabel(node) + " — the step you are on");
     } else {
       pill.setAttribute("aria-label",
-        "Jump back to " + nodeLabel(node) + " in the study trail");
+        "Jump back to " + nodeLabel(node) + " in the saved path");
       pill.addEventListener("click", () => {
         studyStack = studyStack.slice(0, i + 1);
         crossfadePanelBody(() => renderPanel());
@@ -10241,16 +10258,18 @@ function buildJumpBar(node) {
   bar.className = "jump-bar flow-bar";
   bar.setAttribute("role", "group");
   bar.setAttribute("aria-label", diveMode === "kid"
-    ? "Word path: seed, first, story, tell — tap a step"
-    : "Root path: seed, root, branch, fruit — tap a step");
+    ? "Word path: word, first, story, tell — tap a step"
+    : "Word path: word, original word, related verses, save and note — tap a step");
   currentJumpBar = bar;
   const entry = node.type === "entry" ? byId[node.id] : null;
   const meaning = els.panelBody.querySelector(".plain-label-row");
   const first = els.panelBody.querySelector(
     ".first-line-box, .first-mention, .kid-story");
   /* Seed: the word itself and what it means */
-  addFlowNode("seed", "\u25cf", "Seed", nodeLabel(node),
-    "Seed: " + nodeLabel(node) + " — jump to " +
+  addFlowNode("seed", "\u25cf",
+    diveMode === "kid" ? "Seed" : "Word", nodeLabel(node),
+    (diveMode === "kid" ? "Seed: " : "Word (Seed): ") +
+      nodeLabel(node) + " — jump to " +
       (diveMode === "kid" ? "What it means" : "Plain sense"),
     () => {
       if (meaning) jumpToPanelTarget(meaning);
@@ -10273,15 +10292,10 @@ function buildJumpBar(node) {
       addFlowNode(isRoot ? "root" : "branch",
         isRoot ? "\u25bc" : "\u25b2",
         isRoot ? "Root" : "Branch",
-        isRoot
-          ? (entry && entry.first
-              ? "\u2605 " + refText(entry.first)
-              : (entry ? entry.strongs : ""))
-          : (related
-              ? related + (related === 1 ? " echo" : " echoes")
-              : "threads"),
-        (isRoot ? "Root: first mention and Root & Lexicon"
-                : "Branch: Scripture Threads and echoes") +
+        isRoot ? "original word" : "related verses",
+        (isRoot
+          ? "Original word (Root): first mention, senses, and lexicon"
+          : "Related verses (Branch): Scripture Threads and echoes") +
           " — jump there and open it",
         () => {
           if (d.head.getAttribute("aria-expanded") !== "true") {
@@ -10297,10 +10311,10 @@ function buildJumpBar(node) {
       /* Starter unlock v135: Branch stands in the
          path as a locked seed, honestly labeled. */
       addFlowNode("branch", "\u25b2", "Branch",
-        "locked seed",
-        "Branch: Scripture Threads — a locked seed; " +
-          "tap Root and look around, or open " +
-          "everything, to open it",
+        "related verses · locked",
+        "Related verses (Branch): locked for now; " +
+          "tap Root — original word and look around, " +
+          "or open everything, to open it",
         () => jumpToPanelTarget(lockedBranch),
         lockedBranch);
     }
@@ -10320,11 +10334,12 @@ function buildJumpBar(node) {
       diveMode === "kid" ? "Tell" : "Fruit",
       diveMode === "kid" ? "say what you noticed"
         : ask.classList.contains("locked-seed")
-          ? "locked seed" : "jot · save",
+          ? "save · note · locked" : "save · note",
       (diveMode === "kid"
         ? "Tell: one question and the note line"
-        : "Fruit: One good question, the note line, " +
-          "and Save below") + " — jump there and open it",
+        : "Save and note (Fruit): one good question, " +
+          "the note line, and Save below") +
+          " — jump there and open it",
       () => {
         if (ask.classList.contains("seed-pill") &&
             ask.getAttribute("aria-expanded") !== "true") {
@@ -10340,7 +10355,7 @@ function buildJumpBar(node) {
   }
   /* ? for the path itself, at the bar's end */
   appendExplainer(bar, "flow",
-    "How the seed, root, branch, fruit path works");
+    "How the word path works — word, original word, related verses, save and note");
   /* Stage dots v129: a drawer standing open (Heavy)
      has been seen — its dot lights honestly. */
   sheetDrawers.forEach(d => {
@@ -10602,7 +10617,7 @@ function renderPanel() {
        Fruit. In a walk the state opens quietly
        and the coach keeps its exact steps. */
     classroomUnlock("fruit",
-      "\u25ce Fruit opened — you saved a word.",
+      "\u25ce Save & note opened — Fruit: you saved a word.",
       { exploredFruit: true });
   });
   /* Seed explainers v102: Save pins to the sheet foot */
@@ -10671,7 +10686,7 @@ function renderPanel() {
   } else {
     const fruit = seedPill(foot, "fruit", "\u25ce",
       diveMode === "kid" ? "Tell — question & note"
-                         : "Fruit — question & note",
+                         : "Save & note — Fruit",
       { freshClosed: true,
         forceOpen: diveMode === "heavy",
         explainerKey: "question" });
@@ -11417,7 +11432,7 @@ const PANEL_EXPLAINERS = {
       "phrasing as rigid Hebrew or Greek grammar.",
     heavy: "Lemma, transliteration, Strong's number, " +
       "and mention count on the declared basis stated " +
-      "in Root & Lexicon. The number is the shared " +
+      "in the original-word drawer (Root & Lexicon). The number is the shared " +
       "key: search it for the full lemma verse list. " +
       "The English-to-lemma match comes from " +
       "STEPBible TAHOT/TAGNT alignment, not a " +
@@ -11434,12 +11449,12 @@ const PANEL_EXPLAINERS = {
       "English, written for this app from the " +
       "dictionary gloss — a summary to start from, " +
       "never Scripture. The exact gloss waits in " +
-      "Root & Lexicon, labeled with its year.",
+      "the original-word drawer (Root & Lexicon), labeled with its year.",
     heavy: "Plain sense: original summary wording, " +
       "1-2 sentences, generated from the Strong's " +
       "gloss core and checked against it. The gloss " +
       "itself, senses, and dictionaries stand labeled " +
-      "in Root & Lexicon below."
+      "in the original-word drawer (Root & Lexicon) below."
   },
   first: {
     kid: "The star shows the first place this word " +
@@ -11456,7 +11471,7 @@ const PANEL_EXPLAINERS = {
   },
   root: {
     kid: "The word's roots — where it came from.",
-    light: "Root & Lexicon: the deeper word study — " +
+    light: "Original word — Root & Lexicon: the deeper word study — " +
       "certainty labels, the count's basis, numbered " +
       "senses from BDB (1906) or Abbott-Smith (1922), " +
       "dictionary entries labeled by source and year " +
@@ -11464,7 +11479,7 @@ const PANEL_EXPLAINERS = {
       "and the exact Strong's gloss. All background " +
       "help, never Scripture. One drawer at a time " +
       "keeps the sheet calm.",
-    heavy: "Root & Lexicon stands open in Heavy: " +
+    heavy: "Original word — Root & Lexicon stands open in Heavy: " +
       "badges and count basis, BDB/Abbott-Smith " +
       "senses with Septuagint links, root picture " +
       "with its guard, exact Strong's gloss; Easton, " +
@@ -11475,7 +11490,7 @@ const PANEL_EXPLAINERS = {
   },
   threads: {
     kid: "Other verses where this word travels.",
-    light: "Scripture Threads: where this word " +
+    light: "Related verses — Branch · Scripture Threads: where this word " +
       "travels — related words to branch into, " +
       "verses that show it, where it goes next, and " +
       "Treasury cross-references for your verse. " +
@@ -11485,7 +11500,7 @@ const PANEL_EXPLAINERS = {
       "Patterns are echoes to trace, never " +
       "fulfillment claims. Tap a verse to peek; " +
       "Open in Read travels there.",
-    heavy: "Scripture Threads stands open in Heavy: " +
+    heavy: "Related verses — Branch · Scripture Threads stands open in Heavy: " +
       "OT \u2194 NT Septuagint links, mention previews, " +
       "commentary excerpts labeled as commentary, " +
       "and the see-all lemma pill. Echoes, Thread " +
@@ -11539,19 +11554,23 @@ const PANEL_EXPLAINERS = {
       "First is where it first shows up. Story " +
       "retells the chapter. Tell is where you say " +
       "what you noticed. Tap any step to jump there.",
-    light: "The root path: Seed is the word and its " +
-      "Plain sense. Root digs to the first mention " +
-      "and the lexicon. Branch follows threads and " +
-      "echoes where the word travels. Fruit is " +
-      "where it lands in your life — one good " +
-      "question, a note, Save to Journal. Tap any " +
+    light: "The word path: Word (Seed) is the word " +
+      "and its Plain sense. Root — original word " +
+      "digs to the first mention and the lexicon. " +
+      "Branch — related verses follows threads and " +
+      "echoes where the word travels. Fruit — save " +
+      "and note is where it lands in your life — " +
+      "one good question, a note, Save to Journal. " +
+      "Tap any " +
       "step to jump; drawers open as you land. " +
       "A filled dot on a step means you have " +
       "explored that part for this word.",
-    heavy: "Root path navigation: Seed (Plain sense), " +
-      "Root (first mention, Root & Lexicon open), " +
-      "Branch (Scripture Threads, echoes, commentary), " +
-      "Fruit (question, note, pinned Save). The " +
+    heavy: "Word path navigation: Word/Seed (Plain " +
+      "sense), Root — original word (first mention, " +
+      "lexicon open), Branch — related verses " +
+      "(Scripture Threads, echoes, commentary), " +
+      "Fruit — save and note (question, note, " +
+      "pinned Save). The " +
       "current step carries a ring and underline; " +
       "a filled stage dot marks explored parts — " +
       "shape and words, never color alone."
@@ -11564,14 +11583,16 @@ const PANEL_EXPLAINERS = {
       "Your " +
       "garden is on the Study page, below the " +
       "study cards — tap its pill to open it.",
-    light: "Every dive plants a seed on this device. " +
-      "Returning another day or branching sprouts " +
-      "it; saving or noting roots it; saved and " +
-      "noted fruits. No streak is kept — time away " +
-      "costs nothing, and seeds ride the backup; " +
-      "clearing browser storage without a backup " +
-      "can still lose them. Your garden stands on " +
-      "Study below the study cards, behind its pill.",
+    light: "Every dive keeps the word in Saved " +
+      "words on this device — the seed picture. " +
+      "Returning another day or following related " +
+      "verses sprouts it; saving or noting roots " +
+      "it; saved and noted fruits. No streak is " +
+      "kept — time away costs nothing, and saved " +
+      "words ride the backup; clearing browser " +
+      "storage without a backup can still lose " +
+      "them. Saved words stand on Study below " +
+      "the study cards, behind their pill.",
     heavy: "Seed state per word (radar.seeds, " +
       "backup-carried): planted date, distinct " +
       "return days, branches, saved/noted flags. " +
@@ -11686,7 +11707,8 @@ function appendMeaningBlock(parent, opts) {
        v43: the one Save to Journal button waits at the
        quiet foot of the sheet (renderPanel). */
     if (opts.bridge) parent.appendChild(opts.bridge);
-    const drawer = makeDrawer(parent, "meaning", "Root & Lexicon",
+    const drawer = makeDrawer(parent, "meaning",
+      "Original word — Root & Lexicon",
       ["facts", "strongs", "root", "senses"], "root");
     if (opts.badges) drawer.appendChild(opts.badges);
     if (opts.facts) drawer.appendChild(opts.facts);
@@ -13671,7 +13693,8 @@ function renderEntry(e) {
     return;
   }
   const thread = makeDrawer(els.panelBody, "threads",
-    "Scripture Threads", ["every-verse", "thread"], "threads");
+    "Related verses — Branch · Scripture Threads",
+    ["every-verse", "thread"], "threads");
   const branchBox = document.createElement("div");
   branchBox.className = "branch-groups";
   thread.appendChild(branchBox);
@@ -13961,7 +13984,7 @@ function renderPlainWord(word) {
       /* Starter unlock v135: saving a word opens
          Fruit — Save never locks, here included. */
       classroomUnlock("fruit",
-        "\u25ce Fruit opened \u2014 you saved a word.",
+        "\u25ce Save & note opened \u2014 Fruit: you saved a word.",
         { exploredFruit: true });
     }, "chip untraced-dig-chip"));
   dig.append(digLabel, digRow, saveStatus);
@@ -15082,12 +15105,12 @@ function renderJournal() {
            mode, so parent and kid find it together. */
         name.textContent = (trail.family
           ? "Family trail: " : "Study trail: ") +
-          (trail.name || "Saved trail");
+          (trail.name || "Saved path");
         const reopen = document.createElement("button");
         reopen.type = "button";
         reopen.className = "btn trail-reopen-btn";
         reopen.textContent = trail.family
-          ? "Open our trail" : "Reopen trail";
+          ? "Open our path" : "Reopen saved path";
         reopen.setAttribute("aria-label",
           (trail.family ? "Open our family trail " :
             "Reopen study trail ") + (trail.name || "") +
@@ -15273,7 +15296,7 @@ $("journalSave").addEventListener("click", () => {
     }
     noteWordSaved();
     classroomUnlock("fruit",
-      "\u25ce Fruit opened — you wrote a note.",
+      "\u25ce Save & note opened — Fruit: you wrote a note.",
       { exploredFruit: true, deferRender: true });
     foldSet("foldJournal", String(entry.id), true);
     els.journalText.value = "";
@@ -15312,7 +15335,7 @@ $("journalSave").addEventListener("click", () => {
     }
     noteWordSaved();
     classroomUnlock("fruit",
-      "\u25ce Fruit opened — you wrote a note.",
+      "\u25ce Save & note opened — Fruit: you wrote a note.",
       { exploredFruit: true, deferRender: true });
     foldSet("foldJournal", String(todayEntry.id), true);
     els.journalText.value = "";
@@ -15335,7 +15358,7 @@ $("journalSave").addEventListener("click", () => {
   }
   noteWordSaved();
   classroomUnlock("fruit",
-    "\u25ce Fruit opened — you wrote a note.",
+    "\u25ce Save & note opened — Fruit: you wrote a note.",
     { exploredFruit: true, deferRender: true });
   els.journalText.value = "";
   journalDrafts.note = "";
@@ -16087,8 +16110,8 @@ function buildHingeHub(item) {
       wrap.appendChild(more);
     }
   };
-  addGroup("Your saved trails", data.trails,
-    t => "Study trail: " + (t.name || "Saved trail"),
+  addGroup("Your saved paths", data.trails,
+    t => "Saved path: " + (t.name || "Saved trail"),
     t => reopenTrail(t));
   addGroup("Topics", data.topics,
     t => "Topic: " + t.name,
@@ -17829,7 +17852,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-honesty-declutter-v156";
+const OFFLINE_CACHE = "radar-plain-labels-v157";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

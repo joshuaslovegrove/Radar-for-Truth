@@ -2228,8 +2228,19 @@ Library live in the household version.
     stands in its fold, aria-label, or Sources.
     No truth removed, only depth moved. No new
     files; Download All stays 126 files.
-148. GitHub Pages live; test on a real phone
-149. Android wrapper (APK), signed, direct share
+148. Plain-first labels v157 (Dec 25, 2026;
+    Joshua 5:00 AM). Plain words lead, metaphor
+    second: Word (Seed), Root — original word,
+    Branch — related verses, Fruit — save & note,
+    Saved words — your garden with true stage
+    glosses (New, Came back, Saved or noted,
+    Saved + noted), Saved path for Trail. Aria
+    literal first; Kid Seed/First/Story/Tell
+    kept; walks, Help, and ? explainers matched,
+    steps exact. No new files; Download All
+    stays 126 files.
+149. GitHub Pages live; test on a real phone
+150. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.
