@@ -1,3 +1,8 @@
+/* Sources names v171 (Joshua, Dec 25 2026, 6:44 AM):
+   one abbreviation format in Sources & credits —
+   Brown-Driver-Briggs (BDB, 1906) at first naming,
+   BDB (1906) after; ISBE named with its full title.
+   Copy only; no behavior change. */
 /* Grammar sweep v170 (Joshua, Dec 25 2026, 6:35 AM):
    user-facing copy swept for agreement, articles,
    punctuation, capitalization, and fragments that
@@ -19302,7 +19307,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-grammar-sweep-v170";
+const OFFLINE_CACHE = "radar-sources-names-v171";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

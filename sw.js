@@ -1,3 +1,7 @@
+/* Sources names v171 (Joshua, Dec 25 2026, 6:44 AM):
+   BDB abbreviation format made consistent in
+   Sources & credits. Copy only; no new files;
+   Download All stays 126 files. */
 /* Grammar sweep v170 (Joshua, Dec 25 2026, 6:35 AM):
    user-facing copy grammar swept; Scripture and
    source extracts untouched. No new files;
@@ -689,7 +693,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-grammar-sweep-v170";
+const CACHE = "radar-sources-names-v171";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest

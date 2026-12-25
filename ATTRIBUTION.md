@@ -49,7 +49,7 @@
   and spot-checked). The exact Strong's gloss stays underneath,
   labeled with its dictionary and year.
 - **Lexicon senses (v18):** distinct senses shortened from
-  Brown-Driver-Briggs (1906, Old Testament) and Abbott-Smith
+  Brown-Driver-Briggs (BDB, 1906, Old Testament) and Abbott-Smith
   (1922, New Testament), both public domain. BDB structured
   data: Open Scriptures Hebrew Bible Project
   (github.com/openscriptures/HebrewLexicon), XML structure

@@ -2435,8 +2435,20 @@ Library live in the household version.
     BDB/ISBE/curation). Scripture, quotations,
     and source extracts untouched. No
     new files; Download All stays 126.
-162. GitHub Pages live; test on a real phone
-163. Android wrapper (APK), signed, direct share
+162. Sources names v171 (Dec 25, 2026;
+    Joshua, 6:44 AM). One abbreviation
+    format in Sources & credits:
+    Brown-Driver-Briggs (BDB, 1906) at
+    first naming in Lexicons & Meanings,
+    BDB (1906) in Reference mode sources;
+    International Standard Bible
+    Encyclopedia now carries (ISBE) with
+    its full title, matching BSB/BDB
+    full-name-plus-abbreviation style.
+    ATTRIBUTION matched. Copy only; no
+    new files; Download All stays 126.
+163. GitHub Pages live; test on a real phone
+164. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.
