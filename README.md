@@ -2271,8 +2271,25 @@ Library live in the household version.
     disable the switch so steps stay exact.
     Header only; nothing else touched. No new
     files; Download All stays 126 files.
-152. GitHub Pages live; test on a real phone
-153. Android wrapper (APK), signed, direct share
+152. Guided Trails stage 1 v161 (Dec 25, 2026;
+    Joshua, 5:40 AM). Study gains a Guided Trails
+    card below the four studies, above the garden:
+    Covenant (6 stops), Mercy — chesed (6),
+    Follow the Doctrine (5, lines verbatim), and
+    In the Beginning (6 Genesis 1 first mentions).
+    Every stop is an exact BSB verse with one
+    traced dive word (reference, word, and
+    Strong's verified against the bundle) and one
+    plain question; Kid questions stand simpler.
+    Stop pills mark visited / now / ahead in shape
+    and words; Dive and Open in Read return exact
+    to the stop; leave and resume anytime, no
+    streak or expiry; finishing saves the path
+    walked as one Journal entry. Stops chosen and
+    left out are labeled human curation. No new
+    files; Download All stays 126 files.
+153. GitHub Pages live; test on a real phone
+154. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.

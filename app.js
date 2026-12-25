@@ -1,3 +1,12 @@
+/* Guided Trails stage 1 v161 (Joshua, Dec 25
+   2026, 5:40 AM): four starter trails in Study —
+   Covenant, Mercy (chesed), Follow the Doctrine,
+   In the Beginning. Exact BSB stops, one traced
+   dive word and one plain question each, stop
+   pills, exact dive/Read returns, leave/resume
+   remembered, finish saves the path to Journal.
+   Editorial selection labeled. No new files;
+   Download All stays 126 files. */
 /* Small Guided/Reference switch v160 (Joshua, Dec
    25 2026, 5:31 AM): unified header center, small
    visual, 48px targets; Kid stays elsewhere and
@@ -3774,17 +3783,19 @@ document.addEventListener("click", e => {
    works: showView("plans" | "doctrine" | "foundations" |
    "topics") lands in Study with that section open, so
    bridges and Back bars keep their exact returns. */
-const STUDY_SECTIONS = ["plans", "doctrine", "foundations", "topics"];
+const STUDY_SECTIONS = ["plans", "doctrine", "foundations", "topics", "trails"];
 const studyFolds = {};
 function renderStudySection(id) {
   if (id === "plans") renderPlans();
   if (id === "doctrine") renderDoctrine();
   if (id === "topics") renderTopics();
   if (id === "foundations") renderFoundations();
+  if (id === "trails") renderGuidedTrails();
 }
 const STUDY_LABELS = { plans: "Reading Plans",
   doctrine: "Follow the Doctrine",
-  foundations: "Personal Foundations", topics: "Topics" };
+  foundations: "Personal Foundations", topics: "Topics",
+  trails: "Guided Trails" };
 let studyOpenSection = null;
 function showStudyDashboard() {
   studyOpenSection = null;
@@ -3837,6 +3848,627 @@ function setupStudyFolds() {
     });
   });
 }
+
+/* ---------- Guided Trails v161 ----------
+   Joshua, Dec 25 2026, 5:40 AM: starter Guided
+   Trails — walk a theme, stop by stop. Every
+   stop: one exact BSB verse resolved from the
+   bundle at runtime (never retyped here), one
+   traced dive word, one plain question. Every
+   reference, word occurrence, and Strong's
+   number below was verified against the bundle
+   data before shipping. Stops chosen and left
+   out are human curation, labeled as such.
+   Grace: leave anytime, resume where you left,
+   no streak, no percent, no expiry, restart
+   anytime. Scripture is never locked behind a
+   trail — any stop opens in Read, any word
+   dives free. Progress rides radar.guidedTrails
+   in the backup. Kid walks the same trails with
+   simpler questions; Kid selection stays in
+   Settings/Help. */
+const GUIDED_TRAILS = [
+  {
+    id: "covenant",
+    name: "Covenant",
+    sub: "A binding promise God makes and keeps — Noah to the new covenant.",
+    stops: [
+      { book: "Genesis", ch: 6, v: 18, word: "covenant", strongs: "H1285",
+        title: "First mention — with Noah",
+        q: "God speaks the promise before the ark is entered. What does He commit to, and to whom?",
+        kidQ: "What promise does God make to Noah here?" },
+      { book: "Genesis", ch: 15, v: 18, word: "covenant", strongs: "H1285",
+        title: "With Abram",
+        q: "The promise narrows to one family and a land. What is given, and what is asked of Abram in this verse?",
+        kidQ: "What does God promise Abram's family?" },
+      { book: "Exodus", ch: 19, v: 5, word: "covenant", strongs: "H1285",
+        title: "At Sinai — treasured possession",
+        q: "Keeping the covenant and being God's treasure stand side by side. How do the two halves of this verse fit together?",
+        kidQ: "What does God call His people if they keep His covenant?" },
+      { book: "Jeremiah", ch: 31, v: 33, word: "covenant", strongs: "H1285",
+        title: "Written on hearts",
+        q: "Where will God's law live under this covenant, and how is that different from Sinai?",
+        kidQ: "Where does God say He will write His law?" },
+      { book: "Luke", ch: 22, v: 20, word: "covenant", strongs: "G1242",
+        title: "The new covenant cup",
+        q: "Jesus names the cup the new covenant in His blood. What from the earlier stops echoes here?",
+        kidQ: "What does Jesus call the cup?" },
+      { book: "Hebrews", ch: 8, v: 6, word: "covenant", strongs: "G1242",
+        title: "Better promises",
+        q: "This covenant is called better and founded on better promises. Better how, from the stops you have walked?",
+        kidQ: "What kind of promises is this covenant built on?" }
+    ]
+  },
+  {
+    id: "mercy",
+    name: "Mercy — chesed",
+    sub: "Loyal love, kindness, mercy (H2617) — from Genesis to Jesus.",
+    stops: [
+      { book: "Genesis", ch: 19, v: 19, word: "kindness", strongs: "H2617",
+        title: "Chesed first appears — kindness",
+        q: "The root chesed first appears rendered “kindness,” sparing Lot's life. What does mercy look like in action here?",
+        kidQ: "How did God show kindness to Lot?" },
+      { book: "Exodus", ch: 34, v: 6, word: "devotion", strongs: "H2617",
+        title: "God names Himself",
+        q: "God proclaims His own name: compassionate, gracious, slow to anger, abounding in loving devotion. Which word here do you most need to hear today?",
+        kidQ: "What does God say He is like?" },
+      { book: "Psalm", ch: 23, v: 6, word: "mercy", strongs: "H2617",
+        title: "Mercy follows",
+        q: "Goodness and mercy follow — they pursue, not trail behind. Where have you seen mercy follow you?",
+        kidQ: "What two things follow David all his life?" },
+      { book: "Micah", ch: 6, v: 8, word: "mercy", strongs: "H2617",
+        title: "Love mercy",
+        q: "Act justly, love mercy, walk humbly. Which of the three is hardest for you right now, and why?",
+        kidQ: "What three things does God ask for here?" },
+      { book: "Matthew", ch: 9, v: 13, word: "mercy", strongs: "G1653",
+        title: "I desire mercy",
+        q: "Jesus quotes Hosea: mercy, not sacrifice. What is He correcting in the people listening?",
+        kidQ: "What does Jesus say God desires?" },
+      { book: "Matthew", ch: 5, v: 7, word: "merciful", strongs: "G3629",
+        title: "The merciful",
+        q: "Mercy received becomes mercy practiced. Who could receive mercy from you this week?",
+        kidQ: "What happens to people who show mercy?" }
+    ]
+  },
+  {
+    id: "doctrine",
+    name: "Follow the Doctrine",
+    sub: "Joshua's five lines, one stop each — check every line against its anchor verse.",
+    stops: [
+      { book: "2 Timothy", ch: 3, v: 16, word: "Scripture", strongs: "G1124",
+        title: "Root Your Beliefs in Scripture",
+        q: "Scripture is God-breathed and useful. Which use named here — instruction, conviction, correction, training — do you need most?",
+        kidQ: "Where does Scripture come from?" },
+      { book: "John", ch: 8, v: 31, word: "word", strongs: "G3056",
+        title: "Abide in the Teaching of Christ",
+        q: "Continuing in Jesus' word marks a true disciple. What helps you continue, day by day?",
+        kidQ: "What do Jesus' true disciples keep doing?" },
+      { book: "James", ch: 1, v: 22, word: "doers", strongs: "G4163",
+        title: "Connect Belief to Daily Behavior",
+        q: "Hearing without doing deceives. What is one thing you have heard lately that asks for hands and feet?",
+        kidQ: "Is hearing God's word enough by itself?" },
+      { book: "1 Timothy", ch: 4, v: 16, word: "teaching", strongs: "G1321",
+        title: "Watch Your Life and Teaching Closely",
+        q: "Life and teaching travel together. Where do yours agree, and where do they pull apart?",
+        kidQ: "What two things should we watch closely?" },
+      { book: "Romans", ch: 16, v: 17, word: "teaching", strongs: "G1321",
+        title: "Guard Against False or Divisive Teachings",
+        q: "Watch for teaching that splits people or pulls against Scripture. How do you test what you hear?",
+        kidQ: "What kind of teaching should we turn away from?" }
+    ]
+  },
+  {
+    id: "beginning",
+    name: "In the Beginning",
+    sub: "Genesis 1 first mentions — the words where everything starts.",
+    stops: [
+      { book: "Genesis", ch: 1, v: 1, word: "beginning", strongs: "H7225",
+        title: "Beginning — first mention",
+        q: "Before anything else stands, God creates. What does starting here settle for everything after?",
+        kidQ: "Who made the heavens and the earth?" },
+      { book: "Genesis", ch: 1, v: 2, word: "Spirit", strongs: "H7307",
+        title: "Spirit — first mention",
+        q: "The Spirit hovers before the first word of light. What is God doing before He speaks?",
+        kidQ: "Who was hovering over the waters?" },
+      { book: "Genesis", ch: 1, v: 3, word: "light", strongs: "H216",
+        title: "Light — first mention",
+        q: "God said, and there was light. What does His speaking accomplish here?",
+        kidQ: "What happened when God said, “Let there be light”?" },
+      { book: "Genesis", ch: 1, v: 4, word: "good", strongs: "H2896",
+        title: "Good — first mention",
+        q: "God saw that the light was good. Who decides what good is in this chapter?",
+        kidQ: "What did God say about the light?" },
+      { book: "Genesis", ch: 1, v: 22, word: "blessed", strongs: "H1288",
+        title: "Blessed — first mention",
+        q: "The first blessing is spoken over creatures, with fruitfulness. What does blessing do here?",
+        kidQ: "What did God tell the creatures to do?" },
+      { book: "Genesis", ch: 1, v: 26, word: "image", strongs: "H6754",
+        title: "Image — first mention",
+        q: "Man is made in God's image, after His likeness. What does that give every person you meet?",
+        kidQ: "Whose image are people made in?" }
+    ]
+  }
+];
+let guidedTrailOpen = null; /* {id, stop} while a stop stands */
+function guidedTrailById(id) {
+  return GUIDED_TRAILS.find(t => t.id === id) || null;
+}
+function guidedTrailProgress() {
+  const raw = store.get("guidedTrails", {});
+  const out = {};
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return out;
+  for (const trail of GUIDED_TRAILS) {
+    const rec = raw[trail.id];
+    if (!rec || typeof rec !== "object" || Array.isArray(rec)) continue;
+    const clean = { stop: 0, visited: [], finished: false, notes: {} };
+    if (Number.isInteger(rec.stop)) {
+      clean.stop = Math.min(trail.stops.length - 1,
+        Math.max(0, rec.stop));
+    }
+    if (Array.isArray(rec.visited)) {
+      clean.visited = [...new Set(rec.visited.filter(n =>
+        Number.isInteger(n) && n >= 0 &&
+        n < trail.stops.length))].sort((a, b) => a - b);
+    }
+    clean.finished = rec.finished === true;
+    if (rec.notes && typeof rec.notes === "object" &&
+        !Array.isArray(rec.notes)) {
+      for (const [k, v] of Object.entries(rec.notes)) {
+        const n = Number(k);
+        if (Number.isInteger(n) && n >= 0 &&
+            n < trail.stops.length && typeof v === "string") {
+          clean.notes[n] = v;
+        }
+      }
+    }
+    out[trail.id] = clean;
+  }
+  return out;
+}
+function saveGuidedTrailProgress(all) {
+  return store.set("guidedTrails", all);
+}
+function guidedTrailRecord(all, trail) {
+  if (!all[trail.id]) {
+    all[trail.id] = { stop: 0, visited: [],
+      finished: false, notes: {} };
+  }
+  return all[trail.id];
+}
+function guidedTrailRef(stop) {
+  const bi = BOOKMETA.findIndex(b => b.name === stop.book);
+  return [bi, stop.ch, stop.v];
+}
+function guidedTrailRefText(stop) {
+  return stop.book + " " + stop.ch + ":" + stop.v;
+}
+function renderGuidedTrails() {
+  const box = $("guidedTrails");
+  if (!box) return;
+  if (guidedTrailOpen && guidedTrailById(guidedTrailOpen.id)) {
+    renderGuidedTrailStop(box);
+  } else {
+    guidedTrailOpen = null;
+    renderGuidedTrailList(box);
+  }
+}
+function renderGuidedTrailList(box) {
+  const kid = diveMode === "kid";
+  const progress = guidedTrailProgress();
+  box.innerHTML = "";
+  const card = document.createElement("div");
+  card.className = "card guided-trails-card";
+  const h = document.createElement("h2");
+  h.textContent = "Guided Trails";
+  const sub = document.createElement("p");
+  sub.className = "study-subtitle";
+  sub.textContent = kid
+    ? "Walk a theme, stop by stop — a verse, a word, a question."
+    : "Walk a theme, stop by stop — verse, word, question.";
+  const note = document.createElement("p");
+  note.className = "note";
+  note.textContent = "An original editorial selection written " +
+    "for Radar: which stops are chosen — and left out — is " +
+    "human curation. Quoted Scripture is exact BSB. Leave " +
+    "anytime and resume where you left; nothing is owed.";
+  card.append(h, sub, note);
+  const list = document.createElement("div");
+  list.className = "guided-trail-list";
+  for (const trail of GUIDED_TRAILS) {
+    const rec = progress[trail.id];
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "guided-trail-choice";
+    const name = document.createElement("strong");
+    name.textContent = trail.name;
+    const desc = document.createElement("span");
+    desc.textContent = trail.sub;
+    const state = document.createElement("span");
+    state.className = "guided-trail-state";
+    state.textContent = rec && rec.finished
+      ? "Walked ✓ · " + trail.stops.length +
+        " stops — walk it again anytime"
+      : rec && (rec.visited.length || rec.stop > 0)
+        ? "Resume at stop " + (rec.stop + 1) + " of " +
+          trail.stops.length + " — nothing owed"
+        : trail.stops.length + " stops — begin anytime";
+    btn.append(name, desc, state);
+    btn.setAttribute("aria-label", trail.name + ". " +
+      trail.sub + " " + state.textContent + ".");
+    btn.addEventListener("click", () => {
+      const all = guidedTrailProgress();
+      const r = guidedTrailRecord(all, trail);
+      guidedTrailOpen = { id: trail.id,
+        stop: r.finished ? trail.stops.length - 1 : r.stop };
+      renderGuidedTrails();
+    });
+    list.appendChild(btn);
+  }
+  card.appendChild(list);
+  box.appendChild(card);
+}
+function openGuidedTrailStop(id, stopIdx) {
+  const trail = guidedTrailById(id);
+  if (!trail) return;
+  const stop = Math.min(trail.stops.length - 1,
+    Math.max(0, stopIdx));
+  const all = guidedTrailProgress();
+  const rec = guidedTrailRecord(all, trail);
+  rec.stop = stop;
+  saveGuidedTrailProgress(all);
+  guidedTrailOpen = { id, stop };
+  showView("trails");
+}
+function renderGuidedTrailStop(box) {
+  const trail = guidedTrailById(guidedTrailOpen.id);
+  const stopIdx = Math.min(trail.stops.length - 1,
+    Math.max(0, guidedTrailOpen.stop));
+  guidedTrailOpen.stop = stopIdx;
+  const stop = trail.stops[stopIdx];
+  const kid = diveMode === "kid";
+  const progress = guidedTrailProgress();
+  const rec = guidedTrailRecord(progress, trail);
+  const ref = guidedTrailRef(stop);
+  box.innerHTML = "";
+  const card = document.createElement("div");
+  card.className = "card guided-trail-stop-card";
+
+  const back = document.createElement("button");
+  back.type = "button";
+  back.className = "btn guided-trail-back";
+  back.textContent = "← All trails";
+  back.setAttribute("aria-label",
+    "Back to the Guided Trails list");
+  back.addEventListener("click", () => {
+    guidedTrailOpen = null;
+    renderGuidedTrails();
+  });
+  card.appendChild(back);
+
+  const h = document.createElement("h2");
+  h.textContent = trail.name;
+  card.appendChild(h);
+  const where = document.createElement("p");
+  where.className = "note guided-trail-where";
+  where.textContent = "Stop " + (stopIdx + 1) + " of " +
+    trail.stops.length + " · " + stop.title;
+  card.appendChild(where);
+
+  /* Stop pills: filled visited, ◎ now, ○ ahead —
+     shape and words, never color alone. Any stop
+     opens; Scripture is never locked. */
+  const pills = document.createElement("div");
+  pills.className = "guided-trail-pills";
+  pills.setAttribute("role", "group");
+  pills.setAttribute("aria-label",
+    trail.name + " stops");
+  trail.stops.forEach((s, i) => {
+    const pill = document.createElement("button");
+    pill.type = "button";
+    const visited = rec.visited.includes(i);
+    const now = i === stopIdx;
+    pill.className = "pill guided-trail-pill" +
+      (now ? " guided-trail-pill-now" : "") +
+      (visited ? " guided-trail-pill-visited" : "");
+    pill.textContent = (now ? "◎ " : visited ? "● " : "○ ") +
+      (i + 1) + (now ? " · now" : visited ? " ✓" : "");
+    pill.setAttribute("aria-label", "Stop " + (i + 1) +
+      " of " + trail.stops.length + ": " + s.title +
+      ", " + guidedTrailRefText(s) +
+      (now ? " — you are here" :
+        visited ? " — visited" : " — ahead"));
+    if (now) pill.setAttribute("aria-current", "true");
+    pill.addEventListener("click", () =>
+      openGuidedTrailStop(trail.id, i));
+    pills.appendChild(pill);
+  });
+  card.appendChild(pills);
+
+  const refLine = document.createElement("p");
+  refLine.className = "guided-trail-ref";
+  refLine.textContent = guidedTrailRefText(stop) + " (BSB)";
+  card.appendChild(refLine);
+  const verse = document.createElement("blockquote");
+  verse.className = "guided-trail-verse";
+  const verseText = verseTextAt(ref[0], ref[1], ref[2]);
+  verse.textContent = verseText === null
+    ? "Loading " + guidedTrailRefText(stop) + "…"
+    : verseText === "" ? "(blank in the BSB)" : verseText;
+  card.appendChild(verse);
+  if (verseText === null) {
+    ensureBook(ref[0]).then(() => {
+      if (guidedTrailOpen && guidedTrailOpen.id === trail.id &&
+          guidedTrailOpen.stop === stopIdx &&
+          !$("view-study").classList.contains("hidden")) {
+        renderGuidedTrails();
+      }
+    }).catch(() => {
+      verse.textContent = "Could not load " +
+        guidedTrailRefText(stop) +
+        ". Check the connection, or open it in Read.";
+    });
+  }
+
+  const actions = document.createElement("div");
+  actions.className = "guided-trail-actions";
+  const dive = document.createElement("button");
+  dive.type = "button";
+  dive.className = "btn primary guided-trail-dive";
+  dive.textContent = "Dive into “" + stop.word + "”" +
+    (kid ? "" : " (" + stop.strongs + ")");
+  dive.setAttribute("aria-label", "Dive into the word " +
+    stop.word + " in " + guidedTrailRefText(stop) +
+    ". Back returns to this trail stop.");
+  dive.addEventListener("click", () =>
+    diveGuidedTrailWord(trail, stopIdx, dive));
+  const read = document.createElement("button");
+  read.type = "button";
+  read.className = "btn guided-trail-read";
+  read.textContent = "Open in Read";
+  read.setAttribute("aria-label", "Open " +
+    guidedTrailRefText(stop) +
+    " in Read. Back returns to this trail stop.");
+  read.addEventListener("click", () => {
+    jumpToRef(ref, {
+      returnLabel: "Guided Trails — " + trail.name +
+        ", stop " + (stopIdx + 1),
+      returnAction: withScrollRestore(() =>
+        openGuidedTrailStop(trail.id, stopIdx))
+    });
+  });
+  actions.append(dive, read);
+  card.appendChild(actions);
+
+  const q = document.createElement("p");
+  q.className = "guided-trail-question";
+  const qLabel = document.createElement("strong");
+  qLabel.textContent = kid ? "Think: " : "Question: ";
+  q.append(qLabel,
+    document.createTextNode(kid ? stop.kidQ : stop.q));
+  card.appendChild(q);
+
+  /* Optional note: starter chips and a draft that
+     rests on this device with the trail progress.
+     Nothing is required to move on. */
+  const noteLabel = document.createElement("label");
+  noteLabel.className = "guided-trail-note-label";
+  noteLabel.htmlFor = "guidedTrailNote";
+  noteLabel.textContent = kid
+    ? "Your note (only if you want)"
+    : "A note, if you want one";
+  card.appendChild(noteLabel);
+  const starters = document.createElement("div");
+  starters.className = "guided-trail-starters";
+  starters.setAttribute("role", "group");
+  starters.setAttribute("aria-label", "Sentence starters");
+  const noteBox = document.createElement("textarea");
+  noteBox.id = "guidedTrailNote";
+  noteBox.className = "guided-trail-note";
+  noteBox.rows = 3;
+  noteBox.value = rec.notes[stopIdx] || "";
+  noteBox.placeholder = kid
+    ? "Write or tell a grown-up…"
+    : "One line is complete…";
+  noteBox.addEventListener("input", () => {
+    const all = guidedTrailProgress();
+    const r = guidedTrailRecord(all, trail);
+    if (noteBox.value) r.notes[stopIdx] = noteBox.value;
+    else delete r.notes[stopIdx];
+    saveGuidedTrailProgress(all);
+  });
+  sentenceStartersToday().forEach(starter => {
+    const chip = document.createElement("button");
+    chip.type = "button";
+    chip.className = "pill guided-trail-starter";
+    chip.textContent = starter;
+    chip.setAttribute("aria-label",
+      "Start your note with: " + starter);
+    chip.addEventListener("click", () => {
+      const cur = noteBox.value;
+      noteBox.value = cur
+        ? cur.replace(/\s+$/, "") + " " + starter + " "
+        : starter + " ";
+      noteBox.dispatchEvent(new Event("input"));
+      noteBox.focus();
+    });
+    starters.appendChild(chip);
+  });
+  card.append(starters, noteBox);
+  const noteStatus = document.createElement("p");
+  noteStatus.className = "note guided-trail-note-status";
+  noteStatus.setAttribute("role", "status");
+  card.appendChild(noteStatus);
+  card._trailNote = { box: noteBox, status: noteStatus };
+
+  const nav = document.createElement("div");
+  nav.className = "guided-trail-nav";
+  const prev = document.createElement("button");
+  prev.type = "button";
+  prev.className = "btn guided-trail-prev";
+  prev.textContent = "← Previous stop";
+  prev.disabled = stopIdx === 0;
+  prev.setAttribute("aria-label", stopIdx === 0
+    ? "Previous stop — this is the first stop"
+    : "Previous stop: " + trail.stops[stopIdx - 1].title);
+  prev.addEventListener("click", () =>
+    openGuidedTrailStop(trail.id, stopIdx - 1));
+  const next = document.createElement("button");
+  next.type = "button";
+  next.className = "btn primary guided-trail-next";
+  const last = stopIdx === trail.stops.length - 1;
+  next.textContent = last
+    ? (rec.finished ? "Walked ✓ — finish again" : "Finish trail ✓")
+    : "Next stop →";
+  next.setAttribute("aria-label", last
+    ? "Finish the " + trail.name +
+      " trail and save the path walked to your Journal"
+    : "Next stop: " + trail.stops[stopIdx + 1].title +
+      ", " + guidedTrailRefText(trail.stops[stopIdx + 1]));
+  next.addEventListener("click", () => {
+    const all = guidedTrailProgress();
+    const r = guidedTrailRecord(all, trail);
+    if (!r.visited.includes(stopIdx)) {
+      r.visited.push(stopIdx);
+      r.visited.sort((a, b) => a - b);
+    }
+    if (last) {
+      r.finished = true;
+      r.stop = stopIdx;
+      saveGuidedTrailProgress(all);
+      finishGuidedTrail(trail);
+    } else {
+      r.stop = stopIdx + 1;
+      saveGuidedTrailProgress(all);
+      openGuidedTrailStop(trail.id, stopIdx + 1);
+    }
+  });
+  nav.append(prev, next);
+  card.appendChild(nav);
+
+  if (rec.visited.length || rec.finished) {
+    const restart = document.createElement("button");
+    restart.type = "button";
+    restart.className = "btn guided-trail-restart";
+    restart.textContent = "Restart this trail";
+    restart.setAttribute("aria-label", "Restart the " +
+      trail.name + " trail from stop 1. Your notes " +
+      "and Journal entries stay.");
+    restart.addEventListener("click", () => {
+      const all = guidedTrailProgress();
+      const r = guidedTrailRecord(all, trail);
+      r.stop = 0;
+      r.visited = [];
+      r.finished = false;
+      saveGuidedTrailProgress(all);
+      openGuidedTrailStop(trail.id, 0);
+    });
+    card.appendChild(restart);
+  }
+  box.appendChild(card);
+}
+function diveGuidedTrailWord(trail, stopIdx, btn) {
+  const stop = trail.stops[stopIdx];
+  const ref = guidedTrailRef(stop);
+  const back = withScrollRestore(() =>
+    openGuidedTrailStop(trail.id, stopIdx));
+  const open = () => {
+    const text = verseTextAt(ref[0], ref[1], ref[2]) || "";
+    const toks = text
+      .split(/([A-Za-z]+(?:['’][A-Za-z]+)?)/g)
+      .filter(p => /^[A-Za-z]/.test(p));
+    const occ = toks.indexOf(stop.word);
+    const entry = entryFor(stop.word, ref[0]);
+    const mark = occ >= 0
+      ? { v: stop.v, word: stop.word, occ } : null;
+    if (entry) {
+      openStudy({ type: "entry", id: entry.id }, ref, back, mark);
+    } else {
+      openStudy({ type: "word", word: stop.word }, ref, back, mark);
+    }
+    return true;
+  };
+  const testament = BOOKMETA[ref[0]].testament;
+  Promise.all([ensureBook(ref[0]), ensureLexicon(testament)])
+    .then(open)
+    .catch(() => {
+      if (btn) {
+        btn.textContent = "Could not load — tap to try again";
+      }
+    });
+}
+function finishGuidedTrail(trail) {
+  const stops = trail.stops.map((s, i) =>
+    (i + 1) + ". " + s.title + " — @" +
+    guidedTrailRefText(s) + " (“" + s.word + "”" +
+    (diveMode === "kid" ? "" : ", " + s.strongs) + ")");
+  const entries = journalEntries();
+  entries.push({
+    id: Date.now(),
+    date: todayLabel(),
+    ref: "Guided Trail — " + trail.name,
+    text: "Guided Trail walked: " + trail.name + "\n" +
+      stops.join("\n")
+  });
+  const saved = saveJournal(entries);
+  const box = $("guidedTrails");
+  if (!box) return;
+  box.innerHTML = "";
+  const card = document.createElement("div");
+  card.className = "card guided-trail-done-card";
+  const h = document.createElement("h2");
+  h.textContent = trail.name + " — walked ✓";
+  const p = document.createElement("p");
+  p.className = "note";
+  p.textContent = saved
+    ? "The path you walked is saved in your Journal " +
+      "as one entry — trail name and every stop. " +
+      "Walk it again anytime; nothing is owed."
+    : "The trail is marked walked on this device, " +
+      "but the Journal entry could not be saved — " +
+      "storage may be full or blocked. Export a " +
+      "backup from Settings when you can.";
+  const list = document.createElement("ol");
+  list.className = "guided-trail-done-list";
+  trail.stops.forEach(s => {
+    const li = document.createElement("li");
+    li.textContent = s.title + " — " +
+      guidedTrailRefText(s);
+    list.appendChild(li);
+  });
+  const row = document.createElement("div");
+  row.className = "guided-trail-nav";
+  const again = document.createElement("button");
+  again.type = "button";
+  again.className = "btn guided-trail-again";
+  again.textContent = "Walk it again";
+  again.addEventListener("click", () => {
+    const all = guidedTrailProgress();
+    const r = guidedTrailRecord(all, trail);
+    r.stop = 0;
+    r.visited = [];
+    r.finished = false;
+    saveGuidedTrailProgress(all);
+    openGuidedTrailStop(trail.id, 0);
+  });
+  const allTrails = document.createElement("button");
+  allTrails.type = "button";
+  allTrails.className = "btn primary guided-trail-all";
+  allTrails.textContent = "All trails";
+  allTrails.addEventListener("click", () => {
+    guidedTrailOpen = null;
+    showView("trails");
+  });
+  const journal = document.createElement("button");
+  journal.type = "button";
+  journal.className = "btn guided-trail-journal";
+  journal.textContent = "Open Journal";
+  journal.addEventListener("click", () => showView("journal"));
+  row.append(again, allTrails, journal);
+  card.append(h, p, list, row);
+  box.appendChild(card);
+  paintStudyCardProgress();
+}
+
 function showView(view, keepReturn) {
   setAaOpen(false); /* v38: settings never linger over a new tab */
   /* Listen v56: leaving Read pauses the reading; coming
@@ -9288,6 +9920,20 @@ function paintStudyCardProgress() {
         complete += 1;
       }
     });
+    const trailState = guidedTrailProgress();
+    const trailsDone = GUIDED_TRAILS.filter(t =>
+      trailState[t.id] && trailState[t.id].finished).length;
+    const trailsStarted = GUIDED_TRAILS.filter(t =>
+      trailState[t.id] && !trailState[t.id].finished &&
+      ((trailState[t.id].visited || []).length ||
+       trailState[t.id].stop > 0)).length;
+    set("trails", trailsDone || trailsStarted
+      ? trailsDone + " of " + GUIDED_TRAILS.length +
+        " trails walked" +
+        (trailsStarted ? " \u00b7 " + trailsStarted +
+          " in progress — resume anytime" : "")
+      : GUIDED_TRAILS.length +
+        " trails — begin with any stop");
     set("foundations", complete || questions
       ? complete + " of " + FOUNDATIONS.length +
         " studies complete \u00b7 " + questions +
@@ -9455,7 +10101,8 @@ function openStudy(node, origin, returnAction, mark) {
   studyOrigin = origin || [bookIdx, chapter, anchorVerse];
   studyReturnAction = returnAction || null;
   sheetMark = mark
-    ? { book: bookIdx, chapter, v: mark.v, word: mark.word, occ: mark.occ }
+    ? { book: studyOrigin[0], chapter: studyOrigin[1],
+        v: mark.v, word: mark.word, occ: mark.occ }
     : null;
   recordDive(node, studyOrigin,
     mark ? mark.word : null, mark ? mark.occ : -1);
@@ -9586,7 +10233,10 @@ function jumpToPinnedWord(ref, occ, part) {
     sheetMark = { book: ref[0], chapter: ref[1],
       v: ref[2], word: part, occ };
     studyOrigin = ref.slice();
-    studyReturnAction = null;
+    /* Exact return stands: stepping to another word
+       in the pinned verse keeps the road back to
+       where the dive began (a Guided Trail stop,
+       a worksheet, Doctrine). */
     const entry = entryFor(part, ref[0]);
     studyStack = [entry
       ? { type: "entry", id: entry.id }
@@ -17910,7 +18560,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-small-mode-switch-v160";
+const OFFLINE_CACHE = "radar-guided-trails-v161";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

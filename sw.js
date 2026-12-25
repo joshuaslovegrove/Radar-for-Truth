@@ -1,3 +1,6 @@
+/* Radar for Truth — offline cache, Guided
+   Trails stage 1 v161 (Joshua, Dec 25 2026,
+   5:40 AM). No new files; Download All 126. */
 /* Radar for Truth — offline cache, Small
    Guided/Reference switch v160 (Joshua, Dec 25
    2026, 5:31 AM): header center switch, Kid
@@ -652,7 +655,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-small-mode-switch-v160";
+const CACHE = "radar-guided-trails-v161";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
