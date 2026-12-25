@@ -1,3 +1,9 @@
+/* Radar for Truth — offline cache, Panel teacher
+   v134 (Joshua, Dec 25 2026, 2:41 AM: welcome
+   banner, section hints, first-3-dives ? lesson,
+   footer swipe tip; existing readers
+   grandfathered). No new files; Download All
+   stays 126 files, about 25 MB.) */
 /* Radar for Truth — offline cache, Welcome pulse
    v133 (Joshua, Dec 25 2026, 2:24 AM: first-time
    prompt doors, soft pulse on created). No new
@@ -503,7 +509,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-welcome-pulse-v133";
+const CACHE = "radar-panel-teacher-v134";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest

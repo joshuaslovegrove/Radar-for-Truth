@@ -1875,8 +1875,26 @@ Library live in the household version.
     off Genesis 1 the jump keeps a Back road to
     the exact place. No new files; Download All
     stays 126 files, about 25 MB.
-125. GitHub Pages live; test on a real phone
-126. Android wrapper (APK), signed, direct share
+125. Panel teacher v134 (Dec 25, 2026; Joshua
+    2:41 AM). Guilt-free classroom stage 1: the
+    word panel teaches itself without a wizard.
+    First Light open shows a welcome banner under
+    the pinned verse, drawers folded, Got it
+    retires it; it replaces the first-dive
+    whisper, never stacks. First Root, Branch,
+    or Fruit expansion shows a one-line hint
+    once. ? lesson marks stand on for a new
+    reader's first 3 dives unless they chose
+    otherwise, with a quiet Hide ? hints toggle
+    in the panel; Settings stays the lasting
+    home. A swipe tip rides above Save the first
+    session only. Existing readers are
+    grandfathered — no banner, no hints, nothing
+    changes. Classroom state rides the backup,
+    validated. No new files; Download All stays
+    126 files, about 25 MB.
+126. GitHub Pages live; test on a real phone
+127. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.

@@ -1,3 +1,20 @@
+/* Panel teacher v134 (Joshua, Dec 25 2026,
+   2:41 AM): guilt-free classroom stage 1 — the
+   panel teaches itself without a wizard. First
+   Light open shows a welcome banner under the
+   pinned verse (replacing the first-dive
+   whisper, never stacking); first Root/Branch/
+   Fruit expansion shows a one-line hint once;
+   ? lesson marks stand on for a new reader's
+   first 3 dives unless they chose otherwise,
+   with a quiet Hide ? hints toggle in-panel;
+   a swipe tip rides above Save the first
+   session only. Existing readers (saved state
+   before this build) are grandfathered: no
+   banner, no hints, nothing changes. State
+   rides radar.classroom in backup, validated.
+   No new files; Download All stays 126 files,
+   about 25 MB. */
 /* Welcome pulse v133 (Joshua, Dec 25 2026,
    2:24 AM): first-time prompt — "Tap any word to
    see its Hebrew/Greek root — or take a quick
@@ -1638,6 +1655,191 @@ function dismissHint(name) {
   store.set("hints", hints);
   paintReadWhisper();
 }
+/* Guilt-free classroom v134 (Joshua, Dec 25 2026,
+   2:41 AM: "Panel is a guilt free classroom").
+   One state record, radar.classroom, riding the
+   backup like every setting. A reader with saved
+   state from before this build is grandfathered
+   fully open — banner and hints retired unseen,
+   nothing re-locks, ever. A brand-new reader
+   starts in Starter: teacher first (v134), then
+   curiosity unlocks (v135). Kid stays its own
+   mode, never a rung; walks teach their own
+   steps and rest the classroom chrome. */
+function classroomDefaults(open) {
+  return {
+    v: 1,
+    grandfathered: !!open,
+    bannerSeen: !!open,
+    hintsSeen: { root: !!open, branch: !!open,
+      fruit: !!open },
+    dives: 0,
+    qChoice: false,
+    sessionSeen: false,
+    unlocks: { branch: !!open, fruit: !!open,
+      heavy: !!open },
+    openEverything: !!open,
+    exploredBranch: !!open,
+    exploredFruit: !!open,
+    heavyOffered: !!open
+  };
+}
+let classroom = store.get("classroom", null);
+const classroomWasFresh = !classroom ||
+  typeof classroom !== "object" ||
+  Array.isArray(classroom);
+if (classroomWasFresh) {
+  classroom = classroomDefaults(hadSavedState);
+} else {
+  const d = classroomDefaults(!!classroom.grandfathered);
+  for (const k of Object.keys(d)) {
+    if (!(k in classroom)) classroom[k] = d[k];
+  }
+  if (!classroom.hintsSeen ||
+      typeof classroom.hintsSeen !== "object") {
+    classroom.hintsSeen = d.hintsSeen;
+  }
+  if (!classroom.unlocks ||
+      typeof classroom.unlocks !== "object") {
+    classroom.unlocks = d.unlocks;
+  }
+  if (typeof classroom.dives !== "number" ||
+      !(classroom.dives >= 0)) classroom.dives = 0;
+}
+function saveClassroom() {
+  store.set("classroom", classroom);
+}
+/* Footer tip v134: first session only. The flag
+   is written at boot, so the tip can stand all
+   of the first session and never returns. */
+const classroomFirstSession =
+  !classroom.grandfathered && !classroom.sessionSeen;
+if (!classroom.sessionSeen) {
+  classroom.sessionSeen = true;
+  saveClassroom();
+} else if (classroomWasFresh) {
+  saveClassroom();
+}
+function classroomActive() {
+  return !classroom.grandfathered;
+}
+/* Teacher chrome stands in Light only: Kid has no
+   Root drawer to point at, Heavy stands open by
+   explicit choice (the banner's "everything
+   starts folded" would not be true there), and
+   a guided walk teaches its own exact steps. */
+function classroomTeacherActive() {
+  return classroomActive() && diveMode === "light" &&
+    !walk;
+}
+function classroomHintsActive() {
+  return classroomActive() && !classroom.qChoice &&
+    questionMarks && classroom.dives <= 3;
+}
+/* First-3-dives ? lesson v134: marks stand on
+   automatically while a new reader learns the
+   panel — only where they never chose otherwise.
+   A prior Hide choice always wins; nothing is
+   resurrected against the reader's word. */
+function classroomNoteDive() {
+  if (!classroomActive()) return;
+  classroom.dives += 1;
+  if (classroom.dives <= 3 && !classroom.qChoice &&
+      !questionMarks) {
+    questionMarks = true;
+    applyQuestionMarks();
+  }
+  saveClassroom();
+}
+const CLASSROOM_HINTS = {
+  root: "Original Hebrew or Greek meaning and " +
+    "how often it appears in Scripture.",
+  branch: "Related words and Scripture " +
+    "Threads\u2014tap any cross-reference to peek " +
+    "at surrounding verses.",
+  fruit: "Save this word, add a Fruit tag, or " +
+    "write a note\u2014it grows in your Garden " +
+    "under Study."
+};
+/* Section hint v134: first expansion only, one
+   muted line at the top of the section, small
+   dismiss. Seen is saved when shown, so it
+   teaches once and then declutters for good. */
+function classroomSectionHint(key, body) {
+  if (!classroomTeacherActive() || !body) return;
+  if (classroom.hintsSeen[key]) return;
+  if (body.querySelector(".classroom-hint")) return;
+  classroom.hintsSeen[key] = true;
+  saveClassroom();
+  const hint = document.createElement("div");
+  hint.className = "classroom-hint";
+  hint.dataset.hint = key;
+  const text = document.createElement("span");
+  text.textContent = CLASSROOM_HINTS[key];
+  const dismiss = document.createElement("button");
+  dismiss.type = "button";
+  dismiss.className = "classroom-hint-dismiss";
+  dismiss.textContent = "\u2715";
+  dismiss.setAttribute("aria-label",
+    "Dismiss this hint");
+  dismiss.addEventListener("click", () => hint.remove());
+  hint.append(text, dismiss);
+  body.prepend(hint);
+}
+function classroomHideHintsButton() {
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "btn classroom-hide-hints";
+  btn.textContent = "Hide ? hints";
+  btn.setAttribute("aria-label",
+    "Hide the ? lesson marks — bring them back " +
+    "anytime in Settings, then tap Show");
+  btn.addEventListener("click", () => {
+    setQuestionMarks(false);
+    if (studyStack.length &&
+        !els.panel.classList.contains("hidden")) {
+      renderPanel();
+    }
+  });
+  return btn;
+}
+/* Welcome banner v134: first Light open only,
+   right under the pinned verse, drawers folded.
+   Got it retires it (and the whisper it
+   replaces) for good. */
+function buildClassroomBanner() {
+  const banner = document.createElement("div");
+  banner.className = "classroom-banner";
+  banner.setAttribute("role", "note");
+  const text = document.createElement("p");
+  text.className = "classroom-banner-text";
+  text.textContent = "Welcome to your Word Panel. " +
+    "Everything starts folded so you only open " +
+    "what you need. Tap Root to see the original " +
+    "language, or tap any ? to learn what a " +
+    "section does.";
+  const actions = document.createElement("div");
+  actions.className = "classroom-banner-actions";
+  const gotIt = document.createElement("button");
+  gotIt.type = "button";
+  gotIt.className = "btn primary classroom-got-it";
+  gotIt.textContent = "Got it";
+  gotIt.setAttribute("aria-label",
+    "Got it — hide this welcome banner");
+  gotIt.addEventListener("click", () => {
+    classroom.bannerSeen = true;
+    saveClassroom();
+    dismissHint("dive");
+    dismissHint("question");
+    renderPanel();
+  });
+  actions.appendChild(gotIt);
+  if (classroomHintsActive()) {
+    actions.appendChild(classroomHideHintsButton());
+  }
+  banner.append(text, actions);
+  return banner;
+}
 /* Seamless journal v55: gentle prompt state. One rotating
    line a day atop today's canvas; dismissing hides it for
    that day only, Settings turns prompts off for good.
@@ -2144,6 +2346,13 @@ function applyQuestionMarks() {
   store.set("questionMarks", questionMarks);
 }
 function setQuestionMarks(show) {
+  /* Classroom v134: any explicit Show/Hide is the
+     reader's choice and always wins over the
+     first-3-dives automatic lesson marks. */
+  if (!classroom.qChoice) {
+    classroom.qChoice = true;
+    saveClassroom();
+  }
   questionMarks = !!show;
   if (questionMarks) {
     /* v122 restore road: Show brings every ?
@@ -3022,6 +3231,10 @@ function makeDrawer(parent, layer, label, legacyLayers, explainerKey) {
       touchSeed(studyStack[studyStack.length - 1],
         "explore:" + (layer === "meaning" ? "root" : "branch"));
       paintStageDots();
+      /* Classroom v134: first Root/Branch expansion
+         teaches itself with a one-line hint. */
+      classroomSectionHint(
+        layer === "meaning" ? "root" : "branch", body);
     }
     /* Mode walks v72: Light walk drawer steps — Root &
        Lexicon (step 2), then Scripture Threads (step 3).
@@ -3206,6 +3419,8 @@ function seedPill(parent, key, glyph, label, opts) {
       touchSeed(studyStack[studyStack.length - 1],
         "explore:fruit");
       paintStageDots();
+      /* Classroom v134: first Fruit expansion hint. */
+      classroomSectionHint("fruit", body);
     }
     if (popupMode && !inlineAll) {
       open = !!v;
@@ -7956,6 +8171,7 @@ function recordDive(node, ref, word, occ) {
   store.set("diveHistory", hist.slice(0, 12));
 }
 function openStudy(node, origin, returnAction, mark) {
+  classroomNoteDive(); /* v134: first-3-dives ? lesson */
   sheetFreshDive = true; /* v102: fresh dive starts calm */
   touchSeed(node, "dive"); /* v106: plant / return */
   /* Listen v56: diving pauses the reading; closing the
@@ -7986,6 +8202,7 @@ function openStudy(node, origin, returnAction, mark) {
   ensureWordIndex().then(() => { if (studyStack.length) renderPanel(); }).catch(() => {});
 }
 function branchStudy(node) {
+  classroomNoteDive(); /* v134 */
   closeSeedPopup(false); /* v121: nested branch closes popup first */
   sheetFreshDive = false; /* v102: trail keeps drawer state */
   /* v106: branching grows the seed you branched from,
@@ -8085,6 +8302,7 @@ function paintPanelControls() {
    kept. Walks keep their exact steps. */
 function jumpToPinnedWord(ref, occ, part) {
   if (walk || !studyStack.length || !ref) return;
+  classroomNoteDive(); /* v134 */
   if (sheetMark && sheetMark.book === ref[0] &&
       sheetMark.chapter === ref[1] && sheetMark.v === ref[2] &&
       sheetMark.occ === occ && studyStack.length === 1) return;
@@ -8945,7 +9163,22 @@ function renderPanel() {
   if (els.panelFoot) els.panelFoot.innerHTML = "";
   const questionRestore =
     !questionMarks && !hints.questionRestore;
-  if (!hints.dive || (!hints.question && questionMarks) ||
+  /* Classroom v134: the welcome banner replaces
+     the first-dive whisper — never stacked. Once
+     the banner is retired, a quiet Hide ? hints
+     row stands while the first-3-dives lesson
+     marks are active, then declutters away. */
+  const showClassroomBanner =
+    classroomTeacherActive() && !classroom.bannerSeen;
+  if (showClassroomBanner) {
+    els.panelBody.appendChild(buildClassroomBanner());
+  } else if (classroomTeacherActive() &&
+      classroomHintsActive()) {
+    const row = document.createElement("div");
+    row.className = "classroom-hide-row";
+    row.appendChild(classroomHideHintsButton());
+    els.panelBody.appendChild(row);
+  } else if (!hints.dive || (!hints.question && questionMarks) ||
       questionRestore) {
     const tip = document.createElement("div");
     tip.className = "dive-whisper";
@@ -9148,6 +9381,19 @@ function renderPanel() {
   });
   /* Seed explainers v102: Save pins to the sheet foot */
   saveBtn.classList.add("save-journal-btn");
+  /* Classroom v134: swipe tip above the Save bar,
+     first session only, resting during walks so
+     their exact steps stand alone. One quiet
+     line; Save and the note footer keep their
+     room in Easy reading. */
+  if (els.panelFoot && classroomFirstSession && !walk) {
+    const tip = document.createElement("p");
+    tip.className = "classroom-footer-tip";
+    tip.textContent = "Tip: Swipe left or right to " +
+      "step to the next word, or tap \u2715 to " +
+      "return to reading.";
+    els.panelFoot.appendChild(tip);
+  }
   if (els.panelFoot) els.panelFoot.appendChild(saveRow);
   else foot.appendChild(saveRow);
   /* Gentle engagement v84: Share beside Save — Save
@@ -9204,7 +9450,9 @@ function renderPanel() {
   /* Seed explainers v102: sticky jump bar at the top */
   const jumpBar = buildJumpBar(node);
   if (jumpBar) {
-    const tip = els.panelBody.querySelector(".dive-whisper");
+    const tip = els.panelBody.querySelector(
+      ".dive-whisper, .classroom-banner, " +
+      ".classroom-hide-row");
     if (tip) tip.after(jumpBar);
     else els.panelBody.prepend(jumpBar);
   }
@@ -15128,6 +15376,29 @@ function validateBackupData(data) {
         data[k] < 0)) return bad("settings");
   }
   if ("hints" in data && !plain(data.hints)) return bad("settings");
+  /* Guilt-free classroom v134: teacher/unlock
+     state rides the backup, validated plainly. */
+  if ("classroom" in data) {
+    const c = data.classroom;
+    if (!plain(c)) return bad("classroom");
+    for (const f of ["grandfathered", "bannerSeen",
+        "qChoice", "sessionSeen", "openEverything",
+        "exploredBranch", "exploredFruit",
+        "heavyOffered"]) {
+      if (f in c && typeof c[f] !== "boolean") {
+        return bad("classroom");
+      }
+    }
+    if ("dives" in c && (typeof c.dives !== "number" ||
+        c.dives < 0)) return bad("classroom");
+    for (const f of ["hintsSeen", "unlocks"]) {
+      if (f in c && (!plain(c[f]) ||
+          Object.values(c[f])
+            .some(v => typeof v !== "boolean"))) {
+        return bad("classroom");
+      }
+    }
+  }
   /* Thought weaving v90: compare pin rides the backup. */
   if ("comparePin" in data && data.comparePin !== null &&
       (!plain(data.comparePin) ||
@@ -15446,7 +15717,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-welcome-pulse-v133";
+const OFFLINE_CACHE = "radar-panel-teacher-v134";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

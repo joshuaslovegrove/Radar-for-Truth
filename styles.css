@@ -3399,3 +3399,59 @@ html[data-easy="on"] .fruit-tag-chip{min-height:64px}
   .word.welcome-pulse{animation:none}
 }
 html[data-easy="on"] .whisper-door{min-height:56px}
+
+/* Panel teacher v134 (Joshua, Dec 25 2026,
+   2:41 AM): calm classroom chrome — welcome
+   banner, section hints, hide row, footer tip.
+   Wraps clean in Easy reading and large text;
+   targets stay honest. */
+.classroom-banner{
+  border:2px solid var(--control-border);
+  border-radius:16px; background:var(--surface2);
+  padding:12px 14px; margin:8px 0 4px;
+}
+.classroom-banner-text{margin:0; line-height:1.55}
+.classroom-banner-actions{
+  display:flex; flex-wrap:wrap; gap:8px;
+  margin-top:10px; align-items:center;
+}
+.classroom-got-it{min-height:52px; border-radius:999px;
+  font-weight:bold; padding:10px 22px}
+.classroom-hide-hints{
+  min-height:52px; border-radius:999px;
+  font-weight:bold; padding:10px 18px;
+}
+.classroom-hide-row{
+  display:flex; justify-content:center;
+  padding:6px 2px 0;
+}
+.classroom-hint{
+  display:flex; align-items:center; gap:10px;
+  color:var(--muted); font-size:.92em;
+  line-height:1.5; padding:8px 2px 10px;
+  border-bottom:1px solid var(--border);
+  margin-bottom:8px;
+}
+.classroom-hint span{flex:1 1 auto}
+.classroom-hint-dismiss{
+  flex:none; min-width:48px; min-height:48px;
+  border-radius:999px; font:inherit; font-weight:bold;
+  border:2px solid var(--control-border);
+  background:var(--surface2); color:var(--text);
+  cursor:pointer;
+}
+.classroom-hint-dismiss:focus-visible,
+.classroom-got-it:focus-visible,
+.classroom-hide-hints:focus-visible{
+  outline:4px solid var(--accent); outline-offset:2px;
+}
+.classroom-footer-tip{
+  flex:1 1 100%; margin:0; color:var(--muted);
+  font-size:.9em; line-height:1.45;
+  text-align:center; padding:2px 4px 0;
+}
+html[data-easy="on"] .classroom-got-it,
+html[data-easy="on"] .classroom-hide-hints{min-height:64px}
+html[data-easy="on"] .classroom-hint-dismiss{
+  min-width:56px; min-height:56px}
+html[data-easy="on"] .classroom-banner{padding:16px}
