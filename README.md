@@ -1499,8 +1499,23 @@ Library live in the household version.
     deleted; BSB untouched; no new stored state.
     No new files; Download All stays 126 files,
     about 25 MB.
-94. GitHub Pages live; test on a real phone
-95. Android wrapper (APK), signed, direct share
+94. Root flow v103 (Dec 24, 2026; Joshua 7:48 PM,
+    stage 2 of 3). The jump bar becomes a tappable
+    root path riding sticky atop the dive sheet:
+    Seed ● (the word and its meaning) -> Root ▼
+    (first mention and the lexicon drawer) ->
+    Branch ▲ (threads and echoes) -> Fruit ◎ (one
+    good question, note, pinned Save). Shapes and
+    words carry each step, the current step ringed
+    and underlined; sublabels name the first
+    reference and the echo count honestly. Kid
+    walks Seed -> First -> Story -> Tell; an
+    untraced word claims no Root or Branch it does
+    not have. A ? at the path's end explains it in
+    mode words. No new files; Download All stays
+    126 files, about 25 MB.
+95. GitHub Pages live; test on a real phone
+96. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.

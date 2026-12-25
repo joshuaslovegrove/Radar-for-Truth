@@ -1,4 +1,9 @@
-/* Radar for Truth — offline cache, seed explainers v102
+/* Radar for Truth — offline cache, root flow v103
+   (Joshua, Dec 24 2026, 7:48 PM, stage 2 of 3: the
+   jump bar becomes a tappable Seed -> Root -> Branch
+   -> Fruit path. No new files; Download All stays
+   126 files, about 25 MB.) */
+/* Seed explainers v102
    (Joshua, Dec 24 2026, 7:48 PM: "Deep dive needs more
    '?' explaining how things work within the panel. Also
    needs better flows like roots. I do to much scrolling.
@@ -413,7 +418,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-seed-explainers-v102";
+const CACHE = "radar-root-flow-v103";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest

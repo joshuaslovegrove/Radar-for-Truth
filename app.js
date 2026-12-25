@@ -1,3 +1,14 @@
+/* Root flow v103 (Joshua, Dec 24 2026, 7:48 PM:
+   "needs better flows like roots" — stage 2 of 3).
+   The jump bar becomes a tappable root path riding
+   sticky atop the sheet: Seed ● (word + meaning) ->
+   Root ▼ (first mention + lexicon) -> Branch ▲
+   (threads + echoes) -> Fruit ◎ (question, note,
+   save), shapes and words, current step ringed.
+   Kid: Seed -> First -> Story -> Tell. Untraced
+   words claim no Root or Branch they do not have.
+   No new files; Download All stays 126 files,
+   about 25 MB.) */
 /* Seed explainers v102 (Joshua, Dec 24 2026, 7:48 PM:
    "Deep dive needs more '?' explaining how things work
    within the panel. Also needs better flows like roots.
@@ -6771,12 +6782,20 @@ function renderTrail() {
   trail.appendChild(row);
 }
 
-/* Seed explainers v102 scroll cut: a sticky jump bar
-   rides the top of the sheet — the word's name stays
-   in sight, and one tap lands on Meaning, Root,
-   Threads, or Ask instead of a long scroll. Drawer
-   chips open their drawer first. Hidden in a guided
-   walk so walk steps stay exact. */
+/* Root flow v103 (Joshua, Dec 24 2026, 7:48 PM:
+   "needs better flows like roots" — stage 2 of 3).
+   The v102 jump bar grows into a tappable root path
+   that rides sticky at the top of the sheet:
+   Seed (the word and its meaning) -> Root (first
+   mention and the lexicon drawer) -> Branch (threads
+   and echoes) -> Fruit (one good question, note,
+   save). Shapes and words carry each step — ● seed,
+   ▼ root, ▲ branch, ◎ fruit — never color alone.
+   Kid walks Seed -> First -> Story -> Tell in plain
+   words; an untraced word honestly shows no Root or
+   Branch it does not have. Drawer nodes open their
+   drawer first. Hidden in a guided walk so walk
+   steps stay exact. */
 let currentJumpBar = null;
 function jumpToPanelTarget(target) {
   if (!target || !els.panelBody) return;
@@ -6785,76 +6804,150 @@ function jumpToPanelTarget(target) {
   els.panelBody.scrollTop =
     Math.max(0, target.offsetTop - barH - 10);
 }
-function addJumpChip(key, label, aria, action) {
+function paintFlowCurrent(key) {
+  const bar = currentJumpBar;
+  if (!bar) return;
+  bar.querySelectorAll(".flow-node").forEach(n => {
+    const current = n.dataset.jump === key;
+    n.classList.toggle("flow-current", current);
+    if (current) n.setAttribute("aria-current", "true");
+    else n.removeAttribute("aria-current");
+  });
+}
+function addFlowNode(key, glyph, label, sub, aria, action) {
   const bar = currentJumpBar;
   if (!bar || bar.querySelector('[data-jump="' + key + '"]')) {
-    return;
+    return null;
   }
-  const chip = document.createElement("button");
-  chip.type = "button";
-  chip.className = "jump-chip";
-  chip.dataset.jump = key;
-  chip.textContent = label;
-  chip.setAttribute("aria-label", aria);
-  chip.addEventListener("click", action);
+  const sep = document.createElement("span");
+  sep.className = "flow-sep";
+  sep.setAttribute("aria-hidden", "true");
+  sep.textContent = "\u2192";
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "flow-node";
+  btn.dataset.jump = key;
+  const top = document.createElement("span");
+  top.className = "flow-node-top";
+  const g = document.createElement("span");
+  g.className = "flow-glyph";
+  g.setAttribute("aria-hidden", "true");
+  g.textContent = glyph;
+  const lab = document.createElement("span");
+  lab.className = "flow-label";
+  lab.textContent = label;
+  top.append(g, lab);
+  btn.appendChild(top);
+  if (sub) {
+    const s = document.createElement("span");
+    s.className = "flow-sub";
+    s.textContent = sub;
+    btn.appendChild(s);
+  }
+  btn.setAttribute("aria-label", aria);
+  btn.addEventListener("click", () => {
+    paintFlowCurrent(key);
+    action();
+  });
   const ask = bar.querySelector('[data-jump="ask"]');
-  if (ask && key !== "ask") bar.insertBefore(chip, ask);
-  else bar.appendChild(chip);
+  if (ask && key !== "ask") {
+    bar.insertBefore(sep, ask.previousSibling);
+    bar.insertBefore(btn, ask.previousSibling);
+  } else {
+    if (bar.querySelector(".flow-node")) bar.appendChild(sep);
+    bar.appendChild(btn);
+  }
+  return btn;
+}
+/* v102 name kept for the Kid story card's late chip */
+function addJumpChip(key, label, aria, action) {
+  return addFlowNode(key, "\u25b2", label.replace(/^Story$/, "Story"),
+    "retelling", aria, action);
 }
 function buildJumpBar(node) {
   currentJumpBar = null;
   if (walk) return null;
   const bar = document.createElement("div");
-  bar.className = "jump-bar";
+  bar.className = "jump-bar flow-bar";
   bar.setAttribute("role", "group");
-  bar.setAttribute("aria-label",
-    "Jump to a part of this word study");
-  const name = document.createElement("span");
-  name.className = "jump-word";
-  name.textContent = nodeLabel(node);
-  bar.appendChild(name);
+  bar.setAttribute("aria-label", diveMode === "kid"
+    ? "Word path: seed, first, story, tell — tap a step"
+    : "Root path: seed, root, branch, fruit — tap a step");
   currentJumpBar = bar;
+  const entry = node.type === "entry" ? byId[node.id] : null;
   const meaning = els.panelBody.querySelector(".plain-label-row");
-  if (meaning) {
-    addJumpChip("meaning",
-      diveMode === "kid" ? "Meaning" : "Meaning",
-      "Jump to " + (diveMode === "kid"
-        ? "What it means" : "Plain sense"),
-      () => jumpToPanelTarget(meaning));
-  }
   const first = els.panelBody.querySelector(
     ".first-line-box, .first-mention, .kid-story");
-  if (diveMode === "kid" && first) {
-    addJumpChip("first", "\u2605 First",
-      "Jump to where this word first shows up",
-      () => jumpToPanelTarget(first));
+  /* Seed: the word itself and what it means */
+  addFlowNode("seed", "\u25cf", "Seed", nodeLabel(node),
+    "Seed: " + nodeLabel(node) + " — jump to " +
+      (diveMode === "kid" ? "What it means" : "Plain sense"),
+    () => {
+      if (meaning) jumpToPanelTarget(meaning);
+      else els.panelBody.scrollTop = 0;
+    });
+  if (diveMode === "kid") {
+    if (first) {
+      addFlowNode("first", "\u2605", "First",
+        entry && entry.first ? refText(entry.first) : "",
+        "First: where this word first shows up — jump there",
+        () => jumpToPanelTarget(first));
+    }
+    /* Story node joins late, only where a story stands */
+  } else {
+    sheetDrawers.forEach(d => {
+      if (!d.head) return;
+      const isRoot = d.layer === "meaning";
+      const related = entry && Array.isArray(entry.related)
+        ? entry.related.length : 0;
+      addFlowNode(isRoot ? "root" : "branch",
+        isRoot ? "\u25bc" : "\u25b2",
+        isRoot ? "Root" : "Branch",
+        isRoot
+          ? (entry && entry.first
+              ? "\u2605 " + refText(entry.first)
+              : (entry ? entry.strongs : ""))
+          : (related
+              ? related + (related === 1 ? " echo" : " echoes")
+              : "threads"),
+        (isRoot ? "Root: first mention and Root & Lexicon"
+                : "Branch: Scripture Threads and echoes") +
+          " — jump there and open it",
+        () => {
+          if (d.head.getAttribute("aria-expanded") !== "true") {
+            d.head.click();
+          }
+          jumpToPanelTarget(
+            d.head.closest(".drawer-row") || d.head);
+        });
+    });
+    if (!entry && first) {
+      /* Untraced word: no Root or Branch to claim —
+         the first mention stands in their place. */
+      addFlowNode("first", "\u2605", "First", "",
+        "First mention — jump there",
+        () => jumpToPanelTarget(first));
+    }
   }
-  sheetDrawers.forEach(d => {
-    if (!d.head) return;
-    const isRoot = d.layer === "meaning";
-    addJumpChip(isRoot ? "root" : "threads",
-      isRoot ? "Root" : "Threads",
-      "Jump to " + (isRoot
-        ? "Root & Lexicon" : "Scripture Threads") +
-        " and open it",
-      () => {
-        if (d.head.getAttribute("aria-expanded") !== "true") {
-          d.head.click();
-        }
-        jumpToPanelTarget(
-          d.head.closest(".drawer-row") || d.head);
-      });
-  });
   const ask = els.panelBody.querySelector(".one-question");
   if (ask) {
-    addJumpChip("ask", "Ask",
-      "Jump to One good question and the note line",
+    addFlowNode("ask", "\u25ce",
+      diveMode === "kid" ? "Tell" : "Fruit",
+      diveMode === "kid" ? "say what you noticed" : "jot · save",
+      (diveMode === "kid"
+        ? "Tell: one question and the note line"
+        : "Fruit: One good question, the note line, " +
+          "and Save below") + " — jump there",
       () => jumpToPanelTarget(ask));
   }
-  if (bar.querySelectorAll(".jump-chip").length < 2) {
+  if (bar.querySelectorAll(".flow-node").length < 2) {
     currentJumpBar = null;
     return null;
   }
+  /* ? for the path itself, at the bar's end */
+  appendExplainer(bar, "flow",
+    "How the seed, root, branch, fruit path works");
+  paintFlowCurrent("seed");
   return bar;
 }
 function renderPanel() {
@@ -7681,6 +7774,25 @@ const PANEL_EXPLAINERS = {
     heavy: "Story card: Egermeier (1922) retelling, " +
       "labeled, with dig-in questions drawn only " +
       "from the opening shown."
+  },
+  flow: {
+    kid: "The path at the top: Seed is the word. " +
+      "First is where it first shows up. Story " +
+      "retells the chapter. Tell is where you say " +
+      "what you noticed. Tap any step to jump there.",
+    light: "The root path: Seed is the word and its " +
+      "Plain sense. Root digs to the first mention " +
+      "and the lexicon. Branch follows threads and " +
+      "echoes where the word travels. Fruit is " +
+      "where it lands in your life — one good " +
+      "question, a note, Save to Journal. Tap any " +
+      "step to jump; drawers open as you land.",
+    heavy: "Root path navigation: Seed (Plain sense), " +
+      "Root (first mention, Root & Lexicon open), " +
+      "Branch (Scripture Threads, echoes, commentary), " +
+      "Fruit (question, note, pinned Save). The " +
+      "current step carries a ring and underline — " +
+      "shape and words, never color alone."
   },
   save: {
     kid: "Save keeps this word in today's journal. " +
@@ -12902,7 +13014,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-seed-explainers-v102";
+const OFFLINE_CACHE = "radar-root-flow-v103";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
