@@ -1,3 +1,10 @@
+/* Guide tab pills v205 (Joshua, Dec 25 2026,
+   ~11:45 AM screenshot): Study / Search / Journal
+   Guide links stand as centered hollow pills docked
+   just above the tab bar (styles.css), clear of
+   results and footer, safe-area aware, 48px targets
+   (60px Easy). Same openHelp door; Read keeps its
+   top-bar Guide pill. */
 /* First-mention pill v204 (Joshua, Dec 25 2026,
    ~11:36 AM): first mention moves into the Plain
    sense box as a pill beside Listen — reference
@@ -4352,7 +4359,9 @@ if (els.howtoBtn) {
 }
 /* Intuitive order v58: quiet Help lines where a stranger
    would look. Each opens How to Use (the walk lives
-   there) through the same door as the top-bar button. */
+   there) through the same door as the top-bar button.
+   Guide tab pills v205: Study / Search / Journal links
+   dock as hollow pills above the tab bar in CSS. */
 document.querySelectorAll("[data-help-link]").forEach(btn => {
   btn.addEventListener("click", openHelp);
 });
@@ -20527,7 +20536,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-first-pill-v204";
+const OFFLINE_CACHE = "radar-guide-tab-pills-v205";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

@@ -2739,6 +2739,19 @@ Library live in the household version.
     the ? explainers name the new place. Targets
     48px, 60px Easy, row wraps calm. No new files;
     Download All stays 126.
+170v. Guide tab pills v205 (Dec 25, 2026; Joshua,
+    ~11:45 AM screenshot): the bare "Guide — how
+    search works" link mid-screen becomes a centered
+    hollow pill docked just above the tab bar, and
+    Study and Journal carry the same pill in the
+    same place — one uniform road per tab, Read
+    keeping its top-bar Guide. Safe-area aware,
+    48px targets (60px Easy), footer clearance so
+    results and the BSB line scroll clear, and the
+    pill lifts above the Listen mini-player, backup
+    nudge, and storage banner instead of hiding
+    under them. Same openHelp handler. No new
+    files; Download All stays 126.
 171. GitHub Pages live; test on a real phone
 172. Android wrapper (APK), signed, direct share
 

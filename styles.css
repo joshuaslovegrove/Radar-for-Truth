@@ -4175,3 +4175,70 @@ html[data-easy="on"] .glance-listen-row .panel-listen-btn{
 html[data-easy="on"] .glance-action-row .glance-first-pill{
   min-height:60px; padding:12px 20px;
 }
+
+/* Guide tab pills v205 (Joshua, Dec 25 2026,
+   ~11:45 AM screenshot): the bare Guide link
+   mid-screen on Search becomes a centered hollow
+   pill docked just above the tab bar; Study and
+   Journal carry the same pill in the same place.
+   Each pill lives inside its own view, so only the
+   open tab's pill stands (Study's rests with the
+   dashboard when a study section opens). Read
+   keeps its top-bar Guide pill. Safe-area aware,
+   48px target, 60px Easy; footer clearance below
+   lets results and the BSB line scroll clear. */
+.guide-tab-pill{
+  position:fixed; left:50%; transform:translateX(-50%);
+  bottom:calc(var(--tabbar-h) +
+    env(safe-area-inset-bottom, 0px) + 10px);
+  z-index:26; margin:0;
+  width:max-content; max-width:calc(100vw - 24px);
+  min-height:48px; padding:10px 20px;
+  border:2px solid var(--control-border);
+  border-radius:999px; background:var(--surface);
+  color:var(--text); font-weight:bold;
+  text-decoration:none; line-height:1.35;
+  box-shadow:0 6px 22px rgba(0,0,0,.35);
+  transition:bottom .28s ease;
+}
+.guide-tab-pill:hover{border-color:var(--accent); color:var(--text)}
+html[data-easy="on"] .guide-tab-pill{
+  min-height:60px; padding:12px 22px;
+}
+/* Room to scroll the last result / entry and the
+   BSB footer line clear of the docked pill. */
+body:has(#view-study:not(.hidden)) footer,
+body:has(#view-search:not(.hidden)) footer,
+body:has(#view-journal:not(.hidden)) footer{
+  padding-bottom:88px;
+}
+html[data-easy="on"] body:has(#view-study:not(.hidden)) footer,
+html[data-easy="on"] body:has(#view-search:not(.hidden)) footer,
+html[data-easy="on"] body:has(#view-journal:not(.hidden)) footer{
+  padding-bottom:100px;
+}
+/* Other bottom docks keep their place; the Guide
+   pill lifts above them instead of hiding under. */
+body.listen-mini-on .guide-tab-pill{
+  bottom:calc(var(--tabbar-h) +
+    env(safe-area-inset-bottom, 0px) + 94px);
+}
+body:has(#backupPrompt:not(.hidden)) .guide-tab-pill{
+  bottom:calc(var(--tabbar-h) +
+    env(safe-area-inset-bottom, 0px) + 150px);
+}
+body.listen-mini-on:has(#backupPrompt:not(.hidden))
+  .guide-tab-pill{
+  bottom:calc(var(--tabbar-h) +
+    env(safe-area-inset-bottom, 0px) + 234px);
+}
+body:has(.storage-failure:not(.hidden)) .guide-tab-pill{
+  bottom:calc(var(--tabbar-h) +
+    env(safe-area-inset-bottom, 0px) + 196px);
+}
+@media (prefers-reduced-motion: reduce){
+  .guide-tab-pill{transition:none}
+}
+@media print{
+  .guide-tab-pill{display:none !important}
+}
