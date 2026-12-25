@@ -2259,8 +2259,20 @@ Library live in the household version.
     seed pills, stepping, Save footer, walks, and
     classroom untouched. No new files; Download
     All stays 126 files.
-151. GitHub Pages live; test on a real phone
-152. Android wrapper (APK), signed, direct share
+151. Small Guided/Reference switch v160 (Dec 25,
+    2026; Joshua, 5:31 AM: "Put Guided/Reference
+    up there but small"; 5:32 AM: "Kid will stay
+    elsewhere"). Unified header center carries a
+    small Guided/Reference segmented switch, 48px
+    targets, same explicit road as Settings
+    (remembered; Reference opens the classroom).
+    In Kid mode the switch rests hidden; Kid
+    selection stays in Settings/Help. Walks
+    disable the switch so steps stay exact.
+    Header only; nothing else touched. No new
+    files; Download All stays 126 files.
+152. GitHub Pages live; test on a real phone
+153. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.

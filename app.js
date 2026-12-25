@@ -1,3 +1,8 @@
+/* Small Guided/Reference switch v160 (Joshua, Dec
+   25 2026, 5:31 AM): unified header center, small
+   visual, 48px targets; Kid stays elsewhere and
+   the switch rests hidden in Kid mode; walks
+   disable it. Header only. Download All 126. */
 /* Unified panel header v159 (Joshua, Dec 25 2026,
    5:28 AM): Saved path left, Back and ? beside it,
    close right, one calm row. Header only; nothing
@@ -2747,7 +2752,8 @@ const $ = id => document.getElementById(id);
 const els = {};
 ["placePillBtn","pickerPanel","pickerTitle","pickerBody",
  "pickerBack","pickerCancel","pickerFilterForm","pickerFilterInput","pickerFilterStatus","bookNote","overviewToggle","contextCard","chapterHeading","verses",
- "panel","panelBackdrop","panelBody","panelFoot","panelVerse","panelTrail","panelTrailBtn","panelHelp",
+ "panel","panelBackdrop","panelBody","panelFoot","panelVerse","panelTrail","panelTrailBtn",
+ "panelModeSwitch","panelModeGuided","panelModeReference",
  "panelDrag","panelSubbar","panelWordPrev","panelListen","panelWordNext",
  "portionBar","journalRef","journalText",
  "journalList","journalStatus","themeToggle","studyMarksToggle","marksLegend","aaBtn","aaPopover","aaClose",
@@ -2996,6 +3002,7 @@ function applyDiveMode() {
   });
   if (els.diveModeNote) els.diveModeNote.textContent =
     DIVE_MODE_NOTES[diveMode];
+  paintPanelModeSwitch();
   store.set("diveMode", diveMode);
   paintHelpModes();
   /* Sentence starters v141: Kid wording follows
@@ -3067,6 +3074,40 @@ function setDiveMode(mode, opts) {
   if (!btn) return;
   btn.addEventListener("click", () =>
     setDiveMode(mode, { explicit: true }));
+});
+/* Small Guided/Reference switch v160 (Joshua, Dec 25
+   2026, 5:31 AM): header center, small visual, honest
+   48px targets. Kid stays in Settings/Help — in Kid
+   mode the switch rests hidden, never trapping the
+   reader. Walks disable it so steps stay exact.
+   Switching is explicit, same road as Settings:
+   remembered, and Reference opens the classroom. */
+function paintPanelModeSwitch() {
+  if (!els.panelModeSwitch) return;
+  const kid = diveMode === "kid";
+  els.panelModeSwitch.classList.toggle("hidden", kid);
+  [["light", els.panelModeGuided],
+   ["heavy", els.panelModeReference]].forEach(([mode, btn]) => {
+    if (!btn) return;
+    btn.disabled = !!walk;
+    btn.setAttribute("aria-pressed",
+      diveMode === mode ? "true" : "false");
+    btn.setAttribute("aria-label", "Deep dive mode: " +
+      MODE_LABELS[mode] +
+      (diveMode === mode ? " (chosen)" : "") +
+      (walk ? " — switch rests during the walk" : ""));
+    btn.title = walk
+      ? "Mode switch rests during the walk"
+      : "Deep dive mode: " + MODE_LABELS[mode];
+  });
+}
+[["light", els.panelModeGuided],
+ ["heavy", els.panelModeReference]].forEach(([mode, btn]) => {
+  if (!btn) return;
+  btn.addEventListener("click", () => {
+    if (walk || diveMode === "kid") return;
+    setDiveMode(mode, { explicit: true });
+  });
 });
 /* Classroom v135: Settings Open everything —
    the lasting home beside the locked seed. */
@@ -4556,6 +4597,7 @@ function exitWalk() {
   if (!walk) return;
   const saved = walk.saved;
   walk = null;
+  paintPanelModeSwitch();
   if (typeof stopListen === "function") stopListen();
   paintWalkCoach();
   applyWalkTarget();
@@ -4610,6 +4652,7 @@ function startWalk(mode) {
   if (typeof stopListen === "function") stopListen();
   walk = { mode, step: 1,
     saved: { bookIdx, chapter, anchorVerse } };
+  paintPanelModeSwitch();
   if (!els.panel.classList.contains("hidden")) closePanel(false);
   clearReturn();
   const place = WALK_DEFS[mode].place;
@@ -17867,7 +17910,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-unified-panel-header-v159";
+const OFFLINE_CACHE = "radar-small-mode-switch-v160";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

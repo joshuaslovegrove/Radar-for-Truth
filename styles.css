@@ -3725,3 +3725,32 @@ html[data-easy="on"] .panel-unified-head .panel-top-btn{min-height:60px}
 @media (max-width:380px){
   .panel-topbar.panel-unified-head{gap:2px}
 }
+
+/* Small Guided/Reference switch v160: centered in
+   the unified header, small visual, honest 48px
+   targets (60px Easy). Kid mode hides it (JS). */
+.panel-unified-head{gap:4px}
+.panel-back-btn{min-width:48px;padding-inline:8px}
+.panel-mode-switch{
+  display:flex;align-items:center;gap:2px;margin-inline:auto;
+  border:2px solid var(--control-border);border-radius:999px;
+  padding:2px;flex:none;
+}
+.panel-mode-switch.hidden{display:none}
+.panel-mode-btn{
+  min-height:48px;min-width:48px;border:none;border-radius:999px;
+  background:transparent;padding:6px 8px;font-weight:bold;
+  font-size:min(.82em,16px);white-space:nowrap;line-height:1.2;
+}
+.panel-mode-btn[aria-pressed="true"]{
+  background:var(--surface);text-decoration:underline;
+  text-underline-offset:4px;box-shadow:inset 0 0 0 2px var(--control-border);
+}
+.panel-mode-btn:disabled{opacity:.55}
+html[data-easy="on"] .panel-mode-btn{
+  min-height:60px;font-size:min(.9em,18px);padding:8px 10px;
+}
+@media (max-width:380px){
+  .panel-mode-btn{padding:6px 4px;font-size:min(.78em,14px)}
+  .panel-unified-head .panel-trail-btn{padding-inline:6px}
+}

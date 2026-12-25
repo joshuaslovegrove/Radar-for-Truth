@@ -1,3 +1,7 @@
+/* Radar for Truth — offline cache, Small
+   Guided/Reference switch v160 (Joshua, Dec 25
+   2026, 5:31 AM): header center switch, Kid
+   elsewhere. No new files; Download All 126. */
 /* Radar for Truth — offline cache, Unified panel
    header v159 (Joshua, Dec 25 2026, 5:28 AM):
    Saved path left, close right, one row only.
@@ -648,7 +652,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-unified-panel-header-v159";
+const CACHE = "radar-small-mode-switch-v160";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
