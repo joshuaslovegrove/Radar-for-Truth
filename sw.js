@@ -1,7 +1,7 @@
-/* Radar for Truth — offline cache, Guided walks
-   v128 (Joshua, Dec 25 2026, 1:26 AM: four-step
-   walks, Completed badges, Kid Read story). No
-   new files; Download All stays 126 files, about
+/* Radar for Truth — offline cache, At-a-glance
+   v129 (Joshua, Dec 25 2026, 1:40 AM: word header
+   card, stage dots, untraced search). No new
+   files; Download All stays 126 files, about
    25 MB.) */
 /* Radar for Truth — offline cache, Streamlined
    Help v127 (Joshua, Dec 25 2026, 1:26 AM:
@@ -499,7 +499,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-guided-walks-v128";
+const CACHE = "radar-at-a-glance-v129";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest

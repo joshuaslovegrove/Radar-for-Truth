@@ -1833,8 +1833,17 @@ Library live in the household version.
     34:6 devotion (loving devotion, H2617), BDB
     senses pill, popup ✕, ? mark. No new files;
     Download All stays 126 files, about 25 MB.
-120. GitHub Pages live; test on a real phone
-121. Android wrapper (APK), signed, direct share
+120. At-a-glance v129 (Dec 25, 2026; Joshua
+    1:40 AM). Deep Dive Panel stage 1: one clean
+    word header card under the pinned verse
+    (English, original script, transliteration,
+    Strong's, Plain sense), stage dots on the
+    Seed/Root/Branch/Fruit path lit when explored
+    or saved/noted, untraced Search all
+    occurrences inside the card. No new files;
+    Download All stays 126 files, about 25 MB.
+121. GitHub Pages live; test on a real phone
+122. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.

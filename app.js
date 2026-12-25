@@ -1,3 +1,17 @@
+/* At-a-glance v129 (Joshua, Dec 25 2026,
+   1:40 AM): Deep Dive Panel stage 1 — one clean
+   word header card under the pinned verse
+   (English, original script, transliteration,
+   Strong's, Plain sense), stage dots on the
+   Seed/Root/Branch/Fruit path lit when that part
+   has been explored or saved/noted for the word
+   (shape + aria words, never color alone, riding
+   the seed record in backup), and the untraced
+   fallback inside the card: Search all
+   occurrences of the word, one tap. Kid keeps
+   its gating — no search machinery. No new
+   files; Download All stays 126 files, about
+   25 MB. */
 /* Guided walks v128 (Joshua, Dec 25 2026,
    1:26 AM): each walk is four exact steps with a
    Step X of 4 coach and a saved Completed badge
@@ -2862,6 +2876,12 @@ function makeDrawer(parent, layer, label, legacyLayers, explainerKey) {
   }
   head.addEventListener("click", () => {
     sheetFreshDive = false; /* v102: reader chose a drawer */
+    if (isSheetDrawer && studyStack.length &&
+        head.getAttribute("aria-expanded") === "true") {
+      touchSeed(studyStack[studyStack.length - 1],
+        "explore:" + (layer === "meaning" ? "root" : "branch"));
+      paintStageDots();
+    }
     /* Mode walks v72: Light walk drawer steps — Root &
        Lexicon (step 2), then Scripture Threads (step 3).
        Heavy drawers stand open; no drawer step there. */
@@ -3028,6 +3048,12 @@ function seedPill(parent, key, glyph, label, opts) {
     head.classList.toggle("seed-pill-open", open);
   };
   const set = (v, instant) => {
+    if (v && key === "fruit" &&
+        typeof studyStack !== "undefined" && studyStack.length) {
+      touchSeed(studyStack[studyStack.length - 1],
+        "explore:fruit");
+      paintStageDots();
+    }
     if (popupMode) {
       open = !!v;
       paint();
@@ -7443,7 +7469,8 @@ function touchSeed(node, action) {
       strongs: entry ? entry.strongs : "",
       first: entry && entry.first ? entry.first.slice() : null,
       planted: today, lastDay: today, days: 1,
-      branches: 0, saved: false, noted: false
+      branches: 0, saved: false, noted: false,
+      explored: { seed: true }
     };
     seeds[key] = rec;
   }
@@ -7457,6 +7484,16 @@ function touchSeed(node, action) {
   }
   if (action === "save") { rec.saved = true; rec.lastDay = today; }
   if (action === "note") { rec.noted = true; rec.lastDay = today; }
+  /* Stage dots v129: explored parts ride the seed
+     record (backup-carried with it). */
+  if (!rec.explored || typeof rec.explored !== "object" ||
+      Array.isArray(rec.explored)) rec.explored = { seed: true };
+  if (action === "dive") rec.explored.seed = true;
+  if (action.indexOf("explore:") === 0) {
+    rec.explored[action.slice(8)] = true;
+    rec.lastDay = today;
+  }
+  if (rec.saved || rec.noted) rec.explored.fruit = true;
   store.set("seeds", seeds);
   return rec;
 }
@@ -7484,6 +7521,37 @@ function paintSeedLine() {
   const rec = seedStore()[seedKeyOf(node)];
   const text = line.querySelector(".seed-line-text");
   if (text && rec) text.textContent = seedLineText(rec);
+  paintStageDots();
+}
+/* Stage dots v129: a filled dot means that part
+   of the path has been explored for this word —
+   shape and aria words, never color alone. */
+function seedExplored(node) {
+  const rec = node ? seedStore()[seedKeyOf(node)] : null;
+  const ex = (rec && rec.explored &&
+    typeof rec.explored === "object") ? rec.explored : {};
+  return {
+    seed: true,
+    root: !!ex.root, branch: !!ex.branch,
+    first: !!ex.first, story: !!ex.story,
+    fruit: !!(ex.fruit || (rec && (rec.saved || rec.noted))),
+    ask: !!(ex.fruit || ex.ask || (rec && (rec.saved || rec.noted)))
+  };
+}
+function paintStageDots() {
+  if (!currentJumpBar || !studyStack.length) return;
+  const ex = seedExplored(studyStack[studyStack.length - 1]);
+  currentJumpBar.querySelectorAll(".flow-node").forEach(n => {
+    const lit = !!ex[n.dataset.jump];
+    n.classList.toggle("flow-explored", lit);
+    const dot = n.querySelector(".flow-stage-dot");
+    if (dot) dot.textContent = lit ? "\u25cf" : "\u25cb";
+    const baseLabel = n.dataset.ariaBase || "";
+    if (baseLabel) {
+      n.setAttribute("aria-label", baseLabel +
+        (lit ? " — explored" : " — not explored yet"));
+    }
+  });
 }
 function buildSeedLine(node) {
   const rec = seedStore()[seedKeyOf(node)];
@@ -8317,7 +8385,11 @@ function addFlowNode(key, glyph, label, sub, aria, action,
   const lab = document.createElement("span");
   lab.className = "flow-label";
   lab.textContent = label;
-  top.append(g, lab);
+  const dot = document.createElement("span");
+  dot.className = "flow-stage-dot";
+  dot.setAttribute("aria-hidden", "true");
+  dot.textContent = "\u25cb";
+  top.append(g, lab, dot);
   btn.appendChild(top);
   if (sub) {
     const s = document.createElement("span");
@@ -8325,10 +8397,16 @@ function addFlowNode(key, glyph, label, sub, aria, action,
     s.textContent = sub;
     btn.appendChild(s);
   }
+  btn.dataset.ariaBase = aria;
   btn.setAttribute("aria-label", aria);
   btn.addEventListener("click", () => {
     paintFlowCurrent(key);
+    if (studyStack.length) {
+      touchSeed(studyStack[studyStack.length - 1],
+        "explore:" + (key === "ask" ? "fruit" : key));
+    }
     action();
+    paintStageDots();
     if (walk && walk.mode === "light" &&
         ((key === "root" && walk.step === 2) ||
          (key === "branch" && walk.step === 3))) {
@@ -8444,7 +8522,16 @@ function buildJumpBar(node) {
   /* ? for the path itself, at the bar's end */
   appendExplainer(bar, "flow",
     "How the seed, root, branch, fruit path works");
+  /* Stage dots v129: a drawer standing open (Heavy)
+     has been seen — its dot lights honestly. */
+  sheetDrawers.forEach(d => {
+    if (d.head && d.head.getAttribute("aria-expanded") === "true") {
+      touchSeed(node, "explore:" +
+        (d.layer === "meaning" ? "root" : "branch"));
+    }
+  });
   paintFlowCurrent("seed");
+  paintStageDots();
   return bar;
 }
 function renderPanel() {
@@ -9457,12 +9544,15 @@ const PANEL_EXPLAINERS = {
       "echoes where the word travels. Fruit is " +
       "where it lands in your life — one good " +
       "question, a note, Save to Journal. Tap any " +
-      "step to jump; drawers open as you land.",
+      "step to jump; drawers open as you land. " +
+      "A filled dot on a step means you have " +
+      "explored that part for this word.",
     heavy: "Root path navigation: Seed (Plain sense), " +
       "Root (first mention, Root & Lexicon open), " +
       "Branch (Scripture Threads, echoes, commentary), " +
       "Fruit (question, note, pinned Save). The " +
-      "current step carries a ring and underline — " +
+      "current step carries a ring and underline; " +
+      "a filled stage dot marks explored parts — " +
       "shape and words, never color alone."
   },
   seed: {
@@ -9540,7 +9630,10 @@ function appendMeaningBlock(parent, opts) {
       " occurrences). The verse list below shows every place, " +
       "with the gloss used there.";
   }
-  parent.append(labelRow, plain);
+  /* At-a-glance v129: label + Plain sense ride in
+     the word header card when one stands; the
+     drawer below stays folded as before. */
+  (opts.glanceHost || parent).append(labelRow, plain);
   if (opts.kid) return; /* Kid: no drawers, no gloss wall */
   if (opts.sheet) {
     /* Two drawers v42 (sheet): one "\u25b8 Meaning & Senses"
@@ -11078,12 +11171,15 @@ function renderEntry(e) {
     orig.textContent = e.orig
       ? (e.lang === "greek" ? "Greek word: " : "Hebrew word: ") + e.orig
       : (e.lang === "greek" ? "A Greek word" : "A Hebrew word");
+    const glance = document.createElement("div");
+    glance.className = "word-glance";
+    glance.append(h, orig);
     const kidBlock = document.createElement("div");
     appendMeaningBlock(kidBlock, {
-      kid: true,
+      kid: true, glanceHost: glance,
       meaning: e.meaning, forms: e.forms, strongs: e.strongs
     });
-    els.panelBody.append(h, orig, kidBlock);
+    els.panelBody.append(glance, kidBlock);
     /* Kid digging v100: Who/Where card for a person
        or place name, Easton-gated inside; key words
        that merely share a name's spelling get none. */
@@ -11118,9 +11214,16 @@ function renderEntry(e) {
     return;
   }
   const heavy = diveMode === "heavy";
+  /* At-a-glance v129: English, original script,
+     transliteration, Strong's, Plain sense — one
+     clean card under the pinned verse. */
+  const glance = document.createElement("div");
+  glance.className = "word-glance";
+  glance.append(h, orig);
   const meaningBlock = document.createElement("div");
   appendMeaningBlock(meaningBlock, {
-    sheet: true, label: e.label, origin: studyOrigin,
+    sheet: true, glanceHost: glance,
+    label: e.label, origin: studyOrigin,
     meaning: e.meaning, forms: e.forms, strongs: e.strongs,
     /* Heavy: badges + count basis stand visible above
        the drawers instead of inside Root & Lexicon */
@@ -11137,7 +11240,7 @@ function renderEntry(e) {
       studyReturnAction = lemmaSra; showPanel();
     }
   });
-  els.panelBody.append(h, orig);
+  els.panelBody.appendChild(glance);
   if (heavy) {
     facts.classList.add("heavy-facts");
     els.panelBody.append(badges, facts);
@@ -11281,7 +11384,10 @@ function renderPlainWord(word) {
      one, then the chapter story card. */
   if (diveMode === "kid") {
     p.className = "meaning kid-grown-up";
-    els.panelBody.append(h, p);
+    const glance = document.createElement("div");
+    glance.className = "word-glance";
+    glance.append(h, p);
+    els.panelBody.appendChild(glance);
     if (/^[A-Z]/.test(word)) {
       appendKidWhoWhere(els.panelBody, bareForm(word),
         [word], null);
@@ -11290,7 +11396,10 @@ function renderPlainWord(word) {
     appendKidStory(els.panelBody, studyOrigin);
     return;
   }
-  els.panelBody.append(h, badges, p);
+  const glance = document.createElement("div");
+  glance.className = "word-glance";
+  glance.append(h, badges, p);
+  els.panelBody.appendChild(glance);
   const wi = wordIndex && wordIndex[base(word)];
   if (wi) {
     /* Two drawers v42: same header First line as a traced
@@ -11305,15 +11414,20 @@ function renderPlainWord(word) {
       "standing on its own in the whole Bible — not inside " +
       "hyphenated words.";
     els.panelBody.appendChild(facts);
+    /* At-a-glance v129: untraced fallback stands
+       inside the card, one tap to every occurrence. */
     const list = document.createElement("div");
-    list.className = "ref-list";
-    list.appendChild(chipButton("Search “" + base(word) + "” in the Bible", null, () => {
-      closePanel(false);
-      showView("search");
-      els.searchInput.value = base(word);
-      runSearch();
-    }));
-    els.panelBody.appendChild(list);
+    list.className = "ref-list glance-search";
+    list.appendChild(chipButton(
+      "Search all occurrences of \u201C" + base(word) + "\u201D",
+      "Search the Bible for every occurrence of " + base(word),
+      () => {
+        closePanel(false);
+        showView("search");
+        els.searchInput.value = base(word);
+        runSearch();
+      }));
+    glance.appendChild(list);
   } else if (wordIndex) {
     const note = document.createElement("p");
     note.className = "note";
@@ -14550,6 +14664,9 @@ function validateBackupData(data) {
           return bad("seeds");
         }
       }
+      if ("explored" in rec && !plain(rec.explored)) {
+        return bad("seeds");
+      }
     }
   }
   /* Thought weaving v87: saved-return dismissal rides
@@ -14829,7 +14946,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-guided-walks-v128";
+const OFFLINE_CACHE = "radar-at-a-glance-v129";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
