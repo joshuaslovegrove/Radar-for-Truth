@@ -2360,8 +2360,29 @@ Library live in the household version.
     Generic help wording and the ? lesson
     marks are untouched. No new files;
     Download All stays 126 files.
-158. GitHub Pages live; test on a real phone
-159. Android wrapper (APK), signed, direct share
+158. True Dig deeper v167 (Dec 25, 2026;
+    Joshua screenshot, 6:18 AM). John 1's
+    chapter-end chip read "grace (H2580)" —
+    Hebrew chen in a Greek chapter. Cause:
+    the bridge matched the English hinge
+    word in any chapter and printed the
+    first Strong's in its root line (Hebrew
+    first). Audit of all 1,189 chapters:
+    829 hinge chips, 229 wrong-testament
+    labels, 158 roots not occurring in the
+    chapter at all. The chip now stands
+    only on a true link (714 chapters):
+    English hinge word, its traced entry
+    in that testament, and a STEPBible
+    lemma occurrence of that Strong's in
+    the same verse — precomputed, so no
+    lemma shard download at chapter end.
+    John 1 reads grace (G5485). No true
+    link: Foundations bridge or no chip.
+    Kid chip carries no Strong's number.
+    No new files; Download All stays 126.
+159. GitHub Pages live; test on a real phone
+160. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.
