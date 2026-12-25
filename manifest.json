@@ -1,7 +1,7 @@
 {
   "name": "Radar for Truth",
   "short_name": "Radar",
-  "description": "Free BSB Bible study: tap any word to see its Hebrew or Greek root. Large print, no account, no ads, works offline.",
+  "description": "Free BSB Bible study: tap any word to see its Hebrew or Greek root. Adjustable large text, no account, no ads, works offline after Download All.",
   "id": "./",
   "start_url": "index.html",
   "scope": "./",

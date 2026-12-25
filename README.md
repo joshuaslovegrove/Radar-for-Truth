@@ -32,7 +32,9 @@ with it will anchor them. Especially in this modern world.
 ## What it does
 
 - All 66 books, exact Berean Standard Bible (BSB) text
-- Large print, dark and light
+- Adjustable large text (starts 17px, A-/A+ about
+  12-32px, Easy reading at least 28px to 40px),
+  dark and light
 - Every word tappable for a deep dive — meaning with
   certainty labeled, first mention, counts. The page
   starts clean and un-underlined; Study marks (in the
@@ -3122,11 +3124,33 @@ Library live in the household version.
     verse at the top of the scroll (Psalm 119:105
     mid-chapter), saving place and URL quietly as
     you read. No new files; Download All stays 126.
+170av. Meta repo audit v231 (Dec 25, 2026;
+    Joshua pasted ~2:16 PM): meta descriptions
+    sync to the qualified claim — works offline
+    after Download All — across description,
+    Twitter, JSON-LD, and manifest; large-print
+    drift corrected to adjustable large text with
+    stated sizes. verify.mjs added: runnable
+    counts, bundle checksum, optional verse diff
+    against a fresh bsb.txt (see Verify it
+    yourself). Plain-sense sample audit stands
+    labeled above the exact Strong's gloss.
+    LICENSE awaits Joshua's choice. Script not in
+    offline cache; Download All stays 126.
 171. GitHub Pages live; test on a real phone
 172. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.
+
+## Verify it yourself
+
+`node verify.mjs` — no dependencies. It counts the
+bundled books/chapters/verses (66 / 1,189 / 31,102)
+and recomputes the bundle checksum published below.
+Download a fresh `bsb.txt` from bereanbible.com and
+run `node verify.mjs path/to/bsb.txt` to diff every
+bundled verse against it, verse by verse.
 
 ## Text
 

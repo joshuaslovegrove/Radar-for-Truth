@@ -1,3 +1,19 @@
+/* Meta repo audit v231 (Joshua pasted Dec 25
+   2026 ~2:16 PM): meta descriptions sync to the
+   qualified offline claim — "works offline after
+   Download All" in description, Twitter, JSON-LD,
+   and manifest (OG already stood true); manifest
+   and README "large print" drift corrected to
+   adjustable large text with stated sizes;
+   verify.mjs added to the repo — runnable counts,
+   bundle checksum, and optional verse-by-verse
+   diff against a fresh bsb.txt. Plain-sense
+   sample audit: soft layer stands labeled
+   "Plain sense" above the exact Strong's gloss,
+   never Scripture. LICENSE left for Joshua's
+   choice — options reported, none chosen. The
+   script is not in the offline cache; Download
+   All stays 126. */
 /* Navigation audit v230 (Joshua pasted Dec 25
    2026 ~2:09 PM): where am I mid-scroll in
    Psalm 119, deep link marked, panel verse
@@ -22376,7 +22392,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-navigation-audit-v230";
+const OFFLINE_CACHE = "radar-meta-repo-audit-v231";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
