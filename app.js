@@ -1,3 +1,11 @@
+/* Keyboard/screen reader v224 (Joshua Dec 25 2026
+   ~1:47 PM): roving word focus — one Tab stop into the
+   chapter's words and one into verse numbers, arrows
+   move word to word / verse to verse, Home/End verse
+   bounds, Enter opens. Traced/untraced named in every
+   word label with its reference. Panel and picker move
+   focus in, trap Tab, return focus on close. Tabs name
+   the current one. Guide names the model. */
 /* Exact BSB pinned v223 (Joshua pasted third-party
    note Dec 25 2026 ~1:46 PM): Sources Scripture entry
    now pins release/version (not recorded, none claimed),
@@ -4411,11 +4419,60 @@ els.verses.addEventListener("click", e => {
    hijack arrows while typing, never behind the dive sheet
    or the picker, never with a modifier held. */
 document.addEventListener("keydown", e => {
-  if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
   if (e.ctrlKey || e.metaKey || e.altKey) return;
   const t = e.target;
   if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" ||
       t.tagName === "SELECT" || t.isContentEditable)) return;
+  /* Roving word focus v224: with a word focused, arrows
+     move through the text itself — Left/Right word to
+     word across the chapter, Up/Down to the first word
+     of the previous/next verse, Home/End to the verse
+     bounds. One Tab stop enters, Tab leaves; Enter or
+     Space opens the word (native button). Verse numbers
+     rove the same way with Up/Down/Left/Right. */
+  const wordEl = t && t.closest ? t.closest(".word") : null;
+  const numEl = t && t.closest ? t.closest(".verse-num") : null;
+  if ((wordEl || numEl) &&
+      els.panel.classList.contains("hidden") &&
+      els.pickerPanel.classList.contains("hidden")) {
+    const inVerses = els.verses.contains(wordEl || numEl);
+    const group = inVerses
+      ? [...els.verses.querySelectorAll(wordEl ? ".word" : ".verse-num")]
+      : [...(wordEl.closest("section, .view, body") || document)
+          .querySelectorAll(".word")].filter(w =>
+            w.offsetParent !== null || w === wordEl);
+    const cur = wordEl || numEl;
+    const i = group.indexOf(cur);
+    let target = null;
+    if (e.key === "ArrowRight") target = group[i + 1];
+    else if (e.key === "ArrowLeft") target = group[i - 1];
+    else if (wordEl && (e.key === "ArrowDown" || e.key === "ArrowUp")) {
+      const v = Number(cur.dataset.verse || 0);
+      const dv = e.key === "ArrowDown" ? 1 : -1;
+      for (let nv = v + dv; nv >= 1; nv += dv) {
+        target = group.find(w => Number(w.dataset.verse) === nv);
+        if (target || nv > 400) break;
+      }
+    } else if (numEl && (e.key === "ArrowDown" || e.key === "ArrowUp")) {
+      target = group[i + (e.key === "ArrowDown" ? 1 : -1)];
+    } else if (wordEl && (e.key === "Home" || e.key === "End")) {
+      const same = group.filter(w =>
+        w.dataset.verse === cur.dataset.verse);
+      target = e.key === "Home" ? same[0] : same[same.length - 1];
+    }
+    if (target || ["ArrowRight","ArrowLeft","ArrowDown",
+        "ArrowUp","Home","End"].includes(e.key)) {
+      e.preventDefault();
+      if (target) {
+        group.forEach(w => { w.tabIndex = w === target ? 0 : -1; });
+        target.focus();
+        if (target.scrollIntoView) target.scrollIntoView(
+          { block: "nearest", behavior: "auto" });
+      }
+      return;
+    }
+  }
+  if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
   if (!els.pickerPanel.classList.contains("hidden")) return;
   const delta = e.key === "ArrowRight" ? 1 : -1;
   /* Quiet reliability v86: with the deep-dive sheet
@@ -4504,7 +4561,10 @@ els.aaBtn.addEventListener("click", e => {
   e.stopPropagation();
   setAaOpen(els.aaPopover.classList.contains("hidden"));
 });
-els.aaClose.addEventListener("click", () => setAaOpen(false));
+els.aaClose.addEventListener("click", () => {
+  setAaOpen(false);
+  els.aaBtn.focus(); /* focus return v224 */
+});
 /* Help button v60: one door to How to Use from anywhere —
    the "? Help" top-bar button opposite Settings, the
    Settings entry, and the v58 contextual Help lines all
@@ -6177,7 +6237,12 @@ function showView(view, keepReturn) {
   }
   const studySection = STUDY_SECTIONS.includes(view) ? view : null;
   const shown = studySection ? "study" : view;
-  document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.view === shown));
+  document.querySelectorAll(".tab").forEach(t => {
+    const on = t.dataset.view === shown;
+    t.classList.toggle("active", on);
+    if (on) t.setAttribute("aria-current", "page");
+    else t.removeAttribute("aria-current");
+  });
   ["read", "study", "search", "journal", "howto", "lemma"].forEach(v => {
     const el = $("view-" + v);
     const inactive = v !== shown;
@@ -7984,8 +8049,16 @@ function renderChapter() {
         b.type = "button";
         b.className = entry ? "word deep-word" : "word";
         b.textContent = part;
-        b.setAttribute("aria-label",
-          entry ? part + ", key word, deep dive" : part);
+        /* Roving focus v224: one Tab stop for the whole
+           chapter's words (set after render); arrows do
+           the walking. Label names traced or not, with
+           the reference, for screen readers. */
+        b.tabIndex = -1;
+        b.dataset.verse = v;
+        b.setAttribute("aria-label", part + (entry
+          ? ", traced word, deep dive, "
+          : ", not yet traced, ") +
+          meta.name + " " + chapter + ":" + v);
         b.addEventListener("click", () => {
           /* Kid digging v98: while a Find it hunt runs,
              a word tap answers the hunt instead of
@@ -8145,6 +8218,17 @@ function renderChapter() {
   if (typeof applyWelcomePulse === "function") applyWelcomePulse();
   if (typeof applyListenMark === "function") applyListenMark();
   if (typeof applyBookmarkMarks === "function") applyBookmarkMarks();
+  /* Roving focus v224: the chapter offers one Tab stop
+     into its words (first word of the anchor verse) and
+     one into its verse numbers — never hundreds. */
+  const allWords = [...els.verses.querySelectorAll(".word")];
+  const anchorWord = allWords.find(w =>
+    Number(w.dataset.verse) === anchorVerse) || allWords[0];
+  allWords.forEach(w => { w.tabIndex = w === anchorWord ? 0 : -1; });
+  const allNums = [...els.verses.querySelectorAll(".verse-num")];
+  const anchorNum = allNums.find(n =>
+    Number(n.dataset.verse) === anchorVerse) || allNums[0];
+  allNums.forEach(n => { n.tabIndex = n === anchorNum ? 0 : -1; });
 }
 
 /* ---------- @ reference chips in plain text ---------- */
@@ -9734,6 +9818,8 @@ function makeVerseNum(v) {
   num.type = "button";
   num.className = "verse-num";
   num.textContent = v;
+  num.tabIndex = -1; /* roving v224, anchor set after render */
+  num.dataset.verse = v;
   num.setAttribute("aria-label", "Verse " + v +
     ". Tap for listen, copy, copy link, share, bookmark, and note.");
   num.addEventListener("click", ev => {
@@ -9834,7 +9920,14 @@ function verseTextAt(b, c, v) {
 }
 let versePillEl = null;
 function closeVersePill() {
-  if (versePillEl) { versePillEl.remove(); versePillEl = null; }
+  if (versePillEl) {
+    const num = versePillEl._returnNum;
+    const hadFocus = versePillEl.contains(document.activeElement);
+    versePillEl.remove(); versePillEl = null;
+    /* Focus return v224: closing from inside the pill
+       lands back on its verse number. */
+    if (hadFocus && num && document.contains(num)) num.focus();
+  }
 }
 function openVersePill(v, numEl) {
   const wasOpen = versePillEl &&
@@ -9852,6 +9945,7 @@ function openVersePill(v, numEl) {
   pill.dataset.chapter = c;
   pill.setAttribute("role", "group");
   pill.setAttribute("aria-label", "Actions for " + ref);
+  pill._returnNum = numEl || null;
   const head = document.createElement("div");
   head.className = "verse-pill-head uniform-head";
   const headSlot = document.createElement("span");
@@ -13292,10 +13386,22 @@ function showPanel() {
     panelReturnScroll = window.scrollY || 0;
     clearTimeout(panelReturnTimer); panelReturnTimer = null;
   }
+  const panelWasHidden = els.panel.classList.contains("hidden");
   els.panel.classList.remove("hidden");
   els.panelBackdrop.classList.remove("hidden");
   document.body.classList.add("sheet-open");
   renderPanel();
+  /* Focus v224: a modal panel takes focus when it first
+     opens (Close button), so keyboard and screen-reader
+     readers land inside it, not behind it. Branching and
+     word-stepping re-renders never steal focus. */
+  if (panelWasHidden) {
+    const closeBtn = $("panelClose");
+    if (closeBtn) {
+      try { closeBtn.focus({ preventScroll: true }); }
+      catch (e) { closeBtn.focus(); }
+    }
+  }
   applySheetMark();
   paintWalkCoach();
 }
@@ -13339,7 +13445,14 @@ function clearSheetMarkPaint() {
 function closeSheetKeepPlace(dragY) {
   const marked = document.querySelector(".word.sheet-word");
   closePanel(false, dragY, true);
-  if (marked && marked.focus) marked.focus({ preventScroll: true });
+  /* Focus return v224: back to the tapped word exact;
+     a dive opened by link or search has no marked word,
+     so focus lands on the place pill, never nowhere. */
+  const back = marked || els.placePillBtn;
+  if (back && back.focus) {
+    try { back.focus({ preventScroll: true }); }
+    catch (e) { back.focus(); }
+  }
 }
 /* Smooth deep dive v85: exit glides 240ms ease-out with
    the backdrop fading; logic (stack, origin, Listen
@@ -20399,11 +20512,12 @@ function appendFoundationsText(parent, text, ctx) {
         b.type = "button";
         b.className = entry ? "word deep-word" : "word";
         b.textContent = part;
-        if (entry) {
-          b.setAttribute("aria-label", part + ", key word, deep dive");
-        } else {
-          b.setAttribute("aria-label", part);
-        }
+        /* Roving v224: first word in the block is the one
+           Tab stop; arrows walk the rest. */
+        b.tabIndex = parent.querySelector(".word") ? -1 : 0;
+        b.setAttribute("aria-label", part + (entry
+          ? ", traced word, deep dive"
+          : ", not yet traced"));
         b.addEventListener("click", () => {
           const origin = ctx.originRef || [bookIdx, chapter, anchorVerse];
           const back = ctx.returnAction
@@ -21795,7 +21909,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-exact-bsb-pinned-v223";
+const OFFLINE_CACHE = "radar-keyboard-screen-reader-v224";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
@@ -22764,6 +22878,34 @@ function paintJournalBookChip() {
   if (b) b.textContent = BOOKMETA[bookIdx].name;
 }
 
+/* Modal focus trap v224: while the word panel or the
+   book picker stands open, Tab cycles inside it — the
+   page behind a modal is not a keyboard road. A seed
+   popup over either traps itself first (its handler is
+   capture-phase and stops the event). */
+document.addEventListener("keydown", e => {
+  if (e.key !== "Tab") return;
+  if (document.querySelector("#seedPopup:not(.hidden)")) return;
+  const modal = !els.panel.classList.contains("hidden") ? els.panel
+    : !els.pickerPanel.classList.contains("hidden")
+      ? els.pickerPanel : null;
+  if (!modal) return;
+  const focusable = [...modal.querySelectorAll(
+    'button:not([disabled]), [href], input:not([disabled]), ' +
+    'select, textarea, [tabindex]:not([tabindex="-1"])')]
+    .filter(el => !el.closest(".hidden"));
+  if (!focusable.length) return;
+  const first = focusable[0];
+  const last = focusable[focusable.length - 1];
+  if (!modal.contains(document.activeElement)) {
+    e.preventDefault();
+    (e.shiftKey ? last : first).focus();
+  } else if (e.shiftKey && document.activeElement === first) {
+    e.preventDefault(); last.focus();
+  } else if (!e.shiftKey && document.activeElement === last) {
+    e.preventDefault(); first.focus();
+  }
+}, true);
 setupDeepLinkHint();
 const bootStrongs = applyDeepLinkBoot();
 setupBackup();

@@ -3028,6 +3028,20 @@ Library live in the household version.
     Sources opening a nested popup table, so Sources
     scroll does not grow. BSB text unchanged; no new
     files; Download All stays 126.
+170ao. Keyboard & screen reader v224 (Dec 25, 2026;
+    Joshua ~1:47 PM): roving word focus — one Tab stop
+    into a chapter's words and one into its verse
+    numbers, Left/Right walk word to word, Up/Down jump
+    verse to verse, Home/End verse bounds, Enter opens;
+    every word label names traced or not yet traced with
+    its reference (worksheet words the same). Word panel
+    and book picker take focus on open, trap Tab while
+    open, and return focus to the tapped word (or place
+    pill) on close; verse-actions pill returns focus to
+    its verse number; Settings close returns focus to
+    its button; tabs name the current one for screen
+    readers. Guide keyboard list names the model. No
+    new files; Download All stays 126.
 171. GitHub Pages live; test on a real phone
 172. Android wrapper (APK), signed, direct share
 
