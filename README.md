@@ -2,7 +2,7 @@
 
 A BSB Bible reader built to make a person dig.
 Solo study edition — standalone, data on the device,
-no server, no account, no cost.
+no account, no ads, no tracking, no cost.
 
 Design law: **complex underneath and simple for a reader.**
 
@@ -2109,8 +2109,25 @@ Library live in the household version.
     story. Installed APK copy conditional —
     bundled files never called evictable. No
     new files; Download All stays 126 files.
-139. GitHub Pages live; test on a real phone
-140. Android wrapper (APK), signed, direct share
+139. Privacy clarity v148 (Dec 25, 2026;
+    Joshua 4:06 AM). Copy claims no more than
+    the machinery proves: no account, ads,
+    tracking, or cookies; journal, place,
+    plans, and seeds stay in browser storage
+    and Radar sends none of them anywhere —
+    but the host (GitHub Pages) sees the visit
+    like any website, Speak dictation may send
+    voice to the browser maker's service
+    (Radar stores no audio; typing always
+    works), the .json backup is plain readable
+    and anyone with the file can read or
+    import it, and there is no lock or PIN on
+    a shared device. Named in Settings,
+    Journal, Help FAQ, Sources, Speak
+    status/aria, and the first-backup prompt.
+    No new files; Download All stays 126.
+140. GitHub Pages live; test on a real phone
+141. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.
@@ -2122,5 +2139,9 @@ Word meanings: Strong's Hebrew (1894) and Greek (1890) dictionaries,
 public domain. Traced-layer alignment: STEPBible TAHOT/TAGNT,
 Tyndale House /
 STEPBible.org, CC BY 4.0. See ATTRIBUTION.md.
-Open domain only. Personal data never leaves the device.
+Open domain only. Personal data stays on the device
+except what the reader starts: a backup or share, or
+Speak dictation, where the browser may send voice to
+the browser maker's service to make text. The host
+(GitHub Pages) sees the visit like any website.
 

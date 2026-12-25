@@ -148,3 +148,15 @@
   Egermeier trademark is not claimed. Foster's *Story of the
   Bible* (1911) and Doré's engravings (1866) were researched
   and deferred — see README v71 entry.
+
+- **Privacy (v148):** No account, ads, tracking, or
+  cookies. Journal, place, plans, and seeds live in
+  browser storage on the device; Radar sends none of
+  them anywhere. The host (GitHub Pages) sees the
+  visit — address, time, files requested — like any
+  website. Speak dictation uses the browser's speech
+  recognition, which may send voice to the browser
+  maker's service to make text; Radar stores no audio.
+  The .json backup is plain readable — anyone with
+  the file can read or import it — and Radar has no
+  lock or PIN on a shared device.

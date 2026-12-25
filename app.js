@@ -1,3 +1,18 @@
+/* Privacy clarity v148 (Joshua, Dec 25 2026,
+   4:06 AM): copy claims no more than the
+   machinery proves. No account/ads/tracking/
+   cookies; journal/place/plans/seeds stay in
+   browser storage and Radar sends none of
+   them anywhere — but the host (GitHub Pages)
+   sees the visit like any website, Speak
+   dictation may send voice to the browser
+   maker's service (Radar stores no audio),
+   the .json backup is plain readable and
+   anyone with it can read/import, and there
+   is no lock/PIN on a shared device. Named
+   in Settings, Journal, Help FAQ, Sources,
+   Speak status/aria, first-backup prompt,
+   README. No new files; Download All 126. */
 /* Offline honesty v147 (Joshua, Dec 25 2026,
    3:58 AM): Download All no longer implies
    permanent. Plain line under the button:
@@ -1881,17 +1896,22 @@ function maybeShowFirstBackupPrompt(reason, entryCount) {
   text.textContent = kid
     ? "You did it! A grown-up can export a " +
       ".json backup to keep your reading and " +
-      "notes safe. No rush."
+      "notes safe, and store it somewhere " +
+      "private. No rush."
     : reason === "portion"
     ? "Portion complete \u2014 well done. Export a " +
       ".json backup when you're ready, so your " +
       "progress and journal can travel with you " +
-      "to another device. No rush."
+      "to another device. The file is plain " +
+      "readable, so store it somewhere private, " +
+      "like the journal itself. No rush."
     : "You've written " + entryCount +
       " journal entries \u2014 a small garden is " +
       "growing. Export a .json backup when " +
       "you're ready, so it can travel with you " +
-      "to another device. No rush.";
+      "to another device. The file is plain " +
+      "readable, so store it somewhere private, " +
+      "like the journal itself. No rush.";
   firstBackupPromptVisible = true;
   box.classList.remove("hidden");
   document.body.classList.add("backup-nudge-on");
@@ -5694,20 +5714,33 @@ function paintSentenceStarters() {
 }
 /* One Speak road for every Note/Journal box. The
    button stands only where dictation truly exists;
-   speech becomes editable text, no audio stored. */
+   speech becomes editable text, no audio stored.
+   Privacy clarity v148: browser dictation may send
+   the voice to the browser maker's service to make
+   text — named in the status line before first use
+   and in the button's aria-label, never hidden. */
+const SPEAK_PRIVACY = "🎙 Speak uses the browser's " +
+  "dictation, which may send your voice to the " +
+  "browser maker's service to make text. Radar " +
+  "stores no audio — typing always works.";
 function setupSpeakButton(btn, area, status) {
   if (!btn || !area) return false;
   const Recognition = window.SpeechRecognition ||
     window.webkitSpeechRecognition;
   if (!Recognition) { btn.classList.add("hidden"); return false; }
   btn.classList.remove("hidden");
+  btn.title = SPEAK_PRIVACY;
+  if (status && !status.textContent) {
+    status.textContent = SPEAK_PRIVACY;
+  }
   let recognition = null;
   let listening = false;
   const paint = () => {
     btn.textContent = listening ? "■ Stop" : "🎙 Speak";
     btn.setAttribute("aria-pressed", listening ? "true" : "false");
     btn.setAttribute("aria-label", listening
-      ? "Stop listening" : "Speak your note");
+      ? "Stop listening"
+      : "Speak your note. " + SPEAK_PRIVACY);
     btn.classList.toggle("listening", listening);
   };
   btn.addEventListener("click", () => {
@@ -6092,7 +6125,12 @@ function paintChapterNote() {
     if (els.chapterNoteText) {
       els.chapterNoteText.value = captureDraft(key);
     }
-    if (els.chapterNoteStatus) els.chapterNoteStatus.textContent = "";
+    /* Privacy clarity v148: repainting the chapter
+       note never erases the Speak privacy line. */
+    if (els.chapterNoteStatus &&
+        els.chapterNoteStatus.textContent !== SPEAK_PRIVACY) {
+      els.chapterNoteStatus.textContent = "";
+    }
   }
 }
 if (els.chapterNoteText) {
@@ -17421,7 +17459,9 @@ function setupDownloadAll() {
       "needed for offline reading. Your journal and place " +
       "still live only on this device — export a .json " +
       "backup below now and then; it is the only copy that " +
-      "survives losing the phone.";
+      "survives losing the phone. The file is plain " +
+      "readable, so store it somewhere private, like the " +
+      "journal itself.";
   }
   const files = offlineFileList();
   const total = files.length;

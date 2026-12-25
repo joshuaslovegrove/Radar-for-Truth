@@ -1,3 +1,10 @@
+/* Radar for Truth — offline cache, Privacy
+   clarity v148 (Joshua, Dec 25 2026, 4:06 AM:
+   host sees the visit, Speak dictation may
+   send voice to the browser maker, backup
+   plain readable, no lock on shared device —
+   copy matched everywhere). No new files;
+   Download All stays 126 files. */
 /* Radar for Truth — offline cache, Offline
    honesty v147 (Joshua, Dec 25 2026, 3:58 AM:
    kept is not permanent — plain line under
@@ -589,7 +596,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-offline-honesty-v147";
+const CACHE = "radar-privacy-clarity-v148";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest

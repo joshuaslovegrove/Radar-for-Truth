@@ -173,7 +173,13 @@
       <button id="backupFoldHead" class="fold-head" type="button"
         aria-controls="backupFoldBody"></button>
       <div id="backupFoldBody" class="fold-body hidden">
-        <p class="note">Same device storage. One backup file holds your place, journal, plans, and settings—nothing leaves this device unless you export it.</p>
+        <p class="note">Same device storage. One backup file holds your
+          place, journal, plans, and settings. The .json file is
+          plain readable — anyone who has it can read your journal
+          or import it — so treat it like the journal itself and
+          store it somewhere private. Radar has no lock or PIN:
+          anyone who opens Radar on this device or browser profile
+          can read the journal.</p>
         <div class="backup-actions">
           <div class="backup-row">
             <span class="backup-row-label">App backup:</span>
@@ -267,9 +273,23 @@
             text like every other quote.</li>
           <li><strong>Plain sense &amp; overviews:</strong> original
             wording written for this app.</li>
-          <li><strong>Privacy &amp; Offline:</strong> local-first
-            storage on this device only (see ATTRIBUTION.md in
-            the repository). Files are kept once opened, or all
+          <li><strong>Privacy &amp; Offline:</strong> no account, no
+            ads, no tracking, no cookies. Your journal, place,
+            plans, and seeds live in this browser's storage on
+            this device; Radar sends none of them anywhere. The
+            browser does request Radar's files from its host
+            (GitHub Pages), which sees the visit — address, time,
+            files requested — like any website. Two honest
+            exceptions: tapping <strong>🎙 Speak</strong> uses the
+            browser's dictation, which may send your voice to the
+            browser maker's service to make text (Radar stores no
+            audio; typing always works), and a backup or share
+            you start carries what you chose to send. The .json
+            backup is plain readable — anyone with the file can
+            read or import it — so store it somewhere private.
+            Radar has no lock or PIN: anyone who opens it on this
+            device or browser profile can read the journal.
+            Files are kept once opened, or all
             at once with Download All above, which asks the
             browser for persistent storage. Kept is not
             permanent: browsers (Safari especially) may clear
@@ -285,7 +305,7 @@
           only — context gives the meaning; debated roots are
           omitted or marked uncertain.</p>
       </div>
-        <p class="aa-version">Radar for Truth — Offline honesty v147</p>
+        <p class="aa-version">Radar for Truth — Privacy clarity v148</p>
       </details>
     </div>
   </div>
@@ -732,6 +752,12 @@
   <section id="view-journal" class="view hidden">
     <div class="card journal-canvas">
       <h2>Journal</h2>
+      <p class="note journal-privacy">Saved on this device.
+        Radar has no lock or PIN — anyone who opens Radar on
+        this device or browser profile can read this journal.
+        If you tap 🎙 Speak, the browser's dictation may send
+        your voice to the browser maker's service to make text;
+        Radar stores no audio, and typing always works.</p>
       <p id="journalTodayLabel" class="journal-today-label"></p>
       <div id="journalPrompt" class="journal-prompt hidden">
         <span id="journalPromptText"></span>
@@ -1011,10 +1037,17 @@
         <summary>Offline &amp; Backups</summary>
       <details class="faq-details">
         <summary>Is Radar free? Do I need an account?</summary>
-        <p class="note">Free, no account, no ads, no tracking.
-          Your journal, place, plans, and settings live on this
-          device only — nothing is sent anywhere. The only way
-          anything leaves is a backup or share you start.</p>
+        <p class="note">Free, no account, no ads, no tracking,
+          no cookies. Your journal, place, plans, and settings
+          live on this device, and Radar sends none of them
+          anywhere. The browser does request Radar's files from
+          its host (GitHub Pages), which sees the visit —
+          address, time, files requested — like any website.
+          Two things can carry your words off the device, both
+          only when you start them: a backup or share, and
+          🎙 Speak dictation, where the browser may send your
+          voice to the browser maker's service to make text
+          (Radar stores no audio; typing always works).</p>
       </details>
       <details class="faq-details">
         <summary>Where is my journal? Could I lose it?</summary>
@@ -1026,7 +1059,12 @@
           offline files. <strong>Settings → Data &amp; backup →
           Export (.json)</strong> saves one file that holds
           everything — the only copy a browser cannot clear;
-          Import brings it back.</p>
+          Import brings it back. That file is plain readable:
+          anyone who has it can read your journal or import it,
+          so treat it like the journal itself and store it
+          somewhere private. Radar has no lock or PIN, so anyone
+          who opens Radar on this device or browser profile can
+          read the journal here too.</p>
       </details>
       <details class="faq-details">
         <summary>How big is the download? Does it work offline?</summary>
