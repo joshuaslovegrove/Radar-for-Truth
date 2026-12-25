@@ -1,3 +1,8 @@
+/* Audit fixes stage 3 copy v155 (Joshua, Dec 25
+   2026, 4:36 AM): APK wrapper source now has
+   allowBackup=false + extraction exclusions;
+   installed-app honesty copy names it. Wrapper
+   ready, re-bundle waits on Joshua's word. */
 /* Audit fixes stage 2 v154 (Joshua, Dec 25 2026,
    4:36 AM): wording tail — README/coverage
    true, Plain sense artefacts cleaned in
@@ -17780,7 +17785,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-audit-fixes-v154";
+const OFFLINE_CACHE = "radar-audit-fixes-v155";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
@@ -17833,7 +17838,9 @@ function setupDownloadAll() {
     honesty.textContent = "This installed app copy carries " +
       "its files bundled with the app, so no download is " +
       "needed for offline reading. Your journal and place " +
-      "still live only on this device — export a .json " +
+      "still live only on this device. Android cloud " +
+      "backup and device transfer are off for this app, " +
+      "so nothing leaves by itself — export a .json " +
       "backup below now and then; it is the only copy that " +
       "survives losing the phone. The file is plain " +
       "readable, so store it somewhere private, like the " +

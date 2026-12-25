@@ -2207,8 +2207,18 @@ Library live in the household version.
     proofread with unchecked references named;
     checked set stays 0 dead references.
     No new files; Download All stays 126 files.
-146. GitHub Pages live; test on a real phone
-147. Android wrapper (APK), signed, direct share
+146. Audit fixes stage 3 copy v155 (Dec 25, 2026;
+    Joshua 4:36 AM). APK wrapper source fixed:
+    allowBackup=false, full-backup and data-
+    extraction rules exclude every domain for
+    cloud backup and device transfer; installed-
+    app honesty copy names it. Signing key
+    untouched. No APK bundled or delivered —
+    re-bundle waits on Joshua confirming the web
+    and ordering it. No new files; Download All
+    stays 126 files.
+147. GitHub Pages live; test on a real phone
+148. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.
