@@ -1,3 +1,10 @@
+/* Verify item 4 v234 (Joshua pasted Meta AI
+   Dec 25 2026 ~2:30 PM): fresh bsb.txt diff
+   re-run 0/0/0, verify.mjs prints source
+   SHA-256 + file date and counts extra verses,
+   negative test fails nonzero, README commands
+   near checksum + Node 18+ + internal-vs-
+   correctness wording. Download All stays 126. */
 /* Verify criteria v233 (Joshua pasted Meta AI done
    criteria Dec 25 2026 ~2:27 PM): verify.mjs now
    diffs the per-book table against README, checks
@@ -22434,7 +22441,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-verify-criteria-v233";
+const OFFLINE_CACHE = "radar-verify-item4-v234";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

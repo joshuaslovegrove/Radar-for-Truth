@@ -11,12 +11,17 @@
      node verify.mjs path/to/bsb.txt
        Also diffs every bundled verse against a fresh
        bereanbible.com/bsb.txt download, verse by
-       verse. Expected line shape: "Genesis 1:1<TAB>text"
+       verse, printing that source file's SHA-256 and
+       file date so a future BSB revision is
+       distinguishable from this bundle drifting.
+       Expected line shape: "Genesis 1:1<TAB>text"
        or "Genesis 1:1 text". Whitespace is normalized;
        words, punctuation, and capitalization are not.
+   Needs Node 18 or newer (developed on Node 24);
+   no dependencies.
    Exit code 0 = every check passed. */
 import { createHash } from "node:crypto";
-import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import vm from "node:vm";
@@ -107,6 +112,14 @@ for (const name of names) {
       " vs README " + (pub ? pub.join("/") : "missing"));
   }
 }
+for (const pubName of published.keys()) {
+  const bundleName = pubName === "Psalms" ? "Psalm" : pubName;
+  if (!books[bundleName]) {
+    tableMismatch++;
+    if (tableExamples.length < 5) tableExamples.push(
+      pubName + " in README, missing in bundle");
+  }
+}
 check("per-book table matches README",
   published.size === EXPECTED.books && tableMismatch === 0,
   published.size + " published rows, " + tableMismatch +
@@ -156,10 +169,18 @@ for (const [file, key, label, expected] of [
 const bsbPath = process.argv[2];
 if (bsbPath) {
   const norm = s => String(s).replace(/\s+/g, " ").trim();
+  const sourceBytes = readFileSync(bsbPath);
+  const sourceChecksum = createHash("sha256")
+    .update(sourceBytes).digest("hex");
+  const sourceDate = statSync(bsbPath).mtime.toISOString();
+  console.log("info bsb.txt source — " + bsbPath);
+  console.log("info bsb.txt SHA-256 — " + sourceChecksum);
+  console.log("info bsb.txt file date — " + sourceDate +
+    " (download time if just fetched)");
   const fresh = new Map();
   const lineRe =
     /^(.+?)\s+(\d+):(\d+)[\t ]+(.*)$/;
-  for (const line of readFileSync(bsbPath, "utf8")
+  for (const line of sourceBytes.toString("utf8")
       .split(/\r?\n/)) {
     const m = line.match(lineRe);
     if (m) fresh.set(m[1] + " " + m[2] + ":" + m[3],
@@ -170,10 +191,12 @@ if (bsbPath) {
     "the file shape differs from \"Book C:V text\"");
   let mismatches = 0, missing = 0;
   const examples = [];
+  const bundleRefs = new Set();
   for (const name of names) {
     books[name].chapters.forEach((ch, ci) => {
       ch.forEach((text, vi) => {
         const ref = name + " " + (ci + 1) + ":" + (vi + 1);
+        bundleRefs.add(ref);
         const other = fresh.get(ref);
         if (other === undefined) {
           missing++;
@@ -192,10 +215,15 @@ if (bsbPath) {
       });
     });
   }
+  const extra = [...fresh.keys()]
+    .filter(ref => !bundleRefs.has(ref));
   check("verse diff vs bsb.txt",
-    mismatches === 0 && missing === 0,
-    mismatches + " mismatches, " + missing + " missing" +
-    (examples.length ? "; e.g. " + examples.join("; ") : ""));
+    mismatches === 0 && missing === 0 && extra.length === 0,
+    mismatches + " mismatches, " + missing + " missing, " +
+    extra.length + " extra" +
+    (examples.length ? "; e.g. " + examples.join("; ") : "") +
+    (extra.length ? "; extra e.g. " +
+      extra.slice(0, 5).join("; ") : ""));
 } else {
   console.log("note: pass a fresh bsb.txt path to also " +
     "diff every verse (download: bereanbible.com/bsb.txt)");

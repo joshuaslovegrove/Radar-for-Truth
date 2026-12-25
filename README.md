@@ -3156,6 +3156,19 @@ Library live in the household version.
     blessings; derivation-lead glosses now carry
     the rendered sense instead of misleading or
     emptying. Download All stays 126.
+170ay. Verify item 4 finished v234 (Dec 25, 2026;
+    Joshua pasted Meta AI ~2:30 PM): fresh
+    bereanbible.com/bsb.txt downloaded and diffed
+    verse by verse — 0 mismatches, 0 missing,
+    0 extra; verify.mjs now prints the source
+    file's SHA-256 and file date, and counts extra
+    verses. Negative test on a broken copy fails
+    with nonzero exit. README states exact verify
+    commands near the checksum, Node 18+ (developed
+    on Node 24), and that the per-book table proves
+    internal consistency while the bsb.txt diff
+    proves correctness against the source.
+    Download All stays 126.
 171. GitHub Pages live; test on a real phone
 172. Android wrapper (APK), signed, direct share
 
@@ -3164,16 +3177,28 @@ Nothing called done until the reader's side verifies it.
 
 ## Verify it yourself
 
-`node verify.mjs` — no dependencies. It counts the
-bundled books/chapters/verses (66 / 1,189 / 31,102),
-diffs the per-book table below against the bundle,
+Needs Node 18 or newer (developed on Node 24);
+no dependencies.
+
+`node verify.mjs` — counts the bundled
+books/chapters/verses (66 / 1,189 / 31,102), diffs
+the per-book table below against the bundle,
 recomputes the bundle checksum published below,
 checks the Download All manifest (126 files, every
 one present on disk), and counts the traced entries
 (3,618 OT / 1,979 NT). Any drift exits nonzero.
-Download a fresh `bsb.txt` from bereanbible.com and
-run `node verify.mjs path/to/bsb.txt` to diff every
-bundled verse against it, verse by verse.
+That per-book table matching this README proves
+internal consistency, not correctness against the
+canon.
+
+`node verify.mjs path/to/bsb.txt` — download a
+fresh `bsb.txt` from bereanbible.com first, then
+run this to diff every bundled verse against it,
+verse by verse. The script prints the source
+file's SHA-256 and file date, so a future BSB
+revision showing mismatches is distinguishable
+from this bundle drifting. This diff is what
+proves correctness against the source.
 
 ## Text
 
@@ -3191,6 +3216,10 @@ The exact BSB claim, pinned (v223):
   On record: fresh bsb.txt copies downloaded for audits
   Dec 23 and Dec 24, 2026; full verse-by-verse diff
   against this bundle 0 mismatches, 0 missing, 0 extra.
+  Re-run Dec 25, 2026 with a fresh download
+  (source SHA-256
+  `2ac3af1de52d4e68261cba91d85c320b7eadc6560e830d99e591767b8ff5ca96`):
+  0 mismatches, 0 missing, 0 extra.
 - Normalization: words, punctuation, and capitalization
   are never altered. Only block types and offsets into
   each bundled verse are stored for structure, so
@@ -3207,6 +3236,14 @@ The exact BSB claim, pinned (v223):
   followed by a newline:
   `1adaf2bdeaeaff96a9cb7ffefc42a67f95cc5282a5a8780f6702d3ca7edae81c`
   It pins this app's copy, not an upstream release.
+  Prove it yourself (Node 18+, developed on Node 24):
+  `node verify.mjs` for counts, this checksum,
+  Download All manifest, and traced counts;
+  `node verify.mjs path/to/bsb.txt` with a fresh
+  bereanbible.com download for the verse-by-verse
+  diff. The per-book table below matching this
+  README proves internal consistency; the bsb.txt
+  diff proves correctness against the source.
 - Completeness, counted from the bundle Dec 25, 2026:
   66 books, 1,189 chapters, 31,102 verses. Per book
   (chapters/verses), also in the app under
