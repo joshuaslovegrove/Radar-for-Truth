@@ -1,3 +1,4 @@
+/* Dynamic title v187. No new files; 126 stay. */
 /* Deep-link verse focus v186. No new files; 126 stay. */
 /* Discoverability v185. Crawler files not in
    Download All; stays 126. */
@@ -715,7 +716,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-verse-focus-v186";
+const CACHE = "radar-dynamic-title-v187";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest

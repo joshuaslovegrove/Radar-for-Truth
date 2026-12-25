@@ -1,3 +1,8 @@
+/* Dynamic title v187 (Joshua screenshot, Dec 25
+   2026, ~7:24 AM audit): document.title follows
+   place/verse/dive for tabs and bookmarks.
+   Social preview (OG) stays the static app card
+   — one page, honest note in Guide/README. */
 /* Deep-link verse focus v186 (Joshua screenshot,
    Dec 25 2026, ~7:22 AM, third-party audit):
    landing smooth-scrolls to the exact verse
@@ -20039,7 +20044,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-verse-focus-v186";
+const OFFLINE_CACHE = "radar-dynamic-title-v187";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
@@ -20426,7 +20431,16 @@ function currentDiveStrongs() {
   const nums = parseStrongsNumbers(e.strongs);
   return nums.length ? nums[0] : "";
 }
+function updateDocumentTitle() {
+  const strongs = currentDiveStrongs();
+  const ref = BOOKMETA[bookIdx].name + " " + chapter +
+    ":" + anchorVerse;
+  document.title = ref +
+    (strongs ? " (" + strongs + ")" : "") +
+    " \u2014 Radar for Truth";
+}
 function syncDeepLink(push) {
+  updateDocumentTitle();
   if (deepLinkSuppress) return;
   if (location.protocol.indexOf("http") !== 0) return;
   const strongs = currentDiveStrongs();

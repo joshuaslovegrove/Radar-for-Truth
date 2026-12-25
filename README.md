@@ -2597,6 +2597,14 @@ Library live in the household version.
     gain explicit Copy Link beside Share
     (exact text + link) and Listen from here.
     No new files; Download All stays 126.
+170d. Dynamic title v187 (Dec 25, 2026; audit):
+    browser tab/bookmark title follows place,
+    verse, and open dive ("John 1:3 \u2014 Radar
+    for Truth", Strong's added in a dive).
+    Social preview stays the static app card:
+    one page serves every link, so previews
+    name the app, not the verse. No new files;
+    Download All stays 126.
 171. GitHub Pages live; test on a real phone
 172. Android wrapper (APK), signed, direct share
 
