@@ -3169,6 +3169,28 @@ Library live in the household version.
     internal consistency while the bsb.txt diff
     proves correctness against the source.
     Download All stays 126.
+170az. Plain-sense sample flags + general audit
+    v235 (Dec 25, 2026; Joshua pasted Meta AI
+    ~2:36 PM): regarding remapped to peri G4012
+    (Luke 3:19), phroneo G5426 entry now regards;
+    instructed removed from yasar H3256 — Genesis
+    24:2 is amar H559 — entry now disciplined/
+    chasten; chief/priests G749 drops bare high.
+    Plain sense keeps usage, not just etymology,
+    for redeem, rings, fountain, chief, blessings,
+    impurity, soldiers, Timna (uncertain), Pharaoh,
+    sinners, peri; generator keeps hence clauses
+    and short usage parentheticals (131 hence /
+    122 parenthetical glosses in traced layer).
+    General audit of all 5,597 traced entries:
+    3,897 first anchors already aligned (English
+    form + tagged lemma same verse), 1,304 carry
+    firstAlign — the star pill is the first aligned
+    mention and the panel names the earlier English
+    form rendering a different word — and 396 have
+    no aligned verse in the bundle, downgraded to
+    uncertain with an alignment caution in the
+    panel. Download All stays 126.
 171. GitHub Pages live; test on a real phone
 172. Android wrapper (APK), signed, direct share
 

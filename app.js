@@ -1,3 +1,16 @@
+/* Plain-sense audit v235 (Joshua pasted Meta AI
+   Dec 25 2026 ~2:36 PM): regarding remapped to
+   peri G4012, phroneo entry now regards; instructed
+   removed from yasar H3256 (disciplined/chasten);
+   chief/priests entry drops bare high. Plain sense
+   overrides keep usage for redeem/rings/fountain/
+   chief/blessings/impurity/soldiers/Timna/Pharaoh/
+   sinners/peri; generator keeps hence + short usage
+   parentheticals. General audit all 5,597 traced:
+   3,897 first anchors aligned, 1,304 firstAlign
+   (pill = first form+lemma verse, English-first
+   named), 396 alignNone downgraded uncertain with
+   caution. Download All stays 126. */
 /* Verify item 4 v234 (Joshua pasted Meta AI
    Dec 25 2026 ~2:30 PM): fresh bsb.txt diff
    re-run 0/0/0, verify.mjs prints source
@@ -13539,7 +13552,9 @@ function insertFirstPill(glance, info) {
   btn.type = "button";
   btn.className = "btn glance-first-pill";
   btn.textContent = "\u2605 " + (info.kid
-    ? "First shows up \u00b7 " : "First mention \u00b7 ") + ref;
+    ? "First shows up \u00b7 "
+    : info.aligned ? "First aligned mention \u00b7 "
+    : "First mention \u00b7 ") + ref;
   btn.setAttribute("aria-controls", "glanceFirstPreview");
   const paint = () => {
     const open = !preview.classList.contains("hidden");
@@ -13547,7 +13562,7 @@ function insertFirstPill(glance, info) {
     btn.setAttribute("aria-label", info.kid
       ? (open ? "Hide the first verse this word shows up in, "
               : "See the first verse this word shows up in, ") + ref
-      : "First mention " + ref +
+      : (info.aligned ? "First aligned mention " : "First mention ") + ref +
         (info.scopeNote ? " " + info.scopeNote : "") +
         (open ? " — tap to hide the verse"
               : " — tap to peek at the verse"));
@@ -15185,12 +15200,48 @@ const PLAIN_SENSE_OVERRIDES = {
     "stress what the Word is, not a second god; " +
     "scholars debate the exact shade.",
   G4102: "Trust that rests on what is true — being persuaded " +
-    "and relying on it, especially reliance on Christ for salvation."
+    "and relying on it, especially reliance on Christ for salvation.",
+  /* Plain-sense sample flags v235 (Meta AI audit):
+     usage kept, not just etymology/status. */
+  H1350: "To act as kinsman-redeemer \u2014 buy back, rescue, " +
+    "or deliver a relative. Genesis 48:16: the angel who " +
+    "has redeemed me from all harm.",
+  H2885: "A ring, including a signet ring used for sealing. " +
+    "The seal sense is the background; ring is the usage.",
+  H4726: "A source of water \u2014 a fountain or spring. " +
+    "It can also picture a source of life or wisdom.",
+  G749: "High priest or chief priest \u2014 one Greek " +
+    "compound word, archiereus. \u201CHigh\u201D alone does " +
+    "not carry this word.",
+  G3741: "Holy, sacred. In Acts 13:34, \u201Cthe holy " +
+    "things promised to David\u201D \u2014 BSB supplies " +
+    "\u201Cblessings\u201D as the noun.",
+  H5079: "Impurity, especially menstrual impurity in " +
+    "Leviticus; the word also covers moral impurity.",
+  G4757: "A soldier, a warrior. You will see it rendered " +
+    "\u201Csoldiers\u201D, \u201Csoldier\u201D.",
+  H8555: "Timna, the name of two Edomites. \u201CRestraint\u201D " +
+    "is the traditional gloss; name derivations are often " +
+    "uncertain.",
+  G5328: "Pharaoh, an Egyptian king.",
+  G4012: "Concerning, about, with respect to. In Luke 3:19 " +
+    "\u201Cregarding\u201D is peri, concerning Herodias and " +
+    "concerning the evil deeds.",
+  H2400: "A sinner, one accounted guilty. You will see it " +
+    "rendered \u201Csinners\u201D, \u201Csinful\u201D."
 };
 function plainSenseText(meaning, forms, strongs) {
   const num = (String(strongs || "").match(/[HG]\d+/) || [])[0];
   if (num && PLAIN_SENSE_OVERRIDES[num]) return PLAIN_SENSE_OVERRIDES[num];
   let core = String(meaning || "").replace(/…\.?/g, " ");
+  /* Usage-preservation v235: a parenthetical may carry the
+     operative sense ("next of kin (and as such to buy
+     back...)"; "source (of water...)"). Keep short usage
+     parentheticals instead of stripping every bracket. */
+  const usageParen = (core.match(/\(([^()]*)\)/g) || [])
+    .map(x => x.slice(1, -1).trim())
+    .find(x => /^(and as such to|of [a-z]+|to [a-z]+)/i.test(x) &&
+      x.split(" ").length <= 9);
   for (let i = 0; i < 4; i++) core = core.replace(/\([^()]*\)/g, "");
   core = core.replace(/\([^)]*$/, "").replace(/[()]/g, "")
     .replace(/\s+/g, " ").trim();
@@ -15210,13 +15261,23 @@ function plainSenseText(meaning, forms, strongs) {
       "\\b" + f.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") +
       "\\w*", "i").test(part)) &&
     !formWords.some(f => core.toLowerCase().includes(f)));
-  if (later) {
+  const hence = parts.slice(1).find(part =>
+    /^hence\b/i.test(part));
+  if (hence && !later) {
+    core = core.trim() + "; " + hence.replace(
+      /^hence,?\s*(\(generally\)\s*)?/i, "").replace(/\.$/, "");
+  } else if (later) {
     core = core.trim() + "; " + later.replace(
       /^(by implication|hence|especially),?\s*/i, "")
       .replace(/\.$/, "");
   } else if (core.length < 30 && parts[1] &&
       !/^(by |especially|figuratively|literally|abstractly|specifically)/i.test(parts[1])) {
     core += ", " + parts[1].replace(/\.$/, "");
+  }
+  if (usageParen && !core.toLowerCase().includes(
+      usageParen.toLowerCase().replace(/^and as such /, ""))) {
+    core = core.trim().replace(/\.$/, "") + " (" +
+      usageParen.replace(/^and as such /, "") + ")";
   }
   core = core
     .replace(/^(Properly|Intensively),\s*/i, "")
@@ -15668,8 +15729,10 @@ const PANEL_EXPLAINERS = {
     kid: "The star pill beside Listen shows the " +
       "first place this word shows up in the Bible. " +
       "Tap it to peek at that verse.",
-    light: "First mention: where this word first " +
-      "stands in the text — the law of first mention " +
+    light: "First mention: where this English word first " +
+      "stands in the text. Where that verse renders a " +
+      "different original word, the pill names the first " +
+      "aligned mention instead \u2014 the law of first mention " +
       "starts tracing here. The star pill beside " +
       "Listen, inside the Plain sense box, peeks at " +
       "the verse without leaving; Read travels " +
@@ -17884,6 +17947,19 @@ function renderEntry(e) {
       "First mention pill in the Plain sense box is the " +
       "first of those mentions.";
   }
+  if (e.firstAlign) {
+    factsText += " The English form first stands at " +
+      refText(e.first) + ", where it renders a different " +
+      "original word; the \u2605 pill is the first verse " +
+      "where this English form and this original word " +
+      "stand together.";
+  } else if (e.alignNone) {
+    factsText += " Alignment caution: no verse in the " +
+      "bundle has both this English form and this original " +
+      "word tagged together, so treat this mapping as " +
+      "uncertain \u2014 the English form may render a " +
+      "different word in a given verse.";
+  }
   if (e.strongs === "H430") {
     factsText += " Elohim is plural in form; in " +
       "Genesis 1:1 the verb created (bara) is singular, " +
@@ -17932,7 +18008,7 @@ function renderEntry(e) {
     if (e.first) {
       /* v204: First shows up pill beside Listen
          in the What it means box. */
-      setGlanceFirst({ ref: e.first, forms: e.forms, kid: true });
+      setGlanceFirst({ ref: e.firstAlign || e.first, forms: e.forms, kid: true, aligned: !!e.firstAlign });
     }
     /* Kid stories v71: Egermeier retelling card for
        this chapter, where one honestly matches */
@@ -17983,7 +18059,8 @@ function renderEntry(e) {
        as its verse stood open before; Guided
        peeks on tap. No first, no pill. */
     setGlanceFirst({
-      ref: e.first, forms: e.forms, openDefault: heavy,
+      ref: e.firstAlign || e.first, forms: e.forms,
+      aligned: !!e.firstAlign, openDefault: heavy,
       scopeNote: e.scope === "NT" ? "in the New Testament"
         : e.scope === "Genesis" ? "in Genesis"
         : "in the Old Testament"
@@ -22441,7 +22518,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-verify-item4-v234";
+const OFFLINE_CACHE = "radar-plain-sense-audit-v235";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
