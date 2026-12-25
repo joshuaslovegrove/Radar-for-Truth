@@ -59,6 +59,7 @@
        button"): quiet "? Help" top-left, opposite the •••
        Settings button top-right, place pill between them.
        Opens How to Use directly; Back returns exact place. -->
+  <p class="trust-bar">Exact BSB text · Sources labeled · No guessed meanings · No account</p>
   <button id="helpBtn" class="btn help-btn" type="button"
     aria-label="Guide — how to use Radar">Guide</button>
   <button id="placePillBtn" class="btn primary place-pill" type="button"
@@ -376,7 +377,7 @@
           only — context gives the meaning; debated roots are
           omitted or marked uncertain.</p>
       </div>
-        <p class="aa-version">Radar for Truth — Deep-link landing v191</p>
+        <p class="aa-version">Radar for Truth — Trust bar v192</p>
       </details>
     </div>
   </div>
@@ -1397,6 +1398,11 @@
      relevant. -->
 <div id="firstChapterCoach" class="walk-coach first-chapter-coach hidden" role="status" aria-live="polite">
   <p id="firstChapterText"></p>
+  <div id="firstChapterChoices" class="first-chapter-choices hidden" role="group" aria-label="Start here">
+    <button id="firstChapterRead" class="btn" type="button">Read</button>
+    <button id="firstChapterListen" class="btn" type="button">▶ Listen</button>
+    <button id="firstChapterTapWord" class="btn primary" type="button">Tap a word</button>
+  </div>
   <div class="walk-coach-actions">
     <button id="firstChapterAction" class="btn primary hidden" type="button">Go to Genesis 1:1</button>
     <button id="firstChapterSkip" class="btn" type="button">Skip — just read</button>

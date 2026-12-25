@@ -2637,6 +2637,11 @@ Library live in the household version.
     chapter/continue chrome resting. Inactive
     views are semantically hidden. No new files;
     Download All stays 126.
+170i. Trust + first actions v192 (Dec 25, 2026;
+    audit): quiet trust line under the title and
+    Read / Listen / Tap a word merged into the
+    first-chapter coach. No new files; Download
+    All stays 126.
 171. GitHub Pages live; test on a real phone
 172. Android wrapper (APK), signed, direct share
 

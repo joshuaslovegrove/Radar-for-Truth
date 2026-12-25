@@ -1,3 +1,7 @@
+/* Trust + first actions v192 (Meta AI audit,
+   Dec 25 2026): exact trust line under the title;
+   new visitor sees Read / Listen / Tap a word
+   inside the first-chapter coach. */
 /* Deep-link landing v191 (Joshua, Dec 25 2026,
    ~7:33 AM): a shared verse link lands in Read
    with that chapter/verse first and one quiet
@@ -3283,6 +3287,10 @@ function paintFirstChapter() {
     !(firstChapterDoneShowing || offPlace));
   els.firstChapterSkip.classList.toggle("hidden",
     firstChapterDoneShowing);
+  const choices = document.getElementById(
+    "firstChapterChoices");
+  if (choices) choices.classList.toggle("hidden",
+    !(firstChapterActive() && firstChapter.step === 1));
   paintReadWhisper();
 }
 function retireFirstChapterChrome() {
@@ -3372,6 +3380,30 @@ function setupFirstChapter() {
         pulseCreated();
       });
   }
+  const readChoice = document.getElementById(
+    "firstChapterRead");
+  if (readChoice) readChoice.addEventListener("click",
+    skipFirstChapter);
+  const listenChoice = document.getElementById(
+    "firstChapterListen");
+  if (listenChoice) listenChoice.addEventListener(
+    "click", () => {
+      skipFirstChapter();
+      const toggle = document.getElementById(
+        "listenToggle");
+      if (toggle) toggle.click();
+    });
+  const tapChoice = document.getElementById(
+    "firstChapterTapWord");
+  if (tapChoice) tapChoice.addEventListener("click",
+    () => {
+      if (bookIdx !== 0 || chapter !== 1) {
+        goTo(0, 1, 1, { highlight: { from: 1, to: 1 } });
+        showView("read");
+      }
+      paintFirstChapter();
+      pulseCreated();
+    });
   if (els.firstChapterReplay) {
     els.firstChapterReplay.addEventListener("click",
       () => startFirstChapter(true));
@@ -20198,7 +20230,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-deeplink-landing-v191";
+const OFFLINE_CACHE = "radar-trust-first-actions-v192";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

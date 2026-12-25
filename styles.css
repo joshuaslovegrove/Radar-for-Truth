@@ -4015,3 +4015,14 @@ select:focus-visible, textarea:focus-visible,
 .deep-link-hint span{flex:1 1 auto}
 .deep-link-hint .whisper-dismiss{min-width:48px; min-height:48px}
 html[data-easy="on"] .deep-link-hint{font-size:1em; line-height:1.6}
+
+/* Trust + first actions v192: one quiet trust line
+   under the title pills; three plain doors merged
+   into the first-chapter coach, never a wall. */
+.trust-bar{grid-column:1/-1; margin:0; text-align:center;
+  color:var(--muted); font-size:.78em; line-height:1.35;
+  letter-spacing:.01em}
+.first-chapter-choices{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 8px}
+.first-chapter-choices .btn{flex:1 1 30%; min-height:52px; font-weight:bold}
+html[data-easy="on"] .trust-bar{font-size:.88em; line-height:1.5}
+html[data-easy="on"] .first-chapter-choices .btn{min-height:64px}
