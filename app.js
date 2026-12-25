@@ -1,3 +1,12 @@
+/* Classroom integration v136 (Joshua, Dec 25
+   2026, 2:41 AM): guilt-free classroom stage 3 —
+   Help answers the locked-seed question plainly
+   and links straight to the Settings Open
+   everything control; backup validation and the
+   old-backup grandfather road verified; walks,
+   welcome pulse, friction, and Help regressions
+   swept clean. No new files; Download All stays
+   126 files, about 25 MB. */
 /* Starter unlock v135 (Joshua, Dec 25 2026,
    2:41 AM): guilt-free classroom stage 2 — a
    new reader starts with Seed + Root, Listen,
@@ -3091,6 +3100,8 @@ function openSettingsAt(which) {
     : which === "mode"
     ? ({ kid: els.diveModeKid, light: els.diveModeLight,
          heavy: els.diveModeHeavy })[diveMode]
+    : which === "classroom"
+    ? els.classroomOpenBtn
     : (questionMarks ? els.questionShow : els.questionHide);
   if (target) {
     target.scrollIntoView({ block: "center" });
@@ -16113,7 +16124,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-starter-unlock-v135";
+const OFFLINE_CACHE = "radar-classroom-v136";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

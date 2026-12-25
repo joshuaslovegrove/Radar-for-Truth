@@ -1913,8 +1913,20 @@ Library live in the household version.
     moments are one quiet line naming what opened
     and why; nothing re-locks. No new files;
     Download All stays 126 files, about 25 MB.
-127. GitHub Pages live; test on a real phone
-128. Android wrapper (APK), signed, direct share
+127. Guilt-free classroom v136 (Dec 25, 2026;
+    Joshua 2:41 AM). Stage 3 integration: Help
+    answers why Branch and Fruit stand as locked
+    seeds and links straight to the Settings
+    Open everything control; classroom state
+    validated in backup, and an old backup with
+    no classroom record restores grandfathered
+    fully open. Guided walks keep exact steps,
+    the welcome pulse, friction cuts, and Help
+    grouping regression-swept clean. No new
+    files; Download All stays 126 files, about
+    25 MB.
+128. GitHub Pages live; test on a real phone
+129. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.
