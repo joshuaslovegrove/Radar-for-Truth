@@ -2009,8 +2009,22 @@ Library live in the household version.
     next entry or portion. Kid wording names a
     grown-up. No new files; Download All stays
     126 files, about 25 MB.
-134. GitHub Pages live; test on a real phone
-135. Android wrapper (APK), signed, direct share
+134. Doctrine lens note v143 (Dec 25, 2026;
+    Joshua 3:38 AM). A brief transparent note
+    under the Follow the Doctrine heading
+    explains the lens behind the five truths:
+    one plain summary chosen to anchor daily
+    discipleship — not a creed and not the
+    only way Christians summarize Scripture.
+    Let Scripture interpret Scripture, stay in
+    Christ's teaching, and check every line
+    against its anchor verses. No denomination
+    claimed; the five lines remain Joshua's
+    verbatim, anchors, check-in, and hinge
+    words untouched. No new files; Download
+    All stays 126 files, about 25 MB.
+135. GitHub Pages live; test on a real phone
+136. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.

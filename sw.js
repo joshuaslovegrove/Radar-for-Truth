@@ -1,3 +1,9 @@
+/* Radar for Truth — offline cache, Doctrine
+   lens note v143 (Joshua, Dec 25 2026, 3:38 AM:
+   transparent note on the lens behind the five
+   lines; not a creed, not the only summary).
+   No new files; Download All stays 126 files,
+   about 25 MB.) */
 /* Radar for Truth — offline cache, First-backup
    prompt v142 (Joshua, Dec 25 2026, 3:31 AM:
    one gentle prompt once only after the 3rd
@@ -555,7 +561,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-first-backup-v142";
+const CACHE = "radar-doctrine-lens-v143";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest

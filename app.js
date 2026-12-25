@@ -1,3 +1,16 @@
+/* Doctrine lens note v143 (Joshua, Dec 25
+   2026, 3:38 AM): a brief transparent note
+   under the Follow the Doctrine heading names
+   the lens behind the five lines — one plain
+   summary chosen to anchor daily discipleship,
+   not a creed and not the only way Christians
+   summarize Scripture; let Scripture interpret
+   Scripture and check each line against its
+   anchors. No denomination claimed; the five
+   lines stay Joshua's verbatim; anchors,
+   check-in, and hinge words untouched. Static
+   note in index.html. No new files; Download
+   All stays 126 files, about 25 MB. */
 /* First-backup prompt v142 (Joshua, Dec 25
    2026, 3:31 AM): one gentle, non-intrusive
    prompt, once only, after the reader writes

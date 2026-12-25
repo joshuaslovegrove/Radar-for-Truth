@@ -3584,3 +3584,10 @@ html[data-easy="on"] .sentence-starter-chip{min-height:64px}
    nudge card; targets stay honest in Easy. */
 .first-backup-prompt .btn{min-height:52px}
 html[data-easy="on"] .first-backup-prompt .btn{min-height:64px}
+
+/* Doctrine lens note v143 (Joshua, Dec 25 2026,
+   3:38 AM): brief transparent note under the
+   Follow the Doctrine heading; calm muted text,
+   wraps clean at large text and in Easy. */
+.doctrine-lens-note{line-height:1.55; margin:0 0 12px}
+html[data-easy="on"] .doctrine-lens-note{line-height:1.65}
