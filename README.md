@@ -2858,6 +2858,30 @@ Library live in the household version.
     and open without text-field focus. Note/Check-in,
     drafts, day seeds, and pinned filters preserved.
     No new files; Download All stays 126.
+170ad. Panel drawer popups v213 (Dec 25, 2026;
+    Joshua, ~12:32 PM screenshot; pill chains
+    ~12:33 PM; Reference chains ~12:34 PM):
+    Original word — Root & Lexicon, Related
+    verses — Branch, and Save & note — Fruit
+    (Kid: Tell) each break open into their own
+    centered popup; Close, swipe, backdrop, or
+    Escape returns to the pill exact and the panel
+    underneath never scrolls. Inside, senses,
+    dictionaries (Easton, Smith, Gesenius/Thayer,
+    ISBE), commentary, Echoes, Thread forward, and
+    Treasury cross-references stand as choice pills
+    opening one nested level only where it kills
+    scroll; Close returns to the parent popup exact.
+    Reference Expand all works inside the Root
+    popup, commentary answering the same switch in
+    Branch. Fruit carries the same one Save to
+    Journal action inside its popup (one handler,
+    status mirrored), footer save preserved;
+    keyboard focus lifts the card. Guided walks
+    keep inline teaching so steps stay exact;
+    classroom locks/unlocks, ? marks, Compare, and
+    Top preserved. No new files; Download All
+    stays 126.
 171. GitHub Pages live; test on a real phone
 172. Android wrapper (APK), signed, direct share
 

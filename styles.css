@@ -4495,3 +4495,26 @@ body:has(#view-journal:not(.hidden)
 @media print{
   .journal-ref-help{display:none !important}
 }
+
+/* Panel drawer popups v213: Root / Branch / Fruit
+   break open centered; pill chains nest one level
+   inside. Fruit Save pill centers in its popup;
+   keyboard focus lifts the card so the note box
+   and Save stay reachable. */
+.seed-popup-slot .drawer-body{padding:2px 0 6px}
+.fruit-save-row{
+  display:flex; flex-direction:column;
+  align-items:center; gap:6px; margin-top:14px;
+}
+.fruit-save-btn{
+  min-height:52px; padding:10px 24px;
+  border-radius:999px; font-weight:bold;
+}
+html[data-easy="on"] .fruit-save-btn{min-height:64px}
+.fruit-save-status{margin:0; text-align:center}
+.seed-popup-overlay:focus-within{
+  align-items:flex-start; padding-top:12px;
+}
+.seed-popup-overlay:focus-within .seed-popup-card{
+  max-height:calc(100dvh - 24px);
+}
