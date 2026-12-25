@@ -1,3 +1,15 @@
+/* Panel navigation v130 (Joshua, Dec 25 2026,
+   1:40 AM): Deep Dive Panel stage 2 — every word
+   in the pinned verse tappable, active word
+   marked, direct jump on the stepping road
+   (walks rest, steps exact); Trail (X) popover
+   lists recent dives (reference + word) for
+   one-tap jump back, remembered on device and
+   backup-carried; Heavy Expand all / Collapse
+   all stands lexicon + commentary pills inline
+   in one continuous scroll, folded popup still
+   the default. No new files; Download All stays
+   126 files, about 25 MB. */
 /* At-a-glance v129 (Joshua, Dec 25 2026,
    1:40 AM): Deep Dive Panel stage 1 — one clean
    word header card under the pinned verse
@@ -3008,6 +3020,15 @@ function closeSeedPopup(refocus) {
   if (refocus !== false && st.head &&
       document.contains(st.head)) st.head.focus();
 }
+/* Heavy expand all v130: lexicon + commentary
+   pills can stand inline open in one continuous
+   scroll for comparison; folded popup stays the
+   default. Registry resets each panel render. */
+let heavyExpandAll = false;
+let panelExpandablePills = [];
+function isExpandablePillKey(key) {
+  return /^(senses-|dict-|gesenius|thayer|isbe|context-|commentary-)/.test(key);
+}
 function seedPill(parent, key, glyph, label, opts) {
   opts = opts || {};
   const row = document.createElement("div");
@@ -3034,7 +3055,10 @@ function seedPill(parent, key, glyph, label, opts) {
      guided walks keep them inline open to teach. */
   const popupMode = !!opts.popup &&
     (!walk || walk.mode === "heavy");
-  let open = popupMode ? false
+  const expandable = isExpandablePillKey(key);
+  let inlineAll = expandable && heavyExpandAll &&
+    diveMode === "heavy" && !walk;
+  let open = inlineAll ? true : popupMode ? false
     : opts.forceOpen ? true
     : (opts.freshClosed && sheetFreshDive) ? false
     : foldIsOpen("foldSeedPill", key, !!opts.defaultOpen);
@@ -3054,7 +3078,7 @@ function seedPill(parent, key, glyph, label, opts) {
         "explore:fruit");
       paintStageDots();
     }
-    if (popupMode) {
+    if (popupMode && !inlineAll) {
       open = !!v;
       paint();
       if (opts.onToggle) opts.onToggle(open, key);
@@ -3069,7 +3093,9 @@ function seedPill(parent, key, glyph, label, opts) {
       return;
     }
     open = !!v;
-    if (!opts.forceOpen) foldSet("foldSeedPill", key, open);
+    if (!opts.forceOpen && !opts.popup) {
+      foldSet("foldSeedPill", key, open);
+    }
     paint();
     if (instant || reducedMotion() ||
         typeof body.animate !== "function") {
@@ -3110,6 +3136,22 @@ function seedPill(parent, key, glyph, label, opts) {
     }
   };
   head.addEventListener("click", () => set(!open));
+  const setInlineAll = v => {
+    inlineAll = !!v;
+    if (inlineAll) {
+      if (seedPopupState && seedPopupState.body === body) {
+        closeSeedPopup(false);
+      }
+      open = true; paint();
+      body.classList.remove("hidden");
+    } else {
+      open = false; paint();
+      body.classList.add("hidden");
+    }
+  };
+  if (expandable) {
+    panelExpandablePills.push({ key, head, body, setInlineAll });
+  }
   row.appendChild(head);
   if (opts.explainerKey) {
     appendExplainer(row, opts.explainerKey,
@@ -7647,6 +7689,32 @@ function paintSeedGarden() {
     gbody.appendChild(row);
   });
 }
+/* Trail popover v130: recent dives remembered on
+   device (radar.diveHistory, backup-carried,
+   validated) so Trail (X) can jump straight back
+   to any previous word in one tap. */
+function diveHistory() {
+  const v = store.get("diveHistory", []);
+  return Array.isArray(v) ? v.filter(h => h &&
+    Array.isArray(h.ref) && h.ref.length === 3 &&
+    typeof h.word === "string") : [];
+}
+function recordDive(node, ref, word, occ) {
+  if (!node || !ref) return;
+  const entry = {
+    ref: ref.slice(),
+    word: word || nodeLabel(node),
+    occ: typeof occ === "number" ? occ : -1,
+    node: node.type === "entry"
+      ? { type: "entry", id: node.id }
+      : { type: "word", word: node.word }
+  };
+  const hist = diveHistory().filter(h =>
+    !(h.ref.join(".") === entry.ref.join(".") &&
+      h.word === entry.word));
+  hist.unshift(entry);
+  store.set("diveHistory", hist.slice(0, 12));
+}
 function openStudy(node, origin, returnAction, mark) {
   sheetFreshDive = true; /* v102: fresh dive starts calm */
   touchSeed(node, "dive"); /* v106: plant / return */
@@ -7661,6 +7729,8 @@ function openStudy(node, origin, returnAction, mark) {
   sheetMark = mark
     ? { book: bookIdx, chapter, v: mark.v, word: mark.word, occ: mark.occ }
     : null;
+  recordDive(node, studyOrigin,
+    mark ? mark.word : null, mark ? mark.occ : -1);
   showPanel();
   dismissHint("read"); /* tapping a word retires the Read whisper */
   if (walk && walk.step === 1 && node.type === "entry" &&
@@ -7684,6 +7754,7 @@ function branchStudy(node) {
     touchSeed(studyStack[studyStack.length - 1], "branch");
   }
   touchSeed(node, "dive");
+  recordDive(node, studyOrigin, null, -1);
   if (typeof pauseListen === "function") pauseListen("dive");
   dismissHint("dive"); /* branching retires the dive tip */
   studyStack.push(node);
@@ -7767,28 +7838,44 @@ function paintPanelControls() {
     : "Next word in " + ref + ": " +
       words[sheetMark.occ + 1].textContent);
 }
+/* Tappable pinned verse v130: every word in the
+   ◎ On your radar strip jumps straight to that
+   word's dive — same fresh-dive road as Prev/Next
+   stepping, trail resets honestly, exact place
+   kept. Walks keep their exact steps. */
+function jumpToPinnedWord(ref, occ, part) {
+  if (walk || !studyStack.length || !ref) return;
+  if (sheetMark && sheetMark.book === ref[0] &&
+      sheetMark.chapter === ref[1] && sheetMark.v === ref[2] &&
+      sheetMark.occ === occ && studyStack.length === 1) return;
+  sheetFreshDive = true;
+  crossfadePanelBody(() => {
+    if (ref[0] === bookIdx && ref[1] === chapter) {
+      anchorVerse = ref[2]; savePlace();
+    }
+    sheetMark = { book: ref[0], chapter: ref[1],
+      v: ref[2], word: part, occ };
+    studyOrigin = ref.slice();
+    studyReturnAction = null;
+    const entry = entryFor(part, ref[0]);
+    studyStack = [entry
+      ? { type: "entry", id: entry.id }
+      : { type: "word", word: part }];
+    touchSeed(studyStack[0], "dive");
+    recordDive(studyStack[0], ref, part, occ);
+    trailListOpen = false;
+    renderPanel();
+    applySheetMark();
+  });
+}
 function stepWord(delta) {
   if (!sheetMark || sheetMark.book !== bookIdx ||
       sheetMark.chapter !== chapter || !studyStack.length) return;
   const words = verseWordEls(sheetMark.v);
   const occ = sheetMark.occ + delta;
   if (occ < 0 || occ >= words.length) return;
-  const part = words[occ].textContent;
-  const v = sheetMark.v;
-  sheetFreshDive = true; /* v102: stepped word starts calm */
-  crossfadePanelBody(() => {
-    anchorVerse = v; savePlace();
-    sheetMark = { book: bookIdx, chapter, v, word: part, occ };
-    studyOrigin = [bookIdx, chapter, v];
-    studyReturnAction = null;
-    const entry = entryFor(part, bookIdx);
-    studyStack = [entry
-      ? { type: "entry", id: entry.id }
-      : { type: "word", word: part }];
-    touchSeed(studyStack[0], "dive"); /* v106 */
-    renderPanel();
-    applySheetMark(); /* highlight follows, verse in view */
-  });
+  jumpToPinnedWord([bookIdx, chapter, sheetMark.v],
+    occ, words[occ].textContent);
 }
 if (els.panelWordPrev) {
   els.panelWordPrev.addEventListener("click", () => stepWord(-1));
@@ -7877,19 +7964,32 @@ function paintPanelVerse() {
     text.split(/([A-Za-z]+(?:['\u2019][A-Za-z]+)?)/g).forEach(part => {
       if (/^[A-Za-z]/.test(part)) {
         occ += 1;
-        if (sheetMark && sheetMark.book === ref[0] &&
-            sheetMark.chapter === ref[1] &&
-            sheetMark.v === ref[2] &&
-            occ === sheetMark.occ &&
-            part === sheetMark.word) {
-          markAt = seen;
-          const mark = document.createElement("mark");
-          mark.className = "panel-verse-word";
-          mark.textContent = part;
-          line.appendChild(mark);
-          seen += part.length;
-          return;
-        }
+        const myOcc = occ;
+        const active = sheetMark && sheetMark.book === ref[0] &&
+          sheetMark.chapter === ref[1] &&
+          sheetMark.v === ref[2] &&
+          occ === sheetMark.occ &&
+          part === sheetMark.word;
+        if (active) markAt = seen;
+        /* Tappable pinned verse v130: each word is a
+           quiet button; the active word keeps its
+           mark. In a walk the words rest — steps
+           stay exact. */
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "panel-verse-tap" +
+          (active ? " panel-verse-word" : "");
+        btn.textContent = part;
+        if (active) btn.setAttribute("aria-current", "true");
+        btn.setAttribute("aria-label", active
+          ? part + " — the word you are digging in " + refText(ref)
+          : "Dig \u201C" + part + "\u201D in " + refText(ref));
+        if (walk) btn.disabled = true;
+        btn.addEventListener("click", () =>
+          jumpToPinnedWord(ref, myOcc, part));
+        line.appendChild(btn);
+        seen += part.length;
+        return;
       }
       if (part) {
         line.appendChild(document.createTextNode(part));
@@ -8324,6 +8424,54 @@ function renderTrail() {
   clearBtn.addEventListener("click", () => closePanel(true, null, true));
   row.appendChild(clearBtn);
   trail.appendChild(row);
+  /* Trail popover v130: recent dives under the
+     current trail — reference + word, one tap
+     straight back. */
+  const hist = diveHistory();
+  if (hist.length > 1) {
+    const box = document.createElement("div");
+    box.className = "trail-history";
+    const head = document.createElement("p");
+    head.className = "trail-history-head";
+    head.textContent = diveMode === "kid"
+      ? "Words we dug before" : "Recent dives";
+    box.appendChild(head);
+    const list = document.createElement("div");
+    list.className = "trail-history-list";
+    hist.slice(0, 8).forEach(h => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "trail-history-btn";
+      b.textContent = refText(h.ref) + " (" + h.word + ")";
+      b.setAttribute("aria-label",
+        "Jump back to " + h.word + " at " + refText(h.ref));
+      b.addEventListener("click", () => {
+        if (walk) return;
+        const node = h.node && h.node.type === "entry" &&
+            byId[h.node.id]
+          ? { type: "entry", id: h.node.id }
+          : { type: "word", word: h.word };
+        sheetFreshDive = true;
+        studyStack = [node];
+        studyOrigin = h.ref.slice();
+        studyReturnAction = null;
+        sheetMark = h.occ >= 0
+          ? { book: h.ref[0], chapter: h.ref[1],
+              v: h.ref[2], word: h.word, occ: h.occ }
+          : null;
+        touchSeed(node, "dive");
+        recordDive(node, h.ref, h.word, h.occ);
+        trailListOpen = false;
+        crossfadePanelBody(() => {
+          renderPanel();
+          applySheetMark();
+        });
+      });
+      list.appendChild(b);
+    });
+    box.appendChild(list);
+    trail.appendChild(box);
+  }
 }
 
 /* Root flow v103 (Joshua, Dec 24 2026, 7:48 PM:
@@ -8538,6 +8686,7 @@ function renderPanel() {
   const node = studyStack[studyStack.length - 1];
   if (!node) return;
   sheetDrawers = []; /* v64 exclusive-drawer registry */
+  panelExpandablePills = []; /* v130 expand-all registry */
   renderTrail();
   paintPanelVerse(); /* v110 pinned verse */
   $("panelBack").disabled = false;
@@ -8590,6 +8739,37 @@ function renderPanel() {
   }
   if (node.type === "entry") renderEntry(byId[node.id]);
   else renderPlainWord(node.word);
+  /* Heavy expand all v130: quiet toggle atop the
+     Root & Lexicon drawer; commentary pills in
+     Branch answer to the same switch. */
+  if (diveMode === "heavy" && !walk && node.type === "entry") {
+    const drawerBody = els.panelBody.querySelector("#drawer-meaning");
+    if (drawerBody) {
+      const row = document.createElement("div");
+      row.className = "expand-all-row";
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "btn expand-all-btn";
+      const paintBtn = () => {
+        btn.textContent = heavyExpandAll
+          ? "Collapse all" : "Expand all";
+        btn.setAttribute("aria-expanded",
+          heavyExpandAll ? "true" : "false");
+        btn.setAttribute("aria-label", heavyExpandAll
+          ? "Collapse all lexicon and commentary back behind their pills"
+          : "Expand all lexicon and commentary inline to compare in one scroll");
+      };
+      paintBtn();
+      btn.addEventListener("click", () => {
+        heavyExpandAll = !heavyExpandAll;
+        panelExpandablePills.forEach(p =>
+          p.setInlineAll(heavyExpandAll));
+        paintBtn();
+      });
+      row.appendChild(btn);
+      drawerBody.prepend(row);
+    }
+  }
   /* Smart save v43: one "Save to Journal" button at the
      quiet foot of the sheet replaces Jot in Journal + Save
      trail. One word inspected = a concise single line;
@@ -14700,6 +14880,15 @@ function validateBackupData(data) {
       }
     }
   }
+  if ("diveHistory" in data) {
+    const dh = data.diveHistory;
+    if (!Array.isArray(dh) || dh.some(h => !plain(h) ||
+        !Array.isArray(h.ref) || h.ref.length !== 3 ||
+        h.ref.some(n => typeof n !== "number") ||
+        typeof h.word !== "string")) {
+      return bad("dive history");
+    }
+  }
   if ("walkBadges" in data) {
     const wb = data.walkBadges;
     if (!wb || typeof wb !== "object" || Array.isArray(wb) ||
@@ -14946,7 +15135,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-at-a-glance-v129";
+const OFFLINE_CACHE = "radar-panel-nav-v130";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

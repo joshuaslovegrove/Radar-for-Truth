@@ -1842,8 +1842,16 @@ Library live in the household version.
     or saved/noted, untraced Search all
     occurrences inside the card. No new files;
     Download All stays 126 files, about 25 MB.
-121. GitHub Pages live; test on a real phone
-122. Android wrapper (APK), signed, direct share
+121. Panel navigation v130 (Dec 25, 2026; Joshua
+    1:40 AM). Deep Dive Panel stage 2: every word
+    in the pinned verse tappable with the active
+    word marked; Trail popover lists recent dives
+    (reference + word) for one-tap jump back;
+    Heavy Expand all / Collapse all for lexicon
+    and commentary in one scroll. No new files;
+    Download All stays 126 files, about 25 MB.
+122. GitHub Pages live; test on a real phone
+123. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.
