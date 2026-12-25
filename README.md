@@ -2896,6 +2896,23 @@ Library live in the household version.
     Guided only; Kid and Reference never lock. Guide
     FAQ names both choices. No new files; Download All
     stays 126.
+170af. Settings toggles and seeds v215 (Dec 25, 2026;
+    Joshua, ~12:50 PM: "Settings has a lot of
+    scrolling"): true on/off choices — Easy reading,
+    Study marks, ? lesson marks, Journal prompts, and
+    Stop after chapter in Listen — stand as toggle
+    switches with knob position plus the On/Off word,
+    never color alone. Reading (text, theme, mode,
+    classroom), Listen (voice, Test voice, speed),
+    Backup (export/import/last backup), Offline
+    (Download All, status, install), and Sources &
+    credits stand as five seed pills breaking open
+    into the shared centered popup; Close returns to
+    the seed exact, Settings underneath never
+    scrolls. Every control keeps its id, handler, and
+    state; Guide shortcuts land on the switch or
+    inside the right popup. No new files; Download
+    All stays 126.
 171. GitHub Pages live; test on a real phone
 172. Android wrapper (APK), signed, direct share
 

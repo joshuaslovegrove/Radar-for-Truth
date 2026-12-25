@@ -78,26 +78,49 @@
         <button id="aaClose" class="btn aa-close uniform-close" type="button"
           aria-label="Close Settings">✕</button>
       </div>
-      <!-- Intuitive order v58: Settings opens compact.
-           Display folds closed; Help stays visible; Data &
-           backup keeps Download, the backup fold, and
-           Sources each one tap from the open drawer, so
-           every control is within two taps. -->
-      <details class="settings-details" id="displayDetails">
-        <summary>Display</summary>
-      <!-- Easy reading v96 (Joshua, Dec 24 2026, 2:35 PM:
-           "Can anything be done for older people" -> Yes):
-           one switch for older readers — bigger words,
-           bigger buttons, roomier spacing, and the top bar
-           stays put. Off is the app unchanged; one tap
-           turns it back off. Light depth is suggested in
-           the note, never forced. -->
-      <p class="aa-label" id="aaEasyLabel">Easy reading</p>
-      <div class="aa-row" role="group" aria-labelledby="aaEasyLabel">
-        <button id="easyOff" class="btn aa-half" type="button" aria-pressed="true" aria-label="Easy reading: Off">Off</button>
-        <button id="easyOn" class="btn aa-half" type="button" aria-pressed="false" aria-label="Easy reading: On">On</button>
+      <!-- Settings seeds v215 (Joshua, Dec 25 2026,
+           ~12:50 PM: "Settings has a lot of scrolling"):
+           true on/off choices stand as toggle switches
+           with On/Off words; everything else lives
+           behind five seed pills that break open into
+           the same centered popup system as Study and
+           the panel. Close returns to the seed exact;
+           Settings underneath never scrolls. Every
+           control keeps its id and handler. -->
+      <div class="settings-toggles" role="group" aria-label="Quick switches">
+      <div class="settings-switch-row">
+        <span class="settings-switch-label" id="easySwitchLabel">Easy reading</span>
+        <button id="easySwitch" class="settings-switch" type="button" role="switch" aria-checked="false" aria-labelledby="easySwitchLabel" ><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span><span class="switch-word">Off</span></button>
       </div>
-      <p class="aa-note" id="easyNote">For older eyes and hands: bigger words and buttons, and the top bar stays put.</p>
+      <div class="settings-switch-row">
+        <span class="settings-switch-label" id="studyMarksToggleLabel">Study marks</span>
+        <button id="studyMarksToggle" class="settings-switch" type="button" role="switch" aria-checked="false" aria-labelledby="studyMarksToggleLabel" ><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span><span class="switch-word">Off</span></button>
+      </div>
+      <div class="settings-switch-row">
+        <span class="settings-switch-label" id="questionSwitchLabel">? lesson marks</span>
+        <button id="questionSwitch" class="settings-switch" type="button" role="switch" aria-checked="true" aria-labelledby="questionSwitchLabel" ><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span><span class="switch-word">On</span></button>
+      </div>
+      <div class="settings-switch-row">
+        <span class="settings-switch-label" id="journalPromptToggleLabel">Journal prompts</span>
+        <button id="journalPromptToggle" class="settings-switch" type="button" role="switch" aria-checked="true" aria-labelledby="journalPromptToggleLabel" ><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span><span class="switch-word">On</span></button>
+      </div>
+      </div>
+      <div id="backupReminder" class="backup-reminder hidden">
+        <span id="backupReminderText"></span>
+        <button id="backupReminderDismiss" class="btn" type="button"
+          aria-label="Not now — dismiss this backup reminder in Settings">Not now</button>
+      </div>
+      <div class="settings-seeds" role="group" aria-label="Settings sections">
+        <button id="settingsReadingSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Reading</strong><span id="settingsReadingStatus">Guided</span></button>
+        <button id="settingsListenSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Listen</strong><span id="settingsListenStatus">Normal speed</span></button>
+        <button id="settingsBackupSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Backup</strong><span id="settingsBackupStatus">Never backed up</span></button>
+        <button id="settingsOfflineSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Offline</strong><span id="settingsOfflineStatus">Offline: checking…</span></button>
+        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">Version and licenses</span></button>
+      </div>
+      <button id="howtoBtn" class="btn aa-full settings-guide-btn" type="button">Guide — How to Use, modes &amp; guided walks</button>
+      <div id="aaSettingsOffline" class="settings-popup-bodies">
+      <div id="settingsReadingBody" class="settings-popup-body hidden">
+        <p class="study-popup-intro">Text, theme, depth, and the classroom.</p>
       <p class="aa-label" id="aaFontLabel">Text size</p>
       <div class="aa-row" role="group" aria-labelledby="aaFontLabel">
         <button id="fontDown" class="btn aa-half" type="button" aria-label="Smaller text">A− Smaller</button>
@@ -107,8 +130,6 @@
       <button id="themeToggle" class="btn aa-full" type="button" aria-pressed="true" aria-label="Theme: Dark">Dark</button>
       <p class="aa-label">Reading mode</p>
       <button id="readingModeToggle" class="btn aa-full" type="button" aria-pressed="false" aria-label="Reading mode">Scroll</button>
-      <p class="aa-label">Study marks</p>
-      <button id="studyMarksToggle" class="btn aa-full" type="button" aria-pressed="false" aria-label="Study marks">Off</button>
       <!-- Dive modes v68 (Joshua, Dec 24 2026, 11:18 AM):
            Kid / Light / Heavy change how deep a word dive
            goes — never the BSB words themselves. Light is
@@ -135,15 +156,13 @@
       <p class="aa-note"><strong>Starter unlocks</strong> — Related verses and Save &amp; note open as your curiosity reaches them.</p>
       <p class="aa-note"><strong>Everything open</strong> — every Word Panel part stands open now.</p>
       <p class="aa-note" id="classroomNote" role="status">Switching changes only panel locks; saved words, journal, and progress stay. Scripture, Listen, Save, and Search are never locked.</p>
-      <!-- ? lesson v112 (Joshua, Dec 24 2026, 8:43 PM):
-           they'll see and tap ? first — that's the lesson;
-           once learned, don't show again, reversible here. -->
-      <p class="aa-label" id="aaQuestionLabel">? lesson marks</p>
-      <div class="aa-row" role="group" aria-labelledby="aaQuestionLabel">
-        <button id="questionShow" class="btn aa-half" type="button" aria-pressed="true" aria-label="? lesson marks: Show">Show</button>
-        <button id="questionHide" class="btn aa-half" type="button" aria-pressed="false" aria-label="? lesson marks: Hide">Hide</button>
-      </div>
+      <p class="aa-label">Easy reading</p>
+      <p class="aa-note" id="easyNote">For older eyes and hands: bigger words and buttons, and the top bar stays put.</p>
+      <p class="aa-label">? lesson marks</p>
       <p class="aa-note" id="questionNote">Small ? circles on the left explain each part of the panel. New here? Tap a ? first — that is the lesson.</p>
+      </div>
+      <div id="settingsListenBody" class="settings-popup-body hidden">
+        <p class="study-popup-intro">Voice, speed, and where Listen stops.</p>
       <p class="aa-label" id="aaVoiceLabel">Listen voice</p>
       <select id="listenVoice" class="btn aa-full" aria-labelledby="aaVoiceLabel">
         <option value="">Device default voice</option>
@@ -151,70 +170,20 @@
       <button id="listenVoiceTest" class="btn aa-full" type="button">Test voice</button>
       <p class="aa-note" id="listenVoiceNote">Voices come from this device, so quality varies. If no voices are listed, Listen uses the device default.</p>
       <p class="aa-note" id="listenVoiceTestStatus" role="status"></p>
-      <p class="aa-label">Journal prompts</p>
-      <button id="journalPromptToggle" class="btn aa-full" type="button" aria-pressed="true" aria-label="Journal prompts">On</button>
-      </details>
-      <!-- Minimal polish v40: How to Use lives in the Aa menu,
-           above Settings & Offline, so the bottom bar holds
-           four clean tabs. The Aa button sits top-right on
-           every screen, so help stays one tap away on first
-           launch too. -->
-      <div class="aa-settings" id="aaSettingsOffline">
-      <p class="aa-label">Data &amp; backup</p>
-      <div class="offline-actions">
-        <p id="offlineStatusLine" class="note offline-status-line" role="status">Offline: checking…</p>
-        <button id="downloadAllBtn" class="btn primary" type="button">Download All for Offline</button>
-        <!-- Offline honesty v147, layered v156 (Joshua,
-             Dec 25 2026, 4:54 AM): one quiet line where
-             the promise stands; the why folds one tap
-             deeper. No truth removed, only depth moved. -->
-        <p id="offlineHonesty" class="note offline-honesty">Kept
-          for now, not permanent — re-download before travel.</p>
-        <details class="honesty-fold" id="offlineHonestyFold">
-          <summary>Learn more — why kept is not permanent</summary>
-          <p class="note" id="offlineHonestyDetail">Kept by this
-            browser on this device — not permanent. Browsers (Safari
-            especially) may clear kept files if space runs low or
-            Radar sits unopened for weeks, so re-download before
-            travel. Three protections help: install Radar on your
-            home screen, open it now and then, and export a .json
-            backup below — your journal and place are separate from
-            these kept files, and the backup is the only copy a
-            browser cannot clear.</p>
-        </details>
-        <p id="downloadAllStatus" class="note" role="status"></p>
-        <!-- Quiet reliability v86 (Joshua, Dec 24 2026,
-             2:07 PM): one quiet cache status line, true
-             to what the cache really holds. -->
-        <p id="offlineCacheLine" class="note offline-cache-line" role="status"></p>
+      <p class="aa-label" id="aaSpeedLabel">Listening speed</p>
+      <div class="aa-row settings-speed-row" role="group" aria-labelledby="aaSpeedLabel">
+        <button class="btn aa-half settings-speed-btn" type="button" data-settings-speed="slowest" aria-pressed="false">Slowest</button>
+        <button class="btn aa-half settings-speed-btn" type="button" data-settings-speed="slower" aria-pressed="false">Slower</button>
+        <button class="btn aa-half settings-speed-btn" type="button" data-settings-speed="normal" aria-pressed="true">Normal</button>
+        <button class="btn aa-half settings-speed-btn" type="button" data-settings-speed="faster" aria-pressed="false">Faster</button>
       </div>
-      <!-- Install v82 (Joshua, Dec 24 2026, 1:28 PM):
-           quiet guidance only, no banner. The button
-           appears only when the browser offers install.
-           Install polish v83 (1:39 PM): the manual
-           browser steps fold into a closed disclosure
-           so Data & backup stays compact; the installed
-           copy still stands in plain sight (app.js
-           lifts it out of the fold). -->
-      <p class="aa-label">Install on this device</p>
-      <button id="installAppBtn" class="btn aa-full hidden" type="button">Install Radar for Truth</button>
-      <details class="install-steps-details" id="installSteps">
-        <summary>Manual install steps</summary>
-        <p class="note" id="installNote">Chrome menu ⋮ → “Install and create
-          shortcut” puts Radar on your home screen, opening
-          full-screen like an app. On iPhone/iPad: Share →
-          “Add to Home Screen.” Your place, journal, and
-          settings carry over — same storage, nothing copied.</p>
-      </details>
-      <!-- Quiet reliability v86: backup reminder stands
-           above the Backup and export fold so it is seen
-           in Settings even while the fold is closed; it
-           shows only after 10+ unbacked-up updates. -->
-      <div id="backupReminder" class="backup-reminder hidden">
-        <span id="backupReminderText"></span>
-        <button id="backupReminderDismiss" class="btn" type="button"
-          aria-label="Not now — dismiss this backup reminder in Settings">Not now</button>
+      <div class="settings-switch-row">
+        <span class="settings-switch-label" id="listenStopAfterSwitchLabel">Stop after chapter</span>
+        <button id="listenStopAfterSwitch" class="settings-switch" type="button" role="switch" aria-checked="true" aria-labelledby="listenStopAfterSwitchLabel" ><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span><span class="switch-word">On</span></button>
       </div>
+      </div>
+      <div id="settingsBackupBody" class="settings-popup-body hidden">
+        <p class="study-popup-intro">Export, import, and the last backup.</p>
       <button id="backupFoldHead" class="fold-head" type="button"
         aria-controls="backupFoldBody"></button>
       <div id="backupFoldBody" class="fold-body hidden">
@@ -258,15 +227,48 @@
         <p id="backupStatus" class="note" role="status"></p>
       </div>
       </div>
-      <p class="aa-label">Guide</p>
-      <button id="howtoBtn" class="btn aa-full" type="button">How to Use — modes &amp; guided walks</button>
-      <!-- Functionality v74 (Joshua, Dec 24 2026, 12:15 PM
-           tap-zone catch): a subtle separator so the How
-           to Use and Sources & Attribution tap zones stand
-           cleanly apart, never adjacent. -->
-      <p class="aa-separator" aria-hidden="true">·</p>
-      <details class="sources-details" id="sourcesDetails">
-        <summary>Sources &amp; credits</summary>
+      <div id="settingsOfflineBody" class="settings-popup-body hidden">
+        <p class="study-popup-intro">Download All and install on this device.</p>
+      <div class="offline-actions">
+        <p id="offlineStatusLine" class="note offline-status-line" role="status">Offline: checking…</p>
+        <button id="downloadAllBtn" class="btn primary" type="button">Download All for Offline</button>
+        <!-- Offline honesty v147, layered v156 (Joshua,
+             Dec 25 2026, 4:54 AM): one quiet line where
+             the promise stands; the why folds one tap
+             deeper. No truth removed, only depth moved. -->
+        <p id="offlineHonesty" class="note offline-honesty">Kept
+          for now, not permanent — re-download before travel.</p>
+        <details class="honesty-fold" id="offlineHonestyFold">
+          <summary>Learn more — why kept is not permanent</summary>
+          <p class="note" id="offlineHonestyDetail">Kept by this
+            browser on this device — not permanent. Browsers (Safari
+            especially) may clear kept files if space runs low or
+            Radar sits unopened for weeks, so re-download before
+            travel. Three protections help: install Radar on your
+            home screen, open it now and then, and export a .json
+            backup below — your journal and place are separate from
+            these kept files, and the backup is the only copy a
+            browser cannot clear.</p>
+        </details>
+        <p id="downloadAllStatus" class="note" role="status"></p>
+        <!-- Quiet reliability v86 (Joshua, Dec 24 2026,
+             2:07 PM): one quiet cache status line, true
+             to what the cache really holds. -->
+        <p id="offlineCacheLine" class="note offline-cache-line" role="status"></p>
+      </div>
+      <p class="aa-label">Install on this device</p>
+      <button id="installAppBtn" class="btn aa-full hidden" type="button">Install Radar for Truth</button>
+      <details class="install-steps-details" id="installSteps">
+        <summary>Manual install steps</summary>
+        <p class="note" id="installNote">Chrome menu ⋮ → “Install and create
+          shortcut” puts Radar on your home screen, opening
+          full-screen like an app. On iPhone/iPad: Share →
+          “Add to Home Screen.” Your place, journal, and
+          settings carry over — same storage, nothing copied.</p>
+      </details>
+      </div>
+      <div id="settingsSourcesBody" class="settings-popup-body hidden">
+        <p class="study-popup-intro">Where every word and source comes from.</p>
       <div class="about-body credits-body">
         <ul class="credits-list">
           <li><strong>Scripture:</strong> Berean Standard Bible
@@ -387,8 +389,9 @@
           only — context gives the meaning; debated roots are
           omitted or marked uncertain.</p>
       </div>
-        <p class="aa-version">Radar for Truth — Word Panel classroom options v214</p>
-      </details>
+        <p class="aa-version">Radar for Truth — Settings toggles and seeds v215</p>
+      </div>
+      </div>
     </div>
   </div>
 </header>
@@ -1196,14 +1199,14 @@
         <summary>Why are there no underlines on the page?</summary>
         <p class="note">Study marks start off so the page reads
           clean. Every word is tappable either way. Turn marks
-          on in <strong>Settings → Display → Study marks</strong>
+          on in <strong>Settings → Study marks switch</strong>
           to underline the traced words.</p>
       </details>
       <details class="faq-details">
         <summary>Words or buttons too small?</summary>
         <p class="note">Turn on <strong>Easy reading</strong> at
           the top of this Guide page, or in
-          <strong>Settings → Display</strong> — both
+          <strong>Settings</strong> — both
           switches share the one setting. Words and buttons
           grow, contrast strengthens, the top bar stays put,
           Listen gains a Slowest speed, and a
@@ -1347,7 +1350,7 @@
           <strong>Reference</strong> depth is offered, never forced.
           Nothing is scored. Scripture, Listen, Save,
           Search, Settings, your place, and backup are
-          never locked. <strong>Settings → Word Panel
+          never locked. <strong>Settings → Reading → Word Panel
           classroom</strong> carries two choices:
           <strong>Starter unlocks</strong> and
           <strong>Everything open</strong>.
@@ -1441,7 +1444,7 @@
           backup, or a browser clearing what it keeps when space runs
           low (Safari especially, or after weeks unopened) can
           erase it. Your journal and place are separate from the
-          files kept for offline use. <strong>Settings → Data &amp; backup →
+          files kept for offline use. <strong>Settings → Backup →
           Export (.json)</strong> saves one file that holds
           everything — the only copy a browser cannot clear;
           Import brings it back. That file is plain readable:

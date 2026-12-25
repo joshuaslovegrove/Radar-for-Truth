@@ -1,4 +1,4 @@
-/* Word Panel classroom options v214 (Joshua, Dec 25
+/* Settings toggles and seeds v215 (Joshua, Dec 25
    2026, ~12:45 PM screenshot: "Word panel classroom
    need options"): Settings carries Starter unlocks
    and Everything open as two real pill choices,
@@ -3250,12 +3250,8 @@ function paintJournalPrompt() {
     els.journalPromptText.textContent = text;
   }
   if (els.journalPromptToggle) {
-    const on = !journalPromptState.off;
-    els.journalPromptToggle.textContent = on ? "On" : "Off";
-    els.journalPromptToggle.setAttribute("aria-pressed",
-      on ? "true" : "false");
-    els.journalPromptToggle.setAttribute("aria-label",
-      "Journal prompts: " + (on ? "On" : "Off"));
+    paintSwitch(els.journalPromptToggle,
+      !journalPromptState.off);
   }
 }
 let place = store.get("place", {});
@@ -3362,8 +3358,8 @@ const els = {};
  "walkTitle","walkDesc","walkOther","walkBadge","kidReadStory",
  "listenBar","listenToggle","listenStop",
  "listenSpeed","listenNext","listenDismiss","listenStatus","listenStopAfter",
- "easyOff","easyOn","easyNote",
- "questionShow","questionHide","questionNote",
+ "easySwitch","easyNote",
+ "questionSwitch","questionNote",
  
  "printChapterBtn","printFooter","listenMini","listenMiniToggle","listenMiniBack","listenMiniSpeed","listenMiniRef","backupPrompt","backupPromptText","backupPromptExport","backupPromptDismiss"
 ].forEach(id => { els[id] = $(id); });
@@ -3796,8 +3792,7 @@ function applyFont() {
    so the backup export carries it like theme and text size. */
 function applyStudyMarks() {
   document.documentElement.dataset.studyMarks = studyMarks ? "on" : "off";
-  els.studyMarksToggle.textContent = studyMarks ? "On" : "Off";
-  els.studyMarksToggle.setAttribute("aria-pressed", studyMarks ? "true" : "false");
+  paintSwitch(els.studyMarksToggle, studyMarks);
   els.marksLegend.innerHTML = studyMarks
     ? '<span class="deep-example">Underlined words</span> carry a deep dive. ' +
       'Every word is tappable. Words without an underline say plainly if they are not yet traced.'
@@ -4037,8 +4032,7 @@ paintClassroomSettings();
 function applyEasyReading() {
   document.documentElement.dataset.easy =
     easyReading ? "on" : "off";
-  [[false, els.easyOff], [true, els.easyOn],
-   [false, document.getElementById("guideEasyOff")],
+  [[false, document.getElementById("guideEasyOff")],
    [true, document.getElementById("guideEasyOn")],
   ].forEach(([on, btn]) => {
     if (!btn) return;
@@ -4048,6 +4042,7 @@ function applyEasyReading() {
       (on ? "On" : "Off") +
       (easyReading === on ? " (chosen)" : ""));
   });
+  paintSwitch(els.easySwitch, easyReading);
   const note = easyReading
     ? "Easy reading is on: bigger words and buttons, " +
       "and the top bar stays put." +
@@ -4077,13 +4072,16 @@ function setEasyReading(on) {
     document.body.classList.remove("tabs-hidden");
   }
 }
-[[false, els.easyOff], [true, els.easyOn],
- [false, document.getElementById("guideEasyOff")],
+[[false, document.getElementById("guideEasyOff")],
  [true, document.getElementById("guideEasyOn")],
 ].forEach(([on, btn]) => {
   if (!btn) return;
   btn.addEventListener("click", () => setEasyReading(on));
 });
+if (els.easySwitch) {
+  els.easySwitch.addEventListener("click", () =>
+    setEasyReading(!easyReading));
+}
 /* ? lesson v112: Settings and Help paint from the
    same state. Hiding is one tap in any explainer
    ("Don't show ? again") or here; showing again
@@ -4092,22 +4090,14 @@ function setEasyReading(on) {
 function applyQuestionMarks() {
   document.documentElement.dataset.questions =
     questionMarks ? "on" : "off";
-  [[true, els.questionShow], [false, els.questionHide],
-  ].forEach(([show, btn]) => {
-    if (!btn) return;
-    btn.setAttribute("aria-pressed",
-      questionMarks === show ? "true" : "false");
-    btn.setAttribute("aria-label", "? lesson marks: " +
-      (show ? "Show" : "Hide") +
-      (questionMarks === show ? " (chosen)" : ""));
-  });
+  paintSwitch(els.questionSwitch, questionMarks);
   const note = questionMarks
     ? "Small ? circles on the left explain each " +
       "part of the panel. New here? Tap a ? first " +
       "— that is the lesson. Each ? can retire " +
       "on its own once learned."
-    : "? marks are hidden. Tap Show to bring " +
-      "every ? back anytime.";
+    : "? marks are hidden. Turn the ? lesson marks " +
+      "switch on to bring every ? back anytime.";
   if (els.questionNote) els.questionNote.textContent = note;
   store.set("questionMarks", questionMarks);
 }
@@ -4131,11 +4121,10 @@ function setQuestionMarks(show) {
   }
   applyQuestionMarks();
 }
-[[true, els.questionShow], [false, els.questionHide],
-].forEach(([show, btn]) => {
-  if (!btn) return;
-  btn.addEventListener("click", () => setQuestionMarks(show));
-});
+if (els.questionSwitch) {
+  els.questionSwitch.addEventListener("click", () =>
+    setQuestionMarks(!questionMarks));
+}
 /* Easy print v97: large-print chapter on paper. The
    print stylesheet strips every control; the footer
    names the text and its public-domain standing. */
@@ -4455,6 +4444,9 @@ $("fontDown").addEventListener("click", () => { fontScale -= 0.1; applyFont(); }
    it. Closes on ✕, outside tap, Escape, or a tab change.
    The header never auto-hides while it is open. */
 function setAaOpen(open) {
+  if (open && typeof paintSettingsSeeds === "function") {
+    paintSettingsSeeds();
+  }
   els.aaPopover.classList.toggle("hidden", !open);
   els.aaBtn.setAttribute("aria-expanded", open ? "true" : "false");
   document.body.classList.toggle("aa-open", open);
@@ -4531,10 +4523,12 @@ document.querySelectorAll("[data-help-link]").forEach(btn => {
    chosen button focused and scrolled into view. */
 function openSettingsAt(which) {
   setAaOpen(true);
-  const details = document.getElementById("displayDetails");
-  if (details) details.open = true;
-  const target = which === "easy"
-    ? (easyReading ? els.easyOn : els.easyOff)
+  /* Settings seeds v215: shortcuts land on the switch
+     itself, or break the right seed popup open and
+     focus the chosen control inside it. */
+  const seedFor = { mode: "reading", classroom: "reading",
+    offline: "offline" };
+  const target = which === "easy" ? els.easySwitch
     : which === "mode"
     ? ({ kid: els.diveModeKid, light: els.diveModeLight,
          heavy: els.diveModeHeavy })[diveMode]
@@ -4545,7 +4539,8 @@ function openSettingsAt(which) {
         classroom.openEverything)
         ? els.classroomOpenBtn
         : els.classroomStarterBtn)
-    : (questionMarks ? els.questionShow : els.questionHide);
+    : els.questionSwitch;
+  if (seedFor[which]) openSettingsSeed(seedFor[which]);
   if (target) {
     target.scrollIntoView({ block: "center" });
     target.focus({ preventScroll: true });
@@ -4557,9 +4552,117 @@ document.querySelectorAll("[data-settings-link]").forEach(btn => {
     openSettingsAt(btn.dataset.settingsLink);
   });
 });
+/* Settings toggles and seeds v215 (Joshua, Dec 25
+   2026, ~12:50 PM): true on/off choices are toggle
+   switches — knob position plus the On/Off word,
+   never color alone, role="switch". The rest stand
+   behind five seed pills (Reading, Listen, Backup,
+   Offline, Sources & credits) breaking open into
+   the shared centered popup; Close, swipe, backdrop,
+   or Escape returns to the seed exact and Settings
+   underneath never scrolls. Bodies move into the
+   popup slot and back home, so every id, handler,
+   and status line keeps working untouched. */
+function paintSwitch(btn, on) {
+  if (!btn) return;
+  btn.setAttribute("aria-checked", on ? "true" : "false");
+  btn.classList.toggle("switch-on", !!on);
+  const word = btn.querySelector(".switch-word");
+  if (word) word.textContent = on ? "On" : "Off";
+}
+const SETTINGS_SEEDS = [
+  ["reading", "settingsReadingSeed", "settingsReadingBody",
+   "Reading — text, depth, and classroom"],
+  ["listen", "settingsListenSeed", "settingsListenBody",
+   "Listen — voice and speed"],
+  ["backup", "settingsBackupSeed", "settingsBackupBody",
+   "Backup — export and import"],
+  ["offline", "settingsOfflineSeed", "settingsOfflineBody",
+   "Offline — Download All and install"],
+  ["sources", "settingsSourcesSeed", "settingsSourcesBody",
+   "Sources & credits"]
+];
+function paintSettingsSeeds() {
+  const set = (id, text) => {
+    const el = document.getElementById(id);
+    if (el && text) el.textContent = text;
+  };
+  set("settingsReadingStatus",
+    (typeof MODE_LABELS !== "undefined"
+      ? MODE_LABELS[diveMode] : "") +
+    (easyReading ? " · Easy on" : ""));
+  if (typeof listenSpeed !== "undefined" &&
+      typeof LISTEN_SPEED_LABELS !== "undefined") {
+    set("settingsListenStatus",
+      LISTEN_SPEED_LABELS[listenSpeed] + " speed");
+    document.querySelectorAll(".settings-speed-btn")
+      .forEach(btn => {
+        const on = btn.dataset.settingsSpeed === listenSpeed;
+        btn.setAttribute("aria-pressed",
+          on ? "true" : "false");
+        btn.classList.toggle("hidden",
+          btn.dataset.settingsSpeed === "slowest" &&
+          !easyReading && listenSpeed !== "slowest");
+      });
+  }
+  paintSwitch(document.getElementById("listenStopAfterSwitch"),
+    typeof listenStopAfter !== "undefined"
+      ? listenStopAfter : true);
+  const last = document.getElementById("settingsLastBackup");
+  if (last) set("settingsBackupStatus", last.textContent);
+  const off = document.getElementById("offlineStatusLine");
+  if (off) set("settingsOfflineStatus", off.textContent);
+}
+function openSettingsSeed(key) {
+  const row = SETTINGS_SEEDS.find(r => r[0] === key);
+  if (!row) return false;
+  const seed = document.getElementById(row[1]);
+  const body = document.getElementById(row[2]);
+  if (!seed || !body) return false;
+  paintSettingsSeeds();
+  seed.setAttribute("aria-expanded", "true");
+  seed.classList.add("open");
+  const ok = openSeedPopup(seed, body, row[3], () => {
+    seed.setAttribute("aria-expanded", "false");
+    seed.classList.remove("open");
+    paintSettingsSeeds();
+  });
+  if (!ok) {
+    seed.setAttribute("aria-expanded", "false");
+    seed.classList.remove("open");
+  }
+  return ok;
+}
+SETTINGS_SEEDS.forEach(([key, seedId]) => {
+  const seed = document.getElementById(seedId);
+  if (seed) seed.addEventListener("click", () =>
+    openSettingsSeed(key));
+});
+document.querySelectorAll(".settings-speed-btn")
+  .forEach(btn => {
+    btn.addEventListener("click", () => {
+      if (typeof setListenSpeed === "function") {
+        setListenSpeed(btn.dataset.settingsSpeed);
+      }
+      paintSettingsSeeds();
+    });
+  });
+(function setupStopAfterSwitch() {
+  const sw = document.getElementById("listenStopAfterSwitch");
+  if (!sw) return;
+  sw.addEventListener("click", () => {
+    listenStopAfter = !listenStopAfter;
+    store.set("listenStopAfter", listenStopAfter);
+    paintSwitch(sw, listenStopAfter);
+    if (typeof paintListen === "function") paintListen();
+  });
+})();
 els.aaPopover.addEventListener("click", e => e.stopPropagation());
 document.addEventListener("click", e => {
   if (els.aaPopover.classList.contains("hidden")) return;
+  /* A seed popup stands over Settings; its backdrop
+     tap closes the popup only, never Settings too. */
+  if (e.target.closest && e.target.closest("#seedPopup")) return;
   if (!els.aaPopover.contains(e.target) && e.target !== els.aaBtn) {
     setAaOpen(false);
   }
@@ -9226,6 +9329,10 @@ function paintListen() {
   }
   paintListenMini(active);
   paintMediaSession();
+  if (typeof paintSettingsSeeds === "function" &&
+      !els.aaPopover.classList.contains("hidden")) {
+    paintSettingsSeeds();
+  }
   const next = listen.mode === "done" ? listenNextLabel() : null;
   els.listenNext.classList.toggle("hidden", !next);
   if (next) {
@@ -21269,8 +21376,8 @@ function paintBackupReminder() {
     document.getElementById("backupReminderText")
       .textContent = "You've added " + n +
         " updates since your last backup. " +
-        "Export (.json) stands in Backup and " +
-        "export, right below.";
+        "Export (.json) stands in the Backup " +
+        "pill, right below.";
   }
 }
 function resetUnbacked() {
@@ -21325,7 +21432,9 @@ function setupBackup() {
       store.set("backupReminderDismissedAt",
         unbackedCount());
       paintBackupReminder();
-      head.focus({ preventScroll: true });
+      const seed = document.getElementById(
+        "settingsBackupSeed");
+      (seed || head).focus({ preventScroll: true });
     });
   }
   wireFold(head, body, "foldBackup", "backup", "Backup and export", false);
@@ -21541,7 +21650,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-classroom-options-v214";
+const OFFLINE_CACHE = "radar-settings-seeds-v215";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
