@@ -4817,3 +4817,202 @@ html[data-easy="on"] .guide-walk-seed{min-height:76px}
 html[data-easy="on"] .panel-top-return .panel-top-pill{
   min-height:60px}
 .panel-body{padding-bottom:24px; scroll-padding-bottom:24px}
+
+/* Trail return dock v246 (Joshua, Dec 25 2026,
+   ~4:51 PM: "Back to Trail should have float.
+   So they don't have to scroll all the way up
+   again"): the Back pill and grown-up exit dock
+   in an opaque band at the bottom, like the tab
+   bar itself — content scrolls under a clean
+   dock edge instead of colliding with the pill.
+   Above the tab bar when it stands; at the
+   safe-area bottom edge while the focus guard
+   rests the tabs. The Listen mini-player,
+   backup, storage, and Guide pill lift above
+   the band, and content clearance grows with
+   it, confirm row included. The word panel
+   (z 40) still covers the dock (z 28), so no
+   panel footer ever sits under it. */
+.trail-return-dock{
+  position:fixed; left:0; right:0;
+  bottom:calc(var(--tabbar-h) +
+    env(safe-area-inset-bottom, 0px));
+  z-index:28; display:flex; flex-wrap:wrap;
+  align-items:center; justify-content:center;
+  gap:8px; padding:10px 12px;
+  background:var(--bg);
+  border-top:1px solid var(--border);
+  box-shadow:0 -6px 22px rgba(0,0,0,.35);
+  transition:bottom .28s ease;
+}
+.trail-return-dock.hidden{display:none}
+body.trail-focus .trail-return-dock{
+  bottom:0;
+  padding-bottom:calc(10px +
+    env(safe-area-inset-bottom, 0px));
+}
+.trail-return-dock .grown-up-exit-pill{
+  text-align:center; line-height:1.35;
+}
+html[data-easy="on"] .trail-return-pill,
+html[data-easy="on"] .grown-up-exit-pill{
+  min-height:60px; padding:12px 20px;
+}
+/* Content clearance: the last verse, result, and
+   footer line scroll fully clear of the band. */
+body.trail-return-on{
+  padding-bottom:calc(var(--tabbar-h) +
+    env(safe-area-inset-bottom, 0px) + 84px);
+}
+body.trail-focus.trail-return-on{
+  padding-bottom:calc(84px +
+    env(safe-area-inset-bottom, 0px));
+}
+html[data-easy="on"] body.trail-return-on{
+  padding-bottom:calc(var(--tabbar-h) +
+    env(safe-area-inset-bottom, 0px) + 96px);
+}
+html[data-easy="on"]
+  body.trail-focus.trail-return-on{
+  padding-bottom:calc(96px +
+    env(safe-area-inset-bottom, 0px));
+}
+body.trail-return-on:has(
+  #deepLinkGrownUpConfirm:not([hidden])){
+  padding-bottom:calc(var(--tabbar-h) +
+    env(safe-area-inset-bottom, 0px) + 140px);
+}
+body.trail-focus.trail-return-on:has(
+  #deepLinkGrownUpConfirm:not([hidden])){
+  padding-bottom:calc(140px +
+    env(safe-area-inset-bottom, 0px));
+}
+html:has(> body.trail-return-on){
+  scroll-padding-bottom:calc(var(--tabbar-h) +
+    env(safe-area-inset-bottom, 0px) + 120px);
+}
+html:has(> body.trail-focus.trail-return-on){
+  scroll-padding-bottom:calc(120px +
+    env(safe-area-inset-bottom, 0px));
+}
+/* Other bottom docks lift above the band instead
+   of hiding under it. */
+body.trail-return-on .listen-mini{
+  bottom:calc(var(--tabbar-h) +
+    env(safe-area-inset-bottom, 0px) + 84px);
+}
+body.trail-focus.trail-return-on .listen-mini{
+  bottom:calc(84px +
+    env(safe-area-inset-bottom, 0px));
+}
+body.trail-return-on:has(
+  #deepLinkGrownUpConfirm:not([hidden]))
+  .listen-mini{
+  bottom:calc(var(--tabbar-h) +
+    env(safe-area-inset-bottom, 0px) + 140px);
+}
+body.trail-focus.trail-return-on:has(
+  #deepLinkGrownUpConfirm:not([hidden]))
+  .listen-mini{
+  bottom:calc(140px +
+    env(safe-area-inset-bottom, 0px));
+}
+body.trail-return-on .backup-nudge{
+  bottom:calc(var(--tabbar-h) +
+    env(safe-area-inset-bottom, 0px) + 84px);
+}
+body.listen-mini-on.trail-return-on
+  .backup-nudge{
+  bottom:calc(var(--tabbar-h) +
+    env(safe-area-inset-bottom, 0px) + 168px);
+}
+body.trail-return-on .storage-failure{
+  bottom:calc(var(--tabbar-h) +
+    env(safe-area-inset-bottom, 0px) + 84px);
+}
+body.trail-focus.trail-return-on
+  .storage-failure{
+  bottom:calc(84px +
+    env(safe-area-inset-bottom, 0px));
+}
+/* Guide pill and its dock band grow over the
+   return band the same way they grow over the
+   mini-player / backup / storage lifts. */
+body.trail-return-on .guide-tab-pill{
+  bottom:calc(var(--tabbar-h) +
+    env(safe-area-inset-bottom, 0px) + 94px);
+}
+body.listen-mini-on.trail-return-on
+  .guide-tab-pill{
+  bottom:calc(var(--tabbar-h) +
+    env(safe-area-inset-bottom, 0px) + 178px);
+}
+body.trail-return-on:has(
+  #backupPrompt:not(.hidden)) .guide-tab-pill{
+  bottom:calc(var(--tabbar-h) +
+    env(safe-area-inset-bottom, 0px) + 234px);
+}
+body.listen-mini-on.trail-return-on:has(
+  #backupPrompt:not(.hidden)) .guide-tab-pill{
+  bottom:calc(var(--tabbar-h) +
+    env(safe-area-inset-bottom, 0px) + 318px);
+}
+body.trail-return-on:has(
+  .storage-failure:not(.hidden))
+  .guide-tab-pill{
+  bottom:calc(var(--tabbar-h) +
+    env(safe-area-inset-bottom, 0px) + 280px);
+}
+body.trail-return-on .guide-tab-pill::before{
+  height:152px;
+}
+body.listen-mini-on.trail-return-on
+  .guide-tab-pill::before{height:236px}
+body.trail-return-on:has(
+  #backupPrompt:not(.hidden))
+  .guide-tab-pill::before{height:292px}
+body.listen-mini-on.trail-return-on:has(
+  #backupPrompt:not(.hidden))
+  .guide-tab-pill::before{height:376px}
+body.trail-return-on:has(
+  .storage-failure:not(.hidden))
+  .guide-tab-pill::before{height:338px}
+body.trail-return-on:has(
+  #view-study:not(.hidden),
+  #view-search:not(.hidden),
+  #view-journal:not(.hidden)) footer{
+  padding-bottom:168px;
+}
+body.listen-mini-on.trail-return-on:has(
+  #view-study:not(.hidden),
+  #view-search:not(.hidden),
+  #view-journal:not(.hidden)) footer{
+  padding-bottom:252px;
+}
+body.trail-return-on:has(
+  #backupPrompt:not(.hidden)):has(
+  #view-study:not(.hidden),
+  #view-search:not(.hidden),
+  #view-journal:not(.hidden)) footer{
+  padding-bottom:308px;
+}
+body.listen-mini-on.trail-return-on:has(
+  #backupPrompt:not(.hidden)):has(
+  #view-study:not(.hidden),
+  #view-search:not(.hidden),
+  #view-journal:not(.hidden)) footer{
+  padding-bottom:392px;
+}
+body.trail-return-on:has(
+  .storage-failure:not(.hidden)):has(
+  #view-study:not(.hidden),
+  #view-search:not(.hidden),
+  #view-journal:not(.hidden)) footer{
+  padding-bottom:354px;
+}
+@media (prefers-reduced-motion: reduce){
+  .trail-return-dock{transition:none}
+}
+@media print{
+  .trail-return-dock{display:none !important}
+}

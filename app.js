@@ -1,3 +1,15 @@
+/* Trail return dock v246 (Joshua, Dec 25 2026,
+   ~4:51 PM: "Back to Trail should have float.
+   So they don't have to scroll all the way up
+   again"): the Back pill and grown-up exit move
+   out of the top landing note into a docked
+   opaque band at the bottom — above the tab bar
+   when it stands, at the safe-area bottom edge
+   while the focus guard rests the tabs. The
+   mini-player, backup, storage, and Guide pill
+   lift above the band, content clearance grows
+   with it, and the word panel still covers it.
+   Download All stays 126. */
 /* Kid focus guard v245 (Joshua, Dec 25 2026,
    ~4:31 PM: keep kids from wandering off in
    Radar, keep them focused): a Trail arrival
@@ -23308,9 +23320,21 @@ function paintDeepLinkNote() {
   const confirm = document.getElementById(
     "deepLinkGrownUpConfirm");
   if (confirm && !trailFocus) confirm.hidden = true;
+  /* Trail return dock v246: the dock stands while
+     the Trail visit stands, note dismissed or not;
+     the body class grows content clearance and
+     lifts the other bottom docks above the band. */
+  const dock = document.getElementById(
+    "trailReturnDock");
+  if (dock) {
+    dock.classList.toggle("hidden", !trailReturn);
+    dock.hidden = !trailReturn;
+  }
+  document.body.classList.toggle(
+    "trail-return-on", !!trailReturn);
   const showNote = !!deepLinkNote &&
     !deepLinkHintDismissed;
-  const show = showNote || !!trailReturn;
+  const show = showNote;
   hint.classList.toggle("hidden", !show);
   hint.hidden = !show;
   text.hidden = !showNote;
@@ -23345,8 +23369,9 @@ function liftTrailFocus() {
   paintTrailFocus();
   deepLinkNote = "Focus guard lifted for this " +
     "visit — everything stands open. " +
-    "Back to Adventure Trail still returns " +
-    "to your milestone.";
+    "The Back to Adventure Trail pill at " +
+    "the bottom still returns to your " +
+    "milestone.";
   deepLinkHintDismissed = false;
   paintDeepLinkNote();
 }
@@ -23432,8 +23457,9 @@ function deepLinkHintText(link) {
       : "") +
     "Tap any word for its " + language + " root." +
     (link.fromTrail
-      ? " Back to Adventure Trail pill returns" +
-        " to your milestone."
+      ? " The Back to Adventure Trail pill" +
+        " stands at the bottom and returns to" +
+        " your milestone — no scrolling up."
       : "") +
     (link.fromTrail && link.mode === "kid"
       ? " Focus guard on for this visit: verse," +

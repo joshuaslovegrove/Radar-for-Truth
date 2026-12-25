@@ -3334,6 +3334,21 @@ Library live in the household version.
     pill about two seconds, then confirm, to
     lift the guard for the visit. Session-only;
     saved mode unchanged. Download All stays 126.
+170bk. Trail return dock v246 (Dec 25, 2026;
+    Joshua: "Back to Trail should have float.
+    So they don't have to scroll all the way up
+    again"): the Back to Adventure Trail pill
+    and the grown-up exit move out of the top
+    landing note into a docked opaque band at
+    the bottom — above the tab bar when it
+    stands, at the safe-area bottom edge while
+    the focus guard rests the tabs. The Listen
+    mini-player, backup, storage, and Guide pill
+    lift above the band, content clearance grows
+    with it (confirm row included), and the word
+    panel still covers it so no panel footer sits
+    under it. Dismissing the note never hides
+    the dock. Download All stays 126.
 171. GitHub Pages live; test on a real phone
 172. Android wrapper (APK), signed, direct share
 

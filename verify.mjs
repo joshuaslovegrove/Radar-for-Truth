@@ -416,6 +416,20 @@ check("Kid focus guard",
   "picker; verse/story/Listen/word taps/Back stay; " +
   "grown-up hold+confirm lifts it, session-only");
 
+/* v246: Trail return dock — Back pill floats
+   docked at the bottom, grown-up exit with it. */
+check("Trail return dock",
+  idxHtml.includes("trailReturnDock") &&
+    idxHtml.includes("trail-return-dock") &&
+    appJs.includes("trail-return-on") &&
+    stylesCss.includes(".trail-return-dock{") &&
+    stylesCss.includes("body.trail-return-on") &&
+    stylesCss.includes("env(safe-area-inset-bottom"),
+  "Back pill + grown-up exit dock in an opaque " +
+  "bottom band, safe-area aware; mini-player/" +
+  "backup/storage/Guide lift above it; content " +
+  "clearance grows; panel covers it");
+
 /* Optional verse-by-verse diff against fresh bsb.txt. */
 const bsbPath = process.argv[2];
 if (bsbPath) {
