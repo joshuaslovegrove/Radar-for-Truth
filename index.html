@@ -347,7 +347,7 @@
           only — context gives the meaning; debated roots are
           omitted or marked uncertain.</p>
       </div>
-        <p class="aa-version">Radar for Truth — Sources names v171</p>
+        <p class="aa-version">Radar for Truth — First chapter v172</p>
       </details>
     </div>
   </div>
@@ -966,6 +966,8 @@
           your place is restored.</p>
         <p id="walkBadge" class="walk-badge hidden" role="status"></p>
         <button id="walkStart" class="btn primary try-btn" type="button">Start the Guided walk</button>
+        <button id="firstChapterReplay" class="btn try-btn" type="button"
+          aria-label="Replay the 30-second first chapter: tap a word, open the original word, save it">Replay the 30-second first chapter</button>
         <!-- Functionality v74 (Joshua, Dec 24 2026, 12:14 PM
              visual-order catch): the explanation stands as
              a divided subheading directly above the walk
@@ -1252,6 +1254,20 @@
   <button id="updateReload" class="whisper-dismiss" type="button">Reload</button>
   <button id="updateLater" class="whisper-dismiss" type="button"
     aria-label="Later — keep reading">✕</button>
+</div>
+<!-- 30-second first chapter v172 (Joshua, Dec 25
+     2026, 6:52 AM): a new reader does three
+     things in context — tap a word, open the
+     original word, save it — instead of meeting
+     a long first-run guide. Guide stays the
+     reference; everything else appears when
+     relevant. -->
+<div id="firstChapterCoach" class="walk-coach first-chapter-coach hidden" role="status" aria-live="polite">
+  <p id="firstChapterText"></p>
+  <div class="walk-coach-actions">
+    <button id="firstChapterAction" class="btn primary hidden" type="button">Go to Genesis 1:1</button>
+    <button id="firstChapterSkip" class="btn" type="button">Skip — just read</button>
+  </div>
 </div>
 <div id="walkCoach" class="walk-coach hidden" role="status" aria-live="polite">
   <p id="walkCoachText"></p>

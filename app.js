@@ -1,3 +1,8 @@
+/* First chapter v172 (Joshua, Dec 25 2026,
+   6:52 AM): 30-second guided first chapter —
+   tap created, open Root (original word), save
+   it; Skip always, Guide stays reference,
+   existing readers grandfathered. */
 /* Sources names v171 (Joshua, Dec 25 2026, 6:44 AM):
    one abbreviation format in Sources & credits —
    Brown-Driver-Briggs (BDB, 1906) at first naming,
@@ -2367,7 +2372,8 @@ function classroomActive() {
    a guided walk teaches its own exact steps. */
 function classroomTeacherActive() {
   return classroomActive() && diveMode === "light" &&
-    !walk;
+    !walk && !firstChapterActive() &&
+    !firstChapterDoneShowing;
 }
 function classroomHintsActive() {
   return classroomActive() && !classroom.qChoice &&
@@ -2891,7 +2897,7 @@ const els = {};
  "checkinLines","checkinIntro","journalModeNote","journalModeCheckin",
  "journalTextLabel","journalSave","studyDashboard","studySubHead",
  "studySubTitle","studyBackBtn",
- "checkinBridgeBtn","checkinReturnLink","journalFilterClear","readWhisper","readWhisperDismiss","readWhisperWord","readWhisperWalk","walkCoach","walkCoachText","walkCoachAction","walkExit","walkStart",
+ "checkinBridgeBtn","checkinReturnLink","journalFilterClear","readWhisper","readWhisperDismiss","readWhisperWord","readWhisperWalk","firstChapterCoach","firstChapterText","firstChapterAction","firstChapterSkip","firstChapterReplay","walkCoach","walkCoachText","walkCoachAction","walkExit","walkStart",
  "foundationsList","foundationsDetail","lemmaBody","topicsList",
  "journalFilter","journalFilterStatus","chapterNote","chapterNoteLabel","chapterNoteStarters","journalStarters",
  "chapterNoteText","chapterNoteSave","chapterNoteStatus","chapterNoteRef",
@@ -2955,13 +2961,205 @@ function refText(r) {
 }
 function cmpRef(a, b) { return a[0] - b[0] || a[1] - b[1] || a[2] - b[2]; }
 
+/* 30-second first chapter v172 (Joshua, Dec 25
+   2026, 6:52 AM): replace the long first-run
+   guide with three things done in context —
+   tap a word, open Root (original word), save
+   it. One quiet coach, Skip always standing,
+   Scripture never gated, exact place kept.
+   The welcome prompt rests while it runs (no
+   stacking), the classroom banner rests during
+   and after it, and the Word Walk stays in the
+   Guide for anyone who wants the longer road.
+   Existing readers are grandfathered unseen;
+   state rides radar.firstChapter in backup. */
+let firstChapter = store.get("firstChapter", null);
+if (!firstChapter || typeof firstChapter !== "object" ||
+    Array.isArray(firstChapter)) firstChapter = null;
+let firstChapterReturn = null;
+let firstChapterDoneShowing = false;
+function saveFirstChapter() {
+  store.set("firstChapter", firstChapter);
+}
+function firstChapterActive() {
+  return !!firstChapter && !firstChapter.done &&
+    !firstChapter.skipped &&
+    firstChapter.step >= 1 && firstChapter.step <= 3;
+}
+function firstChapterText() {
+  const kid = diveMode === "kid";
+  if (firstChapterDoneShowing) {
+    return kid
+      ? "Done \u2713 You saved \u201ccreated.\u201d Find it in " +
+        "Saved words on Study."
+      : "Done \u2713 You saved \u201ccreated.\u201d It now stands " +
+        "in Saved words \u2014 your garden \u2014 on Study. " +
+        "Everything else in Radar will introduce " +
+        "itself when you need it.";
+  }
+  if (!firstChapterActive()) return "";
+  if (firstChapter.step === 1) {
+    return kid
+      ? "Step 1 of 3 \u2014 Tap \u201ccreated\u201d in Genesis 1:1."
+      : "Step 1 of 3 \u2014 Your first chapter: tap " +
+        "\u201ccreated\u201d in Genesis 1:1. Every word opens " +
+        "like this.";
+  }
+  if (firstChapter.step === 2) {
+    return kid
+      ? "Step 2 of 3 \u2014 Tap First, in the path up " +
+        "top. See where this word first shows up."
+      : "Step 2 of 3 \u2014 Tap Root \u2014 original word, " +
+        "in the path up top. That is where the word " +
+        "came from.";
+  }
+  return "Step 3 of 3 \u2014 Tap Save to Journal, at " +
+    "the foot of the panel. Saving keeps this " +
+    "word for you.";
+}
+function paintFirstChapter() {
+  if (!els.firstChapterCoach) return;
+  const show = (firstChapterActive() ||
+    firstChapterDoneShowing) && !walk;
+  els.firstChapterCoach.classList.toggle("hidden", !show);
+  if (!show) return;
+  els.firstChapterCoach.classList.toggle(
+    "walk-coach-top",
+    firstChapterDoneShowing ||
+      (firstChapter && firstChapter.step >= 2));
+  els.firstChapterText.textContent = firstChapterText();
+  const offPlace = firstChapterActive() &&
+    firstChapter.step === 1 &&
+    (bookIdx !== 0 || chapter !== 1);
+  els.firstChapterAction.textContent =
+    firstChapterDoneShowing
+      ? "Close \u2014 back to reading"
+      : "Go to Genesis 1:1";
+  els.firstChapterAction.classList.toggle("hidden",
+    !(firstChapterDoneShowing || offPlace));
+  els.firstChapterSkip.classList.toggle("hidden",
+    firstChapterDoneShowing);
+  paintReadWhisper();
+}
+function retireFirstChapterChrome() {
+  clearWelcomePulse();
+  dismissHint("read");
+  /* The classroom banner rests after the first
+     chapter too — one teacher at a time. */
+  if (!classroom.bannerSeen) {
+    classroom.bannerSeen = true;
+    saveClassroom();
+  }
+}
+function endFirstChapter(restore) {
+  const back = firstChapterReturn;
+  firstChapterReturn = null;
+  firstChapterDoneShowing = false;
+  retireFirstChapterChrome();
+  paintFirstChapter();
+  if (restore && back) {
+    if (!els.panel.classList.contains("hidden")) {
+      closePanel(false);
+    }
+    clearReturn();
+    goTo(back.bookIdx, back.chapter,
+      back.anchorVerse, {});
+    showView("read");
+  }
+}
+function skipFirstChapter() {
+  if (!firstChapterActive()) return;
+  firstChapter.skipped = true;
+  firstChapter.step = 0;
+  saveFirstChapter();
+  endFirstChapter(true);
+}
+function startFirstChapter(replay) {
+  if (walk) return;
+  if (replay) {
+    firstChapterReturn = { bookIdx, chapter,
+      anchorVerse };
+  }
+  firstChapter = { step: 1, done: false,
+    skipped: false };
+  firstChapterDoneShowing = false;
+  saveFirstChapter();
+  if (!els.panel.classList.contains("hidden")) {
+    closePanel(false);
+  }
+  clearReturn();
+  goTo(0, 1, 1, { highlight: { from: 1, to: 1 } });
+  showView("read");
+  paintFirstChapter();
+  pulseCreated();
+}
+function firstChapterAdvance(step) {
+  if (!firstChapterActive() ||
+      firstChapter.step !== step) return;
+  if (step >= 3) {
+    firstChapter.step = 4;
+    firstChapter.done = true;
+    firstChapterDoneShowing = true;
+    saveFirstChapter();
+    retireFirstChapterChrome();
+  } else {
+    firstChapter.step = step + 1;
+    saveFirstChapter();
+    clearWelcomePulse();
+  }
+  paintFirstChapter();
+}
+function setupFirstChapter() {
+  if (els.firstChapterSkip) {
+    els.firstChapterSkip.addEventListener("click",
+      skipFirstChapter);
+  }
+  if (els.firstChapterAction) {
+    els.firstChapterAction.addEventListener("click",
+      () => {
+        if (firstChapterDoneShowing) {
+          endFirstChapter(true);
+          return;
+        }
+        goTo(0, 1, 1,
+          { highlight: { from: 1, to: 1 } });
+        showView("read");
+        paintFirstChapter();
+        pulseCreated();
+      });
+  }
+  if (els.firstChapterReplay) {
+    els.firstChapterReplay.addEventListener("click",
+      () => startFirstChapter(true));
+  }
+  if (!firstChapter) {
+    if (hadSavedState) {
+      /* Existing readers are never ambushed. */
+      firstChapter = { step: 0, done: true,
+        skipped: false, grandfathered: true };
+      saveFirstChapter();
+      return;
+    }
+    startFirstChapter(false);
+    return;
+  }
+  if (firstChapterActive()) {
+    paintFirstChapter();
+    if (firstChapter.step === 1 &&
+        bookIdx === 0 && chapter === 1) {
+      pulseCreated();
+    }
+  }
+}
+
 function paintReadWhisper() {
   if (!els.readWhisper) return;
   const readVisible = !$("view-read").classList.contains("hidden");
   /* Welcome pulse v133: the prompt rests while a
      guided walk runs — coach and pulse never fight. */
   els.readWhisper.classList.toggle("hidden",
-    !!hints.read || !readVisible || !!walk);
+    !!hints.read || !readVisible || !!walk ||
+    firstChapterActive() || firstChapterDoneShowing);
 }
 /* Welcome pulse v133: soft pulse on "created" —
    outline + weight, never color alone. Three
@@ -2982,7 +3180,8 @@ function clearWelcomePulse() {
     });
 }
 function applyWelcomePulse() {
-  if (!welcomePulseAt || hints.read || walk) return;
+  if (!welcomePulseAt || walk ||
+      (hints.read && !firstChapterActive())) return;
   if (bookIdx !== 0 || chapter !== 1) return;
   const word = [...els.verses.querySelectorAll(
     '.verse[data-verse="1"] .word')]
@@ -2997,7 +3196,8 @@ function applyWelcomePulse() {
   word.classList.add("welcome-pulse");
 }
 function pulseCreated() {
-  if (hints.read || walk) return;
+  if (walk || (hints.read &&
+      !firstChapterActive())) return;
   welcomePulseAt = Date.now();
   document.querySelectorAll(".word.welcome-pulse")
     .forEach(el => {
@@ -3010,7 +3210,8 @@ function pulseCreated() {
      with the prompt still up. */
   let tries = 0;
   const tryPulse = () => {
-    if (!welcomePulseAt || hints.read || walk) return;
+    if (!welcomePulseAt || walk ||
+      (hints.read && !firstChapterActive())) return;
     if (bookIdx !== 0 || chapter !== 1) return;
     applyWelcomePulse();
     const word = els.verses.querySelector(".word.welcome-pulse");
@@ -5458,6 +5659,17 @@ function paintHelpModes() {
   }
 }
 function startWalk(mode) {
+  if (firstChapterActive() || firstChapterDoneShowing) {
+    if (firstChapterActive()) {
+      firstChapter.skipped = true;
+      firstChapter.step = 0;
+      saveFirstChapter();
+    }
+    firstChapterReturn = null;
+    firstChapterDoneShowing = false;
+    retireFirstChapterChrome();
+    paintFirstChapter();
+  }
   /* The walk teaches its own mode's depth, so starting
      one switches mode first — one state, everywhere. */
   setDiveMode(mode);
@@ -10788,6 +11000,11 @@ function openStudy(node, origin, returnAction, mark) {
     mark ? mark.word : null, mark ? mark.occ : -1);
   showPanel();
   dismissHint("read"); /* tapping a word retires the Read whisper */
+  if (node.type === "entry" && node.id === "created" &&
+      studyOrigin[0] === 0 && studyOrigin[1] === 1 &&
+      studyOrigin[2] === 1) {
+    firstChapterAdvance(1);
+  }
   if (walk && walk.step === 1 && node.type === "entry" &&
       ((walk.mode === "light" && node.id === "created" &&
         studyOrigin[0] === 0 && studyOrigin[1] === 1 &&
@@ -11615,6 +11832,9 @@ function addFlowNode(key, glyph, label, sub, aria, action,
     }
     action();
     paintStageDots();
+    if (key === "root" || key === "first") {
+      firstChapterAdvance(2);
+    }
     if (walk && walk.mode === "light" &&
         ((key === "root" && walk.step === 2) ||
          (key === "branch" && walk.step === 3))) {
@@ -11997,6 +12217,9 @@ function renderPanel() {
       ? "Saved our family trail “" + savedTrail.name + "” ✓" +
         (taps > 1 ? " (again)" : "")
       : "Saved to Journal ✓" + (taps > 1 ? " (again)" : "");
+    if (node.type === "entry" && node.id === "created") {
+      firstChapterAdvance(3);
+    }
     if (walk && walk.mode === "light" && walk.step === 4) {
       walk.step += 1;
       paintWalkCoach();
@@ -19307,7 +19530,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-sources-names-v171";
+const OFFLINE_CACHE = "radar-first-chapter-v172";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
@@ -19650,6 +19873,7 @@ applyReadingMode();
 applyDiveMode();
 updatePickerLabels();
 goTo(bookIdx, chapter, anchorVerse, {});
+setupFirstChapter();
 /* Install v82: capture the browser's install offer and
    surface it only as the quiet Settings button — never a
    banner. Already installed (standalone) hides the button
