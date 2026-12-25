@@ -2628,6 +2628,15 @@ Library live in the household version.
     note. Session only; Open everything for
     good stays one tap in Settings. No new
     files; Download All stays 126.
+170h. Deep-link landing v191 (Dec 25, 2026):
+    a shared verse link lands in Read with the
+    chapter and highlighted verse first, one
+    quiet dismissible root hint (Greek or Hebrew
+    by testament), classroom-open wording merged
+    into that hint, and Guide/welcome/first-
+    chapter/continue chrome resting. Inactive
+    views are semantically hidden. No new files;
+    Download All stays 126.
 171. GitHub Pages live; test on a real phone
 172. Android wrapper (APK), signed, direct share
 

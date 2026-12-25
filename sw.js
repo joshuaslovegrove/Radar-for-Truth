@@ -1,3 +1,4 @@
+/* Deep-link landing v191. No new files; 126 stay. */
 /* Deep-link classroom v190. No new files; 126 stay. */
 /* Garden filters v189. No new files; 126 stay. */
 /* Word-by-word peek v188. No new files; 126 stay. */
@@ -719,7 +720,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-deeplink-classroom-v190";
+const CACHE = "radar-deeplink-landing-v191";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest

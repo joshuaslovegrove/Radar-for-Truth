@@ -1,3 +1,10 @@
+/* Deep-link landing v191 (Joshua, Dec 25 2026,
+   ~7:33 AM): a shared verse link lands in Read
+   with that chapter/verse first and one quiet
+   root hint. Guide is semantically hidden until
+   chosen, welcome/first-chapter/continue chrome
+   rests, and classroom-open wording merges into
+   the same hint instead of stacking. */
 /* Deep-link classroom v190 (Joshua screenshot,
    Dec 25 2026, ~7:24 AM audit): a specific
    chapter/verse/Strong's link is curiosity
@@ -3255,7 +3262,9 @@ function firstChapterText() {
 function paintFirstChapter() {
   if (!els.firstChapterCoach) return;
   const show = (firstChapterActive() ||
-    firstChapterDoneShowing) && !walk;
+    firstChapterDoneShowing) && !walk &&
+    !(typeof deepLinkLanding !== "undefined" &&
+      deepLinkLanding);
   els.firstChapterCoach.classList.toggle("hidden", !show);
   if (!show) return;
   els.firstChapterCoach.classList.toggle(
@@ -3368,7 +3377,7 @@ function setupFirstChapter() {
       () => startFirstChapter(true));
   }
   if (!firstChapter) {
-    if (deepLinkSessionOpen) {
+    if (deepLinkLanding || deepLinkSessionOpen) {
       /* Link arrival: first chapter rests this
          visit, unstarted — never a trap, and it
          can still greet a plain first open. */
@@ -3385,7 +3394,7 @@ function setupFirstChapter() {
     startFirstChapter(false);
     return;
   }
-  if (firstChapterActive()) {
+  if (firstChapterActive() && !deepLinkLanding) {
     paintFirstChapter();
     if (firstChapter.step === 1 &&
         bookIdx === 0 && chapter === 1) {
@@ -3401,7 +3410,9 @@ function paintReadWhisper() {
      guided walk runs — coach and pulse never fight. */
   els.readWhisper.classList.toggle("hidden",
     !!hints.read || !readVisible || !!walk ||
-    firstChapterActive() || firstChapterDoneShowing);
+    firstChapterActive() || firstChapterDoneShowing ||
+    (typeof deepLinkLanding !== "undefined" &&
+      deepLinkLanding));
 }
 /* Welcome pulse v133: soft pulse on "created" —
    outline + weight, never color alone. Three
@@ -5138,7 +5149,20 @@ function showView(view, keepReturn) {
   const shown = studySection ? "study" : view;
   document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.view === shown));
   ["read", "study", "search", "journal", "howto", "lemma"].forEach(v => {
-    $("view-" + v).classList.toggle("hidden", v !== shown);
+    const el = $("view-" + v);
+    const inactive = v !== shown;
+    el.classList.toggle("hidden", inactive);
+    /* Inactive views are truly hidden, not merely
+       styled away: extraction, screen readers, and
+       keyboard order meet the shown view first. */
+    el.hidden = inactive;
+    if (inactive) {
+      el.setAttribute("aria-hidden", "true");
+      el.setAttribute("inert", "");
+    } else {
+      el.removeAttribute("aria-hidden");
+      el.removeAttribute("inert");
+    }
   });
   paintReadWhisper();
   if (shown === "journal") {
@@ -20174,7 +20198,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-deeplink-classroom-v190";
+const OFFLINE_CACHE = "radar-deeplink-landing-v191";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
@@ -20537,6 +20561,8 @@ function setupDownloadAll() {
 let deepLinkSuppress = false;
 let deepLinkLastPlace = "";
 let deepLinkNote = "";
+let deepLinkLanding = false;
+let deepLinkHintDismissed = false;
 function deepLinkBase() {
   if (location.protocol.indexOf("http") === 0) {
     return location.origin + location.pathname;
@@ -20650,9 +20676,34 @@ function openDeepLinkDive(strongs) {
   return true;
 }
 function paintDeepLinkNote() {
-  if (deepLinkNote && els.bookNote) {
-    els.bookNote.textContent = deepLinkNote;
-  }
+  const hint = document.getElementById("deepLinkHint");
+  const text = document.getElementById("deepLinkHintText");
+  if (!hint || !text) return;
+  const show = !!deepLinkNote && !deepLinkHintDismissed;
+  hint.classList.toggle("hidden", !show);
+  hint.hidden = !show;
+  if (show) text.textContent = deepLinkNote;
+}
+function setupDeepLinkHint() {
+  const dismiss = document.getElementById(
+    "deepLinkHintDismiss");
+  if (!dismiss || dismiss.dataset.wired) return;
+  dismiss.dataset.wired = "1";
+  dismiss.addEventListener("click", () => {
+    deepLinkHintDismissed = true;
+    paintDeepLinkNote();
+  });
+}
+function deepLinkHintText(link) {
+  const language = link.strongs
+    ? (link.strongs.charAt(0) === "G" ? "Greek" : "Hebrew")
+    : (link.bookIdx >= 0 &&
+        BOOKMETA[link.bookIdx].testament === "NT"
+        ? "Greek" : "Hebrew");
+  return "Tap any word for its " + language + " root." +
+    (deepLinkSessionOpen
+      ? " Everything stands open for this visit."
+      : "");
 }
 function applyDeepLinkBoot() {
   const link = parseDeepLink(location.search);
@@ -20660,15 +20711,16 @@ function applyDeepLinkBoot() {
   if ((link.bookIdx >= 0 || link.strongs) &&
       classroomActive() && !classroom.openEverything) {
     deepLinkSessionOpen = true;
-    deepLinkNote = "You came by a link, so everything " +
-      "stands open for this visit \u2014 nothing is locked. " +
-      "Open everything for good anytime in Settings.";
   }
   if (link.invalid && link.bookIdx < 0 &&
       !link.strongs) {
     deepLinkNote = "That link could not be read — " +
       "showing your saved place.";
     return "";
+  }
+  if (link.bookIdx >= 0 || link.strongs) {
+    deepLinkLanding = true;
+    deepLinkNote = deepLinkHintText(link);
   }
   if (link.bookIdx >= 0) {
     bookIdx = link.bookIdx;
@@ -20678,10 +20730,8 @@ function applyDeepLinkBoot() {
   }
   if (link.invalid) {
     deepLinkNote = "Part of that link could not be " +
-      "read — showing the nearest true place." +
-      (deepLinkSessionOpen
-        ? " Everything stands open for this visit."
-        : "");
+      "read — showing the nearest true place. " +
+      deepLinkHintText(link);
   }
   return link.strongs;
 }
@@ -20689,6 +20739,19 @@ window.addEventListener("popstate", () => {
   const link = parseDeepLink(location.search);
   deepLinkSuppress = true;
   try {
+    deepLinkLanding = link.bookIdx >= 0 || !!link.strongs;
+    if (deepLinkLanding) {
+      if (classroomActive() && !classroom.openEverything) {
+        deepLinkSessionOpen = true;
+      }
+      deepLinkHintDismissed = false;
+      deepLinkNote = deepLinkHintText(link);
+    } else {
+      deepLinkNote = "";
+    }
+    paintDeepLinkNote();
+    paintReadWhisper();
+    paintFirstChapter();
     if (link.bookIdx >= 0) {
       goTo(link.bookIdx, link.chapter || 1,
         link.verse || 1,
@@ -20821,7 +20884,8 @@ function paintContinuity() {
   const card = document.getElementById("continueCard");
   if (card) {
     const place = store.get("place", null);
-    const show = !continueDismissed && hadSavedState &&
+    const show = !continueDismissed && !deepLinkLanding &&
+      hadSavedState &&
       place && place.book &&
       !(place.book === "Genesis" && place.chapter === 1 &&
         (!place.verse || place.verse === 1));
@@ -20957,6 +21021,8 @@ function paintJournalBookChip() {
   if (b) b.textContent = BOOKMETA[bookIdx].name;
 }
 
+setupDeepLinkHint();
+const bootStrongs = applyDeepLinkBoot();
 setupBackup();
 setupListenVoice();
 setupContinuity();
@@ -21041,7 +21107,6 @@ applyStudyMarks();
 applyReadingMode();
 applyDiveMode();
 updatePickerLabels();
-const bootStrongs = applyDeepLinkBoot();
 goTo(bookIdx, chapter, anchorVerse,
   highlight ? { highlight } : {});
 paintDeepLinkNote();

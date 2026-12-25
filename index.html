@@ -376,7 +376,7 @@
           only — context gives the meaning; debated roots are
           omitted or marked uncertain.</p>
       </div>
-        <p class="aa-version">Radar for Truth — Deep-link classroom v190</p>
+        <p class="aa-version">Radar for Truth — Deep-link landing v191</p>
       </details>
     </div>
   </div>
@@ -504,6 +504,46 @@
       Every word is tappable. Words without an underline say plainly if they are not yet traced.</p>
 
     <h2 id="chapterHeading" class="chapter-heading"></h2>
+    <!-- Deep-link landing v191: the shared verse is
+         the first context a friend meets. This quiet
+         hint stands with the chapter, dismissible,
+         and classroom-open wording merges into it —
+         no Guide wall, no stacked prompts. -->
+    <div id="deepLinkHint" class="deep-link-hint hidden" role="note" hidden>
+      <span id="deepLinkHintText"></span>
+      <button id="deepLinkHintDismiss" class="whisper-dismiss" type="button"
+        aria-label="Dismiss this hint">✕</button>
+    </div>
+    <script>
+    (function () {
+      try {
+        var q = new URLSearchParams(location.search);
+        var book = (q.get("book") || "").trim();
+        var chapter = parseInt(q.get("chapter") || "1", 10);
+        var verse = parseInt(q.get("verse") || "1", 10);
+        var strongs = (q.get("strongs") || "").trim().toUpperCase();
+        var nt = ["Matthew","Mark","Luke","John","Acts","Romans","1 Corinthians","2 Corinthians","Galatians","Ephesians","Philippians","Colossians","1 Thessalonians","2 Thessalonians","1 Timothy","2 Timothy","Titus","Philemon","Hebrews","James","1 Peter","2 Peter","1 John","2 John","3 John","Jude","Revelation"];
+        var ot = ["Genesis","Exodus","Leviticus","Numbers","Deuteronomy","Joshua","Judges","Ruth","1 Samuel","2 Samuel","1 Kings","2 Kings","1 Chronicles","2 Chronicles","Ezra","Nehemiah","Esther","Job","Psalm","Proverbs","Ecclesiastes","Song of Solomon","Isaiah","Jeremiah","Lamentations","Ezekiel","Daniel","Hosea","Joel","Amos","Obadiah","Jonah","Micah","Nahum","Habakkuk","Zephaniah","Haggai","Zechariah","Malachi"];
+        var canonical = nt.concat(ot).filter(function (name) {
+          return name.toLowerCase() === book.toLowerCase();
+        })[0];
+        if (!canonical && !/^[HG][0-9]+$/.test(strongs)) return;
+        if (canonical && chapter >= 1 && verse >= 1) {
+          document.getElementById("chapterHeading").textContent =
+            canonical + " " + chapter;
+          document.title = canonical + " " + chapter + ":" + verse +
+            " \u2014 Radar for Truth";
+        }
+        var language = strongs.charAt(0) === "G" || nt.indexOf(canonical) >= 0
+          ? "Greek" : "Hebrew";
+        var hint = document.getElementById("deepLinkHint");
+        document.getElementById("deepLinkHintText").textContent =
+          "Tap any word for its " + language + " root.";
+        hint.classList.remove("hidden");
+        hint.removeAttribute("hidden");
+      } catch (e) {}
+    })();
+    </script>
     <div id="pageBar" class="page-bar hidden" role="group" aria-label="Turn the page">
       <button id="prevPage" class="btn page-btn" type="button">◀ Prev page</button>
       <span id="pageStatus" class="page-status" role="status"></span>
@@ -567,7 +607,7 @@
 
 
 
-  <section id="view-study" class="view hidden">
+  <section id="view-study" class="view hidden" hidden aria-hidden="true" inert>
     <div id="studyDashboard">
       <h2 id="studyHeading" tabindex="-1">Study</h2>
       <!-- Next step v138: one clear card atop Study —
@@ -847,7 +887,7 @@
     </div>
   </section>
 
-  <section id="view-search" class="view hidden">
+  <section id="view-search" class="view hidden" hidden aria-hidden="true" inert>
     <div class="search-hero">
       <h2>Search</h2>
       <label class="sr-only" for="searchInput">Search the whole Bible</label>
@@ -880,13 +920,13 @@
     <div id="searchResults"></div>
   </section>
 
-  <section id="view-lemma" class="view hidden">
+  <section id="view-lemma" class="view hidden" hidden aria-hidden="true" inert>
     <div class="card">
       <div id="lemmaBody"></div>
     </div>
   </section>
 
-  <section id="view-journal" class="view hidden">
+  <section id="view-journal" class="view hidden" hidden aria-hidden="true" inert>
     <div class="card journal-canvas">
       <h2>Journal</h2>
       <!-- Honesty declutter v156: one quiet line at
@@ -975,7 +1015,7 @@
     <button class="btn help-link" type="button" data-help-link>Guide — how the Journal works</button>
   </section>
 
-  <section id="view-howto" class="view hidden">
+  <section id="view-howto" class="view hidden" hidden aria-hidden="true" inert>
     <div class="card howto">
       <h2>How to Use</h2>
       <!-- Mode walks v72 (Joshua, Dec 24 2026, 11:54 AM:

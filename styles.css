@@ -4005,3 +4005,13 @@ select:focus-visible, textarea:focus-visible,
 .wbw-untraced{opacity:.85}
 
 .garden-filter-pill.selected{border:4px solid var(--accent);font-weight:bold;text-decoration:underline;text-underline-offset:3px}
+
+/* Deep-link landing v191: one quiet hint with the
+   shared chapter; everything else waits. */
+.deep-link-hint{display:flex; align-items:center; gap:8px;
+  margin:0 0 10px; padding:8px 8px 8px 14px;
+  border:1px solid var(--border); border-radius:18px;
+  color:var(--muted); font-size:.92em; line-height:1.45}
+.deep-link-hint span{flex:1 1 auto}
+.deep-link-hint .whisper-dismiss{min-width:48px; min-height:48px}
+html[data-easy="on"] .deep-link-hint{font-size:1em; line-height:1.6}
