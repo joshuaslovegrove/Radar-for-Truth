@@ -3312,6 +3312,15 @@ Library live in the household version.
     opening in a new tab so reading place stays
     put. Trail Verse seeds link back here in Kid
     mode. Download All stays 126.
+170bi. Trail return road v244 (Dec 25, 2026;
+    Joshua: Verse opened Radar with no way
+    back): Trail links carry from=trail and
+    milestone=N; the landing note carries a
+    Back to Adventure Trail pill returning to
+    that exact milestone. Same-tab road both
+    ways, history back as fallback, dismissing
+    the note never hides the return pill.
+    Download All stays 126.
 171. GitHub Pages live; test on a real phone
 172. Android wrapper (APK), signed, direct share
 

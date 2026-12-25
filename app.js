@@ -1,3 +1,11 @@
+/* Trail return road v244 (Joshua, Dec 25 2026,
+   ~4:28 PM): Verse opened Radar with no way
+   back. Trail links now carry from=trail and
+   milestone=N; the landing note carries a Back
+   to Adventure Trail pill to that exact
+   milestone. Same-tab road both ways, history
+   back as fallback, place saved both sides.
+   Download All stays 126. */
 /* Trail reciprocal link v243 (Joshua, Dec 25 2026,
    ~3:39 PM): Adventure Bible Trail repo created
    (Adventure-Bible-Trail-); Study Trails popup and
@@ -3623,6 +3631,10 @@ let diveMode = ["kid", "light", "heavy"].includes(store.get("diveMode", "light")
    An explicit Settings/panel choice clears it
    and persists, as always. */
 let sessionDiveMode = "";
+/* Trail return v244: set when a link arrives
+   from=trail; milestone is the exact Trail stop
+   to return to ("" when none named). */
+let trailReturn = null;
 /* Easy reading v96 (Joshua, Dec 24 2026, 2:35 PM): one
    switch for older readers. Off is the app unchanged.
    On: text floor raised and cap lifted (applyFont),
@@ -23034,6 +23046,11 @@ function deepLinkUrl(b, c, v, strongs) {
     q.set("mode", { kid: "kid", light: "guided",
       heavy: "reference" }[sessionDiveMode]);
   }
+  if (trailReturn) {
+    q.set("from", "trail");
+    if (trailReturn.milestone !== "")
+      q.set("milestone", String(trailReturn.milestone));
+  }
   return deepLinkBase() + "?" + q.toString();
 }
 function currentDiveStrongs() {
@@ -23115,7 +23132,8 @@ function parseDeepLink(search) {
   const q = new URLSearchParams(search || "");
   const out = { bookIdx: -1, chapter: 0, verse: 0,
     strongs: "", mode: "", invalid: false,
-    any: false, problems: [], suggestion: -1 };
+    any: false, problems: [], suggestion: -1,
+    fromTrail: false, milestone: "" };
   const has = k => q.has(k);
   const bookRaw = (q.get("book") || "").trim();
   const chRaw = normalizeDigits(q.get("chapter") || "").trim();
@@ -23123,6 +23141,14 @@ function parseDeepLink(search) {
   const sRaw = normalizeDigits(q.get("strongs") || "").trim();
   if (has("book") || has("chapter") || has("verse") ||
       has("strongs") || has("mode")) out.any = true;
+  if ((q.get("from") || "").trim().toLowerCase() ===
+      "trail") {
+    out.fromTrail = true;
+    const ms = normalizeDigits(
+      q.get("milestone") || "").trim();
+    if (/^\d+$/.test(ms))
+      out.milestone = Math.min(9999, Number(ms));
+  }
   if (has("mode")) {
     const mRaw = (q.get("mode") || "").trim()
       .toLowerCase();
@@ -23235,10 +23261,28 @@ function paintDeepLinkNote() {
   const hint = document.getElementById("deepLinkHint");
   const text = document.getElementById("deepLinkHintText");
   if (!hint || !text) return;
-  const show = !!deepLinkNote && !deepLinkHintDismissed;
+  const back = document.getElementById(
+    "deepLinkTrailReturn");
+  if (back) {
+    back.hidden = !trailReturn;
+    if (trailReturn) {
+      back.href = "https://joshuaslovegrove." +
+        "github.io/Adventure-Bible-Trail-/" +
+        (trailReturn.milestone !== ""
+          ? "?milestone=" + trailReturn.milestone
+          : "");
+    }
+  }
+  /* Dismissing the note never hides the return
+     pill — the road back stands while the
+     Trail visit stands. */
+  const showNote = !!deepLinkNote &&
+    !deepLinkHintDismissed;
+  const show = showNote || !!trailReturn;
   hint.classList.toggle("hidden", !show);
   hint.hidden = !show;
-  if (show) text.textContent = deepLinkNote;
+  text.hidden = !showNote;
+  if (showNote) text.textContent = deepLinkNote;
 }
 function setupDeepLinkHint() {
   const dismiss = document.getElementById(
@@ -23262,6 +23306,10 @@ function deepLinkHintText(link) {
         " is unchanged. "
       : "") +
     "Tap any word for its " + language + " root." +
+    (link.fromTrail
+      ? " Back to Adventure Trail pill returns" +
+        " to your milestone."
+      : "") +
     (deepLinkSessionOpen
       ? " Everything stands open for this visit."
       : "");
@@ -23273,6 +23321,8 @@ function applyDeepLinkBoot() {
     sessionDiveMode = link.mode;
     diveMode = link.mode;
   }
+  if (link.fromTrail)
+    trailReturn = { milestone: link.milestone };
   if ((link.bookIdx >= 0 || link.strongs) &&
       classroomActive() && !classroom.openEverything) {
     deepLinkSessionOpen = true;
@@ -23373,6 +23423,8 @@ window.addEventListener("popstate", () => {
         setDiveMode(link.mode);
       } else applyDiveMode();
     }
+    trailReturn = link.fromTrail
+      ? { milestone: link.milestone } : null;
     deepLinkLanding = link.bookIdx >= 0 ||
       !!link.strongs || !!link.mode;
     if (deepLinkLanding) {

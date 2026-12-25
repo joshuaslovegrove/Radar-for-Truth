@@ -4034,6 +4034,11 @@ select:focus-visible, textarea:focus-visible,
   color:var(--muted); font-size:.92em; line-height:1.45}
 .deep-link-hint span{flex:1 1 auto}
 .deep-link-hint .whisper-dismiss{min-width:48px; min-height:48px}
+.trail-return-pill{display:inline-flex; align-items:center;
+  min-height:48px; padding:8px 16px; border-radius:999px;
+  background:var(--accent); color:var(--accent-text);
+  font-weight:bold; text-decoration:none; white-space:nowrap}
+.trail-return-pill[hidden]{display:none}
 html[data-easy="on"] .deep-link-hint{font-size:1em; line-height:1.6}
 
 /* Trust + first actions v192: one quiet trust line

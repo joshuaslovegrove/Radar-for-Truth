@@ -393,6 +393,16 @@ check("Trail reciprocal link",
   "Study Trails popup and Guide pill open the " +
   "Trail game in a new tab");
 
+/* v244: Trail return road — from=trail link
+   carries milestone; Back pill stands. */
+check("Trail return road",
+  appJs.includes("fromTrail") &&
+    appJs.includes("trailReturn") &&
+    appJs.includes("Back to Adventure Trail") &&
+    idxHtml.includes("deepLinkTrailReturn"),
+  "from=trail&milestone=N landing carries Back " +
+  "to Adventure Trail pill to exact milestone");
+
 /* Optional verse-by-verse diff against fresh bsb.txt. */
 const bsbPath = process.argv[2];
 if (bsbPath) {
