@@ -1710,8 +1710,22 @@ Library live in the household version.
     commentary, and the see-all pill stand as
     before. No new files; Download All stays 126
     files, about 25 MB.
-110. GitHub Pages live; test on a real phone
-111. Android wrapper (APK), signed, direct share
+110. Dictionary pills v119 (Dec 24, 2026;
+    Joshua 10:34 PM: "Thayers and Easton get
+    pilled"). Dictionary and background sections
+    fold behind collapsing seed pills too —
+    Easton, Smith, Gesenius, Thayer, ISBE,
+    Josephus/Philo context, and JFB/Henry
+    commentary — closed on a fresh dive in every
+    mode, source and year kept in the pill
+    label, opened when info is needed; guided
+    walks open them to teach. Senses, root
+    picture, and the Strong's gloss stand as the
+    Root & Lexicon drawer's main job. No new
+    files; Download All stays 126 files, about
+    25 MB.
+111. GitHub Pages live; test on a real phone
+112. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.

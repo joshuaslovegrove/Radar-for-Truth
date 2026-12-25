@@ -1,3 +1,16 @@
+/* Dictionary pills v119 (Joshua, Dec 24 2026,
+   10:34 PM: "Thayers and Easton get pilled").
+   Dictionary and background sections fold behind
+   collapsing seed pills too — Easton, Smith,
+   Gesenius, Thayer, ISBE, Josephus/Philo context,
+   and JFB/Henry commentary — closed on a fresh
+   dive in every mode, source and year kept in
+   the pill label, opened when info is needed;
+   guided walks open them to teach. Senses, root
+   picture, and the Strong's gloss stand as the
+   Root & Lexicon drawer's main job. No new
+   files; Download All stays 126 files, about
+   25 MB. */
 /* Threads pills v118 (Joshua, Dec 24 2026,
    10:31 PM: "Echoes, Thread Forward and Treasury
    needs to have collapsing pills"). Inside
@@ -8655,17 +8668,19 @@ const PANEL_EXPLAINERS = {
     light: "Root & Lexicon: the deeper word study — " +
       "certainty labels, the count's basis, numbered " +
       "senses from BDB (1906) or Abbott-Smith (1922), " +
-      "dictionary entries labeled by source and year, " +
+      "dictionary entries labeled by source and year " +
+      "behind their own pills, closed until needed, " +
       "and the exact Strong's gloss. All background " +
       "help, never Scripture. One drawer at a time " +
       "keeps the sheet calm.",
     heavy: "Root & Lexicon stands open in Heavy: " +
       "badges and count basis, BDB/Abbott-Smith " +
-      "senses with Septuagint links, Easton and " +
-      "Smith, Gesenius or Thayer, ISBE and context " +
-      "where they truly carry the word, root picture " +
-      "with its guard, exact Strong's gloss. Every " +
-      "source labeled; dated scholarship, not proof."
+      "senses with Septuagint links, root picture " +
+      "with its guard, exact Strong's gloss; Easton, " +
+      "Smith, Gesenius or Thayer, ISBE, and context " +
+      "fold behind pills, closed until needed. " +
+      "Every source labeled; dated scholarship, " +
+      "not proof."
   },
   threads: {
     kid: "Other verses where this word travels.",
@@ -8998,9 +9013,6 @@ function appendDictionaryEntries(drawer, label, forms) {
     slot.appendChild(srcSlot);
     ensureDictEntry(src.kind, label, forms).then(hit => {
       if (!hit) return; /* honest miss: no entry, no padding */
-      const head = document.createElement("p");
-      head.className = "dict-label";
-      head.textContent = src.name + " — “" + hit.key + "”, shortened";
       const body = document.createElement("p");
       body.className = "dict-entry";
       body.textContent = hit.text;
@@ -9008,25 +9020,20 @@ function appendDictionaryEntries(drawer, label, forms) {
       note.className = "dict-note";
       note.textContent = "Public domain dictionary entry, dated " +
         "scholarship — background, not Scripture.";
-      if (diveMode !== "heavy") {
-        /* Seed explainers v102 scroll cut: dictionary
-           entries fold in Light — Easton first voice,
-           Smith second — standing open in Heavy. The
-           drawer stays a place to dig, not a wall. */
-        const foldHead = document.createElement("button");
-        foldHead.type = "button";
-        foldHead.className = "fold-head dict-fold-head";
-        const foldBody = document.createElement("div");
-        foldBody.className = "fold-body";
-        foldBody.append(body, note);
-        srcSlot.append(foldHead, foldBody);
-        wireFold(foldHead, foldBody, "foldDrawer", src.kind,
-          src.name + (src.kind === "smith"
-            ? " — second voice" : "") +
-            " — \u201c" + hit.key + "\u201d, shortened", false);
-      } else {
-        srcSlot.append(head, body, note);
-      }
+      /* Dictionary pills v119 (Joshua, Dec 24 2026,
+         10:34 PM: "Thayers and Easton get pilled"):
+         Easton first voice, Smith second, each
+         behind its own centered seed pill, source
+         and year in the label — closed on a fresh
+         dive in Light and Heavy alike, opened when
+         info is needed; walks open to teach. */
+      const dictPill = seedPill(srcSlot, "dict-" + src.kind,
+        "\u25cf",
+        src.name + (src.kind === "smith"
+          ? " — second voice" : "") +
+          " — \u201c" + hit.key + "\u201d, shortened",
+        { freshClosed: true, forceOpen: !!walk });
+      dictPill.body.append(body, note);
     }).catch(() => {
       const p = document.createElement("p");
       p.className = "note";
@@ -9607,19 +9614,25 @@ function ensureShardData(file, key) {
     return data;
   });
 }
-function heavyBlock(slot, label, text, note) {
-  const head = document.createElement("p");
-  head.className = "heavy-label";
-  head.textContent = label;
+function heavyBlock(slot, label, text, note, key) {
+  /* Dictionary pills v119: every Heavy background
+     section — Gesenius, Thayer, ISBE, ancient
+     context, commentary — folds behind its own
+     centered seed pill, source and year kept in
+     the label, closed on a fresh dive, opened
+     when info is needed; walks open to teach. */
+  const pill = seedPill(slot, key || "heavy-block",
+    "\u25cf", label,
+    { freshClosed: true, forceOpen: !!walk });
   const body = document.createElement("p");
   body.className = "heavy-entry";
   body.textContent = text;
-  slot.append(head, body);
+  pill.body.appendChild(body);
   if (note) {
     const n = document.createElement("p");
     n.className = "heavy-note";
     n.textContent = note;
-    slot.appendChild(n);
+    pill.body.appendChild(n);
   }
 }
 function appendHeavyLexicon(drawer, label, forms, strongs, origin) {
@@ -9656,7 +9669,8 @@ function appendHeavyLexicon(drawer, label, forms, strongs, origin) {
             "Translation Project (CC BY 4.0), not proofread — " +
             "hold it beside BDB, not above it."
           : "Public domain lexicon excerpt, shortened — " +
-            "context picks the sense in each verse.");
+            "context picks the sense in each verse.",
+        hebrew ? "gesenius" : "thayer");
     }).catch(() => {});
   });
   /* ISBE 1915 subset, by English label */
@@ -9668,7 +9682,7 @@ function appendHeavyLexicon(drawer, label, forms, strongs, origin) {
           data[k],
           "International Standard Bible Encyclopedia, original " +
           "edition (1915, public domain), subset only. Dated " +
-          "background, not Scripture.");
+          "background, not Scripture.", "isbe");
         break;
       }
     }
@@ -9688,7 +9702,8 @@ function appendHeavyLexicon(drawer, label, forms, strongs, origin) {
             " — " + entry.cite + " (ancient context)",
           entry.line,
           "Plain summary written for this app from the public " +
-          "domain translation; background, not Scripture.");
+          "domain translation; background, not Scripture.",
+          "context-" + entry.src.toLowerCase());
       });
     }).catch(() => {});
 }
@@ -9720,10 +9735,12 @@ function appendCommentary(thread, origin) {
   const gi = JFB_GROUPS.findIndex(g => origin[0] >= g[0] && origin[0] <= g[1]);
   const sources = [
     { file: "data/jfb-" + (gi + 1) + ".js", key: "RADAR_JFB_" + (gi + 1),
-      name: "Jamieson-Fausset-Brown Commentary (1871)" },
+      name: "Jamieson-Fausset-Brown Commentary (1871)",
+      kind: "jfb" },
     { file: "data/henry-" + (origin[0] <= 38 ? "ot" : "nt") + ".js",
       key: "RADAR_HENRY_" + (origin[0] <= 38 ? "OT" : "NT"),
-      name: "Matthew Henry's Complete Commentary (1706–1721)" }
+      name: "Matthew Henry's Complete Commentary (1706–1721)",
+      kind: "henry" }
   ];
   sources.forEach(src => {
     /* Fine tune v73: JFB's place reserved before Henry's,
@@ -9738,7 +9755,8 @@ function appendCommentary(thread, origin) {
           refText([origin[0], origin[1], hit.v]) + ", excerpt",
         hit.text,
         "Commentary, not Scripture. Public domain, shortened; " +
-        "the note may cover a range of verses.");
+        "the note may cover a range of verses.",
+        "commentary-" + src.kind);
     }).catch(() => {});
   });
 }
@@ -14038,7 +14056,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-threads-pills-v118";
+const OFFLINE_CACHE = "radar-dictionary-pills-v119";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

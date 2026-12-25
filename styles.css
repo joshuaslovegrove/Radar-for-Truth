@@ -3026,3 +3026,13 @@ html[data-easy="on"] .panel-listen-btn{min-height:60px}
 .drawer-body .seed-pill-row{margin-top:14px}
 .drawer-body .seed-pill-body{padding:4px 2px 8px}
 .drawer-body .seed-pill-body > *:first-child{margin-top:6px}
+
+/* Dictionary pills v119 (Joshua, Dec 24 2026,
+   10:34 PM: "Thayers and Easton get pilled").
+   Easton, Smith, Gesenius, Thayer, ISBE, context,
+   and commentary fold behind centered seed pills
+   in the drawers; closed rows stay one quiet
+   pill, labels keep source and year. */
+.dict-slot .seed-pill-row,
+.heavy-slot .seed-pill-row,
+.commentary-slot .seed-pill-row{margin-top:14px}
