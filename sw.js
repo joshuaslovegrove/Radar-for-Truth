@@ -1,3 +1,6 @@
+/* Plain language v168 (Joshua, Dec 25 2026, 6:26 AM):
+   Guide/FAQ/Sources/Settings jargon swept to everyday
+   words, truths/licenses/years unchanged. */
 /* Radar for Truth — offline cache, True Dig
    deeper v167 (Joshua screenshot, Dec 25 2026,
    6:18 AM): chapter-end chip stands only on a
@@ -677,7 +680,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-true-dig-deeper-v167";
+const CACHE = "radar-plain-language-v168";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest

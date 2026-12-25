@@ -1,3 +1,6 @@
+/* Plain language v168 (Joshua, Dec 25 2026, 6:26 AM):
+   Guide/FAQ/Sources/Settings jargon swept to everyday
+   words, truths/licenses/years unchanged. */
 /* True Dig deeper v167 (Joshua screenshot,
    Dec 25 2026, 6:18 AM): John 1 chapter-end
    chip read "grace (H2580)" — Hebrew chen in
@@ -12759,18 +12762,20 @@ const PANEL_EXPLAINERS = {
       "stands in this Testament. Search the number " +
       "(like H2617) to see every verse. English " +
       "words are matched to their underlying " +
-      "Hebrew or Greek lemma through STEPBible's " +
-      "alignment — not a one-to-one dictionary " +
+      "Hebrew or Greek original word (lemma) " +
+      "through STEPBible's word matching — not a " +
+      "one-to-one dictionary " +
       "match. One original word may span several " +
       "English words, and some implied words " +
       "stand untranslated, so do not read English " +
       "phrasing as rigid Hebrew or Greek grammar.",
-    heavy: "Lemma, transliteration, Strong's number, " +
-      "and mention count on the declared basis stated " +
+    heavy: "Original word (lemma), how it sounds " +
+      "(transliteration), Strong's number, and mention " +
+      "count by the counting rule stated " +
       "in the original-word drawer (Root & Lexicon). The number is the shared " +
-      "key: search it for the full lemma verse list. " +
-      "The English-to-lemma match comes from " +
-      "STEPBible TAHOT/TAGNT alignment, not a " +
+      "key: search it for every verse with this word. " +
+      "The English-to-original-word match comes from " +
+      "STEPBible TAHOT/TAGNT word matching, not a " +
       "one-to-one dictionary match: one original " +
       "word may span several English words, and " +
       "implied words may stand untranslated. " +
@@ -12799,7 +12804,7 @@ const PANEL_EXPLAINERS = {
       "stands in the text — the law of first mention " +
       "starts tracing here. Tap the star reference " +
       "to peek at the verse without leaving.",
-    heavy: "First mention on the same declared basis " +
+    heavy: "First mention by the same counting rule " +
       "as the count — first exact-form mention, not " +
       "a hyphenated compound. Tap to peek; the " +
       "preview is exact BSB."
@@ -12807,7 +12812,8 @@ const PANEL_EXPLAINERS = {
   root: {
     kid: "The word's roots — where it came from.",
     light: "Original word — Root & Lexicon: the deeper word study — " +
-      "certainty labels, the count's basis, numbered " +
+      "certainty labels, how the count is figured, " +
+      "numbered " +
       "senses from BDB (1906) or Abbott-Smith (1922), " +
       "dictionary entries labeled by source and year " +
       "behind their own pills, closed until needed, " +
@@ -12838,7 +12844,7 @@ const PANEL_EXPLAINERS = {
     heavy: "Related verses — Branch · Scripture Threads stands open in Reference: " +
       "OT \u2194 NT Septuagint links, mention previews, " +
       "commentary excerpts labeled as commentary, " +
-      "and the see-all lemma pill. Echoes, Thread " +
+      "and the see-all-verses pill. Echoes, Thread " +
       "forward, and Treasury fold behind pills, " +
       "closed until needed — less scrolling, depth " +
       "one tap away. Echoes, never claims."
@@ -12973,15 +12979,15 @@ const PANEL_EXPLAINERS = {
       "Testament, 78.9% New Testament), and the " +
       "traced set grows by verification, not by " +
       "filling blanks.",
-    heavy: "Not yet traced on the declared basis: " +
+    heavy: "Not yet traced, by the counting rule: " +
       "78.3% of Old Testament and 78.9% of New " +
-      "Testament content-word tokens carry a " +
-      "verified root (compound parts counted, " +
-      "stop words excluded). Most untraced words " +
+      "Testament content words carry a " +
+      "verified root (parts of compound words " +
+      "counted, small connector words left out). Most untraced words " +
       "are names, places, or everyday connector " +
       "words, and the traced set grows by " +
       "verification, not by filling blanks. No " +
-      "lemma, senses, " +
+      "original word, senses, " +
       "or root picture is claimed here. Dictionary " +
       "pills stand only on an exact Easton (1897) " +
       "or Smith (1884) headword match, labeled " +
@@ -13916,7 +13922,8 @@ function appendHeavyLexicon(drawer, label, forms, strongs, origin) {
           "ISBE (1915) — “" + k + "”, opening, dated scholarship",
           data[k],
           "International Standard Bible Encyclopedia, original " +
-          "edition (1915, public domain), subset only. Dated " +
+          "edition (1915, public domain), part of the work " +
+      "only. Dated " +
           "background, not Scripture.", "isbe");
         break;
       }
@@ -14502,7 +14509,7 @@ function appendSenses(parent, numbers, opts) {
           b.className = "btn strongs-chip";
           b.textContent = heb + " · " + hnum + " — see every verse";
           b.setAttribute("aria-label",
-            "See every verse tagged " + hnum + " in STEPBible alignment");
+            "See every verse tagged " + hnum + " in STEPBible word matching");
           b.addEventListener("click", () => openLemma(hnum, {
             returnLabel: opts.sensesReturnLabel || opts.returnLabel,
             returnAction: opts.sensesReturnAction || opts.returnAction
@@ -19246,7 +19253,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-true-dig-deeper-v167";
+const OFFLINE_CACHE = "radar-plain-language-v168";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
@@ -19298,12 +19305,12 @@ function setupDownloadAll() {
   if (inApk && honesty) {
     /* Layered v156: short surface, full detail in
        the fold — bundled files never evictable. */
-    honesty.textContent = "Files are bundled with this " +
+    honesty.textContent = "Files are built into this " +
       "installed app — no download needed offline.";
     const detail = $("offlineHonestyDetail");
     if (detail) {
       detail.textContent = "This installed app copy carries " +
-        "its files bundled with the app, so no download is " +
+        "its files built into the app, so no download is " +
         "needed for offline reading. Your journal and place " +
         "still live only on this device. Android cloud " +
         "backup and device transfer are off for this app, " +
@@ -19376,7 +19383,7 @@ function setupDownloadAll() {
     if (!("caches" in window)) {
       btn.disabled = true;
       say(inApk
-        ? "Installed app copy — files are bundled with " +
+        ? "Installed app copy — files are built into " +
           "the app; nothing to download."
         : "Keeping files for offline is not available in " +
           "this browser copy.");
@@ -19398,13 +19405,13 @@ function setupDownloadAll() {
         "on this device. One tap keeps the rest — about " +
         "25 MB in all. Wi-Fi is best. After an app update, " +
         "tap Download All again — the update refreshes " +
-        "the offline files.");
+        "the files kept for offline use.");
     } else {
       btn.textContent = "Download All for Offline";
       say("One tap keeps all " + total + " files — about " +
         "25 MB in all. Wi-Fi is best. After an app update, " +
         "tap Download All again — the update refreshes " +
-        "the offline files.");
+        "the files kept for offline use.");
     }
   }
   /* Hardened v49: ask the browser to keep the offline files
@@ -19435,18 +19442,18 @@ function setupDownloadAll() {
   function persistNote(granted) {
     if (inApk) return "";
     if (granted === true) {
-      return " Persistent storage granted — the browser " +
-        "agreed to keep these files under storage pressure, " +
-        "though clearing browser data still removes them.";
+      return " The browser agreed to keep these files " +
+        "even when space runs low, though clearing " +
+        "browser data still removes them.";
     }
     if (granted === false) {
-      return " Persistent storage not granted — the browser " +
-        "decides whether to keep these files, and may clear " +
+      return " The browser did not promise to keep these " +
+        "files, and may clear " +
         "them if space runs low or Radar sits unopened for " +
         "weeks. Re-download before travel.";
     }
-    return " This browser does not say whether storage is " +
-      "persistent, so treat kept files as kept for now — " +
+    return " This browser does not say whether it will " +
+      "keep these files, so treat them as kept for now — " +
       "re-download before travel.";
   }
   btn.addEventListener("click", async () => {

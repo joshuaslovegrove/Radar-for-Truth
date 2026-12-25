@@ -2381,8 +2381,29 @@ Library live in the household version.
     link: Foundations bridge or no chip.
     Kid chip carries no Strong's number.
     No new files; Download All stays 126.
-159. GitHub Pages live; test on a real phone
-160. Android wrapper (APK), signed, direct share
+159. Plain language v168 (Dec 25, 2026;
+    Joshua, 6:26 AM). Guide/FAQ/Sources/
+    Settings copy swept for developer
+    jargon: "resolved from the bundled
+    text" -> "exact BSB text built into
+    the app"; "leaves Radar's local-first
+    sandbox" -> "opens an external
+    website"; analytics/metadata ->
+    tracking built into the app / visit
+    details; lemma/alignment glossed as
+    original word / word matching;
+    persistent storage/storage pressure,
+    offline files, browser profile, cache,
+    subset, high-traffic, count's basis,
+    declared basis, bundled (APK) all in
+    everyday words; Sources & Attribution
+    -> Sources & credits; footer Saved
+    on this device. Licenses, years, and
+    every truth unchanged; README stays
+    technical. No new files; Download
+    All stays 126.
+160. GitHub Pages live; test on a real phone
+161. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.
