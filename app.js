@@ -1,3 +1,17 @@
+/* Next step v138 (Joshua, Dec 25 2026, 3:09 AM):
+   Study engagement stage 2 — one clear next-step
+   card atop Study merges the old Continue, hinge,
+   and saved-return lines. A truly started plan
+   (portions done; the default active plan alone
+   never counts) offers Continue Reading at the
+   next undone portion; else Continue where they
+   left off, a saved word returning, or a daily
+   quick-start rotating through Topics and
+   Foundations by date — stable all day, never
+   reshuffled per render. Today's hinge word
+   rides the Doctrine card progress line. Kid
+   treasure cards untouched. No new files;
+   Download All stays 126 files, about 25 MB. */
 /* Study growth v137 (Joshua, Dec 25 2026,
    3:09 AM): Study engagement stage 1 — garden
    stage counts stand visible in one compact
@@ -3260,12 +3274,15 @@ const STUDY_LABELS = { plans: "Reading Plans",
 let studyOpenSection = null;
 function showStudyDashboard() {
   studyOpenSection = null;
-  if (typeof paintContinueStudy === "function") paintContinueStudy();
-  if (typeof paintHingeHook === "function") paintHingeHook();
   if (typeof paintKidStudyCards === "function") {
     paintKidStudyCards();
   }
-  if (typeof paintSavedReturn === "function") paintSavedReturn();
+  if (typeof paintStudyNext === "function") paintStudyNext();
+  else {
+    if (typeof paintContinueStudy === "function") paintContinueStudy();
+    if (typeof paintHingeHook === "function") paintHingeHook();
+    if (typeof paintSavedReturn === "function") paintSavedReturn();
+  }
   if (typeof paintSeedGarden === "function") paintSeedGarden();
   if (typeof paintStudyCardProgress === "function") {
     paintStudyCardProgress();
@@ -6682,7 +6699,8 @@ function trackStudy(kind, label, data) {
   lastStudy = Object.assign(
     { kind, label, dismissed: false }, data || {});
   store.set("lastStudy", lastStudy);
-  paintContinueStudy();
+  if (typeof paintStudyNext === "function") paintStudyNext();
+  else paintContinueStudy();
 }
 function paintContinueStudy() {
   const box = $("continueStudy");
@@ -7034,6 +7052,142 @@ function paintSavedReturn() {
     showView("journal");
   };
   placeStudyDismiss();
+}
+
+/* Next step v138: one card, one clear next step.
+   Priority: truly started plan, Continue where
+   they left off, saved word returning today, then
+   a daily quick-start. The hinge line merges into
+   the Doctrine card progress; Kid keeps treasure
+   cards and the old lines untouched. */
+function startedPlan() {
+  try {
+    let best = null;
+    PLAN_DEFS.forEach(def => {
+      const rec = planState.plans[def.days];
+      const done = rec && Array.isArray(rec.done)
+        ? new Set(rec.done).size : 0;
+      if (!done) return;
+      const nextDay = nextUndoneDay(rec, def.days);
+      if (nextDay === null) return; /* finished rests */
+      const cand = { days: def.days, done, nextDay };
+      if (def.days === planState.active) best = cand;
+      else if (!best || best.days !== planState.active) {
+        if (!best || done > best.done) best = cand;
+      }
+    });
+    return best;
+  } catch (e) { return null; }
+}
+function quickStartToday(date) {
+  const pool = [];
+  (window.RADAR_TOPICS || []).forEach(t =>
+    pool.push({ kind: "topic", id: t.id, name: t.name }));
+  FOUNDATIONS.forEach(ws =>
+    pool.push({ kind: "foundation", id: ws.id,
+      name: "#" + ws.n + " " + ws.title }));
+  if (!pool.length) return null;
+  const n = dayNumberOf(date);
+  return pool[((n % pool.length) + pool.length) % pool.length];
+}
+function paintStudyNext() {
+  const box = $("studyNext"), btn = $("studyNextBtn"),
+    dismiss = $("studyNextDismiss");
+  if (!box || !btn) return;
+  if (diveMode === "kid") {
+    /* Kid treasure untouched; old lines stand. */
+    box.classList.add("hidden");
+    paintContinueStudy();
+    paintHingeHook();
+    paintSavedReturn();
+    return;
+  }
+  ["continueStudy", "hingeHook", "savedReturn"].forEach(id => {
+    const el = $(id);
+    if (el) el.classList.add("hidden");
+  });
+  const show = (text, aria, onClick, onDismiss) => {
+    box.classList.remove("hidden");
+    btn.textContent = text;
+    btn.setAttribute("aria-label", aria);
+    btn.onclick = onClick;
+    if (dismiss) {
+      dismiss.classList.toggle("hidden", !onDismiss);
+      dismiss.onclick = onDismiss || null;
+    }
+  };
+  const plan = startedPlan();
+  if (plan) {
+    const p = planPortion(plan.days, plan.nextDay);
+    show("Continue Reading — Day " + plan.nextDay +
+        " of " + plan.days + " \u00b7 " +
+        portionLabel(p) + " \u2192",
+      "Continue Reading: Day " + plan.nextDay + " of " +
+        plan.days + ", " + portionLabel(p) +
+        ". Open this portion in the reader.",
+      () => openPortion(plan.days, plan.nextDay), null);
+    return;
+  }
+  if (lastStudy && !lastStudy.dismissed) {
+    show("Continue: " + lastStudy.label + " \u2192",
+      "Continue where you left off: " + lastStudy.label,
+      () => openLastStudy(),
+      () => {
+        lastStudy.dismissed = true;
+        store.set("lastStudy", lastStudy);
+        paintStudyNext();
+      });
+    return;
+  }
+  const savedState = store.get("savedWordReturn", {});
+  const savedDismissed = savedState &&
+    savedState.dismissedDay === dayNumberOf(new Date());
+  const saved = savedDismissed ? null : todaysSavedReturn();
+  if (saved) {
+    const when = saved.date ? " \u00b7 " + saved.date : "";
+    const text = saved.kind === "trail"
+      ? "A trail you saved" + when + ": " + saved.label
+      : "A word you saved" + when + ": " + saved.word +
+        (saved.strongs ? " (" + saved.strongs + ")" : "") +
+        (saved.plain ? " — " + saved.plain : "");
+    show(text + " \u2192", text + ". Tap to return to it.",
+      () => {
+        if (saved.kind === "trail") {
+          reopenTrail(saved.trail); return;
+        }
+        const hinge = hingeWords().find(w =>
+          w.word.toLowerCase() === saved.word.toLowerCase());
+        if (hinge) { openHingeDive(hinge); return; }
+        showView("journal");
+      },
+      () => {
+        store.set("savedWordReturn",
+          { dismissedDay: dayNumberOf(new Date()) });
+        paintStudyNext();
+      });
+    return;
+  }
+  const quick = quickStartToday();
+  if (quick) {
+    const label = quick.kind === "topic"
+      ? "Topics: " + quick.name
+      : "Personal Foundations " + quick.name;
+    show("Quick start — " + label + " \u2192",
+      "Quick start for today: " + label + ". Open it.",
+      () => {
+        if (quick.kind === "topic") {
+          showView("topics");
+          if (topicOpeners[quick.id]) {
+            topicOpeners[quick.id](true, true);
+          }
+        } else {
+          showView("foundations");
+          openWorksheet(quick.id);
+        }
+      }, null);
+    return;
+  }
+  box.classList.add("hidden");
 }
 
 /* Chapter-end bridge: true-only. A hinge word counts
@@ -8449,7 +8603,9 @@ function paintStudyCardProgress() {
     const topics = (window.RADAR_TOPICS || []).length;
     set("topics", topics + " topics to explore");
     const hinge = hingeWords().length;
-    set("doctrine", hinge + " hinge words to dig");
+    const today = todaysHingeWord();
+    set("doctrine", hinge + " hinge words" +
+      (today ? " \u00b7 today: " + today.word : ""));
     const rec = planState.plans[planState.active];
     const done = rec && Array.isArray(rec.done)
       ? new Set(rec.done).size : 0;

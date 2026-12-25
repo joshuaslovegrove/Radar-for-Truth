@@ -2440,6 +2440,16 @@ html[data-easy="on"] .panel .drawer-head{min-height:60px}
 .study-card .study-card-progress{
   color:var(--text); font-weight:bold; font-size:.88em;
 }
+.study-next{
+  display:flex; align-items:stretch; gap:8px; margin:0 0 16px;
+}
+.study-next-btn{
+  flex:1; min-height:56px; text-align:left; font-weight:bold;
+  border:2px solid var(--accent); border-radius:14px;
+  background:var(--surface); padding:12px 16px; line-height:1.45;
+}
+.study-next-dismiss{min-height:56px; min-width:52px}
+html[data-easy="on"] .study-next-btn{min-height:64px}
 .garden-preview{
   margin:18px 0 0; text-align:center; color:var(--muted);
   font-size:.95em; line-height:1.5; font-weight:bold;

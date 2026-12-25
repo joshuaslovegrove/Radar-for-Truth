@@ -1938,8 +1938,23 @@ Library live in the household version.
     plainly, never invented completion. Studies
     stay above the garden. No new files; Download
     All stays 126 files, about 25 MB.
-129. GitHub Pages live; test on a real phone
-130. Android wrapper (APK), signed, direct share
+129. Next step v138 (Dec 25, 2026; Joshua
+    3:09 AM). Study engagement stage 2: one
+    clear next-step card atop Study merges the
+    old Continue, hinge, and saved-return lines.
+    A truly started plan (portions done; the
+    default active plan alone never counts)
+    offers Continue Reading at the next undone
+    portion; else Continue where they left off,
+    a saved word returning, or a daily
+    quick-start rotating through Topics and
+    Foundations by date, stable all day. Today's
+    hinge word rides the Doctrine card progress
+    line. Kid treasure cards untouched. No new
+    files; Download All stays 126 files, about
+    25 MB.
+130. GitHub Pages live; test on a real phone
+131. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.
