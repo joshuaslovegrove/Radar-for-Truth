@@ -1,3 +1,8 @@
+/* Copy/Journal filter v184 (Joshua, Dec 25
+   2026, ~7:06 AM): Copy with roots (traced
+   only, labeled), chapter-note .txt export,
+   Journal quick-filter chips by book/word/date.
+   Copy verse with reference already shipped. */
 /* Reading continuity v183 (Joshua, Dec 25
    2026, ~7:05 AM): Continue card on launch,
    recent chapters + recent dives, Saved path
@@ -8496,6 +8501,33 @@ function openVersePill(v, numEl) {
       }, 1800);
     });
   });
+  mk("Copy with roots", "Copy " + ref +
+    " with traced word roots", btn => {
+    const text = verseTextAt(b, c, v);
+    if (text === null) { btn.textContent = "Copy failed"; return; }
+    const seen = new Set(); const lines = [];
+    standaloneTokens(text).forEach(tok => {
+      const e = entryFor(tok, b);
+      if (!e || !e.strongs || seen.has(e.strongs)) return;
+      seen.add(e.strongs);
+      const lemma = e.orig ? e.orig.split(" ").slice(
+        Math.floor(e.orig.split(" ").length / 2)).join(" ") : "";
+      lines.push("- " + tok.toLowerCase() + " — " + e.strongs +
+        (lemma ? " · original word (lemma) " + lemma : ""));
+    });
+    const payload = ref + " — " + text + " (BSB)\n" +
+      (lines.length
+        ? "Traced word roots (dictionary labels, not Scripture):\n" +
+          lines.join("\n")
+        : "No traced word roots in this verse yet — " +
+          "nothing guessed.");
+    copyTextToClipboard(payload).then(ok => {
+      btn.textContent = ok ? "Copied ✓" : "Copy failed";
+      setTimeout(() => {
+        if (btn.isConnected) btn.textContent = "Copy with roots";
+      }, 1800);
+    });
+  });
   /* Gentle engagement v84: native Share beside Copy,
      exact snippet format, clipboard fallback honest. */
   mk("Share", "Share " + ref, btn => {
@@ -16955,6 +16987,7 @@ if (els.journalFilterClear) {
 }
 function renderJournal() {
   paintJournalFilterClear();
+  if (typeof paintJournalBookChip === "function") paintJournalBookChip();
   if (els.journalTodayLabel) {
     els.journalTodayLabel.textContent = "Today · " + todayLabel();
   }
@@ -20684,9 +20717,69 @@ function setupContinuity() {
   paintContinuity();
 }
 
+/* Copy/Journal filter v184 setup */
+function setupCopyFilter() {
+  const chips = document.getElementById("journalFilterChips");
+  if (chips && els.journalFilter) {
+    const defs = [
+      ["Today", "today"], ["Yesterday", "yesterday"],
+      ["Words", "#word"], ["Check-ins", "#checkin"]];
+    defs.forEach(([label, q]) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "btn chip journal-chip";
+      b.textContent = label;
+      b.setAttribute("aria-label",
+        "Filter journal: " + label.toLowerCase());
+      b.addEventListener("click", () => {
+        els.journalFilter.value =
+          els.journalFilter.value.trim() === q ? "" : q;
+        journalFilter = els.journalFilter.value.trim().toLowerCase();
+        renderJournal();
+      });
+      chips.appendChild(b);
+    });
+    const bookBtn = document.createElement("button");
+    bookBtn.type = "button";
+    bookBtn.className = "btn chip journal-chip";
+    bookBtn.id = "journalBookChip";
+    bookBtn.addEventListener("click", () => {
+      const q = BOOKMETA[bookIdx].name.toLowerCase();
+      els.journalFilter.value =
+        els.journalFilter.value.trim().toLowerCase() === q
+          ? "" : BOOKMETA[bookIdx].name;
+      journalFilter = els.journalFilter.value.trim().toLowerCase();
+      renderJournal();
+    });
+    chips.appendChild(bookBtn);
+  }
+  const exp = document.getElementById("chapterNoteExport");
+  if (exp) exp.addEventListener("click", () => {
+    const text = (document.getElementById("chapterNoteText")
+      .value || "").trim();
+    const status = document.getElementById("chapterNoteStatus");
+    if (!text) {
+      if (status) status.textContent =
+        "Write a note first, then export it.";
+      return;
+    }
+    const ref = BOOKMETA[bookIdx].name + " " + chapter;
+    const ok = downloadTextFile(
+      "radar-note-" + ref.replace(/\s+/g, "-") + ".txt",
+      ref + "\n\n" + text + "\n", "text/plain");
+    if (status) status.textContent = ok
+      ? "Note exported as plain text (.txt)."
+      : "Export did not work here — your note is still above.";
+  });
+}
+function paintJournalBookChip() {
+  const b = document.getElementById("journalBookChip");
+  if (b) b.textContent = BOOKMETA[bookIdx].name;
+}
+
 setupBackup();
 setupListenVoice();
 setupContinuity();
+setupCopyFilter();
 /* Quiet reliability v86: invisible keyboard shortcuts
    for desktop and tablet. Nothing shows on screen;
    nothing hijacks typing. "/" opens Search and focuses

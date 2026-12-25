@@ -3981,3 +3981,8 @@ select:focus-visible, textarea:focus-visible,
 .pickup-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .pickup-pill{min-height:48px;border-radius:999px}
 .pickup-saved{display:block;margin:10px auto 0;min-height:48px}
+
+/* Copy/Journal filter v184 */
+.journal-filter-chips{display:flex;flex-wrap:wrap;gap:8px;
+  justify-content:center;margin:6px 0}
+.journal-chip{min-height:48px;border-radius:999px}
