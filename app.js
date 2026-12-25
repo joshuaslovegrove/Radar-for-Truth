@@ -1,3 +1,20 @@
+/* Panel navigation ease v116 (Joshua, Dec 24
+   2026, 10:04 PM: "it won't let me navigate in
+   the panel that well at all"). Stage 2 of 2:
+   the root path stays pinned and marks where
+   the reader stands while scrolling; a quiet
+   Top chip appears deep in a dive, one tap back
+   to the seed; word swipes answer a gentler
+   deliberate swipe; swipe-down dismiss also
+   starts from the pinned verse; content keeps
+   a roomy centered measure with breathing
+   spacing. Joshua 10:09 PM: "don't worry about
+   having mode buttons in panel" — the Kid /
+   Light / Heavy row leaves the panel; mode lives
+   in Help and Settings, synced, and the stepping
+   row hides when there is no word to step to.
+   No new files; Download All stays 126 files,
+   about 25 MB. */
 /* Panel chrome slim v115 (Joshua, Dec 24 2026,
    10:04 PM: "I was trying to slow down for the
    night by reading but all modes ind the panel
@@ -1492,7 +1509,7 @@ const els = {};
  "pickerBack","pickerCancel","pickerFilterForm","pickerFilterInput","pickerFilterStatus","bookNote","overviewToggle","contextCard","chapterHeading","verses",
  "panel","panelBackdrop","panelBody","panelFoot","panelVerse","panelTrail","panelTrailBtn","panelHelp",
  "panelDrag","panelSubbar","panelWordPrev","panelWordNext",
- "panelModeKid","panelModeLight","panelModeHeavy","portionBar","journalRef","journalText",
+ "portionBar","journalRef","journalText",
  "journalList","journalStatus","themeToggle","studyMarksToggle","marksLegend","aaBtn","aaPopover","aaClose",
  "readingModeToggle","overviewFold","pageBar","chapterNav",
  "prevChapter","nextChapter",
@@ -1626,9 +1643,7 @@ function applyDiveMode() {
    ["kid", els.helpDiveModeKid],
    ["light", els.helpDiveModeLight],
    ["heavy", els.helpDiveModeHeavy],
-   ["kid", els.panelModeKid],
-   ["light", els.panelModeLight],
-   ["heavy", els.panelModeHeavy]].forEach(([mode, btn]) => {
+   ].forEach(([mode, btn]) => {
     if (!btn) return;
     btn.setAttribute("aria-pressed",
       diveMode === mode ? "true" : "false");
@@ -1692,9 +1707,7 @@ function setDiveMode(mode) {
  ["kid", els.helpDiveModeKid],
  ["light", els.helpDiveModeLight],
  ["heavy", els.helpDiveModeHeavy],
- ["kid", els.panelModeKid],
- ["light", els.panelModeLight],
- ["heavy", els.panelModeHeavy]].forEach(([mode, btn]) => {
+ ].forEach(([mode, btn]) => {
   if (!btn) return;
   btn.addEventListener("click", () => setDiveMode(mode));
 });
@@ -2816,7 +2829,7 @@ const WALK_DEFS = {
       1: "Step 1 of 3 — Plant a seed: tap “created” in Genesis 1:1. The panel will open full screen.",
       2: "Step 2 of 3 — On your radar: the verse stays pinned at the top, your word marked. The path goes Seed, First, Story, Tell. Seed pills break open when tapped, and any ? explains its part — you learn the panel inside the panel. “What it means” first, then the story card — a retelling, not Scripture.",
       3: "Step 3 of 3 — Fruit: tap ▶ Listen to this chapter and hear Genesis 1 read aloud.",
-      4: "Walk complete ✓ Plant, grow, listen. Swipe the panel left or right to step word to word; Close brings you back to your exact place in reading. Your seed is growing in the garden on Study — and every ? in the panel will teach its part whenever you tap it."
+      4: "Walk complete ✓ Plant, grow, listen. Swipe the panel left or right to step word to word; Close brings you back to your exact place in reading. Your seed is growing in the garden on Study — and every ? in the panel will teach its part whenever you tap it. Depth (Kid, Light, Heavy) is chosen in Help or Settings; the panel itself stays quiet."
     }
   },
   light: {
@@ -2837,7 +2850,7 @@ const WALK_DEFS = {
       2: "Step 2 of 4 — Root: the path up top goes Seed, Root, Branch, Fruit. Open the ▸ Root & Lexicon seed pill — it breaks open — and dig where the word came from. Tap any ? to learn that part in place; you learn the panel inside the panel.",
       3: "Step 3 of 4 — Branch: open ▸ Scripture Threads, then tap a related verse, like Genesis 1:21, to follow where the word travels. The pinned verse stays your home place.",
       4: "Step 4 of 4 — Fruit: tap ← Back to study tree, then Save to Journal — pinned at the foot, no scrolling to find it. Saving roots your seed in the garden on Study.",
-      5: "Walk complete ✓ Plant, root, branch, fruit. Swipe the panel left or right to step word to word; swipe down or Close returns you to your exact place in reading. The ? explainers carry the daily teaching from here."
+      5: "Walk complete ✓ Plant, root, branch, fruit. Swipe the panel left or right to step word to word; swipe down or Close returns you to your exact place in reading. The ? explainers carry the daily teaching from here. Depth (Kid, Light, Heavy) is chosen in Help or Settings; the panel itself stays quiet."
     }
   },
   heavy: {
@@ -2856,7 +2869,7 @@ const WALK_DEFS = {
       1: "Step 1 of 3 — Plant a seed: tap “created” in Genesis 1:1. The panel opens full screen, verse pinned at the top — ◎ On your radar.",
       2: "Step 2 of 3 — Root and branch stand open together under the Seed, Root, Branch, Fruit path: senses, threads, labeled sources — background, never Scripture. Seed pills break open on tap; any ? explains its part in place. The H1254 see-all pill lists every verse.",
       3: "Step 3 of 3 — Fruit: tap ← Back to study tree, then Save to Journal at the foot of the panel. Saving roots your seed in the garden on Study.",
-      4: "Walk complete ✓ The whole plant, open and labeled. Swipe the panel left or right to step words; Close returns you to your exact place in reading. Every ? explains its part in place — the panel teaches itself."
+      4: "Walk complete ✓ The whole plant, open and labeled. Swipe the panel left or right to step words; Close returns you to your exact place in reading. Every ? explains its part in place — the panel teaches itself. Depth (Kid, Light, Heavy) is chosen in Help or Settings; the panel itself stays quiet."
     }
   }
 };
@@ -5050,6 +5063,65 @@ document.addEventListener("click", ev => {
 window.addEventListener("scroll", () => {
   if (versePillEl) closeVersePill();
 }, { passive: true });
+/* Panel navigation ease v116: while the reader
+   scrolls the dive, the pinned root path marks
+   where they stand, and deep in the dive a quiet
+   Top chip appears — one tap back to the seed.
+   Walks keep their exact steps, chip hidden. */
+function paintFlowFromScroll() {
+  const bar = currentJumpBar;
+  if (!bar || !els.panelBody) return;
+  const y = els.panelBody.scrollTop + bar.offsetHeight + 24;
+  let best = null, bestTop = -1;
+  Object.keys(flowTargets).forEach(key => {
+    const el = flowTargets[key];
+    if (el && el.isConnected && el.offsetTop > 0 &&
+        el.offsetTop <= y &&
+        el.offsetTop >= bestTop) {
+      best = key; bestTop = el.offsetTop;
+    }
+  });
+  if (!best) {
+    const firstNode = bar.querySelector(".flow-node");
+    if (firstNode) best = firstNode.dataset.jump;
+  }
+  if (best) paintFlowCurrent(best);
+}
+(function wirePanelScroll() {
+  if (!els.panelBody) return;
+  const topBtn = $("panelTopBtn");
+  let ticking = false;
+  const paint = () => {
+    ticking = false;
+    paintFlowFromScroll();
+    if (topBtn) {
+      const show = !walk &&
+        !els.panel.classList.contains("hidden") &&
+        els.panelBody.scrollTop > 600;
+      topBtn.classList.toggle("hidden", !show);
+    }
+  };
+  els.panelBody.addEventListener("scroll", () => {
+    if (ticking) return;
+    ticking = true;
+    if (window.requestAnimationFrame) {
+      window.requestAnimationFrame(paint);
+    } else paint();
+  }, { passive: true });
+  if (topBtn) {
+    topBtn.addEventListener("click", () => {
+      const reduce = window.matchMedia &&
+        window.matchMedia(
+          "(prefers-reduced-motion: reduce)").matches;
+      if (els.panelBody.scrollTo) {
+        els.panelBody.scrollTo({ top: 0,
+          behavior: reduce ? "auto" : "smooth" });
+      } else els.panelBody.scrollTop = 0;
+      paintFlowCurrent("seed");
+    });
+  }
+})();
+
 /* Escape: central handler (quiet reliability v86). */
 
 /* Inline peek card: full exact BSB text where the
@@ -6900,8 +6972,10 @@ function verseWordEls(v) {
     '.verse[data-verse="' + v + '"] .word')];
 }
 function paintPanelControls() {
-  if (els.panelSubbar) {
-    els.panelSubbar.classList.toggle("hidden", !!walk);
+  const topBtn = $("panelTopBtn");
+  if (topBtn && els.panelBody &&
+      els.panelBody.scrollTop <= 600) {
+    topBtn.classList.add("hidden");
   }
   const prev = els.panelWordPrev, next = els.panelWordNext;
   if (!prev || !next) return;
@@ -6910,6 +6984,12 @@ function paintPanelControls() {
     ? verseWordEls(sheetMark.v) : [];
   const show = !walk && words.length > 1 &&
     sheetMark.occ >= 0 && sheetMark.occ < words.length;
+  /* v116: no mode row in the panel; the stepping
+     row itself rests hidden when there is no
+     verse word to step to. */
+  if (els.panelSubbar) {
+    els.panelSubbar.classList.toggle("hidden", !show);
+  }
   prev.classList.toggle("hidden", !show);
   next.classList.toggle("hidden", !show);
   if (!show) return;
@@ -7298,7 +7378,8 @@ $("panelBack").addEventListener("click", () => {
       els.panelBackdrop.style.opacity = "";
     }
   };
-  [els.panelDrag, document.querySelector(".panel-topbar")]
+  [els.panelDrag, document.querySelector(".panel-topbar"),
+   els.panelVerse]
     .forEach(el => {
       if (el) el.addEventListener("pointerdown", start);
     });
@@ -7352,9 +7433,12 @@ $("panelBack").addEventListener("click", () => {
     if (walk) return;
     if (els.panel.classList.contains("hidden") ||
         els.panel.classList.contains("sheet-closing")) return;
-    if (dt > 800) return;
-    if (Math.abs(dx) <= 64 ||
-        Math.abs(dx) <= Math.abs(dy) * 2) return;
+    /* Navigation ease v116: a gentler deliberate
+       swipe still steps; vertical scrolling still
+       never does (horizontal must clearly win). */
+    if (dt > 900) return;
+    if (Math.abs(dx) <= 56 ||
+        Math.abs(dx) <= Math.abs(dy) * 1.6) return;
     const sel = window.getSelection &&
       window.getSelection();
     if (sel && !sel.isCollapsed &&
@@ -7476,6 +7560,7 @@ function renderTrail() {
    introduces it live; its taps open drawers and
    jump in place, walk steps stay exact. */
 let currentJumpBar = null;
+let flowTargets = {};
 function jumpToPanelTarget(target) {
   if (!target || !els.panelBody) return;
   const bar = currentJumpBar;
@@ -7493,11 +7578,13 @@ function paintFlowCurrent(key) {
     else n.removeAttribute("aria-current");
   });
 }
-function addFlowNode(key, glyph, label, sub, aria, action) {
+function addFlowNode(key, glyph, label, sub, aria, action,
+    target) {
   const bar = currentJumpBar;
   if (!bar || bar.querySelector('[data-jump="' + key + '"]')) {
     return null;
   }
+  if (target) flowTargets[key] = target;
   const sep = document.createElement("span");
   sep.className = "flow-sep";
   sep.setAttribute("aria-hidden", "true");
@@ -7539,12 +7626,13 @@ function addFlowNode(key, glyph, label, sub, aria, action) {
   return btn;
 }
 /* v102 name kept for the Kid story card's late chip */
-function addJumpChip(key, label, aria, action) {
+function addJumpChip(key, label, aria, action, target) {
   return addFlowNode(key, "\u25b2", label.replace(/^Story$/, "Story"),
-    "retelling", aria, action);
+    "retelling", aria, action, target);
 }
 function buildJumpBar(node) {
   currentJumpBar = null;
+  flowTargets = {};
   /* v111: shown in guided walks — the walk introduces
      the root path inside the panel itself. */
   const bar = document.createElement("div");
@@ -7565,13 +7653,13 @@ function buildJumpBar(node) {
     () => {
       if (meaning) jumpToPanelTarget(meaning);
       else els.panelBody.scrollTop = 0;
-    });
+    }, meaning);
   if (diveMode === "kid") {
     if (first) {
       addFlowNode("first", "\u2605", "First",
         entry && entry.first ? refText(entry.first) : "",
         "First: where this word first shows up — jump there",
-        () => jumpToPanelTarget(first));
+        () => jumpToPanelTarget(first), first);
     }
     /* Story node joins late, only where a story stands */
   } else {
@@ -7599,14 +7687,14 @@ function buildJumpBar(node) {
           }
           jumpToPanelTarget(
             d.head.closest(".drawer-row") || d.head);
-        });
+        }, d.head.closest(".drawer-row") || d.head);
     });
     if (!entry && first) {
       /* Untraced word: no Root or Branch to claim —
          the first mention stands in their place. */
       addFlowNode("first", "\u2605", "First", "",
         "First mention — jump there",
-        () => jumpToPanelTarget(first));
+        () => jumpToPanelTarget(first), first);
     }
   }
   const ask = els.panelBody.querySelector(
@@ -7626,7 +7714,7 @@ function buildJumpBar(node) {
         }
         jumpToPanelTarget(
           ask.closest(".seed-pill-row") || ask);
-      });
+      }, ask.closest(".seed-pill-row") || ask);
   }
   if (bar.querySelectorAll(".flow-node").length < 2) {
     currentJumpBar = null;
@@ -9677,7 +9765,7 @@ function appendKidStory(parent, origin) {
           () => {
             if (!storyPill.open) storyPill.head.click();
             jumpToPanelTarget(slot);
-          });
+          }, slot);
       };
       if (!matches.length) { slot.remove(); return; }
       matches.slice(0, 2).forEach(renderCard);
@@ -13856,7 +13944,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-panel-chrome-slim-v115";
+const OFFLINE_CACHE = "radar-panel-navigation-ease-v116";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

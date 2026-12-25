@@ -1665,8 +1665,24 @@ Library live in the household version.
     gets the room back; targets stay 48px and up,
     Easy reading keeps its room. No new files;
     Download All stays 126 files, about 25 MB.
-107. GitHub Pages live; test on a real phone
-108. Android wrapper (APK), signed, direct share
+107. Panel navigation ease v116 (Dec 24, 2026;
+    Joshua 10:04 PM: navigation hard in the
+    panel). Stage 2 of 2: the pinned root path
+    marks where the reader stands while
+    scrolling; a quiet Top chip appears deep in
+    a dive, one tap back to the seed; word swipes
+    answer a gentler deliberate swipe and
+    swipe-down dismiss starts from the pinned
+    verse too; content keeps a roomy centered
+    measure with breathing spacing, seed pills
+    slim to honest 48px. The Kid / Light / Heavy
+    mode row leaves the panel (Joshua 10:09 PM);
+    mode lives in Help and Settings, synced, and
+    the stepping row hides when there is no word
+    to step to. No new files; Download
+    All stays 126 files, about 25 MB.
+108. GitHub Pages live; test on a real phone
+109. Android wrapper (APK), signed, direct share
 
 Each piece working and checked before the next.
 Nothing called done until the reader's side verifies it.

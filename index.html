@@ -256,7 +256,7 @@
           only — context gives the meaning; debated roots are
           omitted or marked uncertain.</p>
       </div>
-        <p class="aa-version">Radar for Truth — Panel chrome slim v115</p>
+        <p class="aa-version">Radar for Truth — Panel navigation ease v116</p>
       </details>
     </div>
   </div>
@@ -811,7 +811,15 @@
           Journal</strong> stays pinned at the bottom. Every
           part carries a small <strong>?</strong> that explains
           it right there, in plain words — you learn the panel
-          inside the panel. Swipe left or right to step word
+          inside the panel. Word stepping stands in one
+          quiet row — depth (Kid, Light, Heavy) is chosen
+          in <strong>Help</strong> or <strong>Settings</strong>,
+          so the panel itself stays calm; a long pinned verse
+          rests at two lines — tap <strong>More</strong> to
+          open it whole. The path stays pinned while you
+          scroll and marks where you are; deep in a dive, a
+          quiet <strong>↑ Top</strong> chip brings you back
+          to the seed. Swipe left or right to step word
           to word; <strong>Close</strong> returns you to your
           exact place in reading. A fresh dive starts calm
           and folded; open only what you need.</p>
@@ -939,18 +947,16 @@
        marked, so context never leaves. Back one /
        Close return to the exact reading place. -->
   <div id="panelVerse" class="panel-verse hidden" aria-label="Verse on your radar"></div>
-  <div id="panelSubbar" class="panel-subbar">
+  <!-- Panel navigation ease v116 (Joshua, Dec 24
+       2026, 10:09 PM: "I would say don't worry
+       about having mode buttons in panel"). The
+       Kid / Light / Heavy row leaves the panel;
+       mode lives in Help and Settings, synced.
+       The panel keeps header, pinned verse, word
+       stepping, path, and content — quiet. -->
+  <div id="panelSubbar" class="panel-subbar hidden">
     <button id="panelWordPrev" class="btn panel-step-btn hidden" type="button"
       aria-label="Previous word in this verse">← <span class="step-word">Prev</span></button>
-    <div class="panel-mode-switch" role="group"
-      aria-label="Deep dive mode">
-      <button id="panelModeKid" class="panel-mode-btn" type="button"
-        aria-pressed="false" aria-label="Deep dive mode: Kid">Kid</button>
-      <button id="panelModeLight" class="panel-mode-btn" type="button"
-        aria-pressed="true" aria-label="Deep dive mode: Light">Light</button>
-      <button id="panelModeHeavy" class="panel-mode-btn" type="button"
-        aria-pressed="false" aria-label="Deep dive mode: Heavy">Heavy</button>
-    </div>
     <button id="panelWordNext" class="btn panel-step-btn hidden" type="button"
       aria-label="Next word in this verse"><span class="step-word">Next</span> →</button>
   </div>
@@ -961,6 +967,14 @@
        pin to the sheet foot, always in thumb reach —
        no scrolling to the end to save a word. -->
   <div id="panelFoot" class="panel-foot"></div>
+  <!-- Panel navigation ease v116 (Joshua, Dec 24
+       2026, 10:04 PM: navigation hard in the
+       panel): a quiet Top chip appears once the
+       reader has scrolled deep, one tap back to
+       the seed. Hidden in guided walks. -->
+  <button id="panelTopBtn" class="panel-top-return hidden"
+    type="button"
+    aria-label="Back to the top of this dive">↑ Top</button>
 </aside>
 
 <footer>
