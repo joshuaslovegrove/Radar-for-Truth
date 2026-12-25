@@ -8251,16 +8251,26 @@ function goTo(b, ch, verse, opts) {
   });
   ensureStructure(meta.testament).then(() => {
     if (token !== renderToken) return;
-    if (validBookData(meta)) renderChapter(); /* BSB paragraphs/poetry/headings arrive */
+    if (validBookData(meta)) rerenderPreservingScroll(); /* v248 */
   }).catch(() => { /* verse-line fallback stays honest */ });
   ensureLexicon(meta.testament).then(() => {
     if (token !== renderToken) return;
-    if (validBookData(meta)) renderChapter(); /* deep-dive underlines arrive */
+    if (validBookData(meta)) rerenderPreservingScroll(); /* v248 */
   }).catch(() => {
     if (token !== renderToken) return;
     lexiconFailed[meta.testament] = true;
     els.bookNote.textContent = "The traced layer did not load, so deep dives are paused. Reading still works — tap the book/chapter pill above to choose.";
   });
+}
+/* Still landing v248 (Joshua, Dec 25 2026, ~5:07 PM:
+   "smoothed it out some"): async structure/lexicon
+   re-renders keep the reader's exact scroll place;
+   Trail arrival scrolls instantly with a steady
+   highlight — no smooth glide, no pulse. */
+function rerenderPreservingScroll() {
+  const y = window.scrollY;
+  renderChapter();
+  if (window.scrollY !== y) window.scrollTo(0, y);
 }
 function scrollToVerse(v, flash) {
   let el = $("verse-" + v);
@@ -8280,14 +8290,15 @@ function scrollToVerse(v, flash) {
     /* Verse focus v186: smooth landing on the exact
        verse; html scroll-padding-top keeps it under
        the header. Reduced motion lands steady. */
-    const reduced = window.matchMedia &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduced = trailReturn || (window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches);
     el.scrollIntoView({ block: "start",
       behavior: reduced ? "auto" : "smooth" });
   }
   if (flash) {
     const segs = els.verses.querySelectorAll('.verse[data-verse="' + v + '"]');
-    segs.forEach(s => s.classList.add("flash"));
+    segs.forEach(s => s.classList.add(
+      trailReturn ? "flash steady" : "flash"));
     setTimeout(() => segs.forEach(s => s.classList.remove("flash")), 2600);
   }
 }
@@ -8458,6 +8469,7 @@ function renderChapter() {
     ? ""
     : lexiconFailed[meta.testament]
       ? "The traced layer did not load, so deep dives are paused. Reading still works — tap the book/chapter pill above to choose."
+      : trailFocus ? ""
       : "Loading the traced layer for the " + (meta.testament === "OT" ? "Old" : "New") + " Testament… reading works meanwhile.";
   const untaggedHere = untaggedPassageHere();
   if (untaggedHere) {
@@ -11893,7 +11905,10 @@ function paintKidReadStory() {
   if (!box) return;
   const token = ++kidReadStoryToken;
   box.innerHTML = "";
-  box.classList.add("hidden");
+  /* v248: reserve the story pill's space in Kid mode
+     so its async arrival never pushes verses down. */
+  box.classList.toggle("hidden", diveMode !== "kid");
+  box.classList.toggle("kid-story-reserved", diveMode === "kid");
   if (diveMode !== "kid") return;
   const atBook = bookIdx, atChapter = chapter;
   ensureShardData("data/kid-stories.js", "RADAR_KID_STORIES")
@@ -11907,7 +11922,8 @@ function paintKidReadStory() {
           if (span > 10) return atChapter === range[1];
           return atChapter >= range[1] && atChapter <= range[2];
         }));
-      if (!match) return;
+      if (!match) { box.classList.add("hidden");
+        box.classList.remove("kid-story-reserved"); return; }
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "btn primary kid-read-story-btn";
@@ -11930,7 +11946,8 @@ function paintKidReadStory() {
       box.appendChild(btn);
       box.classList.remove("hidden");
       if (typeof applyWalkTarget === "function") applyWalkTarget();
-    }).catch(() => {});
+    }).catch(() => { box.classList.add("hidden");
+      box.classList.remove("kid-story-reserved"); });
 }
 function paintKidStudyCards() {
   const box = $("kidStudyCards");

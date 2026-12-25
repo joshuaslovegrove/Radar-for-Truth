@@ -3534,3 +3534,5 @@ Strong's dictionaries are public domain; STEPBible
 TAHOT/TAGNT alignment and Treasury cross-references
 via OpenBible.info are CC BY 4.0. Full list in
 [ATTRIBUTION.md](ATTRIBUTION.md).
+
+170bm. Still Trail landing v248 (Dec 25, 2026; Joshua, ~5:07 PM: "smoothed it out some"): Trail arrival scrolls instantly with steady highlight, flash/sheet/listen marks carry no padding reflow, async structure/lexicon re-renders preserve scroll, Kid story space reserved, traced-layer loading note rests in focus guard, Trail shell prefetched.
