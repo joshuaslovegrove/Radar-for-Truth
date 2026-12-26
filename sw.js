@@ -1,4 +1,4 @@
-/* v340 integrity copy fixes: tier+size offline seed title, qualified tap-any-word and mission offline copy. */
+/* v341 integrity copy fixes: tier+size offline seed title, qualified tap-any-word and mission offline copy. */
 /* v336 tier-label naming: Download All always carries its tier and size. */
 /* v334 vivid + useful: concrete pictures, Who & Where cards, Right now life moments, surrounding paragraph. */
 /* v333 doc sync + storage resilience: Guide copy current, safe writes with Export fallback, prompt exact-tier offline check. */
@@ -779,7 +779,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v340";
+const CACHE = "radar-reference-completion-v341";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest

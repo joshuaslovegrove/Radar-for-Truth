@@ -5917,3 +5917,26 @@ via OpenBible.info are CC BY 4.0. Full list in
       v338, matching the changelog.
     Download All unchanged, 217 files, about
     92 MB. Cache v340.
+
+225da. Return pill + highlight v341
+    (Dec 26, 2026; Joshua 5:10 PM
+    screenshot, Proverbs 3).
+    Points:
+    - Long return labels wrap to
+      two lines instead of
+      truncating ("Back to Study —
+      worksheet 1, question …").
+    - Stale keyboard inset cleared:
+      only a focused writing box
+      holds --kb-inset, so the
+      return pill rests above the
+      tabs instead of floating
+      mid-screen over the verse.
+    - Highlighted verse carries
+      padding cloned across poetry
+      lines; its number and accent
+      bar no longer clip at the
+      left edge. Landing scroll
+      clears the floating pill.
+    Download All unchanged, 217 files, about
+    92 MB. Cache v341.

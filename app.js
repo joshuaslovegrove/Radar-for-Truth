@@ -1,3 +1,4 @@
+/* Return pill + highlight v341 (Joshua Dec 26, 2026 5:10 PM screenshot): return label wraps, stale keyboard inset cleared so pill rests above tabs, verse highlight padding cloned so number/bar never clip. BSB untouched. Cache v341. */
 /* Integrity copy fixes v340 (Joshua Dec 26, 2026 4:46 PM "Ok fix"): offline seed title carries tier+size, tap-any-word copy qualified (traced show root, untraced say so plainly), mission offline qualified, first-timer comment version corrected to v338. BSB untouched. Cache v340. */
 /* Mission pill v339 (Joshua screenshot Dec 26, 2026 4:37 PM: "Give Our Mission a pill right there"): Guide mission card carries its own Mission & why the BSB pill opening in place, Close returns exact; return pill overlap fixed — floating bar is flex, dismiss stands beside the button, never on its text. BSB untouched. Cache v339. */
 /* First-timer landing v338 (Joshua Dec 26, 2026 4:26 PM: "When a first timer land on app I want it to open to Matthew 6:33"): brand-new readers (no saved radar.* state) open at Matthew 6:33 highlighted, first-chapter lesson taps "kingdom" there; returning saved place and deep links unchanged. BSB untouched. Cache v338. */
@@ -30306,7 +30307,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v340";
+const OFFLINE_CACHE = "radar-reference-completion-v341";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
@@ -32508,7 +32509,15 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
   const rootEl = document.documentElement;
   function measure() {
     let inset = 0;
-    if (vv) {
+    /* v341: only a focused writing box can hold the
+       keyboard up. Without this guard a stale inset
+       (keyboard closed while jumping from a worksheet
+       to Read) floated the return pill mid-screen,
+       covering the verse. */
+    const ae = document.activeElement;
+    const writing = ae && (ae.tagName === "TEXTAREA" ||
+      ae.tagName === "INPUT" || ae.isContentEditable);
+    if (vv && writing) {
       inset = Math.max(0,
         window.innerHeight - vv.height - vv.offsetTop);
       if (inset < 80) inset = 0;
@@ -32534,7 +32543,10 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
       } catch (_) { /* older browser: layout stands */ }
     }, 280);
   });
-  document.addEventListener("focusout", () =>
-    setTimeout(measure, 120));
+  document.addEventListener("focusout", () => {
+    setTimeout(measure, 120);
+    setTimeout(measure, 450);
+    setTimeout(measure, 900);
+  });
   measure();
 })();

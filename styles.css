@@ -5923,3 +5923,19 @@ html[data-easy="on"] .surrounding-line{line-height:1.85}
 html[data-easy="on"] .guide-mission-pill{min-height:64px}
 .return-bar.uniform-head{display:flex}
 .return-bar #returnBtn{text-align:center;padding-inline:18px}
+
+
+/* Return pill + highlight v341 (Joshua Dec 26, 2026
+   5:10 PM screenshot, Proverbs 3): long return labels
+   wrap instead of truncating; the highlighted verse
+   carries padding cloned across poetry lines so its
+   number and accent bar never clip at the left edge;
+   landing scroll clears the floating pill. */
+.return-bar{align-items:center}
+.return-bar #returnBtn{white-space:normal;overflow:visible;
+  text-overflow:clip;line-height:1.25;border-radius:28px;
+  padding-block:10px}
+.verse.flash{padding:2px 8px;margin-inline:-8px;
+  box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.verse{scroll-margin-bottom:150px}
+html:has(body.has-return){scroll-padding-bottom:calc(var(--tabbar-h) + var(--kb-inset) + 150px)}
