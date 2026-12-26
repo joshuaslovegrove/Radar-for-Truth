@@ -5906,3 +5906,10 @@ html[data-easy="on"] .life-moment-write{min-height:64px}
 html[data-easy="on"] .concrete-picture-text,
 html[data-easy="on"] .who-where-text,
 html[data-easy="on"] .surrounding-line{line-height:1.85}
+
+/* Mission v337: stated mission card atop Guide. */
+.guide-mission{border:1px solid var(--border);border-radius:16px;padding:14px 16px;margin:10px 0 14px;background:var(--surface2)}
+.guide-mission h3{margin:0 0 6px}
+.guide-mission p{margin:0 0 8px;line-height:1.55}
+.guide-mission ul{margin:0;padding-left:1.3em}
+.guide-mission li{margin-bottom:6px;line-height:1.5}

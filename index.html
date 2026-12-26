@@ -167,7 +167,7 @@ if(q.get('mode')==='kid')document.body.classList.add('trail-focus');}}catch(e){}
         <button id="settingsListenSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Listen</strong><span id="settingsListenStatus">Normal speed</span></button>
         <button id="settingsBackupSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Backup</strong><span id="settingsBackupStatus">Never backed up</span></button>
         <button id="settingsOfflineSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Offline</strong><span id="settingsOfflineStatus">Offline: checking…</span></button>
-        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v336 · licenses</span></button>
+        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v337 · licenses</span></button>
         <button id="howtoBtn" class="settings-seed-pill settings-guide-seed" type="button"
           data-guide-context="settings" aria-haspopup="dialog"
           aria-expanded="false" aria-controls="seedPopup"
@@ -302,7 +302,7 @@ What happened, or what I wish for:</textarea>
       </div>
       <div id="settingsSourcesBody" class="settings-popup-body hidden">
         <p class="study-popup-intro">Where every word and source comes from.</p>
-        <p class="aa-version">Radar for Truth — v336</p>
+        <p class="aa-version">Radar for Truth — v337</p>
         <div class="study-popup-choices">
           <button id="bsbCountsChoice" class="study-popup-choice"
             type="button" aria-haspopup="dialog"
@@ -1360,6 +1360,24 @@ What happened, or what I wish for:</textarea>
   <section id="view-howto" class="view hidden" hidden aria-hidden="true" inert>
     <div class="card howto">
       <h2>Guide</h2>
+      <!-- Mission + why BSB v337 (Joshua Dec 26, 2026 4:15 PM):
+           stated mission stands where a reader lands in the Guide;
+           full points in the Mission & why the BSB seed below. -->
+      <section class="guide-mission" aria-label="Our mission">
+        <h3>Our mission</h3>
+        <p><strong>Help everyday readers know what the Bible
+          actually says — and live it.</strong></p>
+        <ul>
+          <li><strong>Scripture first:</strong> exact BSB words,
+            never rewritten.</li>
+          <li><strong>Roots honest:</strong> Hebrew and Greek
+            labeled by source; untraced never guessed.</li>
+          <li><strong>Free for everyone:</strong> no account,
+            no ads, large print, works offline.</li>
+          <li><strong>Anchored, not overwhelmed:</strong>
+            complex underneath, simple for a reader.</li>
+        </ul>
+      </section>
       <!-- Mode walks v72 (Joshua, Dec 24 2026, 11:54 AM:
            "I would like the modes in help menu. And each
            get there own guided walk"): the Kid / Light /
@@ -1424,6 +1442,8 @@ What happened, or what I wish for:</textarea>
         </div>
         <p id="guideFilterStatus" class="note" role="status"></p>
         <div class="guide-chips" role="group" aria-label="Jump to a Guide answer">
+          <button class="btn guide-chip" type="button" data-guide-anchor="guide-mission">Our mission</button>
+          <button class="btn guide-chip" type="button" data-guide-anchor="guide-why-bsb">Why the BSB?</button>
           <button class="btn guide-chip" type="button" data-guide-anchor="guide-untraced">Not yet traced</button>
           <button class="btn guide-chip" type="button" data-guide-anchor="guide-kid">Kid mode</button>
           <button class="btn guide-chip" type="button" data-guide-anchor="guide-backup">Backup</button>
@@ -1434,6 +1454,7 @@ What happened, or what I wish for:</textarea>
       </div>
       <div id="guideSearchResults" class="guide-search-results hidden" role="group" aria-label="Matching Guide answers"></div>
       <div class="settings-seeds guide-seeds guide-accordion-rows" role="group" aria-label="Guide sections">
+        <button id="guideMissionSeed" class="settings-seed-pill guide-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Mission &amp; why the BSB</strong><span>Why Radar exists · 3 answers</span></button>
         <button id="guideQuickSeed" class="settings-seed-pill guide-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Quick reference</strong><span>7 steps in order</span></button>
         <button id="guideReadingSeed" class="settings-seed-pill guide-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Reading</strong><span>4 questions</span></button>
         <button id="guideDivesSeed" class="settings-seed-pill guide-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Word Dives &amp; Garden</strong><span>8 questions</span></button>
@@ -1441,6 +1462,67 @@ What happened, or what I wish for:</textarea>
         <button id="guideShortcutsSeed" class="settings-seed-pill guide-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Keyboard shortcuts</strong><span>Keys that help</span></button>
       </div>
       <div class="guide-popup-bodies">
+      <div id="guideMissionBody" class="guide-popup-body hidden">
+        <p class="study-popup-intro">Why Radar exists — and why it studies with the BSB.</p>
+      <details class="faq-group">
+        <summary>Mission &amp; why the BSB</summary>
+      <details class="faq-details">
+        <summary id="guide-mission">What is Radar's mission?</summary>
+        <p class="note" data-bulletized="1"><strong>Help everyday readers know
+          what the Bible actually says — and live it.</strong></p>
+        <p class="note" data-bulletized="1">• <strong>Scripture first.</strong>
+          Exact BSB text stands whole. Commentary, dictionary,
+          and Radar notes are labeled, never blended in.</p>
+        <p class="note" data-bulletized="1">• <strong>Dig without a degree.</strong>
+          Tap any word for its Hebrew or Greek root, first
+          mention, and related verses — Kid, Guided, or
+          Reference depth, your pace.</p>
+        <p class="note" data-bulletized="1">• <strong>Rooted in doctrine.</strong>
+          Root your beliefs in Scripture, abide in the teaching
+          of Christ, connect belief to daily behavior. Helping
+          people with doctrine anchors them, especially in
+          this modern world.</p>
+        <p class="note" data-bulletized="1">• <strong>Free and honest.</strong>
+          No account, no ads, no guessed meanings, no streaks
+          or guilt. Building trust and value is the priority.</p>
+      </details>
+      <details class="faq-details">
+        <summary id="guide-why-bsb">Why study with the BSB?</summary>
+        <p class="note" data-bulletized="1">BSB is the <strong>Berean Standard
+          Bible</strong> — named for the Bereans, who
+          examined the Scriptures daily to see if what they
+          heard was true (Acts 17:11). That is the study
+          habit Radar is built for: check it in the text.</p>
+        <p class="note" data-bulletized="1">• <strong>Plain to read.</strong>
+          Clear, modern English a family can read aloud and
+          understand, in large print.</p>
+        <p class="note" data-bulletized="1">• <strong>Free to share.</strong>
+          The BSB is public domain, so Radar can give the
+          whole Bible away — copy, print, share, and work
+          offline with no paywall and no permission wall.</p>
+        <p class="note" data-bulletized="1">• <strong>One exact text.</strong>
+          The same BSB words stand in Read, Search, Listen,
+          Topics, and share cards, checked verse by verse —
+          what you read is what you quote.</p>
+        <p class="note" data-bulletized="1">• <strong>Roots beside it.</strong>
+          A translation is a doorway, not the house. Tap a
+          word and Radar shows the Hebrew or Greek behind
+          it, source and year labeled, so the BSB stays
+          readable and the digging stays honest.</p>
+      </details>
+      <details class="faq-details">
+        <summary>What will Radar never do?</summary>
+        <p class="note" data-bulletized="1">• Never rewrite Scripture or pass a
+          retelling, summary, or note off as the Bible.</p>
+        <p class="note" data-bulletized="1">• Never guess a meaning. Untraced
+          words say so plainly.</p>
+        <p class="note" data-bulletized="1">• Never sell your journal, track you
+          with ads, or lock the Bible behind an account.</p>
+        <p class="note" data-bulletized="1">• Never shame you for time away.
+          Grace with setbacks — the journey continues.</p>
+      </details>
+      </details>
+      </div>
       <div id="guideQuickBody" class="guide-popup-body hidden">
         <p class="study-popup-intro">Follow the steps in order — or pick any card. It opens on its own.</p>
       <div class="guide-chunks">

@@ -1,3 +1,4 @@
+/* Mission + why BSB v337 (Joshua Dec 26, 2026 4:15 PM): stated mission card atop Guide, Mission & why the BSB seed first with 3 answers, chips + search land exact. BSB untouched. Cache v337. */
 /* Tier-label naming v336 (Joshua Dec 26, 2026 4:00 PM, Meta ledger naming risk): every user-visible Download All mention now carries its tier — Core Bible & Guided (about 11 MB) or Full Reference Library — Download All (about 92 MB) — button resets, status lines, Guide, meta descriptions, README current sections. Historical changelog entries keep shipped wording. BSB untouched. Cache v336. */
 /* Vivid + useful v334 (Joshua Dec 26, 2026 3:44 PM Gemini audit spec): Concrete picture card in Root for Kid/Guided concrete objects, trades, customs — hand table by Strong's number, verified physical meanings only, labeled Radar background note not Scripture, debated roots never pictured; Who & Where instant name/place card at the top of the Word Panel from exact Easton/Smith headwords (ISBE where its shard already stands loaded), source/year labeled, full-entry pill, untraced names included, no entry = no card; Right now life-moment chips atop Topics (Anxious, Grieving, Need Wisdom, Forgiving, Tempted, Grateful, Tired) opening a focused Radar selection exact-BSB card, 2-3 anchor verses, one traced word to dig, Write in Journal; Show surrounding paragraph toggle on Search results, Topics and Doctrine verse cards, and verse peeks (before/after exact BSB, chapter edges named). BSB untouched. Cache v334. */
 /* Doc sync + storage resilience v333 (Joshua Dec 26, 2026 2:52 PM Gemini audit spec): Guide copy synced to current depth pill, one-row footer, Core ~11 MB / Full ~92 MB tiers; every localStorage write through safeLocalSet catching quota/private-mode refusal, calm notice with direct Export (.json) carrying the unsaved words; offline cache check one keys() pass resolving promptly to exact tier. No new UI clutter. BSB untouched. Cache v333. */
@@ -30277,7 +30278,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v336";
+const OFFLINE_CACHE = "radar-reference-completion-v337";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
@@ -31477,6 +31478,8 @@ window.addEventListener("popstate", () => {
 /* Natural order v309: Quick reference, Reading, Word
    Dives & Garden, Backups & Offline, Keyboard last. */
 const GUIDE_SEEDS = [
+  ["mission", "guideMissionSeed", "guideMissionBody",
+   "Mission & why the BSB"],
   ["quick", "guideQuickSeed", "guideQuickBody",
    "Quick reference"],
   ["reading", "guideReadingSeed", "guideReadingBody",

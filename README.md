@@ -18,6 +18,44 @@ or `?strongs=H2617`).
 
 Design law: **complex underneath and simple for a reader.**
 
+## Our mission
+
+**Help everyday readers know what the Bible actually
+says — and live it.**
+
+- Scripture first: exact BSB words, never rewritten;
+  commentary, dictionary, and Radar notes labeled,
+  never blended in.
+- Dig without a degree: tap any word for its Hebrew
+  or Greek root, first mention, and related verses —
+  Kid, Guided, or Reference depth, your pace.
+- Rooted in doctrine: root your beliefs in Scripture,
+  abide in the teaching of Christ, connect belief to
+  daily behavior. Helping people with doctrine anchors
+  them, especially in this modern world.
+- Free and honest: no account, no ads, no guessed
+  meanings, no streaks or guilt. Building trust and
+  value is the priority.
+
+## Why study with the BSB?
+
+BSB is the Berean Standard Bible — named for the
+Bereans, who examined the Scriptures daily to see if
+what they heard was true (Acts 17:11). That is the
+study habit Radar is built for: check it in the text.
+
+- Plain to read: clear, modern English a family can
+  read aloud and understand, in large print.
+- Free to share: the BSB is public domain, so Radar
+  can give the whole Bible away — copy, print, share,
+  and work offline with no paywall.
+- One exact text: the same BSB words in Read, Search,
+  Listen, Topics, and share cards, checked verse by
+  verse — what you read is what you quote.
+- Roots beside it: a translation is a doorway, not
+  the house. Tap a word for the Hebrew or Greek
+  behind it, source and year labeled.
+
 ## Make a request
 
 - Idea, problem, or question — two roads, pick either.
@@ -5797,3 +5835,22 @@ via OpenBible.info are CC BY 4.0. Full list in
       tier-label check (renamed for v336),
       so the check count correctly stays
       123 — no new check was added.
+
+225cw. Mission + why the BSB v337
+    (Dec 26, 2026; Joshua 4:15 PM).
+    Points:
+    - Stated mission card atop the
+      Guide: help everyday readers know
+      what the Bible actually says —
+      and live it.
+    - Mission & why the BSB seed first
+      in the Guide, 3 answers: mission,
+      why study with the BSB (Bereans
+      Acts 17:11, plain, public domain,
+      one exact text, roots beside it),
+      what Radar will never do.
+    - Chips and Guide search land on
+      the exact answers. README carries
+      the same mission and why.
+    Download All unchanged, 217 files, about
+    92 MB. Cache v337.
