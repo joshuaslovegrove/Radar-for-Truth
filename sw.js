@@ -1,3 +1,4 @@
+/* v321 Everyday life: Guided hand-written labeled editorial sentence beneath Plain sense, 200 roots. */
 /* v320 Chromebook/desktop: wide measure, panel uses the screen, navigation stands with mouse, morphology arrows/drag/wheel/keyboard, visible scrollbars, focus traps. */
 /* v318 Pill retire: Install pill hides when installed/APK/remembered; Offline pill hides when ready, returns only when action needed; Overview stays. Download All 217 files, about 92 MB. */
 /* v317 Install ease: Install pill detects prompt/iOS/Android/in-app, steps popup, Guide + first-visit dismiss. Download All 217 files, about 92 MB. */
@@ -769,7 +770,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v320";
+const CACHE = "radar-reference-completion-v321";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest

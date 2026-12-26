@@ -5332,3 +5332,29 @@ via OpenBible.info are CC BY 4.0. Full list in
       Settings use the full height
     Download All unchanged, 217 files, about
     92 MB. Cache v320.
+
+221ck. Everyday life v321
+    (Dec 26, 2026; Joshua 1:29 PM proposal:
+    Guided readers lost in dictionary
+    definitions; one labeled editorial
+    sentence beneath Plain sense, before
+    Strong's/Gesenius, modern relational
+    terms; chesed loyal covenant commitment
+    when inconvenient).
+    Points:
+    - Guided only; Kid and Reference stand
+      as they were
+    - Label at point of use: In everyday
+      life, Radar editorial guidance, not
+      Scripture; never blends with BSB
+    - Hand-written coverage, honest:
+      200 roots, every starter/expanded
+      keyword root plus all twenty hinge
+      concepts in both testaments
+    - Traced-only words and names carry
+      no line; absence means not
+      hand-written, never generated
+    - Order: Plain sense, everyday line,
+      Listen/First pills, Root drawer
+    Download All unchanged, 217 files, about
+    92 MB. Cache v321.

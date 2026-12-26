@@ -5578,3 +5578,11 @@ select:focus-visible,textarea:focus-visible,
 @media print{
   .morph-nav{display:none !important}
 }
+
+/* Everyday life v321: labeled editorial line
+   beneath Plain sense, Guided only. */
+.everyday-life{margin:8px 0 2px; line-height:1.55;
+  border-left:4px solid var(--accent); padding:2px 0 2px 10px}
+.everyday-life strong{color:var(--accent)}
+.everyday-tag{display:block; font-size:.82em;
+  color:var(--muted); margin-top:2px}

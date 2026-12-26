@@ -1,3 +1,4 @@
+/* Everyday life v321 (Joshua Dec 26, 2026 1:29 PM proposal): Guided only, one hand-written labeled editorial sentence beneath Plain sense, before Root/Strong's/Gesenius; 200 roots = every starter/expanded keyword root + all 20 hinge concepts both testaments; traced-only words and names carry none, never generated. Cache v321. */
 /* Install ease v317 (Joshua Dec 26, 2026 ~11:44 AM: not all people know how to navigate Chrome and Safari): Install pill Read/Settings/Guide/first-visit note; detects prompt/device/in-app browser; one-tap native install or plain numbered steps popup; Not now dismisses for good, popup close rests seven days; installed/Trail-focus never see it. Cache v317. */
 /* Guide bar off v316 (Joshua Dec 26, 2026 ~3:08 AM: Guide bar can go off): tab Guide dock pills removed from Study/Search/Journal; top Guide opens full Guide direct; Settings Guide seed popup stands. Cache v317. */
 /* Journal process v315 (Joshua screenshot Dec 26, 2026 ~3:07 AM: cluttered, Save hidden): Journal reorganized as natural steps — 1 Choose (Note/Check-in separate pills), 2 Write (prompt, starters, note box), 3 Add (@verse, + Current Verse, Speak one pill row), 4 Save (sticky dock in keyboard range, always visible). Guide bar off v316, never covering Save. Past entries below. Cache v315. */
@@ -15190,7 +15191,8 @@ function buildGlanceActions() {
      Plain sense traced/Kid, the honest line
      untraced. Listen and First mention stand
      as centered pills in one row (v204). */
-  const anchor = glance.querySelector(".plain-sense") ||
+  const anchor = glance.querySelector(".everyday-life") ||
+    glance.querySelector(".plain-sense") ||
     glance.querySelector(".meaning");
   if (anchor) anchor.after(wrap);
   else glance.appendChild(wrap);
@@ -16822,6 +16824,222 @@ const PLAIN_SENSE_OVERRIDES = {
     "\u201CBurnings of water\u201D is the traditional " +
     "gloss; name derivations are often uncertain."
 };
+/* In everyday life (v321): hand-written Radar
+   editorial guidance, one sentence, Guided only.
+   Coverage is the hand layer honestly: every
+   starter/expanded keyword root plus every hinge
+   concept number (200 roots). Traced-only words
+   and names carry no line — absence means not
+   hand-written, never a generated guess. The
+   label and tag stand at point of use so it
+   never blurs with exact BSB text. */
+const EVERYDAY_LIFE = {
+  H7307: "Breath and wind language points to life and movement you cannot hold, like air filling a room when a window opens.",
+  H8414: "An unordered, empty space, like a new apartment before furniture, routines, and shared rhythms give it shape.",
+  H922: "Emptiness that feels unfinished, like a calendar week with no plans, people, or purpose yet filling the hours.",
+  H8415: "Deep waters beyond easy control, like grief or uncertainty that feels larger than the plans made to manage it.",
+  H7363: "Close, watchful care over someone vulnerable, like a parent hovering nearby while a child learns to ride a bike.",
+  H5301: "Life given up close and personally, like resuscitation breath or the first cry that changes a delivery room.",
+  H7225: "The first and chief part of something, like the opening decision that quietly sets the direction for a household.",
+  H1254: "Making something genuinely new, not just rearranging what was already on the table at work or home.",
+  H8064: "The sky overhead that frames daily life, weather, seasons, and the sense that home sits under something larger.",
+  H776: "Land underfoot where people live, work, plant, and build, from a backyard garden to the town they call home.",
+  H216: "Light that makes things visible and workable, like morning sun revealing the road, the room, and the next step.",
+  H2822: "Darkness where sight and certainty shrink, like a power outage at night when familiar rooms feel unfamiliar.",
+  H2896: "Good as fitting and pleasant, like a meal, tool, or friendship that works the way it was meant to.",
+  H7451: "Bad or harmful in real effect, like a choice at work that leaves people worse off than before.",
+  H3117: "A day or stretch of time with its own work, limits, and ending, like one shift or one season.",
+  H3915: "Night as the time for rest and waiting, when unfinished work sits until morning and worry feels louder.",
+  H6754: "An image that represents someone, shaping how people treat the person standing in front of them at home.",
+  H1823: "Resemblance you can recognize, like a child carrying a parent's expression, habits, or way of handling trouble.",
+  H120: "A human being tied to the ground, dependent on food, rest, and other people rather than self-sufficient.",
+  H802: "A woman or wife as a full person in the household, with her own work, words, and standing.",
+  H2416: "Life as living and active, seen in breathing, eating, working, and showing up for family another day.",
+  H5397: "Breath as the small, constant sign of life, noticeable when running, resting, or sitting beside someone ill.",
+  H5315: "The whole living self, body and inner life together, like hunger, grief, and relief all felt in one person.",
+  H1588: "An enclosed garden needing tending, like a yard or shared project that thrives only with regular care.",
+  H6086: "A tree or its wood, giving shade, fruit, or material for building something useful around the house.",
+  H6529: "Fruit or offspring as visible result, like produce from a garden or children carrying a family's future.",
+  H5828: "Help that strengthens rather than replaces, like a spouse or coworker carrying the part one person cannot.",
+  H6083: "Dust and dry earth underfoot, a plain reminder of fragility when cleaning, sweeping, or working outside.",
+  H5175: "A serpent as a real creature in the scene, noticed the way people watch a snake near a path.",
+  H2233: "Seed that carries future growth or descendants, like savings, teaching, or planting done long before results appear.",
+  H779: "Cursing as words that call down harm, the opposite of speaking well of someone at the table.",
+  H127: "Ground or soil people depend on for food and footing, from garden dirt to the place of daily work.",
+  H2403: "Sin as wrongdoing that damages trust, like lying to family or taking money that was not yours.",
+  H251: "A brother or close kinsman, someone bound by family loyalty even when friendship at home gets strained.",
+  H1818: "Blood as life itself in the body, treated seriously in injury, childbirth, and caring for someone hurt.",
+  H4503: "An offering or gift brought to honor someone, like food or money set aside rather than kept.",
+  H5930: "A burnt offering wholly given up, like time or resources surrendered completely instead of partly held back.",
+  H1980: "Walking as steady daily conduct, the route someone actually takes through work, home, and hard conversations.",
+  H8435: "Generations as a family line unfolding over time, like grandparents' stories shaping grandchildren they may never meet.",
+  H2580: "Favor or grace shown freely, like kindness from an employer or neighbor that was not earned or owed.",
+  H6662: "A righteous person whose conduct is right toward others, fair in money, honest in words, steady at home.",
+  H6666: "Righteousness as rightness in practice, like paying fairly, telling truth, and repairing harm instead of excusing it.",
+  H8392: "An ark or chest built to preserve life through danger, like careful preparation before a storm hits home.",
+  H3999: "A flood that overwhelms normal boundaries, like water, debt, or trouble rising faster than a household can manage.",
+  H4325: "Water for drinking, washing, and growing food, noticed most when the tap, rain, or well runs dry.",
+  H1285: "A binding promise kept over time, like a marriage vow or agreement honored when feelings and convenience change.",
+  H226: "A sign or mark that points beyond itself, like a wedding ring or note left where family will see it.",
+  H7198: "A bow set in the clouds after rain, a visible reminder noticed while driving home or standing outside.",
+  H2142: "Remembering as calling someone or something to mind and acting, like keeping a promise to a friend.",
+  H8034: "A name carrying identity and reputation, built or damaged by how someone treats people over years.",
+  H8193: "Language and speech that connect or divide people, heard in accents, word choices, and everyday conversation.",
+  H6327: "Scattering feels like family and friends spread across towns after a move, still connected but no longer gathered in one place.",
+  H1471: "A nation is like the wider community beyond your street, with shared language, customs, and stories shaping daily life.",
+  H5971: "A people can feel like relatives and neighbors who know each other's names, histories, and responsibilities.",
+  H1293: "A blessing can look like an unexpected kindness at the table that leaves a household steadier than before.",
+  H1288: "To bless someone is to speak good over them and act in ways that help them flourish.",
+  H4196: "An altar marks a set-apart place, much like a quiet corner at home reserved for prayer and reflection.",
+  H7121: "Being called by name at work or home can carry both recognition and a task to answer.",
+  H539: "Trust looks like leaning on a friend's proven word when the outcome is not yet visible.",
+  H4397: "A messenger is like the person who brings important news to your door and waits for your response.",
+  H4135: "This covenant sign was a personal, lasting reminder of belonging and promise, worn in the body itself.",
+  H2617: "Loyal, covenant commitment that keeps showing up when it is inconvenient, like care through a long illness.",
+  H3372: "Reverence feels like standing quietly before something vast, aware of your smallness without needing to run away.",
+  H5030: "A prophet's role resembles a trusted voice at a family meeting naming a hard truth others avoid.",
+  H2472: "A dream can linger at breakfast, coloring the morning even when its meaning remains unclear.",
+  H875: "A well is like a shared water source in a dry neighborhood, where daily needs bring people together.",
+  H1062: "A birthright resembles an inherited family responsibility, carrying both privilege and duty toward younger siblings.",
+  H1060: "The firstborn often carries early expectations at home, learning responsibility while younger children are still small.",
+  H5551: "A ladder connects ground to height, like steps between a basement workshop and the living room above.",
+  H1004: "A household is more than walls; it is the people sharing meals, bills, chores, and care under one roof.",
+  H5088: "A vow is a promise spoken seriously, like committing to repay a debt on a set date.",
+  H4643: "Setting aside a tenth is like budgeting one part of every paycheck before spending the rest.",
+  H4428: "A king's decisions resemble a mayor's or manager's choices that ripple through many households at once.",
+  H7458: "Famine feels like empty shelves and rising prices stretching a family's food budget week after week.",
+  H1250: "Grain is basic provision, like flour and rice stored in the pantry for ordinary meals ahead.",
+  H3899: "Bread stands for daily food, the simple meal shared after work when everyone is hungry.",
+  H5470: "Prison means confinement and waiting, like being shut away from family while life continues outside.",
+  H3701: "Silver functioned as money, much like cash kept aside for rent, repairs, or helping a neighbor.",
+  H1058: "Weeping is grief made visible, like tears at a kitchen table after hearing painful news.",
+  H7626: "A staff can signal authority or support, like a walking stick that also marks who leads the group.",
+  H738: "A lion suggests strength and danger, like a powerful presence others approach with respect and caution.",
+  H7621: "An oath is a binding promise, like signing your name to an agreement others can rely on.",
+  H7650: "Swearing an oath is speaking a commitment publicly, so your words carry weight beyond private intention.",
+  H6106: "Bones give the body structure, like the frame of a house holding everything else in place.",
+  H1320: "Flesh points to bodily life, with its hunger, tiredness, warmth, and need for rest each day.",
+  H727: "A chest or coffin holds what remains precious, like a keepsake box a family guards through a move.",
+  H3820: "The heart includes thoughts and choices, like the inner conversation shaping what you say at home.",
+  H6963: "A voice carries identity, like recognizing a loved one calling from another room before seeing them.",
+  H1697: "A spoken word becomes a real matter, like a promise at work that others plan around.",
+  H157: "Love shows in steady attention, like remembering a friend's need and quietly meeting it over time.",
+  H5650: "A servant's work resembles caring for another household's needs while depending on that household for provision.",
+  H8198: "A maidservant's daily labor might resemble housekeeping and childcare done inside someone else's home.",
+  H1121: "A son or child carries family hopes, like a young person learning a trade beside a parent.",
+  H1: "A father or ancestor shapes the household story, like a grandfather whose habits still influence family meals.",
+  H517: "A mother often anchors daily care, like the person who notices hunger, illness, and worry first.",
+  H168: "A tent is temporary shelter, like a campsite home that can be packed and moved when needed.",
+  H5892: "A city gathers many households together, with markets, work, noise, and neighbors sharing the same streets.",
+  H784: "Fire can warm a home or destroy it, like a stove that demands attention while cooking dinner.",
+  H2022: "A mountain rises above daily paths, like a hill outside town that changes weather and view.",
+  H5104: "A river brings water through dry land, like a stream sustaining gardens, animals, and nearby homes.",
+  H3220: "The sea feels vast and unpredictable, like deep water that feeds families yet commands careful respect.",
+  H6629: "A flock needs daily tending, like a group of dependents relying on one person for food and safety.",
+  H3532: "A flock is like the small group at home or work who need watching over, feeding, and gathering when someone drifts.",
+  H3548: "A priest served at the altar and carried the people's offerings and prayers, a trusted go-between in worship.",
+  H6944: "Something holy is set apart for a special purpose, like the good dishes kept separate or time protected from ordinary use.",
+  H5337: "Rescue looks like pulling a child back from traffic or stepping in quickly when a friend is in real danger.",
+  H7812: "Worship can look like bowing your head in quiet thanks at the table, honoring God before asking for anything.",
+  H7462: "A shepherd notices the one missing sheep, much like a parent checking bedrooms at night to see everyone is safe.",
+  H5713: "Testimonies are like kept family stories or notes in a drawer that remind you how someone has proven faithful before.",
+  H2708: "Statutes are set boundaries, like house rules posted on the fridge that keep daily life ordered and fair for everyone.",
+  H6490: "Precepts are appointed instructions to carry with you, like a careful checklist a mentor leaves before you start a job.",
+  H4687: "Commandments show love in action at home, like keeping promises, telling truth, and treating parents and neighbors with steady respect.",
+  H4941: "Ordinances point to right order, like a fair referee's ruling that settles a dispute and lets neighbors live in peace.",
+  H565: "A promise is a word you lean on while waiting, like a parent's assurance that help is coming after work.",
+  H2421: "To revive is like fresh water and rest after exhaustion, when strength and hope return for ordinary tasks again.",
+  H2451: "Wisdom shows in pausing before spending, speaking, or deciding, choosing the skillful path that protects home and friendships long term.",
+  H998: "Understanding is seeing how things truly stand, like listening long enough to know why a friend went quiet at dinner.",
+  H982: "Trust feels like resting your weight on a sturdy chair, confident it will hold without checking every leg again.",
+  H3374: "Reverent fear is quiet awe, like standing speechless under a vast night sky and knowing you are small.",
+  H5771: "Iniquity is wrong bent inward, like a hidden habit or grudge quietly twisting choices at home before anyone else sees.",
+  H6588: "Transgression is crossing a known line, like breaking a clear house boundary after agreeing it was there for everyone's good.",
+  H2490: "Being pierced is a wound that goes deep, like harsh words in a close friendship that leave pain long afterward.",
+  H1792: "Crushed describes being pressed down by grief or pressure, like carrying heavy bills and bad news in the same week.",
+  H4341: "Sorrows are pains carried through ordinary days, like grief at the kitchen table while everyone still needs breakfast made.",
+  H3722: "Atonement is guilt covered so a relationship can stand again, like a debt fully paid by another on your behalf.",
+  H530: "Faithfulness is holding fast over time, like showing up for family, work, and promises on hard days as well as easy ones.",
+  H5162: "Repenting looks like turning the car around after realizing the road is wrong, sorry for the miles already wasted.",
+  H1353: "Redemption is buying back what was lost, like paying to recover a pawned family heirloom and bringing it home again.",
+  H4438: "A kingdom is a realm under a king's rule, like a household shaped daily by whose word carries final authority.",
+  H3519: "Glory carries weight and honor, like a respected elder entering a room and everyone quietly making space to listen.",
+  H571: "Truth is firm and reliable, like a friend whose word holds steady when money is tight or plans change suddenly.",
+  H8451: "Law here is instruction for living, like a trusted teacher's directions that guide daily choices rather than merely punish mistakes.",
+  H2077: "Sacrifice is giving up something costly, like skipping a purchase you wanted so a child or neighbor has what they need.",
+  H2898: "Goodness shows as bounty shared at the table, like extra food, kindness, and help arriving through ordinary days.",
+  H5769: "Forever stretches beyond sight, like looking down a road that keeps going past every hill you can see.",
+  H7971: "Being sent means going with a purpose for another, like carrying a message across town because someone trusted you.",
+  H1870: "A way is both road and manner of life, like the daily route and habits that shape where you end up.",
+  G3056: "A word can carry a whole message, like one honest sentence at home that explains, comforts, and settles confusion.",
+  G5457: "Light helps you see the next step, like a lamp in a dark hallway when you get up at night.",
+  G2222: "Life here is more than getting through the day, like health, breath, and time with family received as gift.",
+  G5485: "Grace is favor freely given, like help with rent or forgiveness offered before you could earn or repay it.",
+  G225: "Truth is reality as it truly is, like finally hearing the full story and no longer guessing in the dark.",
+  G4100: "Believing is entrusting yourself to someone, like handing a trusted friend your house key while you are away.",
+  G4102: "Faith rests on what is true while waiting, like planting seeds and tending soil before any sprout appears.",
+  G1391: "Glory is honor made visible, like sunrise filling a room and changing how everything in it looks.",
+  G4561: "Flesh can mean the body itself or old habits pulling against better intentions during a tired, stressful day at home.",
+  G2889: "The world can mean people everywhere or the surrounding system of pressures, values, and voices competing for attention daily.",
+  G1080: "Being born is a beginning no one gives himself, like a newborn entering family life entirely dependent on others.",
+  G932: "Kingdom means reign as much as place, like a home where a ruler's character shapes meals, money, and mercy.",
+  G166: "Eternal lasts without end, unlike a paycheck, season, or visit that soon runs out and must be renewed.",
+  G622: "To perish is to be lost or ruined, like food spoiling, a sheep wandering off, or plans collapsing completely.",
+  G2631: "Condemnation is a sentence hanging over someone, like a court verdict or constant shame that follows them into every room.",
+  G5206: "Sonship means a secure place in the family, like an adopted child who now belongs at the table by name.",
+  G1793: "It resembles a trusted friend speaking up for someone in a meeting when that person has no words left.",
+  G4727: "It sounds like sighing at the kitchen table after a long, heavy day when words feel too small.",
+  G1680: "It feels like planting seeds in cold soil and trusting spring will come before anything green appears.",
+  G1344: "It is like a judge clearing a name in court so the person can walk out without the charge hanging over them.",
+  G5245: "It pictures coming through a hard season not merely surviving it, but finding strength and love still standing afterward.",
+  G26: "It shows up as making soup for a sick neighbor and checking in again the next day.",
+  G3114: "It looks like staying calm while a child ties shoes slowly when everyone is already running late.",
+  G5541: "It sounds like a gentle tone with a tired cashier instead of adding pressure to a hard shift.",
+  G4394: "It resembles speaking a timely, truthful word at work that names what is happening and what may follow.",
+  G1108: "It is like knowing every fact about a friend yet still needing love to use that knowledge well.",
+  G2072: "It is like seeing a loved face through foggy bathroom glass, recognizable but not yet clear or close.",
+  G5287: "It feels like a firm floor underfoot in a dark hallway, giving confidence before the lights come on.",
+  G1650: "It resembles evidence on a table that settles a question even before every detail can be seen.",
+  G1860: "It is like a signed note from a trusted friend that steadies waiting long before the day arrives.",
+  G3927: "It feels like living in a rented room in a new town, present there but not yet fully home.",
+  G3408: "It resembles payday after honest work, where effort is recognized with something tangible in hand.",
+  G2537: "It is more than a fresh coat of paint; it is a repaired home made truly different inside.",
+  G3565: "It pictures wedding-day preparation, with care, joy, and anticipation before two people begin life together.",
+  G1144: "It is the quiet moment when someone close gently wipes a child's cheek after a long cry.",
+  G2652: "It resembles a heavy shadow over a house that everyone longs to see lifted for good.",
+  G3586: "It brings to mind shade in summer, fruit in season, and wood that can shelter or warm a home.",
+  G4215: "It is like clear water moving past a town, bringing refreshment wherever its banks are reached.",
+  G2362: "It resembles the seat where decisions are made and authority is exercised over a whole household or nation.",
+  G40: "It is like setting aside the best dishes for an honored guest, treating them as special, not ordinary.",
+  G5035: "It feels like hearing a loved one's key in the door after waiting through a long evening.",
+  G1242: "It resembles marriage vows or a signed agreement that binds people to keep their word over time.",
+  G1343: "It looks like honest weights at the market and fair dealing with neighbors, day after ordinary day.",
+  G3341: "It is like realizing a wrong road, turning the car around, and heading home by a different way.",
+  G629: "It resembles paying off someone's debt at the counter so they can leave free of what bound them.",
+  G38: "It is like setting a tool apart for one good purpose and keeping it clean for that work.",
+  G1347: "It resembles a courtroom verdict of acquittal, where the record is cleared and the person stands accepted.",
+  G386: "It pictures someone thought gone standing up again, alive and present with loved ones once more.",
+  G266: "It is like aiming at a target and missing, with the miss affecting more than the archer alone.",
+  G2378: "It resembles giving up time, money, or comfort at home so someone else can truly live well.",
+  G2129: "It sounds like a kind, true word spoken over a child before school that stays with them all day.",
+  G42: "It shows in clean speech, honest money, and gentle conduct when nobody at work is watching closely.",
+  G2434: "It resembles a debt being settled between estranged friends so they can sit at the same table again.",
+  G2818: "It is like a child receiving the family house keys, not by wages, but because they belong.",
+  G2288: "It is the empty chair at the table that reminds a family how deeply a life mattered.",
+  G1515: "It feels like a quiet house after an argument ends, with everyone able to rest and breathe again.",
+  G5479: "It sounds like laughter in the kitchen over simple food shared with people who love each other.",
+  G2433: "It pictures a covering placed over a stain so guests can draw near without shame at the door.",
+  H6942: "It is like reserving one room in a house for prayer, keeping it set apart from daily clutter.",
+  H6663: "It resembles being welcomed back into right standing with family after a matter has been fully settled.",
+  G1656: "It looks like bringing groceries to a struggling neighbor without keeping score or expecting quick repayment.",
+  G4151: "It is like breath in lungs and wind through trees, unseen itself yet moving life all around.",
+  G3551: "It resembles household instructions that teach children how to live safely, fairly, and well together."
+};
+function everydayLifeText(strongs) {
+  const nums = String(strongs || "").match(/[HG]\d+/g) || [];
+  for (const n of nums) if (EVERYDAY_LIFE[n]) return EVERYDAY_LIFE[n];
+  return "";
+}
 function plainSenseText(meaning, forms, strongs) {
   const num = (String(strongs || "").match(/[HG]\d+/) || [])[0];
   if (num && PLAIN_SENSE_OVERRIDES[num]) return PLAIN_SENSE_OVERRIDES[num];
@@ -17316,7 +17534,11 @@ const PANEL_EXPLAINERS = {
     light: "Plain sense: the meaning in everyday " +
       "English, written for this app from the " +
       "dictionary meaning — a summary to start from, " +
-      "never Scripture. The exact dictionary wording waits in " +
+      "never Scripture. Where a hand-written " +
+      "\u201cIn everyday life\u201d line stands beneath it, that " +
+      "is Radar editorial guidance in modern terms, " +
+      "labeled as such; traced-only words carry none. " +
+      "The exact dictionary wording waits in " +
       "the Root popup (Original word — Root & Lexicon), labeled with its year.",
     heavy: "Plain sense: original summary wording, " +
       "1-2 sentences, generated from the Strong's " +
@@ -18999,6 +19221,24 @@ function appendMeaningBlock(parent, opts) {
      the word header card when one stands; the
      drawer below stays folded as before. */
   (opts.glanceHost || parent).append(labelRow, plain);
+  /* Everyday life v321: Guided only, directly
+     beneath Plain sense and before the Root
+     drawer (Strong's/Gesenius wait inside it).
+     Listen/First pills anchor after this line. */
+  if (!opts.kid && diveMode === "light") {
+    const everyday = everydayLifeText(opts.strongs);
+    if (everyday) {
+      const p = document.createElement("p");
+      p.className = "everyday-life";
+      const lead = document.createElement("strong");
+      lead.textContent = "In everyday life: ";
+      const tag = document.createElement("span");
+      tag.className = "everyday-tag";
+      tag.textContent = "Radar editorial guidance \u2014 not Scripture.";
+      p.append(lead, document.createTextNode(everyday + " "), tag);
+      (opts.glanceHost || parent).appendChild(p);
+    }
+  }
   if (opts.kid) return; /* Kid: no drawers, no gloss wall */
   if (opts.sheet) {
     /* Two drawers v42 (sheet), natural order v309.
@@ -26819,7 +27059,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v320";
+const OFFLINE_CACHE = "radar-reference-completion-v321";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
