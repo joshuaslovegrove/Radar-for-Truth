@@ -1012,7 +1012,7 @@ check("v277 Gesenius edition labels",
   idxHtml.includes("5,252 short") &&
   idxHtml.includes("217 extracts from the 1857 text") &&
   idxHtml.includes("940 of the 5,469") &&
-  idxHtml.includes("Radar for Truth — v279") &&
+  idxHtml.includes("Radar for Truth — v280") &&
   attribution.includes("5,252 short") &&
   attribution.includes("217 extracts are from the 1857 text") &&
   attribution.includes("exact\n  substrings of that dataset's articles") &&
@@ -1021,16 +1021,16 @@ check("v277 Gesenius edition labels",
   readme.includes("2026-12-26T05:05:05Z") &&
   readme.includes(
     "2ac3af1de52d4e68261cba91d85c320b7eadc6560e830d99e591767b8ff5ca96") &&
-  offlineCache === "radar-reference-completion-v279" &&
+  offlineCache === "radar-reference-completion-v280" &&
   swCache === offlineCache,
   "5,252 extracts labeled 1847, 217 labeled 1857 " +
   "with dataset exact-substring basis; Sources " +
-  "940 corrected; cache v279 aligned app/sw");
+  "940 corrected; cache v280 aligned app/sw");
 
-/* v278/v279: 1847 not-collated parallel note +
+/* v278/v279/v280: 1847 not-collated parallel note +
    absence-claim scan. Example copy asserting an
-   absence for a specific word/number rots as
-   coverage improves (H2617, v277). Scanned
+   absence for a specific word, verse, or number
+   rots as coverage improves (H2617, v277). Scanned
    surfaces, named so scope is auditable from
    output alone: walk definitions (WALK_DEFS),
    panel explainers (PANEL_EXPLAINERS), and Guide
@@ -1043,7 +1043,21 @@ check("v277 Gesenius edition labels",
    here yet" for a named word) are listed too.
    Generic absence teaching (untraced words, no
    story in Kid mode) carries no specific number
-   and stays clean by design. */
+   and stays clean by design.
+   v280: the class is word/verse/number, so the
+   scan also flags a named verse or chapter (book
+   chapter:verse, or book chapter) and a curly-
+   quoted English word (house prose quote style;
+   straight quotes in these surfaces are code and
+   markup, and false-positive on attributes) when
+   absence phrasing stands near them. "Near" is
+   ABSENCE_NEAR_CHARS below: absence phrasing
+   within that many characters either side of the
+   named verse/chapter/word. The window is named
+   in the output line because widening or narrowing
+   it changes what EXIT 0 means without changing
+   the label. Synthetic examples are pinned as
+   caught below, so the net is proven. */
 const absenceScanCopy = (() => {
   const a = appJs.indexOf("const WALK_DEFS");
   const b = appJs.indexOf("let walk = null");
@@ -1062,13 +1076,59 @@ const ABSENCE_PATTERNS = [
   /no (lexicon|dictionary) (piece|entry|article|note)[^"<]*\bfor\b/i,
   /(won.t|will not|can.t|cannot) find a (lexicon|dictionary|Gesenius|Thayer|BDB)/i,
 ];
-check("v279 symmetry + absence scan (walk/explainer/Guide)",
+const ABSENCE_NEAR_CHARS = 80;
+const ABSENCE_BOOKS =
+  "Genesis|Exodus|Leviticus|Numbers|Deuteronomy|" +
+  "Joshua|Judges|Ruth|1 Samuel|2 Samuel|1 Kings|" +
+  "2 Kings|1 Chronicles|2 Chronicles|Ezra|Nehemiah|" +
+  "Esther|Job|Psalms?|Proverbs|Ecclesiastes|" +
+  "Song of Solomon|Isaiah|Jeremiah|Lamentations|" +
+  "Ezekiel|Daniel|Hosea|Joel|Amos|Obadiah|Jonah|" +
+  "Micah|Nahum|Habakkuk|Zephaniah|Haggai|Zechariah|" +
+  "Malachi|Matthew|Mark|Luke|John|Acts|Romans|" +
+  "1 Corinthians|2 Corinthians|Galatians|Ephesians|" +
+  "Philippians|Colossians|1 Thessalonians|" +
+  "2 Thessalonians|1 Timothy|2 Timothy|Titus|" +
+  "Philemon|Hebrews|James|1 Peter|2 Peter|1 John|" +
+  "2 John|3 John|Jude|Revelation";
+const ABSENCE_NAMED = new RegExp(
+  "\\b(?:" + ABSENCE_BOOKS + ")\\s+\\d{1,3}" +
+  "(?::\\d{1,3}(?:[-\\u2013]\\d{1,3})?)?\\b" +
+  "|\u201c[A-Za-z][A-Za-z ]{0,30}\u201d", "g");
+const ABSENCE_PHRASE = new RegExp(
+  "(no (story|card|note|deep dive|entry|article|" +
+  "extract|piece|lexicon|dictionary|Treasury|" +
+  "Gesenius|Thayer|BDB)|won.t find|will not find|" +
+  "can.t find|cannot find|not yet|missing|absent|" +
+  "without|isn.t|has no|have no|not traced|" +
+  "untraced|nothing for)", "i");
+function absenceNearNamed(copy) {
+  const hits = [];
+  for (const m of copy.matchAll(ABSENCE_NAMED)) {
+    const ctx = copy.slice(
+      Math.max(0, m.index - ABSENCE_NEAR_CHARS),
+      m.index + m[0].length + ABSENCE_NEAR_CHARS);
+    if (ABSENCE_PHRASE.test(ctx)) hits.push(m[0]);
+  }
+  return hits;
+}
+check("v280 symmetry + absence scan (walk/explainer/Guide; number/verse/word, near=80 chars)",
   appJs.includes("intermediate text was not collated") &&
   idxHtml.includes("parallel limit") &&
   idxHtml.includes("neither side was checked") &&
   attribution.includes("parallel to the 1857 dataset limit") &&
   readme.includes("178ck. Meta symmetry check v278") &&
   readme.includes("179ck. Meta Guide-scope check v279") &&
+  readme.includes("180ck. Meta scan-extend check v280") &&
+  absenceNearNamed(absenceScanCopy).length === 0 &&
+  absenceNearNamed(
+    "There is no story card for Genesis 6 yet.").length === 1 &&
+  absenceNearNamed(
+    "No Treasury note on John 3:16.").length === 1 &&
+  absenceNearNamed(
+    "No deep dive for \u201ccreated\u201d yet.").length === 1 &&
+  absenceNearNamed(
+    "Tap \u201ccreated\u201d in Genesis 1:1 to dig in.").length === 0 &&
   !!gesenius.H2617 && ges1857.has("H2617") &&
   gesChecked.has("H2617") &&
   absenceScanCopy.includes(
@@ -1076,8 +1136,12 @@ check("v279 symmetry + absence scan (walk/explainer/Guide)",
   ABSENCE_PATTERNS.every(p => !p.test(absenceScanCopy)),
   "1847 intermediate text not collated against print, " +
   "parallel to 1857; walk H2617 presence pinned to data; " +
-  "no absence-for-a-specific-number claim in " +
-  "walk/explainer/Guide copy (paraphrase patterns listed)");
+  "no absence-for-a-specific-number/verse/word claim " +
+  "in walk/explainer/Guide copy (paraphrase patterns " +
+  "listed; near = absence phrasing within 80 chars " +
+  "either side of the named verse/chapter/quoted " +
+  "word; synthetic verse/chapter/word examples " +
+  "pinned as caught)");
 
 process.exit(failures ? 1 : 0);
 

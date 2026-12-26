@@ -1,7 +1,8 @@
-/* v279 Meta Guide-scope check (Dec 26, 2026;
-   Joshua, 12:10 AM): absence scan now covers
-   walk/explainer/Guide copy in verify.mjs with
-   paraphrase patterns listed there. Cache v279. */
+/* v280 Meta scan-extend check (Dec 26, 2026;
+   Joshua, 12:11 AM): absence scan in verify.mjs
+   extended to named verse/chapter and curly-quoted
+   English word near absence phrasing (near = 80
+   chars either side). Cache v280. */
 /* v278 Meta symmetry check (Dec 26, 2026;
    Joshua, 12:07 AM): the 5,252 Tregelles 1847
    extracts carry the parallel limit — via the
@@ -25289,7 +25290,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v279";
+const OFFLINE_CACHE = "radar-reference-completion-v280";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

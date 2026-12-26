@@ -4301,3 +4301,23 @@ via OpenBible.info are CC BY 4.0. Full list in
     the original shapes. Generic absence teaching
     with no specific number stays clean by design.
     Download All 199 files, about 61 MB.
+
+180ck. Meta scan-extend check v280 (Dec 26, 2026;
+    Joshua, 12:11 AM): the absence scan keyed only
+    on a Strong's number, leaving named-verse and
+    named-word absence claims outside the net. Scan
+    extended in verify.mjs: a named verse or chapter
+    (book chapter:verse, or book chapter) and a
+    curly-quoted English word (house prose quote
+    style; straight quotes in the scanned surfaces
+    are code/markup) are flagged when absence
+    phrasing stands near them. Near is defined in
+    verify.mjs and named in its output line: within
+    80 characters either side of the named verse,
+    chapter, or quoted word — widening or narrowing
+    that window changes what EXIT 0 means. Synthetic
+    examples (no story card for a named chapter, no
+    Treasury note on a named verse, no deep dive for
+    a quoted word) are pinned as caught, so the net
+    is proven, not just described. Download All
+    199 files, about 61 MB.
