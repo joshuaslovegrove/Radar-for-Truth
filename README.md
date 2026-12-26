@@ -4335,3 +4335,23 @@ via OpenBible.info are CC BY 4.0. Full list in
     away, or in a following sentence referring back
     by pronoun (anaphora), is beyond the window.
     Download All 199 files, about 61 MB.
+
+182ck. Reference completion batch 22 v282 (Dec 26, 2026;
+    Joshua, 12:15 AM: next): Gesenius missing-extracts
+    batch 2 — next 320 matched candidates by occurrence
+    (occ 17 to 6) from the gesenius-hebrew-dictionary
+    dataset (Tregelles 1857 text) checked against BDB
+    senses, Strong's definition, and lemma glosses;
+    299 stand checked (5,768 total, zero unchecked;
+    extracts exact substrings of dataset articles,
+    homograph sections trimmed to the matching sense),
+    21 rejected (H425 H1204 H2324 H3273 H1324 H2011
+    H4490 H1928 H2023 H7219 H7775 H2102 H7340 H7652
+    H4246 H5711 H6969 H7560 H1518 H2083 H2690 —
+    fragment, cross-reference only, wrong homograph).
+    Edition labeled per entry: 5,252 from Tregelles
+    1847, 516 from Tregelles 1857. 2,745 of 8,513
+    Hebrew numbers still have no extract — subset,
+    never claimed complete. Partials audit: every
+    headline count recounts exact from the shards.
+    Download All 199 files, about 61 MB.
