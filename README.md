@@ -4017,3 +4017,24 @@ via OpenBible.info are CC BY 4.0. Full list in
     24, untagged breakdown stated in Sources and
     ATTRIBUTION, some-some typo fixed. Download
     All 199 files, about 61 MB.
+
+170cg. Reference completion batch 15 v266 (Dec 25, 2026;
+    Joshua, 11:27 PM: next): Gesenius checking
+    batch 16, larger — next 440 highest-occurrence
+    unchecked checked against BDB senses, Strong's
+    definition, and lemma glosses; 305 stand checked
+    (2,813 total), 102 corrected trims (exact
+    substrings, homograph leads/tails removed), 33
+    wrong-core pulled (H6551 H6976 H7793 H8246 H8431
+    H1071 H1252 H2497 H2503 H4162 H4244 H4785 H5184
+    H5756 H5763 H5829 H5871 H6698 H7343 H8106 H198
+    H733 H1016 H1046 H1050 H1170 H1172 H1179 H1435
+    H2897 H3065 H3317 H4029); 2,747 remain unchecked,
+    labeled; next H4106. 5,560 extracts stand in all.
+    Partials audit: every headline count recounts
+    exact from the shards, no drift in current-state
+    copy. Kid story shard load fixed: three calls
+    passed verse-match filenames as extra arguments
+    to ensureShardData(file, key) since v257, so the
+    story road threw; calls now pass RADAR_KID_STORIES
+    as the key. Download All 199 files, about 61 MB.

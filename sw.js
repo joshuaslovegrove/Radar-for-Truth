@@ -1,3 +1,4 @@
+/* Reference completion batch 15 v266: Gesenius checking batch 16 (2,813 checked, 2,747 unchecked), partials audit clean, kid story shard load fixed. Download All 199 files, about 61 MB. */
 /* Reference completion batch 14 v265: Gesenius checking batch 15 (2,406 checked, 3,187 unchecked), Acts 19:41 tagged from TAGNT Act.19.41(19.40), partials audit fixes. Download All 199 files, about 61 MB. */
 /* Reference completion batch 13 v264: Gesenius checking batch 14 (2,035 checked, 3,587 unchecked), partials audit fixes, ribbon polish (Acts 19:41 named untagged). Morphology shards from v263 unchanged. Download All 199 files, about 61 MB. */
 /* Reference completion batch 11 v262: Gesenius 1,395 checked, traced 4,512/2,631, coverage 84.2/79.8/80.9, Reference UX Heavy only. Download All 133 files, about 48 MB. */
@@ -724,7 +725,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v265";
+const CACHE = "radar-reference-completion-v266";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
