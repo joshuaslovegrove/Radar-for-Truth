@@ -1,3 +1,4 @@
+/* Reference completion batch 6 v257: verse-match shards, Gesenius 445, Thayer 5,292, traced 3,783/2,020. Download All 133 files, about 48 MB. */
 /* Deep-link landing v191. No new files; 126 stay. */
 /* Deep-link classroom v190. No new files; 126 stay. */
 /* Garden filters v189. No new files; 126 stay. */
@@ -720,7 +721,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v256";
+const CACHE = "radar-reference-completion-v257";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest

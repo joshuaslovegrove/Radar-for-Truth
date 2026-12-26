@@ -22,7 +22,7 @@
   not Scripture text.
 - **Word meanings and roots:** Strong's Hebrew Dictionary (1894)
   and Strong's Greek Dictionary (1890), public domain. The starter
-  layer is hand-traced: 122 entries for Genesis plus 105 expanded
+  layer is hand-traced: 127 entries for Genesis plus 106 expanded
   hand-written entries on anchor chapters and load-bearing words
   across the Bible (v19), with certainty labels
   (text / standard / uncertain) and machine-checked counts.
@@ -135,7 +135,7 @@
   checked in the app (83 corrected in checking: homograph
   leads trimmed or Hebrew reference numbering aligned to
   the BSB; 30 wrong-core/borderline extracts pulled across six
-  batches); the remaining 5,347 labeled unchecked. Thayer's Greek-English Lexicon, Joseph
+  batches); the remaining 5,267 labeled unchecked. Thayer's Greek-English Lexicon, Joseph
   Henry Thayer (1889), public domain; Every Promise edition,
   CC0. Full articles, no cap (v255), keyed by Strong's number:
   5,291 entries stand; 13 entries restored v255 from a
@@ -217,3 +217,5 @@
   keeps its own terms — public domain stays public
   domain, CC BY 4.0 stays CC BY 4.0 — and is not
   relicensed by the MIT file.
+
+- **Verse-match layer (v257):** derived from STEPBible TAHOT/TAGNT alignment (Tyndale House / STEPBible.org, CC BY 4.0) by guarded unique gloss-match — 16,374 rows, labeled verse match only, never a verified trace.

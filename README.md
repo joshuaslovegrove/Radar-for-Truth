@@ -109,8 +109,8 @@ with it will anchor them. Especially in this modern world.
   verse lists, dictionary, Treasury, Reference-mode, and Kid-story
   shards are kept once opened. A book never opened
   needs a connection the first time. The Settings menu
-  carries one "Download All for Offline" button: all 131
-  files (66 books and every layer, about 47 MB) kept in one
+  carries one "Download All for Offline" button: all 133
+  files (66 books and every layer, about 48 MB) kept in one
   tap, with plain progress and a re-check that counts what
   the cache really holds. Download All asks the browser for
   persistent storage so the files are not evicted under
@@ -135,13 +135,13 @@ Library live in the household version.
 2. Deeper: traced roots, name meanings, thread forward — done
    (Dec 23, 2026): 831 traced entries (489 roots, 342 names) under
    Genesis (that day's count; the Bible-wide traced layer now
-   stands at 3,768 OT and 2,012 NT entries, v256); with the Bible-wide traced layer (piece 3) measured
-   coverage is 83.9% of Genesis content words carrying a deep dive,
+   stands at 3,783 OT and 2,020 NT entries, v257); with the Bible-wide traced layer (piece 3) measured
+   coverage is 84.0% of Genesis content words carrying a deep dive,
    the rest labeled not yet traced
 3. All 66 books + search + @ references — done (Dec 23, 2026):
    66 books / 1,189 chapters / 31,102 verses exact BSB, loaded book
    by book; traced layer Bible-wide (Hebrew roots OT, Greek roots NT,
-   name meanings) covering 79.2% of Old Testament and 79.2% of
+   name meanings) covering 79.2% of Old Testament and 79.4% of
    New Testament content words, the rest labeled not yet traced;
    word/phrase search
    with first mention starred, reference search, @ reference chips.
@@ -3699,3 +3699,28 @@ via OpenBible.info are CC BY 4.0. Full list in
     wording (350 lemma numbers have none), stale
     traced/coverage counts. Download All 131 files,
     about 47 MB.
+170bv. Reference completion batch 6 v257 (Dec 25, 2026;
+    Joshua, 10:06 PM: next): verse-match shard built —
+    guarded unique gloss-match from STEPBible alignment,
+    16,374 rows covering 17,087 untraced tokens, labeled
+    "Verse match — not traced" in the untraced panel,
+    never traced, no meaning claimed, Kid mode never
+    loads it, coverage/underlines/seeds unchanged;
+    guard words let/like/one and stop words excluded.
+    Gesenius checking batch 7: next 80 highest-occurrence
+    unchecked — 62 stand checked (445 total), 12 corrected
+    trims, 6 wrong-core pulled (H7489 H4422 H2491 H3925
+    H3885 H6311); 5,267 remain unchecked, labeled; next
+    H5641. Not-yet one-notch tier continued, no gate
+    lowered: 23 new entries + 35 forms completed,
+    verse-alignment verified; traced layer 3,783 OT /
+    2,020 NT; coverage Genesis 84.0%, OT 79.2%, NT 79.4%;
+    u>=3 pool at these gates exhausted (u=2 reserve
+    named, not folded in silently). Thayer G52 agnoia
+    restored by split from G51, verified exact — 5,292
+    entries stand; 18 Strong's-G numbers have no Thayer
+    article, honest absence. Partials audit fixes:
+    Download All button 25 MB strings, stale version
+    line, Sources merge artifacts, ATTRIBUTION starter
+    counts (127+106), untagged (25) vs blank (16) split.
+    Download All 133 files, about 48 MB.
