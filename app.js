@@ -1,4 +1,4 @@
-/* Mission + why BSB v337 (Joshua Dec 26, 2026 4:15 PM): stated mission card atop Guide, Mission & why the BSB seed first with 3 answers, chips + search land exact. BSB untouched. Cache v337. */
+/* First-timer landing v338 (Joshua Dec 26, 2026 4:26 PM: "When a first timer land on app I want it to open to Matthew 6:33"): brand-new readers (no saved radar.* state) open at Matthew 6:33 highlighted, first-chapter lesson taps "kingdom" there; returning saved place and deep links unchanged. BSB untouched. Cache v338. */
 /* Tier-label naming v336 (Joshua Dec 26, 2026 4:00 PM, Meta ledger naming risk): every user-visible Download All mention now carries its tier — Core Bible & Guided (about 11 MB) or Full Reference Library — Download All (about 92 MB) — button resets, status lines, Guide, meta descriptions, README current sections. Historical changelog entries keep shipped wording. BSB untouched. Cache v336. */
 /* Vivid + useful v334 (Joshua Dec 26, 2026 3:44 PM Gemini audit spec): Concrete picture card in Root for Kid/Guided concrete objects, trades, customs — hand table by Strong's number, verified physical meanings only, labeled Radar background note not Scripture, debated roots never pictured; Who & Where instant name/place card at the top of the Word Panel from exact Easton/Smith headwords (ISBE where its shard already stands loaded), source/year labeled, full-entry pill, untraced names included, no entry = no card; Right now life-moment chips atop Topics (Anxious, Grieving, Need Wisdom, Forgiving, Tempted, Grateful, Tired) opening a focused Radar selection exact-BSB card, 2-3 anchor verses, one traced word to dig, Write in Journal; Show surrounding paragraph toggle on Search results, Topics and Doctrine verse cards, and verse peeks (before/after exact BSB, chapter edges named). BSB untouched. Cache v334. */
 /* Doc sync + storage resilience v333 (Joshua Dec 26, 2026 2:52 PM Gemini audit spec): Guide copy synced to current depth pill, one-row footer, Core ~11 MB / Full ~92 MB tiers; every localStorage write through safeLocalSet catching quota/private-mode refusal, calm notice with direct Export (.json) carrying the unsaved words; offline cache check one keys() pass resolving promptly to exact tier. No new UI clutter. BSB untouched. Cache v333. */
@@ -4490,6 +4490,20 @@ const savedVerse = Number(place.verse);
 let anchorVerse = isFinite(savedVerse) && savedVerse >= 1
   ? Math.floor(savedVerse) : 1;
 let highlight = null; /* {from, to} verse range in current chapter */
+/* First-timer landing v338: no saved state at all
+   means a first timer — open at Matthew 6:33,
+   highlighted (Kingdom first). A saved place wins
+   for returning readers; a deep link overrides
+   below in applyDeepLinkBoot. */
+const firstTimerLanding = !hadSavedState &&
+  !(typeof place.book === "string" && place.book);
+if (firstTimerLanding) {
+  const mi = BOOKMETA.findIndex(b => b.name === "Matthew");
+  if (mi >= 0) {
+    bookIdx = mi; chapter = 6; anchorVerse = 33;
+    highlight = { from: 33, to: 33 };
+  }
+}
 /* Default text v101 (Joshua, Dec 24 2026, 3:48 PM:
    "Probably want the text size to smallest by
    default"). New readers start at the smallest step
@@ -4810,9 +4824,9 @@ function firstChapterText() {
   const kid = diveMode === "kid";
   if (firstChapterDoneShowing) {
     return kid
-      ? "Done \u2713 You saved \u201ccreated.\u201d Find it in " +
+      ? "Done \u2713 You saved \u201ckingdom.\u201d Find it in " +
         "Saved words on Study."
-      : "Done \u2713 You saved \u201ccreated.\u201d It now stands " +
+      : "Done \u2713 You saved \u201ckingdom.\u201d It now stands " +
         "in Saved words \u2014 your garden \u2014 on Study. " +
         "Everything else in Radar will introduce " +
         "itself when you need it.";
@@ -4820,9 +4834,9 @@ function firstChapterText() {
   if (!firstChapterActive()) return "";
   if (firstChapter.step === 1) {
     return kid
-      ? "Step 1 of 3 \u2014 Tap \u201ccreated\u201d in Genesis 1:1."
+      ? "Step 1 of 3 \u2014 Tap \u201ckingdom\u201d in Matthew 6:33."
       : "Step 1 of 3 \u2014 Your first chapter: tap " +
-        "\u201ccreated\u201d in Genesis 1:1. Every word opens " +
+        "\u201ckingdom\u201d in Matthew 6:33. Every word opens " +
         "like this.";
   }
   if (firstChapter.step === 2) {
@@ -4852,11 +4866,12 @@ function paintFirstChapter() {
   els.firstChapterText.textContent = firstChapterText();
   const offPlace = firstChapterActive() &&
     firstChapter.step === 1 &&
-    (bookIdx !== 0 || chapter !== 1);
+    (BOOKMETA[bookIdx].name !== "Matthew" ||
+      chapter !== 6);
   els.firstChapterAction.textContent =
     firstChapterDoneShowing
       ? "Close \u2014 back to reading"
-      : "Go to Genesis 1:1";
+      : "Go to Matthew 6:33";
   els.firstChapterAction.classList.toggle("hidden",
     !(firstChapterDoneShowing || offPlace));
   els.firstChapterSkip.classList.toggle("hidden",
@@ -4918,7 +4933,7 @@ function startFirstChapter(replay) {
     closePanel(false);
   }
   clearReturn();
-  goTo(0, 1, 1, { highlight: { from: 1, to: 1 } });
+  goTo(BOOKMETA.findIndex(b => b.name === "Matthew"), 6, 33, { highlight: { from: 33, to: 33 } });
   showView("read");
   paintFirstChapter();
   pulseCreated();
@@ -4975,8 +4990,9 @@ function setupFirstChapter() {
     "firstChapterTapWord");
   if (tapChoice) tapChoice.addEventListener("click",
     () => {
-      if (bookIdx !== 0 || chapter !== 1) {
-        goTo(0, 1, 1, { highlight: { from: 1, to: 1 } });
+      if (BOOKMETA[bookIdx].name !== "Matthew" ||
+          chapter !== 6) {
+        goTo(BOOKMETA.findIndex(b => b.name === "Matthew"), 6, 33, { highlight: { from: 33, to: 33 } });
         showView("read");
       }
       paintFirstChapter();
@@ -5003,7 +5019,8 @@ function setupFirstChapter() {
   if (firstChapterActive() && !deepLinkLanding) {
     paintFirstChapter();
     if (firstChapter.step === 1 &&
-        bookIdx === 0 && chapter === 1) {
+        BOOKMETA[bookIdx].name === "Matthew" &&
+        chapter === 6) {
       pulseCreated();
     }
   }
@@ -5041,10 +5058,11 @@ function clearWelcomePulse() {
 function applyWelcomePulse() {
   if (!welcomePulseAt || walk ||
       (hints.read && !firstChapterActive())) return;
-  if (bookIdx !== 0 || chapter !== 1) return;
+  if (BOOKMETA[bookIdx].name !== "Matthew" ||
+      chapter !== 6) return;
   const word = [...els.verses.querySelectorAll(
-    '.verse[data-verse="1"] .word')]
-    .find(el => el.textContent === "created");
+    '.verse[data-verse="33"] .word')]
+    .find(el => el.textContent === "kingdom");
   if (!word || word.classList.contains("welcome-pulse")) return;
   const elapsed = Date.now() - welcomePulseAt;
   if (!reducedMotion() && elapsed < WELCOME_PULSE_MS) {
@@ -5071,7 +5089,8 @@ function pulseCreated() {
   const tryPulse = () => {
     if (!welcomePulseAt || walk ||
       (hints.read && !firstChapterActive())) return;
-    if (bookIdx !== 0 || chapter !== 1) return;
+    if (BOOKMETA[bookIdx].name !== "Matthew" ||
+        chapter !== 6) return;
     applyWelcomePulse();
     const word = els.verses.querySelector(".word.welcome-pulse");
     if (word) {
@@ -5088,14 +5107,15 @@ function pulseCreated() {
 if (els.readWhisperWord) {
   els.readWhisperWord.addEventListener("click", () => {
     if (hints.read || walk) return;
-    if (bookIdx !== 0 || chapter !== 1) {
+    if (BOOKMETA[bookIdx].name !== "Matthew" ||
+        chapter !== 6) {
       /* Exact place kept: Back road names where the
          reader stood and restores scroll too. */
       const saved = { bookIdx, chapter, anchorVerse };
       const label = "your place — " +
         BOOKMETA[saved.bookIdx].name + " " + saved.chapter +
         ":" + saved.anchorVerse;
-      goTo(0, 1, 1, {});
+      goTo(BOOKMETA.findIndex(b => b.name === "Matthew"), 6, 33, { highlight: { from: 33, to: 33 } });
       setReturn(label, withScrollRestore(() => {
         clearWelcomePulse();
         goTo(saved.bookIdx, saved.chapter, saved.anchorVerse, {});
@@ -10059,8 +10079,9 @@ function renderChapter() {
               kidHuntTap(part, v, b)) return;
           /* Welcome pulse v133: tapping "created"
              itself retires the first-time prompt. */
-          if (bookIdx === 0 && chapter === 1 && v === 1 &&
-              part === "created" && !hints.read) {
+          if (BOOKMETA[bookIdx].name === "Matthew" &&
+              chapter === 6 && v === 33 &&
+              part === "kingdom" && !hints.read) {
             clearWelcomePulse();
             dismissHint("read");
           }
@@ -16628,9 +16649,12 @@ function openStudy(node, origin, returnAction, mark) {
     }
   }
   dismissHint("read"); /* tapping a word retires the Read whisper */
-  if (node.type === "entry" && node.id === "created" &&
-      studyOrigin[0] === 0 && studyOrigin[1] === 1 &&
-      studyOrigin[2] === 1) {
+  if (node.type === "entry" &&
+      (node.id === "hand-kingdom-nt" ||
+        node.id === "root-g932") &&
+      BOOKMETA[studyOrigin[0]] &&
+      BOOKMETA[studyOrigin[0]].name === "Matthew" &&
+      studyOrigin[1] === 6 && studyOrigin[2] === 33) {
     firstChapterAdvance(1);
   }
   if (walk && walk.step === 1 && node.type === "entry" &&
@@ -18097,7 +18121,9 @@ function renderPanel() {
           : "Tagged \u2713 \u2014 word already saved.") + tagText;
     }
     flashSaved();
-    if (node.type === "entry" && node.id === "created") {
+    if (node.type === "entry" &&
+        (node.id === "hand-kingdom-nt" ||
+          node.id === "root-g932")) {
       firstChapterAdvance(3);
     }
     if (walk && walk.mode === "light" && walk.step === 4) {
@@ -30278,7 +30304,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v337";
+const OFFLINE_CACHE = "radar-reference-completion-v338";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

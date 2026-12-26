@@ -5854,3 +5854,20 @@ via OpenBible.info are CC BY 4.0. Full list in
       the same mission and why.
     Download All unchanged, 217 files, about
     92 MB. Cache v337.
+
+225cx. First-timer landing v338
+    (Dec 26, 2026; Joshua 4:26 PM:
+    "When a first timer land on app
+    I want it to open to Matthew
+    6:33").
+    Points:
+    - Brand-new readers (no saved
+      state) open at Matthew 6:33,
+      highlighted — Kingdom first.
+    - First-chapter lesson taps
+      "kingdom" there; Guide copy
+      follows.
+    - Returning saved place and
+      deep links unchanged.
+    Download All unchanged, 217 files, about
+    92 MB. Cache v338.
