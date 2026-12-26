@@ -4093,6 +4093,21 @@ via OpenBible.info are CC BY 4.0. Full list in
     Kid/Guided unchanged. Download All 199 files,
     about 61 MB.
 
+171ck. Reference completion batch 19 v271 (Dec 25, 2026;
+    Joshua, 11:45 PM: next): Gesenius checking
+    batch 20, larger — next 600 highest-occurrence
+    unchecked (all occ 1, start H1778 verified)
+    checked against BDB senses, Strong's definition,
+    and lemma glosses; 546 stand checked (4,744
+    total), 73 corrected trims (exact substrings,
+    homograph leads/tails removed), 54 wrong-core
+    pulled (H1795 H1924 H1936 H2044 H2215 H2285 H2321 H2328 H2375 H2430 H2460 H2467 H2480 H2482 H2581 H2593 H2618 H2653 H2743 H2792 H2867 H2875 H3067 H3106 H3475 H3560 H3688 H3741 H3922 H3987 H4006 H4041 H4128 H4189 H4192 H4200 H4235 H4243 H4329 H4558 H4577 H4632 H4755 H4773 H4797 H4811 H4821 H4851 H4913 H4995 H5078 H5084 H5089 H5113);
+    587 remain unchecked, labeled; next H5222.
+    5,331 extracts stand in all. Partials audit:
+    every headline count recounts exact from the
+    shards, no drift in current-state copy.
+    Download All 199 files, about 61 MB.
+
 170ck. Reference completion batch 18 v270 (Dec 25, 2026;
     Joshua, 11:38 PM: next): Gesenius checking
     batch 19, larger — next 560 highest-occurrence
