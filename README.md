@@ -5001,3 +5001,15 @@ via OpenBible.info are CC BY 4.0. Full list in
     so 1/2 Thessalonians never breaks its last
     letter onto a second line. Scripture/source
     text untouched. Cache v306.
+
+207ck. Word Walks reorder v307
+    (Dec 26, 2026; Joshua screenshot ~2:20 AM:
+    reorder). Points: walks stand in fixed
+    order best first to least — Kid, Guided,
+    Reference, then Replay first chapter last.
+    Current mode still stands clear wherever it
+    sits: Start in its name, filled primary
+    pill, and current mode in its status line;
+    other walks name their mode switch before
+    the tap. Scripture/source text untouched.
+    Cache v307.

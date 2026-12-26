@@ -1,3 +1,4 @@
+/* Word Walks reorder v307 (Joshua screenshot Dec 26, 2026 ~2:20 AM: reorder): Kid, Guided, Reference, Replay — best first to least, fixed order every time; current mode still stands clear with Start, filled primary pill, and current mode in its status line. Cache v307. */
 /* Picker testament pills v306 (Joshua screenshots Dec 26, 2026 ~2:14 AM: Old and New Testament become pills): All / Old / New stand as separate rounded pills with gaps, never a joined segmented bar; long book names (1/2 Thessalonians) shrink a step and stay on one line. Cache v306. */
 /* Morphology overlap fix v305 (Joshua screenshot Dec 26, 2026 ~2:10 AM, Luke 1:3): long Greek/Hebrew words shrink a step and wrap inside their ribbon card; no spill over neighbors. Cache v305. */
 /* ISBE fuller + Henry full v304 (Joshua Dec 26, 2026 ~1:46 AM: ISBE fuller openings, Henry full next, pills and points): ISBE openings 600->1,800 chars, 3,050 of 3,992 entries complete, 942 labeled openings; Henry 4,249 full sections in 19 small shards, zero excerpts. Download All 217 files, about 92 MB. Cache v304. */
@@ -8497,25 +8498,26 @@ function paintHelpModes() {
   }
   if (!els.walkChoices) return;
   els.walkChoices.innerHTML = "";
-  /* Current mode first, filled Start primary; the
-     other walks name their mode switch in the
-     status line before the tap — never a surprise.
+  /* Fixed order, best first to least (v307):
+     Kid, Guided, Reference, then Replay below.
+     Current mode still stands clear wherever it
+     sits: filled Start primary + current mode in
+     its status line; the other walks name their
+     mode switch before the tap — never a surprise.
      Choosing closes the popup first (the shared
      choice road), then the walk starts. */
-  [diveMode, ...["kid", "light", "heavy"]
-    .filter(mode => mode !== diveMode)]
-    .forEach(mode => {
-      const def = WALK_DEFS[mode];
-      const current = mode === diveMode;
-      const state = def.stepsShort +
-        (current ? " \u00b7 current mode"
-          : " \u00b7 switches to " + MODE_LABELS[mode]) +
-        (badges[mode] ? " \u00b7 \u2713 completed" : "");
-      els.walkChoices.appendChild(studyPopupChoice(
-        (current ? "Start " : "") + def.shortName,
-        null, state, () => startWalk(mode), false,
-        current ? { primary: true } : undefined));
-    });
+  ["kid", "light", "heavy"].forEach(mode => {
+    const def = WALK_DEFS[mode];
+    const current = mode === diveMode;
+    const state = def.stepsShort +
+      (current ? " \u00b7 current mode"
+        : " \u00b7 switches to " + MODE_LABELS[mode]) +
+      (badges[mode] ? " \u00b7 \u2713 completed" : "");
+    els.walkChoices.appendChild(studyPopupChoice(
+      (current ? "Start " : "") + def.shortName,
+      null, state, () => startWalk(mode), false,
+      current ? { primary: true } : undefined));
+  });
   els.walkChoices.appendChild(studyPopupChoice(
     "Replay first chapter", null,
     "30 seconds \u00b7 tap a word, save it",
@@ -26203,7 +26205,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v306";
+const OFFLINE_CACHE = "radar-reference-completion-v307";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
