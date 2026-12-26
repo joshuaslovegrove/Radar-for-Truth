@@ -798,6 +798,17 @@ check("Reference completion batch 30",
   "80 rejected; 711 with neither extract; " +
   "Gesenius 7,606 unchanged, 907 without)");
 
+/* Batch 32 v292: Fürst low + root-pointer measure. */
+check("Reference completion batch 32",
+  readme.includes("192ck. Reference completion batch 32 v292") &&
+  appJs.includes("Fürst low-confidence batch") &&
+  readme.includes("611 numbers") &&
+  readme.includes("81 under H1000"),
+  "Fürst low (53 stand, 158 rejected; 296 stand, " +
+  "611 with neither extract; 81 under-H1000 " +
+  "linked scope correction; root-pointer " +
+  "538 target / 94 token evidence)");
+
 /* Batch 31 v291: edition correction + Fürst medium. */
 check("Reference completion batch 31",
   readme.includes("191ck. Reference completion batch 31 v291") &&
@@ -984,13 +995,13 @@ check("Gesenius extracts and checking",
   " unchecked");
 const fuerst = loadShard("fuerst-h.js");
 check("Fürst second-source extracts",
-  Object.keys(fuerst).length === 243 &&
+  Object.keys(fuerst).length === 296 &&
     Object.keys(fuerst).every(n => strongsH[n] &&
       !gesenius[n]) &&
-    907 - Object.keys(fuerst).length === 664,
-  "243 checked Fürst (1867) extracts, disjoint " +
+    907 - Object.keys(fuerst).length === 611,
+  "296 checked Fürst (1867) extracts, disjoint " +
   "from Gesenius, all inside the 907 without " +
-  "one; 664 numbers have neither extract");
+  "one; 611 numbers have neither extract");
 const easton = shardKeys(["easton-ad.js", "easton-ek.js",
   "easton-lr.js", "easton-sz.js"]);
 const smith = shardKeys(["smith-ad.js", "smith-ek.js",
@@ -1108,7 +1119,7 @@ const offlineCache = (appJs.match(
   /const OFFLINE_CACHE = "([^"]+)"/) || [])[1];
 const swCache = (swJs.match(
   /const CACHE = "([^"]+)"/) || [])[1];
-check("v291 Gesenius edition labels (corrected)",
+check("v292 Gesenius edition labels (corrected)",
   ges1857.size === 2354 &&
   gesChecked.size - ges1857.size === 5252 &&
   appJs.includes("GESENIUS_1857") &&
@@ -1122,9 +1133,9 @@ check("v291 Gesenius edition labels (corrected)",
   !appJs.includes("no Gesenius piece for H2617") &&
   idxHtml.includes("5,252 short") &&
   idxHtml.includes("one 1857 text through two labeled") &&
-  idxHtml.includes("243 of those 907") &&
+  idxHtml.includes("296 of those 907") &&
   idxHtml.includes("940 of the 7,606") &&
-  idxHtml.includes("Radar for Truth — v291") &&
+  idxHtml.includes("Radar for Truth — v292") &&
   attribution.includes("5,252 short") &&
   attribution.includes("one 1857 text through two labeled") &&
   attribution.includes("gesenius-tregelles-1857") &&
@@ -1137,12 +1148,12 @@ check("v291 Gesenius edition labels (corrected)",
   readme.includes("2026-12-26T05:05:05Z") &&
   readme.includes(
     "2ac3af1de52d4e68261cba91d85c320b7eadc6560e830d99e591767b8ff5ca96") &&
-  offlineCache === "radar-reference-completion-v291" &&
+  offlineCache === "radar-reference-completion-v292" &&
   swCache === offlineCache,
   "all 7,606 extracts labeled Tregelles 1857 text, " +
   "split by intermediate source (5,252 RBTP, " +
   "2,354 dataset exact-substring basis); Sources " +
-  "940 corrected; cache v291 aligned app/sw");
+  "940 corrected; cache v292 aligned app/sw");
 
 /* v278/v279/v280: 1847 not-collated parallel note +
    absence-claim scan. Example copy asserting an
@@ -1237,7 +1248,7 @@ function absenceNearNamed(copy) {
   }
   return hits;
 }
-check("v291 symmetry + absence scan (walk/explainer/Guide; number/verse/word, near=80 chars)",
+check("v292 symmetry + absence scan (walk/explainer/Guide; number/verse/word, near=80 chars)",
   appJs.includes("intermediate text was not collated") &&
   idxHtml.includes("parallel limit") &&
   idxHtml.includes("neither side was checked") &&

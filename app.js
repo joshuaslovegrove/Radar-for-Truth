@@ -1,3 +1,25 @@
+/* Reference completion batch 32 v292 (Dec 26, 2026;
+   Joshua: next): Fürst low-confidence batch —
+   211 candidates checked strict; 53 stand, 158
+   rejected (mostly compound proper names and
+   patronymics linked only to a generic component
+   or base name). 296 Fürst extracts stand; 611
+   numbers have neither extract (337 rejected
+   high/medium/low, 274 never in a candidate
+   list). Scope correction measured: of those
+   274, 81 under H1000 do carry Fürst links (17
+   high, 46 medium, 18 low best confidence) —
+   the candidate lists ran H1000 and up, so the
+   earlier "274 with no Fürst link" label was
+   wrong for those 81; 193 truly have no link.
+   Root-pointer remainder measured: 538 of the
+   611 have a Strong's derivation target with a
+   standing Gesenius or Fürst extract, 94 with
+   token-level evidence the form stands inside
+   that target extract — a labeled root-pointer
+   is the measured road, not looser matching.
+   Download All 200 files, about 61 MB.
+   Cache v292. */
 /* Reference completion batch 31 v291 (Dec 26, 2026;
    Joshua: next): edition label corrected on
    evidence first — RBTP dataset README/manifest
@@ -25523,7 +25545,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v291";
+const OFFLINE_CACHE = "radar-reference-completion-v292";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

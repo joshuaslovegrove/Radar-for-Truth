@@ -4642,3 +4642,40 @@ via OpenBible.info are CC BY 4.0. Full list in
     Gesenius counts unchanged: 7,606 checked,
     zero unchecked, 907 without. Download All
     200 files, about 61 MB.
+
+192ck. Reference completion batch 32 v292 (Dec 26, 2026;
+    Joshua: next): Fürst low-confidence batch and
+    root-pointer remainder measure. 211 low-
+    confidence Strong's-linked candidates among
+    the 664 numbers with neither extract checked
+    strict against BDB senses, Strong's
+    definition, and lemma glosses; 53 stand
+    checked (verbatim Fürst definitions, no
+    trims, status=valid, re-verified verbatim
+    against the dataset), 158 rejected (H1019 H1024 H1026 H1034 H1036 H1042 H1048 H1050 H1054 H1076 H1108 H1143 H1176 H1178 H1180 H1190 H1194 H1282 H1284 H1288 H1485 H1518 H1519 H1702 H1726 H1734 H1896 H1907 H1933 H1934 H1967 H2103 H2497 H2511 H2516 H2521 H2572 H2621 H2661 H2662 H2675 H2695 H2702 H2733 H2735 H2972 H3172 H3222 H3295 H3296 H3297 H3325 H3338 H3397 H3432 H3613 H3649 H3725 H3753 H3767 H3773 H3814 H3834 H3924 H3976 H3981 H4012 H4018 H4020 H4094 H4112 H4113 H4149 H4153 H4251 H4262 H4326 H4346 H4352 H4354 H4356 H4360 H4461 H4484 H4520 H4555 H4579 H4586 H4610 H4615 H4742 H4827 H4844 H4856 H4930 H4965 H5271 H5293 H5389 H5555 H5604 H5625 H5761 H5815 H5817 H5855 H5863 H5874 H5876 H5878 H6003 H6065 H6155 H6251 H6255 H6384 H6417 H6434 H6450 H6498 H6882 H6956 H7029 H7196 H7222 H7271 H7359 H7407 H7434 H7435 H7436 H7479 H7548 H7555 H7560 H7577 H7615 H7653 H7747 H7860 H7870 H8016 H8049 H8084 H8093 H8261 H8291 H8296 H8299 H8335 H8346 H8356 H8361 H8363 H8470 H8474 H8554 H8621 —
+    mostly compound proper names and patronymics
+    linked only to a generic component or base
+    name; wrong homograph, fragment,
+    cross-reference only, root-vs-derivative).
+    296 Fürst extracts stand in all, disjoint
+    from Gesenius; 611 numbers have neither
+    extract: 337 rejected across the high,
+    medium, and low batches, and 274 never in a
+    candidate list. Scope correction measured:
+    of those 274, 81 under H1000 do carry Fürst
+    links (17 high, 46 medium, 18 low best
+    confidence) — the candidate lists ran H1000
+    and up, so the earlier "274 with no Fürst
+    link" label in 190ck/191ck was wrong for
+    those 81; 193 truly have no Fürst link.
+    Root-pointer remainder measured on the 611:
+    538 have a Strong's derivation target
+    carrying a standing Gesenius or Fürst
+    extract (527 Gesenius), 94 with token-level
+    evidence the form itself stands inside that
+    target extract — a labeled root-pointer, or
+    checking the 81 under-H1000 links, is the
+    measured road, not looser matching.
+    Gesenius counts unchanged: 7,606 checked,
+    zero unchecked, 907 without. Download All
+    200 files, about 61 MB.

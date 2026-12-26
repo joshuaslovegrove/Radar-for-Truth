@@ -297,13 +297,29 @@
   link lands on a generic component — house, son,
   Baal, eye — rather than the compound itself;
   wrong homograph, fragment, cross-reference
-  only, root-vs-derivative). 243 Fürst extracts
+  only, root-vs-derivative). Low-confidence
+  batch (v292): 211 candidates checked strict
+  the same way; 53 stand, 158 rejected (mostly
+  compound proper names and patronymics linked
+  only to a generic component or base name;
+  wrong homograph, fragment, cross-reference
+  only, root-vs-derivative). 296 Fürst extracts
   stand in all. Shown in Reference only where no
   Gesenius extract stands, labeled Fürst (1867),
-  never as Gesenius; 664 numbers have neither
-  extract (211 low-confidence links, 274 with no
-  Fürst link, 179 rejected across the high and
-  medium batches).
+  never as Gesenius; 611 numbers have neither
+  extract (337 rejected across the high, medium,
+  and low batches; 274 never in a candidate
+  list). Scope correction (v292): of those 274,
+  81 under H1000 do carry Fürst links (17 high,
+  46 medium, 18 low best confidence) — the
+  candidate lists ran H1000 and up, so the
+  earlier "274 with no Fürst link" label was
+  wrong for those 81; 193 truly have no link.
+  Root-pointer remainder measured: 538 of the
+  611 have a Strong's derivation target carrying
+  a standing Gesenius or Fürst extract, 94 with
+  token-level evidence the form itself stands
+  inside that target extract.
   Thayer's Greek-English Lexicon, Joseph
   Henry Thayer (1889), public domain; Every Promise edition,
   CC0. Full articles, no cap (v255), keyed by Strong's number:
