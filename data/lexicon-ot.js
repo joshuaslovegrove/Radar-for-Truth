@@ -954,7 +954,8 @@ window.RADAR_LEXICON_OT = [
    "consuming",
    "consumes",
    "devouring",
-   "eater"
+   "eater",
+   "devours"
   ],
   "orig": "akal אָכַל",
   "strongs": "H398",
@@ -967,13 +968,13 @@ window.RADAR_LEXICON_OT = [
    "root-h559",
    "root-h8354"
   ],
-  "count": 823,
+  "count": 838,
   "first": [
    0,
    2,
    16
   ],
-  "refs": "0.2.16 0.2.17 0.3.1 0.3.2 0.3.3 0.3.5 0.3.6 0.3.11 0.3.12 0.3.13 0.3.14 0.3.17 0.3.18 0.3.19 0.3.22 0.41.21 1.16.25 2.7.25 2.19.8 3.11.13 4.12.7 4.20.19 6.19.6 9.9.11 10.13.28 11.6.29 17.5.5 18.81.16 19.31.27 22.29.6 23.2.3 23.50.7 25.20.47 25.44.31 28.2.26 37.12.6",
+  "refs": "0.2.16 0.24.32 0.39.6 1.12.11 1.18.12 2.6.29 2.10.18 2.19.6 2.25.19 3.15.19 4.8.3 4.14.4 4.20.19 5.24.13 8.1.8 8.30.16 9.19.28 10.16.3 11.1.14 12.12.39 17.1.16 18.27.2 18.97.3 19.25.16 21.5.1 22.24.6 22.55.1 23.5.17 23.30.16 25.3.3 25.19.6 25.34.18 26.4.32 27.11.6 30.1.18 37.12.6",
   "refsSampled": true
  },
  {
@@ -1200,7 +1201,8 @@ window.RADAR_LEXICON_OT = [
    "happened",
    "happen",
    "belonging",
-   "longed"
+   "longed",
+   "occurred"
   ],
   "orig": "hayah הָיָה",
   "strongs": "H1961",
@@ -1213,13 +1215,13 @@ window.RADAR_LEXICON_OT = [
    "root-h8141",
    "root-h1121"
   ],
-  "count": 719,
+  "count": 724,
   "first": [
    0,
    2,
    7
   ],
-  "refs": "0.2.7 0.2.24 0.3.22 0.4.5 0.5.4 0.5.6 0.5.7 0.5.9 0.5.10 0.5.12 0.5.13 0.5.15 0.5.16 0.5.18 0.5.19 0.19.26 0.39.4 1.16.20 2.27.19 4.15.17 6.16.11 8.25.22 10.1.13 11.5.14 11.17.7 12.19.19 13.33.21 17.30.19 19.21.18 22.29.17 23.7.34 23.48.26 25.7.19 25.36.5 27.1.10 37.14.9",
+  "refs": "0.2.7 0.5.32 0.11.25 0.26.13 0.40.4 1.4.3 1.29.37 2.20.25 3.16.40 4.20.11 6.3.27 7.2.22 8.18.26 9.8.6 10.9.7 10.17.17 11.11.21 11.17.3 11.25.27 13.13.9 13.28.6 15.6.6 17.30.29 18.115.8 21.7.10 22.20.6 22.60.22 23.13.22 23.40.3 23.50.37 24.5.3 25.23.10 25.39.8 26.8.4 30.1.21 37.14.9",
   "refsSampled": true
  },
  {
@@ -1788,7 +1790,8 @@ window.RADAR_LEXICON_OT = [
    "keeper",
    "guarding",
    "protector",
-   "keepers"
+   "keepers",
+   "protects"
   ],
   "orig": "shamar שָׁמַר",
   "strongs": "H8104",
@@ -1801,13 +1804,13 @@ window.RADAR_LEXICON_OT = [
    "root-h559",
    "root-h3117"
   ],
-  "count": 581,
+  "count": 588,
   "first": [
    0,
    2,
    15
   ],
-  "refs": "0.2.15 0.4.2 0.4.9 0.6.19 0.6.20 0.7.17 0.8.7 0.17.9 0.17.10 0.18.19 0.20.6 0.24.21 0.26.5 0.30.29 0.30.31 1.15.26 2.18.26 3.35.25 4.19.9 6.3.4 8.22.17 10.8.23 11.10.25 12.29.18 14.8.22 17.14.16 18.20.1 18.91.14 18.121.3 19.8.34 20.5.8 22.62.6 23.23.17 25.18.17 26.7.6 38.3.14",
+  "refs": "0.2.15 0.31.49 1.5.17 1.20.20 2.18.5 3.1.50 4.4.40 4.11.1 4.30.16 6.5.29 8.14.16 9.15.12 10.2.43 10.13.21 11.11.6 12.16.40 13.12.11 14.8.22 15.10.39 17.27.12 18.18.21 18.59.1 18.94.7 18.119.60 18.140.1 19.7.2 19.22.3 20.5.20 22.49.8 23.5.24 23.18.18 23.52.11 25.20.19 26.2.34 27.5.1 38.3.14",
   "refsSampled": true
  },
  {
@@ -2396,7 +2399,8 @@ window.RADAR_LEXICON_OT = [
    "attacked",
    "attack",
    "strikes",
-   "striking"
+   "striking",
+   "defeating"
   ],
   "orig": "nakah נָכָה",
   "strongs": "H5221",
@@ -2409,13 +2413,13 @@ window.RADAR_LEXICON_OT = [
    "root-h3027",
    "root-h582"
   ],
-  "count": 445,
+  "count": 449,
   "first": [
    0,
    3,
    15
   ],
-  "refs": "0.3.15 0.4.23 0.14.5 0.19.11 0.32.11 0.32.25 0.32.32 0.34.30 0.36.35 0.49.19 0.49.23 1.2.12 1.3.20 1.5.3 1.7.17 1.21.18 3.25.17 4.29.7 5.13.12 6.10.18 8.7.11 8.23.2 9.8.3 9.18.15 10.14.25 11.6.18 11.17.3 12.18.1 13.18.33 17.4.5 18.81.2 19.23.35 22.53.4 23.41.18 26.2.35 38.4.6",
+  "refs": "0.3.15 1.2.12 1.12.13 1.21.22 3.21.1 4.1.4 4.29.7 5.10.26 6.1.12 6.9.44 6.20.35 8.13.4 8.19.5 8.30.17 9.8.2 9.12.15 9.21.17 10.8.33 10.20.21 11.7.6 11.14.10 12.1.46 12.14.15 12.21.7 13.21.9 16.8.7 17.36.32 18.81.2 18.141.5 22.10.24 22.41.7 23.6.5 23.46.2 25.22.13 29.9.1 38.4.6",
   "refsSampled": true,
   "firstAlign": [
    0,
@@ -7040,7 +7044,8 @@ window.RADAR_LEXICON_OT = [
    "book",
    "scroll",
    "letters",
-   "document"
+   "document",
+   "documents"
   ],
   "orig": "cepher סֵפֶר",
   "strongs": "H5612",
@@ -7053,13 +7058,13 @@ window.RADAR_LEXICON_OT = [
    "name-lord-yhwh-ot",
    "name-judah"
   ],
-  "count": 180,
+  "count": 181,
   "first": [
    0,
    5,
    1
   ],
-  "refs": "0.5.1 1.17.14 1.24.7 1.32.32 1.32.33 3.5.23 3.21.14 4.17.18 4.28.58 4.28.61 4.29.20 4.29.21 4.29.27 4.30.10 4.31.24 5.23.6 10.15.23 10.21.9 11.12.19 11.15.6 11.20.12 11.22.16 12.9.1 13.27.7 13.34.15 13.35.25 15.6.17 15.10.1 16.8.11 18.69.28 22.34.16 23.36.6 23.36.21 23.45.1 26.6.10 38.3.16",
+  "refs": "0.5.1 3.5.23 4.29.20 4.31.26 5.18.9 10.11.41 10.15.31 10.21.8 11.1.18 11.13.8 11.14.28 11.15.26 11.20.20 11.22.11 11.23.21 12.27.24 13.25.4 13.30.6 13.34.15 13.34.30 13.36.8 15.6.17 15.8.8 15.13.1 16.8.5 16.10.2 18.139.16 22.30.8 23.29.25 23.36.8 23.36.18 23.36.27 23.51.60 25.3.3 26.12.4 38.3.16",
   "refsSampled": true
  },
  {
@@ -10170,7 +10175,8 @@ window.RADAR_LEXICON_OT = [
    "pursuers",
    "harass",
    "harassed",
-   "persecutors"
+   "persecutors",
+   "persecute"
   ],
   "orig": "radaph רָדַף",
   "strongs": "H7291",
@@ -10183,18 +10189,16 @@ window.RADAR_LEXICON_OT = [
    "root-h341",
    "root-h7725"
   ],
-  "count": 126,
+  "count": 131,
   "first": [
    0,
    14,
    15
   ],
-  "refs": "0.14.15 0.31.23 0.31.36 0.35.5 0.44.4 1.14.4 1.14.8 1.14.9 1.15.9 2.26.7 2.26.8 2.26.17 2.26.36 3.33.55 4.2.9 4.2.19 4.11.4 4.16.20 4.19.6 5.2.16 5.8.24 6.1.6 6.9.40 8.24.1 8.30.8 9.2.28 10.22.33 13.14.13 18.10.2 18.38.20 18.119.157 19.18.1 22.41.3 23.20.11 24.3.43 25.35.6",
-  "refsSampled": true,
+  "refs": "0.14.15 0.44.4 1.14.9 2.26.17 4.2.19 4.19.6 4.32.30 5.2.22 5.8.20 5.11.8 6.1.6 6.8.5 6.20.43 8.23.25 8.25.15 8.30.8 9.2.27 9.20.10 10.22.33 11.25.5 15.9.11 17.19.28 18.18.37 18.35.3 18.69.26 18.119.84 18.142.6 19.18.1 22.11.13 22.51.1 23.17.18 23.39.5 24.3.43 25.11.21 27.2.7 33.1.8",
   "firstRef": "Genesis 14:15",
-  "firstAlign": null,
   "firstAlignRef": null,
-  "alignNone": false
+  "refsSampled": true
  },
  {
   "id": "name-isaac",
@@ -11024,7 +11028,9 @@ window.RADAR_LEXICON_OT = [
    "visiting",
    "enrolled",
    "enroll",
-   "mustered"
+   "mustered",
+   "missed",
+   "miss"
   ],
   "orig": "paqad פָּקַד",
   "strongs": "H6485",
@@ -11037,13 +11043,13 @@ window.RADAR_LEXICON_OT = [
    "root-h559",
    "root-h1121"
   ],
-  "count": 106,
+  "count": 108,
   "first": [
    0,
    34,
    1
   ],
-  "refs": "0.34.1 0.42.21 0.50.24 1.20.5 1.21.20 1.21.21 1.32.34 1.34.7 2.26.18 2.26.28 3.3.9 3.4.19 3.4.27 3.4.32 3.8.26 4.22.18 7.1.17 8.15.35 9.3.35 11.4.11 13.22.6 15.7.5 18.73.14 22.10.12 22.26.14 23.6.6 23.9.25 23.22.30 23.29.32 23.44.29 23.51.44 25.7.4 25.47.23 27.8.13 29.3.14 37.10.3",
+  "refs": "0.34.1 1.20.5 1.32.34 2.26.28 3.4.27 3.14.18 4.22.18 6.20.10 8.6.9 8.20.13 9.3.9 10.2.23 11.6.31 13.18.2 13.31.17 17.35.15 18.73.14 19.21.11 22.13.11 22.26.14 23.3.16 23.6.6 23.9.9 23.14.10 23.23.34 23.29.32 23.44.13 23.49.8 23.51.44 24.4.22 25.7.11 27.2.13 27.8.13 29.3.2 35.1.9 37.10.3",
   "refsSampled": true,
   "firstAlign": [
    0,
@@ -11371,7 +11377,8 @@ window.RADAR_LEXICON_OT = [
   "forms": [
    "rebelled",
    "rebellious",
-   "rebelling"
+   "rebelling",
+   "disobedient"
   ],
   "orig": "marah מָרָה",
   "strongs": "H4784",
@@ -11384,13 +11391,13 @@ window.RADAR_LEXICON_OT = [
    "root-h1004",
    "root-h4428"
   ],
-  "count": 102,
+  "count": 103,
   "first": [
    0,
    14,
    4
   ],
-  "refs": "0.14.4 2.16.16 2.16.21 3.17.10 3.20.24 3.26.9 3.27.14 4.1.26 4.1.43 4.9.7 4.9.23 4.9.24 4.21.18 4.21.20 4.31.27 11.1.1 11.8.22 11.24.20 13.36.13 15.9.26 18.68.6 18.106.7 18.107.17 22.1.5 22.36.5 22.63.10 23.3.13 23.52.3 25.2.3 25.2.7 25.3.27 25.12.9 25.20.8 25.44.6 27.8.1 35.3.1",
+  "refs": "0.14.4 3.17.10 3.26.9 4.1.43 4.9.24 4.31.27 10.11.26 11.3.7 11.18.7 11.24.1 13.21.8 14.4.12 15.9.26 18.25.7 18.68.18 18.106.7 18.107.11 19.24.21 22.30.1 22.36.5 22.50.5 22.66.24 23.3.13 23.5.6 24.1.18 25.2.3 25.2.7 25.3.9 25.5.6 25.12.9 25.17.12 25.20.13 25.44.6 27.7.13 27.9.15 35.3.1",
   "refsSampled": true,
   "firstAlign": [
    3,
@@ -18135,7 +18142,8 @@ window.RADAR_LEXICON_OT = [
   "forms": [
    "formed",
    "potter",
-   "forms"
+   "forms",
+   "potters"
   ],
   "orig": "yatsar יָצַר",
   "strongs": "H3335",
@@ -18148,13 +18156,13 @@ window.RADAR_LEXICON_OT = [
    "root-h2563",
    "root-h3027"
   ],
-  "count": 53,
+  "count": 54,
   "first": [
    0,
    2,
    7
   ],
-  "refs": "0.2.7 0.2.8 0.2.19 9.2.25 10.3.1 11.12.20 13.25.27 17.1.17 17.10.8 17.33.6 17.37.10 18.65.6 18.94.9 18.95.5 18.104.26 18.139.13 22.25.1 22.29.16 22.41.25 22.43.1 22.43.10 22.43.21 22.44.24 22.45.9 22.49.5 22.54.17 23.1.5 23.18.2 23.18.4 23.18.6 23.19.11 23.33.2 25.16.7 25.43.11 29.4.13 37.12.1",
+  "refs": "0.2.7 0.2.8 9.2.25 10.3.1 11.12.20 13.25.27 17.1.17 17.10.8 17.37.10 18.65.6 18.94.9 18.104.26 18.139.13 20.11.5 22.29.16 22.30.14 22.41.25 22.43.7 22.43.10 22.44.2 22.44.24 22.45.9 22.49.5 22.54.17 22.64.8 23.18.2 23.18.3 23.18.4 23.19.1 23.19.11 23.33.2 25.16.7 25.43.11 25.45.7 37.11.13 37.12.1",
   "refsSampled": true
  },
  {
@@ -29250,7 +29258,8 @@ window.RADAR_LEXICON_OT = [
   "forms": [
    "islands",
    "coastlands",
-   "coastland"
+   "coastland",
+   "coasts"
   ],
   "orig": "iy אִי",
   "strongs": "H339",
@@ -29263,13 +29272,18 @@ window.RADAR_LEXICON_OT = [
    "root-h5971",
    "root-h1471"
   ],
-  "count": 26,
+  "count": 32,
   "first": [
+   3,
+   24,
+   24
+  ],
+  "refs": "3.24.24 22.11.11 22.20.6 22.23.2 22.23.6 22.24.15 22.40.15 22.41.1 22.41.5 22.42.4 22.42.10 22.42.12 22.49.1 22.51.5 22.59.18 22.60.9 22.66.19 23.2.10 23.25.22 23.31.10 23.47.4 23.47.7 25.26.15 25.26.18 25.27.3 25.27.6 25.27.7 25.27.15 25.27.35 25.39.6 26.11.18",
+  "firstAlign": [
    22,
    11,
    11
-  ],
-  "refs": "22.11.11 22.20.6 22.23.2 22.23.6 22.24.15 22.40.15 22.41.1 22.41.5 22.42.4 22.42.10 22.42.12 22.49.1 22.51.5 22.59.18 22.60.9 22.66.19 23.25.22 23.31.10 23.47.7 25.26.15 25.26.18 25.27.15 25.27.35 25.39.6 26.11.18"
+  ]
  },
  {
   "id": "root-h6718",
@@ -33950,7 +33964,8 @@ window.RADAR_LEXICON_OT = [
   "label": "district",
   "kind": "keyword",
   "forms": [
-   "district"
+   "district",
+   "spindle"
   ],
   "orig": "pelek פֶּלֶךְ",
   "strongs": "H6418",
@@ -33963,13 +33978,13 @@ window.RADAR_LEXICON_OT = [
    "root-h5892",
    "root-h2677"
   ],
-  "count": 15,
+  "count": 16,
   "first": [
    0,
    47,
    11
   ],
-  "refs": "0.47.11 10.20.14 10.20.15 10.20.17 10.20.19 11.22.14 13.34.22 15.3.14 15.3.15 15.3.17 15.11.9 25.45.6 25.45.7 25.48.21 35.1.10",
+  "refs": "0.47.11 10.20.14 10.20.15 10.20.17 10.20.19 11.22.14 13.34.22 15.3.14 15.3.15 15.3.17 15.11.9 19.31.19 25.45.6 25.45.7 25.48.21 35.1.10",
   "firstAlign": [
    15,
    3,
@@ -35723,7 +35738,8 @@ window.RADAR_LEXICON_OT = [
   "forms": [
    "embraced",
    "embrace",
-   "embraces"
+   "embraces",
+   "embracing"
   ],
   "orig": "chabaq חָבַק",
   "strongs": "H2263",
@@ -35736,7 +35752,7 @@ window.RADAR_LEXICON_OT = [
    "root-h5401",
    "weep"
   ],
-  "count": 18,
+  "count": 19,
   "first": [
    0,
    29,
@@ -52442,7 +52458,8 @@ window.RADAR_LEXICON_OT = [
   "kind": "keyword",
   "forms": [
    "cliffs",
-   "crag"
+   "crag",
+   "cliff"
   ],
   "orig": "cela סֶלַע",
   "strongs": "H5553",
@@ -52455,13 +52472,13 @@ window.RADAR_LEXICON_OT = [
    "root-h2372",
    "root-h5971"
   ],
-  "count": 10,
+  "count": 15,
   "first": [
    3,
    23,
    9
   ],
-  "refs": "3.23.9 4.32.13 8.14.4 17.39.28 18.104.18 18.141.6 22.2.21 23.51.25 25.38.20 29.6.12",
+  "refs": "3.23.9 3.24.21 4.32.13 8.14.4 8.14.5 13.25.12 17.39.28 18.104.18 18.141.6 21.2.14 22.2.21 23.51.25 25.38.20 29.6.12",
   "firstAlign": [
    8,
    14,
@@ -57999,7 +58016,8 @@ window.RADAR_LEXICON_OT = [
   "kind": "keyword",
   "forms": [
    "exits",
-   "departure"
+   "departure",
+   "outlet"
   ],
   "orig": "mowtsa מוֹצָא",
   "strongs": "H4161",
@@ -58012,13 +58030,13 @@ window.RADAR_LEXICON_OT = [
    "name-lord-yhwh-ot",
    "root-h6828"
   ],
-  "count": 6,
+  "count": 7,
   "first": [
    1,
    28,
    35
   ],
-  "refs": "1.28.35 21.5.6 25.42.11 25.43.11 25.44.5 25.48.30",
+  "refs": "1.28.35 13.32.30 21.5.6 25.42.11 25.43.11 25.44.5 25.48.30",
   "firstAlign": [
    25,
    42,
@@ -62447,7 +62465,8 @@ window.RADAR_LEXICON_OT = [
   "label": "thunders",
   "kind": "keyword",
   "forms": [
-   "thunders"
+   "thunders",
+   "thundered"
   ],
   "orig": "ra'am רָעַם",
   "strongs": "H7481",
@@ -62460,13 +62479,18 @@ window.RADAR_LEXICON_OT = [
    "root-h1300",
    "root-h4325"
   ],
-  "count": 5,
+  "count": 9,
   "first": [
-   17,
-   37,
-   4
+   6,
+   5,
+   22
   ],
-  "refs": "17.37.4 17.37.5 18.29.3 23.10.13 23.51.16"
+  "refs": "6.5.22 8.7.10 9.22.14 17.37.4 17.37.5 18.18.13 18.29.3 23.10.13 23.51.16",
+  "firstAlign": [
+   8,
+   7,
+   10
+  ]
  },
  {
   "id": "root-h7443",
@@ -76867,7 +76891,8 @@ window.RADAR_LEXICON_OT = [
   "label": "inward",
   "kind": "keyword",
   "forms": [
-   "inward"
+   "inward",
+   "bowels"
   ],
   "orig": "me'eh מֵעֶה",
   "strongs": "H4578",
@@ -76875,14 +76900,18 @@ window.RADAR_LEXICON_OT = [
   "certainty": "uncertain",
   "share": 77,
   "related": [],
-  "count": 2,
+  "count": 6,
   "first": [
-   9,
-   5,
-   9
+   6,
+   3,
+   22
   ],
-  "refs": "9.5.9 25.40.7",
-  "alignNone": true
+  "refs": "6.3.22 9.5.9 13.21.15 13.21.18 25.40.7",
+  "firstAlign": [
+   13,
+   21,
+   15
+  ]
  },
  {
   "id": "root-h6711",
@@ -79750,7 +79779,8 @@ window.RADAR_LEXICON_OT = [
   "label": "leaks",
   "kind": "keyword",
   "forms": [
-   "leaks"
+   "leaks",
+   "damage"
   ],
   "orig": "bedeq בֶּדֶק",
   "strongs": "H919",
@@ -79758,13 +79788,13 @@ window.RADAR_LEXICON_OT = [
   "certainty": "uncertain",
   "share": 67,
   "related": [],
-  "count": 2,
+  "count": 8,
   "first": [
-   20,
-   10,
-   18
+   11,
+   12,
+   5
   ],
-  "refs": "20.10.18 25.27.9",
+  "refs": "11.12.5 11.12.6 11.12.7 11.12.12 20.10.18 25.27.9 26.11.28 26.11.30",
   "firstAlign": [
    25,
    27,
@@ -86825,7 +86855,8 @@ window.RADAR_LEXICON_OT = [
   "label": "horite",
   "kind": "keyword",
   "forms": [
-   "horite"
+   "horite",
+   "Horites"
   ],
   "orig": "choriy חֹרִי",
   "strongs": "H2752",
@@ -86833,13 +86864,13 @@ window.RADAR_LEXICON_OT = [
   "certainty": "standard",
   "share": 83,
   "related": [],
-  "count": 1,
+  "count": 8,
   "first": [
    0,
-   36,
-   20
+   14,
+   6
   ],
-  "refs": "0.36.20"
+  "refs": "0.14.6 0.36.20 0.36.21 0.36.29 0.36.30 4.2.12 4.2.22"
  },
  {
   "id": "root-h7880",
@@ -101166,7 +101197,8 @@ window.RADAR_LEXICON_OT = [
   "label": "Gibeonite",
   "kind": "name",
   "forms": [
-   "Gibeonite"
+   "Gibeonite",
+   "Gibeonites"
   ],
   "orig": "Gibʻônîy גִּבְעֹנִי",
   "strongs": "H1393",
@@ -101174,13 +101206,18 @@ window.RADAR_LEXICON_OT = [
   "certainty": "standard",
   "share": 100,
   "related": [],
-  "count": 2,
+  "count": 12,
   "first": [
-   12,
-   12,
-   4
+   5,
+   9,
+   16
   ],
-  "refs": "12.12.4 15.3.7"
+  "refs": "5.9.16 5.9.22 5.9.24 5.9.26 9.21.1 9.21.2 9.21.3 9.21.4 9.21.9 12.12.4 15.3.7",
+  "firstAlign": [
+   9,
+   21,
+   1
+  ]
  },
  {
   "id": "name-giddalti",
@@ -102735,5 +102772,1246 @@ window.RADAR_LEXICON_OT = [
    35
   ],
   "refs": "12.7.35 12.7.36"
+ },
+ {
+  "id": "root-ox-ot",
+  "label": "ox",
+  "kind": "keyword",
+  "forms": [
+   "ox"
+  ],
+  "orig": "shôwr שׁוֹר",
+  "strongs": "H7794",
+  "meaning": "a bullock (as a traveller).",
+  "certainty": "uncertain",
+  "share": 62,
+  "related": [],
+  "count": 74,
+  "first": [
+   1,
+   20,
+   17
+  ],
+  "refs": "1.20.17 1.21.29 1.21.32 1.21.33 1.21.36 1.22.4 1.22.10 1.23.12 2.7.23 2.9.4 2.9.19 2.22.23 2.22.28 3.7.3 3.22.4 3.23.22 4.5.14 4.14.4 4.22.1 4.22.10 4.28.31 4.33.17 8.14.34 9.24.22 17.6.5 17.39.9 18.29.6 18.69.31 18.106.20 19.14.4 22.1.3 22.32.20 22.66.3 25.1.10 26.4.32 26.5.21",
+  "refsSampled": true
+ },
+ {
+  "id": "root-scorpions",
+  "label": "scorpions",
+  "kind": "keyword",
+  "forms": [
+   "scorpions"
+  ],
+  "orig": "ʻaqrâb עַקְרָב",
+  "strongs": "H6137",
+  "meaning": "a scorpion; figuratively, a scourge or knotted whip.",
+  "certainty": "standard",
+  "share": 63,
+  "related": [],
+  "count": 6,
+  "first": [
+   4,
+   8,
+   15
+  ],
+  "refs": "4.8.15 10.12.11 10.12.14 13.10.11 13.10.14 25.2.6"
+ },
+ {
+  "id": "name-goliath",
+  "label": "Goliath",
+  "kind": "name",
+  "forms": [
+   "Goliath"
+  ],
+  "orig": "Golyath גׇּלְיַת",
+  "strongs": "H1555",
+  "meaning": "Goljath, a Philistine.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 9,
+  "first": [
+   8,
+   17,
+   4
+  ],
+  "refs": "8.17.4 8.17.8 8.17.23 8.17.24 8.17.54 8.21.9 8.22.10 9.21.19 12.20.5"
+ },
+ {
+  "id": "root-stalls",
+  "label": "stalls",
+  "kind": "keyword",
+  "forms": [
+   "stalls"
+  ],
+  "orig": "ʼurvâh אֻרְוָה",
+  "strongs": "H723",
+  "meaning": "a herding-place for an animal.",
+  "certainty": "uncertain",
+  "share": 60,
+  "related": [],
+  "count": 4,
+  "first": [
+   10,
+   4,
+   26
+  ],
+  "refs": "10.4.26 13.9.25 13.32.28 34.3.17"
+ },
+ {
+  "id": "root-beam",
+  "label": "beam",
+  "kind": "keyword",
+  "forms": [
+   "beam"
+  ],
+  "orig": "mânôwr מָנוֹר",
+  "strongs": "H4500",
+  "meaning": "A beam; the frame of a loom (the shaft of Goliath’s spear was like a weaver’s beam).",
+  "certainty": "uncertain",
+  "share": 57,
+  "related": [],
+  "count": 5,
+  "first": [
+   8,
+   17,
+   7
+  ],
+  "refs": "8.17.7 9.21.19 12.11.23 12.20.5 14.6.11"
+ },
+ {
+  "id": "root-roe",
+  "label": "roe",
+  "kind": "keyword",
+  "forms": [
+   "roe"
+  ],
+  "orig": "yachmûwr יַחְמוּר",
+  "strongs": "H3180",
+  "meaning": "A roe deer, a kind of deer.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   4,
+   14,
+   5
+  ],
+  "refs": "4.14.5"
+ },
+ {
+  "id": "root-plowshare",
+  "label": "plowshare",
+  "kind": "keyword",
+  "forms": [
+   "plowshare"
+  ],
+  "orig": "machărêshâh מַחֲרֵשָׁה",
+  "strongs": "H4281",
+  "meaning": "A plowshare (Strong’s: probably a pick-axe).",
+  "certainty": "uncertain",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   8,
+   13,
+   21
+  ],
+  "refs": "8.13.21"
+ },
+ {
+  "id": "name-ephrathite",
+  "label": "Ephrathite",
+  "kind": "name",
+  "forms": [
+   "Ephrathite"
+  ],
+  "orig": "ʼEphrâthîy אֶפְרָתִי",
+  "strongs": "H673",
+  "meaning": "an Ephrathite or an Ephraimite.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   8,
+   17,
+   12
+  ],
+  "refs": "8.17.12"
+ },
+ {
+  "id": "name-meholathite",
+  "label": "Meholathite",
+  "kind": "name",
+  "forms": [
+   "Meholathite"
+  ],
+  "orig": "Mᵉchôlâthîy מְחֹלָתִי",
+  "strongs": "H4259",
+  "meaning": "a Mecholathite or inhabitant of Abel-Mecholah.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   9,
+   21,
+   8
+  ],
+  "refs": "9.21.8"
+ },
+ {
+  "id": "root-ditches",
+  "label": "ditches",
+  "kind": "keyword",
+  "forms": [
+   "ditches"
+  ],
+  "orig": "gêb גֵּב",
+  "strongs": "H1356",
+  "meaning": "Ditches; a dug well or cistern.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   11,
+   3,
+   16
+  ],
+  "refs": "11.3.16"
+ },
+ {
+  "id": "name-jerusha",
+  "label": "Jerusha",
+  "kind": "name",
+  "forms": [
+   "Jerusha"
+  ],
+  "orig": "Yᵉrûwshâʼ יְרוּשָׁא",
+  "strongs": "H3388",
+  "meaning": "Jerusha or Jerushah, as Israelitess.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   11,
+   15,
+   33
+  ],
+  "refs": "11.15.33"
+ },
+ {
+  "id": "name-cuthah",
+  "label": "Cuthah",
+  "kind": "name",
+  "forms": [
+   "Cuthah"
+  ],
+  "orig": "Kûwth כּוּת",
+  "strongs": "H3575",
+  "meaning": "Cuth or Cuthah, a province of Assyria.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   11,
+   17,
+   24
+  ],
+  "refs": "11.17.24"
+ },
+ {
+  "id": "name-bedan",
+  "label": "Bedan",
+  "kind": "name",
+  "forms": [
+   "Bedan"
+  ],
+  "orig": "Bᵉdân בְּדָן",
+  "strongs": "H917",
+  "meaning": "Bedan, the name of two Israelites.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   12,
+   7,
+   17
+  ],
+  "refs": "12.7.17"
+ },
+ {
+  "id": "name-shamma",
+  "label": "Shamma",
+  "kind": "name",
+  "forms": [
+   "Shamma"
+  ],
+  "orig": "Shammâʼ שַׁמָּא",
+  "strongs": "H8037",
+  "meaning": "Shamma, an Israelite.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   12,
+   7,
+   37
+  ],
+  "refs": "12.7.37"
+ },
+ {
+  "id": "name-shuppim",
+  "label": "Shuppim",
+  "kind": "name",
+  "forms": [
+   "Shuppim"
+  ],
+  "orig": "Shuppîym שֻׁפִּים",
+  "strongs": "H8206",
+  "meaning": "Shuppim, an Israelite.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   12,
+   26,
+   16
+  ],
+  "refs": "12.26.16"
+ },
+ {
+  "id": "name-tadmor",
+  "label": "Tadmor",
+  "kind": "name",
+  "forms": [
+   "Tadmor"
+  ],
+  "orig": "Tadmôr תַּדְמֹר",
+  "strongs": "H8412",
+  "meaning": "Tadmor, a place near Palestine.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   13,
+   8,
+   4
+  ],
+  "refs": "13.8.4"
+ },
+ {
+  "id": "name-ashdodites",
+  "label": "Ashdodites",
+  "kind": "name",
+  "forms": [
+   "Ashdodites"
+  ],
+  "orig": "ʼAshdôwdîy אַשְׁדּוֹדִי",
+  "strongs": "H796",
+  "meaning": "an Ashdodite (often collectively) or inhabitant of Asdod.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   15,
+   4,
+   7
+  ],
+  "refs": "15.4.7"
+ },
+ {
+  "id": "root-deceitfulness",
+  "label": "deceitfulness",
+  "kind": "keyword",
+  "forms": [
+   "deceitfulness"
+  ],
+  "orig": "tormâh תׇּרְמָה",
+  "strongs": "H8649",
+  "meaning": "Deceitfulness, fraud.",
+  "certainty": "standard",
+  "share": 83,
+  "related": [],
+  "count": 1,
+  "first": [
+   18,
+   119,
+   118
+  ],
+  "refs": "18.119.118"
+ },
+ {
+  "id": "root-fatling",
+  "label": "fatling",
+  "kind": "keyword",
+  "forms": [
+   "fatling"
+  ],
+  "orig": "mᵉrîyʼ מְרִיא",
+  "strongs": "H4806",
+  "meaning": "A fatling, a stall-fed animal.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   22,
+   11,
+   6
+  ],
+  "refs": "22.11.6"
+ },
+ {
+  "id": "root-antimony",
+  "label": "antimony",
+  "kind": "keyword",
+  "forms": [
+   "antimony",
+   "paint"
+  ],
+  "orig": "pûwk פּוּךְ",
+  "strongs": "H6320",
+  "meaning": "Antimony, eye-paint dye (stibium for the eyes); rendered “paint” in Jeremiah 4:30.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   22,
+   54,
+   11
+  ],
+  "refs": "22.54.11 23.4.30"
+ },
+ {
+  "id": "name-asshurites",
+  "label": "Asshurites",
+  "kind": "name",
+  "forms": [
+   "Asshurites"
+  ],
+  "orig": "ʼĂshûwrîy אֲשׁוּרִי",
+  "strongs": "H805",
+  "meaning": "an Ashurite (collectively) or inhabitant of Ashur, a district in Palestine.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   0,
+   25,
+   3
+  ],
+  "refs": "0.25.3"
+ },
+ {
+  "id": "name-hanochite",
+  "label": "Hanochite",
+  "kind": "name",
+  "forms": [
+   "Hanochite"
+  ],
+  "orig": "Chănôkîy חֲנֹכִי",
+  "strongs": "H2599",
+  "meaning": "a Chanokite (collectively) or descendants of Chanok.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   3,
+   26,
+   5
+  ],
+  "refs": "3.26.5"
+ },
+ {
+  "id": "name-palluite",
+  "label": "Palluite",
+  "kind": "name",
+  "forms": [
+   "Palluite"
+  ],
+  "orig": "Palluʼîy פַּלֻּאִי",
+  "strongs": "H6384",
+  "meaning": "a Palluite (collectively) or descendants of Pallu.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   3,
+   26,
+   5
+  ],
+  "refs": "3.26.5"
+ },
+ {
+  "id": "name-carmite",
+  "label": "Carmite",
+  "kind": "name",
+  "forms": [
+   "Carmite"
+  ],
+  "orig": "Karmîy כַּרְמִי",
+  "strongs": "H3757",
+  "meaning": "a Karmite or descendant of Karmi.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   3,
+   26,
+   6
+  ],
+  "refs": "3.26.6"
+ },
+ {
+  "id": "name-nemuelite",
+  "label": "Nemuelite",
+  "kind": "name",
+  "forms": [
+   "Nemuelite"
+  ],
+  "orig": "Nᵉmûwʼêlîy נְמוּאֵלִי",
+  "strongs": "H5242",
+  "meaning": "a Nemuelite, or descendant of Nemuel.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   3,
+   26,
+   12
+  ],
+  "refs": "3.26.12"
+ },
+ {
+  "id": "name-shaulite",
+  "label": "Shaulite",
+  "kind": "name",
+  "forms": [
+   "Shaulite"
+  ],
+  "orig": "Shâʼûwlîy שָׁאוּלִי",
+  "strongs": "H7587",
+  "meaning": "a Shaülite or descendant of Shaul.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   3,
+   26,
+   13
+  ],
+  "refs": "3.26.13"
+ },
+ {
+  "id": "name-zephonite",
+  "label": "Zephonite",
+  "kind": "name",
+  "forms": [
+   "Zephonite"
+  ],
+  "orig": "Tsᵉphôwnîy צְפוֹנִי",
+  "strongs": "H6831",
+  "meaning": "a Tsephonite, or (collectively) descendants of Tsephon.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   3,
+   26,
+   15
+  ],
+  "refs": "3.26.15"
+ },
+ {
+  "id": "name-shunite",
+  "label": "Shunite",
+  "kind": "name",
+  "forms": [
+   "Shunite"
+  ],
+  "orig": "Shûwnîy שׁוּנִי",
+  "strongs": "H7765",
+  "meaning": "a Shunite (collectively) or descendants of Shuni.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   3,
+   26,
+   15
+  ],
+  "refs": "3.26.15"
+ },
+ {
+  "id": "name-erite",
+  "label": "Erite",
+  "kind": "name",
+  "forms": [
+   "Erite"
+  ],
+  "orig": "ʻÊrîy עֵרִי",
+  "strongs": "H6180",
+  "meaning": "an Erite (collectively) or descendants of Eri.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   3,
+   26,
+   16
+  ],
+  "refs": "3.26.16"
+ },
+ {
+  "id": "name-perezite",
+  "label": "Perezite",
+  "kind": "name",
+  "forms": [
+   "Perezite"
+  ],
+  "orig": "Partsîy פַּרְצִי",
+  "strongs": "H6558",
+  "meaning": "a Partsite (collectively) or descendants of Perets.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   3,
+   26,
+   20
+  ],
+  "refs": "3.26.20"
+ },
+ {
+  "id": "name-hamulite",
+  "label": "Hamulite",
+  "kind": "name",
+  "forms": [
+   "Hamulite"
+  ],
+  "orig": "Châmûwlîy חָמוּלִי",
+  "strongs": "H2539",
+  "meaning": "a Chamulite (collectively) or descendants of Chamul.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   3,
+   26,
+   21
+  ],
+  "refs": "3.26.21"
+ },
+ {
+  "id": "name-tolaite",
+  "label": "Tolaite",
+  "kind": "name",
+  "forms": [
+   "Tolaite"
+  ],
+  "orig": "Tôwlâʻîy תּוֹלָעִי",
+  "strongs": "H8440",
+  "meaning": "a Tolaïte (collectively) or descendants of Tola.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   3,
+   26,
+   23
+  ],
+  "refs": "3.26.23"
+ },
+ {
+  "id": "name-punite",
+  "label": "Punite",
+  "kind": "name",
+  "forms": [
+   "Punite"
+  ],
+  "orig": "Pûwnîy פּוּנִי",
+  "strongs": "H6324",
+  "meaning": "a Punite (collectively) or descendants of an unknown Pun.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   3,
+   26,
+   23
+  ],
+  "refs": "3.26.23"
+ },
+ {
+  "id": "name-jashubite",
+  "label": "Jashubite",
+  "kind": "name",
+  "forms": [
+   "Jashubite"
+  ],
+  "orig": "Yâshubîy יָשֻׁבִי",
+  "strongs": "H3432",
+  "meaning": "a Jashubite, or descendant of Jashub.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   3,
+   26,
+   24
+  ],
+  "refs": "3.26.24"
+ },
+ {
+  "id": "name-shimronite",
+  "label": "Shimronite",
+  "kind": "name",
+  "forms": [
+   "Shimronite"
+  ],
+  "orig": "Shimrônîy שִׁמְרֹנִי",
+  "strongs": "H8117",
+  "meaning": "a Shimronite (collectively) or descendants of Shimron.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   3,
+   26,
+   24
+  ],
+  "refs": "3.26.24"
+ },
+ {
+  "id": "name-elonite",
+  "label": "Elonite",
+  "kind": "name",
+  "forms": [
+   "Elonite"
+  ],
+  "orig": "ʼÊlôwnîy אֵלוֹנִי",
+  "strongs": "H440",
+  "meaning": "an Elonite or descendant (collectively) of Elon.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   3,
+   26,
+   26
+  ],
+  "refs": "3.26.26"
+ },
+ {
+  "id": "name-jahleelite",
+  "label": "Jahleelite",
+  "kind": "name",
+  "forms": [
+   "Jahleelite"
+  ],
+  "orig": "Yachlᵉʼêlîy יַחְלְאֵלִי",
+  "strongs": "H3178",
+  "meaning": "a Jachleelite or descendant of Jachleel.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   3,
+   26,
+   26
+  ],
+  "refs": "3.26.26"
+ },
+ {
+  "id": "name-iezerite",
+  "label": "Iezerite",
+  "kind": "name",
+  "forms": [
+   "Iezerite"
+  ],
+  "orig": "ʼÎyʻezrîy אִיעֶזְרִי",
+  "strongs": "H373",
+  "meaning": "an Iezrite or descendant of Iezer.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   3,
+   26,
+   30
+  ],
+  "refs": "3.26.30"
+ },
+ {
+  "id": "name-helekite",
+  "label": "Helekite",
+  "kind": "name",
+  "forms": [
+   "Helekite"
+  ],
+  "orig": "Chelqîy חֶלְקִי",
+  "strongs": "H2516",
+  "meaning": "a Chelkite or descendant of Chelek.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   3,
+   26,
+   30
+  ],
+  "refs": "3.26.30"
+ },
+ {
+  "id": "name-asrielite",
+  "label": "Asrielite",
+  "kind": "name",
+  "forms": [
+   "Asrielite"
+  ],
+  "orig": "ʼAsriʼêlîy אַשְׂרִאֵלִי",
+  "strongs": "H845",
+  "meaning": "an Asrielite (collectively) or descendant of Asriel.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   3,
+   26,
+   31
+  ],
+  "refs": "3.26.31"
+ },
+ {
+  "id": "name-shechemite",
+  "label": "Shechemite",
+  "kind": "name",
+  "forms": [
+   "Shechemite"
+  ],
+  "orig": "Shikmîy שִׁכְמִי",
+  "strongs": "H7930",
+  "meaning": "a Shikmite (collectively), or descendants of Shekem.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   3,
+   26,
+   31
+  ],
+  "refs": "3.26.31"
+ },
+ {
+  "id": "name-shemidaite",
+  "label": "Shemidaite",
+  "kind": "name",
+  "forms": [
+   "Shemidaite"
+  ],
+  "orig": "Shᵉmîydâʻîy שְׁמִידָעִי",
+  "strongs": "H8062",
+  "meaning": "a Shemidaite (collectively) or descendants of Shemida.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   3,
+   26,
+   32
+  ],
+  "refs": "3.26.32"
+ },
+ {
+  "id": "name-hepherite",
+  "label": "Hepherite",
+  "kind": "name",
+  "forms": [
+   "Hepherite"
+  ],
+  "orig": "Chephrîy חֶפְרִי",
+  "strongs": "H2662",
+  "meaning": "a Chephrite (collectively) or descendants of Chepher.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   3,
+   26,
+   32
+  ],
+  "refs": "3.26.32"
+ },
+ {
+  "id": "name-shuthelahite",
+  "label": "Shuthelahite",
+  "kind": "name",
+  "forms": [
+   "Shuthelahite"
+  ],
+  "orig": "Shuthalchîy שֻׁתַלְחִי",
+  "strongs": "H8364",
+  "meaning": "a Shuthalchite (collectively) or descendants of Shuthelach.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   3,
+   26,
+   35
+  ],
+  "refs": "3.26.35"
+ },
+ {
+  "id": "name-tahanite",
+  "label": "Tahanite",
+  "kind": "name",
+  "forms": [
+   "Tahanite"
+  ],
+  "orig": "Tachănîy תַּחֲנִי",
+  "strongs": "H8470",
+  "meaning": "a Tachanite (collectively) or descendants of Tachan.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   3,
+   26,
+   35
+  ],
+  "refs": "3.26.35"
+ },
+ {
+  "id": "name-eranite",
+  "label": "Eranite",
+  "kind": "name",
+  "forms": [
+   "Eranite"
+  ],
+  "orig": "ʻÊrânîy עֵרָנִי",
+  "strongs": "H6198",
+  "meaning": "an Eranite or descendant (collectively) of Eran.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   3,
+   26,
+   36
+  ],
+  "refs": "3.26.36"
+ },
+ {
+  "id": "name-belaite",
+  "label": "Belaite",
+  "kind": "name",
+  "forms": [
+   "Belaite"
+  ],
+  "orig": "Balʻîy בַּלְעִי",
+  "strongs": "H1108",
+  "meaning": "a Belaite (collectively) or descendants of Bela.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   3,
+   26,
+   38
+  ],
+  "refs": "3.26.38"
+ },
+ {
+  "id": "name-ashbelite",
+  "label": "Ashbelite",
+  "kind": "name",
+  "forms": [
+   "Ashbelite"
+  ],
+  "orig": "ʼAshbêlîy אַשְׁבֵּלִי",
+  "strongs": "H789",
+  "meaning": "an Ashbelite (collectively) or descendant of Ashbel.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   3,
+   26,
+   38
+  ],
+  "refs": "3.26.38"
+ },
+ {
+  "id": "name-ahiramite",
+  "label": "Ahiramite",
+  "kind": "name",
+  "forms": [
+   "Ahiramite"
+  ],
+  "orig": "ʼĂchîyrâmîy אֲחִירָמִי",
+  "strongs": "H298",
+  "meaning": "an Achiramite or descendant (collectively) of Achiram.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   3,
+   26,
+   38
+  ],
+  "refs": "3.26.38"
+ },
+ {
+  "id": "name-shuphamite",
+  "label": "Shuphamite",
+  "kind": "name",
+  "forms": [
+   "Shuphamite"
+  ],
+  "orig": "Shûwphâmîy שׁוּפָמִי",
+  "strongs": "H7781",
+  "meaning": "a Shuphamite (collectively) or descendants of Shephupham.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   3,
+   26,
+   39
+  ],
+  "refs": "3.26.39"
+ },
+ {
+  "id": "name-huphamite",
+  "label": "Huphamite",
+  "kind": "name",
+  "forms": [
+   "Huphamite"
+  ],
+  "orig": "Chûwphâmîy חוּפָמִי",
+  "strongs": "H2350",
+  "meaning": "a Chuphamite or descendant of Chupham.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   3,
+   26,
+   39
+  ],
+  "refs": "3.26.39"
+ },
+ {
+  "id": "name-ardite",
+  "label": "Ardite",
+  "kind": "name",
+  "forms": [
+   "Ardite"
+  ],
+  "orig": "ʼArdîy אַרְדִּי",
+  "strongs": "H716",
+  "meaning": "an Ardite (collectively) or descendant of Ard.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   3,
+   26,
+   40
+  ],
+  "refs": "3.26.40"
+ },
+ {
+  "id": "name-ishvite",
+  "label": "Ishvite",
+  "kind": "name",
+  "forms": [
+   "Ishvite"
+  ],
+  "orig": "Yishvîy יִשְׁוִי",
+  "strongs": "H3441",
+  "meaning": "a Jishvite (collectively) or descendants of Jishvi.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   3,
+   26,
+   44
+  ],
+  "refs": "3.26.44"
+ },
+ {
+  "id": "name-heberite",
+  "label": "Heberite",
+  "kind": "name",
+  "forms": [
+   "Heberite"
+  ],
+  "orig": "Chebrîy חֶבְרִי",
+  "strongs": "H2277",
+  "meaning": "a Chebrite (collectively) or descendants of Cheber.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   3,
+   26,
+   45
+  ],
+  "refs": "3.26.45"
+ },
+ {
+  "id": "name-malchielite",
+  "label": "Malchielite",
+  "kind": "name",
+  "forms": [
+   "Malchielite"
+  ],
+  "orig": "Malkîyʼêlîy מַלְכִּיאֵלִי",
+  "strongs": "H4440",
+  "meaning": "a Malkielite or descendant of Malkiel.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   3,
+   26,
+   45
+  ],
+  "refs": "3.26.45"
+ },
+ {
+  "id": "name-jahzeelite",
+  "label": "Jahzeelite",
+  "kind": "name",
+  "forms": [
+   "Jahzeelite"
+  ],
+  "orig": "Yachtsᵉʼêlîy יַחְצְאֵלִי",
+  "strongs": "H3184",
+  "meaning": "a Jachtseelite (collectively) or descendants of Jachtseel.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   3,
+   26,
+   48
+  ],
+  "refs": "3.26.48"
+ },
+ {
+  "id": "name-gunite",
+  "label": "Gunite",
+  "kind": "name",
+  "forms": [
+   "Gunite"
+  ],
+  "orig": "Gûwnîy גּוּנִי",
+  "strongs": "H1477",
+  "meaning": "a Gunite (collectively with article prefix) or descendants of Guni.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   3,
+   26,
+   48
+  ],
+  "refs": "3.26.48"
+ },
+ {
+  "id": "name-jezerite",
+  "label": "Jezerite",
+  "kind": "name",
+  "forms": [
+   "Jezerite"
+  ],
+  "orig": "Yitsrîy יִצְרִי",
+  "strongs": "H3340",
+  "meaning": "a Jitsrite (collectively) or descendants of Jetser.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   3,
+   26,
+   49
+  ],
+  "refs": "3.26.49"
+ },
+ {
+  "id": "name-shillemite",
+  "label": "Shillemite",
+  "kind": "name",
+  "forms": [
+   "Shillemite"
+  ],
+  "orig": "Shillêmîy שִׁלֵּמִי",
+  "strongs": "H8016",
+  "meaning": "a Shilemite (collectively) or descendants of Shillem.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   3,
+   26,
+   49
+  ],
+  "refs": "3.26.49"
  }
 ];
