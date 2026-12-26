@@ -1,4 +1,4 @@
-/* Pills and Points v301 (Joshua Dec 26, 2026 ~1:34-1:39 AM: pills and points, less clutter, best points first): Sources fold to choice rows, picker opens at place, Guide search words, walk one finish. Points surface v300 (Joshua Dec 26, 2026
+/* Pills and Points v302 (Joshua Dec 26, 2026 ~1:34-1:39 AM: pills and points, less clutter, best points first): Sources fold to choice rows, picker opens at place, Guide search words, walk one finish. Points surface v300 (Joshua Dec 26, 2026
    ~1:33 AM: harder to find points in paragraphs;
    bullets surface points): bold lead labels,
    chapter-overview points bulletized, dynamic
@@ -4467,7 +4467,7 @@ function makeBulletList(items, className) {
   items.forEach(item => {
     const li = document.createElement("li");
     if (typeof item === "string") {
-      const lead = item.match(/^([^:]{2,42}:)\s+(.*)$/);
+      const lead = item.match(/^([^:\d]{2,42}:)\s+(.*)$/);
       if (lead) {
         const strong = document.createElement("strong");
         strong.textContent = lead[1] + " ";
@@ -4481,6 +4481,7 @@ function makeBulletList(items, className) {
 }
 function bulletizeElement(el) {
   if (!el || el.dataset.bulletized) return false;
+  if (["TEXTAREA","INPUT","SELECT"].includes(el.tagName) || el.isContentEditable) return false;
   const text = el.textContent.replace(/\s+/g, " ").trim();
   if (text.length < 120) return false;
   const fragments = [[]];
@@ -4510,7 +4511,7 @@ function bulletizeElement(el) {
     el.appendChild(ul);
     el.dataset.bulletized = "1";
   } else {
-    ul.id = el.id || "";
+    [...el.attributes].forEach(a => { if (a.name !== "class") ul.setAttribute(a.name, a.value); });
     ul.className += " " + el.className;
     ul.dataset.bulletized = "1";
     el.replaceWith(ul);
@@ -4522,7 +4523,7 @@ function setBulletText(el, text) {
   const items = bulletSentences(text);
   if (items.length < 2) { el.textContent = text; return; }
   const ul = makeBulletList(items);
-  ul.id = el.id || "";
+  [...el.attributes].forEach(a => { if (a.name !== "class") ul.setAttribute(a.name, a.value); });
   ul.className += " " + el.className.replace(/\bbullet-list\b/g, "").trim();
   ul.dataset.bulletized = "1";
   el.replaceWith(ul);
@@ -4564,7 +4565,7 @@ function applyBulletSystem() {
         document.querySelectorAll(
           ".heavy-note, .dict-note, .lemma-limits, " +
           ".morph-intro, .topic-context, .topic-why, " +
-          ".doctrine-echo, .guided-trail-note, " +
+          ".doctrine-echo, " +
           ".senses-note, .morph-credit, " +
           ".lemma-untagged-note, .untraced-small-note, " +
           ".seed-garden-empty, .family-trail-help, " +
@@ -26185,7 +26186,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v301";
+const OFFLINE_CACHE = "radar-reference-completion-v302";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

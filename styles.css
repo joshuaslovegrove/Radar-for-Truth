@@ -5369,3 +5369,14 @@ html[data-easy="on"] .bullet-list li{margin-bottom:.6em}
 .credits-list{list-style:none;padding-left:0}
 .source-choice>summary{cursor:pointer;font-weight:bold;padding:.55em .2em;min-height:48px}
 .source-choice[open]>summary{margin-bottom:.35em}
+/* Ergonomics v302: simplicity key — thumb reach,
+   targets, spacing. Primary roads stay low or
+   sticky; every tap target at least 48px, main
+   choices 56px; gaps keep neighboring pills from
+   stealing taps. */
+button,summary,a,input,select,textarea{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.btn,.chip,.pill,.guide-chip,.settings-seed-pill,.study-popup-choice{min-height:52px}
+.pill-row,.pill-wrap,.guide-chips,.backup-row,.aa-row{gap:10px}
+.source-choice>summary{min-height:56px;display:flex;align-items:center}
+html:not([data-easy="on"]) .search-result{padding:14px 4px}
+@media (max-width:640px){.pill-wrap .chip{flex:1 1 auto}.panel-foot-row{gap:10px}}

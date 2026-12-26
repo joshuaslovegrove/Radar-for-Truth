@@ -4930,3 +4930,14 @@ via OpenBible.info are CC BY 4.0. Full list in
     and dictionary/commentary source text remain
     untouched and unselected. Download All 200
     files, about 61 MB. Cache v301.
+
+202ck. Pills and Points guard v302 (Dec 26,
+    2026): bullet engine refuses writing boxes,
+    Guided Trail note textarea leaves the bullet
+    selector, attributes carry through bullet
+    shape, false bold leads with digits rest.
+    Less clutter, no writing room lost.
+    Ergonomics: thumb-reach primary roads,
+    48px floor / 56px main choices, 10px pill
+    gaps, manipulation touch, no tap flash.
+    Cache v302.
