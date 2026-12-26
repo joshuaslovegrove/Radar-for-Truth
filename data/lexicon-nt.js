@@ -35,6 +35,10 @@
    clean entries added, verse-alignment verified. */
 /* Batch 3 completion v254 (Dec 25, 2026): clean entries/forms added, verse-alignment verified; multi-root verbs left untraced. */
 /* Reference completion batch 6 v257 (Dec 25, 2026): one-notch tier continued, no gate lowered; u>=3 pool at these gates now exhausted. */
+/* Reference completion batch 10 v261 (Dec 25, 2026):
+   lc1 noun/verb hapax entries (147; cots/mists/spice
+   held, no senses entry) + u2 severity/tearing +
+   25 clean FORM-U1 patches + trumpets; traced 2,367 NT. */
 window.RADAR_LEXICON_NT = [
  {
   "id": "name-jesus-nt",
@@ -2211,7 +2215,8 @@ window.RADAR_LEXICON_NT = [
   "kind": "keyword",
   "forms": [
    "crowd",
-   "crowds"
+   "crowds",
+   "multitudes"
   ],
   "orig": "ochlos ὄχλος",
   "strongs": "G3793",
@@ -2224,7 +2229,7 @@ window.RADAR_LEXICON_NT = [
    "root-g2064",
    "root-g2036"
   ],
-  "count": 165,
+  "count": 166,
   "first": [
    39,
    4,
@@ -2266,7 +2271,8 @@ window.RADAR_LEXICON_NT = [
   "kind": "keyword",
   "forms": [
    "glory",
-   "glorious"
+   "glorious",
+   "glories"
   ],
   "orig": "doxa δόξα",
   "strongs": "G1391",
@@ -2279,7 +2285,7 @@ window.RADAR_LEXICON_NT = [
    "name-jesus-nt",
    "root-g1325"
   ],
-  "count": 163,
+  "count": 164,
   "first": [
    39,
    4,
@@ -7066,7 +7072,8 @@ window.RADAR_LEXICON_NT = [
   "forms": [
    "tomb",
    "tombs",
-   "graves"
+   "graves",
+   "monuments"
   ],
   "orig": "mnemeion μνημεῖον",
   "strongs": "G3419",
@@ -7079,7 +7086,7 @@ window.RADAR_LEXICON_NT = [
    "root-g2064",
    "root-g3037"
   ],
-  "count": 55,
+  "count": 56,
   "first": [
    39,
    8,
@@ -8571,7 +8578,8 @@ window.RADAR_LEXICON_NT = [
   "label": "woe",
   "kind": "keyword",
   "forms": [
-   "woe"
+   "woe",
+   "woes"
   ],
   "orig": "ouai οὐαί",
   "strongs": "G3759",
@@ -8584,7 +8592,7 @@ window.RADAR_LEXICON_NT = [
    "root-g1122",
    "root-g5273"
   ],
-  "count": 42,
+  "count": 43,
   "first": [
    39,
    11,
@@ -13185,7 +13193,8 @@ window.RADAR_LEXICON_NT = [
   "forms": [
    "credited",
    "regarded",
-   "reckoned"
+   "reckoned",
+   "credits"
   ],
   "orig": "logizomai λογίζομαι",
   "strongs": "G3049",
@@ -13198,13 +13207,13 @@ window.RADAR_LEXICON_NT = [
    "name-abraham-nt",
    "root-g2532"
   ],
-  "count": 25,
+  "count": 26,
   "first": [
    39,
    14,
    5
   ],
-  "refs": "39.14.5 39.21.46 40.10.42 41.3.23 43.5.13 43.22.12 44.2.26 44.4.3 44.4.4 44.4.5 44.4.9 44.4.10 44.4.11 44.4.22 44.4.23 44.4.24 44.9.7 44.9.8 46.5.16 46.11.12 47.3.6 49.4.17 52.1.10 57.11.18 58.2.23",
+  "refs": "39.14.5 39.21.46 40.10.42 41.3.23 43.5.13 43.22.12 44.2.26 44.4.3 44.4.4 44.4.5 44.4.6 44.4.9 44.4.10 44.4.11 44.4.22 44.4.23 44.4.24 44.9.7 44.9.8 46.5.16 46.11.12 47.3.6 49.4.17 52.1.10 57.11.18 58.2.23",
   "firstAlign": [
    44,
    2,
@@ -13242,7 +13251,8 @@ window.RADAR_LEXICON_NT = [
   "label": "altar",
   "kind": "keyword",
   "forms": [
-   "altar"
+   "altar",
+   "altars"
   ],
   "orig": "thysiasterion θυσιαστήριον",
   "strongs": "G2379",
@@ -13255,13 +13265,13 @@ window.RADAR_LEXICON_NT = [
    "root-g2064",
    "root-g4374"
   ],
-  "count": 24,
+  "count": 25,
   "first": [
    39,
    5,
    23
   ],
-  "refs": "39.5.23 39.5.24 39.23.18 39.23.19 39.23.20 39.23.35 41.1.11 41.11.51 43.17.23 45.9.13 45.10.18 57.7.13 57.9.4 57.11.17 57.13.10 58.2.21 65.6.9 65.8.3 65.8.5 65.9.13 65.11.1 65.14.18 65.16.7"
+  "refs": "39.5.23 39.5.24 39.23.18 39.23.19 39.23.20 39.23.35 41.1.11 41.11.51 43.17.23 44.11.3 45.9.13 45.10.18 57.7.13 57.9.4 57.11.17 57.13.10 58.2.21 65.6.9 65.8.3 65.8.5 65.9.13 65.11.1 65.14.18 65.16.7"
  },
  {
   "id": "root-g1320",
@@ -14945,7 +14955,8 @@ window.RADAR_LEXICON_NT = [
   "label": "trumpet",
   "kind": "keyword",
   "forms": [
-   "trumpet"
+   "trumpet",
+   "trumpets"
   ],
   "orig": "salpinx σάλπιγξ",
   "strongs": "G4536",
@@ -14958,13 +14969,13 @@ window.RADAR_LEXICON_NT = [
    "root-g5456",
    "root-g4537"
   ],
-  "count": 19,
+  "count": 21,
   "first": [
    39,
    6,
    2
   ],
-  "refs": "39.6.2 39.24.31 45.14.8 45.15.52 51.4.16 57.12.19 65.1.10 65.4.1 65.8.7 65.8.8 65.8.10 65.8.12 65.8.13 65.9.1 65.9.13 65.9.14 65.10.7 65.11.15",
+  "refs": "39.6.2 39.24.31 45.14.8 45.15.52 51.4.16 57.12.19 65.1.10 65.4.1 65.8.2 65.8.6 65.8.7 65.8.8 65.8.10 65.8.12 65.8.13 65.9.1 65.9.13 65.9.14 65.10.7 65.11.15",
   "firstAlign": [
    39,
    24,
@@ -24315,7 +24326,8 @@ window.RADAR_LEXICON_NT = [
   "label": "horns",
   "kind": "keyword",
   "forms": [
-   "horns"
+   "horns",
+   "horn"
   ],
   "orig": "keras κέρας",
   "strongs": "G2768",
@@ -24328,13 +24340,13 @@ window.RADAR_LEXICON_NT = [
    "root-g2342",
    "root-g2033"
   ],
-  "count": 10,
+  "count": 11,
   "first": [
    65,
    5,
    6
   ],
-  "refs": "65.5.6 65.9.13 65.12.3 65.13.1 65.13.11 65.17.3 65.17.7 65.17.12 65.17.16"
+  "refs": "41.1.69 65.5.6 65.9.13 65.12.3 65.13.1 65.13.11 65.17.3 65.17.7 65.17.12 65.17.16"
  },
  {
   "id": "root-g4537",
@@ -25105,7 +25117,8 @@ window.RADAR_LEXICON_NT = [
   "label": "restored",
   "kind": "keyword",
   "forms": [
-   "restored"
+   "restored",
+   "restores"
   ],
   "orig": "apokathistemi ἀποκαθίστημι",
   "strongs": "G600",
@@ -25118,13 +25131,13 @@ window.RADAR_LEXICON_NT = [
    "name-jesus-nt",
    "root-g2036"
   ],
-  "count": 9,
+  "count": 10,
   "first": [
    39,
    12,
    13
   ],
-  "refs": "39.12.13 39.15.31 40.3.5 40.8.25 41.6.10 43.9.18 56.1.22 57.6.6 57.13.19"
+  "refs": "39.12.13 39.15.31 40.3.5 40.8.25 40.9.12 41.6.10 43.9.18 56.1.22 57.6.6 57.13.19"
  },
  {
   "id": "root-g3558",
@@ -27545,7 +27558,9 @@ window.RADAR_LEXICON_NT = [
   "kind": "keyword",
   "forms": [
    "manager",
-   "stewards"
+   "stewards",
+   "trustees",
+   "steward"
   ],
   "orig": "oikonomos οἰκονόμος",
   "strongs": "G3623",
@@ -27558,13 +27573,13 @@ window.RADAR_LEXICON_NT = [
    "root-g1135",
    "root-g611"
   ],
-  "count": 11,
+  "count": 13,
   "first": [
    41,
    8,
    3
   ],
-  "refs": "41.8.3 41.12.42 41.16.1 41.16.2 41.16.3 41.16.6 41.16.8 45.4.1 45.4.2 53.3.12 59.4.10",
+  "refs": "41.8.3 41.12.42 41.16.1 41.16.2 41.16.3 41.16.6 41.16.8 45.4.1 45.4.2 47.4.2 53.3.12 55.1.7 59.4.10",
   "firstAlign": [
    41,
    12,
@@ -29357,7 +29372,8 @@ window.RADAR_LEXICON_NT = [
   "kind": "keyword",
   "forms": [
    "lamps",
-   "torches"
+   "torches",
+   "torch"
   ],
   "orig": "lampas λαμπάς",
   "strongs": "G2985",
@@ -29370,13 +29386,13 @@ window.RADAR_LEXICON_NT = [
    "root-g3933",
    "root-g3474"
   ],
-  "count": 9,
+  "count": 10,
   "first": [
    39,
    25,
    1
   ],
-  "refs": "39.25.1 39.25.3 39.25.4 39.25.7 39.25.8 41.12.35 42.18.3 43.20.8 65.4.5"
+  "refs": "39.25.1 39.25.3 39.25.4 39.25.7 39.25.8 41.12.35 42.18.3 43.20.8 65.4.5 65.8.10"
  },
  {
   "id": "root-g2351",
@@ -33706,7 +33722,8 @@ window.RADAR_LEXICON_NT = [
   "kind": "keyword",
   "forms": [
    "adulterous",
-   "adulteress"
+   "adulteress",
+   "adulteresses"
   ],
   "orig": "moichalis μοιχαλίς",
   "strongs": "G3428",
@@ -33719,13 +33736,13 @@ window.RADAR_LEXICON_NT = [
    "root-g4592",
    "root-g3756"
   ],
-  "count": 5,
+  "count": 6,
   "first": [
    39,
    12,
    39
   ],
-  "refs": "39.12.39 39.16.4 40.8.38 44.7.3"
+  "refs": "39.12.39 39.16.4 40.8.38 44.7.3 58.4.4"
  },
  {
   "id": "root-g2719",
@@ -33969,7 +33986,8 @@ window.RADAR_LEXICON_NT = [
   "kind": "keyword",
   "forms": [
    "den",
-   "caves"
+   "caves",
+   "cave"
   ],
   "orig": "spelaion σπήλαιον",
   "strongs": "G4693",
@@ -33982,13 +34000,13 @@ window.RADAR_LEXICON_NT = [
    "root-g4335",
    "root-g3027"
   ],
-  "count": 5,
+  "count": 6,
   "first": [
    39,
    21,
    13
   ],
-  "refs": "39.21.13 40.11.17 41.19.46 57.11.38 65.6.15"
+  "refs": "39.21.13 40.11.17 41.19.46 42.11.38 57.11.38 65.6.15"
  },
  {
   "id": "root-g3667",
@@ -35020,7 +35038,8 @@ window.RADAR_LEXICON_NT = [
   "label": "fifty",
   "kind": "keyword",
   "forms": [
-   "fifty"
+   "fifty",
+   "fifties"
   ],
   "orig": "pentekonta πεντήκοντα",
   "strongs": "G4004",
@@ -35033,13 +35052,13 @@ window.RADAR_LEXICON_NT = [
    "root-g4002",
    "root-g1540"
   ],
-  "count": 5,
+  "count": 6,
   "first": [
    41,
    7,
    41
   ],
-  "refs": "41.7.41 41.9.14 41.16.6 42.8.57 43.19.19"
+  "refs": "40.6.40 41.7.41 41.9.14 41.16.6 42.8.57 43.19.19"
  },
  {
   "id": "root-g48",
@@ -35342,7 +35361,8 @@ window.RADAR_LEXICON_NT = [
   "label": "proconsul",
   "kind": "keyword",
   "forms": [
-   "proconsul"
+   "proconsul",
+   "proconsuls"
   ],
   "orig": "anthypatos ἀνθύπατος",
   "strongs": "G446",
@@ -35350,13 +35370,13 @@ window.RADAR_LEXICON_NT = [
   "certainty": "standard",
   "share": 100,
   "related": [],
-  "count": 5,
+  "count": 6,
   "first": [
    43,
    13,
    7
   ],
-  "refs": "43.13.7 43.13.8 43.13.12 43.18.12"
+  "refs": "43.13.7 43.13.8 43.13.12 43.18.12 43.19.38"
  },
  {
   "id": "root-g3034",
@@ -37130,7 +37150,8 @@ window.RADAR_LEXICON_NT = [
   "kind": "keyword",
   "forms": [
    "armies",
-   "troops"
+   "troops",
+   "army"
   ],
   "orig": "strateuma στράτευμα",
   "strongs": "G4753",
@@ -37141,7 +37162,7 @@ window.RADAR_LEXICON_NT = [
    "root-g1492",
    "root-g2462"
   ],
-  "count": 7,
+  "count": 8,
   "first": [
    39,
    22,
@@ -38878,7 +38899,8 @@ window.RADAR_LEXICON_NT = [
   "label": "merchants",
   "kind": "keyword",
   "forms": [
-   "merchants"
+   "merchants",
+   "merchant"
   ],
   "orig": "emporos ἔμπορος",
   "strongs": "G1713",
@@ -38891,13 +38913,13 @@ window.RADAR_LEXICON_NT = [
    "root-g2799",
    "root-g3996"
   ],
-  "count": 4,
+  "count": 5,
   "first": [
    65,
    18,
    3
   ],
-  "refs": "65.18.3 65.18.11 65.18.15 65.18.23"
+  "refs": "39.13.45 65.18.3 65.18.11 65.18.15 65.18.23"
  },
  {
   "id": "name-zealot-nt",
@@ -40388,7 +40410,8 @@ window.RADAR_LEXICON_NT = [
   "label": "scorched",
   "kind": "keyword",
   "forms": [
-   "scorched"
+   "scorched",
+   "scorch"
   ],
   "orig": "kaumatizo καυματίζω",
   "strongs": "G2739",
@@ -40401,13 +40424,13 @@ window.RADAR_LEXICON_NT = [
    "root-g3583",
    "root-g4491"
   ],
-  "count": 3,
+  "count": 4,
   "first": [
    39,
    13,
    6
   ],
-  "refs": "39.13.6 40.4.6 65.16.9"
+  "refs": "39.13.6 40.4.6 65.16.8 65.16.9"
  },
  {
   "id": "root-g985",
@@ -42691,7 +42714,8 @@ window.RADAR_LEXICON_NT = [
   "label": "tails",
   "kind": "keyword",
   "forms": [
-   "tails"
+   "tails",
+   "tail"
   ],
   "orig": "oura οὐρά",
   "strongs": "G3769",
@@ -42702,13 +42726,13 @@ window.RADAR_LEXICON_NT = [
    "root-g5613",
    "root-g1411"
   ],
-  "count": 3,
+  "count": 4,
   "first": [
    65,
    9,
    10
   ],
-  "refs": "65.9.10 65.9.19"
+  "refs": "65.9.10 65.9.19 65.12.4"
  },
  {
   "id": "root-g4147",
@@ -47508,7 +47532,8 @@ window.RADAR_LEXICON_NT = [
   "kind": "name",
   "forms": [
    "Legion",
-   "legion"
+   "legion",
+   "legions"
   ],
   "orig": "legeon λεγεών",
   "strongs": "G3003",
@@ -47519,13 +47544,13 @@ window.RADAR_LEXICON_NT = [
    "root-g3686",
    "name-jesus-nt"
   ],
-  "count": 3,
+  "count": 4,
   "first": [
    40,
    5,
    9
   ],
-  "refs": "40.5.9 40.5.15 41.8.30"
+  "refs": "39.26.53 40.5.9 40.5.15 41.8.30"
  },
  {
   "id": "name-joses-nt",
@@ -52809,7 +52834,8 @@ window.RADAR_LEXICON_NT = [
   "label": "vipers",
   "kind": "keyword",
   "forms": [
-   "vipers"
+   "vipers",
+   "viper"
   ],
   "orig": "echidna ἔχιδνα",
   "strongs": "G2191",
@@ -52820,13 +52846,13 @@ window.RADAR_LEXICON_NT = [
    "name-god-nt",
    "name-jesus-nt"
   ],
-  "count": 5,
+  "count": 6,
   "first": [
    39,
    3,
    7
   ],
-  "refs": "39.3.7 39.12.34 39.23.33 41.3.7 44.3.13"
+  "refs": "39.3.7 39.12.34 39.23.33 41.3.7 43.28.3 44.3.13"
  },
  {
   "id": "root-perishable",
@@ -52943,7 +52969,8 @@ window.RADAR_LEXICON_NT = [
   "label": "antichrist",
   "kind": "keyword",
   "forms": [
-   "antichrist"
+   "antichrist",
+   "antichrists"
   ],
   "orig": "antíchristos ἀντίχριστος",
   "strongs": "G500",
@@ -52951,7 +52978,7 @@ window.RADAR_LEXICON_NT = [
   "certainty": "standard",
   "share": 100,
   "related": [],
-  "count": 4,
+  "count": 5,
   "first": [
    61,
    2,
@@ -53159,7 +53186,8 @@ window.RADAR_LEXICON_NT = [
   "label": "manger",
   "kind": "keyword",
   "forms": [
-   "manger"
+   "manger",
+   "stall"
   ],
   "orig": "phátnē φάτνη",
   "strongs": "G5336",
@@ -53167,20 +53195,21 @@ window.RADAR_LEXICON_NT = [
   "certainty": "standard",
   "share": 100,
   "related": [],
-  "count": 3,
+  "count": 4,
   "first": [
    41,
    2,
    7
   ],
-  "refs": "41.2.7 41.2.12 41.2.16"
+  "refs": "41.2.7 41.2.12 41.2.16 41.13.15"
  },
  {
   "id": "root-swindlers",
   "label": "swindlers",
   "kind": "keyword",
   "forms": [
-   "swindlers"
+   "swindlers",
+   "swindler"
   ],
   "orig": "hárpax ἅρπαξ",
   "strongs": "G727",
@@ -53188,13 +53217,13 @@ window.RADAR_LEXICON_NT = [
   "certainty": "standard",
   "share": 100,
   "related": [],
-  "count": 3,
+  "count": 4,
   "first": [
    41,
    18,
    11
   ],
-  "refs": "41.18.11 45.5.10 45.6.10"
+  "refs": "41.18.11 45.5.10 45.5.11 45.6.10"
  },
  {
   "id": "name-paradise",
@@ -54067,7 +54096,8 @@ window.RADAR_LEXICON_NT = [
   "label": "evangelist",
   "kind": "keyword",
   "forms": [
-   "evangelist"
+   "evangelist",
+   "evangelists"
   ],
   "orig": "euangelistḗs εὐαγγελιστής",
   "strongs": "G2099",
@@ -54075,13 +54105,13 @@ window.RADAR_LEXICON_NT = [
   "certainty": "standard",
   "share": 100,
   "related": [],
-  "count": 2,
+  "count": 3,
   "first": [
    43,
    21,
    8
   ],
-  "refs": "43.21.8 54.4.5"
+  "refs": "43.21.8 48.4.11 54.4.5"
  },
  {
   "id": "name-eve-nt",
@@ -57767,5 +57797,3134 @@ window.RADAR_LEXICON_NT = [
    20
   ],
   "refs": "65.2.20"
+ },
+ {
+  "id": "root-g3400",
+  "label": "mile",
+  "kind": "keyword",
+  "forms": [
+   "mile"
+  ],
+  "orig": "mílion μίλιον",
+  "strongs": "G3400",
+  "meaning": "A thousand paces, i.e. a \"mile\".",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   39,
+   5,
+   41
+  ],
+  "refs": "39.5.41"
+ },
+ {
+  "id": "root-g5188",
+  "label": "smoldering",
+  "kind": "keyword",
+  "forms": [
+   "smoldering"
+  ],
+  "orig": "týphō τύφω",
+  "strongs": "G5188",
+  "meaning": "To make a smoke, i.e. slowly consume without flame.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   39,
+   12,
+   20
+  ],
+  "refs": "39.12.20"
+ },
+ {
+  "id": "root-g1197",
+  "label": "bundles",
+  "kind": "keyword",
+  "forms": [
+   "bundles"
+  ],
+  "orig": "désmē δέσμη",
+  "strongs": "G1197",
+  "meaning": "A bundle.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   39,
+   13,
+   30
+  ],
+  "refs": "39.13.30"
+ },
+ {
+  "id": "root-g44",
+  "label": "hook",
+  "kind": "keyword",
+  "forms": [
+   "hook"
+  ],
+  "orig": "ánkistron ἄγκιστρον",
+  "strongs": "G44",
+  "meaning": "A hook (as bent).",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   39,
+   17,
+   27
+  ],
+  "refs": "39.17.27"
+ },
+ {
+  "id": "root-g930",
+  "label": "jailers",
+  "kind": "keyword",
+  "forms": [
+   "jailers"
+  ],
+  "orig": "basanistḗs βασανιστής",
+  "strongs": "G930",
+  "meaning": "A torturer.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   39,
+   18,
+   34
+  ],
+  "refs": "39.18.34"
+ },
+ {
+  "id": "root-g5440",
+  "label": "phylacteries",
+  "kind": "keyword",
+  "forms": [
+   "phylacteries"
+  ],
+  "orig": "phylaktḗrion φυλακτήριον",
+  "strongs": "G5440",
+  "meaning": "A guard-case, i.e. \"phylactery\" for wearing slips of Scripture texts.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   39,
+   23,
+   5
+  ],
+  "refs": "39.23.5"
+ },
+ {
+  "id": "root-g432",
+  "label": "dill",
+  "kind": "keyword",
+  "forms": [
+   "dill"
+  ],
+  "orig": "ánēthon ἄνηθον",
+  "strongs": "G432",
+  "meaning": "Dill.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   39,
+   23,
+   23
+  ],
+  "refs": "39.23.23"
+ },
+ {
+  "id": "root-g2951",
+  "label": "cumin",
+  "kind": "keyword",
+  "forms": [
+   "cumin"
+  ],
+  "orig": "kýminon κύμινον",
+  "strongs": "G2951",
+  "meaning": "Dill or fennel (\"cummin\").",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   39,
+   23,
+   23
+  ],
+  "refs": "39.23.23"
+ },
+ {
+  "id": "root-g2971",
+  "label": "gnat",
+  "kind": "keyword",
+  "forms": [
+   "gnat"
+  ],
+  "orig": "kṓnōps κώνωψ",
+  "strongs": "G2971",
+  "meaning": "A mosquito (from its stinging proboscis).",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   39,
+   23,
+   24
+  ],
+  "refs": "39.23.24"
+ },
+ {
+  "id": "root-g5133",
+  "label": "bankers",
+  "kind": "keyword",
+  "forms": [
+   "bankers"
+  ],
+  "orig": "trapezítēs τραπεζίτης",
+  "strongs": "G5133",
+  "meaning": "A money-broker or banker.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   39,
+   25,
+   27
+  ],
+  "refs": "39.25.27"
+ },
+ {
+  "id": "root-g4344",
+  "label": "cushion",
+  "kind": "keyword",
+  "forms": [
+   "cushion"
+  ],
+  "orig": "proskephálaion προσκεφάλαιον",
+  "strongs": "G4344",
+  "meaning": "Something for the head, i.e. a cushion.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   40,
+   4,
+   38
+  ],
+  "refs": "40.4.38"
+ },
+ {
+  "id": "root-g4688",
+  "label": "executioner",
+  "kind": "keyword",
+  "forms": [
+   "executioner"
+  ],
+  "orig": "spekoulátōr σπεκουλάτωρ",
+  "strongs": "G4688",
+  "meaning": "A speculator, i.e. military scout (spy or (by extension) life-guardsman).",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   40,
+   6,
+   27
+  ],
+  "refs": "40.6.27"
+ },
+ {
+  "id": "root-g1102",
+  "label": "launderer",
+  "kind": "keyword",
+  "forms": [
+   "launderer"
+  ],
+  "orig": "gnapheús γναφεύς",
+  "strongs": "G1102",
+  "meaning": "A cloth-dresser.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   40,
+   9,
+   3
+  ],
+  "refs": "40.9.3"
+ },
+ {
+  "id": "root-g4955",
+  "label": "rebels",
+  "kind": "keyword",
+  "forms": [
+   "rebels"
+  ],
+  "orig": "systasiastḗs συστασιαστής",
+  "strongs": "G4955",
+  "meaning": "A fellow-insurgent.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   40,
+   15,
+   7
+  ],
+  "refs": "40.15.7"
+ },
+ {
+  "id": "root-g3790",
+  "label": "brow",
+  "kind": "keyword",
+  "forms": [
+   "brow"
+  ],
+  "orig": "ophrŷs ὀφρῦς",
+  "strongs": "G3790",
+  "meaning": "The eye-\"brow\" or forehead, i.e. (figuratively) the brink of a precipice.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   41,
+   4,
+   29
+  ],
+  "refs": "41.4.29"
+ },
+ {
+  "id": "root-g2766",
+  "label": "tiles",
+  "kind": "keyword",
+  "forms": [
+   "tiles"
+  ],
+  "orig": "kéramos κέραμος",
+  "strongs": "G2766",
+  "meaning": "Earthenware, i.e. a tile (by analogy, a thin roof or awning).",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   41,
+   5,
+   19
+  ],
+  "refs": "41.5.19"
+ },
+ {
+  "id": "root-g2429",
+  "label": "moisture",
+  "kind": "keyword",
+  "forms": [
+   "moisture"
+  ],
+  "orig": "hikmás ἰκμάς",
+  "strongs": "G2429",
+  "meaning": "Dampness.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   41,
+   8,
+   6
+  ],
+  "refs": "41.8.6"
+ },
+ {
+  "id": "root-g354",
+  "label": "ascension",
+  "kind": "keyword",
+  "forms": [
+   "ascension"
+  ],
+  "orig": "análēpsis ἀνάληψις",
+  "strongs": "G354",
+  "meaning": "Ascension.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   41,
+   9,
+   51
+  ],
+  "refs": "41.9.51"
+ },
+ {
+  "id": "root-g723",
+  "label": "plow",
+  "kind": "keyword",
+  "forms": [
+   "plow"
+  ],
+  "orig": "árotron ἄροτρον",
+  "strongs": "G723",
+  "meaning": "A plow.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   41,
+   9,
+   62
+  ],
+  "refs": "41.9.62"
+ },
+ {
+  "id": "root-g4795",
+  "label": "chance",
+  "kind": "keyword",
+  "forms": [
+   "chance"
+  ],
+  "orig": "synkyría συγκυρία",
+  "strongs": "G4795",
+  "meaning": "From the base of 2962); concurrence, i.e. accident.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   41,
+   10,
+   31
+  ],
+  "refs": "41.10.31"
+ },
+ {
+  "id": "root-g3830",
+  "label": "innkeeper",
+  "kind": "keyword",
+  "forms": [
+   "innkeeper"
+  ],
+  "orig": "pandocheús πανδοχεύς",
+  "strongs": "G3830",
+  "meaning": "An innkeeper (warden of a caravanserai).",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   41,
+   10,
+   35
+  ],
+  "refs": "41.10.35"
+ },
+ {
+  "id": "root-g335",
+  "label": "persistence",
+  "kind": "keyword",
+  "forms": [
+   "persistence"
+  ],
+  "orig": "anaídeia ἀναίδεια",
+  "strongs": "G335",
+  "meaning": "Impudence, i.e. (by implication) importunity.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   41,
+   11,
+   8
+  ],
+  "refs": "41.11.8"
+ },
+ {
+  "id": "root-g5609",
+  "label": "egg",
+  "kind": "keyword",
+  "forms": [
+   "egg"
+  ],
+  "orig": "ōón ᾠόν",
+  "strongs": "G5609",
+  "meaning": "An \"egg\".",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   41,
+   11,
+   12
+  ],
+  "refs": "41.11.12"
+ },
+ {
+  "id": "root-g2926",
+  "label": "cellar",
+  "kind": "keyword",
+  "forms": [
+   "cellar"
+  ],
+  "orig": "krýptē κρύπτη",
+  "strongs": "G2926",
+  "meaning": "A hidden place, i.e. cellar (\"crypt\").",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   41,
+   11,
+   33
+  ],
+  "refs": "41.11.33"
+ },
+ {
+  "id": "root-g4076",
+  "label": "rue",
+  "kind": "keyword",
+  "forms": [
+   "rue"
+  ],
+  "orig": "pḗganon πήγανον",
+  "strongs": "G4076",
+  "meaning": "Rue (from its thick or fleshy leaves).",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   41,
+   11,
+   42
+  ],
+  "refs": "41.11.42"
+ },
+ {
+  "id": "root-g2876",
+  "label": "ravens",
+  "kind": "keyword",
+  "forms": [
+   "ravens"
+  ],
+  "orig": "kórax κόραξ",
+  "strongs": "G2876",
+  "meaning": "A crow (from its voracity).",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   41,
+   12,
+   24
+  ],
+  "refs": "41.12.24"
+ },
+ {
+  "id": "root-g3655",
+  "label": "shower",
+  "kind": "keyword",
+  "forms": [
+   "shower"
+  ],
+  "orig": "ómbros ὄμβρος",
+  "strongs": "G3655",
+  "meaning": "A thunder storm.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   41,
+   12,
+   54
+  ],
+  "refs": "41.12.54"
+ },
+ {
+  "id": "root-g1160",
+  "label": "cost",
+  "kind": "keyword",
+  "forms": [
+   "cost"
+  ],
+  "orig": "dapánē δαπάνη",
+  "strongs": "G1160",
+  "meaning": "Expense (as consuming).",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   41,
+   14,
+   28
+  ],
+  "refs": "41.14.28"
+ },
+ {
+  "id": "root-g2769",
+  "label": "pods",
+  "kind": "keyword",
+  "forms": [
+   "pods"
+  ],
+  "orig": "kerátion κεράτιον",
+  "strongs": "G2769",
+  "meaning": "Something horned, i.e. (specially) the pod of the carob-tree.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   41,
+   15,
+   16
+  ],
+  "refs": "41.15.16"
+ },
+ {
+  "id": "root-g5525",
+  "label": "dancing",
+  "kind": "keyword",
+  "forms": [
+   "dancing"
+  ],
+  "orig": "chorós χορός",
+  "strongs": "G5525",
+  "meaning": "A ring, i.e. round dance (\"choir\".",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   41,
+   15,
+   25
+  ],
+  "refs": "41.15.25"
+ },
+ {
+  "id": "root-g5490",
+  "label": "chasm",
+  "kind": "keyword",
+  "forms": [
+   "chasm"
+  ],
+  "orig": "chásma χάσμα",
+  "strongs": "G5490",
+  "meaning": "A \"chasm\" or vacancy (impassable interval).",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   41,
+   16,
+   26
+  ],
+  "refs": "41.16.26"
+ },
+ {
+  "id": "root-g5482",
+  "label": "barricade",
+  "kind": "keyword",
+  "forms": [
+   "barricade"
+  ],
+  "orig": "chárax χάραξ",
+  "strongs": "G5482",
+  "meaning": "Akin to 1125 through the idea of scratching); a stake, i.e. (by implication) a palisade or rampart (military mound for circumvallation in a siege).",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   41,
+   19,
+   43
+  ],
+  "refs": "41.19.43"
+ },
+ {
+  "id": "root-g2897",
+  "label": "dissipation",
+  "kind": "keyword",
+  "forms": [
+   "dissipation"
+  ],
+  "orig": "kraipálē κραιπάλη",
+  "strongs": "G2897",
+  "meaning": "Properly, a headache (as a seizure of pain) from drunkenness, i.e. (by implication) a debauch (by analogy, a glut).",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   41,
+   21,
+   34
+  ],
+  "refs": "41.21.34"
+ },
+ {
+  "id": "root-g2110",
+  "label": "benefactors",
+  "kind": "keyword",
+  "forms": [
+   "benefactors"
+  ],
+  "orig": "euergétēs εὐεργέτης",
+  "strongs": "G2110",
+  "meaning": "A worker of good, i.e. (specially) a philanthropist.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   41,
+   22,
+   25
+  ],
+  "refs": "41.22.25"
+ },
+ {
+  "id": "root-g4617",
+  "label": "sift",
+  "kind": "keyword",
+  "forms": [
+   "sift"
+  ],
+  "orig": "siniázō σινιάζω",
+  "strongs": "G4617",
+  "meaning": "To riddle (figuratively).",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   41,
+   22,
+   31
+  ],
+  "refs": "41.22.31"
+ },
+ {
+  "id": "root-g2402",
+  "label": "sweat",
+  "kind": "keyword",
+  "forms": [
+   "sweat"
+  ],
+  "orig": "hidrṓs ἱδρώς",
+  "strongs": "G2402",
+  "meaning": "Perspiration.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   41,
+   22,
+   44
+  ],
+  "refs": "41.22.44"
+ },
+ {
+  "id": "root-g5416",
+  "label": "whip",
+  "kind": "keyword",
+  "forms": [
+   "whip"
+  ],
+  "orig": "phragéllion φραγέλλιον",
+  "strongs": "G5416",
+  "meaning": "A whip, i.e. Roman lash as a public punishment.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   42,
+   2,
+   15
+  ],
+  "refs": "42.2.15"
+ },
+ {
+  "id": "root-g2353",
+  "label": "livestock",
+  "kind": "keyword",
+  "forms": [
+   "livestock"
+  ],
+  "orig": "thrémma θρέμμα",
+  "strongs": "G2353",
+  "meaning": "Stock (as raised on a farm).",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   42,
+   4,
+   12
+  ],
+  "refs": "42.4.12"
+ },
+ {
+  "id": "root-g3537",
+  "label": "basin",
+  "kind": "keyword",
+  "forms": [
+   "basin"
+  ],
+  "orig": "niptḗr νιπτήρ",
+  "strongs": "G3537",
+  "meaning": "A ewer.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   42,
+   13,
+   5
+  ],
+  "refs": "42.13.5"
+ },
+ {
+  "id": "root-g4418",
+  "label": "heel",
+  "kind": "keyword",
+  "forms": [
+   "heel"
+  ],
+  "orig": "ptérna πτέρνα",
+  "strongs": "G4418",
+  "meaning": "The heel (figuratively).",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   42,
+   13,
+   18
+  ],
+  "refs": "42.13.18"
+ },
+ {
+  "id": "root-g5322",
+  "label": "lanterns",
+  "kind": "keyword",
+  "forms": [
+   "lanterns"
+  ],
+  "orig": "phanós φανός",
+  "strongs": "G5322",
+  "meaning": "A lightener, i.e. light; lantern.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   42,
+   18,
+   3
+  ],
+  "refs": "42.18.3"
+ },
+ {
+  "id": "root-g2336",
+  "label": "sheath",
+  "kind": "keyword",
+  "forms": [
+   "sheath"
+  ],
+  "orig": "thḗkē θήκη",
+  "strongs": "G2336",
+  "meaning": "A receptacle, i.e. scabbard.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   42,
+   18,
+   11
+  ],
+  "refs": "42.18.11"
+ },
+ {
+  "id": "root-g3395",
+  "label": "mixture",
+  "kind": "keyword",
+  "forms": [
+   "mixture"
+  ],
+  "orig": "mígma μίγμα",
+  "strongs": "G3395",
+  "meaning": "A compound.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   42,
+   19,
+   39
+  ],
+  "refs": "42.19.39"
+ },
+ {
+  "id": "root-g250",
+  "label": "aloes",
+  "kind": "keyword",
+  "forms": [
+   "aloes"
+  ],
+  "orig": "alóē ἀλόη",
+  "strongs": "G250",
+  "meaning": "Aloes (the gum).",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   42,
+   19,
+   39
+  ],
+  "refs": "42.19.39"
+ },
+ {
+  "id": "root-g2780",
+  "label": "gardener",
+  "kind": "keyword",
+  "forms": [
+   "gardener"
+  ],
+  "orig": "kēpourós κηπουρός",
+  "strongs": "G2780",
+  "meaning": "A garden-keeper, i.e. gardener.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   42,
+   20,
+   15
+  ],
+  "refs": "42.20.15"
+ },
+ {
+  "id": "root-g5039",
+  "label": "proofs",
+  "kind": "keyword",
+  "forms": [
+   "proofs"
+  ],
+  "orig": "tekmḗrion τεκμήριον",
+  "strongs": "G5039",
+  "meaning": "A token (as defining a fact), i.e. criterion of certainty.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   43,
+   1,
+   3
+  ],
+  "refs": "43.1.3"
+ },
+ {
+  "id": "root-g1798",
+  "label": "dreams",
+  "kind": "keyword",
+  "forms": [
+   "dreams"
+  ],
+  "orig": "enýpnion ἐνύπνιον",
+  "strongs": "G1798",
+  "meaning": "Something seen in sleep, i.e. a dream (vision in a dream).",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   43,
+   2,
+   17
+  ],
+  "refs": "43.2.17"
+ },
+ {
+  "id": "root-g4974",
+  "label": "ankles",
+  "kind": "keyword",
+  "forms": [
+   "ankles"
+  ],
+  "orig": "sphyrón σφυρόν",
+  "strongs": "G4974",
+  "meaning": "Compare the feminine σφῦρα, a hammer); the ankle (as globular).",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   43,
+   3,
+   7
+  ],
+  "refs": "43.3.7"
+ },
+ {
+  "id": "root-g403",
+  "label": "refreshing",
+  "kind": "keyword",
+  "forms": [
+   "refreshing"
+  ],
+  "orig": "anápsyxis ἀνάψυξις",
+  "strongs": "G403",
+  "meaning": "Properly, a recovery of breath, i.e. (figuratively) revival.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   43,
+   3,
+   20
+  ],
+  "refs": "43.3.20"
+ },
+ {
+  "id": "root-g605",
+  "label": "restoration",
+  "kind": "keyword",
+  "forms": [
+   "restoration"
+  ],
+  "orig": "apokatástasis ἀποκατάστασις",
+  "strongs": "G605",
+  "meaning": "Reconstitution.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   43,
+   3,
+   21
+  ],
+  "refs": "43.3.21"
+ },
+ {
+  "id": "root-g3086",
+  "label": "redeemer",
+  "kind": "keyword",
+  "forms": [
+   "redeemer"
+  ],
+  "orig": "lytrōtḗs λυτρωτής",
+  "strongs": "G3086",
+  "meaning": "A redeemer (figuratively).",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   43,
+   7,
+   35
+  ],
+  "refs": "43.7.35"
+ },
+ {
+  "id": "root-g4725",
+  "label": "wreaths",
+  "kind": "keyword",
+  "forms": [
+   "wreaths"
+  ],
+  "orig": "stémma στέμμα",
+  "strongs": "G4725",
+  "meaning": "A wreath for show.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   43,
+   14,
+   13
+  ],
+  "refs": "43.14.13"
+ },
+ {
+  "id": "root-g1995",
+  "label": "conversion",
+  "kind": "keyword",
+  "forms": [
+   "conversion"
+  ],
+  "orig": "epistrophḗ ἐπιστροφή",
+  "strongs": "G1995",
+  "meaning": "Reversion, i.e. morally, revolution.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   43,
+   15,
+   3
+  ],
+  "refs": "43.15.3"
+ },
+ {
+  "id": "root-g2862",
+  "label": "colony",
+  "kind": "keyword",
+  "forms": [
+   "colony"
+  ],
+  "orig": "kolōnía κολωνία",
+  "strongs": "G2862",
+  "meaning": "A Roman \"colony\" for veterans.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   43,
+   16,
+   12
+  ],
+  "refs": "43.16.12"
+ },
+ {
+  "id": "root-g5386",
+  "label": "philosophers",
+  "kind": "keyword",
+  "forms": [
+   "philosophers"
+  ],
+  "orig": "philósophos φιλόσοφος",
+  "strongs": "G5386",
+  "meaning": "Fond of wise things, i.e. a \"philosopher\".",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   43,
+   17,
+   18
+  ],
+  "refs": "43.17.18"
+ },
+ {
+  "id": "root-g4691",
+  "label": "babbler",
+  "kind": "keyword",
+  "forms": [
+   "babbler"
+  ],
+  "orig": "spermológos σπερμολόγος",
+  "strongs": "G4691",
+  "meaning": "A seed-picker (as the crow), i.e. (figuratively) a sponger, loafer (specially, a gossip or trifler in talk).",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   43,
+   17,
+   18
+  ],
+  "refs": "43.17.18"
+ },
+ {
+  "id": "root-g3734",
+  "label": "boundaries",
+  "kind": "keyword",
+  "forms": [
+   "boundaries"
+  ],
+  "orig": "horothesía ὁροθεσία",
+  "strongs": "G3734",
+  "meaning": "A limit-placing, i.e. (concretely) boundary-line.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   43,
+   17,
+   26
+  ],
+  "refs": "43.17.26"
+ },
+ {
+  "id": "root-g4635",
+  "label": "tentmakers",
+  "kind": "keyword",
+  "forms": [
+   "tentmakers"
+  ],
+  "orig": "skēnopoiós σκηνοποιός",
+  "strongs": "G4635",
+  "meaning": "A manufacturer of tents.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   43,
+   18,
+   3
+  ],
+  "refs": "43.18.3"
+ },
+ {
+  "id": "root-g4612",
+  "label": "aprons",
+  "kind": "keyword",
+  "forms": [
+   "aprons"
+  ],
+  "orig": "simikínthion σιμικίνθιον",
+  "strongs": "G4612",
+  "meaning": "A semicinctium or half-girding, i.e. narrow covering (apron).",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   43,
+   19,
+   12
+  ],
+  "refs": "43.19.12"
+ },
+ {
+  "id": "root-g1845",
+  "label": "exorcists",
+  "kind": "keyword",
+  "forms": [
+   "exorcists"
+  ],
+  "orig": "exorkistḗs ἐξορκιστής",
+  "strongs": "G1845",
+  "meaning": "One that binds by an oath (or spell), i.e. (by implication) an \"exorcist\" (conjurer).",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   43,
+   19,
+   13
+  ],
+  "refs": "43.19.13"
+ },
+ {
+  "id": "root-g695",
+  "label": "silversmith",
+  "kind": "keyword",
+  "forms": [
+   "silversmith"
+  ],
+  "orig": "argyrokópos ἀργυροκόπος",
+  "strongs": "G695",
+  "meaning": "A beater (i.e. worker) of silver.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   43,
+   19,
+   24
+  ],
+  "refs": "43.19.24"
+ },
+ {
+  "id": "root-g557",
+  "label": "disrepute",
+  "kind": "keyword",
+  "forms": [
+   "disrepute"
+  ],
+  "orig": "apelegmós ἀπελεγμός",
+  "strongs": "G557",
+  "meaning": "Refutation, i.e. (by implication) contempt.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   43,
+   19,
+   27
+  ],
+  "refs": "43.19.27"
+ },
+ {
+  "id": "root-g1187",
+  "label": "spearmen",
+  "kind": "keyword",
+  "forms": [
+   "spearmen"
+  ],
+  "orig": "dexiolábos δεξιολάβος",
+  "strongs": "G1187",
+  "meaning": "A guardsman (as if taking the right) or light-armed soldier.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   43,
+   23,
+   23
+  ],
+  "refs": "43.23.23"
+ },
+ {
+  "id": "root-g5325",
+  "label": "pomp",
+  "kind": "keyword",
+  "forms": [
+   "pomp"
+  ],
+  "orig": "phantasía φαντασία",
+  "strongs": "G5325",
+  "meaning": "(properly abstract) a (vain) show (\"fantasy\").",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   43,
+   25,
+   23
+  ],
+  "refs": "43.25.23"
+ },
+ {
+  "id": "root-g2979",
+  "label": "kick",
+  "kind": "keyword",
+  "forms": [
+   "kick"
+  ],
+  "orig": "laktízō λακτίζω",
+  "strongs": "G2979",
+  "meaning": "To recalcitrate.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   43,
+   26,
+   14
+  ],
+  "refs": "43.26.14"
+ },
+ {
+  "id": "root-g4631",
+  "label": "tackle",
+  "kind": "keyword",
+  "forms": [
+   "tackle"
+  ],
+  "orig": "skeuḗ σκευή",
+  "strongs": "G4631",
+  "meaning": "Furniture, i.e. spare tackle.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   43,
+   27,
+   19
+  ],
+  "refs": "43.27.19"
+ },
+ {
+  "id": "root-g736",
+  "label": "foresail",
+  "kind": "keyword",
+  "forms": [
+   "foresail"
+  ],
+  "orig": "artémōn ἀρτέμων",
+  "strongs": "G736",
+  "meaning": "Properly, something ready (or else more remotely from 142 (compare 740); something hung up), i.e. (specially) the topsail (rather foresail or jib) of a vessel.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   43,
+   27,
+   40
+  ],
+  "refs": "43.27.40"
+ },
+ {
+  "id": "root-g5434",
+  "label": "sticks",
+  "kind": "keyword",
+  "forms": [
+   "sticks"
+  ],
+  "orig": "phrýganon φρύγανον",
+  "strongs": "G5434",
+  "meaning": "Akin to the base of 5395); something desiccated, i.e. a dry twig.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   43,
+   28,
+   3
+  ],
+  "refs": "43.28.3"
+ },
+ {
+  "id": "root-g1420",
+  "label": "dysentery",
+  "kind": "keyword",
+  "forms": [
+   "dysentery"
+  ],
+  "orig": "dysentería δυσεντερία",
+  "strongs": "G1420",
+  "meaning": "A \"dysentery\".",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   43,
+   28,
+   8
+  ],
+  "refs": "43.28.8"
+ },
+ {
+  "id": "root-g2659",
+  "label": "stupor",
+  "kind": "keyword",
+  "forms": [
+   "stupor"
+  ],
+  "orig": "katányxis κατάνυξις",
+  "strongs": "G2659",
+  "meaning": "A prickling (sensation, as of the limbs asleep), i.e. (by implication, (perhaps by some confusion with 3506 or even with 3571)) stupor (lethargy).",
+  "certainty": "uncertain",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   44,
+   11,
+   8
+  ],
+  "refs": "44.11.8"
+ },
+ {
+  "id": "root-g3577",
+  "label": "backs",
+  "kind": "keyword",
+  "forms": [
+   "backs"
+  ],
+  "orig": "nōtos νῶτον",
+  "strongs": "G3577",
+  "meaning": "The back.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   44,
+   11,
+   10
+  ],
+  "refs": "44.11.10"
+ },
+ {
+  "id": "root-g4825",
+  "label": "counselor",
+  "kind": "keyword",
+  "forms": [
+   "counselor"
+  ],
+  "orig": "sýmboulos σύμβουλος",
+  "strongs": "G4825",
+  "meaning": "A consultor, i.e. adviser.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   44,
+   11,
+   34
+  ],
+  "refs": "44.11.34"
+ },
+ {
+  "id": "root-g356",
+  "label": "proportion",
+  "kind": "keyword",
+  "forms": [
+   "proportion"
+  ],
+  "orig": "analogía ἀναλογία",
+  "strongs": "G356",
+  "meaning": "Proportion.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   44,
+   12,
+   6
+  ],
+  "refs": "44.12.6"
+ },
+ {
+  "id": "root-g440",
+  "label": "coals",
+  "kind": "keyword",
+  "forms": [
+   "coals"
+  ],
+  "orig": "ánthrax ἄνθραξ",
+  "strongs": "G440",
+  "meaning": "A live coal.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   44,
+   12,
+   20
+  ],
+  "refs": "44.12.20"
+ },
+ {
+  "id": "root-g585",
+  "label": "demonstration",
+  "kind": "keyword",
+  "forms": [
+   "demonstration"
+  ],
+  "orig": "apódeixis ἀπόδειξις",
+  "strongs": "G585",
+  "meaning": "Manifestation.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   45,
+   2,
+   4
+  ],
+  "refs": "45.2.4"
+ },
+ {
+  "id": "root-g2562",
+  "label": "straw",
+  "kind": "keyword",
+  "forms": [
+   "straw"
+  ],
+  "orig": "kalámē καλάμη",
+  "strongs": "G2562",
+  "meaning": "A stalk of grain, i.e. (collectively) stubble.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   45,
+   3,
+   12
+  ],
+  "refs": "45.3.12"
+ },
+ {
+  "id": "root-g4027",
+  "label": "scum",
+  "kind": "keyword",
+  "forms": [
+   "scum"
+  ],
+  "orig": "perikátharma περικάθαρμα",
+  "strongs": "G4027",
+  "meaning": "Something cleaned off all around, i.e. refuse (figuratively).",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   45,
+   4,
+   13
+  ],
+  "refs": "45.4.13"
+ },
+ {
+  "id": "root-g558",
+  "label": "freedman",
+  "kind": "keyword",
+  "forms": [
+   "freedman"
+  ],
+  "orig": "apeleútheros ἀπελεύθερος",
+  "strongs": "G558",
+  "meaning": "One freed away, i.e. a freedman.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   45,
+   7,
+   22
+  ],
+  "refs": "45.7.22"
+ },
+ {
+  "id": "root-g2950",
+  "label": "cymbal",
+  "kind": "keyword",
+  "forms": [
+   "cymbal"
+  ],
+  "orig": "kýmbalon κύμβαλον",
+  "strongs": "G2950",
+  "meaning": "A \"cymbal\" (as hollow).",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   45,
+   13,
+   1
+  ],
+  "refs": "45.13.1"
+ },
+ {
+  "id": "root-g1328",
+  "label": "interpreter",
+  "kind": "keyword",
+  "forms": [
+   "interpreter"
+  ],
+  "orig": "diermēneutḗs διερμηνευτής",
+  "strongs": "G1328",
+  "meaning": "An explainer.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   45,
+   14,
+   28
+  ],
+  "refs": "45.14.28"
+ },
+ {
+  "id": "root-g4493",
+  "label": "twinkling",
+  "kind": "keyword",
+  "forms": [
+   "twinkling"
+  ],
+  "orig": "rhipḗ ῥιπή",
+  "strongs": "G4493",
+  "meaning": "A jerk (of the eye, i.e. (by analogy) an instant).",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   45,
+   15,
+   52
+  ],
+  "refs": "45.15.52"
+ },
+ {
+  "id": "root-g1795",
+  "label": "engraved",
+  "kind": "keyword",
+  "forms": [
+   "engraved"
+  ],
+  "orig": "entypóō ἐντυπόω",
+  "strongs": "G1795",
+  "meaning": "To enstamp, i.e. engrave.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   46,
+   3,
+   7
+  ],
+  "refs": "46.3.7"
+ },
+ {
+  "id": "root-g1395",
+  "label": "giver",
+  "kind": "keyword",
+  "forms": [
+   "giver"
+  ],
+  "orig": "dótēs δότης",
+  "strongs": "G1395",
+  "meaning": "A giver.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   46,
+   9,
+   7
+  ],
+  "refs": "46.9.7"
+ },
+ {
+  "id": "root-g3794",
+  "label": "strongholds",
+  "kind": "keyword",
+  "forms": [
+   "strongholds"
+  ],
+  "orig": "ochýrōma ὀχύρωμα",
+  "strongs": "G3794",
+  "meaning": "A castle (figuratively, argument).",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   46,
+   10,
+   4
+  ],
+  "refs": "46.10.4"
+ },
+ {
+  "id": "root-g1629",
+  "label": "frighten",
+  "kind": "keyword",
+  "forms": [
+   "frighten"
+  ],
+  "orig": "ekphobéō ἐκφοβέω",
+  "strongs": "G1629",
+  "meaning": "To frighten utterly.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   46,
+   10,
+   9
+  ],
+  "refs": "46.10.9"
+ },
+ {
+  "id": "root-g1469",
+  "label": "classify",
+  "kind": "keyword",
+  "forms": [
+   "classify"
+  ],
+  "orig": "enkrínō ἐγκρίνω",
+  "strongs": "G1469",
+  "meaning": "To judge in, i.e. count among.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   46,
+   10,
+   12
+  ],
+  "refs": "46.10.12"
+ },
+ {
+  "id": "root-g4647",
+  "label": "thorn",
+  "kind": "keyword",
+  "forms": [
+   "thorn"
+  ],
+  "orig": "skólops σκόλοψ",
+  "strongs": "G4647",
+  "meaning": "Withered at the front, i.e. a point or prickle (figuratively, a bodily annoyance or disability).",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   46,
+   12,
+   7
+  ],
+  "refs": "46.12.7"
+ },
+ {
+  "id": "root-g5587",
+  "label": "gossip",
+  "kind": "keyword",
+  "forms": [
+   "gossip"
+  ],
+  "orig": "psithyrismós ψιθυρισμός",
+  "strongs": "G5587",
+  "meaning": "By implication, a slander; probably akin to 5574); whispering, i.e. secret detraction.",
+  "certainty": "uncertain",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   46,
+   12,
+   20
+  ],
+  "refs": "46.12.20"
+ },
+ {
+  "id": "root-g4915",
+  "label": "contemporaries",
+  "kind": "keyword",
+  "forms": [
+   "contemporaries"
+  ],
+  "orig": "synēlikiṓtēs συνηλικιώτης",
+  "strongs": "G4915",
+  "meaning": "A co-aged person, i.e. alike in years.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   47,
+   1,
+   14
+  ],
+  "refs": "47.1.14"
+ },
+ {
+  "id": "root-g3988",
+  "label": "persuasion",
+  "kind": "keyword",
+  "forms": [
+   "persuasion"
+  ],
+  "orig": "peismonḗ πεισμονή",
+  "strongs": "G3988",
+  "meaning": "Persuadableness, i.e. credulity.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   47,
+   5,
+   8
+  ],
+  "refs": "47.5.8"
+ },
+ {
+  "id": "root-g4292",
+  "label": "provoking",
+  "kind": "keyword",
+  "forms": [
+   "provoking"
+  ],
+  "orig": "prokaléomai προκαλέω",
+  "strongs": "G4292",
+  "meaning": "To call forth to oneself (challenge), i.e. (by implication) to irritate.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   47,
+   5,
+   26
+  ],
+  "refs": "47.5.26"
+ },
+ {
+  "id": "root-g5354",
+  "label": "envying",
+  "kind": "keyword",
+  "forms": [
+   "envying"
+  ],
+  "orig": "phthonéō φθονέω",
+  "strongs": "G5354",
+  "meaning": "To be jealous of.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   47,
+   5,
+   26
+  ],
+  "refs": "47.5.26"
+ },
+ {
+  "id": "root-g4512",
+  "label": "wrinkle",
+  "kind": "keyword",
+  "forms": [
+   "wrinkle"
+  ],
+  "orig": "rhytís ῥυτίς",
+  "strongs": "G4512",
+  "meaning": "A fold (as drawing together), i.e. a wrinkle (especially on the face).",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   48,
+   5,
+   27
+  ],
+  "refs": "48.5.27"
+ },
+ {
+  "id": "root-g2091",
+  "label": "readiness",
+  "kind": "keyword",
+  "forms": [
+   "readiness"
+  ],
+  "orig": "hetoimasía ἑτοιμασία",
+  "strongs": "G2091",
+  "meaning": "Preparation.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   48,
+   6,
+   15
+  ],
+  "refs": "48.6.15"
+ },
+ {
+  "id": "root-g2375",
+  "label": "shield",
+  "kind": "keyword",
+  "forms": [
+   "shield"
+  ],
+  "orig": "thyreós θυρεός",
+  "strongs": "G2375",
+  "meaning": "A large shield (as door-shaped).",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   48,
+   6,
+   16
+  ],
+  "refs": "48.6.16"
+ },
+ {
+  "id": "root-g956",
+  "label": "arrows",
+  "kind": "keyword",
+  "forms": [
+   "arrows"
+  ],
+  "orig": "bélos βέλος",
+  "strongs": "G956",
+  "meaning": "A missile, i.e. spear or arrow.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   48,
+   6,
+   16
+  ],
+  "refs": "48.6.16"
+ },
+ {
+  "id": "root-g4657",
+  "label": "rubbish",
+  "kind": "keyword",
+  "forms": [
+   "rubbish"
+  ],
+  "orig": "skýbalon σκύβαλον",
+  "strongs": "G4657",
+  "meaning": "What is thrown to the dogs, i.e. refuse (ordure).",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   49,
+   3,
+   8
+  ],
+  "refs": "49.3.8"
+ },
+ {
+  "id": "root-g4805",
+  "label": "yokefellow",
+  "kind": "keyword",
+  "forms": [
+   "yokefellow"
+  ],
+  "orig": "sýzygos σύζυγος",
+  "strongs": "G4805",
+  "meaning": "Co-yoked, i.e. (figuratively) as noun, a colleague; probably rather as a proper name; Syzygus, a Christian.",
+  "certainty": "uncertain",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   49,
+   4,
+   3
+  ],
+  "refs": "49.4.3"
+ },
+ {
+  "id": "root-g5385",
+  "label": "philosophy",
+  "kind": "keyword",
+  "forms": [
+   "philosophy"
+  ],
+  "orig": "philosophía φιλοσοφία",
+  "strongs": "G5385",
+  "meaning": "\"philosophy\", i.e. (specially), Jewish sophistry.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   50,
+   2,
+   8
+  ],
+  "refs": "50.2.8"
+ },
+ {
+  "id": "root-g431",
+  "label": "cousin",
+  "kind": "keyword",
+  "forms": [
+   "cousin"
+  ],
+  "orig": "anepsiós ἀνεψιός",
+  "strongs": "G431",
+  "meaning": "Properly, akin, i.e. (specially) a cousin.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   50,
+   4,
+   10
+  ],
+  "refs": "50.4.10"
+ },
+ {
+  "id": "root-g1965",
+  "label": "perjurers",
+  "kind": "keyword",
+  "forms": [
+   "perjurers"
+  ],
+  "orig": "epíorkos ἐπίορκος",
+  "strongs": "G1965",
+  "meaning": "On oath, i.e. (falsely) a forswearer.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   53,
+   1,
+   10
+  ],
+  "refs": "53.1.10"
+ },
+ {
+  "id": "root-g1376",
+  "label": "persecutor",
+  "kind": "keyword",
+  "forms": [
+   "persecutor"
+  ],
+  "orig": "diṓktēs διώκτης",
+  "strongs": "G1376",
+  "meaning": "A persecutor.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   53,
+   1,
+   13
+  ],
+  "refs": "53.1.13"
+ },
+ {
+  "id": "root-g5042",
+  "label": "childbearing",
+  "kind": "keyword",
+  "forms": [
+   "childbearing"
+  ],
+  "orig": "teknogonía τεκνογονία",
+  "strongs": "G5042",
+  "meaning": "Childbirth (parentage), i.e. (by implication) maternity (the performance of maternal duties).",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   53,
+   2,
+   15
+  ],
+  "refs": "53.2.15"
+ },
+ {
+  "id": "root-g1549",
+  "label": "grandchildren",
+  "kind": "keyword",
+  "forms": [
+   "grandchildren"
+  ],
+  "orig": "ékgonon ἔκγονος",
+  "strongs": "G1549",
+  "meaning": "A descendant, i.e. (specially) grandchild.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   53,
+   5,
+   4
+  ],
+  "refs": "53.5.4"
+ },
+ {
+  "id": "root-g5283",
+  "label": "suspicions",
+  "kind": "keyword",
+  "forms": [
+   "suspicions"
+  ],
+  "orig": "hypónoia ὑπόνοια",
+  "strongs": "G5283",
+  "meaning": "Suspicion.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   53,
+   6,
+   4
+  ],
+  "refs": "53.6.4"
+ },
+ {
+  "id": "root-g83",
+  "label": "uncertainty",
+  "kind": "keyword",
+  "forms": [
+   "uncertainty"
+  ],
+  "orig": "adēlótēs ἀδηλότης",
+  "strongs": "G83",
+  "meaning": "Uncertainty.",
+  "certainty": "uncertain",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   53,
+   6,
+   17
+  ],
+  "refs": "53.6.17"
+ },
+ {
+  "id": "root-g3125",
+  "label": "grandmother",
+  "kind": "keyword",
+  "forms": [
+   "grandmother"
+  ],
+  "orig": "mámmē μάμμη",
+  "strongs": "G3125",
+  "meaning": "A grandmother.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   54,
+   1,
+   5
+  ],
+  "refs": "54.1.5"
+ },
+ {
+  "id": "root-g1044",
+  "label": "gangrene",
+  "kind": "keyword",
+  "forms": [
+   "gangrene"
+  ],
+  "orig": "gángraina γάγγραινα",
+  "strongs": "G1044",
+  "meaning": "An ulcer (\"gangrene\").",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   54,
+   2,
+   17
+  ],
+  "refs": "54.2.17"
+ },
+ {
+  "id": "root-g1882",
+  "label": "correction",
+  "kind": "keyword",
+  "forms": [
+   "correction"
+  ],
+  "orig": "epanórthōsis ἐπανόρθωσις",
+  "strongs": "G1882",
+  "meaning": "A straightening up again, i.e. (figuratively) rectification (reformation).",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   54,
+   3,
+   16
+  ],
+  "refs": "54.3.16"
+ },
+ {
+  "id": "root-g3200",
+  "label": "parchments",
+  "kind": "keyword",
+  "forms": [
+   "parchments"
+  ],
+  "orig": "membrána μεμβράνα",
+  "strongs": "G3200",
+  "meaning": "A (written) sheep-skin.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   54,
+   4,
+   13
+  ],
+  "refs": "54.4.13"
+ },
+ {
+  "id": "root-g5471",
+  "label": "coppersmith",
+  "kind": "keyword",
+  "forms": [
+   "coppersmith"
+  ],
+  "orig": "chalkeús χαλκεύς",
+  "strongs": "G5471",
+  "meaning": "A copper-worker or brazier.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   54,
+   4,
+   14
+  ],
+  "refs": "54.4.14"
+ },
+ {
+  "id": "root-g3893",
+  "label": "rebelled",
+  "kind": "keyword",
+  "forms": [
+   "rebelled"
+  ],
+  "orig": "parapikraínō παραπικραίνω",
+  "strongs": "G3893",
+  "meaning": "To embitter alongside, i.e. (figuratively) to exasperate.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   57,
+   3,
+   16
+  ],
+  "refs": "57.3.16"
+ },
+ {
+  "id": "root-g388",
+  "label": "crucifying",
+  "kind": "keyword",
+  "forms": [
+   "crucifying"
+  ],
+  "orig": "anastauróō ἀνασταυρόω",
+  "strongs": "G388",
+  "meaning": "To recrucify (figuratively).",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   57,
+   6,
+   6
+  ],
+  "refs": "57.6.6"
+ },
+ {
+  "id": "root-g4274",
+  "label": "forerunner",
+  "kind": "keyword",
+  "forms": [
+   "forerunner"
+  ],
+  "orig": "pródromos πρόδρομος",
+  "strongs": "G4274",
+  "meaning": "A runner ahead, i.e. scout (figuratively, precursor).",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   57,
+   6,
+   20
+  ],
+  "refs": "57.6.20"
+ },
+ {
+  "id": "root-g1450",
+  "label": "guarantee",
+  "kind": "keyword",
+  "forms": [
+   "guarantee"
+  ],
+  "orig": "éngyos ἔγγυος",
+  "strongs": "G1450",
+  "meaning": "Pledged (as if articulated by a member), i.e. a bondsman.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   57,
+   7,
+   22
+  ],
+  "refs": "57.7.22"
+ },
+ {
+  "id": "root-g5502",
+  "label": "cherubim",
+  "kind": "keyword",
+  "forms": [
+   "cherubim"
+  ],
+  "orig": "cheroubím χερουβίμ",
+  "strongs": "G5502",
+  "meaning": "\"cherubim\" (i.e. cherubs or kerubim).",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   57,
+   9,
+   5
+  ],
+  "refs": "57.9.5"
+ },
+ {
+  "id": "root-g2683",
+  "label": "overshadowing",
+  "kind": "keyword",
+  "forms": [
+   "overshadowing"
+  ],
+  "orig": "kataskiázō κατασκιάζω",
+  "strongs": "G2683",
+  "meaning": "To overshade, i.e. cover.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   57,
+   9,
+   5
+  ],
+  "refs": "57.9.5"
+ },
+ {
+  "id": "root-g119",
+  "label": "conflict",
+  "kind": "keyword",
+  "forms": [
+   "conflict"
+  ],
+  "orig": "áthlēsis ἄθλησις",
+  "strongs": "G119",
+  "meaning": "A struggle (figuratively).",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   57,
+   10,
+   32
+  ],
+  "refs": "57.10.32"
+ },
+ {
+  "id": "root-g1297",
+  "label": "edict",
+  "kind": "keyword",
+  "forms": [
+   "edict"
+  ],
+  "orig": "diátagma διάταγμα",
+  "strongs": "G1297",
+  "meaning": "An arrangement, i.e. (authoritative) edict.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   57,
+   11,
+   23
+  ],
+  "refs": "57.11.23"
+ },
+ {
+  "id": "root-g3374",
+  "label": "sheepskins",
+  "kind": "keyword",
+  "forms": [
+   "sheepskins"
+  ],
+  "orig": "mēlōtḗ μηλωτή",
+  "strongs": "G3374",
+  "meaning": "A sheep-skin.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   57,
+   11,
+   37
+  ],
+  "refs": "57.11.37"
+ },
+ {
+  "id": "root-g5051",
+  "label": "perfecter",
+  "kind": "keyword",
+  "forms": [
+   "perfecter"
+  ],
+  "orig": "teleiōtḗs τελειωτής",
+  "strongs": "G5051",
+  "meaning": "A completer, i.e. consummater.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   57,
+   12,
+   2
+  ],
+  "refs": "57.12.2"
+ },
+ {
+  "id": "root-g4415",
+  "label": "birthright",
+  "kind": "keyword",
+  "forms": [
+   "birthright"
+  ],
+  "orig": "prōtotókia πρωτοτόκια",
+  "strongs": "G4415",
+  "meaning": "Primogeniture (as a privilege).",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   57,
+   12,
+   16
+  ],
+  "refs": "57.12.16"
+ },
+ {
+  "id": "root-g2654",
+  "label": "consuming",
+  "kind": "keyword",
+  "forms": [
+   "consuming"
+  ],
+  "orig": "katanalískō καταναλίσκω",
+  "strongs": "G2654",
+  "meaning": "To consume utterly.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   57,
+   12,
+   29
+  ],
+  "refs": "57.12.29"
+ },
+ {
+  "id": "root-g5157",
+  "label": "shifting",
+  "kind": "keyword",
+  "forms": [
+   "shifting"
+  ],
+  "orig": "tropḗ τροπή",
+  "strongs": "G5157",
+  "meaning": "A turn (\"trope\"), i.e. revolution (figuratively, variation).",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   58,
+   1,
+   17
+  ],
+  "refs": "58.1.17"
+ },
+ {
+  "id": "root-g5425",
+  "label": "shudder",
+  "kind": "keyword",
+  "forms": [
+   "shudder"
+  ],
+  "orig": "phríssō φρίσσω",
+  "strongs": "G5425",
+  "meaning": "To \"bristle\" or chill, i.e. shudder (fear).",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   58,
+   2,
+   19
+  ],
+  "refs": "58.2.19"
+ },
+ {
+  "id": "root-g5208",
+  "label": "forest",
+  "kind": "keyword",
+  "forms": [
+   "forest"
+  ],
+  "orig": "hýlē ὕλη",
+  "strongs": "G5208",
+  "meaning": "A forest, i.e. (by implication) fuel.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   58,
+   3,
+   5
+  ],
+  "refs": "58.3.5"
+ },
+ {
+  "id": "root-g1071",
+  "label": "laughter",
+  "kind": "keyword",
+  "forms": [
+   "laughter"
+  ],
+  "orig": "gélōs γέλως",
+  "strongs": "G1071",
+  "meaning": "Laughter (as a mark of gratification).",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   58,
+   4,
+   9
+  ],
+  "refs": "58.4.9"
+ },
+ {
+  "id": "root-g3470",
+  "label": "blemishes",
+  "kind": "keyword",
+  "forms": [
+   "blemishes"
+  ],
+  "orig": "mōmos μῶμος",
+  "strongs": "G3470",
+  "meaning": "A flaw or blot, i.e. (figuratively) disgraceful person.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   60,
+   2,
+   13
+  ],
+  "refs": "60.2.13"
+ },
+ {
+  "id": "root-g1792",
+  "label": "reveling",
+  "kind": "keyword",
+  "forms": [
+   "reveling"
+  ],
+  "orig": "entrypháō ἐντρυφάω",
+  "strongs": "G1792",
+  "meaning": "To revel in.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   60,
+   2,
+   13
+  ],
+  "refs": "60.2.13"
+ },
+ {
+  "id": "root-g1022",
+  "label": "slowness",
+  "kind": "keyword",
+  "forms": [
+   "slowness"
+  ],
+  "orig": "bradýtēs βραδύτης",
+  "strongs": "G1022",
+  "meaning": "Tardiness.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   60,
+   3,
+   9
+  ],
+  "refs": "60.3.9"
+ },
+ {
+  "id": "root-g5489",
+  "label": "paper",
+  "kind": "keyword",
+  "forms": [
+   "paper"
+  ],
+  "orig": "chártēs χάρτης",
+  "strongs": "G5489",
+  "meaning": "A sheet (\"chart\") of writing-material (as to be scribbled over).",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   62,
+   1,
+   12
+  ],
+  "refs": "62.1.12"
+ },
+ {
+  "id": "root-g4107",
+  "label": "wandering",
+  "kind": "keyword",
+  "forms": [
+   "wandering"
+  ],
+  "orig": "planḗtēs πλανήτης",
+  "strongs": "G4107",
+  "meaning": "A rover (\"planet\"), i.e. (figuratively) an erratic teacher.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   64,
+   1,
+   13
+  ],
+  "refs": "64.1.13"
+ },
+ {
+  "id": "root-g1113",
+  "label": "grumblers",
+  "kind": "keyword",
+  "forms": [
+   "grumblers"
+  ],
+  "orig": "gongystḗs γογγυστής",
+  "strongs": "G1113",
+  "meaning": "A grumbler.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   64,
+   1,
+   16
+  ],
+  "refs": "64.1.16"
+ },
+ {
+  "id": "root-g1009",
+  "label": "clusters",
+  "kind": "keyword",
+  "forms": [
+   "clusters"
+  ],
+  "orig": "bótrys βότρυς",
+  "strongs": "G1009",
+  "meaning": "A bunch (of grapes).",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   65,
+   14,
+   18
+  ],
+  "refs": "65.14.18"
+ },
+ {
+  "id": "root-g944",
+  "label": "frogs",
+  "kind": "keyword",
+  "forms": [
+   "frogs"
+  ],
+  "orig": "bátrachos βάτραχος",
+  "strongs": "G944",
+  "meaning": "A frog.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   65,
+   16,
+   13
+  ],
+  "refs": "65.16.13"
+ },
+ {
+  "id": "root-g2792",
+  "label": "cinnamon",
+  "kind": "keyword",
+  "forms": [
+   "cinnamon"
+  ],
+  "orig": "kinámōmon κινάμωμον",
+  "strongs": "G2792",
+  "meaning": "Cinnamon.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   65,
+   18,
+   13
+  ],
+  "refs": "65.18.13"
+ },
+ {
+  "id": "root-g3451",
+  "label": "musicians",
+  "kind": "keyword",
+  "forms": [
+   "musicians"
+  ],
+  "orig": "mousikós μουσικός",
+  "strongs": "G3451",
+  "meaning": "\"musical\", i.e. (as noun) a minstrel.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   65,
+   18,
+   22
+  ],
+  "refs": "65.18.22"
+ },
+ {
+  "id": "root-g4538",
+  "label": "trumpeters",
+  "kind": "keyword",
+  "forms": [
+   "trumpeters"
+  ],
+  "orig": "salpistḗs σαλπιστής",
+  "strongs": "G4538",
+  "meaning": "A trumpeter.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   65,
+   18,
+   22
+  ],
+  "refs": "65.18.22"
+ },
+ {
+  "id": "root-g3382",
+  "label": "thigh",
+  "kind": "keyword",
+  "forms": [
+   "thigh"
+  ],
+  "orig": "mērós μηρός",
+  "strongs": "G3382",
+  "meaning": "A thigh.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   65,
+   19,
+   16
+  ],
+  "refs": "65.19.16"
+ },
+ {
+  "id": "root-g5472",
+  "label": "chalcedony",
+  "kind": "keyword",
+  "forms": [
+   "chalcedony"
+  ],
+  "orig": "chalkēdṓn χαλκηδών",
+  "strongs": "G5472",
+  "meaning": "Copper-like, i.e. \"chalcedony\".",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   65,
+   21,
+   19
+  ],
+  "refs": "65.21.19"
+ },
+ {
+  "id": "root-g4557",
+  "label": "sardonyx",
+  "kind": "keyword",
+  "forms": [
+   "sardonyx"
+  ],
+  "orig": "sardónyx σαρδόνυξ",
+  "strongs": "G4557",
+  "meaning": "Hence the \"onyx\" stone); a \"sardonyx\", i.e. the gem so called.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   65,
+   21,
+   20
+  ],
+  "refs": "65.21.20"
+ },
+ {
+  "id": "root-g5555",
+  "label": "chrysolite",
+  "kind": "keyword",
+  "forms": [
+   "chrysolite"
+  ],
+  "orig": "chrysólithos χρυσόλιθος",
+  "strongs": "G5555",
+  "meaning": "Gold-stone, i.e. a yellow gem (\"chrysolite\").",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   65,
+   21,
+   20
+  ],
+  "refs": "65.21.20"
+ },
+ {
+  "id": "root-g969",
+  "label": "beryl",
+  "kind": "keyword",
+  "forms": [
+   "beryl"
+  ],
+  "orig": "bḗryllos βήρυλλος",
+  "strongs": "G969",
+  "meaning": "A \"beryl\".",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   65,
+   21,
+   20
+  ],
+  "refs": "65.21.20"
+ },
+ {
+  "id": "root-g5116",
+  "label": "topaz",
+  "kind": "keyword",
+  "forms": [
+   "topaz"
+  ],
+  "orig": "topázion τοπάζιον",
+  "strongs": "G5116",
+  "meaning": "Of uncertain origin); a gem, probably the chrysolite.",
+  "certainty": "uncertain",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   65,
+   21,
+   20
+  ],
+  "refs": "65.21.20"
+ },
+ {
+  "id": "root-g5556",
+  "label": "chrysoprase",
+  "kind": "keyword",
+  "forms": [
+   "chrysoprase"
+  ],
+  "orig": "chrysóprasos χρυσόπρασος",
+  "strongs": "G5556",
+  "meaning": "A greenish-yellow gem (\"chrysoprase\").",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   65,
+   21,
+   20
+  ],
+  "refs": "65.21.20"
+ },
+ {
+  "id": "root-g5192",
+  "label": "jacinth",
+  "kind": "keyword",
+  "forms": [
+   "jacinth"
+  ],
+  "orig": "hyákinthos ὑάκινθος",
+  "strongs": "G5192",
+  "meaning": "The \"hyacinth\" or \"jacinth\", i.e. some gem of a deep blue color, probably the zirkon.",
+  "certainty": "uncertain",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   65,
+   21,
+   20
+  ],
+  "refs": "65.21.20"
+ },
+ {
+  "id": "root-g271",
+  "label": "amethyst",
+  "kind": "keyword",
+  "forms": [
+   "amethyst"
+  ],
+  "orig": "améthystos ἀμέθυστος",
+  "strongs": "G271",
+  "meaning": "The \"amethyst\" (supposed to prevent intoxication).",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   65,
+   21,
+   20
+  ],
+  "refs": "65.21.20"
+ },
+ {
+  "id": "root-g663",
+  "label": "severity",
+  "kind": "keyword",
+  "forms": [
+   "severity"
+  ],
+  "orig": "apotomía ἀποτομία",
+  "strongs": "G663",
+  "meaning": "(figuratively) decisiveness, i.e. rigor.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   44,
+   11,
+   22
+  ],
+  "refs": "44.11.22"
+ },
+ {
+  "id": "root-g2506",
+  "label": "tearing",
+  "kind": "keyword",
+  "forms": [
+   "tearing"
+  ],
+  "orig": "kathaíresis καθαίρεσις",
+  "strongs": "G2506",
+  "meaning": "Demolition; figuratively, extinction.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   46,
+   10,
+   8
+  ],
+  "refs": "46.10.8 46.13.10"
  }
 ];
