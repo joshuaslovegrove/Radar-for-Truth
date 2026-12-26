@@ -5417,3 +5417,42 @@ via OpenBible.info are CC BY 4.0. Full list in
       were; walks rest the new pieces
     Download All unchanged, 217 files, about
     92 MB. Cache v323.
+
+224ck. Kid picture, spot, do, treasure v324
+    (Dec 26, 2026; Joshua pasted spec:
+    Kid mode clearer and more engaging,
+    never made-up stories, exact BSB).
+    Points:
+    - Picture it box under What it means
+      in Kid word dives: hand kid
+      comparisons, Word treasure
+      picture-word lines, established
+      root pictures; debated roots never
+      pictured; labeled Radar kid note,
+      not Scripture
+    - Spot it in Scripture: two check
+      questions inside Check it in
+      Scripture, drawn from the exact
+      BSB verses shown and the opening
+      shown; labeled Radar check
+      question, not Scripture
+    - Do together family pill at the
+      bottom of story cards: table talk
+      plus 60-second draw or act it out
+      from the opening shown; labeled
+      Radar family prompt, not Scripture;
+      no timer, no score
+    - Chapter Treasure for the 844
+      chapters without an Egermeier
+      story (345 of 1,189 covered): one
+      Radar-selected exact BSB verse,
+      tappable word to dig, First shows
+      up only where truly first, Trail
+      milestone badge where a milestone
+      stands in the chapter; no invented
+      retelling
+    - Egermeier labels stand untouched;
+      Pills and Points, Easy reading,
+      dark/light, offline stand
+    Download All unchanged, 217 files, about
+    92 MB. Cache v324.

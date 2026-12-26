@@ -5663,3 +5663,19 @@ html[data-easy="on"] .application-chip,
 html[data-easy="on"] .checkin-pin-toggle,
 html[data-easy="on"] .checkin-pin-pill{min-height:64px}
 html[data-easy="on"] .panel-verse:has(.guided-context){max-height:13em}
+
+/* Kid picture/spot/do/treasure v324 */
+.kid-picture-it{border:2px solid var(--control-border);border-radius:16px;padding:14px 16px;margin:14px 0 4px}
+.kid-picture-it-head{font-weight:bold;margin:0 0 4px;font-size:1.05em}
+.kid-picture-it-text{margin:0;line-height:1.6}
+.kid-picture-it-tag{margin:8px 0 0;font-size:.88em;color:var(--muted);line-height:1.5}
+.kid-spot-head{margin-top:18px}
+.kid-do-body{margin-top:4px}
+.kid-do-line{line-height:1.65;margin:10px 0 0}
+.kid-do-note{margin-top:10px}
+.kid-treasure-chapter{margin-top:4px}
+.kid-treasure-verse{margin-top:10px}
+.kid-treasure-badge{margin:12px 0 0;line-height:1.55;font-weight:bold}
+html[data-easy="on"] .kid-picture-it-text,
+html[data-easy="on"] .kid-do-line{line-height:1.85}
+html[data-easy="on"] .kid-treasure-chapter .kid-card-btn{min-height:64px}

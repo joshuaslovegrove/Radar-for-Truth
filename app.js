@@ -1,3 +1,4 @@
+/* Kid picture/spot/do/treasure v324 (Joshua Dec 26, 2026 1:47 PM spec): Kid only — Picture It box under What it means (treasure picture lines + established root pictures + hand kid comparisons, debated roots never pictured, labeled Radar kid note not Scripture); Spot It questions in Check it in Scripture drawn from shown exact BSB verses, labeled Radar check question; Do together family pill on story cards (table talk + 60-second draw/act from opening shown, labeled Radar family prompt); Chapter Treasure fallback for the 844 chapters without an Egermeier story (345 of 1,189 covered) — one Radar-selected exact BSB verse, tappable word to dig with First shows up where true, Trail milestone badge where a milestone stands in the chapter; no invented retelling. Cache v324. */
 /* Guided context/spectrum/culture/application v323 (Joshua Dec 26, 2026 1:36 PM spec): Guided only — What's happening here context line under pinned verse from chapter/book overview labeled Radar overview not Scripture; sense spectrum in Root Senses from STEPBible lemma glosses (named as STEPBible's, never claimed as BSB rendering) with tappable exact-BSB verse peeks; World behind the text culture card opening lines Easton/Smith/ISBE-held/Josephus/Philo labeled source/year with Reference road; Fruit application chips + Pin to today's Check-in (local, backup-carried, no streaks). Cache v323. */
 /* Real-life topics v322 (Joshua Dec 26, 2026): Branch popup topic pill, 12 topics, honest mapping hinge/hand/verse bases named. Cache v322. */
 /* Everyday life v321 (Joshua Dec 26, 2026 1:29 PM proposal): Guided only, one hand-written labeled editorial sentence beneath Plain sense, before Root/Strong's/Gesenius; 200 roots = every starter/expanded keyword root + all 20 hinge concepts both testaments; traced-only words and names carry none, never generated. Cache v321. */
@@ -13485,8 +13486,12 @@ function paintKidReadStory() {
           if (span > 10) return atChapter === range[1];
           return atChapter >= range[1] && atChapter <= range[2];
         }));
-      if (!match) { box.classList.add("hidden");
-        box.classList.remove("kid-story-reserved"); return; }
+      if (!match) {
+        /* Chapter Treasure v324: no story, no
+           invented retelling — one exact verse. */
+        paintKidChapterTreasure(box, atBook, atChapter);
+        return;
+      }
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "btn primary kid-read-story-btn";
@@ -13512,6 +13517,153 @@ function paintKidReadStory() {
     }).catch(() => { box.classList.add("hidden");
       box.classList.remove("kid-story-reserved"); });
 }
+
+/* Chapter Treasure v324 (Kid): the 844 chapters
+   without an Egermeier story (345 of 1,189 carry
+   one) never get an invented retelling. Instead
+   the Read screen carries one key exact BSB verse
+   — a Radar selection, labeled as such — with a
+   tappable word to dig and, where one truly
+   stands in this chapter, an Adventure Bible
+   Trail milestone badge. Selection order, honest
+   and named on the card: a true hinge-word verse
+   for this chapter; else the first verse holding
+   a counted key word; else the chapter's first
+   non-blank verse. First shows up stands only
+   where the dug word's first mention truly is
+   this verse. */
+const KID_TRAIL_CHAPTERS = 463;
+function kidChapterTreasurePick(atBook, atChapter) {
+  const data = window.RADAR_BOOKS[BOOKMETA[atBook].name];
+  const texts = data && data.chapters[atChapter - 1];
+  if (!texts || !texts.length) return null;
+  const bridge = CHAPTER_BRIDGE_TRUE[atBook + "." + atChapter];
+  if (bridge) {
+    const item = hingeWords()[bridge[0]];
+    const verse = bridge[1];
+    if (item && texts[verse - 1]) {
+      return { verse, word: item.word, hinge: item,
+        basis: "a hinge word stands in this verse" };
+    }
+  }
+  const keys = topKeywords(BOOKMETA[atBook], atChapter);
+  for (const entry of keys) {
+    const forms = (entry.forms || [entry.label])
+      .map(f => base(f));
+    for (let v = 1; v <= texts.length; v++) {
+      const hit = standaloneTokens(texts[v - 1] || "")
+        .find(tok => forms.includes(base(tok)) &&
+          entryFor(tok, atBook) &&
+          entryFor(tok, atBook).id === entry.id);
+      if (hit && texts[v - 1]) {
+        return { verse: v, word: hit, entry,
+          basis: "a key word counted from this chapter" };
+      }
+    }
+  }
+  const first = texts.findIndex(t => t && t.trim());
+  if (first < 0) return null;
+  const word = standaloneTokens(texts[first])
+    .find(tok => !STOP.has(base(tok)) &&
+      entryFor(tok, atBook));
+  return { verse: first + 1, word: word || "",
+    basis: "the chapter's first verse" };
+}
+function paintKidChapterTreasure(box, atBook, atChapter) {
+  const pick = kidChapterTreasurePick(atBook, atChapter);
+  if (!pick) { box.classList.add("hidden");
+    box.classList.remove("kid-story-reserved"); return; }
+  const meta = BOOKMETA[atBook];
+  const ref = meta.name + " " + atChapter + ":" + pick.verse;
+  const card = document.createElement("section");
+  card.className = "kid-card kid-treasure-chapter";
+  card.setAttribute("aria-label",
+    "Chapter Treasure: " + ref);
+  const head = document.createElement("p");
+  head.className = "kid-card-head";
+  head.textContent = "\u2605 Chapter Treasure";
+  const tag = document.createElement("p");
+  tag.className = "kid-story-label";
+  tag.textContent = "Radar selection \u00b7 exact BSB. " +
+    "No 1922 story stands for this chapter, so " +
+    "nothing is retold here \u2014 one true verse " +
+    "to treasure instead (" + pick.basis + ").";
+  const verse = document.createElement("p");
+  verse.className = "kid-carry-verse kid-treasure-verse";
+  verse.textContent = verseTextAt(atBook, atChapter,
+    pick.verse) || "";
+  const cite = document.createElement("p");
+  cite.className = "kid-carry-ref";
+  cite.textContent = "\u2014 " + ref + " (BSB)";
+  card.append(head, tag, verse, cite);
+  const actions = document.createElement("div");
+  actions.className = "kid-card-actions";
+  if (pick.word) {
+    const entry = pick.entry ||
+      entryFor(pick.word, atBook);
+    const dig = document.createElement("button");
+    dig.type = "button";
+    dig.className = "btn primary kid-card-btn kid-treasure-dig-word";
+    dig.textContent = "Word to dig: \u201c" + pick.word + "\u201d \u2192";
+    dig.setAttribute("aria-label",
+      "Dig into the word " + pick.word + " at " + ref);
+    dig.addEventListener("click", () => {
+      if (pick.hinge) {
+        openHingeDive(pick.hinge,
+          [atBook, atChapter, pick.verse]);
+      } else if (entry) {
+        openStudy({ type: "entry", id: entry.id },
+          [atBook, atChapter, pick.verse]);
+      }
+    });
+    actions.appendChild(dig);
+    /* First shows up only where truly first. */
+    const firstRef = entry &&
+      (entry.firstAlign || entry.first);
+    if (firstRef && firstRef[0] === atBook &&
+        firstRef[1] === atChapter &&
+        firstRef[2] === pick.verse) {
+      const badge = document.createElement("p");
+      badge.className = "kid-treasure-badge";
+      badge.textContent = "\u2605 First shows up here \u2014 " +
+        "this word's first mention stands in this verse.";
+      card.appendChild(badge);
+    }
+  }
+  const read = document.createElement("button");
+  read.type = "button";
+  read.className = "btn kid-card-btn kid-treasure-read";
+  read.textContent = "Read " + ref + " \u2192";
+  read.setAttribute("aria-label",
+    "Read " + ref + " in the chapter");
+  read.addEventListener("click", () =>
+    jumpToRef([atBook, atChapter, pick.verse]));
+  actions.appendChild(read);
+  card.appendChild(actions);
+  const milestone = KID_TRAIL_CHAPTERS[atBook + "." + atChapter];
+  if (milestone) {
+    const badge = document.createElement("p");
+    badge.className = "kid-treasure-badge kid-trail-badge";
+    badge.textContent = "\u25b2 Adventure Bible Trail " +
+      "milestone " + milestone + " of 484 stands " +
+      "in this chapter.";
+    const go = document.createElement("button");
+    go.type = "button";
+    go.className = "btn kid-card-btn kid-trail-go";
+    go.textContent = "Play Adventure Bible Trail \u2192";
+    go.setAttribute("aria-label",
+      "Play Adventure Bible Trail, milestone " +
+      milestone + " stands in this chapter");
+    go.addEventListener("click", () =>
+      window.open("https://joshuaslovegrove.github.io/" +
+        "Adventure-Bible-Trail-/", "_blank", "noopener"));
+    card.append(badge, go);
+  }
+  box.appendChild(card);
+  box.classList.remove("hidden");
+  box.classList.remove("kid-story-reserved");
+}
+
 function paintKidStudyCards() {
   const box = $("kidStudyCards");
   if (!box) return;
@@ -19619,6 +19771,121 @@ function appendBranchTopics(slot, e) {
     sub.body.appendChild(open);
   });
 }
+
+/* Picture It v324 (Kid): a concrete picture under
+   What it means. Sources, in order: hand kid
+   comparisons below; the Word treasure picture-word
+   lines (hinge roots); the established Root picture
+   table. Debated roots (ROOT_PICTURE_UNCERTAIN) are
+   never pictured — silence, never a guess. Every
+   line is labeled a Radar kid note, not Scripture,
+   and a remembering help, not the meaning itself. */
+const KID_PICTURE_IT = {
+  H7462: "Like a guide who knows every rock on the trail and stays with the flock.",
+  H7965: "Like a wall with no missing stones — whole, safe, and at peace.",
+  H2617: "Like a friend who keeps showing up to help, even on hard days.",
+  H2580: "Like being given a gift you did not have to earn.",
+  H530: "Like a chair that does not wobble — steady and sure.",
+  H571: "Like a chair that does not wobble — steady and sure.",
+  H7307: "Like wind you cannot see, but you can feel it move the trees.",
+  H216: "Like morning light coming into a dark room.",
+  H2896: "Like fruit that is ripe and ready — good the way it was made to be.",
+  H1288: "Like a kind word spoken over you that carries a real gift with it.",
+  H6754: "Like a stamp pressed into clay — the mark shows whose it is.",
+  H7225: "Like the first step of a long trail — where the journey starts.",
+  H1254: "Like an artist making something brand new that was not there before.",
+  H430: "",
+  H3068: "",
+  H8085: "Like listening with your whole body — ears open and feet ready to obey.",
+  H8451: "Like a signpost pointing the right way down the road.",
+  H1870: "Like a path worn smooth by many feet walking it.",
+  H6697: "Like a big rock you can stand behind when the storm comes.",
+  H3027: "Like a strong hand reaching out to help and to hold.",
+  H3820: "Like the control room inside you — thoughts, feelings, and choices.",
+  H6440: "Like a face turned toward you, glad to see you.",
+  H7676: "Like putting your tools down and sitting in the shade.",
+  H7725: "Like turning around on the trail and walking back home.",
+  H5375: "Like someone lifting a heavy backpack off your shoulders.",
+  H3519: "Like something so heavy with importance that everyone notices it.",
+  H7356: "Like a mother's arms around her child — tender and close.",
+  H3444: "Like being brought out of a tight, dark place into wide open space.",
+  H2398: "Like an arrow missing the target it was aimed at.",
+  H2451: "Like knowing how to build well — and how to live well too.",
+  H4150: "Like a meeting time circled on the calendar — set on purpose.",
+  H4908: "Like God pitching His tent right in the middle of His people's camp.",
+  G26: "Like love that gives and gives, the way a parent cares for a child.",
+  G5485: "Like a gift handed to you with a smile — you did not earn it.",
+  G4102: "Like leaning your whole weight on a strong chair you trust.",
+  G4151: "Like wind you cannot see, but you can feel it move the trees.",
+  G3056: "Like a message spoken out loud — and the thought behind it.",
+  G266: "Like an arrow missing the target it was aimed at.",
+  G386: "Like standing up again after everyone thought it was over.",
+  G2098: "Like the best news arriving at your door.",
+  G907: "Like going all the way under the water and coming up again.",
+  G3101: "Like following a teacher closely to learn how he lives.",
+  G3115: "Like a long, slow fuse — not quick to blow up in anger.",
+  G5281: "Like staying under a heavy load without quitting.",
+  G5547: "Like oil poured on a king's head to mark him as chosen.",
+  G4166: "Like a guide who knows every rock on the trail and stays with the sheep.",
+  G1515: "Like a wall with no missing stones — whole, safe, and at peace.",
+  G1653: "Like a hand reaching out to help someone who is hurting.",
+  G3629: "Like a heart that feels another person's hurt and moves to help.",
+  G5457: "Like morning light coming into a dark room.",
+  G18: "Like fruit that is ripe and ready — good the way it was made to be.",
+  G2127: "Like a kind word spoken over you that carries a real gift with it.",
+  G746: "Like the first step of a long trail — where the journey starts.",
+  G2588: "Like the control room inside you — thoughts, feelings, and choices.",
+  G3085: "Like paying the price to set a prisoner free.",
+  G863: "Like opening your hands and letting a debt go."
+};
+function kidPictureItText(strongs, label, forms) {
+  const nums = parseStrongsNumbers(strongs);
+  for (const n of nums) {
+    if (n in KID_PICTURE_IT) {
+      return KID_PICTURE_IT[n] || "";
+    }
+  }
+  /* Word treasure picture-word lines, by hinge root. */
+  for (const item of hingeWords()) {
+    if (nums.includes(hingeStrongs(item))) {
+      const gloss = KID_TREASURE_GLOSSES[item.word];
+      if (gloss && gloss.picture) {
+        return "Picture word: " + gloss.picture;
+      }
+    }
+  }
+  for (const n of nums) {
+    if (n in ROOT_PICTURE_UNCERTAIN) return "";
+  }
+  for (const n of nums) {
+    if (ROOT_PICTURES[n]) {
+      const pic = ROOT_PICTURES[n];
+      return pic.charAt(0).toUpperCase() + pic.slice(1) + ".";
+    }
+  }
+  return "";
+}
+function appendKidPictureIt(host, opts) {
+  const text = kidPictureItText(opts.strongs,
+    opts.label, opts.forms);
+  if (!text) return;
+  const card = document.createElement("div");
+  card.className = "kid-picture-it";
+  const head = document.createElement("p");
+  head.className = "kid-picture-it-head";
+  head.textContent = "Picture it";
+  const body = document.createElement("p");
+  body.className = "kid-picture-it-text";
+  body.textContent = text;
+  const tag = document.createElement("p");
+  tag.className = "kid-picture-it-tag";
+  tag.textContent = "Radar kid note \u00b7 not Scripture. " +
+    "A picture to help you remember \u2014 the Bible " +
+    "words above are the true words.";
+  card.append(head, body, tag);
+  host.appendChild(card);
+}
+
 function appendMeaningBlock(parent, opts) {
   const label = document.createElement("p");
   label.className = "plain-label";
@@ -19671,7 +19938,12 @@ function appendMeaningBlock(parent, opts) {
       (opts.glanceHost || parent).appendChild(p);
     }
   }
-  if (opts.kid) return; /* Kid: no drawers, no gloss wall */
+  if (opts.kid) {
+    /* Picture It v324: directly beneath What it
+       means, inside the glance card. */
+    appendKidPictureIt(opts.glanceHost || parent, opts);
+    return; /* Kid: no drawers, no gloss wall */
+  }
   if (opts.sheet) {
     /* Two drawers v42 (sheet), natural order v309.
        Guided: badges, count, and count-basis facts,
@@ -21601,6 +21873,154 @@ function kidPassageVerses(ref) {
   return out;
 }
 let kidCheckSeq = 0;
+
+/* Spot It v324 (Kid): two observation questions
+   inside Check it in Scripture, drawn only from
+   the exact BSB verses shown and the retelling
+   opening shown — a name to find in a named verse,
+   and a word standing in both. Where neither can
+   be drawn honestly, the questions point at the
+   verse range itself. Labeled Radar check
+   questions, never Scripture; answers reveal on
+   tap, no score. */
+function kidSpotItQuestions(st, passage, shownTexts) {
+  const bookName = BOOKMETA[passage.bookIdx].name;
+  const out = [];
+  const skip = new Set(("The And For But With From This That Then When Now Here There What Who Why How All One Two").split(" "));
+  let nameHit = null;
+  shownTexts.forEach(([ch, v, text]) => {
+    if (nameHit || !text) return;
+    String(text).split(/(?<=[.!?])\s+/).forEach(sentence => {
+      if (nameHit) return;
+      sentence.split(/\s+/).forEach((tok, i) => {
+        if (nameHit || i === 0) return;
+        const w = tok.replace(/[^A-Za-z'’-]/g, "");
+        if (/^[A-Z][a-z]+$/.test(w) && !skip.has(w)) {
+          nameHit = { name: w, ch, v };
+        }
+      });
+    });
+  });
+  if (nameHit) {
+    out.push({
+      q: "Spot it: Which exact BSB verse above names " +
+        nameHit.name + "? Point to the verse number.",
+      a: bookName + " " + nameHit.ch + ":" + nameHit.v +
+        " names " + nameHit.name + " in the verses shown."
+    });
+  }
+  const opening = String(st.x || "").toLowerCase();
+  let shared = "";
+  if (opening) {
+    const openingWords = new Set(
+      (opening.match(/[a-z]+/g) || [])
+        .filter(w => w.length >= 5 && !KID_CLOZE_SKIP.has(w)));
+    for (const [, , text] of shownTexts) {
+      const hit = (String(text || "").toLowerCase()
+        .match(/[a-z]+/g) || [])
+        .find(w => openingWords.has(w));
+      if (hit) { shared = hit; break; }
+    }
+  }
+  if (shared) {
+    out.push({
+      q: "Spot it: The word \u201c" + shared + "\u201d stands " +
+        "in both the retelling and the BSB verses. " +
+        "Can you find it in each one?",
+      a: "You found it if your finger is on \u201c" + shared +
+        "\u201d in the retelling opening and in the " +
+        "Scripture (BSB) block. Same word, checked " +
+        "with your own eyes."
+    });
+  }
+  const first = shownTexts[0];
+  const last = shownTexts[shownTexts.length - 1];
+  if (out.length < 2 && first) {
+    out.push({
+      q: "Spot it: What is the first BSB verse shown " +
+        "above? Read its number out loud.",
+      a: "The first verse shown is " + bookName + " " +
+        first[0] + ":" + first[1] + "."
+    });
+  }
+  if (out.length < 2 && last && shownTexts.length > 1) {
+    out.push({
+      q: "Spot it: What is the last BSB verse shown " +
+        "above? Does the passage go on after it?",
+      a: "The last verse shown is " + bookName + " " +
+        last[0] + ":" + last[1] + ". The range line " +
+        "above the verses tells whether it goes on."
+    });
+  }
+  return out.slice(0, 2);
+}
+function appendKidSpotIt(host, st, passage, shownTexts) {
+  const items = kidSpotItQuestions(st, passage, shownTexts);
+  if (!items.length) return;
+  const head = document.createElement("h4");
+  head.className = "kid-check-head kid-spot-head";
+  head.textContent = "Spot it in Scripture";
+  host.appendChild(head);
+  items.forEach(item => {
+    host.appendChild(kidRevealQuestion(
+      "Radar check question \u00b7 not Scripture: " + item.q,
+      item.a,
+      { show: "Show where", hide: "Hide that" }));
+  });
+}
+
+/* Do together v324 (Kid): a collapsible family
+   pill at the bottom of the story card — one
+   table-talk question and one 60-second draw-or-
+   act prompt, both drawn strictly from the story
+   opening shown (or the title/reference where the
+   opening was too scan-damaged to print). Labeled
+   Radar family prompt, not Scripture. No timer
+   runs, nothing is scored. */
+function appendKidDoTogether(card, st) {
+  if (walk) return;
+  const names = st.x ? kidStoryNames(st.x) : [];
+  const who = names.length ? names[0] : null;
+  const pill = seedPill(card, "kid-do-together", "\u25cf",
+    "Do together",
+    { alwaysClosed: true });
+  pill.body.id = "seed-pill-kid-do-together-" +
+    (++kidCheckSeq);
+  pill.head.setAttribute("aria-controls", pill.body.id);
+  const body = pill.body;
+  body.classList.add("kid-do-body");
+  const tag = document.createElement("p");
+  tag.className = "kid-story-label";
+  tag.textContent = "Radar family prompt \u00b7 not Scripture.";
+  const talk = document.createElement("p");
+  talk.className = "kid-do-line";
+  const talkLead = document.createElement("strong");
+  talkLead.textContent = "Table talk: ";
+  talk.append(talkLead, document.createTextNode(who
+    ? "What do you think " + who + " felt in this " +
+      "story opening \u2014 and what in the words " +
+      "shown makes you think so?"
+    : "What is one thing in this story you want to " +
+      "remember \u2014 and why that part?"));
+  const act = document.createElement("p");
+  act.className = "kid-do-line";
+  const actLead = document.createElement("strong");
+  actLead.textContent = "Draw or act it out (60 seconds): ";
+  act.append(actLead, document.createTextNode(st.x
+    ? "Draw one scene from the story opening shown " +
+      "above, or act out one moment from it while " +
+      "your family guesses which moment it is."
+    : "Draw what you imagine from the story title " +
+      "above, then read it in the Bible together " +
+      "and see how the true words picture it."));
+  const note = document.createElement("p");
+  note.className = "note kid-do-note";
+  note.textContent = "Grown-ups and kids together. " +
+    "No timer runs and nothing is scored \u2014 " +
+    "just talk, draw, and enjoy it.";
+  body.append(tag, talk, act, note);
+}
+
 function appendKidRetellCheck(card, st) {
   /* Rests during guided walks: the Kid walk's
      four steps stay exact, no extra target. */
@@ -21701,6 +22121,9 @@ function appendKidRetellCheck(card, st) {
           : t || "Verse text could not be loaded."));
       verseBox.appendChild(p);
     });
+    appendKidSpotIt(spotHost, st, passage,
+      shown.map(([ch, v]) => [ch, v,
+        verseTextAt(passage.bookIdx, ch, v) || ""]));
   }).catch(() => {
     verseBox.innerHTML = "";
     const p = document.createElement("p");
@@ -21727,6 +22150,11 @@ function appendKidRetellCheck(card, st) {
     qList.appendChild(li);
   });
   questions.appendChild(qList);
+  /* Spot It v324: filled from the shown BSB
+     verses once they load; rests until then. */
+  const spotHost = document.createElement("div");
+  spotHost.className = "kid-spot-host";
+  questions.appendChild(spotHost);
   const grown = document.createElement("p");
   grown.className = "kid-check-grown";
   grown.textContent = "For grown-ups: retellings " +
@@ -21836,6 +22264,9 @@ function appendKidStory(parent, origin, opts) {
            Scripture side by side, labeled, with
            check questions. Rests during walks. */
         appendKidRetellCheck(card, st);
+        /* Do together v324: family pill at the
+           bottom of the card. */
+        appendKidDoTogether(card, st);
         const range = (st.g || [])[0];
         if (range) {
           card.appendChild(chipButton(
@@ -22677,7 +23108,7 @@ function renderEntry(e) {
     glance.append(h, orig);
     const kidBlock = document.createElement("div");
     appendMeaningBlock(kidBlock, {
-      kid: true, glanceHost: glance,
+      kid: true, glanceHost: glance, label: e.label,
       meaning: e.meaning, forms: e.forms, strongs: e.strongs
     });
     glance.appendChild(buildWhyMeaning(e));
@@ -27686,7 +28117,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v323";
+const OFFLINE_CACHE = "radar-reference-completion-v324";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
