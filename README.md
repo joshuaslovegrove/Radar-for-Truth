@@ -5303,3 +5303,32 @@ via OpenBible.info are CC BY 4.0. Full list in
     - Trail request link stands beside it
     Download All unchanged, 217 files, about
     92 MB. Cache v319.
+
+220ck. Chromebook/desktop v320
+    (Dec 26, 2026; Joshua 12:59-1:08 PM,
+    Chromebook photos: navigation smoothing,
+    popup buttons missing, Reference squeezed
+    with wide empty sides, verse words spaced,
+    morphology cards cut right, scroll hidden).
+    Points:
+    - Wide screens use the room: 1180px
+      measure, panel 1120px, prose capped
+      readable, popups 780px, Settings 640px
+    - Header and tabs never slide away with
+      a mouse/trackpad on wide screens;
+      mouse to either edge brings them back
+    - Pinned verse words read as a sentence:
+      no forced 48px word-button width
+    - Morphology ribbon: visible arrows with
+      honest disabled ends, card count, drag,
+      wheel/trackpad, arrow keys Home/End,
+      Hebrew RTL and Greek LTR both
+    - Scrollbars visible wherever a box
+      scrolls inside itself
+    - Tab focus cycles inside popup and the
+      full-screen panel; slipped focus is
+      pulled back in
+    - Short Chromebook screens: popups and
+      Settings use the full height
+    Download All unchanged, 217 files, about
+    92 MB. Cache v320.

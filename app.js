@@ -6231,7 +6231,17 @@ document.addEventListener("click", e => {
     ticking = false;
     /* Easy reading v96: the header and tab bar never
        auto-hide — navigation is never lost. */
-    if (easyReading || trailReturn) {
+    /* Chromebook/desktop v320 (Joshua Dec 26, 2026
+       ~12:59 PM: navigation needs smoothing, popup
+       buttons missing): with a mouse/trackpad on a
+       wide screen the header and tabs never slide
+       away — navigation stands where the eye left
+       it. Phones keep the calm auto-hide. */
+    const fineWide = window.innerWidth >= 1024 &&
+      window.matchMedia &&
+      window.matchMedia("(hover: hover) and " +
+        "(pointer: fine)").matches;
+    if (easyReading || trailReturn || fineWide) {
       /* v247 no-shake: landing scroll must not slide
          header/tabs away mid-switch. */
       lastY = Math.max(0, window.scrollY || 0);
@@ -6268,6 +6278,14 @@ document.addEventListener("click", e => {
   }, { passive: true });
   header.addEventListener("focusin", restoreChrome);
   if (tabs) tabs.addEventListener("focusin", restoreChrome);
+  /* Mouse to the top/bottom edge brings navigation
+     back at any width (v320). */
+  document.addEventListener("pointermove", e => {
+    if (e.pointerType !== "mouse" && e.pointerType !== "pen")
+      return;
+    if (e.clientY <= 6 ||
+        e.clientY >= window.innerHeight - 6) restoreChrome();
+  }, { passive: true });
   document.addEventListener("click", e => {
     if (!document.body.classList.contains("tabs-hidden")) return;
     const y = e.clientY || 0;
@@ -8083,11 +8101,17 @@ function ensureSeedPopup() {
         '[tabindex]:not([tabindex="-1"])')]
         .filter(el => !el.disabled &&
           !el.classList.contains("hidden") &&
-          el.offsetParent !== null);
+          el.getClientRects().length > 0);
       if (!focusable.length) return;
       const first = focusable[0];
       const last = focusable[focusable.length - 1];
-      if (e.shiftKey && document.activeElement === first) {
+      /* v320: focus that slipped behind the popup
+         (mouse click on the dim ground) is pulled
+         back inside on the next Tab. */
+      if (!card.contains(document.activeElement)) {
+        e.preventDefault();
+        (e.shiftKey ? last : first).focus();
+      } else if (e.shiftKey && document.activeElement === first) {
         e.preventDefault();
         last.focus();
       } else if (!e.shiftKey &&
@@ -8200,6 +8224,34 @@ function closeAllSeedPopups(refocus) {
     catch (e) { refocus.focus(); }
   }
 }
+/* Panel focus trap v320: the full-screen dive is
+   aria-modal, so Tab cycles inside it — focus never
+   wanders to page buttons hidden behind the panel
+   (Chromebook keyboard audit, Dec 26, 2026). A seed
+   popup over the panel keeps its own trap above. */
+document.addEventListener("keydown", e => {
+  if (e.key !== "Tab" || seedPopupState) return;
+  const panel = document.getElementById("panel");
+  if (!panel || panel.classList.contains("hidden")) return;
+  const focusable = [...panel.querySelectorAll(
+    'button, [href], input, select, textarea, ' +
+    '[tabindex]:not([tabindex="-1"])')]
+    .filter(el => !el.disabled &&
+      !el.classList.contains("hidden") &&
+      el.getClientRects().length > 0);
+  if (!focusable.length) return;
+  const first = focusable[0];
+  const last = focusable[focusable.length - 1];
+  if (!panel.contains(document.activeElement)) {
+    e.preventDefault();
+    (e.shiftKey ? last : first).focus();
+  } else if (e.shiftKey && document.activeElement === first) {
+    e.preventDefault(); last.focus();
+  } else if (!e.shiftKey && document.activeElement === last) {
+    e.preventDefault(); first.focus();
+  }
+}, true);
+
 /* Learn more popup v314: every Learn more fold
    becomes a pill + hidden points body. Delegated
    clicks survive Guide answer clones. Points stand
@@ -18515,6 +18567,135 @@ function morphUntaggedLabel(ref) {
   return "Untagged: no word tags for this verse in " +
     "the matching Radar uses — nothing is guessed.";
 }
+/* Morphology navigation v320 (Joshua Chromebook
+   photo, Dec 26, 2026 ~1:08 PM: cards cut off at
+   the right, scroll hidden, no navigation).
+   Visible ◀ ▶ arrows with honest disabled ends, a
+   card count, drag with the mouse, wheel/trackpad
+   sideways, and arrow keys — Hebrew RTL and Greek
+   LTR both. The scrollbar stands visible in CSS. */
+function wireMorphRibbon(ribbon, prevBtn, nextBtn, status, rtl) {
+  const total = ribbon.children.length;
+  const maxScroll = () =>
+    Math.max(0, ribbon.scrollWidth - ribbon.clientWidth);
+  const pos = () => Math.abs(ribbon.scrollLeft);
+  const paint = () => {
+    const max = maxScroll();
+    const atStart = pos() <= 2;
+    const atEnd = pos() >= max - 2;
+    /* Visual arrows: in RTL the start stands at the
+       right, so ▶ rests first and ◀ travels. */
+    prevBtn.disabled = rtl ? atEnd : atStart;
+    nextBtn.disabled = rtl ? atStart : atEnd;
+    prevBtn.setAttribute("aria-disabled",
+      String(prevBtn.disabled));
+    nextBtn.setAttribute("aria-disabled",
+      String(nextBtn.disabled));
+    status.textContent = max <= 2
+      ? total + " cards · all showing"
+      : total + " cards · ◀ ▶, drag, wheel, " +
+        "or arrow keys for the rest";
+  };
+  const page = dir => {
+    ribbon.scrollBy({
+      left: dir * Math.max(240, ribbon.clientWidth * 0.8),
+      behavior: reducedMotion() ? "auto" : "smooth"
+    });
+  };
+  prevBtn.addEventListener("click", () => page(-1));
+  nextBtn.addEventListener("click", () => page(1));
+  ribbon.addEventListener("scroll", paint,
+    { passive: true });
+  if (typeof ResizeObserver !== "undefined") {
+    new ResizeObserver(paint).observe(ribbon);
+  }
+  window.addEventListener("resize", paint);
+  /* Wheel/trackpad: sideways where the ribbon can
+     still travel; at either end the page scrolls
+     on, so the ribbon never traps the reader. */
+  ribbon.addEventListener("wheel", e => {
+    const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY)
+      ? e.deltaX : e.deltaY;
+    if (!delta) return;
+    const max = maxScroll();
+    if (max <= 2) return;
+    const towardEnd = delta > 0;
+    if ((towardEnd && pos() >= max - 2) ||
+        (!towardEnd && pos() <= 2)) return;
+    e.preventDefault();
+    ribbon.scrollLeft += rtl ? -delta : delta;
+  }, { passive: false });
+  /* Mouse drag scrolls; a real drag never clicks
+     the card under the pointer. Touch keeps its
+     native sideways scroll. */
+  let drag = null, dragged = false;
+  ribbon.addEventListener("pointerdown", e => {
+    if (e.pointerType === "touch") return;
+    drag = { id: e.pointerId, x: e.clientX,
+      left: ribbon.scrollLeft };
+    dragged = false;
+  });
+  ribbon.addEventListener("pointermove", e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.x;
+    if (Math.abs(dx) > 6) {
+      dragged = true;
+      ribbon.classList.add("morph-dragging");
+      try { ribbon.setPointerCapture(e.pointerId); }
+      catch (err) { /* capture is a nicety */ }
+    }
+    if (dragged) ribbon.scrollLeft = drag.left - dx;
+  });
+  const endDrag = () => {
+    drag = null;
+    ribbon.classList.remove("morph-dragging");
+    setTimeout(() => { dragged = false; }, 0);
+  };
+  ribbon.addEventListener("pointerup", endDrag);
+  ribbon.addEventListener("pointercancel", endDrag);
+  ribbon.addEventListener("click", e => {
+    if (!dragged) return;
+    e.preventDefault();
+    e.stopPropagation();
+    dragged = false;
+  }, true);
+  /* Keyboard: arrows travel card to card (visual
+     direction, RTL-aware); Home/End reach the
+     first/last card from the ribbon itself. */
+  ribbon.addEventListener("keydown", e => {
+    const card = e.target.closest
+      ? e.target.closest(".morph-card") : null;
+    if (e.key === "Home" || e.key === "End") {
+      e.preventDefault();
+      const target = e.key === "Home"
+        ? ribbon.firstElementChild
+        : ribbon.lastElementChild;
+      if (target) {
+        target.focus();
+        target.scrollIntoView({ block: "nearest",
+          inline: "nearest" });
+      }
+      return;
+    }
+    if (e.key !== "ArrowLeft" && e.key !== "ArrowRight")
+      return;
+    e.preventDefault();
+    if (card) {
+      const step = (e.key === "ArrowRight") !== rtl ? 1 : -1;
+      const cards = [...ribbon.children];
+      const next = cards[cards.indexOf(card) + step];
+      if (next) {
+        next.focus();
+        next.scrollIntoView({ block: "nearest",
+          inline: "nearest" });
+      }
+    } else {
+      page(e.key === "ArrowRight" ? 1 : -1);
+    }
+  });
+  paint();
+  requestAnimationFrame(paint);
+}
 function appendMorphRibbon(parent, opts) {
   if (!refUxOn() || !opts || !opts.origin) return;
   const ref = opts.origin;
@@ -18543,7 +18724,8 @@ function appendMorphRibbon(parent, opts) {
     ? "Reverse interlinear: the Hebrew words of " +
       refText(ref) + " in their own order. Hebrew " +
       "reads right to left — the first word stands " +
-      "at the right; scroll left for the rest. Each " +
+      "at the right; use the ◀ arrow, drag, " +
+      "wheel, or arrow keys for the rest. Each " +
       "card: Hebrew, how it sounds, STEPBible's " +
       "English gloss, Strong's number and grammar " +
       "code. Tap a card to dig that word. [Brackets] " +
@@ -18555,7 +18737,8 @@ function appendMorphRibbon(parent, opts) {
       "STEPBible's English gloss (BSB-based, adapted " +
       "by STEPBible — the BSB may choose a different " +
       "word), Strong's number and grammar code; " +
-      "scroll sideways for the rest. Tap " +
+      "use the ▶ arrow, drag, wheel, or arrow " +
+      "keys for the rest. Tap " +
       "a card to dig that word. [Brackets] mark " +
       "words supplied in English; <angle brackets> " +
       "mark Greek best left untranslated.";
@@ -18710,7 +18893,33 @@ function appendMorphRibbon(parent, opts) {
         });
         ribbon.appendChild(card);
       });
-      slot.append(ribbon, detail);
+      /* v320: visible navigation row stands above
+         the ribbon — arrows, count, honest ends. */
+      const wrap = document.createElement("div");
+      wrap.className = "morph-ribbon-wrap";
+      const nav = document.createElement("div");
+      nav.className = "morph-nav";
+      const prevBtn = document.createElement("button");
+      prevBtn.type = "button";
+      prevBtn.className = "morph-nav-btn";
+      prevBtn.textContent = "\u25c0";
+      prevBtn.setAttribute("aria-label",
+        "Scroll morphology cards left");
+      const morphStatus = document.createElement("span");
+      morphStatus.className = "morph-nav-status";
+      morphStatus.setAttribute("role", "status");
+      const nextBtn = document.createElement("button");
+      nextBtn.type = "button";
+      nextBtn.className = "morph-nav-btn";
+      nextBtn.textContent = "\u25b6";
+      nextBtn.setAttribute("aria-label",
+        "Scroll morphology cards right");
+      nav.append(prevBtn, morphStatus, nextBtn);
+      ribbon.tabIndex = 0;
+      wrap.append(nav, ribbon);
+      slot.append(wrap, detail);
+      wireMorphRibbon(ribbon, prevBtn, nextBtn,
+        morphStatus, meta.testament === "OT");
       if (selected >= 0) {
         const matches = tokens.filter(t =>
           numbers.includes(t.strongs)).length;
@@ -26610,7 +26819,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v319";
+const OFFLINE_CACHE = "radar-reference-completion-v320";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
