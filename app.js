@@ -1,3 +1,26 @@
+/* Reference completion batch 30 v290 (Dec 26, 2026;
+   Joshua chose second-source hunt first): Fürst
+   second-source batch 1 — 907 Hebrew numbers had
+   no Gesenius extract (378 rejected, 529 no staged
+   headword candidate). Hunt measured: RBTP
+   Gesenius-Tregelles links cover 131 of the 907,
+   exactly the already-pulled wrong-core set;
+   Davies/Robinson/Fürst print OCR Hebrew headwords
+   unusable as machine key; BDB full text already
+   stands as senses for 862 of the 907. Clean
+   second source: Julius Fürst, Hebrew & Chaldee
+   Lexicon, tr. Samuel Davidson (1867, public
+   domain), structured short extracts via Real
+   Bible Translation Project data CC BY 4.0.
+   276 high-confidence Strong's-linked candidates
+   checked against BDB senses, Strong's definition,
+   lemma glosses; 196 stand checked, 80 rejected.
+   Fürst pill stands only where no Gesenius extract
+   stands, labeled Fürst (1867), never as Gesenius.
+   711 numbers still have neither extract; medium/
+   low-confidence Fürst links (357 numbers) and
+   274 with no Fürst link remain. Download All
+   200 files, about 61 MB. Cache v290. */
 /* Reference completion batch 29 v289 (Dec 26, 2026;
    Joshua: next): Gesenius no-match tiers 3-5 —
    221 higher-risk candidates (990 occurrences;
@@ -19177,8 +19200,37 @@ function appendHeavyLexicon(drawer, label, forms, strongs, origin) {
       suffix.toUpperCase();
     ensureShardData(file, key).then(data => {
       if (!data[num]) {
-        if (hebrew) return; /* Gesenius is a named
-          subset of extracts; no pill, no claim */
+        if (hebrew) {
+          /* Fürst second source v290 (Joshua chose
+             second-source hunt first): where no
+             Gesenius extract stands, a checked Fürst
+             (1867) short extract may stand, labeled
+             Fürst, never as Gesenius. No Fürst entry
+             either: no pill, no claim. */
+          ensureShardData("data/fuerst-h.js",
+            "RADAR_FUERST").then(fdata => {
+            if (!fdata[num]) return;
+            heavyBlock(lexSlot,
+              "F\u00fcrst Hebrew Lexicon (1867) \u2014 " +
+                num + ", short extract",
+              fdata[num],
+              "No Gesenius extract stands for " + num +
+                " in this copy. This is Julius F\u00fcrst, " +
+                "Hebrew & Chaldee Lexicon, translated " +
+                "by Samuel Davidson (1867, public " +
+                "domain) \u2014 a different lexicon, " +
+                "Gesenius's student, not Gesenius. " +
+                "Short extract via Real Bible " +
+                "Translation Project data (CC BY 4.0; " +
+                "not collated against print here), " +
+                "checked against BDB (1906) senses, " +
+                "Strong's definition, and lemma " +
+                "glosses \u2014 hold it beside BDB, " +
+                "not above it.",
+              "fuerst");
+          }).catch(() => {});
+          return;
+        }
         const base = THAYER_BASE[num];
         if (base) {
           const bn = Number(base[0].slice(1));
@@ -25450,7 +25502,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v289";
+const OFFLINE_CACHE = "radar-reference-completion-v290";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
@@ -25477,7 +25529,8 @@ function offlineFileList() {
     "data/tsk-nt1.js", "data/tsk-nt2.js",
     /* Heavy enrich v70 shards */
     "data/gesenius-h1.js", "data/gesenius-h2.js",
-    "data/gesenius-h3.js", "data/thayer-g1.js",
+    "data/gesenius-h3.js", "data/fuerst-h.js",
+    "data/thayer-g1.js",
     "data/thayer-g2.js", "data/jfb-1.js", "data/jfb-2.js",
     "data/jfb-3.js", "data/jfb-4.js", "data/jfb-5.js",
     "data/jfb-6.js", "data/jfb-7.js", "data/jfb-8.js",

@@ -266,7 +266,26 @@
   with a standing extract — a labeled root-pointer
   or a second source is the measured route, not
   looser matching); the extracts are a subset,
-  never claimed complete. Thayer's Greek-English Lexicon, Joseph
+  never claimed complete. Fürst second source
+  (v290, Joshua chose the hunt first): Julius
+  Fürst, *A Hebrew & Chaldee Lexicon to the Old
+  Testament*, translated by Samuel Davidson
+  (1867, public domain), short extracts via the
+  Real Bible Translation Project data (CC BY 4.0,
+  credit "Real Bible Translation Project,
+  realbible.tech"; rows second-AI-pass valid
+  against page scans, not collated against print
+  here). 276 high-confidence Strong's-linked
+  candidates among the 907 numbers without a
+  Gesenius extract checked against BDB senses,
+  Strong's definition, and lemma glosses; 196
+  stand checked, 80 rejected (wrong homograph,
+  fragment, cross-reference only,
+  root-vs-derivative, proper-name mismatch).
+  Shown in Reference only where no Gesenius
+  extract stands, labeled Fürst (1867), never as
+  Gesenius; 711 numbers have neither extract.
+  Thayer's Greek-English Lexicon, Joseph
   Henry Thayer (1889), public domain; Every Promise edition,
   CC0. Full articles, no cap (v255), keyed by Strong's number:
   5,292 articles stand, covering 5,291 reachable numbers

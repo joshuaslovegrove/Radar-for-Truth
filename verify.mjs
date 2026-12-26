@@ -5,7 +5,7 @@
        Counts books/chapters/verses from the bundled
        data/books/*.js, diffs the per-book table
        against README, recomputes the bundle checksum,
-       checks the Download All manifest (199 files,
+       checks the Download All manifest (200 files,
        all present), counts traced entries
        (4,520 OT / 2,631 NT), checks Kid story
        counts/labels (232 cards, 217 printed
@@ -51,7 +51,7 @@ const files = readdirSync(booksDir)
 
 const EXPECTED = {
   books: 66, chapters: 1189, verses: 31102,
-  downloadAll: 199, tracedOT: 4520, tracedNT: 2631,
+  downloadAll: 200, tracedOT: 4520, tracedNT: 2631,
   morphTokens: 443260, morphTaggedVerses: 31062,
   morphUntaggedVerses: 40,
   alignedFirst: 5454, firstAlign: 1325, alignNone: 372,
@@ -167,7 +167,7 @@ check("per-book table matches README",
 /* Download All manifest: the offlineFileList() array in
    app.js plus one data/books/<slug>.js and one
    data/morph/<slug>.js per BOOKMETA entry must total
-   199, and every listed file must exist. */
+   200, and every listed file must exist. */
 const appJs = readFileSync(join(root, "app.js"), "utf8");
 const listMatch = appJs.match(
   /function offlineFileList\(\) \{([\s\S]*?)\n\}/);
@@ -184,7 +184,7 @@ const manifest = listed.concat(
   bookmeta.map(b => "data/books/" + b.slug + ".js"),
   bookmeta.map(b => "data/morph/" + b.slug + ".js"));
 const missingFiles = manifest.filter(f => !existsSync(join(root, f)));
-check("Download All manifest = 199 files",
+check("Download All manifest = 200 files",
   manifest.length === EXPECTED.downloadAll,
   manifest.length + " listed (" + listed.length +
   " named + " + bookmeta.length + " books + " +
@@ -789,6 +789,15 @@ check("Reference completion batch 29",
   "7,606 checked, zero unchecked, 907 without; " +
   "378 rejected, 529 no staged candidate)");
 
+/* Batch 30 v290: Fürst second-source batch 1. */
+check("Reference completion batch 30",
+  readme.includes("190ck. Reference completion batch 30 v290") &&
+  appJs.includes("second-source batch 1") &&
+  readme.includes("711 numbers"),
+  "Fürst second source (196 checked stand, " +
+  "80 rejected; 711 with neither extract; " +
+  "Gesenius 7,606 unchanged, 907 without)");
+
 section("Current-state checks — data counts " +
   "recomputed from shards", "current-state");
 /* Data-count pins (v261): the partial counts the
@@ -962,6 +971,15 @@ check("Gesenius extracts and checking",
   gesCorrected.size + " corrected), " +
   (Object.keys(gesenius).length - gesChecked.size) +
   " unchecked");
+const fuerst = loadShard("fuerst-h.js");
+check("Fürst second-source extracts",
+  Object.keys(fuerst).length === 196 &&
+    Object.keys(fuerst).every(n => strongsH[n] &&
+      !gesenius[n]) &&
+    907 - Object.keys(fuerst).length === 711,
+  "196 checked Fürst (1867) extracts, disjoint " +
+  "from Gesenius, all inside the 907 without " +
+  "one; 711 numbers have neither extract");
 const easton = shardKeys(["easton-ad.js", "easton-ek.js",
   "easton-lr.js", "easton-sz.js"]);
 const smith = shardKeys(["smith-ad.js", "smith-ek.js",
@@ -1092,7 +1110,7 @@ check("v277 Gesenius edition labels",
   idxHtml.includes("5,252 short") &&
   idxHtml.includes("2,354 extracts from the 1857 text") &&
   idxHtml.includes("940 of the 7,606") &&
-  idxHtml.includes("Radar for Truth — v289") &&
+  idxHtml.includes("Radar for Truth — v290") &&
   attribution.includes("5,252 short") &&
   attribution.includes("2,354 extracts are from the 1857 text") &&
   attribution.includes("gives 2,009 matched candidates") &&
@@ -1104,11 +1122,11 @@ check("v277 Gesenius edition labels",
   readme.includes("2026-12-26T05:05:05Z") &&
   readme.includes(
     "2ac3af1de52d4e68261cba91d85c320b7eadc6560e830d99e591767b8ff5ca96") &&
-  offlineCache === "radar-reference-completion-v289" &&
+  offlineCache === "radar-reference-completion-v290" &&
   swCache === offlineCache,
   "5,252 extracts labeled 1847, 2,354 labeled 1857 " +
   "with dataset exact-substring basis; Sources " +
-  "940 corrected; cache v289 aligned app/sw");
+  "940 corrected; cache v290 aligned app/sw");
 
 /* v278/v279/v280: 1847 not-collated parallel note +
    absence-claim scan. Example copy asserting an

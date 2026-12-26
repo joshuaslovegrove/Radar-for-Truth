@@ -3407,7 +3407,7 @@ section). Duplicate check labels fail the run.
 books/chapters/verses (66 / 1,189 / 31,102), diffs
 the per-book table below against the bundle,
 recomputes the bundle checksum published below,
-checks the Download All manifest (199 files, every
+checks the Download All manifest (200 files, every
 one present on disk), counts the traced entries
 (4,520 OT / 2,631 NT), recounts the morphology
 shards (443,260 tagged words, 31,062 tagged
@@ -4561,3 +4561,43 @@ via OpenBible.info are CC BY 4.0. Full list in
     remainder route, not looser matching). Partials
     audit: every headline count recounts exact from
     the shards. Download All 199 files, about 61 MB.
+190ck. Reference completion batch 30 v290 (Dec 26, 2026;
+    Joshua chose second-source hunt first): Fürst
+    second-source batch 1. The 907 Hebrew numbers
+    with no Gesenius extract (378 rejected, 529 no
+    staged headword candidate) were hunted against
+    other public-domain sources, measured: Real
+    Bible Translation Project Gesenius-Tregelles
+    Strong's links cover 131 of the 907, exactly the
+    already-pulled wrong-core set, nothing new;
+    Davies (1872), Robinson's Gesenius (1850), and
+    Fürst print OCR all carry Hebrew headwords too
+    garbled to machine-match, and the words are
+    mostly nested inside root articles; BDB (1906)
+    full text exists clean (BibleAquifer CC0,
+    838 of 907 Strong-tagged) but BDB senses already
+    stand in the app for 862 of the 907. Clean
+    second source built: Julius Fürst, Hebrew &
+    Chaldee Lexicon to the Old Testament, translated
+    by Samuel Davidson (1867, public domain;
+    Gesenius's student, a different lexicon),
+    structured short extracts via Real Bible
+    Translation Project data (CC BY 4.0; rows
+    second-AI-pass valid against page scans, not
+    collated against print here). 276 high-
+    confidence Strong's-linked candidates among the
+    907 checked against BDB senses, Strong's
+    definition, and lemma glosses; 196 stand
+    checked (extracts verbatim Fürst definitions,
+    no trims), 80 rejected (H7891 H3707 H5957 H3273 H8027 H4602 H2690 H1655 H3505 H4756 H8447 H4574 H7590 H6037 H8632 H1483 H2567 H3829 H4192 H6033 H7485 H8284 H1324 H4490 H7652 H5711 H1789 H4212 H3099 H4848 H1923 H3562 H7770 H1325 H7454 H1924 H2894 H3116 H3340 H4995 H6829 H7669 H7930 H6032 H7206 H4394 H6061 H2083 H6567 H7727 H2075 H5646 H2235 H4313 H7254 H1154 H1991 H2466 H3441 H3995 H5839 H8028 H8325 H3653 H7025 H3122 H3136 H1654 H4316 H4320 H1956 H5118 H7383 H1691 H1873 H2998 H4921 H7002 H8043 H8459 —
+    wrong homograph, fragment, cross-reference
+    only, root-vs-derivative, proper-name
+    mismatch). The Fürst pill stands in Reference
+    only where no Gesenius extract stands, labeled
+    Fürst (1867), never as Gesenius. 711 numbers
+    still have neither extract: 357 with medium/
+    low-confidence Fürst links and 274 with no
+    Fürst link remain for later batches or the
+    root-pointer road. Gesenius counts unchanged:
+    7,606 checked, zero unchecked, 907 without.
+    Download All 200 files, about 61 MB.
