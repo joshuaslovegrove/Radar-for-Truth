@@ -16,6 +16,7 @@
 /* Gesenius checking batch 6 v256: next 80 checked —
    62 stand (371 total), 17 corrected trims, 1 pulled
    (H7122); 5,347 unchecked labeled; next H3671. */
+/* Gesenius checking batch 7 v257: corrected trims / wrong-core pulled. */
 window.RADAR_GESENIUS_H1 = {
  "H3": "Greenness, verdure. Core biblical references: Job 8:12, Cant. 6:11. ‖ Fruit. Core biblical reference: Dan. 4:9, 11, 18.",
  "H4": "Greenness, verdure. Core biblical references: Job 8:12, Cant. 6:11. ‖ Fruit. Core biblical reference: Dan. 4:9, 11, 18.",
@@ -238,7 +239,7 @@ window.RADAR_GESENIUS_H1 = {
  "H1612": "1. Vine, grape-vine (Num. 6: 4, Hos. 10: 1). Extended to similar plants like 'wild cucumber' (2 K. 4: 39). 2. The fruit of the vine (2 K. 18: 31, Is. 36: 16).",
  "H1613": "Fir or pine wood, found only Gen. 6: 14. Identified by some as cedar. Related to גָּפְרִית (brimstone), perhaps also pitch.",
  "H1614": "brimstone. References: Is. 30:33. Gen. 19:24.",
- "H1616": "inmate, lodger, sojourner. References: Job 19:15. Ex. 3:22. (Fem. גֵּרָה) ‖ perhaps the foot of a mountain. Reference: Job 28:4. ‖ a stranger. Participial noun.",
+ "H1616": "inmate, lodger, sojourner. References: Job 19:15. Ex. 3:22. (Fem. גֵּרָה)",
  "H1618": "scurvy, perhaps of a malignant kind. References: Lev. 21:20, 22:22.",
  "H1619": "scurvy, perhaps of a malignant kind. References: Lev. 21:20, 22:22.",
  "H1620": "berry, e.g. of the olive. Reference: Is. 17:6.",
@@ -936,7 +937,6 @@ window.RADAR_GESENIUS_H1 = {
  "H2487": "change, alternation. 2 K. 5:5; ten changes of raiment (complete suits). Plur. חֲלִיפוֹת as an adv. by courses, alternately, 1 K. 5:28. Job 14:14, 17.",
  "H2488": "spoils stripped from an enemy, booty, exuviæ. 2 Sam. 2:21. Judg. 14:19.",
  "H2490": "1. to bore or pierce through; intrans. to be pierced through or wounded. Ps. 109:22. 2. to loose, to open, to break. Pi. (Piel): 1. to wound, smite. Ezek. 28:9. 2. to break, violate (a covenant). Ps. 55:20. 3. …",
- "H2491": "profane. (Mentioned as a derivative of the root חָלַל).",
  "H2492": "A dream. Refs: Dan. 2:4, 4:2, 4:5. ‖ To dream. Often associated with divine revelations. Includes derivative 'חֲלוֹם' (a dream). Refs: Gen. 37:5, Deut. 13:2, Joel 3:1, Num. 12:6, Jer. 29:8. ‖ To be strong, healthy. …",
  "H2496": "A hard stone, flint. Refs: Job 28:9, Ps. 114:8, Deut. 8:15, 32:13.",
  "H2497": "A sacerdotal city in the tribe of Judah. References: Josh. 15:51, 21:15, Jer. 48:21, 1 Chr. 6:43.",
@@ -968,7 +968,7 @@ window.RADAR_GESENIUS_H1 = {
  "H2541": "an evildoer (Is. 1:17).",
  "H305": "of wishing. O that! would God! Ps. 119: 5 and 2 K. 5: 3. Probably derived from חָלָה no. II.",
  "H2542": "circuit, compass (Cant. 7:2).",
- "H2543": "a he-ass (Gen. 49:14, Ex. 13:13). Named perhaps from its reddish colour. ‖ i.q. חֹמֶר no. III. a heap (Judg. 15:16).",
+ "H2543": "a he-ass (Gen. 49:14, Ex. 13:13). Named perhaps from its reddish colour.",
  "H2544": "a he-ass (Gen. 49:14, Ex. 13:13). Named perhaps from its reddish colour. ‖ i.q. חֹמֶר no. III. a heap (Judg. 15:16).",
  "H2545": "A mother-in-law. Ruth 1:14, 2:11. (fem. of חָם i.q. חָמֶה or חָם; comp. the form אָחוֹת).",
  "H2546": "A species of lizard. Lev. 11:30. Septuagint: σαῦρα (saura). Vulgate: lacerta.",
