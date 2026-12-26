@@ -1,7 +1,9 @@
 /* Thayer's Greek-English Lexicon (1889, public domain), Every Promise edition (CC0). Full articles, no cap (v255); 13 entries restored from print transcription where the edition carried a wrong article or Strong's-style stub, and 27 wrong/stub entries pulled v255; v256 restores 9 verified
 articles (print cross-checked) + G2909 under its true key;
-17 have no separate Thayer article (covered under base
-article), honest absence. Dated scholarship, not Scripture. */
+18 classic numbers have no separate Thayer article
+(covered under a base article, named in the app); 70
+STEPBible extended numbers have no article. Absence is
+labeled at point of use (v260). Dated scholarship, not Scripture. */
 /* Pruned set as shipped: every entry reachable from a deep dive or, in Heavy, the lemma view. */
 /* Thayer G52 restored v257: folded article split from G51, verified exact. */
 window.RADAR_THAYER_G1 = {
