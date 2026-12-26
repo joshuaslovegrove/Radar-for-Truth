@@ -171,7 +171,7 @@
   print here — parallel to the 1857 dataset limit
   below; neither side was checked against a
   printed page in this app);
-  1,215 extracts are from the 1857 text via the
+  1,532 extracts are from the 1857 text via the
   gesenius-hebrew-dictionary dataset named below.
   Each Root pill and caution names its edition.
   Every standing extract checked against BDB (1906) senses,
@@ -222,13 +222,18 @@
   exact substrings of dataset articles as fetched
   Dec 26, 2026 from the repository's main branch —
   no commit was pinned, so the substring claim is
-  against the articles as fetched that day. 6,467
-  extracts stand in all, every one checked; Hebrew
-  numbers without one (2,046 of 8,513) show no
-  Gesenius pill — of those, 689 matched candidates
-  are still unprocessed, 105 were rejected across
-  batches 1-4, and 1,252 had no headword match; the
-  extracts are a subset, never claimed complete. Thayer's Greek-English Lexicon, Joseph
+  against the articles as fetched that day.
+  Missing-extracts batch 5 (v285): next 360 matched
+  candidates by occurrence (all occ 1, H856 to
+  H4914) checked the same way — 317 stand, 43
+  rejected (fragment, cross-reference only, wrong
+  homograph). 6,784 extracts stand in all, every
+  one checked; Hebrew numbers without one (1,729
+  of 8,513) show no Gesenius pill — of those, 329
+  matched candidates are still unprocessed, 148
+  were rejected across batches 1-5, and 1,252 had
+  no headword match; the extracts are a subset,
+  never claimed complete. Thayer's Greek-English Lexicon, Joseph
   Henry Thayer (1889), public domain; Every Promise edition,
   CC0. Full articles, no cap (v255), keyed by Strong's number:
   5,292 articles stand, covering 5,291 reachable numbers

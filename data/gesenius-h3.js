@@ -1,3 +1,16 @@
+/* Gesenius missing-extracts batch 5 v285 (Dec 26, 2026;
+   Joshua: next): next 360 matched candidates
+   by occurrence (all occ 1, H856 to H4914) checked
+   against BDB senses, Strong's definition, lemma
+   glosses; 317 stand checked (6784 total, zero
+   unchecked; extracts exact substrings of dataset
+   articles as fetched Dec 26, 2026 from the repo's
+   main branch, no commit pinned, homograph sections
+   trimmed to the matching sense), 43 rejected
+   (H971 H1070 H1088 H1117 H1236 H1276 H1282 H1284 H1332 H1388 H1402 H1483 H1519 H1693 H1924 H1991 H2080 H2103 H2360 H2430 H2494 H2566 H2567 H2894 H2923 H2998 H3116 H3125 H3153 H3292 H3295 H3441 H3464 H3600 H3621 H3640 H4012 H4192 H4255 H4559 H4649 H4755 H4913).
+   1729 of 8,513 Hebrew numbers still have no extract —
+   subset, never claimed complete. Edition labeled per
+   entry: these are Tregelles 1857 dataset extracts. */
 /* Gesenius missing-extracts batch 4 v284 (Dec 26, 2026;
    Joshua: next): next 400 matched candidates
    by occurrence (occ 2 to 1, H448 to H840) checked
