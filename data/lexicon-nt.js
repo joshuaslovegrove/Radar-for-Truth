@@ -34,6 +34,7 @@
 /* Reference completion batch 2 v253 (Dec 25, 2026):
    clean entries added, verse-alignment verified. */
 /* Batch 3 completion v254 (Dec 25, 2026): clean entries/forms added, verse-alignment verified; multi-root verbs left untraced. */
+/* Reference completion batch 6 v257 (Dec 25, 2026): one-notch tier continued, no gate lowered; u>=3 pool at these gates now exhausted. */
 window.RADAR_LEXICON_NT = [
  {
   "id": "name-jesus-nt",
@@ -320,7 +321,8 @@ window.RADAR_LEXICON_NT = [
    "telling",
    "declaring",
    "claiming",
-   "pronounce"
+   "pronounce",
+   "declares"
   ],
   "orig": "lego λέγω",
   "strongs": "G3004",
@@ -333,14 +335,18 @@ window.RADAR_LEXICON_NT = [
    "name-jesus-nt",
    "root-g444"
   ],
-  "count": 537,
+  "count": 542,
   "first": [
    39,
    3,
    2
   ],
-  "refs": "39.3.2 39.3.9 39.3.14 39.5.2 39.5.11 39.5.22 39.6.31 39.7.2 39.7.4 39.7.21 39.7.22 39.7.28 39.8.2 39.8.8 39.8.11 39.18.28 39.26.54 40.7.9 40.15.29 41.6.46 41.12.10 41.19.30 42.3.31 42.8.48 42.16.18 43.7.49 43.16.14 43.26.14 44.10.16 45.10.15 46.6.2 53.1.15 57.9.20 61.1.10 65.6.7 65.22.20",
-  "refsSampled": true
+  "refs": "39.3.2 39.3.9 39.3.14 39.5.2 39.5.11 39.5.22 39.6.31 39.7.2 39.7.4 39.7.21 39.7.22 39.7.28 39.8.2 39.8.8 39.8.11 39.8.25 39.9.5 39.9.9 39.9.18 39.22.23 40.3.17 40.13.11 41.6.27 41.12.10 41.21.8 42.6.14 42.12.34 43.5.19 43.13.35 43.26.22 44.11.2 45.14.4 47.5.16 57.3.7 58.4.11 65.6.3",
+  "refsSampled": true,
+  "firstRef": "Matthew 3:2",
+  "firstAlign": null,
+  "firstAlignRef": null,
+  "alignNone": false
  },
  {
   "id": "root-g1325",
@@ -480,7 +486,8 @@ window.RADAR_LEXICON_NT = [
   "kind": "keyword",
   "forms": [
    "day",
-   "days"
+   "days",
+   "daytime"
   ],
   "orig": "hemera ἡμέρα",
   "strongs": "G2250",
@@ -493,14 +500,18 @@ window.RADAR_LEXICON_NT = [
    "name-god-nt",
    "root-g2036"
   ],
-  "count": 394,
+  "count": 397,
   "first": [
    39,
    3,
    1
   ],
-  "refs": "39.3.1 39.4.2 39.6.11 39.7.22 39.10.15 39.11.12 39.11.22 39.11.23 39.11.24 39.12.36 39.12.40 39.13.1 39.15.32 39.16.21 39.17.1 39.24.50 40.4.27 40.14.49 41.2.43 41.10.35 41.17.27 41.23.12 42.2.20 42.11.53 43.1.12 43.7.8 43.13.31 43.20.26 43.25.1 43.28.13 45.16.2 49.4.15 54.4.8 59.2.12 65.4.8 65.21.25",
-  "refsSampled": true
+  "refs": "39.3.1 39.4.2 39.6.11 39.7.22 39.10.15 39.11.12 39.11.22 39.11.23 39.11.24 39.12.36 39.12.40 39.13.1 39.15.32 39.16.21 39.17.1 39.17.23 39.20.2 39.20.6 39.20.12 39.27.8 40.13.19 41.1.75 41.10.25 41.17.28 41.24.7 42.6.40 42.19.14 43.3.24 43.10.40 43.20.18 43.25.13 44.8.36 46.11.25 52.1.10 57.10.25 65.2.10",
+  "refsSampled": true,
+  "firstRef": "Matthew 3:1",
+  "firstAlign": null,
+  "firstAlignRef": null,
+  "alignNone": false
  },
  {
   "id": "root-g5100",
@@ -3531,7 +3542,8 @@ window.RADAR_LEXICON_NT = [
   "forms": [
    "pray",
    "prayed",
-   "praying"
+   "praying",
+   "prays"
   ],
   "orig": "proseuchomai προσεύχομαι",
   "strongs": "G4336",
@@ -3544,14 +3556,18 @@ window.RADAR_LEXICON_NT = [
    "name-god-nt",
    "root-g444"
   ],
-  "count": 102,
+  "count": 105,
   "first": [
    39,
    5,
    44
   ],
-  "refs": "39.5.44 39.6.5 39.6.6 39.6.7 39.6.9 39.14.23 39.19.13 39.24.20 39.26.36 39.26.39 39.26.41 39.26.42 39.26.44 40.1.35 40.6.46 40.14.32 41.1.10 41.5.33 41.9.28 41.18.1 41.22.32 41.22.46 43.8.15 43.9.40 43.11.5 43.14.23 43.22.17 44.15.30 45.14.14 48.6.19 50.1.9 51.5.17 52.3.2 57.13.19 58.5.17 64.1.20",
-  "refsSampled": true
+  "refs": "39.5.44 39.6.5 39.6.6 39.6.7 39.6.9 39.14.23 39.19.13 39.24.20 39.26.36 39.26.39 39.26.41 39.26.42 39.26.44 40.1.35 40.6.46 40.11.25 40.13.18 40.14.32 40.14.35 41.2.37 41.6.28 41.11.1 41.21.36 41.22.44 43.8.15 43.9.40 43.12.5 43.20.36 43.28.8 45.11.5 45.14.15 49.1.4 50.4.4 52.3.1 57.13.18 58.5.17",
+  "refsSampled": true,
+  "firstRef": "Matthew 5:44",
+  "firstAlign": null,
+  "firstAlignRef": null,
+  "alignNone": false
  },
  {
   "id": "root-g2089",
@@ -3830,7 +3846,8 @@ window.RADAR_LEXICON_NT = [
   "kind": "keyword",
   "forms": [
    "kill",
-   "killed"
+   "killed",
+   "kills"
   ],
   "orig": "apokteino ἀποκτείνω",
   "strongs": "G615",
@@ -3843,19 +3860,22 @@ window.RADAR_LEXICON_NT = [
    "root-g2064",
    "root-g3588"
   ],
-  "count": 97,
+  "count": 101,
   "first": [
    39,
    2,
    13
   ],
-  "refs": "39.2.13 39.10.28 39.12.14 39.14.5 39.16.21 39.17.23 39.21.35 39.21.38 39.21.39 39.22.4 39.22.6 39.23.34 39.24.9 39.26.4 40.3.6 40.9.22 40.12.5 40.14.1 41.11.48 41.12.5 41.15.27 41.20.15 42.7.1 42.8.22 42.11.53 43.5.30 43.9.23 43.11.7 43.23.12 43.23.21 43.27.42 46.6.9 65.2.13 65.9.15 65.11.7 65.19.21",
+  "refs": "39.2.13 39.10.28 39.12.14 39.14.5 39.16.21 39.17.23 39.21.35 39.21.38 39.21.39 39.22.4 39.22.6 39.23.34 39.23.37 39.24.9 39.26.4 40.3.6 40.6.19 40.8.31 40.9.22 40.12.5 40.14.1 41.11.51 41.13.31 41.15.30 42.5.18 42.7.25 42.11.53 43.5.30 43.9.23 43.16.27 43.23.14 43.26.21 45.10.10 58.4.2 65.9.15 65.11.7",
   "refsSampled": true,
   "firstAlign": [
    39,
    10,
    28
-  ]
+  ],
+  "firstRef": "Matthew 2:13",
+  "firstAlignRef": "Matthew 10:28",
+  "alignNone": false
  },
  {
   "id": "root-g4982",
@@ -3894,7 +3914,8 @@ window.RADAR_LEXICON_NT = [
    "raised",
    "raise",
    "arise",
-   "arisen"
+   "arisen",
+   "raises"
   ],
   "orig": "egeiro ἐγείρω",
   "strongs": "G1453",
@@ -3907,14 +3928,18 @@ window.RADAR_LEXICON_NT = [
    "name-jesus-nt",
    "name-christ-nt"
   ],
-  "count": 95,
+  "count": 98,
   "first": [
    39,
    3,
    9
   ],
-  "refs": "39.3.9 39.10.8 39.11.5 39.16.21 39.17.9 39.17.23 39.20.19 39.22.24 39.24.11 39.27.52 40.12.19 41.1.69 41.3.8 41.7.22 41.9.8 41.11.27 41.20.37 42.2.22 42.6.44 42.12.17 43.2.32 43.4.10 43.10.40 43.13.34 44.4.25 44.7.4 44.10.9 45.15.4 45.15.15 45.15.20 45.15.35 45.15.52 47.1.1 50.3.1 54.2.8 59.1.21",
-  "refsSampled": true
+  "refs": "39.3.9 39.10.8 39.11.5 39.16.21 39.17.9 39.17.23 39.20.19 39.22.24 39.24.11 39.27.52 40.12.19 41.1.69 41.3.8 41.7.22 41.9.8 41.9.19 41.9.22 41.11.27 41.17.13 42.2.19 42.6.39 42.12.1 43.2.24 43.3.26 43.10.40 43.13.37 44.4.25 44.8.11 44.15.12 45.15.13 45.15.17 45.15.35 45.15.52 47.1.1 50.3.1 57.11.19",
+  "refsSampled": true,
+  "firstRef": "Matthew 3:9",
+  "firstAlign": null,
+  "firstAlignRef": null,
+  "alignNone": false
  },
  {
   "id": "root-g4228",
@@ -4270,7 +4295,8 @@ window.RADAR_LEXICON_NT = [
   "kind": "keyword",
   "forms": [
    "opened",
-   "open"
+   "open",
+   "opens"
   ],
   "orig": "anoigo ἀνοίγω",
   "strongs": "G455",
@@ -4283,14 +4309,18 @@ window.RADAR_LEXICON_NT = [
    "root-g3772",
    "root-g3788"
   ],
-  "count": 88,
+  "count": 91,
   "first": [
    39,
    2,
    11
   ],
-  "refs": "39.2.11 39.3.16 39.7.7 39.7.8 39.9.30 39.13.35 39.17.27 39.20.33 39.25.11 39.27.52 40.1.10 40.7.34 40.7.35 40.8.25 40.14.3 41.11.9 41.13.25 42.1.51 42.9.17 42.10.21 43.5.19 43.9.8 43.12.10 43.16.14 43.19.38 44.3.13 46.4.2 48.6.19 57.6.6 65.4.1 65.5.4 65.6.3 65.6.9 65.10.2 65.12.16 65.20.12",
-  "refsSampled": true
+  "refs": "39.2.11 39.3.16 39.7.7 39.7.8 39.9.30 39.13.35 39.17.27 39.20.33 39.25.11 39.27.52 40.1.10 40.7.34 40.7.35 40.8.25 40.14.3 41.1.64 41.3.21 41.11.9 41.11.10 41.24.32 42.9.14 42.9.30 43.1.18 43.8.32 43.12.10 43.16.14 43.24.2 45.16.9 46.6.13 55.1.6 65.3.8 65.5.3 65.6.1 65.6.9 65.10.2 65.13.6",
+  "refsSampled": true,
+  "firstRef": "Matthew 2:11",
+  "firstAlign": null,
+  "firstAlignRef": null,
+  "alignNone": false
  },
  {
   "id": "root-g4561",
@@ -4448,7 +4478,8 @@ window.RADAR_LEXICON_NT = [
   "forms": [
    "walk",
    "walking",
-   "walked"
+   "walked",
+   "walks"
   ],
   "orig": "peripateo περιπατέω",
   "strongs": "G4043",
@@ -4461,14 +4492,18 @@ window.RADAR_LEXICON_NT = [
    "root-g1492",
    "name-god-nt"
   ],
-  "count": 85,
+  "count": 90,
   "first": [
    39,
    4,
    18
   ],
-  "refs": "39.4.18 39.9.5 39.11.5 39.14.25 39.14.26 39.14.29 39.15.31 39.24.1 40.1.16 40.2.9 40.2.12 40.2.14 40.2.23 40.5.42 40.6.48 40.8.24 40.11.27 41.1.6 41.9.57 41.24.15 42.5.9 42.6.19 42.10.23 43.3.6 43.3.12 43.17.23 44.8.4 46.6.16 47.5.16 48.2.2 48.5.8 50.1.10 51.2.12 61.2.6 63.1.3 65.21.24",
-  "refsSampled": true
+  "refs": "39.4.18 39.9.5 39.11.5 39.14.25 39.14.26 39.14.29 39.15.31 39.24.1 40.1.16 40.2.9 40.2.12 40.2.14 40.2.23 40.5.42 40.6.48 40.6.49 40.7.5 40.8.24 40.10.32 40.12.38 41.7.22 41.24.15 42.5.9 42.6.19 42.11.9 43.3.6 43.12.10 44.4.12 45.3.3 47.2.14 48.2.2 48.5.8 50.1.10 61.1.6 62.1.4 65.2.1",
+  "refsSampled": true,
+  "firstRef": "Matthew 4:18",
+  "firstAlign": null,
+  "firstAlignRef": null,
+  "alignNone": false
  },
  {
   "id": "root-g3306",
@@ -5401,7 +5436,8 @@ window.RADAR_LEXICON_NT = [
   "kind": "keyword",
   "forms": [
    "sit",
-   "sitting"
+   "sitting",
+   "sits"
   ],
   "orig": "kathemai κάθημαι",
   "strongs": "G2521",
@@ -5414,14 +5450,18 @@ window.RADAR_LEXICON_NT = [
    "root-g1188",
    "root-g2064"
   ],
-  "count": 69,
+  "count": 77,
   "first": [
    39,
    9,
    9
   ],
-  "refs": "39.9.9 39.11.16 39.14.19 39.15.35 39.19.28 39.20.21 39.20.23 39.20.30 39.22.44 39.23.2 39.24.3 39.25.31 39.26.36 39.26.64 39.26.69 39.27.36 40.2.14 40.5.15 40.9.35 40.10.40 40.12.41 40.14.62 41.2.46 41.5.27 41.8.35 41.14.8 41.14.28 41.17.7 41.22.30 42.9.8 43.2.2 43.3.10 43.8.31 43.23.3 65.3.21 65.18.7",
-  "refsSampled": true
+  "refs": "39.9.9 39.11.16 39.14.19 39.15.35 39.19.28 39.20.21 39.20.23 39.20.30 39.22.44 39.23.2 39.23.22 39.24.3 39.25.31 39.26.36 39.26.64 39.26.69 39.27.19 39.27.36 39.27.61 40.3.32 40.8.6 40.10.40 40.12.41 40.16.5 41.5.17 41.8.35 41.14.8 41.16.6 41.20.42 42.9.8 43.2.2 43.6.15 43.23.3 65.2.13 65.7.10 65.17.3",
+  "refsSampled": true,
+  "firstRef": "Matthew 9:9",
+  "firstAlign": null,
+  "firstAlignRef": null,
+  "alignNone": false
  },
  {
   "id": "root-g1342",
@@ -7644,7 +7684,8 @@ window.RADAR_LEXICON_NT = [
   "label": "soon",
   "kind": "keyword",
   "forms": [
-   "soon"
+   "soon",
+   "future"
   ],
   "orig": "mello μέλλω",
   "strongs": "G3195",
@@ -7657,19 +7698,22 @@ window.RADAR_LEXICON_NT = [
    "root-g1492",
    "name-god-nt"
   ],
-  "count": 47,
+  "count": 51,
   "first": [
    39,
    3,
    16
   ],
-  "refs": "39.3.16 39.24.32 40.1.10 40.1.29 40.4.10 40.4.15 40.4.29 40.4.37 40.5.2 40.6.54 40.7.25 40.9.15 40.11.2 40.13.28 41.1.44 41.7.11 41.12.54 42.13.30 42.21.7 43.11.1 43.17.10 43.17.15 43.23.7 43.25.4 46.10.6 49.2.19 49.2.24 53.3.14 57.8.13 57.13.19 60.1.14 63.1.14 65.3.11 65.12.4 65.22.7 65.22.20",
+  "refs": "39.3.16 39.24.32 40.1.10 40.1.29 40.4.10 40.4.15 40.4.29 40.4.37 40.5.2 40.6.54 40.7.25 40.9.15 40.11.2 40.13.28 41.1.44 41.7.11 41.8.1 41.12.54 42.13.30 42.19.6 43.11.1 43.17.10 43.19.29 43.25.4 44.16.20 45.3.22 49.2.19 49.2.24 53.6.19 57.8.13 57.13.19 57.13.23 63.1.14 65.3.11 65.22.6 65.22.12",
   "refsSampled": true,
   "firstAlign": [
    43,
    25,
    4
-  ]
+  ],
+  "firstRef": "Matthew 3:16",
+  "firstAlignRef": "Acts 25:4",
+  "alignNone": false
  },
  {
   "id": "root-g1922",
@@ -8139,7 +8183,8 @@ window.RADAR_LEXICON_NT = [
   "forms": [
    "strong",
    "mighty",
-   "severe"
+   "severe",
+   "stronger"
   ],
   "orig": "ischyros ἰσχυρός",
   "strongs": "G2478",
@@ -8152,14 +8197,18 @@ window.RADAR_LEXICON_NT = [
    "name-god-nt",
    "name-lord-nt"
   ],
-  "count": 44,
+  "count": 47,
   "first": [
    39,
    12,
    29
   ],
-  "refs": "39.12.29 40.3.27 41.1.15 41.1.49 41.1.51 41.1.80 41.2.40 41.11.21 41.15.14 42.6.18 43.2.2 43.3.7 43.3.16 43.16.26 44.15.1 45.1.27 45.4.10 45.16.13 46.12.10 46.13.10 48.1.19 48.6.10 51.2.2 54.2.1 57.11.34 58.3.4 59.5.6 65.5.2 65.6.15 65.10.1 65.12.8 65.18.2 65.18.8 65.18.10 65.18.21 65.19.18",
-  "refsSampled": true
+  "refs": "39.12.29 40.3.27 41.1.15 41.1.49 41.1.51 41.1.80 41.2.40 41.11.21 41.11.22 41.15.14 42.6.18 43.2.2 43.3.7 43.3.16 43.16.26 44.15.1 45.1.25 45.1.27 45.4.10 45.10.22 45.16.13 46.13.9 46.13.10 48.6.10 51.2.2 54.2.1 57.11.34 59.5.6 61.2.14 65.5.2 65.10.1 65.12.8 65.18.2 65.18.8 65.18.21 65.19.6",
+  "refsSampled": true,
+  "firstRef": "Matthew 12:29",
+  "firstAlign": null,
+  "firstAlignRef": null,
+  "alignNone": false
  },
  {
   "id": "root-g3775",
@@ -11186,7 +11235,8 @@ window.RADAR_LEXICON_NT = [
   "kind": "keyword",
   "forms": [
    "poured",
-   "pour"
+   "pour",
+   "shed"
   ],
   "orig": "ekcheo ἐκχέω",
   "strongs": "G1632",
@@ -11199,13 +11249,18 @@ window.RADAR_LEXICON_NT = [
    "root-g129",
    "name-spirit-nt"
   ],
-  "count": 31,
+  "count": 35,
   "first": [
    39,
    9,
    17
   ],
-  "refs": "39.9.17 39.26.7 39.26.28 40.2.22 40.14.3 40.14.24 41.5.38 41.6.38 41.22.20 42.2.15 42.13.5 43.2.17 43.2.18 43.2.33 43.10.45 44.5.5 49.2.17 54.4.6 55.3.6 65.12.16 65.14.10 65.16.1 65.16.2 65.16.3 65.16.4 65.16.8 65.16.10 65.16.12 65.16.17 65.19.2"
+  "refs": "39.9.17 39.23.35 39.26.7 39.26.28 40.2.22 40.14.3 40.14.24 41.5.38 41.6.38 41.11.50 41.22.20 42.2.15 42.13.5 43.2.17 43.2.18 43.2.33 43.10.45 43.22.20 44.3.15 44.5.5 49.2.17 54.4.6 55.3.6 65.12.16 65.14.10 65.16.1 65.16.2 65.16.3 65.16.4 65.16.8 65.16.10 65.16.12 65.16.17 65.19.2",
+  "firstRef": "Matthew 9:17",
+  "refsSampled": false,
+  "firstAlign": null,
+  "firstAlignRef": null,
+  "alignNone": false
  },
  {
   "id": "root-g3123",
@@ -12963,7 +13018,8 @@ window.RADAR_LEXICON_NT = [
   "kind": "keyword",
   "forms": [
    "banquet",
-   "supper"
+   "supper",
+   "banquets"
   ],
   "orig": "deipnon δεῖπνον",
   "strongs": "G1173",
@@ -12976,25 +13032,30 @@ window.RADAR_LEXICON_NT = [
    "root-g1062",
    "root-g2036"
   ],
-  "count": 25,
+  "count": 28,
   "first": [
    39,
    8,
    11
   ],
-  "refs": "39.8.11 39.22.2 39.22.3 39.22.4 39.22.8 39.22.9 39.25.10 40.6.21 41.5.29 41.12.36 41.14.8 41.14.12 41.14.13 41.14.16 41.14.17 41.14.24 41.22.20 42.2.8 42.2.9 42.13.4 42.21.20 45.11.20 45.11.25 65.19.9 65.19.17",
+  "refs": "39.8.11 39.22.2 39.22.3 39.22.4 39.22.8 39.22.9 39.23.6 39.25.10 40.6.21 40.12.39 41.5.29 41.12.36 41.14.8 41.14.12 41.14.13 41.14.16 41.14.17 41.14.24 41.20.46 41.22.20 42.2.8 42.2.9 42.13.4 42.21.20 45.11.20 45.11.25 65.19.9 65.19.17",
   "firstAlign": [
-   40,
-   6,
-   21
-  ]
+   39,
+   23,
+   6
+  ],
+  "firstRef": "Matthew 8:11",
+  "refsSampled": false,
+  "firstAlignRef": "Matthew 23:6",
+  "alignNone": false
  },
  {
   "id": "root-g4893",
   "label": "conscience",
   "kind": "keyword",
   "forms": [
-   "conscience"
+   "conscience",
+   "consciences"
   ],
   "orig": "syneidesis συνείδησις",
   "strongs": "G4893",
@@ -13007,13 +13068,18 @@ window.RADAR_LEXICON_NT = [
    "root-g5100",
    "name-christ-nt"
   ],
-  "count": 25,
+  "count": 29,
   "first": [
    43,
    23,
    1
   ],
-  "refs": "43.23.1 43.24.16 44.9.1 44.13.5 45.4.4 45.8.7 45.8.10 45.8.12 45.10.25 45.10.27 45.10.28 45.10.29 46.1.12 46.4.2 46.5.11 53.1.5 53.1.19 53.3.9 54.1.3 57.9.9 57.10.22 57.13.18 59.3.16 59.3.21"
+  "refs": "43.23.1 43.24.16 44.2.15 44.9.1 44.13.5 45.4.4 45.8.7 45.8.10 45.8.12 45.10.25 45.10.27 45.10.28 45.10.29 46.1.12 46.4.2 46.5.11 53.1.5 53.1.19 53.3.9 53.4.2 54.1.3 55.1.15 57.9.9 57.9.14 57.10.22 57.13.18 59.3.16 59.3.21",
+  "firstRef": "Acts 23:1",
+  "refsSampled": false,
+  "firstAlign": null,
+  "firstAlignRef": null,
+  "alignNone": false
  },
  {
   "id": "root-g3973",
@@ -20432,7 +20498,8 @@ window.RADAR_LEXICON_NT = [
   "kind": "keyword",
   "forms": [
    "withered",
-   "dried"
+   "dried",
+   "withers"
   ],
   "orig": "xeraino ξηραίνω",
   "strongs": "G3583",
@@ -20445,18 +20512,22 @@ window.RADAR_LEXICON_NT = [
    "name-jesus-nt",
    "root-g2036"
   ],
-  "count": 12,
+  "count": 15,
   "first": [
    39,
    12,
    10
   ],
-  "refs": "39.12.10 39.13.6 39.21.19 40.3.1 40.3.3 40.4.6 40.11.20 40.11.21 41.6.6 41.6.8 41.8.6 65.16.12",
+  "refs": "39.12.10 39.13.6 39.21.19 40.3.1 40.3.3 40.4.6 40.11.20 40.11.21 41.6.6 41.6.8 41.8.6 42.15.6 58.1.11 59.1.24 65.16.12",
   "firstAlign": [
    39,
    13,
    6
-  ]
+  ],
+  "firstRef": "Matthew 12:10",
+  "refsSampled": false,
+  "firstAlignRef": "Matthew 13:6",
+  "alignNone": false
  },
  {
   "id": "root-g1937",
@@ -24564,7 +24635,8 @@ window.RADAR_LEXICON_NT = [
   "label": "search",
   "kind": "keyword",
   "forms": [
-   "search"
+   "search",
+   "searches"
   ],
   "orig": "ereunao ἐρευνάω",
   "strongs": "G2045",
@@ -24577,14 +24649,22 @@ window.RADAR_LEXICON_NT = [
    "root-g649",
    "root-g199"
   ],
-  "count": 9,
+  "count": 12,
   "first": [
    39,
    2,
    8
   ],
-  "refs": "39.2.8 39.2.13 39.13.45 39.18.12 41.2.45 41.13.7 41.15.8 43.17.5 45.1.22",
-  "alignNone": true
+  "refs": "39.2.8 39.2.13 39.13.45 39.18.12 41.2.45 41.13.7 41.15.8 43.17.5 44.8.27 45.1.22 45.2.10 65.2.23",
+  "alignNone": false,
+  "firstRef": "Matthew 2:8",
+  "refsSampled": false,
+  "firstAlign": [
+   44,
+   8,
+   27
+  ],
+  "firstAlignRef": "Romans 8:27"
  },
  {
   "id": "root-g1186",
@@ -24943,7 +25023,8 @@ window.RADAR_LEXICON_NT = [
   "kind": "keyword",
   "forms": [
    "middle",
-   "midst"
+   "midst",
+   "center"
   ],
   "orig": "mesos μέσος",
   "strongs": "G3319",
@@ -24956,13 +25037,18 @@ window.RADAR_LEXICON_NT = [
    "root-g4008",
    "root-g4098"
   ],
-  "count": 9,
+  "count": 12,
   "first": [
    40,
    6,
    47
   ],
-  "refs": "40.6.47 41.5.19 41.17.21 41.22.55 41.23.45 42.19.18 43.1.18 58.1.11 65.22.2"
+  "refs": "40.6.47 41.5.19 41.17.21 41.22.55 41.23.45 42.19.18 43.1.18 58.1.11 65.4.6 65.5.6 65.7.17 65.22.2",
+  "firstRef": "Mark 6:47",
+  "refsSampled": false,
+  "firstAlign": null,
+  "firstAlignRef": null,
+  "alignNone": false
  },
  {
   "id": "root-g600",
@@ -25074,7 +25160,8 @@ window.RADAR_LEXICON_NT = [
   "label": "deceit",
   "kind": "keyword",
   "forms": [
-   "deceit"
+   "deceit",
+   "deceitfulness"
   ],
   "orig": "apate ἀπάτη",
   "strongs": "G539",
@@ -25087,14 +25174,18 @@ window.RADAR_LEXICON_NT = [
    "root-g2549",
    "root-g988"
   ],
-  "count": 9,
+  "count": 12,
   "first": [
-   40,
-   7,
+   39,
+   13,
    22
   ],
-  "refs": "40.7.22 42.1.47 43.13.10 44.1.29 44.3.13 46.4.2 51.2.3 59.2.1 59.2.22",
-  "alignNone": true
+  "refs": "39.13.22 40.4.19 40.7.22 42.1.47 43.13.10 44.1.29 44.3.13 46.4.2 51.2.3 57.3.13 59.2.1 59.2.22",
+  "alignNone": false,
+  "firstRef": "Matthew 13:22",
+  "refsSampled": false,
+  "firstAlign": null,
+  "firstAlignRef": null
  },
  {
   "id": "root-g570",
@@ -25927,7 +26018,8 @@ window.RADAR_LEXICON_NT = [
   "label": "dare",
   "kind": "keyword",
   "forms": [
-   "dare"
+   "dare",
+   "dared"
   ],
   "orig": "tolmao τολμάω",
   "strongs": "G5111",
@@ -25940,13 +26032,18 @@ window.RADAR_LEXICON_NT = [
    "name-god-nt",
    "root-g5401"
   ],
-  "count": 9,
+  "count": 13,
   "first": [
-   41,
-   20,
-   40
+   39,
+   22,
+   46
   ],
-  "refs": "41.20.40 42.2.16 43.7.32 43.23.4 44.5.7 45.6.1 46.10.12 49.1.14 60.2.11"
+  "refs": "39.22.46 40.12.34 41.20.40 42.2.16 42.21.12 43.5.13 43.7.32 43.23.4 44.5.7 45.6.1 46.10.12 49.1.14 60.2.11",
+  "firstRef": "Matthew 22:46",
+  "refsSampled": false,
+  "firstAlign": null,
+  "firstAlignRef": null,
+  "alignNone": false
  },
  {
   "id": "root-g2886",
@@ -36961,7 +37058,8 @@ window.RADAR_LEXICON_NT = [
   "label": "armies",
   "kind": "keyword",
   "forms": [
-   "armies"
+   "armies",
+   "troops"
   ],
   "orig": "strateuma στράτευμα",
   "strongs": "G4753",
@@ -36972,18 +37070,18 @@ window.RADAR_LEXICON_NT = [
    "root-g1492",
    "root-g2462"
   ],
-  "count": 4,
+  "count": 7,
   "first": [
-   41,
-   21,
-   20
+   39,
+   22,
+   7
   ],
-  "refs": "41.21.20 57.11.34 65.19.14 65.19.19",
-  "firstAlign": [
-   65,
-   19,
-   14
-  ]
+  "refs": "39.22.7 41.21.20 43.23.27 57.11.34 65.9.16 65.19.14 65.19.19",
+  "firstAlign": null,
+  "firstRef": "Matthew 22:7",
+  "refsSampled": false,
+  "firstAlignRef": null,
+  "alignNone": false
  },
  {
   "id": "root-g3353",
@@ -40741,7 +40839,8 @@ window.RADAR_LEXICON_NT = [
   "label": "ancients",
   "kind": "keyword",
   "forms": [
-   "ancients"
+   "ancients",
+   "ancient"
   ],
   "orig": "archaios ἀρχαῖος",
   "strongs": "G744",
@@ -40752,13 +40851,18 @@ window.RADAR_LEXICON_NT = [
    "root-g191",
    "root-g2036"
   ],
-  "count": 3,
+  "count": 7,
   "first": [
    39,
    5,
    21
   ],
-  "refs": "39.5.21 39.5.33 57.11.2"
+  "refs": "39.5.21 39.5.33 43.15.21 57.11.2 60.2.5 65.12.9 65.20.2",
+  "firstRef": "Matthew 5:21",
+  "refsSampled": false,
+  "firstAlign": null,
+  "firstAlignRef": null,
+  "alignNone": false
  },
  {
   "id": "root-g657",
@@ -48645,7 +48749,8 @@ window.RADAR_LEXICON_NT = [
   "label": "strap",
   "kind": "keyword",
   "forms": [
-   "strap"
+   "strap",
+   "straps"
   ],
   "orig": "himas ἱμάς",
   "strongs": "G2438",
@@ -48653,13 +48758,18 @@ window.RADAR_LEXICON_NT = [
   "certainty": "uncertain",
   "share": 100,
   "related": [],
-  "count": 1,
+  "count": 4,
   "first": [
-   43,
-   22,
-   25
+   40,
+   1,
+   7
   ],
-  "refs": "43.22.25"
+  "refs": "40.1.7 41.3.16 42.1.27 43.22.25",
+  "firstRef": "Mark 1:7",
+  "refsSampled": false,
+  "firstAlign": null,
+  "firstAlignRef": null,
+  "alignNone": false
  },
  {
   "id": "root-g1835",
@@ -53226,5 +53336,173 @@ window.RADAR_LEXICON_NT = [
    2
   ],
   "refs": "53.2.2 53.3.4 55.2.7"
+ },
+ {
+  "id": "root-admonish",
+  "label": "admonish",
+  "kind": "keyword",
+  "forms": [
+   "admonish"
+  ],
+  "orig": "nouthetéō νουθετέω",
+  "strongs": "G3560",
+  "meaning": "To put in mind, i.e. to caution or reprove gently; to admonish, warn.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 4,
+  "first": [
+   50,
+   3,
+   16
+  ],
+  "refs": "50.3.16 51.5.12 51.5.14 52.3.15"
+ },
+ {
+  "id": "root-colonnade",
+  "label": "colonnade",
+  "kind": "keyword",
+  "forms": [
+   "colonnade"
+  ],
+  "orig": "stoá στοά",
+  "strongs": "G4745",
+  "meaning": "A colonnade or interior piazza; a portico, porch.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 3,
+  "first": [
+   42,
+   10,
+   23
+  ],
+  "refs": "42.10.23 43.3.11 43.5.12"
+ },
+ {
+  "id": "root-dignified",
+  "label": "dignified",
+  "kind": "keyword",
+  "forms": [
+   "dignified"
+  ],
+  "orig": "semnós σεμνός",
+  "strongs": "G4586",
+  "meaning": "Venerable, i.e. honorable; grave, dignified.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 3,
+  "first": [
+   53,
+   3,
+   8
+  ],
+  "refs": "53.3.8 53.3.11 55.2.2"
+ },
+ {
+  "id": "root-plentiful",
+  "label": "plentiful",
+  "kind": "keyword",
+  "forms": [
+   "plentiful"
+  ],
+  "orig": "polýs πολύς",
+  "strongs": "G4183",
+  "meaning": "(Singular) much or (plural) many; here plentiful.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 3,
+  "first": [
+   39,
+   9,
+   37
+  ],
+  "refs": "39.9.37 41.10.2 42.3.23"
+ },
+ {
+  "id": "root-prize",
+  "label": "prize",
+  "kind": "keyword",
+  "forms": [
+   "prize"
+  ],
+  "orig": "brabeîon βραβεῖον",
+  "strongs": "G1017",
+  "meaning": "An award of arbitration, i.e. a prize in the public games.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 3,
+  "first": [
+   45,
+   9,
+   24
+  ],
+  "refs": "45.9.24 49.3.14"
+ },
+ {
+  "id": "root-uninstructed",
+  "label": "uninstructed",
+  "kind": "keyword",
+  "forms": [
+   "uninstructed"
+  ],
+  "orig": "idiṓtēs ἰδιώτης",
+  "strongs": "G2399",
+  "meaning": "A private person; one without professional knowledge — uninstructed, unlearned.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 3,
+  "first": [
+   45,
+   14,
+   16
+  ],
+  "refs": "45.14.16 45.14.23 45.14.24"
+ },
+ {
+  "id": "root-unquenchable",
+  "label": "unquenchable",
+  "kind": "keyword",
+  "forms": [
+   "unquenchable"
+  ],
+  "orig": "ásbestos ἄσβεστος",
+  "strongs": "G762",
+  "meaning": "Not extinguished, i.e. not to be quenched, unquenchable.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 3,
+  "first": [
+   39,
+   3,
+   12
+  ],
+  "refs": "39.3.12 40.9.43 41.3.17"
+ },
+ {
+  "id": "root-width",
+  "label": "width",
+  "kind": "keyword",
+  "forms": [
+   "width"
+  ],
+  "orig": "plátos πλάτος",
+  "strongs": "G4114",
+  "meaning": "Width, breadth.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 3,
+  "first": [
+   48,
+   3,
+   18
+  ],
+  "refs": "48.3.18 65.21.16"
  }
 ];
