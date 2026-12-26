@@ -5497,3 +5497,30 @@ via OpenBible.info are CC BY 4.0. Full list in
       Read view stays distraction-free
     Download All unchanged, 217 files, about
     92 MB. Cache v325.
+
+225cl. Navigation upgrades v326
+    (Dec 26, 2026; Joshua 2:07 PM,
+    sequenced after minimalist cleanup).
+    Points:
+    - Return pill: every jump's Back road
+      floats as one pill in thumb range
+      above the tabs, naming its origin
+      (Back to ...), dismiss beside it;
+      lifts over the Listen mini-player,
+      Trail dock, and keyboard
+    - Shorthand resume: Continue card and
+      picker quick pill read Resume with
+      the exact place; picker jump box
+      shows shorthand examples
+      (gen 1, ps 23:1, John 3:16)
+    - Book flow: chapter-end strip steps
+      previous book / standing
+      (book, chapter of chapters) /
+      next book, landing chapter 1
+    - Pages swipe: mouse/trackpad drag
+      turns pages on Chromebook, touch
+      swipe stands, gentle page settle,
+      reduced motion honored; buttons,
+      edge taps, and arrow keys unchanged
+    Download All unchanged, 217 files, about
+    92 MB. Cache v326.

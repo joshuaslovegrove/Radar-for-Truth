@@ -1,4 +1,4 @@
-/* v325 Minimalist cleanup: dedupe Settings/Guide, depth pill, one-tap Saved, ? auto-retire, copy density. */
+/* v326 Navigation upgrades: floating return pill, shorthand resume, book flow strip, pages drag-swipe. */
 /* v323 Guided context/spectrum/culture/application: context line, STEPBible-gloss spectrum with BSB peeks, culture card, application chips + check-in pin. */
 /* v321 Everyday life: Guided hand-written labeled editorial sentence beneath Plain sense, 200 roots. */
 /* v320 Chromebook/desktop: wide measure, panel uses the screen, navigation stands with mouse, morphology arrows/drag/wheel/keyboard, visible scrollbars, focus traps. */
@@ -772,7 +772,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v325";
+const CACHE = "radar-reference-completion-v326";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest

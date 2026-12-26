@@ -1,3 +1,4 @@
+/* Navigation upgrades v326 (Joshua Dec 26, 2026 2:07 PM): return road is one floating pill in thumb range naming its origin, dismiss beside it, lifting above Listen mini-player/Trail dock/keyboard; shorthand resume — Continue card and picker quick pill read Resume with exact place, picker jump box shows shorthand examples (gen 1, ps 23:1); book flow strip at chapter end steps book to book with chapter-of-book standing; Pages swipe gains mouse/trackpad drag and swipe anywhere on the reading surface with a gentle page-turn settle, buttons/edge taps/keys unchanged. BSB and labels untouched. Cache v326. */
 /* Minimalist cleanup v325 (Joshua Dec 26, 2026 2:00 PM spec): Guide Easy switch removed (link to Settings Reading Text & Display, Easy + A-/A+ grouped); Install tucked in Settings Offline once Read note dismissed, Guide install road points there; panel header one quiet depth pill opening Kid/Guided/Reference chooser; footer Save one-tap Saved check state, Add note Fruit optional secondary; ? marks and starter nudges auto-retire after Word/Root/Branch/Fruit each opened 3 times unless reader chose otherwise, Settings switch restores; Backup/Offline one-sentence summaries, detail in Learn more. BSB, labels, shortcuts, backup shape preserved. Cache v325. */
 /* Kid picture/spot/do/treasure v324 (Joshua Dec 26, 2026 1:47 PM spec): Kid only — Picture It box under What it means (treasure picture lines + established root pictures + hand kid comparisons, debated roots never pictured, labeled Radar kid note not Scripture); Spot It questions in Check it in Scripture drawn from shown exact BSB verses, labeled Radar check question; Do together family pill on story cards (table talk + 60-second draw/act from opening shown, labeled Radar family prompt); Chapter Treasure fallback for the 844 chapters without an Egermeier story (345 of 1,189 covered) — one Radar-selected exact BSB verse, tappable word to dig with First shows up where true, Trail milestone badge where a milestone stands in the chapter; no invented retelling. Cache v324. */
 /* Guided context/spectrum/culture/application v323 (Joshua Dec 26, 2026 1:36 PM spec): Guided only — What's happening here context line under pinned verse from chapter/book overview labeled Radar overview not Scripture; sense spectrum in Root Senses from STEPBible lemma glosses (named as STEPBible's, never claimed as BSB rendering) with tappable exact-BSB verse peeks; World behind the text culture card opening lines Easton/Smith/ISBE-held/Josephus/Philo labeled source/year with Reference road; Fruit application chips + Pin to today's Check-in (local, backup-carried, no streaks). Cache v323. */
@@ -5645,6 +5646,10 @@ function turnPage(delta) {
     pageIndex = next;
     anchorVerse = pageRanges[pageIndex][0];
     paintPage();
+    els.verses.classList.remove("page-turn-next", "page-turn-prev");
+    void els.verses.offsetWidth;
+    els.verses.classList.add(delta > 0
+      ? "page-turn-next" : "page-turn-prev");
     if (els.chapterHeading.scrollIntoView) {
       els.chapterHeading.scrollIntoView({ block: "start", behavior: "auto" });
     }
@@ -5701,7 +5706,31 @@ els.verses.addEventListener("touchend", e => {
     stepChapter(dx < 0 ? 1 : -1);
   }
 }, { passive: true });
+/* Pages swipe v326: mouse/trackpad drag turns the
+   page too (Chromebook), and a drag that turned a
+   page never also taps a word underneath. */
+let dragStart = null, dragTurned = false;
+els.verses.addEventListener("pointerdown", e => {
+  if (e.pointerType === "touch") return;
+  dragStart = { x: e.clientX, y: e.clientY };
+  dragTurned = false;
+});
+els.verses.addEventListener("pointerup", e => {
+  if (e.pointerType === "touch" || !dragStart) return;
+  const dx = e.clientX - dragStart.x;
+  const dy = e.clientY - dragStart.y;
+  dragStart = null;
+  if (readingMode !== "pages") return;
+  if (!$("view-read") || $("view-read").classList.contains("hidden")) return;
+  if (!els.panel.classList.contains("hidden")) return;
+  if (!els.pickerPanel.classList.contains("hidden")) return;
+  if (Math.abs(dx) > 64 && Math.abs(dx) > Math.abs(dy) * 1.6) {
+    dragTurned = true;
+    turnPage(dx < 0 ? 1 : -1);
+  }
+});
 els.verses.addEventListener("click", e => {
+  if (dragTurned) { dragTurned = false; return; }
   if (e.target.closest && e.target.closest("button")) return;
   /* Small-word tolerance v226: a tap in the space
      beside in/the/and (or on punctuation) opens
@@ -8958,7 +8987,7 @@ function ensureDoctrineWordsOpen() {
 let returnAction = null;
 function setReturn(label, action) {
   returnAction = action;
-  els.returnBtn.textContent = "← Back";
+  els.returnBtn.textContent = "← Back to " + label;
   els.returnBtn.setAttribute("aria-label", "Back to " + label);
   if (els.returnLabel) els.returnLabel.textContent = label;
   els.returnBar.classList.remove("hidden");
@@ -9196,10 +9225,12 @@ function openBookPicker(keepScroll) {
     const cont = document.createElement("button");
     cont.type = "button";
     cont.className = "btn picker-quick-btn primary";
-    cont.textContent = "Continue " +
-      BOOKMETA[bookIdx].name + " " + chapter;
-    cont.setAttribute("aria-label", "Continue reading " +
+    cont.textContent = "Resume \u00b7 " +
+      BOOKMETA[bookIdx].name + " " + chapter +
+      (anchorVerse > 1 ? ":" + anchorVerse : "");
+    cont.setAttribute("aria-label", "Resume reading " +
       BOOKMETA[bookIdx].name + " chapter " + chapter +
+      (anchorVerse > 1 ? ", verse " + anchorVerse : "") +
       " — close the picker and keep my place");
     cont.addEventListener("click", () => closePicker());
     quick.appendChild(cont);
@@ -11273,6 +11304,58 @@ function buildSheetCapture() {
 let chapterNoteKey = null;
 let chapterNoteOpenKey = "";
 let chapterDataReady = false;
+/* Book flow v326: at the chapter end, one quiet
+   strip steps book to book — previous book, where
+   you stand (chapter of book), next book — so the
+   whole-Bible road reads as one flow, not 66
+   separate doors. Jumps land chapter 1, plan and
+   return origin cleared like a hand pick. */
+function paintBookFlow(show) {
+  let strip = document.getElementById("bookFlowStrip");
+  if (!strip) {
+    strip = document.createElement("div");
+    strip.id = "bookFlowStrip";
+    strip.className = "book-flow-strip hidden";
+    strip.setAttribute("role", "group");
+    strip.setAttribute("aria-label", "Book to book");
+    if (els.chapterEndNav && els.chapterEndNav.parentNode) {
+      els.chapterEndNav.parentNode.insertBefore(
+        strip, els.chapterEndNav.nextSibling);
+    }
+  }
+  strip.innerHTML = "";
+  strip.classList.toggle("hidden", !show);
+  if (!show) return;
+  const meta = BOOKMETA[bookIdx];
+  const mk = (label, aria, target) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "btn book-flow-btn";
+    b.textContent = label;
+    b.disabled = target === null;
+    b.setAttribute("aria-label", aria);
+    if (target !== null) b.addEventListener("click", () => {
+      planContext = null;
+      clearReturn();
+      goTo(target, 1, 1, { scrollTop: true });
+    });
+    return b;
+  };
+  const prev = bookIdx > 0 ? bookIdx - 1 : null;
+  const next = bookIdx + 1 < BOOKMETA.length ? bookIdx + 1 : null;
+  const stand = document.createElement("span");
+  stand.className = "book-flow-stand";
+  stand.textContent = meta.name + " \u00b7 ch " + chapter +
+    " of " + meta.chapters;
+  strip.append(
+    mk(prev !== null ? "\u2190 " + BOOKMETA[prev].name : "\u2190 Prev book",
+      prev !== null ? "Previous book: " + BOOKMETA[prev].name +
+        " chapter 1" : "No book before Genesis", prev),
+    stand,
+    mk(next !== null ? BOOKMETA[next].name + " \u2192" : "Next book \u2192",
+      next !== null ? "Next book: " + BOOKMETA[next].name +
+        " chapter 1" : "No book after Revelation", next));
+}
 function paintChapterNote() {
   if (!els.chapterNote) return;
   const pages = readingMode === "pages";
@@ -11310,6 +11393,7 @@ function paintChapterNote() {
         ? label + ": " + destName(dest)
         : label + " \u2014 " + (atStart ? "Genesis 1 is first" : "Revelation 22 is last"));
     });
+    paintBookFlow(showNav);
     if (els.chapterNoteToggle) {
       els.chapterNoteToggle.setAttribute("aria-expanded", noteOpen ? "true" : "false");
       els.chapterNoteToggle.textContent = (noteOpen ? "\u25be " : "\u270e ") +
@@ -28230,7 +28314,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v325";
+const OFFLINE_CACHE = "radar-reference-completion-v326";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
@@ -29532,9 +29616,14 @@ function paintContinuity() {
     if (show) {
       const btn = document.getElementById("continueCardBtn");
       btn.textContent = (diveMode === "kid"
-        ? "Keep reading — " : "Continue where you left off — ") +
+        ? "Keep reading \u00b7 " : "Resume \u00b7 ") +
         place.book + " " + place.chapter +
         (place.verse ? ":" + place.verse : "");
+      btn.setAttribute("aria-label",
+        "Resume reading at " + place.book + " " +
+        place.chapter +
+        (place.verse ? ":" + place.verse : "") +
+        ", where you left off");
     }
   }
   const pickup = document.getElementById("pickupCard");

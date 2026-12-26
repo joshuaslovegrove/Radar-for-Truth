@@ -5711,3 +5711,41 @@ html[data-easy="on"] .panel-depth-pill{
 .save-journal-btn.saved-flash{
   text-decoration:underline;text-underline-offset:4px;
 }
+
+/* Navigation upgrades v326: return road floats as
+   one pill in thumb range above the tabs (lifting
+   over Listen mini-player, Trail dock, keyboard);
+   book flow strip at chapter end; gentle page
+   settle. Words name the road, never color alone. */
+.return-bar{position:fixed;left:50%;transform:translateX(-50%);
+  top:auto;bottom:calc(var(--tabbar-h) + env(safe-area-inset-bottom,0px) + var(--kb-inset,0px) + 12px);
+  z-index:26;width:min(680px,calc(100% - 24px));max-width:680px;
+  padding:0;background:transparent;border:0;box-shadow:none;
+  display:flex;gap:10px;align-items:center}
+.return-bar.hidden{display:none}
+.return-bar #returnLabel{display:none}
+.return-bar #returnBtn{flex:1 1 auto;min-width:0;min-height:56px;
+  border-radius:999px;font-weight:bold;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis;
+  box-shadow:0 8px 28px rgba(0,0,0,.35)}
+.return-bar .return-dismiss{flex:none;width:56px;min-width:56px;
+  min-height:56px;border-radius:999px;background:var(--surface);
+  box-shadow:0 8px 28px rgba(0,0,0,.35)}
+body.listen-mini-on .return-bar,body.trail-return-on .return-bar{
+  bottom:calc(var(--tabbar-h) + env(safe-area-inset-bottom,0px) + var(--kb-inset,0px) + 88px)}
+body.has-return main{padding-bottom:84px}
+.book-flow-strip{display:flex;gap:10px;align-items:center;
+  justify-content:center;flex-wrap:wrap;margin:14px auto 4px;
+  max-width:760px}
+.book-flow-strip.hidden{display:none}
+.book-flow-btn{min-height:52px;border-radius:999px;font-weight:bold}
+.book-flow-stand{font-weight:bold;color:var(--muted);
+  white-space:nowrap}
+@keyframes pageTurnNext{from{opacity:.35;transform:translateX(14px)}
+  to{opacity:1;transform:none}}
+@keyframes pageTurnPrev{from{opacity:.35;transform:translateX(-14px)}
+  to{opacity:1;transform:none}}
+.verses.page-turn-next{animation:pageTurnNext .22s ease-out}
+.verses.page-turn-prev{animation:pageTurnPrev .22s ease-out}
+@media (prefers-reduced-motion:reduce){
+  .verses.page-turn-next,.verses.page-turn-prev{animation:none}}
