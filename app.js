@@ -1,3 +1,4 @@
+/* Journal pill rows wrap v343 (Joshua Dec 26, 2026 5:22 PM screenshot): Add pills, sentence starters, and Past-entries filter chips wrap in full instead of clipping sideways behind a scrollbar; empty-state and Kid prompts say tap Save, matching the pill. BSB untouched. Cache v343. */
 /* Study marks off everywhere v342 (Joshua Dec 26, 2026 5:17 PM screenshot): marks-off scope widened from #verses to every tappable .word, so Foundations worksheets read calm with marks off; words stay tappable, Guide examples untouched. BSB untouched. Cache v342. */
 /* Return pill + highlight v341 (Joshua Dec 26, 2026 5:10 PM screenshot): return label wraps, stale keyboard inset cleared so pill rests above tabs, verse highlight padding cloned so number/bar never clip. BSB untouched. Cache v341. */
 /* Integrity copy fixes v340 (Joshua Dec 26, 2026 4:46 PM "Ok fix"): offline seed title carries tier+size, tap-any-word copy qualified (traced show root, untraced say so plainly), mission offline qualified, first-timer comment version corrected to v338. BSB untouched. Cache v340. */
@@ -15214,7 +15215,7 @@ function paintKidStudyCards() {
    in their own words — a retelling, labeled as
    theirs, never Scripture. Speak note is the voice
    road where the browser offers it; typing always
-   works. Saving is the Journal's own Save entry. */
+   works. Saving is the Journal's own Save pill. */
 let kidDrawTellStatus = "";
 function paintKidDrawTell() {
   const box = $("kidDrawTell");
@@ -15274,12 +15275,12 @@ function startKidDrawTell(kind) {
     !els.journalVoice.classList.contains("hidden");
   kidDrawTellStatus = kind === "draw"
     ? "Draw on paper if you like. Then write what you " +
-      "drew below and tap Save entry."
+      "drew below and tap Save."
     : voiceReady
       ? "Tap 🎙 Speak note below and tell it, or type. " +
-        "Then tap Save entry."
+        "Then tap Save."
       : "Type the story in your own words below, then " +
-        "tap Save entry.";
+        "tap Save.";
   paintKidDrawTell();
   if (kind === "tell" && voiceReady) {
     els.journalVoice.focus();
@@ -27007,7 +27008,7 @@ function renderJournal() {
   if (!allEntries.length) {
     const p = document.createElement("p");
     p.className = "note"; p.textContent = "No entries yet. " +
-      "Write above and tap Save entry — your first note will " +
+      "Write above and tap Save — your first note will " +
       "live here, on this device only. Back it up anytime in " +
       "Settings → Backup.";
     els.journalList.appendChild(p);
@@ -27302,7 +27303,7 @@ function setJournalMode(mode) {
   if (els.journalSave) {
     els.journalSave.textContent = "Save";
     els.journalSave.setAttribute("aria-label",
-      checkin ? "Save check-in" : "Save entry");
+      "Save");
   }
 }
 if (els.journalModeNote) {
@@ -30308,7 +30309,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v342";
+const OFFLINE_CACHE = "radar-reference-completion-v343";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

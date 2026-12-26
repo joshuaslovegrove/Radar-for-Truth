@@ -5943,3 +5943,23 @@ html[data-easy="on"] .guide-mission-pill{min-height:64px}
   box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .verse{scroll-margin-bottom:150px}
 html:has(body.has-return){scroll-padding-bottom:calc(var(--tabbar-h) + var(--kb-inset) + 150px)}
+
+/* Journal pill rows wrap v343 (Joshua Dec 26, 2026
+   5:22 PM screenshot): Add pills and Past-entries
+   filter chips clipped at the right edge behind a
+   sideways scrollbar. Every Journal pill row now
+   wraps in full — no clipped pill, no sideways
+   scroll. The filter box rests in flow instead of
+   sticking, so wrapped chips never cover entries
+   while scrolling. */
+.journal-add-row,.journal-filter-chips,#journalStarters{
+  flex-wrap:wrap; overflow:visible;
+  justify-content:center; padding:2px 0 6px;
+}
+.journal-add-row .btn{flex:1 1 150px; min-width:0;
+  white-space:normal; overflow-wrap:anywhere}
+.journal-filter-chips .journal-chip{flex:1 1 130px;
+  min-width:0; white-space:normal; overflow-wrap:anywhere}
+#journalStarters .sentence-starter-chip{flex:1 1 150px;
+  min-width:0; white-space:normal; overflow-wrap:anywhere}
+.journal-filter{position:static}

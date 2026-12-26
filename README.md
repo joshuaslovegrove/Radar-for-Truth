@@ -5956,3 +5956,22 @@ via OpenBible.info are CC BY 4.0. Full list in
       teaching examples untouched.
     Download All unchanged, 217 files, about
     92 MB. Cache v342.
+
+225dc. Journal pill rows wrap v343
+    (Dec 26, 2026; Joshua 5:22 PM
+    screenshot, Journal).
+    Points:
+    - Add pills (@verse, + Current
+      Verse, Speak), sentence
+      starters, and Past-entries
+      filter chips wrap in full
+      instead of clipping sideways
+      behind a scrollbar.
+    - Filter box rests in flow, so
+      wrapped chips never cover
+      entries while scrolling.
+    - Empty-state and Kid prompts
+      say tap Save, matching the
+      Save pill itself.
+    Download All unchanged, 217 files, about
+    92 MB. Cache v343.
