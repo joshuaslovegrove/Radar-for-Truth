@@ -5913,3 +5913,13 @@ html[data-easy="on"] .surrounding-line{line-height:1.85}
 .guide-mission p{margin:0 0 8px;line-height:1.55}
 .guide-mission ul{margin:0;padding-left:1.3em}
 .guide-mission li{margin-bottom:6px;line-height:1.5}
+
+/* Mission pill + return overlap v339: pill stands
+   inside the mission card; the floating return bar
+   is flex (the old uniform-head grid rule outranked
+   it, landing the dismiss circle on the button). */
+.guide-mission-pill{display:flex;flex-direction:column;align-items:center;gap:2px;width:100%;min-height:56px;margin-top:12px;border-radius:999px;font-weight:bold}
+.guide-mission-pill span{font-weight:normal;font-size:.85em;color:var(--muted)}
+html[data-easy="on"] .guide-mission-pill{min-height:64px}
+.return-bar.uniform-head{display:flex}
+.return-bar #returnBtn{text-align:center;padding-inline:18px}

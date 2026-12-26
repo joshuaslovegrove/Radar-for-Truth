@@ -5871,3 +5871,18 @@ via OpenBible.info are CC BY 4.0. Full list in
       deep links unchanged.
     Download All unchanged, 217 files, about
     92 MB. Cache v338.
+225cy. Mission pill v339
+    (Dec 26, 2026; Joshua 4:37 PM
+    screenshot: "Give Our Mission
+    a pill right there").
+    Points:
+    - Mission card in Guide carries
+      its own Mission & why the BSB
+      pill, opening in place; Close
+      returns exact to the pill.
+    - Return pill overlap fixed:
+      floating bar is flex, dismiss
+      stands beside the button,
+      never on its text.
+    Download All unchanged, 217 files, about
+    92 MB. Cache v339.
