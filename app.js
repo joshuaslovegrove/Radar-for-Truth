@@ -1,3 +1,14 @@
+/* Simplify stage 2 v297 (Dec 26, 2026; Joshua
+   ~1:26-1:27 AM: next; simplify wording places,
+   eliminate scrolling places): Listen mini-player
+   one active surface, short offline pill with full
+   truth in Settings, chapter-end Note/Prev/Next,
+   Search book filter, Reading segmented pairs,
+   picker book strip, Topics two-column, Journal
+   stack compression, Guided first-sense preview,
+   Study duplicate fold head rests, wording cuts.
+   Trust bar verbatim; honesty labels stay true.
+   Cache v297. */
 /* Simplify/functionality stage 1 v296 (Dec 26, 2026;
    Joshua ~1:17 AM: "simplify everything appropriate,
    increase functionality, before moving on"): journal
@@ -4422,8 +4433,8 @@ const els = {};
  "panelModeSwitch","panelModeGuided","panelModeReference",
  "panelDrag",
  "portionBar","journalRef","journalText",
- "journalList","journalStatus","themeToggle","studyMarksToggle","marksLegend","aaBtn","aaPopover","aaClose",
- "readingModeToggle","overviewFold","pageBar","chapterNav",
+ "journalList","journalStatus","themeDark","themeLight","studyMarksToggle","marksLegend","aaBtn","aaPopover","aaClose",
+ "readingScroll","readingPages","overviewFold","pageBar","chapterNav",
  "prevChapter","nextChapter",
  "prevPage","nextPage","pageStatus","howtoBtn","helpBtn",
  "searchInput","searchStatus","searchClear","searchHinge",
@@ -4439,7 +4450,7 @@ const els = {};
  "checkinBridgeBtn","checkinReturnLink","journalFilterClear","readWhisper","readWhisperDismiss","readWhisperWord","readWhisperWalk","firstChapterCoach","firstChapterText","firstChapterAction","firstChapterSkip","walkCoach","walkCoachText","walkCoachAction","walkExit",
  "foundationsList","foundationsDetail","lemmaBody","topicsList",
  "journalFilter","journalFilterStatus","chapterNote","chapterNoteLabel","chapterNoteStarters","journalStarters",
- "chapterNoteText","chapterNoteSave","chapterNoteStatus","chapterNoteRef",
+ "chapterEndNav","chapterPrevEnd","chapterNextEnd","chapterNoteToggle","chapterNoteText","chapterNoteSave","chapterNoteStatus","chapterNoteRef",
  "journalRefInsert","journalCurrentVerse","chapterNoteCurrent","chapterNoteVoice","returnLabel",
  "journalTodayLabel","journalPrompt","journalPromptText",
  "journalPromptDismiss","journalVoice","journalVoiceStatus",
@@ -4447,12 +4458,12 @@ const els = {};
  "diveModeNote","classroomStarterBtn","classroomOpenBtn","classroomNote",
  "guideWalkSeed","walkSeedStatus","guideWalkBody","walkChoices","kidReadStory",
  "listenBar","listenToggle","listenStop",
- "listenSpeed","listenNext","listenDismiss","listenStatus","listenStopAfter",
+ "listenNext","listenDismiss","listenStatus",
  "easySwitch","easyNote",
  "questionSwitch","questionNote",
  
  "deepLinkGrownUpExit","deepLinkGrownUpConfirm",
- "printChapterBtn","printFooter","listenMini","listenMiniToggle","listenMiniBack","listenMiniSpeed","listenMiniRef","backupPrompt","backupPromptText","backupPromptExport","backupPromptDismiss"
+ "printChapterBtn","printFooter","listenMini","listenMiniToggle","listenMiniBack","listenMiniSpeed","listenMiniStop","listenMiniRef","backupPrompt","backupPromptText","backupPromptExport","backupPromptDismiss"
 ].forEach(id => { els[id] = $(id); });
 
 function savePlace() {
@@ -4847,10 +4858,15 @@ function applyTheme() {
     easyReading
       ? (theme === "dark" ? "#000000" : "#FFFFFF")
       : (theme === "dark" ? "#141413" : "#FAF8F5"));
-  els.themeToggle.textContent = theme === "dark" ? "Dark" : "Light";
-  els.themeToggle.setAttribute("aria-label",
-    theme === "dark" ? "Theme: Dark" : "Theme: Light");
-  els.themeToggle.setAttribute("aria-pressed", theme === "dark" ? "true" : "false");
+  [["dark", els.themeDark, "Dark"],
+   ["light", els.themeLight, "Light"]].forEach(([value, btn, label]) => {
+    if (!btn) return;
+    const on = theme === value;
+    btn.textContent = (on ? "\u2713 " : "") + label;
+    btn.setAttribute("aria-pressed", on ? "true" : "false");
+    btn.setAttribute("aria-label", "Theme: " + label +
+      (on ? " (chosen)" : ""));
+  });
   store.set("theme", theme);
 }
 function applyFont() {
@@ -4900,10 +4916,15 @@ els.studyMarksToggle.addEventListener("click", () => { studyMarks = !studyMarks;
    opens over the page; a landing verse opens on its page. */
 function applyReadingMode() {
   document.documentElement.dataset.reading = readingMode;
-  els.readingModeToggle.textContent =
-    readingMode === "pages" ? "Paged" : "Scroll";
-  els.readingModeToggle.setAttribute("aria-pressed",
-    readingMode === "pages" ? "true" : "false");
+  [["scroll", els.readingScroll, "Scroll"],
+   ["pages", els.readingPages, "Pages"]].forEach(([value, btn, label]) => {
+    if (!btn) return;
+    const on = readingMode === value;
+    btn.textContent = (on ? "\u2713 " : "") + label;
+    btn.setAttribute("aria-pressed", on ? "true" : "false");
+    btn.setAttribute("aria-label", "Reading: " + label +
+      (on ? " (chosen)" : ""));
+  });
   store.set("readingMode", readingMode);
 }
 /* Dive modes v68: paint the Settings control, remember
@@ -5594,9 +5615,9 @@ window.addEventListener("resize", () => {
     }
   }, 220);
 });
-els.readingModeToggle.addEventListener("click", () => {
-  if (readingMode === "scroll") {
-    /* Anchor on the first verse actually on screen. */
+function setReadingMode(next) {
+  if (next === readingMode) return;
+  if (next === "pages") {
     const verses = [...els.verses.querySelectorAll(".verse")];
     const visible = verses.find(el => {
       const r = el.getBoundingClientRect();
@@ -5616,8 +5637,11 @@ els.readingModeToggle.addEventListener("click", () => {
     renderChapter();
     scrollToVerse(anchorVerse, false);
   }
-});
-els.themeToggle.addEventListener("click", () => { theme = theme === "dark" ? "light" : "dark"; applyTheme(); });
+}
+if (els.readingScroll) els.readingScroll.addEventListener("click", () => setReadingMode("scroll"));
+if (els.readingPages) els.readingPages.addEventListener("click", () => setReadingMode("pages"));
+if (els.themeDark) els.themeDark.addEventListener("click", () => { theme = "dark"; applyTheme(); });
+if (els.themeLight) els.themeLight.addEventListener("click", () => { theme = "light"; applyTheme(); });
 /* Seamless journal v55: prompts off forever lives here in
    Settings; dismissing on the canvas hides one day only. */
 if (els.journalPromptToggle) {
@@ -5799,7 +5823,11 @@ function paintSettingsSeeds() {
   if (typeof listenSpeed !== "undefined" &&
       typeof LISTEN_SPEED_LABELS !== "undefined") {
     set("settingsListenStatus",
-      LISTEN_SPEED_LABELS[listenSpeed] + " speed");
+      typeof listenSupported !== "undefined" && !listenSupported
+        ? "Not available in this browser"
+        : LISTEN_SPEED_LABELS[listenSpeed] + " speed \u00b7 " +
+          (typeof listenStopAfter !== "undefined" && listenStopAfter
+            ? "stops after chapter" : "continues"));
     document.querySelectorAll(".settings-speed-btn")
       .forEach(btn => {
         const on = btn.dataset.settingsSpeed === listenSpeed;
@@ -5815,8 +5843,9 @@ function paintSettingsSeeds() {
       ? listenStopAfter : true);
   const last = document.getElementById("settingsLastBackup");
   if (last) set("settingsBackupStatus", last.textContent);
-  const off = document.getElementById("offlineStatusLine");
-  if (off) set("settingsOfflineStatus", off.textContent);
+  if (typeof offlineShortText === "function") {
+    set("settingsOfflineStatus", offlineShortText());
+  }
 }
 function openSettingsSeed(key) {
   const row = SETTINGS_SEEDS.find(r => r[0] === key);
@@ -8824,6 +8853,24 @@ function openChapterPicker(b) {
   els.pickerBody.innerHTML = "";
   els.pickerBody.dataset.step = "chapters";
   els.pickerBody.dataset.form = "grid";
+  /* v297 chapter strip: step book to book without
+     backing out to the 66-book grid. */
+  const strip = document.createElement("div");
+  strip.className = "picker-chapter-strip";
+  strip.setAttribute("role", "group");
+  strip.setAttribute("aria-label", "Step to another book");
+  [[b - 1, "\u2190 Prev book"], [b + 1, "Next book \u2192"]].forEach(([target, label]) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "btn picker-strip-btn";
+    btn.textContent = label;
+    btn.disabled = target < 0 || target >= BOOKMETA.length;
+    btn.setAttribute("aria-label", btn.disabled ? label + " \u2014 no book that way"
+      : label + ": " + BOOKMETA[target].name);
+    btn.addEventListener("click", () => openChapterPicker(target));
+    strip.appendChild(btn);
+  });
+  els.pickerBody.appendChild(strip);
   const box = document.createElement("div");
   box.className = "picker-grid chapters";
   for (let i = 1; i <= meta.chapters; i++) {
@@ -10418,16 +10465,54 @@ function buildSheetCapture() {
    The draft is keyed by chapter, so turning away and back
    finds the words still there. */
 let chapterNoteKey = null;
+let chapterNoteOpenKey = "";
 let chapterDataReady = false;
 function paintChapterNote() {
   if (!els.chapterNote) return;
   const pages = readingMode === "pages";
   const onFinalPage = !pages ||
     pageIndex === Math.max(0, pageRanges.length - 1);
-  els.chapterNote.classList.toggle("hidden",
-    !(chapterDataReady && onFinalPage));
-  if (!chapterDataReady) return;
   const key = "chapter:" + bookIdx + "." + chapter;
+  const draft = chapterDataReady ? captureDraft(key) : "";
+  const noteOpen = chapterDataReady && onFinalPage &&
+    (chapterNoteOpenKey === key || !!draft.trim());
+  els.chapterNote.classList.toggle("hidden", !noteOpen);
+  if (els.chapterEndNav) {
+    const showNav = chapterDataReady && onFinalPage;
+    els.chapterEndNav.classList.toggle("hidden", !showNav);
+    const portionStanding = els.portionBar &&
+      !els.portionBar.classList.contains("hidden");
+    const showStep = showNav && !pages && !portionStanding;
+    const meta = BOOKMETA[bookIdx];
+    const atStart = bookIdx === 0 && chapter === 1;
+    const atEnd = bookIdx === BOOKMETA.length - 1 && chapter === meta.chapters;
+    const prevDest = atStart ? null : chapter > 1 ? [bookIdx, chapter - 1]
+      : [bookIdx - 1, BOOKMETA[bookIdx - 1].chapters];
+    const nextDest = atEnd ? null : chapter < meta.chapters ? [bookIdx, chapter + 1]
+      : [bookIdx + 1, 1];
+    const destName = d => BOOKMETA[d[0]].name + " " + d[1];
+    [[els.chapterPrevEnd, prevDest, "\u2190 ", "Previous chapter"],
+     [els.chapterNextEnd, nextDest, "", "Next chapter"]].forEach(([btn, dest, pre, label]) => {
+      if (!btn) return;
+      btn.classList.toggle("hidden", !showStep);
+      btn.disabled = !dest;
+      btn.textContent = dest
+        ? pre + (dest[0] !== bookIdx ? destName(dest) : label.split(" ")[0]) +
+          (pre ? "" : " \u2192")
+        : pre + label.split(" ")[0] + (pre ? "" : " \u2192");
+      btn.setAttribute("aria-label", dest
+        ? label + ": " + destName(dest)
+        : label + " \u2014 " + (atStart ? "Genesis 1 is first" : "Revelation 22 is last"));
+    });
+    if (els.chapterNoteToggle) {
+      els.chapterNoteToggle.setAttribute("aria-expanded", noteOpen ? "true" : "false");
+      els.chapterNoteToggle.textContent = (noteOpen ? "\u25be " : "\u270e ") +
+        "Note" + (draft.trim() && !noteOpen ? " \u00b7 draft" : "");
+      els.chapterNoteToggle.setAttribute("aria-label",
+        (noteOpen ? "Close" : "Open") + " chapter note for " + chapterStamp());
+    }
+  }
+  if (!chapterDataReady) return;
   if (els.chapterNoteLabel) {
     els.chapterNoteLabel.innerHTML =
       "<strong>Note — " + chapterStamp() + "</strong>";
@@ -10450,6 +10535,18 @@ function paintChapterNote() {
     }
   }
 }
+if (els.chapterNoteToggle) {
+  els.chapterNoteToggle.addEventListener("click", () => {
+    const key = "chapter:" + bookIdx + "." + chapter;
+    chapterNoteOpenKey = chapterNoteOpenKey === key ? "" : key;
+    paintChapterNote();
+    if (chapterNoteOpenKey === key && els.chapterNoteText) {
+      els.chapterNoteText.focus();
+    }
+  });
+}
+if (els.chapterPrevEnd) els.chapterPrevEnd.addEventListener("click", () => stepChapter(-1));
+if (els.chapterNextEnd) els.chapterNextEnd.addEventListener("click", () => stepChapter(1));
 if (els.chapterNoteText) {
   els.chapterNoteText.addEventListener("input", () => {
     if (chapterNoteKey) {
@@ -10758,10 +10855,15 @@ function back10Listen() {
 }
 function paintListen() {
   if (!els.listenBar) return;
-  els.listenBar.classList.toggle("hidden", !listenSupported);
-  if (!listenSupported) return;
   const active = listen.mode === "playing" ||
     listen.mode === "paused";
+  /* v297 merge: while listening, the thumb-level
+     mini-player is the one control surface
+     (Pause / -10s / Speed / Stop). The chapter
+     bar returns idle or finished. */
+  const focusWasInBar = active && els.listenBar.contains(document.activeElement);
+  els.listenBar.classList.toggle("hidden", !listenSupported || active);
+  if (!listenSupported) { paintListenMini(false); return; }
   els.listenBar.classList.toggle("listen-active",
     active || listen.mode === "done");
   /* Centered nav v107: idle, the bar is just the
@@ -10816,16 +10918,9 @@ function paintListen() {
       " read aloud, from verse " + anchorVerse);
     els.listenStatus.textContent = listen.note || "";
   }
-  els.listenStop.classList.toggle("hidden", !active);
-  els.listenSpeed.classList.toggle("hidden", !active);
-  if (els.listenStopAfter) {
-    els.listenStopAfter.classList.toggle("hidden", !active);
-    els.listenStopAfter.setAttribute("aria-pressed",
-      listenStopAfter ? "true" : "false");
-    els.listenStopAfter.textContent =
-      (listenStopAfter ? "✓ " : "") + "Stop after chapter";
-  }
+  els.listenStop.classList.add("hidden");
   paintListenMini(active);
+  if (focusWasInBar && els.listenMiniToggle) els.listenMiniToggle.focus({ preventScroll: true });
   paintMediaSession();
   if (typeof paintSettingsSeeds === "function" &&
       !els.aaPopover.classList.contains("hidden")) {
@@ -10841,18 +10936,6 @@ function paintListen() {
   }
   els.listenDismiss.classList.toggle("hidden",
     listen.mode !== "done");
-  els.listenSpeed.querySelectorAll(".listen-speed-btn")
-    .forEach(btn => {
-      const on = btn.dataset.speed === listenSpeed;
-      btn.setAttribute("aria-pressed", on ? "true" : "false");
-      /* Easy listening v97: Slowest stands with Easy
-         reading on, or while it is the chosen speed —
-         a choice is never hidden from its chooser. */
-      if (btn.dataset.speed === "slowest") {
-        btn.classList.toggle("hidden",
-          !easyReading && listenSpeed !== "slowest");
-      }
-    });
 }
 /* Quiet polish v75: lock-screen / headphone controls
    through the Media Session API, guarded everywhere —
@@ -11168,20 +11251,6 @@ if (els.listenNext) {
 if (els.listenDismiss) {
   els.listenDismiss.addEventListener("click", () => stopListen());
 }
-if (els.listenSpeed) {
-  els.listenSpeed.querySelectorAll(".listen-speed-btn")
-    .forEach(btn => {
-      btn.addEventListener("click", () =>
-        setListenSpeed(btn.dataset.speed));
-    });
-}
-if (els.listenStopAfter) {
-  els.listenStopAfter.addEventListener("click", () => {
-    listenStopAfter = !listenStopAfter;
-    store.set("listenStopAfter", listenStopAfter);
-    paintListen();
-  });
-}
 if (els.listenMiniToggle) {
   els.listenMiniToggle.addEventListener("click", () => {
     if (listen.mode === "playing") pauseListen("manual");
@@ -11193,6 +11262,9 @@ if (els.listenMiniBack) {
 }
 if (els.listenMiniSpeed) {
   els.listenMiniSpeed.addEventListener("click", cycleListenSpeed);
+}
+if (els.listenMiniStop) {
+  els.listenMiniStop.addEventListener("click", () => stopListen());
 }
 paintListen();
 
@@ -20433,6 +20505,15 @@ function appendSenses(parent, numbers, opts) {
             forceOpen: !!walk && walk.mode !== "heavy",
             onToggle: lexiconWalkToggle });
         sensesPill.body.appendChild(body);
+        if (diveMode === "light" && bullets.length) {
+          const preview = document.createElement("p");
+          preview.className = "note senses-preview";
+          const first = expandSenseShorthand(bullets[0]);
+          preview.textContent = "First sense \u2014 " +
+            (hebrew ? "BDB (1906)" : "Abbott-Smith (1922)") + ": " +
+            (first.length > 140 ? first.slice(0, 137).trimEnd() + "\u2026" : first);
+          slot.appendChild(preview);
+        }
       } else {
         slot.append(head, body);
         wireFold(head, body, "foldDrawer", "senses", label, false);
@@ -21672,8 +21753,7 @@ function runSearch() {
   if (!query) {
     els.searchStatus.textContent = diveMode === "kid"
       ? "Type a word, or a reference like John 3:16."
-      : "Type a word, a phrase, a reference like John 3:16 or ps 23, or a Strong's number like H2617. " +
-        "A first word search loads the whole Bible, about 4 MB; after that it is kept on this device.";
+      : "Word, phrase, reference, or Strong's number. First word search loads about 4 MB, then stays on this device.";
     return;
   }
   const strongsMatch = /^\s*(?:strong'?s\s*)?([hg])\s*0*(\d{1,6})\s*$/i.exec(normalizeDigits(query));
@@ -21848,51 +21928,100 @@ function runSearch() {
     /* Scroll sweep v120 + audit fixes v153:
        results stand behind an honest More button
        — 25 at a time, count always named, and
-       every match reachable, past 200 included. */
-    const capped = results;
-    let shownCount = 0;
-    const paintStatus = () => {
-      els.searchStatus.textContent = results.length +
-        (results.length === 1 ? " verse" : " verses") +
-        " match “" + query + "”. ★ marks the first mention." +
-        "" +
-        (shownCount < capped.length
-          ? " " + shownCount + " shown — tap More results below."
-          : "");
-    };
-    const addResults = () => {
-      const next = capped.slice(shownCount, shownCount + 25);
-      next.forEach((r, j) => {
-        const i = shownCount + j;
-        const div = document.createElement("div");
-        div.className = "search-result";
-        const head = document.createElement("button");
-        head.type = "button";
-        head.className = "chip";
-        head.textContent = (i === 0 ? "★ " : "") + refText(r.ref) + (i === 0 ? " — first mention" : "");
-        head.setAttribute("aria-label", "Go to " + refText(r.ref));
-        head.addEventListener("click", () => {
-          jumpToRef(r.ref, { returnLabel: "Search results",
-            returnAction: withScrollRestore(() => showView("search")) });
+       every match reachable, past 200 included.
+       v297 book-filter toolbar: All / Old / New /
+       current book, counts true, cached results
+       only — filtering never reloads or guesses. */
+    let searchScope = "all";
+    const currentBook = bookIdx;
+    const scopeDefs = [
+      ["all", "All", () => true],
+      ["OT", "Old", r => BOOKMETA[r.ref[0]].testament === "OT"],
+      ["NT", "New", r => BOOKMETA[r.ref[0]].testament === "NT"],
+      ["book", BOOKMETA[currentBook].name, r => r.ref[0] === currentBook]
+    ];
+    const renderScoped = () => {
+      const def = scopeDefs.find(d => d[0] === searchScope) || scopeDefs[0];
+      const capped = results.filter(def[2]);
+      let shownCount = 0;
+      els.searchResults.innerHTML = "";
+      const toolbar = document.createElement("div");
+      toolbar.className = "search-scope-toolbar";
+      toolbar.setAttribute("role", "group");
+      toolbar.setAttribute("aria-label", "Filter search results by book");
+      scopeDefs.forEach(([value, label, match]) => {
+        const count = results.filter(match).length;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        const selected = searchScope === value;
+        btn.className = "btn search-scope-btn" + (selected ? " selected" : "");
+        btn.textContent = (selected ? "\u2713 " : "") + label + " \u00b7 " + count;
+        btn.setAttribute("aria-pressed", selected ? "true" : "false");
+        btn.setAttribute("aria-label", "Show " + count +
+          (count === 1 ? " result" : " results") + " in " +
+          (value === "all" ? "the whole Bible" : value === "OT" ? "the Old Testament"
+            : value === "NT" ? "the New Testament" : label) +
+          (selected ? " (showing now)" : ""));
+        btn.addEventListener("click", () => {
+          searchScope = value;
+          renderScoped();
         });
-        const body = document.createElement("p");
-        highlightMatch(body, r.text, query);
-        div.append(head, body);
-        els.searchResults.appendChild(div);
+        toolbar.appendChild(btn);
       });
-      shownCount += next.length;
-      const old = els.searchResults.querySelector(".search-more");
-      if (old) old.remove();
-      if (shownCount < capped.length) {
-        const more = chipButton(
-          "More results (" + (capped.length - shownCount) + " more)",
-          "Show more search results",
-          addResults, "chip search-more");
-        els.searchResults.appendChild(more);
-      }
-      paintStatus();
+      els.searchResults.appendChild(toolbar);
+      const paintStatus = () => {
+        els.searchStatus.textContent = capped.length +
+          (capped.length === 1 ? " verse" : " verses") +
+          " match \u201c" + query + "\u201d" +
+          (searchScope === "all" ? ". \u2605 marks the first mention."
+            : " in this filter, of " + results.length + " in the whole Bible.") +
+          (shownCount < capped.length
+            ? " " + shownCount + " shown \u2014 tap More results below."
+            : "");
+      };
+      const addResults = () => {
+        const next = capped.slice(shownCount, shownCount + 25);
+        next.forEach((r, j) => {
+          const i = shownCount + j;
+          const first = searchScope === "all" && i === 0;
+          const div = document.createElement("div");
+          div.className = "search-result";
+          const head = document.createElement("button");
+          head.type = "button";
+          head.className = "chip";
+          head.textContent = (first ? "\u2605 " : "") + refText(r.ref) +
+            (first ? " \u2014 first mention" : "");
+          head.setAttribute("aria-label", "Go to " + refText(r.ref));
+          head.addEventListener("click", () => {
+            jumpToRef(r.ref, { returnLabel: "Search results",
+              returnAction: withScrollRestore(() => showView("search")) });
+          });
+          const body = document.createElement("p");
+          highlightMatch(body, r.text, query);
+          div.append(head, body);
+          els.searchResults.appendChild(div);
+        });
+        shownCount += next.length;
+        const old = els.searchResults.querySelector(".search-more");
+        if (old) old.remove();
+        if (!capped.length) {
+          const none = document.createElement("p");
+          none.className = "note search-scope-none";
+          none.textContent = "No matches in this filter. Tap All \u00b7 " +
+            results.length + " to see every match.";
+          els.searchResults.appendChild(none);
+        } else if (shownCount < capped.length) {
+          const more = chipButton(
+            "More results (" + (capped.length - shownCount) + " more)",
+            "Show more search results",
+            addResults, "chip search-more");
+          els.searchResults.appendChild(more);
+        }
+        paintStatus();
+      };
+      addResults();
     };
-    addResults();
+    renderScoped();
   }).catch(() => {
     els.searchStatus.textContent = "Could not load all books for search. Check the connection and try again.";
   });
@@ -23505,10 +23634,10 @@ function renderPortionBar() {
   const bar = els.portionBar;
   if (!bar) return;
   bar.innerHTML = "";
-  if (!planContext) { bar.classList.add("hidden"); return; }
+  if (!planContext) { bar.classList.add("hidden"); if (typeof paintChapterNote === "function") paintChapterNote(); return; }
   const p = planPortion(planContext.days, planContext.day);
   const here = CHAPTER_OFFSETS[bookIdx] + chapter;
-  if (here !== p.to) { bar.classList.add("hidden"); return; }
+  if (here !== p.to) { bar.classList.add("hidden"); if (typeof paintChapterNote === "function") paintChapterNote(); return; }
   bar.classList.remove("hidden");
   const rec = planRecord(planContext.days);
   const isDone = rec.done.includes(planContext.day);
@@ -23543,6 +23672,7 @@ function renderPortionBar() {
     ", " + portionLabel(p) + ")");
   btn.addEventListener("click", portionBarTap);
   bar.appendChild(btn);
+  if (typeof paintChapterNote === "function") paintChapterNote();
 }
 function portionBarTap() {
   if (!planContext) return;
@@ -25874,7 +26004,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v296";
+const OFFLINE_CACHE = "radar-reference-completion-v297";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
@@ -25957,6 +26087,16 @@ function offlineStatusText(kept, total, downloaded,
       "keeps about 61 MB";
 }
 let offlineKeptLast = null;
+function offlineShortText() {
+  if (window.RadarAndroid) return "Offline: ready \u2713";
+  if (!("caches" in window)) return "Offline: not available here";
+  if (offlineKeptLast === null) return "Offline: checking\u2026";
+  const total = offlineFileList().length;
+  if (offlineKeptLast >= total) return "Offline: ready \u2713";
+  if (store.get("offlineDownloadedAt", "")) return "Offline: re-download needed";
+  if (offlineKeptLast > 0) return "Offline: partly kept";
+  return "Offline: not kept yet";
+}
 /* Editorial labels v179 (Joshua, Dec 25 2026,
    7:01 AM): short label at point of use on
    each Study card, merged with existing
@@ -25978,18 +26118,23 @@ function paintOfflineStatus() {
     diveMode === "kid";
   const text = !("caches" in window) && !inApk
     ? "Offline: not available in this browser copy"
-    : offlineStatusText(offlineKeptLast || 0, total,
-        !!store.get("offlineDownloadedAt", ""),
-        inApk, kid);
+    : offlineKeptLast === null && !inApk
+      ? "Offline: checking\u2026"
+      : offlineStatusText(offlineKeptLast || 0, total,
+          !!store.get("offlineDownloadedAt", ""),
+          inApk, kid);
   const line = document.getElementById(
     "offlineStatusLine");
   if (line) line.textContent = text;
   const pill = document.getElementById("offlinePill");
   if (pill) {
-    pill.textContent = text;
+    /* v297: short pill; full count/kept-for-now
+       truth stands in Settings and aria-label. */
+    pill.textContent = offlineShortText();
     pill.setAttribute("aria-label", text +
       " — open Settings to download for offline");
   }
+  if (typeof paintSettingsSeeds === "function") paintSettingsSeeds();
 }
 function setupDownloadAll() {
   const btn = $("downloadAllBtn");

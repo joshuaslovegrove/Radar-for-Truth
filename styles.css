@@ -5279,3 +5279,67 @@ html[data-easy="on"] .micro-tip-btn{
 html[data-easy="on"] .read-overview-row .overview-link{
   min-height:60px;
 }
+
+/* Simplify stage 2 v297: segmented pairs, chapter-end
+   pills, search scope toolbar, picker strip, Topics
+   two-column, Journal stack compression. Targets
+   48px / 60px Easy; selected = check + underline. */
+.segmented-pair .btn[aria-pressed="true"]{
+  border:3px solid var(--accent); font-weight:bold;
+  text-decoration:underline; text-underline-offset:4px;
+}
+.chapter-end-nav{
+  display:flex; flex-wrap:wrap; gap:8px;
+  justify-content:center; margin:18px 0 8px;
+}
+.chapter-end-btn{
+  flex:1 1 30%; min-height:52px; border-radius:999px;
+  font-weight:bold; padding:10px 14px;
+}
+html[data-easy="on"] .chapter-end-btn{min-height:64px}
+body.trail-focus .chapter-end-nav{display:none !important}
+.search-scope-toolbar{
+  display:flex; gap:8px; overflow-x:auto;
+  padding:6px 2px 10px; scrollbar-width:thin;
+  position:sticky; top:calc(var(--header-h, 64px) + 4px);
+  z-index:5; background:var(--bg);
+}
+.search-scope-btn{
+  flex:0 0 auto; min-height:48px; border-radius:999px;
+  padding:8px 16px; font-weight:bold;
+}
+.search-scope-btn.selected{
+  border:3px solid var(--accent);
+  text-decoration:underline; text-underline-offset:4px;
+}
+html[data-easy="on"] .search-scope-btn{min-height:60px}
+.picker-chapter-strip{
+  display:flex; gap:8px; justify-content:center;
+  margin:0 0 10px;
+}
+.picker-strip-btn{
+  flex:1 1 0; min-height:52px; border-radius:999px;
+  font-weight:bold;
+}
+html[data-easy="on"] .picker-strip-btn{min-height:64px}
+.topics-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+html[data-easy="on"] .topics-grid{grid-template-columns:1fr}
+.journal-canvas{padding:16px}
+.journal-filter-chips{
+  flex-wrap:nowrap; overflow-x:auto; justify-content:flex-start;
+  padding:4px 2px 8px; scrollbar-width:thin;
+}
+.journal-chip{flex:0 0 auto}
+#journalStarters{
+  display:flex; flex-wrap:nowrap; overflow-x:auto;
+  padding:2px 2px 8px; scrollbar-width:thin;
+}
+#journalStarters .sentence-starter-chip{flex:0 0 auto}
+.trust-bar{font-size:.82em}
+@media print{.chapter-end-nav,.search-scope-toolbar{display:none !important}}
+
+/* Study direct-open: Back + title already name the
+   section; the duplicate fold head rests while open. */
+.study-section:not(.hidden) > .study-fold-head{display:none}
+
+.senses-preview{margin:6px 4px 0;line-height:1.5}

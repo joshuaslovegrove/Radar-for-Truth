@@ -129,15 +129,21 @@ if(q.get('mode')==='kid')document.body.classList.add('trail-focus');}}catch(e){}
       <div id="settingsReadingBody" class="settings-popup-body hidden">
         <p class="study-popup-intro">Text, theme, depth, and the classroom.</p>
       <p class="aa-label" id="aaFontLabel">Text size</p>
-      <p class="aa-note">Reading text starts at 17px. A− / A+ run about 12–32px; Easy reading lifts it to at least 28px and allows 40px. Your browser zoom or phone font size can multiply these.</p>
+      <p class="aa-note">Starts at 17px. Easy reading: at least 28px.</p>
       <div class="aa-row" role="group" aria-labelledby="aaFontLabel">
         <button id="fontDown" class="btn aa-half" type="button" aria-label="Smaller text">A− Smaller</button>
         <button id="fontUp" class="btn aa-half" type="button" aria-label="Larger text">A+ Larger</button>
       </div>
-      <p class="aa-label">Theme</p>
-      <button id="themeToggle" class="btn aa-full" type="button" aria-pressed="true" aria-label="Theme: Dark">Dark</button>
-      <p class="aa-label">Reading mode</p>
-      <button id="readingModeToggle" class="btn aa-full" type="button" aria-pressed="false" aria-label="Reading mode">Scroll</button>
+      <p class="aa-label" id="aaThemeLabel">Theme</p>
+      <div class="aa-row segmented-pair" role="group" aria-labelledby="aaThemeLabel">
+        <button id="themeDark" class="btn aa-half" type="button" aria-pressed="true">✓ Dark</button>
+        <button id="themeLight" class="btn aa-half" type="button" aria-pressed="false">Light</button>
+      </div>
+      <p class="aa-label" id="aaReadingModeLabel">Reading</p>
+      <div class="aa-row segmented-pair" role="group" aria-labelledby="aaReadingModeLabel">
+        <button id="readingScroll" class="btn aa-half" type="button" aria-pressed="true">✓ Scroll</button>
+        <button id="readingPages" class="btn aa-half" type="button" aria-pressed="false">Pages</button>
+      </div>
       <!-- Dive modes v68 (Joshua, Dec 24 2026, 11:18 AM):
            Kid / Light / Heavy change how deep a word dive
            goes — never the BSB words themselves. Light is
@@ -161,13 +167,7 @@ if(q.get('mode')==='kid')document.body.classList.add('trail-focus');}}catch(e){}
         <button id="classroomStarterBtn" class="btn aa-half classroom-option" type="button" aria-pressed="false" aria-label="Word Panel classroom: Starter unlocks">Starter unlocks</button>
         <button id="classroomOpenBtn" class="btn aa-half classroom-option" type="button" aria-pressed="true" aria-label="Word Panel classroom: Everything open (chosen)">✓ Everything open</button>
       </div>
-      <p class="aa-note"><strong>Starter unlocks</strong> — Related verses and Save &amp; note open as your curiosity reaches them.</p>
-      <p class="aa-note"><strong>Everything open</strong> — every Word Panel part stands open now.</p>
-      <p class="aa-note" id="classroomNote" role="status">Switching changes only panel locks; saved words, journal, and progress stay. Scripture, Listen, Save, and Search are never locked.</p>
-      <p class="aa-label">Easy reading</p>
-      <p class="aa-note" id="easyNote">For older eyes and hands: bigger words and buttons, and the top bar stays put.</p>
-      <p class="aa-label">? lesson marks</p>
-      <p class="aa-note" id="questionNote">Small ? circles on the left explain each part of the panel. New here? Tap a ? first — that is the lesson.</p>
+      <p class="aa-note" id="classroomNote" role="status">Starter opens parts as curiosity reaches them. Everything open shows all now. Scripture, Listen, Save, and Search never lock.</p>
       </div>
       <div id="settingsListenBody" class="settings-popup-body hidden">
         <p class="study-popup-intro">Voice, speed, and where Listen stops.</p>
@@ -176,7 +176,7 @@ if(q.get('mode')==='kid')document.body.classList.add('trail-focus');}}catch(e){}
         <option value="">Device default voice</option>
       </select>
       <button id="listenVoiceTest" class="btn aa-full" type="button">Test voice</button>
-      <p class="aa-note" id="listenVoiceNote">Voices come from this device, so quality varies. If no voices are listed, Listen uses the device default.</p>
+      <p class="aa-note" id="listenVoiceNote">Device voices vary. No list means device default.</p>
       <p class="aa-note" id="listenVoiceTestStatus" role="status"></p>
       <p class="aa-label" id="aaSpeedLabel">Listening speed</p>
       <div class="aa-row settings-speed-row" role="group" aria-labelledby="aaSpeedLabel">
@@ -273,7 +273,7 @@ if(q.get('mode')==='kid')document.body.classList.add('trail-focus');}}catch(e){}
       </div>
       <div id="settingsSourcesBody" class="settings-popup-body hidden">
         <p class="study-popup-intro">Where every word and source comes from.</p>
-        <p class="aa-version">Radar for Truth — v296</p>
+        <p class="aa-version">Radar for Truth — v297</p>
         <div class="study-popup-choices">
           <button id="bsbCountsChoice" class="study-popup-choice"
             type="button" aria-haspopup="dialog"
@@ -658,22 +658,6 @@ if(q.get('mode')==='kid')document.body.classList.add('trail-focus');}}catch(e){}
           <button id="listenToggle" class="btn listen-main" type="button"
             aria-label="Listen to this chapter read aloud">▶ Listen</button>
           <button id="listenStop" class="btn hidden" type="button">■ Stop</button>
-          <div id="listenSpeed" class="listen-speed hidden" role="group"
-            aria-label="Listening speed">
-            <!-- Easy listening v97: a Slowest step for
-                 older ears, shown with Easy reading on
-                 (or while it is the chosen speed). -->
-            <button class="btn listen-speed-btn" type="button"
-              data-speed="slowest" aria-pressed="false">Slowest</button>
-            <button class="btn listen-speed-btn" type="button"
-              data-speed="slower" aria-pressed="false">Slower</button>
-            <button class="btn listen-speed-btn" type="button"
-              data-speed="normal" aria-pressed="true">Normal</button>
-            <button class="btn listen-speed-btn" type="button"
-              data-speed="faster" aria-pressed="false">Faster</button>
-          </div>
-          <button id="listenStopAfter" class="btn listen-stop-after hidden" type="button"
-            aria-pressed="true" aria-label="Stop listening at the end of this chapter">✓ Stop after chapter</button>
           <button id="listenNext" class="btn hidden" type="button">Next chapter →</button>
           <button id="listenDismiss" class="btn hidden" type="button"
             aria-label="Close the finished listening bar">✕</button>
@@ -811,6 +795,12 @@ if(q.get('mode')==='kid')document.body.classList.add('trail-focus');}}catch(e){}
          One quiet note line at the chapter's end; saving
          appends to today's journal entry with this chapter
          stamped on the line, and the reader stays put. -->
+    <div id="chapterEndNav" class="chapter-end-nav hidden" role="group" aria-label="Chapter end">
+      <button id="chapterPrevEnd" class="btn chapter-end-btn" type="button">← Prev</button>
+      <button id="chapterNoteToggle" class="btn chapter-end-btn" type="button"
+        aria-expanded="false" aria-controls="chapterNote">✎ Note</button>
+      <button id="chapterNextEnd" class="btn chapter-end-btn" type="button">Next →</button>
+    </div>
     <div id="chapterNote" class="capture-note hidden">
       <label id="chapterNoteLabel" for="chapterNoteText"><strong>Note</strong></label>
       <!-- Sentence starters v141: three quiet chips,
@@ -1010,10 +1000,7 @@ if(q.get('mode')==='kid')document.body.classList.add('trail-focus');}}catch(e){}
     <div class="card" id="planChooseCard">
       <h2>Reading plans</h2>
       <p class="study-subtitle">Whole Bible at your own pace. No streaks or guilt.</p>
-      <p class="note">The plan divisions are an original
-        editorial arrangement written for Radar; the text you
-        read is exact BSB, and every plan covers the whole
-        Bible.</p>
+      <p class="note">Radar arrangement · exact BSB · whole Bible.</p>
       <h3>Choose a plan</h3>
       <div id="planPicker" class="plan-picker" role="group" aria-label="Choose a reading plan"></div>
       <p id="planStatus" class="note" role="status"></p>
@@ -1109,7 +1096,7 @@ if(q.get('mode')==='kid')document.body.classList.add('trail-focus');}}catch(e){}
     <div class="card">
       <h2>Personal Foundations</h2>
       <p class="study-subtitle">Ten fill-in-the-blank Scripture studies.</p>
-      <p class="note">Exact BSB verses with blanks — type your try or tap Read first to unlock the full passage. The worksheets and verse choices are an original editorial selection written for Radar; the quoted text is exact BSB.</p>
+      <p class="note">Type your try, or Read first. Radar selection · exact BSB.</p>
       <h3>The 10 foundations</h3>
       <div id="foundationsList" class="compact-grid foundations-grid" role="group"
         aria-label="Choose a foundations worksheet"></div>
@@ -1131,9 +1118,7 @@ if(q.get('mode')==='kid')document.body.classList.add('trail-focus');}}catch(e){}
     <div class="card">
       <h2>Topics</h2>
       <p class="study-subtitle">Twelve everyday questions answered with Scripture.</p>
-      <p class="note">An original editorial selection written
-        for Radar: the choice of which verses are chosen — and left out — is
-        human curation. Quoted Scripture is exact BSB.</p>
+      <p class="note">Radar selection · exact BSB.</p>
       <div id="topicsList"></div>
     </div>
       </div>
@@ -1247,7 +1232,7 @@ if(q.get('mode')==='kid')document.body.classList.add('trail-focus');}}catch(e){}
       <!-- Sentence starters v141: Note mode only;
            check-in rests them. -->
       <div id="journalStarters" class="sentence-starters"></div>
-      <textarea id="journalText" rows="6" placeholder="What did you notice? What will you dig into? Saved on this device only."></textarea>
+      <textarea id="journalText" rows="4" placeholder="What did you notice? What will you dig into? Saved on this device only."></textarea>
       <div class="journal-save-row note-footer">
         <div class="note-footer-left">
           <button id="journalRefInsert" class="btn ref-insert-btn" type="button"
@@ -1391,22 +1376,22 @@ if(q.get('mode')==='kid')document.body.classList.add('trail-focus');}}catch(e){}
       <div class="guide-chunks">
         <section class="guide-chunk"><h4>Opening a word</h4>
           <p>Tap any word. The panel opens full screen, your verse pinned at the top.</p>
-          <p>Depth — Kid, Guided, or Reference — changes how much depth each popup carries. The BSB words never change.</p></section>
+          <p>Kid · Guided · Reference changes depth only. BSB words never change.</p></section>
         <section class="guide-chunk"><h4>Root — original word</h4>
-          <p>Plain sense first, with Listen and the ★ First mention pill in its box. The Root popup carries the original word, its English-form count with how the count is figured — mentions of the English forms, not how often the Hebrew or Greek word itself occurs, and labeled dictionary pieces.</p>
-          <p>Dictionary pieces stay labeled by source and year. Untraced words say so — nothing is guessed.</p></section>
+          <p>Plain sense, Listen, ★ First mention. Root holds the original word, English-form count (not original-word occurrences), and labeled dictionary pieces.</p>
+          <p>Sources and years labeled. Untraced means not guessed.</p></section>
         <section class="guide-chunk"><h4>Related verses</h4>
-          <p>Echoes, Thread forward, and Treasury cross-references stand as choice pills inside the Branch popup.</p>
-          <p>Tap a reference to peek at the verse before and after. Open it in Read when ready.</p></section>
+          <p>Echoes, Thread forward, Treasury — choice pills in Branch.</p>
+          <p>Tap a reference to peek. Open in Read when ready.</p></section>
         <section class="guide-chunk"><h4>Save &amp; note</h4>
-          <p>Write one honest line if you like in the Fruit popup, then tap <strong>Save to Journal</strong> there or pinned at the panel foot — one tap saves the word and your note together. Typed references like John 3:16 become tappable links.</p>
-          <p>Saved words grow in Saved words — your garden — on Study. Time away costs nothing.</p></section>
+          <p>Write a line if you like. <strong>Save to Journal</strong> saves word + note together. References become links.</p>
+          <p>Saved words grow in Study's garden. Time away costs nothing.</p></section>
         <section class="guide-chunk"><h4>Listen &amp; Search</h4>
           <p>Tap <strong>▶ Listen</strong> to hear the chapter. Tap a verse number to start there.</p>
           <p>Search a word, phrase, reference, or Strong's number like H2617.</p></section>
         <section class="guide-chunk"><h4>Study &amp; Settings</h4>
-          <p>Study opens with one next step, then four seed pills — Trails, Doctrine, Topics &amp; Foundations, and Plans. Tap a seed and it breaks open into a popup with choices inside. Some choices open one preview popup — trail stops, plan detail, topic verses — and Close returns to the first popup; direct choices stay direct. Pick one and that section opens. Your saved-words garden rests last.</p>
-          <p>Radar selection · Scripture quoted exactly. Settings opens with On/Off switches, then seed pills — Reading, Listen, Backup, Offline, and Sources &amp; credits — each breaking open into a popup.</p></section>
+          <p>Study: one next step, then Trails · Doctrine · Topics &amp; Foundations · Plans. Seeds open popups; choices open sections. Garden rests last.</p>
+          <p>Radar selection · Scripture quoted exactly. Settings: switches, then seed pills.</p></section>
       </div>
       </div>
       <div id="guideShortcutsBody" class="guide-popup-body hidden">
@@ -1838,6 +1823,8 @@ if(q.get('mode')==='kid')document.body.classList.add('trail-focus');}}catch(e){}
     aria-label="Back about 10 seconds — approximate, restarts at an earlier verse">-10s</button>
   <button id="listenMiniSpeed" class="btn listen-mini-btn" type="button"
     aria-label="Listening speed: Normal. Tap to change speed.">Speed: Normal</button>
+  <button id="listenMiniStop" class="btn listen-mini-btn" type="button"
+    aria-label="Stop listening">■ Stop</button>
   <span id="listenMiniRef" class="listen-mini-ref" aria-hidden="true"></span>
 </div>
 <!-- Trail return dock v246 (Joshua, Dec 25 2026,

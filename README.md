@@ -4805,3 +4805,56 @@ via OpenBible.info are CC BY 4.0. Full list in
     (Joshua-call items). Exact BSB untouched;
     honesty labels kept at equal prominence.
     Download All 200 files, about 61 MB. Cache v296.
+
+197ck. Simplify/functionality stage 2 v297 (Dec 26,
+    2026; Joshua ~1:26 AM "Next", ~1:27 AM
+    "simplify wording places, eliminate scrolling
+    places"): held calls decided with safe
+    defaults. Trust bar stands verbatim, always
+    visible — four claims, no dismiss machinery.
+    Listen merges to one active surface: the
+    thumb-level mini-player carries Pause / -10s /
+    Speed / Stop while listening; the chapter bar
+    returns idle or finished (Listen again / Next
+    chapter / dismiss). Exact speed and
+    stop-after-chapter stand in Settings, and the
+    Listen seed status names speed + stops /
+    continues (or not available in this browser).
+    Offline pill shortens (ready / partly kept /
+    re-download needed / not kept yet / checking);
+    the full count, kept-for-now, size, and Wi-Fi
+    truth stands in Settings and the pill's
+    aria-label; unknown cache state now says
+    checking, never a false not-downloaded.
+    Chapter end gains one pill row — Prev / Note /
+    Next with full destinations — in Scroll mode;
+    it rests in Pages, while a plan portion bar
+    stands, in Trail focus, and in print. The
+    chapter note folds behind the Note pill
+    unless a draft stands; opening focuses the
+    note box; drafts survive navigation.
+    Search results gain a sticky book-filter
+    toolbar (All / Old / New / current book, true
+    counts, cached results only, first-mention
+    star only in All, honest filtered status).
+    Settings Reading: Theme Dark/Light and
+    Reading Scroll/Pages stand as segmented
+    pairs (check + underline + aria-pressed);
+    duplicate Easy / ?-marks notes retire (the
+    switches stand on top); classroom and
+    text-size wording shorten without dropping a
+    truth. Picker chapter view gains a Prev book /
+    Next book strip. Topics grid stands two
+    columns (one in Easy reading). Journal stack
+    compresses: shorter canvas, filter chips and
+    sentence starters one sideways row each.
+    Guided Root shows a labeled first-sense
+    preview (BDB 1906 / Abbott-Smith 1922)
+    under the senses pill; the full senses popup
+    stands. Study section open rests its
+    duplicate fold head (Back + title name it).
+    Guide quick-reference and Study card wording
+    shorten; editorial / exact-BSB labels stay.
+    Exact BSB untouched; honesty labels kept at
+    equal prominence. Download All 200 files,
+    about 61 MB. Cache v297.
