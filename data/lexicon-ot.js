@@ -37,6 +37,10 @@
    verbs stay untraced. */
 /* Batch 3 completion v254 (Dec 25, 2026): clean entries/forms added, verse-alignment verified; multi-root verbs left untraced. */
 /* Reference completion batch 6 v257 (Dec 25, 2026): one-notch tier continued, no gate lowered; u>=3 pool at these gates now exhausted. */
+/* Reference completion batch 10 v261 (Dec 25, 2026):
+   lc1 noun/verb hapax entries (79, share 100 = 1/1
+   evidence) + 22 clean FORM-U1 patches (target
+   share >=70, standard); traced 4,387 OT. */
 window.RADAR_LEXICON_OT = [
  {
   "id": "name-lord-yhwh-ot",
@@ -955,7 +959,8 @@ window.RADAR_LEXICON_OT = [
    "consumes",
    "devouring",
    "eater",
-   "devours"
+   "devours",
+   "devourer"
   ],
   "orig": "akal אָכַל",
   "strongs": "H398",
@@ -968,7 +973,7 @@ window.RADAR_LEXICON_OT = [
    "root-h559",
    "root-h8354"
   ],
-  "count": 838,
+  "count": 839,
   "first": [
    0,
    2,
@@ -1236,7 +1241,8 @@ window.RADAR_LEXICON_OT = [
    "knowing",
    "recognize",
    "perceived",
-   "acquaintances"
+   "acquaintances",
+   "acquainted"
   ],
   "orig": "yada יָדַע",
   "strongs": "H3045",
@@ -1249,7 +1255,7 @@ window.RADAR_LEXICON_OT = [
    "name-god-ot",
    "root-h776"
   ],
-  "count": 703,
+  "count": 704,
   "first": [
    0,
    3,
@@ -7618,7 +7624,8 @@ window.RADAR_LEXICON_OT = [
    "opening",
    "doorway",
    "entrances",
-   "doorways"
+   "doorways",
+   "openings"
   ],
   "orig": "pethach פֶּתַח",
   "strongs": "H6607",
@@ -7631,7 +7638,7 @@ window.RADAR_LEXICON_OT = [
    "name-lord-yhwh-ot",
    "root-h8179"
   ],
-  "count": 165,
+  "count": 166,
   "first": [
    0,
    18,
@@ -9360,7 +9367,8 @@ window.RADAR_LEXICON_OT = [
    "pasturing",
    "shepherding",
    "shepherded",
-   "pastured"
+   "pastured",
+   "shepherdess"
   ],
   "orig": "ra'ah רָעָה",
   "strongs": "H7462",
@@ -9373,7 +9381,7 @@ window.RADAR_LEXICON_OT = [
    "root-h559",
    "root-h5971"
   ],
-  "count": 132,
+  "count": 133,
   "first": [
    0,
    13,
@@ -14087,7 +14095,8 @@ window.RADAR_LEXICON_OT = [
   "kind": "keyword",
   "forms": [
    "witness",
-   "witnesses"
+   "witnesses",
+   "evidence"
   ],
   "orig": "ed עֵד",
   "strongs": "H5707",
@@ -14100,7 +14109,7 @@ window.RADAR_LEXICON_OT = [
    "root-h5046",
    "root-h7121"
   ],
-  "count": 78,
+  "count": 79,
   "first": [
    0,
    21,
@@ -16071,7 +16080,8 @@ window.RADAR_LEXICON_OT = [
    "thanks",
    "confess",
    "confessed",
-   "confessing"
+   "confessing",
+   "confesses"
   ],
   "orig": "yadah יָדָה",
   "strongs": "H3034",
@@ -16084,7 +16094,7 @@ window.RADAR_LEXICON_OT = [
    "root-h157",
    "name-god-ot"
   ],
-  "count": 65,
+  "count": 66,
   "first": [
    2,
    5,
@@ -19269,7 +19279,8 @@ window.RADAR_LEXICON_OT = [
    "heal",
    "healed",
    "heals",
-   "physicians"
+   "physicians",
+   "physician"
   ],
   "orig": "rapha רָפָא",
   "strongs": "H7495",
@@ -19282,7 +19293,7 @@ window.RADAR_LEXICON_OT = [
    "name-god-ot",
    "root-h7200"
   ],
-  "count": 51,
+  "count": 52,
   "first": [
    0,
    20,
@@ -28612,7 +28623,8 @@ window.RADAR_LEXICON_OT = [
    "utter",
    "moan",
    "uttered",
-   "meditates"
+   "meditates",
+   "mutter"
   ],
   "orig": "hagah הָגָה",
   "strongs": "H1897",
@@ -28625,13 +28637,13 @@ window.RADAR_LEXICON_OT = [
    "name-lord-yhwh-ot",
    "root-h7200"
   ],
-  "count": 28,
+  "count": 29,
   "first": [
    5,
    10,
    21
   ],
-  "refs": "5.10.21 6.17.2 8.27.12 9.12.14 15.6.12 17.10.22 17.26.4 17.27.4 18.1.2 18.59.12 18.78.2 18.119.23 19.5.14 19.23.33 20.5.2 22.8.22 22.16.7 22.17.9 22.38.14 22.42.17 22.59.11 23.48.31 25.13.8 25.35.12 25.36.5 33.2.7 34.2.16 37.14.11",
+  "refs": "5.10.21 6.17.2 8.27.12 9.12.14 15.6.12 17.10.22 17.26.4 17.27.4 18.1.2 18.59.12 18.78.2 18.119.23 19.5.14 19.23.33 20.5.2 22.8.19 22.8.22 22.16.7 22.17.9 22.38.14 22.42.17 22.59.11 23.48.31 25.13.8 25.35.12 25.36.5 33.2.7 34.2.16 37.14.11",
   "firstAlign": [
    17,
    27,
@@ -35097,7 +35109,8 @@ window.RADAR_LEXICON_OT = [
   "label": "spears",
   "kind": "keyword",
   "forms": [
-   "spears"
+   "spears",
+   "lances"
   ],
   "orig": "romach רֹמַח",
   "strongs": "H7420",
@@ -35110,13 +35123,13 @@ window.RADAR_LEXICON_OT = [
    "root-h582",
    "root-h3947"
   ],
-  "count": 19,
+  "count": 20,
   "first": [
    8,
    13,
    19
   ],
-  "refs": "8.13.19 9.18.14 11.11.10 12.12.24 13.11.12 13.14.8 13.23.9 13.26.14 15.4.13 15.4.16 15.4.21 17.41.7 18.57.4 22.2.4 23.46.4 25.39.9 28.3.10 32.4.3 33.2.3",
+  "refs": "8.13.19 9.18.14 10.18.28 11.11.10 12.12.24 13.11.12 13.14.8 13.23.9 13.26.14 15.4.13 15.4.16 15.4.21 17.41.7 18.57.4 22.2.4 23.46.4 25.39.9 28.3.10 32.4.3 33.2.3",
   "firstAlign": [
    12,
    12,
@@ -37762,7 +37775,8 @@ window.RADAR_LEXICON_OT = [
   "forms": [
    "diviners",
    "divine",
-   "divining"
+   "divining",
+   "diviner"
   ],
   "orig": "qacam קָסַם",
   "strongs": "H7080",
@@ -37775,13 +37789,13 @@ window.RADAR_LEXICON_OT = [
    "root-h559",
    "root-h4428"
   ],
-  "count": 16,
+  "count": 17,
   "first": [
    0,
    44,
    15
   ],
-  "refs": "0.44.15 4.18.14 6.9.37 8.6.2 18.82.1 19.16.10 22.35.4 22.44.25 23.27.9 23.29.8 26.4.7 26.5.7 26.5.11 27.4.12 32.3.7 37.10.2",
+  "refs": "0.44.15 4.18.14 5.13.22 6.9.37 8.6.2 18.82.1 19.16.10 22.35.4 22.44.25 23.27.9 23.29.8 26.4.7 26.5.7 26.5.11 27.4.12 32.3.7 37.10.2",
   "firstAlign": [
    4,
    18,
@@ -40006,7 +40020,8 @@ window.RADAR_LEXICON_OT = [
    "overthrew",
    "overturned",
    "overturns",
-   "overthrows"
+   "overthrows",
+   "tumbling"
   ],
   "orig": "haphak הָפַךְ",
   "strongs": "H2015",
@@ -40019,7 +40034,7 @@ window.RADAR_LEXICON_OT = [
    "name-gomorrah",
    "root-h376"
   ],
-  "count": 14,
+  "count": 15,
   "first": [
    1,
    15,
@@ -51194,7 +51209,8 @@ window.RADAR_LEXICON_OT = [
   "label": "spotted",
   "kind": "keyword",
   "forms": [
-   "spotted"
+   "spotted",
+   "patched"
   ],
   "orig": "tala טָלָא",
   "strongs": "H2921",
@@ -51207,13 +51223,13 @@ window.RADAR_LEXICON_OT = [
    "root-h6648",
    "root-h5493"
   ],
-  "count": 8,
+  "count": 9,
   "first": [
    0,
    30,
    32
   ],
-  "refs": "0.30.32 0.30.33 0.30.35 0.30.39 0.31.10 0.31.12"
+  "refs": "0.30.32 0.30.33 0.30.35 0.30.39 0.31.10 0.31.12 5.9.5"
  },
  {
   "id": "root-h5763",
@@ -52044,7 +52060,8 @@ window.RADAR_LEXICON_OT = [
   "label": "foxes",
   "kind": "keyword",
   "forms": [
-   "foxes"
+   "foxes",
+   "fox"
   ],
   "orig": "shuw'al שׁוּעָל",
   "strongs": "H7776",
@@ -52056,13 +52073,13 @@ window.RADAR_LEXICON_OT = [
    "root-h3940",
    "root-h3754"
   ],
-  "count": 8,
+  "count": 9,
   "first": [
    6,
    15,
    4
   ],
-  "refs": "6.15.4 6.15.5 18.63.10 21.2.15 24.5.18 25.13.4"
+  "refs": "6.15.4 6.15.5 15.4.3 18.63.10 21.2.15 24.5.18 25.13.4"
  },
  {
   "id": "root-h105",
@@ -54654,7 +54671,8 @@ window.RADAR_LEXICON_OT = [
   "forms": [
    "brokenness",
    "fracture",
-   "crashing"
+   "crashing",
+   "fractures"
   ],
   "orig": "sheber שֶׁבֶר",
   "strongs": "H7667",
@@ -54666,13 +54684,13 @@ window.RADAR_LEXICON_OT = [
    "root-h3117",
    "name-lord-yhwh-ot"
   ],
-  "count": 7,
+  "count": 8,
   "first": [
    2,
    24,
    20
   ],
-  "refs": "2.24.20 22.17.12 22.30.26 23.8.21 23.10.19 35.1.10"
+  "refs": "2.24.20 18.60.2 22.17.12 22.30.26 23.8.21 23.10.19 35.1.10"
  },
  {
   "id": "root-h4743",
@@ -62442,7 +62460,8 @@ window.RADAR_LEXICON_OT = [
   "label": "furrows",
   "kind": "keyword",
   "forms": [
-   "furrows"
+   "furrows",
+   "furrow"
   ],
   "orig": "telem תֶּלֶם",
   "strongs": "H8525",
@@ -62452,13 +62471,13 @@ window.RADAR_LEXICON_OT = [
   "related": [
    "root-h7704"
   ],
-  "count": 5,
+  "count": 6,
   "first": [
    17,
    31,
    38
   ],
-  "refs": "17.31.38 18.65.10 18.129.3 27.10.4 27.12.11"
+  "refs": "17.31.38 17.39.10 18.65.10 18.129.3 27.10.4 27.12.11"
  },
  {
   "id": "root-h7481",
@@ -67147,7 +67166,8 @@ window.RADAR_LEXICON_OT = [
   "label": "minas",
   "kind": "keyword",
   "forms": [
-   "minas"
+   "minas",
+   "mina"
   ],
   "orig": "maneh מָנֶה",
   "strongs": "H4488",
@@ -67160,13 +67180,13 @@ window.RADAR_LEXICON_OT = [
    "root-h3701",
    "root-h214"
   ],
-  "count": 4,
+  "count": 5,
   "first": [
    10,
    10,
    17
   ],
-  "refs": "10.10.17 14.2.69 15.7.71 15.7.72"
+  "refs": "10.10.17 14.2.69 15.7.71 15.7.72 25.45.12"
  },
  {
   "id": "root-h762",
@@ -67274,7 +67294,8 @@ window.RADAR_LEXICON_OT = [
   "kind": "keyword",
   "forms": [
    "prolonged",
-   "drags"
+   "drags",
+   "deferred"
   ],
   "orig": "mashak מָשַׁךְ",
   "strongs": "H4900",
@@ -67285,13 +67306,13 @@ window.RADAR_LEXICON_OT = [
    "name-god-ot",
    "root-h3117"
   ],
-  "count": 4,
+  "count": 5,
   "first": [
    4,
    6,
    2
   ],
-  "refs": "4.6.2 17.7.4 17.24.22 22.13.22",
+  "refs": "4.6.2 17.7.4 17.24.22 19.13.12 22.13.22",
   "firstAlign": [
    17,
    24,
@@ -73663,7 +73684,8 @@ window.RADAR_LEXICON_OT = [
   "kind": "keyword",
   "forms": [
    "apostasies",
-   "apostasy"
+   "apostasy",
+   "waywardness"
   ],
   "orig": "meshuwbah מְשׁוּבָה",
   "strongs": "H4878",
@@ -73673,13 +73695,13 @@ window.RADAR_LEXICON_OT = [
   "related": [
    "name-god-ot"
   ],
-  "count": 3,
+  "count": 4,
   "first": [
    23,
    2,
    19
   ],
-  "refs": "23.2.19 25.37.23 27.14.4"
+  "refs": "19.1.32 23.2.19 25.37.23 27.14.4"
  },
  {
   "id": "root-h1681",
@@ -77468,7 +77490,8 @@ window.RADAR_LEXICON_OT = [
   "label": "embalmed",
   "kind": "keyword",
   "forms": [
-   "embalmed"
+   "embalmed",
+   "embalm"
   ],
   "orig": "chanat חָנַט",
   "strongs": "H2590",
@@ -77478,7 +77501,7 @@ window.RADAR_LEXICON_OT = [
   "related": [
    "joseph"
   ],
-  "count": 2,
+  "count": 3,
   "first": [
    0,
    50,
@@ -79351,7 +79374,8 @@ window.RADAR_LEXICON_OT = [
   "label": "swim",
   "kind": "keyword",
   "forms": [
-   "swim"
+   "swim",
+   "swimmer"
   ],
   "orig": "sachah שָׂחָה",
   "strongs": "H7811",
@@ -79359,7 +79383,7 @@ window.RADAR_LEXICON_OT = [
   "certainty": "standard",
   "share": 100,
   "related": [],
-  "count": 2,
+  "count": 3,
   "first": [
    18,
    8,
@@ -99377,7 +99401,8 @@ window.RADAR_LEXICON_OT = [
   "label": "trench",
   "kind": "keyword",
   "forms": [
-   "trench"
+   "trench",
+   "channel"
   ],
   "orig": "tᵉʻâlâh תְּעָלָה",
   "strongs": "H8585",
@@ -99385,13 +99410,13 @@ window.RADAR_LEXICON_OT = [
   "certainty": "standard",
   "share": 100,
   "related": [],
-  "count": 4,
+  "count": 5,
   "first": [
    10,
    18,
    32
   ],
-  "refs": "10.18.32 10.18.35 10.18.38 26.9.25"
+  "refs": "10.18.32 10.18.35 10.18.38 17.38.25 26.9.25"
  },
  {
   "id": "name-pekahiah",
@@ -102001,7 +102026,8 @@ window.RADAR_LEXICON_OT = [
   "label": "marsh",
   "kind": "keyword",
   "forms": [
-   "marsh"
+   "marsh",
+   "swamps"
   ],
   "orig": "bitstsâh בִּצָּה",
   "strongs": "H1207",
@@ -102009,13 +102035,13 @@ window.RADAR_LEXICON_OT = [
   "certainty": "standard",
   "share": 100,
   "related": [],
-  "count": 2,
+  "count": 3,
   "first": [
    17,
    8,
    11
   ],
-  "refs": "17.8.11 17.40.21"
+  "refs": "17.8.11 17.40.21 25.47.11"
  },
  {
   "id": "name-meonothai",
@@ -111405,5 +111431,1664 @@ window.RADAR_LEXICON_OT = [
    1
   ],
   "refs": "33.1.1"
+ },
+ {
+  "id": "root-h2188",
+  "label": "sweat",
+  "kind": "keyword",
+  "forms": [
+   "sweat"
+  ],
+  "orig": "zêʻâh זֵעָה",
+  "strongs": "H2188",
+  "meaning": "Perspiration.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   0,
+   3,
+   19
+  ],
+  "refs": "0.3.19"
+ },
+ {
+  "id": "root-h1613",
+  "label": "gopher",
+  "kind": "keyword",
+  "forms": [
+   "gopher"
+  ],
+  "orig": "gôpher גֹּ֫פֶר",
+  "strongs": "H1613",
+  "meaning": "A kind of tree or wood (as used for building), apparently the cypress.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   0,
+   6,
+   14
+  ],
+  "refs": "0.6.14"
+ },
+ {
+  "id": "root-h4139",
+  "label": "circumcision",
+  "kind": "keyword",
+  "forms": [
+   "circumcision"
+  ],
+  "orig": "mûwlâh מוּלָה",
+  "strongs": "H4139",
+  "meaning": "Circumcision.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   1,
+   4,
+   26
+  ],
+  "refs": "1.4.26"
+ },
+ {
+  "id": "root-h3517",
+  "label": "difficulty",
+  "kind": "keyword",
+  "forms": [
+   "difficulty"
+  ],
+  "orig": "kᵉbêduth כְּבֵדֻת",
+  "strongs": "H3517",
+  "meaning": "Difficulty.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   1,
+   14,
+   25
+  ],
+  "refs": "1.14.25"
+ },
+ {
+  "id": "root-h7827",
+  "label": "onycha",
+  "kind": "keyword",
+  "forms": [
+   "onycha"
+  ],
+  "orig": "shᵉchêleth שְׁחֵ֫לֶת",
+  "strongs": "H7827",
+  "meaning": "A scale or shell, i.e. the aromatic mussel.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   1,
+   30,
+   34
+  ],
+  "refs": "1.30.34"
+ },
+ {
+  "id": "root-h2464",
+  "label": "galbanum",
+  "kind": "keyword",
+  "forms": [
+   "galbanum"
+  ],
+  "orig": "chelbᵉnâh חֶלְבְּנָה",
+  "strongs": "H2464",
+  "meaning": "Galbanam, an odorous gum (as if fatty).",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   1,
+   30,
+   34
+  ],
+  "refs": "1.30.34"
+ },
+ {
+  "id": "root-h6096",
+  "label": "backbone",
+  "kind": "keyword",
+  "forms": [
+   "backbone"
+  ],
+  "orig": "ʻâtseh עָצֶה",
+  "strongs": "H6096",
+  "meaning": "The spine (as giving firmness to the body).",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   2,
+   3,
+   9
+  ],
+  "refs": "2.3.9"
+ },
+ {
+  "id": "root-h604",
+  "label": "gecko",
+  "kind": "keyword",
+  "forms": [
+   "gecko"
+  ],
+  "orig": "ʼănâqâh אֲנָקָה",
+  "strongs": "H604",
+  "meaning": "Some kind of lizard, probably the gecko (from its wail).",
+  "certainty": "uncertain",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   2,
+   11,
+   30
+  ],
+  "refs": "2.11.30"
+ },
+ {
+  "id": "root-h2546",
+  "label": "skink",
+  "kind": "keyword",
+  "forms": [
+   "skink"
+  ],
+  "orig": "chômeṭ חֹ֫מֶט",
+  "strongs": "H2546",
+  "meaning": "A lizard (as creeping).",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   2,
+   11,
+   30
+  ],
+  "refs": "2.11.30"
+ },
+ {
+  "id": "root-h8258",
+  "label": "depressions",
+  "kind": "keyword",
+  "forms": [
+   "depressions"
+  ],
+  "orig": "shᵉqaʻrûwrâh שְׁקַעֲרוּרָה",
+  "strongs": "H8258",
+  "meaning": "A depression.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   2,
+   14,
+   37
+  ],
+  "refs": "2.14.37"
+ },
+ {
+  "id": "root-h810",
+  "label": "testicle",
+  "kind": "keyword",
+  "forms": [
+   "testicle"
+  ],
+  "orig": "ʼeshek אֶ֫שֶׁךְ",
+  "strongs": "H810",
+  "meaning": "A testicle (as a lump).",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   2,
+   21,
+   20
+  ],
+  "refs": "2.21.20"
+ },
+ {
+  "id": "root-h7180",
+  "label": "cucumbers",
+  "kind": "keyword",
+  "forms": [
+   "cucumbers"
+  ],
+  "orig": "qishshuʼ קִשֻּׁאָה",
+  "strongs": "H7180",
+  "meaning": "A cucumber (from the difficulty of digestion).",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   3,
+   11,
+   5
+  ],
+  "refs": "3.11.5"
+ },
+ {
+  "id": "root-h1211",
+  "label": "onions",
+  "kind": "keyword",
+  "forms": [
+   "onions"
+  ],
+  "orig": "betsel בָּצָל",
+  "strongs": "H1211",
+  "meaning": "An onion.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   3,
+   11,
+   5
+  ],
+  "refs": "3.11.5"
+ },
+ {
+  "id": "root-h4544",
+  "label": "scarcity",
+  "kind": "keyword",
+  "forms": [
+   "scarcity"
+  ],
+  "orig": "miçkênuth מִסְכֵּנֻת",
+  "strongs": "H4544",
+  "meaning": "Indigence.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   4,
+   8,
+   9
+  ],
+  "refs": "4.8.9"
+ },
+ {
+  "id": "root-h1788",
+  "label": "ibex",
+  "kind": "keyword",
+  "forms": [
+   "ibex"
+  ],
+  "orig": "dîyshôn דִּישֹׁן",
+  "strongs": "H1788",
+  "meaning": "The leaper, i.e. an antelope.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   4,
+   14,
+   5
+  ],
+  "refs": "4.14.5"
+ },
+ {
+  "id": "root-h1816",
+  "label": "inflammation",
+  "kind": "keyword",
+  "forms": [
+   "inflammation"
+  ],
+  "orig": "dalleqeth דַּלֶּ֫קֶת",
+  "strongs": "H1816",
+  "meaning": "A burning fever.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   4,
+   28,
+   22
+  ],
+  "refs": "4.28.22"
+ },
+ {
+  "id": "root-h7988",
+  "label": "afterbirth",
+  "kind": "keyword",
+  "forms": [
+   "afterbirth"
+  ],
+  "orig": "shilyâh שִׁלְיָה",
+  "strongs": "H7988",
+  "meaning": "A fetus or babe (as extruded in birth).",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   4,
+   28,
+   57
+  ],
+  "refs": "4.28.57"
+ },
+ {
+  "id": "root-h2879",
+  "label": "cooks",
+  "kind": "keyword",
+  "forms": [
+   "cooks"
+  ],
+  "orig": "ṭabbâchâh טַבָּחָה",
+  "strongs": "H2879",
+  "meaning": "A female cook.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   8,
+   8,
+   13
+  ],
+  "refs": "8.8.13"
+ },
+ {
+  "id": "root-h3219",
+  "label": "pouch",
+  "kind": "keyword",
+  "forms": [
+   "pouch"
+  ],
+  "orig": "yalqûwṭ יַלְקוּט",
+  "strongs": "H3219",
+  "meaning": "A travelling pouch (as if for gleanings).",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   8,
+   17,
+   40
+  ],
+  "refs": "8.17.40"
+ },
+ {
+  "id": "root-h2839",
+  "label": "spokes",
+  "kind": "keyword",
+  "forms": [
+   "spokes"
+  ],
+  "orig": "chishshuq חִשֻּׁק",
+  "strongs": "H2839",
+  "meaning": "Conjoined, i.e. a wheel-spoke or rod connecting the hub with the rim.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   10,
+   7,
+   33
+  ],
+  "refs": "10.7.33"
+ },
+ {
+  "id": "root-h2840",
+  "label": "hubs",
+  "kind": "keyword",
+  "forms": [
+   "hubs"
+  ],
+  "orig": "chishshur חִשֻּׁר",
+  "strongs": "H2840",
+  "meaning": "Combined, i.e. the nave or hub of a wheel (as holding the spokes together).",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   10,
+   7,
+   33
+  ],
+  "refs": "10.7.33"
+ },
+ {
+  "id": "root-h8527",
+  "label": "pupil",
+  "kind": "keyword",
+  "forms": [
+   "pupil"
+  ],
+  "orig": "talmîyd תַּלְמִיד",
+  "strongs": "H8527",
+  "meaning": "A pupil.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   12,
+   25,
+   8
+  ],
+  "refs": "12.25.8"
+ },
+ {
+  "id": "root-h1489",
+  "label": "treasurer",
+  "kind": "keyword",
+  "forms": [
+   "treasurer"
+  ],
+  "orig": "gizbâr גִּזְבָּר",
+  "strongs": "H1489",
+  "meaning": "Treasurer.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   14,
+   1,
+   8
+  ],
+  "refs": "14.1.8"
+ },
+ {
+  "id": "root-h8332",
+  "label": "banishment",
+  "kind": "keyword",
+  "forms": [
+   "banishment"
+  ],
+  "orig": "shᵉrôshûw שְׁרֹשִׁי",
+  "strongs": "H8332",
+  "meaning": "Eradication, i.e. (figuratively) exile.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   14,
+   7,
+   26
+  ],
+  "refs": "14.7.26"
+ },
+ {
+  "id": "root-h6065",
+  "label": "confiscation",
+  "kind": "keyword",
+  "forms": [
+   "confiscation"
+  ],
+  "orig": "ʻănash עֲנָשׁ",
+  "strongs": "H6065",
+  "meaning": "A mulct.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   14,
+   7,
+   26
+  ],
+  "refs": "14.7.26"
+ },
+ {
+  "id": "root-h923",
+  "label": "porphyry",
+  "kind": "keyword",
+  "forms": [
+   "porphyry"
+  ],
+  "orig": "bahaṭ בַּ֫הַט",
+  "strongs": "H923",
+  "meaning": "White marble or perhaps alabaster.",
+  "certainty": "uncertain",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   16,
+   1,
+   6
+  ],
+  "refs": "16.1.6"
+ },
+ {
+  "id": "root-h7424",
+  "label": "mares",
+  "kind": "keyword",
+  "forms": [
+   "mares"
+  ],
+  "orig": "rammâk רַמָּךְ",
+  "strongs": "H7424",
+  "meaning": "A brood mare.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   16,
+   8,
+   10
+  ],
+  "refs": "16.8.10"
+ },
+ {
+  "id": "root-h4267",
+  "label": "strangling",
+  "kind": "keyword",
+  "forms": [
+   "strangling"
+  ],
+  "orig": "machănaq מַחֲנָק",
+  "strongs": "H4267",
+  "meaning": "Choking.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   17,
+   7,
+   15
+  ],
+  "refs": "17.7.15"
+ },
+ {
+  "id": "root-h262",
+  "label": "declaration",
+  "kind": "keyword",
+  "forms": [
+   "declaration"
+  ],
+  "orig": "ʼachvâh אַחְוָה",
+  "strongs": "H262",
+  "meaning": "An utterance.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   17,
+   13,
+   17
+  ],
+  "refs": "17.13.17"
+ },
+ {
+  "id": "root-h4221",
+  "label": "marrow",
+  "kind": "keyword",
+  "forms": [
+   "marrow"
+  ],
+  "orig": "môach מֹחַ",
+  "strongs": "H4221",
+  "meaning": "Fat, i.e. marrow.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   17,
+   21,
+   24
+  ],
+  "refs": "17.21.24"
+ },
+ {
+  "id": "root-h4408",
+  "label": "mallow",
+  "kind": "keyword",
+  "forms": [
+   "mallow"
+  ],
+  "orig": "mallûwach מַלּוּחַ",
+  "strongs": "H4408",
+  "meaning": "Sea-purslain (from its saltness).",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   17,
+   30,
+   4
+  ],
+  "refs": "17.30.4"
+ },
+ {
+  "id": "root-h7377",
+  "label": "moisture",
+  "kind": "keyword",
+  "forms": [
+   "moisture"
+  ],
+  "orig": "rîy רִי",
+  "strongs": "H7377",
+  "meaning": "Irrigation, i.e. a shower.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   17,
+   37,
+   11
+  ],
+  "refs": "17.37.11"
+ },
+ {
+  "id": "root-h7209",
+  "label": "mirror",
+  "kind": "keyword",
+  "forms": [
+   "mirror"
+  ],
+  "orig": "rᵉʼîy רְאִי",
+  "strongs": "H7209",
+  "meaning": "A mirror (as seen).",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   17,
+   37,
+   18
+  ],
+  "refs": "17.37.18"
+ },
+ {
+  "id": "root-h7483",
+  "label": "mane",
+  "kind": "keyword",
+  "forms": [
+   "mane"
+  ],
+  "orig": "raʻmâh רַעְמָה",
+  "strongs": "H7483",
+  "meaning": "The mane of a horse (as quivering in the wind).",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   17,
+   39,
+   19
+  ],
+  "refs": "17.39.19"
+ },
+ {
+  "id": "root-h3250",
+  "label": "faultfinder",
+  "kind": "keyword",
+  "forms": [
+   "faultfinder"
+  ],
+  "orig": "yiççôwr יִסּוֹר",
+  "strongs": "H3250",
+  "meaning": "A reprover.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   17,
+   40,
+   2
+  ],
+  "refs": "17.40.2"
+ },
+ {
+  "id": "root-h8306",
+  "label": "muscles",
+  "kind": "keyword",
+  "forms": [
+   "muscles"
+  ],
+  "orig": "shârîyr שָׁרִיר",
+  "strongs": "H8306",
+  "meaning": "A cord, i.e. (by analogy) sinew.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   17,
+   40,
+   16
+  ],
+  "refs": "17.40.16"
+ },
+ {
+  "id": "root-h7905",
+  "label": "harpoons",
+  "kind": "keyword",
+  "forms": [
+   "harpoons"
+  ],
+  "orig": "sukkâh שֻׂכָּה",
+  "strongs": "H7905",
+  "meaning": "A dart (as pointed like a thorn).",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   17,
+   41,
+   7
+  ],
+  "refs": "17.41.7"
+ },
+ {
+  "id": "root-h2149",
+  "label": "vileness",
+  "kind": "keyword",
+  "forms": [
+   "vileness"
+  ],
+  "orig": "zullûwth זֻלּוּת",
+  "strongs": "H2149",
+  "meaning": "Properly, a shaking, i.e. perhaps a tempest.",
+  "certainty": "uncertain",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   18,
+   12,
+   8
+  ],
+  "refs": "18.12.8"
+ },
+ {
+  "id": "root-h7691",
+  "label": "errors",
+  "kind": "keyword",
+  "forms": [
+   "errors"
+  ],
+  "orig": "shᵉgîyʼâh שְׁגִיאָה",
+  "strongs": "H7691",
+  "meaning": "A moral mistake.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   18,
+   19,
+   12
+  ],
+  "refs": "18.19.12"
+ },
+ {
+  "id": "root-h6125",
+  "label": "pressure",
+  "kind": "keyword",
+  "forms": [
+   "pressure"
+  ],
+  "orig": "ʻâqâh עָקָה",
+  "strongs": "H6125",
+  "meaning": "Constraint.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   18,
+   55,
+   3
+  ],
+  "refs": "18.55.3"
+ },
+ {
+  "id": "root-h5124",
+  "label": "drowsiness",
+  "kind": "keyword",
+  "forms": [
+   "drowsiness"
+  ],
+  "orig": "nûwmâh נוּמָה",
+  "strongs": "H5124",
+  "meaning": "Sleepiness.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   19,
+   23,
+   21
+  ],
+  "refs": "19.23.21"
+ },
+ {
+  "id": "root-h5940",
+  "label": "pestle",
+  "kind": "keyword",
+  "forms": [
+   "pestle"
+  ],
+  "orig": "ʻĕlîy עֱלִי",
+  "strongs": "H5940",
+  "meaning": "A pestle (as lifted).",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   19,
+   27,
+   22
+  ],
+  "refs": "19.27.22"
+ },
+ {
+  "id": "root-h5936",
+  "label": "leech",
+  "kind": "keyword",
+  "forms": [
+   "leech"
+  ],
+  "orig": "ʻălûwqâh עֲלוּקָה",
+  "strongs": "H5936",
+  "meaning": "The leech.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   19,
+   30,
+   15
+  ],
+  "refs": "19.30.15"
+ },
+ {
+  "id": "root-h2223",
+  "label": "rooster",
+  "kind": "keyword",
+  "forms": [
+   "rooster"
+  ],
+  "orig": "zarzîyr זַרְזִיר",
+  "strongs": "H2223",
+  "meaning": "Properly, tightly girt, i.e. probably a racer, or some fleet animal (as being slender in the waist).",
+  "certainty": "uncertain",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   19,
+   30,
+   31
+  ],
+  "refs": "19.30.31"
+ },
+ {
+  "id": "root-h3601",
+  "label": "distaff",
+  "kind": "keyword",
+  "forms": [
+   "distaff"
+  ],
+  "orig": "kîyshôwr כִּישׁוֹר",
+  "strongs": "H3601",
+  "meaning": "Literally a director, i.e. the spindle or shank of a distaff, by which it is twirled.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   19,
+   31,
+   19
+  ],
+  "refs": "19.31.19"
+ },
+ {
+  "id": "root-h5484",
+  "label": "mare",
+  "kind": "keyword",
+  "forms": [
+   "mare"
+  ],
+  "orig": "çûwçâh סוּסָה",
+  "strongs": "H5484",
+  "meaning": "A mare.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   21,
+   1,
+   9
+  ],
+  "refs": "21.1.9"
+ },
+ {
+  "id": "root-h5351",
+  "label": "beads",
+  "kind": "keyword",
+  "forms": [
+   "beads"
+  ],
+  "orig": "nᵉquddâh נְקֻדָּה",
+  "strongs": "H5351",
+  "meaning": "A boss.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   21,
+   1,
+   11
+  ],
+  "refs": "21.1.11"
+ },
+ {
+  "id": "root-h3750",
+  "label": "saffron",
+  "kind": "keyword",
+  "forms": [
+   "saffron"
+  ],
+  "orig": "karkôm כַּרְכֹּם",
+  "strongs": "H3750",
+  "meaning": "The crocus.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   21,
+   4,
+   14
+  ],
+  "refs": "21.4.14"
+ },
+ {
+  "id": "root-h2542",
+  "label": "curves",
+  "kind": "keyword",
+  "forms": [
+   "curves"
+  ],
+  "orig": "chammûwq חַמּוּק",
+  "strongs": "H2542",
+  "meaning": "A wrapping, i.e. drawers.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   21,
+   7,
+   1
+  ],
+  "refs": "21.7.1"
+ },
+ {
+  "id": "root-h8326",
+  "label": "navel",
+  "kind": "keyword",
+  "forms": [
+   "navel"
+  ],
+  "orig": "shôrer שֹׁרֶר",
+  "strongs": "H8326",
+  "meaning": "The umbilical cord, i.e. (by extension) a bodice.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   21,
+   7,
+   2
+  ],
+  "refs": "21.7.2"
+ },
+ {
+  "id": "root-h5213",
+  "label": "spark",
+  "kind": "keyword",
+  "forms": [
+   "spark"
+  ],
+  "orig": "nîytsôwts נִיצוֹץ",
+  "strongs": "H5213",
+  "meaning": "A spark.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   22,
+   1,
+   31
+  ],
+  "refs": "22.1.31"
+ },
+ {
+  "id": "root-h6512",
+  "label": "moles",
+  "kind": "keyword",
+  "forms": [
+   "moles"
+  ],
+  "orig": "pêrâh פֵּרָה",
+  "strongs": "H6512",
+  "meaning": "A hole (as broken, i.e. dug).",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   22,
+   2,
+   20
+  ],
+  "refs": "22.2.20"
+ },
+ {
+  "id": "root-h4576",
+  "label": "hoe",
+  "kind": "keyword",
+  "forms": [
+   "hoe"
+  ],
+  "orig": "maʻdêr מַעְדֵּר",
+  "strongs": "H4576",
+  "meaning": "A (weeding) hoe.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   22,
+   7,
+   25
+  ],
+  "refs": "22.7.25"
+ },
+ {
+  "id": "root-h5430",
+  "label": "boot",
+  "kind": "keyword",
+  "forms": [
+   "boot"
+  ],
+  "orig": "çᵉʼôwn סְאוֹן",
+  "strongs": "H5430",
+  "meaning": "Perhaps a military boot (as a protection from mud).",
+  "certainty": "uncertain",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   22,
+   9,
+   5
+  ],
+  "refs": "22.9.5"
+ },
+ {
+  "id": "root-h4783",
+  "label": "persecution",
+  "kind": "keyword",
+  "forms": [
+   "persecution"
+  ],
+  "orig": "murdâph מֻרְדָּף",
+  "strongs": "H4783",
+  "meaning": "Persecuted.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   22,
+   14,
+   6
+  ],
+  "refs": "22.14.6"
+ },
+ {
+  "id": "root-h4724",
+  "label": "reservoir",
+  "kind": "keyword",
+  "forms": [
+   "reservoir"
+  ],
+  "orig": "miqvâh מִקְוָה",
+  "strongs": "H4724",
+  "meaning": "A collection, i.e. (of water) a reservoir.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   22,
+   22,
+   11
+  ],
+  "refs": "22.22.11"
+ },
+ {
+  "id": "root-h6849",
+  "label": "offshoots",
+  "kind": "keyword",
+  "forms": [
+   "offshoots"
+  ],
+  "orig": "tsᵉphiʻâh צְפִיעָה",
+  "strongs": "H6849",
+  "meaning": "An outcast thing.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   22,
+   22,
+   24
+  ],
+  "refs": "22.22.24"
+ },
+ {
+  "id": "root-h1615",
+  "label": "chalk",
+  "kind": "keyword",
+  "forms": [
+   "chalk"
+  ],
+  "orig": "gir גִּר",
+  "strongs": "H1615",
+  "meaning": "Lime (from being burned in a kiln).",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   22,
+   27,
+   9
+  ],
+  "refs": "22.27.9"
+ },
+ {
+  "id": "root-h4386",
+  "label": "fragment",
+  "kind": "keyword",
+  "forms": [
+   "fragment"
+  ],
+  "orig": "mᵉkittâh מְכִתָּה",
+  "strongs": "H4386",
+  "meaning": "A fracture.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   22,
+   30,
+   14
+  ],
+  "refs": "22.30.14"
+ },
+ {
+  "id": "root-h7371",
+  "label": "shovel",
+  "kind": "keyword",
+  "forms": [
+   "shovel"
+  ],
+  "orig": "rachath רַ֫חַת",
+  "strongs": "H7371",
+  "meaning": "A winnowing -fork (as blowing the chaff away).",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   22,
+   30,
+   24
+  ],
+  "refs": "22.30.24"
+ },
+ {
+  "id": "root-h4230",
+  "label": "compass",
+  "kind": "keyword",
+  "forms": [
+   "compass"
+  ],
+  "orig": "mᵉchûwgâh מְחוּגָה",
+  "strongs": "H4230",
+  "meaning": "An instrument for marking a circle, i.e. compasses.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   22,
+   44,
+   13
+  ],
+  "refs": "22.44.13"
+ },
+ {
+  "id": "root-h766",
+  "label": "laurel",
+  "kind": "keyword",
+  "forms": [
+   "laurel"
+  ],
+  "orig": "ʼôren אֹ֫רֶן",
+  "strongs": "H766",
+  "meaning": "The ash tree (from its toughness).",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   22,
+   44,
+   14
+  ],
+  "refs": "22.44.14"
+ },
+ {
+  "id": "root-h7640",
+  "label": "skirt",
+  "kind": "keyword",
+  "forms": [
+   "skirt"
+  ],
+  "orig": "shôbel שֹׁ֫בֶל",
+  "strongs": "H7640",
+  "meaning": "A lady's train (as trailing after her).",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   22,
+   47,
+   2
+  ],
+  "refs": "22.47.2"
+ },
+ {
+  "id": "root-h6719",
+  "label": "hunters",
+  "kind": "keyword",
+  "forms": [
+   "hunters"
+  ],
+  "orig": "tsayâd צַיָּד",
+  "strongs": "H6719",
+  "meaning": "A huntsman.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   23,
+   16,
+   16
+  ],
+  "refs": "23.16.16"
+ },
+ {
+  "id": "root-h1773",
+  "label": "ink",
+  "kind": "keyword",
+  "forms": [
+   "ink"
+  ],
+  "orig": "dᵉyôw דְּיוֹ",
+  "strongs": "H1773",
+  "meaning": "Ink.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   23,
+   36,
+   18
+  ],
+  "refs": "23.36.18"
+ },
+ {
+  "id": "root-h2588",
+  "label": "cell",
+  "kind": "keyword",
+  "forms": [
+   "cell"
+  ],
+  "orig": "chânûwth חָנוּת",
+  "strongs": "H2588",
+  "meaning": "Properly, a vault or cell (with an arch); by implication, a prison.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   23,
+   37,
+   16
+  ],
+  "refs": "23.37.16"
+ },
+ {
+  "id": "root-h7171",
+  "label": "gadfly",
+  "kind": "keyword",
+  "forms": [
+   "gadfly"
+  ],
+  "orig": "qerets קֶ֫רֶץ",
+  "strongs": "H7171",
+  "meaning": "Extirpation (as if by constriction).",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   23,
+   46,
+   20
+  ],
+  "refs": "23.46.20"
+ },
+ {
+  "id": "root-h7900",
+  "label": "booth",
+  "kind": "keyword",
+  "forms": [
+   "booth"
+  ],
+  "orig": "sôk שֹׂךְ",
+  "strongs": "H7900",
+  "meaning": "A booth (as interlaced).",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   24,
+   2,
+   6
+  ],
+  "refs": "24.2.6"
+ },
+ {
+  "id": "root-h1764",
+  "label": "millet",
+  "kind": "keyword",
+  "forms": [
+   "millet"
+  ],
+  "orig": "dôchan דֹּ֫חַן",
+  "strongs": "H1764",
+  "meaning": "Millet.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   25,
+   4,
+   9
+  ],
+  "refs": "25.4.9"
+ },
+ {
+  "id": "root-h6851",
+  "label": "willow",
+  "kind": "keyword",
+  "forms": [
+   "willow"
+  ],
+  "orig": "tsaphtsâphâh צַפְצָפָה",
+  "strongs": "H6851",
+  "meaning": "A willow (as growing in overflowed places).",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   25,
+   17,
+   5
+  ],
+  "refs": "25.17.5"
+ },
+ {
+  "id": "root-h4562",
+  "label": "bond",
+  "kind": "keyword",
+  "forms": [
+   "bond"
+  ],
+  "orig": "mâçôreth מָסֹ֫רֶת",
+  "strongs": "H4562",
+  "meaning": "A band.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   25,
+   20,
+   37
+  ],
+  "refs": "25.20.37"
+ },
+ {
+  "id": "root-h1894",
+  "label": "ebony",
+  "kind": "keyword",
+  "forms": [
+   "ebony"
+  ],
+  "orig": "hôben הָבְנִי",
+  "strongs": "H1894",
+  "meaning": "Ebony.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   25,
+   27,
+   15
+  ],
+  "refs": "25.27.15"
+ },
+ {
+  "id": "root-h7450",
+  "label": "moisten",
+  "kind": "keyword",
+  "forms": [
+   "moisten"
+  ],
+  "orig": "râçaç רָסַס",
+  "strongs": "H7450",
+  "meaning": "To moisten (with drops).",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   25,
+   46,
+   14
+  ],
+  "refs": "25.46.14"
+ },
+ {
+  "id": "root-h6379",
+  "label": "trickling",
+  "kind": "keyword",
+  "forms": [
+   "trickling"
+  ],
+  "orig": "pâkâh פָּכָה",
+  "strongs": "H6379",
+  "meaning": "To pour.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   25,
+   47,
+   2
+  ],
+  "refs": "25.47.2"
+ },
+ {
+  "id": "root-h7813",
+  "label": "swimming",
+  "kind": "keyword",
+  "forms": [
+   "swimming"
+  ],
+  "orig": "sâchûw שָׂחוּ",
+  "strongs": "H7813",
+  "meaning": "A pond (for swimming).",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   25,
+   47,
+   5
+  ],
+  "refs": "25.47.5"
+ },
+ {
+  "id": "root-h6361",
+  "label": "trousers",
+  "kind": "keyword",
+  "forms": [
+   "trousers"
+  ],
+  "orig": "paṭṭîysh פְּטַשׁ",
+  "strongs": "H6361",
+  "meaning": "A gown (as if hammered out wide).",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   26,
+   3,
+   21
+  ],
+  "refs": "26.3.21"
+ },
+ {
+  "id": "root-h3963",
+  "label": "lethech",
+  "kind": "keyword",
+  "forms": [
+   "lethech"
+  ],
+  "orig": "lethek לֶ֫תֶךְ",
+  "strongs": "H3963",
+  "meaning": "A measure for things dry.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   27,
+   3,
+   2
+  ],
+  "refs": "27.3.2"
+ },
+ {
+  "id": "root-h6527",
+  "label": "improvise",
+  "kind": "keyword",
+  "forms": [
+   "improvise"
+  ],
+  "orig": "pâraṭ פָּרַט",
+  "strongs": "H6527",
+  "meaning": "To scatter words, i.e. prate (or hum).",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   29,
+   6,
+   5
+  ],
+  "refs": "29.6.5"
+ },
+ {
+  "id": "root-h951",
+  "label": "herdsman",
+  "kind": "keyword",
+  "forms": [
+   "herdsman"
+  ],
+  "orig": "bôwqêr בּוֹקֵר",
+  "strongs": "H951",
+  "meaning": "A cattle-tender.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   29,
+   7,
+   14
+  ],
+  "refs": "29.7.14"
  }
 ];
