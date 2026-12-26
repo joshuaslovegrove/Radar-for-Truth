@@ -5084,3 +5084,35 @@ via OpenBible.info are CC BY 4.0. Full list in
       Words, Check-ins.
     Scripture/source text and data order
     untouched. Cache v309.
+
+210ck. Overview Culture pill v310
+    (Dec 26, 2026; Joshua screenshot Luke 1
+    ~2:45 AM: overview needs a pill for culture;
+    ~2:46 AM: culture pill opens review of
+    culture, popup points, sources labeled).
+    Pills in natural process order:
+    - Setting, Author, Culture, Watch, Keywords
+    - One points panel below, best point first;
+      the card no longer stacks walls
+    - Culture pill opens a culture review popup:
+      points, source and scope labeled, close
+      returns exact to the pill
+    Culture audit, all 1,189 chapters:
+    - 62 hand chapter contexts carry a chapter
+      culture note (Genesis 50 + 12 expanded)
+    - 1,127 chapters had no culture at all;
+      all 66 books now carry an original
+      book-level culture line
+    - Book background is labeled book scope in
+      panel and popup, with the limit named:
+      no hand chapter note yet, nothing dressed
+      as chapter-specific
+    - Hand chapters show chapter culture first,
+      book culture second, each labeled
+    - Known points labeled Known; unknown exact
+      dates, authorship debates, and customs not
+      named in the text are labeled Unknown and
+      never guessed (Joshua ~2:47 AM)
+    - Background only, not Scripture; BSB exact
+    Download All unchanged, 217 files, about
+    92 MB. Cache v310.

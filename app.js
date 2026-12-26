@@ -1,3 +1,4 @@
+/* Overview Culture pill v310 (Joshua Dec 26, 2026 ~2:45-2:46 AM): Setting, Author, Culture, Watch, Keywords pills in process order, one points panel; Culture opens review popup, points with sources labeled by scope. Culture audit: 62 hand chapter notes, 1,127 chapters book-level background labeled, all 66 books carry a culture line. Cache v310. */
 /* Natural-process popup standard v309 (Joshua Dec 26, 2026: reorder as a natural process, like steps — R1-R12 audit): Branch See it, Thread forward, Echoes & related, OT-NT, Treasury, Commentary, credit/CLEAR, See every verse; verse pill Listen, Word-by-word, Bookmark, Note, Copy, Copy roots, Copy Link, Share; Root/Lemma senses, Strong's, lexicon, Easton, Smith, ISBE, ancient, Root picture; Fruit tags after note/actions; untraced and Doctrine check-in last roads; Garden Seed to Fruiting; Guide seeds/chips/headings/keyboard/Reading; Search scope; chapter Save before Export; trail finish; Journal chips. Scripture/source text untouched. Cache v309. */
 /* Quick reference steps v308 (Joshua screenshot Dec 26, 2026 ~2:22 AM: reorder as a natural process, like steps): 1 Pills and Points, 2 Listen & Search, 3 Opening a word, 4 Root, 5 Related verses, 6 Save & note, 7 Study & Settings. Find/hear first, then dig, save, and keep growing. Cache v308. */
 /* Word Walks reorder v307 (Joshua screenshot Dec 26, 2026 ~2:20 AM: reorder): Kid, Guided, Reference, Replay — best first to least, fixed order every time; current mode still stands clear with Start, filled primary pill, and current mode in its status line. Cache v307. */
@@ -9310,12 +9311,14 @@ function topKeywords(book, ch) {
   });
   return Object.entries(freq).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([id]) => byId[id]).filter(Boolean);
 }
-function keywordChips(entries) {
+function keywordChips(entries, showLabel) {
   const chips = document.createElement("div");
   chips.className = "chips";
-  const kwLabel = document.createElement("strong");
-  kwLabel.textContent = "Keywords:";
-  chips.appendChild(kwLabel);
+  if (showLabel !== false) {
+    const kwLabel = document.createElement("strong");
+    kwLabel.textContent = "Keywords:";
+    chips.appendChild(kwLabel);
+  }
   entries.forEach(e => {
     const b = document.createElement("button");
     b.type = "button"; b.className = "chip deep-word";
@@ -9356,6 +9359,7 @@ function labeledPara(label, text) {
    chapter (traced layer arriving, study marks) never fold it
    back under the reader. */
 let overviewChapterKey = null;
+let overviewSection = "setting";
 function setOverviewOpen(open) {
   els.overviewToggle.setAttribute("aria-expanded", open ? "true" : "false");
   els.overviewToggle.textContent = open
@@ -9369,50 +9373,149 @@ function setOverviewOpen(open) {
 els.overviewToggle.addEventListener("click", () => {
   setOverviewOpen(els.overviewToggle.getAttribute("aria-expanded") !== "true");
 });
+/* Overview pills v310 (Joshua Dec 26, 2026 ~2:45 AM:
+   "overview need a pill for culture"): Setting, Author,
+   Culture, Watch, Keywords stand as pills in natural
+   process order; one points panel below, best point
+   first, so the card stops stacking walls. Culture
+   audit: 62 hand chapter contexts carry a chapter
+   culture note; the other 1,127 chapters show the
+   book-level culture line, labeled as book background
+   in the points — never dressed as chapter-specific.
+   Culture pill opens a culture review popup (Joshua
+   ~2:46 AM): points, sources labeled by scope.
+   Culture stands across all 66 books wherever data
+   is known (Joshua ~2:47 AM); unknown is labeled,
+   never guessed. */
 function renderContext() {
   const meta = BOOKMETA[bookIdx];
   const key = meta.name + ":" + chapter;
   if (key !== overviewChapterKey) {
     overviewChapterKey = key;
+    overviewSection = "setting";
     setOverviewOpen(false);
   }
+  const hand = meta.name === "Genesis"
+    ? CONTEXTS[chapter - 1]
+    : CONTEXTS_EXPANDED[meta.name + ":" + chapter];
   els.contextCard.innerHTML = "";
-  if (meta.name === "Genesis" && CONTEXTS[chapter - 1]) {
-    const ctx = CONTEXTS[chapter - 1];
-    const label = document.createElement("span");
-    label.className = "label"; label.textContent = ctx.label;
-    const h = document.createElement("h2");
-    h.textContent = "Genesis " + chapter + " — " + ctx.title;
-    els.contextCard.append(label, h,
-      labeledPara("Setting:", ctx.setting),
-      labeledPara("Culture note:", ctx.culture));
-    const entries = ctx.keywords.map(id => byId[id]).filter(Boolean);
-    if (entries.length) els.contextCard.appendChild(keywordChips(entries));
-    return;
-  }
-  const handCtx = CONTEXTS_EXPANDED[meta.name + ":" + chapter];
-  if (handCtx) {
-    const label = document.createElement("span");
-    label.className = "label"; label.textContent = handCtx.label;
-    const h = document.createElement("h2");
-    h.textContent = meta.name + " " + chapter + " — " + handCtx.title;
-    els.contextCard.append(label, h,
-      labeledPara("Setting:", handCtx.setting),
-      labeledPara("Culture note:", handCtx.culture));
-    const entries = handCtx.keywords.map(id => byId[id]).filter(Boolean);
-    if (entries.length) els.contextCard.appendChild(keywordChips(entries));
-    return;
-  }
   const label = document.createElement("span");
-  label.className = "label"; label.textContent = "Overview";
+  label.className = "label";
+  label.textContent = hand ? hand.label : "Overview";
   const h = document.createElement("h2");
-  h.textContent = meta.name + " " + chapter + " — " + meta.group;
-  els.contextCard.append(label, h,
-    labeledPara("Setting:", meta.setting),
-    labeledPara("Author:", meta.author),
-    labeledPara("Watch:", meta.watch));
-  const entries = topKeywords(meta, chapter);
-  if (entries.length) els.contextCard.appendChild(keywordChips(entries));
+  h.textContent = meta.name + " " + chapter + " — " +
+    (hand ? hand.title : meta.group);
+  const entries = hand
+    ? hand.keywords.map(id => byId[id]).filter(Boolean)
+    : topKeywords(meta, chapter);
+  const sections = [
+    { key: "setting", name: "Setting",
+      points: [hand ? hand.setting : meta.setting,
+        hand ? "Chapter setting, hand-written for this chapter."
+             : "Book setting — the same background stands for every chapter of " + meta.name + "."] },
+    { key: "author", name: "Author",
+      points: [meta.author,
+        "Book author line, not only this chapter. Traditional means the text itself does not name its author."] },
+    { key: "culture", name: "Culture",
+      points: [hand ? hand.culture : meta.culture,
+        hand ? "Chapter culture note, hand-written for this chapter."
+             : "Book culture — background for " + meta.name + " as a whole, not a note on this chapter alone."] },
+    { key: "watch", name: "Watch",
+      points: [meta.watch,
+        "Book watch line — a thread to follow through " + meta.name + "."] },
+    { key: "keywords", name: "Keywords", entries }
+  ];
+  if (!sections.some(sec => sec.key === overviewSection)) {
+    overviewSection = "setting";
+  }
+  const pillRow = document.createElement("div");
+  pillRow.className = "chips overview-pills";
+  pillRow.setAttribute("role", "group");
+  pillRow.setAttribute("aria-label",
+    "Overview sections in order: Setting, Author, Culture, Watch, Keywords");
+  const panel = document.createElement("div");
+  panel.className = "overview-panel";
+  panel.setAttribute("aria-live", "polite");
+  function paintPanel() {
+    panel.innerHTML = "";
+    const sec = sections.find(x => x.key === overviewSection);
+    pillRow.querySelectorAll(".overview-pill").forEach(btn => {
+      const on = btn.dataset.section === overviewSection;
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+      btn.classList.toggle("overview-pill-on", on);
+      btn.textContent = (on ? "✓ " : "") + btn.dataset.name;
+    });
+    if (sec.key === "keywords") {
+      if (sec.entries.length) {
+        panel.appendChild(keywordChips(sec.entries, false));
+        const note = document.createElement("p");
+        note.className = "overview-scope";
+        note.textContent = hand
+          ? "Hand-picked key words for this chapter. Tap one to dive."
+          : "Key words counted from this chapter's traced words. Tap one to dive.";
+        panel.appendChild(note);
+      } else {
+        panel.appendChild(labeledPara("Keywords:",
+          "Key words load with the traced layer. Reading still works meanwhile."));
+      }
+      return;
+    }
+    panel.appendChild(labeledPara(sec.name + ":", sec.points[0]));
+    const scope = document.createElement("p");
+    scope.className = "overview-scope";
+    scope.textContent = sec.points[1];
+    panel.appendChild(scope);
+  }
+  function openCultureReview(btn) {
+    const body = document.createElement("div");
+    body.className = "culture-review";
+    const points = [];
+    if (hand) {
+      bulletSentences(hand.culture).forEach(point =>
+        points.push("Known — chapter culture: " + point));
+      bulletSentences(meta.culture).forEach(point =>
+        points.push("Known — book culture: " + point));
+      points.push("Source: Radar original starter summaries — " +
+        "chapter note hand-written for " + meta.name + " " +
+        chapter + "; book line covers " + meta.name +
+        " as a whole.");
+    } else {
+      bulletSentences(meta.culture).forEach(point =>
+        points.push("Known — book culture: " + point));
+      points.push("Source: Radar original starter summary — " +
+        "book-level background for " + meta.name +
+        " as a whole.");
+      points.push("Limit: no hand chapter culture note stands " +
+        "for " + meta.name + " " + chapter +
+        " yet, so nothing here is dressed as chapter-specific.");
+    }
+    points.push("Unknown: exact dates, authorship debates, " +
+      "and customs not named in the text are not guessed here.");
+    points.push("Background only — not Scripture. " +
+      "The BSB text in Read stands exact.");
+    body.appendChild(makeBulletList(points, "culture-review-points"));
+    openSeedPopup(btn, body,
+      "Culture review — " + meta.name + " " + chapter);
+  }
+  sections.forEach(sec => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "chip overview-pill";
+    btn.dataset.section = sec.key;
+    btn.dataset.name = sec.name;
+    btn.textContent = sec.name;
+    btn.setAttribute("aria-label", sec.key === "culture"
+      ? "Overview: Culture — opens the culture review popup"
+      : "Overview: " + sec.name);
+    btn.addEventListener("click", () => {
+      overviewSection = sec.key;
+      paintPanel();
+      if (sec.key === "culture") openCultureReview(btn);
+    });
+    pillRow.appendChild(btn);
+  });
+  els.contextCard.append(label, h, pillRow, panel);
+  paintPanel();
 }
 
 /* ---------- reader ---------- */
@@ -26300,7 +26403,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v309";
+const OFFLINE_CACHE = "radar-reference-completion-v310";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
