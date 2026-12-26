@@ -72,9 +72,14 @@
   kept; prefix/suffix slashes removed; Psalm titles
   folded into verse 1; 3 John 1:15, Revelation 12:18,
   and 2 Corinthians 13:13-14 remapped to BSB verse
-  numbering; 14 empty placeholder rows dropped.
-  443,254 tagged words in 31,061 of 31,102 BSB
-  verses. Morphology code meanings follow STEPBible
+  numbering; Acts 19:41 carried from the source's
+  parenthetical reference Act.19.41(19.40) (BSB
+  numbering 19:41, Nestle-Aland 19:40);
+  14 empty placeholder rows dropped.
+  443,260 tagged words in 31,062 of 31,102 BSB
+  verses; the other 40 are the bracketed
+  Mark 16:9-20 and John 7:53-8:11 (24) and
+  16 verses where the BSB prints no text. Morphology code meanings follow STEPBible
   TEHMC/TEGMC expansions (CC BY 4.0).
 - **Plain sense summaries:** original plain-English wording
   written for this app, generated from the Strong's gloss and
@@ -159,16 +164,16 @@
 - **Reference lexicons (v70):** Gesenius' Hebrew Lexicon, Wilhelm
   Gesenius, English translation by Samuel Prideaux Tregelles
   (1847), public domain; short extracts via the Real Bible
-  Translation Project (realbible.tech), CC BY 4.0. 2,035
+  Translation Project (realbible.tech), CC BY 4.0. 2,406
   high-traffic extracts checked against BDB (1906), traced
   Plain sense, and cited verses in exact BSB, labeled
-  checked in the app (363 corrected across checking batches,
-  343 standing in the corrected-label set: homograph
+  checked in the app (443 corrected across checking batches,
+  423 standing in the corrected-label set: homograph
   leads trimmed or Hebrew reference numbering aligned to
-  the BSB; 119 wrong-core/borderline extracts pulled across
-  checking batches); the remaining 3,587 labeled unchecked.
-  5,622 extracts stand in all; Hebrew numbers without one
-  (2,891 of 8,513) show no Gesenius pill — the extracts are
+  the BSB; 148 wrong-core/borderline extracts pulled across
+  checking batches); the remaining 3,187 labeled unchecked.
+  5,593 extracts stand in all; Hebrew numbers without one
+  (2,920 of 8,513) show no Gesenius pill — the extracts are
   a subset, never claimed complete. Thayer's Greek-English Lexicon, Joseph
   Henry Thayer (1889), public domain; Every Promise edition,
   CC0. Full articles, no cap (v255), keyed by Strong's number:

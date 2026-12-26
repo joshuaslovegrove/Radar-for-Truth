@@ -80,10 +80,12 @@ with it will anchor them. Especially in this modern world.
   script, transliteration, STEPBible gloss, Strong's
   number, and grammar code decoded in plain English;
   tap a card and the panel jumps to that word. STEPBible
-  TAHOT/TAGNT (CC BY 4.0), 443,254 tagged words in
-  31,061 of 31,102 BSB verses; Mark 16:9-20 and
-  John 7:53-8:11 stand labeled untagged (no tags in the
-  Nestle-Aland reading), never guessed. Kid and Guided
+  TAHOT/TAGNT (CC BY 4.0), 443,260 tagged words in
+  31,062 of 31,102 BSB verses; the other 40 are
+  Mark 16:9-20 and John 7:53-8:11 (24, labeled
+  untagged — no tags in the Nestle-Aland reading)
+  and 16 verses where the BSB prints no text,
+  never guessed. Kid and Guided
   never load the shards
 - @ scripture-reference chips that tap straight to the verse
 - Reading plans: 90 / 180 / 1-year / 2-year.
@@ -3399,8 +3401,8 @@ recomputes the bundle checksum published below,
 checks the Download All manifest (199 files, every
 one present on disk), counts the traced entries
 (4,520 OT / 2,631 NT), recounts the morphology
-shards (443,254 tagged words, 31,061 tagged
-verses, 41 untagged), pins the partial-material
+shards (443,260 tagged words, 31,062 tagged
+verses, 40 untagged), pins the partial-material
 counts (Gesenius, Thayer, Strong's, senses,
 Septuagint links, Easton/Smith, ISBE, JFB, Henry,
 Treasury, verse-match) against the shards, pins
@@ -3939,9 +3941,9 @@ via OpenBible.info are CC BY 4.0. Full list in
     titles fold into verse 1. 443,254 tagged words
     (305,634 OT + 137,620 NT) in 31,061 of 31,102 BSB
     verses; untagged 41 = Mark 16:9-20 + John
-    7:53-8:11 (25 verses, labeled untagged in the
-    ribbon) and 16 verses where the BSB prints no
-    text. 2 Cor 13:14 is tagged under BSB numbering
+    7:53-8:11 (24 verses, labeled untagged in the
+    ribbon), 16 verses where the BSB prints no
+    text, and Acts 19:41 (tagged v265). 2 Cor 13:14 is tagged under BSB numbering
     from the source's bracket reference (lemma index
     numbering unchanged, folds into 13:13 there).
     Ribbon pill in the Reference panel for traced and
@@ -3988,3 +3990,30 @@ via OpenBible.info are CC BY 4.0. Full list in
     true for diggable cards; failed shard load
     retries on reopen. Download All 199 files,
     about 61 MB.
+
+170cf. Reference completion batch 14 v265 (Dec 25, 2026;
+    Joshua, 11:22 PM: next): Gesenius checking
+    batch 15, larger — next 400 highest-occurrence
+    unchecked checked against BDB senses, Strong's
+    definition, and lemma glosses; 371 stand checked
+    (2,406 total), 80 corrected trims (exact
+    substrings, homograph leads/tails removed), 29
+    wrong-core pulled (H2334 H3573 H3810 H5711 H6649 H7496 H7956 H8202 H356 H583 H1482 H1756 H3061 H3654 H6389 H6834 H7410 H7469 H8048 H8450 H345 H740 H1189 H2651 H3226 H3278 H4132 H4807 H5651);
+    3,187 remain unchecked, labeled; next H6144.
+    5,593 extracts stand in all. Acts 19:41 tagged:
+    STEPBible TAGNT carries the verse as
+    Act.19.41(19.40) (BSB numbering 19:41,
+    Nestle-Aland 19:40), all six rows in the
+    Nestle-Aland reading — the ribbon builder had
+    dropped the parenthetical reference while the
+    lemma index kept it; restored from the source
+    rows, nothing guessed. Morphology now 443,260
+    tagged words (305,634 OT + 137,626 NT) in
+    31,062 of 31,102 BSB verses; 40 untagged =
+    24 bracketed Mark 16:9-20 + John 7:53-8:11 +
+    16 blank-BSB verses. Partials audit: every
+    headline count recounts exact from the shards;
+    stale 25-verses bracketed split corrected to
+    24, untagged breakdown stated in Sources and
+    ATTRIBUTION, some-some typo fixed. Download
+    All 199 files, about 61 MB.
