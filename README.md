@@ -135,13 +135,13 @@ Library live in the household version.
 2. Deeper: traced roots, name meanings, thread forward — done
    (Dec 23, 2026): 831 traced entries (489 roots, 342 names) under
    Genesis (that day's count; the Bible-wide traced layer now
-   stands at 3,956 OT and 2,120 NT entries, v259); with the Bible-wide traced layer (piece 3) measured
+   stands at 4,308 OT and 2,218 NT entries, v260); with the Bible-wide traced layer (piece 3) measured
    coverage is 84.1% of Genesis content words carrying a deep dive,
    the rest labeled not yet traced
 3. All 66 books + search + @ references — done (Dec 23, 2026):
    66 books / 1,189 chapters / 31,102 verses exact BSB, loaded book
    by book; traced layer Bible-wide (Hebrew roots OT, Greek roots NT,
-   name meanings) covering 79.5% of Old Testament and 79.9% of
+   name meanings) covering 79.6% of Old Testament and 80.1% of
    New Testament content words, the rest labeled not yet traced;
    word/phrase search
    with first mention starred, reference search, @ reference chips.
@@ -270,7 +270,9 @@ Library live in the household version.
    links): 8,535 Hebrew + 5,352 Greek Strong's numbers,
    Septuagint links on 2,967 Greek words (after the v80
    prune: tappable on 2,952, text-only on 40 more (v255)), five lazy
-   shards (~1 MB total) caching once opened
+   shards (~1 MB total) caching once opened (now 13,542
+   of 13,892 lemma numbers after the v80 prune; 350 have
+   no senses entry and show a labeled absence row, v260)
 10. Starter expanded v19 (Dec 24, 2026, Joshua's spec:
     "Expand Hand-Traced Starter Layers Beyond Genesis to
     rest of bible where it is appropriate"): 105 hand-written
@@ -3747,6 +3749,30 @@ via OpenBible.info are CC BY 4.0. Full list in
     Partials audit: stale Gesenius/Thayer counts in
     ATTRIBUTION corrected. Download All 133 files,
     about 48 MB.
+170by. Reference completion batch 9 v260 (Dec 25, 2026;
+    Joshua, 10:33 PM: next): Gesenius checking batch 10,
+    larger — next 200 highest-occurrence unchecked,
+    154 stand checked (904 total), 36 corrected trims,
+    10 wrong-core pulled (H4256 H4501 H238 H5654 H8384
+    H8084 H1580 H6239 H3618 H8227); 4,787 remain
+    unchecked, labeled; next H6643. Not-yet U1b
+    hapax-name pool built out under the named gate
+    (share 100 is 1/1 evidence, labeled as such):
+    352 OT + 98 NT new entries + 2 M1 form patches;
+    traced layer 4,308 OT / 2,218 NT; coverage
+    Genesis 84.1%, OT 79.6%, NT 80.1%.
+    Thayer/Strong's absence labeled at point of use:
+    18 covered-under-base Thayer numbers keep a real
+    pill naming the base and opening that article;
+    70 STEPBible extended numbers show dashed static
+    absence rows in the Strong's and Thayer slots;
+    senses absence row stands; load failure named,
+    never read as absence; Expand all now opens
+    Strong's too. Partials audit: absence copy made
+    true, Gesenius subset sized (5,691 extracts,
+    2,822 Hebrew numbers without one), Thayer 18+70
+    named, Henry/ISBE caps "about". Download All 133
+    files, about 48 MB.
 170bx. Reference completion batch 8 v259 (Dec 25, 2026;
     Joshua, 10:23 PM: next): Gesenius checking batch 9,
     larger — next 160 highest-occurrence unchecked,

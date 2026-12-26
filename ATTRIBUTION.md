@@ -125,39 +125,45 @@
   reachable numbers. Greek XML edition by Ulrik Petersen
   v1.4 (2007), public domain — 5,309 of 5,379 reachable
   numbers; 70 STEPBible extended numbers (G6000s and kin)
-  have no Strong's entry and show honest absence.
+  have no Strong's entry; the Reference panel says so where the pill would stand.
 - **Reference lexicons (v70):** Gesenius' Hebrew Lexicon, Wilhelm
   Gesenius, English translation by Samuel Prideaux Tregelles
   (1847), public domain; short extracts via the Real Bible
-  Translation Project (realbible.tech), CC BY 4.0. 714
+  Translation Project (realbible.tech), CC BY 4.0. 904
   high-traffic extracts checked against BDB (1906), traced
   Plain sense, and cited verses in exact BSB, labeled
-  checked in the app (129 corrected across checking batches,
-  109 standing in the corrected-label set: homograph
+  checked in the app (165 corrected across checking batches,
+  145 standing in the corrected-label set: homograph
   leads trimmed or Hebrew reference numbering aligned to
-  the BSB; 40 wrong-core/borderline extracts pulled across
-  checking batches); the remaining 4,987 labeled unchecked. Thayer's Greek-English Lexicon, Joseph
+  the BSB; 50 wrong-core/borderline extracts pulled across
+  checking batches); the remaining 4,787 labeled unchecked.
+  5,691 extracts stand in all; Hebrew numbers without one
+  (2,822 of 8,513) show no Gesenius pill — the extracts are
+  a subset, never claimed complete. Thayer's Greek-English Lexicon, Joseph
   Henry Thayer (1889), public domain; Every Promise edition,
   CC0. Full articles, no cap (v255), keyed by Strong's number:
   5,292 entries stand; 13 entries restored v255 from a
   print transcription, 9 more restored v256 verified
-  against print plus G2909 under its true key; 18 Strong's-G
-  numbers have no separate Thayer article (covered under
-  base article) — honest absence.
+  against print plus G2909 under its true key; 18 classic
+  numbers have no separate Thayer article (the form is
+  treated inside a base article, named in the app, and the
+  pill opens that article); the 70 STEPBible extended
+  numbers have no Thayer article at all, and the panel
+  says so where the pill would stand (v260).
 - **Commentary (v70):** Jamieson-Fausset-Brown, *Commentary
   Critical and Explanatory on the Whole Bible* (1871), public
   domain; Matthew Henry, *Complete Commentary* (1706–1721),
   public domain. Digitized via CrossWire SWORD modules from
   CCEL texts. JFB shown as labeled full commentary notes (16,834,
   cap removed v255); Henry shown as labeled commentary
-  excerpts (cap 1,200 chars — full text would add about
+  excerpts (about 1,200 chars — full text would add about
   31 MB, so the excerpt limit stands and is named),
   never Scripture. Henry's Concise Commentary was not used: the
   abridgement's public-domain status could not be verified.
 - **ISBE (v70):** *International Standard Bible Encyclopedia*,
   original edition edited by James Orr (1915), public domain,
   via CrossWire SWORD. Subset of headwords only (3,992
-  dive/lemma-reachable headwords, openings cap 600
+  dive/lemma-reachable headwords, openings about 600
   chars, reserve added v254; 10 empty source entries
   excluded), labeled dated scholarship. The 1979–1995 revised
   edition is copyrighted and was not used.

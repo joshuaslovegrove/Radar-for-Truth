@@ -5033,3 +5033,12 @@ body.trail-focus .deep-link-hint{min-height:132px}
    dock transition rests on Trail visits. */
 .kid-read-story.kid-story-reserved{min-height:64px}
 body.trail-return-on .trail-return-dock{transition:none}
+
+/* Absence pills v260: dashed, static, words carry
+   the honesty — shape + text, never color alone. */
+.heavy-slot .absence-row,.senses-slot .absence-row{margin-top:14px}
+.seed-pill-absence{
+  cursor:default; border-style:dashed;
+  background:transparent; font-weight:normal;
+}
+.seed-pill-absence .seed-pill-label{line-height:1.45}
