@@ -1,3 +1,4 @@
+/* v312 Guide chase fix: core files stale-while-revalidate (network-first list was dead code, cache-first stranded updates); reload guard time-boxed in app.js; Adventure label 66 books 484 milestones. Download All 217 files, about 92 MB. */
 /* v311 Guide popup process: every Guide pill (Read, Settings, Study, Search, Journal) opens popup in place, process points, choices in order, Open full Guide last. Download All 217 files, about 92 MB. */
 /* v310 Overview Culture pill: Setting Author Culture Watch Keywords pills, Culture review popup points sources labeled; 62 chapter culture notes + 1,127 book-level labeled. Download All 217 files, about 92 MB. */
 /* v309 Natural-process popup standard: Branch, verse pill, Root/Lemma, Fruit, untraced, Doctrine, Garden, Guide, Search, chapter note, trail finish, Journal chips in reader process order. Download All 217 files, about 92 MB. */
@@ -762,7 +763,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v311";
+const CACHE = "radar-reference-completion-v312";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
@@ -820,6 +821,33 @@ self.addEventListener("fetch", e => {
           });
         if (hit) { e.waitUntil(refresh.catch(() => {})); return hit; }
         return refresh.catch(() => caches.match("index.html"));
+      })
+    );
+    return;
+  }
+  /* v312: core files stale-while-revalidate. The
+     NETWORK_FIRST list above was dead code — fetch
+     was cache-first for everything, so a new build
+     only landed when the worker itself updated.
+     Serve cache instantly (no Trail-switch storm),
+     revalidate behind it, next load is fresh. */
+  if (isNetworkFirst(url)) {
+    e.respondWith(
+      caches.match(e.request).then(hit => {
+        const refresh = fetch(e.request.url,
+          { cache: "no-cache" }).then(res => {
+            if (res.ok) {
+              const copy = res.clone();
+              caches.open(CACHE).then(c =>
+                c.put(e.request, copy));
+            }
+            return res;
+          });
+        if (hit) {
+          e.waitUntil(refresh.catch(() => {}));
+          return hit;
+        }
+        return refresh;
       })
     );
     return;

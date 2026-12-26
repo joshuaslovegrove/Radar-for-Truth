@@ -1,3 +1,4 @@
+/* Guide chase fix v312 (Joshua screenshot Dec 26, 2026 ~2:58 AM: Guide sent me here, full Guide): v311 popup code was right, phone still ran old build. Cause: one-reload-per-session guard stranded later updates in a long session; core files cache-first despite network-first list. Fix: reload guard is time-boxed, core files stale-while-revalidate in sw.js, Adventure label 66 books 484 milestones. Cache v312. */
 /* Guide popup process v311 (Joshua screenshot Dec 26, 2026 ~2:54 AM: Guide here doesn't give popup): every Guide pill — Read, Settings, Study, Search, Journal — opens a centered popup in place, process points best first, choice pills in natural order, one nested level, Open full Guide last; Close returns exact to the pill. Cache v311. */
 /* Overview Culture pill v310 (Joshua Dec 26, 2026 ~2:45-2:46 AM): Setting, Author, Culture, Watch, Keywords pills in process order, one points panel; Culture opens review popup, points with sources labeled by scope. Culture audit: 62 hand chapter notes, 1,127 chapters book-level background labeled, all 66 books carry a culture line. Cache v310. */
 /* Natural-process popup standard v309 (Joshua Dec 26, 2026: reorder as a natural process, like steps — R1-R12 audit): Branch See it, Thread forward, Echoes & related, OT-NT, Treasury, Commentary, credit/CLEAR, See every verse; verse pill Listen, Word-by-word, Bookmark, Note, Copy, Copy roots, Copy Link, Share; Root/Lemma senses, Strong's, lexicon, Easton, Smith, ISBE, ancient, Root picture; Fruit tags after note/actions; untraced and Doctrine check-in last roads; Garden Seed to Fruiting; Guide seeds/chips/headings/keyboard/Reading; Search scope; chapter Save before Export; trail finish; Journal chips. Scripture/source text untouched. Cache v309. */
@@ -6697,9 +6698,9 @@ function buildStudyPopupBody(seed) {
       "Adventure Bible Trail — the game");
     game.appendChild(studyPopupChoice(
       "▲ Play Adventure Bible Trail",
-      "Genesis, milestone by milestone. Grace with " +
+      "Whole Bible, milestone by milestone. Grace with " +
         "setbacks, no game over. Opens in a new tab.",
-      "Genesis game · new tab",
+      "66 books · 484 milestones · new tab",
       () => window.open(
         "https://joshuaslovegrove.github.io/" +
         "Adventure-Bible-Trail-/", "_blank", "noopener"),
@@ -26551,7 +26552,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v311";
+const OFFLINE_CACHE = "radar-reference-completion-v312";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
@@ -28182,11 +28183,21 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
   /* Force an update check every load and reload once when a new
      worker takes over, so a stale cached build cannot strand the
      reader on an old picker. Guarded against reload loops. */
-  let reloadedForUpdate = false;
-  try { reloadedForUpdate = sessionStorage.getItem("radar.swReloaded") === "1"; } catch (e) {}
+  /* v312: guard is time-boxed, not once-per-session.
+     Rapid releases in one long session stranded the
+     reader on the old build (Guide chase, Dec 26
+     2026 ~2:58 AM): first update set the flag, every
+     later update was silently ignored. Now only a
+     reload inside the last minute is suppressed —
+     loop-safe, later updates still land. */
+  let lastUpdateReload = 0;
+  try { lastUpdateReload = Number(
+    sessionStorage.getItem("radar.swReloadedAt")) || 0;
+  } catch (e) {}
   navigator.serviceWorker.addEventListener("controllerchange", () => {
-    if (reloadedForUpdate) return;
-    try { sessionStorage.setItem("radar.swReloaded", "1"); } catch (e) {}
+    if (Date.now() - lastUpdateReload < 60000) return;
+    try { sessionStorage.setItem("radar.swReloadedAt",
+      String(Date.now())); } catch (e) {}
     /* Complaint preemption v94 (Joshua, Dec 24 2026,
        2:13 PM): an update used to reload the page on the
        spot — mid-dive, mid-note, mid-listen it read as

@@ -5142,3 +5142,32 @@ via OpenBible.info are CC BY 4.0. Full list in
     Stale Sources seed label corrected
     v305 to v311. Download All unchanged,
     217 files, about 92 MB. Cache v311.
+
+212ck. Guide chase fix v312
+    (Dec 26, 2026; Joshua screenshot Search
+    ~2:58 AM: Guide sent me here, full Guide
+    with Back / Search header).
+    Diagnosis, points:
+    - v311 Guide popup code was right; his
+      phone still ran the old build, where
+      Guide pills jumped to the full Guide
+    - Cause one: update reload guard was
+      once-per-session; in a long session of
+      rapid releases the first update set the
+      flag and every later update was
+      silently ignored
+    - Cause two: core files were cache-first
+      in the fetch handler; the network-first
+      list was dead code, so a new build only
+      landed when the worker itself updated
+    Fix:
+    - Reload guard time-boxed to one minute:
+      loop-safe, later updates still land
+    - Core files stale-while-revalidate:
+      cache serves instantly, revalidation
+      runs behind it, next load is fresh
+    - Adventure Bible Trail label corrected:
+      Genesis game was stale; now 66 books,
+      484 milestones, grace, no game over
+    Download All unchanged, 217 files, about
+    92 MB. Cache v312.
