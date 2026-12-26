@@ -1,0 +1,20 @@
+name: Question
+description: Ask how something works in Radar for Truth
+title: "[Question] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Ask away. Plain words are fine.
+        Please never post your journal, backup file, or private details — requests here are public.
+  - type: textarea
+    id: question
+    attributes:
+      label: Your question
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Where in the app?
+      description: "Verse or word (example: John 3:16, or the word devotion)"

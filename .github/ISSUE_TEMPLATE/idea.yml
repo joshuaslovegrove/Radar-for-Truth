@@ -1,0 +1,26 @@
+name: Idea / request
+description: Ask for a change or a new feature in Radar for Truth
+title: "[Idea] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for asking. Plain words are fine.
+        Please never post your journal, backup file, or private details — requests here are public.
+  - type: textarea
+    id: wish
+    attributes:
+      label: What do you wish for?
+      description: What would it help you do?
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Where in the app?
+      description: "Verse or word (example: John 3:16, or the word devotion)"
+  - type: input
+    id: device
+    attributes:
+      label: Phone or computer?
+      placeholder: "Example: Android phone, iPhone, Windows computer"

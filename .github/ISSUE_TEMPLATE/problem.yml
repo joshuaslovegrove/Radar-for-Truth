@@ -1,0 +1,30 @@
+name: Problem / something broke
+description: Report something not working in Radar for Truth
+title: "[Problem] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Sorry it broke. Plain words are fine.
+        Please never post your journal, backup file, or private details — requests here are public.
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened?
+      description: What did you tap, and what did you expect instead?
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Where in the app?
+      description: "Verse or word (example: John 3:16, or the word devotion)"
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Phone or computer?
+      placeholder: "Example: Android phone, iPhone, Windows computer"
+    validations:
+      required: true

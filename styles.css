@@ -5377,3 +5377,6 @@ html[data-easy="on"] .install-whisper .btn,
 html[data-easy="on"] .install-native-btn,
 html[data-easy="on"] .guide-install-btn{min-height:60px}
 body.trail-focus .install-whisper{display:none}
+/* Request roads v319 */
+.request-starter{width:100%;box-sizing:border-box;font:inherit;padding:12px;border-radius:14px;border:1px solid var(--border,#888);background:transparent;color:inherit}
+.request-link{display:flex;align-items:center;justify-content:center;text-decoration:none;margin-top:10px;min-height:52px}

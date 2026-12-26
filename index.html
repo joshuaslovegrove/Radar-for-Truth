@@ -121,11 +121,12 @@ if(q.get('mode')==='kid')document.body.classList.add('trail-focus');}}catch(e){}
         <button id="settingsListenSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Listen</strong><span id="settingsListenStatus">Normal speed</span></button>
         <button id="settingsBackupSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Backup</strong><span id="settingsBackupStatus">Never backed up</span></button>
         <button id="settingsOfflineSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Offline</strong><span id="settingsOfflineStatus">Offline: checking…</span></button>
-        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v318 · licenses</span></button>
+        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v319 · licenses</span></button>
         <button id="howtoBtn" class="settings-seed-pill settings-guide-seed" type="button"
           data-guide-context="settings" aria-haspopup="dialog"
           aria-expanded="false" aria-controls="seedPopup"
           aria-label="Guide — modes and guided walks, opens popup"><strong>Guide</strong><span>Pills and Points · walks</span></button>
+        <button id="settingsRequestSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Make a request</strong><span>Ideas · problems · questions</span></button>
       </div>
       <div id="aaSettingsOffline" class="settings-popup-bodies">
       <div id="settingsReadingBody" class="settings-popup-body hidden">
@@ -273,9 +274,25 @@ if(q.get('mode')==='kid')document.body.classList.add('trail-focus');}}catch(e){}
           same storage, nothing copied.</p>
       </details>
       </div>
+      <div id="settingsRequestBody" class="settings-popup-body hidden">
+        <p class="study-popup-intro">Ask for a change, report a problem, or ask a question. Two roads — pick either.</p>
+        <p class="note"><strong>1 · No account:</strong> copy the starter below, fill it in, and paste it where Joshua shared Radar — a Facebook comment or message, a text, or an email.</p>
+        <p class="note"><strong>2 · GitHub:</strong> open a request form. GitHub asks for a free account first; the form walks you through it. Requests there are public.</p>
+        <p class="note">Say the verse or word, your phone, and what happened or what you wish for. Please never post your journal, backup file, or private details.</p>
+        <label class="aa-label" for="requestStarter">Request starter — copy and fill in</label>
+        <textarea id="requestStarter" class="request-starter" rows="7" readonly>Radar for Truth request
+Kind: idea / problem / question
+Verse or word:
+Phone or computer:
+What happened, or what I wish for:</textarea>
+        <button id="requestCopyBtn" class="btn primary aa-full" type="button">Copy request starter</button>
+        <p class="note" id="requestCopyStatus" role="status"></p>
+        <a class="btn aa-full request-link" href="https://github.com/joshuaslovegrove/Radar-for-Truth/issues/new/choose" target="_blank" rel="noopener">Open Radar request forms on GitHub</a>
+        <a class="btn aa-full request-link" href="https://github.com/joshuaslovegrove/Adventure-Bible-Trail-/issues/new/choose" target="_blank" rel="noopener">Adventure Bible Trail requests</a>
+      </div>
       <div id="settingsSourcesBody" class="settings-popup-body hidden">
         <p class="study-popup-intro">Where every word and source comes from.</p>
-        <p class="aa-version">Radar for Truth — v318</p>
+        <p class="aa-version">Radar for Truth — v319</p>
         <div class="study-popup-choices">
           <button id="bsbCountsChoice" class="study-popup-choice"
             type="button" aria-haspopup="dialog"
@@ -1343,6 +1360,7 @@ if(q.get('mode')==='kid')document.body.classList.add('trail-focus');}}catch(e){}
           <button class="btn guide-chip" type="button" data-guide-anchor="guide-backup">Backup</button>
           <button class="btn guide-chip" type="button" data-guide-anchor="guide-offline">Offline</button>
           <button class="btn guide-chip" type="button" data-guide-anchor="guide-install">Install app</button>
+          <button class="btn guide-chip" type="button" data-guide-anchor="guide-request">Make a request</button>
         </div>
       </div>
       <div id="guideSearchResults" class="guide-search-results hidden" role="group" aria-label="Matching Guide answers"></div>
@@ -1350,7 +1368,7 @@ if(q.get('mode')==='kid')document.body.classList.add('trail-focus');}}catch(e){}
         <button id="guideQuickSeed" class="settings-seed-pill guide-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Quick reference</strong><span>7 steps in order</span></button>
         <button id="guideReadingSeed" class="settings-seed-pill guide-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Reading</strong><span>4 questions</span></button>
         <button id="guideDivesSeed" class="settings-seed-pill guide-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Word Dives &amp; Garden</strong><span>8 questions</span></button>
-        <button id="guideOfflineSeed" class="settings-seed-pill guide-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Backups &amp; Offline</strong><span>4 questions</span></button>
+        <button id="guideOfflineSeed" class="settings-seed-pill guide-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Backups &amp; Offline</strong><span>5 questions · requests</span></button>
         <button id="guideShortcutsSeed" class="settings-seed-pill guide-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Keyboard shortcuts</strong><span>Keys that help</span></button>
       </div>
       <div class="guide-popup-bodies">
@@ -1732,6 +1750,20 @@ if(q.get('mode')==='kid')document.body.classList.add('trail-focus');}}catch(e){}
           show how to open Radar in Chrome or Safari first.</p>
         <button class="btn primary install-open guide-install-btn" type="button"
           aria-haspopup="dialog" aria-controls="seedPopup" aria-expanded="false">⬇ Install Radar on this device</button>
+      </details>
+      <details class="faq-details">
+        <summary id="guide-request">How do I make a request or report a problem?</summary>
+        <p class="note"><strong>No account:</strong> tap
+          <strong>Settings → Make a request</strong>, copy the
+          starter, fill it in, and paste it where Joshua shared
+          Radar — Facebook, a text, or an email.
+          <strong>GitHub:</strong> the same screen links to
+          request forms for ideas, problems, and questions;
+          GitHub asks for a free account, and requests there
+          are public. Say the verse or word, your phone, and
+          what happened. Never post your journal, backup file,
+          or private details.</p>
+        <a class="btn primary request-link" href="https://github.com/joshuaslovegrove/Radar-for-Truth/issues/new/choose" target="_blank" rel="noopener">Open Radar request forms</a>
       </details>
       <details class="faq-details">
         <summary>The app refreshed, or looks old</summary>

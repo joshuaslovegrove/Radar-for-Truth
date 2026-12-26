@@ -18,6 +18,15 @@ or `?strongs=H2617`).
 
 Design law: **complex underneath and simple for a reader.**
 
+## Make a request
+
+- Idea, problem, or question — two roads, pick either.
+- **No account:** in Radar, **Settings → Make a request** copies a short starter. Fill it in and paste it where Joshua shared Radar — Facebook, a text, or an email.
+- **GitHub:** [request forms](https://github.com/joshuaslovegrove/Radar-for-Truth/issues/new/choose) for ideas, problems, and questions. GitHub asks for a free account; requests there are public.
+- Say the verse or word, your phone, and what happened or what you wish for.
+- Never post your journal, backup file, or private details.
+- Adventure Bible Trail requests: https://github.com/joshuaslovegrove/Adventure-Bible-Trail-/issues/new/choose
+
 ## Follow the Doctrine
 
 - Root Your Beliefs in Scripture
@@ -5277,3 +5286,20 @@ via OpenBible.info are CC BY 4.0. Full list in
       content, one quiet line
     Download All unchanged, 217 files, about
     92 MB. Cache v318.
+
+219ck. Request roads v319
+    (Dec 26, 2026; Joshua ~12:20 PM: people
+    want to make a request).
+    Points:
+    - Settings seed: Make a request
+    - Guide answer + chip: Make a request
+    - No-account road first: copy starter,
+      paste where Radar was shared
+    - GitHub road second: issue forms for
+      idea, problem, question; free account
+      and public named plainly
+    - Privacy point at use: never journal,
+      backup file, or private details
+    - Trail request link stands beside it
+    Download All unchanged, 217 files, about
+    92 MB. Cache v319.

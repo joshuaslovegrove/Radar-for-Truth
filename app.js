@@ -6063,7 +6063,9 @@ const SETTINGS_SEEDS = [
   ["offline", "settingsOfflineSeed", "settingsOfflineBody",
    "Offline — Download All and install"],
   ["sources", "settingsSourcesSeed", "settingsSourcesBody",
-   "Sources & credits"]
+   "Sources & credits"],
+  ["request", "settingsRequestSeed", "settingsRequestBody",
+   "Make a request — ideas, problems, questions"]
 ];
 function paintSettingsSeeds() {
   const set = (id, text) => {
@@ -26608,7 +26610,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v318";
+const OFFLINE_CACHE = "radar-reference-completion-v319";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
@@ -28495,6 +28497,31 @@ setupFirstChapter();
     whisper.classList.remove("hidden");
   }
   setTimeout(() => maybeWhisper(0), 6000);
+})();
+/* Request roads v319 (Joshua Dec 26, 2026 ~12:20 PM:
+   people want to make a request — how can he address
+   them): Settings -> Make a request + Guide answer.
+   No-account road first: copy a starter and paste it
+   where Radar was shared. GitHub road second: issue
+   forms (idea/problem/question), free account named,
+   public named. Privacy point stands at point of use:
+   never journal, backup file, or private details. */
+(function setupRequestCopy() {
+  const btn = document.getElementById("requestCopyBtn");
+  const box = document.getElementById("requestStarter");
+  const status = document.getElementById("requestCopyStatus");
+  if (!btn || !box) return;
+  btn.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(box.value);
+      if (status) status.textContent =
+        "Copied \u2713 — fill it in and paste it where Joshua shared Radar.";
+    } catch (e) {
+      box.focus(); box.select();
+      if (status) status.textContent =
+        "The starter is selected — copy it, fill it in, and paste it where Joshua shared Radar.";
+    }
+  });
 })();
 if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
   /* Force an update check every load and reload once when a new
