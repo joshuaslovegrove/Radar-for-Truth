@@ -4093,6 +4093,21 @@ via OpenBible.info are CC BY 4.0. Full list in
     Kid/Guided unchanged. Download All 199 files,
     about 61 MB.
 
+172ck. Reference completion batch 20 v272 (Dec 25, 2026;
+    Joshua, 11:48 PM: next): Gesenius checking
+    batch 21, final — remaining 587 unchecked
+    (all occ 1, H5222-H8670) checked against BDB
+    senses, Strong's definition, and lemma glosses;
+    416 stand checked (5,252 total), 92 corrected
+    trims (exact substrings, homograph leads/tails
+    removed), 79 wrong-core pulled
+    (H5256 H5286 H5334 H5346 H5432 H5463 H5489 H5495 H5567 H5593 H5681 H5708 H5783 H5834 H5836 H5845 H5851 H5925 H5976 H6000 H6052 H6134 H6169 H6199 H6232 H6420 H6570 H6732 H6824 H6829 H6831 H6844 H6970 H6972 H6990 H6997 H7016 H7063 H7078 H7173 H7174 H7201 H7220 H7224 H7322 H7357 H7406 H7422 H7609 H7656 H7669 H7681 H7719 H7746 H7787 H7790 H7795 H7796 H7866 H7953 H8009 H8091 H8103 H8108 H8109 H8176 H8277 H8284 H8298 H8305 H8325 H8329 H8343 H8369 H8417 H8448 H8452 H8468 H8477);
+    zero unchecked among standing extracts.
+    5,252 extracts stand in all; 3,261 of 8,513
+    Hebrew numbers have no extract — subset, never
+    claimed complete. Partials final audit: every
+    headline count recounts exact from the shards.
+    Download All 199 files, about 61 MB.
 171ck. Reference completion batch 19 v271 (Dec 25, 2026;
     Joshua, 11:45 PM: next): Gesenius checking
     batch 20, larger — next 600 highest-occurrence
