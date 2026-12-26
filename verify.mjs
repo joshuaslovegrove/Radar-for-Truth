@@ -1012,7 +1012,7 @@ check("v277 Gesenius edition labels",
   idxHtml.includes("5,252 short") &&
   idxHtml.includes("217 extracts from the 1857 text") &&
   idxHtml.includes("940 of the 5,469") &&
-  idxHtml.includes("Radar for Truth — v277") &&
+  idxHtml.includes("Radar for Truth — v278") &&
   attribution.includes("5,252 short") &&
   attribution.includes("217 extracts are from the 1857 text") &&
   attribution.includes("exact\n  substrings of that dataset's articles") &&
@@ -1021,11 +1021,40 @@ check("v277 Gesenius edition labels",
   readme.includes("2026-12-26T05:05:05Z") &&
   readme.includes(
     "2ac3af1de52d4e68261cba91d85c320b7eadc6560e830d99e591767b8ff5ca96") &&
-  offlineCache === "radar-reference-completion-v277" &&
+  offlineCache === "radar-reference-completion-v278" &&
   swCache === offlineCache,
   "5,252 extracts labeled 1847, 217 labeled 1857 " +
   "with dataset exact-substring basis; Sources " +
-  "940 corrected; cache v277 aligned app/sw");
+  "940 corrected; cache v278 aligned app/sw");
+
+/* v278: 1847 not-collated parallel note + walk/help
+   absence-claim scan. Example copy asserting an
+   absence for a specific word/number rots as
+   coverage improves (H2617, v277), so walk and
+   explainer copy is scanned for that shape and
+   the one presence claim is pinned to data. */
+const walkHelpCopy = (() => {
+  const a = appJs.indexOf("const WALK_DEFS");
+  const b = appJs.indexOf("let walk = null");
+  const c = appJs.indexOf("const PANEL_EXPLAINERS");
+  const d = appJs.indexOf("function explainerText");
+  return appJs.slice(a, b) + appJs.slice(c, d);
+})();
+check("v278 symmetry + walk absence scan",
+  appJs.includes("intermediate text was not collated") &&
+  idxHtml.includes("parallel limit") &&
+  idxHtml.includes("neither side was checked") &&
+  attribution.includes("parallel to the 1857 dataset limit") &&
+  readme.includes("178ck. Meta symmetry check v278") &&
+  !!gesenius.H2617 && ges1857.has("H2617") &&
+  gesChecked.has("H2617") &&
+  walkHelpCopy.includes(
+    "checked Gesenius (Tregelles 1857 text) extract for H2617") &&
+  !/no (Gesenius|Thayer|BDB|entry|article|extract|piece|note|story|card)[^"]*\bfor [HG][0-9]+/.test(walkHelpCopy) &&
+  !/\b[HG][0-9]+[^"]*(has no|have no|not traced|untraced|no extract|no entry|no article)/.test(walkHelpCopy),
+  "1847 intermediate text not collated against print, " +
+  "parallel to 1857; walk H2617 presence pinned to data; " +
+  "no absence-for-a-specific-number claim in walk/explainer copy");
 
 process.exit(failures ? 1 : 0);
 

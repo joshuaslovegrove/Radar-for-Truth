@@ -166,7 +166,11 @@
   translation by Samuel Prideaux Tregelles, public
   domain, in two labeled editions. 5,252 short
   extracts are from the 1847 text via the Real Bible
-  Translation Project (realbible.tech), CC BY 4.0;
+  Translation Project (realbible.tech), CC BY 4.0
+  (that intermediate text was not collated against
+  print here — parallel to the 1857 dataset limit
+  below; neither side was checked against a
+  printed page in this app);
   217 extracts are from the 1857 text via the
   gesenius-hebrew-dictionary dataset named below.
   Each Root pill and caution names its edition.

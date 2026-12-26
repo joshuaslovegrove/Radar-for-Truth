@@ -4269,3 +4269,21 @@ via OpenBible.info are CC BY 4.0. Full list in
     Reference-walk line fixed: H2617 now has a
     checked Gesenius 1857 extract. Download All
     199 files, about 61 MB.
+
+178ck. Meta symmetry check v278 (Dec 26, 2026;
+    Joshua, 12:07 AM): the 5,252 Tregelles 1847
+    extracts now carry the parallel limit — via
+    the Real Bible Translation Project intermediate
+    text, not collated against print here, same as
+    the 217 from the 1857 dataset; neither side
+    was checked against a printed page in this
+    app. Per-entry caution, Root note, Sources,
+    and ATTRIBUTION say so. Walk/help copy grepped
+    for absence claims about a specific word or
+    number: none stand in walk or explainer copy;
+    verify.mjs pins the Reference-walk H2617 line
+    against the Gesenius data (extract present,
+    1857 set) and scans walk/explainer copy for
+    absence-for-a-specific-number claims so the
+    class cannot rot silently. Download All
+    199 files, about 61 MB.

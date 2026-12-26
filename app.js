@@ -1,3 +1,13 @@
+/* v278 Meta symmetry check (Dec 26, 2026;
+   Joshua, 12:07 AM): the 5,252 Tregelles 1847
+   extracts carry the parallel limit — via the
+   Real Bible Translation Project intermediate
+   text, not collated against print here, same
+   as the 217 from 1857. Walk/help absence
+   claims grepped; verify pins the H2617 walk
+   line against data and scans walk/explainer
+   copy for absence-for-a-specific-number
+   claims. Cache v278. */
 /* v277 Meta edition check (Dec 26, 2026;
    Joshua, 12:04 AM): Gesenius edition labeled per
    entry — 5,252 extracts from the Tregelles 1847
@@ -18792,7 +18802,9 @@ function appendGeseniusStructured(body, text, num) {
         "article, homograph-trimmed where needed, " +
         "not verified against a printed 1847 page), "
       : "Gesenius (Tregelles 1847 text via the Real " +
-        "Bible Translation Project, CC BY 4.0), ") +
+        "Bible Translation Project, CC BY 4.0; that " +
+        "intermediate text was not collated against " +
+        "print here), ") +
     "short extract, checked " +
     "against BDB senses, Strong's definition, " +
     "lemma glosses" +
@@ -18901,7 +18913,9 @@ const THAYER_BASE = {
 /* Gesenius verification v146, completed v272;
    edition split labeled v277: 5,252 extracts are
    Tregelles 1847 via Real Bible Translation
-   Project; the 217 in GESENIUS_1857 are Tregelles
+   Project (that intermediate text not collated
+   against print here — parallel to the 1857
+   dataset limit); the 217 in GESENIUS_1857 are Tregelles
    1857 via the gesenius-hebrew-dictionary dataset
    in the MIT yesudas/bible-dictionary-app repo
    (exact substrings of dataset articles,
@@ -19081,7 +19095,9 @@ function appendHeavyLexicon(drawer, label, forms, strongs, origin) {
                   "printed 1847 page). "
                 : "(Tregelles 1847 text via the Real " +
                   "Bible Translation Project, " +
-                  "CC BY 4.0). ") +
+                  "CC BY 4.0; that intermediate text " +
+                  "was not collated against print " +
+                  "here). ") +
               "Checked " +
               "against BDB (1906) senses, Strong's " +
               "definition, and lemma glosses" + (GESENIUS_CORRECTED.has(num)
@@ -25269,7 +25285,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v277";
+const OFFLINE_CACHE = "radar-reference-completion-v278";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
