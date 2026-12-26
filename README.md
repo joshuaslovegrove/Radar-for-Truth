@@ -4977,3 +4977,15 @@ via OpenBible.info are CC BY 4.0. Full list in
     the same keyboard law (popup primary pill row
     sticks inside the card, Guide dock lifts).
     Scripture/source text untouched. Cache v304.
+
+205ck. Morphology overlap fix v305
+    (Dec 26, 2026; Joshua screenshot ~2:10 AM,
+    Luke 1:3): the long Greek word
+    parakolouthekoti painted past its ribbon
+    card over the neighbor. Points: cards widen
+    a little (216px cap, 78vw on narrow phones;
+    Easy 248px/82vw), long originals shrink a
+    step by length, long transliterations shrink,
+    and every card line wraps inside its own
+    card (overflow-wrap:anywhere safety net).
+    Scripture/source text untouched. Cache v305.

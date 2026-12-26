@@ -5156,7 +5156,15 @@ html[data-easy="on"] .ref-senses-list{line-height:1.85}
    ribbon carries dir=rtl so the first word
    stands at the right. Cards are real buttons
    with large targets; the current word's card
-   carries a labeled border, never color alone. */
+   carries a labeled border, never color alone.
+   Long-word overlap fix v305 (Joshua screenshot
+   Dec 26, 2026 ~2:10 AM, Luke 1:3): a long
+   Greek word (parakolouthekoti) painted past
+   its card over the neighbor. Cards widen a
+   little, long originals shrink a step, and
+   every line wraps inside its own card —
+   overflow-wrap:anywhere is the safety net so
+   no word can ever spill over a neighbor. */
 .morph-intro{line-height:1.6}
 .morph-ribbon{
   display:flex; gap:8px; overflow-x:auto;
@@ -5169,7 +5177,8 @@ html[data-easy="on"] .ref-senses-list{line-height:1.85}
   flex:0 0 auto; scroll-snap-align:start;
   display:flex; flex-direction:column; gap:2px;
   align-items:center; text-align:center;
-  min-width:104px; max-width:168px; min-height:52px;
+  min-width:104px; max-width:min(216px,78vw);
+  min-height:52px; overflow:hidden;
   padding:10px 12px; border-radius:14px;
   background:var(--surface2); color:var(--text);
   border:2px solid var(--control-border);
@@ -5191,24 +5200,33 @@ html[data-easy="on"] .ref-senses-list{line-height:1.85}
 .morph-card-meta{
   color:var(--muted); font-size:.85em; line-height:1.4;
 }
-/* English lines read left to right inside the RTL ribbon */
+/* English lines read left to right inside the RTL ribbon.
+   Every card line stays inside its card v305. */
 .morph-card-translit,.morph-card-gloss,.morph-card-meta{
   direction:ltr; unicode-bidi:isolate;
 }
+.morph-card-orig,.morph-card-translit,
+.morph-card-gloss,.morph-card-meta{
+  max-width:100%; min-width:0;
+  overflow-wrap:anywhere; word-break:break-word;
+}
+.morph-card-orig-long{font-size:1.12em}
+.morph-card-orig-xlong{font-size:.98em; letter-spacing:-.01em}
+.morph-card-translit-long{font-size:.82em}
 .morph-detail{
   background:var(--surface2); color:var(--text);
   border:2px solid var(--control-border);
   border-radius:14px; padding:10px 14px; margin:4px 0 8px;
   line-height:1.6;
 }
-.morph-detail-head{margin:4px 0}
+.morph-detail-head{margin:4px 0; overflow-wrap:anywhere}
 .morph-detail-orig{font-size:1.25em}
 .morph-detail-plain{margin:4px 0}
 .morph-badge{font-weight:bold}
 .morph-untagged{line-height:1.6}
 .morph-retry{min-height:52px; padding:10px 16px}
 .morph-credit{line-height:1.55}
-html[data-easy="on"] .morph-card{min-height:64px; min-width:124px; max-width:208px}
+html[data-easy="on"] .morph-card{min-height:64px; min-width:124px; max-width:min(248px,82vw)}
 html[data-easy="on"] .morph-retry{min-height:64px}
 html[data-easy="on"] .morph-detail{line-height:1.85}
 

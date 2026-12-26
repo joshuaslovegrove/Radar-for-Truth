@@ -1,3 +1,4 @@
+/* Morphology overlap fix v305 (Joshua screenshot Dec 26, 2026 ~2:10 AM, Luke 1:3): long Greek/Hebrew words shrink a step and wrap inside their ribbon card; no spill over neighbors. Cache v305. */
 /* ISBE fuller + Henry full v304 (Joshua Dec 26, 2026 ~1:46 AM: ISBE fuller openings, Henry full next, pills and points): ISBE openings 600->1,800 chars, 3,050 of 3,992 entries complete, 942 labeled openings; Henry 4,249 full sections in 19 small shards, zero excerpts. Download All 217 files, about 92 MB. Cache v304. */
 /* Pills and Points v303 (Joshua Dec 26, 2026 ~1:43 AM: remaining ergonomics): 10px pill gaps, 52px secondary / 56px primary pills, sticky Settings head and Search/Guide search, scroll containment, shorter classroom notes. Scripture/source untouched. Points surface v300 (Joshua Dec 26, 2026
    ~1:33 AM: harder to find points in paragraphs;
@@ -18320,9 +18321,20 @@ function appendMorphRibbon(parent, opts) {
         }
         const orig = document.createElement("span");
         orig.className = "morph-card-orig";
+        /* Long-word shrink v305: length tiers keep a
+           long original inside its card (Luke 1:3). */
+        const origLen = [...String(tok.orig || "")].length;
+        if (origLen > 13) {
+          orig.classList.add("morph-card-orig-xlong");
+        } else if (origLen > 10) {
+          orig.classList.add("morph-card-orig-long");
+        }
         orig.textContent = tok.orig;
         const trans = document.createElement("span");
         trans.className = "morph-card-translit";
+        if ([...String(tok.translit || "")].length > 14) {
+          trans.classList.add("morph-card-translit-long");
+        }
         trans.textContent = tok.translit;
         const gloss = document.createElement("span");
         gloss.className = "morph-card-gloss";
@@ -26190,7 +26202,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v304";
+const OFFLINE_CACHE = "radar-reference-completion-v305";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
