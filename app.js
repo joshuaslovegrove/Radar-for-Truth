@@ -1,6 +1,9 @@
-/* v275 visibility re-check: Gesenius basis scope
-   clarified (cited-BSB check was first pass only);
-   cache bumped with sw.js. */
+/* v276 Meta direct-commit check (Dec 26, 2026;
+   Joshua, 12:02 AM): last cited-verses surfaces
+   fixed — per-entry Gesenius label and checked-set
+   comment now name BDB senses, Strong's definition,
+   lemma glosses; cited-verses-in-exact-BSB was
+   first pass only (152 then). Cache v276. */
 /* Meta AI audit wording fixes v274 (Dec 25, 2026;
    Joshua, 11:58 PM): verse-match sample precision
    (118/120) + plain words at point of use; Gesenius
@@ -18878,9 +18881,10 @@ const THAYER_BASE = {
 };
 /* Gesenius verification v146, completed v272:
    every standing extract (5,469) checked against
-   BDB (1906), Strong's definition, lemma glosses,
-   traced Plain sense, and cited verses in exact
-   BSB across checking batches 1-21. Corrected
+   BDB (1906) senses, Strong's definition, and
+   lemma glosses across checking batches 1-21;
+   cited-verses-in-exact-BSB belonged to the first
+   verification pass only (152 then, entry 137). Corrected
    subset had homograph leads trimmed or Hebrew
    reference numbering aligned to BSB in checking.
    Zero unchecked among standing extracts; Hebrew
@@ -19035,8 +19039,8 @@ function appendHeavyLexicon(drawer, label, forms, strongs, origin) {
             ? "Public domain dictionary; short extract (Real Bible " +
               "Translation Project CC BY 4.0 / gesenius-hebrew- " +
               "dictionary dataset, MIT repo). Checked " +
-              "against BDB (1906) and cited verses in the " +
-              "BSB" + (GESENIUS_CORRECTED.has(num)
+              "against BDB (1906) senses, Strong's " +
+              "definition, and lemma glosses" + (GESENIUS_CORRECTED.has(num)
                 ? "; extract corrected in checking " +
                   "(same-spelling lead trimmed or reference " +
                   "numbering aligned to the BSB)" : "") +
@@ -25221,7 +25225,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v275";
+const OFFLINE_CACHE = "radar-reference-completion-v276";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

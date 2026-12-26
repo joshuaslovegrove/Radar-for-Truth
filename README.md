@@ -4202,3 +4202,23 @@ via OpenBible.info are CC BY 4.0. Full list in
     keys across shards, 8,513 - 5,469 = 3,044
     numbers without. Download All 199 files,
     about 61 MB.
+
+176ck. Meta direct-commit check v276 (Dec 26, 2026;
+    Joshua, 12:02 AM): grep found two older cited-
+    verses surfaces outside the v275 correction —
+    the per-entry Gesenius label ("Checked against
+    BDB (1906) and cited verses in the BSB") and the
+    checked-set comment (traced Plain sense and
+    cited verses claimed over all 5,469). Both now
+    name the three-basis check: BDB senses,
+    Strong's definition, lemma glosses; cited-
+    verses-in-exact-BSB first pass only (152 then,
+    entry 137). verify.mjs pins both strings gone.
+    Changelog cross-references: only 174ck names
+    170ck-173ck (the reorder itself); no stale
+    171ck/172ck references elsewhere. In-app
+    Download All status carries the about 61 MB,
+    most of it Reference-mode word-study files,
+    Wi-Fi is best warning before the tap, both
+    kept-partial and nothing-kept states.
+    Download All 199 files, about 61 MB.
