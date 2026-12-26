@@ -1,3 +1,4 @@
+/* Actual Guide button v313 (Joshua Dec 26, 2026 ~3:03 AM: actual guide button doesn't work right): top Guide opens full Guide direct again; tab Guide pills keep popup in place; Settings Guide seed popup. Cache v313. */
 /* Guide chase fix v312 (Joshua screenshot Dec 26, 2026 ~2:58 AM: Guide sent me here, full Guide): v311 popup code was right, phone still ran old build. Cause: one-reload-per-session guard stranded later updates in a long session; core files cache-first despite network-first list. Fix: reload guard is time-boxed, core files stale-while-revalidate in sw.js, Adventure label 66 books 484 milestones. Cache v312. */
 /* Guide popup process v311 (Joshua screenshot Dec 26, 2026 ~2:54 AM: Guide here doesn't give popup): every Guide pill — Read, Settings, Study, Search, Journal — opens a centered popup in place, process points best first, choice pills in natural order, one nested level, Open full Guide last; Close returns exact to the pill. Cache v311. */
 /* Overview Culture pill v310 (Joshua Dec 26, 2026 ~2:45-2:46 AM): Setting, Author, Culture, Watch, Keywords pills in process order, one points panel; Culture opens review popup, points with sources labeled by scope. Culture audit: 62 hand chapter notes, 1,127 chapters book-level background labeled, all 66 books carry a culture line. Cache v310. */
@@ -5894,17 +5895,6 @@ function openHelp() {
    never moves. Mid-walk and Trail focus keep
    their old roads. */
 const GUIDE_POPUPS = {
-  read: {
-    title: "Guide — Read",
-    points: [
-      "Tap any word: its root opens, verse pinned.",
-      "Listen: the chapter reads aloud, verse follows.",
-      "Overview pills: Setting, Author, Culture, Watch, Keywords.",
-      "Place pill: jump to any book and chapter.",
-      "Prev / Next: chapter to chapter, in order."
-    ],
-    choices: ["chunk:1", "chunk:3", "walks", "full"]
-  },
   search: {
     title: "Guide — how search works",
     points: [
@@ -5978,7 +5968,7 @@ function guideFaqChoice(list, id) {
 function openGuidePopup(btn, context) {
   if (trailFocus) return;
   if (walk) { exitWalk(); return; }
-  const def = GUIDE_POPUPS[context] || GUIDE_POPUPS.read;
+  const def = GUIDE_POPUPS[context] || GUIDE_POPUPS.search;
   const body = document.createElement("div");
   body.className = "guide-popup-body guide-context-body";
   body.appendChild(makeBulletList(def.points));
@@ -6030,8 +6020,9 @@ function openGuidePopup(btn, context) {
   return ok;
 }
 if (els.helpBtn) {
-  els.helpBtn.addEventListener("click", () =>
-    openGuidePopup(els.helpBtn, "read"));
+  /* Actual Guide button v313: top Guide is the
+     full Guide, direct. Tab Guide pills popup. */
+  els.helpBtn.addEventListener("click", openHelp);
 }
 if (els.howtoBtn) {
   els.howtoBtn.addEventListener("click", () =>
@@ -26552,7 +26543,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v312";
+const OFFLINE_CACHE = "radar-reference-completion-v313";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

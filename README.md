@@ -5171,3 +5171,14 @@ via OpenBible.info are CC BY 4.0. Full list in
       484 milestones, grace, no game over
     Download All unchanged, 217 files, about
     92 MB. Cache v312.
+
+213ck. Actual Guide button v313
+    (Dec 26, 2026; Joshua ~3:03 AM: actual
+    guide button doesn't work right).
+    Points:
+    - Top Guide: full Guide, direct
+    - Tab Guide pills: popup in place,
+      process points, Open full Guide last
+    - Settings Guide seed: popup, seed law
+    Download All unchanged, 217 files, about
+    92 MB. Cache v313.
