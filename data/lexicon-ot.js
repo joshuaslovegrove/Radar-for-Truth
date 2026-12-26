@@ -25330,7 +25330,8 @@ window.RADAR_LEXICON_OT = [
   "label": "lampstand",
   "kind": "keyword",
   "forms": [
-   "lampstand"
+   "lampstand",
+   "lampstands"
   ],
   "orig": "menowrah מְנוֹרָה",
   "strongs": "H4501",
@@ -25343,13 +25344,13 @@ window.RADAR_LEXICON_OT = [
    "root-h2889",
    "root-h6524"
   ],
-  "count": 34,
+  "count": 39,
   "first": [
    1,
    25,
    31
   ],
-  "refs": "1.25.31 1.25.32 1.25.33 1.25.34 1.25.35 1.25.36 1.25.37 1.25.39 1.26.35 1.30.27 1.31.8 1.35.14 1.37.17 1.37.19 1.37.20 1.37.21 1.37.22 1.37.24 1.39.37 1.40.4 1.40.24 2.24.4 3.3.31 3.4.9 3.8.2 3.8.3 3.8.4 12.28.15 13.13.11 26.5.5 37.4.2 37.4.11"
+  "refs": "1.25.31 1.25.32 1.25.33 1.25.34 1.25.35 1.25.36 1.25.37 1.25.39 1.26.35 1.30.27 1.31.8 1.35.14 1.37.17 1.37.19 1.37.20 1.37.21 1.37.22 1.37.24 1.39.37 1.40.4 1.40.24 2.24.4 3.3.31 3.4.9 3.8.2 3.8.3 3.8.4 10.7.49 12.28.15 13.4.7 13.4.20 13.13.11 23.52.19 26.5.5 37.4.2 37.4.11"
  },
  {
   "id": "root-h6532",
@@ -42346,7 +42347,8 @@ window.RADAR_LEXICON_OT = [
   "kind": "keyword",
   "forms": [
    "scourge",
-   "whip"
+   "whip",
+   "whips"
   ],
   "orig": "showt שׁוֹט",
   "strongs": "H7752",
@@ -42359,7 +42361,7 @@ window.RADAR_LEXICON_OT = [
    "root-h5923",
    "root-h3254"
   ],
-  "count": 13,
+  "count": 17,
   "first": [
    5,
    23,
@@ -49953,7 +49955,8 @@ window.RADAR_LEXICON_OT = [
   "label": "conspiracy",
   "kind": "keyword",
   "forms": [
-   "conspiracy"
+   "conspiracy",
+   "treason"
   ],
   "orig": "qesher קֶשֶׁר",
   "strongs": "H7195",
@@ -49966,13 +49969,13 @@ window.RADAR_LEXICON_OT = [
    "root-h7235",
    "root-h3335"
   ],
-  "count": 9,
+  "count": 15,
   "first": [
    9,
    15,
    12
   ],
-  "refs": "9.15.12 11.12.20 11.15.15 11.15.30 13.25.27 22.8.12 23.11.9 25.22.25"
+  "refs": "9.15.12 10.16.20 11.11.14 11.12.20 11.15.15 11.15.30 13.23.13 13.25.27 22.8.12 23.11.9 25.17.20 25.22.25"
  },
  {
   "id": "root-h5201",
@@ -77457,7 +77460,8 @@ window.RADAR_LEXICON_OT = [
   "label": "korahite",
   "kind": "keyword",
   "forms": [
-   "korahite"
+   "korahite",
+   "Korahites"
   ],
   "orig": "qorchiy קׇרְחִי",
   "strongs": "H7145",
@@ -77467,13 +77471,13 @@ window.RADAR_LEXICON_OT = [
   "related": [
    "root-h3881"
   ],
-  "count": 2,
+  "count": 7,
   "first": [
-   3,
-   26,
-   58
+   1,
+   6,
+   24
   ],
-  "refs": "3.26.58 12.9.31"
+  "refs": "1.6.24 3.26.58 12.9.19 12.9.31 12.12.6 12.26.1 13.20.19"
  },
  {
   "id": "root-h3698",
@@ -98498,5 +98502,719 @@ window.RADAR_LEXICON_OT = [
    3
   ],
   "refs": "8.1.3 8.2.34 8.4.4 8.4.11 8.4.17"
+ },
+ {
+  "id": "root-aha",
+  "label": "aha",
+  "kind": "keyword",
+  "forms": [
+   "aha"
+  ],
+  "orig": "heʼâch הֶאָח",
+  "strongs": "H1889",
+  "meaning": "aha!.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 10,
+  "first": [
+   18,
+   35,
+   21
+  ],
+  "refs": "18.35.21 18.35.25 18.40.15 18.70.3 25.25.3 25.26.2 25.36.2"
+ },
+ {
+  "id": "name-hagrites",
+  "label": "Hagrites",
+  "kind": "name",
+  "forms": [
+   "Hagrites"
+  ],
+  "orig": "Hagrîy הַגְרִי",
+  "strongs": "H1905",
+  "meaning": "a Hagrite or member of a certain Arabian clan.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 6,
+  "first": [
+   12,
+   5,
+   10
+  ],
+  "refs": "12.5.10 12.5.19 12.5.20 12.5.21 18.83.6"
+ },
+ {
+  "id": "name-beerothite",
+  "label": "Beerothite",
+  "kind": "name",
+  "forms": [
+   "Beerothite"
+  ],
+  "orig": "Bᵉʼêrôthîy בְּאֵרֹתִי",
+  "strongs": "H886",
+  "meaning": "a Beerothite or inhabitant of Beeroth.",
+  "certainty": "standard",
+  "share": 80,
+  "related": [],
+  "count": 5,
+  "first": [
+   9,
+   4,
+   2
+  ],
+  "refs": "9.4.2 9.4.5 9.4.9 9.23.37 12.11.39"
+ },
+ {
+  "id": "root-garrisons",
+  "label": "garrisons",
+  "kind": "keyword",
+  "forms": [
+   "garrisons"
+  ],
+  "orig": "nᵉtsîyb נְצִיב",
+  "strongs": "H5333",
+  "meaning": "something stationary, i.e. a prefect, a military post, a statue.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 5,
+  "first": [
+   9,
+   8,
+   6
+  ],
+  "refs": "9.8.6 9.8.14 12.18.6 12.18.13 13.17.2"
+ },
+ {
+  "id": "name-hushathite",
+  "label": "Hushathite",
+  "kind": "name",
+  "forms": [
+   "Hushathite"
+  ],
+  "orig": "Chushâthîy חֻשָׁתִי",
+  "strongs": "H2843",
+  "meaning": "a Chushathite or descendant of Chushah.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 5,
+  "first": [
+   9,
+   21,
+   18
+  ],
+  "refs": "9.21.18 9.23.27 12.11.29 12.20.4 12.27.11"
+ },
+ {
+  "id": "name-shilonite",
+  "label": "Shilonite",
+  "kind": "name",
+  "forms": [
+   "Shilonite"
+  ],
+  "orig": "Shîylôwnîy שִׁילוֹנִי",
+  "strongs": "H7888",
+  "meaning": "a Shilonite or inhabitant of Shiloh.",
+  "certainty": "standard",
+  "share": 86,
+  "related": [],
+  "count": 5,
+  "first": [
+   10,
+   11,
+   29
+  ],
+  "refs": "10.11.29 10.12.15 10.15.29 13.9.29 13.10.15"
+ },
+ {
+  "id": "name-nimshi",
+  "label": "Nimshi",
+  "kind": "name",
+  "forms": [
+   "Nimshi"
+  ],
+  "orig": "Nimshîy נִמְשִׁי",
+  "strongs": "H5250",
+  "meaning": "Nimshi, the (grand-) father of Jehu.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 5,
+  "first": [
+   10,
+   19,
+   16
+  ],
+  "refs": "10.19.16 11.9.2 11.9.14 11.9.20 13.22.7"
+ },
+ {
+  "id": "name-ishi",
+  "label": "Ishi",
+  "kind": "name",
+  "forms": [
+   "Ishi"
+  ],
+  "orig": "Yishʻîy יִשְׁעִי",
+  "strongs": "H3469",
+  "meaning": "Jishi, the name of four Israelites.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 5,
+  "first": [
+   12,
+   2,
+   31
+  ],
+  "refs": "12.2.31 12.4.20 12.4.42 12.5.24"
+ },
+ {
+  "id": "name-moza",
+  "label": "Moza",
+  "kind": "name",
+  "forms": [
+   "Moza"
+  ],
+  "orig": "môwtsâʼ מוֹצָא",
+  "strongs": "H4162",
+  "meaning": "Motsa, the name of two Israelites.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 5,
+  "first": [
+   12,
+   2,
+   46
+  ],
+  "refs": "12.2.46 12.8.36 12.8.37 12.9.42 12.9.43"
+ },
+ {
+  "id": "name-jabez",
+  "label": "Jabez",
+  "kind": "name",
+  "forms": [
+   "Jabez"
+  ],
+  "orig": "Yaʻbêts יַעְבֵּץ",
+  "strongs": "H3258",
+  "meaning": "Jabets, the name of an Israelite, and also of a place in Palestine.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 5,
+  "first": [
+   12,
+   2,
+   55
+  ],
+  "refs": "12.2.55 12.4.9 12.4.10"
+ },
+ {
+  "id": "name-horesh",
+  "label": "Horesh",
+  "kind": "name",
+  "forms": [
+   "Horesh"
+  ],
+  "orig": "chôresh חֹרֶשׁ",
+  "strongs": "H2793",
+  "meaning": "a forest (perhaps as furnishing the material for fabric).",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 4,
+  "first": [
+   8,
+   23,
+   15
+  ],
+  "refs": "8.23.15 8.23.16 8.23.18 8.23.19"
+ },
+ {
+  "id": "name-jeshimon",
+  "label": "Jeshimon",
+  "kind": "name",
+  "forms": [
+   "Jeshimon"
+  ],
+  "orig": "yᵉshîymôwn יְשִׁימוֹן",
+  "strongs": "H3452",
+  "meaning": "a desolation.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 4,
+  "first": [
+   8,
+   23,
+   19
+  ],
+  "refs": "8.23.19 8.23.24 8.26.1 8.26.3"
+ },
+ {
+  "id": "name-rizpah",
+  "label": "Rizpah",
+  "kind": "name",
+  "forms": [
+   "Rizpah"
+  ],
+  "orig": "Ritspâh רִצְפָּה",
+  "strongs": "H7532",
+  "meaning": "Ritspah, an Israelitess.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 4,
+  "first": [
+   9,
+   3,
+   7
+  ],
+  "refs": "9.3.7 9.21.8 9.21.10 9.21.11"
+ },
+ {
+  "id": "name-shobab",
+  "label": "Shobab",
+  "kind": "name",
+  "forms": [
+   "Shobab"
+  ],
+  "orig": "Shôwbâb שׁוֹבָב",
+  "strongs": "H7727",
+  "meaning": "Shobab, the name of two Israelites.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 4,
+  "first": [
+   9,
+   5,
+   14
+  ],
+  "refs": "9.5.14 12.2.18 12.3.5 12.14.4"
+ },
+ {
+  "id": "name-eliada",
+  "label": "Eliada",
+  "kind": "name",
+  "forms": [
+   "Eliada"
+  ],
+  "orig": "ʼElyâdâʻ אֶלְיָדָע",
+  "strongs": "H450",
+  "meaning": "Eljada, the name of two Israelites and of an Aramaean leader.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 4,
+  "first": [
+   9,
+   5,
+   16
+  ],
+  "refs": "9.5.16 10.11.23 12.3.8 13.17.17"
+ },
+ {
+  "id": "root-balsam",
+  "label": "balsam",
+  "kind": "keyword",
+  "forms": [
+   "balsam"
+  ],
+  "orig": "bâkâʼ בָּכָא",
+  "strongs": "H1057",
+  "meaning": "the weeping tree (some gum-distilling tree, perhaps the balsam).",
+  "certainty": "standard",
+  "share": 80,
+  "related": [],
+  "count": 4,
+  "first": [
+   9,
+   5,
+   23
+  ],
+  "refs": "9.5.23 9.5.24 12.14.14 12.14.15"
+ },
+ {
+  "id": "name-sibbecai",
+  "label": "Sibbecai",
+  "kind": "name",
+  "forms": [
+   "Sibbecai"
+  ],
+  "orig": "Çibbᵉkay סִבְּכַי",
+  "strongs": "H5444",
+  "meaning": "Sibbecai, an Israelite.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 4,
+  "first": [
+   9,
+   21,
+   18
+  ],
+  "refs": "9.21.18 12.11.29 12.20.4 12.27.11"
+ },
+ {
+  "id": "name-elhanan",
+  "label": "Elhanan",
+  "kind": "name",
+  "forms": [
+   "Elhanan"
+  ],
+  "orig": "ʼElchânân אֶלְחָנָן",
+  "strongs": "H445",
+  "meaning": "Elchanan, an Israelite.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 4,
+  "first": [
+   9,
+   21,
+   19
+  ],
+  "refs": "9.21.19 9.23.24 12.11.26 12.20.5"
+ },
+ {
+  "id": "name-anathothite",
+  "label": "Anathothite",
+  "kind": "name",
+  "forms": [
+   "Anathothite"
+  ],
+  "orig": "ʻAnthôthîy עַנְתֹתִי",
+  "strongs": "H6069",
+  "meaning": "a Antothite or inhabitant of Anathoth.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 4,
+  "first": [
+   9,
+   23,
+   27
+  ],
+  "refs": "9.23.27 12.11.28 12.12.3 12.27.12"
+ },
+ {
+  "id": "name-ithrite",
+  "label": "Ithrite",
+  "kind": "name",
+  "forms": [
+   "Ithrite"
+  ],
+  "orig": "Yithrîy יִתְרִי",
+  "strongs": "H3505",
+  "meaning": "a Jithrite or descendant of Jether.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 4,
+  "first": [
+   9,
+   23,
+   38
+  ],
+  "refs": "9.23.38 12.11.40"
+ },
+ {
+  "id": "name-shemer",
+  "label": "Shemer",
+  "kind": "name",
+  "forms": [
+   "Shemer"
+  ],
+  "orig": "Shemer שֶׁמֶר",
+  "strongs": "H8106",
+  "meaning": "Shemer, the name of three Israelites.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 4,
+  "first": [
+   10,
+   16,
+   24
+  ],
+  "refs": "10.16.24 12.6.46 12.7.34"
+ },
+ {
+  "id": "name-imlah",
+  "label": "Imlah",
+  "kind": "name",
+  "forms": [
+   "Imlah"
+  ],
+  "orig": "Yimlâʼ יִמְלָא",
+  "strongs": "H3229",
+  "meaning": "Jimla or Jimlah, an Israelite.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 4,
+  "first": [
+   10,
+   22,
+   8
+  ],
+  "refs": "10.22.8 10.22.9 13.18.7 13.18.8"
+ },
+ {
+  "id": "name-jehozabad",
+  "label": "Jehozabad",
+  "kind": "name",
+  "forms": [
+   "Jehozabad"
+  ],
+  "orig": "Yᵉhôwzâbâd יְהוֹזָבָד",
+  "strongs": "H3075",
+  "meaning": "Jehozabad, the name of three Israelites.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 4,
+  "first": [
+   11,
+   12,
+   21
+  ],
+  "refs": "11.12.21 12.26.4 13.17.18 13.24.26"
+ },
+ {
+  "id": "name-shimea",
+  "label": "Shimea",
+  "kind": "name",
+  "forms": [
+   "Shimea"
+  ],
+  "orig": "Shimʻâʼ שִׁמְעָא",
+  "strongs": "H8092",
+  "meaning": "Shima, the name of four Israelites.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 4,
+  "first": [
+   12,
+   2,
+   13
+  ],
+  "refs": "12.2.13 12.3.5 12.6.30 12.6.39"
+ },
+ {
+  "id": "name-sheshan",
+  "label": "Sheshan",
+  "kind": "name",
+  "forms": [
+   "Sheshan"
+  ],
+  "orig": "Shêshân שֵׁשָׁן",
+  "strongs": "H8348",
+  "meaning": "Sheshan, an Israelite.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 4,
+  "first": [
+   12,
+   2,
+   31
+  ],
+  "refs": "12.2.31 12.2.34 12.2.35"
+ },
+ {
+  "id": "name-attai",
+  "label": "Attai",
+  "kind": "name",
+  "forms": [
+   "Attai"
+  ],
+  "orig": "ʻAttay עַתַּי",
+  "strongs": "H6262",
+  "meaning": "Attai, the name of three Israelites.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 4,
+  "first": [
+   12,
+   2,
+   35
+  ],
+  "refs": "12.2.35 12.2.36 12.12.11 13.11.20"
+ },
+ {
+  "id": "name-shimri",
+  "label": "Shimri",
+  "kind": "name",
+  "forms": [
+   "Shimri"
+  ],
+  "orig": "Shimrîy שִׁמְרִי",
+  "strongs": "H8113",
+  "meaning": "Shimri, the name of four Israelites.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 4,
+  "first": [
+   12,
+   4,
+   37
+  ],
+  "refs": "12.4.37 12.11.45 12.26.10 13.29.13"
+ },
+ {
+  "id": "name-uriel",
+  "label": "Uriel",
+  "kind": "name",
+  "forms": [
+   "Uriel"
+  ],
+  "orig": "ʼÛwrîyʼêl אוּרִיאֵל",
+  "strongs": "H222",
+  "meaning": "Uriel, the name of two Israelites.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 4,
+  "first": [
+   12,
+   6,
+   24
+  ],
+  "refs": "12.6.24 12.15.5 12.15.11 13.13.2"
+ },
+ {
+  "id": "name-alemeth",
+  "label": "Alemeth",
+  "kind": "name",
+  "forms": [
+   "Alemeth"
+  ],
+  "orig": "ʻÂlemeth עָלֶמֶת",
+  "strongs": "H5964",
+  "meaning": "Alemeth, the name of a place in Palestine and of two Israelites.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 4,
+  "first": [
+   12,
+   6,
+   60
+  ],
+  "refs": "12.6.60 12.7.8 12.8.36 12.9.42"
+ },
+ {
+  "id": "name-ulam",
+  "label": "Ulam",
+  "kind": "name",
+  "forms": [
+   "Ulam"
+  ],
+  "orig": "ʼÛwlâm אוּלָם",
+  "strongs": "H198",
+  "meaning": "Ulam, the name of two Israelites.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 4,
+  "first": [
+   12,
+   7,
+   16
+  ],
+  "refs": "12.7.16 12.7.17 12.8.39 12.8.40"
+ },
+ {
+  "id": "name-mikloth",
+  "label": "Mikloth",
+  "kind": "name",
+  "forms": [
+   "Mikloth"
+  ],
+  "orig": "Miqlôwth מִקְלוֹת",
+  "strongs": "H4732",
+  "meaning": "Mikloth, a place in the Desert.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 4,
+  "first": [
+   12,
+   8,
+   32
+  ],
+  "refs": "12.8.32 12.9.37 12.9.38 12.27.4"
+ },
+ {
+  "id": "name-meshelemiah",
+  "label": "Meshelemiah",
+  "kind": "name",
+  "forms": [
+   "Meshelemiah"
+  ],
+  "orig": "Mᵉshelemyâh מְשֶׁלֶמְיָה",
+  "strongs": "H4920",
+  "meaning": "Meshelemjah, an Israelite.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 4,
+  "first": [
+   12,
+   9,
+   21
+  ],
+  "refs": "12.9.21 12.26.1 12.26.2 12.26.9"
+ },
+ {
+  "id": "name-shemiramoth",
+  "label": "Shemiramoth",
+  "kind": "name",
+  "forms": [
+   "Shemiramoth"
+  ],
+  "orig": "Shᵉmîyrâmôwth שְׁמִירָמוֹת",
+  "strongs": "H8070",
+  "meaning": "Shemiramoth, the name of two Israelites.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 4,
+  "first": [
+   12,
+   15,
+   18
+  ],
+  "refs": "12.15.18 12.15.20 12.16.5 13.17.8"
+ },
+ {
+  "id": "name-rehabiah",
+  "label": "Rehabiah",
+  "kind": "name",
+  "forms": [
+   "Rehabiah"
+  ],
+  "orig": "Rᵉchabyâh רְחַבְיָה",
+  "strongs": "H7345",
+  "meaning": "Rechabjah, an Israelite.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 4,
+  "first": [
+   12,
+   23,
+   17
+  ],
+  "refs": "12.23.17 12.24.21 12.26.25"
  }
 ];

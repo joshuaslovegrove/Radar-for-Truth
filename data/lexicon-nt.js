@@ -6067,7 +6067,8 @@ window.RADAR_LEXICON_NT = [
   "forms": [
    "lord",
    "master",
-   "masters"
+   "masters",
+   "lords"
   ],
   "orig": "kyrios κύριος",
   "strongs": "G2962",
@@ -6080,15 +6081,15 @@ window.RADAR_LEXICON_NT = [
    "root-g2564",
    "root-g3588"
   ],
-  "count": 59,
+  "count": 62,
   "first": [
    39,
    6,
    24
   ],
-  "refs": "39.6.24 39.10.25 39.15.27 39.18.27 39.18.31 39.18.34 39.20.25 39.24.46 39.24.50 39.25.11 39.25.19 39.25.21 39.25.26 40.10.42 41.12.36 41.12.42 41.12.43 41.12.46 41.12.47 41.14.21 41.14.23 41.16.5 41.16.13 41.19.17 41.22.25 42.2.8 42.13.16 42.15.15 43.16.16 44.14.4 46.1.24 48.6.9 50.3.22 53.6.2 55.2.9 59.3.6",
-  "refsSampled": true,
+  "refs": "39.6.24 39.10.25 39.15.27 39.18.27 39.18.32 39.18.34 39.24.45 39.24.48 39.24.50 39.25.18 39.25.21 39.25.23 40.10.42 41.12.36 41.12.37 41.12.43 41.12.46 41.12.47 41.14.21 41.14.23 41.16.5 41.16.13 41.19.17 41.22.25 42.2.9 42.13.16 42.15.20 44.6.14 44.14.4 46.1.24 48.6.9 50.3.22 53.6.2 55.2.9 59.2.18 65.17.14",
   "basis": "exact",
+  "refsSampled": true,
   "firstAlign": [
    39,
    1,
@@ -21702,7 +21703,8 @@ window.RADAR_LEXICON_NT = [
   "label": "persecution",
   "kind": "keyword",
   "forms": [
-   "persecution"
+   "persecution",
+   "persecutions"
   ],
   "orig": "diogmos διωγμός",
   "strongs": "G1375",
@@ -21715,13 +21717,13 @@ window.RADAR_LEXICON_NT = [
    "root-g4491",
    "root-g2540"
   ],
-  "count": 11,
+  "count": 15,
   "first": [
    39,
    13,
    21
   ],
-  "refs": "39.13.21 40.4.17 43.8.1 43.11.19 43.13.50 44.8.35 47.6.12 51.3.4 51.3.7 52.1.4 57.10.33"
+  "refs": "39.13.21 40.4.17 40.10.30 43.8.1 43.11.19 43.13.50 44.8.35 46.12.10 47.6.12 51.3.4 51.3.7 52.1.4 54.3.11 57.10.33"
  },
  {
   "id": "root-g2840",
@@ -23055,7 +23057,8 @@ window.RADAR_LEXICON_NT = [
   "kind": "keyword",
   "forms": [
    "unbelieving",
-   "unbelievers"
+   "unbelievers",
+   "unbeliever"
   ],
   "orig": "apistos ἄπιστος",
   "strongs": "G571",
@@ -23068,13 +23071,13 @@ window.RADAR_LEXICON_NT = [
    "root-g4459",
    "root-g3306"
   ],
-  "count": 18,
+  "count": 23,
   "first": [
    39,
    17,
    17
   ],
-  "refs": "39.17.17 40.9.19 41.9.41 41.12.46 43.14.2 44.15.31 45.6.6 45.7.12 45.7.13 45.7.14 45.14.22 45.14.23 46.4.4 46.6.14 55.1.15 65.21.8"
+  "refs": "39.17.17 40.9.19 41.9.41 41.12.46 43.14.2 44.15.31 45.6.6 45.7.12 45.7.13 45.7.14 45.7.15 45.10.27 45.14.22 45.14.23 45.14.24 46.4.4 46.6.14 46.6.15 53.5.8 55.1.15 65.21.8"
  },
  {
   "id": "root-g3878",
@@ -52789,5 +52792,73 @@ window.RADAR_LEXICON_NT = [
    29
   ],
   "refs": "41.17.29 65.9.17 65.9.18 65.14.10 65.19.20 65.20.10 65.21.8"
+ },
+ {
+  "id": "root-unmarried",
+  "label": "unmarried",
+  "kind": "keyword",
+  "forms": [
+   "unmarried"
+  ],
+  "orig": "ágamos ἄγαμος",
+  "strongs": "G22",
+  "meaning": "unmarried.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 6,
+  "first": [
+   43,
+   21,
+   9
+  ],
+  "firstAlign": [
+   45,
+   7,
+   8
+  ],
+  "refs": "43.21.9 45.7.8 45.7.11 45.7.32 45.7.34"
+ },
+ {
+  "id": "root-absent",
+  "label": "absent",
+  "kind": "keyword",
+  "forms": [
+   "absent"
+  ],
+  "orig": "ápeimi ἄπειμι",
+  "strongs": "G548",
+  "meaning": "to be away.",
+  "certainty": "standard",
+  "share": 78,
+  "related": [],
+  "count": 4,
+  "first": [
+   45,
+   5,
+   3
+  ],
+  "refs": "45.5.3 46.10.11 46.13.10 50.2.5"
+ },
+ {
+  "id": "root-undefiled",
+  "label": "undefiled",
+  "kind": "keyword",
+  "forms": [
+   "undefiled"
+  ],
+  "orig": "amíantos ἀμίαντος",
+  "strongs": "G283",
+  "meaning": "unsoiled, i.e. (figuratively) pure.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 4,
+  "first": [
+   57,
+   7,
+   26
+  ],
+  "refs": "57.7.26 57.13.4 58.1.27 59.1.4"
  }
 ];
