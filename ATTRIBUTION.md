@@ -129,18 +129,18 @@
 - **Reference lexicons (v70):** Gesenius' Hebrew Lexicon, Wilhelm
   Gesenius, English translation by Samuel Prideaux Tregelles
   (1847), public domain; short extracts via the Real Bible
-  Translation Project (realbible.tech), CC BY 4.0. 371
+  Translation Project (realbible.tech), CC BY 4.0. 561
   high-traffic extracts checked against BDB (1906), traced
   Plain sense, and cited verses in exact BSB, labeled
-  checked in the app (83 corrected in checking: homograph
+  checked in the app (115 corrected in checking: homograph
   leads trimmed or Hebrew reference numbering aligned to
-  the BSB; 30 wrong-core/borderline extracts pulled across six
-  batches); the remaining 5,267 labeled unchecked. Thayer's Greek-English Lexicon, Joseph
+  the BSB; 40 wrong-core/borderline extracts pulled across
+  checking batches); the remaining 5,147 labeled unchecked. Thayer's Greek-English Lexicon, Joseph
   Henry Thayer (1889), public domain; Every Promise edition,
   CC0. Full articles, no cap (v255), keyed by Strong's number:
-  5,291 entries stand; 13 entries restored v255 from a
+  5,292 entries stand; 13 entries restored v255 from a
   print transcription, 9 more restored v256 verified
-  against print plus G2909 under its true key; 17 pulled
+  against print plus G2909 under its true key; 18 Strong's-G
   numbers have no separate Thayer article (covered under
   base article) — honest absence.
 - **Commentary (v70):** Jamieson-Fausset-Brown, *Commentary
@@ -218,4 +218,4 @@
   domain, CC BY 4.0 stays CC BY 4.0 — and is not
   relicensed by the MIT file.
 
-- **Verse-match layer (v257):** derived from STEPBible TAHOT/TAGNT alignment (Tyndale House / STEPBible.org, CC BY 4.0) by guarded unique gloss-match — 16,374 rows, labeled verse match only, never a verified trace.
+- **Verse-match layer (v257, guarded v258):** derived from STEPBible TAHOT/TAGNT alignment (Tyndale House / STEPBible.org, CC BY 4.0) by guarded unique gloss-match — 16,126 rows, labeled verse match only, never a verified trace.

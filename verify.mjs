@@ -7,7 +7,7 @@
        against README, recomputes the bundle checksum,
        checks the Download All manifest (133 files,
        all present), counts traced entries
-       (3,783 OT / 2,020 NT), checks Kid story
+       (3,897 OT / 2,098 NT), checks Kid story
        counts/labels (232 cards, 217 printed
        shortened/cleaned openings, 15 scan-damaged
        title+reference, 34 simplified titles), and
@@ -41,8 +41,8 @@ const files = readdirSync(booksDir)
 
 const EXPECTED = {
   books: 66, chapters: 1189, verses: 31102,
-  downloadAll: 133, tracedOT: 3783, tracedNT: 2020,
-  alignedFirst: 4102, firstAlign: 1309, alignNone: 392,
+  downloadAll: 133, tracedOT: 3897, tracedNT: 2098,
+  alignedFirst: 4294, firstAlign: 1309, alignNone: 392,
   caseVariantAnchors: 13,
   kidStories: 232, kidPrinted: 217, kidDamaged: 15,
   kidSimplified: 34,
@@ -437,7 +437,7 @@ check("Smooth Trail switch",
   idxHtml.includes("trail-focus") && idxHtml.includes("from") &&
   appJs.includes("paintDeepLinkNote(); /* v247") &&
   appJs.includes("onTrailVisit") &&
-  swJs.includes("radar-reference-completion-v257") &&
+  swJs.includes("radar-reference-completion-v258") &&
   swJs.includes("e.waitUntil(refresh") &&
   stylesCss.includes("scrollbar-gutter:stable") &&
   stylesCss.includes("body.trail-focus .deep-link-hint{min-height:132px}") &&
@@ -451,7 +451,7 @@ check("Still Trail landing",
   stylesCss.includes(".verse.flash.steady{animation:none}") &&
   !stylesCss.includes(".verse.flash{background:var(--highlight); border-radius:8px; padding") &&
   idxHtml.includes("Adventure-Bible-Trail-/") &&
-  swJs.includes("radar-reference-completion-v257"));
+  swJs.includes("radar-reference-completion-v258"));
 
 /* v249: instant Trail return — no fetch storm, tap feedback. */
 check("Instant Trail return",
@@ -459,46 +459,46 @@ check("Instant Trail return",
   !swJs.includes("isNetworkFirst(url) ||") &&
   appJs.includes("Returning to Trail…") &&
   appJs.includes("returnWired") &&
-  swJs.includes("radar-reference-completion-v257"));
+  swJs.includes("radar-reference-completion-v258"));
 
 /* v250: Verse popup rides the return URL. */
 check("Verse popup return road",
   appJs.includes('out.popup = "verse"') &&
   appJs.includes('"&popup=" + trailReturn.popup') &&
-  swJs.includes("radar-reference-completion-v257"),
+  swJs.includes("radar-reference-completion-v258"),
   "popup=verse survives Trail->Radar->Trail; " +
   "Back pill returns ?milestone=N&popup=verse");
 
 /* v251: Reference completion batch 1. */
 check("Reference completion batch 1",
-  appJs.includes("79.4% New") &&
-  swJs.includes("radar-reference-completion-v257"),
+  appJs.includes("79.8% New") &&
+  swJs.includes("radar-reference-completion-v258"),
   "coverage 78.8 OT / 78.9 NT, Gesenius batch 2, " +
   "Treasury top ten, Easton/Smith caps deepened");
 
 /* v253: Reference completion batch 2. */
 check("Reference completion batch 2",
-  appJs.includes("79.4% New") &&
-  appJs.includes("batch 6 v257") &&
-  swJs.includes("radar-reference-completion-v257"),
+  appJs.includes("79.8% New") &&
+  appJs.includes("batch 7 v258") &&
+  swJs.includes("radar-reference-completion-v258"),
   "JFB 400/Henry 600/Thayer 600/ISBE 600+884, " +
   "Gesenius batch 3 (220 checked), coverage 79.0/79.0");
 
 /* v254: Reference completion batch 3. */
 check("Reference completion batch 3",
-  appJs.includes("batch 6 v257") &&
-  appJs.includes("79.4% New") &&
-  swJs.includes("radar-reference-completion-v257"),
+  appJs.includes("batch 7 v258") &&
+  appJs.includes("79.8% New") &&
+  swJs.includes("radar-reference-completion-v258"),
   "ISBE 3,992, Easton/Smith full, JFB/Henry 1,200, " +
   "Thayer 1,800, Gesenius batch 4 (255 checked), " +
   "coverage 79.1/79.1");
 
 /* v255: Reference completion batch 4. */
 check("Reference completion batch 4",
-  appJs.includes("batch 6 v257") &&
+  appJs.includes("batch 7 v258") &&
   appJs.includes("full article") &&
   appJs.includes("full note") &&
-  swJs.includes("radar-reference-completion-v257"),
+  swJs.includes("radar-reference-completion-v258"),
   "JFB full notes, Thayer full articles (5,281), " +
   "Gesenius batch 5 (292 checked), Septuagint " +
   "tappable 2,952, Henry excerpt limit named");
@@ -506,25 +506,34 @@ check("Reference completion batch 4",
 
 /* v256: Reference completion batch 5. */
 check("Reference completion batch 5",
-  appJs.includes("batch 6 v257") &&
-  appJs.includes("79.4% New") &&
-  appJs.includes('OFFLINE_CACHE = "radar-reference-completion-v257"') &&
+  appJs.includes("batch 7 v258") &&
+  appJs.includes("79.8% New") &&
+  appJs.includes('OFFLINE_CACHE = "radar-reference-completion-v258"') &&
   !appJs.includes('"79.2% Old " + +') &&
-  swJs.includes("radar-reference-completion-v257"),
+  swJs.includes("radar-reference-completion-v258"),
   "Gesenius batch 6 (371 checked), Thayer 5,291, " +
   "traced 3,768/2,012, coverage 79.2/79.2, audit fixes");
 
 
 /* v257: Reference completion batch 6. */
 check("Reference completion batch 6",
-  appJs.includes("batch 6 v257") &&
+  appJs.includes("batch 7 v258") &&
   appJs.includes("Verse match \u2014 not traced") &&
-  appJs.includes('OFFLINE_CACHE = "radar-reference-completion-v257"') &&
+  appJs.includes('OFFLINE_CACHE = "radar-reference-completion-v258"') &&
   !appJs.includes('"48 MB in all') === false &&
-  swJs.includes("radar-reference-completion-v257"),
+  swJs.includes("radar-reference-completion-v258"),
   "verse-match 16,374 rows never traced, Gesenius " +
   "batch 7 (445 checked), Thayer G52 split (5,292), " +
   "traced 3,783/2,020, coverage 79.2/79.4");
+
+/* v258: Reference completion batch 7. */
+check("Reference completion batch 7",
+  appJs.includes("batch 7 v258") &&
+  appJs.includes("79.8% New") &&
+  swJs.includes("radar-reference-completion-v258"),
+  "Gesenius batch 8 (561 checked), u=2 tier 192 entries, " +
+  "verse-match guarded 16,126 rows, traced 3,897/2,098, " +
+  "coverage 79.4/79.8");
 
 /* Optional verse-by-verse diff against fresh bsb.txt. */
 const bsbPath = process.argv[2];
@@ -591,3 +600,4 @@ if (bsbPath) {
 }
 
 process.exit(failures ? 1 : 0);
+

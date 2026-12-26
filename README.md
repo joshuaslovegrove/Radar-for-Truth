@@ -135,13 +135,13 @@ Library live in the household version.
 2. Deeper: traced roots, name meanings, thread forward — done
    (Dec 23, 2026): 831 traced entries (489 roots, 342 names) under
    Genesis (that day's count; the Bible-wide traced layer now
-   stands at 3,783 OT and 2,020 NT entries, v257); with the Bible-wide traced layer (piece 3) measured
+   stands at 3,897 OT and 2,098 NT entries, v258); with the Bible-wide traced layer (piece 3) measured
    coverage is 84.0% of Genesis content words carrying a deep dive,
    the rest labeled not yet traced
 3. All 66 books + search + @ references — done (Dec 23, 2026):
    66 books / 1,189 chapters / 31,102 verses exact BSB, loaded book
    by book; traced layer Bible-wide (Hebrew roots OT, Greek roots NT,
-   name meanings) covering 79.2% of Old Testament and 79.4% of
+   name meanings) covering 79.4% of Old Testament and 79.8% of
    New Testament content words, the rest labeled not yet traced;
    word/phrase search
    with first mention starred, reference search, @ reference chips.
@@ -3724,3 +3724,26 @@ via OpenBible.info are CC BY 4.0. Full list in
     line, Sources merge artifacts, ATTRIBUTION starter
     counts (127+106), untagged (25) vs blank (16) split.
     Download All 133 files, about 48 MB.
+170bw. Reference completion batch 7 v258 (Dec 25, 2026;
+    Joshua, 10:12 PM: next): Gesenius checking batch 8,
+    larger — next 120 highest-occurrence unchecked,
+    96 stand checked (561 total), 20 corrected trims,
+    4 wrong-core pulled (H560 H7927 H2256 H5715);
+    5,147 remain unchecked, labeled; next H2555.
+    Not-yet u=2 tier named as such: 192 new entries
+    (114 OT / 78 NT) + 79 form patches, contains-share
+    and verse-alignment >=70% (2/2 at this tier);
+    kneaded hyphen form dropped (well-kneaded renders
+    another root); traced layer 3,897 OT / 2,098 NT;
+    coverage Genesis 84.0%, OT 79.4%, NT 79.8%.
+    Verse-match precision audit: deterministic 120-row
+    stratified sample (70 OT / 50 NT), 118 correct,
+    1 uncertain, 1 wrong — about 98.0% population-
+    weighted strict precision, phrase-level criterion;
+    occurrence-ambiguity guard (form occurrences >
+    lemma occurrences) and about-gloss guard applied,
+    248 rows removed; 16,126 rows / 16,574 tokens
+    stand; must-gloss display polarity fixed.
+    Partials audit: stale Gesenius/Thayer counts in
+    ATTRIBUTION corrected. Download All 133 files,
+    about 48 MB.
