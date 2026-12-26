@@ -5792,4 +5792,8 @@ via OpenBible.info are CC BY 4.0. Full list in
       Library (about 92 MB), like every
       other user-visible surface.
     - Verifier pins manifest.json so the
-      miss cannot return silently.
+      miss cannot return silently. That
+      pin extends the existing v335
+      tier-label check (renamed for v336),
+      so the check count correctly stays
+      123 — no new check was added.

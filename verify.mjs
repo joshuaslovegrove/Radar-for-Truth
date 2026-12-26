@@ -2383,6 +2383,8 @@ check("v336 manifest tier-label",
   !idxHtml.includes("<strong>Download All for Offline</strong>") &&
   readme.includes("225cu. Tier-label naming v335") &&
   readme.includes("225cv. Manifest tier-label v336") &&
+  readme.includes("pin extends the existing v335") &&
+  readme.includes("check count correctly stays") &&
   !manifestJson.includes("works offline after Download All") &&
   manifestJson.includes("Core Bible & Guided about 11 MB") &&
   idxHtml.includes("Radar for Truth \u2014 v336") &&
