@@ -402,11 +402,15 @@ html[data-dive-mode="kid"] .word::after{
 /* Study marks v27 (Joshua, Dec 24 2026, 2:38 AM): toggle
    beside A− A+. Off = underlines disappear for calm,
    distraction-free reading; every word remains tappable
-   and the highlighted landing verse still shows. Scoped
-   to the verses and the Read legend; How to Use examples
-   and other UI underlines are untouched. */
-html[data-study-marks="off"] #verses .word.deep-word,
-html[data-study-marks="off"] #verses .word:hover,
+   and the highlighted landing verse still shows.
+   v342 (Joshua Dec 26, 2026, 5:17 PM screenshot): the off
+   scope was #verses only, so Foundations worksheet words
+   stayed underlined with marks off. Off now covers every
+   tappable .word wherever it stands (Read, worksheets);
+   Guide .deep-example teaching examples and pill/chip
+   cues stay untouched. */
+html[data-study-marks="off"] .word.deep-word,
+html[data-study-marks="off"] .word:hover,
 html[data-study-marks="off"] #marksLegend .deep-example{
   text-decoration-line:none;
 }

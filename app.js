@@ -1,3 +1,4 @@
+/* Study marks off everywhere v342 (Joshua Dec 26, 2026 5:17 PM screenshot): marks-off scope widened from #verses to every tappable .word, so Foundations worksheets read calm with marks off; words stay tappable, Guide examples untouched. BSB untouched. Cache v342. */
 /* Return pill + highlight v341 (Joshua Dec 26, 2026 5:10 PM screenshot): return label wraps, stale keyboard inset cleared so pill rests above tabs, verse highlight padding cloned so number/bar never clip. BSB untouched. Cache v341. */
 /* Integrity copy fixes v340 (Joshua Dec 26, 2026 4:46 PM "Ok fix"): offline seed title carries tier+size, tap-any-word copy qualified (traced show root, untraced say so plainly), mission offline qualified, first-timer comment version corrected to v338. BSB untouched. Cache v340. */
 /* Mission pill v339 (Joshua screenshot Dec 26, 2026 4:37 PM: "Give Our Mission a pill right there"): Guide mission card carries its own Mission & why the BSB pill opening in place, Close returns exact; return pill overlap fixed — floating bar is flex, dismiss stands beside the button, never on its text. BSB untouched. Cache v339. */
@@ -30307,7 +30308,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v341";
+const OFFLINE_CACHE = "radar-reference-completion-v342";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

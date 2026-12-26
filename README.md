@@ -5940,3 +5940,19 @@ via OpenBible.info are CC BY 4.0. Full list in
       clears the floating pill.
     Download All unchanged, 217 files, about
     92 MB. Cache v341.
+
+225db. Study marks off everywhere v342
+    (Dec 26, 2026; Joshua 5:17 PM
+    screenshot, Foundations
+    worksheet 1).
+    Points:
+    - Marks-off scope was the Read
+      verses only, so worksheet
+      words stayed underlined with
+      Study marks turned off.
+    - Off now covers every tappable
+      word wherever it stands;
+      words remain tappable, Guide
+      teaching examples untouched.
+    Download All unchanged, 217 files, about
+    92 MB. Cache v342.
