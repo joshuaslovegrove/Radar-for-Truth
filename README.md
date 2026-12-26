@@ -4492,3 +4492,35 @@ via OpenBible.info are CC BY 4.0. Full list in
     headword candidate). Partials audit: every
     headline count recounts exact from the shards.
     Download All 199 files, about 61 MB.
+
+188ck. Reference completion batch 28 v288 (Dec 26, 2026;
+    Joshua: next): Gesenius no-match tier 2 —
+    358 vowel-insensitive candidates (4,403
+    occurrences; dagesh/shin-sin kept; 51 heads
+    already claimed by a standing extract, strictest
+    scrutiny — 19 stand only where the article
+    explicitly treats this form/sense, 32 rejected)
+    from the gesenius-hebrew-dictionary dataset
+    (Tregelles 1857 text) checked against BDB
+    senses, Strong's definition, and lemma glosses;
+    288 stand checked (7,487 total, zero unchecked;
+    extracts exact substrings of dataset articles
+    as fetched Dec 26, 2026 from the repo's main
+    branch, no commit pinned — the substring claim
+    is against the articles as fetched that day;
+    homograph sections trimmed to the matching
+    sense), 70 rejected (H369 H1934 H895 H370 H1250 H3767 H1251 H2914 H4763 H3122 H1933 H3136 H8550 H3099 H350 H1595 H1596 H4484 H4844 H6497 H7590 H7948 H513 H2910 H4810 H5004 H5108 H5622 H6724 H7780 H8335 H8474 H220 H1076 H1702 H1720 H1894 H2157 H2281 H2511 H2514 H2516 H2835 H2922 H3055 H3112 H3139 H3222 H3829 H4215 H4251 H4262 H4329 H4360 H4564 H4761 H4797 H4827 H4995 H5196 H7005 H7063 H7407 H7547 H7634 H7796 H7942 H8012 H8363 H8619 —
+    cross-reference only, wrong homograph, fragment,
+    root-vs-derivative; cross-references not
+    followed).
+    Edition labeled per entry: 5,252 from Tregelles
+    1847, 2,235 from Tregelles 1857. 1,026 of 8,513
+    Hebrew numbers still have no extract — subset,
+    never claimed complete. Of those, 181 were
+    rejected across matched batches 1-6, 25 rejected
+    in tier 1, 70 rejected in tier 2, and 750 remain
+    in the no-match tiers (tiers 3-5 higher-risk
+    221, remaining 529 with no staged headword
+    candidate). Partials audit: every headline count
+    recounts exact from the shards.
+    Download All 199 files, about 61 MB.

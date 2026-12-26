@@ -171,7 +171,7 @@
   print here — parallel to the 1857 dataset limit
   below; neither side was checked against a
   printed page in this app);
-  1,947 extracts are from the 1857 text via the
+  2,235 extracts are from the 1857 text via the
   gesenius-hebrew-dictionary dataset named below.
   Each Root pill and caution names its edition.
   Every standing extract checked against BDB (1906) senses,
@@ -242,14 +242,23 @@
   checked the same way — 119 stand, 25 rejected
   (H1419 H433 H130 H8018 H359 H3204 H469 H6410 H204 H2367 H7958 H8447 H3659 H5646 H5752 H6825 H1192 H5817 H6176 H7631 H8195 H8240 H2661 H3501 H5814 —
   cross-reference only, wrong homograph, fragment;
-  cross-references not followed). 7,199 extracts
-  stand in all, every one checked; Hebrew numbers
-  without one (1,314 of 8,513) show no Gesenius
-  pill — of those, 181 were rejected across matched
-  batches 1-6, 25 rejected in tier 1, and 1,108
-  remain in the no-match tiers (tier 2: 358; tiers
-  3-5: 221; no staged candidate: 529); the extracts
-  are a subset, never claimed complete. Thayer's Greek-English Lexicon, Joseph
+  cross-references not followed). No-match tier 2
+  (v288): 358 vowel-insensitive candidates (4,403
+  occurrences; 51 heads already claimed by a
+  standing extract — 19 stand only where the
+  article explicitly treats this form/sense, 32
+  rejected) checked the same way — 288 stand, 70
+  rejected (H369 H1934 H895 H370 H1250 H3767 H1251 H2914 H4763 H3122 H1933 H3136 H8550 H3099 H350 H1595 H1596 H4484 H4844 H6497 H7590 H7948 H513 H2910 H4810 H5004 H5108 H5622 H6724 H7780 H8335 H8474 H220 H1076 H1702 H1720 H1894 H2157 H2281 H2511 H2514 H2516 H2835 H2922 H3055 H3112 H3139 H3222 H3829 H4215 H4251 H4262 H4329 H4360 H4564 H4761 H4797 H4827 H4995 H5196 H7005 H7063 H7407 H7547 H7634 H7796 H7942 H8012 H8363 H8619 —
+  cross-reference only, wrong homograph, fragment,
+  root-vs-derivative; cross-references not
+  followed). 7,487 extracts stand in all, every
+  one checked; Hebrew numbers without one (1,026
+  of 8,513) show no Gesenius pill — of those, 181
+  were rejected across matched batches 1-6, 25
+  rejected in tier 1, 70 rejected in tier 2, and
+  750 remain in the no-match tiers (tiers 3-5:
+  221; no staged candidate: 529); the extracts are
+  a subset, never claimed complete. Thayer's Greek-English Lexicon, Joseph
   Henry Thayer (1889), public domain; Every Promise edition,
   CC0. Full articles, no cap (v255), keyed by Strong's number:
   5,292 articles stand, covering 5,291 reachable numbers
