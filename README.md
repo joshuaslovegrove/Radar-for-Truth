@@ -4093,6 +4093,24 @@ via OpenBible.info are CC BY 4.0. Full list in
     Kid/Guided unchanged. Download All 199 files,
     about 61 MB.
 
+173ck. Reference completion batch 21 v273 (Dec 25, 2026;
+    Joshua, 11:51 PM: Gesenius missing extracts next):
+    source hunt found the gesenius-hebrew-dictionary
+    dataset (yesudas/bible-dictionary-app, MIT repo;
+    Tregelles 1857 text public domain), 8,642 headword
+    articles. Headword-exact/folded-unique match to
+    missing lemmas: 2,014 candidates of 3,261 missing.
+    Missing-extracts batch 1: top 240 by occurrence
+    checked against BDB senses, Strong's definition,
+    and lemma glosses; 217 stand checked (5,469 total,
+    zero unchecked; extracts exact substrings,
+    homograph articles trimmed to the matching sense),
+    23 rejected (fragment entries, wrong homograph,
+    cross-reference only). 3,044 of 8,513 Hebrew
+    numbers still have no extract — subset, never
+    claimed complete. Download All 199 files, about
+    61 MB.
+
 172ck. Reference completion batch 20 v272 (Dec 25, 2026;
     Joshua, 11:48 PM: next): Gesenius checking
     batch 21, final — remaining 587 unchecked

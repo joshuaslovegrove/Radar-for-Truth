@@ -173,8 +173,20 @@
   set: homograph leads trimmed or Hebrew reference
   numbering aligned to the BSB; 489 wrong-core/borderline
   extracts pulled across checking batches); zero unchecked
-  among standing extracts. 5,252 extracts stand in all;
-  Hebrew numbers without one (3,261 of 8,513) show no
+  among standing extracts. Missing-extracts batch 1
+  (v273): the gesenius-hebrew-dictionary dataset in the
+  MIT-licensed yesudas/bible-dictionary-app repository
+  (Tregelles 1857 printing, public domain; 8,642
+  headword articles, not collated against print here)
+  matched headword-exact or folded-unique to 2,014 of
+  the 3,261 then-missing lemmas; top 240 by occurrence
+  checked against BDB senses, Strong's definition, and
+  lemma glosses — 217 stand (extracts are exact
+  substrings, homograph articles trimmed to the
+  matching sense), 23 rejected (fragment entries,
+  wrong homograph, cross-reference only). 5,469
+  extracts stand in all, every one checked; Hebrew
+  numbers without one (3,044 of 8,513) show no
   Gesenius pill — the extracts are
   a subset, never claimed complete. Thayer's Greek-English Lexicon, Joseph
   Henry Thayer (1889), public domain; Every Promise edition,
