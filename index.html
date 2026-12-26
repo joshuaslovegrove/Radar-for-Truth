@@ -121,7 +121,7 @@ if(q.get('mode')==='kid')document.body.classList.add('trail-focus');}}catch(e){}
         <button id="settingsListenSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Listen</strong><span id="settingsListenStatus">Normal speed</span></button>
         <button id="settingsBackupSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Backup</strong><span id="settingsBackupStatus">Never backed up</span></button>
         <button id="settingsOfflineSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Offline</strong><span id="settingsOfflineStatus">Offline: checking…</span></button>
-        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v317 · licenses</span></button>
+        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v318 · licenses</span></button>
         <button id="howtoBtn" class="settings-seed-pill settings-guide-seed" type="button"
           data-guide-context="settings" aria-haspopup="dialog"
           aria-expanded="false" aria-controls="seedPopup"
@@ -275,7 +275,7 @@ if(q.get('mode')==='kid')document.body.classList.add('trail-focus');}}catch(e){}
       </div>
       <div id="settingsSourcesBody" class="settings-popup-body hidden">
         <p class="study-popup-intro">Where every word and source comes from.</p>
-        <p class="aa-version">Radar for Truth — v317</p>
+        <p class="aa-version">Radar for Truth — v318</p>
         <div class="study-popup-choices">
           <button id="bsbCountsChoice" class="study-popup-choice"
             type="button" aria-haspopup="dialog"
@@ -680,7 +680,7 @@ if(q.get('mode')==='kid')document.body.classList.add('trail-focus');}}catch(e){}
       <div class="offline-pill-row read-overview-row">
       <button id="overviewToggle" class="overview-link" type="button"
         aria-expanded="false" aria-controls="contextCard">▸ Overview &amp; key words</button>
-        <button id="offlinePill" class="btn offline-pill" type="button"
+        <button id="offlinePill" class="btn offline-pill hidden" type="button"
           aria-label="Offline status — open Settings to download for offline">Offline: checking…</button>
         <button id="installPillBtn" class="btn offline-pill install-pill install-open hidden" type="button"
           aria-haspopup="dialog" aria-controls="seedPopup" aria-expanded="false"
@@ -1721,7 +1721,9 @@ if(q.get('mode')==='kid')document.body.classList.add('trail-focus');}}catch(e){}
       <details class="faq-details">
         <summary id="guide-install">How do I put Radar on my home screen?</summary>
         <p class="note">Tap the <strong>⬇ Install app</strong> pill on the
-          Read screen. Radar checks your phone first, then shows
+          Read screen — or the button below. Once Radar is
+          installed, that pill retires on its own. Radar checks
+          your phone first, then shows
           only the taps your phone needs — one tap when your
           browser offers it, plain numbered steps when it does not.
           It is free, asks for no account, and your place and

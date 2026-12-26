@@ -1,3 +1,4 @@
+/* v318 Pill retire: Install pill hides when installed/APK/remembered; Offline pill hides when ready, returns only when action needed; Overview stays. Download All 217 files, about 92 MB. */
 /* v317 Install ease: Install pill detects prompt/iOS/Android/in-app, steps popup, Guide + first-visit dismiss. Download All 217 files, about 92 MB. */
 /* v316 Guide bar off: tab Guide dock removed; top Guide full, Settings Guide seed popup. Download All 217 files, about 92 MB. */
 /* v314 Learn more popup: every Learn more / honesty fold is a pill opening centered points popup in place; swap-top leaf inside nested popup, Close returns exact. Download All 217 files, about 92 MB. */
@@ -767,7 +768,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v317";
+const CACHE = "radar-reference-completion-v318";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest

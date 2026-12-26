@@ -43,5 +43,12 @@
       "type": "image/svg+xml",
       "purpose": "any"
     }
-  ]
+  ],
+  "related_applications": [
+    {
+      "platform": "webapp",
+      "url": "https://joshuaslovegrove.github.io/Radar-for-Truth/manifest.json"
+    }
+  ],
+  "prefer_related_applications": false
 }

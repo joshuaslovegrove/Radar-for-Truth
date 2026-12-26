@@ -26608,7 +26608,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v317";
+const OFFLINE_CACHE = "radar-reference-completion-v318";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
@@ -26742,7 +26742,24 @@ function paintOfflineStatus() {
   const pill = document.getElementById("offlinePill");
   if (pill) {
     /* v297: short pill; full count/kept-for-now
-       truth stands in Settings and aria-label. */
+       truth stands in Settings and aria-label.
+       v318 pill retire (Joshua Dec 26, 2026
+       ~11:55 AM screenshot: "Once I install or
+       download all those pills didn't
+       disappear"): the Read pill is an action
+       signal, not a trophy. Ready (Download All
+       complete, or APK built-in), still-checking,
+       and not-available states hide it — the
+       full status line stands in Settings. It
+       returns only when action is needed: not
+       kept, partly kept, or re-download after
+       an update refreshes the kept files. */
+    const ready = inApk ||
+      (offlineKeptLast !== null &&
+       offlineKeptLast >= total);
+    const hide = ready || offlineKeptLast === null ||
+      !("caches" in window);
+    pill.classList.toggle("hidden", hide);
     pill.textContent = offlineShortText();
     pill.setAttribute("aria-label", text +
       " — open Settings to download for offline");
@@ -28220,10 +28237,25 @@ setupFirstChapter();
   const isAndroid = /Android/i.test(ua);
   const standalone =
     window.matchMedia("(display-mode: standalone)").matches ||
+    window.matchMedia("(display-mode: minimal-ui)").matches ||
+    window.matchMedia("(display-mode: fullscreen)").matches ||
     window.navigator.standalone === true;
-  const installed = standalone || webView;
+  /* v318 pill retire: the APK bridge counts as
+     installed even if the WebView tag is absent,
+     and an install finished in this browser is
+     remembered — a later ordinary Chrome/Safari
+     tab is not standalone, so without the memory
+     the pill came back after installing (Joshua
+     screenshot Dec 26, 2026 ~11:55 AM). The
+     Settings/Guide road stays usable from a
+     browser tab in case Radar was uninstalled. */
+  const inApk = !!window.RadarAndroid;
+  const remembered = !!store.get("radarInstalled", false);
+  const installed = standalone || webView || inApk;
+  if (installed) store.set("radarInstalled", true);
   let deferred = null;
   function showInstalled(text) {
+    store.set("radarInstalled", true);
     if (pill) pill.classList.add("hidden");
     if (whisper) whisper.classList.add("hidden");
     if (settingsBtn) {
@@ -28241,13 +28273,42 @@ setupFirstChapter();
     }
   }
   if (installed) {
-    showInstalled("Radar is installed on this device and " +
-      "opening full-screen. Your place, journal, and settings " +
-      "live in this same storage.");
+    showInstalled(inApk
+      ? "Radar is installed on this device as the " +
+        "Android app. Your place, journal, and settings " +
+        "live in this same storage."
+      : "Radar is installed on this device and " +
+        "opening full-screen. Your place, journal, and settings " +
+        "live in this same storage.");
     return;
+  }
+  if (remembered) {
+    /* Installed from this browser before; this tab
+       is just a tab. Pill and note retire; the
+       Settings/Guide install road below stays
+       wired in case Radar was uninstalled. */
+    if (pill) pill.classList.add("hidden");
+    if (whisper) whisper.classList.add("hidden");
+  } else if (navigator.getInstalledRelatedApps) {
+    /* Chrome can name an installed copy even in a
+       browser tab (manifest related_applications).
+       Best-effort: silence means no answer, and
+       the pill simply stands as before. */
+    navigator.getInstalledRelatedApps()
+      .then(apps => {
+        if (apps && apps.length) {
+          store.set("radarInstalled", true);
+          if (pill) pill.classList.add("hidden");
+          if (whisper) whisper.classList.add("hidden");
+        }
+      }).catch(() => {});
   }
   function paintPill() {
     if (!pill) return;
+    if (store.get("radarInstalled", false)) {
+      pill.classList.add("hidden");
+      return;
+    }
     if (typeof trailFocus !== "undefined" && trailFocus) {
       pill.classList.add("hidden");
       return;
@@ -28410,6 +28471,7 @@ setupFirstChapter();
   function maybeWhisper(tries) {
     if (!whisper) return;
     if (store.get("installHintDismissed", false)) return;
+    if (store.get("radarInstalled", false)) return;
     if (Date.now() <
         (store.get("installHintRestUntil", 0) || 0)) return;
     if (typeof trailFocus !== "undefined" && trailFocus)

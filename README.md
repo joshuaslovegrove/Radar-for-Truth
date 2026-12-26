@@ -5252,3 +5252,28 @@ via OpenBible.info are CC BY 4.0. Full list in
       never see the pill or the note
     Download All unchanged, 217 files, about
     92 MB. Cache v317.
+
+218ck. Pill retire v318
+    (Dec 26, 2026; Joshua ~11:55 AM
+    screenshot: "Once I install or
+    download all those pills didn't
+    disappear").
+    Points:
+    - Install pill retires once installed:
+      standalone, Android app, install
+      finished in this browser (remembered,
+      so a later browser tab stays clean),
+      or Chrome naming an installed copy
+    - Settings/Guide install road stays
+      usable from a browser tab
+    - Offline pill retires when ready:
+      Download All complete or built into
+      the Android app; full status stands
+      in Settings
+    - Offline pill returns only when
+      action is needed: not kept, partly
+      kept, or re-download after an update
+    - Overview & key words stays: chapter
+      content, one quiet line
+    Download All unchanged, 217 files, about
+    92 MB. Cache v318.
