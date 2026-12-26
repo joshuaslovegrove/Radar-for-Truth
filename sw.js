@@ -1,3 +1,4 @@
+/* v329 Listen upgrades: heading context, pronunciation, verse stepping, repeat, wake lock, portion play, sleep timer. */
 /* v328 Declutter: quiet Read canvas, Guide accordion, Settings summary rows, one-bar panel footer, Study five cards. */
 /* v323 Guided context/spectrum/culture/application: context line, STEPBible-gloss spectrum with BSB peeks, culture card, application chips + check-in pin. */
 /* v321 Everyday life: Guided hand-written labeled editorial sentence beneath Plain sense, 200 roots. */
@@ -772,7 +773,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v328";
+const CACHE = "radar-reference-completion-v329";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest

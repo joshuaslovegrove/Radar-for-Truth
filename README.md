@@ -5582,3 +5582,28 @@ via OpenBible.info are CC BY 4.0. Full list in
       Words Garden
     Download All unchanged, 217 files, about
     92 MB. Cache v328.
+
+225co. Listen upgrades v329
+    (Dec 26, 2026; Joshua 2:22 PM spec).
+    Points:
+    - Verse-by-verse queue stands; BSB
+      section headings spoken gently as
+      context, editorial never Scripture
+    - Spoken-only pronunciation for hard
+      names and poetic pauses; visible
+      BSB text never altered
+    - Exact verse stepping replaces -10s;
+      repeat-verse loop toggle
+    - Media Session lock-screen verse
+      controls; Screen Wake Lock while
+      playing, released on pause/stop
+    - Follow voice yields to manual scroll;
+      highlight always stands
+    - Reading Plans: Listen to portion
+      plays the whole portion chapter
+      by chapter on the same Listen bar
+    - Sleep timer Off, 15m, 30m in
+      Settings Listen; gentle stop,
+      no alarm
+    Download All unchanged, 217 files, about
+    92 MB. Cache v329.

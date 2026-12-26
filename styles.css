@@ -5814,3 +5814,14 @@ html[data-easy="on"] .panel-foot-menu-body .bridge-btn{min-height:60px}
   color:var(--muted); font-size:.88em}
 .study-garden-card .seed-garden{order:1}
 .study-garden-card .seed-pill{width:100%; justify-content:center}
+
+/* Listen upgrades v329: verse stepping, repeat toggle,
+   sleep timer pills. Selected stands by check-weight
+   underline plus pressed state, never color alone. */
+.listen-mini-btn.selected,.settings-sleep-btn.selected{
+  text-decoration:underline; text-underline-offset:4px;
+  border-color:var(--accent);
+}
+.settings-sleep-row{gap:8px}
+.settings-sleep-btn{min-height:52px; border-radius:999px; font-weight:bold}
+html[data-easy="on"] .settings-sleep-btn{min-height:64px}

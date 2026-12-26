@@ -1,3 +1,4 @@
+/* Listen upgrades v329 (Joshua Dec 26, 2026 2:22 PM spec): verse-by-verse queue stands, now with BSB section headings spoken gently as context, spoken-only pronunciation map and poetic pauses (visible BSB never altered); exact verse stepping replaces -10s, repeat-verse loop; Media Session lock-screen verse controls + Screen Wake Lock while playing; Follow voice yields to manual scroll; Reading Plans Listen to portion plays the whole portion; gentle sleep timer Off/15m/30m in Settings Listen. Cache v329. */
 /* Declutter v328 (Joshua Dec 26, 2026 2:19 PM spec): Read canvas quiet (auto-hide stands, Easy fixed; offline pill only when connectivity is lost; first-visit banners retire permanently once dismissed); Guide lookup accordion (one Open Settings link, no duplicate switches; Quick reference, questions, shortcuts as one-line rows); Settings Text & Display + Deep dive mode open at top, Listen/Backup/Offline/Sources/Guide/Request as one-line summary rows; Word Panel footer one bar Prev / Save / menu (Share, Copy Link, Compare) / Next; zero-entry source pills omitted (absence counts stand in Sources); Study five clean cards. BSB, labels, shortcuts, backup untouched. Cache v328. */
 /* Everyday capabilities v327 (Joshua Dec 26, 2026 2:13 PM spec): verse pill leads Listen/Copy verse/Note with quoted exact-BSB copy; Share discovery clean plain text (exact verse, lemma/transliteration, plain sense labeled, saved note, link); Search scope All/Old Testament/New Testament/Current Book with counts; Follow voice toggle on Listen mini-player (highlight always, scroll/page only when on, remembered); amber Settings dot + Quick Export in Backup only at 5+ saved items and no export in 30 days; print/journal BSB attribution kept. BSB untouched. Cache v327. */
 /* Navigation upgrades v326 (Joshua Dec 26, 2026 2:07 PM): return road is one floating pill in thumb range naming its origin, dismiss beside it, lifting above Listen mini-player/Trail dock/keyboard; shorthand resume — Continue card and picker quick pill read Resume with exact place, picker jump box shows shorthand examples (gen 1, ps 23:1); book flow strip at chapter end steps book to book with chapter-of-book standing; Pages swipe gains mouse/trackpad drag and swipe anywhere on the reading surface with a gentle page-turn settle, buttons/edge taps/keys unchanged. BSB and labels untouched. Cache v326. */
@@ -4673,7 +4674,7 @@ const els = {};
  "searchInput","searchStatus","searchClear","searchHinge",
  "searchResults","returnBar","returnBtn","returnDismiss",
  "planPicker","planStatus","planNextHeading","planNextRange","planNextNote",
- "planReadBtn","planDoneBtn","planStartInput","planStartBtn","planStartStatus",
+ "planReadBtn","planListenBtn","planDoneBtn","planStartInput","planStartBtn","planStartStatus",
  "planRestartBtn","planRestartConfirm","planRestartText","planRestartYes",
  "planRestartNo","planListHeading","planJumpNext","planList",
  "doctrineLines","doctrineWords","doctrineWordDetail",
@@ -4696,7 +4697,7 @@ const els = {};
  "questionSwitch","questionNote",
  
  "deepLinkGrownUpExit","deepLinkGrownUpConfirm",
- "printChapterBtn","printFooter","listenMini","listenMiniToggle","listenMiniBack","listenMiniSpeed","listenMiniFollow","listenMiniStop","listenMiniRef","backupPrompt","backupPromptText","backupPromptExport","backupPromptDismiss"
+ "printChapterBtn","printFooter","listenMini","listenMiniToggle","listenMiniBack","listenMiniNext","listenMiniRepeat","listenMiniSpeed","listenMiniFollow","listenMiniStop","listenMiniRef","backupPrompt","backupPromptText","backupPromptExport","backupPromptDismiss"
 ].forEach(id => { els[id] = $(id); });
 
 function savePlace() {
@@ -6198,7 +6199,10 @@ function paintSettingsSeeds() {
         ? "Not available in this browser"
         : LISTEN_SPEED_LABELS[listenSpeed] + " speed \u00b7 " +
           (typeof listenStopAfter !== "undefined" && listenStopAfter
-            ? "stops after chapter" : "continues"));
+            ? "stops after chapter" : "continues") +
+          (typeof listenSleepTimer !== "undefined" && listenSleepTimer
+            ? " \u00b7 sleep " + listenSleepTimer + "m" : ""));
+    if (typeof paintListenSleep === "function") paintListenSleep();
     document.querySelectorAll(".settings-speed-btn")
       .forEach(btn => {
         const on = btn.dataset.settingsSpeed === listenSpeed;
@@ -11636,8 +11640,144 @@ const listen = {
   mode: "idle", book: -1, chapter: 0, verse: 1,
   verseStartedAt: 0, pausedAt: 0, elapsedBeforePause: 0,
   token: 0, pauseReason: null, restartOnResume: false,
-  note: ""
+  note: "", repeatVerse: false, portion: null,
+  headingKey: "", announceChapter: false,
+  followYieldUntil: 0
 };
+/* Listen upgrades v329: sleep timer setting (minutes,
+   0 = off), remembered on device and carried in backup
+   like speed and voice. The countdown itself is
+   session-only and never survives a reload. */
+let listenSleepTimer = Number(store.get("listenSleepTimer", 0));
+if (![0, 15, 30].includes(listenSleepTimer)) listenSleepTimer = 0;
+let listenSleepTimeout = null;
+function clearListenSleep() {
+  if (listenSleepTimeout) clearTimeout(listenSleepTimeout);
+  listenSleepTimeout = null;
+}
+function armListenSleep() {
+  clearListenSleep();
+  if (!listenSleepTimer) return;
+  if (listen.mode !== "playing" && listen.mode !== "paused") return;
+  listenSleepTimeout = setTimeout(() => {
+    listenSleepTimeout = null;
+    stopListen("Sleep timer stopped Listen. Rest well.");
+  }, listenSleepTimer * 60 * 1000);
+}
+function setListenSleepTimer(minutes) {
+  if (![0, 15, 30].includes(minutes)) return;
+  listenSleepTimer = minutes;
+  store.set("listenSleepTimer", listenSleepTimer);
+  armListenSleep();
+  paintListenSleep();
+  if (typeof paintSettingsSeeds === "function") paintSettingsSeeds();
+}
+function paintListenSleep() {
+  document.querySelectorAll(".settings-sleep-btn").forEach(btn => {
+    const on = Number(btn.dataset.sleep) === listenSleepTimer;
+    btn.setAttribute("aria-pressed", on ? "true" : "false");
+    btn.classList.toggle("selected", on);
+  });
+}
+/* Screen Wake Lock v329: held only while playing so the
+   screen does not suspend speech mid-chapter; released
+   on pause, stop, and finish. Unsupported browsers and
+   refusals are silent — Listen still plays. */
+let listenWakeLock = null;
+function requestListenWakeLock() {
+  if (listenWakeLock || !navigator.wakeLock ||
+      typeof navigator.wakeLock.request !== "function") return;
+  try {
+    navigator.wakeLock.request("screen").then(lock => {
+      if (listen.mode !== "playing") {
+        try { lock.release(); } catch (e) {}
+        return;
+      }
+      listenWakeLock = lock;
+      lock.addEventListener("release", () => {
+        if (listenWakeLock === lock) listenWakeLock = null;
+      });
+    }).catch(() => {});
+  } catch (e) {}
+}
+function releaseListenWakeLock() {
+  const lock = listenWakeLock;
+  listenWakeLock = null;
+  if (lock) { try { lock.release(); } catch (e) {} }
+}
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible" &&
+      listen.mode === "playing") requestListenWakeLock();
+});
+/* Spoken-only pronunciation v329: the visible BSB text
+   is never altered; only the string handed to the voice
+   swaps hard names for a sound-alike spelling. */
+const LISTEN_PRONUNCIATION = {
+  Melchizedek: "mel-KIZ-uh-dek",
+  Nebuchadnezzar: "neb-yuh-kud-NEZ-er",
+  Zacchaeus: "za-KEE-us",
+  Caesarea: "ses-uh-REE-uh",
+  Mephibosheth: "meh-FIB-oh-sheth",
+  Sennacherib: "seh-NAK-er-ib",
+  Zerubbabel: "zeh-RUB-uh-bel",
+  Jehoshaphat: "jeh-HOSH-uh-fat",
+  Jehoiachin: "jeh-HOY-uh-kin",
+  Rehoboam: "ree-uh-BOH-um",
+  Hezekiah: "hez-uh-KY-uh",
+  Gethsemane: "geth-SEM-uh-nee",
+  Golgotha: "GOL-guh-thuh",
+  Capernaum: "kuh-PER-nay-um",
+  Beersheba: "beer-SHEE-buh",
+  Abimelech: "uh-BIM-uh-lek",
+  Methuselah: "meh-THOO-zuh-luh",
+  Nicodemus: "nik-uh-DEE-mus",
+  Onesimus: "oh-NES-uh-mus",
+  Philemon: "fy-LEE-mun",
+  Habakkuk: "huh-BAK-uk",
+  Zephaniah: "zef-uh-NY-uh",
+  Haggai: "HAG-ee-eye",
+  Malachi: "MAL-uh-ky"
+};
+function listenSpokenText(text, poetic) {
+  let spoken = String(text || "");
+  Object.keys(LISTEN_PRONUNCIATION).forEach(name => {
+    spoken = spoken.replace(
+      new RegExp("\\b" + name + "\\b", "g"),
+      LISTEN_PRONUNCIATION[name]);
+  });
+  /* Poetic lines breathe: a brief pause at the
+     semicolons and dashes the BSB already prints. */
+  if (poetic) {
+    spoken = spoken.replace(/;\s+/g, "; \u2026 ")
+      .replace(/\s+\u2014\s+/g, " \u2026 ");
+  }
+  return spoken;
+}
+/* BSB section headings before each verse, from the
+   bundled structure shard where it stands loaded;
+   poetic verses named by their block type. Editorial
+   headings are context, never Scripture. */
+function listenChapterShape() {
+  const headings = {}, poetic = new Set();
+  const all = window.RADAR_STRUCTURE || {};
+  const book = all[BOOKMETA[listen.book].name];
+  const blocks = book ? book[listen.chapter - 1] : null;
+  if (!Array.isArray(blocks)) return { headings, poetic };
+  let pending = [];
+  blocks.forEach(block => {
+    if (typeof block[1] === "string") { pending.push(block[1]); return; }
+    if (!Array.isArray(block[1]) || !block[1].length) return;
+    const first = block[1][0][0];
+    if (pending.length) {
+      headings[first] = (headings[first] || []).concat(pending);
+      pending = [];
+    }
+    if (/^q/.test(block[0])) {
+      block[1].forEach(seg => poetic.add(seg[0]));
+    }
+  });
+  return { headings, poetic };
+}
 function listenRefText() {
   return BOOKMETA[listen.book].name + " " + listen.chapter +
     ":" + listen.verse;
@@ -11679,7 +11819,19 @@ function paintListenMini(active) {
       ". Tap to change speed.");
   }
   if (els.listenMiniRef) {
-    els.listenMiniRef.textContent = listenRefText();
+    els.listenMiniRef.textContent = listenRefText() +
+      (listen.portion ? " \u00b7 portion" : "") +
+      (listen.repeatVerse ? " \u00b7 repeating" : "");
+  }
+  if (els.listenMiniRepeat) {
+    els.listenMiniRepeat.setAttribute("aria-pressed",
+      listen.repeatVerse ? "true" : "false");
+    els.listenMiniRepeat.classList.toggle("selected",
+      listen.repeatVerse);
+    els.listenMiniRepeat.setAttribute("aria-label",
+      "Repeat this verse " + (listen.repeatVerse ? "on" : "off") +
+      " \u2014 tap to turn " + (listen.repeatVerse ? "off" : "on") +
+      ". The verse repeats until you turn it off.");
   }
   if (els.listenMiniFollow) {
     els.listenMiniFollow.textContent =
@@ -11712,46 +11864,46 @@ function cycleListenSpeed() {
   const i = order.indexOf(listenSpeed);
   setListenSpeed(order[(i + 1) % order.length]);
 }
-/* -10s, honest approximation: speech synthesis has
-   no seek, so estimate elapsed listening from verse
-   lengths and rate, then restart at the earlier
-   verse that estimate lands in. Never exact. */
-function listenVerseSeconds(text) {
-  const chars = Math.max(1, String(text || "").trim().length);
-  return chars / (15 * (LISTEN_RATES[listenSpeed] || 1));
-}
-function back10Listen() {
-  if (listen.mode !== "playing" && listen.mode !== "paused") return;
-  const data = validBookData(BOOKMETA[listen.book]);
-  const texts = data ? (data.chapters[listen.chapter - 1] || []) : null;
-  if (!texts || !texts.length) return;
-  const now = Date.now();
-  let elapsedInVerse = listen.elapsedBeforePause || 0;
+/* Exact verse stepping v329 replaces -10s: speech
+   synthesis has no seek, so stepping restarts whole
+   verses exactly. Back restarts the current verse when
+   more than about two seconds in, else steps to the
+   previous spoken verse; Next steps forward, finishing
+   the chapter (or portion) at the end. Paused stays
+   paused on the new verse. */
+function listenElapsedInVerse() {
+  let elapsed = listen.elapsedBeforePause || 0;
   if (listen.mode === "playing" && listen.verseStartedAt) {
-    elapsedInVerse += Math.max(0,
-      (now - listen.verseStartedAt) / 1000);
+    elapsed += Math.max(0,
+      (Date.now() - listen.verseStartedAt) / 1000);
   }
-  let elapsed = elapsedInVerse;
-  for (let v = 1; v < listen.verse; v++) {
-    elapsed += listenVerseSeconds(texts[v - 1]);
+  return elapsed;
+}
+function stepListenVerse(delta) {
+  if (listen.mode !== "playing" && listen.mode !== "paused") return;
+  const texts = listenChapterTexts();
+  if (!texts || !texts.length) return;
+  let target = listen.verse;
+  if (delta < 0) {
+    if (listenElapsedInVerse() <= 2) {
+      target = listen.verse - 1;
+      while (target > 1 && !String(texts[target - 1]).trim()) target--;
+      if (target < 1) target = 1;
+    }
+  } else {
+    target = listen.verse + 1;
+    while (target <= texts.length &&
+           !String(texts[target - 1]).trim()) target++;
   }
-  let targetElapsed = Math.max(0, elapsed - 10);
-  let target = 1;
-  while (target < texts.length) {
-    const dur = listenVerseSeconds(texts[target - 1]);
-    if (targetElapsed < dur) break;
-    targetElapsed -= dur;
-    target++;
-  }
-  while (target > 1 && !String(texts[target - 1]).trim()) target--;
   const wasPaused = listen.mode === "paused";
   listen.token++;
   try { window.speechSynthesis.cancel(); } catch (e) {}
   listen.mode = "playing";
   listen.pauseReason = null;
   listen.restartOnResume = false;
+  if (target > texts.length) { finishListen(); return; }
   speakListenVerse(target);
-  if (wasPaused) pauseListen("manual");
+  if (wasPaused && listen.mode === "playing") pauseListen("manual");
 }
 function paintListen() {
   if (!els.listenBar) return;
@@ -11850,8 +12002,9 @@ function paintMediaSession() {
     }
     if (typeof window.MediaMetadata === "function") {
       ms.metadata = new window.MediaMetadata({
-        title: BOOKMETA[listen.book].name + " " + listen.chapter,
-        artist: "Radar for Truth — Berean Standard Bible",
+        title: BOOKMETA[listen.book].name + " " + listen.chapter +
+          " \u2014 Radar for Truth (BSB)",
+        artist: listenRefText(),
         album: "Listen"
       });
     }
@@ -11866,19 +12019,8 @@ function paintMediaSession() {
     });
     set("pause", () => pauseListen("manual"));
     set("stop", () => stopListen());
-    set("nexttrack", () => {
-      const wasPlaying = listen.mode === "playing";
-      const next = listenNextRef();
-      if (!next) { stopListen(); return; }
-      listen.mode = "idle";
-      listen.token++;
-      try { window.speechSynthesis.cancel(); } catch (e) {}
-      ensureBook(next[0]).then(() => {
-        goTo(next[0], next[1], 1, { scrollTop: true });
-        if (wasPlaying) startListen(1);
-        else paintListen();
-      }).catch(() => paintListen());
-    });
+    set("previoustrack", () => stepListenVerse(-1));
+    set("nexttrack", () => stepListenVerse(1));
   } catch (e) { /* lock-screen controls are a bonus */ }
 }
 function listenNextRef() {
@@ -11912,11 +12054,16 @@ function applyListenMark() {
     .forEach(s => s.classList.add("listen-current"));
 }
 function followListenVerse(v) {
+  /* Manual scroll wins v329: a wheel or touch-drag
+     while listening rests auto-scroll for a few
+     seconds; the highlight never rests. */
   /* Pages mode: turn to the spoken verse's page. Scroll
      mode: gentle scroll only when the verse has drifted
      out of view, so the page never jumps under the eyes. */
   let el = $("verse-" + v);
-  if (!listenFollowVoice) { applyListenMark(); return; }
+  if (!listenFollowVoice || Date.now() < listen.followYieldUntil) {
+    applyListenMark(); return;
+  }
   if (readingMode === "pages" && el &&
       el.classList.contains("page-hidden")) {
     pendingPageAnchor = v;
@@ -11955,31 +12102,81 @@ function speakListenVerse(v) {
   savePlace();
   followListenVerse(v);
   paintListen();
+  requestListenWakeLock();
   const token = ++listen.token;
-  let utt;
-  try {
-    utt = new window.SpeechSynthesisUtterance(texts[v - 1]);
-  } catch (e) { failListen(); return; }
-  utt.rate = LISTEN_RATES[listenSpeed];
-  utt.lang = navigator.language || "en-US";
-  applyListenVoice(utt);
-  utt.onend = () => {
-    if (token !== listen.token || listen.mode !== "playing") {
-      return;
-    }
-    speakListenVerse(v + 1);
+  const shape = listenChapterShape();
+  const speakVerse = () => {
+    if (token !== listen.token || listen.mode !== "playing") return;
+    listen.verseStartedAt = Date.now();
+    let utt;
+    try {
+      utt = new window.SpeechSynthesisUtterance(
+        listenSpokenText(texts[v - 1], shape.poetic.has(v)));
+    } catch (e) { failListen(); return; }
+    utt.rate = LISTEN_RATES[listenSpeed];
+    utt.lang = navigator.language || "en-US";
+    applyListenVoice(utt);
+    utt.onend = () => {
+      if (token !== listen.token || listen.mode !== "playing") {
+        return;
+      }
+      /* Repeat-verse loop v329: gentle, until toggled
+         off; the heading is not repeated with it. */
+      if (listen.repeatVerse) { speakListenVerse(v); return; }
+      speakListenVerse(v + 1);
+    };
+    utt.onerror = event => {
+      if (token !== listen.token) return;
+      const err = event && event.error;
+      /* Our own cancel (stop, jump, speed change) reports
+         as interrupted/canceled — not a failure. */
+      if (err === "interrupted" || err === "canceled") return;
+      failListen();
+    };
+    try {
+      window.speechSynthesis.speak(utt);
+    } catch (e) { failListen(); }
   };
-  utt.onerror = event => {
-    if (token !== listen.token) return;
-    const err = event && event.error;
-    /* Our own cancel (stop, jump, speed change) reports
-       as interrupted/canceled — not a failure. */
-    if (err === "interrupted" || err === "canceled") return;
-    failListen();
+  /* Headings and chapter announcements queue ahead of
+     the verse, gently and once per arrival — context,
+     labeled editorial in the reader, never Scripture. */
+  const context = [];
+  if (listen.announceChapter) {
+    context.push(BOOKMETA[listen.book].name + " " +
+      listen.chapter + ".");
+    listen.announceChapter = false;
+  }
+  const headingKey = listen.book + ":" + listen.chapter + ":" + v;
+  if (shape.headings[v] && listen.headingKey !== headingKey &&
+      !listen.repeatVerse) {
+    listen.headingKey = headingKey;
+    shape.headings[v].forEach(h => context.push(h + "."));
+  }
+  if (!context.length) { speakVerse(); return; }
+  let ci = 0;
+  const speakContext = () => {
+    if (token !== listen.token || listen.mode !== "playing") return;
+    if (ci >= context.length) { speakVerse(); return; }
+    let utt;
+    try {
+      utt = new window.SpeechSynthesisUtterance(
+        listenSpokenText(context[ci++], false));
+    } catch (e) { speakVerse(); return; }
+    utt.rate = Math.max(0.5, (LISTEN_RATES[listenSpeed] || 1) * 0.92);
+    utt.lang = navigator.language || "en-US";
+    applyListenVoice(utt);
+    utt.onend = speakContext;
+    utt.onerror = event => {
+      if (token !== listen.token) return;
+      const err = event && event.error;
+      if (err === "interrupted" || err === "canceled") return;
+      speakContext();
+    };
+    try {
+      window.speechSynthesis.speak(utt);
+    } catch (e) { speakVerse(); }
   };
-  try {
-    window.speechSynthesis.speak(utt);
-  } catch (e) { failListen(); }
+  speakContext();
 }
 function startListen(fromVerse) {
   if (!listenSupported) return;
@@ -11999,6 +12196,7 @@ function startListen(fromVerse) {
   listen.pauseReason = null;
   listen.restartOnResume = false;
   listen.note = "";
+  armListenSleep();
   speakListenVerse(Math.min(texts.length,
     Math.max(1, fromVerse || anchorVerse || 1)));
 }
@@ -12013,6 +12211,7 @@ function pauseListen(reason) {
   listen.mode = "paused";
   listen.pauseReason = reason || "manual";
   try { window.speechSynthesis.pause(); } catch (e) {}
+  releaseListenWakeLock();
   paintListen();
 }
 function resumeListen() {
@@ -12037,6 +12236,7 @@ function resumeListen() {
     return;
   }
   try { synth.resume(); } catch (e) {}
+  requestListenWakeLock();
   paintListen();
 }
 /* Resume only when the named interruption is what paused
@@ -12066,11 +12266,54 @@ function stopListen(note) {
   listen.pauseReason = null;
   listen.restartOnResume = false;
   listen.note = note || "";
+  listen.portion = null;
+  listen.repeatVerse = false;
+  clearListenSleep();
+  releaseListenWakeLock();
   clearListenMark();
   paintListen();
 }
 function finishListen() {
   listen.token++;
+  /* Portion playback v329: a Reading Plans portion
+     plays chapter to chapter to its end, whatever the
+     stop-after-chapter setting says, then rests. */
+  if (listen.portion) {
+    const here = CHAPTER_OFFSETS[listen.book] + listen.chapter;
+    if (here < listen.portion.to) {
+      const next = listenNextRef();
+      const token = listen.token;
+      listen.mode = "idle";
+      clearListenMark();
+      ensureBook(next[0]).then(() => {
+        if (token !== listen.token) return;
+        goTo(next[0], next[1], 1, { scrollTop: true });
+        listen.announceChapter = true;
+        startListen(1);
+      }).catch(() => {
+        listen.portion = null;
+        listen.mode = "done";
+        clearListenSleep();
+        releaseListenWakeLock();
+        paintListen();
+      });
+      paintListen();
+      return;
+    }
+    listen.portion = null;
+    listen.mode = "done";
+    listen.pauseReason = null;
+    listen.repeatVerse = false;
+    clearListenSleep();
+    releaseListenWakeLock();
+    clearListenMark();
+    paintListen();
+    if (els.listenStatus) {
+      els.listenStatus.textContent =
+        "Finished the portion. Grace with setbacks.";
+    }
+    return;
+  }
   /* Quiet polish v75: stop-after-chapter off means the
      reader chose to keep hearing — roll into the next
      chapter. On (the default) stops here, as always.
@@ -12084,9 +12327,12 @@ function finishListen() {
       ensureBook(next[0]).then(() => {
         if (token !== listen.token) return;
         goTo(next[0], next[1], 1, { scrollTop: true });
+        listen.announceChapter = true;
         startListen(1);
       }).catch(() => {
         listen.mode = "done";
+        clearListenSleep();
+        releaseListenWakeLock();
         paintListen();
       });
       paintListen();
@@ -12095,8 +12341,21 @@ function finishListen() {
   }
   listen.mode = "done";
   listen.pauseReason = null;
+  listen.repeatVerse = false;
+  clearListenSleep();
+  releaseListenWakeLock();
   clearListenMark();
   paintListen();
+}
+/* Listen to portion v329: open the portion in Read and
+   play it whole on the same Listen bar. */
+function listenToPortion(days, day) {
+  if (!listenSupported) return;
+  const p = planPortion(days, day);
+  openPortion(days, day);
+  listen.portion = { days, day, from: p.from, to: p.to };
+  listen.announceChapter = true;
+  startListen(1);
 }
 function failListen() {
   stopListen("Listening stopped — the voice hit a " +
@@ -12162,8 +12421,32 @@ if (els.listenMiniToggle) {
   });
 }
 if (els.listenMiniBack) {
-  els.listenMiniBack.addEventListener("click", back10Listen);
+  els.listenMiniBack.addEventListener("click",
+    () => stepListenVerse(-1));
 }
+if (els.listenMiniNext) {
+  els.listenMiniNext.addEventListener("click",
+    () => stepListenVerse(1));
+}
+if (els.listenMiniRepeat) {
+  els.listenMiniRepeat.addEventListener("click", () => {
+    listen.repeatVerse = !listen.repeatVerse;
+    paintListen();
+  });
+}
+/* Manual-scroll yield v329 + sleep pills wiring. */
+["wheel", "touchmove"].forEach(type => {
+  window.addEventListener(type, () => {
+    if (listen.mode === "playing" && listenFollowVoice) {
+      listen.followYieldUntil = Date.now() + 8000;
+    }
+  }, { passive: true });
+});
+document.querySelectorAll(".settings-sleep-btn").forEach(btn => {
+  btn.addEventListener("click", () =>
+    setListenSleepTimer(Number(btn.dataset.sleep)));
+});
+paintListenSleep();
 if (els.listenMiniSpeed) {
   els.listenMiniSpeed.addEventListener("click", cycleListenSpeed);
 }
@@ -12174,6 +12457,7 @@ if (els.listenMiniFollow) {
     paintListen();
     if (listenFollowVoice &&
         (listen.mode === "playing" || listen.mode === "paused")) {
+      listen.followYieldUntil = 0;
       followListenVerse(listen.verse);
     }
   });
@@ -26117,10 +26401,14 @@ function renderPlans() {
       "to reread a portion, or restart the plan whenever you like. " +
       "Grace with setbacks. The journey always continues.";
     els.planReadBtn.classList.add("hidden");
+    if (els.planListenBtn) els.planListenBtn.classList.add("hidden");
     els.planDoneBtn.classList.add("hidden");
   } else {
     const p = planPortion(activeDef.days, nextDay);
     els.planReadBtn.classList.remove("hidden");
+    if (els.planListenBtn) {
+      els.planListenBtn.classList.toggle("hidden", !listenSupported);
+    }
     els.planDoneBtn.classList.remove("hidden");
     els.planNextHeading.textContent = "Next portion — Day " + nextDay +
       " of " + activeDef.days +
@@ -26146,6 +26434,15 @@ function renderPlans() {
     }
     els.planReadBtn.textContent = "Read " + portionLabel(p);
     els.planReadBtn.onclick = () => openPortion(activeDef.days, nextDay);
+    if (els.planListenBtn) {
+      els.planListenBtn.textContent =
+        "\u25b6 Listen to portion";
+      els.planListenBtn.setAttribute("aria-label",
+        "Listen to the whole Day " + nextDay + " portion, " +
+        portionLabel(p) + ", chapter by chapter");
+      els.planListenBtn.onclick = () =>
+        listenToPortion(activeDef.days, nextDay);
+    }
     els.planDoneBtn.textContent = "✓ Mark Day " + nextDay + " done";
     els.planDoneBtn.onclick = () => togglePortionDone(activeDef.days, nextDay);
   }
@@ -28394,7 +28691,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v328";
+const OFFLINE_CACHE = "radar-reference-completion-v329";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
@@ -29930,6 +30227,12 @@ document.addEventListener("keydown", e => {
     if (!$("view-howto").classList.contains("hidden") &&
         helpReturnActive) {
       els.returnBtn.click();
+      return;
+    }
+    /* Listen v329: Escape stops playback when no
+       surface stands above it. */
+    if (listen.mode === "playing" || listen.mode === "paused") {
+      stopListen();
     }
     return;
   }
