@@ -41,7 +41,8 @@ window.RADAR_LEXICON_NT = [
   "label": "Jesus",
   "kind": "name",
   "forms": [
-   "Jesus"
+   "Jesus",
+   "JESUS"
   ],
   "orig": "iesous Ἰησοῦς",
   "strongs": "G2424",
@@ -54,7 +55,7 @@ window.RADAR_LEXICON_NT = [
    "root-g2064",
    "name-god-nt"
   ],
-  "count": 1427,
+  "count": 1429,
   "first": [
    39,
    1,
@@ -1010,7 +1011,8 @@ window.RADAR_LEXICON_NT = [
    "ways",
    "journey",
    "highways",
-   "path"
+   "path",
+   "route"
   ],
   "orig": "hodos ὁδός",
   "strongs": "G3598",
@@ -1023,7 +1025,7 @@ window.RADAR_LEXICON_NT = [
    "name-god-nt",
    "root-g444"
   ],
-  "count": 268,
+  "count": 270,
   "first": [
    39,
    2,
@@ -1556,7 +1558,8 @@ window.RADAR_LEXICON_NT = [
    "stand",
    "standing",
    "stopped",
-   "establish"
+   "establish",
+   "uphold"
   ],
   "orig": "histemi ἵστημι",
   "strongs": "G2476",
@@ -1569,7 +1572,7 @@ window.RADAR_LEXICON_NT = [
    "name-jesus-nt",
    "name-god-nt"
   ],
-  "count": 220,
+  "count": 222,
   "first": [
    39,
    2,
@@ -1884,7 +1887,8 @@ window.RADAR_LEXICON_NT = [
    "received",
    "receive",
    "receives",
-   "receiving"
+   "receiving",
+   "accepting"
   ],
   "orig": "lambano λαμβάνω",
   "strongs": "G2983",
@@ -1897,7 +1901,7 @@ window.RADAR_LEXICON_NT = [
    "root-g3588",
    "root-g2064"
   ],
-  "count": 195,
+  "count": 197,
   "first": [
    39,
    7,
@@ -2090,7 +2094,8 @@ window.RADAR_LEXICON_NT = [
   "forms": [
    "jews",
    "jew",
-   "jewish"
+   "jewish",
+   "judean"
   ],
   "orig": "ioudaios Ἰουδαῖος",
   "strongs": "G2453",
@@ -2103,7 +2108,7 @@ window.RADAR_LEXICON_NT = [
    "name-paul-nt",
    "root-g2064"
   ],
-  "count": 202,
+  "count": 204,
   "first": [
    39,
    2,
@@ -2343,7 +2348,8 @@ window.RADAR_LEXICON_NT = [
   "kind": "keyword",
   "forms": [
    "kingdom",
-   "kingdoms"
+   "kingdoms",
+   "kingship"
   ],
   "orig": "basileia βασιλεία",
   "strongs": "G932",
@@ -2356,7 +2362,7 @@ window.RADAR_LEXICON_NT = [
    "name-jesus-nt",
    "root-g3772"
   ],
-  "count": 159,
+  "count": 161,
   "first": [
    39,
    3,
@@ -3574,7 +3580,8 @@ window.RADAR_LEXICON_NT = [
   "label": "still",
   "kind": "keyword",
   "forms": [
-   "still"
+   "still",
+   "anymore"
   ],
   "orig": "eti ἔτι",
   "strongs": "G2089",
@@ -3587,7 +3594,7 @@ window.RADAR_LEXICON_NT = [
    "root-g3588",
    "root-g2980"
   ],
-  "count": 102,
+  "count": 104,
   "first": [
    39,
    5,
@@ -4066,7 +4073,8 @@ window.RADAR_LEXICON_NT = [
    "proclaimed",
    "preaching",
    "proclaim",
-   "proclaiming"
+   "proclaiming",
+   "proclaims"
   ],
   "orig": "kerysso κηρύσσω",
   "strongs": "G2784",
@@ -4079,7 +4087,7 @@ window.RADAR_LEXICON_NT = [
    "root-g2098",
    "name-christ-nt"
   ],
-  "count": 93,
+  "count": 95,
   "first": [
    39,
    3,
@@ -6052,7 +6060,8 @@ window.RADAR_LEXICON_NT = [
    "casting",
    "pouring",
    "pours",
-   "lain"
+   "lain",
+   "swung"
   ],
   "orig": "ballo βάλλω",
   "strongs": "G906",
@@ -6065,7 +6074,7 @@ window.RADAR_LEXICON_NT = [
    "root-g1492",
    "root-g2281"
   ],
-  "count": 61,
+  "count": 63,
   "first": [
    39,
    3,
@@ -6846,7 +6855,8 @@ window.RADAR_LEXICON_NT = [
   "kind": "keyword",
   "forms": [
    "suffer",
-   "suffered"
+   "suffered",
+   "suffers"
   ],
   "orig": "pascho πάσχω",
   "strongs": "G3958",
@@ -6859,7 +6869,7 @@ window.RADAR_LEXICON_NT = [
    "name-jesus-nt",
    "root-g2250"
   ],
-  "count": 53,
+  "count": 55,
   "first": [
    39,
    9,
@@ -7328,7 +7338,8 @@ window.RADAR_LEXICON_NT = [
   "forms": [
    "faithful",
    "believers",
-   "trustworthy"
+   "trustworthy",
+   "believer"
   ],
   "orig": "pistos πιστός",
   "strongs": "G4103",
@@ -7341,7 +7352,7 @@ window.RADAR_LEXICON_NT = [
    "name-lord-nt",
    "name-christ-nt"
   ],
-  "count": 78,
+  "count": 80,
   "first": [
    39,
    24,
@@ -7628,7 +7639,8 @@ window.RADAR_LEXICON_NT = [
   "forms": [
    "wilderness",
    "desolate",
-   "solitary"
+   "solitary",
+   "desert"
   ],
   "orig": "eremos ἔρημος",
   "strongs": "G2048",
@@ -7641,7 +7653,7 @@ window.RADAR_LEXICON_NT = [
    "root-g2064",
    "name-john-nt"
   ],
-  "count": 47,
+  "count": 49,
   "first": [
    39,
    3,
@@ -7657,7 +7669,8 @@ window.RADAR_LEXICON_NT = [
   "forms": [
    "built",
    "build",
-   "building"
+   "building",
+   "edifies"
   ],
   "orig": "oikodomeo οἰκοδομέω",
   "strongs": "G3618",
@@ -7670,7 +7683,7 @@ window.RADAR_LEXICON_NT = [
    "root-g444",
    "root-g191"
   ],
-  "count": 47,
+  "count": 49,
   "first": [
    39,
    7,
@@ -10130,7 +10143,8 @@ window.RADAR_LEXICON_NT = [
   "kind": "keyword",
   "forms": [
    "age",
-   "ages"
+   "ages",
+   "eternity"
   ],
   "orig": "aion αἰών",
   "strongs": "G165",
@@ -10143,13 +10157,13 @@ window.RADAR_LEXICON_NT = [
    "name-god-nt",
    "root-g1161"
   ],
-  "count": 35,
+  "count": 37,
   "first": [
    39,
    12,
    32
   ],
-  "refs": "39.12.32 39.13.39 39.13.40 39.13.49 39.24.3 39.28.20 40.10.30 41.1.36 41.1.70 41.2.37 41.16.8 41.18.30 41.20.34 41.20.35 43.15.18 44.16.25 45.1.20 45.2.6 45.2.8 45.3.18 45.10.11 46.4.4 47.1.4 48.1.21 48.2.7 48.3.9 50.1.26 53.6.17 55.2.12 57.6.5 57.9.26 57.11.11"
+  "refs": "39.12.32 39.13.39 39.13.40 39.13.49 39.24.3 39.28.20 40.10.30 41.1.36 41.1.70 41.2.37 41.16.8 41.18.30 41.20.34 41.20.35 43.15.18 44.16.25 45.1.20 45.2.6 45.2.8 45.3.18 45.10.11 46.4.4 47.1.4 48.1.21 48.2.7 48.3.9 50.1.26 53.6.17 55.2.12 57.6.5 57.9.26 57.11.11 60.3.18 64.1.25"
  },
  {
   "id": "root-g4687",
@@ -10449,7 +10463,8 @@ window.RADAR_LEXICON_NT = [
   "kind": "keyword",
   "forms": [
    "prison",
-   "prisons"
+   "prisons",
+   "imprisonments"
   ],
   "orig": "phylake φυλακή",
   "strongs": "G5438",
@@ -10462,13 +10477,13 @@ window.RADAR_LEXICON_NT = [
    "root-g906",
    "name-herod-nt"
   ],
-  "count": 34,
+  "count": 36,
   "first": [
    39,
    5,
    25
   ],
-  "refs": "39.5.25 39.11.2 39.14.3 39.14.10 39.18.30 39.25.36 39.25.39 39.25.43 39.25.44 40.6.27 41.3.20 41.12.58 41.21.12 41.22.33 42.3.24 43.8.3 43.12.4 43.12.5 43.12.6 43.12.17 43.16.23 43.16.26 43.16.27 43.16.37 43.16.40 43.22.4 43.24.27 43.25.14 43.26.10 57.10.34 57.13.3 59.3.19 65.2.10 65.20.7"
+  "refs": "39.5.25 39.11.2 39.14.3 39.14.10 39.18.30 39.25.36 39.25.39 39.25.43 39.25.44 40.6.27 41.3.20 41.12.58 41.21.12 41.22.33 42.3.24 43.8.3 43.12.4 43.12.5 43.12.6 43.12.17 43.16.23 43.16.26 43.16.27 43.16.37 43.16.40 43.22.4 43.24.27 43.25.14 43.26.10 46.6.5 46.11.23 57.10.34 57.13.3 59.3.19 65.2.10 65.20.7"
  },
  {
   "id": "root-g169",
@@ -11236,7 +11251,8 @@ window.RADAR_LEXICON_NT = [
   "forms": [
    "poured",
    "pour",
-   "shed"
+   "shed",
+   "spilled"
   ],
   "orig": "ekcheo ἐκχέω",
   "strongs": "G1632",
@@ -11249,13 +11265,13 @@ window.RADAR_LEXICON_NT = [
    "root-g129",
    "name-spirit-nt"
   ],
-  "count": 35,
+  "count": 37,
   "first": [
    39,
    9,
    17
   ],
-  "refs": "39.9.17 39.23.35 39.26.7 39.26.28 40.2.22 40.14.3 40.14.24 41.5.38 41.6.38 41.11.50 41.22.20 42.2.15 42.13.5 43.2.17 43.2.18 43.2.33 43.10.45 43.22.20 44.3.15 44.5.5 49.2.17 54.4.6 55.3.6 65.12.16 65.14.10 65.16.1 65.16.2 65.16.3 65.16.4 65.16.8 65.16.10 65.16.12 65.16.17 65.19.2",
+  "refs": "39.9.17 39.23.35 39.26.7 39.26.28 40.2.22 40.14.3 40.14.24 41.5.38 41.6.38 41.11.50 41.22.20 42.2.15 42.13.5 43.1.18 43.2.17 43.2.18 43.2.33 43.10.45 43.22.20 44.3.15 44.5.5 49.2.17 54.4.6 55.3.6 65.12.16 65.14.10 65.16.1 65.16.2 65.16.3 65.16.4 65.16.6 65.16.8 65.16.10 65.16.12 65.16.17 65.19.2",
   "firstRef": "Matthew 9:17",
   "refsSampled": false,
   "firstAlign": null,
@@ -11323,7 +11339,8 @@ window.RADAR_LEXICON_NT = [
   "forms": [
    "stumbling",
    "block",
-   "offense"
+   "offense",
+   "blocks"
   ],
   "orig": "skandalon σκάνδαλον",
   "strongs": "G4625",
@@ -11336,7 +11353,7 @@ window.RADAR_LEXICON_NT = [
    "root-g80",
    "root-g3588"
   ],
-  "count": 31,
+  "count": 33,
   "first": [
    39,
    13,
@@ -11739,7 +11756,8 @@ window.RADAR_LEXICON_NT = [
   "forms": [
    "tempted",
    "testing",
-   "tested"
+   "tested",
+   "tempt"
   ],
   "orig": "peirazo πειράζω",
   "strongs": "G3985",
@@ -11752,13 +11770,13 @@ window.RADAR_LEXICON_NT = [
    "root-g2064",
    "root-g4190"
   ],
-  "count": 29,
+  "count": 31,
   "first": [
    39,
    4,
    1
   ],
-  "refs": "39.4.1 39.16.1 39.19.3 39.22.18 39.22.35 40.1.13 40.8.11 40.12.15 41.4.2 41.8.13 41.11.16 45.10.13 46.8.8 47.6.1 51.3.5 53.3.10 57.2.18 57.3.8 57.3.9 57.4.15 57.11.17 58.1.3 58.1.13 58.1.14 65.2.2 65.3.10"
+  "refs": "39.4.1 39.16.1 39.19.3 39.22.18 39.22.35 40.1.13 40.8.11 40.12.15 41.4.2 41.8.13 41.11.16 45.7.5 45.10.13 46.8.8 47.6.1 51.3.5 53.3.10 57.2.18 57.3.8 57.3.9 57.4.15 57.11.17 58.1.3 58.1.13 58.1.14 65.2.2 65.3.10"
  },
  {
   "id": "root-g1435",
@@ -12201,7 +12219,8 @@ window.RADAR_LEXICON_NT = [
   "forms": [
    "causes",
    "stumble",
-   "offended"
+   "offended",
+   "offend"
   ],
   "orig": "skandalizo σκανδαλίζω",
   "strongs": "G4624",
@@ -12214,13 +12233,13 @@ window.RADAR_LEXICON_NT = [
    "root-g3588",
    "root-g906"
   ],
-  "count": 27,
+  "count": 29,
   "first": [
    39,
    5,
    29
   ],
-  "refs": "39.5.29 39.5.30 39.5.45 39.15.12 39.18.6 39.18.7 39.18.8 39.18.9 40.9.42 40.9.43 40.9.45 40.9.47 41.17.2 42.11.9 42.11.10 44.11.11 44.14.21 45.8.13 50.2.19 58.3.2 58.4.1 59.2.8 60.1.10"
+  "refs": "39.5.29 39.5.30 39.5.45 39.15.12 39.17.27 39.18.6 39.18.7 39.18.8 39.18.9 40.9.42 40.9.43 40.9.45 40.9.47 41.17.2 42.6.61 42.11.9 42.11.10 44.11.11 44.14.21 45.8.13 50.2.19 58.3.2 58.4.1 59.2.8 60.1.10"
  },
  {
   "id": "root-g2246",
@@ -15001,7 +15020,8 @@ window.RADAR_LEXICON_NT = [
   "kind": "keyword",
   "forms": [
    "prophesy",
-   "prophesied"
+   "prophesied",
+   "prophesying"
   ],
   "orig": "propheteuo προφητεύω",
   "strongs": "G4395",
@@ -15014,13 +15034,13 @@ window.RADAR_LEXICON_NT = [
    "root-g1100",
    "root-g3004"
   ],
-  "count": 19,
+  "count": 21,
   "first": [
    39,
    7,
    22
   ],
-  "refs": "39.7.22 39.11.13 39.15.7 39.26.68 40.7.6 40.14.65 41.1.67 41.22.64 43.2.17 43.2.18 43.19.6 43.21.9 45.13.9 45.14.5 45.14.31 45.14.39 64.1.14 65.10.11 65.11.3"
+  "refs": "39.7.22 39.11.13 39.15.7 39.26.68 40.7.6 40.14.65 41.1.67 41.22.64 42.11.51 43.2.17 43.2.18 43.19.6 43.21.9 45.13.9 45.14.5 45.14.24 45.14.31 45.14.39 64.1.14 65.10.11 65.11.3"
  },
  {
   "id": "root-g5055",
@@ -15249,7 +15269,8 @@ window.RADAR_LEXICON_NT = [
   "label": "labor",
   "kind": "keyword",
   "forms": [
-   "labor"
+   "labor",
+   "labors"
   ],
   "orig": "kopos κόπος",
   "strongs": "G2873",
@@ -15262,13 +15283,13 @@ window.RADAR_LEXICON_NT = [
    "name-christ-nt",
    "root-g2872"
   ],
-  "count": 18,
+  "count": 20,
   "first": [
    39,
    6,
    28
   ],
-  "refs": "39.6.28 41.12.27 42.4.38 45.3.8 45.15.58 46.6.5 46.11.23 46.11.27 49.1.22 49.2.16 50.1.29 51.1.3 51.2.9 51.3.5 51.5.3 52.3.8 53.4.10 65.2.2",
+  "refs": "39.6.28 41.12.27 42.4.38 45.3.8 45.15.58 46.6.5 46.10.15 46.11.23 46.11.27 49.1.22 49.2.16 50.1.29 51.1.3 51.2.9 51.3.5 51.5.3 52.3.8 53.4.10 65.2.2 65.14.13",
   "firstAlign": [
    42,
    4,
@@ -15899,7 +15920,8 @@ window.RADAR_LEXICON_NT = [
   "label": "shepherd",
   "kind": "keyword",
   "forms": [
-   "shepherd"
+   "shepherd",
+   "shepherding"
   ],
   "orig": "poimaino ποιμαίνω",
   "strongs": "G4165",
@@ -15912,13 +15934,13 @@ window.RADAR_LEXICON_NT = [
    "root-g5613",
    "root-g3588"
   ],
-  "count": 17,
+  "count": 19,
   "first": [
    39,
    2,
    6
   ],
-  "refs": "39.2.6 39.9.36 39.25.32 39.26.31 40.6.34 40.14.27 42.10.2 42.10.11 42.10.12 42.10.14 42.10.16 42.21.16 57.13.20 59.2.25 59.5.4 65.7.17"
+  "refs": "39.2.6 39.9.36 39.25.32 39.26.31 40.6.34 40.14.27 41.17.7 42.10.2 42.10.11 42.10.12 42.10.14 42.10.16 42.21.16 57.13.20 59.2.25 59.5.4 64.1.12 65.7.17"
  },
  {
   "id": "root-g2816",
@@ -16493,7 +16515,8 @@ window.RADAR_LEXICON_NT = [
    "plagues",
    "plague",
    "wounds",
-   "wound"
+   "wound",
+   "beatings"
   ],
   "orig": "plege πληγή",
   "strongs": "G4127",
@@ -16506,13 +16529,13 @@ window.RADAR_LEXICON_NT = [
    "root-g2033",
    "root-g32"
   ],
-  "count": 17,
+  "count": 19,
   "first": [
    41,
    10,
    34
   ],
-  "refs": "41.10.34 43.16.33 65.6.8 65.9.18 65.9.20 65.11.6 65.13.3 65.13.12 65.15.1 65.15.6 65.15.8 65.16.9 65.16.21 65.18.4 65.18.8 65.21.9 65.22.18",
+  "refs": "41.10.34 43.16.33 46.6.5 46.11.23 65.6.8 65.9.18 65.9.20 65.11.6 65.13.3 65.13.12 65.15.1 65.15.6 65.15.8 65.16.9 65.16.21 65.18.4 65.18.8 65.21.9 65.22.18",
   "firstAlign": [
    43,
    16,
@@ -17406,7 +17429,8 @@ window.RADAR_LEXICON_NT = [
   "label": "hypocrites",
   "kind": "keyword",
   "forms": [
-   "hypocrites"
+   "hypocrites",
+   "hypocrite"
   ],
   "orig": "hypokrites ὑποκριτής",
   "strongs": "G5273",
@@ -17419,13 +17443,13 @@ window.RADAR_LEXICON_NT = [
    "name-pharisees-nt",
    "root-g444"
   ],
-  "count": 15,
+  "count": 17,
   "first": [
    39,
    6,
    2
   ],
-  "refs": "39.6.2 39.6.5 39.6.16 39.15.7 39.22.18 39.23.13 39.23.15 39.23.23 39.23.25 39.23.27 39.23.29 39.24.51 40.7.6 41.12.56 41.13.15"
+  "refs": "39.6.2 39.6.5 39.6.16 39.7.5 39.15.7 39.22.18 39.23.13 39.23.15 39.23.23 39.23.25 39.23.27 39.23.29 39.24.51 40.7.6 41.6.42 41.12.56 41.13.15"
  },
  {
   "id": "root-g5519",
@@ -17565,7 +17589,8 @@ window.RADAR_LEXICON_NT = [
   "kind": "keyword",
   "forms": [
    "burden",
-   "burdens"
+   "burdens",
+   "load"
   ],
   "orig": "phortion φορτίον",
   "strongs": "G5413",
@@ -17578,13 +17603,13 @@ window.RADAR_LEXICON_NT = [
    "root-g3588",
    "root-g2250"
   ],
-  "count": 15,
+  "count": 17,
   "first": [
    39,
    11,
    30
   ],
-  "refs": "39.11.30 39.20.12 41.11.46 43.15.28 46.1.8 46.5.4 46.11.9 46.12.13 46.12.14 46.12.16 47.6.2 51.2.9 52.3.8 65.2.24"
+  "refs": "39.11.30 39.20.12 41.11.46 43.15.28 46.1.8 46.5.4 46.11.9 46.12.13 46.12.14 46.12.16 47.6.2 47.6.5 51.2.9 52.3.8 65.2.24"
  },
  {
   "id": "root-g899",
@@ -17988,7 +18013,8 @@ window.RADAR_LEXICON_NT = [
   "label": "revelation",
   "kind": "keyword",
   "forms": [
-   "revelation"
+   "revelation",
+   "revelations"
   ],
   "orig": "apokalypsis ἀποκάλυψις",
   "strongs": "G602",
@@ -18001,13 +18027,13 @@ window.RADAR_LEXICON_NT = [
    "root-g1391",
    "root-g2064"
   ],
-  "count": 15,
+  "count": 17,
   "first": [
    41,
    2,
    32
   ],
-  "refs": "41.2.32 44.8.19 44.16.25 45.1.7 45.14.6 45.14.26 45.14.30 47.1.12 47.2.2 48.1.17 48.3.3 59.1.7 59.1.13 59.4.13 65.1.1"
+  "refs": "41.2.32 44.8.19 44.16.25 45.1.7 45.14.6 45.14.26 45.14.30 46.12.1 46.12.7 47.1.12 47.2.2 48.1.17 48.3.3 59.1.7 59.1.13 59.4.13 65.1.1"
  },
  {
   "id": "root-g2150",
@@ -18397,7 +18423,8 @@ window.RADAR_LEXICON_NT = [
   "label": "mat",
   "kind": "keyword",
   "forms": [
-   "mat"
+   "mat",
+   "mats"
   ],
   "orig": "krabbatos κράββατος",
   "strongs": "G2895",
@@ -18410,13 +18437,13 @@ window.RADAR_LEXICON_NT = [
    "name-jesus-nt",
    "root-g3885"
   ],
-  "count": 14,
+  "count": 16,
   "first": [
    39,
    9,
    2
   ],
-  "refs": "39.9.2 39.9.6 40.2.4 40.2.9 40.2.11 40.2.12 41.5.18 41.5.19 41.5.24 42.5.8 42.5.9 42.5.10 42.5.11 43.9.34",
+  "refs": "39.9.2 39.9.6 40.2.4 40.2.9 40.2.11 40.2.12 40.6.55 41.5.18 41.5.19 41.5.24 42.5.8 42.5.9 42.5.10 42.5.11 43.5.15 43.9.34",
   "firstAlign": [
    40,
    2,
@@ -18805,7 +18832,8 @@ window.RADAR_LEXICON_NT = [
   "kind": "keyword",
   "forms": [
    "testifying",
-   "warn"
+   "warn",
+   "solemnly"
   ],
   "orig": "diamartyromai διαμαρτύρομαι",
   "strongs": "G1263",
@@ -18818,13 +18846,13 @@ window.RADAR_LEXICON_NT = [
    "root-g2476",
    "root-g749"
   ],
-  "count": 14,
+  "count": 16,
   "first": [
    39,
    26,
    62
   ],
-  "refs": "39.26.62 40.14.60 41.16.28 42.8.13 43.4.17 43.18.5 43.20.21 43.20.24 43.28.23 45.4.14 46.13.2 47.5.21 57.3.5 59.5.12",
+  "refs": "39.26.62 40.14.60 41.16.28 42.8.13 43.4.17 43.18.5 43.20.21 43.20.24 43.28.23 45.4.14 46.13.2 47.5.21 51.4.6 53.5.21 57.3.5 59.5.12",
   "firstAlign": [
    41,
    16,
@@ -22787,7 +22815,8 @@ window.RADAR_LEXICON_NT = [
   "label": "secret",
   "kind": "keyword",
   "forms": [
-   "secret"
+   "secret",
+   "secrets"
   ],
   "orig": "kryptos κρυπτός",
   "strongs": "G2927",
@@ -22800,13 +22829,13 @@ window.RADAR_LEXICON_NT = [
    "root-g3408",
    "root-g444"
   ],
-  "count": 10,
+  "count": 12,
   "first": [
    39,
    6,
    4
   ],
-  "refs": "39.6.4 39.6.6 39.6.18 42.7.4 42.7.10 42.18.20 46.4.2 48.5.12 49.4.12"
+  "refs": "39.6.4 39.6.6 39.6.18 42.7.4 42.7.10 42.18.20 44.2.16 45.14.25 46.4.2 48.5.12 49.4.12"
  },
  {
   "id": "root-g2885",
@@ -23685,7 +23714,8 @@ window.RADAR_LEXICON_NT = [
   "label": "teeth",
   "kind": "keyword",
   "forms": [
-   "teeth"
+   "teeth",
+   "tooth"
   ],
   "orig": "odous ὀδούς",
   "strongs": "G3599",
@@ -23698,13 +23728,13 @@ window.RADAR_LEXICON_NT = [
    "root-g4655",
    "root-g932"
   ],
-  "count": 10,
+  "count": 12,
   "first": [
    39,
-   8,
-   12
+   5,
+   38
   ],
-  "refs": "39.8.12 39.13.42 39.13.50 39.22.13 39.24.51 39.25.30 40.9.18 41.13.28 43.7.54 65.9.8"
+  "refs": "39.5.38 39.8.12 39.13.42 39.13.50 39.22.13 39.24.51 39.25.30 40.9.18 41.13.28 43.7.54 65.9.8"
  },
  {
   "id": "root-g1256",
@@ -25529,7 +25559,8 @@ window.RADAR_LEXICON_NT = [
   "forms": [
    "blaspheme",
    "blasphemed",
-   "blaspheming"
+   "blaspheming",
+   "blasphemes"
   ],
   "orig": "blasphemeo βλασφημέω",
   "strongs": "G987",
@@ -25542,13 +25573,13 @@ window.RADAR_LEXICON_NT = [
    "root-g5613",
    "name-god-nt"
   ],
-  "count": 9,
+  "count": 11,
   "first": [
    39,
    9,
    3
   ],
-  "refs": "39.9.3 39.26.65 40.2.7 43.19.37 43.26.11 44.2.24 53.1.20 58.2.7 60.2.12"
+  "refs": "39.9.3 39.26.65 40.2.7 40.3.29 41.12.10 43.19.37 43.26.11 44.2.24 53.1.20 58.2.7 60.2.12"
  },
  {
   "id": "root-g3392",
@@ -26266,7 +26297,8 @@ window.RADAR_LEXICON_NT = [
   "label": "forth",
   "kind": "keyword",
   "forms": [
-   "forth"
+   "forth",
+   "flowed"
   ],
   "orig": "exerchomai ἐξέρχομαι",
   "strongs": "G1831",
@@ -26279,13 +26311,13 @@ window.RADAR_LEXICON_NT = [
    "root-g2064",
    "name-god-nt"
   ],
-  "count": 8,
+  "count": 10,
   "first": [
    40,
    4,
    32
   ],
-  "refs": "40.4.32 42.16.21 43.7.7 43.13.4 47.4.27 49.2.16 60.1.21 65.6.4",
+  "refs": "40.4.32 42.16.21 42.19.34 43.7.7 43.13.4 47.4.27 49.2.16 60.1.21 65.6.4 65.14.20",
   "firstAlign": [
    43,
    7,
@@ -28516,7 +28548,8 @@ window.RADAR_LEXICON_NT = [
   "kind": "keyword",
   "forms": [
    "abound",
-   "abundant"
+   "abundant",
+   "overflowing"
   ],
   "orig": "perisseuo περισσεύω",
   "strongs": "G4052",
@@ -28529,13 +28562,13 @@ window.RADAR_LEXICON_NT = [
    "name-jesus-nt",
    "root-g4459"
   ],
-  "count": 7,
+  "count": 9,
   "first": [
    43,
    4,
    33
   ],
-  "refs": "43.4.33 44.5.15 46.8.2 46.9.8 49.1.9 49.4.12",
+  "refs": "43.4.33 44.5.15 46.8.2 46.9.8 46.9.12 49.1.9 49.4.12 50.2.7",
   "firstAlign": [
    44,
    5,
@@ -28630,7 +28663,8 @@ window.RADAR_LEXICON_NT = [
   "label": "pearls",
   "kind": "keyword",
   "forms": [
-   "pearls"
+   "pearls",
+   "pearl"
   ],
   "orig": "margarites μαργαρίτης",
   "strongs": "G3135",
@@ -28643,13 +28677,13 @@ window.RADAR_LEXICON_NT = [
    "root-g2885",
    "root-g4209"
   ],
-  "count": 7,
+  "count": 9,
   "first": [
    39,
    7,
    6
   ],
-  "refs": "39.7.6 39.13.45 53.2.9 65.17.4 65.18.12 65.18.16 65.21.21"
+  "refs": "39.7.6 39.13.45 39.13.46 53.2.9 65.17.4 65.18.12 65.18.16 65.21.21"
  },
  {
   "id": "root-g1030",
@@ -29301,7 +29335,8 @@ window.RADAR_LEXICON_NT = [
   "label": "lamps",
   "kind": "keyword",
   "forms": [
-   "lamps"
+   "lamps",
+   "torches"
   ],
   "orig": "lampas λαμπάς",
   "strongs": "G2985",
@@ -29314,13 +29349,13 @@ window.RADAR_LEXICON_NT = [
    "root-g3933",
    "root-g3474"
   ],
-  "count": 7,
+  "count": 9,
   "first": [
    39,
    25,
    1
   ],
-  "refs": "39.25.1 39.25.3 39.25.4 39.25.7 39.25.8 41.12.35 43.20.8"
+  "refs": "39.25.1 39.25.3 39.25.4 39.25.7 39.25.8 41.12.35 42.18.3 43.20.8 65.4.5"
  },
  {
   "id": "root-g2351",
@@ -30378,7 +30413,8 @@ window.RADAR_LEXICON_NT = [
   "label": "nullify",
   "kind": "keyword",
   "forms": [
-   "nullify"
+   "nullify",
+   "abolished"
   ],
   "orig": "katargeo καταργέω",
   "strongs": "G2673",
@@ -30391,13 +30427,13 @@ window.RADAR_LEXICON_NT = [
    "root-g3056",
    "root-g3862"
   ],
-  "count": 7,
+  "count": 9,
   "first": [
    39,
    15,
    6
   ],
-  "refs": "39.15.6 40.7.13 44.3.3 44.3.31 45.1.28 45.9.15 47.3.17",
+  "refs": "39.15.6 40.7.13 44.3.3 44.3.31 45.1.28 45.9.15 47.3.17 47.5.11 54.1.10",
   "firstAlign": [
    44,
    3,
@@ -32271,7 +32307,8 @@ window.RADAR_LEXICON_NT = [
   "label": "patriarchs",
   "kind": "keyword",
   "forms": [
-   "patriarchs"
+   "patriarchs",
+   "patriarch"
   ],
   "orig": "patriarches πατριάρχης",
   "strongs": "G3966",
@@ -32284,13 +32321,13 @@ window.RADAR_LEXICON_NT = [
    "root-g1325",
    "root-g4061"
   ],
-  "count": 6,
+  "count": 8,
   "first": [
    42,
    7,
    22
   ],
-  "refs": "42.7.22 43.7.8 43.7.9 44.9.5 44.11.28 44.15.8",
+  "refs": "42.7.22 43.2.29 43.7.8 43.7.9 44.9.5 44.11.28 44.15.8 57.7.4",
   "firstAlign": [
    43,
    7,
@@ -33201,7 +33238,8 @@ window.RADAR_LEXICON_NT = [
   "label": "belt",
   "kind": "keyword",
   "forms": [
-   "belt"
+   "belt",
+   "belts"
   ],
   "orig": "zone ζώνη",
   "strongs": "G2223",
@@ -33214,13 +33252,13 @@ window.RADAR_LEXICON_NT = [
    "root-g2574",
    "root-g2359"
   ],
-  "count": 5,
+  "count": 7,
   "first": [
    39,
    3,
    4
   ],
-  "refs": "39.3.4 40.1.6 43.21.11 48.6.14"
+  "refs": "39.3.4 39.10.9 40.1.6 40.6.8 43.21.11 48.6.14"
  },
  {
   "id": "root-g3751",
@@ -35629,7 +35667,9 @@ window.RADAR_LEXICON_NT = [
   "label": "principles",
   "kind": "keyword",
   "forms": [
-   "principles"
+   "principles",
+   "basic",
+   "elements"
   ],
   "orig": "stoicheion στοιχεῖον",
   "strongs": "G4747",
@@ -35640,13 +35680,13 @@ window.RADAR_LEXICON_NT = [
    "name-god-nt",
    "root-g1398"
   ],
-  "count": 5,
+  "count": 9,
   "first": [
    47,
    4,
    3
   ],
-  "refs": "47.4.3 47.4.9 53.5.21 53.6.2 57.5.12"
+  "refs": "47.4.3 47.4.9 53.5.21 53.6.2 57.5.12 60.3.10 60.3.12"
  },
  {
   "id": "root-g150",
@@ -35705,7 +35745,8 @@ window.RADAR_LEXICON_NT = [
   "label": "overseer",
   "kind": "keyword",
   "forms": [
-   "overseer"
+   "overseer",
+   "overseers"
   ],
   "orig": "episkopos ἐπίσκοπος",
   "strongs": "G1985",
@@ -35715,13 +35756,13 @@ window.RADAR_LEXICON_NT = [
   "related": [
    "root-g3680"
   ],
-  "count": 5,
+  "count": 7,
   "first": [
-   53,
-   3,
-   1
+   43,
+   20,
+   28
   ],
-  "refs": "53.3.1 53.3.2 53.3.4 55.1.7 59.2.25",
+  "refs": "43.20.28 49.1.1 53.3.1 53.3.2 53.3.4 55.1.7 59.2.25",
   "firstAlign": [
    53,
    3,
@@ -35865,7 +35906,8 @@ window.RADAR_LEXICON_NT = [
   "label": "idolaters",
   "kind": "keyword",
   "forms": [
-   "idolaters"
+   "idolaters",
+   "idolater"
   ],
   "orig": "eidololatres εἰδωλολάτρης",
   "strongs": "G1496",
@@ -35877,13 +35919,13 @@ window.RADAR_LEXICON_NT = [
    "root-g5406",
    "root-g5333"
   ],
-  "count": 5,
+  "count": 7,
   "first": [
    45,
    5,
    10
   ],
-  "refs": "45.5.10 45.6.9 45.10.7 65.21.8 65.22.15"
+  "refs": "45.5.10 45.5.11 45.6.9 45.10.7 48.5.5 65.21.8 65.22.15"
  },
  {
   "id": "name-jesse-nt",
@@ -37239,7 +37281,8 @@ window.RADAR_LEXICON_NT = [
   "label": "growing",
   "kind": "keyword",
   "forms": [
-   "growing"
+   "growing",
+   "obsolete"
   ],
   "orig": "palaioo παλαιόω",
   "strongs": "G3822",
@@ -37250,13 +37293,13 @@ window.RADAR_LEXICON_NT = [
    "name-god-nt",
    "root-g2590"
   ],
-  "count": 4,
+  "count": 6,
   "first": [
    50,
    1,
    6
   ],
-  "refs": "50.1.6 50.1.10 52.1.3 65.2.3",
+  "refs": "50.1.6 50.1.10 52.1.3 57.8.13 65.2.3",
   "alignNone": true
  },
  {
@@ -37418,7 +37461,8 @@ window.RADAR_LEXICON_NT = [
   "label": "baby",
   "kind": "keyword",
   "forms": [
-   "baby"
+   "baby",
+   "babies"
   ],
   "orig": "brephos βρέφος",
   "strongs": "G1025",
@@ -37431,13 +37475,13 @@ window.RADAR_LEXICON_NT = [
    "root-g4640",
    "root-g2836"
   ],
-  "count": 4,
+  "count": 6,
   "first": [
    41,
    1,
    41
   ],
-  "refs": "41.1.41 41.1.44 41.2.12 41.2.16"
+  "refs": "41.1.41 41.1.44 41.2.12 41.2.16 41.18.15 59.2.2"
  },
  {
   "id": "root-g1023",
@@ -40094,7 +40138,8 @@ window.RADAR_LEXICON_NT = [
   "label": "housetop",
   "kind": "keyword",
   "forms": [
-   "housetop"
+   "housetop",
+   "housetops"
   ],
   "orig": "doma δῶμα",
   "strongs": "G1430",
@@ -40107,13 +40152,13 @@ window.RADAR_LEXICON_NT = [
    "root-g2064",
    "root-g3624"
   ],
-  "count": 3,
+  "count": 5,
   "first": [
    39,
-   24,
-   17
+   10,
+   27
   ],
-  "refs": "39.24.17 40.13.15 41.17.31"
+  "refs": "39.10.27 39.24.17 40.13.15 41.12.3 41.17.31"
  },
  {
   "id": "root-g5437",
@@ -40915,7 +40960,8 @@ window.RADAR_LEXICON_NT = [
   "label": "scorpions",
   "kind": "keyword",
   "forms": [
-   "scorpions"
+   "scorpions",
+   "scorpion"
   ],
   "orig": "skorpios σκορπίος",
   "strongs": "G4651",
@@ -40927,13 +40973,13 @@ window.RADAR_LEXICON_NT = [
    "root-g1325",
    "root-g5613"
   ],
-  "count": 3,
+  "count": 5,
   "first": [
    41,
    10,
    19
   ],
-  "refs": "41.10.19 65.9.3 65.9.10"
+  "refs": "41.10.19 41.11.12 65.9.3 65.9.5 65.9.10"
  },
  {
   "id": "root-g3149",
@@ -42058,7 +42104,8 @@ window.RADAR_LEXICON_NT = [
   "label": "fitted",
   "kind": "keyword",
   "forms": [
-   "fitted"
+   "fitted",
+   "mending"
   ],
   "orig": "katartizo καταρτίζω",
   "strongs": "G2675",
@@ -42068,13 +42115,13 @@ window.RADAR_LEXICON_NT = [
   "related": [
    "root-g3650"
   ],
-  "count": 3,
+  "count": 5,
   "first": [
-   48,
-   2,
+   39,
+   4,
    21
   ],
-  "refs": "48.2.21 48.4.16 48.6.15",
+  "refs": "39.4.21 40.1.19 48.2.21 48.4.16 48.6.15",
   "alignNone": true
  },
  {
@@ -42588,7 +42635,8 @@ window.RADAR_LEXICON_NT = [
   "label": "breastplates",
   "kind": "keyword",
   "forms": [
-   "breastplates"
+   "breastplates",
+   "breastplate"
   ],
   "orig": "thorax θώραξ",
   "strongs": "G2382",
@@ -42599,13 +42647,13 @@ window.RADAR_LEXICON_NT = [
    "root-g5613",
    "root-g2462"
   ],
-  "count": 3,
+  "count": 5,
   "first": [
-   65,
-   9,
-   9
+   48,
+   6,
+   14
   ],
-  "refs": "65.9.9 65.9.17"
+  "refs": "48.6.14 51.5.8 65.9.9 65.9.17"
  },
  {
   "id": "root-g3769",
@@ -44394,7 +44442,8 @@ window.RADAR_LEXICON_NT = [
   "label": "danced",
   "kind": "keyword",
   "forms": [
-   "danced"
+   "danced",
+   "dance"
   ],
   "orig": "orcheomai ὀρχέομαι",
   "strongs": "G3738",
@@ -44407,13 +44456,13 @@ window.RADAR_LEXICON_NT = [
    "name-herodias-nt",
    "root-g700"
   ],
-  "count": 2,
+  "count": 4,
   "first": [
    39,
-   14,
-   6
+   11,
+   17
   ],
-  "refs": "39.14.6 40.6.22"
+  "refs": "39.11.17 39.14.6 40.6.22 41.7.32"
  },
  {
   "id": "root-g4712",
@@ -44517,7 +44566,8 @@ window.RADAR_LEXICON_NT = [
   "label": "transfigured",
   "kind": "keyword",
   "forms": [
-   "transfigured"
+   "transfigured",
+   "transformed"
   ],
   "orig": "metamorphoo μεταμορφόω",
   "strongs": "G3339",
@@ -44525,13 +44575,13 @@ window.RADAR_LEXICON_NT = [
   "certainty": "standard",
   "share": 100,
   "related": [],
-  "count": 2,
+  "count": 4,
   "first": [
    39,
    17,
    2
   ],
-  "refs": "39.17.2 40.9.2"
+  "refs": "39.17.2 40.9.2 44.12.2 46.3.18"
  },
  {
   "id": "root-g1406",
@@ -46453,7 +46503,8 @@ window.RADAR_LEXICON_NT = [
   "label": "pillars",
   "kind": "keyword",
   "forms": [
-   "pillars"
+   "pillars",
+   "pillar"
   ],
   "orig": "stylos στῦλος",
   "strongs": "G4769",
@@ -46461,13 +46512,13 @@ window.RADAR_LEXICON_NT = [
   "certainty": "standard",
   "share": 100,
   "related": [],
-  "count": 2,
+  "count": 4,
   "first": [
    47,
    2,
    9
   ],
-  "refs": "47.2.9 65.10.1"
+  "refs": "47.2.9 53.3.15 65.3.12 65.10.1"
  },
  {
   "id": "root-g5461",
@@ -46926,7 +46977,8 @@ window.RADAR_LEXICON_NT = [
   "label": "harps",
   "kind": "keyword",
   "forms": [
-   "harps"
+   "harps",
+   "harp"
   ],
   "orig": "kithara κιθάρα",
   "strongs": "G2788",
@@ -46936,13 +46988,13 @@ window.RADAR_LEXICON_NT = [
   "related": [
    "root-g5613"
   ],
-  "count": 2,
+  "count": 4,
   "first": [
-   65,
+   45,
    14,
-   2
+   7
   ],
-  "refs": "65.14.2 65.15.2"
+  "refs": "45.14.7 65.5.8 65.14.2 65.15.2"
  },
  {
   "id": "root-g5333",
@@ -49245,7 +49297,8 @@ window.RADAR_LEXICON_NT = [
   "label": "stingers",
   "kind": "keyword",
   "forms": [
-   "stingers"
+   "stingers",
+   "sting"
   ],
   "orig": "kentron κέντρον",
   "strongs": "G2759",
@@ -49253,13 +49306,13 @@ window.RADAR_LEXICON_NT = [
   "certainty": "standard",
   "share": 100,
   "related": [],
-  "count": 1,
+  "count": 3,
   "first": [
-   65,
-   9,
-   10
+   45,
+   15,
+   55
   ],
-  "refs": "65.9.10"
+  "refs": "45.15.55 45.15.56 65.9.10"
  },
  {
   "id": "root-g3343",
@@ -49310,7 +49363,8 @@ window.RADAR_LEXICON_NT = [
   "label": "ephesian",
   "kind": "keyword",
   "forms": [
-   "ephesian"
+   "ephesian",
+   "ephesians"
   ],
   "orig": "ephesios Ἐφέσιος",
   "strongs": "G2180",
@@ -49318,13 +49372,13 @@ window.RADAR_LEXICON_NT = [
   "certainty": "standard",
   "share": 100,
   "related": [],
-  "count": 1,
+  "count": 3,
   "first": [
    43,
-   21,
-   29
+   19,
+   28
   ],
-  "refs": "43.21.29"
+  "refs": "43.19.28 43.19.34 43.21.29"
  },
  {
   "id": "root-g3108",
@@ -53153,7 +53207,8 @@ window.RADAR_LEXICON_NT = [
   "label": "Egyptian",
   "kind": "name",
   "forms": [
-   "Egyptian"
+   "Egyptian",
+   "Egyptians"
   ],
   "orig": "Aigýptios Αἰγύπτιος",
   "strongs": "G124",
@@ -53161,13 +53216,13 @@ window.RADAR_LEXICON_NT = [
   "certainty": "standard",
   "share": 100,
   "related": [],
-  "count": 3,
+  "count": 5,
   "first": [
    43,
    7,
-   24
+   22
   ],
-  "refs": "43.7.24 43.7.28 43.21.38"
+  "refs": "43.7.22 43.7.24 43.7.28 43.21.38 57.11.29"
  },
  {
   "id": "root-tanner",
@@ -53504,5 +53559,1644 @@ window.RADAR_LEXICON_NT = [
    18
   ],
   "refs": "48.3.18 65.21.16"
+ },
+ {
+  "id": "root-participation",
+  "label": "participation",
+  "kind": "keyword",
+  "forms": [
+   "participation",
+   "contribution"
+  ],
+  "orig": "koinōnía κοινωνία",
+  "strongs": "G2842",
+  "meaning": "Partnership, i.e. (literally) participation, or (social) intercourse, or (pecuniary) benefaction.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 4,
+  "first": [
+   44,
+   15,
+   26
+  ],
+  "refs": "44.15.26 45.10.16 46.9.13"
+ },
+ {
+  "id": "root-accounts",
+  "label": "accounts",
+  "kind": "keyword",
+  "forms": [
+   "accounts"
+  ],
+  "orig": "lógos λόγος",
+  "strongs": "G3056",
+  "meaning": "An account or reckoning; here settling accounts (logos in its reckoning sense).",
+  "certainty": "uncertain",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   39,
+   18,
+   23
+  ],
+  "refs": "39.18.23 39.25.19"
+ },
+ {
+  "id": "name-alexandrian",
+  "label": "Alexandrian",
+  "kind": "name",
+  "forms": [
+   "Alexandrian"
+  ],
+  "orig": "Alexandrînos Ἀλεξανδρῖνος",
+  "strongs": "G222",
+  "meaning": "Alexandrian, belonging to Alexandria; here an Alexandrian ship.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   43,
+   27,
+   6
+  ],
+  "refs": "43.27.6 43.28.11"
+ },
+ {
+  "id": "root-archangel",
+  "label": "archangel",
+  "kind": "keyword",
+  "forms": [
+   "archangel"
+  ],
+  "orig": "archángelos ἀρχάγγελος",
+  "strongs": "G743",
+  "meaning": "A chief angel.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   51,
+   4,
+   16
+  ],
+  "refs": "51.4.16 64.1.9"
+ },
+ {
+  "id": "name-assos",
+  "label": "Assos",
+  "kind": "name",
+  "forms": [
+   "Assos"
+  ],
+  "orig": "Ássos Ἄσσος",
+  "strongs": "G789",
+  "meaning": "Assos, a city of Asia Minor.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   43,
+   20,
+   13
+  ],
+  "refs": "43.20.13 43.20.14"
+ },
+ {
+  "id": "root-blindfolded",
+  "label": "blindfolded",
+  "kind": "keyword",
+  "forms": [
+   "blindfolded"
+  ],
+  "orig": "perikalýptō περικαλύπτω",
+  "strongs": "G4028",
+  "meaning": "To cover all around; blindfolded.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   40,
+   14,
+   65
+  ],
+  "refs": "40.14.65 41.22.64"
+ },
+ {
+  "id": "name-cappadocia",
+  "label": "Cappadocia",
+  "kind": "name",
+  "forms": [
+   "Cappadocia"
+  ],
+  "orig": "Kappadokía Καππαδοκία",
+  "strongs": "G2587",
+  "meaning": "Cappadocia, a region of Asia Minor.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   43,
+   2,
+   9
+  ],
+  "refs": "43.2.9 59.1.1"
+ },
+ {
+  "id": "root-carpenter",
+  "label": "carpenter",
+  "kind": "keyword",
+  "forms": [
+   "carpenter"
+  ],
+  "orig": "téktōn τέκτων",
+  "strongs": "G5045",
+  "meaning": "A craftsman, specially a worker in wood; a carpenter.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   39,
+   13,
+   55
+  ],
+  "refs": "39.13.55 40.6.3"
+ },
+ {
+  "id": "root-cheek",
+  "label": "cheek",
+  "kind": "keyword",
+  "forms": [
+   "cheek"
+  ],
+  "orig": "siagṓn σιαγών",
+  "strongs": "G4600",
+  "meaning": "The jaw-bone, i.e. (by implication) the cheek or side of the face.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   39,
+   5,
+   39
+  ],
+  "refs": "39.5.39 41.6.29"
+ },
+ {
+  "id": "name-chorazin",
+  "label": "Chorazin",
+  "kind": "name",
+  "forms": [
+   "Chorazin"
+  ],
+  "orig": "Chorazín Χοραζίν",
+  "strongs": "G5523",
+  "meaning": "Chorazin, a place in Palestine.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   39,
+   11,
+   21
+  ],
+  "refs": "39.11.21 41.10.13"
+ },
+ {
+  "id": "root-commends",
+  "label": "commends",
+  "kind": "keyword",
+  "forms": [
+   "commends"
+  ],
+  "orig": "synistáō συνίστημι",
+  "strongs": "G4921",
+  "meaning": "To set together; to commend or approve, present favorably.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   46,
+   10,
+   18
+  ],
+  "refs": "46.10.18"
+ },
+ {
+  "id": "root-crowned",
+  "label": "crowned",
+  "kind": "keyword",
+  "forms": [
+   "crowned"
+  ],
+  "orig": "stephanóō στεφανόω",
+  "strongs": "G4737",
+  "meaning": "To adorn with an honorary wreath (literally or figuratively).",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   57,
+   2,
+   7
+  ],
+  "refs": "57.2.7 57.2.9"
+ },
+ {
+  "id": "root-delegation",
+  "label": "delegation",
+  "kind": "keyword",
+  "forms": [
+   "delegation"
+  ],
+  "orig": "presbeía πρεσβεία",
+  "strongs": "G4242",
+  "meaning": "An embassy; a delegation sent to speak for others.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   41,
+   14,
+   32
+  ],
+  "refs": "41.14.32 41.19.14"
+ },
+ {
+  "id": "root-direct",
+  "label": "direct",
+  "kind": "keyword",
+  "forms": [
+   "direct"
+  ],
+  "orig": "kateuthýnō κατευθύνω",
+  "strongs": "G2720",
+  "meaning": "To straighten fully; to direct or guide.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   51,
+   3,
+   11
+  ],
+  "refs": "51.3.11 52.3.5"
+ },
+ {
+  "id": "root-disciplines",
+  "label": "disciplines",
+  "kind": "keyword",
+  "forms": [
+   "disciplines"
+  ],
+  "orig": "paideúō παιδεύω",
+  "strongs": "G3811",
+  "meaning": "To train up a child, i.e. educate, or (by implication), discipline (by punishment).",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   57,
+   12,
+   6
+  ],
+  "refs": "57.12.6 57.12.10"
+ },
+ {
+  "id": "root-dishonors",
+  "label": "dishonors",
+  "kind": "keyword",
+  "forms": [
+   "dishonors"
+  ],
+  "orig": "kataischýnō καταισχύνω",
+  "strongs": "G2617",
+  "meaning": "To shame or disgrace; dishonors.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   45,
+   11,
+   4
+  ],
+  "refs": "45.11.4 45.11.5"
+ },
+ {
+  "id": "root-disqualified",
+  "label": "disqualified",
+  "kind": "keyword",
+  "forms": [
+   "disqualified"
+  ],
+  "orig": "adókimos ἀδόκιμος",
+  "strongs": "G96",
+  "meaning": "Unapproved, i.e. rejected; by implication, worthless (literally or morally).",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   45,
+   9,
+   27
+  ],
+  "refs": "45.9.27 54.3.8"
+ },
+ {
+  "id": "name-dorcas",
+  "label": "Dorcas",
+  "kind": "name",
+  "forms": [
+   "Dorcas"
+  ],
+  "orig": "Dorkás Δορκάς",
+  "strongs": "G1393",
+  "meaning": "Dorcas, a Christian woman.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   43,
+   9,
+   36
+  ],
+  "refs": "43.9.36 43.9.39"
+ },
+ {
+  "id": "name-eli",
+  "label": "Eli",
+  "kind": "name",
+  "forms": [
+   "Eli"
+  ],
+  "orig": "ēlí ἠλί",
+  "strongs": "G2241",
+  "meaning": "Eli — \"My God\" (Hebrew cry from the cross, Matthew 27:46).",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   39,
+   27,
+   46
+  ],
+  "refs": "39.27.46"
+ },
+ {
+  "id": "name-eloi",
+  "label": "Eloi",
+  "kind": "name",
+  "forms": [
+   "Eloi"
+  ],
+  "orig": "eloḯ ἐλωΐ",
+  "strongs": "G1682",
+  "meaning": "Eloi — \"My God\" (Aramaic cry from the cross, Mark 15:34).",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   40,
+   15,
+   34
+  ],
+  "refs": "40.15.34"
+ },
+ {
+  "id": "root-emptied",
+  "label": "emptied",
+  "kind": "keyword",
+  "forms": [
+   "emptied"
+  ],
+  "orig": "kenóō κενόω",
+  "strongs": "G2758",
+  "meaning": "To make empty; emptied, made of no effect.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   45,
+   1,
+   17
+  ],
+  "refs": "45.1.17 49.2.7"
+ },
+ {
+  "id": "name-euphrates-nt",
+  "label": "Euphrates",
+  "kind": "name",
+  "forms": [
+   "Euphrates"
+  ],
+  "orig": "Euphrátēs Εὐφράτης",
+  "strongs": "G2166",
+  "meaning": "Euphrates, a river of Asia.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   65,
+   9,
+   14
+  ],
+  "refs": "65.9.14 65.16.12"
+ },
+ {
+  "id": "root-evangelist",
+  "label": "evangelist",
+  "kind": "keyword",
+  "forms": [
+   "evangelist"
+  ],
+  "orig": "euangelistḗs εὐαγγελιστής",
+  "strongs": "G2099",
+  "meaning": "A preacher of the gospel.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   43,
+   21,
+   8
+  ],
+  "refs": "43.21.8 54.4.5"
+ },
+ {
+  "id": "name-eve-nt",
+  "label": "Eve",
+  "kind": "name",
+  "forms": [
+   "Eve"
+  ],
+  "orig": "Eûa Εὖα",
+  "strongs": "G2096",
+  "meaning": "Eve, the first woman (Hebrew Chavvah).",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   46,
+   11,
+   3
+  ],
+  "refs": "46.11.3 53.2.13"
+ },
+ {
+  "id": "root-fifteen",
+  "label": "fifteen",
+  "kind": "keyword",
+  "forms": [
+   "fifteen"
+  ],
+  "orig": "dekapénte δεκαπέντε",
+  "strongs": "G1178",
+  "meaning": "Ten and five, i.e. fifteen.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   43,
+   27,
+   28
+  ],
+  "refs": "43.27.28 47.1.18"
+ },
+ {
+  "id": "root-flashed",
+  "label": "flashed",
+  "kind": "keyword",
+  "forms": [
+   "flashed"
+  ],
+  "orig": "periastráptō περιαστράπτω",
+  "strongs": "G4015",
+  "meaning": "To flash all around, i.e. envelop in light.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   43,
+   9,
+   3
+  ],
+  "refs": "43.9.3 43.22.6"
+ },
+ {
+  "id": "root-foreknew",
+  "label": "foreknew",
+  "kind": "keyword",
+  "forms": [
+   "foreknew"
+  ],
+  "orig": "proginṓskō προγινώσκω",
+  "strongs": "G4267",
+  "meaning": "To know beforehand, i.e. foresee.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   44,
+   8,
+   29
+  ],
+  "refs": "44.8.29 44.11.2"
+ },
+ {
+  "id": "root-foreknowledge",
+  "label": "foreknowledge",
+  "kind": "keyword",
+  "forms": [
+   "foreknowledge"
+  ],
+  "orig": "prógnōsis πρόγνωσις",
+  "strongs": "G4268",
+  "meaning": "Foreknowledge, knowing beforehand.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   43,
+   2,
+   23
+  ],
+  "refs": "43.2.23 59.1.2"
+ },
+ {
+  "id": "root-furnished",
+  "label": "furnished",
+  "kind": "keyword",
+  "forms": [
+   "furnished"
+  ],
+  "orig": "strṓnnymi στρώννυμι",
+  "strongs": "G4766",
+  "meaning": "To spread or strew; furnished, spread out.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   40,
+   14,
+   15
+  ],
+  "refs": "40.14.15 41.22.12"
+ },
+ {
+  "id": "root-genealogies",
+  "label": "genealogies",
+  "kind": "keyword",
+  "forms": [
+   "genealogies"
+  ],
+  "orig": "genealogía γενεαλογία",
+  "strongs": "G1076",
+  "meaning": "Tracing by generations, i.e. \"genealogy\".",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   53,
+   1,
+   4
+  ],
+  "refs": "53.1.4 55.3.9"
+ },
+ {
+  "id": "root-gouge",
+  "label": "gouge",
+  "kind": "keyword",
+  "forms": [
+   "gouge"
+  ],
+  "orig": "exairéō ἐξαιρέω",
+  "strongs": "G1807",
+  "meaning": "To tear out; gouge out (the eye, Matthew 5:29; 18:9).",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   39,
+   5,
+   29
+  ],
+  "refs": "39.5.29 39.18.9"
+ },
+ {
+  "id": "name-haran-nt",
+  "label": "Haran",
+  "kind": "name",
+  "forms": [
+   "Haran"
+  ],
+  "orig": "Charrhán Χαρράν",
+  "strongs": "G5488",
+  "meaning": "Haran, a place in Mesopotamia.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   43,
+   7,
+   2
+  ],
+  "refs": "43.7.2 43.7.4"
+ },
+ {
+  "id": "root-health",
+  "label": "health",
+  "kind": "keyword",
+  "forms": [
+   "health"
+  ],
+  "orig": "hygiaínō ὑγιαίνω",
+  "strongs": "G5198",
+  "meaning": "To be well, in good health.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   41,
+   7,
+   10
+  ],
+  "refs": "41.7.10 63.1.2"
+ },
+ {
+  "id": "name-hebrews",
+  "label": "Hebrews",
+  "kind": "name",
+  "forms": [
+   "Hebrews"
+  ],
+  "orig": "Hebraîos Ἑβραῖος",
+  "strongs": "G1445",
+  "meaning": "Hebrews, Hebrew people.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   46,
+   11,
+   22
+  ],
+  "refs": "46.11.22 49.3.5"
+ },
+ {
+  "id": "root-helmet",
+  "label": "helmet",
+  "kind": "keyword",
+  "forms": [
+   "helmet"
+  ],
+  "orig": "perikephalaía περικεφαλαία",
+  "strongs": "G4030",
+  "meaning": "Encirclement of the head, i.e. a helmet.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   48,
+   6,
+   17
+  ],
+  "refs": "48.6.17 51.5.8"
+ },
+ {
+  "id": "root-hospitable",
+  "label": "hospitable",
+  "kind": "keyword",
+  "forms": [
+   "hospitable"
+  ],
+  "orig": "philóxenos φιλόξενος",
+  "strongs": "G5382",
+  "meaning": "Fond of guests, i.e. hospitable.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   53,
+   3,
+   2
+  ],
+  "refs": "53.3.2 55.1.8"
+ },
+ {
+  "id": "name-hymenaeus",
+  "label": "Hymenaeus",
+  "kind": "name",
+  "forms": [
+   "Hymenaeus"
+  ],
+  "orig": "Hymenaîos Ὑμεναῖος",
+  "strongs": "G5211",
+  "meaning": "Hymenaeus, an opponent of Christianity.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   53,
+   1,
+   20
+  ],
+  "refs": "53.1.20 54.2.17"
+ },
+ {
+  "id": "root-hyssop",
+  "label": "hyssop",
+  "kind": "keyword",
+  "forms": [
+   "hyssop"
+  ],
+  "orig": "hýssōpos ὕσσωπος",
+  "strongs": "G5301",
+  "meaning": "Hyssop, a plant used for sprinkling.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   42,
+   19,
+   29
+  ],
+  "refs": "42.19.29 57.9.19"
+ },
+ {
+  "id": "root-irrational",
+  "label": "irrational",
+  "kind": "keyword",
+  "forms": [
+   "irrational"
+  ],
+  "orig": "álogos ἄλογος",
+  "strongs": "G249",
+  "meaning": "Irrational, without reason.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   60,
+   2,
+   12
+  ],
+  "refs": "60.2.12 64.1.10"
+ },
+ {
+  "id": "root-lady",
+  "label": "lady",
+  "kind": "keyword",
+  "forms": [
+   "lady"
+  ],
+  "orig": "Kyría Κυρία",
+  "strongs": "G2959",
+  "meaning": "Lady — Greek kyria; whether a title or the name Kyria is debated (2 John).",
+  "certainty": "uncertain",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   62,
+   1,
+   1
+  ],
+  "refs": "62.1.1 62.1.5"
+ },
+ {
+  "id": "root-laugh",
+  "label": "laugh",
+  "kind": "keyword",
+  "forms": [
+   "laugh"
+  ],
+  "orig": "geláō γελάω",
+  "strongs": "G1070",
+  "meaning": "To laugh (as a sign of joy or satisfaction).",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   41,
+   6,
+   21
+  ],
+  "refs": "41.6.21 41.6.25"
+ },
+ {
+  "id": "name-levite",
+  "label": "Levite",
+  "kind": "name",
+  "forms": [
+   "Levite"
+  ],
+  "orig": "Leuḯtēs Λευΐτης",
+  "strongs": "G3019",
+  "meaning": "Levite, i.e. descendant of Levi.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   41,
+   10,
+   32
+  ],
+  "refs": "41.10.32 43.4.36"
+ },
+ {
+  "id": "name-lydia",
+  "label": "Lydia",
+  "kind": "name",
+  "forms": [
+   "Lydia"
+  ],
+  "orig": "Lydía Λυδία",
+  "strongs": "G3070",
+  "meaning": "Lydia, a Christian woman.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   43,
+   16,
+   14
+  ],
+  "refs": "43.16.14 43.16.40"
+ },
+ {
+  "id": "name-macedonians",
+  "label": "Macedonians",
+  "kind": "name",
+  "forms": [
+   "Macedonians"
+  ],
+  "orig": "Makedṓn Μακεδών",
+  "strongs": "G3110",
+  "meaning": "Macedonians, inhabitants of Macedonia.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   46,
+   9,
+   2
+  ],
+  "refs": "46.9.2 46.9.4"
+ },
+ {
+  "id": "root-majority",
+  "label": "majority",
+  "kind": "keyword",
+  "forms": [
+   "majority"
+  ],
+  "orig": "pleíōn πλείων",
+  "strongs": "G4119",
+  "meaning": "The greater number; the majority.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   43,
+   27,
+   12
+  ],
+  "refs": "43.27.12 46.2.6"
+ },
+ {
+  "id": "root-material",
+  "label": "material",
+  "kind": "keyword",
+  "forms": [
+   "material"
+  ],
+  "orig": "sarkikós σαρκικός",
+  "strongs": "G4559",
+  "meaning": "Pertaining to the flesh; here material blessings/harvest, in contrast to spiritual.",
+  "certainty": "uncertain",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   44,
+   15,
+   27
+  ],
+  "refs": "44.15.27 45.9.11"
+ },
+ {
+  "id": "root-muzzle",
+  "label": "muzzle",
+  "kind": "keyword",
+  "forms": [
+   "muzzle"
+  ],
+  "orig": "phimóō φιμόω",
+  "strongs": "G5392",
+  "meaning": "To muzzle.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   45,
+   9,
+   9
+  ],
+  "refs": "45.9.9 53.5.18"
+ },
+ {
+  "id": "root-nests",
+  "label": "nests",
+  "kind": "keyword",
+  "forms": [
+   "nests"
+  ],
+  "orig": "kataskḗnōsis κατασκήνωσις",
+  "strongs": "G2682",
+  "meaning": "Nests, a perch or resting place.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   39,
+   8,
+   20
+  ],
+  "refs": "39.8.20 41.9.58"
+ },
+ {
+  "id": "name-nineveh-nt",
+  "label": "Nineveh",
+  "kind": "name",
+  "forms": [
+   "Nineveh"
+  ],
+  "orig": "Nineuḯtēs Νινευΐτης",
+  "strongs": "G3536",
+  "meaning": "Nineveh, the city; Greek Ninevites, its people (\"men of Nineveh\").",
+  "certainty": "uncertain",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   39,
+   12,
+   41
+  ],
+  "refs": "39.12.41 41.11.32"
+ },
+ {
+  "id": "root-orgies",
+  "label": "orgies",
+  "kind": "keyword",
+  "forms": [
+   "orgies"
+  ],
+  "orig": "kōmos κῶμος",
+  "strongs": "G2970",
+  "meaning": "Revelry, carousing; orgies.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   47,
+   5,
+   21
+  ],
+  "refs": "47.5.21 59.4.3"
+ },
+ {
+  "id": "root-orphans",
+  "label": "orphans",
+  "kind": "keyword",
+  "forms": [
+   "orphans"
+  ],
+  "orig": "orphanós ὀρφανός",
+  "strongs": "G3737",
+  "meaning": "Bereaved (\"orphan\"), i.e. parentless.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   42,
+   14,
+   18
+  ],
+  "refs": "42.14.18 58.1.27"
+ },
+ {
+  "id": "root-prophetess",
+  "label": "prophetess",
+  "kind": "keyword",
+  "forms": [
+   "prophetess"
+  ],
+  "orig": "prophētis προφῆτις",
+  "strongs": "G4398",
+  "meaning": "A female foreteller or an inspired woman.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   41,
+   2,
+   36
+  ],
+  "refs": "41.2.36 65.2.20"
+ },
+ {
+  "id": "name-rabboni",
+  "label": "Rabboni",
+  "kind": "name",
+  "forms": [
+   "Rabboni"
+  ],
+  "orig": "rhabboní ῥαββονί",
+  "strongs": "G4462",
+  "meaning": "Rabboni — \"my Master/Teacher,\" an honorific title.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   40,
+   10,
+   51
+  ],
+  "refs": "40.10.51 42.20.16"
+ },
+ {
+  "id": "root-redeeming",
+  "label": "redeeming",
+  "kind": "keyword",
+  "forms": [
+   "redeeming"
+  ],
+  "orig": "exagorázō ἐξαγοράζω",
+  "strongs": "G1805",
+  "meaning": "To buy up, ransom; redeeming the time, making the most of it.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   48,
+   5,
+   16
+  ],
+  "refs": "48.5.16 50.4.5"
+ },
+ {
+  "id": "root-respectable",
+  "label": "respectable",
+  "kind": "keyword",
+  "forms": [
+   "respectable"
+  ],
+  "orig": "kósmios κόσμιος",
+  "strongs": "G2887",
+  "meaning": "Orderly, respectable.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   53,
+   2,
+   9
+  ],
+  "refs": "53.2.9 53.3.2"
+ },
+ {
+  "id": "root-revenue",
+  "label": "revenue",
+  "kind": "keyword",
+  "forms": [
+   "revenue"
+  ],
+  "orig": "télos τέλος",
+  "strongs": "G5056",
+  "meaning": "Revenue or tax due (telos in its tax sense, Romans 13:7).",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   44,
+   13,
+   7
+  ],
+  "refs": "44.13.7"
+ },
+ {
+  "id": "root-rods",
+  "label": "rods",
+  "kind": "keyword",
+  "forms": [
+   "rods"
+  ],
+  "orig": "rhabdízō ῥαβδίζω",
+  "strongs": "G4463",
+  "meaning": "To strike with a stick; beaten with rods.",
+  "certainty": "uncertain",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   43,
+   16,
+   22
+  ],
+  "refs": "43.16.22 46.11.25"
+ },
+ {
+  "id": "root-sabachthani",
+  "label": "sabachthani",
+  "kind": "keyword",
+  "forms": [
+   "sabachthani"
+  ],
+  "orig": "sabachtháni σαβαχθάνι",
+  "strongs": "G4518",
+  "meaning": "Sabachthani — \"You have forsaken me\" (Aramaic, in the cry from the cross).",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   39,
+   27,
+   46
+  ],
+  "refs": "39.27.46 40.15.34"
+ },
+ {
+  "id": "name-salem-nt",
+  "label": "Salem",
+  "kind": "name",
+  "forms": [
+   "Salem"
+  ],
+  "orig": "Salḗm Σαλήμ",
+  "strongs": "G4532",
+  "meaning": "Salem, a place in Palestine.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   57,
+   7,
+   1
+  ],
+  "refs": "57.7.1 57.7.2"
+ },
+ {
+  "id": "root-seasoned",
+  "label": "seasoned",
+  "kind": "keyword",
+  "forms": [
+   "seasoned"
+  ],
+  "orig": "artýō ἀρτύω",
+  "strongs": "G741",
+  "meaning": "To spice or season; seasoned.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   41,
+   14,
+   34
+  ],
+  "refs": "41.14.34 50.4.6"
+ },
+ {
+  "id": "root-shipwrecked",
+  "label": "shipwrecked",
+  "kind": "keyword",
+  "forms": [
+   "shipwrecked"
+  ],
+  "orig": "nauagéō ναυαγέω",
+  "strongs": "G3489",
+  "meaning": "To be shipwrecked (stranded, \"navigate\"), literally or figuratively.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   46,
+   11,
+   25
+  ],
+  "refs": "46.11.25 53.1.19"
+ },
+ {
+  "id": "root-sparingly",
+  "label": "sparingly",
+  "kind": "keyword",
+  "forms": [
+   "sparingly"
+  ],
+  "orig": "pheidoménōs φειδομένως",
+  "strongs": "G5340",
+  "meaning": "Abstemiously, i.e. stingily.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   46,
+   9,
+   6
+  ],
+  "refs": "46.9.6"
+ },
+ {
+  "id": "root-spin",
+  "label": "spin",
+  "kind": "keyword",
+  "forms": [
+   "spin"
+  ],
+  "orig": "nḗthō νήθω",
+  "strongs": "G3514",
+  "meaning": "To spin.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   39,
+   6,
+   28
+  ],
+  "refs": "39.6.28 41.12.27"
+ },
+ {
+  "id": "root-strife",
+  "label": "strife",
+  "kind": "keyword",
+  "forms": [
+   "strife"
+  ],
+  "orig": "éris ἔρις",
+  "strongs": "G2054",
+  "meaning": "A quarrel, i.e. (by implication) wrangling.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   44,
+   1,
+   29
+  ],
+  "refs": "44.1.29 53.6.4"
+ },
+ {
+  "id": "root-swaddling",
+  "label": "swaddling",
+  "kind": "keyword",
+  "forms": [
+   "swaddling"
+  ],
+  "orig": "sparganóō σπαργανόω",
+  "strongs": "G4683",
+  "meaning": "Wrapped in strips of cloth; swaddling cloths.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   41,
+   2,
+   7
+  ],
+  "refs": "41.2.7 41.2.12"
+ },
+ {
+  "id": "name-tabitha",
+  "label": "Tabitha",
+  "kind": "name",
+  "forms": [
+   "Tabitha"
+  ],
+  "orig": "Tabithá Ταβιθά",
+  "strongs": "G5000",
+  "meaning": "Tabitha, a Christian woman; her name means gazelle.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   43,
+   9,
+   36
+  ],
+  "refs": "43.9.36 43.9.40"
+ },
+ {
+  "id": "root-theatre",
+  "label": "theatre",
+  "kind": "keyword",
+  "forms": [
+   "theatre"
+  ],
+  "orig": "théatron θέατρον",
+  "strongs": "G2302",
+  "meaning": "A theatre, a place for public show; a spectacle.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   43,
+   19,
+   29
+  ],
+  "refs": "43.19.29 43.19.31"
+ },
+ {
+  "id": "name-theophilus",
+  "label": "Theophilus",
+  "kind": "name",
+  "forms": [
+   "Theophilus"
+  ],
+  "orig": "Theóphilos Θεόφιλος",
+  "strongs": "G2321",
+  "meaning": "Friend of God; Theophilus, a Christian.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   41,
+   1,
+   3
+  ],
+  "refs": "41.1.3 43.1.1"
+ },
+ {
+  "id": "root-treading",
+  "label": "treading",
+  "kind": "keyword",
+  "forms": [
+   "treading"
+  ],
+  "orig": "aloáō ἀλοάω",
+  "strongs": "G248",
+  "meaning": "To tread out grain, thresh.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   45,
+   9,
+   9
+  ],
+  "refs": "45.9.9 53.5.18"
+ },
+ {
+  "id": "root-ungrateful",
+  "label": "ungrateful",
+  "kind": "keyword",
+  "forms": [
+   "ungrateful"
+  ],
+  "orig": "acháristos ἀχάριστος",
+  "strongs": "G884",
+  "meaning": "Thankless, i.e. ungrateful.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   41,
+   6,
+   35
+  ],
+  "refs": "41.6.35 54.3.2"
+ },
+ {
+  "id": "root-unwashed",
+  "label": "unwashed",
+  "kind": "keyword",
+  "forms": [
+   "unwashed"
+  ],
+  "orig": "ániptos ἄνιπτος",
+  "strongs": "G449",
+  "meaning": "Unwashed, without washing.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   39,
+   15,
+   20
+  ],
+  "refs": "39.15.20 40.7.2"
+ },
+ {
+  "id": "root-uprooted",
+  "label": "uprooted",
+  "kind": "keyword",
+  "forms": [
+   "uprooted"
+  ],
+  "orig": "ekrizóō ἐκριζόω",
+  "strongs": "G1610",
+  "meaning": "To uproot.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   41,
+   17,
+   6
+  ],
+  "refs": "41.17.6 64.1.12"
+ },
+ {
+  "id": "root-verbal",
+  "label": "verbal",
+  "kind": "keyword",
+  "forms": [
+   "verbal"
+  ],
+  "orig": "loídoros λοίδορος",
+  "strongs": "G3060",
+  "meaning": "Abusive in speech; a verbal abuser, reviler.",
+  "certainty": "uncertain",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   45,
+   5,
+   11
+  ],
+  "refs": "45.5.11 45.6.10"
+ },
+ {
+  "id": "root-virtue",
+  "label": "virtue",
+  "kind": "keyword",
+  "forms": [
+   "virtue"
+  ],
+  "orig": "arétē ἀρετή",
+  "strongs": "G703",
+  "meaning": "Excellence, moral virtue.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   60,
+   1,
+   5
+  ],
+  "refs": "60.1.5"
+ },
+ {
+  "id": "root-vow",
+  "label": "vow",
+  "kind": "keyword",
+  "forms": [
+   "vow"
+  ],
+  "orig": "euchḗ εὐχή",
+  "strongs": "G2171",
+  "meaning": "A vow, a votive promise to God.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   43,
+   18,
+   18
+  ],
+  "refs": "43.18.18 43.21.23"
+ },
+ {
+  "id": "root-vultures",
+  "label": "vultures",
+  "kind": "keyword",
+  "forms": [
+   "vultures"
+  ],
+  "orig": "aetós ἀετός",
+  "strongs": "G105",
+  "meaning": "An eagle; here vultures gathered at a carcass (Matthew 24:28; Luke 17:37).",
+  "certainty": "uncertain",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   39,
+   24,
+   28
+  ],
+  "refs": "39.24.28 41.17.37"
+ },
+ {
+  "id": "root-whitewashed",
+  "label": "whitewashed",
+  "kind": "keyword",
+  "forms": [
+   "whitewashed"
+  ],
+  "orig": "koniáō κονιάω",
+  "strongs": "G2867",
+  "meaning": "Whitewashed, coated with lime.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   39,
+   23,
+   27
+  ],
+  "refs": "39.23.27 43.23.3"
+ },
+ {
+  "id": "root-wormwood",
+  "label": "wormwood",
+  "kind": "keyword",
+  "forms": [
+   "wormwood"
+  ],
+  "orig": "ápsinthos ἄψινθος",
+  "strongs": "G894",
+  "meaning": "Wormwood, a bitter plant; the star named Wormwood (Revelation 8:11).",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   65,
+   8,
+   11
+  ],
+  "refs": "65.8.11"
  }
 ];
