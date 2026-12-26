@@ -1,3 +1,11 @@
+/* Gesenius drawer v269 (Dec 25, 2026; Gemini
+   prompt 2): checked badge jumps to the BDB
+   senses pill, derivation words fold behind a
+   collapsible, citations in the extract auto-link
+   when they resolve confidently, Compare
+   Gesenius / BDB toggle stands BDB senses beside
+   the extract. Reference, checked extracts only;
+   extract text untouched. */
 /* Reference completion batch 17 v268 (Dec 25, 2026;
    Joshua, 11:35 PM: next): Gesenius checking batch 18,
    larger — next 520 highest-occurrence unchecked,
@@ -18538,7 +18546,7 @@ function lexiconWalkToggle(open, key) {
    etymologized beyond the source text. Caution row
    names the dated, short-extract limit. The full
    extract still stands below, untouched. */
-function appendGeseniusStructured(body, text) {
+function appendGeseniusStructured(body, text, num) {
   const clean = String(text || "").trim();
   if (!clean) return;
   const wrap = document.createElement("div");
@@ -18564,8 +18572,137 @@ function appendGeseniusStructured(body, text) {
     .filter(t => /\b(from|root|derived|akin|cognate)\b/i.test(t))
     .slice(0, 2);
   if (deriv.length) {
-    row("Derivation words in this extract",
-      deriv.join(" "));
+    const det = document.createElement("details");
+    det.className = "ges-etymology";
+    const sum = document.createElement("summary");
+    sum.textContent =
+      "Derivation words in this extract (verbatim)";
+    const dp = document.createElement("p");
+    dp.className = "heavy-note ges-row";
+    dp.textContent = deriv.join(" ");
+    det.append(sum, dp);
+    wrap.appendChild(det);
+  }
+  /* Drawer audit badge + compare toggle v269:
+     checked badge jumps to the BDB senses pill;
+     compare loads BDB senses for this number and
+     stands them beside the extract, both labeled.
+     Citations parsed from the extract auto-link
+     only when the book/chapter/verse resolve
+     confidently; the extract text is untouched. */
+  const badgeRow = document.createElement("div");
+  badgeRow.className = "pill-row ges-badge-row";
+  const badge = document.createElement("button");
+  badge.type = "button";
+  badge.className = "pill ges-badge";
+  badge.textContent = "\u2713 Checked extract \u00b7 " +
+    "jump to BDB senses";
+  badge.addEventListener("click", () => {
+    const head = document.querySelector(
+      ".seed-pill-senses-" + num);
+    if (head) head.click();
+  });
+  const compareBtn = document.createElement("button");
+  compareBtn.type = "button";
+  compareBtn.className = "pill ges-compare-btn";
+  compareBtn.textContent = "Compare Gesenius / BDB";
+  compareBtn.setAttribute("aria-expanded", "false");
+  const compareBox = document.createElement("div");
+  compareBox.className = "ges-compare hidden";
+  compareBtn.addEventListener("click", () => {
+    const open = compareBox.classList.toggle("hidden");
+    compareBtn.setAttribute("aria-expanded",
+      open ? "false" : "true");
+    if (open || compareBox.childNodes.length) return;
+    const n = Number(String(num).slice(1));
+    const shard = n <= 2323
+      ? ["data/senses-ot-1.js", "RADAR_SENSES_OT_1"]
+      : n <= 5352
+        ? ["data/senses-ot-2.js", "RADAR_SENSES_OT_2"]
+        : ["data/senses-ot-3.js", "RADAR_SENSES_OT_3"];
+    ensureShardData(shard[0], shard[1]).then(data => {
+      const senses = data[num];
+      const head = document.createElement("p");
+      head.className = "heavy-note ges-row";
+      head.textContent = senses
+        ? "BDB (1906) senses for " + num +
+          " \u2014 compare beside Gesenius above; " +
+          "neither stands above the other."
+        : "BDB (1906) has no senses entry for " +
+          num + " in this copy \u2014 named, not filled.";
+      compareBox.appendChild(head);
+      if (Array.isArray(senses)) {
+        const ul = document.createElement("ul");
+        ul.className = "ref-senses-list";
+        senses.forEach(t => {
+          const li = document.createElement("li");
+          li.textContent = t;
+          ul.appendChild(li);
+        });
+        compareBox.appendChild(ul);
+      }
+    }).catch(() => {
+      compareBox.textContent =
+        "BDB senses could not load \u2014 check " +
+        "the connection.";
+    });
+  });
+  badgeRow.append(badge, compareBtn);
+  wrap.appendChild(badgeRow);
+  wrap.appendChild(compareBox);
+  const citeMap = { Gen: "Genesis", Ex: "Exodus",
+    Lev: "Leviticus", Num: "Numbers",
+    Deut: "Deuteronomy", Josh: "Joshua",
+    Judg: "Judges", Ruth: "Ruth", "1 Sam": "1 Samuel",
+    "2 Sam": "2 Samuel", "1 K": "1 Kings",
+    "2 K": "2 Kings", "1 Chr": "1 Chronicles",
+    "2 Chr": "2 Chronicles", Ezr: "Ezra",
+    Neh: "Nehemiah", Esth: "Esther", Job: "Job",
+    Ps: "Psalm", Prov: "Proverbs", Ecc: "Ecclesiastes",
+    Cant: "Song of Solomon", Is: "Isaiah",
+    Jer: "Jeremiah", Lam: "Lamentations",
+    Ezek: "Ezekiel", Dan: "Daniel", Hos: "Hosea",
+    Joel: "Joel", Am: "Amos", Obad: "Obadiah",
+    Jon: "Jonah", Mic: "Micah", Nah: "Nahum",
+    Hab: "Habakkuk", Zeph: "Zephaniah", Hag: "Haggai",
+    Zech: "Zechariah", Mal: "Malachi" };
+  const citeRe = new RegExp(
+    "\\b(" + Object.keys(citeMap)
+      .sort((a, b) => b.length - a.length)
+      .join("|").replace(/ /g, "\\s") +
+    ")\\.?\\s*(\\d+)\\s*[:.]\\s*(\\d+)", "g");
+  const cites = [];
+  let cm;
+  while ((cm = citeRe.exec(clean)) && cites.length < 8) {
+    const bookName = citeMap[cm[1].replace(/\s+/g, " ")];
+    const bi = BOOKMETA.findIndex(b => b.name === bookName);
+    const ch = Number(cm[2]), vs = Number(cm[3]);
+    if (bi < 0 || ch < 1 || ch > BOOKMETA[bi].chapters ||
+        vs < 1 || vs > 200) continue;
+    const label = bookName + " " + ch + ":" + vs;
+    if (!cites.some(c => c.label === label)) {
+      cites.push({ label, bi, ch, vs });
+    }
+  }
+  if (cites.length) {
+    const citeRow = document.createElement("div");
+    citeRow.className = "pill-row ges-cite-row";
+    const cl = document.createElement("span");
+    cl.className = "heavy-note";
+    cl.textContent = "Citations in this extract:";
+    citeRow.appendChild(cl);
+    cites.forEach(c => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "pill ges-cite";
+      b.textContent = c.label;
+      b.setAttribute("aria-label",
+        "Open " + c.label + " in Read");
+      b.addEventListener("click", () =>
+        jumpToRef([c.bi, c.ch, c.vs]));
+      citeRow.appendChild(b);
+    });
+    wrap.appendChild(citeRow);
   }
   row("Caution",
     "Gesenius (1847), short extract, checked " +
@@ -18600,7 +18737,7 @@ function heavyBlock(slot, label, text, note, key, opts) {
         body.appendChild(para);
       });
     if (opts && opts.geseniusChecked) {
-      appendGeseniusStructured(body, text);
+      appendGeseniusStructured(body, text, opts.num);
     }
     pill.body.appendChild(body);
     appendAbbrevHint(pill.body, found);
@@ -18845,7 +18982,7 @@ function appendHeavyLexicon(drawer, label, forms, strongs, origin) {
             "each verse. Background, not Scripture.",
         hebrew ? "gesenius" : "thayer",
         hebrew && GESENIUS_CHECKED.has(num)
-          ? { geseniusChecked: true } : null);
+          ? { geseniusChecked: true, num } : null);
     }).catch(() => heavyLoadNote(lexSlot,
       hebrew ? "Gesenius" : "Thayer"));
   });
@@ -25009,7 +25146,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v268";
+const OFFLINE_CACHE = "radar-reference-completion-v269";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

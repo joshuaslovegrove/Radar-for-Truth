@@ -4077,3 +4077,18 @@ via OpenBible.info are CC BY 4.0. Full list in
     audit: every headline count recounts exact from
     the shards, no drift in current-state copy.
     Download All 199 files, about 61 MB.
+
+170cj. Gesenius drawer v269 (Dec 25, 2026; Gemini
+    prompt 2, queued with the structured prompt):
+    checked-extract badge jumps to the BDB senses
+    pill, derivation words fold behind a
+    collapsible, citations in the extract auto-link
+    as pills only when book/chapter/verse resolve
+    confidently (old abbreviations mapped, chapter
+    bounds checked; extract text untouched), and a
+    Compare Gesenius / BDB toggle loads BDB (1906)
+    senses for the number and stands them beside
+    the extract, absence named where BDB has no
+    entry. Reference mode, checked extracts only;
+    Kid/Guided unchanged. Download All 199 files,
+    about 61 MB.

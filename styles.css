@@ -5110,6 +5110,18 @@ body.trail-return-on .trail-return-dock{transition:none}
   padding:2px 0 2px 12px; margin:0 0 14px;
 }
 .ges-structured .ges-row{margin:0 0 8px; line-height:1.6}
+.ges-etymology{margin:0 0 8px}
+.ges-etymology summary{
+  min-height:48px; display:flex; align-items:center;
+  cursor:pointer; font-weight:bold; line-height:1.5;
+}
+.ges-badge-row,.ges-cite-row{
+  display:flex; flex-wrap:wrap; gap:8px;
+  align-items:center; margin:8px 0;
+}
+.ges-badge,.ges-compare-btn,.ges-cite{min-height:48px}
+.ges-compare{margin:8px 0}
+.ges-compare.hidden{display:none}
 .ref-senses-body{line-height:1.7}
 .ref-senses-list{
   margin:10px 0; padding-left:1.7em; line-height:1.7;
