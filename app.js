@@ -1,3 +1,4 @@
+/* Real-life topics v322 (Joshua Dec 26, 2026): Branch popup topic pill, 12 topics, honest mapping hinge/hand/verse bases named. Cache v322. */
 /* Everyday life v321 (Joshua Dec 26, 2026 1:29 PM proposal): Guided only, one hand-written labeled editorial sentence beneath Plain sense, before Root/Strong's/Gesenius; 200 roots = every starter/expanded keyword root + all 20 hinge concepts both testaments; traced-only words and names carry none, never generated. Cache v321. */
 /* Install ease v317 (Joshua Dec 26, 2026 ~11:44 AM: not all people know how to navigate Chrome and Safari): Install pill Read/Settings/Guide/first-visit note; detects prompt/device/in-app browser; one-tap native install or plain numbered steps popup; Not now dismisses for good, popup close rests seven days; installed/Trail-focus never see it. Cache v317. */
 /* Guide bar off v316 (Joshua Dec 26, 2026 ~3:08 AM: Guide bar can go off): tab Guide dock pills removed from Study/Search/Journal; top Guide opens full Guide direct; Settings Guide seed popup stands. Cache v317. */
@@ -19187,6 +19188,237 @@ function appendMorphRibbon(parent, opts) {
   };
 }
 
+/* Real-life topics v322: Branch popup topic pill.
+   Honest mapping, three bases named at point of
+   use: (1) hinge — this number is the topic's
+   hinge word; (2) hand — Radar editorial link,
+   hand-mapped for 129 of the 200 everyday roots
+   where the connection is genuine, none forced;
+   (3) verse — this word stands in a verse the
+   topic carries, a textual fact. No basis, no
+   pill. Topics are the twelve in Study. */
+const TOPIC_LINKS = {
+  H7307: ["prayer"],
+  H8415: ["anxiety", "suffering"],
+  H776: ["stewardship"],
+  H216: ["hope", "wisdom"],
+  H2822: ["suffering", "anxiety", "grief"],
+  H7451: ["suffering"],
+  H3915: ["rest", "anxiety"],
+  H802: ["marriage-family"],
+  H1588: ["stewardship"],
+  H6529: ["marriage-family"],
+  H5828: ["marriage-family"],
+  H6083: ["grief"],
+  H2233: ["marriage-family", "hope"],
+  H127: ["work", "stewardship"],
+  H2403: ["forgiveness"],
+  H251: ["marriage-family"],
+  H1818: ["forgiveness", "suffering"],
+  H4503: ["prayer", "stewardship"],
+  H5930: ["prayer", "forgiveness"],
+  H8435: ["marriage-family"],
+  H2580: ["forgiveness", "hope"],
+  H6662: ["wisdom"],
+  H6666: ["wisdom"],
+  H8392: ["hope", "anxiety"],
+  H3999: ["suffering", "grief"],
+  H1285: ["marriage-family", "hope"],
+  H7198: ["hope"],
+  H2142: ["hope", "grief", "prayer"],
+  H1293: ["hope"],
+  H1288: ["hope"],
+  H4196: ["prayer"],
+  H539: ["hope", "anxiety"],
+  H2617: ["forgiveness", "hope"],
+  H3372: ["anxiety", "wisdom"],
+  H1062: ["marriage-family", "stewardship"],
+  H1060: ["marriage-family"],
+  H1004: ["marriage-family", "stewardship"],
+  H5088: ["prayer"],
+  H4643: ["stewardship", "money-debt"],
+  H7458: ["suffering"],
+  H5470: ["suffering"],
+  H3701: ["money-debt", "stewardship"],
+  H1058: ["grief", "suffering"],
+  H727: ["grief"],
+  H3820: ["anxiety", "wisdom"],
+  H157: ["marriage-family"],
+  H5650: ["work", "stewardship"],
+  H8198: ["work"],
+  H1121: ["marriage-family"],
+  H1: ["marriage-family"],
+  H517: ["marriage-family"],
+  H6629: ["stewardship", "work"],
+  H3532: ["stewardship", "work"],
+  H3548: ["prayer"],
+  H5337: ["anxiety", "suffering", "hope"],
+  H7812: ["prayer"],
+  H7462: ["anxiety", "stewardship", "work"],
+  H5713: ["wisdom"],
+  H2708: ["wisdom"],
+  H6490: ["wisdom"],
+  H4687: ["wisdom"],
+  H4941: ["wisdom"],
+  H565: ["hope", "prayer", "anxiety"],
+  H2421: ["hope", "grief", "prayer"],
+  H2451: ["wisdom"],
+  H998: ["wisdom"],
+  H982: ["anxiety", "hope", "rest"],
+  H3374: ["anxiety", "wisdom"],
+  H5771: ["forgiveness"],
+  H6588: ["forgiveness"],
+  H2490: ["suffering", "forgiveness"],
+  H1792: ["suffering", "grief", "forgiveness"],
+  H4341: ["grief", "suffering"],
+  H3722: ["forgiveness"],
+  H530: ["hope", "marriage-family", "anxiety"],
+  H5162: ["forgiveness", "grief"],
+  H1353: ["forgiveness", "money-debt", "hope"],
+  H571: ["anxiety", "wisdom"],
+  H8451: ["wisdom"],
+  H2077: ["forgiveness"],
+  H2898: ["hope", "anxiety", "grief"],
+  H5769: ["hope", "grief"],
+  H1870: ["wisdom"],
+  G5457: ["hope", "grief", "anxiety"],
+  G2222: ["hope"],
+  G5485: ["forgiveness", "hope"],
+  G225: ["anxiety", "wisdom"],
+  G4100: ["hope", "anxiety"],
+  G4102: ["hope", "anxiety"],
+  G166: ["hope", "grief"],
+  G2631: ["forgiveness", "anxiety"],
+  G5206: ["marriage-family", "hope"],
+  G1793: ["prayer"],
+  G4727: ["suffering", "prayer", "grief"],
+  G1680: ["hope"],
+  G1344: ["forgiveness"],
+  G5245: ["suffering", "hope"],
+  G26: ["marriage-family"],
+  G3114: ["marriage-family", "suffering"],
+  G5541: ["marriage-family"],
+  G1108: ["wisdom"],
+  G5287: ["hope", "anxiety"],
+  G1650: ["hope"],
+  G1860: ["hope"],
+  G3927: ["suffering", "grief"],
+  G3408: ["work", "money-debt"],
+  G2537: ["hope"],
+  G3565: ["marriage-family"],
+  G1144: ["grief", "suffering"],
+  G2652: ["suffering", "hope"],
+  G5035: ["hope"],
+  G1242: ["marriage-family", "forgiveness"],
+  G1343: ["wisdom"],
+  G3341: ["forgiveness"],
+  G629: ["forgiveness", "money-debt"],
+  G1347: ["forgiveness"],
+  G386: ["hope", "grief"],
+  G266: ["forgiveness"],
+  G2378: ["stewardship"],
+  G2129: ["hope"],
+  G2434: ["forgiveness"],
+  G2818: ["marriage-family", "stewardship"],
+  G2288: ["grief", "suffering"],
+  G1515: ["anxiety", "rest"],
+  G2433: ["forgiveness"],
+  H6663: ["forgiveness"],
+  G1656: ["forgiveness"],
+  G4151: ["prayer"],
+  G3551: ["wisdom"]
+};
+function topicLinksFor(e) {
+  const topics = window.RADAR_TOPICS || [];
+  const nums = parseStrongsNumbers(e.strongs);
+  const out = [];
+  const byIdTopic = {};
+  topics.forEach(t => { byIdTopic[t.id] = t; });
+  const add = (topic, basis, detail) => {
+    if (!topic) return;
+    const hit = out.find(o => o.topic.id === topic.id);
+    if (hit) { if (!hit.bases.includes(basis)) hit.bases.push(basis); return; }
+    out.push({ topic, bases: [basis], detail: detail || "" });
+  };
+  topics.forEach(t => {
+    if (t.hinge && nums.includes(t.hinge.strongs)) {
+      add(t, "hinge", "Hinge word for this topic: " +
+        t.hinge.word + " (" + t.hinge.strongs + ").");
+    }
+  });
+  nums.forEach(n => (TOPIC_LINKS[n] || []).forEach(id =>
+    add(byIdTopic[id], "hand",
+      "Radar editorial link \u2014 hand-mapped, not a textual claim.")));
+  (e.refs || []).forEach(r => {
+    topics.forEach(t => {
+      (t.verses || []).forEach(v => {
+        const bi = BOOKMETA.findIndex(b => b.name === v.book);
+        if (bi === r[0] && v.ch === r[1] &&
+            r[2] >= v.v && r[2] <= (v.endV || v.v)) {
+          add(t, "verse", "This word stands in " +
+            refText(r) + ", a verse this topic carries.");
+        }
+      });
+    });
+  });
+  return out.slice(0, 4);
+}
+function appendBranchTopics(slot, e) {
+  const links = topicLinksFor(e);
+  if (!links.length) return;
+  const names = links.map(l => l.topic.name);
+  const pill = seedPill(slot, "threads-topics", "\u25ce",
+    "Real-life topics \u2014 See how \u201c" + e.label +
+    "\u201d speaks to " + names.slice(0, 3).join(" \u00b7 ") +
+    (names.length > 3 ? " \u00b7 +" + (names.length - 3) : ""),
+    { freshClosed: true, popup: true, forceOpen: !!walk });
+  const intro = document.createElement("p");
+  intro.className = "note topic-link-intro";
+  intro.textContent = "Twelve real-life topics stand in Study. " +
+    "Each link below names its basis: hinge word, " +
+    "hand-mapped Radar editorial link, or this word " +
+    "standing in a verse the topic carries. " +
+    "Scripture quoted in a topic is exact BSB; " +
+    "the selection is Radar's.";
+  pill.body.appendChild(intro);
+  links.forEach(link => {
+    const t = link.topic;
+    const sub = seedPill(pill.body, "threads-topic-" + t.id,
+      "\u25cf", t.name + " \u00b7 " + t.verses.length + " verses",
+      { freshClosed: true, popup: true });
+    const basis = document.createElement("p");
+    basis.className = "note topic-link-basis";
+    basis.textContent = link.detail;
+    const tintro = document.createElement("p");
+    tintro.textContent = t.intro;
+    sub.body.append(basis, tintro);
+    const list = document.createElement("ul");
+    list.className = "topic-link-verses";
+    t.verses.forEach(v => {
+      const li = document.createElement("li");
+      const strong = document.createElement("strong");
+      strong.textContent = doctrineRefLabel(v) + " \u2014 ";
+      li.append(strong, document.createTextNode(v.why));
+      list.appendChild(li);
+    });
+    sub.body.appendChild(list);
+    const open = document.createElement("button");
+    open.type = "button";
+    open.className = "btn primary topic-link-open";
+    open.textContent = "Open " + t.name + " in Study";
+    open.setAttribute("aria-label",
+      "Open the " + t.name + " topic in Study, with every verse");
+    open.addEventListener("click", () => {
+      closeAllSeedPopups(false);
+      if (!els.panel.classList.contains("hidden")) closePanel(false);
+      showView("study");
+      openStudySection("topics");
+      if (topicOpeners[t.id]) topicOpeners[t.id](true, true);
+      focusStudyTarget($("topic-" + t.id));
+    });
+    sub.body.appendChild(open);
+  });
+}
 function appendMeaningBlock(parent, opts) {
   const label = document.createElement("p");
   label.className = "plain-label";
@@ -22170,6 +22402,7 @@ function renderEntry(e) {
   };
   const seeSlot = branchSlot("branch-see-slot");
   const fwdSlot = branchSlot("branch-forward-slot");
+  const topicSlot = branchSlot("branch-topics-slot");
   const branchBox = document.createElement("div");
   branchBox.className = "branch-groups";
   thread.appendChild(branchBox);
@@ -22247,6 +22480,7 @@ function renderEntry(e) {
       : "No later mention in " + scopeName + " after " + refText(studyOrigin) + ".";
     fwdPill.body.appendChild(p);
   }
+  appendBranchTopics(topicSlot, e);
   const note = document.createElement("p");
   note.className = "note";
   note.textContent = "CLEAR returns to " + refText(studyOrigin) + ", the exact verse you started from.";
@@ -27059,7 +27293,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v321";
+const OFFLINE_CACHE = "radar-reference-completion-v322";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

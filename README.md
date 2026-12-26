@@ -5358,3 +5358,23 @@ via OpenBible.info are CC BY 4.0. Full list in
       Listen/First pills, Root drawer
     Download All unchanged, 217 files, about
     92 MB. Cache v321.
+
+222ck. Real-life topics v322
+    (Dec 26, 2026; Joshua: Branch popup
+    topic pill, 12 real-life topics, see
+    how the word speaks to Worry,
+    Forgiveness, Work; honest mapping).
+    Points:
+    - Branch pill: Real-life topics, See
+      how the word speaks to named topics
+    - Three bases named at point of use:
+      hinge word exact, hand-mapped Radar
+      editorial link, word standing in a
+      topic verse
+    - Hand map: 129 of 200 everyday roots,
+      genuine only, none forced
+    - Topic popup: basis, intro, verse
+      why list, Open in Study road
+    - No basis, no pill
+    Download All unchanged, 217 files, about
+    92 MB. Cache v322.

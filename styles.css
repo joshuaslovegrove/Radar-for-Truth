@@ -5586,3 +5586,8 @@ select:focus-visible,textarea:focus-visible,
 .everyday-life strong{color:var(--accent)}
 .everyday-tag{display:block; font-size:.82em;
   color:var(--muted); margin-top:2px}
+
+/* Real-life topics v322 */
+.topic-link-verses{margin:8px 0;padding-left:1.4em;line-height:1.55}
+.topic-link-verses li{margin:6px 0}
+.topic-link-open{min-height:52px;margin-top:8px}
