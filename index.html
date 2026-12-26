@@ -121,7 +121,7 @@ if(q.get('mode')==='kid')document.body.classList.add('trail-focus');}}catch(e){}
         <button id="settingsListenSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Listen</strong><span id="settingsListenStatus">Normal speed</span></button>
         <button id="settingsBackupSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Backup</strong><span id="settingsBackupStatus">Never backed up</span></button>
         <button id="settingsOfflineSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Offline</strong><span id="settingsOfflineStatus">Offline: checking…</span></button>
-        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v316 · licenses</span></button>
+        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v317 · licenses</span></button>
         <button id="howtoBtn" class="settings-seed-pill settings-guide-seed" type="button"
           data-guide-context="settings" aria-haspopup="dialog"
           aria-expanded="false" aria-controls="seedPopup"
@@ -263,19 +263,19 @@ if(q.get('mode')==='kid')document.body.classList.add('trail-focus');}}catch(e){}
         <p id="offlineCacheLine" class="note offline-cache-line" role="status"></p>
       </div>
       <p class="aa-label">Install on this device</p>
-      <button id="installAppBtn" class="btn aa-full hidden" type="button">Install Radar for Truth</button>
+      <button id="installAppBtn" class="btn aa-full install-open" type="button"
+        aria-haspopup="dialog" aria-controls="seedPopup" aria-expanded="false">⬇ Install Radar on this device</button>
       <details class="install-steps-details" id="installSteps">
         <summary>Manual install steps</summary>
-        <p class="note" id="installNote">Chrome menu ⋮ → “Install and create
-          shortcut” puts Radar on your home screen, opening
-          full-screen like an app. On iPhone/iPad: Share →
-          “Add to Home Screen.” Your place, journal, and
-          settings carry over — same storage, nothing copied.</p>
+        <p class="note" id="installNote">Tap Install above — Radar
+          checks your phone and shows the exact taps for it.
+          Your place, journal, and settings carry over —
+          same storage, nothing copied.</p>
       </details>
       </div>
       <div id="settingsSourcesBody" class="settings-popup-body hidden">
         <p class="study-popup-intro">Where every word and source comes from.</p>
-        <p class="aa-version">Radar for Truth — v316</p>
+        <p class="aa-version">Radar for Truth — v317</p>
         <div class="study-popup-choices">
           <button id="bsbCountsChoice" class="study-popup-choice"
             type="button" aria-haspopup="dialog"
@@ -682,6 +682,9 @@ if(q.get('mode')==='kid')document.body.classList.add('trail-focus');}}catch(e){}
         aria-expanded="false" aria-controls="contextCard">▸ Overview &amp; key words</button>
         <button id="offlinePill" class="btn offline-pill" type="button"
           aria-label="Offline status — open Settings to download for offline">Offline: checking…</button>
+        <button id="installPillBtn" class="btn offline-pill install-pill install-open hidden" type="button"
+          aria-haspopup="dialog" aria-controls="seedPopup" aria-expanded="false"
+          aria-label="Install Radar on your home screen — opens the steps for this device">⬇ Install app</button>
       </div>
       <!-- Guided walks v128: Kid mode chapters with a
            true story match carry a plain Read story
@@ -1339,6 +1342,7 @@ if(q.get('mode')==='kid')document.body.classList.add('trail-focus');}}catch(e){}
           <button class="btn guide-chip" type="button" data-guide-anchor="guide-kid">Kid mode</button>
           <button class="btn guide-chip" type="button" data-guide-anchor="guide-backup">Backup</button>
           <button class="btn guide-chip" type="button" data-guide-anchor="guide-offline">Offline</button>
+          <button class="btn guide-chip" type="button" data-guide-anchor="guide-install">Install app</button>
         </div>
       </div>
       <div id="guideSearchResults" class="guide-search-results hidden" role="group" aria-label="Matching Guide answers"></div>
@@ -1715,6 +1719,19 @@ if(q.get('mode')==='kid')document.body.classList.add('trail-focus');}}catch(e){}
         </details>
       </details>
       <details class="faq-details">
+        <summary id="guide-install">How do I put Radar on my home screen?</summary>
+        <p class="note">Tap the <strong>⬇ Install app</strong> pill on the
+          Read screen. Radar checks your phone first, then shows
+          only the taps your phone needs — one tap when your
+          browser offers it, plain numbered steps when it does not.
+          It is free, asks for no account, and your place and
+          journal carry over. If you opened Radar inside Facebook
+          or another app, install cannot happen in there: the steps
+          show how to open Radar in Chrome or Safari first.</p>
+        <button class="btn primary install-open guide-install-btn" type="button"
+          aria-haspopup="dialog" aria-controls="seedPopup" aria-expanded="false">⬇ Install Radar on this device</button>
+      </details>
+      <details class="faq-details">
         <summary>The app refreshed, or looks old</summary>
         <p class="note">Updates apply on their own and your place
           and journal are kept. An update refreshes the files kept
@@ -1745,6 +1762,21 @@ if(q.get('mode')==='kid')document.body.classList.add('trail-focus');}}catch(e){}
   <button id="readWhisperDismiss" class="whisper-dismiss" type="button"
     aria-label="Dismiss this hint">✕</button>
 </div>
+<!-- Install ease v317 (Joshua Dec 26, 2026 ~11:44 AM:
+     not all people know how to navigate Chrome and
+     Safari): one Install pill detects the device and
+     browser, one tap when the browser offers install,
+     plain numbered steps otherwise. First-visit note
+     dismisses for good with Not now; installed and
+     Trail-focus readers never see it. -->
+<div id="installWhisper" class="whisper install-whisper hidden" role="note">
+  <span><strong>Put Radar on your home screen</strong> — opens like an app, free, no account.</span>
+  <button id="installWhisperBtn" class="btn primary install-open" type="button"
+    aria-haspopup="dialog" aria-controls="seedPopup" aria-expanded="false">⬇ Install</button>
+  <button id="installWhisperDismiss" class="whisper-dismiss" type="button"
+    aria-label="Not now — do not show this install note again">Not now</button>
+</div>
+<div id="installPopupBody" class="install-popup-body hidden"></div>
 <div id="updateNote" class="whisper hidden" role="status">
   <span>Update ready — your place and journal are kept.
     Reload when you are ready.</span>

@@ -5230,3 +5230,25 @@ via OpenBible.info are CC BY 4.0. Full list in
     - Less clutter, more screen
     Download All unchanged, 217 files, about
     92 MB. Cache v316.
+
+217ck. Install ease v317
+    (Dec 26, 2026; Joshua ~11:44 AM: not all
+    people know how to navigate Chrome and
+    Safari).
+    Points:
+    - Install pill: Read row, Settings,
+      Guide, first-visit note
+    - Detects first: browser install offer,
+      iPhone/iPad, Android, desktop, and
+      Facebook/in-app browsers
+    - Browser offers install: one tap
+    - Otherwise: plain numbered steps for
+      exactly that phone, in a popup
+    - In-app road: open in Chrome/Safari
+      first, copy-address pill included
+    - Not now dismisses the note for good;
+      closing the popup rests it seven days
+    - Installed and Trail-focus readers
+      never see the pill or the note
+    Download All unchanged, 217 files, about
+    92 MB. Cache v317.

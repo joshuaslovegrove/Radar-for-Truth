@@ -1,4 +1,5 @@
-/* Guide bar off v316 (Joshua Dec 26, 2026 ~3:08 AM: Guide bar can go off): tab Guide dock pills removed from Study/Search/Journal; top Guide opens full Guide direct; Settings Guide seed popup stands. Cache v316. */
+/* Install ease v317 (Joshua Dec 26, 2026 ~11:44 AM: not all people know how to navigate Chrome and Safari): Install pill Read/Settings/Guide/first-visit note; detects prompt/device/in-app browser; one-tap native install or plain numbered steps popup; Not now dismisses for good, popup close rests seven days; installed/Trail-focus never see it. Cache v317. */
+/* Guide bar off v316 (Joshua Dec 26, 2026 ~3:08 AM: Guide bar can go off): tab Guide dock pills removed from Study/Search/Journal; top Guide opens full Guide direct; Settings Guide seed popup stands. Cache v317. */
 /* Journal process v315 (Joshua screenshot Dec 26, 2026 ~3:07 AM: cluttered, Save hidden): Journal reorganized as natural steps — 1 Choose (Note/Check-in separate pills), 2 Write (prompt, starters, note box), 3 Add (@verse, + Current Verse, Speak one pill row), 4 Save (sticky dock in keyboard range, always visible). Guide bar off v316, never covering Save. Past entries below. Cache v315. */
 /* Learn more popup v314 (Joshua screenshot Dec 26, 2026 ~3:05 AM: Learn more should be popup): every Learn more / honesty fold — Journal privacy, Settings backup and offline, Doctrine lens, Guide answers, Speak privacy — is a pill opening a centered points popup in place; no inline fold lengthens the page underneath. One nested level max: inside a nested popup the leaf points swap the top popup and Close reopens it exact. Close returns exact to the pill. Cache v314. */
 /* Actual Guide button v313 (Joshua Dec 26, 2026 ~3:03 AM: actual guide button doesn't work right): top Guide opens full Guide direct again; tab Guide pills keep popup in place; Settings Guide seed popup. Cache v313. */
@@ -26607,7 +26608,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v316";
+const OFFLINE_CACHE = "radar-reference-completion-v317";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
@@ -28186,54 +28187,252 @@ if (bootStrongs) {
   setTimeout(() => openDeepLinkDive(bootStrongs), 600);
 }
 setupFirstChapter();
-/* Install v82: capture the browser's install offer and
-   surface it only as the quiet Settings button — never a
-   banner. Already installed (standalone) hides the button
-   and says so plainly. */
+/* Install ease v317 (Joshua Dec 26, 2026 ~11:44 AM:
+   "Not all people know how to navigate chrome and
+   Safari"): one Install pill (Read row, Settings,
+   Guide, first-visit note) detects this device and
+   browser first. When the browser offers install
+   (beforeinstallprompt), the popup leads with one
+   Install now tap. Otherwise plain numbered steps
+   for exactly this phone: iPhone/iPad Share road,
+   Android Chrome menu road, desktop road, and the
+   Facebook/in-app road (install cannot happen
+   inside another app — open in Chrome/Safari
+   first, copy-link pill carries the address).
+   Installed (standalone) and Trail-focus readers
+   never see the pill or the note. Not now retires
+   the first-visit note for good; closing the popup
+   rests it seven days. The pill always stands. */
 (function setupInstall() {
-  const btn = document.getElementById("installAppBtn");
+  const pill = document.getElementById("installPillBtn");
+  const whisper = document.getElementById("installWhisper");
+  const body = document.getElementById("installPopupBody");
   const note = document.getElementById("installNote");
   const steps = document.getElementById("installSteps");
-  if (!btn || !note) return;
-  /* Install polish v83: manual steps sit folded; once
-     installed, the plain installed copy stands outside
-     the fold and the fold goes away. */
+  const settingsBtn = document.getElementById("installAppBtn");
+  if (!body) return;
+  const ua = navigator.userAgent || "";
+  const inApp = /FBAN|FBAV|FB_IAB|Instagram|Messenger|Line\/|Twitter|MicroMessenger|Snapchat/i.test(ua);
+  const webView = /;\s*wv\)/.test(ua) && !inApp;
+  const isIOS = /iPhone|iPad|iPod/i.test(ua) ||
+    (navigator.platform === "MacIntel" &&
+     navigator.maxTouchPoints > 1);
+  const isAndroid = /Android/i.test(ua);
+  const standalone =
+    window.matchMedia("(display-mode: standalone)").matches ||
+    window.navigator.standalone === true;
+  const installed = standalone || webView;
+  let deferred = null;
   function showInstalled(text) {
-    setBulletText(note, text);
-    const currentNote = document.getElementById("installNote") || note;
-    if (steps && steps.parentNode) {
-      steps.parentNode.insertBefore(currentNote, steps);
-      steps.classList.add("hidden");
+    if (pill) pill.classList.add("hidden");
+    if (whisper) whisper.classList.add("hidden");
+    if (settingsBtn) {
+      settingsBtn.textContent = "✓ Radar is installed";
+      settingsBtn.disabled = true;
+    }
+    if (note) {
+      setBulletText(note, text);
+      const currentNote =
+        document.getElementById("installNote") || note;
+      if (steps && steps.parentNode) {
+        steps.parentNode.insertBefore(currentNote, steps);
+        steps.classList.add("hidden");
+      }
     }
   }
-  const standalone = window.matchMedia("(display-mode: standalone)").matches ||
-    window.navigator.standalone === true;
-  if (standalone) {
+  if (installed) {
     showInstalled("Radar is installed on this device and " +
       "opening full-screen. Your place, journal, and settings " +
       "live in this same storage.");
     return;
   }
-  let deferred = null;
+  function paintPill() {
+    if (!pill) return;
+    if (typeof trailFocus !== "undefined" && trailFocus) {
+      pill.classList.add("hidden");
+      return;
+    }
+    pill.classList.remove("hidden");
+    pill.textContent = deferred
+      ? "⬇ Install app — one tap" : "⬇ Install app";
+  }
   window.addEventListener("beforeinstallprompt", e => {
     e.preventDefault();
     deferred = e;
-    btn.classList.remove("hidden");
-  });
-  btn.addEventListener("click", async () => {
-    if (!deferred) return;
-    deferred.prompt();
-    try { await deferred.userChoice; } catch (e) {}
-    deferred = null;
-    btn.classList.add("hidden");
+    paintPill();
+    if (settingsBtn) settingsBtn.textContent =
+      "⬇ Install Radar — one tap";
   });
   window.addEventListener("appinstalled", () => {
     deferred = null;
-    btn.classList.add("hidden");
+    store.set("installHintDismissed", true);
+    closeAllSeedPopups(false);
     showInstalled("Installed ✓ — Radar is on your home " +
       "screen now, opening full-screen. Your place, journal, " +
       "and settings carry over.");
   });
+  function stepList(items) {
+    return "<ol class=\"install-steps-list\">" +
+      items.map(t => "<li>" + t + "</li>").join("") +
+      "</ol>";
+  }
+  function buildBody() {
+    let lead, stepsHtml, extra = "";
+    if (deferred) {
+      lead = "Your browser can install Radar right now — " +
+        "one tap, no menus to hunt through.";
+      stepsHtml = stepList([
+        "Tap <strong>Install now</strong> below.",
+        "Tap <strong>Install</strong> when your browser asks.",
+        "Find <strong>Radar</strong> on your home screen and open it."]);
+      extra = "<button id=\"installNativeBtn\" " +
+        "class=\"btn primary install-native-btn\" " +
+        "type=\"button\">⬇ Install now</button>";
+    } else if (inApp) {
+      lead = "You opened Radar inside another app, and " +
+        "install cannot happen in here. Two short roads out:";
+      stepsHtml = stepList([
+        "Tap the <strong>⋯ menu</strong> at the top or bottom of this screen.",
+        "Tap <strong>Open in browser</strong> — or <strong>Open in Chrome</strong> / <strong>Open in Safari</strong>.",
+        "In Chrome or Safari, tap Radar's <strong>⬇ Install app</strong> pill and follow its steps."]);
+      extra = "<p class=\"note\">No menu, or no Open in browser? " +
+        "Copy the address, paste it into Chrome or Safari, " +
+        "then tap Install there.</p>" +
+        "<button id=\"installCopyBtn\" class=\"btn\" " +
+        "type=\"button\">Copy Radar's address</button>" +
+        "<p class=\"note\" id=\"installCopyStatus\" role=\"status\"></p>";
+    } else if (isIOS) {
+      lead = "iPhone and iPad install through the Share " +
+        "button. Radar cannot tap it for you — Apple keeps " +
+        "that tap yours — but it is only four taps:";
+      stepsHtml = stepList([
+        "Tap <strong>Share</strong> — the box with an arrow pointing up, at the bottom of Safari.",
+        "Scroll down the list that opens.",
+        "Tap <strong>Add to Home Screen</strong>.",
+        "Tap <strong>Add</strong>. Radar lands on your home screen."]);
+      extra = "<p class=\"note\">No Add to Home Screen in the " +
+        "list? Open Radar in <strong>Safari</strong> itself, " +
+        "then Share again.</p>";
+    } else if (isAndroid) {
+      lead = "Android installs through Chrome's menu — " +
+        "four taps:";
+      stepsHtml = stepList([
+        "Tap the <strong>⋮ three dots</strong> at the top right of Chrome.",
+        "Tap <strong>Install app</strong> — or <strong>Add to Home screen</strong> if that is what your Chrome shows.",
+        "Tap <strong>Install</strong> or <strong>Add</strong>.",
+        "Find <strong>Radar</strong> on your home screen and open it."]);
+      extra = "<p class=\"note\">Using a different browser? " +
+        "Open Radar in <strong>Chrome</strong>, then tap " +
+        "Install here — Chrome may offer it in one tap.</p>";
+    } else {
+      lead = "On a computer, install through the browser menu:";
+      stepsHtml = stepList([
+        "Look for the <strong>install icon</strong> at the right end of the address bar and click it — or open the browser <strong>⋮ menu</strong>.",
+        "Choose <strong>Install Radar for Truth</strong> — in Chrome it stands under <strong>Cast, save, and share</strong>.",
+        "Click <strong>Install</strong>. Radar opens in its own window."]);
+    }
+    body.innerHTML =
+      "<p class=\"study-popup-intro\">" + lead + "</p>" +
+      stepsHtml + extra +
+      "<p class=\"note install-trust\">Free · no account · " +
+      "no ads. Your place, journal, and settings carry " +
+      "over — same storage, nothing copied. After " +
+      "installing, <strong>Settings → Offline → Download " +
+      "All</strong> keeps the whole app for no-connection " +
+      "reading.</p>";
+    const nativeBtn =
+      document.getElementById("installNativeBtn");
+    if (nativeBtn) nativeBtn.addEventListener("click",
+      async () => {
+        if (!deferred) return;
+        const promptEvent = deferred;
+        deferred = null;
+        promptEvent.prompt();
+        let outcome = "";
+        try {
+          outcome = (await promptEvent.userChoice).outcome;
+        } catch (e) {}
+        if (outcome === "accepted") {
+          store.set("installHintDismissed", true);
+          closeAllSeedPopups(false);
+          showInstalled("Installed ✓ — Radar is on your " +
+            "home screen now, opening full-screen. Your " +
+            "place, journal, and settings carry over.");
+        } else {
+          paintPill();
+          buildBody();
+        }
+      });
+    const copyBtn = document.getElementById("installCopyBtn");
+    if (copyBtn) copyBtn.addEventListener("click", async () => {
+      const status =
+        document.getElementById("installCopyStatus");
+      const url = "https://joshuaslovegrove.github.io/Radar-for-Truth/";
+      try {
+        await navigator.clipboard.writeText(url);
+        if (status) status.textContent =
+          "Copied ✓ — paste it into Chrome or Safari.";
+      } catch (e) {
+        if (status) status.textContent =
+          "Copy this address: " + url;
+      }
+    });
+  }
+  function openInstall(head) {
+    if (typeof trailFocus !== "undefined" && trailFocus)
+      return;
+    buildBody();
+    head.setAttribute("aria-expanded", "true");
+    const done = () => {
+      head.setAttribute("aria-expanded", "false");
+      if (!store.get("installHintDismissed", false)) {
+        store.set("installHintRestUntil",
+          Date.now() + 7 * 24 * 60 * 60 * 1000);
+      }
+      if (whisper) whisper.classList.add("hidden");
+    };
+    openSeedPopup(head, body, "Install Radar", done,
+      seedPopupState ? { nested: true } : undefined);
+  }
+  document.querySelectorAll(".install-open").forEach(btn =>
+    btn.addEventListener("click", () => openInstall(btn)));
+  const dismiss =
+    document.getElementById("installWhisperDismiss");
+  if (dismiss) dismiss.addEventListener("click", () => {
+    store.set("installHintDismissed", true);
+    if (whisper) whisper.classList.add("hidden");
+  });
+  paintPill();
+  /* First-visit note: waits for a quiet moment — no
+     coach, welcome, panel, or popup standing — then
+     offers once. Dismissed or resting readers and
+     Trail visits never see it. */
+  function maybeWhisper(tries) {
+    if (!whisper) return;
+    if (store.get("installHintDismissed", false)) return;
+    if (Date.now() <
+        (store.get("installHintRestUntil", 0) || 0)) return;
+    if (typeof trailFocus !== "undefined" && trailFocus)
+      return;
+    const busy =
+      (typeof firstChapterActive === "function" &&
+        firstChapterActive()) ||
+      (typeof walk !== "undefined" && walk) ||
+      seedPopupState ||
+      !document.getElementById("panel")
+        .classList.contains("hidden") ||
+      !document.getElementById("readWhisper")
+        .classList.contains("hidden") ||
+      !document.getElementById("backupPrompt")
+        .classList.contains("hidden");
+    if (busy) {
+      if (tries < 40) setTimeout(() =>
+        maybeWhisper(tries + 1), 4000);
+      return;
+    }
+    whisper.classList.remove("hidden");
+  }
+  setTimeout(() => maybeWhisper(0), 6000);
 })();
 if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
   /* Force an update check every load and reload once when a new

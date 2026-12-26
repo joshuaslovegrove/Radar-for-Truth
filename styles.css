@@ -5356,3 +5356,24 @@ html[data-easy="on"] .journal-mode-pills .segment{min-height:64px}
 html[data-easy="on"] .journal-add-row .btn{min-height:64px}
 html[data-easy="on"] .journal-save-dock .note-save-btn{min-height:64px}
 @media print{.journal-save-dock{position:static}}
+
+/* Install ease v317 (Joshua Dec 26, 2026 ~11:44 AM):
+   Install pill stands with Overview/Offline on Read;
+   first-visit note above tabs; popup steps numbered,
+   one tap per point, primary Install full width in
+   thumb range. Targets 52px, Easy 60px. */
+.install-pill{font-weight:bold}
+.install-whisper{flex-wrap:wrap;border-radius:22px}
+.install-whisper .btn{min-height:52px;border-radius:999px;padding:8px 20px;font-weight:bold}
+.install-whisper .whisper-dismiss{min-width:0;padding:8px 16px}
+.install-steps-list{margin:10px 0;padding-left:1.6em;line-height:1.55}
+.install-steps-list li{margin-bottom:.65em}
+.install-steps-list li::marker{font-weight:bold;font-size:1.1em}
+.install-native-btn{width:100%;min-height:56px;border-radius:999px;font-weight:bold;font-size:1.05em;margin:6px 0 10px}
+.install-popup-body .btn{min-height:52px}
+.install-trust{margin-top:12px}
+.guide-install-btn{min-height:52px;border-radius:999px;font-weight:bold;margin-top:8px}
+html[data-easy="on"] .install-whisper .btn,
+html[data-easy="on"] .install-native-btn,
+html[data-easy="on"] .guide-install-btn{min-height:60px}
+body.trail-focus .install-whisper{display:none}
