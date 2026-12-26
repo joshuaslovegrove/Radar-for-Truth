@@ -303,22 +303,27 @@
   compound proper names and patronymics linked
   only to a generic component or base name;
   wrong homograph, fragment, cross-reference
-  only, root-vs-derivative). 296 Fürst extracts
+  only, root-vs-derivative). Scope correction
+  (v292): 81 under-H1000 numbers do carry Fürst
+  links (17 high, 46 medium, 18 low best
+  confidence) — the candidate lists ran H1000
+  and up. Under-H1000 batch (v293): those 81
+  checked strict the same way; 47 stand, 34
+  rejected (mostly compound proper names linked
+  only to a generic component or base name;
+  wrong homograph, fragment, cross-reference
+  only, root-vs-derivative). 343 Fürst extracts
   stand in all. Shown in Reference only where no
   Gesenius extract stands, labeled Fürst (1867),
-  never as Gesenius; 611 numbers have neither
-  extract (337 rejected across the high, medium,
-  and low batches; 274 never in a candidate
-  list). Scope correction (v292): of those 274,
-  81 under H1000 do carry Fürst links (17 high,
-  46 medium, 18 low best confidence) — the
-  candidate lists ran H1000 and up, so the
-  earlier "274 with no Fürst link" label was
-  wrong for those 81; 193 truly have no link.
-  Root-pointer remainder measured: 538 of the
-  611 have a Strong's derivation target carrying
-  a standing Gesenius or Fürst extract, 94 with
-  token-level evidence the form itself stands
+  never as Gesenius; 564 numbers have neither
+  extract (371 rejected across the high, medium,
+  low, and under-H1000 batches; 193 truly with
+  no Fürst link). Root-pointer remainder
+  re-measured: 504 of the 564 have a Strong's
+  derivation target carrying a standing Gesenius
+  or Fürst extract (491 Gesenius), 93 with
+  token-level evidence on the stated basis —
+  the consonantal (unpointed) lemma form stands
   inside that target extract.
   Thayer's Greek-English Lexicon, Joseph
   Henry Thayer (1889), public domain; Every Promise edition,

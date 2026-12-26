@@ -1,3 +1,4 @@
+/* v293 Fürst under-H1000 batch: 47 new checked extracts, 343 stand, 564 numbers still have neither; root-pointer remainder re-measured (504 derivation target with extract, 93 token evidence on consonantal-form basis). Download All 200 files, about 61 MB. */
 /* v292 Fürst low-confidence batch: 53 new checked extracts, 296 stand, 611 numbers still have neither; 81 under-H1000 linked numbers scope correction; root-pointer remainder measured (538 derivation target with extract, 94 token evidence). Download All 200 files, about 61 MB. */
 /* v291 edition label corrected to Tregelles 1857 on dataset evidence; Fürst medium batch: 47 new checked extracts, 243 stand, 664 numbers still have neither. Download All 200 files, about 61 MB. */
 /* v290 Fürst second-source batch 1: 196 checked Fürst (1867) extracts where no Gesenius extract stands; 711 numbers still have neither. Download All 200 files, about 61 MB. */
@@ -747,7 +748,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v292";
+const CACHE = "radar-reference-completion-v293";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest

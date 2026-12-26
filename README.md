@@ -4679,3 +4679,33 @@ via OpenBible.info are CC BY 4.0. Full list in
     Gesenius counts unchanged: 7,606 checked,
     zero unchecked, 907 without. Download All
     200 files, about 61 MB.
+
+193ck. Reference completion batch 33 v293 (Dec 26, 2026;
+    Joshua: next): Fürst under-H1000 batch and
+    root-pointer token-set re-measure. The 81
+    under-H1000 Strong's-linked numbers (17 high,
+    46 medium, 18 low best confidence) missed by
+    the H1000-and-up candidate lists checked
+    strict against BDB senses, Strong's
+    definition, and lemma glosses; 47 stand
+    checked (verbatim Fürst definitions, no
+    trims, status=valid, re-verified verbatim
+    against the dataset), 34 rejected (H15 H33 H66 H72 H193 H220 H228 H258 H263 H266 H313 H350 H358 H364 H370 H416 H418 H439 H503 H516 H698 H705 H721 H722 H797 H837 H838 H843 H845 H872 H879 H905 H907 H992 —
+    mostly compound proper names linked only to a
+    generic component or base name; wrong
+    homograph, fragment, cross-reference only,
+    root-vs-derivative). 343 Fürst extracts stand
+    in all, disjoint from Gesenius; 564 numbers
+    have neither extract: 371 rejected across the
+    high, medium, low, and under-H1000 batches,
+    and 193 truly with no Fürst link. Root-pointer
+    remainder re-measured on the 564: 504 have a
+    Strong's derivation target carrying a standing
+    Gesenius or Fürst extract (491 Gesenius), 93
+    with token-level evidence on the stated basis
+    — the consonantal (unpointed) lemma form
+    stands inside that target extract — a labeled
+    root-pointer is the measured road, not looser
+    matching. Gesenius counts unchanged: 7,606
+    checked, zero unchecked, 907 without.
+    Download All 200 files, about 61 MB.

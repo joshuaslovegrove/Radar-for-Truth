@@ -1,3 +1,22 @@
+/* Reference completion batch 33 v293 (Dec 26, 2026;
+   Joshua: next): Fürst under-H1000 batch — the 81
+   linked numbers (17 high, 46 medium, 18 low)
+   missed by the H1000-and-up candidate lists
+   checked strict; 47 stand, 34 rejected (mostly
+   compound proper names linked only to a generic
+   component or base name). 343 Fürst extracts
+   stand; 564 numbers have neither extract (371
+   rejected high/medium/low/under-H1000, 193 truly
+   no Fürst link). Root-pointer remainder
+   re-measured: 504 of the 564 have a Strong's
+   derivation target with a standing Gesenius or
+   Fürst extract (491 Gesenius), 93 with
+   token-level evidence on the stated basis — the
+   consonantal (unpointed) lemma form stands
+   inside that target extract — a labeled
+   root-pointer is the measured road, not looser
+   matching. Download All 200 files, about 61 MB.
+   Cache v293. */
 /* Reference completion batch 32 v292 (Dec 26, 2026;
    Joshua: next): Fürst low-confidence batch —
    211 candidates checked strict; 53 stand, 158
@@ -25545,7 +25564,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v292";
+const OFFLINE_CACHE = "radar-reference-completion-v293";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
