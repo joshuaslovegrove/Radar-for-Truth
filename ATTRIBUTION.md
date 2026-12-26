@@ -134,16 +134,16 @@
 - **Reference lexicons (v70):** Gesenius' Hebrew Lexicon, Wilhelm
   Gesenius, English translation by Samuel Prideaux Tregelles
   (1847), public domain; short extracts via the Real Bible
-  Translation Project (realbible.tech), CC BY 4.0. 1,133
+  Translation Project (realbible.tech), CC BY 4.0. 1,395
   high-traffic extracts checked against BDB (1906), traced
   Plain sense, and cited verses in exact BSB, labeled
-  checked in the app (209 corrected across checking batches,
-  189 standing in the corrected-label set: homograph
+  checked in the app (238 corrected across checking batches,
+  218 standing in the corrected-label set: homograph
   leads trimmed or Hebrew reference numbering aligned to
-  the BSB; 61 wrong-core/borderline extracts pulled across
-  checking batches); the remaining 4,547 labeled unchecked.
-  5,680 extracts stand in all; Hebrew numbers without one
-  (2,833 of 8,513) show no Gesenius pill — the extracts are
+  the BSB; 79 wrong-core/borderline extracts pulled across
+  checking batches); the remaining 4,267 labeled unchecked.
+  5,662 extracts stand in all; Hebrew numbers without one
+  (2,851 of 8,513) show no Gesenius pill — the extracts are
   a subset, never claimed complete. Thayer's Greek-English Lexicon, Joseph
   Henry Thayer (1889), public domain; Every Promise edition,
   CC0. Full articles, no cap (v255), keyed by Strong's number:

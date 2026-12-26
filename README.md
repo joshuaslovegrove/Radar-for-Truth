@@ -135,13 +135,13 @@ Library live in the household version.
 2. Deeper: traced roots, name meanings, thread forward — done
    (Dec 23, 2026): 831 traced entries (489 roots, 342 names) under
    Genesis (that day's count; the Bible-wide traced layer now
-   stands at 4,387 OT and 2,367 NT entries, v261); with the Bible-wide traced layer (piece 3) measured
-   coverage is 84.1% of Genesis content words carrying a deep dive,
+   stands at 4,512 OT and 2,631 NT entries, v262); with the Bible-wide traced layer (piece 3) measured
+   coverage is 84.2% of Genesis content words carrying a deep dive,
    the rest labeled not yet traced
 3. All 66 books + search + @ references — done (Dec 23, 2026):
    66 books / 1,189 chapters / 31,102 verses exact BSB, loaded book
    by book; traced layer Bible-wide (Hebrew roots OT, Greek roots NT,
-   name meanings) covering 79.6% of Old Testament and 80.3% of
+   name meanings) covering 79.8% of Old Testament and 80.9% of
    New Testament content words, the rest labeled not yet traced;
    word/phrase search
    with first mention starred, reference search, @ reference chips.
@@ -3384,7 +3384,7 @@ the per-book table below against the bundle,
 recomputes the bundle checksum published below,
 checks the Download All manifest (133 files, every
 one present on disk), counts the traced entries
-(4,387 OT / 2,367 NT), pins Kid story counts and
+(4,512 OT / 2,631 NT), pins Kid story counts and
 honesty labels (232 cards; 217 printed shortened/
 cleaned openings, 15 scan-damaged, 34 simplified
 titles), and checks every traced
@@ -3844,4 +3844,34 @@ via OpenBible.info are CC BY 4.0. Full list in
     limit labels — the lemma data carries no
     morphology and no original word order, so no
     badge or reverse-interlinear ribbon is guessed.
+    Download All 133 files, about 48 MB.
+
+170ca. Reference completion batch 11 v262 (Dec 25, 2026):
+    Gesenius checking batch 12, larger — next 280
+    highest-occurrence unchecked, 262 stand checked
+    (1,395 total), 29 corrected trims, 18 wrong-core
+    pulled (H1339 H4962 H5037 H7800 H5957 H6879
+    H8304 H1556 H3841 H4495 H5496 H7153 H526 H1145
+    H3653 H5369 H8035 H425); 4,267 remain unchecked,
+    labeled; next H1002. Not-yet residual, named
+    gates no silent lowering (contains-share and
+    lemma-in-verse both >=70, gloss evidence,
+    senses and Strong's present): 125 OT + 264 NT
+    new entries, 76 OT + 78 NT form patches; traced
+    layer 4,512 OT / 2,631 NT; coverage Genesis
+    84.2%, OT 79.8%, NT 80.9%. Morphology and
+    reverse-interlinear source checked: STEPBible
+    TAHOT/TAGNT is CC BY 4.0 and buildable, queued
+    as its own batch — no raw data on disk, the
+    bracketed-passage selector (Mark 16:9-20,
+    John 7:53-8:11) is Joshua's call, compact
+    ribbon about +12 MB; honest limit labels stand,
+    nothing guessed. Reference UX rides the same
+    v262 (Heavy only; Kid/Guided unchanged): top
+    summary card with both counts labeled by basis
+    and top-three books, pill chains cap 6 with
+    +more, plain abbreviation helpers at point of
+    use, sticky source jump bar with Expand all /
+    Collapse all, readable numbered senses, active
+    filter banner with clear pill, ? lesson marks.
     Download All 133 files, about 48 MB.
