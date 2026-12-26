@@ -5343,3 +5343,17 @@ html[data-easy="on"] .topics-grid{grid-template-columns:1fr}
 .study-section:not(.hidden) > .study-fold-head{display:none}
 
 .senses-preview{margin:6px 4px 0;line-height:1.5}
+
+/* Bullet order/flow v298: one idea per bullet,
+   same marker/spacing everywhere editorial walls
+   stood. Scripture/source text never bulletized. */
+.bullet-list{
+  margin:8px 0; padding-left:1.35em;
+  text-align:left; line-height:1.55;
+}
+.bullet-list li{margin:0 0 .45em; padding-left:.15em}
+.bullet-list li::marker{color:var(--accent); font-weight:bold}
+.bullet-list li:last-child{margin-bottom:0}
+.credits-list > li > .bullet-list{margin-top:4px}
+.micro-tip-bullets{margin:4px 0}
+html[data-easy="on"] .bullet-list li{margin-bottom:.6em}

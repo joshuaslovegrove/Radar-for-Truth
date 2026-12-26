@@ -4858,3 +4858,25 @@ via OpenBible.info are CC BY 4.0. Full list in
     Exact BSB untouched; honesty labels kept at
     equal prominence. Download All 200 files,
     about 61 MB. Cache v297.
+
+198ck. Bullet order/flow v298 (Dec 26, 2026;
+    Joshua ~1:29 AM bullet point system where
+    appropriate, ~1:30 AM bullets give order and
+    flow everywhere, ~1:31 AM design for thought
+    processing, one idea per bullet): a
+    consistent bullet system now shapes Radar's
+    own editorial walls — Guide answers and
+    quick-reference chunks, honesty folds
+    (backup, offline, Doctrine lens), install
+    steps, Sources credits, long Study/settings
+    notes, and ? lesson tips — into short bullet
+    lists, one idea per bullet, same marker and
+    spacing everywhere, easier order and flow
+    for thought processing. Words are preserved;
+    only the shape changes. Scripture is
+    untouched: verse text, Kid retelling, and
+    dictionary/commentary source extracts are
+    never bulletized or reworded. Honesty labels
+    stay in place inside their bullets. Exact
+    BSB untouched. Download All 200 files, about
+    61 MB. Cache v298.

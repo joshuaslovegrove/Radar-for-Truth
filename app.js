@@ -1,3 +1,9 @@
+/* Bullet order/flow v298 (Joshua Dec 26, 2026
+   ~1:29-1:31 AM): editorial walls become short
+   bullets, one idea per bullet, consistent
+   marker/spacing. Scripture, retelling, and
+   dictionary/commentary source text untouched.
+   Cache v298. */
 /* Simplify stage 2 v297 (Dec 26, 2026; Joshua
    ~1:26-1:27 AM: next; simplify wording places,
    eliminate scrolling places): Listen mini-player
@@ -4424,6 +4430,93 @@ let pageChapterKey = null;
 let pendingPageAnchor = null; /* verse whose page to open (v34) */
 let pendingLastPage = false;  /* open on the final page (v34) */
 let planContext = null; /* {days, day} while reading a plan portion (v29) */
+
+
+/* Bullet order/flow system v298 (Joshua Dec 26,
+   2026 ~1:29-1:31 AM: bullets give order and
+   flow; design for thought processing, one idea
+   per bullet): editorial walls become short
+   bullet lists. Scripture, retelling, dictionary
+   and commentary source text are never passed
+   through this — only Radar's own explanatory
+   notes, Guide answers, credits, and ? lessons.
+   Words are preserved; only the shape changes. */
+function bulletSentences(text) {
+  const protectedText = String(text || "")
+    .replace(/\s+/g, " ").trim()
+    .replace(/\b(Dec|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|c|e\.g|i\.e|vs|No|Mt|St)\./g, "$1\u0001")
+    .replace(/(\d)\.(\d)/g, "$1\u0001$2");
+  return protectedText
+    .split(/(?<=[.!?])\s+(?=[A-Z0-9“"‘'(])/)
+    .map(part => part.replace(/\u0001/g, ".").trim())
+    .filter(Boolean);
+}
+function makeBulletList(items, className) {
+  const ul = document.createElement("ul");
+  ul.className = "bullet-list" + (className ? " " + className : "");
+  items.forEach(item => {
+    const li = document.createElement("li");
+    if (typeof item === "string") li.textContent = item;
+    else item.forEach(node => li.appendChild(node));
+    ul.appendChild(li);
+  });
+  return ul;
+}
+function bulletizeElement(el) {
+  if (!el || el.dataset.bulletized) return false;
+  const text = el.textContent.replace(/\s+/g, " ").trim();
+  if (text.length < 150) return false;
+  const fragments = [[]];
+  const pushText = value => {
+    if (value) fragments[fragments.length - 1]
+      .push(document.createTextNode(value));
+  };
+  [...el.childNodes].forEach(node => {
+    if (node.nodeType === 3) {
+      const parts = node.textContent
+        .split(/(?<=[.!?])\s+(?=[A-Z0-9“"‘'(])/);
+      parts.forEach((part, i) => {
+        if (i) fragments.push([]);
+        pushText(part);
+      });
+    } else if (node.nodeType === 1) {
+      fragments[fragments.length - 1].push(node.cloneNode(true));
+    }
+  });
+  const clean = fragments.filter(f =>
+    f.some(n => n.textContent.trim()));
+  if (clean.length < 2) return false;
+  const ul = makeBulletList(clean);
+  if (el.tagName === "LI") {
+    el.textContent = "";
+    el.appendChild(ul);
+    el.dataset.bulletized = "1";
+  } else {
+    ul.id = el.id || "";
+    ul.className += " " + el.className;
+    ul.dataset.bulletized = "1";
+    el.replaceWith(ul);
+  }
+  return true;
+}
+function setBulletText(el, text) {
+  if (!el) return;
+  const items = bulletSentences(text);
+  if (items.length < 2) { el.textContent = text; return; }
+  const ul = makeBulletList(items);
+  ul.id = el.id || "";
+  ul.className += " " + el.className.replace(/\bbullet-list\b/g, "").trim();
+  ul.dataset.bulletized = "1";
+  el.replaceWith(ul);
+}
+function applyBulletSystem() {
+  document.querySelectorAll(
+    ".faq-details > .note, .guide-chunk > p, " +
+    ".honesty-fold > .note, #installNote, " +
+    ".credits-list > li, .study-section .card > .note, " +
+    ".settings-popup-body > .note"
+  ).forEach(bulletizeElement);
+}
 
 const $ = id => document.getElementById(id);
 const els = {};
@@ -16566,7 +16659,10 @@ function appendMicroTip(parent, label, text, key) {
   tip.className = "micro-tip hidden";
   tip.setAttribute("role", "note");
   const body = document.createElement("span");
-  body.textContent = text;
+  const tipItems = bulletSentences(text);
+  if (tipItems.length > 1) {
+    body.appendChild(makeBulletList(tipItems, "micro-tip-bullets"));
+  } else body.textContent = text;
   const close = document.createElement("button");
   close.type = "button";
   close.className = "micro-tip-close uniform-close";
@@ -26004,7 +26100,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v297";
+const OFFLINE_CACHE = "radar-reference-completion-v298";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
@@ -26153,7 +26249,7 @@ function setupDownloadAll() {
       "installed app — no download needed offline.";
     const detail = $("offlineHonestyDetail");
     if (detail) {
-      detail.textContent = "This installed app copy carries " +
+      setBulletText(detail, "This installed app copy carries " +
         "its files built into the app, so no download is " +
         "needed for offline reading. Your journal and place " +
         "still live only on this device. Android cloud " +
@@ -26162,7 +26258,7 @@ function setupDownloadAll() {
         "backup in Settings \u2192 Backup now and then; it is the only copy that " +
         "survives losing the phone. The file is plain " +
         "readable, so store it somewhere private, like the " +
-        "journal itself.";
+        "journal itself.");
     }
     const fold = $("offlineHonestyFold");
     const summary = fold && fold.querySelector("summary");
@@ -27540,6 +27636,7 @@ if (!store.get("minimalScreensV39", false)) {
   store.set("foldJournal", {});
   store.set("minimalScreensV39", true);
 }
+applyBulletSystem();
 applyTheme();
 paintJournalPrompt();
 applyEasyReading();
@@ -27570,9 +27667,10 @@ setupFirstChapter();
      installed, the plain installed copy stands outside
      the fold and the fold goes away. */
   function showInstalled(text) {
-    note.textContent = text;
+    setBulletText(note, text);
+    const currentNote = document.getElementById("installNote") || note;
     if (steps && steps.parentNode) {
-      steps.parentNode.insertBefore(note, steps);
+      steps.parentNode.insertBefore(currentNote, steps);
       steps.classList.add("hidden");
     }
   }
