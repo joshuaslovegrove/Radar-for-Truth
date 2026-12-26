@@ -10,7 +10,7 @@ A-/A+ about 12-32px, Easy reading at least 28px to
 layer, a journal that lives on your device.
 No account, no ads, no tracking built into the app
 (the GitHub Pages host logs basic visit details), no cost.
-Works offline after Download All (chapters are kept
+Works offline after an offline download — Core Bible & Guided (about 11 MB) or Full Reference Library — Download All (about 92 MB) (chapters are kept
 as read before that; the Offline status line in
 Settings states what is actually kept); verse and word links open right
 at the verse (try `?book=John&chapter=3&verse=16`
@@ -134,11 +134,11 @@ with it will anchor them. Especially in this modern world.
   verse lists, dictionary, Treasury, Reference-mode, and Kid-story
   shards are kept once opened. A book never opened
   needs a connection the first time. The Settings menu
-  carries one "Download All for Offline" button: all 217
+  carries two tier buttons: Core Bible & Guided (about 11 MB) and Full Reference Library — Download All: all 217
   files (66 books and every layer, about 92 MB — most
   of it Reference-mode word-study files, best on
   Wi-Fi) kept in one tap, with plain progress and a re-check that counts what
-  the cache really holds. Download All asks the browser for
+  the cache really holds. Either download asks the browser for
   persistent storage so the files are not evicted under
   storage pressure, and the status says plainly whether the
   browser granted it or decides for itself.
@@ -5761,3 +5761,18 @@ via OpenBible.info are CC BY 4.0. Full list in
       BSB, chapter edges named
     Download All unchanged, 217 files, about
     92 MB. Cache v334.
+
+225cu. Tier-label naming v335
+    (Dec 26, 2026; Joshua 4:00 PM,
+    Meta ledger naming risk).
+    Points:
+    - Every user-visible Download All
+      mention carries its tier and size:
+      Core Bible & Guided (about 11 MB)
+      or Full Reference Library —
+      Download All (about 92 MB).
+    - Button resets, status lines,
+      Guide, meta descriptions, and
+      README current sections fixed.
+    - Historical changelog entries keep
+      their shipped wording.

@@ -1,3 +1,4 @@
+/* v335 tier-label naming: Download All always carries its tier and size. */
 /* v334 vivid + useful: concrete pictures, Who & Where cards, Right now life moments, surrounding paragraph. */
 /* v333 doc sync + storage resilience: Guide copy current, safe writes with Export fallback, prompt exact-tier offline check. */
 /* v332 engagement: recall, Quiet Read, image card, Read with someone. */
@@ -777,7 +778,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v334";
+const CACHE = "radar-reference-completion-v335";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest

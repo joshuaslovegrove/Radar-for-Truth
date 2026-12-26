@@ -1,3 +1,4 @@
+/* Tier-label naming v335 (Joshua Dec 26, 2026 4:00 PM, Meta ledger naming risk): every user-visible Download All mention now carries its tier — Core Bible & Guided (about 11 MB) or Full Reference Library — Download All (about 92 MB) — button resets, status lines, Guide, meta descriptions, README current sections. Historical changelog entries keep shipped wording. BSB untouched. Cache v335. */
 /* Vivid + useful v334 (Joshua Dec 26, 2026 3:44 PM Gemini audit spec): Concrete picture card in Root for Kid/Guided concrete objects, trades, customs — hand table by Strong's number, verified physical meanings only, labeled Radar background note not Scripture, debated roots never pictured; Who & Where instant name/place card at the top of the Word Panel from exact Easton/Smith headwords (ISBE where its shard already stands loaded), source/year labeled, full-entry pill, untraced names included, no entry = no card; Right now life-moment chips atop Topics (Anxious, Grieving, Need Wisdom, Forgiving, Tempted, Grateful, Tired) opening a focused Radar selection exact-BSB card, 2-3 anchor verses, one traced word to dig, Write in Journal; Show surrounding paragraph toggle on Search results, Topics and Doctrine verse cards, and verse peeks (before/after exact BSB, chapter edges named). BSB untouched. Cache v334. */
 /* Doc sync + storage resilience v333 (Joshua Dec 26, 2026 2:52 PM Gemini audit spec): Guide copy synced to current depth pill, one-row footer, Core ~11 MB / Full ~92 MB tiers; every localStorage write through safeLocalSet catching quota/private-mode refusal, calm notice with direct Export (.json) carrying the unsaved words; offline cache check one keys() pass resolving promptly to exact tier. No new UI clutter. BSB untouched. Cache v333. */
 /* Engagement v332 (Joshua Dec 26, 2026 2:42 PM Gemini audit spec): gentle Tap-to-Peek verse recall (Hide some/most/all, tap a blank to reveal the exact BSB word, zero scores/timers/streaks) from the verse pill and the Word Panel pinned verse; 3-Minute Quiet Read atop Study (next plan portion opening or a curated Gospel/Psalms passage, Radar selection exact BSB, dig one traced word, reflect into Journal, no streak/guilt); Save image card in the Word Panel share menu (client-side canvas PNG, exact BSB verse + reference, traced lemma/transliteration where traced, Radar for Truth Exact BSB footer, theme-aware, native share or download); Read with someone toggle in Topics and Guided Trails (larger exact BSB text, two labeled Radar discussion prompts). BSB untouched. Cache v332. */
@@ -30276,7 +30277,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v334";
+const OFFLINE_CACHE = "radar-reference-completion-v335";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
@@ -30387,8 +30388,7 @@ function offlineStatusText(kept, total, downloaded,
   }
   return kid
     ? "Offline: not downloaded yet"
-    : "Offline: not downloaded yet — Download All " +
-      "keeps about 92 MB";
+    : "Offline: not downloaded yet — Core Bible & Guided keeps about 11 MB; Full Reference Library keeps about 92 MB";
 }
 let offlineKeptLast = null;
 function offlineShortText() {
@@ -30616,7 +30616,7 @@ function setupDownloadAll() {
         (when ? " Downloaded " + when + "." : "") +
         await persistedNote());
     } else if (kept > 0) {
-      btn.textContent = "Download All for Offline";
+      btn.textContent = "Full Reference Library — Download All (about 92 MB)";
       const wasDownloaded = !!store.get("offlineDownloadedAt", "") ||
         !!store.get("offlineCoreDownloadedAt", "");
       say((wasDownloaded && kept < offlineCoreFileList().length
@@ -30626,14 +30626,14 @@ function setupDownloadAll() {
         "on this device. One tap keeps the rest — about " +
         "92 MB in all \u2014 most of it Reference-mode " +
         "word-study files. Wi-Fi is best. After an app update, " +
-        "tap Download All again — the update refreshes " +
+        "tap Full Reference Library — Download All again — the update refreshes " +
         "the files kept for offline use.");
     } else {
-      btn.textContent = "Download All for Offline";
+      btn.textContent = "Full Reference Library — Download All (about 92 MB)";
       say("One tap keeps all " + total + " files — about " +
         "92 MB in all \u2014 most of it Reference-mode " +
         "word-study files. Wi-Fi is best. After an app update, " +
-        "tap Download All again — the update refreshes " +
+        "tap Full Reference Library — Download All again — the update refreshes " +
         "the files kept for offline use.");
     }
   }
@@ -30722,7 +30722,7 @@ function setupDownloadAll() {
         "app works offline. Downloaded " + doneDate() + "." +
         persistNote(persistGranted));
     } else {
-      btn.textContent = "Try again — Download All for Offline";
+      btn.textContent = "Try again — Full Reference Library — Download All (about 92 MB)";
       say("Not finished: " + failed.length + " of " + total +
         " files did not download (" + failed.slice(0, 3).join(", ") +
         (failed.length > 3 ? ", and more" : "") +
