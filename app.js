@@ -1,3 +1,22 @@
+/* Reference completion batch 9 v260 (Dec 25, 2026;
+   Joshua, 10:33 PM: next): Gesenius checking
+   batch 10, larger — next 200 checked, 154 stand
+   (904 total), 36 corrected trims, 10 pulled
+   (H4256 H4501 H238 H5654 H8384 H8084 H1580
+   H6239 H3618 H8227); 4,787 unchecked labeled;
+   next H6643. Not-yet U1b hapax-name pool built
+   out under the named gate (share 100 is 1/1
+   evidence): 352 OT + 98 NT new entries + 2 M1
+   form patches; traced 4,308 OT / 2,218 NT;
+   coverage Genesis 84.1%, OT 79.6%, NT 80.1%.
+   Thayer/Strong's absence labeled at point of
+   use: 18 covered-under-base Thayer pills open
+   the base article; 70 extended numbers dashed
+   static rows in each source slot; senses absence
+   row; load failure named, never absence;
+   Expand all now opens Strong's too. Partials
+   audit copy fixes ride along.
+   Download All 133 files, about 48 MB. */
 /* Reference completion batch 8 v259 (Dec 25, 2026;
    Joshua, 10:23 PM: next): Gesenius checking
    batch 9, larger — next 160 checked, 139 stand
@@ -7325,7 +7344,7 @@ function closeAllSeedPopups(refocus) {
 let heavyExpandAll = false;
 let panelExpandablePills = [];
 function isExpandablePillKey(key) {
-  return /^(senses-|dict-|gesenius|thayer|isbe|context-|commentary-)/.test(key);
+  return /^(senses-|dict-|gesenius|thayer|strongs|isbe|context-|commentary-)/.test(key);
 }
 function seedPill(parent, key, glyph, label, opts) {
   opts = opts || {};
@@ -16272,12 +16291,12 @@ const PANEL_EXPLAINERS = {
       "empty space is honesty, not a failure. " +
       "Most untraced words are names, places, or " +
       "everyday connector words. About 80 in 100 " +
-      "content words are traced so far (79.5% Old " +
-      "Testament, 79.9% New Testament), and the " +
+      "content words are traced so far (79.6% Old " +
+      "Testament, 80.1% New Testament), and the " +
       "traced set grows by verification, not by " +
       "filling blanks.",
     heavy: "Not yet traced, by the counting rule: " +
-      "79.5% of Old Testament and 79.9% of New " +
+      "79.6% of Old Testament and 80.1% of New " +
       "Testament content words carry a " +
       "verified root (parts of compound words " +
       "counted, small connector words left out). Most untraced words " +
@@ -17141,16 +17160,71 @@ function heavyBlock(slot, label, text, note, key) {
     pill.body.appendChild(n);
   }
 }
+/* Absence labels v260: a source with no entry says
+   so where its pill would stand — dashed static
+   pill, words carry it, never a fake button. Only
+   rendered after the shard loaded and the key is
+   truly missing; load failure says that instead. */
+function absenceRow(slot, label) {
+  const row = document.createElement("div");
+  row.className = "seed-pill-row absence-row";
+  const pill = document.createElement("div");
+  pill.className = "seed-pill seed-pill-absence";
+  pill.setAttribute("role", "note");
+  pill.setAttribute("aria-label", label);
+  const g = document.createElement("span");
+  g.className = "seed-pill-glyph";
+  g.setAttribute("aria-hidden", "true");
+  g.textContent = "\u25cb";
+  const lab = document.createElement("span");
+  lab.className = "seed-pill-label";
+  lab.textContent = label;
+  pill.append(g, lab);
+  row.appendChild(pill);
+  slot.appendChild(row);
+}
+function heavyLoadNote(slot, name) {
+  const p = document.createElement("p");
+  p.className = "note";
+  p.textContent = name + " could not load — check the " +
+    "connection; entries already opened stay " +
+    "available offline.";
+  slot.appendChild(p);
+}
+/* Thayer numbers with no separate article: the form
+   is treated inside the base article named here
+   (verified against the shipped article text).
+   [base number, plain form note] */
+const THAYER_BASE = {
+  G197: ["G196", "the comparative form, \u201cmore exactly\u201d"],
+  G933: ["G934", "\u201cpalace\u201d"],
+  G1511: ["G1510", "the infinitive, \u201cto be\u201d"],
+  G1617: ["G1618", "the comparative form, \u201cmore earnestly\u201d"],
+  G1726: ["G1727", "\u201cbefore, in the presence of\u201d"],
+  G2046: ["G3004", "\u201cI will say\u201d"],
+  G2056: ["G2055", "\u201ca young goat\u201d"],
+  G2208: ["G2207", "\u201ca Zealot\u201d"],
+  G2908: ["G2909", "\u201cbetter\u201d"],
+  G3062: ["G3063", "\u201cthe rest, the remaining ones\u201d"],
+  G3064: ["G3063", "\u201cfrom henceforth\u201d"],
+  G3165: ["G1473", "\u201cme\u201d"],
+  G3440: ["G3441", "\u201conly\u201d"],
+  G4054: ["G4053", "\u201cmore abundantly\u201d"],
+  G4055: ["G4053", "\u201cmore abundant\u201d"],
+  G4386: ["G4387", "\u201cbefore, formerly\u201d"],
+  G4708: ["G4709", "\u201cmore speedily\u201d"],
+  G5405: ["G5404", "Phoenix, the place in Crete"]
+};
 /* Gesenius verification v146: the checked set —
-   714 high-traffic extracts verified against
+   904 high-traffic extracts verified against
    BDB (1906), traced Plain sense, and cited
    verses in exact BSB. Corrected subset had
    homograph leads trimmed or Hebrew reference
    numbering aligned to BSB in checking. Any
    H-number not listed keeps the unchecked
    label exactly. */
-const GESENIUS_CHECKED = new Set(("H1 H68 H85 H87 H113 H120 H127 H136 H157 H168 H176 H216 H226 H251 H259 H310 H341 H376 H398 H408 H410 H430 H505 H517 H518 H530 H539 H559 H582 H589 H595 H622 H776 H779 H784 H859 H875 H894 H935 H996 H1004 H1058 H1060 H1062 H1129 H1144 H1245 H1254 H1285 H1293 H1320 H1323 H1353 H1366 H1471 H1571 H1588 H1732 H1768 H1818 H1823 H1870 H1904 H1931 H1961 H1980 H2005 H2009 H2022 H2063 H2077 H2088 H2091 H2142 H2233 H2320 H2332 H2398 H2403 H2416 H2428 H2472 H2568 H2580 H2585 H2719 H2822 H2896 H3027 H3045 H3063 H3068 H3091 H3117 H3130 H3201 H3205 H3220 H3254 H3290 H3318 H3327 H3372 H3381 H3389 H3423 H3427 H3519 H3532 H3541 H3559 H3588 H3605 H3615 H3627 H3651 H3701 H3709 H3808 H3820 H3824 H3899 H3915 H3947 H3966 H3967 H3999 H4057 H4100 H4135 H4150 H4191 H4196 H4264 H4294 H4310 H4325 H4390 H4397 H4421 H4427 H4428 H4438 H4480 H4503 H4616 H4639 H4643 H4672 H4714 H4725 H4872 H4940 H4941 H4994 H5030 H5046 H5088 H5104 H5159 H5175 H5186 H5288 H5307 H5315 H5337 H5375 H5397 H5414 H5439 H5467 H5493 H5551 H5647 H5650 H5674 H5704 H5750 H5769 H5771 H5800 H5828 H5869 H5892 H5927 H5930 H5971 H5973 H5975 H6083 H6086 H6106 H6213 H6215 H6256 H6327 H6440 H6485 H6529 H6547 H6629 H6662 H6663 H6680 H6754 H6942 H6944 H6963 H6965 H7014 H7121 H7126 H7130 H7198 H7200 H7218 H7225 H7227 H7235 H7259 H7272 H7307 H7354 H7451 H7458 H7621 H7626 H7650 H7651 H7704 H7725 H7760 H7901 H7969 H7971 H8010 H8034 H8064 H8085 H8104 H8141 H8147 H8179 H8193 H8198 H8199 H8269 H8283 H8297 H8352 H8354 H8392 H8432 H8451 H8478 H8081 H2691 H929 H7311 H7453 H241 H352 H1540 H5612 H6 H3383 H4687 H7223 H4124 H669 H4430 H2205 H3898 H7462 H7970 H977 H7592 H995 H1755 H2026 H4399 H312 H1984 H1875 H2351 H6607 H2930 H389 H5437 H1368 H5127 H5608 H4194 H8145 H6726 H2451 H6828 H3680 H5048 H5060 H5712 H7230 H7665 H4519 H5265 H8130 H5656 H6605 H758 H2490 H2583 H3644 H7291 H227 H3162 H3196 H5158 H8050 H3225 H3426 H4605 H5178 H5483 H2450 H3678 H6437 H637 H1568 H2076 H4557 H5387 H6153 H8121 H2346 H6435 H6499 H6912 H7604 H7931 H954 H2706 H6908 H3581 H2534 H2677 H5066 H7993 H2803 H6951 H3920 H4054 H6664 H7393 H6471 H3190 H3956 H4467 H8313 H8441 H6918 H6999 H5012 H8210 H269 H3034 H8267 H1115 H5045 H5982 H7676 H3847 H3671 H4481 H6862 H7535 H8083 H8111 H5162 H7992 H3498 H5983 H1157 H1350 H3379 H5922 H8548 H4758 H7323 H3499 H7911 H4592 H6996 H7341 H3282 H5785 H7637 H1481 H8334 H2543 H426 H753 H1197 H2015 H2181 H2889 H2891 H3667 H8057 H256 H1616 H1847 H3754 H5797 H2220 H2734 H5462 H7657 H8549 H5676 H7892 H8045 H3206 H6098 H1817 H2931 H567 H6051 H6924 H6285 H8074 H1167 H3092 H7069 H7350 H1995 H349 H1035 H2145 H3083 H3606 H3809 H6031 H7043 H7133 H4910 H5641 H5826 H1964 H3384 H3778 H4376 H5782 H214 H3289 H7794 H1486 H2603 H3444 H4931 H5061 H6697 H7392 H205 H2114 H7138 H1270 H2470 H3988 H4735 H7161 H8641 H3064 H4720 H5324 H6186 H7023 H2654 H2790 H4217 H5542 H5795 H6041 H730 H1892 H2199 H2781 H3669 H6869 H7998 H499 H631 H990 H2275 H4069 H7205 H7364 H7782 H452 H3844 H5775 H6381 H7673 H7979 H1835 H3684 H4886 H5707 H441 H1077 H5027 H6010 H6921 H8628 H270 H884 H1389 H3603 H4116 H40 H2506 H3802 H6913 H7093 H7378 H7495 H272 H953 H4853 H7611 H1272 H1397 H2505 H2975 H5329 H6743 H3373 H4392 H5262 H74 H4043 H5291 H5341 H6667 H7167 H8552 H1869 H2282 H3335 H3782 H7070 H7919 H34 H319 H681 H1109 H1369 H1730 H6160 H7379 H8248 H1316 H2555 H4782 H5019 H7004 H3001 H3198 H3293 H3878 H5157 H6299 H8163 H347 H477 H609 H734 H1097 H2308 H5193 H5553 H8672 H116 H134 H1841 H3405 H4210 H4437 H6466 H7243 H7368 H8077 H8416 H490 H519 H2232 H2389 H2962 H7521 H7522 H1612 H2372 H4060 H5080 H5999 H6817 H8127 H14 H1706 H3407 H4791 H6172 H6887 H7105 H7442 H2319 H2671 H2977 H4082 H4682 H5560 H5945 H7723 H2763 H2865 H4279 H314 H1234 H1945 H3077 H3526 H5321 H7175 H8597 H1330 H3050 H3119 H3332 H4148 H5381 H7346 H8582 H561 H646 H898 H1347 H1698 H2885 H4948 H5062 H5216 H5234 H5668 H5703 H6453 H6738 H6960 H7114 H7628 H8242 H8504 H3320 H4347 H5038 H5564 H6555 H7706 H1644 H2595 H3046 H3101 H3957 H4609 H4975 H7523 H7617 H7716 H623 H4960 H5545 H6293 H194 H346 H1523 H2549 H2895 H3374 H4784 H5057 H5237 H6967 H657 H959 H1005 H2296 H2461 H2502 H4186 H4818 H5352 H5749 H4080 H3058 H7381 H7703 H5766 H4058 H1104 H2008 H4026 H1800 H7503 H1834 H2167 H7667").split(" "));
-const GESENIUS_CORRECTED = new Set(("H85 H176 H410 H505 H517 H518 H622 H875 H996 H1254 H1293 H1931 H2005 H2398 H2428 H2568 H2719 H3201 H3254 H3290 H3372 H3389 H3588 H3701 H3709 H3899 H3966 H4057 H4294 H4421 H4639 H4872 H5104 H5186 H5307 H5375 H5647 H5704 H5771 H5828 H5975 H6256 H7014 H7130 H7218 H7651 H7704 H7901 H7969 H8010 H8179 H8199 H8269 H8283 H8352 H8354 H8432 H8478 H1540 H2205 H3898 H4430 H6607 H7223 H7453 H7970 H637 H1115 H2534 H2677 H2803 H3678 H4054 H4605 H6153 H6437 H6605 H6999 H7230 H7665 H8130 H8210 H8313 H1616 H2543 H3092 H3754 H4481 H4910 H5462 H5922 H6098 H7341 H7892 H7911 H4080 H3058 H7381 H7703 H5766 H4058 H1104 H2008 H4026 H1800 H7503 H1834 H2167 H7667").split(" "));
+const GESENIUS_CHECKED = new Set(("H1 H68 H85 H87 H113 H120 H127 H136 H157 H168 H176 H216 H226 H251 H259 H310 H341 H376 H398 H408 H410 H430 H505 H517 H518 H530 H539 H559 H582 H589 H595 H622 H776 H779 H784 H859 H875 H894 H935 H996 H1004 H1058 H1060 H1062 H1129 H1144 H1245 H1254 H1285 H1293 H1320 H1323 H1353 H1366 H1471 H1571 H1588 H1732 H1768 H1818 H1823 H1870 H1904 H1931 H1961 H1980 H2005 H2009 H2022 H2063 H2077 H2088 H2091 H2142 H2233 H2320 H2332 H2398 H2403 H2416 H2428 H2472 H2568 H2580 H2585 H2719 H2822 H2896 H3027 H3045 H3063 H3068 H3091 H3117 H3130 H3201 H3205 H3220 H3254 H3290 H3318 H3327 H3372 H3381 H3389 H3423 H3427 H3519 H3532 H3541 H3559 H3588 H3605 H3615 H3627 H3651 H3701 H3709 H3808 H3820 H3824 H3899 H3915 H3947 H3966 H3967 H3999 H4057 H4100 H4135 H4150 H4191 H4196 H4264 H4294 H4310 H4325 H4390 H4397 H4421 H4427 H4428 H4438 H4480 H4503 H4616 H4639 H4643 H4672 H4714 H4725 H4872 H4940 H4941 H4994 H5030 H5046 H5088 H5104 H5159 H5175 H5186 H5288 H5307 H5315 H5337 H5375 H5397 H5414 H5439 H5467 H5493 H5551 H5647 H5650 H5674 H5704 H5750 H5769 H5771 H5800 H5828 H5869 H5892 H5927 H5930 H5971 H5973 H5975 H6083 H6086 H6106 H6213 H6215 H6256 H6327 H6440 H6485 H6529 H6547 H6629 H6662 H6663 H6680 H6754 H6942 H6944 H6963 H6965 H7014 H7121 H7126 H7130 H7198 H7200 H7218 H7225 H7227 H7235 H7259 H7272 H7307 H7354 H7451 H7458 H7621 H7626 H7650 H7651 H7704 H7725 H7760 H7901 H7969 H7971 H8010 H8034 H8064 H8085 H8104 H8141 H8147 H8179 H8193 H8198 H8199 H8269 H8283 H8297 H8352 H8354 H8392 H8432 H8451 H8478 H8081 H2691 H929 H7311 H7453 H241 H352 H1540 H5612 H6 H3383 H4687 H7223 H4124 H669 H4430 H2205 H3898 H7462 H7970 H977 H7592 H995 H1755 H2026 H4399 H312 H1984 H1875 H2351 H6607 H2930 H389 H5437 H1368 H5127 H5608 H4194 H8145 H6726 H2451 H6828 H3680 H5048 H5060 H5712 H7230 H7665 H4519 H5265 H8130 H5656 H6605 H758 H2490 H2583 H3644 H7291 H227 H3162 H3196 H5158 H8050 H3225 H3426 H4605 H5178 H5483 H2450 H3678 H6437 H637 H1568 H2076 H4557 H5387 H6153 H8121 H2346 H6435 H6499 H6912 H7604 H7931 H954 H2706 H6908 H3581 H2534 H2677 H5066 H7993 H2803 H6951 H3920 H4054 H6664 H7393 H6471 H3190 H3956 H4467 H8313 H8441 H6918 H6999 H5012 H8210 H269 H3034 H8267 H1115 H5045 H5982 H7676 H3847 H3671 H4481 H6862 H7535 H8083 H8111 H5162 H7992 H3498 H5983 H1157 H1350 H3379 H5922 H8548 H4758 H7323 H3499 H7911 H4592 H6996 H7341 H3282 H5785 H7637 H1481 H8334 H2543 H426 H753 H1197 H2015 H2181 H2889 H2891 H3667 H8057 H256 H1616 H1847 H3754 H5797 H2220 H2734 H5462 H7657 H8549 H5676 H7892 H8045 H3206 H6098 H1817 H2931 H567 H6051 H6924 H6285 H8074 H1167 H3092 H7069 H7350 H1995 H349 H1035 H2145 H3083 H3606 H3809 H6031 H7043 H7133 H4910 H5641 H5826 H1964 H3384 H3778 H4376 H5782 H214 H3289 H7794 H1486 H2603 H3444 H4931 H5061 H6697 H7392 H205 H2114 H7138 H1270 H2470 H3988 H4735 H7161 H8641 H3064 H4720 H5324 H6186 H7023 H2654 H2790 H4217 H5542 H5795 H6041 H730 H1892 H2199 H2781 H3669 H6869 H7998 H499 H631 H990 H2275 H4069 H7205 H7364 H7782 H452 H3844 H5775 H6381 H7673 H7979 H1835 H3684 H4886 H5707 H441 H1077 H5027 H6010 H6921 H8628 H270 H884 H1389 H3603 H4116 H40 H2506 H3802 H6913 H7093 H7378 H7495 H272 H953 H4853 H7611 H1272 H1397 H2505 H2975 H5329 H6743 H3373 H4392 H5262 H74 H4043 H5291 H5341 H6667 H7167 H8552 H1869 H2282 H3335 H3782 H7070 H7919 H34 H319 H681 H1109 H1369 H1730 H6160 H7379 H8248 H1316 H2555 H4782 H5019 H7004 H3001 H3198 H3293 H3878 H5157 H6299 H8163 H347 H477 H609 H734 H1097 H2308 H5193 H5553 H8672 H116 H134 H1841 H3405 H4210 H4437 H6466 H7243 H7368 H8077 H8416 H490 H519 H2232 H2389 H2962 H7521 H7522 H1612 H2372 H4060 H5080 H5999 H6817 H8127 H14 H1706 H3407 H4791 H6172 H6887 H7105 H7442 H2319 H2671 H2977 H4082 H4682 H5560 H5945 H7723 H2763 H2865 H4279 H314 H1234 H1945 H3077 H3526 H5321 H7175 H8597 H1330 H3050 H3119 H3332 H4148 H5381 H7346 H8582 H561 H646 H898 H1347 H1698 H2885 H4948 H5062 H5216 H5234 H5668 H5703 H6453 H6738 H6960 H7114 H7628 H8242 H8504 H3320 H4347 H5038 H5564 H6555 H7706 H1644 H2595 H3046 H3101 H3957 H4609 H4975 H7523 H7617 H7716 H623 H4960 H5545 H6293 H194 H346 H1523 H2549 H2895 H3374 H4784 H5057 H5237 H6967 H657 H959 H1005 H2296 H2461 H2502 H4186 H4818 H5352 H5749 H4080 H3058 H7381 H7703 H5766 H4058 H1104 H2008 H4026 H1800 H7503 H1834 H2167 H7667 H8095 H215 H400 H962 H1101 H1111 H1473 H2029 H2040 H2148 H3245 H3256 H3485 H3871 H4970 H5207 H5355 H6584 H7068 H8438 H271 H1053 H2100 H2723 H2945 H3303 H3490 H3658 H5422 H5631 H6865 H6925 H8144 H8393 H8394 H268 H553 H575 H693 H1364 H1537 H2550 H2740 H2778 H3176 H3515 H3985 H4611 H7264 H8252 H8336 H374 H558 H842 H1280 H1589 H1715 H2717 H5128 H5203 H5857 H5923 H6763 H6833 H56 H926 H1439 H1767 H2219 H2656 H2729 H3470 H4631 H4820 H4899 H5148 H6002 H6950 H8047 H8165 H160 H713 H998 H2132 H2315 H2436 H2764 H2809 H3557 H3637 H4131 H4306 H4393 H4405 H5035 H5739 H6696 H8065 H8123 H8492 H565 H1219 H2620 H2796 H3079 H3556 H3602 H3950 H4013 H4751 H5130 H5511 H6370 H6467 H7141 H7778 H339 H1637 H2932 H3157 H3368 H3665 H3766 H4136 H4159 H4229 H4581 H4603 H4900 H5236 H5254 H5643 H6040 H6231 H6524 H6822 H7186 H7414 H7832 H8398 H8415 H8643 H212 H423 H1653 H2236 H2377 H2574 H3612 H4932 H5116 H5358 H5695 H5705 H6189 H6883 H6966 H7098 H197 H748 H860 H1361 H1530 H1993 H3051 H3409 H3563 H5518 H5678 H5680 H7065 H7107 H8184 H8615 H8668 H1416 H1661 H2244 H2280 H2399 H2623 H2859 H3243 H3830 H3876 H4318 H5941 H6203 H6212 H6241").split(" "));
+const GESENIUS_CORRECTED = new Set(("H85 H176 H410 H505 H517 H518 H622 H875 H996 H1254 H1293 H1931 H2005 H2398 H2428 H2568 H2719 H3201 H3254 H3290 H3372 H3389 H3588 H3701 H3709 H3899 H3966 H4057 H4294 H4421 H4639 H4872 H5104 H5186 H5307 H5375 H5647 H5704 H5771 H5828 H5975 H6256 H7014 H7130 H7218 H7651 H7704 H7901 H7969 H8010 H8179 H8199 H8269 H8283 H8352 H8354 H8432 H8478 H1540 H2205 H3898 H4430 H6607 H7223 H7453 H7970 H637 H1115 H2534 H2677 H2803 H3678 H4054 H4605 H6153 H6437 H6605 H6999 H7230 H7665 H8130 H8210 H8313 H1616 H2543 H3092 H3754 H4481 H4910 H5462 H5922 H6098 H7341 H7892 H7911 H4080 H3058 H7381 H7703 H5766 H4058 H1104 H2008 H4026 H1800 H7503 H1834 H2167 H7667 H197 H423 H1111 H1280 H1416 H1530 H1537 H1589 H1653 H1661 H2377 H2399 H2809 H3515 H3876 H4136 H4306 H4393 H4405 H4751 H4900 H5680 H5705 H5941 H6040 H6212 H6231 H6524 H6696 H6865 H6966 H7098 H7141 H7186 H7414 H7832").split(" "));
 function appendHeavyLexicon(drawer, label, forms, strongs, origin) {
   if (diveMode !== "heavy") return;
   const slot = document.createElement("div");
@@ -17181,7 +17255,18 @@ function appendHeavyLexicon(drawer, label, forms, strongs, origin) {
     ensureShardData("data/strongs-" + suffix + ".js",
       "RADAR_STRONGS_" + suffix.toUpperCase()).then(data => {
       const e = data[num];
-      if (!e) return; /* honest absence */
+      if (!e) {
+        absenceRow(strongSlot, n >= 6000
+          ? "No entry in Strong's Greek Dictionary " +
+            "(1890) for " + num + " — STEPBible added " +
+            "this number later, so the old book " +
+            "never had it"
+          : "No entry in Strong's " +
+            (hebrew ? "Hebrew" : "Greek") +
+            " Dictionary (" + (hebrew ? "1894" : "1890") +
+            ") for " + num + " in this copy");
+        return;
+      }
       const lines = [
         e.l + "  " + e.t + "  (" + e.p + ")",
         e.d ? "Derivation: " + e.d : "",
@@ -17198,7 +17283,8 @@ function appendHeavyLexicon(drawer, label, forms, strongs, origin) {
           "scholarship; context picks the sense in " +
           "each verse. Background, not Scripture.",
         "strongs");
-    }).catch(() => {});
+    }).catch(() => heavyLoadNote(strongSlot,
+      "Strong's Dictionary"));
   });
   parseStrongsNumbers(strongs).forEach(num => {
     const hebrew = num[0] === "H";
@@ -17211,7 +17297,61 @@ function appendHeavyLexicon(drawer, label, forms, strongs, origin) {
     const key = (hebrew ? "RADAR_GESENIUS_" : "RADAR_THAYER_") +
       suffix.toUpperCase();
     ensureShardData(file, key).then(data => {
-      if (!data[num]) return; /* honest absence */
+      if (!data[num]) {
+        if (hebrew) return; /* Gesenius is a named
+          subset of extracts; no pill, no claim */
+        const base = THAYER_BASE[num];
+        if (base) {
+          const bn = Number(base[0].slice(1));
+          const bsuffix = bn <= 3000 ? "g1" : "g2";
+          ensureShardData("data/thayer-" + bsuffix + ".js",
+            "RADAR_THAYER_" + bsuffix.toUpperCase())
+            .then(bdata => {
+              if (!bdata[base[0]]) {
+                absenceRow(lexSlot,
+                  "Thayer's Greek Lexicon (1889) has no " +
+                  "separate article for " + num);
+                return;
+              }
+              const pill = seedPill(lexSlot, "thayer",
+                "\u25cf",
+                "Thayer's Greek Lexicon (1889) — " + num +
+                  ", no separate article; covered " +
+                  "under " + base[0],
+                { freshClosed: true, popup: true,
+                  forceOpen: !!walk });
+              const lead = document.createElement("p");
+              lead.className = "heavy-note";
+              lead.textContent = "Thayer has no separate " +
+                "article for " + num + " (" + base[1] +
+                "). The form is treated inside the " +
+                "article below, under " + base[0] + ".";
+              const body = document.createElement("p");
+              body.className = "heavy-entry";
+              body.textContent = bdata[base[0]];
+              const note = document.createElement("p");
+              note.className = "heavy-note";
+              note.textContent = "Public domain dictionary, " +
+                "full article — dated scholarship; " +
+                "context picks the sense in each verse. " +
+                "Background, not Scripture.";
+              pill.body.append(lead, body, note);
+            })
+            .catch(() => absenceRow(lexSlot,
+              "Thayer's Greek Lexicon (1889) has no " +
+              "separate article for " + num +
+              " — covered under " + base[0]));
+          return;
+        }
+        absenceRow(lexSlot, n >= 6000
+          ? "No article in Thayer's Greek Lexicon " +
+            "(1889) for " + num + " — STEPBible added " +
+            "this number later, so the old book " +
+            "never had it"
+          : "No article in Thayer's Greek Lexicon " +
+            "(1889) for " + num + " in this copy");
+        return;
+      }
       heavyBlock(lexSlot,
         (hebrew
           ? "Gesenius Hebrew Lexicon (1847) — " + num + ", short extract"
@@ -17236,7 +17376,8 @@ function appendHeavyLexicon(drawer, label, forms, strongs, origin) {
             "scholarship; context picks the sense in " +
             "each verse. Background, not Scripture.",
         hebrew ? "gesenius" : "thayer");
-    }).catch(() => {});
+    }).catch(() => heavyLoadNote(lexSlot,
+      hebrew ? "Gesenius" : "Thayer"));
   });
   /* ISBE 1915 subset, by English label */
   ensureShardData("data/isbe.js", "RADAR_ISBE").then(data => {
@@ -17252,7 +17393,7 @@ function appendHeavyLexicon(drawer, label, forms, strongs, origin) {
         break;
       }
     }
-  }).catch(() => {});
+  }).catch(() => heavyLoadNote(isbeSlot, "ISBE"));
   /* Josephus / Philo context, by label and book */
   ensureShardData("data/heavy-context.js", "RADAR_HEAVY_CONTEXT")
     .then(lines => {
@@ -17271,7 +17412,7 @@ function appendHeavyLexicon(drawer, label, forms, strongs, origin) {
           "domain translation; background, not Scripture.",
           "context-" + entry.src.toLowerCase());
       });
-    }).catch(() => {});
+    }).catch(() => heavyLoadNote(ctxSlot, "Ancient context"));
 }
 const JFB_GROUPS = [[0,4],[5,10],[11,16],[17,21],[22,38],[39,43],[44,56],[57,65]];
 function commentaryLookup(data, origin) {
@@ -17328,7 +17469,7 @@ function appendCommentary(thread, origin) {
             "shortened excerpt; the section may cover a " +
             "range of verses."),
         "commentary-" + src.kind);
-    }).catch(() => {});
+    }).catch(() => heavyLoadNote(srcSlot, src.name));
   });
 }
 
@@ -17785,9 +17926,15 @@ function appendSenses(parent, numbers, opts) {
     slot.className = "senses-slot";
     parent.appendChild(slot);
     ensureSenses(num).then(data => {
-      if (!data) { slot.remove(); return; }
-      const bullets = Array.isArray(data) ? data : (data.s || []);
-      if (!bullets.length) { slot.remove(); return; }
+      const bullets = !data ? []
+        : Array.isArray(data) ? data : (data.s || []);
+      if (!bullets.length) {
+        absenceRow(slot, "No senses entry for " + num +
+          " in " + (num[0] === "H"
+            ? "BDB (1906)" : "Abbott-Smith (1922)") +
+          " — nothing guessed");
+        return;
+      }
       const hebrew = num[0] === "H";
       const label = "Senses" + (numbers.length > 1 ? " " + num : "") +
         (hebrew ? " — BDB (1906)" : " — Abbott-Smith (1922)");
@@ -22995,7 +23142,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v259";
+const OFFLINE_CACHE = "radar-reference-completion-v260";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
