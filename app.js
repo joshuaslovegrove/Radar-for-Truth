@@ -1,3 +1,4 @@
+/* Resilience v331 (Joshua Dec 26, 2026 2:31 PM spec): shared-link verse arrival — range links (verse=1-4) highlight every verse, one dismissible Shared passage chip, Esc dismisses, no onboarding wall; backup import Merge (keep both) beside Replace all, journal/seeds/plans combined without deleting local work, invalid files refused untouched; scripts/audit.js one-command pre-release integrity audit. BSB untouched. Cache v331. */
 /* Final polish v330 (Joshua Dec 26, 2026 2:28 PM spec): multi-verse range selection Copy/Listen/Note exact BSB; personal note margin dots + journal auto-tag chips; two-tier offline Core (~11 MB) / Full Reference (~92 MB) with cache-integrity status; print-grade 65ch measure and poetry hanging indents. Cache v330. */
 /* Listen upgrades v329 (Joshua Dec 26, 2026 2:22 PM spec): verse-by-verse queue stands, now with BSB section headings spoken gently as context, spoken-only pronunciation map and poetic pauses (visible BSB never altered); exact verse stepping replaces -10s, repeat-verse loop; Media Session lock-screen verse controls + Screen Wake Lock while playing; Follow voice yields to manual scroll; Reading Plans Listen to portion plays the whole portion; gentle sleep timer Off/15m/30m in Settings Listen. Cache v329. */
 /* Declutter v328 (Joshua Dec 26, 2026 2:19 PM spec): Read canvas quiet (auto-hide stands, Easy fixed; offline pill only when connectivity is lost; first-visit banners retire permanently once dismissed); Guide lookup accordion (one Open Settings link, no duplicate switches; Quick reference, questions, shortcuts as one-line rows); Settings Text & Display + Deep dive mode open at top, Listen/Backup/Offline/Sources/Guide/Request as one-line summary rows; Word Panel footer one bar Prev / Save / menu (Share, Copy Link, Compare) / Next; zero-entry source pills omitted (absence counts stand in Sources); Study five clean cards. BSB, labels, shortcuts, backup untouched. Cache v328. */
@@ -28708,6 +28709,158 @@ function validateBackupData(data) {
   }
   return null;
 }
+
+/* Merge import v331 (Joshua Dec 26, 2026 2:31 PM
+   spec): when this device already holds journal
+   notes, saved words, or plan progress, import
+   offers Merge (keep both) beside Replace all.
+   Journal entries union, identical ones counted
+   once; seeds combine growth (saved/noted either
+   side, days/branches the greater, meetings and
+   explored parts unioned); plan portions union;
+   bookmarks and check-in pins union; Foundations
+   answers fill gaps. Settings and saved place
+   stay this device's. Nothing is written until
+   the reader chooses; the merged whole is
+   validated before any write. */
+function mergeBackupData(local, incoming) {
+  const plain = v => !!v && typeof v === "object" &&
+    !Array.isArray(v);
+  const out = {};
+  Object.keys(incoming).forEach(k => { out[k] = incoming[k]; });
+  Object.keys(local).forEach(k => { out[k] = local[k]; });
+  const union = (a, b) => {
+    const seen = new Set(), list = [];
+    (Array.isArray(a) ? a : []).concat(
+      Array.isArray(b) ? b : []).forEach(item => {
+      const key = JSON.stringify(item);
+      if (!seen.has(key)) { seen.add(key); list.push(item); }
+    });
+    return list;
+  };
+  if (Array.isArray(local.journal) ||
+      Array.isArray(incoming.journal)) {
+    out.journal = union(local.journal, incoming.journal)
+      .sort((x, y) => (Number(x && x.id) || 0) -
+        (Number(y && y.id) || 0));
+  }
+  if (Array.isArray(local.checkins) ||
+      Array.isArray(incoming.checkins)) {
+    out.checkins = union(local.checkins, incoming.checkins);
+  }
+  if (Array.isArray(local.bookmarks) ||
+      Array.isArray(incoming.bookmarks)) {
+    out.bookmarks = union(local.bookmarks,
+      incoming.bookmarks);
+  }
+  if (plain(local.seeds) || plain(incoming.seeds)) {
+    const seeds = {};
+    const keys = new Set([].concat(
+      Object.keys(plain(local.seeds) ? local.seeds : {}),
+      Object.keys(plain(incoming.seeds)
+        ? incoming.seeds : {})));
+    keys.forEach(k => {
+      const a = plain(local.seeds) ? local.seeds[k] : null;
+      const b = plain(incoming.seeds)
+        ? incoming.seeds[k] : null;
+      if (!plain(a)) { seeds[k] = b; return; }
+      if (!plain(b)) { seeds[k] = a; return; }
+      const rec = Object.assign({}, b, a);
+      rec.saved = !!(a.saved || b.saved);
+      rec.noted = !!(a.noted || b.noted);
+      rec.days = Math.max(a.days || 1, b.days || 1);
+      rec.branches = Math.max(a.branches || 0,
+        b.branches || 0);
+      rec.planted = [a.planted, b.planted]
+        .filter(Boolean).sort()[0] || a.planted;
+      rec.lastDay = [a.lastDay, b.lastDay]
+        .filter(Boolean).sort().pop() || a.lastDay;
+      rec.explored = Object.assign({},
+        plain(b.explored) ? b.explored : {},
+        plain(a.explored) ? a.explored : {});
+      rec.meetings = union(a.meetings, b.meetings)
+        .slice(0, 24);
+      seeds[k] = rec;
+    });
+    out.seeds = seeds;
+  }
+  if (plain(local.plans) || plain(incoming.plans)) {
+    const plans = Object.assign({},
+      plain(incoming.plans) ? incoming.plans : {},
+      plain(local.plans) ? local.plans : {});
+    const inner = {};
+    const keys = new Set([].concat(
+      Object.keys(plain(local.plans) &&
+        plain(local.plans.plans) ? local.plans.plans : {}),
+      Object.keys(plain(incoming.plans) &&
+        plain(incoming.plans.plans)
+        ? incoming.plans.plans : {})));
+    keys.forEach(k => {
+      const a = plain(local.plans) &&
+        plain(local.plans.plans)
+        ? local.plans.plans[k] : null;
+      const b = plain(incoming.plans) &&
+        plain(incoming.plans.plans)
+        ? incoming.plans.plans[k] : null;
+      if (!plain(a)) { inner[k] = b; return; }
+      if (!plain(b)) { inner[k] = a; return; }
+      inner[k] = Object.assign({}, b, a, {
+        done: union(a.done, b.done)
+          .sort((x, y) => x - y)
+      });
+    });
+    plans.plans = inner;
+    out.plans = plans;
+  }
+  if (plain(local.checkinPins) ||
+      plain(incoming.checkinPins)) {
+    const pins = {};
+    const keys = new Set([].concat(
+      Object.keys(plain(local.checkinPins)
+        ? local.checkinPins : {}),
+      Object.keys(plain(incoming.checkinPins)
+        ? incoming.checkinPins : {})));
+    keys.forEach(k => {
+      pins[k] = union(
+        plain(local.checkinPins) ? local.checkinPins[k] : [],
+        plain(incoming.checkinPins)
+          ? incoming.checkinPins[k] : []);
+    });
+    out.checkinPins = pins;
+  }
+  if (plain(local.foundations) ||
+      plain(incoming.foundations)) {
+    const found = {};
+    const keys = new Set([].concat(
+      Object.keys(plain(local.foundations)
+        ? local.foundations : {}),
+      Object.keys(plain(incoming.foundations)
+        ? incoming.foundations : {})));
+    keys.forEach(k => {
+      const a = plain(local.foundations)
+        ? local.foundations[k] : null;
+      const b = plain(incoming.foundations)
+        ? incoming.foundations[k] : null;
+      if (!plain(a)) { found[k] = b; return; }
+      if (!plain(b)) { found[k] = a; return; }
+      found[k] = Object.assign({}, b, a, {
+        q: Object.assign({}, plain(b.q) ? b.q : {},
+          plain(a.q) ? a.q : {}),
+        reflect: Object.assign({},
+          plain(b.reflect) ? b.reflect : {},
+          plain(a.reflect) ? a.reflect : {})
+      });
+    });
+    out.foundations = found;
+  }
+  return out;
+}
+function localWorkStands(data) {
+  const c = backupCounts(data);
+  return c.journal > 0 || c.seeds > 0 ||
+    c.planDays > 0 || c.checkins > 0;
+}
+
 let pendingImport = null;
 /* Quiet reliability v86: the reminder shows only at
    10+ unbacked-up updates. Dismissing rests it until
@@ -28900,9 +29053,7 @@ function setupBackup() {
     fileInput.value = "";
     say("Import cancelled. Nothing here was touched.");
   });
-  $("importRestoreBtn").addEventListener("click", () => {
-    if (!pendingImport) return;
-    const data = pendingImport.data;
+  const applyImport = (data, verb) => {
     /* Dead ends fixed v54: snapshot first; if a write fails
        midway, put everything back exactly as it was rather
        than leaving a half-restored device. */
@@ -28941,8 +29092,26 @@ function setupBackup() {
       return;
     }
     pendingImport = null;
-    say("Restored. Reloading so everything stands in its place…");
+    say(verb + ". Reloading so everything stands in its place…");
     setTimeout(() => location.reload(), 600);
+  };
+  $("importRestoreBtn").addEventListener("click", () => {
+    if (!pendingImport) return;
+    applyImport(pendingImport.data, "Replaced");
+  });
+  const mergeBtn = $("importMergeBtn");
+  if (mergeBtn) mergeBtn.addEventListener("click", () => {
+    if (!pendingImport) return;
+    const merged = mergeBackupData(backupData(),
+      pendingImport.data);
+    const problem = validateBackupData(merged);
+    if (problem) {
+      pendingImport = null;
+      confirmBox.classList.add("hidden");
+      say(problem);
+      return;
+    }
+    applyImport(merged, "Merged — both kept");
   });
   fileInput.addEventListener("change", () => {
     const file = fileInput.files && fileInput.files[0];
@@ -28990,19 +29159,34 @@ function setupBackup() {
         : "an unknown date";
       const oldCheckins = Array.isArray(env.data.checkins)
         ? env.data.checkins.length : 0;
+      const hereNow = backupData();
+      const canMerge = localWorkStands(hereNow);
+      const mergeBtnEl = $("importMergeBtn");
+      if (mergeBtnEl)
+        mergeBtnEl.classList.toggle("hidden", !canMerge);
+      $("importRestoreBtn").textContent =
+        canMerge ? "Replace all" : "Restore backup";
       $("importConfirmText").textContent =
         "This backup was made " + when + ". It holds " +
         countsInWords(backupCounts(env.data)) + ". " +
-        "Restoring replaces everything on this device with " +
-        "the backup. What is here now: " +
-        countsInWords(backupCounts(backupData())) + "." +
+        (canMerge
+          ? "Merge (keep both) combines the backup with " +
+            "what is here — journal, saved words, and " +
+            "plan progress all kept. Replace all " +
+            "overwrites this device with the backup. "
+          : "Restoring replaces everything on this " +
+            "device with the backup. ") +
+        "What is here now: " +
+        countsInWords(backupCounts(hereNow)) + "." +
         (oldCheckins
           ? " This is an older backup: its " + oldCheckins +
             (oldCheckins === 1 ? " check-in" : " check-ins") +
             " will fold into the Journal by date, nothing lost."
           : "");
       confirmBox.classList.remove("hidden");
-      say("Read the counts above, then tap Restore — or Cancel.");
+      say(canMerge
+        ? "Read the counts above, then tap Merge (keep both), Replace all — or Cancel."
+        : "Read the counts above, then tap Restore — or Cancel.");
     };
     reader.readAsText(file);
   });
@@ -29023,7 +29207,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v330";
+const OFFLINE_CACHE = "radar-reference-completion-v331";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
@@ -29627,6 +29811,7 @@ function parseDeepLink(search) {
      problems[] holds plain words for the note. */
   const q = new URLSearchParams(search || "");
   const out = { bookIdx: -1, chapter: 0, verse: 0,
+    verseEnd: 0,
     strongs: "", mode: "", invalid: false,
     any: false, problems: [], suggestion: -1,
     fromTrail: false, milestone: "", popup: "" };
@@ -29692,11 +29877,18 @@ function parseDeepLink(search) {
     } else { out.chapter = n; chParsed = true; }
   }
   if (has("verse")) {
-    const n = vRaw ? whole(vRaw) : null;
+    /* Shared range v331: verse=1-4 names a passage;
+       both ends whole numbers, clamped below. */
+    const range = vRaw.match(/^(-?\d+)\s*[-\u2013\u2014]\s*(-?\d+)$/);
+    const n = range ? whole(range[1])
+      : (vRaw ? whole(vRaw) : null);
     if (n === null) {
       out.invalid = true;
       out.problems.push("the verse could not be read");
-    } else { out.verse = n; vParsed = true; }
+    } else {
+      out.verse = n; vParsed = true;
+      if (range) out.verseEnd = whole(range[2]);
+    }
   }
   if (has("strongs")) {
     const m = sRaw.match(/^([HGhg])0*(\d{1,5})$/);
@@ -29729,6 +29921,21 @@ function parseDeepLink(search) {
       out.verse = Math.min(verses, Math.max(1, out.verse));
     }
     if (!out.verse) out.verse = 1;
+    if (out.verseEnd) {
+      if (out.verseEnd < 1 || out.verseEnd > verses) {
+        out.invalid = true;
+        out.problems.push(meta.name + " " + out.chapter +
+          " has " + verses + " verses");
+        out.verseEnd = Math.min(verses,
+          Math.max(1, out.verseEnd));
+      }
+      if (out.verseEnd < out.verse) {
+        const swap = out.verse;
+        out.verse = out.verseEnd;
+        out.verseEnd = swap;
+      }
+      if (out.verseEnd === out.verse) out.verseEnd = 0;
+    }
   } else if ((has("chapter") || has("verse")) &&
       !out.strongs && !has("book")) {
     out.invalid = true;
@@ -29918,6 +30125,25 @@ function setupDeepLinkHint() {
   setupGrownUpExit();
 }
 function deepLinkHintText(link) {
+  /* Shared arrival v331: one calm chip naming the
+     passage; the verse stands highlighted, no
+     onboarding wall in front of it. Trail visits
+     keep their own wording below. */
+  if (link.bookIdx >= 0 && !link.fromTrail) {
+    const ref = BOOKMETA[link.bookIdx].name + " " +
+      (link.chapter || 1) + ":" + (link.verse || 1) +
+      (link.verseEnd ? "\u2013" + link.verseEnd : "");
+    return "Shared passage: " + ref +
+      " \u00b7 Tap any word to dig." +
+      (link.mode
+        ? " " + MODE_LABELS[link.mode] +
+          " mode for this visit \u2014 your saved " +
+          "mode is unchanged."
+        : "") +
+      (deepLinkSessionOpen
+        ? " Everything stands open for this visit."
+        : "");
+  }
   const language = link.strongs
     ? (link.strongs.charAt(0) === "G" ? "Greek" : "Hebrew")
     : (link.bookIdx >= 0 &&
@@ -29977,7 +30203,8 @@ function applyDeepLinkBoot() {
     bookIdx = link.bookIdx;
     chapter = link.chapter || 1;
     anchorVerse = link.verse || 1;
-    highlight = { from: anchorVerse, to: anchorVerse };
+    highlight = { from: anchorVerse,
+      to: link.verseEnd || anchorVerse };
   }
   if (link.invalid) {
     deepLinkNote = "Part of that link could not be " +
@@ -30095,7 +30322,7 @@ window.addEventListener("popstate", () => {
       goTo(link.bookIdx, link.chapter || 1,
         link.verse || 1,
         { highlight: { from: link.verse || 1,
-          to: link.verse || 1 } });
+          to: link.verseEnd || link.verse || 1 } });
     }
     if (link.strongs) {
       setTimeout(() => openDeepLinkDive(link.strongs),
@@ -30648,6 +30875,13 @@ document.addEventListener("keydown", e => {
     if (!$("view-howto").classList.contains("hidden") &&
         helpReturnActive) {
       els.returnBtn.click();
+      return;
+    }
+    /* Shared arrival v331: Escape dismisses the
+       passage chip when nothing stands above it. */
+    if (deepLinkNote && !deepLinkHintDismissed) {
+      deepLinkHintDismissed = true;
+      paintDeepLinkNote();
       return;
     }
     /* Listen v329: Escape stops playback when no

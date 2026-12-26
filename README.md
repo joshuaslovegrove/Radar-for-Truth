@@ -5641,3 +5641,35 @@ via OpenBible.info are CC BY 4.0. Full list in
       narrow screens
     Download All unchanged, 217 files, about
     92 MB. Cache v330.
+
+225cq. Resilience v331
+    (Dec 26, 2026; Joshua 2:31 PM spec).
+    Points:
+    - Shared-link arrival: book, chapter,
+      verse (or a range, verse=1-4)
+      lands scrolled to the passage,
+      every verse softly highlighted,
+      one dismissible chip — Shared
+      passage, tap any word to dig;
+      Esc or the cross dismisses; no
+      onboarding wall for first-time
+      visitors
+    - Backup import: where this device
+      already holds journal notes, saved
+      words, or plan progress, Merge
+      (keep both) stands beside Replace
+      all — journal unioned with
+      duplicates counted once, seed
+      growth combined, plan portions
+      kept; invalid files refused with
+      nothing touched
+    - scripts/audit.js: one command,
+      node scripts/audit.js, checks 66
+      books, 1,189 chapters, 31,102
+      verses, the pinned bundle
+      checksum, every offline manifest
+      file present, and version match
+      across HTML, app, and service
+      worker; exit 1 on any mismatch
+    Download All unchanged, 217 files, about
+    92 MB. Cache v331.

@@ -167,7 +167,7 @@ if(q.get('mode')==='kid')document.body.classList.add('trail-focus');}}catch(e){}
         <button id="settingsListenSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Listen</strong><span id="settingsListenStatus">Normal speed</span></button>
         <button id="settingsBackupSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Backup</strong><span id="settingsBackupStatus">Never backed up</span></button>
         <button id="settingsOfflineSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Offline</strong><span id="settingsOfflineStatus">Offline: checking…</span></button>
-        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v330 · licenses</span></button>
+        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v331 · licenses</span></button>
         <button id="howtoBtn" class="settings-seed-pill settings-guide-seed" type="button"
           data-guide-context="settings" aria-haspopup="dialog"
           aria-expanded="false" aria-controls="seedPopup"
@@ -236,7 +236,8 @@ if(q.get('mode')==='kid')document.body.classList.add('trail-focus');}}catch(e){}
         <div id="importConfirm" class="hidden">
           <p id="importConfirmText" class="note"></p>
           <div class="backup-actions">
-            <button id="importRestoreBtn" class="btn primary confirm-btn" type="button">Restore backup</button>
+            <button id="importMergeBtn" class="btn primary confirm-btn hidden" type="button">Merge (keep both)</button>
+            <button id="importRestoreBtn" class="btn primary confirm-btn" type="button">Replace all</button>
             <button id="importCancelBtn" class="btn confirm-btn" type="button"
               aria-label="Cancel — keep what is here">Cancel</button>
           </div>
@@ -301,7 +302,7 @@ What happened, or what I wish for:</textarea>
       </div>
       <div id="settingsSourcesBody" class="settings-popup-body hidden">
         <p class="study-popup-intro">Where every word and source comes from.</p>
-        <p class="aa-version">Radar for Truth — v330</p>
+        <p class="aa-version">Radar for Truth — v331</p>
         <div class="study-popup-choices">
           <button id="bsbCountsChoice" class="study-popup-choice"
             type="button" aria-haspopup="dialog"
@@ -800,7 +801,10 @@ What happened, or what I wish for:</textarea>
         var q = new URLSearchParams(location.search);
         var book = (q.get("book") || "").trim();
         var chapter = parseInt(q.get("chapter") || "1", 10);
-        var verse = parseInt(q.get("verse") || "1", 10);
+        var verseRaw = (q.get("verse") || "1").trim();
+        var verse = parseInt(verseRaw, 10);
+        var verseEnd = parseInt(
+          (verseRaw.split(/[-\u2013\u2014]/)[1] || ""), 10);
         var strongs = (q.get("strongs") || "").trim().toUpperCase();
         var nt = ["Matthew","Mark","Luke","John","Acts","Romans","1 Corinthians","2 Corinthians","Galatians","Ephesians","Philippians","Colossians","1 Thessalonians","2 Thessalonians","1 Timothy","2 Timothy","Titus","Philemon","Hebrews","James","1 Peter","2 Peter","1 John","2 John","3 John","Jude","Revelation"];
         var ot = ["Genesis","Exodus","Leviticus","Numbers","Deuteronomy","Joshua","Judges","Ruth","1 Samuel","2 Samuel","1 Kings","2 Kings","1 Chronicles","2 Chronicles","Ezra","Nehemiah","Esther","Job","Psalm","Proverbs","Ecclesiastes","Song of Solomon","Isaiah","Jeremiah","Lamentations","Ezekiel","Daniel","Hosea","Joel","Amos","Obadiah","Jonah","Micah","Nahum","Habakkuk","Zephaniah","Haggai","Zechariah","Malachi"];
@@ -825,7 +829,12 @@ What happened, or what I wish for:</textarea>
             "your milestone \u2014 no scrolling up. Focus guard on for " +
             "this visit: verse, story, Listen, and word taps stay; " +
             "other roads rest. Grown-ups can hold the exit pill to lift it."
-          : "Tap any word for its " + language + " root.";
+          : canonical
+            ? "Shared passage: " + canonical + " " + chapter +
+              ":" + verse +
+              (verseEnd > verse ? "\u2013" + verseEnd : "") +
+              " \u00b7 Tap any word to dig."
+            : "Tap any word for its " + language + " root.";
         hint.classList.remove("hidden");
         hint.removeAttribute("hidden");
       } catch (e) {}
