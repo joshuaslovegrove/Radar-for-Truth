@@ -16,6 +16,7 @@
 /* Gesenius checking batch 6 v256: next 80 checked —
    62 stand (371 total), 17 corrected trims, 1 pulled
    (H7122); 5,347 unchecked labeled; next H3671. */
+/* Gesenius checking batch 7 v257: corrected trims / wrong-core pulled. */
 window.RADAR_GESENIUS_H3 = {
  "H6100": "1. man, vir, i. q. אֱנוֹשׁ, almost exclusively in poetry. Josh. 7: 14, 17, 18.—Ps. 34: 9. 2. as a distinguishing name of sex, male, mas, i. q. זָכָר Deut. 22: 5. 3. in a general sense, for man, homo; especially in opposition to God. Prov. …",
  "H6059": "to give to any one; thou shalt surely give to him from thy flock (Deut. 15:14). ‖ a necklace, an ornament for the neck (Cant. 4:9, Prov. 1:9, Judg. 8:26). ‖ found in phrases like 'sons of Anak'; …",
@@ -90,7 +91,7 @@ window.RADAR_GESENIUS_H3 = {
  "H6093": "1. Labour, toil (Gen. 3: 17, 5: 29). 2. Pain (Gen. 3: 16), specifically the pain of conception.",
  "H6094": "1. pain, suffering. Job 3:28. Ps. 16:4. 2. affliction, sorrow. Ps. 147:3. ‖ Entry cut off; feminine noun derived from עָצַב.",
  "H6097": "I. fem. of עֵץ, used collectively, wood, i. q. עֵצִים. Jer. 6:6. ‖ II. 1. counsel given or received. 2 Sam. 16:20. 2. purpose, design, plan. Is. 19:3. 3. wisdom, reflection, consilium. Is. 11:2.",
- "H6098": "I. fem. of עֵץ, used collectively, wood, i. q. עֵצִים. Jer. 6:6. ‖ II. 1. counsel given or received. 2 Sam. 16:20. 2. purpose, design, plan. Is. 19:3. 3. wisdom, reflection, consilium. Is. 11:2.",
+ "H6098": "II. 1. counsel given or received. 2 Sam. 16:20. 2. purpose, design, plan. Is. 19:3. 3. wisdom, reflection, consilium. Is. 11:2.",
  "H6096": "the chine, spine, back-bone. Lev. 3:9.",
  "H6095": "to shut or close (the eyes.) Once Prov. 16:30.",
  "H6099": "1. strong, mighty. Num. 14:12. 2. numerous. Joel 1:6. Ps. 35:18. 3. the strong ones, claws. Ps. 10:10.",
@@ -243,7 +244,6 @@ window.RADAR_GESENIUS_H3 = {
  "H6307": "a plain, a field. Found only in the phrase פַּדַּן-אֲרָם the plain of Syria, i. e. Mesopotamia. Gen. 31: 18. 23: 2 ff. Once simply פַּדָּן in Hos. 12: 13.",
  "H6308": "According to the usual reading, i. q. פָּדָה to deliver. Once Job 33: 24. Some MSS. however, read פְּרָעֵהוּ, which gives good sense.",
  "H6309": "fat, grease. Lev. 1: 8, 12. 8: 20.",
- "H6311": "1. the mouth (Num. 12: 8, Josh. 9: 2). 2. an aperture, opening (sack, well, garment). 3. an edge, as of a sword (Judg. 3: 16). 4. an edge, border, or shore (Ps. 133: 2, Job 30: 18, Prov. 8: 29). 5. a part or portion (Deut. 21: 17, 2 K. …",
  "H6313": "1. to be cold, to lose one's animal warmth (Gen. 45:26). 2. to relax, to be wearied, to be inactive (Ps. 77:3, Hab. 1:4). Niph. to be weak, feeble (Ps. 38:9).",
  "H6314": "rest, relaxation (Lam. 2:18).",
  "H6315": "i. q. נָפַח to blow (Cant. 2:17, 4:6). Hiph. 1. to blow through or upon (Cant. 4:16). 2. to kindle a fire (Ezek. 21:36). 3. metaphorically to breathe out, utter (Prov. 6:19, 12:17). 4. to snort, to hasten (Hab. 2:3). 5. …",
@@ -977,7 +977,7 @@ window.RADAR_GESENIUS_H3 = {
  "H7337": "to be wide, broad, large; e. g. spoken of the heart, to be enlarged. Is. 60: 5. Hiph. to enlarge. Is. 57: 8. Ps. 4: 2.",
  "H7342": "m. verbal adj. from רָחַב, wide, broad, large; spoken e. g. of a country, Ex. 3: 8.",
  "H7343": "m. verbal adj. from רָחַב, wide, broad, large; spoken e. g. of a country, Ex. 3: 8.",
- "H7341": "A broad place. Job 36: 16. ‖ 1. Breadth. Gen. 6: 15; Ezek. 40: 6 ff. 2. Joined with לֵב, largeness of understanding, comprehensive understanding. 1 K. 5: 9 [4: 29].",
+ "H7341": "1. Breadth. Gen. 6: 15; Ezek. 40: 6 ff. 2. Joined with לֵב, largeness of understanding, comprehensive understanding. 1 K. 5: 9 [4: 29].",
  "H7344": "1. Proper name of a well. Gen. 26: 22. 2. רְחֹבוֹת עִיר (streets of the city), an Assyrian city. Gen. 10: 11. 3. רְחֹבוֹת הַנָּהָר Gen. 36: 37, a city on the Euphrates.",
  "H7346": "Rehoboam (enlargement of the people), the son of Solomon and first king of the two tribes of Benjamin and Judah. 1 K. 11: 43.",
  "H7349": "Merciful, compassionate, spoken only of God. Deut. 4: 31; Ps. 86: 15.",
@@ -1083,7 +1083,6 @@ window.RADAR_GESENIUS_H3 = {
  "H7486": "Proper name of a city and country in Lower Egypt. Gen. 47: 11; Ex. 1: 11. Identified with Heroopolis, part of the land of Goshen.",
  "H7487": "To be flourishing, spoken of a person. Dan. 4: 1. [4: 4.]",
  "H7488": "1. green; spoken of trees in full growth, Deut. 12: 2. 2 K. 16: 4. The verdant tree is employed as an emblem of prosperity, Ps. 37: 35. 2. fresh, spoken of oil. Ps. 92: 11.",
- "H7489": "To break in pieces. Dan. 2: 40. ‖ 1. to break or dash in pieces. Jer. 15: 12. Ps. 2: 9. Job 34: 24. 2. intrans. to be broken in pieces. Jer. 11: 16. 3. intrans. to be terrified. Is. 8: 9.",
  "H7491": "To drop, distil. Prov. 3: 20. Ps. 65: 12, 13. Hiph. to let drop, spoken of heaven; Is. 45: 8.",
  "H7492": "i. q. רָעַע and רָצַץ to break or dash in pieces. Ex. 15: 6. Metaphorically to oppress, vex, (a people,) Judg. 10: 8.",
  "H7494": "1. a shaking; e.g. of a spear (Job 41:21), particularly an earthquake (1 K. 19:11, Am. 1:1, Zech. 15:5). 2. tumult, noise; e.g. of a chariot (Nah. 3:2), battle (Is. 9:4, Jer. 10:22), a snorting horse (Job 39:24). 3. a trembling (Ezek. …",
@@ -1352,7 +1351,7 @@ window.RADAR_GESENIUS_H3 = {
  "H7884": "Name of a river on the borders of the tribe of Asher, possibly the Belus. Josh. 19:26.",
  "H7885": "1. i.q. שׁוֹט a whip, scourge. Is. 28:15 Keth. 2. An oar, i. q. מָשׁוֹט. Is. 33:21.",
  "H7886": "Shiloh, found in Gen. 49:10 in the phrase עַד כִּי יָבֹא שִׁילֹה. Various readings exist including שִׁילֹה and שִׁלֹה.",
- "H7892": "to sing. Rarely שׁוּר (1 Sam. 18: 6 Keth.). Used with an accusative of the words sung (Ps. 7: 1) or the thing celebrated (Ps. 21: 14). Also used with לְ to praise or celebrate a person. ‖ a song. (Judg. 5: 12. Ps. …",
+ "H7892": "a song. (Judg. 5: 12. Ps. …",
  "H7895": "king of Egypt, in the time of Jeroboam. 1 K. 11: 40. 14: 25. 2 Chr. 12: 5.",
  "H7897": "to lay, put, set, place; synonymous with שׂוּם. Includes: 1. to lay, put, set, place (e.g. snares, Ps. 140:6); to arrange an army (Ps. 3:7); to appoint (1 K. 11:34); to lay fear on any one (Ps. 9:21); to pay attention (1 Sam. 4:20); …",
  "H7899": "a thorn. Num. 33:55.",
@@ -1363,7 +1362,7 @@ window.RADAR_GESENIUS_H3 = {
  "H7907": "i. q. מַשְׂכִּית thought, understanding, heart, (from Chald. סְכָא to regard, consider.) Job 38:36.",
  "H7908": "1. the loss of children. Is. 47: 8, 9. 2. a forsaking, abandoning. Ps. 35: 12. Also, robbed of children or young, spoken e. g. of a she-bear. 2 Sam. 17: 8; Hos. 13: 8; Cant. 4: 2; 6: 6.",
  "H7909": "1. the loss of children. Is. 47: 8, 9. 2. a forsaking, abandoning. Ps. 35: 12. Also, robbed of children or young, spoken e. g. of a she-bear. 2 Sam. 17: 8; Hos. 13: 8; Cant. 4: 2; 6: 6.",
- "H7911": "To find. ‖ Forgetting, forgetful. Is. 65: 11. Plur. const. שְׁכֵחֵי Ps. 9: 18. ‖ To forget. Is. 49: 14; Prov. 2: 17; Gen. 40: 23; Ps. 9: 13. Niph. to be forgotten. Gen. 41: 30; Ps. 31: 13. Pi. and Hiph. to cause to forget. Jer. 23: 27. …",
+ "H7911": "To forget. Is. 49: 14; Prov. 2: 17; Gen. 40: 23; Ps. 9: 13. Niph. to be forgotten. Gen. 41: 30; Ps. 31: 13. Pi. and Hiph. to cause to forget. Jer. 23: 27. …",
  "H7914": "A sight, picture. References: Is. 2:16 ('all pleasant sights'). It appears to be a general expression embracing preceding particulars. Targ.: costly palaces.",
  "H7915": "a sharp instrument, a dart, liter. a thorn, goad. Job 40:31. [41:7.] ‖ A knife. Reference: Prov. 23:2. (Related to Chald. and Arab. forms).",
  "H7916": "A hireling, a day-labourer. References: Ex. 22:14; Lev. 19:13; Is. 16:14 ('as the years of an hireling', i.e., exact time).",
