@@ -1,3 +1,4 @@
+/* v333 doc sync + storage resilience: Guide copy current, safe writes with Export fallback, prompt exact-tier offline check. */
 /* v332 engagement: recall, Quiet Read, image card, Read with someone. */
 /* v330 final polish: range selection, note dots, offline tiers, typography. */
 /* v329 Listen upgrades: heading context, pronunciation, verse stepping, repeat, wake lock, portion play, sleep timer. */
@@ -775,7 +776,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v332";
+const CACHE = "radar-reference-completion-v333";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest

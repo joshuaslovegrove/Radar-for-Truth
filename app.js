@@ -1,3 +1,4 @@
+/* Doc sync + storage resilience v333 (Joshua Dec 26, 2026 2:52 PM Gemini audit spec): Guide copy synced to current depth pill, one-row footer, Core ~11 MB / Full ~92 MB tiers; every localStorage write through safeLocalSet catching quota/private-mode refusal, calm notice with direct Export (.json) carrying the unsaved words; offline cache check one keys() pass resolving promptly to exact tier. No new UI clutter. BSB untouched. Cache v333. */
 /* Engagement v332 (Joshua Dec 26, 2026 2:42 PM Gemini audit spec): gentle Tap-to-Peek verse recall (Hide some/most/all, tap a blank to reveal the exact BSB word, zero scores/timers/streaks) from the verse pill and the Word Panel pinned verse; 3-Minute Quiet Read atop Study (next plan portion opening or a curated Gospel/Psalms passage, Radar selection exact BSB, dig one traced word, reflect into Journal, no streak/guilt); Save image card in the Word Panel share menu (client-side canvas PNG, exact BSB verse + reference, traced lemma/transliteration where traced, Radar for Truth Exact BSB footer, theme-aware, native share or download); Read with someone toggle in Topics and Guided Trails (larger exact BSB text, two labeled Radar discussion prompts). BSB untouched. Cache v332. */
 /* Resilience v331 (Joshua Dec 26, 2026 2:31 PM spec): shared-link verse arrival — range links (verse=1-4) highlight every verse, one dismissible Shared passage chip, Esc dismisses, no onboarding wall; backup import Merge (keep both) beside Replace all, journal/seeds/plans combined without deleting local work, invalid files refused untouched; scripts/audit.js one-command pre-release integrity audit. BSB untouched. Cache v331. */
 /* Final polish v330 (Joshua Dec 26, 2026 2:28 PM spec): multi-verse range selection Copy/Listen/Note exact BSB; personal note margin dots + journal auto-tag chips; two-tier offline Core (~11 MB) / Full Reference (~92 MB) with cache-integrity status; print-grade 65ch measure and poetry hanging indents. Cache v330. */
@@ -3282,6 +3283,32 @@ function ensureWordIndex() {
 }
 
 /* ---------- state ---------- */
+/* Storage resilience v333: every write goes
+   through safeLocalSet. Quota or private-mode
+   refusal never throws into a save road and
+   never stays silent: the value is held in
+   pendingFailedWrites so the notice's direct
+   Export (.json) carries the unsaved words,
+   and a calm non-blocking notice stands. */
+const pendingFailedWrites = {};
+function safeLocalSet(key, value, quiet) {
+  try {
+    localStorage.setItem(key, value);
+    delete pendingFailedWrites[key];
+    return true;
+  } catch (e) {
+    pendingFailedWrites[key] = value;
+    if (!quiet && typeof showStorageFailure === "function") {
+      showStorageFailure();
+    }
+    return false;
+  }
+}
+function safeLocalRemove(key) {
+  try { localStorage.removeItem(key); return true; }
+  catch (e) { return false; }
+}
+
 /* Quiet reliability v86: count real activity since the
    last .json backup — new or grown journal entries,
    plan check-marks added, Foundation answers added —
@@ -3298,10 +3325,8 @@ function unbackedCount() {
   } catch (e) { return 0; }
 }
 function setUnbacked(n) {
-  try {
-    localStorage.setItem("radar.unbackedChanges",
-      JSON.stringify(Math.max(0, Math.floor(n))));
-  } catch (e) {}
+  safeLocalSet("radar.unbackedChanges",
+    JSON.stringify(Math.max(0, Math.floor(n))), true);
   if (typeof paintBackupReminder === "function") {
     paintBackupReminder();
   }
@@ -3524,10 +3549,8 @@ function paintBackupNudge() {
     !box.classList.contains("hidden"));
 }
 function noteWordSaved() {
-  try {
-    localStorage.setItem("radar.savedNotesWords",
-      JSON.stringify(savedNoteWordCount() + 1));
-  } catch (e) {}
+  safeLocalSet("radar.savedNotesWords",
+    JSON.stringify(savedNoteWordCount() + 1), true);
   paintBackupNudge();
   if (typeof maybeShowFirstBackupPrompt === "function") {
     maybeShowFirstBackupPrompt("save",
@@ -3755,9 +3778,9 @@ function storageFailText() {
   return "Could not save on this device — it " +
     "refused to keep the words (it may be full or blocked). " +
     "Your words stay in the box; nothing was marked " +
-    "saved. Export a .json backup in Settings " +
-    "→ Backup, or free some space, then " +
-    "tap Save again.";
+    "saved. Tap Export (.json) below to keep a " +
+    "copy that carries these words, or free " +
+    "some space, then tap Save again.";
 }
 function showStorageFailure() {
   if (storageFailureDismissed) return;
@@ -3770,6 +3793,15 @@ function showStorageFailure() {
       box.setAttribute("role", "alert");
       const text = document.createElement("span");
       text.textContent = storageFailText();
+      const exp = document.createElement("button");
+      exp.type = "button";
+      exp.className = "btn primary storage-failure-export";
+      exp.textContent = "Export (.json)";
+      exp.addEventListener("click", () => {
+        const target = document.getElementById(
+          "exportBackupBtn");
+        if (target) target.click();
+      });
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "btn storage-failure-dismiss";
@@ -3780,7 +3812,7 @@ function showStorageFailure() {
         storageFailureDismissed = true;
         box.classList.add("hidden");
       });
-      box.append(text, btn);
+      box.append(text, exp, btn);
       document.body.appendChild(box);
     }
     box.classList.remove("hidden");
@@ -3804,10 +3836,8 @@ const store = {
         : k === "plans" ? planGrowth(oldV, v)
         : foundationsGrowth(oldV, v);
     }
-    try {
-      localStorage.setItem("radar." + k, JSON.stringify(v));
-    } catch (e) {
-      showStorageFailure();
+    if (!safeLocalSet("radar." + k,
+        JSON.stringify(v))) {
       return false;
     }
     storageFailureDismissed = false;
@@ -26286,8 +26316,9 @@ function keepDamagedJournalCopy() {
     const already = keptDamagedKeys().some(k =>
       localStorage.getItem(k) === raw);
     if (!already) {
-      localStorage.setItem(
-        "radar.journalDamaged" + Date.now(), JSON.stringify(raw));
+      if (!safeLocalSet(
+        "radar.journalDamaged" + Date.now(),
+        JSON.stringify(raw), true)) return false;
     }
     return true;
   } catch (e) { return false; }
@@ -26461,7 +26492,7 @@ function renderJournal() {
         return;
       }
       keptDamagedKeys().forEach(k => {
-        try { localStorage.removeItem(k); } catch (e) {}
+        safeLocalRemove(k);
       });
       renderJournal();
     });
@@ -26933,7 +26964,7 @@ function migrateCheckinsToJournal() {
   const checkins = store.get("checkins", null);
   if (checkins === null) return null;
   if (Array.isArray(checkins) && !checkins.length) {
-    try { localStorage.removeItem("radar.checkins"); } catch (e) {}
+    safeLocalRemove("radar.checkins");
     return null;
   }
   if (!Array.isArray(checkins)) return null; /* unknown shape: keep both */
@@ -26998,7 +27029,7 @@ function migrateCheckinsToJournal() {
   const verified = Object.keys(wanted).every(t => segmentCount(t) >= wanted[t]);
   if (!verified) return null; /* keep both systems untouched */
   saveJournal(merged);
-  try { localStorage.removeItem("radar.checkins"); } catch (e) {}
+  safeLocalRemove("radar.checkins");
   const receipt = {
     at: new Date().toISOString(),
     checkinsMoved: checkins.length,
@@ -28626,6 +28657,15 @@ function backupData() {
     try { data[k.slice(6)] = JSON.parse(raw); }
     catch (e) { data[k.slice(6)] = raw; }
   }
+  /* v333: unsaved words ride the export — a
+     refused write is held in memory and folded
+     in here so Export never drops typed work. */
+  Object.keys(pendingFailedWrites).forEach(k => {
+    if (k.indexOf("radar.") !== 0) return;
+    const raw = pendingFailedWrites[k];
+    try { data[k.slice(6)] = JSON.parse(raw); }
+    catch (e) { data[k.slice(6)] = raw; }
+  });
   return data;
 }
 function backupEnvelope() {
@@ -29441,8 +29481,7 @@ function resetUnbacked() {
   retireFirstBackupPrompt();
   store.set("backupReminderDismissedAt", 0);
   store.set("backupNudgeDismissedAt", 0);
-  try { localStorage.setItem("radar.savedNotesWords", "0"); }
-  catch (e) {}
+  safeLocalSet("radar.savedNotesWords", "0", true);
   setUnbacked(0);
   paintBackupReminder();
   paintBackupNudge();
@@ -29601,9 +29640,14 @@ function setupBackup() {
       }
     }
     try {
-      Object.keys(snapshot).forEach(k => localStorage.removeItem(k));
+      Object.keys(snapshot).forEach(k => {
+        if (!safeLocalRemove(k)) throw new Error("storage refused");
+      });
       Object.keys(data).forEach(k => {
-        localStorage.setItem("radar." + k, JSON.stringify(data[k]));
+        if (!safeLocalSet("radar." + k,
+            JSON.stringify(data[k]), true)) {
+          throw new Error("storage refused");
+        }
       });
     } catch (e) {
       let rolledBack = true;
@@ -29613,9 +29657,12 @@ function setupBackup() {
           const k = localStorage.key(i);
           if (k && k.indexOf("radar.") === 0) now.push(k);
         }
-        now.forEach(k => localStorage.removeItem(k));
-        Object.keys(snapshot).forEach(k =>
-          localStorage.setItem(k, snapshot[k]));
+        now.forEach(k => safeLocalRemove(k));
+        Object.keys(snapshot).forEach(k => {
+          if (!safeLocalSet(k, snapshot[k], true)) {
+            throw new Error("storage refused");
+          }
+        });
       } catch (e2) { rolledBack = false; }
       pendingImport = null;
       confirmBox.classList.add("hidden");
@@ -29743,7 +29790,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v332";
+const OFFLINE_CACHE = "radar-reference-completion-v333";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
@@ -29823,14 +29870,22 @@ function offlineCoreFileList() {
   BOOKMETA.forEach(b => files.push("data/books/" + b.slug + ".js"));
   return files;
 }
+let offlineCoreKeptLast = null;
 function offlineStatusText(kept, total, downloaded,
     inApk, kid) {
   if (inApk) {
     return "Offline: ready \u2713 — built into this app";
   }
   if (kept >= total) {
-    return "Offline: ready \u2713 — kept for now (" +
-      total + " files)";
+    return "Full Reference Library ready \u2713 — " +
+      "kept for now (" + total + " files)";
+  }
+  if (offlineCoreKeptLast !== null &&
+      offlineCoreKeptLast >=
+        offlineCoreFileList().length) {
+    return "Core Bible & Guided ready \u2713 — " +
+      "kept for now (" + kept + " of " + total +
+      " files; Reference shelves not all kept)";
   }
   if (downloaded) {
     return kid
@@ -29855,7 +29910,14 @@ function offlineShortText() {
   if (!("caches" in window)) return "Offline: not available here";
   if (offlineKeptLast === null) return "Offline: checking\u2026";
   const total = offlineFileList().length;
-  if (offlineKeptLast >= total) return "Offline: ready \u2713";
+  if (offlineKeptLast >= total) {
+    return "Full Reference Library ready \u2713";
+  }
+  if (offlineCoreKeptLast !== null &&
+      offlineCoreKeptLast >=
+        offlineCoreFileList().length) {
+    return "Core Bible & Guided ready \u2713";
+  }
   if (store.get("offlineDownloadedAt", "")) return "Offline: re-download needed";
   if (offlineKeptLast > 0) return "Offline: partly kept";
   return "Offline: not kept yet";
@@ -29974,17 +30036,46 @@ function setupDownloadAll() {
       { year: "numeric", month: "long", day: "numeric" });
   }
   async function keptCount() {
+    /* v333: one keys() pass counts both tiers —
+       resolves promptly instead of 217 sequential
+       match() calls lingering on checking. */
     if (!("caches" in window)) return 0;
-    let kept = 0;
     try {
       const cache = await caches.open(OFFLINE_CACHE);
-      for (const f of files) {
+      const keys = await Promise.race([
+        cache.keys(),
+        new Promise((_, reject) =>
+          setTimeout(() => reject(new Error("slow")),
+            1800))
+      ]);
+      const have = new Set(keys.map(req => {
         try {
-          if (await cache.match(f, { ignoreSearch: true })) kept++;
-        } catch (e) {}
-      }
-    } catch (e) { return 0; }
-    return kept;
+          return decodeURIComponent(
+            new URL(req.url).pathname)
+            .replace(/^.*Radar-for-Truth\//, "")
+            .replace(/^\//, "");
+        } catch (e) { return ""; }
+      }));
+      offlineCoreKeptLast = offlineCoreFileList()
+        .filter(f => have.has(f)).length;
+      return files.filter(f => have.has(f)).length;
+    } catch (e) {
+      /* Honest fallback: sequential count, still
+         exact, only if keys() refused or stalled. */
+      try {
+        const cache = await caches.open(OFFLINE_CACHE);
+        const hits = await Promise.all(files.map(f =>
+          cache.match(f, { ignoreSearch: true })
+            .then(h => !!h).catch(() => false)));
+        const coreHits = await Promise.all(
+          offlineCoreFileList().map(f =>
+            cache.match(f, { ignoreSearch: true })
+              .then(h => !!h).catch(() => false)));
+        offlineCoreKeptLast =
+          coreHits.filter(Boolean).length;
+        return hits.filter(Boolean).length;
+      } catch (e2) { return 0; }
+    }
   }
   /* Quiet reliability v86: one quiet line, true to the
      cache — all 66 books only when every book file is
@@ -30155,6 +30246,10 @@ function setupDownloadAll() {
     }
   });
   paint();
+  if (navigator.serviceWorker) {
+    navigator.serviceWorker.addEventListener(
+      "controllerchange", () => paint());
+  }
   /* Two-tier offline v330: Core keeps Bible + Guided
      (~11 MB); Full keeps every Reference shelf
      (~92 MB). Startup integrity: paint() counts what

@@ -167,7 +167,7 @@ if(q.get('mode')==='kid')document.body.classList.add('trail-focus');}}catch(e){}
         <button id="settingsListenSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Listen</strong><span id="settingsListenStatus">Normal speed</span></button>
         <button id="settingsBackupSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Backup</strong><span id="settingsBackupStatus">Never backed up</span></button>
         <button id="settingsOfflineSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Offline</strong><span id="settingsOfflineStatus">Offline: checking…</span></button>
-        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v332 · licenses</span></button>
+        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v333 · licenses</span></button>
         <button id="howtoBtn" class="settings-seed-pill settings-guide-seed" type="button"
           data-guide-context="settings" aria-haspopup="dialog"
           aria-expanded="false" aria-controls="seedPopup"
@@ -302,7 +302,7 @@ What happened, or what I wish for:</textarea>
       </div>
       <div id="settingsSourcesBody" class="settings-popup-body hidden">
         <p class="study-popup-intro">Where every word and source comes from.</p>
-        <p class="aa-version">Radar for Truth — v332</p>
+        <p class="aa-version">Radar for Truth — v333</p>
         <div class="study-popup-choices">
           <button id="bsbCountsChoice" class="study-popup-choice"
             type="button" aria-haspopup="dialog"
@@ -1601,12 +1601,13 @@ What happened, or what I wish for:</textarea>
           Once learned, each <strong>?</strong> can retire on
           its own; Settings or the Guide can bring them back.</p>
         <h4 class="guide-minihead">Stepping word to word</h4>
-        <p class="note">Word stepping stands in the pinned
-          footer — <strong>Prev · Compare · Next</strong>,
-          hollow pills in one centered row under
-          <strong>Save · Share · Copy Link</strong>.
-          Or tap any word in the pinned verse to dig it
-          straight away.</p>
+        <p class="note">Word stepping stands in the one
+          pinned footer row —
+          <strong>← Prev · Save · ••• · Next →</strong>.
+          <strong>Share</strong>, <strong>Copy Link</strong>,
+          and <strong>Compare</strong> stand inside the
+          <strong>•••</strong> menu. Or tap any word in
+          the pinned verse to dig it straight away.</p>
         <p class="note"><strong>▶ Listen</strong> stands as a
           pill inside the Plain sense box and reads the
           pinned verse's chapter aloud from that verse.
@@ -1623,11 +1624,12 @@ What happened, or what I wish for:</textarea>
           Root popup, holds the dictionary entries and
           commentary open in one scroll there; collapse
           returns them behind their pills.</p>
-        <p class="note">Depth — Kid, Guided, Reference — can be
-          chosen in <strong>Settings</strong> or by starting a
-          guided walk in the Guide; Guided and Reference also
-          stand as a small switch in the panel header, while Kid
-          stays in Settings and the Guide.</p>
+        <p class="note">Depth stands as one quiet pill in
+          the panel header — <strong>Guided ▾</strong> (or
+          Kid ▾, Reference ▾). Tap it to choose
+          <strong>Kid · Guided · Reference</strong>. Depth
+          can also be chosen in <strong>Settings</strong>
+          or by starting a guided walk in the Guide.</p>
         <h4 class="guide-minihead">Getting back</h4>
         <p class="note">A long pinned verse rests at two lines —
           tap <strong>More</strong> to open it whole. The path
@@ -1777,16 +1779,24 @@ What happened, or what I wish for:</textarea>
       </details>
       <details class="faq-details">
         <summary id="guide-offline">How big is the download? Does it work offline?</summary>
-        <p class="note">After Download All, the whole app is kept
-          on this device for offline reading — about 92 MB (most of it Reference-mode word-study files; best on Wi-Fi), kept
-          for now rather than permanent. Before that download,
-          chapters are kept as you read them; offline is proven
-          by the Offline status line in Settings, not assumed.</p>
+        <p class="note">Two honest sizes stand in
+          <strong>Settings → Offline</strong>:
+          <strong>Core Bible &amp; Guided (about 11 MB)</strong>
+          keeps all 66 books, Kid stories, and Guided study;
+          <strong>Full Reference Library (about 92 MB)</strong>
+          keeps every Reference shelf too (best on Wi-Fi).
+          Kept for now rather than permanent. Before either
+          download, chapters are kept as you read them;
+          offline is proven by the Offline status line in
+          Settings, not assumed.</p>
         <details class="honesty-fold"><summary>Learn more</summary>
-        <p class="note">The reader itself is small; chapters are kept
-          as you read. <strong>Download All for Offline</strong>
-          in Settings keeps the whole app for now — about 92 MB,
-          best on Wi-Fi — so everything works with no connection.
+          <p class="note">The reader itself is small; chapters are kept
+          as you read. <strong>Core Bible &amp; Guided
+          (about 11 MB)</strong> in Settings keeps the Bible
+          and Guided study for now;
+          <strong>Full Reference Library (about 92 MB)</strong>
+          keeps the whole app, best on Wi-Fi, so everything
+          works with no connection.
           Kept is not permanent: browsers (Safari especially) may
           clear kept files if space runs low or Radar sits
           unopened for weeks, so re-download before travel.

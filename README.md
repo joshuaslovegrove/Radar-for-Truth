@@ -5709,3 +5709,20 @@ via OpenBible.info are CC BY 4.0. Full list in
       prompt, not Scripture
     Download All unchanged, 217 files, about
     92 MB. Cache v332.
+
+225cs. Doc sync + storage v333
+    (Dec 26, 2026; Joshua 2:52 PM
+    Gemini audit spec).
+    Points:
+    - Guide synced: Guided depth pill,
+      one-row footer, Core about 11 MB /
+      Full about 92 MB
+    - Every localStorage write through
+      safeLocalSet; quota/private refusal
+      shows calm notice, Export (.json)
+      carries the unsaved words
+    - Offline check one keys() pass,
+      exact tier named promptly,
+      re-checks after service-worker update
+    Download All unchanged, 217 files, about
+    92 MB. Cache v333.
