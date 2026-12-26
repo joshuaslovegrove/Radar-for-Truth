@@ -5776,3 +5776,20 @@ via OpenBible.info are CC BY 4.0. Full list in
       README current sections fixed.
     - Historical changelog entries keep
       their shipped wording.
+225cv. Manifest tier-label v336
+    (Dec 26, 2026; Joshua 4:02 PM,
+    Meta fetched-copy discrepancy).
+    Points:
+    - Index meta descriptions already
+      carried tier + size in v335; the
+      fetched bare line was pre-v335
+      cache.
+    - One real miss found: manifest.json
+      description still said bare
+      "works offline after Download All".
+    - Now carries Core Bible & Guided
+      (about 11 MB) or Full Reference
+      Library (about 92 MB), like every
+      other user-visible surface.
+    - Verifier pins manifest.json so the
+      miss cannot return silently.
