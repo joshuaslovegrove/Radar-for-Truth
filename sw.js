@@ -1,3 +1,4 @@
+/* v311 Guide popup process: every Guide pill (Read, Settings, Study, Search, Journal) opens popup in place, process points, choices in order, Open full Guide last. Download All 217 files, about 92 MB. */
 /* v310 Overview Culture pill: Setting Author Culture Watch Keywords pills, Culture review popup points sources labeled; 62 chapter culture notes + 1,127 book-level labeled. Download All 217 files, about 92 MB. */
 /* v309 Natural-process popup standard: Branch, verse pill, Root/Lemma, Fruit, untraced, Doctrine, Garden, Guide, Search, chapter note, trail finish, Journal chips in reader process order. Download All 217 files, about 92 MB. */
 /* v308 Quick reference steps: numbered natural process 1 Pills and Points, 2 Listen & Search, 3 Opening a word, 4 Root, 5 Related verses, 6 Save & note, 7 Study & Settings. Download All 217 files, about 92 MB. */
@@ -761,7 +762,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v310";
+const CACHE = "radar-reference-completion-v311";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest

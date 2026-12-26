@@ -1,3 +1,4 @@
+/* Guide popup process v311 (Joshua screenshot Dec 26, 2026 ~2:54 AM: Guide here doesn't give popup): every Guide pill — Read, Settings, Study, Search, Journal — opens a centered popup in place, process points best first, choice pills in natural order, one nested level, Open full Guide last; Close returns exact to the pill. Cache v311. */
 /* Overview Culture pill v310 (Joshua Dec 26, 2026 ~2:45-2:46 AM): Setting, Author, Culture, Watch, Keywords pills in process order, one points panel; Culture opens review popup, points with sources labeled by scope. Culture audit: 62 hand chapter notes, 1,127 chapters book-level background labeled, all 66 books carry a culture line. Cache v310. */
 /* Natural-process popup standard v309 (Joshua Dec 26, 2026: reorder as a natural process, like steps — R1-R12 audit): Branch See it, Thread forward, Echoes & related, OT-NT, Treasury, Commentary, credit/CLEAR, See every verse; verse pill Listen, Word-by-word, Bookmark, Note, Copy, Copy roots, Copy Link, Share; Root/Lemma senses, Strong's, lexicon, Easton, Smith, ISBE, ancient, Root picture; Fruit tags after note/actions; untraced and Doctrine check-in last roads; Garden Seed to Fruiting; Guide seeds/chips/headings/keyboard/Reading; Search scope; chapter Save before Export; trail finish; Journal chips. Scripture/source text untouched. Cache v309. */
 /* Quick reference steps v308 (Joshua screenshot Dec 26, 2026 ~2:22 AM: reorder as a natural process, like steps): 1 Pills and Points, 2 Listen & Search, 3 Opening a word, 4 Root, 5 Related verses, 6 Save & note, 7 Study & Settings. Find/hear first, then dig, save, and keep growing. Cache v308. */
@@ -5878,19 +5879,166 @@ function openHelp() {
   helpReturnActive = true;
   setReturn(label, back);
 }
+/* Guide popup process v311 (Joshua screenshot
+   Dec 26, 2026 ~2:54 AM, Search: "Guide here
+   doesn't give popup"): audit found every Guide
+   pill — Read top bar, Settings seed, Study /
+   Search / Journal tab pills — jumped straight
+   to the full Guide view. Now each pill breaks
+   open in place: process points, best first,
+   one idea per bullet; choice pills in natural
+   order, one nested level only; Open full Guide
+   stands last. Close, swipe, backdrop, or Escape
+   returns exact to the pill — the tab underneath
+   never moves. Mid-walk and Trail focus keep
+   their old roads. */
+const GUIDE_POPUPS = {
+  read: {
+    title: "Guide — Read",
+    points: [
+      "Tap any word: its root opens, verse pinned.",
+      "Listen: the chapter reads aloud, verse follows.",
+      "Overview pills: Setting, Author, Culture, Watch, Keywords.",
+      "Place pill: jump to any book and chapter.",
+      "Prev / Next: chapter to chapter, in order."
+    ],
+    choices: ["chunk:1", "chunk:3", "walks", "full"]
+  },
+  search: {
+    title: "Guide — how search works",
+    points: [
+      "Type: a word, phrase, reference, or Strong's number like H2617.",
+      "Tap Search — or tap an example pill.",
+      "Filter: All, this book, Old, New.",
+      "Tap a result: the verse opens in Read.",
+      "Hinge words: 20 words doctrine hangs on."
+    ],
+    choices: ["chunk:2", "hinge", "walks", "full"]
+  },
+  study: {
+    title: "Guide — how Study works",
+    points: [
+      "Start: one next step stands first.",
+      "Seeds: Trails, Doctrine, Topics & Foundations, Plans.",
+      "Tap a seed: choices open in a popup.",
+      "Garden: saved words grow — Seed, Sprout, Rooted, Fruiting.",
+      "Nothing withers on a break."
+    ],
+    choices: ["chunk:7", "faq:guide-untraced", "walks", "full"]
+  },
+  journal: {
+    title: "Guide — how the Journal works",
+    points: [
+      "Write: one line is enough.",
+      "@verse: type it and it becomes a link.",
+      "Speak: dictate instead of typing, where supported.",
+      "Save: word and note save together.",
+      "Filter: Today, Yesterday, Book, Words, Check-ins."
+    ],
+    choices: ["chunk:6", "faq:guide-backup", "walks", "full"]
+  },
+  settings: {
+    title: "Guide — Settings",
+    points: [
+      "Switches first: Easy reading, marks, prompts.",
+      "Seeds next: Reading, Listen, Backup, Offline, Sources, Guide.",
+      "Tap a seed: choices open in a popup.",
+      "Close returns exact — nothing moves underneath."
+    ],
+    choices: ["chunk:1", "chunk:7", "walks", "full"]
+  }
+};
+function guideChunkChoice(list, num) {
+  const chunk = [...document.querySelectorAll(".guide-chunk")]
+    .find(c => {
+      const h = c.querySelector("h4");
+      return h && h.textContent.trim()
+        .startsWith(num + " \u00b7");
+    });
+  if (!chunk) return;
+  const label = chunk.querySelector("h4").textContent.trim();
+  list.appendChild(studyPopupChoice(label, null,
+    "Quick reference step " + num + " of 7",
+    btn => openSeedPopup(btn,
+      guideAnswerBody(chunk, false), label, null,
+      { nested: true }),
+    false, { preview: true }));
+}
+function guideFaqChoice(list, id) {
+  const target = document.getElementById(id);
+  const details = target ? target.closest(".faq-details") : null;
+  if (!details) return;
+  const label = target.textContent.trim();
+  list.appendChild(studyPopupChoice(label, null,
+    "Guide answer",
+    btn => openGuideAnswer(btn, details, true),
+    false, { preview: true }));
+}
+function openGuidePopup(btn, context) {
+  if (trailFocus) return;
+  if (walk) { exitWalk(); return; }
+  const def = GUIDE_POPUPS[context] || GUIDE_POPUPS.read;
+  const body = document.createElement("div");
+  body.className = "guide-popup-body guide-context-body";
+  body.appendChild(makeBulletList(def.points));
+  const list = document.createElement("div");
+  list.className = "study-popup-choices guide-choices";
+  list.setAttribute("role", "group");
+  list.setAttribute("aria-label", def.title + " choices");
+  def.choices.forEach(choice => {
+    if (choice.startsWith("chunk:")) {
+      guideChunkChoice(list, choice.slice(6));
+    } else if (choice.startsWith("faq:")) {
+      guideFaqChoice(list, choice.slice(4));
+    } else if (choice === "hinge") {
+      list.appendChild(studyPopupChoice(
+        "Hinge words", null,
+        "20 words doctrine hangs on",
+        () => {
+          const pill = document.querySelector(
+            "#searchHinge .search-hinge-head");
+          if (pill) pill.click();
+        }, false));
+    } else if (choice === "walks") {
+      list.appendChild(studyPopupChoice(
+        "Word Walks", null, "Kid, Guided, Reference, Replay",
+        walkBtn => {
+          paintHelpModes();
+          walkBtn.setAttribute("aria-expanded", "true");
+          const ok = openSeedPopup(walkBtn,
+            els.guideWalkBody, "Word Walks — choose one",
+            () => walkBtn.setAttribute(
+              "aria-expanded", "false"),
+            { nested: true });
+          if (!ok) walkBtn.setAttribute(
+            "aria-expanded", "false");
+        }, false, { preview: true }));
+    } else if (choice === "full") {
+      list.appendChild(studyPopupChoice(
+        "Open full Guide", null,
+        "Search, questions, Easy reading",
+        () => { setAaOpen(false); openHelp(); }, false));
+    }
+  });
+  body.appendChild(list);
+  btn.setAttribute("aria-expanded", "true");
+  const ok = openSeedPopup(btn, body, def.title, () => {
+    btn.setAttribute("aria-expanded", "false");
+  });
+  if (!ok) btn.setAttribute("aria-expanded", "false");
+  return ok;
+}
 if (els.helpBtn) {
-  els.helpBtn.addEventListener("click", openHelp);
+  els.helpBtn.addEventListener("click", () =>
+    openGuidePopup(els.helpBtn, "read"));
 }
 if (els.howtoBtn) {
-  els.howtoBtn.addEventListener("click", openHelp);
+  els.howtoBtn.addEventListener("click", () =>
+    openGuidePopup(els.howtoBtn, "settings"));
 }
-/* Intuitive order v58: quiet Help lines where a stranger
-   would look. Each opens How to Use (the walk lives
-   there) through the same door as the top-bar button.
-   Guide tab pills v205: Study / Search / Journal links
-   dock as hollow pills above the tab bar in CSS. */
 document.querySelectorAll("[data-help-link]").forEach(btn => {
-  btn.addEventListener("click", openHelp);
+  btn.addEventListener("click", () =>
+    openGuidePopup(btn, btn.dataset.guideContext));
 });
 /* Streamlined Help v127: action links open Settings
    at the right control — Display unfolded, the
@@ -26403,7 +26551,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v310";
+const OFFLINE_CACHE = "radar-reference-completion-v311";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

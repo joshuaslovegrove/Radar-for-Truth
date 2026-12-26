@@ -5116,3 +5116,29 @@ via OpenBible.info are CC BY 4.0. Full list in
     - Background only, not Scripture; BSB exact
     Download All unchanged, 217 files, about
     92 MB. Cache v310.
+
+211ck. Guide popup process v311
+    (Dec 26, 2026; Joshua screenshot Search
+    ~2:54 AM: Guide here doesn't give popup).
+    Audit, all tabs: Read top-bar Guide,
+    Settings Guide seed, and Study / Search /
+    Journal Guide pills all jumped straight to
+    the full Guide view. Now every Guide pill:
+    - Opens a centered popup in place; the tab
+      underneath never moves
+    - Process points first, best first, one
+      idea per bullet, fitted to that tab
+    - Choice pills in natural order: the
+      tab's Quick reference step or Guide
+      answer, Word Walks, then Open full
+      Guide last
+    - One nested level only; Close, swipe,
+      backdrop, or Escape returns exact to
+      the pill
+    Search also carries Hinge words; Study
+    carries Not yet traced; Journal carries
+    Where is my journal. Mid-walk exit and
+    Trail focus guard keep their old roads.
+    Stale Sources seed label corrected
+    v305 to v311. Download All unchanged,
+    217 files, about 92 MB. Cache v311.
