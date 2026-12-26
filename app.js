@@ -1,3 +1,4 @@
+/* Guided context/spectrum/culture/application v323 (Joshua Dec 26, 2026 1:36 PM spec): Guided only — What's happening here context line under pinned verse from chapter/book overview labeled Radar overview not Scripture; sense spectrum in Root Senses from STEPBible lemma glosses (named as STEPBible's, never claimed as BSB rendering) with tappable exact-BSB verse peeks; World behind the text culture card opening lines Easton/Smith/ISBE-held/Josephus/Philo labeled source/year with Reference road; Fruit application chips + Pin to today's Check-in (local, backup-carried, no streaks). Cache v323. */
 /* Real-life topics v322 (Joshua Dec 26, 2026): Branch popup topic pill, 12 topics, honest mapping hinge/hand/verse bases named. Cache v322. */
 /* Everyday life v321 (Joshua Dec 26, 2026 1:29 PM proposal): Guided only, one hand-written labeled editorial sentence beneath Plain sense, before Root/Strong's/Gesenius; 200 roots = every starter/expanded keyword root + all 20 hinge concepts both testaments; traced-only words and names carry none, never generated. Cache v321. */
 /* Install ease v317 (Joshua Dec 26, 2026 ~11:44 AM: not all people know how to navigate Chrome and Safari): Install pill Read/Settings/Guide/first-visit note; detects prompt/device/in-app browser; one-tap native install or plain numbered steps popup; Not now dismisses for good, popup close rests seven days; installed/Trail-focus never see it. Cache v317. */
@@ -4470,7 +4471,7 @@ let planContext = null; /* {days, day} while reading a plan portion (v29) */
 function bulletSentences(text) {
   const protectedText = String(text || "")
     .replace(/\s+/g, " ").trim()
-    .replace(/\b(Dec|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|c|e\.g|i\.e|vs|No|Mt|St)\./g, "$1\u0001")
+    .replace(/\b(Dec|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|c|e\.g|i\.e|vs|No|Mt|St|Gen|Exod|Ex|Lev|Num|Deut|Josh|Judg|Sam|Kgs|Chr|Neh|Esth|Ps|Prov|Eccl|Isa|Jer|Ezek|Dan|Hos|Matt|Rom|Cor|Gal|Eph|Phil|Col|Thess|Tim|Heb|Jas|Pet|Rev)\./g, "$1\u0001")
     .replace(/(\d)\.(\d)/g, "$1\u0001$2");
   return protectedText
     .split(/(?<=[.!?])\s+(?=[A-Z0-9“"‘'(])/)
@@ -4612,7 +4613,7 @@ const els = {};
  "planRestartBtn","planRestartConfirm","planRestartText","planRestartYes",
  "planRestartNo","planListHeading","planJumpNext","planList",
  "doctrineLines","doctrineWords","doctrineWordDetail",
- "checkinLines","checkinIntro","journalModeNote","journalModeCheckin",
+ "checkinLines","checkinIntro","checkinPins","journalModeNote","journalModeCheckin",
  "journalTextLabel","journalRefHelp","journalSave","studyDashboard","studySubHead",
  "studySubTitle","studyBackBtn",
  "checkinBridgeBtn","checkinReturnLink","journalFilterClear","readWhisper","readWhisperDismiss","readWhisperWord","readWhisperWalk","firstChapterCoach","firstChapterText","firstChapterAction","firstChapterSkip","walkCoach","walkCoachText","walkCoachAction","walkExit",
@@ -5804,6 +5805,7 @@ if (els.journalPromptToggle) {
     journalPromptState.off = !journalPromptState.off;
     store.set("journalPrompts", journalPromptState);
     paintJournalPrompt();
+  paintCheckinPins();
   });
 }
 if (els.journalPromptDismiss) {
@@ -10827,6 +10829,73 @@ function setCaptureTags(key, tags) {
   setCaptureDraft(key + ":tags",
     tags.length ? JSON.stringify(tags) : "");
 }
+/* Check-in pin v323 (Guided Fruit): pinning a
+   saved word surfaces it at the top of
+   Journal -> Daily check-in for that calendar
+   day only. Local store radar.checkinPins,
+   carried in the .json backup like every
+   radar.* key; no streaks, no scores, past
+   days simply rest. */
+function checkinPins() {
+  const v = store.get("checkinPins", {});
+  return (v && typeof v === "object" && !Array.isArray(v)) ? v : {};
+}
+function todaysCheckinPins() {
+  const list = checkinPins()[todayStr()];
+  return Array.isArray(list)
+    ? list.filter(x => x && typeof x.label === "string") : [];
+}
+function pinWordToCheckin(pin) {
+  const all = checkinPins();
+  const day = todayStr();
+  const list = Array.isArray(all[day]) ? all[day] : [];
+  if (!list.some(x => x && x.key === pin.key)) list.push(pin);
+  all[day] = list;
+  /* Keep the store small: only today and the
+     last week stand; older pins rest away. */
+  const cutoff = new Date();
+  cutoff.setDate(cutoff.getDate() - 7);
+  const cut = cutoff.getFullYear() + "-" +
+    String(cutoff.getMonth() + 1).padStart(2, "0") + "-" +
+    String(cutoff.getDate()).padStart(2, "0");
+  Object.keys(all).forEach(k => { if (k < cut) delete all[k]; });
+  return store.set("checkinPins", all);
+}
+function paintCheckinPins() {
+  const host = els.checkinPins;
+  if (!host) return;
+  host.innerHTML = "";
+  const pins = todaysCheckinPins();
+  host.classList.toggle("hidden", !pins.length);
+  if (!pins.length) return;
+  const head = document.createElement("p");
+  head.className = "checkin-pins-head";
+  head.textContent = "Pinned for today\u2019s check-in";
+  host.appendChild(head);
+  const row = document.createElement("div");
+  row.className = "checkin-pins-row";
+  pins.forEach(pin => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "pill checkin-pin-pill";
+    b.textContent = "\u25ce " + pin.label +
+      (pin.refText ? " \u00b7 " + pin.refText : "");
+    b.setAttribute("aria-label",
+      "Open " + pin.label +
+      (pin.refText ? " at " + pin.refText : "") +
+      " in the reader");
+    b.addEventListener("click", () => {
+      if (Array.isArray(pin.ref) && pin.ref.length === 3) {
+        jumpToRef(pin.ref, {
+          returnLabel: "Journal check-in",
+          returnAction: () => showView("journal")
+        });
+      }
+    });
+    row.appendChild(b);
+  });
+  host.appendChild(row);
+}
 function saveCaptureNote(rawText, stampLine, contextRef) {
   const text = autoAtRefs(resolveNotePlaceholders(
     String(rawText || "").trim(), contextRef));
@@ -10922,6 +10991,84 @@ function buildSheetCapture() {
     });
   };
   paintTags();
+  /* Application chips + check-in pin v323
+     (Guided Fruit only; Kid/Reference keep
+     the rotating sentence starters). Chips
+     append a practical prompt to the note,
+     never overwrite. Pin flags the saved
+     word for today's Daily check-in. */
+  const guidedFruit = diveMode === "light" && !walk;
+  let pinOn = guidedFruit &&
+    captureDraft(key + ":pin") === "1";
+  const pinNode = studyStack[studyStack.length - 1];
+  const pinRecord = pinNode ? {
+    key,
+    label: nodeLabel(pinNode),
+    strongs: pinNode.type === "entry"
+      ? (byId[pinNode.id] || {}).strongs || "" : "",
+    ref: origin ? origin.slice() : null,
+    refText: origin ? refText(origin) : ""
+  } : null;
+  const applyPin = () => {
+    if (!pinOn || !pinRecord) return false;
+    const ok = pinWordToCheckin(pinRecord);
+    if (ok) {
+      pinOn = false;
+      setCaptureDraft(key + ":pin", "");
+      paintPin();
+      paintCheckinPins();
+    }
+    return ok;
+  };
+  const applicationRow = document.createElement("div");
+  applicationRow.className = "application-chips";
+  applicationRow.setAttribute("role", "group");
+  applicationRow.setAttribute("aria-label",
+    "Daily life application starters for this note");
+  ["Today I will practice this by\u2026",
+   "One person I can show this to:",
+   "A habit or mindset this challenges:"].forEach(prompt => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "application-chip";
+    b.textContent = prompt;
+    b.setAttribute("aria-label",
+      "Add to my note: " + prompt);
+    b.addEventListener("click", () => {
+      const words = prompt.replace(/\u2026$/, " ").trimEnd() + " ";
+      area.value = area.value
+        ? area.value.replace(/\s+$/, "") + "\n" + words
+        : words;
+      noteDirty = true;
+      setCaptureDraft(key, area.value);
+      area.focus();
+      try {
+        area.setSelectionRange(area.value.length, area.value.length);
+      } catch (e) {}
+    });
+    applicationRow.appendChild(b);
+  });
+  const pinRow = document.createElement("div");
+  pinRow.className = "checkin-pin-row";
+  const pinBtn = document.createElement("button");
+  pinBtn.type = "button";
+  pinBtn.className = "checkin-pin-toggle";
+  const paintPin = () => {
+    pinBtn.textContent = (pinOn ? "\u2713 " : "") +
+      "Pin to today\u2019s Check-in";
+    pinBtn.setAttribute("aria-pressed", pinOn ? "true" : "false");
+    pinBtn.classList.toggle("checkin-pin-on", pinOn);
+    pinBtn.setAttribute("aria-label", pinOn
+      ? "Pinned to today's Check-in when you save — tap to unpin"
+      : "Pin this word to today's Check-in when you save");
+  };
+  pinBtn.addEventListener("click", () => {
+    pinOn = !pinOn;
+    setCaptureDraft(key + ":pin", pinOn ? "1" : "");
+    paintPin();
+  });
+  paintPin();
+  pinRow.appendChild(pinBtn);
   const actions = document.createElement("div");
   actions.className = "capture-actions note-footer";
   const left = document.createElement("div");
@@ -10952,15 +11099,20 @@ function buildSheetCapture() {
   const saveNote = () => {
     const savedTags = tags.slice();
     if (!area.value.trim()) {
-      if (!savedTags.length) return { ok: false, empty: true };
+      if (!savedTags.length && !pinOn) {
+        return { ok: false, empty: true };
+      }
       applyTagsToSeed(savedTags);
+      const pinned = applyPin();
       tags = [];
       setCaptureTags(key, tags);
       paintTags();
       noteDirty = false;
-      status.textContent = "Tagged: " +
-        savedTags.join(", ") + " \u2713";
-      return { ok: true, tagsOnly: true, tags: savedTags };
+      status.textContent = [
+        savedTags.length ? "Tagged: " + savedTags.join(", ") : "",
+        pinned ? "Pinned to today\u2019s Check-in" : ""
+      ].filter(Boolean).join(" \u00b7 ") + " \u2713";
+      return { ok: true, tagsOnly: true, tags: savedTags, pinned };
     }
     const stamp = origin
       ? "@" + refText(origin) + " \u00b7 " +
@@ -10982,6 +11134,7 @@ function buildSheetCapture() {
     setCaptureTags(key, tags);
     paintTags();
     applyTagsToSeed(savedTags);
+    const pinned = applyPin();
     /* v106: noting roots the seed you are digging */
     if (studyStack.length) {
       touchSeed(studyStack[studyStack.length - 1], "note");
@@ -10989,16 +11142,17 @@ function buildSheetCapture() {
     }
     status.textContent = "Saved in today's journal \u2713" +
       (savedTags.length
-        ? " Tagged: " + savedTags.join(", ") + "." : "");
-    return { ok: true, note: true, tags: savedTags };
+        ? " Tagged: " + savedTags.join(", ") + "." : "") +
+      (pinned ? " Pinned to today\u2019s Check-in." : "");
+    return { ok: true, note: true, tags: savedTags, pinned };
   };
   panelNoteCapture = {
     pending() {
       if (!wrap.isConnected) return false;
       const body = wrap.closest(".seed-pill-body");
       const open = !body || !body.classList.contains("hidden");
-      return (open || noteDirty) &&
-        !!(area.value.trim() || tags.length);
+      return (open || noteDirty || pinOn) &&
+        !!(area.value.trim() || tags.length || pinOn);
     },
     save: saveNote
   };
@@ -11014,9 +11168,14 @@ function buildSheetCapture() {
     makeCurrentVerseButton(area),
     makeSpeakButton(area, status));
   actions.append(left);
-  wrap.append(labelRow,
-    buildSentenceStarterRow(area), area, actions,
-    tagRow, saveHint, status);
+  if (guidedFruit) {
+    wrap.append(labelRow, applicationRow, area, actions,
+      tagRow, pinRow, saveHint, status);
+  } else {
+    wrap.append(labelRow,
+      buildSentenceStarterRow(area), area, actions,
+      tagRow, saveHint, status);
+  }
   ensureSpeakPrivacyFold(status);
   return wrap;
 }
@@ -15214,6 +15373,26 @@ function panelVerseRef() {
   if (sheetMark) return [sheetMark.book, sheetMark.chapter, sheetMark.v];
   return studyOrigin;
 }
+/* Guided context line v323: one sentence from
+   the existing chapter overview where a hand
+   context stands, else the book overview —
+   scope named, labeled Radar overview, never
+   dressed as verse-specific or Scripture. */
+function guidedContextFor(ref) {
+  const meta = BOOKMETA[ref[0]];
+  if (!meta) return null;
+  const hand = meta.name === "Genesis"
+    ? CONTEXTS[ref[1] - 1]
+    : CONTEXTS_EXPANDED[meta.name + ":" + ref[1]];
+  const text = hand ? hand.setting : meta.setting;
+  const sentence = bulletSentences(text)[0] || "";
+  if (!sentence) return null;
+  return { sentence,
+    scope: hand
+      ? "chapter overview for " + meta.name + " " + ref[1]
+      : "book overview for " + meta.name +
+        " as a whole" };
+}
 function paintPanelVerse() {
   if (!els.panelVerse) return;
   const ref = panelVerseRef();
@@ -15317,6 +15496,24 @@ function paintPanelVerse() {
     }
   }
   els.panelVerse.appendChild(line);
+  /* Guided context v323: directly beneath the
+     pinned verse, Guided only, rests in walks
+     so their exact steps stand alone. */
+  if (diveMode === "light" && !walk) {
+    const ctx = guidedContextFor(ref);
+    if (ctx) {
+      const box = document.createElement("p");
+      box.className = "guided-context";
+      const lead = document.createElement("strong");
+      lead.textContent = "What\u2019s happening here: ";
+      const tag = document.createElement("span");
+      tag.className = "guided-context-tag";
+      tag.textContent = "Radar overview \u00b7 not Scripture \u00b7 " +
+        ctx.scope + ".";
+      box.append(lead, document.createTextNode(ctx.sentence + " "), tag);
+      els.panelVerse.appendChild(box);
+    }
+  }
   els.panelVerse.classList.remove("hidden");
 }
 /* Full-screen panel v110: returning lands on the
@@ -16305,10 +16502,11 @@ function renderPanel() {
         return;
       }
     }
-    const tagText = noteResult && noteResult.tags &&
+    const tagText = (noteResult && noteResult.tags &&
         noteResult.tags.length
       ? " Tagged: " + noteResult.tags.join(", ") + "."
-      : "";
+      : "") + (noteResult && noteResult.pinned
+      ? " Pinned to today\u2019s Check-in." : "");
     if (wordSaved && noteResult && noteResult.note) {
       saveStatus.textContent = savedTrail && savedTrail.family
         ? "Saved our family trail \u201c" + savedTrail.name +
@@ -16327,7 +16525,9 @@ function renderPanel() {
         tagText;
     } else {
       saveStatus.textContent =
-        "Tagged \u2713 \u2014 word already saved." + tagText;
+        (noteResult && noteResult.pinned && !tagText.includes("Tagged")
+          ? "Pinned \u2713 \u2014 word already saved."
+          : "Tagged \u2713 \u2014 word already saved.") + tagText;
     }
     if (node.type === "entry" && node.id === "created") {
       firstChapterAdvance(3);
@@ -19535,7 +19735,7 @@ function appendMeaningBlock(parent, opts) {
     if (opts.label) {
       const dictHost = document.createElement("div");
       dictHost.className = "dict-host";
-      appendDictionaryEntries(dictHost, opts.label, opts.forms);
+      appendDictionaryEntries(dictHost, opts.label, opts.forms, opts.origin);
       if (diveMode === "heavy") {
         appendHeavyLexicon(drawer, opts.label,
           opts.forms, opts.strongs, opts.origin, dictHost);
@@ -19673,10 +19873,126 @@ function ensureDictEntry(kind, label, forms) {
     return null;
   });
 }
-function appendDictionaryEntries(drawer, label, forms) {
+/* Culture card v323 (Guided, inside Root):
+   World behind the text — 2-3 bullets from
+   the entry's own opening lines (Easton,
+   Smith, ISBE where its shard already stands
+   loaded, else Josephus/Philo plain summary),
+   source and year labeled, not Scripture.
+   Opening lines, never an invented summary.
+   The Reference road switches depth and
+   opens that entry's pill. ISBE's 3 MB shard
+   is never pulled into Guided just for this
+   card; where Easton/Smith/ancient carry
+   nothing and ISBE is not already loaded,
+   no card stands — named in Sources. */
+function openReferenceEntry(pillKey) {
+  closeSeedPopup(false);
+  setDiveMode("heavy", { explicit: true });
+  let tries = 0;
+  const timer = setInterval(() => {
+    tries++;
+    const root = sheetDrawers.find(d => d.layer === "meaning");
+    if (root && root.head &&
+        root.head.getAttribute("aria-expanded") !== "true") {
+      root.head.click();
+    }
+    const pill = document.querySelector(".seed-pill-" + pillKey);
+    if (pill) {
+      if (pill.getAttribute("aria-expanded") !== "true") pill.click();
+      clearInterval(timer);
+    } else if (tries > 30) {
+      clearInterval(timer);
+    }
+  }, 120);
+}
+function appendCultureCard(slot, label, forms, origin) {
+  const render = (sourceLabel, bullets, pillKey, plainSummary) => {
+    if (!bullets.length || !slot.isConnected) return;
+    const card = document.createElement("div");
+    card.className = "culture-card";
+    const head = document.createElement("p");
+    head.className = "culture-card-head";
+    head.textContent = "World behind the text";
+    const tag = document.createElement("p");
+    tag.className = "culture-card-tag";
+    tag.textContent = "Background summary \u00b7 " +
+      (plainSummary
+        ? "plain summary written for Radar from "
+        : "opening lines from ") +
+      sourceLabel + ", not Scripture.";
+    const list = document.createElement("ul");
+    list.className = "culture-card-points";
+    bullets.slice(0, 3).forEach(text => {
+      const li = document.createElement("li");
+      li.textContent = text.length > 240
+        ? text.slice(0, 237).trimEnd() + "\u2026" : text;
+      list.appendChild(li);
+    });
+    const link = document.createElement("button");
+    link.type = "button";
+    link.className = "culture-card-link";
+    link.textContent = "Read full historical entry in Reference \u2192";
+    link.setAttribute("aria-label",
+      "Switch to Reference and open the full " + sourceLabel + " entry");
+    link.addEventListener("click", () => openReferenceEntry(pillKey));
+    card.append(head, tag, list, link);
+    slot.appendChild(card);
+  };
+  const openingBullets = text =>
+    bulletSentences(String(text || "").replace(/\u2026\s*$/, ""))
+      .filter(t => t.length > 25).slice(0, 3);
+  Promise.all([
+    ensureDictEntry("easton", label, forms).catch(() => null),
+    ensureDictEntry("smith", label, forms).catch(() => null)
+  ]).then(([easton, smith]) => {
+    if (easton) {
+      render("Easton\u2019s Bible Dictionary (1897)",
+        openingBullets(easton.text), "dict-easton", false);
+      return;
+    }
+    if (smith) {
+      render("Smith\u2019s Bible Dictionary (1884)",
+        openingBullets(smith.text), "dict-smith", false);
+      return;
+    }
+    return ensureShardData("data/heavy-context.js",
+      "RADAR_HEAVY_CONTEXT").then(lines => {
+      const wanted = dictCandidates(label, forms);
+      const hit = (Array.isArray(lines) ? lines : []).find(entry =>
+        wanted.includes(dictNormalize(entry.label)) &&
+        (!origin || !entry.books || entry.books.includes(origin[0])));
+      if (hit) {
+        render(hit.src + (hit.src === "Josephus"
+            ? " (Whiston translation, 1737)"
+            : hit.src === "Philo"
+              ? " (Yonge translation, 1854\u201355)" : "") +
+            " \u2014 " + hit.cite,
+          [hit.line], "context-" + hit.src.toLowerCase(), true);
+        return;
+      }
+      const isbe = window.RADAR_ISBE;
+      if (isbe && typeof isbe === "object") {
+        for (const k of dictCandidates(label, forms)) {
+          if (isbe[k] && !/^See /.test(String(isbe[k]).trim())) {
+            render("ISBE (1915)", openingBullets(isbe[k]), "isbe", false);
+            return;
+          }
+        }
+      }
+    }).catch(() => {});
+  }).catch(() => {});
+}
+function appendDictionaryEntries(drawer, label, forms, origin) {
   const slot = document.createElement("div");
   slot.className = "dict-slot";
   drawer.appendChild(slot);
+  if (diveMode === "light" && !walk) {
+    const cultureSlot = document.createElement("div");
+    cultureSlot.className = "culture-card-slot";
+    slot.appendChild(cultureSlot);
+    appendCultureCard(cultureSlot, label, forms, origin);
+  }
   const sources = [
     { kind: "easton", name: "Easton's Bible Dictionary (1897)" },
     { kind: "smith", name: "Smith's Bible Dictionary (1884)" }
@@ -21706,6 +22022,69 @@ function appendSenses(parent, numbers, opts) {
           "verb stems, shapes of the verb" : "") +
         ". Context picks the sense in each verse.";
       body.appendChild(note);
+      /* Sense spectrum v323 (Guided, Root Senses
+         popup): how STEPBible glosses this same
+         lemma across verses, from the bundled
+         lemma index. Honest basis: the glosses
+         are STEPBible's English in the word
+         matching — never claimed as the BSB's
+         chosen rendering, which the matching
+         does not carry per occurrence. Each
+         reference peeks the exact BSB verse. */
+      if (opts.inlineSenses && diveMode === "light" && !walk) {
+        const specSlot = document.createElement("div");
+        specSlot.className = "sense-spectrum-slot";
+        body.appendChild(specSlot);
+        ensureLemma(num).then(entry => {
+          if (!entry || !entry.v || !Array.isArray(entry.g)) return;
+          const byGloss = new Map();
+          entry.v.split(" ").forEach(part => {
+            const bits = part.split(":");
+            const gloss = entry.g[bits[1] ? Number(bits[1]) : 0];
+            if (!gloss || /[<>{}]/.test(gloss)) return;
+            const clean = gloss.replace(/[\[\]]/g, "").trim();
+            if (!clean) return;
+            const ref = bits[0].split(".").map(Number);
+            if (ref.length !== 3 || ref.some(n => !Number.isInteger(n))) return;
+            const rec = byGloss.get(clean) || { gloss: clean, count: 0, ref };
+            rec.count++;
+            byGloss.set(clean, rec);
+          });
+          const rows = Array.from(byGloss.values())
+            .sort((a, b) => b.count - a.count).slice(0, 4);
+          if (!rows.length) return;
+          const head = document.createElement("p");
+          head.className = "sense-spectrum-head";
+          head.textContent = "Sense spectrum \u2014 how this word shows up";
+          const intro = document.createElement("p");
+          intro.className = "note sense-spectrum-note";
+          intro.textContent = "STEPBible glosses this same word " +
+            rows.map(r => "\u201c" + r.gloss + "\u201d").join(", ") +
+            " in different verses. The gloss is STEPBible\u2019s " +
+            "English, not a claim about the BSB\u2019s chosen word " +
+            "\u2014 tap a reference to read the exact BSB verse.";
+          const list = document.createElement("ul");
+          list.className = "sense-spectrum-list";
+          const peekHost = document.createElement("div");
+          peekHost.className = "sense-spectrum-peek";
+          rows.forEach(r => {
+            const li = document.createElement("li");
+            const b = document.createElement("button");
+            b.type = "button";
+            b.className = "chip sense-spectrum-ref";
+            b.textContent = "\u201c" + r.gloss + "\u201d \u00d7" +
+              r.count.toLocaleString("en-US") + " \u2014 " + refText(r.ref);
+            b.setAttribute("aria-label",
+              "Preview " + refText(r.ref) +
+              ", where STEPBible glosses this word " + r.gloss);
+            b.addEventListener("click", () =>
+              togglePeek(peekHost, r.ref, null, () => refJump(r.ref)));
+            li.appendChild(b);
+            list.appendChild(li);
+          });
+          specSlot.append(head, intro, list, peekHost);
+        }).catch(() => { /* senses stand; no spectrum guessed */ });
+      }
       if (!opts.hideLxx && !hebrew && !Array.isArray(data) && data.x && data.x.length) {
         const lxxLabel = document.createElement("p");
         lxxLabel.className = "lxx-label";
@@ -25578,6 +25957,7 @@ function openDoctrineWord(word, scroll, keepGridFolded) {
    them; saving appends under the "Daily check-in" heading
    in today's journal entry. Grace, no streaks. */
 function renderCheckinLines() {
+  paintCheckinPins();
   if (!els.checkinLines) return;
   els.checkinLines.innerHTML = "";
   DOCTRINE.lines.forEach(item => {
@@ -26601,6 +26981,19 @@ function validateBackupData(data) {
       }
     }
   }
+  if ("checkinPins" in data) {
+    if (!plain(data.checkinPins)) return bad("check-in pins");
+    for (const list of Object.values(data.checkinPins)) {
+      if (!Array.isArray(list)) return bad("check-in pins");
+      for (const pin of list) {
+        if (!plain(pin) || typeof pin.label !== "string") {
+          return bad("check-in pins");
+        }
+        if ("ref" in pin && pin.ref !== null &&
+            !validRef(pin.ref)) return bad("check-in pins");
+      }
+    }
+  }
   if ("plans" in data) {
     if (!plain(data.plans)) return bad("reading plans");
     if ("plans" in data.plans) {
@@ -27293,7 +27686,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v322";
+const OFFLINE_CACHE = "radar-reference-completion-v323";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

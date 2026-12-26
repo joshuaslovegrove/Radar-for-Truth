@@ -5591,3 +5591,75 @@ select:focus-visible,textarea:focus-visible,
 .topic-link-verses{margin:8px 0;padding-left:1.4em;line-height:1.55}
 .topic-link-verses li{margin:6px 0}
 .topic-link-open{min-height:52px;margin-top:8px}
+
+/* Guided upgrades v323: context line, sense
+   spectrum pills, culture card, application
+   chips, check-in pin. Pills and Points:
+   one idea per bullet, pill roads, 52px
+   targets (64px Easy), focus visible,
+   check + underline never color alone. */
+.panel-verse:has(.guided-context){max-height:11em}
+.guided-context{margin:8px 0 2px; line-height:1.5;
+  border-top:2px solid var(--control-border); padding-top:8px}
+.guided-context strong{color:var(--accent)}
+.guided-context-tag{display:block; font-size:.82em;
+  color:var(--muted); margin-top:2px}
+.sense-spectrum-head{font-weight:bold; margin:14px 0 4px}
+.sense-spectrum-note{line-height:1.5; margin:4px 0 8px}
+.sense-spectrum-list{list-style:none; margin:0; padding:0;
+  display:flex; flex-wrap:wrap; gap:10px}
+.sense-spectrum-ref{min-height:52px; padding:8px 16px;
+  font:inherit; font-weight:bold; border:2px solid var(--control-border);
+  border-radius:999px; background:var(--chip); color:var(--text);
+  cursor:pointer}
+.sense-spectrum-ref:hover{border-color:var(--accent)}
+.sense-spectrum-ref:focus-visible,
+.culture-card-link:focus-visible,
+.application-chip:focus-visible,
+.checkin-pin-toggle:focus-visible,
+.checkin-pin-pill:focus-visible{
+  outline:4px solid var(--accent); outline-offset:2px}
+.culture-card{border:2px solid var(--control-border);
+  border-radius:14px; background:var(--surface2);
+  padding:12px 14px; margin:10px 0}
+.culture-card-head{font-weight:bold; margin:0 0 2px}
+.culture-card-tag{font-size:.85em; color:var(--muted);
+  margin:0 0 8px; line-height:1.45}
+.culture-card-points{margin:0 0 10px; padding-left:1.3em;
+  line-height:1.55}
+.culture-card-points li{margin:6px 0}
+.culture-card-link{min-height:52px; padding:8px 16px;
+  font:inherit; font-weight:bold; border:2px solid var(--control-border);
+  border-radius:999px; background:var(--chip); color:var(--text);
+  cursor:pointer}
+.culture-card-link:hover{border-color:var(--accent)}
+.application-chips{display:flex; flex-wrap:wrap; gap:10px;
+  justify-content:center; margin:6px 0 8px}
+.application-chip{min-height:52px; padding:8px 16px;
+  font:inherit; font-weight:bold; border:2px solid var(--control-border);
+  border-radius:999px; background:var(--chip); color:var(--text);
+  cursor:pointer}
+.application-chip:hover{border-color:var(--accent)}
+.checkin-pin-row{display:flex; justify-content:center; margin:6px 0 8px}
+.checkin-pin-toggle{min-height:52px; padding:8px 18px;
+  font:inherit; font-weight:bold; border:2px solid var(--control-border);
+  border-radius:999px; background:var(--chip); color:var(--text);
+  cursor:pointer}
+.checkin-pin-toggle:hover{border-color:var(--accent)}
+.checkin-pin-on{border:4px solid var(--accent);
+  background:var(--surface2); text-decoration:underline;
+  text-underline-offset:4px}
+.checkin-pins{margin:10px 0}
+.checkin-pins-head{font-weight:bold; margin:0 0 8px}
+.checkin-pins-row{display:flex; flex-wrap:wrap; gap:10px}
+.checkin-pin-pill{min-height:52px; padding:8px 16px;
+  font:inherit; font-weight:bold; border:2px solid var(--control-border);
+  border-radius:999px; background:var(--chip); color:var(--text);
+  cursor:pointer}
+.checkin-pin-pill:hover{border-color:var(--accent)}
+html[data-easy="on"] .sense-spectrum-ref,
+html[data-easy="on"] .culture-card-link,
+html[data-easy="on"] .application-chip,
+html[data-easy="on"] .checkin-pin-toggle,
+html[data-easy="on"] .checkin-pin-pill{min-height:64px}
+html[data-easy="on"] .panel-verse:has(.guided-context){max-height:13em}

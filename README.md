@@ -5378,3 +5378,42 @@ via OpenBible.info are CC BY 4.0. Full list in
     - No basis, no pill
     Download All unchanged, 217 files, about
     92 MB. Cache v322.
+
+223ck. Guided context, spectrum, culture,
+    application v323
+    (Dec 26, 2026; Joshua pasted spec:
+    Guided context and daily-life help
+    without clutter; pills and popups as
+    needed, Pills and Points).
+    Points:
+    - What's happening here: one sentence
+      under the pinned verse, Guided only,
+      chapter overview where one stands,
+      else book overview, scope named;
+      Radar overview, not Scripture
+    - Sense spectrum inside Root Senses:
+      top STEPBible glosses for the same
+      lemma with counts, gloss basis named
+      honestly (STEPBible's English, never
+      claimed as the BSB's rendering);
+      reference pills peek exact BSB
+    - World behind the text card in Root:
+      2-3 opening-line bullets, Easton
+      1897 / Smith 1884 / ISBE 1915 where
+      already loaded / Josephus-Philo
+      plain summary, source and year
+      labeled; Reference road opens the
+      full entry pill
+    - Fruit application chips append
+      Today I will practice this by,
+      One person I can show this to,
+      A habit or mindset this challenges
+    - Pin to today's Check-in pill:
+      saved word surfaces atop Journal
+      Daily check-in that day only,
+      local and backup-carried, no
+      streaks or scores
+    - Kid and Reference stand as they
+      were; walks rest the new pieces
+    Download All unchanged, 217 files, about
+    92 MB. Cache v323.

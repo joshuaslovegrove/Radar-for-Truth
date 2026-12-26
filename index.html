@@ -121,7 +121,7 @@ if(q.get('mode')==='kid')document.body.classList.add('trail-focus');}}catch(e){}
         <button id="settingsListenSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Listen</strong><span id="settingsListenStatus">Normal speed</span></button>
         <button id="settingsBackupSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Backup</strong><span id="settingsBackupStatus">Never backed up</span></button>
         <button id="settingsOfflineSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Offline</strong><span id="settingsOfflineStatus">Offline: checking…</span></button>
-        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v322 · licenses</span></button>
+        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v323 · licenses</span></button>
         <button id="howtoBtn" class="settings-seed-pill settings-guide-seed" type="button"
           data-guide-context="settings" aria-haspopup="dialog"
           aria-expanded="false" aria-controls="seedPopup"
@@ -292,7 +292,7 @@ What happened, or what I wish for:</textarea>
       </div>
       <div id="settingsSourcesBody" class="settings-popup-body hidden">
         <p class="study-popup-intro">Where every word and source comes from.</p>
-        <p class="aa-version">Radar for Truth — v322</p>
+        <p class="aa-version">Radar for Truth — v323</p>
         <div class="study-popup-choices">
           <button id="bsbCountsChoice" class="study-popup-choice"
             type="button" aria-haspopup="dialog"
@@ -593,7 +593,19 @@ What happened, or what I wish for:</textarea>
             real-life topic links name their basis &mdash;
             hinge word, hand-mapped editorial link
             (129 roots), or the word standing in a
-            topic verse. Scripture quoted in
+            topic verse. The Guided
+            &ldquo;What&rsquo;s happening here&rdquo; line under the
+            pinned verse is the chapter overview where one
+            stands, else the book overview, scope named
+            &mdash; Radar overview, not Scripture. The
+            Guided sense spectrum names STEPBible&rsquo;s
+            glosses as STEPBible&rsquo;s, never as the
+            BSB&rsquo;s chosen rendering; its verse peeks
+            are exact BSB. The Guided World-behind-the-text
+            card shows opening lines from Easton (1897),
+            Smith (1884), ISBE (1915, where already loaded),
+            or a plain Josephus/Philo summary, labeled by
+            source and year. Scripture quoted in
             any of them is exact BSB; the selection around it
             is ours and is labeled as such.</li>
           <li><strong>License:</strong> Radar's own code and
@@ -1233,6 +1245,7 @@ What happened, or what I wish for:</textarea>
           aria-pressed="false">Check-in</button>
       </div>
       <div id="checkinIntro" class="hidden">
+        <div id="checkinPins" class="checkin-pins hidden"></div>
         <ol id="checkinLines" class="checkin-lines"></ol>
       </div>
       <p class="journal-step-label">2 · Write</p>
