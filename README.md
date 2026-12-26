@@ -52,7 +52,7 @@ with it will anchor them. Especially in this modern world.
   uncertain — never the root fallacy of forcing ancient
   origin onto later usage
 - Hand-traced starter layer beyond Genesis (Joshua,
-  Dec 24, 2026): 105 hand-written entries on anchor
+  Dec 24, 2026): 106 hand-written entries on anchor
   chapters and load-bearing words, certainty labeled,
   counts machine-checked; hand overview cards for
   12 anchor chapters
@@ -135,13 +135,13 @@ Library live in the household version.
 2. Deeper: traced roots, name meanings, thread forward — done
    (Dec 23, 2026): 831 traced entries (489 roots, 342 names) under
    Genesis (that day's count; the Bible-wide traced layer now
-   stands at 3,897 OT and 2,098 NT entries, v258); with the Bible-wide traced layer (piece 3) measured
-   coverage is 84.0% of Genesis content words carrying a deep dive,
+   stands at 3,956 OT and 2,120 NT entries, v259); with the Bible-wide traced layer (piece 3) measured
+   coverage is 84.1% of Genesis content words carrying a deep dive,
    the rest labeled not yet traced
 3. All 66 books + search + @ references — done (Dec 23, 2026):
    66 books / 1,189 chapters / 31,102 verses exact BSB, loaded book
    by book; traced layer Bible-wide (Hebrew roots OT, Greek roots NT,
-   name meanings) covering 79.4% of Old Testament and 79.8% of
+   name meanings) covering 79.5% of Old Testament and 79.9% of
    New Testament content words, the rest labeled not yet traced;
    word/phrase search
    with first mention starred, reference search, @ reference chips.
@@ -3376,18 +3376,18 @@ no dependencies.
 books/chapters/verses (66 / 1,189 / 31,102), diffs
 the per-book table below against the bundle,
 recomputes the bundle checksum published below,
-checks the Download All manifest (126 files, every
+checks the Download All manifest (133 files, every
 one present on disk), counts the traced entries
-(3,618 OT / 1,979 NT), pins Kid story counts and
+(3,956 OT / 2,120 NT), pins Kid story counts and
 honesty labels (232 cards; 217 printed shortened/
 cleaned openings, 15 scan-damaged, 34 simplified
 titles), and checks every traced
 entry's listed English form actually stands in the
 BSB verse the panel anchors it to — the first
-aligned mention where one is named (1,304 entries;
+aligned mention where one is named (1,316 entries;
 the earlier English-form first verse is checked
-too), else the first mention (3,897 aligned). The
-396 alignNone entries are reported as the caution
+too), else the first mention (4,369 aligned). The
+391 alignNone entries are reported as the caution
 class: no verse has form and lemma tagged together,
 certainty uncertain, panel alignment caution
 stands, and their English-form first verse is still
@@ -3414,7 +3414,7 @@ Flag any summary adding interpretation, dropping
 the operative sense, or anchored where the form
 renders a different word without the panel saying
 so. The verse-text anchor check above now runs
-that last test across all 5,597 entries on every
+that last test across all 6,076 entries on every
 verify run; the sample keeps the gloss-and-verse
 reading human.
 
@@ -3747,3 +3747,26 @@ via OpenBible.info are CC BY 4.0. Full list in
     Partials audit: stale Gesenius/Thayer counts in
     ATTRIBUTION corrected. Download All 133 files,
     about 48 MB.
+170bx. Reference completion batch 8 v259 (Dec 25, 2026;
+    Joshua, 10:23 PM: next): Gesenius checking batch 9,
+    larger — next 160 highest-occurrence unchecked,
+    139 stand checked (714 total), 14 corrected trims,
+    7 wrong-core pulled (H2342 H3837 H2001 H1130
+    H5271 H6823 H7321); 4,987 remain unchecked,
+    labeled; next H8095. Not-yet residual manual
+    gates named, no silent lowering: M1 existing-root
+    completion, M2 BSB-side dominance/identity
+    (uncertain where minority split real, true share
+    stored), U1a corroborated hapax, U1b exact-gloss
+    hapax name (share 100 is 1/1 evidence), FORM-U1 —
+    81 new entries (59 OT / 22 NT) + 53 form patches;
+    traced layer 3,956 OT / 2,120 NT; coverage
+    Genesis 84.1%, OT 79.5%, NT 79.9%. Partials
+    audit: README Verify section counts corrected
+    (133 files, traced, align classes, 6,076
+    entries), starter-expanded 106, JFB full note
+    vs Henry excerpt wording, Download All about
+    48 MB comments, Gesenius corrected count
+    clarified (129 across batches, 109 standing
+    in corrected-label set). Download All 133
+    files, about 48 MB.

@@ -129,13 +129,14 @@
 - **Reference lexicons (v70):** Gesenius' Hebrew Lexicon, Wilhelm
   Gesenius, English translation by Samuel Prideaux Tregelles
   (1847), public domain; short extracts via the Real Bible
-  Translation Project (realbible.tech), CC BY 4.0. 561
+  Translation Project (realbible.tech), CC BY 4.0. 714
   high-traffic extracts checked against BDB (1906), traced
   Plain sense, and cited verses in exact BSB, labeled
-  checked in the app (115 corrected in checking: homograph
+  checked in the app (129 corrected across checking batches,
+  109 standing in the corrected-label set: homograph
   leads trimmed or Hebrew reference numbering aligned to
   the BSB; 40 wrong-core/borderline extracts pulled across
-  checking batches); the remaining 5,147 labeled unchecked. Thayer's Greek-English Lexicon, Joseph
+  checking batches); the remaining 4,987 labeled unchecked. Thayer's Greek-English Lexicon, Joseph
   Henry Thayer (1889), public domain; Every Promise edition,
   CC0. Full articles, no cap (v255), keyed by Strong's number:
   5,292 entries stand; 13 entries restored v255 from a
