@@ -5364,3 +5364,8 @@ html[data-easy="on"] .bullet-list li{margin-bottom:.6em}
 .bullet-list li::marker{font-size:1.15em}
 .overview-point{margin:10px 0}
 .overview-bullets{margin-top:4px}
+
+/* Pills and Points v301: Sources choices fold, less clutter. */
+.credits-list{list-style:none;padding-left:0}
+.source-choice>summary{cursor:pointer;font-weight:bold;padding:.55em .2em;min-height:48px}
+.source-choice[open]>summary{margin-bottom:.35em}

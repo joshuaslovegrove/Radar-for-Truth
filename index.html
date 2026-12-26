@@ -121,9 +121,9 @@ if(q.get('mode')==='kid')document.body.classList.add('trail-focus');}}catch(e){}
         <button id="settingsListenSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Listen</strong><span id="settingsListenStatus">Normal speed</span></button>
         <button id="settingsBackupSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Backup</strong><span id="settingsBackupStatus">Never backed up</span></button>
         <button id="settingsOfflineSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Offline</strong><span id="settingsOfflineStatus">Offline: checking…</span></button>
-        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">Version and licenses</span></button>
+        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v301 · licenses</span></button>
         <button id="howtoBtn" class="settings-seed-pill settings-guide-seed" type="button"
-          aria-label="Guide — How to Use, modes and guided walks"><strong>How to Use</strong><span>Guide · walks</span></button>
+          aria-label="Guide — modes and guided walks"><strong>Guide</strong><span>Pills and Points · walks</span></button>
       </div>
       <div id="aaSettingsOffline" class="settings-popup-bodies">
       <div id="settingsReadingBody" class="settings-popup-body hidden">
@@ -273,7 +273,7 @@ if(q.get('mode')==='kid')document.body.classList.add('trail-focus');}}catch(e){}
       </div>
       <div id="settingsSourcesBody" class="settings-popup-body hidden">
         <p class="study-popup-intro">Where every word and source comes from.</p>
-        <p class="aa-version">Radar for Truth — v300</p>
+        <p class="aa-version">Radar for Truth — v301</p>
         <div class="study-popup-choices">
           <button id="bsbCountsChoice" class="study-popup-choice"
             type="button" aria-haspopup="dialog"
@@ -1282,7 +1282,7 @@ if(q.get('mode')==='kid')document.body.classList.add('trail-focus');}}catch(e){}
 
   <section id="view-howto" class="view hidden" hidden aria-hidden="true" inert>
     <div class="card howto">
-      <h2>How to Use</h2>
+      <h2>Guide</h2>
       <!-- Mode walks v72 (Joshua, Dec 24 2026, 11:54 AM:
            "I would like the modes in help menu. And each
            get there own guided walk"): the Kid / Light /
@@ -1364,7 +1364,7 @@ if(q.get('mode')==='kid')document.body.classList.add('trail-focus');}}catch(e){}
       </div>
       <div id="guideSearchResults" class="guide-search-results hidden" role="group" aria-label="Matching Guide answers"></div>
       <div class="settings-seeds guide-seeds" role="group" aria-label="Guide sections">
-        <button id="guideQuickSeed" class="settings-seed-pill guide-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Quick reference</strong><span>6 short cards</span></button>
+        <button id="guideQuickSeed" class="settings-seed-pill guide-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Quick reference</strong><span>7 short cards</span></button>
         <button id="guideShortcutsSeed" class="settings-seed-pill guide-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Keyboard shortcuts</strong><span>Keys that help</span></button>
         <button id="guideReadingSeed" class="settings-seed-pill guide-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Reading</strong><span>4 questions</span></button>
         <button id="guideDivesSeed" class="settings-seed-pill guide-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Word Dives &amp; Garden</strong><span>8 questions</span></button>
@@ -1374,11 +1374,15 @@ if(q.get('mode')==='kid')document.body.classList.add('trail-focus');}}catch(e){}
       <div id="guideQuickBody" class="guide-popup-body hidden">
         <p class="study-popup-intro">Pick a card — it opens on its own.</p>
       <div class="guide-chunks">
+        <section class="guide-chunk"><h4>Pills and Points</h4>
+          <p><strong>Pills:</strong> tap one choice at a time. Close returns exact.</p>
+          <p><strong>Points:</strong> one idea per bullet. Best point first, then the rest.</p>
+          <p>Less clutter. Scripture and source words stay whole.</p></section>
         <section class="guide-chunk"><h4>Opening a word</h4>
           <p>Tap any word. The panel opens full screen, your verse pinned at the top.</p>
           <p>Kid · Guided · Reference changes depth only. BSB words never change.</p></section>
         <section class="guide-chunk"><h4>Root — original word</h4>
-          <p>Plain sense, Listen, ★ First mention. Root holds the original word, English-form count (not original-word occurrences), and labeled dictionary pieces.</p>
+          <p>Original word, English-form count (not original-word occurrences), and labeled dictionary pieces.</p>
           <p>Sources and years labeled. Untraced means not guessed.</p></section>
         <section class="guide-chunk"><h4>Related verses</h4>
           <p>Echoes, Thread forward, Treasury — choice pills in Branch.</p>
@@ -1390,8 +1394,8 @@ if(q.get('mode')==='kid')document.body.classList.add('trail-focus');}}catch(e){}
           <p>Tap <strong>▶ Listen</strong> to hear the chapter. Tap a verse number to start there.</p>
           <p>Search a word, phrase, reference, or Strong's number like H2617.</p></section>
         <section class="guide-chunk"><h4>Study &amp; Settings</h4>
-          <p>Study: one next step, then Trails · Doctrine · Topics &amp; Foundations · Plans. Seeds open popups; choices open sections. Garden rests last.</p>
-          <p>Radar selection · Scripture quoted exactly. Settings: switches, then seed pills.</p></section>
+          <p>Study: one next step, then Trails · Doctrine · Topics &amp; Foundations · Plans. Pills open choices. Garden rests last.</p>
+          <p>Radar selection · Scripture quoted exactly. Settings: switches, then pills.</p></section>
       </div>
       </div>
       <div id="guideShortcutsBody" class="guide-popup-body hidden">

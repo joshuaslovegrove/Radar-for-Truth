@@ -1,4 +1,4 @@
-/* Points surface v300 (Joshua Dec 26, 2026
+/* Pills and Points v301 (Joshua Dec 26, 2026 ~1:34-1:39 AM: pills and points, less clutter, best points first): Sources fold to choice rows, picker opens at place, Guide search words, walk one finish. Points surface v300 (Joshua Dec 26, 2026
    ~1:33 AM: harder to find points in paragraphs;
    bullets surface points): bold lead labels,
    chapter-overview points bulletized, dynamic
@@ -4482,7 +4482,7 @@ function makeBulletList(items, className) {
 function bulletizeElement(el) {
   if (!el || el.dataset.bulletized) return false;
   const text = el.textContent.replace(/\s+/g, " ").trim();
-  if (text.length < 150) return false;
+  if (text.length < 120) return false;
   const fragments = [[]];
   const pushText = value => {
     if (value) fragments[fragments.length - 1]
@@ -4491,10 +4491,11 @@ function bulletizeElement(el) {
   [...el.childNodes].forEach(node => {
     if (node.nodeType === 3) {
       const parts = node.textContent
-        .split(/(?<=[.!?])\s+(?=[A-Z0-9“"‘'(])/);
+        .replace(/\b(Dec|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|c|e\.g|i\.e|vs|No|Mt|St)\./g, "$1\u0001")
+        .split(/(?<=[.!?])\s+(?=[A-Z0-9])|;\s+(?=[A-Za-z])/);
       parts.forEach((part, i) => {
         if (i) fragments.push([]);
-        pushText(part);
+        pushText(part.replace(/\u0001/g, "."));
       });
     } else if (node.nodeType === 1) {
       fragments[fragments.length - 1].push(node.cloneNode(true));
@@ -4526,13 +4527,29 @@ function setBulletText(el, text) {
   ul.dataset.bulletized = "1";
   el.replaceWith(ul);
 }
+function foldSourcesChoices() {
+  document.querySelectorAll(".credits-list > li").forEach(li => {
+    if (li.dataset.sourceFolded) return;
+    const lead = li.querySelector(":scope > strong, :scope > .bullet-list > li > strong");
+    const details = document.createElement("details");
+    details.className = "source-choice";
+    const summary = document.createElement("summary");
+    summary.textContent = lead ? lead.textContent.replace(/:\s*$/, "") : "Source";
+    details.appendChild(summary);
+    [...li.childNodes].forEach(node => details.appendChild(node));
+    li.appendChild(details);
+    li.dataset.sourceFolded = "1";
+  });
+}
 function applyBulletSystem() {
   document.querySelectorAll(
     ".faq-details > .note, .guide-chunk > p, " +
     ".honesty-fold > .note, #installNote, " +
     ".credits-list > li, .study-section .card > .note, " +
-    ".settings-popup-body > .note"
+    ".settings-popup-body > .note, .aa-note, " +
+    ".quick-reference > li, .credits-list > li .note"
   ).forEach(bulletizeElement);
+  foldSourcesChoices();
   /* Points surface v300: dynamic editorial notes
      (panel/study/search) bulletize as they render.
      Source-text classes are never selected. */
@@ -4547,7 +4564,11 @@ function applyBulletSystem() {
         document.querySelectorAll(
           ".heavy-note, .dict-note, .lemma-limits, " +
           ".morph-intro, .topic-context, .topic-why, " +
-          ".doctrine-echo, .guided-trail-note"
+          ".doctrine-echo, .guided-trail-note, " +
+          ".senses-note, .morph-credit, " +
+          ".lemma-untagged-note, .untraced-small-note, " +
+          ".seed-garden-empty, .family-trail-help, " +
+          ".kid-card-note"
         ).forEach(bulletizeElement);
       }, 60);
     }).observe(document.body, { childList: true, subtree: true });
@@ -8398,7 +8419,7 @@ function paintWalkCoach() {
   const action = els.walkCoachAction;
   const final = walk.step >= walkFinalStep();
   if (final) {
-    action.textContent = "Finish walk — back to my place";
+    action.textContent = "Finish walk — back to Guide";
     action.classList.remove("hidden");
   } else if (walk.mode === "kid" && walk.step === 4 &&
              typeof listenSupported !== "undefined" &&
@@ -8408,7 +8429,8 @@ function paintWalkCoach() {
   } else {
     action.classList.add("hidden");
   }
-  els.walkExit.textContent = final ? "Close" : "Exit walk";
+  els.walkExit.textContent = "Exit walk";
+  els.walkExit.classList.toggle("hidden", final);
 }
 function applyWalkTarget() {
   document.querySelectorAll(".word.walk-target")
@@ -8945,6 +8967,10 @@ function openBookPicker(keepScroll) {
   if (keepScroll && els.pickerBody) {
     els.pickerBody.scrollTop = bodyScroll;
   }
+  if (!keepScroll && !searching) {
+    const current = els.pickerBody.querySelector(".pick-btn.current");
+    if (current && current.scrollIntoView) current.scrollIntoView({ block: "center" });
+  }
 }
 function openChapterPicker(b) {
   /* v296: one-chapter books (Obadiah, Philemon,
@@ -8975,7 +9001,7 @@ function openChapterPicker(b) {
   strip.className = "picker-chapter-strip";
   strip.setAttribute("role", "group");
   strip.setAttribute("aria-label", "Step to another book");
-  [[b - 1, "\u2190 Prev book"], [b + 1, "Next book \u2192"]].forEach(([target, label]) => {
+  [[b - 1, b > 0 ? "\u2190 " + BOOKMETA[b - 1].name : "\u2190 Prev book"], [b + 1, b + 1 < BOOKMETA.length ? BOOKMETA[b + 1].name + " \u2192" : "Next book \u2192"]].forEach(([target, label]) => {
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "btn picker-strip-btn";
@@ -9014,7 +9040,7 @@ els.placePillBtn.addEventListener("click", () => {
   pickerFilter = "all";
   openBookPicker();
 });
-els.pickerBack.addEventListener("click", () => openBookPicker());
+els.pickerBack.addEventListener("click", () => openBookPicker(true));
 els.pickerCancel.addEventListener("click", () => closePicker());
 els.pickerPanel.addEventListener("click", e => {
   if (e.target === els.pickerPanel) closePicker();
@@ -9023,12 +9049,33 @@ els.pickerPanel.addEventListener("click", e => {
    re-rendered body, so focus and caret stay put). Typing while
    chapters show returns to the book step, filtered. */
 els.pickerFilterInput.addEventListener("input", () => {
+  const typed = els.pickerFilterInput.value.trim();
+  if (pickerStep === "chapters" && /^\d{1,3}$/.test(typed)) {
+    const meta = BOOKMETA[pickerChapterBook];
+    const n = Number(typed);
+    els.pickerFilterStatus.textContent = n >= 1 && n <= meta.chapters
+      ? meta.name + " " + n + " — tap Go to open."
+      : meta.name + " has " + meta.chapters + " chapters.";
+    return;
+  }
   pickerQuery = els.pickerFilterInput.value;
   openBookPicker(true);
 });
 els.pickerFilterForm.addEventListener("submit", e => {
   e.preventDefault();
   const query = els.pickerFilterInput.value.trim();
+  if (pickerStep === "chapters" && /^\d{1,3}$/.test(query)) {
+    const meta = BOOKMETA[pickerChapterBook];
+    const n = Number(query);
+    if (n >= 1 && n <= meta.chapters) {
+      closePicker(false); planContext = null; clearReturn();
+      goTo(pickerChapterBook, n, 1, { scrollTop: true });
+    } else {
+      els.pickerFilterStatus.textContent =
+        meta.name + " has " + meta.chapters + " chapters.";
+    }
+    return;
+  }
   const parsed = query ? parseReference(query) : null;
   if (parsed) {
     /* Out of range: the status line already named the real
@@ -26138,7 +26185,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v300";
+const OFFLINE_CACHE = "radar-reference-completion-v301";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
@@ -27315,7 +27362,7 @@ function setupGuideSearch() {
     /* Title matches first, then body matches; cap
        the list so results never become a wall. */
     const hits = guideItems
-      .filter(item => item.hay.includes(q))
+      .filter(item => q.split(/\s+/).every(word => item.hay.includes(word)))
       .sort((a, b) =>
         (b.title.toLowerCase().includes(q) ? 1 : 0) -
         (a.title.toLowerCase().includes(q) ? 1 : 0));
@@ -27327,6 +27374,13 @@ function setupGuideSearch() {
       const strong = document.createElement("strong");
       strong.textContent = item.title;
       btn.appendChild(strong);
+      const at = item.hay.indexOf(q.split(/\s+/)[0]);
+      if (at >= 0) {
+        const snip = document.createElement("span");
+        snip.className = "study-popup-state";
+        snip.textContent = item.hay.slice(Math.max(0, at - 35), at + 85).trim() + "…";
+        btn.appendChild(snip);
+      }
       btn.addEventListener("click", () => item.open(btn));
       results.appendChild(btn);
     });

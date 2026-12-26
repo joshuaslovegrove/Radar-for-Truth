@@ -4907,3 +4907,26 @@ via OpenBible.info are CC BY 4.0. Full list in
     Scripture, retelling, and dictionary /
     commentary source text remain untouched and
     unselected. Cache v300.
+
+201ck. Pills and Points v301 (Dec 26, 2026;
+    Joshua ~1:34 AM simplify stage 3, ~1:36-1:37
+    AM bullet points point taken, pills and
+    points, ~1:38 AM less clutter, ~1:39 AM best
+    points first then to least): the system is
+    named Pills and Points in Guide and here.
+    Pills open one choice at a time; points are
+    one idea per bullet, best point first, then
+    the rest; less clutter everywhere. Sources
+    fold into named choice rows, points inside;
+    bullet engine protects abbreviations and
+    splits semicolon walls; dynamic editorial
+    notes join the bullet system. Picker opens
+    at the current book, Back keeps scroll,
+    Prev/Next name their books, typed chapter
+    number + Go opens it. Guide search matches
+    every typed word and shows a snippet; Guide
+    is one name; walk finish is one honest
+    button back to Guide. Scripture, retelling,
+    and dictionary/commentary source text remain
+    untouched and unselected. Download All 200
+    files, about 61 MB. Cache v301.
