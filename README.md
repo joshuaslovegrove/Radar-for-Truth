@@ -71,6 +71,18 @@ with it will anchor them. Especially in this modern world.
   the BSB chose — verse and occurrence counts, first
   mention starred, English gloss spread, book-folded
   lists for long results
+- Reference mode morphology + reverse-interlinear ribbon
+  (v263): in a word dive, "Original order · morphology"
+  shows every tagged word of the verse in original order
+  (Hebrew right to left, Greek left to right) — original
+  script, transliteration, STEPBible gloss, Strong's
+  number, and grammar code decoded in plain English;
+  tap a card and the panel jumps to that word. STEPBible
+  TAHOT/TAGNT (CC BY 4.0), 443,254 tagged words in
+  31,061 of 31,102 BSB verses; Mark 16:9-20 and
+  John 7:53-8:11 stand labeled untagged (no tags in the
+  Nestle-Aland reading), never guessed. Kid and Guided
+  never load the shards
 - @ scripture-reference chips that tap straight to the verse
 - Reading plans: 90 / 180 / 1-year / 2-year.
   Grace, no streaks. The journey always continues.
@@ -109,8 +121,8 @@ with it will anchor them. Especially in this modern world.
   verse lists, dictionary, Treasury, Reference-mode, and Kid-story
   shards are kept once opened. A book never opened
   needs a connection the first time. The Settings menu
-  carries one "Download All for Offline" button: all 133
-  files (66 books and every layer, about 48 MB) kept in one
+  carries one "Download All for Offline" button: all 199
+  files (66 books and every layer, about 61 MB) kept in one
   tap, with plain progress and a re-check that counts what
   the cache really holds. Download All asks the browser for
   persistent storage so the files are not evicted under
@@ -135,13 +147,13 @@ Library live in the household version.
 2. Deeper: traced roots, name meanings, thread forward — done
    (Dec 23, 2026): 831 traced entries (489 roots, 342 names) under
    Genesis (that day's count; the Bible-wide traced layer now
-   stands at 4,512 OT and 2,631 NT entries, v262); with the Bible-wide traced layer (piece 3) measured
+   stands at 4,520 OT and 2,631 NT entries, batch 12 part C); with the Bible-wide traced layer (piece 3) measured
    coverage is 84.2% of Genesis content words carrying a deep dive,
    the rest labeled not yet traced
 3. All 66 books + search + @ references — done (Dec 23, 2026):
    66 books / 1,189 chapters / 31,102 verses exact BSB, loaded book
    by book; traced layer Bible-wide (Hebrew roots OT, Greek roots NT,
-   name meanings) covering 79.8% of Old Testament and 80.9% of
+   name meanings) covering 79.8% of Old Testament and 81.0% of
    New Testament content words, the rest labeled not yet traced;
    word/phrase search
    with first mention starred, reference search, @ reference chips.
@@ -3384,16 +3396,16 @@ the per-book table below against the bundle,
 recomputes the bundle checksum published below,
 checks the Download All manifest (133 files, every
 one present on disk), counts the traced entries
-(4,512 OT / 2,631 NT), pins Kid story counts and
+(4,520 OT / 2,631 NT), pins Kid story counts and
 honesty labels (232 cards; 217 printed shortened/
 cleaned openings, 15 scan-damaged, 34 simplified
 titles), and checks every traced
 entry's listed English form actually stands in the
 BSB verse the panel anchors it to — the first
-aligned mention where one is named (1,316 entries;
+aligned mention where one is named (1,325 entries;
 the earlier English-form first verse is checked
-too), else the first mention (5,047 aligned). The
-391 alignNone entries are reported as the caution
+too), else the first mention (5,454 aligned). The
+372 alignNone entries are reported as the caution
 class: no verse has form and lemma tagged together,
 certainty uncertain, panel alignment caution
 stands, and their English-form first verse is still
@@ -3420,7 +3432,7 @@ Flag any summary adding interpretation, dropping
 the operative sense, or anchored where the form
 renders a different word without the panel saying
 so. The verse-text anchor check above now runs
-that last test across all 6,754 entries on every
+that last test across all 7,151 entries on every
 verify run; the sample keeps the gloss-and-verse
 reading human.
 
@@ -3875,3 +3887,63 @@ via OpenBible.info are CC BY 4.0. Full list in
     Collapse all, readable numbered senses, active
     filter banner with clear pill, ? lesson marks.
     Download All 133 files, about 48 MB.
+
+170cb. Gesenius checking batch 13, larger: next 320
+    highest-occurrence unchecked, 307 stand checked
+    (1,702 total), 56 corrected trims (exact substrings,
+    homograph leads/tails removed), 13 wrong-core
+    pulled (H7922 H2354 H6557 H6595 H6731 H1688 H6100 H1301 H1324 H2544 H4490 H1420 H2078);
+    3,947 remain unchecked, labeled; next H7203.
+    5,649 extracts stand in all.
+
+170cc. Reference completion batch 12 part C, not-yet
+    residual (Dec 25, 2026): FORM-U1/U2-uncertain tier
+    named, no gate lowered — contains-share and
+    lemma-in-verse both >=70 (100/100 on every accepted
+    form), gloss-in-aligned-verse verified, senses and
+    Strong's present, uncertain targets stay uncertain;
+    trap screen held absolutely/undone and
+    belongs/absorbed/outwardly/minus/surprising as
+    supplied/idiom glosses, multi-root verbs stay
+    untraced. 50 OT + 81 NT form patches, 8 OT
+    compound/name entries (bacuth, shahar, rishathaim,
+    Zeror, Recah, shalal, baz, hareseth), no NT entries;
+    traced layer 4,520 OT / 2,631 NT; coverage Genesis
+    84.2%, OT 79.8%, NT 81.0% (exact recount
+    13,073/15,520, 194,508/243,710, 58,608/72,352).
+    Alignment classes 5,454 aligned / 1,325 firstAlign /
+    372 alignNone. Version/cache bump left to the batch
+    integrator; nothing pushed.
+
+170cd. Morphology + reverse-interlinear ribbon v263
+    (Batch 12 part B, Dec 25, 2026; Joshua 11:04 PM:
+    build with the bracketed passages labeled
+    untagged): STEPBible TAHOT/TAGNT obtained from
+    github.com/STEPBible/STEPBible-Data (CC BY 4.0,
+    Tyndale House / STEPBible.org), reformatted into
+    66 per-book shards data/morph/<slug>.js (13.33 MB,
+    tuple dictionary + base-36 verse indices),
+    lazy-loaded in Reference only — Kid/Guided
+    unchanged and never load them. NT selector is the
+    Nestle-Aland reading (unbracketed N/n), OT the
+    translators' reading (Qere over Ketiv); Hebrew
+    cantillation stripped, vowel points kept; Psalm
+    titles fold into verse 1. 443,254 tagged words
+    (305,634 OT + 137,620 NT) in 31,061 of 31,102 BSB
+    verses; untagged 41 = Mark 16:9-20 + John
+    7:53-8:11 (25 verses, labeled untagged in the
+    ribbon) and 16 verses where the BSB prints no
+    text. 2 Cor 13:14 is tagged under BSB numbering
+    from the source's bracket reference (lemma index
+    numbering unchanged, folds into 13:13 there).
+    Ribbon pill in the Reference panel for traced and
+    untraced dives: horizontal scroll in original
+    order, Hebrew dir=rtl noted, card tap jumps the
+    panel to that word (prefix/suffix cards show
+    parsing only); morphology decoded plain English
+    with the technical code as badge in the ribbon
+    detail and the Reference summary Parsing row.
+    Glosses are STEPBible's English (NT BSB-based,
+    adapted), labeled, never claimed as the BSB's
+    exact word. Download All 199 files, about 61 MB.
+    Nothing pushed.

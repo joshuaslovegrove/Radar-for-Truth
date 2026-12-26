@@ -5,9 +5,9 @@
        Counts books/chapters/verses from the bundled
        data/books/*.js, diffs the per-book table
        against README, recomputes the bundle checksum,
-       checks the Download All manifest (133 files,
+       checks the Download All manifest (199 files,
        all present), counts traced entries
-       (4,512 OT / 2,631 NT), checks Kid story
+       (4,520 OT / 2,631 NT), checks Kid story
        counts/labels (232 cards, 217 printed
        shortened/cleaned openings, 15 scan-damaged
        title+reference, 34 simplified titles), and
@@ -41,8 +41,10 @@ const files = readdirSync(booksDir)
 
 const EXPECTED = {
   books: 66, chapters: 1189, verses: 31102,
-  downloadAll: 133, tracedOT: 4512, tracedNT: 2631,
-  alignedFirst: 5434, firstAlign: 1321, alignNone: 388,
+  downloadAll: 199, tracedOT: 4520, tracedNT: 2631,
+  morphTokens: 443254, morphTaggedVerses: 31061,
+  morphUntaggedVerses: 41,
+  alignedFirst: 5454, firstAlign: 1325, alignNone: 372,
   caseVariantAnchors: 13,
   kidStories: 232, kidPrinted: 217, kidDamaged: 15,
   kidSimplified: 34,
@@ -139,8 +141,9 @@ check("per-book table matches README",
     ? "; e.g. " + tableExamples.join("; ") : ""));
 
 /* Download All manifest: the offlineFileList() array in
-   app.js plus one data/books/<slug>.js per BOOKMETA entry
-   must total 133, and every listed file must exist. */
+   app.js plus one data/books/<slug>.js and one
+   data/morph/<slug>.js per BOOKMETA entry must total
+   199, and every listed file must exist. */
 const appJs = readFileSync(join(root, "app.js"), "utf8");
 const listMatch = appJs.match(
   /function offlineFileList\(\) \{([\s\S]*?)\n\}/);
@@ -154,18 +157,20 @@ vm.runInContext(
   sandbox, { filename: "bookmeta.js" });
 const bookmeta = sandbox.window.RADAR_BOOKMETA || [];
 const manifest = listed.concat(
-  bookmeta.map(b => "data/books/" + b.slug + ".js"));
+  bookmeta.map(b => "data/books/" + b.slug + ".js"),
+  bookmeta.map(b => "data/morph/" + b.slug + ".js"));
 const missingFiles = manifest.filter(f => !existsSync(join(root, f)));
-check("Download All manifest = 133 files",
+check("Download All manifest = 199 files",
   manifest.length === EXPECTED.downloadAll,
   manifest.length + " listed (" + listed.length +
-  " named + " + bookmeta.length + " books)");
+  " named + " + bookmeta.length + " books + " +
+  bookmeta.length + " morphology shards)");
 check("Download All files exist on disk",
   missingFiles.length === 0,
   missingFiles.length + " missing" +
   (missingFiles.length ? "; e.g. " + missingFiles.slice(0, 5).join(", ") : ""));
 
-/* Traced-entry counts vs the stated 4,512 OT / 2,631 NT. */
+/* Traced-entry counts vs the stated 4,520 OT / 2,631 NT. */
 const traced = [];
 for (const [file, key, label, expected] of [
   ["lexicon-ot.js", "RADAR_LEXICON_OT", "traced OT entries", EXPECTED.tracedOT],
@@ -437,7 +442,7 @@ check("Smooth Trail switch",
   idxHtml.includes("trail-focus") && idxHtml.includes("from") &&
   appJs.includes("paintDeepLinkNote(); /* v247") &&
   appJs.includes("onTrailVisit") &&
-  swJs.includes("radar-reference-completion-v262") &&
+  swJs.includes("radar-morphology-ribbon-v263") &&
   swJs.includes("e.waitUntil(refresh") &&
   stylesCss.includes("scrollbar-gutter:stable") &&
   stylesCss.includes("body.trail-focus .deep-link-hint{min-height:132px}") &&
@@ -451,7 +456,7 @@ check("Still Trail landing",
   stylesCss.includes(".verse.flash.steady{animation:none}") &&
   !stylesCss.includes(".verse.flash{background:var(--highlight); border-radius:8px; padding") &&
   idxHtml.includes("Adventure-Bible-Trail-/") &&
-  swJs.includes("radar-reference-completion-v262"));
+  swJs.includes("radar-morphology-ribbon-v263"));
 
 /* v249: instant Trail return — no fetch storm, tap feedback. */
 check("Instant Trail return",
@@ -459,36 +464,36 @@ check("Instant Trail return",
   !swJs.includes("isNetworkFirst(url) ||") &&
   appJs.includes("Returning to Trail…") &&
   appJs.includes("returnWired") &&
-  swJs.includes("radar-reference-completion-v262"));
+  swJs.includes("radar-morphology-ribbon-v263"));
 
 /* v250: Verse popup rides the return URL. */
 check("Verse popup return road",
   appJs.includes('out.popup = "verse"') &&
   appJs.includes('"&popup=" + trailReturn.popup') &&
-  swJs.includes("radar-reference-completion-v262"),
+  swJs.includes("radar-morphology-ribbon-v263"),
   "popup=verse survives Trail->Radar->Trail; " +
   "Back pill returns ?milestone=N&popup=verse");
 
 /* v251: Reference completion batch 1. */
 check("Reference completion batch 1",
-  appJs.includes("80.9% New") &&
-  swJs.includes("radar-reference-completion-v262"),
+  appJs.includes("81.0% New") &&
+  swJs.includes("radar-morphology-ribbon-v263"),
   "coverage 78.8 OT / 78.9 NT, Gesenius batch 2, " +
   "Treasury top ten, Easton/Smith caps deepened");
 
 /* v253: Reference completion batch 2. */
 check("Reference completion batch 2",
-  appJs.includes("80.9% New") &&
+  appJs.includes("81.0% New") &&
   appJs.includes("batch 8 v259") &&
-  swJs.includes("radar-reference-completion-v262"),
+  swJs.includes("radar-morphology-ribbon-v263"),
   "JFB 400/Henry 600/Thayer 600/ISBE 600+884, " +
   "Gesenius batch 3 (220 checked), coverage 79.0/79.0");
 
 /* v254: Reference completion batch 3. */
 check("Reference completion batch 3",
   appJs.includes("batch 8 v259") &&
-  appJs.includes("80.9% New") &&
-  swJs.includes("radar-reference-completion-v262"),
+  appJs.includes("81.0% New") &&
+  swJs.includes("radar-morphology-ribbon-v263"),
   "ISBE 3,992, Easton/Smith full, JFB/Henry 1,200, " +
   "Thayer 1,800, Gesenius batch 4 (255 checked), " +
   "coverage 79.1/79.1");
@@ -498,7 +503,7 @@ check("Reference completion batch 4",
   appJs.includes("batch 8 v259") &&
   appJs.includes("full article") &&
   appJs.includes("full note") &&
-  swJs.includes("radar-reference-completion-v262"),
+  swJs.includes("radar-morphology-ribbon-v263"),
   "JFB full notes, Thayer full articles (5,281), " +
   "Gesenius batch 5 (292 checked), Septuagint " +
   "tappable 2,952, Henry excerpt limit named");
@@ -507,10 +512,10 @@ check("Reference completion batch 4",
 /* v256: Reference completion batch 5. */
 check("Reference completion batch 5",
   appJs.includes("batch 8 v259") &&
-  appJs.includes("80.9% New") &&
-  appJs.includes('OFFLINE_CACHE = "radar-reference-completion-v262"') &&
+  appJs.includes("81.0% New") &&
+  appJs.includes('OFFLINE_CACHE = "radar-morphology-ribbon-v263"') &&
   !appJs.includes('"79.2% Old " + +') &&
-  swJs.includes("radar-reference-completion-v262"),
+  swJs.includes("radar-morphology-ribbon-v263"),
   "Gesenius batch 6 (371 checked), Thayer 5,291, " +
   "traced 3,768/2,012, coverage 79.2/79.2, audit fixes");
 
@@ -519,9 +524,9 @@ check("Reference completion batch 5",
 check("Reference completion batch 6",
   appJs.includes("batch 8 v259") &&
   appJs.includes("Verse match \u2014 not traced") &&
-  appJs.includes('OFFLINE_CACHE = "radar-reference-completion-v262"') &&
-  !appJs.includes('"48 MB in all') === false &&
-  swJs.includes("radar-reference-completion-v262"),
+  appJs.includes('OFFLINE_CACHE = "radar-morphology-ribbon-v263"') &&
+  !appJs.includes('"61 MB in all') === false &&
+  swJs.includes("radar-morphology-ribbon-v263"),
   "verse-match 16,374 rows never traced, Gesenius " +
   "batch 7 (445 checked), Thayer G52 split (5,292), " +
   "traced 3,783/2,020, coverage 79.2/79.4");
@@ -529,8 +534,8 @@ check("Reference completion batch 6",
 /* v258: Reference completion batch 7. */
 check("Reference completion batch 7",
   appJs.includes("batch 8 v259") &&
-  appJs.includes("80.9% New") &&
-  swJs.includes("radar-reference-completion-v262"),
+  appJs.includes("81.0% New") &&
+  swJs.includes("radar-morphology-ribbon-v263"),
   "Gesenius batch 8 (561 checked), u=2 tier 192 entries, " +
   "verse-match guarded 16,126 rows, traced 3,897/2,098, " +
   "coverage 79.4/79.8");
@@ -538,8 +543,8 @@ check("Reference completion batch 7",
 /* v259: Reference completion batch 8. */
 check("Reference completion batch 8",
   appJs.includes("batch 8 v259") &&
-  appJs.includes("80.9% New") &&
-  swJs.includes("radar-reference-completion-v262"),
+  appJs.includes("81.0% New") &&
+  swJs.includes("radar-morphology-ribbon-v263"),
   "Gesenius batch 9 (714 checked), manual gates " +
   "81 entries + 53 form patches, traced 3,956/2,120, " +
   "coverage 79.5/79.9");
@@ -547,12 +552,12 @@ check("Reference completion batch 8",
 /* v260: Reference completion batch 9. */
 check("Reference completion batch 9",
   appJs.includes("batch 9 v260") &&
-  appJs.includes("80.9% New") &&
+  appJs.includes("81.0% New") &&
   appJs.includes("THAYER_BASE") &&
   appJs.includes("absenceRow") &&
   !appJs.includes("if (!e) return; /* honest absence */") &&
   !appJs.includes("if (!data[num]) return; /* honest absence */") &&
-  swJs.includes("radar-reference-completion-v262"),
+  swJs.includes("radar-morphology-ribbon-v263"),
   "Gesenius batch 10 (904 checked), U1b hapax names " +
   "352 OT + 98 NT, traced 4,308/2,218, coverage " +
   "79.6/80.1, Thayer/Strong's absence labeled at " +
@@ -562,17 +567,17 @@ check("Reference completion batch 9",
 /* v261: Reference completion batch 10. */
 check("Reference completion batch 10",
   appJs.includes("batch 10 v261") &&
-  appJs.includes("80.9% New") &&
+  appJs.includes("81.0% New") &&
   appJs.includes("full section") &&
   appJs.includes("More Greek renderings") &&
   appJs.includes("ISBE sends this entry to") &&
   appJs.includes("has no note") &&
   appJs.includes("Most occurrences:") &&
   appJs.includes("Translation breakdown") &&
-  appJs.includes("Morphology badge: not in this copy") &&
+  appJs.includes("Morphology and original word order") &&
   appJs.includes("Reverse") &&
   stylesCss.includes(".lemma-filter-pill") &&
-  swJs.includes("radar-reference-completion-v262"),
+  swJs.includes("radar-morphology-ribbon-v263"),
   "Gesenius batch 11 (1,133 checked), lc1 noun/verb " +
   "79 OT + 147 NT + u2 severity/tearing, FORM-U1 " +
   "22 OT + 25 NT + trumpets, traced 4,387/2,367, " +
@@ -581,15 +586,77 @@ check("Reference completion batch 10",
 /* v262: Reference completion batch 11 + Reference UX. */
 check("Reference completion batch 11",
   appJs.includes("batch 11 v262") &&
-  appJs.includes("80.9% New") &&
+  appJs.includes("81.0% New") &&
   appJs.includes("ref-summary") &&
   appJs.includes("ref-source-bar") &&
   appJs.includes("Filter on: gloss") &&
   stylesCss.includes(".ref-summary") &&
-  swJs.includes("radar-reference-completion-v262"),
+  swJs.includes("radar-morphology-ribbon-v263"),
   "Gesenius batch 12 (1,395 checked), residual " +
   "125 OT + 264 NT entries, traced 4,512/2,631, " +
   "coverage 84.2/79.8/80.9, Reference UX Heavy only");
+
+/* Batch 12 part C: not-yet residual FORM-U1/U2-
+   uncertain tier, no gate lowered. */
+check("Reference completion batch 12 part C",
+  appJs.includes("batch 12 part C") &&
+  appJs.includes("81.0% New"),
+  "50 OT + 81 NT form patches to uncertain targets " +
+  "(stay uncertain), 8 OT compound/name entries, " +
+  "traps held, traced 4,520/2,631, coverage " +
+  "84.2/79.8/81.0");
+
+/* Batch 12 part B v263: morphology + ribbon shards.
+   Counts recomputed from data/morph/*.js; bracketed
+   passages empty, 2 Cor 13:14 tagged under BSB
+   numbering, Reference-only gate in app.js. */
+{
+  let morphTokens = 0, morphTagged = 0, morphUntagged = 0;
+  const morphBySlug = {};
+  for (const b of bookmeta) {
+    vm.runInContext(readFileSync(
+      join(root, "data", "morph", b.slug + ".js"), "utf8"),
+      sandbox, { filename: b.slug + ".js" });
+    const d = sandbox.window.RADAR_MORPH[b.slug];
+    morphBySlug[b.slug] = d;
+    for (const chapter of d.c) {
+      for (const verse of chapter) {
+        if (verse) {
+          morphTagged++;
+          morphTokens += verse.split(" ").length;
+        } else morphUntagged++;
+      }
+    }
+  }
+  const morphVerse = (slug, c, v) => {
+    const d = morphBySlug[slug];
+    const verse = d.c[c - 1][v - 1];
+    return verse ? verse.split(" ")
+      .map(x => d.v[parseInt(x, 36)]) : [];
+  };
+  check("Morphology ribbon batch 12 part B",
+    morphTokens === EXPECTED.morphTokens &&
+    morphTagged === EXPECTED.morphTaggedVerses &&
+    morphUntagged === EXPECTED.morphUntaggedVerses &&
+    morphVerse("genesis", 1, 1).length === 7 &&
+    morphVerse("genesis", 1, 1)[0]
+      .includes("|H7225|") &&
+    morphVerse("john", 1, 1).length === 17 &&
+    morphVerse("mark", 16, 9).length === 0 &&
+    morphVerse("mark", 16, 20).length === 0 &&
+    morphVerse("john", 7, 53).length === 0 &&
+    morphVerse("john", 8, 11).length === 0 &&
+    morphVerse("2-corinthians", 13, 14).length === 20 &&
+    appJs.includes("appendMorphRibbon") &&
+    appJs.includes("Original order") &&
+    appJs.includes('ribbon.dir = "rtl"') &&
+    stylesCss.includes(".morph-ribbon") &&
+    swJs.includes("radar-morphology-ribbon-v263"),
+    morphTokens.toLocaleString("en-US") + " tagged " +
+    "words, " + morphTagged.toLocaleString("en-US") +
+    " tagged verses, " + morphUntagged + " untagged " +
+    "(Mark 16:9-20, John 7:53-8:11, blank BSB verses)");
+}
 
 /* Data-count pins (v261): the partial counts the
    copy states, recomputed from the shards so drift
@@ -736,13 +803,13 @@ const setFromApp = name => {
 const gesChecked = setFromApp("GESENIUS_CHECKED");
 const gesCorrected = setFromApp("GESENIUS_CORRECTED");
 check("Gesenius extracts and checking",
-  Object.keys(gesenius).length === 5662 &&
-    gesChecked.size === 1395 &&
-    gesCorrected.size === 218 &&
+  Object.keys(gesenius).length === 5649 &&
+    gesChecked.size === 1702 &&
+    gesCorrected.size === 274 &&
     [...gesChecked].every(n => gesenius[n]) &&
     [...gesCorrected].every(n => gesChecked.has(n)) &&
-    Object.keys(gesenius).length - gesChecked.size === 4267,
-  "5,662 extracts, " + gesChecked.size + " checked (" +
+    Object.keys(gesenius).length - gesChecked.size === 3947,
+  "5,649 extracts, " + gesChecked.size + " checked (" +
   gesCorrected.size + " corrected), " +
   (Object.keys(gesenius).length - gesChecked.size) +
   " unchecked");

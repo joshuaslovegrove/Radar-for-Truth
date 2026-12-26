@@ -51,6 +51,28 @@
   Revelation 12:18 sit inside BSB 3 John 1:14 and
   Revelation 12:17. Verse text is the bundled BSB, resolved
   at runtime.
+- **Morphology + reverse-interlinear ribbon (v263,
+  Reference mode only):** STEPBible TAHOT (Translators
+  Amalgamated Hebrew OT) and TAGNT (Translators
+  Amalgamated Greek NT), created by Tyndale House /
+  STEPBible.org, licensed CC BY 4.0
+  (https://creativecommons.org/licenses/by/4.0/),
+  obtained from github.com/STEPBible/STEPBible-Data
+  and reformatted into per-book shards
+  (data/morph/<slug>.js): original word in verse
+  order, transliteration, STEPBible's English gloss,
+  Strong's number, and morphology code, decoded in
+  plain English in the app. Changes made: NT rows
+  selected to the Nestle-Aland reading (so
+  Mark 16:9-20 and John 7:53-8:11 stand untagged);
+  Hebrew cantillation marks stripped, vowel points
+  kept; prefix/suffix slashes removed; Psalm titles
+  folded into verse 1; 3 John 1:15, Revelation 12:18,
+  and 2 Corinthians 13:13-14 remapped to BSB verse
+  numbering; 14 empty placeholder rows dropped.
+  443,254 tagged words in 31,061 of 31,102 BSB
+  verses. Morphology code meanings follow STEPBible
+  TEHMC/TEGMC expansions (CC BY 4.0).
 - **Plain sense summaries:** original plain-English wording
   written for this app, generated from the Strong's gloss and
   the English renderings (six high-traffic words hand-written
@@ -134,16 +156,16 @@
 - **Reference lexicons (v70):** Gesenius' Hebrew Lexicon, Wilhelm
   Gesenius, English translation by Samuel Prideaux Tregelles
   (1847), public domain; short extracts via the Real Bible
-  Translation Project (realbible.tech), CC BY 4.0. 1,395
+  Translation Project (realbible.tech), CC BY 4.0. 1,702
   high-traffic extracts checked against BDB (1906), traced
   Plain sense, and cited verses in exact BSB, labeled
-  checked in the app (238 corrected across checking batches,
-  218 standing in the corrected-label set: homograph
+  checked in the app (294 corrected across checking batches,
+  274 standing in the corrected-label set: homograph
   leads trimmed or Hebrew reference numbering aligned to
-  the BSB; 79 wrong-core/borderline extracts pulled across
-  checking batches); the remaining 4,267 labeled unchecked.
-  5,662 extracts stand in all; Hebrew numbers without one
-  (2,851 of 8,513) show no Gesenius pill — the extracts are
+  the BSB; 92 wrong-core/borderline extracts pulled across
+  checking batches); the remaining 3,947 labeled unchecked.
+  5,649 extracts stand in all; Hebrew numbers without one
+  (2,864 of 8,513) show no Gesenius pill — the extracts are
   a subset, never claimed complete. Thayer's Greek-English Lexicon, Joseph
   Henry Thayer (1889), public domain; Every Promise edition,
   CC0. Full articles, no cap (v255), keyed by Strong's number:

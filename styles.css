@@ -5135,3 +5135,60 @@ html[data-easy="on"] .ref-filter-clear{min-height:64px}
 html[data-easy="on"] .ref-summary,
 html[data-easy="on"] .ref-lexicon,
 html[data-easy="on"] .ref-senses-list{line-height:1.85}
+
+/* Morphology + reverse-interlinear ribbon v263:
+   Reference only by construction in app.js.
+   Horizontal scroll in original order; Hebrew
+   ribbon carries dir=rtl so the first word
+   stands at the right. Cards are real buttons
+   with large targets; the current word's card
+   carries a labeled border, never color alone. */
+.morph-intro{line-height:1.6}
+.morph-ribbon{
+  display:flex; gap:8px; overflow-x:auto;
+  padding:8px 2px 12px; margin:4px 0;
+  scroll-snap-type:x proximity;
+  -webkit-overflow-scrolling:touch;
+}
+.morph-card{
+  flex:0 0 auto; scroll-snap-align:start;
+  display:flex; flex-direction:column; gap:2px;
+  align-items:center; text-align:center;
+  min-width:104px; max-width:168px; min-height:52px;
+  padding:10px 12px; border-radius:14px;
+  background:var(--surface2); color:var(--text);
+  border:2px solid var(--control-border);
+  font:inherit; cursor:pointer;
+}
+.morph-card:hover{border-color:var(--accent)}
+.morph-card:focus-visible{
+  outline:4px solid var(--accent); outline-offset:2px;
+}
+.morph-card-current{
+  border:3px solid var(--accent);
+  box-shadow:inset 0 0 0 2px var(--surface);
+}
+.morph-card-orig{
+  font-size:1.35em; line-height:1.5; font-weight:bold;
+}
+.morph-card-translit{color:var(--muted); font-size:.92em}
+.morph-card-gloss{line-height:1.4}
+.morph-card-meta{
+  color:var(--muted); font-size:.85em; line-height:1.4;
+}
+.morph-detail{
+  background:var(--surface2); color:var(--text);
+  border:2px solid var(--control-border);
+  border-radius:14px; padding:10px 14px; margin:4px 0 8px;
+  line-height:1.6;
+}
+.morph-detail-head{margin:4px 0}
+.morph-detail-orig{font-size:1.25em}
+.morph-detail-plain{margin:4px 0}
+.morph-badge{font-weight:bold}
+.morph-untagged{line-height:1.6}
+.morph-retry{min-height:52px; padding:10px 16px}
+.morph-credit{line-height:1.55}
+html[data-easy="on"] .morph-card{min-height:64px; min-width:124px}
+html[data-easy="on"] .morph-retry{min-height:64px}
+html[data-easy="on"] .morph-detail{line-height:1.85}

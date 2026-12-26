@@ -1,3 +1,42 @@
+/* Morphology + reverse-interlinear ribbon v263
+   (Batch 12 part B, Dec 25, 2026; Joshua 11:04 PM:
+   build with the bracketed passages labeled
+   untagged). STEPBible TAHOT/TAGNT (CC BY 4.0)
+   obtained from github.com/STEPBible/STEPBible-Data;
+   66 per-book shards data/morph/<slug>.js
+   (13.33 MB), lazy-loaded Reference only — Kid and
+   Guided unchanged, never load them. 443,254 tagged
+   words, 31,061 of 31,102 BSB verses; untagged:
+   Mark 16:9-20 + John 7:53-8:11 (25 verses, NA
+   reading carries no tags there) and 16 verses
+   where the BSB prints no text. Ribbon pill in the
+   Reference panel (traced and untraced dives):
+   horizontal scroll in original order, Hebrew
+   dir=rtl noted, card tap jumps the panel to that
+   word; morphology decoded plain English with the
+   technical code as badge, in the ribbon detail
+   and the Reference summary Parsing row. Glosses
+   STEPBible's (NT BSB-based, adapted), labeled.
+   2 Cor 13:14: source bracket numbering tags it
+   under BSB numbering, so the ribbon tags it
+   (lemma index numbering unchanged). Download All
+   199 files, about 61 MB. */
+/* Reference completion batch 12 part C (Dec 25, 2026):
+   not-yet residual, FORM-U1/U2-uncertain tier named,
+   no gate lowered — contains-share and lemma-in-verse
+   both >=70 (100/100 on every accepted form),
+   gloss-in-aligned-verse verified, senses and
+   Strong's present, uncertain targets stay uncertain;
+   trap screen held absolutely/undone (OT) and
+   belongs/absorbed/outwardly/minus/surprising (NT)
+   as supplied/idiom glosses; multi-root verbs stay
+   untraced. 50 OT + 81 NT form patches, 8 OT
+   compound/name entries (bacuth shahar rishathaim
+   Zeror Recah shalal baz hareseth), no NT entries;
+   traced 4,520 OT / 2,631 NT; coverage Genesis
+   84.2%, OT 79.8%, NT 81.0% (exact recount
+   13,073/15,520, 194,508/243,710, 58,608/72,352).
+   Version/cache bump left to the batch integrator. */
 /* Reference completion batch 11 v262 (Dec 25, 2026):
    Gesenius checking batch 12, larger — next 280
    checked, 262 stand (1,395 total), 29 corrected
@@ -8630,7 +8669,7 @@ function renderContext() {
 
 /* ---------- reader ---------- */
 /* Coverage notes v178 (Joshua, Dec 25 2026,
-   7:00 AM): the three untagged passages name
+   7:00 AM): the two untagged passages name
    themselves where they stand in Read, and
    Strong's results carry the exact exclusion
    line in the header — no FAQ dependence. */
@@ -8641,9 +8680,6 @@ function untaggedPassageHere() {
   }
   if (name === "John" && (chapter === 7 || chapter === 8)) {
     return "John 7:53\u20138:11";
-  }
-  if (name === "2 Corinthians" && chapter === 13) {
-    return "2 Cor 13:14";
   }
   return "";
 }
@@ -10815,7 +10851,7 @@ function openVersePill(v, numEl) {
       bookIdx === b && chapter === c) ? untaggedPassageHere() : "";
     note.textContent = untagged
       ? "Tracing note: " + untagged + " carries no root tags in the app's data, so words below may stand untraced. Nothing is guessed."
-      : "English order, as the BSB prints it. The app's data does not carry the original Hebrew/Greek word order for a verse, so none is shown or invented. Each traced word names the original word it maps to and why.";
+      : "English order, as the BSB prints it. For the original Hebrew/Greek order with each word's grammar, open a word dive in Reference and tap \u201cOriginal order \u00b7 morphology.\u201d Each traced word below names the original word it maps to and why.";
     box.appendChild(note);
     const text = verseTextAt(b, c, v) || "";
     const list = document.createElement("div");
@@ -16328,11 +16364,11 @@ const PANEL_EXPLAINERS = {
       "Most untraced words are names, places, or " +
       "everyday connector words. About 80 in 100 " +
       "content words are traced so far (79.8% Old " +
-      "Testament, 80.9% New Testament), and the " +
+      "Testament, 81.0% New Testament), and the " +
       "traced set grows by verification, not by " +
       "filling blanks.",
     heavy: "Not yet traced, by the counting rule: " +
-      "79.8% of Old Testament and 80.9% of New " +
+      "79.8% of Old Testament and 81.0% of New " +
       "Testament content words carry a " +
       "verified root (parts of compound words " +
       "counted, small connector words left out). Most untraced words " +
@@ -16344,7 +16380,22 @@ const PANEL_EXPLAINERS = {
       "pills stand only on an exact Easton (1897) " +
       "or Smith (1884) entry-word match, labeled " +
       "background, not Scripture."
-  }
+  },
+  "morph-ribbon": {
+    heavy: "Reverse interlinear ribbon (Reference " +
+      "only): every tagged word of this verse in " +
+      "original order — Hebrew right to left, Greek " +
+      "left to right — with transliteration, " +
+      "STEPBible's gloss, Strong's number, and the " +
+      "grammar code for that exact occurrence, " +
+      "decoded in plain words under the ribbon. " +
+      "Tap a card and the panel jumps to that word. " +
+      "Data: STEPBible TAHOT/TAGNT (CC BY 4.0); NT " +
+      "follows the Nestle-Aland reading, so Mark " +
+      "16:9–20 and John 7:53–8:11 stand labeled " +
+      "untagged. Glosses are STEPBible's English, " +
+      "not a claim about the BSB's exact word."
+  },
 };
 function explainerText(key) {
   const e = PANEL_EXPLAINERS[key];
@@ -16578,11 +16629,10 @@ function appendAbbrevHint(parent, found) {
     "Dictionary shorthand in plain words: " +
     found.map(t => t + " = " + REF_ABBREV_PLAIN[t])
       .join("; ") +
-    ". Stem names like Qal and Hiphil describe the " +
-    "dictionary's senses. They are not a parsing of " +
-    "this verse's form — this copy carries no " +
-    "part-of-speech, stem, or tense per occurrence, " +
-    "so none is guessed.",
+    ". Stem names like Qal and Hiphil here describe " +
+    "the dictionary's senses. The parsing of this " +
+    "verse's exact form stands in the Reference " +
+    "summary and the original-order ribbon.",
     "ref-abbrev");
   parent.appendChild(line);
 }
@@ -16713,26 +16763,69 @@ function buildRefSummaryCard(opts) {
         ? "no tagged occurrences to rank."
         : "loading…");
   const parseRow = row("Parsing",
-    "not in this copy — no part-of-speech, stem, " +
-    "or tense per occurrence, and no original " +
-    "word order, so no morphology badge or " +
-    "reverse-interlinear ribbon is guessed. Stem " +
-    "names inside dictionary text (Qal, Hiphil, " +
-    "and kin) are expanded in plain words where " +
-    "they stand.");
+    opts.origin
+      ? "loading this occurrence's grammar…"
+      : "per occurrence, in the verse ribbon — open " +
+        "this word in reading (Reference) and tap " +
+        "“Original order · morphology.” This list " +
+        "view holds every occurrence, so no single " +
+        "parsing stands here.");
   appendMicroTip(parseRow,
-    "What parsing would be, and why none is shown",
+    "What parsing is, and where it stands",
     "Parsing names each occurrence's grammar: " +
     "part of speech, Hebrew stem (Qal is the basic " +
     "shape; Hiphil is often causative, “cause " +
-    "to …”), tense, person, and number. This copy's " +
-    "word matching carries gloss and verse only, " +
-    "so a badge here would be a guess. Where a " +
-    "dictionary itself uses stem names or short " +
-    "forms (fig. = figuratively, lit. = literally, " +
-    "cf. = compare), the plain words stand beside " +
-    "them in that entry.",
+    "to …”), tense, person, and number — or Greek " +
+    "tense, voice, mood, and case. It comes from " +
+    "STEPBible TAHOT/TAGNT tagging (CC BY 4.0), " +
+    "the same data behind the reverse-interlinear " +
+    "ribbon. Bracketed passages (Mark 16:9–20, " +
+    "John 7:53–8:11) carry no tags in that reading " +
+    "and stand labeled untagged, never guessed. " +
+    "Stem names inside dictionary text are a " +
+    "different thing — the dictionary's senses, " +
+    "expanded in plain words where they stand.",
     "ref-parsing");
+  if (opts.origin) {
+    const parseNumbers = parseStrongsNumbers(opts.strongs);
+    const parseRef = opts.origin;
+    ensureMorph(parseRef[0]).then(data => {
+      if (!card.isConnected && !document.contains(card)) return;
+      const tokens = morphTokens(data, parseRef);
+      const meta = BOOKMETA[parseRef[0]];
+      if (!tokens) {
+        parseRow.lastChild.textContent =
+          morphUntaggedLabel(parseRef);
+        return;
+      }
+      const matches = tokens.filter(t =>
+        parseNumbers.includes(t.strongs));
+      if (!matches.length) {
+        parseRow.lastChild.textContent =
+          "no " + (parseNumbers.join("/") || "Strong's") +
+          " tag stands in " + refText(parseRef) +
+          " in STEPBible tagging, so no parsing is " +
+          "claimed for this occurrence — the ribbon " +
+          "shows every tagged word of the verse.";
+        return;
+      }
+      const tok = matches[0];
+      parseRow.lastChild.textContent =
+        (matches.length > 1
+          ? "first " + tok.strongs + " in " +
+            refText(parseRef) + " — "
+          : "this occurrence — ") +
+        tok.orig + (tok.translit
+          ? " (" + tok.translit + ")" : "") + ": " +
+        decodeMorph(tok.code, meta.testament) +
+        ". Grammar code: " + tok.code + ".";
+    }).catch(() => {
+      if (!card.isConnected && !document.contains(card)) return;
+      parseRow.lastChild.textContent =
+        "could not load this book's grammar tags — " +
+        "check the connection; nothing is guessed.";
+    });
+  }
   if (!opts.lemmaStats) {
     const numbers = parseStrongsNumbers(opts.strongs);
     if (!numbers.length) {
@@ -16967,6 +17060,554 @@ function buildRefSourceBar(drawerBody) {
   return bar;
 }
 
+/* Morphology + reverse-interlinear ribbon v263
+   (Batch 12 part B; Joshua, Dec 25 2026, 11:04 PM:
+   build with the bracketed passages labeled
+   untagged). STEPBible TAHOT/TAGNT (CC BY 4.0)
+   per-book shards under data/morph/, lazy-loaded
+   in Reference only — Kid and Guided never load
+   them and stand unchanged. OT rows follow the
+   reading translators use (Qere over Ketiv);
+   NT rows follow the Nestle-Aland reading, so
+   Mark 16:9-20 and John 7:53-8:11 carry no tags
+   and stand labeled untagged, never guessed.
+   443,254 tagged words in 31,061 of 31,102 BSB
+   verses; the other 41 verses are those two
+   bracketed passages (25 verses) and 16 verses
+   where the BSB prints no text. Glosses are
+   STEPBible's English (NT glosses BSB-based,
+   adapted by STEPBible) — labeled as glosses,
+   never claimed as the BSB's exact word.
+   Hebrew cantillation marks are not carried;
+   vowel points stand. Psalm titles fold into
+   verse 1, where the BSB prints them. */
+function ensureMorph(bookIdx) {
+  const meta = BOOKMETA[bookIdx];
+  if (!meta) return Promise.reject(new Error("no book"));
+  const file = "data/morph/" + meta.slug + ".js";
+  const held = window.RADAR_MORPH &&
+    window.RADAR_MORPH[meta.slug];
+  const valid = d => d && Array.isArray(d.v) &&
+    Array.isArray(d.c) && d.c.length === meta.chapters;
+  if (valid(held)) return Promise.resolve(held);
+  if (held) delete window.RADAR_MORPH[meta.slug];
+  return loadShard(file).then(() => {
+    const data = window.RADAR_MORPH &&
+      window.RADAR_MORPH[meta.slug];
+    if (!valid(data)) {
+      if (window.RADAR_MORPH) {
+        delete window.RADAR_MORPH[meta.slug];
+      }
+      forgetShard(file);
+      throw new Error("empty or damaged morphology file: " + file);
+    }
+    shardRetry.delete(file);
+    return data;
+  });
+}
+function morphTokens(data, ref) {
+  if (!data || !ref) return null;
+  const chapter = data.c[ref[1] - 1];
+  const verse = chapter && chapter[ref[2] - 1];
+  if (typeof verse !== "string" || !verse) return null;
+  return verse.split(" ").map(part => {
+    const f = String(data.v[parseInt(part, 36)] || "")
+      .split("|");
+    return { orig: f[0] || "", translit: f[1] || "",
+      strongs: f[2] || "", gloss: f[3] || "",
+      code: f[4] || "" };
+  });
+}
+const MORPH_PERSON = { "1": "1st person", "2": "2nd person",
+  "3": "3rd person" };
+const MORPH_GENDER = { m: "masculine", f: "feminine",
+  b: "common gender", c: "common gender" };
+const MORPH_NUMBER = { s: "singular", p: "plural",
+  d: "dual" };
+const MORPH_STATE = { a: "absolute state",
+  c: "construct state", d: "definite state" };
+function morphPersonGenderNumber(rest) {
+  const parts = [];
+  if (MORPH_PERSON[rest[0]]) parts.push(MORPH_PERSON[rest[0]]);
+  if (MORPH_GENDER[rest[1]]) parts.push(MORPH_GENDER[rest[1]]);
+  if (MORPH_NUMBER[rest[2]]) parts.push(MORPH_NUMBER[rest[2]]);
+  return parts.join(", ");
+}
+const MORPH_STEMS = {
+  q: "Qal stem (the basic shape)",
+  N: "Niphal stem (often passive or reflexive)",
+  p: "Piel stem (often intensive or active in a fuller sense)",
+  P: "Pual stem (passive counterpart of Piel)",
+  h: "Hiphil stem (often causative: “cause to …”)",
+  H: "Hophal stem (passive counterpart of Hiphil)",
+  t: "Hithpael stem (often reflexive or reciprocal)",
+  D: "Nithpael stem", c: "Tiphil stem",
+  a: "Aphel stem", e: "Shaphel stem", i: "Hitpeel stem",
+  M: "Hitpaal stem", O: "Polal stem", Q: "Peil stem",
+  u: "Hothpaal stem", v: "Hishtaphel stem"
+};
+const MORPH_STEMS_ARAMAIC = {
+  q: "Peal stem (the basic shape)",
+  p: "Pael stem", P: "Hitpeel stem", h: "Haphel stem",
+  a: "Aphel stem", e: "Shaphel stem", i: "Hitpeel stem",
+  M: "Hitpaal stem", Q: "Peil stem", u: "Hitpael stem",
+  v: "Ishtaphel stem"
+};
+function decodeHebrewSegment(seg, aramaic) {
+  if (!seg) return "";
+  let lang = aramaic ? "Aramaic" : "";
+  if (/^[HA][VNARCDTPS]/.test(seg) ||
+      seg === "Hc" || seg === "Ac") {
+    lang = seg[0] === "A" ? "Aramaic" : "";
+    seg = seg.slice(1);
+  }
+  const pos = seg[0], rest = seg.slice(1);
+  if (pos === "c") return "consecutive conjunction (and)";
+  if (pos === "C") return "conjunction";
+  if (pos === "D") return "adverb";
+  if (pos === "R") {
+    return rest === "d"
+      ? "preposition with the definite article"
+      : "preposition";
+  }
+  if (pos === "T") {
+    const kinds = { d: "definite article",
+      a: "definite article (Aramaic)",
+      o: "object marker (points to the object; not translated)",
+      r: "relative particle", n: "negative particle",
+      i: "interrogative particle", j: "interjection",
+      m: "demonstrative particle", c: "conditional particle" };
+    return kinds[rest] || "particle";
+  }
+  if (pos === "P") {
+    if (rest[0] === "i") return "interrogative pronoun";
+    return "personal pronoun" +
+      (rest[0] === "p" && rest.length > 1
+        ? ", " + morphPersonGenderNumber(rest.slice(1)) : "");
+  }
+  if (pos === "S") {
+    if (rest === "d") return "directional suffix (toward)";
+    if (rest === "h") return "paragogic he suffix";
+    if (rest === "n") return "paragogic nun suffix";
+    return "pronominal suffix" +
+      (rest[0] === "p" && rest.length > 1
+        ? ", " + morphPersonGenderNumber(rest.slice(1)) : "");
+  }
+  if (pos === "N" || pos === "A") {
+    const kinds = pos === "N"
+      ? { c: "common noun", g: "gentilic noun (a people)",
+          t: "noun of title" }
+      : { a: "adjective", c: "numerical adjective",
+          o: "ordinal adjective" };
+    if (pos === "N" && rest[0] === "p") {
+      const who = { m: "proper name (masculine)",
+        f: "proper name (feminine)",
+        l: "proper name (place)",
+        t: "proper name (title)" };
+      return (lang ? lang + " " : "") +
+        (who[rest[1]] || "proper name");
+    }
+    const parts = [kinds[rest[0]] ||
+      (pos === "N" ? "noun" : "adjective")];
+    if (MORPH_GENDER[rest[1]]) parts.push(MORPH_GENDER[rest[1]]);
+    if (MORPH_NUMBER[rest[2]]) parts.push(MORPH_NUMBER[rest[2]]);
+    if (MORPH_STATE[rest[3]]) parts.push(MORPH_STATE[rest[3]]);
+    return (lang ? lang + " " : "") + parts.join(", ");
+  }
+  if (pos === "V") {
+    const stemTable = lang === "Aramaic"
+      ? Object.assign({}, MORPH_STEMS, MORPH_STEMS_ARAMAIC)
+      : MORPH_STEMS;
+    const stem = stemTable[rest[0]] || "verb stem";
+    const form = rest[1], tail = rest.slice(2);
+    let formText = "";
+    if (form === "p") formText = "perfect (completed action)";
+    else if (form === "i") formText = "imperfect (ongoing or future)";
+    else if (form === "w") formText = "consecutive imperfect (narrative past)";
+    else if (form === "q") formText = "consecutive perfect";
+    else if (form === "v") formText = "imperative (command)";
+    else if (form === "j") formText = "jussive (let … / may …)";
+    else if (form === "u") formText = "conjunction + imperfect";
+    else if (form === "r" || form === "s") {
+      formText = (form === "s" ? "passive " : "") + "participle";
+      const parts = [];
+      if (MORPH_GENDER[tail[0]]) parts.push(MORPH_GENDER[tail[0]]);
+      if (MORPH_NUMBER[tail[1]]) parts.push(MORPH_NUMBER[tail[1]]);
+      if (MORPH_STATE[tail[2]]) parts.push(MORPH_STATE[tail[2]]);
+      return (lang ? lang + " " : "") + "verb, " + stem +
+        ", " + formText +
+        (parts.length ? ", " + parts.join(", ") : "");
+    } else if (form === "a" ||
+        (form === "c" && (tail === "a" || tail === "c"))) {
+      formText = "infinitive" +
+        (MORPH_STATE[tail] ? ", " + MORPH_STATE[tail] : "");
+      return (lang ? lang + " " : "") + "verb, " + stem +
+        ", " + formText;
+    } else if (form === "c") {
+      formText = "imperfect, cohortative (let me / let us …)";
+    }
+    const who = morphPersonGenderNumber(tail);
+    return (lang ? lang + " " : "") + "verb, " + stem +
+      (formText ? ", " + formText : "") +
+      (who ? ", " + who : "");
+  }
+  return "grammar code " + seg;
+}
+function decodeHebrewMorph(code) {
+  return String(code || "").split("/")
+    .map(seg => decodeHebrewSegment(seg, false))
+    .filter(Boolean).join(" + ");
+}
+const MORPH_CASE = { N: "nominative", G: "genitive",
+  D: "dative", A: "accusative", V: "vocative" };
+const MORPH_GREEK_GENDER = { M: "masculine",
+  F: "feminine", N: "neuter" };
+function morphCaseNumberGender(rest) {
+  const parts = [];
+  if (MORPH_CASE[rest[0]]) parts.push(MORPH_CASE[rest[0]] + " case");
+  if (rest[1] === "S") parts.push("singular");
+  if (rest[1] === "P") parts.push("plural");
+  if (MORPH_GREEK_GENDER[rest[2]]) {
+    parts.push(MORPH_GREEK_GENDER[rest[2]]);
+  }
+  return parts.join(", ");
+}
+function decodeGreekMorph(code) {
+  const whole = String(code || "").trim();
+  if (whole.includes(" + ")) {
+    return whole.split(" + ").map(part =>
+      decodeGreekMorph(part.replace(/^G\d+=/, "")))
+      .join(" + ");
+  }
+  const extra = { P: "person name", L: "place name",
+    T: "title", LG: "place gentilic (a people of a place)",
+    PG: "person gentilic", C: "comparative or contracted form",
+    S: "superlative", NUI: "indeclinable numeral",
+    HEB: "Hebrew word", ARAM: "Aramaic word",
+    N: "negative", I: "interrogative" };
+  const parts = whole.split("-");
+  const pos = parts[0];
+  const tailExtra = parts.slice(2).concat(
+    parts.length > 1 && ["ADV", "PRT", "CONJ", "INJ"]
+      .includes(pos) ? parts.slice(1) : [])
+    .map(x => extra[x]).filter(Boolean);
+  const finish = text => text +
+    (tailExtra.length ? " (" + tailExtra.join(", ") + ")" : "");
+  if (pos === "ADV") return finish("adverb");
+  if (pos === "PREP") return "preposition";
+  if (pos === "CONJ") return finish("conjunction");
+  if (pos === "COND") return "conditional conjunction (if)";
+  if (pos === "PRT") return finish("particle");
+  if (pos === "INJ") return finish("interjection");
+  if (pos === "V" && parts[1]) {
+    const tvm = parts[1];
+    const tenseCode = tvm.slice(0, -2);
+    const tense = { P: "present", I: "imperfect",
+      F: "future", A: "aorist", R: "perfect",
+      L: "pluperfect", "2A": "second aorist",
+      "2F": "second future", "2R": "second perfect",
+      "2L": "second pluperfect", "2P": "second present",
+      X: "indefinite tense" }[tenseCode] || tenseCode;
+    const voice = { A: "active", M: "middle",
+      P: "passive", D: "middle deponent",
+      O: "passive deponent",
+      N: "middle or passive deponent",
+      E: "middle or passive", Q: "impersonal active",
+      X: "indefinite voice" }[tvm[tvm.length - 2]] || "";
+    const mood = { I: "indicative", S: "subjunctive",
+      O: "optative", M: "imperative", N: "infinitive",
+      P: "participle" }[tvm[tvm.length - 1]] || "";
+    let who = "";
+    const rest = parts[2] || "";
+    if (/^[123][SP]$/.test(rest)) {
+      who = MORPH_PERSON[rest[0]] + ", " +
+        (rest[1] === "S" ? "singular" : "plural");
+    } else if (rest) {
+      who = morphCaseNumberGender(rest);
+    }
+    return finish("verb, " + [tense, voice, mood]
+      .filter(Boolean).join(" ") + (who ? ", " + who : ""));
+  }
+  const kinds = { N: "noun", A: "adjective",
+    T: "definite article", D: "demonstrative pronoun",
+    R: "relative pronoun", X: "indefinite pronoun",
+    I: "interrogative pronoun", K: "correlative pronoun",
+    Q: "correlative or interrogative pronoun",
+    C: "reciprocal pronoun" };
+  if (kinds[pos] && parts[1]) {
+    return finish(kinds[pos] + ", " +
+      morphCaseNumberGender(parts[1]));
+  }
+  if (pos === "P" && parts[1]) {
+    const rest = parts[1];
+    if (/^[123]/.test(rest)) {
+      return finish("personal pronoun, " +
+        MORPH_PERSON[rest[0]] + ", " +
+        morphCaseNumberGender(rest.slice(1) + "X")
+          .replace(/, $/, ""));
+    }
+    return finish("personal pronoun, " +
+      morphCaseNumberGender(rest));
+  }
+  if (pos === "S" && parts[1]) {
+    const rest = parts[1];
+    return finish("possessive pronoun, " +
+      (MORPH_PERSON[rest[0]] || "") + ", " +
+      morphCaseNumberGender(rest.slice(2)));
+  }
+  if (pos === "F" && parts[1]) {
+    const rest = parts[1];
+    return finish("reflexive pronoun, " +
+      (MORPH_PERSON[rest[0]] || "") + ", " +
+      morphCaseNumberGender(rest.slice(1)));
+  }
+  return "grammar code " + whole;
+}
+function decodeMorph(code, testament) {
+  if (!code) return "";
+  return testament === "NT"
+    ? decodeGreekMorph(code) : decodeHebrewMorph(code);
+}
+function morphUntaggedLabel(ref) {
+  const name = BOOKMETA[ref[0]] && BOOKMETA[ref[0]].name;
+  if ((name === "Mark" && ref[1] === 16 && ref[2] >= 9) ||
+      (name === "John" &&
+        ((ref[1] === 7 && ref[2] === 53) ||
+         (ref[1] === 8 && ref[2] <= 11)))) {
+    return "Untagged: this bracketed passage carries " +
+      "no word tags in the Nestle-Aland reading Radar " +
+      "uses, so no ribbon or parsing is guessed. The " +
+      "BSB text above stands exact.";
+  }
+  if (verseTextAt(ref[0], ref[1], ref[2]) === "") {
+    return "Untagged: the BSB prints no text at this " +
+      "verse number, and the word matching carries " +
+      "no tags here — nothing is guessed.";
+  }
+  return "Untagged: no word tags for this verse in " +
+    "the matching Radar uses — nothing is guessed.";
+}
+function appendMorphRibbon(parent, opts) {
+  if (!refUxOn() || !opts || !opts.origin) return;
+  const ref = opts.origin;
+  const meta = BOOKMETA[ref[0]];
+  if (!meta) return;
+  const numbers = parseStrongsNumbers(opts.strongs || "");
+  let morphPainted = false;
+  const pill = seedPill(parent, "morph-ribbon", "●",
+    "Original order · morphology — " + refText(ref),
+    { freshClosed: true, popup: true,
+      explainerKey: "morph-ribbon",
+      /* Shard loads on first open, never at dive
+         render — Reference-only and lazy. */
+      onToggle: open => {
+        if (open && !morphPainted) {
+          morphPainted = true;
+          paint();
+        }
+      } });
+  const body = pill.body;
+  const intro = document.createElement("p");
+  intro.className = "note morph-intro";
+  intro.textContent = meta.testament === "OT"
+    ? "Reverse interlinear: the Hebrew words of " +
+      refText(ref) + " in their own order. Hebrew " +
+      "reads right to left — the first word stands " +
+      "at the right; scroll left for the rest. Each " +
+      "card: Hebrew, how it sounds, STEPBible's " +
+      "English gloss, Strong's number and grammar " +
+      "code. Tap a card to dig that word. [Brackets] " +
+      "mark words supplied in English; <angle " +
+      "brackets> mark Hebrew best left untranslated."
+    : "Reverse interlinear: the Greek words of " +
+      refText(ref) + " in their own order, left to " +
+      "right. Each card: Greek, how it sounds, " +
+      "STEPBible's English gloss (BSB-based, adapted " +
+      "by STEPBible — the BSB may choose a different " +
+      "word), Strong's number and grammar code. Tap " +
+      "a card to dig that word. [Brackets] mark " +
+      "words supplied in English; <angle brackets> " +
+      "mark Greek best left untranslated.";
+  body.appendChild(intro);
+  const slot = document.createElement("div");
+  slot.className = "morph-slot";
+  const loading = document.createElement("p");
+  loading.className = "note";
+  loading.textContent = "Loading the original words…";
+  slot.appendChild(loading);
+  body.appendChild(slot);
+  const credit = document.createElement("p");
+  credit.className = "note morph-credit";
+  credit.textContent = "Word order, glosses, and grammar: " +
+    "STEPBible " + (meta.testament === "OT"
+      ? "TAHOT — the reading translators use (Qere, " +
+        "the read form, over Ketiv, the written form); " +
+        "cantillation marks not carried, vowel points kept"
+      : "TAGNT — Nestle-Aland reading") +
+    ", Tyndale House / STEPBible.org, CC BY 4.0.";
+  body.appendChild(credit);
+  const paint = () => {
+    slot.innerHTML = "";
+    const wait = document.createElement("p");
+    wait.className = "note";
+    wait.textContent = "Loading the original words…";
+    slot.appendChild(wait);
+    ensureMorph(ref[0]).then(data => {
+      if (!slot.isConnected && !document.contains(slot)) return;
+      const tokens = morphTokens(data, ref);
+      slot.innerHTML = "";
+      if (!tokens) {
+        const p = document.createElement("p");
+        p.className = "note morph-untagged";
+        p.textContent = morphUntaggedLabel(ref);
+        slot.appendChild(p);
+        return;
+      }
+      const ribbon = document.createElement("div");
+      ribbon.className = "morph-ribbon";
+      ribbon.setAttribute("role", "group");
+      ribbon.setAttribute("aria-label",
+        "Words of " + refText(ref) + " in " +
+        (meta.testament === "OT" ? "Hebrew" : "Greek") +
+        " order — tap a card to dig that word");
+      if (meta.testament === "OT") ribbon.dir = "rtl";
+      const detail = document.createElement("div");
+      detail.className = "morph-detail";
+      detail.setAttribute("aria-live", "polite");
+      let selected = -1;
+      const showDetail = (tok, label) => {
+        detail.innerHTML = "";
+        const head = document.createElement("p");
+        head.className = "morph-detail-head";
+        const orig = document.createElement("strong");
+        orig.className = "morph-detail-orig";
+        orig.textContent = tok.orig;
+        head.append(orig, document.createTextNode(
+          (tok.translit ? " · " + tok.translit : "") +
+          (tok.gloss ? " — “" + tok.gloss + "”" : "") +
+          (tok.strongs ? " · " + tok.strongs : "")));
+        const plain = document.createElement("p");
+        plain.className = "morph-detail-plain";
+        plain.textContent = label + "Parsing: " +
+          decodeMorph(tok.code, meta.testament) + ".";
+        const badgeRow = document.createElement("p");
+        const badge = document.createElement("span");
+        badge.className = "badge morph-badge";
+        badge.textContent = "Grammar code: " + tok.code;
+        badgeRow.appendChild(badge);
+        appendMicroTip(badgeRow,
+          "What this grammar code means",
+          "The technical code STEPBible carries for " +
+          "this exact occurrence, decoded in plain " +
+          "words above it. " +
+          (meta.testament === "OT"
+            ? "Hebrew codes name the stem (Qal is the " +
+              "basic shape; Hiphil is often causative), " +
+              "the form (perfect, imperfect, participle), " +
+              "person, gender, number, and state; " +
+              "prefixes and suffixes stand as their own " +
+              "parts, joined with +."
+            : "Greek codes name tense, voice, and mood " +
+              "for verbs, and case, number, and gender " +
+              "for nouns and kin — the grammar of this " +
+              "occurrence, not of the dictionary word."),
+          "morph-code");
+        detail.append(head, plain, badgeRow);
+      };
+      tokens.forEach((tok, i) => {
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "morph-card";
+        const diggable = /^[HG]\d+$/.test(tok.strongs) &&
+          !(tok.strongs[0] === "H" &&
+            Number(tok.strongs.slice(1)) >= 9000);
+        const isCurrent = selected < 0 &&
+          numbers.includes(tok.strongs);
+        if (isCurrent) {
+          selected = i;
+          card.classList.add("morph-card-current");
+          card.setAttribute("aria-current", "true");
+        }
+        const orig = document.createElement("span");
+        orig.className = "morph-card-orig";
+        orig.textContent = tok.orig;
+        const trans = document.createElement("span");
+        trans.className = "morph-card-translit";
+        trans.textContent = tok.translit;
+        const gloss = document.createElement("span");
+        gloss.className = "morph-card-gloss";
+        gloss.textContent = tok.gloss;
+        const metaLine = document.createElement("span");
+        metaLine.className = "morph-card-meta";
+        metaLine.textContent = [tok.strongs, tok.code]
+          .filter(Boolean).join(" · ");
+        card.append(orig, trans, gloss, metaLine);
+        card.setAttribute("aria-label",
+          tok.orig + (tok.translit
+            ? " (" + tok.translit + ")" : "") +
+          (tok.gloss ? ", gloss “" + tok.gloss + "”" : "") +
+          (tok.strongs ? ", " + tok.strongs : "") +
+          ", " + decodeMorph(tok.code, meta.testament) +
+          (diggable
+            ? " — tap to dig this word"
+            : " — tap for its parsing"));
+        card.addEventListener("click", () => {
+          if (diggable) {
+            closeAllSeedPopups(false);
+            branchToNumber(tok.strongs);
+          } else {
+            ribbon.querySelectorAll(".morph-card-current")
+              .forEach(el =>
+                el.classList.remove("morph-card-current"));
+            card.classList.add("morph-card-current");
+            showDetail(tok, "");
+          }
+        });
+        ribbon.appendChild(card);
+      });
+      slot.append(ribbon, detail);
+      if (selected >= 0) {
+        const matches = tokens.filter(t =>
+          numbers.includes(t.strongs)).length;
+        showDetail(tokens[selected],
+          matches > 1
+            ? "First " + tokens[selected].strongs +
+              " in this verse — "
+            : "This occurrence — ");
+        const card = ribbon.children[selected];
+        if (card && card.scrollIntoView) {
+          try {
+            card.scrollIntoView({ block: "nearest",
+              inline: "center" });
+          } catch (e) { /* older browser: ribbon rests */ }
+        }
+      } else {
+        const p = document.createElement("p");
+        p.className = "note morph-detail-prompt";
+        p.textContent = "Tap a card to dig that word; " +
+          "its parsing stands here and in the Reference " +
+          "summary.";
+        detail.appendChild(p);
+      }
+    }).catch(() => {
+      if (!slot.isConnected && !document.contains(slot)) return;
+      slot.innerHTML = "";
+      const p = document.createElement("p");
+      p.className = "note";
+      p.textContent = "The original words for " +
+        meta.name + " could not load — check the " +
+        "connection; books already opened stay " +
+        "available offline. Nothing is guessed.";
+      const retry = document.createElement("button");
+      retry.type = "button";
+      retry.className = "btn primary morph-retry";
+      retry.textContent = "Try again — load " + meta.name;
+      retry.addEventListener("click", paint);
+      slot.append(p, retry);
+    });
+  };
+}
+
 function appendMeaningBlock(parent, opts) {
   const label = document.createElement("p");
   label.className = "plain-label";
@@ -17025,7 +17666,8 @@ function appendMeaningBlock(parent, opts) {
         strongs: opts.strongs, meaning: opts.meaning,
         forms: opts.forms,
         englishCount: opts.englishCount,
-        englishScope: opts.englishScope
+        englishScope: opts.englishScope,
+        origin: opts.origin
       }));
       drawer.appendChild(buildRefSourceBar(drawer));
       capRefPillChain(drawer, "sources");
@@ -17907,15 +18549,15 @@ const THAYER_BASE = {
   G5405: ["G5404", "Phoenix, the place in Crete"]
 };
 /* Gesenius verification v146: the checked set —
-   1,395 high-traffic extracts verified against
+   1,702 high-traffic extracts verified against
    BDB (1906), traced Plain sense, and cited
    verses in exact BSB. Corrected subset had
    homograph leads trimmed or Hebrew reference
    numbering aligned to BSB in checking. Any
    H-number not listed keeps the unchecked
    label exactly. */
-const GESENIUS_CHECKED = new Set(("H1 H68 H85 H87 H113 H120 H127 H136 H157 H168 H176 H216 H226 H251 H259 H310 H341 H376 H398 H408 H410 H430 H505 H517 H518 H530 H539 H559 H582 H589 H595 H622 H776 H779 H784 H859 H875 H894 H935 H996 H1004 H1058 H1060 H1062 H1129 H1144 H1245 H1254 H1285 H1293 H1320 H1323 H1353 H1366 H1471 H1571 H1588 H1732 H1768 H1818 H1823 H1870 H1904 H1931 H1961 H1980 H2005 H2009 H2022 H2063 H2077 H2088 H2091 H2142 H2233 H2320 H2332 H2398 H2403 H2416 H2428 H2472 H2568 H2580 H2585 H2719 H2822 H2896 H3027 H3045 H3063 H3068 H3091 H3117 H3130 H3201 H3205 H3220 H3254 H3290 H3318 H3327 H3372 H3381 H3389 H3423 H3427 H3519 H3532 H3541 H3559 H3588 H3605 H3615 H3627 H3651 H3701 H3709 H3808 H3820 H3824 H3899 H3915 H3947 H3966 H3967 H3999 H4057 H4100 H4135 H4150 H4191 H4196 H4264 H4294 H4310 H4325 H4390 H4397 H4421 H4427 H4428 H4438 H4480 H4503 H4616 H4639 H4643 H4672 H4714 H4725 H4872 H4940 H4941 H4994 H5030 H5046 H5088 H5104 H5159 H5175 H5186 H5288 H5307 H5315 H5337 H5375 H5397 H5414 H5439 H5467 H5493 H5551 H5647 H5650 H5674 H5704 H5750 H5769 H5771 H5800 H5828 H5869 H5892 H5927 H5930 H5971 H5973 H5975 H6083 H6086 H6106 H6213 H6215 H6256 H6327 H6440 H6485 H6529 H6547 H6629 H6662 H6663 H6680 H6754 H6942 H6944 H6963 H6965 H7014 H7121 H7126 H7130 H7198 H7200 H7218 H7225 H7227 H7235 H7259 H7272 H7307 H7354 H7451 H7458 H7621 H7626 H7650 H7651 H7704 H7725 H7760 H7901 H7969 H7971 H8010 H8034 H8064 H8085 H8104 H8141 H8147 H8179 H8193 H8198 H8199 H8269 H8283 H8297 H8352 H8354 H8392 H8432 H8451 H8478 H8081 H2691 H929 H7311 H7453 H241 H352 H1540 H5612 H6 H3383 H4687 H7223 H4124 H669 H4430 H2205 H3898 H7462 H7970 H977 H7592 H995 H1755 H2026 H4399 H312 H1984 H1875 H2351 H6607 H2930 H389 H5437 H1368 H5127 H5608 H4194 H8145 H6726 H2451 H6828 H3680 H5048 H5060 H5712 H7230 H7665 H4519 H5265 H8130 H5656 H6605 H758 H2490 H2583 H3644 H7291 H227 H3162 H3196 H5158 H8050 H3225 H3426 H4605 H5178 H5483 H2450 H3678 H6437 H637 H1568 H2076 H4557 H5387 H6153 H8121 H2346 H6435 H6499 H6912 H7604 H7931 H954 H2706 H6908 H3581 H2534 H2677 H5066 H7993 H2803 H6951 H3920 H4054 H6664 H7393 H6471 H3190 H3956 H4467 H8313 H8441 H6918 H6999 H5012 H8210 H269 H3034 H8267 H1115 H5045 H5982 H7676 H3847 H3671 H4481 H6862 H7535 H8083 H8111 H5162 H7992 H3498 H5983 H1157 H1350 H3379 H5922 H8548 H4758 H7323 H3499 H7911 H4592 H6996 H7341 H3282 H5785 H7637 H1481 H8334 H2543 H426 H753 H1197 H2015 H2181 H2889 H2891 H3667 H8057 H256 H1616 H1847 H3754 H5797 H2220 H2734 H5462 H7657 H8549 H5676 H7892 H8045 H3206 H6098 H1817 H2931 H567 H6051 H6924 H6285 H8074 H1167 H3092 H7069 H7350 H1995 H349 H1035 H2145 H3083 H3606 H3809 H6031 H7043 H7133 H4910 H5641 H5826 H1964 H3384 H3778 H4376 H5782 H214 H3289 H7794 H1486 H2603 H3444 H4931 H5061 H6697 H7392 H205 H2114 H7138 H1270 H2470 H3988 H4735 H7161 H8641 H3064 H4720 H5324 H6186 H7023 H2654 H2790 H4217 H5542 H5795 H6041 H730 H1892 H2199 H2781 H3669 H6869 H7998 H499 H631 H990 H2275 H4069 H7205 H7364 H7782 H452 H3844 H5775 H6381 H7673 H7979 H1835 H3684 H4886 H5707 H441 H1077 H5027 H6010 H6921 H8628 H270 H884 H1389 H3603 H4116 H40 H2506 H3802 H6913 H7093 H7378 H7495 H272 H953 H4853 H7611 H1272 H1397 H2505 H2975 H5329 H6743 H3373 H4392 H5262 H74 H4043 H5291 H5341 H6667 H7167 H8552 H1869 H2282 H3335 H3782 H7070 H7919 H34 H319 H681 H1109 H1369 H1730 H6160 H7379 H8248 H1316 H2555 H4782 H5019 H7004 H3001 H3198 H3293 H3878 H5157 H6299 H8163 H347 H477 H609 H734 H1097 H2308 H5193 H5553 H8672 H116 H134 H1841 H3405 H4210 H4437 H6466 H7243 H7368 H8077 H8416 H490 H519 H2232 H2389 H2962 H7521 H7522 H1612 H2372 H4060 H5080 H5999 H6817 H8127 H14 H1706 H3407 H4791 H6172 H6887 H7105 H7442 H2319 H2671 H2977 H4082 H4682 H5560 H5945 H7723 H2763 H2865 H4279 H314 H1234 H1945 H3077 H3526 H5321 H7175 H8597 H1330 H3050 H3119 H3332 H4148 H5381 H7346 H8582 H561 H646 H898 H1347 H1698 H2885 H4948 H5062 H5216 H5234 H5668 H5703 H6453 H6738 H6960 H7114 H7628 H8242 H8504 H3320 H4347 H5038 H5564 H6555 H7706 H1644 H2595 H3046 H3101 H3957 H4609 H4975 H7523 H7617 H7716 H623 H4960 H5545 H6293 H194 H346 H1523 H2549 H2895 H3374 H4784 H5057 H5237 H6967 H657 H959 H1005 H2296 H2461 H2502 H4186 H4818 H5352 H5749 H4080 H3058 H7381 H7703 H5766 H4058 H1104 H2008 H4026 H1800 H7503 H1834 H2167 H7667 H8095 H215 H400 H962 H1101 H1111 H1473 H2029 H2040 H2148 H3245 H3256 H3485 H3871 H4970 H5207 H5355 H6584 H7068 H8438 H271 H1053 H2100 H2723 H2945 H3303 H3490 H3658 H5422 H5631 H6865 H6925 H8144 H8393 H8394 H268 H553 H575 H693 H1364 H1537 H2550 H2740 H2778 H3176 H3515 H3985 H4611 H7264 H8252 H8336 H374 H558 H842 H1280 H1589 H1715 H2717 H5128 H5203 H5857 H5923 H6763 H6833 H56 H926 H1439 H1767 H2219 H2656 H2729 H3470 H4631 H4820 H4899 H5148 H6002 H6950 H8047 H8165 H160 H713 H998 H2132 H2315 H2436 H2764 H2809 H3557 H3637 H4131 H4306 H4393 H4405 H5035 H5739 H6696 H8065 H8123 H8492 H565 H1219 H2620 H2796 H3079 H3556 H3602 H3950 H4013 H4751 H5130 H5511 H6370 H6467 H7141 H7778 H339 H1637 H2932 H3157 H3368 H3665 H3766 H4136 H4159 H4229 H4581 H4603 H4900 H5236 H5254 H5643 H6040 H6231 H6524 H6822 H7186 H7414 H7832 H8398 H8415 H8643 H212 H423 H1653 H2236 H2377 H2574 H3612 H4932 H5116 H5358 H5695 H5705 H6189 H6883 H6966 H7098 H197 H748 H860 H1361 H1530 H1993 H3051 H3409 H3563 H5518 H5678 H5680 H7065 H7107 H8184 H8615 H8668 H1416 H1661 H2244 H2280 H2399 H2623 H2859 H3243 H3830 H3876 H4318 H5941 H6203 H6212 H6241 H6643 H6779 H6884 H7045 H7440 H759 H2600 H2876 H2898 H3233 H3582 H3611 H3715 H3972 H4219 H4283 H4578 H4676 H5592 H5980 H6442 H6486 H6845 H7416 H7622 H8426 H591 H676 H2474 H2563 H2919 H2934 H3123 H3577 H3816 H4327 H5003 H5087 H5090 H5521 H6099 H6459 H7857 H1065 H1322 H1406 H1826 H1926 H2406 H3213 H3316 H3568 H3639 H3978 H5594 H7257 H7493 H8573 H2154 H2266 H2513 H2689 H3088 H3259 H3341 H3442 H3801 H4296 H4513 H5079 H5081 H6224 H6260 H7110 H7151 H1201 H1310 H2498 H3052 H3887 H4487 H4541 H4598 H5074 H5956 H6601 H7399 H7848 H8066 H8251 H8300 H8433 H8577 H1100 H2254 H2449 H2713 H3104 H3394 H4161 H4170 H4546 H5423 H5818 H6341 H7854 H8052 H8518 H1263 H1952 H3021 H3867 H4046 H4888 H5071 H5410 H5774 H5833 H6685 H6923 H7605 H29 H200 H606 H644 H769 H957 H1897 H2340 H2435 H2530 H2672 H2833 H2963 H3489 H4539 H4775 H5006 H5034 H5227 H5699 H6532 H6597 H7270 H7337 H188 H343 H1162 H1319 H1478 H1777 H1840 H1935 H2146 H2347 H2483 H3147 H3518 H3805 H3923 H4350 H4410 H5110 H5137 H5526 H5591 H5688 H5794 H5949 H6672 H7699 H8446 H1215 H1548 H1722 H1832 H2143 H2344 H2371 H2664 H3323 H3595 H4334 H4601 H4744 H6654 H5645 H1497 H1819 H2007 H7562 H1259 H2492 H3836 H6509 H6903 H2942 H3411 H4417 H4604 H5488 H5648 H5867 H6346 H8181 H8659 H2204 H7136 H7967 H183 H191 H2856 H2905 H5787 H6504 H7358 H3708 H5258 H6227 H7701 H8025 H697 H4406 H7326 H7837 H2637 H3547 H4522 H4599 H4805 H5065 H5850 H6223 H6456 H6810 H7614 H7810 H7845 H7941 H8486 H8537 H8543 H348 H665 H1124 H1438 H1639 H1881 H1932 H1969 H2094 H2195 H2658 H2964 H3584 H3863 H3996 H4138 H4289 H4353 H4496 H4591 H4929 H5275 H5310 H5347 H5619 H5633 H5830 H5974 H6138 H6148 H6297 H6581 H6721 H6793 H6974 H7050 H7281 H7418 H7568 H8172 H8254 H8342 H8462 H8581 H385 H857 H1300 H1400 H2216 H2226 H2486 H2532 H2552 H2682 H3617 H3828 H3895 H3971 H4549 H5251 H5413 H5428 H5475 H5503 H5516 H5804 H6541 H6684 H6818 H6957 H7231 H7342 H7686 H7737 H7806 H7817 H8056 H8551 H457 H1237 H1265 H1779 H2186 H2363 H2423 H2860 H3059 H3100 H3238 H4120 H4185 H4268 H4733 H5662 H5768 H5944 H5953 H6105 H6184 H6279 H6491 H6523 H7019 H7080 H7457 H7488 H7580 H7620 H7682 H7878 H7950 H7991 H8403 H8414 H8457 H199 H650 H1247 H1346 H1387 H1576 H1709 H2006 H2206 H2710 H2974 H3124 H3247 H3308 H3811 H3852 H3905 H3974 H4201 H4209 H4339 H4634 H4945 H5051 H5344 H5362 H5595 H6017 H6249 H6556 H6578 H6612 H6718 H7429 H7455 H7533 H7579 H7684 H7785 H7872 H8482 H403 H1052 H1305 H2201 H2224 H2441 H2674 H2986 H3537 H3932 H4324 H4583 H4608 H4726 H4731 H4801 H5036 H5197 H5523 H5929 H6018 H6679 H6757 H6946 H7015 H7084 H7588 H8088 H8505 H8656 H178 H249 H288 H309 H367 H383 H887 H1107 H1363 H1864 H1968 H2374 H2420 H2638 H2670 H2789 H2821 H3060 H3366 H3607 H3724 H3759 H3807 H4127 H4305 H4349 H4475 H4526 H4869 H4885 H4979 H5068 H5135 H5141 H5210 H5359 H5637 H5753 H5844 H5889 H6013 H6087 H6091 H6755 H6772 H6937 H7036 H7086 H7402 H7430 H7431 H7494 H7549 H7799 H7916 H8135 H8217 H8401 H8596 H247 H535 H576 H858").split(" "));
-const GESENIUS_CORRECTED = new Set(("H85 H176 H410 H505 H517 H518 H622 H875 H996 H1254 H1293 H1931 H2005 H2398 H2428 H2568 H2719 H3201 H3254 H3290 H3372 H3389 H3588 H3701 H3709 H3899 H3966 H4057 H4294 H4421 H4639 H4872 H5104 H5186 H5307 H5375 H5647 H5704 H5771 H5828 H5975 H6256 H7014 H7130 H7218 H7651 H7704 H7901 H7969 H8010 H8179 H8199 H8269 H8283 H8352 H8354 H8432 H8478 H1540 H2205 H3898 H4430 H6607 H7223 H7453 H7970 H637 H1115 H2534 H2677 H2803 H3678 H4054 H4605 H6153 H6437 H6605 H6999 H7230 H7665 H8130 H8210 H8313 H1616 H2543 H3092 H3754 H4481 H4910 H5462 H5922 H6098 H7341 H7892 H7911 H4080 H3058 H7381 H7703 H5766 H4058 H1104 H2008 H4026 H1800 H7503 H1834 H2167 H7667 H197 H423 H1111 H1280 H1416 H1530 H1537 H1589 H1653 H1661 H2377 H2399 H2809 H3515 H3876 H4136 H4306 H4393 H4405 H4751 H4900 H5680 H5705 H5941 H6040 H6212 H6231 H6524 H6696 H6865 H6966 H7098 H7141 H7186 H7414 H7832 H6654 H5645 H1497 H1819 H2007 H7562 H1259 H2492 H3836 H6509 H6903 H2942 H3411 H4417 H4604 H5488 H5648 H5867 H6346 H8181 H8659 H2204 H7136 H7967 H183 H191 H2856 H2905 H5787 H6504 H7358 H3708 H5258 H6227 H7701 H8025 H697 H4406 H7326 H7837 H2637 H3547 H4522 H4599 H7845 H1932 H2094 H6793 H6974 H8254 H1300 H2226 H3828 H6491 H7457 H199 H650 H2006 H2974 H6578 H6612 H7429 H7872 H4324 H5523 H5929 H6946 H1363 H2638 H2670 H5844 H6087 H8217").split(" "));
+const GESENIUS_CHECKED = new Set(("H1 H68 H85 H87 H113 H120 H127 H136 H157 H168 H176 H216 H226 H251 H259 H310 H341 H376 H398 H408 H410 H430 H505 H517 H518 H530 H539 H559 H582 H589 H595 H622 H776 H779 H784 H859 H875 H894 H935 H996 H1004 H1058 H1060 H1062 H1129 H1144 H1245 H1254 H1285 H1293 H1320 H1323 H1353 H1366 H1471 H1571 H1588 H1732 H1768 H1818 H1823 H1870 H1904 H1931 H1961 H1980 H2005 H2009 H2022 H2063 H2077 H2088 H2091 H2142 H2233 H2320 H2332 H2398 H2403 H2416 H2428 H2472 H2568 H2580 H2585 H2719 H2822 H2896 H3027 H3045 H3063 H3068 H3091 H3117 H3130 H3201 H3205 H3220 H3254 H3290 H3318 H3327 H3372 H3381 H3389 H3423 H3427 H3519 H3532 H3541 H3559 H3588 H3605 H3615 H3627 H3651 H3701 H3709 H3808 H3820 H3824 H3899 H3915 H3947 H3966 H3967 H3999 H4057 H4100 H4135 H4150 H4191 H4196 H4264 H4294 H4310 H4325 H4390 H4397 H4421 H4427 H4428 H4438 H4480 H4503 H4616 H4639 H4643 H4672 H4714 H4725 H4872 H4940 H4941 H4994 H5030 H5046 H5088 H5104 H5159 H5175 H5186 H5288 H5307 H5315 H5337 H5375 H5397 H5414 H5439 H5467 H5493 H5551 H5647 H5650 H5674 H5704 H5750 H5769 H5771 H5800 H5828 H5869 H5892 H5927 H5930 H5971 H5973 H5975 H6083 H6086 H6106 H6213 H6215 H6256 H6327 H6440 H6485 H6529 H6547 H6629 H6662 H6663 H6680 H6754 H6942 H6944 H6963 H6965 H7014 H7121 H7126 H7130 H7198 H7200 H7218 H7225 H7227 H7235 H7259 H7272 H7307 H7354 H7451 H7458 H7621 H7626 H7650 H7651 H7704 H7725 H7760 H7901 H7969 H7971 H8010 H8034 H8064 H8085 H8104 H8141 H8147 H8179 H8193 H8198 H8199 H8269 H8283 H8297 H8352 H8354 H8392 H8432 H8451 H8478 H8081 H2691 H929 H7311 H7453 H241 H352 H1540 H5612 H6 H3383 H4687 H7223 H4124 H669 H4430 H2205 H3898 H7462 H7970 H977 H7592 H995 H1755 H2026 H4399 H312 H1984 H1875 H2351 H6607 H2930 H389 H5437 H1368 H5127 H5608 H4194 H8145 H6726 H2451 H6828 H3680 H5048 H5060 H5712 H7230 H7665 H4519 H5265 H8130 H5656 H6605 H758 H2490 H2583 H3644 H7291 H227 H3162 H3196 H5158 H8050 H3225 H3426 H4605 H5178 H5483 H2450 H3678 H6437 H637 H1568 H2076 H4557 H5387 H6153 H8121 H2346 H6435 H6499 H6912 H7604 H7931 H954 H2706 H6908 H3581 H2534 H2677 H5066 H7993 H2803 H6951 H3920 H4054 H6664 H7393 H6471 H3190 H3956 H4467 H8313 H8441 H6918 H6999 H5012 H8210 H269 H3034 H8267 H1115 H5045 H5982 H7676 H3847 H3671 H4481 H6862 H7535 H8083 H8111 H5162 H7992 H3498 H5983 H1157 H1350 H3379 H5922 H8548 H4758 H7323 H3499 H7911 H4592 H6996 H7341 H3282 H5785 H7637 H1481 H8334 H2543 H426 H753 H1197 H2015 H2181 H2889 H2891 H3667 H8057 H256 H1616 H1847 H3754 H5797 H2220 H2734 H5462 H7657 H8549 H5676 H7892 H8045 H3206 H6098 H1817 H2931 H567 H6051 H6924 H6285 H8074 H1167 H3092 H7069 H7350 H1995 H349 H1035 H2145 H3083 H3606 H3809 H6031 H7043 H7133 H4910 H5641 H5826 H1964 H3384 H3778 H4376 H5782 H214 H3289 H7794 H1486 H2603 H3444 H4931 H5061 H6697 H7392 H205 H2114 H7138 H1270 H2470 H3988 H4735 H7161 H8641 H3064 H4720 H5324 H6186 H7023 H2654 H2790 H4217 H5542 H5795 H6041 H730 H1892 H2199 H2781 H3669 H6869 H7998 H499 H631 H990 H2275 H4069 H7205 H7364 H7782 H452 H3844 H5775 H6381 H7673 H7979 H1835 H3684 H4886 H5707 H441 H1077 H5027 H6010 H6921 H8628 H270 H884 H1389 H3603 H4116 H40 H2506 H3802 H6913 H7093 H7378 H7495 H272 H953 H4853 H7611 H1272 H1397 H2505 H2975 H5329 H6743 H3373 H4392 H5262 H74 H4043 H5291 H5341 H6667 H7167 H8552 H1869 H2282 H3335 H3782 H7070 H7919 H34 H319 H681 H1109 H1369 H1730 H6160 H7379 H8248 H1316 H2555 H4782 H5019 H7004 H3001 H3198 H3293 H3878 H5157 H6299 H8163 H347 H477 H609 H734 H1097 H2308 H5193 H5553 H8672 H116 H134 H1841 H3405 H4210 H4437 H6466 H7243 H7368 H8077 H8416 H490 H519 H2232 H2389 H2962 H7521 H7522 H1612 H2372 H4060 H5080 H5999 H6817 H8127 H14 H1706 H3407 H4791 H6172 H6887 H7105 H7442 H2319 H2671 H2977 H4082 H4682 H5560 H5945 H7723 H2763 H2865 H4279 H314 H1234 H1945 H3077 H3526 H5321 H7175 H8597 H1330 H3050 H3119 H3332 H4148 H5381 H7346 H8582 H561 H646 H898 H1347 H1698 H2885 H4948 H5062 H5216 H5234 H5668 H5703 H6453 H6738 H6960 H7114 H7628 H8242 H8504 H3320 H4347 H5038 H5564 H6555 H7706 H1644 H2595 H3046 H3101 H3957 H4609 H4975 H7523 H7617 H7716 H623 H4960 H5545 H6293 H194 H346 H1523 H2549 H2895 H3374 H4784 H5057 H5237 H6967 H657 H959 H1005 H2296 H2461 H2502 H4186 H4818 H5352 H5749 H4080 H3058 H7381 H7703 H5766 H4058 H1104 H2008 H4026 H1800 H7503 H1834 H2167 H7667 H8095 H215 H400 H962 H1101 H1111 H1473 H2029 H2040 H2148 H3245 H3256 H3485 H3871 H4970 H5207 H5355 H6584 H7068 H8438 H271 H1053 H2100 H2723 H2945 H3303 H3490 H3658 H5422 H5631 H6865 H6925 H8144 H8393 H8394 H268 H553 H575 H693 H1364 H1537 H2550 H2740 H2778 H3176 H3515 H3985 H4611 H7264 H8252 H8336 H374 H558 H842 H1280 H1589 H1715 H2717 H5128 H5203 H5857 H5923 H6763 H6833 H56 H926 H1439 H1767 H2219 H2656 H2729 H3470 H4631 H4820 H4899 H5148 H6002 H6950 H8047 H8165 H160 H713 H998 H2132 H2315 H2436 H2764 H2809 H3557 H3637 H4131 H4306 H4393 H4405 H5035 H5739 H6696 H8065 H8123 H8492 H565 H1219 H2620 H2796 H3079 H3556 H3602 H3950 H4013 H4751 H5130 H5511 H6370 H6467 H7141 H7778 H339 H1637 H2932 H3157 H3368 H3665 H3766 H4136 H4159 H4229 H4581 H4603 H4900 H5236 H5254 H5643 H6040 H6231 H6524 H6822 H7186 H7414 H7832 H8398 H8415 H8643 H212 H423 H1653 H2236 H2377 H2574 H3612 H4932 H5116 H5358 H5695 H5705 H6189 H6883 H6966 H7098 H197 H748 H860 H1361 H1530 H1993 H3051 H3409 H3563 H5518 H5678 H5680 H7065 H7107 H8184 H8615 H8668 H1416 H1661 H2244 H2280 H2399 H2623 H2859 H3243 H3830 H3876 H4318 H5941 H6203 H6212 H6241 H6643 H6779 H6884 H7045 H7440 H759 H2600 H2876 H2898 H3233 H3582 H3611 H3715 H3972 H4219 H4283 H4578 H4676 H5592 H5980 H6442 H6486 H6845 H7416 H7622 H8426 H591 H676 H2474 H2563 H2919 H2934 H3123 H3577 H3816 H4327 H5003 H5087 H5090 H5521 H6099 H6459 H7857 H1065 H1322 H1406 H1826 H1926 H2406 H3213 H3316 H3568 H3639 H3978 H5594 H7257 H7493 H8573 H2154 H2266 H2513 H2689 H3088 H3259 H3341 H3442 H3801 H4296 H4513 H5079 H5081 H6224 H6260 H7110 H7151 H1201 H1310 H2498 H3052 H3887 H4487 H4541 H4598 H5074 H5956 H6601 H7399 H7848 H8066 H8251 H8300 H8433 H8577 H1100 H2254 H2449 H2713 H3104 H3394 H4161 H4170 H4546 H5423 H5818 H6341 H7854 H8052 H8518 H1263 H1952 H3021 H3867 H4046 H4888 H5071 H5410 H5774 H5833 H6685 H6923 H7605 H29 H200 H606 H644 H769 H957 H1897 H2340 H2435 H2530 H2672 H2833 H2963 H3489 H4539 H4775 H5006 H5034 H5227 H5699 H6532 H6597 H7270 H7337 H188 H343 H1162 H1319 H1478 H1777 H1840 H1935 H2146 H2347 H2483 H3147 H3518 H3805 H3923 H4350 H4410 H5110 H5137 H5526 H5591 H5688 H5794 H5949 H6672 H7699 H8446 H1215 H1548 H1722 H1832 H2143 H2344 H2371 H2664 H3323 H3595 H4334 H4601 H4744 H6654 H5645 H1497 H1819 H2007 H7562 H1259 H2492 H3836 H6509 H6903 H2942 H3411 H4417 H4604 H5488 H5648 H5867 H6346 H8181 H8659 H2204 H7136 H7967 H183 H191 H2856 H2905 H5787 H6504 H7358 H3708 H5258 H6227 H7701 H8025 H697 H4406 H7326 H7837 H2637 H3547 H4522 H4599 H4805 H5065 H5850 H6223 H6456 H6810 H7614 H7810 H7845 H7941 H8486 H8537 H8543 H348 H665 H1124 H1438 H1639 H1881 H1932 H1969 H2094 H2195 H2658 H2964 H3584 H3863 H3996 H4138 H4289 H4353 H4496 H4591 H4929 H5275 H5310 H5347 H5619 H5633 H5830 H5974 H6138 H6148 H6297 H6581 H6721 H6793 H6974 H7050 H7281 H7418 H7568 H8172 H8254 H8342 H8462 H8581 H385 H857 H1300 H1400 H2216 H2226 H2486 H2532 H2552 H2682 H3617 H3828 H3895 H3971 H4549 H5251 H5413 H5428 H5475 H5503 H5516 H5804 H6541 H6684 H6818 H6957 H7231 H7342 H7686 H7737 H7806 H7817 H8056 H8551 H457 H1237 H1265 H1779 H2186 H2363 H2423 H2860 H3059 H3100 H3238 H4120 H4185 H4268 H4733 H5662 H5768 H5944 H5953 H6105 H6184 H6279 H6491 H6523 H7019 H7080 H7457 H7488 H7580 H7620 H7682 H7878 H7950 H7991 H8403 H8414 H8457 H199 H650 H1247 H1346 H1387 H1576 H1709 H2006 H2206 H2710 H2974 H3124 H3247 H3308 H3811 H3852 H3905 H3974 H4201 H4209 H4339 H4634 H4945 H5051 H5344 H5362 H5595 H6017 H6249 H6556 H6578 H6612 H6718 H7429 H7455 H7533 H7579 H7684 H7785 H7872 H8482 H403 H1052 H1305 H2201 H2224 H2441 H2674 H2986 H3537 H3932 H4324 H4583 H4608 H4726 H4731 H4801 H5036 H5197 H5523 H5929 H6018 H6679 H6757 H6946 H7015 H7084 H7588 H8088 H8505 H8656 H178 H249 H288 H309 H367 H383 H887 H1107 H1363 H1864 H1968 H2374 H2420 H2638 H2670 H2789 H2821 H3060 H3366 H3607 H3724 H3759 H3807 H4127 H4305 H4349 H4475 H4526 H4869 H4885 H4979 H5068 H5135 H5141 H5210 H5359 H5637 H5753 H5844 H5889 H6013 H6087 H6091 H6755 H6772 H6937 H7036 H7086 H7402 H7430 H7431 H7494 H7549 H7799 H7916 H8135 H8217 H8401 H8596 H247 H535 H576 H858 H1002 H1214 H1423 H1687 H1758 H1942 H1954 H1973 H2030 H2108 H2287 H2526 H2721 H2814 H2881 H3118 H3322 H3342 H3576 H3733 H4074 H4276 H4372 H4553 H4570 H4832 H4843 H5139 H5140 H5492 H5561 H5848 H5937 H6174 H6177 H6190 H6218 H6544 H6593 H6723 H6785 H7179 H7195 H7233 H7275 H7387 H7390 H7417 H7607 H7639 H7997 H8535 H162 H361 H572 H783 H1086 H1507 H1546 H1606 H1657 H1710 H1820 H1868 H1880 H2098 H2174 H2673 H3566 H3632 H4009 H4242 H4736 H4813 H4864 H5059 H5103 H5536 H5972 H6118 H6154 H6168 H6205 H6206 H6233 H6475 H6776 H6789 H6860 H6915 H7229 H7237 H7420 H7423 H7564 H7789 H7814 H8159 H8318 H8389 H8574 H8655 H232 H599 H707 H1007 H1106 H1375 H1605 H1714 H1851 H1877 H1882 H2000 H2298 H2368 H2442 H2445 H2904 H3004 H3015 H3378 H3425 H3476 H3533 H3550 H3738 H3833 H3884 H4118 H4171 H4272 H4383 H4478 H4628 H4803 H4905 H5058 H5424 H5472 H5640 H5675 H5716 H5916 H5954 H6016 H6085 H6102 H6119 H6286 H6298 H6315 H6455 H6468 H6583 H6633 H6806 H6895 H6900 H7058 H7112 H7162 H7217 H7301 H7386 H7596 H7602 H7613 H7879 H7972 H7985 H8317 H8449 H8453 H8476 H386 H424 H577 H584 H972 H1277 H1459 H1472 H1712 H1791 H1854 H1965 H2053 H2086 H2161 H2263 H2361 H2373 H2584 H2587 H2611 H2715 H2768 H2916 H2940 H2981 H3211 H3270 H3705 H3775 H3940 H4101 H4261 H4266 H4270 H4317 H4696 H4829 H5015 H5039 H5273 H5409 H5576 H5732 H6382 H6441 H6496 H6711 H6854 H6901 H6922 H7031 H7064 H7280 H7349 H7394 H7456 H7481 H7690 H7722 H7751 H7822 H8316 H8372 H8481 H8593 H8646 H471 H936 H947 H1447 H1538 H1593 H1677 H1889 H1908 H1988 H2042 H2183 H2194 H2270 H2336 H2487 H2645 H2655 H2714 H2771 H2874 H2902 H3173 H3391 H3713 H3843 H3851 H3906 H4005 H4023 H4103 H4133 H4172 H4550 H4701 H4723 H4740 H4753 H4759 H4878 H4889 H4938 H4966 H4999 H5301 H5392 H5457 H5532 H5549 H5582 H5872 H5997 H6135 H6211 H6252 H6363 H6678 H6735 H6780 H6938 H6943 H6975 H7017 H7101 H7131").split(" "));
+const GESENIUS_CORRECTED = new Set(("H85 H176 H410 H505 H517 H518 H622 H875 H996 H1254 H1293 H1931 H2005 H2398 H2428 H2568 H2719 H3201 H3254 H3290 H3372 H3389 H3588 H3701 H3709 H3899 H3966 H4057 H4294 H4421 H4639 H4872 H5104 H5186 H5307 H5375 H5647 H5704 H5771 H5828 H5975 H6256 H7014 H7130 H7218 H7651 H7704 H7901 H7969 H8010 H8179 H8199 H8269 H8283 H8352 H8354 H8432 H8478 H1540 H2205 H3898 H4430 H6607 H7223 H7453 H7970 H637 H1115 H2534 H2677 H2803 H3678 H4054 H4605 H6153 H6437 H6605 H6999 H7230 H7665 H8130 H8210 H8313 H1616 H2543 H3092 H3754 H4481 H4910 H5462 H5922 H6098 H7341 H7892 H7911 H4080 H3058 H7381 H7703 H5766 H4058 H1104 H2008 H4026 H1800 H7503 H1834 H2167 H7667 H197 H423 H1111 H1280 H1416 H1530 H1537 H1589 H1653 H1661 H2377 H2399 H2809 H3515 H3876 H4136 H4306 H4393 H4405 H4751 H4900 H5680 H5705 H5941 H6040 H6212 H6231 H6524 H6696 H6865 H6966 H7098 H7141 H7186 H7414 H7832 H6654 H5645 H1497 H1819 H2007 H7562 H1259 H2492 H3836 H6509 H6903 H2942 H3411 H4417 H4604 H5488 H5648 H5867 H6346 H8181 H8659 H2204 H7136 H7967 H183 H191 H2856 H2905 H5787 H6504 H7358 H3708 H5258 H6227 H7701 H8025 H697 H4406 H7326 H7837 H2637 H3547 H4522 H4599 H7845 H1932 H2094 H6793 H6974 H8254 H1300 H2226 H3828 H6491 H7457 H199 H650 H2006 H2974 H6578 H6612 H7429 H7872 H4324 H5523 H5929 H6946 H1363 H2638 H2670 H5844 H6087 H8217 H1687 H2526 H2814 H4074 H6544 H6593 H7195 H7417 H1086 H1507 H1710 H1868 H6206 H6233 H7237 H7789 H7814 H8159 H8389 H1007 H1106 H1877 H1882 H2298 H2442 H3738 H4478 H4628 H5472 H5716 H6119 H6633 H7217 H7879 H8453 H386 H1459 H1854 H2584 H2715 H7394 H7722 H7751 H936 H947 H1908 H2042 H3391 H4023 H4753 H4999 H5392 H5872 H6363 H6735 H6943").split(" "));
 function appendHeavyLexicon(drawer, label, forms, strongs, origin) {
   if (diveMode !== "heavy") return;
   const slot = document.createElement("div");
@@ -19449,6 +20091,8 @@ function renderEntry(e) {
         : "in the Old Testament"
     });
   }
+  appendMorphRibbon(els.panelBody,
+    { origin: studyOrigin, strongs: e.strongs });
   els.panelBody.appendChild(meaningBlock);
 
   /* Scripture Threads: OT \u2194 NT link chips first, then
@@ -19793,6 +20437,11 @@ function renderPlainWord(word) {
   if (smallNote) glance.appendChild(smallNote);
   appendVerseMatch(glance, word);
   els.panelBody.appendChild(glance);
+  /* Reference ribbon stands for untraced words too:
+     the verse's tagged words are real even where
+     this English word's root is not yet traced. */
+  appendMorphRibbon(els.panelBody,
+    { origin: studyOrigin, strongs: "" });
   const wi = wordIndex && wordIndex[base(word)];
   /* Untraced clarity v144: "You can still dig" —
      the empty space teaches, and every road
@@ -20608,10 +21257,13 @@ function renderLemma(num, entry, hint) {
     const excluded = document.createElement("p");
     excluded.className = "note lemma-untagged-note";
     excluded.textContent =
-      "Occurrences in Mark 16:9-20, John 7:53-8:11, " +
-      "and 2 Cor 13:14 are not included. Those " +
-      "passages carry no tags in the word matching, " +
-      "so they are left out, never guessed.";
+      "Occurrences in Mark 16:9-20 and " +
+      "John 7:53-8:11 are not included — those " +
+      "bracketed passages carry no tags in the " +
+      "Nestle-Aland reading, so they are left out, " +
+      "never guessed. 2 Cor 13:14 folds into 13:13 " +
+      "in this list's numbering; the Reference " +
+      "ribbon tags it under BSB numbering.";
     facts.appendChild(excluded);
   }
   if (diveMode === "heavy" && !refUxOn()) {
@@ -20637,22 +21289,20 @@ function renderLemma(num, entry, hint) {
           n.toLocaleString("en-US")).join(" \u00b7 ") + ".";
       facts.appendChild(top);
     }
-    /* Honest limits: the lemma schema carries gloss,
-       verse, and the original word only — no
-       morphology (part of speech / stem / tense per
-       occurrence) and no token position, so no
-       morphology badge and no reverse-interlinear
-       ribbon can stand without guessing. Named,
-       never invented. */
+    /* Honest limits: this list holds every
+       occurrence, so no single parsing stands here;
+       per-occurrence morphology and the reverse-
+       interlinear ribbon live in the verse's
+       Reference panel (v263). Named, never invented. */
     const limits = document.createElement("p");
     limits.className = "note lemma-limits";
     limits.textContent =
-      "Morphology badge: not in this copy \u2014 the word " +
-      "matching carries gloss and verse only, so no " +
-      "part-of-speech badge is guessed. Reverse " +
-      "interlinear ribbon: original word order is not " +
-      "in this copy either (no token positions), so " +
-      "no ribbon is drawn.";
+      "Morphology and original word order: per " +
+      "occurrence, in the verse itself — open a verse " +
+      "in reading, dig a word in Reference, and tap " +
+      "\u201cOriginal order \u00b7 morphology.\u201d This list " +
+      "holds every occurrence, so no single parsing " +
+      "badge stands here.";
     facts.appendChild(limits);
   }
   const glossCounts = {};
@@ -20738,10 +21388,14 @@ function renderLemma(num, entry, hint) {
     (hebrew
       ? "Hebrew rows follow the reading translators use (Qere, the read form, over Ketiv, the written form)."
       : "Greek rows follow the standard Greek text most modern translators use (Nestle-Aland). " +
-        "Three passages carry no tags in this matching — " +
-        "Mark 16:9–20, John 7:53–8:11, and " +
-        "2 Corinthians 13:14 — so occurrences there are " +
-        "omitted from these lists, never guessed.");
+        "Two bracketed passages carry no tags in the " +
+        "Nestle-Aland reading — Mark 16:9–20 and " +
+        "John 7:53–8:11 — so occurrences there are " +
+        "omitted from these lists and stand labeled " +
+        "untagged in the ribbon, never guessed. " +
+        "2 Corinthians 13:14 is tagged in the ribbon " +
+        "under BSB numbering; this list's numbering " +
+        "folds it into 13:13.");
   body.appendChild(note);
   /* Unreachable enrichment v80: Heavy lemma view carries
      Gesenius/Thayer, ISBE, and ancient context for this
@@ -24231,7 +24885,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v262";
+const OFFLINE_CACHE = "radar-morphology-ribbon-v263";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
@@ -24274,10 +24928,12 @@ function offlineFileList() {
     "data/verse-match-ot.js", "data/verse-match-nt.js"
   ];
   BOOKMETA.forEach(b => files.push("data/books/" + b.slug + ".js"));
+  /* Morphology ribbon v263 shards, Reference only */
+  BOOKMETA.forEach(b => files.push("data/morph/" + b.slug + ".js"));
   return files;
 }
 /* Offline status v175 (Joshua, Dec 25 2026,
-   6:58 AM): Download All is about 48 MB and an
+   6:58 AM): Download All is about 61 MB and an
    update refreshes the kept files, so the state
    stands visible before travel — persistent
    line in Settings, one quiet pill on Read.
@@ -24308,7 +24964,7 @@ function offlineStatusText(kept, total, downloaded,
   return kid
     ? "Offline: not downloaded yet"
     : "Offline: not downloaded yet — Download All " +
-      "keeps about 48 MB";
+      "keeps about 61 MB";
 }
 let offlineKeptLast = null;
 /* Editorial labels v179 (Joshua, Dec 25 2026,
@@ -24466,13 +25122,13 @@ function setupDownloadAll() {
       btn.textContent = "Download All for Offline";
       say(kept + " of " + total + " files are already kept " +
         "on this device. One tap keeps the rest — about " +
-        "48 MB in all. Wi-Fi is best. After an app update, " +
+        "61 MB in all. Wi-Fi is best. After an app update, " +
         "tap Download All again — the update refreshes " +
         "the files kept for offline use.");
     } else {
       btn.textContent = "Download All for Offline";
       say("One tap keeps all " + total + " files — about " +
-        "48 MB in all. Wi-Fi is best. After an app update, " +
+        "61 MB in all. Wi-Fi is best. After an app update, " +
         "tap Download All again — the update refreshes " +
         "the files kept for offline use.");
     }
