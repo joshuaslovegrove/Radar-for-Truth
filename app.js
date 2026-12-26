@@ -1,3 +1,4 @@
+/* Everyday capabilities v327 (Joshua Dec 26, 2026 2:13 PM spec): verse pill leads Listen/Copy verse/Note with quoted exact-BSB copy; Share discovery clean plain text (exact verse, lemma/transliteration, plain sense labeled, saved note, link); Search scope All/Old Testament/New Testament/Current Book with counts; Follow voice toggle on Listen mini-player (highlight always, scroll/page only when on, remembered); amber Settings dot + Quick Export in Backup only at 5+ saved items and no export in 30 days; print/journal BSB attribution kept. BSB untouched. Cache v327. */
 /* Navigation upgrades v326 (Joshua Dec 26, 2026 2:07 PM): return road is one floating pill in thumb range naming its origin, dismiss beside it, lifting above Listen mini-player/Trail dock/keyboard; shorthand resume — Continue card and picker quick pill read Resume with exact place, picker jump box shows shorthand examples (gen 1, ps 23:1); book flow strip at chapter end steps book to book with chapter-of-book standing; Pages swipe gains mouse/trackpad drag and swipe anywhere on the reading surface with a gentle page-turn settle, buttons/edge taps/keys unchanged. BSB and labels untouched. Cache v326. */
 /* Minimalist cleanup v325 (Joshua Dec 26, 2026 2:00 PM spec): Guide Easy switch removed (link to Settings Reading Text & Display, Easy + A-/A+ grouped); Install tucked in Settings Offline once Read note dismissed, Guide install road points there; panel header one quiet depth pill opening Kid/Guided/Reference chooser; footer Save one-tap Saved check state, Add note Fruit optional secondary; ? marks and starter nudges auto-retire after Word/Root/Branch/Fruit each opened 3 times unless reader chose otherwise, Settings switch restores; Backup/Offline one-sentence summaries, detail in Learn more. BSB, labels, shortcuts, backup shape preserved. Cache v325. */
 /* Kid picture/spot/do/treasure v324 (Joshua Dec 26, 2026 1:47 PM spec): Kid only — Picture It box under What it means (treasure picture lines + established root pictures + hand kid comparisons, debated roots never pictured, labeled Radar kid note not Scripture); Spot It questions in Check it in Scripture drawn from shown exact BSB verses, labeled Radar check question; Do together family pill on story cards (table talk + 60-second draw/act from opening shown, labeled Radar family prompt); Chapter Treasure fallback for the 844 chapters without an Egermeier story (345 of 1,189 covered) — one Radar-selected exact BSB verse, tappable word to dig with First shows up where true, Trail milestone badge where a milestone stands in the chapter; no invented retelling. Cache v324. */
@@ -4694,7 +4695,7 @@ const els = {};
  "questionSwitch","questionNote",
  
  "deepLinkGrownUpExit","deepLinkGrownUpConfirm",
- "printChapterBtn","printFooter","listenMini","listenMiniToggle","listenMiniBack","listenMiniSpeed","listenMiniStop","listenMiniRef","backupPrompt","backupPromptText","backupPromptExport","backupPromptDismiss"
+ "printChapterBtn","printFooter","listenMini","listenMiniToggle","listenMiniBack","listenMiniSpeed","listenMiniFollow","listenMiniStop","listenMiniRef","backupPrompt","backupPromptText","backupPromptExport","backupPromptDismiss"
 ].forEach(id => { els[id] = $(id); });
 
 function savePlace() {
@@ -11658,6 +11659,7 @@ const LISTEN_SPEED_LABELS = {
   slowest: "Slowest", slower: "Slower",
   normal: "Normal", faster: "Faster"
 };
+let listenFollowVoice = store.get("listenFollowVoice", true) !== false;
 function paintListenMini(active) {
   if (!els.listenMini) return;
   const show = !!active && listenSupported;
@@ -11680,6 +11682,16 @@ function paintListenMini(active) {
   }
   if (els.listenMiniRef) {
     els.listenMiniRef.textContent = listenRefText();
+  }
+  if (els.listenMiniFollow) {
+    els.listenMiniFollow.textContent =
+      "Follow voice: " + (listenFollowVoice ? "On" : "Off");
+    els.listenMiniFollow.setAttribute("aria-pressed",
+      listenFollowVoice ? "true" : "false");
+    els.listenMiniFollow.setAttribute("aria-label",
+      "Follow voice " + (listenFollowVoice ? "on" : "off") +
+      " — tap to turn " + (listenFollowVoice ? "off" : "on") +
+      ". Highlight stays either way.");
   }
 }
 function setListenSpeed(speed) {
@@ -11906,6 +11918,7 @@ function followListenVerse(v) {
      mode: gentle scroll only when the verse has drifted
      out of view, so the page never jumps under the eyes. */
   let el = $("verse-" + v);
+  if (!listenFollowVoice) { applyListenMark(); return; }
   if (readingMode === "pages" && el &&
       el.classList.contains("page-hidden")) {
     pendingPageAnchor = v;
@@ -12156,6 +12169,17 @@ if (els.listenMiniBack) {
 if (els.listenMiniSpeed) {
   els.listenMiniSpeed.addEventListener("click", cycleListenSpeed);
 }
+if (els.listenMiniFollow) {
+  els.listenMiniFollow.addEventListener("click", () => {
+    listenFollowVoice = !listenFollowVoice;
+    store.set("listenFollowVoice", listenFollowVoice);
+    paintListen();
+    if (listenFollowVoice &&
+        (listen.mode === "playing" || listen.mode === "paused")) {
+      followListenVerse(listen.verse);
+    }
+  });
+}
 if (els.listenMiniStop) {
   els.listenMiniStop.addEventListener("click", () => stopListen());
 }
@@ -12265,7 +12289,7 @@ function openVersePill(v, numEl) {
     return btn;
   };
   if (listenSupported) {
-    mk("▶ Listen from here", "Listen from " + ref, () => {
+    mk("▶ Listen", "Listen from " + ref, () => {
       closeVersePill();
       startListen(v);
     });
@@ -12337,7 +12361,7 @@ function openVersePill(v, numEl) {
       (on ? "Remove bookmark from " : "Bookmark ") + ref);
   }
   paintBmBtn();
-  mk("Note", "Write a journal note on " + ref, () => {
+  mk("✎ Note", "Write a journal note on " + ref, () => {
     closeVersePill();
     showView("journal");
     setJournalMode("note");
@@ -12351,17 +12375,17 @@ function openVersePill(v, numEl) {
     try { els.journalText.focus({ preventScroll: true }); }
     catch (e) { els.journalText.focus(); }
   });
-  mk("Copy", "Copy " + ref + " with citation", btn => {
+  mk("Copy verse", "Copy " + ref + " with citation", btn => {
     const text = verseTextAt(b, c, v);
     if (text === null) {
       btn.textContent = "Copy failed";
       return;
     }
-    const payload = ref + " — " + text + " (BSB)";
+    const payload = '"' + text + '" — ' + ref + " (BSB)";
     copyTextToClipboard(payload).then(ok => {
       btn.textContent = ok ? "Copied ✓" : "Copy failed";
       setTimeout(() => {
-        if (btn.isConnected) btn.textContent = "Copy";
+        if (btn.isConnected) btn.textContent = "Copy verse";
       }, 1800);
     });
   });
@@ -14216,18 +14240,41 @@ function kidHuntTap(word, verse, btn) {
   return true;
 }
 function wordShareText(node) {
+  /* Share discovery v327: clean plain text — exact
+     BSB verse first, then labeled word help, saved
+     note if one stands, link added by caller. */
   const ref = refText(studyOrigin);
+  const verse = verseTextAt(studyOrigin[0],
+    studyOrigin[1], studyOrigin[2]);
+  const lines = [];
+  if (verse) lines.push('"' + verse + '" — ' + ref + " (BSB)", "");
   if (node.type !== "entry") {
-    return '"' + node.word + '": not yet traced — ' +
-      ref + " (BSB)";
+    lines.push(node.word + " — not yet traced in Radar. " +
+      "No meaning guessed.");
+    return lines.join("\n");
   }
   const e = byId[node.id];
   const numbers = parseStrongsNumbers(e.strongs);
-  const lemma = e.orig || e.label;
-  const plain = plainSenseText(e.meaning, e.forms, e.strongs);
-  return '"' + e.label + '" (' + lemma +
-    (numbers.length ? " / " + numbers.join(", ") : "") +
-    "): " + plain + " — " + ref + " (BSB)";
+  const parts = e.orig ? e.orig.split(" ") : [];
+  const half = Math.floor(parts.length / 2);
+  const translit = half ? parts.slice(0, half).join(" ") : "";
+  const lemma = half ? parts.slice(half).join(" ") : (e.orig || "");
+  lines.push(e.label + (lemma ? " — " + lemma : "") +
+    (translit ? " (" + translit + ")" : "") +
+    (numbers.length ? " · " + numbers.join(", ") : ""));
+  lines.push("Plain sense (Radar editorial, not Scripture): " +
+    plainSenseText(e.meaning, e.forms, e.strongs));
+  try {
+    const saved = journalEntriesRaw().find(en =>
+      en && String(en.text || "").includes("@" + ref) &&
+      (String(en.text).includes(e.label) ||
+       numbers.some(n => String(en.text).includes(n))));
+    if (saved && String(saved.text).trim()) {
+      lines.push("", "My note: " +
+        String(saved.text).trim().slice(0, 500));
+    }
+  } catch (err) {}
+  return lines.join("\n");
 }
 
 /* Plain sense, short form for a jot line: first sentence,
@@ -24217,9 +24264,9 @@ function runSearch() {
     const currentBook = bookIdx;
     const scopeDefs = [
       ["all", "All", () => true],
-      ["book", BOOKMETA[currentBook].name, r => r.ref[0] === currentBook],
-      ["OT", "Old", r => BOOKMETA[r.ref[0]].testament === "OT"],
-      ["NT", "New", r => BOOKMETA[r.ref[0]].testament === "NT"]
+      ["OT", "Old Testament", r => BOOKMETA[r.ref[0]].testament === "OT"],
+      ["NT", "New Testament", r => BOOKMETA[r.ref[0]].testament === "NT"],
+      ["book", "Current Book: " + BOOKMETA[currentBook].name, r => r.ref[0] === currentBook]
     ];
     const renderScoped = () => {
       const def = scopeDefs.find(d => d[0] === searchScope) || scopeDefs[0];
@@ -27502,6 +27549,7 @@ function canShareFiles() {
 function journalMarkdown() {
   const entries = journalEntries();
   const lines = ["# Radar for Truth — Journal", "",
+    "Scripture quoted from the Berean Standard Bible (BSB), public domain.", "",
     "Exported " + new Date().toLocaleDateString(undefined,
       { year: "numeric", month: "long", day: "numeric" }) + ".", ""];
   if (!entries.length) {
@@ -28027,6 +28075,23 @@ let pendingImport = null;
    10+ unbacked-up updates. Dismissing rests it until
    10 more accumulate — quiet, never nagging. */
 function paintBackupReminder() {
+  /* Gentle backup dot v327: only 5+ saved items
+     since export and never/30+ days since export.
+     No modal; clears on true export via reset. */
+  try {
+    const st = backupSafetyState();
+    const stale = !st.lastExportAt ||
+      Date.now() - Date.parse(st.lastExportAt) >= 30 * 86400000;
+    const due = stale && savedItemsSinceExport() >= 5;
+    const dot = document.getElementById("settingsBackupDot");
+    if (dot) dot.classList.toggle("hidden", !due);
+    const aa = document.getElementById("aaBtn");
+    if (aa) aa.setAttribute("aria-label", due
+      ? "Settings — backup reminder: export a copy in Backup"
+      : "Settings");
+    const quick = document.getElementById("quickExportBackupBtn");
+    if (quick) quick.classList.toggle("hidden", !due);
+  } catch (e) {}
   const box = document.getElementById("backupReminder");
   if (!box) return;
   const n = unbackedCount();
@@ -28052,6 +28117,7 @@ function resetUnbacked() {
   try { localStorage.setItem("radar.savedNotesWords", "0"); }
   catch (e) {}
   setUnbacked(0);
+  paintBackupReminder();
   paintBackupNudge();
 }
 function setupBackup() {
@@ -28062,6 +28128,11 @@ function setupBackup() {
   paintLastBackup();
   paintBackupReminder();
   paintBackupNudge();
+  const quickExport = $("quickExportBackupBtn");
+  if (quickExport) {
+    quickExport.addEventListener("click", () =>
+      $("exportBackupBtn").click());
+  }
   const promptExport = $("backupPromptExport");
   if (promptExport) {
     promptExport.addEventListener("click", () =>
@@ -28314,7 +28385,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v326";
+const OFFLINE_CACHE = "radar-reference-completion-v327";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

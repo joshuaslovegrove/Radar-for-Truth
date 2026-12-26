@@ -5524,3 +5524,31 @@ via OpenBible.info are CC BY 4.0. Full list in
       edge taps, and arrow keys unchanged
     Download All unchanged, 217 files, about
     92 MB. Cache v326.
+
+225cm. Everyday capabilities v327
+    (Dec 26, 2026; Joshua 2:13 PM spec).
+    Points:
+    - Verse-number pill leads Listen,
+      Copy verse (quoted exact BSB with
+      reference), Note pre-tagged @verse;
+      Word-by-word, Bookmark, Copy with
+      roots, Copy Link, Share stand
+    - Share discovery: clean plain text,
+      exact BSB verse, lemma and
+      transliteration, Plain sense labeled
+      Radar editorial, saved note if one
+      stands, direct link
+    - Search scope pills All, Old
+      Testament, New Testament, Current
+      Book, true counts, one tap
+    - Follow voice toggle on the Listen
+      mini-player, remembered; highlight
+      always, scroll/page only when on
+    - Amber Settings dot and Quick Export
+      Backup (.json) at top of Backup only
+      at 5+ saved items since export and
+      never/30+ days since export; no modal
+    - Print chapter and journal .md keep
+      exact BSB attribution, clean margins
+    Download All unchanged, 217 files, about
+    92 MB. Cache v327.

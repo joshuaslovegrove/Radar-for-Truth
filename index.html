@@ -75,7 +75,7 @@ if(q.get('mode')==='kid')document.body.classList.add('trail-focus');}}catch(e){}
     <button id="aaBtn" class="btn aa-btn" type="button"
       aria-haspopup="dialog" aria-expanded="false"
       aria-controls="aaPopover"
-      aria-label="Settings">Settings</button>
+      aria-label="Settings">Settings<span id="settingsBackupDot" class="settings-backup-dot hidden" aria-hidden="true"></span></button>
     <div id="aaPopover" class="aa-popover hidden" role="dialog"
       aria-label="Settings">
       <div class="aa-head uniform-head">
@@ -117,7 +117,7 @@ if(q.get('mode')==='kid')document.body.classList.add('trail-focus');}}catch(e){}
         <button id="settingsListenSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Listen</strong><span id="settingsListenStatus">Normal speed</span></button>
         <button id="settingsBackupSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Backup</strong><span id="settingsBackupStatus">Never backed up</span></button>
         <button id="settingsOfflineSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Offline</strong><span id="settingsOfflineStatus">Offline: checking…</span></button>
-        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v326 · licenses</span></button>
+        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v327 · licenses</span></button>
         <button id="howtoBtn" class="settings-seed-pill settings-guide-seed" type="button"
           data-guide-context="settings" aria-haspopup="dialog"
           aria-expanded="false" aria-controls="seedPopup"
@@ -201,6 +201,7 @@ if(q.get('mode')==='kid')document.body.classList.add('trail-focus');}}catch(e){}
         <!-- Minimalist cleanup v325: one calm
              sentence; detail stands in Learn more. -->
         <p class="note">Saved on this device — export a .json backup to keep a permanent copy.</p>
+        <button id="quickExportBackupBtn" class="btn primary hidden" type="button">Quick Export Backup (.json)</button>
         <p class="note" id="settingsLastBackup">Never backed up</p>
         <details class="honesty-fold">
           <summary>Learn more — about this backup file</summary>
@@ -293,7 +294,7 @@ What happened, or what I wish for:</textarea>
       </div>
       <div id="settingsSourcesBody" class="settings-popup-body hidden">
         <p class="study-popup-intro">Where every word and source comes from.</p>
-        <p class="aa-version">Radar for Truth — v326</p>
+        <p class="aa-version">Radar for Truth — v327</p>
         <div class="study-popup-choices">
           <button id="bsbCountsChoice" class="study-popup-choice"
             type="button" aria-haspopup="dialog"
@@ -1914,6 +1915,7 @@ What happened, or what I wish for:</textarea>
     aria-label="Back about 10 seconds — approximate, restarts at an earlier verse">-10s</button>
   <button id="listenMiniSpeed" class="btn listen-mini-btn" type="button"
     aria-label="Listening speed: Normal. Tap to change speed.">Speed: Normal</button>
+  <button id="listenMiniFollow" class="btn listen-mini-btn" type="button" aria-pressed="true">Follow voice: On</button>
   <button id="listenMiniStop" class="btn listen-mini-btn" type="button"
     aria-label="Stop listening">■ Stop</button>
   <span id="listenMiniRef" class="listen-mini-ref" aria-hidden="true"></span>

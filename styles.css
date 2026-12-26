@@ -5749,3 +5749,9 @@ body.has-return main{padding-bottom:84px}
 .verses.page-turn-prev{animation:pageTurnPrev .22s ease-out}
 @media (prefers-reduced-motion:reduce){
   .verses.page-turn-next,.verses.page-turn-prev{animation:none}}
+
+/* Everyday capabilities v327 */
+.settings-backup-dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#d97706;margin-left:8px;vertical-align:middle}
+#quickExportBackupBtn{margin:8px 0;min-height:52px}
+.listen-mini{flex-wrap:wrap}
+@media print{.verse-pill,.listen-mini,#backupPrompt{display:none !important}}
