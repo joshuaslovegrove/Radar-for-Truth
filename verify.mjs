@@ -1200,7 +1200,7 @@ const offlineCache = (appJs.match(
   /const OFFLINE_CACHE = "([^"]+)"/) || [])[1];
 const swCache = (swJs.match(
   /const CACHE = "([^"]+)"/) || [])[1];
-check("v295 Gesenius edition labels (corrected)",
+check("v296 Gesenius edition labels (corrected, carried)",
   ges1857.size === 2354 &&
   gesChecked.size - ges1857.size === 5252 &&
   appJs.includes("GESENIUS_1857") &&
@@ -1216,7 +1216,7 @@ check("v295 Gesenius edition labels (corrected)",
   idxHtml.includes("one 1857 text through two labeled") &&
   idxHtml.includes("343 of those 907") &&
   idxHtml.includes("940 of the 7,606") &&
-  idxHtml.includes("Radar for Truth — v295") &&
+  idxHtml.includes("Radar for Truth — v296") &&
   attribution.includes("5,252 short") &&
   attribution.includes("one 1857 text through two labeled") &&
   attribution.includes("gesenius-tregelles-1857") &&
@@ -1229,12 +1229,12 @@ check("v295 Gesenius edition labels (corrected)",
   readme.includes("2026-12-26T05:05:05Z") &&
   readme.includes(
     "2ac3af1de52d4e68261cba91d85c320b7eadc6560e830d99e591767b8ff5ca96") &&
-  offlineCache === "radar-reference-completion-v295" &&
+  offlineCache === "radar-reference-completion-v296" &&
   swCache === offlineCache,
   "all 7,606 extracts labeled Tregelles 1857 text, " +
   "split by intermediate source (5,252 RBTP, " +
   "2,354 dataset exact-substring basis); Sources " +
-  "940 corrected; cache v295 aligned app/sw");
+  "940 corrected; cache v296 aligned app/sw");
 
 /* v278/v279/v280: 1847 not-collated parallel note +
    absence-claim scan. Example copy asserting an
@@ -1329,7 +1329,7 @@ function absenceNearNamed(copy) {
   }
   return hits;
 }
-check("v295 symmetry + absence scan (walk/explainer/Guide; number/verse/word, near=80 chars)",
+check("v296 symmetry + absence scan (carried) (walk/explainer/Guide; number/verse/word, near=80 chars)",
   appJs.includes("intermediate text was not collated") &&
   idxHtml.includes("parallel limit") &&
   idxHtml.includes("neither side was checked") &&
@@ -1366,6 +1366,45 @@ check("v295 symmetry + absence scan (walk/explainer/Guide; number/verse/word, ne
   "abbreviated references, unquoted words, and " +
   "beyond-window/anaphora absence phrasing are " +
   "outside the net)");
+
+/* v296 simplify/functionality stage 1 pins. */
+check("v296 simplify stage 1 (journal/search/study/settings/guide/picker/panel/read)",
+  readme.includes("196ck. Simplify/functionality stage 1 v296") &&
+  appJs.includes("journalDayOpen.set(entry.date, true)") &&
+  appJs.includes("Tap again to delete this entry for good") &&
+  appJs.includes("paintJournalFilterChips") &&
+  appJs.includes('"Book: " + BOOKMETA[bookIdx].name') &&
+  appJs.includes("{ alwaysClosed: true, popup: true }") &&
+  appJs.includes("closeAllSeedPopups(false);\n      els.searchInput.value = item.word;") &&
+  !appJs.includes("pickup-saved") &&
+  !idxHtml.includes("pickup-head") &&
+  appJs.includes('"gardenPreview", "gardenReassurance", "seedGarden"') &&
+  !idxHtml.includes("backupFoldHead") &&
+  !appJs.includes("foldBackup") &&
+  idxHtml.includes("The .json backup is plain readable") &&
+  idxHtml.indexOf("Radar for Truth — v296") <
+    idxHtml.indexOf("credits-list") &&
+  idxHtml.indexOf('id="bsbCountsChoice"') <
+    idxHtml.indexOf("credits-list") &&
+  idxHtml.includes('class="guide-settings-row"') &&
+  idxHtml.includes('aria-label="Deep dive mode — open in Settings">Mode</button>') &&
+  appJs.includes('".howto .guide-chunk"') &&
+  appJs.includes("Keyboard shortcut") &&
+  appJs.includes("hits.slice(0, 8)") &&
+  appJs.includes("type more to refine") &&
+  idxHtml.includes('id="howtoBtn" class="settings-seed-pill') &&
+  idxHtml.includes("<strong>How to Use</strong><span>Guide · walks</span>") &&
+  appJs.includes("BOOKMETA[b].chapters === 1") &&
+  appJs.includes('box.querySelector(".pick-btn.current")') &&
+  appJs.includes("normBookKey(meta.name) === normBookKey(query)") &&
+  appJs.includes('area.closest(".seed-popup-slot")') &&
+  appJs.includes("lemma + Strong's already stand") &&
+  stylesCss.includes(".panel-foot-row{display:contents}") &&
+  stylesCss.includes(".read-overview-row .overview-link") &&
+  idxHtml.indexOf('id="overviewToggle"') <
+    idxHtml.indexOf('id="offlinePill"') &&
+  idxHtml.includes("Exact BSB text · Sources labeled"),
+  "direct journal body + two-tap delete + chip state; hinge popup closes then searches; Study rest; Backup direct; Sources version/counts first; Guide pills + wider capped search; sixth Settings seed; one-chapter/exact-name picker; Jot popup-slot fix; footer one row; Read one row; trust bar stands");
 
 process.exit(failures ? 1 : 0);
 

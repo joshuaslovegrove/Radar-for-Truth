@@ -1,3 +1,16 @@
+/* Simplify/functionality stage 1 v296 (Dec 26, 2026;
+   Joshua ~1:17 AM: "simplify everything appropriate,
+   increase functionality, before moving on"): journal
+   double-fold removed (single-entry day / active filter
+   renders the entry body direct), delete two-tap arm,
+   filter-chip selected state, hinge words as popup,
+   Study pickup/garden rest while a section stands open,
+   Backup body direct, Sources version + verse counts
+   first, Guide setting pills + wider Guide search,
+   Settings Guide as sixth seed, one-chapter books
+   straight in, panel Jot fixed, Read Overview + offline
+   one row. Exact BSB untouched; honesty labels kept.
+   Cache v296. */
 /* Partials recount v295 (Dec 26, 2026): stale README Download All 199 corrected to 200; no shelf counts changed. Cache v295. */
 /* Reference completion batch 34 v294 (Dec 26, 2026;
    Joshua: next): labeled root-pointer batch.
@@ -5297,6 +5310,9 @@ function paintPage() {
     els.verses.querySelectorAll(".page-hidden")
       .forEach(el => el.classList.remove("page-hidden"));
     els.overviewFold.classList.remove("hidden");
+    if (els.overviewToggle) {
+      els.overviewToggle.classList.remove("hidden");
+    }
     els.marksLegend.classList.remove("hidden");
     paintChapterNote();
     return;
@@ -5320,6 +5336,10 @@ function paintPage() {
   });
   /* Overview line and legend sit on page 1 only. */
   els.overviewFold.classList.toggle("hidden", pageIndex !== 0);
+  if (els.overviewToggle) {
+    els.overviewToggle.classList.toggle("hidden",
+      pageIndex !== 0);
+  }
   els.marksLegend.classList.toggle("hidden", pageIndex !== 0);
   const atStart = bookIdx === 0 && chapter === 1 && pageIndex === 0;
   const atEnd = bookIdx === BOOKMETA.length - 1 &&
@@ -6039,6 +6059,23 @@ function paintStudySeeds() {
     "#studyDashboard .guide-tab-pill");
   if (guide) guide.classList.toggle("hidden",
     !!studyOpenSeed);
+  /* v296: while a chosen section stands open, pickup,
+     garden preview, reassurance, and the garden pill
+     rest like the Guide pill — the section owns the
+     screen; Back to Study brings them all back. */
+  const resting = !!studyOpenSeed;
+  ["gardenPreview", "gardenReassurance", "seedGarden"]
+    .forEach(id => {
+      const el = $(id);
+      if (el) el.classList.toggle("hidden", resting);
+    });
+  const pickup = $("pickupCard");
+  if (pickup) {
+    const hasPickup = $("pickupBody") &&
+      $("pickupBody").children.length > 0;
+    pickup.classList.toggle("hidden",
+      resting || !hasPickup);
+  }
 }
 function studyPopupChoice(title, detail, state, action, selected, opts) {
   opts = opts || {};
@@ -8748,8 +8785,11 @@ function openBookPicker(keepScroll) {
       if (meta.testament !== testament || !matches.includes(i)) return;
       box.appendChild(pickButton(
         meta.name,
-        "Choose " + meta.name + ", " + meta.chapters +
-          (meta.chapters === 1 ? " chapter" : " chapters"),
+        meta.chapters === 1
+          ? "Open " + meta.name +
+            " chapter 1, its only chapter"
+          : "Choose " + meta.name + ", " + meta.chapters +
+            " chapters",
         i === bookIdx,
         () => openChapterPicker(i),
         meta.chapters + (meta.chapters === 1 ? " chapter" : " chapters")));
@@ -8762,6 +8802,16 @@ function openBookPicker(keepScroll) {
   }
 }
 function openChapterPicker(b) {
+  /* v296: one-chapter books (Obadiah, Philemon,
+     2/3 John, Jude) go straight to chapter 1 —
+     no one-button chapter grid to tap through. */
+  if (BOOKMETA[b] && BOOKMETA[b].chapters === 1) {
+    closePicker(false);
+    planContext = null;
+    clearReturn();
+    goTo(b, 1, 1, { scrollTop: true });
+    return;
+  }
   pickerStep = "chapters";
   pickerChapterBook = b;
   const meta = BOOKMETA[b];
@@ -8785,6 +8835,12 @@ function openChapterPicker(b) {
   }
   els.pickerBody.appendChild(box);
   openPicker();
+  /* v296: the current chapter scrolls into view in
+     the grid, so a long book opens at your place. */
+  const current = box.querySelector(".pick-btn.current");
+  if (current && current.scrollIntoView) {
+    current.scrollIntoView({ block: "center" });
+  }
 }
 els.placePillBtn.addEventListener("click", () => {
   setAaOpen(false);
@@ -8822,6 +8878,13 @@ els.pickerFilterForm.addEventListener("submit", e => {
     goTo(ref.bookIdx, ref.ch, ref.v,
       { highlight: { from: ref.v, to: ref.endV || ref.v } });
     return;
+  }
+  /* v296: an exact book name + Go opens that book's
+     chapters — "John" means John, not the four Johns. */
+  if (query) {
+    const exact = BOOKMETA.findIndex(meta =>
+      normBookKey(meta.name) === normBookKey(query));
+    if (exact >= 0) { openChapterPicker(exact); return; }
   }
   const matches = pickerMatches();
   if (query && matches.length === 1) { openChapterPicker(matches[0]); return; }
@@ -11857,6 +11920,10 @@ function paintJournalRecall(allEntries) {
   btn.addEventListener("click", () => {
     journalFilter = "";
     if (els.journalFilter) els.journalFilter.value = "";
+    /* v296: open the day itself before rendering, so
+       the tap lands on the entry — a folded day used
+       to swallow the recall target. */
+    journalDayOpen.set(entry.date, true);
     foldSet("foldJournal", String(entry.id), true);
     renderJournal();
     const el = els.journalList.querySelector(
@@ -11867,8 +11934,15 @@ function paintJournalRecall(allEntries) {
           "(prefers-reduced-motion: reduce)").matches;
       el.scrollIntoView({ block: "start",
         behavior: reduce ? "auto" : "smooth" });
-      const head = el.querySelector(".fold-head");
-      if (head) head.focus({ preventScroll: true });
+      const head = el.querySelector(
+        ".fold-head, .journal-entry-label");
+      if (head) {
+        if (!head.hasAttribute("tabindex") &&
+            head.tagName !== "BUTTON") {
+          head.setAttribute("tabindex", "-1");
+        }
+        head.focus({ preventScroll: true });
+      }
     }
   });
   const dismiss = document.createElement("button");
@@ -13517,13 +13591,23 @@ function buildOneGoodQuestion(node) {
   jot.setAttribute("aria-label",
     "Write an answer to this question in the note line");
   jot.addEventListener("click", () => {
-    const area = els.panelBody.querySelector(".sheet-capture .capture-text");
+    /* v296: the Fruit body moves into the popup slot
+       when open, so the note box is no longer under
+       panelBody — find it beside this question first,
+       then anywhere in the document. */
+    const scope = wrap.parentElement || document;
+    const area = scope.querySelector(
+      ".sheet-capture .capture-text") ||
+      document.querySelector(
+        ".sheet-capture .capture-text");
     if (!area) return;
     if (!area.value.trim()) {
       area.value = q.textContent + " ";
       area.dispatchEvent(new Event("input", { bubbles: true }));
     }
-    area.focus();
+    const slot = area.closest(".seed-popup-slot");
+    if (slot) slot.scrollTop = slot.scrollHeight;
+    area.focus({ preventScroll: true });
     area.scrollIntoView({ block: "center", behavior: "auto" });
   });
   wrap.append(labelRow, q, jot);
@@ -20670,18 +20754,15 @@ function buildWhyMeaning(e) {
   const source = e.lang === "greek"
     ? "Strong's Greek Dictionary (1890)"
     : "Strong's Hebrew Dictionary (1894)";
-  const lemma = e.orig
-    ? e.orig.split(" ").slice(
-        Math.floor(e.orig.split(" ").length / 2))
-        .join(" ")
-    : "";
   const status = e.layer === "traced"
     ? "Traced layer — matched with STEPBible " +
       "word matching"
     : "Starter layer — hand-traced entry";
+  /* v296: lemma + Strong's already stand in the
+     glance above — this row keeps source, layer,
+     and certainty only, said once. */
   row.textContent = "Why this meaning? Dictionary source: " +
-    source + " \u00b7 " + e.strongs +
-    (lemma ? " \u00b7 original word (lemma) " + lemma : "") +
+    source +
     " \u00b7 " + status +
     (e.certainty ? " \u00b7 Certainty: " + e.certainty : "");
   return row;
@@ -21543,7 +21624,7 @@ function paintSearchHinge() {
   const today = todaysHingeWord();
   const pill = seedPill(box, "search-hinge", "\u25cf",
     "Hinge words — 20 words doctrine hangs on",
-    { alwaysClosed: true });
+    { alwaysClosed: true, popup: true });
   pill.head.classList.add("search-hinge-head");
   const grid = document.createElement("div");
   grid.className = "search-hinge-grid";
@@ -21569,6 +21650,9 @@ function paintSearchHinge() {
       (isToday ? " — today's hinge word" : ", a hinge word") +
       (sid ? " (" + sid + ")" : ""));
     chip.addEventListener("click", () => {
+      /* v296: close the popup first, then search —
+         results own the screen, no popup over them. */
+      closeAllSeedPopups(false);
       els.searchInput.value = item.word;
       runSearch();
     });
@@ -22790,13 +22874,20 @@ function renderJournal() {
   /* Day seeds v210 replace the v120 More cap: folded
      days are the cap, and every day is one tap away. */
   const orderedEntries = entries.slice().reverse();
-  const renderEntryRow = (entry, container) => {
+  const renderEntryRow = (entry, container, direct) => {
     const div = document.createElement("div");
     div.className = "journal-entry";
     div.dataset.entryId = entry.id;
-    const head = document.createElement("button");
-    head.type = "button";
-    head.className = "fold-head";
+    /* v296 double-fold removed: a single-entry day, or
+       any day under an active filter, renders the entry
+       body direct under the day seed — the label stands
+       as a plain subhead, no second tap to reach the
+       words. Multi-entry unfiltered days keep the fold. */
+    const head = document.createElement(
+      direct ? "p" : "button");
+    if (!direct) head.type = "button";
+    head.className = direct
+      ? "journal-entry-label" : "fold-head";
     const bodyWrap = document.createElement("div");
     bodyWrap.className = "fold-body";
     bodyWrap.id = "journal-fold-" + entry.id;
@@ -22889,7 +22980,16 @@ function renderJournal() {
     }
     const del = document.createElement("button");
     del.type = "button"; del.className = "btn"; del.textContent = "Delete entry for good";
+    let delArmed = false;
     del.addEventListener("click", () => {
+      /* v296: two-tap arm, same grammar as the damaged
+         copy delete — one stray tap never erases. */
+      if (!delArmed) {
+        delArmed = true;
+        del.textContent =
+          "Tap again to delete this entry for good";
+        return;
+      }
       saveJournal(journalEntries().filter(x => x.id !== entry.id));
       const m = foldMap("foldJournal");
       delete m[String(entry.id)];
@@ -22898,10 +22998,17 @@ function renderJournal() {
     });
     bodyWrap.append(body, del);
     div.append(head, bodyWrap);
-    wireFold(head, bodyWrap, "foldJournal", String(entry.id),
-      (entry.ref || "Entry") +
-        (entry.checkin && entry.checkin.trim()
-          ? "  ·  check-in" : ""), false);
+    const entryLabel = (entry.ref || "Entry") +
+      (entry.checkin && entry.checkin.trim()
+        ? "  ·  check-in" : "");
+    if (direct) {
+      head.textContent = entryLabel;
+      head.setAttribute("tabindex", "-1");
+      bodyWrap.classList.remove("hidden");
+    } else {
+      wireFold(head, bodyWrap, "foldJournal", String(entry.id),
+        entryLabel, false);
+    }
     container.appendChild(div);
   };
   /* Journal day seeds v210: group by day, newest day
@@ -22943,7 +23050,10 @@ function renderJournal() {
     const renderDay = () => {
       if (rendered) return;
       rendered = true;
-      day.entries.forEach(entry => renderEntryRow(entry, body));
+      const direct = day.entries.length === 1 ||
+        !!journalFilter;
+      day.entries.forEach(entry =>
+        renderEntryRow(entry, body, direct));
     };
     let open = journalFilter ? true
       : journalDayOpen.has(day.date)
@@ -25505,8 +25615,9 @@ function resetUnbacked() {
   paintBackupNudge();
 }
 function setupBackup() {
-  const head = $("backupFoldHead"), body = $("backupFoldBody");
-  if (!head || !body) return;
+  /* v296: Backup body stands direct in its popup —
+     no inner fold to open before Export. */
+  if (!$("settingsBackupBody")) return;
   initFirstBackupPrompt();
   paintLastBackup();
   paintBackupReminder();
@@ -25548,10 +25659,9 @@ function setupBackup() {
       paintBackupReminder();
       const seed = document.getElementById(
         "settingsBackupSeed");
-      (seed || head).focus({ preventScroll: true });
+      if (seed) seed.focus({ preventScroll: true });
     });
   }
-  wireFold(head, body, "foldBackup", "backup", "Backup and export", false);
   const status = $("backupStatus");
   const say = msg => { status.textContent = msg; };
   const backupName = () => "radar-for-truth-backup-" + todayStr() + ".json";
@@ -25764,7 +25874,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v295";
+const OFFLINE_CACHE = "radar-reference-completion-v296";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
@@ -26873,6 +26983,46 @@ function setupGuideSearch() {
   if (!input) return;
   const questions = [...document.querySelectorAll(
     ".howto .faq-details")];
+  /* v296: Guide search also indexes the Quick
+     reference cards (.guide-chunk) and each keyboard
+     shortcut item — "root" and "keyboard" now land. */
+  const guideItems = [];
+  questions.forEach(details => {
+    const summary =
+      details.querySelector(":scope > summary");
+    guideItems.push({
+      title: summary ? summary.textContent.trim()
+        : "Question",
+      hay: details.textContent.toLowerCase(),
+      open: btn => openGuideAnswer(btn, details, false)
+    });
+  });
+  document.querySelectorAll(".howto .guide-chunk")
+    .forEach(chunk => {
+      const h = chunk.querySelector("h4");
+      const title = h ? h.textContent.trim() : "Card";
+      guideItems.push({
+        title,
+        hay: chunk.textContent.toLowerCase(),
+        open: btn => openSeedPopup(btn,
+          guideAnswerBody(chunk, false), title)
+      });
+    });
+  document.querySelectorAll(
+    "#guideShortcutsBody .quick-reference li")
+    .forEach(li => {
+      const strong = li.querySelector("strong");
+      const key = strong ? strong.textContent.trim() : "";
+      const title = "Keyboard shortcut" +
+        (key ? " — " + key : "");
+      guideItems.push({
+        title,
+        hay: ("keyboard shortcuts " +
+          li.textContent).toLowerCase(),
+        open: btn => openSeedPopup(btn,
+          guideAnswerBody(li, false), title)
+      });
+    });
   function paint() {
     const q = input.value.trim().toLowerCase();
     if (clear) clear.classList.toggle("hidden", !q);
@@ -26883,21 +27033,22 @@ function setupGuideSearch() {
       if (status) status.textContent = "";
       return;
     }
-    const hits = questions.filter(d =>
-      d.textContent.toLowerCase().includes(q));
-    hits.forEach(details => {
-      const summary =
-        details.querySelector(":scope > summary");
+    /* Title matches first, then body matches; cap
+       the list so results never become a wall. */
+    const hits = guideItems
+      .filter(item => item.hay.includes(q))
+      .sort((a, b) =>
+        (b.title.toLowerCase().includes(q) ? 1 : 0) -
+        (a.title.toLowerCase().includes(q) ? 1 : 0));
+    hits.slice(0, 8).forEach(item => {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "study-popup-choice guide-choice";
       btn.setAttribute("aria-haspopup", "dialog");
       const strong = document.createElement("strong");
-      strong.textContent = summary
-        ? summary.textContent.trim() : "Question";
+      strong.textContent = item.title;
       btn.appendChild(strong);
-      btn.addEventListener("click", () =>
-        openGuideAnswer(btn, details, false));
+      btn.addEventListener("click", () => item.open(btn));
       results.appendChild(btn);
     });
     results.classList.toggle("hidden", !hits.length);
@@ -26906,9 +27057,13 @@ function setupGuideSearch() {
         ? "No Guide answer matches \u201c" +
           input.value.trim() + "\u201d. Try a " +
           "shorter word, or clear the filter."
-        : hits.length + (hits.length === 1
-          ? " answer matches — tap it to open."
-          : " answers match — tap one to open.");
+        : hits.length > 8
+          ? "Showing first 8 of " + hits.length +
+            " answers — type more to refine, " +
+            "or tap one to open."
+          : hits.length + (hits.length === 1
+            ? " answer matches — tap it to open."
+            : " answers match — tap one to open.");
     }
   }
   input.addEventListener("input", paint);
@@ -27011,15 +27166,11 @@ function paintContinuity() {
       b.addEventListener("click", () => reopenDive(h));
       return b;
     }));
-  if (dives.length) {
-    const b = document.createElement("button");
-    b.type = "button"; b.className = "btn pickup-saved";
-    b.textContent = (diveMode === "kid" ? "Path — last word: "
-      : "Saved path — last word: ") + dives[0].word +
-      " at " + refText(dives[0].ref);
-    b.addEventListener("click", () => reopenDive(dives[0]));
-    body.appendChild(b);
-  }
+  /* v296: the duplicate Saved-path button is gone —
+     the resume pills above already reopen the same
+     dives; one road, said once. */
+  if (typeof studyOpenSeed !== "undefined" &&
+      studyOpenSeed) pickup.classList.add("hidden");
 }
 function setupContinuity() {
   const btn = document.getElementById("continueCardBtn");
@@ -27047,6 +27198,9 @@ function setupCopyFilter() {
       const b = document.createElement("button");
       b.type = "button"; b.className = "btn chip journal-chip";
       b.textContent = label;
+      b.dataset.filterQ = q;
+      b.dataset.filterLabel = label;
+      b.setAttribute("aria-pressed", "false");
       b.setAttribute("aria-label",
         "Filter journal: " + label.toLowerCase());
       b.addEventListener("click", () => {
@@ -27061,6 +27215,7 @@ function setupCopyFilter() {
     bookBtn.type = "button";
     bookBtn.className = "btn chip journal-chip";
     bookBtn.id = "journalBookChip";
+    bookBtn.setAttribute("aria-pressed", "false");
     bookBtn.addEventListener("click", () => {
       const q = BOOKMETA[bookIdx].name.toLowerCase();
       els.journalFilter.value =
@@ -27070,6 +27225,7 @@ function setupCopyFilter() {
       renderJournal();
     });
     chips.appendChild(bookBtn);
+    paintJournalBookChip();
   }
   const exp = document.getElementById("chapterNoteExport");
   if (exp) exp.addEventListener("click", () => {
@@ -27092,7 +27248,34 @@ function setupCopyFilter() {
 }
 function paintJournalBookChip() {
   const b = document.getElementById("journalBookChip");
-  if (b) b.textContent = BOOKMETA[bookIdx].name;
+  if (b) {
+    /* v296: plain-first — the chip says what it filters. */
+    b.dataset.filterQ = BOOKMETA[bookIdx].name.toLowerCase();
+    b.dataset.filterLabel = "Book: " + BOOKMETA[bookIdx].name;
+    b.textContent = b.dataset.filterLabel;
+  }
+  paintJournalFilterChips();
+}
+/* v296: selected chip carries ✓ + underline +
+   aria-pressed, synced from the live filter — typed
+   filters that match a chip light it too, never
+   color alone. */
+function paintJournalFilterChips() {
+  let current = "";
+  try { current = journalFilter || ""; } catch (e) {}
+  document.querySelectorAll(".journal-chip[data-filter-q]")
+    .forEach(chip => {
+      const on = !!current &&
+        current === chip.dataset.filterQ;
+      chip.classList.toggle("selected", on);
+      chip.setAttribute("aria-pressed", on ? "true" : "false");
+      chip.textContent = (on ? "\u2713 " : "") +
+        chip.dataset.filterLabel;
+      chip.setAttribute("aria-label",
+        "Filter journal: " +
+        chip.dataset.filterLabel.toLowerCase() +
+        (on ? " (showing now — tap to clear)" : ""));
+    });
 }
 
 /* Modal focus trap v224: while the word panel or the

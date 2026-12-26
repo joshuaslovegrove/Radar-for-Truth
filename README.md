@@ -4753,3 +4753,55 @@ via OpenBible.info are CC BY 4.0. Full list in
     line still said 199 files after the Fürst
     shard made it 200. No shelf counts changed.
     Download All 200 files, about 61 MB.
+
+196ck. Simplify/functionality stage 1 v296 (Dec 26,
+    2026; Joshua ~1:17 AM: "simplify everything
+    appropriate, increase functionality, before
+    moving on"): low-risk items from three audits.
+    Journal: a single-entry day or an active filter
+    renders the entry body direct under the day seed
+    (label subhead, Delete, and trails kept; multi-
+    entry unfiltered days keep their fold); recall
+    opens its day before rendering so the tap lands;
+    Delete entry is two-tap armed ("Tap again to
+    delete this entry for good"); filter chips carry
+    ✓ + underline + aria-pressed synced to the live
+    filter, book chip reads "Book: [name]"; Easy
+    targets for whisper-dismiss / clear / search
+    examples rise to 60px. Search: hinge words open
+    as a popup, a chip closes it then searches
+    (today ★/underline/words, Strong's outside Kid,
+    starters fold/clear unchanged). Study: duplicate
+    Saved-path button and pickup head removed (resume
+    pills kept); while a section stands open, pickup,
+    garden preview, reassurance, and garden pill rest
+    like the Guide pill and return on Back. Settings
+    Backup: inner fold retired, body direct (plain-
+    readable warning, Learn more, last-backup, and
+    import confirm kept). Sources: version line and
+    verse-counts choice move to the top after the
+    intro, no text lost. Guide: Mode / ? marks /
+    Classroom stand as one row of three pills (full
+    aria-labels); Guide search also indexes Quick
+    reference cards and keyboard shortcut items,
+    capped at 8 with refine wording. Settings Guide
+    becomes the sixth seed pill (How to Use · walks).
+    Picker: one-chapter books (Obadiah, Philemon,
+    2/3 John, Jude) go straight to chapter 1; the
+    chapter grid scrolls the current chapter into
+    view; exact book name + Go opens that book's
+    chapters (Continue/recents/bookmarks kept).
+    Panel: "Jot an answer" fixed (Fruit body lives
+    in the popup slot; the note box is found beside
+    the question, focused, slot scrolled); ? micro-
+    tip hit area 48px / 60px Easy, visual circle
+    unchanged; why-meaning drops lemma/Strong's
+    repeats, keeping source, layer, certainty (Kid
+    unchanged); footer rows wrap as one flex row,
+    status its own row, Save sole primary. Read:
+    Overview toggle and offline pill share one
+    centered row. Trust bar, offline pill, Listen
+    surfaces, and chapter-end navigation untouched
+    (Joshua-call items). Exact BSB untouched;
+    honesty labels kept at equal prominence.
+    Download All 200 files, about 61 MB. Cache v296.

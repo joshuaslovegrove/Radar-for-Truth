@@ -4008,11 +4008,9 @@ select:focus-visible, textarea:focus-visible,
   justify-content:center;margin:8px auto;max-width:640px}
 .continue-card-btn{flex:1;min-height:48px}
 .pickup-card{margin:10px auto;max-width:640px;text-align:center}
-.pickup-head{font-weight:700;margin:6px 0}
 .pickup-label{margin:8px 0 4px;color:var(--muted)}
 .pickup-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .pickup-pill{min-height:48px;border-radius:999px}
-.pickup-saved{display:block;margin:10px auto 0;min-height:48px}
 
 /* Copy/Journal filter v184 */
 .journal-filter-chips{display:flex;flex-wrap:wrap;gap:8px;
@@ -4721,7 +4719,6 @@ html[data-easy="on"] .fruit-save-btn{min-height:64px}
 .settings-seed-pill.open strong{
   text-decoration:underline; text-underline-offset:4px;
 }
-.settings-guide-btn{text-align:center; margin-top:2px}
 .settings-popup-body .aa-label:first-of-type{margin-top:8px}
 .settings-speed-row{flex-wrap:wrap}
 .settings-speed-row .settings-speed-btn{flex:1 1 40%}
@@ -5214,3 +5211,71 @@ html[data-easy="on"] .ref-senses-list{line-height:1.85}
 html[data-easy="on"] .morph-card{min-height:64px; min-width:124px; max-width:208px}
 html[data-easy="on"] .morph-retry{min-height:64px}
 html[data-easy="on"] .morph-detail{line-height:1.85}
+
+/* Simplify/functionality stage 1 v296 (Joshua,
+   Dec 26 2026 ~1:17 AM): fewer folds, same honesty.
+   Journal entry label subhead (direct body), chip
+   selected state, Easy 60px dismiss/clear/example,
+   Guide setting pills one row, panel ? hit area
+   48/60 with the visual circle unchanged, footer
+   rows wrap as one flex row, Read Overview +
+   offline one centered row. */
+.journal-entry-label{
+  font-weight:bold; margin:8px 0 2px;
+  color:var(--text);
+}
+.journal-chip.selected{
+  border:3px solid var(--accent); font-weight:bold;
+  text-decoration:underline; text-underline-offset:4px;
+}
+html[data-easy="on"] .whisper-dismiss,
+html[data-easy="on"] .clear-btn,
+html[data-easy="on"] .search-example{
+  min-width:60px; min-height:60px;
+}
+html[data-easy="on"] .clear-btn{width:60px}
+.guide-settings-row{
+  display:flex; flex-wrap:nowrap; gap:8px;
+}
+.guide-settings-row .guide-setting-pill{
+  flex:1 1 0; min-width:0; min-height:52px;
+  text-align:center; justify-content:center;
+  border-radius:999px; padding:10px 6px;
+  overflow-wrap:anywhere;
+}
+html[data-easy="on"] .guide-settings-row .guide-setting-pill{
+  min-height:60px;
+}
+.settings-guide-seed{text-align:center}
+#settingsSourcesBody .aa-version{
+  margin:4px 0 10px; padding-top:0;
+}
+/* ? micro-tip: honest 48px hit area (60 Easy);
+   the drawn circle (::before 30px / 36px Easy)
+   is unchanged. */
+.micro-tip-btn{
+  width:48px; height:48px;
+  min-width:48px; min-height:48px;
+}
+html[data-easy="on"] .micro-tip-btn{
+  width:60px; height:60px;
+  min-width:60px; min-height:60px;
+}
+/* Panel footer: the two rows dissolve into one
+   wrapping flex row; status keeps its own row
+   (order + full width above), Save sole primary. */
+.panel-foot{justify-content:center}
+.panel-foot-row{display:contents}
+/* Read: Overview toggle + offline pill share one
+   centered row, wrapping when both need room. */
+.read-overview-row{
+  display:flex; flex-wrap:wrap; align-items:center;
+  justify-content:center; gap:8px;
+}
+.read-overview-row .overview-link{
+  width:auto; min-height:48px; padding:10px 12px;
+  text-align:center;
+}
+html[data-easy="on"] .read-overview-row .overview-link{
+  min-height:60px;
+}

@@ -1,3 +1,4 @@
+/* v296 simplify/functionality stage 1: journal direct body, hinge popup, Study rest, Backup direct, Sources first, Guide pills/search, picker one-chapter, panel Jot, Read one row. */
 /* v295 partials recount: stale README Download All 199 corrected to 200 files, about 61 MB. */
 /* v294 labeled root-pointer batch: 87 token-evidence candidates strict-checked (count corrected from v293's 93), 57 pointers stand (55 Gesenius targets, 2 Fürst), 30 rejected, 507 of 564 neither-extract numbers have no pointer. Download All 200 files, about 61 MB. */
 /* v293 Fürst under-H1000 batch: 47 new checked extracts, 343 stand, 564 numbers still have neither; root-pointer remainder re-measured (504 derivation target with extract, 93 token evidence on consonantal-form basis). Download All 200 files, about 61 MB. */
@@ -750,7 +751,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v295";
+const CACHE = "radar-reference-completion-v296";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest

@@ -122,8 +122,9 @@ if(q.get('mode')==='kid')document.body.classList.add('trail-focus');}}catch(e){}
         <button id="settingsBackupSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Backup</strong><span id="settingsBackupStatus">Never backed up</span></button>
         <button id="settingsOfflineSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Offline</strong><span id="settingsOfflineStatus">Offline: checking…</span></button>
         <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">Version and licenses</span></button>
+        <button id="howtoBtn" class="settings-seed-pill settings-guide-seed" type="button"
+          aria-label="Guide — How to Use, modes and guided walks"><strong>How to Use</strong><span>Guide · walks</span></button>
       </div>
-      <button id="howtoBtn" class="btn aa-full settings-guide-btn" type="button">Guide — How to Use, modes &amp; guided walks</button>
       <div id="aaSettingsOffline" class="settings-popup-bodies">
       <div id="settingsReadingBody" class="settings-popup-body hidden">
         <p class="study-popup-intro">Text, theme, depth, and the classroom.</p>
@@ -191,9 +192,6 @@ if(q.get('mode')==='kid')document.body.classList.add('trail-focus');}}catch(e){}
       </div>
       <div id="settingsBackupBody" class="settings-popup-body hidden">
         <p class="study-popup-intro">Export, import, and the last backup.</p>
-      <button id="backupFoldHead" class="fold-head" type="button"
-        aria-controls="backupFoldBody"></button>
-      <div id="backupFoldBody" class="fold-body hidden">
         <!-- Honesty declutter v156: one line at the
              point of use; the key-and-lock detail folds. -->
         <p class="note">The .json backup is plain readable —
@@ -232,7 +230,6 @@ if(q.get('mode')==='kid')document.body.classList.add('trail-focus');}}catch(e){}
           </div>
         </div>
         <p id="backupStatus" class="note" role="status"></p>
-      </div>
       </div>
       <div id="settingsOfflineBody" class="settings-popup-body hidden">
         <p class="study-popup-intro">Download All and install on this device.</p>
@@ -276,6 +273,100 @@ if(q.get('mode')==='kid')document.body.classList.add('trail-focus');}}catch(e){}
       </div>
       <div id="settingsSourcesBody" class="settings-popup-body hidden">
         <p class="study-popup-intro">Where every word and source comes from.</p>
+        <p class="aa-version">Radar for Truth — v296</p>
+        <div class="study-popup-choices">
+          <button id="bsbCountsChoice" class="study-popup-choice"
+            type="button" aria-haspopup="dialog"
+            aria-controls="seedPopup" aria-expanded="false">
+            <strong>All 66 books — verse counts</strong>
+            <span class="study-popup-state">1,189 chapters · 31,102 verses</span>
+          </button>
+        </div>
+        <div id="bsbCountsBody" class="hidden">
+          <p class="study-popup-intro">Counted from the bundled
+            book files on Dec 25, 2026. The 16 verses blank in
+            the BSB are counted as verse places and labeled in
+            the reader. This proves the bundle holds all 66
+            books whole; with no upstream release number
+            recorded, it cannot prove more than that — the
+            Dec 23–24 fresh-source diffs (0 mismatches) are
+            the tie to bereanbible.com.</p>
+          <table class="bsb-counts">
+            <thead><tr><th scope="col">Book</th>
+              <th scope="col">Chapters</th>
+              <th scope="col">Verses</th></tr></thead>
+            <tbody>
+            <tr><td>Genesis</td><td>50</td><td>1,533</td></tr>
+            <tr><td>Exodus</td><td>40</td><td>1,213</td></tr>
+            <tr><td>Leviticus</td><td>27</td><td>859</td></tr>
+            <tr><td>Numbers</td><td>36</td><td>1,288</td></tr>
+            <tr><td>Deuteronomy</td><td>34</td><td>959</td></tr>
+            <tr><td>Joshua</td><td>24</td><td>658</td></tr>
+            <tr><td>Judges</td><td>21</td><td>618</td></tr>
+            <tr><td>Ruth</td><td>4</td><td>85</td></tr>
+            <tr><td>1 Samuel</td><td>31</td><td>810</td></tr>
+            <tr><td>2 Samuel</td><td>24</td><td>695</td></tr>
+            <tr><td>1 Kings</td><td>22</td><td>816</td></tr>
+            <tr><td>2 Kings</td><td>25</td><td>719</td></tr>
+            <tr><td>1 Chronicles</td><td>29</td><td>942</td></tr>
+            <tr><td>2 Chronicles</td><td>36</td><td>822</td></tr>
+            <tr><td>Ezra</td><td>10</td><td>280</td></tr>
+            <tr><td>Nehemiah</td><td>13</td><td>406</td></tr>
+            <tr><td>Esther</td><td>10</td><td>167</td></tr>
+            <tr><td>Job</td><td>42</td><td>1,070</td></tr>
+            <tr><td>Psalms</td><td>150</td><td>2,461</td></tr>
+            <tr><td>Proverbs</td><td>31</td><td>915</td></tr>
+            <tr><td>Ecclesiastes</td><td>12</td><td>222</td></tr>
+            <tr><td>Song of Solomon</td><td>8</td><td>117</td></tr>
+            <tr><td>Isaiah</td><td>66</td><td>1,292</td></tr>
+            <tr><td>Jeremiah</td><td>52</td><td>1,364</td></tr>
+            <tr><td>Lamentations</td><td>5</td><td>154</td></tr>
+            <tr><td>Ezekiel</td><td>48</td><td>1,273</td></tr>
+            <tr><td>Daniel</td><td>12</td><td>357</td></tr>
+            <tr><td>Hosea</td><td>14</td><td>197</td></tr>
+            <tr><td>Joel</td><td>3</td><td>73</td></tr>
+            <tr><td>Amos</td><td>9</td><td>146</td></tr>
+            <tr><td>Obadiah</td><td>1</td><td>21</td></tr>
+            <tr><td>Jonah</td><td>4</td><td>48</td></tr>
+            <tr><td>Micah</td><td>7</td><td>105</td></tr>
+            <tr><td>Nahum</td><td>3</td><td>47</td></tr>
+            <tr><td>Habakkuk</td><td>3</td><td>56</td></tr>
+            <tr><td>Zephaniah</td><td>3</td><td>53</td></tr>
+            <tr><td>Haggai</td><td>2</td><td>38</td></tr>
+            <tr><td>Zechariah</td><td>14</td><td>211</td></tr>
+            <tr><td>Malachi</td><td>4</td><td>55</td></tr>
+            <tr><td>Matthew</td><td>28</td><td>1,071</td></tr>
+            <tr><td>Mark</td><td>16</td><td>678</td></tr>
+            <tr><td>Luke</td><td>24</td><td>1,151</td></tr>
+            <tr><td>John</td><td>21</td><td>879</td></tr>
+            <tr><td>Acts</td><td>28</td><td>1,007</td></tr>
+            <tr><td>Romans</td><td>16</td><td>433</td></tr>
+            <tr><td>1 Corinthians</td><td>16</td><td>437</td></tr>
+            <tr><td>2 Corinthians</td><td>13</td><td>257</td></tr>
+            <tr><td>Galatians</td><td>6</td><td>149</td></tr>
+            <tr><td>Ephesians</td><td>6</td><td>155</td></tr>
+            <tr><td>Philippians</td><td>4</td><td>104</td></tr>
+            <tr><td>Colossians</td><td>4</td><td>95</td></tr>
+            <tr><td>1 Thessalonians</td><td>5</td><td>89</td></tr>
+            <tr><td>2 Thessalonians</td><td>3</td><td>47</td></tr>
+            <tr><td>1 Timothy</td><td>6</td><td>113</td></tr>
+            <tr><td>2 Timothy</td><td>4</td><td>83</td></tr>
+            <tr><td>Titus</td><td>3</td><td>46</td></tr>
+            <tr><td>Philemon</td><td>1</td><td>25</td></tr>
+            <tr><td>Hebrews</td><td>13</td><td>303</td></tr>
+            <tr><td>James</td><td>5</td><td>108</td></tr>
+            <tr><td>1 Peter</td><td>5</td><td>105</td></tr>
+            <tr><td>2 Peter</td><td>3</td><td>61</td></tr>
+            <tr><td>1 John</td><td>5</td><td>105</td></tr>
+            <tr><td>2 John</td><td>1</td><td>13</td></tr>
+            <tr><td>3 John</td><td>1</td><td>14</td></tr>
+            <tr><td>Jude</td><td>1</td><td>25</td></tr>
+            <tr><td>Revelation</td><td>22</td><td>404</td></tr>
+            </tbody>
+            <tfoot><tr><td>All 66 books</td><td>1,189</td>
+              <td>31,102</td></tr></tfoot>
+          </table>
+        </div>
       <div class="about-body credits-body">
         <ul class="credits-list">
           <li><strong>Scripture — the exact BSB claim, pinned:</strong>
@@ -317,7 +408,7 @@ if(q.get('mode')==='kid')document.body.classList.add('trail-focus');}}catch(e){}
             <strong>Completeness:</strong> 66 books, 1,189
             chapters, 31,102 verses counted from the bundle
             itself; the per-book count stands behind the
-            choice pill right after this list.</li>
+            choice pill at the top of Sources.</li>
           <li><strong>Lexicons &amp; Meanings:</strong> Strong's
             Hebrew (1894) &amp; Greek (1890) Dictionaries, public
             domain — full entries in Reference mode (Hebrew
@@ -514,105 +605,11 @@ if(q.get('mode')==='kid')document.body.classList.add('trail-focus');}}catch(e){}
             backup is the
             only copy a browser cannot clear.</li>
         </ul>
-        <div class="study-popup-choices">
-          <button id="bsbCountsChoice" class="study-popup-choice"
-            type="button" aria-haspopup="dialog"
-            aria-controls="seedPopup" aria-expanded="false">
-            <strong>All 66 books — verse counts</strong>
-            <span class="study-popup-state">1,189 chapters · 31,102 verses</span>
-          </button>
-        </div>
-        <div id="bsbCountsBody" class="hidden">
-          <p class="study-popup-intro">Counted from the bundled
-            book files on Dec 25, 2026. The 16 verses blank in
-            the BSB are counted as verse places and labeled in
-            the reader. This proves the bundle holds all 66
-            books whole; with no upstream release number
-            recorded, it cannot prove more than that — the
-            Dec 23–24 fresh-source diffs (0 mismatches) are
-            the tie to bereanbible.com.</p>
-          <table class="bsb-counts">
-            <thead><tr><th scope="col">Book</th>
-              <th scope="col">Chapters</th>
-              <th scope="col">Verses</th></tr></thead>
-            <tbody>
-            <tr><td>Genesis</td><td>50</td><td>1,533</td></tr>
-            <tr><td>Exodus</td><td>40</td><td>1,213</td></tr>
-            <tr><td>Leviticus</td><td>27</td><td>859</td></tr>
-            <tr><td>Numbers</td><td>36</td><td>1,288</td></tr>
-            <tr><td>Deuteronomy</td><td>34</td><td>959</td></tr>
-            <tr><td>Joshua</td><td>24</td><td>658</td></tr>
-            <tr><td>Judges</td><td>21</td><td>618</td></tr>
-            <tr><td>Ruth</td><td>4</td><td>85</td></tr>
-            <tr><td>1 Samuel</td><td>31</td><td>810</td></tr>
-            <tr><td>2 Samuel</td><td>24</td><td>695</td></tr>
-            <tr><td>1 Kings</td><td>22</td><td>816</td></tr>
-            <tr><td>2 Kings</td><td>25</td><td>719</td></tr>
-            <tr><td>1 Chronicles</td><td>29</td><td>942</td></tr>
-            <tr><td>2 Chronicles</td><td>36</td><td>822</td></tr>
-            <tr><td>Ezra</td><td>10</td><td>280</td></tr>
-            <tr><td>Nehemiah</td><td>13</td><td>406</td></tr>
-            <tr><td>Esther</td><td>10</td><td>167</td></tr>
-            <tr><td>Job</td><td>42</td><td>1,070</td></tr>
-            <tr><td>Psalms</td><td>150</td><td>2,461</td></tr>
-            <tr><td>Proverbs</td><td>31</td><td>915</td></tr>
-            <tr><td>Ecclesiastes</td><td>12</td><td>222</td></tr>
-            <tr><td>Song of Solomon</td><td>8</td><td>117</td></tr>
-            <tr><td>Isaiah</td><td>66</td><td>1,292</td></tr>
-            <tr><td>Jeremiah</td><td>52</td><td>1,364</td></tr>
-            <tr><td>Lamentations</td><td>5</td><td>154</td></tr>
-            <tr><td>Ezekiel</td><td>48</td><td>1,273</td></tr>
-            <tr><td>Daniel</td><td>12</td><td>357</td></tr>
-            <tr><td>Hosea</td><td>14</td><td>197</td></tr>
-            <tr><td>Joel</td><td>3</td><td>73</td></tr>
-            <tr><td>Amos</td><td>9</td><td>146</td></tr>
-            <tr><td>Obadiah</td><td>1</td><td>21</td></tr>
-            <tr><td>Jonah</td><td>4</td><td>48</td></tr>
-            <tr><td>Micah</td><td>7</td><td>105</td></tr>
-            <tr><td>Nahum</td><td>3</td><td>47</td></tr>
-            <tr><td>Habakkuk</td><td>3</td><td>56</td></tr>
-            <tr><td>Zephaniah</td><td>3</td><td>53</td></tr>
-            <tr><td>Haggai</td><td>2</td><td>38</td></tr>
-            <tr><td>Zechariah</td><td>14</td><td>211</td></tr>
-            <tr><td>Malachi</td><td>4</td><td>55</td></tr>
-            <tr><td>Matthew</td><td>28</td><td>1,071</td></tr>
-            <tr><td>Mark</td><td>16</td><td>678</td></tr>
-            <tr><td>Luke</td><td>24</td><td>1,151</td></tr>
-            <tr><td>John</td><td>21</td><td>879</td></tr>
-            <tr><td>Acts</td><td>28</td><td>1,007</td></tr>
-            <tr><td>Romans</td><td>16</td><td>433</td></tr>
-            <tr><td>1 Corinthians</td><td>16</td><td>437</td></tr>
-            <tr><td>2 Corinthians</td><td>13</td><td>257</td></tr>
-            <tr><td>Galatians</td><td>6</td><td>149</td></tr>
-            <tr><td>Ephesians</td><td>6</td><td>155</td></tr>
-            <tr><td>Philippians</td><td>4</td><td>104</td></tr>
-            <tr><td>Colossians</td><td>4</td><td>95</td></tr>
-            <tr><td>1 Thessalonians</td><td>5</td><td>89</td></tr>
-            <tr><td>2 Thessalonians</td><td>3</td><td>47</td></tr>
-            <tr><td>1 Timothy</td><td>6</td><td>113</td></tr>
-            <tr><td>2 Timothy</td><td>4</td><td>83</td></tr>
-            <tr><td>Titus</td><td>3</td><td>46</td></tr>
-            <tr><td>Philemon</td><td>1</td><td>25</td></tr>
-            <tr><td>Hebrews</td><td>13</td><td>303</td></tr>
-            <tr><td>James</td><td>5</td><td>108</td></tr>
-            <tr><td>1 Peter</td><td>5</td><td>105</td></tr>
-            <tr><td>2 Peter</td><td>3</td><td>61</td></tr>
-            <tr><td>1 John</td><td>5</td><td>105</td></tr>
-            <tr><td>2 John</td><td>1</td><td>13</td></tr>
-            <tr><td>3 John</td><td>1</td><td>14</td></tr>
-            <tr><td>Jude</td><td>1</td><td>25</td></tr>
-            <tr><td>Revelation</td><td>22</td><td>404</td></tr>
-            </tbody>
-            <tfoot><tr><td>All 66 books</td><td>1,189</td>
-              <td>31,102</td></tr></tfoot>
-          </table>
-        </div>
         <p class="note">Word dives label certainty and which layer each part is, and
           say how counts are figured — English-form mentions, not lemma occurrences. Root pictures are background
           only — context gives the meaning; debated roots are
           omitted or marked uncertain.</p>
       </div>
-        <p class="aa-version">Radar for Truth — v295</p>
       </div>
       </div>
     </div>
@@ -694,7 +691,9 @@ if(q.get('mode')==='kid')document.body.classList.add('trail-focus');}}catch(e){}
       <!-- Offline status v175: one quiet pill on
            Read, true to the kept files; tap opens
            Settings at Download All. No nagging. -->
-      <div class="offline-pill-row">
+      <div class="offline-pill-row read-overview-row">
+      <button id="overviewToggle" class="overview-link" type="button"
+        aria-expanded="false" aria-controls="contextCard">▸ Overview &amp; key words</button>
         <button id="offlinePill" class="btn offline-pill" type="button"
           aria-label="Offline status — open Settings to download for offline">Offline: checking…</button>
       </div>
@@ -732,8 +731,6 @@ if(q.get('mode')==='kid')document.body.classList.add('trail-focus');}}catch(e){}
     </div>
 
     <div class="overview-fold" id="overviewFold">
-      <button id="overviewToggle" class="overview-link" type="button"
-        aria-expanded="false" aria-controls="contextCard">▸ Overview &amp; key words</button>
       <article id="contextCard" class="card context hidden" aria-label="Chapter overview"></article>
     </div>
 
@@ -951,7 +948,6 @@ if(q.get('mode')==='kid')document.body.classList.add('trail-focus');}}catch(e){}
       <div class="study-seed-panel hidden" id="studySeedPanel-topics-foundations"></div>
       <div class="study-seed-panel hidden" id="studySeedPanel-plans"></div>
       <div id="pickupCard" class="pickup-card hidden">
-        <p class="pickup-head">Pick up where you left off</p>
         <div id="pickupBody" class="pickup-body"></div>
       </div>
       <!-- Seed garden v106, below the studies since v123:
@@ -1326,12 +1322,18 @@ if(q.get('mode')==='kid')document.body.classList.add('trail-focus');}}catch(e){}
           <span class="settings-switch-label" id="guideEasySwitchLabel">Easy reading<br><small>Bigger words and buttons.</small></span>
           <button id="guideEasySwitch" class="settings-switch" type="button" role="switch" aria-checked="false" aria-labelledby="guideEasySwitchLabel"><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span><span class="switch-word">Off</span></button>
         </div>
-        <button class="btn help-settings-link" type="button"
-          data-settings-link="mode">Deep dive mode — open in Settings →</button>
-        <button class="btn help-settings-link" type="button"
-          data-settings-link="question">? lesson marks — open in Settings →</button>
-        <button class="btn help-settings-link" type="button"
-          data-settings-link="classroom">Word Panel classroom — open in Settings →</button>
+        <div class="guide-settings-row" role="group"
+          aria-label="Settings shortcuts — mode, lesson marks, classroom">
+          <button class="btn help-settings-link guide-setting-pill" type="button"
+            data-settings-link="mode"
+            aria-label="Deep dive mode — open in Settings">Mode</button>
+          <button class="btn help-settings-link guide-setting-pill" type="button"
+            data-settings-link="question"
+            aria-label="? lesson marks — open in Settings">? marks</button>
+          <button class="btn help-settings-link guide-setting-pill" type="button"
+            data-settings-link="classroom"
+            aria-label="Word Panel classroom — open in Settings">Classroom</button>
+        </div>
       </div>
       <!-- Guide walk seed v217 (Joshua, Dec 25 2026,
            ~12:59 PM screenshot): the tall walk card
