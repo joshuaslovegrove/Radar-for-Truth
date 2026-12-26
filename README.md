@@ -5673,3 +5673,39 @@ via OpenBible.info are CC BY 4.0. Full list in
       worker; exit 1 on any mismatch
     Download All unchanged, 217 files, about
     92 MB. Cache v331.
+
+225cr. Engagement v332
+    (Dec 26, 2026; Joshua 2:42 PM
+    Gemini audit spec).
+    Points:
+    - Practice remembering: verse pill
+      and Word Panel pinned verse open
+      Tap-to-Peek recall — Hide some,
+      Hide most, Hide all, tap a blank
+      to reveal the exact BSB word;
+      Done or Show full verse resets;
+      zero scores, timers, streaks
+    - 3-Minute Quiet Read atop Study:
+      next unread Reading Plan portion
+      opening, or a curated Gospel/
+      Psalms passage; Radar selection,
+      exact BSB; 1 Read, 2 Dig one
+      traced word, 3 Reflect into
+      Journal; skip freely, no guilt
+    - Save image card in the Word Panel
+      share menu: client-side canvas
+      PNG, exact BSB verse and
+      reference, traced lemma and
+      transliteration where traced,
+      Radar for Truth Exact BSB footer,
+      light/dark aware, native share
+      or download; no external fonts
+      or servers
+    - Read with someone in Topics and
+      Guided Trails: toggle enlarges
+      the exact BSB text for sharing
+      a screen; two discussion prompts
+      beneath, labeled Radar discussion
+      prompt, not Scripture
+    Download All unchanged, 217 files, about
+    92 MB. Cache v332.

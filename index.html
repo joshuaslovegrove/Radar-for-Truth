@@ -167,7 +167,7 @@ if(q.get('mode')==='kid')document.body.classList.add('trail-focus');}}catch(e){}
         <button id="settingsListenSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Listen</strong><span id="settingsListenStatus">Normal speed</span></button>
         <button id="settingsBackupSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Backup</strong><span id="settingsBackupStatus">Never backed up</span></button>
         <button id="settingsOfflineSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Offline</strong><span id="settingsOfflineStatus">Offline: checking…</span></button>
-        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v331 · licenses</span></button>
+        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v332 · licenses</span></button>
         <button id="howtoBtn" class="settings-seed-pill settings-guide-seed" type="button"
           data-guide-context="settings" aria-haspopup="dialog"
           aria-expanded="false" aria-controls="seedPopup"
@@ -302,7 +302,7 @@ What happened, or what I wish for:</textarea>
       </div>
       <div id="settingsSourcesBody" class="settings-popup-body hidden">
         <p class="study-popup-intro">Where every word and source comes from.</p>
-        <p class="aa-version">Radar for Truth — v331</p>
+        <p class="aa-version">Radar for Truth — v332</p>
         <div class="study-popup-choices">
           <button id="bsbCountsChoice" class="study-popup-choice"
             type="button" aria-haspopup="dialog"
@@ -912,6 +912,15 @@ What happened, or what I wish for:</textarea>
   <section id="view-study" class="view hidden" hidden aria-hidden="true" inert>
     <div id="studyDashboard">
       <h2 id="studyHeading" tabindex="-1">Study</h2>
+      <!-- Engagement v332: one calm Quiet Read pill
+           atop Study. Radar selection, exact BSB;
+           no streak, no guilt if skipped. -->
+      <div class="quiet-read-entry">
+        <button id="quietReadBtn" class="btn quiet-read-entry-btn" type="button"
+          aria-haspopup="dialog" aria-controls="seedPopup"
+          aria-label="3-Minute Quiet Read — read, dig one word, reflect">3-Minute Quiet Read</button>
+        <p class="note quiet-read-entry-note">Radar selection · exact BSB · read, dig one word, reflect</p>
+      </div>
       <!-- Next step v138: one clear card atop Study —
            Continue Reading when a plan is truly
            started, else Continue / saved return /

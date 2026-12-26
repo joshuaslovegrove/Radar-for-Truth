@@ -1,3 +1,4 @@
+/* Engagement v332 (Joshua Dec 26, 2026 2:42 PM Gemini audit spec): gentle Tap-to-Peek verse recall (Hide some/most/all, tap a blank to reveal the exact BSB word, zero scores/timers/streaks) from the verse pill and the Word Panel pinned verse; 3-Minute Quiet Read atop Study (next plan portion opening or a curated Gospel/Psalms passage, Radar selection exact BSB, dig one traced word, reflect into Journal, no streak/guilt); Save image card in the Word Panel share menu (client-side canvas PNG, exact BSB verse + reference, traced lemma/transliteration where traced, Radar for Truth Exact BSB footer, theme-aware, native share or download); Read with someone toggle in Topics and Guided Trails (larger exact BSB text, two labeled Radar discussion prompts). BSB untouched. Cache v332. */
 /* Resilience v331 (Joshua Dec 26, 2026 2:31 PM spec): shared-link verse arrival — range links (verse=1-4) highlight every verse, one dismissible Shared passage chip, Esc dismisses, no onboarding wall; backup import Merge (keep both) beside Replace all, journal/seeds/plans combined without deleting local work, invalid files refused untouched; scripts/audit.js one-command pre-release integrity audit. BSB untouched. Cache v331. */
 /* Final polish v330 (Joshua Dec 26, 2026 2:28 PM spec): multi-verse range selection Copy/Listen/Note exact BSB; personal note margin dots + journal auto-tag chips; two-tier offline Core (~11 MB) / Full Reference (~92 MB) with cache-integrity status; print-grade 65ch measure and poetry hanging indents. Cache v330. */
 /* Listen upgrades v329 (Joshua Dec 26, 2026 2:22 PM spec): verse-by-verse queue stands, now with BSB section headings spoken gently as context, spoken-only pronunciation map and poetic pauses (visible BSB never altered); exact verse stepping replaces -10s, repeat-verse loop; Media Session lock-screen verse controls + Screen Wake Lock while playing; Follow voice yields to manual scroll; Reading Plans Listen to portion plays the whole portion; gentle sleep timer Off/15m/30m in Settings Listen. Cache v329. */
@@ -7031,6 +7032,7 @@ function setupStudySeeds() {
   paintStudySeeds();
 }
 function showStudyDashboard() {
+  if (typeof setupQuietRead === "function") setupQuietRead();
   studyOpenSection = null;
   studyOpenSeed = null;
   if (typeof paintKidStudyCards === "function") {
@@ -7434,6 +7436,12 @@ function renderGuidedTrailStop(box) {
   refLine.className = "guided-trail-ref";
   refLine.textContent = guidedTrailRefText(stop) + " (BSB)";
   card.appendChild(refLine);
+  /* Engagement v332: Read with someone toggle;
+     prompts stand beneath the verse. */
+  card.dataset.readTogether = "1";
+  card.classList.toggle("read-together-on", readTogetherOn);
+  const together = buildReadTogether();
+  card.appendChild(together.toggleWrap);
   const verse = document.createElement("blockquote");
   verse.className = "guided-trail-verse";
   const verseText = verseTextAt(ref[0], ref[1], ref[2]);
@@ -7484,6 +7492,7 @@ function renderGuidedTrailStop(box) {
   });
   actions.append(dive, read);
   card.appendChild(actions);
+  card.appendChild(together.prompts);
 
   const q = document.createElement("p");
   q.className = "guided-trail-question";
@@ -12672,6 +12681,11 @@ function openVersePill(v, numEl) {
     closeVersePill();
     startRangeSelection(b, c, v);
   });
+  mk("Practice remembering",
+    "Practice remembering " + ref +
+    " — hide words and tap blanks to peek", btn => {
+    openRecall([b, c, v], btn);
+  });
   mk("Copy verse", "Copy " + ref + " with citation", btn => {
     const text = verseTextAt(b, c, v);
     if (text === null) {
@@ -13066,6 +13080,496 @@ function paintJournalAutoChips() {
     paintJournalFilterChips();
   }
 }
+
+/* Engagement v332: recall, Quiet Read, image card,
+   Read with someone. Calm, labeled, zero scores,
+   timers, streaks, or guilt anywhere. */
+function openRecall(ref, trigger) {
+  const text = verseTextAt(ref[0], ref[1], ref[2]);
+  if (!text) return;
+  const label = refText(ref);
+  const body = document.createElement("div");
+  body.className = "recall-body";
+  const tag = document.createElement("p");
+  tag.className = "note recall-tag";
+  tag.textContent = label + " (BSB) \u00b7 exact BSB text. " +
+    "Hide words, say them in your heart, tap a blank " +
+    "to peek. No score, no timer.";
+  body.appendChild(tag);
+  const verse = document.createElement("p");
+  verse.className = "recall-verse";
+  body.appendChild(verse);
+  const parts = text.split(/([A-Za-z]+(?:['\u2019][A-Za-z]+)?)/g);
+  const wordCount = parts.filter(p => /^[A-Za-z]/.test(p)).length;
+  let level = 0.3;
+  const hiddenSet = () => {
+    const set = new Set();
+    if (!level || wordCount < 2) return set;
+    if (level >= 1) {
+      for (let i = 0; i < wordCount; i++) set.add(i);
+      return set;
+    }
+    const target = Math.max(1,
+      Math.min(wordCount - 1, Math.round(wordCount * level)));
+    for (let i = 0; i < target; i++) {
+      let at = 1 + Math.floor((i + 0.5) * (wordCount - 1) / target);
+      while (set.has(at) && at < wordCount - 1) at++;
+      set.add(at);
+    }
+    return set;
+  };
+  const paint = () => {
+    const hidden = hiddenSet();
+    verse.innerHTML = "";
+    let occ = -1;
+    parts.forEach(part => {
+      if (!/^[A-Za-z]/.test(part)) {
+        if (part) verse.appendChild(document.createTextNode(part));
+        return;
+      }
+      occ += 1;
+      if (!hidden.has(occ)) {
+        verse.appendChild(document.createTextNode(part));
+        return;
+      }
+      const blank = document.createElement("button");
+      blank.type = "button";
+      blank.className = "recall-blank";
+      blank.textContent = "\u2014\u2014\u2014";
+      blank.setAttribute("aria-label",
+        "Hidden word in " + label + " \u2014 tap to peek");
+      blank.addEventListener("click", () => {
+        blank.textContent = part;
+        blank.classList.add("recall-revealed");
+        blank.setAttribute("aria-label", part +
+          " \u2014 revealed in " + label);
+      });
+      verse.appendChild(blank);
+    });
+    body.querySelectorAll("[data-recall-level]").forEach(b => {
+      const on = Number(b.dataset.recallLevel) === level;
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      b.classList.toggle("selected", on);
+    });
+  };
+  const row = document.createElement("div");
+  row.className = "recall-row";
+  row.setAttribute("role", "group");
+  row.setAttribute("aria-label", "How many words to hide");
+  [["Hide some", 0.3], ["Hide most", 0.65],
+   ["Hide all", 1], ["Show full verse", 0]].forEach(([text2, lv]) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "btn recall-btn";
+    b.textContent = text2;
+    b.dataset.recallLevel = String(lv);
+    b.setAttribute("aria-pressed", "false");
+    b.addEventListener("click", () => { level = lv; paint(); });
+    row.appendChild(b);
+  });
+  const done = document.createElement("button");
+  done.type = "button";
+  done.className = "btn primary recall-btn";
+  done.textContent = "Done";
+  done.setAttribute("aria-label",
+    "Done practicing " + label + " \u2014 close");
+  done.addEventListener("click", () => closeSeedPopup());
+  row.appendChild(done);
+  body.appendChild(row);
+  paint();
+  const nested = !!seedPopupState;
+  openSeedPopup(trigger, body,
+    "Practice remembering \u2014 " + label, null,
+    nested ? { nested: true } : undefined);
+}
+
+/* Read with someone v332: one shared toggle state;
+   larger exact BSB text plus two labeled prompts.
+   Prompts are Radar words, never Scripture. */
+let readTogetherOn = false;
+function paintReadTogether() {
+  document.querySelectorAll(".read-together-toggle")
+    .forEach(b => {
+      b.setAttribute("aria-pressed",
+        readTogetherOn ? "true" : "false");
+      b.classList.toggle("selected", readTogetherOn);
+      b.textContent = readTogetherOn
+        ? "\u2713 Read with someone \u2014 on"
+        : "Read with someone";
+    });
+  document.querySelectorAll("[data-read-together]")
+    .forEach(el => el.classList.toggle(
+      "read-together-on", readTogetherOn));
+  document.querySelectorAll(".read-together-prompts")
+    .forEach(el => el.classList.toggle(
+      "hidden", !readTogetherOn));
+}
+function buildReadTogether() {
+  const wrap = document.createElement("div");
+  wrap.className = "read-together";
+  const toggle = document.createElement("button");
+  toggle.type = "button";
+  toggle.className = "btn read-together-toggle";
+  toggle.setAttribute("aria-pressed",
+    readTogetherOn ? "true" : "false");
+  toggle.setAttribute("aria-label",
+    "Read with someone \u2014 larger text and " +
+    "two discussion prompts");
+  toggle.textContent = readTogetherOn
+    ? "\u2713 Read with someone \u2014 on"
+    : "Read with someone";
+  toggle.classList.toggle("selected", readTogetherOn);
+  toggle.addEventListener("click", () => {
+    readTogetherOn = !readTogetherOn;
+    paintReadTogether();
+  });
+  wrap.appendChild(toggle);
+  const prompts = document.createElement("div");
+  prompts.className = "read-together-prompts" +
+    (readTogetherOn ? "" : " hidden");
+  const tag = document.createElement("p");
+  tag.className = "note read-together-tag";
+  tag.textContent =
+    "Radar discussion prompt \u00b7 not Scripture";
+  prompts.appendChild(tag);
+  ["What stands out to each of you in these exact words?",
+   "Where does this meet real life this week?"]
+    .forEach(q => {
+      const p = document.createElement("p");
+      p.className = "read-together-question";
+      p.textContent = "\u2022 " + q;
+      prompts.appendChild(p);
+    });
+  return { toggleWrap: wrap, prompts };
+}
+
+/* 3-Minute Quiet Read v332: next unread plan
+   portion opening where a plan truly stands,
+   else a curated Gospel/Psalms passage rotating
+   by date. Radar selection, exact BSB, no streak,
+   no expiration, no guilt if skipped. */
+const QUIET_CURATED = [
+  ["John", 1, 1, 5], ["Psalm", 23, 1, 3],
+  ["Luke", 2, 8, 14], ["Matthew", 5, 3, 9],
+  ["Psalm", 1, 1, 3], ["John", 15, 4, 8],
+  ["Mark", 10, 13, 16], ["Psalm", 121, 1, 4]
+];
+function quietPassage() {
+  try {
+    const rec = planState && planState.plans
+      ? planState.plans[planState.active] : null;
+    if (rec && Array.isArray(rec.done)) {
+      const day = nextUndoneDay(rec, planState.active);
+      if (day !== null) {
+        const p = planPortion(planState.active, day);
+        return { b: p.start[0], c: p.start[1], v1: 1, v2: 4,
+          source: "your next Reading Plan portion, Day " +
+            day + " of " + planState.active + " (" +
+            portionLabel(p) + ") \u2014 its opening verses" };
+      }
+    }
+  } catch (e) {}
+  const pick = QUIET_CURATED[
+    ((dayNumberOf() % QUIET_CURATED.length) +
+      QUIET_CURATED.length) % QUIET_CURATED.length];
+  const b = BOOKMETA.findIndex(m => m.name === pick[0]);
+  return { b, c: pick[1], v1: pick[2], v2: pick[3],
+    source: "a Gospel/Psalms passage picked for today" };
+}
+function openQuietRead(trigger) {
+  const q = quietPassage();
+  if (q.b < 0) return;
+  const body = document.createElement("div");
+  body.className = "quiet-read-body";
+  const tag = document.createElement("p");
+  tag.className = "note quiet-read-tag";
+  tag.textContent = "Radar selection \u00b7 exact BSB \u00b7 " +
+    q.source + ". Skip it freely \u2014 nothing is owed.";
+  body.appendChild(tag);
+  const status = document.createElement("p");
+  status.className = "note";
+  status.setAttribute("role", "status");
+  status.textContent = "Loading the passage\u2026";
+  body.appendChild(status);
+  openSeedPopup(trigger, body, "3-Minute Quiet Read");
+  Promise.all([ensureBook(q.b),
+    ensureLexicon(BOOKMETA[q.b].testament).catch(() => null)])
+    .then(() => {
+      const verses = [];
+      for (let v = q.v1; v <= q.v2; v++) {
+        const t = verseTextAt(q.b, q.c, v);
+        if (t && t.trim()) verses.push({ v, t });
+      }
+      if (!verses.length) {
+        status.textContent = "The passage could not be " +
+          "loaded \u2014 check the connection and try again.";
+        return;
+      }
+      status.remove();
+      const refLabel = BOOKMETA[q.b].name + " " + q.c + ":" +
+        verses[0].v + (verses.length > 1
+          ? "\u2013" + verses[verses.length - 1].v : "");
+      const step = (n, title) => {
+        const h = document.createElement("h3");
+        h.className = "quiet-read-step";
+        h.textContent = n + " \u00b7 " + title;
+        body.appendChild(h);
+        return h;
+      };
+      step(1, "Read");
+      const refLine = document.createElement("p");
+      refLine.className = "quiet-read-ref";
+      refLine.textContent = refLabel + " (BSB)";
+      body.appendChild(refLine);
+      verses.forEach(({ v, t }) => {
+        const p = document.createElement("p");
+        p.className = "quiet-read-verse";
+        const num = document.createElement("sup");
+        num.textContent = v + " ";
+        p.append(num, document.createTextNode(t));
+        body.appendChild(p);
+      });
+      const readBtn = document.createElement("button");
+      readBtn.type = "button";
+      readBtn.className = "btn quiet-read-btn";
+      readBtn.textContent = "Open in Read";
+      readBtn.setAttribute("aria-label",
+        "Open " + refLabel + " in the reader");
+      readBtn.addEventListener("click", () => {
+        closeAllSeedPopups(false);
+        jumpToRef([q.b, q.c, verses[0].v], {
+          endV: verses[verses.length - 1].v,
+          returnLabel: "Study \u2014 3-Minute Quiet Read",
+          returnAction: withScrollRestore(
+            () => showView("study"))
+        });
+      });
+      body.appendChild(readBtn);
+      step(2, "Dig one word");
+      const stop = new Set(("the and for with that this " +
+        "from were was are has have had not but all " +
+        "they them then than into upon over unto").split(" "));
+      let dig = null;
+      for (const { v, t } of verses) {
+        const toks = t.split(
+          /([A-Za-z]+(?:['\u2019][A-Za-z]+)?)/g)
+          .filter(p => /^[A-Za-z]/.test(p));
+        for (let i = 0; i < toks.length && !dig; i++) {
+          const tok = toks[i];
+          if (tok.length < 4 ||
+              stop.has(tok.toLowerCase())) continue;
+          const entry = entryFor(tok, q.b);
+          if (entry && entry.strongs) {
+            dig = { tok, v, occ: i, entry };
+          }
+        }
+        if (dig) break;
+      }
+      if (dig) {
+        const digBtn = document.createElement("button");
+        digBtn.type = "button";
+        digBtn.className = "btn primary quiet-read-btn";
+        digBtn.textContent = "Dig \u201c" + dig.tok + "\u201d";
+        digBtn.setAttribute("aria-label", "Dig the word " +
+          dig.tok + " in " + BOOKMETA[q.b].name + " " +
+          q.c + ":" + dig.v);
+        digBtn.addEventListener("click", () => {
+          closeAllSeedPopups(false);
+          openStudy({ type: "entry", id: dig.entry.id },
+            [q.b, q.c, dig.v],
+            withScrollRestore(() => showView("study")),
+            { v: dig.v, word: dig.tok, occ: dig.occ });
+        });
+        body.appendChild(digBtn);
+      } else {
+        const none = document.createElement("p");
+        none.className = "note";
+        none.textContent = "No traced word stands in " +
+          "these verses yet \u2014 nothing is guessed. " +
+          "Open it in Read and tap any word.";
+        body.appendChild(none);
+      }
+      step(3, "Reflect");
+      const question = document.createElement("p");
+      question.className = "quiet-read-question";
+      question.textContent = "What one true thing in " +
+        "these exact words can you carry into today?";
+      body.appendChild(question);
+      const writeBtn = document.createElement("button");
+      writeBtn.type = "button";
+      writeBtn.className = "btn primary quiet-read-btn";
+      writeBtn.textContent = "Write in Journal \u2192";
+      writeBtn.setAttribute("aria-label",
+        "Write a journal note on " + refLabel);
+      writeBtn.addEventListener("click", () => {
+        closeAllSeedPopups(false);
+        showView("journal");
+        setJournalMode("note");
+        const chip = "@" + refLabel.replace("\u2013", "-") + " ";
+        const cur = els.journalText.value || "";
+        if (!cur.includes(chip.trim())) {
+          els.journalText.value = chip + cur;
+          els.journalText.dispatchEvent(
+            new Event("input", { bubbles: true }));
+        }
+        try { els.journalText.focus({ preventScroll: true }); }
+        catch (e) { els.journalText.focus(); }
+      });
+      body.appendChild(writeBtn);
+    })
+    .catch(() => {
+      status.textContent = "The passage could not be " +
+        "loaded \u2014 check the connection and try again.";
+    });
+}
+function setupQuietRead() {
+  const btn = document.getElementById("quietReadBtn");
+  if (!btn || btn.dataset.wired) return;
+  btn.dataset.wired = "1";
+  btn.addEventListener("click", () => openQuietRead(btn));
+}
+
+/* Save image card v332: 100% client-side canvas
+   PNG. Exact BSB verse + reference, traced lemma
+   and transliteration where traced, theme-aware,
+   native share where the browser offers it, else
+   a clean download. No external fonts or servers. */
+function saveImageCard(node, btn) {
+  const ref = refText(studyOrigin);
+  const verse = verseTextAt(studyOrigin[0],
+    studyOrigin[1], studyOrigin[2]);
+  const restore = btn ? btn.textContent : "";
+  const feedback = msg => {
+    if (!btn) return;
+    btn.textContent = msg;
+    setTimeout(() => {
+      if (btn.isConnected) btn.textContent = restore;
+    }, 2200);
+  };
+  if (!verse) { feedback("Image failed"); return; }
+  let lemmaLine = "";
+  if (node && node.type === "entry") {
+    const e = byId[node.id];
+    if (e) {
+      /* Starter entries carry no orig; a traced entry
+         with the same Strong's number does. Borrow
+         only that exact-number original word. */
+      let orig = e.orig || "";
+      if (!orig && e.strongs) {
+        const nums = parseStrongsNumbers(e.strongs);
+        const kin = Object.values(byId).find(x => x.orig &&
+          parseStrongsNumbers(x.strongs)
+            .some(n => nums.includes(n)));
+        if (kin) orig = kin.orig;
+      }
+      const parts = orig ? orig.split(" ") : [];
+      const half = Math.floor(parts.length / 2);
+      const translit = half ? parts.slice(0, half).join(" ") : "";
+      const lemma = half ? parts.slice(half).join(" ")
+        : (orig || "");
+      if (lemma) {
+        lemmaLine = e.label + " \u2014 " + lemma +
+          (translit ? " (" + translit + ")" : "") +
+          (e.strongs ? " \u00b7 " + e.strongs : "");
+      } else if (e.strongs) {
+        lemmaLine = e.label + " \u00b7 " + e.strongs;
+      }
+    }
+  }
+  const dark = theme !== "light";
+  const W = 1080, H = 1350, pad = 96;
+  const canvas = document.createElement("canvas");
+  canvas.width = W; canvas.height = H;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) { feedback("Image failed"); return; }
+  ctx.fillStyle = dark ? "#141413" : "#FAF8F5";
+  ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = dark ? "#D4A03C" : "#8A6414";
+  ctx.lineWidth = 6;
+  ctx.strokeRect(36, 36, W - 72, H - 72);
+  const wrap = (text, font, maxWidth) => {
+    ctx.font = font;
+    const lines = [];
+    let line = "";
+    text.split(/\s+/).forEach(word => {
+      const next = line ? line + " " + word : word;
+      if (ctx.measureText(next).width > maxWidth && line) {
+        lines.push(line); line = word;
+      } else line = next;
+    });
+    if (line) lines.push(line);
+    return lines;
+  };
+  ctx.textAlign = "center";
+  ctx.fillStyle = dark ? "#D4A03C" : "#8A6414";
+  ctx.font = "bold 44px Georgia, serif";
+  ctx.fillText(ref + " (BSB)", W / 2, pad + 44);
+  let size = 58;
+  let lines = wrap("\u201c" + verse + "\u201d",
+    size + "px Georgia, serif", W - pad * 2);
+  while (lines.length * (size * 1.35) > 760 && size > 34) {
+    size -= 4;
+    lines = wrap("\u201c" + verse + "\u201d",
+      size + "px Georgia, serif", W - pad * 2);
+  }
+  ctx.fillStyle = dark ? "#F5EFE2" : "#1C1A16";
+  ctx.font = size + "px Georgia, serif";
+  let y = pad + 190;
+  lines.forEach(line => {
+    ctx.fillText(line, W / 2, y);
+    y += size * 1.35;
+  });
+  if (lemmaLine) {
+    y += 36;
+    ctx.fillStyle = dark ? "#D8C9A3" : "#5C4A1E";
+    wrap(lemmaLine, "40px Georgia, serif", W - pad * 2)
+      .forEach(line => {
+        ctx.font = "40px Georgia, serif";
+        ctx.fillText(line, W / 2, y);
+        y += 54;
+      });
+  }
+  ctx.fillStyle = dark ? "#A99F88" : "#6B6250";
+  ctx.font = "34px Georgia, serif";
+  ctx.fillText("Radar for Truth \u00b7 Exact BSB",
+    W / 2, H - pad);
+  const filename = "radar-" +
+    ref.replace(/[^A-Za-z0-9]+/g, "-") + ".png";
+  const deliver = blob => {
+    if (!blob) { feedback("Image failed"); return; }
+    const file = window.File
+      ? new File([blob], filename, { type: "image/png" })
+      : null;
+    if (file && navigator.canShare &&
+        navigator.canShare({ files: [file] }) &&
+        navigator.share) {
+      navigator.share({ files: [file],
+        title: ref + " (BSB)" })
+        .then(() => feedback("Shared \u2713"))
+        .catch(err => {
+          if (err && err.name === "AbortError") return;
+          downloadBlob(blob);
+        });
+      return;
+    }
+    downloadBlob(blob);
+  };
+  const downloadBlob = blob => {
+    try {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url; a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+      feedback("Saved \u2713");
+    } catch (e) { feedback("Image failed"); }
+  };
+  if (canvas.toBlob) canvas.toBlob(deliver, "image/png");
+  else feedback("Image failed");
+}
+
 /* Panel navigation ease v116: while the reader
    scrolls the dive, the pinned root path marks
    where they stand, and deep in the dive a quiet
@@ -16392,6 +16896,20 @@ function paintPanelVerse() {
   label.className = "panel-verse-ref";
   label.textContent = "\u25ce On your radar \u00b7 " + refText(ref);
   head.appendChild(label);
+  /* Engagement v332: recall road in the pinned
+     verse head; rests in walks, steps stay exact. */
+  if (!walk) {
+    const recallBtn = document.createElement("button");
+    recallBtn.type = "button";
+    recallBtn.className = "panel-verse-recall";
+    recallBtn.textContent = "Practice remembering";
+    recallBtn.setAttribute("aria-label",
+      "Practice remembering " + refText(ref) +
+      " — hide words and tap blanks to peek");
+    recallBtn.addEventListener("click", () =>
+      openRecall(ref.slice(), recallBtn));
+    head.appendChild(recallBtn);
+  }
   els.panelVerse.appendChild(head);
   if (text === null) {
     els.panelVerse.classList.remove("hidden");
@@ -17609,6 +18127,18 @@ function renderPanel() {
       shareBtn));
   if (els.panelFoot) footMenuBody.appendChild(shareBtn);
   else foot.appendChild(shareBtn);
+  /* Engagement v332: Save image card beside Share. */
+  const imageBtn = document.createElement("button");
+  imageBtn.type = "button";
+  imageBtn.className = "btn bridge-btn image-card-btn";
+  imageBtn.textContent = "Save image card";
+  imageBtn.setAttribute("aria-label",
+    "Save an image card of " + refText(studyOrigin) +
+    " — exact BSB verse, made on this device");
+  imageBtn.addEventListener("click", () =>
+    saveImageCard(node, imageBtn));
+  if (els.panelFoot) footMenuBody.appendChild(imageBtn);
+  else foot.appendChild(imageBtn);
   /* Micro-UX v198: explicit Copy Link in the Word
      Panel too, exact verse + Strong's deep link. */
   const copyLinkBtn = document.createElement("button");
@@ -27439,8 +27969,14 @@ function renderTopics() {
         { label: topic.hinge.word, orig: topic.hinge.orig },
         "Study — Topics — " + topic.name, () => showView("topics")));
     }
+    /* Engagement v332: Read with someone at the
+       top of the topic; prompts beneath the verses. */
+    body.dataset.readTogether = "1";
+    const together = buildReadTogether();
+    body.appendChild(together.toggleWrap);
     topic.verses.forEach(ref =>
       body.appendChild(topicVerseCard(topic, ref)));
+    body.appendChild(together.prompts);
     /* Zero dead ends v63: sequential Next at the topic's
        foot; the twelfth ends honestly, back to Study. */
     const nextRow = document.createElement("div");
@@ -29207,7 +29743,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v331";
+const OFFLINE_CACHE = "radar-reference-completion-v332";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

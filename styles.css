@@ -5755,7 +5755,7 @@ body.has-return main{padding-bottom:84px}
 .settings-backup-dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#d97706;margin-left:8px;vertical-align:middle}
 #quickExportBackupBtn{margin:8px 0;min-height:52px}
 .listen-mini{flex-wrap:wrap}
-@media print{.verse-pill,.listen-mini,#backupPrompt{display:none !important}}
+@media print{.verse-pill,.listen-mini,#backupPrompt,.quiet-read-entry,.read-together,.panel-verse-recall{display:none !important}}
 
 /* Declutter v328: Settings summary rows and Guide
    accordion rows — one calm line each, title left,
@@ -5841,3 +5841,35 @@ html[data-easy="on"] .settings-sleep-btn{min-height:64px}
   .bsb-q1{padding-left:1.2em;text-indent:-1.2em}
   .bsb-q2{padding-left:2.2em;text-indent:-1.1em}
 }
+
+
+/* Engagement v332 */
+.quiet-read-entry{display:flex;flex-direction:column;align-items:center;gap:4px;margin:10px 0 14px;text-align:center}
+.quiet-read-entry-btn{min-height:56px;padding:12px 28px;border-radius:999px;font-weight:700;font-size:1.05em}
+html[data-easy="on"] .quiet-read-entry-btn{min-height:68px}
+.quiet-read-entry-note{margin:0}
+.quiet-read-step{margin:18px 0 8px}
+.quiet-read-ref{font-weight:700;margin:0 0 8px}
+.quiet-read-verse{font-size:1.12em;line-height:1.55;margin:0 0 10px}
+html[data-easy="on"] .quiet-read-verse{font-size:1.25em}
+.quiet-read-btn{min-height:52px;margin:6px 6px 6px 0}
+html[data-easy="on"] .quiet-read-btn{min-height:64px}
+.quiet-read-question{font-size:1.08em;line-height:1.5}
+.recall-verse{font-size:1.2em;line-height:1.7;margin:12px 0}
+html[data-easy="on"] .recall-verse{font-size:1.35em}
+.recall-blank{min-height:48px;min-width:64px;padding:4px 10px;margin:2px;border-radius:999px;border:2px dashed var(--control-border);background:var(--chip);color:var(--muted);font:inherit;cursor:pointer}
+.recall-blank.recall-revealed{border-style:solid;color:var(--text);text-decoration:underline;text-underline-offset:4px}
+.recall-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.recall-btn{min-height:52px}
+html[data-easy="on"] .recall-btn{min-height:64px}
+.recall-btn.selected{text-decoration:underline;text-underline-offset:4px;border-color:var(--accent)}
+.panel-verse-recall{min-height:48px;padding:8px 14px;border-radius:999px;border:1px solid var(--control-border);background:var(--chip);color:var(--text);font:inherit;font-weight:700;cursor:pointer}
+html[data-easy="on"] .panel-verse-recall{min-height:60px}
+.read-together{margin:10px 0}
+.read-together-toggle{min-height:52px;border-radius:999px;font-weight:700}
+html[data-easy="on"] .read-together-toggle{min-height:64px}
+.read-together-toggle.selected{text-decoration:underline;text-underline-offset:4px;border-color:var(--accent)}
+.read-together-prompts{margin:14px 0;padding:12px 14px;border:1px solid var(--border);border-radius:18px;background:var(--chip)}
+.read-together-question{font-size:1.1em;line-height:1.5;margin:6px 0}
+[data-read-together].read-together-on .doctrine-quote{font-size:1.3em;line-height:1.6}
+[data-read-together].read-together-on .guided-trail-verse{font-size:1.35em;line-height:1.6}
