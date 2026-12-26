@@ -31,6 +31,12 @@
        words, punctuation, and capitalization are not.
    Needs Node 18 or newer (developed on Node 24);
    no dependencies.
+   Output separates current-state checks
+   (recomputed from bundle/shards or checked
+   against current copy) from history pins
+   (feature-introduction strings still present;
+   counts in history detail lines are as shipped
+   then). Duplicate check labels fail the run.
    Exit code 0 = every check passed. */
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
@@ -57,11 +63,25 @@ const EXPECTED = {
 };
 
 let failures = 0;
-const check = (label, ok, detail = "") => {
-  console.log((ok ? "ok   " : "FAIL ") + label +
-    (detail ? " — " + detail : ""));
-  if (!ok) failures++;
+let checkSection = "current-state";
+const seenCheckLabels = new Set();
+const section = (name, kind) => {
+  checkSection = kind;
+  console.log("\n== " + name + " ==");
 };
+const check = (label, ok, detail = "") => {
+  const duplicate = seenCheckLabels.has(label);
+  seenCheckLabels.add(label);
+  const pass = !!ok && !duplicate;
+  console.log((pass ? "ok   " : "FAIL ") +
+    "[" + checkSection + "] " + label +
+    (duplicate ? " — duplicate check label" : "") +
+    (detail ? " — " + detail : ""));
+  if (!pass) failures++;
+};
+section("Current-state checks — recomputed from " +
+  "bundle/shards or checked against current copy",
+  "current-state");
 
 /* Counts, from the bundle itself. */
 const sandbox = { window: {} };
@@ -446,7 +466,6 @@ check("Smooth Trail switch",
   idxHtml.includes("trail-focus") && idxHtml.includes("from") &&
   appJs.includes("paintDeepLinkNote(); /* v247") &&
   appJs.includes("onTrailVisit") &&
-  swJs.includes("radar-reference-completion-v276") &&
   swJs.includes("e.waitUntil(refresh") &&
   stylesCss.includes("scrollbar-gutter:stable") &&
   stylesCss.includes("body.trail-focus .deep-link-hint{min-height:132px}") &&
@@ -459,45 +478,44 @@ check("Still Trail landing",
   appJs.includes("kid-story-reserved") &&
   stylesCss.includes(".verse.flash.steady{animation:none}") &&
   !stylesCss.includes(".verse.flash{background:var(--highlight); border-radius:8px; padding") &&
-  idxHtml.includes("Adventure-Bible-Trail-/") &&
-  swJs.includes("radar-reference-completion-v276"));
+  idxHtml.includes("Adventure-Bible-Trail-/"));
 
 /* v249: instant Trail return — no fetch storm, tap feedback. */
 check("Instant Trail return",
   swJs.includes('e.request.mode === "navigate"') &&
   !swJs.includes("isNetworkFirst(url) ||") &&
   appJs.includes("Returning to Trail…") &&
-  appJs.includes("returnWired") &&
-  swJs.includes("radar-reference-completion-v276"));
+  appJs.includes("returnWired"));
 
 /* v250: Verse popup rides the return URL. */
 check("Verse popup return road",
   appJs.includes('out.popup = "verse"') &&
-  appJs.includes('"&popup=" + trailReturn.popup') &&
-  swJs.includes("radar-reference-completion-v276"),
+  appJs.includes('"&popup=" + trailReturn.popup'),
   "popup=verse survives Trail->Radar->Trail; " +
   "Back pill returns ?milestone=N&popup=verse");
 
+section("History pins — feature-introduction " +
+  "strings still present; counts in detail lines " +
+  "are as shipped then, current counts are " +
+  "recomputed in current-state sections",
+  "history");
 /* v251: Reference completion batch 1. */
 check("Reference completion batch 1",
-  appJs.includes("81.0% New") &&
-  swJs.includes("radar-reference-completion-v276"),
+  appJs.includes("81.0% New"),
   "coverage 78.8 OT / 78.9 NT, Gesenius batch 2, " +
   "Treasury top ten, Easton/Smith caps deepened");
 
 /* v253: Reference completion batch 2. */
 check("Reference completion batch 2",
   appJs.includes("81.0% New") &&
-  appJs.includes("batch 8 v259") &&
-  swJs.includes("radar-reference-completion-v276"),
+  appJs.includes("batch 8 v259"),
   "JFB 400/Henry 600/Thayer 600/ISBE 600+884, " +
   "Gesenius batch 3 (220 checked), coverage 79.0/79.0");
 
 /* v254: Reference completion batch 3. */
 check("Reference completion batch 3",
   appJs.includes("batch 8 v259") &&
-  appJs.includes("81.0% New") &&
-  swJs.includes("radar-reference-completion-v276"),
+  appJs.includes("81.0% New"),
   "ISBE 3,992, Easton/Smith full, JFB/Henry 1,200, " +
   "Thayer 1,800, Gesenius batch 4 (255 checked), " +
   "coverage 79.1/79.1");
@@ -506,8 +524,7 @@ check("Reference completion batch 3",
 check("Reference completion batch 4",
   appJs.includes("batch 8 v259") &&
   appJs.includes("full article") &&
-  appJs.includes("full note") &&
-  swJs.includes("radar-reference-completion-v276"),
+  appJs.includes("full note"),
   "JFB full notes, Thayer full articles (5,281), " +
   "Gesenius batch 5 (292 checked), Septuagint " +
   "tappable 2,952, Henry excerpt limit named");
@@ -517,9 +534,8 @@ check("Reference completion batch 4",
 check("Reference completion batch 5",
   appJs.includes("batch 8 v259") &&
   appJs.includes("81.0% New") &&
-  appJs.includes('OFFLINE_CACHE = "radar-reference-completion-v275"') &&
-  !appJs.includes('"79.2% Old " + +') &&
-  swJs.includes("radar-reference-completion-v276"),
+  appJs.includes("batch 5 v256") &&
+  !appJs.includes('"79.2% Old " + +'),
   "Gesenius batch 6 (371 checked), Thayer 5,291, " +
   "traced 3,768/2,012, coverage 79.2/79.2, audit fixes");
 
@@ -528,9 +544,8 @@ check("Reference completion batch 5",
 check("Reference completion batch 6",
   appJs.includes("batch 8 v259") &&
   appJs.includes("Verse match \u2014 not traced") &&
-  appJs.includes('OFFLINE_CACHE = "radar-reference-completion-v275"') &&
-  !appJs.includes('"61 MB in all') === false &&
-  swJs.includes("radar-reference-completion-v276"),
+  appJs.includes("batch 6 v257") &&
+  !appJs.includes('"61 MB in all') === false,
   "verse-match 16,374 rows never traced, Gesenius " +
   "batch 7 (445 checked), Thayer G52 split (5,292), " +
   "traced 3,783/2,020, coverage 79.2/79.4");
@@ -538,8 +553,7 @@ check("Reference completion batch 6",
 /* v258: Reference completion batch 7. */
 check("Reference completion batch 7",
   appJs.includes("batch 8 v259") &&
-  appJs.includes("81.0% New") &&
-  swJs.includes("radar-reference-completion-v276"),
+  appJs.includes("81.0% New"),
   "Gesenius batch 8 (561 checked), u=2 tier 192 entries, " +
   "verse-match guarded 16,126 rows, traced 3,897/2,098, " +
   "coverage 79.4/79.8");
@@ -547,8 +561,7 @@ check("Reference completion batch 7",
 /* v259: Reference completion batch 8. */
 check("Reference completion batch 8",
   appJs.includes("batch 8 v259") &&
-  appJs.includes("81.0% New") &&
-  swJs.includes("radar-reference-completion-v276"),
+  appJs.includes("81.0% New"),
   "Gesenius batch 9 (714 checked), manual gates " +
   "81 entries + 53 form patches, traced 3,956/2,120, " +
   "coverage 79.5/79.9");
@@ -560,8 +573,7 @@ check("Reference completion batch 9",
   appJs.includes("THAYER_BASE") &&
   appJs.includes("absenceRow") &&
   !appJs.includes("if (!e) return; /* honest absence */") &&
-  !appJs.includes("if (!data[num]) return; /* honest absence */") &&
-  swJs.includes("radar-reference-completion-v276"),
+  !appJs.includes("if (!data[num]) return; /* honest absence */"),
   "Gesenius batch 10 (904 checked), U1b hapax names " +
   "352 OT + 98 NT, traced 4,308/2,218, coverage " +
   "79.6/80.1, Thayer/Strong's absence labeled at " +
@@ -580,8 +592,7 @@ check("Reference completion batch 10",
   appJs.includes("Translation breakdown") &&
   appJs.includes("Morphology and original word order") &&
   appJs.includes("Reverse") &&
-  stylesCss.includes(".lemma-filter-pill") &&
-  swJs.includes("radar-reference-completion-v276"),
+  stylesCss.includes(".lemma-filter-pill"),
   "Gesenius batch 11 (1,133 checked), lc1 noun/verb " +
   "79 OT + 147 NT + u2 severity/tearing, FORM-U1 " +
   "22 OT + 25 NT + trumpets, traced 4,387/2,367, " +
@@ -594,8 +605,7 @@ check("Reference completion batch 11",
   appJs.includes("ref-summary") &&
   appJs.includes("ref-source-bar") &&
   appJs.includes("Filter on: gloss") &&
-  stylesCss.includes(".ref-summary") &&
-  swJs.includes("radar-reference-completion-v276"),
+  stylesCss.includes(".ref-summary"),
   "Gesenius batch 12 (1,395 checked), residual " +
   "125 OT + 264 NT entries, traced 4,512/2,631, " +
   "coverage 84.2/79.8/80.9, Reference UX Heavy only");
@@ -610,6 +620,8 @@ check("Reference completion batch 12 part C",
   "traps held, traced 4,520/2,631, coverage " +
   "84.2/79.8/81.0");
 
+section("Current-state checks — morphology " +
+  "recount from shards", "current-state");
 /* Batch 12 part B v263: morphology + ribbon shards.
    Counts recomputed from data/morph/*.js; bracketed
    passages empty, 2 Cor 13:14 tagged under BSB
@@ -657,8 +669,7 @@ check("Reference completion batch 12 part C",
     appJs.includes("appendMorphRibbon") &&
     appJs.includes("Original order") &&
     appJs.includes('ribbon.dir = "rtl"') &&
-    stylesCss.includes(".morph-ribbon") &&
-    swJs.includes("radar-reference-completion-v276"),
+    stylesCss.includes(".morph-ribbon"),
     morphTokens.toLocaleString("en-US") + " tagged " +
     "words, " + morphTagged.toLocaleString("en-US") +
     " tagged verses, " + morphUntagged + " untagged " +
@@ -666,10 +677,12 @@ check("Reference completion batch 12 part C",
     "16 blank BSB verses; Acts 19:41 tagged)");
 }
 
+section("History pins — Reference completion " +
+  "batch 20/21 as shipped", "history");
 /* Batch 20 v272: Gesenius batch 21 final (zero
    unchecked) + structured display + partials audit. */
 check("Reference completion batch 20",
-  idxHtml.includes("batch 20 v272") &&
+  readme.includes("172ck. Reference completion batch 20 v272") &&
   appJs.includes("appendGeseniusStructured") &&
   appJs.includes("Opening words (verbatim)") &&
   appJs.includes("Derivation words in this extract") &&
@@ -683,9 +696,7 @@ check("Reference completion batch 20",
   !appJs.includes("no tags for Acts 19:41") &&
   appJs.includes("Act.19.41(19.40)") &&
   appJs.includes("singular possessor") &&
-  stylesCss.includes("scrollbar-width:thin") &&
-  swJs.includes("radar-reference-completion-v276") ||
-    swJs.includes("radar-reference-completion-v276"),
+  stylesCss.includes("scrollbar-width:thin"),
   "Gesenius batch 21 final (5,252 checked, zero " +
   "unchecked), structured display, partials " +
   "final audit clean");
@@ -693,12 +704,13 @@ check("Reference completion batch 20",
 
 /* Batch 21 v273: Gesenius missing-extracts batch 1. */
 check("Reference completion batch 21",
-  idxHtml.includes("batch 21 v273") &&
-  appJs.includes("gesenius-hebrew-") &&
-  swJs.includes("radar-reference-completion-v276"),
+  readme.includes("173ck. Reference completion batch 21 v273") &&
+  appJs.includes("gesenius-hebrew-"),
   "Gesenius missing-extracts batch 1 (217 new, " +
   "5,469 checked, zero unchecked, 3,044 without)");
 
+section("Current-state checks — data counts " +
+  "recomputed from shards", "current-state");
 /* Data-count pins (v261): the partial counts the
    copy states, recomputed from the shards so drift
    exits nonzero instead of riding along. */
@@ -847,6 +859,7 @@ const setFromApp = name => {
 };
 const gesChecked = setFromApp("GESENIUS_CHECKED");
 const gesCorrected = setFromApp("GESENIUS_CORRECTED");
+const ges1857 = setFromApp("GESENIUS_1857");
 check("Gesenius extracts and checking",
   geseniusRawKeys.length === 5469 &&
     new Set(geseniusRawKeys).size === 5469 &&
@@ -854,12 +867,18 @@ check("Gesenius extracts and checking",
     8513 - Object.keys(gesenius).length === 3044 &&
     Object.keys(gesenius).every(n => strongsH[n]) &&
     gesChecked.size === 5469 &&
+    ges1857.size === 217 &&
+    gesChecked.size - ges1857.size === 5252 &&
+    [...ges1857].every(n => gesChecked.has(n) &&
+      gesenius[n]) &&
     gesCorrected.size === 940 &&
     [...gesChecked].every(n => gesenius[n]) &&
     [...gesCorrected].every(n => gesChecked.has(n)) &&
     Object.keys(gesenius).length - gesChecked.size === 0,
   "5,469 extracts = 5,469 covered numbers, one per " +
-  "number, 3,044 without; " + gesChecked.size + " checked (" +
+  "number, 3,044 without; 5,252 from Tregelles " +
+  "1847 + 217 from Tregelles 1857; " +
+  gesChecked.size + " checked (" +
   gesCorrected.size + " corrected), " +
   (Object.keys(gesenius).length - gesChecked.size) +
   " unchecked");
@@ -880,6 +899,9 @@ check("Dictionaries, starter, verse-match",
   "Easton 1,915, Smith 1,823, starter-expanded 106, " +
   "verse-match " + verseMatchRows + " rows");
 
+section("Current-state checks — BSB source diff " +
+  "(when a fresh bsb.txt path is passed) and " +
+  "current audit wording", "current-state");
 /* Optional verse-by-verse diff against fresh bsb.txt. */
 const bsbPath = process.argv[2];
 if (bsbPath) {
@@ -953,24 +975,57 @@ check("Meta audit wording v274/v275",
   appJs.includes("most of it Reference-mode") &&
   idxHtml.includes("not the full dictionaries") &&
   idxHtml.includes("5,292") &&
-  idxHtml.includes("excerpt") &&
-  swJs.includes("radar-reference-completion-v276"),
+  idxHtml.includes("excerpt"),
   "verse-match sample, Gesenius basis, Easton scope, Download All warning");
 
 check("v275 visibility re-check",
   readme.includes("most\n  of it Reference-mode") &&
   readme.includes("0592237fbef9745a83f7e4b5439938c251575e6f") &&
   idxHtml.includes("first verification pass") &&
-  idxHtml.includes("not a fourth") &&
-  swJs.includes("radar-reference-completion-v276"),
-  "README warning, basis scope, cache v275");
+  idxHtml.includes("not a fourth"),
+  "README warning, basis scope");
 
 check("v276 cited-verses surfaces",
   !appJs.includes("and cited verses in the") &&
   !appJs.includes("traced Plain sense, and cited verses") &&
-  appJs.includes("first\n   verification pass only (152 then") &&
-  swJs.includes("radar-reference-completion-v276"),
+  appJs.includes("first\n   verification pass only (152 then"),
   "per-entry label + comment name three-basis check; cited verses first pass only");
+
+/* v277: Gesenius edition labels + current cache
+   alignment + audit evidence surfaces. */
+const attribution = readFileSync(
+  join(root, "ATTRIBUTION.md"), "utf8");
+const offlineCache = (appJs.match(
+  /const OFFLINE_CACHE = "([^"]+)"/) || [])[1];
+const swCache = (swJs.match(
+  /const CACHE = "([^"]+)"/) || [])[1];
+check("v277 Gesenius edition labels",
+  ges1857.size === 217 &&
+  gesChecked.size - ges1857.size === 5252 &&
+  appJs.includes("GESENIUS_1857") &&
+  appJs.includes("Tregelles 1857 text") &&
+  appJs.includes("printed 1847 page") &&
+  appJs.includes("exact substring of that dataset") &&
+  !appJs.includes(
+    '"Gesenius Hebrew Lexicon (1847) — " + num') &&
+  !appJs.includes("no Gesenius piece for H2617") &&
+  idxHtml.includes("5,252 short") &&
+  idxHtml.includes("217 extracts from the 1857 text") &&
+  idxHtml.includes("940 of the 5,469") &&
+  idxHtml.includes("Radar for Truth — v277") &&
+  attribution.includes("5,252 short") &&
+  attribution.includes("217 extracts are from the 1857 text") &&
+  attribution.includes("exact\n  substrings of that dataset's articles") &&
+  readme.includes("177ck. Meta edition check v277") &&
+  readme.includes("basis scope corrected 175ck/176ck") &&
+  readme.includes("2026-12-26T05:05:05Z") &&
+  readme.includes(
+    "2ac3af1de52d4e68261cba91d85c320b7eadc6560e830d99e591767b8ff5ca96") &&
+  offlineCache === "radar-reference-completion-v277" &&
+  swCache === offlineCache,
+  "5,252 extracts labeled 1847, 217 labeled 1857 " +
+  "with dataset exact-substring basis; Sources " +
+  "940 corrected; cache v277 aligned app/sw");
 
 process.exit(failures ? 1 : 0);
 

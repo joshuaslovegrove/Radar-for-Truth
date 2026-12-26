@@ -1,3 +1,4 @@
+/* v277 Meta edition check: Gesenius 1847/1857 per-entry labels. Download All 199 files, about 61 MB. */
 /* v276 Meta direct-commit check: cited-verses surfaces fixed. Download All 199 files, about 61 MB. */
 /* v275 visibility re-check. Download All 199 files, about 61 MB. */
 /* Meta AI audit wording fixes v274. Download All 199 files, about 61 MB. */
@@ -734,7 +735,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v276";
+const CACHE = "radar-reference-completion-v277";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest

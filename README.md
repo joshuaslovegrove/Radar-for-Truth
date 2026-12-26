@@ -3395,6 +3395,14 @@ Nothing called done until the reader's side verifies it.
 Needs Node 18 or newer (developed on Node 24);
 no dependencies.
 
+Output is separated into current-state checks
+(recomputed from the bundle/shards or checked
+against current copy) and history pins
+(feature-introduction strings still present; counts
+in their detail lines are as shipped then, with
+current counts recomputed in the current-state
+section). Duplicate check labels fail the run.
+
 `node verify.mjs` — counts the bundled
 books/chapters/verses (66 / 1,189 / 31,102), diffs
 the per-book table below against the bundle,
@@ -3476,6 +3484,12 @@ The exact BSB claim, pinned (v223):
   (source SHA-256
   `2ac3af1de52d4e68261cba91d85c320b7eadc6560e830d99e591767b8ff5ca96`):
   0 mismatches, 0 missing, 0 extra.
+  Re-run again Dec 26, 2026 (downloaded
+  2026-12-26T05:05:05Z; server Last-Modified
+  Fri, 31 Jul 2026 14:02:14 GMT; source SHA-256
+  `2ac3af1de52d4e68261cba91d85c320b7eadc6560e830d99e591767b8ff5ca96`):
+  31,102 verses parsed, 0 mismatches, 0 missing,
+  0 extra.
 - Normalization: words, punctuation, and capitalization
   are never altered. Only block types and offsets into
   each bundled verse are stored for structure, so
@@ -4151,7 +4165,9 @@ via OpenBible.info are CC BY 4.0. Full list in
     checked against BDB senses, Strong's definition,
     and lemma glosses; 217 stand checked (5,469 total,
     zero unchecked; extracts exact substrings,
-    homograph articles trimmed to the matching sense),
+    homograph articles trimmed to the matching sense;
+    exact-substring basis and edition label clarified
+    177ck),
     23 rejected (fragment entries, wrong homograph,
     cross-reference only). 3,044 of 8,513 Hebrew
     numbers still have no extract — subset, never
@@ -4166,7 +4182,8 @@ via OpenBible.info are CC BY 4.0. Full list in
     Gesenius caution names the full checked basis
     (BDB senses, Strong's definition, lemma
     glosses, cited BSB verses; 5,469 extracts, zero
-    unchecked); Thayer stated as 5,292 articles
+    unchecked; basis scope corrected 175ck/176ck);
+    Thayer stated as 5,292 articles
     covering 5,291 reachable numbers (88 uncovered
     = 18 base-covered + 70 extended); Henry labeled
     per entry excerpt-or-full section; Easton/Smith
@@ -4222,3 +4239,33 @@ via OpenBible.info are CC BY 4.0. Full list in
     Wi-Fi is best warning before the tap, both
     kept-partial and nothing-kept states.
     Download All 199 files, about 61 MB.
+
+177ck. Meta edition check v277 (Dec 26, 2026;
+    Joshua, 12:04 AM): Gesenius edition labeled per
+    entry — 5,252 extracts from the Tregelles 1847
+    text via the Real Bible Translation Project
+    (CC BY 4.0), 217 extracts from the Tregelles
+    1857 text via the gesenius-hebrew-dictionary
+    dataset in the MIT yesudas/bible-dictionary-app
+    repo. Root pill, note, structured caution, and
+    Sources name the edition and intermediate
+    source; the 217 are exact substrings of that
+    dataset's articles, homograph-trimmed where
+    needed, not verified against a printed 1847
+    page and not collated against print here.
+    Sources surface 940 corrected of 5,469 checked.
+    verify.mjs output separated into current-state
+    checks and history pins, duplicate check labels
+    fail, and two stale historical cache pins that
+    made the local run exit 1 were removed from
+    the history section (current cache alignment
+    is checked as current state). 174ck carries a
+    basis-scope correction pointer to 175ck/176ck.
+    Fresh bereanbible.com/bsb.txt downloaded
+    Dec 26, 2026 (2026-12-26T05:05:05Z; SHA-256
+    2ac3af1de52d4e68261cba91d85c320b7eadc6560e830d99e591767b8ff5ca96)
+    and diffed verse by verse: 31,102 parsed,
+    0 mismatches, 0 missing, 0 extra. Stale
+    Reference-walk line fixed: H2617 now has a
+    checked Gesenius 1857 extract. Download All
+    199 files, about 61 MB.

@@ -161,11 +161,16 @@
   v1.4 (2007), public domain — 5,309 of 5,379 reachable
   numbers; 70 STEPBible extended numbers (G6000s and kin)
   have no Strong's entry; the Reference panel says so where the pill would stand.
-- **Reference lexicons (v70):** Gesenius' Hebrew Lexicon, Wilhelm
-  Gesenius, English translation by Samuel Prideaux Tregelles
-  (1847), public domain; short extracts via the Real Bible
-  Translation Project (realbible.tech), CC BY 4.0. Every
-  standing extract checked against BDB (1906) senses,
+- **Reference lexicons (v70; edition labels v277):**
+  Gesenius' Hebrew Lexicon, Wilhelm Gesenius, English
+  translation by Samuel Prideaux Tregelles, public
+  domain, in two labeled editions. 5,252 short
+  extracts are from the 1847 text via the Real Bible
+  Translation Project (realbible.tech), CC BY 4.0;
+  217 extracts are from the 1857 text via the
+  gesenius-hebrew-dictionary dataset named below.
+  Each Root pill and caution names its edition.
+  Every standing extract checked against BDB (1906) senses,
   Strong's definition, and lemma glosses across checking
   batches 1-21 (the cited-verses-in-exact-BSB check
   belonged to the first verification pass only, 152
@@ -184,8 +189,10 @@
   the 3,261 then-missing lemmas; top 240 by occurrence
   checked against BDB senses, Strong's definition, and
   lemma glosses — 217 stand (extracts are exact
-  substrings, homograph articles trimmed to the
-  matching sense), 23 rejected (fragment entries,
+  substrings of that dataset's articles, homograph
+  articles trimmed to the matching sense; not
+  verified against a printed 1847 page), 23 rejected
+  (fragment entries,
   wrong homograph, cross-reference only). 5,469
   extracts stand in all, every one checked; Hebrew
   numbers without one (3,044 of 8,513) show no
