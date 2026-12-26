@@ -1,3 +1,27 @@
+/* Reference completion batch 11 v262 (Dec 25, 2026):
+   Gesenius checking batch 12, larger — next 280
+   checked, 262 stand (1,395 total), 29 corrected
+   trims, 18 pulled (H1339 H4962 H5037 H7800 H5957
+   H6879 H8304 H1556 H3841 H4495 H5496 H7153 H526
+   H1145 H3653 H5369 H8035 H425); 4,267 unchecked
+   labeled; next H1002. Not-yet residual, named
+   gates no lowering: share and lemma-in-verse
+   both >=70 with gloss evidence, senses and
+   Strong's present; 125 OT + 264 NT new entries,
+   76 OT + 78 NT form patches; traced 4,512 OT /
+   2,631 NT; coverage Genesis 84.2%, OT 79.8%,
+   NT 80.9%. Morphology/interlinear source
+   checked: STEPBible TAHOT/TAGNT CC BY 4.0,
+   buildable but queued as its own batch (no raw
+   data on disk, bracketed-passage selector is
+   Joshua's call, +12 MB compact); honest limit
+   labels stand, nothing guessed. Reference UX
+   (Heavy only; Kid/Guided unchanged): top
+   summary card, pill chains cap 6 + more, plain
+   abbreviation helpers, sticky source jump bar
+   with Expand/Collapse all, readable numbered
+   senses, active filter banner, ? lesson marks.
+   Download All 133 files, about 48 MB. */
 /* Reference completion batch 10 v261 (Dec 25, 2026):
    Gesenius checking batch 11, larger — next 240
    checked, 185 stand (1,133 total), 44 corrected
@@ -14900,36 +14924,15 @@ function renderPanel() {
   else renderPlainWord(node.word);
   buildGlanceActions(); /* v204: Listen + First pills in the box */
   classroomRestoreLiveHints();
-  /* Heavy expand all v130: quiet toggle atop the
-     Root & Lexicon drawer; commentary pills in
-     Branch answer to the same switch. */
-  if (diveMode === "heavy" && !walk && node.type === "entry") {
-    const drawerBody = els.panelBody.querySelector("#drawer-meaning");
-    if (drawerBody) {
-      const row = document.createElement("div");
-      row.className = "expand-all-row";
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "btn expand-all-btn";
-      const paintBtn = () => {
-        btn.textContent = heavyExpandAll
-          ? "Collapse all" : "Expand all";
-        btn.setAttribute("aria-expanded",
-          heavyExpandAll ? "true" : "false");
-        btn.setAttribute("aria-label", heavyExpandAll
-          ? "Collapse all lexicon and commentary back behind their pills"
-          : "Expand all lexicon and commentary inside this popup to compare in one scroll");
-      };
-      paintBtn();
-      btn.addEventListener("click", () => {
-        heavyExpandAll = !heavyExpandAll;
-        panelExpandablePills.forEach(p =>
-          p.setInlineAll(heavyExpandAll));
-        paintBtn();
-      });
-      row.appendChild(btn);
-      drawerBody.prepend(row);
-    }
+  /* Heavy expand all v130, Reference UX: Expand
+     all / Collapse all stand in the sticky source
+     jump bar atop the Root popup; commentary pills
+     in Branch answer to the same switch. A walk
+     keeps its exact steps and no bar. */
+  if (refUxOn() && node.type === "entry") {
+    refSourceBarPaints =
+      refSourceBarPaints.filter(fn => fn());
+    refPillCapPaints = refPillCapPaints.filter(fn => fn());
   }
   /* Smart save v43: one "Save to Journal" button at the
      quiet foot of the sheet replaces Jot in Journal + Save
@@ -16324,12 +16327,12 @@ const PANEL_EXPLAINERS = {
       "empty space is honesty, not a failure. " +
       "Most untraced words are names, places, or " +
       "everyday connector words. About 80 in 100 " +
-      "content words are traced so far (79.6% Old " +
-      "Testament, 80.3% New Testament), and the " +
+      "content words are traced so far (79.8% Old " +
+      "Testament, 80.9% New Testament), and the " +
       "traced set grows by verification, not by " +
       "filling blanks.",
     heavy: "Not yet traced, by the counting rule: " +
-      "79.6% of Old Testament and 80.3% of New " +
+      "79.8% of Old Testament and 80.9% of New " +
       "Testament content words carry a " +
       "verified root (parts of compound words " +
       "counted, small connector words left out). Most untraced words " +
@@ -16350,6 +16353,618 @@ function explainerText(key) {
 }
 function appendExplainer(parent, key, label) {
   return appendMicroTip(parent, label, explainerText(key), key);
+}
+
+/* Reference UX (Joshua Gemini prompt, Dec 25 2026,
+   ~10:58 PM): summary card, pill caps, abbreviation
+   helpers, sticky source jump bar, readable senses,
+   gloss-filter banner, ? lesson marks for the new
+   parts. Reference (Heavy) only, and never inside a
+   guided walk, so Kid, Guided, and every walk step
+   stand exactly as they were. Popup-only to remove
+   scrolling, one nested level max — nothing here
+   opens a third level or scrolls the panel under a
+   popup. Integrator owns version/counts. */
+function refUxOn() {
+  return diveMode === "heavy" && !walk;
+}
+const REF_PILL_CAP = 6;
+let refPillCapPaints = [];
+let refSourceBarPaints = [];
+function setHeavyExpandAll(v) {
+  heavyExpandAll = !!v;
+  panelExpandablePills.forEach(p =>
+    p.setInlineAll(heavyExpandAll));
+  /* Caps repaint after the pills settle: Expand all
+     shows every source row (no orphan bodies under
+     hidden rows); Collapse all re-caps the chain. */
+  refPillCapPaints = refPillCapPaints.filter(fn => fn());
+  refSourceBarPaints =
+    refSourceBarPaints.filter(fn => fn());
+}
+/* Pill cap: a Reference pill chain shows six pills,
+   then one "+N more" expander pill; tapping it shows
+   the rest and a "Show fewer" pill. Source pills
+   arrive async from shards, so a MutationObserver
+   repaints as they land. Rows only are hidden —
+   bodies keep their own open/closed state, and
+   Expand all lifts the cap entirely. */
+function capRefPillChain(root, noun) {
+  if (!refUxOn() || !root) return null;
+  let expanded = false;
+  let everConnected = false;
+  const row = document.createElement("div");
+  row.className = "seed-pill-row ref-pill-more-row";
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "pill ref-pill-more";
+  btn.addEventListener("click", () => {
+    expanded = !expanded;
+    paint();
+  });
+  row.appendChild(btn);
+  const collect = () =>
+    [...root.querySelectorAll(".seed-pill-row")]
+      .filter(r => r !== row &&
+        !r.classList.contains("absence-row") &&
+        !r.closest(".ref-source-bar") &&
+        !r.parentElement.closest(".seed-pill-body"));
+  const paint = () => {
+    if (root.isConnected) everConnected = true;
+    else if (everConnected) return false;
+    const rows = collect();
+    const overflow = rows.length - REF_PILL_CAP;
+    if (overflow <= 0 || heavyExpandAll) {
+      rows.forEach(r =>
+        r.classList.remove("ref-pill-capped"));
+      row.remove();
+      return true;
+    }
+    rows.forEach((r, i) => r.classList.toggle(
+      "ref-pill-capped", !expanded && i >= REF_PILL_CAP));
+    btn.textContent = expanded
+      ? "Show fewer " + noun
+      : "+" + overflow + " more " + noun;
+    btn.setAttribute("aria-expanded",
+      expanded ? "true" : "false");
+    btn.setAttribute("aria-label", expanded
+      ? "Show fewer " + noun + " — back to the first " +
+        REF_PILL_CAP
+      : "Show " + overflow + " more " + noun +
+        " — " + rows.length + " in all");
+    const anchor = expanded
+      ? rows[rows.length - 1] : rows[REF_PILL_CAP - 1];
+    if (anchor && row.previousSibling !== anchor) {
+      anchor.after(row);
+    }
+    return true;
+  };
+  let queued = false;
+  const observer = new MutationObserver(() => {
+    if (queued) return;
+    queued = true;
+    setTimeout(() => { queued = false; paint(); }, 0);
+  });
+  observer.observe(root, { childList: true, subtree: true });
+  refPillCapPaints.push(paint);
+  paint();
+  return { paint };
+}
+/* Abbreviation helpers: dictionary short forms in
+   plain words at the point of use — <abbr> title on
+   the term itself, a visible "Short forms here" line
+   under the entry, and a retire-able ? lesson. These
+   name what the dictionary's shorthand means; they
+   are never a parsing of this verse's form, which
+   this copy does not carry (honest limit stands). */
+const REF_ABBREV = [
+  ["Qal", "Qal — the basic Hebrew verb stem, the simple shape"],
+  ["Niphal", "Niphal — Hebrew verb stem, often passive or reflexive"],
+  ["Niph.", "Niphal — Hebrew verb stem, often passive or reflexive"],
+  ["Piel", "Piel — Hebrew verb stem, often intensive or active in a fuller sense"],
+  ["Pual", "Pual — Hebrew verb stem, the passive counterpart of Piel"],
+  ["Hiphil", "Hiphil — Hebrew verb stem, often causative: “cause to …”"],
+  ["Hiph.", "Hiphil — Hebrew verb stem, often causative: “cause to …”"],
+  ["Hophal", "Hophal — Hebrew verb stem, the passive counterpart of Hiphil"],
+  ["Hoph.", "Hophal — Hebrew verb stem, the passive counterpart of Hiphil"],
+  ["Hithpael", "Hithpael — Hebrew verb stem, often reflexive or reciprocal"],
+  ["Hithp.", "Hithpael — Hebrew verb stem, often reflexive or reciprocal"],
+  ["fig.", "figuratively — in a picture sense"],
+  ["lit.", "literally — in the plain, physical sense"],
+  ["cf.", "compare — look at this alongside"],
+  ["q.v.", "see that entry"],
+  ["i.e.", "that is"],
+  ["e.g.", "for example"],
+  ["esp.", "especially"],
+  ["prob.", "probably"],
+  ["metaph.", "metaphorically"],
+  ["orig.", "originally"],
+  ["perh.", "perhaps"],
+  ["usu.", "usually"],
+  ["absol.", "absolutely — standing alone, without an object"],
+  ["cstr.", "construct state — the joined form of a noun"],
+  ["pron.", "pronoun"],
+  ["prep.", "preposition"],
+  ["adj.", "adjective"],
+  ["adv.", "adverb"],
+  ["subst.", "substantive — used as a noun"],
+  ["trans.", "transitive — takes an object"],
+  ["intrans.", "intransitive — takes no object"],
+  ["causat.", "causative — causing the action"],
+  ["intens.", "intensive"],
+  ["emph.", "emphatic — with stress"],
+  ["spec.", "specifically"],
+  ["appar.", "apparently"],
+  ["coll.", "collective — a group spoken of as one"],
+  ["meton.", "metonymy — a related thing named for the thing itself"],
+  ["sc.", "namely — supply this word"],
+  ["ptcp.", "participle"],
+  ["part.", "participle"],
+  ["inf.", "infinitive — the “to …” form"],
+  ["impf.", "imperfect — Hebrew verb form, often ongoing or future"],
+  ["perf.", "perfect — Hebrew verb form, often completed action"],
+  ["aor.", "aorist — Greek past-tense form, action as a whole"],
+  ["fut.", "future tense"],
+  ["pres.", "present tense"],
+  ["subj.", "subjunctive mood"],
+  ["opt.", "optative mood — wishing"],
+  ["indic.", "indicative mood — stating fact"],
+  ["imperat.", "imperative mood — a command"],
+  ["act.", "active voice"],
+  ["pass.", "passive voice"],
+  ["mid.", "middle voice"],
+  ["dep.", "deponent — passive-looking form, active sense"],
+  ["nom.", "nominative case"],
+  ["gen.", "genitive case"],
+  ["dat.", "dative case"],
+  ["acc.", "accusative case"],
+  ["voc.", "vocative case — direct address"],
+  ["sing.", "singular"],
+  ["pl.", "plural"],
+  ["masc.", "masculine"],
+  ["fem.", "feminine"],
+  ["neut.", "neuter"],
+  ["mng.", "meaning"],
+  ["sts.", "sometimes"],
+  ["onomatop.", "onomatopoetic — imitating a sound"]
+];
+const REF_ABBREV_RE = new RegExp(
+  "\\b(" + REF_ABBREV.map(([term]) =>
+    term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
+    .join("|") + ")(?![A-Za-z])", "g");
+const REF_ABBREV_PLAIN = {};
+REF_ABBREV.forEach(([term, plain]) => {
+  REF_ABBREV_PLAIN[term] = plain;
+});
+function appendAbbrevText(parent, text, found) {
+  const src = String(text || "");
+  let last = 0, m;
+  REF_ABBREV_RE.lastIndex = 0;
+  while ((m = REF_ABBREV_RE.exec(src)) !== null) {
+    if (m.index > last) {
+      parent.appendChild(
+        document.createTextNode(src.slice(last, m.index)));
+    }
+    const abbr = document.createElement("abbr");
+    abbr.className = "ref-abbr";
+    abbr.textContent = m[1];
+    abbr.title = REF_ABBREV_PLAIN[m[1]];
+    parent.appendChild(abbr);
+    if (found && !found.includes(m[1])) found.push(m[1]);
+    last = m.index + m[1].length;
+  }
+  if (last < src.length) {
+    parent.appendChild(
+      document.createTextNode(src.slice(last)));
+  }
+  return found || [];
+}
+function appendAbbrevHint(parent, found) {
+  if (!refUxOn() || !found || !found.length) return;
+  const line = document.createElement("p");
+  line.className = "note ref-abbrev-hint";
+  const shown = found.slice(0, 6);
+  const text = document.createElement("span");
+  text.textContent = "Short forms here: " + shown.map(t =>
+    t + " = " + REF_ABBREV_PLAIN[t].replace(/^[^—]+— /, ""))
+    .join("; ") +
+    (found.length > shown.length
+      ? "; and " + (found.length - shown.length) +
+        " more — tap the ? for the full list here."
+      : ".");
+  line.appendChild(text);
+  appendMicroTip(line,
+    "What these dictionary short forms mean",
+    "Dictionary shorthand in plain words: " +
+    found.map(t => t + " = " + REF_ABBREV_PLAIN[t])
+      .join("; ") +
+    ". Stem names like Qal and Hiphil describe the " +
+    "dictionary's senses. They are not a parsing of " +
+    "this verse's form — this copy carries no " +
+    "part-of-speech, stem, or tense per occurrence, " +
+    "so none is guessed.",
+    "ref-abbrev");
+  parent.appendChild(line);
+}
+/* Lemma / transliteration split: orig data carries
+   "translit lemma" (script tokens last); the lemma
+   index carries script only. Nothing invented where
+   a half is missing. */
+function splitOrig(orig) {
+  const tokens = String(orig || "").trim().split(/\s+/)
+    .filter(Boolean);
+  const script = /[֐-׿Ͱ-Ͽἀ-῿]/;
+  const lemma = tokens.filter(t => script.test(t)).join(" ");
+  const translit = tokens.filter(t => !script.test(t))
+    .join(" ");
+  if (!lemma) return { lemma: tokens.join(" "), translit: "" };
+  return { lemma, translit };
+}
+function refTopBooks(occRefs) {
+  const counts = {};
+  occRefs.forEach(o => {
+    counts[o.ref[0]] = (counts[o.ref[0]] || 0) + 1;
+  });
+  return Object.entries(counts)
+    .map(([b, n]) => [Number(b), n])
+    .sort((a, b) => b[1] - a[1] || a[0] - b[0])
+    .slice(0, 3)
+    .map(([b, n]) => [BOOKMETA[b].name, n]);
+}
+/* Top summary card: lemma, transliteration, Strong's,
+   Plain sense, lemma occurrences and English-form
+   count labeled as the two different counts they
+   are, top-three books, and the honest parsing
+   limit. Lemma stats arrive precomputed in the
+   lemma view; in the Root popup they load from the
+   same STEPBible index the see-all pill uses. */
+function buildRefSummaryCard(opts) {
+  const card = document.createElement("section");
+  card.className = "ref-summary";
+  card.setAttribute("aria-label",
+    "Reference summary for this word");
+  const head = document.createElement("div");
+  head.className = "ref-summary-head";
+  const title = document.createElement("p");
+  title.className = "ref-summary-title";
+  title.textContent = "Reference summary";
+  head.appendChild(title);
+  appendMicroTip(head, "What this summary card is",
+    "The word at a glance, Reference depth: the " +
+    "original word (lemma) and how it sounds, its " +
+    "Strong's number, the Plain sense, and two " +
+    "counts that must not be mixed — lemma " +
+    "occurrences (the Hebrew or Greek word itself, " +
+    "in STEPBible word matching) and the " +
+    "English-form count (mentions of its English " +
+    "forms in the BSB text). Top books are by " +
+    "lemma occurrence. Every source below stays " +
+    "behind its pill.",
+    "ref-summary");
+  card.appendChild(head);
+  const { lemma, translit } = splitOrig(opts.orig);
+  const row = (label, value, cls) => {
+    const p = document.createElement("p");
+    p.className = "ref-summary-row" + (cls ? " " + cls : "");
+    const strong = document.createElement("strong");
+    strong.textContent = label + ": ";
+    p.append(strong, document.createTextNode(value));
+    card.appendChild(p);
+    return p;
+  };
+  if (lemma) {
+    row((opts.lang === "greek" ? "Greek" : "Hebrew") +
+      " lemma", lemma, "ref-summary-lemma");
+  }
+  if (translit) row("Sounds like (transliteration)", translit);
+  if (opts.strongs) row("Strong's", opts.strongs);
+  const plain = opts.plainText ||
+    (opts.meaning
+      ? plainSenseText(opts.meaning, opts.forms, opts.strongs)
+      : "");
+  if (plain) row("Plain sense", plain);
+  const countsRow = row("Lemma occurrences",
+    opts.lemmaStats
+      ? opts.lemmaStats.occ.toLocaleString("en-US") +
+        (opts.lemmaStats.occ === 1
+          ? " occurrence" : " occurrences") +
+        " in " + opts.lemmaStats.verses.toLocaleString("en-US") +
+        (opts.lemmaStats.verses === 1 ? " verse" : " verses") +
+        " — the original word itself, tagged in " +
+        "STEPBible word matching."
+      : "loading from the word matching…");
+  appendMicroTip(countsRow,
+    "Why there are two counts, and how they differ",
+    "Two counts, two bases. Lemma occurrences " +
+    "count the Hebrew or Greek word itself wherever " +
+    "STEPBible's word matching tags it, whatever " +
+    "English word the BSB chose there. The " +
+    "English-form count counts mentions of this " +
+    "entry's English forms standing in the BSB " +
+    "text — one original word can stand behind " +
+    "several English forms, and one English form " +
+    "can render several original words, so the " +
+    "numbers honestly differ.",
+    "ref-counts");
+  if (typeof opts.englishCount === "number") {
+    row("English-form count",
+      opts.englishCount.toLocaleString("en-US") + "×" +
+      (opts.englishScope
+        ? " in " + opts.englishScope : "") +
+      " — mentions of its English forms" +
+      (opts.forms && opts.forms.length
+        ? " (" + opts.forms.join(", ") + ")" : "") +
+      " in the BSB text. A different count from " +
+      "lemma occurrences above.");
+  } else {
+    row("English-form count",
+      "not carried into this view — open the word " +
+      "in reading for its English-form count. The " +
+      "lemma occurrence count above is the " +
+      "original-word count, a different basis.");
+  }
+  const topRow = row("Most occurrences",
+    opts.lemmaStats && opts.lemmaStats.topBooks.length
+      ? opts.lemmaStats.topBooks.map(([b, n]) =>
+          b + " ×" + n.toLocaleString("en-US"))
+          .join(" · ") +
+        " — top three books by lemma occurrence."
+      : opts.lemmaStats
+        ? "no tagged occurrences to rank."
+        : "loading…");
+  const parseRow = row("Parsing",
+    "not in this copy — no part-of-speech, stem, " +
+    "or tense per occurrence, and no original " +
+    "word order, so no morphology badge or " +
+    "reverse-interlinear ribbon is guessed. Stem " +
+    "names inside dictionary text (Qal, Hiphil, " +
+    "and kin) are expanded in plain words where " +
+    "they stand.");
+  appendMicroTip(parseRow,
+    "What parsing would be, and why none is shown",
+    "Parsing names each occurrence's grammar: " +
+    "part of speech, Hebrew stem (Qal is the basic " +
+    "shape; Hiphil is often causative, “cause " +
+    "to …”), tense, person, and number. This copy's " +
+    "word matching carries gloss and verse only, " +
+    "so a badge here would be a guess. Where a " +
+    "dictionary itself uses stem names or short " +
+    "forms (fig. = figuratively, lit. = literally, " +
+    "cf. = compare), the plain words stand beside " +
+    "them in that entry.",
+    "ref-parsing");
+  if (!opts.lemmaStats) {
+    const numbers = parseStrongsNumbers(opts.strongs);
+    if (!numbers.length) {
+      countsRow.lastChild.textContent =
+        "no Strong's number to count by — nothing guessed.";
+      topRow.lastChild.textContent =
+        "no Strong's number to rank by.";
+    } else {
+      Promise.all(numbers.map(num =>
+        ensureLemma(num).then(entry => ({ num, entry }))))
+        .then(results => {
+          if (!card.isConnected &&
+              !document.contains(card)) return;
+          const parts = [];
+          const allRefs = [];
+          results.forEach(({ num, entry }) => {
+            if (!entry || !entry.v) {
+              parts.push("no verses tagged " + num +
+                " in STEPBible word matching");
+              return;
+            }
+            const refs = entry.v.split(" ").map(s => {
+              const [b, c, v] = s.split(":")[0]
+                .split(".").map(Number);
+              return { ref: [b, c, v] };
+            });
+            allRefs.push(...refs);
+            const verses = new Set(
+              refs.map(r => r.ref.join("."))).size;
+            parts.push(
+              (numbers.length > 1 ? num + ": " : "") +
+              refs.length.toLocaleString("en-US") +
+              (refs.length === 1
+                ? " occurrence" : " occurrences") +
+              " in " + verses.toLocaleString("en-US") +
+              (verses === 1 ? " verse" : " verses"));
+          });
+          countsRow.lastChild.textContent = parts.join("; ") +
+            " — the original word itself, tagged in " +
+            "STEPBible word matching.";
+          const top = refTopBooks(allRefs);
+          topRow.lastChild.textContent = top.length
+            ? top.map(([b, n]) =>
+                b + " ×" + n.toLocaleString("en-US"))
+                .join(" · ") +
+              " — top three books by lemma occurrence."
+            : "no tagged occurrences to rank.";
+        }).catch(() => {
+          countsRow.lastChild.textContent =
+            "could not load from the word matching — " +
+            "check the connection; the English-form " +
+            "count still stands, and nothing is guessed.";
+          topRow.lastChild.textContent =
+            "could not load — check the connection.";
+        });
+    }
+  }
+  return card;
+}
+/* Sticky source jump bar for the Root popup: one
+   chip per source pill standing below (capped at
+   six, "+N more" expander), Expand all / Collapse
+   all beside them. A chip opens that source's one
+   nested popup; under Expand all it scrolls the
+   popup to that source instead. The panel under
+   the popup never scrolls. */
+const REF_SOURCE_NAMES = {
+  "dict-easton": "Easton",
+  "dict-smith": "Smith",
+  strongs: "Strong's",
+  gesenius: "Gesenius",
+  thayer: "Thayer",
+  isbe: "ISBE",
+  "context-josephus": "Josephus",
+  "context-philo": "Philo"
+};
+function refSourceName(head) {
+  const key = [...head.classList]
+    .find(c => c.indexOf("seed-pill-") === 0 &&
+      c !== "seed-pill-open");
+  const name = key ? key.slice("seed-pill-".length) : "";
+  if (name.indexOf("senses-") === 0) {
+    return name.indexOf("senses-H") === 0
+      ? "Senses (BDB)" : "Senses (Abbott-Smith)";
+  }
+  return REF_SOURCE_NAMES[name] ||
+    (head.textContent || "Source").trim().slice(0, 28);
+}
+function buildRefSourceBar(drawerBody) {
+  const bar = document.createElement("div");
+  bar.className = "ref-source-bar";
+  bar.setAttribute("role", "group");
+  bar.setAttribute("aria-label",
+    "Reference sources — jump to a source, or " +
+    "expand or collapse all sources");
+  const headRow = document.createElement("div");
+  headRow.className = "ref-source-head";
+  const title = document.createElement("span");
+  title.className = "ref-source-title";
+  title.textContent = "Sources";
+  headRow.appendChild(title);
+  appendMicroTip(headRow,
+    "How the source jump bar works",
+    "Every source for this word stands behind its " +
+    "own pill below — senses, dictionaries, " +
+    "lexicon, encyclopedia, context, each labeled " +
+    "with its year. Tap a chip here to open that " +
+    "source in one nested popup; Close returns " +
+    "here exact. Expand all stands every source " +
+    "open in one scroll to compare — chips then " +
+    "jump within the scroll — and Collapse all " +
+    "folds them back behind their pills. Six " +
+    "chips show first; “+N more” reveals the rest.",
+    "ref-source-bar");
+  const expandBtn = document.createElement("button");
+  expandBtn.type = "button";
+  expandBtn.className = "pill ref-expand-btn";
+  expandBtn.textContent = "Expand all";
+  expandBtn.setAttribute("aria-label",
+    "Expand all lexicon and commentary inside " +
+    "this popup to compare in one scroll");
+  const collapseBtn = document.createElement("button");
+  collapseBtn.type = "button";
+  collapseBtn.className = "pill ref-collapse-btn";
+  collapseBtn.textContent = "Collapse all";
+  collapseBtn.setAttribute("aria-label",
+    "Collapse all lexicon and commentary back " +
+    "behind their pills");
+  expandBtn.addEventListener("click", () =>
+    setHeavyExpandAll(true));
+  collapseBtn.addEventListener("click", () =>
+    setHeavyExpandAll(false));
+  headRow.append(expandBtn, collapseBtn);
+  const chips = document.createElement("div");
+  chips.className = "pill-row ref-source-chips";
+  chips.setAttribute("role", "group");
+  chips.setAttribute("aria-label",
+    "Jump to a source for this word");
+  bar.append(headRow, chips);
+  let chipsExpanded = false;
+  let everConnected = false;
+  let lastChipSig = null;
+  const paint = () => {
+    if (bar.isConnected) everConnected = true;
+    else if (everConnected) return false;
+    expandBtn.setAttribute("aria-pressed",
+      heavyExpandAll ? "true" : "false");
+    expandBtn.classList.toggle("selected", heavyExpandAll);
+    collapseBtn.setAttribute("aria-pressed",
+      heavyExpandAll ? "false" : "true");
+    collapseBtn.classList.toggle("selected", !heavyExpandAll);
+    const heads = [...drawerBody.querySelectorAll(
+      ".seed-pill-row > button.seed-pill")]
+      .filter(h => !bar.contains(h));
+    const sig = heads.map(h =>
+      h.className + "|" + h.textContent).join("~") +
+      "#" + heavyExpandAll + "#" + chipsExpanded;
+    if (sig === lastChipSig) return true;
+    lastChipSig = sig;
+    chips.innerHTML = "";
+    if (!heads.length) {
+      const wait = document.createElement("span");
+      wait.className = "note ref-source-wait";
+      wait.textContent = "Sources loading…";
+      chips.appendChild(wait);
+      return true;
+    }
+    const overflow = heads.length - REF_PILL_CAP;
+    const shown = chipsExpanded || overflow <= 0
+      ? heads : heads.slice(0, REF_PILL_CAP);
+    shown.forEach(head => {
+      const chip = document.createElement("button");
+      chip.type = "button";
+      chip.className = "pill ref-source-chip";
+      chip.textContent = refSourceName(head);
+      chip.setAttribute("aria-label", heavyExpandAll
+        ? "Jump to " + refSourceName(head) +
+          " in this scroll"
+        : "Open " + refSourceName(head));
+      chip.addEventListener("click", () => {
+        if (heavyExpandAll) {
+          const slot = head.closest(".seed-popup-slot");
+          const rowEl = head.closest(".seed-pill-row") || head;
+          if (slot) {
+            slot.scrollTop +=
+              rowEl.getBoundingClientRect().top -
+              slot.getBoundingClientRect().top -
+              bar.offsetHeight - 8;
+          } else {
+            rowEl.scrollIntoView({ block: "start" });
+          }
+        } else if (head.getAttribute("aria-expanded") !==
+            "true") {
+          head.click();
+        }
+      });
+      chips.appendChild(chip);
+    });
+    if (overflow > 0) {
+      const more = document.createElement("button");
+      more.type = "button";
+      more.className = "pill ref-pill-more";
+      more.textContent = chipsExpanded
+        ? "Show fewer sources"
+        : "+" + overflow + " more sources";
+      more.setAttribute("aria-expanded",
+        chipsExpanded ? "true" : "false");
+      more.setAttribute("aria-label", chipsExpanded
+        ? "Show fewer source chips — back to the first " +
+          REF_PILL_CAP
+        : "Show " + overflow + " more source chips — " +
+          heads.length + " sources in all");
+      more.addEventListener("click", () => {
+        chipsExpanded = !chipsExpanded;
+        paint();
+      });
+      chips.appendChild(more);
+    }
+    return true;
+  };
+  let queued = false;
+  const observer = new MutationObserver(mutations => {
+    if (mutations.every(m => bar.contains(m.target))) return;
+    if (queued) return;
+    queued = true;
+    setTimeout(() => { queued = false; paint(); }, 0);
+  });
+  observer.observe(drawerBody,
+    { childList: true, subtree: true });
+  refSourceBarPaints.push(paint);
+  paint();
+  return bar;
 }
 
 function appendMeaningBlock(parent, opts) {
@@ -16400,6 +17015,21 @@ function appendMeaningBlock(parent, opts) {
     const drawer = makeDrawer(parent, "meaning",
       "Original word — Root & Lexicon",
       ["facts", "strongs", "root", "senses"], "root");
+    /* Reference UX: summary card first, sticky
+       source jump bar under it, source pill chain
+       capped at six — Heavy only, never in a walk;
+       Guided's Root popup stands as it was. */
+    if (refUxOn()) {
+      drawer.appendChild(buildRefSummaryCard({
+        orig: opts.orig, lang: opts.lang,
+        strongs: opts.strongs, meaning: opts.meaning,
+        forms: opts.forms,
+        englishCount: opts.englishCount,
+        englishScope: opts.englishScope
+      }));
+      drawer.appendChild(buildRefSourceBar(drawer));
+      capRefPillChain(drawer, "sources");
+    }
     if (opts.badges) drawer.appendChild(opts.badges);
     if (opts.countLine) drawer.appendChild(opts.countLine);
     if (opts.facts) drawer.appendChild(opts.facts);
@@ -16570,7 +17200,13 @@ function appendDictionaryEntries(drawer, label, forms) {
       if (!hit) return; /* honest miss: no entry, no padding */
       const body = document.createElement("p");
       body.className = "dict-entry";
-      body.textContent = hit.text;
+      const dictFound = [];
+      if (refUxOn()) {
+        body.classList.add("ref-lexicon");
+        appendAbbrevText(body, hit.text, dictFound);
+      } else {
+        body.textContent = hit.text;
+      }
       const note = document.createElement("p");
       note.className = "dict-note";
       note.textContent = "Public domain dictionary entry, dated " +
@@ -16590,7 +17226,9 @@ function appendDictionaryEntries(drawer, label, forms) {
         { freshClosed: true, popup: true,
       forceOpen: !!walk && walk.mode !== "heavy",
       onToggle: lexiconWalkToggle });
-      dictPill.body.append(body, note);
+      dictPill.body.appendChild(body);
+      appendAbbrevHint(dictPill.body, dictFound);
+      dictPill.body.appendChild(note);
     }).catch(() => {
       const p = document.createElement("p");
       p.className = "note";
@@ -17185,10 +17823,27 @@ function heavyBlock(slot, label, text, note, key) {
   const pill = seedPill(slot, key || "heavy-block",
     "\u25cf", label,
     { freshClosed: true, popup: true, forceOpen: !!walk });
-  const body = document.createElement("p");
-  body.className = "heavy-entry";
-  body.textContent = text;
-  pill.body.appendChild(body);
+  if (refUxOn()) {
+    /* Readable lexicon: spaced paragraphs (its own
+       line breaks kept, wording untouched), short
+       forms in plain words at point of use. */
+    const body = document.createElement("div");
+    body.className = "heavy-entry ref-lexicon";
+    const found = [];
+    String(text || "").split(/\n+/).filter(t => t.trim())
+      .forEach(chunk => {
+        const para = document.createElement("p");
+        appendAbbrevText(para, chunk, found);
+        body.appendChild(para);
+      });
+    pill.body.appendChild(body);
+    appendAbbrevHint(pill.body, found);
+  } else {
+    const body = document.createElement("p");
+    body.className = "heavy-entry";
+    body.textContent = text;
+    pill.body.appendChild(body);
+  }
   if (note) {
     const n = document.createElement("p");
     n.className = "heavy-note";
@@ -17252,20 +17907,23 @@ const THAYER_BASE = {
   G5405: ["G5404", "Phoenix, the place in Crete"]
 };
 /* Gesenius verification v146: the checked set —
-   1,133 high-traffic extracts verified against
+   1,395 high-traffic extracts verified against
    BDB (1906), traced Plain sense, and cited
    verses in exact BSB. Corrected subset had
    homograph leads trimmed or Hebrew reference
    numbering aligned to BSB in checking. Any
    H-number not listed keeps the unchecked
    label exactly. */
-const GESENIUS_CHECKED = new Set(("H1 H68 H85 H87 H113 H120 H127 H136 H157 H168 H176 H216 H226 H251 H259 H310 H341 H376 H398 H408 H410 H430 H505 H517 H518 H530 H539 H559 H582 H589 H595 H622 H776 H779 H784 H859 H875 H894 H935 H996 H1004 H1058 H1060 H1062 H1129 H1144 H1245 H1254 H1285 H1293 H1320 H1323 H1353 H1366 H1471 H1571 H1588 H1732 H1768 H1818 H1823 H1870 H1904 H1931 H1961 H1980 H2005 H2009 H2022 H2063 H2077 H2088 H2091 H2142 H2233 H2320 H2332 H2398 H2403 H2416 H2428 H2472 H2568 H2580 H2585 H2719 H2822 H2896 H3027 H3045 H3063 H3068 H3091 H3117 H3130 H3201 H3205 H3220 H3254 H3290 H3318 H3327 H3372 H3381 H3389 H3423 H3427 H3519 H3532 H3541 H3559 H3588 H3605 H3615 H3627 H3651 H3701 H3709 H3808 H3820 H3824 H3899 H3915 H3947 H3966 H3967 H3999 H4057 H4100 H4135 H4150 H4191 H4196 H4264 H4294 H4310 H4325 H4390 H4397 H4421 H4427 H4428 H4438 H4480 H4503 H4616 H4639 H4643 H4672 H4714 H4725 H4872 H4940 H4941 H4994 H5030 H5046 H5088 H5104 H5159 H5175 H5186 H5288 H5307 H5315 H5337 H5375 H5397 H5414 H5439 H5467 H5493 H5551 H5647 H5650 H5674 H5704 H5750 H5769 H5771 H5800 H5828 H5869 H5892 H5927 H5930 H5971 H5973 H5975 H6083 H6086 H6106 H6213 H6215 H6256 H6327 H6440 H6485 H6529 H6547 H6629 H6662 H6663 H6680 H6754 H6942 H6944 H6963 H6965 H7014 H7121 H7126 H7130 H7198 H7200 H7218 H7225 H7227 H7235 H7259 H7272 H7307 H7354 H7451 H7458 H7621 H7626 H7650 H7651 H7704 H7725 H7760 H7901 H7969 H7971 H8010 H8034 H8064 H8085 H8104 H8141 H8147 H8179 H8193 H8198 H8199 H8269 H8283 H8297 H8352 H8354 H8392 H8432 H8451 H8478 H8081 H2691 H929 H7311 H7453 H241 H352 H1540 H5612 H6 H3383 H4687 H7223 H4124 H669 H4430 H2205 H3898 H7462 H7970 H977 H7592 H995 H1755 H2026 H4399 H312 H1984 H1875 H2351 H6607 H2930 H389 H5437 H1368 H5127 H5608 H4194 H8145 H6726 H2451 H6828 H3680 H5048 H5060 H5712 H7230 H7665 H4519 H5265 H8130 H5656 H6605 H758 H2490 H2583 H3644 H7291 H227 H3162 H3196 H5158 H8050 H3225 H3426 H4605 H5178 H5483 H2450 H3678 H6437 H637 H1568 H2076 H4557 H5387 H6153 H8121 H2346 H6435 H6499 H6912 H7604 H7931 H954 H2706 H6908 H3581 H2534 H2677 H5066 H7993 H2803 H6951 H3920 H4054 H6664 H7393 H6471 H3190 H3956 H4467 H8313 H8441 H6918 H6999 H5012 H8210 H269 H3034 H8267 H1115 H5045 H5982 H7676 H3847 H3671 H4481 H6862 H7535 H8083 H8111 H5162 H7992 H3498 H5983 H1157 H1350 H3379 H5922 H8548 H4758 H7323 H3499 H7911 H4592 H6996 H7341 H3282 H5785 H7637 H1481 H8334 H2543 H426 H753 H1197 H2015 H2181 H2889 H2891 H3667 H8057 H256 H1616 H1847 H3754 H5797 H2220 H2734 H5462 H7657 H8549 H5676 H7892 H8045 H3206 H6098 H1817 H2931 H567 H6051 H6924 H6285 H8074 H1167 H3092 H7069 H7350 H1995 H349 H1035 H2145 H3083 H3606 H3809 H6031 H7043 H7133 H4910 H5641 H5826 H1964 H3384 H3778 H4376 H5782 H214 H3289 H7794 H1486 H2603 H3444 H4931 H5061 H6697 H7392 H205 H2114 H7138 H1270 H2470 H3988 H4735 H7161 H8641 H3064 H4720 H5324 H6186 H7023 H2654 H2790 H4217 H5542 H5795 H6041 H730 H1892 H2199 H2781 H3669 H6869 H7998 H499 H631 H990 H2275 H4069 H7205 H7364 H7782 H452 H3844 H5775 H6381 H7673 H7979 H1835 H3684 H4886 H5707 H441 H1077 H5027 H6010 H6921 H8628 H270 H884 H1389 H3603 H4116 H40 H2506 H3802 H6913 H7093 H7378 H7495 H272 H953 H4853 H7611 H1272 H1397 H2505 H2975 H5329 H6743 H3373 H4392 H5262 H74 H4043 H5291 H5341 H6667 H7167 H8552 H1869 H2282 H3335 H3782 H7070 H7919 H34 H319 H681 H1109 H1369 H1730 H6160 H7379 H8248 H1316 H2555 H4782 H5019 H7004 H3001 H3198 H3293 H3878 H5157 H6299 H8163 H347 H477 H609 H734 H1097 H2308 H5193 H5553 H8672 H116 H134 H1841 H3405 H4210 H4437 H6466 H7243 H7368 H8077 H8416 H490 H519 H2232 H2389 H2962 H7521 H7522 H1612 H2372 H4060 H5080 H5999 H6817 H8127 H14 H1706 H3407 H4791 H6172 H6887 H7105 H7442 H2319 H2671 H2977 H4082 H4682 H5560 H5945 H7723 H2763 H2865 H4279 H314 H1234 H1945 H3077 H3526 H5321 H7175 H8597 H1330 H3050 H3119 H3332 H4148 H5381 H7346 H8582 H561 H646 H898 H1347 H1698 H2885 H4948 H5062 H5216 H5234 H5668 H5703 H6453 H6738 H6960 H7114 H7628 H8242 H8504 H3320 H4347 H5038 H5564 H6555 H7706 H1644 H2595 H3046 H3101 H3957 H4609 H4975 H7523 H7617 H7716 H623 H4960 H5545 H6293 H194 H346 H1523 H2549 H2895 H3374 H4784 H5057 H5237 H6967 H657 H959 H1005 H2296 H2461 H2502 H4186 H4818 H5352 H5749 H4080 H3058 H7381 H7703 H5766 H4058 H1104 H2008 H4026 H1800 H7503 H1834 H2167 H7667 H8095 H215 H400 H962 H1101 H1111 H1473 H2029 H2040 H2148 H3245 H3256 H3485 H3871 H4970 H5207 H5355 H6584 H7068 H8438 H271 H1053 H2100 H2723 H2945 H3303 H3490 H3658 H5422 H5631 H6865 H6925 H8144 H8393 H8394 H268 H553 H575 H693 H1364 H1537 H2550 H2740 H2778 H3176 H3515 H3985 H4611 H7264 H8252 H8336 H374 H558 H842 H1280 H1589 H1715 H2717 H5128 H5203 H5857 H5923 H6763 H6833 H56 H926 H1439 H1767 H2219 H2656 H2729 H3470 H4631 H4820 H4899 H5148 H6002 H6950 H8047 H8165 H160 H713 H998 H2132 H2315 H2436 H2764 H2809 H3557 H3637 H4131 H4306 H4393 H4405 H5035 H5739 H6696 H8065 H8123 H8492 H565 H1219 H2620 H2796 H3079 H3556 H3602 H3950 H4013 H4751 H5130 H5511 H6370 H6467 H7141 H7778 H339 H1637 H2932 H3157 H3368 H3665 H3766 H4136 H4159 H4229 H4581 H4603 H4900 H5236 H5254 H5643 H6040 H6231 H6524 H6822 H7186 H7414 H7832 H8398 H8415 H8643 H212 H423 H1653 H2236 H2377 H2574 H3612 H4932 H5116 H5358 H5695 H5705 H6189 H6883 H6966 H7098 H197 H748 H860 H1361 H1530 H1993 H3051 H3409 H3563 H5518 H5678 H5680 H7065 H7107 H8184 H8615 H8668 H1416 H1661 H2244 H2280 H2399 H2623 H2859 H3243 H3830 H3876 H4318 H5941 H6203 H6212 H6241 H6643 H6779 H6884 H7045 H7440 H759 H2600 H2876 H2898 H3233 H3582 H3611 H3715 H3972 H4219 H4283 H4578 H4676 H5592 H5980 H6442 H6486 H6845 H7416 H7622 H8426 H591 H676 H2474 H2563 H2919 H2934 H3123 H3577 H3816 H4327 H5003 H5087 H5090 H5521 H6099 H6459 H7857 H1065 H1322 H1406 H1826 H1926 H2406 H3213 H3316 H3568 H3639 H3978 H5594 H7257 H7493 H8573 H2154 H2266 H2513 H2689 H3088 H3259 H3341 H3442 H3801 H4296 H4513 H5079 H5081 H6224 H6260 H7110 H7151 H1201 H1310 H2498 H3052 H3887 H4487 H4541 H4598 H5074 H5956 H6601 H7399 H7848 H8066 H8251 H8300 H8433 H8577 H1100 H2254 H2449 H2713 H3104 H3394 H4161 H4170 H4546 H5423 H5818 H6341 H7854 H8052 H8518 H1263 H1952 H3021 H3867 H4046 H4888 H5071 H5410 H5774 H5833 H6685 H6923 H7605 H29 H200 H606 H644 H769 H957 H1897 H2340 H2435 H2530 H2672 H2833 H2963 H3489 H4539 H4775 H5006 H5034 H5227 H5699 H6532 H6597 H7270 H7337 H188 H343 H1162 H1319 H1478 H1777 H1840 H1935 H2146 H2347 H2483 H3147 H3518 H3805 H3923 H4350 H4410 H5110 H5137 H5526 H5591 H5688 H5794 H5949 H6672 H7699 H8446 H1215 H1548 H1722 H1832 H2143 H2344 H2371 H2664 H3323 H3595 H4334 H4601 H4744 H6654 H5645 H1497 H1819 H2007 H7562 H1259 H2492 H3836 H6509 H6903 H2942 H3411 H4417 H4604 H5488 H5648 H5867 H6346 H8181 H8659 H2204 H7136 H7967 H183 H191 H2856 H2905 H5787 H6504 H7358 H3708 H5258 H6227 H7701 H8025 H697 H4406 H7326 H7837 H2637 H3547 H4522 H4599").split(" "));
-const GESENIUS_CORRECTED = new Set(("H85 H176 H410 H505 H517 H518 H622 H875 H996 H1254 H1293 H1931 H2005 H2398 H2428 H2568 H2719 H3201 H3254 H3290 H3372 H3389 H3588 H3701 H3709 H3899 H3966 H4057 H4294 H4421 H4639 H4872 H5104 H5186 H5307 H5375 H5647 H5704 H5771 H5828 H5975 H6256 H7014 H7130 H7218 H7651 H7704 H7901 H7969 H8010 H8179 H8199 H8269 H8283 H8352 H8354 H8432 H8478 H1540 H2205 H3898 H4430 H6607 H7223 H7453 H7970 H637 H1115 H2534 H2677 H2803 H3678 H4054 H4605 H6153 H6437 H6605 H6999 H7230 H7665 H8130 H8210 H8313 H1616 H2543 H3092 H3754 H4481 H4910 H5462 H5922 H6098 H7341 H7892 H7911 H4080 H3058 H7381 H7703 H5766 H4058 H1104 H2008 H4026 H1800 H7503 H1834 H2167 H7667 H197 H423 H1111 H1280 H1416 H1530 H1537 H1589 H1653 H1661 H2377 H2399 H2809 H3515 H3876 H4136 H4306 H4393 H4405 H4751 H4900 H5680 H5705 H5941 H6040 H6212 H6231 H6524 H6696 H6865 H6966 H7098 H7141 H7186 H7414 H7832 H6654 H5645 H1497 H1819 H2007 H7562 H1259 H2492 H3836 H6509 H6903 H2942 H3411 H4417 H4604 H5488 H5648 H5867 H6346 H8181 H8659 H2204 H7136 H7967 H183 H191 H2856 H2905 H5787 H6504 H7358 H3708 H5258 H6227 H7701 H8025 H697 H4406 H7326 H7837 H2637 H3547 H4522 H4599").split(" "));
+const GESENIUS_CHECKED = new Set(("H1 H68 H85 H87 H113 H120 H127 H136 H157 H168 H176 H216 H226 H251 H259 H310 H341 H376 H398 H408 H410 H430 H505 H517 H518 H530 H539 H559 H582 H589 H595 H622 H776 H779 H784 H859 H875 H894 H935 H996 H1004 H1058 H1060 H1062 H1129 H1144 H1245 H1254 H1285 H1293 H1320 H1323 H1353 H1366 H1471 H1571 H1588 H1732 H1768 H1818 H1823 H1870 H1904 H1931 H1961 H1980 H2005 H2009 H2022 H2063 H2077 H2088 H2091 H2142 H2233 H2320 H2332 H2398 H2403 H2416 H2428 H2472 H2568 H2580 H2585 H2719 H2822 H2896 H3027 H3045 H3063 H3068 H3091 H3117 H3130 H3201 H3205 H3220 H3254 H3290 H3318 H3327 H3372 H3381 H3389 H3423 H3427 H3519 H3532 H3541 H3559 H3588 H3605 H3615 H3627 H3651 H3701 H3709 H3808 H3820 H3824 H3899 H3915 H3947 H3966 H3967 H3999 H4057 H4100 H4135 H4150 H4191 H4196 H4264 H4294 H4310 H4325 H4390 H4397 H4421 H4427 H4428 H4438 H4480 H4503 H4616 H4639 H4643 H4672 H4714 H4725 H4872 H4940 H4941 H4994 H5030 H5046 H5088 H5104 H5159 H5175 H5186 H5288 H5307 H5315 H5337 H5375 H5397 H5414 H5439 H5467 H5493 H5551 H5647 H5650 H5674 H5704 H5750 H5769 H5771 H5800 H5828 H5869 H5892 H5927 H5930 H5971 H5973 H5975 H6083 H6086 H6106 H6213 H6215 H6256 H6327 H6440 H6485 H6529 H6547 H6629 H6662 H6663 H6680 H6754 H6942 H6944 H6963 H6965 H7014 H7121 H7126 H7130 H7198 H7200 H7218 H7225 H7227 H7235 H7259 H7272 H7307 H7354 H7451 H7458 H7621 H7626 H7650 H7651 H7704 H7725 H7760 H7901 H7969 H7971 H8010 H8034 H8064 H8085 H8104 H8141 H8147 H8179 H8193 H8198 H8199 H8269 H8283 H8297 H8352 H8354 H8392 H8432 H8451 H8478 H8081 H2691 H929 H7311 H7453 H241 H352 H1540 H5612 H6 H3383 H4687 H7223 H4124 H669 H4430 H2205 H3898 H7462 H7970 H977 H7592 H995 H1755 H2026 H4399 H312 H1984 H1875 H2351 H6607 H2930 H389 H5437 H1368 H5127 H5608 H4194 H8145 H6726 H2451 H6828 H3680 H5048 H5060 H5712 H7230 H7665 H4519 H5265 H8130 H5656 H6605 H758 H2490 H2583 H3644 H7291 H227 H3162 H3196 H5158 H8050 H3225 H3426 H4605 H5178 H5483 H2450 H3678 H6437 H637 H1568 H2076 H4557 H5387 H6153 H8121 H2346 H6435 H6499 H6912 H7604 H7931 H954 H2706 H6908 H3581 H2534 H2677 H5066 H7993 H2803 H6951 H3920 H4054 H6664 H7393 H6471 H3190 H3956 H4467 H8313 H8441 H6918 H6999 H5012 H8210 H269 H3034 H8267 H1115 H5045 H5982 H7676 H3847 H3671 H4481 H6862 H7535 H8083 H8111 H5162 H7992 H3498 H5983 H1157 H1350 H3379 H5922 H8548 H4758 H7323 H3499 H7911 H4592 H6996 H7341 H3282 H5785 H7637 H1481 H8334 H2543 H426 H753 H1197 H2015 H2181 H2889 H2891 H3667 H8057 H256 H1616 H1847 H3754 H5797 H2220 H2734 H5462 H7657 H8549 H5676 H7892 H8045 H3206 H6098 H1817 H2931 H567 H6051 H6924 H6285 H8074 H1167 H3092 H7069 H7350 H1995 H349 H1035 H2145 H3083 H3606 H3809 H6031 H7043 H7133 H4910 H5641 H5826 H1964 H3384 H3778 H4376 H5782 H214 H3289 H7794 H1486 H2603 H3444 H4931 H5061 H6697 H7392 H205 H2114 H7138 H1270 H2470 H3988 H4735 H7161 H8641 H3064 H4720 H5324 H6186 H7023 H2654 H2790 H4217 H5542 H5795 H6041 H730 H1892 H2199 H2781 H3669 H6869 H7998 H499 H631 H990 H2275 H4069 H7205 H7364 H7782 H452 H3844 H5775 H6381 H7673 H7979 H1835 H3684 H4886 H5707 H441 H1077 H5027 H6010 H6921 H8628 H270 H884 H1389 H3603 H4116 H40 H2506 H3802 H6913 H7093 H7378 H7495 H272 H953 H4853 H7611 H1272 H1397 H2505 H2975 H5329 H6743 H3373 H4392 H5262 H74 H4043 H5291 H5341 H6667 H7167 H8552 H1869 H2282 H3335 H3782 H7070 H7919 H34 H319 H681 H1109 H1369 H1730 H6160 H7379 H8248 H1316 H2555 H4782 H5019 H7004 H3001 H3198 H3293 H3878 H5157 H6299 H8163 H347 H477 H609 H734 H1097 H2308 H5193 H5553 H8672 H116 H134 H1841 H3405 H4210 H4437 H6466 H7243 H7368 H8077 H8416 H490 H519 H2232 H2389 H2962 H7521 H7522 H1612 H2372 H4060 H5080 H5999 H6817 H8127 H14 H1706 H3407 H4791 H6172 H6887 H7105 H7442 H2319 H2671 H2977 H4082 H4682 H5560 H5945 H7723 H2763 H2865 H4279 H314 H1234 H1945 H3077 H3526 H5321 H7175 H8597 H1330 H3050 H3119 H3332 H4148 H5381 H7346 H8582 H561 H646 H898 H1347 H1698 H2885 H4948 H5062 H5216 H5234 H5668 H5703 H6453 H6738 H6960 H7114 H7628 H8242 H8504 H3320 H4347 H5038 H5564 H6555 H7706 H1644 H2595 H3046 H3101 H3957 H4609 H4975 H7523 H7617 H7716 H623 H4960 H5545 H6293 H194 H346 H1523 H2549 H2895 H3374 H4784 H5057 H5237 H6967 H657 H959 H1005 H2296 H2461 H2502 H4186 H4818 H5352 H5749 H4080 H3058 H7381 H7703 H5766 H4058 H1104 H2008 H4026 H1800 H7503 H1834 H2167 H7667 H8095 H215 H400 H962 H1101 H1111 H1473 H2029 H2040 H2148 H3245 H3256 H3485 H3871 H4970 H5207 H5355 H6584 H7068 H8438 H271 H1053 H2100 H2723 H2945 H3303 H3490 H3658 H5422 H5631 H6865 H6925 H8144 H8393 H8394 H268 H553 H575 H693 H1364 H1537 H2550 H2740 H2778 H3176 H3515 H3985 H4611 H7264 H8252 H8336 H374 H558 H842 H1280 H1589 H1715 H2717 H5128 H5203 H5857 H5923 H6763 H6833 H56 H926 H1439 H1767 H2219 H2656 H2729 H3470 H4631 H4820 H4899 H5148 H6002 H6950 H8047 H8165 H160 H713 H998 H2132 H2315 H2436 H2764 H2809 H3557 H3637 H4131 H4306 H4393 H4405 H5035 H5739 H6696 H8065 H8123 H8492 H565 H1219 H2620 H2796 H3079 H3556 H3602 H3950 H4013 H4751 H5130 H5511 H6370 H6467 H7141 H7778 H339 H1637 H2932 H3157 H3368 H3665 H3766 H4136 H4159 H4229 H4581 H4603 H4900 H5236 H5254 H5643 H6040 H6231 H6524 H6822 H7186 H7414 H7832 H8398 H8415 H8643 H212 H423 H1653 H2236 H2377 H2574 H3612 H4932 H5116 H5358 H5695 H5705 H6189 H6883 H6966 H7098 H197 H748 H860 H1361 H1530 H1993 H3051 H3409 H3563 H5518 H5678 H5680 H7065 H7107 H8184 H8615 H8668 H1416 H1661 H2244 H2280 H2399 H2623 H2859 H3243 H3830 H3876 H4318 H5941 H6203 H6212 H6241 H6643 H6779 H6884 H7045 H7440 H759 H2600 H2876 H2898 H3233 H3582 H3611 H3715 H3972 H4219 H4283 H4578 H4676 H5592 H5980 H6442 H6486 H6845 H7416 H7622 H8426 H591 H676 H2474 H2563 H2919 H2934 H3123 H3577 H3816 H4327 H5003 H5087 H5090 H5521 H6099 H6459 H7857 H1065 H1322 H1406 H1826 H1926 H2406 H3213 H3316 H3568 H3639 H3978 H5594 H7257 H7493 H8573 H2154 H2266 H2513 H2689 H3088 H3259 H3341 H3442 H3801 H4296 H4513 H5079 H5081 H6224 H6260 H7110 H7151 H1201 H1310 H2498 H3052 H3887 H4487 H4541 H4598 H5074 H5956 H6601 H7399 H7848 H8066 H8251 H8300 H8433 H8577 H1100 H2254 H2449 H2713 H3104 H3394 H4161 H4170 H4546 H5423 H5818 H6341 H7854 H8052 H8518 H1263 H1952 H3021 H3867 H4046 H4888 H5071 H5410 H5774 H5833 H6685 H6923 H7605 H29 H200 H606 H644 H769 H957 H1897 H2340 H2435 H2530 H2672 H2833 H2963 H3489 H4539 H4775 H5006 H5034 H5227 H5699 H6532 H6597 H7270 H7337 H188 H343 H1162 H1319 H1478 H1777 H1840 H1935 H2146 H2347 H2483 H3147 H3518 H3805 H3923 H4350 H4410 H5110 H5137 H5526 H5591 H5688 H5794 H5949 H6672 H7699 H8446 H1215 H1548 H1722 H1832 H2143 H2344 H2371 H2664 H3323 H3595 H4334 H4601 H4744 H6654 H5645 H1497 H1819 H2007 H7562 H1259 H2492 H3836 H6509 H6903 H2942 H3411 H4417 H4604 H5488 H5648 H5867 H6346 H8181 H8659 H2204 H7136 H7967 H183 H191 H2856 H2905 H5787 H6504 H7358 H3708 H5258 H6227 H7701 H8025 H697 H4406 H7326 H7837 H2637 H3547 H4522 H4599 H4805 H5065 H5850 H6223 H6456 H6810 H7614 H7810 H7845 H7941 H8486 H8537 H8543 H348 H665 H1124 H1438 H1639 H1881 H1932 H1969 H2094 H2195 H2658 H2964 H3584 H3863 H3996 H4138 H4289 H4353 H4496 H4591 H4929 H5275 H5310 H5347 H5619 H5633 H5830 H5974 H6138 H6148 H6297 H6581 H6721 H6793 H6974 H7050 H7281 H7418 H7568 H8172 H8254 H8342 H8462 H8581 H385 H857 H1300 H1400 H2216 H2226 H2486 H2532 H2552 H2682 H3617 H3828 H3895 H3971 H4549 H5251 H5413 H5428 H5475 H5503 H5516 H5804 H6541 H6684 H6818 H6957 H7231 H7342 H7686 H7737 H7806 H7817 H8056 H8551 H457 H1237 H1265 H1779 H2186 H2363 H2423 H2860 H3059 H3100 H3238 H4120 H4185 H4268 H4733 H5662 H5768 H5944 H5953 H6105 H6184 H6279 H6491 H6523 H7019 H7080 H7457 H7488 H7580 H7620 H7682 H7878 H7950 H7991 H8403 H8414 H8457 H199 H650 H1247 H1346 H1387 H1576 H1709 H2006 H2206 H2710 H2974 H3124 H3247 H3308 H3811 H3852 H3905 H3974 H4201 H4209 H4339 H4634 H4945 H5051 H5344 H5362 H5595 H6017 H6249 H6556 H6578 H6612 H6718 H7429 H7455 H7533 H7579 H7684 H7785 H7872 H8482 H403 H1052 H1305 H2201 H2224 H2441 H2674 H2986 H3537 H3932 H4324 H4583 H4608 H4726 H4731 H4801 H5036 H5197 H5523 H5929 H6018 H6679 H6757 H6946 H7015 H7084 H7588 H8088 H8505 H8656 H178 H249 H288 H309 H367 H383 H887 H1107 H1363 H1864 H1968 H2374 H2420 H2638 H2670 H2789 H2821 H3060 H3366 H3607 H3724 H3759 H3807 H4127 H4305 H4349 H4475 H4526 H4869 H4885 H4979 H5068 H5135 H5141 H5210 H5359 H5637 H5753 H5844 H5889 H6013 H6087 H6091 H6755 H6772 H6937 H7036 H7086 H7402 H7430 H7431 H7494 H7549 H7799 H7916 H8135 H8217 H8401 H8596 H247 H535 H576 H858").split(" "));
+const GESENIUS_CORRECTED = new Set(("H85 H176 H410 H505 H517 H518 H622 H875 H996 H1254 H1293 H1931 H2005 H2398 H2428 H2568 H2719 H3201 H3254 H3290 H3372 H3389 H3588 H3701 H3709 H3899 H3966 H4057 H4294 H4421 H4639 H4872 H5104 H5186 H5307 H5375 H5647 H5704 H5771 H5828 H5975 H6256 H7014 H7130 H7218 H7651 H7704 H7901 H7969 H8010 H8179 H8199 H8269 H8283 H8352 H8354 H8432 H8478 H1540 H2205 H3898 H4430 H6607 H7223 H7453 H7970 H637 H1115 H2534 H2677 H2803 H3678 H4054 H4605 H6153 H6437 H6605 H6999 H7230 H7665 H8130 H8210 H8313 H1616 H2543 H3092 H3754 H4481 H4910 H5462 H5922 H6098 H7341 H7892 H7911 H4080 H3058 H7381 H7703 H5766 H4058 H1104 H2008 H4026 H1800 H7503 H1834 H2167 H7667 H197 H423 H1111 H1280 H1416 H1530 H1537 H1589 H1653 H1661 H2377 H2399 H2809 H3515 H3876 H4136 H4306 H4393 H4405 H4751 H4900 H5680 H5705 H5941 H6040 H6212 H6231 H6524 H6696 H6865 H6966 H7098 H7141 H7186 H7414 H7832 H6654 H5645 H1497 H1819 H2007 H7562 H1259 H2492 H3836 H6509 H6903 H2942 H3411 H4417 H4604 H5488 H5648 H5867 H6346 H8181 H8659 H2204 H7136 H7967 H183 H191 H2856 H2905 H5787 H6504 H7358 H3708 H5258 H6227 H7701 H8025 H697 H4406 H7326 H7837 H2637 H3547 H4522 H4599 H7845 H1932 H2094 H6793 H6974 H8254 H1300 H2226 H3828 H6491 H7457 H199 H650 H2006 H2974 H6578 H6612 H7429 H7872 H4324 H5523 H5929 H6946 H1363 H2638 H2670 H5844 H6087 H8217").split(" "));
 function appendHeavyLexicon(drawer, label, forms, strongs, origin) {
   if (diveMode !== "heavy") return;
   const slot = document.createElement("div");
   slot.className = "heavy-slot";
   drawer.appendChild(slot);
+  if (refUxOn() && els.lemmaBody && drawer === els.lemmaBody) {
+    capRefPillChain(slot, "sources");
+  }
   /* Fine tune v73: most-used first, by reservation —
      lexicon (Gesenius/Thayer), then ISBE, then ancient
      context — whatever order the shards arrive in. */
@@ -17363,15 +18021,23 @@ function appendHeavyLexicon(drawer, label, forms, strongs, origin) {
                 "). The form is treated inside the " +
                 "article below, under " + base[0] + ".";
               const body = document.createElement("p");
-              body.className = "heavy-entry";
-              body.textContent = bdata[base[0]];
+              body.className = "heavy-entry ref-lexicon";
+              const thayerFound = [];
+              if (refUxOn()) {
+                appendAbbrevText(body, bdata[base[0]],
+                  thayerFound);
+              } else {
+                body.textContent = bdata[base[0]];
+              }
               const note = document.createElement("p");
               note.className = "heavy-note";
               note.textContent = "Public domain dictionary, " +
                 "full article — dated scholarship; " +
                 "context picks the sense in each verse. " +
                 "Background, not Scripture.";
-              pill.body.append(lead, body, note);
+              pill.body.append(lead, body);
+              appendAbbrevHint(pill.body, thayerFound);
+              pill.body.appendChild(note);
             })
             .catch(() => absenceRow(lexSlot,
               "Thayer's Greek Lexicon (1889) has no " +
@@ -17427,9 +18093,15 @@ function appendHeavyLexicon(drawer, label, forms, strongs, origin) {
         "ISBE (1915) \u2014 \u201c" + k + "\u201d, opening, dated scholarship",
         { freshClosed: true, popup: true, forceOpen: !!walk });
       const body = document.createElement("p");
-      body.className = "heavy-entry";
-      body.textContent = data[k];
+      body.className = "heavy-entry ref-lexicon";
+      const isbeFound = [];
+      if (refUxOn()) {
+        appendAbbrevText(body, data[k], isbeFound);
+      } else {
+        body.textContent = data[k];
+      }
       pill.body.appendChild(body);
+      appendAbbrevHint(pill.body, isbeFound);
       const seeMatch = String(data[k]).trim()
         .match(/^See ([^.]+)\.?$/);
       if (seeMatch) {
@@ -17453,9 +18125,16 @@ function appendHeavyLexicon(drawer, label, forms, strongs, origin) {
             line.textContent = "ISBE sends this entry to \u201c" +
               hitKey + "\u201d; its opening stands below.";
             const followed = document.createElement("p");
-            followed.className = "heavy-entry";
-            followed.textContent = data[hitKey];
+            followed.className = "heavy-entry ref-lexicon";
+            const followedFound = [];
+            if (refUxOn()) {
+              appendAbbrevText(followed, data[hitKey],
+                followedFound);
+            } else {
+              followed.textContent = data[hitKey];
+            }
             pill.body.append(line, followed);
+            appendAbbrevHint(pill.body, followedFound);
           } else if (plain === k) {
             line.className = "heavy-note";
             line.textContent = "ISBE's cross-reference " +
@@ -18069,10 +18748,18 @@ function appendSenses(parent, numbers, opts) {
       body.className = opts.inlineSenses
         ? "senses-body" : "fold-body senses-body";
       const list = document.createElement("ol");
-      list.className = "senses-list";
+      list.className = "senses-list" +
+        (refUxOn() ? " ref-senses-list" : "");
+      if (refUxOn()) body.classList.add("ref-senses-body");
+      const senseFound = [];
       const addBullet = b => {
         const li = document.createElement("li");
-        li.textContent = expandSenseShorthand(b);
+        if (refUxOn()) {
+          appendAbbrevText(li, expandSenseShorthand(b),
+            senseFound);
+        } else {
+          li.textContent = expandSenseShorthand(b);
+        }
         list.appendChild(li);
       };
       /* Seed explainers v102 scroll cut: Light shows
@@ -18091,6 +18778,7 @@ function appendSenses(parent, numbers, opts) {
           }, "chip more-senses");
         body.appendChild(moreBtn);
       }
+      appendAbbrevHint(body, senseFound);
       const note = document.createElement("p");
       note.className = "note senses-note";
       note.textContent = "Distinct senses shortened from the full " +
@@ -18721,6 +19409,8 @@ function renderEntry(e) {
   appendMeaningBlock(meaningBlock, {
     sheet: true, glanceHost: glance,
     label: e.label, origin: studyOrigin,
+    orig: e.orig, lang: e.lang,
+    englishCount: e.count, englishScope: scopeName,
     meaning: e.meaning, forms: e.forms, strongs: e.strongs,
     /* Heavy: badges + count basis stand visible above
        the drawers instead of inside Root & Lexicon */
@@ -18895,7 +19585,13 @@ function appendUntracedDictionary(parent, word) {
       if (!srcSlot.isConnected) return;
       const body = document.createElement("p");
       body.className = "dict-entry";
-      body.textContent = hit.text;
+      const dictFound = [];
+      if (refUxOn()) {
+        body.classList.add("ref-lexicon");
+        appendAbbrevText(body, hit.text, dictFound);
+      } else {
+        body.textContent = hit.text;
+      }
       const note = document.createElement("p");
       note.className = "dict-note";
       note.textContent = "Public domain dictionary entry, dated " +
@@ -18908,7 +19604,9 @@ function appendUntracedDictionary(parent, word) {
           ? " — second voice" : "") +
           " — \u201c" + hit.key + "\u201d, full entry",
         { freshClosed: true, popup: true });
-      dictPill.body.append(body, note);
+      dictPill.body.appendChild(body);
+      appendAbbrevHint(dictPill.body, dictFound);
+      dictPill.body.appendChild(note);
     }).catch(() => {
       if (!srcSlot.isConnected) return;
       const p = document.createElement("p");
@@ -19729,11 +20427,23 @@ function seeAllPills(numbers, hint, returnLabel, returnAction) {
   return row;
 }
 function lemmaEntryHint(num, hint) {
-  if (hint && (hint.orig || hint.meaning)) return hint;
   const found = Object.values(byId).find(e =>
     parseStrongsNumbers(e.strongs).includes(num));
-  if (found) return { orig: found.orig, meaning: found.meaning, label: found.label };
-  return hint || {};
+  if (!found) return hint || {};
+  const scopeName = found.scope === "Genesis" ? "Genesis"
+    : found.scope === "OT" ? "the Old Testament"
+    : "the New Testament";
+  const merged = Object.assign({
+    orig: found.orig, meaning: found.meaning,
+    label: found.label, count: found.count,
+    forms: found.forms, scopeName, lang: found.lang
+  }, hint || {});
+  if (found.orig && merged.orig &&
+      !splitOrig(merged.orig).translit &&
+      splitOrig(found.orig).translit) {
+    merged.orig = found.orig;
+  }
+  return merged;
 }
 let lemmaState = null; /* {num, returnLabel, returnAction} */
 function openLemma(num, opts) {
@@ -19904,7 +20614,7 @@ function renderLemma(num, entry, hint) {
       "so they are left out, never guessed.";
     facts.appendChild(excluded);
   }
-  if (diveMode === "heavy") {
+  if (diveMode === "heavy" && !refUxOn()) {
     /* Reference lemma upgrades v261 (Heavy only;
        Kid cannot open the lemma view and Guided
        stays exactly as it was). Top-three books by
@@ -19967,6 +20677,32 @@ function renderLemma(num, entry, hint) {
       returnAction: stateAtRender ? stateAtRender.returnAction : undefined
     })
   });
+  if (refUxOn()) {
+    /* Reference UX summary card: same card as the
+       Root popup, lemma stats already in hand. */
+    body.appendChild(buildRefSummaryCard({
+      orig: hint.orig || entry.o,
+      lang: hebrew ? "hebrew" : "greek",
+      strongs: num,
+      plainText: hint.meaning
+        ? plainSenseText(hint.meaning, hint.forms, num)
+        : spread.length
+          ? "This word is most often glossed \u201c" +
+            spread[0][0] + "\u201d by STEPBible (" +
+            spread[0][1].toLocaleString("en-US") + " of " +
+            occRefs.length.toLocaleString("en-US") +
+            " occurrences)."
+          : "",
+      forms: hint.forms,
+      englishCount: typeof hint.count === "number"
+        ? hint.count : undefined,
+      englishScope: hint.scopeName,
+      lemmaStats: {
+        occ: occRefs.length, verses: verses.length,
+        topBooks: refTopBooks(occRefs)
+      }
+    }));
+  }
   body.appendChild(meaningBlock);
   /* Gloss spread as a horizontal pill row (v33):
      counts on each pill, row scrolls sideways.
@@ -20113,12 +20849,85 @@ function renderLemma(num, entry, hint) {
   /* Reference filter pills: All + every gloss with its
      occurrence count, selected pill marked in words
      and shape (aria-pressed + underline), never
-     color alone. */
+     color alone. Reference UX: the chain caps at
+     six pills with a "+N more" expander, and an
+     active filter stands in a banner naming the
+     gloss, the count shown, and a Clear pill. A
+     Heavy walk keeps the v261 chain exact. */
   let activeGloss = null;
+  let glossExpanded = false;
   const filterStatus = document.createElement("p");
   filterStatus.className = "note lemma-filter-status";
   filterStatus.setAttribute("role", "status");
   spreadBox.appendChild(filterStatus);
+  let filterBanner = null;
+  let filterBannerText = null;
+  if (refUxOn()) {
+    appendMicroTip(spreadLabel,
+      "How the gloss filter pills work",
+      "Translation breakdown: each pill is one of " +
+      "STEPBible's English glosses for this word, " +
+      "with its occurrence count — not a claim " +
+      "about the BSB's chosen word in each verse. " +
+      "Tap a gloss to show only its verses; the " +
+      "banner names the active filter and its " +
+      "count, and Clear filter brings every verse " +
+      "back. Six pills show first; “+N more " +
+      "glosses” reveals the rest.",
+      "ref-gloss-filter");
+    filterBanner = document.createElement("div");
+    filterBanner.className = "ref-filter-banner hidden";
+    filterBannerText = document.createElement("span");
+    filterBannerText.className = "ref-filter-banner-text";
+    const clearBtn = document.createElement("button");
+    clearBtn.type = "button";
+    clearBtn.className = "pill ref-filter-clear";
+    clearBtn.textContent = "Clear filter ✕";
+    clearBtn.setAttribute("aria-label",
+      "Clear the gloss filter and show every verse");
+    clearBtn.addEventListener("click", () => {
+      activeGloss = null;
+      paintFilter();
+    });
+    filterBanner.append(filterBannerText, clearBtn);
+    appendMicroTip(filterBanner,
+      "What this filter banner means",
+      "A gloss filter is on: the verse list below " +
+      "shows only verses STEPBible glosses with " +
+      "the named gloss, and the banner counts them " +
+      "against every verse for this word. Clear " +
+      "filter restores the full list. The gloss is " +
+      "STEPBible's English, labeled as such — the " +
+      "BSB may choose a different word in a verse.",
+      "ref-filter-banner");
+    spreadBox.appendChild(filterBanner);
+  }
+  const glossPills = [];
+  let glossMoreBtn = null;
+  const paintGlossCap = () => {
+    if (!refUxOn() || !glossMoreBtn) return;
+    let hidden = 0;
+    glossPills.forEach((pill, i) => {
+      const isActive = (pill.dataset.gloss || null) ===
+        activeGloss && activeGloss !== null;
+      const hide = !glossExpanded &&
+        i >= REF_PILL_CAP && !isActive;
+      pill.classList.toggle("ref-pill-capped", hide);
+      if (hide) hidden++;
+    });
+    glossMoreBtn.classList.toggle("hidden",
+      hidden === 0 && !glossExpanded);
+    glossMoreBtn.textContent = glossExpanded
+      ? "Show fewer glosses"
+      : "+" + hidden + " more glosses";
+    glossMoreBtn.setAttribute("aria-expanded",
+      glossExpanded ? "true" : "false");
+    glossMoreBtn.setAttribute("aria-label", glossExpanded
+      ? "Show fewer gloss pills — back to the first " +
+        REF_PILL_CAP
+      : "Show " + hidden + " more gloss pills — " +
+        glossPills.length + " pills in all");
+  };
   const paintFilter = () => {
     spreadRow.querySelectorAll(".lemma-filter-pill")
       .forEach(pill => {
@@ -20134,8 +20943,22 @@ function renderLemma(num, entry, hint) {
         (verses.length === 1 ? " verse." : " verses.")
       : "Showing " + shown.length.toLocaleString("en-US") +
         (shown.length === 1 ? " verse" : " verses") +
-        " glossed \\u201c" + activeGloss + "\\u201d of " +
+        " glossed \u201c" + activeGloss + "\u201d of " +
         verses.length.toLocaleString("en-US") + ".";
+    if (filterBanner) {
+      filterBanner.classList.toggle("hidden",
+        activeGloss === null);
+      if (activeGloss !== null) {
+        filterBannerText.textContent =
+          "Filter on: gloss \u201c" + activeGloss +
+          "\u201d — showing " +
+          shown.length.toLocaleString("en-US") +
+          (shown.length === 1 ? " verse" : " verses") +
+          " of " + verses.length.toLocaleString("en-US") +
+          ".";
+      }
+    }
+    paintGlossCap();
     renderVerseList(shown);
   };
   const addFilterPill = (gloss, n) => {
@@ -20153,9 +20976,20 @@ function renderLemma(num, entry, hint) {
       paintFilter();
     });
     spreadRow.appendChild(pill);
+    glossPills.push(pill);
   };
   addFilterPill(null, occRefs.length);
   spread.forEach(([g, n]) => addFilterPill(g, n));
+  if (refUxOn() && glossPills.length > REF_PILL_CAP) {
+    glossMoreBtn = document.createElement("button");
+    glossMoreBtn.type = "button";
+    glossMoreBtn.className = "pill ref-pill-more";
+    glossMoreBtn.addEventListener("click", () => {
+      glossExpanded = !glossExpanded;
+      paintGlossCap();
+    });
+    spreadRow.appendChild(glossMoreBtn);
+  }
   paintFilter();
 }
 
@@ -23397,7 +24231,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v261";
+const OFFLINE_CACHE = "radar-reference-completion-v262";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
