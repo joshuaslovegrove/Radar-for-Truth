@@ -5089,7 +5089,8 @@ window.RADAR_LEXICON_NT = [
   "kind": "keyword",
   "forms": [
    "fear",
-   "reverence"
+   "reverence",
+   "fears"
   ],
   "orig": "phobos φόβος",
   "strongs": "G5401",
@@ -5102,19 +5103,19 @@ window.RADAR_LEXICON_NT = [
    "root-g3173",
    "root-g3588"
   ],
-  "count": 73,
+  "count": 75,
   "first": [
    39,
    10,
    28
   ],
-  "refs": "39.10.28 39.14.26 39.28.4 39.28.8 40.4.41 40.5.33 40.16.8 41.1.12 41.1.50 41.1.74 41.8.37 41.12.5 41.18.4 41.21.26 41.23.40 42.7.13 42.20.19 43.5.11 43.9.31 43.10.35 43.19.17 44.8.15 46.5.11 46.7.15 47.2.12 48.5.21 49.2.12 51.3.5 57.2.15 57.11.7 59.1.17 59.3.6 64.1.23 65.11.11 65.15.4 65.19.5",
-  "refsSampled": true,
+  "refs": "39.10.28 39.28.4 40.4.41 40.16.8 41.1.50 41.8.37 41.18.4 41.23.40 42.7.13 42.12.42 42.20.19 43.5.11 43.7.32 43.10.4 43.13.16 43.19.17 44.8.15 45.16.10 46.7.1 46.7.15 47.2.2 47.4.11 48.6.5 49.2.12 51.3.5 54.1.7 57.5.7 57.11.7 57.12.28 59.2.17 59.3.14 64.1.23 65.11.11 65.14.7 65.18.10 65.19.5",
   "firstAlign": [
    39,
    14,
    26
-  ]
+  ],
+  "refsSampled": true
  },
  {
   "id": "root-g4352",
@@ -42404,7 +42405,8 @@ window.RADAR_LEXICON_NT = [
   "label": "quarrels",
   "kind": "keyword",
   "forms": [
-   "quarrels"
+   "quarrels",
+   "conflicts"
   ],
   "orig": "mache μάχη",
   "strongs": "G3163",
@@ -42412,13 +42414,13 @@ window.RADAR_LEXICON_NT = [
   "certainty": "standard",
   "share": 100,
   "related": [],
-  "count": 3,
+  "count": 5,
   "first": [
    45,
    1,
    11
   ],
-  "refs": "45.1.11 55.3.9 58.4.1",
+  "refs": "45.1.11 46.7.5 55.3.9 58.4.1",
   "firstAlign": [
    55,
    3,
@@ -55707,5 +55709,2063 @@ window.RADAR_LEXICON_NT = [
    8
   ],
   "refs": "65.20.8"
+ },
+ {
+  "id": "name-tamar-nt",
+  "label": "Tamar",
+  "kind": "name",
+  "forms": [
+   "Tamar"
+  ],
+  "orig": "Thámar Θάμαρ",
+  "strongs": "G2283",
+  "meaning": "Thamar (i.e. Tamar), an Israelitess.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   39,
+   1,
+   3
+  ],
+  "refs": "39.1.3"
+ },
+ {
+  "id": "name-ruth-nt",
+  "label": "Ruth",
+  "kind": "name",
+  "forms": [
+   "Ruth"
+  ],
+  "orig": "Rhoúth Ῥούθ",
+  "strongs": "G4503",
+  "meaning": "Ruth, a Moabitess.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   39,
+   1,
+   5
+  ],
+  "refs": "39.1.5"
+ },
+ {
+  "id": "name-uriah-nt",
+  "label": "Uriah",
+  "kind": "name",
+  "forms": [
+   "Uriah"
+  ],
+  "orig": "Ourías Οὐρίας",
+  "strongs": "G3774",
+  "meaning": "Urias (i.e. Urijah), a Hittite.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   39,
+   1,
+   6
+  ],
+  "refs": "39.1.6"
+ },
+ {
+  "id": "name-immanuel",
+  "label": "Immanuel",
+  "kind": "name",
+  "forms": [
+   "Immanuel"
+  ],
+  "orig": "Emmanouḗl Ἐμμανουήλ",
+  "strongs": "G1694",
+  "meaning": "God with us; Emmanuel, a name of Christ.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   39,
+   1,
+   23
+  ],
+  "refs": "39.1.23"
+ },
+ {
+  "id": "name-gadarenes",
+  "label": "Gadarenes",
+  "kind": "name",
+  "forms": [
+   "Gadarenes"
+  ],
+  "orig": "Gadarēnós Γαδαρηνός",
+  "strongs": "G1046",
+  "meaning": "a Gadarene or inhabitant of Gadara.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   39,
+   8,
+   28
+  ],
+  "refs": "39.8.28"
+ },
+ {
+  "id": "name-canaanite",
+  "label": "Canaanite",
+  "kind": "name",
+  "forms": [
+   "Canaanite"
+  ],
+  "orig": "Chanaanaîos Χανααναῖος",
+  "strongs": "G5478",
+  "meaning": "a Chanaanæan (i.e. Kenaanite), or native of gentile Palestine.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   39,
+   15,
+   22
+  ],
+  "refs": "39.15.22"
+ },
+ {
+  "id": "name-magadan",
+  "label": "Magadan",
+  "kind": "name",
+  "forms": [
+   "Magadan"
+  ],
+  "orig": "Magdalá Μαγδαλά",
+  "strongs": "G3093",
+  "meaning": "the tower; Magdala (i.e. Migdala), a place in Palestine.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   39,
+   15,
+   39
+  ],
+  "refs": "39.15.39"
+ },
+ {
+  "id": "name-boanerges",
+  "label": "Boanerges",
+  "kind": "name",
+  "forms": [
+   "Boanerges"
+  ],
+  "orig": "Boanergés Βοανεργές",
+  "strongs": "G993",
+  "meaning": "sons of commotion; Boanerges, an epithet of two of the apostles.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   40,
+   3,
+   17
+  ],
+  "refs": "40.3.17"
+ },
+ {
+  "id": "name-talitha",
+  "label": "Talitha",
+  "kind": "name",
+  "forms": [
+   "Talitha"
+  ],
+  "orig": "talithá ταλιθά",
+  "strongs": "G5008",
+  "meaning": "the fresh, i.e. young girl; talitha (O maiden).",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   40,
+   5,
+   41
+  ],
+  "refs": "40.5.41"
+ },
+ {
+  "id": "name-syrophoenician",
+  "label": "Syrophoenician",
+  "kind": "name",
+  "forms": [
+   "Syrophoenician"
+  ],
+  "orig": "Syrophoínissa Συροφοίνισσα",
+  "strongs": "G4949",
+  "meaning": "a Syro-phœnician woman, i.e. a female native of Phœnicia in Syria.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   40,
+   7,
+   26
+  ],
+  "refs": "40.7.26"
+ },
+ {
+  "id": "name-ephphatha",
+  "label": "Ephphatha",
+  "kind": "name",
+  "forms": [
+   "Ephphatha"
+  ],
+  "orig": "ephphathá ἐφφαθά",
+  "strongs": "G2188",
+  "meaning": "be opened!.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   40,
+   7,
+   34
+  ],
+  "refs": "40.7.34"
+ },
+ {
+  "id": "name-dalmanutha",
+  "label": "Dalmanutha",
+  "kind": "name",
+  "forms": [
+   "Dalmanutha"
+  ],
+  "orig": "Dalmanouthá Δαλμανουθά",
+  "strongs": "G1148",
+  "meaning": "Dalmanutha, a place in Palestine.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   40,
+   8,
+   10
+  ],
+  "refs": "40.8.10"
+ },
+ {
+  "id": "root-aha-nt",
+  "label": "aha",
+  "kind": "keyword",
+  "forms": [
+   "aha"
+  ],
+  "orig": "ouá οὐά",
+  "strongs": "G3758",
+  "meaning": "\"ah\".",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   40,
+   15,
+   29
+  ],
+  "refs": "40.15.29"
+ },
+ {
+  "id": "name-quirinius",
+  "label": "Quirinius",
+  "kind": "name",
+  "forms": [
+   "Quirinius"
+  ],
+  "orig": "Kyrḗnios Κυρήνιος",
+  "strongs": "G2958",
+  "meaning": "Cyrenius (i.e. Quirinus), a Roman.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   41,
+   2,
+   2
+  ],
+  "refs": "41.2.2"
+ },
+ {
+  "id": "name-phanuel",
+  "label": "Phanuel",
+  "kind": "name",
+  "forms": [
+   "Phanuel"
+  ],
+  "orig": "Phanouḗl Φανουήλ",
+  "strongs": "G5323",
+  "meaning": "Phanuel (i.e. Penuel), an Israelite.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   41,
+   2,
+   36
+  ],
+  "refs": "41.2.36"
+ },
+ {
+  "id": "name-ituraea",
+  "label": "Ituraea",
+  "kind": "name",
+  "forms": [
+   "Ituraea"
+  ],
+  "orig": "Itouraḯa Ἰτουραΐα",
+  "strongs": "G2484",
+  "meaning": "Ituræa (i.e. Jetur), a region of Palestine.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   41,
+   3,
+   1
+  ],
+  "refs": "41.3.1"
+ },
+ {
+  "id": "name-trachonitis",
+  "label": "Trachonitis",
+  "kind": "name",
+  "forms": [
+   "Trachonitis"
+  ],
+  "orig": "Trachōnîtis Τραχωνῖτις",
+  "strongs": "G5139",
+  "meaning": "rough district; Trachonitis, a region of Syria.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   41,
+   3,
+   1
+  ],
+  "refs": "41.3.1"
+ },
+ {
+  "id": "name-josech",
+  "label": "Josech",
+  "kind": "name",
+  "forms": [
+   "Josech"
+  ],
+  "orig": "Ἰωσήχ",
+  "strongs": "G6044",
+  "meaning": "Josech, named in Luke's genealogy of Jesus. No Strong's entry; STEPBible extended number.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   41,
+   3,
+   26
+  ],
+  "refs": "41.3.26"
+ },
+ {
+  "id": "name-joda",
+  "label": "Joda",
+  "kind": "name",
+  "forms": [
+   "Joda"
+  ],
+  "orig": "Ἰωδά",
+  "strongs": "G6043",
+  "meaning": "Joda, named in Luke's genealogy of Jesus. No Strong's entry; STEPBible extended number.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   41,
+   3,
+   26
+  ],
+  "refs": "41.3.26"
+ },
+ {
+  "id": "name-admin",
+  "label": "Admin",
+  "kind": "name",
+  "forms": [
+   "Admin"
+  ],
+  "orig": "Ἀδμίν",
+  "strongs": "G6002",
+  "meaning": "Admin, named in Luke's genealogy of Jesus. No Strong's entry; STEPBible extended number.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   41,
+   3,
+   33
+  ],
+  "refs": "41.3.33"
+ },
+ {
+  "id": "name-arni",
+  "label": "Arni",
+  "kind": "name",
+  "forms": [
+   "Arni"
+  ],
+  "orig": "Ἀρνὶ",
+  "strongs": "G6095",
+  "meaning": "Arni, named in Luke's genealogy of Jesus. No Strong's entry; STEPBible extended number.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   41,
+   3,
+   33
+  ],
+  "refs": "41.3.33"
+ },
+ {
+  "id": "name-syrian",
+  "label": "Syrian",
+  "kind": "name",
+  "forms": [
+   "Syrian"
+  ],
+  "orig": "Sýros Σύρος",
+  "strongs": "G4948",
+  "meaning": "a Syran (i.e. probably Tyrian), a native of Syria.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   41,
+   4,
+   27
+  ],
+  "refs": "41.4.27"
+ },
+ {
+  "id": "root-ha",
+  "label": "ha",
+  "kind": "keyword",
+  "forms": [
+   "ha"
+  ],
+  "orig": "éa ἔα",
+  "strongs": "G1436",
+  "meaning": "properly, let it be, i.e. (as interjection) aha!.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   41,
+   4,
+   34
+  ],
+  "refs": "41.4.34"
+ },
+ {
+  "id": "name-nain",
+  "label": "Nain",
+  "kind": "name",
+  "forms": [
+   "Nain"
+  ],
+  "orig": "Naḯn Ναΐν",
+  "strongs": "G3484",
+  "meaning": "Nain, a place in Palestine.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   41,
+   7,
+   11
+  ],
+  "refs": "41.7.11"
+ },
+ {
+  "id": "name-emmaus",
+  "label": "Emmaus",
+  "kind": "name",
+  "forms": [
+   "Emmaus"
+  ],
+  "orig": "Emmaoús Ἐμμαούς",
+  "strongs": "G1695",
+  "meaning": "Emmaus, a place in Palestine.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   41,
+   24,
+   13
+  ],
+  "refs": "41.24.13"
+ },
+ {
+  "id": "name-salim",
+  "label": "Salim",
+  "kind": "name",
+  "forms": [
+   "Salim"
+  ],
+  "orig": "Saleím Σαλείμ",
+  "strongs": "G4530",
+  "meaning": "Salim, a place in Palestine.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   42,
+   3,
+   23
+  ],
+  "refs": "42.3.23"
+ },
+ {
+  "id": "name-sychar",
+  "label": "Sychar",
+  "kind": "name",
+  "forms": [
+   "Sychar"
+  ],
+  "orig": "Sychár Συχάρ",
+  "strongs": "G4965",
+  "meaning": "Sychar (i.e. Shekar), a place in Palestine.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   42,
+   4,
+   5
+  ],
+  "refs": "42.4.5"
+ },
+ {
+  "id": "name-malchus",
+  "label": "Malchus",
+  "kind": "name",
+  "forms": [
+   "Malchus"
+  ],
+  "orig": "Málchos Μάλχος",
+  "strongs": "G3124",
+  "meaning": "Malchus, an Israelite.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   42,
+   18,
+   10
+  ],
+  "refs": "42.18.10"
+ },
+ {
+  "id": "name-gabbatha",
+  "label": "Gabbatha",
+  "kind": "name",
+  "forms": [
+   "Gabbatha"
+  ],
+  "orig": "gabbathá γαββαθά",
+  "strongs": "G1042",
+  "meaning": "the knoll; gabbatha, a vernacular term for the Roman tribunal in Jerusalem.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   42,
+   19,
+   13
+  ],
+  "refs": "42.19.13"
+ },
+ {
+  "id": "name-latin",
+  "label": "Latin",
+  "kind": "name",
+  "forms": [
+   "Latin"
+  ],
+  "orig": "Rhōmaïstí Ῥωμαϊστί",
+  "strongs": "G4515",
+  "meaning": "Romaistically, i.e. in the Latin language.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   42,
+   19,
+   20
+  ],
+  "refs": "42.19.20"
+ },
+ {
+  "id": "name-parthians",
+  "label": "Parthians",
+  "kind": "name",
+  "forms": [
+   "Parthians"
+  ],
+  "orig": "Párthos Πάρθος",
+  "strongs": "G3934",
+  "meaning": "a Parthian, i.e. inhabitant of Parthia.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   43,
+   2,
+   9
+  ],
+  "refs": "43.2.9"
+ },
+ {
+  "id": "name-medes-nt",
+  "label": "Medes",
+  "kind": "name",
+  "forms": [
+   "Medes"
+  ],
+  "orig": "Mēdos Μῆδος",
+  "strongs": "G3370",
+  "meaning": "a Median, or inhabitant of Media.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   43,
+   2,
+   9
+  ],
+  "refs": "43.2.9"
+ },
+ {
+  "id": "name-elamites-nt",
+  "label": "Elamites",
+  "kind": "name",
+  "forms": [
+   "Elamites"
+  ],
+  "orig": "Elamítēs Ἐλαμίτης",
+  "strongs": "G1639",
+  "meaning": "an Elamite or Persian.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   43,
+   2,
+   9
+  ],
+  "refs": "43.2.9"
+ },
+ {
+  "id": "name-joel-nt",
+  "label": "Joel",
+  "kind": "name",
+  "forms": [
+   "Joel"
+  ],
+  "orig": "Iōḗl Ἰωήλ",
+  "strongs": "G2493",
+  "meaning": "Joel, an Israelite.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   43,
+   2,
+   16
+  ],
+  "refs": "43.2.16"
+ },
+ {
+  "id": "name-chaldeans-nt",
+  "label": "Chaldeans",
+  "kind": "name",
+  "forms": [
+   "Chaldeans"
+  ],
+  "orig": "Chaldaîos Χαλδαῖος",
+  "strongs": "G5466",
+  "meaning": "a Chaldæan (i.e. Kasdi), or native or the region of the lower Euphrates.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   43,
+   7,
+   4
+  ],
+  "refs": "43.7.4"
+ },
+ {
+  "id": "name-midian-nt",
+  "label": "Midian",
+  "kind": "name",
+  "forms": [
+   "Midian"
+  ],
+  "orig": "Madián Μαδιάν",
+  "strongs": "G3099",
+  "meaning": "Madian (i.e. Midian), a region of Arabia.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   43,
+   7,
+   29
+  ],
+  "refs": "43.7.29"
+ },
+ {
+  "id": "name-rephan",
+  "label": "Rephan",
+  "kind": "name",
+  "forms": [
+   "Rephan"
+  ],
+  "orig": "Rhemphán Ῥεμφάν",
+  "strongs": "G4481",
+  "meaning": "Remphan (i.e. Kijun), an Egyptian idol.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   43,
+   7,
+   43
+  ],
+  "refs": "43.7.43"
+ },
+ {
+  "id": "name-gaza-nt",
+  "label": "Gaza",
+  "kind": "name",
+  "forms": [
+   "Gaza"
+  ],
+  "orig": "Gáza Γάζα",
+  "strongs": "G1048",
+  "meaning": "Gazah (i.e. Azzah), a place in Palestine.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   43,
+   8,
+   26
+  ],
+  "refs": "43.8.26"
+ },
+ {
+  "id": "name-azotus",
+  "label": "Azotus",
+  "kind": "name",
+  "forms": [
+   "Azotus"
+  ],
+  "orig": "Ázōtos Ἄζωτος",
+  "strongs": "G108",
+  "meaning": "Azotus (i.e. Ashdod), a place in Palestine.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   43,
+   8,
+   40
+  ],
+  "refs": "43.8.40"
+ },
+ {
+  "id": "name-sharon-nt",
+  "label": "Sharon",
+  "kind": "name",
+  "forms": [
+   "Sharon"
+  ],
+  "orig": "Sárōn Σάρων",
+  "strongs": "G4565",
+  "meaning": "Saron (i.e. Sharon), a district of Palestine.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   43,
+   9,
+   35
+  ],
+  "refs": "43.9.35"
+ },
+ {
+  "id": "name-italian",
+  "label": "Italian",
+  "kind": "name",
+  "forms": [
+   "Italian"
+  ],
+  "orig": "Italikós Ἰταλικός",
+  "strongs": "G2483",
+  "meaning": "Italic, i.e. belonging to Italia.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   43,
+   10,
+   1
+  ],
+  "refs": "43.10.1"
+ },
+ {
+  "id": "name-rhoda",
+  "label": "Rhoda",
+  "kind": "name",
+  "forms": [
+   "Rhoda"
+  ],
+  "orig": "Rhódē Ῥόδη",
+  "strongs": "G4498",
+  "meaning": "Rode, a servant girl.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   43,
+   12,
+   13
+  ],
+  "refs": "43.12.13"
+ },
+ {
+  "id": "name-seleucia",
+  "label": "Seleucia",
+  "kind": "name",
+  "forms": [
+   "Seleucia"
+  ],
+  "orig": "Seleúkeia Σελεύκεια",
+  "strongs": "G4581",
+  "meaning": "Seleuceia, a place in Syria.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   43,
+   13,
+   4
+  ],
+  "refs": "43.13.4"
+ },
+ {
+  "id": "name-kish-nt",
+  "label": "Kish",
+  "kind": "name",
+  "forms": [
+   "Kish"
+  ],
+  "orig": "Kís Κίς",
+  "strongs": "G2797",
+  "meaning": "Cis (i.e. Kish), an Israelite.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   43,
+   13,
+   21
+  ],
+  "refs": "43.13.21"
+ },
+ {
+  "id": "name-samothrace",
+  "label": "Samothrace",
+  "kind": "name",
+  "forms": [
+   "Samothrace"
+  ],
+  "orig": "Samothráikē Σαμοθρᾴκη",
+  "strongs": "G4543",
+  "meaning": "Samo-thrace (Samos of Thrace), an island in the Mediterranean.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   43,
+   16,
+   11
+  ],
+  "refs": "43.16.11"
+ },
+ {
+  "id": "name-areopagite",
+  "label": "Areopagite",
+  "kind": "name",
+  "forms": [
+   "Areopagite"
+  ],
+  "orig": "Areopagítēs Ἀρεοπαγίτης",
+  "strongs": "G698",
+  "meaning": "an Areopagite or member of the court held on Mars' Hill.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   43,
+   17,
+   34
+  ],
+  "refs": "43.17.34"
+ },
+ {
+  "id": "name-greece-nt",
+  "label": "Greece",
+  "kind": "name",
+  "forms": [
+   "Greece"
+  ],
+  "orig": "Hellás Ἑλλάς",
+  "strongs": "G1671",
+  "meaning": "Hellas (or Greece), a country of Europe.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   43,
+   20,
+   2
+  ],
+  "refs": "43.20.2"
+ },
+ {
+  "id": "name-pyrrhus",
+  "label": "Pyrrhus",
+  "kind": "name",
+  "forms": [
+   "Pyrrhus"
+  ],
+  "orig": "Πύρρος",
+  "strongs": "G6077",
+  "meaning": "Pyrrhus, father of Sopater of Berea. No Strong's entry; STEPBible extended number.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   43,
+   20,
+   4
+  ],
+  "refs": "43.20.4"
+ },
+ {
+  "id": "name-mitylene",
+  "label": "Mitylene",
+  "kind": "name",
+  "forms": [
+   "Mitylene"
+  ],
+  "orig": "Mitylḗnē Μιτυλήνη",
+  "strongs": "G3412",
+  "meaning": "Mitylene (or Mytilene), a town on the island of Lesbos.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   43,
+   20,
+   14
+  ],
+  "refs": "43.20.14"
+ },
+ {
+  "id": "name-chios",
+  "label": "Chios",
+  "kind": "name",
+  "forms": [
+   "Chios"
+  ],
+  "orig": "Chíos Χίος",
+  "strongs": "G5508",
+  "meaning": "Chios, an island in the Mediterranean.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   43,
+   20,
+   15
+  ],
+  "refs": "43.20.15"
+ },
+ {
+  "id": "name-cos",
+  "label": "Cos",
+  "kind": "name",
+  "forms": [
+   "Cos"
+  ],
+  "orig": "Kṓs Κώς",
+  "strongs": "G2972",
+  "meaning": "Cos, an island in the Mediterranean.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   43,
+   21,
+   1
+  ],
+  "refs": "43.21.1"
+ },
+ {
+  "id": "name-rhodes",
+  "label": "Rhodes",
+  "kind": "name",
+  "forms": [
+   "Rhodes"
+  ],
+  "orig": "Rhódos Ῥόδος",
+  "strongs": "G4499",
+  "meaning": "Rhodus, an island of the Mediterranean.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   43,
+   21,
+   1
+  ],
+  "refs": "43.21.1"
+ },
+ {
+  "id": "name-patara",
+  "label": "Patara",
+  "kind": "name",
+  "forms": [
+   "Patara"
+  ],
+  "orig": "Pátara Πάταρα",
+  "strongs": "G3959",
+  "meaning": "Patara, a place in Asia Minor.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   43,
+   21,
+   1
+  ],
+  "refs": "43.21.1"
+ },
+ {
+  "id": "name-ptolemais",
+  "label": "Ptolemais",
+  "kind": "name",
+  "forms": [
+   "Ptolemais"
+  ],
+  "orig": "Ptolemaḯs Πτολεμαΐς",
+  "strongs": "G4424",
+  "meaning": "Ptolemais, a place in Palestine.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   43,
+   21,
+   7
+  ],
+  "refs": "43.21.7"
+ },
+ {
+  "id": "name-assassins",
+  "label": "Assassins",
+  "kind": "name",
+  "forms": [
+   "Assassins"
+  ],
+  "orig": "sikários σικάριος",
+  "strongs": "G4607",
+  "meaning": "a dagger-man or assassin; a freebooter (Jewish fanatic outlawed by the Romans).",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   43,
+   21,
+   38
+  ],
+  "refs": "43.21.38"
+ },
+ {
+  "id": "name-antipatris",
+  "label": "Antipatris",
+  "kind": "name",
+  "forms": [
+   "Antipatris"
+  ],
+  "orig": "Antipatrís Ἀντιπατρίς",
+  "strongs": "G494",
+  "meaning": "Antipatris, a place in Palestine.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   43,
+   23,
+   31
+  ],
+  "refs": "43.23.31"
+ },
+ {
+  "id": "name-lycia",
+  "label": "Lycia",
+  "kind": "name",
+  "forms": [
+   "Lycia"
+  ],
+  "orig": "Lykía Λυκία",
+  "strongs": "G3073",
+  "meaning": "Lycia, a province of Asia Minor.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   43,
+   27,
+   5
+  ],
+  "refs": "43.27.5"
+ },
+ {
+  "id": "name-salmone",
+  "label": "Salmone",
+  "kind": "name",
+  "forms": [
+   "Salmone"
+  ],
+  "orig": "Salmṓnē Σαλμώνη",
+  "strongs": "G4534",
+  "meaning": "Salmone, a place in Crete.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   43,
+   27,
+   7
+  ],
+  "refs": "43.27.7"
+ },
+ {
+  "id": "name-lasea",
+  "label": "Lasea",
+  "kind": "name",
+  "forms": [
+   "Lasea"
+  ],
+  "orig": "Lasaía Λασαία",
+  "strongs": "G2996",
+  "meaning": "Lasæa, a place in Crete.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   43,
+   27,
+   8
+  ],
+  "refs": "43.27.8"
+ },
+ {
+  "id": "name-northeaster",
+  "label": "Northeaster",
+  "kind": "name",
+  "forms": [
+   "Northeaster"
+  ],
+  "orig": "Euroklýdōn Εὐροκλύδων",
+  "strongs": "G2148",
+  "meaning": "a storm from the East (or southeast), i.e. (in modern phrase) a Levanter.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   43,
+   27,
+   14
+  ],
+  "refs": "43.27.14"
+ },
+ {
+  "id": "name-adriatic",
+  "label": "Adriatic",
+  "kind": "name",
+  "forms": [
+   "Adriatic"
+  ],
+  "orig": "Adrías Ἀδρίας",
+  "strongs": "G99",
+  "meaning": "the Adriatic sea (including the Ionian).",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   43,
+   27,
+   27
+  ],
+  "refs": "43.27.27"
+ },
+ {
+  "id": "name-puteoli",
+  "label": "Puteoli",
+  "kind": "name",
+  "forms": [
+   "Puteoli"
+  ],
+  "orig": "Potíoloi Ποτίολοι",
+  "strongs": "G4223",
+  "meaning": "little wells, i.e. mineral springs; Potioli (i.e. Puteoli), a place in Italy.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   43,
+   28,
+   13
+  ],
+  "refs": "43.28.13"
+ },
+ {
+  "id": "name-taverns",
+  "label": "Taverns",
+  "kind": "name",
+  "forms": [
+   "Taverns"
+  ],
+  "orig": "Tabérnai Ταβέρναι",
+  "strongs": "G4999",
+  "meaning": "huts or wooden-walled buildings; Tabernæ.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   43,
+   28,
+   15
+  ],
+  "refs": "43.28.15"
+ },
+ {
+  "id": "name-baal",
+  "label": "Baal",
+  "kind": "name",
+  "forms": [
+   "Baal"
+  ],
+  "orig": "Báal Βάαλ",
+  "strongs": "G896",
+  "meaning": "Baal, a Phœnician deity (used as a symbol of idolatry).",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   44,
+   11,
+   4
+  ],
+  "refs": "44.11.4"
+ },
+ {
+  "id": "name-aristobulus",
+  "label": "Aristobulus",
+  "kind": "name",
+  "forms": [
+   "Aristobulus"
+  ],
+  "orig": "Aristóboulos Ἀριστόβουλος",
+  "strongs": "G711",
+  "meaning": "best counselling; Aristoboulus, a Christian.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   44,
+   16,
+   10
+  ],
+  "refs": "44.16.10"
+ },
+ {
+  "id": "name-asyncritus",
+  "label": "Asyncritus",
+  "kind": "name",
+  "forms": [
+   "Asyncritus"
+  ],
+  "orig": "Asýnkritos Ἀσύγκριτος",
+  "strongs": "G799",
+  "meaning": "incomparable; Asyncritus, a Christian.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   44,
+   16,
+   14
+  ],
+  "refs": "44.16.14"
+ },
+ {
+  "id": "name-phlegon",
+  "label": "Phlegon",
+  "kind": "name",
+  "forms": [
+   "Phlegon"
+  ],
+  "orig": "Phlégōn Φλέγων",
+  "strongs": "G5393",
+  "meaning": "blazing; Phlegon, a Christian.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   44,
+   16,
+   14
+  ],
+  "refs": "44.16.14"
+ },
+ {
+  "id": "name-patrobas",
+  "label": "Patrobas",
+  "kind": "name",
+  "forms": [
+   "Patrobas"
+  ],
+  "orig": "Patrobâs Πατροβᾶς",
+  "strongs": "G3969",
+  "meaning": "father's life; Patrobas, a Christian.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   44,
+   16,
+   14
+  ],
+  "refs": "44.16.14"
+ },
+ {
+  "id": "name-julia",
+  "label": "Julia",
+  "kind": "name",
+  "forms": [
+   "Julia"
+  ],
+  "orig": "Ioulía Ἰουλία",
+  "strongs": "G2456",
+  "meaning": "Julia, a Christian woman.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   44,
+   16,
+   15
+  ],
+  "refs": "44.16.15"
+ },
+ {
+  "id": "name-chloe",
+  "label": "Chloe",
+  "kind": "name",
+  "forms": [
+   "Chloe"
+  ],
+  "orig": "Chlóē Χλόη",
+  "strongs": "G5514",
+  "meaning": "\"green\"; Chloë, a Christian female.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   45,
+   1,
+   11
+  ],
+  "refs": "45.1.11"
+ },
+ {
+  "id": "name-fortunatus",
+  "label": "Fortunatus",
+  "kind": "name",
+  "forms": [
+   "Fortunatus"
+  ],
+  "orig": "Phortounâtos Φορτουνᾶτος",
+  "strongs": "G5415",
+  "meaning": "\"fortunate\"; Fortunatus, a Christian.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   45,
+   16,
+   17
+  ],
+  "refs": "45.16.17"
+ },
+ {
+  "id": "name-achaicus",
+  "label": "Achaicus",
+  "kind": "name",
+  "forms": [
+   "Achaicus"
+  ],
+  "orig": "Achaïkós Ἀχαϊκός",
+  "strongs": "G883",
+  "meaning": "an Achaian; Achaicus, a Christian.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   45,
+   16,
+   17
+  ],
+  "refs": "45.16.17"
+ },
+ {
+  "id": "name-belial",
+  "label": "Belial",
+  "kind": "name",
+  "forms": [
+   "Belial"
+  ],
+  "orig": "Belíal Βελίαλ",
+  "strongs": "G955",
+  "meaning": "worthlessness; Belial, as an epithet of Satan.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   46,
+   6,
+   15
+  ],
+  "refs": "46.6.15"
+ },
+ {
+  "id": "name-damascenes",
+  "label": "Damascenes",
+  "kind": "name",
+  "forms": [
+   "Damascenes"
+  ],
+  "orig": "Damaskēnós Δαμασκηνός",
+  "strongs": "G1153",
+  "meaning": "a Damascene or inhabitant of Damascus.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   46,
+   11,
+   32
+  ],
+  "refs": "46.11.32"
+ },
+ {
+  "id": "name-galatians",
+  "label": "Galatians",
+  "kind": "name",
+  "forms": [
+   "Galatians"
+  ],
+  "orig": "Galátēs Γαλάτης",
+  "strongs": "G1052",
+  "meaning": "a Galatian or inhabitant of Galatia.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   47,
+   3,
+   1
+  ],
+  "refs": "47.3.1"
+ },
+ {
+  "id": "name-philippians",
+  "label": "Philippians",
+  "kind": "name",
+  "forms": [
+   "Philippians"
+  ],
+  "orig": "Philippḗsios Φιλιππήσιος",
+  "strongs": "G5374",
+  "meaning": "a Philippesian (Philippian), i.e. native of Philippi.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   49,
+   4,
+   15
+  ],
+  "refs": "49.4.15"
+ },
+ {
+  "id": "root-deity",
+  "label": "deity",
+  "kind": "keyword",
+  "forms": [
+   "deity"
+  ],
+  "orig": "theótēs θεότης",
+  "strongs": "G2320",
+  "meaning": "divinity (abstractly).",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   50,
+   2,
+   9
+  ],
+  "refs": "50.2.9"
+ },
+ {
+  "id": "name-scythian",
+  "label": "Scythian",
+  "kind": "name",
+  "forms": [
+   "Scythian"
+  ],
+  "orig": "Skýthēs Σκύθης",
+  "strongs": "G4658",
+  "meaning": "a Scythene or Scythian, i.e. (by implication) a savage.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   50,
+   3,
+   11
+  ],
+  "refs": "50.3.11"
+ },
+ {
+  "id": "name-laodiceans",
+  "label": "Laodiceans",
+  "kind": "name",
+  "forms": [
+   "Laodiceans"
+  ],
+  "orig": "Laodikeús Λαοδικεύς",
+  "strongs": "G2994",
+  "meaning": "a Laodicean, i.e. inhabitant of Laodicia.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   50,
+   4,
+   16
+  ],
+  "refs": "50.4.16"
+ },
+ {
+  "id": "name-lois",
+  "label": "Lois",
+  "kind": "name",
+  "forms": [
+   "Lois"
+  ],
+  "orig": "Lōḯs Λωΐς",
+  "strongs": "G3090",
+  "meaning": "Lois, a Christian woman.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   54,
+   1,
+   5
+  ],
+  "refs": "54.1.5"
+ },
+ {
+  "id": "name-eunice",
+  "label": "Eunice",
+  "kind": "name",
+  "forms": [
+   "Eunice"
+  ],
+  "orig": "Euníkē Εὐνίκη",
+  "strongs": "G2131",
+  "meaning": "victorious; Eunice, a Jewess.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   54,
+   1,
+   5
+  ],
+  "refs": "54.1.5"
+ },
+ {
+  "id": "name-phygelus",
+  "label": "Phygelus",
+  "kind": "name",
+  "forms": [
+   "Phygelus"
+  ],
+  "orig": "Phýgellos Φύγελλος",
+  "strongs": "G5436",
+  "meaning": "fugitive; Phygellus, an apostate Christian.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   54,
+   1,
+   15
+  ],
+  "refs": "54.1.15"
+ },
+ {
+  "id": "name-hermogenes",
+  "label": "Hermogenes",
+  "kind": "name",
+  "forms": [
+   "Hermogenes"
+  ],
+  "orig": "Hermogénēs Ἑρμογένης",
+  "strongs": "G2061",
+  "meaning": "born of Hermes; Hermogenes, an apostate Christian.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   54,
+   1,
+   15
+  ],
+  "refs": "54.1.15"
+ },
+ {
+  "id": "name-philetus",
+  "label": "Philetus",
+  "kind": "name",
+  "forms": [
+   "Philetus"
+  ],
+  "orig": "Phílētos Φίλητος",
+  "strongs": "G5372",
+  "meaning": "amiable; Philetus, an opposer of Christianity.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   54,
+   2,
+   17
+  ],
+  "refs": "54.2.17"
+ },
+ {
+  "id": "name-crescens",
+  "label": "Crescens",
+  "kind": "name",
+  "forms": [
+   "Crescens"
+  ],
+  "orig": "Krḗskēs Κρήσκης",
+  "strongs": "G2913",
+  "meaning": "growing; Cresces (i.e. Crescens), a Christian.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   54,
+   4,
+   10
+  ],
+  "refs": "54.4.10"
+ },
+ {
+  "id": "name-dalmatia",
+  "label": "Dalmatia",
+  "kind": "name",
+  "forms": [
+   "Dalmatia"
+  ],
+  "orig": "Dalmatía Δαλματία",
+  "strongs": "G1149",
+  "meaning": "Dalmatia, a region of Europe.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   54,
+   4,
+   10
+  ],
+  "refs": "54.4.10"
+ },
+ {
+  "id": "name-carpus",
+  "label": "Carpus",
+  "kind": "name",
+  "forms": [
+   "Carpus"
+  ],
+  "orig": "Kárpos Κάρπος",
+  "strongs": "G2591",
+  "meaning": "Carpus, probably a Christian.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   54,
+   4,
+   13
+  ],
+  "refs": "54.4.13"
+ },
+ {
+  "id": "name-eubulus",
+  "label": "Eubulus",
+  "kind": "name",
+  "forms": [
+   "Eubulus"
+  ],
+  "orig": "Eúboulos Εὔβουλος",
+  "strongs": "G2103",
+  "meaning": "good-willer; Eubulus, a Christian.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   54,
+   4,
+   21
+  ],
+  "refs": "54.4.21"
+ },
+ {
+  "id": "name-pudens",
+  "label": "Pudens",
+  "kind": "name",
+  "forms": [
+   "Pudens"
+  ],
+  "orig": "Poúdēs Πούδης",
+  "strongs": "G4227",
+  "meaning": "modest; Pudes (i.e. Pudens), a Christian.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   54,
+   4,
+   21
+  ],
+  "refs": "54.4.21"
+ },
+ {
+  "id": "name-linus",
+  "label": "Linus",
+  "kind": "name",
+  "forms": [
+   "Linus"
+  ],
+  "orig": "Línos Λίνος",
+  "strongs": "G3044",
+  "meaning": "Linus, a Christian.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   54,
+   4,
+   21
+  ],
+  "refs": "54.4.21"
+ },
+ {
+  "id": "name-claudia",
+  "label": "Claudia",
+  "kind": "name",
+  "forms": [
+   "Claudia"
+  ],
+  "orig": "Klaudía Κλαυδία",
+  "strongs": "G2803",
+  "meaning": "Claudia, a Christian woman.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   54,
+   4,
+   21
+  ],
+  "refs": "54.4.21"
+ },
+ {
+  "id": "name-gideon-nt",
+  "label": "Gideon",
+  "kind": "name",
+  "forms": [
+   "Gideon"
+  ],
+  "orig": "Gedeṓn Γεδεών",
+  "strongs": "G1066",
+  "meaning": "Gedeon (i.e. Gid(e)on), an Israelite.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   57,
+   11,
+   32
+  ],
+  "refs": "57.11.32"
+ },
+ {
+  "id": "name-barak-nt",
+  "label": "Barak",
+  "kind": "name",
+  "forms": [
+   "Barak"
+  ],
+  "orig": "Barák Βαράκ",
+  "strongs": "G913",
+  "meaning": "Barak, an Israelite.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   57,
+   11,
+   32
+  ],
+  "refs": "57.11.32"
+ },
+ {
+  "id": "name-samson-nt",
+  "label": "Samson",
+  "kind": "name",
+  "forms": [
+   "Samson"
+  ],
+  "orig": "Sampsṓn Σαμψών",
+  "strongs": "G4546",
+  "meaning": "Sampson (i.e. Shimshon), an Israelite.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   57,
+   11,
+   32
+  ],
+  "refs": "57.11.32"
+ },
+ {
+  "id": "name-jephthah-nt",
+  "label": "Jephthah",
+  "kind": "name",
+  "forms": [
+   "Jephthah"
+  ],
+  "orig": "Iephtháe Ἰεφθάε",
+  "strongs": "G2422",
+  "meaning": "Jephthaë (i.e. Jiphtach), an Israelite.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   57,
+   11,
+   32
+  ],
+  "refs": "57.11.32"
+ },
+ {
+  "id": "root-lawgiver",
+  "label": "lawgiver",
+  "kind": "keyword",
+  "forms": [
+   "lawgiver"
+  ],
+  "orig": "nomothétēs νομοθέτης",
+  "strongs": "G3550",
+  "meaning": "a legislator.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   58,
+   4,
+   12
+  ],
+  "refs": "58.4.12"
+ },
+ {
+  "id": "name-diotrephes",
+  "label": "Diotrephes",
+  "kind": "name",
+  "forms": [
+   "Diotrephes"
+  ],
+  "orig": "Diotrephḗs Διοτρεφής",
+  "strongs": "G1361",
+  "meaning": "Jove-nourished; Diotrephes, an opponent of Christianity.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   63,
+   1,
+   9
+  ],
+  "refs": "63.1.9"
+ },
+ {
+  "id": "name-jezebel",
+  "label": "Jezebel",
+  "kind": "name",
+  "forms": [
+   "Jezebel"
+  ],
+  "orig": "Iezabḗl Ἰεζαβήλ",
+  "strongs": "G2403",
+  "meaning": "Jezabel (i.e. Jezebel), a Tyrian woman (used as a synonym of a termagant or false teacher).",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   65,
+   2,
+   20
+  ],
+  "refs": "65.2.20"
  }
 ];
