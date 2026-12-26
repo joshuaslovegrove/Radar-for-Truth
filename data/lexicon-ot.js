@@ -50,6 +50,14 @@
    hapax entries is 1/1 evidence, labeled as such;
    belongs/absorbed/absolutely/mizraim held as traps;
    traced 4,512 OT. */
+/* Reference completion batch 12 part C (Dec 25, 2026):
+   FORM-U1/U2-uncertain tier named — contains-share
+   and lemma-in-verse both >=70 (100/100 here),
+   gloss-in-aligned-verse verified, senses + Strong's
+   present, uncertain targets stay uncertain, trap
+   screen held absolutely/undone; 50 form patches +
+   8 compound/name entries (baz shalal rishathaim
+   bacuth shahar hareseth Recah Zeror); traced 4,520 OT. */
 window.RADAR_LEXICON_OT = [
  {
   "id": "name-lord-yhwh-ot",
@@ -1466,7 +1474,8 @@ window.RADAR_LEXICON_OT = [
   "kind": "keyword",
   "forms": [
    "off",
-   "cut"
+   "cut",
+   "chewed"
   ],
   "orig": "karath כָּרַת",
   "strongs": "H3772",
@@ -1479,7 +1488,7 @@ window.RADAR_LEXICON_OT = [
    "root-h559",
    "root-h5971"
   ],
-  "count": 638,
+  "count": 639,
   "first": [
    0,
    9,
@@ -3525,7 +3534,8 @@ window.RADAR_LEXICON_OT = [
    "enticed",
    "burdened",
    "serves",
-   "tilled"
+   "tilled",
+   "tiller"
   ],
   "orig": "abad עָבַד",
   "strongs": "H5647",
@@ -3538,7 +3548,7 @@ window.RADAR_LEXICON_OT = [
    "root-h4428",
    "root-h430"
   ],
-  "count": 348,
+  "count": 349,
   "first": [
    0,
    1,
@@ -3549,7 +3559,7 @@ window.RADAR_LEXICON_OT = [
   "firstAlign": [
    0,
    4,
-   12
+   2
   ]
  },
  {
@@ -3972,7 +3982,8 @@ window.RADAR_LEXICON_OT = [
    "remove",
    "departed",
    "aside",
-   "depart"
+   "depart",
+   "abolished"
   ],
   "orig": "cuwr סוּר",
   "strongs": "H5493",
@@ -3985,7 +3996,7 @@ window.RADAR_LEXICON_OT = [
    "root-h7725",
    "root-h5971"
   ],
-  "count": 322,
+  "count": 323,
   "first": [
    0,
    8,
@@ -6696,7 +6707,8 @@ window.RADAR_LEXICON_OT = [
    "possessed",
    "dispossessed",
    "dispossessing",
-   "heir"
+   "heir",
+   "possesses"
   ],
   "orig": "yarash יָרַשׁ",
   "strongs": "H3423",
@@ -6709,7 +6721,7 @@ window.RADAR_LEXICON_OT = [
    "root-h5414",
    "name-god-ot"
   ],
-  "count": 195,
+  "count": 196,
   "first": [
    0,
    15,
@@ -8961,7 +8973,8 @@ window.RADAR_LEXICON_OT = [
   "label": "wrath",
   "kind": "keyword",
   "forms": [
-   "wrath"
+   "wrath",
+   "twig"
   ],
   "orig": "qetseph קֶצֶף",
   "strongs": "H7110",
@@ -8974,7 +8987,7 @@ window.RADAR_LEXICON_OT = [
    "name-god-ot",
    "root-h776"
   ],
-  "count": 138,
+  "count": 139,
   "first": [
    0,
    49,
@@ -9830,7 +9843,8 @@ window.RADAR_LEXICON_OT = [
   "kind": "keyword",
   "forms": [
    "times",
-   "footsteps"
+   "footsteps",
+   "anvil"
   ],
   "orig": "pa'am פַּעַם",
   "strongs": "H6471",
@@ -9843,7 +9857,7 @@ window.RADAR_LEXICON_OT = [
    "name-god-ot",
    "root-h7969"
   ],
-  "count": 125,
+  "count": 126,
   "first": [
    0,
    30,
@@ -10464,7 +10478,8 @@ window.RADAR_LEXICON_OT = [
   "label": "power",
   "kind": "keyword",
   "forms": [
-   "power"
+   "power",
+   "monitor"
   ],
   "orig": "koach כֹּחַ",
   "strongs": "H3581",
@@ -10477,7 +10492,7 @@ window.RADAR_LEXICON_OT = [
    "name-god-ot",
    "root-h5971"
   ],
-  "count": 115,
+  "count": 116,
   "first": [
    0,
    31,
@@ -11342,7 +11357,8 @@ window.RADAR_LEXICON_OT = [
   "label": "Valley",
   "kind": "name",
   "forms": [
-   "Valley"
+   "Valley",
+   "Ge"
   ],
   "orig": "gay גַּיְא",
   "strongs": "H1516",
@@ -13879,7 +13895,8 @@ window.RADAR_LEXICON_OT = [
    "opened",
    "opens",
    "engrave",
-   "loosen"
+   "loosen",
+   "unstopped"
   ],
   "orig": "pathach פָּתַח",
   "strongs": "H6605",
@@ -13892,7 +13909,7 @@ window.RADAR_LEXICON_OT = [
    "root-h5869",
    "root-h7200"
   ],
-  "count": 80,
+  "count": 81,
   "first": [
    0,
    3,
@@ -15433,7 +15450,8 @@ window.RADAR_LEXICON_OT = [
   "label": "Balaam",
   "kind": "name",
   "forms": [
-   "Balaam"
+   "Balaam",
+   "Bileam"
   ],
   "orig": "bil'am בִּלְעָם",
   "strongs": "H1109",
@@ -15446,7 +15464,7 @@ window.RADAR_LEXICON_OT = [
    "name-lord-yhwh-ot",
    "root-h1121"
   ],
-  "count": 70,
+  "count": 71,
   "first": [
    3,
    22,
@@ -16518,7 +16536,8 @@ window.RADAR_LEXICON_OT = [
    "washed",
    "bathe",
    "washing",
-   "bathed"
+   "bathed",
+   "bathing"
   ],
   "orig": "rachats רָחַץ",
   "strongs": "H7364",
@@ -16531,7 +16550,7 @@ window.RADAR_LEXICON_OT = [
    "root-h3526",
    "root-h2930"
   ],
-  "count": 63,
+  "count": 64,
   "first": [
    0,
    43,
@@ -18089,7 +18108,8 @@ window.RADAR_LEXICON_OT = [
   "forms": [
    "clay",
    "homer",
-   "mortar"
+   "mortar",
+   "homers"
   ],
   "orig": "chomer חֹמֶר",
   "strongs": "H2563",
@@ -18102,7 +18122,7 @@ window.RADAR_LEXICON_OT = [
    "root-h3027",
    "root-h1270"
   ],
-  "count": 55,
+  "count": 56,
   "first": [
    0,
    11,
@@ -26918,7 +26938,8 @@ window.RADAR_LEXICON_OT = [
   "label": "reward",
   "kind": "keyword",
   "forms": [
-   "reward"
+   "reward",
+   "fare"
   ],
   "orig": "sakar שָׂכָר",
   "strongs": "H7939",
@@ -26931,13 +26952,13 @@ window.RADAR_LEXICON_OT = [
    "root-h935",
    "root-h776"
   ],
-  "count": 30,
+  "count": 31,
   "first": [
    0,
    15,
    1
   ],
-  "refs": "0.15.1 3.22.37 3.24.11 7.2.12 8.24.19 9.4.10 9.18.22 9.19.36 10.13.7 17.15.31 18.19.11 18.54.5 18.58.11 18.94.2 18.109.20 18.127.3 19.11.18 19.13.21 19.25.22 20.2.10 20.9.5 22.40.10 22.45.13 22.49.4 22.62.11 23.17.10 23.31.16 23.32.19 25.29.20"
+  "refs": "0.15.1 3.22.37 3.24.11 7.2.12 8.24.19 9.4.10 9.18.22 9.19.36 10.13.7 17.15.31 18.19.11 18.54.5 18.58.11 18.94.2 18.109.20 18.127.3 19.11.18 19.13.21 19.25.22 20.2.10 20.9.5 22.40.10 22.45.13 22.49.4 22.62.11 23.17.10 23.31.16 23.32.19 25.29.20 31.1.3"
  },
  {
   "id": "root-h6591",
@@ -27490,7 +27511,8 @@ window.RADAR_LEXICON_OT = [
    "deployed",
    "evaluate",
    "comparable",
-   "formation"
+   "formation",
+   "taxed"
   ],
   "orig": "arak עָרַךְ",
   "strongs": "H6186",
@@ -27503,13 +27525,13 @@ window.RADAR_LEXICON_OT = [
    "root-h3548",
    "root-h4196"
   ],
-  "count": 37,
+  "count": 38,
   "first": [
    0,
    22,
    9
   ],
-  "refs": "0.22.9 1.22.17 1.40.23 2.1.7 2.1.8 2.1.12 2.6.12 6.15.9 6.20.38 8.17.21 10.4.7 10.18.33 13.13.3 13.14.10 14.7.14 15.13.31 16.1.6 17.28.17 17.28.19 18.40.5 18.89.6 19.30.27 20.12.9 21.1.9 22.40.18 22.46.5 23.6.23 23.50.14 23.50.42 24.2.13 25.31.8 25.41.6 25.42.6 26.1.13 28.2.5 28.2.7"
+  "refs": "0.22.9 1.22.17 1.40.23 2.1.7 2.1.8 2.1.12 2.6.12 6.15.9 6.20.38 8.17.21 10.4.7 10.18.33 11.23.35 13.13.3 13.14.10 14.7.14 15.13.31 16.1.6 17.28.17 17.28.19 18.40.5 18.89.6 19.30.27 20.12.9 21.1.9 22.40.18 22.46.5 23.6.23 23.50.14 23.50.42 24.2.13 25.31.8 25.41.6 25.42.6 26.1.13 28.2.5"
  },
  {
   "id": "root-h4135",
@@ -29957,7 +29979,8 @@ window.RADAR_LEXICON_OT = [
   "kind": "keyword",
   "forms": [
    "roll",
-   "rolled"
+   "rolled",
+   "rolls"
   ],
   "orig": "galal גָּלַל",
   "strongs": "H1556",
@@ -29970,7 +29993,7 @@ window.RADAR_LEXICON_OT = [
    "root-h559",
    "root-h776"
   ],
-  "count": 25,
+  "count": 26,
   "first": [
    0,
    29,
@@ -37581,7 +37604,8 @@ window.RADAR_LEXICON_OT = [
    "childless",
    "bereaved",
    "bereave",
-   "miscarry"
+   "miscarry",
+   "miscarried"
   ],
   "orig": "shakol שָׁכֹל",
   "strongs": "H7921",
@@ -37594,17 +37618,17 @@ window.RADAR_LEXICON_OT = [
    "root-h1121",
    "root-h2719"
   ],
-  "count": 19,
+  "count": 20,
   "first": [
    0,
    15,
    2
   ],
-  "refs": "0.15.2 0.43.14 1.23.26 2.20.20 2.20.21 8.15.33 17.21.10 17.24.21 20.4.8 22.49.21 23.15.7 23.18.21 23.22.30 25.5.17 25.14.15 27.9.12 27.9.14",
+  "refs": "0.15.2 0.31.38 0.43.14 1.23.26 2.20.20 2.20.21 8.15.33 17.21.10 17.24.21 20.4.8 22.49.21 23.15.7 23.18.21 23.22.30 25.5.17 25.14.15 27.9.12 27.9.14",
   "firstAlign": [
    0,
-   43,
-   14
+   31,
+   38
   ],
   "firstRef": "Genesis 15:2",
   "refsSampled": false,
@@ -38102,7 +38126,9 @@ window.RADAR_LEXICON_OT = [
   "label": "pair",
   "kind": "keyword",
   "forms": [
-   "pair"
+   "pair",
+   "acre",
+   "acres"
   ],
   "orig": "tsemed צֶמֶד",
   "strongs": "H6776",
@@ -38115,13 +38141,13 @@ window.RADAR_LEXICON_OT = [
    "root-h7725",
    "root-h5650"
   ],
-  "count": 16,
+  "count": 18,
   "first": [
    0,
    7,
    2
   ],
-  "refs": "0.7.2 1.25.35 1.37.21 4.24.6 6.15.4 6.19.3 8.11.7 9.16.1 10.19.21 11.5.17 29.2.6 29.8.6",
+  "refs": "0.7.2 1.25.35 1.37.21 4.24.6 6.15.4 6.19.3 8.11.7 8.14.14 9.16.1 10.19.21 11.5.17 22.5.10 29.2.6 29.8.6",
   "firstAlign": [
    6,
    19,
@@ -38933,7 +38959,8 @@ window.RADAR_LEXICON_OT = [
   "forms": [
    "withdrawn",
    "draws",
-   "diminish"
+   "diminish",
+   "clipped"
   ],
   "orig": "gara גָּרַע",
   "strongs": "H1639",
@@ -38946,13 +38973,13 @@ window.RADAR_LEXICON_OT = [
    "root-h7126",
    "root-h1471"
   ],
-  "count": 15,
+  "count": 16,
   "first": [
    3,
    36,
    3
   ],
-  "refs": "3.36.3 7.2.20 13.24.25 17.33.22 17.36.27 18.88.3 18.107.38 19.20.5 19.30.33 22.51.5 23.34.21 24.2.3 25.29.15 27.5.6 27.8.10"
+  "refs": "3.36.3 7.2.20 13.24.25 17.33.22 17.36.27 18.88.3 18.107.38 19.20.5 19.30.33 22.51.5 23.34.21 23.48.37 24.2.3 25.29.15 27.5.6 27.8.10"
  },
  {
   "id": "root-h5637",
@@ -39402,7 +39429,8 @@ window.RADAR_LEXICON_OT = [
   "label": "healing",
   "kind": "keyword",
   "forms": [
-   "healing"
+   "healing",
+   "calmness"
   ],
   "orig": "marpe מַרְפֵּא",
   "strongs": "H4832",
@@ -39415,13 +39443,13 @@ window.RADAR_LEXICON_OT = [
    "root-h6106",
    "root-h2719"
   ],
-  "count": 15,
+  "count": 16,
   "first": [
    19,
    3,
    8
   ],
-  "refs": "19.3.8 19.12.18 19.13.17 19.16.24 22.58.8 23.8.15 23.8.18 23.14.19 23.33.6 23.46.11 25.30.21 25.47.12 33.3.19 38.4.2",
+  "refs": "19.3.8 19.12.18 19.13.17 19.16.24 20.10.4 22.58.8 23.8.15 23.8.18 23.14.19 23.33.6 23.46.11 25.30.21 25.47.12 33.3.19 38.4.2",
   "firstAlign": [
    19,
    12,
@@ -39684,7 +39712,8 @@ window.RADAR_LEXICON_OT = [
   "label": "Rimmon",
   "kind": "name",
   "forms": [
-   "Rimmon"
+   "Rimmon",
+   "Rimmono"
   ],
   "orig": "rimmown רִמּוֹן",
   "strongs": "H7417",
@@ -39697,13 +39726,13 @@ window.RADAR_LEXICON_OT = [
    "root-h6697",
    "root-h582"
   ],
-  "count": 13,
+  "count": 14,
   "first": [
    5,
    15,
    32
   ],
-  "refs": "5.15.32 5.19.7 5.19.13 6.20.45 6.20.47 6.21.13 9.4.2 9.4.5 9.4.9 11.5.18 12.4.32 37.14.10"
+  "refs": "5.15.32 5.19.7 5.19.13 6.20.45 6.20.47 6.21.13 9.4.2 9.4.5 9.4.9 11.5.18 12.4.32 12.6.77 37.14.10"
  },
  {
   "id": "name-gezer",
@@ -40363,7 +40392,8 @@ window.RADAR_LEXICON_OT = [
   "label": "tail",
   "kind": "keyword",
   "forms": [
-   "tail"
+   "tail",
+   "tails"
   ],
   "orig": "zanab זָנָב",
   "strongs": "H2180",
@@ -40376,13 +40406,13 @@ window.RADAR_LEXICON_OT = [
    "root-h7218",
    "name-lord-yhwh-ot"
   ],
-  "count": 12,
+  "count": 13,
   "first": [
    1,
    4,
    4
   ],
-  "refs": "1.4.4 1.29.22 2.3.9 2.7.3 2.8.25 2.9.19 4.28.13 4.28.44 17.40.17 22.9.14 22.9.15 22.19.15"
+  "refs": "1.4.4 1.29.22 2.3.9 2.7.3 2.8.25 2.9.19 4.28.13 4.28.44 6.15.4 17.40.17 22.9.14 22.9.15 22.19.15"
  },
  {
   "id": "root-h7822",
@@ -49231,7 +49261,8 @@ window.RADAR_LEXICON_OT = [
   "label": "dig",
   "kind": "keyword",
   "forms": [
-   "dig"
+   "dig",
+   "rowed"
   ],
   "orig": "chathar חָתַר",
   "strongs": "H2864",
@@ -49244,13 +49275,13 @@ window.RADAR_LEXICON_OT = [
    "root-h4392",
    "root-h3680"
   ],
-  "count": 9,
+  "count": 10,
   "first": [
    4,
    6,
    11
   ],
-  "refs": "4.6.11 4.23.13 11.3.16 17.24.16 22.29.15 25.8.8 25.12.5 25.12.12 29.9.2",
+  "refs": "4.6.11 4.23.13 11.3.16 17.24.16 22.29.15 25.8.8 25.12.5 25.12.12 29.9.2 31.1.13",
   "firstAlign": [
    17,
    24,
@@ -49727,7 +49758,8 @@ window.RADAR_LEXICON_OT = [
   "label": "entice",
   "kind": "keyword",
   "forms": [
-   "entice"
+   "entice",
+   "silly"
   ],
   "orig": "pathah פָּתָה",
   "strongs": "H6601",
@@ -49740,13 +49772,13 @@ window.RADAR_LEXICON_OT = [
    "root-h7307",
    "root-h4672"
   ],
-  "count": 9,
+  "count": 10,
   "first": [
    6,
    14,
    15
   ],
-  "refs": "6.14.15 6.16.5 10.22.20 10.22.21 10.22.22 13.18.19 13.18.20 13.18.21 19.1.10"
+  "refs": "6.14.15 6.16.5 10.22.20 10.22.21 10.22.22 13.18.19 13.18.20 13.18.21 19.1.10 27.7.11"
  },
  {
   "id": "root-h6572",
@@ -49927,7 +49959,8 @@ window.RADAR_LEXICON_OT = [
   "label": "withers",
   "kind": "keyword",
   "forms": [
-   "withers"
+   "withers",
+   "crumbles"
   ],
   "orig": "nabel נָבֵל",
   "strongs": "H5034",
@@ -49940,17 +49973,17 @@ window.RADAR_LEXICON_OT = [
    "root-h5307",
    "name-lord-yhwh-ot"
   ],
-  "count": 9,
+  "count": 10,
   "first": [
    17,
    14,
    2
   ],
-  "refs": "17.14.2 18.90.6 18.129.6 22.24.4 22.24.7 22.40.7 22.40.8 22.51.12 29.1.2",
+  "refs": "17.14.2 17.14.18 18.90.6 18.129.6 22.24.4 22.24.7 22.40.7 22.40.8 22.51.12 29.1.2",
   "firstAlign": [
-   22,
-   24,
-   4
+   17,
+   14,
+   18
   ]
  },
  {
@@ -52561,7 +52594,8 @@ window.RADAR_LEXICON_OT = [
   "label": "awe",
   "kind": "keyword",
   "forms": [
-   "awe"
+   "awe",
+   "inspire"
   ],
   "orig": "arats עָרַץ",
   "strongs": "H6206",
@@ -52574,13 +52608,13 @@ window.RADAR_LEXICON_OT = [
    "root-h8034",
    "root-h8085"
   ],
-  "count": 8,
+  "count": 9,
   "first": [
    4,
    28,
    10
   ],
-  "refs": "4.28.10 10.3.28 17.25.2 18.119.120 22.29.23 23.33.9 34.3.2 38.2.5",
+  "refs": "4.28.10 10.3.28 17.25.2 18.119.120 22.29.23 22.47.12 23.33.9 34.3.2 38.2.5",
   "firstAlign": [
    22,
    29,
@@ -61707,7 +61741,8 @@ window.RADAR_LEXICON_OT = [
   "kind": "keyword",
   "forms": [
    "substitute",
-   "sprouts"
+   "sprouts",
+   "overstepped"
   ],
   "orig": "chalaph חָלַף",
   "strongs": "H2498",
@@ -61720,13 +61755,13 @@ window.RADAR_LEXICON_OT = [
    "root-h929",
    "root-h6944"
   ],
-  "count": 5,
+  "count": 6,
   "first": [
    2,
    27,
    10
   ],
-  "refs": "2.27.10 2.27.33 18.85.11 27.8.7"
+  "refs": "2.27.10 2.27.33 18.85.11 22.24.5 27.8.7"
  },
  {
   "id": "root-h7131",
@@ -66511,7 +66546,8 @@ window.RADAR_LEXICON_OT = [
   "label": "pig",
   "kind": "keyword",
   "forms": [
-   "pig"
+   "pig",
+   "boar"
   ],
   "orig": "chaziyr חֲזִיר",
   "strongs": "H2386",
@@ -66524,13 +66560,13 @@ window.RADAR_LEXICON_OT = [
    "root-h1625",
    "root-h2930"
   ],
-  "count": 4,
+  "count": 5,
   "first": [
    2,
    11,
    7
   ],
-  "refs": "2.11.7 4.14.8 19.11.22 22.66.3"
+  "refs": "2.11.7 4.14.8 18.80.13 19.11.22 22.66.3"
  },
  {
   "id": "root-h8464",
@@ -67992,7 +68028,8 @@ window.RADAR_LEXICON_OT = [
   "label": "shares",
   "kind": "keyword",
   "forms": [
-   "shares"
+   "shares",
+   "mortgaging"
   ],
   "orig": "arab עָרַב",
   "strongs": "H6148",
@@ -68002,17 +68039,17 @@ window.RADAR_LEXICON_OT = [
   "related": [
    "root-h6235"
   ],
-  "count": 4,
+  "count": 5,
   "first": [
    5,
    17,
    5
   ],
-  "refs": "5.17.5 9.19.43 19.14.10 19.22.9",
+  "refs": "5.17.5 9.19.43 15.5.3 19.14.10 19.22.9",
   "firstAlign": [
-   19,
-   14,
-   10
+   15,
+   5,
+   3
   ]
  },
  {
@@ -71141,7 +71178,8 @@ window.RADAR_LEXICON_OT = [
   "label": "troughs",
   "kind": "keyword",
   "forms": [
-   "troughs"
+   "troughs",
+   "tresses"
   ],
   "orig": "rahat רַהַט",
   "strongs": "H7298",
@@ -71153,13 +71191,13 @@ window.RADAR_LEXICON_OT = [
    "flock",
    "root-h935"
   ],
-  "count": 3,
+  "count": 4,
   "first": [
    0,
    30,
    38
   ],
-  "refs": "0.30.38 0.30.41 1.2.16"
+  "refs": "0.30.38 0.30.41 1.2.16 21.7.5"
  },
  {
   "id": "root-h7353",
@@ -71903,7 +71941,8 @@ window.RADAR_LEXICON_OT = [
   "kind": "keyword",
   "forms": [
    "flourishes",
-   "blossomed"
+   "blossomed",
+   "peering"
   ],
   "orig": "tsuwts צוּץ",
   "strongs": "H6692",
@@ -71913,13 +71952,13 @@ window.RADAR_LEXICON_OT = [
   "related": [
    "root-h7998"
   ],
-  "count": 3,
+  "count": 4,
   "first": [
    3,
    17,
    8
   ],
-  "refs": "3.17.8 19.12.12 27.13.15"
+  "refs": "3.17.8 19.12.12 21.2.9 27.13.15"
  },
  {
   "id": "root-h1760",
@@ -72321,7 +72360,8 @@ window.RADAR_LEXICON_OT = [
   "label": "loom",
   "kind": "keyword",
   "forms": [
-   "loom"
+   "loom",
+   "shuttle"
   ],
   "orig": "ereg אֶרֶג",
   "strongs": "H708",
@@ -72334,13 +72374,13 @@ window.RADAR_LEXICON_OT = [
    "root-h707",
    "root-h7651"
   ],
-  "count": 3,
+  "count": 4,
   "first": [
    6,
    16,
    13
   ],
-  "refs": "6.16.13 6.16.14 22.38.12",
+  "refs": "6.16.13 6.16.14 17.7.6 22.38.12",
   "firstAlign": [
    6,
    16,
@@ -76851,7 +76891,8 @@ window.RADAR_LEXICON_OT = [
   "label": "ribs",
   "kind": "keyword",
   "forms": [
-   "ribs"
+   "ribs",
+   "rib"
   ],
   "orig": "tsela צֵלָע",
   "strongs": "H6763",
@@ -76861,13 +76902,13 @@ window.RADAR_LEXICON_OT = [
   "related": [
    "root-h3947"
   ],
-  "count": 2,
+  "count": 3,
   "first": [
    0,
    2,
    21
   ],
-  "refs": "0.2.21 26.7.5"
+  "refs": "0.2.21 0.2.22 26.7.5"
  },
  {
   "id": "root-h8609",
@@ -77174,7 +77215,8 @@ window.RADAR_LEXICON_OT = [
   "label": "designate",
   "kind": "keyword",
   "forms": [
-   "designate"
+   "designate",
+   "bored"
   ],
   "orig": "naqab נָקַב",
   "strongs": "H5344",
@@ -77184,14 +77226,18 @@ window.RADAR_LEXICON_OT = [
   "related": [
    "root-h5892"
   ],
-  "count": 2,
+  "count": 3,
   "first": [
    3,
    35,
    11
   ],
-  "refs": "3.35.11 5.20.2",
-  "alignNone": true
+  "refs": "3.35.11 5.20.2 11.12.9",
+  "firstAlign": [
+   11,
+   12,
+   9
+  ]
  },
  {
   "id": "root-h3839",
@@ -78280,7 +78326,8 @@ window.RADAR_LEXICON_OT = [
   "label": "bat",
   "kind": "keyword",
   "forms": [
-   "bat"
+   "bat",
+   "bats"
   ],
   "orig": "atalleph עֲטַלֵּף",
   "strongs": "H5847",
@@ -78293,13 +78340,13 @@ window.RADAR_LEXICON_OT = [
    "root-h601",
    "root-h1744"
   ],
-  "count": 2,
+  "count": 3,
   "first": [
    2,
    11,
    19
   ],
-  "refs": "2.11.19 4.14.18"
+  "refs": "2.11.19 4.14.18 22.2.20"
  },
  {
   "id": "root-h3697",
@@ -79782,7 +79829,9 @@ window.RADAR_LEXICON_OT = [
   "kind": "keyword",
   "forms": [
    "purses",
-   "winks"
+   "winks",
+   "wink",
+   "winking"
   ],
   "orig": "qarats קָרַץ",
   "strongs": "H7169",
@@ -79790,13 +79839,13 @@ window.RADAR_LEXICON_OT = [
   "certainty": "uncertain",
   "share": 50,
   "related": [],
-  "count": 4,
+  "count": 6,
   "first": [
-   19,
-   10,
-   10
+   18,
+   35,
+   19
   ],
-  "refs": "19.10.10 19.16.30 22.3.22"
+  "refs": "18.35.19 19.6.13 19.10.10 19.16.30 22.3.22"
  },
  {
   "id": "root-h2687",
@@ -80683,7 +80732,8 @@ window.RADAR_LEXICON_OT = [
   "label": "Togarmah",
   "kind": "name",
   "forms": [
-   "Togarmah"
+   "Togarmah",
+   "togarmah"
   ],
   "orig": "towgarmah תּוֹגַרְמָה",
   "strongs": "H8425",
@@ -82890,7 +82940,8 @@ window.RADAR_LEXICON_OT = [
   "label": "Atroth",
   "kind": "name",
   "forms": [
-   "Atroth"
+   "Atroth",
+   "shophan"
   ],
   "orig": "atrowth showphan עַטְרוֹת שׁוֹפָן",
   "strongs": "H5855",
@@ -82898,15 +82949,14 @@ window.RADAR_LEXICON_OT = [
   "certainty": "uncertain",
   "share": 100,
   "related": [],
-  "count": 2,
+  "count": 3,
   "first": [
    3,
    32,
    35
   ],
   "refs": "3.32.35 12.2.54",
-  "compoundOnly": true,
-  "alignNone": true
+  "compoundOnly": true
  },
  {
   "id": "name-jogbehah",
@@ -85495,7 +85545,8 @@ window.RADAR_LEXICON_OT = [
   "label": "Col",
   "kind": "name",
   "forms": [
-   "Col"
+   "Col",
+   "hozeh"
   ],
   "orig": "kol-chozeh כׇּל־חֹזֶה",
   "strongs": "H3626",
@@ -85506,15 +85557,14 @@ window.RADAR_LEXICON_OT = [
    "root-h1121",
    "name-shelah"
   ],
-  "count": 2,
+  "count": 4,
   "first": [
    15,
    3,
    15
   ],
   "refs": "15.3.15 15.11.5",
-  "compoundOnly": true,
-  "alignNone": true
+  "compoundOnly": true
  },
  {
   "id": "name-ananiah",
@@ -87199,7 +87249,8 @@ window.RADAR_LEXICON_OT = [
   "label": "barn",
   "kind": "keyword",
   "forms": [
-   "barn"
+   "barn",
+   "chameleon"
   ],
   "orig": "tanshemeth תַּנְשֶׁמֶת",
   "strongs": "H8580",
@@ -87207,14 +87258,13 @@ window.RADAR_LEXICON_OT = [
   "certainty": "uncertain",
   "share": 100,
   "related": [],
-  "count": 1,
+  "count": 2,
   "first": [
-   36,
    2,
-   19
+   11,
+   30
   ],
-  "refs": "36.2.19",
-  "alignNone": true
+  "refs": "2.11.30 36.2.19"
  },
  {
   "id": "root-h5909",
@@ -88227,7 +88277,8 @@ window.RADAR_LEXICON_OT = [
   "label": "hastens",
   "kind": "keyword",
   "forms": [
-   "hastens"
+   "hastens",
+   "pressing"
   ],
   "orig": "uwts אוּץ",
   "strongs": "H213",
@@ -88235,14 +88286,13 @@ window.RADAR_LEXICON_OT = [
   "certainty": "uncertain",
   "share": 100,
   "related": [],
-  "count": 1,
+  "count": 2,
   "first": [
-   19,
-   28,
-   22
+   1,
+   5,
+   13
   ],
-  "refs": "19.28.22",
-  "alignNone": true
+  "refs": "1.5.13 19.28.22"
  },
  {
   "id": "root-h6352",
@@ -88785,7 +88835,8 @@ window.RADAR_LEXICON_OT = [
   "label": "Sabtah",
   "kind": "name",
   "forms": [
-   "Sabtah"
+   "Sabtah",
+   "Sabta"
   ],
   "orig": "cabta סַבְתָּא",
   "strongs": "H5454",
@@ -88793,13 +88844,13 @@ window.RADAR_LEXICON_OT = [
   "certainty": "uncertain",
   "share": 100,
   "related": [],
-  "count": 1,
+  "count": 2,
   "first": [
    0,
    10,
    7
   ],
-  "refs": "0.10.7"
+  "refs": "0.10.7 12.1.9"
  },
  {
   "id": "name-babel",
@@ -89397,7 +89448,8 @@ window.RADAR_LEXICON_OT = [
   "label": "Jegar",
   "kind": "name",
   "forms": [
-   "Jegar"
+   "Jegar",
+   "sahadutha"
   ],
   "orig": "yegar sahaduwtha יְגַר שַׂהֲדוּתָא",
   "strongs": "H3026",
@@ -89405,15 +89457,14 @@ window.RADAR_LEXICON_OT = [
   "certainty": "uncertain",
   "share": 100,
   "related": [],
-  "count": 1,
+  "count": 2,
   "first": [
    0,
    31,
    47
   ],
   "refs": "0.31.47",
-  "compoundOnly": true,
-  "alignNone": true
+  "compoundOnly": true
  },
  {
   "id": "name-peniel",
@@ -89462,7 +89513,8 @@ window.RADAR_LEXICON_OT = [
   "label": "Zaphenath",
   "kind": "name",
   "forms": [
-   "Zaphenath"
+   "Zaphenath",
+   "paneah"
   ],
   "orig": "tsophnath pa'neach צׇפְנַת פַּעְנֵחַ",
   "strongs": "H6847",
@@ -89470,15 +89522,14 @@ window.RADAR_LEXICON_OT = [
   "certainty": "uncertain",
   "share": 100,
   "related": [],
-  "count": 1,
+  "count": 2,
   "first": [
    0,
    41,
    45
   ],
   "refs": "0.41.45",
-  "compoundOnly": true,
-  "alignNone": true
+  "compoundOnly": true
  },
  {
   "id": "name-zephon",
@@ -91932,7 +91983,8 @@ window.RADAR_LEXICON_OT = [
   "label": "Eth",
   "kind": "name",
   "forms": [
-   "Eth"
+   "Eth",
+   "kazin"
   ],
   "orig": "eth qatsiyn עֵת קָצִין",
   "strongs": "H6278",
@@ -91940,15 +91992,14 @@ window.RADAR_LEXICON_OT = [
   "certainty": "uncertain",
   "share": 100,
   "related": [],
-  "count": 1,
+  "count": 2,
   "first": [
    5,
    19,
    13
   ],
   "refs": "5.19.13",
-  "compoundOnly": true,
-  "alignNone": true
+  "compoundOnly": true
  },
  {
   "id": "name-hannathon",
@@ -95368,7 +95419,8 @@ window.RADAR_LEXICON_OT = [
   "label": "Keren",
   "kind": "name",
   "forms": [
-   "Keren"
+   "Keren",
+   "happuch"
   ],
   "orig": "qeren hap-puwk קֶרֶן הַפּוּךְ",
   "strongs": "H7163",
@@ -95376,15 +95428,14 @@ window.RADAR_LEXICON_OT = [
   "certainty": "uncertain",
   "share": 100,
   "related": [],
-  "count": 1,
+  "count": 2,
   "first": [
    17,
    42,
    14
   ],
   "refs": "17.42.14",
-  "compoundOnly": true,
-  "alignNone": true
+  "compoundOnly": true
  },
  {
   "id": "name-jaar",
@@ -95519,7 +95570,8 @@ window.RADAR_LEXICON_OT = [
   "label": "Hash",
   "kind": "name",
   "forms": [
-   "Hash"
+   "Hash",
+   "hash"
   ],
   "orig": "maher shalal chash baz מַהֵר שָׁלָל חָשׁ בַּז",
   "strongs": "H4122",
@@ -95527,15 +95579,19 @@ window.RADAR_LEXICON_OT = [
   "certainty": "uncertain",
   "share": 100,
   "related": [],
-  "count": 1,
+  "count": 3,
   "first": [
    15,
    8,
    4
   ],
-  "refs": "15.8.4",
+  "refs": "15.8.4 22.8.1 22.8.3",
   "compoundOnly": true,
-  "alignNone": true
+  "firstAlign": [
+   22,
+   8,
+   1
+  ]
  },
  {
   "id": "name-shiloah",
@@ -96364,7 +96420,8 @@ window.RADAR_LEXICON_OT = [
   "label": "Berothah",
   "kind": "name",
   "forms": [
-   "Berothah"
+   "Berothah",
+   "Berothai"
   ],
   "orig": "berowthah בֵּרוֹתָה",
   "strongs": "H1268",
@@ -96372,13 +96429,13 @@ window.RADAR_LEXICON_OT = [
   "certainty": "uncertain",
   "share": 100,
   "related": [],
-  "count": 1,
+  "count": 2,
   "first": [
-   25,
-   47,
-   16
+   9,
+   8,
+   8
   ],
-  "refs": "25.47.16"
+  "refs": "9.8.8 25.47.16"
  },
  {
   "id": "name-sibraim",
@@ -100299,7 +100356,8 @@ window.RADAR_LEXICON_OT = [
   "label": "sepher",
   "kind": "name",
   "forms": [
-   "sepher"
+   "sepher",
+   "sannah"
   ],
   "orig": "Qiryath Çannâh קִרְיַת־סֵ֫פֶר",
   "strongs": "H7158",
@@ -100308,13 +100366,13 @@ window.RADAR_LEXICON_OT = [
   "share": 100,
   "related": [],
   "compoundOnly": true,
-  "count": 4,
+  "count": 5,
   "first": [
    5,
    15,
    15
   ],
-  "refs": "5.15.15 5.15.16 6.1.11 6.1.12"
+  "refs": "5.15.15 5.15.16 5.15.49 6.1.11 6.1.12"
  },
  {
   "id": "name-zebub",
@@ -115873,5 +115931,179 @@ window.RADAR_LEXICON_OT = [
    29
   ],
   "refs": "19.23.29"
+ },
+ {
+  "id": "name-bacuth",
+  "label": "bacuth",
+  "kind": "name",
+  "forms": [
+   "bacuth"
+  ],
+  "orig": "ʼAllôwn Bâkûwth אַלּוֹן בָּכוּת",
+  "strongs": "H439",
+  "meaning": "Allon-Bakuth, a monumental tree.",
+  "certainty": "uncertain",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   0,
+   35,
+   8
+  ],
+  "refs": "0.35.8",
+  "compoundOnly": true
+ },
+ {
+  "id": "name-shahar",
+  "label": "shahar",
+  "kind": "name",
+  "forms": [
+   "shahar"
+  ],
+  "orig": "Tsereth hash-Shachar צֶרֶת הַשַּׁחַר",
+  "strongs": "H6890",
+  "meaning": "Tsereth-hash-Shachar, a place in Palestine.",
+  "certainty": "uncertain",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   5,
+   13,
+   19
+  ],
+  "refs": "5.13.19",
+  "compoundOnly": true
+ },
+ {
+  "id": "name-rishathaim",
+  "label": "rishathaim",
+  "kind": "name",
+  "forms": [
+   "rishathaim"
+  ],
+  "orig": "Kûwshan Rishʻâthayim כּוּשַׁן רִשְׁעָתַיִם",
+  "strongs": "H3573",
+  "meaning": "Cushan-Rishathajim, a Mesopotamian king.",
+  "certainty": "uncertain",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   6,
+   3,
+   8
+  ],
+  "refs": "6.3.8 6.3.10",
+  "compoundOnly": true
+ },
+ {
+  "id": "name-zeror",
+  "label": "Zeror",
+  "kind": "name",
+  "forms": [
+   "Zeror"
+  ],
+  "orig": "tsᵉrôwr צְרוֹר",
+  "strongs": "H6872",
+  "meaning": "Grandfather of Kish.",
+  "certainty": "uncertain",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   8,
+   9,
+   1
+  ],
+  "refs": "8.9.1"
+ },
+ {
+  "id": "name-recah",
+  "label": "Recah",
+  "kind": "name",
+  "forms": [
+   "Recah"
+  ],
+  "orig": "Rêkâh רֵכָה",
+  "strongs": "H7397",
+  "meaning": "Rekah, a place in Palestine.",
+  "certainty": "uncertain",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   12,
+   4,
+   12
+  ],
+  "refs": "12.4.12"
+ },
+ {
+  "id": "name-shalal",
+  "label": "shalal",
+  "kind": "name",
+  "forms": [
+   "shalal"
+  ],
+  "orig": "Mahêr Shâlâl Châsh Baz מַהֵר שָׁלָל חָשׁ בַּז",
+  "strongs": "H4122",
+  "meaning": "Maher-Shalal-Chash-Baz; the symbolical name of the son of Isaiah.",
+  "certainty": "uncertain",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   22,
+   8,
+   1
+  ],
+  "refs": "22.8.1 22.8.3",
+  "compoundOnly": true
+ },
+ {
+  "id": "name-baz",
+  "label": "baz",
+  "kind": "name",
+  "forms": [
+   "baz"
+  ],
+  "orig": "Mahêr Shâlâl Châsh Baz מַהֵר שָׁלָל חָשׁ בַּז",
+  "strongs": "H4122",
+  "meaning": "Maher-Shalal-Chash-Baz; the symbolical name of the son of Isaiah.",
+  "certainty": "uncertain",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   22,
+   8,
+   1
+  ],
+  "refs": "22.8.1 22.8.3",
+  "compoundOnly": true
+ },
+ {
+  "id": "name-hareseth",
+  "label": "hareseth",
+  "kind": "name",
+  "forms": [
+   "hareseth"
+  ],
+  "orig": "Qîyr Cheres קִיר חֶרֶשׂ",
+  "strongs": "H7025",
+  "meaning": "Kir-Cheres or Kir-Chareseth, a place in Moab.",
+  "certainty": "uncertain",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   22,
+   16,
+   7
+  ],
+  "refs": "22.16.7",
+  "compoundOnly": true
  }
 ];
