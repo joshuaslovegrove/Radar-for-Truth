@@ -125,7 +125,7 @@ with it will anchor them. Especially in this modern world.
   verse lists, dictionary, Treasury, Reference-mode, and Kid-story
   shards are kept once opened. A book never opened
   needs a connection the first time. The Settings menu
-  carries one "Download All for Offline" button: all 199
+  carries one "Download All for Offline" button: all 200
   files (66 books and every layer, about 61 MB — most
   of it Reference-mode word-study files, best on
   Wi-Fi) kept in one tap, with plain progress and a re-check that counts what
@@ -4745,3 +4745,11 @@ via OpenBible.info are CC BY 4.0. Full list in
     checked, zero unchecked, 907 without; Fürst
     343 checked; 564 still have neither own
     extract. Download All 200 files, about 61 MB.
+
+195ck. Partials recount v295 (Dec 26, 2026; Joshua:
+    partials recount): every Reference shelf
+    recounted from the shards; one stale label
+    found and fixed — the README Download All
+    line still said 199 files after the Fürst
+    shard made it 200. No shelf counts changed.
+    Download All 200 files, about 61 MB.

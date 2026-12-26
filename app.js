@@ -1,3 +1,4 @@
+/* Partials recount v295 (Dec 26, 2026): stale README Download All 199 corrected to 200; no shelf counts changed. Cache v295. */
 /* Reference completion batch 34 v294 (Dec 26, 2026;
    Joshua: next): labeled root-pointer batch.
    Count correction first: v293 shipped "93 token
@@ -25763,7 +25764,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v294";
+const OFFLINE_CACHE = "radar-reference-completion-v295";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
