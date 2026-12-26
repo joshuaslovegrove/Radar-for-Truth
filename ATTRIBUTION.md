@@ -366,7 +366,7 @@
   cap removed v255; its 11 chapters without a note show
   a labeled absence row, v261); Henry shown as labeled
   full commentary sections (4,249 sections, v304 —
-  Joshua accepted the size; 8 group shards lazy-loaded
+  Joshua accepted the size; 19 small shards lazy-loaded
   in Reference only), never Scripture. Henry's Concise Commentary was not used: the
   abridgement's public-domain status could not be verified.
 - **ISBE (v70):** *International Standard Bible Encyclopedia*,

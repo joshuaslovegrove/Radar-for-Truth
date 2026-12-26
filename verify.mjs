@@ -5,7 +5,7 @@
        Counts books/chapters/verses from the bundled
        data/books/*.js, diffs the per-book table
        against README, recomputes the bundle checksum,
-       checks the Download All manifest (206 files,
+       checks the Download All manifest (217 files,
        all present), counts traced entries
        (4,520 OT / 2,631 NT), checks Kid story
        counts/labels (232 cards, 217 printed
@@ -51,7 +51,7 @@ const files = readdirSync(booksDir)
 
 const EXPECTED = {
   books: 66, chapters: 1189, verses: 31102,
-  downloadAll: 206, tracedOT: 4520, tracedNT: 2631,
+  downloadAll: 217, tracedOT: 4520, tracedNT: 2631,
   morphTokens: 443260, morphTaggedVerses: 31062,
   morphUntaggedVerses: 40,
   alignedFirst: 5454, firstAlign: 1325, alignNone: 372,
@@ -167,7 +167,7 @@ check("per-book table matches README",
 /* Download All manifest: the offlineFileList() array in
    app.js plus one data/books/<slug>.js and one
    data/morph/<slug>.js per BOOKMETA entry must total
-   206, and every listed file must exist. */
+   217, and every listed file must exist. */
 const appJs = readFileSync(join(root, "app.js"), "utf8");
 const listMatch = appJs.match(
   /function offlineFileList\(\) \{([\s\S]*?)\n\}/);
@@ -184,7 +184,7 @@ const manifest = listed.concat(
   bookmeta.map(b => "data/books/" + b.slug + ".js"),
   bookmeta.map(b => "data/morph/" + b.slug + ".js"));
 const missingFiles = manifest.filter(f => !existsSync(join(root, f)));
-check("Download All manifest = 206 files",
+check("Download All manifest = 217 files",
   manifest.length === EXPECTED.downloadAll,
   manifest.length + " listed (" + listed.length +
   " named + " + bookmeta.length + " books + " +
@@ -860,9 +860,8 @@ const shardKeys = files => {
   for (const f of files) Object.assign(out, loadShard(f));
   return out;
 };
-const henry = shardKeys(["henry-1.js", "henry-2.js",
-  "henry-3.js", "henry-4.js", "henry-5.js",
-  "henry-6.js", "henry-7.js", "henry-8.js"]);
+const henry = shardKeys(Array.from({length: 19},
+  (_, i) => "henry-" + (i + 1) + ".js"));
 const henryChapters = new Set(Object.keys(henry)
   .map(k => k.split(".").slice(0, 2).join(".")));
 const henryTrunc = Object.values(henry)
@@ -873,7 +872,7 @@ check("Henry sections",
     henryTrunc === 0,
   Object.keys(henry).length + " full sections, " +
   henryChapters.size + " chapters, " + henryTrunc +
-  " excerpts (v304 Henry full, 8 group shards)");
+  " excerpts (v304 Henry full, 19 small shards)");
 const isbe = loadShard("isbe.js");
 const isbeTrunc = Object.values(isbe)
   .filter(t => String(t).trimEnd().endsWith("…")).length;
@@ -1516,7 +1515,7 @@ check("v304 ISBE fuller + Henry full + keyboard pills",
   idxHtml.includes("about 92 MB") &&
   idxHtml.includes("3,050 entries complete") &&
   offlineCache === "radar-reference-completion-v304" && swCache === offlineCache,
-  "ISBE 1,800-char openings 3,050 complete/942 labeled; Henry 4,249 full sections 8 shards; Download All 206 files about 92 MB; primary pills lift above keyboard, Journal Save sticks, no double-lift");
+  "ISBE 1,800-char openings 3,050 complete/942 labeled; Henry 4,249 full sections 19 shards; Download All 217 files about 92 MB; primary pills lift above keyboard, Journal Save sticks, no double-lift");
 
 process.exit(failures ? 1 : 0);
 

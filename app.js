@@ -1,4 +1,4 @@
-/* ISBE fuller + Henry full v304 (Joshua Dec 26, 2026 ~1:46 AM: ISBE fuller openings, Henry full next, pills and points): ISBE openings 600->1,800 chars, 3,050 of 3,992 entries complete, 942 labeled openings; Henry 4,249 full sections in 8 group shards, zero excerpts. Download All 206 files, about 92 MB. Cache v304. */
+/* ISBE fuller + Henry full v304 (Joshua Dec 26, 2026 ~1:46 AM: ISBE fuller openings, Henry full next, pills and points): ISBE openings 600->1,800 chars, 3,050 of 3,992 entries complete, 942 labeled openings; Henry 4,249 full sections in 19 small shards, zero excerpts. Download All 217 files, about 92 MB. Cache v304. */
 /* Pills and Points v303 (Joshua Dec 26, 2026 ~1:43 AM: remaining ergonomics): 10px pill gaps, 52px secondary / 56px primary pills, sticky Settings head and Search/Guide search, scroll containment, shorter classroom notes. Scripture/source untouched. Points surface v300 (Joshua Dec 26, 2026
    ~1:33 AM: harder to find points in paragraphs;
    bullets surface points): bold lead labels,
@@ -20043,6 +20043,10 @@ function appendHeavyLexicon(drawer, label, forms, strongs, origin) {
     }).catch(() => heavyLoadNote(ctxSlot, "Ancient context"));
 }
 const JFB_GROUPS = [[0,4],[5,10],[11,16],[17,21],[22,38],[39,43],[44,56],[57,65]];
+/* Henry full v304: 19 small shards, lazy per book range. */
+const HENRY_GROUPS = [[0,1],[2,4],[5,7],[8,10],[11,13],[14,16],
+  [17,17],[18,18],[19,21],[22,24],[25,26],[27,31],[32,35],
+  [36,38],[39,40],[41,42],[43,43],[44,50],[51,65]];
 function commentaryLookup(data, origin) {
   /* exact verse, else nearest preceding note in the
      chapter; at a chapter head whose first note sits
@@ -20068,12 +20072,13 @@ function appendCommentary(thread, origin) {
   slot.className = "commentary-slot";
   thread.appendChild(slot);
   const gi = JFB_GROUPS.findIndex(g => origin[0] >= g[0] && origin[0] <= g[1]);
+  const hi = HENRY_GROUPS.findIndex(g => origin[0] >= g[0] && origin[0] <= g[1]);
   const sources = [
     { file: "data/jfb-" + (gi + 1) + ".js", key: "RADAR_JFB_" + (gi + 1),
       name: "Jamieson-Fausset-Brown Commentary (1871)",
       kind: "jfb" },
-    { file: "data/henry-" + (gi + 1) + ".js",
-      key: "RADAR_HENRY_" + (gi + 1),
+    { file: "data/henry-" + (hi + 1) + ".js",
+      key: "RADAR_HENRY_" + (hi + 1),
       name: "Matthew Henry's Complete Commentary (1706–1721)",
       kind: "henry" }
   ];
@@ -26221,6 +26226,12 @@ function offlineFileList() {
     "data/henry-3.js", "data/henry-4.js",
     "data/henry-5.js", "data/henry-6.js",
     "data/henry-7.js", "data/henry-8.js",
+    "data/henry-9.js", "data/henry-10.js",
+    "data/henry-11.js", "data/henry-12.js",
+    "data/henry-13.js", "data/henry-14.js",
+    "data/henry-15.js", "data/henry-16.js",
+    "data/henry-17.js", "data/henry-18.js",
+    "data/henry-19.js",
     "data/isbe.js", "data/heavy-context.js",
     /* Strong's full entries v251 */
     "data/strongs-h1.js", "data/strongs-h2.js",

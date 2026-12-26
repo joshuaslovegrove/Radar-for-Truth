@@ -125,7 +125,7 @@ with it will anchor them. Especially in this modern world.
   verse lists, dictionary, Treasury, Reference-mode, and Kid-story
   shards are kept once opened. A book never opened
   needs a connection the first time. The Settings menu
-  carries one "Download All for Offline" button: all 206
+  carries one "Download All for Offline" button: all 217
   files (66 books and every layer, about 92 MB — most
   of it Reference-mode word-study files, best on
   Wi-Fi) kept in one tap, with plain progress and a re-check that counts what
@@ -3407,7 +3407,7 @@ section). Duplicate check labels fail the run.
 books/chapters/verses (66 / 1,189 / 31,102), diffs
 the per-book table below against the bundle,
 recomputes the bundle checksum published below,
-checks the Download All manifest (206 files, every
+checks the Download All manifest (217 files, every
 one present on disk), counts the traced entries
 (4,520 OT / 2,631 NT), recounts the morphology
 shards (443,260 tagged words, 31,062 tagged
@@ -4963,9 +4963,9 @@ via OpenBible.info are CC BY 4.0. Full list in
     3,050 entries complete, 942 labeled openings
     per entry in the pill; Henry 4,249 full
     sections from CrossWire MHC v2.2/CCEL, zero
-    excerpts, 8 group shards lazy-loaded in
+    excerpts, 19 small shards lazy-loaded in
     Reference only (old henry-ot/nt shards removed);
-    Download All 206 files, about 92 MB, Wi-Fi
+    Download All 217 files, about 92 MB, Wi-Fi
     warning stands before the tap. Keyboard:
     primary pills and bottom docks lift above the
     on-screen keyboard (--kb-inset from

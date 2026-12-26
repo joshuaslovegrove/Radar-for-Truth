@@ -1,4 +1,4 @@
-/* v304 ISBE fuller openings (1,800 chars, 3,050 complete) + Henry full sections (4,249, 8 group shards). Download All 206 files, about 92 MB. */
+/* v304 ISBE fuller openings (1,800 chars, 3,050 complete) + Henry full sections (4,249, 19 small shards). Download All 217 files, about 92 MB. */
 /* v303 Pills and Points ergonomics: gaps, targets, sticky primaries. */
 /* v299 simplify/bullet polish: dynamic wording, Topics phone two-column, Journal box restored. */
 /* v298 bullet order/flow: editorial walls to one-idea bullets; Scripture/source text untouched. */
