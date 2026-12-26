@@ -93,40 +93,8 @@ if(q.get('mode')==='kid')document.body.classList.add('trail-focus');}}catch(e){}
            the panel. Close returns to the seed exact;
            Settings underneath never scrolls. Every
            control keeps its id and handler. -->
-      <div class="settings-toggles" role="group" aria-label="Quick switches">
-      <div class="settings-switch-row">
-        <span class="settings-switch-label" id="studyMarksToggleLabel">Study marks</span>
-        <button id="studyMarksToggle" class="settings-switch" type="button" role="switch" aria-checked="false" aria-labelledby="studyMarksToggleLabel" ><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span><span class="switch-word">Off</span></button>
-      </div>
-      <div class="settings-switch-row">
-        <span class="settings-switch-label" id="questionSwitchLabel">? lesson marks</span>
-        <button id="questionSwitch" class="settings-switch" type="button" role="switch" aria-checked="true" aria-labelledby="questionSwitchLabel" ><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span><span class="switch-word">On</span></button>
-      </div>
-      <div class="settings-switch-row">
-        <span class="settings-switch-label" id="journalPromptToggleLabel">Journal prompts</span>
-        <button id="journalPromptToggle" class="settings-switch" type="button" role="switch" aria-checked="true" aria-labelledby="journalPromptToggleLabel" ><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span><span class="switch-word">On</span></button>
-      </div>
-      </div>
-      <div id="backupReminder" class="backup-reminder hidden">
-        <span id="backupReminderText"></span>
-        <button id="backupReminderDismiss" class="btn" type="button"
-          aria-label="Not now — dismiss this backup reminder in Settings">Not now</button>
-      </div>
-      <div class="settings-seeds" role="group" aria-label="Settings sections">
-        <button id="settingsReadingSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Reading</strong><span id="settingsReadingStatus">Guided</span></button>
-        <button id="settingsListenSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Listen</strong><span id="settingsListenStatus">Normal speed</span></button>
-        <button id="settingsBackupSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Backup</strong><span id="settingsBackupStatus">Never backed up</span></button>
-        <button id="settingsOfflineSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Offline</strong><span id="settingsOfflineStatus">Offline: checking…</span></button>
-        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v327 · licenses</span></button>
-        <button id="howtoBtn" class="settings-seed-pill settings-guide-seed" type="button"
-          data-guide-context="settings" aria-haspopup="dialog"
-          aria-expanded="false" aria-controls="seedPopup"
-          aria-label="Guide — modes and guided walks, opens popup"><strong>Guide</strong><span>Pills and Points · walks</span></button>
-        <button id="settingsRequestSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Make a request</strong><span>Ideas · problems · questions</span></button>
-      </div>
-      <div id="aaSettingsOffline" class="settings-popup-bodies">
-      <div id="settingsReadingBody" class="settings-popup-body hidden">
-        <p class="study-popup-intro">Text, theme, depth, and the classroom.</p>
+      <div id="settingsReadingBody" class="settings-reading-open">
+        <!-- Declutter v328: Text & Display and Deep dive mode stand open at the top of Settings. -->
       <!-- Minimalist cleanup v325: Easy reading and
            A-/A+ stand together under Text & Display;
            Guide carries only a link here. -->
@@ -176,6 +144,37 @@ if(q.get('mode')==='kid')document.body.classList.add('trail-focus');}}catch(e){}
       </div>
       <p class="aa-note" id="classroomNote" role="status">Starter opens parts as curiosity reaches them. Scripture, Listen, Save, Search never lock.</p>
       </div>
+      <div class="settings-toggles" role="group" aria-label="Quick switches">
+      <div class="settings-switch-row">
+        <span class="settings-switch-label" id="studyMarksToggleLabel">Study marks</span>
+        <button id="studyMarksToggle" class="settings-switch" type="button" role="switch" aria-checked="false" aria-labelledby="studyMarksToggleLabel" ><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span><span class="switch-word">Off</span></button>
+      </div>
+      <div class="settings-switch-row">
+        <span class="settings-switch-label" id="questionSwitchLabel">? lesson marks</span>
+        <button id="questionSwitch" class="settings-switch" type="button" role="switch" aria-checked="true" aria-labelledby="questionSwitchLabel" ><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span><span class="switch-word">On</span></button>
+      </div>
+      <div class="settings-switch-row">
+        <span class="settings-switch-label" id="journalPromptToggleLabel">Journal prompts</span>
+        <button id="journalPromptToggle" class="settings-switch" type="button" role="switch" aria-checked="true" aria-labelledby="journalPromptToggleLabel" ><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span><span class="switch-word">On</span></button>
+      </div>
+      </div>
+      <div id="backupReminder" class="backup-reminder hidden">
+        <span id="backupReminderText"></span>
+        <button id="backupReminderDismiss" class="btn" type="button"
+          aria-label="Not now — dismiss this backup reminder in Settings">Not now</button>
+      </div>
+      <div class="settings-seeds settings-summary-rows" role="group" aria-label="Settings sections">
+        <button id="settingsListenSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Listen</strong><span id="settingsListenStatus">Normal speed</span></button>
+        <button id="settingsBackupSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Backup</strong><span id="settingsBackupStatus">Never backed up</span></button>
+        <button id="settingsOfflineSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Offline</strong><span id="settingsOfflineStatus">Offline: checking…</span></button>
+        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v328 · licenses</span></button>
+        <button id="howtoBtn" class="settings-seed-pill settings-guide-seed" type="button"
+          data-guide-context="settings" aria-haspopup="dialog"
+          aria-expanded="false" aria-controls="seedPopup"
+          aria-label="Guide — modes and guided walks, opens popup"><strong>Guide</strong><span>Pills and Points · walks</span></button>
+        <button id="settingsRequestSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Make a request</strong><span>Ideas · problems · questions</span></button>
+      </div>
+      <div id="aaSettingsOffline" class="settings-popup-bodies">
       <div id="settingsListenBody" class="settings-popup-body hidden">
         <p class="study-popup-intro">Voice, speed, and where Listen stops.</p>
       <p class="aa-label" id="aaVoiceLabel">Listen voice</p>
@@ -294,7 +293,7 @@ What happened, or what I wish for:</textarea>
       </div>
       <div id="settingsSourcesBody" class="settings-popup-body hidden">
         <p class="study-popup-intro">Where every word and source comes from.</p>
-        <p class="aa-version">Radar for Truth — v327</p>
+        <p class="aa-version">Radar for Truth — v328</p>
         <div class="study-popup-choices">
           <button id="bsbCountsChoice" class="study-popup-choice"
             type="button" aria-haspopup="dialog"
@@ -731,7 +730,7 @@ What happened, or what I wish for:</textarea>
       <button id="overviewToggle" class="overview-link" type="button"
         aria-expanded="false" aria-controls="contextCard">▸ Overview &amp; key words</button>
         <button id="offlinePill" class="btn offline-pill hidden" type="button"
-          aria-label="Offline status — open Settings to download for offline">Offline: checking…</button>
+          aria-label="Offline — open Settings for offline status">Offline</button>
         <button id="installPillBtn" class="btn offline-pill install-pill install-open hidden" type="button"
           aria-haspopup="dialog" aria-controls="seedPopup" aria-expanded="false"
           aria-label="Install Radar on your home screen — opens the steps for this device">⬇ Install app</button>
@@ -969,12 +968,12 @@ What happened, or what I wish for:</textarea>
       <div class="study-seeds" role="group" aria-label="Study sections">
         <button class="study-seed-pill" type="button" data-study-seed="trails" aria-haspopup="dialog"
           aria-expanded="false" aria-controls="seedPopup">
-          <strong>Trails</strong>
+          <strong>Guided Trails</strong>
           <span class="study-card-progress" data-study-progress="trails"></span>
         </button>
         <button class="study-seed-pill" type="button" data-study-seed="doctrine" aria-haspopup="dialog"
           aria-expanded="false" aria-controls="seedPopup">
-          <strong>Doctrine</strong>
+          <strong>Follow the Doctrine</strong>
           <span class="study-card-progress" data-study-progress="doctrine"></span>
         </button>
         <button class="study-seed-pill" type="button" data-study-seed="topics-foundations" aria-haspopup="dialog"
@@ -984,9 +983,13 @@ What happened, or what I wish for:</textarea>
         </button>
         <button class="study-seed-pill" type="button" data-study-seed="plans" aria-haspopup="dialog"
           aria-expanded="false" aria-controls="seedPopup">
-          <strong>Plans</strong>
+          <strong>Reading Plans</strong>
           <span class="study-card-progress" data-study-progress="plans"></span>
         </button>
+        <div class="study-garden-card">
+          <p id="gardenPreview" class="garden-preview study-card-subtitle" role="status"></p>
+          <div id="seedGarden" class="seed-garden"></div>
+        </div>
       </div>
       <div class="study-seed-panel hidden" id="studySeedPanel-trails"></div>
       <div class="study-seed-panel hidden" id="studySeedPanel-doctrine"></div>
@@ -1002,14 +1005,12 @@ What happened, or what I wish for:</textarea>
       <!-- Garden preview v137: stage counts stand
            visible in one compact line; the pill below
            still opens the full garden. -->
-      <p id="gardenPreview" class="garden-preview" role="status"></p>
+
       <!-- Garden reassurance v150 (Joshua, Dec 25
            2026, 4:11 AM): the plant metaphor never
            implies withering — one tiny line stands
            with the preview, before the pill opens,
            empty garden and seeded alike. -->
-      <p id="gardenReassurance" class="garden-reassurance">Saved words only grow — nothing withers on a break.</p>
-      <div id="seedGarden" class="seed-garden"></div>
     </div>
     <div id="studySubHead" class="study-sub-head hidden">
       <button id="studyBackBtn" class="btn study-back-btn" type="button">← Back to Study</button>
@@ -1334,23 +1335,15 @@ What happened, or what I wish for:</textarea>
            links that open Settings at the right
            control; guided walks below still switch
            mode honestly when one starts. -->
+      <!-- Declutter v328: no duplicate switches in
+           the Guide — Easy reading, mode, ? marks,
+           and classroom live in Settings only. One
+           quiet link stands here. -->
       <div class="help-settings-links" role="group"
-        aria-label="Settings shortcuts">
-        <div class="guide-settings-row" role="group"
-          aria-label="Settings shortcuts — Easy reading, mode, lesson marks, classroom">
-          <button class="btn help-settings-link guide-setting-pill" type="button"
-            data-settings-link="easy"
-            aria-label="Easy reading — open in Settings, Reading, Text and Display">Easy reading</button>
-          <button class="btn help-settings-link guide-setting-pill" type="button"
-            data-settings-link="mode"
-            aria-label="Deep dive mode — open in Settings">Mode</button>
-          <button class="btn help-settings-link guide-setting-pill" type="button"
-            data-settings-link="question"
-            aria-label="? lesson marks — open in Settings">? marks</button>
-          <button class="btn help-settings-link guide-setting-pill" type="button"
-            data-settings-link="classroom"
-            aria-label="Word Panel classroom — open in Settings">Classroom</button>
-        </div>
+        aria-label="Settings">
+        <button class="btn help-settings-link guide-open-settings" type="button"
+          data-settings-link="easy"
+          aria-label="Open Settings — Easy reading, mode, lesson marks, classroom">Open Settings →</button>
       </div>
       <!-- Guide walk seed v217 (Joshua, Dec 25 2026,
            ~12:59 PM screenshot): the tall walk card
@@ -1397,7 +1390,7 @@ What happened, or what I wish for:</textarea>
         </div>
       </div>
       <div id="guideSearchResults" class="guide-search-results hidden" role="group" aria-label="Matching Guide answers"></div>
-      <div class="settings-seeds guide-seeds" role="group" aria-label="Guide sections">
+      <div class="settings-seeds guide-seeds guide-accordion-rows" role="group" aria-label="Guide sections">
         <button id="guideQuickSeed" class="settings-seed-pill guide-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Quick reference</strong><span>7 steps in order</span></button>
         <button id="guideReadingSeed" class="settings-seed-pill guide-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Reading</strong><span>4 questions</span></button>
         <button id="guideDivesSeed" class="settings-seed-pill guide-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Word Dives &amp; Garden</strong><span>8 questions</span></button>
@@ -1462,7 +1455,7 @@ What happened, or what I wish for:</textarea>
       <details class="faq-details">
         <summary>Words or buttons too small?</summary>
         <p class="note">Turn on <strong>Easy reading</strong> in
-          <strong>Settings → Reading → Text &amp; Display</strong>,
+          <strong>Settings → Text &amp; Display</strong>,
           beside the A− / A+ text size. Words and buttons
           grow (reading text starts at 17px; A− / A+ run about
           12–32px, Easy reading lifts to at least 28px and
@@ -1633,7 +1626,7 @@ What happened, or what I wish for:</textarea>
           <strong>Reference</strong> depth is offered, never forced.
           Nothing is scored. Scripture, Listen, Save,
           Search, Settings, your place, and backup are
-          never locked. <strong>Settings → Reading → Word Panel
+          never locked. <strong>Settings → Word Panel
           classroom</strong> carries two choices:
           <strong>Starter unlocks</strong> and
           <strong>Everything open</strong>.

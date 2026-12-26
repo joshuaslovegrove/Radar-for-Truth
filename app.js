@@ -1,3 +1,4 @@
+/* Declutter v328 (Joshua Dec 26, 2026 2:19 PM spec): Read canvas quiet (auto-hide stands, Easy fixed; offline pill only when connectivity is lost; first-visit banners retire permanently once dismissed); Guide lookup accordion (one Open Settings link, no duplicate switches; Quick reference, questions, shortcuts as one-line rows); Settings Text & Display + Deep dive mode open at top, Listen/Backup/Offline/Sources/Guide/Request as one-line summary rows; Word Panel footer one bar Prev / Save / menu (Share, Copy Link, Compare) / Next; zero-entry source pills omitted (absence counts stand in Sources); Study five clean cards. BSB, labels, shortcuts, backup untouched. Cache v328. */
 /* Everyday capabilities v327 (Joshua Dec 26, 2026 2:13 PM spec): verse pill leads Listen/Copy verse/Note with quoted exact-BSB copy; Share discovery clean plain text (exact verse, lemma/transliteration, plain sense labeled, saved note, link); Search scope All/Old Testament/New Testament/Current Book with counts; Follow voice toggle on Listen mini-player (highlight always, scroll/page only when on, remembered); amber Settings dot + Quick Export in Backup only at 5+ saved items and no export in 30 days; print/journal BSB attribution kept. BSB untouched. Cache v327. */
 /* Navigation upgrades v326 (Joshua Dec 26, 2026 2:07 PM): return road is one floating pill in thumb range naming its origin, dismiss beside it, lifting above Listen mini-player/Trail dock/keyboard; shorthand resume — Continue card and picker quick pill read Resume with exact place, picker jump box shows shorthand examples (gen 1, ps 23:1); book flow strip at chapter end steps book to book with chapter-of-book standing; Pages swipe gains mouse/trackpad drag and swipe anywhere on the reading surface with a gentle page-turn settle, buttons/edge taps/keys unchanged. BSB and labels untouched. Cache v326. */
 /* Minimalist cleanup v325 (Joshua Dec 26, 2026 2:00 PM spec): Guide Easy switch removed (link to Settings Reading Text & Display, Easy + A-/A+ grouped); Install tucked in Settings Offline once Read note dismissed, Guide install road points there; panel header one quiet depth pill opening Kid/Guided/Reference chooser; footer Save one-tap Saved check state, Add note Fruit optional secondary; ? marks and starter nudges auto-retire after Word/Root/Branch/Fruit each opened 3 times unless reader chose otherwise, Settings switch restores; Backup/Offline one-sentence summaries, detail in Learn more. BSB, labels, shortcuts, backup shape preserved. Cache v325. */
@@ -6125,8 +6126,7 @@ function openSettingsAt(which) {
   /* Settings seeds v215: shortcuts land on the switch
      itself, or break the right seed popup open and
      focus the chosen control inside it. */
-  const seedFor = { easy: "reading", mode: "reading",
-    classroom: "reading", offline: "offline" };
+  const seedFor = { offline: "offline" };
   const target = which === "easy" ? els.easySwitch
     : which === "mode"
     ? ({ kid: els.diveModeKid, light: els.diveModeLight,
@@ -6171,8 +6171,6 @@ function paintSwitch(btn, on) {
   if (word) word.textContent = on ? "On" : "Off";
 }
 const SETTINGS_SEEDS = [
-  ["reading", "settingsReadingSeed", "settingsReadingBody",
-   "Reading — text, depth, and classroom"],
   ["listen", "settingsListenSeed", "settingsListenBody",
    "Listen — voice and speed"],
   ["backup", "settingsBackupSeed", "settingsBackupBody",
@@ -15279,7 +15277,7 @@ function paintSeedGarden() {
      behind its own centered seed pill below the
      study cards — closed fresh, state remembered,
      honest count in the label. */
-  const pillLabel = "Saved words — your garden" +
+  const pillLabel = "Saved Words Garden" +
     (entries.length
       ? " · " + entries.length +
         (entries.length === 1 ? " word" : " words")
@@ -15305,7 +15303,7 @@ function paintSeedGarden() {
   note.className = "note seed-garden-note";
   note.textContent = entries.length +
     (entries.length === 1 ? " saved word" : " saved words") +
-    " · tap one to dig again. Time away costs nothing.";
+    " · tap one to dig again. Saved words only grow — nothing withers on a break.";
   gbody.appendChild(note);
   const filterRow = document.createElement("div");
   filterRow.className = "ref-list pill-wrap garden-filter-row";
@@ -16952,13 +16950,33 @@ function renderPanel() {
      Compare rests (Kid, untraced) Prev and Next
      center as a pair; in a walk they rest hidden
      and Compare stands alone. */
+  /* Declutter v328: one clean footer bar —
+     Prev left, Save + compact menu center,
+     Next right. Share, Copy Link, and Compare
+     stand inside the menu popup; every action
+     keeps its handler and label. */
   const footRow1 = document.createElement("div");
-  footRow1.className = "panel-foot-row";
-  const footRow2 = document.createElement("div");
-  footRow2.className = "panel-foot-row panel-foot-row-step";
+  footRow1.className = "panel-foot-row panel-foot-bar";
+  const footRow2 = footRow1;
+  const footMenuBody = document.createElement("div");
+  footMenuBody.className = "panel-foot-menu-body hidden";
+  const footMenuBtn = document.createElement("button");
+  footMenuBtn.type = "button";
+  footMenuBtn.className = "btn bridge-btn panel-foot-menu-btn";
+  footMenuBtn.textContent = "\u2022\u2022\u2022";
+  footMenuBtn.setAttribute("aria-label",
+    "More word actions — Share, Copy Link, Compare");
+  footMenuBtn.setAttribute("aria-haspopup", "dialog");
+  footMenuBtn.setAttribute("aria-expanded", "false");
+  footMenuBtn.addEventListener("click", () => {
+    footMenuBtn.setAttribute("aria-expanded", "true");
+    const ok = openSeedPopup(footMenuBtn, footMenuBody,
+      "More word actions", () =>
+        footMenuBtn.setAttribute("aria-expanded", "false"));
+    if (!ok) footMenuBtn.setAttribute("aria-expanded", "false");
+  });
   if (els.panelFoot) {
-    els.panelFoot.append(footRow1, footRow2);
-    footRow1.appendChild(saveRow);
+    els.panelFoot.append(footRow1, footMenuBody);
   } else foot.appendChild(saveRow);
   /* Gentle engagement v84: Share beside Save — Save
      stays the sole primary footer action, Share is
@@ -16975,7 +16993,7 @@ function renderPanel() {
       deepLinkUrl(studyOrigin[0], studyOrigin[1],
         studyOrigin[2], currentDiveStrongs()),
       shareBtn));
-  if (els.panelFoot) footRow1.appendChild(shareBtn);
+  if (els.panelFoot) footMenuBody.appendChild(shareBtn);
   else foot.appendChild(shareBtn);
   /* Micro-UX v198: explicit Copy Link in the Word
      Panel too, exact verse + Strong's deep link. */
@@ -17000,15 +17018,15 @@ function renderPanel() {
       }, 1800);
     });
   });
-  if (els.panelFoot) footRow1.appendChild(copyLinkBtn);
+  if (els.panelFoot) footMenuBody.appendChild(copyLinkBtn);
   else foot.appendChild(copyLinkBtn);
   /* Thought weaving v90: compare pin beside Share;
      the side-by-side card stands above the foot. */
   const compareBtn = buildCompareButton(node);
   if (els.panelFoot) {
-    footRow2.appendChild(buildStepButton(-1));
-    if (compareBtn) footRow2.appendChild(compareBtn);
-    footRow2.appendChild(buildStepButton(1));
+    if (compareBtn) footMenuBody.appendChild(compareBtn);
+    footRow1.append(buildStepButton(-1), saveRow,
+      footMenuBtn, buildStepButton(1));
   } else if (compareBtn) foot.appendChild(compareBtn);
   /* Seed explainers v102: ? for the pinned foot itself */
   if (els.panelFoot) {
@@ -21363,22 +21381,13 @@ function heavyBlock(slot, label, text, note, key, opts) {
    rendered after the shard loaded and the key is
    truly missing; load failure says that instead. */
 function absenceRow(slot, label) {
-  const row = document.createElement("div");
-  row.className = "seed-pill-row absence-row";
-  const pill = document.createElement("div");
-  pill.className = "seed-pill seed-pill-absence";
-  pill.setAttribute("role", "note");
-  pill.setAttribute("aria-label", label);
-  const g = document.createElement("span");
-  g.className = "seed-pill-glyph";
-  g.setAttribute("aria-hidden", "true");
-  g.textContent = "\u25cb";
-  const lab = document.createElement("span");
-  lab.className = "seed-pill-label";
-  lab.textContent = label;
-  pill.append(g, lab);
-  row.appendChild(pill);
-  slot.appendChild(row);
+  /* Declutter v328: zero-entry source pills are
+     omitted entirely — no disabled or empty
+     placeholders in Root or Branch. The absence
+     counts and bases stand in Sources & credits,
+     so nothing is hidden about coverage; the
+     label argument is kept for callers. */
+  void slot; void label;
 }
 function heavyLoadNote(slot, name) {
   const p = document.createElement("p");
@@ -28385,7 +28394,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v327";
+const OFFLINE_CACHE = "radar-reference-completion-v328";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
@@ -28531,18 +28540,23 @@ function paintOfflineStatus() {
        returns only when action is needed: not
        kept, partly kept, or re-download after
        an update refreshes the kept files. */
-    const ready = inApk ||
-      (offlineKeptLast !== null &&
-       offlineKeptLast >= total);
-    const hide = ready || offlineKeptLast === null ||
-      !("caches" in window);
-    pill.classList.toggle("hidden", hide);
-    pill.textContent = offlineShortText();
+    /* Declutter v328: no Offline pill on the Read
+       canvas while connected — checking, ready,
+       and action states all rest here; the full
+       status stands in Settings -> Offline. One
+       tiny Offline indicator shows only when the
+       device actually loses connectivity. */
+    const offlineNow = typeof navigator !== "undefined" &&
+      navigator.onLine === false;
+    pill.classList.toggle("hidden", !offlineNow);
+    pill.textContent = "Offline";
     pill.setAttribute("aria-label", text +
       " — open Settings to download for offline");
   }
   if (typeof paintSettingsSeeds === "function") paintSettingsSeeds();
 }
+window.addEventListener("online", paintOfflineStatus);
+window.addEventListener("offline", paintOfflineStatus);
 function setupDownloadAll() {
   const btn = $("downloadAllBtn");
   const status = $("downloadAllStatus");

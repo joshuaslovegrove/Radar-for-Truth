@@ -5552,3 +5552,33 @@ via OpenBible.info are CC BY 4.0. Full list in
       exact BSB attribution, clean margins
     Download All unchanged, 217 files, about
     92 MB. Cache v327.
+
+225cn. Declutter v328
+    (Dec 26, 2026; Joshua 2:19 PM spec).
+    Points:
+    - Read canvas quiet: auto-hide stands
+      (Easy reading fixed); Offline pill
+      only when connectivity is lost, full
+      status in Settings; first-visit
+      banners retire permanently once
+      dismissed
+    - Guide lookup accordion: one Open
+      Settings link, no duplicate switches;
+      Quick reference, questions, and
+      shortcuts as one-line rows
+    - Settings: Text & Display and Deep
+      dive mode open at top; Listen,
+      Backup, Offline, Sources, Guide,
+      Request as one-line summary rows
+    - Word Panel footer one bar: Prev,
+      Save, menu (Share, Copy Link,
+      Compare), Next
+    - Zero-entry source pills omitted in
+      Root and Branch; absence counts
+      stand in Sources & credits
+    - Study five clean cards: Guided
+      Trails, Follow the Doctrine, Topics
+      & Foundations, Reading Plans, Saved
+      Words Garden
+    Download All unchanged, 217 files, about
+    92 MB. Cache v328.

@@ -4063,7 +4063,8 @@ body.trail-focus #kidFindIt,
 body.trail-focus #portionBar,
 body.trail-focus #readWhisper,
 body.trail-focus #firstChapterCoach,
-body.trail-focus .panel-foot-row:not(.panel-foot-row-step),
+body.trail-focus .panel-foot-bar .bridge-row,
+body.trail-focus .panel-foot-menu-btn,
 body.trail-focus .compare-btn,
 body.trail-focus .seed-pill-fruit{display:none !important}
 body.trail-focus{padding-bottom:0}
@@ -5755,3 +5756,61 @@ body.has-return main{padding-bottom:84px}
 #quickExportBackupBtn{margin:8px 0;min-height:52px}
 .listen-mini{flex-wrap:wrap}
 @media print{.verse-pill,.listen-mini,#backupPrompt{display:none !important}}
+
+/* Declutter v328: Settings summary rows and Guide
+   accordion rows — one calm line each, title left,
+   status right, expand on tap (popup). Targets
+   stay 52px, 64px Easy. */
+.settings-summary-rows,.guide-accordion-rows{
+  display:flex; flex-direction:column; gap:8px;
+}
+.settings-summary-rows .settings-seed-pill,
+.guide-accordion-rows .settings-seed-pill{
+  min-height:52px; flex-direction:row;
+  justify-content:space-between; text-align:left;
+  padding:10px 16px; border-radius:16px; gap:12px;
+}
+.settings-summary-rows .settings-seed-pill span,
+.guide-accordion-rows .settings-seed-pill span{
+  text-align:right;
+}
+html[data-easy="on"] .settings-summary-rows .settings-seed-pill,
+html[data-easy="on"] .guide-accordion-rows .settings-seed-pill{
+  min-height:64px;
+}
+.settings-reading-open{margin-bottom:4px}
+.guide-open-settings{min-height:52px; padding:10px 20px;
+  border-radius:999px; font-weight:bold}
+html[data-easy="on"] .guide-open-settings{min-height:60px}
+/* One-bar panel footer: Prev left, Save + menu
+   center, Next right; status keeps its own line. */
+.panel-foot-bar{
+  display:flex; flex-wrap:nowrap; align-items:center;
+  justify-content:space-between; gap:8px; width:100%;
+}
+.panel-foot-bar .panel-step-btn{min-width:0; flex:0 1 auto}
+.panel-foot-bar .bridge-row{flex:1 1 auto; min-width:0;
+  display:flex; justify-content:center}
+.panel-foot-menu-btn{flex:none; min-width:52px;
+  letter-spacing:2px; font-weight:bold}
+.panel-foot-menu-body{display:flex; flex-direction:column;
+  gap:10px; align-items:stretch}
+.panel-foot-menu-body .bridge-btn{min-height:52px; width:100%}
+html[data-easy="on"] .panel-foot-menu-btn{min-height:60px}
+html[data-easy="on"] .panel-foot-menu-body .bridge-btn{min-height:60px}
+@media (max-width:380px){
+  .panel-foot-bar{gap:6px}
+  .panel-foot-bar .save-journal-btn{padding:10px 12px}
+}
+/* Study five cards: garden stands as the fifth
+   card in the grid, preview as its subtitle. */
+.study-garden-card{
+  grid-column:1 / -1; display:flex; flex-direction:column;
+  gap:4px; padding:12px 14px; border-radius:24px;
+  border:2px solid var(--control-border);
+  background:var(--chip); text-align:center;
+}
+.study-garden-card .garden-preview{margin:0; order:2;
+  color:var(--muted); font-size:.88em}
+.study-garden-card .seed-garden{order:1}
+.study-garden-card .seed-pill{width:100%; justify-content:center}
