@@ -716,6 +716,13 @@ check("Reference completion batch 22",
   "Gesenius missing-extracts batch 2 (299 new, " +
   "5,768 checked, zero unchecked, 2,745 without)");
 
+/* Batch 23 v283: Gesenius missing-extracts batch 3. */
+check("Reference completion batch 23",
+  readme.includes("183ck. Reference completion batch 23 v283") &&
+  appJs.includes("missing-extracts\n   batch 3"),
+  "Gesenius missing-extracts batch 3 (329 new, " +
+  "6,097 checked, zero unchecked, 2,416 without)");
+
 section("Current-state checks — data counts " +
   "recomputed from shards", "current-state");
 /* Data-count pins (v261): the partial counts the
@@ -868,13 +875,13 @@ const gesChecked = setFromApp("GESENIUS_CHECKED");
 const gesCorrected = setFromApp("GESENIUS_CORRECTED");
 const ges1857 = setFromApp("GESENIUS_1857");
 check("Gesenius extracts and checking",
-  geseniusRawKeys.length === 5768 &&
-    new Set(geseniusRawKeys).size === 5768 &&
-    Object.keys(gesenius).length === 5768 &&
-    8513 - Object.keys(gesenius).length === 2745 &&
+  geseniusRawKeys.length === 6097 &&
+    new Set(geseniusRawKeys).size === 6097 &&
+    Object.keys(gesenius).length === 6097 &&
+    8513 - Object.keys(gesenius).length === 2416 &&
     Object.keys(gesenius).every(n => strongsH[n]) &&
-    gesChecked.size === 5768 &&
-    ges1857.size === 516 &&
+    gesChecked.size === 6097 &&
+    ges1857.size === 845 &&
     gesChecked.size - ges1857.size === 5252 &&
     [...ges1857].every(n => gesChecked.has(n) &&
       gesenius[n]) &&
@@ -882,9 +889,9 @@ check("Gesenius extracts and checking",
     [...gesChecked].every(n => gesenius[n]) &&
     [...gesCorrected].every(n => gesChecked.has(n)) &&
     Object.keys(gesenius).length - gesChecked.size === 0,
-  "5,768 extracts = 5,768 covered numbers, one per " +
-  "number, 2,745 without; 5,252 from Tregelles " +
-  "1847 + 516 from Tregelles 1857; " +
+  "6,097 extracts = 6,097 covered numbers, one per " +
+  "number, 2,416 without; 5,252 from Tregelles " +
+  "1847 + 845 from Tregelles 1857; " +
   gesChecked.size + " checked (" +
   gesCorrected.size + " corrected), " +
   (Object.keys(gesenius).length - gesChecked.size) +
@@ -1007,7 +1014,7 @@ const offlineCache = (appJs.match(
 const swCache = (swJs.match(
   /const CACHE = "([^"]+)"/) || [])[1];
 check("v277 Gesenius edition labels",
-  ges1857.size === 516 &&
+  ges1857.size === 845 &&
   gesChecked.size - ges1857.size === 5252 &&
   appJs.includes("GESENIUS_1857") &&
   appJs.includes("Tregelles 1857 text") &&
@@ -1017,22 +1024,22 @@ check("v277 Gesenius edition labels",
     '"Gesenius Hebrew Lexicon (1847) — " + num') &&
   !appJs.includes("no Gesenius piece for H2617") &&
   idxHtml.includes("5,252 short") &&
-  idxHtml.includes("516 extracts from the 1857 text") &&
-  idxHtml.includes("940 of the 5,768") &&
-  idxHtml.includes("Radar for Truth — v282") &&
+  idxHtml.includes("845 extracts from the 1857 text") &&
+  idxHtml.includes("940 of the 6,097") &&
+  idxHtml.includes("Radar for Truth — v283") &&
   attribution.includes("5,252 short") &&
-  attribution.includes("516 extracts are from the 1857 text") &&
+  attribution.includes("845 extracts are from the 1857 text") &&
   attribution.includes("exact\n  substrings of that dataset's articles") &&
   readme.includes("177ck. Meta edition check v277") &&
   readme.includes("basis scope corrected 175ck/176ck") &&
   readme.includes("2026-12-26T05:05:05Z") &&
   readme.includes(
     "2ac3af1de52d4e68261cba91d85c320b7eadc6560e830d99e591767b8ff5ca96") &&
-  offlineCache === "radar-reference-completion-v282" &&
+  offlineCache === "radar-reference-completion-v283" &&
   swCache === offlineCache,
-  "5,252 extracts labeled 1847, 516 labeled 1857 " +
+  "5,252 extracts labeled 1847, 845 labeled 1857 " +
   "with dataset exact-substring basis; Sources " +
-  "940 corrected; cache v282 aligned app/sw");
+  "940 corrected; cache v283 aligned app/sw");
 
 /* v278/v279/v280: 1847 not-collated parallel note +
    absence-claim scan. Example copy asserting an

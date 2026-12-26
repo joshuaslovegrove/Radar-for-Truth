@@ -171,7 +171,7 @@
   print here — parallel to the 1857 dataset limit
   below; neither side was checked against a
   printed page in this app);
-  516 extracts are from the 1857 text via the
+  845 extracts are from the 1857 text via the
   gesenius-hebrew-dictionary dataset named below.
   Each Root pill and caution names its edition.
   Every standing extract checked against BDB (1906) senses,
@@ -201,9 +201,13 @@
   Missing-extracts batch 2 (v282): next 320 matched
   candidates by occurrence (occ 17 to 6) checked the
   same way — 299 stand, 21 rejected (fragment,
-  cross-reference only, wrong homograph). 5,768
+  cross-reference only, wrong homograph).
+  Missing-extracts batch 3 (v283): next 360 matched
+  candidates by occurrence (occ 6 to 2) checked the
+  same way — 329 stand, 31 rejected (fragment,
+  cross-reference only, wrong homograph). 6,097
   extracts stand in all, every one checked; Hebrew
-  numbers without one (2,745 of 8,513) show no
+  numbers without one (2,416 of 8,513) show no
   Gesenius pill — the extracts are
   a subset, never claimed complete. Thayer's Greek-English Lexicon, Joseph
   Henry Thayer (1889), public domain; Every Promise edition,
