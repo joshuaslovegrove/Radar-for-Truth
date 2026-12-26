@@ -10,6 +10,9 @@
    (H853 H413 H854 H5221 H6635 H5921 H6310). Rest unchecked. */
 /* Gesenius checking batch 3 v253: corrected extracts
    trimmed/aligned, wrong-core extracts pulled. */
+/* Gesenius checking batch 5 v255: next 40 checked —
+   29 stand (292 total), 8 corrected trims, 3 pulled
+   (H1241 H6235 H2572); 5,427 unchecked labeled. */
 window.RADAR_GESENIUS_H3 = {
  "H6100": "1. man, vir, i. q. אֱנוֹשׁ, almost exclusively in poetry. Josh. 7: 14, 17, 18.—Ps. 34: 9. 2. as a distinguishing name of sex, male, mas, i. q. זָכָר Deut. 22: 5. 3. in a general sense, for man, homo; especially in opposition to God. Prov. …",
  "H6059": "to give to any one; thou shalt surely give to him from thy flock (Deut. 15:14). ‖ a necklace, an ornament for the neck (Cant. 4:9, Prov. 1:9, Judg. 8:26). ‖ found in phrases like 'sons of Anak'; …",
@@ -193,7 +196,6 @@ window.RADAR_GESENIUS_H3 = {
  "H6236": "ten (Dan. 7:7). Plur. עֶשְׂרִין (twenty, Dan. 6:2). ‖ ten. Plur. עֲשָׂרוֹת m. tens (Ex. 18:21, Deut. 1:15). ‖ to impose tithes, take the tenth part (1 Sam. 8:15). Pi. to pay tithes (Gen. 28:22). Hiph. to pay or give tithes (Deut. 26:12). …",
  "H6237": "ten (Dan. 7:7). Plur. עֶשְׂרִין (twenty, Dan. 6:2). ‖ ten. Plur. עֲשָׂרוֹת m. tens (Ex. 18:21, Deut. 1:15). ‖ to impose tithes, take the tenth part (1 Sam. 8:15). Pi. to pay tithes (Gen. 28:22). Hiph. to pay or give tithes (Deut. 26:12). …",
  "H6239": "ten (Dan. 7:7). Plur. עֶשְׂרִין (twenty, Dan. 6:2). ‖ ten. Plur. עֲשָׂרוֹת m. tens (Ex. 18:21, Deut. 1:15). ‖ to impose tithes, take the tenth part (1 Sam. 8:15). Pi. to pay tithes (Gen. 28:22). Hiph. to pay or give tithes (Deut. 26:12). …",
- "H6235": "Cross-reference: see עֶשֶׂר",
  "H6241": "the tenth part, a measure of grain or flour (Lev. 14:10, 23:13, 17). Equivalent to an omer.",
  "H6244": "to be consumed, to waste away; spoken of the eye, Ps. 6: 8. of the spirit and bones, 31: 10, 11.",
  "H6247": "Chald. to think, purpose, like the Lat. machinari. Dan. 6: 4. ‖ artificial work. Cant. 5: 14.",
@@ -417,7 +419,7 @@ window.RADAR_GESENIUS_H3 = {
  "H6604": "Proper name of a place in Mesopotamia, on the Euphrates, the residence of Balaam. Num. 22: 5; 23: 7; Deut. 23: 5.",
  "H6626": "A piece. Ezek. 13: 19. ‖ to break. Lev. 2:6. Deriv. פַּת, פָּתוֹת.",
  "H6605": "To open. Dan. 6: 11. 7: 10. ‖ The opening or insight imparted by any thing. Ps. 119: 130. ‖ 1. a door. Gen. 18:1, 10. 19: 11. 2. a gate. Is. 3: 26. Josh. 20: 4. ‖ 1. To open (mouth, hand, ear, etc.). Ps. 39: 10; Deut. 15: 8; Is. 50: 5; Am. …",
- "H6607": "To open. Dan. 6: 11. 7: 10. ‖ The opening or insight imparted by any thing. Ps. 119: 130. ‖ 1. a door. Gen. 18:1, 10. 19: 11. 2. a gate. Is. 3: 26. Josh. 20: 4. ‖ 1. To open (mouth, hand, ear, etc.). Ps. 39: 10; Deut. 15: 8; Is. 50: 5; Am. …",
+ "H6607": "The opening or insight imparted by any thing. Ps. 119: 130. ‖ 1. a door. Gen. 18:1, 10. 19: 11. 2. a gate. Is. 3: 26. Josh. 20: 4.",
  "H6608": "To open. Dan. 6: 11. 7: 10. ‖ The opening or insight imparted by any thing. Ps. 119: 130. ‖ 1. a door. Gen. 18:1, 10. 19: 11. 2. a gate. Is. 3: 26. Josh. 20: 4. ‖ 1. To open (mouth, hand, ear, etc.). Ps. 39: 10; Deut. 15: 8; Is. 50: 5; Am. …",
  "H6610": "An opening, joined with פֶּה (mouth). Ezek. 16: 63. 29: 21.",
  "H6612": "Width, breadth. Dan. 3: 1. Ezra 6: 3. ‖ 1. simple, inexperienced, liter. open to every impression, easily seduced. Prov. 7: 7. 22: 3. 2. as an abstract, simplicity, folly. Prov. 1: 22.",
@@ -882,7 +884,7 @@ window.RADAR_GESENIUS_H3 = {
  "H7218": "1. a head. —נָתַן בְּרֹאשׁ to let come on the head of any one, Ezek. 9: 10, 11: 21. בְּרֵאשֵׁינוּ with the danger of our heads, 1 Chr. 12: 19. 2. the first or highest in its kind. Hence (1.) a head, chief, leader (1 Sam. …",
  "H7219": "poor. See רוּשׁ. ‖ 1. a head. —נָתַן בְּרֹאשׁ to let come on the head of any one, Ezek. 9: 10, 11: 21. בְּרֵאשֵׁינוּ with the danger of our heads, 1 Chr. 12: 19. 2. the first or highest in its kind. Hence (1.) a head, chief, leader (1 Sam. …",
  "H7220": "1. a head. —נָתַן בְּרֹאשׁ to let come on the head of any one, Ezek. 9: 10, 11: 21. בְּרֵאשֵׁינוּ with the danger of our heads, 1 Chr. 12: 19. 2. the first or highest in its kind. Hence (1.) a head, chief, leader (1 Sam. 15: 17, Ex. …",
- "H7223": "see רִאשׁוֹן. ‖ The first, in time, order, or dignity. Plur. forefathers (Deut. 19:14), the first days (Deut. 10:10), former things or events (Is. 41:22). Fem. as adv. first, foremost (Gen. 33:2).",
+ "H7223": "The first, in time, order, or dignity. Plur. forefathers (Deut. 19:14), the first days (Deut. 10:10), former things or events (Is. 41:22). Fem. as adv. first, foremost (Gen. 33:2).",
  "H7225": "1. A beginning (Gen. 1:1). 2. A former state (Job 42:12). 3. The first in its kind, a firstling, first-fruits (Gen. 49:3, Prov. 8:22). 4. The first, i.e. the most eminent of the nations (Num. 24:21).",
  "H7224": "Idem [same as preceding]. Jer. 25:1.",
  "H7227": "1. Much, many, numerous (Num. 32:1). Also as adv. much, exceedingly, enough (Ps. 123:3, Gen. 33:9). 2. Great, mighty (Ps. 31:20, Is. 63:1). 3. Older, major natu (Gen. 25:23). 4. As a subst. a chief, captain, leader (2 K. 25:8, Dan. 1:3). …",
@@ -1052,7 +1054,7 @@ window.RADAR_GESENIUS_H3 = {
  "H7449": "1. a bridle. Ps. 32: 9. Job 30: 11. 2. the inner part of the jaw, the corner of the mouth. Job 41: 5. 3. proper name of an Assyrian city. Gen. 10: 12.",
  "H7450": "to wet, moisten. Ezek. 46: 14. (Chald. רְסַס idem.)",
  "H7452": "I. a cry, shout. Ex. 32: 17. Mic. 4: 9. ‖ II. 1. a companion, acquaintance, friend. Job 2: 11. 2. one beloved, a lover, spouse, husband. Prov. 19: 6.",
- "H7453": "I. a cry, shout. Ex. 32: 17. Mic. 4: 9. ‖ II. 1. a companion, acquaintance, friend. Job 2: 11. 2. one beloved, a lover, spouse, husband. Prov. 19: 6.",
+ "H7453": "1. a companion, acquaintance, friend. Job 2: 11. 2. one beloved, a lover, spouse, husband. Prov. 19: 6.",
  "H7454": "I. a cry, shout. Ex. 32: 17. Mic. 4: 9. ‖ II. 1. a companion, acquaintance, friend. Job 2: 11. 2. one beloved, a lover, spouse, husband. Prov. 19: 6.",
  "H7451": "1. bad, of a bad quality. Lev. 27: 10. 2. ugly, ill-favoured. Gen. 41: 3. 3. evil, unfortunate, calamitous. Jer. 7: 6. 4. evil, pernicious, dangerous. Gen. 37: 33. 5. having an evil eye, envious. Prov. 23: 6. 6. sad; …",
  "H7455": "Badness, bad quality; especially in a moral sense: wickedness, evil. Also means ugliness or sadness of heart/countenance. References: Jer. 24:2; Gen. 41:19; Neh. 2:2.",
@@ -1424,7 +1426,7 @@ window.RADAR_GESENIUS_H3 = {
  "H8025": "A people of Arabia Felix. Gen. 10: 26. 1 Chr. 1: 20. ‖ To draw out or off; e. g. a shoe, Ruth 4: 7, 8; or most frequently a sword, Num. 22: 23, 31.",
  "H8026": "A people of Arabia Felix. Gen. 10: 26. 1 Chr. 1: 20. ‖ To draw out or off; e. g. a shoe, Ruth 4: 7, 8; or most frequently a sword, Num. 22: 23, 31.",
  "H8031": "Three. (Masculine form of שָׁלֹשׁ). Num. 12: 4. ‖ A district in Palestine, once mentioned in 1 Sam. 9: 4. Identified by Eusebius as Beth-Shalisha, 15 Roman miles north of Diospolis.",
- "H7970": "posterity of the third generation, grand-children. Ex. 20: 5. 34: 7. Includes 'great grand-children' Gen. 50: 23. ‖ thirty. Used as an ordinal, 1 K. 16: 23.",
+ "H7970": "thirty. Used as an ordinal, 1 K. 16: 23.",
  "H8029": "posterity of the third generation, grand-children. Ex. 20: 5. 34: 7. Includes 'great grand-children' Gen. 50: 23. ‖ thirty. Used as an ordinal, 1 K. 16: 23.",
  "H8034": "A name. References: Dan. 4:5 [4:8]; Ezra 5:1. With suffix שֻׁמֵּהּ (from שֵׁם) Dan. 2:20, 26; 4:5 [4:8]; 5:12. Ezra 5:14: 'and they were given to Sheshbazzar, as his name was'. ‖ 1. a name; a celebrated name, celebrity, renown. Gen. …",
  "H8035": "A name. References: Dan. 4:5 [4:8]; Ezra 5:1. With suffix שֻׁמֵּהּ (from שֵׁם) Dan. 2:20, 26; 4:5 [4:8]; 5:12. Ezra 5:14: 'and they were given to Sheshbazzar, as his name was'. ‖ 1. a name; a celebrated name, celebrity, renown. Gen. …",

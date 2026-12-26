@@ -10,6 +10,9 @@
    (H853 H413 H854 H5221 H6635 H5921 H6310). Rest unchecked. */
 /* Gesenius checking batch 3 v253: corrected extracts
    trimmed/aligned, wrong-core extracts pulled. */
+/* Gesenius checking batch 5 v255: next 40 checked —
+   29 stand (292 total), 8 corrected trims, 3 pulled
+   (H1241 H6235 H2572); 5,427 unchecked labeled. */
 window.RADAR_GESENIUS_H2 = {
  "H5654": "To be red-coloured. Nah. 2:4. Ex. 25:5. 35:7, 23.",
  "H5872": "kid, haedus (Ex. 23:19). Generally with the addition עִזִּים, a kid of the goats (Gen. 38:17, 20). Plur. גְּדָיִים, גְּדָיֵי. ‖ fountain of the kid; …",
@@ -543,7 +546,7 @@ window.RADAR_GESENIUS_H2 = {
  "H3897": "to lick. Num. 22:4. Pi. לִחֵךְ 1. to lick. לִחֵךְ עָפָר to lick the dust, i. e. to throw one's self in the dust, Ps. 72:9. Mic. 7:17. Is. 49:23. 2. to lick up, to eat off, carpere. Num. 22:4.",
  "H3900": "food, a meal, feast. Dan. 5:1.",
  "H3899": "1. food. לֶחֶם אֱלֹהִים the food of God (Lev. 21:8). 2. bread. לֶחֶם הַפָּנִים the shew-bread (Ex. 25:30).",
- "H3898": "fut. יִלְחַם. (Entry continues on following page). ‖ 1. to eat, consume (Prov. 4:17). 2. to war, fight (Num. 14:9). Niph. לִלְחָם to fight, contend (1 Sam. 17:10).",
+ "H3898": "1. to eat, consume (Prov. 4:17). 2. to war, fight (Num. 14:9). Niph. לִלְחָם to fight, contend (1 Sam. 17:10).",
  "H3904": "a concubine. Dan. 5:2, 3, 23.",
  "H3906": "1. oppression of a people (Ex. 3:9). 2. affliction, distress generally (Job 36:15). לֶחֶם לַחַץ וּמַיִם לַחַץ bread and water of affliction (1 K. 22:27).",
  "H3905": "to press, squeeze (Num. 22:25). Particularly to oppress a weaker or tributary people (Ex. 23:9). Niph. to press one's self (Num. 22:25).",
@@ -926,7 +929,7 @@ window.RADAR_GESENIUS_H2 = {
  "H4431": "a king, as in Heb. Dan. 2: 36, 37. Ezra 7: 12. A title of the Persian and other Asiatic monarchs; in Pers. Shahinshah. Dan. 7: 17, מַלְכִין stands for kingdoms. ‖ advice, counsel. Dan. 4: 24 [4: 27].",
  "H4428": "a king. Ezek. 26: 7. 'the king of kings,' a title of the king of Babylon. Spoken frequently of Jehovah, Ps. 5: 3, and of false gods, Am. 5: 26.",
  "H4429": "a king. Ezek. 26: 7. 'the king of kings,' a title of the king of Babylon. Spoken frequently of Jehovah, Ps. 5: 3, and of false gods, Am. 5: 26.",
- "H4430": "a king. Ezek. 26: 7. 'the king of kings,' a title of the king of Babylon. Spoken frequently of Jehovah, Ps. 5: 3, and of false gods, Am. 5: 26.",
+ "H4430": "a king.",
  "H4427": "1. to be king, to reign. Josh. 13: 12, 21. 2. to become king. 2 Sam. 15: 10. Hiph. to cause to be king. 1 Sam. 15: 35. Hoph. to be made king. Dan. 9: 1. Niph. to consult, to take counsel. Neh. 5: 7.",
  "H4432": "Molech, the name of an idol of the Ammonites, to which the Hebrews sometimes offered human sacrifices in the valley of Hinnom. Lev. 18: 21. 1 K. 11: 7.",
  "H4434": "A net, snare, for taking animals. Job 18: 10.",

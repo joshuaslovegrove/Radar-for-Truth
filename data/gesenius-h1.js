@@ -10,6 +10,9 @@
    (H853 H413 H854 H5221 H6635 H5921 H6310). Rest unchecked. */
 /* Gesenius checking batch 3 v253: corrected extracts
    trimmed/aligned, wrong-core extracts pulled. */
+/* Gesenius checking batch 5 v255: next 40 checked —
+   29 stand (292 total), 8 corrected trims, 3 pulled
+   (H1241 H6235 H2572); 5,427 unchecked labeled. */
 window.RADAR_GESENIUS_H1 = {
  "H3": "Greenness, verdure. Core biblical references: Job 8:12, Cant. 6:11. ‖ Fruit. Core biblical reference: Dan. 4:9, 11, 18.",
  "H4": "Greenness, verdure. Core biblical references: Job 8:12, Cant. 6:11. ‖ Fruit. Core biblical reference: Dan. 4:9, 11, 18.",
@@ -190,7 +193,7 @@ window.RADAR_GESENIUS_H1 = {
  "H1535": "1. wheel (Is. 5:28, Ezek. 10:2, 23:24, 26:10); a wheel to draw water with (Ecc. 12:6). 2. whirlwind (Ps. 77:19, Ezek. 10:13). 3. things driven about by a whirlwind, chaff, stubble (Ps. 83:14, Is. 17:13). ‖ wheel. Dan. 7:9.",
  "H1538": "The human scull, from its spherical shape. Used to denote an individual (poll, head). (2 K. 9:35; Ex. 16:16; Num. 1:2; Matt. 27:33). In Rabbinic Hebrew: poll-tax.",
  "H1539": "Hide, skin. (Job 16:15).",
- "H1540": "Proper name of a city in the hilly country of the tribe of Judah (Josh. 15:51, 2 Sam. 15:12). Gentile noun is גִּילֹנִי. ‖ 1. Kal: To uncover, open, disclose, reveal. Used for uncovering the ear (1 Sam. 9:15) or opening the eyes (Num. …",
+ "H1540": "1. Kal: To uncover, open, disclose, reveal. Used for uncovering the ear (1 Sam. 9:15) or opening the eyes (Num. …",
  "H153": "Chald. with א prosthetic, i. q. דְּרָע arm (Ezra 4:23).",
  "H1545": "Mantle, robe, covering (Ezek. 27:24).",
  "H1546": "The exiles (Dan. 2:25, 5:13, Ezra 6:16). ‖ 1. Captivity, exile (Ezek. 33:21). 2. Exiles, or those who have been exiles (Jer. 24:5, 28:4).",
@@ -703,7 +706,7 @@ window.RADAR_GESENIUS_H1 = {
  "H2202": "a city in the north of Palestine (Num. 34:9).",
  "H2203": "pitch (Ex. 2:3, Is. 34:9).",
  "H2204": "to be old (Gen. 18:12). Hiph. to wax old (Prov. 22:6, Job 14:8). ‖ an old man (Gen. 24:2); elders, specifically of Israel, Egypt, or cities (Ex. 3:16, Deut. 19:12).",
- "H2205": "to be old (Gen. 18:12). Hiph. to wax old (Prov. 22:6, Job 14:8). ‖ an old man (Gen. 24:2); elders, specifically of Israel, Egypt, or cities (Ex. 3:16, Deut. 19:12).",
+ "H2205": "an old man (Gen. 24:2); elders, specifically of Israel, Egypt, or cities (Ex. 3:16, Deut. 19:12).",
  "H2206": "the bearded chin of a man, hence beard, and chin (2 Sam. 20:9, Lev. 13:29).",
  "H2207": "old age. Once Gen. 48: 10.",
  "H2209": "old age. Ps. 71: 9, 18. Is. 46: 4.",
@@ -990,7 +993,6 @@ window.RADAR_GESENIUS_H1 = {
  "H312": "other (fem. אַחֶרֶת, plur. אֲחֵרִים). אֵל אַחֵר another or strange God, i.e. an idol. Is. 42: 8. Deut. 6: 14. 7: 4. 8: 19.",
  "H313": "other (fem. אַחֶרֶת, plur. אֲחֵרִים). אֵל אַחֵר another or strange God, i.e. an idol. Is. 42: 8. Deut. 6: 14. 7: 4. 8: 19.",
  "H2571": "armed, in battle-array, spoken of an army. Ex. 13:18. Josh. 1:14. 4:12. Judg. 7:11.",
- "H2572": "armed, in battle-array, spoken of an army. Ex. 13:18. Josh. 1:14. 4:12. Judg. 7:11.",
  "H2574": "Hamath, a city on the northern boundary of Canaan (Num. 13:21; 34:8). Also called חֲמַת רַבָּה (Hamath the great; Am. 6:2) and חֲמַת צוֹבָה (Hamath Zobah; 2 Chr. 8:3).",
  "H2573": "A leather bag or bottle (Gen. 21:15, 19; constr. חֲמַת verse 14).",
  "H2580": "1. grace, favour, kindness (e.g., to find favour in the eyes of any one; Gen. 6:8; 19:19). 2. grace, beauty, loveliness (Prov. 31:30). 3. an ornament (Prov. 3:22). 4. supplication (Zech. 12:10).",
@@ -1833,7 +1835,6 @@ window.RADAR_GESENIUS_H1 = {
  "H1234": "1. to divide, cleave (Ex. 14:16). 2. to cleave and enter, break in (2 Sam. 23:16). 3. to break open or hatch eggs (Is. 34:15). 4. to rip up a woman with child (Am. 1:13). 5. to tear in pieces (Hos. 13:8). …",
  "H1237": "valley, low plain. Gen. 11:2. Ezek. 37:1, 2. the valley of Lebanon, i. e. the valley of Bukka between Libanus and Antilibanus, Josh. 11:17. 12:7. ‖ valley, as in Heb. Dan. 3:1.",
  "H1238": "properly to pour out, to empty out. 1. to make empty, to depopulate a country. Is. 24:1. Nah. 2:3. Jer. 19:7. 2. intrans. to pour itself out, to spread out wide. Hos. 10:1. Niph. pass. of Kal no. 1. Is. 24:3. 19:3. Poel i. q. Kal no. 1. …",
- "H1241": "to seek, search. Ezra 4:15, 19. 5:17. and Ithpa. אִתְבַּקַר idem. Ezra 5:17. ‖ 1. to see, behold, look; Ps. 27:4. 2. to look after, to search for any thing; Gen. 13:36. Lev. 27:33. 3. to think on, to reflect, meditate. Prov. 20:25. 2 K. …",
  "H1243": "the looking after, or taking care of flocks. Ezek. 34:12. Properly Aram. infin. Pael.",
  "H1244": "chastisement, punishment. Lev. 19:20. Root בקר in Chald. to punish, i. q. Heb. פָּקַד.",
  "H1245": "1. to seek, quaero. Gen. 37:15, 16. 1 Sam. 10:14. to seek after, inquire into, Job 10:6. Construed with an infin. with and without ל, Ex. 2:15. 4:24. 1 Sam. 19:2. Jer. 26:21.",
