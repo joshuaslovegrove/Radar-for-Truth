@@ -103,10 +103,11 @@
   Easton. Smith's Bible Dictionary, edited by William Smith
   (1863; digitized text is the 1884 one-volume edition), public
   domain; CrossWire SWORD module Smith. Entries are shortened
-  and labeled in the app with source and year; full headword
-  sets restored v251 (Easton 3,960, Smith 4,561; was pruned
-  to reachable headwords v80). Dated scholarship —
-  background, not Scripture.
+  and labeled in the app with source and year; pruned to
+  headwords reachable from a deep dive (Easton 1,915,
+  Smith 1,823), entry caps deepened v252 (Easton 800,
+  Smith 650 chars). Dated scholarship — background,
+  not Scripture.
 - **Cross-references (v69):** Treasury of Scripture Knowledge
   (first published c. 1830, Samuel Bagster), public domain, via
   the OpenBible.info cross-reference set, licensed CC BY 4.0

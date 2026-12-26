@@ -866,6 +866,19 @@
    pill rests during guided walks so the Kid
    walk stays exact. No new files; Download
    All stays 126 files, about 25 MB. */
+/* Honesty correction v252 (Dec 25, 2026, same
+   evening): exact-gloss trap forms removed
+   (thing/things, labor, female, chamber —
+   contains-token share below the traced floor);
+   Tier A forms completed instead (capitals, Sir,
+   israelites, deed, earnestness, fool, victory,
+   vipers, compound parts shemesh/horon/bosheth).
+   Coverage restated exact: Genesis 83.8%, OT
+   78.8%, NT 78.9%. Easton/Smith full-headword
+   restore reverted (unreachable dead weight);
+   pruned sets deepened instead, caps 520->800
+   and 420->650. Download All 131 files, about
+   30 MB. */
 /* Reference completion batch 1 v251 (Joshua, Dec 25
    2026, 9:09 PM: complete what is already there,
    staged): coverage recounted and corrected
@@ -885,14 +898,14 @@
    29,321 verses). Easton/Smith full headword sets
    restored (3,960 / 4,561, shortened, labeled).
    No new files; Download All stays 126 files,
-   about 31 MB. */
+   about 30 MB. */
 /* Untraced clarity v144 (Joshua, Dec 25 2026,
    3:44 AM): an untraced word explains itself —
    traced means the Hebrew/Greek root stands
    verified; this word is not verified yet, so
    no meaning is shown and none is guessed.
    Honest why (names, places, connectors;
-   79.0% OT / 78.9% NT content words traced (v251 recount),
+   78.8% OT / 78.9% NT content words traced (v252 recount),
    the v81 declared basis), a ? explainer in
    the left lesson column, and a "You can still
    dig" row: first mention, search all
@@ -16151,12 +16164,12 @@ const PANEL_EXPLAINERS = {
       "empty space is honesty, not a failure. " +
       "Most untraced words are names, places, or " +
       "everyday connector words. About 78 in 100 " +
-      "content words are traced so far (79.0% Old " +
+      "content words are traced so far (78.8% Old " + +
       "Testament, 78.9% New Testament), and the " +
       "traced set grows by verification, not by " +
       "filling blanks.",
     heavy: "Not yet traced, by the counting rule: " +
-      "79.0% of Old Testament and 78.9% of New " +
+      "78.8% of Old Testament and 78.9% of New " + +
       "Testament content words carry a " +
       "verified root (parts of compound words " +
       "counted, small connector words left out). Most untraced words " +
@@ -22788,7 +22801,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v251";
+const OFFLINE_CACHE = "radar-reference-completion-v252";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

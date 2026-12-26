@@ -7,7 +7,7 @@
        against README, recomputes the bundle checksum,
        checks the Download All manifest (131 files,
        all present), counts traced entries
-       (3,653 OT / 1,981 NT), checks Kid story
+       (3,654 OT / 1,984 NT), checks Kid story
        counts/labels (232 cards, 217 printed
        shortened/cleaned openings, 15 scan-damaged
        title+reference, 34 simplified titles), and
@@ -41,8 +41,8 @@ const files = readdirSync(booksDir)
 
 const EXPECTED = {
   books: 66, chapters: 1189, verses: 31102,
-  downloadAll: 131, tracedOT: 3653, tracedNT: 1981,
-  alignedFirst: 3933, firstAlign: 1306, alignNone: 395,
+  downloadAll: 131, tracedOT: 3654, tracedNT: 1984,
+  alignedFirst: 3936, firstAlign: 1307, alignNone: 395,
   caseVariantAnchors: 13,
   kidStories: 232, kidPrinted: 217, kidDamaged: 15,
   kidSimplified: 34,
@@ -165,7 +165,7 @@ check("Download All files exist on disk",
   missingFiles.length + " missing" +
   (missingFiles.length ? "; e.g. " + missingFiles.slice(0, 5).join(", ") : ""));
 
-/* Traced-entry counts vs the stated 3,653 OT / 1,981 NT. */
+/* Traced-entry counts vs the stated 3,654 OT / 1,984 NT. */
 const traced = [];
 for (const [file, key, label, expected] of [
   ["lexicon-ot.js", "RADAR_LEXICON_OT", "traced OT entries", EXPECTED.tracedOT],
@@ -437,7 +437,7 @@ check("Smooth Trail switch",
   idxHtml.includes("trail-focus") && idxHtml.includes("from") &&
   appJs.includes("paintDeepLinkNote(); /* v247") &&
   appJs.includes("onTrailVisit") &&
-  swJs.includes("radar-reference-completion-v251") &&
+  swJs.includes("radar-reference-completion-v252") &&
   swJs.includes("e.waitUntil(refresh") &&
   stylesCss.includes("scrollbar-gutter:stable") &&
   stylesCss.includes("body.trail-focus .deep-link-hint{min-height:132px}") &&
@@ -451,7 +451,7 @@ check("Still Trail landing",
   stylesCss.includes(".verse.flash.steady{animation:none}") &&
   !stylesCss.includes(".verse.flash{background:var(--highlight); border-radius:8px; padding") &&
   idxHtml.includes("Adventure-Bible-Trail-/") &&
-  swJs.includes("radar-reference-completion-v251"));
+  swJs.includes("radar-reference-completion-v252"));
 
 /* v249: instant Trail return — no fetch storm, tap feedback. */
 check("Instant Trail return",
@@ -459,22 +459,22 @@ check("Instant Trail return",
   !swJs.includes("isNetworkFirst(url) ||") &&
   appJs.includes("Returning to Trail…") &&
   appJs.includes("returnWired") &&
-  swJs.includes("radar-reference-completion-v251"));
+  swJs.includes("radar-reference-completion-v252"));
 
 /* v250: Verse popup rides the return URL. */
 check("Verse popup return road",
   appJs.includes('out.popup = "verse"') &&
   appJs.includes('"&popup=" + trailReturn.popup') &&
-  swJs.includes("radar-reference-completion-v251"),
+  swJs.includes("radar-reference-completion-v252"),
   "popup=verse survives Trail->Radar->Trail; " +
   "Back pill returns ?milestone=N&popup=verse");
 
 /* v251: Reference completion batch 1. */
 check("Reference completion batch 1",
-  appJs.includes("79.0% Old") &&
-  swJs.includes("radar-reference-completion-v251"),
-  "coverage 79.0 OT / 78.9 NT, Gesenius batch 2, " +
-  "Treasury top ten, Easton/Smith full headwords");
+  appJs.includes("78.8% Old") &&
+  swJs.includes("radar-reference-completion-v252"),
+  "coverage 78.8 OT / 78.9 NT, Gesenius batch 2, " +
+  "Treasury top ten, Easton/Smith caps deepened");
 
 /* Optional verse-by-verse diff against fresh bsb.txt. */
 const bsbPath = process.argv[2];

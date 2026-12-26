@@ -3542,7 +3542,8 @@ via OpenBible.info are CC BY 4.0. Full list in
     Joshua, 9:09 PM: complete what is already there, staged
     batches; Strong's full entries join the staged plan):
     coverage recounted exact and corrected — Genesis 84.0%,
-    OT 79.0%, NT 78.9% of content words traced (stated
+    OT 79.0%, NT 78.9% (restated v252 after trap-form
+    removal: Genesis 83.8%, OT 78.8%, NT 78.9%) of content words traced (stated
     78.3/78.9 had drifted 0.2 points after alignment fixes).
     Not-yet-traced shrunk by verification: 35 OT + 2 NT
     clean noun/name entries added (Pharaoh, Elisha, male/
@@ -3573,3 +3574,17 @@ via OpenBible.info are CC BY 4.0. Full list in
     derivation, definition, KJV renderings behind its
     own seed pill, labeled dated scholarship. Download
     All grows to 131 files, about 31 MB.
+170bq. Honesty correction v252 (Dec 25, 2026, same
+    evening): exact-gloss trap forms removed from v251
+    (thing/things, labor, female, chamber — contains-token
+    alignment share below the traced floor; exact-gloss
+    share was inflated where STEPBible rarely glosses the
+    BSB word). Tier A forms completed instead: capitals,
+    Sir, israelites, deed, earnestness, fool, victory,
+    vipers, compound parts shemesh/horon/bosheth.
+    Coverage restated exact: Genesis 83.8%, OT 78.8%,
+    NT 78.9%; traced layer 3,654 OT / 1,984 NT. Easton/
+    Smith full-headword restore reverted as unreachable
+    dead weight; pruned sets (1,915 / 1,823) deepened
+    instead, caps 520->800 and 420->650 chars. Download
+    All 131 files, about 30 MB.
