@@ -102,11 +102,10 @@
   public domain; digitized text via CCEL / CrossWire SWORD module
   Easton. Smith's Bible Dictionary, edited by William Smith
   (1863; digitized text is the 1884 one-volume edition), public
-  domain; CrossWire SWORD module Smith. Entries are shortened
-  and labeled in the app with source and year; pruned to
+  domain; CrossWire SWORD module Smith. Full entries for
   headwords reachable from a deep dive (Easton 1,915,
-  Smith 1,823), entry caps deepened v252 (Easton 800,
-  Smith 650 chars). Dated scholarship — background,
+  Smith 1,823; completed v254), labeled in the app with
+  source and year. Dated scholarship — background,
   not Scripture.
 - **Cross-references (v69):** Treasury of Scripture Knowledge
   (first published c. 1830, Samuel Bagster), public domain, via
@@ -128,27 +127,28 @@
 - **Reference lexicons (v70):** Gesenius' Hebrew Lexicon, Wilhelm
   Gesenius, English translation by Samuel Prideaux Tregelles
   (1847), public domain; short extracts via the Real Bible
-  Translation Project (realbible.tech), CC BY 4.0. 220
+  Translation Project (realbible.tech), CC BY 4.0. 255
   high-traffic extracts checked against BDB (1906), traced
   Plain sense, and cited verses in exact BSB, labeled
-  checked in the app (42 corrected in checking: homograph
+  checked in the app (58 corrected in checking: homograph
   leads trimmed or Hebrew reference numbering aligned to
-  the BSB; 21 wrong-core extracts pulled across three
-  batches); the remaining 5,507 labeled unchecked. Thayer's Greek-English Lexicon, Joseph
+  the BSB; 26 wrong-core extracts pulled across four
+  batches); the remaining 5,467 labeled unchecked. Thayer's Greek-English Lexicon, Joseph
   Henry Thayer (1889), public domain; Every Promise edition,
-  CC0. Excerpts only (cap 600 chars, deepened v253), keyed by Strong's number.
+  CC0. Excerpts only (cap 1,800 chars, deepened v254), keyed by Strong's number.
 - **Commentary (v70):** Jamieson-Fausset-Brown, *Commentary
   Critical and Explanatory on the Whole Bible* (1871), public
   domain; Matthew Henry, *Complete Commentary* (1706–1721),
   public domain. Digitized via CrossWire SWORD modules from
-  CCEL texts. Shown as labeled commentary excerpts (JFB cap 400,
-  Henry cap 600 chars, deepened v253), never Scripture. Henry's Concise Commentary was not used: the
+  CCEL texts. Shown as labeled commentary excerpts (JFB cap 1,200,
+  Henry cap 1,200 chars, deepened v254), never Scripture. Henry's Concise Commentary was not used: the
   abridgement's public-domain status could not be verified.
 - **ISBE (v70):** *International Standard Bible Encyclopedia*,
   original edition edited by James Orr (1915), public domain,
-  via CrossWire SWORD. Subset of headwords only (2,405
-  reachable headwords, openings cap 600 chars, deepened
-  v253), labeled dated scholarship. The 1979–1995 revised
+  via CrossWire SWORD. Subset of headwords only (3,992
+  dive/lemma-reachable headwords, openings cap 600
+  chars, reserve added v254; 10 empty source entries
+  excluded), labeled dated scholarship. The 1979–1995 revised
   edition is copyrighted and was not used.
 - **Ancient context (v70):** Josephus in William Whiston's
   translation (1737) and Philo in Charles Duke Yonge's

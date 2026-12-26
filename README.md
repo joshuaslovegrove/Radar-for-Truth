@@ -3610,3 +3610,29 @@ via OpenBible.info are CC BY 4.0. Full list in
     1,991 NT. Coverage recounted: Genesis 83.8%,
     OT 79.0%, NT 79.0%. Download All 131 files,
     about 34 MB.
+170bs. Reference completion batch 3 v254 (Dec 25, 2026;
+    Joshua, 9:44 PM: next): ISBE reserve headwords
+    2,405->3,992 (458 dive-reachable + 1,129
+    lemma-only added; 10 empty source entries
+    excluded, nothing fabricated; existing values
+    byte-identical). Easton and Smith reachable
+    entries completed full (invisible truncation
+    gone); JFB excerpts cap 400->1,200 (89.6%
+    complete), Henry 600->1,200 (9.8% complete,
+    still excerpt), Thayer 600->1,800 (91.8% of
+    constructed text); all prefix-verified against
+    v253. Gesenius checking batch 4: next 40
+    highest-occurrence unchecked — 19 stand checked
+    (255 total), 16 corrected, 5 wrong-core/borderline
+    pulled (H639, H520, H7965, H8337, H3467);
+    5,467 remain unchecked, labeled; next H8081.
+    Not-yet-traced clean batch 3: 18 entries + 22
+    forms completed, verse-alignment verified;
+    traced layer 3,701 OT / 1,992 NT. Coverage
+    recounted: Genesis 83.9%, OT 79.1%, NT 79.1%.
+    Septuagint bridges: no clean gain from sources
+    on disk (32 of 59 text-only forms are lone-aleph
+    extraction truncations; Abbott-Smith TEI re-parse
+    ceiling +59 tappable; CATSS alignment parked
+    pending Joshua's license call, not folded in).
+    Download All 131 files, about 44 MB.
