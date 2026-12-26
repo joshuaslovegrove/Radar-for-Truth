@@ -167,7 +167,7 @@ if(q.get('mode')==='kid')document.body.classList.add('trail-focus');}}catch(e){}
         <button id="settingsListenSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Listen</strong><span id="settingsListenStatus">Normal speed</span></button>
         <button id="settingsBackupSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Backup</strong><span id="settingsBackupStatus">Never backed up</span></button>
         <button id="settingsOfflineSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Offline</strong><span id="settingsOfflineStatus">Offline: checking…</span></button>
-        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v329 · licenses</span></button>
+        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v330 · licenses</span></button>
         <button id="howtoBtn" class="settings-seed-pill settings-guide-seed" type="button"
           data-guide-context="settings" aria-haspopup="dialog"
           aria-expanded="false" aria-controls="seedPopup"
@@ -246,7 +246,8 @@ if(q.get('mode')==='kid')document.body.classList.add('trail-focus');}}catch(e){}
       <div id="settingsOfflineBody" class="settings-popup-body hidden">
       <div class="offline-actions">
         <p id="offlineStatusLine" class="note offline-status-line" role="status">Offline: checking…</p>
-        <button id="downloadAllBtn" class="btn primary" type="button">Download All for Offline</button>
+        <button id="downloadCoreBtn" class="btn" type="button">Core Bible &amp; Guided (about 11 MB)</button>
+        <button id="downloadAllBtn" class="btn primary" type="button">Full Reference Library — Download All (about 92 MB)</button>
         <!-- Offline honesty v147, layered v156 (Joshua,
              Dec 25 2026, 4:54 AM): one quiet line where
              the promise stands; the why folds one tap
@@ -300,7 +301,7 @@ What happened, or what I wish for:</textarea>
       </div>
       <div id="settingsSourcesBody" class="settings-popup-body hidden">
         <p class="study-popup-intro">Where every word and source comes from.</p>
-        <p class="aa-version">Radar for Truth — v329</p>
+        <p class="aa-version">Radar for Truth — v330</p>
         <div class="study-popup-choices">
           <button id="bsbCountsChoice" class="study-popup-choice"
             type="button" aria-haspopup="dialog"

@@ -5607,3 +5607,37 @@ via OpenBible.info are CC BY 4.0. Full list in
       no alarm
     Download All unchanged, 217 files, about
     92 MB. Cache v329.
+
+225cp. Final polish v330
+    (Dec 26, 2026; Joshua 2:28 PM spec).
+    Points:
+    - Multi-verse range: tap a verse
+      number, Select range (or tap a
+      second number), soft highlight,
+      floating Copy / Listen / Note bar;
+      Copy is exact BSB with range
+      citation, Listen stops at range
+      end, Note pre-tags the range;
+      Esc or outside tap clears; span
+      capped at 50 verses, named
+    - Note margin dots beside verses
+      with a saved journal note or
+      check-in; tap peeks the note,
+      View in Journal filters to it
+    - Journal auto-tag chips from the
+      reader's own entries: books noted
+      and saved trail names, top six
+    - Two-tier offline: Core Bible &
+      Guided about 11 MB (66 books, Kid
+      stories, Guided study) or Full
+      Reference Library about 92 MB;
+      startup count reads the real
+      cache, so browser-evicted files
+      say partially cleared, tap to
+      refresh, never ready
+    - Print-grade typography: 65ch
+      measure on tablet/desktop,
+      poetry hanging indents kept on
+      narrow screens
+    Download All unchanged, 217 files, about
+    92 MB. Cache v330.

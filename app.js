@@ -1,3 +1,4 @@
+/* Final polish v330 (Joshua Dec 26, 2026 2:28 PM spec): multi-verse range selection Copy/Listen/Note exact BSB; personal note margin dots + journal auto-tag chips; two-tier offline Core (~11 MB) / Full Reference (~92 MB) with cache-integrity status; print-grade 65ch measure and poetry hanging indents. Cache v330. */
 /* Listen upgrades v329 (Joshua Dec 26, 2026 2:22 PM spec): verse-by-verse queue stands, now with BSB section headings spoken gently as context, spoken-only pronunciation map and poetic pauses (visible BSB never altered); exact verse stepping replaces -10s, repeat-verse loop; Media Session lock-screen verse controls + Screen Wake Lock while playing; Follow voice yields to manual scroll; Reading Plans Listen to portion plays the whole portion; gentle sleep timer Off/15m/30m in Settings Listen. Cache v329. */
 /* Declutter v328 (Joshua Dec 26, 2026 2:19 PM spec): Read canvas quiet (auto-hide stands, Easy fixed; offline pill only when connectivity is lost; first-visit banners retire permanently once dismissed); Guide lookup accordion (one Open Settings link, no duplicate switches; Quick reference, questions, shortcuts as one-line rows); Settings Text & Display + Deep dive mode open at top, Listen/Backup/Offline/Sources/Guide/Request as one-line summary rows; Word Panel footer one bar Prev / Save / menu (Share, Copy Link, Compare) / Next; zero-entry source pills omitted (absence counts stand in Sources); Study five clean cards. BSB, labels, shortcuts, backup untouched. Cache v328. */
 /* Everyday capabilities v327 (Joshua Dec 26, 2026 2:13 PM spec): verse pill leads Listen/Copy verse/Note with quoted exact-BSB copy; Share discovery clean plain text (exact verse, lemma/transliteration, plain sense labeled, saved note, link); Search scope All/Old Testament/New Testament/Current Book with counts; Follow voice toggle on Listen mini-player (highlight always, scroll/page only when on, remembered); amber Settings dot + Quick Export in Backup only at 5+ saved items and no export in 30 days; print/journal BSB attribution kept. BSB untouched. Cache v327. */
@@ -10165,6 +10166,8 @@ function renderChapter() {
   if (typeof applyWelcomePulse === "function") applyWelcomePulse();
   if (typeof applyListenMark === "function") applyListenMark();
   if (typeof applyBookmarkMarks === "function") applyBookmarkMarks();
+  if (typeof applyNoteDots === "function") applyNoteDots();
+  if (typeof paintRangeSelection === "function") paintRangeSelection();
   /* Roving focus v224: the chapter offers one Tab stop
      into its words (first word of the anchor verse) and
      one into its verse numbers — never hundreds. */
@@ -11640,7 +11643,7 @@ const listen = {
   mode: "idle", book: -1, chapter: 0, verse: 1,
   verseStartedAt: 0, pausedAt: 0, elapsedBeforePause: 0,
   token: 0, pauseReason: null, restartOnResume: false,
-  note: "", repeatVerse: false, portion: null,
+  note: "", repeatVerse: false, portion: null, rangeEnd: 0,
   headingKey: "", announceChapter: false,
   followYieldUntil: 0
 };
@@ -12123,6 +12126,9 @@ function speakListenVerse(v) {
       /* Repeat-verse loop v329: gentle, until toggled
          off; the heading is not repeated with it. */
       if (listen.repeatVerse) { speakListenVerse(v); return; }
+      if (listen.rangeEnd && v >= listen.rangeEnd) {
+        listen.rangeEnd = 0; finishListen(); return;
+      }
       speakListenVerse(v + 1);
     };
     utt.onerror = event => {
@@ -12267,6 +12273,7 @@ function stopListen(note) {
   listen.restartOnResume = false;
   listen.note = note || "";
   listen.portion = null;
+  listen.rangeEnd = 0;
   listen.repeatVerse = false;
   clearListenSleep();
   releaseListenWakeLock();
@@ -12393,6 +12400,8 @@ function makeVerseNum(v) {
     ". Tap for listen, copy, copy link, share, bookmark, and note.");
   num.addEventListener("click", ev => {
     ev.stopPropagation();
+    if (typeof rangeTapVerse === "function" &&
+        rangeTapVerse(v, num)) return;
     openVersePill(v, num);
   });
   return num;
@@ -12657,6 +12666,11 @@ function openVersePill(v, numEl) {
     try { els.journalText.focus({ preventScroll: true }); }
     catch (e) { els.journalText.focus(); }
   });
+  mk("Select range", "Select a verse range starting at " + ref +
+    " — then tap another verse number", () => {
+    closeVersePill();
+    startRangeSelection(b, c, v);
+  });
   mk("Copy verse", "Copy " + ref + " with citation", btn => {
     const text = verseTextAt(b, c, v);
     if (text === null) {
@@ -12736,6 +12750,321 @@ document.addEventListener("click", ev => {
 window.addEventListener("scroll", () => {
   if (versePillEl) closeVersePill();
 }, { passive: true });
+
+/* Final polish v330: multi-verse range + note dots. */
+let rangeSel = null; /* {b,c,from,to,awaiting} */
+let rangeBarEl = null;
+const RANGE_MAX = 50;
+function rangeRefText() {
+  if (!rangeSel) return "";
+  const name = BOOKMETA[rangeSel.b].name;
+  return rangeSel.from === rangeSel.to
+    ? name + " " + rangeSel.c + ":" + rangeSel.from
+    : name + " " + rangeSel.c + ":" + rangeSel.from +
+      "\u2013" + rangeSel.to;
+}
+function clearRangeSelection() {
+  rangeSel = null;
+  if (rangeBarEl) { rangeBarEl.remove(); rangeBarEl = null; }
+  paintRangeSelection();
+}
+function paintRangeSelection() {
+  if (!els.verses) return;
+  els.verses.querySelectorAll(".verse").forEach(span => {
+    const v = Number(span.dataset.verse);
+    const on = !!rangeSel && rangeSel.b === bookIdx &&
+      rangeSel.c === chapter && v >= rangeSel.from &&
+      v <= rangeSel.to;
+    span.classList.toggle("range-selected", on);
+  });
+}
+function startRangeSelection(b, c, v) {
+  rangeSel = { b, c, from: v, to: v, awaiting: true };
+  paintRangeSelection();
+  paintRangeBar();
+}
+function rangeTapVerse(v, numEl) {
+  if (rangeSel && rangeSel.awaiting &&
+      rangeSel.b === bookIdx && rangeSel.c === chapter) {
+    if (v === rangeSel.from) return false;
+    let from = Math.min(rangeSel.from, v);
+    let to = Math.max(rangeSel.from, v);
+    let capped = false;
+    if (to - from + 1 > RANGE_MAX) {
+      capped = true;
+      if (v > rangeSel.from) to = from + RANGE_MAX - 1;
+      else from = to - RANGE_MAX + 1;
+    }
+    rangeSel = { b: bookIdx, c: chapter, from, to,
+      awaiting: false, capped };
+    closeVersePill();
+    paintRangeSelection();
+    paintRangeBar();
+    return true;
+  }
+  if (versePillEl && versePillEl.dataset.book === String(bookIdx) &&
+      versePillEl.dataset.chapter === String(chapter) &&
+      Number(versePillEl.dataset.verse) !== v) {
+    const start = Number(versePillEl.dataset.verse);
+    rangeSel = { b: bookIdx, c: chapter, from: start,
+      to: start, awaiting: true };
+    return rangeTapVerse(v, numEl);
+  }
+  return false;
+}
+function paintRangeBar() {
+  if (rangeBarEl) rangeBarEl.remove();
+  rangeBarEl = null;
+  if (!rangeSel) return;
+  const bar = document.createElement("div");
+  bar.className = "range-bar";
+  bar.setAttribute("role", "group");
+  bar.setAttribute("aria-label", rangeSel.awaiting
+    ? "Selecting a range from " + rangeRefText() +
+      " — tap another verse number"
+    : "Actions for " + rangeRefText());
+  const label = document.createElement("span");
+  label.className = "range-bar-ref";
+  label.textContent = rangeSel.awaiting
+    ? rangeRefText() + " \u2192 tap another verse number"
+    : rangeRefText() + (rangeSel.capped
+        ? " (first " + RANGE_MAX + " verses)" : "");
+  bar.appendChild(label);
+  const mkB = (text, aria, fn) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "btn range-bar-btn";
+    btn.textContent = text;
+    btn.setAttribute("aria-label", aria);
+    btn.addEventListener("click", ev => {
+      ev.stopPropagation(); fn(btn);
+    });
+    bar.appendChild(btn);
+    return btn;
+  };
+  if (!rangeSel.awaiting) {
+    mkB("Copy", "Copy " + rangeRefText() + " exact BSB text", btn => {
+      const parts = [];
+      for (let v = rangeSel.from; v <= rangeSel.to; v++) {
+        const t = verseTextAt(rangeSel.b, rangeSel.c, v);
+        if (t && t.trim()) parts.push(t);
+      }
+      if (!parts.length) { btn.textContent = "Copy failed"; return; }
+      copyTextToClipboard('"' + parts.join(" ") + '" \u2014 ' +
+        rangeRefText() + " (BSB)").then(ok => {
+        btn.textContent = ok ? "Copied \u2713" : "Copy failed";
+        setTimeout(() => {
+          if (btn.isConnected) btn.textContent = "Copy";
+        }, 1800);
+      });
+    });
+    if (listenSupported) {
+      mkB("\u25b6 Listen", "Listen to " + rangeRefText(), () => {
+        const from = rangeSel.from, to = rangeSel.to;
+        clearRangeSelection();
+        listen.rangeEnd = to;
+        startListen(from);
+      });
+    }
+    mkB("\u270e Note", "Write a journal note on " + rangeRefText(), () => {
+      const ref = BOOKMETA[rangeSel.b].name + " " + rangeSel.c +
+        ":" + rangeSel.from + "-" + rangeSel.to;
+      clearRangeSelection();
+      showView("journal");
+      setJournalMode("note");
+      const chip = "@" + ref + " ";
+      const cur = els.journalText.value || "";
+      if (!cur.includes("@" + ref)) {
+        els.journalText.value = chip + cur;
+        els.journalText.dispatchEvent(
+          new Event("input", { bubbles: true }));
+      }
+      try { els.journalText.focus({ preventScroll: true }); }
+      catch (e) { els.journalText.focus(); }
+    });
+  }
+  mkB("\u2715", "Clear verse range selection", () => {
+    clearRangeSelection();
+  });
+  document.body.appendChild(bar);
+  rangeBarEl = bar;
+}
+document.addEventListener("click", ev => {
+  if (rangeSel && !rangeSel.awaiting && rangeBarEl &&
+      !rangeBarEl.contains(ev.target) &&
+      !ev.target.closest(".verse-num")) {
+    clearRangeSelection();
+  }
+});
+/* Note margin dots v330: verses the reader has noted. */
+function journalVerseNotes() {
+  const map = new Map();
+  let entries = [];
+  try { entries = journalEntries(); } catch (e) { return map; }
+  const bookNames = BOOKMETA.map(m => m.name)
+    .sort((a, b) => b.length - a.length);
+  entries.forEach(entry => {
+    const text = (entry.text || "") + "\n" + (entry.checkin || "");
+    const seen = new Set();
+    bookNames.forEach(name => {
+      const re = new RegExp("@" + name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") +
+        "\\s+(\\d+):(\\d+)(?:-(\\d+))?", "g");
+      let m;
+      while ((m = re.exec(text))) {
+        const b = BOOKMETA.findIndex(x => x.name === name);
+        const c = Number(m[1]);
+        const v1 = Number(m[2]);
+        const v2 = m[3] ? Number(m[3]) : v1;
+        for (let v = v1; v <= Math.min(v2, v1 + 50); v++) {
+          const key = b + ":" + c + ":" + v;
+          if (seen.has(key)) continue;
+          seen.add(key);
+          if (!map.has(key)) map.set(key, []);
+          map.get(key).push(entry);
+        }
+      }
+    });
+  });
+  return map;
+}
+function applyNoteDots() {
+  if (!els.verses) return;
+  els.verses.querySelectorAll(".note-dot").forEach(d => d.remove());
+  let map;
+  try { map = journalVerseNotes(); } catch (e) { return; }
+  if (!map.size) return;
+  const done = new Set();
+  els.verses.querySelectorAll(".verse").forEach(span => {
+    const v = Number(span.dataset.verse);
+    if (done.has(v)) return;
+    const notes = map.get(bookIdx + ":" + chapter + ":" + v);
+    if (!notes || !notes.length) return;
+    const num = span.querySelector(".verse-num");
+    if (!num) return;
+    done.add(v);
+    const dot = document.createElement("button");
+    dot.type = "button";
+    dot.className = "note-dot";
+    dot.textContent = "\u2022";
+    dot.tabIndex = -1;
+    const ref = BOOKMETA[bookIdx].name + " " + chapter + ":" + v;
+    dot.setAttribute("aria-label", "Your note on " + ref +
+      " — tap to peek");
+    dot.addEventListener("click", ev => {
+      ev.stopPropagation();
+      openNotePeek(v, notes, dot);
+    });
+    num.after(dot);
+  });
+}
+function openNotePeek(v, notes, dotEl) {
+  closeVersePill();
+  const ref = BOOKMETA[bookIdx].name + " " + chapter + ":" + v;
+  const pill = document.createElement("div");
+  pill.className = "verse-pill note-peek";
+  pill.dataset.verse = v;
+  pill.dataset.book = bookIdx;
+  pill.dataset.chapter = chapter;
+  pill.setAttribute("role", "group");
+  pill.setAttribute("aria-label", "Your notes on " + ref);
+  pill._returnNum = dotEl || null;
+  const head = document.createElement("div");
+  head.className = "verse-pill-head uniform-head";
+  const slot = document.createElement("span");
+  slot.className = "uniform-head-slot";
+  const label = document.createElement("span");
+  label.className = "verse-pill-ref uniform-title";
+  label.textContent = "Your note \u00b7 " + ref;
+  const close = document.createElement("button");
+  close.type = "button";
+  close.className = "btn verse-pill-close uniform-close";
+  close.textContent = "\u2715";
+  close.setAttribute("aria-label", "Close note peek");
+  close.addEventListener("click", ev => {
+    ev.stopPropagation(); closeVersePill();
+  });
+  head.append(slot, label, close);
+  pill.appendChild(head);
+  notes.slice(0, 3).forEach(entry => {
+    const p = document.createElement("p");
+    p.className = "note note-peek-text";
+    const body = ((entry.text || "") + " " +
+      (entry.checkin || "")).trim();
+    p.textContent = (entry.date ? entry.date + " — " : "") +
+      (body.length > 220 ? body.slice(0, 220) + "\u2026" : body);
+    pill.appendChild(p);
+  });
+  const view = document.createElement("button");
+  view.type = "button";
+  view.className = "btn verse-pill-btn";
+  view.textContent = "View in Journal \u2192";
+  view.addEventListener("click", ev => {
+    ev.stopPropagation();
+    closeVersePill();
+    if (els.journalFilter) {
+      els.journalFilter.value = ref;
+      journalFilter = ref.toLowerCase();
+    }
+    showView("journal");
+    renderJournal();
+  });
+  pill.appendChild(view);
+  const host = dotEl.closest("p") || dotEl.parentElement;
+  if (host && host.parentElement) host.after(pill);
+  else els.verses.appendChild(pill);
+  versePillEl = pill;
+}
+/* Journal auto-tags v330: chips from the reader's own
+   entries — books noted and saved trail names. */
+function paintJournalAutoChips() {
+  const chips = document.getElementById("journalFilterChips");
+  if (!chips || !els.journalFilter) return;
+  chips.querySelectorAll(".journal-auto-chip")
+    .forEach(c => c.remove());
+  let entries = [];
+  try { entries = journalEntries(); } catch (e) { return; }
+  const counts = new Map();
+  const bump = label => {
+    if (!label) return;
+    counts.set(label, (counts.get(label) || 0) + 1);
+  };
+  entries.forEach(entry => {
+    const text = (entry.text || "") + "\n" + (entry.checkin || "");
+    BOOKMETA.forEach(m => {
+      if (text.includes("@" + m.name + " ") ||
+          (entry.ref || "").startsWith(m.name + " ")) bump(m.name);
+    });
+    if (Array.isArray(entry.trails)) {
+      entry.trails.forEach(t => { if (t.name) bump(t.name); });
+    }
+  });
+  [...counts.entries()]
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+    .slice(0, 6)
+    .forEach(([label]) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "btn chip journal-chip journal-auto-chip";
+      b.dataset.filterQ = label.toLowerCase();
+      b.dataset.filterLabel = label;
+      b.textContent = label;
+      b.setAttribute("aria-pressed", "false");
+      b.setAttribute("aria-label", "Filter journal: " +
+        label.toLowerCase());
+      b.addEventListener("click", () => {
+        const q = label.toLowerCase();
+        els.journalFilter.value =
+          els.journalFilter.value.trim().toLowerCase() === q
+            ? "" : label;
+        journalFilter = els.journalFilter.value.trim().toLowerCase();
+        renderJournal();
+      });
+      chips.appendChild(b);
+    });
+  if (typeof paintJournalFilterChips === "function") {
+    paintJournalFilterChips();
+  }
+}
 /* Panel navigation ease v116: while the reader
    scrolls the dive, the pinned root path marks
    where they stand, and deep in the dive a quiet
@@ -25501,6 +25830,9 @@ if (els.journalFilterClear) {
 }
 function renderJournal() {
   paintJournalFilterClear();
+  if (typeof paintJournalAutoChips === "function") {
+    paintJournalAutoChips();
+  }
   if (typeof paintJournalBookChip === "function") paintJournalBookChip();
   if (els.journalTodayLabel) {
     els.journalTodayLabel.textContent = "Today · " + todayLabel();
@@ -28691,7 +29023,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v329";
+const OFFLINE_CACHE = "radar-reference-completion-v330";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
@@ -28756,6 +29088,21 @@ function offlineFileList() {
    Plain variants, true to the count in the
    current cache only; kept-for-now honesty
    kept; the installed app copy is distinct. */
+function offlineCoreFileList() {
+  const files = [
+    "index.html", "styles.css", "app.js", "manifest.json",
+    "icon.svg", "icon-192.png", "icon-512.png",
+    "icon-maskable.svg",
+    "data/bookmeta.js", "data/lexicon.js", "data/contexts.js",
+    "data/starter-expanded.js", "data/doctrine.js",
+    "data/topics.js", "data/foundations.js",
+    "data/structure-ot.js", "data/structure-nt.js",
+    "data/lexicon-ot.js", "data/lexicon-nt.js",
+    "data/wordindex.js", "data/kid-stories.js"
+  ];
+  BOOKMETA.forEach(b => files.push("data/books/" + b.slug + ".js"));
+  return files;
+}
 function offlineStatusText(kept, total, downloaded,
     inApk, kid) {
   if (inApk) {
@@ -28973,7 +29320,12 @@ function setupDownloadAll() {
         await persistedNote());
     } else if (kept > 0) {
       btn.textContent = "Download All for Offline";
-      say(kept + " of " + total + " files are already kept " +
+      const wasDownloaded = !!store.get("offlineDownloadedAt", "") ||
+        !!store.get("offlineCoreDownloadedAt", "");
+      say((wasDownloaded && kept < offlineCoreFileList().length
+          ? "Partially cleared by browser \u2014 tap to refresh. "
+          : "") +
+        kept + " of " + total + " files are already kept " +
         "on this device. One tap keeps the rest — about " +
         "92 MB in all \u2014 most of it Reference-mode " +
         "word-study files. Wi-Fi is best. After an app update, " +
@@ -29083,6 +29435,74 @@ function setupDownloadAll() {
     }
   });
   paint();
+  /* Two-tier offline v330: Core keeps Bible + Guided
+     (~11 MB); Full keeps every Reference shelf
+     (~92 MB). Startup integrity: paint() counts what
+     the cache really holds, so a browser-evicted
+     download reads partially cleared, never ready. */
+  const coreBtn = $("downloadCoreBtn");
+  if (coreBtn) {
+    coreBtn.addEventListener("click", async () => {
+      if (running) return;
+      if (!("caches" in window)) { paint(); return; }
+      running = true;
+      const persistGranted = await requestPersistentStorage();
+      coreBtn.disabled = true;
+      btn.disabled = true;
+      coreBtn.textContent = "Downloading core\u2026";
+      const coreFiles = offlineCoreFileList();
+      const failed = [];
+      let done = 0;
+      try {
+        const cache = await caches.open(OFFLINE_CACHE);
+        const queue = coreFiles.slice();
+        async function coreWorker() {
+          while (queue.length) {
+            const f = queue.shift();
+            try {
+              const hit = await cache.match(f,
+                { ignoreSearch: true });
+              if (!hit) {
+                const res = await fetch(f, { cache: "reload" });
+                if (!res.ok) throw new Error("HTTP " + res.status);
+                await cache.put(f, res);
+              }
+            } catch (e) { failed.push(f); }
+            done++;
+            say("Downloading core\u2026 " + done + " of " +
+              coreFiles.length + " files");
+          }
+        }
+        await Promise.all([coreWorker(), coreWorker(),
+          coreWorker(), coreWorker()]);
+      } catch (e) {
+        failed.push("the offline store itself");
+      }
+      running = false;
+      coreBtn.disabled = false;
+      btn.disabled = false;
+      coreBtn.textContent =
+        "Core Bible & Guided (about 11 MB)";
+      offlineKeptLast = await keptCount();
+      paintOfflineStatus();
+      paintCacheLine();
+      if (!failed.length) {
+        store.set("offlineCoreDownloadedAt",
+          new Date().toISOString());
+        say("Core kept for now \u2713 \u2014 all 66 books, Kid " +
+          "stories, and Guided study work offline. " +
+          "Reference shelves download when opened, or " +
+          "keep them all with Full Reference Library." +
+          persistNote(persistGranted));
+      } else {
+        say("Core not finished: " + failed.length + " of " +
+          coreFiles.length + " files did not download. " +
+          "Check the connection and tap again \u2014 files " +
+          "already kept stay kept for now." +
+          persistNote(persistGranted));
+      }
+    });
+  }
 }
 
 /* Deep links v176 (Joshua, Dec 25 2026, 6:58
@@ -30213,6 +30633,7 @@ document.addEventListener("keydown", e => {
     t.isContentEditable);
   if (e.key === "Escape") {
     if (versePillEl) { closeVersePill(); return; }
+    if (rangeSel) { clearRangeSelection(); return; }
     if (!els.panel.classList.contains("hidden")) {
       closeSheetKeepPlace(); return;
     }

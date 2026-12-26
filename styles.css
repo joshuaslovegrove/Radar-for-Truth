@@ -5825,3 +5825,19 @@ html[data-easy="on"] .panel-foot-menu-body .bridge-btn{min-height:60px}
 .settings-sleep-row{gap:8px}
 .settings-sleep-btn{min-height:52px; border-radius:999px; font-weight:bold}
 html[data-easy="on"] .settings-sleep-btn{min-height:64px}
+
+/* Final polish v330 */
+@media (min-width:700px){
+  .verses{max-width:65ch;margin-left:auto;margin-right:auto}
+}
+.verse.range-selected{background:var(--accent-soft,rgba(212,160,60,.22));border-radius:6px}
+.range-bar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));z-index:70;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;max-width:min(94vw,640px);padding:10px 12px;border:1px solid var(--border);border-radius:999px;background:var(--surface);box-shadow:0 8px 28px rgba(0,0,0,.35)}
+.range-bar-ref{font-weight:700;padding:0 4px}
+.range-bar-btn{min-height:52px}
+.note-dot{background:none;border:none;color:var(--accent);font-size:1.15em;line-height:1;padding:0 2px;cursor:pointer;vertical-align:super}
+.note-peek-text{margin:6px 0}
+.bsb-q1,.bsb-q2{overflow-wrap:break-word}
+@media (max-width:480px){
+  .bsb-q1{padding-left:1.2em;text-indent:-1.2em}
+  .bsb-q2{padding-left:2.2em;text-indent:-1.1em}
+}
