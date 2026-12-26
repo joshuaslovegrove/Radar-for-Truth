@@ -4709,3 +4709,39 @@ via OpenBible.info are CC BY 4.0. Full list in
     matching. Gesenius counts unchanged: 7,606
     checked, zero unchecked, 907 without.
     Download All 200 files, about 61 MB.
+
+194ck. Reference completion batch 34 v294 (Dec 26, 2026;
+    Joshua: next): labeled root-pointer batch and
+    count correction. v293 shipped "93 token
+    evidence" by subtracting one from the earlier
+    94, but seven of that set gained Fürst extracts
+    in the under-H1000 batch; the actual remaining
+    candidate set is 87, reproduced from the shards
+    on the stated basis — among the 564 numbers
+    with neither a Gesenius nor a Fürst extract,
+    504 have a Strong's derivation target with a
+    standing extract (491 Gesenius), and 87 have
+    the source consonantal form (NFKC-normalized,
+    vowel marks stripped) standing as a substring
+    inside that target extract. All 87 checked
+    strict against BDB (1906) senses, Strong's
+    definition, and lemma glosses: 57 stand as
+    labeled root pointers (55 Gesenius targets,
+    2 Fürst targets; H33->H44 H350->H336 H418->H484 H701->H694 H798->H794 H978->H980 H1022->H1035 H1076->H1071 H1176->H2070 H1649->H1648 H1873->H1862 H1967->H1950 H2075->H2074 H2130->H2128 H2350->H2349 H2516->H2507 H2572->H2568 H2578->H2574 H3116->H3081 H3122->H3082 H3136->H3087 H3172->H3171 H3200->H3199 H3273->H3262 H3340->H3337 H3432->H3437 H3829->H3828 H4020->H1379 H4153->H4573 H4346->H3527 H4686->H4685 H4921->H4919 H5598->H5593 H5625->H5624 H5815->H3268 H5841->H5804 H5899->H8558 H6003->H6002 H6020->H6019 H6198->H6197 H6255->H6252 H6384->H6396 H6553->H6552 H6558->H6557 H6799->H6630 H6956->H6955 H7930->H7928 H7934->H7931 H8012->H8008 H8016->H8006 H8043->H8039 H8084->H8083 H8117->H8110 H8225->H8221 H8346->H8337 H8470->H8465 H8533->H8532), 30 rejected
+    (H313 H837 H838 H905 H1282 H1324 H1483 H1654 H1655 H1656 H1691 H1956 H2567 H2661 H2704 H2712 H2780 H2922 H3297 H3464 H3649 H4320 H4615 H7254 H7271 H7547 H7590 H8027 H8335 H8528 — wrong
+    homograph, root sense only, component or
+    substring coincidence, cross-reference only,
+    derivative-list mention without treatment).
+    A pointer pill names no separate extract for
+    the source number and opens the target article
+    under its own number and source, where the
+    form is explicitly treated. Remainder
+    measured: 507 of the 564 have no root pointer
+    — 30 rejected candidates, 417 with a
+    derivation-target extract but no
+    consonantal-substring evidence, and 60 with
+    no derivation target carrying a standing
+    extract. Gesenius counts unchanged: 7,606
+    checked, zero unchecked, 907 without; Fürst
+    343 checked; 564 still have neither own
+    extract. Download All 200 files, about 61 MB.

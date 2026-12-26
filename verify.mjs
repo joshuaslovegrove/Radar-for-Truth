@@ -817,7 +817,20 @@ check("Reference completion batch 33",
   readme.includes("consonantal (unpointed) lemma form"),
   "Fürst under-H1000 (47 stand, 34 rejected; 343 stand, " +
   "564 with neither extract; root-pointer " +
-  "504 target / 93 token evidence consonantal basis)");
+  "504 target / 93 token evidence as shipped; " +
+  "corrected to 87 in batch 34)");
+
+/* Batch 34 v294: labeled root pointers + count
+   correction (87 candidates, not v293's 93). */
+check("Reference completion batch 34",
+  readme.includes("194ck. Reference completion batch 34 v294") &&
+  appJs.includes("labeled root-pointer batch") &&
+  appJs.includes("actual remaining") &&
+  readme.includes("57 stand as") &&
+  readme.includes("507 of the 564 have no root pointer"),
+  "root pointers (87 candidates strict-checked, " +
+  "57 stand, 30 rejected; 507 no pointer; " +
+  "v293 93 corrected to 87)");
 
 /* Batch 31 v291: edition correction + Fürst medium. */
 check("Reference completion batch 31",
@@ -1012,6 +1025,64 @@ check("Fürst second-source extracts",
   "343 checked Fürst (1867) extracts, disjoint " +
   "from Gesenius, all inside the 907 without " +
   "one; 564 numbers have neither extract");
+const rootPointerMatch = appJs.match(
+  /const ROOT_POINTER = \{([\s\S]*?)\n\};/);
+const rootPointer = {};
+if (rootPointerMatch) {
+  for (const m of rootPointerMatch[1].matchAll(
+      /(H\d+): \["(H\d+)", "([GF])"\]/g)) {
+    rootPointer[m[1]] = [m[2], m[3]];
+  }
+}
+const neitherExtract = Object.keys(lemma)
+  .filter(n => n[0] === "H")
+  .filter(n => !gesenius[n] && !fuerst[n]);
+const consonantal = s => String(s || "")
+  .normalize("NFKC")
+  .replace(/[\u0591-\u05c7]/g, "");
+let derivationTarget = 0, geseniusTarget = 0;
+const tokenCandidates = [];
+for (const n of neitherExtract) {
+  const refs = (strongsH[n] && strongsH[n].r) || [];
+  if (refs.some(r => gesenius[r] || fuerst[r])) {
+    derivationTarget++;
+  }
+  if (refs.some(r => gesenius[r])) geseniusTarget++;
+  const form = consonantal(strongsH[n] && strongsH[n].l);
+  if (form && refs.some(r =>
+      (gesenius[r] || fuerst[r]) &&
+      consonantal(gesenius[r] || fuerst[r])
+        .includes(form))) {
+    tokenCandidates.push(n);
+  }
+}
+const pointerEntries = Object.entries(rootPointer);
+check("Root pointers (treated under target)",
+  neitherExtract.length === 564 &&
+    derivationTarget === 504 &&
+    geseniusTarget === 491 &&
+    tokenCandidates.length === 87 &&
+    pointerEntries.length === 57 &&
+    pointerEntries.filter(([, [, s]]) => s === "G")
+      .length === 55 &&
+    pointerEntries.filter(([, [, s]]) => s === "F")
+      .length === 2 &&
+    pointerEntries.every(([n, [target, source]]) =>
+      neitherExtract.includes(n) &&
+      tokenCandidates.includes(n) &&
+      (source === "G" ? !!gesenius[target]
+        : !!fuerst[target])) &&
+    tokenCandidates.length - pointerEntries.length === 30 &&
+    neitherExtract.length - pointerEntries.length === 507 &&
+    appJs.includes("no separate extract; treated under") &&
+    appJs.includes("a labeled ") &&
+    idxHtml.includes("57 of those carry a checked labeled root pointer") &&
+    idxHtml.includes("507 have no root pointer"),
+  "564 neither own extract; 504 derivation target " +
+  "(491 Gesenius); 87 consonantal-substring " +
+  "candidates; 57 checked root pointers stand " +
+  "(55 Gesenius, 2 Fürst), 30 rejected, " +
+  "507 no pointer");
 const easton = shardKeys(["easton-ad.js", "easton-ek.js",
   "easton-lr.js", "easton-sz.js"]);
 const smith = shardKeys(["smith-ad.js", "smith-ek.js",
@@ -1129,7 +1200,7 @@ const offlineCache = (appJs.match(
   /const OFFLINE_CACHE = "([^"]+)"/) || [])[1];
 const swCache = (swJs.match(
   /const CACHE = "([^"]+)"/) || [])[1];
-check("v293 Gesenius edition labels (corrected)",
+check("v294 Gesenius edition labels (corrected)",
   ges1857.size === 2354 &&
   gesChecked.size - ges1857.size === 5252 &&
   appJs.includes("GESENIUS_1857") &&
@@ -1145,7 +1216,7 @@ check("v293 Gesenius edition labels (corrected)",
   idxHtml.includes("one 1857 text through two labeled") &&
   idxHtml.includes("343 of those 907") &&
   idxHtml.includes("940 of the 7,606") &&
-  idxHtml.includes("Radar for Truth — v293") &&
+  idxHtml.includes("Radar for Truth — v294") &&
   attribution.includes("5,252 short") &&
   attribution.includes("one 1857 text through two labeled") &&
   attribution.includes("gesenius-tregelles-1857") &&
@@ -1158,12 +1229,12 @@ check("v293 Gesenius edition labels (corrected)",
   readme.includes("2026-12-26T05:05:05Z") &&
   readme.includes(
     "2ac3af1de52d4e68261cba91d85c320b7eadc6560e830d99e591767b8ff5ca96") &&
-  offlineCache === "radar-reference-completion-v293" &&
+  offlineCache === "radar-reference-completion-v294" &&
   swCache === offlineCache,
   "all 7,606 extracts labeled Tregelles 1857 text, " +
   "split by intermediate source (5,252 RBTP, " +
   "2,354 dataset exact-substring basis); Sources " +
-  "940 corrected; cache v293 aligned app/sw");
+  "940 corrected; cache v294 aligned app/sw");
 
 /* v278/v279/v280: 1847 not-collated parallel note +
    absence-claim scan. Example copy asserting an
@@ -1258,7 +1329,7 @@ function absenceNearNamed(copy) {
   }
   return hits;
 }
-check("v293 symmetry + absence scan (walk/explainer/Guide; number/verse/word, near=80 chars)",
+check("v294 symmetry + absence scan (walk/explainer/Guide; number/verse/word, near=80 chars)",
   appJs.includes("intermediate text was not collated") &&
   idxHtml.includes("parallel limit") &&
   idxHtml.includes("neither side was checked") &&

@@ -318,13 +318,31 @@
   never as Gesenius; 564 numbers have neither
   extract (371 rejected across the high, medium,
   low, and under-H1000 batches; 193 truly with
-  no Fürst link). Root-pointer remainder
-  re-measured: 504 of the 564 have a Strong's
-  derivation target carrying a standing Gesenius
-  or Fürst extract (491 Gesenius), 93 with
-  token-level evidence on the stated basis —
-  the consonantal (unpointed) lemma form stands
-  inside that target extract.
+  no Fürst link). Root-pointer batch (v294):
+  count corrected — v293's "93 token evidence"
+  subtracted one from the earlier 94, but seven
+  of that set gained Fürst extracts in the
+  under-H1000 batch, so the actual candidate set
+  is 87. Basis reproduced from the shards: 504
+  of the 564 have a Strong's derivation target
+  carrying a standing Gesenius or Fürst extract
+  (491 Gesenius), and 87 have the source
+  consonantal form (NFKC-normalized, vowel marks
+  stripped) standing as a substring inside that
+  target extract. All 87 checked strict against
+  BDB senses, Strong's definition, and lemma
+  glosses; 57 stand as labeled root pointers
+  (55 Gesenius targets, 2 Fürst targets), 30
+  rejected (H313 H837 H838 H905 H1282 H1324 H1483 H1654 H1655 H1656 H1691 H1956 H2567 H2661 H2704 H2712 H2780 H2922 H3297 H3464 H3649 H4320 H4615 H7254 H7271 H7547 H7590 H8027 H8335 H8528).
+  A pointer names no separate extract for the
+  source number and opens the target article
+  under its own number and source. Remainder:
+  507 of the 564 have no root pointer — 30
+  rejected candidates, 417 with a
+  derivation-target extract but no
+  consonantal-substring evidence, and 60 with
+  no derivation target carrying a standing
+  extract.
   Thayer's Greek-English Lexicon, Joseph
   Henry Thayer (1889), public domain; Every Promise edition,
   CC0. Full articles, no cap (v255), keyed by Strong's number:
