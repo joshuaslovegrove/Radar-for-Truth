@@ -269,7 +269,7 @@ Library live in the household version.
    only as short bullets in a collapsible, Septuagint
    links): 8,535 Hebrew + 5,352 Greek Strong's numbers,
    Septuagint links on 2,967 Greek words (after the v80
-   prune: tappable on 2,932, text-only on 59 more), five lazy
+   prune: tappable on 2,952, text-only on 40 more (v255)), five lazy
    shards (~1 MB total) caching once opened
 10. Starter expanded v19 (Dec 24, 2026, Joshua's spec:
     "Expand Hand-Traced Starter Layers Beyond Genesis to
@@ -3636,3 +3636,32 @@ via OpenBible.info are CC BY 4.0. Full list in
     ceiling +59 tappable; CATSS alignment parked
     pending Joshua's license call, not folded in).
     Download All 131 files, about 44 MB.
+170bt. Reference completion batch 4 v255 (Dec 25, 2026;
+    Joshua, 9:50 PM: next): JFB full notes — 16,834
+    notes, cap removed, 1,753 capped notes restored
+    in full, prefix-verified against v254. Thayer
+    full articles rebuilt from the Every Promise
+    edition (no cap, no sense-head construction;
+    1,405 entries gain text): 5,281 entries stand —
+    13 wrong-article/Strong's-stub entries restored
+    from a print transcription, 27 wrong/stub
+    entries with no verified replacement pulled,
+    honest absence. Gesenius checking batch 5: next
+    40 highest-occurrence unchecked — 29 stand
+    checked (292 total), 8 corrected trims, 3
+    pulled (H1241, H6235, H2572); 5,427 remain
+    unchecked, labeled; next H4194. Not-yet-traced
+    clean batch 4: 37 new entries + 7 forms
+    completed, verse-alignment verified; traced
+    layer 3,735 OT / 1,995 NT; coverage recounted
+    Genesis 83.9%, OT 79.1%, NT 79.1% (displayed
+    percentages unchanged, tokens gained).
+    Septuagint TEI audit: multi-number Hebrew links
+    the old extractor dropped restored — tappable
+    2,932->2,952 Greek words, text-only 59->40,
+    64 chips added; 5 TEI numbers excluded as
+    mismatched or targetless, not guessed. Henry
+    stays a labeled excerpt at cap 1,200 (full text
+    about +31 MB, off the table; limit named in
+    app and ATTRIBUTION). Download All 131 files,
+    about 47 MB.

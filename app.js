@@ -1,3 +1,18 @@
+/* Reference completion batch 4 v255 (Dec 25, 2026;
+   Joshua, 9:50 PM: next): JFB full notes (16,834,
+   cap gone, 1,753 restored); Thayer full articles
+   (5,281 stand; 13 wrong/stub entries restored from
+   print transcription, 27 with no verified
+   replacement pulled); Gesenius batch 5: next 40
+   checked — 29 stand, 8 corrected, 3 pulled
+   (H1241 H6235 H2572); 292 checked total, 5,427
+   unchecked labeled. Not-yet clean batch: 37 new
+   entries + 7 forms; traced 3,735 OT / 1,995 NT;
+   coverage Genesis 83.9%, OT 79.1%, NT 79.1%.
+   Septuagint TEI audit: multi-number links restored
+   — tappable 2,952, text-only 40. Henry stays a
+   labeled excerpt (cap 1,200; full +31 MB off the
+   table). Download All 131 files, about 47 MB. */
 /* Reference completion batch 3 v254 (Dec 25, 2026;
    Joshua, 9:44 PM: next): ISBE reserve headwords
    2,405->3,992 (458 dive + 1,129 lemma-only added;
@@ -17054,8 +17069,8 @@ function heavyBlock(slot, label, text, note, key) {
    numbering aligned to BSB in checking. Any
    H-number not listed keeps the unchecked
    label exactly. */
-const GESENIUS_CHECKED = new Set(("H1 H68 H85 H87 H113 H120 H127 H136 H157 H168 H176 H216 H226 H251 H259 H310 H341 H376 H398 H408 H410 H430 H505 H517 H518 H530 H539 H559 H582 H589 H595 H622 H776 H779 H784 H859 H875 H894 H935 H996 H1004 H1058 H1060 H1062 H1129 H1144 H1245 H1254 H1285 H1293 H1320 H1323 H1353 H1366 H1471 H1571 H1588 H1732 H1768 H1818 H1823 H1870 H1904 H1931 H1961 H1980 H2005 H2009 H2022 H2063 H2077 H2088 H2091 H2142 H2233 H2320 H2332 H2398 H2403 H2416 H2428 H2472 H2568 H2580 H2585 H2719 H2822 H2896 H3027 H3045 H3063 H3068 H3091 H3117 H3130 H3201 H3205 H3220 H3254 H3290 H3318 H3327 H3372 H3381 H3389 H3423 H3427 H3519 H3532 H3541 H3559 H3588 H3605 H3615 H3627 H3651 H3701 H3709 H3808 H3820 H3824 H3899 H3915 H3947 H3966 H3967 H3999 H4057 H4100 H4135 H4150 H4191 H4196 H4264 H4294 H4310 H4325 H4390 H4397 H4421 H4427 H4428 H4438 H4480 H4503 H4616 H4639 H4643 H4672 H4714 H4725 H4872 H4940 H4941 H4994 H5030 H5046 H5088 H5104 H5159 H5175 H5186 H5288 H5307 H5315 H5337 H5375 H5397 H5414 H5439 H5467 H5493 H5551 H5647 H5650 H5674 H5704 H5750 H5769 H5771 H5800 H5828 H5869 H5892 H5927 H5930 H5971 H5973 H5975 H6083 H6086 H6106 H6213 H6215 H6256 H6327 H6440 H6485 H6529 H6547 H6629 H6662 H6663 H6680 H6754 H6942 H6944 H6963 H6965 H7014 H7121 H7126 H7130 H7198 H7200 H7218 H7225 H7227 H7235 H7259 H7272 H7307 H7354 H7451 H7458 H7621 H7626 H7650 H7651 H7704 H7725 H7760 H7901 H7969 H7971 H8010 H8034 H8064 H8085 H8104 H8141 H8147 H8179 H8193 H8198 H8199 H8269 H8283 H8297 H8352 H8354 H8392 H8432 H8451 H8478").split(" "));
-const GESENIUS_CORRECTED = new Set(("H85 H176 H410 H505 H517 H518 H622 H875 H996 H1254 H1293 H1931 H2005 H2398 H2428 H2568 H2719 H3201 H3254 H3290 H3372 H3389 H3588 H3701 H3709 H3899 H3966 H4057 H4294 H4421 H4639 H4872 H5104 H5186 H5307 H5375 H5647 H5704 H5771 H5828 H5975 H6256 H7014 H7130 H7218 H7651 H7704 H7901 H7969 H8010 H8179 H8199 H8269 H8283 H8352 H8354 H8432 H8478").split(" "));
+const GESENIUS_CHECKED = new Set(("H1 H68 H85 H87 H113 H120 H127 H136 H157 H168 H176 H216 H226 H251 H259 H310 H341 H376 H398 H408 H410 H430 H505 H517 H518 H530 H539 H559 H582 H589 H595 H622 H776 H779 H784 H859 H875 H894 H935 H996 H1004 H1058 H1060 H1062 H1129 H1144 H1245 H1254 H1285 H1293 H1320 H1323 H1353 H1366 H1471 H1571 H1588 H1732 H1768 H1818 H1823 H1870 H1904 H1931 H1961 H1980 H2005 H2009 H2022 H2063 H2077 H2088 H2091 H2142 H2233 H2320 H2332 H2398 H2403 H2416 H2428 H2472 H2568 H2580 H2585 H2719 H2822 H2896 H3027 H3045 H3063 H3068 H3091 H3117 H3130 H3201 H3205 H3220 H3254 H3290 H3318 H3327 H3372 H3381 H3389 H3423 H3427 H3519 H3532 H3541 H3559 H3588 H3605 H3615 H3627 H3651 H3701 H3709 H3808 H3820 H3824 H3899 H3915 H3947 H3966 H3967 H3999 H4057 H4100 H4135 H4150 H4191 H4196 H4264 H4294 H4310 H4325 H4390 H4397 H4421 H4427 H4428 H4438 H4480 H4503 H4616 H4639 H4643 H4672 H4714 H4725 H4872 H4940 H4941 H4994 H5030 H5046 H5088 H5104 H5159 H5175 H5186 H5288 H5307 H5315 H5337 H5375 H5397 H5414 H5439 H5467 H5493 H5551 H5647 H5650 H5674 H5704 H5750 H5769 H5771 H5800 H5828 H5869 H5892 H5927 H5930 H5971 H5973 H5975 H6083 H6086 H6106 H6213 H6215 H6256 H6327 H6440 H6485 H6529 H6547 H6629 H6662 H6663 H6680 H6754 H6942 H6944 H6963 H6965 H7014 H7121 H7126 H7130 H7198 H7200 H7218 H7225 H7227 H7235 H7259 H7272 H7307 H7354 H7451 H7458 H7621 H7626 H7650 H7651 H7704 H7725 H7760 H7901 H7969 H7971 H8010 H8034 H8064 H8085 H8104 H8141 H8147 H8179 H8193 H8198 H8199 H8269 H8283 H8297 H8352 H8354 H8392 H8432 H8451 H8478 H8081 H2691 H929 H7311 H7453 H241 H352 H1540 H5612 H6 H3383 H4687 H7223 H4124 H669 H4430 H2205 H3898 H7462 H7970 H977 H7592 H995 H1755 H2026 H4399 H312 H1984 H1875 H2351 H6607 H2930 H389 H5437 H1368 H5127 H5608").split(" "));
+const GESENIUS_CORRECTED = new Set(("H85 H176 H410 H505 H517 H518 H622 H875 H996 H1254 H1293 H1931 H2005 H2398 H2428 H2568 H2719 H3201 H3254 H3290 H3372 H3389 H3588 H3701 H3709 H3899 H3966 H4057 H4294 H4421 H4639 H4872 H5104 H5186 H5307 H5375 H5647 H5704 H5771 H5828 H5975 H6256 H7014 H7130 H7218 H7651 H7704 H7901 H7969 H8010 H8179 H8199 H8269 H8283 H8352 H8354 H8432 H8478 H1540 H2205 H3898 H4430 H6607 H7223 H7453 H7970").split(" "));
 function appendHeavyLexicon(drawer, label, forms, strongs, origin) {
   if (diveMode !== "heavy") return;
   const slot = document.createElement("div");
@@ -17120,7 +17135,7 @@ function appendHeavyLexicon(drawer, label, forms, strongs, origin) {
       heavyBlock(lexSlot,
         (hebrew
           ? "Gesenius Hebrew Lexicon (1847) — " + num + ", short extract"
-          : "Thayer's Greek Lexicon (1889) — " + num + ", sense excerpt"),
+          : "Thayer's Greek Lexicon (1889) — " + num + ", full article"),
         data[num],
         hebrew
           ? (GESENIUS_CHECKED.has(num)
@@ -17137,8 +17152,9 @@ function appendHeavyLexicon(drawer, label, forms, strongs, origin) {
               "its references are unchecked and may follow " +
               "Hebrew numbering — hold it beside BDB, " +
               "not above it.")
-          : "Public domain dictionary piece, shortened — " +
-            "context picks the sense in each verse.",
+          : "Public domain dictionary, full article — dated " +
+            "scholarship; context picks the sense in " +
+            "each verse. Background, not Scripture.",
         hebrew ? "gesenius" : "thayer");
     }).catch(() => {});
   });
@@ -17222,10 +17238,15 @@ function appendCommentary(thread, origin) {
       if (!hit) return;
       heavyBlock(srcSlot,
         src.name + " — on " +
-          refText([origin[0], origin[1], hit.v]) + ", excerpt",
+          refText([origin[0], origin[1], hit.v]) +
+          (src.kind === "jfb" ? ", full note" : ", excerpt"),
         hit.text,
-        "Commentary, not Scripture. Public domain, shortened; " +
-        "the note may cover a range of verses.",
+        (src.kind === "jfb"
+          ? "Commentary, not Scripture. Public domain, full " +
+            "note; it may cover a range of verses."
+          : "Commentary, not Scripture. Public domain, " +
+            "shortened excerpt; the section may cover a " +
+            "range of verses."),
         "commentary-" + src.kind);
     }).catch(() => {});
   });

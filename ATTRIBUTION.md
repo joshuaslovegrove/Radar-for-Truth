@@ -74,8 +74,9 @@
   to that Hebrew lemma where the Strong's number is given
   in the source. Coverage after the v80 reachable-depth prune: senses stand
   for every Strong's number a reader can reach (13,542 entries);
-  Septuagint links tap through on 2,932 Greek words, with
-  59 more carrying text-only links (2,991 linked in all).
+  Septuagint links tap through on 2,952 Greek words, with
+  40 more carrying text-only links (2,992 linked in all;
+  multi-number TEI links restored v255).
 - **Root pictures:** curated by Strong's number from standard
   lexicography; shown only where the concrete root meaning is
   well-established, framed as background. Debated etymologies
@@ -127,21 +128,28 @@
 - **Reference lexicons (v70):** Gesenius' Hebrew Lexicon, Wilhelm
   Gesenius, English translation by Samuel Prideaux Tregelles
   (1847), public domain; short extracts via the Real Bible
-  Translation Project (realbible.tech), CC BY 4.0. 255
+  Translation Project (realbible.tech), CC BY 4.0. 292
   high-traffic extracts checked against BDB (1906), traced
   Plain sense, and cited verses in exact BSB, labeled
-  checked in the app (58 corrected in checking: homograph
+  checked in the app (66 corrected in checking: homograph
   leads trimmed or Hebrew reference numbering aligned to
-  the BSB; 26 wrong-core extracts pulled across four
-  batches); the remaining 5,467 labeled unchecked. Thayer's Greek-English Lexicon, Joseph
+  the BSB; 29 wrong-core/borderline extracts pulled across five
+  batches); the remaining 5,427 labeled unchecked. Thayer's Greek-English Lexicon, Joseph
   Henry Thayer (1889), public domain; Every Promise edition,
-  CC0. Excerpts only (cap 1,800 chars, deepened v254), keyed by Strong's number.
+  CC0. Full articles, no cap (v255), keyed by Strong's number:
+  5,281 entries stand; 13 entries the edition carried as a
+  wrong article or Strong's-style stub were restored from a
+  print transcription, and 27 wrong/stub entries with no
+  verified replacement were pulled — honest absence.
 - **Commentary (v70):** Jamieson-Fausset-Brown, *Commentary
   Critical and Explanatory on the Whole Bible* (1871), public
   domain; Matthew Henry, *Complete Commentary* (1706–1721),
   public domain. Digitized via CrossWire SWORD modules from
-  CCEL texts. Shown as labeled commentary excerpts (JFB cap 1,200,
-  Henry cap 1,200 chars, deepened v254), never Scripture. Henry's Concise Commentary was not used: the
+  CCEL texts. JFB shown as labeled full commentary notes (16,834,
+  cap removed v255); Henry shown as labeled commentary
+  excerpts (cap 1,200 chars — full text would add about
+  31 MB, so the excerpt limit stands and is named),
+  never Scripture. Henry's Concise Commentary was not used: the
   abridgement's public-domain status could not be verified.
 - **ISBE (v70):** *International Standard Bible Encyclopedia*,
   original edition edited by James Orr (1915), public domain,
