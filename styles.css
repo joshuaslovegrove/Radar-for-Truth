@@ -5530,3 +5530,23 @@ html[data-easy="on"] .overview-pill{min-height:64px}
 .overview-panel .chips{margin-top:4px}
 .overview-scope{font-size:.85em;color:var(--muted);margin:6px 0 2px}
 .culture-review-points{margin-top:2px}
+
+/* Learn more popup v314: pill opens points popup;
+   page underneath never lengthens. */
+.learn-more{display:inline-block;margin:2px 0 6px}
+.learn-more-pill{
+  font:inherit;font-size:.9em;font-weight:bold;
+  min-height:48px;padding:8px 18px;cursor:pointer;
+  border:2px solid var(--control-border);
+  border-radius:999px;background:var(--chip);
+  color:var(--text);text-decoration:underline;
+  text-underline-offset:4px;touch-action:manipulation;
+}
+.learn-more-pill:focus-visible{
+  outline:4px solid var(--accent);outline-offset:2px;
+}
+.learn-more-body .note{margin:2px 2px 6px;line-height:1.5}
+.journal-privacy-fold{flex:0 1 auto;margin:0}
+html[data-easy="on"] .learn-more-pill{
+  min-height:60px;padding:10px 20px;font-size:.95em;
+}

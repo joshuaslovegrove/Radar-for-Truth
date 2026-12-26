@@ -1,3 +1,4 @@
+/* v314 Learn more popup: every Learn more / honesty fold is a pill opening centered points popup in place; swap-top leaf inside nested popup, Close returns exact. Download All 217 files, about 92 MB. */
 /* v313 Actual Guide button: top Guide full Guide direct, tab Guide pills popup. Download All 217 files, about 92 MB. */
 /* v312 Guide chase fix: core files stale-while-revalidate (network-first list was dead code, cache-first stranded updates); reload guard time-boxed in app.js; Adventure label 66 books 484 milestones. Download All 217 files, about 92 MB. */
 /* v311 Guide popup process: every Guide pill (Read, Settings, Study, Search, Journal) opens popup in place, process points, choices in order, Open full Guide last. Download All 217 files, about 92 MB. */
@@ -764,7 +765,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v313";
+const CACHE = "radar-reference-completion-v314";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest

@@ -1,3 +1,4 @@
+/* Learn more popup v314 (Joshua screenshot Dec 26, 2026 ~3:05 AM: Learn more should be popup): every Learn more / honesty fold — Journal privacy, Settings backup and offline, Doctrine lens, Guide answers, Speak privacy — is a pill opening a centered points popup in place; no inline fold lengthens the page underneath. One nested level max: inside a nested popup the leaf points swap the top popup and Close reopens it exact. Close returns exact to the pill. Cache v314. */
 /* Actual Guide button v313 (Joshua Dec 26, 2026 ~3:03 AM: actual guide button doesn't work right): top Guide opens full Guide direct again; tab Guide pills keep popup in place; Settings Guide seed popup. Cache v313. */
 /* Guide chase fix v312 (Joshua screenshot Dec 26, 2026 ~2:58 AM: Guide sent me here, full Guide): v311 popup code was right, phone still ran old build. Cause: one-reload-per-session guard stranded later updates in a long session; core files cache-first despite network-first list. Fix: reload guard is time-boxed, core files stale-while-revalidate in sw.js, Adventure label 66 books 484 milestones. Cache v312. */
 /* Guide popup process v311 (Joshua screenshot Dec 26, 2026 ~2:54 AM: Guide here doesn't give popup): every Guide pill — Read, Settings, Study, Search, Journal — opens a centered popup in place, process points best first, choice pills in natural order, one nested level, Open full Guide last; Close returns exact to the pill. Cache v311. */
@@ -4555,7 +4556,7 @@ function foldSourcesChoices() {
 function applyBulletSystem() {
   document.querySelectorAll(
     ".faq-details > .note, .guide-chunk > p, " +
-    ".honesty-fold > .note, #installNote, " +
+    ".honesty-fold > .note, .learn-more-body > .note, #installNote, " +
     ".credits-list > li, .study-section .card > .note, " +
     ".settings-popup-body > .note, .aa-note, " +
     ".quick-reference > li, .credits-list > li .note"
@@ -4579,6 +4580,7 @@ function applyBulletSystem() {
           ".senses-note, .morph-credit, " +
           ".lemma-untagged-note, .untraced-small-note, " +
           ".seed-garden-empty, .family-trail-help, " +
+          ".learn-more-body > .note, " +
           ".kid-card-note"
         ).forEach(bulletizeElement);
       }, 60);
@@ -8236,6 +8238,108 @@ function closeAllSeedPopups(refocus) {
     catch (e) { refocus.focus(); }
   }
 }
+/* Learn more popup v314: every Learn more fold
+   becomes a pill + hidden points body. Delegated
+   clicks survive Guide answer clones. Points stand
+   best first as written; one idea per bullet via
+   the bullet system. Inside a nested popup (stack
+   full) the leaf points swap the top popup out and
+   Close reopens it exact — one nested level max,
+   never a maze, place never lost. */
+function learnMoreTitle(label, fold) {
+  if (label && label !== "Learn more") return label;
+  if (fold && fold.classList.contains("journal-privacy-fold"))
+    return "Learn more \u2014 Journal privacy";
+  const faq = fold && fold.closest
+    ? fold.closest(".faq-details") : null;
+  const sum = faq
+    ? faq.querySelector(":scope > summary") : null;
+  if (sum) return "Learn more \u2014 " +
+    sum.textContent.trim().replace(/\?$/, "");
+  return "Learn more";
+}
+function makeLearnMore(label, body, extraClass, id) {
+  const wrap = document.createElement("span");
+  wrap.className = "learn-more" +
+    (extraClass ? " " + extraClass : "");
+  if (id) wrap.id = id;
+  const pill = document.createElement("button");
+  pill.type = "button";
+  pill.className = "learn-more-pill";
+  pill.textContent = label;
+  pill.setAttribute("aria-haspopup", "dialog");
+  pill.setAttribute("aria-controls", "seedPopup");
+  pill.setAttribute("aria-expanded", "false");
+  pill.dataset.learnTitle = label;
+  body.classList.add("learn-more-body", "hidden");
+  wrap.append(pill, body);
+  return wrap;
+}
+function setupLearnMorePopups() {
+  document.querySelectorAll("details.honesty-fold")
+    .forEach(fold => {
+      const summary = fold.querySelector(":scope > summary");
+      const label = summary
+        ? summary.textContent.trim() : "Learn more";
+      const body = document.createElement("div");
+      [...fold.childNodes].forEach(node => {
+        if (node !== summary) body.appendChild(node);
+      });
+      const extra = [...fold.classList]
+        .filter(c => c !== "honesty-fold").join(" ");
+      const wrap = makeLearnMore(
+        learnMoreTitle(label, fold) === label
+          ? label : label, body, extra, fold.id || "");
+      wrap.querySelector(".learn-more-pill")
+        .dataset.learnTitle = learnMoreTitle(label, fold);
+      fold.replaceWith(wrap);
+    });
+  if (setupLearnMorePopups.wired) return;
+  setupLearnMorePopups.wired = true;
+  document.addEventListener("click", e => {
+    const pill = e.target.closest
+      ? e.target.closest(".learn-more-pill") : null;
+    if (!pill) return;
+    const wrap = pill.parentNode;
+    const body = wrap
+      ? wrap.querySelector(":scope > .learn-more-body")
+      : null;
+    if (!body) return;
+    const title = pill.dataset.learnTitle ||
+      pill.textContent.trim();
+    pill.setAttribute("aria-expanded", "true");
+    const done = () =>
+      pill.setAttribute("aria-expanded", "false");
+    if (seedPopupStack.length >= 2) {
+      /* Swap the top popup for the leaf points;
+         Close reopens it exact, scroll kept. */
+      const top = seedPopupState;
+      const slot = document.querySelector(
+        "#seedPopup .seed-popup-slot");
+      const topScroll = slot ? slot.scrollTop : 0;
+      closeSeedPopup(false);
+      const ok = openSeedPopup(pill, body, title, () => {
+        done();
+        openSeedPopup(top.head, top.body, top.label,
+          top.onClose, { nested: true });
+        if (top.head && top.head.setAttribute &&
+            top.head.hasAttribute("aria-expanded"))
+          top.head.setAttribute("aria-expanded", "true");
+        const slot2 = document.querySelector(
+          "#seedPopup .seed-popup-slot");
+        if (slot2) slot2.scrollTop = topScroll;
+      }, { nested: true });
+      if (!ok) {
+        done();
+        openSeedPopup(top.head, top.body, top.label,
+          top.onClose, { nested: true });
+      }
+      return;
+    }
+    openSeedPopup(pill, body, title, done,
+      seedPopupState ? { nested: true } : undefined);
+  });
+}
 /* Heavy expand all v130: lexicon + commentary
    pills can stand inline open in one continuous
    scroll for comparison; folded popup stays the
@@ -10461,15 +10565,16 @@ function ensureSpeakPrivacyFold(status) {
   const next = status.nextElementSibling;
   if (next && next.classList &&
       next.classList.contains("speak-privacy-fold")) return;
-  const fold = document.createElement("details");
-  fold.className = "honesty-fold speak-privacy-fold";
-  const summary = document.createElement("summary");
-  summary.textContent = "Learn more — Speak privacy";
-  const body = document.createElement("p");
-  body.className = "note";
-  body.textContent = SPEAK_PRIVACY;
-  fold.append(summary, body);
-  status.after(fold);
+  const body = document.createElement("div");
+  const note = document.createElement("p");
+  note.className = "note";
+  note.textContent = SPEAK_PRIVACY;
+  body.appendChild(note);
+  if (typeof bulletizeElement === "function")
+    bulletizeElement(note);
+  status.after(makeLearnMore(
+    "Learn more \u2014 Speak privacy", body,
+    "speak-privacy-fold"));
 }
 function setupSpeakButton(btn, area, status) {
   if (!btn || !area) return false;
@@ -26543,7 +26648,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v313";
+const OFFLINE_CACHE = "radar-reference-completion-v314";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
@@ -28103,6 +28208,7 @@ if (!store.get("minimalScreensV39", false)) {
   store.set("foldJournal", {});
   store.set("minimalScreensV39", true);
 }
+setupLearnMorePopups();
 applyBulletSystem();
 applyTheme();
 paintJournalPrompt();

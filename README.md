@@ -5182,3 +5182,21 @@ via OpenBible.info are CC BY 4.0. Full list in
     - Settings Guide seed: popup, seed law
     Download All unchanged, 217 files, about
     92 MB. Cache v313.
+
+214ck. Learn more popup v314
+    (Dec 26, 2026; Joshua screenshot ~3:05 AM:
+    Learn more should be popup).
+    Points:
+    - Every Learn more / honesty fold audited:
+      Journal privacy, Settings backup,
+      Settings offline, Doctrine lens,
+      Guide answers, Speak privacy
+    - Pill opens centered points popup in
+      place; page underneath never lengthens
+    - Best point first, one idea per bullet
+    - Inside a nested popup, leaf points swap
+      the top popup; Close reopens it exact
+    - One nested level max; Close returns
+      exact to the pill
+    Download All unchanged, 217 files, about
+    92 MB. Cache v314.
