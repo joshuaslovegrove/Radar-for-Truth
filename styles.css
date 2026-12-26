@@ -3190,6 +3190,9 @@ html[data-easy="on"] .panel-listen-btn{min-height:60px}
    seed pills; bodies breathe, closed rows stay
    one quiet pill. ? column stays left (v112). */
 .drawer-body .seed-pill-row{margin-top:14px}
+/* Branch natural order v309: reserved slots stand in
+   process order; an empty slot takes no room. */
+.branch-slot:empty{display:none}
 .drawer-body .seed-pill-body{padding:4px 2px 8px}
 .drawer-body .seed-pill-body > *:first-child{margin-top:6px}
 
@@ -3993,6 +3996,8 @@ html[data-easy="on"] .guide-chip{min-height:60px}
 /* Why this meaning v180 */
 .why-meaning{margin-top:8px}
 .request-word-btn{min-height:48px}
+/* Kid untraced request stands last, after Tell (v309). */
+.kid-request-row{text-align:center;margin-top:16px}
 html[data-easy="on"] .request-word-btn{min-height:60px}
 
 /* Keyboard/desktop v181: every interactive element

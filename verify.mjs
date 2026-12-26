@@ -1222,7 +1222,7 @@ check("v302 Gesenius edition labels (corrected, carried)",
   idxHtml.includes("one 1857 text through two labeled") &&
   idxHtml.includes("343 of those 907") &&
   idxHtml.includes("940 of the 7,606") &&
-  idxHtml.includes("Radar for Truth — v307") &&
+  idxHtml.includes("Radar for Truth — v309") &&
   attribution.includes("5,252 short") &&
   attribution.includes("one 1857 text through two labeled") &&
   attribution.includes("gesenius-tregelles-1857") &&
@@ -1235,12 +1235,12 @@ check("v302 Gesenius edition labels (corrected, carried)",
   readme.includes("2026-12-26T05:05:05Z") &&
   readme.includes(
     "2ac3af1de52d4e68261cba91d85c320b7eadc6560e830d99e591767b8ff5ca96") &&
-  offlineCache === "radar-reference-completion-v307" &&
+  offlineCache === "radar-reference-completion-v309" &&
   swCache === offlineCache,
   "all 7,606 extracts labeled Tregelles 1857 text, " +
   "split by intermediate source (5,252 RBTP, " +
   "2,354 dataset exact-substring basis); Sources " +
-  "940 corrected; cache v307 aligned app/sw");
+  "940 corrected; cache v309 aligned app/sw");
 
 /* v278/v279/v280: 1847 not-collated parallel note +
    absence-claim scan. Example copy asserting an
@@ -1388,7 +1388,7 @@ check("v302 simplify stage 1 (carried) (journal/search/study/settings/guide/pick
   !idxHtml.includes("backupFoldHead") &&
   !appJs.includes("foldBackup") &&
   idxHtml.includes("The .json backup is plain readable") &&
-  idxHtml.indexOf("Radar for Truth — v307") <
+  idxHtml.indexOf("Radar for Truth — v309") <
     idxHtml.indexOf("credits-list") &&
   idxHtml.indexOf('id="bsbCountsChoice"') <
     idxHtml.indexOf("credits-list") &&
@@ -1439,7 +1439,7 @@ check("v302 simplify stage 2 (carried) (listen/offline/chapter-end/search/readin
   appJs.includes("First sense") &&
   stylesCss.includes(".study-section:not(.hidden) > .study-fold-head{display:none}") &&
   idxHtml.includes("Radar selection \u00b7 exact BSB") &&
-  offlineCache === "radar-reference-completion-v307" && swCache === offlineCache,
+  offlineCache === "radar-reference-completion-v309" && swCache === offlineCache,
   "trust verbatim; Listen mini one active surface + Settings exact; short offline pill, full truth Settings/aria, checking honest; chapter-end Prev/Note/Next, note folds unless draft; Search All/Old/New/book filter; segmented Theme/Reading; picker book strip; Topics two-column; Journal one-row chips/starters; Guided first-sense preview labeled; Study fold head rests; wording cuts keep labels");
 
 /* v298 bullet order/flow pins. */
@@ -1452,7 +1452,7 @@ check("v302 bullet system (carried) (one idea per bullet; Scripture untouched)",
   appJs.includes("micro-tip-bullets") &&
   appJs.includes("Scripture, retelling, dictionary") &&
   stylesCss.includes(".bullet-list li::marker") &&
-  offlineCache === "radar-reference-completion-v307" && swCache === offlineCache,
+  offlineCache === "radar-reference-completion-v309" && swCache === offlineCache,
   "Guide answers, honesty folds, credits, Study/settings notes and ? lessons bulletize one idea per bullet; verse/story/source selectors never passed through");
 
 check("v302 polish (carried) (dynamic wording/topics/journal)",
@@ -1460,7 +1460,7 @@ check("v302 polish (carried) (dynamic wording/topics/journal)",
   appJs.includes("Starter is on. Only panel locks change") &&
   appJs.includes("Underlined</span> = deep dive") &&
   idxHtml.includes('id="journalText" rows="6"') &&
-  offlineCache === "radar-reference-completion-v307" && swCache === offlineCache,
+  offlineCache === "radar-reference-completion-v309" && swCache === offlineCache,
   "classroom/legend/mode wording short in painters; Topics phone-only two-column; Journal rows=6");
 
 check("v302 points surface (carried) (bullets scan first)",
@@ -1468,12 +1468,12 @@ check("v302 points surface (carried) (bullets scan first)",
   appJs.includes("overview-bullets") &&
   appJs.includes("dynamic editorial notes") &&
   stylesCss.includes(".bullet-list li::marker{font-size:1.15em}") &&
-  offlineCache === "radar-reference-completion-v307" && swCache === offlineCache,
+  offlineCache === "radar-reference-completion-v309" && swCache === offlineCache,
   "bold lead labels, overview Setting/Culture/Author/Watch bullets, dynamic editorial notes bulletize; source text unselected");
 
 check("v302 Pills and Points (less clutter, best first)",
   readme.includes("201ck. Pills and Points v301") &&
-  idxHtml.includes("<h4>Pills and Points</h4>") &&
+  idxHtml.includes("<h4>1 \u00b7 Pills and Points</h4>") &&
   idxHtml.includes("Best point first") &&
   idxHtml.includes("<h2>Guide</h2>") &&
   appJs.includes("function foldSourcesChoices()") &&
@@ -1482,14 +1482,14 @@ check("v302 Pills and Points (less clutter, best first)",
   appJs.includes("openBookPicker(true)") &&
   appJs.includes("BOOKMETA[b - 1].name") &&
   appJs.includes("every(word => item.hay.includes(word))") &&
-  offlineCache === "radar-reference-completion-v307" && swCache === offlineCache,
+  offlineCache === "radar-reference-completion-v309" && swCache === offlineCache,
   "named system Guide/README; Sources choice folds; bullet abbreviations/semicolons; picker place/names/chapter number; Guide word search snippet; one walk finish");
 
 check("v302 bullet guard",
   readme.includes("202ck. Pills and Points guard v302") &&
   appJs.includes('["TEXTAREA","INPUT","SELECT"]') && stylesCss.includes("touch-action:manipulation") && stylesCss.includes("Ergonomics v302") &&
   !appJs.includes('".doctrine-echo, .guided-trail-note') &&
-  offlineCache === "radar-reference-completion-v307" && swCache === offlineCache,
+  offlineCache === "radar-reference-completion-v309" && swCache === offlineCache,
   "writing boxes never bulletize; attributes carry; false leads rest");
 
 check("v304 ergonomics stage 4 carried (gaps/targets/sticky)",
@@ -1498,7 +1498,7 @@ check("v304 ergonomics stage 4 carried (gaps/targets/sticky)",
   stylesCss.includes(".search-main-row,.guide-search{") &&
   stylesCss.includes("overscroll-behavior:contain") &&
   appJs.includes("Starter is on. Only panel locks change. Saved words") &&
-  offlineCache === "radar-reference-completion-v307" && swCache === offlineCache,
+  offlineCache === "radar-reference-completion-v309" && swCache === offlineCache,
   "10px pill gaps, 52/56px pills, sticky Settings/Search/Guide, contained scroll; source text untouched");
 
 check("v304 ISBE fuller + Henry full + keyboard pills",
@@ -1514,7 +1514,7 @@ check("v304 ISBE fuller + Henry full + keyboard pills",
   idxHtml.includes("interactive-widget=resizes-content") &&
   idxHtml.includes("about 92 MB") &&
   idxHtml.includes("3,050 entries complete") &&
-  offlineCache === "radar-reference-completion-v307" && swCache === offlineCache,
+  offlineCache === "radar-reference-completion-v309" && swCache === offlineCache,
   "ISBE 1,800-char openings 3,050 complete/942 labeled; Henry 4,249 full sections 19 shards; Download All 217 files about 92 MB; primary pills lift above keyboard, Journal Save sticks, no double-lift");
 
 check("v305 morphology overlap fix (Luke 1:3 long word)",
@@ -1526,8 +1526,8 @@ check("v305 morphology overlap fix (Luke 1:3 long word)",
   stylesCss.includes("max-width:min(216px,78vw)") &&
   stylesCss.includes("overflow-wrap:anywhere") &&
   stylesCss.includes(".morph-card-orig-xlong{font-size:.98em") &&
-  idxHtml.includes("Radar for Truth \u2014 v307") &&
-  offlineCache === "radar-reference-completion-v307" &&
+  idxHtml.includes("Radar for Truth \u2014 v309") &&
+  offlineCache === "radar-reference-completion-v309" &&
   swCache === offlineCache,
   "long originals shrink by length tier, cards widen to 216px/78vw (Easy 248px/82vw), every card line wraps inside its card; no spill over neighbors");
 
@@ -1540,8 +1540,8 @@ check("v306 picker testament pills + Thessalonians wrap",
   stylesCss.includes(".picker-filter .pill + .pill{\n  border-left:1px solid var(--control-border);") &&
   stylesCss.includes(".pick-name-long{") &&
   stylesCss.includes("white-space:nowrap") &&
-  idxHtml.includes("Radar for Truth \u2014 v307") &&
-  offlineCache === "radar-reference-completion-v307" &&
+  idxHtml.includes("Radar for Truth \u2014 v309") &&
+  offlineCache === "radar-reference-completion-v309" &&
   swCache === offlineCache,
   "All/Old/New separate rounded pills with 10px gap, no shared edge; long book names shrink and hold one line");
 
@@ -1554,10 +1554,252 @@ check("v307 Word Walks reorder (Kid/Guided/Reference/Replay)",
   appJs.includes('" \\u00b7 current mode"') &&
   appJs.indexOf('["kid", "light", "heavy"].forEach') <
     appJs.indexOf('"Replay first chapter"') &&
-  idxHtml.includes("Radar for Truth \u2014 v307") &&
-  offlineCache === "radar-reference-completion-v307" &&
+  idxHtml.includes("Radar for Truth \u2014 v309") &&
+  offlineCache === "radar-reference-completion-v309" &&
   swCache === offlineCache,
   "fixed order Kid, Guided, Reference, Replay last; current mode keeps Start, filled primary, current-mode status wherever it sits");
+
+check("v308 Quick reference steps (natural process order)",
+  readme.includes("208ck. Quick reference steps v308") &&
+  appJs.includes("Quick reference steps v308") &&
+  idxHtml.includes("<strong>Quick reference</strong><span>7 steps in order</span>") &&
+  idxHtml.includes("Follow the steps in order") &&
+  idxHtml.indexOf("<h4>1 \u00b7 Pills and Points</h4>") <
+    idxHtml.indexOf("<h4>2 \u00b7 Listen &amp; Search</h4>") &&
+  idxHtml.indexOf("<h4>2 \u00b7 Listen &amp; Search</h4>") <
+    idxHtml.indexOf("<h4>3 \u00b7 Opening a word</h4>") &&
+  idxHtml.indexOf("<h4>3 \u00b7 Opening a word</h4>") <
+    idxHtml.indexOf("<h4>4 \u00b7 Root \u2014 original word</h4>") &&
+  idxHtml.indexOf("<h4>4 \u00b7 Root \u2014 original word</h4>") <
+    idxHtml.indexOf("<h4>5 \u00b7 Related verses</h4>") &&
+  idxHtml.indexOf("<h4>5 \u00b7 Related verses</h4>") <
+    idxHtml.indexOf("<h4>6 \u00b7 Save &amp; note</h4>") &&
+  idxHtml.indexOf("<h4>6 \u00b7 Save &amp; note</h4>") <
+    idxHtml.indexOf("<h4>7 \u00b7 Study &amp; Settings</h4>") &&
+  idxHtml.includes("Radar for Truth \u2014 v309") &&
+  offlineCache === "radar-reference-completion-v309" &&
+  swCache === offlineCache,
+  "numbered reader process: Pills and Points, Listen & Search, Opening a word, Root, Related verses, Save & note, Study & Settings");
+
+/* v309 natural-process popup standard (R1-R12):
+   order pins read the shipped source order, so a
+   future edit that reorders a popup fails here. */
+const v309Slice = (src, from, to) => {
+  const a = src.indexOf(from);
+  const b = to ? src.indexOf(to, a + from.length) : src.length;
+  return a >= 0 && b > a ? src.slice(a, b) : "";
+};
+const v309Order = (src, anchors) => {
+  let at = -1;
+  for (const anchor of anchors) {
+    const next = src.indexOf(anchor, at + 1);
+    if (next < 0) return false;
+    at = next;
+  }
+  return true;
+};
+const v309Branch = v309Slice(appJs,
+  "const seeSlot = branchSlot", "function appendUntracedDictionary");
+const v309VersePill = v309Slice(appJs,
+  "function openVersePill", "function paintFlowFromScroll");
+const v309Meaning = v309Slice(appJs,
+  "function appendMeaningBlock", "function appendDictionaryEntries");
+const v309Lemma = v309Slice(appJs,
+  "function renderLemma", "/* ---------- journal ---------- */");
+const v309DoctrinePopup = v309Slice(appJs,
+  'if (seed === "doctrine")', 'if (seed === "topics-foundations")');
+const v309DoctrineLines = v309Slice(appJs,
+  "function renderDoctrineLines", "function renderDoctrineWords");
+const v309DoctrineWord = v309Slice(appJs,
+  "function openDoctrineWord", "function renderCheckinLines");
+const v309Untraced = v309Slice(appJs,
+  "function renderPlainWord", "/* ---------- search ---------- */");
+
+check("v309 R1 Branch natural order",
+  v309Order(v309Branch, [
+    'const seeSlot = branchSlot("branch-see-slot")',
+    'const fwdSlot = branchSlot("branch-forward-slot")',
+    "thread.appendChild(branchBox)",
+    'const treasurySlot = branchSlot("branch-treasury-slot")',
+    'const commentarySlot = branchSlot("branch-commentary-slot")',
+    'const creditSlot = branchSlot("branch-credit-slot")',
+    'const seeAllSlot = branchSlot("branch-see-all-slot")',
+    "appendTreasury(treasurySlot, studyOrigin, e.forms)",
+    "appendCommentary(commentarySlot, studyOrigin)",
+    "seeAllSlot.appendChild(seeAllPills(numbers"]) &&
+  v309Order(appJs, [
+    'seedPill(box, "threads-echoes"',
+    'branchGroup(echoesSection, "Same root")',
+    'branchGroup(echoesSection, "Echoes")',
+    'const bridge = branchGroup(box, "OT \u2194 NT link")']) &&
+  v309Order(appJs, [
+    '"Jamieson-Fausset-Brown Commentary (1871)"',
+    "\"Matthew Henry's Complete Commentary"]) &&
+  stylesCss.includes(".branch-slot:empty{display:none}"),
+  "See it, Thread forward, Echoes & related (Same root then Echoes), OT-NT, Treasury, Commentary JFB then Henry, credit/CLEAR, See every verse");
+
+check("v309 R2 verse pill natural order",
+  v309Order(v309VersePill, [
+    'mk("\u25b6 Listen from here"',
+    'mk("Word-by-word"',
+    "const bmBtn = mk(",
+    'mk("Note",',
+    'mk("Copy",',
+    'mk("Copy with roots",',
+    'mk("Copy Link",',
+    'mk("Share",']) &&
+  v309VersePill.includes("btn.after(box);"),
+  "Listen, Word-by-word, Bookmark, Note, Copy, Copy with roots, Copy Link, Share");
+
+check("v309 R3 Root and Lemma natural order",
+  v309Order(v309Meaning, [
+    "buildRefSummaryCard({",
+    "buildRefSourceBar(drawer)",
+    "if (opts.badges) drawer.appendChild(opts.badges);",
+    "appendSenses(drawer, parseStrongsNumbers(opts.strongs),",
+    "muted-gloss-label",
+    "appendDictionaryEntries(dictHost, opts.label, opts.forms);",
+    "appendHeavyLexicon(drawer, opts.label,",
+    "rootPictureTexts(opts.strongs).forEach",
+    "appendSenses(parent, parseStrongsNumbers(opts.strongs), opts);",
+    "Strong's gloss \u2014 Hebrew Dictionary (1894)",
+    "makeDrawer(opts.rootHost || parent,"]) &&
+  appJs.includes(
+    "slot.append(strongSlot, lexSlot, middleHost,") &&
+  v309Order(v309Lemma, [
+    "buildRefSummaryCard({",
+    "body.appendChild(meaningBlock);",
+    "appendHeavyLexicon(body,",
+    "body.append(lemmaRootHost, spreadBox, note);",
+    'const verseBox = document.createElement("div");']) &&
+  appJs.includes('fuerst: "F\\u00fcrst"'),
+  "Guided badges/count/facts, Senses, Strong's gloss, Easton, Smith, Root picture; Reference summary/bar, Senses, Strong's, lexicon, Easton, Smith, ISBE, ancient, Root picture; Lemma senses, Strong's, lexicon stack, Root picture, gloss filter, verses");
+
+check("v309 R4 Fruit tags after note and actions",
+  v309Order(appJs, [
+    "buildSentenceStarterRow(area), area, actions,",
+    "tagRow, saveHint, status);"]),
+  "note, actions, tags, save hint, then Save in the Fruit popup");
+
+check("v309 R5 untraced natural order",
+  v309Order(v309Untraced, [
+    "appendVerseMatch(glance, word);",
+    '"Search all occurrences of',
+    "dictSlot, saveRow, saveStatus);"]) &&
+  v309Order(v309Untraced, [
+    '"\\u25ce Save as a question"',
+    "saveRow.appendChild(buildRequestWord(word, saveStatus));"]) &&
+  appJs.includes("appendUntracedDictionary(dictSlot, word);") &&
+  v309Order(appJs, [
+    "els.panelBody.appendChild(foot);",
+    "els.panelBody.appendChild(panelAfterFoot);"]) &&
+  v309Untraced.includes("panelAfterFoot = kidReqRow;"),
+  "Verse match, Search occurrences, Easton, Smith, Save as a question, Request last; Kid request after Tell, last");
+
+check("v309 R6 Doctrine check-in last roads",
+  v309Order(v309DoctrinePopup, [
+    "\"Today's hinge word \u2014 \" + today.word",
+    'studyPopupGroup(body, "The five lines")',
+    '"Browse all " + hingeWords().length + " hinge words"',
+    "\"Today's check-in\""]) &&
+  v309Order(v309DoctrineLines, [
+    "item.anchors.forEach(ref => {",
+    "div.appendChild(checkinBridgeRow("]) &&
+  v309Order(v309DoctrineWord, [
+    "detail.appendChild(echo);",
+    "detail.appendChild(jot);",
+    "detail.appendChild(buildHingeHub(item));",
+    "detail.appendChild(nextRow);"]),
+  "Doctrine popup hinge, five lines, browse 20, check-in last; word jot after echo before hub/Next; line bridge last");
+
+check("v309 R7 Garden stage order",
+  v309Order(appJs, [
+    '{ key: "seed", glyph:',
+    '{ key: "sprout", glyph:',
+    '{ key: "rooted", glyph:',
+    '{ key: "fruiting", glyph:']),
+  "Seed, Sprout, Rooted, Fruiting");
+
+check("v309 R8 Guide natural order",
+  v309Order(appJs, [
+    '["quick", "guideQuickSeed"',
+    '["reading", "guideReadingSeed"',
+    '["dives", "guideDivesSeed"',
+    '["offline", "guideOfflineSeed"',
+    '["shortcuts", "guideShortcutsSeed"']) &&
+  appJs.includes('key !== "quick" && key !== "shortcuts"') &&
+  v309Order(idxHtml, [
+    'id="guideQuickSeed"', 'id="guideReadingSeed"',
+    'id="guideDivesSeed"', 'id="guideOfflineSeed"',
+    'id="guideShortcutsSeed"']) &&
+  idxHtml.includes("<strong>Backups &amp; Offline</strong>") &&
+  v309Order(idxHtml, [
+    'data-guide-anchor="guide-untraced"',
+    'data-guide-anchor="guide-kid"',
+    'data-guide-anchor="guide-backup"',
+    'data-guide-anchor="guide-offline"']) &&
+  v309Order(idxHtml, [
+    'guide-minihead">Opening a word</h4>',
+    'guide-minihead">Root \u2014 original word</h4>',
+    'guide-minihead">Related verses</h4>',
+    'guide-minihead">Save &amp; note</h4>',
+    'guide-minihead">Stepping word to word</h4>',
+    'guide-minihead">Getting back</h4>']) &&
+  v309Order(idxHtml, [
+    "<strong>Tab</strong> into the chapter",
+    "away from the words",
+    "<strong>/</strong> \u2014 open Search",
+    "<strong>?</strong> \u2014 open this shortcut list",
+    "<strong>Space</strong> \u2014 pause or resume Listen",
+    "<strong>Esc</strong> \u2014 close the topmost"]) &&
+  v309Order(idxHtml, [
+    "New here? What is the 30-second first chapter?",
+    "Words or buttons too small?",
+    "Why are there no underlines on the page?",
+    "The Listen voice sounds odd"]),
+  "Guide seeds Quick, Reading, Word Dives & Garden, Backups & Offline, Keyboard last; chips Not yet, Kid, Backup, Offline; headings Opening, Root, Related, Save, Stepping, Getting back; keyboard Tab, arrows, /, ?, Space, Esc; Reading First, too small, no underlines, Listen voice");
+
+check("v309 R9 Search scope order",
+  v309Order(appJs, [
+    '["all", "All", () => true],',
+    '["book", BOOKMETA[currentBook].name,',
+    '["OT", "Old",',
+    '["NT", "New",']) &&
+  v309Order(appJs, [
+    '{ key: "all", label: "All",',
+    '{ key: "book", label: "Same Book",',
+    '{ key: "ot", label: "OT",',
+    '{ key: "nt", label: "NT"']),
+  "Search scope All, current book, Old, New; Branch scope All, Same Book, OT, NT");
+
+check("v309 R10 chapter note Save before Export",
+  v309Order(idxHtml, [
+    'id="chapterNoteSave"', 'id="chapterNoteExport"']),
+  "chapter note Save stands before Export .txt");
+
+check("v309 R11 Guided Trail finish order",
+  appJs.includes("row.append(journal, again, allTrails);") &&
+  appJs.includes(
+    'allTrails.className = "btn primary guided-trail-all";'),
+  "Open Journal, Walk it again, All trails with primary kept");
+
+check("v309 R12 Journal chip order",
+  v309Order(appJs, [
+    '["Today", "today"], ["Yesterday", "yesterday"],',
+    '["Words", "#word"], ["Check-ins", "#checkin"]']) &&
+  appJs.includes(
+    "chips.insertBefore(bookBtn, chips.children[2] || null);"),
+  "Today, Yesterday, Book, Words, Check-ins");
+
+check("v309 release alignment",
+  readme.includes("209ck. Natural-process popup standard v309") &&
+  readme.includes("208ck. Quick reference steps v308") &&
+  appJs.includes("Natural-process popup standard v309") &&
+  appJs.includes("Quick reference steps v308") &&
+  idxHtml.includes("Radar for Truth \u2014 v309") &&
+  offlineCache === "radar-reference-completion-v309" &&
+  swCache === offlineCache,
+  "v309 shipped with v308 Quick reference steps; cache v309 aligned app/sw");
 
 process.exit(failures ? 1 : 0);
 

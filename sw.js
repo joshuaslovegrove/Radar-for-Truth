@@ -1,3 +1,5 @@
+/* v309 Natural-process popup standard: Branch, verse pill, Root/Lemma, Fruit, untraced, Doctrine, Garden, Guide, Search, chapter note, trail finish, Journal chips in reader process order. Download All 217 files, about 92 MB. */
+/* v308 Quick reference steps: numbered natural process 1 Pills and Points, 2 Listen & Search, 3 Opening a word, 4 Root, 5 Related verses, 6 Save & note, 7 Study & Settings. Download All 217 files, about 92 MB. */
 /* v307 Word Walks reorder: Kid, Guided, Reference, Replay fixed order; current mode Start primary stands clear. Download All 217 files, about 92 MB. */
 /* v305 morphology overlap fix: long original words shrink and wrap inside ribbon cards (Luke 1:3). Download All 217 files, about 92 MB. */
 /* v304 ISBE fuller openings (1,800 chars, 3,050 complete) + Henry full sections (4,249, 19 small shards). Download All 217 files, about 92 MB. */
@@ -758,7 +760,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v307";
+const CACHE = "radar-reference-completion-v309";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest

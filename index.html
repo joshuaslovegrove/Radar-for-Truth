@@ -273,7 +273,7 @@ if(q.get('mode')==='kid')document.body.classList.add('trail-focus');}}catch(e){}
       </div>
       <div id="settingsSourcesBody" class="settings-popup-body hidden">
         <p class="study-popup-intro">Where every word and source comes from.</p>
-        <p class="aa-version">Radar for Truth — v307</p>
+        <p class="aa-version">Radar for Truth — v309</p>
         <div class="study-popup-choices">
           <button id="bsbCountsChoice" class="study-popup-choice"
             type="button" aria-haspopup="dialog"
@@ -818,10 +818,10 @@ if(q.get('mode')==='kid')document.body.classList.add('trail-focus');}}catch(e){}
           <button id="chapterNoteVoice" class="btn note-voice-btn hidden" type="button"
             aria-pressed="false" aria-label="Speak your note">🎙 Speak</button>
         </div>
-        <button id="chapterNoteExport" class="btn" type="button"
-          aria-label="Export this chapter note as a plain text file">Export .txt</button>
         <button id="chapterNoteSave" class="btn note-save-btn" type="button"
           aria-label="Save note">Save</button>
+        <button id="chapterNoteExport" class="btn" type="button"
+          aria-label="Export this chapter note as a plain text file">Export .txt</button>
       </div>
       <p id="chapterNoteStatus" class="note capture-status" role="status"></p>
     </div>
@@ -1356,44 +1356,44 @@ if(q.get('mode')==='kid')document.body.classList.add('trail-focus');}}catch(e){}
         </div>
         <p id="guideFilterStatus" class="note" role="status"></p>
         <div class="guide-chips" role="group" aria-label="Jump to a Guide answer">
-          <button class="btn guide-chip" type="button" data-guide-anchor="guide-offline">Offline</button>
-          <button class="btn guide-chip" type="button" data-guide-anchor="guide-backup">Backup</button>
           <button class="btn guide-chip" type="button" data-guide-anchor="guide-untraced">Not yet traced</button>
           <button class="btn guide-chip" type="button" data-guide-anchor="guide-kid">Kid mode</button>
+          <button class="btn guide-chip" type="button" data-guide-anchor="guide-backup">Backup</button>
+          <button class="btn guide-chip" type="button" data-guide-anchor="guide-offline">Offline</button>
         </div>
       </div>
       <div id="guideSearchResults" class="guide-search-results hidden" role="group" aria-label="Matching Guide answers"></div>
       <div class="settings-seeds guide-seeds" role="group" aria-label="Guide sections">
-        <button id="guideQuickSeed" class="settings-seed-pill guide-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Quick reference</strong><span>7 short cards</span></button>
-        <button id="guideShortcutsSeed" class="settings-seed-pill guide-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Keyboard shortcuts</strong><span>Keys that help</span></button>
+        <button id="guideQuickSeed" class="settings-seed-pill guide-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Quick reference</strong><span>7 steps in order</span></button>
         <button id="guideReadingSeed" class="settings-seed-pill guide-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Reading</strong><span>4 questions</span></button>
         <button id="guideDivesSeed" class="settings-seed-pill guide-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Word Dives &amp; Garden</strong><span>8 questions</span></button>
-        <button id="guideOfflineSeed" class="settings-seed-pill guide-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Offline &amp; Backups</strong><span>4 questions</span></button>
+        <button id="guideOfflineSeed" class="settings-seed-pill guide-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Backups &amp; Offline</strong><span>4 questions</span></button>
+        <button id="guideShortcutsSeed" class="settings-seed-pill guide-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Keyboard shortcuts</strong><span>Keys that help</span></button>
       </div>
       <div class="guide-popup-bodies">
       <div id="guideQuickBody" class="guide-popup-body hidden">
-        <p class="study-popup-intro">Pick a card — it opens on its own.</p>
+        <p class="study-popup-intro">Follow the steps in order — or pick any card. It opens on its own.</p>
       <div class="guide-chunks">
-        <section class="guide-chunk"><h4>Pills and Points</h4>
+        <section class="guide-chunk"><h4>1 · Pills and Points</h4>
           <p><strong>Pills:</strong> tap one choice at a time. Close returns exact.</p>
           <p><strong>Points:</strong> one idea per bullet. Best point first, then the rest.</p>
           <p>Less clutter. Scripture and source words stay whole.</p></section>
-        <section class="guide-chunk"><h4>Opening a word</h4>
+        <section class="guide-chunk"><h4>2 · Listen &amp; Search</h4>
+          <p>Find or hear the passage first. Tap <strong>▶ Listen</strong> to hear the chapter. Tap a verse number to start there.</p>
+          <p>Search a word, phrase, reference, or Strong's number like H2617.</p></section>
+        <section class="guide-chunk"><h4>3 · Opening a word</h4>
           <p>Tap any word. The panel opens full screen, your verse pinned at the top.</p>
           <p>Kid · Guided · Reference changes depth only. BSB words never change.</p></section>
-        <section class="guide-chunk"><h4>Root — original word</h4>
-          <p>Original word, English-form count (not original-word occurrences), and labeled dictionary pieces.</p>
+        <section class="guide-chunk"><h4>4 · Root — original word</h4>
+          <p>Original word, English-form count (not original-word occurrences), then Senses, Strong's, lexicon, Easton, Smith, and labeled dictionary pieces in order.</p>
           <p>Sources and years labeled. Untraced means not guessed.</p></section>
-        <section class="guide-chunk"><h4>Related verses</h4>
-          <p>Echoes, Thread forward, Treasury — choice pills in Branch.</p>
+        <section class="guide-chunk"><h4>5 · Related verses</h4>
+          <p>See it in the Bible, Thread forward, Echoes &amp; related, OT ↔ NT, Treasury, commentary — choice pills in Branch, See every verse last.</p>
           <p>Tap a reference to peek. Open in Read when ready.</p></section>
-        <section class="guide-chunk"><h4>Save &amp; note</h4>
+        <section class="guide-chunk"><h4>6 · Save &amp; note</h4>
           <p>Write a line if you like. <strong>Save to Journal</strong> saves word + note together. References become links.</p>
           <p>Saved words grow in Study's garden. Time away costs nothing.</p></section>
-        <section class="guide-chunk"><h4>Listen &amp; Search</h4>
-          <p>Tap <strong>▶ Listen</strong> to hear the chapter. Tap a verse number to start there.</p>
-          <p>Search a word, phrase, reference, or Strong's number like H2617.</p></section>
-        <section class="guide-chunk"><h4>Study &amp; Settings</h4>
+        <section class="guide-chunk"><h4>7 · Study &amp; Settings</h4>
           <p>Study: one next step, then Trails · Doctrine · Topics &amp; Foundations · Plans. Pills open choices. Garden rests last.</p>
           <p>Radar selection · Scripture quoted exactly. Settings: switches, then pills.</p></section>
       </div>
@@ -1402,12 +1402,12 @@ if(q.get('mode')==='kid')document.body.classList.add('trail-focus');}}catch(e){}
       <h3 id="guide-shortcuts">Keyboard shortcuts</h3>
       <ul class="quick-reference">
         <li><strong>Tab</strong> into the chapter lands on one word — the whole chapter is one stop, never hundreds. Then <strong>←</strong> and <strong>→</strong> walk word to word, <strong>↑</strong> and <strong>↓</strong> jump verse to verse, <strong>Home</strong> and <strong>End</strong> go to the start or end of the verse, and <strong>Enter</strong> opens the word. Verse numbers work the same way with the arrow keys. Screen readers hear each word named traced or not yet traced, with its reference.</li>
-        <li><strong>←</strong> and <strong>→</strong> away from the words — previous or next chapter while reading; previous or next word while a word panel is open. Tab cycles inside an open panel or popup, and closing returns focus to the word you opened.</li>
-        <li><strong>?</strong> — open this shortcut list. It never fires while you are typing, and it is separate from the small <strong>?</strong> lesson marks in the word panel.</li>
-        <li><strong>/</strong> — open Search and put the cursor in the search box. It never fires while you are typing.</li>
-        <li><strong>Esc</strong> — close the topmost open thing: a popup, the word panel, the book picker, Settings, or this Guide.</li>
-        <li><strong>Space</strong> — pause or resume Listen while it is playing, unless a button is focused (then Space presses that button, as usual).</li>
         <li><strong>Tab</strong> moves through buttons and links; the focused one shows a clear outline ring.</li>
+        <li><strong>←</strong> and <strong>→</strong> away from the words — previous or next chapter while reading; previous or next word while a word panel is open. Tab cycles inside an open panel or popup, and closing returns focus to the word you opened.</li>
+        <li><strong>/</strong> — open Search and put the cursor in the search box. It never fires while you are typing.</li>
+        <li><strong>?</strong> — open this shortcut list. It never fires while you are typing, and it is separate from the small <strong>?</strong> lesson marks in the word panel.</li>
+        <li><strong>Space</strong> — pause or resume Listen while it is playing, unless a button is focused (then Space presses that button, as usual).</li>
+        <li><strong>Esc</strong> — close the topmost open thing: a popup, the word panel, the book picker, Settings, or this Guide.</li>
       </ul>
       </div>
       <div id="guideReadingBody" class="guide-popup-body hidden">
@@ -1426,13 +1426,6 @@ if(q.get('mode')==='kid')document.body.classList.add('trail-focus');}}catch(e){}
           from the Word Walks pill at the top of this Guide.</p>
       </details>
       <details class="faq-details">
-        <summary>Why are there no underlines on the page?</summary>
-        <p class="note">Study marks start off so the page reads
-          clean. Every word is tappable either way. Turn marks
-          on with the <strong>Study marks</strong> switch in Settings
-          to underline the traced words.</p>
-      </details>
-      <details class="faq-details">
         <summary>Words or buttons too small?</summary>
         <p class="note">Turn on <strong>Easy reading</strong> at
           the top of this Guide page, or in
@@ -1445,6 +1438,13 @@ if(q.get('mode')==='kid')document.body.classList.add('trail-focus');}}catch(e){}
           Listen gains a Slowest speed, and a
           <strong>Print chapter</strong> button puts the chapter
           on paper in large print. One tap turns it back off.</p>
+      </details>
+      <details class="faq-details">
+        <summary>Why are there no underlines on the page?</summary>
+        <p class="note">Study marks start off so the page reads
+          clean. Every word is tappable either way. Turn marks
+          on with the <strong>Study marks</strong> switch in Settings
+          to underline the traced words.</p>
       </details>
       <details class="faq-details">
         <summary>The Listen voice sounds odd — or is missing</summary>
@@ -1510,30 +1510,33 @@ if(q.get('mode')==='kid')document.body.classList.add('trail-focus');}}catch(e){}
           filled dot marking each part you have explored
           for that word; the panel underneath never
           scrolls.</p>
-        <h4 class="guide-minihead">Related verses</h4><p class="note">Inside
-          the <strong>Related verses</strong> popup, Echoes, Thread
-          forward, Treasury, and commentary stand as choice
-          pills — tap one and it opens one nested popup;
-          Close returns to Related verses exact. The verse lists filter by
-          <strong>All · Same Book · OT · NT</strong>, and
-          tapping a cross-reference peeks at the verse
-          before and after for context; dictionary entries — Easton, Smith, Thayer,
-          Gesenius, the ISBE encyclopedia, commentary — and the numbered
-          senses fold the same way.</p>
         <h4 class="guide-minihead">Root — original word</h4><p class="note">Tapping
           <strong>Original word — Root &amp; Lexicon</strong>
-          breaks it open into its own popup. Senses and
-          dictionary entries — Easton, Smith, Gesenius or
-          Thayer, ISBE — stand as choice pills inside;
+          breaks it open into its own popup. In order:
+          Senses, Strong's, Gesenius or Thayer, Easton,
+          Smith, ISBE, and ancient context stand as
+          choice pills inside, Root picture last;
           tap one for its nested popup, one level only.
           <strong>✕ Close</strong>, a swipe down, a tap
           outside, or Escape returns you to the pill,
           your place kept exact. Long lists cap behind a
           <strong>More</strong> button with the count named.</p>
+        <h4 class="guide-minihead">Related verses</h4><p class="note">Inside
+          the <strong>Related verses</strong> popup, in order: See it
+          in the Bible, Thread forward, Echoes &amp; related words,
+          the OT ↔ NT link, Treasury, and commentary stand as choice
+          pills, with See every verse last — tap one and it opens
+          one nested popup;
+          Close returns to Related verses exact. The verse lists filter by
+          <strong>All · Same Book · OT · NT</strong>, and
+          tapping a cross-reference peeks at the verse
+          before and after for context; in Root, senses, Strong's,
+          Gesenius or Thayer, Easton, Smith, the ISBE encyclopedia,
+          and commentary fold the same way.</p>
         <h4 class="guide-minihead">Save &amp; note</h4>
         <p class="note"><strong>Save &amp; note — Fruit</strong>
           breaks open into its own popup — one good
-          question, tags, the note box, Speak.
+          question, the note box, Speak, then tags.
           <strong>Save to Journal</strong> stands inside
           that popup and stays pinned at the panel bottom:
           one save, one handler, keeping the word — or
@@ -1666,7 +1669,7 @@ if(q.get('mode')==='kid')document.body.classList.add('trail-focus');}}catch(e){}
       <div id="guideOfflineBody" class="guide-popup-body hidden">
         <p class="study-popup-intro">Pick a question — the answer opens on its own.</p>
       <details class="faq-group">
-        <summary>Offline &amp; Backups</summary>
+        <summary>Backups &amp; Offline</summary>
       <details class="faq-details">
         <summary>Is Radar free? Do I need an account?</summary>
         <p class="note">Free, with no account, ads, cookies, or

@@ -5013,3 +5013,74 @@ via OpenBible.info are CC BY 4.0. Full list in
     other walks name their mode switch before
     the tap. Scripture/source text untouched.
     Cache v307.
+
+208ck. Quick reference steps v308
+    (Dec 26, 2026; Joshua screenshot ~2:22 AM:
+    reorder as how it would naturally be a
+    process, like steps). Points: cards stand
+    numbered in reader order — 1 Pills and
+    Points, 2 Listen & Search, 3 Opening a
+    word, 4 Root — original word, 5 Related
+    verses, 6 Save & note, 7 Study & Settings.
+    Find or hear the passage first, then open
+    a word, dig root and related verses, save,
+    and keep growing. Seed reads 7 steps in
+    order; intro says follow the steps or pick
+    any card. Scripture/source text untouched.
+    Cache v308.
+
+209ck. Natural-process popup standard v309
+    (Dec 26, 2026; Joshua: reorder as a natural
+    process, like steps — audit R1-R12, shipped
+    with the v308 Quick reference steps above).
+    Pills: every popup's choices stand in reader
+    process order, current-primary and destructive
+    last kept, slots reserving async places so load
+    speed never reorders. Points:
+    - Branch: See it in the Bible, Thread forward,
+      Echoes & related (Same root, then Echoes),
+      OT ↔ NT link, Treasury, Commentary (JFB,
+      then Henry), credit/CLEAR note, See every
+      verse last. Explainer and Guide name the
+      same order.
+    - Verse pill: Listen, Word-by-word, Bookmark,
+      Note, Copy, Copy with roots, Copy Link,
+      Share; Word-by-word opens under its button.
+    - Root: Guided badges/count/facts, Senses,
+      Strong's gloss, Easton, Smith, Root picture.
+      Reference summary/source bar, Senses,
+      Strong's (muted gloss at the Strong slot,
+      not repeated; full entry), Gesenius/Thayer/
+      Fürst/pointer, Easton, Smith, ISBE,
+      Josephus/Philo, Root picture; source chips
+      mirror the drawer. Lemma title/summary/
+      plain/facts, Senses, Strong's,
+      Gesenius/Thayer, ISBE, ancient context,
+      Root picture, gloss filter, verses.
+    - Fruit tags after the note and its actions,
+      before the save hint and Save.
+    - Untraced: Verse match, Search occurrences,
+      Easton, Smith, Save as a question, Request
+      last; Kid request after Who/Where, First,
+      Story, and Tell, last.
+    - Doctrine popup: today's hinge word, five
+      lines, browse all 20, check-in last; word
+      detail check-in jot after the echo, before
+      hub and Next; line-card check-in bridge last.
+    - Garden stages Seed, Sprout, Rooted, Fruiting.
+    - Guide seeds Quick reference, Reading, Word
+      Dives & Garden, Backups & Offline, Keyboard
+      last; chips Not yet traced, Kid mode, Backup,
+      Offline; panel headings Opening, Root,
+      Related, Save, Stepping, Getting back;
+      keyboard Tab, arrows, /, ?, Space, Esc;
+      Reading First chapter, too small, no
+      underlines, Listen voice.
+    - Search scope All, current book, Old, New.
+    - Chapter note Save before Export .txt.
+    - Guided Trail finish Open Journal, Walk it
+      again, All trails (primary kept).
+    - Journal chips Today, Yesterday, Book,
+      Words, Check-ins.
+    Scripture/source text and data order
+    untouched. Cache v309.
