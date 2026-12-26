@@ -4893,3 +4893,17 @@ via OpenBible.info are CC BY 4.0. Full list in
     never writing room); garden reassurance and
     check-in button shorten. Honesty labels
     unchanged. Cache v299.
+
+200ck. Points surface v300 (Dec 26, 2026;
+    Joshua ~1:33 AM: harder to find points in
+    paragraphs, bullets surface points): bullet
+    lead labels stand bold, markers larger with
+    breathing room so points scan first;
+    chapter Overview Setting / Culture note /
+    Author / Watch points bulletize one idea
+    per bullet (references stay tappable);
+    dynamic editorial notes in panel, Study,
+    and Search bulletize as they render.
+    Scripture, retelling, and dictionary /
+    commentary source text remain untouched and
+    unselected. Cache v300.

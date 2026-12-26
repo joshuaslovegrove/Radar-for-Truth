@@ -5357,3 +5357,10 @@ html[data-easy="on"] .topics-grid{grid-template-columns:1fr}
 .credits-list > li > .bullet-list{margin-top:4px}
 .micro-tip-bullets{margin:4px 0}
 html[data-easy="on"] .bullet-list li{margin-bottom:.6em}
+
+/* Points surface v300: bullets scan first —
+   strong marker, breathing room, bold lead label. */
+.bullet-list li{margin-bottom:.55em}
+.bullet-list li::marker{font-size:1.15em}
+.overview-point{margin:10px 0}
+.overview-bullets{margin-top:4px}

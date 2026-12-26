@@ -1,3 +1,9 @@
+/* Points surface v300 (Joshua Dec 26, 2026
+   ~1:33 AM: harder to find points in paragraphs;
+   bullets surface points): bold lead labels,
+   chapter-overview points bulletized, dynamic
+   editorial notes bulletize as they render.
+   Scripture/source text untouched. Cache v300. */
 /* Simplify/bullet polish v299: dynamic wording
    cuts land in the painters, Topics two-column
    phone-only, Journal writing box full height.
@@ -4460,7 +4466,14 @@ function makeBulletList(items, className) {
   ul.className = "bullet-list" + (className ? " " + className : "");
   items.forEach(item => {
     const li = document.createElement("li");
-    if (typeof item === "string") li.textContent = item;
+    if (typeof item === "string") {
+      const lead = item.match(/^([^:]{2,42}:)\s+(.*)$/);
+      if (lead) {
+        const strong = document.createElement("strong");
+        strong.textContent = lead[1] + " ";
+        li.append(strong, document.createTextNode(lead[2]));
+      } else li.textContent = item;
+    }
     else item.forEach(node => li.appendChild(node));
     ul.appendChild(li);
   });
@@ -4520,6 +4533,25 @@ function applyBulletSystem() {
     ".credits-list > li, .study-section .card > .note, " +
     ".settings-popup-body > .note"
   ).forEach(bulletizeElement);
+  /* Points surface v300: dynamic editorial notes
+     (panel/study/search) bulletize as they render.
+     Source-text classes are never selected. */
+  if (!applyBulletSystem.observing && window.MutationObserver) {
+    applyBulletSystem.observing = true;
+    let queued = false;
+    new MutationObserver(() => {
+      if (queued) return;
+      queued = true;
+      setTimeout(() => {
+        queued = false;
+        document.querySelectorAll(
+          ".heavy-note, .dict-note, .lemma-limits, " +
+          ".morph-intro, .topic-context, .topic-why, " +
+          ".doctrine-echo, .guided-trail-note"
+        ).forEach(bulletizeElement);
+      }, 60);
+    }).observe(document.body, { childList: true, subtree: true });
+  }
 }
 
 const $ = id => document.getElementById(id);
@@ -9235,12 +9267,27 @@ function keywordChips(entries) {
   return chips;
 }
 function labeledPara(label, text) {
-  const p = document.createElement("p");
+  const wrap = document.createElement("div");
+  wrap.className = "overview-point";
   const strong = document.createElement("strong");
-  strong.textContent = label + " ";
-  p.appendChild(strong);
-  appendRichText(p, text, "chapter overview", () => showView("read"));
-  return p;
+  strong.textContent = label;
+  wrap.appendChild(strong);
+  const items = bulletSentences(text);
+  if (items.length > 1) {
+    const ul = document.createElement("ul");
+    ul.className = "bullet-list overview-bullets";
+    items.forEach(item => {
+      const li = document.createElement("li");
+      appendRichText(li, item, "chapter overview", () => showView("read"));
+      ul.appendChild(li);
+    });
+    wrap.appendChild(ul);
+  } else {
+    const p = document.createElement("p");
+    appendRichText(p, text, "chapter overview", () => showView("read"));
+    wrap.appendChild(p);
+  }
+  return wrap;
 }
 /* Overview line v31 (Joshua, Dec 24 2026): one compact folded
    line atop the chapter, collapsed by default on every new
@@ -26091,7 +26138,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v299";
+const OFFLINE_CACHE = "radar-reference-completion-v300";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
