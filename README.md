@@ -4038,3 +4038,17 @@ via OpenBible.info are CC BY 4.0. Full list in
     to ensureShardData(file, key) since v257, so the
     story road threw; calls now pass RADAR_KID_STORIES
     as the key. Download All 199 files, about 61 MB.
+
+170ch. Reference completion batch 16 v267 (Dec 25, 2026;
+    Joshua, 11:32 PM: next): Gesenius checking
+    batch 17, larger — next 480 highest-occurrence
+    unchecked checked against BDB senses, Strong's
+    definition, and lemma glosses; 370 stand checked
+    (3,254 total), 71 corrected trims (exact
+    substrings, homograph leads/tails removed), 39
+    wrong-core pulled (H4927 H5720 H5806 H6262 H6689 H7154 H7532 H7726 H7791 H7880 H8072 H8447 H253 H254 H338 H1294 H1559 H1619 H1705 H1898 H1923 H1943 H2115 H2155 H2333 H3128 H3337 H3402 H4184 H4977 H5378 H5646 H5740 H5752 H5894 H6107 H6142 H6150 H6331);
+    2,267 remain unchecked, labeled; next H6573.
+    5,521 extracts stand in all. Partials audit:
+    every headline count recounts exact from the
+    shards, no drift in current-state copy.
+    Download All 199 files, about 61 MB.
