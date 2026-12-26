@@ -1,5 +1,6 @@
+/* Integrity copy fixes v340 (Joshua Dec 26, 2026 4:46 PM "Ok fix"): offline seed title carries tier+size, tap-any-word copy qualified (traced show root, untraced say so plainly), mission offline qualified, first-timer comment version corrected to v338. BSB untouched. Cache v340. */
 /* Mission pill v339 (Joshua screenshot Dec 26, 2026 4:37 PM: "Give Our Mission a pill right there"): Guide mission card carries its own Mission & why the BSB pill opening in place, Close returns exact; return pill overlap fixed — floating bar is flex, dismiss stands beside the button, never on its text. BSB untouched. Cache v339. */
-/* First-timer landing v339 (Joshua Dec 26, 2026 4:26 PM: "When a first timer land on app I want it to open to Matthew 6:33"): brand-new readers (no saved radar.* state) open at Matthew 6:33 highlighted, first-chapter lesson taps "kingdom" there; returning saved place and deep links unchanged. BSB untouched. Cache v339. */
+/* First-timer landing v338 (Joshua Dec 26, 2026 4:26 PM: "When a first timer land on app I want it to open to Matthew 6:33"): brand-new readers (no saved radar.* state) open at Matthew 6:33 highlighted, first-chapter lesson taps "kingdom" there; returning saved place and deep links unchanged. BSB untouched. Cache v338. */
 /* Tier-label naming v336 (Joshua Dec 26, 2026 4:00 PM, Meta ledger naming risk): every user-visible Download All mention now carries its tier — Core Bible & Guided (about 11 MB) or Full Reference Library — Download All (about 92 MB) — button resets, status lines, Guide, meta descriptions, README current sections. Historical changelog entries keep shipped wording. BSB untouched. Cache v336. */
 /* Vivid + useful v334 (Joshua Dec 26, 2026 3:44 PM Gemini audit spec): Concrete picture card in Root for Kid/Guided concrete objects, trades, customs — hand table by Strong's number, verified physical meanings only, labeled Radar background note not Scripture, debated roots never pictured; Who & Where instant name/place card at the top of the Word Panel from exact Easton/Smith headwords (ISBE where its shard already stands loaded), source/year labeled, full-entry pill, untraced names included, no entry = no card; Right now life-moment chips atop Topics (Anxious, Grieving, Need Wisdom, Forgiving, Tempted, Grateful, Tired) opening a focused Radar selection exact-BSB card, 2-3 anchor verses, one traced word to dig, Write in Journal; Show surrounding paragraph toggle on Search results, Topics and Doctrine verse cards, and verse peeks (before/after exact BSB, chapter edges named). BSB untouched. Cache v334. */
 /* Doc sync + storage resilience v333 (Joshua Dec 26, 2026 2:52 PM Gemini audit spec): Guide copy synced to current depth pill, one-row footer, Core ~11 MB / Full ~92 MB tiers; every localStorage write through safeLocalSet catching quota/private-mode refusal, calm notice with direct Export (.json) carrying the unsaved words; offline cache check one keys() pass resolving promptly to exact tier. No new UI clutter. BSB untouched. Cache v333. */
@@ -4491,7 +4492,7 @@ const savedVerse = Number(place.verse);
 let anchorVerse = isFinite(savedVerse) && savedVerse >= 1
   ? Math.floor(savedVerse) : 1;
 let highlight = null; /* {from, to} verse range in current chapter */
-/* First-timer landing v339: no saved state at all
+/* First-timer landing v338: no saved state at all
    means a first timer — open at Matthew 6:33,
    highlighted (Kingdom first). A saved place wins
    for returning readers; a deep link overrides
@@ -6234,7 +6235,7 @@ const SETTINGS_SEEDS = [
   ["backup", "settingsBackupSeed", "settingsBackupBody",
    "Backup — export and import"],
   ["offline", "settingsOfflineSeed", "settingsOfflineBody",
-   "Offline — Download All and install"],
+   "Offline — Core (about 11 MB) / Full (about 92 MB) and install"],
   ["sources", "settingsSourcesSeed", "settingsSourcesBody",
    "Sources & credits"],
   ["request", "settingsRequestSeed", "settingsRequestBody",
@@ -11664,7 +11665,7 @@ function setupListenVoice() {
       let utt;
       try {
         utt = new window.SpeechSynthesisUtterance(
-          "Radar for Truth. Tap any word for its root.");
+          "Radar for Truth. Tap any word — traced words show their root, untraced words say so plainly.");
       } catch (e) {
         if (testStatus) testStatus.textContent =
           "Voice preview could not start here.";
@@ -30305,7 +30306,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v339";
+const OFFLINE_CACHE = "radar-reference-completion-v340";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
@@ -30902,10 +30903,11 @@ function updateDocumentTitle() {
     : "";
   const desc = ref + (verseText
     ? " \u2014 \u201c" + verseText.slice(0, 180) + "\u201d"
-    : "") + " Tap any word for its " +
+    : "") + " Tap any word — traced words show their " +
     (BOOKMETA[bookIdx].testament === "NT"
       ? "Greek" : "Hebrew") +
-    " root. Exact BSB text, sources labeled, " +
+    " root, untraced words say so plainly. " +
+    "Exact BSB text, sources labeled, " +
     "no account.";
   const url = deepLinkUrl(bookIdx, chapter,
     anchorVerse, strongs);
@@ -31299,7 +31301,8 @@ function deepLinkHintText(link) {
         " mode for this visit — your saved mode" +
         " is unchanged. "
       : "") +
-    "Tap any word for its " + language + " root." +
+    "Tap any word — traced words show their " + language +
+      " root, untraced words say so plainly." +
     (link.fromTrail
       ? " The Back to Adventure Trail pill" +
         " stands at the bottom and returns to" +

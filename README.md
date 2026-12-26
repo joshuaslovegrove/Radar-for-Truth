@@ -1,7 +1,8 @@
 # Radar for Truth
 
-**Free BSB Bible study — tap any word to see its
-Hebrew or Greek root.**
+**Free BSB Bible study — tap any word; traced
+words show their Hebrew or Greek root, untraced
+words say so plainly.**
 Live: https://joshuaslovegrove.github.io/Radar-for-Truth/
 
 All 66 books in adjustable large text (starts 17px,
@@ -26,8 +27,9 @@ says — and live it.**
 - Scripture first: exact BSB words, never rewritten;
   commentary, dictionary, and Radar notes labeled,
   never blended in.
-- Dig without a degree: tap any word for its Hebrew
-  or Greek root, first mention, and related verses —
+- Dig without a degree: tap any word — traced words
+  show their Hebrew or Greek root, untraced words say
+  so plainly — first mention, and related verses —
   Kid, Guided, or Reference depth, your pace.
 - Rooted in doctrine: root your beliefs in Scripture,
   abide in the teaching of Christ, connect belief to
@@ -3454,8 +3456,9 @@ section). Duplicate check labels fail the run.
 books/chapters/verses (66 / 1,189 / 31,102), diffs
 the per-book table below against the bundle,
 recomputes the bundle checksum published below,
-checks the Download All manifest (217 files, every
-one present on disk), counts the traced entries
+checks the Full Reference Library — Download All
+manifest (217 files, about 92 MB, every one present
+on disk), counts the traced entries
 (4,520 OT / 2,631 NT), recounts the morphology
 shards (443,260 tagged words, 31,062 tagged
 verses, 40 untagged), pins the partial-material
@@ -3555,7 +3558,8 @@ The exact BSB claim, pinned (v223):
   It pins this app's copy, not an upstream release.
   Prove it yourself (Node 18+, developed on Node 24):
   `node verify.mjs` for counts, this checksum,
-  Download All manifest, and traced counts;
+  Full Reference Library — Download All manifest
+  (about 92 MB), and traced counts;
   `node verify.mjs path/to/bsb.txt` with a fresh
   bereanbible.com download for the verse-by-verse
   diff. The per-book table below matching this
@@ -5886,3 +5890,30 @@ via OpenBible.info are CC BY 4.0. Full list in
       never on its text.
     Download All unchanged, 217 files, about
     92 MB. Cache v339.
+
+225cz. Integrity copy fixes v340
+    (Dec 26, 2026; Joshua 4:46 PM:
+    "Ok fix" after the integrity
+    check of everything).
+    Points:
+    - Offline seed popup title now
+      carries tier and size: Core
+      (about 11 MB) / Full (about
+      92 MB); README current-section
+      Download All manifest mentions
+      carry the Full tier and size.
+    - Tap-any-word copy qualified
+      everywhere user-visible (meta,
+      manifest, README, Guide,
+      whisper, voice preview, deep
+      link, dynamic share meta):
+      traced words show their root,
+      untraced words say so plainly.
+    - Mission bullet qualified:
+      works offline after an offline
+      download.
+    - First-timer landing comment
+      version corrected v339 to
+      v338, matching the changelog.
+    Download All unchanged, 217 files, about
+    92 MB. Cache v340.
