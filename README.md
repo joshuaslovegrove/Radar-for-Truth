@@ -126,8 +126,9 @@ with it will anchor them. Especially in this modern world.
   shards are kept once opened. A book never opened
   needs a connection the first time. The Settings menu
   carries one "Download All for Offline" button: all 199
-  files (66 books and every layer, about 61 MB) kept in one
-  tap, with plain progress and a re-check that counts what
+  files (66 books and every layer, about 61 MB — most
+  of it Reference-mode word-study files, best on
+  Wi-Fi) kept in one tap, with plain progress and a re-check that counts what
   the cache really holds. Download All asks the browser for
   persistent storage so the files are not evicted under
   storage pressure, and the status says plainly whether the
@@ -4180,3 +4181,24 @@ via OpenBible.info are CC BY 4.0. Full list in
     word-study files, best on Wi-Fi; changelog
     entries 170ck-173ck restored to chronological
     order. Download All 199 files, about 61 MB.
+
+175ck. Meta AI v274 visibility re-check v275 (Dec 25,
+    2026; Joshua, 11:59 PM): repo head verified
+    pushed at 0592237fbef9745a83f7e4b5439938c251575e6f
+    (Meta's view was cached at v272 2c3dbd5); README
+    top Download All copy now carries the about
+    61 MB, mostly Reference-mode word-study files,
+    best-on-Wi-Fi warning in place. Gesenius basis
+    scope clarified: every standing extract checked
+    against BDB senses, Strong's definition, and
+    lemma glosses; the cited-verses-in-exact-BSB
+    check belonged to the first verification pass
+    only (152 extracts stood checked at that time,
+    entry 137), not re-run as a fourth basis over
+    all 5,469 — per-entry caution and Sources now
+    say exactly that. verify.mjs pins Gesenius
+    equality: 5,469 extracts = 5,469 covered Hebrew
+    numbers, one extract per number, no duplicate
+    keys across shards, 8,513 - 5,469 = 3,044
+    numbers without. Download All 199 files,
+    about 61 MB.

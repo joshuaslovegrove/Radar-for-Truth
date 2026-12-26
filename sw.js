@@ -1,3 +1,4 @@
+/* v275 visibility re-check. Download All 199 files, about 61 MB. */
 /* Meta AI audit wording fixes v274. Download All 199 files, about 61 MB. */
 /* Reference completion batch 21 v273: Gesenius missing-extracts batch 1 (217 new checked extracts, 5,469 total, zero unchecked; 3,044 numbers still without). Download All 199 files, about 61 MB. */
 /* Reference completion batch 19 v271: Gesenius checking batch 20 (4,744 checked, 587 unchecked), partials audit clean. Download All 199 files, about 61 MB. */
@@ -732,7 +733,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v274";
+const CACHE = "radar-reference-completion-v275";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest

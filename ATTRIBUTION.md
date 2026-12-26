@@ -165,9 +165,11 @@
   Gesenius, English translation by Samuel Prideaux Tregelles
   (1847), public domain; short extracts via the Real Bible
   Translation Project (realbible.tech), CC BY 4.0. Every
-  standing extract checked against BDB (1906), Strong's
-  definition, lemma glosses, traced Plain sense, and cited
-  verses in exact BSB across checking batches 1-21,
+  standing extract checked against BDB (1906) senses,
+  Strong's definition, and lemma glosses across checking
+  batches 1-21 (the cited-verses-in-exact-BSB check
+  belonged to the first verification pass only, 152
+  extracts at that time, not a fourth basis over all),
   labeled checked in the app (960 corrected across
   checking batches, 940 standing in the corrected-label
   set: homograph leads trimmed or Hebrew reference

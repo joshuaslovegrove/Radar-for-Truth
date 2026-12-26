@@ -1,3 +1,6 @@
+/* v275 visibility re-check: Gesenius basis scope
+   clarified (cited-BSB check was first pass only);
+   cache bumped with sw.js. */
 /* Meta AI audit wording fixes v274 (Dec 25, 2026;
    Joshua, 11:58 PM): verse-match sample precision
    (118/120) + plain words at point of use; Gesenius
@@ -18770,7 +18773,7 @@ function appendGeseniusStructured(body, text, num) {
   row("Caution",
     "Gesenius (1847), short extract, checked " +
     "against BDB senses, Strong's definition, " +
-    "lemma glosses, and cited BSB verses" +
+    "lemma glosses" +
     (clean.endsWith("…")
       ? "; the extract ends mid-article (…)" : "") +
     " — dated scholarship, hold beside BDB, " +
@@ -25218,7 +25221,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v274";
+const OFFLINE_CACHE = "radar-reference-completion-v275";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
