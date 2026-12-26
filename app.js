@@ -1,3 +1,4 @@
+/* ISBE fuller + Henry full v304 (Joshua Dec 26, 2026 ~1:46 AM: ISBE fuller openings, Henry full next, pills and points): ISBE openings 600->1,800 chars, 3,050 of 3,992 entries complete, 942 labeled openings; Henry 4,249 full sections in 8 group shards, zero excerpts. Download All 206 files, about 92 MB. Cache v304. */
 /* Pills and Points v303 (Joshua Dec 26, 2026 ~1:43 AM: remaining ergonomics): 10px pill gaps, 52px secondary / 56px primary pills, sticky Settings head and Search/Guide search, scroll containment, shorter classroom notes. Scripture/source untouched. Points surface v300 (Joshua Dec 26, 2026
    ~1:33 AM: harder to find points in paragraphs;
    bullets surface points): bold lead labels,
@@ -16995,7 +16996,7 @@ const PANEL_EXPLAINERS = {
     heavy: "Related verses — Branch · Scripture Threads breaks open into its popup in Reference: " +
       "OT \u2194 NT Greek Old Testament (Septuagint) links, mention previews, " +
       "JFB full commentary notes and Henry " +
-      "commentary excerpts or full sections, labeled as commentary, " +
+      "commentary full sections, labeled as commentary, " +
       "and the see-all-verses pill. Echoes, Thread " +
       "forward, Treasury, and commentary stand as " +
       "choice pills inside — nested popups, one " +
@@ -19944,8 +19945,11 @@ function appendHeavyLexicon(drawer, label, forms, strongs, origin) {
   ensureShardData("data/isbe.js", "RADAR_ISBE").then(data => {
     for (const k of dictCandidates(label, forms)) {
       if (!data[k]) continue;
+      const isbeFull = !String(data[k]).trimEnd().endsWith("\u2026");
       const pill = seedPill(isbeSlot, "isbe", "\u25cf",
-        "ISBE (1915) \u2014 \u201c" + k + "\u201d, opening, dated scholarship",
+        "ISBE (1915) \u2014 \u201c" + k + "\u201d, " +
+          (isbeFull ? "full entry" : "opening") +
+          ", dated scholarship",
         { freshClosed: true, popup: true, forceOpen: !!walk });
       const body = document.createElement("p");
       body.className = "heavy-entry ref-lexicon";
@@ -19978,7 +19982,7 @@ function appendHeavyLexicon(drawer, label, forms, strongs, origin) {
           if (hitKey) {
             line.className = "heavy-note";
             line.textContent = "ISBE sends this entry to \u201c" +
-              hitKey + "\u201d; its opening stands below.";
+              hitKey + "\u201d; it stands below.";
             const followed = document.createElement("p");
             followed.className = "heavy-entry ref-lexicon";
             const followedFound = [];
@@ -20007,11 +20011,13 @@ function appendHeavyLexicon(drawer, label, forms, strongs, origin) {
       }
       const note = document.createElement("p");
       note.className = "heavy-note";
-      note.textContent = "International Standard Bible " +
-        "Encyclopedia, original edition (1915, public " +
-        "domain). Openings of about 600 characters from " +
-        "a 3,992-headword subset \u2014 part of the work " +
-        "only. Dated background, not Scripture.";
+      note.textContent = "Points: ISBE original edition " +
+        "(1915, public domain); " +
+        (isbeFull ? "this entry stands complete; "
+          : "opening of about 1,800 characters, " +
+            "shortened with an ellipsis; ") +
+        "3,992-headword subset, part of the work only; " +
+        "dated background, not Scripture.";
       pill.body.appendChild(note);
       break;
     }
@@ -20066,8 +20072,8 @@ function appendCommentary(thread, origin) {
     { file: "data/jfb-" + (gi + 1) + ".js", key: "RADAR_JFB_" + (gi + 1),
       name: "Jamieson-Fausset-Brown Commentary (1871)",
       kind: "jfb" },
-    { file: "data/henry-" + (origin[0] <= 38 ? "ot" : "nt") + ".js",
-      key: "RADAR_HENRY_" + (origin[0] <= 38 ? "OT" : "NT"),
+    { file: "data/henry-" + (gi + 1) + ".js",
+      key: "RADAR_HENRY_" + (gi + 1),
       name: "Matthew Henry's Complete Commentary (1706–1721)",
       kind: "henry" }
   ];
@@ -20090,12 +20096,9 @@ function appendCommentary(thread, origin) {
             .replace(/:1$/, "") + " in this copy");
         return;
       }
-      /* Henry label per entry (v261): a section ending
-         in an ellipsis is a shortened excerpt (opening
-         about 1,200 characters); one without stands
-         complete and is labeled full section. */
-      const henryFull = src.kind === "henry" &&
-        !String(hit.text).trimEnd().endsWith("\u2026");
+      /* Henry full v304: every section stands complete,
+         labeled full section. JFB full note likewise. */
+      const henryFull = src.kind === "henry";
       heavyBlock(srcSlot,
         src.name + " \u2014 section starting at " +
           refText([origin[0], origin[1], hit.v]) +
@@ -20106,13 +20109,9 @@ function appendCommentary(thread, origin) {
         (src.kind === "jfb"
           ? "Commentary, not Scripture. Public domain, full " +
             "note; it may cover a range of verses."
-          : henryFull
-          ? "Commentary, not Scripture. Public domain, " +
-            "full section; it may cover a range of verses."
-          : "Commentary, not Scripture. Public domain, " +
-            "shortened excerpt (opening about 1,200 " +
-            "characters); the section may cover a " +
-            "range of verses."),
+          : "Points: commentary, not Scripture; public " +
+            "domain; full section; it may cover a range " +
+            "of verses."),
         "commentary-" + src.kind);
     }).catch(() => heavyLoadNote(srcSlot, src.name));
   });
@@ -26181,12 +26180,12 @@ function setupBackup() {
    is detected by counting what the cache really holds,
    never by trusting a stored date alone: a browser may
    evict cache under storage pressure, and the button says
-   so plainly. About 61 MB; Wi-Fi note in How to Use. */
+   so plainly. About 92 MB; Wi-Fi note in How to Use. */
 /* Dive modes v68: this name must match sw.js CACHE —
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v303";
+const OFFLINE_CACHE = "radar-reference-completion-v304";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
@@ -26218,7 +26217,10 @@ function offlineFileList() {
     "data/thayer-g2.js", "data/jfb-1.js", "data/jfb-2.js",
     "data/jfb-3.js", "data/jfb-4.js", "data/jfb-5.js",
     "data/jfb-6.js", "data/jfb-7.js", "data/jfb-8.js",
-    "data/henry-ot.js", "data/henry-nt.js",
+    "data/henry-1.js", "data/henry-2.js",
+    "data/henry-3.js", "data/henry-4.js",
+    "data/henry-5.js", "data/henry-6.js",
+    "data/henry-7.js", "data/henry-8.js",
     "data/isbe.js", "data/heavy-context.js",
     /* Strong's full entries v251 */
     "data/strongs-h1.js", "data/strongs-h2.js",
@@ -26235,7 +26237,7 @@ function offlineFileList() {
   return files;
 }
 /* Offline status v175 (Joshua, Dec 25 2026,
-   6:58 AM): Download All is about 61 MB and an
+   6:58 AM): Download All is about 92 MB and an
    update refreshes the kept files, so the state
    stands visible before travel — persistent
    line in Settings, one quiet pill on Read.
@@ -26266,7 +26268,7 @@ function offlineStatusText(kept, total, downloaded,
   return kid
     ? "Offline: not downloaded yet"
     : "Offline: not downloaded yet — Download All " +
-      "keeps about 61 MB";
+      "keeps about 92 MB";
 }
 let offlineKeptLast = null;
 function offlineShortText() {
@@ -26439,14 +26441,14 @@ function setupDownloadAll() {
       btn.textContent = "Download All for Offline";
       say(kept + " of " + total + " files are already kept " +
         "on this device. One tap keeps the rest — about " +
-        "61 MB in all \u2014 most of it Reference-mode " +
+        "92 MB in all \u2014 most of it Reference-mode " +
         "word-study files. Wi-Fi is best. After an app update, " +
         "tap Download All again — the update refreshes " +
         "the files kept for offline use.");
     } else {
       btn.textContent = "Download All for Offline";
       say("One tap keeps all " + total + " files — about " +
-        "61 MB in all \u2014 most of it Reference-mode " +
+        "92 MB in all \u2014 most of it Reference-mode " +
         "word-study files. Wi-Fi is best. After an app update, " +
         "tap Download All again — the update refreshes " +
         "the files kept for offline use.");
@@ -27836,3 +27838,48 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
     .then(reg => reg.update())
     .catch(() => {});
 }
+
+/* Keyboard-range pills v304: measure the part of
+   the layout viewport the on-screen keyboard
+   covers (visualViewport) and expose it as
+   --kb-inset so primary pills/docks lift above
+   it. When the browser resizes content instead
+   (interactive-widget=resizes-content), the
+   measured inset stays near zero and nothing
+   double-lifts. Focused writing boxes scroll
+   into the visible area. */
+(function keyboardRangePills() {
+  const vv = window.visualViewport;
+  const rootEl = document.documentElement;
+  function measure() {
+    let inset = 0;
+    if (vv) {
+      inset = Math.max(0,
+        window.innerHeight - vv.height - vv.offsetTop);
+      if (inset < 80) inset = 0;
+    }
+    rootEl.style.setProperty("--kb-inset",
+      Math.round(inset) + "px");
+    rootEl.classList.toggle("kb-open", inset > 0);
+  }
+  if (vv) {
+    vv.addEventListener("resize", measure);
+    vv.addEventListener("scroll", measure);
+  }
+  window.addEventListener("orientationchange", measure);
+  document.addEventListener("focusin", e => {
+    const t = e.target;
+    if (!t || (t.tagName !== "TEXTAREA" &&
+        t.tagName !== "INPUT")) return;
+    measure();
+    setTimeout(() => {
+      try {
+        t.scrollIntoView({ block: "nearest",
+          behavior: "smooth" });
+      } catch (_) { /* older browser: layout stands */ }
+    }, 280);
+  });
+  document.addEventListener("focusout", () =>
+    setTimeout(measure, 120));
+  measure();
+})();

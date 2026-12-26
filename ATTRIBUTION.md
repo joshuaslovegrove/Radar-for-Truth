@@ -364,19 +364,19 @@
   public domain. Digitized via CrossWire SWORD modules from
   CCEL texts. JFB shown as labeled full commentary notes (16,834,
   cap removed v255; its 11 chapters without a note show
-  a labeled absence row, v261); Henry shown per entry
-  as a labeled commentary excerpt (opening about 1,200
-  chars — full text would add about 31 MB, so the
-  excerpt limit stands and is named) or, where the
-  section stands complete, a full section (v261),
-  never Scripture. Henry's Concise Commentary was not used: the
+  a labeled absence row, v261); Henry shown as labeled
+  full commentary sections (4,249 sections, v304 —
+  Joshua accepted the size; 8 group shards lazy-loaded
+  in Reference only), never Scripture. Henry's Concise Commentary was not used: the
   abridgement's public-domain status could not be verified.
 - **ISBE (v70):** *International Standard Bible Encyclopedia*,
   original edition edited by James Orr (1915), public domain,
-  via CrossWire SWORD. Subset of headwords only (3,992
-  dive/lemma-reachable headwords, openings about 600
-  chars, reserve added v254; 10 empty source entries
-  excluded), labeled dated scholarship; bare "See X"
+  via CrossWire SWORD module ISBE v2.2. Subset of
+  headwords only (3,992 dive/lemma-reachable headwords;
+  openings about 1,800 chars from v304 — 3,050 entries
+  stand complete, 942 labeled openings; reserve added
+  v254; 10 empty source entries excluded), labeled
+  dated scholarship; bare "See X"
   cross-references are followed in the app when X
   stands in this copy and named as absent when it
   does not (v261). The 1979–1995 revised

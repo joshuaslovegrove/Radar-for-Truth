@@ -5424,3 +5424,45 @@ html[data-easy="on"] .search-scope-toolbar{
   top:calc(var(--header-h,64px) + 84px)}
 @media print{.aa-head,.search-main-row,.guide-search{
   position:static}}
+
+/* Keyboard-range pills v304 (Joshua Dec 26, 2026
+   ~1:54 AM: keep pills within keyboard range if
+   setup, only if it makes sense): primary pills
+   and bottom docks lift above the on-screen
+   keyboard by --kb-inset (visualViewport, set in
+   app.js; zero when the browser already resizes
+   the layout, so nothing double-lifts). Journal
+   Save row sticks above tabs+keyboard while
+   writing; panel footer and popup cards stay
+   inside the visible area. Safe-area kept. */
+:root{--kb-inset:0px}
+.tabs{bottom:var(--kb-inset)}
+.whisper,.walk-coach:not(.walk-coach-top){
+  bottom:calc(var(--tabbar-h) + env(safe-area-inset-bottom,0px) + var(--kb-inset) + 10px)}
+.listen-mini,.backup-nudge{
+  bottom:calc(var(--tabbar-h) + env(safe-area-inset-bottom,0px) + var(--kb-inset) + 8px)}
+body.listen-mini-on .backup-nudge{
+  bottom:calc(var(--tabbar-h) + env(safe-area-inset-bottom,0px) + var(--kb-inset) + 84px)}
+.storage-failure{
+  bottom:calc(84px + env(safe-area-inset-bottom,0px) + var(--kb-inset))}
+.guide-tab-pill{
+  bottom:calc(var(--tabbar-h) + env(safe-area-inset-bottom,0px) + var(--kb-inset) + 10px)}
+.guide-tab-pill::before{
+  bottom:calc(var(--tabbar-h) + env(safe-area-inset-bottom,0px) + var(--kb-inset))}
+body.listen-mini-on .guide-tab-pill{
+  bottom:calc(var(--tabbar-h) + env(safe-area-inset-bottom,0px) + var(--kb-inset) + 94px)}
+body:has(#backupPrompt:not(.hidden)) .guide-tab-pill{
+  bottom:calc(var(--tabbar-h) + env(safe-area-inset-bottom,0px) + var(--kb-inset) + 150px)}
+body.listen-mini-on:has(#backupPrompt:not(.hidden)) .guide-tab-pill{
+  bottom:calc(var(--tabbar-h) + env(safe-area-inset-bottom,0px) + var(--kb-inset) + 234px)}
+body:has(.storage-failure:not(.hidden)) .guide-tab-pill{
+  bottom:calc(var(--tabbar-h) + env(safe-area-inset-bottom,0px) + var(--kb-inset) + 196px)}
+.journal-save-row{
+  position:sticky; z-index:25;
+  bottom:calc(var(--tabbar-h) + env(safe-area-inset-bottom,0px) + var(--kb-inset) + 10px);
+  background:var(--bg); padding:8px 0;
+  border-top:1px solid var(--border)}
+.panel{padding-bottom:calc(10px + env(safe-area-inset-bottom,0px) + var(--kb-inset))}
+.seed-popup-overlay{padding-bottom:calc(18px + var(--kb-inset))}
+.seed-popup-card{max-height:calc(86dvh - var(--kb-inset))}
+html{scroll-padding-bottom:calc(var(--tabbar-h) + var(--kb-inset) + 96px)}

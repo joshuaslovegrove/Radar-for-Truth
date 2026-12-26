@@ -1,3 +1,4 @@
+/* v304 ISBE fuller openings (1,800 chars, 3,050 complete) + Henry full sections (4,249, 8 group shards). Download All 206 files, about 92 MB. */
 /* v303 Pills and Points ergonomics: gaps, targets, sticky primaries. */
 /* v299 simplify/bullet polish: dynamic wording, Topics phone two-column, Journal box restored. */
 /* v298 bullet order/flow: editorial walls to one-idea bullets; Scripture/source text untouched. */
@@ -755,7 +756,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v303";
+const CACHE = "radar-reference-completion-v304";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest

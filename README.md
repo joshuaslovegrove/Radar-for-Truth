@@ -125,8 +125,8 @@ with it will anchor them. Especially in this modern world.
   verse lists, dictionary, Treasury, Reference-mode, and Kid-story
   shards are kept once opened. A book never opened
   needs a connection the first time. The Settings menu
-  carries one "Download All for Offline" button: all 200
-  files (66 books and every layer, about 61 MB — most
+  carries one "Download All for Offline" button: all 206
+  files (66 books and every layer, about 92 MB — most
   of it Reference-mode word-study files, best on
   Wi-Fi) kept in one tap, with plain progress and a re-check that counts what
   the cache really holds. Download All asks the browser for
@@ -3407,7 +3407,7 @@ section). Duplicate check labels fail the run.
 books/chapters/verses (66 / 1,189 / 31,102), diffs
 the per-book table below against the bundle,
 recomputes the bundle checksum published below,
-checks the Download All manifest (200 files, every
+checks the Download All manifest (206 files, every
 one present on disk), counts the traced entries
 (4,520 OT / 2,631 NT), recounts the morphology
 shards (443,260 tagged words, 31,062 tagged
@@ -4952,3 +4952,28 @@ via OpenBible.info are CC BY 4.0. Full list in
     classroom notes shorter with honesty labels
     true. Scripture, retelling, and dictionary /
     commentary source text untouched. Cache v303.
+
+204ck. ISBE fuller + Henry full + keyboard pills
+    v304 (Dec 26, 2026; Joshua ~1:46 AM chose ISBE
+    fuller openings, Henry full next in the same
+    run; ~1:54 AM keep pills within keyboard range
+    if setup, only if it makes sense). Points:
+    ISBE openings 600->1,800 chars regenerated from
+    CrossWire SWORD ISBE v2.2 — 3,992 headwords,
+    3,050 entries complete, 942 labeled openings
+    per entry in the pill; Henry 4,249 full
+    sections from CrossWire MHC v2.2/CCEL, zero
+    excerpts, 8 group shards lazy-loaded in
+    Reference only (old henry-ot/nt shards removed);
+    Download All 206 files, about 92 MB, Wi-Fi
+    warning stands before the tap. Keyboard:
+    primary pills and bottom docks lift above the
+    on-screen keyboard (--kb-inset from
+    visualViewport; zero when layout already
+    resizes, so nothing double-lifts), Journal
+    Save row sticks above tabs+keyboard, panel
+    footer and popup cards stay visible, focused
+    writing boxes scroll into view. Trail carries
+    the same keyboard law (popup primary pill row
+    sticks inside the card, Guide dock lifts).
+    Scripture/source text untouched. Cache v304.

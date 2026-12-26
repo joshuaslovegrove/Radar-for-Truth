@@ -5,7 +5,7 @@
        Counts books/chapters/verses from the bundled
        data/books/*.js, diffs the per-book table
        against README, recomputes the bundle checksum,
-       checks the Download All manifest (200 files,
+       checks the Download All manifest (206 files,
        all present), counts traced entries
        (4,520 OT / 2,631 NT), checks Kid story
        counts/labels (232 cards, 217 printed
@@ -51,7 +51,7 @@ const files = readdirSync(booksDir)
 
 const EXPECTED = {
   books: 66, chapters: 1189, verses: 31102,
-  downloadAll: 200, tracedOT: 4520, tracedNT: 2631,
+  downloadAll: 206, tracedOT: 4520, tracedNT: 2631,
   morphTokens: 443260, morphTaggedVerses: 31062,
   morphUntaggedVerses: 40,
   alignedFirst: 5454, firstAlign: 1325, alignNone: 372,
@@ -167,7 +167,7 @@ check("per-book table matches README",
 /* Download All manifest: the offlineFileList() array in
    app.js plus one data/books/<slug>.js and one
    data/morph/<slug>.js per BOOKMETA entry must total
-   200, and every listed file must exist. */
+   206, and every listed file must exist. */
 const appJs = readFileSync(join(root, "app.js"), "utf8");
 const listMatch = appJs.match(
   /function offlineFileList\(\) \{([\s\S]*?)\n\}/);
@@ -184,7 +184,7 @@ const manifest = listed.concat(
   bookmeta.map(b => "data/books/" + b.slug + ".js"),
   bookmeta.map(b => "data/morph/" + b.slug + ".js"));
 const missingFiles = manifest.filter(f => !existsSync(join(root, f)));
-check("Download All manifest = 200 files",
+check("Download All manifest = 206 files",
   manifest.length === EXPECTED.downloadAll,
   manifest.length + " listed (" + listed.length +
   " named + " + bookmeta.length + " books + " +
@@ -545,7 +545,7 @@ check("Reference completion batch 6",
   appJs.includes("batch 8 v259") &&
   appJs.includes("Verse match \u2014 not traced") &&
   appJs.includes("batch 6 v257") &&
-  !appJs.includes('"61 MB in all') === false,
+  appJs.includes('"92 MB in all'),
   "verse-match 16,374 rows never traced, Gesenius " +
   "batch 7 (445 checked), Thayer G52 split (5,292), " +
   "traced 3,783/2,020, coverage 79.2/79.4");
@@ -860,7 +860,9 @@ const shardKeys = files => {
   for (const f of files) Object.assign(out, loadShard(f));
   return out;
 };
-const henry = shardKeys(["henry-ot.js", "henry-nt.js"]);
+const henry = shardKeys(["henry-1.js", "henry-2.js",
+  "henry-3.js", "henry-4.js", "henry-5.js",
+  "henry-6.js", "henry-7.js", "henry-8.js"]);
 const henryChapters = new Set(Object.keys(henry)
   .map(k => k.split(".").slice(0, 2).join(".")));
 const henryTrunc = Object.values(henry)
@@ -868,14 +870,19 @@ const henryTrunc = Object.values(henry)
 check("Henry sections",
   Object.keys(henry).length === 4249 &&
     henryChapters.size === 1189 &&
-    henryTrunc === 3833,
-  Object.keys(henry).length + " sections, " +
+    henryTrunc === 0,
+  Object.keys(henry).length + " full sections, " +
   henryChapters.size + " chapters, " + henryTrunc +
-  " excerpts, " + (4249 - henryTrunc) + " full sections");
+  " excerpts (v304 Henry full, 8 group shards)");
 const isbe = loadShard("isbe.js");
-check("ISBE headwords", Object.keys(isbe).length === 3992,
-  Object.keys(isbe).length + " headwords, openings " +
-  "about 600 chars");
+const isbeTrunc = Object.values(isbe)
+  .filter(t => String(t).trimEnd().endsWith("…")).length;
+check("ISBE headwords", Object.keys(isbe).length === 3992 &&
+    isbeTrunc === 942 &&
+    Math.max(...Object.values(isbe).map(t => t.length)) <= 1802,
+  Object.keys(isbe).length + " headwords, " +
+  (3992 - isbeTrunc) + " complete, " + isbeTrunc +
+  " openings about 1,800 chars (v304 fuller)");
 const jfb = shardKeys(["jfb-1.js", "jfb-2.js", "jfb-3.js",
   "jfb-4.js", "jfb-5.js", "jfb-6.js", "jfb-7.js",
   "jfb-8.js"]);
@@ -1176,7 +1183,7 @@ check("Meta audit wording v274/v275",
   appJs.includes("most of it Reference-mode") &&
   idxHtml.includes("not the full dictionaries") &&
   idxHtml.includes("5,292") &&
-  idxHtml.includes("excerpt"),
+  idxHtml.includes("full commentary sections"),
   "verse-match sample, Gesenius basis, Easton scope, Download All warning");
 
 check("v275 visibility re-check",
@@ -1216,7 +1223,7 @@ check("v302 Gesenius edition labels (corrected, carried)",
   idxHtml.includes("one 1857 text through two labeled") &&
   idxHtml.includes("343 of those 907") &&
   idxHtml.includes("940 of the 7,606") &&
-  idxHtml.includes("Radar for Truth — v303") &&
+  idxHtml.includes("Radar for Truth — v304") &&
   attribution.includes("5,252 short") &&
   attribution.includes("one 1857 text through two labeled") &&
   attribution.includes("gesenius-tregelles-1857") &&
@@ -1229,12 +1236,12 @@ check("v302 Gesenius edition labels (corrected, carried)",
   readme.includes("2026-12-26T05:05:05Z") &&
   readme.includes(
     "2ac3af1de52d4e68261cba91d85c320b7eadc6560e830d99e591767b8ff5ca96") &&
-  offlineCache === "radar-reference-completion-v303" &&
+  offlineCache === "radar-reference-completion-v304" &&
   swCache === offlineCache,
   "all 7,606 extracts labeled Tregelles 1857 text, " +
   "split by intermediate source (5,252 RBTP, " +
   "2,354 dataset exact-substring basis); Sources " +
-  "940 corrected; cache v303 aligned app/sw");
+  "940 corrected; cache v304 aligned app/sw");
 
 /* v278/v279/v280: 1847 not-collated parallel note +
    absence-claim scan. Example copy asserting an
@@ -1382,7 +1389,7 @@ check("v302 simplify stage 1 (carried) (journal/search/study/settings/guide/pick
   !idxHtml.includes("backupFoldHead") &&
   !appJs.includes("foldBackup") &&
   idxHtml.includes("The .json backup is plain readable") &&
-  idxHtml.indexOf("Radar for Truth — v303") <
+  idxHtml.indexOf("Radar for Truth — v304") <
     idxHtml.indexOf("credits-list") &&
   idxHtml.indexOf('id="bsbCountsChoice"') <
     idxHtml.indexOf("credits-list") &&
@@ -1433,7 +1440,7 @@ check("v302 simplify stage 2 (carried) (listen/offline/chapter-end/search/readin
   appJs.includes("First sense") &&
   stylesCss.includes(".study-section:not(.hidden) > .study-fold-head{display:none}") &&
   idxHtml.includes("Radar selection \u00b7 exact BSB") &&
-  offlineCache === "radar-reference-completion-v303" && swCache === offlineCache,
+  offlineCache === "radar-reference-completion-v304" && swCache === offlineCache,
   "trust verbatim; Listen mini one active surface + Settings exact; short offline pill, full truth Settings/aria, checking honest; chapter-end Prev/Note/Next, note folds unless draft; Search All/Old/New/book filter; segmented Theme/Reading; picker book strip; Topics two-column; Journal one-row chips/starters; Guided first-sense preview labeled; Study fold head rests; wording cuts keep labels");
 
 /* v298 bullet order/flow pins. */
@@ -1446,7 +1453,7 @@ check("v302 bullet system (carried) (one idea per bullet; Scripture untouched)",
   appJs.includes("micro-tip-bullets") &&
   appJs.includes("Scripture, retelling, dictionary") &&
   stylesCss.includes(".bullet-list li::marker") &&
-  offlineCache === "radar-reference-completion-v303" && swCache === offlineCache,
+  offlineCache === "radar-reference-completion-v304" && swCache === offlineCache,
   "Guide answers, honesty folds, credits, Study/settings notes and ? lessons bulletize one idea per bullet; verse/story/source selectors never passed through");
 
 check("v302 polish (carried) (dynamic wording/topics/journal)",
@@ -1454,7 +1461,7 @@ check("v302 polish (carried) (dynamic wording/topics/journal)",
   appJs.includes("Starter is on. Only panel locks change") &&
   appJs.includes("Underlined</span> = deep dive") &&
   idxHtml.includes('id="journalText" rows="6"') &&
-  offlineCache === "radar-reference-completion-v303" && swCache === offlineCache,
+  offlineCache === "radar-reference-completion-v304" && swCache === offlineCache,
   "classroom/legend/mode wording short in painters; Topics phone-only two-column; Journal rows=6");
 
 check("v302 points surface (carried) (bullets scan first)",
@@ -1462,7 +1469,7 @@ check("v302 points surface (carried) (bullets scan first)",
   appJs.includes("overview-bullets") &&
   appJs.includes("dynamic editorial notes") &&
   stylesCss.includes(".bullet-list li::marker{font-size:1.15em}") &&
-  offlineCache === "radar-reference-completion-v303" && swCache === offlineCache,
+  offlineCache === "radar-reference-completion-v304" && swCache === offlineCache,
   "bold lead labels, overview Setting/Culture/Author/Watch bullets, dynamic editorial notes bulletize; source text unselected");
 
 check("v302 Pills and Points (less clutter, best first)",
@@ -1476,24 +1483,40 @@ check("v302 Pills and Points (less clutter, best first)",
   appJs.includes("openBookPicker(true)") &&
   appJs.includes("BOOKMETA[b - 1].name") &&
   appJs.includes("every(word => item.hay.includes(word))") &&
-  offlineCache === "radar-reference-completion-v303" && swCache === offlineCache,
+  offlineCache === "radar-reference-completion-v304" && swCache === offlineCache,
   "named system Guide/README; Sources choice folds; bullet abbreviations/semicolons; picker place/names/chapter number; Guide word search snippet; one walk finish");
 
 check("v302 bullet guard",
   readme.includes("202ck. Pills and Points guard v302") &&
   appJs.includes('["TEXTAREA","INPUT","SELECT"]') && stylesCss.includes("touch-action:manipulation") && stylesCss.includes("Ergonomics v302") &&
   !appJs.includes('".doctrine-echo, .guided-trail-note') &&
-  offlineCache === "radar-reference-completion-v303" && swCache === offlineCache,
+  offlineCache === "radar-reference-completion-v304" && swCache === offlineCache,
   "writing boxes never bulletize; attributes carry; false leads rest");
 
-check("v303 ergonomics stage 4 (gaps/targets/sticky)",
+check("v304 ergonomics stage 4 carried (gaps/targets/sticky)",
   readme.includes("203ck. Pills and Points ergonomics v303") &&
   stylesCss.includes("Ergonomics stage 4 v303") &&
   stylesCss.includes(".search-main-row,.guide-search{") &&
   stylesCss.includes("overscroll-behavior:contain") &&
   appJs.includes("Starter is on. Only panel locks change. Saved words") &&
-  offlineCache === "radar-reference-completion-v303" && swCache === offlineCache,
+  offlineCache === "radar-reference-completion-v304" && swCache === offlineCache,
   "10px pill gaps, 52/56px pills, sticky Settings/Search/Guide, contained scroll; source text untouched");
+
+check("v304 ISBE fuller + Henry full + keyboard pills",
+  readme.includes("204ck. ISBE fuller + Henry full + keyboard pills") &&
+  appJs.includes("ISBE fuller + Henry full v304") &&
+  appJs.includes("full entry") && appJs.includes("1,800 characters") &&
+  appJs.includes("Henry full v304") &&
+  appJs.includes("data/henry-") && !appJs.includes("henry-ot.js") &&
+  appJs.includes("keyboardRangePills") &&
+  appJs.includes("--kb-inset") &&
+  stylesCss.includes("Keyboard-range pills v304") &&
+  stylesCss.includes(".journal-save-row{\n  position:sticky") &&
+  idxHtml.includes("interactive-widget=resizes-content") &&
+  idxHtml.includes("about 92 MB") &&
+  idxHtml.includes("3,050 entries complete") &&
+  offlineCache === "radar-reference-completion-v304" && swCache === offlineCache,
+  "ISBE 1,800-char openings 3,050 complete/942 labeled; Henry 4,249 full sections 8 shards; Download All 206 files about 92 MB; primary pills lift above keyboard, Journal Save sticks, no double-lift");
 
 process.exit(failures ? 1 : 0);
 
