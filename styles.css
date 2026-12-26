@@ -5380,3 +5380,47 @@ button,summary,a,input,select,textarea{touch-action:manipulation;-webkit-tap-hig
 .source-choice>summary{min-height:56px;display:flex;align-items:center}
 html:not([data-easy="on"]) .search-result{padding:14px 4px}
 @media (max-width:640px){.pill-wrap .chip{flex:1 1 auto}.panel-foot-row{gap:10px}}
+
+/* Ergonomics stage 4 v303 (Joshua Dec 26, 2026
+   ~1:43 AM: remaining ergonomics): audit found
+   8px gaps still on most pill rows, secondary
+   pills at the 48px floor, Settings Close and
+   Search/Guide search scrolling away, and scroll
+   chaining in sheet/popover. Pills one choice,
+   points best first; less clutter. Joined
+   segmented pills keep their shared edge. */
+html{scroll-padding-top:calc(var(--header-h,64px) + 12px)}
+.topbar,.chips,.chapter-nav,.bridge-row,.ref-list,
+.panel-foot,.panel-foot-row,.search-row,
+.search-scope-toolbar,.picker-chapter-strip,
+.journal-filter-row,.journal-save-row,.trail-pills,
+.settings-seeds,.settings-toggles,.guide-chips,
+.picker-quick,.continue-card,.pickup-row,
+.walk-coach-actions,.classroom-banner-actions,
+.chapter-end-nav,.read-overview-row,.fold-controls,
+.panel-actions,.picker-grid{gap:10px}
+.bridge-btn,.search-scope-btn,.panel-foot .bridge-btn,
+.panel-foot .panel-step-btn,.guide-chip,
+.picker-quick-btn,.picker-filter .pill,
+.continue-card-btn,.pickup-pill,
+#journalStarters .sentence-starter-chip,
+.guide-tab-pill,.read-overview-row .overview-link{
+  min-height:52px}
+.panel-foot .save-journal-btn,
+.journal-save-row .note-save-btn,
+.search-main-row .btn.primary{min-height:56px}
+.aa-popover,.panel-body{overscroll-behavior:contain}
+.aa-head{position:sticky;top:-12px;z-index:2;
+  background:var(--surface);padding-block:8px}
+.search-main-row,.guide-search{
+  position:sticky;top:calc(var(--header-h,64px) + 4px);
+  z-index:6;background:var(--bg);padding-block:6px}
+body.header-hidden .search-main-row,
+body.header-hidden .guide-search{top:4px}
+.search-scope-toolbar{
+  top:calc(var(--header-h,64px) + 76px)}
+body.header-hidden .search-scope-toolbar{top:76px}
+html[data-easy="on"] .search-scope-toolbar{
+  top:calc(var(--header-h,64px) + 84px)}
+@media print{.aa-head,.search-main-row,.guide-search{
+  position:static}}

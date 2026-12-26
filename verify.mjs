@@ -1216,7 +1216,7 @@ check("v302 Gesenius edition labels (corrected, carried)",
   idxHtml.includes("one 1857 text through two labeled") &&
   idxHtml.includes("343 of those 907") &&
   idxHtml.includes("940 of the 7,606") &&
-  idxHtml.includes("Radar for Truth — v302") &&
+  idxHtml.includes("Radar for Truth — v303") &&
   attribution.includes("5,252 short") &&
   attribution.includes("one 1857 text through two labeled") &&
   attribution.includes("gesenius-tregelles-1857") &&
@@ -1229,12 +1229,12 @@ check("v302 Gesenius edition labels (corrected, carried)",
   readme.includes("2026-12-26T05:05:05Z") &&
   readme.includes(
     "2ac3af1de52d4e68261cba91d85c320b7eadc6560e830d99e591767b8ff5ca96") &&
-  offlineCache === "radar-reference-completion-v302" &&
+  offlineCache === "radar-reference-completion-v303" &&
   swCache === offlineCache,
   "all 7,606 extracts labeled Tregelles 1857 text, " +
   "split by intermediate source (5,252 RBTP, " +
   "2,354 dataset exact-substring basis); Sources " +
-  "940 corrected; cache v302 aligned app/sw");
+  "940 corrected; cache v303 aligned app/sw");
 
 /* v278/v279/v280: 1847 not-collated parallel note +
    absence-claim scan. Example copy asserting an
@@ -1382,7 +1382,7 @@ check("v302 simplify stage 1 (carried) (journal/search/study/settings/guide/pick
   !idxHtml.includes("backupFoldHead") &&
   !appJs.includes("foldBackup") &&
   idxHtml.includes("The .json backup is plain readable") &&
-  idxHtml.indexOf("Radar for Truth — v302") <
+  idxHtml.indexOf("Radar for Truth — v303") <
     idxHtml.indexOf("credits-list") &&
   idxHtml.indexOf('id="bsbCountsChoice"') <
     idxHtml.indexOf("credits-list") &&
@@ -1433,7 +1433,7 @@ check("v302 simplify stage 2 (carried) (listen/offline/chapter-end/search/readin
   appJs.includes("First sense") &&
   stylesCss.includes(".study-section:not(.hidden) > .study-fold-head{display:none}") &&
   idxHtml.includes("Radar selection \u00b7 exact BSB") &&
-  offlineCache === "radar-reference-completion-v302" && swCache === offlineCache,
+  offlineCache === "radar-reference-completion-v303" && swCache === offlineCache,
   "trust verbatim; Listen mini one active surface + Settings exact; short offline pill, full truth Settings/aria, checking honest; chapter-end Prev/Note/Next, note folds unless draft; Search All/Old/New/book filter; segmented Theme/Reading; picker book strip; Topics two-column; Journal one-row chips/starters; Guided first-sense preview labeled; Study fold head rests; wording cuts keep labels");
 
 /* v298 bullet order/flow pins. */
@@ -1446,7 +1446,7 @@ check("v302 bullet system (carried) (one idea per bullet; Scripture untouched)",
   appJs.includes("micro-tip-bullets") &&
   appJs.includes("Scripture, retelling, dictionary") &&
   stylesCss.includes(".bullet-list li::marker") &&
-  offlineCache === "radar-reference-completion-v302" && swCache === offlineCache,
+  offlineCache === "radar-reference-completion-v303" && swCache === offlineCache,
   "Guide answers, honesty folds, credits, Study/settings notes and ? lessons bulletize one idea per bullet; verse/story/source selectors never passed through");
 
 check("v302 polish (carried) (dynamic wording/topics/journal)",
@@ -1454,7 +1454,7 @@ check("v302 polish (carried) (dynamic wording/topics/journal)",
   appJs.includes("Starter is on. Only panel locks change") &&
   appJs.includes("Underlined</span> = deep dive") &&
   idxHtml.includes('id="journalText" rows="6"') &&
-  offlineCache === "radar-reference-completion-v302" && swCache === offlineCache,
+  offlineCache === "radar-reference-completion-v303" && swCache === offlineCache,
   "classroom/legend/mode wording short in painters; Topics phone-only two-column; Journal rows=6");
 
 check("v302 points surface (carried) (bullets scan first)",
@@ -1462,7 +1462,7 @@ check("v302 points surface (carried) (bullets scan first)",
   appJs.includes("overview-bullets") &&
   appJs.includes("dynamic editorial notes") &&
   stylesCss.includes(".bullet-list li::marker{font-size:1.15em}") &&
-  offlineCache === "radar-reference-completion-v302" && swCache === offlineCache,
+  offlineCache === "radar-reference-completion-v303" && swCache === offlineCache,
   "bold lead labels, overview Setting/Culture/Author/Watch bullets, dynamic editorial notes bulletize; source text unselected");
 
 check("v302 Pills and Points (less clutter, best first)",
@@ -1476,15 +1476,24 @@ check("v302 Pills and Points (less clutter, best first)",
   appJs.includes("openBookPicker(true)") &&
   appJs.includes("BOOKMETA[b - 1].name") &&
   appJs.includes("every(word => item.hay.includes(word))") &&
-  offlineCache === "radar-reference-completion-v302" && swCache === offlineCache,
+  offlineCache === "radar-reference-completion-v303" && swCache === offlineCache,
   "named system Guide/README; Sources choice folds; bullet abbreviations/semicolons; picker place/names/chapter number; Guide word search snippet; one walk finish");
 
 check("v302 bullet guard",
   readme.includes("202ck. Pills and Points guard v302") &&
   appJs.includes('["TEXTAREA","INPUT","SELECT"]') && stylesCss.includes("touch-action:manipulation") && stylesCss.includes("Ergonomics v302") &&
   !appJs.includes('".doctrine-echo, .guided-trail-note') &&
-  offlineCache === "radar-reference-completion-v302" && swCache === offlineCache,
+  offlineCache === "radar-reference-completion-v303" && swCache === offlineCache,
   "writing boxes never bulletize; attributes carry; false leads rest");
+
+check("v303 ergonomics stage 4 (gaps/targets/sticky)",
+  readme.includes("203ck. Pills and Points ergonomics v303") &&
+  stylesCss.includes("Ergonomics stage 4 v303") &&
+  stylesCss.includes(".search-main-row,.guide-search{") &&
+  stylesCss.includes("overscroll-behavior:contain") &&
+  appJs.includes("Starter is on. Only panel locks change. Saved words") &&
+  offlineCache === "radar-reference-completion-v303" && swCache === offlineCache,
+  "10px pill gaps, 52/56px pills, sticky Settings/Search/Guide, contained scroll; source text untouched");
 
 process.exit(failures ? 1 : 0);
 

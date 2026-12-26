@@ -1,4 +1,4 @@
-/* Pills and Points v302 (Joshua Dec 26, 2026 ~1:34-1:39 AM: pills and points, less clutter, best points first): Sources fold to choice rows, picker opens at place, Guide search words, walk one finish. Points surface v300 (Joshua Dec 26, 2026
+/* Pills and Points v303 (Joshua Dec 26, 2026 ~1:43 AM: remaining ergonomics): 10px pill gaps, 52px secondary / 56px primary pills, sticky Settings head and Search/Guide search, scroll containment, shorter classroom notes. Scripture/source untouched. Points surface v300 (Joshua Dec 26, 2026
    ~1:33 AM: harder to find points in paragraphs;
    bullets surface points): bold lead labels,
    chapter-overview points bulletized, dynamic
@@ -5261,10 +5261,10 @@ function paintClassroomSettings() {
   }
   if (els.classroomNote) {
     els.classroomNote.textContent = classroom.grandfathered
-      ? "Existing reader: fully open. Starter resets only locks; saved words, journal, progress stay. Guided only — Kid/Reference never lock."
+      ? "Existing reader: fully open. Starter resets only locks. Saved words, journal, progress stay. Guided only."
       : open
-      ? "Everything open is on. Starter resets only locks; saved words, journal, progress stay. Guided only — Kid/Reference never lock."
-      : "Starter is on. Only panel locks change; saved words, journal, progress stay. Scripture, Listen, Save, Search never lock.";
+      ? "Everything open is on. Starter resets only locks. Saved words, journal, progress stay. Guided only."
+      : "Starter is on. Only panel locks change. Saved words, journal, progress stay. Scripture, Listen, Save, Search never lock.";
   }
 }
 if (els.classroomStarterBtn) {
@@ -26186,7 +26186,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v302";
+const OFFLINE_CACHE = "radar-reference-completion-v303";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

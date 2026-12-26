@@ -4941,3 +4941,14 @@ via OpenBible.info are CC BY 4.0. Full list in
     48px floor / 56px main choices, 10px pill
     gaps, manipulation touch, no tap flash.
     Cache v302.
+
+203ck. Pills and Points ergonomics v303
+    (Dec 26, 2026; Joshua ~1:43 AM: remaining
+    ergonomics): pill rows carry 10px gaps
+    (joined segmented pills keep their edge),
+    secondary pills 52px and primary Save/Search
+    56px, Settings head and Search/Guide search
+    stay sticky, sheet/popover scroll contained,
+    classroom notes shorter with honesty labels
+    true. Scripture, retelling, and dictionary /
+    commentary source text untouched. Cache v303.
