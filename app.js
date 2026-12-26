@@ -1,3 +1,4 @@
+/* Garden pill + popup v344 (Joshua Dec 26, 2026 5:27 PM): Garden pill breaks open into a popup — filter pills, then one pill per growth stage with true counts, each stage nested with its words; Study carries no long garden scroll. BSB untouched. Cache v344. */
 /* Journal pill rows wrap v343 (Joshua Dec 26, 2026 5:22 PM screenshot): Add pills, sentence starters, and Past-entries filter chips wrap in full instead of clipping sideways behind a scrollbar; empty-state and Kid prompts say tap Save, matching the pill. BSB untouched. Cache v343. */
 /* Study marks off everywhere v342 (Joshua Dec 26, 2026 5:17 PM screenshot): marks-off scope widened from #verses to every tappable .word, so Foundations worksheets read calm with marks off; words stay tappable, Guide examples untouched. BSB untouched. Cache v342. */
 /* Return pill + highlight v341 (Joshua Dec 26, 2026 5:10 PM screenshot): return label wraps, stale keyboard inset cleared so pill rests above tabs, verse highlight padding cloned so number/bar never clip. BSB untouched. Cache v341. */
@@ -16462,28 +16463,17 @@ function gardenFilterMatch(rec) {
   }
   return true;
 }
-function paintSeedGarden() {
-  const box = $("seedGarden");
-  if (!box) return;
-  const seeds = seedStore();
-  const entries = Object.entries(seeds)
-    .filter(([, r]) => r && typeof r === "object" &&
-      typeof r.label === "string");
-  paintGardenPreview(entries);
-  box.innerHTML = "";
-  /* Studies above garden v123: the garden folds
-     behind its own centered seed pill below the
-     study cards — closed fresh, state remembered,
-     honest count in the label. */
-  const pillLabel = "Saved Words Garden" +
-    (entries.length
-      ? " · " + entries.length +
-        (entries.length === 1 ? " word" : " words")
-      : "");
-  const gardenPill = seedPill(box, "garden",
-    "\u25cf", pillLabel, {});
-  const gbody = gardenPill.body;
-  gbody.classList.add("seed-garden-body");
+/* Garden pill + popup v344 (Joshua Dec 26, 2026
+   5:27 PM: "Garden needs a pill and popup system"
+   — 48 words, filters and stages made one long
+   scroll). The Garden pill breaks open into a
+   popup: filter pills first, then one pill per
+   growth stage with its true count; each stage
+   pill breaks open nested with its words. Close
+   returns exact. Zero-count stages under a filter
+   are omitted, never disabled placeholders. */
+function renderGardenBody(gbody, entries) {
+  gbody.innerHTML = "";
   if (!entries.length) {
     const p = document.createElement("p");
     p.className = "note seed-garden-empty";
@@ -16501,7 +16491,8 @@ function paintSeedGarden() {
   note.className = "note seed-garden-note";
   note.textContent = entries.length +
     (entries.length === 1 ? " saved word" : " saved words") +
-    " · tap one to dig again. Saved words only grow — nothing withers on a break.";
+    " · pick a stage, tap a word to dig again. " +
+    "Saved words only grow — nothing withers on a break.";
   gbody.appendChild(note);
   const filterRow = document.createElement("div");
   filterRow.className = "ref-list pill-wrap garden-filter-row";
@@ -16522,7 +16513,8 @@ function paintSeedGarden() {
       (savedFilter === key ? "\u2713 " : "") + label +
         " \u00b7 " + count,
       "Show " + label + " saved words, " + count,
-      () => { gardenFilter = key; paintSeedGarden(); },
+      () => { gardenFilter = key;
+        renderGardenBody(gbody, entries); },
       "chip garden-filter-pill" +
         (savedFilter === key ? " selected" : ""));
     pill.setAttribute("aria-pressed",
@@ -16538,6 +16530,7 @@ function paintSeedGarden() {
     p.className = "note";
     p.textContent = "No saved words match this filter yet \u2014 tap All to see every word.";
     gbody.appendChild(p);
+    return;
   }
   SEED_STAGES.forEach(stage => {
     const group = shownEntries
@@ -16546,12 +16539,14 @@ function paintSeedGarden() {
         String(b[1].lastDay || "").localeCompare(
           String(a[1].lastDay || "")));
     if (!group.length) return;
-    const label = document.createElement("p");
-    label.className = "seed-garden-stage";
-    label.textContent = stage.glyph + " " +
-      (diveMode === "kid" ? stage.kid : stage.label) +
-      " (" + group.length + ")";
-    gbody.appendChild(label);
+    const stageLabel = (diveMode === "kid"
+      ? stage.kid : stage.label) +
+      " \u00b7 " + group.length;
+    const stagePill = seedPill(gbody,
+      "garden-" + stage.key, stage.glyph,
+      stageLabel, { popup: true });
+    const sbody = stagePill.body;
+    sbody.classList.add("garden-stage-body");
     const row = document.createElement("div");
     row.className = "ref-list pill-wrap seed-garden-row";
     let gardenShown = 0;
@@ -16560,7 +16555,7 @@ function paintSeedGarden() {
       .forEach(([key, rec]) => {
       const chip = chipButton(
         stage.glyph + " " + rec.label +
-          (rec.strongs ? " · " + rec.strongs : ""),
+          (rec.strongs ? " \u00b7 " + rec.strongs : ""),
         "Dig again: " + rec.label + " — " +
           stage.plain + " (" + stage.key + ")",
         () => {
@@ -16568,6 +16563,7 @@ function paintSeedGarden() {
             ? { type: "word", word: rec.label }
             : { type: "entry", id: key };
           if (node.type === "entry" && !byId[key]) return;
+          closeAllSeedPopups(false);
           openStudy(node,
             rec.first || [bookIdx, chapter, anchorVerse],
             null, null);
@@ -16589,8 +16585,31 @@ function paintSeedGarden() {
     }
     };
     addGardenChips();
-    gbody.appendChild(row);
+    sbody.appendChild(row);
   });
+}
+function paintSeedGarden() {
+  const box = $("seedGarden");
+  if (!box) return;
+  const seeds = seedStore();
+  const entries = Object.entries(seeds)
+    .filter(([, r]) => r && typeof r === "object" &&
+      typeof r.label === "string");
+  paintGardenPreview(entries);
+  box.innerHTML = "";
+  /* Garden pill + popup v344: the pill breaks open
+     into the popup; filters and stage pills live
+     inside, so Study never carries the long scroll. */
+  const pillLabel = "Saved Words Garden" +
+    (entries.length
+      ? " · " + entries.length +
+        (entries.length === 1 ? " word" : " words")
+      : "");
+  const gardenPill = seedPill(box, "garden",
+    "\u25cf", pillLabel, { popup: true });
+  const gbody = gardenPill.body;
+  gbody.classList.add("seed-garden-body");
+  renderGardenBody(gbody, entries);
 }
 /* Trail popover v130: recent dives remembered on
    device (radar.diveHistory, backup-carried,
@@ -30309,7 +30328,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v343";
+const OFFLINE_CACHE = "radar-reference-completion-v344";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

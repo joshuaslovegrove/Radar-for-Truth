@@ -5975,3 +5975,28 @@ via OpenBible.info are CC BY 4.0. Full list in
       Save pill itself.
     Download All unchanged, 217 files, about
     92 MB. Cache v343.
+
+225dd. Garden pill + popup v344
+    (Dec 26, 2026; Joshua 5:27 PM:
+    "Garden needs a pill and popup
+    system" — 48 words, filters and
+    stages made one long scroll).
+    Points:
+    - Saved Words Garden pill breaks
+      open into a popup; Study no
+      longer carries the long scroll.
+    - Inside: filter pills first
+      (All, Current Book, Needs Note,
+      Saved+noted) with true counts,
+      wrapping in full.
+    - One pill per growth stage with
+      its true count; each stage pill
+      breaks open nested with its
+      words, More in batches of 12.
+    - Zero-count stages under a
+      filter are omitted; Close
+      returns exact to the pill;
+      tapping a word closes the
+      popups and digs again.
+    Download All unchanged, 217 files, about
+    92 MB. Cache v344.

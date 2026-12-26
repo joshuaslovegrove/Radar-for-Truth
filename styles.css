@@ -5963,3 +5963,9 @@ html:has(body.has-return){scroll-padding-bottom:calc(var(--tabbar-h) + var(--kb-
 #journalStarters .sentence-starter-chip{flex:1 1 150px;
   min-width:0; white-space:normal; overflow-wrap:anywhere}
 .journal-filter{position:static}
+
+/* Garden pill + popup v344: stage pills stack in the
+   popup, word chips wrap inside the nested stage. */
+.seed-garden-body .garden-filter-row{flex-wrap:wrap; overflow:visible; margin-bottom:10px}
+.seed-garden-body .seed-pill-row{margin-top:10px}
+.garden-stage-body .seed-garden-row{flex-wrap:wrap; overflow:visible}
