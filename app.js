@@ -866,13 +866,33 @@
    pill rests during guided walks so the Kid
    walk stays exact. No new files; Download
    All stays 126 files, about 25 MB. */
+/* Reference completion batch 1 v251 (Joshua, Dec 25
+   2026, 9:09 PM: complete what is already there,
+   staged): coverage recounted and corrected
+   (Genesis 84.0%, OT 79.0%, NT 78.9% content words
+   traced); 37 clean noun/name entries added and
+   12 forms completed on existing roots, verified
+   against STEPBible alignment gloss dominance —
+   multi-root common verbs stay untraced, never
+   guessed. Gesenius checking batch 2: next 40
+   highest-occurrence unchecked extracts checked
+   against BDB + traced meaning; 33 stand checked
+   (185 total), 11 corrected by homograph trim,
+   7 wrong-core pulled (incl. H853 accusative
+   marker showing "Ploughshare"); 5,547 remain
+   unchecked, labeled. Treasury deepened top six
+   to top ten per verse (225,035 references,
+   29,321 verses). Easton/Smith full headword sets
+   restored (3,960 / 4,561, shortened, labeled).
+   No new files; Download All stays 126 files,
+   about 31 MB. */
 /* Untraced clarity v144 (Joshua, Dec 25 2026,
    3:44 AM): an untraced word explains itself —
    traced means the Hebrew/Greek root stands
    verified; this word is not verified yet, so
    no meaning is shown and none is guessed.
    Honest why (names, places, connectors;
-   78.3% OT / 78.9% NT content words traced,
+   79.0% OT / 78.9% NT content words traced (v251 recount),
    the v81 declared basis), a ? explainer in
    the left lesson column, and a "You can still
    dig" row: first mention, search all
@@ -16131,12 +16151,12 @@ const PANEL_EXPLAINERS = {
       "empty space is honesty, not a failure. " +
       "Most untraced words are names, places, or " +
       "everyday connector words. About 78 in 100 " +
-      "content words are traced so far (78.3% Old " +
+      "content words are traced so far (79.0% Old " +
       "Testament, 78.9% New Testament), and the " +
       "traced set grows by verification, not by " +
       "filling blanks.",
     heavy: "Not yet traced, by the counting rule: " +
-      "78.3% of Old Testament and 78.9% of New " +
+      "79.0% of Old Testament and 78.9% of New " +
       "Testament content words carry a " +
       "verified root (parts of compound words " +
       "counted, small connector words left out). Most untraced words " +
@@ -16908,7 +16928,7 @@ function appendTreasury(thread, origin, forms) {
     list.className = "ref-preview-list";
     /* Seed explainers v102 scroll cut: three see-also
        previews up front in Light, rest behind More. */
-    const tskCap = diveMode === "heavy" ? 6 : 3;
+    const tskCap = diveMode === "heavy" ? 10 : 3;
     const addRef = r => {
       const item = refPreviewItem([r[0], r[1], r[2]], forms);
       if (r[3] && r[3] > r[2]) {
@@ -16927,11 +16947,11 @@ function appendTreasury(thread, origin, forms) {
     if (refs.length > tskCap) {
       const moreBtn = chipButton(
         "More see-also (" +
-          (Math.min(refs.length, 6) - tskCap) + " more)",
+          (Math.min(refs.length, 10) - tskCap) + " more)",
         "Show more Treasury cross-references",
         () => {
           moreBtn.remove();
-          refs.slice(tskCap, 6).forEach(addRef);
+          refs.slice(tskCap, 10).forEach(addRef);
         }, "chip more-tsk");
       tskPill.body.appendChild(moreBtn);
     }
@@ -17006,8 +17026,8 @@ function heavyBlock(slot, label, text, note, key) {
    numbering aligned to BSB in checking. Any
    H-number not listed keeps the unchecked
    label exactly. */
-const GESENIUS_CHECKED = new Set(("H1 H85 H87 H120 H127 H136 H157 H168 H216 H226 H251 H259 H310 H376 H398 H408 H430 H517 H530 H539 H559 H589 H776 H779 H784 H875 H894 H935 H1004 H1058 H1060 H1062 H1144 H1254 H1285 H1293 H1320 H1353 H1471 H1571 H1588 H1732 H1818 H1823 H1904 H1961 H1980 H2009 H2022 H2077 H2088 H2142 H2233 H2332 H2403 H2416 H2472 H2580 H2585 H2822 H2896 H3045 H3063 H3068 H3117 H3130 H3220 H3290 H3318 H3327 H3372 H3427 H3519 H3532 H3605 H3651 H3701 H3820 H3899 H3915 H3947 H3999 H4100 H4135 H4191 H4196 H4325 H4397 H4428 H4438 H4503 H4643 H4714 H4872 H5030 H5088 H5104 H5175 H5315 H5397 H5414 H5467 H5551 H5650 H5828 H5869 H5892 H5927 H5930 H5971 H6083 H6086 H6106 H6213 H6215 H6327 H6529 H6547 H6629 H6662 H6663 H6754 H6942 H6944 H6963 H7014 H7121 H7198 H7200 H7225 H7259 H7307 H7354 H7451 H7458 H7621 H7626 H7650 H7725 H7971 H8034 H8064 H8085 H8141 H8147 H8193 H8198 H8283 H8297 H8352 H8392 H8451").split(" "));
-const GESENIUS_CORRECTED = new Set(("H85 H1254 H1293 H3290 H3372 H3701 H3899 H4872 H5104 H517 H5828 H7014 H8283 H8352 H875").split(" "));
+const GESENIUS_CHECKED = new Set(("H1 H85 H87 H120 H127 H136 H157 H168 H216 H226 H251 H259 H310 H376 H398 H408 H430 H505 H517 H518 H530 H539 H559 H582 H589 H776 H779 H784 H859 H875 H894 H935 H1004 H1058 H1060 H1062 H1144 H1254 H1285 H1293 H1320 H1323 H1353 H1471 H1571 H1588 H1732 H1818 H1823 H1870 H1904 H1931 H1961 H1980 H2009 H2022 H2063 H2077 H2088 H2142 H2233 H2332 H2403 H2416 H2472 H2580 H2585 H2822 H2896 H3027 H3045 H3063 H3068 H3117 H3130 H3205 H3220 H3290 H3318 H3327 H3372 H3389 H3427 H3519 H3532 H3541 H3588 H3605 H3651 H3701 H3808 H3820 H3899 H3915 H3947 H3967 H3999 H4100 H4135 H4191 H4196 H4325 H4397 H4428 H4438 H4480 H4503 H4643 H4672 H4714 H4872 H5030 H5088 H5104 H5175 H5307 H5315 H5375 H5397 H5414 H5467 H5551 H5650 H5674 H5704 H5750 H5769 H5828 H5869 H5892 H5927 H5930 H5971 H5973 H5975 H6083 H6086 H6106 H6213 H6215 H6327 H6440 H6529 H6547 H6629 H6662 H6663 H6680 H6754 H6942 H6944 H6963 H6965 H7014 H7121 H7198 H7200 H7218 H7225 H7227 H7259 H7307 H7354 H7451 H7458 H7621 H7626 H7650 H7725 H7760 H7971 H8034 H8064 H8085 H8104 H8141 H8147 H8193 H8198 H8283 H8297 H8352 H8392 H8451 H8478").split(" "));
+const GESENIUS_CORRECTED = new Set(("H85 H505 H517 H518 H875 H1254 H1293 H1931 H3290 H3372 H3389 H3588 H3701 H3899 H4872 H5104 H5307 H5375 H5704 H5828 H5975 H7014 H7218 H8283 H8352 H8478").split(" "));
 function appendHeavyLexicon(drawer, label, forms, strongs, origin) {
   if (diveMode !== "heavy") return;
   const slot = document.createElement("div");
@@ -17016,10 +17036,47 @@ function appendHeavyLexicon(drawer, label, forms, strongs, origin) {
   /* Fine tune v73: most-used first, by reservation —
      lexicon (Gesenius/Thayer), then ISBE, then ancient
      context — whatever order the shards arrive in. */
+  const strongSlot = document.createElement("div");
   const lexSlot = document.createElement("div");
   const isbeSlot = document.createElement("div");
   const ctxSlot = document.createElement("div");
-  slot.append(lexSlot, isbeSlot, ctxSlot);
+  slot.append(strongSlot, lexSlot, isbeSlot, ctxSlot);
+  /* Strong's full entries v251 (Joshua, Dec 25 2026):
+     Exhaustive Concordance dictionaries, public domain,
+     keyed by number — lemma, transliteration,
+     pronunciation, derivation, definition, KJV
+     renderings. Hebrew 8,513 of 8,513 reachable
+     numbers; Greek 5,309 of 5,379 (70 STEPBible
+     extended numbers have no Strong's entry — honest
+     absence, nothing shown). */
+  parseStrongsNumbers(strongs).forEach(num => {
+    const hebrew = num[0] === "H";
+    const n = Number(num.slice(1));
+    const suffix = hebrew
+      ? (n <= 2323 ? "h1" : n <= 5352 ? "h2" : "h3")
+      : (n <= 2663 ? "g1" : "g2");
+    ensureShardData("data/strongs-" + suffix + ".js",
+      "RADAR_STRONGS_" + suffix.toUpperCase()).then(data => {
+      const e = data[num];
+      if (!e) return; /* honest absence */
+      const lines = [
+        e.l + "  " + e.t + "  (" + e.p + ")",
+        e.d ? "Derivation: " + e.d : "",
+        e.m ? "Definition: " + e.m : "",
+        e.k ? "KJV renderings: " + e.k : "",
+        e.n || ""
+      ].filter(Boolean).join("\n");
+      heavyBlock(strongSlot,
+        "Strong's " + (hebrew ? "Hebrew" : "Greek") +
+          " Dictionary (" + (hebrew ? "1894" : "1890") +
+          ") — " + num + ", full entry",
+        lines,
+        "Public domain dictionary, full entry — dated " +
+          "scholarship; context picks the sense in " +
+          "each verse. Background, not Scripture.",
+        "strongs");
+    }).catch(() => {});
+  });
   parseStrongsNumbers(strongs).forEach(num => {
     const hebrew = num[0] === "H";
     const n = Number(num.slice(1));
@@ -22731,7 +22788,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-trail-reciprocal-v243";
+const OFFLINE_CACHE = "radar-reference-completion-v251";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
@@ -22764,6 +22821,10 @@ function offlineFileList() {
     "data/jfb-6.js", "data/jfb-7.js", "data/jfb-8.js",
     "data/henry-ot.js", "data/henry-nt.js",
     "data/isbe.js", "data/heavy-context.js",
+    /* Strong's full entries v251 */
+    "data/strongs-h1.js", "data/strongs-h2.js",
+    "data/strongs-h3.js", "data/strongs-g1.js",
+    "data/strongs-g2.js",
     /* Kid stories v71 */
     "data/kid-stories.js"
   ];

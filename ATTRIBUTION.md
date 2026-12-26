@@ -102,28 +102,38 @@
   public domain; digitized text via CCEL / CrossWire SWORD module
   Easton. Smith's Bible Dictionary, edited by William Smith
   (1863; digitized text is the 1884 one-volume edition), public
-  domain; CrossWire SWORD module Smith. Entries are shortened,
-  pruned to headwords a reader can actually reach from a deep
-  dive (v80), and labeled in
-  the app with source and year. Dated scholarship — background,
-  not Scripture.
+  domain; CrossWire SWORD module Smith. Entries are shortened
+  and labeled in the app with source and year; full headword
+  sets restored v251 (Easton 3,960, Smith 4,561; was pruned
+  to reachable headwords v80). Dated scholarship —
+  background, not Scripture.
 - **Cross-references (v69):** Treasury of Scripture Knowledge
   (first published c. 1830, Samuel Bagster), public domain, via
   the OpenBible.info cross-reference set, licensed CC BY 4.0
-  (https://www.openbible.info/labs/cross-references/). Top six
-  references per verse shown; verse text resolved from the
+  (https://www.openbible.info/labs/cross-references/). Top ten
+  references per verse shown (deepened v251 from top six;
+  225,035 references across 29,321 verses); verse text resolved from the
   bundled BSB at runtime.
 
+- **Strong's full entries (v251):** Strong's Hebrew
+  Dictionary (1894) and Greek Dictionary (1890), public
+  domain, full entries keyed by number in Reference mode.
+  Hebrew digital edition: Open Scriptures Hebrew Bible
+  Project, HebrewStrong.xml, CC BY 4.0 — 8,513 of 8,513
+  reachable numbers. Greek XML edition by Ulrik Petersen
+  v1.4 (2007), public domain — 5,309 of 5,379 reachable
+  numbers; 70 STEPBible extended numbers (G6000s and kin)
+  have no Strong's entry and show honest absence.
 - **Reference lexicons (v70):** Gesenius' Hebrew Lexicon, Wilhelm
   Gesenius, English translation by Samuel Prideaux Tregelles
   (1847), public domain; short extracts via the Real Bible
-  Translation Project (realbible.tech), CC BY 4.0. 152
+  Translation Project (realbible.tech), CC BY 4.0. 185
   high-traffic extracts checked against BDB (1906), traced
   Plain sense, and cited verses in exact BSB, labeled
-  checked in the app (15 corrected in checking: homograph
+  checked in the app (26 corrected in checking: homograph
   leads trimmed or Hebrew reference numbering aligned to
-  the BSB; 9 wrong-core extracts pulled); the rest labeled
-  unchecked. Thayer's Greek-English Lexicon, Joseph
+  the BSB; 16 wrong-core extracts pulled across two
+  batches); the remaining 5,547 labeled unchecked. Thayer's Greek-English Lexicon, Joseph
   Henry Thayer (1889), public domain; Every Promise edition,
   CC0. Excerpts only, keyed by Strong's number.
 - **Commentary (v70):** Jamieson-Fausset-Brown, *Commentary

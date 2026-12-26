@@ -3538,3 +3538,38 @@ via OpenBible.info are CC BY 4.0. Full list in
 170bm. Still Trail landing v248 (Dec 25, 2026; Joshua, ~5:07 PM: "smoothed it out some"): Trail arrival scrolls instantly with steady highlight, flash/sheet/listen marks carry no padding reflow, async structure/lexicon re-renders preserve scroll, Kid story space reserved, traced-layer loading note rests in focus guard, Trail shell prefetched.
 170bn. Instant Trail return v249 (Dec 25, 2026; Joshua, ~5:13 PM: return to Trail hung a second, Verse popup closed out): only the navigation refreshes behind the cached shell, core assets cache-first with no background fetch storm, Back pill answers instantly on tap; Trail preserves the Verse popup across the road and reopens it instantly at the same milestone.
 170bo. Verse popup return v250 (Dec 25, 2026; Joshua, ~5:20 PM: Verse popup still closed on return at Genesis 1:1, milestone 1): popup=verse rides both URLs (Trail link and Back pill), Trail also saves popup state at tap time to session+local storage as fallback, milestone 0 treated as a true milestone, caches bumped both apps so phones pick up the new build.
+170bp. Reference completion batch 1 v251 (Dec 25, 2026;
+    Joshua, 9:09 PM: complete what is already there, staged
+    batches; Strong's full entries join the staged plan):
+    coverage recounted exact and corrected — Genesis 84.0%,
+    OT 79.0%, NT 78.9% of content words traced (stated
+    78.3/78.9 had drifted 0.2 points after alignment fixes).
+    Not-yet-traced shrunk by verification: 35 OT + 2 NT
+    clean noun/name entries added (Pharaoh, Elisha, male/
+    female, thing/things, places, labor, hell, conduct and
+    kin) and 12 forms completed on existing roots, each
+    checked against STEPBible alignment gloss dominance;
+    multi-root common verbs (one, like, go, went, made)
+    stay untraced, never guessed. Traced layer now 3,653
+    OT / 1,981 NT entries. Gesenius checking batch 2: next
+    40 highest-occurrence unchecked extracts checked
+    against BDB senses and traced meaning — 33 stand
+    checked (185 total), 11 corrected by homograph-lead
+    trim, 7 wrong-core pulled (H853 accusative marker
+    showing "Ploughshare" among them); 5,547 extracts
+    remain unchecked, labeled. Treasury deepened from top
+    six to top ten references per verse (225,035
+    references, 29,321 verses, OpenBible.info CC BY 4.0).
+    Easton (3,960) and Smith (4,561) full headword sets
+    restored, shortened and labeled. Strong's Exhaustive
+    Concordance full entries added in Reference mode
+    (Joshua, same evening): Hebrew Dictionary 1894 full
+    entries 8,513 of 8,513 reachable numbers (Open
+    Scriptures HebrewStrong.xml, CC BY 4.0), Greek
+    Dictionary 1890 full entries 5,309 of 5,379 (Ulrik
+    Petersen XML v1.4, public domain; 70 STEPBible
+    extended numbers have no Strong's entry — honest
+    absence). Lemma, transliteration, pronunciation,
+    derivation, definition, KJV renderings behind its
+    own seed pill, labeled dated scholarship. Download
+    All grows to 131 files, about 31 MB.
