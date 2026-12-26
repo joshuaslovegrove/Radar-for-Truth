@@ -135,13 +135,13 @@ Library live in the household version.
 2. Deeper: traced roots, name meanings, thread forward — done
    (Dec 23, 2026): 831 traced entries (489 roots, 342 names) under
    Genesis (that day's count; the Bible-wide traced layer now
-   stands at 4,308 OT and 2,218 NT entries, v260); with the Bible-wide traced layer (piece 3) measured
+   stands at 4,387 OT and 2,367 NT entries, v261); with the Bible-wide traced layer (piece 3) measured
    coverage is 84.1% of Genesis content words carrying a deep dive,
    the rest labeled not yet traced
 3. All 66 books + search + @ references — done (Dec 23, 2026):
    66 books / 1,189 chapters / 31,102 verses exact BSB, loaded book
    by book; traced layer Bible-wide (Hebrew roots OT, Greek roots NT,
-   name meanings) covering 79.6% of Old Testament and 80.1% of
+   name meanings) covering 79.6% of Old Testament and 80.3% of
    New Testament content words, the rest labeled not yet traced;
    word/phrase search
    with first mention starred, reference search, @ reference chips.
@@ -267,16 +267,20 @@ Library live in the household version.
 9. Lexicon senses v18 (Dec 24, 2026, Joshua's spec:
    BDB/Abbott-Smith semantic branches, distinct senses
    only as short bullets in a collapsible, Septuagint
-   links): 8,535 Hebrew + 5,352 Greek Strong's numbers,
-   Septuagint links on 2,967 Greek words (after the v80
-   prune: tappable on 2,952, text-only on 40 more (v255)), five lazy
-   shards (~1 MB total) caching once opened (now 13,542
-   of 13,892 lemma numbers after the v80 prune; 350 have
-   no senses entry and show a labeled absence row, v260)
+   links): 8,535 Hebrew + 5,352 Greek Strong's numbers
+   then (now 8,339 Hebrew + 5,203 Greek = 13,542 of
+   13,892 lemma numbers after the v80 prune; 350 have
+   no senses entry and show a labeled absence row, v260,
+   its reason named truly v261), Septuagint links
+   tappable on 2,952 Greek words, text-only on 9 more
+   (11 forms; 31 lone-aleph extraction truncations
+   suppressed v261), five lazy shards (~1 MB total)
+   caching once opened
 10. Starter expanded v19 (Dec 24, 2026, Joshua's spec:
     "Expand Hand-Traced Starter Layers Beyond Genesis to
     rest of bible where it is appropriate"): 105 hand-written
-    entries (45 Old Testament, 60 New Testament) on anchor
+    entries then (45 Old Testament, 60 New Testament; now
+    106 — 46 Old Testament, 60 New Testament) on anchor
     chapters (Exodus 3, Psalm 23, Psalm 119, Proverbs 3,
     Isaiah 53, John 1, John 3, Romans 8, 1 Corinthians 13,
     Hebrews 11, Revelation 21-22) and the hinge/doctrine
@@ -3380,7 +3384,7 @@ the per-book table below against the bundle,
 recomputes the bundle checksum published below,
 checks the Download All manifest (133 files, every
 one present on disk), counts the traced entries
-(3,956 OT / 2,120 NT), pins Kid story counts and
+(4,387 OT / 2,367 NT), pins Kid story counts and
 honesty labels (232 cards; 217 printed shortened/
 cleaned openings, 15 scan-damaged, 34 simplified
 titles), and checks every traced
@@ -3388,7 +3392,7 @@ entry's listed English form actually stands in the
 BSB verse the panel anchors it to — the first
 aligned mention where one is named (1,316 entries;
 the earlier English-form first verse is checked
-too), else the first mention (4,369 aligned). The
+too), else the first mention (5,047 aligned). The
 391 alignNone entries are reported as the caution
 class: no verse has form and lemma tagged together,
 certainty uncertain, panel alignment caution
@@ -3416,7 +3420,7 @@ Flag any summary adding interpretation, dropping
 the operative sense, or anchored where the form
 renders a different word without the panel saying
 so. The verse-text anchor check above now runs
-that last test across all 6,076 entries on every
+that last test across all 6,754 entries on every
 verify run; the sample keeps the gloss-and-verse
 reading human.
 
@@ -3749,6 +3753,29 @@ via OpenBible.info are CC BY 4.0. Full list in
     Partials audit: stale Gesenius/Thayer counts in
     ATTRIBUTION corrected. Download All 133 files,
     about 48 MB.
+170bx. Reference completion batch 8 v259 (Dec 25, 2026;
+    Joshua, 10:23 PM: next): Gesenius checking batch 9,
+    larger — next 160 highest-occurrence unchecked,
+    139 stand checked (714 total), 14 corrected trims,
+    7 wrong-core pulled (H2342 H3837 H2001 H1130
+    H5271 H6823 H7321); 4,987 remain unchecked,
+    labeled; next H8095. Not-yet residual manual
+    gates named, no silent lowering: M1 existing-root
+    completion, M2 BSB-side dominance/identity
+    (uncertain where minority split real, true share
+    stored), U1a corroborated hapax, U1b exact-gloss
+    hapax name (share 100 is 1/1 evidence), FORM-U1 —
+    81 new entries (59 OT / 22 NT) + 53 form patches;
+    traced layer 3,956 OT / 2,120 NT; coverage
+    Genesis 84.1%, OT 79.5%, NT 79.9%. Partials
+    audit: README Verify section counts corrected
+    (133 files, traced, align classes, 6,076
+    entries), starter-expanded 106, JFB full note
+    vs Henry excerpt wording, Download All about
+    48 MB comments, Gesenius corrected count
+    clarified (129 across batches, 109 standing
+    in corrected-label set). Download All 133
+    files, about 48 MB.
 170by. Reference completion batch 9 v260 (Dec 25, 2026;
     Joshua, 10:33 PM: next): Gesenius checking batch 10,
     larger — next 200 highest-occurrence unchecked,
@@ -3773,26 +3800,48 @@ via OpenBible.info are CC BY 4.0. Full list in
     2,822 Hebrew numbers without one), Thayer 18+70
     named, Henry/ISBE caps "about". Download All 133
     files, about 48 MB.
-170bx. Reference completion batch 8 v259 (Dec 25, 2026;
-    Joshua, 10:23 PM: next): Gesenius checking batch 9,
-    larger — next 160 highest-occurrence unchecked,
-    139 stand checked (714 total), 14 corrected trims,
-    7 wrong-core pulled (H2342 H3837 H2001 H1130
-    H5271 H6823 H7321); 4,987 remain unchecked,
-    labeled; next H8095. Not-yet residual manual
-    gates named, no silent lowering: M1 existing-root
-    completion, M2 BSB-side dominance/identity
-    (uncertain where minority split real, true share
-    stored), U1a corroborated hapax, U1b exact-gloss
-    hapax name (share 100 is 1/1 evidence), FORM-U1 —
-    81 new entries (59 OT / 22 NT) + 53 form patches;
-    traced layer 3,956 OT / 2,120 NT; coverage
-    Genesis 84.1%, OT 79.5%, NT 79.9%. Partials
-    audit: README Verify section counts corrected
-    (133 files, traced, align classes, 6,076
-    entries), starter-expanded 106, JFB full note
-    vs Henry excerpt wording, Download All about
-    48 MB comments, Gesenius corrected count
-    clarified (129 across batches, 109 standing
-    in corrected-label set). Download All 133
-    files, about 48 MB.
+170bz. Reference completion batch 10 v261 (Dec 25, 2026):
+    Gesenius checking batch 11, larger — next 240
+    highest-occurrence unchecked, 185 stand checked
+    (1,133 total), 44 corrected trims, 11 wrong-core
+    pulled (H8328 H2820 H6539 H7939 H8003 H5713
+    H7287 H7761 H7497 H8559 H3003); 4,547 remain
+    unchecked, labeled; next H4805. Not-yet
+    conservative subgate named, no silent lowering:
+    lc1 noun/verb hapax new entries (79 OT + 147 NT;
+    cots/mists/spice held — STEPBible extended
+    numbers with no senses entry), u2 verified
+    severity/tearing, clean FORM-U1 patches where
+    the target stands share >=70 and standard
+    (22 OT + 25 NT) plus trumpets — share 100 on
+    hapax entries is 1/1 evidence, labeled as such;
+    traced layer 4,387 OT / 2,367 NT; coverage
+    Genesis 84.1%, OT 79.6%, NT 80.3%.
+    Partials fixable set: Treasury unreachable
+    3 John 1:15 key merged into 3 John 1:14
+    (29,320 reachable keys, 225,035 references;
+    top-ten-by-votes named in the app), counts
+    drift corrected (Verify section, Thayer
+    5,292 articles covering 5,291 reachable
+    numbers, Septuagint and senses arithmetic,
+    starter 106, changelog order), senses absence
+    wording true for extended vs classic numbers,
+    Septuagint lone-aleph line suppressed
+    (text-only 9 words / 11 forms) and reverse
+    bridge cap labeled with More, Henry label per
+    entry (excerpt, opening about 1,200
+    characters, vs full section; section starting
+    at), ISBE See references followed in-app or
+    their absence named (cap and 3,992-headword
+    subset named), JFB absence row in its 11
+    chapters without a note, verify.mjs data-count
+    pins added so counts stop drifting. Reference
+    lemma upgrades ride the same v261 (Heavy only;
+    Kid/Guided unchanged): top-three books by
+    occurrence, translation-breakdown filter pills
+    on the STEPBible glosses (labeled as glosses,
+    never claimed as the BSB's word), and honest
+    limit labels — the lemma data carries no
+    morphology and no original word order, so no
+    badge or reverse-interlinear ribbon is guessed.
+    Download All 133 files, about 48 MB.

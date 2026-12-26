@@ -1,4 +1,4 @@
-/* Reference completion batch 9 v260: Gesenius 904 checked, traced 4,308/2,218, coverage 84.1/79.6/80.1, absence labeled at point of use. Download All 133 files, about 48 MB. */
+/* Reference completion batch 10 v261: Gesenius 1,133 checked, traced 4,387/2,367, coverage 84.1/79.6/80.3, partials fixable set landed. Download All 133 files, about 48 MB. */
 /* Deep-link landing v191. No new files; 126 stay. */
 /* Deep-link classroom v190. No new files; 126 stay. */
 /* Garden filters v189. No new files; 126 stay. */
@@ -721,7 +721,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v260";
+const CACHE = "radar-reference-completion-v261";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest

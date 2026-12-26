@@ -76,7 +76,10 @@
   for 13,542 of 13,892 lemma numbers (350 numbers have no
   senses entry and show honest absence);
   Septuagint links tap through on 2,952 Greek words, with
-  40 more carrying text-only links (2,992 linked in all;
+  9 more carrying text-only links (11 forms; 31 words
+  whose only text form was a lone aleph — an extraction
+  truncation, not a rendering — are suppressed v261, so
+  2,961 linked words show of 2,992 in the source data;
   multi-number TEI links restored v255).
 - **Root pictures:** curated by Strong's number from standard
   lexicography; shown only where the concrete root meaning is
@@ -114,7 +117,9 @@
   the OpenBible.info cross-reference set, licensed CC BY 4.0
   (https://www.openbible.info/labs/cross-references/). Top ten
   references per verse shown (deepened v251 from top six;
-  225,035 references across 29,321 verses); verse text resolved from the
+  225,035 references across 29,320 verses; the one
+  unreachable key, 3 John 1:15, merged into 3 John 1:14
+  v261); verse text resolved from the
   bundled BSB at runtime.
 
 - **Strong's full entries (v251):** Strong's Hebrew
@@ -129,20 +134,24 @@
 - **Reference lexicons (v70):** Gesenius' Hebrew Lexicon, Wilhelm
   Gesenius, English translation by Samuel Prideaux Tregelles
   (1847), public domain; short extracts via the Real Bible
-  Translation Project (realbible.tech), CC BY 4.0. 904
+  Translation Project (realbible.tech), CC BY 4.0. 1,133
   high-traffic extracts checked against BDB (1906), traced
   Plain sense, and cited verses in exact BSB, labeled
-  checked in the app (165 corrected across checking batches,
-  145 standing in the corrected-label set: homograph
+  checked in the app (209 corrected across checking batches,
+  189 standing in the corrected-label set: homograph
   leads trimmed or Hebrew reference numbering aligned to
-  the BSB; 50 wrong-core/borderline extracts pulled across
-  checking batches); the remaining 4,787 labeled unchecked.
-  5,691 extracts stand in all; Hebrew numbers without one
-  (2,822 of 8,513) show no Gesenius pill — the extracts are
+  the BSB; 61 wrong-core/borderline extracts pulled across
+  checking batches); the remaining 4,547 labeled unchecked.
+  5,680 extracts stand in all; Hebrew numbers without one
+  (2,833 of 8,513) show no Gesenius pill — the extracts are
   a subset, never claimed complete. Thayer's Greek-English Lexicon, Joseph
   Henry Thayer (1889), public domain; Every Promise edition,
   CC0. Full articles, no cap (v255), keyed by Strong's number:
-  5,292 entries stand; 13 entries restored v255 from a
+  5,292 articles stand, covering 5,291 reachable numbers
+  (one article is G2909, the base article for G2908,
+  itself not a lemma number; 5,291 + 18 covered under
+  base + 70 extended = 5,379 reachable); 13 entries
+  restored v255 from a
   print transcription, 9 more restored v256 verified
   against print plus G2909 under its true key; 18 classic
   numbers have no separate Thayer article (the form is
@@ -155,9 +164,12 @@
   domain; Matthew Henry, *Complete Commentary* (1706–1721),
   public domain. Digitized via CrossWire SWORD modules from
   CCEL texts. JFB shown as labeled full commentary notes (16,834,
-  cap removed v255); Henry shown as labeled commentary
-  excerpts (about 1,200 chars — full text would add about
-  31 MB, so the excerpt limit stands and is named),
+  cap removed v255; its 11 chapters without a note show
+  a labeled absence row, v261); Henry shown per entry
+  as a labeled commentary excerpt (opening about 1,200
+  chars — full text would add about 31 MB, so the
+  excerpt limit stands and is named) or, where the
+  section stands complete, a full section (v261),
   never Scripture. Henry's Concise Commentary was not used: the
   abridgement's public-domain status could not be verified.
 - **ISBE (v70):** *International Standard Bible Encyclopedia*,
@@ -165,7 +177,10 @@
   via CrossWire SWORD. Subset of headwords only (3,992
   dive/lemma-reachable headwords, openings about 600
   chars, reserve added v254; 10 empty source entries
-  excluded), labeled dated scholarship. The 1979–1995 revised
+  excluded), labeled dated scholarship; bare "See X"
+  cross-references are followed in the app when X
+  stands in this copy and named as absent when it
+  does not (v261). The 1979–1995 revised
   edition is copyrighted and was not used.
 - **Ancient context (v70):** Josephus in William Whiston's
   translation (1737) and Philo in Charles Duke Yonge's
