@@ -758,6 +758,17 @@ check("Reference completion batch 26",
   "7,080 checked, zero unchecked, 1,433 without; " +
   "0 matched remain, 181 rejected, 1,252 no match)");
 
+/* Batch 27 v287: Gesenius no-match tier 1. */
+check("Reference completion batch 27",
+  readme.includes("187ck. Reference completion batch 27 v287") &&
+  appJs.includes("Gesenius no-match tier 1") &&
+  readme.includes("25 rejected") &&
+  readme.includes("1,108 remain"),
+  "Gesenius no-match tier 1 (119 new, " +
+  "7,199 checked, zero unchecked, 1,314 without; " +
+  "181 matched rejected, 25 tier-1 rejected, " +
+  "1,108 no-match tiers remain)");
+
 section("Current-state checks — data counts " +
   "recomputed from shards", "current-state");
 /* Data-count pins (v261): the partial counts the
@@ -910,13 +921,13 @@ const gesChecked = setFromApp("GESENIUS_CHECKED");
 const gesCorrected = setFromApp("GESENIUS_CORRECTED");
 const ges1857 = setFromApp("GESENIUS_1857");
 check("Gesenius extracts and checking",
-  geseniusRawKeys.length === 7080 &&
-    new Set(geseniusRawKeys).size === 7080 &&
-    Object.keys(gesenius).length === 7080 &&
-    8513 - Object.keys(gesenius).length === 1433 &&
+  geseniusRawKeys.length === 7199 &&
+    new Set(geseniusRawKeys).size === 7199 &&
+    Object.keys(gesenius).length === 7199 &&
+    8513 - Object.keys(gesenius).length === 1314 &&
     Object.keys(gesenius).every(n => strongsH[n]) &&
-    gesChecked.size === 7080 &&
-    ges1857.size === 1828 &&
+    gesChecked.size === 7199 &&
+    ges1857.size === 1947 &&
     gesChecked.size - ges1857.size === 5252 &&
     [...ges1857].every(n => gesChecked.has(n) &&
       gesenius[n]) &&
@@ -924,9 +935,9 @@ check("Gesenius extracts and checking",
     [...gesChecked].every(n => gesenius[n]) &&
     [...gesCorrected].every(n => gesChecked.has(n)) &&
     Object.keys(gesenius).length - gesChecked.size === 0,
-  "7,080 extracts = 7,080 covered numbers, one per " +
-  "number, 1,433 without; 5,252 from Tregelles " +
-  "1847 + 1,828 from Tregelles 1857; " +
+  "7,199 extracts = 7,199 covered numbers, one per " +
+  "number, 1,314 without; 5,252 from Tregelles " +
+  "1847 + 1,947 from Tregelles 1857; " +
   gesChecked.size + " checked (" +
   gesCorrected.size + " corrected), " +
   (Object.keys(gesenius).length - gesChecked.size) +
@@ -1049,7 +1060,7 @@ const offlineCache = (appJs.match(
 const swCache = (swJs.match(
   /const CACHE = "([^"]+)"/) || [])[1];
 check("v277 Gesenius edition labels",
-  ges1857.size === 1828 &&
+  ges1857.size === 1947 &&
   gesChecked.size - ges1857.size === 5252 &&
   appJs.includes("GESENIUS_1857") &&
   appJs.includes("Tregelles 1857 text") &&
@@ -1059,11 +1070,11 @@ check("v277 Gesenius edition labels",
     '"Gesenius Hebrew Lexicon (1847) — " + num') &&
   !appJs.includes("no Gesenius piece for H2617") &&
   idxHtml.includes("5,252 short") &&
-  idxHtml.includes("1,828 extracts from the 1857 text") &&
-  idxHtml.includes("940 of the 7,080") &&
-  idxHtml.includes("Radar for Truth — v286") &&
+  idxHtml.includes("1,947 extracts from the 1857 text") &&
+  idxHtml.includes("940 of the 7,199") &&
+  idxHtml.includes("Radar for Truth — v287") &&
   attribution.includes("5,252 short") &&
-  attribution.includes("1,828 extracts are from the 1857 text") &&
+  attribution.includes("1,947 extracts are from the 1857 text") &&
   attribution.includes("gives 2,009 matched candidates") &&
   attribution.includes("no commit was pinned") &&
   !attribution.includes("folded-unique to 2,014") &&
@@ -1073,11 +1084,11 @@ check("v277 Gesenius edition labels",
   readme.includes("2026-12-26T05:05:05Z") &&
   readme.includes(
     "2ac3af1de52d4e68261cba91d85c320b7eadc6560e830d99e591767b8ff5ca96") &&
-  offlineCache === "radar-reference-completion-v286" &&
+  offlineCache === "radar-reference-completion-v287" &&
   swCache === offlineCache,
-  "5,252 extracts labeled 1847, 1,828 labeled 1857 " +
+  "5,252 extracts labeled 1847, 1,947 labeled 1857 " +
   "with dataset exact-substring basis; Sources " +
-  "940 corrected; cache v286 aligned app/sw");
+  "940 corrected; cache v287 aligned app/sw");
 
 /* v278/v279/v280: 1847 not-collated parallel note +
    absence-claim scan. Example copy asserting an

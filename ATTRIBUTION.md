@@ -171,7 +171,7 @@
   print here — parallel to the 1857 dataset limit
   below; neither side was checked against a
   printed page in this app);
-  1,828 extracts are from the 1857 text via the
+  1,947 extracts are from the 1857 text via the
   gesenius-hebrew-dictionary dataset named below.
   Each Root pill and caution names its edition.
   Every standing extract checked against BDB (1906) senses,
@@ -232,18 +232,24 @@
   candidates by occurrence (all occ 1, H4922 to
   H8654) checked the same way — 296 stand, 33
   rejected (fragment, cross-reference only, wrong
-  homograph). 7,080 extracts stand in all, every
-  one checked; Hebrew numbers without one (1,433
-  of 8,513) show no Gesenius pill — of those, 0
-  matched candidates remain, 181
-  were rejected across batches 1-6, and 1,252 had
-  no headword match; the extracts are a subset,
-  never claimed complete. No-match route measured
-  Dec 26, 2026: tier 1 encoding/variant/final-letter
-  candidates 144, tier 2 vowel-insensitive unique
-  358, tiers 3-5 higher-risk 221, remaining 529
-  with no staged headword candidate — candidates
-  for checking, not guaranteed extracts. Thayer's Greek-English Lexicon, Joseph
+  homograph). No-match route measured Dec 26, 2026:
+  tier 1 encoding/variant/final-letter candidates
+  144, tier 2 vowel-insensitive unique 358, tiers
+  3-5 higher-risk 221, remaining 529 with no staged
+  headword candidate — candidates for checking, not
+  guaranteed extracts. No-match tier 1 (v287): 144
+  encoding/variant candidates (3,032 occurrences)
+  checked the same way — 119 stand, 25 rejected
+  (H1419 H433 H130 H8018 H359 H3204 H469 H6410 H204 H2367 H7958 H8447 H3659 H5646 H5752 H6825 H1192 H5817 H6176 H7631 H8195 H8240 H2661 H3501 H5814 —
+  cross-reference only, wrong homograph, fragment;
+  cross-references not followed). 7,199 extracts
+  stand in all, every one checked; Hebrew numbers
+  without one (1,314 of 8,513) show no Gesenius
+  pill — of those, 181 were rejected across matched
+  batches 1-6, 25 rejected in tier 1, and 1,108
+  remain in the no-match tiers (tier 2: 358; tiers
+  3-5: 221; no staged candidate: 529); the extracts
+  are a subset, never claimed complete. Thayer's Greek-English Lexicon, Joseph
   Henry Thayer (1889), public domain; Every Promise edition,
   CC0. Full articles, no cap (v255), keyed by Strong's number:
   5,292 articles stand, covering 5,291 reachable numbers

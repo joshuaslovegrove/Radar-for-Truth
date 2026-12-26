@@ -4462,3 +4462,33 @@ via OpenBible.info are CC BY 4.0. Full list in
     candidates for checking, not guaranteed extracts.
     Partials audit: every headline count recounts exact
     from the shards. Download All 199 files, about 61 MB.
+
+187ck. Reference completion batch 27 v287 (Dec 26, 2026;
+    Joshua: next): Gesenius no-match tier 1 —
+    144 encoding/variant candidates (3,032
+    occurrences; qamats-qatan, dagesh/shin-sin,
+    Strong's-named variants, final-letter swaps,
+    sheva/hataf/maqef) from the
+    gesenius-hebrew-dictionary dataset (Tregelles
+    1857 text) checked against BDB senses, Strong's
+    definition, and lemma glosses; 119 stand checked
+    (7,199 total, zero unchecked; extracts exact
+    substrings of dataset articles as fetched
+    Dec 26, 2026 from the repo's main branch, no
+    commit pinned — the substring claim is against
+    the articles as fetched that day; homograph
+    sections trimmed to the matching sense),
+    25 rejected (H1419 H433 H130 H8018 H359 H3204 H469 H6410 H204 H2367 H7958 H8447 H3659 H5646 H5752 H6825 H1192 H5817 H6176 H7631 H8195 H8240 H2661 H3501 H5814 —
+    cross-reference only, wrong homograph, fragment;
+    cross-references not followed).
+    Edition labeled per entry: 5,252 from Tregelles
+    1847, 1,947 from Tregelles 1857. 1,314 of 8,513
+    Hebrew numbers still have no extract — subset,
+    never claimed complete. Of those, 181 were
+    rejected across matched batches 1-6, 25 rejected
+    in tier 1, and 1,108 remain in the no-match
+    tiers (tier 2 vowel-insensitive 358, tiers 3-5
+    higher-risk 221, remaining 529 with no staged
+    headword candidate). Partials audit: every
+    headline count recounts exact from the shards.
+    Download All 199 files, about 61 MB.

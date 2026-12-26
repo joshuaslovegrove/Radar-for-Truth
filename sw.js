@@ -1,3 +1,4 @@
+/* v287 Gesenius no-match tier 1: 119 new checked extracts, 7,199 total, zero unchecked; 1,314 numbers still without. Download All 199 files, about 61 MB. */
 /* v286 Gesenius missing-extracts batch 6: 296 new checked extracts, 7,080 total, zero unchecked; 1,433 numbers still without, 0 matched remain. Download All 199 files, about 61 MB. */
 /* v285 Gesenius missing-extracts batch 5: 317 new checked extracts, 6,784 total, zero unchecked; 1,729 numbers still without. Download All 199 files, about 61 MB. */
 /* v284 Gesenius missing-extracts batch 4: 370 new checked extracts, 6,467 total, zero unchecked; 2,046 numbers still without. Download All 199 files, about 61 MB. */
@@ -741,7 +742,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v286";
+const CACHE = "radar-reference-completion-v287";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
