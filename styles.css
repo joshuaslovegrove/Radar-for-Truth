@@ -5550,3 +5550,57 @@ html[data-easy="on"] .overview-pill{min-height:64px}
 html[data-easy="on"] .learn-more-pill{
   min-height:60px;padding:10px 20px;font-size:.95em;
 }
+
+/* Journal process v315: steps, pills, points;
+   Save visible in keyboard range. */
+.journal-head-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.journal-head-row h2{margin:0}
+.journal-head-row .journal-today-label{margin:0}
+.journal-privacy-row{margin:6px 0 2px}
+.journal-step-label{
+  font-weight:bold;color:var(--muted);margin:16px 0 8px;
+  letter-spacing:.02em;
+}
+.journal-mode-pills{display:flex;gap:10px}
+.journal-mode-pills .segment{
+  flex:1 1 0;min-height:56px;border-radius:999px;
+  border:2px solid var(--control-border);
+  background:var(--chip);color:var(--text);
+}
+.journal-mode-pills .segment.selected{
+  background:var(--accent);color:var(--accent-text);
+  border-color:var(--accent);
+}
+.journal-canvas textarea{min-height:120px;margin:4px 0 2px}
+.journal-add-row{
+  display:flex;gap:10px;flex-wrap:nowrap;overflow-x:auto;
+  padding:2px 2px 8px;scrollbar-width:thin;
+}
+.journal-add-row .btn{
+  flex:0 0 auto;min-height:52px;border-radius:999px;
+  padding-inline:18px;font-weight:bold;white-space:nowrap;
+}
+.journal-voice-status:empty{display:none}
+.journal-save-dock{
+  position:sticky;z-index:30;
+  bottom:calc(var(--tabbar-h) + env(safe-area-inset-bottom,0px) + var(--kb-inset) + 10px);
+  display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;
+  background:var(--surface);border-top:1px solid var(--border);
+  padding:10px 2px;margin-top:8px;
+}
+.journal-save-label{margin:0}
+.journal-save-dock .note-save-btn{
+  flex:1 1 180px;min-height:56px;border-radius:999px;
+  font-size:1.05em;margin-left:auto;
+}
+.journal-save-status{flex:1 1 100%;margin:0}
+.journal-save-status:empty{display:none}
+.journal-past-label{margin:20px 4px 4px}
+#view-journal .journal-guide-pill{
+  position:static;margin:18px auto 10px;
+}
+#view-journal .journal-guide-pill::before{display:none}
+html[data-easy="on"] .journal-mode-pills .segment{min-height:64px}
+html[data-easy="on"] .journal-add-row .btn{min-height:64px}
+html[data-easy="on"] .journal-save-dock .note-save-btn{min-height:64px}
+@media print{.journal-save-dock{position:static}}

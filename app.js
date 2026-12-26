@@ -1,3 +1,4 @@
+/* Journal process v315 (Joshua screenshot Dec 26, 2026 ~3:07 AM: cluttered, Save hidden): Journal reorganized as natural steps — 1 Choose (Note/Check-in separate pills), 2 Write (prompt, starters, note box), 3 Add (@verse, + Current Verse, Speak one pill row), 4 Save (sticky dock in keyboard range, always visible). Journal Guide pill stands in flow at the end, never covering Save. Past entries below. Cache v315. */
 /* Learn more popup v314 (Joshua screenshot Dec 26, 2026 ~3:05 AM: Learn more should be popup): every Learn more / honesty fold — Journal privacy, Settings backup and offline, Doctrine lens, Guide answers, Speak privacy — is a pill opening a centered points popup in place; no inline fold lengthens the page underneath. One nested level max: inside a nested popup the leaf points swap the top popup and Close reopens it exact. Close returns exact to the pill. Cache v314. */
 /* Actual Guide button v313 (Joshua Dec 26, 2026 ~3:03 AM: actual guide button doesn't work right): top Guide opens full Guide direct again; tab Guide pills keep popup in place; Settings Guide seed popup. Cache v313. */
 /* Guide chase fix v312 (Joshua screenshot Dec 26, 2026 ~2:58 AM: Guide sent me here, full Guide): v311 popup code was right, phone still ran old build. Cause: one-reload-per-session guard stranded later updates in a long session; core files cache-first despite network-first list. Fix: reload guard is time-boxed, core files stale-while-revalidate in sw.js, Adventure label 66 books 484 milestones. Cache v312. */
@@ -26648,7 +26649,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v314";
+const OFFLINE_CACHE = "radar-reference-completion-v315";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

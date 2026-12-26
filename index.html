@@ -121,7 +121,7 @@ if(q.get('mode')==='kid')document.body.classList.add('trail-focus');}}catch(e){}
         <button id="settingsListenSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Listen</strong><span id="settingsListenStatus">Normal speed</span></button>
         <button id="settingsBackupSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Backup</strong><span id="settingsBackupStatus">Never backed up</span></button>
         <button id="settingsOfflineSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Offline</strong><span id="settingsOfflineStatus">Offline: checking…</span></button>
-        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v314 · licenses</span></button>
+        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v315 · licenses</span></button>
         <button id="howtoBtn" class="settings-seed-pill settings-guide-seed" type="button"
           data-guide-context="settings" aria-haspopup="dialog"
           aria-expanded="false" aria-controls="seedPopup"
@@ -275,7 +275,7 @@ if(q.get('mode')==='kid')document.body.classList.add('trail-focus');}}catch(e){}
       </div>
       <div id="settingsSourcesBody" class="settings-popup-body hidden">
         <p class="study-popup-intro">Where every word and source comes from.</p>
-        <p class="aa-version">Radar for Truth — v314</p>
+        <p class="aa-version">Radar for Truth — v315</p>
         <div class="study-popup-choices">
           <button id="bsbCountsChoice" class="study-popup-choice"
             type="button" aria-haspopup="dialog"
@@ -1175,12 +1175,10 @@ if(q.get('mode')==='kid')document.body.classList.add('trail-focus');}}catch(e){}
 
   <section id="view-journal" class="view hidden" hidden aria-hidden="true" inert>
     <div class="card journal-canvas">
-      <h2>Journal</h2>
-      <!-- Journal top tightened v212 (Joshua, Dec 25
-           2026, ~12:27 PM screenshot): privacy and
-           backup stand on one quiet line; the full
-           shared-device, Speak, and backup truth folds
-           behind a small Learn more pill. -->
+      <div class="journal-head-row">
+        <h2>Journal</h2>
+        <p id="journalTodayLabel" class="journal-today-label"></p>
+      </div>
       <div class="journal-privacy-row">
         <p class="note journal-privacy-line">Saved on this device
           · no lock or PIN · <span id="journalLastBackup">Never
@@ -1198,19 +1196,15 @@ if(q.get('mode')==='kid')document.body.classList.add('trail-focus');}}catch(e){}
             like the journal itself.</p>
         </details>
       </div>
-      <p id="journalTodayLabel" class="journal-today-label"></p>
-      <div id="journalPrompt" class="journal-prompt hidden">
-        <span id="journalPromptText"></span>
-        <button id="journalPromptDismiss" class="whisper-dismiss" type="button"
-          aria-label="Dismiss today's journal prompt">✕</button>
-      </div>
-      <!-- Kid treasure v99: Draw or tell — an optional
-           Kid journal prompt. Draw on paper and write
-           what you drew, or tell the story back with
-           Speak note where the browser offers it; it
-           saves like any other journal entry. -->
-      <div id="kidDrawTell" class="kid-draw-tell hidden"></div>
-      <div class="segmented" role="group" aria-label="Writing mode: note or check-in">
+      <!-- Journal process v315 (Joshua screenshot
+           Dec 26, 2026, ~3:07 AM: cluttered, Save
+           hidden): steps in natural order —
+           1 Choose, 2 Write, 3 Add, 4 Save.
+           Save dock sticks in keyboard range;
+           Journal Guide pill stands in flow at
+           the end, never covering Save. -->
+      <p class="journal-step-label">1 · Choose</p>
+      <div class="journal-mode-pills" role="group" aria-label="Writing mode: note or check-in">
         <button id="journalModeNote" class="btn segment selected" type="button"
           aria-pressed="true">✓ Note</button>
         <button id="journalModeCheckin" class="btn segment" type="button"
@@ -1219,10 +1213,13 @@ if(q.get('mode')==='kid')document.body.classList.add('trail-focus');}}catch(e){}
       <div id="checkinIntro" class="hidden">
         <ol id="checkinLines" class="checkin-lines"></ol>
       </div>
-      <!-- Journal top tightened v212: the reading /
-           @verse instruction folds behind a ? beside
-           Today's note instead of standing three lines
-           tall on every visit. -->
+      <p class="journal-step-label">2 · Write</p>
+      <div id="journalPrompt" class="journal-prompt hidden">
+        <span id="journalPromptText"></span>
+        <button id="journalPromptDismiss" class="whisper-dismiss" type="button"
+          aria-label="Dismiss today's journal prompt">✕</button>
+      </div>
+      <div id="kidDrawTell" class="kid-draw-tell hidden"></div>
       <div class="journal-note-head">
         <label id="journalTextLabel" for="journalText"><strong>Today's note</strong></label>
         <button id="journalRefHelp" class="journal-ref-help"
@@ -1231,36 +1228,28 @@ if(q.get('mode')==='kid')document.body.classList.add('trail-focus');}}catch(e){}
           aria-label="How verse references work in today's note">?</button>
         <p id="journalRef" class="note journal-ref-note hidden"></p>
       </div>
-      <!-- Sentence starters v141: Note mode only;
-           check-in rests them. -->
       <div id="journalStarters" class="sentence-starters"></div>
-      <textarea id="journalText" rows="6" placeholder="What did you notice? What will you dig into? Saved on this device only."></textarea>
-      <div class="journal-save-row note-footer">
-        <div class="note-footer-left">
-          <button id="journalRefInsert" class="btn ref-insert-btn" type="button"
-            aria-label="Insert reference to where you are reading">@verse</button>
-          <button id="journalCurrentVerse" class="btn current-verse-btn" type="button"
-            aria-label="Insert the current verse">+ Current Verse</button>
-          <button id="journalVoice" class="btn note-voice-btn hidden" type="button"
-            aria-pressed="false" aria-label="Speak your journal note">🎙 Speak</button>
-        </div>
+      <textarea id="journalText" rows="4" placeholder="What did you notice? What will you dig into? Saved on this device only."></textarea>
+      <p class="journal-step-label">3 · Add</p>
+      <div class="journal-add-row">
+        <button id="journalRefInsert" class="btn ref-insert-btn" type="button"
+          aria-label="Insert reference to where you are reading">@verse</button>
+        <button id="journalCurrentVerse" class="btn current-verse-btn" type="button"
+          aria-label="Insert the current verse">+ Current Verse</button>
+        <button id="journalVoice" class="btn note-voice-btn hidden" type="button"
+          aria-pressed="false" aria-label="Speak your journal note">🎙 Speak</button>
+      </div>
+      <p id="journalVoiceStatus" class="note journal-voice-status" role="status"></p>
+      <div class="journal-save-dock">
+        <p class="journal-step-label journal-save-label">4 · Save</p>
         <button id="journalSave" class="btn primary note-save-btn" type="button"
           aria-label="Save entry">Save</button>
+        <p id="journalStatus" class="note journal-save-status" role="status"></p>
       </div>
-      <p id="journalVoiceStatus" class="note" role="status"></p>
-      <p id="journalStatus" class="note" role="status"></p>
-      <!-- Zero dead ends v63: shown only after a check-in
-           saved on a visit that came from Follow the
-           Doctrine, right below the saved confirmation. -->
       <button id="checkinReturnLink" class="btn help-link hidden"
         type="button">← Return to Follow the Doctrine</button>
     </div>
-    <!-- Journal day seeds + pinned filters v210
-         (Joshua, Dec 25 2026, ~12:22 PM): this filter
-         row pins sticky under the header while entries
-         scroll; entries group by day below — Today
-         open, older days folded seed pills with
-         counts, tap breaks a day open in place. -->
+    <p class="journal-step-label journal-past-label">Past entries</p>
     <div class="journal-filter">
       <label class="sr-only" for="journalFilter">Filter past entries</label>
       <div class="journal-filter-row">
@@ -1274,12 +1263,9 @@ if(q.get('mode')==='kid')document.body.classList.add('trail-focus');}}catch(e){}
         role="group" aria-label="Quick journal filters"></div>
       <p id="journalFilterStatus" class="note" role="status"></p>
     </div>
-    <!-- Gentle engagement v84: one quiet recall card
-         above past entries, only for an entry 7+ days
-         old; dismissible for the session. -->
     <div id="journalRecall" class="journal-recall hidden"></div>
     <div id="journalList"></div>
-    <button class="btn help-link guide-tab-pill" type="button" data-help-link data-guide-context="journal" aria-haspopup="dialog" aria-expanded="false" aria-controls="seedPopup">Guide — how the Journal works</button>
+    <button class="btn help-link guide-tab-pill journal-guide-pill" type="button" data-help-link data-guide-context="journal" aria-haspopup="dialog" aria-expanded="false" aria-controls="seedPopup">Guide — how the Journal works</button>
   </section>
 
   <section id="view-howto" class="view hidden" hidden aria-hidden="true" inert>

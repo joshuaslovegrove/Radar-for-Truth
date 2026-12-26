@@ -5200,3 +5200,21 @@ via OpenBible.info are CC BY 4.0. Full list in
       exact to the pill
     Download All unchanged, 217 files, about
     92 MB. Cache v314.
+
+215ck. Journal process v315
+    (Dec 26, 2026; Joshua screenshot ~3:07 AM:
+    cluttered, Save hidden).
+    Points:
+    - Steps in natural order:
+      1 Choose, 2 Write, 3 Add, 4 Save
+    - Note / Check-in separate pills
+    - Prompt, starters, note box together
+    - @verse, + Current Verse, Speak:
+      one pill row
+    - Save dock sticky in keyboard range,
+      always visible while writing
+    - Journal Guide pill in flow at the end,
+      never covering Save
+    - Past entries below, filter pills kept
+    Download All unchanged, 217 files, about
+    92 MB. Cache v315.
