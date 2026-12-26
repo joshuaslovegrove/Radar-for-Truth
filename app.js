@@ -1,3 +1,16 @@
+/* Reference completion batch 2 v253 (Dec 25, 2026;
+   Joshua, 9:27 PM: next): JFB excerpts cap 220->400,
+   Henry 300->600, Thayer 300->600, ISBE openings
+   320->600 and 1,521->2,405 headwords (884 reachable
+   added), all regenerated from public-domain/CC0
+   sources, prefix-verified. Gesenius batch 3: next 40
+   checked — 19 stand, 16 corrected, 5 pulled
+   (H6240 H6030 H702 H2388 H2421); 220 checked total,
+   5,507 unchecked labeled. Not-yet clean batch:
+   30 OT + 7 NT entries, 3 forms completed; traced
+   3,684 OT / 1,991 NT. Coverage Genesis 83.8%,
+   OT 79.0%, NT 79.0%. Download All 131 files,
+   about 34 MB. */
 /* Smooth Trail switch v247 (Joshua, Dec 25 2026,
    ~4:51 PM: "Back to Trail should have float.
    So they don't have to scroll all the way up
@@ -16164,12 +16177,12 @@ const PANEL_EXPLAINERS = {
       "empty space is honesty, not a failure. " +
       "Most untraced words are names, places, or " +
       "everyday connector words. About 78 in 100 " +
-      "content words are traced so far (78.8% Old " + +
-      "Testament, 78.9% New Testament), and the " +
+      "content words are traced so far (79.0% Old " + +
+      "Testament, 79.0% New Testament), and the " +
       "traced set grows by verification, not by " +
       "filling blanks.",
     heavy: "Not yet traced, by the counting rule: " +
-      "78.8% of Old Testament and 78.9% of New " + +
+      "79.0% of Old Testament and 79.0% of New " + +
       "Testament content words carry a " +
       "verified root (parts of compound words " +
       "counted, small connector words left out). Most untraced words " +
@@ -17039,8 +17052,8 @@ function heavyBlock(slot, label, text, note, key) {
    numbering aligned to BSB in checking. Any
    H-number not listed keeps the unchecked
    label exactly. */
-const GESENIUS_CHECKED = new Set(("H1 H85 H87 H120 H127 H136 H157 H168 H216 H226 H251 H259 H310 H376 H398 H408 H430 H505 H517 H518 H530 H539 H559 H582 H589 H776 H779 H784 H859 H875 H894 H935 H1004 H1058 H1060 H1062 H1144 H1254 H1285 H1293 H1320 H1323 H1353 H1471 H1571 H1588 H1732 H1818 H1823 H1870 H1904 H1931 H1961 H1980 H2009 H2022 H2063 H2077 H2088 H2142 H2233 H2332 H2403 H2416 H2472 H2580 H2585 H2822 H2896 H3027 H3045 H3063 H3068 H3117 H3130 H3205 H3220 H3290 H3318 H3327 H3372 H3389 H3427 H3519 H3532 H3541 H3588 H3605 H3651 H3701 H3808 H3820 H3899 H3915 H3947 H3967 H3999 H4100 H4135 H4191 H4196 H4325 H4397 H4428 H4438 H4480 H4503 H4643 H4672 H4714 H4872 H5030 H5088 H5104 H5175 H5307 H5315 H5375 H5397 H5414 H5467 H5551 H5650 H5674 H5704 H5750 H5769 H5828 H5869 H5892 H5927 H5930 H5971 H5973 H5975 H6083 H6086 H6106 H6213 H6215 H6327 H6440 H6529 H6547 H6629 H6662 H6663 H6680 H6754 H6942 H6944 H6963 H6965 H7014 H7121 H7198 H7200 H7218 H7225 H7227 H7259 H7307 H7354 H7451 H7458 H7621 H7626 H7650 H7725 H7760 H7971 H8034 H8064 H8085 H8104 H8141 H8147 H8193 H8198 H8283 H8297 H8352 H8392 H8451 H8478").split(" "));
-const GESENIUS_CORRECTED = new Set(("H85 H505 H517 H518 H875 H1254 H1293 H1931 H3290 H3372 H3389 H3588 H3701 H3899 H4872 H5104 H5307 H5375 H5704 H5828 H5975 H7014 H7218 H8283 H8352 H8478").split(" "));
+const GESENIUS_CHECKED = new Set(("H1 H85 H87 H113 H120 H127 H136 H157 H168 H176 H216 H226 H251 H259 H310 H341 H376 H398 H408 H430 H505 H517 H518 H530 H539 H559 H582 H589 H595 H776 H779 H784 H859 H875 H894 H935 H996 H1004 H1058 H1060 H1062 H1129 H1144 H1254 H1285 H1293 H1320 H1323 H1353 H1471 H1571 H1588 H1732 H1768 H1818 H1823 H1870 H1904 H1931 H1961 H1980 H2005 H2009 H2022 H2063 H2077 H2088 H2091 H2142 H2233 H2320 H2332 H2403 H2416 H2472 H2568 H2580 H2585 H2719 H2822 H2896 H3027 H3045 H3063 H3068 H3117 H3130 H3205 H3220 H3290 H3318 H3327 H3372 H3381 H3389 H3427 H3519 H3532 H3541 H3588 H3605 H3627 H3651 H3701 H3808 H3820 H3899 H3915 H3947 H3966 H3967 H3999 H4100 H4135 H4191 H4196 H4310 H4325 H4397 H4421 H4427 H4428 H4438 H4480 H4503 H4643 H4672 H4714 H4725 H4872 H4940 H4941 H4994 H5030 H5046 H5088 H5104 H5175 H5307 H5315 H5375 H5397 H5414 H5439 H5467 H5493 H5551 H5647 H5650 H5674 H5704 H5750 H5769 H5828 H5869 H5892 H5927 H5930 H5971 H5973 H5975 H6083 H6086 H6106 H6213 H6215 H6256 H6327 H6440 H6485 H6529 H6547 H6629 H6662 H6663 H6680 H6754 H6942 H6944 H6963 H6965 H7014 H7121 H7198 H7200 H7218 H7225 H7227 H7259 H7307 H7354 H7451 H7458 H7621 H7626 H7650 H7651 H7704 H7725 H7760 H7969 H7971 H8010 H8034 H8064 H8085 H8104 H8141 H8147 H8179 H8193 H8198 H8269 H8283 H8297 H8352 H8392 H8432 H8451 H8478").split(" "));
+const GESENIUS_CORRECTED = new Set(("H85 H176 H505 H517 H518 H875 H996 H1254 H1293 H1931 H2005 H2568 H2719 H3290 H3372 H3389 H3588 H3701 H3899 H3966 H4421 H4872 H5104 H5307 H5375 H5647 H5704 H5828 H5975 H6256 H7014 H7218 H7651 H7704 H7969 H8010 H8179 H8269 H8283 H8352 H8432 H8478").split(" "));
 function appendHeavyLexicon(drawer, label, forms, strongs, origin) {
   if (diveMode !== "heavy") return;
   const slot = document.createElement("div");
@@ -22801,7 +22814,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v252";
+const OFFLINE_CACHE = "radar-reference-completion-v253";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

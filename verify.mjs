@@ -41,8 +41,8 @@ const files = readdirSync(booksDir)
 
 const EXPECTED = {
   books: 66, chapters: 1189, verses: 31102,
-  downloadAll: 131, tracedOT: 3654, tracedNT: 1984,
-  alignedFirst: 3936, firstAlign: 1307, alignNone: 395,
+  downloadAll: 131, tracedOT: 3684, tracedNT: 1991,
+  alignedFirst: 3972, firstAlign: 1308, alignNone: 395,
   caseVariantAnchors: 13,
   kidStories: 232, kidPrinted: 217, kidDamaged: 15,
   kidSimplified: 34,
@@ -437,7 +437,7 @@ check("Smooth Trail switch",
   idxHtml.includes("trail-focus") && idxHtml.includes("from") &&
   appJs.includes("paintDeepLinkNote(); /* v247") &&
   appJs.includes("onTrailVisit") &&
-  swJs.includes("radar-reference-completion-v252") &&
+  swJs.includes("radar-reference-completion-v253") &&
   swJs.includes("e.waitUntil(refresh") &&
   stylesCss.includes("scrollbar-gutter:stable") &&
   stylesCss.includes("body.trail-focus .deep-link-hint{min-height:132px}") &&
@@ -451,7 +451,7 @@ check("Still Trail landing",
   stylesCss.includes(".verse.flash.steady{animation:none}") &&
   !stylesCss.includes(".verse.flash{background:var(--highlight); border-radius:8px; padding") &&
   idxHtml.includes("Adventure-Bible-Trail-/") &&
-  swJs.includes("radar-reference-completion-v252"));
+  swJs.includes("radar-reference-completion-v253"));
 
 /* v249: instant Trail return — no fetch storm, tap feedback. */
 check("Instant Trail return",
@@ -459,22 +459,30 @@ check("Instant Trail return",
   !swJs.includes("isNetworkFirst(url) ||") &&
   appJs.includes("Returning to Trail…") &&
   appJs.includes("returnWired") &&
-  swJs.includes("radar-reference-completion-v252"));
+  swJs.includes("radar-reference-completion-v253"));
 
 /* v250: Verse popup rides the return URL. */
 check("Verse popup return road",
   appJs.includes('out.popup = "verse"') &&
   appJs.includes('"&popup=" + trailReturn.popup') &&
-  swJs.includes("radar-reference-completion-v252"),
+  swJs.includes("radar-reference-completion-v253"),
   "popup=verse survives Trail->Radar->Trail; " +
   "Back pill returns ?milestone=N&popup=verse");
 
 /* v251: Reference completion batch 1. */
 check("Reference completion batch 1",
-  appJs.includes("78.8% Old") &&
-  swJs.includes("radar-reference-completion-v252"),
+  appJs.includes("79.0% Old") &&
+  swJs.includes("radar-reference-completion-v253"),
   "coverage 78.8 OT / 78.9 NT, Gesenius batch 2, " +
   "Treasury top ten, Easton/Smith caps deepened");
+
+/* v253: Reference completion batch 2. */
+check("Reference completion batch 2",
+  appJs.includes("79.0% Old") &&
+  appJs.includes("batch 2 v253") &&
+  swJs.includes("radar-reference-completion-v253"),
+  "JFB 400/Henry 600/Thayer 600/ISBE 600+884, " +
+  "Gesenius batch 3 (220 checked), coverage 79.0/79.0");
 
 /* Optional verse-by-verse diff against fresh bsb.txt. */
 const bsbPath = process.argv[2];

@@ -128,26 +128,27 @@
 - **Reference lexicons (v70):** Gesenius' Hebrew Lexicon, Wilhelm
   Gesenius, English translation by Samuel Prideaux Tregelles
   (1847), public domain; short extracts via the Real Bible
-  Translation Project (realbible.tech), CC BY 4.0. 185
+  Translation Project (realbible.tech), CC BY 4.0. 220
   high-traffic extracts checked against BDB (1906), traced
   Plain sense, and cited verses in exact BSB, labeled
-  checked in the app (26 corrected in checking: homograph
+  checked in the app (42 corrected in checking: homograph
   leads trimmed or Hebrew reference numbering aligned to
-  the BSB; 16 wrong-core extracts pulled across two
-  batches); the remaining 5,547 labeled unchecked. Thayer's Greek-English Lexicon, Joseph
+  the BSB; 21 wrong-core extracts pulled across three
+  batches); the remaining 5,507 labeled unchecked. Thayer's Greek-English Lexicon, Joseph
   Henry Thayer (1889), public domain; Every Promise edition,
-  CC0. Excerpts only, keyed by Strong's number.
+  CC0. Excerpts only (cap 600 chars, deepened v253), keyed by Strong's number.
 - **Commentary (v70):** Jamieson-Fausset-Brown, *Commentary
   Critical and Explanatory on the Whole Bible* (1871), public
   domain; Matthew Henry, *Complete Commentary* (1706–1721),
   public domain. Digitized via CrossWire SWORD modules from
-  CCEL texts. Shown as labeled commentary excerpts, never
-  Scripture. Henry's Concise Commentary was not used: the
+  CCEL texts. Shown as labeled commentary excerpts (JFB cap 400,
+  Henry cap 600 chars, deepened v253), never Scripture. Henry's Concise Commentary was not used: the
   abridgement's public-domain status could not be verified.
 - **ISBE (v70):** *International Standard Bible Encyclopedia*,
   original edition edited by James Orr (1915), public domain,
-  via CrossWire SWORD. Subset of headwords only, openings
-  shortened, labeled dated scholarship. The 1979–1995 revised
+  via CrossWire SWORD. Subset of headwords only (2,405
+  reachable headwords, openings cap 600 chars, deepened
+  v253), labeled dated scholarship. The 1979–1995 revised
   edition is copyrighted and was not used.
 - **Ancient context (v70):** Josephus in William Whiston's
   translation (1737) and Philo in Charles Duke Yonge's

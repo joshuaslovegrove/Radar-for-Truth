@@ -3588,3 +3588,25 @@ via OpenBible.info are CC BY 4.0. Full list in
     dead weight; pruned sets (1,915 / 1,823) deepened
     instead, caps 520->800 and 420->650 chars. Download
     All 131 files, about 30 MB.
+170br. Reference completion batch 2 v253 (Dec 25, 2026;
+    Joshua, 9:27 PM: next): JFB excerpts cap 220->400
+    (16,834 notes), Henry Complete 300->600 (4,249
+    sections), Thayer 300->600 (5,308 entries), ISBE
+    openings 320->600 and headwords 1,521->2,405 (884
+    reachable keyword headwords added; 6 empty-body
+    headwords excluded, not fabricated). All regenerated
+    from CrossWire SWORD public-domain modules (JFB,
+    MHC, ISBE 1915) and Every Promise Thayer CC0;
+    prefix-verified against v252 excerpts, keys/counts
+    unchanged except ISBE additions. Gesenius checking
+    batch 3: next 40 highest-occurrence unchecked —
+    19 stand checked (220 total), 16 corrected
+    (homograph trims, Hebrew-to-BSB numbering aligned),
+    5 wrong-core pulled (H6240, H6030, H702, H2388,
+    H2421); 5,507 remain unchecked, labeled.
+    Not-yet-traced clean batch 2: 30 OT + 7 NT entries
+    and 3 forms completed, contains-share >=70% and
+    verse-alignment verified; traced layer 3,684 OT /
+    1,991 NT. Coverage recounted: Genesis 83.8%,
+    OT 79.0%, NT 79.0%. Download All 131 files,
+    about 34 MB.
