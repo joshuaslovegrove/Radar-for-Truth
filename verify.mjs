@@ -1012,7 +1012,7 @@ check("v277 Gesenius edition labels",
   idxHtml.includes("5,252 short") &&
   idxHtml.includes("217 extracts from the 1857 text") &&
   idxHtml.includes("940 of the 5,469") &&
-  idxHtml.includes("Radar for Truth — v280") &&
+  idxHtml.includes("Radar for Truth — v281") &&
   attribution.includes("5,252 short") &&
   attribution.includes("217 extracts are from the 1857 text") &&
   attribution.includes("exact\n  substrings of that dataset's articles") &&
@@ -1021,11 +1021,11 @@ check("v277 Gesenius edition labels",
   readme.includes("2026-12-26T05:05:05Z") &&
   readme.includes(
     "2ac3af1de52d4e68261cba91d85c320b7eadc6560e830d99e591767b8ff5ca96") &&
-  offlineCache === "radar-reference-completion-v280" &&
+  offlineCache === "radar-reference-completion-v281" &&
   swCache === offlineCache,
   "5,252 extracts labeled 1847, 217 labeled 1857 " +
   "with dataset exact-substring basis; Sources " +
-  "940 corrected; cache v280 aligned app/sw");
+  "940 corrected; cache v281 aligned app/sw");
 
 /* v278/v279/v280: 1847 not-collated parallel note +
    absence-claim scan. Example copy asserting an
@@ -1057,7 +1057,15 @@ check("v277 Gesenius edition labels",
    in the output line because widening or narrowing
    it changes what EXIT 0 means without changing
    the label. Synthetic examples are pinned as
-   caught below, so the net is proven. */
+   caught below, so the net is proven.
+   Residual limits, named so the scan's claim
+   matches its coverage: abbreviated references
+   ("Gen 1:1", "Jn 3:16") do not match full book
+   names, unquoted English words slip the word
+   pattern, and absence phrasing beyond the
+   80-char window or in a following sentence
+   referring back by pronoun (anaphora) is
+   outside the net by design. */
 const absenceScanCopy = (() => {
   const a = appJs.indexOf("const WALK_DEFS");
   const b = appJs.indexOf("let walk = null");
@@ -1112,7 +1120,7 @@ function absenceNearNamed(copy) {
   }
   return hits;
 }
-check("v280 symmetry + absence scan (walk/explainer/Guide; number/verse/word, near=80 chars)",
+check("v281 symmetry + absence scan (walk/explainer/Guide; number/verse/word, near=80 chars)",
   appJs.includes("intermediate text was not collated") &&
   idxHtml.includes("parallel limit") &&
   idxHtml.includes("neither side was checked") &&
@@ -1120,6 +1128,10 @@ check("v280 symmetry + absence scan (walk/explainer/Guide; number/verse/word, ne
   readme.includes("178ck. Meta symmetry check v278") &&
   readme.includes("179ck. Meta Guide-scope check v279") &&
   readme.includes("180ck. Meta scan-extend check v280") &&
+  readme.includes("181ck. Meta residual-limits check v281") &&
+  readme.includes("abbreviated references") &&
+  readme.includes("unquoted English words") &&
+  readme.includes("anaphora") &&
   absenceNearNamed(absenceScanCopy).length === 0 &&
   absenceNearNamed(
     "There is no story card for Genesis 6 yet.").length === 1 &&
@@ -1141,7 +1153,10 @@ check("v280 symmetry + absence scan (walk/explainer/Guide; number/verse/word, ne
   "listed; near = absence phrasing within 80 chars " +
   "either side of the named verse/chapter/quoted " +
   "word; synthetic verse/chapter/word examples " +
-  "pinned as caught)");
+  "pinned as caught; residual limits named: " +
+  "abbreviated references, unquoted words, and " +
+  "beyond-window/anaphora absence phrasing are " +
+  "outside the net)");
 
 process.exit(failures ? 1 : 0);
 

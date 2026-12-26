@@ -4321,3 +4321,17 @@ via OpenBible.info are CC BY 4.0. Full list in
     a quoted word) are pinned as caught, so the net
     is proven, not just described. Download All
     199 files, about 61 MB.
+
+181ck. Meta residual-limits check v281 (Dec 26, 2026;
+    Joshua, 12:13 AM): the absence scan's residual
+    limits are now named where the straight-quote
+    limit is named, in the verify.mjs comment and
+    here, so the scan's claim matches its actual
+    coverage. Outside the net by design:
+    abbreviated references ("Gen 1:1", "Jn 3:16") do not match
+    full book names; unquoted English words slip the
+    word pattern, which keys on curly-quoted words;
+    and absence phrasing more than 80 characters
+    away, or in a following sentence referring back
+    by pronoun (anaphora), is beyond the window.
+    Download All 199 files, about 61 MB.
