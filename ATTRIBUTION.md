@@ -73,7 +73,8 @@
   name the Hebrew words each Greek word renders; chips tap
   to that Hebrew lemma where the Strong's number is given
   in the source. Coverage after the v80 reachable-depth prune: senses stand
-  for every Strong's number a reader can reach (13,542 entries);
+  for 13,542 of 13,892 lemma numbers (350 numbers have no
+  senses entry and show honest absence);
   Septuagint links tap through on 2,952 Greek words, with
   40 more carrying text-only links (2,992 linked in all;
   multi-number TEI links restored v255).
@@ -128,19 +129,20 @@
 - **Reference lexicons (v70):** Gesenius' Hebrew Lexicon, Wilhelm
   Gesenius, English translation by Samuel Prideaux Tregelles
   (1847), public domain; short extracts via the Real Bible
-  Translation Project (realbible.tech), CC BY 4.0. 292
+  Translation Project (realbible.tech), CC BY 4.0. 371
   high-traffic extracts checked against BDB (1906), traced
   Plain sense, and cited verses in exact BSB, labeled
-  checked in the app (66 corrected in checking: homograph
+  checked in the app (83 corrected in checking: homograph
   leads trimmed or Hebrew reference numbering aligned to
-  the BSB; 29 wrong-core/borderline extracts pulled across five
-  batches); the remaining 5,427 labeled unchecked. Thayer's Greek-English Lexicon, Joseph
+  the BSB; 30 wrong-core/borderline extracts pulled across six
+  batches); the remaining 5,347 labeled unchecked. Thayer's Greek-English Lexicon, Joseph
   Henry Thayer (1889), public domain; Every Promise edition,
   CC0. Full articles, no cap (v255), keyed by Strong's number:
-  5,281 entries stand; 13 entries the edition carried as a
-  wrong article or Strong's-style stub were restored from a
-  print transcription, and 27 wrong/stub entries with no
-  verified replacement were pulled — honest absence.
+  5,291 entries stand; 13 entries restored v255 from a
+  print transcription, 9 more restored v256 verified
+  against print plus G2909 under its true key; 17 pulled
+  numbers have no separate Thayer article (covered under
+  base article) — honest absence.
 - **Commentary (v70):** Jamieson-Fausset-Brown, *Commentary
   Critical and Explanatory on the Whole Bible* (1871), public
   domain; Matthew Henry, *Complete Commentary* (1706–1721),
