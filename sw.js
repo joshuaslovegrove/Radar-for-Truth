@@ -1,3 +1,4 @@
+/* v279 Meta Guide-scope check: absence scan covers walk/explainer/Guide. Download All 199 files, about 61 MB. */
 /* v278 Meta symmetry check: 1847 not-collated parallel note. v277 Gesenius 1847/1857 per-entry labels. Download All 199 files, about 61 MB. */
 /* v276 Meta direct-commit check: cited-verses surfaces fixed. Download All 199 files, about 61 MB. */
 /* v275 visibility re-check. Download All 199 files, about 61 MB. */
@@ -735,7 +736,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v278";
+const CACHE = "radar-reference-completion-v279";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest

@@ -1012,7 +1012,7 @@ check("v277 Gesenius edition labels",
   idxHtml.includes("5,252 short") &&
   idxHtml.includes("217 extracts from the 1857 text") &&
   idxHtml.includes("940 of the 5,469") &&
-  idxHtml.includes("Radar for Truth — v278") &&
+  idxHtml.includes("Radar for Truth — v279") &&
   attribution.includes("5,252 short") &&
   attribution.includes("217 extracts are from the 1857 text") &&
   attribution.includes("exact\n  substrings of that dataset's articles") &&
@@ -1021,40 +1021,63 @@ check("v277 Gesenius edition labels",
   readme.includes("2026-12-26T05:05:05Z") &&
   readme.includes(
     "2ac3af1de52d4e68261cba91d85c320b7eadc6560e830d99e591767b8ff5ca96") &&
-  offlineCache === "radar-reference-completion-v278" &&
+  offlineCache === "radar-reference-completion-v279" &&
   swCache === offlineCache,
   "5,252 extracts labeled 1847, 217 labeled 1857 " +
   "with dataset exact-substring basis; Sources " +
-  "940 corrected; cache v278 aligned app/sw");
+  "940 corrected; cache v279 aligned app/sw");
 
-/* v278: 1847 not-collated parallel note + walk/help
+/* v278/v279: 1847 not-collated parallel note +
    absence-claim scan. Example copy asserting an
    absence for a specific word/number rots as
-   coverage improves (H2617, v277), so walk and
-   explainer copy is scanned for that shape and
-   the one presence claim is pinned to data. */
-const walkHelpCopy = (() => {
+   coverage improves (H2617, v277). Scanned
+   surfaces, named so scope is auditable from
+   output alone: walk definitions (WALK_DEFS),
+   panel explainers (PANEL_EXPLAINERS), and Guide
+   copy (index.html #view-howto section). The one
+   presence claim is pinned to data. Pattern list
+   lives here where a future editor adding walk,
+   explainer, or Guide copy will see it: an
+   absence scan catches phrasings it knows, so
+   paraphrases ("you won't find a lexicon piece
+   here yet" for a named word) are listed too.
+   Generic absence teaching (untraced words, no
+   story in Kid mode) carries no specific number
+   and stays clean by design. */
+const absenceScanCopy = (() => {
   const a = appJs.indexOf("const WALK_DEFS");
   const b = appJs.indexOf("let walk = null");
   const c = appJs.indexOf("const PANEL_EXPLAINERS");
   const d = appJs.indexOf("function explainerText");
-  return appJs.slice(a, b) + appJs.slice(c, d);
+  const g = idxHtml.indexOf('id="view-howto"');
+  const h = idxHtml.indexOf("</main>");
+  return appJs.slice(a, b) + appJs.slice(c, d) +
+    idxHtml.slice(g, h);
 })();
-check("v278 symmetry + walk absence scan",
+const ABSENCE_PATTERNS = [
+  /no (Gesenius|Thayer|BDB|entry|article|extract|piece|note|story|card)[^"<]*\bfor [HG][0-9]+/,
+  /\b[HG][0-9]+[^"<]*(has no|have no|not traced|untraced|no extract|no entry|no article)/,
+  /(won.t|will not|can.t|cannot|don.t|doesn.t|do not|does not) (find|see|have|get)[^"<]*\b[HG][0-9]+/i,
+  /\b[HG][0-9]+[^"<]*(won.t|will not|can.t|cannot|missing|absent|without|not yet|isn.t|is not)/i,
+  /no (lexicon|dictionary) (piece|entry|article|note)[^"<]*\bfor\b/i,
+  /(won.t|will not|can.t|cannot) find a (lexicon|dictionary|Gesenius|Thayer|BDB)/i,
+];
+check("v279 symmetry + absence scan (walk/explainer/Guide)",
   appJs.includes("intermediate text was not collated") &&
   idxHtml.includes("parallel limit") &&
   idxHtml.includes("neither side was checked") &&
   attribution.includes("parallel to the 1857 dataset limit") &&
   readme.includes("178ck. Meta symmetry check v278") &&
+  readme.includes("179ck. Meta Guide-scope check v279") &&
   !!gesenius.H2617 && ges1857.has("H2617") &&
   gesChecked.has("H2617") &&
-  walkHelpCopy.includes(
+  absenceScanCopy.includes(
     "checked Gesenius (Tregelles 1857 text) extract for H2617") &&
-  !/no (Gesenius|Thayer|BDB|entry|article|extract|piece|note|story|card)[^"]*\bfor [HG][0-9]+/.test(walkHelpCopy) &&
-  !/\b[HG][0-9]+[^"]*(has no|have no|not traced|untraced|no extract|no entry|no article)/.test(walkHelpCopy),
+  ABSENCE_PATTERNS.every(p => !p.test(absenceScanCopy)),
   "1847 intermediate text not collated against print, " +
   "parallel to 1857; walk H2617 presence pinned to data; " +
-  "no absence-for-a-specific-number claim in walk/explainer copy");
+  "no absence-for-a-specific-number claim in " +
+  "walk/explainer/Guide copy (paraphrase patterns listed)");
 
 process.exit(failures ? 1 : 0);
 

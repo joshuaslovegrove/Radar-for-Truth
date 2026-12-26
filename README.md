@@ -4287,3 +4287,17 @@ via OpenBible.info are CC BY 4.0. Full list in
     absence-for-a-specific-number claims so the
     class cannot rot silently. Download All
     199 files, about 61 MB.
+
+179ck. Meta Guide-scope check v279 (Dec 26, 2026;
+    Joshua, 12:10 AM): the v278 absence scan covered
+    walk definitions and panel explainers; Guide copy
+    was grepped by hand, not in the recurring scan —
+    the re-entry hole in the copy a first-time reader
+    meets first. Scan now covers walk/explainer/Guide
+    copy (index.html How to Use section), surfaces
+    named in the verify.mjs output line, and the
+    pattern list lives in verify.mjs with paraphrase
+    phrasings ("won't find a lexicon piece") beside
+    the original shapes. Generic absence teaching
+    with no specific number stays clean by design.
+    Download All 199 files, about 61 MB.
