@@ -161,19 +161,28 @@
   v1.4 (2007), public domain — 5,309 of 5,379 reachable
   numbers; 70 STEPBible extended numbers (G6000s and kin)
   have no Strong's entry; the Reference panel says so where the pill would stand.
-- **Reference lexicons (v70; edition labels v277):**
+- **Reference lexicons (v70; source labels v277;
+  edition corrected v291):**
   Gesenius' Hebrew Lexicon, Wilhelm Gesenius, English
   translation by Samuel Prideaux Tregelles, public
-  domain, in two labeled editions. 5,252 short
-  extracts are from the 1847 text via the Real Bible
-  Translation Project (realbible.tech), CC BY 4.0
-  (that intermediate text was not collated against
-  print here — parallel to the 1857 dataset limit
-  below; neither side was checked against a
-  printed page in this app);
-  2,354 extracts are from the 1857 text via the
+  domain — one 1857 text through two labeled
+  intermediate sources. Edition evidence: the
+  Real Bible Translation Project dataset README and
+  manifest name its Gesenius-Tregelles text 1857 and
+  its page scans gesenius-tregelles-1857; the 1857
+  impression's preface is dated Plymouth, Feb. 24,
+  1857. The earlier 1847 label rested on the
+  translation's first publication (1846/47) and is
+  corrected here. 5,252 short extracts are via the
+  Real Bible Translation Project (realbible.tech),
+  CC BY 4.0 (that intermediate text was not
+  collated against print here — parallel to the
+  dataset limit below; neither side was checked
+  against a printed page in this app);
+  2,354 extracts are via the
   gesenius-hebrew-dictionary dataset named below.
-  Each Root pill and caution names its edition.
+  Each Root pill names the 1857 text; each caution
+  names its intermediate source.
   Every standing extract checked against BDB (1906) senses,
   Strong's definition, and lemma glosses across checking
   batches 1-21 (the cited-verses-in-exact-BSB check
@@ -198,7 +207,7 @@
   lemma glosses — 217 stand (extracts are exact
   substrings of that dataset's articles, homograph
   articles trimmed to the matching sense; not
-  verified against a printed 1847 page), 23 rejected
+  verified against a printed 1857 page), 23 rejected
   (fragment entries,
   wrong homograph, cross-reference only).
   Missing-extracts batch 2 (v282): next 320 matched
@@ -282,9 +291,19 @@
   stand checked, 80 rejected (wrong homograph,
   fragment, cross-reference only,
   root-vs-derivative, proper-name mismatch).
-  Shown in Reference only where no Gesenius
-  extract stands, labeled Fürst (1867), never as
-  Gesenius; 711 numbers have neither extract.
+  Medium-confidence batch (v291): 146 candidates
+  checked strict the same way; 47 stand, 99
+  rejected (mostly compound proper names whose
+  link lands on a generic component — house, son,
+  Baal, eye — rather than the compound itself;
+  wrong homograph, fragment, cross-reference
+  only, root-vs-derivative). 243 Fürst extracts
+  stand in all. Shown in Reference only where no
+  Gesenius extract stands, labeled Fürst (1867),
+  never as Gesenius; 664 numbers have neither
+  extract (211 low-confidence links, 274 with no
+  Fürst link, 179 rejected across the high and
+  medium batches).
   Thayer's Greek-English Lexicon, Joseph
   Henry Thayer (1889), public domain; Every Promise edition,
   CC0. Full articles, no cap (v255), keyed by Strong's number:

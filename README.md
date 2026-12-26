@@ -4601,3 +4601,44 @@ via OpenBible.info are CC BY 4.0. Full list in
     root-pointer road. Gesenius counts unchanged:
     7,606 checked, zero unchecked, 907 without.
     Download All 200 files, about 61 MB.
+
+191ck. Reference completion batch 31 v291 (Dec 26, 2026;
+    Joshua: next): edition label corrected on
+    evidence first, then Fürst medium batch. The
+    Real Bible Translation Project dataset README
+    and manifest name its Gesenius-Tregelles text
+    1857 and its page scans
+    gesenius-tregelles-1857-page-scans; the 1857
+    impression's preface is dated Plymouth,
+    Feb. 24, 1857, and reprints name the 1857
+    London edition. The earlier 1847 label rested
+    on the translation's first publication
+    (1846/47), not on the intermediate text the
+    extracts came through, so all 7,606 Gesenius
+    extracts now label Tregelles 1857 text. The
+    split that remains is intermediate source:
+    5,252 via Real Bible Translation Project,
+    2,354 via the gesenius-hebrew-dictionary
+    dataset, neither collated against print here.
+    Historical changelog entries keep the 1847
+    label they shipped with; this entry corrects
+    it. Fürst medium batch: 146 medium-confidence
+    Strong's-linked candidates among the 711
+    numbers with neither extract checked strict
+    against BDB senses, Strong's definition, and
+    lemma glosses; 47 stand checked (verbatim
+    Fürst definitions, no trims, status=valid;
+    H1419 gadol "great" among them), 99 rejected
+    (H1008 H1013 H1014 H1015 H1016 H1017 H1020 H1021 H1022 H1025 H1027 H1028 H1029 H1030 H1031 H1032 H1033 H1041 H1044 H1051 H1070 H1125 H1127 H1128 H1130 H1133 H1134 H1135 H1139 H1142 H1151 H1170 H1177 H1179 H1187 H1189 H1192 H1232 H1251 H1337 H1339 H1656 H1662 H1667 H1720 H1842 H1996 H2334 H2360 H2576 H2578 H2693 H2704 H2712 H2765 H2780 H2910 H2922 H3128 H3260 H3265 H3464 H3626 H3693 H4027 H4028 H4029 H4036 H4122 H4956 H5149 H5752 H5821 H5853 H5854 H5885 H5887 H6410 H6609 H6799 H6990 H6997 H7089 H7154 H7158 H7204 H7249 H7428 H7433 H7724 H7796 H8018 H8112 H8195 H8320 H8321 H8357 H8483 H8528 —
+    mostly compound proper names whose medium
+    link lands on a generic component rather than
+    the compound itself; wrong homograph,
+    fragment, cross-reference only,
+    root-vs-derivative). 243 Fürst extracts stand
+    in all, disjoint from Gesenius; 664 numbers
+    have neither extract: 211 low-confidence
+    Fürst links, 274 with no Fürst link, 179
+    rejected across the high and medium batches.
+    Gesenius counts unchanged: 7,606 checked,
+    zero unchecked, 907 without. Download All
+    200 files, about 61 MB.

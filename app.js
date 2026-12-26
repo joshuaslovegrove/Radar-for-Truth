@@ -1,3 +1,23 @@
+/* Reference completion batch 31 v291 (Dec 26, 2026;
+   Joshua: next): edition label corrected on
+   evidence first — RBTP dataset README/manifest
+   name its Gesenius-Tregelles text and page scans
+   1857, and the 1857 impression's preface is dated
+   Plymouth, Feb. 24, 1857; the earlier 1847 label
+   rested on the translation's first publication
+   (1846/47). All 7,606 Gesenius extracts now label
+   Tregelles 1857 text; the split that remains is
+   intermediate source (5,252 via Real Bible
+   Translation Project, 2,354 via the
+   gesenius-hebrew-dictionary dataset), neither
+   collated against print here. Fürst medium batch:
+   146 medium-confidence candidates checked strict;
+   47 stand, 99 rejected (mostly compound proper
+   names linked only to a generic component).
+   243 Fürst extracts stand; 664 numbers have
+   neither extract (211 low-confidence links, 274
+   no link, 179 rejected high/medium). Download
+   All 200 files, about 61 MB. Cache v291. */
 /* Reference completion batch 30 v290 (Dec 26, 2026;
    Joshua chose second-source hunt first): Fürst
    second-source batch 1 — 907 Hebrew numbers had
@@ -204,7 +224,7 @@
    gesenius-hebrew-dictionary dataset (MIT repo;
    exact substrings of dataset articles,
    homograph-trimmed where needed, not verified
-   against a printed 1847 page). Sources surface
+   against a printed 1857 page). Sources surface
    940 corrected of 5,469 checked. Cache v277. */
 /* v276 Meta direct-commit check (Dec 26, 2026;
    Joshua, 12:02 AM): last cited-verses surfaces
@@ -18988,8 +19008,8 @@ function appendGeseniusStructured(body, text, num) {
         "gesenius-hebrew-dictionary dataset, MIT " +
         "repo; exact substring of that dataset " +
         "article, homograph-trimmed where needed, " +
-        "not verified against a printed 1847 page), "
-      : "Gesenius (Tregelles 1847 text via the Real " +
+        "not verified against a printed 1857 page), "
+      : "Gesenius (Tregelles 1857 text via the Real " +
         "Bible Translation Project, CC BY 4.0; that " +
         "intermediate text was not collated against " +
         "print here), ") +
@@ -19099,16 +19119,17 @@ const THAYER_BASE = {
   G5405: ["G5404", "Phoenix, the place in Crete"]
 };
 /* Gesenius verification v146, completed v272;
-   edition split labeled v277: 5,252 extracts are
-   Tregelles 1847 via Real Bible Translation
+   source split labeled v277, edition corrected
+   v291: all 7,606 extracts are the Tregelles
+   1857 text; 5,252 via Real Bible Translation
    Project (that intermediate text not collated
-   against print here — parallel to the 1857
-   dataset limit); the 2,354 in GESENIUS_1857 are Tregelles
-   1857 via the gesenius-hebrew-dictionary dataset
+   against print here — parallel to the dataset
+   limit); the 2,354 in GESENIUS_1857 via the
+   gesenius-hebrew-dictionary dataset
    in the MIT yesudas/bible-dictionary-app repo
    (exact substrings of dataset articles,
    homograph-trimmed where needed, not verified
-   against a printed 1847 page). Every standing
+   against a printed 1857 page). Every standing
    extract (7,606) checked against
    BDB (1906) senses, Strong's definition, and
    lemma glosses across checking batches 1-21;
@@ -19295,7 +19316,7 @@ function appendHeavyLexicon(drawer, label, forms, strongs, origin) {
       heavyBlock(lexSlot,
         (hebrew
           ? "Gesenius Hebrew Lexicon (" +
-            (ges1857 ? "Tregelles 1857 text" : "1847") +
+            "Tregelles 1857 text" +
             ") — " + num + ", short extract"
           : "Thayer's Greek Lexicon (1889) — " + num + ", full article"),
         data[num],
@@ -19309,8 +19330,8 @@ function appendHeavyLexicon(drawer, label, forms, strongs, origin) {
                   "repo; exact substring of that dataset " +
                   "article, homograph-trimmed where " +
                   "needed, not verified against a " +
-                  "printed 1847 page). "
-                : "(Tregelles 1847 text via the Real " +
+                  "printed 1857 page). "
+                : "(Tregelles 1857 text via the Real " +
                   "Bible Translation Project, " +
                   "CC BY 4.0; that intermediate text " +
                   "was not collated against print " +
@@ -25502,7 +25523,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v290";
+const OFFLINE_CACHE = "radar-reference-completion-v291";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

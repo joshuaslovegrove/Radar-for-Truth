@@ -1,3 +1,4 @@
+/* v291 edition label corrected to Tregelles 1857 on dataset evidence; Fürst medium batch: 47 new checked extracts, 243 stand, 664 numbers still have neither. Download All 200 files, about 61 MB. */
 /* v290 Fürst second-source batch 1: 196 checked Fürst (1867) extracts where no Gesenius extract stands; 711 numbers still have neither. Download All 200 files, about 61 MB. */
 /* v289 Gesenius no-match tiers 3-5: 119 new checked extracts, 7,606 total, zero unchecked; 907 numbers still without. Download All 199 files, about 61 MB. */
 /* v288 Gesenius no-match tier 2: 288 new checked extracts, 7,487 total, zero unchecked; 1,026 numbers still without. Download All 199 files, about 61 MB. */
@@ -745,7 +746,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v290";
+const CACHE = "radar-reference-completion-v291";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
