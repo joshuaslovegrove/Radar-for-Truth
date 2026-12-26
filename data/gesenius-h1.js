@@ -17,6 +17,10 @@
    62 stand (371 total), 17 corrected trims, 1 pulled
    (H7122); 5,347 unchecked labeled; next H3671. */
 /* Gesenius checking batch 7 v257: corrected trims / wrong-core pulled. */
+/* Gesenius checking batch 9 v259: next 160 checked —
+   139 stand (714 total), 14 corrected trims, 7 pulled
+   (H2342 H3837 H2001 H1130 H5271 H6823 H7321);
+   4,987 unchecked labeled; next H8095. */
 window.RADAR_GESENIUS_H1 = {
  "H3": "Greenness, verdure. Core biblical references: Job 8:12, Cant. 6:11. ‖ Fruit. Core biblical reference: Dan. 4:9, 11, 18.",
  "H4": "Greenness, verdure. Core biblical references: Job 8:12, Cant. 6:11. ‖ Fruit. Core biblical reference: Dan. 4:9, 11, 18.",
@@ -394,7 +398,7 @@ window.RADAR_GESENIUS_H1 = {
  "H1796": "the dashing or striking together of waves; raging, roaring (Ps. 93:3).",
  "H1797": "this (Dan. 2:31, 7:20).",
  "H1798": "a ram (Ezra 6:9, 17, 7:17).",
- "H1800": "a door (Ps. 141:3). ‖ 1. lean, meager (Gen. 41: 19, 2 Sam. 13: 4). 2. weak, without strength (2 Sam. 3: 1, Judg. 6: 15). 3. low, poor, tenuis (Ex. 23: 3, Lev. 14: 21, Ruth 3: 10, Ps. 41: 2, Prov. 10: 15).",
+ "H1800": "1. lean, meager (Gen. 41: 19, 2 Sam. 13: 4). 2. weak, without strength (2 Sam. 3: 1, Judg. 6: 15). 3. low, poor, tenuis (Ex. 23: 3, Lev. 14: 21, Ruth 3: 10, Ps. 41: 2, Prov. 10: 15).",
  "H1801": "To leap, spring. In Kal (Zeph. 1: 9). Pi: to leap (Is. 35: 6), construed with עַל (Ps. 18: 30) 'I leaped over walls'.",
  "H1802": "1. fine threads, particularly thrums (Is. 38: 12). 2. head of hair (Cant. 7: 6). 3. lowness, poverty; as a concrete, low or poor people (2 K. 24: 14, Jer. 52: 15). ‖ To draw water (Ex. 2: 16, 19). Figuratively: to draw out counsel (Prov. …",
  "H1804": "To trouble or disturb water with the feet. Ezek. 32: 2, 13.",
@@ -422,7 +426,7 @@ window.RADAR_GESENIUS_H1 = {
  "H1831": "A tear; hence figuratively, the juice of pressed grapes and olives, wine and oil. Ex. 22:28.",
  "H1830": "To weep, shed tears. Jer. 13:17. (In Aram. and Arab. idem.)",
  "H1832": "A tear, and collectively tears. Ps. 6:7. 39:13. 56:9. 80:6.",
- "H1834": "A kind of cloth, silk tapestry; possibly derived from the name Damascus (damask). Am. 3:12. ‖ 1. Damascus, a principal city in Syria. Gen. 14:15. 15:2. 2 Sam. 8:6. 1 K. 11:24, 25. 2. An inhabitant of Damascus, a Damascene. Gen. 15:2. …",
+ "H1834": "1. Damascus, a principal city in Syria. Gen. 14:15. 15:2. 2 Sam. 8:6. 1 K. 11:24, 25. 2. An inhabitant of Damascus, a Damascene. Gen. 15:2. …",
  "H1835": "1. A son of Jacob, also the tribe named from him. Josh. 19:40-48. 2. A city on the northern boundary of Palestine, formerly called Laish. Gen. 14:14. Josh. 19:47. Judg. 18:29.",
  "H191": "Foolish or a fool; often associated with impiety. Common in the book of Proverbs (e.g., Prov. 1:7, 10:14, 21:12). ‖ To be foolish. Deriv. אֱוִיל foolish, אִוֶּלֶת foolishness. By metath. this verb becomes יָאַל = נִאֵל Niph. to be foolish.",
  "H1838": "Proper name of an Idumean city. Gen. 36:32; 1 Chr. 1:43.",
@@ -481,7 +485,6 @@ window.RADAR_GESENIUS_H1 = {
  "H1903": "convenient, fit, suitable (Ezek. 42:12). In the Talmud הָגָן.",
  "H1904": "Hagar, an Egyptian hand-maid to Sarah, and mother of Ishmael (Gen. 16:1, 25:12). Signifies fugitive.",
  "H1906": "shout of joy, rejoicing (Ezek. 7:7).",
- "H1130": "to overthrow, to tread to the ground. Job 40:12. ‖ proper name of a king of the Idumeans (Gen. 36:35, 1 Chr. 1:46).",
  "H1908": "to overthrow, to tread to the ground. Job 40:12. ‖ proper name of a king of the Idumeans (Gen. 36:35, 1 Chr. 1:46).",
  "H1910": "to overthrow, to tread to the ground. Job 40:12. ‖ proper name of a king of the Idumeans (Gen. 36:35, 1 Chr. 1:46). ‖ proper name of a place in the plain of Megiddo (Zech. 12:11).",
  "H1909": "Hadadezer, king of Syria of Zobah (2 Sam. 8:3, 1 Chr. 19:16).",
@@ -555,7 +558,6 @@ window.RADAR_GESENIUS_H1 = {
  "H213": "1. to be narrow (Josh. 17:15). 2. trans. to press (Ex. 5:13). 3. to press one's self, to hasten (Josh. 10:13; Prov. 19:2; 28:20). With מִן, to take one's self away, to withdraw (Jer. 17:16). Hiph. to press on any one (Gen. 19:15; Is. 22:4).",
  "H1998": "Feminine verbal noun from הָמָה; sound, noise (specifically of musical instruments). Is. 14:11.",
  "H2000": "Future יָהֹם. 1. to terrify, confound, discomfit (especially of God, Ex. 14:24; Ps. 18:15). 2. to consume entirely, to destroy (Deut. 2:15; Jer. 51:34). 3. to drive on (Is. 28:27).",
- "H2001": "To rage, make a noise. Used in Is. 13:4, 33:3. Related to the root הָמַל which signifies to flow or rain. Usually assigned to Ezek. 7:5. Explanation by R. Menahem suggests 'to rebel against God'. …",
  "H2002": "Chaldee word (also spelled הַמְנוּךְ in Kethib); a chain for the neck or arm. Dan. 5:7, 16, 29. Corresponds to Greek μανιάκης.",
  "H2003": "brushwood, small sticks. (Is. 64:1)",
  "H2005": "1. see! behold! 2. if. (Lev. 25:20; Jer. 3:1; Job 40:23; 2 Chr. 7:13). 3. whether. (Jer. 2:10).",
@@ -563,7 +565,7 @@ window.RADAR_GESENIUS_H1 = {
  "H214": "1. store, stores (2 Chr. 11:11, Job 38:22). Especially of costly articles; treasure (Prov. 21:20, 1 K. 7:51). 2. storehouse (Joel 1:17; 2 Chr. 32:27).",
  "H2009": "see! behold! Very frequent. (Gen. 19:2; Dan. 12:5; 1 K. 20:40).",
  "H2007": "they, eæ, and as a neuter ea. ‖ 1. as an adv. of place, hither. (Gen. 45:8; Josh. 3:9). 2. Also of time. (Gen. 15:16). 'Hither and thither' (Josh. 8:20).",
- "H2008": "they, eæ, and as a neuter ea. ‖ 1. as an adv. of place, hither. (Gen. 45:8; Josh. 3:9). 2. Also of time. (Gen. 15:16). 'Hither and thither' (Josh. 8:20).",
+ "H2008": "1. as an adv. of place, hither. (Gen. 45:8; Josh. 3:9). 2. Also of time. (Gen. 15:16). 'Hither and thither' (Josh. 8:20).",
  "H2010": "a permission to rest, rest. (Esth. 2:18).",
  "H2012": "proper name of a city in Mesopotamia. (Is. 37:13; 2 K. 18:34).",
  "H2013": "Pi. to be silent, be still, hush! (Hab. 2:20; Zeph. 1:7; Judg. 3:19; Neh. 8:11). Hiph. to make silent, to quiet, still. (Num. 13:30).",
@@ -678,7 +680,7 @@ window.RADAR_GESENIUS_H1 = {
  "H2170": "Music, instrumental music. Dan. 3: 5, 7, 10, 15.",
  "H2169": "found only Deut. 14:5. an (unknown) animal of the stag or gazel kind.",
  "H232": "1. girdle (Ps. 5:27, Jer. 13:1). 2. fetter (Job 12:18).",
- "H2167": "A singer. Ezra 7: 24. ‖ To prune (the vine). Lev. 25: 3, 4. Niph. pass. Is. 5: 6. ‖ 1. To sing, to sing praises, to celebrate. Judg. 5:3. Ps. 9:12. 30: 5. 47: 7. 2. To play on an instrument. Ps. 33: 2. 71: 22.",
+ "H2167": "1. To sing, to sing praises, to celebrate. Judg. 5:3. Ps. 9:12. 30: 5. 47: 7. 2. To play on an instrument. Ps. 33: 2. 71: 22.",
  "H2168": "To prune (the vine). Lev. 25: 3, 4. Niph. pass. Is. 5: 6. ‖ 1. To sing, to sing praises, to celebrate. Judg. 5:3. Ps. 9:12. 30: 5. 47: 7. 2. To play on an instrument. Ps. 33: 2. 71: 22.",
  "H2172": "1. song. Ps. 81:3. 98:5. 2. sound of musical instruments. Am. 5:23. 3. figuratively the song of the land, i.e. its most celebrated and valued productions. Gen. 43:11.",
  "H2173": "1. song. Ps. 81:3. 98:5. 2. sound of musical instruments. Am. 5:23. 3. figuratively the song of the land, i.e. its most celebrated and valued productions. Gen. 43:11.",
@@ -756,7 +758,6 @@ window.RADAR_GESENIUS_H1 = {
  "H2253": "A covering (Hab. 3:4). Verbal noun derived from חָבָה.",
  "H2255": "1. To injure or hurt (Dan. 6:23). 2. To destroy or overturn (Dan. 4:20; Ezra 6:12). Ithpa. to be destroyed, spoken of a kingdom (Dan. 2:44; 6:27; 7:14).",
  "H2257": "1. To injure or hurt (Dan. 6:23). 2. To destroy or overturn (Dan. 4:20; Ezra 6:12). Ithpa. to be destroyed, spoken of a kingdom (Dan. 2:44; 6:27; 7:14).",
- 
  "H2258": "a pawn, pledge. (Ezek. 18:12, 16, 33:15). ‖ hurt, injury. (Dan. 3:25). ‖ injury. (Ezra 4:22). ‖ found only Prov. 23:34. a part of a ship, probably the mast, so called from the ropes (חֶבֶל) by which it is made fast. …",
  "H2260": "a pawn, pledge. (Ezek. 18:12, 16, 33:15). ‖ hurt, injury. (Dan. 3:25). ‖ injury. (Ezra 4:22). ‖ found only Prov. 23:34. a part of a ship, probably the mast, so called from the ropes (חֶבֶל) by which it is made fast. …",
  "H247": "1. to gird, to gird up or about; spoken of a garment (Job 30:18, Job 38:3). 2. to gird on, to gird one's self (1 Sam. 2:4, 2 K. 1:8). Niph. to be girded about (Ps. 65:7). Pi. to gird (Ps. 18:33, 40). Hithpa. to gird, arm one's self (Is. …",
@@ -826,7 +827,6 @@ window.RADAR_GESENIUS_H1 = {
  "H2340": "the Hivites, a Canaanitish tribe at the foot of mount Hermon. Josh. 11:3, Judg. 3:3.",
  "H2341": "1. two districts in Yemen (Gen. 10:7, 29; 25:18, 1 Sam. 15:7). 2. Havilah, a gold country (Gen. 2:11).",
  "H2344": "1. sand (Ex. 2:12); often in the phrase חול ימים, חול הים, sand of the sea (Gen. 32:13, Job 6:3). 2. Job 29:18, according to Jewish commentators, the bird phoenix.",
- "H2342": "Proper name of an Aramean country. (Gen. 10:23). Supposed by some to be Cœlesyria.",
  "H2343": "Proper name of an Aramean country. (Gen. 10:23). Supposed by some to be Cœlesyria.",
  "H2345": "Black (Gen. 30:32 ff). The root is kindred with חָמַם to be hot.",
  "H2346": "A wall (Ex. 14:22, 29. Deut. 3:5. 28:52). i.q. Arab. حَمَا to surround, protect. Plur. חוֹמוֹת; Dual חוֹמוֹתַיִם (between the two walls, 2 K. 25:4).",
@@ -1436,7 +1436,6 @@ window.RADAR_GESENIUS_H1 = {
  "H555": "strength. (Once in Job 17:9).",
  "H556": "strength, power. (Zech. 12:5).",
  "H558": "(strength of Jehovah) proper name of a son of Joash, king of Judah. (2 K. 12:22; 13:12). Equally common is אֲמַצְיָהוּ.",
- 
  "H561": "1. word, speech, only poet. (Prov. 22:21); oracles of God (Num. 24:16; Job 6:10). 2. promise (Job 20:29). 3. (Gen 49:21) possibly 'young animal' or 'goodly branches' depending on vocalization.",
  "H559": "1. to say (dico). Differs from דבר (to speak) in that אָמַר is almost uniformly followed by the words spoken (Lev. 1:2; Gen. 44:16). 2. to think. (Speaking and thinking). ‖ To command (Est 1:17, 1 Chr 21:17); to praise (Ps 40:11). …",
  "H61": "but, yet, nevertheless; also used like Latin 'imo' (nay rather). Refs: Ezra 10:13; Dan. 10:7, 21; 2 Chr. 33:17; Gen. 17:19.",
@@ -1759,7 +1758,7 @@ window.RADAR_GESENIUS_H1 = {
  "H1101": "to *moisten, wet, anoint*. (Num. 2:4, 5; 7:10, 12; 14:21). Intransitively: I am anointed with fresh oil (Ps. 92:11). ‖ 1. to *mingle, confuse, confound*. (Gen. 11:9). 2. denom. from בְּלִיל, to *give fodder* (Judg. 19:21). Hithpo. …",
  "H1102": "to *bind, confine, restrain*, as a horse or mule with a bridle. (Ps. 32:9).",
  "H1103": "Denom. from Arab. and Ethiop. word for figs; to *gather, cultivate, or live on figs*. (Am. 7:14).",
- "H1104": "1. *something swallowed*. Jer. 51:44. 2. *destruction*. Ps. 52:6. 3. proper name of a small city on the southern extremity of the Dead Sea, afterwards called צֹעַר. Gen. 14:2, 8, 19:20-22. ‖ 1. to *swallow, swallow up, devour*. (Gen. …",
+ "H1104": "1. to *swallow, swallow up, devour*. (Gen. …",
  "H1105": "1. *something swallowed*. Jer. 51:44. 2. *destruction*. Ps. 52:6. 3. proper name of a small city on the southern extremity of the Dead Sea, afterwards called צֹעַר. Gen. 14:2, 8, 19:20-22. ‖ 1. to *swallow, swallow up, devour*. (Gen. …",
  "H1106": "1. *something swallowed*. Jer. 51:44. 2. *destruction*. Ps. 52:6. 3. proper name of a small city on the southern extremity of the Dead Sea, afterwards called צֹעַר. Gen. 14:2, 8, 19:20-22. ‖ 1. to *swallow, swallow up, devour*. (Gen. …",
  "H1107": "Compounded of בַּל not, and עַד, עֲדֵי to. 1. properly *non ad, nihil ad*. Gen. 41:16. it is not in me. 2. *besides*. Job 34:32. 3. *without*. Gen. 41:44. More frequently מִבַּלְעֲדֵי (1.) *besides* Ps. 18:32. (2.) *without* Is. 36:10.",
