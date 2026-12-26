@@ -1,3 +1,4 @@
+/* v299 simplify/bullet polish: dynamic wording, Topics phone two-column, Journal box restored. */
 /* v298 bullet order/flow: editorial walls to one-idea bullets; Scripture/source text untouched. */
 /* v297 simplify stage 2: Listen merge, short offline pill, chapter-end pills, Search filter, segmented Reading, picker strip, Topics/Journal compression, wording cuts. */
 /* v296 simplify/functionality stage 1: journal direct body, hinge popup, Study rest, Backup direct, Sources first, Guide pills/search, picker one-chapter, panel Jot, Read one row. */
@@ -753,7 +754,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v298";
+const CACHE = "radar-reference-completion-v299";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest

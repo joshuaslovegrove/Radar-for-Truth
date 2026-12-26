@@ -1,3 +1,7 @@
+/* Simplify/bullet polish v299: dynamic wording
+   cuts land in the painters, Topics two-column
+   phone-only, Journal writing box full height.
+   Cache v299. */
 /* Bullet order/flow v298 (Joshua Dec 26, 2026
    ~1:29-1:31 AM): editorial walls become short
    bullets, one idea per bullet, consistent
@@ -4990,10 +4994,8 @@ function applyStudyMarks() {
   document.documentElement.dataset.studyMarks = studyMarks ? "on" : "off";
   paintSwitch(els.studyMarksToggle, studyMarks);
   els.marksLegend.innerHTML = studyMarks
-    ? '<span class="deep-example">Underlined words</span> carry a deep dive. ' +
-      'Every word is tappable. Words without an underline say plainly if they are not yet traced.'
-    : 'Study marks are off for calm reading. Every word is still tappable — ' +
-      'tap any word if curiosity strikes.';
+    ? '<span class="deep-example">Underlined</span> = deep dive. Every word taps; untraced words say so.'
+    : 'Marks off for calm reading. Every word still taps.';
   store.set("studyMarks", studyMarks);
 }
 els.studyMarksToggle.addEventListener("click", () => { studyMarks = !studyMarks; applyStudyMarks(); });
@@ -5030,9 +5032,9 @@ const MODE_LABELS = {
   kid: "Kid", light: "Guided", heavy: "Reference"
 };
 const DIVE_MODE_NOTES = {
-  kid: "Kid: one short meaning, a story line, and Listen. No Root or Branch popups.",
-  light: "Guided: Plain sense first, deeper popups on tap — the teacher classroom.",
-  heavy: "Reference: every source one pill away — senses, dictionaries, commentary, threads in pill chains."
+  kid: "Kid: short meaning, story, Listen. No Root/Branch popups.",
+  light: "Guided: Plain sense first; deeper popups on tap.",
+  heavy: "Reference: every source one pill away."
 };
 function applyDiveMode() {
   document.documentElement.dataset.diveMode = diveMode;
@@ -5205,21 +5207,10 @@ function paintClassroomSettings() {
   }
   if (els.classroomNote) {
     els.classroomNote.textContent = classroom.grandfathered
-      ? "You started fully open as an existing reader. " +
-        "Choosing Starter resets only classroom " +
-        "unlocks; saved words, journal, and progress " +
-        "stay. Starter locks stand in Guided only — " +
-        "Kid and Reference never lock."
+      ? "Existing reader: fully open. Starter resets only locks; saved words, journal, progress stay. Guided only — Kid/Reference never lock."
       : open
-      ? "Everything open is on. Choosing Starter " +
-        "resets only classroom unlocks; saved words, " +
-        "journal, and progress stay. Starter locks " +
-        "stand in Guided only — Kid and Reference " +
-        "never lock."
-      : "Starter unlocks is on. Switching changes " +
-        "only panel locks; saved words, journal, and " +
-        "progress stay. Scripture, Listen, Save, and " +
-        "Search are never locked.";
+      ? "Everything open is on. Starter resets only locks; saved words, journal, progress stay. Guided only — Kid/Reference never lock."
+      : "Starter is on. Only panel locks change; saved words, journal, progress stay. Scripture, Listen, Save, Search never lock.";
   }
 }
 if (els.classroomStarterBtn) {
@@ -26100,7 +26091,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v298";
+const OFFLINE_CACHE = "radar-reference-completion-v299";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

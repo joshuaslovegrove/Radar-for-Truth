@@ -5322,7 +5322,7 @@ html[data-easy="on"] .search-scope-btn{min-height:60px}
   font-weight:bold;
 }
 html[data-easy="on"] .picker-strip-btn{min-height:64px}
-.topics-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:640px){.topics-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 html[data-easy="on"] .topics-grid{grid-template-columns:1fr}
 .journal-canvas{padding:16px}
 .journal-filter-chips{

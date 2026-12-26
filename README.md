@@ -4880,3 +4880,16 @@ via OpenBible.info are CC BY 4.0. Full list in
     stay in place inside their bullets. Exact
     BSB untouched. Download All 200 files, about
     61 MB. Cache v298.
+
+199ck. Simplify/bullet polish v299 (Dec 26,
+    2026): audit follow-through — classroom,
+    legend, and dive-mode wording shorten in
+    the dynamic painters (not only static HTML,
+    where paint would overwrite); Topics
+    two-column stands phone-width only, desktop
+    keeps its wider grid, Easy one column;
+    Journal writing box restored to full height
+    (compression stays in canvas/chips/starters,
+    never writing room); garden reassurance and
+    check-in button shorten. Honesty labels
+    unchanged. Cache v299.
