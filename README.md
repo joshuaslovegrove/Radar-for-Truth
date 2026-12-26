@@ -4524,3 +4524,40 @@ via OpenBible.info are CC BY 4.0. Full list in
     candidate). Partials audit: every headline count
     recounts exact from the shards.
     Download All 199 files, about 61 MB.
+
+189ck. Reference completion batch 29 v289 (Dec 26, 2026;
+    Joshua: next): Gesenius no-match tiers 3-5 —
+    221 higher-risk candidates (tier 3 unpointed/
+    final/maqef 37, tier 4 mater-lectionis 103,
+    tier 5 consonantal edit-distance-1 81; 990
+    occurrences; 83 heads already claimed by a
+    standing extract, strictest scrutiny — 29 of
+    those stand only where the article explicitly
+    treats this form/sense, 54 rejected) from the
+    gesenius-hebrew-dictionary dataset (Tregelles
+    1857 text) checked against BDB senses, Strong's
+    definition, and lemma glosses; 119 stand checked
+    (7,606 total, zero unchecked; extracts exact
+    substrings of dataset articles as fetched
+    Dec 26, 2026 from the repo's main branch, no
+    commit pinned — the substring claim is against
+    the articles as fetched that day; homograph
+    sections trimmed to the matching sense),
+    102 rejected (H1008 H8084 H6490 H8444 H5984 H7206 H526 H4125 H3158 H6003 H8191 H1393 H1808 H7767 H8621 H2276 H4457 H7241 H796 H886 H4212 H6069 H6553 H7851 H3325 H3864 H4030 H4314 H6217 H8361 H43 H1705 H4973 H5189 H327 H721 H722 H741 H1128 H1232 H1526 H1726 H2106 H2520 H2565 H2697 H3016 H3146 H3172 H3397 H4027 H4742 H5188 H5318 H6409 H6625 H7215 H7447 H8533 H114 H298 H716 H843 H930 H1329 H1395 H1493 H1686 H1691 H2129 H2737 H2831 H2840 H3057 H3297 H3380 H3421 H3817 H3822 H4073 H4189 H4190 H4354 H5300 H5604 H5683 H5821 H6110 H6243 H6384 H6422 H6434 H6559 H6710 H7479 H7485 H7555 H7636 H8225 H8305 H8364 H8466 —
+    cross-reference only, wrong homograph/lexeme,
+    fragment, root-vs-derivative; cross-references
+    not followed).
+    Edition labeled per entry: 5,252 from Tregelles
+    1847, 2,354 from Tregelles 1857. 907 of 8,513
+    Hebrew numbers still have no extract — subset,
+    never claimed complete. Of those, 378 were
+    rejected (181 matched batches 1-6, 25 tier 1,
+    70 tier 2, 102 tiers 3-5), and 529 remain with no
+    staged headword candidate (3,468 occurrences;
+    442 have a derivation target with a standing
+    extract, 150 with token-level evidence the form
+    is treated inside that article — a labeled
+    root-pointer or a second source is the measured
+    remainder route, not looser matching). Partials
+    audit: every headline count recounts exact from
+    the shards. Download All 199 files, about 61 MB.
