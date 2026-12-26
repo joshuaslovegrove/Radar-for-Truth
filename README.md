@@ -4052,3 +4052,28 @@ via OpenBible.info are CC BY 4.0. Full list in
     every headline count recounts exact from the
     shards, no drift in current-state copy.
     Download All 199 files, about 61 MB.
+
+170ci. Reference completion batch 17 v268 (Dec 25, 2026;
+    Joshua, 11:35 PM: next): Gesenius checking
+    batch 18, larger — next 520 highest-occurrence
+    unchecked checked against BDB senses, Strong's
+    definition, and lemma glosses; 371 stand checked
+    (3,710 total), 85 corrected trims (exact
+    substrings, homograph leads/tails removed), 64
+    wrong-core pulled (H7071 H7228 H7770 H7792 H7964 H8093 H8321 H8344 H8616 H8630 H337 H438 H940 H958 H1013 H1014 H1015 H1017 H1033 H1127 H1128 H1133 H1135 H1139 H1143 H1151 H1227 H1287 H1337 H1359 H1424 H1449 H1495 H1502 H1526 H1560 H1567 H1701 H2369 H2458 H2507 H2510 H2576 H2693 H2703 H2776 H2791 H2910 H3227 H3228 H3620 H3703 H3743 H3838 H4004 H4014 H4027 H4068 H4117 H4179 H4257 H4258 H4429 H4675);
+    1,747 remain unchecked, labeled; next H4769.
+    5,457 extracts stand in all. Structured Gesenius
+    display (Gemini prompt, strict source): in
+    Reference, checked extracts open with opening
+    words, numbered senses, and derivation words
+    quoted verbatim from the extract itself plus a
+    caution row (dated 1847, short extract, checked
+    label) — no summary, sense, or etymology written
+    beyond the source text; measured on the checked
+    set: numbered senses in 1,347 of 3,710,
+    derivation words in 339, extract ending in an
+    ellipsis in 610. Unchecked extracts keep the
+    plain display and unchecked label. Partials
+    audit: every headline count recounts exact from
+    the shards, no drift in current-state copy.
+    Download All 199 files, about 61 MB.
