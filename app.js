@@ -1,3 +1,4 @@
+/* Vivid + useful v334 (Joshua Dec 26, 2026 3:44 PM Gemini audit spec): Concrete picture card in Root for Kid/Guided concrete objects, trades, customs — hand table by Strong's number, verified physical meanings only, labeled Radar background note not Scripture, debated roots never pictured; Who & Where instant name/place card at the top of the Word Panel from exact Easton/Smith headwords (ISBE where its shard already stands loaded), source/year labeled, full-entry pill, untraced names included, no entry = no card; Right now life-moment chips atop Topics (Anxious, Grieving, Need Wisdom, Forgiving, Tempted, Grateful, Tired) opening a focused Radar selection exact-BSB card, 2-3 anchor verses, one traced word to dig, Write in Journal; Show surrounding paragraph toggle on Search results, Topics and Doctrine verse cards, and verse peeks (before/after exact BSB, chapter edges named). BSB untouched. Cache v334. */
 /* Doc sync + storage resilience v333 (Joshua Dec 26, 2026 2:52 PM Gemini audit spec): Guide copy synced to current depth pill, one-row footer, Core ~11 MB / Full ~92 MB tiers; every localStorage write through safeLocalSet catching quota/private-mode refusal, calm notice with direct Export (.json) carrying the unsaved words; offline cache check one keys() pass resolving promptly to exact tier. No new UI clutter. BSB untouched. Cache v333. */
 /* Engagement v332 (Joshua Dec 26, 2026 2:42 PM Gemini audit spec): gentle Tap-to-Peek verse recall (Hide some/most/all, tap a blank to reveal the exact BSB word, zero scores/timers/streaks) from the verse pill and the Word Panel pinned verse; 3-Minute Quiet Read atop Study (next plan portion opening or a curated Gospel/Psalms passage, Radar selection exact BSB, dig one traced word, reflect into Journal, no streak/guilt); Save image card in the Word Panel share menu (client-side canvas PNG, exact BSB verse + reference, traced lemma/transliteration where traced, Radar for Truth Exact BSB footer, theme-aware, native share or download); Read with someone toggle in Topics and Guided Trails (larger exact BSB text, two labeled Radar discussion prompts). BSB untouched. Cache v332. */
 /* Resilience v331 (Joshua Dec 26, 2026 2:31 PM spec): shared-link verse arrival — range links (verse=1-4) highlight every verse, one dismissible Shared passage chip, Esc dismisses, no onboarding wall; backup import Merge (keep both) beside Replace all, journal/seeds/plans combined without deleting local work, invalid files refused untouched; scripts/audit.js one-command pre-release integrity audit. BSB untouched. Cache v331. */
@@ -13697,7 +13698,28 @@ function versePeekCard(r, endV, openFn) {
   open.setAttribute("aria-label",
     "Open " + refText(r) + " in the reader");
   open.addEventListener("click", () => openFn());
-  card.append(head, body, open);
+  card.append(head, body);
+  /* Surrounding paragraph v334: peek context
+     stands behind its toggle, calm by default. */
+  const peekWrap = document.createElement("div");
+  peekWrap.className = "surrounding-wrap verse-peek-surrounding";
+  const peekBtn = document.createElement("button");
+  peekBtn.type = "button";
+  peekBtn.className = "btn surrounding-toggle";
+  peekBtn.textContent = "Show surrounding paragraph";
+  peekBtn.setAttribute("aria-expanded", "false");
+  peekBtn.setAttribute("aria-label",
+    "Show the verses before and after " + refText(r));
+  peekBtn.addEventListener("click", () => {
+    const showing = body.classList.toggle("show-surrounding");
+    peekBtn.setAttribute("aria-expanded",
+      showing ? "true" : "false");
+    peekBtn.textContent = showing
+      ? "Hide surrounding paragraph"
+      : "Show surrounding paragraph";
+  });
+  peekWrap.appendChild(peekBtn);
+  card.append(peekWrap, open);
   ensureBook(r[0]).then(() => {
     const last = Math.max(r[2], endV || r[2]);
     const parts = [];
@@ -21298,7 +21320,7 @@ function kidPictureItText(strongs, label, forms) {
 function appendKidPictureIt(host, opts) {
   const text = kidPictureItText(opts.strongs,
     opts.label, opts.forms);
-  if (!text) return;
+  if (!text) return false;
   const card = document.createElement("div");
   card.className = "kid-picture-it";
   const head = document.createElement("p");
@@ -21314,6 +21336,7 @@ function appendKidPictureIt(host, opts) {
     "words above are the true words.";
   card.append(head, body, tag);
   host.appendChild(card);
+  return true;
 }
 
 function appendMeaningBlock(parent, opts) {
@@ -21370,8 +21393,12 @@ function appendMeaningBlock(parent, opts) {
   }
   if (opts.kid) {
     /* Picture It v324: directly beneath What it
-       means, inside the glance card. */
-    appendKidPictureIt(opts.glanceHost || parent, opts);
+       means, inside the glance card. Concrete
+       picture v334 stands in Kid only where
+       Picture It does not — never both. */
+    if (!appendKidPictureIt(opts.glanceHost || parent, opts)) {
+      appendConcretePicture(opts.glanceHost || parent, opts);
+    }
     return; /* Kid: no drawers, no gloss wall */
   }
   if (opts.sheet) {
@@ -21411,6 +21438,12 @@ function appendMeaningBlock(parent, opts) {
     if (opts.badges) drawer.appendChild(opts.badges);
     if (opts.countLine) drawer.appendChild(opts.countLine);
     if (opts.facts) drawer.appendChild(opts.facts);
+    /* Concrete picture v334: Guided Root view,
+       before the senses — the thing itself
+       first, then the dictionary work. */
+    if (diveMode === "light" && !walk) {
+      appendConcretePicture(drawer, opts);
+    }
     appendSenses(drawer, parseStrongsNumbers(opts.strongs),
       Object.assign({}, opts, { inlineSenses: true,
         /* Heavy shows the Septuagint links in-sheet */
@@ -21437,7 +21470,7 @@ function appendMeaningBlock(parent, opts) {
     if (opts.label) {
       const dictHost = document.createElement("div");
       dictHost.className = "dict-host";
-      appendDictionaryEntries(dictHost, opts.label, opts.forms, opts.origin);
+      appendDictionaryEntries(dictHost, opts.label, opts.forms, opts.origin, opts.kind);
       if (diveMode === "heavy") {
         appendHeavyLexicon(drawer, opts.label,
           opts.forms, opts.strongs, opts.origin, dictHost);
@@ -21685,11 +21718,11 @@ function appendCultureCard(slot, label, forms, origin) {
     }).catch(() => {});
   }).catch(() => {});
 }
-function appendDictionaryEntries(drawer, label, forms, origin) {
+function appendDictionaryEntries(drawer, label, forms, origin, kind) {
   const slot = document.createElement("div");
   slot.className = "dict-slot";
   drawer.appendChild(slot);
-  if (diveMode === "light" && !walk) {
+  if (diveMode === "light" && !walk && kind !== "name") {
     const cultureSlot = document.createElement("div");
     cultureSlot.className = "culture-card-slot";
     slot.appendChild(cultureSlot);
@@ -22175,6 +22208,433 @@ function appendKidWhoWhere(parent, label, forms, strongs) {
   }).catch(() => {});
   return true;
 }
+
+/* Vivid + useful v334: concrete pictures,
+   Who & Where name cards, Right now life
+   moments, surrounding-paragraph toggle.
+   Every line labeled; exact BSB only for
+   verses; background never dressed as
+   Scripture; absence = silence, no guess. */
+const CONCRETE_PICTURES = {
+  H5923: "A wooden bar laid across the necks of two oxen, tied with ropes so they pull the plow or cart together as one team.",
+  G2218: "A wooden bar across the necks of two animals so they pull together; the same word names a balance beam for weighing.",
+  H953: "A pit dug into rock and plastered inside to catch and store rainwater, because springs were scarce in dry hills.",
+  H4214: "A broad fork or shovel used to toss threshed grain into the air so the wind blew the light chaff away and the heavy grain fell back down.",
+  G4425: "A fork for tossing threshed grain into the wind, separating heavy grain from light chaff on the threshing floor.",
+  G45: "A heavy weight lowered from a ship on a rope to grip the seabed and hold the vessel steady in a storm.",
+  H6438: "The corner stone where two walls meet, set first and true so the whole building lines up from it.",
+  G204: "The chief corner stone of a building, the stone that binds two walls together and sets their line.",
+  H1637: "A flat, hard-packed circle of ground, often on a windy hilltop, where oxen dragged a sledge over grain to loosen the kernels.",
+  G3458: "A heavy round stone turned over a lower stone to grind grain into flour, worked by hand in the home or by a donkey at a mill.",
+  H7347: "The upper stone of a hand mill, pushed back and forth over grain on the lower stone to make daily flour.",
+  G779: "A bag sewn from a whole goat skin for carrying wine or water; new wine stretching an old, stiff skin could burst it.",
+  H5216: "A small clay dish of olive oil with a pinched spout holding a wick — the household light after dark.",
+  G3088: "A small oil lamp, usually clay with a wick in its spout, set on a stand so its light reached the room.",
+  H4038: "A curved blade with a short handle, swung by hand to cut standing grain stalk by stalk at harvest.",
+  G1407: "A curved harvest blade for cutting grain by hand, stalk by stalk, in the field.",
+  G1350: "A fishing net of knotted cord, cast or dragged through the water and hauled in heavy with fish.",
+  G231: "A fisherman who worked the lake with cast nets and dragnets, mending torn mesh between catches.",
+  G4143: "A wooden fishing or cargo boat, rowed and sailed, large enough to carry a crew and their nets.",
+  H168: "A portable home of woven goat-hair cloth stretched over poles, pitched and struck as the flock moved.",
+  H4196: "A raised place of earth or stone where sacrifices were offered and burned before God.",
+  H875: "A shaft dug down to groundwater, with a stone curb at the top where people drew water in jars and skins.",
+  H8179: "The opening in a city wall where elders sat, goods were weighed, and news was heard — the town's public square.",
+  H2346: "A thick city wall of stone, wide enough in places to walk on, guarding the houses inside.",
+  H3754: "Rows of grapevines trained on terraces or trellises, walled and watched, pruned each year for the harvest.",
+  G1220: "A Roman silver coin, about a day's wage for a laborer in Jesus' parables.",
+  G1406: "A Greek silver coin, roughly a day's wage, small enough to lose in the dust of a house floor.",
+  G5007: "A talent was a great weight of silver or gold — a fortune, not pocket money; coins were counted out by weight.",
+  H374: "An ephah was a dry measure for grain, roughly a large basketful — about twenty-two liters by common reckoning.",
+  H520: "A cubit measured from elbow to fingertip, the builder's everyday ruler for timber, cloth, and walls.",
+  H7070: "A tall reed from riverbanks, cut for measuring rods, pens, and flutes; a bruised reed bent and broke easily.",
+  G2563: "A reed stalk, used as a measuring rod, a pen, or a mock scepter placed in a prisoner's hand.",
+  H231: "A small bushy plant whose leafy branches worked like a brush for sprinkling water or blood in cleansing rites.",
+  G5301: "A stalk of hyssop, its leafy top used like a brush to lift drink or sprinkle in cleansing.",
+  H3828: "Frankincense was fragrant tree resin burned as incense, its white smoke rising with prayer in the sanctuary.",
+  H4753: "Myrrh was bitter, fragrant tree resin used in anointing oil, perfume, and burial spices.",
+  G4666: "Myrrh, a bitter fragrant resin, was mixed into burial spices and costly perfume.",
+  H8242: "Coarse cloth woven from goat hair, worn against the skin in mourning and grief.",
+  H665: "Ashes from a burned offering or hearth, sat in or sprinkled on the head as a sign of grief and repentance.",
+  H6697: "A great rock or cliff face — shade, shelter, and a strong place to stand when enemies came.",
+  H1817: "A door of wood planks turning on sockets, barred at night with a wooden bolt slipped across.",
+  G2374: "A wooden door on hinges or pivots, opened and shut by hand and barred from inside at night.",
+  H4668: "A large wooden key or peg that lifted the pins of a door bolt — carried on the shoulder of the one in charge.",
+  G2807: "A metal key for a lock; holding the keys meant holding authority over who could enter.",
+  H2368: "A carved signet, often worn on a cord or ring, pressed into clay or wax to seal and sign in the owner's name.",
+  G4973: "A seal pressed into wax or clay to close a document and prove whose authority stood behind it.",
+  H4039: "A scroll of parchment or papyrus rolled on sticks, unrolled section by section to read aloud.",
+  G975: "A scroll or book of rolled sheets, opened and read in the synagogue and sealed shut when finished.",
+  H3871: "Flat tablets of stone or wood, written on both sides and carried or stored as a lasting record.",
+  H7161: "An animal's horn, hollowed and used as a flask for oil or blown as a signal trumpet.",
+  G2768: "A horn — of an animal, or shaped like one — picturing strength lifted high.",
+  H7782: "A ram's horn blown as a trumpet to gather the people, sound alarm, or announce a feast.",
+  G4536: "A long metal trumpet blown to gather an assembly or sound the alarm in battle.",
+  H3658: "A small hand-held lyre with strings over a wooden soundbox, played to accompany singing.",
+  H3335: "A potter shaped wet clay on a turning wheel, pressing and guiding it with his hands into a vessel.",
+  H2563: "Wet clay from the ground, kneaded and shaped by the potter or pressed into bricks and mortar.",
+  H3843: "Bricks of mud and straw dried in the sun or baked, stacked with mortar to build walls and towers.",
+  H730: "Cedar from Lebanon was tall, straight, fragrant timber, floated down the coast for temple and palace beams.",
+  H7848: "Acacia was hard desert wood, cut for the tabernacle's frames and the ark, overlaid with gold.",
+  H8558: "A date palm rose tall over oases and courtyards, its fronds waved in celebration and its fruit eaten sweet.",
+  H8384: "A fig tree spread broad shade in the courtyard, bearing sweet fruit in season, a sign of settled peace.",
+  G4615: "Mustard seed was among the smallest seeds sown in a garden, yet grew into a bush large enough for birds to perch in.",
+  H2406: "Wheat was the main bread grain, sown in autumn, reaped in spring, threshed, winnowed, and ground to flour.",
+  G4621: "Grain — wheat above all — threshed and ground for bread, the staple food of the household.",
+  H8184: "Barley ripened before wheat and made the cheaper bread of the poor, also fed to animals.",
+  H7794: "An ox was the farm's engine, yoked in pairs to plow fields and tread out grain on the threshing floor.",
+  H2543: "A donkey carried loads, grain, and riders on hill paths where carts could not go.",
+  H1581: "A camel carried heavy loads across dry country, kneeling to be loaded and going long stretches without water.",
+  H6629: "A flock of sheep and goats moved daily to pasture and water, counted through the fold gate at night.",
+  H5795: "Goats browsed scrub on rocky hills, giving milk and hair woven into tent cloth and sackcloth.",
+  H7462: "A shepherd walked with the flock all day, leading to grass and water, carrying a staff against predators.",
+  G4166: "A shepherd knew his sheep by name and voice, leading them out to pasture and guarding the fold door at night.",
+  H3123: "A dove was a gentle, common bird, offered by the poor at the temple and kept for its soft cooing.",
+  H6158: "A raven is a large black crow, a scavenger of the wilderness and rooftops.",
+  H697: "Locusts came in swarms that stripped fields bare in hours, a feared disaster in farming country.",
+  H1706: "Honey from wild bees in rock clefts or hives sweetened food and was carried as a gift.",
+  H2461: "Milk from sheep and goats was drunk fresh or churned and curdled into cheese and yogurt-like food.",
+  H8081: "Olive oil was pressed from crushed olives for lamps, cooking, anointing, and healing wounds.",
+  H3196: "Wine was grape juice fermented and stored in skins or jars, mixed with water at meals and feasts.",
+  H3899: "Bread was baked daily on a griddle or in a clay oven — flat loaves torn and shared at every meal.",
+  G740: "A loaf of bread, baked at home or bought in the market, broken and shared at the table.",
+  H4417: "Salt preserved food and seasoned offerings; in a hot land it kept meat from spoiling on the road.",
+  G217: "Salt seasoned food, preserved it, and was sprinkled on offerings — losing its savor made it useless.",
+  H7603: "Leaven was a piece of fermented dough kept back to raise the next batch of bread.",
+  G2219: "Leaven worked through a whole lump of dough from a small piece of old fermented dough.",
+  H4938: "A staff to lean on while walking, support for the aged and a sign of authority in a leader's hand.",
+  H7626: "A rod or staff — a shepherd's club, a ruler's scepter, and by extension the tribe led by it.",
+  H7198: "A bow of wood and sinew, strung and drawn to shoot arrows in hunting and war.",
+  H2719: "A sword was a short blade for close fighting, worn at the hip and drawn by hand.",
+  G3162: "A short sword or large knife carried at the belt, drawn for close fighting.",
+  H4043: "A shield of wood covered with leather, held on the arm to turn aside arrows and blows.",
+  G2375: "A large door-shaped shield covering the body, its leather soaked in water to quench fire arrows.",
+  H3701: "Silver was weighed out in pieces as money before coins, on scales with stone weights.",
+  H2091: "Gold was beaten into thin sheets to overlay wood, and worked into jewelry and vessels for the sanctuary.",
+  H4948: "A stone weight placed on one side of a balance to weigh silver, grain, or goods fairly in the market.",
+  H2796: "A craftsman worked wood, stone, or metal with practiced hands — engraving, carving, and building.",
+  G5045: "A carpenter or builder worked wood and stone, making doors, beams, yokes, and houses.",
+  H707: "A weaver worked threads on a loom, passing the shuttle back and forth to make cloth for garments and curtains."
+};
+function concretePictureText(strongs) {
+  for (const n of parseStrongsNumbers(strongs)) {
+    if (n in ROOT_PICTURE_UNCERTAIN) return "";
+    if (CONCRETE_PICTURES[n]) return CONCRETE_PICTURES[n];
+  }
+  return "";
+}
+function appendConcretePicture(host, opts) {
+  const text = concretePictureText(opts.strongs);
+  if (!text) return false;
+  const card = document.createElement("div");
+  card.className = "concrete-picture";
+  const head = document.createElement("p");
+  head.className = "concrete-picture-head";
+  head.textContent = "See the ancient world";
+  const body = document.createElement("p");
+  body.className = "concrete-picture-text";
+  const lead = document.createElement("strong");
+  lead.textContent = "Concrete picture: ";
+  body.append(lead, document.createTextNode(text));
+  const tag = document.createElement("p");
+  tag.className = "concrete-picture-tag";
+  tag.textContent = "Radar background note \u00b7 not Scripture. " +
+    "What the thing itself looked like and how it worked.";
+  card.append(head, body, tag);
+  host.appendChild(card);
+  return true;
+}
+/* Who & Where v334: instant name/place card
+   at the top of the panel. Exact headword
+   only — Easton (1897) first, Smith (1884)
+   second, ISBE (1915) where its shard
+   already stands loaded (never pulled into
+   Guided just for this card, named in
+   Sources). Opening lines, source and year
+   labeled, full entry behind its pill.
+   Quirinius and any name with no exact
+   entry show no card — never invented. */
+function appendWhoWhereCard(parent, label, forms) {
+  const exact = new Set([label].concat(forms || [])
+    .map(x => dictNormalize(String(x || "")
+      .replace(/['\u2019]s$/i, ""))).filter(Boolean));
+  if (!exact.size) return;
+  const slot = document.createElement("div");
+  slot.className = "who-where-slot";
+  parent.appendChild(slot);
+  const render = (sourceLabel, text) => {
+    if (!slot.isConnected || slot.childElementCount) return;
+    const key = dictNormalize(label);
+    const info = KID_WHO_WHERE[key];
+    const kind = info ? info.kind : "name";
+    const card = document.createElement("div");
+    card.className = "who-where-card";
+    const head = document.createElement("p");
+    head.className = "who-where-head";
+    head.textContent = (kind === "who" ? "Who \u2014 "
+      : kind === "where" ? "Where \u2014 " : "Name \u2014 ") + label;
+    const tag = document.createElement("p");
+    tag.className = "who-where-tag";
+    tag.textContent = (kind === "where" ? "Place background \u00b7 "
+      : kind === "who" ? "Person background \u00b7 "
+      : "Name background \u00b7 ") + sourceLabel + ", not Scripture.";
+    const body = document.createElement("p");
+    body.className = "who-where-text";
+    const lines = bulletSentences(
+      String(text || "").replace(/\u2026\s*$/, ""))
+      .filter(t => t.length > 25).slice(0, 2);
+    body.textContent = lines.length
+      ? lines.map(t => t.length > 240
+          ? t.slice(0, 237).trimEnd() + "\u2026" : t).join(" ")
+      : String(text || "").slice(0, 240);
+    const full = document.createElement("div");
+    full.className = "who-where-full hidden";
+    const fullText = document.createElement("p");
+    fullText.className = "dict-entry";
+    fullText.textContent = text;
+    const note = document.createElement("p");
+    note.className = "dict-note";
+    note.textContent = "Public domain entry, dated scholarship " +
+      "\u2014 background, not Scripture.";
+    full.append(fullText, note);
+    const pill = document.createElement("button");
+    pill.type = "button";
+    pill.className = "btn who-where-pill";
+    pill.textContent = "Read full entry \u2192";
+    pill.setAttribute("aria-expanded", "false");
+    pill.setAttribute("aria-label",
+      "Read the full " + sourceLabel + " entry for " + label);
+    pill.addEventListener("click", () => {
+      const open = full.classList.toggle("hidden") === false;
+      pill.setAttribute("aria-expanded", open ? "true" : "false");
+      pill.textContent = open
+        ? "Hide full entry" : "Read full entry \u2192";
+    });
+    card.append(head, tag, body, pill, full);
+    slot.appendChild(card);
+  };
+  Promise.all([
+    ensureDictEntry("easton", label, forms).catch(() => null),
+    ensureDictEntry("smith", label, forms).catch(() => null)
+  ]).then(([easton, smith]) => {
+    if (easton && exact.has(easton.key)) {
+      render("Easton 1897", easton.text); return;
+    }
+    if (smith && exact.has(smith.key)) {
+      render("Smith 1884", smith.text); return;
+    }
+    const isbe = window.RADAR_ISBE;
+    if (isbe && typeof isbe === "object") {
+      for (const k of exact) {
+        if (isbe[k] && !/^See /.test(String(isbe[k]).trim())) {
+          render("ISBE 1915", isbe[k]); return;
+        }
+      }
+    }
+  }).catch(() => {});
+}
+/* Surrounding paragraph v334: one quiet
+   toggle wherever a single verse stands
+   outside Read — Search, Topics, Doctrine,
+   verse peeks. Before/after exact BSB,
+   chapter edges named plainly. */
+function appendSurroundingToggle(host, ref, endV) {
+  if (!ref || ref[0] == null || ref[0] < 0) return null;
+  const wrap = document.createElement("div");
+  wrap.className = "surrounding-wrap";
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "btn surrounding-toggle";
+  btn.textContent = "Show surrounding paragraph";
+  btn.setAttribute("aria-expanded", "false");
+  btn.setAttribute("aria-label",
+    "Show the verses before and after " + refText(ref) +
+    " in exact BSB text");
+  const panel = document.createElement("div");
+  panel.className = "surrounding-panel hidden";
+  let loaded = false;
+  btn.addEventListener("click", () => {
+    const open = panel.classList.toggle("hidden") === false;
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+    btn.textContent = open
+      ? "Hide surrounding paragraph"
+      : "Show surrounding paragraph";
+    if (!open || loaded) return;
+    loaded = true;
+    panel.textContent = "Loading surrounding verses\u2026";
+    ensureBook(ref[0]).then(() => {
+      if (!panel.isConnected) return;
+      panel.innerHTML = "";
+      const data = window.RADAR_BOOKS[BOOKMETA[ref[0]].name];
+      const chapterLen = data && data.chapters[ref[1] - 1]
+        ? data.chapters[ref[1] - 1].length : ref[2];
+      const last = Math.max(ref[2], endV || ref[2]);
+      const line = (v, label) => {
+        const p = document.createElement("p");
+        p.className = "surrounding-line";
+        const t = verseTextAt(ref[0], ref[1], v);
+        p.textContent = label + " " +
+          BOOKMETA[ref[0]].name + " " + ref[1] + ":" + v +
+          " \u2014 \u201c" +
+          (t === "" ? "(blank in the BSB)" : t) + "\u201d (BSB)";
+        return p;
+      };
+      const edge = text => {
+        const p = document.createElement("p");
+        p.className = "surrounding-line surrounding-edge";
+        p.textContent = text;
+        return p;
+      };
+      if (ref[2] > 1) panel.appendChild(line(ref[2] - 1, "Before \u00b7"));
+      else panel.appendChild(edge(
+        "Start of the chapter \u2014 no verse before."));
+      if (last < chapterLen) {
+        panel.appendChild(line(last + 1, "After \u00b7"));
+      } else {
+        panel.appendChild(edge(
+          "End of the chapter \u2014 no verse after."));
+      }
+    }).catch(() => {
+      loaded = false;
+      panel.textContent = "Surrounding verses could not load " +
+        "\u2014 check the connection and try again.";
+    });
+  });
+  wrap.append(btn, panel);
+  host.appendChild(wrap);
+  return wrap;
+}
+/* Right now v334: life-moment chips atop
+   Topics. Each opens one focused card —
+   Radar selection, exact BSB anchors drawn
+   from the topic's own verses where a topic
+   stands (Tempted and Grateful carry their
+   own named anchors, no topic invented),
+   one traced word to dig, Write in Journal. */
+const LIFE_MOMENTS = [
+  { label: "Anxious", topic: "anxiety", picks: [0, 3, 8] },
+  { label: "Grieving", topic: "grief", picks: [1, 3, 6] },
+  { label: "Need Wisdom", topic: "wisdom", picks: [1, 2, 9] },
+  { label: "Forgiving", topic: "forgiveness", picks: [3, 4, 8] },
+  { label: "Tempted", refs: [
+      { book: "1 Corinthians", ch: 10, v: 13,
+        why: "Temptation named, and a way through promised." },
+      { book: "Hebrews", ch: 4, v: 15,
+        why: "A high priest who was tempted in every way." },
+      { book: "James", ch: 1, v: 12,
+        why: "Enduring trial, and the crown of life." }],
+    dig: { word: "peirasmos", orig: "\u03c0\u03b5\u03b9\u03c1\u03b1\u03c3\u03bc\u03cc\u03c2",
+      strongs: "G3986", note: "temptation, trial" } },
+  { label: "Grateful", refs: [
+      { book: "Psalm", ch: 100, v: 4,
+        why: "Enter His gates with thanksgiving." },
+      { book: "1 Thessalonians", ch: 5, v: 18,
+        why: "Give thanks in all circumstances." },
+      { book: "Colossians", ch: 3, v: 17,
+        why: "Whatever you do, giving thanks through Him." }],
+    dig: { word: "eucharisteo", orig: "\u03b5\u1f50\u03c7\u03b1\u03c1\u03b9\u03c3\u03c4\u03ad\u03c9",
+      strongs: "G2168", note: "to give thanks" } },
+  { label: "Tired", topic: "rest", picks: [3, 9, 10] }
+];
+function renderLifeMoments(container) {
+  const wrap = document.createElement("div");
+  wrap.className = "life-moments";
+  const head = document.createElement("p");
+  head.className = "life-moments-head";
+  head.textContent = "Right now";
+  const row = document.createElement("div");
+  row.className = "life-moments-row";
+  row.setAttribute("role", "group");
+  row.setAttribute("aria-label",
+    "Right now \u2014 choose a life moment");
+  const cardHost = document.createElement("div");
+  cardHost.className = "life-moment-card-host";
+  let openLabel = "";
+  LIFE_MOMENTS.forEach(moment => {
+    const chip = document.createElement("button");
+    chip.type = "button";
+    chip.className = "pill life-moment-chip";
+    chip.textContent = moment.label;
+    chip.setAttribute("aria-pressed", "false");
+    chip.setAttribute("aria-label",
+      "Right now: " + moment.label +
+      " \u2014 verses for this moment");
+    chip.addEventListener("click", () => {
+      const opening = openLabel !== moment.label;
+      openLabel = opening ? moment.label : "";
+      row.querySelectorAll(".life-moment-chip").forEach(c => {
+        const on = opening && c === chip;
+        c.classList.toggle("selected", on);
+        c.setAttribute("aria-pressed", on ? "true" : "false");
+        c.textContent = (on ? "\u2713 " : "") +
+          c.dataset.label;
+      });
+      cardHost.innerHTML = "";
+      if (!opening) return;
+      const topic = moment.topic
+        ? TOPICS.find(t => t.id === moment.topic) : null;
+      const refs = topic
+        ? moment.picks.map(i => topic.verses[i]).filter(Boolean)
+        : moment.refs;
+      const dig = topic ? topic.hinge : moment.dig;
+      const card = document.createElement("div");
+      card.className = "life-moment-card";
+      const title = document.createElement("h3");
+      title.className = "life-moment-title";
+      title.textContent = "Right now \u00b7 " + moment.label;
+      const tag = document.createElement("p");
+      tag.className = "life-moment-tag";
+      tag.textContent = "Radar selection \u00b7 exact BSB.";
+      card.append(title, tag);
+      const pseudoTopic = topic ||
+        { name: "Right now \u2014 " + moment.label };
+      refs.forEach(ref =>
+        card.appendChild(topicVerseCard(pseudoTopic, ref)));
+      if (dig) {
+        const digHead = document.createElement("p");
+        digHead.className = "life-moment-dig";
+        const strong = document.createElement("strong");
+        strong.textContent = "One word to dig: ";
+        digHead.append(strong, document.createTextNode(
+          dig.word + " (" + dig.orig + ") \u2014 " + dig.note + "."));
+        card.appendChild(digHead);
+        card.appendChild(strongsChips([dig.strongs],
+          { label: dig.word, orig: dig.orig },
+          "Study \u2014 Topics \u2014 Right now",
+          () => showView("topics")));
+      }
+      const writeBtn = document.createElement("button");
+      writeBtn.type = "button";
+      writeBtn.className = "btn primary life-moment-write";
+      writeBtn.textContent = "Write in Journal \u2192";
+      writeBtn.setAttribute("aria-label",
+        "Write a journal note for this moment: " + moment.label);
+      writeBtn.addEventListener("click", () => {
+        showView("journal");
+        setJournalMode("note");
+        const first = refs[0];
+        const chipText = first
+          ? "@" + doctrineRefLabel(first).replace("\u2013", "-") + " "
+          : "";
+        const cur = els.journalText.value || "";
+        if (chipText && !cur.includes(chipText.trim())) {
+          els.journalText.value = chipText + cur;
+          els.journalText.dispatchEvent(
+            new Event("input", { bubbles: true }));
+        }
+        try { els.journalText.focus({ preventScroll: true }); }
+        catch (e) { els.journalText.focus(); }
+      });
+      card.appendChild(writeBtn);
+      cardHost.appendChild(card);
+      card.scrollIntoView({ block: "nearest", behavior: "auto" });
+    });
+    chip.dataset.label = moment.label;
+    row.appendChild(chip);
+  });
+  wrap.append(head, row, cardHost);
+  container.appendChild(wrap);
+}
+
 /* Kid digging v100: an untraced Kid word gets the
    first-mention road where the word index honestly
    holds one — star line and See that verse, the
@@ -24567,6 +25027,7 @@ function renderEntry(e) {
     orig: e.orig, lang: e.lang,
     englishCount: e.count, englishScope: scopeName,
     meaning: e.meaning, forms: e.forms, strongs: e.strongs,
+    kind: e.kind,
     /* Heavy: badges + count basis stand visible above
        the drawers instead of inside Root & Lexicon */
     facts: heavy ? null : facts,
@@ -24586,6 +25047,11 @@ function renderEntry(e) {
   const hingeBadge = buildHingeBadge(e);
   if (hingeBadge) glance.appendChild(hingeBadge);
   glance.appendChild(buildWhyMeaning(e));
+  /* Who & Where v334: name/place card at the
+     top of the panel, exact headword only. */
+  if (e.kind === "name" && !walk) {
+    appendWhoWhereCard(glance, e.label, e.forms);
+  }
   els.panelBody.appendChild(glance);
   if (heavy) {
     facts.classList.add("heavy-facts");
@@ -24977,6 +25443,12 @@ function renderPlainWord(word) {
      line and the dig row. */
   glance.append(h, badgeRow, p);
   if (smallNote) glance.appendChild(smallNote);
+  /* Who & Where v334: an untraced name or
+     place still gets its background card
+     where an exact headword truly stands. */
+  if (/^[A-Z]/.test(word) && !walk) {
+    appendWhoWhereCard(glance, bareForm(word), [word]);
+  }
   appendVerseMatch(glance, word);
   els.panelBody.appendChild(glance);
   /* Reference ribbon stands for untraced words too:
@@ -25510,6 +25982,7 @@ function runSearch() {
           const body = document.createElement("p");
           highlightMatch(body, r.text, query);
           div.append(head, body);
+          appendSurroundingToggle(div, r.ref);
           els.searchResults.appendChild(div);
         });
         shownCount += next.length;
@@ -27531,7 +28004,12 @@ function doctrineAnchor(ref, returnLabel, returnAction) {
       returnAction: withScrollRestore(returnAction)
     });
   });
-  div.append(head, quote, read);
+  div.append(head, quote);
+  if (idx >= 0) {
+    appendSurroundingToggle(div, [idx, ref.ch, ref.v],
+      ref.endV || ref.v);
+  }
+  div.appendChild(read);
   if (idx >= 0) {
     ensureBook(idx).then(() => {
       const data = window.RADAR_BOOKS[ref.book];
@@ -27904,7 +28382,12 @@ function topicVerseCard(topic, ref) {
   const whyStrong = document.createElement("strong");
   whyStrong.textContent = "Why here: ";
   why.append(whyStrong, document.createTextNode(ref.why));
-  div.append(head, quote, why);
+  div.append(head, quote);
+  if (idx >= 0) {
+    appendSurroundingToggle(div, [idx, ref.ch, ref.v],
+      ref.endV || ref.v);
+  }
+  div.appendChild(why);
   if (ref.context) {
     const ctx = document.createElement("p");
     ctx.className = "topic-context";
@@ -27966,6 +28449,9 @@ function renderTopics() {
   grid.setAttribute("aria-label", "Choose a topic");
   const bodies = document.createElement("div");
   bodies.className = "topic-bodies";
+  /* Right now v334: life-moment chips first,
+     then the twelve-topic grid. */
+  renderLifeMoments(els.topicsList);
   els.topicsList.append(grid, bodies);
   TOPICS.forEach((topic, topicIdx) => {
     const wrap = document.createElement("div");
@@ -29790,7 +30276,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v333";
+const OFFLINE_CACHE = "radar-reference-completion-v334";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

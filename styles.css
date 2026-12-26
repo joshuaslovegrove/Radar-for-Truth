@@ -5873,3 +5873,36 @@ html[data-easy="on"] .read-together-toggle{min-height:64px}
 .read-together-question{font-size:1.1em;line-height:1.5;margin:6px 0}
 [data-read-together].read-together-on .doctrine-quote{font-size:1.3em;line-height:1.6}
 [data-read-together].read-together-on .guided-trail-verse{font-size:1.35em;line-height:1.6}
+
+/* Vivid + useful v334 */
+.concrete-picture,.who-where-card{border:2px solid var(--control-border);border-radius:16px;padding:14px 16px;margin:14px 0}
+.concrete-picture-head,.who-where-head{font-weight:bold;margin:0 0 4px;font-size:1.05em}
+.concrete-picture-text,.who-where-text{margin:0;line-height:1.6}
+.concrete-picture-tag,.who-where-tag{margin:8px 0 0;font-size:.88em;color:var(--muted);line-height:1.5}
+.who-where-tag{margin:0 0 8px}
+.who-where-pill{min-height:52px;margin-top:10px}
+.who-where-full{margin-top:10px}
+.surrounding-wrap{margin:8px 0}
+.surrounding-toggle{min-height:48px;border-radius:999px;font-weight:700}
+.surrounding-panel{margin:8px 0;padding:10px 14px;border:1px solid var(--border);border-radius:14px;background:var(--chip)}
+.surrounding-line{margin:6px 0;line-height:1.6}
+.surrounding-edge{font-style:italic;color:var(--muted)}
+.verse-peek-text .verse-peek-context{display:none}
+.verse-peek-text.show-surrounding .verse-peek-context{display:block}
+.life-moments{margin:0 0 18px}
+.life-moments-head{font-weight:bold;margin:0 0 8px;font-size:1.05em}
+.life-moments-row{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:thin}
+.life-moment-chip{flex:none;min-height:52px;padding:8px 18px;border-radius:999px;font-weight:700;white-space:nowrap}
+.life-moment-chip.selected{text-decoration:underline;text-underline-offset:4px;border-color:var(--accent)}
+.life-moment-card{border:2px solid var(--control-border);border-radius:16px;padding:14px 16px;margin:4px 0 8px}
+.life-moment-title{margin:0 0 2px}
+.life-moment-tag{margin:0 0 10px;font-size:.88em;color:var(--muted)}
+.life-moment-dig{line-height:1.6;margin:14px 0 8px}
+.life-moment-write{min-height:52px;margin-top:14px}
+html[data-easy="on"] .who-where-pill,
+html[data-easy="on"] .surrounding-toggle,
+html[data-easy="on"] .life-moment-chip,
+html[data-easy="on"] .life-moment-write{min-height:64px}
+html[data-easy="on"] .concrete-picture-text,
+html[data-easy="on"] .who-where-text,
+html[data-easy="on"] .surrounding-line{line-height:1.85}

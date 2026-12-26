@@ -5726,3 +5726,38 @@ via OpenBible.info are CC BY 4.0. Full list in
       re-checks after service-worker update
     Download All unchanged, 217 files, about
     92 MB. Cache v333.
+
+225ct. Vivid + useful v334
+    (Dec 26, 2026; Joshua 3:44 PM
+    Gemini audit spec).
+    Points:
+    - Concrete picture card in Kid and
+      Guided Root for concrete objects,
+      trades, and customs — hand table
+      by Strong's number, verified
+      physical meanings only, labeled
+      Radar background note, not
+      Scripture; debated roots never
+      pictured
+    - Who & Where instant name/place
+      card at the top of the Word
+      Panel — exact Easton (1897) or
+      Smith (1884) headword only, ISBE
+      (1915) where already loaded,
+      source/year labeled, full-entry
+      pill; untraced names included,
+      no exact entry = no card
+    - Right now life-moment chips atop
+      Topics: Anxious, Grieving, Need
+      Wisdom, Forgiving, Tempted,
+      Grateful, Tired — focused Radar
+      selection exact-BSB card, 2-3
+      anchor verses, one traced word
+      to dig, Write in Journal
+    - Show surrounding paragraph
+      toggle on Search results, Topics
+      and Doctrine verse cards, and
+      verse peeks — before/after exact
+      BSB, chapter edges named
+    Download All unchanged, 217 files, about
+    92 MB. Cache v334.
