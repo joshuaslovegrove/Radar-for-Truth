@@ -95,10 +95,6 @@ if(q.get('mode')==='kid')document.body.classList.add('trail-focus');}}catch(e){}
            control keeps its id and handler. -->
       <div class="settings-toggles" role="group" aria-label="Quick switches">
       <div class="settings-switch-row">
-        <span class="settings-switch-label" id="easySwitchLabel">Easy reading</span>
-        <button id="easySwitch" class="settings-switch" type="button" role="switch" aria-checked="false" aria-labelledby="easySwitchLabel" ><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span><span class="switch-word">Off</span></button>
-      </div>
-      <div class="settings-switch-row">
         <span class="settings-switch-label" id="studyMarksToggleLabel">Study marks</span>
         <button id="studyMarksToggle" class="settings-switch" type="button" role="switch" aria-checked="false" aria-labelledby="studyMarksToggleLabel" ><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span><span class="switch-word">Off</span></button>
       </div>
@@ -121,7 +117,7 @@ if(q.get('mode')==='kid')document.body.classList.add('trail-focus');}}catch(e){}
         <button id="settingsListenSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Listen</strong><span id="settingsListenStatus">Normal speed</span></button>
         <button id="settingsBackupSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Backup</strong><span id="settingsBackupStatus">Never backed up</span></button>
         <button id="settingsOfflineSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Offline</strong><span id="settingsOfflineStatus">Offline: checking…</span></button>
-        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v324 · licenses</span></button>
+        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v325 · licenses</span></button>
         <button id="howtoBtn" class="settings-seed-pill settings-guide-seed" type="button"
           data-guide-context="settings" aria-haspopup="dialog"
           aria-expanded="false" aria-controls="seedPopup"
@@ -131,6 +127,14 @@ if(q.get('mode')==='kid')document.body.classList.add('trail-focus');}}catch(e){}
       <div id="aaSettingsOffline" class="settings-popup-bodies">
       <div id="settingsReadingBody" class="settings-popup-body hidden">
         <p class="study-popup-intro">Text, theme, depth, and the classroom.</p>
+      <!-- Minimalist cleanup v325: Easy reading and
+           A-/A+ stand together under Text & Display;
+           Guide carries only a link here. -->
+      <p class="aa-label">Text &amp; Display</p>
+      <div class="settings-switch-row">
+        <span class="settings-switch-label" id="easySwitchLabel">Easy reading</span>
+        <button id="easySwitch" class="settings-switch" type="button" role="switch" aria-checked="false" aria-labelledby="easySwitchLabel" ><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span><span class="switch-word">Off</span></button>
+      </div>
       <p class="aa-label" id="aaFontLabel">Text size</p>
       <p class="aa-note">Starts at 17px. Easy reading: at least 28px.</p>
       <div class="aa-row" role="group" aria-labelledby="aaFontLabel">
@@ -194,11 +198,9 @@ if(q.get('mode')==='kid')document.body.classList.add('trail-focus');}}catch(e){}
       </div>
       </div>
       <div id="settingsBackupBody" class="settings-popup-body hidden">
-        <p class="study-popup-intro">Export, import, and the last backup.</p>
-        <!-- Honesty declutter v156: one line at the
-             point of use; the key-and-lock detail folds. -->
-        <p class="note">The .json backup is plain readable —
-          treat it like the journal itself, somewhere private.</p>
+        <!-- Minimalist cleanup v325: one calm
+             sentence; detail stands in Learn more. -->
+        <p class="note">Saved on this device — export a .json backup to keep a permanent copy.</p>
         <p class="note" id="settingsLastBackup">Never backed up</p>
         <details class="honesty-fold">
           <summary>Learn more — about this backup file</summary>
@@ -235,7 +237,6 @@ if(q.get('mode')==='kid')document.body.classList.add('trail-focus');}}catch(e){}
         <p id="backupStatus" class="note" role="status"></p>
       </div>
       <div id="settingsOfflineBody" class="settings-popup-body hidden">
-        <p class="study-popup-intro">Download All and install on this device.</p>
       <div class="offline-actions">
         <p id="offlineStatusLine" class="note offline-status-line" role="status">Offline: checking…</p>
         <button id="downloadAllBtn" class="btn primary" type="button">Download All for Offline</button>
@@ -292,7 +293,7 @@ What happened, or what I wish for:</textarea>
       </div>
       <div id="settingsSourcesBody" class="settings-popup-body hidden">
         <p class="study-popup-intro">Where every word and source comes from.</p>
-        <p class="aa-version">Radar for Truth — v324</p>
+        <p class="aa-version">Radar for Truth — v325</p>
         <div class="study-popup-choices">
           <button id="bsbCountsChoice" class="study-popup-choice"
             type="button" aria-haspopup="dialog"
@@ -1334,12 +1335,11 @@ What happened, or what I wish for:</textarea>
            mode honestly when one starts. -->
       <div class="help-settings-links" role="group"
         aria-label="Settings shortcuts">
-        <div class="settings-switch-row guide-easy-row">
-          <span class="settings-switch-label" id="guideEasySwitchLabel">Easy reading<br><small>Bigger words and buttons.</small></span>
-          <button id="guideEasySwitch" class="settings-switch" type="button" role="switch" aria-checked="false" aria-labelledby="guideEasySwitchLabel"><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span><span class="switch-word">Off</span></button>
-        </div>
         <div class="guide-settings-row" role="group"
-          aria-label="Settings shortcuts — mode, lesson marks, classroom">
+          aria-label="Settings shortcuts — Easy reading, mode, lesson marks, classroom">
+          <button class="btn help-settings-link guide-setting-pill" type="button"
+            data-settings-link="easy"
+            aria-label="Easy reading — open in Settings, Reading, Text and Display">Easy reading</button>
           <button class="btn help-settings-link guide-setting-pill" type="button"
             data-settings-link="mode"
             aria-label="Deep dive mode — open in Settings">Mode</button>
@@ -1460,10 +1460,9 @@ What happened, or what I wish for:</textarea>
       </details>
       <details class="faq-details">
         <summary>Words or buttons too small?</summary>
-        <p class="note">Turn on <strong>Easy reading</strong> at
-          the top of this Guide page, or in
-          <strong>Settings</strong> — both
-          switches share the one setting. Words and buttons
+        <p class="note">Turn on <strong>Easy reading</strong> in
+          <strong>Settings → Reading → Text &amp; Display</strong>,
+          beside the A− / A+ text size. Words and buttons
           grow (reading text starts at 17px; A− / A+ run about
           12–32px, Easy reading lifts to at least 28px and
           allows 40px, before browser zoom or phone font size),
@@ -1778,8 +1777,8 @@ What happened, or what I wish for:</textarea>
       <details class="faq-details">
         <summary id="guide-install">How do I put Radar on my home screen?</summary>
         <p class="note">Tap the <strong>⬇ Install app</strong> pill on the
-          Read screen — or the button below. Once Radar is
-          installed, that pill retires on its own. Radar checks
+          Read screen. Once dismissed or installed, Install
+          stands in <strong>Settings → Offline</strong>. Radar checks
           your phone first, then shows
           only the taps your phone needs — one tap when your
           browser offers it, plain numbered steps when it does not.
@@ -1787,8 +1786,9 @@ What happened, or what I wish for:</textarea>
           journal carry over. If you opened Radar inside Facebook
           or another app, install cannot happen in there: the steps
           show how to open Radar in Chrome or Safari first.</p>
-        <button class="btn primary install-open guide-install-btn" type="button"
-          aria-haspopup="dialog" aria-controls="seedPopup" aria-expanded="false">⬇ Install Radar on this device</button>
+        <button class="btn primary guide-install-btn" type="button"
+            data-settings-link="offline"
+            aria-label="Install app — open in Settings, Offline">Install in Settings → Offline</button>
       </details>
       <details class="faq-details">
         <summary id="guide-request">How do I make a request or report a problem?</summary>
@@ -1978,13 +1978,9 @@ What happened, or what I wish for:</textarea>
       aria-label="Saved path (study trail) — tap to see the steps and CLEAR">Saved path (1)</button>
     <button id="panelBack" class="btn panel-top-btn uniform-back panel-back-btn" type="button"
       aria-label="Back one step in the study trail" title="Back one step">←</button>
-    <span id="panelModeSwitch" class="panel-mode-switch" role="group"
-      aria-label="Deep dive mode: Guided or Reference">
-      <button id="panelModeGuided" class="btn panel-mode-btn" type="button"
-        aria-pressed="true" aria-label="Deep dive mode: Guided (chosen)">Guided</button>
-      <button id="panelModeReference" class="btn panel-mode-btn" type="button"
-        aria-pressed="false" aria-label="Deep dive mode: Reference">Reference</button>
-    </span>
+    <button id="panelDepthPill" class="btn panel-depth-pill" type="button"
+      aria-haspopup="dialog" aria-controls="seedPopup" aria-expanded="false"
+      aria-label="Deep dive mode: Guided — tap to choose Kid, Guided, or Reference">Guided ▾</button>
     <button id="panelClose" class="btn panel-top-btn panel-close-btn uniform-close" type="button"
       aria-label="Close the deep dive and keep my place">✕</button>
   </div>

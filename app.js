@@ -1,3 +1,4 @@
+/* Minimalist cleanup v325 (Joshua Dec 26, 2026 2:00 PM spec): Guide Easy switch removed (link to Settings Reading Text & Display, Easy + A-/A+ grouped); Install tucked in Settings Offline once Read note dismissed, Guide install road points there; panel header one quiet depth pill opening Kid/Guided/Reference chooser; footer Save one-tap Saved check state, Add note Fruit optional secondary; ? marks and starter nudges auto-retire after Word/Root/Branch/Fruit each opened 3 times unless reader chose otherwise, Settings switch restores; Backup/Offline one-sentence summaries, detail in Learn more. BSB, labels, shortcuts, backup shape preserved. Cache v325. */
 /* Kid picture/spot/do/treasure v324 (Joshua Dec 26, 2026 1:47 PM spec): Kid only — Picture It box under What it means (treasure picture lines + established root pictures + hand kid comparisons, debated roots never pictured, labeled Radar kid note not Scripture); Spot It questions in Check it in Scripture drawn from shown exact BSB verses, labeled Radar check question; Do together family pill on story cards (table talk + 60-second draw/act from opening shown, labeled Radar family prompt); Chapter Treasure fallback for the 844 chapters without an Egermeier story (345 of 1,189 covered) — one Radar-selected exact BSB verse, tappable word to dig with First shows up where true, Trail milestone badge where a milestone stands in the chapter; no invented retelling. Cache v324. */
 /* Guided context/spectrum/culture/application v323 (Joshua Dec 26, 2026 1:36 PM spec): Guided only — What's happening here context line under pinned verse from chapter/book overview labeled Radar overview not Scripture; sense spectrum in Root Senses from STEPBible lemma glosses (named as STEPBible's, never claimed as BSB rendering) with tappable exact-BSB verse peeks; World behind the text culture card opening lines Easton/Smith/ISBE-held/Josephus/Philo labeled source/year with Reference road; Fruit application chips + Pin to today's Check-in (local, backup-carried, no streaks). Cache v323. */
 /* Real-life topics v322 (Joshua Dec 26, 2026): Branch popup topic pill, 12 topics, honest mapping hinge/hand/verse bases named. Cache v322. */
@@ -3860,7 +3861,10 @@ function classroomDefaults(open) {
     openEverything: !!open,
     exploredBranch: !!open,
     exploredFruit: !!open,
-    heavyOffered: !!open
+    heavyOffered: !!open,
+    sectionOpens: { word: open ? 3 : 0,
+      root: open ? 3 : 0, branch: open ? 3 : 0,
+      fruit: open ? 3 : 0 }
   };
 }
 let classroom = store.get("classroom", null);
@@ -3884,9 +3888,64 @@ if (classroomWasFresh) {
   }
   if (typeof classroom.dives !== "number" ||
       !(classroom.dives >= 0)) classroom.dives = 0;
+  /* Minimalist cleanup v325: section-open counts
+     for ? auto-retire; experienced readers start
+     at the threshold, new readers count up. */
+  if (!classroom.sectionOpens ||
+      typeof classroom.sectionOpens !== "object" ||
+      Array.isArray(classroom.sectionOpens)) {
+    classroom.sectionOpens = d.sectionOpens;
+  }
+  for (const k of ["word", "root", "branch", "fruit"]) {
+    const v = classroom.sectionOpens[k];
+    classroom.sectionOpens[k] =
+      (typeof v === "number" && v >= 0)
+        ? Math.min(3, Math.floor(v))
+        : d.sectionOpens[k];
+  }
 }
 function saveClassroom() {
   store.set("classroom", classroom);
+}
+/* Minimalist cleanup v325: ? lesson marks and
+   starter nudges retire on their own once Word,
+   Root, Branch, and Fruit have each opened three
+   times — unless the reader already chose Show or
+   Hide in Settings (qChoice), whose word always
+   wins. Settings ? switch brings every mark back
+   and resets the count. Walks never count and
+   always show the marks. */
+function noteSectionOpen(key) {
+  if (typeof walk !== "undefined" && walk) return;
+  if (!classroom.sectionOpens) return;
+  if ((classroom.sectionOpens[key] || 0) < 3) {
+    classroom.sectionOpens[key] =
+      (classroom.sectionOpens[key] || 0) + 1;
+    saveClassroom();
+  }
+  maybeAutoRetireHints();
+}
+function maybeAutoRetireHints() {
+  if (classroom.qChoice || !questionMarks) return;
+  const o = classroom.sectionOpens || {};
+  if (!["word", "root", "branch", "fruit"]
+      .every(k => (o[k] || 0) >= 3)) return;
+  classroom.bannerSeen = true;
+  saveClassroom();
+  dismissHint("dive");
+  dismissHint("question");
+  document.querySelectorAll(".micro-tip-wrap")
+    .forEach(w => w.classList.add("micro-tip-fading"));
+  setTimeout(() => {
+    if (!classroom.qChoice && questionMarks) {
+      setQuestionMarks(false);
+    }
+  }, reducedMotionSafe() ? 0 : 550);
+}
+function reducedMotionSafe() {
+  return !!(window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)")
+      .matches);
 }
 /* Footer tip v134: first session only. The flag
    is written at boot, so the tip can stand all
@@ -3923,6 +3982,7 @@ function classroomHintsActive() {
    A prior Hide choice always wins; nothing is
    resurrected against the reader's word. */
 function classroomNoteDive() {
+  noteSectionOpen("word");
   classroomUnlockNote = null;
   for (const k of Object.keys(classroomHintLive)) {
     delete classroomHintLive[k];
@@ -4600,7 +4660,7 @@ const els = {};
 ["placePillBtn","pickerPanel","pickerTitle","pickerBody","pickerQuick",
  "pickerBack","pickerCancel","pickerFilterForm","pickerFilterInput","pickerFilterStatus","bookNote","overviewToggle","contextCard","chapterHeading","verses",
  "panel","panelBackdrop","panelBody","panelFoot","panelVerse","panelTrail","panelTrailBtn",
- "panelModeSwitch","panelModeGuided","panelModeReference",
+ "panelDepthPill",
  "panelDrag",
  "portionBar","journalRef","journalText",
  "journalList","journalStatus","themeDark","themeLight","studyMarksToggle","marksLegend","aaBtn","aaPopover","aaClose",
@@ -5211,40 +5271,62 @@ function setDiveMode(mode, opts) {
   btn.addEventListener("click", () =>
     setDiveMode(mode, { explicit: true }));
 });
-/* Small Guided/Reference switch v160 (Joshua, Dec 25
-   2026, 5:31 AM): header center, small visual, honest
-   48px targets. Kid stays in Settings/Help — in Kid
-   mode the switch rests hidden, never trapping the
-   reader. Walks disable it so steps stay exact.
-   Switching is explicit, same road as Settings:
-   remembered, and Reference opens the classroom. */
+/* Minimalist cleanup v325: one quiet depth pill
+   in the panel header names the current depth
+   (Kid, Guided, or Reference) and opens the
+   3-way chooser on tap. Walks rest it so steps
+   stay exact; Trail focus hides it so kids stay
+   focused. Choosing is explicit, same road as
+   Settings: remembered, Reference opens the
+   classroom. */
 function paintPanelModeSwitch() {
-  if (!els.panelModeSwitch) return;
-  const kid = diveMode === "kid";
-  els.panelModeSwitch.classList.toggle("hidden", kid);
-  [["light", els.panelModeGuided],
-   ["heavy", els.panelModeReference]].forEach(([mode, btn]) => {
-    if (!btn) return;
-    btn.disabled = !!walk;
-    btn.setAttribute("aria-pressed",
-      diveMode === mode ? "true" : "false");
-    btn.setAttribute("aria-label", "Deep dive mode: " +
-      MODE_LABELS[mode] +
-      (diveMode === mode ? " (chosen)" : "") +
-      (walk ? " — switch rests during the walk" : ""));
-    btn.title = walk
-      ? "Mode switch rests during the walk"
-      : "Deep dive mode: " + MODE_LABELS[mode];
+  const pill = els.panelDepthPill;
+  if (!pill) return;
+  const guarded = typeof trailFocus !== "undefined" &&
+    trailFocus;
+  pill.classList.toggle("hidden", !!guarded);
+  pill.disabled = !!walk;
+  pill.textContent = MODE_LABELS[diveMode] + " \u25be";
+  pill.setAttribute("aria-label",
+    "Deep dive mode: " + MODE_LABELS[diveMode] +
+    (walk ? " — switch rests during the walk"
+          : " — tap to choose Kid, Guided, or Reference"));
+  pill.title = walk
+    ? "Mode switch rests during the walk"
+    : "Deep dive mode: " + MODE_LABELS[diveMode];
+}
+if (els.panelDepthPill) {
+  els.panelDepthPill.addEventListener("click", () => {
+    if (walk || (typeof trailFocus !== "undefined" &&
+        trailFocus)) return;
+    const body = document.createElement("div");
+    body.className = "depth-chooser-body";
+    const intro = document.createElement("p");
+    intro.className = "study-popup-intro";
+    intro.textContent =
+      "Depth changes how much shows — BSB words never change.";
+    body.appendChild(intro);
+    const list = document.createElement("div");
+    list.className = "study-popup-choices";
+    list.setAttribute("role", "group");
+    list.setAttribute("aria-label", "Choose deep dive mode");
+    [["kid", "Kid"], ["light", "Guided"],
+     ["heavy", "Reference"]].forEach(([mode, label]) => {
+      list.appendChild(studyPopupChoice(label, null,
+        DIVE_MODE_NOTES[mode],
+        () => setDiveMode(mode, { explicit: true }),
+        diveMode === mode));
+    });
+    body.appendChild(list);
+    els.panelDepthPill.setAttribute("aria-expanded", "true");
+    const ok = openSeedPopup(els.panelDepthPill, body,
+      "Deep dive mode", () =>
+        els.panelDepthPill.setAttribute(
+          "aria-expanded", "false"));
+    if (!ok) els.panelDepthPill.setAttribute(
+      "aria-expanded", "false");
   });
 }
-[["light", els.panelModeGuided],
- ["heavy", els.panelModeReference]].forEach(([mode, btn]) => {
-  if (!btn) return;
-  btn.addEventListener("click", () => {
-    if (walk || diveMode === "kid") return;
-    setDiveMode(mode, { explicit: true });
-  });
-});
 /* Classroom options v214: Settings carries both
    choices as pills — Starter unlocks (curiosity)
    and Everything open. Selected stands with check
@@ -5304,8 +5386,6 @@ paintClassroomSettings();
 function applyEasyReading() {
   document.documentElement.dataset.easy =
     easyReading ? "on" : "off";
-  paintSwitch(document.getElementById("guideEasySwitch"),
-    easyReading);
   paintSwitch(els.easySwitch, easyReading);
   const note = easyReading
     ? "Easy reading is on: bigger words and buttons, " +
@@ -5336,12 +5416,6 @@ function setEasyReading(on) {
     document.body.classList.remove("tabs-hidden");
   }
 }
-const guideEasySwitch =
-  document.getElementById("guideEasySwitch");
-if (guideEasySwitch) {
-  guideEasySwitch.addEventListener("click", () =>
-    setEasyReading(!easyReading));
-}
 if (els.easySwitch) {
   els.easySwitch.addEventListener("click", () =>
     setEasyReading(!easyReading));
@@ -5357,9 +5431,10 @@ function applyQuestionMarks() {
   paintSwitch(els.questionSwitch, questionMarks);
   const note = questionMarks
     ? "Small ? circles on the left explain each " +
-      "part of the panel. New here? Tap a ? first " +
-      "— that is the lesson. Each ? can retire " +
-      "on its own once learned."
+      "part of the panel. They retire on their own " +
+      "after Word, Root, Branch, and Fruit have " +
+      "each opened a few times; this switch " +
+      "brings them back anytime."
     : "? marks are hidden. Turn the ? lesson marks " +
       "switch on to bring every ? back anytime.";
   if (els.questionNote) els.questionNote.textContent = note;
@@ -5379,6 +5454,12 @@ function setQuestionMarks(show) {
        back, ones retired one by one included. */
     questionRetired = {};
     store.set("questionRetired", questionRetired);
+    /* v325 manual reset: Show restarts the
+       auto-retire count; qChoice keeps the
+       reader's explicit choice in charge. */
+    classroom.sectionOpens =
+      { word: 0, root: 0, branch: 0, fruit: 0 };
+    saveClassroom();
     document.querySelectorAll(".micro-tip-retired")
       .forEach(w => w.classList.remove("micro-tip-retired"));
     dismissHint("questionRestore");
@@ -5908,7 +5989,7 @@ const GUIDE_POPUPS = {
   settings: {
     title: "Guide — Settings",
     points: [
-      "Switches first: Easy reading, marks, prompts.",
+      "Switches first: marks and prompts. Easy reading stands in Reading.",
       "Seeds next: Reading, Listen, Backup, Offline, Sources, Guide.",
       "Tap a seed: choices open in a popup.",
       "Close returns exact — nothing moves underneath."
@@ -5984,7 +6065,7 @@ function openGuidePopup(btn, context) {
     } else if (choice === "full") {
       list.appendChild(studyPopupChoice(
         "Open full Guide", null,
-        "Search, questions, Easy reading",
+        "Search and questions",
         () => { setAaOpen(false); openHelp(); }, false));
     }
   });
@@ -6014,14 +6095,15 @@ function openSettingsAt(which) {
   /* Settings seeds v215: shortcuts land on the switch
      itself, or break the right seed popup open and
      focus the chosen control inside it. */
-  const seedFor = { mode: "reading", classroom: "reading",
-    offline: "offline" };
+  const seedFor = { easy: "reading", mode: "reading",
+    classroom: "reading", offline: "offline" };
   const target = which === "easy" ? els.easySwitch
     : which === "mode"
     ? ({ kid: els.diveModeKid, light: els.diveModeLight,
          heavy: els.diveModeHeavy })[diveMode]
     : which === "offline"
-    ? document.getElementById("downloadAllBtn")
+    ? (document.getElementById("installAppBtn") ||
+       document.getElementById("downloadAllBtn"))
     : which === "classroom"
     ? ((classroom.grandfathered ||
         classroom.openEverything)
@@ -7989,6 +8071,8 @@ function makeDrawer(parent, layer, label, legacyLayers, explainerKey) {
       paintStageDots();
       /* Classroom v134: first Root/Branch expansion
          teaches itself with a one-line hint. */
+      noteSectionOpen(
+        layer === "meaning" ? "root" : "branch");
       classroomSectionHint(
         layer === "meaning" ? "root" : "branch", body);
       /* Starter unlock v135: curiosity opens the
@@ -8415,6 +8499,7 @@ function seedPill(parent, key, glyph, label, opts) {
     head.classList.toggle("seed-pill-open", open);
   };
   const set = (v, instant) => {
+    if (v && key === "fruit") noteSectionOpen("fruit");
     if (v && key === "fruit" &&
         typeof studyStack !== "undefined" && studyStack.length) {
       touchSeed(studyStack[studyStack.length - 1],
@@ -16578,6 +16663,20 @@ function renderPanel() {
     () => {});
   const saveBtn = saveRow.querySelector(".bridge-btn");
   const saveStatus = saveRow.querySelector(".bridge-status");
+  /* Minimalist cleanup v325: one tap saves; the
+     button itself confirms Saved \u2713 briefly,
+     then stands ready again. Add note (Fruit)
+     stays optional, never required to save. */
+  const flashSaved = () => {
+    saveBtn.textContent = "Saved \u2713";
+    saveBtn.classList.add("saved-flash");
+    setTimeout(() => {
+      if (saveBtn.isConnected) {
+        saveBtn.textContent = "Save to Journal";
+        saveBtn.classList.remove("saved-flash");
+      }
+    }, 2200);
+  };
   saveBtn.addEventListener("click", () => {
     /* One save v201: word/trail + note + tags in
        one tap. Empty note saves the word alone.
@@ -16600,6 +16699,7 @@ function renderPanel() {
     if (alreadySaved && !notePending) {
       saveStatus.textContent =
         "Already saved to Journal \u2713";
+      flashSaved();
       return;
     }
     let savedTrail = null;
@@ -16681,6 +16781,7 @@ function renderPanel() {
           ? "Pinned \u2713 \u2014 word already saved."
           : "Tagged \u2713 \u2014 word already saved.") + tagText;
     }
+    flashSaved();
     if (node.type === "entry" && node.id === "created") {
       firstChapterAdvance(3);
     }
@@ -16808,7 +16909,7 @@ function renderPanel() {
   } else {
     const fruit = seedPill(foot, "fruit", "\u25ce",
       diveMode === "kid" ? "Tell — question & note"
-                         : "Save & note — Fruit",
+                         : "Add note — Fruit",
       { freshClosed: true, popup: true,
         explainerKey: "question" });
     fruit.body.appendChild(buildOneGoodQuestion(node));
@@ -16832,6 +16933,12 @@ function renderPanel() {
       saveBtn.click();
       fruitSaveStatus.textContent =
         saveStatus.textContent || "";
+      fruitSaveBtn.textContent = saveBtn.textContent;
+      setTimeout(() => {
+        if (fruitSaveBtn.isConnected) {
+          fruitSaveBtn.textContent = "Save to Journal";
+        }
+      }, 2200);
     });
     fruitSaveRow.append(fruitSaveBtn, fruitSaveStatus);
     fruit.body.appendChild(fruitSaveRow);
@@ -27610,6 +27717,12 @@ function validateBackupData(data) {
     }
     if ("dives" in c && (typeof c.dives !== "number" ||
         c.dives < 0)) return bad("classroom");
+    if ("sectionOpens" in c &&
+        (!plain(c.sectionOpens) ||
+         Object.values(c.sectionOpens).some(v =>
+           typeof v !== "number" || v < 0))) {
+      return bad("classroom");
+    }
     for (const f of ["hintsSeen", "unlocks"]) {
       if (f in c && (!plain(c[f]) ||
           Object.values(c[f])
@@ -28117,7 +28230,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v324";
+const OFFLINE_CACHE = "radar-reference-completion-v325";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
@@ -29822,6 +29935,13 @@ setupFirstChapter();
       pill.classList.add("hidden");
       return;
     }
+    /* Minimalist cleanup v325: once the Read
+       install note is dismissed, Install stands
+       only in Settings \u2192 Offline. */
+    if (store.get("installHintDismissed", false)) {
+      pill.classList.add("hidden");
+      return;
+    }
     pill.classList.remove("hidden");
     pill.textContent = deferred
       ? "⬇ Install app — one tap" : "⬇ Install app";
@@ -29971,6 +30091,7 @@ setupFirstChapter();
   if (dismiss) dismiss.addEventListener("click", () => {
     store.set("installHintDismissed", true);
     if (whisper) whisper.classList.add("hidden");
+    if (pill) pill.classList.add("hidden");
   });
   paintPill();
   /* First-visit note: waits for a quiet moment — no

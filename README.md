@@ -5456,3 +5456,44 @@ via OpenBible.info are CC BY 4.0. Full list in
       dark/light, offline stand
     Download All unchanged, 217 files, about
     92 MB. Cache v324.
+
+225ck. Minimalist cleanup v325
+    (Dec 26, 2026; Joshua pasted spec:
+    reduce visual noise and duplicate
+    controls, 100% functionality kept).
+    Points:
+    - Guide Easy reading switch removed;
+      Guide carries an Easy reading link
+      to Settings -> Reading, where Easy
+      reading and A-/A+ stand together
+      under Text & Display
+    - Install tucked in Settings ->
+      Offline once the Read install note
+      is dismissed; Guide install road
+      points there; first-visit note and
+      Read pill stand until dismissed
+      or installed, then retire
+    - Word Panel header: one quiet depth
+      pill (Kid / Guided / Reference)
+      opens the 3-way chooser; walks rest
+      it, Trail focus hides it
+    - Footer Save to Journal saves in one
+      tap and confirms Saved check on the
+      button briefly; Add note (Fruit)
+      stays optional secondary
+    - ? lesson marks and starter nudges
+      auto-retire after Word, Root,
+      Branch, and Fruit have each opened
+      three times, unless the reader
+      already chose Show/Hide; Settings
+      ? switch restores and resets
+    - Settings Backup and Offline carry
+      one calm sentence each by default;
+      privacy, Safari cache, and technical
+      detail stand in Learn more
+    - BSB text, checksums, source labels,
+      keyboard shortcuts, and .json
+      backup compatibility unchanged;
+      Read view stays distraction-free
+    Download All unchanged, 217 files, about
+    92 MB. Cache v325.

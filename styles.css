@@ -5679,3 +5679,35 @@ html[data-easy="on"] .panel-verse:has(.guided-context){max-height:13em}
 html[data-easy="on"] .kid-picture-it-text,
 html[data-easy="on"] .kid-do-line{line-height:1.85}
 html[data-easy="on"] .kid-treasure-chapter .kid-card-btn{min-height:64px}
+
+/* Minimalist cleanup v325: one quiet depth pill
+   in the panel header; ? marks fade as they
+   auto-retire; Save confirms in place. */
+.panel-depth-pill{
+  flex:none;margin-inline:auto;min-height:48px;min-width:96px;
+  padding:8px 16px;border:2px solid var(--control-border);
+  border-radius:999px;background:transparent;color:var(--text);
+  font:inherit;font-weight:bold;font-size:min(.9em,18px);
+  white-space:nowrap;cursor:pointer;
+}
+.panel-depth-pill.hidden{display:none}
+.panel-depth-pill:disabled{opacity:.55}
+.panel-depth-pill:focus-visible{
+  outline:4px solid var(--accent);outline-offset:2px;
+}
+html[data-easy="on"] .panel-depth-pill{
+  min-height:60px;font-size:min(.95em,20px);padding:10px 20px;
+}
+@media (max-width:380px){
+  .panel-depth-pill{min-width:84px;padding:6px 10px;
+    font-size:min(.82em,15px)}
+  .panel-unified-head .panel-trail-btn{padding-inline:6px}
+}
+.micro-tip-wrap{transition:opacity 500ms ease-out}
+.micro-tip-wrap.micro-tip-fading{opacity:0}
+@media (prefers-reduced-motion: reduce){
+  .micro-tip-wrap{transition:none}
+}
+.save-journal-btn.saved-flash{
+  text-decoration:underline;text-underline-offset:4px;
+}
