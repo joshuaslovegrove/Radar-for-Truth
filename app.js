@@ -1,3 +1,36 @@
+/* Reference completion batch 10 v261 (Dec 25, 2026):
+   Gesenius checking batch 11, larger — next 240
+   checked, 185 stand (1,133 total), 44 corrected
+   trims, 11 pulled (H8328 H2820 H6539 H7939 H8003
+   H5713 H7287 H7761 H7497 H8559 H3003); 4,547
+   unchecked labeled; next H4805. Not-yet
+   conservative subgate named: lc1 noun/verb hapax
+   new entries (79 OT + 147 NT; cots/mists/spice
+   held — extended numbers with no senses entry)
+   + u2 verified severity/tearing + clean FORM-U1
+   patches where the target stands share >=70 and
+   standard (22 OT + 25 NT) + trumpets; traced
+   4,387 OT / 2,367 NT; coverage Genesis 84.1%,
+   OT 79.6%, NT 80.3%. Partials fixable set:
+   Treasury unreachable 3 John 1:15 key merged
+   into 1:14 (29,320 keys, 225,035 refs), counts
+   drift corrected, senses absence wording true
+   for extended vs classic numbers, Septuagint
+   lone-aleph line suppressed (text-only 9 words /
+   11 forms) and reverse bridge cap labeled with
+   More, Henry label per entry (excerpt vs full
+   section), ISBE See references followed or their
+   absence named, JFB absence row in its 11
+   chapters without a note. Reference lemma
+   upgrades (same v261, Heavy only; Kid/Guided
+   unchanged): top-three books by occurrence,
+   translation-breakdown filter pills on the
+   STEPBible glosses (labeled as glosses, never
+   claimed as the BSB's word), and honest limit
+   labels where the data carries no morphology
+   or original word order — no badge or ribbon
+   guessed.
+   Download All 133 files, about 48 MB. */
 /* Reference completion batch 9 v260 (Dec 25, 2026;
    Joshua, 10:33 PM: next): Gesenius checking
    batch 10, larger — next 200 checked, 154 stand
@@ -16292,11 +16325,11 @@ const PANEL_EXPLAINERS = {
       "Most untraced words are names, places, or " +
       "everyday connector words. About 80 in 100 " +
       "content words are traced so far (79.6% Old " +
-      "Testament, 80.1% New Testament), and the " +
+      "Testament, 80.3% New Testament), and the " +
       "traced set grows by verification, not by " +
       "filling blanks.",
     heavy: "Not yet traced, by the counting rule: " +
-      "79.6% of Old Testament and 80.1% of New " +
+      "79.6% of Old Testament and 80.3% of New " +
       "Testament content words carry a " +
       "verified root (parts of compound words " +
       "counted, small connector words left out). Most untraced words " +
@@ -17064,7 +17097,10 @@ function appendTreasury(thread, origin, forms) {
     note.textContent = "Cross-references for " + refText(origin) +
       " from the Treasury of Scripture Knowledge (c. 1830, " +
       "public domain), via OpenBible.info (CC BY 4.0). " +
-      "Top references shown; verse text is exact BSB.";
+      "Top " + refs.length + " shown, ranked by OpenBible " +
+      "votes (top ten per verse at most); more stand in " +
+      "the full Treasury. A range preview shows its first " +
+      "verse; verse text is exact BSB.";
     tskPill.body.appendChild(note);
     const list = document.createElement("div");
     list.className = "ref-preview-list";
@@ -17216,15 +17252,15 @@ const THAYER_BASE = {
   G5405: ["G5404", "Phoenix, the place in Crete"]
 };
 /* Gesenius verification v146: the checked set —
-   904 high-traffic extracts verified against
+   1,133 high-traffic extracts verified against
    BDB (1906), traced Plain sense, and cited
    verses in exact BSB. Corrected subset had
    homograph leads trimmed or Hebrew reference
    numbering aligned to BSB in checking. Any
    H-number not listed keeps the unchecked
    label exactly. */
-const GESENIUS_CHECKED = new Set(("H1 H68 H85 H87 H113 H120 H127 H136 H157 H168 H176 H216 H226 H251 H259 H310 H341 H376 H398 H408 H410 H430 H505 H517 H518 H530 H539 H559 H582 H589 H595 H622 H776 H779 H784 H859 H875 H894 H935 H996 H1004 H1058 H1060 H1062 H1129 H1144 H1245 H1254 H1285 H1293 H1320 H1323 H1353 H1366 H1471 H1571 H1588 H1732 H1768 H1818 H1823 H1870 H1904 H1931 H1961 H1980 H2005 H2009 H2022 H2063 H2077 H2088 H2091 H2142 H2233 H2320 H2332 H2398 H2403 H2416 H2428 H2472 H2568 H2580 H2585 H2719 H2822 H2896 H3027 H3045 H3063 H3068 H3091 H3117 H3130 H3201 H3205 H3220 H3254 H3290 H3318 H3327 H3372 H3381 H3389 H3423 H3427 H3519 H3532 H3541 H3559 H3588 H3605 H3615 H3627 H3651 H3701 H3709 H3808 H3820 H3824 H3899 H3915 H3947 H3966 H3967 H3999 H4057 H4100 H4135 H4150 H4191 H4196 H4264 H4294 H4310 H4325 H4390 H4397 H4421 H4427 H4428 H4438 H4480 H4503 H4616 H4639 H4643 H4672 H4714 H4725 H4872 H4940 H4941 H4994 H5030 H5046 H5088 H5104 H5159 H5175 H5186 H5288 H5307 H5315 H5337 H5375 H5397 H5414 H5439 H5467 H5493 H5551 H5647 H5650 H5674 H5704 H5750 H5769 H5771 H5800 H5828 H5869 H5892 H5927 H5930 H5971 H5973 H5975 H6083 H6086 H6106 H6213 H6215 H6256 H6327 H6440 H6485 H6529 H6547 H6629 H6662 H6663 H6680 H6754 H6942 H6944 H6963 H6965 H7014 H7121 H7126 H7130 H7198 H7200 H7218 H7225 H7227 H7235 H7259 H7272 H7307 H7354 H7451 H7458 H7621 H7626 H7650 H7651 H7704 H7725 H7760 H7901 H7969 H7971 H8010 H8034 H8064 H8085 H8104 H8141 H8147 H8179 H8193 H8198 H8199 H8269 H8283 H8297 H8352 H8354 H8392 H8432 H8451 H8478 H8081 H2691 H929 H7311 H7453 H241 H352 H1540 H5612 H6 H3383 H4687 H7223 H4124 H669 H4430 H2205 H3898 H7462 H7970 H977 H7592 H995 H1755 H2026 H4399 H312 H1984 H1875 H2351 H6607 H2930 H389 H5437 H1368 H5127 H5608 H4194 H8145 H6726 H2451 H6828 H3680 H5048 H5060 H5712 H7230 H7665 H4519 H5265 H8130 H5656 H6605 H758 H2490 H2583 H3644 H7291 H227 H3162 H3196 H5158 H8050 H3225 H3426 H4605 H5178 H5483 H2450 H3678 H6437 H637 H1568 H2076 H4557 H5387 H6153 H8121 H2346 H6435 H6499 H6912 H7604 H7931 H954 H2706 H6908 H3581 H2534 H2677 H5066 H7993 H2803 H6951 H3920 H4054 H6664 H7393 H6471 H3190 H3956 H4467 H8313 H8441 H6918 H6999 H5012 H8210 H269 H3034 H8267 H1115 H5045 H5982 H7676 H3847 H3671 H4481 H6862 H7535 H8083 H8111 H5162 H7992 H3498 H5983 H1157 H1350 H3379 H5922 H8548 H4758 H7323 H3499 H7911 H4592 H6996 H7341 H3282 H5785 H7637 H1481 H8334 H2543 H426 H753 H1197 H2015 H2181 H2889 H2891 H3667 H8057 H256 H1616 H1847 H3754 H5797 H2220 H2734 H5462 H7657 H8549 H5676 H7892 H8045 H3206 H6098 H1817 H2931 H567 H6051 H6924 H6285 H8074 H1167 H3092 H7069 H7350 H1995 H349 H1035 H2145 H3083 H3606 H3809 H6031 H7043 H7133 H4910 H5641 H5826 H1964 H3384 H3778 H4376 H5782 H214 H3289 H7794 H1486 H2603 H3444 H4931 H5061 H6697 H7392 H205 H2114 H7138 H1270 H2470 H3988 H4735 H7161 H8641 H3064 H4720 H5324 H6186 H7023 H2654 H2790 H4217 H5542 H5795 H6041 H730 H1892 H2199 H2781 H3669 H6869 H7998 H499 H631 H990 H2275 H4069 H7205 H7364 H7782 H452 H3844 H5775 H6381 H7673 H7979 H1835 H3684 H4886 H5707 H441 H1077 H5027 H6010 H6921 H8628 H270 H884 H1389 H3603 H4116 H40 H2506 H3802 H6913 H7093 H7378 H7495 H272 H953 H4853 H7611 H1272 H1397 H2505 H2975 H5329 H6743 H3373 H4392 H5262 H74 H4043 H5291 H5341 H6667 H7167 H8552 H1869 H2282 H3335 H3782 H7070 H7919 H34 H319 H681 H1109 H1369 H1730 H6160 H7379 H8248 H1316 H2555 H4782 H5019 H7004 H3001 H3198 H3293 H3878 H5157 H6299 H8163 H347 H477 H609 H734 H1097 H2308 H5193 H5553 H8672 H116 H134 H1841 H3405 H4210 H4437 H6466 H7243 H7368 H8077 H8416 H490 H519 H2232 H2389 H2962 H7521 H7522 H1612 H2372 H4060 H5080 H5999 H6817 H8127 H14 H1706 H3407 H4791 H6172 H6887 H7105 H7442 H2319 H2671 H2977 H4082 H4682 H5560 H5945 H7723 H2763 H2865 H4279 H314 H1234 H1945 H3077 H3526 H5321 H7175 H8597 H1330 H3050 H3119 H3332 H4148 H5381 H7346 H8582 H561 H646 H898 H1347 H1698 H2885 H4948 H5062 H5216 H5234 H5668 H5703 H6453 H6738 H6960 H7114 H7628 H8242 H8504 H3320 H4347 H5038 H5564 H6555 H7706 H1644 H2595 H3046 H3101 H3957 H4609 H4975 H7523 H7617 H7716 H623 H4960 H5545 H6293 H194 H346 H1523 H2549 H2895 H3374 H4784 H5057 H5237 H6967 H657 H959 H1005 H2296 H2461 H2502 H4186 H4818 H5352 H5749 H4080 H3058 H7381 H7703 H5766 H4058 H1104 H2008 H4026 H1800 H7503 H1834 H2167 H7667 H8095 H215 H400 H962 H1101 H1111 H1473 H2029 H2040 H2148 H3245 H3256 H3485 H3871 H4970 H5207 H5355 H6584 H7068 H8438 H271 H1053 H2100 H2723 H2945 H3303 H3490 H3658 H5422 H5631 H6865 H6925 H8144 H8393 H8394 H268 H553 H575 H693 H1364 H1537 H2550 H2740 H2778 H3176 H3515 H3985 H4611 H7264 H8252 H8336 H374 H558 H842 H1280 H1589 H1715 H2717 H5128 H5203 H5857 H5923 H6763 H6833 H56 H926 H1439 H1767 H2219 H2656 H2729 H3470 H4631 H4820 H4899 H5148 H6002 H6950 H8047 H8165 H160 H713 H998 H2132 H2315 H2436 H2764 H2809 H3557 H3637 H4131 H4306 H4393 H4405 H5035 H5739 H6696 H8065 H8123 H8492 H565 H1219 H2620 H2796 H3079 H3556 H3602 H3950 H4013 H4751 H5130 H5511 H6370 H6467 H7141 H7778 H339 H1637 H2932 H3157 H3368 H3665 H3766 H4136 H4159 H4229 H4581 H4603 H4900 H5236 H5254 H5643 H6040 H6231 H6524 H6822 H7186 H7414 H7832 H8398 H8415 H8643 H212 H423 H1653 H2236 H2377 H2574 H3612 H4932 H5116 H5358 H5695 H5705 H6189 H6883 H6966 H7098 H197 H748 H860 H1361 H1530 H1993 H3051 H3409 H3563 H5518 H5678 H5680 H7065 H7107 H8184 H8615 H8668 H1416 H1661 H2244 H2280 H2399 H2623 H2859 H3243 H3830 H3876 H4318 H5941 H6203 H6212 H6241").split(" "));
-const GESENIUS_CORRECTED = new Set(("H85 H176 H410 H505 H517 H518 H622 H875 H996 H1254 H1293 H1931 H2005 H2398 H2428 H2568 H2719 H3201 H3254 H3290 H3372 H3389 H3588 H3701 H3709 H3899 H3966 H4057 H4294 H4421 H4639 H4872 H5104 H5186 H5307 H5375 H5647 H5704 H5771 H5828 H5975 H6256 H7014 H7130 H7218 H7651 H7704 H7901 H7969 H8010 H8179 H8199 H8269 H8283 H8352 H8354 H8432 H8478 H1540 H2205 H3898 H4430 H6607 H7223 H7453 H7970 H637 H1115 H2534 H2677 H2803 H3678 H4054 H4605 H6153 H6437 H6605 H6999 H7230 H7665 H8130 H8210 H8313 H1616 H2543 H3092 H3754 H4481 H4910 H5462 H5922 H6098 H7341 H7892 H7911 H4080 H3058 H7381 H7703 H5766 H4058 H1104 H2008 H4026 H1800 H7503 H1834 H2167 H7667 H197 H423 H1111 H1280 H1416 H1530 H1537 H1589 H1653 H1661 H2377 H2399 H2809 H3515 H3876 H4136 H4306 H4393 H4405 H4751 H4900 H5680 H5705 H5941 H6040 H6212 H6231 H6524 H6696 H6865 H6966 H7098 H7141 H7186 H7414 H7832").split(" "));
+const GESENIUS_CHECKED = new Set(("H1 H68 H85 H87 H113 H120 H127 H136 H157 H168 H176 H216 H226 H251 H259 H310 H341 H376 H398 H408 H410 H430 H505 H517 H518 H530 H539 H559 H582 H589 H595 H622 H776 H779 H784 H859 H875 H894 H935 H996 H1004 H1058 H1060 H1062 H1129 H1144 H1245 H1254 H1285 H1293 H1320 H1323 H1353 H1366 H1471 H1571 H1588 H1732 H1768 H1818 H1823 H1870 H1904 H1931 H1961 H1980 H2005 H2009 H2022 H2063 H2077 H2088 H2091 H2142 H2233 H2320 H2332 H2398 H2403 H2416 H2428 H2472 H2568 H2580 H2585 H2719 H2822 H2896 H3027 H3045 H3063 H3068 H3091 H3117 H3130 H3201 H3205 H3220 H3254 H3290 H3318 H3327 H3372 H3381 H3389 H3423 H3427 H3519 H3532 H3541 H3559 H3588 H3605 H3615 H3627 H3651 H3701 H3709 H3808 H3820 H3824 H3899 H3915 H3947 H3966 H3967 H3999 H4057 H4100 H4135 H4150 H4191 H4196 H4264 H4294 H4310 H4325 H4390 H4397 H4421 H4427 H4428 H4438 H4480 H4503 H4616 H4639 H4643 H4672 H4714 H4725 H4872 H4940 H4941 H4994 H5030 H5046 H5088 H5104 H5159 H5175 H5186 H5288 H5307 H5315 H5337 H5375 H5397 H5414 H5439 H5467 H5493 H5551 H5647 H5650 H5674 H5704 H5750 H5769 H5771 H5800 H5828 H5869 H5892 H5927 H5930 H5971 H5973 H5975 H6083 H6086 H6106 H6213 H6215 H6256 H6327 H6440 H6485 H6529 H6547 H6629 H6662 H6663 H6680 H6754 H6942 H6944 H6963 H6965 H7014 H7121 H7126 H7130 H7198 H7200 H7218 H7225 H7227 H7235 H7259 H7272 H7307 H7354 H7451 H7458 H7621 H7626 H7650 H7651 H7704 H7725 H7760 H7901 H7969 H7971 H8010 H8034 H8064 H8085 H8104 H8141 H8147 H8179 H8193 H8198 H8199 H8269 H8283 H8297 H8352 H8354 H8392 H8432 H8451 H8478 H8081 H2691 H929 H7311 H7453 H241 H352 H1540 H5612 H6 H3383 H4687 H7223 H4124 H669 H4430 H2205 H3898 H7462 H7970 H977 H7592 H995 H1755 H2026 H4399 H312 H1984 H1875 H2351 H6607 H2930 H389 H5437 H1368 H5127 H5608 H4194 H8145 H6726 H2451 H6828 H3680 H5048 H5060 H5712 H7230 H7665 H4519 H5265 H8130 H5656 H6605 H758 H2490 H2583 H3644 H7291 H227 H3162 H3196 H5158 H8050 H3225 H3426 H4605 H5178 H5483 H2450 H3678 H6437 H637 H1568 H2076 H4557 H5387 H6153 H8121 H2346 H6435 H6499 H6912 H7604 H7931 H954 H2706 H6908 H3581 H2534 H2677 H5066 H7993 H2803 H6951 H3920 H4054 H6664 H7393 H6471 H3190 H3956 H4467 H8313 H8441 H6918 H6999 H5012 H8210 H269 H3034 H8267 H1115 H5045 H5982 H7676 H3847 H3671 H4481 H6862 H7535 H8083 H8111 H5162 H7992 H3498 H5983 H1157 H1350 H3379 H5922 H8548 H4758 H7323 H3499 H7911 H4592 H6996 H7341 H3282 H5785 H7637 H1481 H8334 H2543 H426 H753 H1197 H2015 H2181 H2889 H2891 H3667 H8057 H256 H1616 H1847 H3754 H5797 H2220 H2734 H5462 H7657 H8549 H5676 H7892 H8045 H3206 H6098 H1817 H2931 H567 H6051 H6924 H6285 H8074 H1167 H3092 H7069 H7350 H1995 H349 H1035 H2145 H3083 H3606 H3809 H6031 H7043 H7133 H4910 H5641 H5826 H1964 H3384 H3778 H4376 H5782 H214 H3289 H7794 H1486 H2603 H3444 H4931 H5061 H6697 H7392 H205 H2114 H7138 H1270 H2470 H3988 H4735 H7161 H8641 H3064 H4720 H5324 H6186 H7023 H2654 H2790 H4217 H5542 H5795 H6041 H730 H1892 H2199 H2781 H3669 H6869 H7998 H499 H631 H990 H2275 H4069 H7205 H7364 H7782 H452 H3844 H5775 H6381 H7673 H7979 H1835 H3684 H4886 H5707 H441 H1077 H5027 H6010 H6921 H8628 H270 H884 H1389 H3603 H4116 H40 H2506 H3802 H6913 H7093 H7378 H7495 H272 H953 H4853 H7611 H1272 H1397 H2505 H2975 H5329 H6743 H3373 H4392 H5262 H74 H4043 H5291 H5341 H6667 H7167 H8552 H1869 H2282 H3335 H3782 H7070 H7919 H34 H319 H681 H1109 H1369 H1730 H6160 H7379 H8248 H1316 H2555 H4782 H5019 H7004 H3001 H3198 H3293 H3878 H5157 H6299 H8163 H347 H477 H609 H734 H1097 H2308 H5193 H5553 H8672 H116 H134 H1841 H3405 H4210 H4437 H6466 H7243 H7368 H8077 H8416 H490 H519 H2232 H2389 H2962 H7521 H7522 H1612 H2372 H4060 H5080 H5999 H6817 H8127 H14 H1706 H3407 H4791 H6172 H6887 H7105 H7442 H2319 H2671 H2977 H4082 H4682 H5560 H5945 H7723 H2763 H2865 H4279 H314 H1234 H1945 H3077 H3526 H5321 H7175 H8597 H1330 H3050 H3119 H3332 H4148 H5381 H7346 H8582 H561 H646 H898 H1347 H1698 H2885 H4948 H5062 H5216 H5234 H5668 H5703 H6453 H6738 H6960 H7114 H7628 H8242 H8504 H3320 H4347 H5038 H5564 H6555 H7706 H1644 H2595 H3046 H3101 H3957 H4609 H4975 H7523 H7617 H7716 H623 H4960 H5545 H6293 H194 H346 H1523 H2549 H2895 H3374 H4784 H5057 H5237 H6967 H657 H959 H1005 H2296 H2461 H2502 H4186 H4818 H5352 H5749 H4080 H3058 H7381 H7703 H5766 H4058 H1104 H2008 H4026 H1800 H7503 H1834 H2167 H7667 H8095 H215 H400 H962 H1101 H1111 H1473 H2029 H2040 H2148 H3245 H3256 H3485 H3871 H4970 H5207 H5355 H6584 H7068 H8438 H271 H1053 H2100 H2723 H2945 H3303 H3490 H3658 H5422 H5631 H6865 H6925 H8144 H8393 H8394 H268 H553 H575 H693 H1364 H1537 H2550 H2740 H2778 H3176 H3515 H3985 H4611 H7264 H8252 H8336 H374 H558 H842 H1280 H1589 H1715 H2717 H5128 H5203 H5857 H5923 H6763 H6833 H56 H926 H1439 H1767 H2219 H2656 H2729 H3470 H4631 H4820 H4899 H5148 H6002 H6950 H8047 H8165 H160 H713 H998 H2132 H2315 H2436 H2764 H2809 H3557 H3637 H4131 H4306 H4393 H4405 H5035 H5739 H6696 H8065 H8123 H8492 H565 H1219 H2620 H2796 H3079 H3556 H3602 H3950 H4013 H4751 H5130 H5511 H6370 H6467 H7141 H7778 H339 H1637 H2932 H3157 H3368 H3665 H3766 H4136 H4159 H4229 H4581 H4603 H4900 H5236 H5254 H5643 H6040 H6231 H6524 H6822 H7186 H7414 H7832 H8398 H8415 H8643 H212 H423 H1653 H2236 H2377 H2574 H3612 H4932 H5116 H5358 H5695 H5705 H6189 H6883 H6966 H7098 H197 H748 H860 H1361 H1530 H1993 H3051 H3409 H3563 H5518 H5678 H5680 H7065 H7107 H8184 H8615 H8668 H1416 H1661 H2244 H2280 H2399 H2623 H2859 H3243 H3830 H3876 H4318 H5941 H6203 H6212 H6241 H6643 H6779 H6884 H7045 H7440 H759 H2600 H2876 H2898 H3233 H3582 H3611 H3715 H3972 H4219 H4283 H4578 H4676 H5592 H5980 H6442 H6486 H6845 H7416 H7622 H8426 H591 H676 H2474 H2563 H2919 H2934 H3123 H3577 H3816 H4327 H5003 H5087 H5090 H5521 H6099 H6459 H7857 H1065 H1322 H1406 H1826 H1926 H2406 H3213 H3316 H3568 H3639 H3978 H5594 H7257 H7493 H8573 H2154 H2266 H2513 H2689 H3088 H3259 H3341 H3442 H3801 H4296 H4513 H5079 H5081 H6224 H6260 H7110 H7151 H1201 H1310 H2498 H3052 H3887 H4487 H4541 H4598 H5074 H5956 H6601 H7399 H7848 H8066 H8251 H8300 H8433 H8577 H1100 H2254 H2449 H2713 H3104 H3394 H4161 H4170 H4546 H5423 H5818 H6341 H7854 H8052 H8518 H1263 H1952 H3021 H3867 H4046 H4888 H5071 H5410 H5774 H5833 H6685 H6923 H7605 H29 H200 H606 H644 H769 H957 H1897 H2340 H2435 H2530 H2672 H2833 H2963 H3489 H4539 H4775 H5006 H5034 H5227 H5699 H6532 H6597 H7270 H7337 H188 H343 H1162 H1319 H1478 H1777 H1840 H1935 H2146 H2347 H2483 H3147 H3518 H3805 H3923 H4350 H4410 H5110 H5137 H5526 H5591 H5688 H5794 H5949 H6672 H7699 H8446 H1215 H1548 H1722 H1832 H2143 H2344 H2371 H2664 H3323 H3595 H4334 H4601 H4744 H6654 H5645 H1497 H1819 H2007 H7562 H1259 H2492 H3836 H6509 H6903 H2942 H3411 H4417 H4604 H5488 H5648 H5867 H6346 H8181 H8659 H2204 H7136 H7967 H183 H191 H2856 H2905 H5787 H6504 H7358 H3708 H5258 H6227 H7701 H8025 H697 H4406 H7326 H7837 H2637 H3547 H4522 H4599").split(" "));
+const GESENIUS_CORRECTED = new Set(("H85 H176 H410 H505 H517 H518 H622 H875 H996 H1254 H1293 H1931 H2005 H2398 H2428 H2568 H2719 H3201 H3254 H3290 H3372 H3389 H3588 H3701 H3709 H3899 H3966 H4057 H4294 H4421 H4639 H4872 H5104 H5186 H5307 H5375 H5647 H5704 H5771 H5828 H5975 H6256 H7014 H7130 H7218 H7651 H7704 H7901 H7969 H8010 H8179 H8199 H8269 H8283 H8352 H8354 H8432 H8478 H1540 H2205 H3898 H4430 H6607 H7223 H7453 H7970 H637 H1115 H2534 H2677 H2803 H3678 H4054 H4605 H6153 H6437 H6605 H6999 H7230 H7665 H8130 H8210 H8313 H1616 H2543 H3092 H3754 H4481 H4910 H5462 H5922 H6098 H7341 H7892 H7911 H4080 H3058 H7381 H7703 H5766 H4058 H1104 H2008 H4026 H1800 H7503 H1834 H2167 H7667 H197 H423 H1111 H1280 H1416 H1530 H1537 H1589 H1653 H1661 H2377 H2399 H2809 H3515 H3876 H4136 H4306 H4393 H4405 H4751 H4900 H5680 H5705 H5941 H6040 H6212 H6231 H6524 H6696 H6865 H6966 H7098 H7141 H7186 H7414 H7832 H6654 H5645 H1497 H1819 H2007 H7562 H1259 H2492 H3836 H6509 H6903 H2942 H3411 H4417 H4604 H5488 H5648 H5867 H6346 H8181 H8659 H2204 H7136 H7967 H183 H191 H2856 H2905 H5787 H6504 H7358 H3708 H5258 H6227 H7701 H8025 H697 H4406 H7326 H7837 H2637 H3547 H4522 H4599").split(" "));
 function appendHeavyLexicon(drawer, label, forms, strongs, origin) {
   if (diveMode !== "heavy") return;
   const slot = document.createElement("div");
@@ -17379,19 +17415,71 @@ function appendHeavyLexicon(drawer, label, forms, strongs, origin) {
     }).catch(() => heavyLoadNote(lexSlot,
       hebrew ? "Gesenius" : "Thayer"));
   });
-  /* ISBE 1915 subset, by English label */
+  /* ISBE 1915 subset, by English label. Bare
+     "See X" cross-references are followed when X
+     stands in this copy (shown under the same pill,
+     labeled), and named as absent when it does not
+     — never a dead end (v261). */
   ensureShardData("data/isbe.js", "RADAR_ISBE").then(data => {
     for (const k of dictCandidates(label, forms)) {
-      if (data[k]) {
-        heavyBlock(isbeSlot,
-          "ISBE (1915) — “" + k + "”, opening, dated scholarship",
-          data[k],
-          "International Standard Bible Encyclopedia, original " +
-          "edition (1915, public domain), part of the work " +
-      "only. Dated " +
-          "background, not Scripture.", "isbe");
-        break;
+      if (!data[k]) continue;
+      const pill = seedPill(isbeSlot, "isbe", "\u25cf",
+        "ISBE (1915) \u2014 \u201c" + k + "\u201d, opening, dated scholarship",
+        { freshClosed: true, popup: true, forceOpen: !!walk });
+      const body = document.createElement("p");
+      body.className = "heavy-entry";
+      body.textContent = data[k];
+      pill.body.appendChild(body);
+      const seeMatch = String(data[k]).trim()
+        .match(/^See ([^.]+)\.?$/);
+      if (seeMatch) {
+        const targets = seeMatch[1].split(";")
+          .map(t => t.trim())
+          .filter(t => t && !/^[\d(), ]+$/.test(t));
+        targets.forEach(raw => {
+          const plain = raw.toLowerCase()
+            .replace(/,\s*(\d+|[ivx]+)(,.*)?$/, "")
+            .replace(/\s+/g, " ").trim();
+          const inverted = plain.includes(",")
+            ? plain.split(",").map(x => x.trim())
+                .reverse().join(" ")
+            : plain;
+          const hitKey = [plain, inverted,
+            plain.replace(/,/g, "")]
+            .find(t => t && t !== k && data[t]);
+          const line = document.createElement("p");
+          if (hitKey) {
+            line.className = "heavy-note";
+            line.textContent = "ISBE sends this entry to \u201c" +
+              hitKey + "\u201d; its opening stands below.";
+            const followed = document.createElement("p");
+            followed.className = "heavy-entry";
+            followed.textContent = data[hitKey];
+            pill.body.append(line, followed);
+          } else if (plain === k) {
+            line.className = "heavy-note";
+            line.textContent = "ISBE's cross-reference " +
+              "points back to this same entry.";
+            pill.body.appendChild(line);
+          } else {
+            line.className = "heavy-note";
+            line.textContent = "ISBE sends this entry to \u201c" +
+              raw.toLowerCase() + "\u201d, which is not in " +
+              "this copy \u2014 the cross-reference is named, " +
+              "not followed, and nothing is guessed.";
+            pill.body.appendChild(line);
+          }
+        });
       }
+      const note = document.createElement("p");
+      note.className = "heavy-note";
+      note.textContent = "International Standard Bible " +
+        "Encyclopedia, original edition (1915, public " +
+        "domain). Openings of about 600 characters from " +
+        "a 3,992-headword subset \u2014 part of the work " +
+        "only. Dated background, not Scripture.";
+      pill.body.appendChild(note);
+      break;
     }
   }).catch(() => heavyLoadNote(isbeSlot, "ISBE"));
   /* Josephus / Philo context, by label and book */
@@ -17456,17 +17544,40 @@ function appendCommentary(thread, origin) {
     slot.appendChild(srcSlot);
     ensureShardData(src.file, src.key).then(data => {
       const hit = commentaryLookup(data, origin);
-      if (!hit) return;
+      if (!hit) {
+        /* JFB carries no note in 11 chapters (2 Samuel
+           22; Psalm 70, 108, 139, 141, 144, 146;
+           Matthew 24, 26; Mark 3, 15) — the absence
+           is labeled where the pill would stand,
+           never silent (v261). Henry covers every
+           chapter; its row is defensive. */
+        absenceRow(srcSlot, src.name + " has no note " +
+          "for " + refText([origin[0], origin[1], 1])
+            .replace(/:1$/, "") + " in this copy");
+        return;
+      }
+      /* Henry label per entry (v261): a section ending
+         in an ellipsis is a shortened excerpt (opening
+         about 1,200 characters); one without stands
+         complete and is labeled full section. */
+      const henryFull = src.kind === "henry" &&
+        !String(hit.text).trimEnd().endsWith("\u2026");
       heavyBlock(srcSlot,
-        src.name + " — on " +
+        src.name + " \u2014 section starting at " +
           refText([origin[0], origin[1], hit.v]) +
-          (src.kind === "jfb" ? ", full note" : ", excerpt"),
+          (src.kind === "jfb" ? ", full note"
+            : henryFull ? ", full section"
+            : ", excerpt"),
         hit.text,
         (src.kind === "jfb"
           ? "Commentary, not Scripture. Public domain, full " +
             "note; it may cover a range of verses."
+          : henryFull
+          ? "Commentary, not Scripture. Public domain, " +
+            "full section; it may cover a range of verses."
           : "Commentary, not Scripture. Public domain, " +
-            "shortened excerpt; the section may cover a " +
+            "shortened excerpt (opening about 1,200 " +
+            "characters); the section may cover a " +
             "range of verses."),
         "commentary-" + src.kind);
     }).catch(() => heavyLoadNote(srcSlot, src.name));
@@ -17858,7 +17969,8 @@ function appendKidStory(parent, origin, opts) {
    NT: Abbott-Smith (1922), public domain, with Septuagint
    links back to the Hebrew words each Greek word renders.
    Data lazy-loads by Strong's-number range, like the lemma
-   index; a word with no clean extraction shows no fold. */
+   index; a word with no senses entry shows a labeled
+   absence row (v260), its reason named truly (v261). */
 const SENSES_SHARDS = [
   { file: "data/senses-ot-1.js", key: "RADAR_SENSES_OT_1", lo: 1, hi: 2323, lang: "H" },
   { file: "data/senses-ot-2.js", key: "RADAR_SENSES_OT_2", lo: 2324, hi: 5352, lang: "H" },
@@ -17929,10 +18041,16 @@ function appendSenses(parent, numbers, opts) {
       const bullets = !data ? []
         : Array.isArray(data) ? data : (data.s || []);
       if (!bullets.length) {
-        absenceRow(slot, "No senses entry for " + num +
-          " in " + (num[0] === "H"
-            ? "BDB (1906)" : "Abbott-Smith (1922)") +
-          " — nothing guessed");
+        const n = Number(num.slice(1));
+        absenceRow(slot, num[0] === "G" && n >= 6000
+          ? "No senses entry for " + num +
+            " in Abbott-Smith (1922) \u2014 STEPBible added " +
+            "this number later, so the old book never " +
+            "had it; nothing guessed"
+          : "No senses entry for " + num + " in this copy " +
+            "of " + (num[0] === "H"
+              ? "BDB (1906)" : "Abbott-Smith (1922)") +
+            " \u2014 nothing guessed");
         return;
       }
       const hebrew = num[0] === "H";
@@ -18005,12 +18123,19 @@ function appendSenses(parent, numbers, opts) {
         });
         body.appendChild(row);
       } else if (!opts.hideLxx && !hebrew && !Array.isArray(data) && data.l && data.l.length) {
-        const lxx = document.createElement("p");
-        lxx.className = "lxx-label";
-        lxx.textContent =
-          "In the Septuagint (the Greek Old Testament), this word renders Hebrew: " +
-          data.l.join(", ") + ".";
-        body.appendChild(lxx);
+        /* Lone-aleph forms are extraction truncations,
+           not renderings — suppressed, never shown as
+           one (v261; text-only stands 9 words / 11
+           forms). */
+        const realForms = data.l.filter(f => f.trim() !== "\u05d0");
+        if (realForms.length) {
+          const lxx = document.createElement("p");
+          lxx.className = "lxx-label";
+          lxx.textContent =
+            "In the Septuagint (the Greek Old Testament), this word renders Hebrew: " +
+            realForms.join(", ") + ".";
+          body.appendChild(lxx);
+        }
       }
       if (opts.inlineSenses) {
         const sensesPill = seedPill(slot, "senses-" + num,
@@ -18178,12 +18303,14 @@ function appendBranchGroups(box, e, threadBody) {
         ensureSenses(num).then(data => {
           if (!data || Array.isArray(data)) return;
           if (!data.x || !data.x.length) {
-            if (data.l && data.l.length) {
+            const realForms = (data.l || [])
+              .filter(f => f.trim() !== "\u05d0");
+            if (realForms.length) {
               const line = document.createElement("p");
               line.className = "note lxx-line";
               line.textContent = "In the Septuagint (the Greek Old " +
                 "Testament), this word renders Hebrew: " +
-                data.l.join(", ") + ".";
+                realForms.join(", ") + ".";
               bridge.list.appendChild(line);
               bridge.show();
             }
@@ -18217,14 +18344,32 @@ function appendBranchGroups(box, e, threadBody) {
           });
           greek.sort((a, b) =>
             Number(a.slice(1)) - Number(b.slice(1)));
-          greek.slice(0, 6).forEach(g => {
+          const addGreek = g => {
             const target = entryForNumber(g);
             bridge.list.appendChild(chipButton(
-              (target ? target.label + " · " : "") + g,
-              "OT ↔ NT link: in the Septuagint, Greek " + g +
-                " renders this Hebrew word — deep dive",
+              (target ? target.label + " \u00b7 " : "") + g,
+              "OT \u2194 NT link: in the Septuagint, Greek " + g +
+                " renders this Hebrew word \u2014 deep dive",
               () => branchToNumber(g), "chip deep-word"));
-          });
+          };
+          greek.slice(0, 6).forEach(addGreek);
+          if (greek.length > 6) {
+            /* Reverse cap labeled (v261): the rest stand
+               behind More with their count, never hidden
+               silently. */
+            const moreBtn = chipButton(
+              "More Greek renderings (" +
+                (greek.length - 6) + " more of " +
+                greek.length + ")",
+              "Show all " + greek.length +
+                " Greek words that render this Hebrew word " +
+                "in the Septuagint",
+              () => {
+                moreBtn.remove();
+                greek.slice(6).forEach(addGreek);
+              }, "chip more-lxx");
+            bridge.list.appendChild(moreBtn);
+          }
           if (greek.length) bridge.show();
         }).catch(() => {});
     }
@@ -19759,6 +19904,47 @@ function renderLemma(num, entry, hint) {
       "so they are left out, never guessed.";
     facts.appendChild(excluded);
   }
+  if (diveMode === "heavy") {
+    /* Reference lemma upgrades v261 (Heavy only;
+       Kid cannot open the lemma view and Guided
+       stays exactly as it was). Top-three books by
+       occurrence, counted from the word matching
+       itself — occurrences, not verses. */
+    const bookCounts = {};
+    occRefs.forEach(o => {
+      bookCounts[o.ref[0]] = (bookCounts[o.ref[0]] || 0) + 1;
+    });
+    const topBooks = Object.entries(bookCounts)
+      .map(([b, n]) => [Number(b), n])
+      .sort((a, b) => b[1] - a[1] || a[0] - b[0])
+      .slice(0, 3);
+    if (topBooks.length) {
+      const top = document.createElement("p");
+      top.className = "lemma-top-books";
+      top.textContent = "Most occurrences: " +
+        topBooks.map(([b, n]) =>
+          BOOKMETA[b].name + " \u00d7" +
+          n.toLocaleString("en-US")).join(" \u00b7 ") + ".";
+      facts.appendChild(top);
+    }
+    /* Honest limits: the lemma schema carries gloss,
+       verse, and the original word only — no
+       morphology (part of speech / stem / tense per
+       occurrence) and no token position, so no
+       morphology badge and no reverse-interlinear
+       ribbon can stand without guessing. Named,
+       never invented. */
+    const limits = document.createElement("p");
+    limits.className = "note lemma-limits";
+    limits.textContent =
+      "Morphology badge: not in this copy \u2014 the word " +
+      "matching carries gloss and verse only, so no " +
+      "part-of-speech badge is guessed. Reverse " +
+      "interlinear ribbon: original word order is not " +
+      "in this copy either (no token positions), so " +
+      "no ribbon is drawn.";
+    facts.appendChild(limits);
+  }
   const glossCounts = {};
   occRefs.forEach(o => { glossCounts[o.gloss] = (glossCounts[o.gloss] || 0) + 1; });
   const spread = Object.entries(glossCounts).sort((a, b) => b[1] - a[1]);
@@ -19782,31 +19968,30 @@ function renderLemma(num, entry, hint) {
     })
   });
   body.appendChild(meaningBlock);
-  /* Gloss spread as a horizontal pill row (v33): counts on
-     each pill, row scrolls sideways; pills are labels, not
-     buttons — nothing to tap, nothing pretending. */
+  /* Gloss spread as a horizontal pill row (v33):
+     counts on each pill, row scrolls sideways.
+     Guided keeps label pills — nothing to tap,
+     nothing pretending. Reference (v261) turns the
+     same breakdown into filter pills: tap a gloss
+     to show only its verses, All to clear. The
+     breakdown is STEPBible's glosses, labeled as
+     such — never claimed as the BSB's chosen word,
+     which the matching does not carry per
+     occurrence. */
+  const referenceLemma = diveMode === "heavy";
   const spreadBox = document.createElement("div");
   spreadBox.className = "lemma-spread";
   const spreadLabel = document.createElement("p");
   spreadLabel.className = "lemma-spread-label";
-  spreadLabel.textContent = "English glosses in the word matching:";
+  spreadLabel.textContent = referenceLemma
+    ? "Translation breakdown — STEPBible glosses (tap to filter):"
+    : "English glosses in the word matching:";
   const spreadRow = document.createElement("div");
   spreadRow.className = "pill-row";
   spreadRow.setAttribute("role", "group");
-  spreadRow.setAttribute("aria-label",
-    "English glosses in the word matching, with counts");
-  spread.slice(0, 8).forEach(([g, n]) => {
-    const pill = document.createElement("span");
-    pill.className = "pill pill-static";
-    pill.textContent = g + " ×" + n.toLocaleString("en-US");
-    spreadRow.appendChild(pill);
-  });
-  if (spread.length > 8) {
-    const more = document.createElement("span");
-    more.className = "pill pill-static";
-    more.textContent = "and " + (spread.length - 8) + " more";
-    spreadRow.appendChild(more);
-  }
+  spreadRow.setAttribute("aria-label", referenceLemma
+    ? "Translation breakdown by STEPBible gloss, tap a pill to filter the verse list"
+    : "English glosses in the word matching, with counts");
   spreadBox.append(spreadLabel, spreadRow);
   body.appendChild(spreadBox);
   const note = document.createElement("p");
@@ -19831,77 +20016,147 @@ function renderLemma(num, entry, hint) {
     spread.slice(0, 3).map(([g]) => g), num,
     verses.length ? verses[0].ref : null);
 
+  const verseBox = document.createElement("div");
+  verseBox.className = "lemma-verses";
+  body.appendChild(verseBox);
   const GROUP_AT = 120;
-  if (verses.length <= GROUP_AT) {
-    /* Scroll sweep v120: verse rows cap behind an
-       honest More button — 30 at a time. */
-    let lemmaShown = 0;
-    const addLemmaRows = () => {
-      verses.slice(lemmaShown, lemmaShown + 30)
-        .forEach(v => body.appendChild(lemmaVerseRow(v)));
-      lemmaShown = Math.min(verses.length, lemmaShown + 30);
-      const old = body.querySelector(".lemma-more");
-      if (old) old.remove();
-      if (lemmaShown < verses.length) {
-        const more = chipButton(
-          "More verses (" + (verses.length - lemmaShown) + " more)",
-          "Show more verses for this word",
-          addLemmaRows, "chip lemma-more");
-        body.appendChild(more);
-      }
+  const renderVerseList = listVerses => {
+    verseBox.innerHTML = "";
+    if (listVerses.length <= GROUP_AT) {
+      /* Scroll sweep v120: verse rows cap behind an
+         honest More button — 30 at a time. */
+      let lemmaShown = 0;
+      const addLemmaRows = () => {
+        listVerses.slice(lemmaShown, lemmaShown + 30)
+          .forEach(v => verseBox.appendChild(lemmaVerseRow(v)));
+        lemmaShown = Math.min(listVerses.length, lemmaShown + 30);
+        const old = verseBox.querySelector(".lemma-more");
+        if (old) old.remove();
+        if (lemmaShown < listVerses.length) {
+          const more = chipButton(
+            "More verses (" + (listVerses.length - lemmaShown) + " more)",
+            "Show more verses for this word",
+            addLemmaRows, "chip lemma-more");
+          verseBox.appendChild(more);
+        }
+      };
+      addLemmaRows();
+      return;
+    }
+    /* Long lists fold by book so H3068-scale stays usable.
+       Rows build only when a fold first opens. */
+    const controls = document.createElement("div");
+    controls.className = "fold-controls";
+    const openAll = document.createElement("button");
+    openAll.type = "button"; openAll.className = "btn";
+    openAll.textContent = "Open all books";
+    const closeAll = document.createElement("button");
+    closeAll.type = "button"; closeAll.className = "btn";
+    closeAll.textContent = "Close all books";
+    controls.append(openAll, closeAll);
+    verseBox.appendChild(controls);
+    const folds = [];
+    let currentBook = -1, groupVerses = [];
+    const flush = () => {
+      if (!groupVerses.length) return;
+      const bookVerses = groupVerses;
+      const meta = BOOKMETA[bookVerses[0].ref[0]];
+      const label = meta.name + " — " + bookVerses.length.toLocaleString("en-US") +
+        (bookVerses.length === 1 ? " verse" : " verses");
+      const head = document.createElement("button");
+      head.type = "button";
+      head.className = "fold-head";
+      const foldBody = document.createElement("div");
+      foldBody.className = "fold-body";
+      foldBody.id = "lemma-fold-" + meta.slug;
+      head.setAttribute("aria-controls", foldBody.id);
+      let open = folds.length === 0; /* first book starts open */
+      let built = false;
+      const paint = () => {
+        paintFold(head, foldBody, label, open);
+        if (open && !built) {
+          built = true;
+          bookVerses.forEach(v => foldBody.appendChild(lemmaVerseRow(v)));
+        }
+      };
+      head.addEventListener("click", () => { open = !open; paint(); });
+      folds.push({ set(v) { open = !!v; paint(); } });
+      verseBox.append(head, foldBody);
+      paint();
+      groupVerses = [];
     };
-    addLemmaRows();
+    listVerses.forEach(v => {
+      if (v.ref[0] !== currentBook) { flush(); currentBook = v.ref[0]; }
+      groupVerses.push(v);
+    });
+    flush();
+    openAll.addEventListener("click", () => folds.forEach(f => f.set(true)));
+    closeAll.addEventListener("click", () => folds.forEach(f => f.set(false)));
+  };
+
+  if (!referenceLemma) {
+    spread.slice(0, 8).forEach(([g, n]) => {
+      const pill = document.createElement("span");
+      pill.className = "pill pill-static";
+      pill.textContent = g + " ×" + n.toLocaleString("en-US");
+      spreadRow.appendChild(pill);
+    });
+    if (spread.length > 8) {
+      const more = document.createElement("span");
+      more.className = "pill pill-static";
+      more.textContent = "and " + (spread.length - 8) + " more";
+      spreadRow.appendChild(more);
+    }
+    renderVerseList(verses);
     return;
   }
-  /* Long lists fold by book so H3068-scale stays usable.
-     Rows build only when a fold first opens. */
-  const controls = document.createElement("div");
-  controls.className = "fold-controls";
-  const openAll = document.createElement("button");
-  openAll.type = "button"; openAll.className = "btn";
-  openAll.textContent = "Open all books";
-  const closeAll = document.createElement("button");
-  closeAll.type = "button"; closeAll.className = "btn";
-  closeAll.textContent = "Close all books";
-  controls.append(openAll, closeAll);
-  body.appendChild(controls);
-  const folds = [];
-  let currentBook = -1, groupVerses = [];
-  const flush = () => {
-    if (!groupVerses.length) return;
-    const bookVerses = groupVerses;
-    const meta = BOOKMETA[bookVerses[0].ref[0]];
-    const label = meta.name + " — " + bookVerses.length.toLocaleString("en-US") +
-      (bookVerses.length === 1 ? " verse" : " verses");
-    const head = document.createElement("button");
-    head.type = "button";
-    head.className = "fold-head";
-    const foldBody = document.createElement("div");
-    foldBody.className = "fold-body";
-    foldBody.id = "lemma-fold-" + meta.slug;
-    head.setAttribute("aria-controls", foldBody.id);
-    let open = folds.length === 0; /* first book starts open */
-    let built = false;
-    const paint = () => {
-      paintFold(head, foldBody, label, open);
-      if (open && !built) {
-        built = true;
-        bookVerses.forEach(v => foldBody.appendChild(lemmaVerseRow(v)));
-      }
-    };
-    head.addEventListener("click", () => { open = !open; paint(); });
-    folds.push({ set(v) { open = !!v; paint(); } });
-    body.append(head, foldBody);
-    paint();
-    groupVerses = [];
+  /* Reference filter pills: All + every gloss with its
+     occurrence count, selected pill marked in words
+     and shape (aria-pressed + underline), never
+     color alone. */
+  let activeGloss = null;
+  const filterStatus = document.createElement("p");
+  filterStatus.className = "note lemma-filter-status";
+  filterStatus.setAttribute("role", "status");
+  spreadBox.appendChild(filterStatus);
+  const paintFilter = () => {
+    spreadRow.querySelectorAll(".lemma-filter-pill")
+      .forEach(pill => {
+        const on = (pill.dataset.gloss || null) === activeGloss ||
+          (!pill.dataset.gloss && activeGloss === null);
+        pill.setAttribute("aria-pressed", on ? "true" : "false");
+        pill.classList.toggle("selected", on);
+      });
+    const shown = activeGloss === null ? verses
+      : verses.filter(v => v.glosses.includes(activeGloss));
+    filterStatus.textContent = activeGloss === null
+      ? "Showing all " + verses.length.toLocaleString("en-US") +
+        (verses.length === 1 ? " verse." : " verses.")
+      : "Showing " + shown.length.toLocaleString("en-US") +
+        (shown.length === 1 ? " verse" : " verses") +
+        " glossed \\u201c" + activeGloss + "\\u201d of " +
+        verses.length.toLocaleString("en-US") + ".";
+    renderVerseList(shown);
   };
-  verses.forEach(v => {
-    if (v.ref[0] !== currentBook) { flush(); currentBook = v.ref[0]; }
-    groupVerses.push(v);
-  });
-  flush();
-  openAll.addEventListener("click", () => folds.forEach(f => f.set(true)));
-  closeAll.addEventListener("click", () => folds.forEach(f => f.set(false)));
+  const addFilterPill = (gloss, n) => {
+    const pill = document.createElement("button");
+    pill.type = "button";
+    pill.className = "pill lemma-filter-pill";
+    if (gloss !== null) pill.dataset.gloss = gloss;
+    pill.textContent = (gloss === null ? "All glosses" : gloss) +
+      " ×" + n.toLocaleString("en-US");
+    pill.setAttribute("aria-label", gloss === null
+      ? "Show all verses for this word"
+      : "Show only verses glossed " + gloss);
+    pill.addEventListener("click", () => {
+      activeGloss = gloss;
+      paintFilter();
+    });
+    spreadRow.appendChild(pill);
+  };
+  addFilterPill(null, occRefs.length);
+  spread.forEach(([g, n]) => addFilterPill(g, n));
+  paintFilter();
 }
 
 /* ---------- journal ---------- */
@@ -23142,7 +23397,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v260";
+const OFFLINE_CACHE = "radar-reference-completion-v261";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
