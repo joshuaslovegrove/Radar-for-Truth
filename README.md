@@ -4989,3 +4989,15 @@ via OpenBible.info are CC BY 4.0. Full list in
     and every card line wraps inside its own
     card (overflow-wrap:anywhere safety net).
     Scripture/source text untouched. Cache v305.
+
+206ck. Picker testament pills v306
+    (Dec 26, 2026; Joshua screenshots ~2:14 AM:
+    Old and New Testament become pills). Points:
+    All / Old / New stand as separate rounded
+    pills with a 10px gap, no joined segmented
+    bar and no shared edge; chosen pill keeps
+    check, underline, and thick border. Long
+    book names shrink a step and hold one line,
+    so 1/2 Thessalonians never breaks its last
+    letter onto a second line. Scripture/source
+    text untouched. Cache v306.

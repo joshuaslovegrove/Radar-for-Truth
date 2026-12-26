@@ -1,3 +1,4 @@
+/* Picker testament pills v306 (Joshua screenshots Dec 26, 2026 ~2:14 AM: Old and New Testament become pills): All / Old / New stand as separate rounded pills with gaps, never a joined segmented bar; long book names (1/2 Thessalonians) shrink a step and stay on one line. Cache v306. */
 /* Morphology overlap fix v305 (Joshua screenshot Dec 26, 2026 ~2:10 AM, Luke 1:3): long Greek/Hebrew words shrink a step and wrap inside their ribbon card; no spill over neighbors. Cache v305. */
 /* ISBE fuller + Henry full v304 (Joshua Dec 26, 2026 ~1:46 AM: ISBE fuller openings, Henry full next, pills and points): ISBE openings 600->1,800 chars, 3,050 of 3,992 entries complete, 942 labeled openings; Henry 4,249 full sections in 19 small shards, zero excerpts. Download All 217 files, about 92 MB. Cache v304. */
 /* Pills and Points v303 (Joshua Dec 26, 2026 ~1:43 AM: remaining ergonomics): 10px pill gaps, 52px secondary / 56px primary pills, sticky Settings head and Search/Guide search, scroll containment, shorter classroom notes. Scripture/source untouched. Points surface v300 (Joshua Dec 26, 2026
@@ -8798,7 +8799,7 @@ function pickButton(label, aria, isCurrent, onTap, sub) {
        count never wraps the card tall. Current book
        keeps ✓ + words, never color alone. */
     const name = document.createElement("span");
-    name.className = "pick-name";
+    name.className = "pick-name" + (label.length >= 12 ? " pick-name-long" : "");
     name.textContent = label;
     const meta = document.createElement("span");
     meta.className = "pick-meta";
@@ -8904,7 +8905,7 @@ function openBookPicker(keepScroll) {
       els.pickerBody.appendChild(bmWrap);
     }
   }
-  /* Slim sticky segmented filter v164: All / Old /
+  /* Slim sticky pill filter v164, separate pills v306: All / Old /
      New with counts, chosen = ✓ + underline +
      thick border, never color alone. It sticks
      under the jump box while the grid scrolls. */
@@ -26202,7 +26203,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v305";
+const OFFLINE_CACHE = "radar-reference-completion-v306";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

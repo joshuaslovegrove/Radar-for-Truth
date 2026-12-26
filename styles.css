@@ -5484,3 +5484,31 @@ body:has(.storage-failure:not(.hidden)) .guide-tab-pill{
 .seed-popup-overlay{padding-bottom:calc(18px + var(--kb-inset))}
 .seed-popup-card{max-height:calc(86dvh - var(--kb-inset))}
 html{scroll-padding-bottom:calc(var(--tabbar-h) + var(--kb-inset) + 96px)}
+
+/* Picker testament pills v306 (Joshua screenshots
+   Dec 26, 2026 ~2:14 AM: Old and New Testament
+   become pills): All / Old / New are separate
+   rounded pills with a 10px gap — no joined
+   segmented bar, no shared edge. Long book names
+   shrink a step and hold one line, so
+   1/2 Thessalonians never breaks its last letter
+   onto a second line. */
+.picker-filter{gap:10px}
+.picker-filter .pill{
+  border-radius:999px;
+  border:1px solid var(--control-border);
+}
+.picker-filter .pill:first-child,
+.picker-filter .pill:last-child{border-radius:999px}
+.picker-filter .pill + .pill{
+  border-left:1px solid var(--control-border);
+}
+.picker-filter .pill.selected{
+  border:3px solid var(--accent);
+}
+.picker-grid.books .pick-btn{min-width:0}
+.pick-name{overflow-wrap:normal; word-break:normal}
+.pick-name-long{
+  font-size:.84em; letter-spacing:-.025em;
+  white-space:nowrap;
+}
