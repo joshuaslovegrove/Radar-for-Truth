@@ -4376,3 +4376,33 @@ via OpenBible.info are CC BY 4.0. Full list in
     never claimed complete. Partials audit: every
     headline count recounts exact from the shards.
     Download All 199 files, about 61 MB.
+
+184ck. Reference completion batch 24 v284 (Dec 26, 2026;
+    Joshua: next): Gesenius missing-extracts
+    batch 4 — next 400 matched candidates by occurrence
+    (occ 2 to 1, H448 to H840) from the
+    gesenius-hebrew-dictionary dataset (Tregelles 1857
+    text) checked against BDB senses, Strong's
+    definition, and lemma glosses; 370 stand checked
+    (6,467 total, zero unchecked; extracts exact
+    substrings of dataset articles as fetched
+    Dec 26, 2026 from the repo's main branch, no
+    commit pinned — the substring claim is against
+    the articles as fetched that day; homograph
+    sections trimmed to the matching sense),
+    30 rejected (H879 H1325 H2776 H3296 H3797 H3814 H3927 H4258 H4675 H5118 H5841 H5864 H6037 H6450 H6762 H6980 H7511 H7724 H7897 H8296 H8356 H8632 H193 H237 H263 H278 H371 H503 H507 H803 —
+    fragment, cross-reference only, wrong homograph).
+    Edition labeled per entry: 5,252 from Tregelles
+    1847, 1,215 from Tregelles 1857. 2,046 of 8,513
+    Hebrew numbers still have no extract — subset,
+    never claimed complete. Candidate-count
+    correction: reconstruction (currently missing plus
+    the standing 1857 set, headword exact or
+    folded-unique) gives 2,009 matched candidates, not
+    the 2,014 first claimed in batch 1 (173ck); the
+    2,009 basis is used from here — of the 2,046
+    without an extract, 689 matched candidates remain
+    unprocessed, 105 were rejected across batches 1-4,
+    and 1,252 had no headword match. Partials audit:
+    every headline count recounts exact from the
+    shards. Download All 199 files, about 61 MB.

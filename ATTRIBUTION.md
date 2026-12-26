@@ -171,7 +171,7 @@
   print here — parallel to the 1857 dataset limit
   below; neither side was checked against a
   printed page in this app);
-  845 extracts are from the 1857 text via the
+  1,215 extracts are from the 1857 text via the
   gesenius-hebrew-dictionary dataset named below.
   Each Root pill and caution names its edition.
   Every standing extract checked against BDB (1906) senses,
@@ -189,8 +189,11 @@
   MIT-licensed yesudas/bible-dictionary-app repository
   (Tregelles 1857 printing, public domain; 8,642
   headword articles, not collated against print here)
-  matched headword-exact or folded-unique to 2,014 of
-  the 3,261 then-missing lemmas; top 240 by occurrence
+  matched headword-exact or folded-unique to the
+  3,261 then-missing lemmas (first counted as 2,014
+  candidates; reconstruction for batches 2-4 gives
+  2,009 — corrected in the batch 4 note below, and
+  remaining counts use 2,009); top 240 by occurrence
   checked against BDB senses, Strong's definition, and
   lemma glosses — 217 stand (extracts are exact
   substrings of that dataset's articles, homograph
@@ -205,11 +208,27 @@
   Missing-extracts batch 3 (v283): next 360 matched
   candidates by occurrence (occ 6 to 2) checked the
   same way — 329 stand, 31 rejected (fragment,
-  cross-reference only, wrong homograph). 6,097
+  cross-reference only, wrong homograph).
+  Missing-extracts batch 4 (v284): next 400 matched
+  candidates by occurrence (occ 2 to 1, H448 to
+  H840) checked the same way — 370 stand, 30
+  rejected (fragment, cross-reference only, wrong
+  homograph). Candidate-count correction: the
+  reconstruction used for batches 2-4 (currently
+  missing plus the standing 1857 set, headword exact
+  or folded-unique) gives 2,009 matched candidates,
+  five fewer than the 2,014 first claimed in batch 1;
+  the 2,009 basis is used from here. Extracts are
+  exact substrings of dataset articles as fetched
+  Dec 26, 2026 from the repository's main branch —
+  no commit was pinned, so the substring claim is
+  against the articles as fetched that day. 6,467
   extracts stand in all, every one checked; Hebrew
-  numbers without one (2,416 of 8,513) show no
-  Gesenius pill — the extracts are
-  a subset, never claimed complete. Thayer's Greek-English Lexicon, Joseph
+  numbers without one (2,046 of 8,513) show no
+  Gesenius pill — of those, 689 matched candidates
+  are still unprocessed, 105 were rejected across
+  batches 1-4, and 1,252 had no headword match; the
+  extracts are a subset, never claimed complete. Thayer's Greek-English Lexicon, Joseph
   Henry Thayer (1889), public domain; Every Promise edition,
   CC0. Full articles, no cap (v255), keyed by Strong's number:
   5,292 articles stand, covering 5,291 reachable numbers
