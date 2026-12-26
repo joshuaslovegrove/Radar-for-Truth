@@ -56864,7 +56864,8 @@ window.RADAR_LEXICON_OT = [
   "label": "raven",
   "kind": "keyword",
   "forms": [
-   "raven"
+   "raven",
+   "ravens"
   ],
   "orig": "oreb עֹרֵב",
   "strongs": "H6158",
@@ -56874,13 +56875,13 @@ window.RADAR_LEXICON_OT = [
   "related": [
    "root-h4327"
   ],
-  "count": 6,
+  "count": 10,
   "first": [
    0,
    8,
    7
   ],
-  "refs": "0.8.7 2.11.15 4.14.14 17.38.41 21.5.11 22.34.11"
+  "refs": "0.8.7 2.11.15 4.14.14 10.17.4 10.17.6 17.38.41 18.147.9 19.30.17 21.5.11 22.34.11"
  },
  {
   "id": "root-h5929",
@@ -78750,7 +78751,8 @@ window.RADAR_LEXICON_OT = [
   "label": "tekoites",
   "kind": "keyword",
   "forms": [
-   "tekoites"
+   "tekoites",
+   "Tekoite"
   ],
   "orig": "teqow'iy תְּקוֹעִי",
   "strongs": "H8621",
@@ -78760,13 +78762,13 @@ window.RADAR_LEXICON_OT = [
   "related": [
    "root-h4283"
   ],
-  "count": 2,
+  "count": 5,
   "first": [
-   15,
-   3,
-   5
+   9,
+   23,
+   26
   ],
-  "refs": "15.3.5 15.3.27"
+  "refs": "9.23.26 12.11.28 12.27.9 15.3.5 15.3.27"
  },
  {
   "id": "root-h5547",
@@ -98109,7 +98111,8 @@ window.RADAR_LEXICON_OT = [
   "label": "seahs",
   "kind": "keyword",
   "forms": [
-   "seahs"
+   "seahs",
+   "seah"
   ],
   "orig": "çᵉʼâh סְאָה",
   "strongs": "H5429",
@@ -98117,7 +98120,7 @@ window.RADAR_LEXICON_OT = [
   "certainty": "standard",
   "share": 100,
   "related": [],
-  "count": 6,
+  "count": 9,
   "first": [
    0,
    18,
@@ -99216,5 +99219,699 @@ window.RADAR_LEXICON_OT = [
    17
   ],
   "refs": "12.23.17 12.24.21 12.26.25"
+ },
+ {
+  "id": "name-merab",
+  "label": "Merab",
+  "kind": "name",
+  "forms": [
+   "Merab"
+  ],
+  "orig": "Mêrâb מֵרָב",
+  "strongs": "H4764",
+  "meaning": "Merab, a daughter of Saul.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 4,
+  "first": [
+   8,
+   14,
+   49
+  ],
+  "refs": "8.14.49 8.18.17 8.18.19 9.21.8"
+ },
+ {
+  "id": "root-trench",
+  "label": "trench",
+  "kind": "keyword",
+  "forms": [
+   "trench"
+  ],
+  "orig": "tᵉʻâlâh תְּעָלָה",
+  "strongs": "H8585",
+  "meaning": "a channel (into which water is raised for irrigation); also a bandage or plaster (as placed upon a wound).",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 4,
+  "first": [
+   10,
+   18,
+   32
+  ],
+  "refs": "10.18.32 10.18.35 10.18.38 26.9.25"
+ },
+ {
+  "id": "name-pekahiah",
+  "label": "Pekahiah",
+  "kind": "name",
+  "forms": [
+   "Pekahiah"
+  ],
+  "orig": "Pᵉqachyâh פְּקַחְיָה",
+  "strongs": "H6494",
+  "meaning": "Pekachjah, an Israelite king.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 4,
+  "first": [
+   11,
+   15,
+   22
+  ],
+  "refs": "11.15.22 11.15.23 11.15.25 11.15.26"
+ },
+ {
+  "id": "root-tamarisk",
+  "label": "tamarisk",
+  "kind": "keyword",
+  "forms": [
+   "tamarisk"
+  ],
+  "orig": "ʼêshel אֵשֶׁל",
+  "strongs": "H815",
+  "meaning": "a tamarisk tree; by extension, a grove of any kind.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 3,
+  "first": [
+   0,
+   21,
+   33
+  ],
+  "refs": "0.21.33 8.22.6 8.31.13"
+ },
+ {
+  "id": "root-dances",
+  "label": "dances",
+  "kind": "keyword",
+  "forms": [
+   "dances"
+  ],
+  "orig": "mᵉchôlâh מְחֹלָה",
+  "strongs": "H4246",
+  "meaning": "a dance.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 3,
+  "first": [
+   6,
+   21,
+   21
+  ],
+  "refs": "6.21.21 8.21.11 8.29.5"
+ },
+ {
+  "id": "name-zuph",
+  "label": "Zuph",
+  "kind": "name",
+  "forms": [
+   "Zuph"
+  ],
+  "orig": "Tsûwph צוּף",
+  "strongs": "H6689",
+  "meaning": "Tsuph or Tsophai or Tsiph, the name of an Israelite and of a place in Palestine.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 3,
+  "first": [
+   8,
+   1,
+   1
+  ],
+  "refs": "8.1.1 8.9.5 12.6.35"
+ },
+ {
+  "id": "name-peninnah",
+  "label": "Peninnah",
+  "kind": "name",
+  "forms": [
+   "Peninnah"
+  ],
+  "orig": "Pᵉninnâh פְּנִנָּה",
+  "strongs": "H6444",
+  "meaning": "Peninnah, an Israelitess.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 3,
+  "first": [
+   8,
+   1,
+   2
+  ],
+  "refs": "8.1.2 8.1.4"
+ },
+ {
+  "id": "name-abiel",
+  "label": "Abiel",
+  "kind": "name",
+  "forms": [
+   "Abiel"
+  ],
+  "orig": "ʼĂbîyʼêl אֲבִיאֵל",
+  "strongs": "H22",
+  "meaning": "Abiel, the name of two Israelites.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 3,
+  "first": [
+   8,
+   9,
+   1
+  ],
+  "refs": "8.9.1 8.14.51 12.11.32"
+ },
+ {
+  "id": "root-flask",
+  "label": "flask",
+  "kind": "keyword",
+  "forms": [
+   "flask"
+  ],
+  "orig": "pak פַּךְ",
+  "strongs": "H6378",
+  "meaning": "a flask (from which a liquid may flow).",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 3,
+  "first": [
+   8,
+   10,
+   1
+  ],
+  "refs": "8.10.1 11.9.1 11.9.3"
+ },
+ {
+  "id": "name-ziphites",
+  "label": "Ziphites",
+  "kind": "name",
+  "forms": [
+   "Ziphites"
+  ],
+  "orig": "Zîyphîy זִיפִי",
+  "strongs": "H2130",
+  "meaning": "a Ziphite or inhabitant of Ziph.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 3,
+  "first": [
+   8,
+   23,
+   19
+  ],
+  "refs": "8.23.19 8.26.1 18.54.1"
+ },
+ {
+  "id": "name-ibhar",
+  "label": "Ibhar",
+  "kind": "name",
+  "forms": [
+   "Ibhar"
+  ],
+  "orig": "Yibchar יִבְחַר",
+  "strongs": "H2984",
+  "meaning": "Jibchar, an Israelite.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 3,
+  "first": [
+   9,
+   5,
+   15
+  ],
+  "refs": "9.5.15 12.3.6 12.14.5"
+ },
+ {
+  "id": "name-ikkesh",
+  "label": "Ikkesh",
+  "kind": "name",
+  "forms": [
+   "Ikkesh"
+  ],
+  "orig": "ʻIqqêsh עִקֵּשׁ",
+  "strongs": "H6142",
+  "meaning": "Ikkesh, an Israelite.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 3,
+  "first": [
+   9,
+   23,
+   26
+  ],
+  "refs": "9.23.26 12.11.28 12.27.9"
+ },
+ {
+  "id": "name-maharai",
+  "label": "Maharai",
+  "kind": "name",
+  "forms": [
+   "Maharai"
+  ],
+  "orig": "Mahăray מַהֲרַי",
+  "strongs": "H4121",
+  "meaning": "Maharai, an Israelite.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 3,
+  "first": [
+   9,
+   23,
+   28
+  ],
+  "refs": "9.23.28 12.11.30 12.27.13"
+ },
+ {
+  "id": "name-tahpenes",
+  "label": "Tahpenes",
+  "kind": "name",
+  "forms": [
+   "Tahpenes"
+  ],
+  "orig": "Tachpᵉnêyç תַּחְפְּנֵיס",
+  "strongs": "H8472",
+  "meaning": "Tachpenes, an Egyptian woman.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 3,
+  "first": [
+   10,
+   11,
+   19
+  ],
+  "refs": "10.11.19 10.11.20"
+ },
+ {
+  "id": "name-ijon",
+  "label": "Ijon",
+  "kind": "name",
+  "forms": [
+   "Ijon"
+  ],
+  "orig": "ʻÎyôwn עִיּוֹן",
+  "strongs": "H5859",
+  "meaning": "Ijon, a place in Palestine.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 3,
+  "first": [
+   10,
+   15,
+   20
+  ],
+  "refs": "10.15.20 11.15.29 13.16.4"
+ },
+ {
+  "id": "name-tibni",
+  "label": "Tibni",
+  "kind": "name",
+  "forms": [
+   "Tibni"
+  ],
+  "orig": "Tibnîy תִּבְנִי",
+  "strongs": "H8402",
+  "meaning": "Tibni, an Israelite.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 3,
+  "first": [
+   10,
+   16,
+   21
+  ],
+  "refs": "10.16.21 10.16.22"
+ },
+ {
+  "id": "name-segub",
+  "label": "Segub",
+  "kind": "name",
+  "forms": [
+   "Segub"
+  ],
+  "orig": "Sᵉgûwb שְׂגוּב",
+  "strongs": "H7687",
+  "meaning": "Segub, the name of two Israelites.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 3,
+  "first": [
+   10,
+   16,
+   34
+  ],
+  "refs": "10.16.34 12.2.21 12.2.22"
+ },
+ {
+  "id": "name-halah",
+  "label": "Halah",
+  "kind": "name",
+  "forms": [
+   "Halah"
+  ],
+  "orig": "Chălach חֲלַח",
+  "strongs": "H2477",
+  "meaning": "Chalach, a region of Assyria.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 3,
+  "first": [
+   11,
+   17,
+   6
+  ],
+  "refs": "11.17.6 11.18.11 12.5.26"
+ },
+ {
+  "id": "name-habor",
+  "label": "Habor",
+  "kind": "name",
+  "forms": [
+   "Habor"
+  ],
+  "orig": "Châbôwr חָבוֹר",
+  "strongs": "H2249",
+  "meaning": "Chabor, a river of Assyria.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 3,
+  "first": [
+   11,
+   17,
+   6
+  ],
+  "refs": "11.17.6 11.18.11 12.5.26"
+ },
+ {
+  "id": "name-jekamiah",
+  "label": "Jekamiah",
+  "kind": "name",
+  "forms": [
+   "Jekamiah"
+  ],
+  "orig": "Yᵉqamyâh יְקַמְיָה",
+  "strongs": "H3359",
+  "meaning": "Jekamjah, the name of two Israelites.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 3,
+  "first": [
+   12,
+   2,
+   41
+  ],
+  "refs": "12.2.41 12.3.18"
+ },
+ {
+  "id": "name-neariah",
+  "label": "Neariah",
+  "kind": "name",
+  "forms": [
+   "Neariah"
+  ],
+  "orig": "Nᵉʻaryâh נְעַרְיָה",
+  "strongs": "H5294",
+  "meaning": "Nearjah, the name of two Israelites.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 3,
+  "first": [
+   12,
+   3,
+   22
+  ],
+  "refs": "12.3.22 12.3.23 12.4.42"
+ },
+ {
+  "id": "name-adiel",
+  "label": "Adiel",
+  "kind": "name",
+  "forms": [
+   "Adiel"
+  ],
+  "orig": "ʻĂdîyʼêl עֲדִיאֵל",
+  "strongs": "H5717",
+  "meaning": "Adiel, the name of three Israelites.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 3,
+  "first": [
+   12,
+   4,
+   36
+  ],
+  "refs": "12.4.36 12.9.12 12.27.25"
+ },
+ {
+  "id": "name-zimmah",
+  "label": "Zimmah",
+  "kind": "name",
+  "forms": [
+   "Zimmah"
+  ],
+  "orig": "Zimmâh זִמָּה",
+  "strongs": "H2155",
+  "meaning": "Zimmah, the name of two Israelites.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 3,
+  "first": [
+   12,
+   6,
+   20
+  ],
+  "refs": "12.6.20 12.6.42 13.29.12"
+ },
+ {
+  "id": "name-ebiasaph",
+  "label": "Ebiasaph",
+  "kind": "name",
+  "forms": [
+   "Ebiasaph"
+  ],
+  "orig": "ʼEbyâçâph אֶבְיָסָף",
+  "strongs": "H43",
+  "meaning": "Ebjasaph, an Israelite.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 3,
+  "first": [
+   12,
+   6,
+   23
+  ],
+  "refs": "12.6.23 12.6.37 12.9.19"
+ },
+ {
+  "id": "name-mahath",
+  "label": "Mahath",
+  "kind": "name",
+  "forms": [
+   "Mahath"
+  ],
+  "orig": "Machath מַחַת",
+  "strongs": "H4287",
+  "meaning": "Machath, the name of two Israelites.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 3,
+  "first": [
+   12,
+   6,
+   35
+  ],
+  "refs": "12.6.35 13.29.12 13.31.13"
+ },
+ {
+  "id": "name-japhlet",
+  "label": "Japhlet",
+  "kind": "name",
+  "forms": [
+   "Japhlet"
+  ],
+  "orig": "Yaphlêṭ יַפְלֵט",
+  "strongs": "H3310",
+  "meaning": "Japhlet, an Israelite.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 3,
+  "first": [
+   12,
+   7,
+   32
+  ],
+  "refs": "12.7.32 12.7.33"
+ },
+ {
+  "id": "name-elpaal",
+  "label": "Elpaal",
+  "kind": "name",
+  "forms": [
+   "Elpaal"
+  ],
+  "orig": "ʼElpaʻal אֶלְפַּעַל",
+  "strongs": "H508",
+  "meaning": "Elpaal, an Israelite.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 3,
+  "first": [
+   12,
+   8,
+   11
+  ],
+  "refs": "12.8.11 12.8.12 12.8.18"
+ },
+ {
+  "id": "name-kore",
+  "label": "Kore",
+  "kind": "name",
+  "forms": [
+   "Kore"
+  ],
+  "orig": "Qôwrêʼ קוֹרֵא",
+  "strongs": "H6981",
+  "meaning": "Kore, the name of two Israelites.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 3,
+  "first": [
+   12,
+   9,
+   19
+  ],
+  "refs": "12.9.19 12.26.1 13.31.14"
+ },
+ {
+  "id": "name-jashobeam",
+  "label": "Jashobeam",
+  "kind": "name",
+  "forms": [
+   "Jashobeam"
+  ],
+  "orig": "Yâshobʻâm יָשׇׁבְעָם",
+  "strongs": "H3434",
+  "meaning": "Jashobam, the name of two or three Israelites.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 3,
+  "first": [
+   12,
+   11,
+   11
+  ],
+  "refs": "12.11.11 12.12.6 12.27.2"
+ },
+ {
+  "id": "name-pelonite",
+  "label": "Pelonite",
+  "kind": "name",
+  "forms": [
+   "Pelonite"
+  ],
+  "orig": "Pᵉlôwnîy פְּלוֹנִי",
+  "strongs": "H6397",
+  "meaning": "a Pelonite or inhabitant of an unknown Palon.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 3,
+  "first": [
+   12,
+   11,
+   27
+  ],
+  "refs": "12.11.27 12.11.36 12.27.10"
+ },
+ {
+  "id": "name-azaziah",
+  "label": "Azaziah",
+  "kind": "name",
+  "forms": [
+   "Azaziah"
+  ],
+  "orig": "ʻĂzazyâhûw עֲזַזְיָהוּ",
+  "strongs": "H5812",
+  "meaning": "Azazjah, the name of three Israelites.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 3,
+  "first": [
+   12,
+   15,
+   21
+  ],
+  "refs": "12.15.21 12.27.20 13.31.13"
+ },
+ {
+  "id": "name-oded",
+  "label": "Oded",
+  "kind": "name",
+  "forms": [
+   "Oded"
+  ],
+  "orig": "ʻÔwdêd עוֹדֵד",
+  "strongs": "H5752",
+  "meaning": "Oded, the name of two Israelites.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 3,
+  "first": [
+   13,
+   15,
+   1
+  ],
+  "refs": "13.15.1 13.15.8 13.28.9"
+ },
+ {
+  "id": "name-shebuel",
+  "label": "Shebuel",
+  "kind": "name",
+  "forms": [
+   "Shebuel",
+   "Shubael"
+  ],
+  "orig": "Shᵉbûwʼêl שְׁבוּאֵל",
+  "strongs": "H7619",
+  "meaning": "Shebuel or Shubael, the name of two Israelites.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 6,
+  "first": [
+   12,
+   23,
+   16
+  ],
+  "refs": "12.23.16 12.24.20 12.25.4 12.25.20 12.26.24"
  }
 ];
