@@ -1,3 +1,14 @@
+/* Meta AI audit wording fixes v274 (Dec 25, 2026;
+   Joshua, 11:58 PM): verse-match sample precision
+   (118/120) + plain words at point of use; Gesenius
+   checked basis named in full (5,469, zero
+   unchecked); Thayer articles vs covered numbers;
+   Henry excerpt-or-full; Easton/Smith full reachable
+   entries, not full dictionaries; tracking host/Speak
+   qualifier; 2 Cor 13:14 point label; Download All
+   61 MB Reference-shards warning; changelog order.
+   OFFLINE_CACHE realigned v272->v274 with sw.js.
+   Download All 199 files, about 61 MB. */
 /* Reference completion batch 21 v273 (Dec 25, 2026;
    Joshua, 11:51 PM: Gesenius missing extracts next):
    source hunt — gesenius-hebrew-dictionary dataset
@@ -18001,7 +18012,7 @@ function appendDictionaryEntries(drawer, label, forms) {
         "\u25cf",
         src.name + (src.kind === "smith"
           ? " — second voice" : "") +
-          " — \u201c" + hit.key + "\u201d, full entry",
+          " — \u201c" + hit.key + "\u201d, full reachable entry",
         { freshClosed: true, popup: true,
       forceOpen: !!walk && walk.mode !== "heavy",
       onToggle: lexiconWalkToggle });
@@ -18758,7 +18769,8 @@ function appendGeseniusStructured(body, text, num) {
   }
   row("Caution",
     "Gesenius (1847), short extract, checked " +
-    "against BDB and cited BSB verses" +
+    "against BDB senses, Strong's definition, " +
+    "lemma glosses, and cited BSB verses" +
     (clean.endsWith("…")
       ? "; the extract ends mid-article (…)" : "") +
     " — dated scholarship, hold beside BDB, " +
@@ -20561,7 +20573,7 @@ function appendUntracedDictionary(parent, word) {
         "\u25cf",
         src.name + (src.kind === "smith"
           ? " — second voice" : "") +
-          " — \u201c" + hit.key + "\u201d, full entry",
+          " — \u201c" + hit.key + "\u201d, full reachable entry",
         { freshClosed: true, popup: true });
       dictPill.body.appendChild(body);
       appendAbbrevHint(dictPill.body, dictFound);
@@ -20621,7 +20633,13 @@ function appendVerseMatch(parent, word) {
       "this word stays not yet traced.";
     const note = document.createElement("p");
     note.className = "dict-note";
-    note.textContent = "STEPBible alignment " +
+    note.textContent = "Plain words: the English " +
+      "word and the original word's gloss line up " +
+      "in this one verse, so this is a likely match " +
+      "\u2014 not a verified trace. In a checked " +
+      "sample of 120 such matches, 118 were right, " +
+      "1 unsure, 1 wrong \u2014 a sample, not a " +
+      "promise for every match. STEPBible alignment " +
       "(CC BY 4.0), guarded unique gloss-match; " +
       "guard words let/like/one excluded. " +
       "Background road, not Scripture.";
@@ -25200,7 +25218,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v272";
+const OFFLINE_CACHE = "radar-reference-completion-v274";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
@@ -25437,13 +25455,15 @@ function setupDownloadAll() {
       btn.textContent = "Download All for Offline";
       say(kept + " of " + total + " files are already kept " +
         "on this device. One tap keeps the rest — about " +
-        "61 MB in all. Wi-Fi is best. After an app update, " +
+        "61 MB in all \u2014 most of it Reference-mode " +
+        "word-study files. Wi-Fi is best. After an app update, " +
         "tap Download All again — the update refreshes " +
         "the files kept for offline use.");
     } else {
       btn.textContent = "Download All for Offline";
       say("One tap keeps all " + total + " files — about " +
-        "61 MB in all. Wi-Fi is best. After an app update, " +
+        "61 MB in all \u2014 most of it Reference-mode " +
+        "word-study files. Wi-Fi is best. After an app update, " +
         "tap Download All again — the update refreshes " +
         "the files kept for offline use.");
     }

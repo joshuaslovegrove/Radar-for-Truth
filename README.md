@@ -4093,6 +4093,52 @@ via OpenBible.info are CC BY 4.0. Full list in
     Kid/Guided unchanged. Download All 199 files,
     about 61 MB.
 
+170ck. Reference completion batch 18 v270 (Dec 25, 2026;
+    Joshua, 11:38 PM: next): Gesenius checking
+    batch 19, larger — next 560 highest-occurrence
+    unchecked (occ 2 to 1, start H4769 verified)
+    checked against BDB senses, Strong's definition,
+    and lemma glosses; 488 stand checked (4,198
+    total), 94 corrected trims (exact substrings,
+    homograph leads/tails removed), 72 wrong-core
+    pulled (H4778 H4810 H4859 H4895 H5052 H5073 H5118 H5170 H5494 H5524 H5533 H5622 H5734 H5893 H5933 H6024 H6043 H6067 H6164 H6176 H6188 H6278 H6495 H6645 H6762 H6929 H6980 H7155 H7254 H7454 H7498 H7777 H7897 H7938 H8356 H8357 H8387 H8567 H16 H128 H166 H169 H184 H258 H263 H313 H336 H377 H503 H507 H522 H541 H655 H745 H767 H869 H941 H1056 H1117 H1122 H1274 H1286 H1374 H1398 H1402 H1409 H1426 H1483 H1491 H1520 H1676 H1720);
+    1,187 remain unchecked, labeled; next H1778.
+    5,385 extracts stand in all. Partials audit:
+    every headline count recounts exact from the
+    shards, no drift in current-state copy.
+    Download All 199 files, about 61 MB.
+
+171ck. Reference completion batch 19 v271 (Dec 25, 2026;
+    Joshua, 11:45 PM: next): Gesenius checking
+    batch 20, larger — next 600 highest-occurrence
+    unchecked (all occ 1, start H1778 verified)
+    checked against BDB senses, Strong's definition,
+    and lemma glosses; 546 stand checked (4,744
+    total), 73 corrected trims (exact substrings,
+    homograph leads/tails removed), 54 wrong-core
+    pulled (H1795 H1924 H1936 H2044 H2215 H2285 H2321 H2328 H2375 H2430 H2460 H2467 H2480 H2482 H2581 H2593 H2618 H2653 H2743 H2792 H2867 H2875 H3067 H3106 H3475 H3560 H3688 H3741 H3922 H3987 H4006 H4041 H4128 H4189 H4192 H4200 H4235 H4243 H4329 H4558 H4577 H4632 H4755 H4773 H4797 H4811 H4821 H4851 H4913 H4995 H5078 H5084 H5089 H5113);
+    587 remain unchecked, labeled; next H5222.
+    5,331 extracts stand in all. Partials audit:
+    every headline count recounts exact from the
+    shards, no drift in current-state copy.
+    Download All 199 files, about 61 MB.
+
+172ck. Reference completion batch 20 v272 (Dec 25, 2026;
+    Joshua, 11:48 PM: next): Gesenius checking
+    batch 21, final — remaining 587 unchecked
+    (all occ 1, H5222-H8670) checked against BDB
+    senses, Strong's definition, and lemma glosses;
+    416 stand checked (5,252 total), 92 corrected
+    trims (exact substrings, homograph leads/tails
+    removed), 79 wrong-core pulled
+    (H5256 H5286 H5334 H5346 H5432 H5463 H5489 H5495 H5567 H5593 H5681 H5708 H5783 H5834 H5836 H5845 H5851 H5925 H5976 H6000 H6052 H6134 H6169 H6199 H6232 H6420 H6570 H6732 H6824 H6829 H6831 H6844 H6970 H6972 H6990 H6997 H7016 H7063 H7078 H7173 H7174 H7201 H7220 H7224 H7322 H7357 H7406 H7422 H7609 H7656 H7669 H7681 H7719 H7746 H7787 H7790 H7795 H7796 H7866 H7953 H8009 H8091 H8103 H8108 H8109 H8176 H8277 H8284 H8298 H8305 H8325 H8329 H8343 H8369 H8417 H8448 H8452 H8468 H8477);
+    zero unchecked among standing extracts.
+    5,252 extracts stand in all; 3,261 of 8,513
+    Hebrew numbers have no extract — subset, never
+    claimed complete. Partials final audit: every
+    headline count recounts exact from the shards.
+    Download All 199 files, about 61 MB.
+
 173ck. Reference completion batch 21 v273 (Dec 25, 2026;
     Joshua, 11:51 PM: Gesenius missing extracts next):
     source hunt found the gesenius-hebrew-dictionary
@@ -4111,47 +4157,26 @@ via OpenBible.info are CC BY 4.0. Full list in
     claimed complete. Download All 199 files, about
     61 MB.
 
-172ck. Reference completion batch 20 v272 (Dec 25, 2026;
-    Joshua, 11:48 PM: next): Gesenius checking
-    batch 21, final — remaining 587 unchecked
-    (all occ 1, H5222-H8670) checked against BDB
-    senses, Strong's definition, and lemma glosses;
-    416 stand checked (5,252 total), 92 corrected
-    trims (exact substrings, homograph leads/tails
-    removed), 79 wrong-core pulled
-    (H5256 H5286 H5334 H5346 H5432 H5463 H5489 H5495 H5567 H5593 H5681 H5708 H5783 H5834 H5836 H5845 H5851 H5925 H5976 H6000 H6052 H6134 H6169 H6199 H6232 H6420 H6570 H6732 H6824 H6829 H6831 H6844 H6970 H6972 H6990 H6997 H7016 H7063 H7078 H7173 H7174 H7201 H7220 H7224 H7322 H7357 H7406 H7422 H7609 H7656 H7669 H7681 H7719 H7746 H7787 H7790 H7795 H7796 H7866 H7953 H8009 H8091 H8103 H8108 H8109 H8176 H8277 H8284 H8298 H8305 H8325 H8329 H8343 H8369 H8417 H8448 H8452 H8468 H8477);
-    zero unchecked among standing extracts.
-    5,252 extracts stand in all; 3,261 of 8,513
-    Hebrew numbers have no extract — subset, never
-    claimed complete. Partials final audit: every
-    headline count recounts exact from the shards.
-    Download All 199 files, about 61 MB.
-171ck. Reference completion batch 19 v271 (Dec 25, 2026;
-    Joshua, 11:45 PM: next): Gesenius checking
-    batch 20, larger — next 600 highest-occurrence
-    unchecked (all occ 1, start H1778 verified)
-    checked against BDB senses, Strong's definition,
-    and lemma glosses; 546 stand checked (4,744
-    total), 73 corrected trims (exact substrings,
-    homograph leads/tails removed), 54 wrong-core
-    pulled (H1795 H1924 H1936 H2044 H2215 H2285 H2321 H2328 H2375 H2430 H2460 H2467 H2480 H2482 H2581 H2593 H2618 H2653 H2743 H2792 H2867 H2875 H3067 H3106 H3475 H3560 H3688 H3741 H3922 H3987 H4006 H4041 H4128 H4189 H4192 H4200 H4235 H4243 H4329 H4558 H4577 H4632 H4755 H4773 H4797 H4811 H4821 H4851 H4913 H4995 H5078 H5084 H5089 H5113);
-    587 remain unchecked, labeled; next H5222.
-    5,331 extracts stand in all. Partials audit:
-    every headline count recounts exact from the
-    shards, no drift in current-state copy.
-    Download All 199 files, about 61 MB.
-
-170ck. Reference completion batch 18 v270 (Dec 25, 2026;
-    Joshua, 11:38 PM: next): Gesenius checking
-    batch 19, larger — next 560 highest-occurrence
-    unchecked (occ 2 to 1, start H4769 verified)
-    checked against BDB senses, Strong's definition,
-    and lemma glosses; 488 stand checked (4,198
-    total), 94 corrected trims (exact substrings,
-    homograph leads/tails removed), 72 wrong-core
-    pulled (H4778 H4810 H4859 H4895 H5052 H5073 H5118 H5170 H5494 H5524 H5533 H5622 H5734 H5893 H5933 H6024 H6043 H6067 H6164 H6176 H6188 H6278 H6495 H6645 H6762 H6929 H6980 H7155 H7254 H7454 H7498 H7777 H7897 H7938 H8356 H8357 H8387 H8567 H16 H128 H166 H169 H184 H258 H263 H313 H336 H377 H503 H507 H522 H541 H655 H745 H767 H869 H941 H1056 H1117 H1122 H1274 H1286 H1374 H1398 H1402 H1409 H1426 H1483 H1491 H1520 H1676 H1720);
-    1,187 remain unchecked, labeled; next H1778.
-    5,385 extracts stand in all. Partials audit:
-    every headline count recounts exact from the
-    shards, no drift in current-state copy.
-    Download All 199 files, about 61 MB.
+174ck. Meta AI audit wording fixes v274 (Dec 25, 2026;
+    Joshua, 11:58 PM): verse-match precision stated
+    as a checked sample (118 of 120 right, 1 unsure,
+    1 wrong) at point of use with a plain-words
+    explanation, never shard-wide precision;
+    Gesenius caution names the full checked basis
+    (BDB senses, Strong's definition, lemma
+    glosses, cited BSB verses; 5,469 extracts, zero
+    unchecked); Thayer stated as 5,292 articles
+    covering 5,291 reachable numbers (88 uncovered
+    = 18 base-covered + 70 extended); Henry labeled
+    per entry excerpt-or-full section; Easton/Smith
+    labeled full text of reachable entries (1,915 /
+    1,823 headwords), not full dictionaries; no
+    tracking built into the app, GitHub host logs
+    basic visit details, Speak dictation may send
+    voice to the browser maker; 2 Cor 13:14 label at
+    point of use (ribbon tags BSB numbering, lemma
+    list folds into 13:13); Download All about
+    61 MB warns most of it is Reference-mode
+    word-study files, best on Wi-Fi; changelog
+    entries 170ck-173ck restored to chronological
+    order. Download All 199 files, about 61 MB.
