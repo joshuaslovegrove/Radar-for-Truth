@@ -690,7 +690,8 @@ window.RADAR_LEXICON_OT = [
    "listens",
    "listening",
    "proclamation",
-   "proclaims"
+   "proclaims",
+   "obedient"
   ],
   "orig": "shama שָׁמַע",
   "strongs": "H8085",
@@ -703,7 +704,7 @@ window.RADAR_LEXICON_OT = [
    "name-god-ot",
    "root-h1697"
   ],
-  "count": 1163,
+  "count": 1165,
   "first": [
    0,
    3,
@@ -2981,7 +2982,8 @@ window.RADAR_LEXICON_OT = [
   "forms": [
    "asked",
    "ask",
-   "asking"
+   "asking",
+   "consults"
   ],
   "orig": "sha'al שָׁאַל",
   "strongs": "H7592",
@@ -2994,7 +2996,7 @@ window.RADAR_LEXICON_OT = [
    "root-h559",
    "root-h4428"
   ],
-  "count": 395,
+  "count": 397,
   "first": [
    0,
    3,
@@ -9352,7 +9354,8 @@ window.RADAR_LEXICON_OT = [
    "grazing",
    "pasturing",
    "shepherding",
-   "shepherded"
+   "shepherded",
+   "pastured"
   ],
   "orig": "ra'ah רָעָה",
   "strongs": "H7462",
@@ -9365,7 +9368,7 @@ window.RADAR_LEXICON_OT = [
    "root-h559",
    "root-h5971"
   ],
-  "count": 130,
+  "count": 132,
   "first": [
    0,
    13,
@@ -10662,7 +10665,8 @@ window.RADAR_LEXICON_OT = [
    "camped",
    "encamped",
    "encamp",
-   "encamping"
+   "encamping",
+   "encamps"
   ],
   "orig": "chanah חָנָה",
   "strongs": "H2583",
@@ -10675,7 +10679,7 @@ window.RADAR_LEXICON_OT = [
    "root-h2022",
    "root-h6430"
   ],
-  "count": 112,
+  "count": 114,
   "first": [
    0,
    26,
@@ -11574,7 +11578,8 @@ window.RADAR_LEXICON_OT = [
   "label": "Absalom",
   "kind": "name",
   "forms": [
-   "Absalom"
+   "Absalom",
+   "Abishalom"
   ],
   "orig": "abiyshalowm אֲבִישָׁלוֹם",
   "strongs": "H53",
@@ -11587,7 +11592,7 @@ window.RADAR_LEXICON_OT = [
    "root-h559",
    "name-david"
   ],
-  "count": 100,
+  "count": 102,
   "first": [
    9,
    3,
@@ -12458,7 +12463,8 @@ window.RADAR_LEXICON_OT = [
    "repented",
    "comforter",
    "relents",
-   "comforts"
+   "comforts",
+   "regretted"
   ],
   "orig": "nacham נָחַם",
   "strongs": "H5162",
@@ -12471,7 +12477,7 @@ window.RADAR_LEXICON_OT = [
    "root-h7725",
    "root-h7451"
   ],
-  "count": 92,
+  "count": 94,
   "first": [
    0,
    5,
@@ -12519,7 +12525,8 @@ window.RADAR_LEXICON_OT = [
   "forms": [
    "offered",
    "ascend",
-   "offers"
+   "offers",
+   "climbs"
   ],
   "orig": "alah עָלָה",
   "strongs": "H5927",
@@ -12532,7 +12539,7 @@ window.RADAR_LEXICON_OT = [
    "root-h2077",
    "root-h4196"
   ],
-  "count": 92,
+  "count": 94,
   "first": [
    0,
    8,
@@ -12656,7 +12663,9 @@ window.RADAR_LEXICON_OT = [
    "purposed",
    "reckoned",
    "valued",
-   "calculate"
+   "calculate",
+   "accounted",
+   "designers"
   ],
   "orig": "chashab חָשַׁב",
   "strongs": "H2803",
@@ -12669,7 +12678,7 @@ window.RADAR_LEXICON_OT = [
    "root-h776",
    "root-h376"
   ],
-  "count": 91,
+  "count": 95,
   "first": [
    0,
    21,
@@ -16667,7 +16676,8 @@ window.RADAR_LEXICON_OT = [
    "conspired",
    "tie",
    "tied",
-   "vigorous"
+   "vigorous",
+   "conspirators"
   ],
   "orig": "qashar קָשַׁר",
   "strongs": "H7194",
@@ -16680,7 +16690,7 @@ window.RADAR_LEXICON_OT = [
    "root-h2026",
    "root-h5439"
   ],
-  "count": 62,
+  "count": 64,
   "first": [
    0,
    38,
@@ -24147,7 +24157,8 @@ window.RADAR_LEXICON_OT = [
   "forms": [
    "shine",
    "shines",
-   "lit"
+   "lit",
+   "brightened"
   ],
   "orig": "owr אוֹר",
   "strongs": "H215",
@@ -24160,7 +24171,7 @@ window.RADAR_LEXICON_OT = [
    "name-god-ot",
    "name-lord-yhwh-ot"
   ],
-  "count": 37,
+  "count": 39,
   "first": [
    0,
    1,
@@ -26329,7 +26340,8 @@ window.RADAR_LEXICON_OT = [
   "label": "gatekeepers",
   "kind": "keyword",
   "forms": [
-   "gatekeepers"
+   "gatekeepers",
+   "gatekeeper"
   ],
   "orig": "show'er שׁוֹעֵר",
   "strongs": "H7778",
@@ -26342,13 +26354,13 @@ window.RADAR_LEXICON_OT = [
    "root-h1121",
    "root-h3548"
   ],
-  "count": 32,
+  "count": 34,
   "first": [
-   11,
-   7,
-   10
+   9,
+   18,
+   26
   ],
-  "refs": "11.7.10 11.7.11 12.9.17 12.9.18 12.9.20 12.9.22 12.9.24 12.9.26 12.15.18 12.16.38 12.23.5 12.26.1 12.26.12 12.26.19 13.8.14 13.23.19 13.34.13 13.35.15 14.2.42 14.2.70 14.7.7 14.10.24 15.7.1 15.7.45 15.7.73 15.10.28 15.10.39 15.11.19 15.12.25 15.12.45 15.12.47 15.13.5"
+  "refs": "9.18.26 11.7.10 11.7.11 12.9.17 12.9.18 12.9.20 12.9.21 12.9.22 12.9.24 12.9.26 12.15.18 12.16.38 12.23.5 12.26.1 12.26.12 12.26.19 13.8.14 13.23.19 13.34.13 13.35.15 14.2.42 14.2.70 14.7.7 14.10.24 15.7.1 15.7.45 15.7.73 15.10.28 15.10.39 15.11.19 15.12.25 15.12.45 15.12.47 15.13.5"
  },
  {
   "id": "name-shiloh",
@@ -28557,7 +28569,8 @@ window.RADAR_LEXICON_OT = [
   "forms": [
    "decreed",
    "marked",
-   "inscribe"
+   "inscribe",
+   "enact"
   ],
   "orig": "chaqaq חָקַק",
   "strongs": "H2710",
@@ -28570,13 +28583,13 @@ window.RADAR_LEXICON_OT = [
    "root-h4428",
    "root-h5971"
   ],
-  "count": 28,
+  "count": 30,
   "first": [
    0,
    24,
    51
   ],
-  "refs": "0.24.51 0.41.32 11.8.1 14.6.6 14.6.13 16.2.1 17.15.22 19.8.29 19.31.5 22.10.22 22.10.23 22.30.8 22.40.12 22.43.12 23.11.17 23.27.13 23.31.33 23.40.2 24.1.17 26.4.31 26.9.24 26.9.26 26.9.27 26.11.36 33.2.7 34.2.2 37.11.4 37.11.7",
+  "refs": "0.24.51 0.41.32 11.8.1 14.6.6 14.6.13 16.2.1 17.15.22 19.8.15 19.8.29 19.31.5 22.10.1 22.10.22 22.10.23 22.30.8 22.40.12 22.43.12 23.11.17 23.27.13 23.31.33 23.40.2 24.1.17 26.4.31 26.9.24 26.9.26 26.9.27 26.11.36 33.2.7 34.2.2 37.11.4 37.11.7",
   "firstAlign": [
    19,
    8,
@@ -29847,7 +29860,8 @@ window.RADAR_LEXICON_OT = [
    "prove",
    "argue",
    "vindicated",
-   "reproves"
+   "reproves",
+   "corrects"
   ],
   "orig": "yakach יָכַח",
   "strongs": "H3198",
@@ -29860,13 +29874,13 @@ window.RADAR_LEXICON_OT = [
    "root-h1697",
    "root-h776"
   ],
-  "count": 25,
+  "count": 27,
   "first": [
    0,
    30,
    6
   ],
-  "refs": "0.30.6 1.33.5 6.11.27 8.24.15 9.24.13 10.2.2 12.21.12 14.2.59 15.7.61 17.6.25 17.11.2 17.13.3 17.13.8 17.13.18 17.15.3 17.24.25 19.25.9 19.30.6 22.11.3 22.11.4 22.43.26 29.5.10 32.1.14 32.6.2",
+  "refs": "0.30.6 1.33.5 6.11.27 8.24.15 9.24.13 10.2.2 12.21.12 14.2.59 15.7.61 17.5.17 17.6.25 17.11.2 17.13.3 17.13.8 17.13.18 17.15.3 17.24.25 19.9.7 19.25.9 19.30.6 22.11.3 22.11.4 22.43.26 29.5.10 32.1.14 32.6.2",
   "firstAlign": [
    17,
    6,
@@ -32263,7 +32277,8 @@ window.RADAR_LEXICON_OT = [
   "forms": [
    "split",
    "ripped",
-   "hatched"
+   "hatched",
+   "hatch"
   ],
   "orig": "baqa בָּקַע",
   "strongs": "H1234",
@@ -32276,13 +32291,13 @@ window.RADAR_LEXICON_OT = [
    "root-h6942",
    "root-h3220"
   ],
-  "count": 22,
+  "count": 24,
   "first": [
    0,
    15,
    10
   ],
-  "refs": "0.15.10 0.22.3 2.11.3 2.11.7 3.16.31 4.14.6 10.1.40 10.13.3 10.13.5 11.15.16 18.78.13 18.78.15 22.11.15 22.24.19 22.48.21 22.59.5 25.30.16 27.13.16 29.1.13 32.1.4 34.3.9 37.14.4",
+  "refs": "0.15.10 0.22.3 2.11.3 2.11.7 3.16.31 4.14.6 10.1.40 10.13.3 10.13.5 11.15.16 18.78.13 18.78.15 22.11.15 22.24.19 22.34.15 22.48.21 22.59.5 25.30.16 27.13.16 29.1.13 32.1.4 34.3.9 37.14.4",
   "firstAlign": [
    0,
    22,
@@ -32756,7 +32771,8 @@ window.RADAR_LEXICON_OT = [
   "forms": [
    "wipe",
    "wiped",
-   "wiping"
+   "wiping",
+   "wipes"
   ],
   "orig": "machah מָחָה",
   "strongs": "H4229",
@@ -32769,13 +32785,13 @@ window.RADAR_LEXICON_OT = [
    "root-h6440",
    "root-h5971"
   ],
-  "count": 21,
+  "count": 23,
   "first": [
    0,
    7,
    4
   ],
-  "refs": "0.7.4 1.9.15 1.32.12 4.6.15 4.7.24 4.12.3 5.7.9 5.9.24 6.21.17 8.15.18 8.24.21 11.21.13 14.9.14 18.21.10 18.34.16 18.119.87 19.6.33 22.25.8 22.26.14 23.18.23"
+  "refs": "0.7.4 1.9.15 1.32.12 4.6.15 4.7.24 4.12.3 5.7.9 5.9.24 6.21.17 8.15.18 8.24.21 11.21.13 14.9.14 18.21.10 18.34.16 18.119.87 19.6.33 19.30.20 22.25.8 22.26.14 23.18.23"
  },
  {
   "id": "root-h6343",
@@ -33786,7 +33802,8 @@ window.RADAR_LEXICON_OT = [
   "kind": "keyword",
   "forms": [
    "weave",
-   "weaver"
+   "weaver",
+   "weavers"
   ],
   "orig": "arag אָרַג",
   "strongs": "H707",
@@ -33799,13 +33816,13 @@ window.RADAR_LEXICON_OT = [
    "root-h3420",
    "root-h8336"
   ],
-  "count": 20,
+  "count": 22,
   "first": [
    1,
    28,
    39
   ],
-  "refs": "1.28.39 1.39.22 1.39.27 2.13.48 2.13.49 2.13.51 2.13.52 2.13.53 2.13.56 2.13.57 2.13.58 2.13.59 6.16.13 8.17.7 9.21.19 12.11.23 12.20.5 17.7.6 22.38.12 22.59.5",
+  "refs": "1.28.39 1.35.35 1.39.22 1.39.27 2.13.48 2.13.49 2.13.51 2.13.52 2.13.53 2.13.56 2.13.57 2.13.58 2.13.59 6.16.13 8.17.7 9.21.19 12.11.23 12.20.5 17.7.6 22.19.9 22.38.12 22.59.5",
   "firstAlign": [
    1,
    39,
@@ -35162,7 +35179,8 @@ window.RADAR_LEXICON_OT = [
   "kind": "keyword",
   "forms": [
    "backs",
-   "backward"
+   "backward",
+   "hindquarters"
   ],
   "orig": "achowr אָחוֹר",
   "strongs": "H268",
@@ -35175,13 +35193,13 @@ window.RADAR_LEXICON_OT = [
    "root-h7725",
    "name-israel"
   ],
-  "count": 19,
+  "count": 21,
   "first": [
    0,
    9,
    23
   ],
-  "refs": "0.9.23 0.49.17 5.7.12 8.4.18 13.29.6 15.9.26 18.66.11 18.69.23 19.19.29 19.26.3 22.1.4 22.28.13 22.30.6 23.2.27 23.7.24 23.32.33 25.8.16 25.10.12 25.29.7",
+  "refs": "0.9.23 0.49.17 5.7.12 8.4.18 10.7.25 13.4.4 13.29.6 15.9.26 18.66.11 18.69.23 19.19.29 19.26.3 22.1.4 22.28.13 22.30.6 23.2.27 23.7.24 23.32.33 25.8.16 25.10.12 25.29.7",
   "firstAlign": [
    0,
    49,
@@ -36694,7 +36712,8 @@ window.RADAR_LEXICON_OT = [
   "label": "sealed",
   "kind": "keyword",
   "forms": [
-   "sealed"
+   "sealed",
+   "seals"
   ],
   "orig": "chatham חָתַם",
   "strongs": "H2856",
@@ -36707,13 +36726,13 @@ window.RADAR_LEXICON_OT = [
    "root-h4428",
    "root-h2885"
   ],
-  "count": 17,
+  "count": 19,
   "first": [
    4,
    32,
    34
   ],
-  "refs": "4.32.34 10.21.8 15.10.1 16.3.12 16.8.8 16.8.10 17.14.17 17.41.15 21.4.12 22.29.11 23.32.10 23.32.11 23.32.14 23.32.44 26.6.17 26.12.9"
+  "refs": "4.32.34 10.21.8 15.10.1 16.3.12 16.8.8 16.8.10 17.9.7 17.14.17 17.37.7 17.41.15 21.4.12 22.29.11 23.32.10 23.32.11 23.32.14 23.32.44 26.6.17 26.12.9"
  },
  {
   "id": "root-h2940",
@@ -37012,7 +37031,9 @@ window.RADAR_LEXICON_OT = [
   "forms": [
    "refined",
    "goldsmiths",
-   "refine"
+   "refine",
+   "refiner",
+   "silversmith"
   ],
   "orig": "tsaraph צָרַף",
   "strongs": "H6884",
@@ -37025,13 +37046,13 @@ window.RADAR_LEXICON_OT = [
    "name-lord-yhwh-ot",
    "root-h1121"
   ],
-  "count": 17,
+  "count": 21,
   "first": [
    4,
    28,
    54
   ],
-  "refs": "4.28.54 4.28.56 12.28.18 12.29.4 15.3.8 15.3.31 15.3.32 17.28.1 18.12.6 18.66.10 22.48.10 23.9.7 26.11.35 26.12.10 37.13.9 38.3.3",
+  "refs": "4.28.54 4.28.56 6.17.4 12.28.18 12.29.4 15.3.8 15.3.31 15.3.32 17.28.1 18.12.6 18.66.10 19.25.4 22.48.10 23.9.7 26.11.35 26.12.10 37.13.9 38.3.2 38.3.3",
   "firstAlign": [
    15,
    3,
@@ -52420,7 +52441,8 @@ window.RADAR_LEXICON_OT = [
   "label": "cliffs",
   "kind": "keyword",
   "forms": [
-   "cliffs"
+   "cliffs",
+   "crag"
   ],
   "orig": "cela סֶלַע",
   "strongs": "H5553",
@@ -52433,13 +52455,13 @@ window.RADAR_LEXICON_OT = [
    "root-h2372",
    "root-h5971"
   ],
-  "count": 8,
+  "count": 10,
   "first": [
    3,
    23,
    9
   ],
-  "refs": "3.23.9 8.14.4 18.104.18 18.141.6 22.2.21 23.51.25 25.38.20 29.6.12",
+  "refs": "3.23.9 4.32.13 8.14.4 17.39.28 18.104.18 18.141.6 22.2.21 23.51.25 25.38.20 29.6.12",
   "firstAlign": [
    8,
    14,
@@ -55240,7 +55262,8 @@ window.RADAR_LEXICON_OT = [
   "kind": "keyword",
   "forms": [
    "leap",
-   "skip"
+   "skip",
+   "skipped"
   ],
   "orig": "raqad רָקַד",
   "strongs": "H7540",
@@ -55253,13 +55276,13 @@ window.RADAR_LEXICON_OT = [
    "root-h6160",
    "root-h4390"
   ],
-  "count": 7,
+  "count": 9,
   "first": [
    17,
    21,
    11
   ],
-  "refs": "17.21.11 17.39.20 18.29.6 22.13.21 22.35.6 35.1.9 38.4.2"
+  "refs": "17.21.11 17.39.20 18.29.6 18.114.4 18.114.6 22.13.21 22.35.6 35.1.9 38.4.2"
  },
  {
   "id": "root-h2329",
@@ -71174,7 +71197,8 @@ window.RADAR_LEXICON_OT = [
   "label": "hamstrung",
   "kind": "keyword",
   "forms": [
-   "hamstrung"
+   "hamstrung",
+   "hamstring"
   ],
   "orig": "aqar עָקַר",
   "strongs": "H6131",
@@ -71187,13 +71211,13 @@ window.RADAR_LEXICON_OT = [
    "name-david",
    "root-h3920"
   ],
-  "count": 3,
+  "count": 5,
   "first": [
-   5,
-   11,
-   9
+   0,
+   49,
+   6
   ],
-  "refs": "5.11.9 9.8.4 12.18.4"
+  "refs": "0.49.6 5.11.6 5.11.9 9.8.4 12.18.4"
  },
  {
   "id": "root-h6368",
@@ -79631,7 +79655,8 @@ window.RADAR_LEXICON_OT = [
   "label": "purses",
   "kind": "keyword",
   "forms": [
-   "purses"
+   "purses",
+   "winks"
   ],
   "orig": "qarats קָרַץ",
   "strongs": "H7169",
@@ -79639,13 +79664,13 @@ window.RADAR_LEXICON_OT = [
   "certainty": "uncertain",
   "share": 50,
   "related": [],
-  "count": 2,
+  "count": 4,
   "first": [
    19,
-   16,
-   30
+   10,
+   10
   ],
-  "refs": "19.16.30 22.3.22"
+  "refs": "19.10.10 19.16.30 22.3.22"
  },
  {
   "id": "root-h2687",
@@ -79929,7 +79954,8 @@ window.RADAR_LEXICON_OT = [
   "label": "languish",
   "kind": "keyword",
   "forms": [
-   "languish"
+   "languish",
+   "languishes"
   ],
   "orig": "amal אָמַל",
   "strongs": "H535",
@@ -79937,13 +79963,13 @@ window.RADAR_LEXICON_OT = [
   "certainty": "uncertain",
   "share": 50,
   "related": [],
-  "count": 2,
+  "count": 4,
   "first": [
-   23,
-   14,
-   2
+   22,
+   24,
+   4
   ],
-  "refs": "23.14.2 23.31.12"
+  "refs": "22.24.4 22.33.9 23.14.2 23.31.12"
  },
  {
   "id": "root-h2904",
@@ -98121,7 +98147,8 @@ window.RADAR_LEXICON_OT = [
   "label": "cors",
   "kind": "keyword",
   "forms": [
-   "cors"
+   "cors",
+   "cor"
   ],
   "orig": "kôr כֹּר",
   "strongs": "H3734",
@@ -98129,13 +98156,13 @@ window.RADAR_LEXICON_OT = [
   "certainty": "standard",
   "share": 100,
   "related": [],
-  "count": 8,
+  "count": 10,
   "first": [
    10,
    4,
    22
   ],
-  "refs": "10.4.22 10.4.22 10.5.11 13.2.10 13.2.10 13.27.5 13.27.5 14.7.22"
+  "refs": "10.4.22 10.5.11 13.2.10 13.27.5 14.7.22 25.45.14"
  },
  {
   "id": "root-curds",
@@ -100313,5 +100340,2400 @@ window.RADAR_LEXICON_OT = [
    24
   ],
   "refs": "10.4.24 11.15.16"
+ },
+ {
+  "id": "root-knead",
+  "label": "knead",
+  "kind": "keyword",
+  "forms": [
+   "knead"
+  ],
+  "orig": "lûwsh לוּשׁ",
+  "strongs": "H3888",
+  "meaning": "To knead dough.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   0,
+   18,
+   6
+  ],
+  "refs": "0.18.6 23.7.18"
+ },
+ {
+  "id": "name-toi",
+  "label": "Toi",
+  "kind": "name",
+  "forms": [
+   "Toi",
+   "Tou"
+  ],
+  "orig": "Tôʻûw תֹּ֫עִי",
+  "strongs": "H8583",
+  "meaning": "Toi, also spelled Tou, a Syrian king of Hamath.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 4,
+  "first": [
+   9,
+   8,
+   9
+  ],
+  "refs": "9.8.9 9.8.10 12.18.9 12.18.10"
+ },
+ {
+  "id": "name-abishur",
+  "label": "Abishur",
+  "kind": "name",
+  "forms": [
+   "Abishur"
+  ],
+  "orig": "ʼĂbîyshûwr אֲבִישׁוּר",
+  "strongs": "H51",
+  "meaning": "Abishur, an Israelite.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   12,
+   2,
+   28
+  ],
+  "refs": "12.2.28 12.2.29"
+ },
+ {
+  "id": "name-abital",
+  "label": "Abital",
+  "kind": "name",
+  "forms": [
+   "Abital"
+  ],
+  "orig": "ʼĂbîyṭâl אֲבִיטָ֑ל",
+  "strongs": "H37",
+  "meaning": "Abital, a wife of King David.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   9,
+   3,
+   4
+  ],
+  "refs": "9.3.4 12.3.3"
+ },
+ {
+  "id": "name-adnah",
+  "label": "Adnah",
+  "kind": "name",
+  "forms": [
+   "Adnah"
+  ],
+  "orig": "ʻAdnâh עַדְנָה",
+  "strongs": "H5734",
+  "meaning": "Adnah, the name of two Israelites.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   12,
+   12,
+   20
+  ],
+  "refs": "12.12.20 13.17.14"
+ },
+ {
+  "id": "name-adoniram",
+  "label": "Adoniram",
+  "kind": "name",
+  "forms": [
+   "Adoniram"
+  ],
+  "orig": "ʼĂdônîyrâm אֲדֹנִירָם",
+  "strongs": "H141",
+  "meaning": "Adoniram, an Israelite.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   10,
+   4,
+   6
+  ],
+  "refs": "10.4.6 10.5.14"
+ },
+ {
+  "id": "name-adoram",
+  "label": "Adoram",
+  "kind": "name",
+  "forms": [
+   "Adoram"
+  ],
+  "orig": "ʼĂdôrâm אֲדֹרָם",
+  "strongs": "H151",
+  "meaning": "Adoram, an Israelite; a form of the name Adoniram.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   9,
+   20,
+   24
+  ],
+  "refs": "9.20.24 10.12.18"
+ },
+ {
+  "id": "name-adriel",
+  "label": "Adriel",
+  "kind": "name",
+  "forms": [
+   "Adriel"
+  ],
+  "orig": "ʻAdrîyʼêl עַדְרִיאֵל",
+  "strongs": "H5741",
+  "meaning": "Adriel, an Israelite.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   8,
+   18,
+   19
+  ],
+  "refs": "8.18.19 9.21.8"
+ },
+ {
+  "id": "name-ahi",
+  "label": "Ahi",
+  "kind": "name",
+  "forms": [
+   "Ahi"
+  ],
+  "orig": "ʼĂchîy אֲחִי",
+  "strongs": "H277",
+  "meaning": "Ahi, the name of two Israelites.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   12,
+   5,
+   15
+  ],
+  "refs": "12.5.15 12.7.34"
+ },
+ {
+  "id": "name-ahiam",
+  "label": "Ahiam",
+  "kind": "name",
+  "forms": [
+   "Ahiam"
+  ],
+  "orig": "ʼĂchîyʼâm אֲחִיאָם",
+  "strongs": "H279",
+  "meaning": "Ahiam, an Israelite.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   9,
+   23,
+   33
+  ],
+  "refs": "9.23.33 12.11.35"
+ },
+ {
+  "id": "name-ahlai",
+  "label": "Ahlai",
+  "kind": "name",
+  "forms": [
+   "Ahlai"
+  ],
+  "orig": "ʼAchlay אַחְלָ֑י",
+  "strongs": "H304",
+  "meaning": "Ahlai, the name of an Israelite woman and of an Israelite man.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   12,
+   2,
+   31
+  ],
+  "refs": "12.2.31 12.11.41"
+ },
+ {
+  "id": "name-alamoth",
+  "label": "Alamoth",
+  "kind": "name",
+  "forms": [
+   "Alamoth"
+  ],
+  "orig": "ʻĂlâmôwth עֲלָמוֹת",
+  "strongs": "H5961",
+  "meaning": "Alamoth, a musical direction; perhaps the soprano or female voice — meaning debated.",
+  "certainty": "uncertain",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   12,
+   15,
+   20
+  ],
+  "refs": "12.15.20 18.46.1"
+ },
+ {
+  "id": "name-anamites",
+  "label": "Anamites",
+  "kind": "name",
+  "forms": [
+   "Anamites"
+  ],
+  "orig": "ʻĂnâmîym עֲנָמִים",
+  "strongs": "H6047",
+  "meaning": "Anamites, descendants of Anamim son of Mizraim.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   0,
+   10,
+   13
+  ],
+  "refs": "0.10.13 12.1.11"
+ },
+ {
+  "id": "root-apes",
+  "label": "apes",
+  "kind": "keyword",
+  "forms": [
+   "apes"
+  ],
+  "orig": "tukkîy תֻּכִּיִּים",
+  "strongs": "H8500",
+  "meaning": "Apes (BSB); the imported creature tukki is debated — ape or peacock.",
+  "certainty": "uncertain",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   10,
+   10,
+   22
+  ],
+  "refs": "10.10.22 13.9.21"
+ },
+ {
+  "id": "name-appaim",
+  "label": "Appaim",
+  "kind": "name",
+  "forms": [
+   "Appaim"
+  ],
+  "orig": "ʼAppayim אַפַּיִם",
+  "strongs": "H649",
+  "meaning": "Appaim, an Israelite.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   12,
+   2,
+   30
+  ],
+  "refs": "12.2.30 12.2.31"
+ },
+ {
+  "id": "name-arbathite",
+  "label": "Arbathite",
+  "kind": "name",
+  "forms": [
+   "Arbathite"
+  ],
+  "orig": "ʻArbâthîy עַרְבָתִי",
+  "strongs": "H6164",
+  "meaning": "An Arbathite, inhabitant of Beth-Arabah.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   9,
+   23,
+   31
+  ],
+  "refs": "9.23.31 12.11.32"
+ },
+ {
+  "id": "name-ashhur",
+  "label": "Ashhur",
+  "kind": "name",
+  "forms": [
+   "Ashhur"
+  ],
+  "orig": "ʼAshchûwr אַשְׁחוּר",
+  "strongs": "H806",
+  "meaning": "Ashhur, an Israelite.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   12,
+   2,
+   24
+  ],
+  "refs": "12.2.24 12.4.5"
+ },
+ {
+  "id": "name-azaliah",
+  "label": "Azaliah",
+  "kind": "name",
+  "forms": [
+   "Azaliah"
+  ],
+  "orig": "ʼĂtsalyâhûw אֲצַלְיָ֫הוּ",
+  "strongs": "H683",
+  "meaning": "Azaliah, an Israelite.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   11,
+   22,
+   3
+  ],
+  "refs": "11.22.3 13.34.8"
+ },
+ {
+  "id": "root-barns",
+  "label": "barns",
+  "kind": "keyword",
+  "forms": [
+   "barns"
+  ],
+  "orig": "ʼâçâm אָסָם",
+  "strongs": "H618",
+  "meaning": "Storehouses, barns (plural only).",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   4,
+   28,
+   8
+  ],
+  "refs": "4.28.8 19.3.10"
+ },
+ {
+  "id": "name-beerah",
+  "label": "Beerah",
+  "kind": "name",
+  "forms": [
+   "Beerah"
+  ],
+  "orig": "Bᵉʼêrâh בְּאֵרָה",
+  "strongs": "H880",
+  "meaning": "Beerah, an Israelite.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   12,
+   5,
+   6
+  ],
+  "refs": "12.5.6"
+ },
+ {
+  "id": "name-beno",
+  "label": "Beno",
+  "kind": "name",
+  "forms": [
+   "Beno"
+  ],
+  "orig": "bên בֵּן",
+  "strongs": "H1121",
+  "meaning": "Beno, printed as a name in the BSB (1 Chronicles 24); Hebrew beno is \"his son,\" so the name reading is uncertain.",
+  "certainty": "uncertain",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   12,
+   24,
+   26
+  ],
+  "refs": "12.24.26 12.24.27"
+ },
+ {
+  "id": "name-besor",
+  "label": "Besor",
+  "kind": "name",
+  "forms": [
+   "Besor"
+  ],
+  "orig": "Bᵉsôwr בְּשׂוֹר",
+  "strongs": "H1308",
+  "meaning": "Besor, a stream of Palestine.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   8,
+   30,
+   9
+  ],
+  "refs": "8.30.9 8.30.21"
+ },
+ {
+  "id": "name-binea",
+  "label": "Binea",
+  "kind": "name",
+  "forms": [
+   "Binea"
+  ],
+  "orig": "Binʻâʼ בִּנְעָא",
+  "strongs": "H1150",
+  "meaning": "Binea, an Israelite.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   12,
+   8,
+   37
+  ],
+  "refs": "12.8.37 12.9.43"
+ },
+ {
+  "id": "name-bocheru",
+  "label": "Bocheru",
+  "kind": "name",
+  "forms": [
+   "Bocheru"
+  ],
+  "orig": "Bôkᵉrûw בֹּֽכְרוּ",
+  "strongs": "H1074",
+  "meaning": "Bocheru, an Israelite.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   12,
+   8,
+   38
+  ],
+  "refs": "12.8.38 12.9.44"
+ },
+ {
+  "id": "name-bukkiah",
+  "label": "Bukkiah",
+  "kind": "name",
+  "forms": [
+   "Bukkiah"
+  ],
+  "orig": "Buqqîyâh בֻּקִּיָּ֫הוּ",
+  "strongs": "H1232",
+  "meaning": "Bukkiah, an Israelite.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   12,
+   25,
+   4
+  ],
+  "refs": "12.25.4 12.25.13"
+ },
+ {
+  "id": "name-carmelite",
+  "label": "Carmelite",
+  "kind": "name",
+  "forms": [
+   "Carmelite"
+  ],
+  "orig": "Karmᵉlîy כַּרְמְלִי",
+  "strongs": "H3761",
+  "meaning": "A Carmelite, inhabitant of Carmel the town.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   9,
+   23,
+   35
+  ],
+  "refs": "9.23.35 12.11.37"
+ },
+ {
+  "id": "name-eglah",
+  "label": "Eglah",
+  "kind": "name",
+  "forms": [
+   "Eglah"
+  ],
+  "orig": "ʻEglâh עֶגְלָה",
+  "strongs": "H5698",
+  "meaning": "Eglah, a wife of David.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   9,
+   3,
+   5
+  ],
+  "refs": "9.3.5 12.3.3"
+ },
+ {
+  "id": "name-eliahba",
+  "label": "Eliahba",
+  "kind": "name",
+  "forms": [
+   "Eliahba"
+  ],
+  "orig": "ʼElyachbâʼ אֶלְיַחְבָּא",
+  "strongs": "H455",
+  "meaning": "Eliahba, an Israelite.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   9,
+   23,
+   32
+  ],
+  "refs": "9.23.32 12.11.33"
+ },
+ {
+  "id": "name-eliam",
+  "label": "Eliam",
+  "kind": "name",
+  "forms": [
+   "Eliam"
+  ],
+  "orig": "ʼĔlîyʻâm אֱלִיעָם",
+  "strongs": "H463",
+  "meaning": "Eliam, an Israelite.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   9,
+   11,
+   3
+  ],
+  "refs": "9.11.3 9.23.34"
+ },
+ {
+  "id": "name-eliathah",
+  "label": "Eliathah",
+  "kind": "name",
+  "forms": [
+   "Eliathah"
+  ],
+  "orig": "ʼĔlîyʼâthâh אֳלִיאָ֫תָה",
+  "strongs": "H448",
+  "meaning": "Eliathah, an Israelite.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   12,
+   25,
+   4
+  ],
+  "refs": "12.25.4 12.25.27"
+ },
+ {
+  "id": "name-eliphelehu",
+  "label": "Eliphelehu",
+  "kind": "name",
+  "forms": [
+   "Eliphelehu"
+  ],
+  "orig": "ʼĔlîyphᵉlêhûw אֱלִיפְלֵ֫הוּ",
+  "strongs": "H466",
+  "meaning": "Eliphelehu, an Israelite.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   12,
+   15,
+   18
+  ],
+  "refs": "12.15.18 12.15.21"
+ },
+ {
+  "id": "name-elzabad",
+  "label": "Elzabad",
+  "kind": "name",
+  "forms": [
+   "Elzabad"
+  ],
+  "orig": "ʼElzâbâd אֶלְזָבָד",
+  "strongs": "H443",
+  "meaning": "Elzabad, the name of two Israelites.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   12,
+   12,
+   12
+  ],
+  "refs": "12.12.12 12.26.7"
+ },
+ {
+  "id": "name-ephlal",
+  "label": "Ephlal",
+  "kind": "name",
+  "forms": [
+   "Ephlal"
+  ],
+  "orig": "ʼEphlâl אֶפְלָל",
+  "strongs": "H654",
+  "meaning": "Ephlal, an Israelite.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   12,
+   2,
+   37
+  ],
+  "refs": "12.2.37"
+ },
+ {
+  "id": "name-eshton",
+  "label": "Eshton",
+  "kind": "name",
+  "forms": [
+   "Eshton"
+  ],
+  "orig": "ʼEshtôwn אֶשְׁתּוֹן",
+  "strongs": "H850",
+  "meaning": "Eshton, an Israelite.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   12,
+   4,
+   11
+  ],
+  "refs": "12.4.11 12.4.12"
+ },
+ {
+  "id": "root-flea",
+  "label": "flea",
+  "kind": "keyword",
+  "forms": [
+   "flea"
+  ],
+  "orig": "parʻôsh פַּרְעֹשׁ",
+  "strongs": "H6550",
+  "meaning": "A flea.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   8,
+   24,
+   14
+  ],
+  "refs": "8.24.14 8.26.20"
+ },
+ {
+  "id": "name-gadi",
+  "label": "Gadi",
+  "kind": "name",
+  "forms": [
+   "Gadi"
+  ],
+  "orig": "Gâdîy גָּדִי",
+  "strongs": "H1424",
+  "meaning": "Gadi, an Israelite.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   11,
+   15,
+   14
+  ],
+  "refs": "11.15.14 11.15.17"
+ },
+ {
+  "id": "name-gazez",
+  "label": "Gazez",
+  "kind": "name",
+  "forms": [
+   "Gazez"
+  ],
+  "orig": "Gâzêz גָּזֵז",
+  "strongs": "H1495",
+  "meaning": "Gazez, the name of two Israelites.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   12,
+   2,
+   46
+  ],
+  "refs": "12.2.46"
+ },
+ {
+  "id": "name-gebalites",
+  "label": "Gebalites",
+  "kind": "name",
+  "forms": [
+   "Gebalites"
+  ],
+  "orig": "Giblîy גִּבְלִי",
+  "strongs": "H1382",
+  "meaning": "Gebalites, inhabitants of Gebal.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   5,
+   13,
+   5
+  ],
+  "refs": "5.13.5 10.5.18"
+ },
+ {
+  "id": "name-genubath",
+  "label": "Genubath",
+  "kind": "name",
+  "forms": [
+   "Genubath"
+  ],
+  "orig": "Gᵉnubath גְּנֻבַת",
+  "strongs": "H1592",
+  "meaning": "Genubath, an Edomite prince.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   10,
+   11,
+   20
+  ],
+  "refs": "10.11.20"
+ },
+ {
+  "id": "name-gibeonite",
+  "label": "Gibeonite",
+  "kind": "name",
+  "forms": [
+   "Gibeonite"
+  ],
+  "orig": "Gibʻônîy גִּבְעֹנִי",
+  "strongs": "H1393",
+  "meaning": "A Gibeonite, inhabitant of Gibeon.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   12,
+   12,
+   4
+  ],
+  "refs": "12.12.4 15.3.7"
+ },
+ {
+  "id": "name-giddalti",
+  "label": "Giddalti",
+  "kind": "name",
+  "forms": [
+   "Giddalti"
+  ],
+  "orig": "Giddaltîy גִּדַּלְתִּי",
+  "strongs": "H1437",
+  "meaning": "Giddalti, an Israelite.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   12,
+   25,
+   4
+  ],
+  "refs": "12.25.4 12.25.29"
+ },
+ {
+  "id": "name-gilonite",
+  "label": "Gilonite",
+  "kind": "name",
+  "forms": [
+   "Gilonite"
+  ],
+  "orig": "Gîylônîy גִּילֹנִי",
+  "strongs": "H1526",
+  "meaning": "A Gilonite, inhabitant of Giloh.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   9,
+   15,
+   12
+  ],
+  "refs": "9.15.12 9.23.34"
+ },
+ {
+  "id": "name-ginath",
+  "label": "Ginath",
+  "kind": "name",
+  "forms": [
+   "Ginath"
+  ],
+  "orig": "Gîynath גִּינַ֑ת",
+  "strongs": "H1527",
+  "meaning": "Ginath, an Israelite.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   10,
+   16,
+   21
+  ],
+  "refs": "10.16.21 10.16.22"
+ },
+ {
+  "id": "name-gob",
+  "label": "Gob",
+  "kind": "name",
+  "forms": [
+   "Gob"
+  ],
+  "orig": "Gôb גֹּב",
+  "strongs": "H1359",
+  "meaning": "Gob, a place in Palestine.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   9,
+   21,
+   18
+  ],
+  "refs": "9.21.18 9.21.19"
+ },
+ {
+  "id": "root-guardroom",
+  "label": "guardroom",
+  "kind": "keyword",
+  "forms": [
+   "guardroom"
+  ],
+  "orig": "tâʼ תָּא",
+  "strongs": "H8372",
+  "meaning": "A room or chamber; here the guardroom.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   10,
+   14,
+   28
+  ],
+  "refs": "10.14.28 13.12.11"
+ },
+ {
+  "id": "name-harodite",
+  "label": "Harodite",
+  "kind": "name",
+  "forms": [
+   "Harodite"
+  ],
+  "orig": "Chărôdîy חֲרֹדִי",
+  "strongs": "H2733",
+  "meaning": "A Harodite, inhabitant of Harod.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   9,
+   23,
+   25
+  ],
+  "refs": "9.23.25"
+ },
+ {
+  "id": "name-helah",
+  "label": "Helah",
+  "kind": "name",
+  "forms": [
+   "Helah"
+  ],
+  "orig": "Chelʼâh חֶלְאָה",
+  "strongs": "H2458",
+  "meaning": "Helah, an Israelite woman.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   12,
+   4,
+   5
+  ],
+  "refs": "12.4.5 12.4.7"
+ },
+ {
+  "id": "name-helam",
+  "label": "Helam",
+  "kind": "name",
+  "forms": [
+   "Helam"
+  ],
+  "orig": "Chêylâm חֵילָם",
+  "strongs": "H2431",
+  "meaning": "Helam, a place East of Palestine.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   9,
+   10,
+   16
+  ],
+  "refs": "9.10.16 9.10.17"
+ },
+ {
+  "id": "name-hezro",
+  "label": "Hezro",
+  "kind": "name",
+  "forms": [
+   "Hezro"
+  ],
+  "orig": "Chetsrôw חֶצְרוֹ",
+  "strongs": "H2695",
+  "meaning": "Hezro, an Israelite.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   9,
+   23,
+   35
+  ],
+  "refs": "9.23.35 12.11.37"
+ },
+ {
+  "id": "name-hotham",
+  "label": "Hotham",
+  "kind": "name",
+  "forms": [
+   "Hotham"
+  ],
+  "orig": "Chôwthâm חוֹתָם",
+  "strongs": "H2369",
+  "meaning": "Hotham, the name of two Israelites.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   12,
+   7,
+   32
+  ],
+  "refs": "12.7.32 12.11.44"
+ },
+ {
+  "id": "name-hothir",
+  "label": "Hothir",
+  "kind": "name",
+  "forms": [
+   "Hothir"
+  ],
+  "orig": "Hôwthîyr הוֹתִיר",
+  "strongs": "H1956",
+  "meaning": "Hothir, an Israelite.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   12,
+   25,
+   4
+  ],
+  "refs": "12.25.4 12.25.28"
+ },
+ {
+  "id": "name-ichabod",
+  "label": "Ichabod",
+  "kind": "name",
+  "forms": [
+   "Ichabod"
+  ],
+  "orig": "ʼÎy-kâbôwd אִי־כָבוֹד",
+  "strongs": "H350",
+  "meaning": "Ichabod, son of Phinehas; \"the glory has departed\" (1 Samuel 4:21).",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   8,
+   4,
+   21
+  ],
+  "refs": "8.4.21 8.14.3"
+ },
+ {
+  "id": "name-ishmaiah",
+  "label": "Ishmaiah",
+  "kind": "name",
+  "forms": [
+   "Ishmaiah"
+  ],
+  "orig": "Yishmaʻyâh יִשְׁמַעְיָ֫הוּ",
+  "strongs": "H3460",
+  "meaning": "Ishmaiah, the name of two Israelites.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   12,
+   12,
+   4
+  ],
+  "refs": "12.12.4 12.27.19"
+ },
+ {
+  "id": "name-ithream",
+  "label": "Ithream",
+  "kind": "name",
+  "forms": [
+   "Ithream"
+  ],
+  "orig": "Yithrᵉʻâm יִתְרְעָם",
+  "strongs": "H3507",
+  "meaning": "Ithream, a son of David.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   9,
+   3,
+   5
+  ],
+  "refs": "9.3.5 12.3.3"
+ },
+ {
+  "id": "name-jaasiel",
+  "label": "Jaasiel",
+  "kind": "name",
+  "forms": [
+   "Jaasiel"
+  ],
+  "orig": "Yaʻăsîyʼêl יַעֲשִׂיאֵל",
+  "strongs": "H3300",
+  "meaning": "Jaasiel, an Israelite.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   12,
+   11,
+   47
+  ],
+  "refs": "12.11.47 12.27.21"
+ },
+ {
+  "id": "name-jaaziah",
+  "label": "Jaaziah",
+  "kind": "name",
+  "forms": [
+   "Jaaziah"
+  ],
+  "orig": "Yaʻăzîyâhûw יַעֲזִיָּ֫הוּ",
+  "strongs": "H3269",
+  "meaning": "Jaaziah, an Israelite.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   12,
+   24,
+   26
+  ],
+  "refs": "12.24.26 12.24.27"
+ },
+ {
+  "id": "name-jada",
+  "label": "Jada",
+  "kind": "name",
+  "forms": [
+   "Jada"
+  ],
+  "orig": "Yâdâʻ יָדָע",
+  "strongs": "H3047",
+  "meaning": "Jada, an Israelite.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   12,
+   2,
+   28
+  ],
+  "refs": "12.2.28 12.2.32"
+ },
+ {
+  "id": "name-jakim",
+  "label": "Jakim",
+  "kind": "name",
+  "forms": [
+   "Jakim"
+  ],
+  "orig": "Yâqîym יָקִים",
+  "strongs": "H3356",
+  "meaning": "Jakim, the name of two Israelites.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   12,
+   8,
+   19
+  ],
+  "refs": "12.8.19 12.24.12"
+ },
+ {
+  "id": "name-jarah",
+  "label": "Jarah",
+  "kind": "name",
+  "forms": [
+   "Jarah"
+  ],
+  "orig": "Yaʻrâh יַעְרָה",
+  "strongs": "H3294",
+  "meaning": "Jarah, an Israelite.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   12,
+   9,
+   42
+  ],
+  "refs": "12.9.42"
+ },
+ {
+  "id": "name-jarha",
+  "label": "Jarha",
+  "kind": "name",
+  "forms": [
+   "Jarha"
+  ],
+  "orig": "Yarchâʻ יַרְחָע",
+  "strongs": "H3398",
+  "meaning": "Jarha, an Egyptian.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   12,
+   2,
+   34
+  ],
+  "refs": "12.2.34 12.2.35"
+ },
+ {
+  "id": "name-jashar",
+  "label": "Jashar",
+  "kind": "name",
+  "forms": [
+   "Jashar"
+  ],
+  "orig": "yâshâr יָשָׁר",
+  "strongs": "H3477",
+  "meaning": "Jashar — \"the upright\"; the Book of Jashar, a cited song collection.",
+  "certainty": "uncertain",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   5,
+   10,
+   13
+  ],
+  "refs": "5.10.13 9.1.18"
+ },
+ {
+  "id": "name-jehallelel",
+  "label": "Jehallelel",
+  "kind": "name",
+  "forms": [
+   "Jehallelel"
+  ],
+  "orig": "Yᵉhallelʼêl יְהַלֶּלְאֵל",
+  "strongs": "H3094",
+  "meaning": "Jehallelel, the name of two Israelites.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   12,
+   4,
+   16
+  ],
+  "refs": "12.4.16 13.29.12"
+ },
+ {
+  "id": "name-jehdeiah",
+  "label": "Jehdeiah",
+  "kind": "name",
+  "forms": [
+   "Jehdeiah"
+  ],
+  "orig": "Yechdîyâhûw יֶחְדְּיָ֫הוּ",
+  "strongs": "H3165",
+  "meaning": "Jehdeiah, the name of two Israelites.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   12,
+   24,
+   20
+  ],
+  "refs": "12.24.20 12.27.30"
+ },
+ {
+  "id": "name-jehieli",
+  "label": "Jehieli",
+  "kind": "name",
+  "forms": [
+   "Jehieli"
+  ],
+  "orig": "Yᵉchîyʼêlîy יְחִיאֵלִי",
+  "strongs": "H3172",
+  "meaning": "Jehieli, a descendant of Jehiel.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   12,
+   26,
+   21
+  ],
+  "refs": "12.26.21 12.26.22"
+ },
+ {
+  "id": "name-jehoaddah",
+  "label": "Jehoaddah",
+  "kind": "name",
+  "forms": [
+   "Jehoaddah"
+  ],
+  "orig": "Yᵉhôwʻaddâh יְהוֹעַדָּה",
+  "strongs": "H3085",
+  "meaning": "Jehoaddah, an Israelite.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   12,
+   8,
+   36
+  ],
+  "refs": "12.8.36"
+ },
+ {
+  "id": "name-jehoaddan",
+  "label": "Jehoaddan",
+  "kind": "name",
+  "forms": [
+   "Jehoaddan"
+  ],
+  "orig": "Yᵉhôwʻaddîyn יְהוֹעַדָּן",
+  "strongs": "H3086",
+  "meaning": "Jehoaddan, an Israelite woman.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   11,
+   14,
+   2
+  ],
+  "refs": "11.14.2 13.25.1"
+ },
+ {
+  "id": "name-jehoiarib",
+  "label": "Jehoiarib",
+  "kind": "name",
+  "forms": [
+   "Jehoiarib"
+  ],
+  "orig": "Yᵉhôwyârîyb יְהוֹיָרִיב",
+  "strongs": "H3080",
+  "meaning": "Jehoiarib, the name of two Israelites.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   12,
+   9,
+   10
+  ],
+  "refs": "12.9.10 12.24.7"
+ },
+ {
+  "id": "name-jehoshabeath",
+  "label": "Jehoshabeath",
+  "kind": "name",
+  "forms": [
+   "Jehoshabeath"
+  ],
+  "orig": "Yᵉhôwshabʻath יְהוֹשַׁבְעַת",
+  "strongs": "H3090",
+  "meaning": "Jehoshabeath, an Israelite woman.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   13,
+   22,
+   11
+  ],
+  "refs": "13.22.11"
+ },
+ {
+  "id": "name-jekameam",
+  "label": "Jekameam",
+  "kind": "name",
+  "forms": [
+   "Jekameam"
+  ],
+  "orig": "Yᵉqamʻâm יְקַמְעָם",
+  "strongs": "H3360",
+  "meaning": "Jekameam, an Israelite.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   12,
+   23,
+   19
+  ],
+  "refs": "12.23.19 12.24.23"
+ },
+ {
+  "id": "name-jeriah",
+  "label": "Jeriah",
+  "kind": "name",
+  "forms": [
+   "Jeriah"
+  ],
+  "orig": "Yᵉrîyâh יְרִיָּהוּ",
+  "strongs": "H3404",
+  "meaning": "Jeriah, an Israelite.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   12,
+   23,
+   19
+  ],
+  "refs": "12.23.19 12.24.23"
+ },
+ {
+  "id": "name-joha",
+  "label": "Joha",
+  "kind": "name",
+  "forms": [
+   "Joha"
+  ],
+  "orig": "Yôwchâʼ יוֹחָא",
+  "strongs": "H3109",
+  "meaning": "Joha, the name of two Israelites.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   12,
+   8,
+   16
+  ],
+  "refs": "12.8.16 12.11.45"
+ },
+ {
+  "id": "name-jokmeam",
+  "label": "Jokmeam",
+  "kind": "name",
+  "forms": [
+   "Jokmeam"
+  ],
+  "orig": "Yoqmᵉʻâm יׇקְמְעָם",
+  "strongs": "H3361",
+  "meaning": "Jokmeam, a place in Palestine.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   10,
+   4,
+   12
+  ],
+  "refs": "10.4.12 12.6.68"
+ },
+ {
+  "id": "name-joshaphat",
+  "label": "Joshaphat",
+  "kind": "name",
+  "forms": [
+   "Joshaphat"
+  ],
+  "orig": "Yôwshâphâṭ יוֹשָׁפָט",
+  "strongs": "H3146",
+  "meaning": "Joshaphat, an Israelite.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   12,
+   11,
+   43
+  ],
+  "refs": "12.11.43 12.15.24"
+ },
+ {
+  "id": "name-joshbekashah",
+  "label": "Joshbekashah",
+  "kind": "name",
+  "forms": [
+   "Joshbekashah"
+  ],
+  "orig": "Yoshbᵉqâshâh יׇשְׁבְּקָ֫שָׁה",
+  "strongs": "H3436",
+  "meaning": "Joshbekashah, an Israelite.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   12,
+   25,
+   4
+  ],
+  "refs": "12.25.4 12.25.24"
+ },
+ {
+  "id": "name-kain",
+  "label": "Kain",
+  "kind": "name",
+  "forms": [
+   "Kain"
+  ],
+  "orig": "Qayin קַ֫יִן",
+  "strongs": "H7014",
+  "meaning": "Kain — a town in Judah (Joshua 15:57) and the Kenite people (Numbers 24:22); same Hebrew qayin as Cain.",
+  "certainty": "uncertain",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   3,
+   24,
+   22
+  ],
+  "refs": "3.24.22 5.15.57"
+ },
+ {
+  "id": "name-mahazioth",
+  "label": "Mahazioth",
+  "kind": "name",
+  "forms": [
+   "Mahazioth"
+  ],
+  "orig": "Machăzîyʼôwth מַחֲזִיאֹת",
+  "strongs": "H4238",
+  "meaning": "Mahazioth, an Israelite.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   12,
+   25,
+   4
+  ],
+  "refs": "12.25.4 12.25.30"
+ },
+ {
+  "id": "name-mallothi",
+  "label": "Mallothi",
+  "kind": "name",
+  "forms": [
+   "Mallothi"
+  ],
+  "orig": "Mallôwthîy מַלּוֹתִי",
+  "strongs": "H4413",
+  "meaning": "Mallothi, an Israelite.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   12,
+   25,
+   4
+  ],
+  "refs": "12.25.4 12.25.26"
+ },
+ {
+  "id": "root-marsh",
+  "label": "marsh",
+  "kind": "keyword",
+  "forms": [
+   "marsh"
+  ],
+  "orig": "bitstsâh בִּצָּה",
+  "strongs": "H1207",
+  "meaning": "A swamp, marsh.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   17,
+   8,
+   11
+  ],
+  "refs": "17.8.11 17.40.21"
+ },
+ {
+  "id": "name-meonothai",
+  "label": "Meonothai",
+  "kind": "name",
+  "forms": [
+   "Meonothai"
+  ],
+  "orig": "Mᵉʻôwnôthay מְעוֹנֹתַי",
+  "strongs": "H4587",
+  "meaning": "Meonothai, an Israelite.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   12,
+   4,
+   13
+  ],
+  "refs": "12.4.13 12.4.14"
+ },
+ {
+  "id": "name-meronothite",
+  "label": "Meronothite",
+  "kind": "name",
+  "forms": [
+   "Meronothite"
+  ],
+  "orig": "Mêrônôthîy מֵרֹנֹתִי",
+  "strongs": "H4824",
+  "meaning": "A Meronothite, inhabitant of Meronoth (otherwise unknown).",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   12,
+   27,
+   30
+  ],
+  "refs": "12.27.30 15.3.7"
+ },
+ {
+  "id": "name-mikneiah",
+  "label": "Mikneiah",
+  "kind": "name",
+  "forms": [
+   "Mikneiah"
+  ],
+  "orig": "Miqnêyâhûw מִקְנֵיָ֫הוּ",
+  "strongs": "H4737",
+  "meaning": "Mikneiah, an Israelite.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   12,
+   15,
+   18
+  ],
+  "refs": "12.15.18 12.15.21"
+ },
+ {
+  "id": "name-naharai",
+  "label": "Naharai",
+  "kind": "name",
+  "forms": [
+   "Naharai"
+  ],
+  "orig": "Nachăray נַחֲרַי",
+  "strongs": "H5171",
+  "meaning": "Naharai, an Israelite.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   9,
+   23,
+   37
+  ],
+  "refs": "9.23.37 12.11.39"
+ },
+ {
+  "id": "name-nogah",
+  "label": "Nogah",
+  "kind": "name",
+  "forms": [
+   "Nogah"
+  ],
+  "orig": "Nôgahh נֹ֫גַהּ",
+  "strongs": "H5052",
+  "meaning": "Nogah, a son of David.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   12,
+   3,
+   7
+  ],
+  "refs": "12.3.7 12.14.6"
+ },
+ {
+  "id": "name-ozem",
+  "label": "Ozem",
+  "kind": "name",
+  "forms": [
+   "Ozem"
+  ],
+  "orig": "ʼÔtsem אֹ֫צֶם",
+  "strongs": "H684",
+  "meaning": "Ozem, the name of two Israelites.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   12,
+   2,
+   15
+  ],
+  "refs": "12.2.15 12.2.25"
+ },
+ {
+  "id": "root-partridge",
+  "label": "partridge",
+  "kind": "keyword",
+  "forms": [
+   "partridge"
+  ],
+  "orig": "qôrêʼ קֹרֵא",
+  "strongs": "H7124",
+  "meaning": "A partridge, named for its call.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   8,
+   26,
+   20
+  ],
+  "refs": "8.26.20 23.17.11"
+ },
+ {
+  "id": "root-pebble",
+  "label": "pebble",
+  "kind": "keyword",
+  "forms": [
+   "pebble"
+  ],
+  "orig": "tsᵉrôwr צְרוֹר",
+  "strongs": "H6872",
+  "meaning": "A small stone, pebble.",
+  "certainty": "uncertain",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   9,
+   17,
+   13
+  ],
+  "refs": "9.17.13 29.9.9"
+ },
+ {
+  "id": "name-pithon",
+  "label": "Pithon",
+  "kind": "name",
+  "forms": [
+   "Pithon"
+  ],
+  "orig": "Pîythôwn פִּיתוֹן",
+  "strongs": "H6377",
+  "meaning": "Pithon, an Israelite.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   12,
+   8,
+   35
+  ],
+  "refs": "12.8.35 12.9.41"
+ },
+ {
+  "id": "root-plating",
+  "label": "plating",
+  "kind": "keyword",
+  "forms": [
+   "plating"
+  ],
+  "orig": "tsippûwy צִפּוּי",
+  "strongs": "H6826",
+  "meaning": "Metal overlay, plating.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   1,
+   38,
+   17
+  ],
+  "refs": "1.38.17 1.38.19"
+ },
+ {
+  "id": "name-ribai",
+  "label": "Ribai",
+  "kind": "name",
+  "forms": [
+   "Ribai"
+  ],
+  "orig": "Rîybay רִיבַי",
+  "strongs": "H7380",
+  "meaning": "Ribai, an Israelite.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   9,
+   23,
+   29
+  ],
+  "refs": "9.23.29 12.11.31"
+ },
+ {
+  "id": "name-rogelim",
+  "label": "Rogelim",
+  "kind": "name",
+  "forms": [
+   "Rogelim"
+  ],
+  "orig": "Rôgᵉlîym רֹגְלִים",
+  "strongs": "H7274",
+  "meaning": "Rogelim, a place East of the Jordan.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   9,
+   17,
+   27
+  ],
+  "refs": "9.17.27 9.19.31"
+ },
+ {
+  "id": "name-salma",
+  "label": "Salma",
+  "kind": "name",
+  "forms": [
+   "Salma"
+  ],
+  "orig": "Salmâʼ שַׂלְמָא",
+  "strongs": "H8007",
+  "meaning": "Salma, the name of two Israelites.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   12,
+   2,
+   51
+  ],
+  "refs": "12.2.51 12.2.54"
+ },
+ {
+  "id": "root-seating",
+  "label": "seating",
+  "kind": "keyword",
+  "forms": [
+   "seating"
+  ],
+  "orig": "môwshâb מוֹשָׁב",
+  "strongs": "H4186",
+  "meaning": "A seat or session; here the seating of servants at table.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   10,
+   10,
+   5
+  ],
+  "refs": "10.10.5 13.9.4"
+ },
+ {
+  "id": "name-seled",
+  "label": "Seled",
+  "kind": "name",
+  "forms": [
+   "Seled"
+  ],
+  "orig": "Çeled סֶ֫לֶד",
+  "strongs": "H5540",
+  "meaning": "Seled, an Israelite.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   12,
+   2,
+   30
+  ],
+  "refs": "12.2.30"
+ },
+ {
+  "id": "name-shaalbonite",
+  "label": "Shaalbonite",
+  "kind": "name",
+  "forms": [
+   "Shaalbonite"
+  ],
+  "orig": "Shaʻalbônîy שַׁעַלְבֹנִי",
+  "strongs": "H8170",
+  "meaning": "A Shaalbonite, inhabitant of Shaalbin.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   9,
+   23,
+   32
+  ],
+  "refs": "9.23.32 12.11.33"
+ },
+ {
+  "id": "name-shaaph",
+  "label": "Shaaph",
+  "kind": "name",
+  "forms": [
+   "Shaaph"
+  ],
+  "orig": "Shaʻaph שַׁ֫עַף",
+  "strongs": "H8174",
+  "meaning": "Shaaph, the name of two Israelites.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   12,
+   2,
+   47
+  ],
+  "refs": "12.2.47 12.2.49"
+ },
+ {
+  "id": "name-shalmaneser",
+  "label": "Shalmaneser",
+  "kind": "name",
+  "forms": [
+   "Shalmaneser"
+  ],
+  "orig": "Shalmanʼeçer שַׁלְמַנְאֶ֫סֶר",
+  "strongs": "H8022",
+  "meaning": "Shalmaneser, an Assyrian king.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   11,
+   17,
+   3
+  ],
+  "refs": "11.17.3 11.18.9"
+ },
+ {
+  "id": "name-shashak",
+  "label": "Shashak",
+  "kind": "name",
+  "forms": [
+   "Shashak"
+  ],
+  "orig": "Shâshaq שָׁשָׁק",
+  "strongs": "H8349",
+  "meaning": "Shashak, an Israelite.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   12,
+   8,
+   14
+  ],
+  "refs": "12.8.14 12.8.25"
+ },
+ {
+  "id": "name-sheariah",
+  "label": "Sheariah",
+  "kind": "name",
+  "forms": [
+   "Sheariah"
+  ],
+  "orig": "Shᵉʻaryâh שְׁעַרְיָה",
+  "strongs": "H8187",
+  "meaning": "Sheariah, an Israelite.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   12,
+   8,
+   38
+  ],
+  "refs": "12.8.38 12.9.44"
+ },
+ {
+  "id": "name-sheva",
+  "label": "Sheva",
+  "kind": "name",
+  "forms": [
+   "Sheva"
+  ],
+  "orig": "Shᵉvâʼ שְׁוָא",
+  "strongs": "H7724",
+  "meaning": "Sheva, an Israelite.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   9,
+   20,
+   25
+  ],
+  "refs": "9.20.25 12.2.49"
+ },
+ {
+  "id": "name-shilhi",
+  "label": "Shilhi",
+  "kind": "name",
+  "forms": [
+   "Shilhi"
+  ],
+  "orig": "Shilchîy שִׁלְחִי",
+  "strongs": "H7977",
+  "meaning": "Shilhi, an Israelite.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   10,
+   22,
+   42
+  ],
+  "refs": "10.22.42 13.20.31"
+ },
+ {
+  "id": "name-shimeath",
+  "label": "Shimeath",
+  "kind": "name",
+  "forms": [
+   "Shimeath"
+  ],
+  "orig": "Shimʻath שִׁמְעָת",
+  "strongs": "H8100",
+  "meaning": "Shimeath, an Ammonite woman.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   11,
+   12,
+   21
+  ],
+  "refs": "11.12.21 13.24.26"
+ },
+ {
+  "id": "name-shobach",
+  "label": "Shobach",
+  "kind": "name",
+  "forms": [
+   "Shobach"
+  ],
+  "orig": "Shôwbâk שׁוֹבַךְ",
+  "strongs": "H7731",
+  "meaning": "Shobach, a Syrian.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   9,
+   10,
+   16
+  ],
+  "refs": "9.10.16 9.10.18"
+ },
+ {
+  "id": "name-shomer",
+  "label": "Shomer",
+  "kind": "name",
+  "forms": [
+   "Shomer"
+  ],
+  "orig": "Shôwmêr שֹׁמֵר",
+  "strongs": "H7763",
+  "meaning": "Shomer, the name of two Israelites.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   11,
+   12,
+   21
+  ],
+  "refs": "11.12.21 12.7.32"
+ },
+ {
+  "id": "name-shophach",
+  "label": "Shophach",
+  "kind": "name",
+  "forms": [
+   "Shophach"
+  ],
+  "orig": "Shôwphâk שׁוֹפָךְ",
+  "strongs": "H7780",
+  "meaning": "Shophach, a Syrian.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   12,
+   19,
+   16
+  ],
+  "refs": "12.19.16 12.19.18"
+ },
+ {
+  "id": "name-sismai",
+  "label": "Sismai",
+  "kind": "name",
+  "forms": [
+   "Sismai"
+  ],
+  "orig": "Çiçmay סִסְמַי",
+  "strongs": "H5581",
+  "meaning": "Sismai, an Israelite.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   12,
+   2,
+   40
+  ],
+  "refs": "12.2.40"
+ },
+ {
+  "id": "root-vegetable",
+  "label": "vegetable",
+  "kind": "keyword",
+  "forms": [
+   "vegetable"
+  ],
+  "orig": "yârâq יָרָק",
+  "strongs": "H3419",
+  "meaning": "Green herbs, vegetables; a vegetable garden.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   4,
+   11,
+   10
+  ],
+  "refs": "4.11.10 10.21.2"
+ },
+ {
+  "id": "name-zelek",
+  "label": "Zelek",
+  "kind": "name",
+  "forms": [
+   "Zelek"
+  ],
+  "orig": "Tseleq צֶ֫לֶק",
+  "strongs": "H6768",
+  "meaning": "Zelek, an Israelite.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   9,
+   23,
+   37
+  ],
+  "refs": "9.23.37 12.11.39"
+ },
+ {
+  "id": "name-zeredah",
+  "label": "Zeredah",
+  "kind": "name",
+  "forms": [
+   "Zeredah"
+  ],
+  "orig": "Tsᵉrêdâh צְרֵדָה",
+  "strongs": "H6868",
+  "meaning": "Zeredah, a place in Palestine.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   10,
+   11,
+   26
+  ],
+  "refs": "10.11.26 13.4.17"
+ },
+ {
+  "id": "name-zetham",
+  "label": "Zetham",
+  "kind": "name",
+  "forms": [
+   "Zetham"
+  ],
+  "orig": "Zêthâm זֵתָם",
+  "strongs": "H2241",
+  "meaning": "Zetham, an Israelite.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   12,
+   23,
+   8
+  ],
+  "refs": "12.23.8 12.26.22"
+ },
+ {
+  "id": "name-zibiah",
+  "label": "Zibiah",
+  "kind": "name",
+  "forms": [
+   "Zibiah"
+  ],
+  "orig": "Tsibyâh צִבְיָה",
+  "strongs": "H6645",
+  "meaning": "Zibiah, an Israelite.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   11,
+   12,
+   1
+  ],
+  "refs": "11.12.1 13.24.1"
+ },
+ {
+  "id": "name-zillethai",
+  "label": "Zillethai",
+  "kind": "name",
+  "forms": [
+   "Zillethai"
+  ],
+  "orig": "Tsillᵉthay צִלְּתַי",
+  "strongs": "H6769",
+  "meaning": "Zillethai, the name of two Israelites.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   12,
+   8,
+   20
+  ],
+  "refs": "12.8.20 12.12.20"
+ },
+ {
+  "id": "name-ziv",
+  "label": "Ziv",
+  "kind": "name",
+  "forms": [
+   "Ziv"
+  ],
+  "orig": "Ziv זִו",
+  "strongs": "H2099",
+  "meaning": "Ziv, the second month (corresponding to Iyar, about May).",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   10,
+   6,
+   1
+  ],
+  "refs": "10.6.1 10.6.37"
+ },
+ {
+  "id": "name-ziza",
+  "label": "Ziza",
+  "kind": "name",
+  "forms": [
+   "Ziza"
+  ],
+  "orig": "Zîyzâʼ זִיזָא",
+  "strongs": "H2124",
+  "meaning": "Ziza, the name of two Israelites.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   12,
+   4,
+   37
+  ],
+  "refs": "12.4.37 13.11.20"
+ },
+ {
+  "id": "name-zophah",
+  "label": "Zophah",
+  "kind": "name",
+  "forms": [
+   "Zophah"
+  ],
+  "orig": "Tsôwphach צוֹפַח",
+  "strongs": "H6690",
+  "meaning": "Zophah, an Israelite.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 2,
+  "first": [
+   12,
+   7,
+   35
+  ],
+  "refs": "12.7.35 12.7.36"
  }
 ];
