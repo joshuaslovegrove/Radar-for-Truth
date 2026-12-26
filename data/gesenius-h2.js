@@ -13,6 +13,9 @@
 /* Gesenius checking batch 5 v255: next 40 checked —
    29 stand (292 total), 8 corrected trims, 3 pulled
    (H1241 H6235 H2572); 5,427 unchecked labeled. */
+/* Gesenius checking batch 6 v256: next 80 checked —
+   62 stand (371 total), 17 corrected trims, 1 pulled
+   (H7122); 5,347 unchecked labeled; next H3671. */
 window.RADAR_GESENIUS_H2 = {
  "H5654": "To be red-coloured. Nah. 2:4. Ex. 25:5. 35:7, 23.",
  "H5872": "kid, haedus (Ex. 23:19). Generally with the addition עִזִּים, a kid of the goats (Gen. 38:17, 20). Plur. גְּדָיִים, גְּדָיֵי. ‖ fountain of the kid; …",
@@ -387,7 +390,7 @@ window.RADAR_GESENIUS_H2 = {
  "H3671": "1. A wing (Prov. 1:16, Ps. 18:11). 2. The corner or skirt of a garment (1 Sam. 24:5, Num. 15:38). 3. The wing of an army (Is. 8:8). 4. End, corner, boundary of the earth (Is. 24:16, Job 37:3). 5. …",
  "H3673": "To collect; equivalent to Hebrew כָּנַס. Reference: Dan. 3:2. Ithpa. to assemble, to meet (Dan. 3:3, 27).",
  "H3676": "Most probably a corrupt reading for נֵס (a banner, standard) in Ex. 17:16. Sometimes explained as equivalent to כִּסֵּא (a throne).",
- "H3678": "i. q. כִּסֵא q. v. ‖ 1. A seat (2 K. 4:10); particularly a raised seat or cathedra of a high-priest (1 Sam. 1:9) or judge (Ps. 122:5). 2. A throne (2 Sam. 7:13, 1 Chr. 22:10). References: Job 26:9, 1 K. 10:19. ‖ The time of full moon. …",
+ "H3678": "1. A seat (2 K. 4:10); particularly a raised seat or cathedra of a high-priest (1 Sam. 1:9) or judge (Ps. 122:5). 2. A throne (2 Sam. 7:13, 1 Chr. 22:10). References: Job 26:9, 1 K. 10:19.",
  "H3679": "A Chaldean, i. q. כַּשְׂדִּי. Ezra 5:12.",
  "H3680": "In Kal found only in the participles (Prov. 12:16, 23; Ps. 32:1). Pi. 1. to cover (Ex. 10:5; Num. 9:15). 2. to cover or clothe one’s self (Gen. 38:14; Jon. 3:6). 3. to conceal, to keep secret (Prov. 10:18; Job 31:33). 4. …",
  "H3683": "Found in Is. 5:25. see סוּחָה. ‖ to cut off (a plant). Is. 33:12; Ps. 80:17. (In Syr. and Chald. to prune the vine.)",
@@ -659,7 +662,7 @@ window.RADAR_GESENIUS_H2 = {
  "H4051": "A city in the tribe of Benjamin. 1 Sam. 14:2. Is. 10:28.",
  "H4052": "Narrowings, narrowed rests, rebatements. 1 K. 6:6.",
  "H4053": "A wooden shovel (Joel 1:17); or clods, as if from a root meaning to shovel away.",
- "H4054": "1. Aramean infin. of גָּרַשׁ. 2. A pasture, vacant place, or the suburbs of the Levitical cities for pasturing cattle. Num. 35:2, Ezek. 45:2.",
+ "H4054": "A pasture, vacant place, or the suburbs of the Levitical cities for pasturing cattle. Num. 35:2, Ezek. 45:2.",
  "H4055": "1. Measure (Job 11:9, Jer. 13:25). 2. A garment (Ps. 109:18, Lev. 6:3).",
  "H4056": "An altar. Ezra 7:17.",
  "H4057": "1. Speech (Cant. 4:3). 2. A wilderness, uncultivated barren country (Ps. 65:12). 3. An actual waste, a sandy desert (Is. 32:15).",
@@ -1056,7 +1059,7 @@ window.RADAR_GESENIUS_H2 = {
  "H4600": "To press, squeeze, crush. Used regarding broken testicles (Lev. 22:24) and a spear pressed into the ground (1 Sam. 26:7). Also used in the Pu. for being pressed in an immodest manner (Ezek. 23:3).",
  "H4601": "A people and country east of Jordan, at the foot of Antilibanus. 2 Sam. 10:6, 8; 1 Chr. 19:6, 7; Josh. 13:13. More fully אֲרָם מַעֲכָה (1 Chr. 19:6).",
  "H4604": "A sin, transgression. Always used in phraseology related to the verb. ‖ What is above; hence as an adv. above. Found in compositions like Is. 45:8, Deut. 5:8, Gen. 22:9. Also used to mean upwards, higher and higher (Deut. …",
- "H4605": "A sin, transgression. Always used in phraseology related to the verb. ‖ What is above; hence as an adv. above. Found in compositions like Is. 45:8, Deut. 5:8, Gen. 22:9. Also used to mean upwards, higher and higher (Deut. …",
+ "H4605": "What is above; hence as an adv. above. Found in compositions like Is. 45:8, Deut. 5:8, Gen. 22:9. Also used to mean upwards, higher and higher (Deut. …",
  "H4603": "To sin, transgress, deal faithlessly. Used in Prov. 16:10, 2 Chr. 26:18, Neh. 1:8. Often joined with ביהוה to transgress against Jehovah (Deut. 32:51, 1 Chr. 5:25).",
  "H4608": "1. A rising, place of rising (Neh. 12:37). 2. A raised place (Neh. 9:4). 3. A hill, ascent (1 Sam. 9:11). 4. In phrase 'hill of scorpions' (Num. 34:4).",
  "H4609": "1. An ascending or going up (Ezra 7:9). 2. Height, high degree (1 Chr. 17:17). 3. A step, stair (Ex. 20:23). 4. A degree on a sundial (2 K. 20:9). 5. A loft, story. 6. Title of 'song of degrees' (Ps. cxx-cxxxiv).",

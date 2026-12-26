@@ -1287,7 +1287,8 @@ window.RADAR_LEXICON_NT = [
   "label": "faith",
   "kind": "keyword",
   "forms": [
-   "faith"
+   "faith",
+   "faithfulness"
   ],
   "orig": "pistis πίστις",
   "strongs": "G4102",
@@ -1300,13 +1301,13 @@ window.RADAR_LEXICON_NT = [
    "name-christ-nt",
    "root-g26"
   ],
-  "count": 249,
+  "count": 252,
   "first": [
    39,
    6,
    30
   ],
-  "refs": "39.6.30 39.8.10 39.8.26 39.9.2 39.9.22 39.9.29 39.14.31 39.15.28 39.16.8 39.17.20 39.21.21 40.2.5 40.4.40 40.5.34 40.10.52 41.17.19 43.14.22 44.1.17 44.4.9 44.9.30 44.14.23 46.5.7 47.3.9 47.5.6 49.1.25 51.1.3 52.1.11 53.3.13 54.1.13 55.2.2 57.10.39 57.11.13 57.11.30 58.2.14 59.1.9 65.14.12",
+  "refs": "39.6.30 39.15.28 40.4.40 41.8.25 41.18.8 43.13.8 43.20.21 44.3.3 44.3.30 44.4.14 44.9.30 44.12.6 45.13.2 46.4.13 47.2.20 47.3.12 47.5.5 48.3.12 49.1.27 50.2.5 51.3.6 52.1.11 53.1.19 53.4.12 54.1.5 54.4.7 55.3.15 57.10.38 57.11.6 57.11.20 57.11.28 57.13.7 58.2.17 59.1.5 60.1.5 65.14.12",
   "refsSampled": true,
   "firstAlign": [
    39,
@@ -3655,7 +3656,8 @@ window.RADAR_LEXICON_NT = [
   "kind": "keyword",
   "forms": [
    "bread",
-   "loaves"
+   "loaves",
+   "loaf"
   ],
   "orig": "artos ἄρτος",
   "strongs": "G740",
@@ -3668,13 +3670,13 @@ window.RADAR_LEXICON_NT = [
    "root-g5315",
    "root-g2036"
   ],
-  "count": 99,
+  "count": 102,
   "first": [
    39,
    4,
    3
   ],
-  "refs": "39.4.3 39.4.4 39.6.11 39.7.9 39.12.4 39.14.17 39.14.19 39.15.26 39.15.33 39.15.34 39.15.36 39.16.5 39.16.7 39.16.8 39.16.9 39.16.12 40.6.8 40.6.41 40.7.27 40.8.6 40.8.19 40.14.12 41.6.4 41.9.13 41.22.1 41.24.30 42.6.9 42.6.23 42.6.33 42.6.41 42.6.58 42.21.13 43.20.6 43.27.35 45.11.26 57.9.2",
+  "refs": "39.4.3 39.7.9 39.14.17 39.15.33 39.15.36 39.16.8 39.16.10 39.26.17 40.2.26 40.6.38 40.6.43 40.7.27 40.8.6 40.8.16 40.8.20 40.14.12 41.4.4 41.7.33 41.9.16 41.11.5 41.22.19 41.24.35 42.6.9 42.6.13 42.6.31 42.6.34 42.6.41 42.6.51 42.13.18 43.2.42 43.12.3 43.20.11 45.5.8 45.11.23 45.11.27 57.9.2",
   "refsSampled": true
  },
  {
@@ -27392,7 +27394,8 @@ window.RADAR_LEXICON_NT = [
   "label": "manager",
   "kind": "keyword",
   "forms": [
-   "manager"
+   "manager",
+   "stewards"
   ],
   "orig": "oikonomos οἰκονόμος",
   "strongs": "G3623",
@@ -27405,13 +27408,13 @@ window.RADAR_LEXICON_NT = [
    "root-g1135",
    "root-g611"
   ],
-  "count": 8,
+  "count": 11,
   "first": [
    41,
    8,
    3
   ],
-  "refs": "41.8.3 41.12.42 41.16.1 41.16.2 41.16.3 41.16.6 41.16.8 53.3.12",
+  "refs": "41.8.3 41.12.42 41.16.1 41.16.2 41.16.3 41.16.6 41.16.8 45.4.1 45.4.2 53.3.12 59.4.10",
   "firstAlign": [
    41,
    12,
@@ -30128,7 +30131,8 @@ window.RADAR_LEXICON_NT = [
   "label": "sincerity",
   "kind": "keyword",
   "forms": [
-   "sincerity"
+   "sincerity",
+   "generosity"
   ],
   "orig": "haplotes ἁπλότης",
   "strongs": "G572",
@@ -30141,13 +30145,13 @@ window.RADAR_LEXICON_NT = [
    "name-god-nt",
    "root-g243"
   ],
-  "count": 7,
+  "count": 10,
   "first": [
    43,
    2,
    46
   ],
-  "refs": "43.2.46 45.5.8 46.1.12 46.2.17 46.8.8 48.6.5 50.3.22",
+  "refs": "43.2.46 45.5.8 46.1.12 46.2.17 46.8.2 46.8.8 46.9.11 46.9.13 48.6.5 50.3.22",
   "firstAlign": [
    46,
    1,
@@ -32700,7 +32704,8 @@ window.RADAR_LEXICON_NT = [
   "label": "lion",
   "kind": "keyword",
   "forms": [
-   "lion"
+   "lion",
+   "lions"
   ],
   "orig": "leon λέων",
   "strongs": "G3023",
@@ -32713,13 +32718,13 @@ window.RADAR_LEXICON_NT = [
    "root-g2033",
    "root-g3173"
   ],
-  "count": 6,
+  "count": 9,
   "first": [
    54,
    4,
    17
   ],
-  "refs": "54.4.17 59.5.8 65.4.7 65.5.5 65.10.3 65.13.2"
+  "refs": "54.4.17 57.11.33 59.5.8 65.4.7 65.5.5 65.9.8 65.9.17 65.10.3 65.13.2"
  },
  {
   "id": "name-herodias-nt",
@@ -40936,7 +40941,8 @@ window.RADAR_LEXICON_NT = [
   "kind": "keyword",
   "forms": [
    "management",
-   "administration"
+   "administration",
+   "stewardship"
   ],
   "orig": "oikonomia οἰκονομία",
   "strongs": "G3622",
@@ -40944,13 +40950,13 @@ window.RADAR_LEXICON_NT = [
   "certainty": "standard",
   "share": 100,
   "related": [],
-  "count": 3,
+  "count": 6,
   "first": [
    41,
    16,
    2
   ],
-  "refs": "41.16.2 41.16.4 45.12.28"
+  "refs": "41.16.2 41.16.4 45.12.28 48.3.2 48.3.9 53.1.4"
  },
  {
   "id": "root-g5563",
@@ -41850,7 +41856,8 @@ window.RADAR_LEXICON_NT = [
   "label": "instruments",
   "kind": "keyword",
   "forms": [
-   "instruments"
+   "instruments",
+   "weapons"
   ],
   "orig": "hoplon ὅπλον",
   "strongs": "G3696",
@@ -41858,13 +41865,13 @@ window.RADAR_LEXICON_NT = [
   "certainty": "uncertain",
   "share": 100,
   "related": [],
-  "count": 3,
+  "count": 7,
   "first": [
-   44,
-   6,
-   13
+   42,
+   18,
+   3
   ],
-  "refs": "44.6.13 45.14.7"
+  "refs": "42.18.3 44.6.13 45.14.7 46.6.7 46.10.4"
  },
  {
   "id": "root-g5005",
@@ -43852,7 +43859,8 @@ window.RADAR_LEXICON_NT = [
   "label": "fishers",
   "kind": "keyword",
   "forms": [
-   "fishers"
+   "fishers",
+   "fishermen"
   ],
   "orig": "halieus ἁλιεύς",
   "strongs": "G231",
@@ -43865,13 +43873,13 @@ window.RADAR_LEXICON_NT = [
    "name-jesus-nt",
    "root-g2036"
   ],
-  "count": 2,
+  "count": 5,
   "first": [
    39,
    4,
-   19
+   18
   ],
-  "refs": "39.4.19 40.1.17"
+  "refs": "39.4.18 39.4.19 40.1.16 40.1.17 41.5.2"
  },
  {
   "id": "root-g2647",
@@ -46293,7 +46301,8 @@ window.RADAR_LEXICON_NT = [
   "label": "edification",
   "kind": "keyword",
   "forms": [
-   "edification"
+   "edification",
+   "buildings"
   ],
   "orig": "oikodome οἰκοδομή",
   "strongs": "G3619",
@@ -46301,13 +46310,13 @@ window.RADAR_LEXICON_NT = [
   "certainty": "standard",
   "share": 100,
   "related": [],
-  "count": 2,
+  "count": 5,
   "first": [
-   44,
-   14,
-   19
+   39,
+   24,
+   1
   ],
-  "refs": "44.14.19 45.14.3"
+  "refs": "39.24.1 40.13.1 40.13.2 44.14.19 45.14.3"
  },
  {
   "id": "root-g1252",
@@ -52860,5 +52869,362 @@ window.RADAR_LEXICON_NT = [
    26
   ],
   "refs": "57.7.26 57.13.4 58.1.27 59.1.4"
+ },
+ {
+  "id": "root-idolatry",
+  "label": "idolatry",
+  "kind": "keyword",
+  "forms": [
+   "idolatry"
+  ],
+  "orig": "eidōlolatreía εἰδωλολατρεία",
+  "strongs": "G1495",
+  "meaning": "image-worship (literally or figuratively).",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 4,
+  "first": [
+   45,
+   10,
+   14
+  ],
+  "refs": "45.10.14 47.5.20 50.3.5 59.4.3"
+ },
+ {
+  "id": "root-myths",
+  "label": "myths",
+  "kind": "keyword",
+  "forms": [
+   "myths"
+  ],
+  "orig": "mŷthos μῦθος",
+  "strongs": "G3454",
+  "meaning": "a tale, i.e. fiction (\"myth\").",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 4,
+  "first": [
+   53,
+   1,
+   4
+  ],
+  "refs": "53.1.4 53.4.7 54.4.4 55.1.14"
+ },
+ {
+  "id": "name-naphtali-nt",
+  "label": "Naphtali",
+  "kind": "name",
+  "forms": [
+   "Naphtali"
+  ],
+  "orig": "Nephthaleím Νεφθαλείμ",
+  "strongs": "G3508",
+  "meaning": "Nephthaleim (i.e. Naphthali), a tribe in Palestine.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 3,
+  "first": [
+   39,
+   4,
+   13
+  ],
+  "refs": "39.4.13 39.4.15 65.7.6"
+ },
+ {
+  "id": "root-grainfields",
+  "label": "grainfields",
+  "kind": "keyword",
+  "forms": [
+   "grainfields"
+  ],
+  "orig": "spórimos σπόριμος",
+  "strongs": "G4702",
+  "meaning": "sown, i.e. (neuter plural) a planted field.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 3,
+  "first": [
+   39,
+   12,
+   1
+  ],
+  "refs": "39.12.1 40.2.23 41.6.1"
+ },
+ {
+  "id": "root-manger",
+  "label": "manger",
+  "kind": "keyword",
+  "forms": [
+   "manger"
+  ],
+  "orig": "phátnē φάτνη",
+  "strongs": "G5336",
+  "meaning": "a crib (for fodder).",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 3,
+  "first": [
+   41,
+   2,
+   7
+  ],
+  "refs": "41.2.7 41.2.12 41.2.16"
+ },
+ {
+  "id": "root-swindlers",
+  "label": "swindlers",
+  "kind": "keyword",
+  "forms": [
+   "swindlers"
+  ],
+  "orig": "hárpax ἅρπαξ",
+  "strongs": "G727",
+  "meaning": "rapacious.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 3,
+  "first": [
+   41,
+   18,
+   11
+  ],
+  "refs": "41.18.11 45.5.10 45.6.10"
+ },
+ {
+  "id": "name-paradise",
+  "label": "Paradise",
+  "kind": "name",
+  "forms": [
+   "Paradise"
+  ],
+  "orig": "parádeisos παράδεισος",
+  "strongs": "G3857",
+  "meaning": "a park, i.e. (specially), an Eden (place of future happiness, \"paradise\").",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 3,
+  "first": [
+   41,
+   23,
+   43
+  ],
+  "refs": "41.23.43 46.12.4 65.2.7"
+ },
+ {
+  "id": "root-fragrance",
+  "label": "fragrance",
+  "kind": "keyword",
+  "forms": [
+   "fragrance"
+  ],
+  "orig": "osmḗ ὀσμή",
+  "strongs": "G3744",
+  "meaning": "fragrance (literally or figuratively).",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 3,
+  "first": [
+   42,
+   12,
+   3
+  ],
+  "refs": "42.12.3 46.2.14 46.2.16"
+ },
+ {
+  "id": "name-egyptian",
+  "label": "Egyptian",
+  "kind": "name",
+  "forms": [
+   "Egyptian"
+  ],
+  "orig": "Aigýptios Αἰγύπτιος",
+  "strongs": "G124",
+  "meaning": "an Ægyptian or inhabitant of Ægyptus.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 3,
+  "first": [
+   43,
+   7,
+   24
+  ],
+  "refs": "43.7.24 43.7.28 43.21.38"
+ },
+ {
+  "id": "root-tanner",
+  "label": "tanner",
+  "kind": "keyword",
+  "forms": [
+   "tanner"
+  ],
+  "orig": "byrseús βυρσεύς",
+  "strongs": "G1038",
+  "meaning": "a tanner.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 3,
+  "first": [
+   43,
+   9,
+   43
+  ],
+  "refs": "43.9.43 43.10.6 43.10.32"
+ },
+ {
+  "id": "root-trickery",
+  "label": "trickery",
+  "kind": "keyword",
+  "forms": [
+   "trickery"
+  ],
+  "orig": "dólos δόλος",
+  "strongs": "G1388",
+  "meaning": "a trick (bait), i.e. (figuratively) wile.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 3,
+  "first": [
+   43,
+   13,
+   10
+  ],
+  "refs": "43.13.10 46.12.16 51.2.3"
+ },
+ {
+  "id": "name-stephanas",
+  "label": "Stephanas",
+  "kind": "name",
+  "forms": [
+   "Stephanas"
+  ],
+  "orig": "Stephanâs Στεφανᾶς",
+  "strongs": "G4734",
+  "meaning": "Stephanas, a Christian.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 3,
+  "first": [
+   45,
+   1,
+   16
+  ],
+  "refs": "45.1.16 45.16.15 45.16.17"
+ },
+ {
+  "id": "root-disorder",
+  "label": "disorder",
+  "kind": "keyword",
+  "forms": [
+   "disorder"
+  ],
+  "orig": "akatastasía ἀκαταστασία",
+  "strongs": "G181",
+  "meaning": "instability, i.e. disorder.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 3,
+  "first": [
+   45,
+   14,
+   33
+  ],
+  "refs": "45.14.33 46.12.20 58.3.16"
+ },
+ {
+  "id": "root-ink",
+  "label": "ink",
+  "kind": "keyword",
+  "forms": [
+   "ink"
+  ],
+  "orig": "mélan μέλαν",
+  "strongs": "G3188",
+  "meaning": "ink.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 3,
+  "first": [
+   46,
+   3,
+   3
+  ],
+  "refs": "46.3.3 62.1.12 63.1.13"
+ },
+ {
+  "id": "root-tablets",
+  "label": "tablets",
+  "kind": "keyword",
+  "forms": [
+   "tablets"
+  ],
+  "orig": "pláx πλάξ",
+  "strongs": "G4109",
+  "meaning": "a moulding-board, i.e. flat surface (\"plate\", or tablet, literally or figuratively).",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 3,
+  "first": [
+   46,
+   3,
+   3
+  ],
+  "refs": "46.3.3 57.9.4"
+ },
+ {
+  "id": "name-demas",
+  "label": "Demas",
+  "kind": "name",
+  "forms": [
+   "Demas"
+  ],
+  "orig": "Dēmâs Δημᾶς",
+  "strongs": "G1214",
+  "meaning": "Demas, a Christian.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 3,
+  "first": [
+   50,
+   4,
+   14
+  ],
+  "refs": "50.4.14 54.4.10 56.1.24"
+ },
+ {
+  "id": "root-dignity",
+  "label": "dignity",
+  "kind": "keyword",
+  "forms": [
+   "dignity"
+  ],
+  "orig": "semnótēs σεμνότης",
+  "strongs": "G4587",
+  "meaning": "venerableness, i.e. probity.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 3,
+  "first": [
+   53,
+   2,
+   2
+  ],
+  "refs": "53.2.2 53.3.4 55.2.7"
  }
 ];

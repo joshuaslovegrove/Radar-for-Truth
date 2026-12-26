@@ -13,6 +13,9 @@
 /* Gesenius checking batch 5 v255: next 40 checked —
    29 stand (292 total), 8 corrected trims, 3 pulled
    (H1241 H6235 H2572); 5,427 unchecked labeled. */
+/* Gesenius checking batch 6 v256: next 80 checked —
+   62 stand (371 total), 17 corrected trims, 1 pulled
+   (H7122); 5,347 unchecked labeled; next H3671. */
 window.RADAR_GESENIUS_H1 = {
  "H3": "Greenness, verdure. Core biblical references: Job 8:12, Cant. 6:11. ‖ Fruit. Core biblical reference: Dan. 4:9, 11, 18.",
  "H4": "Greenness, verdure. Core biblical references: Job 8:12, Cant. 6:11. ‖ Fruit. Core biblical reference: Dan. 4:9, 11, 18.",
@@ -961,7 +964,7 @@ window.RADAR_GESENIUS_H1 = {
  "H2531": "pleasantness, beauty (Ezek. 23:6, Is. 32:12, Am. 5:11).",
  "H2530": "1. to desire, covet (Gen. 20:17, 34:24, Mic. 2:2). 2. to take pleasure in, to delight in (Ps. 68:17, Is. 1:29, Prov. 12:12). Niph. lovely, pleasant (Gen. 2:9, 3:6, Ps. 19:11). Pi. to take delight in (Cant. 2:3).",
  "H2532": "1. a wishing, desiring, longing (2 Chr. 21:20). 2. object of desire (1 Sam. 9:20, Dan. 11:37). 3. pleasantness, preciousness (Jer. 3:19, Ezek. 26:12, 2 Chr. 32:27).",
- "H2534": "heat, anger (Gen. 27:44, Jer. 6:11, 25:15, Is. 51:17). 2. poison, from its hot burning nature (Deut. 32:24, Ps. 58:5). ‖ i. q. חֶמְאָה milk (Job 29:6). ‖ 1. strictly a fem. adj. the hot, glowing; …",
+ "H2534": "heat, anger (Gen. 27:44, Jer. 6:11, 25:15, Is. 51:17). 2. poison, from its hot burning nature (Deut. 32:24, Ps. 58:5).",
  "H2541": "an evildoer (Is. 1:17).",
  "H305": "of wishing. O that! would God! Ps. 119: 5 and 2 K. 5: 3. Probably derived from חָלָה no. II.",
  "H2542": "circuit, compass (Cant. 7:2).",
@@ -1070,7 +1073,7 @@ window.RADAR_GESENIUS_H1 = {
  "H2672": "1. to hew, to hew out, especially stones; Part. חֹצֵב a stonecutter (Deut. 6:11, Is. 5:2, Prov. 9:1, 2 K. 12:13). 2. figuratively to destroy, to kill (Hos. 6:5). 3. to divide (Ps. 29:7).",
  "H2673": "1. to divide into two parts, to halve (Gen. 32:8, Num. 31:27, 42, Ps. 55:24). 2. to divide generally (Judg. 9:43, Job 40:30).",
  "H2674": "(a court) proper name of several places: 1. a city in Naphtali (Josh. 11:1, 12:19, 19:36); 2. city in Benjamin (Neh. 11:33); 3. a country in Arabia (Jer. 49:28).",
- "H2677": "1. middle, midst (Judg. 16:3). 2. half (Ex. 24:6, 2 Sam. 18:3). 3. i.q. חֵץ an arrow (1 Sam. 20:36, 37, 38, 2 K. 9:24). m. verbal from חָצָה.",
+ "H2677": "1. middle, midst (Judg. 16:3). 2. half (Ex. 24:6, 2 Sam. 18:3).",
  "H2681": "I. 1. grass (Job 8:12, 40:15, Ps. 104:14). 2. garlick (Num. 11:5). m. verbal from obs. חָצַר. ‖ II. i.q. חָצֵר a dwelling (Is. 34:13).",
  "H2682": "I. 1. grass (Job 8:12, 40:15, Ps. 104:14). 2. garlick (Num. 11:5). m. verbal from obs. חָצַר. ‖ II. i.q. חָצֵר a dwelling (Is. 34:13).",
  "H2684": "the bosom, the folds of the dress covering the breast, sinus (Is. 49:22, Neh. 5:13, Ps. 129:7).",
@@ -1150,7 +1153,7 @@ window.RADAR_GESENIUS_H1 = {
  "H2792": "literally the cutter, worker; hence an instrument. Gen. 4:22. (Compare יֹתֵר, אֹבֵד).",
  "H2799": "1. a labouring or working in wood, stone. Ex. 31:5. 35:33. 2. חֲרֹשֶׁת הַגּוֹיִם a place on the river Kishon, in the north of the country east of Jordan. Judg. 4:2, 13, 16.",
  "H2801": "to engrave. Found only Ex. 32:16. Equivalent to חָרַשׁ no. 1. (Aram. חֲרַת idem.)",
- "H2803": "To reckon, esteem. Dan. 4: 32. [35.] ‖ Verbal from חָשַׁב; the girdle of the high priest's ephod, so called from the damask work of which it was made. Ex. 28: 8, 27, 28; 29: 5; 39: 5, 20, 21. ‖ 1. to think, intend, purpose; …",
+ "H2803": "1. to think, intend, purpose; …",
  "H330": "Egyptian tapestry. Found only in Prov. 7:16. In Chald. it signifies a cord, rope, or somewhat kindred sense. Related to the Greek οθόνη, linen.",
  "H2809": "Verbal from חָשַׁב. 1. wisdom, understanding (Ecc. 7: 25, 27; 9: 10). 2. proper name of a city of the Amorites, later belonging to Gad, Reuben, and Moab. Num. 21: 25; 32: 3; Josh. 13: 26; 21: 37; Cant. 7: 5; Is. 15: 4.",
  "H2810": "Verbal from חָשַׁב. 1. engines, especially engines of war for casting stones or darts (2 Chr. 26:15). 2. artifices, devices (Ecc. 7: 29).",
@@ -1491,7 +1494,7 @@ window.RADAR_GESENIUS_H1 = {
  "H633": "prohibition. Dan. 6: 8 ff.",
  "H631": "1. to bind (Gen. 49: 11). 2. to bind with fetters (Gen. 42: 24). 3. to imprison. 4. to yoke (1 Sam. 6: 7). 5. with מִלְחָמָה, to join battle (1 K. 20: 14). 6. to take on one's self a vow of abstinence (Num. 30: 3 ff).",
  "H636": "wood. Ezra 5: 8, etc. i. q. Heb. עֵץ.",
- "H637": "1. also. 2. and. 3. yea rather. 4. but, yet. 5. how much less. 6. literally also when; how much more (after affirmation) or how much less (after negation). ‖ Chald. idem. (likewise, also). Dan. 6: 23. ‖ 1. nose; pride of nose, i. e. …",
+ "H637": "1. also. 2. and. 3. yea rather. 4. but, yet. 5. how much less. 6. literally also when; how much more (after affirmation) or how much less (after negation).",
  "H638": "1. also. 2. and. 3. yea rather. 4. but, yet. 5. how much less. 6. literally also when; how much more (after affirmation) or how much less (after negation). ‖ Chald. idem. (likewise, also). Dan. 6: 23. ‖ 1. nose; pride of nose, i. e. …",
  "H640": "To put on, to clothe, gird. Ex. 29: 4. Lev. 8: 7. where it is applied to the girding on of the ephod.",
  "H642": "1. the girding on of the ephod (Ex. 28: 8). 2. the overlaying or plating of a statue with gold or silver (Is. 30: 22).",
@@ -1763,7 +1766,7 @@ window.RADAR_GESENIUS_H1 = {
  "H1109": "(prob. for בֶּלַע עָם absorption populi) proper name of a prophet hired by the Moabites against Israel. Num. 22:5 ff. In Greek Βαλαάμ.",
  "H1111": "*to pour out, to make empty or desolate*. Is. 24:1. Pu. pass. Nah. 2:11. ‖ (*a waste, emptiness*) proper name of a king of the Moabites. Num. 22:2; Josh. 24:9; Judg. 11:25; Mic. 6:5.",
  "H105": "golden or silver basins. Found only in Ezra 1:9. The derivation and meaning are doubtful; sometimes associated with the Greek κάρταלλος (basket).",
- "H1115": "perhaps properly a subst. sep- ‖ Derived from בָּלָה. 1. adv. not (1 Sam. 20:26). 2. prep. without, besides, except (Gen. 21:26, Ex. 22:19, Num. 11:6). 3. except, unless, usually after a preceding negation (Gen. 47:18, Judg. 7:14, Am. …",
+ "H1115": "1. adv. not (1 Sam. 20:26). 2. prep. without, besides, except (Gen. 21:26, Ex. 22:19, Num. 11:6). 3. except, unless, usually after a preceding negation (Gen. 47:18, Judg. 7:14, Am. …",
  "H1117": "whereby? (Judg. 16:5). why? (2 Chr. 7:21). ‖ 1. height, high place (1 Sam. 9:12, 13, 14 ff.; 10:5, 13; 1 Chr. 16:39; 21:29; Ezek. 36:2). Used of ancient high places where Hebrews sacrificed to idols or before the unity of place was …",
  "H1119": "Equivalent to בְּ; see מוֹ.",
  "H1122": "1. son, in the plural sons or children (Gen. 4:25; 43:29; 3:16; Deut. 4:10). This word is used in a very extended sense in Hebrew. 2. grandson, descendant (Gen. 29:5; 32:1). …",
