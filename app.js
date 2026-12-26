@@ -1,4 +1,5 @@
-/* Journal process v315 (Joshua screenshot Dec 26, 2026 ~3:07 AM: cluttered, Save hidden): Journal reorganized as natural steps — 1 Choose (Note/Check-in separate pills), 2 Write (prompt, starters, note box), 3 Add (@verse, + Current Verse, Speak one pill row), 4 Save (sticky dock in keyboard range, always visible). Journal Guide pill stands in flow at the end, never covering Save. Past entries below. Cache v315. */
+/* Guide bar off v316 (Joshua Dec 26, 2026 ~3:08 AM: Guide bar can go off): tab Guide dock pills removed from Study/Search/Journal; top Guide opens full Guide direct; Settings Guide seed popup stands. Cache v316. */
+/* Journal process v315 (Joshua screenshot Dec 26, 2026 ~3:07 AM: cluttered, Save hidden): Journal reorganized as natural steps — 1 Choose (Note/Check-in separate pills), 2 Write (prompt, starters, note box), 3 Add (@verse, + Current Verse, Speak one pill row), 4 Save (sticky dock in keyboard range, always visible). Guide bar off v316, never covering Save. Past entries below. Cache v315. */
 /* Learn more popup v314 (Joshua screenshot Dec 26, 2026 ~3:05 AM: Learn more should be popup): every Learn more / honesty fold — Journal privacy, Settings backup and offline, Doctrine lens, Guide answers, Speak privacy — is a pill opening a centered points popup in place; no inline fold lengthens the page underneath. One nested level max: inside a nested popup the leaf points swap the top popup and Close reopens it exact. Close returns exact to the pill. Cache v314. */
 /* Actual Guide button v313 (Joshua Dec 26, 2026 ~3:03 AM: actual guide button doesn't work right): top Guide opens full Guide direct again; tab Guide pills keep popup in place; Settings Guide seed popup. Cache v313. */
 /* Guide chase fix v312 (Joshua screenshot Dec 26, 2026 ~2:58 AM: Guide sent me here, full Guide): v311 popup code was right, phone still ran old build. Cause: one-reload-per-session guard stranded later updates in a long session; core files cache-first despite network-first list. Fix: reload guard is time-boxed, core files stale-while-revalidate in sw.js, Adventure label 66 books 484 milestones. Cache v312. */
@@ -5898,39 +5899,6 @@ function openHelp() {
    never moves. Mid-walk and Trail focus keep
    their old roads. */
 const GUIDE_POPUPS = {
-  search: {
-    title: "Guide — how search works",
-    points: [
-      "Type: a word, phrase, reference, or Strong's number like H2617.",
-      "Tap Search — or tap an example pill.",
-      "Filter: All, this book, Old, New.",
-      "Tap a result: the verse opens in Read.",
-      "Hinge words: 20 words doctrine hangs on."
-    ],
-    choices: ["chunk:2", "hinge", "walks", "full"]
-  },
-  study: {
-    title: "Guide — how Study works",
-    points: [
-      "Start: one next step stands first.",
-      "Seeds: Trails, Doctrine, Topics & Foundations, Plans.",
-      "Tap a seed: choices open in a popup.",
-      "Garden: saved words grow — Seed, Sprout, Rooted, Fruiting.",
-      "Nothing withers on a break."
-    ],
-    choices: ["chunk:7", "faq:guide-untraced", "walks", "full"]
-  },
-  journal: {
-    title: "Guide — how the Journal works",
-    points: [
-      "Write: one line is enough.",
-      "@verse: type it and it becomes a link.",
-      "Speak: dictate instead of typing, where supported.",
-      "Save: word and note save together.",
-      "Filter: Today, Yesterday, Book, Words, Check-ins."
-    ],
-    choices: ["chunk:6", "faq:guide-backup", "walks", "full"]
-  },
   settings: {
     title: "Guide — Settings",
     points: [
@@ -5971,7 +5939,7 @@ function guideFaqChoice(list, id) {
 function openGuidePopup(btn, context) {
   if (trailFocus) return;
   if (walk) { exitWalk(); return; }
-  const def = GUIDE_POPUPS[context] || GUIDE_POPUPS.search;
+  const def = GUIDE_POPUPS[context] || GUIDE_POPUPS.settings;
   const body = document.createElement("div");
   body.className = "guide-popup-body guide-context-body";
   body.appendChild(makeBulletList(def.points));
@@ -6023,18 +5991,15 @@ function openGuidePopup(btn, context) {
   return ok;
 }
 if (els.helpBtn) {
-  /* Actual Guide button v313: top Guide is the
-     full Guide, direct. Tab Guide pills popup. */
+  /* Actual Guide button v313, Guide bar off
+     v316: top Guide is the full Guide, direct.
+     No tab Guide dock; Settings seed popup. */
   els.helpBtn.addEventListener("click", openHelp);
 }
 if (els.howtoBtn) {
   els.howtoBtn.addEventListener("click", () =>
     openGuidePopup(els.howtoBtn, "settings"));
 }
-document.querySelectorAll("[data-help-link]").forEach(btn => {
-  btn.addEventListener("click", () =>
-    openGuidePopup(btn, btn.dataset.guideContext));
-});
 /* Streamlined Help v127: action links open Settings
    at the right control — Display unfolded, the
    chosen button focused and scrolled into view. */
@@ -6369,16 +6334,9 @@ function paintStudySeeds() {
       if (panel) panel.classList.toggle("hidden",
         seed !== studyOpenSeed);
     });
-  /* Guide tab pill v205 rests while a chosen section
-     stands open; the popup itself changes nothing
-     underneath, Guide pill included. */
-  const guide = document.querySelector(
-    "#studyDashboard .guide-tab-pill");
-  if (guide) guide.classList.toggle("hidden",
-    !!studyOpenSeed);
   /* v296: while a chosen section stands open, pickup,
      garden preview, reassurance, and the garden pill
-     rest like the Guide pill — the section owns the
+     rest — the section owns the
      screen; Back to Study brings them all back. */
   const resting = !!studyOpenSeed;
   ["gardenPreview", "gardenReassurance", "seedGarden"]
@@ -26649,7 +26607,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v315";
+const OFFLINE_CACHE = "radar-reference-completion-v316";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

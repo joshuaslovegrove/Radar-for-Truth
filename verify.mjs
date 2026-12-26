@@ -386,21 +386,12 @@ check("Top pill docked, not floating",
   "Top pill row stands between panel body and " +
   "footer; position static; no float positioning");
 
-/* v241: Guide pill dock band — opaque band behind
-   the sticky pill on Search/Study/Journal, growing
-   with mini-player/backup/storage lifts, so content
-   never collides with the pill mid-scroll (Joshua
-   screenshot Dec 25, 2026, Study). */
-check("Guide pill dock band",
-  stylesCss.includes(".guide-tab-pill::before{") &&
-    stylesCss.includes("height:68px; z-index:-1") &&
-    stylesCss.includes(
-      "body.listen-mini-on .guide-tab-pill::before" +
-      "{height:152px}") &&
-    stylesCss.includes("height:292px") &&
-    stylesCss.includes("padding-bottom:84px"),
-  "opaque dock band behind Guide pill; band and " +
-  "footer clearance grow with bottom-dock lifts");
+/* v316: Guide bar off — no tab Guide dock. */
+check("Guide bar off, no tab dock",
+  !idxHtml.includes("guide-tab-pill") &&
+    !stylesCss.includes(".guide-tab-pill") &&
+    stylesCss.includes("Guide bar off v316"),
+  "tab Guide dock pills and dock band removed; top Guide full, Settings seed popup");
 
 /* v242: Trail Kid link — ?mode=kid opens Kid
    session-only; saved mode never overwritten. */
@@ -1222,7 +1213,7 @@ check("v302 Gesenius edition labels (corrected, carried)",
   idxHtml.includes("one 1857 text through two labeled") &&
   idxHtml.includes("343 of those 907") &&
   idxHtml.includes("940 of the 7,606") &&
-  idxHtml.includes("Radar for Truth — v315") &&
+  idxHtml.includes("Radar for Truth — v316") &&
   attribution.includes("5,252 short") &&
   attribution.includes("one 1857 text through two labeled") &&
   attribution.includes("gesenius-tregelles-1857") &&
@@ -1235,12 +1226,12 @@ check("v302 Gesenius edition labels (corrected, carried)",
   readme.includes("2026-12-26T05:05:05Z") &&
   readme.includes(
     "2ac3af1de52d4e68261cba91d85c320b7eadc6560e830d99e591767b8ff5ca96") &&
-  offlineCache === "radar-reference-completion-v315" &&
+  offlineCache === "radar-reference-completion-v316" &&
   swCache === offlineCache,
   "all 7,606 extracts labeled Tregelles 1857 text, " +
   "split by intermediate source (5,252 RBTP, " +
   "2,354 dataset exact-substring basis); Sources " +
-  "940 corrected; cache v315 aligned app/sw");
+  "940 corrected; cache v316 aligned app/sw");
 
 /* v278/v279/v280: 1847 not-collated parallel note +
    absence-claim scan. Example copy asserting an
@@ -1388,7 +1379,7 @@ check("v302 simplify stage 1 (carried) (journal/search/study/settings/guide/pick
   !idxHtml.includes("backupFoldHead") &&
   !appJs.includes("foldBackup") &&
   idxHtml.includes("The .json backup is plain readable") &&
-  idxHtml.indexOf("Radar for Truth — v315") <
+  idxHtml.indexOf("Radar for Truth — v316") <
     idxHtml.indexOf("credits-list") &&
   idxHtml.indexOf('id="bsbCountsChoice"') <
     idxHtml.indexOf("credits-list") &&
@@ -1439,7 +1430,7 @@ check("v302 simplify stage 2 (carried) (listen/offline/chapter-end/search/readin
   appJs.includes("First sense") &&
   stylesCss.includes(".study-section:not(.hidden) > .study-fold-head{display:none}") &&
   idxHtml.includes("Radar selection \u00b7 exact BSB") &&
-  offlineCache === "radar-reference-completion-v315" && swCache === offlineCache,
+  offlineCache === "radar-reference-completion-v316" && swCache === offlineCache,
   "trust verbatim; Listen mini one active surface + Settings exact; short offline pill, full truth Settings/aria, checking honest; chapter-end Prev/Note/Next, note folds unless draft; Search All/Old/New/book filter; segmented Theme/Reading; picker book strip; Topics two-column; Journal one-row chips/starters; Guided first-sense preview labeled; Study fold head rests; wording cuts keep labels");
 
 /* v298 bullet order/flow pins. */
@@ -1452,7 +1443,7 @@ check("v302 bullet system (carried) (one idea per bullet; Scripture untouched)",
   appJs.includes("micro-tip-bullets") &&
   appJs.includes("Scripture, retelling, dictionary") &&
   stylesCss.includes(".bullet-list li::marker") &&
-  offlineCache === "radar-reference-completion-v315" && swCache === offlineCache,
+  offlineCache === "radar-reference-completion-v316" && swCache === offlineCache,
   "Guide answers, honesty folds, credits, Study/settings notes and ? lessons bulletize one idea per bullet; verse/story/source selectors never passed through");
 
 check("v302 polish (carried) (dynamic wording/topics/journal)",
@@ -1460,7 +1451,7 @@ check("v302 polish (carried) (dynamic wording/topics/journal)",
   appJs.includes("Starter is on. Only panel locks change") &&
   appJs.includes("Underlined</span> = deep dive") &&
   idxHtml.includes('id="journalText" rows="4"') &&
-  offlineCache === "radar-reference-completion-v315" && swCache === offlineCache,
+  offlineCache === "radar-reference-completion-v316" && swCache === offlineCache,
   "classroom/legend/mode wording short in painters; Topics phone-only two-column; Journal rows=4");
 
 check("v302 points surface (carried) (bullets scan first)",
@@ -1468,7 +1459,7 @@ check("v302 points surface (carried) (bullets scan first)",
   appJs.includes("overview-bullets") &&
   appJs.includes("dynamic editorial notes") &&
   stylesCss.includes(".bullet-list li::marker{font-size:1.15em}") &&
-  offlineCache === "radar-reference-completion-v315" && swCache === offlineCache,
+  offlineCache === "radar-reference-completion-v316" && swCache === offlineCache,
   "bold lead labels, overview Setting/Culture/Author/Watch bullets, dynamic editorial notes bulletize; source text unselected");
 
 check("v302 Pills and Points (less clutter, best first)",
@@ -1482,14 +1473,14 @@ check("v302 Pills and Points (less clutter, best first)",
   appJs.includes("openBookPicker(true)") &&
   appJs.includes("BOOKMETA[b - 1].name") &&
   appJs.includes("every(word => item.hay.includes(word))") &&
-  offlineCache === "radar-reference-completion-v315" && swCache === offlineCache,
+  offlineCache === "radar-reference-completion-v316" && swCache === offlineCache,
   "named system Guide/README; Sources choice folds; bullet abbreviations/semicolons; picker place/names/chapter number; Guide word search snippet; one walk finish");
 
 check("v302 bullet guard",
   readme.includes("202ck. Pills and Points guard v302") &&
   appJs.includes('["TEXTAREA","INPUT","SELECT"]') && stylesCss.includes("touch-action:manipulation") && stylesCss.includes("Ergonomics v302") &&
   !appJs.includes('".doctrine-echo, .guided-trail-note') &&
-  offlineCache === "radar-reference-completion-v315" && swCache === offlineCache,
+  offlineCache === "radar-reference-completion-v316" && swCache === offlineCache,
   "writing boxes never bulletize; attributes carry; false leads rest");
 
 check("v304 ergonomics stage 4 carried (gaps/targets/sticky)",
@@ -1498,7 +1489,7 @@ check("v304 ergonomics stage 4 carried (gaps/targets/sticky)",
   stylesCss.includes(".search-main-row,.guide-search{") &&
   stylesCss.includes("overscroll-behavior:contain") &&
   appJs.includes("Starter is on. Only panel locks change. Saved words") &&
-  offlineCache === "radar-reference-completion-v315" && swCache === offlineCache,
+  offlineCache === "radar-reference-completion-v316" && swCache === offlineCache,
   "10px pill gaps, 52/56px pills, sticky Settings/Search/Guide, contained scroll; source text untouched");
 
 check("v304 ISBE fuller + Henry full + keyboard pills",
@@ -1514,7 +1505,7 @@ check("v304 ISBE fuller + Henry full + keyboard pills",
   idxHtml.includes("interactive-widget=resizes-content") &&
   idxHtml.includes("about 92 MB") &&
   idxHtml.includes("3,050 entries complete") &&
-  offlineCache === "radar-reference-completion-v315" && swCache === offlineCache,
+  offlineCache === "radar-reference-completion-v316" && swCache === offlineCache,
   "ISBE 1,800-char openings 3,050 complete/942 labeled; Henry 4,249 full sections 19 shards; Download All 217 files about 92 MB; primary pills lift above keyboard, Journal Save sticks, no double-lift");
 
 check("v305 morphology overlap fix (Luke 1:3 long word)",
@@ -1526,8 +1517,8 @@ check("v305 morphology overlap fix (Luke 1:3 long word)",
   stylesCss.includes("max-width:min(216px,78vw)") &&
   stylesCss.includes("overflow-wrap:anywhere") &&
   stylesCss.includes(".morph-card-orig-xlong{font-size:.98em") &&
-  idxHtml.includes("Radar for Truth \u2014 v315") &&
-  offlineCache === "radar-reference-completion-v315" &&
+  idxHtml.includes("Radar for Truth \u2014 v316") &&
+  offlineCache === "radar-reference-completion-v316" &&
   swCache === offlineCache,
   "long originals shrink by length tier, cards widen to 216px/78vw (Easy 248px/82vw), every card line wraps inside its card; no spill over neighbors");
 
@@ -1540,8 +1531,8 @@ check("v306 picker testament pills + Thessalonians wrap",
   stylesCss.includes(".picker-filter .pill + .pill{\n  border-left:1px solid var(--control-border);") &&
   stylesCss.includes(".pick-name-long{") &&
   stylesCss.includes("white-space:nowrap") &&
-  idxHtml.includes("Radar for Truth \u2014 v315") &&
-  offlineCache === "radar-reference-completion-v315" &&
+  idxHtml.includes("Radar for Truth \u2014 v316") &&
+  offlineCache === "radar-reference-completion-v316" &&
   swCache === offlineCache,
   "All/Old/New separate rounded pills with 10px gap, no shared edge; long book names shrink and hold one line");
 
@@ -1554,8 +1545,8 @@ check("v307 Word Walks reorder (Kid/Guided/Reference/Replay)",
   appJs.includes('" \\u00b7 current mode"') &&
   appJs.indexOf('["kid", "light", "heavy"].forEach') <
     appJs.indexOf('"Replay first chapter"') &&
-  idxHtml.includes("Radar for Truth \u2014 v315") &&
-  offlineCache === "radar-reference-completion-v315" &&
+  idxHtml.includes("Radar for Truth \u2014 v316") &&
+  offlineCache === "radar-reference-completion-v316" &&
   swCache === offlineCache,
   "fixed order Kid, Guided, Reference, Replay last; current mode keeps Start, filled primary, current-mode status wherever it sits");
 
@@ -1576,8 +1567,8 @@ check("v308 Quick reference steps (natural process order)",
     idxHtml.indexOf("<h4>6 \u00b7 Save &amp; note</h4>") &&
   idxHtml.indexOf("<h4>6 \u00b7 Save &amp; note</h4>") <
     idxHtml.indexOf("<h4>7 \u00b7 Study &amp; Settings</h4>") &&
-  idxHtml.includes("Radar for Truth \u2014 v315") &&
-  offlineCache === "radar-reference-completion-v315" &&
+  idxHtml.includes("Radar for Truth \u2014 v316") &&
+  offlineCache === "radar-reference-completion-v316" &&
   swCache === offlineCache,
   "numbered reader process: Pills and Points, Listen & Search, Opening a word, Root, Related verses, Save & note, Study & Settings");
 
@@ -1846,35 +1837,33 @@ check("v310 Overview Culture pill + audit",
   appJs.includes("Background only \u2014 not Scripture") &&
   appJs.includes("openCultureReview(btn)") &&
   readme.includes("210ck. Overview Culture pill v310") &&
-  idxHtml.includes("Radar for Truth \u2014 v315") &&
-  offlineCache === "radar-reference-completion-v315" &&
+  idxHtml.includes("Radar for Truth \u2014 v316") &&
+  offlineCache === "radar-reference-completion-v316" &&
   swCache === offlineCache,
-  "Setting Author Culture Watch Keywords pills; Culture review popup points sources labeled; 62 chapter + 1,127 book-level culture, 1,189 chapters; cache v315 aligned");
+  "Setting Author Culture Watch Keywords pills; Culture review popup points sources labeled; 62 chapter + 1,127 book-level culture, 1,189 chapters; cache v316 aligned");
 
 /* v311 Guide popup process: every Guide pill
    opens in place — contexts in index, popup
    builder and choices in app, full Guide last. */
 check("v311 Guide popup process all tabs",
-  ["settings", "study", "search", "journal"]
-    .every(ctx => idxHtml.includes(
-      'data-guide-context="' + ctx + '"')) &&
-  (idxHtml.match(/data-guide-context=/g) || []).length === 4 &&
+  idxHtml.includes('data-guide-context="settings"') &&
+  (idxHtml.match(/data-guide-context=/g) || []).length === 1 &&
+  !idxHtml.includes("guide-tab-pill") &&
   appJs.includes("Guide popup process v311") &&
   appJs.includes("const GUIDE_POPUPS = {") &&
   appJs.includes("function openGuidePopup(btn, context)") &&
-  appJs.includes('title: "Guide — how search works"') &&
+  appJs.includes('title: "Guide — Settings"') &&
   appJs.includes('"Open full Guide"') &&
   appJs.indexOf('"walks", "full"') > 0 &&
   !appJs.includes("openGuidePopup(els.helpBtn") &&
   appJs.includes("els.helpBtn.addEventListener(\"click\", openHelp)") &&
   appJs.includes("openGuidePopup(els.howtoBtn, \"settings\")") &&
-  appJs.includes("btn.dataset.guideContext") &&
-  idxHtml.includes("v315 \u00b7 licenses") &&
+  idxHtml.includes("v316 \u00b7 licenses") &&
   readme.includes("211ck. Guide popup process v311") &&
-  idxHtml.includes("Radar for Truth \u2014 v315") &&
-  offlineCache === "radar-reference-completion-v315" &&
+  idxHtml.includes("Radar for Truth \u2014 v316") &&
+  offlineCache === "radar-reference-completion-v316" &&
   swCache === offlineCache,
-  "Settings Study Search Journal Guide pills popup in place, top Guide full direct, process points, choices in order, Open full Guide last; cache v315 aligned");
+  "Settings Guide seed popup in place, top Guide full direct, tab Guide dock off, Open full Guide last; cache v316 aligned");
 
 
 /* v312 Guide chase fix: reload guard time-boxed,
@@ -1889,10 +1878,10 @@ check("v312 Guide chase fix update landing",
   !idxHtml.includes("Genesis game") &&
   !appJs.includes("Genesis game") &&
   readme.includes("212ck. Guide chase fix v312") &&
-  idxHtml.includes("Radar for Truth \u2014 v315") &&
-  offlineCache === "radar-reference-completion-v315" &&
+  idxHtml.includes("Radar for Truth \u2014 v316") &&
+  offlineCache === "radar-reference-completion-v316" &&
   swCache === offlineCache,
-  "time-boxed reload guard, core SWR, Adventure 66 books 484 milestones; cache v315 aligned");
+  "time-boxed reload guard, core SWR, Adventure 66 books 484 milestones; cache v316 aligned");
 
 /* v313 Actual Guide button: top Guide opens
    full Guide direct; tab Guide pills popup. */
@@ -1901,12 +1890,12 @@ check("v313 actual Guide button direct",
   appJs.includes('els.helpBtn.addEventListener("click", openHelp)') &&
   !idxHtml.includes('data-guide-context="read"') &&
   idxHtml.includes('aria-label="Guide \u2014 how to use Radar">Guide</button>') &&
-  appJs.includes("openGuidePopup(btn, btn.dataset.guideContext)") &&
+  !appJs.includes("data-help-link") &&
   readme.includes("213ck. Actual Guide button v313") &&
-  idxHtml.includes("Radar for Truth \u2014 v315") &&
-  offlineCache === "radar-reference-completion-v315" &&
+  idxHtml.includes("Radar for Truth \u2014 v316") &&
+  offlineCache === "radar-reference-completion-v316" &&
   swCache === offlineCache,
-  "top Guide full Guide direct, tab Guide pills popup in place; cache v315 aligned");
+  "top Guide full Guide direct, tab Guide dock off; cache v316 aligned");
 
 /* v314 Learn more popup: every Learn more /
    honesty fold is a pill opening points popup. */
@@ -1921,10 +1910,10 @@ check("v314 learn more popup",
   !appJs.includes('fold.className = "honesty-fold speak-privacy-fold"') &&
   idxHtml.includes("Learn more") &&
   readme.includes("214ck. Learn more popup v314") &&
-  idxHtml.includes("Radar for Truth \u2014 v315") &&
-  offlineCache === "radar-reference-completion-v315" &&
+  idxHtml.includes("Radar for Truth \u2014 v316") &&
+  offlineCache === "radar-reference-completion-v316" &&
   swCache === offlineCache,
-  "all Learn more folds popup points in place, swap-top leaf in nested popup, Close returns exact; cache v315 aligned");
+  "all Learn more folds popup points in place, swap-top leaf in nested popup, Close returns exact; cache v316 aligned");
 
 /* v315 Journal process steps. */
 check("v315 journal process steps",
@@ -1939,13 +1928,28 @@ check("v315 journal process steps",
   idxHtml.includes("journal-mode-pills") &&
   idxHtml.includes("journal-add-row") &&
   idxHtml.includes("journal-save-dock") &&
-  idxHtml.includes("journal-guide-pill") &&
+  !idxHtml.includes("journal-guide-pill") &&
   stylesCss.includes("Journal process v315") &&
-  stylesCss.includes("#view-journal .journal-guide-pill{\n  position:static") &&
   readme.includes("215ck. Journal process v315") &&
-  idxHtml.includes("Radar for Truth \u2014 v315") &&
-  offlineCache === "radar-reference-completion-v315" &&
+  idxHtml.includes("Radar for Truth \u2014 v316") &&
+  offlineCache === "radar-reference-completion-v316" &&
   swCache === offlineCache,
-  "Journal steps Choose Write Add Save in order, separate pills, Save dock sticky keyboard range, Guide in flow never covering Save; cache v315 aligned");
+  "Journal steps Choose Write Add Save in order, separate pills, Save dock sticky keyboard range, Guide bar off never covering Save; cache v316 aligned");
+
+/* v316 Guide bar off. */
+check("v316 guide bar off",
+  appJs.includes("Guide bar off v316") &&
+  !idxHtml.includes("guide-tab-pill") &&
+  !idxHtml.includes("data-help-link") &&
+  !appJs.includes("guide-tab-pill") &&
+  !stylesCss.includes(".guide-tab-pill") &&
+  idxHtml.includes('id="helpBtn"') &&
+  appJs.includes('els.helpBtn.addEventListener("click", openHelp)') &&
+  appJs.includes('openGuidePopup(els.howtoBtn, "settings")') &&
+  readme.includes("216ck. Guide bar off v316") &&
+  idxHtml.includes("Radar for Truth \u2014 v316") &&
+  offlineCache === "radar-reference-completion-v316" &&
+  swCache === offlineCache,
+  "tab Guide dock removed Study Search Journal, top Guide full direct, Settings Guide seed popup; cache v316 aligned");
 
 process.exit(failures ? 1 : 0);

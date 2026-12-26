@@ -4054,7 +4054,6 @@ body.trail-focus .aa-wrap,
 body.trail-focus #placePillBtn,
 body.trail-focus .offline-pill-row,
 body.trail-focus #chapterNote,
-body.trail-focus .guide-tab-pill,
 body.trail-focus #continueCard,
 body.trail-focus .chapter-bridge,
 body.trail-focus #backupPrompt,
@@ -4244,138 +4243,7 @@ html[data-easy="on"] .glance-action-row .glance-first-pill{
   min-height:60px; padding:12px 20px;
 }
 
-/* Guide tab pills v205 (Joshua, Dec 25 2026,
-   ~11:45 AM screenshot): the bare Guide link
-   mid-screen on Search becomes a centered hollow
-   pill docked just above the tab bar; Study and
-   Journal carry the same pill in the same place.
-   Each pill lives inside its own view, so only the
-   open tab's pill stands (Study's rests with the
-   dashboard when a study section opens). Read
-   keeps its top-bar Guide pill. Safe-area aware,
-   48px target, 60px Easy; footer clearance below
-   lets results and the BSB line scroll clear. */
-.guide-tab-pill{
-  /* v208: sticky in-flow, not fixed — the pill
-     reserves its own layout space, so pickup,
-     recent, garden, results, and entries scroll
-     fully clear and nothing is covered at rest.
-     It still docks just above the tab bar. */
-  position:sticky;
-  bottom:calc(var(--tabbar-h) +
-    env(safe-area-inset-bottom, 0px) + 10px);
-  z-index:26; display:block; margin:18px auto 10px;
-  width:max-content; max-width:calc(100vw - 24px);
-  min-height:48px; padding:10px 20px;
-  border:2px solid var(--control-border);
-  border-radius:999px; background:var(--surface);
-  color:var(--text); font-weight:bold;
-  text-decoration:none; line-height:1.35;
-  box-shadow:0 6px 22px rgba(0,0,0,.35);
-  transition:bottom .28s ease;
-}
-.guide-tab-pill:hover{border-color:var(--accent); color:var(--text)}
-html[data-easy="on"] .guide-tab-pill{
-  min-height:60px; padding:12px 22px;
-}
-/* Guide pill dock band v241 (Joshua screenshot
-   Dec 25, 2026, ~3:14 PM Study): the sticky pill
-   alone covered Recent word dives scrolling
-   beneath it. An opaque band, like the tab bar
-   itself, now stands behind the pill across the
-   full width, so content scrolls under a clean
-   dock edge instead of colliding with the pill
-   at any scroll position. The band grows with
-   the mini-player / backup / storage lifts
-   below, and footer clearance grows with it, so
-   the last result, entry, and BSB line scroll
-   fully clear. Journal writing rests the pill
-   with visibility, band included. */
-.guide-tab-pill::before{
-  content:""; position:fixed; left:0; right:0;
-  bottom:calc(var(--tabbar-h) +
-    env(safe-area-inset-bottom, 0px));
-  height:68px; z-index:-1; pointer-events:none;
-  background:var(--bg);
-  border-top:1px solid var(--border);
-  transition:height .28s ease;
-}
-html[data-easy="on"] .guide-tab-pill::before{
-  height:80px;
-}
-/* Room to scroll the last result / entry and the
-   BSB footer line clear of the dock band. */
-body:has(#view-study:not(.hidden)) footer,
-body:has(#view-search:not(.hidden)) footer,
-body:has(#view-journal:not(.hidden)) footer{
-  padding-bottom:84px;
-}
-html[data-easy="on"] body:has(#view-study:not(.hidden)) footer,
-html[data-easy="on"] body:has(#view-search:not(.hidden)) footer,
-html[data-easy="on"] body:has(#view-journal:not(.hidden)) footer{
-  padding-bottom:96px;
-}
-/* Other bottom docks keep their place; the Guide
-   pill lifts above them instead of hiding under. */
-body.listen-mini-on .guide-tab-pill{
-  bottom:calc(var(--tabbar-h) +
-    env(safe-area-inset-bottom, 0px) + 94px);
-}
-body:has(#backupPrompt:not(.hidden)) .guide-tab-pill{
-  bottom:calc(var(--tabbar-h) +
-    env(safe-area-inset-bottom, 0px) + 150px);
-}
-body.listen-mini-on:has(#backupPrompt:not(.hidden))
-  .guide-tab-pill{
-  bottom:calc(var(--tabbar-h) +
-    env(safe-area-inset-bottom, 0px) + 234px);
-}
-body:has(.storage-failure:not(.hidden)) .guide-tab-pill{
-  bottom:calc(var(--tabbar-h) +
-    env(safe-area-inset-bottom, 0px) + 196px);
-}
-/* v241: the dock band and footer clearance grow
-   with each lift, so the stacked docks sit on one
-   clean band and the end of the content still
-   scrolls clear of the whole stack. */
-body.listen-mini-on .guide-tab-pill::before{height:152px}
-body:has(#backupPrompt:not(.hidden))
-  .guide-tab-pill::before{height:208px}
-body.listen-mini-on:has(#backupPrompt:not(.hidden))
-  .guide-tab-pill::before{height:292px}
-body:has(.storage-failure:not(.hidden))
-  .guide-tab-pill::before{height:254px}
-html[data-easy="on"] body.listen-mini-on
-  .guide-tab-pill::before{height:164px}
-html[data-easy="on"]
-  body:has(#backupPrompt:not(.hidden))
-  .guide-tab-pill::before{height:220px}
-html[data-easy="on"]
-  body.listen-mini-on:has(#backupPrompt:not(.hidden))
-  .guide-tab-pill::before{height:304px}
-html[data-easy="on"]
-  body:has(.storage-failure:not(.hidden))
-  .guide-tab-pill::before{height:266px}
-body.listen-mini-on:has(
-  #view-study:not(.hidden), #view-search:not(.hidden),
-  #view-journal:not(.hidden)) footer{padding-bottom:168px}
-body:has(#backupPrompt:not(.hidden)):has(
-  #view-study:not(.hidden), #view-search:not(.hidden),
-  #view-journal:not(.hidden)) footer{padding-bottom:224px}
-body.listen-mini-on:has(#backupPrompt:not(.hidden)):has(
-  #view-study:not(.hidden), #view-search:not(.hidden),
-  #view-journal:not(.hidden)) footer{padding-bottom:308px}
-body:has(.storage-failure:not(.hidden)):has(
-  #view-study:not(.hidden), #view-search:not(.hidden),
-  #view-journal:not(.hidden)) footer{padding-bottom:270px}
-@media (prefers-reduced-motion: reduce){
-  .guide-tab-pill, .guide-tab-pill::before{
-    transition:none}
-}
-@media print{
-  .guide-tab-pill{display:none !important}
-}
-
+/* Guide bar off v316: tab Guide dock removed; top Guide full, Settings Guide seed popup. */
 /* Compact Study popup choices v209 (Joshua, Dec 25
    2026, ~12:08 PM Trails popup): choices compact
    rounded rectangles, title + short status only;
@@ -4523,23 +4391,6 @@ html[data-easy="on"] .journal-day{
 @media (max-width:430px){
   .journal-save-row .btn{padding-inline:16px}
 }
-/* Guide clearance v211: the docked Guide pill is
-   sticky, so while scrolling it stands over the
-   content beneath it; end clearance must exceed
-   its height or the last line (filter chips, the
-   no-entries line) can never scroll clear of it.
-   v208 trimmed this to 32px — too little. */
-body:has(#view-study:not(.hidden)) footer,
-body:has(#view-search:not(.hidden)) footer,
-body:has(#view-journal:not(.hidden)) footer{
-  padding-bottom:104px;
-}
-html[data-easy="on"] body:has(#view-study:not(.hidden)) footer,
-html[data-easy="on"] body:has(#view-search:not(.hidden)) footer,
-html[data-easy="on"] body:has(#view-journal:not(.hidden)) footer{
-  padding-bottom:120px;
-}
-
 /* Journal top tightened v212 (Joshua, Dec 25 2026,
    ~12:27 PM screenshot): explanation stood before
    the writing. Privacy + backup share one quiet
@@ -4611,14 +4462,6 @@ html[data-easy="on"] .journal-ref-help{
 }
 html[data-easy="on"] #journalStarters .sentence-starter-chip{
   min-height:60px; padding:10px 16px; font-size:1em;
-}
-/* Guide pill rests while writing: sticky layout
-   space is kept (visibility, not display), so
-   nothing jumps when it returns on blur. */
-body:has(#view-journal:not(.hidden)
-    :is(textarea, input):focus)
-  #view-journal .guide-tab-pill{
-  visibility:hidden; pointer-events:none;
 }
 @media print{
   .journal-ref-help{display:none !important}
@@ -4937,81 +4780,6 @@ body.trail-focus.trail-return-on
   .storage-failure{
   bottom:calc(84px +
     env(safe-area-inset-bottom, 0px));
-}
-/* Guide pill and its dock band grow over the
-   return band the same way they grow over the
-   mini-player / backup / storage lifts. */
-body.trail-return-on .guide-tab-pill{
-  bottom:calc(var(--tabbar-h) +
-    env(safe-area-inset-bottom, 0px) + 94px);
-}
-body.listen-mini-on.trail-return-on
-  .guide-tab-pill{
-  bottom:calc(var(--tabbar-h) +
-    env(safe-area-inset-bottom, 0px) + 178px);
-}
-body.trail-return-on:has(
-  #backupPrompt:not(.hidden)) .guide-tab-pill{
-  bottom:calc(var(--tabbar-h) +
-    env(safe-area-inset-bottom, 0px) + 234px);
-}
-body.listen-mini-on.trail-return-on:has(
-  #backupPrompt:not(.hidden)) .guide-tab-pill{
-  bottom:calc(var(--tabbar-h) +
-    env(safe-area-inset-bottom, 0px) + 318px);
-}
-body.trail-return-on:has(
-  .storage-failure:not(.hidden))
-  .guide-tab-pill{
-  bottom:calc(var(--tabbar-h) +
-    env(safe-area-inset-bottom, 0px) + 280px);
-}
-body.trail-return-on .guide-tab-pill::before{
-  height:152px;
-}
-body.listen-mini-on.trail-return-on
-  .guide-tab-pill::before{height:236px}
-body.trail-return-on:has(
-  #backupPrompt:not(.hidden))
-  .guide-tab-pill::before{height:292px}
-body.listen-mini-on.trail-return-on:has(
-  #backupPrompt:not(.hidden))
-  .guide-tab-pill::before{height:376px}
-body.trail-return-on:has(
-  .storage-failure:not(.hidden))
-  .guide-tab-pill::before{height:338px}
-body.trail-return-on:has(
-  #view-study:not(.hidden),
-  #view-search:not(.hidden),
-  #view-journal:not(.hidden)) footer{
-  padding-bottom:168px;
-}
-body.listen-mini-on.trail-return-on:has(
-  #view-study:not(.hidden),
-  #view-search:not(.hidden),
-  #view-journal:not(.hidden)) footer{
-  padding-bottom:252px;
-}
-body.trail-return-on:has(
-  #backupPrompt:not(.hidden)):has(
-  #view-study:not(.hidden),
-  #view-search:not(.hidden),
-  #view-journal:not(.hidden)) footer{
-  padding-bottom:308px;
-}
-body.listen-mini-on.trail-return-on:has(
-  #backupPrompt:not(.hidden)):has(
-  #view-study:not(.hidden),
-  #view-search:not(.hidden),
-  #view-journal:not(.hidden)) footer{
-  padding-bottom:392px;
-}
-body.trail-return-on:has(
-  .storage-failure:not(.hidden)):has(
-  #view-study:not(.hidden),
-  #view-search:not(.hidden),
-  #view-journal:not(.hidden)) footer{
-  padding-bottom:354px;
 }
 @media (prefers-reduced-motion: reduce){
   .trail-return-dock{transition:none}
@@ -5427,7 +5195,7 @@ html{scroll-padding-top:calc(var(--header-h,64px) + 12px)}
 .picker-quick-btn,.picker-filter .pill,
 .continue-card-btn,.pickup-pill,
 #journalStarters .sentence-starter-chip,
-.guide-tab-pill,.read-overview-row .overview-link{
+.read-overview-row .overview-link{
   min-height:52px}
 .panel-foot .save-journal-btn,
 .journal-save-row .note-save-btn,
@@ -5468,18 +5236,6 @@ body.listen-mini-on .backup-nudge{
   bottom:calc(var(--tabbar-h) + env(safe-area-inset-bottom,0px) + var(--kb-inset) + 84px)}
 .storage-failure{
   bottom:calc(84px + env(safe-area-inset-bottom,0px) + var(--kb-inset))}
-.guide-tab-pill{
-  bottom:calc(var(--tabbar-h) + env(safe-area-inset-bottom,0px) + var(--kb-inset) + 10px)}
-.guide-tab-pill::before{
-  bottom:calc(var(--tabbar-h) + env(safe-area-inset-bottom,0px) + var(--kb-inset))}
-body.listen-mini-on .guide-tab-pill{
-  bottom:calc(var(--tabbar-h) + env(safe-area-inset-bottom,0px) + var(--kb-inset) + 94px)}
-body:has(#backupPrompt:not(.hidden)) .guide-tab-pill{
-  bottom:calc(var(--tabbar-h) + env(safe-area-inset-bottom,0px) + var(--kb-inset) + 150px)}
-body.listen-mini-on:has(#backupPrompt:not(.hidden)) .guide-tab-pill{
-  bottom:calc(var(--tabbar-h) + env(safe-area-inset-bottom,0px) + var(--kb-inset) + 234px)}
-body:has(.storage-failure:not(.hidden)) .guide-tab-pill{
-  bottom:calc(var(--tabbar-h) + env(safe-area-inset-bottom,0px) + var(--kb-inset) + 196px)}
 .journal-save-row{
   position:sticky; z-index:25;
   bottom:calc(var(--tabbar-h) + env(safe-area-inset-bottom,0px) + var(--kb-inset) + 10px);
@@ -5596,10 +5352,6 @@ html[data-easy="on"] .learn-more-pill{
 .journal-save-status{flex:1 1 100%;margin:0}
 .journal-save-status:empty{display:none}
 .journal-past-label{margin:20px 4px 4px}
-#view-journal .journal-guide-pill{
-  position:static;margin:18px auto 10px;
-}
-#view-journal .journal-guide-pill::before{display:none}
 html[data-easy="on"] .journal-mode-pills .segment{min-height:64px}
 html[data-easy="on"] .journal-add-row .btn{min-height:64px}
 html[data-easy="on"] .journal-save-dock .note-save-btn{min-height:64px}

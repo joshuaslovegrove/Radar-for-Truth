@@ -5218,3 +5218,15 @@ via OpenBible.info are CC BY 4.0. Full list in
     - Past entries below, filter pills kept
     Download All unchanged, 217 files, about
     92 MB. Cache v315.
+
+216ck. Guide bar off v316
+    (Dec 26, 2026; Joshua ~3:08 AM:
+    Guide bar can go off).
+    Points:
+    - Tab Guide dock pills removed:
+      Study, Search, Journal
+    - Top Guide: full Guide, direct
+    - Settings Guide seed: popup stands
+    - Less clutter, more screen
+    Download All unchanged, 217 files, about
+    92 MB. Cache v316.
