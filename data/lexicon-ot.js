@@ -36,6 +36,7 @@
    share >=70% and verse-alignment verified; multi-root
    verbs stay untraced. */
 /* Batch 3 completion v254 (Dec 25, 2026): clean entries/forms added, verse-alignment verified; multi-root verbs left untraced. */
+/* Reference completion batch 6 v257 (Dec 25, 2026): one-notch tier continued, no gate lowered; u>=3 pool at these gates now exhausted. */
 window.RADAR_LEXICON_OT = [
  {
   "id": "name-lord-yhwh-ot",
@@ -5898,7 +5899,8 @@ window.RADAR_LEXICON_OT = [
    "victory",
    "saves",
    "deliverer",
-   "deliverers"
+   "deliverers",
+   "victorious"
   ],
   "orig": "yasha יָשַׁע",
   "strongs": "H3467",
@@ -5911,19 +5913,22 @@ window.RADAR_LEXICON_OT = [
    "name-god-ot",
    "root-h559"
   ],
-  "count": 218,
+  "count": 223,
   "first": [
    0,
    19,
    20
   ],
-  "refs": "0.19.20 0.27.36 0.45.5 0.45.7 0.47.25 1.14.30 1.32.18 3.10.9 4.4.42 4.19.4 4.19.5 4.20.4 4.22.27 4.28.29 4.28.31 6.6.15 6.10.13 8.11.3 9.22.2 11.13.17 15.6.11 18.7.10 18.22.21 18.44.3 18.69.1 18.80.7 18.107.13 18.138.7 20.9.15 22.44.17 22.63.1 23.17.14 23.51.45 25.34.22 30.1.21 37.12.7",
+  "refs": "0.19.20 0.27.36 0.45.5 0.45.7 0.47.25 1.14.30 1.32.18 3.10.9 4.4.42 4.19.4 4.19.5 4.20.4 4.22.27 4.28.29 4.28.31 4.33.29 5.10.6 6.2.16 6.2.18 6.8.22 8.10.19 9.19.2 11.13.5 13.32.22 18.17.7 18.31.16 18.54.1 18.72.13 18.106.10 18.119.146 22.25.9 22.45.22 23.4.14 23.33.16 25.33.5 30.1.21",
   "refsSampled": true,
   "firstAlign": [
    1,
    14,
    30
-  ]
+  ],
+  "firstRef": "Genesis 19:20",
+  "firstAlignRef": "Exodus 14:30",
+  "alignNone": false
  },
  {
   "id": "root-h5771",
@@ -7294,7 +7299,8 @@ window.RADAR_LEXICON_OT = [
   "forms": [
    "throne",
    "seat",
-   "thrones"
+   "thrones",
+   "chair"
   ],
   "orig": "kicce כִּסֵּא",
   "strongs": "H3678",
@@ -7307,14 +7313,18 @@ window.RADAR_LEXICON_OT = [
    "root-h4428",
    "name-david"
   ],
-  "count": 173,
+  "count": 177,
   "first": [
    0,
    41,
    40
   ],
-  "refs": "0.41.40 1.11.5 1.12.29 1.17.16 1.18.13 1.25.17 1.25.18 1.25.20 1.25.21 1.25.22 1.26.34 1.30.6 1.31.7 1.35.12 1.37.6 2.16.13 8.20.18 10.1.20 10.1.46 10.2.33 10.9.5 10.21.10 11.13.13 12.28.11 13.9.17 17.23.3 18.45.6 18.89.44 18.132.11 19.29.14 22.16.5 23.13.13 23.22.30 23.49.38 25.43.7 37.6.13",
-  "refsSampled": true
+  "refs": "0.41.40 1.11.5 1.12.29 1.17.16 1.18.13 1.25.17 1.25.18 1.25.20 1.25.21 1.25.22 1.26.34 1.30.6 1.31.7 1.35.12 1.37.6 1.37.7 1.37.9 1.39.35 1.40.20 6.3.20 9.7.16 10.1.35 10.2.24 10.9.5 10.22.10 11.15.12 13.6.10 13.23.20 18.9.7 18.89.44 18.132.12 21.3.10 22.52.2 23.17.25 23.43.10 25.43.7",
+  "refsSampled": true,
+  "firstRef": "Genesis 41:40",
+  "firstAlign": null,
+  "firstAlignRef": null,
+  "alignNone": false
  },
  {
   "id": "root-h2451",
@@ -8003,7 +8013,8 @@ window.RADAR_LEXICON_OT = [
    "caught",
    "capture",
    "catch",
-   "catches"
+   "catches",
+   "captures"
   ],
   "orig": "lakad לָכַד",
   "strongs": "H3920",
@@ -8016,19 +8027,22 @@ window.RADAR_LEXICON_OT = [
    "name-lord-yhwh-ot",
    "root-h559"
   ],
-  "count": 158,
+  "count": 161,
   "first": [
    0,
    14,
    14
   ],
-  "refs": "0.14.14 0.22.13 1.4.4 1.22.2 1.22.7 3.5.13 3.11.22 3.21.1 3.21.25 3.21.32 3.31.9 3.31.26 3.32.39 3.32.41 3.32.42 4.32.11 5.10.9 5.10.42 6.1.13 6.9.45 8.4.17 9.5.7 9.18.9 11.15.29 12.11.5 13.22.9 17.4.12 18.10.2 21.4.9 22.24.18 23.16.16 23.34.22 23.50.2 23.51.56 26.11.18 37.14.2",
+  "refs": "0.14.14 0.22.13 1.4.4 1.22.2 1.22.7 3.5.13 3.11.22 3.21.1 3.21.25 3.21.32 3.31.9 3.31.26 3.32.39 3.32.41 3.32.42 4.2.34 4.2.35 4.3.4 4.20.19 5.8.21 5.10.42 6.1.12 6.9.45 8.4.19 9.12.26 11.6.13 11.18.13 13.17.2 17.4.12 18.10.9 21.7.5 22.36.1 23.32.24 23.48.7 23.51.41 26.11.18",
   "refsSampled": true,
   "firstAlign": [
    3,
    21,
    32
-  ]
+  ],
+  "firstRef": "Genesis 14:14",
+  "firstAlignRef": "Numbers 21:32",
+  "alignNone": false
  },
  {
   "id": "root-h4437",
@@ -8274,7 +8288,8 @@ window.RADAR_LEXICON_OT = [
    "learned",
    "taught",
    "trained",
-   "teachers"
+   "teachers",
+   "trains"
   ],
   "orig": "lamad לָמַד",
   "strongs": "H3925",
@@ -8287,19 +8302,22 @@ window.RADAR_LEXICON_OT = [
    "name-god-ot",
    "root-h8085"
   ],
-  "count": 150,
+  "count": 153,
   "first": [
    0,
    9,
    24
   ],
-  "refs": "0.9.24 0.14.14 0.28.6 0.30.27 0.42.1 1.4.12 1.4.15 1.18.20 1.35.34 2.5.1 2.10.11 4.4.5 4.4.9 4.4.10 4.4.14 4.14.23 4.31.22 8.12.23 9.5.17 12.5.18 13.12.8 14.7.25 16.4.1 17.23.5 18.14.4 18.51.6 18.90.12 18.119.33 18.119.102 18.132.12 19.9.9 21.8.2 22.40.14 23.9.20 25.44.23 32.4.2",
+  "refs": "0.9.24 0.14.14 0.28.6 0.30.27 0.42.1 1.4.12 1.4.15 1.18.20 1.35.34 2.5.1 2.10.11 4.4.5 4.4.9 4.4.10 4.4.14 4.5.1 4.5.31 4.6.1 4.6.7 4.31.19 8.12.23 9.22.35 12.12.8 13.17.7 16.2.11 17.12.8 17.37.19 18.34.11 18.90.12 18.119.64 18.119.124 18.144.1 19.31.1 22.28.9 23.9.14 25.44.23",
   "refsSampled": true,
   "firstAlign": [
    4,
    4,
    5
-  ]
+  ],
+  "firstRef": "Genesis 9:24",
+  "firstAlignRef": "Deuteronomy 4:5",
+  "alignNone": false
  },
  {
   "id": "name-jeremiah",
@@ -10148,7 +10166,8 @@ window.RADAR_LEXICON_OT = [
    "pursues",
    "pursuers",
    "harass",
-   "harassed"
+   "harassed",
+   "persecutors"
   ],
   "orig": "radaph רָדַף",
   "strongs": "H7291",
@@ -10161,14 +10180,18 @@ window.RADAR_LEXICON_OT = [
    "root-h341",
    "root-h7725"
   ],
-  "count": 121,
+  "count": 126,
   "first": [
    0,
    14,
    15
   ],
-  "refs": "0.14.15 0.31.23 0.31.36 0.35.5 0.44.4 1.14.4 1.14.8 1.14.9 1.15.9 2.26.7 2.26.8 2.26.17 2.26.36 3.33.55 4.2.9 4.19.6 5.2.16 5.8.20 5.20.5 6.7.25 6.20.43 8.24.14 8.30.8 9.2.28 9.22.38 11.17.15 15.9.11 18.18.37 18.38.20 18.142.6 19.19.7 22.41.3 23.39.5 24.3.66 25.35.6 33.1.8",
-  "refsSampled": true
+  "refs": "0.14.15 0.31.23 0.31.36 0.35.5 0.44.4 1.14.4 1.14.8 1.14.9 1.15.9 2.26.7 2.26.8 2.26.17 2.26.36 3.33.55 4.2.9 4.2.19 4.11.4 4.16.20 4.19.6 5.2.16 5.8.24 6.1.6 6.9.40 8.24.1 8.30.8 9.2.28 10.22.33 13.14.13 18.10.2 18.38.20 18.119.157 19.18.1 22.41.3 23.20.11 24.3.43 25.35.6",
+  "refsSampled": true,
+  "firstRef": "Genesis 14:15",
+  "firstAlign": null,
+  "firstAlignRef": null,
+  "alignNone": false
  },
  {
   "id": "name-isaac",
@@ -18830,7 +18853,8 @@ window.RADAR_LEXICON_OT = [
    "riders",
    "rider",
    "rode",
-   "ridden"
+   "ridden",
+   "rides"
   ],
   "orig": "rakab רָכַב",
   "strongs": "H7392",
@@ -18843,14 +18867,18 @@ window.RADAR_LEXICON_OT = [
    "root-h2543",
    "root-h582"
   ],
-  "count": 52,
+  "count": 57,
   "first": [
    0,
    41,
    43
   ],
-  "refs": "0.41.43 0.49.17 1.15.1 1.15.21 3.22.22 3.22.30 4.32.13 6.5.10 6.10.4 6.12.14 8.25.20 8.30.17 9.16.2 9.18.9 9.19.26 10.18.45 11.9.18 11.10.16 11.18.23 16.6.8 16.8.14 17.39.18 18.66.12 22.21.7 22.21.9 22.36.8 23.6.23 23.17.25 23.50.42 25.23.12 25.27.20 25.39.20 34.3.8 36.2.22 37.1.11 37.12.4",
-  "refsSampled": true
+  "refs": "0.41.43 0.49.17 1.15.1 1.15.21 2.15.9 3.22.22 3.22.30 4.32.13 4.33.26 6.5.10 6.10.4 6.12.14 8.25.20 8.30.17 9.16.2 9.18.9 9.19.26 10.18.45 11.9.17 11.9.25 11.18.23 16.6.8 16.8.14 18.45.4 18.68.4 18.76.6 22.21.7 22.30.16 22.58.14 23.17.25 23.50.42 25.23.12 25.38.15 27.14.3 36.2.22 37.1.11",
+  "refsSampled": true,
+  "firstRef": "Genesis 41:43",
+  "firstAlign": null,
+  "firstAlignRef": null,
+  "alignNone": false
  },
  {
   "id": "root-h1101",
@@ -36634,7 +36662,8 @@ window.RADAR_LEXICON_OT = [
   "label": "bows",
   "kind": "keyword",
   "forms": [
-   "bows"
+   "bows",
+   "rainbow"
   ],
   "orig": "qesheth קֶשֶׁת",
   "strongs": "H7198",
@@ -36647,18 +36676,18 @@ window.RADAR_LEXICON_OT = [
    "name-god-ot",
    "root-h7665"
   ],
-  "count": 17,
+  "count": 21,
   "first": [
-   3,
-   24,
-   4
+   0,
+   9,
+   13
   ],
-  "refs": "3.24.4 3.24.16 8.2.4 13.17.17 13.26.14 15.4.13 15.4.16 18.11.2 18.37.15 18.66.4 22.5.28 22.13.18 22.44.15 22.44.17 23.9.3 23.51.56 25.39.9",
-  "firstAlign": [
-   8,
-   2,
-   4
-  ]
+  "refs": "0.9.13 0.9.14 0.9.16 3.24.4 3.24.16 8.2.4 13.17.17 13.26.14 15.4.13 15.4.16 18.11.2 18.37.15 18.66.4 22.5.28 22.13.18 22.44.15 22.44.17 23.9.3 23.51.56 25.1.28 25.39.9",
+  "firstAlign": null,
+  "firstRef": "Genesis 9:13",
+  "refsSampled": false,
+  "firstAlignRef": null,
+  "alignNone": false
  },
  {
   "id": "root-h2856",
@@ -37287,7 +37316,8 @@ window.RADAR_LEXICON_OT = [
   "label": "Tobiah",
   "kind": "name",
   "forms": [
-   "Tobiah"
+   "Tobiah",
+   "Tobijah"
   ],
   "orig": "towbiyah טוֹבִיָּה",
   "strongs": "H2900",
@@ -37300,13 +37330,18 @@ window.RADAR_LEXICON_OT = [
    "root-h8085",
    "name-god-ot"
   ],
-  "count": 17,
+  "count": 20,
   "first": [
-   14,
-   2,
-   60
+   13,
+   17,
+   8
   ],
-  "refs": "14.2.60 15.2.10 15.2.19 15.4.3 15.4.7 15.6.1 15.6.12 15.6.14 15.6.17 15.6.19 15.7.62 15.13.4 15.13.5 15.13.7 15.13.8"
+  "refs": "13.17.8 14.2.60 15.2.10 15.2.19 15.4.3 15.4.7 15.6.1 15.6.12 15.6.14 15.6.17 15.6.19 15.7.62 15.13.4 15.13.5 15.13.7 15.13.8 37.6.10 37.6.14",
+  "firstRef": "2 Chronicles 17:8",
+  "refsSampled": false,
+  "firstAlign": null,
+  "firstAlignRef": null,
+  "alignNone": false
  },
  {
   "id": "name-eliashib",
@@ -37452,7 +37487,8 @@ window.RADAR_LEXICON_OT = [
   "forms": [
    "childless",
    "bereaved",
-   "bereave"
+   "bereave",
+   "miscarry"
   ],
   "orig": "shakol שָׁכֹל",
   "strongs": "H7921",
@@ -37465,18 +37501,22 @@ window.RADAR_LEXICON_OT = [
    "root-h1121",
    "root-h2719"
   ],
-  "count": 16,
+  "count": 19,
   "first": [
    0,
    15,
    2
   ],
-  "refs": "0.15.2 0.43.14 2.20.20 2.20.21 8.15.33 17.24.21 20.4.8 22.49.21 23.15.7 23.18.21 23.22.30 25.5.17 25.14.15 27.9.12",
+  "refs": "0.15.2 0.43.14 1.23.26 2.20.20 2.20.21 8.15.33 17.21.10 17.24.21 20.4.8 22.49.21 23.15.7 23.18.21 23.22.30 25.5.17 25.14.15 27.9.12 27.9.14",
   "firstAlign": [
    0,
    43,
    14
-  ]
+  ],
+  "firstRef": "Genesis 15:2",
+  "refsSampled": false,
+  "firstAlignRef": "Genesis 43:14",
+  "alignNone": false
  },
  {
   "id": "root-h5697",
@@ -37932,7 +37972,8 @@ window.RADAR_LEXICON_OT = [
   "forms": [
    "taunted",
    "taunts",
-   "reproached"
+   "reproached",
+   "defy"
   ],
   "orig": "charaph חָרַף",
   "strongs": "H2778",
@@ -37945,13 +37986,22 @@ window.RADAR_LEXICON_OT = [
    "root-h559",
    "root-h1121"
   ],
-  "count": 16,
+  "count": 24,
   "first": [
+   1,
+   23,
+   21
+  ],
+  "refs": "1.23.21 6.8.15 8.1.7 8.17.10 8.17.25 8.17.26 9.21.21 11.19.4 11.19.16 11.19.22 11.19.23 12.20.7 17.19.3 18.2.4 18.89.51 18.119.42 19.14.31 19.27.11 22.37.4 22.37.17 22.37.23 22.37.24 25.36.15 35.2.8",
+  "firstRef": "Exodus 23:21",
+  "refsSampled": false,
+  "firstAlign": [
    6,
    8,
    15
   ],
-  "refs": "6.8.15 8.1.7 9.21.21 11.19.22 11.19.23 12.20.7 17.19.3 18.2.4 18.89.51 18.119.42 19.14.31 19.27.11 22.37.23 22.37.24 25.36.15 35.2.8"
+  "firstAlignRef": "Judges 8:15",
+  "alignNone": false
  },
  {
   "id": "root-h6776",
@@ -59006,7 +59056,8 @@ window.RADAR_LEXICON_OT = [
   "label": "helmet",
   "kind": "keyword",
   "forms": [
-   "helmet"
+   "helmet",
+   "helmets"
   ],
   "orig": "kowba כּוֹבַע",
   "strongs": "H3553",
@@ -59019,13 +59070,18 @@ window.RADAR_LEXICON_OT = [
    "name-gilead",
    "name-manasseh"
   ],
-  "count": 6,
+  "count": 10,
   "first": [
    8,
    17,
    5
   ],
-  "refs": "8.17.5 8.17.38 18.60.7 18.108.8 22.59.17 25.23.24"
+  "refs": "8.17.5 8.17.38 13.26.14 18.60.7 18.108.8 22.59.17 23.46.4 25.23.24 25.27.10 25.38.5",
+  "firstRef": "1 Samuel 17:5",
+  "refsSampled": false,
+  "firstAlign": null,
+  "firstAlignRef": null,
+  "alignNone": false
  },
  {
   "id": "root-h230",
@@ -60916,7 +60972,8 @@ window.RADAR_LEXICON_OT = [
   "kind": "keyword",
   "forms": [
    "shear",
-   "shearers"
+   "shearers",
+   "shearing"
   ],
   "orig": "gazaz גַּזָז",
   "strongs": "H1494",
@@ -60926,14 +60983,19 @@ window.RADAR_LEXICON_OT = [
   "related": [
    "root-h6629"
   ],
-  "count": 5,
+  "count": 9,
   "first": [
    0,
-   38,
-   13
+   31,
+   19
   ],
-  "refs": "0.38.13 4.15.19 8.25.11 9.13.24 22.53.7",
-  "basis": "exact"
+  "refs": "0.31.19 0.38.13 4.15.19 8.25.2 8.25.4 8.25.7 8.25.11 9.13.24 22.53.7",
+  "basis": "exact",
+  "firstRef": "Genesis 31:19",
+  "refsSampled": false,
+  "firstAlign": null,
+  "firstAlignRef": null,
+  "alignNone": false
  },
  {
   "id": "root-h2859",
@@ -63618,7 +63680,8 @@ window.RADAR_LEXICON_OT = [
   "label": "Pi",
   "kind": "name",
   "forms": [
-   "Pi"
+   "Pi",
+   "hahiroth"
   ],
   "orig": "piy ha-chiyroth פִּי הַחִירֹת",
   "strongs": "H6367",
@@ -63631,7 +63694,7 @@ window.RADAR_LEXICON_OT = [
    "root-h5227",
    "root-h1168"
   ],
-  "count": 5,
+  "count": 9,
   "first": [
    1,
    14,
@@ -63639,7 +63702,11 @@ window.RADAR_LEXICON_OT = [
   ],
   "refs": "1.14.2 1.14.9 3.33.7 3.33.8 25.30.17",
   "compoundOnly": true,
-  "alignNone": true
+  "alignNone": false,
+  "firstRef": "Exodus 14:2",
+  "refsSampled": false,
+  "firstAlign": null,
+  "firstAlignRef": null
  },
  {
   "id": "name-elim",
@@ -98004,7 +98071,8 @@ window.RADAR_LEXICON_OT = [
   "label": "shean",
   "kind": "name",
   "forms": [
-   "shean"
+   "shean",
+   "shan"
   ],
   "orig": "Bêyth Shᵉʼân בֵּית שְׁאָן",
   "strongs": "H1052",
@@ -98013,13 +98081,18 @@ window.RADAR_LEXICON_OT = [
   "share": 100,
   "related": [],
   "compoundOnly": true,
-  "count": 6,
+  "count": 9,
   "first": [
    5,
    17,
    11
   ],
-  "refs": "5.17.11 5.17.16 6.1.27 10.4.12 10.4.12 12.7.29"
+  "refs": "5.17.11 5.17.16 6.1.27 8.31.10 8.31.12 9.21.12 10.4.12 12.7.29",
+  "firstRef": "Joshua 17:11",
+  "refsSampled": false,
+  "firstAlign": null,
+  "firstAlignRef": null,
+  "alignNone": false
  },
  {
   "id": "name-pileser",
@@ -99913,5 +99986,332 @@ window.RADAR_LEXICON_OT = [
    16
   ],
   "refs": "12.23.16 12.24.20 12.25.4 12.25.20 12.26.24"
+ },
+ {
+  "id": "name-naharaim",
+  "label": "naharaim",
+  "kind": "name",
+  "forms": [
+   "naharaim"
+  ],
+  "orig": "ʼĂram Nahărayim אֲרַם נַהֲרַיִם",
+  "strongs": "H763",
+  "meaning": "Aram-naharaim — Aram of the two rivers (Euphrates and Tigris), Mesopotamia.",
+  "certainty": "uncertain",
+  "share": 100,
+  "related": [],
+  "compoundOnly": true,
+  "count": 5,
+  "first": [
+   0,
+   24,
+   10
+  ],
+  "refs": "0.24.10 4.23.4 6.3.8 12.19.6 18.60.1"
+ },
+ {
+  "id": "name-bozenai",
+  "label": "bozenai",
+  "kind": "name",
+  "forms": [
+   "bozenai"
+  ],
+  "orig": "Shᵉthar Bôwzᵉnay שְׁתַר בּוֹזְנַי",
+  "strongs": "H8370",
+  "meaning": "Shethar-Bozenai, a Persian officer.",
+  "certainty": "uncertain",
+  "share": 100,
+  "related": [],
+  "compoundOnly": true,
+  "count": 4,
+  "first": [
+   14,
+   5,
+   3
+  ],
+  "refs": "14.5.3 14.5.6 14.6.6 14.6.13"
+ },
+ {
+  "id": "name-debar",
+  "label": "debar",
+  "kind": "name",
+  "forms": [
+   "debar"
+  ],
+  "orig": "Lôʼ Dᵉbar לֹא דְבָר",
+  "strongs": "H3810",
+  "meaning": "Lo-Debar, a place in Palestine.",
+  "certainty": "uncertain",
+  "share": 80,
+  "related": [],
+  "compoundOnly": true,
+  "count": 4,
+  "first": [
+   9,
+   9,
+   4
+  ],
+  "refs": "9.9.4 9.9.5 9.17.27 29.6.13"
+ },
+ {
+  "id": "name-jeshimoth",
+  "label": "jeshimoth",
+  "kind": "name",
+  "forms": [
+   "jeshimoth"
+  ],
+  "orig": "Bêyth ha-Yshîy-môwth בֵּית הַיְשִׁימוֹת",
+  "strongs": "H1020",
+  "meaning": "Beth-Jeshimoth, a town east of the Jordan.",
+  "certainty": "uncertain",
+  "share": 100,
+  "related": [],
+  "compoundOnly": true,
+  "count": 4,
+  "first": [
+   3,
+   33,
+   49
+  ],
+  "refs": "3.33.49 5.12.3 5.13.20 25.25.9"
+ },
+ {
+  "id": "name-perazim-compound",
+  "label": "perazim",
+  "kind": "name",
+  "forms": [
+   "perazim"
+  ],
+  "orig": "Baʻal Pᵉrâtsîym בַּ֫עַל פְּרָצִים",
+  "strongs": "H1188",
+  "meaning": "Baal-Perazim, a place in Palestine. Not Mount Perazim (H6559, Isaiah 28:21).",
+  "certainty": "uncertain",
+  "share": 80,
+  "related": [],
+  "compoundOnly": true,
+  "count": 4,
+  "first": [
+   9,
+   5,
+   20
+  ],
+  "refs": "9.5.20 12.14.11"
+ },
+ {
+  "id": "name-rogel",
+  "label": "rogel",
+  "kind": "name",
+  "forms": [
+   "rogel"
+  ],
+  "orig": "ʻÊyn Rôgêl עֵין רֹגֵל",
+  "strongs": "H5883",
+  "meaning": "En-Rogel, a place near Jerusalem.",
+  "certainty": "uncertain",
+  "share": 100,
+  "related": [],
+  "compoundOnly": true,
+  "count": 4,
+  "first": [
+   5,
+   15,
+   7
+  ],
+  "refs": "5.15.7 5.18.16 9.17.17 10.1.9"
+ },
+ {
+  "id": "name-sepher",
+  "label": "sepher",
+  "kind": "name",
+  "forms": [
+   "sepher"
+  ],
+  "orig": "Qiryath Çannâh קִרְיַת־סֵ֫פֶר",
+  "strongs": "H7158",
+  "meaning": "Kiriath-Sepher, a place in Palestine (also Kiriath-Sannah).",
+  "certainty": "uncertain",
+  "share": 100,
+  "related": [],
+  "compoundOnly": true,
+  "count": 4,
+  "first": [
+   5,
+   15,
+   15
+  ],
+  "refs": "5.15.15 5.15.16 6.1.11 6.1.12"
+ },
+ {
+  "id": "name-zebub",
+  "label": "zebub",
+  "kind": "name",
+  "forms": [
+   "zebub"
+  ],
+  "orig": "Baʻal Zᵉbûwb בַּעַל זְבוּב",
+  "strongs": "H1176",
+  "meaning": "Baal-Zebub, a special deity of the Ekronites.",
+  "certainty": "uncertain",
+  "share": 100,
+  "related": [],
+  "compoundOnly": true,
+  "count": 4,
+  "first": [
+   11,
+   1,
+   2
+  ],
+  "refs": "11.1.2 11.1.3 11.1.6 11.1.16"
+ },
+ {
+  "id": "name-gannim",
+  "label": "gannim",
+  "kind": "name",
+  "forms": [
+   "gannim"
+  ],
+  "orig": "ʻÊyn Gannîym עֵין גַּנִּים",
+  "strongs": "H5873",
+  "meaning": "En-Gannim, a place in Palestine.",
+  "certainty": "uncertain",
+  "share": 100,
+  "related": [],
+  "compoundOnly": true,
+  "count": 3,
+  "first": [
+   5,
+   15,
+   34
+  ],
+  "refs": "5.15.34 5.19.21 5.21.29"
+ },
+ {
+  "id": "name-lahai-roi",
+  "label": "lahai-roi",
+  "kind": "name",
+  "forms": [
+   "lahai",
+   "roi"
+  ],
+  "orig": "Bᵉʼêr la-Chay Rôʼîy בְּאֵר לַחַי רֹאִי",
+  "strongs": "H883",
+  "meaning": "Beer-Lahai-Roi, a place in the Desert — well of the living One who sees me.",
+  "certainty": "uncertain",
+  "share": 100,
+  "related": [],
+  "compoundOnly": true,
+  "count": 6,
+  "first": [
+   0,
+   16,
+   14
+  ],
+  "refs": "0.16.14 0.24.62 0.25.11"
+ },
+ {
+  "id": "name-meholah-compound",
+  "label": "meholah",
+  "kind": "name",
+  "forms": [
+   "meholah"
+  ],
+  "orig": "ʼÂbêl Mᵉchôwlâh אָבֵל מְחוֹלָה",
+  "strongs": "H65",
+  "meaning": "Abel-Meholah, a place in Palestine.",
+  "certainty": "uncertain",
+  "share": 100,
+  "related": [],
+  "compoundOnly": true,
+  "count": 3,
+  "first": [
+   6,
+   7,
+   22
+  ],
+  "refs": "6.7.22 10.4.12 10.19.16"
+ },
+ {
+  "id": "name-mered",
+  "label": "Mered",
+  "kind": "name",
+  "forms": [
+   "Mered"
+  ],
+  "orig": "Mered מֶ֫רֶד",
+  "strongs": "H4778",
+  "meaning": "Mered, an Israelite.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 3,
+  "first": [
+   12,
+   4,
+   17
+  ],
+  "refs": "12.4.17 12.4.18"
+ },
+ {
+  "id": "name-naphath",
+  "label": "Naphath",
+  "kind": "name",
+  "forms": [
+   "Naphath"
+  ],
+  "orig": "nepheth נֶ֫פֶת",
+  "strongs": "H5316",
+  "meaning": "Naphath, a height — Naphath-dor, the heights of Dor; named alone for Dor at Joshua 17:11.",
+  "certainty": "uncertain",
+  "share": 100,
+  "related": [],
+  "count": 1,
+  "first": [
+   5,
+   17,
+   11
+  ],
+  "refs": "5.17.11"
+ },
+ {
+  "id": "root-sullen",
+  "label": "sullen",
+  "kind": "keyword",
+  "forms": [
+   "sullen"
+  ],
+  "orig": "çar סַר",
+  "strongs": "H5620",
+  "meaning": "Peevish; stubborn, resentful, sullen.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 3,
+  "first": [
+   10,
+   20,
+   43
+  ],
+  "refs": "10.20.43 10.21.4 10.21.5"
+ },
+ {
+  "id": "name-tiphsah",
+  "label": "Tiphsah",
+  "kind": "name",
+  "forms": [
+   "Tiphsah"
+  ],
+  "orig": "Tiphçach תִּפְסַח",
+  "strongs": "H8607",
+  "meaning": "Tiphsah (Tiphsach), a place in Mesopotamia on the Euphrates.",
+  "certainty": "standard",
+  "share": 100,
+  "related": [],
+  "count": 3,
+  "first": [
+   10,
+   4,
+   24
+  ],
+  "refs": "10.4.24 11.15.16"
  }
 ];
