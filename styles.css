@@ -5148,6 +5148,7 @@ html[data-easy="on"] .ref-senses-list{line-height:1.85}
   display:flex; gap:8px; overflow-x:auto;
   padding:8px 2px 12px; margin:4px 0;
   scroll-snap-type:x proximity;
+  scrollbar-width:thin;
   -webkit-overflow-scrolling:touch;
 }
 .morph-card{
@@ -5176,6 +5177,10 @@ html[data-easy="on"] .ref-senses-list{line-height:1.85}
 .morph-card-meta{
   color:var(--muted); font-size:.85em; line-height:1.4;
 }
+/* English lines read left to right inside the RTL ribbon */
+.morph-card-translit,.morph-card-gloss,.morph-card-meta{
+  direction:ltr; unicode-bidi:isolate;
+}
 .morph-detail{
   background:var(--surface2); color:var(--text);
   border:2px solid var(--control-border);
@@ -5189,6 +5194,6 @@ html[data-easy="on"] .ref-senses-list{line-height:1.85}
 .morph-untagged{line-height:1.6}
 .morph-retry{min-height:52px; padding:10px 16px}
 .morph-credit{line-height:1.55}
-html[data-easy="on"] .morph-card{min-height:64px; min-width:124px}
+html[data-easy="on"] .morph-card{min-height:64px; min-width:124px; max-width:208px}
 html[data-easy="on"] .morph-retry{min-height:64px}
 html[data-easy="on"] .morph-detail{line-height:1.85}

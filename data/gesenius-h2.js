@@ -17,8 +17,30 @@
    62 stand (371 total), 17 corrected trims, 1 pulled
    (H7122); 5,347 unchecked labeled; next H3671. */
 /* Gesenius checking batch 7 v257: corrected trims / wrong-core pulled. */
+/* Gesenius checking batch 9 v259: next 160 checked —
+   139 stand (714 total), 14 corrected trims, 7 pulled
+   (H2342 H3837 H2001 H1130 H5271 H6823 H7321);
+   4,987 unchecked labeled; next H8095. */
+/* Gesenius checking batch 11 v261: next 240 checked —
+   185 stand (1,133 total), 44 corrected trims, 11 pulled
+   (H8328 H2820 H6539 H7939 H8003 H5713 H7287 H7761 H7497 H8559 H3003);
+   4,547 unchecked labeled; next H4805. */
+/* Gesenius checking batch 12 v262: next 280 checked —
+   262 stand (1,395 total), 29 corrected trims, 18 pulled
+   (H1339 H4962 H5037 H7800 H5957 H6879 H8304 H1556 H3841 H4495 H5496 H7153 H526 H1145 H3653 H5369 H8035 H425);
+   4,267 unchecked labeled; next H1002. */
+/* Gesenius checking batch 13, larger: next 320 checked —
+   307 stand (1,702 total), 56 corrected trims, 13 pulled
+   (H7922 H2354 H6557 H6595 H6731 H1688 H6100 H1301 H1324 H2544 H4490 H1420 H2078);
+   3,947 unchecked labeled; next H7203. */
+/* Gesenius checking batch 14 v264: next 360 highest-occurrence
+   unchecked checked against BDB senses, Strong's definition,
+   and lemma glosses — 333 stand checked (2,035 total),
+   69 corrected trims (exact substrings, homograph leads/tails
+   removed), 27 wrong-core pulled (H7219 H8036 H632 H1090 H2268 H4435 H1177 H4479 H5144 H5176 H5402 H6347 H6820 H6872 H7652 H1524 H1541 H1603 H3324 H3500 H3734 H6692 H7668 H7974 H359 H703 H1251);
+   3,587 remain unchecked, labeled; next H2334.
+   5,622 extracts stand in all. */
 window.RADAR_GESENIUS_H2 = {
- 
  "H5872": "fountain of the kid; …",
  "H3810": "Pestilence. (Ex. 9:3, Lev. 26:25, Deut. 28:21, Hos. 13:14). Ideas of death and pestilence are often expressed by the same word. ‖ 1. Probably as its primary signification, to lead, to drive. …",
  "H4478": "the Arabian manna, a sweet gum... …",
@@ -26,7 +48,7 @@ window.RADAR_GESENIUS_H2 = {
  "H5682": "Proper name of certain mountains beyond Jordan, over against Jericho, of which mount Nebo appears to have made a part (Num. 27: 12; Deut. 32: 49; Num. 33: 47, 48). ‖ Used in the full phrase הֲרֵי הָעֲבָרִים (Jer. 22: 20).",
  "H5892": "1. To awaken from sleep. Zech. 4:1. 2. To stir up (e.g., the leviathan). Job 41:2; Deut. 32:11. 3. intrans. to awake. Ps. 35:23; Job 8:6. ‖ I. a city. References include city of God (Ps. 46: 5), the holy city (Neh. …",
  "H3001": "To make dry, to dry up. ‖ To be or become dry; spoken of rivers, the sea, earth, or plants. Also of paralysis or withering of the hand. ‖ 1. to make ashamed. 2. to be brought to shame, to be disappointed. 3. …",
- "H3002": "To make dry, to dry up. ‖ To be or become dry; spoken of rivers, the sea, earth, or plants. Also of paralysis or withering of the hand. ‖ 1. to make ashamed. 2. to be brought to shame, to be disappointed. 3. …",
+ "H3002": "To be or become dry; spoken of rivers, the sea, earth, or plants. Also of paralysis or withering of the hand.",
  "H3004": "the dry, the dry land. Gen. 1: 9. Ex. 4: 9. Jon. 1: 9, 13. 2: 11. on dry ground, with dry feet, Ex. 14: 16, 22, 29. Josh. 4: 22.",
  "H3006": "the same as יַבָּשָׁה. Ex. 4: 9. Ps. 95: 5.",
  "H3007": "the same as יַבָּשָׁה. Ex. 4: 9. Ps. 95: 5. ‖ the same as יַבָּשָׁה in Chaldee. Dan. 2: 10.",
@@ -165,7 +187,7 @@ window.RADAR_GESENIUS_H2 = {
  "H3280": "Feminine of יָעֵל; a wild she-goat or chamois. Used as a word of endearment for a lovely female.",
  "H3282": "purpose, aim; derived from the verb עָנָה. Used as a preposition meaning 'on account of' and as a conjunction meaning 'because'. Often joined with אֲשֶׁר (because that) or כִּי. (Ezek. 5:9, Is. 37:29, Num. 20:12, Judg. 2:20, Lev. …",
  "H3284": "The ostrich; found only in the phrase בַּת הַיַּעֲנָה (daughter of the ostrich). This bird inhabits waste places and is noted for its doleful cry. (Lev. 11:16, Deut. 14:15, Is. 13:21, 34:13, Mic. 1:8, Job 30:29). …",
- "H3286": "rapid course. (Dan. 9:21) ‖ 1. to run swiftly. 2. to be weary, fatigued. (Jer. 2:24). The Hophal form מֻעָף occurs in Dan. 9:21, meaning 'being caused to run quickly'.",
+ "H3286": "2. to be weary, fatigued. (Jer. 2:24).",
  "H3287": "wearied, fatigued. (Is. 40:29, 30:4)",
  "H3289": "1. to advise, give advice. 2. to take counsel, purpose, resolve. 3. to consult or provide for anyone. 4. to predict, foretel. Includes Niphal reflex. 'to receive advice' and recipr. 'to consult together'. (2 Sam. 17:11, Job 26:3, Ps. …",
  "H3290": "holding the heel, supplanting; proper name of the second son of Isaac and progenitor of the Israelites. Gen. 25: 26; 27: 36; Hos. 12: 4. Spoken of the Israelitish people, the Israelites. Ps. 20: 1.",
@@ -186,7 +208,6 @@ window.RADAR_GESENIUS_H2 = {
  "H3320": "To place. In Kal not used. In Hithpa. (הִתְיַצֵּב): (1) to place or present one's self (Ex. 2:4, Job 33:5); (2) to stand before any one, as a conqueror or in a judicial sense (Deut. 9:2, Job 41:2); (3) to stand by, to assist (Ps. 94:16).",
  "H3322": "To cause to stand, establish (Hiphil הִצִּיג); 1. establish (Am. 5:15); 2. leave behind (Gen. 33:15); 3. place or set (Gen. 43:9); 4. lay, spread (Judg. 6:37).",
  "H3323": "m. oil. Deut. 7: 13. Zech. 4: 14. Root literally to shine.",
- "H3324": "m. oil. Deut. 7: 13. Zech. 4: 14. Root literally to shine.",
  "H3327": "Proper name of the son of Abraham and Sarah (lit. 'he laughs'). Gen. xxi-xxviii. Synonymous with Israel (Am. 7:9).",
  "H3329": "m. proceeding; a passive participle with an active signification. 2 Chr. 32: 21.",
  "H3330": "m. Chald. adj. 1. true, certain. Dan. 2: 45. 2. valid, established. Dan. 6: 12.",
@@ -194,7 +215,7 @@ window.RADAR_GESENIUS_H2 = {
  "H3333": "f. verbal noun; a pouring out or casting. 1 K. 7: 24.",
  "H3336": "1. Something formed by an artificer, a form, frame (Is. 29:16, Hab. 2:18, Ps. 103:14). 2. Metaphorically: an imagination, thought, or device of the heart (Gen. 8:21, 6:6, Deut. 31:21).",
  "H3337": "1. Something formed by an artificer, a form, frame (Is. 29:16, Hab. 2:18, Ps. 103:14). 2. Metaphorically: an imagination, thought, or device of the heart (Gen. 8:21, 6:6, Deut. 31:21).",
- "H3334": "To be straitened; used intransitively. Found only in the future (Prov. 4:12, Is. 49:19, Job 18:7). Also used impersonally 'it went ill with him'. Metaphorically: to be distressed (Gen. 32:8). ‖ I. 1. to form, make, create. Is. 44: 10, 12. …",
+ "H3334": "To be straitened; used intransitively. Found only in the future (Prov. 4:12, Is. 49:19, Job 18:7). Also used impersonally 'it went ill with him'. Metaphorically: to be distressed (Gen. 32:8).",
  "H3341": "1. To set on fire (Is. 9:17). 2. Passive (Niph.): to be burned or laid waste by fire (Is. 33:12, Jer. 2:15). 3. To be kindled, spoken of anger (2 K. 22:13, 17). Found only in the future, Niph., and Hiph.",
  "H3342": "1. The wine-fat (lacus) into which the wine flowed from the press (Joel 2:24, Prov. 3:10). Usually dug into the ground or hewed into rock. 2. The press itself (Job 24:11).",
  "H3343": "Meaning 'God will collect'; proper name of a city in the south part of the tribe of Judah (Neh. 11:25, Josh. 15:21).",
@@ -267,7 +288,6 @@ window.RADAR_GESENIUS_H2 = {
  "H3492": "1. adj. very great, eminent, extraordinary. Dan. 2:31. 5:12, 14. 2. adv. יַתִּירָה very, exceeding. Dan. 3:22. 7:7, 19. ‖ name of a city of the priests in the hill-country of the tribe of Judah. Josh. 15:48. 21:14. 1 Sam. 30:27. 1 Chr. …",
  "H3493": "1. adj. very great, eminent, extraordinary. Dan. 2:31. 5:12, 14. 2. adv. יַתִּירָה very, exceeding. Dan. 3:22. 7:7, 19. ‖ name of a city of the priests in the hill-country of the tribe of Judah. Josh. 15:48. 21:14. 1 Sam. 30:27. 1 Chr. …",
  "H3499": "1. the rest, the remainder (Judg. 7:6). 2. abundance, superfluity (Ps. 31:24, Job 4:21). 3. excellence, dignity (Prov. 17:7, Gen. 49:3). ‖ A cord, string of a bow, bridle (Judg. 16:7, Ps. 11:2, Job 30:11).",
- "H3500": "1. the rest, the remainder (Judg. 7:6). 2. abundance, superfluity (Ps. 31:24, Job 4:21). 3. excellence, dignity (Prov. 17:7, Gen. 49:3). ‖ A cord, string of a bow, bridle (Judg. 16:7, Ps. 11:2, Job 30:11).",
  "H3498": "To remain, to be left. Kal not used except in part. יֹתֵר the rest. 1 Sam. 15:15. Hiph. הוֹתִיר 1. to let remain, to leave. Ex. 10:15. 12:10. 2. to make to abound. Deut. 28:11. 3. intrans. to have the preference. Gen. 49:4. Niph. …",
  "H3502": "Remainder, abundance (Is. 15:7, Jer. 48:36).",
  "H3503": "The father-in-law of Moses, also called יֶתֶר and חֹבָב (Ex. 3:1, 4:18).",
@@ -280,10 +300,10 @@ window.RADAR_GESENIUS_H2 = {
  "H3519": "1. honour, praise (Ps. 19:2, 79:9). 2. majesty, glory (Ps. 24:7, 8, 9). Specifically 'כְּבוֹד יְהוָה' the glory of Jehovah, the shining splendour which surrounds the deity (Ex. 24:16, 40:34, 1 K. 8:10).",
  "H3520": "Glorious, magnificent (Ezek. 23:41, Ps. 45:14). Also used collectively for costly articles (Judg. 18:21).",
  "H3521": "Proper name of a district of Galilee, containing 20 cities, which Solomon gave to king Hiram. 1 K. 9:13.",
- "H3524": "*something twisted or platted, a quilt*. 1 Sam. 19:13, 16. Comp. kindred words like מַכְבֵּר (lattice-work) and מִכְבָּר (net). ‖ From כָּבַר, dec. I. 1. *great, mighty*. Job 34:17, 24. 2. *many, much*. Job 31:25. Is. 16:14.",
+ "H3524": "From כָּבַר, dec. I. 1. *great, mighty*. Job 34:17, 24. 2. *many, much*. Job 31:25. Is. 16:14.",
  "H3525": "*a fetter*. Ps. 105:18. 149:8.",
  "H3526": "*to wash, cleanse*, namely, clothes. In Kal only part. כּוֹבֵס Is. 7:3. Pi. metaphorically *to purify the heart*. Ps. 51:4, 9. Jer. 4:14. Pu. pass. Lev. 13:58. Hothpa. pass. Lev. 13:55, 56.",
- "H3528": "1. *already, formerly, long ago*. Ecc. 1:10. 3:15. 4:2. 9:6. 2. *now*. Ecc. 9:7. ‖ *Chaboras*, the proper name of a river in Mesopotamia, otherwise called חָבוֹר. Ezek. 1:3. 3:15, 23. 10:15, 22. …",
+ "H3528": "1. *already, formerly, long ago*. Ecc. 1:10. 3:15. 4:2. 9:6. 2. *now*. Ecc. 9:7.",
  "H3529": "1. *already, formerly, long ago*. Ecc. 1:10. 3:15. 4:2. 9:6. 2. *now*. Ecc. 9:7. ‖ *Chaboras*, the proper name of a river in Mesopotamia, otherwise called חָבוֹר. Ezek. 1:3. 3:15, 23. 10:15, 22. …",
  "H3530": "*a sieve*. Am. 9:9. See כְּבִיר. ‖ *a long measure*, the exact extent of which is not known. Gen. 35:16. 48:7. 2 K. 5:19. Thought to equal about a French mile.",
  "H3532": "*a lamb of one year and upwards*. Num. 7:15, 21, 23, 39, 45, 51, 57, 63, 69, 75. plur. כְּבָשִׂים. ‖ An ewe-lamb about a year old. (Ref: Gen. 21:28, 29, 30).",
@@ -297,7 +317,7 @@ window.RADAR_GESENIUS_H2 = {
  "H3542": "Equivalent to Hebrew כֹּה no. 3: hitherto. (Ref: Dan. 7:18).",
  "H3541": "1. Thus (Gen. 32:5). 2. Here (Gen. 31:37). 3. In reference to time, now (Ex. 7:16).",
  "H3544": "1. Going out, expiring, spoken of a lamp (Is. 42:3). 2. Weak, spoken of the eyes (1 Sam. 3:2). ‖ An extinguishing, healing, or alleviating. (Nah. 3:19).",
- "H3543": "An extinguishing, healing, or alleviating. (Nah. 3:19). ‖ 1. To be extinguished, to go out, to be dull, dim (Is. 42:3). 2. To be weak, dull, dim; as the eyes from old age (Deut. 34:7). 3. To despond, to intermit (Is. 42:4). …",
+ "H3543": "1. To be extinguished, to go out, to be dull, dim (Is. 42:3). 2. To be weak, dull, dim; as the eyes from old age (Deut. 34:7). 3. To despond, to intermit (Is. 42:4). …",
  "H3545": "An extinguishing, healing, or alleviating. (Nah. 3:19).",
  "H3546": "To be able; construed with ל and an infinitive. (Dan. 2:26; 4:15 [4:18]; 5:8, 15).",
  "H3547": "1. To serve as priest, to administer the priest’s office (Ex. 31:10; 28:41). 2. To become a priest (Deut. 10:6). 3. To adorn oneself like a bridegroom in priestly style (Is. 61:10).",
@@ -314,7 +334,7 @@ window.RADAR_GESENIUS_H2 = {
  "H3559": "Literally to stand up; not used in Kal. In Pilel כּוֹנֵן: 1. to raise up, erect; 2. to found; 3. to direct (e.g., an arrow); 4. to prepare, form, make. In Pulal כּוֹנָן: to be prepared, to be established. In Hithpalel הִתְכּוֹנֵן: 1. …",
  "H3560": "Literally to stand up; not used in Kal. In Pilel כּוֹנֵן: 1. to raise up, erect; 2. to found; 3. to direct (e.g., an arrow); 4. to prepare, form, make. In Pulal כּוֹנָן: to be prepared, to be established. In Hithpalel הִתְכּוֹנֵן: 1. …",
  "H3563": "I. A cup. Often represented as being held by Jehovah to make nations intoxicated. Mentioned in Gen. 40:11, 13, 21; Ps. 116:13; Is. 51:17, 22; Jer. 25:15; 49:12; 51:7; Lam. 4:21; Hab. 2:16; Ezek. 23:31, 32, 33; Ps. 16:5. ‖ II. …",
- "H3564": "Equivalent to (i.q.) כֹּר (a measure). ‖ a measure for both liquid and dry things. 1 K. 5: 2, 25 [4: 22, 5: 11]; Ezek. 45: 14. Containing 10 ephahs or 10 baths. ‖ An oven, smelting furnace. …",
+ "H3564": "An oven, smelting furnace. …",
  "H3566": "Cyrus, king of Persia. Ezra 1:1, 7, 8. Is. 44:28. Is. 45:1. 2 Chr. 36:22, 23. Dan. 1:21. etc. The Greeks interpret it as 'the sun', comp. the Pers. خور (khor) and خورشيد (khorshid).",
  "H3567": "Cyrus, king of Persia. Ezra 1:1, 7, 8. Is. 44:28. Is. 45:1. 2 Chr. 36:22, 23. Dan. 1:21. etc. The Greeks interpret it as 'the sun', comp. the Pers. خور (khor) and خورشيد (khorshid).",
  "H3568": "Ethiopia, in the widest sense, including the southern part of Arabia and the original seat of the Ethiopians. Mentioned in Gen. 10:7, 8; Num. 12:1; 2 Chr. 14:8; 21:16; Hab. 3:7; Jer. 13:23; Is. 18:1; Zeph. 3:10; Job 28:19; Am. 9:7; Jer. …",
@@ -334,7 +354,7 @@ window.RADAR_GESENIUS_H2 = {
  "H3588": "II. Probably a relative pronoun, i. q. אֲשֶׁר (Gen. 4:25). Used as a conj.: 1. that (Gen. 1:4). 2. for, because (Gen. 3:14). 3. if (Ex. 3:21). 4. when (Hos. 11:1). 5. yet, although (Ps. …",
  "H3589": "destruction, misfortune. Job 21: 20. (Arab. كَيْد insidiæ, destruction.)",
  "H3590": "sparks. Found only Job 41: 11. [41: 19.] Arab. كَيْد a striking of fire.",
- "H3591": "1. a dart, javelin, probably different from חֲנִית (a spear). Job 41: 21. 1 Sam. 17: 6. 2. proper name of a country, 1 Chr. 13: 9.",
+ "H3591": "1. a dart, javelin, probably different from חֲנִית (a spear). Job 41: 21. 1 Sam. 17: 6.",
  "H3593": "prob. the tumult of war. Found only Job 15: 24.",
  "H3594": "The star Saturn; namely, Saturn, your idol. Mentions Amos 5:26 (via context of 'Saturn, your idol'). ‖ the frame or carriage of your idols. Found only Am. 5: 26.",
  "H3595": "1. A basin, particularly for washing (Ex. 30:18, 28; 1 K. 7:38). 2. A round stage or scaffold on which king Solomon stood (2 Chr. 6:13).",
@@ -354,7 +374,6 @@ window.RADAR_GESENIUS_H2 = {
  "H3612": "Caleb, the proper name of a contemporary of Joshua. References: Num. 13:7, 14:6, Josh. 15:14.",
  "H3615": "1. to complete, finish (Gen. 2: 2, 6: 16, Ex. 34: 33). 2. to prepare; i. e. devises, mischief (Prov. 16: 30). 3. to consume, let pass away, as time (Ps. 78: 33). 4. to consume, destroy; as men, nations, through hunger (Gen. 41: 30, Jer. …",
  "H3617": "1. to complete, finish (Gen. 2: 2, 6: 16, Ex. 34: 33). 2. to prepare; i. e. devises, mischief (Prov. 16: 30). 3. to consume, let pass away, as time (Ps. 78: 33). 4. to consume, destroy; as men, nations, through hunger (Gen. 41: 30, Jer. …",
- 
  "H3619": "a basket; (1.) for fruit (Amos 8: 1, 2). (2.) for a bird-cage (Jer. 5: 27).",
  "H3620": "a basket; (1.) for fruit (Amos 8: 1, 2). (2.) for a bird-cage (Jer. 5: 27).",
  "H3624": "soundness, strength, activity (Job 5: 26, 30: 2). ‖ a city mentioned in connexion with several Assyrian cities (Gen. 10: 11), perhaps i. q. Calah.",
@@ -381,7 +400,7 @@ window.RADAR_GESENIUS_H2 = {
  "H3655": "found only Ezek. 27: 23. proper name of a city, prob. a contraction of Ctesiphon. ‖ in Kal not used. Pi. 1. to call by an honourable surname or title, blandè loqui. Is. 44: 5, 45: 4. 2. to flatter generally. Job 32: 21, 22. ‖ Ps. 80: 16. …",
  "H3658": "plur. -ים and -ות, in Greek κινύρα, a stringed instrument of the Hebrews and Greeks, celebrated for its having expressed the pious feelings of David. Gen. 4: 21. Ps. 33: 2. 43: 4. 49: 5. 71: 22. 1 Sam. 16: 16, 23.",
  "H3660": "thus, in this manner. Ezra 4: 8; 5: 4, 9, 11; 6: 13. Prob. i.q. כֵּנֶמָא with the termination מָא, which in Arabic is annexed to many particles.",
- "H3664": "1. to collect, heap up; e. g. stones, Ecc. 3: 5; treasures, Ecc. 2: 8, 26; water, Ps. 33: 7. 2. to assemble, bring together, as men. Est. 4: 16; 1 Chr. 22: 2. Hithpa. to hide or cover one's self. Is. 28: 20. ‖ In Syr. Chald. …",
+ "H3664": "1. to collect, heap up; e. g. stones, Ecc. 3: 5; treasures, Ecc. 2: 8, 26; water, Ps. 33: 7. 2. to assemble, bring together, as men. Est. 4: 16; 1 Chr. 22: 2. Hithpa. to hide or cover one's self. Is. 28: 20.",
  "H3665": "In Kal not used. Hiph. to humble, bow down. Job 40: 12; Ps. 107: 12; Is. 25: 5. Especially to subdue or conquer an enemy, 2 Sam. 8: 1. Niph. to be humbled, to be subdued. Judg. 3: 30; 8: 28; 11: 33.",
  "H3666": "found only in Jer. 10: 17. according to the Sept. substance, goods. Usually rendered incorrectly wares, as if from כְּנַעֲנִי a merchant.",
  "H3667": "1. Canaan, son of Ham, and progenitor of the Canaanites. Gen. 9: 18 ff. 2. the country or people of Canaan, including Palestine and Phenicia. Num. 33: 51. 3. i.q. כְּנַעַן אִישׁ a Canaanite or merchant. Hos. 12: 8; Is. 23: 8.",
@@ -424,7 +443,6 @@ window.RADAR_GESENIUS_H2 = {
  "H3724": "a village. Cant. 7:12. 1 Chr. 27:25. Neh. 6:2. ‖ I. idem (as village). 1 Sam. 6:18. ‖ II. 1. pitch. Gen. 6:14. 2. a ransom. Ex. 21:30. 30:12. Is. 43:3. ‖ III. the alhenna of the Arabians (Lawsonia inermis); …",
  "H3728": "to cover, to cover over, e. g. with earth. Lam. 3:16.",
  "H3729": "to bind, fetter. Dan. 3:21, 3:20, 23, 24.",
- "H3734": "I. 1. a pasture. Is. 30:23. Ps. 65:14. 2. a pasture lamb, a fat lamb. Deut. 32:14. Is. 34:6. Ezek. 39:18. ‖ in the phrase כַּר הַגָּמָל a camel's saddle, a camel's tent, a small tent which is fastened on the back of a camel. Gen. 31: 34.",
  "H3735": "to be grieved. Ithpe. doluit animus meus. Dan. 7: 15.",
  "H3736": "to gird, to put on, to clothe. 1 Chr. 15: 27.",
  "H3737": "a mantle, cloak. Dan. 3: 21.",
@@ -667,7 +685,7 @@ window.RADAR_GESENIUS_H2 = {
  "H4062": "Found only Is. 14: 4. According to Jewish commentators: exactress of gold (spoken of Babylon), as if from דָּהָב gold. Others: extortion or oppression.",
  "H4063": "A garment (2 Sam. 10: 4, 1 Chr. 19: 4).",
  "H4064": "Sickness, disease (Deut. 7: 15, 28: 60).",
- "H4066": "I. 1. strife, contention, dissension (Prov. 15: 18, 16: 28). 2. object of contention (Ps. 80: 7). ‖ II. extension, extent. אִישׁ מָדוֹן 'a man of great stature' (2 Sam. 21: 20 Keri).",
+ "H4066": "I. 1. strife, contention, dissension (Prov. 15: 18, 16: 28). 2. object of contention (Ps. 80: 7).",
  "H4067": "I. 1. strife, contention, dissension (Prov. 15: 18, 16: 28). 2. object of contention (Ps. 80: 7). ‖ II. extension, extent. אִישׁ מָדוֹן 'a man of great stature' (2 Sam. 21: 20 Keri).",
  "H4068": "I. 1. strife, contention, dissension (Prov. 15: 18, 16: 28). 2. object of contention (Ps. 80: 7). ‖ II. extension, extent. אִישׁ מָדוֹן 'a man of great stature' (2 Sam. 21: 20 Keri).",
  "H4069": "wherefore? on what account? (Ex. 3: 3, Job 21: 4). Perhaps compounded of מָה-יָדוּעַ (quâ mente?).",
@@ -678,7 +696,7 @@ window.RADAR_GESENIUS_H2 = {
  "H4075": "Media. Gentile noun is מָדַי a Mede. Gen. 10: 2. Dan. 5: 28. Est. 1: 3.",
  "H4076": "Media. Gentile noun is מָדַי a Mede. Gen. 10: 2. Dan. 5: 28. Est. 1: 3.",
  "H4077": "Media. Gentile noun is מָדַי a Mede. Gen. 10: 2. Dan. 5: 28. Est. 1: 3.",
- "H4079": "Found only in the plur. מִדְיָנִים, strife, contention. Prov. 18: 18. 19: 13. ‖ Midian, proper name of an Arabian tribe, near mount Sinai. Gen. 37: 28. Judg. 7: 12.",
+ "H4079": "Found only in the plur. מִדְיָנִים, strife, contention. Prov. 18: 18. 19: 13.",
  "H4080": "Midian, proper name of an Arabian tribe, near mount Sinai. Gen. 37: 28. Judg. 7: 12.",
  "H4082": "Literally a jurisdiction; hence 1. a province (e.g., district of the Persian empire, Est. 1: 1); 2. a land, country (Dan. 11: 24). ‖ 1. a province (Dan. 3: 2, 3); 2. a land, country (Dan. 2: 48, 49).",
  "H4083": "Literally a jurisdiction; hence 1. a province (e.g., district of the Persian empire, Est. 1: 1); 2. a land, country (Dan. 11: 24). ‖ 1. a province (Dan. 3: 2, 3); 2. a land, country (Dan. 2: 48, 49).",
@@ -726,7 +744,7 @@ window.RADAR_GESENIUS_H2 = {
  "H4144": "Foundations, e.g. of a building (Jer. 51: 26), of the earth (Prov. 8: 29), or of the heavens (2 Sam. 22: 8). Found only in plural.",
  "H4143": "Foundation. Is. 28: 16.",
  "H4145": "1. Foundation (Ezek. 41: 8). 2. An institution or appointment (of God) (Is. 30: 32).",
- "H4147": "bonds, fetters, vincula. Found in plural forms מוֹסֵרִים and מוֹסֵרוֹת (Ps. 2:3, 107:14, 116:16). Also used as a proper name for a station of the Israelites in the desert.",
+ "H4147": "bonds, fetters, vincula. Found in plural forms מוֹסֵרִים and מוֹסֵרוֹת (Ps. 2:3, 107:14, 116:16).",
  "H4148": "Warning, instruction. Job 33:16. ‖ 1. warning, correction, as of God to men, or parents to children (Ps. 50:17, Jer. 2:30, Prov. 1:8). 2. instruction, knowledge, wisdom (Prov. 1:2). 3. chastisement, punishment (Job 5:17, Prov. …",
  "H4150": "1. an appointed or definite time (Gen. 17:21, Jer. 8:7, Gen. 1:14, Hab. 2:3, Dan. 8:19), including festivals (Lev. 23:2). 2. a meeting or assembly (Job 30:23, Is. 33:20, Num. 16:2); also 'mount of the gods' (Is. …",
  "H4151": "Probably a collection, congregation, or host (Is. 14:31).",
@@ -808,7 +826,6 @@ window.RADAR_GESENIUS_H2 = {
  "H4244": "Sickness, disease. Ex. 15: 26.",
  "H4252": "A knife, for slaying victims. Ezra 1: 9.",
  "H4253": "Braided locks or tufts of hair. Judg. 16: 13, 19.",
- 
  "H4257": "Probably equivalent to Ethiopian mahhlet, a cithara or pipe. Found in titles of Ps. 53:1 and 88:1.",
  "H4258": "Probably equivalent to Ethiopian mahhlet, a cithara or pipe. Found in titles of Ps. 53:1 and 88:1.",
  "H4259": "A Meholathite, an inhabitant of Abel-meholah. 1 Sam. 18: 19; 2 Sam. 21: 8.",
@@ -930,7 +947,6 @@ window.RADAR_GESENIUS_H2 = {
  "H4427": "1. to be king, to reign. Josh. 13: 12, 21. 2. to become king. 2 Sam. 15: 10. Hiph. to cause to be king. 1 Sam. 15: 35. Hoph. to be made king. Dan. 9: 1. Niph. to consult, to take counsel. Neh. 5: 7.",
  "H4432": "Molech, the name of an idol of the Ammonites, to which the Hebrews sometimes offered human sacrifices in the valley of Hinnom. Lev. 18: 21. 1 K. 11: 7.",
  "H4434": "A net, snare, for taking animals. Job 18: 10.",
- "H4435": "Chaldee form for 'queen'. Dan. 5: 12. ‖ A queen. Est. 1: 9 ff.; 7: 1 ff. Plural: מְלָכוֹת (queens, sultanas of princely blood). Cant. 6: 8, 9.",
  "H4437": "1. Reign, rule, dominion (Dan. 4:28; Ezra 4:24). 2. A kingdom (Dan. 2:39, 41).",
  "H4438": "1. Royalty, royal dignity, reign; used in later writers (1 Chr. 12: 23; Dan. 1: 1). 2. A kingdom (2 Chr. 11: 17; Dan. 9: 1).",
  "H4445": "An idol of the Ammonites and Moabites (i.q. מַלְכָּם and מֶלֶךְ). Jer. 49: 1, 3; Zeph. 1: 5; 1 Chr. 8: 9. ‖ Milcom, i. q. Molech, an idol of the Ammonites. 1 K. 11: 5, 33; 2 K. 23: 13.",
@@ -963,7 +979,6 @@ window.RADAR_GESENIUS_H2 = {
  "H4477": "sweetness. Cant. 5:16.",
  "H4480": "Out of, from. See the full form מִן. ‖ a string. Ps. 150:4. Perhaps also Ps. 45:9 מִנִּי as an uncommon plural form. ‖ 1. from (denoting a part). Hence: from the womb (Judg. 16:17); on this side of (1 Sam. 20:21). …",
  "H4481": "1. from (denoting a part). Hence: from the womb (Judg. 16:17); on this side of (1 Sam. 20:21). …",
- "H4479": "the Arabian manna, a sweet gum... which in Arabia and other parts of the east... oozes out of the leaves of several trees... gathered by the inhabitants in small transparent kernels. Ex. 16:31 ff. Num. 11:6.",
  "H4483": "Chaldee form; see מְנָה. ‖ Name of a country, according to Syriac and Chaldaic versions, Armenia; but most prob. only a province of that country. Ref: Jer. 51:27, Ps. 45:9. ‖ A poetic form of מִן with paragogic Yod. Ref: Judg. 5:14, Is. …",
  "H4485": "Satire, song of derision. i. q. נְגִינָה. Lam. 3:63.",
  "H4486": "1. Knowledge, intelligence. Dan. 2:21, 5:12. 2. Understanding, mental faculties. Dan. 4:31, 33. [4:34, 36.] i.q. Heb. מַדָּע (by a resolution of the Dagesh forte into Nun).",
@@ -979,7 +994,6 @@ window.RADAR_GESENIUS_H2 = {
  "H4498": "1. a flight (Jer. 46: 5). 2. a refuge (Ps. 142: 5. Job 11: 20).",
  "H4499": "a flight (Lev. 26: 36. Is. 52: 12).",
  "H4500": "jugum. (Syr. and Arab. jugum aratorium). a weaver's beam (1 Sam. 17: 7. 2 Sam. 21: 19).",
- 
  "H4503": "A present, gift (Gen. 32:14); particularly a present or offering to the deity, such as a meat or drink offering (Gen. 4:3-5, Lev. 2:1); a sacrifice and offering (Ps. 40:7); a tribute, custom, to a ruling nation (2 Sam. 8:2,6, 1 K. 5:1). …",
  "H4504": "A present, gift (Gen. 32:14); particularly a present or offering to the deity, such as a meat or drink offering (Gen. 4:3-5, Lev. 2:1); a sacrifice and offering (Ps. 40:7); a tribute, custom, to a ruling nation (2 Sam. 8:2,6, 1 K. 5:1). …",
  "H4507": "Name of an idol, perhaps the god of destiny. Comp. Arab. Manah. Ref: Is. 65:11.",
@@ -1038,7 +1052,7 @@ window.RADAR_GESENIUS_H2 = {
  "H4581": "A fortress, fortification (Judg. 6: 26; Dan. 11: 7). Metaphorically a defence (Ps. 60: 9), or a helmet (Ps. 60: 9). Also used of Sidon as the 'fortress of the sea' (Is. 23: 4).",
  "H4583": "1. A dwelling of God (Ps. 68: 6) or of wild beasts (Nah. 2: 12). 2. A place of refuge (Ps. 90: 1). 3. Proper name of a city in the tribe of Judah (Josh. 15: 55). 4. Name of a people mentioned with the Amalekites (Judg. 10: 12).",
  "H4584": "1. A dwelling of God (Ps. 68: 6) or of wild beasts (Nah. 2: 12). 2. A place of refuge (Ps. 90: 1). 3. Proper name of a city in the tribe of Judah (Josh. 15: 55). 4. Name of a people mentioned with the Amalekites (Judg. 10: 12).",
- "H4585": "A dwelling (Jer. 21: 13), particularly of God (Ps. 76: 3) or wild beasts (Ps. 104: 22; Am. 3: 4). ‖ f. a dwelling; see מָעוֹן.",
+ "H4585": "A dwelling (Jer. 21: 13), particularly of God (Ps. 76: 3) or wild beasts (Ps. 104: 22; Am. 3: 4).",
  "H4588": "Darkness. Is. 8: 22.",
  "H4589": "Pudenda (nakedness). Hab. 2: 15.",
  "H4592": "A little, a few, paucity. Used as an adjective (Num. 26:54; Ps. 109:8) and more frequently as an adverb meaning 'a little' (Gen. 18:4; 24:17). Also refers to a short time (Ruth 2:7; Ps. 37:10) or space (2 Sam. 16:1). …",
@@ -1067,14 +1081,14 @@ window.RADAR_GESENIUS_H2 = {
  "H4623": "m. verbal from עָצַר, restraint. Prov. 25:28.",
  "H4624": "m. a battlement or balustrade, round the flat roof of a house. Deut. 22:8.",
  "H4626": "m. a contraction of מַעֲרֶה from עָרָה. 1. nakedness. Nah. 3:5. 2. vacant space. 1 K. 7:36.",
- "H4627": "I. m. verbal from עָרַב (no. I). 1. traffic, commerce, exchange (Ezek. 27:9). 2. merchandise (Ezek. 27:13). ‖ II. m. verbal from עָרַב (no. III). The place of sunset, the west. Ps. 75:7; 103:12.",
+ "H4627": "I. m. verbal from עָרַב (no. I). 1. traffic, commerce, exchange (Ezek. 27:9). 2. merchandise (Ezek. 27:13).",
  "H4628": "II. m. verbal from עָרַב (no. III). The place of sunset, the west. Ps. 75:7; 103:12.",
  "H4631": "f. constr. מְעָרַת, plur. מְעָרוֹת. A hole, cave, cavern. Gen. 19.",
  "H4632": "f. constr. מְעָרַת, plur. מְעָרוֹת. A hole, cave, cavern. Gen. 19.",
  "H4629": "m. an open plain without wood. Judg. 20:33.",
  "H4633": "arrangement, purpose. Prov. 16: 1.",
  "H4634": "1. an arranging, a setting in order. Ex. 39: 37; Judg. 6: 26; Gen. 22: 9. 2. order of battle, battle-array. 1 Sam. 4: 16; 17: 22, 48.",
- "H4635": "1. order of battle, also an army in battle-array. 1 Sam. 17: 8. 2. a row, e.g. of the shew-bread. Lev. 24: 6; Neh. 10: 34; 2 Chr. 2: 3; 13: 11; 29: 18.",
+ "H4635": "2. a row, e.g. of the shew-bread. Lev. 24: 6; Neh. 10: 34; 2 Chr. 2: 3; 13: 11; 29: 18.",
  "H4637": "sudden violence, terrour. Is. 10: 33.",
  "H4639": "1. a deed, action, concern, business. Gen. 44 : 15; 47 : 3; Judg. 2: 10. 2. a work, labour, something done or wrought. Ps. 8: 3, 6; 19: 1; Deut. 4: 28; Ps. 115: 4; 135: 15; Ex. 26: 1, 31; 27: 4. 3. property, res, like מְלָאכָה; …",
  "H4642": "oppressions. Prov. 28: 16.",
@@ -1156,9 +1170,9 @@ window.RADAR_GESENIUS_H2 = {
  "H4743": "Niph. נָמַק 1. to flow or run down. Ps. 38: 6. נָמַקּוּ חַבּוּרֹתַי my sores run down, i. e. suppurate. 2. to consume or waste away, tabescere; spoken of the eyes and tongue, Zech. 14: 12. of persons, Lev. 26: 39. Ezek. 24: 23. 33: 10. …",
  "H4744": "1. a calling together, liter. the Aramean infin. of קָרָא. Num. 10: 2. 2. an assembly called together, an assembly. מִקְרָא קֹדֶשׁ a sacred assembly, such as was called together on the sabbath, and on the first and seventh days of the …",
  "H4747": "a cooling, coolness. Judg. 3: 20, 24.",
- "H4745": "1. an accident, chance. 1 Sam. 6:9. 20: 26. Ruth 2: 3. 2. fate, destiny. Ecc. 2: 14. מִקְרֶה אֶחָד יִקְרֶה אֶת־כֻּלָּם one destiny happeneth to them all. Verse 15. 3: 19. 9: 2, 3. ‖ the beams of a house. Ecc. 10: 18.",
+ "H4745": "1. an accident, chance. 1 Sam. 6:9. 20: 26. Ruth 2: 3. 2. fate, destiny. Ecc. 2: 14. מִקְרֶה אֶחָד יִקְרֶה אֶת־כֻּלָּם one destiny happeneth to them all. Verse 15. 3: 19. 9: 2, 3.",
  "H4748": "strictly turned work; twisted or plaited hair. Is. 3: 24. ‖ I. turned or rounded work. Used of the golden candlestick, silver trumpets, and pillars. Ex. 25: 18, 31, 36; 37: 17, 22; Num. 8: 4; 10: 2; Jer. 10: 5. ‖ II. …",
- "H4749": "strictly turned work; twisted or plaited hair. Is. 3: 24. ‖ I. turned or rounded work. Used of the golden candlestick, silver trumpets, and pillars. Ex. 25: 18, 31, 36; 37: 17, 22; Num. 8: 4; 10: 2; Jer. 10: 5. ‖ II. …",
+ "H4749": "I. turned or rounded work. Used of the golden candlestick, silver trumpets, and pillars. Ex. 25: 18, 31, 36; 37: 17, 22; Num. 8: 4; 10: 2; Jer. 10: 5.",
  "H4751": "II. 1. bitter (Is. 5: 20). 2. afflictive, acerbus (Prov. 5: 4). 3. troubled, afflicted (1 Sam. 30: 6). 4. bitter, lamentable (Gen. 27: 34). 5. violent, cruel, acerbus (Hab. 1: 6).",
  "H4752": "I. a drop. Is. 40: 15. ‖ II. 1. bitter (Is. 5: 20). 2. afflictive, acerbus (Prov. 5: 4). 3. troubled, afflicted (1 Sam. 30: 6). 4. bitter, lamentable (Gen. 27: 34). 5. violent, cruel, acerbus (Hab. 1: 6).",
  "H4754": "To urge a horse on rapidly with a whip. Hiph. intrans. in reference to the ostrich's clapping its wings in running. Job 39: 18. ‖ a lord. Dan. 2: 47; 4: 16, 21; 5: 23. ‖ To digest well, hence to flourish, become fat. i.q. Arab. مرأ.",
@@ -1270,7 +1284,7 @@ window.RADAR_GESENIUS_H2 = {
  "H4897": "According to some, silk (Ezek. 16:10, 13).",
  "H4899": "1. strictly pass. part. anointed (2 Sam. 1:21). 2. as a subst. an anointed one, a prince (Dan. 9:25, 26). Specifically the anointed of Jehovah, the king (1 Sam. 24:7, 11). 3. spoken also of priests and patriarchs (Ps. 105:15).",
  "H4900": "1. to seize, take (Ex. …",
- "H4902": "1. possession (Job 28:18). 2. the drawing out of seed, i.e. the scattering of it along (Ps. 126:6). 3. Moschians, the proper name of a nation inhabiting the Moschian mountains (Ps. 120:5; Gen. 10:2; Ezek. 27:13). ‖ 1. to seize, take (Ex. …",
+ "H4902": "3. Moschians, the proper name of a nation inhabiting the Moschian mountains (Ps. 120:5; Gen. 10:2; Ezek. 27:13).",
  "H4903": "a bed, equivalent to Hebrew משכב no. 3. References: Dan. 2:28, 29. ‖ 1. a lying down; taking rest at noon (2 Sam. 4:5; Ps. 41:4). 2. a lying together, coition (Lev. 18:22).",
  "H4189": "See מוֹשְׁכוֹת. Compare the root מָשַׁךְ, significance no. 2.",
  "H4905": "A song. See שָׂכַל.",
@@ -1443,7 +1457,6 @@ window.RADAR_GESENIUS_H2 = {
  "H5140": "To run, to flow; spoken of the place from which anything runs; to dissolve, melt. (Num. 24:7, Ps. 147:18, Cant. 4:16, Jer. 9:17, Is. 45:8, Job 36:28, Judg. 5:5, Is. 64:1, 3)",
  "H5141": "A nose or ear ring. In the former sense, Gen. 24:47, Is. 3:21, Prov. 11:22; in the latter, Gen. 35:4, Job 42:11.",
  "H5142": "To suffer injury (Dan. 6:3). Aph. to injure, endamage (Ezra 4:13, 15, 22). ‖ Injury, damage (Est. 7:4).",
- "H5144": "A diadem, literally insigne, a mark of separation or distinction (2 Sam. 1:10, 2 K. 11:22, Ex. 29:6); a consecration, particularly of a Nazarite (Lev. 21:12, Num. 6:4, 5, 9); …",
  "H5148": "In Kal and Hiph. to lead, guide. Frequently of God who leads men. (Ex. 32:34, Num. 23:7, Ps. 5:9, 27:11, 31:4, Job 12:23)",
  "H5153": "made of brass, brazen. Job 6: 12.",
  "H5154": "æneum, hence i. q. נְחֹשֶׁת aes, brass. Lev. 26: 19. Job 41: 19. Is. 45: 2. Job 40: 18. Job 28: 2.",
@@ -1463,7 +1476,6 @@ window.RADAR_GESENIUS_H2 = {
  "H5173": "1. Divination, magic. Num. 23: 23. 2. omen, augurium. Num. 24: 1. comp. 23: 3, 15.",
  "H5172": "1. strictly a denominative from נָחָשׁ, to augur from the appearance of serpents, a mode of divination. Lev. 19: 26. Deut. 18: 10. 2 K. 17: 17. 21: 6. 2. to perceive, discover, find out. Gen. 30: 27. 44: 15. 3. to take as a good omen. 1 K. …",
  "H5175": "1. a serpent. Gen. 3: 1 ff. Ex. 4: 3. 7: 15. 2. the serpent or dragon, a constellation between the greater and lesser bear. Job 26: 13. 3. proper name of a city otherwise unknown. 1 Chr. 4: 12.",
- "H5176": "1. a serpent. Gen. 3: 1 ff. Ex. 4: 3. 7: 15. 2. the serpent or dragon, a constellation between the greater and lesser bear. Job 26: 13. 3. proper name of a city otherwise unknown. 1 Chr. 4: 12.",
  "H5178": "1. brass. Gen. 4: 22. Ex. 26: 11, 37. 2. money, æs. Ezek. 16: 36. 3. a brazen fetter. Lam. 3: 7. Judg. 16: 21. 2 Sam. 3: 34.",
  "H5180": "brazen, æneus, spoken particularly of the brazen serpent to which the Israelites burnt incense. 2 K. 18: 4.",
  "H5183": "1. a descent, a coming down (Is. 30:30). 2. a setting down, what is set down (Job 36:16). ‖ rest, quietness (Is. 30:15; Ecc. 4:6).",
@@ -1571,7 +1583,7 @@ window.RADAR_GESENIUS_H2 = {
  "H5324": "To place, stand, or set. Niphal: to be set over (1 Sam. 22:9), to stand (Gen. 37:7, Ex. 15:8). Hiphil: to make to stand (Ps. …",
  "H5326": "firmness, strength, especially of iron (Dan. 2:41).",
  "H5328": "A blossom, flower. (Job 15:33, Is. 18:5). ‖ The dirt or filth in the crop of a bird. (Lev. 1:16).",
- "H5327": "To contend, strive. Hiph.: to contend (Num. 26:9, Ps. 60:2). Niph.: to contend with one another (Ex. 2:13, 21:22, Deut. 25:11, Lev. 24:10, 2 Sam. 14:6). ‖ To be laid waste (Jer. 4:7). Niph.: idem (Is. 37:26, 2 K. 19:25). ‖ 1. …",
+ "H5327": "To contend, strive. Hiph.: to contend (Num. 26:9, Ps. 60:2). Niph.: to contend with one another (Ex. 2:13, 21:22, Deut. 25:11, Lev. 24:10, 2 Sam. 14:6). ‖ To be laid waste (Jer. 4:7). Niph.: idem (Is. 37:26, 2 K. 19:25).",
  "H5330": "To conquer, surpass. (Dan. 6:4).",
  "H5332": "1. Permanency, perpetuity, eternity (Ps. 74:3, 49:20). 2. Hope, confidence (Lam. 3:18, 1 Sam. 15:29). 3. Truth, uprightness (Hab. 1:4). ‖ II. the juice which spatters from the pressed grapes. Is. 63: 3, 6.",
  "H5329": "Pi.: To be placed over anything, to have the oversight of it (1 Chr. 23:4, Ezra 3:8, 9); to preside over singing, to lead in the singing (1 Chr. 15:21). Found in the superscriptions of 53 psalms.",
@@ -1586,7 +1598,7 @@ window.RADAR_GESENIUS_H2 = {
  "H5346": "A casket or pala gemmarum (setting for gems); literally an excavation or incision. Others suggest 'pipes'.",
  "H5344": "1. To bore, pierce through. 2. To cut, divide, separate, distinguish; hence to specify or name. 3. To curse, execrate, or blaspheme (metaphorically to 'bore through').",
  "H5347": "A female; the appropriate designation of sex in men and animals, in opposition to זָכָר (male).",
- "H5348": "Speckled, spotted; typically spoken of sheep and goats. ‖ 1. crumbs of bread, frusta; (comp. נָקֹד a point, dot.) Josh. 9: 5, 12. 2. a kind of pastry, small cakes. 1 K. 14: 3. Sept. κολλυρίδα. Vulg. crustulam.",
+ "H5348": "Speckled, spotted; typically spoken of sheep and goats.",
  "H5349": "A herdsman, an owner of cattle; specifically a shepherd of a particular breed of short-footed sheep.",
  "H5351": "A point, dot, on a gold or pearl chain. Cant. 1 : 11. See נָקֹד",
  "H5350": "1. crumbs of bread, frusta; (comp. נָקֹד a point, dot.) Josh. 9: 5, 12. 2. a kind of pastry, small cakes. 1 K. 14: 3. Sept. κολλυρίδα. Vulg. crustulam.",
@@ -1624,7 +1636,6 @@ window.RADAR_GESENIUS_H2 = {
  "H5396": "the breath of life, life. Dan. 5: 23.",
  "H5397": "1. breath; (1.) the angry breath or anger of God. Is. 30:33. Ps. 18:16. (2.) his life-giving or inspiring breath. Job 32:5. 2. breath, the vital principle in the human body. Gen. 2:7. Job 27:3. 3. a living being. Deut. 20:16. Josh. 10:40.",
  "H5398": "1. twilight (morning/evening dawn). 2 K. 7: 5, 7. Jer. 13: 16. (1.) morning twilight, dawn. 1 Sam. 30: 17. (2.) evening twilight. Job 24: 15. Prov. 7: 9. 2. also perhaps darkness. Is. 21: 4. ‖ to breathe, blow. Ex. 15: 10. Is. 40: 24. …",
- "H5402": "strictly to join, arrange. 1. to put in order, to arm (2 Chr. 17: 17). 2. to kiss (Gen. 27: 26; Cant. 1: 2). Includes Pi. (Gen. 31: 28) and Hiph. (Ezek. 3: 13). ‖ in Kal not used. Hiph. הִשִּׁיק to kindle. Is. 44: 15. Ezek. 39: 9. Niph. …",
  "H5403": "idem [eagle]. Dan. 4: 30: 7: 4. ‖ an eagle. Deut. 32: 11. In common life, this word among the Hebrews included also the vulture. Job 39: 27; Prov. 30: 17; Ps. 103: 5.",
  "H5405": "to dry up, to become dry, spoken of water. Is. 41: 17; Jer. 51: 30. Niph. to become dry. Is. 19: 5.",
  "H5406": "a letter. Ezra 4: 7, 18, 23. 5: 5. 7: 11. Prob. from the Pers. nobīshten, to write.",
@@ -1780,7 +1791,7 @@ window.RADAR_GESENIUS_H2 = {
  "H5602": "A dish, bowl. Only Judg. 5:25, 6:38.",
  "H5603": "1. To cover, contignare. (1 K. 6:9) 2. To cover with boards, to wainscot. (1 K. 7:7, Jer. 22:14) 3. To conceal, lay up. (Deut. 33:21)",
  "H5605": "Found only in Hithpo. To stand on the threshold, to be a doorkeeper. (Ps. 84:11)",
- "H5606": "I. To smite (implied from other pages/context of this lexicon, entry is cut off).",
+ "H5606": "I. To smite",
  "H5609": "1. A writer, scribe (Ezra 4:8, 9, 17, 23). 2. One learned in the scriptures (Ezra 7:12, 21). ‖ A book. Ezra 4:15. Dan. 7:10.",
  "H5610": "1. a numbering. 2. a boundary of Joktanitish Arabia, probably on the south. Present names for comparison include Saphar of Pliny and Dofar. 2 Chr. 2:16, Gen. 10:30.",
  "H5611": "1. a numbering. 2. a boundary of Joktanitish Arabia, probably on the south. Present names for comparison include Saphar of Pliny and Dofar. 2 Chr. 2:16, Gen. 10:30. ‖ A book. Ps. 56:9.",

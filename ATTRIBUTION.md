@@ -49,7 +49,10 @@
   Nestle-Aland reading. Psalm-title occurrences sit in
   verse 1, where the BSB prints the title; 3 John 1:15 and
   Revelation 12:18 sit inside BSB 3 John 1:14 and
-  Revelation 12:17. Verse text is the bundled BSB, resolved
+  Revelation 12:17; 2 Corinthians 13:14 sits inside BSB
+  2 Corinthians 13:13 in this list's numbering (the
+  morphology ribbon tags it under BSB numbering).
+  Verse text is the bundled BSB, resolved
   at runtime.
 - **Morphology + reverse-interlinear ribbon (v263,
   Reference mode only):** STEPBible TAHOT (Translators
@@ -156,16 +159,16 @@
 - **Reference lexicons (v70):** Gesenius' Hebrew Lexicon, Wilhelm
   Gesenius, English translation by Samuel Prideaux Tregelles
   (1847), public domain; short extracts via the Real Bible
-  Translation Project (realbible.tech), CC BY 4.0. 1,702
+  Translation Project (realbible.tech), CC BY 4.0. 2,035
   high-traffic extracts checked against BDB (1906), traced
   Plain sense, and cited verses in exact BSB, labeled
-  checked in the app (294 corrected across checking batches,
-  274 standing in the corrected-label set: homograph
+  checked in the app (363 corrected across checking batches,
+  343 standing in the corrected-label set: homograph
   leads trimmed or Hebrew reference numbering aligned to
-  the BSB; 92 wrong-core/borderline extracts pulled across
-  checking batches); the remaining 3,947 labeled unchecked.
-  5,649 extracts stand in all; Hebrew numbers without one
-  (2,864 of 8,513) show no Gesenius pill — the extracts are
+  the BSB; 119 wrong-core/borderline extracts pulled across
+  checking batches); the remaining 3,587 labeled unchecked.
+  5,622 extracts stand in all; Hebrew numbers without one
+  (2,891 of 8,513) show no Gesenius pill — the extracts are
   a subset, never claimed complete. Thayer's Greek-English Lexicon, Joseph
   Henry Thayer (1889), public domain; Every Promise edition,
   CC0. Full articles, no cap (v255), keyed by Strong's number:

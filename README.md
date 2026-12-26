@@ -62,7 +62,9 @@ with it will anchor them. Especially in this modern world.
   domain, shortened from the full articles with shorthand
   expanded in plain words (v79).
   Greek folds show the Hebrew word rendered in the
-  Septuagint, tappable to that Hebrew lemma
+  Septuagint, tappable to that Hebrew lemma where
+  the source gives the number (a few stand as
+  text only)
 - Search by word or phrase (first mention starred),
   by scripture reference, and by Strong's number
 - The Strong's number in every deep dive is tappable:
@@ -3394,9 +3396,15 @@ no dependencies.
 books/chapters/verses (66 / 1,189 / 31,102), diffs
 the per-book table below against the bundle,
 recomputes the bundle checksum published below,
-checks the Download All manifest (133 files, every
+checks the Download All manifest (199 files, every
 one present on disk), counts the traced entries
-(4,520 OT / 2,631 NT), pins Kid story counts and
+(4,520 OT / 2,631 NT), recounts the morphology
+shards (443,254 tagged words, 31,061 tagged
+verses, 41 untagged), pins the partial-material
+counts (Gesenius, Thayer, Strong's, senses,
+Septuagint links, Easton/Smith, ISBE, JFB, Henry,
+Treasury, verse-match) against the shards, pins
+Kid story counts and
 honesty labels (232 cards; 217 printed shortened/
 cleaned openings, 15 scan-damaged, 34 simplified
 titles), and checks every traced
@@ -3947,3 +3955,36 @@ via OpenBible.info are CC BY 4.0. Full list in
     adapted), labeled, never claimed as the BSB's
     exact word. Download All 199 files, about 61 MB.
     Nothing pushed.
+
+170ce. Reference completion batch 13 v264 (Dec 25, 2026;
+    Joshua, 11:18 PM: next): Gesenius checking
+    batch 14, larger — next 360 highest-occurrence
+    unchecked checked against BDB senses, Strong's
+    definition, and lemma glosses; 333 stand checked
+    (2,035 total), 69 corrected trims (exact
+    substrings, homograph leads/tails removed), 27
+    wrong-core pulled (H7219 H8036 H632 H1090 H2268 H4435 H1177 H4479 H5144 H5176 H5402 H6347 H6820 H6872 H7652 H1524 H1541 H1603 H3324 H3500 H3734 H6692 H7668 H7974 H359 H703 H1251);
+    3,587 remain unchecked, labeled; next H2334.
+    5,622 extracts stand in all. Partials audit:
+    version line current (was v261), Guide coverage
+    about 80 in 100, README Verify manifest 199
+    files with morphology/partial pins named,
+    Gesenius h2/h3 shard headers brought current,
+    Henry excerpts-or-full-sections wording,
+    ATTRIBUTION 2 Cor 13:14 fold named, Septuagint
+    tappable claim qualified. Ribbon polish: Acts
+    19:41 named untagged (41 untagged = 24
+    bracketed Mark 16:9-20 + John 7:53-8:11, 16
+    blank-BSB verses, Acts 19:41 — the Strong's
+    list tags it, the ribbon copy does not, both
+    say so); Greek G9xxx cards show parsing in
+    place instead of a false no-verses landing;
+    aria-current follows prefix/suffix taps;
+    loading/error announced; NT intro names
+    sideways scroll; English card lines read
+    left to right inside the RTL ribbon; Easy
+    card width scales; possessive decode names
+    singular/plural possessor; prompt wording
+    true for diggable cards; failed shard load
+    retries on reopen. Download All 199 files,
+    about 61 MB.
