@@ -7928,6 +7928,87 @@ via OpenBible.info are CC BY 4.0. Full list in
     Download All unchanged, 217 files, about
     92 MB. Cache v402.
 
+225fk. Import crash recovery v403
+    - An import that died after
+      entering the running phase
+      left an unended window and
+      possibly partially replaced
+      data: later imports,
+      exports, and saves waited
+      indefinitely (Copilot
+      audit).
+    - The whole pre-import
+      radar.* snapshot is now
+      persisted in IndexedDB and
+      read back before any import
+      write. If the snapshot
+      cannot be kept, the import
+      stops before touching data,
+      with the backup still
+      chosen for a retry.
+    - On reopen, reconciliation
+      restores the snapshot,
+      ends the dead window, and
+      only then restores
+      ordinary recovery rows, so
+      a save that waited out the
+      import lands on the
+      consistent state. Export,
+      a later import, and an
+      ordinary save each trigger
+      the same recovery first.
+    - With Web Locks, holding
+      the recovery lock proves
+      the running import is gone,
+      so recovery is immediate.
+      Without them, a running
+      heartbeat over thirty
+      seconds old is recovered,
+      and the ended window fences
+      a resumed importer before
+      its next write, rollback
+      included.
+    - A damaged or unrestorable
+      snapshot is preserved,
+      held raw for diagnosis, and
+      fails closed: the window
+      keeps blocking instead of
+      a guessed restore. A
+      rollback that cannot finish
+      keeps its snapshot and
+      unended window for reopen
+      recovery.
+    - Honest limit: a pre-v403
+      running import has no
+      snapshot and still blocks;
+      reload that tab. Clearing
+      site data can still erase
+      recovery; exported .json
+      remains the only guaranteed
+      copy.
+    - Test cases: crash before
+      writes, after removes,
+      after some writes with an
+      imported-only key, and
+      after all writes before
+      completion, each reopening
+      to the pre-import state
+      with export standing and
+      the resumed importer
+      fenced; lock-proven
+      immediate recovery; fresh
+      running import untouched;
+      refused snapshot stops
+      import; damaged snapshot
+      fails closed; waiting save,
+      later import, and ordinary
+      save recover first, in
+      scripts/test-recovery-conflict.mjs
+      (260 cases).
+    BSB untouched.
+    Download All unchanged, 217 files, about
+    92 MB. Cache v403.
+
 ## Design hierarchy (for builders)
 
 Moved out of the reader Guide in v377; readers
