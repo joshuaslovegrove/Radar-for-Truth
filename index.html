@@ -172,7 +172,7 @@ if(q.get('mode')==='kid')document.body.classList.add('trail-focus');}}catch(e){}
         <button id="settingsListenSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Listen</strong><span id="settingsListenStatus">Normal speed</span></button>
         <button id="settingsBackupSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Backup</strong><span id="settingsBackupStatus">Never backed up</span></button>
         <button id="settingsOfflineSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Offline</strong><span id="settingsOfflineStatus">Offline: checking…</span></button>
-        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v375 · licenses</span></button>
+        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v376 · licenses</span></button>
         <button id="howtoBtn" class="settings-seed-pill settings-guide-seed" type="button"
           data-guide-context="settings" aria-haspopup="dialog"
           aria-expanded="false" aria-controls="seedPopup"
@@ -305,7 +305,7 @@ What happened, or what I wish for:</textarea>
       </div>
       <div id="settingsSourcesBody" class="settings-popup-body hidden">
         <p class="study-popup-intro">Where every word and source comes from.</p>
-        <p class="aa-version">Radar for Truth — v375</p>
+        <p class="aa-version">Radar for Truth — v376</p>
         <div class="study-popup-choices">
           <button id="bsbCountsChoice" class="study-popup-choice"
             type="button" aria-haspopup="dialog"
@@ -964,6 +964,15 @@ What happened, or what I wish for:</textarea>
   <section id="view-study" class="view hidden" hidden aria-hidden="true" inert>
     <div id="studyDashboard">
       <h2 id="studyHeading" tabindex="-1">Study</h2>
+      <!-- Engagement v332: one calm Quiet Read pill
+           atop Study. Radar selection, exact BSB;
+           no streak, no guilt if skipped. -->
+      <div class="quiet-read-entry">
+        <button id="quietReadBtn" class="btn primary quiet-read-entry-btn" type="button"
+          aria-haspopup="dialog" aria-controls="seedPopup"
+          aria-label="3-Minute Quiet Read — observe, understand, apply">3-Minute Quiet Read</button>
+        <p class="note quiet-read-entry-note">Radar selection · exact BSB · read, dig one word, reflect</p>
+      </div>
       <details class="honesty-fold about-view-fold">
         <summary>ⓘ About this view</summary>
         <p class="note"><strong>Scripture:</strong> every verse
@@ -978,15 +987,6 @@ What happened, or what I wish for:</textarea>
         <p class="note"><strong>More:</strong> each pill opens
           its own choices; the Guide explains the whole road.</p>
       </details>
-      <!-- Engagement v332: one calm Quiet Read pill
-           atop Study. Radar selection, exact BSB;
-           no streak, no guilt if skipped. -->
-      <div class="quiet-read-entry">
-        <button id="quietReadBtn" class="btn primary quiet-read-entry-btn" type="button"
-          aria-haspopup="dialog" aria-controls="seedPopup"
-          aria-label="3-Minute Quiet Read — observe, understand, apply">3-Minute Quiet Read</button>
-        <p class="note quiet-read-entry-note">Radar selection · exact BSB · read, dig one word, reflect</p>
-      </div>
       <!-- Next step v138: one clear card atop Study —
            Continue Reading when a plan is truly
            started, else Continue / saved return /
@@ -1276,17 +1276,6 @@ What happened, or what I wish for:</textarea>
   <section id="view-search" class="view hidden" hidden aria-hidden="true" inert>
     <div class="search-hero">
       <h2>Search</h2>
-      <details class="honesty-fold about-view-fold">
-        <summary>ⓘ About this view</summary>
-        <p class="note"><strong>Scripture:</strong> results quote
-          exact BSB verses; tap one to read it in place.</p>
-        <p class="note"><strong>Ways in:</strong> a word, a
-          phrase, a reference like John 3:16, or a Strong's
-          number like H2617.</p>
-        <p class="note"><strong>Quiet labels:</strong> a small
-          ◐ line marks Radar selection or background beside a
-          verse — the verse itself stays exact.</p>
-      </details>
       <label class="sr-only" for="searchInput">Search the whole Bible</label>
       <div class="search-row search-main-row">
         <input id="searchInput" type="search" autocomplete="off"
@@ -1301,6 +1290,17 @@ What happened, or what I wish for:</textarea>
         <button class="pill search-example" type="button" data-q="H2617"
           aria-label="H2617 · word study">H2617</button>
       </div>
+      <details class="honesty-fold about-view-fold">
+        <summary>ⓘ About this view</summary>
+        <p class="note"><strong>Scripture:</strong> results quote
+          exact BSB verses; tap one to read it in place.</p>
+        <p class="note"><strong>Ways in:</strong> a word, a
+          phrase, a reference like John 3:16, or a Strong's
+          number like H2617.</p>
+        <p class="note"><strong>Quiet labels:</strong> a small
+          ◐ line marks Radar selection or background beside a
+          verse — the verse itself stays exact.</p>
+      </details>
       <!-- Hinge words on Search v140 (Joshua, Dec 25
            2026, 3:19 AM): examples teach how to search,
            hinge words teach what is worth searching.
@@ -1643,6 +1643,8 @@ What happened, or what I wish for:</textarea>
           <p><strong>Progressive disclosure:</strong> the essential thing stands first. Deeper detail waits behind a pill, a fold, <strong>More ways to dig</strong>, or <strong>Advanced</strong> — and complex secondary content opens as a bottom sheet on a phone, centered on a wide screen. Close returns exact.</p>
           <p><strong>Visual weight:</strong> Scripture and the plain meaning stand heaviest, with room to breathe. Labels, notes, and quieter buttons stand lighter. Reading screens stay airy; tool screens stay tighter.</p>
           <p><strong>Hierarchy stack:</strong> when order feels weak, Radar checks in this order — <strong>Size → Contrast / Color → Spacing → Position → Weight / Typography → Grouping → Elevation → Motion</strong>. Most fixes live in the first three or four; motion comes last and never carries the order alone.</p>
+          <p><strong>Quick diagnostic:</strong> on every screen Radar asks — What is the single most important thing here? Does the eye land there within 1–2 seconds? Are secondary elements clearly quieter? Is there enough breathing room between groups? Are primary actions easy to reach with the thumb? Does the screen feel calm, not competitive?</p>
+          <p><strong>Screen answers:</strong> Read — Scripture and Listen. Search — the search box. Study — 3-Minute Quiet Read. Journal — today's note and Save. Guide — mission and principles. Settings — four calm controls. Word dive — the word, Plain sense, Root, then Save.</p>
           <p>Less clutter. Scripture and source words stay whole.</p>
           <p><strong>◐ Quiet labels — said once, clearly:</strong> a small ◐ line marks Radar's own words or source background, never Scripture; quoted verses are exact BSB. After that the tiny label carries it, so the full sentence does not repeat on every card. <strong>ⓘ About this view</strong> gathers each screen's explanations behind one pill.</p></section>
         <section class="guide-chunk"><h4>2 · Listen &amp; Search</h4>

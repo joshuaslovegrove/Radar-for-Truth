@@ -1,3 +1,4 @@
+/* Diagnostic questions v376 (Joshua Dec 26, 2026 8:20 PM): every screen audited against six questions — single most important thing, eye lands in 1-2 seconds, secondary quieter, breathing room, thumb reach, calm not competitive. Search box and Study Quiet Read now stand before About this view so the eye lands on the work first; Guide Pills and Points names the questions and each screen answer. BSB untouched. Cache v376. */
 /* Hierarchy stack v375 (Joshua Dec 26, 2026 8:20 PM): Guide Pills and Points now audits hierarchy in order of strength — Size, Contrast / Color, Spacing, Position, Weight / Typography, Grouping, Elevation, Motion — with the Guide lines reordered to match and the stack named plainly: when order feels weak, check in that order, most fixes live in the first three or four, and motion comes last and never carries the order alone. No visual change beyond Guide order; BSB untouched. Cache v375. */
 /* Motion & focus v374 (Joshua Dec 26 2026 8:19 PM): motion only guides attention — deep-dive panel, seed sheets, drawers, page turns, and chrome settle on one short ease, with no bounce or attention-grabbing loops; welcome and verse pulses soften to a brief cue. Keyboard focus keeps one clear ring, pressed words and controls answer immediately, and selected states still read by shape and underline. Reduced-motion preference rests CSS and JS animation and smooth scrolling, including keyboard-focus scrolling, while hierarchy still works without movement. Guide Pills and Points names it. BSB untouched. Cache v374. */
 /* Visual weight & density v373 (Joshua Dec 26 2026 8:18 PM): not every element competes equally — primary content feels heavier (Scripture and Plain sense full ink, medium weight naming the meaning, more air around them), supporting UI feels lighter (secondary actions, labels, and disclaimers tertiary, regular, quieter borders, transparent ground), and density varies by job: long reading screens run airier (verse rhythm one grid rung up, chapter head breathing room) while tool and action screens run tighter (Search, Study, and Journal cards one rung closer, list rows compact), targets never below their floors. Easy reading keeps larger room in both densities, print keeps its measure. Guide Pills and Points names it. BSB untouched. Cache v373. */
@@ -31169,7 +31170,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v375";
+const OFFLINE_CACHE = "radar-reference-completion-v376";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

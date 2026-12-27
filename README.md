@@ -6944,3 +6944,32 @@ via OpenBible.info are CC BY 4.0. Full list in
     BSB untouched.
     Download All unchanged, 217 files, about
     92 MB. Cache v375.
+
+225ej. Diagnostic questions v376
+    (Dec 26, 2026; Joshua 8:20 PM).
+    Points:
+    - Every screen audited
+      against six questions:
+      single most important
+      thing, eye lands there
+      within 1-2 seconds,
+      secondary quieter,
+      breathing room, thumb
+      reach, calm not
+      competitive.
+    - Search box now stands
+      before About this view.
+    - Study Quiet Read now
+      stands before About
+      this view.
+    - Guide names screen
+      answers: Read Scripture
+      and Listen, Search box,
+      Study Quiet Read,
+      Journal note and Save,
+      Guide mission, Settings
+      four controls, dive word
+      Plain sense Root Save.
+    BSB untouched.
+    Download All unchanged, 217 files, about
+    92 MB. Cache v376.

@@ -1,3 +1,4 @@
+/* v376 diagnostic questions: Search and Quiet Read before About; Guide names six screen checks. */
 /* v375 hierarchy stack: Guide lines in order of strength, stack named, check first three or four first. */
 /* v374 motion & focus: gentle panel/sheet motion, clear focus and pressed states, reduced motion rests movement. */
 /* v373 visual weight & density: reading airier and heavier, supporting UI lighter, tools tighter. */
@@ -803,7 +804,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v375";
+const CACHE = "radar-reference-completion-v376";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
