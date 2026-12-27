@@ -1,3 +1,4 @@
+/* Untraced quiet v357 (Joshua Dec 26, 2026 7:58 PM): untraced words keep one subtle consistent treatment everywhere they stand \u2014 faint dotted underline with Study marks on (solid = traced), calm clean page with marks off, every word still taps into the same empty-state card. The first untraced dive carries one quiet line teaching the dotted mark, then never again (rests in walks). BSB untouched. Cache v357. */
 /* Settings density v356 (Joshua Dec 26, 2026 7:56 PM): Settings groups aggressively and progressively \u2014 text size is one A\u2212 / percent / A+ control, theme one Dark toggle, deep dive one selector; Word Panel classroom and the quick switches (study marks, ? marks, journal prompts) wait in an Advanced section that starts collapsed. Listen, Backup, Offline, Sources, Guide, and Make a request keep their summary rows. BSB untouched. Cache v356. */
 /* Unify header v355 (Joshua Dec 26, 2026 7:55 PM): one chrome, not two competing modes \u2014 while a word dive stands open the top Guide / place / Settings row and the bottom tabs step back completely (fade out, inert, hidden from assistive tech) and the dive panel takes over the screen; Close brings the chrome back in the same motion the panel leaves, focus returning exact. The dive header itself stays the one quiet row from v348. BSB untouched. Cache v355. */
 /* Soften banners v354 (Joshua Dec 26, 2026 7:54 PM): the install note shows once per device \u2014 seen, dismissed, or popup closed, it and the Read Install pill retire for good and Install stands in Settings \u2192 Offline and the Guide; no seven-day rest-and-return. Dismissing the Shared passage chip (tap or Esc) is permanent on this device, early paint included; Trail-visit notes keep their own wording and never retire that way. The app feels settled, not still introducing itself. BSB untouched. Cache v354. */
@@ -26073,6 +26074,33 @@ function untracedEmptyState() {
     ul.appendChild(li);
   });
   box.appendChild(ul);
+  /* Untraced quiet v357: one quiet message the
+     first time an untraced dive opens, teaching
+     the dotted mark; after that the card and the
+     mark carry it. Rests in walks so their exact
+     steps stand alone. */
+  if (!walk) {
+    let seen = true;
+    try {
+      seen = !!localStorage.getItem(
+        "radar.untracedNoteSeen");
+    } catch (e) { seen = true; }
+    if (!seen) {
+      const note = document.createElement("p");
+      note.className = "untraced-note-once";
+      note.textContent = diveMode === "kid"
+        ? "Said once: words with faint dots under " +
+          "them are not traced yet. They still tap " +
+          "\u2014 this card is what they say."
+        : "Said once: with Study marks on, faint " +
+          "dots mean not yet traced (solid underline " +
+          "= traced). Dotted words still tap \u2014 " +
+          "this card is their consistent answer, " +
+          "and nothing is guessed to fill it.";
+      box.appendChild(note);
+      safeLocalSet("radar.untracedNoteSeen", "1", true);
+    }
+  }
   return box;
 }
 function renderPlainWord(word) {
@@ -31037,7 +31065,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v356";
+const OFFLINE_CACHE = "radar-reference-completion-v357";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

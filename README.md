@@ -778,7 +778,7 @@ Library live in the household version.
     verse save carries the Topic title, the full why note,
     and the context note where one stands, beside the @verse
     chip. The Personal Foundations intro is one sentence:
-    "Exact BSB verses with blanks\u2014type your try or tap Read
+    "Exact BSB verses with blanks—type your try or tap Read
     first to unlock the full passage." Reveal lock untouched.
     No new files; Download All manifest stays 95 files,
     about 14 MB.
@@ -2683,7 +2683,7 @@ Library live in the household version.
     No new files; Download All stays 126.
 170d. Dynamic title v187 (Dec 25, 2026; audit):
     browser tab/bookmark title follows place,
-    verse, and open dive ("John 1:3 \u2014 Radar
+    verse, and open dive ("John 1:3 — Radar
     for Truth", Strong's added in a dive).
     Social preview stays the static app card:
     one page serves every link, so previews
@@ -3078,18 +3078,18 @@ Library live in the household version.
     formless (tohu H8414), void (bohu H922), deep
     (tehom H8415), hovering (rachaph H7363) and
     Genesis 2:7 breathed (naphach H5301) were untraced
-    in Genesis \u2014 hand entries added, tohu va-vohu
+    in Genesis — hand entries added, tohu va-vohu
     pair named, deep-sleep and breathed-his-last
     different-word notes honest; ruach Plain sense
     holds breath/wind/Spirit together. Adam/adamah
     wordplay named on man and ground, derivation
-    debated. Exodus 3:14 I AM was untraced \u2014 Ehyeh
+    debated. Exodus 3:14 I AM was untraced — Ehyeh
     hand entry (OT exact-form AM, Exodus 3:14 only)
     names the imperfect I am / I will be debate.
     John 1:1 theos Plain sense names word order and
     the missing article. Cain, Noah, and Moses name
     glosses outside Genesis no longer present folk
-    etymology as standard \u2014 text sound-tie named,
+    etymology as standard — text sound-tie named,
     derivation debated. No new files; Download All
     stays 126.
 170an. Exact BSB pinned v223 (Dec 25, 2026; Joshua
@@ -6345,3 +6345,24 @@ via OpenBible.info are CC BY 4.0. Full list in
       rows. Download All unchanged,
       217 files, about 92 MB.
     Cache v356.
+
+225dq. Untraced quiet v357
+    (Dec 26, 2026; Joshua 7:58 PM).
+    Points:
+    - Untraced words keep one subtle,
+      consistent treatment wherever
+      they stand: faint dotted
+      underline with Study marks on
+      (solid = traced), calm clean
+      page with marks off, and every
+      word still taps into the same
+      empty-state card — no root
+      card yet, not a dead end,
+      nothing guessed.
+    - The first untraced dive carries
+      one quiet line teaching the
+      dotted mark, then never again;
+      it rests in walks. Guide's Not
+      yet traced answer names it.
+    Download All unchanged, 217 files, about
+    92 MB. Cache v357.

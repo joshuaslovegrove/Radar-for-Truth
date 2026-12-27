@@ -443,6 +443,12 @@ html[data-study-marks="off"] #marksLegend .plain-example{
 .untraced-empty-points{margin:0; padding-left:1.25em; line-height:1.55}
 .untraced-empty-points li{margin:2px 0}
 html[data-easy="on"] .untraced-empty{padding:14px 18px}
+/* Untraced quiet v357: the first-dive line inside
+   the empty-state card — small, calm, once. */
+.untraced-note-once{
+  margin:8px 0 0; font-size:.85em; line-height:1.5;
+  color:var(--muted, inherit);
+}
 html[data-easy="on"] .untraced-empty-points{line-height:1.65}
 textarea{
   width:100%; font:inherit; font-size:1em; padding:12px;

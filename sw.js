@@ -1,4 +1,4 @@
-/* v356 settings density: one text-size control, theme toggle, Advanced collapsed. */
+/* v357 untraced quiet: dotted mark taught once, consistent empty state. */
 /* v355 unify header: dive open steps top chrome and tabs back, panel takes over. */
 /* v354 soften banners: install note once per device, shared-passage dismiss permanent. */
 /* v350 typography polish: tighter line-height, consistent verse spacing, softer highlight. */
@@ -790,7 +790,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v356";
+const CACHE = "radar-reference-completion-v357";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
