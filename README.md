@@ -10247,6 +10247,17 @@ via OpenBible.info are CC BY 4.0. Full list in
     Download All 416 files, about 107 MB.
     Cache v457.
 
+225hn. Ebook public-domain rule v458
+    (Joshua Dec 27 2026, 6:46 PM: ebook
+    requests must be public domain or
+    cannot be added). The shelf rule stands
+    in the Ebooks section and popup, in
+    Settings Make a request, and in the
+    Guide request answer: a requested book
+    must be public domain, or it cannot be
+    added; rights are checked before
+    anything is shelved. Cache v458.
+
 ## Design hierarchy (for builders)
 
 Moved out of the reader Guide in v377; readers

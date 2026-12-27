@@ -3951,7 +3951,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 457;
+const RADAR_BUILD = 458;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -12683,7 +12683,7 @@ function renderEbooks(page) {
     ? "Teacher: this is a story, not Scripture. Bunyan wrote it as a dream-allegory — every place and person stands for something in the Christian walk. Only key words and Bunyan's own Scripture references tap; the rest is plain reading. Tap a reference to check the story against the Bible itself."
     : diveMode === "expand"
     ? "An allegory — a story that teaches, not Scripture itself. Key words and Bunyan's Scripture references tap; everything else reads plain."
-    : "Allegory, not Scripture. Public-domain text, source named below. Key words and bracketed references are the only tappable text.";
+    : "Allegory, not Scripture. Public-domain text, source named below. Key words and bracketed references are the only tappable text. Shelf rule: a requested book must be public domain, or it cannot be added.";
   wrap.appendChild(teach);
   const out = document.createElement("div");
   out.className = "ebook-out";
@@ -13021,7 +13021,7 @@ function buildStudyPopupBody(seed) {
   if (seed === "ebooks") {
     intro.textContent = kid
       ? "A grown-up story shelf — it rests in Kid mode."
-      : "Stories that teach, beside Scripture — never Scripture itself.";
+      : "Stories that teach, beside Scripture — never Scripture itself. Shelf rule: a requested book must be public domain, or it cannot be added.";
     const shelf = studyPopupGroup(body, "On the shelf");
     shelf.appendChild(studyPopupChoice(
       "The Pilgrim's Progress — John Bunyan (1678)",
@@ -39435,7 +39435,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v457";
+const OFFLINE_CACHE = "radar-reference-completion-v458";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
