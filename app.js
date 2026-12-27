@@ -1,4 +1,13 @@
-/* Reading tier choice v436 (Joshua Dec 27 2026
+/* Simplify v437 (Joshua Dec 27 2026 1:24 PM
+   "Try to simplify everything then do a
+   integrity check"): verse-pill Copy verse /
+   Copy with roots / Copy Link / Share rest
+   behind one Copy / Share pill; Compare tiers
+   intro, Word-by-word note, reading-tier note,
+   and the two Reader labels shortened. Nothing
+   removed, Scripture and labels untouched.
+   Cache v437. */
+/* Reading tier choice v437 (Joshua Dec 27 2026
    1:14 PM: "Can you add the choice button in
    between Prev Next"): a BSB \u25be button stands
    between Prev and Next; one tap opens the
@@ -11,7 +20,7 @@
    BSB, said plainly in the banner. Kid mode
    rests the button whole and reads finished
    BSB only. Remembered under radar.readingTier.
-   Cache v436. */
+   Cache v437. */
 /* Drawer scroll v435 (Joshua Dec 27 2026
    1:00 PM, screenshot Joshua 24:2 Reference:
    "It won't let me scroll in it"): the
@@ -3850,7 +3859,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 436;
+const RADAR_BUILD = 437;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -9691,7 +9700,7 @@ let readersView = store.get("readersView", false) === true; /* v38: off on first
    radar.readerMode; depth mode untouched. */
 let readerMode = store.get("readerMode", false) === true;
 function readerModeOn() { return readerMode && !walk; }
-/* Reading tier choice v436: which tier reads the
+/* Reading tier choice v437: which tier reads the
    chapter. BSB default; Kid and guided walks
    always read finished BSB. */
 const READING_TIERS = {
@@ -10435,7 +10444,7 @@ if (els.readerModeToggle) {
     readerMode = !readerMode; applyReaderMode();
   });
 }
-/* Reading tier choice v436: paint + chooser. */
+/* Reading tier choice v437: paint + chooser. */
 function paintReadingTierBtn() {
   const btn = els.readingTierBtn;
   if (!btn) return;
@@ -10605,7 +10614,7 @@ function setDiveMode(mode, opts) {
   if (diveMode === mode) { applyDiveMode(); return; }
   diveMode = mode;
   applyDiveMode();
-  /* Reading tier v436: Kid reads BSB only, so a
+  /* Reading tier v437: Kid reads BSB only, so a
      mode switch re-reads the chapter in the
      tier that now stands. */
   if (readingTier !== "standard") renderChapter();
@@ -15667,7 +15676,7 @@ function untaggedPassageHere() {
   }
   return "";
 }
-/* Reading tier chapter v436: banner names the
+/* Reading tier chapter v437: banner names the
    tier (early draft where true); verses render
    exact, verse numbers still open their pill
    (Compare tiers, Copy BSB verse); words do not
@@ -15895,7 +15904,7 @@ function renderChapter() {
     return;
   }
   const texts = data.chapters[chapter - 1] || [];
-  /* Reading tier v436: a chosen tier reads the
+  /* Reading tier v437: a chosen tier reads the
      chapter exact as published, labeled. */
   if (effectiveReadingTier() !== "standard") {
     renderTierChapter(effectiveReadingTier(), meta,
@@ -18649,7 +18658,7 @@ function tierTextAt(tier, b, c, v) {
   const t = d.chapters[c - 1][v - 1];
   return typeof t === "string" ? t : null;
 }
-/* Reading tier v436: whole-chapter texts for the
+/* Reading tier v437: whole-chapter texts for the
    chosen tier, or null while its shard loads. */
 function tierChapterTexts(tier, b, c) {
   const storeObj = tier === "literal"
@@ -18919,17 +18928,15 @@ function openCompareTiers(pill, b, c, v, ref, btn) {
   box.className = "compare-tiers";
   const intro = document.createElement("p");
   intro.className = "note";
-  intro.textContent = "The Berean tiers plus the " +
-    "Majority companion, each its own text, labeled. " +
-    "Tier 3 Standard (BSB) is the anchor and " +
-    "never changes. Literal and Annotated are " +
-    "Berean early drafts — study layers beside " +
-    "the BSB, never blended into its words." +
+  /* Simplify v437: one short line; labels on
+     each tier card carry the rest. */
+  intro.textContent = "Each tier its own text, " +
+    "labeled. BSB is the anchor; Literal and " +
+    "Annotated are early drafts." +
     (diveMode === "heavy" ? ""
-      : " Annotated opens on tap, not by default.") +
-    " In Literal and Majority, bold underlined " +
-    "words differ from the BSB. Verse key: " +
-    canonicalId(b, c, v) + ".";
+      : " Annotated opens on tap.") +
+    " Bold underlined words differ from the BSB. " +
+    canonicalId(b, c, v);
   box.appendChild(intro);
   const row = document.createElement("div");
   row.className = "tier-pill-row";
@@ -19428,7 +19435,10 @@ function openVersePill(v, numEl) {
       bookIdx === b && chapter === c) ? untaggedPassageHere() : "";
     note.textContent = untagged
       ? "Tracing note: " + untagged + " carries no root tags in the app's data, so words below may stand untraced. Nothing is guessed."
-      : "English order, as the BSB prints it. For the original Hebrew/Greek order with each word's grammar, open a word dive in Reference and tap \u201cOriginal order \u00b7 morphology.\u201d Each traced word below names the original word it maps to and why.";
+      : "English order, as the BSB prints it. " +
+        "Original order and grammar: word dive " +
+        "in Reference, \u201cOriginal order " +
+        "\u00b7 morphology.\u201d";
     box.appendChild(note);
     const text = verseTextAt(b, c, v) || "";
     const list = document.createElement("div");
@@ -19524,7 +19534,31 @@ function openVersePill(v, numEl) {
     " — hide words and tap blanks to peek", btn => {
     openRecall([b, c, v], btn);
   });
-  mk(effectiveReadingTier() === "standard"
+  /* Simplify v437 (Joshua Dec 27 2026 1:24 PM
+     "simplify everything"): Copy verse, Copy
+     with roots, Copy Link, and Share rest
+     behind one Copy / Share pill — one choice
+     at a time, nothing removed. */
+  const copyGroup = [];
+  const copyToggle = mk("Copy / Share \u25be",
+    "Copy or share " + ref, btn => {
+      const open = copyGroup.some(
+        x => !x.classList.contains("hidden"));
+      copyGroup.forEach(x =>
+        x.classList.toggle("hidden", open));
+      btn.setAttribute("aria-expanded",
+        open ? "false" : "true");
+      btn.textContent = open
+        ? "Copy / Share \u25be" : "Copy / Share \u25b4";
+    });
+  copyToggle.setAttribute("aria-expanded", "false");
+  const mkCopy = (text, aria, onTap) => {
+    const btn = mk(text, aria, onTap);
+    btn.classList.add("hidden");
+    copyGroup.push(btn);
+    return btn;
+  };
+  mkCopy(effectiveReadingTier() === "standard"
       ? "Copy verse" : "Copy BSB verse",
     "Copy " + ref + " (BSB) with citation", btn => {
     const text = verseTextAt(b, c, v);
@@ -19542,7 +19576,7 @@ function openVersePill(v, numEl) {
       }, 1800);
     });
   });
-  mk("Copy with roots", "Copy " + ref +
+  mkCopy("Copy with roots", "Copy " + ref +
     " with traced word roots", btn => {
     const text = verseTextAt(b, c, v);
     if (text === null) { btn.textContent = "Copy failed"; return; }
@@ -19569,7 +19603,7 @@ function openVersePill(v, numEl) {
       }, 1800);
     });
   });
-  mk("Copy Link", "Copy link to " + ref, btn => {
+  mkCopy("Copy Link", "Copy link to " + ref, btn => {
     copyTextToClipboard(deepLinkUrl(b, c, v, "")).then(ok => {
       btn.textContent = ok ? "Link copied ✓" : "Copy failed";
       setTimeout(() => {
@@ -19577,7 +19611,7 @@ function openVersePill(v, numEl) {
       }, 1800);
     });
   });
-  mk("Share", "Share " + ref, btn => {
+  mkCopy("Share", "Share " + ref, btn => {
     const text = verseTextAt(b, c, v);
     if (text === null) {
       btn.textContent = "Share failed";
@@ -38246,7 +38280,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v436";
+const OFFLINE_CACHE = "radar-reference-completion-v437";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

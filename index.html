@@ -154,11 +154,11 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         <button id="studyMarksToggle" class="settings-switch" type="button" role="switch" aria-checked="false" aria-labelledby="studyMarksToggleLabel" ><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span><span class="switch-word">Off</span></button>
       </div>
       <div class="settings-switch-row">
-        <span class="settings-switch-label" id="readerModeToggleLabel">Reader Mode — Plain sense only</span>
+        <span class="settings-switch-label" id="readerModeToggleLabel">Reader Mode — plain sense</span>
         <button id="readerModeToggle" class="settings-switch" type="button" role="switch" aria-checked="false" aria-labelledby="readerModeToggleLabel" ><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span><span class="switch-word">Off</span></button>
       </div>
       <div class="settings-switch-row">
-        <span class="settings-switch-label" id="readersViewToggleLabel">Reader's view — no verse numbers or headings</span>
+        <span class="settings-switch-label" id="readersViewToggleLabel">Reader's view — clean page</span>
         <button id="readersViewToggle" class="settings-switch" type="button" role="switch" aria-checked="false" aria-labelledby="readersViewToggleLabel" ><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span><span class="switch-word">Off</span></button>
       </div>
       <div class="settings-switch-row">
@@ -180,7 +180,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         <button id="settingsListenSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Listen</strong><span id="settingsListenStatus">Normal speed</span></button>
         <button id="settingsBackupSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Backup</strong><span id="settingsBackupStatus">Never backed up</span></button>
         <button id="settingsOfflineSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Offline</strong><span id="settingsOfflineStatus">Offline: checking…</span></button>
-        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v436 · licenses</span></button>
+        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v437 · licenses</span></button>
         <button id="howtoBtn" class="settings-seed-pill settings-guide-seed" type="button"
           data-guide-context="settings" aria-haspopup="dialog"
           aria-expanded="false" aria-controls="seedPopup"
@@ -313,7 +313,7 @@ What happened, or what I wish for:</textarea>
       </div>
       <div id="settingsSourcesBody" class="settings-popup-body hidden">
         <p class="study-popup-intro">Where every word and source comes from.</p>
-        <p class="aa-version">Radar for Truth — v436</p>
+        <p class="aa-version">Radar for Truth — v437</p>
         <div class="study-popup-choices">
           <button id="bsbCountsChoice" class="study-popup-choice"
             type="button" aria-haspopup="dialog"
@@ -798,7 +798,7 @@ What happened, or what I wish for:</textarea>
            chapter (Easy only) stands after Next. -->
       <div class="chapter-nav" id="chapterNav">
         <button id="prevChapter" class="btn secondary-action" type="button">← Prev</button>
-        <!-- Reading tier choice v436 (Joshua Dec 27 2026
+        <!-- Reading tier choice v437 (Joshua Dec 27 2026
              1:14 PM: "Can you add the choice button in
              between Prev Next"): the chapter reader can
              read Tier 3 BSB (default), Tier 2 Literal,
@@ -825,7 +825,7 @@ What happened, or what I wish for:</textarea>
       </div>
       <div id="readingTierPanel" class="reading-tier-panel hidden" role="group"
         aria-label="Choose the reading tier">
-        <p class="note">Read this chapter in — one choice at a time. BSB is the anchor; Literal and Annotated are early drafts, labeled where they stand.</p>
+        <p class="note">Read this chapter in — BSB is the anchor; Literal and Annotated are early drafts.</p>
         <div class="reading-tier-row">
           <button class="btn secondary-action reading-tier-choice" type="button" data-reading-tier="standard" aria-pressed="true">Tier 3 · BSB ✓</button>
           <button class="btn secondary-action reading-tier-choice" type="button" data-reading-tier="literal" aria-pressed="false">Tier 2 · Literal</button>

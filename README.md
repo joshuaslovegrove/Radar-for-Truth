@@ -9930,6 +9930,16 @@ via OpenBible.info are CC BY 4.0. Full list in
     under radar.readingTier and backup-validated.
     Cache v436.
 
+225gs. Simplify v437 (Joshua Dec 27 2026,
+    1:24 PM: "Try to simplify everything then
+    do a integrity check"): verse-pill Copy
+    verse, Copy with roots, Copy Link, and Share
+    rest behind one Copy / Share pill; Compare
+    tiers intro, Word-by-word note, reading-tier
+    note, and the two Reader labels shortened.
+    Nothing removed; Scripture, tier labels, and
+    draft honesty untouched. Cache v437.
+
 ## Design hierarchy (for builders)
 
 Moved out of the reader Guide in v377; readers
