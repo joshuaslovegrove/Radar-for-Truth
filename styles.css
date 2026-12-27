@@ -7428,3 +7428,10 @@ html[data-easy="on"] .teacher-expand-btn{min-height:64px}
 .guided-tutorial-row{display:flex;flex-wrap:wrap;gap:10px}
 .guided-tutorial-btn{min-height:52px;padding:10px 16px}
 .guided-tutorial-note{margin:8px 0 0}
+
+/* Guided Root teacher v444: teacher card inside
+   Root popup, count basis folded behind one tap. */
+.root-teacher{margin:10px auto}
+.root-teacher-line{margin:8px 0}
+.root-count-why{min-height:52px;margin:6px 0}
+@media print{.root-teacher{display:none !important}}

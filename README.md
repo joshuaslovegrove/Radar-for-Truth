@@ -10015,6 +10015,22 @@ via OpenBible.info are CC BY 4.0. Full list in
     Skippable, resumable at the kept step,
     never gates Scripture. State backup-carried
     and validated. Cache v443.
+225gz. Teacher architecture v444 (Joshua Dec 27
+    2026, 4:22 PM screenshots, "These need a
+    teacher"): Guided Root & Lexicon popup opens
+    with a teacher card reading it in order in
+    layman words — badges, count, Senses,
+    Strong's gloss — and the long count-basis
+    paragraph folds behind "Why this count?
+    Teacher explains". Teacher lines name BDB /
+    Abbott-Smith and Strong's as starting points.
+    Guided teacher card maps every Reference
+    resource and what it is for; Expand now
+    carries everything in Reference in layman's
+    terms — deep lexicons, commentary, Original
+    order morphology, Septuagint links, fuller
+    Treasury, more senses — each with a plain
+    intro. Reference raw complete. Cache v444.
 
 ## Design hierarchy (for builders)
 

@@ -1,3 +1,14 @@
+/* Teacher architecture v444 (Joshua Dec 27 2026
+   4:22-4:25 PM): everything in Reference needs
+   a teacher, and the teacher is Guided — it
+   teaches HOW to use every Reference resource
+   while showing about 10-15%; Expand is
+   everything in Reference in layman's terms at
+   about 50% (deep lexicons, commentary,
+   morphology, Septuagint links, fuller
+   Treasury now stand there with plain intros);
+   Reference is the complete raw deep dive.
+   Cache v444. */
 /* Guided teacher + Expand mode v440 (Joshua
    Dec 27 2026 3:42 PM): Guided is the teacher
    holding about 10-15% of the information and
@@ -3894,7 +3905,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 443;
+const RADAR_BUILD = 444;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -25203,7 +25214,15 @@ function applyQuietPanel(node) {
      "Root — the original Hebrew or Greek word.",
      "Branch — related verses, where the word travels.",
      "Fruit — save a note to your Journal.",
-     "Compare tiers (tap a verse number) — BSB beside Literal, differences marked."
+     "Compare tiers (tap a verse number) — BSB beside Literal, differences marked.",
+     "Teacher's map — every Reference resource, and what it is for:",
+     "Dictionaries (Easton, Smith) — who, where, and what things were. Wait in Expand.",
+     "Deep lexicons (Gesenius, Thayer, BDB) — the oldest word books. Wait in Expand, plain first.",
+     "Treasury — verses that speak to this verse. Waits in Expand.",
+     "Commentary (Jamieson-Fausset-Brown, Matthew Henry) — teachers from long ago on this verse. Waits in Expand.",
+     "Original order — the Hebrew or Greek words in their own order, grammar named. Waits in Expand.",
+     "Majority and Annotated tiers — other manuscript roads and emphasis marks. Wait in Expand.",
+     "Reference holds all of it raw and complete, whenever you are ready."
     ].forEach(t => {
       const li = document.createElement("li");
       li.textContent = t;
@@ -28309,7 +28328,8 @@ function wireMorphRibbon(ribbon, prevBtn, nextBtn, status, rtl) {
   requestAnimationFrame(paint);
 }
 function appendMorphRibbon(parent, opts) {
-  if (!refUxOn() || !opts || !opts.origin) return;
+  if ((!refUxOn() && !(diveMode === "expand" && !walk)) ||
+      !opts || !opts.origin) return;
   const ref = opts.origin;
   const meta = BOOKMETA[ref[0]];
   if (!meta) return;
@@ -29039,9 +29059,66 @@ function appendMeaningBlock(parent, opts) {
       drawer.appendChild(buildRefSourceBar(drawer));
       capRefPillChain(drawer, "sources");
     }
+    /* Guided Root teacher v444 (Joshua Dec 27,
+       2026 4:22 PM screenshots, "These need a
+       teacher"): the Root popup taught in order,
+       in layman words, before the scholar labels.
+       The long count-basis paragraph folds behind
+       one tap in Guided; Expand/Reference keep it
+       standing. Nothing removed. */
+    const guidedRoot = diveMode === "light" && !walk;
+    if (guidedRoot) {
+      const teach = document.createElement("div");
+      teach.className = "teacher-card root-teacher";
+      teach.setAttribute("role", "note");
+      teach.setAttribute("aria-label",
+        "Teacher — how to read this popup");
+      const th = document.createElement("p");
+      th.className = "teacher-head";
+      th.textContent = "Teacher — read this popup in order";
+      const tl = document.createElement("ul");
+      tl.className = "teacher-points";
+      ["This popup answers one question: what did the original word mean?",
+       "The small labels tell how sure the trace is. Uncertain means hold it loosely.",
+       "The count tells how often this English form stands in the Bible.",
+       "Senses is the dictionary list of ways the word is used. The verse picks which one fits.",
+       "Strong's is a short old gloss — a starting point, not the whole meaning.",
+       "For today, Plain sense is enough. The rest waits in Expand and Reference."
+      ].forEach(t => {
+        const li = document.createElement("li");
+        li.textContent = t; tl.appendChild(li);
+      });
+      teach.append(th, tl);
+      drawer.appendChild(teach);
+    }
     if (opts.badges) drawer.appendChild(opts.badges);
     if (opts.countLine) drawer.appendChild(opts.countLine);
-    if (opts.facts) drawer.appendChild(opts.facts);
+    if (opts.facts && guidedRoot) {
+      const whyBtn = document.createElement("button");
+      whyBtn.type = "button";
+      whyBtn.className = "btn chip root-count-why";
+      whyBtn.textContent = "Why this count? Teacher explains \u25be";
+      whyBtn.setAttribute("aria-expanded", "false");
+      opts.facts.hidden = true;
+      whyBtn.addEventListener("click", () => {
+        const open = opts.facts.hidden;
+        opts.facts.hidden = !open;
+        whyBtn.setAttribute("aria-expanded", String(open));
+        whyBtn.textContent = open
+          ? "Why this count? \u25b4"
+          : "Why this count? Teacher explains \u25be";
+      });
+      drawer.append(whyBtn, opts.facts);
+    } else if (opts.facts) drawer.appendChild(opts.facts);
+    if (guidedRoot) {
+      const sensesTeach = document.createElement("p");
+      sensesTeach.className = "note root-teacher-line";
+      sensesTeach.textContent = "Teacher: Senses below is " +
+        "the dictionary list. BDB and Abbott-Smith are " +
+        "old Bible dictionaries, named with their year " +
+        "so you know whose list it is.";
+      drawer.appendChild(sensesTeach);
+    }
     /* Concrete picture v334: Guided Root view,
        before the senses — the thing itself
        first, then the dictionary work. */
@@ -29051,7 +29128,7 @@ function appendMeaningBlock(parent, opts) {
     appendSenses(drawer, parseStrongsNumbers(opts.strongs),
       Object.assign({}, opts, { inlineSenses: true,
         /* Heavy shows the Septuagint links in-sheet */
-        hideLxx: diveMode !== "heavy" }));
+        hideLxx: diveMode === "light" }));
     /* The exact Strong's gloss stands at the Strong
        slot, muted, once — in Reference the full-entry
        pill follows it inside the heavy slot. */
@@ -29066,6 +29143,14 @@ function appendMeaningBlock(parent, opts) {
       meaning.className = "meaning muted-gloss";
       appendRichText(meaning, opts.meaning, opts.returnLabel, opts.returnAction);
       drawer.append(glossLabel, meaning);
+      if (guidedRoot) {
+        const glossTeach = document.createElement("p");
+        glossTeach.className = "note root-teacher-line";
+        glossTeach.textContent = "Teacher: that short gloss " +
+          "is Strong's starting point from the 1890s. " +
+          "Plain sense above says it in today's words.";
+        drawer.appendChild(glossTeach);
+      }
     }
     /* Easton + Smith dictionary entries for this English
        label. Guided: they stand here, after the gloss.
@@ -29082,7 +29167,18 @@ function appendMeaningBlock(parent, opts) {
       const dictHost = document.createElement("div");
       dictHost.className = "dict-host";
       appendDictionaryEntries(dictHost, opts.label, opts.forms, opts.origin, opts.kind);
-      if (diveMode === "heavy") {
+      if (diveMode === "heavy" || diveMode === "expand") {
+        if (diveMode === "expand") {
+          const lay = document.createElement("p");
+          lay.className = "note expand-layman";
+          lay.textContent = "In plain words: the deep word " +
+            "books below (Gesenius, Thayer, and kin) are " +
+            "the oldest dictionaries of the original " +
+            "words, and ISBE is an old Bible encyclopedia. " +
+            "Background, never Scripture — open only " +
+            "what you need.";
+          drawer.appendChild(lay);
+        }
         appendHeavyLexicon(drawer, opts.label,
           opts.forms, opts.strongs, opts.origin, dictHost);
       } else {
@@ -30326,7 +30422,8 @@ function appendTreasury(thread, origin, forms) {
     list.className = "ref-preview-list";
     /* Seed explainers v102 scroll cut: three see-also
        previews up front in Light, rest behind More. */
-    const tskCap = diveMode === "heavy" ? 10 : 3;
+    const tskCap = diveMode === "heavy" ? 10
+      : diveMode === "expand" ? 6 : 3;
     const addRef = r => {
       const item = refPreviewItem([r[0], r[1], r[2]], forms);
       if (r[3] && r[3] > r[2]) {
@@ -31219,10 +31316,19 @@ function commentaryLookup(data, origin) {
   return best || first;
 }
 function appendCommentary(thread, origin) {
-  if (diveMode !== "heavy" || !origin) return;
+  if ((diveMode !== "heavy" && diveMode !== "expand") ||
+      !origin) return;
   const slot = document.createElement("div");
   slot.className = "commentary-slot";
   thread.appendChild(slot);
+  if (diveMode === "expand") {
+    const lay = document.createElement("p");
+    lay.className = "note expand-layman";
+    lay.textContent = "In plain words: commentary is " +
+      "teachers from long ago explaining this verse. " +
+      "Helpful background, never Scripture itself.";
+    slot.appendChild(lay);
+  }
   const gi = JFB_GROUPS.findIndex(g => origin[0] >= g[0] && origin[0] <= g[1]);
   const hi = HENRY_GROUPS.findIndex(g => origin[0] >= g[0] && origin[0] <= g[1]);
   const sources = [
@@ -31933,7 +32039,8 @@ function appendSenses(parent, numbers, opts) {
       /* Seed explainers v102 scroll cut: Light shows
          the first senses, the rest behind More;
          Heavy stands complete. */
-      const senseCap = diveMode === "heavy" ? bullets.length : 5;
+      const senseCap = diveMode === "heavy" ? bullets.length
+        : diveMode === "expand" ? 8 : 5;
       bullets.slice(0, senseCap).forEach(addBullet);
       body.appendChild(list);
       if (bullets.length > senseCap) {
@@ -38560,7 +38667,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v443";
+const OFFLINE_CACHE = "radar-reference-completion-v444";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

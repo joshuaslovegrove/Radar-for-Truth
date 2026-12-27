@@ -1,4 +1,4 @@
-/* v443 Guided new-here tutorial + morphology tap stays (step walk skippable/resumable, never gates Scripture; Download All 415 files, about 107 MB; build announcement 443). */
+/* v444 Guided Root teacher (Root popup taught in order, count basis folded; Download All 415 files, about 107 MB; build announcement 444). */
 /* v439 Meta audit fact-check (not-BSB export labels; import after-counts; mode-switch pill close; spoken diff marks; Download All 415 files, about 107 MB; build announcement 439). */
 /* v437 simplify (Copy/Share grouped in verse pill; shorter intros and Reader labels; Download All 415 files, about 107 MB; build announcement 437). */
 /* v437 reading tier choice (BSB/Literal/Majority/Annotated button between Prev and Next; chapter reads the chosen tier labeled; Kid rests it; Download All 415 files, about 107 MB; build announcement 437). */
@@ -844,7 +844,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v443";
+const CACHE = "radar-reference-completion-v444";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
@@ -890,7 +890,7 @@ self.addEventListener("activate", e => {
          claim() already fired. */
       try {
         client.postMessage({ type: "radar-build-active",
-          build: 443 });
+          build: 444 });
       } catch (e) { /* tab already gone */ }
     })).catch(() => {}));
 });
