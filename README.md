@@ -9622,6 +9622,41 @@ via OpenBible.info are CC BY 4.0. Full list in
     unchanged, 217 files,
     about 92 MB. Cache v426.
 
+225gi. Gemini verify audit
+    fixes v427 (Joshua Dec 27,
+    2026 2:33 AM): all four
+    findings verified in
+    source. Verify checks
+    that could false-pass now
+    slice the exact function:
+    curly-apostrophe regexes
+    inside highlightMatch and
+    markFormInPreview, deep-
+    link sync inside
+    jumpToPinnedWord and
+    renderTrail, and bare
+    Date.now() entry ids
+    blocked in any spacing.
+    Verify now executes
+    scripts/test-recovery-
+    conflict.mjs and
+    scripts/audit.js and
+    counts their passes
+    instead of trusting a
+    README case count.
+    Offline manifest parsing
+    slices to the next
+    function, the absence
+    scan catches quoted
+    apostrophe and hyphenated
+    words, and file reads are
+    root-joined so verify
+    runs from any folder.
+    Reader code unchanged.
+    BSB untouched. Download
+    All unchanged, 217 files,
+    about 92 MB. Cache v427.
+
 ## Design hierarchy (for builders)
 
 Moved out of the reader Guide in v377; readers

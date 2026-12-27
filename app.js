@@ -1,3 +1,19 @@
+/* Gemini verify audit fixes v427 (Joshua
+   Dec 27 2026 2:33 AM): verify.mjs checks
+   can no longer false-pass — curly-
+   apostrophe regexes are asserted inside
+   highlightMatch and markFormInPreview,
+   deep-link sync inside jumpToPinnedWord
+   and renderTrail, bare Date.now() ids
+   blocked in any spacing, and verify now
+   executes the recovery test suite and
+   scripts/audit.js instead of trusting a
+   README case count. Offline manifest
+   parsing slices to the next function,
+   absence scan catches apostrophe and
+   hyphenated quoted words, file reads are
+   root-joined. Reader code unchanged.
+   BSB untouched. Cache v427. */
 /* Gemini chunk-2 audit fixes v426 (Joshua
    Dec 27 2026 2:22 AM): five findings
    verified in source. The compound
@@ -3680,7 +3696,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 426;
+const RADAR_BUILD = 427;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -36792,7 +36808,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v426";
+const OFFLINE_CACHE = "radar-reference-completion-v427";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
