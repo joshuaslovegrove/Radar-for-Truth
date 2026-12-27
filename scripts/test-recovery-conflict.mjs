@@ -4,7 +4,8 @@
    preserve-recovery removal case, 10:16 PM;
    v388 atomic per-key stamp case, 10:20 PM;
    v389 same-key fail-closed case, 10:24 PM;
-   v390 atomic commit case, 10:27 PM).
+   v390 atomic commit case, 10:27 PM;
+   v391 fence older tabs case, 10:33 PM).
    Extracts compareWriteStamps and recoveryDecision
    from app.js itself, then simulates two tabs
    sharing one localStorage, one write-stamp map,
@@ -30,10 +31,14 @@ function extract(name) {
   }
   throw new Error("unbalanced " + name);
 }
-const { compareWriteStamps, recoveryDecision } = new Function(
+const { compareWriteStamps, recoveryDecision,
+  buildFenceDecision, unfencedTabDecision } = new Function(
   extract("compareWriteStamps") + "\n" +
-  extract("recoveryDecision") +
-  "\nreturn { compareWriteStamps, recoveryDecision };")();
+  extract("recoveryDecision") + "\n" +
+  extract("buildFenceDecision") + "\n" +
+  extract("unfencedTabDecision") +
+  "\nreturn { compareWriteStamps, recoveryDecision," +
+  " buildFenceDecision, unfencedTabDecision };")();
 
 let failures = 0;
 function expect(label, got, want) {
@@ -225,6 +230,10 @@ const KEY = "radar.journal";
     "const recoveryKeysKnown = new Set();\n" +
     "const WRITE_STAMPS_KEY = \"radar.writeStamps\";\n" +
     "const WRITE_STAMP_PREFIX = \"radar-write-stamp:\";\n" +
+    "const BUILD_FENCE_KEY = \"radar-build-fence\";\n" +
+    "const BUILD_TAB_PREFIX = \"radar-build-tab:\";\n" +
+    "let fencedByNewerBuild = 0;\n" +
+    "function showBuildFenceWarning() {}\n" +
     "const writeTabId = \"tabB\";\n" +
     "let writeSeq = 0;\n" +
     "function recoveryPut(key, value, stamp) {\n" +
@@ -332,6 +341,10 @@ const KEY = "radar.journal";
     "const recoveryKeysKnown = new Set();\n" +
     "const WRITE_STAMPS_KEY = \"radar.writeStamps\";\n" +
     "const WRITE_STAMP_PREFIX = \"radar-write-stamp:\";\n" +
+    "const BUILD_FENCE_KEY = \"radar-build-fence\";\n" +
+    "const BUILD_TAB_PREFIX = \"radar-build-tab:\";\n" +
+    "let fencedByNewerBuild = 0;\n" +
+    "function showBuildFenceWarning() {}\n" +
     "const writeTabId = \"tabA\";\n" +
     "let writeSeq = 0;\n" +
     "function recoveryPut(key, value, stamp) {\n" +
@@ -486,6 +499,10 @@ const KEY = "radar.journal";
   const makeTab = id => new Function("localStorage",
     "const WRITE_STAMPS_KEY = \"radar.writeStamps\";\n" +
     "const WRITE_STAMP_PREFIX = \"radar-write-stamp:\";\n" +
+    "const BUILD_FENCE_KEY = \"radar-build-fence\";\n" +
+    "const BUILD_TAB_PREFIX = \"radar-build-tab:\";\n" +
+    "let fencedByNewerBuild = 0;\n" +
+    "function showBuildFenceWarning() {}\n" +
     "const writeTabId = \"" + id + "\";\n" +
     extract("compareWriteStamps") + "\n" +
     extract("writeStampKey") + "\n" +
@@ -583,6 +600,10 @@ const KEY = "radar.journal";
     "const recoveryKeysKnown = new Set();\n" +
     "const WRITE_STAMPS_KEY = \"radar.writeStamps\";\n" +
     "const WRITE_STAMP_PREFIX = \"radar-write-stamp:\";\n" +
+    "const BUILD_FENCE_KEY = \"radar-build-fence\";\n" +
+    "const BUILD_TAB_PREFIX = \"radar-build-tab:\";\n" +
+    "let fencedByNewerBuild = 0;\n" +
+    "function showBuildFenceWarning() {}\n" +
     "const writeTabId = \"" + id + "\";\n" +
     "let writeSeq = 0;\n" +
     "function recoveryPut(key, value, stamp) {\n" +
@@ -701,6 +722,10 @@ const KEY = "radar.journal";
       "const recoveryKeysKnown = new Set();\n" +
       "const WRITE_STAMPS_KEY = \"radar.writeStamps\";\n" +
       "const WRITE_STAMP_PREFIX = \"radar-write-stamp:\";\n" +
+    "const BUILD_FENCE_KEY = \"radar-build-fence\";\n" +
+    "const BUILD_TAB_PREFIX = \"radar-build-tab:\";\n" +
+    "let fencedByNewerBuild = 0;\n" +
+    "function showBuildFenceWarning() {}\n" +
       "const writeTabId = \"" + id + "\";\n" +
       "let writeSeq = 0;\n" +
       "function recoveryPut(key, value, stamp) {\n" +
@@ -859,6 +884,27 @@ const KEY = "radar.journal";
       tabA.readWriteCommit(KEY).value, "fine words");
   }
 }
+
+/* Fence older tabs v391: a newer build's
+   announcement fences an older hearing tab;
+   equal or older announcements rest. A save
+   from a tab with no presence, or an older
+   build, is unfenced and warned about; a tab
+   at or above this build is not. */
+expect("newer build fences older tab",
+  buildFenceDecision(391, 392), "fence");
+expect("equal build does not fence",
+  buildFenceDecision(391, 391), "ignore");
+expect("older announcement does not fence",
+  buildFenceDecision(392, 391), "ignore");
+expect("no presence save is unfenced",
+  unfencedTabDecision(391, 0), "warn");
+expect("older presence save is unfenced",
+  unfencedTabDecision(391, 390), "warn");
+expect("equal presence save stands",
+  unfencedTabDecision(391, 391), "ignore");
+expect("newer presence save stands",
+  unfencedTabDecision(391, 392), "ignore");
 
 console.log(failures
   ? failures + " failure(s)"

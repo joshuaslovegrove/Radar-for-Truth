@@ -7369,6 +7369,44 @@ via OpenBible.info are CC BY 4.0. Full list in
     Download All unchanged, 217 files, about
     92 MB. Cache v390.
 
+225ey. Fence older tabs v391
+    - Cross-tab build handshake
+      (Copilot audit): a newer
+      build announces itself by
+      storage record,
+      BroadcastChannel, and
+      service-worker activate
+      message.
+    - An older tab that hears a
+      newer announcement stops
+      saving — refused whole,
+      pending plus recovery plus
+      Export — and shows a clear
+      reload warning, so stale
+      code never writes under
+      newer arbitration.
+    - Presence records name each
+      announcing tab's build; a
+      save from a tab with no
+      presence, or an older
+      build, is warned about
+      plainly in the newer tab.
+    - Honest limit: a tab older
+      than v391 has no handshake
+      listener and cannot be
+      fenced from another tab;
+      its road is the service-
+      worker update reload/note
+      it already obeys, and the
+      warning is the fence that
+      remains if it saves anyway.
+    - Test cases: fence and
+      unfenced decisions in
+      scripts/test-recovery-conflict.mjs.
+    BSB untouched.
+    Download All unchanged, 217 files, about
+    92 MB. Cache v391.
+
 ## Design hierarchy (for builders)
 
 Moved out of the reader Guide in v377; readers

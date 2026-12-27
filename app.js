@@ -1,3 +1,4 @@
+/* Fence older tabs v391 (Copilot, Joshua Dec 26 2026 10:33 PM): cross-tab build handshake — a newer build announces itself by storage record, BroadcastChannel, and service-worker message; an older tab that hears it stops saving (refused whole, pending + recovery + Export) and shows a reload warning. Tabs too old to hear the handshake are reached by the service-worker controllerchange reload they already obey, and if one still saves, the newer tab warns plainly that it cannot be fenced. BSB untouched. Cache v391. */
 /* Atomic commit v390 (Copilot, Joshua Dec 26 2026 10:27 PM): stamp and value commit in one atomic envelope write on this tab's stamp key ({s, v} for a save, {s, r} for a removal), so the check-to-write race closes — a newer commit landing between verification and the value write is caught by post-write verification, the loser reapplies the winner's committed value and refuses its own write whole (pending, recovery, Export). Boot and storage-event reconciliation reapply the standing commit if a loser overwrote it. Interleave between verification and value write tested in scripts/test-recovery-conflict.mjs. BSB untouched. Cache v390. */
 /* Same-key fail closed v389 (Copilot, Joshua Dec 26 2026 10:24 PM): a save or removal proceeds only when the stored stamp matches its own stamp. If another tab's newer stamp already stands for the same key, the write is refused whole — pending plus recovery plus Export — instead of landing older words under the newer stamp. Stamp keys are now per tab (radar-write-stamp:<key>:<tab>), so one tab can never overwrite another tab's stamp; the standing stamp is the newest across tab stamp keys, the v388 per-key stamp, and the legacy map. Interleaved same-key save test in scripts/test-recovery-conflict.mjs. BSB untouched. Cache v389. */
 /* Atomic stamps v388 (Copilot, Joshua Dec 26 2026 10:20 PM): write stamps are stored one key per data key (radar-write-stamp:<key>), so two tabs saving different keys at once can no longer read the same stamp map and overwrite each other's update. The old radar.writeStamps map is read only as a legacy fallback, and the newer of the two stands. Simultaneous different-key case in scripts/test-recovery-conflict.mjs. BSB untouched. Cache v388. */
@@ -3415,8 +3416,16 @@ const pendingFailedWrites = {};
    recovery plus Export, never half-landed.
    A tab still running a pre-v390 build
    commits no envelope value, so its win
-   cannot be reapplied by a loser; that
-   window closes as tabs update. */
+   cannot be reapplied by a loser.
+   Fence older tabs v391 (Copilot): a newer
+   build announces itself (storage record,
+   BroadcastChannel, service-worker message);
+   an older tab that hears it stops saving
+   and asks for a reload. A tab too old to
+   hear the handshake cannot be fenced from
+   here — the service-worker update reload
+   it already obeys is its road, and if it
+   saves anyway this tab warns plainly. */
 let recoveryDurable = null; /* null trying, true kept, false refused */
 const recoveryKeysKnown = new Set();
 const savedThisVisit = new Set();
@@ -3425,6 +3434,182 @@ const WRITE_STAMPS_KEY = "radar.writeStamps"; /* legacy map, read-only fallback 
 const WRITE_STAMP_PREFIX = "radar-write-stamp:";
 const writeTabId = Math.random().toString(36).slice(2, 8);
 let writeSeq = 0;
+/* Fence older tabs v391 (Copilot): build
+   handshake across tabs. This build announces
+   itself on boot, on focus, and when the tab
+   becomes visible; a tab running an older
+   build that hears a newer announcement stops
+   saving — refused whole, pending plus
+   recovery plus Export — and shows a clear
+   reload warning, so stale code never writes
+   under newer arbitration. Announcement roads:
+   a storage record (storage event in other
+   tabs), BroadcastChannel, and a service-
+   worker activate message. Presence records
+   name each announcing tab's build, so a save
+   arriving from a tab with no presence, or an
+   older build, is known unfenced and warned
+   about here. Fence and presence keys sit
+   outside the radar.* backup prefix and are
+   never stamped. Honest limit: a tab running
+   a build older than v391 has no handshake
+   listener and cannot be fenced from another
+   tab; its road is the service-worker
+   controllerchange reload/update note it
+   already obeys, and if the reader taps Later
+   and it saves, the warning here is the fence
+   that remains. */
+const RADAR_BUILD = 391;
+const BUILD_FENCE_KEY = "radar-build-fence";
+const BUILD_TAB_PREFIX = "radar-build-tab:";
+let fencedByNewerBuild = 0;
+function buildFenceDecision(ownBuild, seenBuild) {
+  return seenBuild > ownBuild ? "fence" : "ignore";
+}
+function unfencedTabDecision(ownBuild, presenceBuild) {
+  return !presenceBuild || presenceBuild < ownBuild
+    ? "warn" : "ignore";
+}
+function showBuildFenceWarning() {
+  try {
+    let box = document.getElementById("buildFenceWarning");
+    if (!box) {
+      box = document.createElement("div");
+      box.id = "buildFenceWarning";
+      box.className = "storage-failure";
+      box.setAttribute("role", "alert");
+      const text = document.createElement("span");
+      text.className = "build-fence-text";
+      const reload = document.createElement("button");
+      reload.type = "button";
+      reload.className = "btn primary";
+      reload.textContent = "Reload this tab";
+      reload.addEventListener("click", () => location.reload());
+      box.append(text, reload);
+      document.body.appendChild(box);
+    }
+    box.querySelector(".build-fence-text").textContent =
+      "A newer Radar (v" + fencedByNewerBuild + ") is open " +
+      "in another tab. This older tab (v" + RADAR_BUILD +
+      ") has stopped saving so your words cannot clash " +
+      "between tabs. Nothing was marked saved here; " +
+      "words typed here stay in their box and ride " +
+      "Export (.json) in Settings \u2192 Backup. Reload " +
+      "this tab to keep saving here.";
+    box.classList.remove("hidden");
+  } catch (e) { /* warning is best-effort; fence stands */ }
+}
+function fenceThisTab(seenBuild) {
+  if (buildFenceDecision(RADAR_BUILD, seenBuild) !==
+      "fence") return false;
+  fencedByNewerBuild = Math.max(fencedByNewerBuild,
+    seenBuild);
+  showBuildFenceWarning();
+  return true;
+}
+let olderTabWarnedAt = 0;
+function showOlderTabWarning() {
+  /* One warning per save burst, not per key. */
+  if (Date.now() - olderTabWarnedAt < 30000) return;
+  olderTabWarnedAt = Date.now();
+  try {
+    let box = document.getElementById("olderTabWarning");
+    if (!box) {
+      box = document.createElement("div");
+      box.id = "olderTabWarning";
+      box.className = "storage-failure";
+      box.setAttribute("role", "alert");
+      const text = document.createElement("span");
+      text.textContent =
+        "An older Radar tab is still open and just " +
+        "saved. This tab cannot stop that older tab " +
+        "from saving, so its words may not be " +
+        "arbitrated like newer saves. Reload or close " +
+        "that older tab so every tab runs v" +
+        RADAR_BUILD + ". Export (.json) in Settings " +
+        "\u2192 Backup is the guaranteed copy.";
+      const exp = document.createElement("button");
+      exp.type = "button";
+      exp.className = "btn primary";
+      exp.textContent = "Export (.json)";
+      exp.addEventListener("click", () => {
+        const target = document.getElementById(
+          "exportBackupBtn");
+        if (target) target.click();
+      });
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "btn storage-failure-dismiss";
+      btn.textContent = "\u2715";
+      btn.setAttribute("aria-label",
+        "Dismiss the older tab warning");
+      btn.addEventListener("click", () =>
+        box.classList.add("hidden"));
+      box.append(text, exp, btn);
+      document.body.appendChild(box);
+    }
+    box.classList.remove("hidden");
+  } catch (e) { /* warning is best-effort */ }
+}
+let buildChannel = null;
+try {
+  if (typeof BroadcastChannel !== "undefined") {
+    buildChannel = new BroadcastChannel("radar-build");
+    buildChannel.onmessage = e => {
+      const d = e && e.data;
+      if (d && d.type === "build-active" &&
+          typeof d.build === "number") {
+        fenceThisTab(d.build);
+      }
+    };
+  }
+} catch (e) { buildChannel = null; }
+try {
+  if (navigator.serviceWorker) {
+    navigator.serviceWorker.addEventListener("message",
+      e => {
+        const d = e && e.data;
+        if (d && d.type === "radar-build-active" &&
+            typeof d.build === "number") {
+          fenceThisTab(d.build);
+        }
+      });
+  }
+} catch (e) { /* storage + channel roads stand */ }
+function announceBuild() {
+  try {
+    const standing = JSON.parse(
+      localStorage.getItem(BUILD_FENCE_KEY) || "null");
+    if (standing && typeof standing.build === "number" &&
+        fenceThisTab(standing.build)) {
+      /* A newer build already stands; do not
+         overwrite its announcement with ours. */
+    } else {
+      localStorage.setItem(BUILD_FENCE_KEY, JSON.stringify(
+        { build: RADAR_BUILD, tab: writeTabId,
+          at: Date.now() }));
+    }
+    localStorage.setItem(BUILD_TAB_PREFIX + writeTabId,
+      JSON.stringify({ build: RADAR_BUILD,
+        at: Date.now() }));
+  } catch (e) { /* announcement is best-effort */ }
+  try {
+    if (buildChannel) {
+      buildChannel.postMessage({ type: "build-active",
+        build: RADAR_BUILD, tab: writeTabId });
+    }
+  } catch (e) { /* channel is best-effort */ }
+}
+announceBuild();
+window.addEventListener("focus", announceBuild);
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) announceBuild();
+});
+window.addEventListener("beforeunload", () => {
+  try {
+    localStorage.removeItem(BUILD_TAB_PREFIX + writeTabId);
+  } catch (e) { /* presence lapses with the tab */ }
+});
 function makeWriteStamp() {
   return [Date.now(), ++writeSeq, writeTabId];
 }
@@ -3675,12 +3860,25 @@ function recoveryDelete(key) {
 }
 function safeLocalSet(key, value, quiet) {
   if (key === WRITE_STAMPS_KEY ||
-      key.indexOf(WRITE_STAMP_PREFIX) === 0) {
+      key.indexOf(WRITE_STAMP_PREFIX) === 0 ||
+      key === BUILD_FENCE_KEY ||
+      key.indexOf(BUILD_TAB_PREFIX) === 0) {
     /* Stamp storage itself is never stamped. */
     try { localStorage.setItem(key, value); return true; }
     catch (e) { return false; }
   }
   const stamp = makeWriteStamp();
+  /* Fence older tabs v391: a newer build stands
+     in another tab, so this older tab refuses
+     the save whole — pending, recovery, Export —
+     instead of writing under newer arbitration. */
+  if (fencedByNewerBuild) {
+    pendingFailedWrites[key] = value;
+    pendingWriteStamps[key] = stamp;
+    recoveryPut(key, value, stamp);
+    showBuildFenceWarning();
+    return false;
+  }
   /* Fail closed v386: a value never lands
      without its comparable stamp recorded.
      If the stamp write is refused, treat
@@ -3735,11 +3933,24 @@ function safeLocalSet(key, value, quiet) {
 }
 function safeLocalRemove(key) {
   if (key === WRITE_STAMPS_KEY ||
-      key.indexOf(WRITE_STAMP_PREFIX) === 0) {
+      key.indexOf(WRITE_STAMP_PREFIX) === 0 ||
+      key === BUILD_FENCE_KEY ||
+      key.indexOf(BUILD_TAB_PREFIX) === 0) {
     try { localStorage.removeItem(key); return true; }
     catch (e) { return false; }
   }
   const stamp = makeWriteStamp();
+  /* Fence older tabs v391: no removal from a
+     fenced older tab; recovery is kept, as in
+     the stamp-refused removal below. */
+  if (fencedByNewerBuild) {
+    if (key in pendingFailedWrites) {
+      recoveryPut(key, pendingFailedWrites[key],
+        pendingWriteStamps[key] || stamp);
+    }
+    showBuildFenceWarning();
+    return false;
+  }
   /* Fail closed v386, preserve recovery v387
      (Copilot): no tombstone stamp, no removal —
      and the recovery copy is kept, not dropped.
@@ -3797,6 +4008,44 @@ function safeLocalRemove(key) {
    warning rests if nothing else is pending. */
 window.addEventListener("storage", e => {
   if (!e.key) return;
+  /* Fence older tabs v391: a newer build's
+     announcement fences this tab; a save from
+     a tab with no presence record, or an older
+     build, cannot be fenced from here, so warn
+     plainly instead of pretending otherwise. */
+  if (e.key === BUILD_FENCE_KEY ||
+      e.key.indexOf(BUILD_TAB_PREFIX) === 0) {
+    try {
+      const d = JSON.parse(e.newValue || "null");
+      if (d && typeof d.build === "number") {
+        fenceThisTab(d.build);
+      }
+    } catch (err) { /* announcement unreadable */ }
+    return;
+  }
+  if (e.key === WRITE_STAMPS_KEY) {
+    /* Only a pre-v388 tab writes the legacy map;
+       it has no handshake listener. */
+    showOlderTabWarning();
+  } else if (e.key.indexOf(WRITE_STAMP_PREFIX) === 0) {
+    const rest0 = e.key.slice(WRITE_STAMP_PREFIX.length);
+    const cut0 = rest0.lastIndexOf(":");
+    const saverTab = cut0 > 0 ? rest0.slice(cut0 + 1) : "";
+    if (saverTab && saverTab !== writeTabId) {
+      let presenceBuild = 0;
+      try {
+        const d = JSON.parse(localStorage.getItem(
+          BUILD_TAB_PREFIX + saverTab) || "null");
+        if (d && typeof d.build === "number") {
+          presenceBuild = d.build;
+        }
+      } catch (err) { /* treated as no presence */ }
+      if (unfencedTabDecision(RADAR_BUILD,
+          presenceBuild) === "warn") {
+        showOlderTabWarning();
+      }
+    }
+  }
   /* A data-key change, its per-key stamp change,
      or a legacy map change can each prove a
      pending copy stale. */
@@ -31912,7 +32161,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v390";
+const OFFLINE_CACHE = "radar-reference-completion-v391";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
