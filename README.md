@@ -7190,6 +7190,33 @@ via OpenBible.info are CC BY 4.0. Full list in
     Download All unchanged, 217 files, about
     92 MB. Cache v384.
 
+225es. Conflict-safe recovery v385
+    - Recovery is conflict-safe
+      across tabs (Copilot audit).
+      Every normal write, removal,
+      and recovery copy carries a
+      comparable stamp — time,
+      sequence, tab — recorded in
+      radar.writeStamps before the
+      value lands.
+    - On reopen, a stale recovery
+      copy is discarded when
+      another tab saved or removed
+      newer words; it never
+      restores over them. An equal
+      stamp means the refused
+      value never landed, so it
+      restores. Legacy v384 rows
+      compare by their time.
+    - A storage event drops a
+      stale pending copy in a tab
+      still holding it. Two-tab
+      cases run in
+      scripts/test-recovery-conflict.mjs.
+    BSB untouched.
+    Download All unchanged, 217 files, about
+    92 MB. Cache v385.
+
 ## Design hierarchy (for builders)
 
 Moved out of the reader Guide in v377; readers

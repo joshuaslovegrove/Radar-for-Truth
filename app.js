@@ -1,3 +1,4 @@
+/* Conflict-safe recovery v385 (Copilot, Joshua Dec 26 2026 10:07 PM): comparable write stamps [time, sequence, tab] across normal writes, removals, and recovery copies, recorded in radar.writeStamps before the value lands; restore discards a stale recovery copy when another tab saved or removed newer words, equal stamp restores the refused write itself, legacy v384 rows compare by time, storage event drops a stale pending copy; two-tab cases in scripts/test-recovery-conflict.mjs. BSB untouched. Cache v385. */
 /* Copilot audit v383 (Joshua Dec 26 2026 9:54 PM): Listen trust contract named plainly — editorial headings are announced as headings aloud, hard names carry spoken-only pronunciation aids, and copy no longer claims Listen is the exact same words as the printed BSB. Settings, picker, and seed popups push their own history entry, so device Back closes the surface on a fresh visit instead of leaving the app; manual close marks the entry closed so the next Back truly leaves. First-chapter coach Listen removed (one Listen beside the chapter title). Kid meaning label names Radar's plain words. Trail prefetch link removed, so no unclicked request stands outside the privacy copy. Tokenizer reads curly apostrophes like the reader; dead TOKEN_RE removed. BSB untouched. Cache v383. */
 /* Durable recovery v384 (Copilot, Joshua Dec 26 2026 10:02 PM): refused writes also land in a separate IndexedDB recovery store and are put back on the next visit, so reload or tab close does not erase unsaved journal or saved words. Notice names the limit plainly: clearing site data can still erase recovery; exported .json is the only guaranteed copy. BSB untouched. Cache v384. */
 /* Guide below answers v382 (Meta fresh audit, Joshua Dec 26 2026 9:27 PM): Word Walks, Adventure Bible Trail, and Open Settings move below Find an answer in Guide, so a reader who came for help is helped before a road out of Radar. Static shell carries Matthew 6 heading and exact BSB 6:33 in the verses box, replaced on boot, so crawlers and no-JS loads meet Scripture before Guide. Short claims already qualified in meta/manifest/README; repo description is a GitHub Settings field outside the repo. BSB untouched. Cache v382. */
@@ -3350,12 +3351,74 @@ const pendingFailedWrites = {};
    notice: clearing site data or private
    browsing can still erase recovery storage —
    an exported .json is the only guaranteed
-   copy. A later successful save of the same
-   key clears its recovery copy, so recovery
-   never overwrites newer words. */
+   copy.
+   Conflict-safe across tabs v385 (Copilot,
+   Joshua Dec 26 2026 10:07 PM): every normal
+   write, removal, and recovery copy carries a
+   comparable stamp [time, sequence, tab]. The
+   stamp for a normal write is recorded in
+   radar.writeStamps before the value lands, so
+   restore can tell a stale recovery copy (a
+   newer save or removal in another tab) from
+   the refused write itself (equal stamp, value
+   never landed). Stale copies are discarded,
+   never restored over newer words. Legacy
+   v384 rows carry only their time and compare
+   by it. Two-tab cases are exercised by
+   scripts/test-recovery-conflict.mjs. */
 let recoveryDurable = null; /* null trying, true kept, false refused */
 const recoveryKeysKnown = new Set();
 const savedThisVisit = new Set();
+const pendingWriteStamps = {};
+const WRITE_STAMPS_KEY = "radar.writeStamps";
+const writeTabId = Math.random().toString(36).slice(2, 8);
+let writeSeq = 0;
+function makeWriteStamp() {
+  return [Date.now(), ++writeSeq, writeTabId];
+}
+function compareWriteStamps(a, b) {
+  if (!a && !b) return 0;
+  if (!a) return -1;
+  if (!b) return 1;
+  if (a[0] !== b[0]) return a[0] < b[0] ? -1 : 1;
+  if (a[1] !== b[1]) return a[1] < b[1] ? -1 : 1;
+  return a[2] < b[2] ? -1 : a[2] > b[2] ? 1 : 0;
+}
+/* Pure restore decision, exercised by the
+   two-tab test: discard when the words already
+   stand in normal storage, or when a strictly
+   newer normal save/removal stamp stands (the
+   recovery copy is stale). Equal stamp with a
+   different value means the stamp landed but
+   the refused value never did — restore it. */
+function recoveryDecision(rowStamp, storedStamp,
+    lsValue, rowValue) {
+  if (lsValue === rowValue) return "discard";
+  if (storedStamp &&
+      compareWriteStamps(rowStamp, storedStamp) < 0) {
+    return "discard";
+  }
+  return "restore";
+}
+function readWriteStamps() {
+  try {
+    const v = JSON.parse(
+      localStorage.getItem(WRITE_STAMPS_KEY) || "{}");
+    return v && typeof v === "object" ? v : {};
+  } catch (e) { return {}; }
+}
+function recordWriteStamp(key, stamp) {
+  try {
+    const stamps = readWriteStamps();
+    if (compareWriteStamps(stamps[key], stamp) >= 0) {
+      return true; /* a newer stamp already stands */
+    }
+    stamps[key] = stamp;
+    localStorage.setItem(WRITE_STAMPS_KEY,
+      JSON.stringify(stamps));
+    return true;
+  } catch (e) { return false; }
+}
 let recoveryDbPromise = null;
 function openRecoveryDb() {
   if (recoveryDbPromise) return recoveryDbPromise;
@@ -3389,10 +3452,11 @@ function recoveryTx(mode, run) {
     });
   }).catch(() => false);
 }
-function recoveryPut(key, value) {
+function recoveryPut(key, value, stamp) {
   recoveryKeysKnown.add(key);
   return recoveryTx("readwrite", store =>
-    store.put({ key, value, at: Date.now() }))
+    store.put({ key, value, stamp,
+      at: stamp ? stamp[0] : Date.now() }))
     .then(ok => {
       recoveryDurable = ok !== false;
       if (typeof showStorageFailure === "function" &&
@@ -3409,15 +3473,24 @@ function recoveryDelete(key) {
     store.delete(key));
 }
 function safeLocalSet(key, value, quiet) {
+  if (key === WRITE_STAMPS_KEY) {
+    try { localStorage.setItem(key, value); return true; }
+    catch (e) { return false; }
+  }
+  const stamp = makeWriteStamp();
+  const stamped = recordWriteStamp(key, stamp);
   try {
     localStorage.setItem(key, value);
+    if (!stamped) recordWriteStamp(key, stamp);
     savedThisVisit.add(key);
     delete pendingFailedWrites[key];
+    delete pendingWriteStamps[key];
     recoveryDelete(key);
     return true;
   } catch (e) {
     pendingFailedWrites[key] = value;
-    recoveryPut(key, value);
+    pendingWriteStamps[key] = stamp;
+    recoveryPut(key, value, stamp);
     if (!quiet && typeof showStorageFailure === "function") {
       showStorageFailure();
     }
@@ -3425,37 +3498,76 @@ function safeLocalSet(key, value, quiet) {
   }
 }
 function safeLocalRemove(key) {
+  const stamp = makeWriteStamp();
+  recordWriteStamp(key, stamp); /* tombstone */
   delete pendingFailedWrites[key];
+  delete pendingWriteStamps[key];
   recoveryDelete(key);
   try { localStorage.removeItem(key); return true; }
   catch (e) { return false; }
 }
+/* Another tab saved newer words for a key this
+   tab still holds as refused: the pending copy
+   is stale, so it stops riding Export and the
+   warning rests if nothing else is pending. */
+window.addEventListener("storage", e => {
+  if (!e.key || !(e.key in pendingFailedWrites)) return;
+  if (e.newValue === pendingFailedWrites[e.key]) return;
+  const stored = readWriteStamps()[e.key];
+  if (compareWriteStamps(pendingWriteStamps[e.key],
+      stored) >= 0) return;
+  delete pendingFailedWrites[e.key];
+  delete pendingWriteStamps[e.key];
+  recoveryKeysKnown.add(e.key);
+  recoveryDelete(e.key);
+  if (!Object.keys(pendingFailedWrites).length) {
+    const box = document.getElementById("storageFailure");
+    if (box) box.classList.add("hidden");
+  }
+});
 function restoreRecoveryWrites() {
   return recoveryTx("readonly", store => store.getAll())
     .then(rows => {
       if (!Array.isArray(rows) || !rows.length) return;
+      const stamps = readWriteStamps();
       let restored = 0;
       rows.forEach(row => {
         if (!row || typeof row.key !== "string" ||
             typeof row.value !== "string") return;
         recoveryKeysKnown.add(row.key);
-        if (savedThisVisit.has(row.key)) {
-          recoveryDelete(row.key);
-          return; /* newer save this visit wins */
-        }
+        const rowStamp = Array.isArray(row.stamp)
+          ? row.stamp : [row.at || 0, 0, ""];
         if (pendingFailedWrites[row.key] != null &&
-            pendingFailedWrites[row.key] !== row.value) {
+            pendingFailedWrites[row.key] !== row.value &&
+            compareWriteStamps(
+              pendingWriteStamps[row.key], rowStamp) >= 0) {
           return; /* newer unsaved words this visit win */
         }
-        try {
-          if (localStorage.getItem(row.key) !== row.value) {
-            localStorage.setItem(row.key, row.value);
+        let lsValue = null;
+        try { lsValue = localStorage.getItem(row.key); }
+        catch (e) { /* treated as absent */ }
+        if (recoveryDecision(rowStamp, stamps[row.key],
+            lsValue, row.value) === "discard") {
+          /* Already in place, or a newer save or
+             removal in another tab superseded this
+             copy — never restore over newer words. */
+          if (pendingFailedWrites[row.key] === row.value) {
+            delete pendingFailedWrites[row.key];
+            delete pendingWriteStamps[row.key];
           }
+          recoveryDelete(row.key);
+          return;
+        }
+        try {
+          localStorage.setItem(row.key, row.value);
+          recordWriteStamp(row.key, rowStamp);
           delete pendingFailedWrites[row.key];
+          delete pendingWriteStamps[row.key];
           recoveryDelete(row.key);
           restored++;
         } catch (e) {
           pendingFailedWrites[row.key] = row.value;
+          pendingWriteStamps[row.key] = rowStamp;
           recoveryDurable = true;
         }
       });
@@ -31422,7 +31534,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v384";
+const OFFLINE_CACHE = "radar-reference-completion-v385";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
