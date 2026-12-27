@@ -10107,6 +10107,15 @@ via OpenBible.info are CC BY 4.0. Full list in
     then Plain sense. Expand door stays in
     the teacher card. Cache v449.
 
+225hf. No disclosure gate v450 (Joshua Dec 27
+    2026, 5:26 PM screenshots): "Teacher roads
+    and More ways to dig don't need to be
+    there." The Guided/Expand panel disclosure
+    button is removed; the roads stand directly
+    as their own pills, nothing hidden behind
+    an extra tap. Guide wording follows.
+    Cache v450.
+
 ## Design hierarchy (for builders)
 
 Moved out of the reader Guide in v377; readers

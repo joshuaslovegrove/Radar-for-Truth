@@ -1,4 +1,4 @@
-/* v449 learn-the-tools under New here (Guided pill stands directly under the new-here card, above Plain sense; Download All 415 files, about 107 MB; build announcement 449). */
+/* v450 no disclosure gate (Teacher roads / More ways to dig removed; roads stand as their own pills in Guided and Expand; Download All 415 files, about 107 MB; build announcement 450). */
 /* v447 Teacher pill + popup (Teacher points behind pill popup, Guided roads/map swept; Download All 415 files, about 107 MB; build announcement 446). */
 /* v446 Morphology points pill + popup (how-to-read points behind pill; Download All 415 files, about 107 MB; build announcement 445). */
 /* v439 Meta audit fact-check (not-BSB export labels; import after-counts; mode-switch pill close; spoken diff marks; Download All 415 files, about 107 MB; build announcement 439). */
@@ -846,7 +846,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v449";
+const CACHE = "radar-reference-completion-v450";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
@@ -892,7 +892,7 @@ self.addEventListener("activate", e => {
          claim() already fired. */
       try {
         client.postMessage({ type: "radar-build-active",
-          build: 449 });
+          build: 450 });
       } catch (e) { /* tab already gone */ }
     })).catch(() => {}));
 });

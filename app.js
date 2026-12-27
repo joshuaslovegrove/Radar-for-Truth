@@ -3951,7 +3951,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 449;
+const RADAR_BUILD = 450;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -25199,54 +25199,20 @@ function applyQuietPanel(node) {
     if (decision.expand) panelMoreOpen = true;
   }
   els.panel.classList.toggle("panel-quiet", quiet);
-  els.panel.classList.toggle("panel-expanded",
-    quiet && panelMoreOpen);
-  /* Cut/demote v360: Reference rests the ?
-     lesson marks and stepper sublabels (walks
-     keep exact steps, ? included). */
+  /* No disclosure gate v450 (Joshua Dec 27 2026,
+     5:26 PM): "Teacher roads and More ways to dig
+     don't need to be there." The roads stand
+     directly as their own pills in Guided and
+     Expand; nothing hides behind an extra tap. */
+  els.panel.classList.toggle("panel-expanded", quiet);
   els.panel.classList.toggle("panel-reference",
     diveMode === "heavy" && !walk);
   if (!quiet) return;
-  const more = document.createElement("button");
-  more.type = "button";
-  more.className = "btn panel-more-btn";
-  more.setAttribute("aria-controls", "panelBody");
-  const paint = () => {
-    more.textContent = panelMoreOpen
-      ? "Fewer ways \u25b4"
-      : diveMode === "light"
-        ? "Teacher roads \u25be"
-        : "More ways to dig \u25be";
-    more.setAttribute("aria-expanded",
-      String(panelMoreOpen));
-    more.setAttribute("aria-label", panelMoreOpen
-      ? "Rest the extra word-panel roads — word, " +
-        "Plain sense, and the next action stand"
-      : "More ways to dig — word path, lesson " +
-        "marks, Listen, first mention, related " +
-        "verses, save and note, and word stepping");
-  };
-  more.addEventListener("click", () => {
-    panelMoreOpen = !panelMoreOpen;
-    els.panel.classList.toggle("panel-expanded",
-      panelMoreOpen);
-    paint();
-  });
-  paint();
-  /* One clear next action stands above the
-     disclosure: Root for a traced word, the
-     glance (with its first dig road) untraced. */
   const rootRow = els.panelBody.querySelector(
     ".drawer-row");
   const glance = els.panelBody.querySelector(
     ":scope > .word-glance");
-  if (node.type === "entry" && rootRow) {
-    rootRow.after(more);
-  } else if (glance) {
-    glance.after(more);
-  } else {
-    els.panelBody.appendChild(more);
-  }
+  const more = rootRow || glance;
   /* Guided teacher v440: the teacher holds the
      rest and teaches the roads in order. One
      card, points best-first, then the Expand
@@ -25385,11 +25351,12 @@ function applyQuietPanel(node) {
        stands directly under the new-here card,
        teacher first, tools right below it,
        then Plain sense. Expand door stays in
-       the teacher card below Teacher roads. */
+       the teacher card. */
     const learnPill = pointsPill("Guided — learn the tools", sections,
       "teacher-pill");
     card.append(door);
-    more.after(card);
+    if (more) more.after(card);
+    else els.panelBody.appendChild(card);
     if (glance && glance.parentNode) {
       glance.parentNode.insertBefore(tutBox, glance);
       tutBox.after(learnPill);
@@ -38820,7 +38787,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v449";
+const OFFLINE_CACHE = "radar-reference-completion-v450";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
