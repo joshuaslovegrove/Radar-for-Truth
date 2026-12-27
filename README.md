@@ -7476,6 +7476,39 @@ via OpenBible.info are CC BY 4.0. Full list in
     Download All unchanged, 217 files, about
     92 MB. Cache v393.
 
+225fb. Malformed recovery v394
+    - A recovery row without a
+      string key and value was
+      silently skipped while
+      reconciliation could still
+      report checked, letting
+      Export proceed past
+      unchecked recovery data
+      (Copilot audit).
+    - Malformed rows are now an
+      explicit reconciliation
+      failure: preserved untouched
+      in IndexedDB, never deleted,
+      held raw in memory.
+    - A plain warning names the
+      damaged records and offers
+      Keep raw recovery copy —
+      the records exactly as
+      found, plus pending words —
+      for diagnosis.
+    - Export fails closed while
+      they stand; valid rows
+      beside them still restore.
+    - Test cases: malformed
+      variants beside a valid row,
+      malformed-only preserved
+      across passes, clean pass
+      clears, raw copy contents in
+      scripts/test-recovery-conflict.mjs.
+    BSB untouched.
+    Download All unchanged, 217 files, about
+    92 MB. Cache v394.
+
 ## Design hierarchy (for builders)
 
 Moved out of the reader Guide in v377; readers

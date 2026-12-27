@@ -1,3 +1,4 @@
+/* Malformed recovery v394 (Copilot, Joshua Dec 26 2026 10:42 PM): a recovery row without a string key and value was silently skipped while reconciliation could still report checked, letting Export proceed past unchecked recovery data. Malformed rows are now an explicit reconciliation failure: preserved untouched in IndexedDB, held raw in memory, named in a plain warning with a Keep raw recovery copy road for diagnosis, and Export fails closed while they stand. Valid rows beside them still restore. BSB untouched. Cache v394. */
 /* Preserve restore v393 (Copilot, Joshua Dec 26 2026 10:39 PM): committing a recovery restore can fail two ways — a newer commit made the row stale, or storage refused the stamp itself. recordWriteStamp now names which; only a proven-stale row is discarded. A storage-refused restore keeps its IndexedDB row and pending words, and reconciliation resolves unchecked so Export fails closed instead of proceeding without those words. BSB untouched. Cache v393. */
 /* Export waits for recovery v392 (Copilot, Joshua Dec 26 2026 10:36 PM): startup recovery reconciliation is asynchronous, so Export (.json), Share, and journal export now await a fresh reconciliation pass before reading localStorage/pending words — a backup made immediately after opening Radar can no longer miss recovery-only rows still in IndexedDB. Concurrent exports share one pass; if recovery cannot be checked (read failure or timeout), no file is made and the status says so plainly instead of declaring an incomplete export complete. BSB untouched. Cache v392. */
 /* Fence older tabs v391 (Copilot, Joshua Dec 26 2026 10:33 PM): cross-tab build handshake — a newer build announces itself by storage record, BroadcastChannel, and service-worker message; an older tab that hears it stops saving (refused whole, pending + recovery + Export) and shows a reload warning. Tabs too old to hear the handshake are reached by the service-worker controllerchange reload they already obey, and if one still saves, the newer tab warns plainly that it cannot be fenced. BSB untouched. Cache v391. */
@@ -3439,9 +3440,43 @@ const pendingFailedWrites = {};
    commit refused by storage is not staleness;
    its recovery row and pending words are kept
    and reconciliation fails closed, so Export
-   cannot proceed as if those words were safe. */
+   cannot proceed as if those words were safe.
+   Malformed recovery v394 (Copilot): a row
+   without a string key and value is never
+   silently skipped. It stays untouched in
+   IndexedDB, is held raw here for diagnosis,
+   and reconciliation fails closed, so Export
+   cannot pass it by. The warning banner
+   offers a raw copy exactly as found. */
 let recoveryDurable = null; /* null trying, true kept, false refused */
 const recoveryKeysKnown = new Set();
+let malformedRecoveryRows = [];
+/* Malformed recovery v394: the raw copy carries
+   the damaged records exactly as found, plus any
+   unsaved words still pending, so diagnosis
+   never has to guess what recovery held. */
+function malformedRecoveryRawText() {
+  const seen = new WeakSet();
+  return JSON.stringify({
+    app: "Radar for Truth",
+    kind: "radar-for-truth-malformed-recovery",
+    version: 1,
+    exportedAt: new Date().toISOString(),
+    note: "Damaged recovery records exactly as " +
+      "found, plus any unsaved words still " +
+      "pending. Normal Export is paused while " +
+      "these records stand unchecked.",
+    malformedRecoveryRows,
+    pendingFailedWrites
+  }, (k, v) => {
+    if (typeof v === "bigint") return v.toString() + "n";
+    if (v && typeof v === "object") {
+      if (seen.has(v)) return "[circular]";
+      seen.add(v);
+    }
+    return v;
+  }, 2);
+}
 const savedThisVisit = new Set();
 const pendingWriteStamps = {};
 const WRITE_STAMPS_KEY = "radar.writeStamps"; /* legacy map, read-only fallback */
@@ -3473,7 +3508,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 393;
+const RADAR_BUILD = 394;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -4184,7 +4219,10 @@ function restoreRecoveryWrites() {
      failure or a storage-refused restore commit
      (Preserve restore v393), so Export can fail
      closed instead of declaring an unchecked
-     backup complete. */
+     backup complete. A malformed row — no
+     string key and value — is likewise an
+     explicit failure (Malformed recovery v394):
+     preserved untouched, never skipped past. */
   if (recoveryReconcilePromise) {
     return recoveryReconcilePromise;
   }
@@ -4198,6 +4236,7 @@ function restoreRecoveryWrites() {
   const run = recoveryTx("readonly", store => store.getAll())
     .then(rows => {
       if (!Array.isArray(rows)) return false;
+      malformedRecoveryRows = [];
       let restored = reconcileWriteCommits();
       if (!rows.length) {
         if (restored &&
@@ -4209,7 +4248,21 @@ function restoreRecoveryWrites() {
       let checked = true;
       rows.forEach(row => {
         if (!row || typeof row.key !== "string" ||
-            typeof row.value !== "string") return;
+            !row.key || typeof row.value !== "string") {
+          /* Malformed recovery v394 (Copilot):
+             never silently skip a damaged row and
+             still report checked. Preserve it
+             untouched in IndexedDB — no delete, no
+             recoveryKeysKnown, so a later save
+             cannot clear it either — hold it raw
+             for diagnosis, and fail reconciliation
+             closed so Export cannot proceed past
+             unchecked recovery data. Valid rows
+             beside it still restore below. */
+          malformedRecoveryRows.push(row);
+          checked = false;
+          return;
+        }
         recoveryKeysKnown.add(row.key);
         const rowStamp = Array.isArray(row.stamp)
           ? row.stamp : [row.at || 0, 0, ""];
@@ -4273,7 +4326,18 @@ function restoreRecoveryWrites() {
           recoveryDurable = true;
         }
       });
-      if (Object.keys(pendingFailedWrites).length) {
+      if (malformedRecoveryRows.length) {
+        /* The raw-copy road must stand where the
+           reader can reach it, even if an earlier
+           saving warning was dismissed. */
+        if (typeof storageFailureDismissed !==
+            "undefined") {
+          storageFailureDismissed = false;
+        }
+        if (typeof showStorageFailure === "function") {
+          showStorageFailure(true);
+        }
+      } else if (Object.keys(pendingFailedWrites).length) {
         if (typeof showStorageFailure === "function") {
           showStorageFailure();
         }
@@ -4778,6 +4842,19 @@ function foundationsGrowth(oldV, newV) {
    success. Draft words stay in their box. */
 let storageFailureDismissed = false;
 function storageFailText() {
+  if (malformedRecoveryRows.length) {
+    const n = malformedRecoveryRows.length;
+    return "Radar found " + n + " damaged recovery " +
+      "record" + (n === 1 ? "" : "s") + " it cannot " +
+      "read safely. " + (n === 1 ? "It is" : "They are") +
+      " kept untouched in this browser, and normal " +
+      "Export is paused so a backup is never declared " +
+      "complete without " + (n === 1 ? "it" : "them") +
+      ". Tap Keep raw recovery copy below to save " +
+      "the damaged data exactly as found, for " +
+      "diagnosis. Clearing site data can still " +
+      "erase the original.";
+  }
   const recovery = recoveryDurable === true
     ? "A recovery copy is kept in this browser " +
       "and will be put back on your next visit, " +
@@ -4836,6 +4913,14 @@ function showStorageFailure(refresh) {
       exp.className = "btn primary storage-failure-export";
       exp.textContent = "Export (.json)";
       exp.addEventListener("click", () => {
+        if (malformedRecoveryRows.length) {
+          downloadTextFile(
+            "radar-for-truth-recovery-raw-" +
+              todayStr() + ".json",
+            malformedRecoveryRawText(),
+            "application/json");
+          return;
+        }
         const target = document.getElementById(
           "exportBackupBtn");
         if (target) target.click();
@@ -4856,7 +4941,11 @@ function showStorageFailure(refresh) {
     const textEl = box.querySelector(".storage-failure-text");
     if (textEl) textEl.textContent = storageFailText();
     const expEl = box.querySelector(".storage-failure-export");
-    if (expEl) expEl.classList.remove("hidden");
+    if (expEl) {
+      expEl.classList.remove("hidden");
+      expEl.textContent = malformedRecoveryRows.length
+        ? "Keep raw recovery copy" : "Export (.json)";
+    }
     if (!storageFailureDismissed) {
       box.classList.remove("hidden");
     }
@@ -31949,6 +32038,15 @@ function setupBackup() {
     say("Checking recovery before export\u2026");
     const checked = await awaitRecoveryReconciliation();
     if (!checked) {
+      if (malformedRecoveryRows.length) {
+        say("Export not made \u2014 Radar found damaged " +
+          "recovery data it cannot read safely, so a " +
+          "backup now might miss words held only " +
+          "there. The damaged data is kept untouched; " +
+          "keep the raw recovery copy from the warning " +
+          "for diagnosis. Nothing was marked backed up.");
+        return checked;
+      }
       say("Export not made \u2014 Radar could not check " +
         "recovery, so a backup now might miss words " +
         "held only in recovery. Nothing was marked " +
@@ -32308,7 +32406,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v393";
+const OFFLINE_CACHE = "radar-reference-completion-v394";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

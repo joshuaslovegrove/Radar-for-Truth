@@ -7,7 +7,9 @@
    v390 atomic commit case, 10:27 PM;
    v391 fence older tabs case, 10:33 PM;
    v392 export-waits-for-recovery case,
-   10:36 PM).
+   10:36 PM; v393 preserve-restore case,
+   10:39 PM; v394 malformed-recovery case,
+   10:42 PM).
    Extracts compareWriteStamps and recoveryDecision
    from app.js itself, then simulates two tabs
    sharing one localStorage, one write-stamp map,
@@ -927,6 +929,7 @@ expect("newer presence save stands",
       "const pendingWriteStamps = {};\n" +
       "const recoveryKeysKnown = new Set();\n" +
       "let recoveryDurable = null;\n" +
+      "let malformedRecoveryRows = [];\n" +
       "let recoveryReconcilePromise = null;\n" +
       "function reconcileWriteCommits() { return 0; }\n" +
       "function recoveryDelete(key) {" +
@@ -939,10 +942,13 @@ expect("newer presence save stands",
       " commit, detail); }\n" +
       extract("compareWriteStamps") + "\n" +
       extract("recoveryDecision") + "\n" +
+      extract("malformedRecoveryRawText") + "\n" +
       extract("restoreRecoveryWrites") + "\n" +
       extract("awaitRecoveryReconciliation") + "\n" +
       "return { restoreRecoveryWrites," +
       " awaitRecoveryReconciliation," +
+      " malformedRecoveryRawText," +
+      " malformed: () => malformedRecoveryRows," +
       " pendingFailedWrites," +
       " pendingWriteStamps };")(
       (mode, run) => {
@@ -1135,6 +1141,85 @@ expect("newer presence save stands",
       staleDetail.reason, "stale");
   }
 }
+
+  /* Malformed recovery v394: a row without a
+     string key and value must never be silently
+     skipped while reconciliation reports
+     checked. It is preserved untouched, held
+     raw for diagnosis, and Export fails closed;
+     valid rows beside it still restore. */
+  {
+    const lsData = {};
+    const rows = [
+      { key: 123, value: "x" },
+      { key: KEY },
+      { key: KEY, value: 42 },
+      "junk",
+      null,
+      { key: "", value: "x" },
+      { key: "radar.place", value: "valid words",
+        stamp: [1000, 1, "tabA"], at: 1000 },
+    ];
+    const { env, calls } = makeRecoveryEnv(
+      () => Promise.resolve(rows), lsData, {
+        pending: { [KEY]: "pending words" },
+      });
+    expect("malformed rows fail reconciliation closed",
+      await env.awaitRecoveryReconciliation(1000),
+      false);
+    expect("valid row beside malformed still restores",
+      lsData["radar.place"], "valid words");
+    expect("only the valid row is deleted",
+      JSON.stringify(calls.deleted),
+      JSON.stringify(["radar.place"]));
+    expect("malformed rows preserved raw",
+      env.malformed().length, 6);
+    const raw = JSON.parse(env.malformedRecoveryRawText());
+    expect("raw copy names its kind",
+      raw.kind, "radar-for-truth-malformed-recovery");
+    expect("raw copy carries every malformed row",
+      raw.malformedRecoveryRows.length, 6);
+    expect("raw copy carries pending words too",
+      raw.pendingFailedWrites[KEY], "pending words");
+  }
+
+  /* Malformed only: preserved across passes,
+     unchecked every time, nothing deleted. */
+  {
+    const lsData = { [KEY]: "old words" };
+    const { env, calls } = makeRecoveryEnv(
+      () => Promise.resolve([{ key: KEY, value: 42 }]),
+      lsData);
+    expect("malformed-only pass is unchecked",
+      await env.awaitRecoveryReconciliation(1000),
+      false);
+    expect("malformed row still unchecked next pass",
+      await env.awaitRecoveryReconciliation(1000),
+      false);
+    expect("malformed row never deleted",
+      calls.deleted.length, 0);
+    expect("malformed row still held raw",
+      env.malformed().length, 1);
+    expect("malformed pass overwrites nothing",
+      lsData[KEY], "old words");
+  }
+
+  /* Once the damaged data is gone, a fresh pass
+     checks clean and the raw list clears. */
+  {
+    let rows = [{ key: KEY, value: 42 }];
+    const { env } = makeRecoveryEnv(
+      () => Promise.resolve(rows), {});
+    expect("damaged data present is unchecked",
+      await env.awaitRecoveryReconciliation(1000),
+      false);
+    rows = [];
+    expect("damaged data gone checks clean",
+      await env.awaitRecoveryReconciliation(1000),
+      true);
+    expect("malformed list clears on clean pass",
+      env.malformed().length, 0);
+  }
 }
 
 console.log(failures
