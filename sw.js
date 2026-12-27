@@ -1,4 +1,4 @@
-/* v452 Root layout (Sources grouped card, chips wrap, source rows full-width; Download All 415 files, about 107 MB; build announcement 452). */
+/* v453 Reference panel cleanup (glance rows full-width, Listen quiet, first-mention card, boxed source note; Download All 415 files, about 107 MB; build announcement 453). */
 /* v450 no disclosure gate (Teacher roads / More ways to dig removed; roads stand as their own pills in Guided and Expand; Download All 415 files, about 107 MB; build announcement 450). */
 /* v447 Teacher pill + popup (Teacher points behind pill popup, Guided roads/map swept; Download All 415 files, about 107 MB; build announcement 446). */
 /* v446 Morphology points pill + popup (how-to-read points behind pill; Download All 415 files, about 107 MB; build announcement 445). */
@@ -847,7 +847,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v452";
+const CACHE = "radar-reference-completion-v453";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
@@ -893,7 +893,7 @@ self.addEventListener("activate", e => {
          claim() already fired. */
       try {
         client.postMessage({ type: "radar-build-active",
-          build: 452 });
+          build: 453 });
       } catch (e) { /* tab already gone */ }
     })).catch(() => {}));
 });

@@ -3951,7 +3951,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 452;
+const RADAR_BUILD = 453;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -33003,15 +33003,33 @@ function renderEntry(e) {
     }
   }
   if (e.refs.length) {
-    /* Scroll sweep v120: See-it previews fold
-       behind their own pill, count honest. */
+    /* Duplicate verse v453 (Joshua Dec 27 2026,
+       5:59 PM: "Verse shows twice"): the pinned
+       origin verse and the First mention verse
+       already stand in the panel above, labeled —
+       See-it does not repeat either one. Count
+       names the verses actually listed here. */
+    const shownRefs = e.refs.filter(r => {
+      const same = (a, b) => a && b && a[0] === b[0] &&
+        a[1] === b[1] && a[2] === b[2];
+      return !same(r, studyOrigin) &&
+        !same(r, e.firstAlign || e.first);
+    });
     const seePill = seedPill(seeSlot, "threads-see-it",
       "\u25cf",
       (e.scope === "Genesis" ? "See it in Genesis"
                              : "See it in the Bible") +
-        " \u00b7 " + e.refs.length,
+        " \u00b7 " + shownRefs.length,
       { freshClosed: true, popup: true, forceOpen: !!walk });
-    seePill.body.appendChild(refChips(e.refs,
+    if (shownRefs.length !== e.refs.length) {
+      const dupNote = document.createElement("p");
+      dupNote.className = "note";
+      dupNote.textContent = "Your verse and the " +
+        "\u2605 First mention verse stand above, " +
+        "labeled \u2014 not repeated here.";
+      seePill.body.appendChild(dupNote);
+    }
+    seePill.body.appendChild(refChips(shownRefs,
       diveMode === "light" ? 6 : 14, e.forms,
       diveMode === "light" ? 2 : 4,
       { scopeFilters: true }));
@@ -38809,7 +38827,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v452";
+const OFFLINE_CACHE = "radar-reference-completion-v453";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

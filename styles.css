@@ -7520,3 +7520,44 @@ html[data-easy="on"] .teacher-pill .learn-more-pill{min-height:64px}
 .root-teacher-line{margin:8px 0}
 .root-count-why{min-height:52px;margin:6px 0}
 @media print{.root-teacher{display:none !important}}
+
+/* Reference panel cleanup v453 (Joshua Dec 27 2026,
+   5:58 PM screenshot: "This needs cleaned up"):
+   the word panel reads like Branch and Root —
+   Listen and First mention stand as full-width
+   rows on a shared left edge, Listen quiet at
+   rest, the first-mention verse sits in its own
+   card with a proper Read row, and the source
+   note is boxed instead of floating loose. */
+.word-glance .glance-actions{margin-top:12px}
+.word-glance .glance-action-row{
+  flex-direction:column; align-items:stretch;
+  justify-content:flex-start; gap:10px; margin-top:0;
+}
+.word-glance .glance-action-row .panel-listen-btn,
+.word-glance .glance-action-row .glance-first-pill{
+  width:100%; max-width:none; min-width:0;
+  border-radius:18px; padding:12px 16px;
+  text-align:left;
+}
+.word-glance .glance-action-row .panel-listen-btn{
+  border:2px solid var(--control-border);
+  background:var(--chip); color:var(--text);
+}
+.word-glance .glance-first-preview{
+  margin-top:10px; border:2px solid var(--border);
+  border-radius:18px; padding:12px 16px;
+}
+.word-glance .first-mention-preview{margin:0; line-height:1.65}
+.word-glance .first-mention-read{
+  display:block; width:100%; margin-top:10px;
+  border:2px solid var(--control-border);
+  border-radius:18px; background:var(--chip);
+  color:var(--text); padding:12px 16px;
+  text-align:left; text-decoration:none;
+}
+.word-glance .why-meaning{
+  margin:12px 0 0; border:2px solid var(--border);
+  border-radius:18px; padding:10px 14px;
+  line-height:1.55;
+}

@@ -10140,6 +10140,20 @@ via OpenBible.info are CC BY 4.0. Full list in
     left edge instead of centered ovals.
     Nothing removed; order unchanged.
     Cache v452.
+225hi. Reference panel cleanup v453 (Joshua
+    Dec 27 2026, 5:58 PM screenshot): "This
+    needs cleaned up." The word panel glance
+    reads like Branch and Root — Listen and
+    First mention stand as full-width rows on
+    a shared left edge, Listen quiet at rest,
+    the first-mention verse sits in its own
+    card with a proper Read row instead of a
+    loose blue link, and the Why-this-meaning
+    source note is boxed. The pinned verse and
+    First mention verse are not repeated in
+    See it in the Bible (5:59 PM: "Verse
+    shows twice"). Nothing removed;
+    order unchanged. Cache v453.
 
 ## Design hierarchy (for builders)
 
