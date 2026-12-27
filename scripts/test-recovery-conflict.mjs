@@ -21,7 +21,9 @@
    import crash recovery case, 11:26 PM; v404
    missing snapshot row case, 11:41 PM; v405
    completion marker case, 11:47 PM; v406
-   serialize crash recovery case, 11:54 PM).
+   serialize crash recovery case, 11:54 PM;
+   v407 fence pre-v406 recovery case,
+   Dec 27 12:01 AM).
    Extracts compareWriteStamps and recoveryDecision
    from app.js itself, then simulates two tabs
    sharing one localStorage, one write-stamp map,
@@ -294,6 +296,8 @@ const KEY = "radar.journal";
     "  return Promise.resolve(true);\n" +
     "}\n" +
     "function showStorageFailure() { notices.count++; }\n" +
+    extract("olderActiveTabBuilds") + "\n" +
+    extract("recoveryBlockedByOlderTab") + "\n" +
     extract("makeWriteStamp") + "\n" +
     extract("compareWriteStamps") + "\n" +
     extract("recoveryDecision") + "\n" +
@@ -1511,7 +1515,10 @@ expect("newer presence save stands",
     "const IMPORT_SNAPSHOT_PREFIX =" +
     " \"__radar_import_snapshot__:\";\n" +
     "const IMPORT_RUNNING_ABANDONED_MS = 30000;\n" +
-    "const RADAR_BUILD = 403;\n" +
+    "const RADAR_BUILD = 407;\n" +
+    "const BUILD_PRESENCE_ACTIVE_MS = 90000;\n" +
+    "function announceBuild() {}\n" +
+    "function showOlderTabRecoveryWarning() {}\n" +
     "let activeImportWindowId = null;\n" +
     "let importCrashRecoveredThisVisit = false;\n" +
     "let exportSnapshotBusy = false;\n" +
@@ -1522,6 +1529,8 @@ expect("newer presence save stands",
     "function withRecoveryLock(run) {" +
     " return Promise.resolve().then(run); }\n" +
     "function reconcileWriteCommits() { return 0; }\n" +
+    extract("olderActiveTabBuilds") + "\n" +
+    extract("recoveryBlockedByOlderTab") + "\n" +
     extract("makeWriteStamp") + "\n" +
     extract("compareWriteStamps") + "\n" +
     extract("recoveryDecision") + "\n" +
@@ -1590,7 +1599,8 @@ expect("newer presence save stands",
     " safeLocalRemove, awaitRecoveryReconciliation," +
     " importClaimAbandoned, importWindowReclaimedAt," +
     " reclaimAbandonedImportClaims," +
-    " recoverCrashedImports, pendingFailedWrites };")(
+    " recoverCrashedImports, olderActiveTabBuilds," +
+    " pendingFailedWrites };")(
     (mode, run) => {
       let apply = null;
       let hang = false;
@@ -3117,6 +3127,116 @@ expect("newer presence save stands",
       Object.keys(shared.rows).some(k =>
         k.indexOf("__radar_import_snapshot__:") === 0),
       false);
+  }
+
+  /* Fence pre-v406 recovery v407: an active
+     tab running an older build takes no
+     recovery claim, so it could restore the
+     snapshot unclaimed beside this pass and
+     replay it over a later save. Recovery
+     must stand down unchecked until that tab
+     reloads or closes, then run whole. */
+  {
+    const shared = freshShared();
+    seedCrashedImport(shared, 31000);
+    shared.ls["radar-build-tab:tabOld"] =
+      JSON.stringify({ build: 405,
+        at: Date.now() });
+    const tabA = makeTabEnv("tabA", shared, {}, 0);
+    expect("older active tab detected",
+      tabA.olderActiveTabBuilds().length, 1);
+    const blocked = await tabA.recoverCrashedImports();
+    expect("older tab recovery unchecked",
+      blocked.checked, false);
+    expect("older tab block named",
+      blocked.olderTabBlocked, true);
+    expect("older tab recovery restores nothing",
+      blocked.recovered, 0);
+    expect("older tab blocked data untouched",
+      bothKeys(shared)(), "half imported|half seeds");
+    expect("older tab blocked window unended",
+      JSON.parse(shared.ls[
+        "radar-import-window:tabC"]).endedAt, null);
+    expect("older tab blocked snapshot stands",
+      Object.keys(shared.rows).some(k =>
+        k.indexOf(
+          "__radar_import_snapshot__:") === 0),
+      true);
+    /* The older tab reloads onto this build:
+       its presence record now names v407 and
+       recovery proceeds. */
+    shared.ls["radar-build-tab:tabOld"] =
+      JSON.stringify({ build: 407,
+        at: Date.now() });
+    const retried = await tabA.recoverCrashedImports();
+    expect("recovery after older reload checked",
+      retried.checked, true);
+    expect("recovery after older reload restored",
+      retried.recovered, 1);
+    expect("recovery after older reload state",
+      bothKeys(shared)(), "old words|old seeds");
+  }
+
+  /* An older tab becoming active during the
+     snapshot read stands this pass down at
+     the recheck, before any restore; once it
+     closes, recovery runs and a save after it
+     is never replayed over. */
+  {
+    const shared = freshShared();
+    seedCrashedImport(shared, 31000);
+    shared.getDelayByTab = { tabA: 350 };
+    const tabA = makeTabEnv("tabA", shared, {}, 0);
+    const recovering = tabA.recoverCrashedImports();
+    await sleep(150);
+    shared.ls["radar-build-tab:tabOld"] =
+      JSON.stringify({ build: 406,
+        at: Date.now() });
+    const blocked = await recovering;
+    expect("older tab mid-read unchecked",
+      blocked.checked, false);
+    expect("older tab mid-read restores nothing",
+      blocked.recovered, 0);
+    expect("older tab mid-read data untouched",
+      bothKeys(shared)(), "half imported|half seeds");
+    expect("older tab mid-read window unended",
+      JSON.parse(shared.ls[
+        "radar-import-window:tabC"]).endedAt, null);
+    delete shared.ls["radar-build-tab:tabOld"];
+    shared.getDelayByTab = {};
+    const retried = await tabA.recoverCrashedImports();
+    expect("recovery after older closes checked",
+      retried.checked, true);
+    expect("recovery after older closes state",
+      bothKeys(shared)(), "old words|old seeds");
+    expect("save after fenced recovery lands",
+      tabA.safeLocalSet(KEY, "after recovery words"),
+      true);
+    expect("save after fenced recovery stands",
+      shared.ls[KEY], "after recovery words");
+  }
+
+  /* A crashed older tab's leftover presence
+     record goes inactive instead of blocking
+     recovery forever, and a same-build tab
+     never blocks. */
+  {
+    const shared = freshShared();
+    seedCrashedImport(shared, 31000);
+    shared.ls["radar-build-tab:tabOld"] =
+      JSON.stringify({ build: 405,
+        at: Date.now() - 91000 });
+    shared.ls["radar-build-tab:tabSame"] =
+      JSON.stringify({ build: 407,
+        at: Date.now() });
+    const tabA = makeTabEnv("tabA", shared, {}, 0);
+    const result = await tabA.recoverCrashedImports();
+    expect("stale older presence checked",
+      result.checked, true);
+    expect("stale older presence recovered",
+      result.recovered, 1);
+    expect("stale older presence state restored",
+      bothKeys(shared)(), "old words|old seeds");
   }
 
   /* Control: no import running, save lands now. */

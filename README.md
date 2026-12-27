@@ -8201,6 +8201,82 @@ via OpenBible.info are CC BY 4.0. Full list in
     Download All unchanged, 217 files, about
     92 MB. Cache v406.
 
+
+225fo. Fence pre-v406 recovery v407
+    - v406 made recovery
+      claims, but a tab
+      running earlier code
+      takes no claim and
+      could still restore a
+      snapshot unclaimed
+      while newer recovery
+      was underway
+      (Copilot audit).
+    - Snapshot recovery now
+      announces this build
+      first, fencing older
+      tabs' normal saves,
+      then checks presence
+      records: an active tab
+      running an older build
+      must reload or close
+      before recovery
+      proceeds.
+    - The check repeats
+      after the snapshot
+      read, so an older tab
+      becoming active
+      mid-recovery stands
+      this pass down
+      unchecked before any
+      restore or window
+      ending.
+    - Presence heartbeats
+      every fifteen seconds
+      from v407; active
+      means announced within
+      ninety seconds, so a
+      crashed tab's leftover
+      record goes inactive
+      instead of blocking
+      recovery forever.
+    - A tab that itself
+      hears a newer build
+      stands down from
+      snapshot recovery too.
+    - Honest limit: a
+      pre-v391 tab has no
+      presence record or
+      handshake listener, and
+      an older tab idle in
+      the background past the
+      active window cannot be
+      proven active from
+      here; if it later acts,
+      the ended window and
+      deleted snapshot are
+      what it meets, and the
+      reload warning stands.
+      Clearing site data can
+      erase recovery;
+      exported .json remains
+      the only guaranteed
+      copy.
+    - Test cases: older
+      active tab racing
+      recovery blocked then
+      reload-then-recover,
+      older tab appearing
+      during the snapshot
+      read, stale leftover
+      presence and same-build
+      tab not blocking, in
+      scripts/test-recovery-conflict.mjs
+      (345 cases).
+    BSB untouched.
+    Download All unchanged, 217 files, about
+    92 MB. Cache v407.
+
 ## Design hierarchy (for builders)
 
 Moved out of the reader Guide in v377; readers

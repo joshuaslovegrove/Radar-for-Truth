@@ -1,3 +1,4 @@
+/* Fence pre-v406 recovery v407 (Copilot, Joshua Dec 27 2026 12:01 AM): v406 made recovery claims, but a tab running earlier code takes no claim and could still restore a snapshot without claiming it while newer recovery was underway, leaving the replay-over-a-newer-save race the claim was meant to prevent. Snapshot recovery now announces this build first, fencing older tabs' normal saves, then checks presence records: an active tab running an older build must reload or close before recovery proceeds, and the check repeats after the snapshot read so an older tab appearing mid-recovery stands this pass down unchecked instead of racing it. Presence heartbeats every fifteen seconds from v407, so active means announced within ninety seconds; a crashed tab's record goes inactive instead of blocking recovery forever. A tab that itself hears a newer build likewise stands down from recovery. Honest limit: a pre-v391 tab has no presence record or handshake listener, and an older tab idle in the background past the active window cannot be proven active from here; if it later acts, the ended window and deleted snapshot are what it meets, and the reload warning stands. Clearing site data can erase recovery; exported .json remains the only guaranteed copy. BSB untouched. Cache v407. */
 /* Serialize crash recovery v406 (Copilot, Joshua Dec 26 2026 11:54 PM): recoverCrashedImportsLocked gathered eligible windows, then awaited the snapshot read before restoring. Without Web Locks another tab could recover that same window and end it during the wait, while this pass still held its earlier list and could replay the snapshot afterward, overwriting a save made after the first recovery ended. Recovery is now claimed per window before the read — per-claimant records, earliest fresh claim wins after a settle, heartbeat while awaiting — and the window and claim are rechecked synchronously after the read, before any restore: an ended window is never replayed, a resumed importer is left alone, a completed import is cleaned up from its current record, and a lost claim fails closed. A claim abandoned past thirty seconds can be taken over, and the suspended tab's recheck is what stops its replay. Honest limit: a tab older than v406 takes no recovery claim and can still replay; the v391 fence stops its normal saves and warns in the newer tab — reload it. Clearing site data can erase recovery; exported .json remains the only guaranteed copy. BSB untouched. Cache v406. */
 /* Completion marker v405 (Copilot, Joshua Dec 26 2026 11:47 PM): on success the import deleted its pre-import snapshot and only ended its window later, so a crash in between left snapshotPersisted true with no row and v404 correctly failed closed, blocking future work even though the import had completed. The window now carries a completedAt marker, persisted and read back before the snapshot is deleted; recovery recognizes a completed window, leaves the imported state standing, ends the window, and cleans up the orphan snapshot row. If the marker itself is refused the snapshot is kept, never deleted unmarked. Honest limit: a pre-v405 finished import that crashed before its window ended still blocks under v404, because its window cannot prove completion; clearing site data can erase recovery, exported .json remains the only guaranteed copy. BSB untouched. Cache v405. */
 /* Missing snapshot row v404 (Copilot, Joshua Dec 26 2026 11:41 PM): recoverCrashedImportsLocked ended a crashed running import's window whenever its snapshot row was absent, treating the state as consistent. But v403 sets snapshotPersisted on the window before importing, so if IndexedDB loses or cannot return that row mid-import the data may be partially replaced. A missing row is now safe only when the window proves the snapshot was never persisted; snapshotPersisted with no row keeps the window blocking and reports recovery unchecked, so Export, later imports, and saves fail closed instead of declaring possibly partial data complete. Honest limit: a crash after a finished import deleted its snapshot but before the window ended also blocks this way, because the window cannot prove completion; clearing site data can erase recovery, exported .json remains the only guaranteed copy. BSB untouched. Cache v404. */
@@ -3527,7 +3528,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 406;
+const RADAR_BUILD = 407;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -3537,6 +3538,107 @@ function buildFenceDecision(ownBuild, seenBuild) {
 function unfencedTabDecision(ownBuild, presenceBuild) {
   return !presenceBuild || presenceBuild < ownBuild
     ? "warn" : "ignore";
+}
+/* Fence pre-v406 recovery v407 (Copilot):
+   presence records name each tab's build.
+   From v407 a tab heartbeats its record
+   every fifteen seconds; older tabs refresh
+   theirs on boot, focus, and becoming
+   visible — the moments a reader could set
+   that tab recovering. A record announced
+   within ninety seconds is an active tab;
+   older than that it may be a crashed tab's
+   leftover, and treating it as active would
+   block crash recovery forever with no tab
+   left to reload. */
+const BUILD_PRESENCE_ACTIVE_MS = 90000;
+function olderActiveTabBuilds() {
+  const out = [];
+  const now = Date.now();
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (!k || k.indexOf(BUILD_TAB_PREFIX) !== 0) {
+        continue;
+      }
+      const tab = k.slice(BUILD_TAB_PREFIX.length);
+      if (!tab || tab === writeTabId) continue;
+      let d = null;
+      try {
+        d = JSON.parse(
+          localStorage.getItem(k) || "null");
+      } catch (e) { d = null; }
+      if (!d || typeof d.build !== "number" ||
+          d.build >= RADAR_BUILD) {
+        continue;
+      }
+      /* An older record with no usable time
+         cannot prove it went inactive, so it
+         counts active and recovery waits. */
+      if (typeof d.at !== "number" ||
+          now - d.at <= BUILD_PRESENCE_ACTIVE_MS) {
+        out.push({ tab, build: d.build,
+          at: typeof d.at === "number" ? d.at : null });
+      }
+    }
+  } catch (e) { /* unreadable presence ignored */ }
+  return out;
+}
+let olderTabRecoveryWarnedAt = 0;
+function showOlderTabRecoveryWarning(older) {
+  if (Date.now() - olderTabRecoveryWarnedAt < 30000) {
+    return;
+  }
+  olderTabRecoveryWarnedAt = Date.now();
+  try {
+    let box = document.getElementById(
+      "olderTabRecoveryWarning");
+    if (!box) {
+      box = document.createElement("div");
+      box.id = "olderTabRecoveryWarning";
+      box.className = "storage-failure";
+      box.setAttribute("role", "alert");
+      const text = document.createElement("span");
+      text.className = "older-tab-recovery-text";
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "btn storage-failure-dismiss";
+      btn.textContent = "\u2715";
+      btn.setAttribute("aria-label",
+        "Dismiss the older tab recovery warning");
+      btn.addEventListener("click", () =>
+        box.classList.add("hidden"));
+      box.append(text, btn);
+      document.body.appendChild(box);
+    }
+    const builds = (older || [])
+      .map(o => "v" + o.build).join(", ");
+    box.querySelector(
+      ".older-tab-recovery-text").textContent =
+      "An older Radar tab (" + (builds || "older") +
+      ") is still open. Restoring a crashed " +
+      "import is paused until that tab reloads " +
+      "or closes, so two tabs cannot restore " +
+      "the same snapshot and overwrite newer " +
+      "words. Nothing was restored or marked " +
+      "backed up yet. Reload or close the older " +
+      "tab, then try again here.";
+    box.classList.remove("hidden");
+  } catch (e) { /* warning is best-effort; gate stands */ }
+}
+function recoveryBlockedByOlderTab() {
+  /* This tab itself heard a newer build: it
+     is the older tab, so it stands down from
+     snapshot recovery and lets the newer tab
+     own it after this one reloads. */
+  if (fencedByNewerBuild) return true;
+  const older = olderActiveTabBuilds();
+  if (!older.length) return false;
+  if (typeof showOlderTabRecoveryWarning ===
+      "function") {
+    showOlderTabRecoveryWarning(older);
+  }
+  return true;
 }
 function showBuildFenceWarning() {
   try {
@@ -3644,6 +3746,13 @@ try {
       });
   }
 } catch (e) { /* storage + channel roads stand */ }
+function refreshBuildPresence() {
+  try {
+    localStorage.setItem(BUILD_TAB_PREFIX + writeTabId,
+      JSON.stringify({ build: RADAR_BUILD,
+        at: Date.now() }));
+  } catch (e) { /* presence is best-effort */ }
+}
 function announceBuild() {
   try {
     const standing = JSON.parse(
@@ -3657,9 +3766,7 @@ function announceBuild() {
         { build: RADAR_BUILD, tab: writeTabId,
           at: Date.now() }));
     }
-    localStorage.setItem(BUILD_TAB_PREFIX + writeTabId,
-      JSON.stringify({ build: RADAR_BUILD,
-        at: Date.now() }));
+    refreshBuildPresence();
   } catch (e) { /* announcement is best-effort */ }
   try {
     if (buildChannel) {
@@ -3669,6 +3776,17 @@ function announceBuild() {
   } catch (e) { /* channel is best-effort */ }
 }
 announceBuild();
+/* Presence heartbeat v407: keep this tab's
+   build record fresh while it lives, so a
+   newer tab can tell an active older tab
+   from a crashed tab's leftover record. */
+const buildPresenceHeartbeat = setInterval(
+  refreshBuildPresence, 15000);
+if (buildPresenceHeartbeat &&
+    typeof buildPresenceHeartbeat.unref ===
+      "function") {
+  buildPresenceHeartbeat.unref();
+}
 window.addEventListener("focus", announceBuild);
 document.addEventListener("visibilitychange", () => {
   if (!document.hidden) announceBuild();
@@ -4920,6 +5038,28 @@ async function recoverCrashedImportsLocked(
   const windows = readImportWindows().filter(w =>
     w.id !== excludeWindowId &&
     importCrashRecoveryEligible(w));
+  if (windows.length) {
+    /* Fence pre-v406 recovery v407 (Copilot):
+       announce this build first so older tabs
+       hearing it stop saving, then refuse to
+       restore a snapshot while an active tab
+       running an older build stands. That tab
+       takes no recovery claim, so recovering
+       beside it could replay the snapshot over
+       a save made after this pass ends. It must
+       reload or close first; recovery reports
+       unchecked and Export, imports, and saves
+       fail closed rather than race it. */
+    if (typeof announceBuild === "function") {
+      announceBuild();
+    }
+    if (typeof recoveryBlockedByOlderTab ===
+          "function" &&
+        recoveryBlockedByOlderTab()) {
+      return { checked: false, recovered: 0,
+        cleared: 0, olderTabBlocked: true };
+    }
+  }
   for (const gathered of windows) {
     /* Serialize crash recovery v406 (Copilot):
        claim this window's recovery before the
@@ -4959,6 +5099,20 @@ async function recoverCrashedImportsLocked(
       const recheck = recheckImportRecoveryClaim(
         gathered, claim.claimedAt);
       if (recheck.ended || recheck.ineligible) {
+        continue;
+      }
+      /* Fence pre-v406 recovery v407: an older
+         tab that became active during the
+         snapshot read could restore unclaimed
+         beside this pass. Stand down unchecked
+         before any restore or window ending;
+         the claim clears in the finally below
+         and a later pass runs once that tab
+         reloads or closes. */
+      if (typeof recoveryBlockedByOlderTab ===
+            "function" &&
+          recoveryBlockedByOlderTab()) {
+        checked = false;
         continue;
       }
       if (!recheck.window) {
@@ -5449,6 +5603,18 @@ function restoreRecoveryWritesLocked() {
     let checked = true;
     if (typeof recoverCrashedImportsLocked ===
         "function") {
+      /* Fence pre-v406 recovery v407: ending a
+         dead window here is recovery too, so an
+         active older tab blocks it the same way
+         instead of racing an unclaimed restore. */
+      const eligible = readImportWindows().filter(w =>
+        importCrashRecoveryEligible(w));
+      if (eligible.length &&
+          typeof recoveryBlockedByOlderTab ===
+            "function" &&
+          recoveryBlockedByOlderTab()) {
+        return Promise.resolve(false);
+      }
       readImportWindows().forEach(w => {
         if (!importCrashRecoveryEligible(w)) return;
         if (typeof w.completedAt === "number") {
@@ -6067,7 +6233,7 @@ function serializeBackupImport(runImport) {
         snapshotPersisted,
         completedAt: importCompletedAt,
         build: typeof RADAR_BUILD !== "undefined"
-          ? RADAR_BUILD : 406,
+          ? RADAR_BUILD : 407,
         endedAt: endedAt || null }));
       /* Import window record v400 (Copilot):
          a swallowed refusal here hid the import
@@ -34638,7 +34804,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v406";
+const OFFLINE_CACHE = "radar-reference-completion-v407";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
