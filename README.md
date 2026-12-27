@@ -6851,3 +6851,36 @@ via OpenBible.info are CC BY 4.0. Full list in
     BSB untouched.
     Download All unchanged, 217 files, about
     92 MB. Cache v372.
+
+225eg. Visual weight & density v373
+    (Dec 26, 2026; Joshua 8:18 PM).
+    Points:
+    - Not every element competes
+      equally: primary content
+      feels heavier — Scripture
+      and Plain sense full ink,
+      medium weight naming the
+      meaning, more air around.
+    - Supporting UI feels
+      lighter: secondary actions,
+      labels, and disclaimers
+      tertiary, regular weight,
+      quieter borders, transparent
+      ground — never faint.
+    - Density varies by job:
+      long reading screens run
+      airier, verse rhythm one
+      grid rung up; tool and
+      action screens run tighter,
+      Search, Study, and Journal
+      cards one rung closer.
+    - Targets never shrink below
+      their floors; Easy reading
+      keeps larger room in both
+      densities; print keeps its
+      measure.
+    - Guide Pills and Points
+      names the rule.
+    BSB untouched.
+    Download All unchanged, 217 files, about
+    92 MB. Cache v373.

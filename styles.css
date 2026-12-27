@@ -7040,3 +7040,65 @@ input,textarea,select{background:var(--level-page)}
 @media print{
   .seed-popup-overlay{display:none !important}
 }
+
+
+/* Visual weight & density v373 (Joshua, Dec 26 2026,
+   8:18 PM): not every element competes equally.
+   Primary content feels heavier — Scripture and
+   Plain sense carry full ink, medium weight where
+   it names the meaning, and more air around them.
+   Supporting UI feels lighter — secondary actions,
+   labels, and disclaimers keep tertiary size,
+   regular weight, quieter borders, transparent
+   ground. Density varies by job: long reading
+   screens run airier (verse rhythm one grid rung
+   up, chapter head breathing room), while tool
+   and action screens run tighter (Search, Study,
+   and Journal cards one rung closer, list rows
+   compact) — targets never shrink below their
+   floors. Easy reading keeps its larger room in
+   both densities; print keeps its own measure. */
+:root{
+  --density-read-gap:var(--space-4);
+  --density-tool-pad:var(--space-3);
+  --density-tool-gap:var(--space-3);
+}
+/* Reading: airier and heavier. */
+#view-read{padding:var(--space-5) var(--space-4)}
+.verses{line-height:1.68; color:var(--text)}
+.verses p,.bsb-block{margin:0 0 var(--density-read-gap)}
+#view-read .chapter-heading{
+  margin-top:var(--space-4); margin-bottom:var(--space-3);
+}
+.word-glance{padding:var(--space-4); margin-top:var(--space-3)}
+.plain-sense{font-weight:var(--weight-medium)}
+/* Supporting UI: lighter, never faint. */
+.btn.secondary-action{
+  background:transparent; border-width:1.5px;
+  font-weight:var(--weight-regular);
+}
+.note,.legend,.seed-line,.study-subtitle,
+.study-popup-intro,.trust-bar{
+  font-weight:var(--weight-regular);
+}
+/* Tools: tighter cards and rows, same targets. */
+#view-search .card,#view-study .card,
+#view-journal .card{
+  padding:var(--density-tool-pad);
+  margin-bottom:var(--density-tool-gap);
+}
+.journal-entry,.search-result{padding:var(--space-3) 0}
+.panel-foot{gap:var(--space-2)}
+/* Easy reading: airier still, tools keep room. */
+html[data-easy="on"] #view-read{padding:var(--space-6) var(--space-5)}
+html[data-easy="on"] .verses p,
+html[data-easy="on"] .bsb-block{margin-bottom:var(--space-5)}
+html[data-easy="on"] #view-search .card,
+html[data-easy="on"] #view-study .card,
+html[data-easy="on"] #view-journal .card{
+  padding:var(--space-4); margin-bottom:var(--space-4);
+}
+@media print{
+  #view-read{padding:0}
+  .verses p,.bsb-block{margin-bottom:12pt}
+}

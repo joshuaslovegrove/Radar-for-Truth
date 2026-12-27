@@ -1,3 +1,4 @@
+/* v373 visual weight & density: reading airier and heavier, supporting UI lighter, tools tighter. */
 /* v372 progressive disclosure: essential first, phone bottom sheets for complex secondary content. */
 /* v371 layering & depth: four near-flat levels, dark lightness over heavy shadow. */
 /* v370 proximity & grouping: tight related groups, clear section breaks, nested cards lighten. */
@@ -800,7 +801,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v372";
+const CACHE = "radar-reference-completion-v373";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
