@@ -3894,7 +3894,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 441;
+const RADAR_BUILD = 442;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -27071,7 +27071,8 @@ const PANEL_EXPLAINERS = {
       "STEPBible's gloss, Strong's number, and the " +
       "grammar code for that exact occurrence, " +
       "decoded in plain words under the ribbon. " +
-      "Tap a card and the panel jumps to that word. " +
+      "Tap a card to see its parsing in place; " +
+      "the Dig button under it jumps to that word. " +
       "Data: STEPBible TAHOT/TAGNT (CC BY 4.0); NT " +
       "follows the Nestle-Aland reading, so Mark " +
       "16:9–20 and John 7:53–8:11 stand labeled " +
@@ -28274,7 +28275,7 @@ function appendMorphRibbon(parent, opts) {
       "wheel, or arrow keys for the rest. Each " +
       "card: Hebrew, how it sounds, STEPBible's " +
       "English gloss, Strong's number and grammar " +
-      "code. Tap a card to dig that word. [Brackets] " +
+      "code. Tap a card to see its parsing here. [Brackets] " +
       "mark words supplied in English; <angle " +
       "brackets> mark Hebrew best left untranslated."
     : "Reverse interlinear: the Greek words of " +
@@ -28285,7 +28286,7 @@ function appendMorphRibbon(parent, opts) {
       "word), Strong's number and grammar code; " +
       "use the ▶ arrow, drag, wheel, or arrow " +
       "keys for the rest. Tap " +
-      "a card to dig that word. [Brackets] mark " +
+      "a card to see its parsing here. [Brackets] mark " +
       "words supplied in English; <angle brackets> " +
       "mark Greek best left untranslated.";
   body.appendChild(intro);
@@ -28331,7 +28332,7 @@ function appendMorphRibbon(parent, opts) {
       ribbon.setAttribute("aria-label",
         "Words of " + refText(ref) + " in " +
         (meta.testament === "OT" ? "Hebrew" : "Greek") +
-        " order — tap a card to dig that word");
+        " order — tap a card to see its parsing");
       if (meta.testament === "OT") ribbon.dir = "rtl";
       const detail = document.createElement("div");
       detail.className = "morph-detail";
@@ -28375,6 +28376,23 @@ function appendMorphRibbon(parent, opts) {
               "occurrence, not of the dictionary word."),
           "morph-code");
         detail.append(head, plain, badgeRow);
+        /* v442 (Joshua Dec 27, 2026 4:10 PM): card tap
+           stays here showing parsing; jumping to that
+           word's dive is this explicit button only. */
+        const digNum = morphDiggableNumber(tok.strongs);
+        if (digNum) {
+          const digRow = document.createElement("p");
+          const digBtn = document.createElement("button");
+          digBtn.type = "button";
+          digBtn.className = "btn morph-dig";
+          digBtn.textContent = "Dig this word \u25b8 " + digNum;
+          digBtn.addEventListener("click", () => {
+            closeAllSeedPopups(false);
+            branchToNumber(digNum);
+          });
+          digRow.appendChild(digBtn);
+          detail.appendChild(digRow);
+        }
       };
       tokens.forEach((tok, i) => {
         const card = document.createElement("button");
@@ -28421,23 +28439,19 @@ function appendMorphRibbon(parent, opts) {
           (tok.gloss ? ", gloss “" + tok.gloss + "”" : "") +
           (tok.strongs ? ", " + tok.strongs : "") +
           ", " + decodeMorph(tok.code, meta.testament) +
-          (diggable
-            ? " — tap to dig this word"
-            : " — tap for its parsing"));
+          " — tap for its parsing here");
         card.addEventListener("click", () => {
-          if (diggable) {
-            closeAllSeedPopups(false);
-            branchToNumber(diggableNumber);
-          } else {
-            ribbon.querySelectorAll(".morph-card-current")
-              .forEach(el => {
-                el.classList.remove("morph-card-current");
-                el.removeAttribute("aria-current");
-              });
-            card.classList.add("morph-card-current");
-            card.setAttribute("aria-current", "true");
-            showDetail(tok, "");
-          }
+          /* v442: tap selects and shows parsing in
+             place — never jumps away. Dig button in
+             the detail box does the jumping. */
+          ribbon.querySelectorAll(".morph-card-current")
+            .forEach(el => {
+              el.classList.remove("morph-card-current");
+              el.removeAttribute("aria-current");
+            });
+          card.classList.add("morph-card-current");
+          card.setAttribute("aria-current", "true");
+          showDetail(tok, "This occurrence \u2014 ");
         });
         ribbon.appendChild(card);
       });
@@ -28487,10 +28501,9 @@ function appendMorphRibbon(parent, opts) {
       } else {
         const p = document.createElement("p");
         p.className = "note morph-detail-prompt";
-        p.textContent = "Tap a card to dig that word — " +
-          "its parsing stands in that word's Reference " +
-          "summary; prefix and suffix cards show their " +
-          "parsing here.";
+        p.textContent = "Tap a card to see its parsing " +
+          "here; the Dig button under it opens that " +
+          "word's full dive.";
         detail.appendChild(p);
       }
     }).catch(() => {
@@ -38472,7 +38485,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v441";
+const OFFLINE_CACHE = "radar-reference-completion-v442";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

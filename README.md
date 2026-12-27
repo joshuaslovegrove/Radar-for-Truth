@@ -9999,6 +9999,14 @@ via OpenBible.info are CC BY 4.0. Full list in
     so Reference never clips. Stored mode
     values unchanged. BSB exact. Cache v441.
 
+225gx. Morphology card tap v442 (Joshua Dec 27
+    2026, 4:10 PM): tapping an Original order
+    card no longer jumps away to that word's
+    dive. Tap selects the card and shows its
+    parsing in place; an explicit "Dig this
+    word" button under the parsing does the
+    jumping. BSB exact. Cache v442.
+
 ## Design hierarchy (for builders)
 
 Moved out of the reader Guide in v377; readers
