@@ -1,3 +1,16 @@
+/* Meta audit fact-check v438 (Joshua Dec 27
+   2026 1:36 PM): Meta saw no source, so its
+   claims were checked against code. Export
+   identity already labeled every tier; non-BSB
+   copies now say not BSB in the payload itself.
+   Import already showed before-counts and
+   Merge/Replace choice; it now also reports
+   after-counts, kept across the reload. Mode
+   switch closes an open verse pill so a
+   Reference drawer cannot leak into Kid.
+   Diff marks carry a spoken label. Tier
+   button stays between Prev and Next per
+   Joshua's own 1:14 PM ruling. Cache v438. */
 /* Simplify v437 (Joshua Dec 27 2026 1:24 PM
    "Try to simplify everything then do a
    integrity check"): verse-pill Copy verse /
@@ -3859,7 +3872,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 437;
+const RADAR_BUILD = 438;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -10454,8 +10467,11 @@ function paintReadingTierBtn() {
     els.readingTierPanel.classList.add("hidden");
     btn.setAttribute("aria-expanded", "false");
   }
-  btn.textContent = READING_TIERS[readingTier][0] +
-    " \u25be";
+  /* v438: button stays between Prev and Next
+     (Joshua 1:14 + 1:38 PM); "Text:" prefix
+     makes its job plain at a glance. */
+  btn.textContent = "Text: " +
+    READING_TIERS[readingTier][0] + " \u25be";
   btn.setAttribute("aria-label", "Reading text: " +
     READING_TIERS[readingTier][1] +
     ". Tap to choose the reading tier");
@@ -10613,6 +10629,13 @@ function setDiveMode(mode, opts) {
   }
   if (diveMode === mode) { applyDiveMode(); return; }
   diveMode = mode;
+  /* Meta audit v438: an open verse pill (Compare
+     tiers drawer inside) must not survive a mode
+     switch — Reference content leaking into Kid
+     through a standing pill is a mode leak. */
+  if (typeof closeVersePill === "function") {
+    closeVersePill();
+  }
   applyDiveMode();
   /* Reading tier v437: Kid reads BSB only, so a
      mode switch re-reads the chapter in the
@@ -18911,6 +18934,8 @@ function renderTierDiff(bsbText, tierText, host, precomputed) {
     const mark = document.createElement("mark");
     mark.className = "tier-diff";
     mark.title = "Differs from the BSB";
+    mark.setAttribute("aria-label",
+      part.text.trim() + " (differs from the BSB)");
     mark.textContent = part.text;
     host.appendChild(mark);
   });
@@ -19297,7 +19322,7 @@ function openCompareTiers(pill, b, c, v, ref, btn) {
         diffVersePara(text, host, "majority");
         if (text) copyBtn("Copy Majority verse",
           '"' + text + '" — ' + (placedRef || ref) +
-          " (MSB)", host);
+          " (MSB — Majority Standard Bible, not BSB)", host);
       }).catch(() => {
         if (!host.isConnected) return;
         loadingM.textContent = "Could not load Majority — " +
@@ -19333,8 +19358,8 @@ function openCompareTiers(pill, b, c, v, ref, btn) {
       if (text) copyBtn(
         isLiteral ? "Copy Literal verse" : "Copy Annotated verse",
         '"' + text + '" — ' + ref +
-        (isLiteral ? " (BLB - Early Draft)"
-                   : " (BAB - Early Draft)"), host);
+        (isLiteral ? " (BLB - Early Draft, not BSB)"
+                   : " (BAB - Early Draft, not BSB)"), host);
     }).catch(() => {
       if (!host.isConnected) return;
       loading.textContent = "Could not load this tier — " +
@@ -37711,6 +37736,14 @@ function setupBackup() {
   }
   const status = $("backupStatus");
   const say = msg => { status.textContent = msg; };
+  try {
+    const importNotice =
+      sessionStorage.getItem("radarImportNotice");
+    if (importNotice) {
+      sessionStorage.removeItem("radarImportNotice");
+      say(importNotice);
+    }
+  } catch (e) {}
   /* Export waits v392, serialize recovery v395
      (Copilot): no export road reads stored or
      pending words until recovery reconciliation
@@ -38034,7 +38067,16 @@ function setupBackup() {
       return;
     }
     pendingImport = null;
-    say(verb + ". Reloading so everything stands in its place…");
+    /* Meta audit v438: after-counts, kept across
+       the reload so the reader can read them. */
+    const afterMsg = verb + ". Now here: " +
+      countsInWords(backupCounts(data)) + ".";
+    try {
+      sessionStorage.setItem("radarImportNotice",
+        afterMsg);
+    } catch (e) {}
+    say(afterMsg +
+      " Reloading so everything stands in its place…");
     setTimeout(() => location.reload(), 600);
     }).then(result => {
       if (result && result.importSnapshotRecovered) {
@@ -38280,7 +38322,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v437";
+const OFFLINE_CACHE = "radar-reference-completion-v438";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

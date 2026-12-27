@@ -9940,6 +9940,23 @@ via OpenBible.info are CC BY 4.0. Full list in
     Nothing removed; Scripture, tier labels, and
     draft honesty untouched. Cache v437.
 
+225gt. Meta audit fact-check v438 (Joshua Dec 27
+    2026, 1:36 PM): Meta saw no source files, so
+    its claims were checked against code, not
+    taken on faith. Already standing: every copy
+    payload labeled its tier, plain sense labeled
+    not Scripture, import showed before-counts
+    with Merge/Replace choice and recovery
+    snapshot, diffs bold underlined exact tokens.
+    Fixed: non-BSB copies now say not BSB in the
+    payload; import reports after-counts kept
+    across reload; mode switch closes an open
+    verse pill so Reference cannot leak into Kid;
+    diff marks carry spoken labels. Refused:
+    moving the tier button out from between Prev
+    and Next — Joshua's own 1:14 PM ruling put it
+    there for the curious. Cache v438.
+
 ## Design hierarchy (for builders)
 
 Moved out of the reader Guide in v377; readers
