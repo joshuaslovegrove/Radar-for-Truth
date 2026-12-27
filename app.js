@@ -1,3 +1,4 @@
+/* Settings compact v362 (Joshua Dec 26 2026 8:06 PM): Settings keeps four compact controls on the surface \u2014 text size, theme, reading style, deep dive mode \u2014 grouped with no supporting microcopy under the options (the dive-mode note stands only for a link visit, naming that the saved mode is unchanged). Easy reading demotes into collapsed Advanced beside the Word Panel classroom and quick switches, because text size alone does not cover its bigger targets, spacing, contrast, header, and print; Guide shortcuts open Advanced first. Summary rows stand as compact two-column tiles. BSB untouched. Cache v362. */
 /* Guide orientation v361 (Joshua Dec 26, 2026 8:05 PM): mission + principles lead the Guide; Word Walks, Trail, Settings, jump chips, and all topics stand one level deeper behind quiet folds; search stays. BSB untouched. Cache v361. */
 /* Cut/demote v360 (Joshua Dec 26, 2026 8:03 PM): repeated Radar labels shrink to tiny \u25d0 tags (said once in Guide/first dive, full wording in Guide/Sources/copied text, Kid retelling unchanged), section explanatory paragraphs demote smaller and muted, ? lesson marks sit fainter until hover/focus and rest in Reference, the Guided context line reads Context and waits behind More ways to dig, and the Reference stepper drops its sublabels and path ? so one quiet row stands. BSB untouched. Cache v360. */
 /* Rhythm highlight header v359 (Joshua Dec 26, 2026 8:02 PM): slightly tighter vertical rhythm between verses, calmer active-verse highlight with a less heavy background, and a thinner top header. Targets stay 48px; Easy reading keeps its taller lines, roomier spacing, high-contrast highlight, and larger header pills. BSB untouched. Cache v359. */
@@ -5269,14 +5270,19 @@ function applyDiveMode() {
       MODE_LABELS[mode] +
       (diveMode === mode ? " (chosen)" : ""));
   });
-  if (els.diveModeNote) els.diveModeNote.textContent =
-    DIVE_MODE_NOTES[diveMode] +
-    (sessionDiveMode
-      ? " " + MODE_LABELS[diveMode] +
-        " for this visit (from a link) — your saved" +
+  /* Settings compact v362: no microcopy under the
+     mode selector; the note stands only for a link
+     visit, where saved-vs-session must be named. */
+  if (els.diveModeNote) {
+    els.diveModeNote.textContent = sessionDiveMode
+      ? MODE_LABELS[diveMode] +
+        " for this visit (from a link) \u2014 your saved" +
         " mode is unchanged. Choose a mode here" +
         " to keep it."
-      : "");
+      : "";
+    els.diveModeNote.classList.toggle("hidden",
+      !sessionDiveMode);
+  }
   paintPanelModeSwitch();
   if (!sessionDiveMode) store.set("diveMode", diveMode);
   paintHelpModes();
@@ -5447,11 +5453,9 @@ function paintClassroomSettings() {
       (open ? " (chosen)" : ""));
   }
   if (els.classroomNote) {
-    els.classroomNote.textContent = classroom.grandfathered
-      ? "Existing reader: fully open. Starter resets only locks. Saved words, journal, progress stay. Guided only."
-      : open
-      ? "Everything open is on. Starter resets only locks. Saved words, journal, progress stay. Guided only."
-      : "Starter is on. Only panel locks change. Saved words, journal, progress stay. Scripture, Listen, Save, Search never lock.";
+    els.classroomNote.textContent =
+      "Starter resets locks only. Saved words stay. " +
+      "Scripture never locks.";
   }
 }
 if (els.classroomStarterBtn) {
@@ -6114,8 +6118,9 @@ const GUIDE_POPUPS = {
   settings: {
     title: "Guide — Settings",
     points: [
-      "Switches first: marks and prompts. Easy reading stands in Reading.",
-      "Seeds next: Reading, Listen, Backup, Offline, Sources, Guide.",
+      "First: text size, theme, reading, deep dive.",
+      "Advanced next: Easy reading, classroom, marks.",
+      "Tiles last: Listen, Backup, Offline, Sources, Guide, request.",
       "Tap a seed: choices open in a popup.",
       "Close returns exact — nothing moves underneath."
     ],
@@ -6234,10 +6239,12 @@ function openSettingsAt(which) {
         ? els.classroomOpenBtn
         : els.classroomStarterBtn)
     : els.questionSwitch;
-  /* Settings density v356: classroom and ? marks live
-     in Advanced — a shortcut there opens it first. */
-  if (which === "classroom" || which === "question" || !which ||
-      (which !== "easy" && which !== "mode" && which !== "offline"))
+  /* Settings compact v362: Easy reading, classroom,
+     and ? marks live in Advanced — a shortcut there
+     opens it first. */
+  if (which === "easy" || which === "classroom" ||
+      which === "question" || !which ||
+      (which !== "mode" && which !== "offline"))
     setSettingsAdvanced(true);
   if (seedFor[which]) openSettingsSeed(seedFor[which]);
   if (target) {
@@ -31086,7 +31093,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v361";
+const OFFLINE_CACHE = "radar-reference-completion-v362";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

@@ -6329,3 +6329,30 @@ html[data-easy="on"] .guide-mission-pill{min-height:56px}
 .guide-more[open]>summary,.guide-topics[open]>summary,.guide-jump[open]>summary{margin-bottom:8px}
 html[data-easy="on"] .guide-more>summary,html[data-easy="on"] .guide-topics>summary,html[data-easy="on"] .guide-jump>summary{min-height:56px}
 .guide-accordion-rows .settings-seed-pill{min-height:48px;padding:8px 14px}
+
+/* Settings compact v362 (Joshua Dec 26 2026,
+   8:06 PM): one compact core group, no microcopy
+   under options, Advanced collapsed, summary
+   tiles two across. Targets stay 48px; Easy
+   reading grows rows and tiles back. */
+.settings-core{display:flex;flex-direction:column;gap:6px}
+.settings-core-row{min-height:52px}
+.settings-choice-row{display:flex;align-items:center;gap:10px;padding:2px 2px 2px 14px}
+.settings-choice-row .settings-switch-label{flex:none;min-width:76px}
+.settings-choice-control{flex:1 1 auto;min-width:0}
+.settings-session-note{margin:0 4px}
+.settings-advanced-note{font-size:.82em}
+.settings-advanced-btn{min-height:52px;flex-direction:row;justify-content:space-between;text-align:left;padding:8px 16px;border-radius:16px}
+.settings-summary-rows{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.settings-summary-rows .settings-seed-pill{min-height:52px;padding:8px 12px;border-radius:16px}
+.settings-summary-rows .settings-seed-pill span{font-size:.78em}
+html[data-easy="on"] .settings-core{gap:10px}
+html[data-easy="on"] .settings-core-row{min-height:64px}
+html[data-easy="on"] .settings-choice-row{flex-direction:column;align-items:stretch;padding:4px 2px}
+html[data-easy="on"] .settings-advanced-btn{min-height:64px}
+html[data-easy="on"] .settings-summary-rows{grid-template-columns:1fr;gap:10px}
+html[data-easy="on"] .settings-summary-rows .settings-seed-pill{min-height:64px}
+@media (max-width:340px){
+  .settings-choice-row{flex-direction:column;align-items:stretch;padding:2px}
+  .settings-summary-rows{grid-template-columns:1fr}
+}

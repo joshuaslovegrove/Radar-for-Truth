@@ -93,22 +93,15 @@ if(q.get('mode')==='kid')document.body.classList.add('trail-focus');}}catch(e){}
            the panel. Close returns to the seed exact;
            Settings underneath never scrolls. Every
            control keeps its id and handler. -->
-      <div id="settingsReadingBody" class="settings-reading-open">
-        <!-- Declutter v328: Text & Display and Deep dive mode stand open at the top of Settings. -->
-      <!-- Minimalist cleanup v325: Easy reading and
-           A-/A+ stand together under Text & Display;
-           Guide carries only a link here. -->
-      <p class="aa-label">Text &amp; Display</p>
-      <div class="settings-switch-row">
-        <span class="settings-switch-label" id="easySwitchLabel">Easy reading</span>
-        <button id="easySwitch" class="settings-switch" type="button" role="switch" aria-checked="false" aria-labelledby="easySwitchLabel" ><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span><span class="switch-word">Off</span></button>
-      </div>
-      <!-- Settings density v356 (Joshua, Dec 26 2026,
-           7:56 PM): fewer visible choices — text size is
-           one control, theme one toggle, deep dive one
-           selector; classroom and quick switches wait in
-           collapsed Advanced below. -->
-      <div class="settings-switch-row">
+      <div id="settingsReadingBody" class="settings-reading-open settings-core" role="group" aria-label="Reading settings">
+        <!-- Settings compact v362 (Joshua Dec 26 2026,
+             8:06 PM): one compact group — text size,
+             theme, reading style, deep dive mode.
+             No supporting microcopy under the options.
+             Easy reading waits in Advanced below: text
+             size alone does not cover its bigger
+             targets, spacing, contrast, and print. -->
+      <div class="settings-switch-row settings-core-row">
         <span class="settings-switch-label" id="aaFontLabel">Text size</span>
         <div class="text-size-control" role="group" aria-labelledby="aaFontLabel">
           <button id="fontDown" class="btn text-size-btn" type="button" aria-label="Smaller text">A−</button>
@@ -116,30 +109,33 @@ if(q.get('mode')==='kid')document.body.classList.add('trail-focus');}}catch(e){}
           <button id="fontUp" class="btn text-size-btn" type="button" aria-label="Larger text">A+</button>
         </div>
       </div>
-      <div class="settings-switch-row">
-        <span class="settings-switch-label" id="aaThemeLabel">Dark theme</span>
+      <div class="settings-switch-row settings-core-row">
+        <span class="settings-switch-label" id="aaThemeLabel">Theme</span>
         <button id="themeToggle" class="settings-switch" type="button" role="switch" aria-checked="true" aria-labelledby="aaThemeLabel"><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span><span class="switch-word">Dark</span></button>
       </div>
-      <p class="aa-label" id="aaReadingModeLabel">Reading</p>
-      <div class="aa-row segmented-pair" role="group" aria-labelledby="aaReadingModeLabel">
-        <button id="readingScroll" class="btn aa-half" type="button" aria-pressed="true">✓ Scroll</button>
-        <button id="readingPages" class="btn aa-half" type="button" aria-pressed="false">Pages</button>
+      <div class="settings-core-row settings-choice-row">
+        <span class="settings-switch-label" id="aaReadingModeLabel">Reading</span>
+        <div class="aa-row segmented-pair settings-choice-control" role="group" aria-labelledby="aaReadingModeLabel">
+          <button id="readingScroll" class="btn aa-half" type="button" aria-pressed="true">✓ Scroll</button>
+          <button id="readingPages" class="btn aa-half" type="button" aria-pressed="false">Pages</button>
+        </div>
       </div>
-      <!-- Dive modes v68 (Joshua, Dec 24 2026, 11:18 AM):
-           Kid / Light / Heavy change how deep a word dive
-           goes — never the BSB words themselves. Light is
-           the default and the depth existing readers keep
-           until they choose otherwise. -->
-      <p class="aa-label" id="aaDiveModeLabel">Deep dive mode</p>
-      <div class="aa-row dive-mode-row" role="group" aria-labelledby="aaDiveModeLabel">
-        <button id="diveModeKid" class="btn aa-third" type="button" aria-pressed="false" aria-label="Deep dive mode: Kid">Kid</button>
-        <button id="diveModeLight" class="btn aa-third" type="button" aria-pressed="true" aria-label="Deep dive mode: Guided">Guided</button>
-        <button id="diveModeHeavy" class="btn aa-third" type="button" aria-pressed="false" aria-label="Deep dive mode: Reference">Reference</button>
+      <div class="settings-core-row settings-choice-row">
+        <span class="settings-switch-label" id="aaDiveModeLabel">Deep dive</span>
+        <div class="aa-row dive-mode-row settings-choice-control" role="group" aria-labelledby="aaDiveModeLabel">
+          <button id="diveModeKid" class="btn aa-third" type="button" aria-pressed="false" aria-label="Deep dive mode: Kid">Kid</button>
+          <button id="diveModeLight" class="btn aa-third" type="button" aria-pressed="true" aria-label="Deep dive mode: Guided">Guided</button>
+          <button id="diveModeHeavy" class="btn aa-third" type="button" aria-pressed="false" aria-label="Deep dive mode: Reference">Reference</button>
+        </div>
       </div>
-      <p class="aa-note" id="diveModeNote">Guided: Plain sense first, deeper popups on tap — the teacher classroom.</p>
+      <p class="aa-note settings-session-note hidden" id="diveModeNote" role="status"></p>
       </div>
-      <button id="settingsAdvancedBtn" class="settings-seed-pill settings-advanced-btn" type="button" aria-expanded="false" aria-controls="settingsAdvancedBody"><strong>Advanced</strong><span>Classroom · marks · prompts</span></button>
+      <button id="settingsAdvancedBtn" class="settings-seed-pill settings-advanced-btn" type="button" aria-expanded="false" aria-controls="settingsAdvancedBody"><strong>Advanced</strong><span>Easy reading · classroom · marks</span></button>
       <div id="settingsAdvancedBody" class="settings-advanced-body hidden">
+      <div class="settings-switch-row">
+        <span class="settings-switch-label" id="easySwitchLabel">Easy reading</span>
+        <button id="easySwitch" class="settings-switch" type="button" role="switch" aria-checked="false" aria-labelledby="easySwitchLabel" ><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span><span class="switch-word">Off</span></button>
+      </div>
       <!-- Classroom options v214 (Joshua, Dec 25 2026,
            ~12:45 PM screenshot: "Word panel classroom
            need options"): Starter unlocks and Everything
@@ -151,7 +147,7 @@ if(q.get('mode')==='kid')document.body.classList.add('trail-focus');}}catch(e){}
         <button id="classroomStarterBtn" class="btn aa-half classroom-option" type="button" aria-pressed="false" aria-label="Word Panel classroom: Starter unlocks">Starter unlocks</button>
         <button id="classroomOpenBtn" class="btn aa-half classroom-option" type="button" aria-pressed="true" aria-label="Word Panel classroom: Everything open (chosen)">✓ Everything open</button>
       </div>
-      <p class="aa-note" id="classroomNote" role="status">Starter opens parts as curiosity reaches them. Scripture, Listen, Save, Search never lock.</p>
+      <p class="aa-note settings-advanced-note" id="classroomNote" role="status">Scripture never locks.</p>
       <div class="settings-toggles" role="group" aria-label="Quick switches">
       <div class="settings-switch-row">
         <span class="settings-switch-label" id="studyMarksToggleLabel">Study marks</span>
@@ -176,7 +172,7 @@ if(q.get('mode')==='kid')document.body.classList.add('trail-focus');}}catch(e){}
         <button id="settingsListenSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Listen</strong><span id="settingsListenStatus">Normal speed</span></button>
         <button id="settingsBackupSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Backup</strong><span id="settingsBackupStatus">Never backed up</span></button>
         <button id="settingsOfflineSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Offline</strong><span id="settingsOfflineStatus">Offline: checking…</span></button>
-        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v361 · licenses</span></button>
+        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v362 · licenses</span></button>
         <button id="howtoBtn" class="settings-seed-pill settings-guide-seed" type="button"
           data-guide-context="settings" aria-haspopup="dialog"
           aria-expanded="false" aria-controls="seedPopup"
@@ -185,13 +181,12 @@ if(q.get('mode')==='kid')document.body.classList.add('trail-focus');}}catch(e){}
       </div>
       <div id="aaSettingsOffline" class="settings-popup-bodies">
       <div id="settingsListenBody" class="settings-popup-body hidden">
-        <p class="study-popup-intro">Voice, speed, and where Listen stops.</p>
       <p class="aa-label" id="aaVoiceLabel">Listen voice</p>
       <select id="listenVoice" class="btn aa-full" aria-labelledby="aaVoiceLabel">
         <option value="">Device default voice</option>
       </select>
       <button id="listenVoiceTest" class="btn aa-full" type="button">Test voice</button>
-      <p class="aa-note" id="listenVoiceNote">Device voices vary. No list means device default.</p>
+      <p class="aa-note settings-advanced-note" id="listenVoiceNote">No list means device default.</p>
       <p class="aa-note" id="listenVoiceTestStatus" role="status"></p>
       <p class="aa-label" id="aaSpeedLabel">Listening speed</p>
       <div class="aa-row settings-speed-row" role="group" aria-labelledby="aaSpeedLabel">
@@ -206,7 +201,6 @@ if(q.get('mode')==='kid')document.body.classList.add('trail-focus');}}catch(e){}
         <button class="btn aa-half settings-sleep-btn" type="button" data-sleep="15" aria-pressed="false">15m</button>
         <button class="btn aa-half settings-sleep-btn" type="button" data-sleep="30" aria-pressed="false">30m</button>
       </div>
-      <p class="aa-note">Listen stops gently when the time runs out. No alarm, no sound.</p>
       <div class="settings-switch-row">
         <span class="settings-switch-label" id="listenStopAfterSwitchLabel">Stop after chapter</span>
         <button id="listenStopAfterSwitch" class="settings-switch" type="button" role="switch" aria-checked="true" aria-labelledby="listenStopAfterSwitchLabel" ><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span><span class="switch-word">On</span></button>
@@ -311,7 +305,7 @@ What happened, or what I wish for:</textarea>
       </div>
       <div id="settingsSourcesBody" class="settings-popup-body hidden">
         <p class="study-popup-intro">Where every word and source comes from.</p>
-        <p class="aa-version">Radar for Truth — v361</p>
+        <p class="aa-version">Radar for Truth — v362</p>
         <div class="study-popup-choices">
           <button id="bsbCountsChoice" class="study-popup-choice"
             type="button" aria-haspopup="dialog"
@@ -1689,8 +1683,7 @@ What happened, or what I wish for:</textarea>
       <details class="faq-details">
         <summary>Words or buttons too small?</summary>
         <p class="note">Turn on <strong>Easy reading</strong> in
-          <strong>Settings → Text &amp; Display</strong>,
-          beside the A− / A+ text size. Words and buttons
+          <strong>Settings → Advanced</strong>. Words and buttons
           grow (reading text starts at 17px; A− / A+ run about
           12–32px, Easy reading lifts to at least 28px and
           allows 40px, before browser zoom or phone font size),

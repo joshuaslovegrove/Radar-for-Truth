@@ -6472,3 +6472,33 @@ via OpenBible.info are CC BY 4.0. Full list in
       home screen. BSB untouched.
     Download All unchanged, 217 files, about
     92 MB. Cache v361.
+225dv. Settings compact v362
+    (Dec 26, 2026; Joshua 8:06 PM).
+    Points:
+    - Settings surface keeps four
+      compact controls: text size,
+      theme, reading style, deep
+      dive mode. One group, no
+      supporting microcopy under
+      the options.
+    - The dive-mode note stands
+      only for a link visit, naming
+      that the saved mode is
+      unchanged.
+    - Easy reading demotes into
+      collapsed Advanced with the
+      Word Panel classroom and
+      quick switches. Text size
+      alone does not cover its
+      bigger targets, spacing,
+      contrast, header, and print,
+      so the switch stays; Guide
+      shortcuts open Advanced
+      first.
+    - Listen, Backup, Offline,
+      Sources, Guide, and Make a
+      request stand as compact
+      two-column tiles. BSB
+      untouched.
+    Download All unchanged, 217 files, about
+    92 MB. Cache v362.
