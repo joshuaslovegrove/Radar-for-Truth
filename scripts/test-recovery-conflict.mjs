@@ -18,7 +18,8 @@
    window record case, 11:12 PM; v401 import
    arbitration case, 11:16 PM; v402 reclaim
    abandoned claims case, 11:20 PM; v403
-   import crash recovery case, 11:26 PM).
+   import crash recovery case, 11:26 PM; v404
+   missing snapshot row case, 11:41 PM).
    Extracts compareWriteStamps and recoveryDecision
    from app.js itself, then simulates two tabs
    sharing one localStorage, one write-stamp map,
@@ -263,7 +264,7 @@ const KEY = "radar.journal";
     "const IMPORT_SNAPSHOT_PREFIX =" +
     " \"__radar_import_snapshot__:\";\n" +
     "const IMPORT_RUNNING_ABANDONED_MS = 30000;\n" +
-    "const RADAR_BUILD = 403;\n" +
+    "const RADAR_BUILD = 404;\n" +
     "let activeImportWindowId = null;\n" +
     "let importCrashRecoveredThisVisit = false;\n" +
     "let exportSnapshotBusy = false;\n" +
@@ -2596,6 +2597,97 @@ expect("newer presence save stands",
       snap.checked, false);
     expect("damaged snapshot export named import",
       snap.importRunning, true);
+  }
+
+  /* Missing snapshot row v404: the window
+     says its snapshot was persisted before
+     importing, but the row is gone and the
+     data stands half-replaced. Absence must
+     not be read as consistent: the window
+     keeps blocking, reconciliation reports
+     unchecked, and Export and a later import
+     fail closed. */
+  {
+    const shared = freshShared();
+    const id = seedCrashedImport(shared, 31000);
+    delete shared.rows[
+      "__radar_import_snapshot__:" + id];
+    const reopened = makeTabEnv("tabA2", shared, {}, 0);
+    expect("missing snapshot reconciliation unchecked",
+      await reopened.awaitRecoveryReconciliation(2000),
+      false);
+    expect("missing snapshot partial data untouched",
+      bothKeys(shared)(), "half imported|half seeds");
+    const win = JSON.parse(
+      shared.ls["radar-import-window:tabC"]);
+    expect("missing snapshot window keeps blocking",
+      win.endedAt, null);
+    const snap = await reopened.recoverySnapshotForExport(
+      bothKeys(shared), 300);
+    expect("missing snapshot export fails closed",
+      snap.checked, false);
+    expect("missing snapshot export named import",
+      snap.importRunning, true);
+    let ran = false;
+    let refused = null;
+    await reopened.serializeBackupImport(async () => {
+      ran = true;
+    }).catch(err => { refused = err; });
+    expect("missing snapshot later import unchecked",
+      !!(refused &&
+        refused.importCrashRecoveryUnchecked), true);
+    expect("missing snapshot later import never runs",
+      ran, false);
+  }
+
+  /* Control: a window that never claimed a
+     persisted snapshot proves no import write
+     had happened, so a missing row still
+     clears the dead window and Export stands. */
+  {
+    const shared = freshShared();
+    const id = seedCrashedImport(shared, 31000);
+    delete shared.rows[
+      "__radar_import_snapshot__:" + id];
+    const win = JSON.parse(
+      shared.ls["radar-import-window:tabC"]);
+    win.snapshotPersisted = false;
+    shared.ls["radar-import-window:tabC"] =
+      JSON.stringify(win);
+    shared.ls[KEY] = "old words";
+    shared.ls["radar.seeds"] = "old seeds";
+    const reopened = makeTabEnv("tabA2", shared, {}, 0);
+    expect("never-persisted snapshot checked",
+      await reopened.awaitRecoveryReconciliation(2000),
+      true);
+    const ended = JSON.parse(
+      shared.ls["radar-import-window:tabC"]);
+    expect("never-persisted window ended recovered",
+      !!(ended.endedAt && ended.recoveredAt), true);
+    const snap = await reopened.recoverySnapshotForExport(
+      bothKeys(shared), 2000);
+    expect("never-persisted export stands",
+      snap.snapshot, "old words|old seeds");
+  }
+
+  /* With Web Locks the same missing row fails
+     closed immediately; a fresh heartbeat does
+     not turn absence into proof. */
+  {
+    const shared = freshShared();
+    const id = seedCrashedImport(shared, 1000);
+    delete shared.rows[
+      "__radar_import_snapshot__:" + id];
+    const locks = makeLockManager();
+    const reopened = makeTabEnv("tabA2", shared,
+      { locks }, 0);
+    expect("lock missing snapshot unchecked",
+      await reopened.awaitRecoveryReconciliation(2000),
+      false);
+    const win = JSON.parse(
+      shared.ls["radar-import-window:tabC"]);
+    expect("lock missing snapshot window blocking",
+      win.endedAt, null);
   }
 
   /* A save that waited out the crashed import

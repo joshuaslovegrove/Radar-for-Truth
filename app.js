@@ -1,3 +1,4 @@
+/* Missing snapshot row v404 (Copilot, Joshua Dec 26 2026 11:41 PM): recoverCrashedImportsLocked ended a crashed running import's window whenever its snapshot row was absent, treating the state as consistent. But v403 sets snapshotPersisted on the window before importing, so if IndexedDB loses or cannot return that row mid-import the data may be partially replaced. A missing row is now safe only when the window proves the snapshot was never persisted; snapshotPersisted with no row keeps the window blocking and reports recovery unchecked, so Export, later imports, and saves fail closed instead of declaring possibly partial data complete. Honest limit: a crash after a finished import deleted its snapshot but before the window ended also blocks this way, because the window cannot prove completion; clearing site data can erase recovery, exported .json remains the only guaranteed copy. BSB untouched. Cache v404. */
 /* Import crash recovery v403 (Copilot, Joshua Dec 26 2026 11:26 PM): an import that dies after entering running left an unended window and possibly partially replaced data, so later imports, exports, and saves waited indefinitely. The pre-import radar.* snapshot is now persisted in IndexedDB and verified before any import write; if the snapshot cannot be kept, the import stops before touching data. On reopen, reconciliation restores that snapshot, ends the dead window, and only then restores ordinary recovery rows, so deferred saves land after the consistent state. With Web Locks, holding the recovery lock proves the running import is gone; without them, a running heartbeat over thirty seconds old is recovered and the resumed importer is fenced by its ended window before another write. A malformed or unrestorable snapshot is preserved and fails closed. Honest limit: a pre-v403 running import has no snapshot and still blocks; clearing site data can erase recovery, exported .json remains the only guaranteed copy. BSB untouched. Cache v403. */
 /* Reclaim abandoned claims v402 (Copilot, Joshua Dec 26 2026 11:20 PM): a tab that crashed after publishing its claiming import window but before marking itself running left an unended record that blocked every later import until arbitration timed out, and kept no-Web-Locks Export waiting on a window that would never end. A claiming record whose heartbeat is over thirty seconds old is now reclaimed through a separate notice keyed to that claim, so arbitration, Export, and ordinary saves stop waiting on it; the notice never overwrites the claimant's own record, so a claimant that resumes and refreshes its heartbeat, or marks itself running, is live again and waits behind any import already running. A running or pre-v401 no-phase window is never reclaimed, however late its heartbeat (v398). BSB untouched. Cache v402. */
 /* Import arbitration v401 (Copilot, Joshua Dec 26 2026 11:16 PM): without Web Locks the recovery lock is only a same-tab queue, so two tabs could publish import windows and import concurrently, writes and rollbacks interleaving. The window record now carries a phase — claiming until a tab wins arbitration, then running. On the fallback road a tab runs only when no other tab is running and no earlier claimant stands (startedAt, then id), rechecks after marking itself running, and backs off to claiming if another tab marked running in the gap; a pre-v401 window with no phase blocks like a running import. If the other import never finishes, this one stops before touching data with a plain wait-and-retry message, backup stays chosen. Honest limit: a tab older than v401 does not arbitrate and can still start inside this tab's import; the v391 fence stops its normal saves and warns in the newer tab. BSB untouched. Cache v401. */
@@ -3524,7 +3525,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 403;
+const RADAR_BUILD = 404;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -4693,13 +4694,25 @@ async function recoverCrashedImportsLocked(
       }
     }
     if (!row) {
-      /* No snapshot row under the protocol means
-         the crash came before the snapshot was
-         persisted (no import write had happened)
-         or after it was deleted on completion
-         (the imported state stands whole).
-         Either state is consistent; ending the
-         window is the recovery. */
+      /* Missing snapshot row v404 (Copilot):
+         absence alone proves nothing. Only a
+         window that never claimed a persisted
+         snapshot proves the crash came before
+         the snapshot was kept, so no import
+         write had happened and ending the
+         window is the recovery. A window with
+         snapshotPersisted set says the snapshot
+         was kept before importing; if its row
+         is now missing, IndexedDB lost or
+         cannot return it and the data may be
+         partially replaced. Keep the window
+         blocking and report recovery unchecked
+         rather than declaring that state
+         consistent. */
+      if (window.snapshotPersisted) {
+        checked = false;
+        continue;
+      }
       if (endRecoveredImportWindow(window)) {
         cleared++;
       } else {
@@ -5733,7 +5746,7 @@ function serializeBackupImport(runImport) {
         snapshotProtocol: 1,
         snapshotPersisted,
         build: typeof RADAR_BUILD !== "undefined"
-          ? RADAR_BUILD : 403,
+          ? RADAR_BUILD : 404,
         endedAt: endedAt || null }));
       /* Import window record v400 (Copilot):
          a swallowed refusal here hid the import
@@ -34240,7 +34253,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v403";
+const OFFLINE_CACHE = "radar-reference-completion-v404";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

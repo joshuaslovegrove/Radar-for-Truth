@@ -8009,6 +8009,65 @@ via OpenBible.info are CC BY 4.0. Full list in
     Download All unchanged, 217 files, about
     92 MB. Cache v403.
 
+
+225fl. Missing snapshot row v404
+    - A crashed running import
+      whose snapshot row was
+      absent had its window
+      ended and its state
+      treated as consistent
+      (Copilot audit).
+    - But the window sets
+      snapshotPersisted before
+      importing. If IndexedDB
+      loses or cannot return
+      that row mid-import, the
+      data may be partially
+      replaced, so absence
+      alone proves nothing.
+    - A missing row is safe
+      only when the window
+      proves the snapshot was
+      never persisted, meaning
+      no import write had
+      happened; that dead
+      window still clears.
+    - snapshotPersisted with
+      no row now keeps the
+      window blocking and
+      reports recovery
+      unchecked, so Export, a
+      later import, and saves
+      fail closed instead of
+      declaring possibly
+      partial data complete.
+    - Honest limit: a crash
+      after a finished import
+      deleted its snapshot but
+      before its window ended
+      also blocks this way,
+      because the window
+      cannot prove completion.
+      Clearing site data can
+      erase recovery; exported
+      .json remains the only
+      guaranteed copy.
+    - Test cases: partial
+      import with
+      snapshotPersisted true
+      and a missing row fails
+      closed on reopen, Export,
+      and a later import;
+      never-persisted control
+      clears and exports;
+      Web Lock road fails
+      closed immediately, in
+      scripts/test-recovery-conflict.mjs
+      (272 cases).
+    BSB untouched.
+    Download All unchanged, 217 files, about
+    92 MB. Cache v404.
+
 ## Design hierarchy (for builders)
 
 Moved out of the reader Guide in v377; readers
