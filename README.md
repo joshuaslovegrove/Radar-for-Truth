@@ -7045,6 +7045,22 @@ via OpenBible.info are CC BY 4.0. Full list in
     Download All unchanged, 217 files, about
     92 MB. Cache v378.
 
+225em. Meta shell v379
+    - Static shell matches
+      Read: title, one legend
+      line (tap any word,
+      traced shows root,
+      untraced says so
+      plainly), Scripture.
+    - No About block in
+      index.html, meta, or
+      manifest; full
+      explanations live only
+      in Guide.
+    BSB untouched.
+    Download All unchanged, 217 files, about
+    92 MB. Cache v379.
+
 ## Design hierarchy (for builders)
 
 Moved out of the reader Guide in v377; readers

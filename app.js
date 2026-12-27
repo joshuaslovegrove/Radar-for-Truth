@@ -1,3 +1,4 @@
+/* Meta shell v379 (Joshua Dec 26, 2026 9:05 PM): the static shell matches Read — title, one legend line (tap any word, traced shows root, untraced says so plainly), nothing else to dismiss; no About block in index.html, meta, or manifest. Full explanations live only in Guide. BSB untouched. Cache v379. */
 /* Meta next cut v378 (Joshua Dec 26, 2026 8:57 PM): About this view cut from Search, Study, and Journal too — no About pill on any tab surface. Search box, Quiet Read, and note/Save stand first; moved explanations live in Guide beside Opening a word. Read legend dismissal state untouched. BSB untouched. Cache v378. */
 /* Meta audit v377 (Joshua Dec 26, 2026 8:53 PM): About this view cut from Read entirely — Scripture first, one dismissible legend line (marks on or off) teaches tap-any-word, explanation lives in Guide. Builder hierarchy lines (size/contrast/spacing stack, diagnostic) leave the reader Guide for the README. Plain sense label names Radar's plain words beside the meaning. First-timer coach names the worry teaching (Matthew 6:25-32) behind 6:33 and offers Read the chapter. Journal exports read Keep a copy. Claims checked: tap-any-word, offline-after-download, tier sizes, and no-tracking parenthesis already qualified in meta/README/manifest. BSB untouched. Cache v377. */
 /* Diagnostic questions v376 (Joshua Dec 26, 2026 8:20 PM): every screen audited against six questions — single most important thing, eye lands in 1-2 seconds, secondary quieter, breathing room, thumb reach, calm not competitive. Search box and Study Quiet Read now stand before About this view so the eye lands on the work first; Guide Pills and Points names the questions and each screen answer. BSB untouched. Cache v376. */
@@ -5233,7 +5234,7 @@ function applyStudyMarks() {
   const legendText = document.getElementById("marksLegendText");
   if (legendText) legendText.innerHTML = studyMarks
     ? '<span class="deep-example">Solid underline</span> = traced deep dive. <span class="plain-example">Faint dots</span> = not yet traced \u2014 still taps, says so plainly.'
-    : 'Tap any word \u2014 traced words show their root, untraced say so plainly. Study marks (Settings \u2192 Advanced) underline traced words.';
+    : 'Tap any word \u2014 traced words show their root, untraced say so plainly.';
   document.body.classList.toggle("legend-dismissed",
     store.get("legendDismissed", false) === true);
   store.set("studyMarks", studyMarks);
@@ -31181,7 +31182,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v378";
+const OFFLINE_CACHE = "radar-reference-completion-v379";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
