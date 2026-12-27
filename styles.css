@@ -6997,3 +6997,46 @@ input,textarea,select{background:var(--level-page)}
   .btn.primary{box-shadow:none}
 }
 
+
+/* Progressive disclosure v372 (Joshua, Dec 26 2026,
+   8:18 PM): essential first, complexity only when
+   needed. The quiet panel, mission-first Guide,
+   compact Settings, and clean Journal already lead
+   with the essential; secondary detail waits behind
+   pills, folds, More ways to dig, Advanced, and
+   overflow. Complex secondary content now opens as
+   a bottom sheet on phones instead of a small
+   centered popover — full width in the thumb zone,
+   rounded top corners, drag handle standing,
+   safe-area and keyboard inset kept, one calm rise.
+   Wide screens keep the centered card. Nested
+   sheets swap inside the same sheet; Close, Esc,
+   backdrop, and swipe return exact. */
+@media (max-width:760px){
+  .seed-popup-overlay{
+    align-items:flex-end;
+    padding:0;
+    padding-bottom:var(--kb-inset);
+  }
+  .seed-popup-card{
+    width:100%;
+    max-height:calc(92dvh - var(--kb-inset));
+    border-bottom:0;
+    border-radius:24px 24px 0 0;
+    animation:seed-sheet-rise .24s cubic-bezier(0.22,1,0.36,1);
+  }
+  .seed-popup-head{padding-top:14px}
+  .seed-popup-slot{
+    padding-bottom:calc(18px + env(safe-area-inset-bottom,0px));
+  }
+}
+@keyframes seed-sheet-rise{
+  from{transform:translateY(28px); opacity:.6}
+  to{transform:translateY(0); opacity:1}
+}
+@media (prefers-reduced-motion:reduce){
+  .seed-popup-card{animation:none}
+}
+@media print{
+  .seed-popup-overlay{display:none !important}
+}

@@ -6818,3 +6818,36 @@ via OpenBible.info are CC BY 4.0. Full list in
     BSB untouched.
     Download All unchanged, 217 files, about
     92 MB. Cache v371.
+
+225ef. Progressive disclosure v372
+    (Dec 26, 2026; Joshua 8:18 PM).
+    Points:
+    - Essential first, complexity
+      only when needed: quiet
+      Guided panel, mission-first
+      Guide, compact Settings,
+      clean Journal lead; deeper
+      detail waits behind pills,
+      folds, More ways to dig,
+      Advanced, and overflow.
+    - Complex secondary content
+      opens as a bottom sheet on
+      phones instead of a small
+      centered popover: full
+      width in the thumb zone,
+      rounded top corners, drag
+      handle standing, safe-area
+      and keyboard inset kept,
+      one calm rise rested under
+      reduced motion.
+    - Wide screens keep the
+      centered card; nested
+      sheets swap inside the same
+      sheet; Close, Esc, backdrop,
+      and swipe return exact;
+      focus trap unchanged.
+    - Guide Pills and Points
+      names the rule.
+    BSB untouched.
+    Download All unchanged, 217 files, about
+    92 MB. Cache v372.
