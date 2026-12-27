@@ -1,3 +1,17 @@
+/* Reading tier choice v436 (Joshua Dec 27 2026
+   1:14 PM: "Can you add the choice button in
+   between Prev Next"): a BSB \u25be button stands
+   between Prev and Next; one tap opens the
+   choice — Tier 3 BSB (default), Tier 2 Literal,
+   Majority, Tier 4 Annotated — and the chapter
+   reads the chosen tier exact as published,
+   labeled at the top. Word taps rest outside
+   the BSB (roots are tied to BSB words);
+   Listen, Search, and share still quote the
+   BSB, said plainly in the banner. Kid mode
+   rests the button whole and reads finished
+   BSB only. Remembered under radar.readingTier.
+   Cache v436. */
 /* Drawer scroll v435 (Joshua Dec 27 2026
    1:00 PM, screenshot Joshua 24:2 Reference:
    "It won't let me scroll in it"): the
@@ -3836,7 +3850,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 435;
+const RADAR_BUILD = 436;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -9677,6 +9691,22 @@ let readersView = store.get("readersView", false) === true; /* v38: off on first
    radar.readerMode; depth mode untouched. */
 let readerMode = store.get("readerMode", false) === true;
 function readerModeOn() { return readerMode && !walk; }
+/* Reading tier choice v436: which tier reads the
+   chapter. BSB default; Kid and guided walks
+   always read finished BSB. */
+const READING_TIERS = {
+  standard: ["BSB", "Tier 3 \u00b7 Standard (BSB)"],
+  literal: ["Literal", "Tier 2 \u00b7 Literal (BLB)"],
+  majority: ["Majority", "Majority (MSB)"],
+  annotated: ["Annotated", "Tier 4 \u00b7 Annotated (BAB)"]
+};
+let readingTier = Object.prototype.hasOwnProperty.call(
+  READING_TIERS, store.get("readingTier", "standard"))
+  ? store.get("readingTier", "standard") : "standard";
+function effectiveReadingTier() {
+  return (diveMode === "kid" || walk) ? "standard"
+    : readingTier;
+}
 let readingMode = store.get("readingMode", "scroll") === "pages" ? "pages" : "scroll";
 /* Dive modes v68: Kid / Light / Heavy depth gating.
    Default Light — new readers and existing readers
@@ -9880,7 +9910,7 @@ const els = {};
  "portionBar","journalRef","journalText",
  "journalList","journalStatus","themeToggle","fontSizeValue","settingsAdvancedBtn","settingsAdvancedBody","studyMarksToggle","readersViewToggle","readerModeToggle","marksLegend","aaBtn","aaPopover","aaClose",
  "readingScroll","readingPages","overviewFold","pageBar","chapterNav",
- "prevChapter","nextChapter",
+ "prevChapter","nextChapter","readingTierBtn","readingTierPanel",
  "prevPage","nextPage","pageStatus","howtoBtn","helpBtn",
  "searchInput","searchStatus","searchClear","searchHinge",
  "searchResults","returnBar","returnBtn","returnDismiss",
@@ -10405,6 +10435,65 @@ if (els.readerModeToggle) {
     readerMode = !readerMode; applyReaderMode();
   });
 }
+/* Reading tier choice v436: paint + chooser. */
+function paintReadingTierBtn() {
+  const btn = els.readingTierBtn;
+  if (!btn) return;
+  const kid = diveMode === "kid";
+  btn.classList.toggle("hidden", kid);
+  if (kid && els.readingTierPanel) {
+    els.readingTierPanel.classList.add("hidden");
+    btn.setAttribute("aria-expanded", "false");
+  }
+  btn.textContent = READING_TIERS[readingTier][0] +
+    " \u25be";
+  btn.setAttribute("aria-label", "Reading text: " +
+    READING_TIERS[readingTier][1] +
+    ". Tap to choose the reading tier");
+  document.querySelectorAll(".reading-tier-choice")
+    .forEach(choice => {
+      const on = choice.dataset.readingTier ===
+        readingTier;
+      choice.setAttribute("aria-pressed",
+        on ? "true" : "false");
+      choice.textContent =
+        READING_TIERS[choice.dataset.readingTier][1]
+          .replace(" (BSB)", " \u00b7 BSB")
+          .replace(" (BLB)", "")
+          .replace(" (BAB)", "") +
+        (on ? " \u2713" : "");
+    });
+}
+function setReadingTier(tier) {
+  if (!READING_TIERS[tier]) return;
+  readingTier = tier;
+  store.set("readingTier", readingTier);
+  paintReadingTierBtn();
+  if (els.readingTierPanel) {
+    els.readingTierPanel.classList.add("hidden");
+  }
+  if (els.readingTierBtn) {
+    els.readingTierBtn.setAttribute(
+      "aria-expanded", "false");
+  }
+  closeVersePill();
+  renderChapter();
+}
+if (els.readingTierBtn) {
+  els.readingTierBtn.addEventListener("click", () => {
+    const panel = els.readingTierPanel;
+    if (!panel) return;
+    const open = panel.classList.toggle("hidden");
+    els.readingTierBtn.setAttribute(
+      "aria-expanded", open ? "false" : "true");
+  });
+}
+document.querySelectorAll(".reading-tier-choice")
+  .forEach(choice => {
+    choice.addEventListener("click", () =>
+      setReadingTier(choice.dataset.readingTier));
+  });
+paintReadingTierBtn();
 const marksLegendDismissBtn = document.getElementById("marksLegendDismiss");
 if (marksLegendDismissBtn) marksLegendDismissBtn.addEventListener("click", () => {
   store.set("legendDismissed", true);
@@ -10475,6 +10564,9 @@ function applyDiveMode() {
       !sessionDiveMode);
   }
   paintPanelModeSwitch();
+  if (typeof paintReadingTierBtn === "function") {
+    paintReadingTierBtn();
+  }
   if (!sessionDiveMode) store.set("diveMode", diveMode);
   paintHelpModes();
   /* Sentence starters v141: Kid wording follows
@@ -10513,6 +10605,10 @@ function setDiveMode(mode, opts) {
   if (diveMode === mode) { applyDiveMode(); return; }
   diveMode = mode;
   applyDiveMode();
+  /* Reading tier v436: Kid reads BSB only, so a
+     mode switch re-reads the chapter in the
+     tier that now stands. */
+  if (readingTier !== "standard") renderChapter();
   /* Kid digging v98: the Find it card belongs to Kid
      mode alone — it stands or falls with the switch,
      and a running hunt ends outside Kid mode. */
@@ -15571,6 +15667,167 @@ function untaggedPassageHere() {
   }
   return "";
 }
+/* Reading tier chapter v436: banner names the
+   tier (early draft where true); verses render
+   exact, verse numbers still open their pill
+   (Compare tiers, Copy BSB verse); words do not
+   tap — roots are tied to BSB words, and the
+   banner says so. Annotated keeps its symbol
+   key and bracket tap labels. Majority Romans:
+   doxology stands at 14:24-26 in its own text
+   and is named where the BSB numbers 16:25-27. */
+function renderTierChapter(tier, meta, bsbTexts) {
+  const label = READING_TIERS[tier][1];
+  const banner = document.createElement("div");
+  banner.className = "reading-tier-banner";
+  const head = document.createElement("p");
+  head.innerHTML = "";
+  const strong = document.createElement("strong");
+  strong.textContent = "Reading " + label +
+    (tier === "majority" ? "" : " \u2014 early draft");
+  head.appendChild(strong);
+  banner.appendChild(head);
+  const note = document.createElement("p");
+  note.className = "note";
+  note.textContent = "Exact as published, never " +
+    "blended into the BSB. Word taps rest here " +
+    "\u2014 roots are tied to BSB words. Listen, " +
+    "Search, and share still quote the BSB. Tap " +
+    READING_TIERS[tier][0] + " \u25be between Prev " +
+    "and Next to choose BSB again.";
+  banner.appendChild(note);
+  els.verses.appendChild(banner);
+  const tierTexts = tierChapterTexts(tier, bookIdx,
+    chapter);
+  if (!tierTexts) {
+    const loading = document.createElement("p");
+    loading.className = "note";
+    loading.setAttribute("role", "status");
+    loading.textContent = "Loading " + label + "\u2026";
+    els.verses.appendChild(loading);
+    const atBook = bookIdx, atChapter = chapter;
+    ensureTier(tier, bookIdx).then(() => {
+      if (bookIdx === atBook && chapter === atChapter &&
+          effectiveReadingTier() === tier) {
+        renderChapter();
+      }
+    }).catch(() => {
+      if (bookIdx !== atBook ||
+          chapter !== atChapter) return;
+      loading.textContent = label + " did not load " +
+        "\u2014 it rides in the Full Reference " +
+        "Library download, or needs a connection " +
+        "once. The BSB still reads: choose BSB " +
+        "between Prev and Next.";
+    });
+    chapterDataReady = false;
+    paintChapterNote();
+    return;
+  }
+  if (tier === "annotated") {
+    els.verses.appendChild(babSymbolKeyEl());
+  }
+  const count = Math.max(bsbTexts.length,
+    tierTexts.length);
+  for (let v = 1; v <= count; v++) {
+    const p = document.createElement("p");
+    p.className = "verse tier-reading-verse";
+    p.id = "verse-" + v; p.dataset.verse = v;
+    if (highlight && v >= highlight.from &&
+        v <= highlight.to) p.classList.add("flash");
+    p.appendChild(makeVerseNum(v));
+    let text = tierTexts[v - 1];
+    let placedNote = "";
+    if (!text && tier === "majority" &&
+        meta.name === "Romans" && chapter === 16 &&
+        v >= 25 && v <= 27) {
+      const d = window.RADAR_MAJORITY.Romans;
+      text = d && d.placed
+        ? d.placed["14:" + (v - 1)] : "";
+      placedNote = " (Majority places this at " +
+        "Romans 14:" + (v - 1) + ")";
+    }
+    if (!text) {
+      const bn = document.createElement("span");
+      bn.className = "blank-verse-note";
+      bn.textContent = "(blank in this tier" +
+        (bsbTexts[v - 1] ? "" : ", as in the BSB") +
+        ")";
+      p.appendChild(bn);
+    } else if (tier === "annotated") {
+      const labelLine = document.createElement("span");
+      labelLine.className = "note tier-mark-label";
+      labelLine.setAttribute("aria-live", "polite");
+      labelLine.hidden = true;
+      let openChip = null;
+      renderAnnotated(text, p,
+        (chip, mark, meaning) => {
+          const wasOpen = openChip === chip &&
+            !labelLine.hidden;
+          p.querySelectorAll(".tier-mark-btn")
+            .forEach(el => el.setAttribute(
+              "aria-pressed", "false"));
+          if (wasOpen) {
+            labelLine.hidden = true;
+            openChip = null;
+            return;
+          }
+          chip.setAttribute("aria-pressed", "true");
+          openChip = chip;
+          labelLine.textContent = " " + mark +
+            " \u2014 " + (meaning
+              ? meaning[1] + ": " + meaning[2] + "."
+              : "an Annotated mark.");
+          labelLine.hidden = false;
+        });
+      p.appendChild(labelLine);
+    } else {
+      p.appendChild(document.createTextNode(text));
+    }
+    if (placedNote) {
+      const pn = document.createElement("span");
+      pn.className = "blank-verse-note";
+      pn.textContent = placedNote;
+      p.appendChild(pn);
+    }
+    els.verses.appendChild(p);
+  }
+  els.journalRef.textContent = "Reading: " + meta.name +
+    " " + chapter + " (" + label + "). Tap @verse, " +
+    "or type @ or a reference like Rom 8:4 \u2014 " +
+    "saving turns it into a tappable verse link.";
+  if (typeof updateDocumentTitle === "function") {
+    updateDocumentTitle();
+  }
+  chapterDataReady = true;
+  renderPortionBar();
+  if (typeof paintChapterBridge === "function") {
+    paintChapterBridge(null);
+  }
+  if (typeof paintKidFindIt === "function") {
+    paintKidFindIt(null);
+  }
+  applyPagination(tierTexts);
+  paintChapterNote();
+  if (typeof applyBookmarkMarks === "function") {
+    applyBookmarkMarks();
+  }
+  if (typeof applyNoteDots === "function") {
+    applyNoteDots();
+  }
+  if (typeof paintRangeSelection === "function") {
+    paintRangeSelection();
+  }
+  const allNums = [...els.verses.querySelectorAll(
+    ".verse-num")];
+  const anchorNum = allNums.find(n =>
+    Number(n.dataset.verse) === anchorVerse) ||
+    allNums[0];
+  allNums.forEach(n => {
+    n.tabIndex = n === anchorNum ? 0 : -1;
+  });
+  scheduleNextChapterPrefetch();
+}
 function renderChapter() {
   const meta = BOOKMETA[bookIdx];
   const data = validBookData(meta);
@@ -15638,6 +15895,13 @@ function renderChapter() {
     return;
   }
   const texts = data.chapters[chapter - 1] || [];
+  /* Reading tier v436: a chosen tier reads the
+     chapter exact as published, labeled. */
+  if (effectiveReadingTier() !== "standard") {
+    renderTierChapter(effectiveReadingTier(), meta,
+      texts);
+    return;
+  }
   /* BSB structure v45: render the BSB's own paragraph
      groupings, poetic lines, lists, and editorial section
      headings. Segments slice the bundled verse text by
@@ -18385,6 +18649,18 @@ function tierTextAt(tier, b, c, v) {
   const t = d.chapters[c - 1][v - 1];
   return typeof t === "string" ? t : null;
 }
+/* Reading tier v436: whole-chapter texts for the
+   chosen tier, or null while its shard loads. */
+function tierChapterTexts(tier, b, c) {
+  const storeObj = tier === "literal"
+    ? window.RADAR_LITERAL : tier === "majority"
+    ? window.RADAR_MAJORITY : window.RADAR_ANNOTATED;
+  const d = storeObj[BOOKMETA[b].name];
+  if (!d || !Array.isArray(d.chapters[c - 1])) {
+    return null;
+  }
+  return d.chapters[c - 1];
+}
 /* Annotated marks keep their own brackets as
    chips — shape and words, never color alone:
    (emphasis/name) {original} [alternate]
@@ -18645,7 +18921,7 @@ function openCompareTiers(pill, b, c, v, ref, btn) {
   intro.className = "note";
   intro.textContent = "The Berean tiers plus the " +
     "Majority companion, each its own text, labeled. " +
-    "Tier 3 Standard (BSB) is the reading text and " +
+    "Tier 3 Standard (BSB) is the anchor and " +
     "never changes. Literal and Annotated are " +
     "Berean early drafts — study layers beside " +
     "the BSB, never blended into its words." +
@@ -19248,7 +19524,9 @@ function openVersePill(v, numEl) {
     " — hide words and tap blanks to peek", btn => {
     openRecall([b, c, v], btn);
   });
-  mk("Copy verse", "Copy " + ref + " with citation", btn => {
+  mk(effectiveReadingTier() === "standard"
+      ? "Copy verse" : "Copy BSB verse",
+    "Copy " + ref + " (BSB) with citation", btn => {
     const text = verseTextAt(b, c, v);
     if (text === null) {
       btn.textContent = "Copy failed";
@@ -19258,7 +19536,9 @@ function openVersePill(v, numEl) {
     copyTextToClipboard(payload).then(ok => {
       btn.textContent = ok ? "Copied ✓" : "Copy failed";
       setTimeout(() => {
-        if (btn.isConnected) btn.textContent = "Copy verse";
+        if (btn.isConnected) btn.textContent =
+          effectiveReadingTier() === "standard"
+            ? "Copy verse" : "Copy BSB verse";
       }, 1800);
     });
   });
@@ -36692,6 +36972,11 @@ function validateBackupData(data) {
        data.fontScale < 0.5 || data.fontScale > 3)) {
     return bad("text size");
   }
+  if ("readingTier" in data &&
+      !["standard", "literal", "majority",
+        "annotated"].includes(data.readingTier)) {
+      return bad("settings");
+    }
   if ("readerMode" in data && typeof data.readerMode !== "boolean") {
       return bad("settings");
     }
@@ -37961,7 +38246,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v435";
+const OFFLINE_CACHE = "radar-reference-completion-v436";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

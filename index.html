@@ -180,7 +180,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         <button id="settingsListenSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Listen</strong><span id="settingsListenStatus">Normal speed</span></button>
         <button id="settingsBackupSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Backup</strong><span id="settingsBackupStatus">Never backed up</span></button>
         <button id="settingsOfflineSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Offline</strong><span id="settingsOfflineStatus">Offline: checking…</span></button>
-        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v435 · licenses</span></button>
+        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v436 · licenses</span></button>
         <button id="howtoBtn" class="settings-seed-pill settings-guide-seed" type="button"
           data-guide-context="settings" aria-haspopup="dialog"
           aria-expanded="false" aria-controls="seedPopup"
@@ -313,7 +313,7 @@ What happened, or what I wish for:</textarea>
       </div>
       <div id="settingsSourcesBody" class="settings-popup-body hidden">
         <p class="study-popup-intro">Where every word and source comes from.</p>
-        <p class="aa-version">Radar for Truth — v435</p>
+        <p class="aa-version">Radar for Truth — v436</p>
         <div class="study-popup-choices">
           <button id="bsbCountsChoice" class="study-popup-choice"
             type="button" aria-haspopup="dialog"
@@ -798,6 +798,17 @@ What happened, or what I wish for:</textarea>
            chapter (Easy only) stands after Next. -->
       <div class="chapter-nav" id="chapterNav">
         <button id="prevChapter" class="btn secondary-action" type="button">← Prev</button>
+        <!-- Reading tier choice v436 (Joshua Dec 27 2026
+             1:14 PM: "Can you add the choice button in
+             between Prev Next"): the chapter reader can
+             read Tier 3 BSB (default), Tier 2 Literal,
+             Majority, or Tier 4 Annotated, each labeled
+             at the top of the chapter. Kid mode rests
+             the button whole. -->
+        <button id="readingTierBtn" class="btn secondary-action" type="button"
+          aria-haspopup="true" aria-expanded="false"
+          aria-controls="readingTierPanel"
+          aria-label="Reading text: Tier 3 Standard (BSB). Tap to choose the reading tier">BSB ▾</button>
         <button id="nextChapter" class="btn secondary-action" type="button">Next →</button>
         <!-- Easy print v97 (Joshua, Dec 24 2026, 2:35 PM):
              large-print chapter on paper for no-tech days.
@@ -811,6 +822,16 @@ What happened, or what I wish for:</textarea>
         <button id="readersViewEyeBtn" class="btn secondary-action" type="button"
           aria-pressed="false"
           aria-label="Reader view off — tap for clean reading with verse numbers and headings rested">👁 Study</button>
+      </div>
+      <div id="readingTierPanel" class="reading-tier-panel hidden" role="group"
+        aria-label="Choose the reading tier">
+        <p class="note">Read this chapter in — one choice at a time. BSB is the anchor; Literal and Annotated are early drafts, labeled where they stand.</p>
+        <div class="reading-tier-row">
+          <button class="btn secondary-action reading-tier-choice" type="button" data-reading-tier="standard" aria-pressed="true">Tier 3 · BSB ✓</button>
+          <button class="btn secondary-action reading-tier-choice" type="button" data-reading-tier="literal" aria-pressed="false">Tier 2 · Literal</button>
+          <button class="btn secondary-action reading-tier-choice" type="button" data-reading-tier="majority" aria-pressed="false">Majority (MSB)</button>
+          <button class="btn secondary-action reading-tier-choice" type="button" data-reading-tier="annotated" aria-pressed="false">Tier 4 · Annotated</button>
+        </div>
       </div>
       <p id="bookNote" class="note" role="status"></p>
       <!-- Offline status v175: one quiet pill on
@@ -1648,9 +1669,9 @@ What happened, or what I wish for:</textarea>
       </details>
       <details class="faq-details">
         <summary id="guide-berean-tiers">What are the four Berean tiers and companions?</summary>
-        <p class="note" data-bulletized="1">The Berean Bible is built in four tiers. Radar carries all four, each labeled as its own text, never blended. Tap a verse number, then <strong>Compare tiers</strong>. Kid mode hides Tiers 2 and 4 and the Majority completely. The BSB stands pinned at the top as the anchor, exact — drafts never replace the chapter reader. Guided opens with Tier 2 Literal under the anchor, Tier 4 and Tier 1 collapsed behind tap pills. Reference expands all tiers in one vertical scroll, diff highlights on, with Original order morphology and manuscript notes. Copying Literal or Annotated appends (BLB - Early Draft) or (BAB - Early Draft). Every tier verse carries a canonical key like JDG.1.1.</p>
-        <p class="note" data-bulletized="1">• <strong>Tier 3 · Standard (BSB).</strong> The readable modern translation — Radar's reading text, exact. Read, Search, Listen, and share cards quote this tier and no other.</p>
-        <p class="note" data-bulletized="1">• <strong>Tier 2 · Literal (BLB).</strong> Strict word-for-word, brackets marking supplied words, you⁺ marking plural you. An early draft, public domain — a study layer beside the BSB, not the reading text.</p>
+        <p class="note" data-bulletized="1">The Berean Bible is built in four tiers. Radar carries all four, each labeled as its own text, never blended. Tap a verse number, then <strong>Compare tiers</strong>. Kid mode hides Tiers 2 and 4 and the Majority completely. The BSB stands pinned at the top of Compare tiers as the anchor, exact. The chapter itself reads the BSB unless you choose another tier with the <strong>BSB ▾</strong> button between Prev and Next — then that tier reads the chapter, labeled at the top, and BSB is one tap back. Word taps rest outside the BSB (roots are tied to BSB words); Listen, Search, and share still quote the BSB. Guided opens with Tier 2 Literal under the anchor, Tier 4 and Tier 1 collapsed behind tap pills. Reference expands all tiers in one vertical scroll, diff highlights on, with Original order morphology and manuscript notes. Copying Literal or Annotated appends (BLB - Early Draft) or (BAB - Early Draft). Every tier verse carries a canonical key like JDG.1.1.</p>
+        <p class="note" data-bulletized="1">• <strong>Tier 3 · Standard (BSB).</strong> The readable modern translation — Radar's default reading text, exact. Search, Listen, and share cards quote this tier and no other; the chapter reads it unless you choose another tier between Prev and Next.</p>
+        <p class="note" data-bulletized="1">• <strong>Tier 2 · Literal (BLB).</strong> Strict word-for-word, brackets marking supplied words, you⁺ marking plural you. An early draft, public domain — a study layer beside the BSB; it reads the chapter only when you choose it between Prev and Next, labeled early draft at the top.</p>
         <p class="note" data-bulletized="1">• <strong>Tier 4 · Annotated (BAB).</strong> The BSB with over 50,000 emphasis points: (emphasis and name meanings — name meanings can be somewhat subjective) {Hebrew/Greek} [alternate manuscripts] \literal translation/ &lt;measurements and cross-references&gt;. Also an early draft, shown exact as published; its base wording can differ in small punctuation from the current BSB. In Guided it expands on tap, not by default; in Reference it stands in the stacked view. A symbol key stands at the top of its card, and tapping any bracketed phrase names what that bracket means in plain English.</p>
         <p class="note" data-bulletized="1">• <strong>Tier 1 · Interlinear.</strong> Word-by-word: each English word with the Hebrew or Greek behind it. In Reference, a word dive's <strong>Original order · morphology</strong> shows the verse in original word order with each word's grammar. Untraced words say so plainly — nothing guessed.</p>
         <p class="note" data-bulletized="1">• <strong>Companion · Majority (MSB).</strong> Beside the tiers in Compare tiers: the Old Testament is the BSB word for word; the New Testament follows the Byzantine Majority Text instead of the modern critical text. Verses the BSB leaves blank may carry words here, and the Romans doxology stands at 14:24–26 — labeled with its own place, never blended.</p>

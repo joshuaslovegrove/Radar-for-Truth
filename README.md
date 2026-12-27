@@ -9911,6 +9911,25 @@ via OpenBible.info are CC BY 4.0. Full list in
     and opening Compare tiers brings the
     drawer top into view. Cache v435.
 
+225gr. Reading tier choice v436 (Joshua Dec 27 2026,
+    1:14 PM: "Can you add the choice button in
+    between Prev Next"): a BSB ▾ button stands
+    between Prev and Next and opens one choice at
+    a time — Tier 3 BSB (default), Tier 2 Literal,
+    Majority, Tier 4 Annotated. The chapter then
+    reads the chosen tier exact as published,
+    labeled at the top (early draft named for
+    Literal/Annotated; Annotated keeps its symbol
+    key and tap labels; Majority Romans doxology
+    stands at 14:24-26 and is named at 16:25-27).
+    Word taps rest outside the BSB — roots are
+    tied to BSB words — and Listen, Search, and
+    share still quote the BSB, said in the banner.
+    Kid mode rests the button whole and reads
+    finished BSB only; the choice is remembered
+    under radar.readingTier and backup-validated.
+    Cache v436.
+
 ## Design hierarchy (for builders)
 
 Moved out of the reader Guide in v377; readers

@@ -1,4 +1,4 @@
-/* v435 drawer scroll fix (Compare tiers scrolls inside itself; page scroll never closes an open drawer; Download All 415 files, about 107 MB; build announcement 435). */
+/* v436 reading tier choice (BSB/Literal/Majority/Annotated button between Prev and Next; chapter reads the chosen tier labeled; Kid rests it; Download All 415 files, about 107 MB; build announcement 436). */
 /* v434 verse-number tap fix (pill scrolls into view on open; scroll-close ignores opening settle and small moves; verse number above word hit overlays; Download All 415 files, about 107 MB; build announcement 434). */
 /* v432 visual diffs in Compare tiers (Literal + Majority words differing from BSB bold underlined shaded, never color alone; blank-in-BSB marks whole; Download All 415 files, about 107 MB; build announcement 432). */
 /* v431 Reader Mode — Plain sense only (clean page, word panel carries Plain sense alone, untraced honest; Download All 415 files, about 106 MB; build announcement 431). */
@@ -841,7 +841,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v435";
+const CACHE = "radar-reference-completion-v436";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
@@ -887,7 +887,7 @@ self.addEventListener("activate", e => {
          claim() already fired. */
       try {
         client.postMessage({ type: "radar-build-active",
-          build: 435 });
+          build: 436 });
       } catch (e) { /* tab already gone */ }
     })).catch(() => {}));
 });

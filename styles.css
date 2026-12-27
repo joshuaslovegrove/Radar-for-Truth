@@ -7390,3 +7390,11 @@ html[data-reader-mode="on"] #verses .word{border-bottom:none !important;text-dec
 /* One-time Compare tiers tip v434: one quiet
    line inside the verse pill, first tap only. */
 .compare-tiers-tip{flex:1 1 100%;margin:2px 0 0}
+
+/* Reading tier choice v436: chooser panel under
+   Prev · tier · Next, banner atop a tier chapter. */
+.reading-tier-panel{margin:8px 0;padding:12px;border:1px solid var(--border,#555);border-radius:14px}
+.reading-tier-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.reading-tier-choice[aria-pressed="true"]{font-weight:700;text-decoration:underline}
+.reading-tier-banner{padding:12px;border:1px solid var(--border,#555);border-radius:14px;margin:0 0 14px}
+#readingTierBtn{font-weight:700}
