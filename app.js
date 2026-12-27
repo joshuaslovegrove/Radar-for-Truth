@@ -1,3 +1,4 @@
+/* Impossible import-window state v413 (Copilot, Joshua Dec 27 2026 12:40 AM): validImportWindowRecord checked field types but accepted contradictory lifecycle combinations — an endedAt record with snapshotPersisted true and no completion or recovery marker read as finished, so Export and saves could proceed over partially replaced data. Contradictory lifecycle states are now malformed and fail closed through the v412 road, raw record preserved: ended with a persisted snapshot needs completedAt or recoveredAt, recovery and cleanup markers only stand on an ended window and never together, a claiming window never carries a snapshot or completion, and snapshot or completion fields never stand without the protocol and phase that introduced them. A refused completion marker is now carried into the heartbeat and ended writes instead of being forgotten, so a finished import never manufactures the impossible state itself. Honest limits: a pre-v405 finished import window that ended with snapshotPersisted true and no marker now reads malformed and pauses recovery and Export until the record is dealt with, the raw and paused-recovery copies preserving it; a tab older than v413 still accepts such a record, so reload older tabs; clearing site data can erase recovery; exported .json remains the only guaranteed copy. BSB untouched. Cache v413. */
 /* Malformed import window v412 (Copilot, Joshua Dec 27 2026 12:33 AM): readImportWindows silently skipped a window record it could not parse or validate, so if that record belonged to an active or interrupted import, recovery and Export could proceed without seeing the window and treat partially replaced data as complete. A malformed import-window record is now preserved raw and untouched, and blocks recovery, Export on both snapshot roads, and a later import, with a plain diagnostic naming the damaged import record; ordinary saves defer as they do inside a running import, and the raw recovery copy and the paused-recovery copy both carry the record exactly as found. Valid recovery rows do not restore while it stands, because a snapshot restore after them could erase words they held. Honest limits: a malformed window can keep recovery and Export paused until the record is dealt with; a tab older than v412 still skips such a record, so reload older tabs; clearing site data can erase recovery; exported .json remains the only guaranteed copy. BSB untouched. Cache v412. */
 /* Validate paused copy payload v411 (Copilot, Joshua Dec 27 2026 12:27 AM): v410 compared localStorage signatures before and after the paused-recovery capture, but never checked the captured currentData payload itself against that signed state. A cross-tab write sequence that changed two radar.* keys during the key-by-key capture and restored the originals before the final signature check left matching signatures around a mixed payload. The captured radar.* values are now compared directly with the signed localStorage state on both sides of the capture; any mismatch retries the capture whole, and repeated change fails closed with no copy. Honest limits: a tab older than v395 takes no lock, so its writes are caught by the payload and change checks only if they land during a capture; a write that lands after the final check is after the snapshot point and rides the next copy. Clearing site data can erase recovery; exported .json remains the only guaranteed copy. BSB untouched. Cache v411. */
 /* Consistent paused copy v410 (Copilot, Joshua Dec 27 2026 12:21 AM): the v409 paused-recovery copy read IndexedDB recovery rows first, then import windows and localStorage, with no lock and no change check, so a save or import landing between those reads left the preservation file holding recovery rows and current data from different moments. Each capture attempt now runs under the same cross-tab recovery/export lock as Export and import, and compares the whole localStorage state, the recovery-write marker, and the recovery rows before and after the capture; any change, or a recovery write still in flight, retries the capture whole, and repeated change fails closed with no copy rather than a mixed one being called preservation. Honest limits: a tab older than v395 takes no lock, so its writes are caught by the change check only if they land during a capture; a write that lands after the final check is after the snapshot point and rides the next copy. Clearing site data can erase recovery; exported .json remains the only guaranteed copy. BSB untouched. Cache v410. */
@@ -3537,7 +3538,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 412;
+const RADAR_BUILD = 413;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -4748,7 +4749,8 @@ let exportSnapshotBusy = false;
 let deferredImportWrites = [];
 let deferredImportTimer = null;
 let deferredImportFlushInFlight = false;
-/* Malformed import window v412 (Copilot):
+/* Malformed import window v412, impossible
+   lifecycle state v413 (Copilot):
    a window record that cannot be parsed or
    validated is never silently skipped. It may
    belong to an active or interrupted import,
@@ -4773,23 +4775,97 @@ function validImportWindowRecord(w, keyTab) {
   const numOrNull = v => v === undefined ||
     v === null ||
     (typeof v === "number" && isFinite(v));
-  return !!(w && typeof w === "object" &&
-    !Array.isArray(w) &&
-    typeof w.id === "string" && w.id &&
-    typeof w.tab === "string" && w.tab &&
-    w.tab === keyTab &&
-    typeof w.startedAt === "number" &&
-    isFinite(w.startedAt) &&
-    numOrNull(w.heartbeatAt) &&
-    numOrNull(w.endedAt) &&
-    numOrNull(w.completedAt) &&
-    (w.phase === undefined ||
-      w.phase === "claiming" ||
-      w.phase === "running") &&
-    (w.snapshotProtocol === undefined ||
-      w.snapshotProtocol === 1) &&
-    (w.snapshotPersisted === undefined ||
-      typeof w.snapshotPersisted === "boolean"));
+  const strOrNull = v => v === undefined ||
+    v === null ||
+    (typeof v === "string" && !!v);
+  if (!(w && typeof w === "object" &&
+      !Array.isArray(w) &&
+      typeof w.id === "string" && w.id &&
+      typeof w.tab === "string" && w.tab &&
+      w.tab === keyTab &&
+      typeof w.startedAt === "number" &&
+      isFinite(w.startedAt) &&
+      numOrNull(w.heartbeatAt) &&
+      numOrNull(w.endedAt) &&
+      numOrNull(w.completedAt) &&
+      numOrNull(w.recoveredAt) &&
+      numOrNull(w.cleanedUpAt) &&
+      strOrNull(w.recoveredBy) &&
+      strOrNull(w.cleanedUpBy) &&
+      (w.build === undefined ||
+        (typeof w.build === "number" &&
+          isFinite(w.build) && w.build > 0)) &&
+      (w.phase === undefined ||
+        w.phase === "claiming" ||
+        w.phase === "running") &&
+      (w.snapshotProtocol === undefined ||
+        w.snapshotProtocol === 1) &&
+      (w.snapshotPersisted === undefined ||
+        typeof w.snapshotPersisted === "boolean"))) {
+    return false;
+  }
+  /* Impossible lifecycle state v413 (Copilot):
+     field types alone let an endedAt record
+     with snapshotPersisted true and no
+     completion or recovery marker read as
+     finished, so Export and saves could
+     proceed over partially replaced data.
+     The lifecycle only ever moves claiming to
+     running, snapshot persisted inside
+     running, then completedAt before the
+     snapshot delete, or recoveredAt when
+     crash recovery restores the snapshot,
+     each ending the window in the same
+     record. Any combination outside that
+     road is contradictory, so it is malformed
+     and fails closed with the raw record
+     preserved, exactly as an unparseable
+     record does. Honest limit: a pre-v405
+     finished window that ended with
+     snapshotPersisted true and no marker
+     now pauses recovery and Export until
+     the record is dealt with. */
+  const ended = typeof w.endedAt === "number";
+  const completed =
+    typeof w.completedAt === "number";
+  const recovered =
+    typeof w.recoveredAt === "number";
+  const cleaned =
+    typeof w.cleanedUpAt === "number";
+  if (ended && w.snapshotPersisted === true &&
+      !completed && !recovered) return false;
+  if ((recovered || cleaned) && !ended) {
+    return false;
+  }
+  if (recovered && (completed || cleaned)) {
+    return false;
+  }
+  if (cleaned && !completed) return false;
+  if (recovered !==
+      (typeof w.recoveredBy === "string")) {
+    return false;
+  }
+  if (cleaned !==
+      (typeof w.cleanedUpBy === "string")) {
+    return false;
+  }
+  if (w.phase === "claiming" &&
+      (w.snapshotPersisted === true || completed ||
+        recovered || cleaned)) {
+    return false;
+  }
+  if (w.phase === undefined &&
+      (w.snapshotProtocol !== undefined ||
+        w.snapshotPersisted !== undefined ||
+        completed || recovered || cleaned)) {
+    return false;
+  }
+  if ((w.snapshotPersisted !== undefined ||
+        completed || recovered || cleaned) &&
+      w.snapshotProtocol !== 1) {
+    return false;
+  }
+  return true;
 }
 function readImportWindowRecords() {
   const windows = [];
@@ -6951,7 +7027,16 @@ function serializeBackupImport(runImport) {
   const markImportCompleted = () => {
     importCompletedAt = Date.now();
     if (writeWindow(null, "running")) return true;
-    importCompletedAt = null;
+    /* Impossible lifecycle state v413: keep the
+       completion time even when this write is
+       refused, so the heartbeat and ended
+       writes carry completedAt instead of
+       manufacturing an ended window with a
+       persisted snapshot and no marker. The
+       snapshot itself is still never deleted
+       unmarked: finishImportSnapshot stops
+       here, and recovery cleanup deletes the
+       orphan once the marker stands. */
     return false;
   };
   const finishImportSnapshot = async () => {
@@ -35555,7 +35640,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v412";
+const OFFLINE_CACHE = "radar-reference-completion-v413";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

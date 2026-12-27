@@ -29,7 +29,9 @@
    v410 consistent paused copy case,
    12:21 AM; v411 validate paused copy
    payload case, 12:27 AM; v412 malformed
-   import window case, 12:33 AM).
+   import window case, 12:33 AM; v413
+   impossible import-window state case,
+   12:40 AM).
    Extracts compareWriteStamps and recoveryDecision
    from app.js itself, then simulates two tabs
    sharing one localStorage, one write-stamp map,
@@ -1720,6 +1722,17 @@ expect("newer presence save stands",
         if (shared.refuseImportWindow &&
             k.indexOf("radar-import-window:") === 0) {
           throw new Error("storage refused");
+        }
+        if (shared.refuseCompletedWindowOnce &&
+            k.indexOf("radar-import-window:") === 0) {
+          let parsed = null;
+          try { parsed = JSON.parse(v); } catch (e) {}
+          if (parsed &&
+              typeof parsed.completedAt === "number" &&
+              !parsed.endedAt) {
+            shared.refuseCompletedWindowOnce = false;
+            throw new Error("storage refused");
+          }
         }
         if (shared.refuseRecoveryClaim &&
             k.indexOf(
@@ -3884,6 +3897,242 @@ expect("newer presence save stands",
     expect("invalid window record raw preserved",
       JSON.parse(shared.ls[
         "radar-import-window:tabC"]).tab, "tabX");
+  }
+
+
+  /* Impossible lifecycle state v413 (Copilot's
+     case): an endedAt window with
+     snapshotPersisted true and no completion
+     or recovery marker, beside partially
+     replaced data and its snapshot. Field
+     types all validate, but the combination
+     cannot prove the import finished, so it
+     is malformed: recovery unchecked, Export
+     fails closed both roads, a later import
+     never starts, saves defer, and the raw
+     record is preserved byte-for-byte, paused
+     copy included. */
+  {
+    const shared = freshShared();
+    const snapId = seedCrashedImport(shared, 31000);
+    const win = JSON.parse(
+      shared.ls["radar-import-window:tabC"]);
+    win.endedAt = Date.now();
+    const rawContradictory = JSON.stringify(win);
+    shared.ls["radar-import-window:tabC"] =
+      rawContradictory;
+    shared.rows[KEY] = { key: KEY,
+      value: "refused words",
+      stamp: [Date.now(), 1, "tabB"],
+      at: Date.now() };
+    const locks = makeLockManager();
+    const tabA = makeTabEnv("tabA", shared,
+      { locks }, 0);
+    expect("ended uncompleted recovery unchecked",
+      await tabA.awaitRecoveryReconciliation(2000),
+      false);
+    expect("ended uncompleted data untouched",
+      bothKeys(shared)(),
+      "half imported|half seeds");
+    expect("ended uncompleted raw preserved",
+      shared.ls["radar-import-window:tabC"],
+      rawContradictory);
+    expect("ended uncompleted snapshot row kept",
+      "__radar_import_snapshot__:" + snapId in
+        shared.rows, true);
+    expect("ended uncompleted ordinary row kept",
+      shared.rows[KEY].value, "refused words");
+    const snapLock =
+      await tabA.recoverySnapshotForExport(
+        bothKeys(shared), 2000);
+    expect("ended uncompleted lock export unchecked",
+      snapLock.checked, false);
+    expect("ended uncompleted lock snapshot discarded",
+      snapLock.snapshot, null);
+    expect("ended uncompleted lock export named",
+      snapLock.malformedImportWindow, true);
+    const tabNoLock = makeTabEnv("tabD", shared,
+      {}, 0);
+    const snapAnnounce =
+      await tabNoLock.recoverySnapshotForExport(
+        bothKeys(shared), 2000);
+    expect("ended uncompleted announce export unchecked",
+      snapAnnounce.checked, false);
+    expect("ended uncompleted announce export named",
+      snapAnnounce.malformedImportWindow, true);
+    let importRan = false;
+    let importRefused = null;
+    await tabA.serializeBackupImport(async () => {
+      importRan = true;
+      shared.ls[KEY] = "later imported words";
+    }).catch(err => { importRefused = err; });
+    expect("ended uncompleted later import refused named",
+      !!(importRefused &&
+        importRefused.malformedImportWindow), true);
+    expect("ended uncompleted later import never ran",
+      importRan, false);
+    expect("ended uncompleted raw kept past import",
+      shared.ls["radar-import-window:tabC"],
+      rawContradictory);
+    expect("ended uncompleted save defers",
+      tabA.safeLocalSet(KEY, "new words"), false);
+    expect("ended uncompleted save not landed",
+      shared.ls[KEY], "half imported");
+    expect("ended uncompleted save pending kept",
+      tabA.pendingFailedWrites[KEY], "new words");
+    await sleep(320);
+    expect("ended uncompleted save still waiting",
+      shared.ls[KEY], "half imported");
+    const paused = JSON.parse(
+      await tabA.pausedRecoveryCopyText([]));
+    expect("paused copy carries contradictory window",
+      paused.malformedImportWindows.length, 1);
+    expect("paused copy contradictory raw exact",
+      paused.malformedImportWindows[0].raw,
+      rawContradictory);
+    expect("paused copy contradictory snapshot kept",
+      paused.recoveryRows.some(r =>
+        r.key ===
+          "__radar_import_snapshot__:" + snapId),
+      true);
+    expect("paused copy leaves contradictory untouched",
+      shared.ls["radar-import-window:tabC"],
+      rawContradictory);
+    delete shared.ls["radar-import-window:tabC"];
+    await sleep(700);
+    expect("waiting save lands once contradictory gone",
+      shared.ls[KEY], "new words");
+    const snapAfter =
+      await tabA.recoverySnapshotForExport(
+        bothKeys(shared), 2000);
+    expect("export checked once contradictory gone",
+      snapAfter.checked, true);
+  }
+
+  /* Impossible lifecycle state v413 controls:
+     ended windows the lifecycle actually
+     produces stand — completed with a
+     persisted snapshot, recovered with a
+     persisted snapshot, and ended before any
+     snapshot persisted. */
+  for (const [label, extra] of [
+    ["completed", { completedAt: Date.now(),
+      snapshotPersisted: true }],
+    ["recovered", { recoveredAt: Date.now(),
+      recoveredBy: "tabA",
+      snapshotPersisted: true }],
+    ["pre-snapshot", { snapshotPersisted: false }],
+  ]) {
+    const shared = freshShared();
+    const at = Date.now() - 1000;
+    shared.ls["radar-import-window:tabC"] =
+      JSON.stringify(Object.assign({
+        id: "tabC:1:" + label, tab: "tabC",
+        startedAt: at, heartbeatAt: at,
+        phase: "running", snapshotProtocol: 1,
+        snapshotPersisted: false,
+        completedAt: null, endedAt: Date.now() },
+        extra));
+    const locks = makeLockManager();
+    const tabA = makeTabEnv("tabA", shared,
+      { locks }, 0);
+    const snap = await tabA.recoverySnapshotForExport(
+      () => shared.ls[KEY], 2000);
+    expect("ended " + label + " control export checked",
+      snap.checked, true);
+    expect("ended " + label + " control snapshot stands",
+      snap.snapshot, "old words");
+  }
+
+  /* Impossible lifecycle state v413: the other
+     contradictory combinations fail closed the
+     same way, raw record preserved. */
+  for (const [label, mutate] of [
+    ["claiming persisted", w => {
+      w.phase = "claiming";
+      w.snapshotPersisted = true; }],
+    ["claiming completed", w => {
+      w.phase = "claiming";
+      w.completedAt = Date.now(); }],
+    ["recovered unended", w => {
+      w.snapshotPersisted = true;
+      w.recoveredAt = Date.now();
+      w.recoveredBy = "tabA"; }],
+    ["cleaned uncompleted", w => {
+      w.snapshotPersisted = true;
+      w.endedAt = Date.now();
+      w.cleanedUpAt = Date.now();
+      w.cleanedUpBy = "tabA"; }],
+    ["completed and recovered", w => {
+      w.snapshotPersisted = true;
+      w.completedAt = Date.now();
+      w.recoveredAt = Date.now();
+      w.recoveredBy = "tabA";
+      w.endedAt = Date.now(); }],
+    ["persisted no protocol", w => {
+      delete w.snapshotProtocol;
+      w.snapshotPersisted = true; }],
+  ]) {
+    const shared = freshShared();
+    const at = Date.now() - 1000;
+    const win = { id: "tabC:1:bad", tab: "tabC",
+      startedAt: at, heartbeatAt: at,
+      phase: "running", snapshotProtocol: 1,
+      snapshotPersisted: false,
+      completedAt: null, endedAt: null };
+    mutate(win);
+    const raw = JSON.stringify(win);
+    shared.ls["radar-import-window:tabC"] = raw;
+    const locks = makeLockManager();
+    const tabA = makeTabEnv("tabA", shared,
+      { locks }, 0);
+    const snap = await tabA.recoverySnapshotForExport(
+      () => shared.ls[KEY], 2000);
+    expect(label + " export unchecked",
+      snap.checked, false);
+    expect(label + " export named malformed",
+      snap.malformedImportWindow, true);
+    expect(label + " raw preserved",
+      shared.ls["radar-import-window:tabC"], raw);
+  }
+
+  /* Impossible lifecycle state v413 producer
+     road: a completion marker write refused
+     once must not manufacture the impossible
+     state. The ended write carries
+     completedAt, the snapshot stays kept
+     unmarked-delete, imported state stands,
+     and Export checks whole. */
+  {
+    const shared = freshShared();
+    shared.refuseCompletedWindowOnce = true;
+    const locks = makeLockManager();
+    const tabA = makeTabEnv("tabA", shared,
+      { locks }, 0);
+    const result = await tabA.serializeBackupImport(
+      async () => {
+        shared.ls[KEY] = "imported words";
+      });
+    expect("refused marker named in result",
+      result.importCompletionMarkerRefused, true);
+    const win = JSON.parse(
+      shared.ls["radar-import-window:tabA"]);
+    expect("refused marker ended window carries marker",
+      !!(win.endedAt &&
+        typeof win.completedAt === "number" &&
+        win.snapshotPersisted === true), true);
+    expect("refused marker snapshot kept",
+      Object.keys(shared.rows).some(k =>
+        k.indexOf("__radar_import_snapshot__:") === 0),
+      true);
+    expect("refused marker imported state stands",
+      shared.ls[KEY], "imported words");
+    const snap = await tabA.recoverySnapshotForExport(
+      () => shared.ls[KEY], 2000);
+    expect("refused marker export checked",
+      snap.checked, true);
+    expect("refused marker export snapshot stands",
+      snap.snapshot, "imported words");
   }
 
   /* Control: no import running, save lands now. */

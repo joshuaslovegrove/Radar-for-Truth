@@ -8719,6 +8719,110 @@ via OpenBible.info are CC BY 4.0. Full list in
     Download All unchanged, 217 files, about
     92 MB. Cache v412.
 
+225fu. Impossible import-window state v413
+    - validImportWindowRecord
+      checked field types
+      but accepted
+      contradictory
+      lifecycle
+      combinations: an
+      endedAt record with
+      snapshotPersisted
+      true and no
+      completion or
+      recovery marker read
+      as finished, so
+      Export and saves
+      could proceed over
+      partially replaced
+      data (Copilot
+      audit).
+    - Contradictory
+      lifecycle states are
+      now malformed and
+      fail closed through
+      the v412 road, raw
+      record preserved:
+      ended with a
+      persisted snapshot
+      needs completedAt or
+      recoveredAt;
+      recovery and cleanup
+      markers only stand
+      on an ended window
+      and never together;
+      a claiming window
+      never carries a
+      snapshot or
+      completion; snapshot
+      and completion
+      fields never stand
+      without the protocol
+      and phase that
+      introduced them.
+    - A refused
+      completion marker is
+      carried into the
+      heartbeat and ended
+      writes instead of
+      being forgotten, so
+      a finished import
+      never manufactures
+      the impossible state
+      itself; its snapshot
+      is still never
+      deleted unmarked.
+    - Honest limits: a
+      pre-v405 finished
+      window that ended
+      with
+      snapshotPersisted
+      true and no marker
+      now reads malformed
+      and pauses recovery
+      and Export until the
+      record is dealt
+      with, the raw and
+      paused-recovery
+      copies preserving
+      it. A tab older
+      than v413 still
+      accepts such a
+      record, so reload
+      older tabs. Clearing
+      site data can erase
+      recovery; exported
+      .json remains the
+      only guaranteed
+      copy.
+    - Test cases:
+      ended-but-uncompleted
+      window with a
+      persisted snapshot
+      beside partial data
+      — recovery
+      unchecked, Export
+      fails closed both
+      roads, later import
+      refused, save defers
+      and lands after
+      removal, raw exact
+      in storage and the
+      paused copy — plus
+      completed, recovered,
+      and pre-snapshot
+      ended controls, six
+      other contradictory
+      combinations, and a
+      refused completion
+      marker carried into
+      the ended record, in
+      scripts/test-recovery-conflict.mjs
+      (496 cases).
+    BSB untouched.
+    Download All unchanged, 217 files, about
+    92 MB. Cache v413.
+
 ## Design hierarchy (for builders)
 
 Moved out of the reader Guide in v377; readers
