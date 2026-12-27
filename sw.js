@@ -1,3 +1,4 @@
+/* v405 completion marker (a finished import persists completedAt on its window record before deleting its pre-import snapshot; recovery recognizes the completed import, leaves imported state standing, ends the window, and cleans the orphan snapshot). */
 /* v404 missing snapshot row (a running import whose window says its pre-import snapshot was persisted but whose snapshot row is missing keeps blocking and reports recovery unchecked, instead of ending the window as consistent). */
 /* v403 import crash recovery (pre-import snapshot persisted before writes; a crashed running import restores it on reopen and ends the dead window, resumed importer fenced). */
 /* v400 import window record (the import-window start record is verified by read-back before any data is touched; if storage refused it, the import stops whole with a plain message instead of running unseen by other tabs). */
@@ -818,7 +819,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v404";
+const CACHE = "radar-reference-completion-v405";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
@@ -863,7 +864,7 @@ self.addEventListener("activate", e => {
          claim() already fired. */
       try {
         client.postMessage({ type: "radar-build-active",
-          build: 404 });
+          build: 405 });
       } catch (e) { /* tab already gone */ }
     }));
 });

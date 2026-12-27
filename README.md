@@ -8068,6 +8068,70 @@ via OpenBible.info are CC BY 4.0. Full list in
     Download All unchanged, 217 files, about
     92 MB. Cache v404.
 
+
+225fm. Completion marker v405
+    - On success the import
+      deleted its snapshot
+      and only ended its
+      window later (Copilot
+      audit).
+    - A crash in between left
+      snapshotPersisted true
+      with no row, so v404
+      correctly failed closed
+      and blocked future work
+      even though the import
+      had completed.
+    - The window now carries
+      a completedAt marker,
+      persisted and read back
+      before the snapshot is
+      deleted, on the success,
+      rollback-restored, and
+      error-restore roads.
+    - Recovery recognizes a
+      completed window
+      however fresh its
+      heartbeat is, leaves the
+      imported state standing,
+      ends the window as
+      cleaned up, and deletes
+      the orphan snapshot row.
+    - If the marker itself is
+      refused, the snapshot is
+      kept, never deleted
+      unmarked, and the reader
+      is told plainly.
+    - Honest limit: a pre-v405
+      finished import that
+      crashed before its
+      window ended still
+      blocks under v404,
+      because its window
+      cannot prove completion.
+      Clearing site data can
+      erase recovery; exported
+      .json remains the only
+      guaranteed copy.
+    - Test cases: real import
+      crashing with its
+      snapshot delete hung
+      after the marker stands,
+      reopening to imported
+      state with orphan
+      cleaned and Export
+      standing; completed
+      window with missing row
+      clears and a later
+      import runs; finished
+      import marker control,
+      in
+      scripts/test-recovery-conflict.mjs
+      (289 cases).
+    BSB untouched.
+    Download All unchanged, 217 files, about
+    92 MB. Cache v405.
+
 ## Design hierarchy (for builders)
 
 Moved out of the reader Guide in v377; readers

@@ -19,7 +19,8 @@
    arbitration case, 11:16 PM; v402 reclaim
    abandoned claims case, 11:20 PM; v403
    import crash recovery case, 11:26 PM; v404
-   missing snapshot row case, 11:41 PM).
+   missing snapshot row case, 11:41 PM; v405
+   completion marker case, 11:47 PM).
    Extracts compareWriteStamps and recoveryDecision
    from app.js itself, then simulates two tabs
    sharing one localStorage, one write-stamp map,
@@ -1555,6 +1556,7 @@ expect("newer presence save stands",
     " recoverCrashedImports, pendingFailedWrites };")(
     (mode, run) => {
       let apply = null;
+      let hang = false;
       const store = {
         put: row => {
           if (shared.refuseImportSnapshot &&
@@ -1565,6 +1567,16 @@ expect("newer presence save stands",
           return row;
         },
         delete: key => {
+          if (shared.hangImportSnapshotDelete &&
+              key.indexOf(
+                "__radar_import_snapshot__:") === 0) {
+            /* Crash between completion marker and
+               snapshot delete: the delete never
+               lands and the importing tab never
+               ends its window. */
+            hang = true;
+            return true;
+          }
           apply = () => { delete shared.rows[key]; };
           return true;
         },
@@ -1574,7 +1586,8 @@ expect("newer presence save stands",
       let result;
       try { result = run(store); }
       catch (e) { return Promise.resolve(false); }
-      const delay = mode === "readwrite"
+      const delay = hang ? 60000
+        : mode === "readwrite"
         ? putDelay : (shared.getDelay || 0);
       return new Promise(resolve =>
         setTimeout(() => {
@@ -2746,6 +2759,125 @@ expect("newer presence save stands",
       shared.ls[KEY], "A concurrent words");
     expect("seeds restored before save lands",
       shared.ls["radar.seeds"], "old seeds");
+  }
+
+
+  /* Completion marker v405: a real import
+     crashes after persisting completedAt but
+     before its snapshot delete lands or its
+     window ends. The marker must already
+     stand while the delete is hung, proving
+     marker-before-delete order. Reopening
+     recognizes the completed import however
+     fresh its heartbeat is, leaves the
+     imported state standing, ends the window,
+     cleans the orphan snapshot, and Export
+     stands. */
+  {
+    const shared = freshShared();
+    shared.ls["radar.seeds"] = "old seeds";
+    shared.hangImportSnapshotDelete = true;
+    const tabB = makeTabEnv("tabB", shared, {}, 0);
+    const importing = tabB.serializeBackupImport(
+      async () => {
+        shared.ls[KEY] = "imported words";
+        shared.ls["radar.seeds"] = "imported seeds";
+      });
+    importing.catch(() => {});
+    await sleep(300);
+    const wk = "radar-import-window:tabB";
+    const win = JSON.parse(shared.ls[wk]);
+    expect("completed crash marker stands before delete",
+      typeof win.completedAt, "number");
+    expect("completed crash window still unended",
+      win.endedAt, null);
+    expect("completed crash snapshot orphan stands",
+      Object.keys(shared.rows).some(k =>
+        k.indexOf("__radar_import_snapshot__:") === 0),
+      true);
+    expect("completed crash imported data stands",
+      bothKeys(shared)(),
+      "imported words|imported seeds");
+    shared.hangImportSnapshotDelete = false;
+    const reopened = makeTabEnv("tabA2", shared, {}, 0);
+    expect("completed crash reopen checked",
+      await reopened.awaitRecoveryReconciliation(2000),
+      true);
+    expect("completed crash imported state not restored over",
+      bothKeys(shared)(),
+      "imported words|imported seeds");
+    const ended = JSON.parse(shared.ls[wk]);
+    expect("completed crash window ended cleaned",
+      !!(ended.endedAt && ended.cleanedUpAt &&
+        !ended.recoveredAt), true);
+    expect("completed crash orphan snapshot cleaned",
+      Object.keys(shared.rows).some(k =>
+        k.indexOf("__radar_import_snapshot__:") === 0),
+      false);
+    const snap = await reopened.recoverySnapshotForExport(
+      bothKeys(shared), 2000);
+    expect("completed crash export stands",
+      snap.snapshot, "imported words|imported seeds");
+  }
+
+  /* Crash after the snapshot delete but before
+     the window ended: completedAt with a
+     missing row clears instead of failing
+     closed under v404, and a later import
+     runs whole. */
+  {
+    const shared = freshShared();
+    const id = seedCrashedImport(shared, 31000);
+    delete shared.rows[
+      "__radar_import_snapshot__:" + id];
+    const win = JSON.parse(
+      shared.ls["radar-import-window:tabC"]);
+    win.completedAt = Date.now() - 31000;
+    shared.ls["radar-import-window:tabC"] =
+      JSON.stringify(win);
+    shared.ls[KEY] = "imported words";
+    shared.ls["radar.seeds"] = "imported seeds";
+    const reopened = makeTabEnv("tabA2", shared, {}, 0);
+    expect("completed missing row checked",
+      await reopened.awaitRecoveryReconciliation(2000),
+      true);
+    expect("completed missing row imported stands",
+      bothKeys(shared)(),
+      "imported words|imported seeds");
+    const ended = JSON.parse(
+      shared.ls["radar-import-window:tabC"]);
+    expect("completed missing row window ended",
+      !!(ended.endedAt && ended.cleanedUpAt), true);
+    let ran = false;
+    await reopened.serializeBackupImport(async () => {
+      ran = true;
+      shared.ls[KEY] = "second imported journal";
+    });
+    expect("completed missing row later import runs",
+      ran, true);
+    expect("completed missing row later import lands",
+      shared.ls[KEY], "second imported journal");
+  }
+
+  /* Control: a finished import's window record
+     carries completedAt and no snapshot row
+     remains after the normal road. */
+  {
+    const shared = freshShared();
+    const tabA = makeTabEnv("tabA", shared, {}, 0);
+    await tabA.serializeBackupImport(async () => {
+      shared.ls[KEY] = "imported words";
+    });
+    const win = JSON.parse(
+      shared.ls["radar-import-window:tabA"]);
+    expect("finished import marker stands",
+      typeof win.completedAt, "number");
+    expect("finished import window ended",
+      typeof win.endedAt, "number");
+    expect("finished import snapshot deleted",
+      Object.keys(shared.rows).some(k =>
+        k.indexOf("__radar_import_snapshot__:") === 0),
+      false);
   }
 
   /* Control: no import running, save lands now. */

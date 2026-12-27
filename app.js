@@ -1,3 +1,4 @@
+/* Completion marker v405 (Copilot, Joshua Dec 26 2026 11:47 PM): on success the import deleted its pre-import snapshot and only ended its window later, so a crash in between left snapshotPersisted true with no row and v404 correctly failed closed, blocking future work even though the import had completed. The window now carries a completedAt marker, persisted and read back before the snapshot is deleted; recovery recognizes a completed window, leaves the imported state standing, ends the window, and cleans up the orphan snapshot row. If the marker itself is refused the snapshot is kept, never deleted unmarked. Honest limit: a pre-v405 finished import that crashed before its window ended still blocks under v404, because its window cannot prove completion; clearing site data can erase recovery, exported .json remains the only guaranteed copy. BSB untouched. Cache v405. */
 /* Missing snapshot row v404 (Copilot, Joshua Dec 26 2026 11:41 PM): recoverCrashedImportsLocked ended a crashed running import's window whenever its snapshot row was absent, treating the state as consistent. But v403 sets snapshotPersisted on the window before importing, so if IndexedDB loses or cannot return that row mid-import the data may be partially replaced. A missing row is now safe only when the window proves the snapshot was never persisted; snapshotPersisted with no row keeps the window blocking and reports recovery unchecked, so Export, later imports, and saves fail closed instead of declaring possibly partial data complete. Honest limit: a crash after a finished import deleted its snapshot but before the window ended also blocks this way, because the window cannot prove completion; clearing site data can erase recovery, exported .json remains the only guaranteed copy. BSB untouched. Cache v404. */
 /* Import crash recovery v403 (Copilot, Joshua Dec 26 2026 11:26 PM): an import that dies after entering running left an unended window and possibly partially replaced data, so later imports, exports, and saves waited indefinitely. The pre-import radar.* snapshot is now persisted in IndexedDB and verified before any import write; if the snapshot cannot be kept, the import stops before touching data. On reopen, reconciliation restores that snapshot, ends the dead window, and only then restores ordinary recovery rows, so deferred saves land after the consistent state. With Web Locks, holding the recovery lock proves the running import is gone; without them, a running heartbeat over thirty seconds old is recovered and the resumed importer is fenced by its ended window before another write. A malformed or unrestorable snapshot is preserved and fails closed. Honest limit: a pre-v403 running import has no snapshot and still blocks; clearing site data can erase recovery, exported .json remains the only guaranteed copy. BSB untouched. Cache v403. */
 /* Reclaim abandoned claims v402 (Copilot, Joshua Dec 26 2026 11:20 PM): a tab that crashed after publishing its claiming import window but before marking itself running left an unended record that blocked every later import until arbitration timed out, and kept no-Web-Locks Export waiting on a window that would never end. A claiming record whose heartbeat is over thirty seconds old is now reclaimed through a separate notice keyed to that claim, so arbitration, Export, and ordinary saves stop waiting on it; the notice never overwrites the claimant's own record, so a claimant that resumes and refreshes its heartbeat, or marks itself running, is live again and waits behind any import already running. A running or pre-v401 no-phase window is never reclaimed, however late its heartbeat (v398). BSB untouched. Cache v402. */
@@ -3525,7 +3526,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 404;
+const RADAR_BUILD = 405;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -4249,11 +4250,16 @@ function importWindowActiveElsewhere() {
      abandoned past thirty seconds — it never
      touched data, so saves stop waiting on
      it, and a resumed claimant's snapshot
-     still includes any save that landed. */
+     still includes any save that landed.
+     Completion marker v405: a completed
+     window's import writes are done, so
+     saves stop waiting on it too; recovery
+     ends it and cleans its orphan snapshot. */
   reclaimAbandonedImportClaims();
   let active = null;
   readImportWindows().forEach(w => {
     if (w.tab === writeTabId || w.endedAt ||
+        w.completedAt ||
         importWindowReclaimedAt(w)) return;
     if (!active || w.startedAt > active.startedAt) {
       active = w;
@@ -4621,7 +4627,8 @@ function restoreImportSnapshotData(data) {
   }
   return true;
 }
-function endRecoveredImportWindow(window) {
+function endRecoveredImportWindow(window,
+    completedCleanup) {
   try {
     const key = IMPORT_WINDOW_PREFIX + window.tab;
     const current = JSON.parse(
@@ -4631,15 +4638,29 @@ function endRecoveredImportWindow(window) {
     }
     if (current.endedAt) return true;
     const now = Date.now();
-    const ended = Object.assign({}, current, {
-      heartbeatAt: now, endedAt: now,
-      recoveredAt: now, recoveredBy: writeTabId });
+    /* Completion marker v405: a completed
+       import was not recovered from its
+       snapshot; its imported state stands.
+       Record cleanup, not recovery, so no
+       recovered notice or fence semantics
+       claim the snapshot was restored. */
+    const ended = completedCleanup
+      ? Object.assign({}, current, {
+          heartbeatAt: now, endedAt: now,
+          cleanedUpAt: now,
+          cleanedUpBy: writeTabId })
+      : Object.assign({}, current, {
+          heartbeatAt: now, endedAt: now,
+          recoveredAt: now,
+          recoveredBy: writeTabId });
     localStorage.setItem(key, JSON.stringify(ended));
     const stored = JSON.parse(
       localStorage.getItem(key) || "null");
     const stands = !!(stored &&
       stored.id === window.id &&
-      stored.endedAt && stored.recoveredAt);
+      stored.endedAt &&
+      (completedCleanup ? stored.cleanedUpAt
+        : stored.recoveredAt));
     if (stands) {
       /* The crashed tab never ended its recovery
          announcement; clear its in-flight marker
@@ -4667,6 +4688,19 @@ function importCrashRecoveryEligible(window) {
      seconds old is acted on, and the ended
      window fences a resumed importer before
      its next write. */
+  /* Completion marker v405: completedAt is
+     persisted only after runImport and its
+     recovery writes finish, so no import
+     write can follow it. Ending the window
+     and deleting the orphan snapshot is safe
+     however fresh the heartbeat is, with or
+     without Web Locks; a resumed importer's
+     heartbeat cannot resurrect an ended
+     window, and its only remaining step was
+     that same snapshot delete. */
+  if (typeof window.completedAt === "number") {
+    return true;
+  }
   if (recoveryLockSupported()) return true;
   const beat = window.heartbeatAt || window.startedAt;
   return Date.now() - beat >
@@ -4692,6 +4726,36 @@ async function recoverCrashedImportsLocked(
         checked = false;
         continue;
       }
+    }
+    if (typeof window.completedAt === "number") {
+      /* Completion marker v405 (Copilot): the
+         import finished and proved it before
+         deleting its snapshot, so a crash
+         between marker and delete, or between
+         delete and window end, is recognized
+         as completed. The imported state
+         stands untouched — the snapshot is
+         never restored over it, damaged or
+         not — the window ends, and the orphan
+         snapshot row is cleaned up. If that
+         delete fails, the ended window leaves
+         the orphan to reconciliation's prune
+         road; consistency never depended on
+         the row once completion stood. */
+      if (!endRecoveredImportWindow(window, true)) {
+        checked = false;
+        continue;
+      }
+      cleared++;
+      if (row) await deleteImportSnapshot(window.id);
+      try {
+        if (recoveryChannel) {
+          recoveryChannel.postMessage(
+            { type: "import-window", phase: "end",
+              tab: window.tab });
+        }
+      } catch (e) { /* window record still stands */ }
+      continue;
     }
     if (!row) {
       /* Missing snapshot row v404 (Copilot):
@@ -5139,7 +5203,12 @@ function restoreRecoveryWritesLocked() {
         "function") {
       readImportWindows().forEach(w => {
         if (!importCrashRecoveryEligible(w)) return;
-        if (w.snapshotPersisted) checked = false;
+        if (typeof w.completedAt === "number") {
+          /* Completion stands without the row. */
+          if (!endRecoveredImportWindow(w, true)) {
+            checked = false;
+          }
+        } else if (w.snapshotPersisted) checked = false;
         else if (!endRecoveredImportWindow(w)) {
           checked = false;
         }
@@ -5503,12 +5572,14 @@ function recoverySnapshotFallback(makeSnapshot,
   const importRunningElsewhere = () => {
     reclaimAbandonedImportClaims();
     return importWindowsElsewhere().some(w =>
-      !w.endedAt && !importWindowReclaimedAt(w));
+      !w.endedAt && !w.completedAt &&
+      !importWindowReclaimedAt(w));
   };
   const importWindowSignature = () =>
     importWindowsElsewhere().map(w =>
       w.id + ":" + (w.phase || "") + ":" +
       (w.endedAt || "") + ":" +
+      (w.completedAt || "") + ":" +
       (importWindowReclaimedAt(w) ? "reclaimed" : ""))
       .sort().join(",");
   const attempt = async tries => {
@@ -5717,6 +5788,7 @@ function serializeBackupImport(runImport) {
      reload it before importing there. */
   let windowPhase = "claiming";
   let snapshotPersisted = false;
+  let importCompletedAt = null;
   let keepWindowForRecovery = false;
   let importIncomplete = false;
   const writeWindow = (endedAt, phase) => {
@@ -5745,8 +5817,9 @@ function serializeBackupImport(runImport) {
         phase: nextPhase,
         snapshotProtocol: 1,
         snapshotPersisted,
+        completedAt: importCompletedAt,
         build: typeof RADAR_BUILD !== "undefined"
-          ? RADAR_BUILD : 404,
+          ? RADAR_BUILD : 405,
         endedAt: endedAt || null }));
       /* Import window record v400 (Copilot):
          a swallowed refusal here hid the import
@@ -5762,11 +5835,37 @@ function serializeBackupImport(runImport) {
         stored.snapshotProtocol === 1 &&
         !!stored.snapshotPersisted ===
           snapshotPersisted &&
+        (importCompletedAt
+          ? stored.completedAt === importCompletedAt
+          : !stored.completedAt) &&
         (endedAt ? stored.endedAt === endedAt
           : !stored.endedAt));
       if (stands) windowPhase = nextPhase;
       return stands;
     } catch (e) { return false; }
+  };
+  /* Completion marker v405 (Copilot): prove
+     the import finished on the window record
+     before deleting its snapshot. A crash
+     after the marker, before or during the
+     delete, or before the window ends is
+     then recognized as completed instead of
+     failing closed under v404. If the marker
+     is refused, the snapshot is kept whole:
+     deleting it unmarked would recreate the
+     exact blocked state this closes. */
+  const markImportCompleted = () => {
+    importCompletedAt = Date.now();
+    if (writeWindow(null, "running")) return true;
+    importCompletedAt = null;
+    return false;
+  };
+  const finishImportSnapshot = async () => {
+    if (!markImportCompleted()) return false;
+    if (await deleteImportSnapshot(windowId)) {
+      snapshotPersisted = false;
+    }
+    return true;
   };
   const arbitrateImportWindow = async () => {
     const sleep = ms => new Promise(
@@ -5791,9 +5890,10 @@ function serializeBackupImport(runImport) {
     const blocking = () => {
       reclaimAbandonedImportClaims();
       return others().some(w =>
-        (w.phase !== "claiming" &&
+        !w.completedAt &&
+        ((w.phase !== "claiming" &&
           !importWindowReclaimedAt(w)) ||
-        earlierClaimant(w));
+        earlierClaimant(w)));
     };
     /* Let a simultaneous tab publish its claim
        before either decides, so the priority
@@ -5991,10 +6091,10 @@ function serializeBackupImport(runImport) {
            unended window so reopening recovers
            instead of declaring partial state done. */
         if (restoreImportSnapshotData(snapshotData)) {
-          await deleteImportSnapshot(windowId);
-          snapshotPersisted = false;
+          const marked = await finishImportSnapshot();
           result = Object.assign({}, result, {
-            importSnapshotRecovered: true });
+            importSnapshotRecovered: true,
+            importCompletionMarkerRefused: !marked });
         } else {
           keepWindowForRecovery = true;
           result = Object.assign({}, result, {
@@ -6002,8 +6102,10 @@ function serializeBackupImport(runImport) {
         }
         return result;
       }
-      await deleteImportSnapshot(windowId);
-      snapshotPersisted = false;
+      if (!await finishImportSnapshot()) {
+        result = Object.assign({}, result, {
+          importCompletionMarkerRefused: true });
+      }
       return result;
     } catch (err) {
       while (importRecoveryWrites &&
@@ -6016,8 +6118,7 @@ function serializeBackupImport(runImport) {
             err.importWindowRefused ||
             err.importCrashRecoveryUnchecked))) {
         if (restoreImportSnapshotData(snapshotData)) {
-          await deleteImportSnapshot(windowId);
-          snapshotPersisted = false;
+          await finishImportSnapshot();
         } else {
           keepWindowForRecovery = true;
         }
@@ -34061,6 +34162,15 @@ function setupBackup() {
           "from its recovery snapshot. Nothing is " +
           "half-replaced. Reload Radar, then try " +
           "the import again when ready.");
+      } else if (result &&
+          result.importCompletionMarkerRefused) {
+        say("Restore finished, but this device's " +
+          "storage refused the record that proves " +
+          "it completed, so Radar kept its " +
+          "recovery snapshot instead of deleting " +
+          "it unmarked. Free some space, then " +
+          "reload Radar so the snapshot can be " +
+          "cleaned up safely.");
       } else if (result && result.importSnapshotKept) {
         say("Restore could not finish and storage " +
           "is still refusing writes. Radar kept its " +
@@ -34253,7 +34363,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v404";
+const OFFLINE_CACHE = "radar-reference-completion-v405";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
