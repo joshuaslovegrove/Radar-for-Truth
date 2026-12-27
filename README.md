@@ -6579,3 +6579,52 @@ via OpenBible.info are CC BY 4.0. Full list in
     BSB untouched.
     Download All unchanged, 217 files, about
     92 MB. Cache v365.
+
+225dz. Color & contrast v366
+    (Dec 26, 2026; Joshua 8:13 PM).
+    Points:
+    - Gold spent sparingly: the
+      one filled primary,
+      selected/active states,
+      focus rings, and the
+      active-verse bar. Verse
+      numbers, bullet markers,
+      editorial strong labels,
+      and hover borders step
+      back to neutral ink.
+    - Secondary content
+      desaturated neutral,
+      tertiary one step quieter
+      (notes, labels, legends,
+      trust line) — never
+      opacity alone.
+    - Every text pair WCAG AA
+      or better in both themes,
+      measured: secondary at
+      least 6.3:1, tertiary at
+      least 4.6:1, primary text
+      at least 10.9:1, gold on
+      dark at least 6.0:1,
+      gold-brown on light at
+      least 7.2:1, accent-text
+      on accent at least 7.2:1.
+      Bright sunlight and low
+      light both keep footing.
+    - Control boundaries use
+      the stronger control
+      border (at least 3.4:1)
+      instead of the faint
+      decorative border;
+      disabled and ? marks rise
+      from .35-.55 opacity so
+      they stay findable.
+    - Easy reading keeps its
+      stronger high-contrast
+      palette; shape, bold, and
+      underline still ride with
+      color, never color alone.
+    - Guide Pills and Points
+      names the rule.
+    BSB untouched.
+    Download All unchanged, 217 files, about
+    92 MB. Cache v366.

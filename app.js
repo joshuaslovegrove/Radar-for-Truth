@@ -1,3 +1,4 @@
+/* Color & contrast v366 (Joshua Dec 26, 2026 8:13 PM): gold spent sparingly — one filled primary, selected/active states, focus, active-verse bar; verse numbers, bullet markers, editorial strong labels, and hover borders step back to neutral ink. Secondary desaturated neutral, tertiary one step quieter, every text pair WCAG AA or better both themes (secondary >= 6.3:1, tertiary >= 4.6:1, primary >= 10.9:1, accent-text on accent >= 7.2:1); control boundaries >= 3.4:1; disabled and ? marks raised from .35-.55 opacity; Easy reading high-contrast palette untouched; shape/bold/underline still ride with color, never color alone. Guide Pills and Points names it. BSB untouched. Cache v366. */
 /* Size & scale v365 (Joshua Dec 26, 2026 8:12 PM): four type levels only — primary about 28px at the default reading size, subhead about 21px, secondary 17px reading text, tertiary about 14px notes and labels — clear jumps, no gradual steps. Primary actions are visibly larger targets (60px primary, 52px secondary, 48px tertiary floor; Easy reading larger still). Guide Pills and Points names the scale. BSB untouched. Cache v365. */
 /* Global chrome v364 (Joshua Dec 26, 2026 8:09 PM): top Guide/place/Settings and bottom tabs stay, and no third header stacks in a dive \u2014 chrome steps back (v355) so the panel header stands alone. Install and promotional banners carry a hard don\u2019t-show-again: install once and Shared passage permanent (v354), and now the Journal recall and saved-word return lines dismiss for good on this device instead of resting a session or a day. One dominant action per state: the place pill and return pill stand quiet (navigation, not the next step), Core offline download fills while Full stands secondary, and Quick Export is the filled Backup step only while it stands. BSB untouched. Cache v364. */
 /* Journal minimal v363 (Joshua Dec 26, 2026 8:08 PM): Journal leads with the quick note and the clean saved list — step labels cut, prompt and starters behind one quiet fold, About this view demoted below the entries, one \u2022\u2022\u2022 overflow carries Export journal / Share / Export backup, saved-study wording replaces path language in entries, empty state and placeholders plain. Privacy line, Save dock, filters, and every road stand. BSB untouched. Cache v363. */
@@ -31159,7 +31160,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v365";
+const OFFLINE_CACHE = "radar-reference-completion-v366";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

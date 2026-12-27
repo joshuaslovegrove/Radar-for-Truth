@@ -6485,3 +6485,108 @@ html:not([data-easy="on"]) .picker .chapter-nav .btn.primary{
   .chapter-heading{font-size:26pt}
   .btn.primary{min-height:0}
 }
+
+
+/* Color & contrast v366 (Joshua, Dec 26 2026,
+   8:13 PM): gold is the hierarchy signal, so it
+   is spent sparingly — the one filled primary,
+   selected/active states, focus rings, and the
+   active-verse bar. Verse numbers, bullet
+   markers, and editorial strong labels step
+   back to neutral secondary ink; hover borders
+   quiet to the text ink. Secondary content is
+   desaturated neutral (never opacity alone),
+   tertiary one step quieter still — but every
+   text pair stays WCAG AA or better in both
+   themes (measured: secondary >= 6.3:1,
+   tertiary >= 4.6:1 on every surface; primary
+   text >= 10.9:1; gold on dark >= 6.0:1,
+   gold-brown on light >= 7.2:1; accent-text on
+   accent >= 7.2:1), so bright sunlight and
+   low light both keep their footing. Control
+   boundaries use --control-border (>= 3.5:1,
+   WCAG non-text 3:1) instead of the faint
+   decorative --border. Disabled and ? marks
+   rise from .35-.55 opacity so they stay
+   findable; Easy reading keeps its stronger
+   high-contrast palette untouched. Shape,
+   bold, and underline still ride with color —
+   never color alone (Joshua is colorblind). */
+html[data-theme="dark"]{
+  --muted:#C9C9C4; --tertiary:#A8A8A2;
+  --verse-num:#C9C9C4;
+}
+html[data-theme="light"]{
+  --muted:#55534E; --tertiary:#6B6862;
+  --verse-num:#55534E;
+}
+html[data-easy="on"][data-theme="dark"]{
+  --muted:#E8E4DC; --tertiary:#CFC8BA;
+  --verse-num:#FFC766;
+}
+html[data-easy="on"][data-theme="light"]{
+  --muted:#26221C; --tertiary:#4A453C;
+  --verse-num:#5A3400;
+}
+/* Tertiary: notes, labels, legends, trust line. */
+.note,.legend,.trust-bar,.aa-version,.seed-line,
+.study-subtitle,.study-popup-intro,
+.guided-context-tag,.everyday-tag,.culture-card-tag,
+.concrete-picture-tag,.who-where-tag,
+.kid-picture-it-tag,.life-moment-tag,
+.read-together-tag,.quiet-read-tag,.recall-tag,
+.study-seeds-note,.quiet-read-entry-note,
+.label-note-once{
+  color:var(--tertiary);
+}
+html[data-easy="on"] .note,
+html[data-easy="on"] .legend,
+html[data-easy="on"] .trust-bar{
+  color:var(--muted);
+}
+/* Gold demoted where it was decoration. */
+.bullet-list li::marker{color:var(--tertiary)}
+.everyday-life strong,.guided-context strong{
+  color:var(--text);
+}
+.btn:hover,.pick-btn:hover,.chip:hover,.pill:hover,
+.topic-pill:hover,.study-card:hover,.trail-pill:hover,
+.jump-chip:hover,.flow-node:hover,.seed-pill:hover,
+.study-seed-pill:hover,.study-popup-choice:hover,
+.settings-seed-pill:hover,.morph-card:hover,
+.guided-trail-choice:hover,.journal-day-seed:hover,
+.journal-ref-help:hover,.trail-history-btn:hover,
+.branch-scope-chip:hover,.fruit-tag-chip:hover,
+.sentence-starter-chip:hover,.culture-card-link:hover,
+.application-chip:hover,.checkin-pin-toggle:hover,
+.checkin-pin-pill:hover,.sense-spectrum-ref:hover,
+.plan-row-main:hover,.fold-head:hover{
+  border-color:var(--text);
+}
+/* Interactive boundaries clear WCAG non-text 3:1. */
+.btn{border-color:var(--control-border)}
+.btn.primary{border-color:var(--accent)}
+.sources-details > summary,.plan-options-details > summary,
+.install-steps-details > summary,.faq-details > summary,
+.guide-more > summary,.guide-topics > summary,
+.guide-jump > summary{
+  border-color:var(--control-border);
+}
+/* Findable resting states, still clearly resting. */
+.btn:disabled,.panel-step-btn:disabled,
+.panel-foot .panel-step-btn:disabled,
+.morph-nav-btn:disabled{opacity:.65}
+.panel-mode-btn:disabled,.panel-depth-pill:disabled{
+  opacity:.7;
+}
+.micro-tip-btn{opacity:.75}
+.micro-tip-btn:hover,.micro-tip-btn:focus-visible{
+  opacity:1;
+}
+/* Backup dot: key state, clears 3:1 both themes. */
+html[data-theme="light"] .settings-backup-dot{
+  background:#B45309;
+}
+@media print{
+  .note,.legend,.trust-bar{color:#000}
+}

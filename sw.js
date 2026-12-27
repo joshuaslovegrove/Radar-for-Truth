@@ -1,4 +1,4 @@
-/* v365 size & scale: four type levels, primary actions visibly larger. */
+/* v366 color & contrast: gold sparingly, neutral secondary, WCAG AA pairs. */
 /* v364 global chrome: quiet place/return pills, Core fills, hard banner dismissals. */
 /* v363 journal minimal: quick note, clean list, one export overflow. */
 /* v362 settings compact: four controls surface, Easy in Advanced, microcopy cut. */
@@ -795,7 +795,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v365";
+const CACHE = "radar-reference-completion-v366";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
