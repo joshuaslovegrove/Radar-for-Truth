@@ -1,3 +1,4 @@
+/* Quiet panel v353 (Joshua Dec 26, 2026 7:41 PM): a Guided word dive opens quiet by default — the word, its Strong's line, Plain sense, and one clear next action (Original word — Root; untraced, its first dig road) — with the pinned verse resting above. The stepper, ? lesson marks, classroom banner, context and explanatory lines, Listen/First pills, Related verses, Save & note, and Prev/Next wait behind one More ways to dig disclosure; expanding brings every road back, nothing deleted. The choice holds while stepping/branching in the sitting and resets on the next fresh dive. Reference keeps everything open, Kid keeps its shape, walks keep exact steps. BSB untouched. Cache v353. */
 /* Disclaimer once v352 (Joshua Dec 26, 2026 7:38 PM): the Scripture-vs-Radar distinction is said once, clearly — Guide Pills and Points and a one-time quiet line on the first word dive — then tiny \u25d0 labels carry it at point of use, so the full \"not Scripture\" sentence stops repeating on every card and drawer note. Full wording stands where a reader opens on purpose (Guide, Sources, About this view, ? explainers), in copied/exported text that leaves the app, and in Kid teaching lines; the Kid retelling label and trust bar keep full size and words. BSB untouched. Cache v352. */
 /* Save/search/audio v351 (Joshua Dec 26, 2026 7:34 PM): Save to Journal confirms in the button itself — Saved \u2713 with one subtle settle, no extra UI — across the word panel, Fruit mirror, bridge rows, Journal, Guided Trail note, and Foundations reflect; storage failure never flashes. Search gains a quiet Ctrl/\u2318 K road beside the existing / shortcut, named in Guide and on the Search tab tooltip/aria-keyshortcuts, no permanent chrome. A compact Listen/Pause pill stands beside the chapter title and mirrors the chapter bar and mini-player state. BSB untouched. Cache v351. */
 /* Typography polish v350 (Joshua Dec 26, 2026 7:32 PM): reading line-height tightens 1.75 to 1.68 (Kid 1.9 to 1.85, Easy reading keeps 1.95), verse paragraphs and BSB blocks share one 16px rhythm, editorial/day headings take consistent top/bottom air, and the gold active-verse highlight softens in both themes so long verses keep text contrast (dark 8.65 to 9.85, light 13.14 to 14.04) with accent bar and underlined number unchanged. BSB untouched. Cache v350. */
@@ -17734,6 +17735,7 @@ function showPanel() {
     clearTimeout(panelReturnTimer); panelReturnTimer = null;
   }
   const panelWasHidden = els.panel.classList.contains("hidden");
+  if (panelWasHidden) panelMoreOpen = false; /* v353 */
   els.panel.classList.remove("hidden", "panel-deep");
   els.panelBackdrop.classList.remove("hidden");
   document.body.classList.add("sheet-open");
@@ -17826,7 +17828,7 @@ function finishSheetClose() {
   els.panel.classList.add("hidden");
   els.panelBackdrop.classList.add("hidden");
   els.panel.classList.remove("sheet-closing", "panel-dragging",
-    "panel-deep");
+    "panel-deep", "panel-quiet", "panel-expanded");
   els.panelBackdrop.classList.remove("sheet-closing", "panel-dragging");
   els.panel.style.transform = "";
   els.panel.style.opacity = "";
@@ -18401,6 +18403,57 @@ function buildJumpBar(node) {
   paintStageDots();
   return bar;
 }
+/* Quiet panel v353: Guided opens with the word,
+   Strong's, Plain sense, and one next action.
+   Everything else waits behind More ways to dig.
+   The choice holds across stepping/branching in
+   one sitting; showPanel resets it on a fresh
+   dive. Reference/Kid/walks never quiet. */
+let panelMoreOpen = false;
+function applyQuietPanel(node) {
+  const quiet = diveMode === "light" && !walk;
+  els.panel.classList.toggle("panel-quiet", quiet);
+  els.panel.classList.toggle("panel-expanded",
+    quiet && panelMoreOpen);
+  if (!quiet) return;
+  const more = document.createElement("button");
+  more.type = "button";
+  more.className = "btn panel-more-btn";
+  more.setAttribute("aria-controls", "panelBody");
+  const paint = () => {
+    more.textContent = panelMoreOpen
+      ? "Fewer ways \u25b4" : "More ways to dig \u25be";
+    more.setAttribute("aria-expanded",
+      String(panelMoreOpen));
+    more.setAttribute("aria-label", panelMoreOpen
+      ? "Rest the extra word-panel roads — word, " +
+        "Plain sense, and the next action stand"
+      : "More ways to dig — word path, lesson " +
+        "marks, Listen, first mention, related " +
+        "verses, save and note, and word stepping");
+  };
+  more.addEventListener("click", () => {
+    panelMoreOpen = !panelMoreOpen;
+    els.panel.classList.toggle("panel-expanded",
+      panelMoreOpen);
+    paint();
+  });
+  paint();
+  /* One clear next action stands above the
+     disclosure: Root for a traced word, the
+     glance (with its first dig road) untraced. */
+  const rootRow = els.panelBody.querySelector(
+    ".drawer-row");
+  const glance = els.panelBody.querySelector(
+    ":scope > .word-glance");
+  if (node.type === "entry" && rootRow) {
+    rootRow.after(more);
+  } else if (glance) {
+    glance.after(more);
+  } else {
+    els.panelBody.appendChild(more);
+  }
+}
 function renderPanel() {
   const node = studyStack[studyStack.length - 1];
   if (!node) return;
@@ -18942,6 +18995,7 @@ function renderPanel() {
      the reader is never told to open an open drawer. */
   paintWalkCoach();
   paintPanelControls(); /* v85 stepping + mode pill state */
+  applyQuietPanel(node); /* v353 quiet Guided default */
   els.panelBody.scrollTop = 0; /* sheet scrolls inside itself (v32) */
   /* v102: the calm start holds across late re-renders
      (word index landing) until the reader toggles a
@@ -30935,7 +30989,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v352";
+const OFFLINE_CACHE = "radar-reference-completion-v353";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

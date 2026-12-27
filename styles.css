@@ -6151,3 +6151,46 @@ html[data-easy="on"] .chapter-listen-btn{
   .save-confirm-pop{animation:none}
 }
 @media print{.chapter-listen-btn{display:none !important}}
+
+/* Quiet panel v353: Guided default shows the word,
+   Strong's, Plain sense, and one next action.
+   Secondary chrome waits behind More ways to dig;
+   expanding restores every road. Reference, Kid,
+   and walks never carry panel-quiet. */
+.panel-more-btn{display:flex; align-items:center; justify-content:center; width:min(420px,100%); min-height:52px; margin:14px auto 4px; padding:12px 18px; border-radius:999px; font-weight:700}
+html[data-easy="on"] .panel-more-btn{min-height:64px}
+.panel.panel-quiet:not(.panel-expanded) .flow-bar,
+.panel.panel-quiet:not(.panel-expanded) .classroom-banner,
+.panel.panel-quiet:not(.panel-expanded) .classroom-hide-row,
+.panel.panel-quiet:not(.panel-expanded) .dive-whisper,
+.panel.panel-quiet:not(.panel-expanded) .seed-line,
+.panel.panel-quiet:not(.panel-expanded) .met-before,
+.panel.panel-quiet:not(.panel-expanded) .classroom-heavy-offer,
+.panel.panel-quiet:not(.panel-expanded) .guided-context,
+.panel.panel-quiet:not(.panel-expanded) .label-note-once,
+.panel.panel-quiet:not(.panel-expanded) .panel-verse-repeat,
+.panel.panel-quiet:not(.panel-expanded) .panel-verse-recall,
+.panel.panel-quiet:not(.panel-expanded) .everyday-life,
+.panel.panel-quiet:not(.panel-expanded) .why-meaning,
+.panel.panel-quiet:not(.panel-expanded) .hinge-badge-btn,
+.panel.panel-quiet:not(.panel-expanded) .who-where-slot,
+.panel.panel-quiet:not(.panel-expanded) .glance-actions,
+.panel.panel-quiet:not(.panel-expanded) .micro-tip-wrap,
+.panel.panel-quiet:not(.panel-expanded) .compare-card,
+.panel.panel-quiet:not(.panel-expanded) .classroom-footer-tip,
+.panel.panel-quiet:not(.panel-expanded) .panel-foot .panel-step-btn{display:none !important}
+/* Branch (a direct drawer row) and Fruit wait;
+   Root stands inside the meaning block as the
+   one next action. */
+.panel.panel-quiet:not(.panel-expanded) #panelBody > .drawer-row,
+.panel.panel-quiet:not(.panel-expanded) #panelBody .locked-seed-branch,
+.panel.panel-quiet:not(.panel-expanded) #panelBody .seed-pill-row:has(.seed-pill-fruit),
+.panel.panel-quiet:not(.panel-expanded) #panelBody .locked-seed-fruit{display:none !important}
+/* Untraced: first dig road stands, the rest waits. */
+.panel.panel-quiet:not(.panel-expanded) .untraced-dig-label,
+.panel.panel-quiet:not(.panel-expanded) .untraced-dig .dict-slot,
+.panel.panel-quiet:not(.panel-expanded) .untraced-dig .untraced-dig-row ~ .untraced-dig-row,
+.panel.panel-quiet:not(.panel-expanded) .verse-match-slot,
+.panel.panel-quiet:not(.panel-expanded) #panelBody > .dive-facts{display:none !important}
+.panel.panel-quiet .panel-verse{padding-top:6px; padding-bottom:6px}
+@media print{.panel-more-btn{display:none !important}}

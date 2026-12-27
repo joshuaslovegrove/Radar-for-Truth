@@ -6242,3 +6242,35 @@ via OpenBible.info are CC BY 4.0. Full list in
       retelling are not Scripture.
     Download All unchanged, 217 files, about
     92 MB. Cache v352.
+225dm. Quiet panel v353
+    (Dec 26, 2026; Joshua 7:41 PM).
+    Points:
+    - A Guided word dive opens
+      quiet: the word, its
+      Strong's line, Plain sense,
+      and one clear next action —
+      Original word — Root (an
+      untraced word keeps its
+      first dig road). The pinned
+      verse rests above.
+    - Behind one More ways to
+      dig disclosure: the word
+      path stepper, ? lesson
+      marks, classroom banner,
+      context and explanatory
+      lines, Listen and First
+      mention pills, Related
+      verses, Save & note, and
+      Prev/Next stepping. Save
+      and the ••• menu stand.
+    - Expanding brings every
+      road back — nothing
+      deleted. The choice holds
+      while stepping or branching
+      in the sitting; the next
+      fresh dive opens quiet.
+    - Reference keeps everything
+      open, Kid keeps its shape,
+      walks keep exact steps.
+    Download All unchanged, 217 files, about
+    92 MB. Cache v353.
