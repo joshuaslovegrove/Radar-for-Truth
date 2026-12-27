@@ -6194,3 +6194,34 @@ html[data-easy="on"] .panel-more-btn{min-height:64px}
 .panel.panel-quiet:not(.panel-expanded) #panelBody > .dive-facts{display:none !important}
 .panel.panel-quiet .panel-verse{padding-top:6px; padding-bottom:6px}
 @media print{.panel-more-btn{display:none !important}}
+
+/* Unify header v355 (Joshua Dec 26, 2026 7:55 PM):
+   one chrome at a time. While a word dive stands
+   open (body.dive-open, set in app.js) the top
+   Guide / place / Settings row and the bottom tabs
+   fade out and step back completely, so the panel
+   header is the only header on screen; Close
+   returns them in the same motion the panel
+   leaves. Inert + aria-hidden in app.js keep
+   keyboard and screen readers inside the dive.
+   Targets and Easy reading chrome unchanged
+   outside the dive. */
+.topbar,.tabs{
+  transition:transform .28s ease, opacity .24s ease,
+    visibility 0s linear 0s;
+}
+body.dive-open .topbar,
+body.dive-open .tabs{
+  opacity:0; visibility:hidden; pointer-events:none;
+  transition:transform .28s ease, opacity .24s ease,
+    visibility 0s linear .24s;
+}
+@media (prefers-reduced-motion: reduce){
+  .topbar,.tabs,
+  body.dive-open .topbar,
+  body.dive-open .tabs{transition:none}
+}
+@media print{
+  body.dive-open .topbar,
+  body.dive-open .tabs{opacity:1; visibility:visible}
+}

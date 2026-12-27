@@ -1,3 +1,4 @@
+/* Unify header v355 (Joshua Dec 26, 2026 7:55 PM): one chrome, not two competing modes \u2014 while a word dive stands open the top Guide / place / Settings row and the bottom tabs step back completely (fade out, inert, hidden from assistive tech) and the dive panel takes over the screen; Close brings the chrome back in the same motion the panel leaves, focus returning exact. The dive header itself stays the one quiet row from v348. BSB untouched. Cache v355. */
 /* Soften banners v354 (Joshua Dec 26, 2026 7:54 PM): the install note shows once per device \u2014 seen, dismissed, or popup closed, it and the Read Install pill retire for good and Install stands in Settings \u2192 Offline and the Guide; no seven-day rest-and-return. Dismissing the Shared passage chip (tap or Esc) is permanent on this device, early paint included; Trail-visit notes keep their own wording and never retire that way. The app feels settled, not still introducing itself. BSB untouched. Cache v354. */
 /* Quiet panel v353 (Joshua Dec 26, 2026 7:41 PM): a Guided word dive opens quiet by default — the word, its Strong's line, Plain sense, and one clear next action (Original word — Root; untraced, its first dig road) — with the pinned verse resting above. The stepper, ? lesson marks, classroom banner, context and explanatory lines, Listen/First pills, Related verses, Save & note, and Prev/Next wait behind one More ways to dig disclosure; expanding brings every road back, nothing deleted. The choice holds while stepping/branching in the sitting and resets on the next fresh dive. Reference keeps everything open, Kid keeps its shape, walks keep exact steps. BSB untouched. Cache v353. */
 /* Disclaimer once v352 (Joshua Dec 26, 2026 7:38 PM): the Scripture-vs-Radar distinction is said once, clearly — Guide Pills and Points and a one-time quiet line on the first word dive — then tiny \u25d0 labels carry it at point of use, so the full \"not Scripture\" sentence stops repeating on every card and drawer note. Full wording stands where a reader opens on purpose (Guide, Sources, About this view, ? explainers), in copied/exported text that leaves the app, and in Kid teaching lines; the Kid retelling label and trust bar keep full size and words. BSB untouched. Cache v352. */
@@ -17708,7 +17709,28 @@ function paintReturnHighlight(ref, mark) {
   };
   panelReturnTimer = setTimeout(fadeReturnMark, 3200);
 }
+/* Unify header v355: while the dive stands open the
+   page chrome steps back \u2014 topbar and tabs fade,
+   go inert, and leave the accessibility tree, so the
+   panel is the only header on screen. Closing calls
+   this with false first, so the chrome returns in the
+   same motion and focus can land back on it exact. */
+function setDiveChrome(open) {
+  document.body.classList.toggle("dive-open", !!open);
+  [document.querySelector(".topbar"),
+   document.querySelector(".tabs")].forEach(el => {
+    if (!el) return;
+    if (open) {
+      el.setAttribute("aria-hidden", "true");
+      el.setAttribute("inert", "");
+    } else {
+      el.removeAttribute("aria-hidden");
+      el.removeAttribute("inert");
+    }
+  });
+}
 function restoreExactPlace(ref, mark) {
+  setDiveChrome(false); /* v355 */
   document.body.classList.remove("sheet-open");
   if (panelReturnScroll !== null) {
     window.scrollTo(0, panelReturnScroll);
@@ -17752,6 +17774,7 @@ function showPanel() {
       catch (e) { closeBtn.focus(); }
     }
   }
+  setDiveChrome(true); /* v355: chrome steps back */
   applySheetMark();
   paintWalkCoach();
 }
@@ -17834,9 +17857,13 @@ function finishSheetClose() {
   els.panel.style.transform = "";
   els.panel.style.opacity = "";
   els.panelBackdrop.style.opacity = "";
+  setDiveChrome(false); /* v355 */
   document.body.classList.remove("sheet-open");
 }
 function closePanel(clearToOrigin, dragY, exactReturn) {
+  /* v355: chrome returns as the panel leaves, and
+     inert lifts before any focus return lands. */
+  setDiveChrome(false);
   if (els.panel.classList.contains("sheet-closing") &&
       !studyStack.length) return;
   if (els.panelFoot) els.panelFoot.innerHTML = "";
@@ -30990,7 +31017,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v354";
+const OFFLINE_CACHE = "radar-reference-completion-v355";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

@@ -6297,3 +6297,29 @@ via OpenBible.info are CC BY 4.0. Full list in
       still introducing itself.
     Download All unchanged, 217 files, about
     92 MB. Cache v354.
+
+225do. Unify header v355
+    (Dec 26, 2026; Joshua 7:55 PM).
+    Points:
+    - One chrome at a time: while
+      a word dive stands open, the
+      top Guide / place / Settings
+      row and the bottom tabs step
+      back completely — faded,
+      inert, and out of the
+      accessibility tree — so the
+      panel header is the only
+      header on screen.
+    - Close brings the chrome back
+      in the same motion the panel
+      leaves; focus returns exact
+      to the tapped word or place
+      pill. Reduced motion stills
+      the fade.
+    - The dive header stays the one
+      quiet row: Saved path, back,
+      depth, close. Guide names the
+      step-back under Stepping word
+      to word.
+    Download All unchanged, 217 files, about
+    92 MB. Cache v355.
