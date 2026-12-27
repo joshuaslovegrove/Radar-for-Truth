@@ -6884,3 +6884,37 @@ via OpenBible.info are CC BY 4.0. Full list in
     BSB untouched.
     Download All unchanged, 217 files, about
     92 MB. Cache v373.
+
+225eh. Motion & focus v374
+    (Dec 26, 2026; Joshua 8:19 PM).
+    Points:
+    - Motion only guides
+      attention: panel, seed
+      sheets, drawers, chrome,
+      and page turns settle on
+      one short ease, with no
+      bounce or grabbing loops.
+    - Welcome and verse pulses
+      soften to brief cues; the
+      steady highlight, accent
+      bar, and underlined
+      number remain.
+    - Keyboard focus keeps one
+      clear ring everywhere.
+    - Pressed words and controls
+      answer at once with a
+      one-pixel settle plus
+      ground or outline shape,
+      never color alone.
+    - Reduced-motion preference
+      rests CSS and JS motion
+      and smooth scrolling,
+      including keyboard-focus
+      scrolling; hierarchy still
+      reads by size, weight,
+      position, and shape.
+    - Guide Pills and Points
+      names the rule.
+    BSB untouched.
+    Download All unchanged, 217 files, about
+    92 MB. Cache v374.

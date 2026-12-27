@@ -1,3 +1,4 @@
+/* Motion & focus v374 (Joshua Dec 26 2026 8:19 PM): motion only guides attention — deep-dive panel, seed sheets, drawers, page turns, and chrome settle on one short ease, with no bounce or attention-grabbing loops; welcome and verse pulses soften to a brief cue. Keyboard focus keeps one clear ring, pressed words and controls answer immediately, and selected states still read by shape and underline. Reduced-motion preference rests CSS and JS animation and smooth scrolling, including keyboard-focus scrolling, while hierarchy still works without movement. Guide Pills and Points names it. BSB untouched. Cache v374. */
 /* Visual weight & density v373 (Joshua Dec 26 2026 8:18 PM): not every element competes equally — primary content feels heavier (Scripture and Plain sense full ink, medium weight naming the meaning, more air around them), supporting UI feels lighter (secondary actions, labels, and disclaimers tertiary, regular, quieter borders, transparent ground), and density varies by job: long reading screens run airier (verse rhythm one grid rung up, chapter head breathing room) while tool and action screens run tighter (Search, Study, and Journal cards one rung closer, list rows compact), targets never below their floors. Easy reading keeps larger room in both densities, print keeps its measure. Guide Pills and Points names it. BSB untouched. Cache v373. */
 /* Progressive disclosure v372 (Joshua Dec 26 2026 8:18 PM): reveal complexity only when needed — the essential stands first (quiet Guided panel, mission-first Guide, compact Settings, clean Journal), and secondary detail waits behind pills, folds, More ways to dig, Advanced, and overflow. Complex secondary content now opens as a bottom sheet on phones instead of a small centered popover: full width, anchored to the bottom thumb zone, rounded top corners, drag handle standing, safe-area and keyboard inset kept, one calm rise (rested under reduced motion); wide screens keep the centered card. Nested sheets swap in the same sheet, Close/Esc/backdrop return exact, focus trap unchanged. Guide Pills and Points names it. BSB untouched. Cache v372. */
 /* Layering & depth v371 (Joshua Dec 26 2026 8:17 PM): depth is quiet structure — four levels only (page, surface, raised card, overlay), near-flat, with background lightness doing the lifting in dark mode instead of heavy shadows. Cards and the mission sit one level up with a whisper of shadow; popups, the word panel, and floating docks sit highest with one soft shadow; ordinary controls stay flat and only the filled primary carries a slight lift. Easy reading keeps its stronger contrast and borders, print stays flat. Guide Pills and Points names it. BSB untouched. Cache v371. */
@@ -8271,10 +8272,10 @@ function paintFold(btn, body, label, open, animate) {
     body.style.overflow = "hidden";
     const anim = body.animate([
       { height: "0px", opacity: 0,
-        transform: "scaleY(0.97)" },
+        transform: "scaleY(0.99)" },
       { height: h + "px", opacity: 1,
         transform: "scaleY(1)" }
-    ], { duration: 220, easing: "ease-out" });
+    ], { duration: 180, easing: "ease-out" });
     anim.onfinish = () => { body.style.overflow = ""; };
     anim.oncancel = () => { body.style.overflow = ""; };
   } else if (!body.classList.contains("hidden")) {
@@ -8659,9 +8660,9 @@ function openSeedPopup(head, body, label, onClose, opts) {
   paintSeedPopupHead();
   if (!reducedMotion() && typeof card.animate === "function") {
     card.animate([
-      { opacity: 0, transform: "scale(0.96) translateY(10px)" },
+      { opacity: 0, transform: "scale(0.985) translateY(6px)" },
       { opacity: 1, transform: "scale(1) translateY(0)" }
-    ], { duration: 220, easing: "ease-out" });
+    ], { duration: 180, easing: "ease-out" });
   }
   try {
     overlay.querySelector(".seed-popup-close")
@@ -8959,10 +8960,10 @@ function seedPill(parent, key, glyph, label, opts) {
       body.style.overflow = "hidden";
       const anim = body.animate([
         { height: "0px", opacity: 0,
-          transform: "scaleY(0.97)" },
+          transform: "scaleY(0.99)" },
         { height: h + "px", opacity: 1,
           transform: "scaleY(1)" }
-      ], { duration: 220, easing: "ease-out" });
+      ], { duration: 180, easing: "ease-out" });
       anim.onfinish = () => { body.style.overflow = ""; };
       anim.oncancel = () => { body.style.overflow = ""; };
     } else if (!body.classList.contains("hidden")) {
@@ -31167,7 +31168,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v373";
+const OFFLINE_CACHE = "radar-reference-completion-v374";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
@@ -33490,7 +33491,7 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
     setTimeout(() => {
       try {
         t.scrollIntoView({ block: "nearest",
-          behavior: "smooth" });
+          behavior: reducedMotionSafe() ? "auto" : "smooth" });
       } catch (_) { /* older browser: layout stands */ }
     }, 280);
   });
