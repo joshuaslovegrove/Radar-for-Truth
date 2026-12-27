@@ -7223,3 +7223,119 @@ select:focus-visible,textarea:focus-visible,
   border-color:var(--accent); font-weight:bold;
   text-decoration:underline; text-underline-offset:4px}
 @media print{.listen-bar{display:none !important}}
+
+/* Gemini styles audit fixes v428 (Joshua
+   Dec 27 2026 2:40 AM): shape over color,
+   docks never cover the rescue banner,
+   narrow phones never clip, note dot keeps
+   its target without stretching the line. */
+/* Range selection: inset bar + underlined
+   verse number, never color alone. */
+.verse.range-selected{
+  background:var(--highlight); border-radius:6px;
+  box-shadow:inset 3px 0 0 var(--accent);
+  -webkit-box-decoration-break:clone;
+  box-decoration-break:clone;
+}
+.verse.range-selected .verse-num{
+  text-decoration:underline; text-underline-offset:3px;
+}
+/* Storage banner + range bar lift above the
+   whole bottom dock stack. Trail dock is one
+   lane; Listen and return are one lane each.
+   (Return pill likewise steps above Listen
+   on a Trail visit instead of sharing its
+   lane.) */
+body.trail-return-on.listen-mini-on .return-bar{
+  bottom:calc(var(--tabbar-h) +
+    env(safe-area-inset-bottom,0px) +
+    var(--kb-inset,0px) + 164px);
+}
+body.trail-return-on.listen-mini-on .storage-failure,
+body.trail-return-on.has-return .storage-failure,
+body.trail-return-on.listen-mini-on .range-bar,
+body.trail-return-on.has-return .range-bar{
+  bottom:calc(var(--tabbar-h) +
+    env(safe-area-inset-bottom,0px) +
+    var(--kb-inset,0px) + 164px);
+}
+body.trail-return-on.listen-mini-on.has-return
+  .storage-failure,
+body.trail-return-on.listen-mini-on.has-return
+  .range-bar{
+  bottom:calc(var(--tabbar-h) +
+    env(safe-area-inset-bottom,0px) +
+    var(--kb-inset,0px) + 240px);
+}
+/* Trail focus: tabs rest, dock at the edge,
+   Listen one lane up; banner clears both,
+   and the return lane when it stands. */
+body.trail-focus.trail-return-on.listen-mini-on
+  .storage-failure,
+body.trail-focus.trail-return-on.has-return
+  .storage-failure,
+body.trail-focus.trail-return-on.listen-mini-on
+  .range-bar,
+body.trail-focus.trail-return-on.has-return
+  .range-bar{
+  bottom:calc(env(safe-area-inset-bottom,0px) +
+    var(--kb-inset,0px) + 164px);
+}
+body.trail-focus.trail-return-on.listen-mini-on.has-return
+  .storage-failure,
+body.trail-focus.trail-return-on.listen-mini-on.has-return
+  .range-bar{
+  bottom:calc(env(safe-area-inset-bottom,0px) +
+    var(--kb-inset,0px) + 240px);
+}
+/* Tabs hidden on scroll: docks step down, but
+   the Trail dock still stands above the tab
+   lane, so the banner clears it too. */
+body.tabs-hidden.trail-return-on .storage-failure,
+body.tabs-hidden.trail-return-on .range-bar{
+  bottom:calc(var(--tabbar-h) +
+    env(safe-area-inset-bottom,0px) +
+    var(--kb-inset,0px) + 84px);
+}
+body.tabs-hidden.trail-return-on.listen-mini-on
+  .storage-failure,
+body.tabs-hidden.trail-return-on.has-return
+  .storage-failure,
+body.tabs-hidden.trail-return-on.listen-mini-on
+  .range-bar,
+body.tabs-hidden.trail-return-on.has-return
+  .range-bar{
+  bottom:calc(var(--tabbar-h) +
+    env(safe-area-inset-bottom,0px) +
+    var(--kb-inset,0px) + 164px);
+}
+body.tabs-hidden.trail-return-on.listen-mini-on.has-return
+  .storage-failure,
+body.tabs-hidden.trail-return-on.listen-mini-on.has-return
+  .range-bar{
+  bottom:calc(var(--tabbar-h) +
+    env(safe-area-inset-bottom,0px) +
+    var(--kb-inset,0px) + 240px);
+}
+/* Narrow phones: popup slot scrolls sideways
+   explicitly, counts table keeps a readable
+   floor, long book names wrap; Search input
+   truly shrinks on older WebViews. */
+.seed-popup-slot{overflow-x:auto}
+.bsb-counts{min-width:260px}
+.bsb-counts th,.bsb-counts td{
+  overflow-wrap:anywhere;
+}
+.search-main-row input{width:0}
+/* Note dot: 48px target, negative margins
+   carry it like the verse number so the
+   Scripture line never stretches. */
+.note-dot{
+  min-width:48px; min-height:48px;
+  padding:12px 10px; margin:-12px -6px;
+}
+html[data-easy="on"] .note-dot{
+  min-width:56px; min-height:56px;
+  padding:16px 12px; margin:-16px -8px;
+}
+@media print{.note-dot{display:none !important}}

@@ -50,7 +50,9 @@
    Dec 27 2:21 AM; v426 Gemini
    chunk-2 citation/morphology/bridge/
    preview/ribbon-cleanup cases,
-   Dec 27 2:22 AM).
+   Dec 27 2:22 AM; v428 Gemini styles
+   Fruit-draft auto-expand cases,
+   Dec 27 2:40 AM).
    Extracts compareWriteStamps and recoveryDecision
    from app.js itself, then simulates two tabs
    sharing one localStorage, one write-stamp map,
@@ -5749,6 +5751,33 @@ expect("newer presence save stands",
   });
   expect("morph ribbon cleanup by root disconnects",
     disconnected, 2);
+}
+
+/* v428 Gemini styles cases: a standing
+   Fruit draft auto-expands Guided's quiet
+   panel once; a hand collapse is respected
+   for that draft; no draft never expands. */
+{
+  const { panelDraftAutoExpand } = new Function(
+    extract("panelDraftAutoExpand") +
+    "\nreturn { panelDraftAutoExpand };")();
+  const first = panelDraftAutoExpand(
+    "sheet:1:entry", true, "");
+  expect("fruit draft auto-expands quiet panel",
+    first.expand, true);
+  expect("fruit draft expansion key remembered",
+    first.expandedKey, "sheet:1:entry");
+  expect("hand collapse respected for same draft",
+    panelDraftAutoExpand(
+      "sheet:1:entry", true,
+      first.expandedKey).expand, false);
+  expect("different draft auto-expands again",
+    panelDraftAutoExpand(
+      "sheet:2:entry", true,
+      first.expandedKey).expand, true);
+  expect("no draft never auto-expands",
+    panelDraftAutoExpand(
+      "sheet:1:entry", false, "").expand, false);
 }
 
 console.log(failures

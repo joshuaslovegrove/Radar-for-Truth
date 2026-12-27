@@ -1,3 +1,22 @@
+/* Gemini styles audit fixes v428 (Joshua
+   Dec 27 2026 2:40 AM): all five findings
+   verified in source, with precision
+   widenings. A Guided word carrying an
+   unsaved Fruit note, tag, or check-in pin
+   draft auto-expands More ways to dig once
+   on entry, so the reader's words never sit
+   hidden behind the quiet panel; collapsing
+   by hand is respected until a fresh dive.
+   Range selection carries an inset bar and
+   underlined verse number, never color
+   alone. The storage banner (and range bar)
+   lift above the full Trail + Listen +
+   return dock stack, tabs-hidden and
+   Trail-focus lanes included. Sources
+   counts and Search input cannot clip on
+   narrow phones. The journal note dot keeps
+   its 48px target without stretching the
+   verse line. BSB untouched. Cache v428. */
 /* Gemini verify audit fixes v427 (Joshua
    Dec 27 2026 2:33 AM): verify.mjs checks
    can no longer false-pass — curly-
@@ -3696,7 +3715,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 427;
+const RADAR_BUILD = 428;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -16751,6 +16770,10 @@ function buildSheetCapture() {
     return { ok: true, note: true, tags: savedTags, pinned };
   };
   panelNoteCapture = {
+    key,
+    hasDraft() {
+      return !!(area.value.trim() || tags.length || pinOn);
+    },
     pending() {
       if (!wrap.isConnected) return false;
       const body = wrap.closest(".seed-pill-body");
@@ -22944,6 +22967,7 @@ function showPanel() {
   const panelWasHidden = els.panel.classList.contains("hidden");
   if (panelWasHidden) {
     panelMoreOpen = false; /* v353 */
+    panelDraftExpandedKey = ""; /* v428 fresh dive */
     familyTrailOpen = false; /* v426 fresh dive */
   }
   els.panel.classList.remove("hidden", "panel-deep");
@@ -23634,8 +23658,34 @@ let panelMoreOpen = false;
    landing late); showPanel resets it only
    when a fresh dive opens. */
 let familyTrailOpen = false;
+/* Gemini styles v428: a standing Fruit draft
+   (note words, tags, or a check-in pin) must
+   never hide behind Guided's quiet panel.
+   Auto-expand once per draft key; if the
+   reader collapses More ways to dig by hand,
+   that choice stands until a fresh dive or
+   a different draft. */
+let panelDraftExpandedKey = "";
+function panelDraftAutoExpand(key, hasDraft,
+    expandedKey) {
+  if (!key || !hasDraft) {
+    return { expand: false, expandedKey };
+  }
+  if (key === expandedKey) {
+    return { expand: false, expandedKey };
+  }
+  return { expand: true, expandedKey: key };
+}
 function applyQuietPanel(node) {
   const quiet = diveMode === "light" && !walk;
+  if (quiet && panelNoteCapture) {
+    const decision = panelDraftAutoExpand(
+      panelNoteCapture.key,
+      panelNoteCapture.hasDraft(),
+      panelDraftExpandedKey);
+    panelDraftExpandedKey = decision.expandedKey;
+    if (decision.expand) panelMoreOpen = true;
+  }
   els.panel.classList.toggle("panel-quiet", quiet);
   els.panel.classList.toggle("panel-expanded",
     quiet && panelMoreOpen);
@@ -36808,7 +36858,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v427";
+const OFFLINE_CACHE = "radar-reference-completion-v428";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

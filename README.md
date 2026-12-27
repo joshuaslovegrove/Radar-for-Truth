@@ -9657,6 +9657,44 @@ via OpenBible.info are CC BY 4.0. Full list in
     All unchanged, 217 files,
     about 92 MB. Cache v427.
 
+225gj. Gemini styles audit
+    fixes v428 (Joshua Dec 27,
+    2026 2:40 AM): all five
+    findings verified in
+    source, with precision
+    widenings. A Guided word
+    carrying an unsaved Fruit
+    note, tag, or check-in pin
+    draft auto-expands More
+    ways to dig once on entry,
+    so the reader's words
+    never hide behind the
+    quiet panel; a hand
+    collapse stands until a
+    fresh dive. Range
+    selection carries an
+    inset bar and underlined
+    verse number, never color
+    alone. The storage banner
+    and range bar lift above
+    the full Trail + Listen +
+    return dock stack,
+    Trail-focus and
+    tabs-hidden lanes
+    included, and the return
+    pill steps above Listen
+    on a Trail visit. Sources
+    counts and the Search
+    input cannot clip on
+    narrow phones. The journal
+    note dot keeps its 48px
+    target (56px Easy)
+    without stretching the
+    verse line. BSB
+    untouched. Download All
+    unchanged, 217 files,
+    about 92 MB. Cache v428.
+
 ## Design hierarchy (for builders)
 
 Moved out of the reader Guide in v377; readers
