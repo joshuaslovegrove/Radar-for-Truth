@@ -1,3 +1,4 @@
+/* v424 Gemini chunk-3 audit fixes (merge keeps Guided Trails and drafts; journal delete/rename name refused saves; unique entry ids; one place key; curly highlight; update listeners wire once; offline pill label honest; filter listener own guard; build announcement 424). */
 /* v423 Gemini audit fixes (activation fencing inside waitUntil; structure-ot and Genesis join stale-while-revalidate; build announcement 423). */
 /* v422 sources copy current (Dec 23-26 BSB audit dates named in app; 2 Cor 13:14 fold named in Sources word-matching entry). */
 /* v421 quota supersede warning (newer direct save or landed removal drops the older queued deferred replay at once, superseded discard never deletes recovery beside newer pending words, three refused flush attempts stand the storage warning again even for a quiet op, retries wake early on storage events and landed saves; flush/reload superseded rule and first-refusal banner already stood). */
@@ -830,7 +831,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v423";
+const CACHE = "radar-reference-completion-v424";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
@@ -876,7 +877,7 @@ self.addEventListener("activate", e => {
          claim() already fired. */
       try {
         client.postMessage({ type: "radar-build-active",
-          build: 423 });
+          build: 424 });
       } catch (e) { /* tab already gone */ }
     })).catch(() => {}));
 });

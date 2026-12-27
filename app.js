@@ -1,3 +1,22 @@
+/* Gemini chunk-3 audit fixes v424 (Joshua
+   Dec 27 2026 2:14 AM): all eight findings
+   verified in source (the sessionStorage half
+   of finding 6 was already safe, as Gemini
+   itself noted; its duplicate-listener half
+   was real). Merge import now combines
+   Guided Trails progress/notes and journal,
+   capture, and family-name drafts instead of
+   dropping the incoming side; journal delete
+   and trail rename name a refused save;
+   new journal entries take a unique id past
+   any same-millisecond twin; popstate and
+   syncDeepLink share one place key; search
+   highlighting matches curly apostrophes;
+   update-banner listeners wire once; the
+   offline pill stops telling a fully kept
+   reader to download; the journal filter
+   listener stands on its own guard. BSB
+   untouched. Cache v424. */
 /* Gemini audit fixes v423 (Joshua Dec 27 2026
    2:04 AM): all five findings verified in
    source before fixing. Service-worker
@@ -3620,7 +3639,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 423;
+const RADAR_BUILD = 424;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -12772,7 +12791,7 @@ function finishGuidedTrail(trail) {
     (diveMode === "kid" ? "" : ", " + s.strongs) + ")");
   const entries = journalEntries();
   entries.push({
-    id: Date.now(),
+    id: uniqueEntryId(entries),
     date: todayLabel(),
     ref: "Guided Trail — " + trail.name,
     text: "Guided Trail walked: " + trail.name + "\n" +
@@ -16272,7 +16291,7 @@ function ensureTodayEntry(entries) {
   let entry = todayJournalEntry(entries);
   if (!entry) {
     entry = {
-      id: Date.now(), date: todayLabel(),
+      id: uniqueEntryId(entries), date: todayLabel(),
       ref: BOOKMETA[bookIdx].name + " " + chapter,
       text: ""
     };
@@ -20989,7 +21008,8 @@ function saveTrailToJournal(chosenName) {
      the backup) so the journal can call it ours. */
   const clean = String(chosenName || "").trim().slice(0, 80);
   const record = {
-    id: Date.now(),
+    id: uniqueEntryId(journalEntries().flatMap(e =>
+      Array.isArray(e.trails) ? e.trails : [])),
     name: clean || (steps.length === 1
       ? steps[0].label
       : steps[0].label + " \u2192 " +
@@ -31418,7 +31438,7 @@ function highlightMatch(parent, text, query) {
     idx = text.toLowerCase().indexOf(q.toLowerCase());
     len = q.length;
   } else {
-    const re = new RegExp("[A-Za-z]+(?:'[A-Za-z]+)?", "g");
+    const re = /[A-Za-z]+(?:['\u2019][A-Za-z]+)?/g; /* Gemini chunk-3 v424: curly apostrophes highlight too */
     let m;
     while ((m = re.exec(text)) !== null) {
       /* standalone-word rule: do not highlight inside a hyphenated compound */
@@ -32578,6 +32598,20 @@ function keepDamagedJournalCopy() {
     return true;
   } catch (e) { return false; }
 }
+/* Gemini chunk-3 v424: two entries saved in
+   the same millisecond must never share an
+   id — delete-by-id would take both. New ids
+   step past every id already standing, the
+   same rule check-in migration already used.
+   Trail records take the same care against
+   every saved trail id. */
+function uniqueEntryId(entries) {
+  const used = new Set((Array.isArray(entries)
+    ? entries : []).map(x => String(x && x.id)));
+  let id = Date.now();
+  while (used.has(String(id))) id++;
+  return id;
+}
 function saveJournal(entries) {
   const beforeWeight = journalWeight(journalEntries());
   keepDamagedJournalCopy();
@@ -32853,7 +32887,19 @@ function renderJournal() {
         saveName.className = "btn trail-rename-save";
         saveName.textContent = "Save name";
         saveName.addEventListener("click", () => {
-          if (renameTrail(entry.id, trail.id, input.value)) renderJournal();
+          /* Gemini chunk-3 v424: a refused rename
+             says so plainly; the typed name stays
+             in the open box, never silently lost. */
+          if (renameTrail(entry.id, trail.id, input.value)) {
+            renderJournal();
+          } else if (!input.value.trim()) {
+            if (els.journalStatus) els.journalStatus.textContent =
+              "Write a name first — the saved study keeps its old name.";
+            input.focus();
+          } else if (els.journalStatus) {
+            els.journalStatus.textContent = storageFailText() +
+              " The new name stays in the box.";
+          }
         });
         const cancelName = document.createElement("button");
         cancelName.type = "button";
@@ -32887,7 +32933,19 @@ function renderJournal() {
           "Tap again to delete this entry for good";
         return;
       }
-      saveJournal(journalEntries().filter(x => x.id !== entry.id));
+      /* Gemini chunk-3 v424: a refused delete
+         names the failure and leaves the entry
+         standing; fold state clears only after
+         the delete truly saved. */
+      if (!saveJournal(journalEntries()
+          .filter(x => x.id !== entry.id))) {
+        delArmed = false;
+        del.textContent = "Delete entry";
+        if (els.journalStatus) els.journalStatus.textContent =
+          storageFailText() +
+          " This entry was not deleted.";
+        return;
+      }
       const m = foldMap("foldJournal");
       delete m[String(entry.id)];
       store.set("foldJournal", m);
@@ -33051,13 +33109,16 @@ if (els.journalModeNote) {
 }
 if (els.journalModeCheckin) {
   els.journalModeCheckin.addEventListener("click", () => setJournalMode("checkin"));
-  if (els.journalFilter) {
-    els.journalFilter.addEventListener("input", () => {
-      journalFilter = els.journalFilter.value.trim().toLowerCase();
-      paintJournalFilterClear();
-      renderJournal();
-    });
-  }
+}
+/* Gemini chunk-3 v424: the filter listener
+   stands on its own guard, not nested inside
+   the check-in button's. */
+if (els.journalFilter) {
+  els.journalFilter.addEventListener("input", () => {
+    journalFilter = els.journalFilter.value.trim().toLowerCase();
+    paintJournalFilterClear();
+    renderJournal();
+  });
 }
 $("journalSave").addEventListener("click", () => {
   const wasDamaged = journalDamaged();
@@ -33153,7 +33214,7 @@ $("journalSave").addEventListener("click", () => {
     return;
   }
   entries.push({
-    id: Date.now(),
+    id: uniqueEntryId(entries),
     date: todayLabel(),
     ref: chapterStamp(),
     text
@@ -34895,7 +34956,7 @@ function renderFoundationsReflect(ws, text, i) {
     }
     const entries = journalEntries();
     entries.push({
-      id: Date.now(),
+      id: uniqueEntryId(entries),
       date: new Date().toLocaleDateString(undefined,
         { year: "numeric", month: "long", day: "numeric" }),
       ref: "Foundations — " + ws.title,
@@ -35575,8 +35636,15 @@ function validateBackupData(data) {
    side, days/branches the greater, meetings and
    explored parts unioned); plan portions union;
    bookmarks and check-in pins union; Foundations
-   answers fill gaps. Settings and saved place
-   stay this device's. Nothing is written until
+   answers fill gaps. Guided Trails progress
+   combines (visited union, furthest stop,
+   finished either side, notes kept both);
+   journal, capture, and family-name drafts
+   keep non-empty words from both sides
+   (Gemini chunk-3 v424 — these used to drop
+   the incoming side whole). Settings and
+   saved place stay this device's. Nothing
+   is written until
    the reader chooses; the merged whole is
    validated before any write. */
 function mergeBackupData(local, incoming) {
@@ -35708,6 +35776,108 @@ function mergeBackupData(local, incoming) {
       });
     });
     out.foundations = found;
+  }
+  /* Gemini chunk-3 v424: words carried in the
+     backup must survive Merge. Draft text
+     keeps both sides; identical or empty
+     sides collapse to the standing words. */
+  const mergeText = (a, b, joiner) => {
+    const x = typeof a === "string" ? a : "";
+    const y = typeof b === "string" ? b : "";
+    if (!x) return y;
+    if (!y || x === y) return x;
+    return x + (joiner || "\n\n") + y;
+  };
+  if (plain(local.guidedTrails) ||
+      plain(incoming.guidedTrails)) {
+    const trails = {};
+    const keys = new Set([].concat(
+      Object.keys(plain(local.guidedTrails)
+        ? local.guidedTrails : {}),
+      Object.keys(plain(incoming.guidedTrails)
+        ? incoming.guidedTrails : {})));
+    keys.forEach(k => {
+      const a = plain(local.guidedTrails)
+        ? local.guidedTrails[k] : null;
+      const b = plain(incoming.guidedTrails)
+        ? incoming.guidedTrails[k] : null;
+      if (!plain(a)) { trails[k] = b; return; }
+      if (!plain(b)) { trails[k] = a; return; }
+      const notes = {};
+      const noteKeys = new Set([].concat(
+        Object.keys(plain(a.notes) ? a.notes : {}),
+        Object.keys(plain(b.notes) ? b.notes : {})));
+      noteKeys.forEach(nk => {
+        notes[nk] = mergeText(
+          plain(a.notes) ? a.notes[nk] : "",
+          plain(b.notes) ? b.notes[nk] : "");
+      });
+      trails[k] = Object.assign({}, b, a, {
+        stop: Math.max(
+          Number.isInteger(a.stop) ? a.stop : 0,
+          Number.isInteger(b.stop) ? b.stop : 0),
+        visited: union(a.visited, b.visited)
+          .filter(n => Number.isInteger(n))
+          .sort((x, y) => x - y),
+        finished: !!(a.finished || b.finished),
+        notes
+      });
+    });
+    out.guidedTrails = trails;
+  }
+  if (plain(local.journalDrafts) ||
+      plain(incoming.journalDrafts)) {
+    const drafts = {};
+    ["note", "checkin"].forEach(f => {
+      drafts[f] = mergeText(
+        plain(local.journalDrafts)
+          ? local.journalDrafts[f] : "",
+        plain(incoming.journalDrafts)
+          ? incoming.journalDrafts[f] : "");
+    });
+    out.journalDrafts = drafts;
+  }
+  if (plain(local.captureDrafts) ||
+      plain(incoming.captureDrafts)) {
+    const drafts = {};
+    const keys = new Set([].concat(
+      Object.keys(plain(local.captureDrafts)
+        ? local.captureDrafts : {}),
+      Object.keys(plain(incoming.captureDrafts)
+        ? incoming.captureDrafts : {})));
+    keys.forEach(k => {
+      const a = plain(local.captureDrafts)
+        ? local.captureDrafts[k] : "";
+      const b = plain(incoming.captureDrafts)
+        ? incoming.captureDrafts[k] : "";
+      if (k.endsWith(":tags")) {
+        /* Tag drafts ride as JSON lists; union
+           the lists instead of joining text. */
+        const parseTags = v => {
+          try {
+            const list = JSON.parse(v || "[]");
+            return Array.isArray(list) ? list : null;
+          } catch (e) { return null; }
+        };
+        const ta = parseTags(a), tb = parseTags(b);
+        if (ta && tb) {
+          const merged = union(ta, tb);
+          if (merged.length) {
+            drafts[k] = JSON.stringify(merged);
+          }
+          return;
+        }
+      }
+      const text = mergeText(a, b);
+      if (text) drafts[k] = text;
+    });
+    out.captureDrafts = drafts;
+  }
+  if (typeof local.familyTrailNameDraft === "string" ||
+      typeof incoming.familyTrailNameDraft === "string") {
+    out.familyTrailNameDraft = mergeText(
+      local.familyTrailNameDraft,
+      incoming.familyTrailNameDraft, " / ");
   }
   return out;
 }
@@ -36397,7 +36567,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v423";
+const OFFLINE_CACHE = "radar-reference-completion-v424";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
@@ -36582,8 +36752,17 @@ function paintOfflineStatus() {
       navigator.onLine === false;
     pill.classList.toggle("hidden", !offlineNow);
     pill.textContent = "Offline";
+    /* Gemini chunk-3 v424: a reader whose files
+       are already kept (or built into the app)
+       is not told to download them. */
+    const needsDownload = !inApk &&
+      ("caches" in window) &&
+      (offlineKeptLast === null ||
+        offlineKeptLast < total);
     pill.setAttribute("aria-label", text +
-      " — open Settings to download for offline");
+      (needsDownload
+        ? " — open Settings to download for offline"
+        : ""));
   }
   if (typeof paintSettingsSeeds === "function") paintSettingsSeeds();
 }
@@ -37023,6 +37202,16 @@ function updateDocumentTitle() {
 }
 let panelHistoryDepth = 0;
 let suppressPopstate = 0;
+/* Gemini chunk-3 v424: one place key shape
+   everywhere — popstate used to record four
+   segments against syncDeepLink's five, so
+   the next push always looked like a move
+   and duplicated the history entry. */
+function currentPlaceKey() {
+  return bookIdx + "." + chapter + "." +
+    anchorVerse + "." + currentDiveStrongs() +
+    "." + sessionDiveMode;
+}
 function syncDeepLink(push) {
   updateDocumentTitle();
   if (deepLinkSuppress) return false;
@@ -37030,9 +37219,7 @@ function syncDeepLink(push) {
   const strongs = currentDiveStrongs();
   const url = deepLinkUrl(bookIdx, chapter,
     anchorVerse, strongs);
-  const placeKey = bookIdx + "." + chapter + "." +
-    anchorVerse + "." + strongs + "." +
-    sessionDiveMode;
+  const placeKey = currentPlaceKey();
   let pushed = false;
   try {
     if (push && placeKey !== deepLinkLastPlace) {
@@ -37484,8 +37671,7 @@ window.addEventListener("popstate", event => {
      changes nothing else. */
   if (suppressPopstate > 0) {
     suppressPopstate -= 1;
-    deepLinkLastPlace = bookIdx + "." + chapter + "." +
-      anchorVerse + "." + currentDiveStrongs();
+    deepLinkLastPlace = currentPlaceKey();
     return;
   }
   /* Surface history v383: entries pushed by
@@ -37563,8 +37749,7 @@ window.addEventListener("popstate", event => {
       history.pushState({ radarLayer: "restore" }, "",
         deepLinkUrl(bookIdx, chapter, anchorVerse,
           currentDiveStrongs()));
-      deepLinkLastPlace = bookIdx + "." + chapter + "." +
-        anchorVerse + "." + currentDiveStrongs();
+      deepLinkLastPlace = currentPlaceKey();
     } catch (e) { /* history unavailable */ }
   };
   if (typeof seedPopupState !== "undefined" &&
@@ -37659,8 +37844,7 @@ window.addEventListener("popstate", event => {
     }
   } finally {
     deepLinkSuppress = false;
-    deepLinkLastPlace = bookIdx + "." + chapter +
-      "." + anchorVerse + "." + currentDiveStrongs();
+    deepLinkLastPlace = currentPlaceKey();
   }
 });
 
@@ -38760,10 +38944,19 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
     note.classList.remove("hidden");
     const reloadBtn = document.getElementById("updateReload");
     const laterBtn = document.getElementById("updateLater");
-    if (reloadBtn) reloadBtn.addEventListener("click",
-      () => location.reload());
-    if (laterBtn) laterBtn.addEventListener("click",
-      () => note.classList.add("hidden"));
+    /* Gemini chunk-3 v424: wire once — repeated
+       controllerchange events stacked duplicate
+       listeners on the same buttons. */
+    if (reloadBtn && !reloadBtn.dataset.updateWired) {
+      reloadBtn.dataset.updateWired = "true";
+      reloadBtn.addEventListener("click",
+        () => location.reload());
+    }
+    if (laterBtn && !laterBtn.dataset.updateWired) {
+      laterBtn.dataset.updateWired = "true";
+      laterBtn.addEventListener("click",
+        () => note.classList.add("hidden"));
+    }
   });
   navigator.serviceWorker.register("sw.js")
     .then(reg => reg.update())

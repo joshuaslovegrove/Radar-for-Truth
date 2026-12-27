@@ -43,7 +43,9 @@
    Dec 27 1:44 AM; v421 quota supersede
    warning case, Dec 27 1:49 AM; v423
    Gemini audit invalid reclaim notice
-   case, Dec 27 2:04 AM).
+   case, Dec 27 2:04 AM; v424 Gemini
+   chunk-3 merge/unique-id/highlight
+   cases, Dec 27 2:14 AM).
    Extracts compareWriteStamps and recoveryDecision
    from app.js itself, then simulates two tabs
    sharing one localStorage, one write-stamp map,
@@ -5425,6 +5427,85 @@ expect("newer presence save stands",
     expect("ordinary save value stands",
       shared.ls[KEY], "plain words");
   }
+}
+
+
+/* v424 Gemini chunk-3 cases: Merge keeps
+   Guided Trails and drafts from both sides,
+   same-millisecond entry ids step apart, and
+   curly-apostrophe words highlight. */
+{
+  const { mergeBackupData, uniqueEntryId,
+    highlightMatch } = new Function(
+    "const base = t => t.toLowerCase()" +
+    ".replace(/['\\u2019]s$/, '')" +
+    ".replace(/['\\u2019]$/, '');\n" +
+    extract("mergeBackupData") + "\n" +
+    extract("uniqueEntryId") + "\n" +
+    extract("highlightMatch") +
+    "\nreturn { mergeBackupData, uniqueEntryId," +
+    " highlightMatch };")();
+  const merged = mergeBackupData(
+    { guidedTrails: { covenant: { stop: 1,
+        visited: [0, 1], finished: false,
+        notes: { 0: "local note" } } },
+      journalDrafts: { note: "", checkin: "local check" },
+      captureDrafts: { "John 3:16": "local words",
+        "John 3:16:tags": "[\"Question\"]" },
+      familyTrailNameDraft: "" },
+    { guidedTrails: { covenant: { stop: 3,
+        visited: [2, 3], finished: true,
+        notes: { 0: "incoming note", 2: "kept" } },
+        mercy: { stop: 0, visited: [0],
+          finished: false, notes: {} } },
+      journalDrafts: { note: "incoming draft",
+        checkin: "incoming check" },
+      captureDrafts: { "John 3:16": "incoming words",
+        "John 3:16:tags": "[\"Doctrine\"]",
+        "Psalm 23:1": "only incoming" },
+      familyTrailNameDraft: "Our trail" });
+  const cov = merged.guidedTrails.covenant;
+  expect("merge guided stop furthest", cov.stop, 3);
+  expect("merge guided visited union",
+    cov.visited.join(","), "0,1,2,3");
+  expect("merge guided finished either side",
+    cov.finished, true);
+  expect("merge guided notes both kept",
+    cov.notes[0], "local note\n\nincoming note");
+  expect("merge guided incoming-only trail kept",
+    !!merged.guidedTrails.mercy, true);
+  expect("merge journal draft incoming survives empty local",
+    merged.journalDrafts.note, "incoming draft");
+  expect("merge journal checkin both kept",
+    merged.journalDrafts.checkin,
+    "local check\n\nincoming check");
+  expect("merge capture draft both kept",
+    merged.captureDrafts["John 3:16"],
+    "local words\n\nincoming words");
+  expect("merge capture tags union",
+    merged.captureDrafts["John 3:16:tags"],
+    "[\"Question\",\"Doctrine\"]");
+  expect("merge capture incoming-only kept",
+    merged.captureDrafts["Psalm 23:1"],
+    "only incoming");
+  expect("merge family name draft kept",
+    merged.familyTrailNameDraft, "Our trail");
+  const now = Date.now();
+  expect("unique id steps past same-ms twin",
+    uniqueEntryId([{ id: now }, { id: now + 1 }]) > now + 1,
+    true);
+  const marks = [];
+  globalThis.document = {
+    createTextNode: t => ({ text: t }),
+    createElement: () => ({ set textContent(v) {
+      marks.push(v); } })
+  };
+  const parent = { appendChild() {} };
+  highlightMatch(parent,
+    "the Lord\u2019s mercy endures", "Lord's");
+  expect("curly apostrophe word highlights",
+    marks[0], "Lord\u2019s");
+  delete globalThis.document;
 }
 
 console.log(failures

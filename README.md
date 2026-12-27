@@ -9482,6 +9482,59 @@ via OpenBible.info are CC BY 4.0. Full list in
     217 files, about 92 MB.
     Cache v423.
 
+225gf. Gemini chunk-3 audit
+    fixes v424 (Joshua Dec 27,
+    2026 2:14 AM): all eight
+    findings verified in
+    source; the sessionStorage
+    half of finding 6 was
+    already safe, as Gemini
+    itself noted, and its
+    duplicate-listener half
+    was real. Merge import now
+    combines Guided Trails
+    progress and notes
+    (visited union, furthest
+    stop, finished either
+    side, notes kept both)
+    and journal, capture, and
+    family-name drafts keep
+    non-empty words from both
+    sides, tag drafts unioned
+    as lists, instead of
+    dropping the incoming
+    backup side whole. Journal
+    entry delete and saved-
+    study rename name a
+    refused save plainly and
+    leave the entry and typed
+    name standing. New journal
+    entries and trail records
+    take a unique id past any
+    same-millisecond twin, so
+    delete-by-id can never
+    take two. popstate and
+    syncDeepLink share one
+    five-segment place key,
+    ending duplicate history
+    entries after Back. Search
+    highlighting matches curly
+    apostrophes. Update-banner
+    listeners wire once. The
+    offline pill no longer
+    tells a fully kept or
+    in-app reader to download
+    for offline. The journal
+    filter listener stands on
+    its own guard. Merge,
+    unique-id, and highlight
+    cases in
+    scripts/test-recovery-conflict.mjs
+    (766 cases). BSB
+    untouched. Download All
+    unchanged, 217 files,
+    about 92 MB. Cache v424.
+
 ## Design hierarchy (for builders)
 
 Moved out of the reader Guide in v377; readers
