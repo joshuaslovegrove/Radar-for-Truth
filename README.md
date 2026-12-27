@@ -8132,6 +8132,75 @@ via OpenBible.info are CC BY 4.0. Full list in
     Download All unchanged, 217 files, about
     92 MB. Cache v405.
 
+225fn. Serialize crash recovery v406
+    - Recovery gathered
+      eligible windows, then
+      awaited the snapshot
+      read before restoring
+      (Copilot audit).
+    - Without Web Locks,
+      another tab could
+      recover and end that
+      window during the wait,
+      while this pass still
+      held its earlier list
+      and could replay the
+      snapshot afterward,
+      overwriting a save made
+      after the first
+      recovery ended.
+    - Recovery is now claimed
+      per window before the
+      read: per-claimant
+      records keyed to the
+      exact window, earliest
+      fresh claim wins after
+      a settle, heartbeat
+      while awaiting, and a
+      claim abandoned past
+      thirty seconds can be
+      taken over.
+    - The window and claim
+      are rechecked after
+      the read, before any
+      restore: an ended
+      window is never
+      replayed, a resumed
+      importer is left alone,
+      a completed import is
+      cleaned up from its
+      current record, and a
+      lost or refused claim
+      fails closed.
+    - Honest limit: a tab
+      older than v406 takes
+      no recovery claim and
+      can still replay; the
+      v391 fence stops its
+      normal saves and warns
+      in the newer tab —
+      reload it. Clearing
+      site data can erase
+      recovery; exported
+      .json remains the only
+      guaranteed copy.
+    - Test cases: two tabs
+      recovering the same
+      snapshot with a save
+      between them after a
+      stale-claim takeover,
+      fresh-claim
+      serialization, refused
+      claim, resumed
+      importer, and
+      completion during the
+      read, in
+      scripts/test-recovery-conflict.mjs
+      (324 cases).
+    BSB untouched.
+    Download All unchanged, 217 files, about
+    92 MB. Cache v406.
+
 ## Design hierarchy (for builders)
 
 Moved out of the reader Guide in v377; readers

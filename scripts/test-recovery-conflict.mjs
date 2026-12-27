@@ -20,7 +20,8 @@
    abandoned claims case, 11:20 PM; v403
    import crash recovery case, 11:26 PM; v404
    missing snapshot row case, 11:41 PM; v405
-   completion marker case, 11:47 PM).
+   completion marker case, 11:47 PM; v406
+   serialize crash recovery case, 11:54 PM).
    Extracts compareWriteStamps and recoveryDecision
    from app.js itself, then simulates two tabs
    sharing one localStorage, one write-stamp map,
@@ -261,6 +262,10 @@ const KEY = "radar.journal";
     " \"radar-import-window:\";\n" +
     "const IMPORT_WINDOW_RECLAIMED_PREFIX =" +
     " \"radar-import-window-reclaimed:\";\n" +
+    "const IMPORT_RECOVERY_CLAIM_PREFIX =" +
+    " \"radar-import-recovery-claim:\";\n" +
+    "const IMPORT_RECOVERY_CLAIM_ABANDONED_MS =" +
+    " 30000;\n" +
     "const IMPORT_CLAIM_ABANDONED_MS = 30000;\n" +
     "const IMPORT_SNAPSHOT_PREFIX =" +
     " \"__radar_import_snapshot__:\";\n" +
@@ -408,6 +413,10 @@ const KEY = "radar.journal";
     " \"radar-import-window:\";\n" +
     "const IMPORT_WINDOW_RECLAIMED_PREFIX =" +
     " \"radar-import-window-reclaimed:\";\n" +
+    "const IMPORT_RECOVERY_CLAIM_PREFIX =" +
+    " \"radar-import-recovery-claim:\";\n" +
+    "const IMPORT_RECOVERY_CLAIM_ABANDONED_MS =" +
+    " 30000;\n" +
     "const IMPORT_CLAIM_ABANDONED_MS = 30000;\n" +
     "let deferredImportWrites = [];\n" +
     "let deferredImportTimer = null;\n" +
@@ -595,6 +604,10 @@ const KEY = "radar.journal";
     " \"radar-import-window:\";\n" +
     "const IMPORT_WINDOW_RECLAIMED_PREFIX =" +
     " \"radar-import-window-reclaimed:\";\n" +
+    "const IMPORT_RECOVERY_CLAIM_PREFIX =" +
+    " \"radar-import-recovery-claim:\";\n" +
+    "const IMPORT_RECOVERY_CLAIM_ABANDONED_MS =" +
+    " 30000;\n" +
     "const IMPORT_CLAIM_ABANDONED_MS = 30000;\n" +
     "let deferredImportWrites = [];\n" +
     "let deferredImportTimer = null;\n" +
@@ -712,6 +725,10 @@ const KEY = "radar.journal";
     " \"radar-import-window:\";\n" +
     "const IMPORT_WINDOW_RECLAIMED_PREFIX =" +
     " \"radar-import-window-reclaimed:\";\n" +
+    "const IMPORT_RECOVERY_CLAIM_PREFIX =" +
+    " \"radar-import-recovery-claim:\";\n" +
+    "const IMPORT_RECOVERY_CLAIM_ABANDONED_MS =" +
+    " 30000;\n" +
     "const IMPORT_CLAIM_ABANDONED_MS = 30000;\n" +
     "let deferredImportWrites = [];\n" +
     "let deferredImportTimer = null;\n" +
@@ -863,6 +880,10 @@ const KEY = "radar.journal";
     " \"radar-import-window:\";\n" +
     "const IMPORT_WINDOW_RECLAIMED_PREFIX =" +
     " \"radar-import-window-reclaimed:\";\n" +
+    "const IMPORT_RECOVERY_CLAIM_PREFIX =" +
+    " \"radar-import-recovery-claim:\";\n" +
+    "const IMPORT_RECOVERY_CLAIM_ABANDONED_MS =" +
+    " 30000;\n" +
     "const IMPORT_CLAIM_ABANDONED_MS = 30000;\n" +
     "let deferredImportWrites = [];\n" +
     "let deferredImportTimer = null;\n" +
@@ -1101,6 +1122,10 @@ expect("newer presence save stands",
       " \"radar-import-window:\";\n" +
       "const IMPORT_WINDOW_RECLAIMED_PREFIX =" +
       " \"radar-import-window-reclaimed:\";\n" +
+    "const IMPORT_RECOVERY_CLAIM_PREFIX =" +
+    " \"radar-import-recovery-claim:\";\n" +
+    "const IMPORT_RECOVERY_CLAIM_ABANDONED_MS =" +
+    " 30000;\n" +
       "const IMPORT_CLAIM_ABANDONED_MS = 30000;\n" +
       "const IMPORT_SNAPSHOT_PREFIX =" +
       " \"__radar_import_snapshot__:\";\n" +
@@ -1478,6 +1503,10 @@ expect("newer presence save stands",
     " \"radar-import-window:\";\n" +
     "const IMPORT_WINDOW_RECLAIMED_PREFIX =" +
     " \"radar-import-window-reclaimed:\";\n" +
+    "const IMPORT_RECOVERY_CLAIM_PREFIX =" +
+    " \"radar-import-recovery-claim:\";\n" +
+    "const IMPORT_RECOVERY_CLAIM_ABANDONED_MS =" +
+    " 30000;\n" +
     "const IMPORT_CLAIM_ABANDONED_MS = 30000;\n" +
     "const IMPORT_SNAPSHOT_PREFIX =" +
     " \"__radar_import_snapshot__:\";\n" +
@@ -1535,6 +1564,14 @@ expect("newer presence save stands",
     extract("restoreImportSnapshotData") + "\n" +
     extract("endRecoveredImportWindow") + "\n" +
     extract("importCrashRecoveryEligible") + "\n" +
+    extract("readImportWindowRecord") + "\n" +
+    extract("readImportRecoveryClaims") + "\n" +
+    extract("writeImportRecoveryClaim") + "\n" +
+    extract("refreshImportRecoveryClaim") + "\n" +
+    extract("clearImportRecoveryClaim") + "\n" +
+    extract("importRecoveryClaimWinner") + "\n" +
+    extract("claimImportRecovery") + "\n" +
+    extract("recheckImportRecoveryClaim") + "\n" +
     extract("recoverCrashedImportsLocked") + "\n" +
     extract("recoverCrashedImports") + "\n" +
     extract("safeLocalSet") + "\n" +
@@ -1588,7 +1625,10 @@ expect("newer presence save stands",
       catch (e) { return Promise.resolve(false); }
       const delay = hang ? 60000
         : mode === "readwrite"
-        ? putDelay : (shared.getDelay || 0);
+        ? putDelay
+        : ((shared.getDelayByTab &&
+            shared.getDelayByTab[tabId]) ||
+          shared.getDelay || 0);
       return new Promise(resolve =>
         setTimeout(() => {
           if (apply) apply();
@@ -1599,6 +1639,11 @@ expect("newer presence save stands",
       setItem: (k, v) => {
         if (shared.refuseImportWindow &&
             k.indexOf("radar-import-window:") === 0) {
+          throw new Error("storage refused");
+        }
+        if (shared.refuseRecoveryClaim &&
+            k.indexOf(
+              "radar-import-recovery-claim:") === 0) {
           throw new Error("storage refused");
         }
         shared.ls[k] = String(v);
@@ -2094,13 +2139,20 @@ expect("newer presence save stands",
       bothKeys(shared), 2000);
     expect("long no-lock import export checked",
       snap.checked, true);
-    /* Import crash recovery v403: a protocol
-       running heartbeat past thirty seconds is
-       recovered to the consistent pre-import
-       state instead of waiting forever, and the
-       resumed importer is fenced. */
-    expect("stale running import recovered pre-import",
-      snap.snapshot, "old words|old seeds");
+    /* Serialize crash recovery v406: claiming
+       recovery settles, then rechecks the
+       standing window. This importer is alive
+       and refreshes its heartbeat and completes
+       during that window, so recovery stands
+       down and Export waits for the imported
+       state whole instead of recovering a live
+       import to pre-import or snapshotting it
+       half-replaced. A truly crashed stale
+       running import still recovers pre-import
+       in the v403 cases below. */
+    expect("stale running live import completes whole",
+      snap.snapshot,
+      "imported journal|imported seeds");
     await importing.catch(() => {});
   }
 
@@ -2875,6 +2927,193 @@ expect("newer presence save stands",
     expect("finished import window ended",
       typeof win.endedAt, "number");
     expect("finished import snapshot deleted",
+      Object.keys(shared.rows).some(k =>
+        k.indexOf("__radar_import_snapshot__:") === 0),
+      false);
+  }
+
+
+  /* Serialize crash recovery v406: two tabs
+     without Web Locks recover the same crashed
+     window. Tab A claims recovery and its
+     snapshot read is delayed; tab B must wait
+     on the claim, then see the window ended
+     instead of restoring the snapshot a
+     second time. A save after recovery
+     stands. */
+  {
+    const shared = freshShared();
+    seedCrashedImport(shared, 31000);
+    shared.getDelayByTab = { tabA: 350 };
+    const tabA = makeTabEnv("tabA", shared, {}, 0);
+    const tabB = makeTabEnv("tabB", shared, {}, 0);
+    const recoveringA = tabA.recoverCrashedImports();
+    await sleep(150);
+    expect("recovery claim stands during read",
+      Object.keys(shared.ls).some(k =>
+        k.indexOf(
+          "radar-import-recovery-claim:") === 0),
+      true);
+    const recoveringB = tabB.recoverCrashedImports();
+    const resultA = await recoveringA;
+    const resultB = await recoveringB;
+    expect("first recovery checked",
+      resultA.checked, true);
+    expect("first recovery restored once",
+      resultA.recovered, 1);
+    expect("second recovery checked",
+      resultB.checked, true);
+    expect("second recovery does not replay",
+      resultB.recovered, 0);
+    expect("serialized recovery restored state",
+      bothKeys(shared)(), "old words|old seeds");
+    expect("recovery claims cleared",
+      Object.keys(shared.ls).some(k =>
+        k.indexOf(
+          "radar-import-recovery-claim:") === 0),
+      false);
+    expect("save after serialized recovery lands",
+      tabB.safeLocalSet(KEY, "after recovery words"),
+      true);
+    expect("save after serialized recovery stands",
+      shared.ls[KEY], "after recovery words");
+  }
+
+  /* The Copilot replay case: tab A claims
+     recovery, then is suspended past its
+     claim heartbeat while its snapshot read
+     is still out. Tab B takes the abandoned
+     claim over, recovers, and ends the
+     window; a save lands; tab A resumes and
+     its recheck must stop it replaying the
+     snapshot over that save. */
+  {
+    const shared = freshShared();
+    seedCrashedImport(shared, 31000);
+    shared.getDelayByTab = { tabA: 450 };
+    const tabA = makeTabEnv("tabA", shared, {}, 0);
+    const tabB = makeTabEnv("tabB", shared, {}, 0);
+    const recoveringA = tabA.recoverCrashedImports();
+    await sleep(150);
+    const claimKey =
+      "radar-import-recovery-claim:tabC:tabA";
+    const claim = JSON.parse(shared.ls[claimKey]);
+    claim.heartbeatAt = Date.now() - 31000;
+    shared.ls[claimKey] = JSON.stringify(claim);
+    const resultB = await tabB.recoverCrashedImports();
+    expect("takeover recovery checked",
+      resultB.checked, true);
+    expect("takeover recovery restored",
+      resultB.recovered, 1);
+    expect("takeover recovery state stands",
+      bothKeys(shared)(), "old words|old seeds");
+    expect("save between recoveries lands",
+      tabB.safeLocalSet(KEY, "between words"), true);
+    const resultA = await recoveringA;
+    expect("suspended recovery checked",
+      resultA.checked, true);
+    expect("suspended recovery does not replay",
+      resultA.recovered, 0);
+    expect("save between recoveries not overwritten",
+      shared.ls[KEY], "between words");
+    expect("seeds stay restored after replay check",
+      shared.ls["radar.seeds"], "old seeds");
+    const ended = JSON.parse(
+      shared.ls["radar-import-window:tabC"]);
+    expect("replay window ended recovered",
+      !!(ended.endedAt && ended.recoveredAt), true);
+    expect("replay snapshot row cleared",
+      Object.keys(shared.rows).some(k =>
+        k.indexOf("__radar_import_snapshot__:") === 0),
+      false);
+  }
+
+  /* A claim record storage refuses stops
+     recovery whole: restoring unclaimed is
+     exactly the two-tab replay risk. Once
+     the claim can stand, recovery runs. */
+  {
+    const shared = freshShared();
+    seedCrashedImport(shared, 31000);
+    shared.refuseRecoveryClaim = true;
+    const tabA = makeTabEnv("tabA", shared, {}, 0);
+    const refused = await tabA.recoverCrashedImports();
+    expect("refused recovery claim unchecked",
+      refused.checked, false);
+    expect("refused recovery claim restores nothing",
+      refused.recovered, 0);
+    expect("refused claim data untouched",
+      bothKeys(shared)(), "half imported|half seeds");
+    const win = JSON.parse(
+      shared.ls["radar-import-window:tabC"]);
+    expect("refused claim window still unended",
+      win.endedAt, null);
+    shared.refuseRecoveryClaim = false;
+    const retried = await tabA.recoverCrashedImports();
+    expect("recovery runs once claim stands",
+      retried.checked, true);
+    expect("recovery after refused claim restored",
+      bothKeys(shared)(), "old words|old seeds");
+  }
+
+  /* The importer resumes during the snapshot
+     read, heartbeat fresh again: recheck
+     leaves the live import alone instead of
+     restoring over it. */
+  {
+    const shared = freshShared();
+    seedCrashedImport(shared, 31000);
+    shared.getDelayByTab = { tabA: 350 };
+    const tabA = makeTabEnv("tabA", shared, {}, 0);
+    const recovering = tabA.recoverCrashedImports();
+    await sleep(150);
+    const wk = "radar-import-window:tabC";
+    const win = JSON.parse(shared.ls[wk]);
+    win.heartbeatAt = Date.now();
+    shared.ls[wk] = JSON.stringify(win);
+    const result = await recovering;
+    expect("resumed importer recovery checked",
+      result.checked, true);
+    expect("resumed importer not recovered over",
+      result.recovered, 0);
+    expect("resumed importer data stands",
+      bothKeys(shared)(), "half imported|half seeds");
+    expect("resumed importer window unended",
+      JSON.parse(shared.ls[wk]).endedAt, null);
+  }
+
+  /* The import completes during the snapshot
+     read: recheck judges the current record,
+     so completion cleanup runs and the
+     imported state is never restored over. */
+  {
+    const shared = freshShared();
+    seedCrashedImport(shared, 31000);
+    shared.getDelayByTab = { tabA: 350 };
+    const tabA = makeTabEnv("tabA", shared, {}, 0);
+    const recovering = tabA.recoverCrashedImports();
+    await sleep(150);
+    const wk = "radar-import-window:tabC";
+    const win = JSON.parse(shared.ls[wk]);
+    win.completedAt = Date.now();
+    win.heartbeatAt = Date.now();
+    shared.ls[wk] = JSON.stringify(win);
+    shared.ls[KEY] = "imported words";
+    shared.ls["radar.seeds"] = "imported seeds";
+    const result = await recovering;
+    expect("completed during read checked",
+      result.checked, true);
+    expect("completed during read cleaned not restored",
+      result.cleared, 1);
+    expect("completed during read recovered none",
+      result.recovered, 0);
+    expect("completed during read imported stands",
+      bothKeys(shared)(),
+      "imported words|imported seeds");
+    const ended = JSON.parse(shared.ls[wk]);
+    expect("completed during read window cleaned",
+      !!(ended.endedAt && ended.cleanedUpAt), true);
+    expect("completed during read orphan cleared",
       Object.keys(shared.rows).some(k =>
         k.indexOf("__radar_import_snapshot__:") === 0),
       false);
