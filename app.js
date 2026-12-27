@@ -3951,7 +3951,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 451;
+const RADAR_BUILD = 452;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -27711,7 +27711,7 @@ function buildRefSummaryCard(opts) {
   }
   return card;
 }
-/* Sticky source jump bar for the Root popup: one
+/* Root layout v452 (Joshua Dec 27 2026, 5:51 PM screenshot): Sources bar grouped card, chips wrap, source rows full-width like Branch. Sticky source jump bar for the Root popup: one
    chip per source pill standing below (capped at
    six, "+N more" expander), Expand all / Collapse
    all beside them. A chip opens that source's one
@@ -38809,7 +38809,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v451";
+const OFFLINE_CACHE = "radar-reference-completion-v452";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

@@ -10129,6 +10129,18 @@ via OpenBible.info are CC BY 4.0. Full list in
     Nothing removed; order unchanged.
     Cache v451.
 
+225hh. Root layout v452 (Joshua Dec 27 2026,
+    5:51 PM screenshot): "This needs a better
+    layout also." The Root & Lexicon popup
+    reads like Branch — the Sources bar is a
+    quiet grouped card with Expand/Collapse
+    beside its head, source chips wrap instead
+    of running off the edge, and every source
+    stands as one full-width row on a shared
+    left edge instead of centered ovals.
+    Nothing removed; order unchanged.
+    Cache v452.
+
 ## Design hierarchy (for builders)
 
 Moved out of the reader Guide in v377; readers
