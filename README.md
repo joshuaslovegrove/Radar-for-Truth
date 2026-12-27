@@ -6023,3 +6023,40 @@ via OpenBible.info are CC BY 4.0. Full list in
       road into Study.
     Download All unchanged, 217 files, about
     92 MB. Cache v345.
+
+225df. Flow continuity v346
+    (Dec 26, 2026; Joshua 7:10 PM
+    Gemini audit spec).
+    Points:
+    - Next chapter readied silently
+      about 2 seconds after a chapter
+      renders in Read, so Next opens
+      with no loading flicker. Same
+      book text already stands on the
+      device; crossing books may fetch
+      the one small next book file.
+      Large traced/Reference shelves
+      ready only when already kept —
+      never silent-downloaded.
+      Data-saver, slow or no
+      connection, and Trail-focus
+      rest it; stale work cancels.
+    - Exact Read scroll and top verse
+      recalled across bottom tabs —
+      Search, Study, or Journal and
+      back never lands at verse 1.
+      Landings, Resume, deep links,
+      Trail, Pages, and Listen follow
+      keep their own roads.
+    - One round-trip return pill —
+      Return to 3-Minute Quiet Read,
+      Reading Plans, Topics, Personal
+      Foundations, or Follow the
+      Doctrine — into Read or Journal,
+      exact origin spot restored,
+      Quiet Read popup reopened at
+      its scroll. Dismissible; Esc
+      returns, or dismisses while
+      typing. One pill at a time.
+    Download All unchanged, 217 files, about
+    92 MB. Cache v346.

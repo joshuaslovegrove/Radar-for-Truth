@@ -167,7 +167,7 @@ if(q.get('mode')==='kid')document.body.classList.add('trail-focus');}}catch(e){}
         <button id="settingsListenSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Listen</strong><span id="settingsListenStatus">Normal speed</span></button>
         <button id="settingsBackupSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Backup</strong><span id="settingsBackupStatus">Never backed up</span></button>
         <button id="settingsOfflineSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Offline</strong><span id="settingsOfflineStatus">Offline: checking…</span></button>
-        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v345 · licenses</span></button>
+        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v346 · licenses</span></button>
         <button id="howtoBtn" class="settings-seed-pill settings-guide-seed" type="button"
           data-guide-context="settings" aria-haspopup="dialog"
           aria-expanded="false" aria-controls="seedPopup"
@@ -302,7 +302,7 @@ What happened, or what I wish for:</textarea>
       </div>
       <div id="settingsSourcesBody" class="settings-popup-body hidden">
         <p class="study-popup-intro">Where every word and source comes from.</p>
-        <p class="aa-version">Radar for Truth — v345</p>
+        <p class="aa-version">Radar for Truth — v346</p>
         <div class="study-popup-choices">
           <button id="bsbCountsChoice" class="study-popup-choice"
             type="button" aria-haspopup="dialog"
@@ -1575,7 +1575,7 @@ What happened, or what I wish for:</textarea>
         <li><strong>/</strong> — open Search and put the cursor in the search box. It never fires while you are typing.</li>
         <li><strong>?</strong> — open this shortcut list. It never fires while you are typing, and it is separate from the small <strong>?</strong> lesson marks in the word panel.</li>
         <li><strong>Space</strong> — pause or resume Listen while it is playing, unless a button is focused (then Space presses that button, as usual).</li>
-        <li><strong>Esc</strong> — close the topmost open thing: a popup, the word panel, the book picker, Settings, or this Guide.</li>
+        <li><strong>Esc</strong> — close the topmost open thing: a popup, the word panel, the book picker, Settings, or this Guide. With a <strong>← Return to …</strong> pill standing and nothing above it, Esc returns to that tool; while typing, Esc only dismisses the pill.</li>
       </ul>
       </div>
       <div id="guideReadingBody" class="guide-popup-body hidden">
@@ -1753,6 +1753,19 @@ What happened, or what I wish for:</textarea>
         <p class="note">Swipe left or right to step word to
           word. <strong>Close</strong> returns you to your exact
           place in reading.</p>
+        <p class="note"><strong>Tabs keep your place:</strong>
+          leave Read for Search, Study, or Journal and tap
+          <strong>Read</strong> again — the chapter stands
+          at the exact scroll spot and verse you left,
+          never back at verse 1.</p>
+        <p class="note"><strong>Return pill:</strong> jump
+          into Read or Journal from 3-Minute Quiet Read,
+          Reading Plans, Topics, Personal Foundations, or
+          Follow the Doctrine and one pill names the road
+          back — <strong>← Return to Topics</strong>, for
+          example — returning to your exact spot in that
+          tool. The <strong>✕</strong> beside it dismisses
+          it and stays where you are.</p>
         <p class="note">A fresh dive starts calm and folded; open
           only what you need.</p>
       </details>
@@ -1903,6 +1916,19 @@ What happened, or what I wish for:</textarea>
           download, chapters are kept as you read them;
           offline is proven by the Offline status line in
           Settings, not assumed.</p>
+        <p class="note"><strong>Next chapter, readied
+          quietly:</strong> about two seconds after a
+          chapter opens, Radar readies the next chapter
+          in the background so <strong>Next</strong>
+          opens with no loading flicker. Inside the same
+          book the text already stands on the device.
+          Crossing into the next book may quietly fetch
+          that one small book file; the large traced and
+          Reference shelves are readied only when already
+          kept on this device — never silent-downloaded.
+          Data-saver, a slow connection, or no connection
+          rests the fetching, and reading never waits on
+          it.</p>
         <details class="honesty-fold"><summary>Learn more</summary>
           <p class="note">The reader itself is small; chapters are kept
           as you read. <strong>Core Bible &amp; Guided

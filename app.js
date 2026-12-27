@@ -1,3 +1,4 @@
+/* Flow continuity v346 (Joshua Dec 26, 2026 7:10 PM Gemini audit spec): silent next-chapter pre-fetch 2s after a chapter renders (small book/structure files only when uncached; large traced/morphology shards only when already kept on the device; data-saver, slow connection, offline, and Trail-focus rest it; stale work cancelled); exact Read scroll and top verse recalled across bottom-tab switches; universal round-trip return pill (Return to 3-Minute Quiet Read / Reading Plans / Topics / Personal Foundations / Follow the Doctrine) into Read or Journal, one pill, dismissible, Esc returns (dismisses while typing), exact origin scroll restored, Quiet Read popup reopened at its scroll. BSB untouched. Cache v346. */
 /* Study habits v345 (Joshua Dec 26, 2026 7:08 PM Gemini audit spec): Quiet Read steps framed Observe / Understand / Apply; Repeated-in-this-chapter chip beneath the pinned verse (exact English form or same traced Strong's lemma, tap returns with matches softly highlighted, dismiss tap/Esc); Guide How to study \u00b7 4 Berean habits row with Try 3-Minute Quiet Read road. No streaks, scores, or timers. BSB untouched. Cache v345. */
 /* Garden pill + popup v344 (Joshua Dec 26, 2026 5:27 PM): Garden pill breaks open into a popup — filter pills, then one pill per growth stage with true counts, each stage nested with its words; Study carries no long garden scroll. BSB untouched. Cache v344. */
 /* Journal pill rows wrap v343 (Joshua Dec 26, 2026 5:22 PM screenshot): Add pills, sentence starters, and Past-entries filter chips wrap in full instead of clipping sideways behind a scrollbar; empty-state and Kid prompts say tap Save, matching the pill. BSB untouched. Cache v343. */
@@ -7820,8 +7821,245 @@ function finishGuidedTrail(trail) {
   paintStudyCardProgress();
 }
 
-function showView(view, keepReturn) {
+
+/* ---------- flow continuity v346 ----------
+   Three quiet roads, no new chrome:
+   1. Next chapter readied silently 2 seconds
+      after a chapter renders in Read.
+   2. Exact Read scroll / top verse recalled
+      across bottom-tab switches.
+   3. One round-trip return pill naming its
+      origin tool, into Read or Journal.
+   BSB words never change; nothing is scored,
+   streaked, or announced. */
+
+/* --- 1. silent next-chapter pre-fetch ---
+   Architecture truth: a book file carries the
+   whole book, so the next chapter inside the
+   same book already stands in memory — nothing
+   to fetch. Crossing into the next book is the
+   real road: that book file is small (largest
+   about 218 KB) and the New Testament structure
+   shard is about 126 KB, so those two may load
+   silently when online. The traced lexicon
+   (about 1.3-2.3 MB) and the Reference
+   morphology shard (up to about 773 KB) are
+   large: they are readied only when already
+   kept on this device (offline download or an
+   earlier read), never silent-downloaded.
+   Data-saver, a slow connection, offline, and
+   Trail-focus rest the network road entirely;
+   errors are ignored and reading never waits
+   on this. Changing chapter or leaving Read
+   cancels the timer and aborts a warm fetch
+   still in flight; a load already landed in
+   the device cache simply stays kept, like
+   any chapter already read. */
+let prefetchTimer = null;
+let prefetchKey = "";
+let prefetchDoneKey = "";
+let prefetchToken = 0;
+let prefetchAborts = [];
+function nextChapterPlace() {
+  const meta = BOOKMETA[bookIdx];
+  if (!meta) return null;
+  if (chapter < meta.chapters) {
+    return { b: bookIdx, c: chapter + 1 };
+  }
+  if (bookIdx < BOOKMETA.length - 1) {
+    return { b: bookIdx + 1, c: 1 };
+  }
+  return null; /* Revelation 22: no next chapter */
+}
+function cancelNextChapterPrefetch() {
+  if (prefetchTimer) clearTimeout(prefetchTimer);
+  prefetchTimer = null;
+  prefetchToken++;
+  prefetchAborts.forEach(a => {
+    try { a.abort(); } catch (e) {}
+  });
+  prefetchAborts = [];
+  if (prefetchKey !== prefetchDoneKey) prefetchKey = "";
+}
+function scheduleNextChapterPrefetch() {
+  if (trailFocus) return;
+  const readView = $("view-read");
+  if (!readView || readView.classList.contains("hidden")) {
+    return;
+  }
+  if (!validBookData(BOOKMETA[bookIdx])) return;
+  const next = nextChapterPlace();
+  if (!next) return;
+  const key = bookIdx + ":" + chapter + "->" +
+    next.b + ":" + next.c + ":" + diveMode;
+  if (key === prefetchDoneKey || key === prefetchKey) {
+    return; /* already readied or already counting */
+  }
+  cancelNextChapterPrefetch();
+  prefetchKey = key;
+  const token = prefetchToken;
+  prefetchTimer = setTimeout(() => {
+    prefetchTimer = null;
+    runNextChapterPrefetch(next, key, token);
+  }, 2000);
+}
+function prefetchCacheHas(url) {
+  if (!window.caches || !window.caches.match) {
+    return Promise.resolve(false);
+  }
+  return window.caches.match(url)
+    .then(hit => !!hit)
+    .catch(() => false);
+}
+function prefetchShard(url, load, small, token) {
+  return prefetchCacheHas(url).then(cached => {
+    if (token !== prefetchToken) return null;
+    if (cached) return load().catch(() => null);
+    if (!small) return null; /* large + unkept: rest */
+    if (navigator.onLine === false) return null;
+    const conn = navigator.connection;
+    if (conn && (conn.saveData ||
+        /slow-2g|2g/.test(conn.effectiveType || ""))) {
+      return null; /* data-saver honesty */
+    }
+    if (typeof fetch !== "function") {
+      return load().catch(() => null);
+    }
+    let signal;
+    if (typeof AbortController === "function") {
+      const controller = new AbortController();
+      prefetchAborts.push(controller);
+      signal = controller.signal;
+    }
+    return fetch(url, { priority: "low",
+        credentials: "same-origin", signal })
+      .then(res => {
+        if (!res || !res.ok) return null;
+        return res.text().catch(() => null);
+      })
+      .then(() => {
+        if (token !== prefetchToken) return null;
+        return load().catch(() => null);
+      })
+      .catch(() => null); /* offline: silence */
+  }).catch(() => null);
+}
+function runNextChapterPrefetch(next, key, token) {
+  if (token !== prefetchToken || trailFocus) return;
+  const readView = $("view-read");
+  if (!readView || readView.classList.contains("hidden")) {
+    return;
+  }
+  const meta = BOOKMETA[next.b];
+  if (!meta) return;
+  const jobs = [];
+  if (!validBookData(meta)) {
+    jobs.push(prefetchShard(
+      "data/books/" + meta.slug + ".js",
+      () => ensureBook(next.b), true, token));
+  }
+  if (!structureLoaded[meta.testament]) {
+    jobs.push(prefetchShard(
+      "data/structure-" +
+        meta.testament.toLowerCase() + ".js",
+      () => ensureStructure(meta.testament),
+      meta.testament === "NT", token));
+  }
+  if (!lexiconLoaded[meta.testament]) {
+    jobs.push(prefetchShard(
+      "data/lexicon-" +
+        meta.testament.toLowerCase() + ".js",
+      () => ensureLexicon(meta.testament),
+      false, token));
+  }
+  if (diveMode === "heavy" &&
+      !(window.RADAR_MORPH &&
+        window.RADAR_MORPH[meta.slug])) {
+    jobs.push(prefetchShard(
+      "data/morph/" + meta.slug + ".js",
+      () => ensureMorph(next.b), false, token));
+  }
+  Promise.allSettled(jobs).then(() => {
+    if (token === prefetchToken) {
+      prefetchDoneKey = key;
+    }
+  });
+}
+
+/* --- 2. exact Read scroll recall across tabs ---
+   Leaving Read by any road captures the exact
+   scroll offset and top verse; coming back by
+   the bottom tabs restores them once, then
+   the reader's own scroll rules. A chapter
+   landing (Prev/Next, deep link, Trail,
+   Resume, return pill) never passes through
+   this road, so landings keep their own place.
+   Pages mode keeps its page in the DOM across
+   tabs; only the offset is restored. Listen
+   follow, while playing, keeps the road. */
+let readScrollMemory = null;
+function captureReadScroll() {
+  if (trailFocus) return;
+  if (!validBookData(BOOKMETA[bookIdx])) return;
+  readScrollMemory = {
+    bookIdx, chapter,
+    y: window.scrollY || 0,
+    verse: anchorVerse,
+    mode: readingMode
+  };
+}
+function restoreReadScroll() {
+  const mem = readScrollMemory;
+  if (!mem || trailFocus) return;
+  if (mem.bookIdx !== bookIdx ||
+      mem.chapter !== chapter) return;
+  if (typeof listen !== "undefined" &&
+      listen.mode === "playing" &&
+      typeof listenFollowVoice !== "undefined" &&
+      listenFollowVoice &&
+      listen.book === bookIdx &&
+      listen.chapter === chapter) {
+    return; /* the voice is leading */
+  }
+  anchorVerse = mem.verse;
+  updatePickerLabels();
+  const y = mem.y;
+  const apply = () => {
+    window.scrollTo({ top: y, behavior: "auto" });
+  };
+  apply();
+  if (typeof requestAnimationFrame === "function") {
+    requestAnimationFrame(apply);
+  }
+}
+
+/* --- 3. universal round-trip return pill ---
+   The one floating return pill (v326/v341)
+   gains a plain origin name and the Return
+   verb for tool round trips. One pill at a
+   time: a road already standing keeps its
+   exact origin (plan portions stepping on
+   never overwrite where the reader came
+   from). Dismiss and keyboard roads live
+   with the pill itself below. */
+function setOriginReturn(label, action, key) {
+  if (key && typeof returnOriginKey !== "undefined" &&
+      returnOriginKey === key && returnAction) {
+    return false;
+  }
+  setReturn(label, action,
+    { verb: "return", key: key || null, universal: true });
+  return true;
+}
+
+function showView(view, keepReturn, opts) {
+  opts = opts || {};
+  const wasRead = !$("view-read").classList.contains("hidden");
   if (trailFocus && view !== "read") view = "read";
+  if (wasRead && view !== "read") {
+    captureReadScroll();
+    cancelNextChapterPrefetch();
+  }
   if (typeof paintContinuity === "function") {
     try { paintContinuity(); } catch (e) {}
   }
@@ -7890,6 +8128,10 @@ function showView(view, keepReturn) {
        text field (the desktop "/" shortcut still
        focuses Search, by keyboard intent). */
   }
+  if (view === "read" && opts.tabNav && !wasRead) {
+    restoreReadScroll();
+  }
+  if (view === "read") scheduleNextChapterPrefetch();
   if (shown === "study") {
     /* Study seed popups v207: a named section
        (bridge, Back bar, deep link) opens directly
@@ -7901,7 +8143,8 @@ function showView(view, keepReturn) {
   }
 }
 document.querySelectorAll(".tab").forEach(tab => {
-  tab.addEventListener("click", () => showView(tab.dataset.view));
+  tab.addEventListener("click", () =>
+    showView(tab.dataset.view, false, { tabNav: true }));
 });
 document.querySelectorAll("[data-study-open]").forEach(card => {
   card.addEventListener("click", () => showView(card.dataset.studyOpen));
@@ -9059,16 +9302,25 @@ function ensureDoctrineWordsOpen() {
    left from. Picking a book/chapter by hand clears the
    origin; a manual tab switch away already did. */
 let returnAction = null;
-function setReturn(label, action) {
+let returnOriginKey = null;
+let returnIsUniversal = false;
+function setReturn(label, action, opts) {
+  opts = opts || {};
   returnAction = action;
-  els.returnBtn.textContent = "← Back to " + label;
-  els.returnBtn.setAttribute("aria-label", "Back to " + label);
+  returnOriginKey = opts.key || null;
+  returnIsUniversal = !!opts.universal;
+  const verb = opts.verb === "return" ? "Return" : "Back";
+  els.returnBtn.textContent = "← " + verb + " to " + label;
+  els.returnBtn.setAttribute("aria-label",
+    verb + " to " + label);
   if (els.returnLabel) els.returnLabel.textContent = label;
   els.returnBar.classList.remove("hidden");
   document.body.classList.add("has-return");
 }
 function clearReturn() {
   returnAction = null;
+  returnOriginKey = null;
+  returnIsUniversal = false;
   if (els.returnLabel) els.returnLabel.textContent = "";
   els.returnBar.classList.add("hidden");
   document.body.classList.remove("has-return");
@@ -9611,6 +9863,10 @@ $("nextChapter").addEventListener("click", () => stepChapter(1));
 let renderToken = 0;
 function goTo(b, ch, verse, opts) {
   opts = opts || {};
+  cancelNextChapterPrefetch();
+  if (opts.scrollTop || opts.highlight || opts.pageLast) {
+    readScrollMemory = null;
+  }
   /* Listen v56: moving to another chapter stops the
      reading clean; re-rendering this chapter keeps it. */
   if (typeof listenOnChapterChange === "function") {
@@ -9746,7 +10002,15 @@ function jumpToRef(r, opts) {
   /* r = [bookIdx, ch, v]; opts: {endV, returnLabel, returnAction} */
   closeSeedPopup(false); /* v121: nested branch closes popup first */
   closePanel(false);
-  if (opts && opts.returnLabel) setReturn(opts.returnLabel, opts.returnAction);
+  if (opts && opts.returnLabel) {
+    if (opts.originKey) {
+      setOriginReturn(opts.returnLabel,
+        opts.returnAction, opts.originKey);
+    } else {
+      setReturn(opts.returnLabel, opts.returnAction,
+        { verb: opts.returnVerb });
+    }
+  }
   goTo(r[0], r[1], r[2], { highlight: { from: r[2], to: (opts && opts.endV) || r[2] } });
 }
 
@@ -10260,6 +10524,9 @@ function renderChapter() {
   const anchorNum = allNums.find(n =>
     Number(n.dataset.verse) === anchorVerse) || allNums[0];
   allNums.forEach(n => { n.tabIndex = n === anchorNum ? 0 : -1; });
+  /* Flow continuity v346: the chapter stands
+     rendered; ready the next one quietly. */
+  scheduleNextChapterPrefetch();
 }
 
 /* ---------- @ reference chips in plain text ---------- */
@@ -13347,7 +13614,20 @@ function quietPassage() {
   return { b, c: pick[1], v1: pick[2], v2: pick[3],
     source: "a Gospel/Psalms passage picked for today" };
 }
-function openQuietRead(trigger) {
+function quietReadReturn(trigger, slotScroll, windowY) {
+  return () => {
+    showView("study");
+    window.scrollTo({ top: windowY || 0, behavior: "auto" });
+    openQuietRead(trigger, slotScroll);
+  };
+}
+function quietReadOrigin(trigger) {
+  const slot = document.querySelector(
+    "#seedPopup .seed-popup-slot");
+  return quietReadReturn(trigger,
+    slot ? slot.scrollTop : 0, window.scrollY || 0);
+}
+function openQuietRead(trigger, restoreSlotScroll) {
   const q = quietPassage();
   if (q.b < 0) return;
   const body = document.createElement("div");
@@ -13416,12 +13696,13 @@ function openQuietRead(trigger) {
       readBtn.setAttribute("aria-label",
         "Open " + refLabel + " in the reader");
       readBtn.addEventListener("click", () => {
+        const back = quietReadOrigin(trigger);
         closeAllSeedPopups(false);
         jumpToRef([q.b, q.c, verses[0].v], {
           endV: verses[verses.length - 1].v,
-          returnLabel: "Study \u2014 3-Minute Quiet Read",
-          returnAction: withScrollRestore(
-            () => showView("study"))
+          returnLabel: "3-Minute Quiet Read",
+          returnAction: back,
+          originKey: "quiet-read"
         });
       });
       body.appendChild(readBtn);
@@ -13486,6 +13767,7 @@ function openQuietRead(trigger) {
       writeBtn.setAttribute("aria-label",
         "Write a journal note on " + refLabel);
       writeBtn.addEventListener("click", () => {
+        const back = quietReadOrigin(trigger);
         closeAllSeedPopups(false);
         showView("journal");
         setJournalMode("note");
@@ -13498,8 +13780,23 @@ function openQuietRead(trigger) {
         }
         try { els.journalText.focus({ preventScroll: true }); }
         catch (e) { els.journalText.focus(); }
+        setOriginReturn("3-Minute Quiet Read", back,
+          "quiet-read");
       });
       body.appendChild(writeBtn);
+      if (typeof restoreSlotScroll === "number") {
+        const slot = document.querySelector(
+          "#seedPopup .seed-popup-slot");
+        if (slot) {
+          const apply = () => {
+            slot.scrollTop = restoreSlotScroll;
+          };
+          apply();
+          if (typeof requestAnimationFrame === "function") {
+            requestAnimationFrame(apply);
+          }
+        }
+      }
     })
     .catch(() => {
       status.textContent = "The passage could not be " +
@@ -22779,7 +23076,7 @@ function renderLifeMoments(container) {
         card.appendChild(digHead);
         card.appendChild(strongsChips([dig.strongs],
           { label: dig.word, orig: dig.orig },
-          "Study \u2014 Topics \u2014 Right now",
+          "Topics \u2014 Right now",
           () => showView("topics")));
       }
       const writeBtn = document.createElement("button");
@@ -22789,6 +23086,8 @@ function renderLifeMoments(container) {
       writeBtn.setAttribute("aria-label",
         "Write a journal note for this moment: " + moment.label);
       writeBtn.addEventListener("click", () => {
+        const back = withScrollRestore(
+          () => showView("topics"));
         showView("journal");
         setJournalMode("note");
         const first = refs[0];
@@ -22803,6 +23102,7 @@ function renderLifeMoments(container) {
         }
         try { els.journalText.focus({ preventScroll: true }); }
         catch (e) { els.journalText.focus(); }
+        setOriginReturn("Topics", back, "topics");
       });
       card.appendChild(writeBtn);
       cardHost.appendChild(card);
@@ -27787,7 +28087,12 @@ function openPortion(days, day) {
       { days, day });
   }
   planContext = { days, day };
-  setReturn("Study — Reading Plans", withScrollRestore(() => showView("plans")));
+  const inRead =
+    !$("view-read").classList.contains("hidden");
+  setOriginReturn("Reading Plans",
+    inRead ? () => showView("plans")
+      : withScrollRestore(() => showView("plans")),
+    "reading-plans");
   goTo(p.start[0], p.start[1], 1, { scrollTop: true });
 }
 /* Portion complete bar v29 (Joshua, Dec 24 2026, 2:48 AM):
@@ -28181,7 +28486,8 @@ function doctrineAnchor(ref, returnLabel, returnAction) {
   read.addEventListener("click", () => {
     jumpToRef([idx, ref.ch, ref.v], {
       endV: ref.endV || ref.v, returnLabel,
-      returnAction: withScrollRestore(returnAction)
+      returnAction: withScrollRestore(returnAction),
+      originKey: "follow-the-doctrine"
     });
   });
   div.append(head, quote);
@@ -28246,7 +28552,7 @@ function renderDoctrineLines() {
     });
     div.appendChild(pillRow);
     item.anchors.forEach(ref => {
-      div.appendChild(doctrineAnchor(ref, "Study — Doctrine line " + (i + 1), () => {
+      div.appendChild(doctrineAnchor(ref, "Follow the Doctrine — line " + (i + 1), () => {
         showView("doctrine");
         const el = $("doctrine-line-" + (i + 1));
         if (el) el.scrollIntoView({ block: "start", behavior: "auto" });
@@ -28404,8 +28710,10 @@ function openDoctrineWord(word, scroll, keepGridFolded) {
   firstRead.addEventListener("click", () => {
     const idx = BOOKMETA.findIndex(b => b.name === item.first.book);
     jumpToRef([idx, item.first.ch, item.first.v], {
-      endV: item.first.v, returnLabel: "Study — the word " + word,
-      returnAction: withScrollRestore(backToWord)
+      endV: item.first.v,
+      returnLabel: "Follow the Doctrine — the word " + word,
+      returnAction: withScrollRestore(backToWord),
+      originKey: "follow-the-doctrine"
     });
   });
   const otHead = document.createElement("h4");
@@ -28416,7 +28724,7 @@ function openDoctrineWord(word, scroll, keepGridFolded) {
   echo.className = "note doctrine-echo";
   echo.textContent = item.echo;
   const doctrineChips = strongsChips(parseStrongsNumbers(item.root),
-    { label: item.word }, "Study — the word " + word, backToWord);
+    { label: item.word }, "Follow the Doctrine — the word " + word, backToWord);
   const numbers = parseStrongsNumbers(item.root);
   const jot = checkinBridgeRow(
     "Save this word to today's check-in in your Journal",
@@ -28430,11 +28738,11 @@ function openDoctrineWord(word, scroll, keepGridFolded) {
   const otBlock = document.createElement("div");
   otBlock.className = "anchor-col";
   otBlock.append(otHead,
-    doctrineAnchor(item.ot, "Study — the word " + word, backToWord));
+    doctrineAnchor(item.ot, "Follow the Doctrine — the word " + word, backToWord));
   const ntBlock = document.createElement("div");
   ntBlock.className = "anchor-col";
   ntBlock.append(ntHead,
-    doctrineAnchor(item.nt, "Study — the word " + word, backToWord));
+    doctrineAnchor(item.nt, "Follow the Doctrine — the word " + word, backToWord));
   if (diveMode === "heavy") {
     const pair = document.createElement("div");
     pair.className = "anchor-pair";
@@ -28585,8 +28893,9 @@ function topicVerseCard(topic, ref) {
   read.addEventListener("click", () => {
     jumpToRef([idx, ref.ch, ref.v], {
       endV: ref.endV || ref.v,
-      returnLabel: "Study — Topics — " + topic.name,
-      returnAction: withScrollRestore(backToTopic)
+      returnLabel: "Topics — " + topic.name,
+      returnAction: withScrollRestore(backToTopic),
+      originKey: "topics"
     });
   });
   div.appendChild(read);
@@ -28664,7 +28973,7 @@ function renderTopics() {
       body.appendChild(hinge);
       body.appendChild(strongsChips([topic.hinge.strongs],
         { label: topic.hinge.word, orig: topic.hinge.orig },
-        "Study — Topics — " + topic.name, () => showView("topics")));
+        "Topics — " + topic.name, () => showView("topics")));
     }
     /* Engagement v332: Read with someone at the
        top of the topic; prompts beneath the verses. */
@@ -28798,7 +29107,8 @@ function foundationsRefLabel(ref) {
 }
 function foundationsReturn(ws, qn) {
   return {
-    label: "Study — worksheet " + ws.n + ", question " + qn,
+    label: "Personal Foundations — worksheet " + ws.n +
+      ", question " + qn,
     action: () => showView("foundations")
   };
 }
@@ -28858,9 +29168,11 @@ function appendFoundationsText(parent, text, ctx) {
     chip.addEventListener("click", () => {
       jumpToRef([idx, ch, v], {
         endV,
-        returnLabel: ctx.returnLabel || "Study — Foundations",
+        returnLabel: ctx.returnLabel ||
+          "Personal Foundations",
         returnAction: withScrollRestore(ctx.returnAction ||
-          (() => showView("foundations")))
+          (() => showView("foundations"))),
+        originKey: "personal-foundations"
       });
     });
     parent.appendChild(chip);
@@ -28964,14 +29276,14 @@ function renderFoundationsDetail() {
   const point = document.createElement("p");
   point.className = "f-point";
   appendFoundationsText(point, ws.point, {
-    returnLabel: "Study — worksheet " + ws.n,
+    returnLabel: "Personal Foundations — worksheet " + ws.n,
     returnAction: () => showView("foundations")
   });
   card.append(h, point);
   ws.intro.forEach(text => {
     const p = document.createElement("p");
     appendFoundationsText(p, text, {
-      returnLabel: "Study — worksheet " + ws.n,
+      returnLabel: "Personal Foundations — worksheet " + ws.n,
       returnAction: () => showView("foundations")
     });
     card.appendChild(p);
@@ -28991,7 +29303,7 @@ function renderFoundationsDetail() {
   ws.dig.forEach(text => {
     const p = document.createElement("p");
     appendFoundationsText(p, text, {
-      returnLabel: "Study — worksheet " + ws.n + ", dig deeper",
+      returnLabel: "Personal Foundations — worksheet " + ws.n + ", dig deeper",
       returnAction: () => showView("foundations")
     });
     card.appendChild(p);
@@ -29007,7 +29319,7 @@ function renderFoundationsDetail() {
     const p = document.createElement("p");
     p.className = "f-closing";
     appendFoundationsText(p, text, {
-      returnLabel: "Study — worksheet " + ws.n,
+      returnLabel: "Personal Foundations — worksheet " + ws.n,
       returnAction: () => showView("foundations")
     });
     card.appendChild(p);
@@ -29102,7 +29414,8 @@ function renderFoundationsQuestion(ws, q, i) {
       jumpToRef([refIdx, q.ref.ch, q.ref.v], {
         endV: q.ref.endV || q.ref.v,
         returnLabel: ret.label,
-        returnAction: withScrollRestore(ret.action)
+        returnAction: withScrollRestore(ret.action),
+        originKey: "personal-foundations"
       });
     });
     refLine.append(strong, read);
@@ -29255,7 +29568,7 @@ function renderFoundationsReflect(ws, text, i) {
   div.className = "f-reflect";
   const p = document.createElement("p");
   appendFoundationsText(p, text, {
-    returnLabel: "Study — worksheet " + ws.n + ", reflect",
+    returnLabel: "Personal Foundations — worksheet " + ws.n + ", reflect",
     returnAction: () => showView("foundations")
   });
   const area = document.createElement("textarea");
@@ -30456,7 +30769,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v345";
+const OFFLINE_CACHE = "radar-reference-completion-v346";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
@@ -32211,6 +32524,15 @@ document.addEventListener("keydown", e => {
     if (!$("view-howto").classList.contains("hidden") &&
         helpReturnActive) {
       els.returnBtn.click();
+      return;
+    }
+    /* Flow continuity v346: Esc on a universal
+       round-trip pill returns to the origin
+       tool; while typing it only dismisses the
+       pill, so writing is never yanked away. */
+    if (returnIsUniversal && returnAction) {
+      if (typing) clearReturn();
+      else els.returnBtn.click();
       return;
     }
     /* Shared arrival v331: Escape dismisses the

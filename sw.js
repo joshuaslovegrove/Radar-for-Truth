@@ -1,3 +1,4 @@
+/* v346 flow continuity: next-chapter pre-fetch, tab scroll recall, universal return pill. */
 /* v345 study habits: Observe/Understand/Apply, repeated-word chip, Berean habits. */
 /* v344 garden pill + popup: filters and stage pills inside the Garden popup. */
 /* v343 journal pill rows wrap: Add, starters, and filter chips stand in full; Save wording matches the pill. */
@@ -782,7 +783,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v345";
+const CACHE = "radar-reference-completion-v346";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
