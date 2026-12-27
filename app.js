@@ -1,3 +1,4 @@
+/* Copilot audit v383 (Joshua Dec 26 2026 9:54 PM): Listen trust contract named plainly — editorial headings are announced as headings aloud, hard names carry spoken-only pronunciation aids, and copy no longer claims Listen is the exact same words as the printed BSB. Settings, picker, and seed popups push their own history entry, so device Back closes the surface on a fresh visit instead of leaving the app; manual close marks the entry closed so the next Back truly leaves. First-chapter coach Listen removed (one Listen beside the chapter title). Kid meaning label names Radar's plain words. Trail prefetch link removed, so no unclicked request stands outside the privacy copy. Tokenizer reads curly apostrophes like the reader; dead TOKEN_RE removed. BSB untouched. Cache v383. */
 /* Guide below answers v382 (Meta fresh audit, Joshua Dec 26 2026 9:27 PM): Word Walks, Adventure Bible Trail, and Open Settings move below Find an answer in Guide, so a reader who came for help is helped before a road out of Radar. Static shell carries Matthew 6 heading and exact BSB 6:33 in the verses box, replaced on boot, so crawlers and no-JS loads meet Scripture before Guide. Short claims already qualified in meta/manifest/README; repo description is a GitHub Settings field outside the repo. BSB untouched. Cache v382. */
 /* Quiet Listen v381 (Meta audit, Joshua Dec 26 2026 9:16 PM): the chapter-title Listen stands quiet outline at rest, same weight as Prev and Next — reading is the primary, listening is another way to do the same thing. Gold fill appears only while audio is actually playing (aria-pressed true), naming a live state; paused, done, and idle rest quiet. Label and position unchanged; finished/note bar unchanged. BSB untouched. Cache v381. */
 /* One Listen v380 (Joshua Dec 26 2026 9:09 PM screenshot): Listen removed from between Prev and Next — the chapter row is Prev · Next only, and the one Listen pill stands beside the chapter title, beside the title (quiet at rest since v381). The finished/note bar stands under the heading only when listening finished or a note needs saying; idle and playing it rests. BSB untouched. Cache v380. */
@@ -3149,16 +3150,15 @@ const CONTEXTS_EXPANDED = window.RADAR_CONTEXTS_EXPANDED || {};
 window.RADAR_BOOKS = window.RADAR_BOOKS || {};
 
 const STOP = new Set(("the and of to in he she it was were is are be been being a an for with that this these those i you we they his her their my your our him them me us who whom which what when where there here then than so as at by on from into out up down over under after before between through against about upon among within without toward towards unto not no nor but or if because while until since though yet also very much many more most other another same such only own again further once all any both each few some can will would shall should may might must do does did done have has had having s am could why its o").split(" "));
-const TOKEN_RE = /[A-Za-z]+(?:'[A-Za-z]+)?/g;
-const base = t => t.toLowerCase().replace(/'s$/, "").replace(/'$/, "");
-const bareForm = t => t.replace(/'s$/, "").replace(/'$/, "");
+const base = t => t.toLowerCase().replace(/['\u2019]s$/, "").replace(/['\u2019]$/, "");
+const bareForm = t => t.replace(/['\u2019]s$/, "").replace(/['\u2019]$/, "");
 /* Standalone-word rule (v13): tokens inside a hyphenated compound
    are not mentions of the word — "law" in "daughter-in-law" does
    not count. Compound parts stay tappable in the reader; search,
    first mentions, and counts use standalone tokens only. */
 function standaloneTokens(text) {
   const out = [];
-  const re = /[A-Za-z]+(?:'[A-Za-z]+)?/g;
+  const re = /[A-Za-z]+(?:['\u2019][A-Za-z]+)?/g;
   let m;
   while ((m = re.exec(text)) !== null) {
     if (text[m.index - 1] === "-" || text[m.index + m[0].length] === "-") continue;
@@ -5022,15 +5022,6 @@ function setupFirstChapter() {
     "firstChapterRead");
   if (readChoice) readChoice.addEventListener("click",
     skipFirstChapter);
-  const listenChoice = document.getElementById(
-    "firstChapterListen");
-  if (listenChoice) listenChoice.addEventListener(
-    "click", () => {
-      skipFirstChapter();
-      const toggle = document.getElementById(
-        "listenToggle");
-      if (toggle) toggle.click();
-    });
   const tapChoice = document.getElementById(
     "firstChapterTapWord");
   if (tapChoice) tapChoice.addEventListener("click",
@@ -6060,12 +6051,81 @@ $("fontUp").addEventListener("click", () => { fontScale += 0.1; applyFont(); });
 $("fontDown").addEventListener("click", () => { fontScale -= 0.1; applyFont(); });
 
 
+
+/* Surface history v383 (Copilot audit): Settings,
+   picker, and seed popups push their own history
+   entry when they open, so device Back closes the
+   surface first even on a fresh/direct visit,
+   instead of leaving the app. Manual close marks
+   the entry closed; the popstate handler skips
+   closed entries so the next Back truly leaves,
+   and a chosen chapter still backs to the place
+   before the picker. */
+let surfaceHistorySeq = 0;
+const surfaceHistoryOpen = new Map();
+const surfaceHistoryClosed = new Set();
+let surfaceHistoryStay = false;
+let settingsSurfaceId = 0;
+let pickerSurfaceId = 0;
+let seedSurfaceIds = [];
+function pushSurfaceHistory(name) {
+  if (location.protocol.indexOf("http") !== 0) return 0;
+  const id = ++surfaceHistorySeq;
+  try {
+    const under = Object.assign({}, history.state,
+      { radarUnderSurface: id });
+    history.replaceState(under, "", location.href);
+    history.pushState(
+      { radarLayer: name, radarSurface: id }, "",
+      location.href);
+  } catch (e) { return 0; }
+  surfaceHistoryOpen.set(id, name);
+  return id;
+}
+function markSurfaceClosed(id, fromBack) {
+  if (!id || !surfaceHistoryOpen.has(id)) return;
+  surfaceHistoryOpen.delete(id);
+  surfaceHistoryClosed.add(id);
+  if (fromBack) return;
+  try {
+    if (history.state &&
+        history.state.radarSurface === id) {
+      history.replaceState(
+        Object.assign({}, history.state,
+          { radarLayerClosed: id }), "", location.href);
+    }
+  } catch (e) { /* history unavailable */ }
+}
+function closeSurfaceByName(name) {
+  if (name === "settings") {
+    const id = settingsSurfaceId;
+    settingsSurfaceId = 0;
+    markSurfaceClosed(id, true);
+    setAaOpen(false, true);
+    if (els.aaBtn.focus) els.aaBtn.focus();
+  } else if (name === "picker") {
+    const id = pickerSurfaceId;
+    pickerSurfaceId = 0;
+    markSurfaceClosed(id, true);
+    closePicker(undefined, true);
+  } else if (name === "seed") {
+    closeSeedPopup(undefined, true);
+  }
+}
 /* Minimal reader v38: Aa settings popover. All four
    reading controls live here; settings apply live behind
    it. Closes on ✕, outside tap, Escape, or a tab change.
    The header never auto-hides while it is open. */
-function setAaOpen(open) {
+function setAaOpen(open, fromBack) {
   if (open && trailFocus) open = false;
+  const wasOpen =
+    !els.aaPopover.classList.contains("hidden");
+  if (open && !wasOpen) {
+    settingsSurfaceId = pushSurfaceHistory("settings");
+  } else if (!open && wasOpen && !fromBack) {
+    markSurfaceClosed(settingsSurfaceId);
+    settingsSurfaceId = 0;
+  }
   if (open && typeof paintSettingsSeeds === "function") {
     paintSettingsSeeds();
   }
@@ -8643,8 +8703,13 @@ function paintSeedPopupHead() {
 }
 function openSeedPopup(head, body, label, onClose, opts) {
   opts = opts || {};
+  let reusedSurfaceIds = null;
   if (seedPopupState && !opts.nested) {
-    closeAllSeedPopups(false);
+    /* Replacing one popup with another reuses its
+       history entry (v383) — no dead entry between. */
+    reusedSurfaceIds = seedSurfaceIds.slice();
+    closeAllSeedPopups(false, true);
+    seedSurfaceIds = reusedSurfaceIds;
   }
   if (opts.nested && seedPopupStack.length >= 2) {
     return false; /* one nested level, never a maze */
@@ -8670,6 +8735,9 @@ function openSeedPopup(head, body, label, onClose, opts) {
   };
   seedPopupStack.push(st);
   seedPopupState = st;
+  if (!reusedSurfaceIds) {
+    seedSurfaceIds.push(pushSurfaceHistory("seed"));
+  }
   body.classList.remove("hidden");
   slot.appendChild(body);
   slot.scrollTop = 0;
@@ -8689,9 +8757,12 @@ function openSeedPopup(head, body, label, onClose, opts) {
   }
   return true;
 }
-function closeSeedPopup(refocus) {
+function closeSeedPopup(refocus, fromBack) {
   if (!seedPopupState) return;
   const st = seedPopupStack.pop();
+  if (fromBack !== "keep") {
+    markSurfaceClosed(seedSurfaceIds.pop(), !!fromBack);
+  }
   seedPopupState = seedPopupStack.length
     ? seedPopupStack[seedPopupStack.length - 1] : null;
   const overlay = document.getElementById("seedPopup");
@@ -8723,8 +8794,10 @@ function closeSeedPopup(refocus) {
     catch (e) { st.head.focus(); }
   }
 }
-function closeAllSeedPopups(refocus) {
-  while (seedPopupState) closeSeedPopup(false);
+function closeAllSeedPopups(refocus, keepHistory) {
+  while (seedPopupState) {
+    closeSeedPopup(false, keepHistory ? "keep" : undefined);
+  }
   if (refocus && refocus.focus && document.contains(refocus)) {
     try { refocus.focus({ preventScroll: true }); }
     catch (e) { refocus.focus(); }
@@ -9451,9 +9524,13 @@ function updatePickerLabels() {
 }
 let pickerReturnScroll = 0;
 let pickerWasOpen = false;
-function closePicker(restorePlace) {
+function closePicker(restorePlace, fromBack) {
   const wasOpen = pickerWasOpen ||
     !els.pickerPanel.classList.contains("hidden");
+  if (wasOpen && !fromBack) {
+    markSurfaceClosed(pickerSurfaceId);
+    pickerSurfaceId = 0;
+  }
   pickerWasOpen = false;
   els.pickerPanel.classList.add("hidden");
   document.body.classList.remove("picker-open");
@@ -9483,6 +9560,7 @@ function openPicker(keepScroll) {
   if (wasHidden) {
     pickerReturnScroll = window.scrollY || 0;
     pickerWasOpen = true;
+    pickerSurfaceId = pushSurfaceHistory("picker");
   }
   document.body.classList.remove("tabs-hidden"); /* v50 */
   document.body.classList.add("picker-open");
@@ -12602,8 +12680,9 @@ function speakListenVerse(v) {
     } catch (e) { failListen(); }
   };
   /* Headings and chapter announcements queue ahead of
-     the verse, gently and once per arrival — context,
-     labeled editorial in the reader, never Scripture. */
+     the verse, gently and once per arrival. Headings
+     are announced as headings aloud (v383) so editorial
+     context never sounds like Scripture. */
   const context = [];
   if (listen.announceChapter) {
     context.push(BOOKMETA[listen.book].name + " " +
@@ -12614,7 +12693,7 @@ function speakListenVerse(v) {
   if (shape.headings[v] && listen.headingKey !== headingKey &&
       !listen.repeatVerse) {
     listen.headingKey = headingKey;
-    shape.headings[v].forEach(h => context.push(h + "."));
+    shape.headings[v].forEach(h => context.push("Heading: " + h + "."));
   }
   if (!context.length) { speakVerse(); return; }
   let ci = 0;
@@ -22100,7 +22179,7 @@ function appendMeaningBlock(parent, opts) {
      short sentence; the full Plain sense stays Light's
      and Heavy's. Nothing is reworded — the first
      sentence stands as written. */
-  label.textContent = opts.kid ? "What it means" : "Plain sense \u2014 Radar\u2019s plain words";
+  label.textContent = opts.kid ? "What it means \u2014 Radar\u2019s plain words" : "Plain sense \u2014 Radar\u2019s plain words";
   /* Seed explainers v102: ? beside the meaning label */
   const labelRow = document.createElement("div");
   labelRow.className = "plain-label-row";
@@ -31182,7 +31261,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v382";
+const OFFLINE_CACHE = "radar-reference-completion-v383";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
@@ -32263,7 +32342,7 @@ function applyDeepLinkBoot() {
   }
   return link.strongs;
 }
-window.addEventListener("popstate", () => {
+window.addEventListener("popstate", event => {
   /* Layered back v227: our own history consumption
      (manual panel dismissal) lands here once and
      changes nothing else. */
@@ -32271,6 +32350,72 @@ window.addEventListener("popstate", () => {
     suppressPopstate -= 1;
     deepLinkLastPlace = bookIdx + "." + chapter + "." +
       anchorVerse + "." + currentDiveStrongs();
+    return;
+  }
+  /* Surface history v383: entries pushed by
+     Settings / picker / seed popups close their
+     surface on Back; entries already closed by
+     hand are skipped so the next Back truly
+     leaves, while a chosen chapter still backs
+     to the place before the picker. */
+  const surfState = (event && event.state) || {};
+  const skipClosedEntry = () => {
+    surfaceHistoryStay = true;
+    try { history.back(); } catch (e) {
+      surfaceHistoryStay = false;
+    }
+  };
+  if (surfState.radarLayerClosed &&
+      surfaceHistoryClosed.has(surfState.radarLayerClosed)) {
+    skipClosedEntry();
+    return;
+  }
+  if (surfState.radarSurface &&
+      !surfaceHistoryOpen.has(surfState.radarSurface) &&
+      !surfState.radarUnderSurface) {
+    skipClosedEntry();
+    return;
+  }
+  if (surfState.radarUnderSurface) {
+    const underId = surfState.radarUnderSurface;
+    if (surfaceHistoryOpen.has(underId)) {
+      closeSurfaceByName(surfaceHistoryOpen.get(underId));
+      return;
+    }
+    if (surfaceHistoryClosed.has(underId) &&
+        !surfaceHistoryStay) {
+      if (surfState.radarSurface &&
+          surfaceHistoryOpen.has(surfState.radarSurface)) {
+        /* Manual nested close, then Back: close the
+           parent surface and land on the place. */
+        closeSurfaceByName(
+          surfaceHistoryOpen.get(surfState.radarSurface));
+        skipClosedEntry();
+        return;
+      }
+      if (!els.panel.classList.contains("hidden")) {
+        closeSheetKeepPlace(null, true);
+        return;
+      }
+      if (!$("view-howto").classList.contains("hidden") &&
+          helpReturnActive) {
+        els.returnBtn.click();
+        try {
+          history.pushState({ radarLayer: "restore" }, "",
+            deepLinkUrl(bookIdx, chapter, anchorVerse,
+              currentDiveStrongs()));
+        } catch (e) {}
+        return;
+      }
+      try { history.back(); } catch (e) {}
+      return;
+    }
+  }
+  surfaceHistoryStay = false;
+  if (surfState.radarSurface &&
+      surfaceHistoryOpen.has(surfState.radarSurface)) {
+    closeSurfaceByName(
+      surfaceHistoryOpen.get(surfState.radarSurface));
     return;
   }
   /* Back closes the topmost surface first and

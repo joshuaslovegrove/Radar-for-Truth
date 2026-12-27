@@ -38,7 +38,6 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="stylesheet" href="styles.css">
-<link rel="prefetch" href="https://joshuaslovegrove.github.io/Adventure-Bible-Trail-/" as="document">
 </head>
 <body>
 <script>/* Smooth switch v247: Trail arrival paints guarded from
@@ -173,7 +172,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         <button id="settingsListenSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Listen</strong><span id="settingsListenStatus">Normal speed</span></button>
         <button id="settingsBackupSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Backup</strong><span id="settingsBackupStatus">Never backed up</span></button>
         <button id="settingsOfflineSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Offline</strong><span id="settingsOfflineStatus">Offline: checking…</span></button>
-        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v382 · licenses</span></button>
+        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v383 · licenses</span></button>
         <button id="howtoBtn" class="settings-seed-pill settings-guide-seed" type="button"
           data-guide-context="settings" aria-haspopup="dialog"
           aria-expanded="false" aria-controls="seedPopup"
@@ -306,7 +305,7 @@ What happened, or what I wish for:</textarea>
       </div>
       <div id="settingsSourcesBody" class="settings-popup-body hidden">
         <p class="study-popup-intro">Where every word and source comes from.</p>
-        <p class="aa-version">Radar for Truth — v382</p>
+        <p class="aa-version">Radar for Truth — v383</p>
         <div class="study-popup-choices">
           <button id="bsbCountsChoice" class="study-popup-choice"
             type="button" aria-haspopup="dialog"
@@ -1556,9 +1555,14 @@ What happened, or what I wish for:</textarea>
           whole Bible away — copy, print, share, and work
           offline with no paywall and no permission wall.</p>
         <p class="note" data-bulletized="1">• <strong>One exact text.</strong>
-          The same BSB words stand in Read, Search, Listen,
+          The same BSB words stand in Read, Search,
           Topics, and share cards, checked verse by verse —
-          what you read is what you quote.</p>
+          what you read is what you quote. Listen reads
+          those words aloud with two named aids: editorial
+          headings are announced as headings, and hard
+          names carry a spoken-only pronunciation spelling
+          the voice can say. The printed text never
+          changes.</p>
         <p class="note" data-bulletized="1">• <strong>Roots beside it.</strong>
           A translation is a doorway, not the house. Tap a
           word and Radar shows the Hebrew or Greek behind
@@ -1673,10 +1677,15 @@ What happened, or what I wish for:</textarea>
       <details class="faq-details">
         <summary>The Listen voice sounds odd — or is missing</summary>
         <p class="note">Listen uses your device's own voice, so
-          quality and name pronunciation vary by phone. Slower /
-          Normal / Faster sit beside the controls. If your
-          browser has no voice, the Listen button hides rather
-          than fail.</p>
+          quality and name pronunciation vary by phone. Two
+          aids ride along, named plainly: editorial section
+          headings are announced as headings before the
+          verse, so they never sound like Scripture, and a
+          short list of hard names is handed to the voice in
+          a sound-alike spelling. The words on the page stay
+          exact BSB. Slower / Normal / Faster sit beside the
+          controls. If your browser has no voice, the Listen
+          button hides rather than fail.</p>
       </details>
       </details>
       </div>
@@ -2124,7 +2133,6 @@ What happened, or what I wish for:</textarea>
   <p id="firstChapterText"></p>
   <div id="firstChapterChoices" class="first-chapter-choices hidden" role="group" aria-label="Start here">
     <button id="firstChapterRead" class="btn" type="button">Read the chapter</button>
-    <button id="firstChapterListen" class="btn" type="button">▶ Listen</button>
     <button id="firstChapterTapWord" class="btn primary" type="button">Tap a word</button>
   </div>
   <div class="walk-coach-actions">

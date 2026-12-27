@@ -1,4 +1,4 @@
-/* v382 Guide below answers: Trail/Walks/Settings below Find an answer; shell Scripture first. */
+/* v383 Copilot audit: Listen headings announced, surface Back entries, one coach Listen cut, Kid label named, Trail prefetch removed, curly tokenizer. */
 /* v381 Quiet Listen: title Listen quiet outline at rest, gold only while playing. */
 /* v380 One Listen: no Listen between Prev and Next; title Listen is the filled primary, finished/note bar under heading only. */
 /* v379 Meta shell: no About block in static shell, meta, or manifest; one legend line. */
@@ -808,7 +808,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v382";
+const CACHE = "radar-reference-completion-v383";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest

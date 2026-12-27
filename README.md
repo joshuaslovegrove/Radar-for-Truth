@@ -52,8 +52,12 @@ study habit Radar is built for: check it in the text.
   can give the whole Bible away — copy, print, share,
   and work offline with no paywall.
 - One exact text: the same BSB words in Read, Search,
-  Listen, Topics, and share cards, checked verse by
-  verse — what you read is what you quote.
+  Topics, and share cards, checked verse by verse —
+  what you read is what you quote. Listen reads those
+  words aloud with two named aids: editorial headings
+  are announced as headings, and hard names carry a
+  spoken-only pronunciation spelling for the voice.
+  The printed text never changes.
 - Roots beside it: a translation is a doorway, not
   the house. Tap a word for the Hebrew or Greek
   behind it, source and year labeled.
@@ -7122,6 +7126,45 @@ via OpenBible.info are CC BY 4.0. Full list in
     BSB untouched.
     Download All unchanged, 217 files, about
     92 MB. Cache v382.
+
+225eq. Copilot audit v383
+    - Listen trust: editorial
+      headings announced as
+      headings aloud; hard
+      names carry spoken-only
+      pronunciation aids,
+      named in Guide and
+      here; copy no longer
+      claims Listen is the
+      exact same words as
+      the printed BSB.
+    - Back: Settings, picker,
+      and seed popups push
+      their own history
+      entry, so device Back
+      closes the surface on
+      a fresh visit instead
+      of leaving the app;
+      manual close marks the
+      entry closed so the
+      next Back truly leaves.
+    - One Listen: first-
+      chapter coach Listen
+      removed; the chapter-
+      title Listen stands.
+    - Kid meaning label names
+      Radar's plain words.
+    - Trail prefetch link
+      removed; no unclicked
+      request outside the
+      privacy copy.
+    - Tokenizer reads curly
+      apostrophes like the
+      reader; dead TOKEN_RE
+      removed.
+    BSB untouched.
+    Download All unchanged, 217 files, about
+    92 MB. Cache v383.
 
 ## Design hierarchy (for builders)
 
