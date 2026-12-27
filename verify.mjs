@@ -1277,7 +1277,7 @@ check("v302 Gesenius edition labels (corrected, carried)",
   idxHtml.includes("one 1857 text through two labeled") &&
   idxHtml.includes("343 of those 907") &&
   idxHtml.includes("940 of the 7,606") &&
-  idxHtml.includes("Radar for Truth — v429") &&
+  idxHtml.includes("Radar for Truth — v430") &&
   attribution.includes("5,252 short") &&
   attribution.includes("one 1857 text through two labeled") &&
   attribution.includes("gesenius-tregelles-1857") &&
@@ -3519,7 +3519,7 @@ check("v390 atomic commit",
 
 check("v391 fence older tabs",
   appJs.includes("Fence older tabs v391") &&
-  appJs.includes("const RADAR_BUILD = 429") &&
+  appJs.includes("const RADAR_BUILD = 430") &&
   appJs.includes("function buildFenceDecision(ownBuild, seenBuild)") &&
   appJs.includes("function unfencedTabDecision(ownBuild, presenceBuild)") &&
   appJs.includes('new BroadcastChannel("radar-build")') &&
