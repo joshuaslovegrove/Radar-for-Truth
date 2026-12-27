@@ -6080,3 +6080,28 @@ via OpenBible.info are CC BY 4.0. Full list in
       the ◐ mark and the About pill.
     Download All unchanged, 217 files, about
     92 MB. Cache v347.
+
+225dh. Quieter deep-dive header v348
+    (Dec 26, 2026; Joshua 7:30 PM).
+    Points:
+    - Inside a word dive, one
+      consistent quiet header:
+      Saved path, back, depth, and
+      close stand as plain words,
+      not filled pills.
+    - Scroll deep and the header
+      simplifies — pinned verse
+      rests at its reference line,
+      Saved path rests; back, depth,
+      and close stand. Scroll back
+      up, or to the top, and the
+      whole header returns.
+    - Walks and an open Saved path
+      rest the collapse; Easy
+      reading keeps the verse text.
+    - Bottom tabs and the top
+      Guide / place / Settings row
+      stand unchanged outside the
+      dive.
+    Download All unchanged, 217 files, about
+    92 MB. Cache v348.

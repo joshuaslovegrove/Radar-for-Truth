@@ -1,3 +1,4 @@
+/* Quieter deep-dive header v348 (Joshua Dec 26, 2026 7:30 PM): one consistent quiet header inside a word dive — Saved path, back, depth, and close stand as plain words, not filled pills; scrolling deep collapses the pinned verse to its reference line and rests Saved path, scrolling back up (or to the top) brings the whole header back. Walks and an open Saved path rest the collapse; Easy reading keeps the verse text. Bottom tabs and the top Guide/place/Settings row stay as they are outside the dive. BSB untouched. Cache v348. */
 /* About this view + quiet labels v347 (Joshua Dec 26, 2026 7:28 PM): secondary explanations collapse behind one ⓘ About this view pill per main view (Read, Search, Study, Journal) opening points in place via the Learn more popup road, Close returns exact, Trail-focus rests it; Scripture-vs-editorial distinction lines stay at point of use but speak softer — smaller text with a subtle ◐ mark, full label words kept, Kid retelling label and trust bar keep full size. BSB untouched. Cache v347. */
 /* Flow continuity v346 (Joshua Dec 26, 2026 7:10 PM Gemini audit spec): silent next-chapter pre-fetch 2s after a chapter renders (small book/structure files only when uncached; large traced/morphology shards only when already kept on the device; data-saver, slow connection, offline, and Trail-focus rest it; stale work cancelled); exact Read scroll and top verse recalled across bottom-tab switches; universal round-trip return pill (Return to 3-Minute Quiet Read / Reading Plans / Topics / Personal Foundations / Follow the Doctrine) into Read or Journal, one pill, dismissible, Esc returns (dismisses while typing), exact origin scroll restored, Quiet Read popup reopened at its scroll. BSB untouched. Cache v346. */
 /* Study habits v345 (Joshua Dec 26, 2026 7:08 PM Gemini audit spec): Quiet Read steps framed Observe / Understand / Apply; Repeated-in-this-chapter chip beneath the pinned verse (exact English form or same traced Strong's lemma, tap returns with matches softly highlighted, dismiss tap/Esc); Guide How to study \u00b7 4 Berean habits row with Try 3-Minute Quiet Read road. No streaks, scores, or timers. BSB untouched. Cache v345. */
@@ -13983,8 +13984,34 @@ function paintFlowFromScroll() {
   if (!els.panelBody) return;
   const topBtn = $("panelTopBtn");
   let ticking = false;
+  /* Quieter header v348: deep in a dive the header
+     simplifies — pinned verse to its reference line,
+     Saved path rests; back, depth, and close stand.
+     Scroll back up, or to the top, and it all returns.
+     Walks keep exact steps; an open Saved path and a
+     focused header control rest the collapse. */
+  let lastPanelY = 0;
+  const paintPanelDeep = () => {
+    const y = els.panelBody.scrollTop;
+    const dy = y - lastPanelY;
+    if (Math.abs(dy) > 4) lastPanelY = y;
+    const focusInHeader = document.activeElement &&
+      els.panel.contains(document.activeElement) &&
+      (document.activeElement.id === "panelTrailBtn" ||
+       document.activeElement.classList.contains(
+         "panel-verse-toggle"));
+    if (walk || trailListOpen || focusInHeader ||
+        els.panel.classList.contains("hidden")) {
+      els.panel.classList.remove("panel-deep");
+    } else if (y < 120 || dy < -40) {
+      els.panel.classList.remove("panel-deep");
+    } else if (y > 240 && dy > 24) {
+      els.panel.classList.add("panel-deep");
+    }
+  };
   const paint = () => {
     ticking = false;
+    paintPanelDeep();
     paintFlowFromScroll();
     if (topBtn) {
       const show = !walk &&
@@ -17606,7 +17633,7 @@ function showPanel() {
     clearTimeout(panelReturnTimer); panelReturnTimer = null;
   }
   const panelWasHidden = els.panel.classList.contains("hidden");
-  els.panel.classList.remove("hidden");
+  els.panel.classList.remove("hidden", "panel-deep");
   els.panelBackdrop.classList.remove("hidden");
   document.body.classList.add("sheet-open");
   renderPanel();
@@ -17697,7 +17724,8 @@ function finishSheetClose() {
   sheetExitTimer = null;
   els.panel.classList.add("hidden");
   els.panelBackdrop.classList.add("hidden");
-  els.panel.classList.remove("sheet-closing", "panel-dragging");
+  els.panel.classList.remove("sheet-closing", "panel-dragging",
+    "panel-deep");
   els.panelBackdrop.classList.remove("sheet-closing", "panel-dragging");
   els.panel.style.transform = "";
   els.panel.style.opacity = "";
@@ -30770,7 +30798,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v347";
+const OFFLINE_CACHE = "radar-reference-completion-v348";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

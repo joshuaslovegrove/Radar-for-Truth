@@ -6024,3 +6024,47 @@ html[data-easy="on"] .quiet-read-entry-note,
 html[data-easy="on"] .legend,
 html[data-easy="on"] .study-subtitle{font-size:.88em}
 @media print{.about-view-fold{display:none !important}}
+
+/* Quieter deep-dive header v348 (Joshua Dec 26,
+   2026 7:30 PM): the dive header stands as plain
+   words, not filled pills — one consistent quiet
+   row. Deep in the dive (.panel-deep, set in
+   app.js on a deliberate scroll down) the pinned
+   verse rests at its reference line and Saved
+   path rests; back, depth, and close stand.
+   Scroll back up and everything returns. Easy
+   reading keeps the verse text standing. Targets
+   stay 48px and up. */
+.panel-topbar .panel-top-btn{
+  background:transparent; border-color:transparent;
+  color:var(--muted); font-weight:normal;
+}
+.panel-topbar .panel-trail-btn{
+  border-color:transparent; text-decoration:underline;
+  text-underline-offset:5px; font-size:.92em;
+}
+.panel-topbar .panel-trail-btn[aria-expanded="true"]{
+  border-color:var(--accent); color:var(--text);
+  font-weight:bold;
+}
+.panel-topbar .panel-back-btn{color:var(--text)}
+.panel-topbar .panel-close-btn{
+  color:var(--text); font-size:1.1em;
+}
+.panel-topbar .panel-depth-pill{
+  background:transparent; color:var(--muted);
+  border:1px solid var(--control-border);
+}
+.panel.panel-deep .panel-drag{display:none}
+.panel.panel-deep .panel-trail-btn{display:none}
+.panel.panel-deep .panel-verse{
+  padding:4px 12px; margin-bottom:4px;
+}
+.panel.panel-deep .panel-verse-text,
+.panel.panel-deep .guided-context,
+.panel.panel-deep .panel-verse-repeat,
+.panel.panel-deep .panel-verse-toggle{display:none}
+html[data-easy="on"] .panel.panel-deep .panel-verse-text{
+  display:block;
+}
+@media print{.panel-topbar{display:none !important}}
