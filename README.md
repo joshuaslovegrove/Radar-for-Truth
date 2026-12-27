@@ -7864,6 +7864,70 @@ via OpenBible.info are CC BY 4.0. Full list in
     Download All unchanged, 217 files, about
     92 MB. Cache v401.
 
+225fj. Reclaim abandoned claims v402
+    - A tab that crashed after
+      publishing its claiming
+      import window but before
+      marking itself running left
+      an unended record behind:
+      every later import timed
+      out in arbitration, and
+      no-Web-Locks Export kept
+      waiting on a window that
+      would never end (Copilot
+      audit).
+    - A claiming record whose
+      heartbeat is over thirty
+      seconds old is now
+      reclaimed through a
+      separate notice keyed to
+      that exact claim.
+      Arbitration, Export, and
+      ordinary saves stop
+      waiting on it, and a save
+      that waited beside it
+      restores on reload.
+    - The notice never
+      overwrites the claimant's
+      own record. A claimant
+      that resumes and refreshes
+      its heartbeat past the
+      notice, or marks itself
+      running, is live again and
+      waits behind any import
+      already running.
+    - A fresh claim still holds
+      its place. A running
+      window, and a pre-v401
+      window with no phase, is
+      never reclaimed, however
+      late its heartbeat is.
+    - Honest limit: a tab older
+      than v402 does not reclaim
+      abandoned claims and can
+      still wait on one; reload
+      it. Clearing site data can
+      still erase recovery;
+      exported .json remains the
+      only guaranteed copy.
+    - Test cases: crash before
+      the running phase followed
+      by a successful import and
+      export, export beside a
+      stale claim, fresh claim
+      blocks until it ends, stale
+      running and no-phase
+      windows never reclaimed,
+      resumed claimant live
+      again, waiting save
+      restores past an abandoned
+      claim, in
+      scripts/test-recovery-conflict.mjs
+      (193 cases).
+    BSB untouched.
+    Download All unchanged, 217 files, about
+    92 MB. Cache v402.
+
 ## Design hierarchy (for builders)
 
 Moved out of the reader Guide in v377; readers

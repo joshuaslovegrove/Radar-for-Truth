@@ -1,3 +1,4 @@
+/* Reclaim abandoned claims v402 (Copilot, Joshua Dec 26 2026 11:20 PM): a tab that crashed after publishing its claiming import window but before marking itself running left an unended record that blocked every later import until arbitration timed out, and kept no-Web-Locks Export waiting on a window that would never end. A claiming record whose heartbeat is over thirty seconds old is now reclaimed through a separate notice keyed to that claim, so arbitration, Export, and ordinary saves stop waiting on it; the notice never overwrites the claimant's own record, so a claimant that resumes and refreshes its heartbeat, or marks itself running, is live again and waits behind any import already running. A running or pre-v401 no-phase window is never reclaimed, however late its heartbeat (v398). BSB untouched. Cache v402. */
 /* Import arbitration v401 (Copilot, Joshua Dec 26 2026 11:16 PM): without Web Locks the recovery lock is only a same-tab queue, so two tabs could publish import windows and import concurrently, writes and rollbacks interleaving. The window record now carries a phase — claiming until a tab wins arbitration, then running. On the fallback road a tab runs only when no other tab is running and no earlier claimant stands (startedAt, then id), rechecks after marking itself running, and backs off to claiming if another tab marked running in the gap; a pre-v401 window with no phase blocks like a running import. If the other import never finishes, this one stops before touching data with a plain wait-and-retry message, backup stays chosen. Honest limit: a tab older than v401 does not arbitrate and can still start inside this tab's import; the v391 fence stops its normal saves and warns in the newer tab. BSB untouched. Cache v401. */
 /* Import window record v400 (Copilot, Joshua Dec 26 2026 11:12 PM): writeWindow swallowed localStorage failures and the import proceeded regardless, so if storage refused the import-window start record other tabs could not see the import — saves could land inside it and Export could miss it. The start record is now verified by read-back before any data is touched; if it was not stored, the import stops whole with a plain message, nothing touched, and the backup stays chosen so the reader can free space and try again. Heartbeat and end writes still ride the standing unended record, so a late or refused heartbeat never hides a running import (v398). BSB untouched. Cache v400. */
 /* No-lock export import window v399 (Copilot, Joshua Dec 26 2026 11:09 PM): on the announcement road (no Web Locks) Export retried on recovery-write markers, but an in-flight marker goes stale after thirty seconds while an import heartbeat updates a separate window record, so a long import could outlast the marker and Export could snapshot partially replaced data. The fallback now checks for an unended import window in another tab before snapshotting and waits for it to end, rechecks the window signature after the snapshot so an import that started (or started and ended) during it retries, and fails closed with a plain wait-and-retry message if the import does not end by the deadline. Honest limit: a tab older than v397 announces no window, and a window record refused by full storage can still hide an import on this road. BSB untouched. Cache v399. */
@@ -3522,7 +3523,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 401;
+const RADAR_BUILD = 402;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -4093,6 +4094,26 @@ function recoveryWriteMarker() {
    stops its normal saves when a newer build
    stands, and warns in the newer tab. */
 const IMPORT_WINDOW_PREFIX = "radar-import-window:";
+/* Reclaim abandoned claims v402 (Copilot): a
+   claiming import has not touched data yet —
+   runImport starts only after the running
+   phase — so a claim whose heartbeat stopped
+   over thirty seconds ago (six missed beats)
+   is abandoned, not a live import to wait on
+   forever. Reclamation is a separate notice
+   keyed to that exact claim, never an
+   overwrite of the claimant's record: if the
+   claimant resumes and refreshes its
+   heartbeat past the notice, or marks itself
+   running, the notice no longer applies and
+   the claim is live again, waiting behind
+   any import already running. A running
+   window, and a pre-v401 window with no
+   phase, is never reclaimed however late
+   its heartbeat is (Delayed heartbeat v398). */
+const IMPORT_WINDOW_RECLAIMED_PREFIX =
+  "radar-import-window-reclaimed:";
+const IMPORT_CLAIM_ABANDONED_MS = 30000;
 let deferredImportWrites = [];
 let deferredImportTimer = null;
 let deferredImportFlushInFlight = false;
@@ -4118,16 +4139,104 @@ function readImportWindows() {
   } catch (e) { /* treated as no import running */ }
   return out;
 }
+function importClaimAbandoned(w, now) {
+  if (!w || w.endedAt || w.phase !== "claiming") {
+    return false;
+  }
+  const beat = w.heartbeatAt || w.startedAt;
+  return (typeof now === "number" ? now : Date.now()) -
+    beat > IMPORT_CLAIM_ABANDONED_MS;
+}
+function readImportWindowReclaim(w) {
+  try {
+    const notice = JSON.parse(localStorage.getItem(
+      IMPORT_WINDOW_RECLAIMED_PREFIX + w.tab) || "null");
+    if (notice && notice.id === w.id &&
+        typeof notice.heartbeatAt === "number" &&
+        typeof notice.reclaimedAt === "number") {
+      return notice;
+    }
+  } catch (e) { /* unreadable notice ignored */ }
+  return null;
+}
+function importWindowReclaimedAt(w) {
+  /* A notice reclaims only the claim heartbeat
+     it saw. A resumed claimant refreshing its
+     heartbeat past the notice, or marking
+     itself running, is live again. */
+  if (!w || w.endedAt || w.phase !== "claiming") {
+    return null;
+  }
+  const notice = readImportWindowReclaim(w);
+  if (notice &&
+      notice.heartbeatAt >= (w.heartbeatAt || w.startedAt)) {
+    return notice.reclaimedAt;
+  }
+  if (importClaimAbandoned(w)) {
+    return (w.heartbeatAt || w.startedAt) +
+      IMPORT_CLAIM_ABANDONED_MS;
+  }
+  return null;
+}
+function reclaimAbandonedImportClaims() {
+  let reclaimed = 0;
+  readImportWindows().forEach(w => {
+    if (w.tab === writeTabId ||
+        !importClaimAbandoned(w)) {
+      return;
+    }
+    try {
+      /* Re-read before publishing the notice, so
+         a claimant that just refreshed or marked
+         itself running is never reclaimed. The
+         notice stands beside its record, never
+         over it, so even a transition to running
+         in the gap stays live: notices apply to
+         claiming records only. */
+      const current = JSON.parse(localStorage.getItem(
+        IMPORT_WINDOW_PREFIX + w.tab) || "null");
+      if (!current || current.id !== w.id ||
+          current.tab !== w.tab ||
+          !importClaimAbandoned(current)) {
+        return;
+      }
+      const beat = current.heartbeatAt ||
+        current.startedAt;
+      const standing = readImportWindowReclaim(current);
+      if (standing && standing.heartbeatAt >= beat) {
+        reclaimed++;
+        return;
+      }
+      localStorage.setItem(
+        IMPORT_WINDOW_RECLAIMED_PREFIX + w.tab,
+        JSON.stringify({ id: w.id, tab: w.tab,
+          heartbeatAt: beat,
+          reclaimedAt: Date.now(),
+          by: writeTabId }));
+      const stored = readImportWindowReclaim(current);
+      if (stored && stored.heartbeatAt >= beat) {
+        reclaimed++;
+      }
+    } catch (e) { /* stale claim still ignored by age */ }
+  });
+  return reclaimed;
+}
 function importWindowActiveElsewhere() {
-  /* Delayed heartbeat v398: no stale cutoff.
-     An unended window is active however late
-     its heartbeat is; only endedAt proves the
-     import finished. Liveness past a late
-     heartbeat is decided by the lock queue in
-     flushDeferredImportWrites, not by age. */
+  /* Delayed heartbeat v398: no stale cutoff
+     for a running import. An unended running
+     window is active however late its
+     heartbeat is; only endedAt proves it
+     finished. Reclaim abandoned claims v402:
+     the one exception is a claiming record
+     abandoned past thirty seconds — it never
+     touched data, so saves stop waiting on
+     it, and a resumed claimant's snapshot
+     still includes any save that landed. */
+  reclaimAbandonedImportClaims();
   let active = null;
   readImportWindows().forEach(w => {
-    if (w.tab === writeTabId || w.endedAt) return;
+    if (w.tab === writeTabId || w.endedAt ||
+        importWindowReclaimedAt(w)) return;
     if (!active || w.startedAt > active.startedAt) {
       active = w;
     }
@@ -4316,7 +4425,8 @@ function recoveryDelete(key) {
 }
 function safeLocalSet(key, value, quiet) {
   if (!importLockHeld &&
-      key.indexOf(IMPORT_WINDOW_PREFIX) !== 0) {
+      key.indexOf(IMPORT_WINDOW_PREFIX) !== 0 &&
+      key.indexOf(IMPORT_WINDOW_RECLAIMED_PREFIX) !== 0) {
     const window = importWindowActiveElsewhere();
     if (window) {
       return deferWriteDuringImport(key, value,
@@ -4332,7 +4442,8 @@ function safeLocalSetNow(key, value, quiet) {
       key.indexOf(BUILD_TAB_PREFIX) === 0 ||
       key === RECOVERY_GENERATION_KEY ||
       key.indexOf(RECOVERY_INFLIGHT_PREFIX) === 0 ||
-      key.indexOf(IMPORT_WINDOW_PREFIX) === 0) {
+      key.indexOf(IMPORT_WINDOW_PREFIX) === 0 ||
+      key.indexOf(IMPORT_WINDOW_RECLAIMED_PREFIX) === 0) {
     /* Stamp storage itself is never stamped. */
     try { localStorage.setItem(key, value); return true; }
     catch (e) { return false; }
@@ -4403,7 +4514,8 @@ function safeLocalSetNow(key, value, quiet) {
 }
 function safeLocalRemove(key) {
   if (!importLockHeld &&
-      key.indexOf(IMPORT_WINDOW_PREFIX) !== 0) {
+      key.indexOf(IMPORT_WINDOW_PREFIX) !== 0 &&
+      key.indexOf(IMPORT_WINDOW_RECLAIMED_PREFIX) !== 0) {
     const window = importWindowActiveElsewhere();
     if (window) {
       return deferWriteDuringImport(key, "", false,
@@ -4419,7 +4531,8 @@ function safeLocalRemoveNow(key) {
       key.indexOf(BUILD_TAB_PREFIX) === 0 ||
       key === RECOVERY_GENERATION_KEY ||
       key.indexOf(RECOVERY_INFLIGHT_PREFIX) === 0 ||
-      key.indexOf(IMPORT_WINDOW_PREFIX) === 0) {
+      key.indexOf(IMPORT_WINDOW_PREFIX) === 0 ||
+      key.indexOf(IMPORT_WINDOW_RECLAIMED_PREFIX) === 0) {
     try { localStorage.removeItem(key); return true; }
     catch (e) { return false; }
   }
@@ -4492,7 +4605,8 @@ function safeLocalRemoveNow(key) {
    warning rests if nothing else is pending. */
 window.addEventListener("storage", e => {
   if (!e.key) return;
-  if (e.key.indexOf(IMPORT_WINDOW_PREFIX) === 0) {
+  if (e.key.indexOf(IMPORT_WINDOW_PREFIX) === 0 ||
+      e.key.indexOf(IMPORT_WINDOW_RECLAIMED_PREFIX) === 0) {
     scheduleDeferredImportFlush();
     return;
   }
@@ -4703,7 +4817,18 @@ function restoreRecoveryWritesLocked() {
              included. */
           const win = readImportWindows().find(
             w => w.id === row.deferredImportId);
-          if (win && !win.endedAt) {
+          /* Reclaim abandoned claims v402: a
+             claiming window abandoned past
+             thirty seconds never touched data,
+             so the waiting write is not held
+             inside it forever; it restores
+             below, with the reclaim moment as
+             the window's effective end. A
+             running window still holds it,
+             however late its heartbeat. */
+          const reclaimedAt = win
+            ? importWindowReclaimedAt(win) : null;
+          if (win && !win.endedAt && !reclaimedAt) {
             /* Delayed heartbeat v398: the import
                window is still unended, however
                late its heartbeat. Do not restore
@@ -4733,7 +4858,8 @@ function restoreRecoveryWritesLocked() {
             return;
           }
           const standing = readWriteStamp(row.key);
-          const windowEnd = win ? win.endedAt : null;
+          const windowEnd = win
+            ? (win.endedAt || reclaimedAt) : null;
           const superseded = standing &&
             compareWriteStamps(standing, rowStamp) > 0 &&
             (windowEnd === null ||
@@ -4948,11 +5074,26 @@ function recoverySnapshotFallback(makeSnapshot,
   const importWindowsElsewhere = () =>
     readImportWindows().filter(
       w => w.tab !== writeTabId);
-  const importRunningElsewhere = () =>
-    importWindowsElsewhere().some(w => !w.endedAt);
+  /* Reclaim abandoned claims v402: an
+     abandoned claiming record never touched
+     data, so Export stops waiting on it; a
+     running or no-phase window still blocks
+     however late its heartbeat. The signature
+     carries phase and reclaim state, so a
+     claimant resuming and marking itself
+     running during the snapshot retries
+     instead of passing half-done. */
+  const importRunningElsewhere = () => {
+    reclaimAbandonedImportClaims();
+    return importWindowsElsewhere().some(w =>
+      !w.endedAt && !importWindowReclaimedAt(w));
+  };
   const importWindowSignature = () =>
     importWindowsElsewhere().map(w =>
-      w.id + ":" + (w.endedAt || "")).sort().join(",");
+      w.id + ":" + (w.phase || "") + ":" +
+      (w.endedAt || "") + ":" +
+      (importWindowReclaimedAt(w) ? "reclaimed" : ""))
+      .sort().join(",");
   const attempt = tries => {
     if (importRunningElsewhere()) {
       if (Date.now() >= deadline) {
@@ -5164,11 +5305,25 @@ function serializeBackupImport(runImport) {
       w => w.tab !== writeTabId && !w.endedAt);
     const earlierClaimant = w =>
       w.phase === "claiming" &&
+      !importWindowReclaimedAt(w) &&
       (w.startedAt < windowStartedAt ||
         (w.startedAt === windowStartedAt &&
           w.id < windowId));
-    const blocking = () => others().some(w =>
-      w.phase !== "claiming" || earlierClaimant(w));
+    /* Reclaim abandoned claims v402: a claim
+       abandoned past thirty seconds no longer
+       blocks arbitration, so a crash before
+       the running phase cannot time out every
+       later import. A fresh claim still holds
+       its place, and a running or no-phase
+       window blocks however late its
+       heartbeat. */
+    const blocking = () => {
+      reclaimAbandonedImportClaims();
+      return others().some(w =>
+        (w.phase !== "claiming" &&
+          !importWindowReclaimedAt(w)) ||
+        earlierClaimant(w));
+    };
     /* Let a simultaneous tab publish its claim
        before either decides, so the priority
        order, not publish timing, picks the one
@@ -5217,6 +5372,31 @@ function serializeBackupImport(runImport) {
           IMPORT_WINDOW_PREFIX + w.tab);
       }
     });
+    /* Reclaim notices stay bounded too: one
+       whose claim ended, was replaced, or is
+       over a day old no longer stands. */
+    for (let i = localStorage.length - 1; i >= 0; i--) {
+      const k = localStorage.key(i);
+      if (!k || k.indexOf(
+          IMPORT_WINDOW_RECLAIMED_PREFIX) !== 0) {
+        continue;
+      }
+      const tab = k.slice(
+        IMPORT_WINDOW_RECLAIMED_PREFIX.length);
+      let notice = null;
+      try {
+        notice = JSON.parse(
+          localStorage.getItem(k) || "null");
+      } catch (e) { notice = null; }
+      const win = readImportWindows().find(
+        w => w.tab === tab);
+      if (!notice || !win || win.endedAt ||
+          notice.id !== win.id ||
+          Date.now() - (notice.reclaimedAt || 0) >
+            86400000) {
+        localStorage.removeItem(k);
+      }
+    }
   } catch (e) { /* pruning is best-effort */ }
   if (!writeWindow(null)) {
     /* Fail closed before touching data: without
@@ -33401,7 +33581,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v401";
+const OFFLINE_CACHE = "radar-reference-completion-v402";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

@@ -16,7 +16,8 @@
    11:03 PM; v399 no-lock export import
    window case, 11:09 PM; v400 import
    window record case, 11:12 PM; v401 import
-   arbitration case, 11:16 PM).
+   arbitration case, 11:16 PM; v402 reclaim
+   abandoned claims case, 11:20 PM).
    Extracts compareWriteStamps and recoveryDecision
    from app.js itself, then simulates two tabs
    sharing one localStorage, one write-stamp map,
@@ -251,6 +252,9 @@ const KEY = "radar.journal";
     "let importLockHeld = false;\n" +
     "const IMPORT_WINDOW_PREFIX =" +
     " \"radar-import-window:\";\n" +
+    "const IMPORT_WINDOW_RECLAIMED_PREFIX =" +
+    " \"radar-import-window-reclaimed:\";\n" +
+    "const IMPORT_CLAIM_ABANDONED_MS = 30000;\n" +
     "let deferredImportWrites = [];\n" +
     "let deferredImportTimer = null;\n" +
     "let deferredImportFlushInFlight = false;\n" +
@@ -283,6 +287,10 @@ const KEY = "radar.journal";
     extract("reapplyWriteCommit") + "\n" +
     extract("recordWriteStamp") + "\n" +
     extract("readImportWindows") + "\n" +
+    extract("importClaimAbandoned") + "\n" +
+    extract("readImportWindowReclaim") + "\n" +
+    extract("importWindowReclaimedAt") + "\n" +
+    extract("reclaimAbandonedImportClaims") + "\n" +
     extract("importWindowActiveElsewhere") + "\n" +
     extract("showImportWaitNotice") + "\n" +
     extract("hideImportWaitNotice") + "\n" +
@@ -383,6 +391,9 @@ const KEY = "radar.journal";
     "let importLockHeld = false;\n" +
     "const IMPORT_WINDOW_PREFIX =" +
     " \"radar-import-window:\";\n" +
+    "const IMPORT_WINDOW_RECLAIMED_PREFIX =" +
+    " \"radar-import-window-reclaimed:\";\n" +
+    "const IMPORT_CLAIM_ABANDONED_MS = 30000;\n" +
     "let deferredImportWrites = [];\n" +
     "let deferredImportTimer = null;\n" +
     "let deferredImportFlushInFlight = false;\n" +
@@ -418,6 +429,10 @@ const KEY = "radar.journal";
     extract("reapplyWriteCommit") + "\n" +
     extract("recordWriteStamp") + "\n" +
     extract("readImportWindows") + "\n" +
+    extract("importClaimAbandoned") + "\n" +
+    extract("readImportWindowReclaim") + "\n" +
+    extract("importWindowReclaimedAt") + "\n" +
+    extract("reclaimAbandonedImportClaims") + "\n" +
     extract("importWindowActiveElsewhere") + "\n" +
     extract("showImportWaitNotice") + "\n" +
     extract("hideImportWaitNotice") + "\n" +
@@ -563,6 +578,9 @@ const KEY = "radar.journal";
     "let importLockHeld = false;\n" +
     "const IMPORT_WINDOW_PREFIX =" +
     " \"radar-import-window:\";\n" +
+    "const IMPORT_WINDOW_RECLAIMED_PREFIX =" +
+    " \"radar-import-window-reclaimed:\";\n" +
+    "const IMPORT_CLAIM_ABANDONED_MS = 30000;\n" +
     "let deferredImportWrites = [];\n" +
     "let deferredImportTimer = null;\n" +
     "let deferredImportFlushInFlight = false;\n" +
@@ -677,6 +695,9 @@ const KEY = "radar.journal";
     "let importLockHeld = false;\n" +
     "const IMPORT_WINDOW_PREFIX =" +
     " \"radar-import-window:\";\n" +
+    "const IMPORT_WINDOW_RECLAIMED_PREFIX =" +
+    " \"radar-import-window-reclaimed:\";\n" +
+    "const IMPORT_CLAIM_ABANDONED_MS = 30000;\n" +
     "let deferredImportWrites = [];\n" +
     "let deferredImportTimer = null;\n" +
     "let deferredImportFlushInFlight = false;\n" +
@@ -712,6 +733,10 @@ const KEY = "radar.journal";
     extract("reapplyWriteCommit") + "\n" +
     extract("recordWriteStamp") + "\n" +
     extract("readImportWindows") + "\n" +
+    extract("importClaimAbandoned") + "\n" +
+    extract("readImportWindowReclaim") + "\n" +
+    extract("importWindowReclaimedAt") + "\n" +
+    extract("reclaimAbandonedImportClaims") + "\n" +
     extract("importWindowActiveElsewhere") + "\n" +
     extract("showImportWaitNotice") + "\n" +
     extract("hideImportWaitNotice") + "\n" +
@@ -821,6 +846,9 @@ const KEY = "radar.journal";
     "let importLockHeld = false;\n" +
     "const IMPORT_WINDOW_PREFIX =" +
     " \"radar-import-window:\";\n" +
+    "const IMPORT_WINDOW_RECLAIMED_PREFIX =" +
+    " \"radar-import-window-reclaimed:\";\n" +
+    "const IMPORT_CLAIM_ABANDONED_MS = 30000;\n" +
     "let deferredImportWrites = [];\n" +
     "let deferredImportTimer = null;\n" +
     "let deferredImportFlushInFlight = false;\n" +
@@ -856,6 +884,10 @@ const KEY = "radar.journal";
       extract("reapplyWriteCommit") + "\n" +
       extract("recordWriteStamp") + "\n" +
       extract("readImportWindows") + "\n" +
+    extract("importClaimAbandoned") + "\n" +
+    extract("readImportWindowReclaim") + "\n" +
+    extract("importWindowReclaimedAt") + "\n" +
+    extract("reclaimAbandonedImportClaims") + "\n" +
     extract("importWindowActiveElsewhere") + "\n" +
     extract("showImportWaitNotice") + "\n" +
     extract("hideImportWaitNotice") + "\n" +
@@ -1052,6 +1084,9 @@ expect("newer presence save stands",
       "let writeSeq = 0;\n" +
       "const IMPORT_WINDOW_PREFIX =" +
       " \"radar-import-window:\";\n" +
+      "const IMPORT_WINDOW_RECLAIMED_PREFIX =" +
+      " \"radar-import-window-reclaimed:\";\n" +
+      "const IMPORT_CLAIM_ABANDONED_MS = 30000;\n" +
       "let deferredImportWrites = [];\n" +
       "let deferredImportTimer = null;\n" +
       "let deferredImportFlushInFlight = false;\n" +
@@ -1077,6 +1112,10 @@ expect("newer presence save stands",
       extract("recoveryWriteMarker") + "\n" +
       extract("makeWriteStamp") + "\n" +
       extract("readImportWindows") + "\n" +
+      extract("importClaimAbandoned") + "\n" +
+      extract("readImportWindowReclaim") + "\n" +
+      extract("importWindowReclaimedAt") + "\n" +
+      extract("reclaimAbandonedImportClaims") + "\n" +
       extract("restoreRecoveryWritesLocked") + "\n" +
       extract("restoreRecoveryWrites") + "\n" +
       extract("awaitRecoveryReconciliation") + "\n" +
@@ -1420,6 +1459,9 @@ expect("newer presence save stands",
     "const BUILD_TAB_PREFIX = \"radar-build-tab:\";\n" +
     "const IMPORT_WINDOW_PREFIX =" +
     " \"radar-import-window:\";\n" +
+    "const IMPORT_WINDOW_RECLAIMED_PREFIX =" +
+    " \"radar-import-window-reclaimed:\";\n" +
+    "const IMPORT_CLAIM_ABANDONED_MS = 30000;\n" +
     "let deferredImportWrites = [];\n" +
     "let deferredImportTimer = null;\n" +
     "let deferredImportFlushInFlight = false;\n" +
@@ -1445,6 +1487,10 @@ expect("newer presence save stands",
     extract("endRecoveryWrite") + "\n" +
     extract("recoveryWriteMarker") + "\n" +
     extract("readImportWindows") + "\n" +
+    extract("importClaimAbandoned") + "\n" +
+    extract("readImportWindowReclaim") + "\n" +
+    extract("importWindowReclaimedAt") + "\n" +
+    extract("reclaimAbandonedImportClaims") + "\n" +
     extract("importWindowActiveElsewhere") + "\n" +
     extract("showImportWaitNotice") + "\n" +
     extract("hideImportWaitNotice") + "\n" +
@@ -1469,6 +1515,8 @@ expect("newer presence save stands",
     " recoverySnapshotForExport," +
     " serializeBackupImport, safeLocalSet," +
     " safeLocalRemove, awaitRecoveryReconciliation," +
+    " importClaimAbandoned, importWindowReclaimedAt," +
+    " reclaimAbandonedImportClaims," +
     " pendingFailedWrites };")(
     (mode, run) => {
       let apply = null;
@@ -1981,6 +2029,11 @@ expect("newer presence save stands",
     const win = JSON.parse(shared.ls[wk]);
     win.startedAt = old;
     win.heartbeatAt = old;
+    /* A long-running import stands in the
+       running phase (v401/v402): only an
+       abandoned claiming record is reclaimed,
+       never a running one. */
+    win.phase = "running";
     shared.ls[wk] = JSON.stringify(win);
     const snap = await tabA.recoverySnapshotForExport(
       bothKeys(shared), 2000);
@@ -2151,6 +2204,155 @@ expect("newer presence save stands",
       "A start,A rolled back,B start,B end");
     expect("waiting import survives first rollback",
       shared.ls[KEY], "B imported words");
+  }
+
+  /* Reclaim abandoned claims v402: a tab that
+     crashed after publishing its claiming
+     window but before marking itself running
+     must not block later imports or Export
+     forever. A stale claiming record is
+     reclaimed by notice; a fresh claim still
+     holds its place; a running or no-phase
+     window is never reclaimed, however late
+     its heartbeat. */
+  const seedClaim = (shared, tab, ageMs, phase) => {
+    const at = Date.now() - ageMs;
+    shared.ls["radar-import-window:" + tab] =
+      JSON.stringify({ id: tab + ":1:claim",
+        tab, startedAt: at, heartbeatAt: at,
+        phase, endedAt: null });
+  };
+
+  /* Crash before the running phase, then a
+     successful import and export. */
+  {
+    const shared = freshShared();
+    shared.ls["radar.seeds"] = "old seeds";
+    seedClaim(shared, "tabC", 31000, "claiming");
+    const tabA = makeTabEnv("tabA", shared, {}, 0);
+    const tabB = makeTabEnv("tabB", shared, {}, 0);
+    await tabA.serializeBackupImport(async () => {
+      shared.ls[KEY] = "imported journal";
+      shared.ls["radar.seeds"] = "imported seeds";
+    });
+    expect("import after abandoned claim lands whole",
+      bothKeys(shared)(), "imported journal|imported seeds");
+    const snap = await tabB.recoverySnapshotForExport(
+      bothKeys(shared), 2000);
+    expect("export after abandoned claim checked",
+      snap.checked, true);
+    expect("export after abandoned claim carries state",
+      snap.snapshot, "imported journal|imported seeds");
+    expect("reclaim notice stands for crashed claim",
+      "radar-import-window-reclaimed:tabC" in shared.ls,
+      true);
+    const crashed = JSON.parse(
+      shared.ls["radar-import-window:tabC"]);
+    expect("claimant record itself never overwritten",
+      crashed.phase + ":" + crashed.endedAt,
+      "claiming:null");
+  }
+
+  /* Export alone beside a stale claim does not
+     wait out its deadline. */
+  {
+    const shared = freshShared();
+    seedClaim(shared, "tabC", 31000, "claiming");
+    const tabA = makeTabEnv("tabA", shared, {}, 0);
+    const snap = await tabA.recoverySnapshotForExport(
+      () => shared.ls[KEY], 220);
+    expect("export beside stale claim checked",
+      snap.checked, true);
+    expect("export beside stale claim carries state",
+      snap.snapshot, "old words");
+  }
+
+  /* A fresh earlier claim still holds its
+     place until it ends. */
+  {
+    const shared = freshShared();
+    seedClaim(shared, "tabC", 1000, "claiming");
+    const tabA = makeTabEnv("tabA", shared, {}, 0);
+    let ran = false;
+    const importing = tabA.serializeBackupImport(
+      async () => {
+        ran = true;
+        shared.ls[KEY] = "imported words";
+      });
+    await sleep(150);
+    expect("fresh claim blocks later import", ran, false);
+    const wk = "radar-import-window:tabC";
+    const win = JSON.parse(shared.ls[wk]);
+    win.endedAt = Date.now();
+    shared.ls[wk] = JSON.stringify(win);
+    await importing;
+    expect("import runs once fresh claim ends", ran, true);
+    expect("import after fresh claim lands",
+      shared.ls[KEY], "imported words");
+  }
+
+  /* A stale running window, and a no-phase
+     window, are never reclaimed. */
+  {
+    const shared = freshShared();
+    seedClaim(shared, "tabC", 31000, "running");
+    const tabA = makeTabEnv("tabA", shared, {}, 0);
+    const snap = await tabA.recoverySnapshotForExport(
+      () => shared.ls[KEY], 220);
+    expect("stale running window still blocks export",
+      snap.checked, false);
+    expect("stale running window named for wait",
+      snap.importRunning, true);
+    const running = JSON.parse(
+      shared.ls["radar-import-window:tabC"]);
+    expect("running window never abandoned",
+      tabA.importClaimAbandoned(running), false);
+    expect("no-phase window never abandoned",
+      tabA.importClaimAbandoned(
+        { ...running, phase: undefined }), false);
+  }
+
+  /* A resumed claimant is live again: refreshing
+     its heartbeat past the notice, or marking
+     itself running, ends the reclaim. */
+  {
+    const shared = freshShared();
+    seedClaim(shared, "tabC", 31000, "claiming");
+    const tabA = makeTabEnv("tabA", shared, {}, 0);
+    expect("abandoned claim reclaimed once",
+      tabA.reclaimAbandonedImportClaims(), 1);
+    const wk = "radar-import-window:tabC";
+    let win = JSON.parse(shared.ls[wk]);
+    expect("reclaimed claim reads reclaimed",
+      tabA.importWindowReclaimedAt(win) !== null, true);
+    win.heartbeatAt = Date.now();
+    shared.ls[wk] = JSON.stringify(win);
+    expect("resumed claimant heartbeat live again",
+      tabA.importWindowReclaimedAt(win), null);
+    win = { ...win, phase: "running",
+      heartbeatAt: Date.now() - 31000 };
+    shared.ls[wk] = JSON.stringify(win);
+    expect("resumed claimant running live again",
+      tabA.importWindowReclaimedAt(win), null);
+  }
+
+  /* A save that waited beside a claim that was
+     then abandoned restores on reload instead
+     of queueing inside a dead window. */
+  {
+    const shared = freshShared();
+    seedClaim(shared, "tabC", 31000, "claiming");
+    const at = Date.now() - 30000;
+    shared.rows[KEY] = { key: KEY,
+      value: "A waiting words",
+      stamp: [at, 1, "tabA"], at,
+      deferredImportId: "tabC:1:claim" };
+    const reopened = makeTabEnv("tabA2", shared, {}, 0);
+    expect("abandoned-claim reconciliation checked",
+      await reopened.awaitRecoveryReconciliation(2000),
+      true);
+    expect("waiting save restores past abandoned claim",
+      shared.ls[KEY], "A waiting words");
   }
 
   /* Control: no import running, save lands now. */
