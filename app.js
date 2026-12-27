@@ -1,3 +1,4 @@
+/* Preserve recovery v387 (Copilot, Joshua Dec 26 2026 10:16 PM): a stamp-refused removal no longer deletes the IndexedDB recovery copy — it may hold the only version of a refused save, and since the removal was refused those newer words survive a reload and restore. Recovery clears only after a durable removal (tombstone recorded and stored value gone); if removeItem itself fails after the tombstone lands, pending words are re-kept under a fresh stamp newer than the tombstone. Test case in scripts/test-recovery-conflict.mjs. BSB untouched. Cache v387. */
 /* Fail-closed stamp v386 (Copilot, Joshua Dec 26 2026 10:12 PM): if the write stamp cannot be recorded, the save is treated as refused — the value is not written to localStorage, it stays pending and in the IndexedDB recovery store, and the storage notice offers Export. A save never lands without a comparable stamp, so an older recovery copy can never win over it later. Removal likewise fails closed when its tombstone stamp cannot be recorded. Test case in scripts/test-recovery-conflict.mjs. BSB untouched. Cache v386. */
 /* Conflict-safe recovery v385 (Copilot, Joshua Dec 26 2026 10:07 PM): comparable write stamps [time, sequence, tab] across normal writes, removals, and recovery copies, recorded in radar.writeStamps before the value lands; restore discards a stale recovery copy when another tab saved or removed newer words, equal stamp restores the refused write itself, legacy v384 rows compare by time, storage event drops a stale pending copy; two-tab cases in scripts/test-recovery-conflict.mjs. BSB untouched. Cache v385. */
 /* Copilot audit v383 (Joshua Dec 26 2026 9:54 PM): Listen trust contract named plainly — editorial headings are announced as headings aloud, hard names carry spoken-only pronunciation aids, and copy no longer claims Listen is the exact same words as the printed BSB. Settings, picker, and seed popups push their own history entry, so device Back closes the surface on a fresh visit instead of leaving the app; manual close marks the entry closed so the next Back truly leaves. First-chapter coach Listen removed (one Listen beside the chapter title). Kid meaning label names Radar's plain words. Trail prefetch link removed, so no unclicked request stands outside the privacy copy. Tokenizer reads curly apostrophes like the reader; dead TOKEN_RE removed. BSB untouched. Cache v383. */
@@ -3519,21 +3520,42 @@ function safeLocalSet(key, value, quiet) {
 }
 function safeLocalRemove(key) {
   const stamp = makeWriteStamp();
-  /* Fail closed v386: no tombstone stamp, no
-     removal — otherwise a stale recovery copy
-     could resurrect the removed words. The
-     recovery copy is dropped so it cannot
-     restore over the words still standing. */
+  /* Fail closed v386, preserve recovery v387
+     (Copilot): no tombstone stamp, no removal —
+     and the recovery copy is kept, not dropped.
+     It may hold the only version of a refused
+     save; since the removal itself was refused,
+     those newer words must survive a reload and
+     restore over the older words still standing.
+     Recovery is cleared only after a durable
+     removal: tombstone recorded and the stored
+     value actually gone. */
   if (!recordWriteStamp(key, stamp)) {
-    recoveryKeysKnown.add(key);
-    recoveryDelete(key);
+    if (key in pendingFailedWrites) {
+      recoveryPut(key, pendingFailedWrites[key],
+        pendingWriteStamps[key] || stamp);
+    }
+    return false;
+  }
+  try { localStorage.removeItem(key); }
+  catch (e) {
+    /* Tombstone recorded but the value still
+       stands: removal is not durable, so keep
+       recovery. Pending words are re-kept under
+       a fresh stamp newer than the tombstone,
+       so a reload restores them instead of
+       discarding them as stale. */
+    if (key in pendingFailedWrites) {
+      const keep = makeWriteStamp();
+      pendingWriteStamps[key] = keep;
+      recoveryPut(key, pendingFailedWrites[key], keep);
+    }
     return false;
   }
   delete pendingFailedWrites[key];
   delete pendingWriteStamps[key];
   recoveryDelete(key);
-  try { localStorage.removeItem(key); return true; }
-  catch (e) { return false; }
+  return true;
 }
 /* Another tab saved newer words for a key this
    tab still holds as refused: the pending copy
@@ -31563,7 +31585,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v386";
+const OFFLINE_CACHE = "radar-reference-completion-v387";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

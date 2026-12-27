@@ -7245,6 +7245,33 @@ via OpenBible.info are CC BY 4.0. Full list in
     Download All unchanged, 217 files, about
     92 MB. Cache v386.
 
+225eu. Preserve recovery v387
+    - A stamp-refused removal no
+      longer deletes the IndexedDB
+      recovery copy (Copilot
+      audit). That copy may hold
+      the only version of a
+      refused save, and since the
+      removal itself was refused,
+      those newer words survive a
+      reload and restore.
+    - Recovery clears only after
+      a durable removal: tombstone
+      stamp recorded and the
+      stored value actually gone.
+      If removeItem fails after
+      the tombstone lands, pending
+      words are re-kept under a
+      fresh stamp newer than the
+      tombstone.
+    - Test case: pending save,
+      stamp-refused removal, then
+      reload, in
+      scripts/test-recovery-conflict.mjs.
+    BSB untouched.
+    Download All unchanged, 217 files, about
+    92 MB. Cache v387.
+
 ## Design hierarchy (for builders)
 
 Moved out of the reader Guide in v377; readers

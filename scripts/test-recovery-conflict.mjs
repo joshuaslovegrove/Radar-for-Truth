@@ -1,6 +1,7 @@
 /* Two-tab recovery conflict test (v385, Copilot
    audit, Joshua Dec 26 2026 10:07 PM; v386
-   fail-closed stamp case, 10:12 PM).
+   fail-closed stamp case, 10:12 PM; v387
+   preserve-recovery removal case, 10:16 PM).
    Extracts compareWriteStamps and recoveryDecision
    from app.js itself, then simulates two tabs
    sharing one localStorage, one write-stamp map,
@@ -300,6 +301,133 @@ const KEY = "radar.journal";
   expect("stamped save still lands",
     okEnv.safeLocalSet(KEY, "fine"), true);
   expect("stamped value in place", okData[KEY], "fine");
+}
+
+
+/* 9. Preserve recovery v387 (Copilot): a
+      pending refused save stands, then a
+      removal whose tombstone stamp write is
+      refused. The removal must fail whole and
+      keep the recovery copy — it holds the
+      only version of the newer words — so a
+      reload restores them. Runs the real
+      safeLocalSet and safeLocalRemove
+      extracted from app.js. */
+{
+  const sandbox = new Function(
+    "localStorage", "recoveryStore", "notices",
+    "const pendingFailedWrites = {};\n" +
+    "const pendingWriteStamps = {};\n" +
+    "const savedThisVisit = new Set();\n" +
+    "const recoveryKeysKnown = new Set();\n" +
+    "const WRITE_STAMPS_KEY = \"radar.writeStamps\";\n" +
+    "const writeTabId = \"tabA\";\n" +
+    "let writeSeq = 0;\n" +
+    "function recoveryPut(key, value, stamp) {\n" +
+    "  recoveryKeysKnown.add(key);\n" +
+    "  recoveryStore[key] = { key, value, stamp,\n" +
+    "    at: stamp[0] };\n" +
+    "  return Promise.resolve(true);\n" +
+    "}\n" +
+    "function recoveryDelete(key) {\n" +
+    "  if (!recoveryKeysKnown.has(key))\n" +
+    "    return Promise.resolve(false);\n" +
+    "  recoveryKeysKnown.delete(key);\n" +
+    "  delete recoveryStore[key];\n" +
+    "  return Promise.resolve(true);\n" +
+    "}\n" +
+    "function showStorageFailure() { notices.count++; }\n" +
+    extract("makeWriteStamp") + "\n" +
+    extract("compareWriteStamps") + "\n" +
+    extract("recoveryDecision") + "\n" +
+    extract("readWriteStamps") + "\n" +
+    extract("recordWriteStamp") + "\n" +
+    extract("safeLocalSet") + "\n" +
+    extract("safeLocalRemove") + "\n" +
+    "return { safeLocalSet, safeLocalRemove,\n" +
+    "  pendingFailedWrites, pendingWriteStamps,\n" +
+    "  recoveryDecision, readWriteStamps };");
+
+  const lsData = {};
+  lsData[KEY] = "old words";
+  lsData["radar.writeStamps"] = JSON.stringify(
+    { [KEY]: [500, 1, "tabA"] });
+  const recoveryStore = {};
+  const flags = { failValue: true, failStamps: false,
+    failRemove: false };
+  const stub = {
+    getItem: k => (k in lsData ? lsData[k] : null),
+    setItem: (k, v) => {
+      if (k === "radar.writeStamps" && flags.failStamps)
+        throw new Error("quota at stamp map");
+      if (k === KEY && flags.failValue)
+        throw new Error("quota at value");
+      lsData[k] = String(v);
+    },
+    removeItem: k => {
+      if (flags.failRemove)
+        throw new Error("remove refused");
+      delete lsData[k];
+    },
+  };
+  const realNow = Date.now;
+  let env, removed;
+  try {
+    Date.now = () => 2000;
+    env = sandbox(stub, recoveryStore, { count: 0 });
+    /* Pending save: stamp lands, value refused. */
+    env.safeLocalSet(KEY, "newer words");
+    /* Removal attempt: tombstone stamp refused. */
+    flags.failStamps = true;
+    Date.now = () => 3000;
+    removed = env.safeLocalRemove(KEY);
+  } finally { Date.now = realNow; }
+  expect("stamp-refused removal returns refused",
+    removed, false);
+  expect("stored value still stands",
+    lsData[KEY], "old words");
+  expect("pending newer words kept",
+    env.pendingFailedWrites[KEY], "newer words");
+  expect("recovery copy preserved, not deleted",
+    recoveryStore[KEY] && recoveryStore[KEY].value,
+    "newer words");
+  /* Reload: recovery row restores newer words. */
+  const row = recoveryStore[KEY];
+  const decision = env.recoveryDecision(row.stamp,
+    env.readWriteStamps()[KEY], lsData[KEY], row.value);
+  expect("reload restores newer words after refused removal",
+    decision, "restore");
+  if (decision === "restore") lsData[KEY] = row.value;
+  expect("newer words in place after reload",
+    lsData[KEY], "newer words");
+
+  /* Control: durable removal clears recovery. */
+  flags.failStamps = false; flags.failValue = false;
+  expect("durable removal succeeds",
+    env.safeLocalRemove(KEY), true);
+  expect("durable removal clears stored value",
+    KEY in lsData, false);
+  expect("durable removal clears recovery copy",
+    KEY in recoveryStore, false);
+  expect("durable removal clears pending",
+    KEY in env.pendingFailedWrites, false);
+
+  /* removeItem fails after tombstone lands:
+     pending words re-kept newer than tombstone. */
+  lsData[KEY] = "old words";
+  flags.failValue = true;
+  env.safeLocalSet(KEY, "kept words");
+  flags.failRemove = true;
+  expect("removeItem failure returns refused",
+    env.safeLocalRemove(KEY), false);
+  expect("recovery kept when removeItem fails",
+    recoveryStore[KEY] && recoveryStore[KEY].value,
+    "kept words");
+  const row2 = recoveryStore[KEY];
+  expect("reload restores words kept past tombstone",
+    env.recoveryDecision(row2.stamp,
+      env.readWriteStamps()[KEY], lsData[KEY],
+      row2.value), "restore");
 }
 
 console.log(failures

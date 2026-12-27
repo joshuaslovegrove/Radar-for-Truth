@@ -1,4 +1,4 @@
-/* v386 fail-closed stamp (unstamped save refused whole, pending + recovery + Export). v385 conflict-safe recovery across tabs (comparable write stamps, stale recovery discarded). v384 durable recovery for refused saves (IndexedDB recovery store, restored next visit). v383 Copilot audit: Listen headings announced, surface Back entries, one coach Listen cut, Kid label named, Trail prefetch removed, curly tokenizer. */
+/* v387 preserve recovery on refused removal (recovery kept until durable removal). v386 fail-closed stamp (unstamped save refused whole, pending + recovery + Export). v385 conflict-safe recovery across tabs (comparable write stamps, stale recovery discarded). v384 durable recovery for refused saves (IndexedDB recovery store, restored next visit). v383 Copilot audit: Listen headings announced, surface Back entries, one coach Listen cut, Kid label named, Trail prefetch removed, curly tokenizer. */
 /* v381 Quiet Listen: title Listen quiet outline at rest, gold only while playing. */
 /* v380 One Listen: no Listen between Prev and Next; title Listen is the filled primary, finished/note bar under heading only. */
 /* v379 Meta shell: no About block in static shell, meta, or manifest; one legend line. */
@@ -808,7 +808,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v386";
+const CACHE = "radar-reference-completion-v387";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
