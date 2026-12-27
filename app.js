@@ -1,3 +1,15 @@
+/* Drawer anchor v433 (Joshua Dec 27 2026
+   12:31 PM): Tier 3 BSB exact stands pinned
+   at the top of the Compare tiers drawer as
+   the anchor — drafts never replace the
+   chapter reader or the BSB above them.
+   Guided: BSB pinned, Tier 2 open, Tier 4
+   and Tier 1 collapsed behind tap pills.
+   Reference: all tiers expanded in one
+   vertical scroll, diff highlights on.
+   Copy guardrail: copying Literal or
+   Annotated appends (BLB - Early Draft) /
+   (BAB - Early Draft). Cache v433. */
 /* Visual diffs v432 (Joshua Dec 27 2026
    12:17 PM): Compare tiers highlights only
    the words in Tier 2 Literal (BLB) and
@@ -3797,7 +3809,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 432;
+const RADAR_BUILD = 433;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -18732,6 +18744,28 @@ function openCompareTiers(pill, b, c, v, ref, btn) {
       });
       pane.textContent = "";
     }
+    /* Drawer anchor v433: BSB exact pinned top;
+       a single draft view never stands alone. */
+    if (single && tier !== "standard" &&
+        tier !== "pair" && tier !== "stacked") {
+      const anchor = document.createElement("section");
+      anchor.className = "tier-stack-section tier-anchor";
+      const aHead = document.createElement("h4");
+      aHead.className = "tier-stack-head";
+      aHead.textContent =
+        "Tier 3 · Standard (BSB) — anchor, exact";
+      anchor.appendChild(aHead);
+      const aVerse = document.createElement("p");
+      aVerse.className = "tier-verse";
+      aVerse.textContent = verseTextAt(b, c, v) ||
+        "(blank in the BSB)";
+      anchor.appendChild(aVerse);
+      host.appendChild(anchor);
+      const tierSection = document.createElement("section");
+      tierSection.className = "tier-stack-section";
+      host.appendChild(tierSection);
+      host = tierSection;
+    }
     /* Tier visibility v432 (Joshua Dec 27 2026
        12:20 PM): Kid rests Compare tiers whole
        (no button stands in Kid — Tiers 2, 4,
@@ -18755,10 +18789,12 @@ function openCompareTiers(pill, b, c, v, ref, btn) {
            ["interlinear", "Tier 1 · Interlinear"]];
       keys.forEach(([key, label]) => {
         const section = document.createElement("section");
-        section.className = "tier-stack-section";
+        section.className = "tier-stack-section" +
+          (key === "standard" ? " tier-anchor" : "");
         const head = document.createElement("h4");
         head.className = "tier-stack-head";
-        head.textContent = label;
+        head.textContent = label +
+          (key === "standard" ? " — anchor, exact" : "");
         section.appendChild(head);
         host.appendChild(section);
         show(key, section);
@@ -18968,8 +19004,8 @@ function openCompareTiers(pill, b, c, v, ref, btn) {
       if (text) copyBtn(
         isLiteral ? "Copy Literal verse" : "Copy Annotated verse",
         '"' + text + '" — ' + ref +
-        (isLiteral ? " (BLB, early draft)"
-                   : " (BAB, early draft)"), host);
+        (isLiteral ? " (BLB - Early Draft)"
+                   : " (BAB - Early Draft)"), host);
     }).catch(() => {
       if (!host.isConnected) return;
       loading.textContent = "Could not load this tier — " +
@@ -37793,7 +37829,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v432";
+const OFFLINE_CACHE = "radar-reference-completion-v433";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

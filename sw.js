@@ -1,3 +1,4 @@
+/* v433 drawer anchor (BSB exact pinned top of Compare tiers, drafts never replace reader; Guided Tier 2 open Tier 4/Tier 1 tap pills; Reference all tiers one scroll diffs on; copy appends BLB/BAB - Early Draft; Download All 415 files, about 107 MB; build announcement 433). */
 /* v432 visual diffs in Compare tiers (Literal + Majority words differing from BSB bold underlined shaded, never color alone; blank-in-BSB marks whole; Download All 415 files, about 107 MB; build announcement 432). */
 /* v431 Reader Mode — Plain sense only (clean page, word panel carries Plain sense alone, untraced honest; Download All 415 files, about 106 MB; build announcement 431). */
 /* v430 companion editions (Majority Standard Bible whole public-domain shards in Compare tiers, OT identical to BSB, NT Byzantine Majority, Romans doxology labeled at its Majority place; Reader's view toggle rests verse numbers/headings on exact BSB words; Download All 415 files, about 106 MB; build announcement 430). */
@@ -839,7 +840,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v432";
+const CACHE = "radar-reference-completion-v433";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
@@ -885,7 +886,7 @@ self.addEventListener("activate", e => {
          claim() already fired. */
       try {
         client.postMessage({ type: "radar-build-active",
-          build: 432 });
+          build: 433 });
       } catch (e) { /* tab already gone */ }
     })).catch(() => {}));
 });

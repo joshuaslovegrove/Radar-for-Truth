@@ -9854,6 +9854,19 @@ via OpenBible.info are CC BY 4.0. Full list in
     BLB/BAB/MSB grouped in Full Reference
     Library (about 107 MB measured).
     Cache v432.
+225go. Drawer anchor v433 (Joshua Dec 27, 2026,
+    12:31 PM): Tier 3 BSB exact pinned at
+    the top of the Compare tiers drawer as
+    anchor; drafts never replace the chapter
+    reader, and a single draft view keeps
+    the BSB anchor above it. Guided: BSB
+    pinned, Tier 2 open, Tier 4 and Tier 1
+    collapsed behind tap pills. Reference:
+    all tiers expanded in one vertical
+    scroll, diff highlights on. Copy
+    guardrail: Literal/Annotated copies
+    append (BLB - Early Draft) /
+    (BAB - Early Draft). Cache v433.
 
 ## Design hierarchy (for builders)
 

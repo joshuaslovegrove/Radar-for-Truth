@@ -7364,6 +7364,8 @@ html[data-easy="on"] .note-dot{
 .tier-stack-section{border-top:1px solid var(--border);padding:10px 0 4px;margin-top:10px}
 .tier-stack-section:first-of-type{border-top:none;margin-top:0}
 .tier-stack-head{margin:0 0 4px;font-size:1em}
+/* Drawer anchor v433: BSB pinned at drawer top */
+.tier-anchor{position:sticky;top:8px;z-index:2;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:10px 12px 4px}
 
 /* Reader's view v430: exact BSB words, verse
    numbers and editorial headings rested. */
