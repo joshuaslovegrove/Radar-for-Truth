@@ -1,5 +1,6 @@
 /* Two-tab recovery conflict test (v385, Copilot
-   audit, Joshua Dec 26 2026 10:07 PM).
+   audit, Joshua Dec 26 2026 10:07 PM; v386
+   fail-closed stamp case, 10:12 PM).
    Extracts compareWriteStamps and recoveryDecision
    from app.js itself, then simulates two tabs
    sharing one localStorage, one write-stamp map,
@@ -196,6 +197,109 @@ const KEY = "radar.journal";
     compareWriteStamps(null, s1), -1);
   expect("equal stamps compare equal",
     compareWriteStamps(s1, [1000, 1, "tabA"]), 0);
+}
+
+
+/* 8. Fail closed v386 (Copilot): an older
+      recovery row stands, then a newer save's
+      stamp-map write fails while the value
+      write itself would succeed. The save must
+      be refused whole — value never lands
+      unstamped, newer words stay pending and
+      replace the older recovery row, Export
+      notice shows — and reopening restores the
+      newer words, never the older row. This
+      case runs the real safeLocalSet,
+      recordWriteStamp, and recoveryDecision
+      extracted from app.js. */
+{
+  const sandbox = new Function(
+    "localStorage", "recoveryStore", "notices",
+    "const pendingFailedWrites = {};\n" +
+    "const pendingWriteStamps = {};\n" +
+    "const savedThisVisit = new Set();\n" +
+    "const recoveryKeysKnown = new Set();\n" +
+    "const WRITE_STAMPS_KEY = \"radar.writeStamps\";\n" +
+    "const writeTabId = \"tabB\";\n" +
+    "let writeSeq = 0;\n" +
+    "function recoveryPut(key, value, stamp) {\n" +
+    "  recoveryKeysKnown.add(key);\n" +
+    "  recoveryStore[key] = { key, value, stamp,\n" +
+    "    at: stamp[0] };\n" +
+    "  return Promise.resolve(true);\n" +
+    "}\n" +
+    "function recoveryDelete(key) {\n" +
+    "  delete recoveryStore[key];\n" +
+    "  return Promise.resolve(true);\n" +
+    "}\n" +
+    "function showStorageFailure() { notices.count++; }\n" +
+    extract("makeWriteStamp") + "\n" +
+    extract("compareWriteStamps") + "\n" +
+    extract("recoveryDecision") + "\n" +
+    extract("readWriteStamps") + "\n" +
+    extract("recordWriteStamp") + "\n" +
+    extract("safeLocalSet") + "\n" +
+    "return { safeLocalSet, pendingFailedWrites,\n" +
+    "  pendingWriteStamps, recoveryDecision,\n" +
+    "  readWriteStamps };");
+
+  const lsData = {};
+  lsData[KEY] = "old words";
+  lsData["radar.writeStamps"] = JSON.stringify(
+    { [KEY]: [500, 1, "tabA"] });
+  const recoveryStore = {};
+  /* Older recovery row from an earlier refusal. */
+  recoveryStore[KEY] = { key: KEY, value: "older row",
+    stamp: [1000, 1, "tabA"], at: 1000 };
+  const notices = { count: 0 };
+  /* Stamp-map write fails; value write would pass. */
+  const localStorageStub = {
+    getItem: k => (k in lsData ? lsData[k] : null),
+    setItem: (k, v) => {
+      if (k === "radar.writeStamps") {
+        throw new Error("quota at stamp map");
+      }
+      lsData[k] = String(v);
+    },
+    removeItem: k => { delete lsData[k]; },
+  };
+  const realNow = Date.now;
+  Date.now = () => 2000;
+  let env;
+  try {
+    env = sandbox(localStorageStub, recoveryStore, notices);
+    var saved = env.safeLocalSet(KEY, "B newer words");
+  } finally { Date.now = realNow; }
+  expect("stamp failure refuses the save", saved, false);
+  expect("unstamped value never lands",
+    lsData[KEY], "old words");
+  expect("newer words stay pending for Export",
+    env.pendingFailedWrites[KEY], "B newer words");
+  expect("recovery row replaced by newer words",
+    recoveryStore[KEY].value, "B newer words");
+  expect("storage notice offered", notices.count > 0, true);
+  /* Reopen: the newer recovery row restores over
+     the old value; the older row is gone. */
+  const row = recoveryStore[KEY];
+  const decision = env.recoveryDecision(row.stamp,
+    env.readWriteStamps()[KEY], lsData[KEY], row.value);
+  expect("reopen restores newer, not older row",
+    decision, "restore");
+  if (decision === "restore") lsData[KEY] = row.value;
+  expect("newer words in place after reopen",
+    lsData[KEY], "B newer words");
+
+  /* Control: stamp records fine, save lands. */
+  const okData = {};
+  const okStub = {
+    getItem: k => (k in okData ? okData[k] : null),
+    setItem: (k, v) => { okData[k] = String(v); },
+    removeItem: k => { delete okData[k]; },
+  };
+  const okEnv = sandbox(okStub, {}, { count: 0 });
+  expect("stamped save still lands",
+    okEnv.safeLocalSet(KEY, "fine"), true);
+  expect("stamped value in place", okData[KEY], "fine");
 }
 
 console.log(failures

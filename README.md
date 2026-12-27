@@ -7217,6 +7217,34 @@ via OpenBible.info are CC BY 4.0. Full list in
     Download All unchanged, 217 files, about
     92 MB. Cache v385.
 
+225et. Fail-closed stamp v386
+    - If a write stamp cannot be
+      recorded (Copilot audit),
+      the save is refused whole.
+      The value never lands in
+      localStorage without its
+      comparable stamp, so an
+      older recovery copy can
+      never restore over a newer
+      unstamped save.
+    - The refused words stay
+      pending and in the IndexedDB
+      recovery store, and the
+      storage notice offers
+      Export (.json). Removal
+      likewise fails closed when
+      its tombstone stamp cannot
+      be recorded.
+    - Test case with an older
+      recovery row and a
+      stamp-map write failure
+      runs the real safeLocalSet
+      in
+      scripts/test-recovery-conflict.mjs.
+    BSB untouched.
+    Download All unchanged, 217 files, about
+    92 MB. Cache v386.
+
 ## Design hierarchy (for builders)
 
 Moved out of the reader Guide in v377; readers

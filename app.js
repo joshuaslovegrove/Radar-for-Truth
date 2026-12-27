@@ -1,3 +1,4 @@
+/* Fail-closed stamp v386 (Copilot, Joshua Dec 26 2026 10:12 PM): if the write stamp cannot be recorded, the save is treated as refused — the value is not written to localStorage, it stays pending and in the IndexedDB recovery store, and the storage notice offers Export. A save never lands without a comparable stamp, so an older recovery copy can never win over it later. Removal likewise fails closed when its tombstone stamp cannot be recorded. Test case in scripts/test-recovery-conflict.mjs. BSB untouched. Cache v386. */
 /* Conflict-safe recovery v385 (Copilot, Joshua Dec 26 2026 10:07 PM): comparable write stamps [time, sequence, tab] across normal writes, removals, and recovery copies, recorded in radar.writeStamps before the value lands; restore discards a stale recovery copy when another tab saved or removed newer words, equal stamp restores the refused write itself, legacy v384 rows compare by time, storage event drops a stale pending copy; two-tab cases in scripts/test-recovery-conflict.mjs. BSB untouched. Cache v385. */
 /* Copilot audit v383 (Joshua Dec 26 2026 9:54 PM): Listen trust contract named plainly — editorial headings are announced as headings aloud, hard names carry spoken-only pronunciation aids, and copy no longer claims Listen is the exact same words as the printed BSB. Settings, picker, and seed popups push their own history entry, so device Back closes the surface on a fresh visit instead of leaving the app; manual close marks the entry closed so the next Back truly leaves. First-chapter coach Listen removed (one Listen beside the chapter title). Kid meaning label names Radar's plain words. Trail prefetch link removed, so no unclicked request stands outside the privacy copy. Tokenizer reads curly apostrophes like the reader; dead TOKEN_RE removed. BSB untouched. Cache v383. */
 /* Durable recovery v384 (Copilot, Joshua Dec 26 2026 10:02 PM): refused writes also land in a separate IndexedDB recovery store and are put back on the next visit, so reload or tab close does not erase unsaved journal or saved words. Notice names the limit plainly: clearing site data can still erase recovery; exported .json is the only guaranteed copy. BSB untouched. Cache v384. */
@@ -3365,7 +3366,12 @@ const pendingFailedWrites = {};
    never restored over newer words. Legacy
    v384 rows carry only their time and compare
    by it. Two-tab cases are exercised by
-   scripts/test-recovery-conflict.mjs. */
+   scripts/test-recovery-conflict.mjs.
+   Fail closed v386: if the stamp itself
+   cannot be recorded, the save is refused
+   whole — pending, recovery copy, Export
+   offer — and the value never lands
+   unstamped. */
 let recoveryDurable = null; /* null trying, true kept, false refused */
 const recoveryKeysKnown = new Set();
 const savedThisVisit = new Set();
@@ -3478,10 +3484,24 @@ function safeLocalSet(key, value, quiet) {
     catch (e) { return false; }
   }
   const stamp = makeWriteStamp();
-  const stamped = recordWriteStamp(key, stamp);
+  /* Fail closed v386: a value never lands
+     without its comparable stamp recorded.
+     If the stamp map write is refused, treat
+     the whole save as refused — pending plus
+     recovery copy plus Export offer — so an
+     older recovery row can never restore over
+     a newer unstamped save. */
+  if (!recordWriteStamp(key, stamp)) {
+    pendingFailedWrites[key] = value;
+    pendingWriteStamps[key] = stamp;
+    recoveryPut(key, value, stamp);
+    if (!quiet && typeof showStorageFailure === "function") {
+      showStorageFailure();
+    }
+    return false;
+  }
   try {
     localStorage.setItem(key, value);
-    if (!stamped) recordWriteStamp(key, stamp);
     savedThisVisit.add(key);
     delete pendingFailedWrites[key];
     delete pendingWriteStamps[key];
@@ -3499,7 +3519,16 @@ function safeLocalSet(key, value, quiet) {
 }
 function safeLocalRemove(key) {
   const stamp = makeWriteStamp();
-  recordWriteStamp(key, stamp); /* tombstone */
+  /* Fail closed v386: no tombstone stamp, no
+     removal — otherwise a stale recovery copy
+     could resurrect the removed words. The
+     recovery copy is dropped so it cannot
+     restore over the words still standing. */
+  if (!recordWriteStamp(key, stamp)) {
+    recoveryKeysKnown.add(key);
+    recoveryDelete(key);
+    return false;
+  }
   delete pendingFailedWrites[key];
   delete pendingWriteStamps[key];
   recoveryDelete(key);
@@ -31534,7 +31563,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v385";
+const OFFLINE_CACHE = "radar-reference-completion-v386";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
