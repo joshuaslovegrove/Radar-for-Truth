@@ -1,4 +1,4 @@
-/* v438 Meta audit fact-check (not-BSB export labels; import after-counts; mode-switch pill close; spoken diff marks; Download All 415 files, about 107 MB; build announcement 438). */
+/* v439 Meta audit fact-check (not-BSB export labels; import after-counts; mode-switch pill close; spoken diff marks; Download All 415 files, about 107 MB; build announcement 439). */
 /* v437 simplify (Copy/Share grouped in verse pill; shorter intros and Reader labels; Download All 415 files, about 107 MB; build announcement 437). */
 /* v437 reading tier choice (BSB/Literal/Majority/Annotated button between Prev and Next; chapter reads the chosen tier labeled; Kid rests it; Download All 415 files, about 107 MB; build announcement 437). */
 /* v434 verse-number tap fix (pill scrolls into view on open; scroll-close ignores opening settle and small moves; verse number above word hit overlays; Download All 415 files, about 107 MB; build announcement 434). */
@@ -843,7 +843,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v438";
+const CACHE = "radar-reference-completion-v439";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
@@ -889,7 +889,7 @@ self.addEventListener("activate", e => {
          claim() already fired. */
       try {
         client.postMessage({ type: "radar-build-active",
-          build: 438 });
+          build: 439 });
       } catch (e) { /* tab already gone */ }
     })).catch(() => {}));
 });

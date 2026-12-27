@@ -1,3 +1,9 @@
+/* Diff legend wording v439 (Joshua Dec 27
+   2026 1:45 PM screenshot, Joshua 24:1): the
+   identical-verse legend read as the orphan
+   fragment under the pinned
+   anchor. Now one complete short line:
+   check Same wording as the BSB. Cache v439. */
 /* Meta audit fact-check v438 (Joshua Dec 27
    2026 1:36 PM): Meta saw no source, so its
    claims were checked against code. Export
@@ -3872,7 +3878,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 438;
+const RADAR_BUILD = 439;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -19054,8 +19060,7 @@ function openCompareTiers(pill, b, c, v, ref, btn) {
         "only, so all of it is marked.";
     } else if (result.diffCount === 0 &&
         result.missingCount === 0) {
-      legend.textContent = "Word for word the same " +
-        "as the BSB here — nothing to mark.";
+      legend.textContent = "\u2713 Same wording as the BSB.";
     } else {
       legend.textContent = "Bold underlined words " +
         "differ from the BSB — " + result.diffCount +
@@ -38322,7 +38327,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v438";
+const OFFLINE_CACHE = "radar-reference-completion-v439";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

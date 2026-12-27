@@ -9957,6 +9957,14 @@ via OpenBible.info are CC BY 4.0. Full list in
     and Next — Joshua's own 1:14 PM ruling put it
     there for the curious. Cache v438.
 
+225gu. Diff legend wording v439 (Joshua Dec 27
+    2026, 1:45 PM screenshot, Joshua 24:1): the
+    identical-verse legend in Compare tiers read
+    as the orphan fragment "nothing to mark."
+    under the pinned BSB anchor. Now one complete
+    short line with a check: Same wording as the
+    BSB. Cache v439.
+
 ## Design hierarchy (for builders)
 
 Moved out of the reader Guide in v377; readers
