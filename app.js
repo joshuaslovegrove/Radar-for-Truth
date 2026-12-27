@@ -1,3 +1,4 @@
+/* Serialize import v396 (Copilot, Joshua Dec 26 2026 10:53 PM): backup import replaces or merges through a sequence of removes and writes, so another tab exporting partway through could snapshot a mixed backup. The whole import — merge computed inside, snapshot, writes, and rollback — now holds the same cross-tab recovery/export lock, and exports wait for it; recovery writes the import starts drain before the lock releases, so a refused rollback word cannot land after an export that queued during the import. Without Web Locks the import announces in-flight and Export retries around it. BSB untouched. Cache v396. */
 /* Serialize recovery v395 (Copilot, Joshua Dec 26 2026 10:47 PM): a refused save in another tab could start after Export read recovery but before its snapshot, and its asynchronous recovery put could land too late for the file. Recovery puts/deletes, reconciliation, and the Export/Share/journal snapshot now serialize on one cross-tab Web Lock, so a write that started first lands before the snapshot reads, and a write that starts after the snapshot is plainly after it. Browsers without Web Locks announce in-flight recovery writes and Export retries its snapshot if one is detected, failing closed if writes keep landing. BSB untouched. Cache v395. */
 /* Malformed recovery v394 (Copilot, Joshua Dec 26 2026 10:42 PM): a recovery row without a string key and value was silently skipped while reconciliation could still report checked, letting Export proceed past unchecked recovery data. Malformed rows are now an explicit reconciliation failure: preserved untouched in IndexedDB, held raw in memory, named in a plain warning with a Keep raw recovery copy road for diagnosis, and Export fails closed while they stand. Valid rows beside them still restore. BSB untouched. Cache v394. */
 /* Preserve restore v393 (Copilot, Joshua Dec 26 2026 10:39 PM): committing a recovery restore can fail two ways — a newer commit made the row stale, or storage refused the stamp itself. recordWriteStamp now names which; only a proven-stale row is discarded. A storage-refused restore keeps its IndexedDB row and pending words, and reconciliation resolves unchecked so Export fails closed instead of proceeding without those words. BSB untouched. Cache v393. */
@@ -3516,7 +3517,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 395;
+const RADAR_BUILD = 396;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -3942,6 +3943,13 @@ const RECOVERY_INFLIGHT_PREFIX =
   "radar-recovery-inflight:";
 let recoveryLockTail = Promise.resolve();
 let recoveryInflightCount = 0;
+/* Serialize import v396: while an import holds
+   the recovery lock, its own recovery writes run
+   on the unlocked road and are tracked, so the
+   import can drain them before releasing the
+   lock instead of deadlocking against itself. */
+let importLockHeld = false;
+let importRecoveryWrites = null;
 let recoveryBroadcastSeq = 0;
 let recoveryChannel = null;
 try {
@@ -4058,8 +4066,11 @@ function recoveryPutNow(key, value, stamp) {
 function recoveryPut(key, value, stamp) {
   recoveryKeysKnown.add(key);
   beginRecoveryWrite();
-  return withRecoveryLock(() =>
-    recoveryPutNow(key, value, stamp))
+  const run = importLockHeld
+    ? recoveryPutNow(key, value, stamp)
+    : withRecoveryLock(() =>
+        recoveryPutNow(key, value, stamp));
+  const result = run
     .then(ok => { endRecoveryWrite(); return ok; },
       () => {
         endRecoveryWrite();
@@ -4070,6 +4081,10 @@ function recoveryPut(key, value, stamp) {
         }
         return false;
       });
+  if (importLockHeld && importRecoveryWrites) {
+    importRecoveryWrites.push(result);
+  }
+  return result;
 }
 function recoveryDeleteNow(key) {
   recoveryKeysKnown.delete(key);
@@ -4082,9 +4097,16 @@ function recoveryDelete(key) {
   }
   recoveryKeysKnown.delete(key);
   beginRecoveryWrite();
-  return withRecoveryLock(() => recoveryDeleteNow(key))
+  const run = importLockHeld
+    ? recoveryDeleteNow(key)
+    : withRecoveryLock(() => recoveryDeleteNow(key));
+  const result = run
     .then(ok => { endRecoveryWrite(); return ok; },
       () => { endRecoveryWrite(); return false; });
+  if (importLockHeld && importRecoveryWrites) {
+    importRecoveryWrites.push(result);
+  }
+  return result;
 }
 function safeLocalSet(key, value, quiet) {
   if (key === WRITE_STAMPS_KEY ||
@@ -4682,6 +4704,45 @@ function recoverySnapshotForExport(makeSnapshot,
         finish({ checked: false, snapshot: null });
       });
   });
+}
+
+/* Serialize import v396 (Copilot): backup
+   import and the Export snapshot hold the same
+   cross-tab lock, so no tab can export a mixed
+   backup partway through an import or its
+   rollback. The import announces in-flight
+   before queueing, so on the announcement road
+   (no Web Locks) Export detects it and retries
+   its snapshot until the import finishes,
+   failing closed if it never does. Recovery
+   writes started inside the import drain before
+   the lock releases: a refused rollback word
+   lands in recovery before any export that
+   queued during the import can snapshot.
+   Honest limit: a tab older than v396 takes no
+   import lock — the v391 fence stops its normal
+   saves and warns in the newer tab; reload it
+   before importing or exporting there. */
+function serializeBackupImport(runImport) {
+  beginRecoveryWrite();
+  const section = async () => {
+    importLockHeld = true;
+    importRecoveryWrites = [];
+    try {
+      const result = await runImport();
+      while (importRecoveryWrites.length) {
+        await Promise.allSettled(
+          importRecoveryWrites.splice(0));
+      }
+      return result;
+    } finally {
+      importLockHeld = false;
+      importRecoveryWrites = null;
+    }
+  };
+  return withRecoveryLock(section).then(
+    result => { endRecoveryWrite(); return result; },
+    err => { endRecoveryWrite(); throw err; });
 }
 
 /* Quiet reliability v86: count real activity since the
@@ -32560,7 +32621,27 @@ function setupBackup() {
     fileInput.value = "";
     say("Import cancelled. Nothing here was touched.");
   });
-  const applyImport = (data, verb) => {
+  let importBusy = false;
+  const applyImport = (makeData, verb) => {
+    /* Serialize import v396 (Copilot): the whole
+       import — merge computed inside, snapshot,
+       removes, writes, and rollback — holds the
+       same cross-tab lock as the Export snapshot,
+       so another tab's export waits instead of
+       copying a mixed backup partway through.
+       A cancel or a newly chosen file while this
+       import waits for the lock retires it before
+       anything is touched. */
+    if (importBusy || !pendingImport) return;
+    importBusy = true;
+    const token = pendingImport;
+    say("Importing — waiting for any export or " +
+      "recovery work in another tab to finish, so " +
+      "nothing is copied half-done…");
+    serializeBackupImport(() => {
+    if (pendingImport !== token) return;
+    const data = makeData();
+    if (!data) return;
     /* Dead ends fixed v54: snapshot first; if a write fails
        midway, put everything back exactly as it was rather
        than leaving a half-restored device. */
@@ -32609,24 +32690,39 @@ function setupBackup() {
     pendingImport = null;
     say(verb + ". Reloading so everything stands in its place…");
     setTimeout(() => location.reload(), 600);
+    }).catch(() => {
+      if (pendingImport === token) {
+        pendingImport = null;
+        confirmBox.classList.add("hidden");
+        say("Restore could not start — Radar could " +
+          "not take its turn safely. Nothing here was " +
+          "touched. Try the import again, or reload " +
+          "Radar and import then.");
+      }
+    }).finally(() => { importBusy = false; });
   };
   $("importRestoreBtn").addEventListener("click", () => {
     if (!pendingImport) return;
-    applyImport(pendingImport.data, "Replaced");
+    applyImport(() => pendingImport.data, "Replaced");
   });
   const mergeBtn = $("importMergeBtn");
   if (mergeBtn) mergeBtn.addEventListener("click", () => {
     if (!pendingImport) return;
-    const merged = mergeBackupData(backupData(),
-      pendingImport.data);
-    const problem = validateBackupData(merged);
-    if (problem) {
-      pendingImport = null;
-      confirmBox.classList.add("hidden");
-      say(problem);
-      return;
-    }
-    applyImport(merged, "Merged — both kept");
+    /* Merge is computed inside the import lock,
+       so what is here cannot change between the
+       merge and the writes that land it. */
+    applyImport(() => {
+      const merged = mergeBackupData(backupData(),
+        pendingImport.data);
+      const problem = validateBackupData(merged);
+      if (problem) {
+        pendingImport = null;
+        confirmBox.classList.add("hidden");
+        say(problem);
+        return null;
+      }
+      return merged;
+    }, "Merged — both kept");
   });
   fileInput.addEventListener("change", () => {
     const file = fileInput.files && fileInput.files[0];
@@ -32729,7 +32825,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v395";
+const OFFLINE_CACHE = "radar-reference-completion-v396";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

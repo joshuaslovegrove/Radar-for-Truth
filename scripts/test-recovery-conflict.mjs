@@ -10,7 +10,8 @@
    10:36 PM; v393 preserve-restore case,
    10:39 PM; v394 malformed-recovery case,
    10:42 PM; v395 serialize-recovery case,
-   10:47 PM).
+   10:47 PM; v396 serialize-import case,
+   10:53 PM).
    Extracts compareWriteStamps and recoveryDecision
    from app.js itself, then simulates two tabs
    sharing one localStorage, one write-stamp map,
@@ -1308,6 +1309,8 @@ expect("newer presence save stands",
     " \"radar-recovery-inflight:\";\n" +
     "let recoveryLockTail = Promise.resolve();\n" +
     "let recoveryInflightCount = 0;\n" +
+    "let importLockHeld = false;\n" +
+    "let importRecoveryWrites = null;\n" +
     "let recoveryBroadcastSeq = 0;\n" +
     "let recoveryChannel = null;\n" +
     "const writeTabId = " + JSON.stringify(tabId) +
@@ -1332,8 +1335,10 @@ expect("newer presence save stands",
     extract("awaitRecoveryReconciliation") + "\n" +
     extract("recoverySnapshotFallback") + "\n" +
     extract("recoverySnapshotForExport") + "\n" +
+    extract("serializeBackupImport") + "\n" +
     "return { recoveryPut, recoveryDelete," +
     " recoverySnapshotForExport," +
+    " serializeBackupImport," +
     " pendingFailedWrites };")(
     (mode, run) => {
       let apply = null;
@@ -1449,6 +1454,144 @@ expect("newer presence save stands",
       snap.checked, false);
     expect("stuck in-flight snapshot discarded",
       snap.snapshot, null);
+  }
+  /* Serialize import v396: backup import holds
+     the same lock as the Export snapshot, so no
+     tab exports a mixed backup partway through
+     an import or its rollback. */
+  const sleep = ms =>
+    new Promise(resolve => setTimeout(resolve, ms));
+  const bothKeys = shared => () =>
+    shared.ls[KEY] + "|" + shared.ls["radar.seeds"];
+
+  /* Import first: tab B imports in steps with a
+     pause between writes; tab A exports during
+     it and must wait for the complete state. */
+  {
+    const shared = freshShared();
+    shared.ls["radar.seeds"] = "old seeds";
+    const locks = makeLockManager();
+    const tabB = makeTabEnv("tabB", shared,
+      { locks }, 0);
+    const tabA = makeTabEnv("tabA", shared,
+      { locks }, 0);
+    const importing = tabB.serializeBackupImport(
+      async () => {
+        shared.ls[KEY] = "imported journal";
+        await sleep(30);
+        shared.ls["radar.seeds"] = "imported seeds";
+      });
+    const snap = await tabA.recoverySnapshotForExport(
+      bothKeys(shared), 2000);
+    expect("import-first export checked",
+      snap.checked, true);
+    expect("import-first snapshot complete, never mixed",
+      snap.snapshot, "imported journal|imported seeds");
+    await importing;
+  }
+
+  /* Export first: tab A holds the snapshot
+     section while its recovery read is delayed;
+     tab B's import waits, so the file is the
+     pre-import state whole, and the next export
+     carries the imported state whole. */
+  {
+    const shared = freshShared();
+    shared.getDelay = 25;
+    const locks = makeLockManager();
+    const tabA = makeTabEnv("tabA", shared,
+      { locks }, 0);
+    const tabB = makeTabEnv("tabB", shared,
+      { locks }, 0);
+    const exporting = tabA.recoverySnapshotForExport(
+      () => shared.ls[KEY], 2000);
+    const importing = tabB.serializeBackupImport(
+      async () => {
+        shared.ls[KEY] = "imported words";
+      });
+    const snap = await exporting;
+    expect("export-first snapshot pre-import whole",
+      snap.snapshot, "old words");
+    await importing;
+    shared.getDelay = 0;
+    const next = await tabA.recoverySnapshotForExport(
+      () => shared.ls[KEY], 2000);
+    expect("next export imported whole",
+      next.snapshot, "imported words");
+  }
+
+  /* Rollback: the import writes partway, fails,
+     and rolls back inside the same lock hold;
+     an export during it waits and snapshots the
+     rolled-back state, never the half-import. */
+  {
+    const shared = freshShared();
+    const locks = makeLockManager();
+    const tabB = makeTabEnv("tabB", shared,
+      { locks }, 0);
+    const tabA = makeTabEnv("tabA", shared,
+      { locks }, 0);
+    const importing = tabB.serializeBackupImport(
+      async () => {
+        shared.ls[KEY] = "half imported";
+        await sleep(30);
+        shared.ls[KEY] = "old words";
+      });
+    const snap = await tabA.recoverySnapshotForExport(
+      () => shared.ls[KEY], 2000);
+    expect("rollback export checked", snap.checked, true);
+    expect("rollback snapshot never half-imported",
+      snap.snapshot, "old words");
+    await importing;
+  }
+
+  /* Announcement road (no Web Locks): the import
+     announces in-flight, Export detects it,
+     retries, and snapshots the complete state. */
+  {
+    const shared = freshShared();
+    shared.ls["radar.seeds"] = "old seeds";
+    const tabB = makeTabEnv("tabB", shared, {}, 0);
+    const tabA = makeTabEnv("tabA", shared, {}, 0);
+    const importing = tabB.serializeBackupImport(
+      async () => {
+        shared.ls[KEY] = "imported journal";
+        await sleep(30);
+        shared.ls["radar.seeds"] = "imported seeds";
+      });
+    const snap = await tabA.recoverySnapshotForExport(
+      bothKeys(shared), 2000);
+    expect("announcement import export checked",
+      snap.checked, true);
+    expect("announcement import snapshot complete",
+      snap.snapshot, "imported journal|imported seeds");
+    await importing;
+  }
+
+  /* Recovery drain: a refused rollback word's
+     recovery put starts inside the import and
+     lands 30ms later; an export queued during
+     the import must still carry it, because the
+     import drains its recovery writes before
+     releasing the lock. */
+  {
+    const shared = freshShared();
+    const locks = makeLockManager();
+    const tabB = makeTabEnv("tabB", shared,
+      { locks }, 30);
+    const tabA = makeTabEnv("tabA", shared,
+      { locks }, 0);
+    const importing = tabB.serializeBackupImport(
+      async () => {
+        tabB.recoveryPut(KEY, "rollback refused words",
+          [4000, 1, "tabB"]);
+      });
+    const snap = await tabA.recoverySnapshotForExport(
+      () => shared.ls[KEY], 2000);
+    expect("drain export checked", snap.checked, true);
+    expect("queued export carries drained recovery word",
+      snap.snapshot, "rollback refused words");
+    await importing;
   }
 }
 

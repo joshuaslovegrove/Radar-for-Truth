@@ -7558,6 +7558,55 @@ via OpenBible.info are CC BY 4.0. Full list in
     Download All unchanged, 217 files, about
     92 MB. Cache v395.
 
+225fd. Serialize import v396
+    - Backup import replaces or
+      merges through a sequence of
+      removes and writes, so
+      another tab exporting
+      partway through could
+      snapshot a mixed backup
+      (Copilot audit).
+    - The whole import now holds
+      the same cross-tab lock as
+      the Export snapshot: merge
+      computed inside, snapshot,
+      writes, and rollback, and
+      exports wait for it.
+    - Recovery writes the import
+      starts drain before the lock
+      releases, so a refused
+      rollback word lands in
+      recovery before an export
+      that queued during the
+      import can snapshot.
+    - Without Web Locks, the
+      import announces in-flight
+      and Export retries its
+      snapshot around it, failing
+      closed if it never finishes.
+    - A cancel or newly chosen
+      file while an import waits
+      for the lock retires it
+      before anything is touched.
+    - Honest limit: a tab older
+      than v396 takes no import
+      lock (the v391 fence stops
+      its normal saves and warns;
+      reload it before importing
+      or exporting there).
+    - Test cases: import-first
+      export waits for complete
+      state, export-first import
+      waits, rollback never
+      snapshotted mixed,
+      announcement-road retry,
+      recovery drain before
+      queued export in
+      scripts/test-recovery-conflict.mjs.
+    BSB untouched.
+    Download All unchanged, 217 files, about
+    92 MB. Cache v396.
+
 ## Design hierarchy (for builders)
 
 Moved out of the reader Guide in v377; readers
