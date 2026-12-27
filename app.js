@@ -1,3 +1,4 @@
+/* Duplicate import-window IDs v415 (Copilot, Joshua Dec 27 2026 12:50 AM): validImportWindowRecord required only a nonempty ID and readImportWindowRecords validated each record independently, while crash recovery looks up the pre-import snapshot by ID alone. Two otherwise-valid windows in different tabs sharing one ID could therefore read and restore the same snapshot. Duplicate IDs are now detected across the full window set, including a parseable ID on a record malformed for another reason; every conflicting raw record is malformed and preserved untouched, so recovery, Export, later imports, and ordinary saves fail closed or defer through the v412 road. An active import whose ID gains a duplicate is fenced before further writes and keeps its window and snapshot instead of deleting the ambiguous row. Honest limits: a tab older than v415 still accepts duplicate IDs, so reload older tabs; clearing site data can erase recovery; exported .json remains the only guaranteed copy. BSB untouched. Cache v415. */
 /* Marker timestamps v414 (Copilot, Joshua Dec 27 2026 12:44 AM): validImportWindowRecord checked lifecycle timestamps were finite but not plausible, so completedAt 0 could read as proof an import finished and skip snapshot recovery over partially replaced data. Completion, recovery, and cleanup markers must now be positive, stand at or after startedAt, and at or before endedAt when an end stands, with cleanup never before completion; heartbeat and end likewise cannot precede start. Equality is allowed because recovery and cleanup write their marker in the same millisecond as endedAt. Implausible times are malformed and fail closed through the v412 road, raw record preserved. Honest limits: a tab older than v414 still accepts such a record, so reload older tabs; clearing site data can erase recovery; exported .json remains the only guaranteed copy. BSB untouched. Cache v414. */
 /* Malformed import window v412 (Copilot, Joshua Dec 27 2026 12:33 AM): readImportWindows silently skipped a window record it could not parse or validate, so if that record belonged to an active or interrupted import, recovery and Export could proceed without seeing the window and treat partially replaced data as complete. A malformed import-window record is now preserved raw and untouched, and blocks recovery, Export on both snapshot roads, and a later import, with a plain diagnostic naming the damaged import record; ordinary saves defer as they do inside a running import, and the raw recovery copy and the paused-recovery copy both carry the record exactly as found. Valid recovery rows do not restore while it stands, because a snapshot restore after them could erase words they held. Honest limits: a malformed window can keep recovery and Export paused until the record is dealt with; a tab older than v412 still skips such a record, so reload older tabs; clearing site data can erase recovery; exported .json remains the only guaranteed copy. BSB untouched. Cache v412. */
 /* Validate paused copy payload v411 (Copilot, Joshua Dec 27 2026 12:27 AM): v410 compared localStorage signatures before and after the paused-recovery capture, but never checked the captured currentData payload itself against that signed state. A cross-tab write sequence that changed two radar.* keys during the key-by-key capture and restored the originals before the final signature check left matching signatures around a mixed payload. The captured radar.* values are now compared directly with the signed localStorage state on both sides of the capture; any mismatch retries the capture whole, and repeated change fails closed with no copy. Honest limits: a tab older than v395 takes no lock, so its writes are caught by the payload and change checks only if they land during a capture; a write that lands after the final check is after the snapshot point and rides the next copy. Clearing site data can erase recovery; exported .json remains the only guaranteed copy. BSB untouched. Cache v411. */
@@ -3538,7 +3539,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 414;
+const RADAR_BUILD = 415;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -4910,8 +4911,7 @@ function validImportWindowRecord(w, keyTab) {
   return true;
 }
 function readImportWindowRecords() {
-  const windows = [];
-  const malformed = [];
+  const entries = [];
   try {
     for (let i = 0; i < localStorage.length; i++) {
       const k = localStorage.key(i);
@@ -4922,26 +4922,63 @@ function readImportWindowRecords() {
       const keyTab =
         k.slice(IMPORT_WINDOW_PREFIX.length);
       let raw = null;
+      let id = null;
       try {
         raw = localStorage.getItem(k);
         if (raw === null) continue; /* just removed */
         const w = JSON.parse(raw);
-        if (validImportWindowRecord(w, keyTab)) {
-          windows.push(w);
-        } else {
-          malformed.push({ key: k, tab: keyTab, raw });
+        if (w && typeof w === "object" &&
+            !Array.isArray(w) &&
+            typeof w.id === "string" && w.id) {
+          id = w.id;
         }
+        entries.push({ key: k, tab: keyTab, raw, id,
+          window: validImportWindowRecord(w, keyTab)
+            ? w : null });
       } catch (e) {
-        malformed.push({ key: k, tab: keyTab, raw,
-          unreadable: raw === null });
+        entries.push({ key: k, tab: keyTab, raw, id,
+          window: null, unreadable: raw === null });
       }
     }
   } catch (e) {
     /* Storage itself cannot be enumerated, so no
        import window can be proven absent. */
-    malformed.push({ key: null, tab: null,
-      raw: null, unreadable: true });
+    entries.push({ key: null, tab: null,
+      raw: null, id: null, window: null,
+      unreadable: true });
   }
+  /* Duplicate import-window IDs v415 (Copilot):
+     recovery finds the pre-import snapshot by
+     window ID alone, so ID uniqueness is a
+     property of the whole set, not of one
+     record. Count every parseable ID, including
+     one on a record malformed for another
+     reason. Every conflicting raw record is
+     malformed and preserved untouched; none of
+     them may claim the shared snapshot row. */
+  const counts = Object.create(null);
+  entries.forEach(entry => {
+    if (entry.id) {
+      counts[entry.id] = (counts[entry.id] || 0) + 1;
+    }
+  });
+  const windows = [];
+  const malformed = [];
+  entries.forEach(entry => {
+    const duplicate = !!(entry.id &&
+      counts[entry.id] > 1);
+    if (entry.window && !duplicate) {
+      windows.push(entry.window);
+      return;
+    }
+    const damaged = { key: entry.key,
+      tab: entry.tab, raw: entry.raw, id: entry.id };
+    if (duplicate) {
+      damaged.duplicateImportWindowId = true;
+    }
+    if (entry.unreadable) damaged.unreadable = true;
+    malformed.push(damaged);
+  });
   return { windows, malformed };
 }
 function readImportWindows() {
@@ -5093,11 +5130,23 @@ function activeImportWindowStanding() {
      ended the window while this tab was
      suspended, this tab must not resume writing
      over the restored state. Every import write
-     checks the standing window first. */
+     checks the standing window first.
+     Duplicate import-window IDs v415: judge the
+     full set, not this tab's record alone. If
+     another record now carries this import's
+     ID, the snapshot row is ambiguous, so this
+     import is fenced before any further write,
+     rollback included. */
   if (!activeImportWindowId) return true;
   try {
-    const w = JSON.parse(localStorage.getItem(
-      IMPORT_WINDOW_PREFIX + writeTabId) || "null");
+    const records = readImportWindowRecords();
+    if (records.malformed.some(m =>
+        m.id === activeImportWindowId ||
+        m.unreadable)) {
+      return false;
+    }
+    const w = records.windows.find(
+      win => win.tab === writeTabId);
     return !!(w && w.id === activeImportWindowId &&
       !w.endedAt && !w.recoveredAt);
   } catch (e) { return false; }
@@ -7082,6 +7131,17 @@ function serializeBackupImport(runImport) {
     return false;
   };
   const finishImportSnapshot = async () => {
+    /* Duplicate import-window IDs v415: never
+       delete a snapshot row another window also
+       claims, and never overwrite either raw
+       conflicting record to end this window.
+       Keep both standing for diagnosis; every
+       consumer fails closed meanwhile. */
+    if (malformedImportWindows().some(m =>
+        m.id === windowId)) {
+      keepWindowForRecovery = true;
+      return false;
+    }
     if (!markImportCompleted()) return false;
     if (await deleteImportSnapshot(windowId)) {
       snapshotPersisted = false;
@@ -7324,6 +7384,14 @@ function serializeBackupImport(runImport) {
          whole: an import without crash recovery
          is exactly the partial-state risk this
          protocol exists to close. */
+      if (malformedImportWindows().some(m =>
+          m.id === windowId)) {
+        keepWindowForRecovery = true;
+        const damaged = new Error(
+          "malformed import window record");
+        damaged.malformedImportWindow = true;
+        throw damaged;
+      }
       snapshotData = captureImportSnapshotData();
       if (!await persistImportSnapshot(windowId,
           writeTabId, windowStartedAt, snapshotData)) {
@@ -7334,6 +7402,18 @@ function serializeBackupImport(runImport) {
         throw refused;
       }
       snapshotPersisted = true;
+      if (malformedImportWindows().some(m =>
+          m.id === windowId)) {
+        /* A duplicate claimed this ID while the
+           snapshot persisted. The row is now
+           ambiguous: preserve it and both raw
+           records instead of deleting or writing. */
+        keepWindowForRecovery = true;
+        const damaged = new Error(
+          "malformed import window record");
+        damaged.malformedImportWindow = true;
+        throw damaged;
+      }
       if (!writeWindow(null, "running")) {
         await deleteImportSnapshot(windowId);
         snapshotPersisted = false;
@@ -35682,7 +35762,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v414";
+const OFFLINE_CACHE = "radar-reference-completion-v415";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

@@ -32,7 +32,8 @@
    import window case, 12:33 AM; v413
    impossible import-window state case,
    12:40 AM; v414 marker timestamps case,
-   12:44 AM).
+   12:44 AM; v415 duplicate import-window
+   IDs case, 12:50 AM).
    Extracts compareWriteStamps and recoveryDecision
    from app.js itself, then simulates two tabs
    sharing one localStorage, one write-stamp map,
@@ -4259,6 +4260,241 @@ expect("newer presence save stands",
       snap.checked, true);
     expect(label + " control snapshot stands",
       snap.snapshot, "old words");
+  }
+
+
+  /* Duplicate import-window IDs v415
+     (Copilot's case): two otherwise-valid
+     running windows in different tabs carry
+     the same ID, and recovery finds the
+     pre-import snapshot by ID alone. Neither
+     may claim that row. Both raw records are
+     malformed and preserved, recovery stands
+     down unchecked over partial data, Export
+     fails closed on both roads, a later
+     import never starts, and an ordinary save
+     defers. */
+  {
+    const shared = freshShared();
+    const snapId = seedCrashedImport(shared, 31000);
+    const rawC =
+      shared.ls["radar-import-window:tabC"];
+    const at = Date.now() - 31000;
+    const rawD = JSON.stringify({ id: snapId,
+      tab: "tabD", startedAt: at,
+      heartbeatAt: at, phase: "running",
+      snapshotProtocol: 1,
+      snapshotPersisted: true, endedAt: null });
+    shared.ls["radar-import-window:tabD"] = rawD;
+    shared.rows[KEY] = { key: KEY,
+      value: "refused words",
+      stamp: [Date.now(), 1, "tabB"],
+      at: Date.now() };
+    const locks = makeLockManager();
+    const tabA = makeTabEnv("tabA", shared,
+      { locks }, 0);
+    expect("duplicate window IDs recovery unchecked",
+      await tabA.awaitRecoveryReconciliation(2000),
+      false);
+    expect("duplicate window IDs data untouched",
+      bothKeys(shared)(),
+      "half imported|half seeds");
+    expect("duplicate window ID first raw preserved",
+      shared.ls["radar-import-window:tabC"], rawC);
+    expect("duplicate window ID second raw preserved",
+      shared.ls["radar-import-window:tabD"], rawD);
+    expect("duplicate window IDs snapshot row kept",
+      "__radar_import_snapshot__:" + snapId in
+        shared.rows, true);
+    expect("duplicate window IDs ordinary row kept",
+      shared.rows[KEY].value, "refused words");
+    const snapLock =
+      await tabA.recoverySnapshotForExport(
+        bothKeys(shared), 2000);
+    expect("duplicate window IDs lock export unchecked",
+      snapLock.checked, false);
+    expect("duplicate window IDs lock export named",
+      snapLock.malformedImportWindow, true);
+    const tabNoLock = makeTabEnv("tabE", shared,
+      {}, 0);
+    const snapAnnounce =
+      await tabNoLock.recoverySnapshotForExport(
+        bothKeys(shared), 2000);
+    expect("duplicate window IDs announce export unchecked",
+      snapAnnounce.checked, false);
+    expect("duplicate window IDs announce export named",
+      snapAnnounce.malformedImportWindow, true);
+    let importRan = false;
+    let importRefused = null;
+    await tabA.serializeBackupImport(async () => {
+      importRan = true;
+      shared.ls[KEY] = "later imported words";
+    }).catch(err => { importRefused = err; });
+    expect("duplicate window IDs later import refused",
+      !!(importRefused &&
+        importRefused.malformedImportWindow), true);
+    expect("duplicate window IDs later import never ran",
+      importRan, false);
+    expect("duplicate window IDs save defers",
+      tabA.safeLocalSet(KEY, "new words"), false);
+    expect("duplicate window IDs save not landed",
+      shared.ls[KEY], "half imported");
+    expect("duplicate window IDs save pending kept",
+      tabA.pendingFailedWrites[KEY], "new words");
+    const paused = JSON.parse(
+      await tabA.pausedRecoveryCopyText([]));
+    expect("paused copy carries both duplicate windows",
+      paused.malformedImportWindows.length, 2);
+    expect("paused copy duplicate raws exact",
+      paused.malformedImportWindows
+        .map(m => m.raw).sort().join("\n"),
+      [rawC, rawD].sort().join("\n"));
+    expect("paused copy duplicates named duplicate",
+      paused.malformedImportWindows.every(m =>
+        m.duplicateImportWindowId === true &&
+        m.id === snapId), true);
+    expect("paused copy duplicate snapshot row preserved",
+      paused.recoveryRows.some(r =>
+        r.key ===
+          "__radar_import_snapshot__:" + snapId),
+      true);
+    expect("paused copy duplicates leave raws untouched",
+      shared.ls["radar-import-window:tabC"] +
+        "|" + shared.ls["radar-import-window:tabD"],
+      rawC + "|" + rawD);
+  }
+
+  /* Duplicate import-window IDs v415: the
+     full set decides. A duplicate ID on a
+     record malformed for another reason still
+     poisons the otherwise-valid record, and
+     two ended completed records sharing an ID
+     are malformed too — no lifecycle state
+     makes the shared snapshot row safe. */
+  for (const [label, second] of [
+    ["duplicate with malformed twin", at => ({
+      id: "shared:1:id", tab: "tabD",
+      startedAt: at, heartbeatAt: at,
+      phase: "running", snapshotProtocol: 1,
+      snapshotPersisted: true,
+      completedAt: 0, endedAt: at + 1000 })],
+    ["duplicate ended completed", at => ({
+      id: "shared:1:id", tab: "tabD",
+      startedAt: at, heartbeatAt: at + 500,
+      phase: "running", snapshotProtocol: 1,
+      snapshotPersisted: true,
+      completedAt: at + 500,
+      endedAt: at + 1000 })],
+  ]) {
+    const shared = freshShared();
+    shared.ls[KEY] = "half imported";
+    const at = Date.now() - 10000;
+    const first = label === "duplicate ended completed"
+      ? { id: "shared:1:id", tab: "tabC",
+          startedAt: at, heartbeatAt: at + 500,
+          phase: "running", snapshotProtocol: 1,
+          snapshotPersisted: true,
+          completedAt: at + 500,
+          endedAt: at + 1000 }
+      : { id: "shared:1:id", tab: "tabC",
+          startedAt: at, heartbeatAt: at,
+          phase: "running", snapshotProtocol: 1,
+          snapshotPersisted: true,
+          endedAt: null };
+    const rawC = JSON.stringify(first);
+    const rawD = JSON.stringify(second(at));
+    shared.ls["radar-import-window:tabC"] = rawC;
+    shared.ls["radar-import-window:tabD"] = rawD;
+    const locks = makeLockManager();
+    const tabA = makeTabEnv("tabA", shared,
+      { locks }, 0);
+    const snap = await tabA.recoverySnapshotForExport(
+      () => shared.ls[KEY], 2000);
+    expect(label + " export unchecked",
+      snap.checked, false);
+    expect(label + " export named malformed",
+      snap.malformedImportWindow, true);
+    expect(label + " raws preserved",
+      shared.ls["radar-import-window:tabC"] +
+        "|" + shared.ls["radar-import-window:tabD"],
+      rawC + "|" + rawD);
+    expect(label + " partial data untouched",
+      shared.ls[KEY], "half imported");
+  }
+
+  /* Duplicate import-window IDs v415 control:
+     the same crashed import with a unique ID
+     still recovers whole and Export stands. */
+  {
+    const shared = freshShared();
+    seedCrashedImport(shared, 31000);
+    const locks = makeLockManager();
+    const tabA = makeTabEnv("tabA", shared,
+      { locks }, 0);
+    expect("unique window ID recovery checked",
+      await tabA.awaitRecoveryReconciliation(2000),
+      true);
+    expect("unique window ID snapshot restored",
+      bothKeys(shared)(), "old words|old seeds");
+    const snap = await tabA.recoverySnapshotForExport(
+      bothKeys(shared), 2000);
+    expect("unique window ID export checked",
+      snap.checked, true);
+    expect("unique window ID export snapshot stands",
+      snap.snapshot, "old words|old seeds");
+  }
+
+  /* Duplicate import-window IDs v415 active
+     road: a duplicate claiming this import's
+     ID appears while it runs. Further import
+     writes fence, the ambiguous snapshot row
+     is not deleted, and neither raw record is
+     overwritten to end the window. */
+  {
+    const shared = freshShared();
+    const locks = makeLockManager();
+    const tabA = makeTabEnv("tabA", shared,
+      { locks }, 0);
+    let writeDuringCollision = null;
+    let rawA = null;
+    let rawD = null;
+    const result = await tabA.serializeBackupImport(
+      async context => {
+        const at = Date.now() - 1000;
+        rawA =
+          shared.ls["radar-import-window:tabA"];
+        rawD = JSON.stringify({
+          id: context.windowId, tab: "tabD",
+          startedAt: at, heartbeatAt: at,
+          phase: "running", snapshotProtocol: 1,
+          snapshotPersisted: true,
+          endedAt: null });
+        shared.ls["radar-import-window:tabD"] =
+          rawD;
+        writeDuringCollision =
+          tabA.safeLocalSet(KEY,
+            "collision imported words", true);
+      });
+    expect("active duplicate fences import write",
+      writeDuringCollision, false);
+    expect("active duplicate write not landed",
+      shared.ls[KEY], "old words");
+    expect("active duplicate marker refused named",
+      result.importCompletionMarkerRefused, true);
+    expect("active duplicate snapshot row kept",
+      Object.keys(shared.rows).some(k =>
+        k.indexOf("__radar_import_snapshot__:") === 0),
+      true);
+    expect("active duplicate own raw preserved",
+      shared.ls["radar-import-window:tabA"], rawA);
+    expect("active duplicate other raw preserved",
+      shared.ls["radar-import-window:tabD"], rawD);
+    const snap = await tabA.recoverySnapshotForExport(
+      () => shared.ls[KEY], 2000);
+    expect("active duplicate export unchecked",
+      snap.checked, false);
+    expect("active duplicate export named malformed",
+      snap.malformedImportWindow, true);
   }
 
   /* Control: no import running, save lands now. */

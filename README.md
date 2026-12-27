@@ -8894,6 +8894,83 @@ via OpenBible.info are CC BY 4.0. Full list in
     Download All unchanged, 217 files, about
     92 MB. Cache v414.
 
+225fw. Duplicate import-window IDs v415
+    - validImportWindowRecord
+      required only a
+      nonempty ID, and
+      readImportWindowRecords
+      validated each record
+      independently, while
+      crash recovery looks
+      up the pre-import
+      snapshot by ID alone.
+      Two otherwise-valid
+      windows in different
+      tabs sharing one ID
+      could therefore read
+      and restore the same
+      snapshot (Copilot
+      audit).
+    - Duplicate IDs are
+      now detected across
+      the full window set,
+      including a parseable
+      ID on a record
+      malformed for another
+      reason. Every
+      conflicting raw record
+      is malformed and
+      preserved untouched;
+      recovery, Export on
+      both roads, and later
+      imports fail closed,
+      and ordinary saves
+      defer. An active
+      import whose ID gains
+      a duplicate is fenced
+      before further writes
+      and keeps its window
+      and snapshot instead
+      of deleting the
+      ambiguous row.
+    - Honest limits: a tab
+      older than v415 still
+      accepts duplicate IDs,
+      so reload older tabs.
+      Clearing site data can
+      erase recovery;
+      exported .json remains
+      the only guaranteed
+      copy.
+    - Test cases: two-tab
+      running collision
+      beside partial data
+      and its snapshot —
+      recovery unchecked,
+      Export fails closed
+      both roads, later
+      import refused, save
+      defers, both raws
+      exact in storage and
+      the paused copy —
+      plus duplicate with a
+      malformed twin,
+      duplicate ended
+      completed records,
+      unique-ID recovery
+      control, and a
+      duplicate appearing
+      during an active
+      import fencing its
+      write and preserving
+      window and snapshot,
+      in
+      scripts/test-recovery-conflict.mjs
+      (604 cases).
+    BSB untouched.
+    Download All unchanged, 217 files, about
+    92 MB. Cache v415.
+
 ## Design hierarchy (for builders)
 
 Moved out of the reader Guide in v377; readers
