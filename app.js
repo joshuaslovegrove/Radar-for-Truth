@@ -1,3 +1,4 @@
+/* Import arbitration v401 (Copilot, Joshua Dec 26 2026 11:16 PM): without Web Locks the recovery lock is only a same-tab queue, so two tabs could publish import windows and import concurrently, writes and rollbacks interleaving. The window record now carries a phase — claiming until a tab wins arbitration, then running. On the fallback road a tab runs only when no other tab is running and no earlier claimant stands (startedAt, then id), rechecks after marking itself running, and backs off to claiming if another tab marked running in the gap; a pre-v401 window with no phase blocks like a running import. If the other import never finishes, this one stops before touching data with a plain wait-and-retry message, backup stays chosen. Honest limit: a tab older than v401 does not arbitrate and can still start inside this tab's import; the v391 fence stops its normal saves and warns in the newer tab. BSB untouched. Cache v401. */
 /* Import window record v400 (Copilot, Joshua Dec 26 2026 11:12 PM): writeWindow swallowed localStorage failures and the import proceeded regardless, so if storage refused the import-window start record other tabs could not see the import — saves could land inside it and Export could miss it. The start record is now verified by read-back before any data is touched; if it was not stored, the import stops whole with a plain message, nothing touched, and the backup stays chosen so the reader can free space and try again. Heartbeat and end writes still ride the standing unended record, so a late or refused heartbeat never hides a running import (v398). BSB untouched. Cache v400. */
 /* No-lock export import window v399 (Copilot, Joshua Dec 26 2026 11:09 PM): on the announcement road (no Web Locks) Export retried on recovery-write markers, but an in-flight marker goes stale after thirty seconds while an import heartbeat updates a separate window record, so a long import could outlast the marker and Export could snapshot partially replaced data. The fallback now checks for an unended import window in another tab before snapshotting and waits for it to end, rechecks the window signature after the snapshot so an import that started (or started and ended) during it retries, and fails closed with a plain wait-and-retry message if the import does not end by the deadline. Honest limit: a tab older than v397 announces no window, and a window record refused by full storage can still hide an import on this road. BSB untouched. Cache v399. */
 /* Delayed heartbeat v398 (Copilot, Joshua Dec 26 2026 11:03 PM): a backgrounded or suspended importing tab can miss its five-second heartbeat while the import is still running, and the old fifteen-second stale cutoff then let another tab save inside the import, where rollback could erase it. An unended import window now stays active however late its heartbeat is; when the heartbeat is late, waiting writes queue on the same cross-tab lock the import holds, so they land only after the import truly releases it (or before its snapshot if it never took the lock). Without Web Locks an unended window keeps writes waiting, pending plus flagged recovery, and a reload restores them. BSB untouched. Cache v398. */
@@ -3521,7 +3522,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 400;
+const RADAR_BUILD = 401;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -5108,12 +5109,35 @@ function serializeBackupImport(runImport) {
   const windowId = writeTabId + ":" + Date.now() +
     ":" + Math.random().toString(36).slice(2, 8);
   const windowKey = IMPORT_WINDOW_PREFIX + writeTabId;
-  const writeWindow = endedAt => {
+  /* Import arbitration v401 (Copilot): without
+     Web Locks the recovery lock is only a
+     same-tab queue, so two tabs could publish
+     windows and import concurrently, writes and
+     rollbacks interleaving. The window now
+     carries a phase: claiming until this tab
+     wins arbitration, then running. On the
+     fallback road a tab runs only when no other
+     tab is running and no earlier claimant
+     stands (startedAt, then id, decides), and
+     it rechecks after marking itself running,
+     backing off to claiming if another tab
+     marked running in the gap. A window with
+     no phase is a pre-v401 import already under
+     way, so it blocks like a running one.
+     Honest limit: a tab older than v401 does
+     not arbitrate, so it can still start inside
+     this tab's import; the v391 fence stops its
+     normal saves and warns in the newer tab —
+     reload it before importing there. */
+  let windowPhase = "claiming";
+  const writeWindow = (endedAt, phase) => {
+    const nextPhase = phase || windowPhase;
     try {
       localStorage.setItem(windowKey, JSON.stringify({
         id: windowId, tab: writeTabId,
         startedAt: windowStartedAt,
         heartbeatAt: Date.now(),
+        phase: nextPhase,
         endedAt: endedAt || null }));
       /* Import window record v400 (Copilot):
          a swallowed refusal here hid the import
@@ -5122,11 +5146,67 @@ function serializeBackupImport(runImport) {
          carrying this window's id counts. */
       const stored = JSON.parse(
         localStorage.getItem(windowKey) || "null");
-      return !!(stored && stored.id === windowId &&
+      const stands = !!(stored &&
+        stored.id === windowId &&
         stored.tab === writeTabId &&
+        stored.phase === nextPhase &&
         (endedAt ? stored.endedAt === endedAt
           : !stored.endedAt));
+      if (stands) windowPhase = nextPhase;
+      return stands;
     } catch (e) { return false; }
+  };
+  const arbitrateImportWindow = async () => {
+    const sleep = ms => new Promise(
+      resolve => setTimeout(resolve, ms));
+    const deadline = Date.now() + 120000;
+    const others = () => readImportWindows().filter(
+      w => w.tab !== writeTabId && !w.endedAt);
+    const earlierClaimant = w =>
+      w.phase === "claiming" &&
+      (w.startedAt < windowStartedAt ||
+        (w.startedAt === windowStartedAt &&
+          w.id < windowId));
+    const blocking = () => others().some(w =>
+      w.phase !== "claiming" || earlierClaimant(w));
+    /* Let a simultaneous tab publish its claim
+       before either decides, so the priority
+       order, not publish timing, picks the one
+       import that runs first. */
+    await sleep(75);
+    for (;;) {
+      if (!blocking()) {
+        if (!writeWindow(null, "running")) {
+          const refused = new Error(
+            "import window record refused");
+          refused.importWindowRefused = true;
+          throw refused;
+        }
+        await sleep(25);
+        if (!others().some(
+            w => w.phase !== "claiming")) {
+          return;
+        }
+        /* Another tab marked running in the gap:
+           back off to claiming and wait its turn
+           out. If the back-off record is refused,
+           stop whole rather than leave two running
+           records waiting on each other. */
+        if (!writeWindow(null, "claiming")) {
+          const refused = new Error(
+            "import window record refused");
+          refused.importWindowRefused = true;
+          throw refused;
+        }
+      }
+      if (Date.now() >= deadline) {
+        const timedOut = new Error(
+          "another import is still running");
+        timedOut.importArbitrationTimeout = true;
+        throw timedOut;
+      }
+      await sleep(50);
+    }
   };
   const windowStartedAt = Date.now();
   try {
@@ -5163,6 +5243,17 @@ function serializeBackupImport(runImport) {
     importLockHeld = true;
     importRecoveryWrites = [];
     try {
+      if (recoveryLockSupported()) {
+        /* The Web Lock already serializes imports
+           across tabs; mark running so saves and
+           Export in other tabs see the phase. A
+           refused phase write still leaves the
+           unended claiming record standing, which
+           they wait on just the same. */
+        writeWindow(null, "running");
+      } else {
+        await arbitrateImportWindow();
+      }
       const result = await runImport();
       while (importRecoveryWrites.length) {
         await Promise.allSettled(
@@ -33163,6 +33254,20 @@ function setupBackup() {
             "the import button again.");
           return;
         }
+        if (err && err.importArbitrationTimeout) {
+          /* Import arbitration v401: another tab's
+             import never finished its turn, so this
+             one stopped before touching data. The
+             backup stays chosen for a retry. */
+          say("Restore could not start — another " +
+            "import is still running in another " +
+            "tab, so this one waited its turn and " +
+            "stopped before touching anything. " +
+            "Nothing here was touched. Wait for " +
+            "that import to finish, then tap the " +
+            "import button again.");
+          return;
+        }
         pendingImport = null;
         confirmBox.classList.add("hidden");
         say("Restore could not start — Radar could " +
@@ -33296,7 +33401,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v400";
+const OFFLINE_CACHE = "radar-reference-completion-v401";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

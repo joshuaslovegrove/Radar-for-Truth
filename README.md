@@ -7809,6 +7809,61 @@ via OpenBible.info are CC BY 4.0. Full list in
     Download All unchanged, 217 files, about
     92 MB. Cache v400.
 
+225fi. Import arbitration v401
+    - Without Web Locks the
+      recovery lock is only a
+      same-tab queue, so two tabs
+      could publish import windows
+      and import concurrently,
+      writes and rollbacks
+      interleaving; Export waiting
+      for both windows did not
+      prevent that (Copilot audit).
+    - The window record now
+      carries a phase: claiming
+      until a tab wins arbitration,
+      then running. On the fallback
+      road a tab runs only when no
+      other tab is running and no
+      earlier claimant stands
+      (startedAt, then id decides),
+      after a short settle so a
+      simultaneous tab can publish
+      its claim first.
+    - After marking itself running
+      it rechecks and backs off to
+      claiming if another tab
+      marked running in the gap. A
+      pre-v401 window with no phase
+      blocks like a running import.
+    - If the other import never
+      finishes, this one stops
+      before touching data with a
+      plain wait-and-retry message;
+      the backup stays chosen.
+    - Honest limit: a tab older
+      than v401 does not arbitrate
+      and can still start inside
+      this tab's import. The v391
+      fence stops its normal saves
+      and warns in the newer tab;
+      reload it before importing
+      there.
+    - Test cases: two overlapping
+      imports without Web Locks
+      never interleave, second
+      lands whole after first, both
+      windows ended; a failing
+      first import's rollback
+      finishes before the waiting
+      import starts and cannot
+      erase it, in
+      scripts/test-recovery-conflict.mjs
+      (173 cases).
+    BSB untouched.
+    Download All unchanged, 217 files, about
+    92 MB. Cache v401.
+
 ## Design hierarchy (for builders)
 
 Moved out of the reader Guide in v377; readers

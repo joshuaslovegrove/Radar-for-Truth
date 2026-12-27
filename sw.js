@@ -1,3 +1,4 @@
+/* v401 import arbitration (without Web Locks, two tabs importing at once arbitrate on their window records — claiming, then running — so one import runs whole and the other waits its turn; writes and rollbacks never interleave). */
 /* v400 import window record (the import-window start record is verified by read-back before any data is touched; if storage refused it, the import stops whole with a plain message instead of running unseen by other tabs). */
 /* v399 no-lock export import window (announcement-road Export waits for an unended import window in another tab, rechecks its signature after the snapshot, and fails closed with a wait-and-retry message instead of capturing partially replaced data). */
 /* v397 saves wait for import (ordinary saves and removals in another tab wait out an import window, pending plus flagged recovery, land fresh-stamped after; rollback cannot erase a concurrent save). */
@@ -816,7 +817,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v400";
+const CACHE = "radar-reference-completion-v401";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
@@ -861,7 +862,7 @@ self.addEventListener("activate", e => {
          claim() already fired. */
       try {
         client.postMessage({ type: "radar-build-active",
-          build: 400 });
+          build: 401 });
       } catch (e) { /* tab already gone */ }
     }));
 });

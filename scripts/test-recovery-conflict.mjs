@@ -15,7 +15,8 @@
    10:57 PM; v398 delayed-heartbeat case,
    11:03 PM; v399 no-lock export import
    window case, 11:09 PM; v400 import
-   window record case, 11:12 PM).
+   window record case, 11:12 PM; v401 import
+   arbitration case, 11:16 PM).
    Extracts compareWriteStamps and recoveryDecision
    from app.js itself, then simulates two tabs
    sharing one localStorage, one write-stamp map,
@@ -2085,6 +2086,71 @@ expect("newer presence save stands",
     });
     expect("import runs once window record stores",
       shared.ls[KEY], "imported words");
+  }
+
+  /* Import arbitration v401: without Web Locks
+     the recovery lock is only a same-tab queue,
+     so two tabs importing at once must arbitrate
+     on their window records — one runs whole,
+     the other waits its turn, writes and
+     rollbacks never interleave. */
+  {
+    const shared = freshShared();
+    shared.ls["radar.seeds"] = "old seeds";
+    const tabA = makeTabEnv("tabA", shared, {}, 0);
+    const tabB = makeTabEnv("tabB", shared, {}, 0);
+    const events = [];
+    const importAs = (tab, name) =>
+      tab.serializeBackupImport(async () => {
+        events.push(name + " start");
+        shared.ls[KEY] = name + " journal";
+        await sleep(40);
+        shared.ls["radar.seeds"] = name + " seeds";
+        events.push(name + " end");
+      });
+    const importingA = importAs(tabA, "A");
+    const importingB = importAs(tabB, "B");
+    await Promise.all([importingA, importingB]);
+    expect("overlapping imports never interleave",
+      events.join(","), "A start,A end,B start,B end");
+    expect("second import lands whole after first",
+      bothKeys(shared)(), "B journal|B seeds");
+    expect("both import windows ended",
+      [shared.ls["radar-import-window:tabA"],
+        shared.ls["radar-import-window:tabB"]]
+        .every(raw => !!JSON.parse(raw).endedAt),
+      true);
+  }
+
+  /* Arbitration with a failing first import:
+     its rollback completes before the waiting
+     import starts, so the rollback cannot erase
+     the second import's writes. */
+  {
+    const shared = freshShared();
+    const tabA = makeTabEnv("tabA", shared, {}, 0);
+    const tabB = makeTabEnv("tabB", shared, {}, 0);
+    const events = [];
+    const importingA = tabA.serializeBackupImport(
+      async () => {
+        events.push("A start");
+        shared.ls[KEY] = "A half imported";
+        await sleep(40);
+        shared.ls[KEY] = "old words";
+        events.push("A rolled back");
+      });
+    const importingB = tabB.serializeBackupImport(
+      async () => {
+        events.push("B start");
+        shared.ls[KEY] = "B imported words";
+        events.push("B end");
+      });
+    await Promise.all([importingA, importingB]);
+    expect("rollback finishes before waiting import",
+      events.join(","),
+      "A start,A rolled back,B start,B end");
+    expect("waiting import survives first rollback",
+      shared.ls[KEY], "B imported words");
   }
 
   /* Control: no import running, save lands now. */
