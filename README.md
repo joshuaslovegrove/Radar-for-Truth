@@ -10097,6 +10097,16 @@ via OpenBible.info are CC BY 4.0. Full list in
     place-kept behavior unchanged. Cache
     v448.
 
+225he. Learn-the-tools under New here v449
+    (Joshua Dec 27 2026, 5:17 PM screenshot):
+    the Guided learn-the-tools pill moves out
+    of the teacher card below Teacher roads
+    and stands directly under the new-here
+    tutorial card, above the Plain sense box
+    — teacher first, tools right below it,
+    then Plain sense. Expand door stays in
+    the teacher card. Cache v449.
+
 ## Design hierarchy (for builders)
 
 Moved out of the reader Guide in v377; readers

@@ -7436,6 +7436,12 @@ html[data-easy="on"] .teacher-expand-btn{min-height:64px}
 .guided-tutorial-row{display:flex;flex-wrap:wrap;gap:10px}
 .guided-tutorial-btn{min-height:52px;padding:10px 16px}
 .guided-tutorial-note{margin:8px 0 0}
+/* Learn-the-tools under New here v449: pill
+   aligns with the tutorial card above it. */
+.teacher-pill{display:block;width:min(420px,100%);margin:0 auto 10px}
+.teacher-pill .learn-more-pill{min-height:52px}
+html[data-easy="on"] .teacher-pill .learn-more-pill{min-height:64px}
+@media print{.teacher-pill,.guided-tutorial{display:none !important}}
 
 /* Guided Root teacher v444: teacher card inside
    Root popup, count basis folded behind one tap. */

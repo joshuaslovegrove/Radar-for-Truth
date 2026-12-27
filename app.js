@@ -3951,7 +3951,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 448;
+const RADAR_BUILD = 449;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -25379,14 +25379,21 @@ function applyQuietPanel(node) {
        Dec 27 2026, 5:10 PM): the tutorial card
        stands above the Plain sense box, so a
        new reader meets the teacher first;
-       Skip and place-kept behavior unchanged. */
-    card.append(
-      pointsPill("Guided — learn the tools", sections,
-        "teacher-pill"), door);
+       Skip and place-kept behavior unchanged.
+       Learn-the-tools under New here v449
+       (Joshua Dec 27 2026, 5:17 PM): the pill
+       stands directly under the new-here card,
+       teacher first, tools right below it,
+       then Plain sense. Expand door stays in
+       the teacher card below Teacher roads. */
+    const learnPill = pointsPill("Guided — learn the tools", sections,
+      "teacher-pill");
+    card.append(door);
     more.after(card);
-    if (glance && glance.parentNode)
+    if (glance && glance.parentNode) {
       glance.parentNode.insertBefore(tutBox, glance);
-    else card.prepend(tutBox);
+      tutBox.after(learnPill);
+    } else card.prepend(tutBox, learnPill);
   }
 }
 function renderPanel() {
@@ -38813,7 +38820,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v448";
+const OFFLINE_CACHE = "radar-reference-completion-v449";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
