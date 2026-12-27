@@ -130,7 +130,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
       </div>
       <p class="aa-note settings-session-note hidden" id="diveModeNote" role="status"></p>
       </div>
-      <button id="settingsAdvancedBtn" class="settings-seed-pill settings-advanced-btn" type="button" aria-expanded="false" aria-controls="settingsAdvancedBody"><strong>Advanced</strong><span>Easy reading · classroom · marks · Reader's view</span></button>
+      <button id="settingsAdvancedBtn" class="settings-seed-pill settings-advanced-btn" type="button" aria-expanded="false" aria-controls="settingsAdvancedBody"><strong>Advanced</strong><span>Easy reading · classroom · marks · Reader Mode</span></button>
       <div id="settingsAdvancedBody" class="settings-advanced-body hidden">
       <div class="settings-switch-row">
         <span class="settings-switch-label" id="easySwitchLabel">Easy reading</span>
@@ -152,6 +152,10 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
       <div class="settings-switch-row">
         <span class="settings-switch-label" id="studyMarksToggleLabel">Study marks</span>
         <button id="studyMarksToggle" class="settings-switch" type="button" role="switch" aria-checked="false" aria-labelledby="studyMarksToggleLabel" ><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span><span class="switch-word">Off</span></button>
+      </div>
+      <div class="settings-switch-row">
+        <span class="settings-switch-label" id="readerModeToggleLabel">Reader Mode — Plain sense only</span>
+        <button id="readerModeToggle" class="settings-switch" type="button" role="switch" aria-checked="false" aria-labelledby="readerModeToggleLabel" ><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span><span class="switch-word">Off</span></button>
       </div>
       <div class="settings-switch-row">
         <span class="settings-switch-label" id="readersViewToggleLabel">Reader's view — no verse numbers or headings</span>
@@ -176,7 +180,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         <button id="settingsListenSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Listen</strong><span id="settingsListenStatus">Normal speed</span></button>
         <button id="settingsBackupSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Backup</strong><span id="settingsBackupStatus">Never backed up</span></button>
         <button id="settingsOfflineSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Offline</strong><span id="settingsOfflineStatus">Offline: checking…</span></button>
-        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v430 · licenses</span></button>
+        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v431 · licenses</span></button>
         <button id="howtoBtn" class="settings-seed-pill settings-guide-seed" type="button"
           data-guide-context="settings" aria-haspopup="dialog"
           aria-expanded="false" aria-controls="seedPopup"
@@ -309,7 +313,7 @@ What happened, or what I wish for:</textarea>
       </div>
       <div id="settingsSourcesBody" class="settings-popup-body hidden">
         <p class="study-popup-intro">Where every word and source comes from.</p>
-        <p class="aa-version">Radar for Truth — v430</p>
+        <p class="aa-version">Radar for Truth — v431</p>
         <div class="study-popup-choices">
           <button id="bsbCountsChoice" class="study-popup-choice"
             type="button" aria-haspopup="dialog"
@@ -466,7 +470,9 @@ What happened, or what I wish for:</textarea>
             Both are study layers labeled early draft
             wherever they stand, including copied text —
             never the reading text, never blended into
-            BSB words. Annotated marks stand exact:
+            BSB words. Tier 4 Annotated stands in
+            Reference mode only; its Compare tiers pill
+            rests in Guided. Annotated marks stand exact:
             (emphasis and name meanings — Berean notes
             name meanings can be somewhat subjective)
             {Hebrew/Greek} [alternate manuscripts]
@@ -1638,9 +1644,10 @@ What happened, or what I wish for:</textarea>
         <p class="note" data-bulletized="1">The Berean Bible is built in four tiers. Radar carries all four, each labeled as its own text, never blended. Tap a verse number, then <strong>Compare tiers</strong> (Guided and Reference; Kid mode rests the drafts and marks).</p>
         <p class="note" data-bulletized="1">• <strong>Tier 3 · Standard (BSB).</strong> The readable modern translation — Radar's reading text, exact. Read, Search, Listen, and share cards quote this tier and no other.</p>
         <p class="note" data-bulletized="1">• <strong>Tier 2 · Literal (BLB).</strong> Strict word-for-word, brackets marking supplied words, you⁺ marking plural you. An early draft, public domain — a study layer beside the BSB, not the reading text.</p>
-        <p class="note" data-bulletized="1">• <strong>Tier 4 · Annotated (BAB).</strong> The BSB with over 50,000 emphasis points: (emphasis and name meanings — name meanings can be somewhat subjective) {Hebrew/Greek} [alternate manuscripts] \literal translation/ &lt;measurements and cross-references&gt;. Also an early draft, shown exact as published; its base wording can differ in small punctuation from the current BSB.</p>
+        <p class="note" data-bulletized="1">• <strong>Tier 4 · Annotated (BAB).</strong> The BSB with over 50,000 emphasis points: (emphasis and name meanings — name meanings can be somewhat subjective) {Hebrew/Greek} [alternate manuscripts] \literal translation/ &lt;measurements and cross-references&gt;. Also an early draft, shown exact as published; its base wording can differ in small punctuation from the current BSB. Tier 4 belongs to Reference mode — its pill stands there only and rests in Guided.</p>
         <p class="note" data-bulletized="1">• <strong>Tier 1 · Interlinear.</strong> Word-by-word: each English word with the Hebrew or Greek behind it. In Reference, a word dive's <strong>Original order · morphology</strong> shows the verse in original word order with each word's grammar. Untraced words say so plainly — nothing guessed.</p>
         <p class="note" data-bulletized="1">• <strong>Companion · Majority (MSB).</strong> Beside the tiers in Compare tiers: the Old Testament is the BSB word for word; the New Testament follows the Byzantine Majority Text instead of the modern critical text. Verses the BSB leaves blank may carry words here, and the Romans doxology stands at 14:24–26 — labeled with its own place, never blended.</p>
+        <p class="note" data-bulletized="1">• <strong>Reader Mode — Plain sense only.</strong> Settings → Advanced → Reader Mode: a clean page (no verse numbers, headings, or study marks), and tapping a word shows the word and its Plain sense only — no Strong's, Root, or Save foot. Untraced words still say so plainly, never guessed. Turn it off and Kid · Guided · Reference returns whole.</p>
         <p class="note" data-bulletized="1">• <strong>Companion · Reader's view.</strong> The Berean Reader's Bible idea on Radar's exact BSB words: Settings → Advanced → Reader's view rests verse numbers and editorial headings for clean reading. Every word still taps; turn it off to bring the numbers back.</p>
       </details>
       <details class="faq-details">

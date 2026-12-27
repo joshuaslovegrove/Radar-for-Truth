@@ -9778,6 +9778,23 @@ via OpenBible.info are CC BY 4.0. Full list in
     rests verse numbers and editorial headings on
     exact BSB words. Download All 415 files, about
     106 MB. Cache v430.
+225gm. Reader Mode v431 (Joshua Dec 27, 2026,
+    12:05 PM): Reader Mode — Plain sense only,
+    a Settings Advanced switch beside Reader's
+    view. Clean page (verse numbers, headings,
+    and study marks rest on exact BSB words) and
+    a tapped word shows the word and its Plain
+    sense only — no Strong's, Root, Branch,
+    Fruit, Save foot, Compare, or depth pill.
+    Untraced words keep the honest line, never
+    guessed. Kid/Guided/Reference depth untouched
+    and returns whole when Reader Mode turns off;
+    walks keep their exact steps. Remembered
+    under radar.readerMode, backup-validated.
+    Tier 4 Annotated belongs to Reference mode
+    (Joshua 12:09 PM): its Compare tiers pill
+    rests in Guided, stands in Reference only.
+    Cache v431.
 
 ## Design hierarchy (for builders)
 

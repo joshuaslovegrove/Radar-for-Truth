@@ -1,3 +1,19 @@
+/* Reader Mode v431 (Joshua Dec 27 2026
+   12:05 PM): Reader Mode — Plain sense only
+   (Settings Advanced switch, radar.readerMode).
+   Clean page like Reader's view (verse numbers
+   and headings rest, study marks rest) and a
+   tapped word shows the word and its Plain
+   sense only — no Strong's, Root, Branch,
+   Fruit, Save, Compare, or depth pill. Untraced
+   words keep the honest line, never guessed.
+   Kid/Guided/Reference depth is untouched and
+   returns whole when Reader Mode turns off;
+   walks keep their exact steps. Tier 4
+   Annotated belongs to Reference mode
+   (Joshua 12:09 PM): its Compare tiers pill
+   rests in Guided. BSB untouched.
+   Cache v431. */
 /* Companion editions v430 (Joshua Dec 27 2026
    11:58 AM): Majority Standard Bible (MSB,
    public domain, majoritybible.com/msb.txt
@@ -3755,7 +3771,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 430;
+const RADAR_BUILD = 431;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -9590,6 +9606,12 @@ let studyMarks = store.get("studyMarks", false) === true;
    in Settings Advanced to bring numbers back.
    Remembered under radar.readersView. */
 let readersView = store.get("readersView", false) === true; /* v38: off on first launch; a saved choice wins */
+/* Reader Mode v431: Plain sense only. Clean page
+   plus a word panel carrying the word and its
+   Plain sense alone. Remembered under
+   radar.readerMode; depth mode untouched. */
+let readerMode = store.get("readerMode", false) === true;
+function readerModeOn() { return readerMode && !walk; }
 let readingMode = store.get("readingMode", "scroll") === "pages" ? "pages" : "scroll";
 /* Dive modes v68: Kid / Light / Heavy depth gating.
    Default Light — new readers and existing readers
@@ -9791,7 +9813,7 @@ const els = {};
  "panelDepthPill",
  "panelDrag",
  "portionBar","journalRef","journalText",
- "journalList","journalStatus","themeToggle","fontSizeValue","settingsAdvancedBtn","settingsAdvancedBody","studyMarksToggle","readersViewToggle","marksLegend","aaBtn","aaPopover","aaClose",
+ "journalList","journalStatus","themeToggle","fontSizeValue","settingsAdvancedBtn","settingsAdvancedBody","studyMarksToggle","readersViewToggle","readerModeToggle","marksLegend","aaBtn","aaPopover","aaClose",
  "readingScroll","readingPages","overviewFold","pageBar","chapterNav",
  "prevChapter","nextChapter",
  "prevPage","nextPage","pageStatus","howtoBtn","helpBtn",
@@ -10265,8 +10287,11 @@ function applyStudyMarks() {
 }
 els.studyMarksToggle.addEventListener("click", () => { studyMarks = !studyMarks; applyStudyMarks(); });
 function applyReadersView() {
+  /* Reader Mode v431 carries the clean page with
+     it without overwriting the Reader's view
+     choice itself. */
   document.documentElement.dataset.readersView =
-    readersView ? "on" : "off";
+    (readersView || readerMode) ? "on" : "off";
   if (els.readersViewToggle) {
     paintSwitch(els.readersViewToggle, readersView);
   }
@@ -10275,6 +10300,25 @@ function applyReadersView() {
 if (els.readersViewToggle) {
   els.readersViewToggle.addEventListener("click", () => {
     readersView = !readersView; applyReadersView();
+  });
+}
+function applyReaderMode() {
+  document.documentElement.dataset.readerMode =
+    readerMode ? "on" : "off";
+  if (els.readerModeToggle) {
+    paintSwitch(els.readerModeToggle, readerMode);
+  }
+  store.set("readerMode", readerMode);
+  applyReadersView();
+  paintPanelModeSwitch();
+  if (studyStack.length &&
+      !els.panel.classList.contains("hidden")) {
+    renderPanel();
+  }
+}
+if (els.readerModeToggle) {
+  els.readerModeToggle.addEventListener("click", () => {
+    readerMode = !readerMode; applyReaderMode();
   });
 }
 const marksLegendDismissBtn = document.getElementById("marksLegendDismiss");
@@ -10437,8 +10481,8 @@ function setDiveMode(mode, opts) {
 function paintPanelModeSwitch() {
   const pill = els.panelDepthPill;
   if (!pill) return;
-  const guarded = typeof trailFocus !== "undefined" &&
-    trailFocus;
+  const guarded = (typeof trailFocus !== "undefined" &&
+    trailFocus) || readerModeOn();
   pill.classList.toggle("hidden", !!guarded);
   pill.disabled = !!walk;
   pill.textContent = MODE_LABELS[diveMode] + " \u25be";
@@ -18250,12 +18294,17 @@ function openCompareTiers(pill, b, c, v, ref, btn) {
   box.className = "compare-tiers";
   const intro = document.createElement("p");
   intro.className = "note";
-  intro.textContent = "The four Berean tiers plus the " +
+  intro.textContent = "The Berean tiers plus the " +
     "Majority companion, each its own text, labeled. " +
     "Tier 3 Standard (BSB) is the reading text and " +
-    "never changes. Literal and Annotated are Berean " +
-    "early drafts — study layers beside the BSB, " +
-    "never blended into its words.";
+    "never changes. Literal" +
+    (diveMode === "heavy" ? " and Annotated are" : " is a") +
+    " Berean early draft" +
+    (diveMode === "heavy" ? "s" : "") +
+    " — study layers beside the BSB, " +
+    "never blended into its words." +
+    (diveMode === "heavy" ? ""
+      : " Tier 4 Annotated stands in Reference mode.");
   box.appendChild(intro);
   const row = document.createElement("div");
   row.className = "tier-pill-row";
@@ -18265,11 +18314,17 @@ function openCompareTiers(pill, b, c, v, ref, btn) {
   const pane = document.createElement("div");
   pane.className = "tier-pane";
   box.appendChild(pane);
+  /* Tier 4 ruling v431 (Joshua Dec 27 2026
+     12:09 PM): "Tier 4 belongs to Reference
+     mode" — Annotated stands in Reference
+     only, rests in Guided; Kid already rests
+     the whole Compare tiers panel. */
   const tiers = [
     ["standard", "Tier 3 · Standard"],
     ["majority", "Majority (MSB)"],
     ["literal", "Tier 2 · Literal"],
-    ["annotated", "Tier 4 · Annotated"],
+    ...(diveMode === "heavy"
+      ? [["annotated", "Tier 4 · Annotated"]] : []),
     ["interlinear", "Tier 1 · Interlinear"]
   ];
   const buttons = {};
@@ -24142,18 +24197,19 @@ function renderPanel() {
      the banner is retired, a quiet Hide ? hints
      row stands while the first-3-dives lesson
      marks are active, then declutters away. */
-  const showClassroomBanner =
+  const showClassroomBanner = !readerModeOn() &&
     classroomTeacherActive() && !classroom.bannerSeen;
   if (showClassroomBanner) {
     els.panelBody.appendChild(buildClassroomBanner());
-  } else if (classroomTeacherActive() &&
+  } else if (!readerModeOn() && classroomTeacherActive() &&
       classroomHintsActive()) {
     const row = document.createElement("div");
     row.className = "classroom-hide-row";
     row.appendChild(classroomHideHintsButton());
     els.panelBody.appendChild(row);
-  } else if (!hints.dive || (!hints.question && questionMarks) ||
-      questionRestore) {
+  } else if (!readerModeOn() &&
+      (!hints.dive || (!hints.question && questionMarks) ||
+      questionRestore)) {
     const tip = document.createElement("div");
     tip.className = "dive-whisper";
     const tipText = document.createElement("span");
@@ -24186,6 +24242,12 @@ function renderPanel() {
   }
   if (node.type === "entry") renderEntry(byId[node.id]);
   else renderPlainWord(node.word);
+  /* Reader Mode v431: Plain sense only — no
+     Listen/First pills, no Save foot. */
+  if (readerModeOn()) {
+    paintPanelControls();
+    return;
+  }
   buildGlanceActions(); /* v204: Listen + First pills in the box */
   classroomRestoreLiveHints();
   /* Heavy expand all v130, Reference UX: Expand
@@ -27737,7 +27799,7 @@ function appendMeaningBlock(parent, opts) {
   const labelRow = document.createElement("div");
   labelRow.className = "plain-label-row";
   labelRow.appendChild(label);
-  appendExplainer(labelRow, "plain",
+  if (!opts.reader) appendExplainer(labelRow, "plain",
     opts.kid ? "What this part is" :
       "What Plain sense is and how it works");
   const plain = document.createElement("p");
@@ -27759,6 +27821,9 @@ function appendMeaningBlock(parent, opts) {
      the word header card when one stands; the
      drawer below stays folded as before. */
   (opts.glanceHost || parent).append(labelRow, plain);
+  /* Reader Mode v431: Plain sense only — the
+     label and the plain words stand alone. */
+  if (opts.reader) return;
   /* Everyday life v321: Guided only, directly
      beneath Plain sense and before the Root
      drawer (Strong's/Gesenius wait inside it).
@@ -31370,6 +31435,18 @@ function renderEntry(e) {
   appendExplainer(orig, "meta",
     "What this line means — the original word, " +
     "its number, and its count");
+  if (readerModeOn()) {
+    const glance = document.createElement("div");
+    glance.className = "word-glance reader-mode-glance";
+    glance.appendChild(h);
+    appendMeaningBlock(glance, {
+      reader: true, glanceHost: glance,
+      meaning: e.meaning, forms: e.forms,
+      strongs: e.strongs
+    });
+    els.panelBody.appendChild(glance);
+    return;
+  }
   if (diveMode === "kid") {
     orig.className = "hebrew";
     orig.removeAttribute("aria-label");
@@ -31794,6 +31871,22 @@ function untracedEmptyState() {
 }
 function renderPlainWord(word) {
   const h = document.createElement("h2"); h.textContent = word;
+  if (readerModeOn()) {
+    const glance = document.createElement("div");
+    glance.className = "word-glance reader-mode-glance";
+    const label = document.createElement("p");
+    label.className = "plain-label";
+    label.textContent =
+      "Plain sense \u2014 Radar\u2019s plain words";
+    const p = document.createElement("p");
+    p.className = "plain-sense";
+    p.textContent = "Not yet traced \u2014 this word\u2019s " +
+      "root has not been verified yet, so no " +
+      "meaning is shown. We will not guess.";
+    glance.append(h, label, p);
+    els.panelBody.appendChild(glance);
+    return;
+  }
   const badges = document.createElement("p");
   const b = document.createElement("span");
   b.className = "badge"; b.textContent = "Not yet traced";
@@ -35961,7 +36054,10 @@ function validateBackupData(data) {
        data.fontScale < 0.5 || data.fontScale > 3)) {
     return bad("text size");
   }
-  if ("readersView" in data && typeof data.readersView !== "boolean") {
+  if ("readerMode" in data && typeof data.readerMode !== "boolean") {
+      return bad("settings");
+    }
+    if ("readersView" in data && typeof data.readersView !== "boolean") {
       return bad("settings");
     }
     if ("studyMarks" in data && typeof data.studyMarks !== "boolean") {
@@ -37223,7 +37319,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v430";
+const OFFLINE_CACHE = "radar-reference-completion-v431";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
@@ -39216,7 +39312,7 @@ applyEasyReading();
 applyQuestionMarks();
 applyFont();
 applyStudyMarks();
-applyReadersView();
+applyReaderMode();
 applyReadingMode();
 applyDiveMode();
 updatePickerLabels();

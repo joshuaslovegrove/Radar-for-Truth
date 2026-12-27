@@ -7353,3 +7353,8 @@ html[data-easy="on"] .note-dot{
    numbers and editorial headings rested. */
 html[data-readers-view="on"] #verses .verse-num,
 html[data-readers-view="on"] #verses .bsb-heading{display:none}
+
+/* Reader Mode v431: Plain sense only — clean
+   page, marks rested, quiet glance card. */
+html[data-reader-mode="on"] #verses .word{border-bottom:none !important;text-decoration:none !important}
+.reader-mode-glance .plain-sense{font-size:1.08em;line-height:1.65}
