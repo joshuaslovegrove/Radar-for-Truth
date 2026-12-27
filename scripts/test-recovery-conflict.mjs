@@ -3,7 +3,8 @@
    fail-closed stamp case, 10:12 PM; v387
    preserve-recovery removal case, 10:16 PM;
    v388 atomic per-key stamp case, 10:20 PM;
-   v389 same-key fail-closed case, 10:24 PM).
+   v389 same-key fail-closed case, 10:24 PM;
+   v390 atomic commit case, 10:27 PM).
    Extracts compareWriteStamps and recoveryDecision
    from app.js itself, then simulates two tabs
    sharing one localStorage, one write-stamp map,
@@ -242,8 +243,11 @@ const KEY = "radar.journal";
     extract("recoveryDecision") + "\n" +
     extract("writeStampKey") + "\n" +
     extract("parseWriteStamp") + "\n" +
+    extract("parseWriteCommit") + "\n" +
     extract("writeStampKeysFor") + "\n" +
     extract("readWriteStamp") + "\n" +
+    extract("readWriteCommit") + "\n" +
+    extract("reapplyWriteCommit") + "\n" +
     extract("recordWriteStamp") + "\n" +
     extract("safeLocalSet") + "\n" +
     "return { safeLocalSet, pendingFailedWrites,\n" +
@@ -349,8 +353,11 @@ const KEY = "radar.journal";
     extract("recoveryDecision") + "\n" +
     extract("writeStampKey") + "\n" +
     extract("parseWriteStamp") + "\n" +
+    extract("parseWriteCommit") + "\n" +
     extract("writeStampKeysFor") + "\n" +
     extract("readWriteStamp") + "\n" +
+    extract("readWriteCommit") + "\n" +
+    extract("reapplyWriteCommit") + "\n" +
     extract("recordWriteStamp") + "\n" +
     extract("safeLocalSet") + "\n" +
     extract("safeLocalRemove") + "\n" +
@@ -483,8 +490,11 @@ const KEY = "radar.journal";
     extract("compareWriteStamps") + "\n" +
     extract("writeStampKey") + "\n" +
     extract("parseWriteStamp") + "\n" +
+    extract("parseWriteCommit") + "\n" +
     extract("writeStampKeysFor") + "\n" +
     extract("readWriteStamp") + "\n" +
+    extract("readWriteCommit") + "\n" +
+    extract("reapplyWriteCommit") + "\n" +
     extract("recordWriteStamp") + "\n" +
     "return { recordWriteStamp, readWriteStamp };")(stub);
   const tabA = makeTab("tabA");
@@ -594,8 +604,11 @@ const KEY = "radar.journal";
     extract("recoveryDecision") + "\n" +
     extract("writeStampKey") + "\n" +
     extract("parseWriteStamp") + "\n" +
+    extract("parseWriteCommit") + "\n" +
     extract("writeStampKeysFor") + "\n" +
     extract("readWriteStamp") + "\n" +
+    extract("readWriteCommit") + "\n" +
+    extract("reapplyWriteCommit") + "\n" +
     extract("recordWriteStamp") + "\n" +
     extract("safeLocalSet") + "\n" +
     extract("safeLocalRemove") + "\n" +
@@ -651,6 +664,200 @@ const KEY = "radar.journal";
   } finally { Date.now = realNow; }
   expect("fresh same-key save still lands", okSaved, true);
   expect("fresh words in place", lsData[KEY], "A fresh words");
+}
+
+
+/* 12. Atomic commit v390 (Copilot): the
+      interleave precisely between verification
+      and value write. Tab A verifies its stamp,
+      then tab B's newer save lands whole before
+      A's value write applies. A's older value
+      momentarily overwrites B's; post-write
+      verification must catch the newer commit,
+      reapply B's committed value, and refuse A
+      whole. Removal variants both ways. Runs
+      the real safeLocalSet/safeLocalRemove
+      extracted from app.js, once per tab. */
+{
+  const makeEnv = (lsData, recoveryStore, notices, hook) => {
+    const stub = {
+      getItem: k => (k in lsData ? lsData[k] : null),
+      get length() { return Object.keys(lsData).length; },
+      key: i => Object.keys(lsData)[i] ?? null,
+      setItem: (k, v) => {
+        if (hook) hook("set", k, v);
+        lsData[k] = String(v);
+      },
+      removeItem: k => {
+        if (hook) hook("remove", k, null);
+        delete lsData[k];
+      },
+    };
+    const makeTab = id => new Function(
+      "localStorage", "recoveryStore", "notices",
+      "const pendingFailedWrites = {};\n" +
+      "const pendingWriteStamps = {};\n" +
+      "const savedThisVisit = new Set();\n" +
+      "const recoveryKeysKnown = new Set();\n" +
+      "const WRITE_STAMPS_KEY = \"radar.writeStamps\";\n" +
+      "const WRITE_STAMP_PREFIX = \"radar-write-stamp:\";\n" +
+      "const writeTabId = \"" + id + "\";\n" +
+      "let writeSeq = 0;\n" +
+      "function recoveryPut(key, value, stamp) {\n" +
+      "  recoveryKeysKnown.add(key);\n" +
+      "  recoveryStore[key] = { key, value, stamp,\n" +
+      "    at: stamp[0] };\n" +
+      "  return Promise.resolve(true);\n" +
+      "}\n" +
+      "function recoveryDelete(key) {\n" +
+      "  if (!recoveryKeysKnown.has(key))\n" +
+      "    return Promise.resolve(false);\n" +
+      "  recoveryKeysKnown.delete(key);\n" +
+      "  delete recoveryStore[key];\n" +
+      "  return Promise.resolve(true);\n" +
+      "}\n" +
+      "function showStorageFailure() { notices.count++; }\n" +
+      extract("makeWriteStamp") + "\n" +
+      extract("compareWriteStamps") + "\n" +
+      extract("recoveryDecision") + "\n" +
+      extract("writeStampKey") + "\n" +
+      extract("parseWriteStamp") + "\n" +
+      extract("parseWriteCommit") + "\n" +
+      extract("writeStampKeysFor") + "\n" +
+      extract("readWriteStamp") + "\n" +
+      extract("readWriteCommit") + "\n" +
+      extract("reapplyWriteCommit") + "\n" +
+      extract("recordWriteStamp") + "\n" +
+      extract("safeLocalSet") + "\n" +
+      extract("safeLocalRemove") + "\n" +
+      "return { safeLocalSet, safeLocalRemove,\n" +
+      "  pendingFailedWrites, pendingWriteStamps,\n" +
+      "  recoveryDecision, readWriteStamp,\n" +
+      "  readWriteCommit };")(
+      stub, recoveryStore, notices);
+    return makeTab;
+  };
+  const realNow = Date.now;
+
+  /* A save vs B newer save, B landing between
+     A's verification and A's value write. */
+  {
+    const lsData = { [KEY]: "old words" };
+    const recoveryStore = {};
+    const notices = { count: 0 };
+    let tabB = null, interleaved = false;
+    const makeTab = makeEnv(lsData, recoveryStore,
+      notices, (op, k) => {
+        if (!interleaved && tabB && op === "set" &&
+            k === KEY) {
+          interleaved = true;
+          Date.now = () => 3000;
+          try { tabB.safeLocalSet(KEY, "B newer words"); }
+          finally { Date.now = () => 2000; }
+        }
+      });
+    const tabA = makeTab("tabA");
+    tabB = makeTab("tabB");
+    let saved;
+    try {
+      Date.now = () => 2000;
+      saved = tabA.safeLocalSet(KEY, "A older words");
+    } finally { Date.now = realNow; }
+    expect("check-to-write interleave happened",
+      interleaved, true);
+    expect("loser save refused after value write",
+      saved, false);
+    expect("winner value reapplied over loser",
+      lsData[KEY], "B newer words");
+    expect("loser words pending for Export",
+      tabA.pendingFailedWrites[KEY], "A older words");
+    expect("loser words kept in recovery",
+      recoveryStore[KEY] && recoveryStore[KEY].value,
+      "A older words");
+    const row = recoveryStore[KEY];
+    expect("reopen discards loser recovery row",
+      tabA.recoveryDecision(row.stamp,
+        tabA.readWriteStamp(KEY), lsData[KEY],
+        row.value), "discard");
+    /* Envelope carries stamp and value together. */
+    const commit = tabA.readWriteCommit(KEY);
+    expect("standing commit envelope holds winner value",
+      commit && commit.value, "B newer words");
+  }
+
+  /* A save vs B newer removal in the same gap:
+     the removal stands, A's value never stays. */
+  {
+    const lsData = { [KEY]: "old words" };
+    const recoveryStore = {};
+    let tabB = null, interleaved = false;
+    const makeTab = makeEnv(lsData, recoveryStore,
+      { count: 0 }, (op, k) => {
+        if (!interleaved && tabB && op === "set" &&
+            k === KEY) {
+          interleaved = true;
+          Date.now = () => 3000;
+          try { tabB.safeLocalRemove(KEY); }
+          finally { Date.now = () => 2000; }
+        }
+      });
+    const tabA = makeTab("tabA");
+    tabB = makeTab("tabB");
+    let saved;
+    try {
+      Date.now = () => 2000;
+      saved = tabA.safeLocalSet(KEY, "A older words");
+    } finally { Date.now = realNow; }
+    expect("save refused under newer removal commit",
+      saved, false);
+    expect("newer removal reapplied, key absent",
+      KEY in lsData, false);
+  }
+
+  /* A removal vs B newer save in the gap
+     between A's verification and removeItem:
+     B's words stand. */
+  {
+    const lsData = { [KEY]: "old words" };
+    const recoveryStore = {};
+    let tabB = null, interleaved = false;
+    const makeTab = makeEnv(lsData, recoveryStore,
+      { count: 0 }, (op, k) => {
+        if (!interleaved && tabB && op === "remove" &&
+            k === KEY) {
+          interleaved = true;
+          Date.now = () => 3000;
+          try { tabB.safeLocalSet(KEY, "B newer words"); }
+          finally { Date.now = () => 2000; }
+        }
+      });
+    const tabA = makeTab("tabA");
+    tabB = makeTab("tabB");
+    let removed;
+    try {
+      Date.now = () => 2000;
+      removed = tabA.safeLocalRemove(KEY);
+    } finally { Date.now = realNow; }
+    expect("removal refused under newer save commit",
+      removed, false);
+    expect("winner value reapplied over removal",
+      lsData[KEY], "B newer words");
+  }
+
+  /* Control: no interleave, commit lands whole
+     and the envelope matches the data key. */
+  {
+    const lsData = {};
+    const makeTab = makeEnv(lsData, {}, { count: 0 },
+      null);
+    const tabA = makeTab("tabA");
+    expect("atomic commit save lands",
+      tabA.safeLocalSet(KEY, "fine words"), true);
+    expect("committed value in data key",
+      lsData[KEY], "fine words");
+    expect("envelope value matches data key",
+      tabA.readWriteCommit(KEY).value, "fine words");
+  }
 }
 
 console.log(failures

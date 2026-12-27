@@ -7328,6 +7328,47 @@ via OpenBible.info are CC BY 4.0. Full list in
     Download All unchanged, 217 files, about
     92 MB. Cache v389.
 
+225ex. Atomic commit v390
+    - Stamp and value commit in
+      one atomic envelope write
+      on the tab's stamp key
+      (Copilot audit): {s, v}
+      for a save, {s, r} for a
+      removal, single setItem.
+    - Post-write verification
+      closes the check-to-write
+      race: a newer commit
+      landing between
+      verification and the value
+      write wins, the loser
+      reapplies the winner's
+      committed value and
+      refuses its own write
+      whole — pending, recovery,
+      Export offered.
+    - Boot and storage-event
+      reconciliation reapply the
+      standing commit if a loser
+      overwrote it.
+    - Honest limits: the
+      envelope holds a second
+      copy of the value, so a
+      key near quota can refuse
+      whole where the value
+      alone would fit; a
+      pre-v390 tab commits no
+      envelope value, so its win
+      cannot be reapplied until
+      tabs update.
+    - Test case: interleave
+      precisely between
+      verification and value
+      write, save and removal,
+      in scripts/test-recovery-conflict.mjs.
+    BSB untouched.
+    Download All unchanged, 217 files, about
+    92 MB. Cache v390.
+
 ## Design hierarchy (for builders)
 
 Moved out of the reader Guide in v377; readers

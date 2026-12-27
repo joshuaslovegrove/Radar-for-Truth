@@ -1,3 +1,4 @@
+/* Atomic commit v390 (Copilot, Joshua Dec 26 2026 10:27 PM): stamp and value commit in one atomic envelope write on this tab's stamp key ({s, v} for a save, {s, r} for a removal), so the check-to-write race closes — a newer commit landing between verification and the value write is caught by post-write verification, the loser reapplies the winner's committed value and refuses its own write whole (pending, recovery, Export). Boot and storage-event reconciliation reapply the standing commit if a loser overwrote it. Interleave between verification and value write tested in scripts/test-recovery-conflict.mjs. BSB untouched. Cache v390. */
 /* Same-key fail closed v389 (Copilot, Joshua Dec 26 2026 10:24 PM): a save or removal proceeds only when the stored stamp matches its own stamp. If another tab's newer stamp already stands for the same key, the write is refused whole — pending plus recovery plus Export — instead of landing older words under the newer stamp. Stamp keys are now per tab (radar-write-stamp:<key>:<tab>), so one tab can never overwrite another tab's stamp; the standing stamp is the newest across tab stamp keys, the v388 per-key stamp, and the legacy map. Interleaved same-key save test in scripts/test-recovery-conflict.mjs. BSB untouched. Cache v389. */
 /* Atomic stamps v388 (Copilot, Joshua Dec 26 2026 10:20 PM): write stamps are stored one key per data key (radar-write-stamp:<key>), so two tabs saving different keys at once can no longer read the same stamp map and overwrite each other's update. The old radar.writeStamps map is read only as a legacy fallback, and the newer of the two stands. Simultaneous different-key case in scripts/test-recovery-conflict.mjs. BSB untouched. Cache v388. */
 /* Preserve recovery v387 (Copilot, Joshua Dec 26 2026 10:16 PM): a stamp-refused removal no longer deletes the IndexedDB recovery copy — it may hold the only version of a refused save, and since the removal was refused those newer words survive a reload and restore. Recovery clears only after a durable removal (tombstone recorded and stored value gone); if removeItem itself fails after the tombstone lands, pending words are re-kept under a fresh stamp newer than the tombstone. Test case in scripts/test-recovery-conflict.mjs. BSB untouched. Cache v387. */
@@ -3394,7 +3395,28 @@ const pendingFailedWrites = {};
    tab id, so no tab can overwrite another
    tab's stamp; the standing stamp is the
    newest across tab stamp keys, the v388
-   per-key stamp, and the legacy map. */
+   per-key stamp, and the legacy map.
+   Atomic commit v390 (Copilot): the stamp
+   key carries one envelope {s, v} or {s, r}
+   written in a single setItem, so stamp and
+   committed value land atomically together.
+   After the value write, the standing commit
+   is verified again: a newer commit that
+   landed between verification and the value
+   write wins, the loser reapplies the
+   winner's value and refuses its own write
+   whole. Reconciliation on boot and on
+   storage events reapplies the standing
+   commit if a loser overwrote it. Honest
+   limit: the envelope holds a second copy
+   of the value, so a key near the storage
+   quota can refuse where the value alone
+   would fit — refused whole, pending plus
+   recovery plus Export, never half-landed.
+   A tab still running a pre-v390 build
+   commits no envelope value, so its win
+   cannot be reapplied by a loser; that
+   window closes as tabs update. */
 let recoveryDurable = null; /* null trying, true kept, false refused */
 const recoveryKeysKnown = new Set();
 const savedThisVisit = new Set();
@@ -3439,8 +3461,33 @@ function writeStampKey(key) {
 function parseWriteStamp(raw) {
   try {
     const v = JSON.parse(raw || "null");
-    return Array.isArray(v) && typeof v[0] === "number"
-      ? v : null;
+    if (Array.isArray(v) &&
+        typeof v[0] === "number") return v;
+    /* Atomic commit envelope v390: {s, v} save,
+       {s, r} removal, stamp inside. */
+    if (v && Array.isArray(v.s) &&
+        typeof v.s[0] === "number") return v.s;
+    return null;
+  } catch (e) { return null; }
+}
+/* One stamp key's commit envelope, or null.
+   Pre-v390 stamp keys hold a bare stamp array:
+   a stamp with no committed value. */
+function parseWriteCommit(raw) {
+  try {
+    const v = JSON.parse(raw || "null");
+    if (Array.isArray(v) &&
+        typeof v[0] === "number") {
+      return { stamp: v, value: null, removed: false,
+        envelope: false };
+    }
+    if (v && Array.isArray(v.s) &&
+        typeof v.s[0] === "number") {
+      return { stamp: v.s,
+        value: typeof v.v === "string" ? v.v : null,
+        removed: v.r === 1, envelope: true };
+    }
+    return null;
   } catch (e) { return null; }
 }
 /* Every stamp key standing for one data key:
@@ -3465,11 +3512,23 @@ function writeStampKeysFor(key) {
    (a tab still running the old build, or a
    backup import). */
 function readWriteStamp(key) {
+  const commit = readWriteCommit(key);
+  return commit ? commit.stamp : null;
+}
+/* The standing commit for one key: the newest
+   envelope across tab stamp keys, the v388
+   per-key stamp, and the legacy map. Legacy
+   and pre-v390 stamps carry no committed
+   value, so a loser cannot reapply them. */
+function readWriteCommit(key) {
   let best = null;
   writeStampKeysFor(key).forEach(k => {
     try {
-      const s = parseWriteStamp(localStorage.getItem(k));
-      if (compareWriteStamps(s, best) > 0) best = s;
+      const c = parseWriteCommit(localStorage.getItem(k));
+      if (c && (!best ||
+          compareWriteStamps(c.stamp, best.stamp) > 0)) {
+        best = c;
+      }
     } catch (e) { /* treated as absent */ }
   });
   try {
@@ -3478,12 +3537,33 @@ function readWriteStamp(key) {
     if (map && typeof map === "object") {
       const legacy = parseWriteStamp(
         JSON.stringify(map[key] || null));
-      if (compareWriteStamps(legacy, best) > 0) {
-        best = legacy;
+      if (legacy && (!best ||
+          compareWriteStamps(legacy, best.stamp) > 0)) {
+        best = { stamp: legacy, value: null,
+          removed: false, envelope: false };
       }
     }
   } catch (e) { /* treated as absent */ }
   return best;
+}
+/* Reapply a standing commit over whatever a
+   losing write left in the data key. Returns
+   true when the data key now matches the
+   commit; a stamp-only commit (pre-v390 or
+   legacy) carries nothing to reapply. */
+function reapplyWriteCommit(key, commit) {
+  if (!commit || !commit.envelope) return false;
+  try {
+    if (commit.removed) {
+      localStorage.removeItem(key);
+      return true;
+    }
+    if (typeof commit.value === "string") {
+      localStorage.setItem(key, commit.value);
+      return true;
+    }
+  } catch (e) { /* boot reconciliation retries */ }
+  return false;
 }
 /* Record this write's stamp on this tab's own
    stamp key, then prove the stored stamp
@@ -3495,17 +3575,27 @@ function readWriteStamp(key) {
    instead of landing older words under the
    newer stamp. Equal stamp means this write
    is already recorded (a recovery restore). */
-function recordWriteStamp(key, stamp) {
+function recordWriteStamp(key, stamp, commit) {
   try {
     const standing = readWriteStamp(key);
     if (compareWriteStamps(standing, stamp) > 0) {
       return false; /* newer stamp already stands */
     }
-    if (compareWriteStamps(standing, stamp) === 0) {
+    if (compareWriteStamps(standing, stamp) === 0 &&
+        !commit) {
       return true;
     }
+    /* Atomic commit v390: stamp and committed
+       value (or removal) land in this single
+       setItem, never as two separable writes. */
+    const envelope = { s: stamp };
+    if (commit && commit.removed) envelope.r = 1;
+    else if (commit &&
+        typeof commit.value === "string") {
+      envelope.v = commit.value;
+    }
     localStorage.setItem(writeStampKey(key),
-      JSON.stringify(stamp));
+      JSON.stringify(envelope));
     if (compareWriteStamps(readWriteStamp(key),
         stamp) !== 0) {
       /* A newer stamp landed interleaved; this
@@ -3598,7 +3688,7 @@ function safeLocalSet(key, value, quiet) {
      recovery copy plus Export offer — so an
      older recovery row can never restore over
      a newer unstamped save. */
-  if (!recordWriteStamp(key, stamp)) {
+  if (!recordWriteStamp(key, stamp, { value })) {
     pendingFailedWrites[key] = value;
     pendingWriteStamps[key] = stamp;
     recoveryPut(key, value, stamp);
@@ -3609,6 +3699,25 @@ function safeLocalSet(key, value, quiet) {
   }
   try {
     localStorage.setItem(key, value);
+    /* Atomic commit v390: verify after the
+       value write. A newer commit landing
+       between verification and this write wins;
+       reapply its committed value over ours and
+       refuse this write whole, so older words
+       never stand under the newer stamp. */
+    const standing = readWriteCommit(key);
+    if (standing &&
+        compareWriteStamps(standing.stamp, stamp) > 0) {
+      reapplyWriteCommit(key, standing);
+      pendingFailedWrites[key] = value;
+      pendingWriteStamps[key] = stamp;
+      recoveryPut(key, value, stamp);
+      if (!quiet &&
+          typeof showStorageFailure === "function") {
+        showStorageFailure();
+      }
+      return false;
+    }
     savedThisVisit.add(key);
     delete pendingFailedWrites[key];
     delete pendingWriteStamps[key];
@@ -3641,7 +3750,7 @@ function safeLocalRemove(key) {
      Recovery is cleared only after a durable
      removal: tombstone recorded and the stored
      value actually gone. */
-  if (!recordWriteStamp(key, stamp)) {
+  if (!recordWriteStamp(key, stamp, { removed: true })) {
     if (key in pendingFailedWrites) {
       recoveryPut(key, pendingFailedWrites[key],
         pendingWriteStamps[key] || stamp);
@@ -3660,6 +3769,20 @@ function safeLocalRemove(key) {
       const keep = makeWriteStamp();
       pendingWriteStamps[key] = keep;
       recoveryPut(key, pendingFailedWrites[key], keep);
+    }
+    return false;
+  }
+  /* Atomic commit v390: a newer commit landing
+     between verification and the removal wins;
+     reapply it and refuse this removal whole,
+     keeping pending words for recovery. */
+  const standing = readWriteCommit(key);
+  if (standing &&
+      compareWriteStamps(standing.stamp, stamp) > 0) {
+    reapplyWriteCommit(key, standing);
+    if (key in pendingFailedWrites) {
+      recoveryPut(key, pendingFailedWrites[key],
+        pendingWriteStamps[key] || stamp);
     }
     return false;
   }
@@ -3691,6 +3814,22 @@ window.addEventListener("storage", e => {
   } else if (e.key === WRITE_STAMPS_KEY) {
     keys = Object.keys(pendingFailedWrites);
   }
+  /* Atomic commit v390: if a losing write in
+     another tab overwrote the standing commit,
+     reapply the commit here. The reapply fires
+     its own event with the committed value,
+     which then matches and rests. */
+  if (e.key.indexOf(WRITE_STAMP_PREFIX) !== 0 &&
+      e.key !== WRITE_STAMPS_KEY) {
+    const commit = readWriteCommit(e.key);
+    if (commit && commit.envelope &&
+        ((commit.removed && e.newValue !== null) ||
+         (!commit.removed &&
+          typeof commit.value === "string" &&
+          e.newValue !== commit.value))) {
+      reapplyWriteCommit(e.key, commit);
+    }
+  }
   let dropped = false;
   keys.forEach(key => {
     if (!(key in pendingFailedWrites)) return;
@@ -3710,11 +3849,55 @@ window.addEventListener("storage", e => {
     if (box) box.classList.add("hidden");
   }
 });
+/* Atomic commit v390: on boot, reapply any
+   standing commit a losing write overwrote
+   (or whose value write was refused) before
+   the recovery pass judges its rows. */
+function reconcileWriteCommits() {
+  let fixed = 0;
+  const seen = new Set();
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (!k || k.indexOf(WRITE_STAMP_PREFIX) !== 0) {
+        continue;
+      }
+      const rest = k.slice(WRITE_STAMP_PREFIX.length);
+      const cut = rest.lastIndexOf(":");
+      let key;
+      try {
+        key = decodeURIComponent(
+          cut > 0 ? rest.slice(0, cut) : rest);
+      } catch (e) { continue; }
+      if (seen.has(key)) continue;
+      seen.add(key);
+      const commit = readWriteCommit(key);
+      if (!commit || !commit.envelope) continue;
+      let lsValue = null;
+      try { lsValue = localStorage.getItem(key); }
+      catch (e) { /* treated as absent */ }
+      if (commit.removed && lsValue !== null) {
+        if (reapplyWriteCommit(key, commit)) fixed++;
+      } else if (!commit.removed &&
+          typeof commit.value === "string" &&
+          lsValue !== commit.value) {
+        if (reapplyWriteCommit(key, commit)) fixed++;
+      }
+    }
+  } catch (e) { /* reconciliation is best-effort */ }
+  return fixed;
+}
 function restoreRecoveryWrites() {
   return recoveryTx("readonly", store => store.getAll())
     .then(rows => {
-      if (!Array.isArray(rows) || !rows.length) return;
-      let restored = 0;
+      let restored = reconcileWriteCommits();
+      if (!Array.isArray(rows) || !rows.length) {
+        if (restored &&
+            typeof showRecoveryRestored === "function") {
+          showRecoveryRestored();
+        }
+        return;
+      }
       rows.forEach(row => {
         if (!row || typeof row.key !== "string" ||
             typeof row.value !== "string") return;
@@ -3742,9 +3925,20 @@ function restoreRecoveryWrites() {
           recoveryDelete(row.key);
           return;
         }
+        /* Commit envelope first v390: if a newer
+           commit landed since the decision, this
+           row is stale — discard, never overwrite. */
+        if (!recordWriteStamp(row.key, rowStamp,
+            { value: row.value })) {
+          if (pendingFailedWrites[row.key] === row.value) {
+            delete pendingFailedWrites[row.key];
+            delete pendingWriteStamps[row.key];
+          }
+          recoveryDelete(row.key);
+          return;
+        }
         try {
           localStorage.setItem(row.key, row.value);
-          recordWriteStamp(row.key, rowStamp);
           delete pendingFailedWrites[row.key];
           delete pendingWriteStamps[row.key];
           recoveryDelete(row.key);
@@ -31718,7 +31912,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v389";
+const OFFLINE_CACHE = "radar-reference-completion-v390";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
