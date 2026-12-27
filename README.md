@@ -7767,6 +7767,48 @@ via OpenBible.info are CC BY 4.0. Full list in
     Download All unchanged, 217 files, about
     92 MB. Cache v399.
 
+225fh. Import window record v400
+    - writeWindow swallowed
+      localStorage failures and the
+      import proceeded regardless,
+      so if storage refused the
+      import-window start record
+      other tabs could not see the
+      import: saves could land
+      inside it and Export could
+      miss it (Copilot audit).
+    - The start record is now
+      verified by read-back before
+      any data is touched. Only a
+      stored record carrying this
+      window's id counts.
+    - If it was not stored, the
+      import stops whole with a
+      plain message: storage
+      refused the record that tells
+      other tabs an import is
+      running, nothing was touched,
+      free some space and tap the
+      import button again. The
+      backup stays chosen for the
+      retry.
+    - Heartbeat and end writes
+      still ride the standing
+      unended record, so a late or
+      refused heartbeat never hides
+      a running import (v398).
+    - Test cases: window-key write
+      refused stops the import
+      named, runImport never runs,
+      data untouched, no record
+      standing; import runs once
+      the record stores, in
+      scripts/test-recovery-conflict.mjs
+      (168 cases).
+    BSB untouched.
+    Download All unchanged, 217 files, about
+    92 MB. Cache v400.
+
 ## Design hierarchy (for builders)
 
 Moved out of the reader Guide in v377; readers

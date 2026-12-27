@@ -14,7 +14,8 @@
    10:53 PM; v397 saves-wait-for-import case,
    10:57 PM; v398 delayed-heartbeat case,
    11:03 PM; v399 no-lock export import
-   window case, 11:09 PM).
+   window case, 11:09 PM; v400 import
+   window record case, 11:12 PM).
    Extracts compareWriteStamps and recoveryDecision
    from app.js itself, then simulates two tabs
    sharing one localStorage, one write-stamp map,
@@ -1491,7 +1492,13 @@ expect("newer presence save stands",
         }, delay));
     },
     { getItem: k => (k in shared.ls ? shared.ls[k] : null),
-      setItem: (k, v) => { shared.ls[k] = String(v); },
+      setItem: (k, v) => {
+        if (shared.refuseImportWindow &&
+            k.indexOf("radar-import-window:") === 0) {
+          throw new Error("storage refused");
+        }
+        shared.ls[k] = String(v);
+      },
       removeItem: k => { delete shared.ls[k]; },
       get length() { return Object.keys(shared.ls).length; },
       key: i => Object.keys(shared.ls)[i] ?? null },
@@ -2046,6 +2053,38 @@ expect("newer presence save stands",
       snap.checked, false);
     expect("mid-snapshot import named for wait",
       snap.importRunning, true);
+  }
+
+
+  /* Import window record v400: storage refuses
+     the window-key write, so other tabs could
+     never see the import. It must stop before
+     touching data, name the refusal, and leave
+     no window standing; once storage accepts
+     the record, the same import runs. */
+  {
+    const shared = freshShared();
+    shared.refuseImportWindow = true;
+    const tabA = makeTabEnv("tabA", shared, {}, 0);
+    let ran = false;
+    let refused = null;
+    await tabA.serializeBackupImport(async () => {
+      ran = true;
+      shared.ls[KEY] = "imported words";
+    }).catch(err => { refused = err; });
+    expect("refused window record stops import named",
+      !!(refused && refused.importWindowRefused), true);
+    expect("refused window import never runs", ran, false);
+    expect("refused window data untouched",
+      shared.ls[KEY], "old words");
+    expect("refused window leaves no record standing",
+      "radar-import-window:tabA" in shared.ls, false);
+    shared.refuseImportWindow = false;
+    await tabA.serializeBackupImport(async () => {
+      shared.ls[KEY] = "imported words";
+    });
+    expect("import runs once window record stores",
+      shared.ls[KEY], "imported words");
   }
 
   /* Control: no import running, save lands now. */

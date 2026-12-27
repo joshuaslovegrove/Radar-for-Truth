@@ -1,3 +1,4 @@
+/* Import window record v400 (Copilot, Joshua Dec 26 2026 11:12 PM): writeWindow swallowed localStorage failures and the import proceeded regardless, so if storage refused the import-window start record other tabs could not see the import — saves could land inside it and Export could miss it. The start record is now verified by read-back before any data is touched; if it was not stored, the import stops whole with a plain message, nothing touched, and the backup stays chosen so the reader can free space and try again. Heartbeat and end writes still ride the standing unended record, so a late or refused heartbeat never hides a running import (v398). BSB untouched. Cache v400. */
 /* No-lock export import window v399 (Copilot, Joshua Dec 26 2026 11:09 PM): on the announcement road (no Web Locks) Export retried on recovery-write markers, but an in-flight marker goes stale after thirty seconds while an import heartbeat updates a separate window record, so a long import could outlast the marker and Export could snapshot partially replaced data. The fallback now checks for an unended import window in another tab before snapshotting and waits for it to end, rechecks the window signature after the snapshot so an import that started (or started and ended) during it retries, and fails closed with a plain wait-and-retry message if the import does not end by the deadline. Honest limit: a tab older than v397 announces no window, and a window record refused by full storage can still hide an import on this road. BSB untouched. Cache v399. */
 /* Delayed heartbeat v398 (Copilot, Joshua Dec 26 2026 11:03 PM): a backgrounded or suspended importing tab can miss its five-second heartbeat while the import is still running, and the old fifteen-second stale cutoff then let another tab save inside the import, where rollback could erase it. An unended import window now stays active however late its heartbeat is; when the heartbeat is late, waiting writes queue on the same cross-tab lock the import holds, so they land only after the import truly releases it (or before its snapshot if it never took the lock). Without Web Locks an unended window keeps writes waiting, pending plus flagged recovery, and a reload restores them. BSB untouched. Cache v398. */
 /* Saves wait for import v397 (Copilot, Joshua Dec 26 2026 10:57 PM): ordinary saves and removals in another tab waited for nothing while an import held the lock, so a save landing mid-import could be erased by a failing import's rollback restoring its earlier snapshot. An import now announces its window (per-tab record, heartbeat, broadcast) before queueing; an ordinary save or removal that sees a fresh import window from another tab waits its turn — pending plus a flagged recovery copy — and lands with a fresh stamp when the import finishes, so rollback can never erase it. A reload mid-wait restores the flagged row unless a genuinely newer save superseded it. BSB untouched. Cache v397. */
@@ -3520,7 +3521,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 399;
+const RADAR_BUILD = 400;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -5114,7 +5115,18 @@ function serializeBackupImport(runImport) {
         startedAt: windowStartedAt,
         heartbeatAt: Date.now(),
         endedAt: endedAt || null }));
-    } catch (e) { /* broadcast road still stands */ }
+      /* Import window record v400 (Copilot):
+         a swallowed refusal here hid the import
+         from every other tab. Prove the record
+         stands by reading it back; only a record
+         carrying this window's id counts. */
+      const stored = JSON.parse(
+        localStorage.getItem(windowKey) || "null");
+      return !!(stored && stored.id === windowId &&
+        stored.tab === writeTabId &&
+        (endedAt ? stored.endedAt === endedAt
+          : !stored.endedAt));
+    } catch (e) { return false; }
   };
   const windowStartedAt = Date.now();
   try {
@@ -5126,7 +5138,17 @@ function serializeBackupImport(runImport) {
       }
     });
   } catch (e) { /* pruning is best-effort */ }
-  writeWindow(null);
+  if (!writeWindow(null)) {
+    /* Fail closed before touching data: without
+       a stored start record, saves in other tabs
+       may land inside this import and Export may
+       miss it. Stop whole; the caller keeps the
+       backup chosen for a retry. */
+    const refused = new Error(
+      "import window record refused");
+    refused.importWindowRefused = true;
+    return Promise.reject(refused);
+  }
   const heartbeat = setInterval(
     () => writeWindow(null), 5000);
   try {
@@ -33123,8 +33145,24 @@ function setupBackup() {
     pendingImport = null;
     say(verb + ". Reloading so everything stands in its place…");
     setTimeout(() => location.reload(), 600);
-    }).catch(() => {
+    }).catch(err => {
       if (pendingImport === token) {
+        if (err && err.importWindowRefused) {
+          /* Import window record v400: storage
+             refused the record that tells other
+             tabs an import is running, so the
+             import stopped before touching data.
+             The backup stays chosen for a retry. */
+          say("Restore could not start — this " +
+            "device's storage refused the record " +
+            "that tells other tabs an import is " +
+            "running, so Radar could not announce " +
+            "this import and stopped before " +
+            "touching anything. Nothing here was " +
+            "touched. Free some space, then tap " +
+            "the import button again.");
+          return;
+        }
         pendingImport = null;
         confirmBox.classList.add("hidden");
         say("Restore could not start — Radar could " +
@@ -33258,7 +33296,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v399";
+const OFFLINE_CACHE = "radar-reference-completion-v400";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
