@@ -1,3 +1,13 @@
+/* Read full entry pill + popup v445 (Joshua
+   Dec 27 2026, 4:39 PM screenshot, Expand,
+   Joshua 24:1 Person background): the Who &
+   Where "Read full entry" control is a true
+   pill (rounded, one choice) and opens the
+   full dictionary entry in the shared seed
+   popup instead of expanding inline inside
+   the card — popup system only to kill
+   scrolling, one nested level max, Close
+   returns exact. Cache v445. */
 /* Teacher architecture v444 (Joshua Dec 27 2026
    4:22-4:25 PM): everything in Reference needs
    a teacher, and the teacher is Guided — it
@@ -3905,7 +3915,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 444;
+const RADAR_BUILD = 445;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -30105,16 +30115,51 @@ function appendWhoWhereCard(parent, label, forms) {
     full.append(fullText, note);
     const pill = document.createElement("button");
     pill.type = "button";
-    pill.className = "btn who-where-pill";
+    /* v445: a true pill opening a popup, never
+       an inline expansion inside the card. */
+    pill.className = "pill who-where-pill";
     pill.textContent = "Read full entry \u2192";
+    pill.setAttribute("aria-haspopup", "dialog");
+    pill.setAttribute("aria-controls", "seedPopup");
     pill.setAttribute("aria-expanded", "false");
     pill.setAttribute("aria-label",
-      "Read the full " + sourceLabel + " entry for " + label);
+      "Read the full " + sourceLabel + " entry for " + label +
+      " in a popup");
     pill.addEventListener("click", () => {
-      const open = full.classList.toggle("hidden") === false;
-      pill.setAttribute("aria-expanded", open ? "true" : "false");
-      pill.textContent = open
-        ? "Hide full entry" : "Read full entry \u2192";
+      const title = label + " \u2014 " + sourceLabel +
+        " full entry";
+      pill.setAttribute("aria-expanded", "true");
+      const done = () =>
+        pill.setAttribute("aria-expanded", "false");
+      if (seedPopupStack.length >= 2) {
+        /* One nested level max: swap the top popup
+           for the entry; Close reopens it exact,
+           scroll kept (Learn more pattern). */
+        const top = seedPopupState;
+        const slot = document.querySelector(
+          "#seedPopup .seed-popup-slot");
+        const topScroll = slot ? slot.scrollTop : 0;
+        closeSeedPopup(false);
+        const ok = openSeedPopup(pill, full, title, () => {
+          done();
+          openSeedPopup(top.head, top.body, top.label,
+            top.onClose, { nested: true });
+          if (top.head && top.head.setAttribute &&
+              top.head.hasAttribute("aria-expanded"))
+            top.head.setAttribute("aria-expanded", "true");
+          const slot2 = document.querySelector(
+            "#seedPopup .seed-popup-slot");
+          if (slot2) slot2.scrollTop = topScroll;
+        }, { nested: true });
+        if (!ok) {
+          done();
+          openSeedPopup(top.head, top.body, top.label,
+            top.onClose, { nested: true });
+        }
+        return;
+      }
+      openSeedPopup(pill, full, title, done,
+        seedPopupState ? { nested: true } : undefined);
     });
     card.append(head, tag, body, pill, full);
     slot.appendChild(card);
@@ -38667,7 +38712,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v444";
+const OFFLINE_CACHE = "radar-reference-completion-v445";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

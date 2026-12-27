@@ -5926,7 +5926,7 @@ html[data-easy="on"] .read-together-toggle{min-height:64px}
 .concrete-picture-text,.who-where-text{margin:0;line-height:1.6}
 .concrete-picture-tag,.who-where-tag{margin:8px 0 0;font-size:.88em;color:var(--muted);line-height:1.5}
 .who-where-tag{margin:0 0 8px}
-.who-where-pill{min-height:52px;margin-top:10px}
+.who-where-pill{min-height:52px;margin-top:10px;border-radius:999px;font-weight:700}
 .who-where-full{margin-top:10px}
 .surrounding-wrap{margin:8px 0}
 .surrounding-toggle{min-height:48px;border-radius:999px;font-weight:700}

@@ -10032,6 +10032,16 @@ via OpenBible.info are CC BY 4.0. Full list in
     Treasury, more senses — each with a plain
     intro. Reference raw complete. Cache v444.
 
+225ha. Read full entry pill + popup v445
+    (Joshua Dec 27 2026, 4:39 PM screenshot,
+    Expand, Joshua 24:1): the Who & Where
+    "Read full entry" control is a true pill
+    and opens the full Easton/Smith/ISBE entry
+    in the shared seed popup instead of
+    expanding inline inside the card. One
+    nested level max; Close returns exact.
+    Cache v445.
+
 ## Design hierarchy (for builders)
 
 Moved out of the reader Guide in v377; readers
