@@ -10058,6 +10058,27 @@ via OpenBible.info are CC BY 4.0. Full list in
     honesty, license). One nested level
     max; Close returns exact. Cache v446.
 
+225hc. Teacher pill + popup v447
+    (Joshua Dec 27 2026, 4:50 PM screenshot,
+    Guided Root): the Teacher points no
+    longer stand inline above the badges and
+    count — a "Teacher — read this popup in
+    order" pill opens them in the shared seed
+    popup. Sweep: Guided panel teacher roads
+    and Teacher's map fold behind a "Guided
+    — learn the tools" pill the same way;
+    the new-here tutorial flow and Expand
+    door stand, one-line teacher notes and
+    the dismissible welcome banner stay in
+    context. Guided Root also holds the
+    Senses list and Strong's gloss
+    themselves (Joshua 4:52 PM, "Does this
+    stuff belong in teacher"): Guided
+    teaches about them, the lists wait in
+    Expand/Reference, one Expand door
+    stands. One nested level max; Close
+    returns exact. Cache v447.
+
 ## Design hierarchy (for builders)
 
 Moved out of the reader Guide in v377; readers

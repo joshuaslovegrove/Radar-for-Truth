@@ -1,3 +1,18 @@
+/* Teacher pill + popup v447 (Joshua Dec 27
+   2026, 4:50 PM screenshot, Guided Root):
+   the Teacher points no longer stand inline
+   above the content — a Teacher pill opens
+   them in the shared seed popup. Sweep:
+   Guided panel teacher roads + Teacher's map
+   fold the same way; one-line teacher notes
+   and the dismissible welcome banner stay in
+   context. Guided Root also holds the Senses
+   list and Strong's gloss themselves (Joshua
+   4:52 PM, "Does this stuff belong in
+   teacher"): Guided teaches ABOUT them, the
+   lists wait in Expand/Reference, one Expand
+   door stands. One nested level max, Close
+   returns exact. Cache v447. */
 /* Morphology points pill + popup v446 (Joshua
    Dec 27 2026, 4:42 PM screenshot, Joshua
    24:1 Original order): the five how-to-read
@@ -3923,7 +3938,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 446;
+const RADAR_BUILD = 447;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -25230,9 +25245,6 @@ function applyQuietPanel(node) {
     card.setAttribute("role", "note");
     card.setAttribute("aria-label",
       "Guided teacher — how to use the resources");
-    const head = document.createElement("p");
-    head.className = "teacher-head";
-    head.textContent = "Guided — learn the tools";
     const list = document.createElement("ul");
     list.className = "teacher-points";
     ["Plain sense first — Radar's plain words, not Scripture.",
@@ -25327,7 +25339,12 @@ function applyQuietPanel(node) {
       tutBox.append(title, stepHead, stepBody, row, note);
     };
     paintTut();
-    card.append(head, tutBox, list, door);
+    /* Teacher pill v447: roads + map rest behind
+       one pill popup; tutorial flow and Expand
+       door stand. */
+    card.append(tutBox,
+      pointsPill("Guided — learn the tools", list,
+        "teacher-pill"), door);
     more.after(card);
   }
 }
@@ -29100,13 +29117,10 @@ function appendMeaningBlock(parent, opts) {
     const guidedRoot = diveMode === "light" && !walk;
     if (guidedRoot) {
       const teach = document.createElement("div");
-      teach.className = "teacher-card root-teacher";
+      teach.className = "root-teacher"; /* not teacher-card: that class gates the Guided panel card */
       teach.setAttribute("role", "note");
       teach.setAttribute("aria-label",
         "Teacher — how to read this popup");
-      const th = document.createElement("p");
-      th.className = "teacher-head";
-      th.textContent = "Teacher — read this popup in order";
       const tl = document.createElement("ul");
       tl.className = "teacher-points";
       ["This popup answers one question: what did the original word mean?",
@@ -29119,8 +29133,13 @@ function appendMeaningBlock(parent, opts) {
         const li = document.createElement("li");
         li.textContent = t; tl.appendChild(li);
       });
-      teach.append(th, tl);
-      drawer.appendChild(teach);
+      teach.appendChild(tl);
+      /* Teacher pill v447 (Joshua screenshot):
+         points rest behind one pill popup, the
+         badges and count stand first. */
+      drawer.appendChild(pointsPill(
+        "Teacher — read this popup in order", teach,
+        "teacher-pill"));
     }
     if (opts.badges) drawer.appendChild(opts.badges);
     if (opts.countLine) drawer.appendChild(opts.countLine);
@@ -29142,13 +29161,28 @@ function appendMeaningBlock(parent, opts) {
       drawer.append(whyBtn, opts.facts);
     } else if (opts.facts) drawer.appendChild(opts.facts);
     if (guidedRoot) {
-      const sensesTeach = document.createElement("p");
-      sensesTeach.className = "note root-teacher-line";
-      sensesTeach.textContent = "Teacher: Senses below is " +
-        "the dictionary list. BDB and Abbott-Smith are " +
-        "old Bible dictionaries, named with their year " +
-        "so you know whose list it is.";
-      drawer.appendChild(sensesTeach);
+      /* v447 (Joshua 4:52 PM): the Senses list and
+         Strong's gloss do not belong standing in
+         the teacher — Guided teaches about them,
+         the lists wait in Expand/Reference. */
+      const heldLists = document.createElement("p");
+      heldLists.className = "note teacher-held";
+      heldLists.textContent = "Teacher: Senses is the " +
+        "dictionary list (BDB, Abbott-Smith) and " +
+        "Strong's is the short old gloss. Both lists " +
+        "wait in Expand, in plain words — Guided " +
+        "teaches what they are, Plain sense is " +
+        "enough for today.";
+      const door = document.createElement("button");
+      door.type = "button";
+      door.className = "btn teacher-expand-btn";
+      door.textContent = "See the lists in Expand \u25b8";
+      door.setAttribute("aria-label",
+        "Switch to Expand mode — Senses and Strong's " +
+        "in layman terms");
+      door.addEventListener("click", () =>
+        setDiveMode("expand", { explicit: true }));
+      drawer.append(heldLists, door);
     }
     /* Concrete picture v334: Guided Root view,
        before the senses — the thing itself
@@ -29156,14 +29190,15 @@ function appendMeaningBlock(parent, opts) {
     if (diveMode === "expand" && !walk) {
       appendConcretePicture(drawer, opts);
     }
-    appendSenses(drawer, parseStrongsNumbers(opts.strongs),
+    if (!guidedRoot) appendSenses(drawer,
+      parseStrongsNumbers(opts.strongs),
       Object.assign({}, opts, { inlineSenses: true,
         /* Heavy shows the Septuagint links in-sheet */
         hideLxx: diveMode === "light" }));
     /* The exact Strong's gloss stands at the Strong
        slot, muted, once — in Reference the full-entry
        pill follows it inside the heavy slot. */
-    if (opts.meaning) {
+    if (opts.meaning && !guidedRoot) {
       const hebrew = /^H/.test(String(opts.strongs || "H"));
       const glossLabel = document.createElement("p");
       glossLabel.className = "strongs-label muted-gloss-label";
@@ -38737,7 +38772,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v446";
+const OFFLINE_CACHE = "radar-reference-completion-v447";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
