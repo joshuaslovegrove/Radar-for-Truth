@@ -7272,6 +7272,35 @@ via OpenBible.info are CC BY 4.0. Full list in
     Download All unchanged, 217 files, about
     92 MB. Cache v387.
 
+225ev. Atomic stamps v388
+    - Write stamps are stored
+      one key per data key
+      (Copilot audit), so two
+      tabs saving different
+      keys at once write
+      different stamp keys and
+      neither overwrites the
+      other's stamp update.
+      The old shared stamp map
+      is read only as a legacy
+      fallback; the newer of
+      legacy and per-key stamps
+      stands.
+    - Stamp keys sit outside
+      the backup prefix, so
+      backups neither carry
+      them nor stamp the
+      stamps on import.
+    - Test case: simultaneous
+      stamp writes for
+      different keys, with one
+      tab's write interleaved
+      inside the other's, in
+      scripts/test-recovery-conflict.mjs.
+    BSB untouched.
+    Download All unchanged, 217 files, about
+    92 MB. Cache v388.
+
 ## Design hierarchy (for builders)
 
 Moved out of the reader Guide in v377; readers

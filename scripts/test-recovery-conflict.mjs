@@ -1,7 +1,8 @@
 /* Two-tab recovery conflict test (v385, Copilot
    audit, Joshua Dec 26 2026 10:07 PM; v386
    fail-closed stamp case, 10:12 PM; v387
-   preserve-recovery removal case, 10:16 PM).
+   preserve-recovery removal case, 10:16 PM;
+   v388 atomic per-key stamp case, 10:20 PM).
    Extracts compareWriteStamps and recoveryDecision
    from app.js itself, then simulates two tabs
    sharing one localStorage, one write-stamp map,
@@ -203,7 +204,7 @@ const KEY = "radar.journal";
 
 /* 8. Fail closed v386 (Copilot): an older
       recovery row stands, then a newer save's
-      stamp-map write fails while the value
+      stamp write fails while the value
       write itself would succeed. The save must
       be refused whole — value never lands
       unstamped, newer words stay pending and
@@ -221,6 +222,7 @@ const KEY = "radar.journal";
     "const savedThisVisit = new Set();\n" +
     "const recoveryKeysKnown = new Set();\n" +
     "const WRITE_STAMPS_KEY = \"radar.writeStamps\";\n" +
+    "const WRITE_STAMP_PREFIX = \"radar-write-stamp:\";\n" +
     "const writeTabId = \"tabB\";\n" +
     "let writeSeq = 0;\n" +
     "function recoveryPut(key, value, stamp) {\n" +
@@ -237,12 +239,14 @@ const KEY = "radar.journal";
     extract("makeWriteStamp") + "\n" +
     extract("compareWriteStamps") + "\n" +
     extract("recoveryDecision") + "\n" +
-    extract("readWriteStamps") + "\n" +
+    extract("writeStampKey") + "\n" +
+    extract("parseWriteStamp") + "\n" +
+    extract("readWriteStamp") + "\n" +
     extract("recordWriteStamp") + "\n" +
     extract("safeLocalSet") + "\n" +
     "return { safeLocalSet, pendingFailedWrites,\n" +
     "  pendingWriteStamps, recoveryDecision,\n" +
-    "  readWriteStamps };");
+    "  readWriteStamp };");
 
   const lsData = {};
   lsData[KEY] = "old words";
@@ -257,8 +261,8 @@ const KEY = "radar.journal";
   const localStorageStub = {
     getItem: k => (k in lsData ? lsData[k] : null),
     setItem: (k, v) => {
-      if (k === "radar.writeStamps") {
-        throw new Error("quota at stamp map");
+      if (k.indexOf("radar-write-stamp:") === 0) {
+        throw new Error("quota at stamp key");
       }
       lsData[k] = String(v);
     },
@@ -283,7 +287,7 @@ const KEY = "radar.journal";
      the old value; the older row is gone. */
   const row = recoveryStore[KEY];
   const decision = env.recoveryDecision(row.stamp,
-    env.readWriteStamps()[KEY], lsData[KEY], row.value);
+    env.readWriteStamp(KEY), lsData[KEY], row.value);
   expect("reopen restores newer, not older row",
     decision, "restore");
   if (decision === "restore") lsData[KEY] = row.value;
@@ -321,6 +325,7 @@ const KEY = "radar.journal";
     "const savedThisVisit = new Set();\n" +
     "const recoveryKeysKnown = new Set();\n" +
     "const WRITE_STAMPS_KEY = \"radar.writeStamps\";\n" +
+    "const WRITE_STAMP_PREFIX = \"radar-write-stamp:\";\n" +
     "const writeTabId = \"tabA\";\n" +
     "let writeSeq = 0;\n" +
     "function recoveryPut(key, value, stamp) {\n" +
@@ -340,13 +345,15 @@ const KEY = "radar.journal";
     extract("makeWriteStamp") + "\n" +
     extract("compareWriteStamps") + "\n" +
     extract("recoveryDecision") + "\n" +
-    extract("readWriteStamps") + "\n" +
+    extract("writeStampKey") + "\n" +
+    extract("parseWriteStamp") + "\n" +
+    extract("readWriteStamp") + "\n" +
     extract("recordWriteStamp") + "\n" +
     extract("safeLocalSet") + "\n" +
     extract("safeLocalRemove") + "\n" +
     "return { safeLocalSet, safeLocalRemove,\n" +
     "  pendingFailedWrites, pendingWriteStamps,\n" +
-    "  recoveryDecision, readWriteStamps };");
+    "  recoveryDecision, readWriteStamp };");
 
   const lsData = {};
   lsData[KEY] = "old words";
@@ -358,8 +365,9 @@ const KEY = "radar.journal";
   const stub = {
     getItem: k => (k in lsData ? lsData[k] : null),
     setItem: (k, v) => {
-      if (k === "radar.writeStamps" && flags.failStamps)
-        throw new Error("quota at stamp map");
+      if (k.indexOf("radar-write-stamp:") === 0 &&
+          flags.failStamps)
+        throw new Error("quota at stamp key");
       if (k === KEY && flags.failValue)
         throw new Error("quota at value");
       lsData[k] = String(v);
@@ -394,7 +402,7 @@ const KEY = "radar.journal";
   /* Reload: recovery row restores newer words. */
   const row = recoveryStore[KEY];
   const decision = env.recoveryDecision(row.stamp,
-    env.readWriteStamps()[KEY], lsData[KEY], row.value);
+    env.readWriteStamp(KEY), lsData[KEY], row.value);
   expect("reload restores newer words after refused removal",
     decision, "restore");
   if (decision === "restore") lsData[KEY] = row.value;
@@ -426,8 +434,87 @@ const KEY = "radar.journal";
   const row2 = recoveryStore[KEY];
   expect("reload restores words kept past tombstone",
     env.recoveryDecision(row2.stamp,
-      env.readWriteStamps()[KEY], lsData[KEY],
+      env.readWriteStamp(KEY), lsData[KEY],
       row2.value), "restore");
+}
+
+
+/* 10. Atomic stamps v388 (Copilot): two tabs
+      record stamps for different keys at the
+      same time. With the old shared map, both
+      read the same old map and the second write
+      clobbered the first key's stamp. Per-key
+      stamp keys cannot clobber each other: tab
+      B's whole record is interleaved inside tab
+      A's, between A's read and A's write, and
+      both stamps must stand. Runs the real
+      recordWriteStamp/readWriteStamp extracted
+      from app.js, once per tab. */
+{
+  const data = {};
+  let tabB = null, interleaved = false;
+  const KEY2 = "radar.seeds";
+  const stampA = [2000, 1, "tabA"];
+  const stampB = [2000, 1, "tabB"];
+  const stub = {
+    getItem: k => (k in data ? data[k] : null),
+    setItem: (k, v) => {
+      if (!interleaved && tabB &&
+          k === "radar-write-stamp:" +
+            encodeURIComponent(KEY)) {
+        interleaved = true;
+        /* Tab B records its stamp for a different
+           key while tab A is mid-record. */
+        tabB.recordWriteStamp(KEY2, stampB);
+      }
+      data[k] = String(v);
+    },
+    removeItem: k => { delete data[k]; },
+  };
+  const makeTab = () => new Function("localStorage",
+    "const WRITE_STAMPS_KEY = \"radar.writeStamps\";\n" +
+    "const WRITE_STAMP_PREFIX = \"radar-write-stamp:\";\n" +
+    extract("compareWriteStamps") + "\n" +
+    extract("writeStampKey") + "\n" +
+    extract("parseWriteStamp") + "\n" +
+    extract("readWriteStamp") + "\n" +
+    extract("recordWriteStamp") + "\n" +
+    "return { recordWriteStamp, readWriteStamp };")(stub);
+  const tabA = makeTab();
+  tabB = makeTab();
+  expect("tab A stamp records",
+    tabA.recordWriteStamp(KEY, stampA), true);
+  expect("interleave actually happened", interleaved, true);
+  expect("tab A stamp stands after interleave",
+    JSON.stringify(tabA.readWriteStamp(KEY)),
+    JSON.stringify(stampA));
+  expect("tab B stamp stands after interleave",
+    JSON.stringify(tabB.readWriteStamp(KEY2)),
+    JSON.stringify(stampB));
+  expect("no shared stamp map written",
+    "radar.writeStamps" in data, false);
+
+  /* Same key: a delayed older stamp never
+     overwrites a newer one already standing. */
+  const newer = [3000, 1, "tabB"];
+  tabB.recordWriteStamp(KEY, newer);
+  tabA.recordWriteStamp(KEY, stampA);
+  expect("older stamp does not overwrite newer",
+    JSON.stringify(tabA.readWriteStamp(KEY)),
+    JSON.stringify(newer));
+
+  /* Legacy map fallback: an old-build tab's map
+     entry stands until a per-key stamp passes
+     it, and a newer legacy entry still wins. */
+  data["radar.writeStamps"] = JSON.stringify(
+    { [KEY2]: [4000, 1, "oldTab"] });
+  expect("newer legacy stamp still stands",
+    JSON.stringify(tabA.readWriteStamp(KEY2)),
+    JSON.stringify([4000, 1, "oldTab"]));
+  tabA.recordWriteStamp(KEY2, [5000, 1, "tabA"]);
+  expect("per-key stamp passes legacy",
+    JSON.stringify(tabA.readWriteStamp(KEY2)),
+    JSON.stringify([5000, 1, "tabA"]));
 }
 
 console.log(failures
