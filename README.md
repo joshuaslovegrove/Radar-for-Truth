@@ -6274,3 +6274,26 @@ via OpenBible.info are CC BY 4.0. Full list in
       walks keep exact steps.
     Download All unchanged, 217 files, about
     92 MB. Cache v353.
+
+225dn. Soften banners v354
+    (Dec 26, 2026; Joshua 7:54 PM).
+    Points:
+    - The install note shows once
+      per device. Seen, Not now, or
+      popup closed, it and the Read
+      Install pill retire for good;
+      no seven-day rest-and-return.
+      Install stands in Settings
+      Offline and the Guide whenever
+      wanted. Guide copy says so.
+    - Dismissing the Shared passage
+      chip, tap or Esc, is permanent
+      on this device, early paint
+      included. Trail-visit notes
+      keep their wording and never
+      retire that way; the Back to
+      Adventure Trail road stands.
+    - The app feels settled, not
+      still introducing itself.
+    Download All unchanged, 217 files, about
+    92 MB. Cache v354.

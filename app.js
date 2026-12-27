@@ -1,3 +1,4 @@
+/* Soften banners v354 (Joshua Dec 26, 2026 7:54 PM): the install note shows once per device \u2014 seen, dismissed, or popup closed, it and the Read Install pill retire for good and Install stands in Settings \u2192 Offline and the Guide; no seven-day rest-and-return. Dismissing the Shared passage chip (tap or Esc) is permanent on this device, early paint included; Trail-visit notes keep their own wording and never retire that way. The app feels settled, not still introducing itself. BSB untouched. Cache v354. */
 /* Quiet panel v353 (Joshua Dec 26, 2026 7:41 PM): a Guided word dive opens quiet by default — the word, its Strong's line, Plain sense, and one clear next action (Original word — Root; untraced, its first dig road) — with the pinned verse resting above. The stepper, ? lesson marks, classroom banner, context and explanatory lines, Listen/First pills, Related verses, Save & note, and Prev/Next wait behind one More ways to dig disclosure; expanding brings every road back, nothing deleted. The choice holds while stepping/branching in the sitting and resets on the next fresh dive. Reference keeps everything open, Kid keeps its shape, walks keep exact steps. BSB untouched. Cache v353. */
 /* Disclaimer once v352 (Joshua Dec 26, 2026 7:38 PM): the Scripture-vs-Radar distinction is said once, clearly — Guide Pills and Points and a one-time quiet line on the first word dive — then tiny \u25d0 labels carry it at point of use, so the full \"not Scripture\" sentence stops repeating on every card and drawer note. Full wording stands where a reader opens on purpose (Guide, Sources, About this view, ? explainers), in copied/exported text that leaves the app, and in Kid teaching lines; the Kid retelling label and trust bar keep full size and words. BSB untouched. Cache v352. */
 /* Save/search/audio v351 (Joshua Dec 26, 2026 7:34 PM): Save to Journal confirms in the button itself — Saved \u2713 with one subtle settle, no extra UI — across the word panel, Fruit mirror, bridge rows, Journal, Guided Trail note, and Foundations reflect; storage failure never flashes. Search gains a quiet Ctrl/\u2318 K road beside the existing / shortcut, named in Guide and on the Search tab tooltip/aria-keyshortcuts, no permanent chrome. A compact Listen/Pause pill stands beside the chapter title and mirrors the chapter bar and mini-player state. BSB untouched. Cache v351. */
@@ -30989,7 +30990,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v353";
+const OFFLINE_CACHE = "radar-reference-completion-v354";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
@@ -31536,6 +31537,11 @@ let deepLinkLastPlace = "";
 let deepLinkNote = "";
 let deepLinkLanding = false;
 let deepLinkHintDismissed = false;
+/* Soften banners v354: true while the standing
+   note is a shared-link note (never a Trail
+   note); dismissing it retires it for good on
+   this device. */
+let deepLinkSharedNote = false;
 function deepLinkBase() {
   if (location.protocol.indexOf("http") === 0) {
     return location.origin + location.pathname;
@@ -31843,12 +31849,21 @@ function paintDeepLinkNote() {
   document.body.classList.toggle(
     "trail-return-on", !!trailReturn);
   const showNote = !!deepLinkNote &&
-    !deepLinkHintDismissed;
+    !deepLinkHintDismissed &&
+    !(deepLinkSharedNote &&
+      store.get("sharedHintDismissed", false));
   const show = showNote;
   hint.classList.toggle("hidden", !show);
   hint.hidden = !show;
   text.hidden = !showNote;
   if (showNote) text.textContent = deepLinkNote;
+  const dismissBtn = document.getElementById(
+    "deepLinkHintDismiss");
+  if (dismissBtn) dismissBtn.setAttribute("aria-label",
+    deepLinkSharedNote
+      ? "Dismiss \u2014 do not show shared-passage " +
+        "notes again on this device"
+      : "Dismiss this hint");
 }
 /* Kid focus guard v245: paint + grown-up exit.
    Hold the exit pill about two seconds (or
@@ -31877,6 +31892,7 @@ function liftTrailFocus() {
     "deepLinkGrownUpConfirm");
   if (confirm) confirm.hidden = true;
   paintTrailFocus();
+  deepLinkSharedNote = false;
   deepLinkNote = "Focus guard lifted for this " +
     "visit — everything stands open. " +
     "The Back to Adventure Trail pill at " +
@@ -31928,6 +31944,7 @@ function setupGrownUpExit() {
   exit.addEventListener("click", e => {
     e.preventDefault();
     if (!grownUpArmed && confirm) {
+      deepLinkSharedNote = false;
       deepLinkNote = "Grown-ups: hold that pill " +
         "about two seconds to lift the focus " +
         "guard. Kids: tap a word, listen, or " +
@@ -31950,11 +31967,17 @@ function setupDeepLinkHint() {
   dismiss.dataset.wired = "1";
   dismiss.addEventListener("click", () => {
     deepLinkHintDismissed = true;
+    /* Soften banners v354: shared-passage notes
+       retire permanently on this device once
+       dismissed; Trail notes never do. */
+    if (deepLinkSharedNote)
+      store.set("sharedHintDismissed", true);
     paintDeepLinkNote();
   });
   setupGrownUpExit();
 }
 function deepLinkHintText(link) {
+  deepLinkSharedNote = !link.fromTrail;
   /* Shared arrival v331: one calm chip naming the
      passage; the verse stands highlighted, no
      onboarding wall in front of it. Trail visits
@@ -32779,6 +32802,8 @@ document.addEventListener("keydown", e => {
        passage chip when nothing stands above it. */
     if (deepLinkNote && !deepLinkHintDismissed) {
       deepLinkHintDismissed = true;
+      if (deepLinkSharedNote)
+        store.set("sharedHintDismissed", true);
       paintDeepLinkNote();
       return;
     }
@@ -32862,9 +32887,11 @@ setupFirstChapter();
    inside another app — open in Chrome/Safari
    first, copy-link pill carries the address).
    Installed (standalone) and Trail-focus readers
-   never see the pill or the note. Not now retires
-   the first-visit note for good; closing the popup
-   rests it seven days. The pill always stands. */
+   never see the pill or the note. Soften banners
+   v354: the note shows once per device \u2014 seen,
+   Not now, or popup closed, it and the Read pill
+   retire for good; Install stands in Settings
+   \u2192 Offline and the Guide whenever wanted. */
 (function setupInstall() {
   const pill = document.getElementById("installPillBtn");
   const whisper = document.getElementById("installWhisper");
@@ -32958,10 +32985,13 @@ setupFirstChapter();
       pill.classList.add("hidden");
       return;
     }
-    /* Minimalist cleanup v325: once the Read
-       install note is dismissed, Install stands
-       only in Settings \u2192 Offline. */
-    if (store.get("installHintDismissed", false)) {
+    /* Minimalist cleanup v325 + soften banners
+       v354: once the Read install note is
+       dismissed or has shown its one time,
+       Install stands only in Settings \u2192
+       Offline (and the Guide road). */
+    if (store.get("installHintDismissed", false) ||
+        store.get("installHintSeen", false)) {
       pill.classList.add("hidden");
       return;
     }
@@ -33098,11 +33128,12 @@ setupFirstChapter();
     head.setAttribute("aria-expanded", "true");
     const done = () => {
       head.setAttribute("aria-expanded", "false");
-      if (!store.get("installHintDismissed", false)) {
-        store.set("installHintRestUntil",
-          Date.now() + 7 * 24 * 60 * 60 * 1000);
-      }
+      /* Soften banners v354: closing the popup
+         settles it \u2014 no seven-day rest and
+         return. The Settings/Guide road stands. */
+      store.set("installHintSeen", true);
       if (whisper) whisper.classList.add("hidden");
+      paintPill();
     };
     openSeedPopup(head, body, "Install Radar", done,
       seedPopupState ? { nested: true } : undefined);
@@ -33119,14 +33150,14 @@ setupFirstChapter();
   paintPill();
   /* First-visit note: waits for a quiet moment — no
      coach, welcome, panel, or popup standing — then
-     offers once. Dismissed or resting readers and
-     Trail visits never see it. */
+     offers once. Soften banners v354: once shown it
+     never shows again on this device, dismissed or
+     not; Trail visits never see it. */
   function maybeWhisper(tries) {
     if (!whisper) return;
     if (store.get("installHintDismissed", false)) return;
+    if (store.get("installHintSeen", false)) return;
     if (store.get("radarInstalled", false)) return;
-    if (Date.now() <
-        (store.get("installHintRestUntil", 0) || 0)) return;
     if (typeof trailFocus !== "undefined" && trailFocus)
       return;
     const busy =
@@ -33146,6 +33177,12 @@ setupFirstChapter();
       return;
     }
     whisper.classList.remove("hidden");
+    /* Shown its one time: mark seen now so a later
+       visit never re-introduces it, and retire the
+       Read pill beside it \u2014 the note itself
+       carries the Install tap. */
+    store.set("installHintSeen", true);
+    paintPill();
   }
   setTimeout(() => maybeWhisper(0), 6000);
 })();
