@@ -9115,6 +9115,76 @@ via OpenBible.info are CC BY 4.0. Full list in
     Download All unchanged, 217 files, about
     92 MB. Cache v417.
 
+225fz. Consistent snapshot capture v418
+    - captureImportSnapshotData
+      read localStorage key
+      by key, so the v417
+      digest could faithfully
+      bind a mixed object if
+      a cross-tab write
+      landed midway through
+      capture (Copilot
+      audit).
+    - Capture now proves one
+      consistent state
+      before hashing: the
+      exact radar.* key and
+      value set is read
+      before and after the
+      capture pass, and the
+      captured payload itself
+      must match both
+      surrounding sets key
+      for key. A two-key
+      change-and-restore
+      during capture leaves a
+      mixed payload that
+      mismatches and retries
+      whole. If the state
+      never stands still
+      across bounded
+      attempts, the import
+      stops before hashing,
+      persisting, or
+      touching data, with a
+      plain message and the
+      backup still chosen.
+    - Honest limits: a tab
+      older than v418 still
+      captures unchecked, so
+      reload older tabs. A
+      write after the final
+      comparison is after the
+      snapshot point and is
+      an ordinary later save
+      the import window
+      defers or rollback
+      preserves. Clearing
+      site data can erase
+      recovery; exported
+      .json remains the only
+      guaranteed copy.
+    - Test cases: two-key
+      interleave restoring
+      the original values
+      before capture ends —
+      capture retries, the
+      persisted snapshot and
+      digest carry the
+      original moment, the
+      import lands whole —
+      plus churning state
+      refusing named with no
+      snapshot row and the
+      import never running,
+      and a stable capture
+      control, in
+      scripts/test-recovery-conflict.mjs
+      (711 cases).
+    BSB untouched.
+    Download All unchanged, 217 files, about
+    92 MB. Cache v418.
+
 ## Design hierarchy (for builders)
 
 Moved out of the reader Guide in v377; readers

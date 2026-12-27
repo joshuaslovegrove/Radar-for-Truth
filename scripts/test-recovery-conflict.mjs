@@ -33,7 +33,11 @@
    impossible import-window state case,
    12:40 AM; v414 marker timestamps case,
    12:44 AM; v415 duplicate import-window
-   IDs case, 12:50 AM).
+   IDs case, 12:50 AM; v416 snapshot
+   identity case, 12:54 AM; v417 snapshot
+   content integrity case, 12:58 AM; v418
+   consistent snapshot capture case,
+   Dec 27 1:10 AM).
    Extracts compareWriteStamps and recoveryDecision
    from app.js itself, then simulates two tabs
    sharing one localStorage, one write-stamp map,
@@ -1651,6 +1655,8 @@ expect("newer presence save stands",
     extract("recoveryDelete") + "\n" +
     extract("importSnapshotKey") + "\n" +
     extract("captureImportSnapshotData") + "\n" +
+    extract("importSnapshotDataMatches") + "\n" +
+    extract("captureConsistentImportSnapshotData") + "\n" +
     extract("sha256Utf16Hex") + "\n" +
     extract("importSnapshotDigest") + "\n" +
     extract("persistImportSnapshot") + "\n" +
@@ -4808,6 +4814,165 @@ expect("newer presence save stands",
       snapshotDigestFor(win.id, win.tab,
         win.startedAt,
         { [KEY]: "old words" }));
+  }
+
+
+  /* Consistent snapshot capture v418
+     (Copilot's case): the digest binds
+     whatever capture saw, so capture must
+     prove one consistent state before
+     hashing. A two-key change-and-restore
+     during the capture pass leaves a mixed
+     payload under matching surrounding
+     sets; the payload comparison must catch
+     it and retry whole, so the persisted
+     snapshot and its digest carry the
+     original moment. A state that never
+     stands still stops the import before
+     hashing or touching data. */
+  {
+    const shared = freshShared();
+    shared.ls["radar.seeds"] = "old seeds";
+    const locks = makeLockManager();
+    const tabA = makeTabEnv("tabA", shared,
+      { locks }, 0);
+    let journalReads = 0;
+    let seedsReads = 0;
+    let interleaved = false;
+    const capturePhase = () => {
+      try {
+        const win = JSON.parse(shared.ls[
+          "radar-import-window:tabA"] || "null");
+        return win && win.phase === "running" &&
+          !win.snapshotDigest && !win.endedAt;
+      } catch (e) { return false; }
+    };
+    shared.onGetItem = k => {
+      if (!capturePhase()) return;
+      if (k === KEY) {
+        journalReads++;
+        if (journalReads === 2) {
+          /* Capture pass (the middle of the
+             before/capture/after reads):
+             another tab changes both keys, so
+             capture takes the transient
+             journal. */
+          shared.ls[KEY] = "transient words";
+          shared.ls["radar.seeds"] =
+            "transient seeds";
+          interleaved = true;
+        }
+      } else if (k === "radar.seeds") {
+        seedsReads++;
+        if (seedsReads === 2) {
+          /* Originals restored before capture
+             reads seeds, so the payload would
+             be transient journal beside
+             original seeds under matching
+             before-and-after sets. */
+          shared.ls[KEY] = "old words";
+          shared.ls["radar.seeds"] = "old seeds";
+        }
+      }
+    };
+    let snapshotRow = null;
+    await tabA.serializeBackupImport(async () => {
+      const rows = Object.values(shared.rows)
+        .filter(r => r && r.importSnapshot);
+      snapshotRow = rows[0] || null;
+      shared.ls[KEY] = "imported words";
+      shared.ls["radar.seeds"] =
+        "imported seeds";
+    });
+    shared.onGetItem = null;
+    expect("capture interleave ran",
+      interleaved, true);
+    expect("capture retried after interleave",
+      journalReads >= 5 && seedsReads >= 5,
+      true);
+    const payload = snapshotRow
+      ? JSON.parse(snapshotRow.value) : {};
+    expect("capture snapshot not mixed",
+      (payload.data || {})[KEY] + "|" +
+        (payload.data || {})["radar.seeds"],
+      "old words|old seeds");
+    const win = JSON.parse(
+      shared.ls["radar-import-window:tabA"]);
+    expect("capture digest binds original moment",
+      win.snapshotDigest,
+      snapshotDigestFor(win.id, win.tab,
+        win.startedAt,
+        { [KEY]: "old words",
+          "radar.seeds": "old seeds" }));
+    expect("capture import landed whole",
+      bothKeys(shared)(),
+      "imported words|imported seeds");
+  }
+  {
+    /* Churning state: every journal read
+       changes the value, so no attempt can
+       prove one consistent state. The import
+       stops named, before hashing,
+       persisting, or running. */
+    const shared = freshShared();
+    shared.ls["radar.seeds"] = "old seeds";
+    const locks = makeLockManager();
+    const tabA = makeTabEnv("tabA", shared,
+      { locks }, 0);
+    let churn = 0;
+    shared.onGetItem = k => {
+      if (k === KEY) {
+        churn++;
+        shared.ls[KEY] = "churn " + churn;
+      }
+    };
+    let importRan = false;
+    let refused = null;
+    await tabA.serializeBackupImport(async () => {
+      importRan = true;
+    }).catch(err => { refused = err; });
+    shared.onGetItem = null;
+    expect("churning capture import refused named",
+      !!(refused &&
+        refused.importSnapshotCaptureChanged),
+      true);
+    expect("churning capture import never ran",
+      importRan, false);
+    expect("churning capture no snapshot row",
+      Object.values(shared.rows)
+        .some(r => r && r.importSnapshot),
+      false);
+    expect("churning capture seeds untouched",
+      shared.ls["radar.seeds"], "old seeds");
+    expect("churning capture window ended",
+      typeof JSON.parse(shared.ls[
+        "radar-import-window:tabA"]).endedAt,
+      "number");
+  }
+  {
+    /* Stable capture control: no interleave,
+       snapshot carries the exact pre-import
+       state and the import lands whole. */
+    const shared = freshShared();
+    shared.ls["radar.seeds"] = "old seeds";
+    const locks = makeLockManager();
+    const tabA = makeTabEnv("tabA", shared,
+      { locks }, 0);
+    let snapshotRow = null;
+    await tabA.serializeBackupImport(async () => {
+      snapshotRow = Object.values(shared.rows)
+        .filter(r => r && r.importSnapshot)[0] ||
+        null;
+      shared.ls[KEY] = "imported words";
+    });
+    const payload = snapshotRow
+      ? JSON.parse(snapshotRow.value) : {};
+    expect("stable capture snapshot exact",
+      (payload.data || {})[KEY] + "|" +
+        (payload.data || {})["radar.seeds"],
+      "old words|old seeds");
+    expect("stable capture import landed",
+      shared.ls[KEY], "imported words");
   }
 
   /* Control: no import running, save lands now. */

@@ -1,3 +1,4 @@
+/* Consistent snapshot capture v418 (Copilot, Joshua Dec 27 2026 1:10 AM): captureImportSnapshotData read localStorage key by key, so the v417 digest could faithfully bind a mixed object if a cross-tab write landed midway through capture. Capture now proves one consistent state before hashing: the exact radar.* key/value set is read before, captured, and read after, and the captured payload itself must match both surrounding sets key for key, so a two-key change-and-restore during capture mismatches and retries whole. If the state never stands still across bounded attempts, the import stops before hashing, persisting, or touching data, with a plain message and the backup still chosen. Honest limits: a tab older than v418 still captures unchecked, so reload older tabs; a write after the final comparison is after the snapshot point and is an ordinary later save the import window defers or rollback preserves; clearing site data can erase recovery; exported .json remains the only guaranteed copy. BSB untouched. Cache v418. */
 /* Snapshot content integrity v417 (Copilot, Joshua Dec 27 2026 12:58 AM): parseImportSnapshotRow accepted any radar.* keys with string values, so a valid-looking but incomplete or altered pre-import snapshot could pass identity and shape checks and be restored over partial import data. The exact snapshot contents are now bound by a SHA-256 digest over a canonical manifest naming the window and every sorted key and value. The digest is written to the import window before the snapshot is persisted and is carried by the snapshot payload and stored row; recovery recomputes it and any missing key, extra key, changed value, or digest mismatch is damaged, preserved untouched, never restored, never deleted, with recovery and Export failing closed. Honest limits: a pre-v417 persisted snapshot has no window-bound digest and now fails closed until dealt with; a tab older than v417 still accepts altered contents, so reload older tabs; clearing site data can erase recovery; exported .json remains the only guaranteed copy. BSB untouched. Cache v417. */
 /* Snapshot identity v416 (Copilot, Joshua Dec 27 2026 12:54 AM): persistImportSnapshot stored the window tab and startedAt, but parseImportSnapshotRow checked only the snapshot key and windowId, so a snapshot with a matching ID but mismatched tab or start time was accepted and could be restored. Each pre-import snapshot is now bound to its window full identity: payload tab and startedAt plus the stored row importSnapshot, windowId, at, and stamp must all name this exact window, or the row is damaged, preserved untouched, never restored, never deleted, and recovery and Export fail closed. Persist read-back proves the same binding before an import writes. Honest limits: a tab older than v416 still accepts a mismatched snapshot, so reload older tabs; clearing site data can erase recovery; exported .json remains the only guaranteed copy. BSB untouched. Cache v416. */
 /* Marker timestamps v414 (Copilot, Joshua Dec 27 2026 12:44 AM): validImportWindowRecord checked lifecycle timestamps were finite but not plausible, so completedAt 0 could read as proof an import finished and skip snapshot recovery over partially replaced data. Completion, recovery, and cleanup markers must now be positive, stand at or after startedAt, and at or before endedAt when an end stands, with cleanup never before completion; heartbeat and end likewise cannot precede start. Equality is allowed because recovery and cleanup write their marker in the same millisecond as endedAt. Implausible times are malformed and fail closed through the v412 road, raw record preserved. Honest limits: a tab older than v414 still accepts such a record, so reload older tabs; clearing site data can erase recovery; exported .json remains the only guaranteed copy. BSB untouched. Cache v414. */
@@ -3540,7 +3541,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 417;
+const RADAR_BUILD = 418;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -5424,6 +5425,44 @@ function captureImportSnapshotData() {
     }
   }
   return data;
+}
+/* Consistent snapshot capture v418 (Copilot):
+   the digest binds whatever capture saw, so
+   capture itself must prove it saw one
+   consistent state. Read the exact radar.*
+   key/value set before and after the capture
+   pass and compare the captured payload
+   itself against both, key for key. A
+   cross-tab write landing midway, even one
+   that changes two keys and restores the
+   originals before capture ends, leaves a
+   mixed payload that mismatches the
+   surrounding sets and retries whole. If
+   the state never stands still, return null
+   and the import stops before hashing. */
+function importSnapshotDataMatches(a, b) {
+  const aKeys = Object.keys(a).sort();
+  const bKeys = Object.keys(b).sort();
+  if (aKeys.length !== bKeys.length) return false;
+  for (let i = 0; i < aKeys.length; i++) {
+    if (aKeys[i] !== bKeys[i] ||
+        a[aKeys[i]] !== b[bKeys[i]]) {
+      return false;
+    }
+  }
+  return true;
+}
+function captureConsistentImportSnapshotData() {
+  for (let attempt = 0; attempt < 8; attempt++) {
+    const before = captureImportSnapshotData();
+    const data = captureImportSnapshotData();
+    const after = captureImportSnapshotData();
+    if (importSnapshotDataMatches(before, data) &&
+        importSnapshotDataMatches(data, after)) {
+      return data;
+    }
+  }
+  return null;
 }
 function sha256Utf16Hex(text) {
   /* Synchronous SHA-256 over the exact UTF-16
@@ -7567,7 +7606,21 @@ function serializeBackupImport(runImport) {
         damaged.malformedImportWindow = true;
         throw damaged;
       }
-      snapshotData = captureImportSnapshotData();
+      snapshotData =
+        captureConsistentImportSnapshotData();
+      if (!snapshotData) {
+        /* Consistent snapshot capture v418:
+           the state never stood still long
+           enough to prove one consistent
+           pre-import snapshot, so stop before
+           hashing, persisting, or touching
+           data. The backup stays chosen. */
+        const changed = new Error(
+          "import snapshot capture changed");
+        changed.importSnapshotCaptureChanged =
+          true;
+        throw changed;
+      }
       /* Snapshot content integrity v417: bind
          the exact contents to the window and
          prove that record stands before the
@@ -35789,6 +35842,26 @@ function setupBackup() {
             "the import button again.");
           return;
         }
+        if (err &&
+            err.importSnapshotCaptureChanged) {
+          /* Consistent snapshot capture v418:
+             another tab kept changing what is
+             here while Radar tried to capture
+             its recovery snapshot, so the
+             import stopped before touching
+             anything. The backup stays chosen. */
+          say("Restore could not start \u2014 " +
+            "what is here kept changing in " +
+            "another tab while Radar tried to " +
+            "capture its recovery snapshot, so " +
+            "it stopped before touching " +
+            "anything rather than risk a " +
+            "mixed snapshot. Nothing here was " +
+            "touched. Close or reload the " +
+            "other Radar tab, then tap the " +
+            "import button again.");
+          return;
+        }
         if (err && err.importSnapshotRefused) {
           say("Restore could not start — Radar " +
             "could not keep a recovery snapshot of " +
@@ -35956,7 +36029,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v417";
+const OFFLINE_CACHE = "radar-reference-completion-v418";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
