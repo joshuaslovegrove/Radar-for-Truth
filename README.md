@@ -7300,6 +7300,33 @@ via OpenBible.info are CC BY 4.0. Full list in
     BSB untouched.
     Download All unchanged, 217 files, about
     92 MB. Cache v388.
+225ew. Same-key fail closed v389
+    - A save or removal proceeds
+      only when the stored stamp
+      matches its own stamp
+      (Copilot audit). If another
+      tab's newer stamp already
+      stands for the same key, the
+      write is refused whole —
+      pending, recovery copy,
+      Export offered — instead of
+      landing older words under
+      the newer stamp.
+    - Stamp keys are now per tab,
+      so one tab can never
+      overwrite another tab's
+      stamp. The standing stamp is
+      the newest across tab stamp
+      keys, the v388 per-key
+      stamp, and the legacy map.
+    - Test case: interleaved
+      same-key save, one tab's
+      newer save landing inside
+      the other's stamp record,
+      in scripts/test-recovery-conflict.mjs.
+    BSB untouched.
+    Download All unchanged, 217 files, about
+    92 MB. Cache v389.
 
 ## Design hierarchy (for builders)
 

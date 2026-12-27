@@ -1214,7 +1214,7 @@ check("v302 Gesenius edition labels (corrected, carried)",
   idxHtml.includes("one 1857 text through two labeled") &&
   idxHtml.includes("343 of those 907") &&
   idxHtml.includes("940 of the 7,606") &&
-  idxHtml.includes("Radar for Truth — v388") &&
+  idxHtml.includes("Radar for Truth — v389") &&
   attribution.includes("5,252 short") &&
   attribution.includes("one 1857 text through two labeled") &&
   attribution.includes("gesenius-tregelles-1857") &&
@@ -1227,12 +1227,12 @@ check("v302 Gesenius edition labels (corrected, carried)",
   readme.includes("2026-12-26T05:05:05Z") &&
   readme.includes(
     "2ac3af1de52d4e68261cba91d85c320b7eadc6560e830d99e591767b8ff5ca96") &&
-  offlineCache === "radar-reference-completion-v388" &&
+  offlineCache === "radar-reference-completion-v389" &&
   swCache === offlineCache,
   "all 7,606 extracts labeled Tregelles 1857 text, " +
   "split by intermediate source (5,252 RBTP, " +
   "2,354 dataset exact-substring basis); Sources " +
-  "940 corrected; cache v388 aligned app/sw");
+  "940 corrected; cache v389 aligned app/sw");
 
 /* v278/v279/v280: 1847 not-collated parallel note +
    absence-claim scan. Example copy asserting an
@@ -1432,7 +1432,7 @@ check("v302 simplify stage 2 (carried) (listen/offline/chapter-end/search/readin
   appJs.includes("First sense") &&
   stylesCss.includes(".study-section:not(.hidden) > .study-fold-head{display:none}") &&
   idxHtml.includes("Radar selection \u00b7 exact BSB") &&
-  offlineCache === "radar-reference-completion-v388" && swCache === offlineCache,
+  offlineCache === "radar-reference-completion-v389" && swCache === offlineCache,
   "trust verbatim; Listen mini one active surface + Settings exact; short offline pill, full truth Settings/aria, checking honest; chapter-end Prev/Note/Next, note folds unless draft; Search All/Old/New/book filter; theme toggle + segmented Reading; picker book strip; Topics two-column; Journal chips/starters wrap in full (v343); Guided first-sense preview labeled; Study fold head rests; wording cuts keep labels");
 
 /* v298 bullet order/flow pins. */
@@ -1445,7 +1445,7 @@ check("v302 bullet system (carried) (one idea per bullet; Scripture untouched)",
   appJs.includes("micro-tip-bullets") &&
   appJs.includes("Scripture, retelling, dictionary") &&
   stylesCss.includes(".bullet-list li::marker") &&
-  offlineCache === "radar-reference-completion-v388" && swCache === offlineCache,
+  offlineCache === "radar-reference-completion-v389" && swCache === offlineCache,
   "Guide answers, honesty folds, credits, Study/settings notes and ? lessons bulletize one idea per bullet; verse/story/source selectors never passed through");
 
 check("v302 polish (carried) (dynamic wording/topics/journal)",
@@ -1453,7 +1453,7 @@ check("v302 polish (carried) (dynamic wording/topics/journal)",
   appJs.includes("Starter resets locks only. Saved words stay.") &&
   appJs.includes("Solid underline</span> = traced deep dive") &&
   idxHtml.includes('id="journalText" rows="3"') &&
-  offlineCache === "radar-reference-completion-v388" && swCache === offlineCache,
+  offlineCache === "radar-reference-completion-v389" && swCache === offlineCache,
   "classroom/legend/mode wording short in painters; Topics phone-only two-column; Journal rows=3 (v363 quick note)");
 
 check("v302 points surface (carried) (bullets scan first)",
@@ -1461,7 +1461,7 @@ check("v302 points surface (carried) (bullets scan first)",
   appJs.includes("overview-bullets") &&
   appJs.includes("dynamic editorial notes") &&
   stylesCss.includes(".bullet-list li::marker{font-size:1.15em}") &&
-  offlineCache === "radar-reference-completion-v388" && swCache === offlineCache,
+  offlineCache === "radar-reference-completion-v389" && swCache === offlineCache,
   "bold lead labels, overview Setting/Culture/Author/Watch bullets, dynamic editorial notes bulletize; source text unselected");
 
 check("v302 Pills and Points (less clutter, best first)",
@@ -1475,14 +1475,14 @@ check("v302 Pills and Points (less clutter, best first)",
   appJs.includes("openBookPicker(true)") &&
   appJs.includes("BOOKMETA[b - 1].name") &&
   appJs.includes("every(word => item.hay.includes(word))") &&
-  offlineCache === "radar-reference-completion-v388" && swCache === offlineCache,
+  offlineCache === "radar-reference-completion-v389" && swCache === offlineCache,
   "named system Guide/README; Sources choice folds; bullet abbreviations/semicolons; picker place/names/chapter number; Guide word search snippet; one walk finish");
 
 check("v302 bullet guard",
   readme.includes("202ck. Pills and Points guard v302") &&
   appJs.includes('["TEXTAREA","INPUT","SELECT"]') && stylesCss.includes("touch-action:manipulation") && stylesCss.includes("Ergonomics v302") &&
   !appJs.includes('".doctrine-echo, .guided-trail-note') &&
-  offlineCache === "radar-reference-completion-v388" && swCache === offlineCache,
+  offlineCache === "radar-reference-completion-v389" && swCache === offlineCache,
   "writing boxes never bulletize; attributes carry; false leads rest");
 
 check("v304 ergonomics stage 4 carried (gaps/targets/sticky)",
@@ -1491,7 +1491,7 @@ check("v304 ergonomics stage 4 carried (gaps/targets/sticky)",
   stylesCss.includes(".search-main-row,.guide-search{") &&
   stylesCss.includes("overscroll-behavior:contain") &&
   appJs.includes("Starter resets locks only. Saved words stay.") &&
-  offlineCache === "radar-reference-completion-v388" && swCache === offlineCache,
+  offlineCache === "radar-reference-completion-v389" && swCache === offlineCache,
   "10px pill gaps, 52/56px pills, sticky Settings/Search/Guide, contained scroll; source text untouched");
 
 check("v304 ISBE fuller + Henry full + keyboard pills",
@@ -1507,7 +1507,7 @@ check("v304 ISBE fuller + Henry full + keyboard pills",
   idxHtml.includes("interactive-widget=resizes-content") &&
   idxHtml.includes("about 92 MB") &&
   idxHtml.includes("3,050 entries complete") &&
-  offlineCache === "radar-reference-completion-v388" && swCache === offlineCache,
+  offlineCache === "radar-reference-completion-v389" && swCache === offlineCache,
   "ISBE 1,800-char openings 3,050 complete/942 labeled; Henry 4,249 full sections 19 shards; Download All 217 files about 92 MB; primary pills lift above keyboard, Journal Save sticks, no double-lift");
 
 check("v305 morphology overlap fix (Luke 1:3 long word)",
@@ -1519,8 +1519,8 @@ check("v305 morphology overlap fix (Luke 1:3 long word)",
   stylesCss.includes("max-width:min(216px,78vw)") &&
   stylesCss.includes("overflow-wrap:anywhere") &&
   stylesCss.includes(".morph-card-orig-xlong{font-size:.98em") &&
-  idxHtml.includes("Radar for Truth \u2014 v388") &&
-  offlineCache === "radar-reference-completion-v388" &&
+  idxHtml.includes("Radar for Truth \u2014 v389") &&
+  offlineCache === "radar-reference-completion-v389" &&
   swCache === offlineCache,
   "long originals shrink by length tier, cards widen to 216px/78vw (Easy 248px/82vw), every card line wraps inside its card; no spill over neighbors");
 
@@ -1533,8 +1533,8 @@ check("v306 picker testament pills + Thessalonians wrap",
   stylesCss.includes(".picker-filter .pill + .pill{\n  border-left:1px solid var(--control-border);") &&
   stylesCss.includes(".pick-name-long{") &&
   stylesCss.includes("white-space:nowrap") &&
-  idxHtml.includes("Radar for Truth \u2014 v388") &&
-  offlineCache === "radar-reference-completion-v388" &&
+  idxHtml.includes("Radar for Truth \u2014 v389") &&
+  offlineCache === "radar-reference-completion-v389" &&
   swCache === offlineCache,
   "All/Old/New separate rounded pills with 10px gap, no shared edge; long book names shrink and hold one line");
 
@@ -1547,8 +1547,8 @@ check("v307 Word Walks reorder (Kid/Guided/Reference/Replay)",
   appJs.includes('" \\u00b7 current mode"') &&
   appJs.indexOf('["kid", "light", "heavy"].forEach') <
     appJs.indexOf('"Replay first chapter"') &&
-  idxHtml.includes("Radar for Truth \u2014 v388") &&
-  offlineCache === "radar-reference-completion-v388" &&
+  idxHtml.includes("Radar for Truth \u2014 v389") &&
+  offlineCache === "radar-reference-completion-v389" &&
   swCache === offlineCache,
   "fixed order Kid, Guided, Reference, Replay last; current mode keeps Start, filled primary, current-mode status wherever it sits");
 
@@ -1569,8 +1569,8 @@ check("v308 Quick reference steps (natural process order)",
     idxHtml.indexOf("<h4>6 \u00b7 Save &amp; note</h4>") &&
   idxHtml.indexOf("<h4>6 \u00b7 Save &amp; note</h4>") <
     idxHtml.indexOf("<h4>7 \u00b7 Study &amp; Settings</h4>") &&
-  idxHtml.includes("Radar for Truth \u2014 v388") &&
-  offlineCache === "radar-reference-completion-v388" &&
+  idxHtml.includes("Radar for Truth \u2014 v389") &&
+  offlineCache === "radar-reference-completion-v389" &&
   swCache === offlineCache,
   "numbered reader process: Pills and Points, Listen & Search, Opening a word, Root, Related verses, Save & note, Study & Settings");
 
@@ -1839,10 +1839,10 @@ check("v310 Overview Culture pill + audit",
   appJs.includes("Background only \u2014 not Scripture") &&
   appJs.includes("openCultureReview(btn)") &&
   readme.includes("210ck. Overview Culture pill v310") &&
-  idxHtml.includes("Radar for Truth \u2014 v388") &&
-  offlineCache === "radar-reference-completion-v388" &&
+  idxHtml.includes("Radar for Truth \u2014 v389") &&
+  offlineCache === "radar-reference-completion-v389" &&
   swCache === offlineCache,
-  "Setting Author Culture Watch Keywords pills; Culture review popup points sources labeled; 62 chapter + 1,127 book-level culture, 1,189 chapters; cache v388 aligned");
+  "Setting Author Culture Watch Keywords pills; Culture review popup points sources labeled; 62 chapter + 1,127 book-level culture, 1,189 chapters; cache v389 aligned");
 
 /* v311 Guide popup process: every Guide pill
    opens in place — contexts in index, popup
@@ -1860,12 +1860,12 @@ check("v311 Guide popup process all tabs",
   !appJs.includes("openGuidePopup(els.helpBtn") &&
   appJs.includes("els.helpBtn.addEventListener(\"click\", openHelp)") &&
   appJs.includes("openGuidePopup(els.howtoBtn, \"settings\")") &&
-  idxHtml.includes("v388 \u00b7 licenses") &&
+  idxHtml.includes("v389 \u00b7 licenses") &&
   readme.includes("211ck. Guide popup process v311") &&
-  idxHtml.includes("Radar for Truth \u2014 v388") &&
-  offlineCache === "radar-reference-completion-v388" &&
+  idxHtml.includes("Radar for Truth \u2014 v389") &&
+  offlineCache === "radar-reference-completion-v389" &&
   swCache === offlineCache,
-  "Settings Guide seed popup in place, top Guide full direct, tab Guide dock off, Open full Guide last; cache v388 aligned");
+  "Settings Guide seed popup in place, top Guide full direct, tab Guide dock off, Open full Guide last; cache v389 aligned");
 
 
 /* v312 Guide chase fix: reload guard time-boxed,
@@ -1880,10 +1880,10 @@ check("v312 Guide chase fix update landing",
   !idxHtml.includes("Genesis game") &&
   !appJs.includes("Genesis game") &&
   readme.includes("212ck. Guide chase fix v312") &&
-  idxHtml.includes("Radar for Truth \u2014 v388") &&
-  offlineCache === "radar-reference-completion-v388" &&
+  idxHtml.includes("Radar for Truth \u2014 v389") &&
+  offlineCache === "radar-reference-completion-v389" &&
   swCache === offlineCache,
-  "time-boxed reload guard, core SWR, Adventure 66 books 484 milestones; cache v388 aligned");
+  "time-boxed reload guard, core SWR, Adventure 66 books 484 milestones; cache v389 aligned");
 
 /* v313 Actual Guide button: top Guide opens
    full Guide direct; tab Guide pills popup. */
@@ -1894,10 +1894,10 @@ check("v313 actual Guide button direct",
   idxHtml.includes('aria-label="Guide \u2014 how to use Radar">Guide</button>') &&
   !appJs.includes("data-help-link") &&
   readme.includes("213ck. Actual Guide button v313") &&
-  idxHtml.includes("Radar for Truth \u2014 v388") &&
-  offlineCache === "radar-reference-completion-v388" &&
+  idxHtml.includes("Radar for Truth \u2014 v389") &&
+  offlineCache === "radar-reference-completion-v389" &&
   swCache === offlineCache,
-  "top Guide full Guide direct, tab Guide dock off; cache v388 aligned");
+  "top Guide full Guide direct, tab Guide dock off; cache v389 aligned");
 
 /* v314 Learn more popup: every Learn more /
    honesty fold is a pill opening points popup. */
@@ -1912,10 +1912,10 @@ check("v314 learn more popup",
   !appJs.includes('fold.className = "honesty-fold speak-privacy-fold"') &&
   idxHtml.includes("Learn more") &&
   readme.includes("214ck. Learn more popup v314") &&
-  idxHtml.includes("Radar for Truth \u2014 v388") &&
-  offlineCache === "radar-reference-completion-v388" &&
+  idxHtml.includes("Radar for Truth \u2014 v389") &&
+  offlineCache === "radar-reference-completion-v389" &&
   swCache === offlineCache,
-  "all Learn more folds popup points in place, swap-top leaf in nested popup, Close returns exact; cache v388 aligned");
+  "all Learn more folds popup points in place, swap-top leaf in nested popup, Close returns exact; cache v389 aligned");
 
 /* v315 Journal process steps. */
 check("v315 journal process steps",
@@ -1930,10 +1930,10 @@ check("v315 journal process steps",
   !idxHtml.includes("journal-guide-pill") &&
   stylesCss.includes("Journal process v315") &&
   readme.includes("215ck. Journal process v315") &&
-  idxHtml.includes("Radar for Truth \u2014 v388") &&
-  offlineCache === "radar-reference-completion-v388" &&
+  idxHtml.includes("Radar for Truth \u2014 v389") &&
+  offlineCache === "radar-reference-completion-v389" &&
   swCache === offlineCache,
-  "Journal order mode pills, quick note, Add row, Save dock sticky keyboard range (step labels cut v363), Guide bar off never covering Save; cache v388 aligned");
+  "Journal order mode pills, quick note, Add row, Save dock sticky keyboard range (step labels cut v363), Guide bar off never covering Save; cache v389 aligned");
 
 /* v316 Guide bar off. */
 check("v316 guide bar off",
@@ -1946,10 +1946,10 @@ check("v316 guide bar off",
   appJs.includes('els.helpBtn.addEventListener("click", openHelp)') &&
   appJs.includes('openGuidePopup(els.howtoBtn, "settings")') &&
   readme.includes("216ck. Guide bar off v316") &&
-  idxHtml.includes("Radar for Truth \u2014 v388") &&
-  offlineCache === "radar-reference-completion-v388" &&
+  idxHtml.includes("Radar for Truth \u2014 v389") &&
+  offlineCache === "radar-reference-completion-v389" &&
   swCache === offlineCache,
-  "tab Guide dock removed Study Search Journal, top Guide full direct, Settings Guide seed popup; cache v388 aligned");
+  "tab Guide dock removed Study Search Journal, top Guide full direct, Settings Guide seed popup; cache v389 aligned");
 
 
 /* v317 Install ease. */
@@ -1968,10 +1968,10 @@ check("v317 install ease",
   idxHtml.includes("install-open") &&
   stylesCss.includes("Install ease v317") &&
   readme.includes("217ck. Install ease v317") &&
-  idxHtml.includes("Radar for Truth \u2014 v388") &&
-  offlineCache === "radar-reference-completion-v388" &&
+  idxHtml.includes("Radar for Truth \u2014 v389") &&
+  offlineCache === "radar-reference-completion-v389" &&
   swCache === offlineCache,
-  "Install pill detects prompt/iOS/Android/in-app, steps popup, Guide, first-visit shown once then retired, installed/Trail hidden; cache v388 aligned");
+  "Install pill detects prompt/iOS/Android/in-app, steps popup, Guide, first-visit shown once then retired, installed/Trail hidden; cache v389 aligned");
 
 /* v318 Pill retire (Joshua screenshot Dec 26, 2026
    ~11:55 AM: pills did not disappear after install /
@@ -1986,10 +1986,10 @@ check("v318 pill retire",
   idxHtml.includes('id="offlinePill" class="btn offline-pill hidden"') &&
   idxHtml.includes('id="overviewToggle"') &&
   readme.includes("218ck. Pill retire v318") &&
-  idxHtml.includes("Radar for Truth \u2014 v388") &&
-  offlineCache === "radar-reference-completion-v388" &&
+  idxHtml.includes("Radar for Truth \u2014 v389") &&
+  offlineCache === "radar-reference-completion-v389" &&
   swCache === offlineCache,
-  "Install hides installed/APK/remembered/related-apps; Offline pill only when connectivity lost (v329), full status Settings; Overview stays; cache v388 aligned");
+  "Install hides installed/APK/remembered/related-apps; Offline pill only when connectivity lost (v329), full status Settings; Overview stays; cache v389 aligned");
 
 /* v320 Request roads (Joshua Dec 26, 2026 ~12:20 PM). */
 check("v319 request roads",
@@ -2004,10 +2004,10 @@ check("v319 request roads",
   idxHtml.includes("never post your journal") &&
   readme.includes("219ck. Request roads v319") &&
   readme.includes("## Make a request") &&
-  idxHtml.includes("Radar for Truth \u2014 v388") &&
-  offlineCache === "radar-reference-completion-v388" &&
+  idxHtml.includes("Radar for Truth \u2014 v389") &&
+  offlineCache === "radar-reference-completion-v389" &&
   swCache === offlineCache,
-  "Settings Make a request, Guide answer/chip, no-account copy starter first, GitHub forms second, privacy point; cache v388 aligned");
+  "Settings Make a request, Guide answer/chip, no-account copy starter first, GitHub forms second, privacy point; cache v389 aligned");
 
 
 /* v320 Chromebook/desktop (Joshua Dec 26, 2026
@@ -2024,10 +2024,10 @@ check("v320 chromebook desktop",
   stylesCss.includes(".morph-nav-btn") &&
   stylesCss.includes("scrollbar-width:auto") &&
   readme.includes("220ck. Chromebook/desktop v320") &&
-  idxHtml.includes("Radar for Truth \u2014 v388") &&
-  offlineCache === "radar-reference-completion-v388" &&
+  idxHtml.includes("Radar for Truth \u2014 v389") &&
+  offlineCache === "radar-reference-completion-v389" &&
   swCache === offlineCache,
-  "wide measure/panel, mouse navigation stands, verse sentence spacing, morphology arrows drag wheel keyboard RTL/LTR, visible scrollbars, focus traps; cache v388 aligned");
+  "wide measure/panel, mouse navigation stands, verse sentence spacing, morphology arrows drag wheel keyboard RTL/LTR, visible scrollbars, focus traps; cache v389 aligned");
 
 
 /* v321 Everyday life (Joshua Dec 26, 2026 1:29 PM). */
@@ -2043,10 +2043,10 @@ check("v321 everyday life",
   stylesCss.includes(".everyday-life") &&
   idxHtml.includes("hand-written Radar editorial guidance for 200") &&
   readme.includes("221ck. Everyday life v321") &&
-  idxHtml.includes("Radar for Truth \u2014 v388") &&
-  offlineCache === "radar-reference-completion-v388" &&
+  idxHtml.includes("Radar for Truth \u2014 v389") &&
+  offlineCache === "radar-reference-completion-v389" &&
   swCache === offlineCache,
-  "Guided hand-written labeled editorial sentence beneath Plain sense before Root, 200 roots starter/expanded keyword + hinge, traced-only/names none; cache v388 aligned");
+  "Guided hand-written labeled editorial sentence beneath Plain sense before Root, 200 roots starter/expanded keyword + hinge, traced-only/names none; cache v389 aligned");
 
 
 check("v322 real-life topics",
@@ -2059,10 +2059,10 @@ check("v322 real-life topics",
   appJs.includes("Hinge word for this topic") &&
   appJs.includes("a verse this topic carries") &&
   readme.includes("222ck. Real-life topics v322") &&
-  idxHtml.includes("Radar for Truth \u2014 v388") &&
-  offlineCache === "radar-reference-completion-v388" &&
+  idxHtml.includes("Radar for Truth \u2014 v389") &&
+  offlineCache === "radar-reference-completion-v389" &&
   swCache === offlineCache,
-  "Branch topic pill 12 topics, hinge/hand/verse bases named, 129 hand roots; cache v388 aligned");
+  "Branch topic pill 12 topics, hinge/hand/verse bases named, 129 hand roots; cache v389 aligned");
 
 check("v323 guided context spectrum culture application",
   appJs.includes("Guided context/spectrum/culture/application v323") &&
@@ -2089,10 +2089,10 @@ check("v323 guided context spectrum culture application",
   stylesCss.includes(".application-chip") &&
   stylesCss.includes(".checkin-pin-toggle") &&
   readme.includes("223ck. Guided context, spectrum, culture,") &&
-  idxHtml.includes("Radar for Truth \u2014 v388") &&
-  offlineCache === "radar-reference-completion-v388" &&
+  idxHtml.includes("Radar for Truth \u2014 v389") &&
+  offlineCache === "radar-reference-completion-v389" &&
   swCache === offlineCache,
-  "Guided context line scope-labeled, STEPBible-gloss spectrum with exact BSB peeks, culture card opening lines source/year with Reference road, application chips append, check-in pin local backup-carried no streaks; cache v388 aligned");
+  "Guided context line scope-labeled, STEPBible-gloss spectrum with exact BSB peeks, culture card opening lines source/year with Reference road, application chips append, check-in pin local backup-carried no streaks; cache v389 aligned");
 
 
 check("v324 kid picture spot do treasure",
@@ -2115,10 +2115,10 @@ check("v324 kid picture spot do treasure",
   stylesCss.includes(".kid-picture-it") &&
   stylesCss.includes(".kid-treasure-chapter") &&
   readme.includes("224ck. Kid picture, spot, do, treasure v324") &&
-  idxHtml.includes("Radar for Truth \u2014 v388") &&
-  offlineCache === "radar-reference-completion-v388" &&
+  idxHtml.includes("Radar for Truth \u2014 v389") &&
+  offlineCache === "radar-reference-completion-v389" &&
   swCache === offlineCache,
-  "Kid Picture It labeled kid note debated roots never pictured, Spot It from shown exact BSB, Do together family pill, Chapter Treasure 844 exact BSB word dig Trail badge no invented retelling; cache v388 aligned");
+  "Kid Picture It labeled kid note debated roots never pictured, Spot It from shown exact BSB, Do together family pill, Chapter Treasure 844 exact BSB word dig Trail badge no invented retelling; cache v389 aligned");
 
 check("v325 minimalist cleanup",
   appJs.includes("Minimalist cleanup v325") &&
@@ -2147,10 +2147,10 @@ check("v325 minimalist cleanup",
   stylesCss.includes(".micro-tip-fading") &&
   stylesCss.includes(".saved-flash") &&
   readme.includes("225ck. Minimalist cleanup v325") &&
-  idxHtml.includes("Radar for Truth \u2014 v388") &&
-  offlineCache === "radar-reference-completion-v388" &&
+  idxHtml.includes("Radar for Truth \u2014 v389") &&
+  offlineCache === "radar-reference-completion-v389" &&
   swCache === offlineCache,
-  "Guide Easy link only, Easy in Advanced grouping, Install tucked Settings Offline after dismiss, depth pill 3-way chooser walk/Trail guarded, one-tap Saved check Add note optional, ? auto-retire 3x each section manual restore, Backup/Offline one sentence; cache v388 aligned");
+  "Guide Easy link only, Easy in Advanced grouping, Install tucked Settings Offline after dismiss, depth pill 3-way chooser walk/Trail guarded, one-tap Saved check Add note optional, ? auto-retire 3x each section manual restore, Backup/Offline one sentence; cache v389 aligned");
 
 check("v326 navigation upgrades",
   appJs.includes("Navigation upgrades v326") &&
@@ -2165,10 +2165,10 @@ check("v326 navigation upgrades",
   stylesCss.includes(".book-flow-strip") &&
   stylesCss.includes("pageTurnNext") &&
   readme.includes("225cl. Navigation upgrades v326") &&
-  idxHtml.includes("Radar for Truth \u2014 v388") &&
-  offlineCache === "radar-reference-completion-v388" &&
+  idxHtml.includes("Radar for Truth \u2014 v389") &&
+  offlineCache === "radar-reference-completion-v389" &&
   swCache === offlineCache,
-  "floating return pill naming origin, shorthand Resume + jump examples, book flow strip chapter end, pages drag-swipe with settle; cache v388 aligned");
+  "floating return pill naming origin, shorthand Resume + jump examples, book flow strip chapter end, pages drag-swipe with settle; cache v389 aligned");
 
 check("v327 everyday capabilities",
   appJs.includes("Everyday capabilities v327") &&
@@ -2185,10 +2185,10 @@ check("v327 everyday capabilities",
   appJs.includes("savedItemsSinceExport() >= 5") &&
   appJs.includes("Scripture quoted from the Berean Standard Bible (BSB), public domain.") &&
   readme.includes("225cm. Everyday capabilities v327") &&
-  idxHtml.includes("Radar for Truth \u2014 v388") &&
-  offlineCache === "radar-reference-completion-v388" &&
+  idxHtml.includes("Radar for Truth \u2014 v389") &&
+  offlineCache === "radar-reference-completion-v389" &&
   swCache === offlineCache,
-  "verse pill Listen/Copy verse/Note quoted BSB, share discovery plain text, search scope counts, follow voice toggle, backup dot+quick export 5+/30d, print/journal attribution; cache v388 aligned");
+  "verse pill Listen/Copy verse/Note quoted BSB, share discovery plain text, search scope counts, follow voice toggle, backup dot+quick export 5+/30d, print/journal attribution; cache v389 aligned");
 
 
 check("v328 declutter",
@@ -2209,10 +2209,10 @@ check("v328 declutter",
   idxHtml.includes("study-garden-card") &&
   appJs.includes('pillLabel = "Saved Words Garden"') &&
   readme.includes("225cn. Declutter v328") &&
-  idxHtml.includes("Radar for Truth \u2014 v388") &&
-  offlineCache === "radar-reference-completion-v388" &&
+  idxHtml.includes("Radar for Truth \u2014 v389") &&
+  offlineCache === "radar-reference-completion-v389" &&
   swCache === offlineCache,
-  "quiet Read canvas offline-only pill, Guide one Settings link + accordion rows, Settings reading open + summary rows, one-bar footer menu, zero-entry pills omitted, Study five cards; cache v388 aligned");
+  "quiet Read canvas offline-only pill, Guide one Settings link + accordion rows, Settings reading open + summary rows, one-bar footer menu, zero-entry pills omitted, Study five cards; cache v389 aligned");
 
 check("v329 listen upgrades",
   appJs.includes("Listen upgrades v329") &&
@@ -2239,10 +2239,10 @@ check("v329 listen upgrades",
   appJs.includes("listenSleepTimer") &&
   stylesCss.includes(".settings-sleep-btn") &&
   readme.includes("225co. Listen upgrades v329") &&
-  idxHtml.includes("Radar for Truth \u2014 v388") &&
-  offlineCache === "radar-reference-completion-v388" &&
+  idxHtml.includes("Radar for Truth \u2014 v389") &&
+  offlineCache === "radar-reference-completion-v389" &&
   swCache === offlineCache,
-  "heading context, spoken pronunciation/poetic pauses, exact verse stepping, repeat loop, media verse controls, wake lock, follow yield, portion play, sleep timer; cache v388 aligned");
+  "heading context, spoken pronunciation/poetic pauses, exact verse stepping, repeat loop, media verse controls, wake lock, follow yield, portion play, sleep timer; cache v389 aligned");
 
 check("v330 final polish",
   appJs.includes("Final polish v330") &&
@@ -2262,10 +2262,10 @@ check("v330 final polish",
   stylesCss.includes(".range-bar") &&
   stylesCss.includes(".note-dot") &&
   readme.includes("225cp. Final polish v330") &&
-  idxHtml.includes("Radar for Truth \u2014 v388") &&
-  offlineCache === "radar-reference-completion-v388" &&
+  idxHtml.includes("Radar for Truth \u2014 v389") &&
+  offlineCache === "radar-reference-completion-v389" &&
   swCache === offlineCache,
-  "range Copy/Listen/Note exact BSB, note dots peek, journal auto-tags, offline Core/Full tiers integrity, 65ch typography; cache v388 aligned");
+  "range Copy/Listen/Note exact BSB, note dots peek, journal auto-tags, offline Core/Full tiers integrity, 65ch typography; cache v389 aligned");
 
 check("v331 resilience",
   appJs.includes("Resilience v331") &&
@@ -2282,10 +2282,10 @@ check("v331 resilience",
   readFileSync(join(root, "scripts", "audit.js"), "utf8")
     .includes("1adaf2bdeaeaff96a9cb7ffefc42a67f95cc5282a5a8780f6702d3ca7edae81c") &&
   readme.includes("225cq. Resilience v331") &&
-  idxHtml.includes("Radar for Truth \u2014 v388") &&
-  offlineCache === "radar-reference-completion-v388" &&
+  idxHtml.includes("Radar for Truth \u2014 v389") &&
+  offlineCache === "radar-reference-completion-v389" &&
   swCache === offlineCache,
-  "shared range arrival chip Esc dismiss, merge keep both beside replace all, audit script pinned checksum; cache v388 aligned");
+  "shared range arrival chip Esc dismiss, merge keep both beside replace all, audit script pinned checksum; cache v389 aligned");
 
 
 check("v332 engagement",
@@ -2315,10 +2315,10 @@ check("v332 engagement",
   stylesCss.includes(".quiet-read-entry-btn") &&
   stylesCss.includes(".read-together-toggle") &&
   readme.includes("225cr. Engagement v332") &&
-  idxHtml.includes("Radar for Truth \u2014 v388") &&
-  offlineCache === "radar-reference-completion-v388" &&
+  idxHtml.includes("Radar for Truth \u2014 v389") &&
+  offlineCache === "radar-reference-completion-v389" &&
   swCache === offlineCache,
-  "tap-to-peek recall hide some/most/all no score, Quiet Read plan/curated exact BSB, canvas image card share/download, Read with someone topics/trails labeled prompts; cache v388 aligned");
+  "tap-to-peek recall hide some/most/all no score, Quiet Read plan/curated exact BSB, canvas image card share/download, Read with someone topics/trails labeled prompts; cache v389 aligned");
 
 check("v333 doc sync storage resilience",
   appJs.includes("Doc sync + storage resilience v333") &&
@@ -2340,10 +2340,10 @@ check("v333 doc sync storage resilience",
   appJs.includes("cache.keys()") &&
   appJs.includes("controllerchange") &&
   readme.includes("225cs. Doc sync + storage v333") &&
-  idxHtml.includes("Radar for Truth \u2014 v388") &&
-  offlineCache === "radar-reference-completion-v388" &&
+  idxHtml.includes("Radar for Truth \u2014 v389") &&
+  offlineCache === "radar-reference-completion-v389" &&
   swCache === offlineCache,
-  "Guide depth pill one-row footer tier sizes synced, safe writes quota notice Export carries unsaved, offline exact tier prompt; cache v388 aligned");
+  "Guide depth pill one-row footer tier sizes synced, safe writes quota notice Export carries unsaved, offline exact tier prompt; cache v389 aligned");
 
 
 check("v334 vivid useful",
@@ -2370,10 +2370,10 @@ check("v334 vivid useful",
   idxHtml.includes("Concrete picture card") &&
   idxHtml.includes("Who &amp; Where card") &&
   readme.includes("225ct. Vivid + useful v334") &&
-  idxHtml.includes("Radar for Truth \u2014 v388") &&
-  offlineCache === "radar-reference-completion-v388" &&
+  idxHtml.includes("Radar for Truth \u2014 v389") &&
+  offlineCache === "radar-reference-completion-v389" &&
   swCache === offlineCache,
-  "concrete pictures Kid/Guided labeled, Who Where exact headword source labeled, Right now chips exact BSB, surrounding paragraph toggle; cache v388 aligned");
+  "concrete pictures Kid/Guided labeled, Who Where exact headword source labeled, Right now chips exact BSB, surrounding paragraph toggle; cache v389 aligned");
 
 check("v336 manifest tier-label",
   !appJs.includes('btn.textContent = "Download All for Offline"') &&
@@ -2388,10 +2388,10 @@ check("v336 manifest tier-label",
   readme.includes("check count correctly stays") &&
   !manifestJson.includes("works offline after Download All") &&
   manifestJson.includes("Core Bible & Guided about 11 MB") &&
-  idxHtml.includes("Radar for Truth \u2014 v388") &&
-  offlineCache === "radar-reference-completion-v388" &&
+  idxHtml.includes("Radar for Truth \u2014 v389") &&
+  offlineCache === "radar-reference-completion-v389" &&
   swCache === offlineCache,
-  "Download All always tier+size labeled user-visible, historical changelog untouched; cache v388 aligned");
+  "Download All always tier+size labeled user-visible, historical changelog untouched; cache v389 aligned");
 
 check("v342 mission why BSB",
   idxHtml.includes("Our mission") &&
@@ -2407,10 +2407,10 @@ check("v342 mission why BSB",
   readme.includes("## Our mission") &&
   readme.includes("## Why study with the BSB?") &&
   readme.includes("225cw. Mission + why the BSB v337") &&
-  idxHtml.includes("Radar for Truth \u2014 v388") &&
-  offlineCache === "radar-reference-completion-v388" &&
+  idxHtml.includes("Radar for Truth \u2014 v389") &&
+  offlineCache === "radar-reference-completion-v389" &&
   swCache === offlineCache,
-  "stated mission atop Guide, Mission why BSB seed first 3 answers chips search, README same; cache v388 aligned");
+  "stated mission atop Guide, Mission why BSB seed first 3 answers chips search, README same; cache v389 aligned");
 
 check("v342 first-timer landing Matthew 6:33",
   appJs.includes("firstTimerLanding") &&
@@ -2419,10 +2419,10 @@ check("v342 first-timer landing Matthew 6:33",
   appJs.includes("hand-kingdom-nt") &&
   idxHtml.includes("Go to Matthew 6:33") &&
   idxHtml.includes("kingdom</strong> in Matthew 6:33") &&
-  idxHtml.includes("Radar for Truth \u2014 v388") &&
-  offlineCache === "radar-reference-completion-v388" &&
+  idxHtml.includes("Radar for Truth \u2014 v389") &&
+  offlineCache === "radar-reference-completion-v389" &&
   swCache === offlineCache,
-  "brand-new readers open Matthew 6:33 highlighted, lesson taps kingdom; saved place and deep links unchanged; cache v388 aligned");
+  "brand-new readers open Matthew 6:33 highlighted, lesson taps kingdom; saved place and deep links unchanged; cache v389 aligned");
 
 check("v342 mission pill return overlap",
   idxHtml.includes('id="guideMissionPill"') &&
@@ -2433,10 +2433,10 @@ check("v342 mission pill return overlap",
   stylesCss.includes(".guide-mission-pill{") &&
   stylesCss.includes(".return-bar.uniform-head{display:flex}") &&
   readme.includes("225cy. Mission pill v339") &&
-  idxHtml.includes("Radar for Truth \u2014 v388") &&
-  offlineCache === "radar-reference-completion-v388" &&
+  idxHtml.includes("Radar for Truth \u2014 v389") &&
+  offlineCache === "radar-reference-completion-v389" &&
   swCache === offlineCache,
-  "mission card pill opens Mission why BSB in place Close returns exact; return bar flex dismiss beside button never on text; cache v388 aligned");
+  "mission card pill opens Mission why BSB in place Close returns exact; return bar flex dismiss beside button never on text; cache v389 aligned");
 
 
 check("v342 integrity copy fixes",
@@ -2452,10 +2452,10 @@ check("v342 integrity copy fixes",
   appJs.includes("First-timer landing v338") &&
   !appJs.includes("First-timer landing v340") &&
   readme.includes("225cz. Integrity copy fixes v340") &&
-  idxHtml.includes("Radar for Truth \u2014 v388") &&
-  offlineCache === "radar-reference-completion-v388" &&
+  idxHtml.includes("Radar for Truth \u2014 v389") &&
+  offlineCache === "radar-reference-completion-v389" &&
   swCache === offlineCache,
-  "offline seed tier+size, tap-any-word qualified traced/untraced, mission offline qualified, first-timer comment v338; cache v388 aligned");
+  "offline seed tier+size, tap-any-word qualified traced/untraced, mission offline qualified, first-timer comment v338; cache v389 aligned");
 
 check("v342 return pill highlight screenshot fix",
   stylesCss.includes(".return-bar #returnBtn{white-space:normal") &&
@@ -2464,10 +2464,10 @@ check("v342 return pill highlight screenshot fix",
   appJs.includes("only a focused writing box can hold the") &&
   appJs.includes("setTimeout(measure, 900)") &&
   readme.includes("225da. Return pill + highlight v341") &&
-  idxHtml.includes("Radar for Truth \u2014 v388") &&
-  offlineCache === "radar-reference-completion-v388" &&
+  idxHtml.includes("Radar for Truth \u2014 v389") &&
+  offlineCache === "radar-reference-completion-v389" &&
   swCache === offlineCache,
-  "return label wraps never truncates, stale kb inset cleared pill above tabs, highlight padding cloned number unclipped; cache v388 aligned");
+  "return label wraps never truncates, stale kb inset cleared pill above tabs, highlight padding cloned number unclipped; cache v389 aligned");
 
 check("v342 study marks off everywhere",
   stylesCss.includes('html[data-study-marks="off"] .word.deep-word,') &&
@@ -2475,10 +2475,10 @@ check("v342 study marks off everywhere",
   !stylesCss.includes('html[data-study-marks="off"] #verses .word') &&
   appJs.includes("Study marks off everywhere v342") &&
   readme.includes("225db. Study marks off everywhere v342") &&
-  idxHtml.includes("Radar for Truth \u2014 v388") &&
-  offlineCache === "radar-reference-completion-v388" &&
+  idxHtml.includes("Radar for Truth \u2014 v389") &&
+  offlineCache === "radar-reference-completion-v389" &&
   swCache === offlineCache,
-  "marks off covers every tappable word incl Foundations worksheets, Guide examples untouched; cache v388 aligned");
+  "marks off covers every tappable word incl Foundations worksheets, Guide examples untouched; cache v389 aligned");
 
 
 check("v343 journal pill rows wrap",
@@ -2494,10 +2494,10 @@ check("v343 journal pill rows wrap",
   !idxHtml.includes('aria-label="Save entry"') &&
   idxHtml.includes('aria-label="Save">Save</button>') &&
   readme.includes("225dc. Journal pill rows wrap v343") &&
-  idxHtml.includes("Radar for Truth \u2014 v388") &&
-  offlineCache === "radar-reference-completion-v388" &&
+  idxHtml.includes("Radar for Truth \u2014 v389") &&
+  offlineCache === "radar-reference-completion-v389" &&
   swCache === offlineCache,
-  "Add starters filter pills wrap full no clipped sideways scrollbar, filter rests in flow, plain empty state v363; cache v388 aligned");
+  "Add starters filter pills wrap full no clipped sideways scrollbar, filter rests in flow, plain empty state v363; cache v389 aligned");
 
 check("v344 garden pill popup",
   appJs.includes("Garden pill + popup v344") &&
@@ -2509,10 +2509,10 @@ check("v344 garden pill popup",
   !appJs.includes("seed-garden-stage") &&
   stylesCss.includes(".seed-garden-body .garden-filter-row{flex-wrap:wrap; overflow:visible;") &&
   readme.includes("225dd. Garden pill + popup v344") &&
-  idxHtml.includes("Radar for Truth \u2014 v388") &&
-  offlineCache === "radar-reference-completion-v388" &&
+  idxHtml.includes("Radar for Truth \u2014 v389") &&
+  offlineCache === "radar-reference-completion-v389" &&
   swCache === offlineCache,
-  "Garden pill popup, filter pills, stage pills nested with words, zero-count stages omitted, Close returns exact; cache v388 aligned");
+  "Garden pill popup, filter pills, stage pills nested with words, zero-count stages omitted, Close returns exact; cache v389 aligned");
 
 check("v345 study habits",
   appJs.includes("Study habits v345") &&
@@ -2533,10 +2533,10 @@ check("v345 study habits",
   appJs.includes('"habits", "guideHabitsSeed", "guideHabitsBody"') &&
   stylesCss.includes(".word.repeat-word") &&
   readme.includes("225de. Study habits v345") &&
-  idxHtml.includes("Radar for Truth \u2014 v388") &&
-  offlineCache === "radar-reference-completion-v388" &&
+  idxHtml.includes("Radar for Truth \u2014 v389") &&
+  offlineCache === "radar-reference-completion-v389" &&
   swCache === offlineCache,
-  "Observe Understand Apply Quiet Read, repeated chip highlight dismiss, Berean habits Guide row; cache v388 aligned");
+  "Observe Understand Apply Quiet Read, repeated chip highlight dismiss, Berean habits Guide row; cache v389 aligned");
 
 
 check("v346 flow continuity",
@@ -2569,11 +2569,11 @@ check("v346 flow continuity",
   stylesCss.includes(".return-bar #returnBtn{white-space:normal") &&
   stylesCss.includes("body.listen-mini-on .return-bar") &&
   readme.includes("225df. Flow continuity v346") &&
-  idxHtml.includes("Radar for Truth \u2014 v388") &&
-  idxHtml.includes("v388 \u00b7 licenses") &&
-  offlineCache === "radar-reference-completion-v388" &&
+  idxHtml.includes("Radar for Truth \u2014 v389") &&
+  idxHtml.includes("v389 \u00b7 licenses") &&
+  offlineCache === "radar-reference-completion-v389" &&
   swCache === offlineCache,
-  "next chapter pre-fetched 2s after render (small files only uncached, large only kept, data-saver/offline/Trail rest, stale cancelled), exact Read scroll recalled across tabs, universal Return pill Quiet/Plans/Topics/Foundations/Doctrine into Read or Journal exact origin scroll; cache v388 aligned");
+  "next chapter pre-fetched 2s after render (small files only uncached, large only kept, data-saver/offline/Trail rest, stale cancelled), exact Read scroll recalled across tabs, universal Return pill Quiet/Plans/Topics/Foundations/Doctrine into Read or Journal exact origin scroll; cache v389 aligned");
 
 check("v347 about this view + quiet labels",
   appJs.includes("About this view + quiet labels v347") &&
@@ -2589,11 +2589,11 @@ check("v347 about this view + quiet labels",
   stylesCss.includes(".study-seeds-note,.quiet-read-entry-note{") &&
   !stylesCss.includes(".kid-story-label{font-size:.78em") &&
   readme.includes("225dg. About this view + quiet labels v347") &&
-  idxHtml.includes("Radar for Truth \u2014 v388") &&
-  idxHtml.includes("v388 \u00b7 licenses") &&
-  offlineCache === "radar-reference-completion-v388" &&
+  idxHtml.includes("Radar for Truth \u2014 v389") &&
+  idxHtml.includes("v389 \u00b7 licenses") &&
+  offlineCache === "radar-reference-completion-v389" &&
   swCache === offlineCache,
-  "About this view cut every tab (Read v377, Search Study Journal v378), explanations in Guide, distinction lines smaller with quiet mark full words kept Kid retelling full size; cache v388 aligned");
+  "About this view cut every tab (Read v377, Search Study Journal v378), explanations in Guide, distinction lines smaller with quiet mark full words kept Kid retelling full size; cache v389 aligned");
 
 
 check("v348 quieter deep-dive header",
@@ -2611,11 +2611,11 @@ check("v348 quieter deep-dive header",
   idxHtml.includes("Quiet header:") &&
   idxHtml.includes("Scroll back up and") &&
   readme.includes("225dh. Quieter deep-dive header v348") &&
-  idxHtml.includes("Radar for Truth \u2014 v388") &&
-  idxHtml.includes("v388 \u00b7 licenses") &&
-  offlineCache === "radar-reference-completion-v388" &&
+  idxHtml.includes("Radar for Truth \u2014 v389") &&
+  idxHtml.includes("v389 \u00b7 licenses") &&
+  offlineCache === "radar-reference-completion-v389" &&
   swCache === offlineCache,
-  "plain-word dive header, collapse deep to back/depth/close + verse reference, scroll up restores, walks/open path/focus rest, Easy keeps verse text; cache v388 aligned");
+  "plain-word dive header, collapse deep to back/depth/close + verse reference, scroll up restores, walks/open path/focus rest, Easy keeps verse text; cache v389 aligned");
 
 check("v349 word density",
   appJs.includes("Word density v349") &&
@@ -2631,11 +2631,11 @@ check("v349 word density",
   idxHtml.includes("faint dots") &&
   idxHtml.includes("empty-state card every time") &&
   readme.includes("225di. Word density v349") &&
-  idxHtml.includes("Radar for Truth \u2014 v388") &&
-  idxHtml.includes("v388 \u00b7 licenses") &&
-  offlineCache === "radar-reference-completion-v388" &&
+  idxHtml.includes("Radar for Truth \u2014 v389") &&
+  idxHtml.includes("v389 \u00b7 licenses") &&
+  offlineCache === "radar-reference-completion-v389" &&
   swCache === offlineCache,
-  "marks on solid traced faint dotted untraced shape never color alone, marks off both hide calm every word taps, legend About Guide name both, consistent untraced empty-state card Kid smaller words; cache v388 aligned");
+  "marks on solid traced faint dotted untraced shape never color alone, marks off both hide calm every word taps, legend About Guide name both, consistent untraced empty-state card Kid smaller words; cache v389 aligned");
 
 check("v350 typography polish",
   appJs.includes("Typography polish v350") &&
@@ -2647,11 +2647,11 @@ check("v350 typography polish",
   stylesCss.includes("--highlight:#3E3220") &&
   stylesCss.includes("--highlight:#F7EBCB") &&
   readme.includes("225dj. Typography polish v350") &&
-  idxHtml.includes("Radar for Truth \u2014 v388") &&
-  idxHtml.includes("v388 \u00b7 licenses") &&
-  offlineCache === "radar-reference-completion-v388" &&
+  idxHtml.includes("Radar for Truth \u2014 v389") &&
+  idxHtml.includes("v389 \u00b7 licenses") &&
+  offlineCache === "radar-reference-completion-v389" &&
   swCache === offlineCache,
-  "line-height 1.68 Kid 1.85 Easy keeps 1.95, one 16px verse rhythm, heading air consistent, highlight softened both themes contrast up bar+underline kept; cache v388 aligned");
+  "line-height 1.68 Kid 1.85 Easy keeps 1.95, one 16px verse rhythm, heading air consistent, highlight softened both themes contrast up bar+underline kept; cache v389 aligned");
 
 check("v351 save search audio",
   appJs.includes("Save/search/audio v351") &&
@@ -2680,11 +2680,11 @@ check("v351 save search audio",
   stylesCss.includes("@keyframes saveConfirmPop") &&
   stylesCss.includes("@media (prefers-reduced-motion: reduce)") &&
   readme.includes("225dk. Save/search/audio v351") &&
-  idxHtml.includes("Radar for Truth \u2014 v388") &&
-  idxHtml.includes("v388 \u00b7 licenses") &&
-  offlineCache === "radar-reference-completion-v388" &&
+  idxHtml.includes("Radar for Truth \u2014 v389") &&
+  idxHtml.includes("v389 \u00b7 licenses") &&
+  offlineCache === "radar-reference-completion-v389" &&
   swCache === offlineCache,
-  "Saved check in-button confirmation shared panel/Fruit/bridge/Journal/Trail/Foundations failure never flashes reduced motion rests, slash + Ctrl/Cmd K quiet search Guide + tab tooltip, chapter-title Listen Pause Resume Again mirrors bar/mini-player unsupported/print hide; cache v388 aligned");
+  "Saved check in-button confirmation shared panel/Fruit/bridge/Journal/Trail/Foundations failure never flashes reduced motion rests, slash + Ctrl/Cmd K quiet search Guide + tab tooltip, chapter-title Listen Pause Resume Again mirrors bar/mini-player unsupported/print hide; cache v389 aligned");
 
 check("v352 disclaimer once",
   appJs.includes("Disclaimer once v352") &&
@@ -2710,11 +2710,11 @@ check("v352 disclaimer once",
   appJs.includes("Background only \u2014 not Scripture") &&
   appJs.includes("Plain sense (Radar editorial, not Scripture): ") &&
   readme.includes("225dl. Disclaimer once v352") &&
-  idxHtml.includes("Radar for Truth \u2014 v388") &&
-  idxHtml.includes("v388 \u00b7 licenses") &&
-  offlineCache === "radar-reference-completion-v388" &&
+  idxHtml.includes("Radar for Truth \u2014 v389") &&
+  idxHtml.includes("v389 \u00b7 licenses") &&
+  offlineCache === "radar-reference-completion-v389" &&
   swCache === offlineCache,
-  "distinction said once Guide + first-dive line, tiny labels at point of use, full sentence repeats gone from tags/drawer notes, Kid retelling + explainer + export full wording kept; cache v388 aligned");
+  "distinction said once Guide + first-dive line, tiny labels at point of use, full sentence repeats gone from tags/drawer notes, Kid retelling + explainer + export full wording kept; cache v389 aligned");
 
 check("v353 quiet panel",
   appJs.includes("Quiet panel v353") &&
@@ -2729,11 +2729,11 @@ check("v353 quiet panel",
   idxHtml.includes("Guided opens") &&
   idxHtml.includes("More ways to dig") &&
   readme.includes("225dm. Quiet panel v353") &&
-  idxHtml.includes("Radar for Truth \u2014 v388") &&
-  idxHtml.includes("v388 \u00b7 licenses") &&
-  offlineCache === "radar-reference-completion-v388" &&
+  idxHtml.includes("Radar for Truth \u2014 v389") &&
+  idxHtml.includes("v389 \u00b7 licenses") &&
+  offlineCache === "radar-reference-completion-v389" &&
   swCache === offlineCache,
-  "Guided opens word Strong plain sense one next action, stepper marks classroom context Listen First Branch Fruit Prev Next behind More ways to dig, holds stepping branching resets fresh dive, Reference Kid walks unchanged; cache v388 aligned");
+  "Guided opens word Strong plain sense one next action, stepper marks classroom context Listen First Branch Fruit Prev Next behind More ways to dig, holds stepping branching resets fresh dive, Reference Kid walks unchanged; cache v389 aligned");
 
 
 check("v354 soften banners",
@@ -2748,11 +2748,11 @@ check("v354 soften banners",
   idxHtml.includes("radar.sharedHintDismissed") &&
   idxHtml.includes("Radar offers install once on the Read") &&
   readme.includes("225dn. Soften banners v354") &&
-  idxHtml.includes("Radar for Truth \u2014 v388") &&
-  idxHtml.includes("v388 \u00b7 licenses") &&
-  offlineCache === "radar-reference-completion-v388" &&
+  idxHtml.includes("Radar for Truth \u2014 v389") &&
+  idxHtml.includes("v389 \u00b7 licenses") &&
+  offlineCache === "radar-reference-completion-v389" &&
   swCache === offlineCache,
-  "install note once per device seen/dismissed/popup-close retires note and Read pill Settings Guide road stands, shared-passage dismiss permanent device Trail notes exempt early paint gated; cache v388 aligned");
+  "install note once per device seen/dismissed/popup-close retires note and Read pill Settings Guide road stands, shared-passage dismiss permanent device Trail notes exempt early paint gated; cache v389 aligned");
 
 
 check("v355 unify header",
@@ -2766,11 +2766,11 @@ check("v355 unify header",
   stylesCss.includes("visibility:hidden; pointer-events:none;") &&
   idxHtml.includes("one header at a time") &&
   readme.includes("225do. Unify header v355") &&
-  idxHtml.includes("Radar for Truth \u2014 v388") &&
-  idxHtml.includes("v388 \u00b7 licenses") &&
-  offlineCache === "radar-reference-completion-v388" &&
+  idxHtml.includes("Radar for Truth \u2014 v389") &&
+  idxHtml.includes("v389 \u00b7 licenses") &&
+  offlineCache === "radar-reference-completion-v389" &&
   swCache === offlineCache,
-  "dive open steps top Guide place Settings row and bottom tabs back fade inert aria-hidden panel sole header, Close returns chrome same motion focus exact; cache v388 aligned");
+  "dive open steps top Guide place Settings row and bottom tabs back fade inert aria-hidden panel sole header, Close returns chrome same motion focus exact; cache v389 aligned");
 
 check("v356 settings density",
   appJs.includes("Settings density v356") &&
@@ -2783,11 +2783,11 @@ check("v356 settings density",
   appJs.includes("setSettingsAdvanced(true)") &&
   stylesCss.includes(".text-size-control{") &&
   readme.includes("225dp. Settings density v356") &&
-  idxHtml.includes("Radar for Truth \u2014 v388") &&
-  idxHtml.includes("v388 \u00b7 licenses") &&
-  offlineCache === "radar-reference-completion-v388" &&
+  idxHtml.includes("Radar for Truth \u2014 v389") &&
+  idxHtml.includes("v389 \u00b7 licenses") &&
+  offlineCache === "radar-reference-completion-v389" &&
   swCache === offlineCache,
-  "text size one A-/percent/A+ control, theme one Dark toggle, deep dive one selector, classroom and quick switches in collapsed Advanced Guide shortcuts open it, summary rows stand; cache v388 aligned");
+  "text size one A-/percent/A+ control, theme one Dark toggle, deep dive one selector, classroom and quick switches in collapsed Advanced Guide shortcuts open it, summary rows stand; cache v389 aligned");
 
 check("v357 untraced quiet",
   appJs.includes("Untraced quiet v357") &&
@@ -2799,11 +2799,11 @@ check("v357 untraced quiet",
   idxHtml.includes("The first") &&
   idxHtml.includes("untraced dive says the dotted mark once,") &&
   readme.includes("225dq. Untraced quiet v357") &&
-  idxHtml.includes("Radar for Truth \u2014 v388") &&
-  idxHtml.includes("v388 \u00b7 licenses") &&
-  offlineCache === "radar-reference-completion-v388" &&
+  idxHtml.includes("Radar for Truth \u2014 v389") &&
+  idxHtml.includes("v389 \u00b7 licenses") &&
+  offlineCache === "radar-reference-completion-v389" &&
   swCache === offlineCache,
-  "untraced words one subtle consistent dotted treatment marks on calm marks off every word taps same empty-state card, first untraced dive one quiet line teaching the mark then never again rests walks; cache v388 aligned");
+  "untraced words one subtle consistent dotted treatment marks on calm marks off every word taps same empty-state card, first untraced dive one quiet line teaching the mark then never again rests walks; cache v389 aligned");
 
 
 check("v358 primary action",
@@ -2818,11 +2818,11 @@ check("v358 primary action",
   idxHtml.includes('id="walkExit" class="btn secondary-action"') &&
   idxHtml.includes("One primary action:") &&
   readme.includes("225dr. Primary action v358") &&
-  idxHtml.includes("Radar for Truth \u2014 v388") &&
-  idxHtml.includes("v388 \u00b7 licenses") &&
-  offlineCache === "radar-reference-completion-v388" &&
+  idxHtml.includes("Radar for Truth \u2014 v389") &&
+  idxHtml.includes("v389 \u00b7 licenses") &&
+  offlineCache === "radar-reference-completion-v389" &&
   swCache === offlineCache,
-  "one filled next step per screen verse pill chapter Next Save Write Next stop Merge Done walk Next Copy, chapter-title Listen quiet at rest since v381, rest secondary-action quieter or overflow targets labels unchanged; cache v388 aligned");
+  "one filled next step per screen verse pill chapter Next Save Write Next stop Merge Done walk Next Copy, chapter-title Listen quiet at rest since v381, rest secondary-action quieter or overflow targets labels unchanged; cache v389 aligned");
 
 
 check("v359 rhythm highlight header",
@@ -2836,11 +2836,11 @@ check("v359 rhythm highlight header",
   stylesCss.includes("padding-top:5px; padding-bottom:5px; gap:6px;") &&
   stylesCss.includes("min-height:48px; padding-top:5px; padding-bottom:5px;") &&
   readme.includes("225ds. Rhythm highlight header v359") &&
-  idxHtml.includes("Radar for Truth \u2014 v388") &&
-  idxHtml.includes("v388 \u00b7 licenses") &&
-  offlineCache === "radar-reference-completion-v388" &&
+  idxHtml.includes("Radar for Truth \u2014 v389") &&
+  idxHtml.includes("v389 \u00b7 licenses") &&
+  offlineCache === "radar-reference-completion-v389" &&
   swCache === offlineCache,
-  "tighter verse rhythm 1.64/13px Kid 1.82, calmer highlight both themes slimmer accent bar shape kept, thinner top header 5px padding 48px targets trust line quieter, Easy reading room and contrast unchanged; cache v388 aligned");
+  "tighter verse rhythm 1.64/13px Kid 1.82, calmer highlight both themes slimmer accent bar shape kept, thinner top header 5px padding 48px targets trust line quieter, Easy reading room and contrast unchanged; cache v389 aligned");
 
 check("v360 cut demote",
   appJs.includes("Cut/demote v360") &&
@@ -2859,11 +2859,11 @@ check("v360 cut demote",
   stylesCss.includes(".panel.panel-quiet:not(.panel-expanded) .guided-context,") &&
   appJs.includes("Retelling, shortened and cleaned from") &&
   readme.includes("225dt. Cut/demote v360") &&
-  idxHtml.includes("Radar for Truth \u2014 v388") &&
-  idxHtml.includes("v388 \u00b7 licenses") &&
-  offlineCache === "radar-reference-completion-v388" &&
+  idxHtml.includes("Radar for Truth \u2014 v389") &&
+  idxHtml.includes("v389 \u00b7 licenses") &&
+  offlineCache === "radar-reference-completion-v389" &&
   swCache === offlineCache,
-  "tiny ◐ tags said once full wording Guide/Sources/copied Kid retelling unchanged, section paragraphs demoted Easy larger, ? fainter and resting in Reference walks exact, Context behind More ways, Reference stepper sublabels/path ? dropped; cache v388 aligned");
+  "tiny ◐ tags said once full wording Guide/Sources/copied Kid retelling unchanged, section paragraphs demoted Easy larger, ? fainter and resting in Reference walks exact, Context behind More ways, Reference stepper sublabels/path ? dropped; cache v389 aligned");
 
 check("v361 guide orientation",
   appJs.includes("Guide orientation v361") &&
@@ -2883,10 +2883,10 @@ check("v361 guide orientation",
   appJs.includes("details.guide-topics,details.guide-more") &&
   stylesCss.includes(".guide-more>summary") &&
   readme.includes("225du. Guide orientation v361") &&
-  idxHtml.includes("Radar for Truth \u2014 v388") &&
-  offlineCache === "radar-reference-completion-v388" &&
+  idxHtml.includes("Radar for Truth \u2014 v389") &&
+  offlineCache === "radar-reference-completion-v389" &&
   swCache === offlineCache,
-  "mission and principles lead Guide, walks Trail Settings chips topics one level deeper behind quiet folds, search stays, seed fold opens for exact return; cache v388 aligned");
+  "mission and principles lead Guide, walks Trail Settings chips topics one level deeper behind quiet folds, search stays, seed fold opens for exact return; cache v389 aligned");
 
 check("v362 settings compact",
   appJs.includes("Settings compact v362") &&
@@ -2912,11 +2912,11 @@ check("v362 settings compact",
   stylesCss.includes(".settings-core{display:flex") &&
   stylesCss.includes(".settings-summary-rows{display:grid") &&
   readme.includes("225dv. Settings compact v362") &&
-  idxHtml.includes("Radar for Truth \u2014 v388") &&
-  idxHtml.includes("v388 \u00b7 licenses") &&
-  offlineCache === "radar-reference-completion-v388" &&
+  idxHtml.includes("Radar for Truth \u2014 v389") &&
+  idxHtml.includes("v389 \u00b7 licenses") &&
+  offlineCache === "radar-reference-completion-v389" &&
   swCache === offlineCache,
-  "four compact controls surface text theme reading deep dive, no microcopy under options session note only, Easy reading in collapsed Advanced with classroom shortcuts open it, summary tiles two across; cache v388 aligned");
+  "four compact controls surface text theme reading deep dive, no microcopy under options session note only, Easy reading in collapsed Advanced with classroom shortcuts open it, summary tiles two across; cache v389 aligned");
 
 check("v363 journal minimal",
   appJs.includes("Journal minimal v363") &&
@@ -2937,11 +2937,11 @@ check("v363 journal minimal",
   appJs.includes('p.textContent = "No entries yet.";') &&
   stylesCss.includes(".journal-overflow-menu{") &&
   readme.includes("225dw. Journal minimal v363") &&
-  idxHtml.includes("Radar for Truth \u2014 v388") &&
-  idxHtml.includes("v388 \u00b7 licenses") &&
-  offlineCache === "radar-reference-completion-v388" &&
+  idxHtml.includes("Radar for Truth \u2014 v389") &&
+  idxHtml.includes("v389 \u00b7 licenses") &&
+  offlineCache === "radar-reference-completion-v389" &&
   swCache === offlineCache,
-  "quick note and clean list lead, step labels cut prompt starters folded About cut v378, one overflow Export Share Backup, saved-study wording, plain empty state; cache v388 aligned");
+  "quick note and clean list lead, step labels cut prompt starters folded About cut v378, one overflow Export Share Backup, saved-study wording, plain empty state; cache v389 aligned");
 check("v364 global chrome",
   appJs.includes("Global chrome v364") &&
   idxHtml.includes('id="placePillBtn" class="btn secondary-action place-pill"') &&
@@ -2953,10 +2953,10 @@ check("v364 global chrome",
   appJs.includes("body.dive-open") === false &&
   stylesCss.includes("body.dive-open .topbar") &&
   readme.includes("225dx. Global chrome v364") &&
-  idxHtml.includes("Radar for Truth \u2014 v388") &&
-  offlineCache === "radar-reference-completion-v388" &&
+  idxHtml.includes("Radar for Truth \u2014 v389") &&
+  offlineCache === "radar-reference-completion-v389" &&
   swCache === offlineCache,
-  "top/bottom chrome stay, dive steps chrome back no third header, install/shared/journal-recall/saved-return hard don't-show-again, place/return quiet Core fills Full secondary one dominant action; cache v388 aligned");
+  "top/bottom chrome stay, dive steps chrome back no third header, install/shared/journal-recall/saved-return hard don't-show-again, place/return quiet Core fills Full secondary one dominant action; cache v389 aligned");
 
 check("v365 size and scale",
   appJs.includes("Size & scale v365") &&
@@ -2971,10 +2971,10 @@ check("v365 size and scale",
   stylesCss.includes(".panel-foot .save-journal-btn{") &&
   readme.includes("- Size & scale: bigger means more important;") &&
   readme.includes("225dy. Size & scale v365") &&
-  idxHtml.includes("Radar for Truth \u2014 v388") &&
-  offlineCache === "radar-reference-completion-v388" &&
+  idxHtml.includes("Radar for Truth \u2014 v389") &&
+  offlineCache === "radar-reference-completion-v389" &&
   swCache === offlineCache,
-  "four type levels clear jumps primary subhead secondary tertiary, primary actions visibly larger 60/52/48 targets Easy larger, README builders name scale; cache v388 aligned");
+  "four type levels clear jumps primary subhead secondary tertiary, primary actions visibly larger 60/52/48 targets Easy larger, README builders name scale; cache v389 aligned");
 
 
 check("v366 color and contrast",
@@ -2990,10 +2990,10 @@ check("v366 color and contrast",
   stylesCss.includes("background:#B45309") &&
   readme.includes("- Color & contrast: gold marks the one next") &&
   readme.includes("225dz. Color & contrast v366") &&
-  idxHtml.includes("Radar for Truth \u2014 v388") &&
-  offlineCache === "radar-reference-completion-v388" &&
+  idxHtml.includes("Radar for Truth \u2014 v389") &&
+  offlineCache === "radar-reference-completion-v389" &&
   swCache === offlineCache,
-  "gold sparingly primary selected focus active bar, verse numbers bullets strong labels hover neutral, secondary desaturated tertiary quieter WCAG AA measured both themes, control borders 3.4:1, disabled and ? opacity raised, Easy palette untouched; cache v388 aligned");
+  "gold sparingly primary selected focus active bar, verse numbers bullets strong labels hover neutral, secondary desaturated tertiary quieter WCAG AA measured both themes, control borders 3.4:1, disabled and ? opacity raised, Easy palette untouched; cache v389 aligned");
 
 check("v367 typography weight",
   appJs.includes("Typography weight v367") &&
@@ -3007,11 +3007,11 @@ check("v367 typography weight",
   stylesCss.includes("letter-spacing:.05em;") &&
   readme.includes("- Typography: bold main, medium controls,") &&
   readme.includes("225ea. Typography weight v367") &&
-  idxHtml.includes("Radar for Truth \u2014 v388") &&
-  idxHtml.includes("v388 \u00b7 licenses") &&
-  offlineCache === "radar-reference-completion-v388" &&
+  idxHtml.includes("Radar for Truth \u2014 v389") &&
+  idxHtml.includes("v389 \u00b7 licenses") &&
+  offlineCache === "radar-reference-completion-v389" &&
   swCache === offlineCache,
-  "three weights bold primary medium controls labels regular supporting no light, caps short labels only letter-spacing eased, system stacks no webfont, measure 66/68/72ch inside 45-75, README builders name it; cache v388 aligned");
+  "three weights bold primary medium controls labels regular supporting no light, caps short labels only letter-spacing eased, system stacks no webfont, measure 66/68/72ch inside 45-75, README builders name it; cache v389 aligned");
 
 check("v368 spacing and whitespace",
   appJs.includes("Spacing & whitespace v368") &&
@@ -3026,11 +3026,11 @@ check("v368 spacing and whitespace",
   stylesCss.includes(".panel-body .plain-label{margin-top:var(--space-5)}") &&
   readme.includes("- Spacing: related close, important gets air,") &&
   readme.includes("225eb. Spacing & whitespace v368") &&
-  idxHtml.includes("Radar for Truth \u2014 v388") &&
-  idxHtml.includes("v388 \u00b7 licenses") &&
-  offlineCache === "radar-reference-completion-v388" &&
+  idxHtml.includes("Radar for Truth \u2014 v389") &&
+  idxHtml.includes("v389 \u00b7 licenses") &&
+  offlineCache === "radar-reference-completion-v389" &&
   swCache === offlineCache,
-  "4pt grid steps 4/8/12/16/24/32/48 vertical rhythm, tight grouping 8px points groups, generous separation cards 16 mission Plain sense 24 foot 48, verse 12, pill gaps keep 10, Easy one rung up, README builders name it; cache v388 aligned");
+  "4pt grid steps 4/8/12/16/24/32/48 vertical rhythm, tight grouping 8px points groups, generous separation cards 16 mission Plain sense 24 foot 48, verse 12, pill gaps keep 10, Easy one rung up, README builders name it; cache v389 aligned");
 
 check("v369 position and alignment",
   appJs.includes("Position & alignment v369") &&
@@ -3043,11 +3043,11 @@ check("v369 position and alignment",
   stylesCss.includes("body.listen-mini-on .range-bar") &&
   readme.includes("- Position: place/title top, frequent actions") &&
   readme.includes("225ec. Position & alignment v369") &&
-  idxHtml.includes("Radar for Truth \u2014 v388") &&
-  idxHtml.includes("v388 \u00b7 licenses") &&
-  offlineCache === "radar-reference-completion-v388" &&
+  idxHtml.includes("Radar for Truth \u2014 v389") &&
+  idxHtml.includes("v389 \u00b7 licenses") &&
+  offlineCache === "radar-reference-completion-v389" &&
   swCache === offlineCache,
-  "place/title top center, frequent actions bottom thumb zone, one left reading column Read Search Study Journal Guide panel, center reserved place chapter nav tabs docks, sticky floating chrome one dock lane tabs-hidden keyboard step down Easy chrome stands, README builders name it; cache v388 aligned");
+  "place/title top center, frequent actions bottom thumb zone, one left reading column Read Search Study Journal Guide panel, center reserved place chapter nav tabs docks, sticky floating chrome one dock lane tabs-hidden keyboard step down Easy chrome stands, README builders name it; cache v389 aligned");
 
 check("v370 proximity and grouping",
   appJs.includes("Proximity & grouping v370") &&
@@ -3060,11 +3060,11 @@ check("v370 proximity and grouping",
   stylesCss.includes(".card .card,.seed-popup-card .card,") &&
   readme.includes("- Proximity: groups close, sections breathe.") &&
   readme.includes("225ed. Proximity & grouping v370") &&
-  idxHtml.includes("Radar for Truth \u2014 v388") &&
-  idxHtml.includes("v388 \u00b7 licenses") &&
-  offlineCache === "radar-reference-completion-v388" &&
+  idxHtml.includes("Radar for Truth \u2014 v389") &&
+  idxHtml.includes("v389 \u00b7 licenses") &&
+  offlineCache === "radar-reference-completion-v389" &&
   swCache === offlineCache,
-  "related controls tight 8px, section breaks 24-32px, subtle 1px dividers, nested cards lighten to outline over dense blocks, README builders name it; cache v388 aligned");
+  "related controls tight 8px, section breaks 24-32px, subtle 1px dividers, nested cards lighten to outline over dense blocks, README builders name it; cache v389 aligned");
 
 
 check("v371 layering and depth",
@@ -3081,11 +3081,11 @@ check("v371 layering and depth",
   stylesCss.includes("input,textarea,select{background:var(--level-page)}") &&
   readme.includes("- Layering: near-flat, dark depth by") &&
   readme.includes("225ee. Layering & depth v371") &&
-  idxHtml.includes("Radar for Truth \u2014 v388") &&
-  idxHtml.includes("v388 \u00b7 licenses") &&
-  offlineCache === "radar-reference-completion-v388" &&
+  idxHtml.includes("Radar for Truth \u2014 v389") &&
+  idxHtml.includes("v389 \u00b7 licenses") &&
+  offlineCache === "radar-reference-completion-v389" &&
   swCache === offlineCache,
-  "four near-flat levels page surface raised overlay, dark lightness over heavy shadow, cards whisper shadow nested flat, popups panel docks highest one soft shadow, controls flat primary lifts, writing recessed, Easy contrast print flat, README builders name it; cache v388 aligned");
+  "four near-flat levels page surface raised overlay, dark lightness over heavy shadow, cards whisper shadow nested flat, popups panel docks highest one soft shadow, controls flat primary lifts, writing recessed, Easy contrast print flat, README builders name it; cache v389 aligned");
 
 
 check("v372 progressive disclosure",
@@ -3099,11 +3099,11 @@ check("v372 progressive disclosure",
   stylesCss.includes("env(safe-area-inset-bottom,0px)") &&
   readme.includes("- Progressive disclosure: essential first,") &&
   readme.includes("225ef. Progressive disclosure v372") &&
-  idxHtml.includes("Radar for Truth \u2014 v388") &&
-  idxHtml.includes("v388 \u00b7 licenses") &&
-  offlineCache === "radar-reference-completion-v388" &&
+  idxHtml.includes("Radar for Truth \u2014 v389") &&
+  idxHtml.includes("v389 \u00b7 licenses") &&
+  offlineCache === "radar-reference-completion-v389" &&
   swCache === offlineCache,
-  "essential first quiet panel mission Guide compact Settings clean Journal, secondary behind pills folds More Advanced overflow, complex secondary bottom sheet phones full width thumb zone rounded top handle safe-area keyboard calm rise reduced motion, wide centered, nested same sheet Close Esc backdrop swipe exact, README builders name it; cache v388 aligned");
+  "essential first quiet panel mission Guide compact Settings clean Journal, secondary behind pills folds More Advanced overflow, complex secondary bottom sheet phones full width thumb zone rounded top handle safe-area keyboard calm rise reduced motion, wide centered, nested same sheet Close Esc backdrop swipe exact, README builders name it; cache v389 aligned");
 
 
 check("v373 visual weight and density",
@@ -3119,11 +3119,11 @@ check("v373 visual weight and density",
   stylesCss.includes("padding:var(--density-tool-pad);") &&
   readme.includes("- Visual weight: Scripture and Plain sense") &&
   readme.includes("225eg. Visual weight & density v373") &&
-  idxHtml.includes("Radar for Truth \u2014 v388") &&
-  idxHtml.includes("v388 \u00b7 licenses") &&
-  offlineCache === "radar-reference-completion-v388" &&
+  idxHtml.includes("Radar for Truth \u2014 v389") &&
+  idxHtml.includes("v389 \u00b7 licenses") &&
+  offlineCache === "radar-reference-completion-v389" &&
   swCache === offlineCache,
-  "primary heavier Scripture Plain sense full ink medium air, supporting lighter secondary labels disclaimers tertiary regular quieter borders, reading airier verse rhythm up, tools tighter Search Study Journal cards closer, targets floors stand, Easy larger both, print measure; cache v388 aligned");
+  "primary heavier Scripture Plain sense full ink medium air, supporting lighter secondary labels disclaimers tertiary regular quieter borders, reading airier verse rhythm up, tools tighter Search Study Journal cards closer, targets floors stand, Easy larger both, print measure; cache v389 aligned");
 
 check("v374 motion and focus",
   appJs.includes("Motion & focus v374") &&
@@ -3142,11 +3142,11 @@ check("v374 motion and focus",
   appJs.includes('behavior: reducedMotionSafe() ? "auto" : "smooth"') &&
   readme.includes("- Motion & focus: settle gently, never") &&
   readme.includes("225eh. Motion & focus v374") &&
-  idxHtml.includes("Radar for Truth \u2014 v388") &&
-  idxHtml.includes("v388 \u00b7 licenses") &&
-  offlineCache === "radar-reference-completion-v388" &&
+  idxHtml.includes("Radar for Truth \u2014 v389") &&
+  idxHtml.includes("v389 \u00b7 licenses") &&
+  offlineCache === "radar-reference-completion-v389" &&
   swCache === offlineCache,
-  "one short ease panel sheets drawers chrome page turns no bounce loops, welcome verse pulses brief steady shape remains, clear focus ring pressed words controls immediate shape not color alone, reduced motion rests CSS JS smooth scrolling hierarchy without movement, README builders name it; cache v388 aligned");
+  "one short ease panel sheets drawers chrome page turns no bounce loops, welcome verse pulses brief steady shape remains, clear focus ring pressed words controls immediate shape not color alone, reduced motion rests CSS JS smooth scrolling hierarchy without movement, README builders name it; cache v389 aligned");
 
 check("v375 hierarchy stack",
   appJs.includes("Hierarchy stack v375") &&
@@ -3160,11 +3160,11 @@ check("v375 hierarchy stack",
   !idxHtml.includes("Hierarchy stack:</strong>") &&
   readme.includes("Hierarchy stack, order of strength: Size") &&
   readme.includes("225ei. Hierarchy stack v375") &&
-  idxHtml.includes("Radar for Truth \u2014 v388") &&
-  idxHtml.includes("v388 \u00b7 licenses") &&
-  offlineCache === "radar-reference-completion-v388" &&
+  idxHtml.includes("Radar for Truth \u2014 v389") &&
+  idxHtml.includes("v389 \u00b7 licenses") &&
+  offlineCache === "radar-reference-completion-v389" &&
   swCache === offlineCache,
-  "hierarchy stack builder language in README not reader Guide (v377), order Size Contrast Spacing Position Weight Grouping Elevation Motion, motion last never alone; cache v388 aligned");
+  "hierarchy stack builder language in README not reader Guide (v377), order Size Contrast Spacing Position Weight Grouping Elevation Motion, motion last never alone; cache v389 aligned");
 
 
 check("v376 diagnostic questions",
@@ -3180,11 +3180,11 @@ check("v376 diagnostic questions",
   idxHtml.indexOf('id="quietReadBtn"') < idxHtml.indexOf("<strong>Study:</strong> every verse") &&
   idxHtml.indexOf('id="searchGo"') < idxHtml.indexOf("Ways in: a word") &&
   readme.includes("225ej. Diagnostic questions v376") &&
-  idxHtml.includes("Radar for Truth \u2014 v388") &&
-  idxHtml.includes("v388 \u00b7 licenses") &&
-  offlineCache === "radar-reference-completion-v388" &&
+  idxHtml.includes("Radar for Truth \u2014 v389") &&
+  idxHtml.includes("v389 \u00b7 licenses") &&
+  offlineCache === "radar-reference-completion-v389" &&
   swCache === offlineCache,
-  "six diagnostic questions in README builder section not reader Guide (v377) with screen answers; Search box and Quiet Read stand first, About cut v378; cache v388 aligned");
+  "six diagnostic questions in README builder section not reader Guide (v377) with screen answers; Search box and Quiet Read stand first, About cut v378; cache v389 aligned");
 
 
 check("v377 Meta audit",
@@ -3206,10 +3206,10 @@ check("v377 Meta audit",
   idxHtml.includes("Keep a copy — readable (.md)") &&
   idxHtml.includes("Keep a copy — restore on a new phone (.json)") &&
   readme.includes("225ek. Meta audit v377") &&
-  idxHtml.includes("Radar for Truth \u2014 v388") &&
-  offlineCache === "radar-reference-completion-v388" &&
+  idxHtml.includes("Radar for Truth \u2014 v389") &&
+  offlineCache === "radar-reference-completion-v389" &&
   swCache === offlineCache,
-  "Read About cut, legend dismissible marks on/off, builder hierarchy README not Guide, Plain sense label named, 6:33 context coach, Keep a copy exports; cache v388 aligned");
+  "Read About cut, legend dismissible marks on/off, builder hierarchy README not Guide, Plain sense label named, 6:33 context coach, Keep a copy exports; cache v389 aligned");
 
 
 check("v378 Meta next cut",
@@ -3225,10 +3225,10 @@ check("v378 Meta next cut",
   appJs.includes('store.set("legendDismissed", true)') &&
   idxHtml.includes("radar.legendDismissed") &&
   readme.includes("225el. Meta next cut v378") &&
-  idxHtml.includes("Radar for Truth \u2014 v388") &&
-  offlineCache === "radar-reference-completion-v388" &&
+  idxHtml.includes("Radar for Truth \u2014 v389") &&
+  offlineCache === "radar-reference-completion-v389" &&
   swCache === offlineCache,
-  "no About this view on any tab, moved Search Study Journal text in Guide beside Opening a word, legend dismissal untouched; cache v388 aligned");
+  "no About this view on any tab, moved Search Study Journal text in Guide beside Opening a word, legend dismissal untouched; cache v389 aligned");
 
 check("v379 Meta shell",
   appJs.includes("Meta shell v379") &&
@@ -3243,10 +3243,10 @@ check("v379 Meta shell",
   idxHtml.includes('id="marksLegendDismiss"') &&
   appJs.includes('store.set("legendDismissed", true)') &&
   readme.includes("225em. Meta shell v379") &&
-  idxHtml.includes("Radar for Truth \u2014 v388") &&
-  offlineCache === "radar-reference-completion-v388" &&
+  idxHtml.includes("Radar for Truth \u2014 v389") &&
+  offlineCache === "radar-reference-completion-v389" &&
   swCache === offlineCache,
-  "no About this view in static shell meta or manifest, one legend line before verses, explanations only in Guide, legend dismissal untouched; cache v388 aligned");
+  "no About this view in static shell meta or manifest, one legend line before verses, explanations only in Guide, legend dismissal untouched; cache v389 aligned");
 
 check("v380 one Listen",
   appJs.includes("One Listen v380") &&
@@ -3263,10 +3263,10 @@ check("v380 one Listen",
   stylesCss.includes(".chapter-listen-btn.secondary-action{") &&
   idxHtml.includes("beside the chapter title to hear the chapter") &&
   readme.includes("225en. One Listen v380") &&
-  idxHtml.includes("Radar for Truth \u2014 v388") &&
-  offlineCache === "radar-reference-completion-v388" &&
+  idxHtml.includes("Radar for Truth \u2014 v389") &&
+  offlineCache === "radar-reference-completion-v389" &&
   swCache === offlineCache,
-  "Listen removed between Prev and Next row Prev Next only, one Listen beside chapter title (quiet at rest since v381), finished/note bar under heading only idle playing rests, Guide names title Listen; cache v388 aligned");
+  "Listen removed between Prev and Next row Prev Next only, one Listen beside chapter title (quiet at rest since v381), finished/note bar under heading only idle playing rests, Guide names title Listen; cache v389 aligned");
 
 check("v381 quiet Listen",
   appJs.includes("Quiet Listen v381") &&
@@ -3280,11 +3280,11 @@ check("v381 quiet Listen",
   idxHtml.includes('aria-label="Listen to this chapter read aloud" aria-pressed="false">\u25b6 Listen</button>') &&
   idxHtml.includes('id="listenToggle" class="btn primary listen-main hidden"') &&
   readme.includes("225eo. Quiet Listen v381") &&
-  idxHtml.includes("Radar for Truth \u2014 v388") &&
-  idxHtml.includes("v388 \u00b7 licenses") &&
-  offlineCache === "radar-reference-completion-v388" &&
+  idxHtml.includes("Radar for Truth \u2014 v389") &&
+  idxHtml.includes("v389 \u00b7 licenses") &&
+  offlineCache === "radar-reference-completion-v389" &&
   swCache === offlineCache,
-  "no filled gold control on Read at rest, chapter-title Listen quiet outline same weight Prev Next, gold only while playing aria-pressed true paused done idle quiet, label position unchanged finished bar stands; cache v388 aligned");
+  "no filled gold control on Read at rest, chapter-title Listen quiet outline same weight Prev Next, gold only while playing aria-pressed true paused done idle quiet, label position unchanged finished bar stands; cache v389 aligned");
 
 check("v382 guide below answers",
   appJs.includes("Guide below answers v382") &&
@@ -3299,10 +3299,10 @@ check("v382 guide below answers",
   idxHtml.indexOf("But seek first the kingdom") <
     idxHtml.indexOf('id="view-howto"') &&
   readme.includes("225ep. Guide below answers v382") &&
-  idxHtml.includes("Radar for Truth \u2014 v388") &&
-  offlineCache === "radar-reference-completion-v388" &&
+  idxHtml.includes("Radar for Truth \u2014 v389") &&
+  offlineCache === "radar-reference-completion-v389" &&
   swCache === offlineCache,
-  "Trail Walks Settings below Find an answer, mission principles help lead Guide, shell Matthew 6 exact BSB 6:33 before Guide replaced on boot; cache v388 aligned");
+  "Trail Walks Settings below Find an answer, mission principles help lead Guide, shell Matthew 6 exact BSB 6:33 before Guide replaced on boot; cache v389 aligned");
 
 check("v383 copilot audit",
   appJs.includes("Copilot audit v383") &&
@@ -3325,11 +3325,11 @@ check("v383 copilot audit",
   !appJs.includes("const TOKEN_RE") &&
   appJs.includes("['\\u2019][A-Za-z]+") &&
   readme.includes("225eq. Copilot audit v383") &&
-  idxHtml.includes("Radar for Truth \u2014 v388") &&
-  idxHtml.includes("v388 \u00b7 licenses") &&
-  offlineCache === "radar-reference-completion-v388" &&
+  idxHtml.includes("Radar for Truth \u2014 v389") &&
+  idxHtml.includes("v389 \u00b7 licenses") &&
+  offlineCache === "radar-reference-completion-v389" &&
   swCache === offlineCache,
-  "Listen headings announced pronunciation aids named exact-words claim qualified, Settings picker seed Back entries fresh visit manual close skips, coach Listen cut one title Listen, Kid label named, Trail prefetch removed, curly tokenizer dead TOKEN_RE gone; cache v388 aligned");
+  "Listen headings announced pronunciation aids named exact-words claim qualified, Settings picker seed Back entries fresh visit manual close skips, coach Listen cut one title Listen, Kid label named, Trail prefetch removed, curly tokenizer dead TOKEN_RE gone; cache v389 aligned");
 
 check("v384 durable recovery",
   appJs.includes("Durable recovery v384") &&
@@ -3342,10 +3342,10 @@ check("v384 durable recovery",
   appJs.includes("only guaranteed") &&
   appJs.includes("recovery cannot be") &&
   readme.includes("225er. Durable recovery v384") &&
-  idxHtml.includes("Radar for Truth \u2014 v388") &&
-  offlineCache === "radar-reference-completion-v388" &&
+  idxHtml.includes("Radar for Truth \u2014 v389") &&
+  offlineCache === "radar-reference-completion-v389" &&
   swCache === offlineCache,
-  "refused writes land in IndexedDB recovery store restored next visit reload tab-close safe, newer save wins, clearing site data limit named export only guaranteed copy; cache v388 aligned");
+  "refused writes land in IndexedDB recovery store restored next visit reload tab-close safe, newer save wins, clearing site data limit named export only guaranteed copy; cache v389 aligned");
 
 check("v385 conflict-safe recovery",
   appJs.includes("Conflict-safe recovery v385") &&
@@ -3356,11 +3356,11 @@ check("v385 conflict-safe recovery",
   appJs.includes("no tombstone stamp, no") &&
   appJs.includes('window.addEventListener("storage"') &&
   readme.includes("225es. Conflict-safe recovery v385") &&
-  idxHtml.includes("Radar for Truth \u2014 v388") &&
-  idxHtml.includes("v388 \u00b7 licenses") &&
-  offlineCache === "radar-reference-completion-v388" &&
+  idxHtml.includes("Radar for Truth \u2014 v389") &&
+  idxHtml.includes("v389 \u00b7 licenses") &&
+  offlineCache === "radar-reference-completion-v389" &&
   swCache === offlineCache,
-  "comparable write stamps normal removal recovery, stale recovery discarded over newer tab save, equal stamp restores refused write, legacy rows by time, two-tab test scripts/test-recovery-conflict.mjs; cache v388 aligned");
+  "comparable write stamps normal removal recovery, stale recovery discarded over newer tab save, equal stamp restores refused write, legacy rows by time, two-tab test scripts/test-recovery-conflict.mjs; cache v389 aligned");
 
 
 check("v386 fail-closed stamp",
@@ -3370,11 +3370,11 @@ check("v386 fail-closed stamp",
   appJs.includes("unstamped") &&
   !appJs.includes("if (!stamped) recordWriteStamp") &&
   readme.includes("225et. Fail-closed stamp v386") &&
-  idxHtml.includes("Radar for Truth \u2014 v388") &&
-  idxHtml.includes("v388 \u00b7 licenses") &&
-  offlineCache === "radar-reference-completion-v388" &&
+  idxHtml.includes("Radar for Truth \u2014 v389") &&
+  idxHtml.includes("v389 \u00b7 licenses") &&
+  offlineCache === "radar-reference-completion-v389" &&
   swCache === offlineCache,
-  "stamp cannot be recorded save refused whole value never lands unstamped pending recovery Export offered removal fails closed older recovery row stamp failure test; cache v388 aligned");
+  "stamp cannot be recorded save refused whole value never lands unstamped pending recovery Export offered removal fails closed older recovery row stamp failure test; cache v389 aligned");
 
 check("v387 preserve recovery on refused removal",
   appJs.includes("Preserve recovery v387") &&
@@ -3382,11 +3382,11 @@ check("v387 preserve recovery on refused removal",
   appJs.includes("Recovery is cleared only after a durable") &&
   appJs.includes("re-kept under") &&
   readme.includes("225eu. Preserve recovery v387") &&
-  idxHtml.includes("Radar for Truth \u2014 v388") &&
-  idxHtml.includes("v388 \u00b7 licenses") &&
-  offlineCache === "radar-reference-completion-v388" &&
+  idxHtml.includes("Radar for Truth \u2014 v389") &&
+  idxHtml.includes("v389 \u00b7 licenses") &&
+  offlineCache === "radar-reference-completion-v389" &&
   swCache === offlineCache,
-  "stamp-refused removal keeps recovery copy pending save survives reload restores newer words, recovery clears only durable removal tombstone plus value gone, removeItem failure re-keeps pending newer than tombstone, test pending save refused removal reload; cache v388 aligned");
+  "stamp-refused removal keeps recovery copy pending save survives reload restores newer words, recovery clears only durable removal tombstone plus value gone, removeItem failure re-keeps pending newer than tombstone, test pending save refused removal reload; cache v389 aligned");
 
 
 check("v388 atomic stamps per key",
@@ -3399,10 +3399,26 @@ check("v388 atomic stamps per key",
   !appJs.includes("function readWriteStamps()") &&
   appJs.includes("legacy fallback") &&
   readme.includes("225ev. Atomic stamps v388") &&
-  idxHtml.includes("Radar for Truth \u2014 v388") &&
-  idxHtml.includes("v388 \u00b7 licenses") &&
-  offlineCache === "radar-reference-completion-v388" &&
+  idxHtml.includes("Radar for Truth \u2014 v389") &&
+  idxHtml.includes("v389 \u00b7 licenses") &&
+  offlineCache === "radar-reference-completion-v389" &&
   swCache === offlineCache,
-  "write stamps one key per data key atomic across tabs different keys cannot clobber, legacy map read-only fallback newer stands, stamp keys outside backup prefix, simultaneous different-key interleave test; cache v388 aligned");
+  "write stamps one key per data key atomic across tabs different keys cannot clobber, legacy map read-only fallback newer stands, stamp keys outside backup prefix, simultaneous different-key interleave test; cache v389 aligned");
+
+
+check("v389 same-key fail closed",
+  appJs.includes("Same-key fail closed v389") &&
+  appJs.includes("newer stamp already stands") &&
+  appJs.includes("stored stamp") &&
+  appJs.includes("matches this write") &&
+  appJs.includes('":" + writeTabId') &&
+  appJs.includes("function writeStampKeysFor(key)") &&
+  !appJs.includes("a newer stamp already stands */\n    }\n    localStorage.setItem") &&
+  readme.includes("225ew. Same-key fail closed v389") &&
+  idxHtml.includes("Radar for Truth \u2014 v389") &&
+  idxHtml.includes("v389 \u00b7 licenses") &&
+  offlineCache === "radar-reference-completion-v389" &&
+  swCache === offlineCache,
+  "save removal proceed only stored stamp matches own stamp, another tab newer stamp same key refuses write whole pending recovery Export older words never land under newer stamp, per-tab stamp keys cannot overwrite, interleaved same-key save test; cache v389 aligned");
 
 process.exit(failures ? 1 : 0);

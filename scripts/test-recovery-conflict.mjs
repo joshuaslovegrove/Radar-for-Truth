@@ -2,7 +2,8 @@
    audit, Joshua Dec 26 2026 10:07 PM; v386
    fail-closed stamp case, 10:12 PM; v387
    preserve-recovery removal case, 10:16 PM;
-   v388 atomic per-key stamp case, 10:20 PM).
+   v388 atomic per-key stamp case, 10:20 PM;
+   v389 same-key fail-closed case, 10:24 PM).
    Extracts compareWriteStamps and recoveryDecision
    from app.js itself, then simulates two tabs
    sharing one localStorage, one write-stamp map,
@@ -241,6 +242,7 @@ const KEY = "radar.journal";
     extract("recoveryDecision") + "\n" +
     extract("writeStampKey") + "\n" +
     extract("parseWriteStamp") + "\n" +
+    extract("writeStampKeysFor") + "\n" +
     extract("readWriteStamp") + "\n" +
     extract("recordWriteStamp") + "\n" +
     extract("safeLocalSet") + "\n" +
@@ -347,6 +349,7 @@ const KEY = "radar.journal";
     extract("recoveryDecision") + "\n" +
     extract("writeStampKey") + "\n" +
     extract("parseWriteStamp") + "\n" +
+    extract("writeStampKeysFor") + "\n" +
     extract("readWriteStamp") + "\n" +
     extract("recordWriteStamp") + "\n" +
     extract("safeLocalSet") + "\n" +
@@ -458,10 +461,12 @@ const KEY = "radar.journal";
   const stampB = [2000, 1, "tabB"];
   const stub = {
     getItem: k => (k in data ? data[k] : null),
+    get length() { return Object.keys(data).length; },
+    key: i => Object.keys(data)[i] ?? null,
     setItem: (k, v) => {
       if (!interleaved && tabB &&
           k === "radar-write-stamp:" +
-            encodeURIComponent(KEY)) {
+            encodeURIComponent(KEY) + ":tabA") {
         interleaved = true;
         /* Tab B records its stamp for a different
            key while tab A is mid-record. */
@@ -471,17 +476,19 @@ const KEY = "radar.journal";
     },
     removeItem: k => { delete data[k]; },
   };
-  const makeTab = () => new Function("localStorage",
+  const makeTab = id => new Function("localStorage",
     "const WRITE_STAMPS_KEY = \"radar.writeStamps\";\n" +
     "const WRITE_STAMP_PREFIX = \"radar-write-stamp:\";\n" +
+    "const writeTabId = \"" + id + "\";\n" +
     extract("compareWriteStamps") + "\n" +
     extract("writeStampKey") + "\n" +
     extract("parseWriteStamp") + "\n" +
+    extract("writeStampKeysFor") + "\n" +
     extract("readWriteStamp") + "\n" +
     extract("recordWriteStamp") + "\n" +
     "return { recordWriteStamp, readWriteStamp };")(stub);
-  const tabA = makeTab();
-  tabB = makeTab();
+  const tabA = makeTab("tabA");
+  tabB = makeTab("tabB");
   expect("tab A stamp records",
     tabA.recordWriteStamp(KEY, stampA), true);
   expect("interleave actually happened", interleaved, true);
@@ -498,7 +505,8 @@ const KEY = "radar.journal";
      overwrites a newer one already standing. */
   const newer = [3000, 1, "tabB"];
   tabB.recordWriteStamp(KEY, newer);
-  tabA.recordWriteStamp(KEY, stampA);
+  expect("older stamp record refused under newer",
+    tabA.recordWriteStamp(KEY, stampA), false);
   expect("older stamp does not overwrite newer",
     JSON.stringify(tabA.readWriteStamp(KEY)),
     JSON.stringify(newer));
@@ -515,6 +523,134 @@ const KEY = "radar.journal";
   expect("per-key stamp passes legacy",
     JSON.stringify(tabA.readWriteStamp(KEY2)),
     JSON.stringify([5000, 1, "tabA"]));
+}
+
+
+/* 11. Same-key fail closed v389 (Copilot):
+      tab A begins a save; tab B's newer save
+      for the same key lands interleaved inside
+      A's stamp record. A's stored stamp no
+      longer matches A's write, so A must be
+      refused whole — B's newer words stand,
+      A's older words stay pending for Export
+      and in recovery, and reopening discards
+      A's stale recovery row. A same-key
+      removal interleaved the same way is
+      refused too. Runs the real safeLocalSet
+      and safeLocalRemove extracted from
+      app.js, once per tab. */
+{
+  const lsData = {};
+  lsData[KEY] = "old words";
+  const recoveryStore = {};
+  const notices = { count: 0 };
+  let tabB = null, interleaved = false;
+  const stub = {
+    getItem: k => (k in lsData ? lsData[k] : null),
+    get length() { return Object.keys(lsData).length; },
+    key: i => Object.keys(lsData)[i] ?? null,
+    setItem: (k, v) => {
+      if (!interleaved && tabB &&
+          k === "radar-write-stamp:" +
+            encodeURIComponent(KEY) + ":tabA") {
+        interleaved = true;
+        /* Tab B saves newer words for the same
+           key while tab A is mid-record. */
+        const realNow = Date.now;
+        Date.now = () => 3000;
+        try { tabB.safeLocalSet(KEY, "B newer words"); }
+        finally { Date.now = realNow; }
+      }
+      lsData[k] = String(v);
+    },
+    removeItem: k => { delete lsData[k]; },
+  };
+  const makeTab = id => new Function(
+    "localStorage", "recoveryStore", "notices",
+    "const pendingFailedWrites = {};\n" +
+    "const pendingWriteStamps = {};\n" +
+    "const savedThisVisit = new Set();\n" +
+    "const recoveryKeysKnown = new Set();\n" +
+    "const WRITE_STAMPS_KEY = \"radar.writeStamps\";\n" +
+    "const WRITE_STAMP_PREFIX = \"radar-write-stamp:\";\n" +
+    "const writeTabId = \"" + id + "\";\n" +
+    "let writeSeq = 0;\n" +
+    "function recoveryPut(key, value, stamp) {\n" +
+    "  recoveryKeysKnown.add(key);\n" +
+    "  recoveryStore[key] = { key, value, stamp,\n" +
+    "    at: stamp[0] };\n" +
+    "  return Promise.resolve(true);\n" +
+    "}\n" +
+    "function recoveryDelete(key) {\n" +
+    "  if (!recoveryKeysKnown.has(key))\n" +
+    "    return Promise.resolve(false);\n" +
+    "  recoveryKeysKnown.delete(key);\n" +
+    "  delete recoveryStore[key];\n" +
+    "  return Promise.resolve(true);\n" +
+    "}\n" +
+    "function showStorageFailure() { notices.count++; }\n" +
+    extract("makeWriteStamp") + "\n" +
+    extract("compareWriteStamps") + "\n" +
+    extract("recoveryDecision") + "\n" +
+    extract("writeStampKey") + "\n" +
+    extract("parseWriteStamp") + "\n" +
+    extract("writeStampKeysFor") + "\n" +
+    extract("readWriteStamp") + "\n" +
+    extract("recordWriteStamp") + "\n" +
+    extract("safeLocalSet") + "\n" +
+    extract("safeLocalRemove") + "\n" +
+    "return { safeLocalSet, safeLocalRemove,\n" +
+    "  pendingFailedWrites, pendingWriteStamps,\n" +
+    "  recoveryDecision, readWriteStamp };")(
+    stub, recoveryStore, notices);
+  const tabA = makeTab("tabA");
+  tabB = makeTab("tabB");
+  const realNow = Date.now;
+  let saved;
+  try {
+    Date.now = () => 2000;
+    saved = tabA.safeLocalSet(KEY, "A older words");
+  } finally { Date.now = realNow; }
+  expect("interleave actually happened", interleaved, true);
+  expect("same-key save refused under newer stamp",
+    saved, false);
+  expect("newer tab words stand, older never land",
+    lsData[KEY], "B newer words");
+  expect("older words stay pending for Export",
+    tabA.pendingFailedWrites[KEY], "A older words");
+  expect("older words kept in recovery",
+    recoveryStore[KEY] && recoveryStore[KEY].value,
+    "A older words");
+  expect("storage notice offered", notices.count > 0, true);
+  /* Reopen: A's stale recovery row is discarded
+     over B's newer stamp, never restored. */
+  const row = recoveryStore[KEY];
+  expect("reopen discards stale same-key recovery",
+    tabA.recoveryDecision(row.stamp,
+      tabA.readWriteStamp(KEY), lsData[KEY], row.value),
+    "discard");
+
+  /* Removal under B's newer stamp: refused
+     whole, B's words stand. */
+  interleaved = false;
+  let removed;
+  try {
+    Date.now = () => 2500;
+    removed = tabA.safeLocalRemove(KEY);
+  } finally { Date.now = realNow; }
+  expect("same-key removal refused under newer stamp",
+    removed, false);
+  expect("newer words survive refused removal",
+    lsData[KEY], "B newer words");
+
+  /* Control: no newer stamp, save lands. */
+  let okSaved;
+  try {
+    Date.now = () => 4000;
+    okSaved = tabA.safeLocalSet(KEY, "A fresh words");
+  } finally { Date.now = realNow; }
+  expect("fresh same-key save still lands", okSaved, true);
+  expect("fresh words in place", lsData[KEY], "A fresh words");
 }
 
 console.log(failures

@@ -1,3 +1,4 @@
+/* Same-key fail closed v389 (Copilot, Joshua Dec 26 2026 10:24 PM): a save or removal proceeds only when the stored stamp matches its own stamp. If another tab's newer stamp already stands for the same key, the write is refused whole — pending plus recovery plus Export — instead of landing older words under the newer stamp. Stamp keys are now per tab (radar-write-stamp:<key>:<tab>), so one tab can never overwrite another tab's stamp; the standing stamp is the newest across tab stamp keys, the v388 per-key stamp, and the legacy map. Interleaved same-key save test in scripts/test-recovery-conflict.mjs. BSB untouched. Cache v389. */
 /* Atomic stamps v388 (Copilot, Joshua Dec 26 2026 10:20 PM): write stamps are stored one key per data key (radar-write-stamp:<key>), so two tabs saving different keys at once can no longer read the same stamp map and overwrite each other's update. The old radar.writeStamps map is read only as a legacy fallback, and the newer of the two stands. Simultaneous different-key case in scripts/test-recovery-conflict.mjs. BSB untouched. Cache v388. */
 /* Preserve recovery v387 (Copilot, Joshua Dec 26 2026 10:16 PM): a stamp-refused removal no longer deletes the IndexedDB recovery copy — it may hold the only version of a refused save, and since the removal was refused those newer words survive a reload and restore. Recovery clears only after a durable removal (tombstone recorded and stored value gone); if removeItem itself fails after the tombstone lands, pending words are re-kept under a fresh stamp newer than the tombstone. Test case in scripts/test-recovery-conflict.mjs. BSB untouched. Cache v387. */
 /* Fail-closed stamp v386 (Copilot, Joshua Dec 26 2026 10:12 PM): if the write stamp cannot be recorded, the save is treated as refused — the value is not written to localStorage, it stays pending and in the IndexedDB recovery store, and the storage notice offers Export. A save never lands without a comparable stamp, so an older recovery copy can never win over it later. Removal likewise fails closed when its tombstone stamp cannot be recorded. Test case in scripts/test-recovery-conflict.mjs. BSB untouched. Cache v386. */
@@ -3383,7 +3384,17 @@ const pendingFailedWrites = {};
    cannot be recorded, the save is refused
    whole — pending, recovery copy, Export
    offer — and the value never lands
-   unstamped. */
+   unstamped.
+   Same-key fail closed v389 (Copilot): the
+   write proceeds only when the stored stamp
+   matches this write's stamp. Another tab's
+   newer stamp for the same key refuses the
+   write whole, so older words never land
+   under a newer stamp. Stamp keys carry the
+   tab id, so no tab can overwrite another
+   tab's stamp; the standing stamp is the
+   newest across tab stamp keys, the v388
+   per-key stamp, and the legacy map. */
 let recoveryDurable = null; /* null trying, true kept, false refused */
 const recoveryKeysKnown = new Set();
 const savedThisVisit = new Set();
@@ -3420,7 +3431,10 @@ function recoveryDecision(rowStamp, storedStamp,
   return "restore";
 }
 function writeStampKey(key) {
-  return WRITE_STAMP_PREFIX + encodeURIComponent(key);
+  /* Per tab, so one tab can never overwrite
+     another tab's stamp for the same key. */
+  return WRITE_STAMP_PREFIX + encodeURIComponent(key) +
+    ":" + writeTabId;
 }
 function parseWriteStamp(raw) {
   try {
@@ -3429,38 +3443,90 @@ function parseWriteStamp(raw) {
       ? v : null;
   } catch (e) { return null; }
 }
-/* The stamp standing for one key: its own
-   per-key stamp, or the legacy shared map's
-   entry when that is newer (a tab still running
-   the old build, or a backup import). */
-function readWriteStamp(key) {
-  let own = null, legacy = null;
+/* Every stamp key standing for one data key:
+   this tab's, other tabs', and the v388
+   per-key stamp (no tab suffix). */
+function writeStampKeysFor(key) {
+  const base = WRITE_STAMP_PREFIX +
+    encodeURIComponent(key);
+  const keys = [base, writeStampKey(key)];
   try {
-    own = parseWriteStamp(
-      localStorage.getItem(writeStampKey(key)));
-  } catch (e) { /* treated as absent */ }
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.indexOf(base + ":") === 0 &&
+          keys.indexOf(k) < 0) keys.push(k);
+    }
+  } catch (e) { /* enumeration unavailable */ }
+  return keys;
+}
+/* The stamp standing for one key: the newest
+   across tab stamp keys, the v388 per-key
+   stamp, and the legacy shared map's entry
+   (a tab still running the old build, or a
+   backup import). */
+function readWriteStamp(key) {
+  let best = null;
+  writeStampKeysFor(key).forEach(k => {
+    try {
+      const s = parseWriteStamp(localStorage.getItem(k));
+      if (compareWriteStamps(s, best) > 0) best = s;
+    } catch (e) { /* treated as absent */ }
+  });
   try {
     const map = JSON.parse(
       localStorage.getItem(WRITE_STAMPS_KEY) || "{}");
     if (map && typeof map === "object") {
-      legacy = parseWriteStamp(
+      const legacy = parseWriteStamp(
         JSON.stringify(map[key] || null));
+      if (compareWriteStamps(legacy, best) > 0) {
+        best = legacy;
+      }
     }
   } catch (e) { /* treated as absent */ }
-  return compareWriteStamps(own, legacy) >= 0
-    ? own : legacy;
+  return best;
 }
-/* One setItem on this key's own stamp key —
-   atomic across tabs for different keys: no
-   shared map to read, rewrite, and clobber. */
+/* Record this write's stamp on this tab's own
+   stamp key, then prove the stored stamp
+   matches this write. Fail closed v389: if
+   another tab's newer stamp already stands —
+   or lands interleaved while this one records
+   — return false, so the caller refuses the
+   write whole (pending, recovery, Export)
+   instead of landing older words under the
+   newer stamp. Equal stamp means this write
+   is already recorded (a recovery restore). */
 function recordWriteStamp(key, stamp) {
   try {
-    if (compareWriteStamps(readWriteStamp(key),
-        stamp) >= 0) {
-      return true; /* a newer stamp already stands */
+    const standing = readWriteStamp(key);
+    if (compareWriteStamps(standing, stamp) > 0) {
+      return false; /* newer stamp already stands */
+    }
+    if (compareWriteStamps(standing, stamp) === 0) {
+      return true;
     }
     localStorage.setItem(writeStampKey(key),
       JSON.stringify(stamp));
+    if (compareWriteStamps(readWriteStamp(key),
+        stamp) !== 0) {
+      /* A newer stamp landed interleaved; this
+         write is stale. Drop this tab's older
+         stamp key so stamp keys stay bounded. */
+      try { localStorage.removeItem(writeStampKey(key)); }
+      catch (e) { /* older stamp key is harmless */ }
+      return false;
+    }
+    /* Prune older stamp keys for this data key;
+       the standing stamp is this write's, so
+       nothing newer is removed. */
+    writeStampKeysFor(key).forEach(k => {
+      if (k === writeStampKey(key)) return;
+      try {
+        const s = parseWriteStamp(localStorage.getItem(k));
+        if (s && compareWriteStamps(s, stamp) < 0) {
+          localStorage.removeItem(k);
+        }
+      } catch (e) { /* pruning is best-effort */ }
+    });
     return true;
   } catch (e) { return false; }
 }
@@ -3614,8 +3680,13 @@ window.addEventListener("storage", e => {
   let keys = [e.key];
   if (e.key.indexOf(WRITE_STAMP_PREFIX) === 0) {
     try {
+      /* Stamp keys carry a tab suffix; the
+         encoded data key holds no literal
+         colon, so the last colon splits it. */
+      const rest = e.key.slice(WRITE_STAMP_PREFIX.length);
+      const cut = rest.lastIndexOf(":");
       keys = [decodeURIComponent(
-        e.key.slice(WRITE_STAMP_PREFIX.length))];
+        cut > 0 ? rest.slice(0, cut) : rest)];
     } catch (err) { return; }
   } else if (e.key === WRITE_STAMPS_KEY) {
     keys = Object.keys(pendingFailedWrites);
@@ -31647,7 +31718,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v388";
+const OFFLINE_CACHE = "radar-reference-completion-v389";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
