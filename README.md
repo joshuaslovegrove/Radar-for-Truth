@@ -7061,6 +7061,27 @@ via OpenBible.info are CC BY 4.0. Full list in
     Download All unchanged, 217 files, about
     92 MB. Cache v379.
 
+225en. One Listen v380
+    - Listen removed from
+      between Prev and Next
+      (Joshua screenshot);
+      the row is Prev · Next
+      only.
+    - The one Listen pill
+      stands beside the
+      chapter title, filled
+      as the Read primary.
+    - Finished/note bar
+      stands under the
+      heading only when
+      listening finished or
+      a note needs saying;
+      idle and playing it
+      rests.
+    BSB untouched.
+    Download All unchanged, 217 files, about
+    92 MB. Cache v380.
+
 ## Design hierarchy (for builders)
 
 Moved out of the reader Guide in v377; readers

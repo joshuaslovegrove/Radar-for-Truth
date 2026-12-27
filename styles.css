@@ -7207,3 +7207,10 @@ select:focus-visible,textarea:focus-visible,
     transition:none !important;
   }
 }
+
+/* One Listen v380 (Joshua, Dec 26 2026, 9:09 PM):
+   Prev · Next row carries no Listen; the
+   chapter-title Listen is the filled primary.
+   The finished/note bar rests in print. */
+.chapter-listen-btn.primary{min-height:var(--target-primary)}
+@media print{.listen-bar{display:none !important}}

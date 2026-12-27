@@ -173,7 +173,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         <button id="settingsListenSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Listen</strong><span id="settingsListenStatus">Normal speed</span></button>
         <button id="settingsBackupSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Backup</strong><span id="settingsBackupStatus">Never backed up</span></button>
         <button id="settingsOfflineSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Offline</strong><span id="settingsOfflineStatus">Offline: checking…</span></button>
-        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v379 · licenses</span></button>
+        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v380 · licenses</span></button>
         <button id="howtoBtn" class="settings-seed-pill settings-guide-seed" type="button"
           data-guide-context="settings" aria-haspopup="dialog"
           aria-expanded="false" aria-controls="seedPopup"
@@ -306,7 +306,7 @@ What happened, or what I wish for:</textarea>
       </div>
       <div id="settingsSourcesBody" class="settings-popup-body hidden">
         <p class="study-popup-intro">Where every word and source comes from.</p>
-        <p class="aa-version">Radar for Truth — v379</p>
+        <p class="aa-version">Radar for Truth — v380</p>
         <div class="study-popup-choices">
           <button id="bsbCountsChoice" class="study-popup-choice"
             type="button" aria-haspopup="dialog"
@@ -719,30 +719,17 @@ What happened, or what I wish for:</textarea>
         aria-label="Dismiss — stay here">✕</button>
     </div>
     <div class="picker">
-      <!-- Centered nav v107 (Joshua, Dec 24 2026,
-           8:08 PM: "Top panel centered. Prev, Listen,
-           Next in that order centered also"): the row
-           reads Prev · Listen · Next, centered —
-           supersedes the v62 Listen-right-of-Next
-           order. Print chapter (Easy only) stands
-           after Next. While listening (or finished)
-           the bar moves under the chapter heading,
-           where it sticks as before; Stop/dismiss
-           returns it here, between Prev and Next.
-           Hidden entirely where the browser has no
-           speech synthesis. -->
+      <!-- One Listen v380 (Joshua, Dec 26 2026,
+           9:09 PM screenshot: "Remove Listen in
+           between Prev and next"): this row is
+           Prev · Next only. The one Listen pill
+           stands beside the chapter title below,
+           filled as the screen primary. The
+           finished/note bar stands under the
+           heading, never in this row. Print
+           chapter (Easy only) stands after Next. -->
       <div class="chapter-nav" id="chapterNav">
         <button id="prevChapter" class="btn secondary-action" type="button">← Prev</button>
-        <div id="listenBar" class="listen-bar hidden" role="group"
-          aria-label="Listen to this chapter read aloud">
-          <button id="listenToggle" class="btn primary listen-main" type="button"
-            aria-label="Listen to this chapter read aloud">▶ Listen</button>
-          <button id="listenStop" class="btn secondary-action hidden" type="button">■ Stop</button>
-          <button id="listenNext" class="btn secondary-action hidden" type="button">Next chapter →</button>
-          <button id="listenDismiss" class="btn secondary-action hidden" type="button"
-            aria-label="Close the finished listening bar">✕</button>
-          <p id="listenStatus" class="note listen-status" role="status"></p>
-        </div>
         <button id="nextChapter" class="btn secondary-action" type="button">Next →</button>
         <!-- Easy print v97 (Joshua, Dec 24 2026, 2:35 PM):
              large-print chapter on paper for no-tech days.
@@ -806,8 +793,23 @@ What happened, or what I wish for:</textarea>
 
     <div class="chapter-heading-row">
       <h2 id="chapterHeading" class="chapter-heading"></h2>
-      <button id="chapterListenBtn" class="btn chapter-listen-btn hidden" type="button"
+      <button id="chapterListenBtn" class="btn primary chapter-listen-btn hidden" type="button"
         aria-label="Listen to this chapter read aloud" aria-pressed="false">▶ Listen</button>
+    </div>
+    <!-- Finished/note bar v380: stands under the
+         heading only when listening finished or a
+         note needs saying; idle and playing, it
+         rests — the title Listen and the
+         mini-player carry those states. -->
+    <div id="listenBar" class="listen-bar hidden" role="group"
+      aria-label="Listen to this chapter read aloud">
+      <button id="listenToggle" class="btn primary listen-main hidden" type="button"
+        aria-label="Listen to this chapter read aloud">▶ Listen again</button>
+      <button id="listenStop" class="btn secondary-action hidden" type="button">■ Stop</button>
+      <button id="listenNext" class="btn secondary-action hidden" type="button">Next chapter →</button>
+      <button id="listenDismiss" class="btn secondary-action hidden" type="button"
+        aria-label="Close the finished listening bar">✕</button>
+      <p id="listenStatus" class="note listen-status" role="status"></p>
     </div>
     <!-- Deep-link landing v191: the shared verse is
          the first context a friend meets. This quiet
@@ -1584,7 +1586,7 @@ What happened, or what I wish for:</textarea>
           <p>Less clutter. Scripture and source words stay whole.</p>
           <p><strong>◐ Quiet labels — said once, clearly:</strong> a small ◐ line marks Radar's own words or source background, never Scripture; quoted verses are exact BSB. After that the tiny label carries it, so the full sentence does not repeat on every card. Every tab puts the thing you came to do first; explanation lives here in Guide. Read keeps one legend line, dismissible for good, so Scripture stands first.</p></section>
         <section class="guide-chunk"><h4>2 · Listen &amp; Search</h4>
-          <p>Find or hear the passage first. Tap <strong>▶ Listen</strong> to hear the chapter. Tap a verse number to start there.</p>
+          <p>Find or hear the passage first. Tap <strong>▶ Listen</strong> beside the chapter title to hear the chapter. Tap a verse number to start there.</p>
           <p>Search a word, phrase, reference, or Strong's number like H2617.</p></section>
         <section class="guide-chunk"><h4>3 · Opening a word</h4>
           <p>Tap any word — traced words show their Hebrew or Greek root; untraced words say so plainly, never guessed. The panel opens full screen, your verse pinned at the top.</p>
