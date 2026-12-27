@@ -6379,3 +6379,11 @@ html[data-easy="on"] .journal-overflow-btn{min-height:60px}
 html[data-easy="on"] .journal-overflow-menu .btn{min-height:60px}
 html[data-easy="on"] .journal-prompt-fold > summary{min-height:60px}
 @media print{.journal-overflow,.journal-prompt-fold{display:none !important}}
+
+/* Global chrome v364 (Joshua Dec 26, 2026 8:09 PM):
+   the place pill is navigation, not the screen's
+   next step — quiet outline, bold place name, so
+   the one filled primary (Listen, Quiet Read,
+   Save) stands alone. Return pill likewise. */
+.topbar .place-pill{font-weight:bold; color:var(--text)}
+.return-bar #returnBtn{color:var(--text); font-weight:bold}

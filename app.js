@@ -1,3 +1,4 @@
+/* Global chrome v364 (Joshua Dec 26, 2026 8:09 PM): top Guide/place/Settings and bottom tabs stay, and no third header stacks in a dive \u2014 chrome steps back (v355) so the panel header stands alone. Install and promotional banners carry a hard don\u2019t-show-again: install once and Shared passage permanent (v354), and now the Journal recall and saved-word return lines dismiss for good on this device instead of resting a session or a day. One dominant action per state: the place pill and return pill stand quiet (navigation, not the next step), Core offline download fills while Full stands secondary, and Quick Export is the filled Backup step only while it stands. BSB untouched. Cache v364. */
 /* Journal minimal v363 (Joshua Dec 26, 2026 8:08 PM): Journal leads with the quick note and the clean saved list — step labels cut, prompt and starters behind one quiet fold, About this view demoted below the entries, one \u2022\u2022\u2022 overflow carries Export journal / Share / Export backup, saved-study wording replaces path language in entries, empty state and placeholders plain. Privacy line, Save dock, filters, and every road stand. BSB untouched. Cache v363. */
 /* Settings compact v362 (Joshua Dec 26 2026 8:06 PM): Settings keeps four compact controls on the surface \u2014 text size, theme, reading style, deep dive mode \u2014 grouped with no supporting microcopy under the options (the dive-mode note stands only for a link visit, naming that the saved mode is unchanged). Easy reading demotes into collapsed Advanced beside the Word Panel classroom and quick switches, because text size alone does not cover its bigger targets, spacing, contrast, header, and print; Guide shortcuts open Advanced first. Summary rows stand as compact two-column tiles. BSB untouched. Cache v362. */
 /* Guide orientation v361 (Joshua Dec 26, 2026 8:05 PM): mission + principles lead the Guide; Word Walks, Trail, Settings, jump chips, and all topics stand one level deeper behind quiet folds; search stays. BSB untouched. Cache v361. */
@@ -14313,7 +14314,7 @@ function placeStudyDismiss() {
       ? "Dismiss the continue and saved word lines"
       : contShow
         ? "Dismiss the continue line"
-        : "Dismiss the saved word line for today");
+        : "Dismiss the saved word line \u2014 do not show again");
 }
 function openLastStudy() {
   if (!lastStudy) return;
@@ -14344,8 +14345,9 @@ function dismissStudyLines() {
     store.set("lastStudy", lastStudy);
   }
   if (savedShow) {
-    store.set("savedWordReturn",
-      { dismissedDay: dayNumberOf(new Date()) });
+    /* Global chrome v364: hard don\u2019t-show-again,
+       not a one-day rest. */
+    store.set("savedWordReturn", { dismissed: true });
   }
   paintContinueStudy();
   paintSavedReturn();
@@ -14491,7 +14493,8 @@ function openHingeDive(item, origin) {
 /* From Your Journal recall: session-dismissible, one
    card, entry at least 7 days old, rotating by date
    so different memories surface on different days. */
-let journalRecallDismissed = false;
+let journalRecallDismissed =
+  !!store.get("journalRecallDismissed", false);
 function journalRecallEntry(entries) {
   const today = dayNumberOf(new Date());
   const old = (entries || []).filter(e => {
@@ -14570,9 +14573,10 @@ function paintJournalRecall(allEntries) {
   dismiss.className = "btn journal-recall-dismiss";
   dismiss.textContent = "✕";
   dismiss.setAttribute("aria-label",
-    "Dismiss this journal memory for now");
+    "Dismiss this journal memory \u2014 do not show again");
   dismiss.addEventListener("click", () => {
     journalRecallDismissed = true;
+    store.set("journalRecallDismissed", true);
     box.classList.add("hidden");
     box.innerHTML = "";
   });
@@ -14623,8 +14627,7 @@ function paintSavedReturn() {
   const box = $("savedReturn"), btn = $("savedReturnBtn");
   if (!box || !btn) return;
   const state = store.get("savedWordReturn", {});
-  const dismissed = state && state.dismissedDay ===
-    dayNumberOf(new Date());
+  const dismissed = !!(state && state.dismissed);
   const item = dismissed ? null : todaysSavedReturn();
   box.classList.toggle("hidden", !item);
   if (!item) return;
@@ -30744,6 +30747,13 @@ function paintBackupReminder() {
       : "Settings");
     const quick = document.getElementById("quickExportBackupBtn");
     if (quick) quick.classList.toggle("hidden", !due);
+    /* Global chrome v364: one filled Backup step —
+       Quick Export while it stands, else Export. */
+    const exp = document.getElementById("exportBackupBtn");
+    if (exp) {
+      exp.classList.toggle("primary", !due);
+      exp.classList.toggle("secondary-action", due);
+    }
   } catch (e) {}
   const box = document.getElementById("backupReminder");
   if (!box) return;
@@ -31148,7 +31158,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v363";
+const OFFLINE_CACHE = "radar-reference-completion-v364";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

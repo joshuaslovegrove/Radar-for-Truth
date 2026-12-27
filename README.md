@@ -6527,3 +6527,31 @@ via OpenBible.info are CC BY 4.0. Full list in
       untouched.
     Download All unchanged, 217 files, about
     92 MB. Cache v363.
+
+225dx. Global chrome v364
+    (Dec 26, 2026; Joshua 8:09 PM).
+    Points:
+    - Top Guide / place / Settings
+      and bottom tabs stay; no
+      third header stacks in a
+      dive — chrome steps back
+      (v355), panel header alone.
+    - Install and promotional
+      banners carry a hard
+      don't-show-again: install
+      once, Shared passage
+      permanent (v354); Journal
+      recall and saved-word
+      return now dismiss for
+      good on this device.
+    - One dominant action per
+      state: place pill and
+      return pill quiet, Core
+      offline download fills
+      while Full stands
+      secondary, Quick Export
+      the filled Backup step
+      only while it stands.
+    BSB untouched.
+    Download All unchanged, 217 files, about
+    92 MB. Cache v364.

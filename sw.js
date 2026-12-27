@@ -1,3 +1,4 @@
+/* v364 global chrome: quiet place/return pills, Core fills, hard banner dismissals. */
 /* v363 journal minimal: quick note, clean list, one export overflow. */
 /* v362 settings compact: four controls surface, Easy in Advanced, microcopy cut. */
 /* v358 primary action: one filled next step per screen, rest quieter or overflow. */
@@ -793,7 +794,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v363";
+const CACHE = "radar-reference-completion-v364";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
