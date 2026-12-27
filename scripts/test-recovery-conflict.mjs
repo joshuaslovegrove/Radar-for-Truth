@@ -2225,6 +2225,21 @@ expect("newer presence save stands",
     const win = JSON.parse(shared.ls[wk]);
     win.startedAt = old;
     win.heartbeatAt = old;
+    /* Snapshot identity v416: a genuinely old
+       crashed import carries the old start in
+       its snapshot identity too; backdating
+       the window alone would now rightly read
+       as another import's snapshot. */
+    for (const row of Object.values(shared.rows)) {
+      if (row && row.importSnapshot &&
+          row.windowId === win.id) {
+        const v = JSON.parse(row.value);
+        v.startedAt = old;
+        row.value = JSON.stringify(v);
+        row.at = old;
+        row.stamp = [old, 0, win.tab];
+      }
+    }
     /* A long-running import stands in the
        running phase (v401/v402): only an
        abandoned claiming record is reclaimed,
@@ -2613,6 +2628,21 @@ expect("newer presence save stands",
     const old = Date.now() - 31000;
     win.startedAt = old;
     win.heartbeatAt = old;
+    /* Snapshot identity v416: a genuinely old
+       crashed import carries the old start in
+       its snapshot identity too; backdating
+       the window alone would now rightly read
+       as another import's snapshot. */
+    for (const row of Object.values(shared.rows)) {
+      if (row && row.importSnapshot &&
+          row.windowId === win.id) {
+        const v = JSON.parse(row.value);
+        v.startedAt = old;
+        row.value = JSON.stringify(v);
+        row.at = old;
+        row.stamp = [old, 0, win.tab];
+      }
+    }
     shared.ls[wk] = JSON.stringify(win);
     const reopened = makeTabEnv("tabA2", shared, {}, 0);
     expect("crash " + stage + " reopen checked",
@@ -4495,6 +4525,131 @@ expect("newer presence save stands",
       snap.checked, false);
     expect("active duplicate export named malformed",
       snap.malformedImportWindow, true);
+  }
+
+  /* Snapshot identity v416: a snapshot row
+     whose ID matches but whose tab, start
+     time, or stored-row identity metadata
+     does not name this exact window is some
+     other import's snapshot. Recovery fails
+     closed, partial data stands untouched,
+     and the row is neither restored nor
+     deleted. */
+  {
+    const mismatches = [
+      ["payload tab", (row, at, id) => {
+        const v = JSON.parse(row.value);
+        v.tab = "tabOther";
+        row.value = JSON.stringify(v); }],
+      ["payload startedAt", (row, at, id) => {
+        const v = JSON.parse(row.value);
+        v.startedAt = at - 1;
+        row.value = JSON.stringify(v); }],
+      ["row windowId", (row, at, id) => {
+        row.windowId = id + ":other"; }],
+      ["row importSnapshot", (row, at, id) => {
+        delete row.importSnapshot; }],
+      ["row at", (row, at, id) => {
+        row.at = at - 1; }],
+      ["row stamp tab", (row, at, id) => {
+        row.stamp = [at, 0, "tabOther"]; }],
+      ["row stamp time", (row, at, id) => {
+        row.stamp = [at - 1, 0, "tabC"]; }],
+      ["row stamp counter", (row, at, id) => {
+        row.stamp = [at, 1, "tabC"]; }]
+    ];
+    for (const [name, mutate] of mismatches) {
+      const shared = freshShared();
+      const at = Date.now() - 60000;
+      const id = "tabC:1:identity";
+      const rawWindow = JSON.stringify({
+        id, tab: "tabC", startedAt: at,
+        heartbeatAt: at, phase: "running",
+        snapshotProtocol: 1,
+        snapshotPersisted: true, endedAt: null });
+      shared.ls["radar-import-window:tabC"] =
+        rawWindow;
+      const row = {
+        key: "__radar_import_snapshot__:" + id,
+        value: JSON.stringify({
+          kind:
+            "radar-for-truth-import-snapshot",
+          version: 1, windowId: id,
+          tab: "tabC", startedAt: at,
+          data: { [KEY]: "old words",
+            "radar.seeds": "old seeds" } }),
+        stamp: [at, 0, "tabC"], at,
+        importSnapshot: true, windowId: id };
+      mutate(row, at, id);
+      shared.rows[row.key] = row;
+      const rawRow = JSON.stringify(row);
+      shared.ls[KEY] = "half imported";
+      shared.ls["radar.seeds"] = "half seeds";
+      const locks = makeLockManager();
+      const tabA = makeTabEnv("tabA", shared,
+        { locks }, 0);
+      expect("snapshot identity " + name +
+        " recovery unchecked",
+        await tabA.awaitRecoveryReconciliation(
+          2000), false);
+      expect("snapshot identity " + name +
+        " partial data not restored over",
+        bothKeys(shared)(),
+        "half imported|half seeds");
+      expect("snapshot identity " + name +
+        " row preserved undeleted",
+        JSON.stringify(shared.rows[row.key]),
+        rawRow);
+      expect("snapshot identity " + name +
+        " window still blocking",
+        shared.ls["radar-import-window:tabC"],
+        rawWindow);
+      const snap =
+        await tabA.recoverySnapshotForExport(
+          bothKeys(shared), 2000);
+      expect("snapshot identity " + name +
+        " export unchecked", snap.checked,
+        false);
+      expect("snapshot identity " + name +
+        " row still preserved after export",
+        JSON.stringify(shared.rows[row.key]),
+        rawRow);
+    }
+    /* Control: full identity matching restores
+       and clears exactly as before. */
+    const shared = freshShared();
+    const at = Date.now() - 60000;
+    const id = "tabC:1:identity-ok";
+    shared.ls["radar-import-window:tabC"] =
+      JSON.stringify({ id, tab: "tabC",
+        startedAt: at, heartbeatAt: at,
+        phase: "running", snapshotProtocol: 1,
+        snapshotPersisted: true,
+        endedAt: null });
+    shared.rows["__radar_import_snapshot__:" +
+      id] = {
+      key: "__radar_import_snapshot__:" + id,
+      value: JSON.stringify({
+        kind: "radar-for-truth-import-snapshot",
+        version: 1, windowId: id, tab: "tabC",
+        startedAt: at,
+        data: { [KEY]: "old words",
+          "radar.seeds": "old seeds" } }),
+      stamp: [at, 0, "tabC"], at,
+      importSnapshot: true, windowId: id };
+    shared.ls[KEY] = "half imported";
+    shared.ls["radar.seeds"] = "half seeds";
+    const locks = makeLockManager();
+    const tabA = makeTabEnv("tabA", shared,
+      { locks }, 0);
+    expect("snapshot identity matching checked",
+      await tabA.awaitRecoveryReconciliation(
+        2000), true);
+    expect("snapshot identity matching restored",
+      bothKeys(shared)(), "old words|old seeds");
+    expect("snapshot identity matching row cleared",
+      "__radar_import_snapshot__:" + id in
+        shared.rows, false);
   }
 
   /* Control: no import running, save lands now. */

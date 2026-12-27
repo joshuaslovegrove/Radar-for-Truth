@@ -1,4 +1,4 @@
-/* Duplicate import-window IDs v415 (Copilot, Joshua Dec 27 2026 12:50 AM): validImportWindowRecord required only a nonempty ID and readImportWindowRecords validated each record independently, while crash recovery looks up the pre-import snapshot by ID alone. Two otherwise-valid windows in different tabs sharing one ID could therefore read and restore the same snapshot. Duplicate IDs are now detected across the full window set, including a parseable ID on a record malformed for another reason; every conflicting raw record is malformed and preserved untouched, so recovery, Export, later imports, and ordinary saves fail closed or defer through the v412 road. An active import whose ID gains a duplicate is fenced before further writes and keeps its window and snapshot instead of deleting the ambiguous row. Honest limits: a tab older than v415 still accepts duplicate IDs, so reload older tabs; clearing site data can erase recovery; exported .json remains the only guaranteed copy. BSB untouched. Cache v415. */
+/* Snapshot identity v416 (Copilot, Joshua Dec 27 2026 12:54 AM): persistImportSnapshot stored the window tab and startedAt, but parseImportSnapshotRow checked only the snapshot key and windowId, so a snapshot with a matching ID but mismatched tab or start time was accepted and could be restored. Each pre-import snapshot is now bound to its window full identity: payload tab and startedAt plus the stored row importSnapshot, windowId, at, and stamp must all name this exact window, or the row is damaged, preserved untouched, never restored, never deleted, and recovery and Export fail closed. Persist read-back proves the same binding before an import writes. Honest limits: a tab older than v416 still accepts a mismatched snapshot, so reload older tabs; clearing site data can erase recovery; exported .json remains the only guaranteed copy. BSB untouched. Cache v416. */
 /* Marker timestamps v414 (Copilot, Joshua Dec 27 2026 12:44 AM): validImportWindowRecord checked lifecycle timestamps were finite but not plausible, so completedAt 0 could read as proof an import finished and skip snapshot recovery over partially replaced data. Completion, recovery, and cleanup markers must now be positive, stand at or after startedAt, and at or before endedAt when an end stands, with cleanup never before completion; heartbeat and end likewise cannot precede start. Equality is allowed because recovery and cleanup write their marker in the same millisecond as endedAt. Implausible times are malformed and fail closed through the v412 road, raw record preserved. Honest limits: a tab older than v414 still accepts such a record, so reload older tabs; clearing site data can erase recovery; exported .json remains the only guaranteed copy. BSB untouched. Cache v414. */
 /* Malformed import window v412 (Copilot, Joshua Dec 27 2026 12:33 AM): readImportWindows silently skipped a window record it could not parse or validate, so if that record belonged to an active or interrupted import, recovery and Export could proceed without seeing the window and treat partially replaced data as complete. A malformed import-window record is now preserved raw and untouched, and blocks recovery, Export on both snapshot roads, and a later import, with a plain diagnostic naming the damaged import record; ordinary saves defer as they do inside a running import, and the raw recovery copy and the paused-recovery copy both carry the record exactly as found. Valid recovery rows do not restore while it stands, because a snapshot restore after them could erase words they held. Honest limits: a malformed window can keep recovery and Export paused until the record is dealt with; a tab older than v412 still skips such a record, so reload older tabs; clearing site data can erase recovery; exported .json remains the only guaranteed copy. BSB untouched. Cache v412. */
 /* Validate paused copy payload v411 (Copilot, Joshua Dec 27 2026 12:27 AM): v410 compared localStorage signatures before and after the paused-recovery capture, but never checked the captured currentData payload itself against that signed state. A cross-tab write sequence that changed two radar.* keys during the key-by-key capture and restored the originals before the final signature check left matching signatures around a mixed payload. The captured radar.* values are now compared directly with the signed localStorage state on both sides of the capture; any mismatch retries the capture whole, and repeated change fails closed with no copy. Honest limits: a tab older than v395 takes no lock, so its writes are caught by the payload and change checks only if they land during a capture; a write that lands after the final check is after the snapshot point and rides the next copy. Clearing site data can erase recovery; exported .json remains the only guaranteed copy. BSB untouched. Cache v411. */
@@ -3539,7 +3539,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 415;
+const RADAR_BUILD = 416;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -5419,8 +5419,9 @@ function persistImportSnapshot(windowId, tab,
       if (ok === false) return false;
       return recoveryTx("readonly", store =>
         store.get(key)).then(stored =>
-          !!(stored && stored.key === key &&
-            stored.value === value));
+          !!(stored && stored.value === value &&
+            parseImportSnapshotRow(stored,
+              { id: windowId, tab, startedAt })));
     }).catch(() => false);
 }
 function deleteImportSnapshot(windowId) {
@@ -5435,8 +5436,29 @@ function deleteImportSnapshot(windowId) {
 }
 function parseImportSnapshotRow(row, window) {
   try {
+    /* Snapshot identity v416 (Copilot): bind
+       the row to the window's full identity,
+       not its ID alone. The stored row's own
+       metadata and the payload's tab and
+       startedAt must all name this exact
+       window, or the row is damaged: preserved
+       untouched, never restored, never
+       deleted, and recovery fails closed. A
+       matching ID with a mismatched tab or
+       start time is some other import's
+       snapshot, however readable its data;
+       neither window may claim the
+       ambiguous row. */
     if (!row || row.key !==
         importSnapshotKey(window.id) ||
+        row.importSnapshot !== true ||
+        row.windowId !== window.id ||
+        row.at !== window.startedAt ||
+        !Array.isArray(row.stamp) ||
+        row.stamp.length !== 3 ||
+        row.stamp[0] !== window.startedAt ||
+        row.stamp[1] !== 0 ||
+        row.stamp[2] !== window.tab ||
         typeof row.value !== "string") return null;
     const parsed = JSON.parse(row.value);
     if (!parsed ||
@@ -5444,6 +5466,8 @@ function parseImportSnapshotRow(row, window) {
           "radar-for-truth-import-snapshot" ||
         parsed.version !== 1 ||
         parsed.windowId !== window.id ||
+        parsed.tab !== window.tab ||
+        parsed.startedAt !== window.startedAt ||
         !parsed.data ||
         typeof parsed.data !== "object" ||
         Array.isArray(parsed.data)) return null;
@@ -35762,7 +35786,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v415";
+const OFFLINE_CACHE = "radar-reference-completion-v416";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

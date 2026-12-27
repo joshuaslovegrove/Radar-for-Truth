@@ -8971,6 +8971,77 @@ via OpenBible.info are CC BY 4.0. Full list in
     Download All unchanged, 217 files, about
     92 MB. Cache v415.
 
+225fx. Snapshot identity v416
+    - persistImportSnapshot
+      stored the window tab
+      and startedAt, but
+      parseImportSnapshotRow
+      checked only the
+      snapshot key and
+      windowId. A snapshot
+      with a matching ID
+      but mismatched tab or
+      start time was
+      accepted and could be
+      restored (Copilot
+      audit).
+    - Each pre-import
+      snapshot is now bound
+      to its window full
+      identity: payload tab
+      and startedAt, plus
+      the stored row
+      importSnapshot,
+      windowId, at, and
+      stamp, must all name
+      this exact window.
+      Any mismatch is
+      damaged: preserved
+      untouched, never
+      restored, never
+      deleted, recovery and
+      Export fail closed.
+      Persist read-back
+      proves the same
+      binding before an
+      import writes.
+    - Honest limits: a tab
+      older than v416 still
+      accepts a mismatched
+      snapshot, so reload
+      older tabs. Clearing
+      site data can erase
+      recovery; exported
+      .json remains the only
+      guaranteed copy.
+    - Test cases: payload
+      tab, payload
+      startedAt, row
+      windowId, row
+      importSnapshot, row
+      at, and row stamp
+      tab, time, and
+      counter mismatches
+      beside partial data
+      — recovery unchecked,
+      partial data stands,
+      row and window
+      preserved, Export
+      unchecked — plus a
+      full-identity matching
+      control restoring and
+      clearing, in
+      scripts/test-recovery-conflict.mjs
+      (655 cases). Two older
+      crash fixtures now
+      backdate snapshot
+      identity with the
+      window, as a real old
+      crashed import stands.
+    BSB untouched.
+    Download All unchanged, 217 files, about
+    92 MB. Cache v416.
+
 ## Design hierarchy (for builders)
 
 Moved out of the reader Guide in v377; readers
