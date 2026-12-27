@@ -172,7 +172,7 @@ if(q.get('mode')==='kid')document.body.classList.add('trail-focus');}}catch(e){}
         <button id="settingsListenSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Listen</strong><span id="settingsListenStatus">Normal speed</span></button>
         <button id="settingsBackupSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Backup</strong><span id="settingsBackupStatus">Never backed up</span></button>
         <button id="settingsOfflineSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Offline</strong><span id="settingsOfflineStatus">Offline: checking…</span></button>
-        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v362 · licenses</span></button>
+        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v363 · licenses</span></button>
         <button id="howtoBtn" class="settings-seed-pill settings-guide-seed" type="button"
           data-guide-context="settings" aria-haspopup="dialog"
           aria-expanded="false" aria-controls="seedPopup"
@@ -305,7 +305,7 @@ What happened, or what I wish for:</textarea>
       </div>
       <div id="settingsSourcesBody" class="settings-popup-body hidden">
         <p class="study-popup-intro">Where every word and source comes from.</p>
-        <p class="aa-version">Radar for Truth — v362</p>
+        <p class="aa-version">Radar for Truth — v363</p>
         <div class="study-popup-choices">
           <button id="bsbCountsChoice" class="study-popup-choice"
             type="button" aria-haspopup="dialog"
@@ -1328,18 +1328,19 @@ What happened, or what I wish for:</textarea>
       <div class="journal-head-row">
         <h2>Journal</h2>
         <p id="journalTodayLabel" class="journal-today-label"></p>
+        <div class="journal-overflow">
+          <button id="journalOverflowBtn" class="btn secondary-action journal-overflow-btn" type="button"
+            aria-haspopup="menu" aria-expanded="false"
+            aria-controls="journalOverflowMenu"
+            aria-label="Journal export and more">•••</button>
+          <div id="journalOverflowMenu" class="journal-overflow-menu hidden" role="menu"
+            aria-label="Journal export">
+            <button id="journalExportMd" class="btn secondary-action" type="button" role="menuitem">Export journal (.md)</button>
+            <button id="journalShareMd" class="btn secondary-action hidden" type="button" role="menuitem">Share journal</button>
+            <button id="journalExportBackup" class="btn secondary-action" type="button" role="menuitem">Export backup (.json)</button>
+          </div>
+        </div>
       </div>
-        <details class="honesty-fold about-view-fold">
-          <summary>ⓘ About this view</summary>
-          <p class="note"><strong>Yours:</strong> notes and
-            check-ins save on this device only. Radar has no
-            lock or PIN — the privacy line above says more.</p>
-          <p class="note"><strong>Scripture:</strong> @verse and
-            + Current Verse tag the exact passage; your words
-            stay yours, never blended into the text.</p>
-          <p class="note"><strong>Grace:</strong> one honest line
-            is a complete entry. No streaks, nothing owed.</p>
-        </details>
       <div class="journal-privacy-row">
         <p class="note journal-privacy-line">Saved on this device
           · no lock or PIN · <span id="journalLastBackup">Never
@@ -1364,7 +1365,6 @@ What happened, or what I wish for:</textarea>
            Save dock sticks in keyboard range;
            Journal Guide pill stands in flow at
            the end, never covering Save. -->
-      <p class="journal-step-label">1 · Choose</p>
       <div class="journal-mode-pills" role="group" aria-label="Writing mode: note or check-in">
         <button id="journalModeNote" class="btn segment selected" type="button"
           aria-pressed="true">✓ Note</button>
@@ -1375,7 +1375,8 @@ What happened, or what I wish for:</textarea>
         <div id="checkinPins" class="checkin-pins hidden"></div>
         <ol id="checkinLines" class="checkin-lines"></ol>
       </div>
-      <p class="journal-step-label">2 · Write</p>
+      <details class="journal-prompt-fold">
+        <summary>Prompt &amp; starters</summary>
       <div id="journalPrompt" class="journal-prompt hidden">
         <span id="journalPromptText"></span>
         <button id="journalPromptDismiss" class="whisper-dismiss" type="button"
@@ -1391,8 +1392,8 @@ What happened, or what I wish for:</textarea>
         <p id="journalRef" class="note journal-ref-note hidden"></p>
       </div>
       <div id="journalStarters" class="sentence-starters"></div>
-      <textarea id="journalText" rows="4" placeholder="What did you notice? What will you dig into? Saved on this device only."></textarea>
-      <p class="journal-step-label">3 · Add</p>
+      </details>
+      <textarea id="journalText" rows="3" placeholder="Write a note…"></textarea>
       <div class="journal-add-row">
         <button id="journalRefInsert" class="btn secondary-action ref-insert-btn" type="button"
           aria-label="Insert reference to where you are reading">@verse</button>
@@ -1403,7 +1404,6 @@ What happened, or what I wish for:</textarea>
       </div>
       <p id="journalVoiceStatus" class="note journal-voice-status" role="status"></p>
       <div class="journal-save-dock">
-        <p class="journal-step-label journal-save-label">4 · Save</p>
         <button id="journalSave" class="btn primary note-save-btn" type="button"
           aria-label="Save">Save</button>
         <p id="journalStatus" class="note journal-save-status" role="status"></p>
@@ -1411,7 +1411,7 @@ What happened, or what I wish for:</textarea>
       <button id="checkinReturnLink" class="btn help-link hidden"
         type="button">← Return to Follow the Doctrine</button>
     </div>
-    <p class="journal-step-label journal-past-label">Past entries</p>
+    <p class="journal-past-label">Past entries</p>
     <div class="journal-filter">
       <label class="sr-only" for="journalFilter">Filter past entries</label>
       <div class="journal-filter-row">
@@ -1427,6 +1427,17 @@ What happened, or what I wish for:</textarea>
     </div>
     <div id="journalRecall" class="journal-recall hidden"></div>
     <div id="journalList"></div>
+        <details class="honesty-fold about-view-fold">
+          <summary>ⓘ About this view</summary>
+          <p class="note"><strong>Yours:</strong> notes and
+            check-ins save on this device only. Radar has no
+            lock or PIN — the privacy line above says more.</p>
+          <p class="note"><strong>Scripture:</strong> @verse and
+            + Current Verse tag the exact passage; your words
+            stay yours, never blended into the text.</p>
+          <p class="note"><strong>Grace:</strong> one honest line
+            is a complete entry. No streaks, nothing owed.</p>
+        </details>
   </section>
 
   <section id="view-howto" class="view hidden" hidden aria-hidden="true" inert>

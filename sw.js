@@ -1,3 +1,4 @@
+/* v363 journal minimal: quick note, clean list, one export overflow. */
 /* v362 settings compact: four controls surface, Easy in Advanced, microcopy cut. */
 /* v358 primary action: one filled next step per screen, rest quieter or overflow. */
 /* v357 untraced quiet: dotted mark taught once, consistent empty state. */
@@ -792,7 +793,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v362";
+const CACHE = "radar-reference-completion-v363";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest

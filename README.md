@@ -6502,3 +6502,28 @@ via OpenBible.info are CC BY 4.0. Full list in
       untouched.
     Download All unchanged, 217 files, about
     92 MB. Cache v362.
+
+225dw. Journal minimal v363
+    (Dec 26, 2026; Joshua 8:08 PM).
+    Points:
+    - Quick note and the clean
+      saved list lead; the saved
+      content is the focus.
+    - Step labels cut; prompt
+      and starters wait behind
+      one quiet fold; About this
+      view stands below the
+      entries.
+    - One overflow carries
+      Export journal, Share,
+      and Export backup; the
+      Settings Backup roads
+      stand unchanged.
+    - Saved-study wording in
+      entries; plain empty
+      state and placeholders.
+      Privacy line, Save dock,
+      and filters stand. BSB
+      untouched.
+    Download All unchanged, 217 files, about
+    92 MB. Cache v363.

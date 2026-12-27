@@ -1,3 +1,4 @@
+/* Journal minimal v363 (Joshua Dec 26, 2026 8:08 PM): Journal leads with the quick note and the clean saved list — step labels cut, prompt and starters behind one quiet fold, About this view demoted below the entries, one \u2022\u2022\u2022 overflow carries Export journal / Share / Export backup, saved-study wording replaces path language in entries, empty state and placeholders plain. Privacy line, Save dock, filters, and every road stand. BSB untouched. Cache v363. */
 /* Settings compact v362 (Joshua Dec 26 2026 8:06 PM): Settings keeps four compact controls on the surface \u2014 text size, theme, reading style, deep dive mode \u2014 grouped with no supporting microcopy under the options (the dive-mode note stands only for a link visit, naming that the saved mode is unchanged). Easy reading demotes into collapsed Advanced beside the Word Panel classroom and quick switches, because text size alone does not cover its bigger targets, spacing, contrast, header, and print; Guide shortcuts open Advanced first. Summary rows stand as compact two-column tiles. BSB untouched. Cache v362. */
 /* Guide orientation v361 (Joshua Dec 26, 2026 8:05 PM): mission + principles lead the Guide; Word Walks, Trail, Settings, jump chips, and all topics stand one level deeper behind quiet folds; search stays. BSB untouched. Cache v361. */
 /* Cut/demote v360 (Joshua Dec 26, 2026 8:03 PM): repeated Radar labels shrink to tiny \u25d0 tags (said once in Guide/first dive, full wording in Guide/Sources/copied text, Kid retelling unchanged), section explanatory paragraphs demote smaller and muted, ? lesson marks sit fainter until hover/focus and rest in Reference, the Guided context line reads Context and waits behind More ways to dig, and the Reference stepper drops its sublabels and path ? so one quiet row stands. BSB untouched. Cache v360. */
@@ -14525,8 +14526,8 @@ function paintJournalRecall(allEntries) {
     }
   } else if (Array.isArray(entry.trails) &&
       entry.trails.length) {
-    snippet = "Saved path: " +
-      (entry.trails[0].name || "Saved trail");
+    snippet = "Saved study: " +
+      (entry.trails[0].name || "Saved study");
   }
   const btn = document.createElement("button");
   btn.type = "button";
@@ -27666,9 +27667,7 @@ function renderJournal() {
   els.journalRef.textContent = "Reading: " + BOOKMETA[bookIdx].name + " " + chapter +
     " (entries note the chapter). Tap @verse, or type @ or a reference like Rom 8:4 — saving turns it into a tappable verse link.";
   if (journalMode === "note" && els.journalText) {
-    els.journalText.placeholder = "At " + readingPlaceRef() +
-      ", I notice… (type @ for the reference). " +
-      "Saved on this device only.";
+    els.journalText.placeholder = "Write a note\u2026";
   }
   const state = journalState();
   const allEntries = state.entries;
@@ -27761,10 +27760,7 @@ function renderJournal() {
   }
   if (!allEntries.length) {
     const p = document.createElement("p");
-    p.className = "note"; p.textContent = "No entries yet. " +
-      "Write above and tap Save — your first note will " +
-      "live here, on this device only. Back it up anytime in " +
-      "Settings → Backup.";
+    p.className = "note"; p.textContent = "No entries yet.";
     els.journalList.appendChild(p);
     return;
   }
@@ -27834,24 +27830,22 @@ function renderJournal() {
            kid-chosen name and its family label in any
            mode, so parent and kid find it together. */
         name.textContent = (trail.family
-          ? "Family trail: " : "Study trail: ") +
-          (trail.name || "Saved path");
+          ? "Family study: " : "Saved study: ") +
+          (trail.name || "Saved study");
         const reopen = document.createElement("button");
         reopen.type = "button";
         reopen.className = "btn trail-reopen-btn";
-        reopen.textContent = trail.family
-          ? "Open our path" : "Reopen saved path";
+        reopen.textContent = "Reopen";
         reopen.setAttribute("aria-label",
-          (trail.family ? "Open our family trail " :
-            "Reopen study trail ") + (trail.name || "") +
-          " and keep branching");
+          (trail.family ? "Open family study " :
+            "Reopen saved study ") + (trail.name || ""));
         reopen.addEventListener("click", () => reopenTrail(trail));
         const rename = document.createElement("button");
         rename.type = "button";
         rename.className = "btn trail-rename-btn";
         rename.textContent = "Rename";
         rename.setAttribute("aria-label",
-          "Rename study trail " + (trail.name || ""));
+          "Rename saved study " + (trail.name || ""));
         row.append(name, reopen, rename);
         const editRow = document.createElement("div");
         editRow.className = "trail-rename-row hidden";
@@ -27859,7 +27853,7 @@ function renderJournal() {
         input.type = "text";
         input.className = "trail-rename-input";
         input.value = trail.name || "";
-        input.setAttribute("aria-label", "New name for this study trail");
+        input.setAttribute("aria-label", "New name for this saved study");
         const saveName = document.createElement("button");
         saveName.type = "button";
         saveName.className = "btn trail-rename-save";
@@ -27888,7 +27882,7 @@ function renderJournal() {
       body.appendChild(trailsWrap);
     }
     const del = document.createElement("button");
-    del.type = "button"; del.className = "btn"; del.textContent = "Delete entry for good";
+    del.type = "button"; del.className = "btn secondary-action journal-delete-btn"; del.textContent = "Delete entry";
     let delArmed = false;
     del.addEventListener("click", () => {
       /* v296: two-tap arm, same grammar as the damaged
@@ -28048,12 +28042,8 @@ function setJournalMode(mode) {
   /* Minimal polish v40: the explanation paragraphs are
      gone; the placeholder carries the guidance, both modes. */
   els.journalText.placeholder = checkin
-    ? "Where did the teaching meet your day — which line held you, " +
-      "what you noticed? Grace, no streaks. Saves under Daily " +
-      "check-in in today's entry."
-    : "At " + readingPlaceRef() +
-      ", I notice… (type @ for the reference). " +
-      "Saved on this device only.";
+    ? "Write today\u2019s check-in\u2026"
+    : "Write a note\u2026";
   if (els.journalSave) {
     els.journalSave.textContent = "Save";
     els.journalSave.classList.remove(
@@ -28119,7 +28109,7 @@ $("journalSave").addEventListener("click", () => {
     journalDrafts.checkin = "";
     persistJournalDrafts();
     askPersistentStorage();
-    els.journalStatus.textContent = "Saved in today's journal entry, under Daily check-in. Grace with setbacks — the journey always continues." + chipped + evictionSaveNote();
+    els.journalStatus.textContent = "Saved under Daily check-in." + chipped + evictionSaveNote();
     flashSaveConfirmation(els.journalSave, "Save");
     renderJournal();
     /* Zero dead ends v63: came from Doctrine, saved the
@@ -30915,6 +30905,71 @@ function setupBackup() {
     });
   }
 
+
+  /* Journal minimal v363: one overflow carries every
+     export/share road from Journal itself; the Settings
+     Backup roads stand unchanged. */
+  const journalOverflowBtn = $("journalOverflowBtn");
+  const journalOverflowMenu = $("journalOverflowMenu");
+  const closeJournalOverflow = () => {
+    if (journalOverflowMenu) journalOverflowMenu.classList.add("hidden");
+    if (journalOverflowBtn) {
+      journalOverflowBtn.setAttribute("aria-expanded", "false");
+    }
+  };
+  if (journalOverflowBtn && journalOverflowMenu) {
+    journalOverflowBtn.addEventListener("click", () => {
+      const open = journalOverflowMenu.classList.toggle("hidden") === false;
+      journalOverflowBtn.setAttribute("aria-expanded",
+        open ? "true" : "false");
+      if (open) {
+        const first = journalOverflowMenu.querySelector("button:not(.hidden)");
+        if (first) first.focus({ preventScroll: true });
+      }
+    });
+    journalOverflowMenu.addEventListener("keydown", e => {
+      if (e.key === "Escape") {
+        closeJournalOverflow();
+        journalOverflowBtn.focus({ preventScroll: true });
+      }
+    });
+    document.addEventListener("click", e => {
+      if (!journalOverflowMenu.classList.contains("hidden") &&
+          !e.target.closest(".journal-overflow")) {
+        closeJournalOverflow();
+      }
+    });
+  }
+  const journalMenuExport = $("journalExportMd");
+  if (journalMenuExport) {
+    journalMenuExport.addEventListener("click", () => {
+      closeJournalOverflow();
+      $("exportJournalBtn").click();
+      if (els.journalStatus) {
+        els.journalStatus.textContent =
+          "Journal export started \u2014 check your Downloads.";
+      }
+    });
+  }
+  const journalMenuShare = $("journalShareMd");
+  if (journalMenuShare && canShareFiles()) {
+    journalMenuShare.classList.remove("hidden");
+    journalMenuShare.addEventListener("click", () => {
+      closeJournalOverflow();
+      $("shareJournalBtn").click();
+    });
+  }
+  const journalMenuBackup = $("journalExportBackup");
+  if (journalMenuBackup) {
+    journalMenuBackup.addEventListener("click", () => {
+      closeJournalOverflow();
+      $("exportBackupBtn").click();
+      if (els.journalStatus) {
+        els.journalStatus.textContent =
+          "Backup export started \u2014 check your Downloads.";
+      }
+    });
+  }
   const fileInput = $("importBackupFile");
   const confirmBox = $("importConfirm");
   $("importBackupBtn").addEventListener("click", () => fileInput.click());
@@ -31093,7 +31148,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v362";
+const OFFLINE_CACHE = "radar-reference-completion-v363";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

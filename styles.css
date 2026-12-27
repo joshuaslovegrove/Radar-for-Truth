@@ -6356,3 +6356,26 @@ html[data-easy="on"] .settings-summary-rows .settings-seed-pill{min-height:64px}
   .settings-choice-row{flex-direction:column;align-items:stretch;padding:2px}
   .settings-summary-rows{grid-template-columns:1fr}
 }
+
+/* Journal minimal v363: quick note + clean list first,
+   one overflow for export, chrome demoted. */
+.journal-head-row{align-items:center}
+.journal-head-row .journal-today-label{flex:1 1 auto;color:var(--muted)}
+.journal-overflow{position:relative;margin-left:auto}
+.journal-overflow-btn{min-width:52px;min-height:48px;border-radius:999px;font-weight:bold}
+.journal-overflow-menu{position:absolute;right:0;top:calc(100% + 8px);z-index:40;
+  display:flex;flex-direction:column;gap:8px;min-width:240px;padding:10px;
+  background:var(--surface);border:1px solid var(--border);border-radius:18px;
+  box-shadow:0 12px 32px rgba(0,0,0,.28)}
+.journal-overflow-menu .btn{min-height:48px;border-radius:999px;text-align:left;padding-inline:18px}
+.journal-prompt-fold{margin:8px 0 2px}
+.journal-prompt-fold > summary{min-height:48px;display:flex;align-items:center;
+  cursor:pointer;color:var(--muted);font-weight:bold;padding:4px 2px}
+.journal-canvas textarea{min-height:96px}
+.journal-past-label{font-weight:bold;color:var(--muted);margin:20px 4px 4px;letter-spacing:.02em}
+.journal-delete-btn{min-height:48px;margin-top:8px}
+#view-journal .about-view-fold{margin:18px 4px 6px}
+html[data-easy="on"] .journal-overflow-btn{min-height:60px}
+html[data-easy="on"] .journal-overflow-menu .btn{min-height:60px}
+html[data-easy="on"] .journal-prompt-fold > summary{min-height:60px}
+@media print{.journal-overflow,.journal-prompt-fold{display:none !important}}
