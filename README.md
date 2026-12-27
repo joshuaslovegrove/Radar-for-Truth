@@ -7166,6 +7166,30 @@ via OpenBible.info are CC BY 4.0. Full list in
     Download All unchanged, 217 files, about
     92 MB. Cache v383.
 
+225er. Durable recovery v384
+    - A refused save (full or
+      blocked storage) now also
+      lands in a separate
+      IndexedDB recovery store.
+      Reload or accidental tab
+      close no longer erases the
+      unsaved journal or saved
+      words; on the next visit
+      Radar puts them back, or
+      keeps them pending for
+      Export if storage still
+      refuses.
+    - Honest limit named in the
+      notice: clearing site data
+      or private browsing can
+      still erase recovery
+      storage. An exported .json
+      is the only guaranteed
+      copy.
+    BSB untouched.
+    Download All unchanged, 217 files, about
+    92 MB. Cache v384.
+
 ## Design hierarchy (for builders)
 
 Moved out of the reader Guide in v377; readers

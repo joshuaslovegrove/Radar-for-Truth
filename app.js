@@ -1,4 +1,5 @@
 /* Copilot audit v383 (Joshua Dec 26 2026 9:54 PM): Listen trust contract named plainly — editorial headings are announced as headings aloud, hard names carry spoken-only pronunciation aids, and copy no longer claims Listen is the exact same words as the printed BSB. Settings, picker, and seed popups push their own history entry, so device Back closes the surface on a fresh visit instead of leaving the app; manual close marks the entry closed so the next Back truly leaves. First-chapter coach Listen removed (one Listen beside the chapter title). Kid meaning label names Radar's plain words. Trail prefetch link removed, so no unclicked request stands outside the privacy copy. Tokenizer reads curly apostrophes like the reader; dead TOKEN_RE removed. BSB untouched. Cache v383. */
+/* Durable recovery v384 (Copilot, Joshua Dec 26 2026 10:02 PM): refused writes also land in a separate IndexedDB recovery store and are put back on the next visit, so reload or tab close does not erase unsaved journal or saved words. Notice names the limit plainly: clearing site data can still erase recovery; exported .json is the only guaranteed copy. BSB untouched. Cache v384. */
 /* Guide below answers v382 (Meta fresh audit, Joshua Dec 26 2026 9:27 PM): Word Walks, Adventure Bible Trail, and Open Settings move below Find an answer in Guide, so a reader who came for help is helped before a road out of Radar. Static shell carries Matthew 6 heading and exact BSB 6:33 in the verses box, replaced on boot, so crawlers and no-JS loads meet Scripture before Guide. Short claims already qualified in meta/manifest/README; repo description is a GitHub Settings field outside the repo. BSB untouched. Cache v382. */
 /* Quiet Listen v381 (Meta audit, Joshua Dec 26 2026 9:16 PM): the chapter-title Listen stands quiet outline at rest, same weight as Prev and Next — reading is the primary, listening is another way to do the same thing. Gold fill appears only while audio is actually playing (aria-pressed true), naming a live state; paused, done, and idle rest quiet. Label and position unchanged; finished/note bar unchanged. BSB untouched. Cache v381. */
 /* One Listen v380 (Joshua Dec 26 2026 9:09 PM screenshot): Listen removed from between Prev and Next — the chapter row is Prev · Next only, and the one Listen pill stands beside the chapter title, beside the title (quiet at rest since v381). The finished/note bar stands under the heading only when listening finished or a note needs saying; idle and playing it rests. BSB untouched. Cache v380. */
@@ -3338,13 +3339,85 @@ function ensureWordIndex() {
    Export (.json) carries the unsaved words,
    and a calm non-blocking notice stands. */
 const pendingFailedWrites = {};
+/* Durable recovery v384 (Copilot, Joshua Dec 26
+   2026 10:02 PM): a refused write also lands in
+   a separate IndexedDB recovery store, so a
+   reload or accidental tab close does not erase
+   the unsaved copy. On the next visit Radar
+   tries to put it back into normal storage; if
+   storage still refuses, the words stay pending
+   and ride Export. Honest limit, named in the
+   notice: clearing site data or private
+   browsing can still erase recovery storage —
+   an exported .json is the only guaranteed
+   copy. A later successful save of the same
+   key clears its recovery copy, so recovery
+   never overwrites newer words. */
+let recoveryDurable = null; /* null trying, true kept, false refused */
+const recoveryKeysKnown = new Set();
+const savedThisVisit = new Set();
+let recoveryDbPromise = null;
+function openRecoveryDb() {
+  if (recoveryDbPromise) return recoveryDbPromise;
+  recoveryDbPromise = new Promise(resolve => {
+    try {
+      if (!window.indexedDB) { resolve(null); return; }
+      const req = indexedDB.open("radar-recovery", 1);
+      req.onupgradeneeded = () => {
+        req.result.createObjectStore("writes",
+          { keyPath: "key" });
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => resolve(null);
+      req.onblocked = () => resolve(null);
+    } catch (e) { resolve(null); }
+  });
+  return recoveryDbPromise;
+}
+function recoveryTx(mode, run) {
+  return openRecoveryDb().then(db => {
+    if (!db) return false;
+    return new Promise(resolve => {
+      try {
+        const tx = db.transaction("writes", mode);
+        const req = run(tx.objectStore("writes"));
+        tx.oncomplete = () =>
+          resolve(req ? req.result : true);
+        tx.onerror = () => resolve(false);
+        tx.onabort = () => resolve(false);
+      } catch (e) { resolve(false); }
+    });
+  }).catch(() => false);
+}
+function recoveryPut(key, value) {
+  recoveryKeysKnown.add(key);
+  return recoveryTx("readwrite", store =>
+    store.put({ key, value, at: Date.now() }))
+    .then(ok => {
+      recoveryDurable = ok !== false;
+      if (typeof showStorageFailure === "function" &&
+          Object.keys(pendingFailedWrites).length) {
+        showStorageFailure(true);
+      }
+      return recoveryDurable;
+    });
+}
+function recoveryDelete(key) {
+  if (!recoveryKeysKnown.has(key)) return Promise.resolve(false);
+  recoveryKeysKnown.delete(key);
+  return recoveryTx("readwrite", store =>
+    store.delete(key));
+}
 function safeLocalSet(key, value, quiet) {
   try {
     localStorage.setItem(key, value);
+    savedThisVisit.add(key);
     delete pendingFailedWrites[key];
+    recoveryDelete(key);
     return true;
   } catch (e) {
     pendingFailedWrites[key] = value;
+    recoveryPut(key, value);
     if (!quiet && typeof showStorageFailure === "function") {
       showStorageFailure();
     }
@@ -3352,8 +3425,55 @@ function safeLocalSet(key, value, quiet) {
   }
 }
 function safeLocalRemove(key) {
+  delete pendingFailedWrites[key];
+  recoveryDelete(key);
   try { localStorage.removeItem(key); return true; }
   catch (e) { return false; }
+}
+function restoreRecoveryWrites() {
+  return recoveryTx("readonly", store => store.getAll())
+    .then(rows => {
+      if (!Array.isArray(rows) || !rows.length) return;
+      let restored = 0;
+      rows.forEach(row => {
+        if (!row || typeof row.key !== "string" ||
+            typeof row.value !== "string") return;
+        recoveryKeysKnown.add(row.key);
+        if (savedThisVisit.has(row.key)) {
+          recoveryDelete(row.key);
+          return; /* newer save this visit wins */
+        }
+        if (pendingFailedWrites[row.key] != null &&
+            pendingFailedWrites[row.key] !== row.value) {
+          return; /* newer unsaved words this visit win */
+        }
+        try {
+          if (localStorage.getItem(row.key) !== row.value) {
+            localStorage.setItem(row.key, row.value);
+          }
+          delete pendingFailedWrites[row.key];
+          recoveryDelete(row.key);
+          restored++;
+        } catch (e) {
+          pendingFailedWrites[row.key] = row.value;
+          recoveryDurable = true;
+        }
+      });
+      if (Object.keys(pendingFailedWrites).length) {
+        if (typeof showStorageFailure === "function") {
+          showStorageFailure();
+        }
+      } else if (restored &&
+          typeof showRecoveryRestored === "function") {
+        showRecoveryRestored();
+        if (typeof renderJournal === "function") {
+          try { renderJournal(); } catch (e) {}
+        }
+        if (typeof paintLastBackup === "function") {
+          try { paintLastBackup(); } catch (e) {}
+        }
+      }
+    }).catch(() => {});
 }
 
 /* Quiet reliability v86: count real activity since the
@@ -3822,15 +3942,49 @@ function foundationsGrowth(oldV, newV) {
    success. Draft words stay in their box. */
 let storageFailureDismissed = false;
 function storageFailText() {
-  return "Could not save on this device — it " +
+  const recovery = recoveryDurable === true
+    ? "A recovery copy is kept in this browser " +
+      "and will be put back on your next visit, " +
+      "even after a reload \u2014 but clearing " +
+      "site data can still erase it. "
+    : recoveryDurable === false
+    ? "This browser would not keep a recovery " +
+      "copy either, so recovery cannot be " +
+      "guaranteed \u2014 export before you leave " +
+      "this page. "
+    : "Radar is keeping a recovery copy in this " +
+      "browser where it can. ";
+  return "Could not save on this device \u2014 it " +
     "refused to keep the words (it may be full or blocked). " +
-    "Your words stay in the box; nothing was marked " +
-    "saved. Tap Export (.json) below to keep a " +
-    "copy that carries these words, or free " +
-    "some space, then tap Save again.";
+    recovery +
+    "Nothing was marked saved. Tap Export (.json) " +
+    "below to keep the one guaranteed copy that " +
+    "carries these words, or free some space, " +
+    "then tap Save again.";
 }
-function showStorageFailure() {
-  if (storageFailureDismissed) return;
+function showRecoveryRestored() {
+  try {
+    let box = document.getElementById("storageFailure");
+    if (!box) {
+      showStorageFailure();
+      box = document.getElementById("storageFailure");
+      if (!box) return;
+    }
+    const text = box.querySelector(".storage-failure-text");
+    if (text) {
+      text.textContent = "Recovered: words this " +
+        "device refused to save last time are " +
+        "back in place now. Export a backup " +
+        "(Settings \u2192 Backup) to keep a copy " +
+        "outside this browser.";
+    }
+    const exp = box.querySelector(".storage-failure-export");
+    if (exp) exp.classList.add("hidden");
+    box.classList.remove("hidden");
+  } catch (e) { /* notice is best-effort */ }
+}
+function showStorageFailure(refresh) {
+  if (storageFailureDismissed && !refresh) return;
   try {
     let box = document.getElementById("storageFailure");
     if (!box) {
@@ -3839,6 +3993,7 @@ function showStorageFailure() {
       box.className = "storage-failure";
       box.setAttribute("role", "alert");
       const text = document.createElement("span");
+      text.className = "storage-failure-text";
       text.textContent = storageFailText();
       const exp = document.createElement("button");
       exp.type = "button";
@@ -3862,7 +4017,13 @@ function showStorageFailure() {
       box.append(text, exp, btn);
       document.body.appendChild(box);
     }
-    box.classList.remove("hidden");
+    const textEl = box.querySelector(".storage-failure-text");
+    if (textEl) textEl.textContent = storageFailText();
+    const expEl = box.querySelector(".storage-failure-export");
+    if (expEl) expEl.classList.remove("hidden");
+    if (!storageFailureDismissed) {
+      box.classList.remove("hidden");
+    }
   } catch (e) { /* banner is best-effort */ }
 }
 const store = {
@@ -31261,7 +31422,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v383";
+const OFFLINE_CACHE = "radar-reference-completion-v384";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
@@ -33071,6 +33232,7 @@ document.addEventListener("keydown", e => {
 setupDeepLinkHint();
 const bootStrongs = applyDeepLinkBoot();
 setupBackup();
+restoreRecoveryWrites();
 setupListenVoice();
 setupContinuity();
 setupCopyFilter();
