@@ -37,7 +37,8 @@
    identity case, 12:54 AM; v417 snapshot
    content integrity case, 12:58 AM; v418
    consistent snapshot capture case,
-   Dec 27 1:10 AM).
+   Dec 27 1:10 AM; v419 save/import race
+   recheck case, Dec 27 1:39 AM).
    Extracts compareWriteStamps and recoveryDecision
    from app.js itself, then simulates two tabs
    sharing one localStorage, one write-stamp map,
@@ -353,7 +354,9 @@ const KEY = "radar.journal";
     extract("readImportWindowReclaim") + "\n" +
     extract("importWindowReclaimedAt") + "\n" +
     extract("reclaimAbandonedImportClaims") + "\n" +
-    extract("importWindowActiveElsewhere") + "\n" +
+    extract("importWindowActiveElsewhere") +
+    "\n" + extract("importWindowSignaturesElsewhere") +
+    "\n" + extract("importWindowChangedSince") + "\n" +
     extract("activeImportWindowStanding") + "\n" +
     extract("showImportWaitNotice") + "\n" +
     extract("hideImportWaitNotice") + "\n" +
@@ -508,7 +511,9 @@ const KEY = "radar.journal";
     extract("readImportWindowReclaim") + "\n" +
     extract("importWindowReclaimedAt") + "\n" +
     extract("reclaimAbandonedImportClaims") + "\n" +
-    extract("importWindowActiveElsewhere") + "\n" +
+    extract("importWindowActiveElsewhere") +
+    "\n" + extract("importWindowSignaturesElsewhere") +
+    "\n" + extract("importWindowChangedSince") + "\n" +
     extract("showImportWaitNotice") + "\n" +
     extract("hideImportWaitNotice") + "\n" +
     extract("scheduleDeferredImportFlush") + "\n" +
@@ -832,7 +837,9 @@ const KEY = "radar.journal";
     extract("readImportWindowReclaim") + "\n" +
     extract("importWindowReclaimedAt") + "\n" +
     extract("reclaimAbandonedImportClaims") + "\n" +
-    extract("importWindowActiveElsewhere") + "\n" +
+    extract("importWindowActiveElsewhere") +
+    "\n" + extract("importWindowSignaturesElsewhere") +
+    "\n" + extract("importWindowChangedSince") + "\n" +
     extract("showImportWaitNotice") + "\n" +
     extract("hideImportWaitNotice") + "\n" +
     extract("scheduleDeferredImportFlush") + "\n" +
@@ -995,7 +1002,9 @@ const KEY = "radar.journal";
     extract("readImportWindowReclaim") + "\n" +
     extract("importWindowReclaimedAt") + "\n" +
     extract("reclaimAbandonedImportClaims") + "\n" +
-    extract("importWindowActiveElsewhere") + "\n" +
+    extract("importWindowActiveElsewhere") +
+    "\n" + extract("importWindowSignaturesElsewhere") +
+    "\n" + extract("importWindowChangedSince") + "\n" +
     extract("showImportWaitNotice") + "\n" +
     extract("hideImportWaitNotice") + "\n" +
     extract("scheduleDeferredImportFlush") + "\n" +
@@ -1642,7 +1651,9 @@ expect("newer presence save stands",
     extract("readImportWindowReclaim") + "\n" +
     extract("importWindowReclaimedAt") + "\n" +
     extract("reclaimAbandonedImportClaims") + "\n" +
-    extract("importWindowActiveElsewhere") + "\n" +
+    extract("importWindowActiveElsewhere") +
+    "\n" + extract("importWindowSignaturesElsewhere") +
+    "\n" + extract("importWindowChangedSince") + "\n" +
     extract("activeImportWindowStanding") + "\n" +
     extract("showImportWaitNotice") + "\n" +
     extract("hideImportWaitNotice") + "\n" +
@@ -4973,6 +4984,140 @@ expect("newer presence save stands",
       "old words|old seeds");
     expect("stable capture import landed",
       shared.ls[KEY], "imported words");
+  }
+
+
+  /* Save/import race recheck v419: a save
+     suspended between its import-window check
+     and its write, while an import starts and
+     ends in another tab, must not report landed
+     and then be overwritten by that import. The
+     window record appears during the save's
+     stamp read, after the check judged no
+     import standing. */
+  const seedWindowDuringSave = (shared, ended) => {
+    let seeded = false;
+    shared.onGetItem = k => {
+      if (!seeded &&
+          k.indexOf("radar-write-stamp:") === 0) {
+        seeded = true;
+        const now = Date.now();
+        shared.ls["radar-import-window:tabB"] =
+          JSON.stringify({
+            id: "tabB:" + now + ":race",
+            tab: "tabB", startedAt: now,
+            heartbeatAt: now, phase: "running",
+            snapshotProtocol: 1,
+            snapshotPersisted: false,
+            snapshotDigest: null,
+            completedAt: ended ? now : null,
+            build: 419,
+            endedAt: ended ? now : null });
+      }
+    };
+  };
+  {
+    /* Import started and ended during the save:
+       save converts to deferred, the import's
+       overwrite stands briefly, then the save
+       replays whole after it. */
+    const shared = freshShared();
+    const locks = makeLockManager();
+    const tabA = makeTabEnv("tabA", shared,
+      { locks }, 0);
+    seedWindowDuringSave(shared, true);
+    const saved = tabA.safeLocalSet(KEY,
+      "B concurrent words");
+    shared.onGetItem = null;
+    expect("raced save does not report landed",
+      saved, false);
+    expect("raced save pending words kept",
+      tabA.pendingFailedWrites[KEY],
+      "B concurrent words");
+    shared.ls[KEY] = "imported words";
+    await sleep(400);
+    expect("raced save replays after import",
+      shared.ls[KEY], "B concurrent words");
+  }
+  {
+    /* Import still running at the recheck: the
+       save waits, then lands once the window
+       ends. */
+    const shared = freshShared();
+    const locks = makeLockManager();
+    const tabA = makeTabEnv("tabA", shared,
+      { locks }, 0);
+    /* The importing tab holds the lock while it
+       runs, so crash recovery queues behind it
+       instead of clearing its window. */
+    let releaseImport = null;
+    const importHeld = locks.request(
+      "radar-recovery-export",
+      { mode: "exclusive" },
+      () => new Promise(resolve => {
+        releaseImport = resolve;
+      }));
+    await sleep(10);
+    seedWindowDuringSave(shared, false);
+    const saved = tabA.safeLocalSet(KEY,
+      "waiting words");
+    shared.onGetItem = null;
+    expect("raced save waits for running import",
+      saved, false);
+    shared.ls[KEY] = "imported words";
+    await sleep(400);
+    expect("raced save still waiting while running",
+      shared.ls[KEY], "imported words");
+    const win = JSON.parse(shared.ls[
+      "radar-import-window:tabB"]);
+    win.completedAt = Date.now();
+    win.endedAt = Date.now();
+    shared.ls["radar-import-window:tabB"] =
+      JSON.stringify(win);
+    releaseImport();
+    await importHeld;
+    await sleep(600);
+    expect("raced save lands after window ends",
+      shared.ls[KEY], "waiting words");
+  }
+  {
+    /* Removal race: same suspension, import
+       restores the key, removal replays after. */
+    const shared = freshShared();
+    const locks = makeLockManager();
+    const tabA = makeTabEnv("tabA", shared,
+      { locks }, 0);
+    seedWindowDuringSave(shared, true);
+    const removed = tabA.safeLocalRemove(KEY);
+    shared.onGetItem = null;
+    expect("raced removal does not report landed",
+      removed, false);
+    shared.ls[KEY] = "imported words";
+    await sleep(400);
+    expect("raced removal replays after import",
+      KEY in shared.ls, false);
+  }
+  {
+    /* Control: an ended window already standing
+       before the save was already judged, so
+       the save lands immediately. */
+    const shared = freshShared();
+    const now = Date.now();
+    shared.ls["radar-import-window:tabB"] =
+      JSON.stringify({
+        id: "tabB:" + now + ":done", tab: "tabB",
+        startedAt: now, heartbeatAt: now,
+        phase: "running", snapshotProtocol: 1,
+        snapshotPersisted: false,
+        snapshotDigest: null, completedAt: now,
+        build: 419, endedAt: now });
+    const locks = makeLockManager();
+    const tabA = makeTabEnv("tabA", shared,
+      { locks }, 0);
+    expect("save beside ended window lands now",
+      tabA.safeLocalSet(KEY, "plain words"), true);
+    expect("save beside ended window value stands",
+      shared.ls[KEY], "plain words");
   }
 
   /* Control: no import running, save lands now. */

@@ -9185,6 +9185,89 @@ via OpenBible.info are CC BY 4.0. Full list in
     Download All unchanged, 217 files, about
     92 MB. Cache v418.
 
+225ga. Save/import race recheck v419
+    - Fact-check first: the
+      locks proposal asked
+      for an exclusive Web
+      Lock around capture,
+      snapshot persistence,
+      and import mutation,
+      with the snapshot
+      verified before any
+      import write. That
+      already stood: the
+      import holds the
+      radar-recovery-export
+      lock (v395/v396)
+      across crash recovery,
+      consistent capture,
+      digest, snapshot
+      persistence verified by
+      read-back (v403), the
+      import mutation, and
+      rollback.
+    - The real remaining
+      gap was the ordinary-
+      save TOCTOU:
+      safeLocalSet and
+      safeLocalRemove
+      checked for an import
+      window, then wrote, so
+      a tab suspended
+      between check and
+      write could land
+      mid-import and be
+      overwritten by the
+      import, pending
+      cleared and recovery
+      deleted, or overwrite
+      the import itself.
+    - Ordinary saves are
+      synchronous and cannot
+      queue on a Web Lock,
+      so each save now
+      signatures other tabs'
+      import windows before
+      writing and rechecks
+      after: a window that
+      appeared or changed
+      lifecycle during the
+      save converts it to a
+      deferred save, pending
+      plus flagged recovery,
+      replaying after that
+      import. Ended windows
+      count, since the
+      import may have
+      finished while this
+      tab was suspended. The
+      deferred flush
+      rechecks the same way.
+    - Honest limits: a tab
+      older than v419 does
+      not recheck, so reload
+      older tabs. Clearing
+      site data can erase
+      recovery; exported
+      .json remains the only
+      guaranteed copy.
+    - Test cases: save
+      racing an import that
+      starts and ends during
+      the write replays after
+      its overwrite; save
+      racing a still-running
+      import waits, then
+      lands; removal race
+      replays; standing
+      ended window control
+      lands immediately, in
+      scripts/test-recovery-conflict.mjs
+      (721 cases).
+    BSB untouched.
+    Download All unchanged, 217 files, about
+    92 MB. Cache v419.
+
 ## Design hierarchy (for builders)
 
 Moved out of the reader Guide in v377; readers

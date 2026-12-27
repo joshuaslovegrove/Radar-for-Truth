@@ -1,3 +1,4 @@
+/* Save/import race recheck v419 (locks audit, Joshua Dec 27 2026 1:39 AM): fact-check first — the import already holds the exclusive Web Lock (radar-recovery-export, v395/v396) across crash recovery, consistent capture, digest, snapshot persistence verified by read-back (v403), the import mutation, and rollback, so wrapping it again would change nothing. The real remaining gap was the ordinary-save TOCTOU: safeLocalSet/safeLocalRemove checked for an import window, then wrote, so a tab suspended between check and write could land mid-import and be overwritten by the import (or overwrite it), with pending cleared and recovery deleted. Ordinary saves are synchronous and cannot queue on a Web Lock, so the write now rechecks for any import window that started since the check — ended or not, since the import may have finished while this tab was suspended — and converts the save into a deferred save (pending plus flagged recovery) that replays after the import. The deferred flush rechecks the same way. Honest limits: a tab older than v419 does not recheck, so reload older tabs; a save whose import window record was pruned or overwritten by a later import from the same tab before the recheck can still be missed, though a later import record also started since the check and is caught; clearing site data can erase recovery; exported .json remains the only guaranteed copy. BSB untouched. Cache v419. */
 /* Consistent snapshot capture v418 (Copilot, Joshua Dec 27 2026 1:10 AM): captureImportSnapshotData read localStorage key by key, so the v417 digest could faithfully bind a mixed object if a cross-tab write landed midway through capture. Capture now proves one consistent state before hashing: the exact radar.* key/value set is read before, captured, and read after, and the captured payload itself must match both surrounding sets key for key, so a two-key change-and-restore during capture mismatches and retries whole. If the state never stands still across bounded attempts, the import stops before hashing, persisting, or touching data, with a plain message and the backup still chosen. Honest limits: a tab older than v418 still captures unchecked, so reload older tabs; a write after the final comparison is after the snapshot point and is an ordinary later save the import window defers or rollback preserves; clearing site data can erase recovery; exported .json remains the only guaranteed copy. BSB untouched. Cache v418. */
 /* Snapshot content integrity v417 (Copilot, Joshua Dec 27 2026 12:58 AM): parseImportSnapshotRow accepted any radar.* keys with string values, so a valid-looking but incomplete or altered pre-import snapshot could pass identity and shape checks and be restored over partial import data. The exact snapshot contents are now bound by a SHA-256 digest over a canonical manifest naming the window and every sorted key and value. The digest is written to the import window before the snapshot is persisted and is carried by the snapshot payload and stored row; recovery recomputes it and any missing key, extra key, changed value, or digest mismatch is damaged, preserved untouched, never restored, never deleted, with recovery and Export failing closed. Honest limits: a pre-v417 persisted snapshot has no window-bound digest and now fails closed until dealt with; a tab older than v417 still accepts altered contents, so reload older tabs; clearing site data can erase recovery; exported .json remains the only guaranteed copy. BSB untouched. Cache v417. */
 /* Snapshot identity v416 (Copilot, Joshua Dec 27 2026 12:54 AM): persistImportSnapshot stored the window tab and startedAt, but parseImportSnapshotRow checked only the snapshot key and windowId, so a snapshot with a matching ID but mismatched tab or start time was accepted and could be restored. Each pre-import snapshot is now bound to its window full identity: payload tab and startedAt plus the stored row importSnapshot, windowId, at, and stamp must all name this exact window, or the row is damaged, preserved untouched, never restored, never deleted, and recovery and Export fail closed. Persist read-back proves the same binding before an import writes. Honest limits: a tab older than v416 still accepts a mismatched snapshot, so reload older tabs; clearing site data can erase recovery; exported .json remains the only guaranteed copy. BSB untouched. Cache v416. */
@@ -3541,7 +3542,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 418;
+const RADAR_BUILD = 419;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -5145,6 +5146,54 @@ function importWindowActiveElsewhere() {
   });
   return active;
 }
+function importWindowSignaturesElsewhere() {
+  /* Save/import race recheck v419: signature
+     every other tab's import window before a
+     save writes — id, phase, snapshot, and
+     lifecycle markers, heartbeat excluded — so
+     the recheck after the write can tell an
+     import that started, resumed, completed,
+     or ended during the save from one that was
+     already standing and already judged. */
+  const signatures = {};
+  readImportWindows().forEach(w => {
+    if (w.tab === writeTabId) return;
+    signatures[w.id] = [w.phase || "",
+      w.snapshotPersisted ? "1" : "0",
+      w.completedAt || "", w.recoveredAt || "",
+      w.endedAt || ""].join("|");
+  });
+  return signatures;
+}
+function importWindowChangedSince(known) {
+  /* An import window that appeared or changed
+     lifecycle during this save may have
+     captured, replaced, or rolled back over
+     the value just landed, even if it already
+     ended while this tab was suspended between
+     its check and its write. A malformed
+     record counts too. */
+  const malformed = malformedImportWindows();
+  if (malformed.length) {
+    return { malformedImportWindow: true,
+      id: null, tab: malformed[0].tab,
+      startedAt: Date.now(),
+      heartbeatAt: Date.now() };
+  }
+  let raced = null;
+  readImportWindows().forEach(w => {
+    if (w.tab === writeTabId) return;
+    const signature = [w.phase || "",
+      w.snapshotPersisted ? "1" : "0",
+      w.completedAt || "", w.recoveredAt || "",
+      w.endedAt || ""].join("|");
+    if (known[w.id] !== signature &&
+        (!raced || w.startedAt > raced.startedAt)) {
+      raced = w;
+    }
+  });
+  return raced;
+}
 function activeImportWindowStanding() {
   /* Import crash recovery v403: if another tab
      recovered this import from its snapshot and
@@ -5227,11 +5276,27 @@ function flushDeferredImportWrites() {
     return;
   }
   const land = () => {
+    const knownWindows =
+      importWindowSignaturesElsewhere();
     const queue = deferredImportWrites;
     deferredImportWrites = [];
     queue.forEach(op => {
-      if (op.removed) safeLocalRemoveNow(op.key);
-      else safeLocalSetNow(op.key, op.value, op.quiet);
+      const landed = op.removed
+        ? safeLocalRemoveNow(op.key)
+        : safeLocalSetNow(op.key, op.value, op.quiet);
+      /* Save/import race recheck v419: a new
+         import may have started while this flush
+         was suspended between its check and its
+         writes. Replay the op after that import
+         instead of letting it be overwritten. */
+      if (landed) {
+        const raced =
+          importWindowChangedSince(knownWindows);
+        if (raced) {
+          deferWriteDuringImport(op.key, op.value,
+            op.quiet, op.removed, raced);
+        }
+      }
     });
     if (!deferredImportWrites.length) {
       hideImportWaitNotice();
@@ -6225,11 +6290,30 @@ function safeLocalSet(key, value, quiet) {
       key.indexOf(IMPORT_WINDOW_PREFIX) !== 0 &&
       key.indexOf(IMPORT_WINDOW_RECLAIMED_PREFIX) !== 0 &&
       key.indexOf(IMPORT_RECOVERY_CLAIM_PREFIX) !== 0) {
+    const knownWindows =
+      importWindowSignaturesElsewhere();
     const window = importWindowActiveElsewhere();
     if (window) {
       return deferWriteDuringImport(key, value,
         quiet, false, window);
     }
+    const landed = safeLocalSetNow(key, value, quiet);
+    if (landed) {
+      /* Save/import race recheck v419: this tab
+         may have been suspended between the
+         window check and the write while an
+         import started, captured, and replaced
+         this key. Convert the save to a deferred
+         save that replays after that import
+         instead of reporting it landed and lost. */
+      const raced =
+        importWindowChangedSince(knownWindows);
+      if (raced) {
+        return deferWriteDuringImport(key, value,
+          quiet, false, raced);
+      }
+    }
+    return landed;
   }
   return safeLocalSetNow(key, value, quiet);
 }
@@ -6327,11 +6411,28 @@ function safeLocalRemove(key) {
       key.indexOf(IMPORT_WINDOW_PREFIX) !== 0 &&
       key.indexOf(IMPORT_WINDOW_RECLAIMED_PREFIX) !== 0 &&
       key.indexOf(IMPORT_RECOVERY_CLAIM_PREFIX) !== 0) {
+    const knownWindows =
+      importWindowSignaturesElsewhere();
     const window = importWindowActiveElsewhere();
     if (window) {
       return deferWriteDuringImport(key, "", false,
         true, window);
     }
+    const landed = safeLocalRemoveNow(key);
+    if (landed) {
+      /* Save/import race recheck v419: same
+         suspension race as safeLocalSet — an
+         import that started during the removal
+         may have restored this key, so replay
+         the removal after it. */
+      const raced =
+        importWindowChangedSince(knownWindows);
+      if (raced) {
+        return deferWriteDuringImport(key, "", false,
+          true, raced);
+      }
+    }
+    return landed;
   }
   return safeLocalRemoveNow(key);
 }
@@ -36029,7 +36130,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v418";
+const OFFLINE_CACHE = "radar-reference-completion-v419";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
