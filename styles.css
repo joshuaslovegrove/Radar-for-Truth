@@ -6737,3 +6737,100 @@ html[data-easy="on"] .settings-summary-rows{gap:var(--space-3)}
   main{padding:0}
   .view,.card{padding:0; margin-bottom:12pt}
 }
+
+/* Position & alignment v369 (Joshua, Dec 26 2026,
+   8:15 PM): where a thing sits is its priority.
+   Place and chapter title stand top/center, where
+   attention lands first. Frequent actions stand
+   in the bottom thumb zone — tabs, panel Save,
+   Journal Save dock, return/Listen/range docks.
+   One consistent left edge carries the reading
+   column across Read, Search, Study, Journal,
+   Guide, and the word panel, so the eye always
+   knows where the next line begins; center is
+   reserved for place, chapter navigation, tabs,
+   and dock primaries. Sticky and floating chrome
+   shares one bottom dock lane: when the tabs
+   slide away on a deliberate scroll, or the
+   keyboard opens, the docks step down into the
+   freed lane instead of stacking a second bar
+   over the reading area. Easy reading keeps its
+   chrome standing; print keeps its own layout. */
+/* One left reading column, every view. */
+.view,.card,.guide-chunk,.guide-mission,
+.search-result,.panel-body,.seed-popup-card,
+#studyDashboard,#view-journal{text-align:left}
+.verses{margin-inline:0;text-align:left}
+.chapter-heading-row{margin-inline:22px;text-align:left}
+html[data-easy="on"] .chapter-heading-row{margin-inline:18px}
+.search-hero,#searchResults{margin-inline:0;text-align:left}
+.quiet-read-entry{align-items:flex-start;text-align:left}
+.quiet-read-entry-btn{align-self:flex-start}
+/* Center reserved: place, chapter nav, tabs, docks. */
+.topbar .place-pill,#chapterNav,.tabs .tab,
+.panel-foot-bar,.journal-save-dock .note-save-btn{
+  text-align:center;
+}
+/* One dock lane: tabs away, docks step down. */
+body.tabs-hidden .listen-mini,
+body.tabs-hidden .backup-nudge,
+body.tabs-hidden .return-bar,
+body.tabs-hidden .range-bar,
+body.tabs-hidden .storage-failure{
+  bottom:calc(env(safe-area-inset-bottom,0px) + var(--kb-inset,0px) + 12px);
+}
+body.tabs-hidden.listen-mini-on .backup-nudge,
+body.tabs-hidden.listen-mini-on .return-bar,
+body.tabs-hidden.trail-return-on .return-bar{
+  bottom:calc(env(safe-area-inset-bottom,0px) + var(--kb-inset,0px) + 88px);
+}
+/* Range/storage lift over Listen/return, never cover. */
+.range-bar,.storage-failure{
+  bottom:calc(var(--tabbar-h) + env(safe-area-inset-bottom,0px) + var(--kb-inset,0px) + 12px);
+}
+body.listen-mini-on .range-bar,
+body.has-return .range-bar,
+body.listen-mini-on .storage-failure,
+body.has-return .storage-failure{
+  bottom:calc(var(--tabbar-h) + env(safe-area-inset-bottom,0px) + var(--kb-inset,0px) + 88px);
+}
+body.listen-mini-on.has-return .range-bar,
+body.listen-mini-on.has-return .storage-failure{
+  bottom:calc(var(--tabbar-h) + env(safe-area-inset-bottom,0px) + var(--kb-inset,0px) + 164px);
+}
+body.tabs-hidden.listen-mini-on .range-bar,
+body.tabs-hidden.has-return .range-bar,
+body.tabs-hidden.listen-mini-on .storage-failure,
+body.tabs-hidden.has-return .storage-failure{
+  bottom:calc(env(safe-area-inset-bottom,0px) + var(--kb-inset,0px) + 88px);
+}
+body.tabs-hidden.listen-mini-on.has-return .range-bar,
+body.tabs-hidden.listen-mini-on.has-return .storage-failure{
+  bottom:calc(env(safe-area-inset-bottom,0px) + var(--kb-inset,0px) + 164px);
+}
+/* Keyboard open: tabs step back, Save dock takes
+   the lane right above the keys. Easy reading
+   keeps its chrome standing. */
+html.kb-open:not([data-easy="on"]) .tabs{
+  transform:translateY(105%); pointer-events:none;
+}
+html.kb-open:not([data-easy="on"]) .journal-save-dock,
+html.kb-open:not([data-easy="on"]) .journal-save-row{
+  bottom:calc(var(--kb-inset,0px) + 10px);
+}
+html.kb-open:not([data-easy="on"]) .listen-mini,
+html.kb-open:not([data-easy="on"]) .backup-nudge,
+html.kb-open:not([data-easy="on"]) .return-bar{
+  bottom:calc(var(--kb-inset,0px) + 8px);
+}
+html.kb-open:not([data-easy="on"]).listen-mini-on .backup-nudge,
+html.kb-open:not([data-easy="on"]).listen-mini-on .return-bar{
+  bottom:calc(var(--kb-inset,0px) + 84px);
+}
+@media (prefers-reduced-motion: reduce){
+  html.kb-open:not([data-easy="on"]) .tabs{transition:none}
+}
+@media print{
+  .verses{margin-inline:0}
+  .search-hero,#searchResults{text-align:left}
+}

@@ -6695,3 +6695,49 @@ via OpenBible.info are CC BY 4.0. Full list in
     BSB untouched.
     Download All unchanged, 217 files, about
     92 MB. Cache v368.
+
+225ec. Position & alignment v369
+    (Dec 26, 2026; Joshua 8:15 PM).
+    Points:
+    - Position is priority:
+      place pill and chapter
+      title stand top/center,
+      where attention lands
+      first.
+    - Frequent actions stand
+      in the bottom thumb zone:
+      tabs, panel Save,
+      Journal Save dock, and
+      return / Listen / range
+      docks.
+    - One consistent left edge
+      carries the reading
+      column across Read,
+      Search, Study, Journal,
+      Guide, and the word
+      panel; Search and Quiet
+      Read leave the center
+      and join the column.
+    - Center stays reserved for
+      place, chapter
+      navigation, tabs, and
+      dock primaries.
+    - Sticky and floating
+      chrome shares one bottom
+      dock lane: when tabs
+      slide away on scroll or
+      the keyboard opens,
+      docks step down instead
+      of stacking a second bar
+      over the reading area;
+      range and storage bars
+      lift over Listen/return
+      instead of covering them.
+    - Easy reading keeps its
+      chrome standing; print
+      keeps its own layout.
+    - Guide Pills and Points
+      names the rule.
+    BSB untouched.
+    Download All unchanged, 217 files, about
+    92 MB. Cache v369.
