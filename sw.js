@@ -1,3 +1,4 @@
+/* v421 quota supersede warning (newer direct save or landed removal drops the older queued deferred replay at once, superseded discard never deletes recovery beside newer pending words, three refused flush attempts stand the storage warning again even for a quiet op, retries wake early on storage events and landed saves; flush/reload superseded rule and first-refusal banner already stood). */
 /* v420 deferred replay binding (queued deferred save carries its import window id and stamp, flush discards a replay superseded by a second import or newer save after its window ended while rollback still replays, quota-refused key stays queued with flagged recovery row restored and retries quietly with backoff; recovery row binding and reload superseded rule already stood from v397). */
 /* v419 save/import race recheck (ordinary save or removal suspended between its import-window check and its write rechecks for any import window started since the check, ended or not, and converts to a deferred save replaying after that import instead of being overwritten by it; the import lock and verified pre-import snapshot already stood from v396/v403). */
 /* v418 consistent snapshot capture (pre-import snapshot capture proves one consistent state before hashing: exact radar.* set read before and after, captured payload compared key for key against both, two-key change-and-restore during capture retries whole, state that never stands still stops the import before hashing or touching data; v417 snapshot content integrity (exact pre-import snapshot contents are bound by a SHA-256 digest over a canonical window-and-entries manifest written to the import window before persistence and carried by payload and row, so a missing key, extra key, or changed value fails closed preserved unrestored undeleted; v416 snapshot identity (each pre-import snapshot is bound to its window full identity: payload tab and startedAt plus stored row importSnapshot, windowId, at, and stamp must all match, so a matching ID with mismatched tab or start time fails closed preserved unrestored undeleted; v415 duplicate import-window IDs (duplicate window IDs across tabs are malformed raw-preserved and fail closed before recovery can claim the snapshot row by ID alone; v414 marker timestamps (completion, recovery, and cleanup markers must be positive and stand between startedAt and endedAt, so completedAt 0 cannot read as proof an import finished; v413 impossible import-window state (contradictory lifecycle combinations such as an ended window with a persisted snapshot and no completion or recovery marker are malformed and fail closed raw-preserved instead of reading as finished; v412 malformed import window (a damaged import-window record is preserved raw and blocks recovery, Export on both roads, and a later import, with ordinary saves deferring, instead of being silently skipped past partially replaced data))))))). */
@@ -827,7 +828,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v420";
+const CACHE = "radar-reference-completion-v421";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
@@ -872,7 +873,7 @@ self.addEventListener("activate", e => {
          claim() already fired. */
       try {
         client.postMessage({ type: "radar-build-active",
-          build: 417 });
+          build: 421 });
       } catch (e) { /* tab already gone */ }
     }));
 });

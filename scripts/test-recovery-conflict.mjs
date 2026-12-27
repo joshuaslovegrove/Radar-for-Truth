@@ -40,7 +40,8 @@
    Dec 27 1:10 AM; v419 save/import race
    recheck case, Dec 27 1:39 AM; v420
    deferred replay binding case,
-   Dec 27 1:44 AM).
+   Dec 27 1:44 AM; v421 quota supersede
+   warning case, Dec 27 1:49 AM).
    Extracts compareWriteStamps and recoveryDecision
    from app.js itself, then simulates two tabs
    sharing one localStorage, one write-stamp map,
@@ -366,6 +367,7 @@ const KEY = "radar.journal";
     extract("deferredWriteSuperseded") + "\n" +
     extract("flushDeferredImportWrites") + "\n" +
     extract("deferWriteDuringImport") + "\n" +
+    extract("supersedeDeferredWrite") + "\n" +
     extract("safeLocalSet") + "\n" +
     extract("safeLocalSetNow") + "\n" +
     "return { safeLocalSet, pendingFailedWrites,\n" +
@@ -523,6 +525,7 @@ const KEY = "radar.journal";
     extract("deferredWriteSuperseded") + "\n" +
     extract("flushDeferredImportWrites") + "\n" +
     extract("deferWriteDuringImport") + "\n" +
+    extract("supersedeDeferredWrite") + "\n" +
     extract("safeLocalSet") + "\n" +
     extract("safeLocalSetNow") + "\n" +
     extract("safeLocalRemove") + "\n" +
@@ -850,6 +853,7 @@ const KEY = "radar.journal";
     extract("deferredWriteSuperseded") + "\n" +
     extract("flushDeferredImportWrites") + "\n" +
     extract("deferWriteDuringImport") + "\n" +
+    extract("supersedeDeferredWrite") + "\n" +
     extract("safeLocalSet") + "\n" +
     extract("safeLocalSetNow") + "\n" +
     extract("safeLocalRemove") + "\n" +
@@ -1016,6 +1020,7 @@ const KEY = "radar.journal";
     extract("deferredWriteSuperseded") + "\n" +
     extract("flushDeferredImportWrites") + "\n" +
     extract("deferWriteDuringImport") + "\n" +
+    extract("supersedeDeferredWrite") + "\n" +
     extract("safeLocalSet") + "\n" +
     extract("safeLocalSetNow") + "\n" +
       extract("safeLocalRemove") + "\n" +
@@ -1561,6 +1566,7 @@ expect("newer presence save stands",
   const makeTabEnv = (tabId, shared, navigatorStub,
       putDelay) => new Function(
     "recoveryTx", "localStorage", "navigator",
+    "notices",
     "const pendingFailedWrites = {};\n" +
     "const pendingWriteStamps = {};\n" +
     "const recoveryKeysKnown = new Set();\n" +
@@ -1617,6 +1623,11 @@ expect("newer presence save stands",
     "let deferredImportWrites = [];\n" +
     "let deferredImportTimer = null;\n" +
     "let deferredImportFlushInFlight = false;\n" +
+    "let storageFailureDismissed = false;\n" +
+    "function showStorageFailure() {" +
+    " if (!storageFailureDismissed) {" +
+    " notices.storageNotices =" +
+    " (notices.storageNotices || 0) + 1; } }\n" +
     "function recoveryLockSupported() { return false; }\n" +
     "function withRecoveryLock(run) {" +
     " return Promise.resolve().then(run); }\n" +
@@ -1667,6 +1678,7 @@ expect("newer presence save stands",
     extract("deferredWriteSuperseded") + "\n" +
     extract("flushDeferredImportWrites") + "\n" +
     extract("deferWriteDuringImport") + "\n" +
+    extract("supersedeDeferredWrite") + "\n" +
     extract("recoveryPutNow") + "\n" +
     extract("recoveryPut") + "\n" +
     extract("recoveryDeleteNow") + "\n" +
@@ -1714,7 +1726,9 @@ expect("newer presence save stands",
     " pausedRecoveryCopyText," +
     " acknowledgeRecoveryShutdown," +
     " requestOlderTabShutdown," +
-    " pendingFailedWrites };")(
+    " pendingFailedWrites," +
+    " setStorageFailureDismissed: v =>" +
+    " { storageFailureDismissed = v; } };")(
     (mode, run) => {
       let apply = null;
       let hang = false;
@@ -1793,7 +1807,7 @@ expect("newer presence save stands",
       removeItem: k => { delete shared.ls[k]; },
       get length() { return Object.keys(shared.ls).length; },
       key: i => Object.keys(shared.ls)[i] ?? null },
-    navigatorStub);
+    navigatorStub, shared);
   const freshShared = () => ({
     ls: { [KEY]: "old words" }, rows: {}, getDelay: 0,
   });
@@ -5240,6 +5254,124 @@ expect("newer presence save stands",
       shared.ls["radar.seeds"], "waiting seeds");
     expect("retried key recovery cleared",
       "radar.seeds" in shared.rows, false);
+  }
+
+
+  /* Quota supersede warning v421: a newer
+     direct save or landed removal drops the
+     older queued replay at once, a newer
+     refused save's recovery row is never
+     deleted by the stale op, and repeated
+     quota refusals stand the warning again
+     even for a quiet op. */
+  {
+    /* Newer landed save after a quota-refused
+       flush: retry must not overwrite it. */
+    const shared = freshShared();
+    const locks = makeLockManager();
+    const tabA = makeTabEnv("tabA", shared,
+      { locks }, 0);
+    seedRunningWindow(shared, "tabB", "tabB:imp1");
+    tabA.safeLocalSet(KEY, "waiting words");
+    shared.ls[KEY] = "imported words";
+    endWindow(shared, "tabB", true);
+    shared.refuseValueKeys = new Set([KEY]);
+    await sleep(600);
+    expect("quota flush refused key pending",
+      tabA.pendingFailedWrites[KEY],
+      "waiting words");
+    shared.refuseValueKeys = null;
+    expect("newer direct save lands",
+      tabA.safeLocalSet(KEY, "newer words"), true);
+    await sleep(1500);
+    expect("stale retry does not overwrite newer save",
+      shared.ls[KEY], "newer words");
+    expect("newer save pending cleared",
+      KEY in tabA.pendingFailedWrites, false);
+    expect("newer save recovery cleared",
+      KEY in shared.rows, false);
+  }
+  {
+    /* Newer refused save: its pending words
+       and recovery row stand; the stale op
+       neither overwrites nor deletes them. */
+    const shared = freshShared();
+    const locks = makeLockManager();
+    const tabA = makeTabEnv("tabA", shared,
+      { locks }, 0);
+    seedRunningWindow(shared, "tabB", "tabB:imp1");
+    tabA.safeLocalSet(KEY, "waiting words");
+    shared.ls[KEY] = "imported words";
+    endWindow(shared, "tabB", true);
+    shared.refuseValueKeys = new Set([KEY]);
+    await sleep(600);
+    expect("newer save also refused by quota",
+      tabA.safeLocalSet(KEY, "newer words"), false);
+    await sleep(1500);
+    expect("newer refused words stay pending",
+      tabA.pendingFailedWrites[KEY],
+      "newer words");
+    expect("newer recovery row not deleted",
+      shared.rows[KEY] && shared.rows[KEY].value,
+      "newer words");
+    expect("imported value still stands",
+      shared.ls[KEY], "imported words");
+  }
+  {
+    /* Landed removal supersedes the queued
+       replay the same way. */
+    const shared = freshShared();
+    const locks = makeLockManager();
+    const tabA = makeTabEnv("tabA", shared,
+      { locks }, 0);
+    seedRunningWindow(shared, "tabB", "tabB:imp1");
+    tabA.safeLocalSet(KEY, "waiting words");
+    shared.ls[KEY] = "imported words";
+    endWindow(shared, "tabB", true);
+    shared.refuseValueKeys = new Set([KEY]);
+    await sleep(600);
+    shared.refuseValueKeys = null;
+    expect("newer removal lands",
+      tabA.safeLocalRemove(KEY), true);
+    await sleep(1500);
+    expect("stale retry does not resurrect removed key",
+      KEY in shared.ls, false);
+    expect("removal recovery cleared",
+      KEY in shared.rows, false);
+  }
+  {
+    /* Quiet op refused again and again: after
+       three flush attempts the storage warning
+       stands again even though an earlier one
+       was dismissed, words pending and flagged
+       meanwhile, then landing once space does. */
+    const shared = freshShared();
+    const locks = makeLockManager();
+    const tabA = makeTabEnv("tabA", shared,
+      { locks }, 0);
+    seedRunningWindow(shared, "tabB", "tabB:imp1");
+    tabA.safeLocalSet(KEY, "quiet waiting words",
+      true);
+    shared.ls[KEY] = "imported words";
+    endWindow(shared, "tabB", true);
+    shared.refuseValueKeys = new Set([KEY]);
+    await sleep(600);
+    tabA.setStorageFailureDismissed(true);
+    shared.storageNotices = 0;
+    await sleep(2600);
+    expect("repeated quota refusal warns reader",
+      (shared.storageNotices || 0) >= 1, true);
+    expect("warned words still pending",
+      tabA.pendingFailedWrites[KEY],
+      "quiet waiting words");
+    expect("warned recovery row stays flagged",
+      shared.rows[KEY] &&
+        shared.rows[KEY].deferredImportId,
+      "tabB:imp1");
+    shared.refuseValueKeys = null;
+    await sleep(2500);
+    expect("warned key lands once space stands",
+      shared.ls[KEY], "quiet waiting words");
   }
 
   /* Control: no import running, save lands now. */

@@ -9340,6 +9340,69 @@ via OpenBible.info are CC BY 4.0. Full list in
     Download All unchanged, 217 files, about
     92 MB. Cache v420.
 
+225gc. Quota supersede warning v421
+    - Fact-check first: a
+      newer save after the
+      window ended already
+      superseded the queued
+      replay at flush and on
+      reload, and the first
+      quota refusal already
+      showed the storage
+      banner for a non-quiet
+      save.
+    - The real gaps: the
+      older op stayed queued
+      beside the newer words,
+      so a newer refused
+      save's recovery row
+      could be deleted by the
+      stale op's discard path;
+      and a quiet op refused
+      again and again retried
+      with no reader signal.
+    - A newer direct save or
+      landed removal now drops
+      the queued op for its
+      key at once. A
+      superseded discard never
+      deletes recovery beside
+      newer pending words.
+      After three refused
+      flush attempts the
+      storage warning stands
+      again, even for a quiet
+      op or a dismissed
+      warning; words stay
+      pending and in recovery,
+      and Export carries them.
+      Retries keep capped
+      backoff and wake early
+      on a storage event or a
+      landed save, since
+      either may mean space
+      freed.
+    - Honest limits: a tab
+      older than v421 can
+      still replay its queued
+      op, so reload older
+      tabs. Clearing site data
+      can erase recovery;
+      exported .json remains
+      the only guaranteed copy.
+    - Test cases: newer
+      landed save, newer
+      refused save recovery
+      kept, landed removal,
+      quiet repeated quota
+      refusal warning then
+      landing, in
+      scripts/test-recovery-conflict.mjs
+      (748 cases).
+    BSB untouched.
+    Download All unchanged, 217 files, about
+    92 MB. Cache v421.
+
 ## Design hierarchy (for builders)
 
 Moved out of the reader Guide in v377; readers

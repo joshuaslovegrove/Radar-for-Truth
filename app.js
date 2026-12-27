@@ -1,3 +1,30 @@
+/* Quota supersede warning v421 (Gemini audit,
+   Joshua Dec 27 2026 1:49 AM): fact-check
+   first — a newer save after the window ended
+   already superseded the queued replay at
+   flush and on reload (v397/v420), and the
+   first quota refusal already showed the
+   storage banner for a non-quiet save. The
+   real gaps: the older op stayed queued
+   beside the newer words, so a newer refused
+   save's recovery row could be deleted by
+   the stale op's discard path; and a quiet
+   op refused again and again retried with
+   no reader signal. A newer direct save or
+   landed removal now drops the queued op for
+   its key at once, a superseded discard
+   never deletes recovery beside newer
+   pending words, and after three refused
+   flush attempts the storage warning stands
+   again even for a quiet op. Retries keep
+   their capped backoff and wake early on a
+   storage event or a landed save, since
+   either may mean space freed. Honest
+   limits: a tab older than v421 can still
+   replay its queued op, so reload older
+   tabs; clearing site data can erase
+   recovery; exported .json remains the only
+   guaranteed copy. BSB untouched. Cache v421. */
 /* Deferred replay binding v420 (Gemini audit,
    Joshua Dec 27 2026 1:44 AM): fact-check first —
    the recovery row already carried deferredImportId
@@ -3567,7 +3594,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 420;
+const RADAR_BUILD = 421;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -5285,7 +5312,16 @@ function hideImportWaitNotice() {
     if (box) box.classList.add("hidden");
   } catch (e) { /* best-effort */ }
 }
-function scheduleDeferredImportFlush(delay) {
+function scheduleDeferredImportFlush(delay, force) {
+  /* Quota supersede warning v421: a storage
+     event or a landed save may mean space
+     freed, so a forced wake cuts a long
+     backoff short instead of leaving refused
+     words waiting out the full delay. */
+  if (force && deferredImportTimer) {
+    clearTimeout(deferredImportTimer);
+    deferredImportTimer = null;
+  }
   if (!deferredImportWrites.length ||
       deferredImportTimer) {
     return;
@@ -5365,7 +5401,13 @@ function flushDeferredImportWrites() {
           delete pendingFailedWrites[op.key];
           delete pendingWriteStamps[op.key];
         }
-        recoveryDelete(op.key);
+        /* Quota supersede warning v421: never
+           delete the recovery row beside newer
+           pending words — it may hold those
+           words, not this stale op's. */
+        if (!(op.key in pendingFailedWrites)) {
+          recoveryDelete(op.key);
+        }
         return;
       }
       const landed = op.removed
@@ -5394,6 +5436,27 @@ function flushDeferredImportWrites() {
            and in recovery meanwhile. */
         op.attempts = (op.attempts || 0) + 1;
         op.quiet = true;
+        /* Quota supersede warning v421: quiet
+           retries must not strand words with no
+           signal. After three refused flush
+           attempts the storage warning stands
+           again, even if the save was quiet or
+           an earlier warning was dismissed;
+           the words stay pending and in
+           recovery, and Export carries them. */
+        if (op.attempts >= 3 && !op.warned) {
+          op.warned = true;
+          try {
+            if (typeof storageFailureDismissed !==
+                "undefined") {
+              storageFailureDismissed = false;
+            }
+            if (typeof showStorageFailure ===
+                "function") {
+              showStorageFailure(true);
+            }
+          } catch (e) { /* warning best-effort */ }
+        }
         recoveryPut(op.key,
           op.removed ? "" : op.value, op.stamp,
           { deferredImportId: op.deferredImportId,
@@ -5494,6 +5557,24 @@ function flushDeferredImportWrites() {
       deferredImportFlushInFlight = false;
       scheduleDeferredImportFlush();
     });
+}
+function supersedeDeferredWrite(key) {
+  /* Quota supersede warning v421: newer words
+     for this key now stand landed, or pending
+     with their own recovery row after a
+     refusal. The older queued replay is
+     obsolete at once — it must not overwrite
+     the newer words at its next retry, and
+     its discard path must not delete the
+     newer recovery row. */
+  const at = deferredImportWrites.findIndex(
+    o => o.key === key);
+  if (at < 0) return false;
+  deferredImportWrites.splice(at, 1);
+  if (!deferredImportWrites.length) {
+    hideImportWaitNotice();
+  }
+  return true;
 }
 function deferWriteDuringImport(key, value, quiet,
     removed, window) {
@@ -6411,6 +6492,12 @@ function safeLocalSet(key, value, quiet) {
     }
     const landed = safeLocalSetNow(key, value, quiet);
     if (landed) {
+      /* Quota supersede warning v421: this
+         newer save supersedes any older queued
+         replay for the key, and may mean space
+         freed for other refused keys. */
+      supersedeDeferredWrite(key);
+      scheduleDeferredImportFlush(250, true);
       /* Save/import race recheck v419: this tab
          may have been suspended between the
          window check and the write while an
@@ -6424,6 +6511,13 @@ function safeLocalSet(key, value, quiet) {
         return deferWriteDuringImport(key, value,
           quiet, false, raced);
       }
+    } else {
+      /* Quota supersede warning v421: the
+         newer refused words stand pending with
+         their own recovery row; the older
+         queued replay must not delete that row
+         or overwrite them later. */
+      supersedeDeferredWrite(key);
     }
     return landed;
   }
@@ -6532,6 +6626,11 @@ function safeLocalRemove(key) {
     }
     const landed = safeLocalRemoveNow(key);
     if (landed) {
+      /* Quota supersede warning v421: a landed
+         removal supersedes the older queued
+         replay, and may have freed space. */
+      supersedeDeferredWrite(key);
+      scheduleDeferredImportFlush(250, true);
       /* Save/import race recheck v419: same
          suspension race as safeLocalSet — an
          import that started during the removal
@@ -6726,6 +6825,13 @@ window.addEventListener("storage", e => {
       reapplyWriteCommit(e.key, commit);
     }
   }
+  /* Quota supersede warning v421: another
+     tab's write may have freed space, so wake
+     refused retries instead of waiting out
+     the backoff. */
+  if (deferredImportWrites.length) {
+    scheduleDeferredImportFlush(250, true);
+  }
   let dropped = false;
   keys.forEach(key => {
     if (!(key in pendingFailedWrites)) return;
@@ -6735,6 +6841,10 @@ window.addEventListener("storage", e => {
         readWriteStamp(key)) >= 0) return;
     delete pendingFailedWrites[key];
     delete pendingWriteStamps[key];
+    /* Quota supersede warning v421: the newer
+       save in another tab also supersedes
+       this tab's queued replay for the key. */
+    supersedeDeferredWrite(key);
     recoveryKeysKnown.add(key);
     recoveryDelete(key);
     dropped = true;
@@ -36257,7 +36367,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v420";
+const OFFLINE_CACHE = "radar-reference-completion-v421";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
