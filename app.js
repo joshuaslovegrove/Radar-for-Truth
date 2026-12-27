@@ -1,3 +1,18 @@
+/* Verse-number tap v434 (Joshua Dec 27 2026
+   12:48 PM: "When I tap a verse number
+   nothing happens"): the verse action pill
+   opened below its paragraph, often below
+   the fold, and any scroll — including the
+   layout shift of opening — closed it at
+   once. Now the pill scrolls itself into
+   view on open, scroll-close ignores the
+   opening settle and small moves, and the
+   verse number stands above word hit
+   overlays so the tap always lands. First
+   tap also carries a one-time quiet line:
+   "Tap Compare tiers to see literal wording
+   & original order" — once only.
+   Cache v434. */
 /* Drawer anchor v433 (Joshua Dec 27 2026
    12:31 PM): Tier 3 BSB exact stands pinned
    at the top of the Compare tiers drawer as
@@ -3809,7 +3824,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 433;
+const RADAR_BUILD = 434;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -9881,7 +9896,7 @@ const els = {};
  "questionSwitch","questionNote",
  
  "deepLinkGrownUpExit","deepLinkGrownUpConfirm",
- "printChapterBtn","printFooter","listenMini","listenMiniToggle","listenMiniBack","listenMiniNext","listenMiniRepeat","listenMiniSpeed","listenMiniFollow","listenMiniStop","listenMiniRef","backupPrompt","backupPromptText","backupPromptExport","backupPromptDismiss"
+ "printChapterBtn","readersViewEyeBtn","printFooter","listenMini","listenMiniToggle","listenMiniBack","listenMiniNext","listenMiniRepeat","listenMiniSpeed","listenMiniFollow","listenMiniStop","listenMiniRef","backupPrompt","backupPromptText","backupPromptExport","backupPromptDismiss"
 ].forEach(id => { els[id] = $(id); });
 
 function savePlace() {
@@ -10333,10 +10348,29 @@ function applyReadersView() {
   if (els.readersViewToggle) {
     paintSwitch(els.readersViewToggle, readersView);
   }
+  /* Reader eye toggle v434: state by word, check,
+     and pressed — never color or icon alone. */
+  if (els.readersViewEyeBtn) {
+    els.readersViewEyeBtn.textContent = readersView
+      ? "\u{1F441} Reader \u2713" : "\u{1F441} Study";
+    els.readersViewEyeBtn.setAttribute("aria-pressed",
+      readersView ? "true" : "false");
+    els.readersViewEyeBtn.setAttribute("aria-label",
+      readersView
+        ? "Reader view on — clean reading, verse " +
+          "numbers and headings rested. Tap for Study view"
+        : "Study view — tap for Reader view, clean " +
+          "reading with verse numbers and headings rested");
+  }
   store.set("readersView", readersView);
 }
 if (els.readersViewToggle) {
   els.readersViewToggle.addEventListener("click", () => {
+    readersView = !readersView; applyReadersView();
+  });
+}
+if (els.readersViewEyeBtn) {
+  els.readersViewEyeBtn.addEventListener("click", () => {
     readersView = !readersView; applyReadersView();
   });
 }
@@ -19136,6 +19170,19 @@ function openVersePill(v, numEl) {
   if (typeof diveMode === "undefined" || diveMode !== "kid") {
     mk("Compare tiers", "Compare the four Berean tiers and the Majority companion for " +
       ref, btn => openCompareTiers(pill, b, c, v, ref, btn));
+    /* One-time onboarding v434 (Joshua Dec 27
+       2026 12:50 PM): first verse-number tap
+       carries one quiet line pointing at
+       Compare tiers — once only, then never
+       again. No permanent clutter. */
+    if (store.get("compareTiersTipSeen", false) !== true) {
+      store.set("compareTiersTipSeen", true);
+      const tip = document.createElement("p");
+      tip.className = "note compare-tiers-tip";
+      tip.textContent = "Tap Compare tiers to see " +
+        "literal wording & original order";
+      pill.appendChild(tip);
+    }
   }
   const bmBtn = mk("", "", btn => {
     if (isBookmarked(b, c, v)) {
@@ -19250,6 +19297,18 @@ function openVersePill(v, numEl) {
     els.verses.appendChild(pill);
   }
   versePillEl = pill;
+  /* v434: bring the pill where the eye is —
+     opening below the fold read as "nothing
+     happens." Stamp the open so the scroll
+     this causes cannot close it (below). */
+  pill._openedAt = Date.now();
+  pill._openScrollY = window.scrollY || 0;
+  if (pill.scrollIntoView) {
+    try {
+      pill.scrollIntoView({ block: "nearest",
+        behavior: "auto" });
+    } catch (e) { /* older engines: pill stands */ }
+  }
 }
 /* Dismiss cleanly: tap outside, scroll, or Escape. */
 document.addEventListener("click", ev => {
@@ -19259,7 +19318,18 @@ document.addEventListener("click", ev => {
   }
 });
 window.addEventListener("scroll", () => {
-  if (versePillEl) closeVersePill();
+  if (!versePillEl) return;
+  /* v434: opening the pill shifts layout and
+     scrolls it into view — that scroll, and
+     small settles after a tap, must not close
+     the pill the tap just opened. A real
+     reading scroll still dismisses it. */
+  const openedAt = versePillEl._openedAt || 0;
+  if (Date.now() - openedAt < 900) return;
+  const moved = Math.abs((window.scrollY || 0) -
+    (versePillEl._openScrollY || 0));
+  if (moved < 160) return;
+  closeVersePill();
 }, { passive: true });
 
 /* Final polish v330: multi-verse range + note dots. */
@@ -32426,38 +32496,71 @@ function renderPlainWord(word) {
      signal in the BSB text), the first-mention
      road where the word index honestly holds
      one, then the chapter story card. */
-  /* Untraced v228: small connector words say why
-     they stand untraced, on the surface. OT: often
-     a Hebrew prefix on the next word. NT: a small
-     connector — no prefix claim made. */
-  const smallWord = ["in","the","and","of","to","a",
-    "an","for","with","by","on","at","from","was","is"]
-    .includes(base(word));
+  /* Why untraced v434 (Joshua Dec 27 2026
+     12:51 PM): one dynamic line, fact-checked
+     per word. A reason stands only where the
+     data supports it for THIS word: in/the/and
+     in the OT often ride as Hebrew prefixes
+     be-/ha-/ve- (general fact, verse form not
+     verified here); English connector words are
+     named connectors with no prefix claim;
+     bracketed passages carry no root tags in
+     the app data; a capital letter is named as
+     the name shape it is. Everything else:
+     unknown, said plainly — never guessed. */
   const originTestament = studyOrigin &&
     BOOKMETA[studyOrigin[0]]
     ? BOOKMETA[studyOrigin[0]].testament : "";
-  let smallNote = null;
-  if (smallWord && originTestament === "OT") {
-    smallNote = document.createElement("p");
-    smallNote.className = "note untraced-small-note";
-    smallNote.textContent = diveMode === "kid"
-      ? "Little words like this often stick onto " +
-        "the next Hebrew word, like a handle. That " +
-        "is why this one has no root of its own here."
-      : "In Hebrew, small words like this often " +
-        "ride as a prefix on the next word \u2014 " +
-        "be- (in), ha- (the), ve- (and). Untraced " +
-        "here never means absent from the Hebrew.";
-  } else if (smallWord && originTestament === "NT") {
-    smallNote = document.createElement("p");
-    smallNote.className = "note untraced-small-note";
-    smallNote.textContent = diveMode === "kid"
-      ? "This is a little joining word. We have " +
-        "not traced it yet, so we will not guess."
-      : "This is a small connector word. Its " +
-        "Greek root has not been verified in this " +
-        "app yet, so no meaning is shown.";
+  const untaggedHere = (typeof untaggedPassageHere ===
+      "function" && studyOrigin &&
+      studyOrigin[0] === bookIdx &&
+      studyOrigin[1] === chapter)
+    ? untaggedPassageHere() : "";
+  const prefixMap = { in: "be-", the: "ha-", and: "ve-" };
+  const connectorWords = ["in","the","and","of","to","a",
+    "an","for","with","by","on","at","from","was","is",
+    "are","were","be","been","it","its","this","that",
+    "as","or","but","if","so","than","then","there"];
+  let whyLine = "";
+  if (untaggedHere) {
+    whyLine = untaggedHere + " carries no root tags " +
+      "in this app's data, so words here stand " +
+      "untraced. That is the known reason.";
+  } else if (originTestament === "OT" &&
+      prefixMap[base(word)]) {
+    whyLine = "\u201C" + base(word) + "\u201D often rides " +
+      "as a Hebrew prefix on the next word \u2014 " +
+      prefixMap[base(word)] + " \u2014 not a standalone " +
+      "root. Which form stands in this verse is " +
+      "not verified here, so no root is claimed.";
+  } else if (connectorWords.includes(base(word))) {
+    whyLine = "This is a small connector word in " +
+      "English. Its " +
+      (originTestament === "NT" ? "Greek" : "Hebrew") +
+      " root has not been verified in this app " +
+      "yet \u2014 no prefix or root is claimed for it.";
+  } else if (/^[A-Z]/.test(word)) {
+    whyLine = "It stands capitalized here, the shape " +
+      "of a name or place. Its root has not been " +
+      "verified in this app yet, so none is claimed.";
+  } else {
+    whyLine = "Why this one? We do not know yet \u2014 " +
+      "the app data holds no verified reason for " +
+      "this word, so none is claimed. Untraced " +
+      "never means absent from the " +
+      (originTestament === "NT" ? "Greek" : "Hebrew") + ".";
   }
+  const smallNote = document.createElement("p");
+  smallNote.className = "note untraced-small-note";
+  const whyHead = document.createElement("strong");
+  whyHead.textContent = diveMode === "kid"
+    ? "Why is this word not traced? "
+    : "Why is this word untraced? ";
+  smallNote.append(whyHead,
+    document.createTextNode(diveMode === "kid"
+      ? "We have not checked its root yet, and " +
+        "we will not guess. " + whyLine
+      : whyLine));
   if (diveMode === "kid") {
     p.className = "meaning kid-grown-up";
     const glance = document.createElement("div");
@@ -36567,6 +36670,10 @@ function validateBackupData(data) {
   if ("readerMode" in data && typeof data.readerMode !== "boolean") {
       return bad("settings");
     }
+  if ("compareTiersTipSeen" in data &&
+      typeof data.compareTiersTipSeen !== "boolean") {
+      return bad("settings");
+    }
     if ("readersView" in data && typeof data.readersView !== "boolean") {
       return bad("settings");
     }
@@ -37829,7 +37936,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v433";
+const OFFLINE_CACHE = "radar-reference-completion-v434";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

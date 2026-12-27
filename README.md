@@ -9868,6 +9868,33 @@ via OpenBible.info are CC BY 4.0. Full list in
     append (BLB - Early Draft) /
     (BAB - Early Draft). Cache v433.
 
+225gp. Verse-number tap v434 (Joshua Dec 27, 2026,
+    12:48 PM: "When I tap a verse number nothing
+    happens"): the verse action pill opened below
+    its paragraph, often below the fold, and any
+    scroll — including the layout shift of opening
+    — closed it at once. Now the pill scrolls
+    itself into view on open, scroll-close ignores
+    the opening settle (900 ms) and small moves
+    (under 160 px), and the verse number stands
+    above word hit overlays so the tap always
+    lands. First tap carries a one-time quiet
+    line, "Tap Compare tiers to see literal
+    wording & original order," once only, no
+    permanent clutter. Untraced words gain a
+    "Why is this word untraced?" line, fact-
+    checked per word: in/the/and in the OT name
+    the be-/ha-/ve- prefix shape generally,
+    connectors named with no prefix claim,
+    bracketed passages named untagged, capitals
+    named as name shape, and every other word
+    says the reason is not known yet — never
+    guessed. Reader's view gains a labeled eye
+    toggle beside Print chapter in the chapter
+    header: one tap Study <-> Reader, state by
+    word, check, and pressed, never icon or
+    color alone. Cache v434.
+
 ## Design hierarchy (for builders)
 
 Moved out of the reader Guide in v377; readers

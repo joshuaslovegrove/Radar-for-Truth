@@ -361,6 +361,10 @@ body.legend-dismissed #marksLegend{display:none}
 .verse.listen-current .verse-num{
   text-decoration:underline; text-underline-offset:3px}
 button.verse-num{
+  /* v434: stand above the word hit overlays
+     beside it so a tap on the number always
+     lands on the number. */
+  position:relative; z-index:2;
   background:none; border:none; cursor:pointer;
   padding:12px 10px; margin:-12px -6px -12px -10px;
   min-width:48px; min-height:48px; text-align:left;
@@ -7376,3 +7380,7 @@ html[data-readers-view="on"] #verses .bsb-heading{display:none}
    page, marks rested, quiet glance card. */
 html[data-reader-mode="on"] #verses .word{border-bottom:none !important;text-decoration:none !important}
 .reader-mode-glance .plain-sense{font-size:1.08em;line-height:1.65}
+
+/* One-time Compare tiers tip v434: one quiet
+   line inside the verse pill, first tap only. */
+.compare-tiers-tip{flex:1 1 100%;margin:2px 0 0}
