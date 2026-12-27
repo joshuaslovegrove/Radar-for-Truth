@@ -6918,3 +6918,29 @@ via OpenBible.info are CC BY 4.0. Full list in
     BSB untouched.
     Download All unchanged, 217 files, about
     92 MB. Cache v374.
+
+225ei. Hierarchy stack v375
+    (Dec 26, 2026; Joshua 8:20 PM).
+    Points:
+    - Guide Pills and Points
+      audits hierarchy in
+      order of strength:
+      Size, Contrast / Color,
+      Spacing, Position,
+      Weight / Typography,
+      Grouping, Elevation,
+      Motion.
+    - The Guide lines now
+      stand in that order,
+      and the stack is named
+      plainly in the Guide.
+    - When order feels weak,
+      check in that order;
+      most fixes live in the
+      first three or four.
+    - Motion comes last and
+      never carries the order
+      alone.
+    BSB untouched.
+    Download All unchanged, 217 files, about
+    92 MB. Cache v375.
