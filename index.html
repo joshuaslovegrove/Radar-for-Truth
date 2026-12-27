@@ -120,13 +120,13 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
           <button id="readingPages" class="btn aa-half" type="button" aria-pressed="false">Pages</button>
         </div>
       </div>
-      <div class="settings-core-row settings-choice-row">
-        <span class="settings-switch-label" id="aaDiveModeLabel">Deep dive</span>
+      <div class="settings-core-row settings-choice-row level-choice-row">
+        <span class="settings-switch-label" id="aaDiveModeLabel">Level</span>
         <div class="aa-row dive-mode-row settings-choice-control" role="group" aria-labelledby="aaDiveModeLabel">
-          <button id="diveModeKid" class="btn aa-third" type="button" aria-pressed="false" aria-label="Deep dive mode: Kid">Kid</button>
-          <button id="diveModeLight" class="btn aa-third" type="button" aria-pressed="true" aria-label="Deep dive mode: Guided">Guided</button>
-          <button id="diveModeExpand" class="btn aa-third" type="button" aria-pressed="false" aria-label="Deep dive mode: Expand">Expand</button>
-          <button id="diveModeHeavy" class="btn aa-third" type="button" aria-pressed="false" aria-label="Deep dive mode: Reference">Reference</button>
+          <button id="diveModeKid" class="btn aa-third" type="button" aria-pressed="false" aria-label="Level: Kid">Kid</button>
+          <button id="diveModeLight" class="btn aa-third" type="button" aria-pressed="true" aria-label="Level: Guided">Guided</button>
+          <button id="diveModeExpand" class="btn aa-third" type="button" aria-pressed="false" aria-label="Level: Expand">Expand</button>
+          <button id="diveModeHeavy" class="btn aa-third" type="button" aria-pressed="false" aria-label="Level: Reference">Reference</button>
         </div>
       </div>
       <p class="aa-note settings-session-note hidden" id="diveModeNote" role="status"></p>
@@ -181,7 +181,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         <button id="settingsListenSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Listen</strong><span id="settingsListenStatus">Normal speed</span></button>
         <button id="settingsBackupSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Backup</strong><span id="settingsBackupStatus">Never backed up</span></button>
         <button id="settingsOfflineSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Offline</strong><span id="settingsOfflineStatus">Offline: checking…</span></button>
-        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v440 · licenses</span></button>
+        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v441 · licenses</span></button>
         <button id="howtoBtn" class="settings-seed-pill settings-guide-seed" type="button"
           data-guide-context="settings" aria-haspopup="dialog"
           aria-expanded="false" aria-controls="seedPopup"
@@ -314,7 +314,7 @@ What happened, or what I wish for:</textarea>
       </div>
       <div id="settingsSourcesBody" class="settings-popup-body hidden">
         <p class="study-popup-intro">Where every word and source comes from.</p>
-        <p class="aa-version">Radar for Truth — v440</p>
+        <p class="aa-version">Radar for Truth — v441</p>
         <div class="study-popup-choices">
           <button id="bsbCountsChoice" class="study-popup-choice"
             type="button" aria-haspopup="dialog"
@@ -2366,7 +2366,7 @@ What happened, or what I wish for:</textarea>
       aria-label="Back one step in the study trail" title="Back one step">←</button>
     <button id="panelDepthPill" class="btn panel-depth-pill" type="button"
       aria-haspopup="dialog" aria-controls="seedPopup" aria-expanded="false"
-      aria-label="Deep dive mode: Guided — tap to choose Kid, Guided, Expand, or Reference">Guided ▾</button>
+      aria-label="Level: Guided — tap to choose Kid, Guided, Expand, or Reference">Guided ▾</button>
     <button id="panelClose" class="btn panel-top-btn panel-close-btn uniform-close" type="button"
       aria-label="Close the deep dive and keep my place">✕</button>
   </div>

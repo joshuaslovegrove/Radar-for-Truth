@@ -9990,6 +9990,15 @@ via OpenBible.info are CC BY 4.0. Full list in
     stored values unchanged. BSB exact
     everywhere. Cache v440.
 
+225gw. Level rename + Settings clipping v441
+    (Joshua Dec 27 2026, 3:55 PM): the Deep
+    dive control is called Level in Settings,
+    the panel chooser, and Guide wording.
+    The four level pills stack under the
+    label full-width (2x2 on narrow phones)
+    so Reference never clips. Stored mode
+    values unchanged. BSB exact. Cache v441.
+
 ## Design hierarchy (for builders)
 
 Moved out of the reader Guide in v377; readers

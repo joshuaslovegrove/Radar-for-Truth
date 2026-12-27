@@ -3894,7 +3894,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 440;
+const RADAR_BUILD = 441;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -10619,7 +10619,7 @@ function applyDiveMode() {
     if (!btn) return;
     btn.setAttribute("aria-pressed",
       diveMode === mode ? "true" : "false");
-    btn.setAttribute("aria-label", "Deep dive mode: " +
+    btn.setAttribute("aria-label", "Level: " +
       MODE_LABELS[mode] +
       (diveMode === mode ? " (chosen)" : ""));
   });
@@ -10749,12 +10749,12 @@ function paintPanelModeSwitch() {
   pill.disabled = !!walk;
   pill.textContent = MODE_LABELS[diveMode] + " \u25be";
   pill.setAttribute("aria-label",
-    "Deep dive mode: " + MODE_LABELS[diveMode] +
+    "Level: " + MODE_LABELS[diveMode] +
     (walk ? " — switch rests during the walk"
           : " — tap to choose Kid, Guided, Expand, or Reference"));
   pill.title = walk
     ? "Mode switch rests during the walk"
-    : "Deep dive mode: " + MODE_LABELS[diveMode];
+    : "Level: " + MODE_LABELS[diveMode];
 }
 if (els.panelDepthPill) {
   els.panelDepthPill.addEventListener("click", () => {
@@ -10770,7 +10770,7 @@ if (els.panelDepthPill) {
     const list = document.createElement("div");
     list.className = "study-popup-choices";
     list.setAttribute("role", "group");
-    list.setAttribute("aria-label", "Choose deep dive mode");
+    list.setAttribute("aria-label", "Choose level");
     [["kid", "Kid"], ["light", "Guided"],
      ["expand", "Expand"],
      ["heavy", "Reference"]].forEach(([mode, label]) => {
@@ -10782,7 +10782,7 @@ if (els.panelDepthPill) {
     body.appendChild(list);
     els.panelDepthPill.setAttribute("aria-expanded", "true");
     const ok = openSeedPopup(els.panelDepthPill, body,
-      "Deep dive mode", () =>
+      "Level", () =>
         els.panelDepthPill.setAttribute(
           "aria-expanded", "false"));
     if (!ok) els.panelDepthPill.setAttribute(
@@ -11557,7 +11557,7 @@ const GUIDE_POPUPS = {
   settings: {
     title: "Guide — Settings",
     points: [
-      "First: text size, theme, reading, deep dive.",
+      "First: text size, theme, reading, level.",
       "Advanced next: Easy reading, classroom, marks.",
       "Tiles last: Listen, Backup, Offline, Sources, Guide, request.",
       "Tap a seed: choices open in a popup.",
@@ -38472,7 +38472,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v440";
+const OFFLINE_CACHE = "radar-reference-completion-v441";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

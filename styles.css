@@ -7409,3 +7409,14 @@ html[data-reader-mode="on"] #verses .word{border-bottom:none !important;text-dec
 html[data-easy="on"] .teacher-expand-btn{min-height:64px}
 .dive-mode-row .aa-third{padding-left:2px; padding-right:2px; font-size:.88em}
 @media print{.teacher-card{display:none !important}}
+
+/* Level rename v441 (Joshua Dec 27 2026, 3:55 PM
+   screenshot): Deep dive is called Level, and the
+   four pills stack under the label full-width so
+   Reference never clips at the row edge. */
+.level-choice-row{flex-direction:column;align-items:stretch;gap:6px;padding:4px 2px}
+.level-choice-row .dive-mode-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;width:100%}
+.level-choice-row .aa-third{min-width:0;padding-left:2px;padding-right:2px;font-size:.86em}
+@media (max-width:360px){
+  .level-choice-row .dive-mode-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
