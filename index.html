@@ -176,7 +176,7 @@ if(q.get('mode')==='kid')document.body.classList.add('trail-focus');}}catch(e){}
         <button id="settingsListenSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Listen</strong><span id="settingsListenStatus">Normal speed</span></button>
         <button id="settingsBackupSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Backup</strong><span id="settingsBackupStatus">Never backed up</span></button>
         <button id="settingsOfflineSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Offline</strong><span id="settingsOfflineStatus">Offline: checking…</span></button>
-        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v357 · licenses</span></button>
+        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v358 · licenses</span></button>
         <button id="howtoBtn" class="settings-seed-pill settings-guide-seed" type="button"
           data-guide-context="settings" aria-haspopup="dialog"
           aria-expanded="false" aria-controls="seedPopup"
@@ -311,7 +311,7 @@ What happened, or what I wish for:</textarea>
       </div>
       <div id="settingsSourcesBody" class="settings-popup-body hidden">
         <p class="study-popup-intro">Where every word and source comes from.</p>
-        <p class="aa-version">Radar for Truth — v357</p>
+        <p class="aa-version">Radar for Truth — v358</p>
         <div class="study-popup-choices">
           <button id="bsbCountsChoice" class="study-popup-choice"
             type="button" aria-haspopup="dialog"
@@ -737,23 +737,23 @@ What happened, or what I wish for:</textarea>
            Hidden entirely where the browser has no
            speech synthesis. -->
       <div class="chapter-nav" id="chapterNav">
-        <button id="prevChapter" class="btn" type="button">← Prev</button>
+        <button id="prevChapter" class="btn secondary-action" type="button">← Prev</button>
         <div id="listenBar" class="listen-bar hidden" role="group"
           aria-label="Listen to this chapter read aloud">
-          <button id="listenToggle" class="btn listen-main" type="button"
+          <button id="listenToggle" class="btn primary listen-main" type="button"
             aria-label="Listen to this chapter read aloud">▶ Listen</button>
-          <button id="listenStop" class="btn hidden" type="button">■ Stop</button>
-          <button id="listenNext" class="btn hidden" type="button">Next chapter →</button>
-          <button id="listenDismiss" class="btn hidden" type="button"
+          <button id="listenStop" class="btn secondary-action hidden" type="button">■ Stop</button>
+          <button id="listenNext" class="btn secondary-action hidden" type="button">Next chapter →</button>
+          <button id="listenDismiss" class="btn secondary-action hidden" type="button"
             aria-label="Close the finished listening bar">✕</button>
           <p id="listenStatus" class="note listen-status" role="status"></p>
         </div>
-        <button id="nextChapter" class="btn" type="button">Next →</button>
+        <button id="nextChapter" class="btn secondary-action" type="button">Next →</button>
         <!-- Easy print v97 (Joshua, Dec 24 2026, 2:35 PM):
              large-print chapter on paper for no-tech days.
              Shows only with Easy reading on, so the row
              stays clean for everyone else. -->
-        <button id="printChapterBtn" class="btn hidden" type="button"
+        <button id="printChapterBtn" class="btn secondary-action hidden" type="button"
           aria-label="Print this chapter in large print">Print chapter</button>
       </div>
       <p id="bookNote" class="note" role="status"></p>
@@ -925,10 +925,10 @@ What happened, or what I wish for:</textarea>
          appends to today's journal entry with this chapter
          stamped on the line, and the reader stays put. -->
     <div id="chapterEndNav" class="chapter-end-nav hidden" role="group" aria-label="Chapter end">
-      <button id="chapterPrevEnd" class="btn chapter-end-btn" type="button">← Prev</button>
-      <button id="chapterNoteToggle" class="btn chapter-end-btn" type="button"
+      <button id="chapterPrevEnd" class="btn secondary-action chapter-end-btn" type="button">← Prev</button>
+      <button id="chapterNoteToggle" class="btn secondary-action chapter-end-btn" type="button"
         aria-expanded="false" aria-controls="chapterNote">✎ Note</button>
-      <button id="chapterNextEnd" class="btn chapter-end-btn" type="button">Next →</button>
+      <button id="chapterNextEnd" class="btn primary chapter-end-btn" type="button">Next →</button>
     </div>
     <div id="chapterNote" class="capture-note hidden">
       <label id="chapterNoteLabel" for="chapterNoteText"><strong>Note</strong></label>
@@ -988,7 +988,7 @@ What happened, or what I wish for:</textarea>
            atop Study. Radar selection, exact BSB;
            no streak, no guilt if skipped. -->
       <div class="quiet-read-entry">
-        <button id="quietReadBtn" class="btn quiet-read-entry-btn" type="button"
+        <button id="quietReadBtn" class="btn primary quiet-read-entry-btn" type="button"
           aria-haspopup="dialog" aria-controls="seedPopup"
           aria-label="3-Minute Quiet Read — observe, understand, apply">3-Minute Quiet Read</button>
         <p class="note quiet-read-entry-note">Radar selection · exact BSB · read, dig one word, reflect</p>
@@ -999,7 +999,7 @@ What happened, or what I wish for:</textarea>
            a daily quick-start. The old stacked lines
            merge into this one card. -->
       <div id="studyNext" class="study-next hidden">
-        <button id="studyNextBtn" class="btn study-next-btn" type="button"></button>
+        <button id="studyNextBtn" class="btn secondary-action study-next-btn" type="button"></button>
         <!-- One shared Study dismiss v169: this single
              ✕ is moved to whichever quiet line stands
              (next-step card, Continue, saved return);
@@ -1400,11 +1400,11 @@ What happened, or what I wish for:</textarea>
       <textarea id="journalText" rows="4" placeholder="What did you notice? What will you dig into? Saved on this device only."></textarea>
       <p class="journal-step-label">3 · Add</p>
       <div class="journal-add-row">
-        <button id="journalRefInsert" class="btn ref-insert-btn" type="button"
+        <button id="journalRefInsert" class="btn secondary-action ref-insert-btn" type="button"
           aria-label="Insert reference to where you are reading">@verse</button>
-        <button id="journalCurrentVerse" class="btn current-verse-btn" type="button"
+        <button id="journalCurrentVerse" class="btn secondary-action current-verse-btn" type="button"
           aria-label="Insert the current verse">+ Current Verse</button>
-        <button id="journalVoice" class="btn note-voice-btn hidden" type="button"
+        <button id="journalVoice" class="btn secondary-action note-voice-btn hidden" type="button"
           aria-pressed="false" aria-label="Speak your journal note">🎙 Speak</button>
       </div>
       <p id="journalVoiceStatus" class="note journal-voice-status" role="status"></p>
@@ -1613,6 +1613,7 @@ What happened, or what I wish for:</textarea>
         <section class="guide-chunk"><h4>1 · Pills and Points</h4>
           <p><strong>Pills:</strong> tap one choice at a time. Close returns exact.</p>
           <p><strong>Points:</strong> one idea per bullet. Best point first, then the rest.</p>
+          <p><strong>One primary action:</strong> each screen fills one next step. The rest stand quieter, or behind <strong>•••</strong> / More ways to dig.</p>
           <p>Less clutter. Scripture and source words stay whole.</p>
           <p><strong>◐ Quiet labels — said once, clearly:</strong> a small ◐ line marks Radar's own words or source background, never Scripture; quoted verses are exact BSB. After that the tiny label carries it, so the full sentence does not repeat on every card. <strong>ⓘ About this view</strong> gathers each screen's explanations behind one pill.</p></section>
         <section class="guide-chunk"><h4>2 · Listen &amp; Search</h4>
@@ -2153,14 +2154,14 @@ What happened, or what I wish for:</textarea>
   </div>
   <div class="walk-coach-actions">
     <button id="firstChapterAction" class="btn primary hidden" type="button">Go to Matthew 6:33</button>
-    <button id="firstChapterSkip" class="btn" type="button">Skip — just read</button>
+    <button id="firstChapterSkip" class="btn secondary-action" type="button">Skip — just read</button>
   </div>
 </div>
 <div id="walkCoach" class="walk-coach hidden" role="status" aria-live="polite">
   <p id="walkCoachText"></p>
   <div class="walk-coach-actions">
     <button id="walkCoachAction" class="btn primary hidden" type="button">Next</button>
-    <button id="walkExit" class="btn" type="button">Exit walk</button>
+    <button id="walkExit" class="btn secondary-action" type="button">Exit walk</button>
   </div>
 </div>
 

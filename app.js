@@ -1,3 +1,4 @@
+/* Primary action v358 (Joshua Dec 26, 2026 7:59 PM): one primary action per screen \u2014 each screen fills its single most important next step (Listen in the chapter row and verse pill, Next at chapter end, Save to Journal in the dive footer, Write in Journal in Quiet Read, Next stop on a trail, Merge on import, Done in recall, Next in a walk) and everything else stands quieter as a secondary action or behind overflow (\u2022\u2022\u2022, More ways to dig). Targets and labels unchanged. BSB untouched. Cache v358. */
 /* Untraced quiet v357 (Joshua Dec 26, 2026 7:58 PM): untraced words keep one subtle consistent treatment everywhere they stand \u2014 faint dotted underline with Study marks on (solid = traced), calm clean page with marks off, every word still taps into the same empty-state card. The first untraced dive carries one quiet line teaching the dotted mark, then never again (rests in walks). BSB untouched. Cache v357. */
 /* Settings density v356 (Joshua Dec 26, 2026 7:56 PM): Settings groups aggressively and progressively \u2014 text size is one A\u2212 / percent / A+ control, theme one Dark toggle, deep dive one selector; Word Panel classroom and the quick switches (study marks, ? marks, journal prompts) wait in an Advanced section that starts collapsed. Listen, Backup, Offline, Sources, Guide, and Make a request keep their summary rows. BSB untouched. Cache v356. */
 /* Unify header v355 (Joshua Dec 26, 2026 7:55 PM): one chrome, not two competing modes \u2014 while a word dive stands open the top Guide / place / Settings row and the bottom tabs step back completely (fade out, inert, hidden from assistive tech) and the dive panel takes over the screen; Close brings the chrome back in the same motion the panel leaves, focus returning exact. The dive header itself stays the one quiet row from v348. BSB untouched. Cache v355. */
@@ -7558,7 +7559,7 @@ function renderGuidedTrailStop(box) {
   actions.className = "guided-trail-actions";
   const dive = document.createElement("button");
   dive.type = "button";
-  dive.className = "btn primary guided-trail-dive";
+  dive.className = "btn secondary-action guided-trail-dive";
   dive.textContent = "Dive into “" + stop.word + "”" +
     (kid ? "" : " (" + stop.strongs + ")");
   dive.setAttribute("aria-label", "Dive into the word " +
@@ -9581,7 +9582,7 @@ function openBookPicker(keepScroll) {
       "Continue or recent books");
     const cont = document.createElement("button");
     cont.type = "button";
-    cont.className = "btn picker-quick-btn primary";
+    cont.className = "btn picker-quick-btn secondary-action";
     cont.textContent = "Resume \u00b7 " +
       BOOKMETA[bookIdx].name + " " + chapter +
       (anchorVerse > 1 ? ":" + anchorVerse : "");
@@ -12987,10 +12988,14 @@ function openVersePill(v, numEl) {
   });
   head.append(headSlot, label, headClose);
   pill.appendChild(head);
-  const mk = (text, aria, onTap) => {
+  const mk = (text, aria, onTap, primary) => {
     const btn = document.createElement("button");
     btn.type = "button";
-    btn.className = "btn verse-pill-btn";
+    /* Primary action v358: one filled next step
+       (Listen, or Note where Listen rests); every
+       other verse action stands quieter. */
+    btn.className = "btn verse-pill-btn " +
+      (primary ? "primary" : "secondary-action");
     btn.textContent = text;
     if (aria) btn.setAttribute("aria-label", aria);
     btn.addEventListener("click", ev => {
@@ -13004,7 +13009,7 @@ function openVersePill(v, numEl) {
     mk("▶ Listen", "Listen from " + ref, () => {
       closeVersePill();
       startListen(v);
-    });
+    }, true);
   }
   mk("Word-by-word", "Word-by-word peek for " + ref, btn => {
     let box = pill.querySelector(".word-by-word");
@@ -13086,7 +13091,7 @@ function openVersePill(v, numEl) {
     }
     try { els.journalText.focus({ preventScroll: true }); }
     catch (e) { els.journalText.focus(); }
-  });
+  }, !listenSupported);
   mk("Select range", "Select a verse range starting at " + ref +
     " — then tap another verse number", () => {
     closeVersePill();
@@ -13256,10 +13261,11 @@ function paintRangeBar() {
     : rangeRefText() + (rangeSel.capped
         ? " (first " + RANGE_MAX + " verses)" : "");
   bar.appendChild(label);
-  const mkB = (text, aria, fn) => {
+  const mkB = (text, aria, fn, primary) => {
     const btn = document.createElement("button");
     btn.type = "button";
-    btn.className = "btn range-bar-btn";
+    btn.className = "btn range-bar-btn " +
+      (primary ? "primary" : "secondary-action");
     btn.textContent = text;
     btn.setAttribute("aria-label", aria);
     btn.addEventListener("click", ev => {
@@ -13283,7 +13289,7 @@ function paintRangeBar() {
           if (btn.isConnected) btn.textContent = "Copy";
         }, 1800);
       });
-    });
+    }, true);
     if (listenSupported) {
       mkB("\u25b6 Listen", "Listen to " + rangeRefText(), () => {
         const from = rangeSel.from, to = rangeSel.to;
@@ -13571,7 +13577,7 @@ function openRecall(ref, trigger) {
    ["Hide all", 1], ["Show full verse", 0]].forEach(([text2, lv]) => {
     const b = document.createElement("button");
     b.type = "button";
-    b.className = "btn recall-btn";
+    b.className = "btn secondary-action recall-btn";
     b.textContent = text2;
     b.dataset.recallLevel = String(lv);
     b.setAttribute("aria-pressed", "false");
@@ -13764,7 +13770,7 @@ function openQuietRead(trigger, restoreSlotScroll) {
       });
       const readBtn = document.createElement("button");
       readBtn.type = "button";
-      readBtn.className = "btn quiet-read-btn";
+      readBtn.className = "btn secondary-action quiet-read-btn";
       readBtn.textContent = "Open in Read";
       readBtn.setAttribute("aria-label",
         "Open " + refLabel + " in the reader");
@@ -13804,7 +13810,7 @@ function openQuietRead(trigger, restoreSlotScroll) {
       if (dig) {
         const digBtn = document.createElement("button");
         digBtn.type = "button";
-        digBtn.className = "btn primary quiet-read-btn";
+        digBtn.className = "btn secondary-action quiet-read-btn";
         digBtn.textContent = "Dig \u201c" + dig.tok + "\u201d";
         digBtn.setAttribute("aria-label", "Dig the word " +
           dig.tok + " in " + BOOKMETA[q.b].name + " " +
@@ -17290,7 +17296,7 @@ function buildStepButton(delta) {
   const btn = document.createElement("button");
   btn.type = "button";
   btn.id = delta < 0 ? "panelWordPrev" : "panelWordNext";
-  btn.className = "btn bridge-btn panel-step-btn hidden";
+  btn.className = "btn secondary-action bridge-btn panel-step-btn hidden";
   btn.innerHTML = delta < 0
     ? "\u2190 <span class=\"step-word\">Prev</span>"
     : "<span class=\"step-word\">Next</span> \u2192";
@@ -18848,7 +18854,7 @@ function renderPanel() {
   footMenuBody.className = "panel-foot-menu-body hidden";
   const footMenuBtn = document.createElement("button");
   footMenuBtn.type = "button";
-  footMenuBtn.className = "btn bridge-btn panel-foot-menu-btn";
+  footMenuBtn.className = "btn secondary-action bridge-btn panel-foot-menu-btn";
   footMenuBtn.textContent = "\u2022\u2022\u2022";
   footMenuBtn.setAttribute("aria-label",
     "More word actions — Share, Copy Link, Compare");
@@ -31022,6 +31028,13 @@ function setupBackup() {
       const mergeBtnEl = $("importMergeBtn");
       if (mergeBtnEl)
         mergeBtnEl.classList.toggle("hidden", !canMerge);
+      /* Primary action v358: Merge (keep both) is
+         the one filled step; Replace stands quieter.
+         Restore alone keeps the filled step. */
+      $("importRestoreBtn").classList.toggle(
+        "primary", !canMerge);
+      $("importRestoreBtn").classList.toggle(
+        "secondary-action", canMerge);
       $("importRestoreBtn").textContent =
         canMerge ? "Replace all" : "Restore backup";
       $("importConfirmText").textContent =
@@ -31065,7 +31078,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v357";
+const OFFLINE_CACHE = "radar-reference-completion-v358";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

@@ -6366,3 +6366,31 @@ via OpenBible.info are CC BY 4.0. Full list in
       yet traced answer names it.
     Download All unchanged, 217 files, about
     92 MB. Cache v357.
+225dr. Primary action v358
+    (Dec 26, 2026; Joshua 7:59 PM).
+    Points:
+    - One primary action per screen:
+      each screen fills its single
+      most important next step —
+      Listen in the chapter row and
+      verse pill (Note where Listen
+      rests), Next at chapter end,
+      Save to Journal in the dive
+      footer, Write in Journal in
+      Quiet Read, Next stop on a
+      trail, Merge (keep both) on
+      import, Done in recall, Next
+      in a walk, Copy on a range.
+    - Everything else stands quieter
+      as a secondary action — same
+      target, same label, transparent
+      fill, muted ink, normal weight —
+      or behind overflow (•••, More
+      ways to dig). Prev/Next word
+      stepping, Practice remembering,
+      Exit walk, and Replace all no
+      longer compete with the step.
+    - Guide Pills and Points names
+      the rule. BSB untouched.
+    Download All unchanged, 217 files, about
+    92 MB. Cache v358.

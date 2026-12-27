@@ -6240,3 +6240,23 @@ body.dive-open .tabs{
 .settings-advanced-btn{width:100%;margin-top:10px}
 .settings-advanced-body{margin-top:6px}
 html[data-easy="on"] .text-size-btn{min-width:64px;min-height:60px}
+
+/* Primary action v358 (Joshua, Dec 26 2026,
+   7:59 PM): one primary action per screen.
+   The filled .btn.primary is the single next
+   step; secondary actions keep their full
+   target and label but stand quieter —
+   transparent fill, muted ink, normal weight —
+   so the eye lands on one step first. Never
+   color alone: fill + bold vs outline + plain. */
+.btn.secondary-action{
+  background:transparent; color:var(--muted);
+  border-color:var(--control-border);
+  font-weight:500; box-shadow:none;
+}
+.btn.secondary-action:hover,
+.btn.secondary-action:focus-visible{color:var(--text)}
+.panel-foot .secondary-action{flex:0 1 auto}
+.verse-pill-btn.secondary-action,
+.range-bar-btn.secondary-action{font-weight:500}
+@media print{.btn.secondary-action{color:#000}}
