@@ -167,7 +167,7 @@ if(q.get('mode')==='kid')document.body.classList.add('trail-focus');}}catch(e){}
         <button id="settingsListenSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Listen</strong><span id="settingsListenStatus">Normal speed</span></button>
         <button id="settingsBackupSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Backup</strong><span id="settingsBackupStatus">Never backed up</span></button>
         <button id="settingsOfflineSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Offline</strong><span id="settingsOfflineStatus">Offline: checking…</span></button>
-        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v344 · licenses</span></button>
+        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v345 · licenses</span></button>
         <button id="howtoBtn" class="settings-seed-pill settings-guide-seed" type="button"
           data-guide-context="settings" aria-haspopup="dialog"
           aria-expanded="false" aria-controls="seedPopup"
@@ -302,7 +302,7 @@ What happened, or what I wish for:</textarea>
       </div>
       <div id="settingsSourcesBody" class="settings-popup-body hidden">
         <p class="study-popup-intro">Where every word and source comes from.</p>
-        <p class="aa-version">Radar for Truth — v344</p>
+        <p class="aa-version">Radar for Truth — v345</p>
         <div class="study-popup-choices">
           <button id="bsbCountsChoice" class="study-popup-choice"
             type="button" aria-haspopup="dialog"
@@ -934,7 +934,7 @@ What happened, or what I wish for:</textarea>
       <div class="quiet-read-entry">
         <button id="quietReadBtn" class="btn quiet-read-entry-btn" type="button"
           aria-haspopup="dialog" aria-controls="seedPopup"
-          aria-label="3-Minute Quiet Read — read, dig one word, reflect">3-Minute Quiet Read</button>
+          aria-label="3-Minute Quiet Read — observe, understand, apply">3-Minute Quiet Read</button>
         <p class="note quiet-read-entry-note">Radar selection · exact BSB · read, dig one word, reflect</p>
       </div>
       <!-- Next step v138: one clear card atop Study —
@@ -1460,6 +1460,7 @@ What happened, or what I wish for:</textarea>
       <div class="settings-seeds guide-seeds guide-accordion-rows" role="group" aria-label="Guide sections">
         <button id="guideMissionSeed" class="settings-seed-pill guide-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Mission &amp; why the BSB</strong><span>Why Radar exists · 3 answers</span></button>
         <button id="guideQuickSeed" class="settings-seed-pill guide-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Quick reference</strong><span>7 steps in order</span></button>
+        <button id="guideHabitsSeed" class="settings-seed-pill guide-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>How to study · 4 Berean habits</strong><span>Observe · Understand · Apply</span></button>
         <button id="guideReadingSeed" class="settings-seed-pill guide-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Reading</strong><span>4 questions</span></button>
         <button id="guideDivesSeed" class="settings-seed-pill guide-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Word Dives &amp; Garden</strong><span>8 questions</span></button>
         <button id="guideOfflineSeed" class="settings-seed-pill guide-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Backups &amp; Offline</strong><span>5 questions · requests</span></button>
@@ -1554,6 +1555,16 @@ What happened, or what I wish for:</textarea>
           <p>Study: one next step, then Trails · Doctrine · Topics &amp; Foundations · Plans. Pills open choices. Garden rests last.</p>
           <p>Radar selection · Scripture quoted exactly. Settings: switches, then pills.</p></section>
       </div>
+      </div>
+      <div id="guideHabitsBody" class="guide-popup-body hidden">
+        <p class="study-popup-intro">Four habits, in order — the Bereans examined the Scriptures daily (Acts 17:11). Check it in the text.</p>
+      <ul class="quick-reference guide-habits">
+        <li><strong>Read the whole thought first:</strong> Read or listen to the whole chapter before zooming into single words.</li>
+        <li><strong>Watch for repeated words:</strong> Notice words an author repeats in a passage — they usually carry the main point.</li>
+        <li><strong>Let Scripture interpret Scripture:</strong> Check <strong>First mention</strong> and <strong>Related verses</strong> before leaning on outside notes.</li>
+        <li><strong>Turn one verse into one step:</strong> Save a single plain sentence in your Journal to practice today.</li>
+      </ul>
+        <button id="guideHabitsTry" class="btn primary guide-habits-try" type="button">Try 3-Minute Quiet Read →</button>
       </div>
       <div id="guideShortcutsBody" class="guide-popup-body hidden">
       <h3 id="guide-shortcuts">Keyboard shortcuts</h3>

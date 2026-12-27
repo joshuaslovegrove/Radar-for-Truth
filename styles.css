@@ -5969,3 +5969,14 @@ html:has(body.has-return){scroll-padding-bottom:calc(var(--tabbar-h) + var(--kb-
 .seed-garden-body .garden-filter-row{flex-wrap:wrap; overflow:visible; margin-bottom:10px}
 .seed-garden-body .seed-pill-row{margin-top:10px}
 .garden-stage-body .seed-garden-row{flex-wrap:wrap; overflow:visible}
+
+/* Study habits v345 */
+.quiet-read-habit{margin:2px 0 10px}
+.panel-verse-repeat{display:block;margin:8px 0 2px;min-height:48px;padding:8px 16px;border-radius:999px;border:1px solid var(--control-border);background:var(--chip);color:var(--text);font:inherit;font-weight:700;cursor:pointer}
+html[data-easy="on"] .panel-verse-repeat{min-height:60px}
+.word.repeat-word{background:var(--highlight);outline:2px solid var(--accent);outline-offset:1px;border-radius:6px}
+.repeat-bar{display:block;width:100%;margin:10px 0;min-height:48px;padding:8px 16px;border-radius:999px;border:1px solid var(--control-border);background:var(--chip);color:var(--text);font:inherit;font-weight:700;cursor:pointer}
+html[data-easy="on"] .repeat-bar{min-height:60px}
+.guide-habits-try{margin-top:14px;min-height:48px}
+html[data-easy="on"] .guide-habits-try{min-height:60px}
+@media print{.panel-verse-repeat,.repeat-bar{display:none !important}}

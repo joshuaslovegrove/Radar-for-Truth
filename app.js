@@ -1,3 +1,4 @@
+/* Study habits v345 (Joshua Dec 26, 2026 7:08 PM Gemini audit spec): Quiet Read steps framed Observe / Understand / Apply; Repeated-in-this-chapter chip beneath the pinned verse (exact English form or same traced Strong's lemma, tap returns with matches softly highlighted, dismiss tap/Esc); Guide How to study \u00b7 4 Berean habits row with Try 3-Minute Quiet Read road. No streaks, scores, or timers. BSB untouched. Cache v345. */
 /* Garden pill + popup v344 (Joshua Dec 26, 2026 5:27 PM): Garden pill breaks open into a popup — filter pills, then one pill per growth stage with true counts, each stage nested with its words; Study carries no long garden scroll. BSB untouched. Cache v344. */
 /* Journal pill rows wrap v343 (Joshua Dec 26, 2026 5:22 PM screenshot): Add pills, sentence starters, and Past-entries filter chips wrap in full instead of clipping sideways behind a scrollbar; empty-state and Kid prompts say tap Save, matching the pill. BSB untouched. Cache v343. */
 /* Study marks off everywhere v342 (Joshua Dec 26, 2026 5:17 PM screenshot): marks-off scope widened from #verses to every tappable .word, so Foundations worksheets read calm with marks off; words stay tappable, Guide examples untouched. BSB untouched. Cache v342. */
@@ -10065,6 +10066,16 @@ function renderChapter() {
         const b = document.createElement("button");
         b.type = "button";
         b.className = entry ? "word deep-word" : "word";
+        /* Repeated highlight v345: soft mark on
+           every match while the repeat bar stands;
+           re-renders keep it until dismissed. */
+        if (repeatHighlight &&
+            repeatHighlight.book === bookIdx &&
+            repeatHighlight.chapter === chapter &&
+            repeatMatch(part, repeatHighlight.word,
+              repeatHighlight.nums, bookIdx)) {
+          b.classList.add("repeat-word");
+        }
         b.textContent = part;
         /* Roving focus v224: one Tab stop for the whole
            chapter's words (set after render); arrows do
@@ -13369,14 +13380,23 @@ function openQuietRead(trigger) {
       const refLabel = BOOKMETA[q.b].name + " " + q.c + ":" +
         verses[0].v + (verses.length > 1
           ? "\u2013" + verses[verses.length - 1].v : "");
-      const step = (n, title) => {
+      const step = (n, title, habit) => {
         const h = document.createElement("h3");
         h.className = "quiet-read-step";
         h.textContent = n + " \u00b7 " + title;
         body.appendChild(h);
+        /* Study habits v345: each step names the
+           repeatable loop — Observe, Understand,
+           Apply — one calm line, no streak/score. */
+        const p = document.createElement("p");
+        p.className = "note quiet-read-habit";
+        p.textContent = habit;
+        body.appendChild(p);
         return h;
       };
-      step(1, "Read");
+      step(1, "Observe \u2014 Read",
+        "Read the whole passage in context first, " +
+        "before tapping any word.");
       const refLine = document.createElement("p");
       refLine.className = "quiet-read-ref";
       refLine.textContent = refLabel + " (BSB)";
@@ -13405,7 +13425,9 @@ function openQuietRead(trigger) {
         });
       });
       body.appendChild(readBtn);
-      step(2, "Dig one word");
+      step(2, "Understand \u2014 Dig one word",
+        "Tap one repeated or load-bearing word to " +
+        "see its plain sense and root.");
       const stop = new Set(("the and for with that this " +
         "from were was are has have had not but all " +
         "they them then than into upon over unto").split(" "));
@@ -13449,7 +13471,9 @@ function openQuietRead(trigger) {
           "Open it in Read and tap any word.";
         body.appendChild(none);
       }
-      step(3, "Reflect");
+      step(3, "Apply \u2014 Reflect",
+        "Write one honest sentence in your Journal " +
+        "to carry today.");
       const question = document.createElement("p");
       question.className = "quiet-read-question";
       question.textContent = "What one true thing in " +
@@ -16979,6 +17003,86 @@ function guidedContextFor(ref) {
       : "book overview for " + meta.name +
         " as a whole" };
 }
+
+/* Repeated in this chapter v345 (Joshua Dec 26,
+   2026 7:08 PM Gemini audit spec): a quiet factual
+   chip beneath the pinned verse when the tapped
+   word stands 2+ times in its chapter — exact
+   English form (case aside, sentence starts) or
+   the same traced Strong's lemma. Tap returns to
+   the chapter with matches softly highlighted;
+   the bar's tap or Esc dismisses. No score. */
+let repeatHighlight = null;
+function repeatMatch(tok, word, nums, b) {
+  if (tok.toLowerCase() === word.toLowerCase()) return true;
+  if (!nums.length) return false;
+  const e = entryFor(tok, b);
+  if (!e || !e.strongs) return false;
+  return parseStrongsNumbers(e.strongs)
+    .some(n => nums.includes(n));
+}
+function repeatedInChapter(ref, word) {
+  const data = window.RADAR_BOOKS[BOOKMETA[ref[0]].name];
+  const texts = data && data.chapters[ref[1] - 1];
+  if (!texts) return null;
+  const entry = entryFor(word, ref[0]);
+  const nums = entry && entry.strongs
+    ? parseStrongsNumbers(entry.strongs) : [];
+  let count = 0;
+  texts.forEach(t => {
+    (t || "").split(/([A-Za-z]+(?:['\u2019][A-Za-z]+)?)/g)
+      .forEach(part => {
+        if (/^[A-Za-z]/.test(part) &&
+            repeatMatch(part, word, nums, ref[0])) count++;
+      });
+  });
+  return count >= 2 ? { count, nums } : null;
+}
+function clearRepeatHighlight() {
+  repeatHighlight = null;
+  document.querySelectorAll(".word.repeat-word")
+    .forEach(el => el.classList.remove("repeat-word"));
+  const bar = document.getElementById("repeatBar");
+  if (bar) bar.remove();
+}
+function paintRepeatBar() {
+  const old = document.getElementById("repeatBar");
+  if (old) old.remove();
+  if (!repeatHighlight ||
+      repeatHighlight.book !== bookIdx ||
+      repeatHighlight.chapter !== chapter) return;
+  const bar = document.createElement("button");
+  bar.type = "button";
+  bar.id = "repeatBar";
+  bar.className = "repeat-bar";
+  bar.textContent = "\u201c" + repeatHighlight.word +
+    "\u201d repeated " + repeatHighlight.count +
+    "\u00d7 in this chapter \u2014 tap to clear \u2715";
+  bar.setAttribute("aria-label", "Clear the repeated-word " +
+    "highlight for " + repeatHighlight.word);
+  bar.addEventListener("click", clearRepeatHighlight);
+  els.verses.before(bar);
+}
+function showRepeatedInChapter(ref, word, info) {
+  repeatHighlight = { book: ref[0], chapter: ref[1],
+    verse: ref[2], word, count: info.count,
+    nums: info.nums };
+  closePanel(true, null, true);
+  if (bookIdx !== ref[0] || chapter !== ref[1]) {
+    goTo(ref[0], ref[1], ref[2],
+      { highlight: { from: ref[2], to: ref[2] } });
+  } else if (!els.verses.querySelector(".word")) {
+    renderChapter();
+  }
+  paintRepeatBar();
+  /* Paint the standing word buttons too — the
+     chapter was rendered before the chip tap. */
+  els.verses.querySelectorAll(".word").forEach(el => {
+    el.classList.toggle("repeat-word",
+      repeatMatch(el.textContent, word, info.nums,
+        ref[0]));
+  });
+}
 function paintPanelVerse() {
   if (!els.panelVerse) return;
   const ref = panelVerseRef();
@@ -17096,6 +17200,30 @@ function paintPanelVerse() {
     }
   }
   els.panelVerse.appendChild(line);
+  /* Repeated chip v345: directly beneath the
+     pinned verse, only where the reader tapped
+     the word in this chapter; rests in walks. */
+  if (!walk && sheetMark && sheetMark.book === ref[0] &&
+      sheetMark.chapter === ref[1] &&
+      sheetMark.v === ref[2]) {
+    const repInfo = repeatedInChapter(ref, sheetMark.word);
+    if (repInfo) {
+      const chip = document.createElement("button");
+      chip.type = "button";
+      chip.className = "panel-verse-repeat";
+      chip.textContent = "Repeated " + repInfo.count +
+        "\u00d7 in this chapter";
+      chip.setAttribute("aria-label", "\u201c" +
+        sheetMark.word + "\u201d is repeated " +
+        repInfo.count + " times in " +
+        BOOKMETA[ref[0]].name + " " + ref[1] +
+        " \u2014 return and highlight each one");
+      const word = sheetMark.word, r = ref.slice();
+      chip.addEventListener("click", () =>
+        showRepeatedInChapter(r, word, repInfo));
+      els.panelVerse.appendChild(chip);
+    }
+  }
   /* Guided context v323: directly beneath the
      pinned verse, Guided only, rests in walks
      so their exact steps stand alone. */
@@ -30328,7 +30456,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v344";
+const OFFLINE_CACHE = "radar-reference-completion-v345";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
@@ -31534,6 +31662,8 @@ const GUIDE_SEEDS = [
    "Mission & why the BSB"],
   ["quick", "guideQuickSeed", "guideQuickBody",
    "Quick reference"],
+  ["habits", "guideHabitsSeed", "guideHabitsBody",
+   "How to study \u00b7 4 Berean habits"],
   ["reading", "guideReadingSeed", "guideReadingBody",
    "Reading — common questions"],
   ["dives", "guideDivesSeed", "guideDivesBody",
@@ -31611,7 +31741,8 @@ function buildGuideChoices() {
      reference and Keyboard are not question groups,
      wherever they stand in the seed order (v309). */
   GUIDE_SEEDS.filter(([key]) =>
-    key !== "quick" && key !== "shortcuts")
+    key !== "quick" && key !== "shortcuts" &&
+    key !== "habits")
     .forEach(([, , bodyId]) => {
     const body = document.getElementById(bodyId);
     if (!body || body.querySelector(".guide-choices")) return;
@@ -31670,6 +31801,15 @@ function setupGuideSearch() {
      there"): the mission card carries its own pill
      opening Mission & why the BSB in place; Close
      returns exact to this pill. */
+  /* Berean habits v345: Try road leaves the Guide
+     for Study's Quiet Read, popup closed clean. */
+  const habitsTry = $("guideHabitsTry");
+  if (habitsTry) habitsTry.addEventListener("click", () => {
+    closeAllSeedPopups(false);
+    showView("study");
+    const qBtn = document.getElementById("quietReadBtn");
+    if (qBtn) openQuietRead(qBtn);
+  });
   const missionPill = $("guideMissionPill");
   if (missionPill) missionPill.addEventListener(
     "click", () => openGuideSeed("mission",
@@ -31706,6 +31846,16 @@ function setupGuideSearch() {
           guideAnswerBody(chunk, false), title)
       });
     });
+  /* Berean habits v345: search lands the habits
+     row whole, Try road included. */
+  const habitsBody = document.getElementById("guideHabitsBody");
+  if (habitsBody) guideItems.push({
+    title: "How to study \u00b7 4 Berean habits",
+    hay: ("how to study berean habits observe " +
+      "understand apply repeated words " +
+      habitsBody.textContent).toLowerCase(),
+    open: btn => openGuideSeed("habits", btn)
+  });
   document.querySelectorAll(
     "#guideShortcutsBody .quick-reference li")
     .forEach(li => {
@@ -32043,6 +32193,10 @@ document.addEventListener("keydown", e => {
   if (e.key === "Escape") {
     if (versePillEl) { closeVersePill(); return; }
     if (rangeSel) { clearRangeSelection(); return; }
+    if (repeatHighlight &&
+        els.panel.classList.contains("hidden")) {
+      clearRepeatHighlight(); return;
+    }
     if (!els.panel.classList.contains("hidden")) {
       closeSheetKeepPlace(); return;
     }

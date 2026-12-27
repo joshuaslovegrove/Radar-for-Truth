@@ -6000,3 +6000,26 @@ via OpenBible.info are CC BY 4.0. Full list in
       popups and digs again.
     Download All unchanged, 217 files, about
     92 MB. Cache v344.
+
+225de. Study habits v345
+    (Dec 26, 2026; Joshua 7:08 PM
+    Gemini audit spec).
+    Points:
+    - 3-Minute Quiet Read steps framed
+      Observe, Understand, Apply, each
+      with one calm habit line. No
+      streaks, scores, or timers.
+    - Repeated-in-this-chapter chip
+      beneath the pinned verse where
+      the tapped word stands 2+ times
+      (exact English form or same
+      traced Strong's lemma); tap
+      returns with matches softly
+      highlighted, bar tap or Esc
+      dismisses.
+    - Guide row: How to study, 4
+      Berean habits, points in order,
+      with a Try 3-Minute Quiet Read
+      road into Study.
+    Download All unchanged, 217 files, about
+    92 MB. Cache v345.
