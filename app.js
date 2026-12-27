@@ -1,3 +1,4 @@
+/* Saves wait for import v397 (Copilot, Joshua Dec 26 2026 10:57 PM): ordinary saves and removals in another tab waited for nothing while an import held the lock, so a save landing mid-import could be erased by a failing import's rollback restoring its earlier snapshot. An import now announces its window (per-tab record, heartbeat, broadcast) before queueing; an ordinary save or removal that sees a fresh import window from another tab waits its turn — pending plus a flagged recovery copy — and lands with a fresh stamp when the import finishes, so rollback can never erase it. A reload mid-wait restores the flagged row unless a genuinely newer save superseded it. BSB untouched. Cache v397. */
 /* Serialize import v396 (Copilot, Joshua Dec 26 2026 10:53 PM): backup import replaces or merges through a sequence of removes and writes, so another tab exporting partway through could snapshot a mixed backup. The whole import — merge computed inside, snapshot, writes, and rollback — now holds the same cross-tab recovery/export lock, and exports wait for it; recovery writes the import starts drain before the lock releases, so a refused rollback word cannot land after an export that queued during the import. Without Web Locks the import announces in-flight and Export retries around it. BSB untouched. Cache v396. */
 /* Serialize recovery v395 (Copilot, Joshua Dec 26 2026 10:47 PM): a refused save in another tab could start after Export read recovery but before its snapshot, and its asynchronous recovery put could land too late for the file. Recovery puts/deletes, reconciliation, and the Export/Share/journal snapshot now serialize on one cross-tab Web Lock, so a write that started first lands before the snapshot reads, and a write that starts after the snapshot is plainly after it. Browsers without Web Locks announce in-flight recovery writes and Export retries its snapshot if one is detected, failing closed if writes keep landing. BSB untouched. Cache v395. */
 /* Malformed recovery v394 (Copilot, Joshua Dec 26 2026 10:42 PM): a recovery row without a string key and value was silently skipped while reconciliation could still report checked, letting Export proceed past unchecked recovery data. Malformed rows are now an explicit reconciliation failure: preserved untouched in IndexedDB, held raw in memory, named in a plain warning with a Keep raw recovery copy road for diagnosis, and Export fails closed while they stand. Valid rows beside them still restore. BSB untouched. Cache v394. */
@@ -3517,7 +3518,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 396;
+const RADAR_BUILD = 397;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -3962,6 +3963,12 @@ try {
           d.tab !== writeTabId) {
         recoveryBroadcastSeq++;
       }
+      if (d && d.type === "import-window" &&
+          d.tab !== writeTabId &&
+          typeof scheduleDeferredImportFlush ===
+            "function") {
+        scheduleDeferredImportFlush();
+      }
     };
   }
 } catch (e) { recoveryChannel = null; }
@@ -4049,11 +4056,148 @@ function recoveryWriteMarker() {
       recoveryBroadcastSeq,
     inflight: inflight.length };
 }
-function recoveryPutNow(key, value, stamp) {
+/* Saves wait for import v397 (Copilot): an
+   import announces its window before queueing
+   for the lock — a per-tab record outside the
+   radar.* backup prefix, heartbeat-refreshed,
+   plus a broadcast — so an ordinary save or
+   removal in another tab can see the import
+   and wait its turn instead of landing inside
+   it, where a failing import's rollback would
+   restore its earlier snapshot over the save.
+   The waiting write stays pending and in
+   recovery (flagged with the import id), then
+   lands with a fresh stamp when the window
+   ends; a reload mid-wait restores the flagged
+   row unless a genuinely newer save after the
+   import superseded it. A crashed import tab
+   stops heartbeating, so its window goes stale
+   and waiting writes land anyway. Honest
+   limit: a tab older than v397 announces no
+   window and defers nothing — the v391 fence
+   stops its normal saves when a newer build
+   stands, and warns in the newer tab. */
+const IMPORT_WINDOW_PREFIX = "radar-import-window:";
+let deferredImportWrites = [];
+let deferredImportTimer = null;
+function readImportWindows() {
+  const out = [];
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (!k ||
+          k.indexOf(IMPORT_WINDOW_PREFIX) !== 0) {
+        continue;
+      }
+      try {
+        const w = JSON.parse(
+          localStorage.getItem(k) || "null");
+        if (w && typeof w.id === "string" &&
+            typeof w.tab === "string" &&
+            typeof w.startedAt === "number") {
+          out.push(w);
+        }
+      } catch (e) { /* unreadable window ignored */ }
+    }
+  } catch (e) { /* treated as no import running */ }
+  return out;
+}
+function importWindowActiveElsewhere() {
+  let active = null;
+  readImportWindows().forEach(w => {
+    if (w.tab === writeTabId || w.endedAt) return;
+    const beat = w.heartbeatAt || w.startedAt;
+    if (Date.now() - beat > 15000) return;
+    if (!active || w.startedAt > active.startedAt) {
+      active = w;
+    }
+  });
+  return active;
+}
+function showImportWaitNotice() {
+  try {
+    let box = document.getElementById("importWait");
+    if (!box) {
+      box = document.createElement("div");
+      box.id = "importWait";
+      box.className = "storage-failure";
+      box.setAttribute("role", "alert");
+      const text = document.createElement("span");
+      text.className = "import-wait-text";
+      box.append(text);
+      document.body.appendChild(box);
+    }
+    box.querySelector(".import-wait-text").textContent =
+      "A backup import is running in another tab. " +
+      "This save is waiting its turn so the import " +
+      "cannot overwrite it; it will land when the " +
+      "import finishes, and the words also ride " +
+      "Export (.json) meanwhile.";
+    box.classList.remove("hidden");
+  } catch (e) { /* notice is best-effort; wait stands */ }
+}
+function hideImportWaitNotice() {
+  try {
+    const box = document.getElementById("importWait");
+    if (box) box.classList.add("hidden");
+  } catch (e) { /* best-effort */ }
+}
+function scheduleDeferredImportFlush() {
+  if (!deferredImportWrites.length ||
+      deferredImportTimer) {
+    return;
+  }
+  deferredImportTimer = setTimeout(() => {
+    deferredImportTimer = null;
+    flushDeferredImportWrites();
+  }, 250);
+}
+function flushDeferredImportWrites() {
+  if (!deferredImportWrites.length) return;
+  if (importWindowActiveElsewhere()) {
+    scheduleDeferredImportFlush();
+    return;
+  }
+  const queue = deferredImportWrites;
+  deferredImportWrites = [];
+  queue.forEach(op => {
+    if (op.removed) safeLocalRemoveNow(op.key);
+    else safeLocalSetNow(op.key, op.value, op.quiet);
+  });
+  if (!deferredImportWrites.length) {
+    hideImportWaitNotice();
+  }
+}
+function deferWriteDuringImport(key, value, quiet,
+    removed, window) {
+  const stamp = makeWriteStamp();
+  if (!removed) {
+    pendingFailedWrites[key] = value;
+    pendingWriteStamps[key] = stamp;
+  }
+  recoveryPut(key, removed ? "" : value, stamp,
+    { deferredImportId: window.id,
+      removed: !!removed });
+  const op = { key, value, quiet,
+    removed: !!removed };
+  const at = deferredImportWrites.findIndex(
+    o => o.key === key);
+  if (at >= 0) deferredImportWrites[at] = op;
+  else deferredImportWrites.push(op);
+  if (!quiet) showImportWaitNotice();
+  scheduleDeferredImportFlush();
+  return false;
+}
+function recoveryPutNow(key, value, stamp, extra) {
   recoveryKeysKnown.add(key);
+  const row = { key, value, stamp,
+    at: stamp ? stamp[0] : Date.now() };
+  if (extra && extra.deferredImportId) {
+    row.deferredImportId = extra.deferredImportId;
+  }
+  if (extra && extra.removed) row.removed = true;
   return recoveryTx("readwrite", store =>
-    store.put({ key, value, stamp,
-      at: stamp ? stamp[0] : Date.now() }))
+    store.put(row))
     .then(ok => {
       recoveryDurable = ok !== false;
       if (typeof showStorageFailure === "function" &&
@@ -4063,13 +4207,13 @@ function recoveryPutNow(key, value, stamp) {
       return recoveryDurable;
     });
 }
-function recoveryPut(key, value, stamp) {
+function recoveryPut(key, value, stamp, extra) {
   recoveryKeysKnown.add(key);
   beginRecoveryWrite();
   const run = importLockHeld
-    ? recoveryPutNow(key, value, stamp)
+    ? recoveryPutNow(key, value, stamp, extra)
     : withRecoveryLock(() =>
-        recoveryPutNow(key, value, stamp));
+        recoveryPutNow(key, value, stamp, extra));
   const result = run
     .then(ok => { endRecoveryWrite(); return ok; },
       () => {
@@ -4109,12 +4253,24 @@ function recoveryDelete(key) {
   return result;
 }
 function safeLocalSet(key, value, quiet) {
+  if (!importLockHeld &&
+      key.indexOf(IMPORT_WINDOW_PREFIX) !== 0) {
+    const window = importWindowActiveElsewhere();
+    if (window) {
+      return deferWriteDuringImport(key, value,
+        quiet, false, window);
+    }
+  }
+  return safeLocalSetNow(key, value, quiet);
+}
+function safeLocalSetNow(key, value, quiet) {
   if (key === WRITE_STAMPS_KEY ||
       key.indexOf(WRITE_STAMP_PREFIX) === 0 ||
       key === BUILD_FENCE_KEY ||
       key.indexOf(BUILD_TAB_PREFIX) === 0 ||
       key === RECOVERY_GENERATION_KEY ||
-      key.indexOf(RECOVERY_INFLIGHT_PREFIX) === 0) {
+      key.indexOf(RECOVERY_INFLIGHT_PREFIX) === 0 ||
+      key.indexOf(IMPORT_WINDOW_PREFIX) === 0) {
     /* Stamp storage itself is never stamped. */
     try { localStorage.setItem(key, value); return true; }
     catch (e) { return false; }
@@ -4184,12 +4340,24 @@ function safeLocalSet(key, value, quiet) {
   }
 }
 function safeLocalRemove(key) {
+  if (!importLockHeld &&
+      key.indexOf(IMPORT_WINDOW_PREFIX) !== 0) {
+    const window = importWindowActiveElsewhere();
+    if (window) {
+      return deferWriteDuringImport(key, "", false,
+        true, window);
+    }
+  }
+  return safeLocalRemoveNow(key);
+}
+function safeLocalRemoveNow(key) {
   if (key === WRITE_STAMPS_KEY ||
       key.indexOf(WRITE_STAMP_PREFIX) === 0 ||
       key === BUILD_FENCE_KEY ||
       key.indexOf(BUILD_TAB_PREFIX) === 0 ||
       key === RECOVERY_GENERATION_KEY ||
-      key.indexOf(RECOVERY_INFLIGHT_PREFIX) === 0) {
+      key.indexOf(RECOVERY_INFLIGHT_PREFIX) === 0 ||
+      key.indexOf(IMPORT_WINDOW_PREFIX) === 0) {
     try { localStorage.removeItem(key); return true; }
     catch (e) { return false; }
   }
@@ -4262,6 +4430,10 @@ function safeLocalRemove(key) {
    warning rests if nothing else is pending. */
 window.addEventListener("storage", e => {
   if (!e.key) return;
+  if (e.key.indexOf(IMPORT_WINDOW_PREFIX) === 0) {
+    scheduleDeferredImportFlush();
+    return;
+  }
   /* Fence older tabs v391: a newer build's
      announcement fences this tab; a save from
      a tab with no presence record, or an older
@@ -4455,6 +4627,78 @@ function restoreRecoveryWritesLocked() {
         recoveryKeysKnown.add(row.key);
         const rowStamp = Array.isArray(row.stamp)
           ? row.stamp : [row.at || 0, 0, ""];
+        if (row.deferredImportId) {
+          /* Saves wait for import v397: this write
+             waited out an import, so the import's
+             own writes and rollback stamps — all
+             inside its window — must not discard
+             it as stale. Only a save genuinely
+             newer than the window's end (or any
+             newer save when the window record is
+             gone, meaning a later import replaced
+             it) supersedes the waiting write. It
+             lands under a fresh stamp, removal
+             included. */
+          const win = readImportWindows().find(
+            w => w.id === row.deferredImportId);
+          const standing = readWriteStamp(row.key);
+          const windowEnd = win
+            ? (win.endedAt ||
+              (win.heartbeatAt || win.startedAt) +
+                15000)
+            : null;
+          const superseded = standing &&
+            compareWriteStamps(standing, rowStamp) > 0 &&
+            (windowEnd === null ||
+              standing[0] > windowEnd);
+          if (superseded) {
+            if (pendingFailedWrites[row.key] ===
+                row.value) {
+              delete pendingFailedWrites[row.key];
+              delete pendingWriteStamps[row.key];
+            }
+            recoveryDeleteNow(row.key);
+            return;
+          }
+          const fresh = makeWriteStamp();
+          const failure = {};
+          if (!recordWriteStamp(row.key, fresh,
+              row.removed ? { removed: true }
+                : { value: row.value }, failure)) {
+            if (failure.reason === "stale") {
+              recoveryDeleteNow(row.key);
+            } else {
+              if (!row.removed) {
+                pendingFailedWrites[row.key] =
+                  row.value;
+                pendingWriteStamps[row.key] = rowStamp;
+              }
+              recoveryDurable = true;
+              checked = false;
+            }
+            return;
+          }
+          try {
+            if (row.removed) {
+              localStorage.removeItem(row.key);
+            } else {
+              localStorage.setItem(row.key, row.value);
+            }
+            delete pendingFailedWrites[row.key];
+            delete pendingWriteStamps[row.key];
+            recoveryDeleteNow(row.key);
+            restored++;
+          } catch (e) {
+            if (row.removed) {
+              checked = false;
+            } else {
+              pendingFailedWrites[row.key] = row.value;
+              pendingWriteStamps[row.key] = rowStamp;
+              recoveryDurable = true;
+            }
+          }
+          return;
+        }
         if (pendingFailedWrites[row.key] != null &&
             pendingFailedWrites[row.key] !== row.value &&
             compareWriteStamps(
@@ -4724,6 +4968,46 @@ function recoverySnapshotForExport(makeSnapshot,
    saves and warns in the newer tab; reload it
    before importing or exporting there. */
 function serializeBackupImport(runImport) {
+  /* Saves wait for import v397: announce the
+     import window before queueing, heartbeat
+     while it runs, and stamp its end after the
+     lock releases, so ordinary saves in other
+     tabs wait instead of landing inside the
+     import where rollback could erase them.
+     Ended windows older than a day are pruned
+     here so per-tab records stay bounded. */
+  const windowId = writeTabId + ":" + Date.now() +
+    ":" + Math.random().toString(36).slice(2, 8);
+  const windowKey = IMPORT_WINDOW_PREFIX + writeTabId;
+  const writeWindow = endedAt => {
+    try {
+      localStorage.setItem(windowKey, JSON.stringify({
+        id: windowId, tab: writeTabId,
+        startedAt: windowStartedAt,
+        heartbeatAt: Date.now(),
+        endedAt: endedAt || null }));
+    } catch (e) { /* broadcast road still stands */ }
+  };
+  const windowStartedAt = Date.now();
+  try {
+    readImportWindows().forEach(w => {
+      if (w.endedAt &&
+          Date.now() - w.endedAt > 86400000) {
+        localStorage.removeItem(
+          IMPORT_WINDOW_PREFIX + w.tab);
+      }
+    });
+  } catch (e) { /* pruning is best-effort */ }
+  writeWindow(null);
+  const heartbeat = setInterval(
+    () => writeWindow(null), 5000);
+  try {
+    if (recoveryChannel) {
+      recoveryChannel.postMessage(
+        { type: "import-window", phase: "start",
+          tab: writeTabId });
+    }
+  } catch (e) { /* marker road still stands */ }
   beginRecoveryWrite();
   const section = async () => {
     importLockHeld = true;
@@ -4740,9 +5024,21 @@ function serializeBackupImport(runImport) {
       importRecoveryWrites = null;
     }
   };
+  const finishWindow = () => {
+    clearInterval(heartbeat);
+    writeWindow(Date.now());
+    try {
+      if (recoveryChannel) {
+        recoveryChannel.postMessage(
+          { type: "import-window", phase: "end",
+            tab: writeTabId });
+      }
+    } catch (e) { /* marker road still stands */ }
+    endRecoveryWrite();
+  };
   return withRecoveryLock(section).then(
-    result => { endRecoveryWrite(); return result; },
-    err => { endRecoveryWrite(); throw err; });
+    result => { finishWindow(); return result; },
+    err => { finishWindow(); throw err; });
 }
 
 /* Quiet reliability v86: count real activity since the
@@ -32825,7 +33121,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v396";
+const OFFLINE_CACHE = "radar-reference-completion-v397";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

@@ -7607,6 +7607,58 @@ via OpenBible.info are CC BY 4.0. Full list in
     Download All unchanged, 217 files, about
     92 MB. Cache v396.
 
+225fe. Saves wait for import v397
+    - Ordinary saves and removals
+      in another tab wrote directly
+      while an import held the lock,
+      so a save landing mid-import
+      could be erased by a failing
+      import's rollback restoring
+      its earlier snapshot (Copilot
+      audit).
+    - An import now announces its
+      window before queueing: a
+      per-tab record outside the
+      backup prefix, heartbeat-
+      refreshed, plus a broadcast.
+    - An ordinary save or removal
+      seeing a fresh import window
+      from another tab waits its
+      turn: pending plus a flagged
+      recovery copy, a plain waiting
+      notice, then it lands with a
+      fresh stamp when the import
+      finishes. Rollback cannot
+      erase it.
+    - A reload mid-wait restores
+      the flagged recovery row over
+      the import's own stamps; only
+      a save genuinely newer than
+      the window's end supersedes
+      it. A crashed import tab stops
+      heartbeating and its window
+      goes stale, so waiting writes
+      land anyway.
+    - Honest limit: a tab older
+      than v397 announces no window
+      and defers nothing (the v391
+      fence stops its normal saves
+      when a newer build stands and
+      warns in the newer tab).
+    - Test cases: concurrent save
+      during failing import waits
+      and survives rollback,
+      concurrent removal waits,
+      reload mid-wait restores
+      flagged row, post-import newer
+      save wins, ordinary save lands
+      immediately, in
+      scripts/test-recovery-conflict.mjs
+      (143 cases).
+    BSB untouched.
+    Download All unchanged, 217 files, about
+    92 MB. Cache v397.
+
 ## Design hierarchy (for builders)
 
 Moved out of the reader Guide in v377; readers

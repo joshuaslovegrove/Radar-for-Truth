@@ -11,7 +11,8 @@
    10:39 PM; v394 malformed-recovery case,
    10:42 PM; v395 serialize-recovery case,
    10:47 PM; v396 serialize-import case,
-   10:53 PM).
+   10:53 PM; v397 saves-wait-for-import case,
+   10:57 PM).
    Extracts compareWriteStamps and recoveryDecision
    from app.js itself, then simulates two tabs
    sharing one localStorage, one write-stamp map,
@@ -243,6 +244,11 @@ const KEY = "radar.journal";
     "const RECOVERY_INFLIGHT_PREFIX =" +
     " \"radar-recovery-inflight:\";\n" +
     "let fencedByNewerBuild = 0;\n" +
+    "let importLockHeld = false;\n" +
+    "const IMPORT_WINDOW_PREFIX =" +
+    " \"radar-import-window:\";\n" +
+    "let deferredImportWrites = [];\n" +
+    "let deferredImportTimer = null;\n" +
     "function showBuildFenceWarning() {}\n" +
     "const writeTabId = \"tabB\";\n" +
     "let writeSeq = 0;\n" +
@@ -268,7 +274,15 @@ const KEY = "radar.journal";
     extract("readWriteCommit") + "\n" +
     extract("reapplyWriteCommit") + "\n" +
     extract("recordWriteStamp") + "\n" +
+    extract("readImportWindows") + "\n" +
+    extract("importWindowActiveElsewhere") + "\n" +
+    extract("showImportWaitNotice") + "\n" +
+    extract("hideImportWaitNotice") + "\n" +
+    extract("scheduleDeferredImportFlush") + "\n" +
+    extract("flushDeferredImportWrites") + "\n" +
+    extract("deferWriteDuringImport") + "\n" +
     extract("safeLocalSet") + "\n" +
+    extract("safeLocalSetNow") + "\n" +
     "return { safeLocalSet, pendingFailedWrites,\n" +
     "  pendingWriteStamps, recoveryDecision,\n" +
     "  readWriteStamp };");
@@ -358,6 +372,11 @@ const KEY = "radar.journal";
     "const RECOVERY_INFLIGHT_PREFIX =" +
     " \"radar-recovery-inflight:\";\n" +
     "let fencedByNewerBuild = 0;\n" +
+    "let importLockHeld = false;\n" +
+    "const IMPORT_WINDOW_PREFIX =" +
+    " \"radar-import-window:\";\n" +
+    "let deferredImportWrites = [];\n" +
+    "let deferredImportTimer = null;\n" +
     "function showBuildFenceWarning() {}\n" +
     "const writeTabId = \"tabA\";\n" +
     "let writeSeq = 0;\n" +
@@ -386,8 +405,17 @@ const KEY = "radar.journal";
     extract("readWriteCommit") + "\n" +
     extract("reapplyWriteCommit") + "\n" +
     extract("recordWriteStamp") + "\n" +
+    extract("readImportWindows") + "\n" +
+    extract("importWindowActiveElsewhere") + "\n" +
+    extract("showImportWaitNotice") + "\n" +
+    extract("hideImportWaitNotice") + "\n" +
+    extract("scheduleDeferredImportFlush") + "\n" +
+    extract("flushDeferredImportWrites") + "\n" +
+    extract("deferWriteDuringImport") + "\n" +
     extract("safeLocalSet") + "\n" +
+    extract("safeLocalSetNow") + "\n" +
     extract("safeLocalRemove") + "\n" +
+    extract("safeLocalRemoveNow") + "\n" +
     "return { safeLocalSet, safeLocalRemove,\n" +
     "  pendingFailedWrites, pendingWriteStamps,\n" +
     "  recoveryDecision, readWriteStamp };");
@@ -520,6 +548,11 @@ const KEY = "radar.journal";
     "const RECOVERY_INFLIGHT_PREFIX =" +
     " \"radar-recovery-inflight:\";\n" +
     "let fencedByNewerBuild = 0;\n" +
+    "let importLockHeld = false;\n" +
+    "const IMPORT_WINDOW_PREFIX =" +
+    " \"radar-import-window:\";\n" +
+    "let deferredImportWrites = [];\n" +
+    "let deferredImportTimer = null;\n" +
     "function showBuildFenceWarning() {}\n" +
     "const writeTabId = \"" + id + "\";\n" +
     extract("compareWriteStamps") + "\n" +
@@ -625,6 +658,11 @@ const KEY = "radar.journal";
     "const RECOVERY_INFLIGHT_PREFIX =" +
     " \"radar-recovery-inflight:\";\n" +
     "let fencedByNewerBuild = 0;\n" +
+    "let importLockHeld = false;\n" +
+    "const IMPORT_WINDOW_PREFIX =" +
+    " \"radar-import-window:\";\n" +
+    "let deferredImportWrites = [];\n" +
+    "let deferredImportTimer = null;\n" +
     "function showBuildFenceWarning() {}\n" +
     "const writeTabId = \"" + id + "\";\n" +
     "let writeSeq = 0;\n" +
@@ -653,8 +691,17 @@ const KEY = "radar.journal";
     extract("readWriteCommit") + "\n" +
     extract("reapplyWriteCommit") + "\n" +
     extract("recordWriteStamp") + "\n" +
+    extract("readImportWindows") + "\n" +
+    extract("importWindowActiveElsewhere") + "\n" +
+    extract("showImportWaitNotice") + "\n" +
+    extract("hideImportWaitNotice") + "\n" +
+    extract("scheduleDeferredImportFlush") + "\n" +
+    extract("flushDeferredImportWrites") + "\n" +
+    extract("deferWriteDuringImport") + "\n" +
     extract("safeLocalSet") + "\n" +
+    extract("safeLocalSetNow") + "\n" +
     extract("safeLocalRemove") + "\n" +
+    extract("safeLocalRemoveNow") + "\n" +
     "return { safeLocalSet, safeLocalRemove,\n" +
     "  pendingFailedWrites, pendingWriteStamps,\n" +
     "  recoveryDecision, readWriteStamp };")(
@@ -751,6 +798,11 @@ const KEY = "radar.journal";
     "const RECOVERY_INFLIGHT_PREFIX =" +
     " \"radar-recovery-inflight:\";\n" +
     "let fencedByNewerBuild = 0;\n" +
+    "let importLockHeld = false;\n" +
+    "const IMPORT_WINDOW_PREFIX =" +
+    " \"radar-import-window:\";\n" +
+    "let deferredImportWrites = [];\n" +
+    "let deferredImportTimer = null;\n" +
     "function showBuildFenceWarning() {}\n" +
       "const writeTabId = \"" + id + "\";\n" +
       "let writeSeq = 0;\n" +
@@ -779,8 +831,17 @@ const KEY = "radar.journal";
       extract("readWriteCommit") + "\n" +
       extract("reapplyWriteCommit") + "\n" +
       extract("recordWriteStamp") + "\n" +
-      extract("safeLocalSet") + "\n" +
+      extract("readImportWindows") + "\n" +
+    extract("importWindowActiveElsewhere") + "\n" +
+    extract("showImportWaitNotice") + "\n" +
+    extract("hideImportWaitNotice") + "\n" +
+    extract("scheduleDeferredImportFlush") + "\n" +
+    extract("flushDeferredImportWrites") + "\n" +
+    extract("deferWriteDuringImport") + "\n" +
+    extract("safeLocalSet") + "\n" +
+    extract("safeLocalSetNow") + "\n" +
       extract("safeLocalRemove") + "\n" +
+    extract("safeLocalRemoveNow") + "\n" +
       "return { safeLocalSet, safeLocalRemove,\n" +
       "  pendingFailedWrites, pendingWriteStamps,\n" +
       "  recoveryDecision, readWriteStamp,\n" +
@@ -964,6 +1025,9 @@ expect("newer presence save stands",
       "let recoveryBroadcastSeq = 0;\n" +
       "let recoveryChannel = null;\n" +
       "const writeTabId = \"tabTest\";\n" +
+      "let writeSeq = 0;\n" +
+      "const IMPORT_WINDOW_PREFIX =" +
+      " \"radar-import-window:\";\n" +
       "function reconcileWriteCommits() { return 0; }\n" +
       "function recoveryDeleteNow(key) {" +
       " calls.deleted.push(key);" +
@@ -982,6 +1046,8 @@ expect("newer presence save stands",
       extract("beginRecoveryWrite") + "\n" +
       extract("endRecoveryWrite") + "\n" +
       extract("recoveryWriteMarker") + "\n" +
+      extract("makeWriteStamp") + "\n" +
+      extract("readImportWindows") + "\n" +
       extract("restoreRecoveryWritesLocked") + "\n" +
       extract("restoreRecoveryWrites") + "\n" +
       extract("awaitRecoveryReconciliation") + "\n" +
@@ -1315,21 +1381,51 @@ expect("newer presence save stands",
     "let recoveryChannel = null;\n" +
     "const writeTabId = " + JSON.stringify(tabId) +
     ";\n" +
+    "let writeSeq = 0;\n" +
+    "const savedThisVisit = new Set();\n" +
+    "let fencedByNewerBuild = 0;\n" +
+    "function showBuildFenceWarning() {}\n" +
+    "const WRITE_STAMPS_KEY = \"radar.writeStamps\";\n" +
+    "const WRITE_STAMP_PREFIX = \"radar-write-stamp:\";\n" +
+    "const BUILD_FENCE_KEY = \"radar-build-fence\";\n" +
+    "const BUILD_TAB_PREFIX = \"radar-build-tab:\";\n" +
+    "const IMPORT_WINDOW_PREFIX =" +
+    " \"radar-import-window:\";\n" +
+    "let deferredImportWrites = [];\n" +
+    "let deferredImportTimer = null;\n" +
     "function reconcileWriteCommits() { return 0; }\n" +
-    "function readWriteStamp() { return null; }\n" +
-    "function recordWriteStamp() { return true; }\n" +
+    extract("makeWriteStamp") + "\n" +
     extract("compareWriteStamps") + "\n" +
     extract("recoveryDecision") + "\n" +
+    extract("writeStampKey") + "\n" +
+    extract("parseWriteStamp") + "\n" +
+    extract("parseWriteCommit") + "\n" +
+    extract("writeStampKeysFor") + "\n" +
+    extract("readWriteStamp") + "\n" +
+    extract("readWriteCommit") + "\n" +
+    extract("reapplyWriteCommit") + "\n" +
+    extract("recordWriteStamp") + "\n" +
     extract("recoveryLockSupported") + "\n" +
     extract("withRecoveryLock") + "\n" +
     extract("announceRecoveryWrite") + "\n" +
     extract("beginRecoveryWrite") + "\n" +
     extract("endRecoveryWrite") + "\n" +
     extract("recoveryWriteMarker") + "\n" +
+    extract("readImportWindows") + "\n" +
+    extract("importWindowActiveElsewhere") + "\n" +
+    extract("showImportWaitNotice") + "\n" +
+    extract("hideImportWaitNotice") + "\n" +
+    extract("scheduleDeferredImportFlush") + "\n" +
+    extract("flushDeferredImportWrites") + "\n" +
+    extract("deferWriteDuringImport") + "\n" +
     extract("recoveryPutNow") + "\n" +
     extract("recoveryPut") + "\n" +
     extract("recoveryDeleteNow") + "\n" +
     extract("recoveryDelete") + "\n" +
+    extract("safeLocalSet") + "\n" +
+    extract("safeLocalSetNow") + "\n" +
+    extract("safeLocalRemove") + "\n" +
+    extract("safeLocalRemoveNow") + "\n" +
     extract("restoreRecoveryWritesLocked") + "\n" +
     extract("restoreRecoveryWrites") + "\n" +
     extract("awaitRecoveryReconciliation") + "\n" +
@@ -1338,7 +1434,8 @@ expect("newer presence save stands",
     extract("serializeBackupImport") + "\n" +
     "return { recoveryPut, recoveryDelete," +
     " recoverySnapshotForExport," +
-    " serializeBackupImport," +
+    " serializeBackupImport, safeLocalSet," +
+    " safeLocalRemove, awaitRecoveryReconciliation," +
     " pendingFailedWrites };")(
     (mode, run) => {
       let apply = null;
@@ -1592,6 +1689,141 @@ expect("newer presence save stands",
     expect("queued export carries drained recovery word",
       snap.snapshot, "rollback refused words");
     await importing;
+  }
+
+  /* Saves wait for import v397: an ordinary save
+     in another tab during a failing import must
+     wait, not land inside it, and rollback must
+     not erase it. Runs the real safeLocalSet,
+     safeLocalRemove, and serializeBackupImport
+     in two tab environments. */
+  const failingImport = tab => tab.serializeBackupImport(
+    async () => {
+      const snapshot = shared0.ls[KEY];
+      tab.safeLocalSet(KEY, "half imported", true);
+      await sleep(40);
+      tab.safeLocalSet(KEY, snapshot, true);
+    });
+  let shared0 = null;
+
+  /* Concurrent save during failing import. */
+  {
+    const shared = freshShared();
+    shared0 = shared;
+    const locks = makeLockManager();
+    const tabB = makeTabEnv("tabB", shared,
+      { locks }, 0);
+    const tabA = makeTabEnv("tabA", shared,
+      { locks }, 0);
+    const importing = failingImport(tabB);
+    await sleep(15);
+    expect("save during import waits, not landed",
+      tabA.safeLocalSet(KEY, "A concurrent words"),
+      false);
+    expect("waiting save not inside the import",
+      shared.ls[KEY], "half imported");
+    await importing;
+    expect("rollback restored pre-import words first",
+      shared.ls[KEY], "old words");
+    await sleep(450);
+    expect("waiting save lands after import, preserved",
+      shared.ls[KEY], "A concurrent words");
+    expect("waiting save pending cleared after landing",
+      KEY in tabA.pendingFailedWrites, false);
+  }
+
+  /* Concurrent removal during failing import. */
+  {
+    const shared = freshShared();
+    shared0 = shared;
+    shared.ls["radar.seeds"] = "old seeds";
+    const locks = makeLockManager();
+    const tabB = makeTabEnv("tabB", shared,
+      { locks }, 0);
+    const tabA = makeTabEnv("tabA", shared,
+      { locks }, 0);
+    const importing = tabB.serializeBackupImport(
+      async () => {
+        tabB.safeLocalSet("radar.seeds",
+          "imported seeds", true);
+        await sleep(40);
+        tabB.safeLocalSet("radar.seeds",
+          "old seeds", true);
+      });
+    await sleep(15);
+    expect("removal during import waits",
+      tabA.safeLocalRemove("radar.seeds"), false);
+    expect("waiting removal not inside the import",
+      shared.ls["radar.seeds"], "imported seeds");
+    await importing;
+    await sleep(450);
+    expect("waiting removal lands after rollback",
+      "radar.seeds" in shared.ls, false);
+  }
+
+  /* Reload mid-wait: the waiting tab closes
+     during the import; its flagged recovery row
+     restores on the next visit, over the
+     rollback stamps inside the import window. */
+  {
+    const shared = freshShared();
+    shared0 = shared;
+    const locks = makeLockManager();
+    const tabB = makeTabEnv("tabB", shared,
+      { locks }, 0);
+    const tabA = makeTabEnv("tabA", shared,
+      { locks }, 0);
+    const importing = failingImport(tabB);
+    await sleep(15);
+    tabA.safeLocalSet(KEY, "A waiting words");
+    await importing;
+    await sleep(30);
+    const reopened = makeTabEnv("tabA2", shared,
+      { locks }, 0);
+    expect("reload reconciliation checked",
+      await reopened.awaitRecoveryReconciliation(2000),
+      true);
+    expect("flagged row restores over rollback",
+      shared.ls[KEY], "A waiting words");
+  }
+
+  /* Superseded after the import: a genuinely
+     newer save after the window ends wins over
+     the flagged waiting row. */
+  {
+    const shared = freshShared();
+    shared0 = shared;
+    const locks = makeLockManager();
+    const tabB = makeTabEnv("tabB", shared,
+      { locks }, 0);
+    const tabA = makeTabEnv("tabA", shared,
+      { locks }, 0);
+    const tabC = makeTabEnv("tabC", shared,
+      { locks }, 0);
+    const importing = failingImport(tabB);
+    await sleep(15);
+    tabA.safeLocalSet(KEY, "A waiting words");
+    await importing;
+    await sleep(30);
+    expect("newer save after import lands",
+      tabC.safeLocalSet(KEY, "C newer words"), true);
+    const reopened = makeTabEnv("tabA2", shared,
+      { locks }, 0);
+    await reopened.awaitRecoveryReconciliation(2000);
+    expect("newer post-import save not overwritten",
+      shared.ls[KEY], "C newer words");
+  }
+
+  /* Control: no import running, save lands now. */
+  {
+    const shared = freshShared();
+    const locks = makeLockManager();
+    const tabA = makeTabEnv("tabA", shared,
+      { locks }, 0);
+    expect("ordinary save lands immediately",
+      tabA.safeLocalSet(KEY, "plain words"), true);
+    expect("ordinary save value stands",
+      shared.ls[KEY], "plain words");
   }
 }
 

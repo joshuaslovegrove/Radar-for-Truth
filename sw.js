@@ -1,3 +1,4 @@
+/* v397 saves wait for import (ordinary saves and removals in another tab wait out an import window, pending plus flagged recovery, land fresh-stamped after; rollback cannot erase a concurrent save). */
 /* v396 serialize import (backup import and rollback hold the same cross-tab lock as the Export snapshot; exports wait, recovery writes drain before release, announcement retry without locks). */
 /* v394 malformed recovery (damaged recovery rows preserved untouched, reconciliation fails closed, raw-copy road; Export paused while they stand). */
 /* v393 preserve restore (storage-refused restore commit keeps recovery row + pending words; reconciliation fails closed; only proven-stale rows discard). */
@@ -813,7 +814,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v396";
+const CACHE = "radar-reference-completion-v397";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
@@ -858,7 +859,7 @@ self.addEventListener("activate", e => {
          claim() already fired. */
       try {
         client.postMessage({ type: "radar-build-active",
-          build: 396 });
+          build: 397 });
       } catch (e) { /* tab already gone */ }
     }));
 });
