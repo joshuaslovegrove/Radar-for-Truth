@@ -6422,3 +6422,32 @@ via OpenBible.info are CC BY 4.0. Full list in
       untouched.
     Download All unchanged, 217 files, about
     92 MB. Cache v359.
+225dt. Cut/demote v360
+    (Dec 26, 2026; Joshua 8:03 PM).
+    Points:
+    - Repeated Radar labels shrink
+      to tiny ◐ tags — overview,
+      Radar guidance, background,
+      family prompt. Said once in
+      Guide and on the first dive;
+      full wording stands in Guide,
+      Sources, and copied text. Kid
+      retelling label unchanged.
+    - Section explanatory
+      paragraphs demote smaller
+      and muted; Easy reading
+      keeps them larger.
+    - ? lesson marks sit fainter
+      until hover or focus, and
+      rest in Reference mode
+      (walks keep exact steps).
+    - The Guided context line
+      reads Context and waits
+      behind More ways to dig
+      while a word has focus.
+    - Reference stepper drops
+      sublabels and its path ? —
+      one quiet row stands. BSB
+      untouched.
+    Download All unchanged, 217 files, about
+    92 MB. Cache v360.

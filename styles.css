@@ -6300,3 +6300,21 @@ html:not([data-easy="on"]) .trust-bar{
 @media (max-width:380px){
   html:not([data-easy="on"]) .topbar{padding:5px 8px; gap:5px}
 }
+
+/* Cut/demote v360 (Joshua Dec 26, 2026 8:03 PM):
+   repeated labels already tiny ◐ tags in app.js;
+   here section explanations demote, ? marks sit
+   fainter until hover/focus, and Reference rests
+   ? marks + stepper sublabels. Targets unchanged;
+   Easy reading keeps larger explanatory text. */
+.study-popup-intro{font-size:.88em; max-width:56ch}
+.seed-line{font-size:.9em; color:var(--muted)}
+html[data-easy="on"] .study-popup-intro,
+html[data-easy="on"] .seed-line{font-size:1em}
+.micro-tip-btn{opacity:.55}
+.micro-tip-btn:hover,.micro-tip-btn:focus-visible{opacity:1}
+.panel.panel-reference .micro-tip-wrap{display:none !important}
+.panel.panel-reference .flow-sub{display:none}
+.panel.panel-reference .flow-node{min-height:48px; padding:4px}
+.panel.panel-reference .flow-bar{padding:4px 2px}
+html[data-easy="on"] .panel.panel-reference .flow-node{min-height:56px}

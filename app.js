@@ -1,3 +1,4 @@
+/* Cut/demote v360 (Joshua Dec 26, 2026 8:03 PM): repeated Radar labels shrink to tiny \u25d0 tags (said once in Guide/first dive, full wording in Guide/Sources/copied text, Kid retelling unchanged), section explanatory paragraphs demote smaller and muted, ? lesson marks sit fainter until hover/focus and rest in Reference, the Guided context line reads Context and waits behind More ways to dig, and the Reference stepper drops its sublabels and path ? so one quiet row stands. BSB untouched. Cache v360. */
 /* Rhythm highlight header v359 (Joshua Dec 26, 2026 8:02 PM): slightly tighter vertical rhythm between verses, calmer active-verse highlight with a less heavy background, and a thinner top header. Targets stay 48px; Easy reading keeps its taller lines, roomier spacing, high-contrast highlight, and larger header pills. BSB untouched. Cache v359. */
 /* Primary action v358 (Joshua Dec 26, 2026 7:59 PM): one primary action per screen \u2014 each screen fills its single most important next step (Listen in the chapter row and verse pill, Next at chapter end, Save to Journal in the dive footer, Write in Journal in Quiet Read, Next stop on a trail, Merge on import, Done in recall, Next in a walk) and everything else stands quieter as a secondary action or behind overflow (\u2022\u2022\u2022, More ways to dig). Targets and labels unchanged. BSB untouched. Cache v358. */
 /* Untraced quiet v357 (Joshua Dec 26, 2026 7:58 PM): untraced words keep one subtle consistent treatment everywhere they stand \u2014 faint dotted underline with Study marks on (solid = traced), calm clean page with marks off, every word still taps into the same empty-state card. The first untraced dive carries one quiet line teaching the dotted mark, then never again (rests in walks). BSB untouched. Cache v357. */
@@ -17668,10 +17669,10 @@ function paintPanelVerse() {
       const box = document.createElement("p");
       box.className = "guided-context";
       const lead = document.createElement("strong");
-      lead.textContent = "What\u2019s happening here: ";
+      lead.textContent = "Context: ";
       const tag = document.createElement("span");
       tag.className = "guided-context-tag";
-      tag.textContent = "Radar overview \u00b7 " +
+      tag.textContent = "\u25d0 overview \u00b7 " +
         ctx.scope + ".";
       box.append(lead, document.createTextNode(ctx.sentence + " "), tag);
       els.panelVerse.appendChild(box);
@@ -18471,6 +18472,11 @@ function applyQuietPanel(node) {
   els.panel.classList.toggle("panel-quiet", quiet);
   els.panel.classList.toggle("panel-expanded",
     quiet && panelMoreOpen);
+  /* Cut/demote v360: Reference rests the ?
+     lesson marks and stepper sublabels (walks
+     keep exact steps, ? included). */
+  els.panel.classList.toggle("panel-reference",
+    diveMode === "heavy" && !walk);
   if (!quiet) return;
   const more = document.createElement("button");
   more.type = "button";
@@ -22098,7 +22104,7 @@ function appendMeaningBlock(parent, opts) {
       lead.textContent = "In everyday life: ";
       const tag = document.createElement("span");
       tag.className = "everyday-tag";
-      tag.textContent = "Radar editorial guidance.";
+      tag.textContent = "\u25d0 Radar guidance.";
       p.append(lead, document.createTextNode(everyday + " "), tag);
       (opts.glanceHost || parent).appendChild(p);
     }
@@ -23049,7 +23055,7 @@ function appendConcretePicture(host, opts) {
   body.append(lead, document.createTextNode(text));
   const tag = document.createElement("p");
   tag.className = "concrete-picture-tag";
-  tag.textContent = "Radar background note. " +
+  tag.textContent = "\u25d0 background. " +
     "What the thing itself looked like and how it worked.";
   card.append(head, body, tag);
   host.appendChild(card);
@@ -24587,7 +24593,7 @@ function appendKidDoTogether(card, st) {
   body.classList.add("kid-do-body");
   const tag = document.createElement("p");
   tag.className = "kid-story-label";
-  tag.textContent = "Radar family prompt.";
+  tag.textContent = "\u25d0 family prompt.";
   const talk = document.createElement("p");
   talk.className = "kid-do-line";
   const talkLead = document.createElement("strong");
@@ -31079,7 +31085,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v359";
+const OFFLINE_CACHE = "radar-reference-completion-v360";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
