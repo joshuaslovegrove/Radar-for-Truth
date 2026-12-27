@@ -24,7 +24,10 @@
    serialize crash recovery case, 11:54 PM;
    v407 fence pre-v406 recovery case,
    Dec 27 12:01 AM; v408 stale presence
-   handshake case, 12:07 AM).
+   handshake case, 12:07 AM; v409
+   no-closed-tab-override case, 12:15 AM;
+   v410 consistent paused copy case,
+   12:21 AM).
    Extracts compareWriteStamps and recoveryDecision
    from app.js itself, then simulates two tabs
    sharing one localStorage, one write-stamp map,
@@ -1540,7 +1543,7 @@ expect("newer presence save stands",
     "const IMPORT_SNAPSHOT_PREFIX =" +
     " \"__radar_import_snapshot__:\";\n" +
     "const IMPORT_RUNNING_ABANDONED_MS = 30000;\n" +
-    "const RADAR_BUILD = 409;\n" +
+    "const RADAR_BUILD = 410;\n" +
     "const BUILD_PRESENCE_ACTIVE_MS = 90000;\n" +
     "let recoveryStoodDownForBuild = 0;\n" +
     "let buildChannel = null;\n" +
@@ -3204,7 +3207,7 @@ expect("newer presence save stands",
        its presence record now names v408 and
        recovery proceeds. */
     shared.ls["radar-build-tab:tabOld"] =
-      JSON.stringify({ build: 409,
+      JSON.stringify({ build: 410,
         at: Date.now() });
     const retried = await tabA.recoverCrashedImports();
     expect("recovery after older reload checked",
@@ -3272,7 +3275,7 @@ expect("newer presence save stands",
       JSON.stringify({ build: 405,
         at: Date.now() - 91000 });
     shared.ls["radar-build-tab:tabSame"] =
-      JSON.stringify({ build: 409,
+      JSON.stringify({ build: 410,
         at: Date.now() });
     const staleAt = JSON.parse(
       shared.ls["radar-build-tab:tabOld"]).at;
@@ -3438,14 +3441,14 @@ expect("newer presence save stands",
     const tabOld = makeTabEnv("tabOld", shared, {}, 0);
     expect("older tab acknowledges shutdown",
       tabOld.acknowledgeRecoveryShutdown(
-        { build: 410, tab: "tabNew",
-          nonce: "tabNew:410:1" }), true);
+        { build: 411, tab: "tabNew",
+          nonce: "tabNew:411:1" }), true);
     const ack = JSON.parse(shared.ls[
       "radar-build-shutdown-ack:tabOld"]);
     expect("acknowledgement stood down",
       ack.state, "stood-down");
     expect("acknowledgement names newer build",
-      ack.stoodDownForBuild, 410);
+      ack.stoodDownForBuild, 411);
     const presence = JSON.parse(shared.ls[
       "radar-build-tab:tabOld"]);
     expect("presence carries stood-down",
@@ -3457,12 +3460,12 @@ expect("newer presence save stands",
       JSON.stringify({ build: 405,
         at: Date.now() - 91000,
         state: "stood-down",
-        stoodDownForBuild: 409 });
+        stoodDownForBuild: 410 });
     shared.ls["radar-build-shutdown-ack:tabOld"] =
       JSON.stringify({ build: 405, tab: "tabOld",
         state: "stood-down",
-        stoodDownForBuild: 409,
-        nonce: "tabA:409:1", at: Date.now() });
+        stoodDownForBuild: 410,
+        nonce: "tabA:410:1", at: Date.now() });
     const tabA = makeTabEnv("tabA", shared, {}, 0);
     expect("acknowledged older tab proven",
       tabA.olderActiveTabBuilds().length, 0);
@@ -3478,6 +3481,125 @@ expect("newer presence save stands",
         at: Date.now(), state: "active" });
     expect("active presence defeats old ack",
       tabA.olderActiveTabBuilds().length, 1);
+  }
+
+
+  /* Consistent paused copy v410 (Copilot's
+     case): a write interleaving between the
+     IndexedDB read and the localStorage
+     capture must not mix moments. The first
+     attempt reads recovery rows, then a save
+     plus its recovery row land before the
+     local capture; the copy retries whole
+     and carries the new current data with
+     the new recovery row, pre-import
+     snapshot still separate. */
+  {
+    const shared = freshShared();
+    seedCrashedImport(shared, 31000);
+    shared.ls["radar-build-tab:tabOld"] =
+      JSON.stringify({ build: 405,
+        at: Date.now() - 91000 });
+    shared.getDelayByTab = { tabA: 60 };
+    const tabA = makeTabEnv("tabA", shared, {}, 0);
+    const copying = tabA.pausedRecoveryCopyText(
+      tabA.olderActiveTabBuilds());
+    await sleep(20);
+    shared.ls[KEY] = "interleaved words";
+    shared.rows[KEY] = { key: KEY,
+      value: "interleaved recovery",
+      stamp: [Date.now(), 1, "tabB"],
+      at: Date.now() };
+    const paused = JSON.parse(await copying);
+    expect("interleaved paused copy kind",
+      paused.kind,
+      "radar-for-truth-paused-recovery");
+    expect("interleaved copy current is new moment",
+      paused.currentData[KEY], "interleaved words");
+    expect("interleaved copy row is same moment",
+      paused.recoveryRows.find(r =>
+        r.key === KEY).value,
+      "interleaved recovery");
+    expect("interleaved copy snapshot separate",
+      paused.snapshots[0].preImportData[KEY],
+      "old words");
+    expect("interleaved copy older tab carried",
+      paused.olderTabs.length, 1);
+    expect("interleaved copy mutates nothing",
+      shared.ls[KEY], "interleaved words");
+    expect("interleaved copy window unended",
+      JSON.parse(shared.ls[
+        "radar-import-window:tabC"]).endedAt, null);
+  }
+
+  /* Consistent paused copy v410: state that
+     keeps changing through every attempt
+     fails closed with no copy, rather than
+     a mixed file; once quiet, the copy
+     succeeds whole. */
+  {
+    const shared = freshShared();
+    seedCrashedImport(shared, 31000);
+    shared.ls["radar-build-tab:tabOld"] =
+      JSON.stringify({ build: 405,
+        at: Date.now() - 91000 });
+    shared.getDelayByTab = { tabA: 30 };
+    const tabA = makeTabEnv("tabA", shared, {}, 0);
+    let tick = 0;
+    const churn = setInterval(() => {
+      shared.ls[KEY] = "churn " + (++tick);
+    }, 10);
+    const refused = await tabA.pausedRecoveryCopyText(
+      tabA.olderActiveTabBuilds());
+    clearInterval(churn);
+    expect("churning paused copy fails closed",
+      refused, null);
+    shared.getDelayByTab = {};
+    const paused = JSON.parse(
+      await tabA.pausedRecoveryCopyText(
+        tabA.olderActiveTabBuilds()));
+    expect("quiet paused copy succeeds",
+      paused.kind,
+      "radar-for-truth-paused-recovery");
+    expect("quiet paused copy current stands",
+      paused.currentData[KEY], shared.ls[KEY]);
+  }
+
+  /* Consistent paused copy v410, lock road:
+     an import holding the recovery lock
+     finishes whole before the copy captures,
+     so the copy never carries half-imported
+     data beside pre-import recovery rows. */
+  {
+    const shared = freshShared();
+    shared.ls["radar.seeds"] = "old seeds";
+    const locks = makeLockManager();
+    const tabB = makeTabEnv("tabB", shared,
+      { locks }, 0);
+    const tabA = makeTabEnv("tabA", shared,
+      { locks }, 0);
+    let importDone = false;
+    const importing = tabB.serializeBackupImport(
+      async () => {
+        shared.ls[KEY] = "imported words";
+        await sleep(80);
+        shared.ls["radar.seeds"] = "imported seeds";
+      }).then(() => { importDone = true; });
+    for (let i = 0; i < 100 &&
+        shared.ls[KEY] !== "imported words"; i++) {
+      await sleep(5);
+    }
+    expect("lock-road import underway",
+      shared.ls[KEY], "imported words");
+    const paused = JSON.parse(
+      await tabA.pausedRecoveryCopyText([]));
+    await importing;
+    expect("lock-road copy after import whole",
+      importDone, true);
+    expect("lock-road copy current whole",
+      paused.currentData[KEY] + "|" +
+        paused.currentData["radar.seeds"],
+      "imported words|imported seeds");
   }
 
   /* Control: no import running, save lands now. */

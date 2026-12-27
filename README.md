@@ -8468,6 +8468,89 @@ via OpenBible.info are CC BY 4.0. Full list in
     Download All unchanged, 217 files, about
     92 MB. Cache v409.
 
+225fr. Consistent paused copy v410
+    - The v409
+      paused-recovery copy
+      read IndexedDB
+      recovery rows first,
+      then import windows
+      and localStorage,
+      with no lock and no
+      change check. A save
+      or import landing
+      between those reads
+      left the preservation
+      file holding recovery
+      rows and current data
+      from different
+      moments (Copilot
+      audit).
+    - Each capture attempt
+      now holds the same
+      cross-tab
+      recovery/export lock
+      as Export and import.
+    - The capture proves it
+      stood still: the
+      whole localStorage
+      state, the
+      recovery-write
+      marker, and the
+      recovery rows are
+      compared before and
+      after, with the rows
+      read again after the
+      local capture.
+    - Any change, or a
+      recovery write still
+      in flight, retries the
+      capture whole.
+      Repeated change, or a
+      lock that never
+      grants, fails closed
+      with no copy rather
+      than a mixed one
+      being called
+      preservation.
+    - Honest limits: the
+      lock alone cannot
+      stop an ordinary
+      direct save in
+      another tab, or a
+      pre-v395 tab that
+      takes no lock; the
+      change check catches
+      those landing
+      mid-capture. A write
+      after the final check
+      is after the snapshot
+      point and rides the
+      next copy. Clearing
+      site data can erase
+      recovery; exported
+      .json remains the only
+      guaranteed copy.
+    - Test cases: write
+      interleaving between
+      the IndexedDB read
+      and data capture
+      retries whole with
+      current data and
+      recovery row from the
+      same moment, churning
+      state fails closed
+      then quiet copy
+      succeeds, and an
+      import holding the
+      lock finishes whole
+      before the copy
+      captures, in
+      scripts/test-recovery-conflict.mjs
+      (401 cases).
+    BSB untouched.
+    Download All unchanged, 217 files, about
+    92 MB. Cache v410.
+
 ## Design hierarchy (for builders)
 
 Moved out of the reader Guide in v377; readers

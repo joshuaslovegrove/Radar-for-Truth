@@ -1,3 +1,4 @@
+/* Consistent paused copy v410 (Copilot, Joshua Dec 27 2026 12:21 AM): the v409 paused-recovery copy read IndexedDB recovery rows first, then import windows and localStorage, with no lock and no change check, so a save or import landing between those reads left the preservation file holding recovery rows and current data from different moments. Each capture attempt now runs under the same cross-tab recovery/export lock as Export and import, and compares the whole localStorage state, the recovery-write marker, and the recovery rows before and after the capture; any change, or a recovery write still in flight, retries the capture whole, and repeated change fails closed with no copy rather than a mixed one being called preservation. Honest limits: a tab older than v395 takes no lock, so its writes are caught by the change check only if they land during a capture; a write that lands after the final check is after the snapshot point and rides the next copy. Clearing site data can erase recovery; exported .json remains the only guaranteed copy. BSB untouched. Cache v410. */
 /* No closed-tab override v409 (Copilot, Joshua Dec 27 2026 12:15 AM): v408 let the reader confirm a stale older tab was already closed, but that assertion cannot stop a merely suspended pre-v406 tab from resuming an in-flight snapshot restore and overwriting newer words. The override is removed as proof, including attestation records left by v408. Snapshot recovery stays paused until the older presence record is actually gone after reload or close, names this build or newer, or the tab acknowledges standing down. For a stale record that cannot be cleared safely, the warning offers a separate paused-recovery copy: clearly labeled not a normal backup, it preserves current data, pending words, recovery rows, and each pre-import snapshot separately, without restoring anything, ending a window, deleting a snapshot, removing presence, or marking anything backed up. Honest limits: a pre-v391 tab has no presence record or handshake listener; a crashed tab's stale record can keep recovery paused until its record is removed or it acknowledges, so the paused copy is preservation, not unpausing. Clearing site data can erase recovery; exported .json remains the only guaranteed copy. BSB untouched. Cache v409. */
 /* Stale presence handshake v408 (Copilot, Joshua Dec 27 2026 12:07 AM): v407 treated an older tab's presence record as inactive after ninety seconds, but silence is not shutdown — a pre-v406 tab can hold a snapshot read in flight, go silent past the cutoff while suspended, then resume after newer recovery restored and deleted the snapshot, replaying it over newer words because its code has no claim or post-read recheck. Snapshot recovery now requires a shutdown/reload handshake: it publishes a shutdown request and stands down unchecked while any older presence record stands unproven, however stale. Proof is only the record gone (clean close/reload), the record naming this build or newer (reloaded), a stood-down acknowledgement from a tab that heard the request and fenced itself, or — in v408 only — the reader confirming that exact tab was already closed; that override was removed in v409 because it could not stop a merely suspended tab resuming. Honest limits: a pre-v391 tab has no presence record or handshake listener; clearing site data can erase recovery, exported .json remains the only guaranteed copy. BSB untouched. Cache v408. */
 /* Fence pre-v406 recovery v407 (Copilot, Joshua Dec 27 2026 12:01 AM): v406 made recovery claims, but a tab running earlier code takes no claim and could still restore a snapshot without claiming it while newer recovery was underway, leaving the replay-over-a-newer-save race the claim was meant to prevent. Snapshot recovery now announces this build first, fencing older tabs' normal saves, then checks presence records: an active tab running an older build must reload or close before recovery proceeds, and the check repeats after the snapshot read so an older tab appearing mid-recovery stands this pass down unchecked instead of racing it. Presence heartbeats every fifteen seconds from v407, so active means announced within ninety seconds; a crashed tab's record goes inactive instead of blocking recovery forever. A tab that itself hears a newer build likewise stands down from recovery. Honest limit: a pre-v391 tab has no presence record or handshake listener, and an older tab idle in the background past the active window cannot be proven active from here; if it later acts, the ended window and deleted snapshot are what it meets, and the reload warning stands. Clearing site data can erase recovery; exported .json remains the only guaranteed copy. BSB untouched. Cache v407. */
@@ -3530,7 +3531,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 409;
+const RADAR_BUILD = 410;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -3719,66 +3720,207 @@ async function pausedRecoveryCopyText(older) {
      and marks nothing backed up. If the
      recovery store cannot be read, no copy
      is made rather than a partial one being
-     called complete. */
-  let rows;
-  try {
-    rows = await recoveryTx("readonly",
-      store => store.getAll());
-  } catch (e) { return null; }
-  if (!Array.isArray(rows)) return null;
-  const windows = readImportWindows()
-    .filter(w => !w.endedAt);
-  const snapshots = windows.map(window => {
-    const row = rows.find(r => r &&
-      r.key === importSnapshotKey(window.id));
-    const parsed = row
-      ? parseImportSnapshotRow(row, window)
-      : null;
-    return {
-      window,
-      snapshotPresent: !!row,
-      snapshotReadable: !!parsed,
-      preImportData: parsed ? parsed.data : null
-    };
-  });
-  const seen = new WeakSet();
-  return JSON.stringify({
-    app: "Radar for Truth",
-    kind: "radar-for-truth-paused-recovery",
-    version: 1,
-    state: "recovery-paused",
-    exportedAt: new Date().toISOString(),
-    build: RADAR_BUILD,
-    note: "Paused-recovery copy — not a normal " +
-      "backup. Snapshot recovery is paused " +
-      "because an older Radar tab has not " +
-      "proven it shut down. Current data may " +
-      "be partly replaced by an unfinished " +
-      "import. Each readable pre-import " +
-      "snapshot is kept separately below, and " +
-      "recovery rows are preserved exactly as " +
-      "found. Do not import this file as a " +
-      "normal backup. Keep it until the older " +
-      "tab reloads or closes, or acknowledges " +
-      "standing down, and normal recovery and " +
-      "Export can run. Making this copy did " +
-      "not restore, delete, or mark anything " +
-      "backed up.",
-    olderTabs: older || olderActiveTabBuilds(),
-    importWindows: windows,
-    snapshots,
-    currentData: captureImportSnapshotData(),
-    pendingFailedWrites,
-    malformedRecoveryRows,
-    recoveryRows: rows
-  }, (k, v) => {
-    if (typeof v === "bigint") return v.toString() + "n";
-    if (v && typeof v === "object") {
-      if (seen.has(v)) return "[circular]";
-      seen.add(v);
+     called complete.
+     Consistent paused copy v410 (Copilot):
+     that road read recovery rows first and
+     localStorage after, unlocked and
+     unchecked, so a save or import landing
+     between the reads mixed moments in one
+     file. Each attempt now holds the same
+     cross-tab recovery/export lock as
+     Export and import, and proves the
+     capture stood still: the whole
+     localStorage state, the recovery-write
+     marker, and the recovery rows are
+     compared before and after, with the
+     rows read again after the local
+     capture. Any change, or a recovery
+     write still in flight, retries the
+     capture whole; repeated change, or a
+     lock that never grants, fails closed
+     with no copy. The lock alone cannot
+     stop an ordinary direct save in
+     another tab, or a pre-v395 tab that
+     takes no lock — the change check is
+     what catches those landing mid-capture.
+     A write after the final check is after
+     the snapshot point and rides the next
+     copy, never half-in this one. */
+  const deadline = Date.now() + 10000;
+  const stableText = value => {
+    const seen = new WeakSet();
+    try {
+      return JSON.stringify(value, (k, v) => {
+        if (typeof v === "bigint") {
+          return v.toString() + "n";
+        }
+        if (v && typeof v === "object") {
+          if (seen.has(v)) return "[circular]";
+          seen.add(v);
+        }
+        return v;
+      });
+    } catch (e) { return null; }
+  };
+  const localSignature = () => {
+    try {
+      const entries = [];
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k) entries.push([k,
+          localStorage.getItem(k)]);
+      }
+      entries.sort((a, b) =>
+        a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0);
+      return stableText(entries);
+    } catch (e) { return null; }
+  };
+  const rowsSignature = rows => stableText(
+    rows.slice().sort((a, b) => {
+      const ka = String(a && a.key);
+      const kb = String(b && b.key);
+      return ka < kb ? -1 : ka > kb ? 1 : 0;
+    }));
+  const readRows = async () => {
+    try {
+      const rows = await recoveryTx("readonly",
+        store => store.getAll());
+      return Array.isArray(rows) ? rows : null;
+    } catch (e) { return null; }
+  };
+  const attempt = async () => {
+    if (Date.now() >= deadline) return null;
+    const beforeLocal = localSignature();
+    const beforeMarker = recoveryWriteMarker();
+    if (beforeLocal === null ||
+        beforeMarker.inflight > 0) {
+      return "retry";
     }
-    return v;
-  }, 2);
+    const rows = await readRows();
+    if (!rows) return null;
+    /* Capture local state in one synchronous
+       pass, then sign it before any await, so
+       a write from another tab landing before
+       or during the pass moves the signature. */
+    const windows = readImportWindows()
+      .filter(w => !w.endedAt);
+    const snapshots = windows.map(window => {
+      const row = rows.find(r => r &&
+        r.key === importSnapshotKey(window.id));
+      const parsed = row
+        ? parseImportSnapshotRow(row, window)
+        : null;
+      return {
+        window,
+        snapshotPresent: !!row,
+        snapshotReadable: !!parsed,
+        preImportData: parsed ? parsed.data : null
+      };
+    });
+    const captured = {
+      olderTabs: olderActiveTabBuilds(),
+      importWindows: windows,
+      snapshots,
+      currentData: captureImportSnapshotData(),
+      pendingFailedWrites:
+        Object.assign({}, pendingFailedWrites),
+      malformedRecoveryRows:
+        malformedRecoveryRows.slice(),
+      recoveryRows: rows
+    };
+    const capturedLocal = localSignature();
+    const rowsAfter = await readRows();
+    if (!rowsAfter) return null;
+    /* Let a broadcast from a write that started
+       during the capture arrive before judging,
+       as the Export snapshot road does. */
+    await new Promise(resolve =>
+      setTimeout(resolve, 0));
+    const afterLocal = localSignature();
+    const afterMarker = recoveryWriteMarker();
+    if (capturedLocal === null ||
+        afterLocal === null ||
+        beforeLocal !== capturedLocal ||
+        capturedLocal !== afterLocal ||
+        beforeMarker.text !== afterMarker.text ||
+        afterMarker.inflight > 0 ||
+        rowsSignature(rows) !==
+          rowsSignature(rowsAfter)) {
+      return "retry";
+    }
+    return JSON.stringify(Object.assign({
+      app: "Radar for Truth",
+      kind: "radar-for-truth-paused-recovery",
+      version: 1,
+      state: "recovery-paused",
+      exportedAt: new Date().toISOString(),
+      build: RADAR_BUILD,
+      note: "Paused-recovery copy — not a normal " +
+        "backup. Snapshot recovery is paused " +
+        "because an older Radar tab has not " +
+        "proven it shut down. Current data may " +
+        "be partly replaced by an unfinished " +
+        "import. Each readable pre-import " +
+        "snapshot is kept separately below, and " +
+        "recovery rows are preserved exactly as " +
+        "found. Do not import this file as a " +
+        "normal backup. Keep it until the older " +
+        "tab reloads or closes, or acknowledges " +
+        "standing down, and normal recovery and " +
+        "Export can run. Making this copy did " +
+        "not restore, delete, or mark anything " +
+        "backed up."
+    }, captured), (() => {
+      const seen = new WeakSet();
+      return (k, v) => {
+        if (typeof v === "bigint") {
+          return v.toString() + "n";
+        }
+        if (v && typeof v === "object") {
+          if (seen.has(v)) return "[circular]";
+          seen.add(v);
+        }
+        return v;
+      };
+    })(), 2);
+  };
+  let controller = null;
+  try {
+    if (typeof AbortController !== "undefined") {
+      controller = new AbortController();
+    }
+  } catch (e) { controller = null; }
+  const work = (async () => {
+    for (let tries = 1; tries <= 8; tries++) {
+      if (Date.now() >= deadline) return null;
+      let result = null;
+      try {
+        result = await withRecoveryLock(attempt,
+          controller ? controller.signal : undefined);
+      } catch (e) { return null; }
+      if (result !== "retry") return result;
+      if (tries >= 8 || Date.now() >= deadline) {
+        return null;
+      }
+      await new Promise(resolve =>
+        setTimeout(resolve, 50));
+    }
+    return null;
+  })();
+  return Promise.race([
+    work,
+    new Promise(resolve => setTimeout(() => {
+      /* Lock queued too long behind another
+         tab's import or export: cancel the
+         request and fail closed rather than
+         capture late or mixed. A section that
+         already granted still settles read-only
+         and its result is discarded. */
+      try { if (controller) controller.abort(); }
+      catch (e) { /* fail closed below */ }
+      resolve(null);
+    }, Math.max(0, deadline - Date.now())))
+  ]);
 }
 let olderTabRecoveryWarnedAt = 0;
 let lastOlderTabRecoveryList = [];
@@ -35091,7 +35233,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v409";
+const OFFLINE_CACHE = "radar-reference-completion-v410";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
