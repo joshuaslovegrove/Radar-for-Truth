@@ -6590,3 +6590,81 @@ html[data-theme="light"] .settings-backup-dot{
 @media print{
   .note,.legend,.trust-bar{color:#000}
 }
+
+/* Typography weight v367 (Joshua, Dec 26 2026,
+   8:14 PM): weight is hierarchy too, so three
+   weights only — bold for primary content and
+   the one next step, medium for subheads,
+   controls, tabs, and short labels, regular
+   for supporting text and notes. No light
+   weights: low-vision reading keeps its ink.
+   All-caps stays on short labels and section
+   heads only, letter-spacing eased; long
+   reading text is never set in caps. System
+   stacks only — serif Scripture, sans chrome,
+   no webfont download, offline and free.
+   Line length stays comfortable (45-75
+   characters): Scripture 66ch, prose 68ch,
+   wide screens cap at 72ch where 80-82ch
+   stood before. Easy reading keeps its size
+   and contrast; the same three weights ride. */
+:root{
+  --weight-regular:400;
+  --weight-medium:600;
+  --weight-bold:700;
+  --measure-reading:66ch;
+  --measure-prose:68ch;
+  --measure-wide:72ch;
+}
+body{font-weight:var(--weight-regular)}
+/* Primary: bold. */
+h1,h2,.chapter-heading,.panel-body h2,
+.word-glance h2,.search-hero h2,
+#studyDashboard h2,.guide-mission > p:first-of-type,
+.btn.primary,.panel-foot .save-journal-btn,
+.tab.active,button.selected,
+.btn[aria-pressed="true"],strong,b{
+  font-weight:var(--weight-bold);
+}
+/* Medium: subheads, controls, tabs, labels. */
+h3,h4,.btn,.chip,.pill,.tab,summary,
+.card h3,.context h2,.guide-mission h3,
+.settings-switch-label,.aa-label{
+  font-weight:var(--weight-medium);
+}
+.btn.primary,.tab.active{font-weight:var(--weight-bold)}
+/* Regular: supporting words and notes. */
+.note,.legend,.trust-bar,.aa-version,.seed-line,
+.study-subtitle,.study-popup-intro,.aa-note,
+.guided-context-tag,.everyday-tag,.culture-card-tag,
+.concrete-picture-tag,.who-where-tag,
+.kid-picture-it-tag,.life-moment-tag,
+.read-together-tag,.quiet-read-tag,.recall-tag,
+.study-seeds-note,.quiet-read-entry-note,
+.label-note-once{
+  font-weight:var(--weight-regular);
+}
+/* Caps: short labels and section heads only. */
+.plain-label,.strongs-label,.senses-label,
+.picker-group,.branch-label,.walk-kicker,
+.kid-story-head,.kid-check-head,.panel-verse-ref{
+  font-weight:var(--weight-medium);
+  letter-spacing:.05em;
+}
+/* Comfortable measure at every width. */
+.verses{max-width:var(--measure-reading)}
+.guide-chunk p,.faq-details .note,.quick-reference,
+.study-popup-intro{max-width:var(--measure-prose)}
+@media (min-width:1024px){
+  .verses{max-width:var(--measure-wide)}
+  .panel-body p,.panel-body li,.panel-body .note,
+  .seed-popup-slot p,.seed-popup-slot li,
+  .seed-popup-slot .note{
+    max-width:var(--measure-wide);
+  }
+}
+@media print{
+  .verses,.guide-chunk p,.quick-reference{
+    max-width:var(--measure-wide);
+  }
+}

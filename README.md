@@ -6628,3 +6628,37 @@ via OpenBible.info are CC BY 4.0. Full list in
     BSB untouched.
     Download All unchanged, 217 files, about
     92 MB. Cache v366.
+
+225ea. Typography weight v367
+    (Dec 26, 2026; Joshua 8:14 PM).
+    Points:
+    - Three weights only: bold
+      700 for primary content
+      and the one next step,
+      medium 600 for subheads,
+      controls, tabs, and short
+      labels, regular 400 for
+      supporting text and notes.
+      No light weights, so
+      low-vision reading keeps
+      its ink.
+    - All-caps stays on short
+      labels and section heads
+      only, letter-spacing eased
+      (.14em branch labels to
+      .05em); long reading text
+      is never set in caps.
+    - System font stacks only:
+      serif for Scripture, sans
+      for chrome, no webfont
+      download, offline, free.
+    - Line length comfortable,
+      inside 45-75 characters:
+      Scripture 66ch, prose
+      68ch, wide screens cap at
+      72ch where 80-82ch stood.
+    - Guide Pills and Points
+      names the rule.
+    BSB untouched.
+    Download All unchanged, 217 files, about
+    92 MB. Cache v367.
