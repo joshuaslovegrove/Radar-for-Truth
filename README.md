@@ -30,7 +30,7 @@ says — and live it.**
 - Dig without a degree: tap any word — traced words
   show their Hebrew or Greek root, untraced words say
   so plainly — first mention, and related verses —
-  Kid, Guided, or Reference depth, your pace.
+  Kid, Guided, Expand, or Reference depth, your pace.
 - Rooted in doctrine: root your beliefs in Scripture,
   abide in the teaching of Christ, connect belief to
   daily behavior. Helping people with doctrine anchors
@@ -143,11 +143,12 @@ with it will anchor them. Especially in this modern world.
   Mark 16:9-20 and John 7:53-8:11 (24, labeled
   untagged — no tags in the Nestle-Aland reading)
   and 16 verses where the BSB prints no text,
-  never guessed. Kid and Guided
+  never guessed. Kid, Guided, and Expand
   never load the shards
 - The four Berean tiers (v429, Joshua Dec 27, 2026,
   "go big or go home"): tap a verse number, then
-  Compare tiers (Guided/Reference; Kid rests the
+  Compare tiers (Guided BSB + Literal only;
+  Expand/Reference all tiers; Kid rests the
   drafts and marks). Tier 3 Standard (BSB) is the
   exact reading text — Read, Search, Listen, and
   share cards quote it alone. Tier 2 Literal (BLB)
@@ -9964,6 +9965,30 @@ via OpenBible.info are CC BY 4.0. Full list in
     under the pinned BSB anchor. Now one complete
     short line with a check: Same wording as the
     BSB. Cache v439.
+
+225gv. Guided teacher + Expand mode v440
+    (Joshua Dec 27 2026, 3:42 PM): Guided is
+    the teacher holding about 10-15% of the
+    information and teaching how to use the
+    resources — Plain sense, one next road,
+    teacher card naming Root/Branch/Fruit/
+    Compare in order, classroom hints and
+    starter locks, BSB + Literal only in
+    Compare tiers and the reading-tier choice,
+    dictionaries/culture/spectrum/everyday
+    life held for later. New Expand mode
+    leans into simple study in layman terms
+    at about 50% — context, everyday life,
+    culture, sense spectrum, dictionaries,
+    application chips, all Compare tiers on
+    tap, quiet panel with More ways to dig.
+    Reference stays the complete deep dive;
+    Kid unchanged, its own mode. Expand
+    stands in Settings, the panel depth
+    chooser, Word Walks, backup validation,
+    and ?mode=expand links; old light/heavy
+    stored values unchanged. BSB exact
+    everywhere. Cache v440.
 
 ## Design hierarchy (for builders)
 

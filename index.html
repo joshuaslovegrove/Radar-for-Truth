@@ -125,6 +125,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         <div class="aa-row dive-mode-row settings-choice-control" role="group" aria-labelledby="aaDiveModeLabel">
           <button id="diveModeKid" class="btn aa-third" type="button" aria-pressed="false" aria-label="Deep dive mode: Kid">Kid</button>
           <button id="diveModeLight" class="btn aa-third" type="button" aria-pressed="true" aria-label="Deep dive mode: Guided">Guided</button>
+          <button id="diveModeExpand" class="btn aa-third" type="button" aria-pressed="false" aria-label="Deep dive mode: Expand">Expand</button>
           <button id="diveModeHeavy" class="btn aa-third" type="button" aria-pressed="false" aria-label="Deep dive mode: Reference">Reference</button>
         </div>
       </div>
@@ -180,7 +181,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         <button id="settingsListenSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Listen</strong><span id="settingsListenStatus">Normal speed</span></button>
         <button id="settingsBackupSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Backup</strong><span id="settingsBackupStatus">Never backed up</span></button>
         <button id="settingsOfflineSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Offline</strong><span id="settingsOfflineStatus">Offline: checking…</span></button>
-        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v439 · licenses</span></button>
+        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v440 · licenses</span></button>
         <button id="howtoBtn" class="settings-seed-pill settings-guide-seed" type="button"
           data-guide-context="settings" aria-haspopup="dialog"
           aria-expanded="false" aria-controls="seedPopup"
@@ -313,7 +314,7 @@ What happened, or what I wish for:</textarea>
       </div>
       <div id="settingsSourcesBody" class="settings-popup-body hidden">
         <p class="study-popup-intro">Where every word and source comes from.</p>
-        <p class="aa-version">Radar for Truth — v439</p>
+        <p class="aa-version">Radar for Truth — v440</p>
         <div class="study-popup-choices">
           <button id="bsbCountsChoice" class="study-popup-choice"
             type="button" aria-haspopup="dialog"
@@ -466,12 +467,13 @@ What happened, or what I wish for:</textarea>
             31,102 verses aligned verse-for-verse to the
             BSB, with the same 16 blank verses; shards
             lazy-load only when Compare tiers opens that
-            tier (Guided/Reference; Kid rests them).
+            tier (Guided Literal only; Expand/Reference all tiers; Kid rests them).
             Both are study layers labeled early draft
             wherever they stand, including copied text —
             never the reading text, never blended into
             BSB words. Tier 4 Annotated expands on
-            tap in Guided (never default-open) and
+            tap in Expand (never default-open;
+            Guided compares BSB + Literal only) and
             stands stacked in Reference; Kid hides
             it completely. Annotated marks stand exact:
             (emphasis and name meanings — Berean notes
@@ -683,20 +685,20 @@ What happened, or what I wish for:</textarea>
             real-life topic links name their basis &mdash;
             hinge word, hand-mapped editorial link
             (129 roots), or the word standing in a
-            topic verse. The Guided
+            topic verse. The Expand
             &ldquo;Context&rdquo; line under the
             pinned verse waits behind More ways to dig and is the chapter overview where one
             stands, else the book overview, scope named
             &mdash; Radar overview, not Scripture. The
-            Guided sense spectrum names STEPBible&rsquo;s
+            Expand sense spectrum names STEPBible&rsquo;s
             glosses as STEPBible&rsquo;s, never as the
             BSB&rsquo;s chosen rendering; its verse peeks
-            are exact BSB. The Guided World-behind-the-text
+            are exact BSB. The Expand World-behind-the-text
             card shows opening lines from Easton (1897),
             Smith (1884), ISBE (1915, where already loaded),
             or a plain Josephus/Philo summary, labeled by
             source and year. The Concrete picture card in
-            Kid and Guided is a hand table by Strong's
+            Kid and Expand is a hand table by Strong's
             number for concrete objects, trades, and
             customs — verified physical meanings only,
             labeled Radar background note, never
@@ -1627,7 +1629,7 @@ What happened, or what I wish for:</textarea>
         <p class="note" data-bulletized="1">• <strong>Dig without a degree.</strong>
           Tap any word — traced words show their Hebrew or
           Greek root, untraced words say so plainly — first
-          mention, and related verses — Kid, Guided, or
+          mention, and related verses — Kid, Guided, Expand, or
           Reference depth, your pace.</p>
         <p class="note" data-bulletized="1">• <strong>Rooted in doctrine.</strong>
           Root your beliefs in Scripture, abide in the teaching
@@ -1669,14 +1671,14 @@ What happened, or what I wish for:</textarea>
       </details>
       <details class="faq-details">
         <summary id="guide-berean-tiers">What are the four Berean tiers and companions?</summary>
-        <p class="note" data-bulletized="1">The Berean Bible is built in four tiers. Radar carries all four, each labeled as its own text, never blended. Tap a verse number, then <strong>Compare tiers</strong>. Kid mode hides Tiers 2 and 4 and the Majority completely. The BSB stands pinned at the top of Compare tiers as the anchor, exact. The chapter itself reads the BSB unless you choose another tier with the <strong>BSB ▾</strong> button between Prev and Next — then that tier reads the chapter, labeled at the top, and BSB is one tap back. Word taps rest outside the BSB (roots are tied to BSB words); Listen, Search, and share still quote the BSB. Guided opens with Tier 2 Literal under the anchor, Tier 4 and Tier 1 collapsed behind tap pills. Reference expands all tiers in one vertical scroll, diff highlights on, with Original order morphology and manuscript notes. Copying Literal or Annotated appends (BLB - Early Draft) or (BAB - Early Draft). Every tier verse carries a canonical key like JDG.1.1.</p>
+        <p class="note" data-bulletized="1">The Berean Bible is built in four tiers. Radar carries all four, each labeled as its own text, never blended. Tap a verse number, then <strong>Compare tiers</strong>. Kid mode hides Tiers 2 and 4 and the Majority completely. The BSB stands pinned at the top of Compare tiers as the anchor, exact. The chapter itself reads the BSB unless you choose another tier with the <strong>BSB ▾</strong> button between Prev and Next — then that tier reads the chapter, labeled at the top, and BSB is one tap back. Word taps rest outside the BSB (roots are tied to BSB words); Listen, Search, and share still quote the BSB. Guided, the teacher, compares BSB + Literal only and teaches the roads. Expand, simple study in layman terms, opens with Tier 2 Literal under the anchor, Tier 4 and Tier 1 collapsed behind tap pills. Reference, the complete deep dive, expands all tiers in one vertical scroll, diff highlights on, with Original order morphology and manuscript notes. Copying Literal or Annotated appends (BLB - Early Draft) or (BAB - Early Draft). Every tier verse carries a canonical key like JDG.1.1.</p>
         <p class="note" data-bulletized="1">• <strong>Tier 3 · Standard (BSB).</strong> The readable modern translation — Radar's default reading text, exact. Search, Listen, and share cards quote this tier and no other; the chapter reads it unless you choose another tier between Prev and Next.</p>
         <p class="note" data-bulletized="1">• <strong>Tier 2 · Literal (BLB).</strong> Strict word-for-word, brackets marking supplied words, you⁺ marking plural you. An early draft, public domain — a study layer beside the BSB; it reads the chapter only when you choose it between Prev and Next, labeled early draft at the top.</p>
-        <p class="note" data-bulletized="1">• <strong>Tier 4 · Annotated (BAB).</strong> The BSB with over 50,000 emphasis points: (emphasis and name meanings — name meanings can be somewhat subjective) {Hebrew/Greek} [alternate manuscripts] \literal translation/ &lt;measurements and cross-references&gt;. Also an early draft, shown exact as published; its base wording can differ in small punctuation from the current BSB. In Guided it expands on tap, not by default; in Reference it stands in the stacked view. A symbol key stands at the top of its card, and tapping any bracketed phrase names what that bracket means in plain English.</p>
+        <p class="note" data-bulletized="1">• <strong>Tier 4 · Annotated (BAB).</strong> The BSB with over 50,000 emphasis points: (emphasis and name meanings — name meanings can be somewhat subjective) {Hebrew/Greek} [alternate manuscripts] \literal translation/ &lt;measurements and cross-references&gt;. Also an early draft, shown exact as published; its base wording can differ in small punctuation from the current BSB. In Expand it expands on tap, not by default; Guided holds it for later; in Reference it stands in the stacked view. A symbol key stands at the top of its card, and tapping any bracketed phrase names what that bracket means in plain English.</p>
         <p class="note" data-bulletized="1">• <strong>Tier 1 · Interlinear.</strong> Word-by-word: each English word with the Hebrew or Greek behind it. In Reference, a word dive's <strong>Original order · morphology</strong> shows the verse in original word order with each word's grammar. Untraced words say so plainly — nothing guessed.</p>
         <p class="note" data-bulletized="1">• <strong>Companion · Majority (MSB).</strong> Beside the tiers in Compare tiers: the Old Testament is the BSB word for word; the New Testament follows the Byzantine Majority Text instead of the modern critical text. Verses the BSB leaves blank may carry words here, and the Romans doxology stands at 14:24–26 — labeled with its own place, never blended.</p>
         <p class="note" data-bulletized="1">• <strong>Seeing the difference.</strong> In Tier 2 Literal and Majority, bold underlined words are the ones that differ from the BSB — you⁺ plurals, supplied [words], and Byzantine additions stand out at a glance. A verse the BSB leaves blank marks whole; a verse word-for-word the same says so.</p>
-        <p class="note" data-bulletized="1">• <strong>Reader Mode — Plain sense only.</strong> Settings → Advanced → Reader Mode: a clean page (no verse numbers, headings, or study marks), and tapping a word shows the word and its Plain sense only — no Strong's, Root, or Save foot. Untraced words still say so plainly, never guessed. Turn it off and Kid · Guided · Reference returns whole.</p>
+        <p class="note" data-bulletized="1">• <strong>Reader Mode — Plain sense only.</strong> Settings → Advanced → Reader Mode: a clean page (no verse numbers, headings, or study marks), and tapping a word shows the word and its Plain sense only — no Strong's, Root, or Save foot. Untraced words still say so plainly, never guessed. Turn it off and Kid · Guided · Expand · Reference returns whole.</p>
         <p class="note" data-bulletized="1">• <strong>Companion · Reader's view.</strong> The Berean Reader's Bible idea on Radar's exact BSB words: Settings → Advanced → Reader's view rests verse numbers and editorial headings for clean reading. Every word still taps; turn it off to bring the numbers back.</p>
       </details>
       <details class="faq-details">
@@ -1708,7 +1710,7 @@ What happened, or what I wish for:</textarea>
           <p>Tap any word — traced words show their Hebrew or Greek root; untraced words say so plainly, never guessed. The panel opens full screen, your verse pinned at the top.</p>
           <p>Study marks (Settings → Advanced): solid underline means traced, faint dots mean not yet traced. Marks off, the page reads clean and every word still taps.</p>
           <p>Scripture stands in exact BSB words, never rewritten. Editorial headings are labeled, not Scripture.</p>
-          <p>Kid · Guided · Reference changes depth only. BSB words never change.</p>
+          <p><strong>Kid</strong> is its own mode. <strong>Guided</strong> is the teacher — about 10–15% of the information, teaching how to use the resources. <strong>Expand</strong> is simple study in layman terms — about 50%. <strong>Reference</strong> is the complete deep dive. Depth changes how much shows; BSB words never change.</p>
           <p><strong>Search:</strong> results quote exact BSB verses; tap one to read it in place. Ways in: a word, a phrase, a reference like John 3:16, or a Strong's number like H2617. A small ◐ line marks Radar selection or background beside a verse — the verse itself stays exact.</p>
           <p><strong>Study:</strong> every verse is quoted exactly from the BSB. Trails, topics, plans, and prompts are Radar's arrangement — editorial help, labeled with a quiet ◐ line, never Scripture. Grace: no streaks, no scores, nothing owed for time away. Saved words only grow forward. Each pill opens its own choices.</p>
           <p><strong>Journal:</strong> notes and check-ins save on this device only; Radar has no lock or PIN. @verse and + Current Verse tag the exact passage; your words stay yours, never blended into the text. One honest line is a complete entry. No streaks, nothing owed.</p></section>
@@ -1852,11 +1854,11 @@ What happened, or what I wish for:</textarea>
         <h4 class="guide-minihead">Opening a word</h4><p class="note">Tapping a word opens the panel full
           screen, your verse pinned at the top —
           <strong>◎ On your radar</strong> — until you are ready
-          to go back to reading. <strong>Guided opens
+          to go back to reading. <strong>Guided, the teacher, opens
           quiet:</strong> the word, its Strong's line,
           <strong>Plain sense</strong>, and one next action —
           <strong>Original word — Root</strong>. Tap
-          <strong>More ways to dig</strong> for the rest.
+          <strong>Teacher roads</strong> for the rest. <strong>Expand</strong> opens quiet the same way, with <strong>More ways to dig</strong> and about half the information in layman terms; <strong>Reference</strong> opens everything.
           The word path — Word (Seed),
           Root (original word), Branch (related verses),
           Fruit (save &amp; note) — Root, Branch, and Fruit
@@ -1943,8 +1945,8 @@ What happened, or what I wish for:</textarea>
           returns them behind their pills.</p>
         <p class="note">Depth stands as one quiet pill in
           the panel header — <strong>Guided ▾</strong> (or
-          Kid ▾, Reference ▾). Tap it to choose
-          <strong>Kid · Guided · Reference</strong>. Depth
+          Kid ▾, Expand ▾, Reference ▾). Tap it to choose
+          <strong>Kid · Guided · Expand · Reference</strong>. Depth
           can also be chosen in <strong>Settings</strong>
           or by starting a guided walk in the Guide.</p>
         <h4 class="guide-minihead">Getting back</h4>
@@ -2364,7 +2366,7 @@ What happened, or what I wish for:</textarea>
       aria-label="Back one step in the study trail" title="Back one step">←</button>
     <button id="panelDepthPill" class="btn panel-depth-pill" type="button"
       aria-haspopup="dialog" aria-controls="seedPopup" aria-expanded="false"
-      aria-label="Deep dive mode: Guided — tap to choose Kid, Guided, or Reference">Guided ▾</button>
+      aria-label="Deep dive mode: Guided — tap to choose Kid, Guided, Expand, or Reference">Guided ▾</button>
     <button id="panelClose" class="btn panel-top-btn panel-close-btn uniform-close" type="button"
       aria-label="Close the deep dive and keep my place">✕</button>
   </div>

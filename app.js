@@ -1,3 +1,19 @@
+/* Guided teacher + Expand mode v440 (Joshua
+   Dec 27 2026 3:42 PM): Guided is the teacher
+   holding about 10-15% of the information and
+   teaching how to use the resources (Plain
+   sense, one next road, teacher card naming
+   Root/Branch/Fruit/Compare, classroom hints
+   and locks, Literal-only Compare/reading
+   choice); new Expand mode leans into simple
+   layman study at about 50% (context, everyday
+   life, culture, spectrum, dictionaries,
+   application chips, all Compare tiers on
+   tap); Reference stays the complete deep
+   dive. Kid unchanged, own mode. Stored value
+   "expand" rides backup + ?mode=expand; old
+   light/heavy values unchanged. BSB exact
+   everywhere. Cache v440. */
 /* Diff legend wording v439 (Joshua Dec 27
    2026 1:45 PM screenshot, Joshua 24:1): the
    identical-verse legend read as the orphan
@@ -3878,7 +3894,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 439;
+const RADAR_BUILD = 440;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -9437,29 +9453,30 @@ function buildClassroomHeavyOffer() {
   card.setAttribute("role", "note");
   const text = document.createElement("p");
   text.className = "classroom-banner-text";
-  text.textContent = "Reference depth is open — you " +
+  text.textContent = "Expand is open — you " +
     "explored Related verses and Save & note. " +
-    "Senses, threads, " +
-    "and labeled sources stand together there. " +
-    "Try it when you are ready, or stay in Guided; " +
-    "switch anytime in Settings.";
+    "Expand is simple study in layman terms: " +
+    "context, everyday life, dictionaries, and " +
+    "every Compare tier on tap. Try it when you " +
+    "are ready, or stay in Guided; switch " +
+    "anytime in Settings.";
   const actions = document.createElement("div");
   actions.className = "classroom-banner-actions";
   const tryBtn = document.createElement("button");
   tryBtn.type = "button";
   tryBtn.className = "btn primary classroom-try-heavy";
-  tryBtn.textContent = "Try Reference";
+  tryBtn.textContent = "Try Expand";
   tryBtn.addEventListener("click", () => {
     classroom.heavyOffered = true;
     saveClassroom();
-    setDiveMode("heavy", { explicit: true });
+    setDiveMode("expand", { explicit: true });
   });
   const later = document.createElement("button");
   later.type = "button";
   later.className = "btn classroom-heavy-later";
   later.textContent = "Stay in Guided";
   later.setAttribute("aria-label",
-    "Stay in Guided — Reference stays available in Settings");
+    "Stay in Guided — Expand stays available in Settings");
   later.addEventListener("click", () => {
     classroom.heavyOffered = true;
     saveClassroom();
@@ -9515,7 +9532,8 @@ function classroomUnlock(kind, noteText, opts) {
   if (opts.deferRender) {
     classroomRefreshLockedSeeds();
     classroomPaintUnlockNoteLive();
-  } else if (!walk && diveMode === "light") {
+  } else if (!walk && (diveMode === "light" ||
+      diveMode === "expand")) {
     classroomRerenderPanel();
   }
   return true;
@@ -9541,7 +9559,8 @@ function classroomOpenEverything(opts) {
     classroomUnlockNote = "Everything is open — " +
       "explore at your own pace.";
   }
-  if (!walk && diveMode === "light") {
+  if (!walk && (diveMode === "light" ||
+      diveMode === "expand")) {
     classroomRerenderPanel();
   }
 }
@@ -9570,7 +9589,8 @@ function classroomSetStarter() {
       "Related verses and Save & note open as your " +
       "curiosity reaches them.";
   }
-  if (!walk && diveMode === "light") {
+  if (!walk && (diveMode === "light" ||
+      diveMode === "expand")) {
     classroomRerenderPanel();
   }
 }
@@ -9731,15 +9751,22 @@ const READING_TIERS = {
 let readingTier = Object.prototype.hasOwnProperty.call(
   READING_TIERS, store.get("readingTier", "standard"))
   ? store.get("readingTier", "standard") : "standard";
+function readingTierAllowed(tier) {
+  /* Guided teacher v440: BSB + Literal only;
+     Majority/Annotated reading waits in Expand. */
+  return diveMode !== "light" ||
+    tier === "standard" || tier === "literal";
+}
 function effectiveReadingTier() {
-  return (diveMode === "kid" || walk) ? "standard"
+  return (diveMode === "kid" || walk ||
+    !readingTierAllowed(readingTier)) ? "standard"
     : readingTier;
 }
 let readingMode = store.get("readingMode", "scroll") === "pages" ? "pages" : "scroll";
 /* Dive modes v68: Kid / Light / Heavy depth gating.
    Default Light — new readers and existing readers
    alike keep the current sheet until they choose. */
-let diveMode = ["kid", "light", "heavy"].includes(store.get("diveMode", "light"))
+let diveMode = ["kid", "light", "expand", "heavy"].includes(store.get("diveMode", "light"))
   ? store.get("diveMode", "light") : "light";
 /* Trail Kid link v242: a ?mode= link sets the
    mode for this visit only. sessionDiveMode
@@ -9748,6 +9775,10 @@ let diveMode = ["kid", "light", "heavy"].includes(store.get("diveMode", "light")
    An explicit Settings/panel choice clears it
    and persists, as always. */
 let sessionDiveMode = "";
+/* v440: walk declared here so reading-tier
+   paint (earlier than the walk section) can
+   ask whether a walk stands without TDZ. */
+let walk = null;
 /* Trail return v244: set when a link arrives
    from=trail; milestone is the exact Trail stop
    to return to ("" when none named). */
@@ -9957,7 +9988,7 @@ const els = {};
  "journalRefInsert","journalCurrentVerse","chapterNoteCurrent","chapterNoteVoice","returnLabel",
  "journalTodayLabel","journalPrompt","journalPromptText",
  "journalPromptDismiss","journalVoice","journalVoiceStatus",
- "journalPromptToggle","diveModeKid","diveModeLight","diveModeHeavy",
+ "journalPromptToggle","diveModeKid","diveModeLight","diveModeExpand","diveModeHeavy",
  "diveModeNote","classroomStarterBtn","classroomOpenBtn","classroomNote",
  "guideWalkSeed","walkSeedStatus","guideWalkBody","walkChoices","kidReadStory",
  "listenBar","listenToggle","listenStop",
@@ -10476,15 +10507,22 @@ function paintReadingTierBtn() {
   /* v438: button stays between Prev and Next
      (Joshua 1:14 + 1:38 PM); "Text:" prefix
      makes its job plain at a glance. */
+  const standing = effectiveReadingTier();
   btn.textContent = "Text: " +
-    READING_TIERS[readingTier][0] + " \u25be";
+    READING_TIERS[standing][0] + " \u25be";
   btn.setAttribute("aria-label", "Reading text: " +
-    READING_TIERS[readingTier][1] +
-    ". Tap to choose the reading tier");
+    READING_TIERS[standing][1] +
+    ". Tap to choose the reading tier" +
+    (diveMode === "light"
+      ? " — Guided offers BSB and Literal; " +
+        "Expand opens Majority and Annotated"
+      : ""));
   document.querySelectorAll(".reading-tier-choice")
     .forEach(choice => {
+      choice.classList.toggle("hidden",
+        !readingTierAllowed(choice.dataset.readingTier));
       const on = choice.dataset.readingTier ===
-        readingTier;
+        standing;
       choice.setAttribute("aria-pressed",
         on ? "true" : "false");
       choice.textContent =
@@ -10496,7 +10534,8 @@ function paintReadingTierBtn() {
     });
 }
 function setReadingTier(tier) {
-  if (!READING_TIERS[tier]) return;
+  if (!READING_TIERS[tier] ||
+      !readingTierAllowed(tier)) return;
   readingTier = tier;
   store.set("readingTier", readingTier);
   paintReadingTierBtn();
@@ -10560,18 +10599,21 @@ function applyReadingMode() {
    stored values stay light/heavy so old backups
    import unchanged. */
 const MODE_LABELS = {
-  kid: "Kid", light: "Guided", heavy: "Reference"
+  kid: "Kid", light: "Guided", expand: "Expand",
+  heavy: "Reference"
 };
 const DIVE_MODE_NOTES = {
   kid: "Kid: short meaning, story, Listen. No Root/Branch popups.",
-  light: "Guided: Plain sense first; deeper popups on tap.",
-  heavy: "Reference: every source one pill away."
+  light: "Guided: the teacher — about 10\u201315% of the information, teaching how to use the resources.",
+  expand: "Expand: simple study in layman terms — about 50% of the information.",
+  heavy: "Reference: the complete deep dive — every source one pill away."
 };
 function applyDiveMode() {
   document.documentElement.dataset.diveMode = diveMode;
   /* Mode walks v72: Settings and Help paint from the
      same state — one source of truth, never disagree. */
   [["kid", els.diveModeKid], ["light", els.diveModeLight],
+   ["expand", els.diveModeExpand],
    ["heavy", els.diveModeHeavy],
    ].forEach(([mode, btn]) => {
     if (!btn) return;
@@ -10647,6 +10689,7 @@ function setDiveMode(mode, opts) {
      mode switch re-reads the chapter in the
      tier that now stands. */
   if (readingTier !== "standard") renderChapter();
+  paintReadingTierBtn();
   /* Kid digging v98: the Find it card belongs to Kid
      mode alone — it stands or falls with the switch,
      and a running hunt ends outside Kid mode. */
@@ -10682,6 +10725,7 @@ function setDiveMode(mode, opts) {
   }
 }
 [["kid", els.diveModeKid], ["light", els.diveModeLight],
+ ["expand", els.diveModeExpand],
  ["heavy", els.diveModeHeavy],
  ].forEach(([mode, btn]) => {
   if (!btn) return;
@@ -10707,7 +10751,7 @@ function paintPanelModeSwitch() {
   pill.setAttribute("aria-label",
     "Deep dive mode: " + MODE_LABELS[diveMode] +
     (walk ? " — switch rests during the walk"
-          : " — tap to choose Kid, Guided, or Reference"));
+          : " — tap to choose Kid, Guided, Expand, or Reference"));
   pill.title = walk
     ? "Mode switch rests during the walk"
     : "Deep dive mode: " + MODE_LABELS[diveMode];
@@ -10728,6 +10772,7 @@ if (els.panelDepthPill) {
     list.setAttribute("role", "group");
     list.setAttribute("aria-label", "Choose deep dive mode");
     [["kid", "Kid"], ["light", "Guided"],
+     ["expand", "Expand"],
      ["heavy", "Reference"]].forEach(([mode, label]) => {
       list.appendChild(studyPopupChoice(label, null,
         DIVE_MODE_NOTES[mode],
@@ -11574,7 +11619,7 @@ function openGuidePopup(btn, context) {
         }, false));
     } else if (choice === "walks") {
       list.appendChild(studyPopupChoice(
-        "Word Walks", null, "Kid, Guided, Reference, Replay",
+        "Word Walks", null, "Kid, Guided, Expand, Reference, Replay",
         walkBtn => {
           paintHelpModes();
           walkBtn.setAttribute("aria-expanded", "true");
@@ -11623,6 +11668,7 @@ function openSettingsAt(which) {
   const target = which === "easy" ? els.easySwitch
     : which === "mode"
     ? ({ kid: els.diveModeKid, light: els.diveModeLight,
+         expand: els.diveModeExpand,
          heavy: els.diveModeHeavy })[diveMode]
     : which === "offline"
     ? (document.getElementById("installAppBtn") ||
@@ -13829,7 +13875,8 @@ function makeDrawer(parent, layer, label, legacyLayers, explainerKey) {
         }
       }, heavySheet,
       /* Seed explainers v102: fresh Light dive, calm start */
-      isSheetDrawer && diveMode === "light" && sheetFreshDive);
+      isSheetDrawer && (diveMode === "light" ||
+        diveMode === "expand") && sheetFreshDive);
   }
   if (isSheetDrawer) {
     fold.head = head;
@@ -14513,6 +14560,29 @@ const WALK_DEFS = {
       5: "Walk complete ✓ Word, original word, related verses, save. Your ✓ Completed badge stands on the Word Walks pill in the Guide. Swipe the panel left or right to step word to word; Close returns you to your exact place in reading."
     }
   },
+  expand: {
+    title: "Expand Walk — Simple Study, Layman Terms",
+    shortName: "Expand walk",
+    stepsShort: "Word \u00b7 Root \u00b7 Branch \u00b7 Save",
+    desc: "Tap <strong>created</strong> in Genesis 1:1. " +
+      "Expand holds about half the information in " +
+      "plain words — context, everyday life, and " +
+      "dictionaries wait behind pills. Tap " +
+      "<strong>Root — original word</strong>, tap " +
+      "<strong>Branch — related verses</strong>, and " +
+      "<strong>Save to Journal</strong>. Exit " +
+      "anytime; your place is restored.",
+    start: "Start the Expand walk",
+    total: 4,
+    place: [0, 1, 1],
+    steps: {
+      1: "Step 1 of 4 — Tap \u201ccreated\u201d in Genesis 1:1. Plain sense stands first, in layman terms; the verse stays pinned at the top.",
+      2: "Step 2 of 4 — Tap Root — original word in the path up top. Senses and dictionaries wait behind their pills — open only what you need.",
+      3: "Step 3 of 4 — Tap Branch — related verses in the path up top. See where the word travels, one peek at a time.",
+      4: "Step 4 of 4 — Tap Save to Journal, pinned at the foot of the panel. Simple study, kept.",
+      5: "Walk complete \u2713 Word, original word, related verses, save. Expand is your simple-study depth; Reference holds the complete deep dive whenever you want it."
+    }
+  },
   heavy: {
     title: "Reference Walk — Lexicon and the ? Lesson",
     shortName: "Reference walk",
@@ -14537,7 +14607,7 @@ const WALK_DEFS = {
     }
   }
 };
-let walk = null; /* {mode, step, saved:{bookIdx, chapter, anchorVerse}} */
+/* walk: {mode, step, saved:{bookIdx, chapter, anchorVerse}} — declared with diveMode above (v440). */
 function walkFinalStep() {
   return walk ? WALK_DEFS[walk.mode].total + 1 : 0;
 }
@@ -14657,7 +14727,7 @@ function paintHelpModes() {
      mode switch before the tap — never a surprise.
      Choosing closes the popup first (the shared
      choice road), then the walk starts. */
-  ["kid", "light", "heavy"].forEach(mode => {
+  ["kid", "light", "expand", "heavy"].forEach(mode => {
     const def = WALK_DEFS[mode];
     const current = mode === diveMode;
     const state = def.stepsShort +
@@ -17091,7 +17161,7 @@ function buildSheetCapture() {
      append a practical prompt to the note,
      never overwrite. Pin flags the saved
      word for today's Daily check-in. */
-  const guidedFruit = diveMode === "light" && !walk;
+  const guidedFruit = diveMode === "expand" && !walk;
   let pinOn = guidedFruit &&
     captureDraft(key + ":pin") === "1";
   const pinNode = studyStack[studyStack.length - 1];
@@ -18961,13 +19031,19 @@ function openCompareTiers(pill, b, c, v, ref, btn) {
   intro.className = "note";
   /* Simplify v437: one short line; labels on
      each tier card carry the rest. */
-  intro.textContent = "Each tier its own text, " +
-    "labeled. BSB is the anchor; Literal and " +
-    "Annotated are early drafts." +
-    (diveMode === "heavy" ? ""
-      : " Annotated opens on tap.") +
-    " Bold underlined words differ from the BSB. " +
-    canonicalId(b, c, v);
+  intro.textContent = diveMode === "light"
+    ? "Guided compares two texts: BSB anchor " +
+      "beside Literal (early draft). Bold " +
+      "underlined words differ. Majority, " +
+      "Annotated, and Interlinear wait in " +
+      "Expand. " + canonicalId(b, c, v)
+    : "Each tier its own text, labeled. BSB " +
+      "is the anchor; Literal and Annotated " +
+      "are early drafts." +
+      (diveMode === "heavy" ? ""
+        : " Annotated opens on tap.") +
+      " Bold underlined words differ from " +
+      "the BSB. " + canonicalId(b, c, v);
   box.appendChild(intro);
   const row = document.createElement("div");
   row.className = "tier-pill-row";
@@ -18985,7 +19061,11 @@ function openCompareTiers(pill, b, c, v, ref, btn) {
      (never default-open there) and stacked
      in Reference; Kid rests Compare tiers
      whole. */
-  const tiers = [
+  const tiers = diveMode === "light"
+    ? [["pair", "BSB + Literal"],
+       ["standard", "Tier 3 · Standard"],
+       ["literal", "Tier 2 · Literal"]]
+    : [
     ...(diveMode === "heavy"
       ? [["stacked", "All tiers stacked"]]
       : [["pair", "BSB + Literal"]]),
@@ -24207,7 +24287,7 @@ function paintPanelVerse() {
   /* Guided context v323: directly beneath the
      pinned verse, Guided only, rests in walks
      so their exact steps stand alone. */
-  if (diveMode === "light" && !walk) {
+  if (diveMode === "expand" && !walk) {
     const ctx = guidedContextFor(ref);
     if (ctx) {
       const box = document.createElement("p");
@@ -24859,7 +24939,8 @@ function addFlowNode(key, glyph, label, sub, aria, action,
     if (key === "root" || key === "first") {
       firstChapterAdvance(2);
     }
-    if (walk && walk.mode === "light" &&
+    if (walk && (walk.mode === "light" ||
+        walk.mode === "expand") &&
         ((key === "root" && walk.step === 2) ||
          (key === "branch" && walk.step === 3))) {
       walk.step += 1;
@@ -25043,7 +25124,8 @@ function panelDraftAutoExpand(key, hasDraft,
   return { expand: true, expandedKey: key };
 }
 function applyQuietPanel(node) {
-  const quiet = diveMode === "light" && !walk;
+  const quiet = (diveMode === "light" ||
+    diveMode === "expand") && !walk;
   if (quiet && panelNoteCapture) {
     const decision = panelDraftAutoExpand(
       panelNoteCapture.key,
@@ -25067,7 +25149,10 @@ function applyQuietPanel(node) {
   more.setAttribute("aria-controls", "panelBody");
   const paint = () => {
     more.textContent = panelMoreOpen
-      ? "Fewer ways \u25b4" : "More ways to dig \u25be";
+      ? "Fewer ways \u25b4"
+      : diveMode === "light"
+        ? "Teacher roads \u25be"
+        : "More ways to dig \u25be";
     more.setAttribute("aria-expanded",
       String(panelMoreOpen));
     more.setAttribute("aria-label", panelMoreOpen
@@ -25097,6 +25182,44 @@ function applyQuietPanel(node) {
     glance.after(more);
   } else {
     els.panelBody.appendChild(more);
+  }
+  /* Guided teacher v440: the teacher holds the
+     rest and teaches the roads in order. One
+     card, points best-first, then the Expand
+     door. Expand/Reference never carry it. */
+  if (diveMode === "light" &&
+      !els.panelBody.querySelector(".teacher-card")) {
+    const card = document.createElement("div");
+    card.className = "teacher-card";
+    card.setAttribute("role", "note");
+    card.setAttribute("aria-label",
+      "Guided teacher — how to use the resources");
+    const head = document.createElement("p");
+    head.className = "teacher-head";
+    head.textContent = "Guided — learn the tools";
+    const list = document.createElement("ul");
+    list.className = "teacher-points";
+    ["Plain sense first — Radar's plain words, not Scripture.",
+     "Root — the original Hebrew or Greek word.",
+     "Branch — related verses, where the word travels.",
+     "Fruit — save a note to your Journal.",
+     "Compare tiers (tap a verse number) — BSB beside Literal, differences marked."
+    ].forEach(t => {
+      const li = document.createElement("li");
+      li.textContent = t;
+      list.appendChild(li);
+    });
+    const door = document.createElement("button");
+    door.type = "button";
+    door.className = "btn teacher-expand-btn";
+    door.textContent = "Ready for simple study? Expand \u25b8";
+    door.setAttribute("aria-label",
+      "Switch to Expand mode — simple study in " +
+      "layman terms, about half the information");
+    door.addEventListener("click", () =>
+      setDiveMode("expand", { explicit: true }));
+    card.append(head, list, door);
+    more.after(card);
   }
 }
 function renderPanel() {
@@ -25427,7 +25550,8 @@ function renderPanel() {
           node.id === "root-g932")) {
       firstChapterAdvance(3);
     }
-    if (walk && walk.mode === "light" && walk.step === 4) {
+    if (walk && (walk.mode === "light" ||
+        walk.mode === "expand") && walk.step === 4) {
       walk.step += 1;
       paintWalkCoach();
     }
@@ -26958,7 +27082,9 @@ const PANEL_EXPLAINERS = {
 function explainerText(key) {
   const e = PANEL_EXPLAINERS[key];
   if (!e) return "";
-  return e[diveMode] || e.light || "";
+  return e[diveMode] ||
+    (diveMode === "expand" ? e.light : "") ||
+    e.light || "";
 }
 function appendExplainer(parent, key, label) {
   return appendMicroTip(parent, label, explainerText(key), key);
@@ -28777,7 +28903,7 @@ function appendMeaningBlock(parent, opts) {
      beneath Plain sense and before the Root
      drawer (Strong's/Gesenius wait inside it).
      Listen/First pills anchor after this line. */
-  if (!opts.kid && diveMode === "light") {
+  if (!opts.kid && diveMode === "expand") {
     const everyday = everydayLifeText(opts.strongs);
     if (everyday) {
       const p = document.createElement("p");
@@ -28841,7 +28967,7 @@ function appendMeaningBlock(parent, opts) {
     /* Concrete picture v334: Guided Root view,
        before the senses — the thing itself
        first, then the dictionary work. */
-    if (diveMode === "light" && !walk) {
+    if (diveMode === "expand" && !walk) {
       appendConcretePicture(drawer, opts);
     }
     appendSenses(drawer, parseStrongsNumbers(opts.strongs),
@@ -28867,7 +28993,14 @@ function appendMeaningBlock(parent, opts) {
        label. Guided: they stand here, after the gloss.
        Reference: the heavy slot interleaves them between
        Gesenius/Thayer and ISBE (middle host below). */
-    if (opts.label) {
+    if (opts.label && diveMode === "light" && !walk) {
+      const held = document.createElement("p");
+      held.className = "note teacher-held";
+      held.textContent = "Dictionaries and culture " +
+        "background wait in Expand — Guided keeps " +
+        "the first roads clear.";
+      drawer.appendChild(held);
+    } else if (opts.label) {
       const dictHost = document.createElement("div");
       dictHost.className = "dict-host";
       appendDictionaryEntries(dictHost, opts.label, opts.forms, opts.origin, opts.kind);
@@ -29122,7 +29255,7 @@ function appendDictionaryEntries(drawer, label, forms, origin, kind) {
   const slot = document.createElement("div");
   slot.className = "dict-slot";
   drawer.appendChild(slot);
-  if (diveMode === "light" && !walk && kind !== "name") {
+  if (diveMode === "expand" && !walk && kind !== "name") {
     const cultureSlot = document.createElement("div");
     cultureSlot.className = "culture-card-slot";
     slot.appendChild(cultureSlot);
@@ -31754,7 +31887,7 @@ function appendSenses(parent, numbers, opts) {
          chosen rendering, which the matching
          does not carry per occurrence. Each
          reference peeks the exact BSB verse. */
-      if (opts.inlineSenses && diveMode === "light" && !walk) {
+      if (opts.inlineSenses && diveMode === "expand" && !walk) {
         const specSlot = document.createElement("div");
         specSlot.className = "sense-spectrum-slot";
         body.appendChild(specSlot);
@@ -31854,7 +31987,8 @@ function appendSenses(parent, numbers, opts) {
             forceOpen: !!walk && walk.mode !== "heavy",
             onToggle: lexiconWalkToggle });
         sensesPill.body.appendChild(body);
-        if (diveMode === "light" && bullets.length) {
+        if ((diveMode === "light" ||
+            diveMode === "expand") && bullets.length) {
           const preview = document.createElement("p");
           preview.className = "note senses-preview";
           const first = expandSenseShorthand(bullets[0]);
@@ -32472,7 +32606,8 @@ function renderEntry(e) {
   glance.appendChild(buildWhyMeaning(e));
   /* Who & Where v334: name/place card at the
      top of the panel, exact headword only. */
-  if (e.kind === "name" && !walk) {
+  if (e.kind === "name" && !walk &&
+      diveMode !== "light") {
     appendWhoWhereCard(glance, e.label, e.forms);
   }
   els.panelBody.appendChild(glance);
@@ -32551,7 +32686,9 @@ function renderEntry(e) {
                              : "See it in the Bible") +
         " \u00b7 " + e.refs.length,
       { freshClosed: true, popup: true, forceOpen: !!walk });
-    seePill.body.appendChild(refChips(e.refs, 14, e.forms, 4,
+    seePill.body.appendChild(refChips(e.refs,
+      diveMode === "light" ? 6 : 14, e.forms,
+      diveMode === "light" ? 2 : 4,
       { scopeFilters: true }));
     if (e.refsSampled) {
       const note = document.createElement("p");
@@ -32586,7 +32723,9 @@ function renderEntry(e) {
     { freshClosed: true, popup: true,
       forceOpen: !!walk });
   if (later.length) {
-    fwdPill.body.appendChild(refChips(later, 6, e.forms, 3,
+    fwdPill.body.appendChild(refChips(later,
+      diveMode === "light" ? 3 : 6, e.forms,
+      diveMode === "light" ? 2 : 3,
       { scopeFilters: true }));
     const echo = document.createElement("p");
     echo.className = "note";
@@ -32600,7 +32739,7 @@ function renderEntry(e) {
       : "No later mention in " + scopeName + " after " + refText(studyOrigin) + ".";
     fwdPill.body.appendChild(p);
   }
-  appendBranchTopics(topicSlot, e);
+  if (diveMode !== "light") appendBranchTopics(topicSlot, e);
   const note = document.createElement("p");
   note.className = "note";
   note.textContent = "CLEAR returns to " + refText(studyOrigin) + ", the exact verse you started from.";
@@ -32608,11 +32747,13 @@ function renderEntry(e) {
   /* Treasury see-also for the origin verse stands
      before commentary in the natural order; each
      fills its reserved slot whenever its shard lands. */
-  appendTreasury(treasurySlot, studyOrigin, e.forms);
+  if (diveMode !== "light") {
+    appendTreasury(treasurySlot, studyOrigin, e.forms);
+  }
   /* Heavy enrich v70: commentary for the origin verse
      (Heavy only, inside the function), JFB then Henry */
   appendCommentary(commentarySlot, studyOrigin);
-  if (numbers.length) {
+  if (numbers.length && diveMode !== "light") {
     seeAllSlot.appendChild(seeAllPills(numbers,
       { orig: e.orig, meaning: e.meaning, label: e.label },
       "study tree",
@@ -32634,6 +32775,7 @@ function renderEntry(e) {
    label, background not Scripture — the same
    honest shape as a traced dive's dictionary. */
 function appendUntracedDictionary(parent, word) {
+  if (diveMode === "light" && !walk) return;
   const exact = dictNormalize(base(word));
   if (!exact) return;
   const sources = [
@@ -32690,7 +32832,8 @@ function appendUntracedDictionary(parent, word) {
    Not yet traced, no meaning claimed, coverage
    and underlines unchanged, Kid never loads it. */
 function appendVerseMatch(parent, word) {
-  if (diveMode === "kid" || !studyOrigin) return;
+  if (diveMode === "kid" || diveMode === "light" ||
+      !studyOrigin) return;
   const meta = BOOKMETA[studyOrigin[0]];
   if (!meta) return;
   const bt = base(word);
@@ -37058,7 +37201,9 @@ function validateBackupData(data) {
       data.readingMode !== "pages") return bad("settings");
   /* Dive modes v68: the mode rides in the backup. */
   if ("diveMode" in data && data.diveMode !== "kid" &&
-      data.diveMode !== "light" && data.diveMode !== "heavy") {
+      data.diveMode !== "light" &&
+      data.diveMode !== "expand" &&
+      data.diveMode !== "heavy") {
     return bad("settings");
   }
   /* Easy reading v96: the switch rides in the backup. */
@@ -37293,7 +37438,7 @@ function validateBackupData(data) {
     const wb = data.walkBadges;
     if (!wb || typeof wb !== "object" || Array.isArray(wb) ||
         Object.keys(wb).some(k =>
-          !["kid", "light", "heavy"].includes(k) ||
+          !["kid", "light", "expand", "heavy"].includes(k) ||
           typeof wb[k] !== "boolean")) {
       return bad("walk badges");
     }
@@ -38327,7 +38472,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v439";
+const OFFLINE_CACHE = "radar-reference-completion-v440";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
@@ -39031,8 +39176,8 @@ function parseDeepLink(search) {
     const mRaw = (q.get("mode") || "").trim()
       .toLowerCase();
     const modes = { kid: "kid", guided: "light",
-      light: "light", reference: "heavy",
-      heavy: "heavy" };
+      light: "light", expand: "expand",
+      reference: "heavy", heavy: "heavy" };
     if (modes[mRaw]) out.mode = modes[mRaw];
     else {
       out.invalid = true;

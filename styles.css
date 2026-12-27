@@ -7398,3 +7398,14 @@ html[data-reader-mode="on"] #verses .word{border-bottom:none !important;text-dec
 .reading-tier-choice[aria-pressed="true"]{font-weight:700;text-decoration:underline}
 .reading-tier-banner{padding:12px;border:1px solid var(--border,#555);border-radius:14px;margin:0 0 14px}
 #readingTierBtn{font-weight:700}
+
+/* Guided teacher + Expand v440: teacher card
+   points best-first, Expand door one tap.
+   Four mode buttons share the row. */
+.teacher-card{margin:14px auto 4px; width:min(420px,100%); padding:14px 16px; border:1px solid var(--border,#555); border-radius:16px}
+.teacher-head{font-weight:800; margin:0 0 8px}
+.teacher-points{margin:0 0 12px; padding-left:20px; line-height:1.55}
+.teacher-expand-btn{display:flex; align-items:center; justify-content:center; width:100%; min-height:52px; border-radius:999px; font-weight:700}
+html[data-easy="on"] .teacher-expand-btn{min-height:64px}
+.dive-mode-row .aa-third{padding-left:2px; padding-right:2px; font-size:.88em}
+@media print{.teacher-card{display:none !important}}
