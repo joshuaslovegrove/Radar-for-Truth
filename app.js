@@ -1,3 +1,27 @@
+/* Berean tiers v429 (Joshua Dec 27 2026
+   11:39 AM, "go big or go home"): all four
+   Berean tiers stand in Radar, each labeled
+   as its own text, never blended. Tier 3
+   Standard (BSB) stays the exact reading
+   text. Tier 2 Literal (BLB early draft,
+   public domain, literalbible.com/blb.txt
+   SHA-256 b67993a8...b95bf) and Tier 4
+   Annotated (BAB early draft, public
+   domain, annotatedbible.com/bab.txt
+   SHA-256 ad930053...9b25) bundle whole:
+   66 books, 31,102 verses each, aligned
+   verse-for-verse to the BSB (same 16
+   blank verses), per-book shards lazy-
+   loaded only from Compare tiers in the
+   verse pill (Guided/Reference; Kid rests).
+   Tier 1 Interlinear stands as Word-by-word
+   plus the Reference Original order ribbon
+   (STEPBible), named as the tier in the
+   panel, Guide, and Sources. Annotated
+   marks render as labeled chips keeping
+   their own brackets. Download All grows
+   to 349 files, about 102 MB. BSB
+   untouched. Cache v429. */
 /* Gemini styles audit fixes v428 (Joshua
    Dec 27 2026 2:40 AM): all five findings
    verified in source, with precision
@@ -251,7 +275,7 @@
 /* Integrity copy fixes v340 (Joshua Dec 26, 2026 4:46 PM "Ok fix"): offline seed title carries tier+size, tap-any-word copy qualified (traced show root, untraced say so plainly), mission offline qualified, first-timer comment version corrected to v338. BSB untouched. Cache v340. */
 /* Mission pill v339 (Joshua screenshot Dec 26, 2026 4:37 PM: "Give Our Mission a pill right there"): Guide mission card carries its own Mission & why the BSB pill opening in place, Close returns exact; return pill overlap fixed — floating bar is flex, dismiss stands beside the button, never on its text. BSB untouched. Cache v339. */
 /* First-timer landing v338 (Joshua Dec 26, 2026 4:26 PM: "When a first timer land on app I want it to open to Matthew 6:33"): brand-new readers (no saved radar.* state) open at Matthew 6:33 highlighted, first-chapter lesson taps "kingdom" there; returning saved place and deep links unchanged. BSB untouched. Cache v338. */
-/* Tier-label naming v336 (Joshua Dec 26, 2026 4:00 PM, Meta ledger naming risk): every user-visible Download All mention now carries its tier — Core Bible & Guided (about 11 MB) or Full Reference Library — Download All (about 92 MB) — button resets, status lines, Guide, meta descriptions, README current sections. Historical changelog entries keep shipped wording. BSB untouched. Cache v336. */
+/* Tier-label naming v336 (Joshua Dec 26, 2026 4:00 PM, Meta ledger naming risk): every user-visible Download All mention now carries its tier — Core Bible & Guided (about 11 MB) or Full Reference Library — Download All (about 102 MB) — button resets, status lines, Guide, meta descriptions, README current sections. Historical changelog entries keep shipped wording. BSB untouched. Cache v336. */
 /* Vivid + useful v334 (Joshua Dec 26, 2026 3:44 PM Gemini audit spec): Concrete picture card in Root for Kid/Guided concrete objects, trades, customs — hand table by Strong's number, verified physical meanings only, labeled Radar background note not Scripture, debated roots never pictured; Who & Where instant name/place card at the top of the Word Panel from exact Easton/Smith headwords (ISBE where its shard already stands loaded), source/year labeled, full-entry pill, untraced names included, no entry = no card; Right now life-moment chips atop Topics (Anxious, Grieving, Need Wisdom, Forgiving, Tempted, Grateful, Tired) opening a focused Radar selection exact-BSB card, 2-3 anchor verses, one traced word to dig, Write in Journal; Show surrounding paragraph toggle on Search results, Topics and Doctrine verse cards, and verse peeks (before/after exact BSB, chapter edges named). BSB untouched. Cache v334. */
 /* Doc sync + storage resilience v333 (Joshua Dec 26, 2026 2:52 PM Gemini audit spec): Guide copy synced to current depth pill, one-row footer, Core ~11 MB / Full ~92 MB tiers; every localStorage write through safeLocalSet catching quota/private-mode refusal, calm notice with direct Export (.json) carrying the unsaved words; offline cache check one keys() pass resolving promptly to exact tier. No new UI clutter. BSB untouched. Cache v333. */
 /* Engagement v332 (Joshua Dec 26, 2026 2:42 PM Gemini audit spec): gentle Tap-to-Peek verse recall (Hide some/most/all, tap a blank to reveal the exact BSB word, zero scores/timers/streaks) from the verse pill and the Word Panel pinned verse; 3-Minute Quiet Read atop Study (next plan portion opening or a curated Gospel/Psalms passage, Radar selection exact BSB, dig one traced word, reflect into Journal, no streak/guilt); Save image card in the Word Panel share menu (client-side canvas PNG, exact BSB verse + reference, traced lemma/transliteration where traced, Radar for Truth Exact BSB footer, theme-aware, native share or download); Read with someone toggle in Topics and Guided Trails (larger exact BSB text, two labeled Radar discussion prompts). BSB untouched. Cache v332. */
@@ -3715,7 +3739,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 428;
+const RADAR_BUILD = 429;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -11354,7 +11378,7 @@ const SETTINGS_SEEDS = [
   ["backup", "settingsBackupSeed", "settingsBackupBody",
    "Backup — export and import"],
   ["offline", "settingsOfflineSeed", "settingsOfflineBody",
-   "Offline — Core (about 11 MB) / Full (about 92 MB) and install"],
+   "Offline — Core (about 11 MB) / Full (about 102 MB) and install"],
   ["sources", "settingsSourcesSeed", "settingsSourcesBody",
    "Sources & credits"],
   ["request", "settingsRequestSeed", "settingsRequestBody",
@@ -18107,6 +18131,257 @@ function closeVersePill() {
     if (hadFocus && num && document.contains(num)) num.focus();
   }
 }
+
+/* ---------- Berean tiers v429 ----------
+   Compare tiers in the verse pill. Tier 3
+   Standard (BSB) is the reading text and
+   never changes. Tier 2 Literal and Tier 4
+   Annotated are Berean early drafts, public
+   domain, shown exact as published under
+   their own labels — study layers beside
+   the BSB, never blended into its words.
+   Tier 1 Interlinear is Radar's Word-by-word
+   list here plus Original order morphology
+   in a Reference word dive. Kid mode rests
+   the whole panel: marks and drafts are
+   grown-up depth, Scripture never gated. */
+window.RADAR_LITERAL = window.RADAR_LITERAL || {};
+window.RADAR_ANNOTATED = window.RADAR_ANNOTATED || {};
+function ensureTier(tier, bookIdx) {
+  const meta = BOOKMETA[bookIdx];
+  const storeObj = tier === "literal"
+    ? window.RADAR_LITERAL : window.RADAR_ANNOTATED;
+  const ok = () => {
+    const d = storeObj[meta.name];
+    return d && Array.isArray(d.chapters) &&
+      d.chapters.length === meta.chapters &&
+      d.chapters.every(ch => Array.isArray(ch) &&
+        ch.every(t => typeof t === "string"));
+  };
+  if (ok()) return Promise.resolve();
+  const src = "data/" + tier + "/" + meta.slug + ".js";
+  return loadShard(src).then(() => {
+    if (!ok()) {
+      delete storeObj[meta.name];
+      forgetShard(src);
+      throw new Error("empty or damaged tier file: " + src);
+    }
+    shardRetry.delete(src);
+  });
+}
+function tierTextAt(tier, b, c, v) {
+  const storeObj = tier === "literal"
+    ? window.RADAR_LITERAL : window.RADAR_ANNOTATED;
+  const d = storeObj[BOOKMETA[b].name];
+  if (!d || !d.chapters[c - 1]) return null;
+  const t = d.chapters[c - 1][v - 1];
+  return typeof t === "string" ? t : null;
+}
+/* Annotated marks keep their own brackets as
+   chips — shape and words, never color alone:
+   (emphasis/name) {original} [alternate]
+   \literal/ <measurement/crossref>. */
+function renderAnnotated(text, host) {
+  const re = /(\([^)]*\)|\{[^}]*\}|\[[^\]]*\]|\\[^/]*\/|<[^>]*>)/g;
+  let last = 0, m;
+  while ((m = re.exec(text)) !== null) {
+    if (m.index > last) {
+      host.appendChild(document.createTextNode(
+        text.slice(last, m.index)));
+    }
+    const chip = document.createElement("span");
+    chip.className = "tier-mark";
+    chip.textContent = m[0];
+    host.appendChild(chip);
+    last = m.index + m[0].length;
+  }
+  if (last < text.length) {
+    host.appendChild(document.createTextNode(text.slice(last)));
+  }
+}
+function openCompareTiers(pill, b, c, v, ref, btn) {
+  let box = pill.querySelector(".compare-tiers");
+  if (box) {
+    box.remove();
+    btn.setAttribute("aria-expanded", "false");
+    return;
+  }
+  btn.setAttribute("aria-expanded", "true");
+  box = document.createElement("div");
+  box.className = "compare-tiers";
+  const intro = document.createElement("p");
+  intro.className = "note";
+  intro.textContent = "The four Berean tiers, each its own " +
+    "text, labeled. Tier 3 Standard (BSB) is the reading " +
+    "text and never changes. Literal and Annotated are " +
+    "Berean early drafts — study layers beside the BSB, " +
+    "never blended into its words.";
+  box.appendChild(intro);
+  const row = document.createElement("div");
+  row.className = "tier-pill-row";
+  row.setAttribute("role", "group");
+  row.setAttribute("aria-label", "Berean tiers for " + ref);
+  box.appendChild(row);
+  const pane = document.createElement("div");
+  pane.className = "tier-pane";
+  box.appendChild(pane);
+  const tiers = [
+    ["standard", "Tier 3 · Standard"],
+    ["literal", "Tier 2 · Literal"],
+    ["annotated", "Tier 4 · Annotated"],
+    ["interlinear", "Tier 1 · Interlinear"]
+  ];
+  const buttons = {};
+  function note(text) {
+    const p = document.createElement("p");
+    p.className = "note";
+    p.textContent = text;
+    pane.appendChild(p);
+    return p;
+  }
+  function versePara(text, annotated) {
+    const p = document.createElement("p");
+    p.className = "tier-verse";
+    if (!text) {
+      p.textContent = "(blank in this tier, as in the BSB)";
+    } else if (annotated) {
+      renderAnnotated(text, p);
+    } else {
+      p.textContent = text;
+    }
+    pane.appendChild(p);
+    return p;
+  }
+  function copyBtn(label, payload) {
+    const cb = document.createElement("button");
+    cb.type = "button";
+    cb.className = "btn verse-pill-btn secondary-action";
+    cb.textContent = label;
+    cb.addEventListener("click", ev => {
+      ev.stopPropagation();
+      copyTextToClipboard(payload).then(ok => {
+        cb.textContent = ok ? "Copied ✓" : "Copy failed";
+        setTimeout(() => {
+          if (cb.isConnected) cb.textContent = label;
+        }, 1800);
+      });
+    });
+    pane.appendChild(cb);
+  }
+  function show(tier) {
+    Object.entries(buttons).forEach(([k, el]) => {
+      el.setAttribute("aria-pressed",
+        k === tier ? "true" : "false");
+      el.classList.toggle("primary", k === tier);
+    });
+    pane.textContent = "";
+    if (tier === "standard") {
+      note("Tier 3 · Berean Standard Bible (BSB) — the " +
+        "reading text, exact. This is what Read, Search, " +
+        "Listen, and share cards quote.");
+      const text = verseTextAt(b, c, v) || "";
+      versePara(text, false);
+      if (text) copyBtn("Copy BSB verse",
+        '"' + text + '" — ' + ref + " (BSB)");
+      return;
+    }
+    if (tier === "interlinear") {
+      note("Tier 1 · Interlinear — each English word with " +
+        "the Hebrew or Greek word behind it, English order " +
+        "as the BSB prints it. For original word order " +
+        "with each word's grammar, open a word dive in " +
+        "Reference and tap “Original order · morphology.” " +
+        "Untraced words say so plainly; nothing guessed.");
+      const text = verseTextAt(b, c, v) || "";
+      const list = document.createElement("div");
+      list.className = "wbw-list";
+      standaloneTokens(text).forEach(tok => {
+        const rowEl = document.createElement("div");
+        rowEl.className = "wbw-row";
+        const en = document.createElement("strong");
+        en.textContent = tok;
+        rowEl.appendChild(en);
+        const detail = document.createElement("span");
+        const e = entryFor(tok, b);
+        if (e && e.strongs) {
+          const parts = e.orig ? e.orig.split(" ") : [];
+          const half = Math.floor(parts.length / 2);
+          const translit = half ? parts.slice(0, half).join(" ") : "";
+          const lemma = half ? parts.slice(half).join(" ") : (e.orig || "");
+          detail.textContent = " → " +
+            (lemma ? lemma + " " : "") +
+            (translit ? "(" + translit + ") " : "") +
+            e.strongs + " · " +
+            (e.layer === "traced"
+              ? "traced, STEPBible word matching"
+              : "starter, hand-traced") +
+            (e.certainty ? " · certainty: " + e.certainty : "");
+        } else {
+          detail.textContent =
+            " → not yet traced — no meaning guessed";
+          rowEl.classList.add("wbw-untraced");
+        }
+        rowEl.appendChild(detail);
+        list.appendChild(rowEl);
+      });
+      pane.appendChild(list);
+      return;
+    }
+    const isLiteral = tier === "literal";
+    note(isLiteral
+      ? "Tier 2 · Berean Literal Bible (BLB) — early " +
+        "draft, word-for-word, public domain. Brackets " +
+        "mark supplied words; you⁺ marks plural you. " +
+        "A study layer, not the reading text."
+      : "Tier 4 · Berean Annotated Bible (BAB) — early " +
+        "draft, public domain: the BSB with over 50,000 " +
+        "emphasis points. (emphasis and name meanings — " +
+        "name meanings can be somewhat subjective) " +
+        "{Hebrew/Greek} [alternate manuscripts] " +
+        "\\literal translation/ <measurements and " +
+        "cross-references> you⁺ plural. Its base wording " +
+        "can differ in small punctuation from the current " +
+        "BSB; shown exact as published, never blended.");
+    const loading = note("Loading this tier…");
+    ensureTier(tier, b).then(() => {
+      if (!pane.isConnected) return;
+      loading.remove();
+      const text = tierTextAt(tier, b, c, v);
+      if (text === null) {
+        note("This tier could not be read for " + ref +
+          ". Nothing guessed — try again.");
+        return;
+      }
+      versePara(text, !isLiteral);
+      if (text) copyBtn(
+        isLiteral ? "Copy Literal verse" : "Copy Annotated verse",
+        '"' + text + '" — ' + ref +
+        (isLiteral ? " (BLB, early draft)"
+                   : " (BAB, early draft)"));
+    }).catch(() => {
+      if (!pane.isConnected) return;
+      loading.textContent = "Could not load this tier — " +
+        "check connection, then tap the tier again. " +
+        "The BSB reading text is untouched.";
+    });
+  }
+  tiers.forEach(([key, label]) => {
+    const tb = document.createElement("button");
+    tb.type = "button";
+    tb.className = "btn verse-pill-btn secondary-action tier-pill";
+    tb.textContent = label;
+    tb.setAttribute("aria-pressed", "false");
+    tb.addEventListener("click", ev => {
+      ev.stopPropagation();
+      show(key);
+    });
+    buttons[key] = tb;
+    row.appendChild(tb);
+  });
+  btn.after(box);
+  show("standard");
+}
+
 function openVersePill(v, numEl) {
   const wasOpen = versePillEl &&
     versePillEl.dataset.verse === String(v) &&
@@ -18210,6 +18485,10 @@ function openVersePill(v, numEl) {
     box.appendChild(list);
     btn.after(box);
   });
+  if (typeof diveMode === "undefined" || diveMode !== "kid") {
+    mk("Compare tiers", "Compare the four Berean tiers for " +
+      ref, btn => openCompareTiers(pill, b, c, v, ref, btn));
+  }
   const bmBtn = mk("", "", btn => {
     if (isBookmarked(b, c, v)) {
       bookmarks = bookmarks.filter(m =>
@@ -36858,7 +37137,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v428";
+const OFFLINE_CACHE = "radar-reference-completion-v429";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
@@ -36913,6 +37192,9 @@ function offlineFileList() {
   BOOKMETA.forEach(b => files.push("data/books/" + b.slug + ".js"));
   /* Morphology ribbon v263 shards, Reference only */
   BOOKMETA.forEach(b => files.push("data/morph/" + b.slug + ".js"));
+  /* Berean tiers v429 shards, Compare tiers only */
+  BOOKMETA.forEach(b => files.push("data/literal/" + b.slug + ".js"));
+  BOOKMETA.forEach(b => files.push("data/annotated/" + b.slug + ".js"));
   return files;
 }
 /* Offline status v175 (Joshua, Dec 25 2026,
@@ -36969,7 +37251,7 @@ function offlineStatusText(kept, total, downloaded,
   }
   return kid
     ? "Offline: not downloaded yet"
-    : "Offline: not downloaded yet — Core Bible & Guided keeps about 11 MB; Full Reference Library keeps about 92 MB";
+    : "Offline: not downloaded yet — Core Bible & Guided keeps about 11 MB; Full Reference Library keeps about 102 MB";
 }
 let offlineKeptLast = null;
 function offlineShortText() {
@@ -37206,7 +37488,7 @@ function setupDownloadAll() {
         (when ? " Downloaded " + when + "." : "") +
         await persistedNote());
     } else if (kept > 0) {
-      btn.textContent = "Full Reference Library — Download All (about 92 MB)";
+      btn.textContent = "Full Reference Library — Download All (about 102 MB)";
       const wasDownloaded = !!store.get("offlineDownloadedAt", "") ||
         !!store.get("offlineCoreDownloadedAt", "");
       say((wasDownloaded && kept < offlineCoreFileList().length
@@ -37214,14 +37496,14 @@ function setupDownloadAll() {
           : "") +
         kept + " of " + total + " files are already kept " +
         "on this device. One tap keeps the rest — about " +
-        "92 MB in all \u2014 most of it Reference-mode " +
+        "102 MB in all \u2014 most of it Reference-mode " +
         "word-study files. Wi-Fi is best. After an app update, " +
         "tap Full Reference Library — Download All again — the update refreshes " +
         "the files kept for offline use.");
     } else {
-      btn.textContent = "Full Reference Library — Download All (about 92 MB)";
+      btn.textContent = "Full Reference Library — Download All (about 102 MB)";
       say("One tap keeps all " + total + " files — about " +
-        "92 MB in all \u2014 most of it Reference-mode " +
+        "102 MB in all \u2014 most of it Reference-mode " +
         "word-study files. Wi-Fi is best. After an app update, " +
         "tap Full Reference Library — Download All again — the update refreshes " +
         "the files kept for offline use.");
@@ -37312,7 +37594,7 @@ function setupDownloadAll() {
         "app works offline. Downloaded " + doneDate() + "." +
         persistNote(persistGranted));
     } else {
-      btn.textContent = "Try again — Full Reference Library — Download All (about 92 MB)";
+      btn.textContent = "Try again — Full Reference Library — Download All (about 102 MB)";
       say("Not finished: " + failed.length + " of " + total +
         " files did not download (" + failed.slice(0, 3).join(", ") +
         (failed.length > 3 ? ", and more" : "") +
