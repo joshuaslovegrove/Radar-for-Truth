@@ -1,3 +1,21 @@
+/* Gemini chunk-1 audit fixes v425 (Joshua
+   Dec 27 2026 2:21 AM): all five findings
+   verified in source. Saving a study trail
+   builds its outline and reopenable record
+   together and writes radar.journal once,
+   so a quota refusal cannot leave a broken
+   text-only trail. Tag-only saves check the
+   seed write (and pin write) before saying
+   Tagged, keeping chips selected on refusal;
+   a note saved with refused tags names that
+   split plainly. Listen to portion waits for
+   its book to load, guarded by token and
+   place, instead of telling the reader to
+   tap again. Pinned-word and Recent-dive
+   jumps sync the deep link to the word on
+   screen. Re-arming the sleep timer while
+   idle clears the old stop note. BSB
+   untouched. Cache v425. */
 /* Gemini chunk-3 audit fixes v424 (Joshua
    Dec 27 2026 2:14 AM): all eight findings
    verified in source (the sessionStorage half
@@ -3639,7 +3657,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 424;
+const RADAR_BUILD = 425;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -16612,17 +16630,19 @@ function buildSheetCapture() {
      typed this visit — a closed Fruit never
      smuggles an old draft into a word save. */
   const applyTagsToSeed = savedTags => {
-    if (!savedTags.length || !studyStack.length) return;
+    if (!savedTags.length) return true;
+    if (!studyStack.length) return false;
     const seeds = seedStore();
     const skey = seedKeyOf(
       studyStack[studyStack.length - 1]);
     const rec = seeds[skey];
-    if (rec) {
-      rec.tags = Array.from(new Set(
-        (Array.isArray(rec.tags) ? rec.tags : [])
-          .concat(savedTags)));
-      store.set("seeds", seeds);
-    }
+    if (!rec) return false;
+    rec.tags = Array.from(new Set(
+      (Array.isArray(rec.tags) ? rec.tags : [])
+        .concat(savedTags)));
+    /* Gemini chunk-1 v425: never say Tagged
+       until the seed write truly lands. */
+    return store.set("seeds", seeds);
   };
   const saveNote = () => {
     const savedTags = tags.slice();
@@ -16630,8 +16650,14 @@ function buildSheetCapture() {
       if (!savedTags.length && !pinOn) {
         return { ok: false, empty: true };
       }
-      applyTagsToSeed(savedTags);
+      const tagged = applyTagsToSeed(savedTags);
+      const pinWanted = pinOn;
       const pinned = applyPin();
+      if (!tagged || (pinWanted && !pinned)) {
+        status.textContent = storageFailText();
+        return { ok: false, storage: true,
+          tags: [], pinned };
+      }
       tags = [];
       setCaptureTags(key, tags);
       paintTags();
@@ -16658,15 +16684,26 @@ function buildSheetCapture() {
     area.value = "";
     setCaptureDraft(key, "");
     noteDirty = false;
-    tags = [];
-    setCaptureTags(key, tags);
-    paintTags();
-    applyTagsToSeed(savedTags);
+    const tagged = applyTagsToSeed(savedTags);
+    const pinWanted = pinOn;
     const pinned = applyPin();
+    if (tagged) {
+      tags = [];
+      setCaptureTags(key, tags);
+      paintTags();
+    }
     /* v106: noting roots the seed you are digging */
     if (studyStack.length) {
       touchSeed(studyStack[studyStack.length - 1], "note");
       paintSeedLine();
+    }
+    if (!tagged || (pinWanted && !pinned)) {
+      status.textContent =
+        "Saved in today's journal \u2713, but " +
+        (!tagged ? "the tags" : "the check-in pin") +
+        " could not be saved. " + storageFailText();
+      return { ok: false, storage: true, note: true,
+        tags: tagged ? savedTags : [], pinned };
     }
     status.textContent = "Saved in today's journal \u2713" +
       (savedTags.length
@@ -17076,6 +17113,13 @@ function setListenSleepTimer(minutes) {
   if (![0, 15, 30].includes(minutes)) return;
   listenSleepTimer = minutes;
   store.set("listenSleepTimer", listenSleepTimer);
+  /* Gemini chunk-1 v425: a fresh timer while
+     idle retires the old stop message. */
+  if (minutes && listen.mode === "idle" &&
+      listen.note) {
+    listen.note = "";
+    paintListen();
+  }
   armListenSleep();
   paintListenSleep();
   if (typeof paintSettingsSeeds === "function") paintSettingsSeeds();
@@ -17806,7 +17850,32 @@ function listenToPortion(days, day) {
   openPortion(days, day);
   listen.portion = { days, day, from: p.from, to: p.to };
   listen.announceChapter = true;
-  startListen(1);
+  /* Gemini chunk-1 v425: wait for an uncached
+     book instead of failing into tap-again.
+     Token and place guards keep a later tap
+     or chapter move in charge. */
+  const token = ++listen.token;
+  listen.mode = "idle";
+  listen.note = "Loading " +
+    BOOKMETA[p.start[0]].name + " \u2014 Listen " +
+    "starts when it is ready.";
+  paintListen();
+  ensureBook(p.start[0]).then(() => {
+    if (token !== listen.token ||
+        !listen.portion ||
+        listen.portion.days !== days ||
+        listen.portion.day !== day ||
+        bookIdx !== p.start[0] ||
+        chapter !== p.start[1]) return;
+    startListen(1);
+  }).catch(() => {
+    if (token !== listen.token) return;
+    listen.portion = null;
+    listen.note = "That book could not be loaded " +
+      "for Listen. Check the connection and " +
+      "tap Listen to portion again.";
+    paintListen();
+  });
 }
 function failListen() {
   stopListen("Listening stopped — the voice hit a " +
@@ -21001,6 +21070,7 @@ function trailStepRecord(node) {
   };
 }
 function saveTrailToJournal(chosenName) {
+  const entries = journalEntries();
   const steps = studyStack.map(trailStepRecord);
   /* Kid treasure v99: in Kid mode the kid may name
      the family trail; blank keeps the word names.
@@ -21008,7 +21078,7 @@ function saveTrailToJournal(chosenName) {
      the backup) so the journal can call it ours. */
   const clean = String(chosenName || "").trim().slice(0, 80);
   const record = {
-    id: uniqueEntryId(journalEntries().flatMap(e =>
+    id: uniqueEntryId(entries.flatMap(e =>
       Array.isArray(e.trails) ? e.trails : [])),
     name: clean || (steps.length === 1
       ? steps[0].label
@@ -21019,14 +21089,19 @@ function saveTrailToJournal(chosenName) {
     steps
   };
   if (diveMode === "kid") record.family = true;
-  const entry = jotToJournal(
-    trailJotLine(diveMode === "kid" ? record.name : ""));
-  if (!entry) return null;
-  const entries = journalEntries();
-  const target = entries.find(x => x.id === entry.id) || entry;
-  if (!Array.isArray(target.trails)) target.trails = [];
-  target.trails.push(record);
+  /* Gemini chunk-1 v425: outline and record
+     ride one journal write, so storage
+     filling between writes cannot leave a
+     text-only trail with no Reopen. */
+  const entry = ensureTodayEntry(entries);
+  const line = trailJotLine(
+    diveMode === "kid" ? record.name : "");
+  entry.text = entry.text
+    ? entry.text + "\n" + line : line;
+  if (!Array.isArray(entry.trails)) entry.trails = [];
+  entry.trails.push(record);
   if (!saveJournal(entries)) return null;
+  foldSet("foldJournal", String(entry.id), true);
   return record;
 }
 
@@ -22300,6 +22375,11 @@ function jumpToPinnedWord(ref, occ, part) {
     trailListOpen = false;
     renderPanel();
     applySheetMark();
+    /* Gemini chunk-1 v425: shared URL names
+       the word now on screen. */
+    if (typeof syncDeepLink === "function") {
+      syncDeepLink(false);
+    }
   });
 }
 function stepWord(delta) {
@@ -23238,6 +23318,9 @@ function renderTrail() {
         crossfadePanelBody(() => {
           renderPanel();
           applySheetMark();
+          if (typeof syncDeepLink === "function") {
+            syncDeepLink(false);
+          }
         });
       });
       list.appendChild(b);
@@ -23798,8 +23881,12 @@ function renderPanel() {
       if (!noteResult.ok) {
         /* Word stands saved; the note draft stays
            in the box for one more tap. */
-        saveStatus.textContent = storageFailText() +
-          " Your note is still in the box.";
+        saveStatus.textContent = noteResult.note
+          ? "Note saved to Journal \u2713, but the " +
+            "tags or pin could not be saved. " +
+            storageFailText()
+          : storageFailText() +
+            " Your note is still in the box.";
         return;
       }
     }
@@ -36567,7 +36654,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v424";
+const OFFLINE_CACHE = "radar-reference-completion-v425";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

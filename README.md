@@ -9535,6 +9535,47 @@ via OpenBible.info are CC BY 4.0. Full list in
     unchanged, 217 files,
     about 92 MB. Cache v424.
 
+225gg. Gemini chunk-1 audit
+    fixes v425 (Joshua Dec 27,
+    2026 2:21 AM): all five
+    findings verified in
+    source. Saving a study
+    trail builds its text
+    outline and reopenable
+    record together and
+    writes radar.journal
+    once, so storage filling
+    between writes cannot
+    leave a broken text-only
+    trail with no Reopen.
+    Tag-only saves check the
+    seed write, and the pin
+    write beside it, before
+    saying Tagged; chips stay
+    selected on refusal, and
+    a note saved with refused
+    tags names that split
+    plainly. Listen to
+    portion waits for an
+    uncached book to load,
+    token- and place-guarded,
+    instead of telling the
+    reader to tap again.
+    Pinned-word and
+    Recent-dive jumps sync
+    the deep link to the
+    word on screen.
+    Re-arming the sleep
+    timer while idle clears
+    the old stop note.
+    Trail, portion, and
+    sleep cases in
+    scripts/test-recovery-conflict.mjs
+    (773 cases). BSB
+    untouched. Download All
+    unchanged, 217 files,
+    about 92 MB. Cache v425.
+
 ## Design hierarchy (for builders)
 
 Moved out of the reader Guide in v377; readers

@@ -45,7 +45,9 @@
    Gemini audit invalid reclaim notice
    case, Dec 27 2:04 AM; v424 Gemini
    chunk-3 merge/unique-id/highlight
-   cases, Dec 27 2:14 AM).
+   cases, Dec 27 2:14 AM; v425 Gemini
+   chunk-1 trail/listen/sleep cases,
+   Dec 27 2:21 AM).
    Extracts compareWriteStamps and recoveryDecision
    from app.js itself, then simulates two tabs
    sharing one localStorage, one write-stamp map,
@@ -1922,7 +1924,7 @@ expect("newer presence save stands",
     const importing = tabB.serializeBackupImport(
       async () => {
         shared.ls[KEY] = "imported journal";
-        await sleep(30);
+        await new Promise(r => setTimeout(r, 30));
         shared.ls["radar.seeds"] = "imported seeds";
       });
     const snap = await tabA.recoverySnapshotForExport(
@@ -1978,7 +1980,7 @@ expect("newer presence save stands",
     const importing = tabB.serializeBackupImport(
       async () => {
         shared.ls[KEY] = "half imported";
-        await sleep(30);
+        await new Promise(r => setTimeout(r, 30));
         shared.ls[KEY] = "old words";
       });
     const snap = await tabA.recoverySnapshotForExport(
@@ -2000,7 +2002,7 @@ expect("newer presence save stands",
     const importing = tabB.serializeBackupImport(
       async () => {
         shared.ls[KEY] = "imported journal";
-        await sleep(30);
+        await new Promise(r => setTimeout(r, 30));
         shared.ls["radar.seeds"] = "imported seeds";
       });
     const snap = await tabA.recoverySnapshotForExport(
@@ -2124,7 +2126,7 @@ expect("newer presence save stands",
     await sleep(15);
     tabA.safeLocalSet(KEY, "A waiting words");
     await importing;
-    await sleep(30);
+    await new Promise(r => setTimeout(r, 30));
     const reopened = makeTabEnv("tabA2", shared,
       { locks }, 0);
     expect("reload reconciliation checked",
@@ -2151,7 +2153,7 @@ expect("newer presence save stands",
     await sleep(15);
     tabA.safeLocalSet(KEY, "A waiting words");
     await importing;
-    await sleep(30);
+    await new Promise(r => setTimeout(r, 30));
     expect("newer save after import lands",
       tabC.safeLocalSet(KEY, "C newer words"), true);
     const reopened = makeTabEnv("tabA2", shared,
@@ -5506,6 +5508,90 @@ expect("newer presence save stands",
   expect("curly apostrophe word highlights",
     marks[0], "Lord\u2019s");
   delete globalThis.document;
+}
+
+
+/* v425 Gemini chunk-1 cases: trail outline
+   and record save once, Listen to portion
+   waits for its book, and re-arming the
+   sleep timer clears the old stop note. */
+{
+  let journalSaves = 0;
+  let storedJournal = [{ id: 7, text: "before" }];
+  const saveTrailToJournal = new Function(
+    "journalEntries", "studyStack",
+    "trailStepRecord", "uniqueEntryId",
+    "todayLabel", "studyOrigin", "diveMode",
+    "ensureTodayEntry", "trailJotLine",
+    "saveJournal", "foldSet",
+    extract("saveTrailToJournal") +
+    "\nreturn saveTrailToJournal;")(
+    () => JSON.parse(JSON.stringify(storedJournal)),
+    [{}, {}],
+    (node, i) => ({ label: i ? "kingdom" : "seek" }),
+    () => 99, () => "Dec 27, 2026",
+    [39, 6, 33], "light",
+    entries => entries[0],
+    () => "- Study trail outline",
+    entries => {
+      journalSaves++;
+      storedJournal = JSON.parse(
+        JSON.stringify(entries));
+      return true;
+    },
+    () => {});
+  const trail = saveTrailToJournal("");
+  expect("trail saves journal once", journalSaves, 1);
+  expect("trail outline and record together",
+    storedJournal[0].text.includes("outline") &&
+      storedJournal[0].trails[0].id === trail.id,
+    true);
+
+  let portionStarted = 0;
+  const listen = { token: 0, mode: "idle",
+    note: "", portion: null,
+    announceChapter: false };
+  const listenToPortion = new Function(
+    "listenSupported", "planPortion",
+    "openPortion", "listen", "BOOKMETA",
+    "paintListen", "ensureBook", "startListen",
+    "let bookIdx = 1, chapter = 2;\n" +
+    extract("listenToPortion") +
+    "\nreturn listenToPortion;")(
+    true,
+    () => ({ start: [1, 2], from: 10, to: 12 }),
+    () => {}, listen,
+    [{ name: "Genesis" }, { name: "Exodus" }],
+    () => {},
+    () => new Promise(resolve =>
+      setTimeout(resolve, 10)),
+    () => { portionStarted++; });
+  listenToPortion(365, 4);
+  expect("portion listen waits for book",
+    portionStarted, 0);
+  await new Promise(r => setTimeout(r, 30));
+  expect("portion listen starts once loaded",
+    portionStarted, 1);
+  expect("portion standing after load",
+    listen.portion && listen.portion.day, 4);
+
+  const sleepListen = { mode: "idle",
+    note: "Sleep timer stopped Listen." };
+  let sleepPainted = 0;
+  const setListenSleepTimer = new Function(
+    "store", "listen", "armListenSleep",
+    "paintListenSleep", "paintListen",
+    "let listenSleepTimer = 0;\n" +
+    extract("setListenSleepTimer") +
+    "\nreturn setListenSleepTimer;")(
+    { set: () => true }, sleepListen,
+    () => {}, () => {},
+    () => { sleepPainted++; });
+  setListenSleepTimer(15);
+  expect("sleep re-arm clears old stop note",
+    sleepListen.note, "");
+  expect("sleep re-arm paints cleared note",
+    sleepPainted, 1);
 }
 
 console.log(failures

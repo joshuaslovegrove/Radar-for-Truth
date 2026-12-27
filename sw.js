@@ -1,3 +1,4 @@
+/* v425 Gemini chunk-1 audit fixes (trail outline and record one journal write; tag-only save checks seed and pin writes before saying Tagged; Listen to portion waits for uncached book; pinned-word and Recent-dive jumps sync deep link; sleep re-arm clears old stop note; build announcement 425). */
 /* v424 Gemini chunk-3 audit fixes (merge keeps Guided Trails and drafts; journal delete/rename name refused saves; unique entry ids; one place key; curly highlight; update listeners wire once; offline pill label honest; filter listener own guard; build announcement 424). */
 /* v423 Gemini audit fixes (activation fencing inside waitUntil; structure-ot and Genesis join stale-while-revalidate; build announcement 423). */
 /* v422 sources copy current (Dec 23-26 BSB audit dates named in app; 2 Cor 13:14 fold named in Sources word-matching entry). */
@@ -831,7 +832,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v424";
+const CACHE = "radar-reference-completion-v425";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
@@ -877,7 +878,7 @@ self.addEventListener("activate", e => {
          claim() already fired. */
       try {
         client.postMessage({ type: "radar-build-active",
-          build: 424 });
+          build: 425 });
       } catch (e) { /* tab already gone */ }
     })).catch(() => {}));
 });
