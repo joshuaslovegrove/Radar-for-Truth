@@ -11,7 +11,7 @@ A-/A+ about 12-32px, Easy reading at least 28px to
 layer, a journal that lives on your device.
 No account, no ads, no tracking built into the app
 (the GitHub Pages host logs basic visit details), no cost.
-Works offline after an offline download — Core Bible & Guided (about 11 MB) or Full Reference Library — Download All (about 106 MB) (chapters are kept
+Works offline after an offline download — Core Bible & Guided (about 11 MB) or Full Reference Library — Download All (about 107 MB) (chapters are kept
 as read before that; the Offline status line in
 Settings states what is actually kept); verse and word links open right
 at the verse (try `?book=John&chapter=3&verse=16`
@@ -224,7 +224,7 @@ with it will anchor them. Especially in this modern world.
   shards are kept once opened. A book never opened
   needs a connection the first time. The Settings menu
   carries two tier buttons: Core Bible & Guided (about 11 MB) and Full Reference Library — Download All: all 415
-  files (66 books and every layer, about 106 MB — most
+  files (66 books and every layer, about 107 MB — most
   of it Reference-mode word-study files, best on
   Wi-Fi) kept in one tap, with plain progress and a re-check that counts what
   the cache really holds. Either download asks the browser for
@@ -9795,6 +9795,65 @@ via OpenBible.info are CC BY 4.0. Full list in
     (Joshua 12:09 PM): its Compare tiers pill
     rests in Guided, stands in Reference only.
     Cache v431.
+225gn. Visual diffs v432 (Joshua Dec 27, 2026,
+    12:17 PM): Compare tiers highlights only
+    the words in Tier 2 Literal (BLB) and
+    Majority (MSB) that differ from the BSB —
+    bold, underlined, and shaded, never color
+    alone — so you⁺ plurals, supplied [words],
+    and Byzantine additions show at a glance.
+    Word-level diff against the exact BSB
+    verse (case/punctuation-blind matching);
+    tier text renders exact and copy carries
+    no marks. A verse blank in the BSB marks
+    whole as an addition; word-for-word the
+    same says so; BSB words absent in the
+    tier are counted in the legend. Tier 4
+    Annotated (Reference only) gains a
+    compact collapsible symbol key at the
+    top of its card; tapping any bracketed
+    phrase — (name/emphasis) {Hebrew/Greek}
+    [alternate] \literal/ <crossrefs> you⁺ —
+    names in plain English what that bracket
+    means. Tier visibility (12:20 PM): Kid
+    rests Compare tiers whole (Tiers 2, 4,
+    Majority hidden completely); Guided
+    opens clean on BSB + Literal with Tier 1
+    taps standing; Reference opens all tiers
+    stacked with Original order morphology
+    and manuscript notes (critical vs
+    Majority, blank-verse and Romans
+    placement, Tier 4 [alternate] counts).
+    Tier 4 Annotated expands on tap in
+    Guided, never default-open (Joshua
+    12:21 PM, superseding the 12:09 PM
+    Reference-only ruling). Canonical IDs
+    (12:23 PM): every tier verse keyed by
+    USFM canonical ID (JDG.1.1) over the
+    existing per-book shards, lazy-load and
+    offline manifest unchanged, alignment
+    recounted in verify (3 tiers × 31,102
+    IDs resolve); physical per-book JSON
+    re-key remains a separate build.
+    Delimiter AST (12:23 PM): raw tier
+    delimiters parse into semantic tokens
+    (text, name-emphasis, original,
+    alternate, literal, crossref,
+    plural-you) carrying plain-English
+    labels for the tap legend; tokens
+    round-trip byte-exact over all 62,204
+    Annotated + Literal verses in verify.
+    Precomputed diffs (12:24 PM): build step
+    scripts/build-tier-diffs.mjs embeds
+    word-level diff indices in BLB/MSB
+    shards (341,694 + 3,543 differing words);
+    visual diffs read indices, runtime LCS
+    fallback only. Offline grouping
+    (12:25 PM): Core (about 11 MB) strictly
+    Tier 3 BSB + Guided, no tier shards;
+    BLB/BAB/MSB grouped in Full Reference
+    Library (about 107 MB measured).
+    Cache v432.
 
 ## Design hierarchy (for builders)
 

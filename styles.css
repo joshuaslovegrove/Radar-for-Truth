@@ -7348,6 +7348,22 @@ html[data-easy="on"] .note-dot{
 .tier-pane{margin-top:8px}
 .tier-verse{font-size:1.05em;line-height:1.65;margin:8px 0}
 .tier-mark{border:1px solid var(--border);border-radius:6px;padding:0 4px;white-space:nowrap;font-size:.92em}
+/* Visual diffs v432: words in Literal/Majority that
+   differ from the BSB — bold + underline + shade,
+   never color alone. */
+.tier-diff{background:var(--highlight);color:inherit;font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-decoration-color:var(--accent);text-underline-offset:3px;border-radius:3px;padding:0 1px}
+.tier-diff-legend{margin:4px 0 0}
+/* Tier 4 symbol key v432: collapsible key + tap labels */
+.tier-symbol-key{margin:8px 0;border:1px solid var(--border);border-radius:8px;padding:8px 12px}
+.tier-symbol-key summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:600}
+.tier-symbol-list{margin:4px 0 8px;padding-left:20px;line-height:1.6}
+.tier-mark-btn{font:inherit;color:inherit;background:transparent;cursor:pointer;min-height:32px}
+.tier-mark-btn[aria-pressed="true"]{outline:2px solid var(--accent);outline-offset:1px;font-weight:700}
+.tier-mark-label{margin:4px 0 8px}
+/* Tier visibility v432: Guided pair + Reference stack */
+.tier-stack-section{border-top:1px solid var(--border);padding:10px 0 4px;margin-top:10px}
+.tier-stack-section:first-of-type{border-top:none;margin-top:0}
+.tier-stack-head{margin:0 0 4px;font-size:1em}
 
 /* Reader's view v430: exact BSB words, verse
    numbers and editorial headings rested. */

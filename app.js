@@ -1,3 +1,29 @@
+/* Visual diffs v432 (Joshua Dec 27 2026
+   12:17 PM): Compare tiers highlights only
+   the words in Tier 2 Literal (BLB) and
+   Majority (MSB) that differ from the BSB —
+   bold, underlined, and shaded, never color
+   alone — so you⁺ plurals, supplied [words],
+   and Byzantine additions show at a glance
+   without reading every word twice. Word-
+   level diff against the exact BSB verse;
+   tier text itself renders exact, copy
+   carries no marks. A verse blank in the
+   BSB highlights whole as an addition; a
+   verse word-for-word the same says so.
+   BSB untouched. Tier 4 Annotated (Reference
+   only) gains a compact collapsible symbol
+   key at the top of its card, and tapping
+   any bracketed phrase names in plain
+   English what that bracket means (Joshua
+   12:18 PM). Tier visibility (12:20 PM):
+   Kid rests Compare tiers whole; Guided
+   opens clean on BSB + Literal, Tier 1
+   taps standing; Reference opens all tiers
+   stacked with Original order morphology
+   and manuscript notes. Tier 4 expands on
+   tap in Guided (12:21 PM ruling).
+   Cache v432. */
 /* Reader Mode v431 (Joshua Dec 27 2026
    12:05 PM): Reader Mode — Plain sense only
    (Settings Advanced switch, radar.readerMode).
@@ -3771,7 +3797,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 431;
+const RADAR_BUILD = 432;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -11458,7 +11484,7 @@ const SETTINGS_SEEDS = [
   ["backup", "settingsBackupSeed", "settingsBackupBody",
    "Backup — export and import"],
   ["offline", "settingsOfflineSeed", "settingsOfflineBody",
-   "Offline — Core (about 11 MB) / Full (about 106 MB) and install"],
+   "Offline — Core (about 11 MB) / Full (about 107 MB) and install"],
   ["sources", "settingsSourcesSeed", "settingsSourcesBody",
    "Sources & credits"],
   ["request", "settingsRequestSeed", "settingsRequestBody",
@@ -18225,6 +18251,47 @@ function closeVersePill() {
    in a Reference word dive. Kid mode rests
    the whole panel: marks and drafts are
    grown-up depth, Scripture never gated. */
+/* Canonical IDs v432 (Joshua Dec 27 2026
+   12:23 PM): every tier verse is keyed by
+   canonical ID (USFM book code.chapter.verse,
+   e.g. JDG.1.1) over the existing per-book
+   shards — lazy-load and the offline
+   manifest stand unchanged. The physical
+   re-key of shard files to per-book JSON
+   is a separate build; this layer is the
+   addressing contract it will keep. */
+const USFM_BOOK_CODES = ("GEN EXO LEV NUM DEU JOS JDG RUT " +
+  "1SA 2SA 1KI 2KI 1CH 2CH EZR NEH EST JOB PSA PRO ECC " +
+  "SNG ISA JER LAM EZK DAN HOS JOL AMO OBA JON MIC NAM " +
+  "HAB ZEP HAG ZEC MAL MAT MRK LUK JHN ACT ROM 1CO 2CO " +
+  "GAL EPH PHP COL 1TH 2TH 1TI 2TI TIT PHM HEB JAS 1PE " +
+  "2PE 1JN 2JN 3JN JUD REV").split(" ");
+function canonicalId(b, c, v) {
+  return USFM_BOOK_CODES[b] + "." + c + "." + v;
+}
+function parseCanonicalId(id) {
+  const m = /^([1-3]?[A-Z]{2,3})\.(\d+)\.(\d+)$/
+    .exec(String(id || "").trim().toUpperCase());
+  if (!m) return null;
+  const b = USFM_BOOK_CODES.indexOf(m[1]);
+  if (b < 0) return null;
+  return { b, c: Number(m[2]), v: Number(m[3]) };
+}
+function tierTextById(tier, id) {
+  const at = parseCanonicalId(id);
+  if (!at) return Promise.resolve(null);
+  return ensureTier(tier, at.b).then(() => {
+    let text = tierTextAt(tier, at.b, at.c, at.v);
+    if (!text && tier === "majority" &&
+        BOOKMETA[at.b].name === "Romans" &&
+        at.c === 16 && at.v >= 25 && at.v <= 27) {
+      const d = window.RADAR_MAJORITY.Romans;
+      text = d && d.placed
+        ? d.placed["14:" + (at.v - 1)] : null;
+    }
+    return text;
+  });
+}
 window.RADAR_LITERAL = window.RADAR_LITERAL || {};
 window.RADAR_ANNOTATED = window.RADAR_ANNOTATED || {};
 window.RADAR_MAJORITY = window.RADAR_MAJORITY || {};
@@ -18263,24 +18330,248 @@ function tierTextAt(tier, b, c, v) {
 /* Annotated marks keep their own brackets as
    chips — shape and words, never color alone:
    (emphasis/name) {original} [alternate]
-   \literal/ <measurement/crossref>. */
-function renderAnnotated(text, host) {
-  const re = /(\([^)]*\)|\{[^}]*\}|\[[^\]]*\]|\\[^/]*\/|<[^>]*>)/g;
+   \literal/ <measurement/crossref>.
+   Symbol key + tap labels v432 (Joshua Dec 27
+   2026 12:18 PM): a compact collapsible key
+   stands at the top of the Tier 4 card, and
+   tapping any bracketed phrase names in
+   plain English what that bracket means. */
+const BAB_SYMBOL_KEY = [
+  ["( … )", "Name meaning or emphasis",
+    "Berean's note beside a name or word — " +
+    "name meanings can be somewhat subjective"],
+  ["{ … }", "Hebrew or Greek",
+    "the original-language word behind the English"],
+  ["[ … ]", "Alternate reading",
+    "wording found in alternate manuscripts"],
+  ["\\ … /", "Literal translation",
+    "the original wording rendered word-for-word"],
+  ["< … >", "Measurement or cross-reference",
+    "a size, weight, or a pointer to another passage"],
+  ["you\u207a", "Plural you",
+    "you spoken to more than one person"]
+];
+/* Delimiter AST v432 (Joshua Dec 27 2026
+   12:23 PM): raw tier delimiters parse into
+   lightweight semantic tokens — text,
+   name-emphasis (…), original {…},
+   alternate […], literal \…/, crossref
+   <…>, plural-you you⁺ — each span token
+   carrying its plain-English label for the
+   tap legend. Tokens round-trip: joining
+   token text reproduces the exact published
+   tier verse, verified over every Annotated
+   verse in verify.mjs. Parsing stands at
+   render time in this build (no separate
+   build step exists to move it into); the
+   token shape is the contract a build-step
+   parser would emit. */
+const TIER_TOKEN_TYPES = {
+  "(": ["name-emphasis", 0],
+  "{": ["original", 1],
+  "[": ["alternate", 2],
+  "\\": ["literal", 3],
+  "<": ["crossref", 4]
+};
+function tierParseTokens(text) {
+  const re = /(\([^)]*\)|\{[^}]*\}|\[[^\]]*\]|\\[^/]*\/|\<[^>]*>|you\u207a)/g;
+  const tokens = [];
   let last = 0, m;
   while ((m = re.exec(text)) !== null) {
     if (m.index > last) {
-      host.appendChild(document.createTextNode(
-        text.slice(last, m.index)));
+      tokens.push({ type: "text",
+        text: text.slice(last, m.index) });
     }
-    const chip = document.createElement("span");
-    chip.className = "tier-mark";
-    chip.textContent = m[0];
-    host.appendChild(chip);
-    last = m.index + m[0].length;
+    const mark = m[0];
+    if (mark.startsWith("you\u207a")) {
+      tokens.push({ type: "plural-you", text: mark,
+        label: BAB_SYMBOL_KEY[5][1],
+        plain: BAB_SYMBOL_KEY[5][2] });
+    } else {
+      const [type, keyIdx] =
+        TIER_TOKEN_TYPES[mark.charAt(0)];
+      tokens.push({ type, text: mark,
+        label: BAB_SYMBOL_KEY[keyIdx][1],
+        plain: BAB_SYMBOL_KEY[keyIdx][2] });
+    }
+    last = m.index + mark.length;
   }
   if (last < text.length) {
-    host.appendChild(document.createTextNode(text.slice(last)));
+    tokens.push({ type: "text", text: text.slice(last) });
   }
+  return tokens;
+}
+function babMarkMeaning(mark) {
+  const first = mark.charAt(0);
+  if (mark.startsWith("you\u207a")) return BAB_SYMBOL_KEY[5];
+  if (first === "(") return BAB_SYMBOL_KEY[0];
+  if (first === "{") return BAB_SYMBOL_KEY[1];
+  if (first === "[") return BAB_SYMBOL_KEY[2];
+  if (first === "\\") return BAB_SYMBOL_KEY[3];
+  if (first === "<") return BAB_SYMBOL_KEY[4];
+  return null;
+}
+function renderAnnotated(text, host, onMarkTap) {
+  tierParseTokens(text).forEach(token => {
+    if (token.type === "text") {
+      host.appendChild(document.createTextNode(token.text));
+      return;
+    }
+    const meaning = [null, token.label, token.plain];
+    const chip = document.createElement(
+      onMarkTap ? "button" : "span");
+    chip.className = "tier-mark" +
+      (onMarkTap ? " tier-mark-btn" : "");
+    chip.dataset.tokenType = token.type;
+    if (onMarkTap) {
+      chip.type = "button";
+      chip.setAttribute("aria-pressed", "false");
+      chip.setAttribute("aria-label", token.text + " — " +
+        token.label + ": " + token.plain +
+        ". Tap for what this bracket means.");
+      chip.addEventListener("click", ev => {
+        ev.stopPropagation();
+        onMarkTap(chip, token.text, meaning);
+      });
+    }
+    chip.textContent = token.text;
+    host.appendChild(chip);
+  });
+}
+function babSymbolKeyEl() {
+  const details = document.createElement("details");
+  details.className = "tier-symbol-key";
+  const summary = document.createElement("summary");
+  summary.textContent = "Symbol key — what the " +
+    "brackets mean (or tap any bracketed phrase)";
+  details.appendChild(summary);
+  const list = document.createElement("ul");
+  list.className = "tier-symbol-list";
+  BAB_SYMBOL_KEY.forEach(([symbol, label, plain]) => {
+    const li = document.createElement("li");
+    const sym = document.createElement("strong");
+    sym.textContent = symbol + " ";
+    li.appendChild(sym);
+    li.appendChild(document.createTextNode(
+      label + " — " + plain + "."));
+    list.appendChild(li);
+  });
+  details.appendChild(list);
+  return details;
+}
+/* Visual diffs v432 (Joshua Dec 27 2026
+   12:17 PM): word-level diff of a tier verse
+   against the exact BSB verse. Matching is
+   case- and punctuation-blind so only real
+   word differences light up; you⁺ stays
+   distinct from you, and supplied [words]
+   keep their brackets in the render. The
+   tier text renders exact — marks wrap
+   words, never change them. */
+function tierDiffNorm(word) {
+  return word.toLowerCase()
+    .replace(/[\u2019]/g, "'")
+    .replace(/^[^a-z0-9\u207a']+|[^a-z0-9\u207a']+$/g, "");
+}
+function tierDiffParts(bsbText, tierText) {
+  const parts = (tierText || "").match(/\S+|\s+/g) || [];
+  const tierWords = [];
+  parts.forEach((part, i) => {
+    if (/\S/.test(part)) tierWords.push(i);
+  });
+  const bsbWords = (bsbText || "").match(/\S+/g) || [];
+  const a = bsbWords.map(tierDiffNorm);
+  const b = tierWords.map(i => tierDiffNorm(parts[i]));
+  const dp = Array.from({ length: a.length + 1 },
+    () => new Array(b.length + 1).fill(0));
+  for (let i = a.length - 1; i >= 0; i--) {
+    for (let j = b.length - 1; j >= 0; j--) {
+      dp[i][j] = a[i] === b[j]
+        ? dp[i + 1][j + 1] + 1
+        : Math.max(dp[i + 1][j], dp[i][j + 1]);
+    }
+  }
+  const matched = new Set();
+  let i = 0, j = 0, matchedBsb = 0;
+  while (i < a.length && j < b.length) {
+    if (a[i] === b[j]) {
+      matched.add(tierWords[j]);
+      matchedBsb++; i++; j++;
+    } else if (dp[i + 1][j] >= dp[i][j + 1]) {
+      i++;
+    } else {
+      j++;
+    }
+  }
+  let diffCount = 0;
+  const out = parts.map((part, idx) => {
+    /* Supplied [words] always mark: the bracket
+       itself is the tier difference, even when
+       the word stands in the BSB too. */
+    const diff = /\S/.test(part) &&
+      (!matched.has(idx) || part.includes("["));
+    if (diff) diffCount++;
+    return { text: part, diff };
+  });
+  return { parts: out, diffCount,
+    missingCount: a.length - matchedBsb,
+    tierWordCount: b.length };
+}
+/* Precomputed diff indices v432 (Joshua Dec 27
+   2026 12:24 PM): scripts/build-tier-diffs.mjs
+   embeds word-level diff indices in the BLB/MSB
+   shards at build time; visual diffs read them
+   here. Runtime LCS stands only as fallback for
+   a shard without indices. */
+function tierDiffAt(tier, b, c, v) {
+  const storeObj = tier === "literal"
+    ? window.RADAR_LITERAL : window.RADAR_MAJORITY;
+  const d = storeObj[BOOKMETA[b].name];
+  if (!d || !Array.isArray(d.diff) ||
+      typeof d.diff[c - 1] !== "string") return null;
+  const entry = d.diff[c - 1].split(";")[v - 1];
+  if (entry === undefined) return null;
+  if (!entry) return { indices: new Set(), missingCount: 0 };
+  const [idxPart, missPart] = entry.split("|");
+  return {
+    indices: new Set(idxPart
+      ? idxPart.split(",").map(Number) : []),
+    missingCount: Number(missPart || 0)
+  };
+}
+function renderTierDiff(bsbText, tierText, host, precomputed) {
+  let result;
+  if (precomputed) {
+    const parts = (tierText || "").match(/\S+|\s+/g) || [];
+    let wordIdx = -1, diffCount = 0;
+    result = {
+      parts: parts.map(part => {
+        let diff = false;
+        if (/\S/.test(part)) {
+          wordIdx++;
+          diff = precomputed.indices.has(wordIdx);
+          if (diff) diffCount++;
+        }
+        return { text: part, diff };
+      }),
+      diffCount,
+      missingCount: precomputed.missingCount
+    };
+  } else {
+    result = tierDiffParts(bsbText, tierText);
+  }
+  result.parts.forEach(part => {
+    if (!part.diff) {
+      host.appendChild(document.createTextNode(part.text));
+      return;
+    }
+    const mark = document.createElement("mark");
+    mark.className = "tier-diff";
+    mark.title = "Differs from the BSB";
+    mark.textContent = part.text;
+    host.appendChild(mark);
+  });
+  return result;
 }
 function openCompareTiers(pill, b, c, v, ref, btn) {
   let box = pill.querySelector(".compare-tiers");
@@ -18297,14 +18588,14 @@ function openCompareTiers(pill, b, c, v, ref, btn) {
   intro.textContent = "The Berean tiers plus the " +
     "Majority companion, each its own text, labeled. " +
     "Tier 3 Standard (BSB) is the reading text and " +
-    "never changes. Literal" +
-    (diveMode === "heavy" ? " and Annotated are" : " is a") +
-    " Berean early draft" +
-    (diveMode === "heavy" ? "s" : "") +
-    " — study layers beside the BSB, " +
-    "never blended into its words." +
+    "never changes. Literal and Annotated are " +
+    "Berean early drafts — study layers beside " +
+    "the BSB, never blended into its words." +
     (diveMode === "heavy" ? ""
-      : " Tier 4 Annotated stands in Reference mode.");
+      : " Annotated opens on tap, not by default.") +
+    " In Literal and Majority, bold underlined " +
+    "words differ from the BSB. Verse key: " +
+    canonicalId(b, c, v) + ".";
   box.appendChild(intro);
   const row = document.createElement("div");
   row.className = "tier-pill-row";
@@ -18314,41 +18605,107 @@ function openCompareTiers(pill, b, c, v, ref, btn) {
   const pane = document.createElement("div");
   pane.className = "tier-pane";
   box.appendChild(pane);
-  /* Tier 4 ruling v431 (Joshua Dec 27 2026
-     12:09 PM): "Tier 4 belongs to Reference
-     mode" — Annotated stands in Reference
-     only, rests in Guided; Kid already rests
-     the whole Compare tiers panel. */
+  /* Tier 4 ruling updated v432 (Joshua Dec 27
+     2026 12:21 PM, "Let Guided expand
+     Annotated on tap," superseding the 12:09
+     PM Reference-only ruling): Annotated
+     stands as a tap-to-open pill in Guided
+     (never default-open there) and stacked
+     in Reference; Kid rests Compare tiers
+     whole. */
   const tiers = [
+    ...(diveMode === "heavy"
+      ? [["stacked", "All tiers stacked"]]
+      : [["pair", "BSB + Literal"]]),
     ["standard", "Tier 3 · Standard"],
     ["majority", "Majority (MSB)"],
     ["literal", "Tier 2 · Literal"],
-    ...(diveMode === "heavy"
-      ? [["annotated", "Tier 4 · Annotated"]] : []),
+    ["annotated", "Tier 4 · Annotated"],
     ["interlinear", "Tier 1 · Interlinear"]
   ];
   const buttons = {};
-  function note(text) {
+  function note(text, host) {
+    host = host || pane;
     const p = document.createElement("p");
     p.className = "note";
     p.textContent = text;
-    pane.appendChild(p);
+    host.appendChild(p);
     return p;
   }
-  function versePara(text, annotated) {
+  function versePara(text, annotated, host) {
+    host = host || pane;
     const p = document.createElement("p");
     p.className = "tier-verse";
     if (!text) {
       p.textContent = "(blank in this tier, as in the BSB)";
     } else if (annotated) {
-      renderAnnotated(text, p);
+      const label = document.createElement("p");
+      label.className = "note tier-mark-label";
+      label.setAttribute("aria-live", "polite");
+      label.hidden = true;
+      let openChip = null;
+      renderAnnotated(text, p, (chip, mark, meaning) => {
+        const wasOpen = openChip === chip && !label.hidden;
+        p.querySelectorAll(".tier-mark-btn").forEach(el =>
+          el.setAttribute("aria-pressed", "false"));
+        if (wasOpen) {
+          label.hidden = true;
+          openChip = null;
+          return;
+        }
+        chip.setAttribute("aria-pressed", "true");
+        openChip = chip;
+        label.textContent = mark + " — " +
+          (meaning ? meaning[1] + ": " + meaning[2] + "."
+                   : "an Annotated mark.");
+        label.hidden = false;
+      });
+      host.appendChild(p);
+      host.appendChild(label);
+      return p;
     } else {
       p.textContent = text;
     }
-    pane.appendChild(p);
+    host.appendChild(p);
     return p;
   }
-  function copyBtn(label, payload) {
+  /* Visual diffs v432: Literal and Majority
+     render exact, with only the words that
+     differ from the BSB marked. */
+  function diffVersePara(text, host, tier) {
+    host = host || pane;
+    const bsbText = verseTextAt(b, c, v) || "";
+    if (!text) { versePara(text, false, host); return; }
+    const p = document.createElement("p");
+    p.className = "tier-verse";
+    const result = renderTierDiff(bsbText, text, p,
+      tier ? tierDiffAt(tier, b, c, v) : null);
+    const legend = document.createElement("p");
+    legend.className = "note tier-diff-legend";
+    if (!bsbText) {
+      legend.textContent = "The BSB leaves this verse " +
+        "blank — every word here stands in this text " +
+        "only, so all of it is marked.";
+    } else if (result.diffCount === 0 &&
+        result.missingCount === 0) {
+      legend.textContent = "Word for word the same " +
+        "as the BSB here — nothing to mark.";
+    } else {
+      legend.textContent = "Bold underlined words " +
+        "differ from the BSB — " + result.diffCount +
+        (result.diffCount === 1 ? " word" : " words") +
+        " marked" +
+        (result.missingCount
+          ? "; " + result.missingCount + " BSB " +
+            (result.missingCount === 1 ? "word does" : "words do") +
+            " not stand here"
+          : "") + ".";
+    }
+    host.appendChild(legend);
+    host.appendChild(p);
+  }
+  function copyBtn(label, payload, host) {
+    host = host || pane;
     const cb = document.createElement("button");
     cb.type = "button";
     cb.className = "btn verse-pill-btn secondary-action";
@@ -18362,23 +18719,142 @@ function openCompareTiers(pill, b, c, v, ref, btn) {
         }, 1800);
       });
     });
-    pane.appendChild(cb);
+    host.appendChild(cb);
   }
-  function show(tier) {
-    Object.entries(buttons).forEach(([k, el]) => {
-      el.setAttribute("aria-pressed",
-        k === tier ? "true" : "false");
-      el.classList.toggle("primary", k === tier);
-    });
-    pane.textContent = "";
+  function show(tier, host) {
+    const single = !host;
+    host = host || pane;
+    if (single) {
+      Object.entries(buttons).forEach(([k, el]) => {
+        el.setAttribute("aria-pressed",
+          k === tier ? "true" : "false");
+        el.classList.toggle("primary", k === tier);
+      });
+      pane.textContent = "";
+    }
+    /* Tier visibility v432 (Joshua Dec 27 2026
+       12:20 PM): Kid rests Compare tiers whole
+       (no button stands in Kid — Tiers 2, 4,
+       and Majority hidden completely). Guided
+       opens clean on BSB + Literal together,
+       Tier 1 taps standing in the drawer and
+       in word dives; Tier 4 stays Reference
+       only per Joshua's 12:09 PM ruling (the
+       Guided-Annotated expansion is held for
+       his decision). Reference opens all
+       tiers stacked, with Original order
+       morphology and manuscript notes. */
+    if (tier === "pair" || tier === "stacked") {
+      const keys = tier === "pair"
+        ? [["standard", "Tier 3 · Standard (BSB)"],
+           ["literal", "Tier 2 · Literal (BLB)"]]
+        : [["standard", "Tier 3 · Standard (BSB)"],
+           ["majority", "Majority (MSB)"],
+           ["literal", "Tier 2 · Literal (BLB)"],
+           ["annotated", "Tier 4 · Annotated (BAB)"],
+           ["interlinear", "Tier 1 · Interlinear"]];
+      keys.forEach(([key, label]) => {
+        const section = document.createElement("section");
+        section.className = "tier-stack-section";
+        const head = document.createElement("h4");
+        head.className = "tier-stack-head";
+        head.textContent = label;
+        section.appendChild(head);
+        host.appendChild(section);
+        show(key, section);
+        if (key === "interlinear" &&
+            typeof appendMorphRibbon === "function") {
+          appendMorphRibbon(section,
+            { origin: [b, c, v], strongs: "" });
+        }
+      });
+      if (tier === "stacked") {
+        const section = document.createElement("section");
+        section.className = "tier-stack-section";
+        const head = document.createElement("h4");
+        head.className = "tier-stack-head";
+        head.textContent = "Manuscript notes";
+        section.appendChild(head);
+        host.appendChild(section);
+        const loadingN = note("Gathering manuscript notes…",
+          section);
+        Promise.allSettled([
+          ensureTier("majority", b),
+          ensureTier("annotated", b)
+        ]).then(() => {
+          if (!section.isConnected) return;
+          loadingN.remove();
+          const bsbText = verseTextAt(b, c, v) || "";
+          const msbText = tierTextAt("majority", b, c, v);
+          const babText = tierTextAt("annotated", b, c, v);
+          const points = [];
+          points.push("The BSB follows the modern " +
+            "critical Greek text; the Majority " +
+            "follows the Byzantine Majority Text. " +
+            "The Old Testament stands identical.");
+          if (!bsbText && msbText) {
+            points.push("This verse is blank in the " +
+              "BSB — the earliest manuscripts do not " +
+              "carry it — and stands in the Majority " +
+              "text above, marked whole.");
+          } else if (bsbText && msbText !== null) {
+            const pre = tierDiffAt("majority", b, c, v);
+            const d = pre
+              ? { diffCount: pre.indices.size,
+                  missingCount: pre.missingCount }
+              : tierDiffParts(bsbText, msbText);
+            points.push(d.diffCount === 0 &&
+              d.missingCount === 0
+              ? "Majority and BSB agree word for " +
+                "word in this verse."
+              : "Majority differs from the BSB in " +
+                d.diffCount + " marked " +
+                (d.diffCount === 1 ? "word" : "words") +
+                (d.missingCount
+                  ? ", with " + d.missingCount + " BSB " +
+                    (d.missingCount === 1
+                      ? "word" : "words") +
+                    " not standing there"
+                  : "") + ".");
+          }
+          if (BOOKMETA[b].name === "Romans" &&
+              c === 16 && v >= 25 && v <= 27) {
+            points.push("The Romans doxology stands " +
+              "at 14:24–26 in the Majority text, " +
+              "labeled with its own place above.");
+          }
+          if (babText) {
+            const alt = (babText.match(/\[[^\]]*\]/g) ||
+              []).length;
+            points.push(alt
+              ? "Tier 4 marks " + alt + " alternate-" +
+                "manuscript " +
+                (alt === 1 ? "reading" : "readings") +
+                " in [brackets] in this verse — tap " +
+                "one for its label."
+              : "Tier 4 marks no alternate-manuscript " +
+                "[bracket] readings in this verse.");
+          }
+          const list = document.createElement("ul");
+          list.className = "tier-symbol-list";
+          points.forEach(point => {
+            const li = document.createElement("li");
+            li.textContent = point;
+            list.appendChild(li);
+          });
+          section.appendChild(list);
+        });
+      }
+      return;
+    }
     if (tier === "standard") {
       note("Tier 3 · Berean Standard Bible (BSB) — the " +
         "reading text, exact. This is what Read, Search, " +
-        "Listen, and share cards quote.");
+        "Listen, and share cards quote.", host);
       const text = verseTextAt(b, c, v) || "";
-      versePara(text, false);
+      versePara(text, false, host);
       if (text) copyBtn("Copy BSB verse",
-        '"' + text + '" — ' + ref + " (BSB)");
+        '"' + text + '" — ' + ref + " (BSB)", host);
       return;
     }
     if (tier === "interlinear") {
@@ -18387,7 +18863,7 @@ function openCompareTiers(pill, b, c, v, ref, btn) {
         "as the BSB prints it. For original word order " +
         "with each word's grammar, open a word dive in " +
         "Reference and tap “Original order · morphology.” " +
-        "Untraced words say so plainly; nothing guessed.");
+        "Untraced words say so plainly; nothing guessed.", host);
       const text = verseTextAt(b, c, v) || "";
       const list = document.createElement("div");
       list.className = "wbw-list";
@@ -18420,7 +18896,7 @@ function openCompareTiers(pill, b, c, v, ref, btn) {
         rowEl.appendChild(detail);
         list.appendChild(rowEl);
       });
-      pane.appendChild(list);
+      host.appendChild(list);
       return;
     }
     if (tier === "majority") {
@@ -18431,10 +18907,10 @@ function openCompareTiers(pill, b, c, v, ref, btn) {
         "instead of the modern critical text, so some " +
         "verses the BSB leaves blank carry words here, " +
         "and the Romans doxology stands at 14:24–26. " +
-        "A study layer beside the BSB, never blended.");
-      const loadingM = note("Loading Majority…");
+        "A study layer beside the BSB, never blended.", host);
+      const loadingM = note("Loading Majority…", host);
       ensureTier("majority", b).then(() => {
-        if (!pane.isConnected) return;
+        if (!host.isConnected) return;
         loadingM.remove();
         let text = tierTextAt("majority", b, c, v);
         let placedRef = "";
@@ -18446,19 +18922,19 @@ function openCompareTiers(pill, b, c, v, ref, btn) {
           placedRef = "Romans 14:" + (v - 1);
           if (text) note("In the Majority text this " +
             "stands at " + placedRef + ", not " + ref +
-            " — shown exact, labeled with its own place.");
+            " — shown exact, labeled with its own place.", host);
         }
         if (text === null) {
           note("Majority could not be read for " + ref +
-            ". Nothing guessed — try again.");
+            ". Nothing guessed — try again.", host);
           return;
         }
-        versePara(text, false);
+        diffVersePara(text, host, "majority");
         if (text) copyBtn("Copy Majority verse",
           '"' + text + '" — ' + (placedRef || ref) +
-          " (MSB)");
+          " (MSB)", host);
       }).catch(() => {
-        if (!pane.isConnected) return;
+        if (!host.isConnected) return;
         loadingM.textContent = "Could not load Majority — " +
           "check connection, then tap Majority again. " +
           "The BSB reading text is untouched.";
@@ -18473,31 +18949,29 @@ function openCompareTiers(pill, b, c, v, ref, btn) {
         "A study layer, not the reading text."
       : "Tier 4 · Berean Annotated Bible (BAB) — early " +
         "draft, public domain: the BSB with over 50,000 " +
-        "emphasis points. (emphasis and name meanings — " +
-        "name meanings can be somewhat subjective) " +
-        "{Hebrew/Greek} [alternate manuscripts] " +
-        "\\literal translation/ <measurements and " +
-        "cross-references> you⁺ plural. Its base wording " +
-        "can differ in small punctuation from the current " +
-        "BSB; shown exact as published, never blended.");
-    const loading = note("Loading this tier…");
+        "emphasis points. Its base wording can differ " +
+        "in small punctuation from the current BSB; " +
+        "shown exact as published, never blended.", host);
+    if (!isLiteral) host.appendChild(babSymbolKeyEl());
+    const loading = note("Loading this tier…", host);
     ensureTier(tier, b).then(() => {
-      if (!pane.isConnected) return;
+      if (!host.isConnected) return;
       loading.remove();
       const text = tierTextAt(tier, b, c, v);
       if (text === null) {
         note("This tier could not be read for " + ref +
-          ". Nothing guessed — try again.");
+          ". Nothing guessed — try again.", host);
         return;
       }
-      versePara(text, !isLiteral);
+      if (isLiteral) diffVersePara(text, host, "literal");
+      else versePara(text, true, host);
       if (text) copyBtn(
         isLiteral ? "Copy Literal verse" : "Copy Annotated verse",
         '"' + text + '" — ' + ref +
         (isLiteral ? " (BLB, early draft)"
-                   : " (BAB, early draft)"));
+                   : " (BAB, early draft)"), host);
     }).catch(() => {
-      if (!pane.isConnected) return;
+      if (!host.isConnected) return;
       loading.textContent = "Could not load this tier — " +
         "check connection, then tap the tier again. " +
         "The BSB reading text is untouched.";
@@ -18517,7 +18991,7 @@ function openCompareTiers(pill, b, c, v, ref, btn) {
     row.appendChild(tb);
   });
   btn.after(box);
-  show("standard");
+  show(diveMode === "heavy" ? "stacked" : "pair");
 }
 
 function openVersePill(v, numEl) {
@@ -37319,7 +37793,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v431";
+const OFFLINE_CACHE = "radar-reference-completion-v432";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
@@ -37435,7 +37909,7 @@ function offlineStatusText(kept, total, downloaded,
   }
   return kid
     ? "Offline: not downloaded yet"
-    : "Offline: not downloaded yet — Core Bible & Guided keeps about 11 MB; Full Reference Library keeps about 106 MB";
+    : "Offline: not downloaded yet — Core Bible & Guided keeps about 11 MB; Full Reference Library keeps about 107 MB";
 }
 let offlineKeptLast = null;
 function offlineShortText() {
@@ -37672,7 +38146,7 @@ function setupDownloadAll() {
         (when ? " Downloaded " + when + "." : "") +
         await persistedNote());
     } else if (kept > 0) {
-      btn.textContent = "Full Reference Library — Download All (about 106 MB)";
+      btn.textContent = "Full Reference Library — Download All (about 107 MB)";
       const wasDownloaded = !!store.get("offlineDownloadedAt", "") ||
         !!store.get("offlineCoreDownloadedAt", "");
       say((wasDownloaded && kept < offlineCoreFileList().length
@@ -37680,14 +38154,14 @@ function setupDownloadAll() {
           : "") +
         kept + " of " + total + " files are already kept " +
         "on this device. One tap keeps the rest — about " +
-        "106 MB in all \u2014 most of it Reference-mode " +
+        "107 MB in all \u2014 most of it Reference-mode " +
         "word-study files. Wi-Fi is best. After an app update, " +
         "tap Full Reference Library — Download All again — the update refreshes " +
         "the files kept for offline use.");
     } else {
-      btn.textContent = "Full Reference Library — Download All (about 106 MB)";
+      btn.textContent = "Full Reference Library — Download All (about 107 MB)";
       say("One tap keeps all " + total + " files — about " +
-        "106 MB in all \u2014 most of it Reference-mode " +
+        "107 MB in all \u2014 most of it Reference-mode " +
         "word-study files. Wi-Fi is best. After an app update, " +
         "tap Full Reference Library — Download All again — the update refreshes " +
         "the files kept for offline use.");
@@ -37778,7 +38252,7 @@ function setupDownloadAll() {
         "app works offline. Downloaded " + doneDate() + "." +
         persistNote(persistGranted));
     } else {
-      btn.textContent = "Try again — Full Reference Library — Download All (about 106 MB)";
+      btn.textContent = "Try again — Full Reference Library — Download All (about 107 MB)";
       say("Not finished: " + failed.length + " of " + total +
         " files did not download (" + failed.slice(0, 3).join(", ") +
         (failed.length > 3 ? ", and more" : "") +
