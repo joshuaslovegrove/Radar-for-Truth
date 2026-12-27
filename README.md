@@ -8277,6 +8277,96 @@ via OpenBible.info are CC BY 4.0. Full list in
     Download All unchanged, 217 files, about
     92 MB. Cache v407.
 
+
+225fp. Stale presence handshake v408
+    - v407 treated an older
+      tab's presence record
+      as inactive after
+      ninety seconds, but
+      silence is not
+      shutdown: a pre-v406
+      tab can hold a
+      snapshot read in
+      flight, go silent
+      while suspended, then
+      resume after newer
+      recovery and replay
+      the snapshot over
+      newer words (Copilot
+      audit).
+    - Snapshot recovery now
+      publishes a shutdown
+      request (storage
+      record plus
+      BroadcastChannel) and
+      stands down unchecked
+      while any older
+      presence record stands
+      unproven, however
+      stale it is.
+    - Proof is only the
+      record gone after a
+      clean close or
+      reload, the record
+      naming this build or
+      newer after a reload,
+      or a stood-down
+      acknowledgement from a
+      tab that heard the
+      request, fenced
+      itself, and carries
+      stood-down in its
+      presence record.
+    - A crashed tab's stale
+      leftover is escaped
+      only by the reader
+      confirming that exact
+      tab is already
+      closed; a fresh
+      record is never
+      confirmable, and a
+      resumed tab
+      refreshing its
+      presence invalidates
+      the confirmation.
+    - The warning says
+      plainly that silence
+      is not proof and to
+      confirm only a tab
+      already closed.
+    - Honest limits: a
+      pre-v391 tab has no
+      presence record or
+      handshake listener,
+      and a confirmation
+      given for a merely
+      suspended tab cannot
+      stop its in-flight
+      replay. Clearing site
+      data can erase
+      recovery; exported
+      .json remains the only
+      guaranteed copy.
+    - Test cases: stale
+      older presence blocks
+      then reader-confirmed
+      closed tab recovers,
+      suspended older tab
+      resuming past the
+      cutoff blocks again
+      and fresh record is
+      not confirmable,
+      stood-down
+      acknowledgement proof
+      and active presence
+      defeating an old ack,
+      in
+      scripts/test-recovery-conflict.mjs
+      (374 cases).
+    BSB untouched.
+    Download All unchanged, 217 files, about
+    92 MB. Cache v408.
+
 ## Design hierarchy (for builders)
 
 Moved out of the reader Guide in v377; readers
