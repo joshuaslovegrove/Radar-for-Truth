@@ -28,7 +28,8 @@
    no-closed-tab-override case, 12:15 AM;
    v410 consistent paused copy case,
    12:21 AM; v411 validate paused copy
-   payload case, 12:27 AM).
+   payload case, 12:27 AM; v412 malformed
+   import window case, 12:33 AM).
    Extracts compareWriteStamps and recoveryDecision
    from app.js itself, then simulates two tabs
    sharing one localStorage, one write-stamp map,
@@ -318,7 +319,11 @@ const KEY = "radar.journal";
     extract("readWriteCommit") + "\n" +
     extract("reapplyWriteCommit") + "\n" +
     extract("recordWriteStamp") + "\n" +
+    extract("validImportWindowRecord") + "\n" +
+    extract("readImportWindowRecords") + "\n" +
     extract("readImportWindows") + "\n" +
+    extract("malformedImportWindows") + "\n" +
+    extract("showMalformedImportWindowWarning") + "\n" +
     extract("importClaimAbandoned") + "\n" +
     extract("readImportWindowReclaim") + "\n" +
     extract("importWindowReclaimedAt") + "\n" +
@@ -469,7 +474,11 @@ const KEY = "radar.journal";
     extract("readWriteCommit") + "\n" +
     extract("reapplyWriteCommit") + "\n" +
     extract("recordWriteStamp") + "\n" +
+    extract("validImportWindowRecord") + "\n" +
+    extract("readImportWindowRecords") + "\n" +
     extract("readImportWindows") + "\n" +
+    extract("malformedImportWindows") + "\n" +
+    extract("showMalformedImportWindowWarning") + "\n" +
     extract("importClaimAbandoned") + "\n" +
     extract("readImportWindowReclaim") + "\n" +
     extract("importWindowReclaimedAt") + "\n" +
@@ -789,7 +798,11 @@ const KEY = "radar.journal";
     extract("readWriteCommit") + "\n" +
     extract("reapplyWriteCommit") + "\n" +
     extract("recordWriteStamp") + "\n" +
+    extract("validImportWindowRecord") + "\n" +
+    extract("readImportWindowRecords") + "\n" +
     extract("readImportWindows") + "\n" +
+    extract("malformedImportWindows") + "\n" +
+    extract("showMalformedImportWindowWarning") + "\n" +
     extract("importClaimAbandoned") + "\n" +
     extract("readImportWindowReclaim") + "\n" +
     extract("importWindowReclaimedAt") + "\n" +
@@ -948,7 +961,11 @@ const KEY = "radar.journal";
       extract("readWriteCommit") + "\n" +
       extract("reapplyWriteCommit") + "\n" +
       extract("recordWriteStamp") + "\n" +
+      extract("validImportWindowRecord") + "\n" +
+      extract("readImportWindowRecords") + "\n" +
       extract("readImportWindows") + "\n" +
+      extract("malformedImportWindows") + "\n" +
+      extract("showMalformedImportWindowWarning") + "\n" +
     extract("importClaimAbandoned") + "\n" +
     extract("readImportWindowReclaim") + "\n" +
     extract("importWindowReclaimedAt") + "\n" +
@@ -1182,7 +1199,11 @@ expect("newer presence save stands",
       extract("endRecoveryWrite") + "\n" +
       extract("recoveryWriteMarker") + "\n" +
       extract("makeWriteStamp") + "\n" +
+      extract("validImportWindowRecord") + "\n" +
+      extract("readImportWindowRecords") + "\n" +
       extract("readImportWindows") + "\n" +
+      extract("malformedImportWindows") + "\n" +
+      extract("showMalformedImportWindowWarning") + "\n" +
       extract("importClaimAbandoned") + "\n" +
       extract("readImportWindowReclaim") + "\n" +
       extract("importWindowReclaimedAt") + "\n" +
@@ -1544,7 +1565,7 @@ expect("newer presence save stands",
     "const IMPORT_SNAPSHOT_PREFIX =" +
     " \"__radar_import_snapshot__:\";\n" +
     "const IMPORT_RUNNING_ABANDONED_MS = 30000;\n" +
-    "const RADAR_BUILD = 411;\n" +
+    "const RADAR_BUILD = 412;\n" +
     "const BUILD_PRESENCE_ACTIVE_MS = 90000;\n" +
     "let recoveryStoodDownForBuild = 0;\n" +
     "let buildChannel = null;\n" +
@@ -1587,7 +1608,11 @@ expect("newer presence save stands",
     extract("beginRecoveryWrite") + "\n" +
     extract("endRecoveryWrite") + "\n" +
     extract("recoveryWriteMarker") + "\n" +
+    extract("validImportWindowRecord") + "\n" +
+    extract("readImportWindowRecords") + "\n" +
     extract("readImportWindows") + "\n" +
+    extract("malformedImportWindows") + "\n" +
+    extract("showMalformedImportWindowWarning") + "\n" +
     extract("importClaimAbandoned") + "\n" +
     extract("readImportWindowReclaim") + "\n" +
     extract("importWindowReclaimedAt") + "\n" +
@@ -3208,10 +3233,10 @@ expect("newer presence save stands",
           "__radar_import_snapshot__:") === 0),
       true);
     /* The older tab reloads onto this build:
-       its presence record now names v411 and
+       its presence record now names v412 and
        recovery proceeds. */
     shared.ls["radar-build-tab:tabOld"] =
-      JSON.stringify({ build: 411,
+      JSON.stringify({ build: 412,
         at: Date.now() });
     const retried = await tabA.recoverCrashedImports();
     expect("recovery after older reload checked",
@@ -3279,7 +3304,7 @@ expect("newer presence save stands",
       JSON.stringify({ build: 405,
         at: Date.now() - 91000 });
     shared.ls["radar-build-tab:tabSame"] =
-      JSON.stringify({ build: 411,
+      JSON.stringify({ build: 412,
         at: Date.now() });
     const staleAt = JSON.parse(
       shared.ls["radar-build-tab:tabOld"]).at;
@@ -3445,14 +3470,14 @@ expect("newer presence save stands",
     const tabOld = makeTabEnv("tabOld", shared, {}, 0);
     expect("older tab acknowledges shutdown",
       tabOld.acknowledgeRecoveryShutdown(
-        { build: 412, tab: "tabNew",
-          nonce: "tabNew:412:1" }), true);
+        { build: 413, tab: "tabNew",
+          nonce: "tabNew:413:1" }), true);
     const ack = JSON.parse(shared.ls[
       "radar-build-shutdown-ack:tabOld"]);
     expect("acknowledgement stood down",
       ack.state, "stood-down");
     expect("acknowledgement names newer build",
-      ack.stoodDownForBuild, 412);
+      ack.stoodDownForBuild, 413);
     const presence = JSON.parse(shared.ls[
       "radar-build-tab:tabOld"]);
     expect("presence carries stood-down",
@@ -3464,12 +3489,12 @@ expect("newer presence save stands",
       JSON.stringify({ build: 405,
         at: Date.now() - 91000,
         state: "stood-down",
-        stoodDownForBuild: 411 });
+        stoodDownForBuild: 412 });
     shared.ls["radar-build-shutdown-ack:tabOld"] =
       JSON.stringify({ build: 405, tab: "tabOld",
         state: "stood-down",
-        stoodDownForBuild: 411,
-        nonce: "tabA:411:1", at: Date.now() });
+        stoodDownForBuild: 412,
+        nonce: "tabA:412:1", at: Date.now() });
     const tabA = makeTabEnv("tabA", shared, {}, 0);
     expect("acknowledged older tab proven",
       tabA.olderActiveTabBuilds().length, 0);
@@ -3683,6 +3708,182 @@ expect("newer presence save stands",
     expect("payload-validated window unended",
       JSON.parse(shared.ls[
         "radar-import-window:tabC"]).endedAt, null);
+  }
+
+  /* Malformed import window v412 (Copilot's
+     case): a window record that cannot be
+     parsed, beside partially replaced import
+     data and its pre-import snapshot. Recovery
+     stands down unchecked, Export fails closed
+     on both snapshot roads, a later import
+     never starts, ordinary saves defer, and
+     the raw record is preserved byte-for-byte
+     through all of it, raw copy road included
+     via the paused-recovery copy. */
+  {
+    const shared = freshShared();
+    const snapId = seedCrashedImport(shared, 31000);
+    const rawDamaged =
+      '{"id":"' + snapId + '","tab":"tabC",' +
+      '"startedAt":';
+    shared.ls["radar-import-window:tabC"] =
+      rawDamaged;
+    shared.rows[KEY] = { key: KEY,
+      value: "refused words",
+      stamp: [Date.now(), 1, "tabB"],
+      at: Date.now() };
+    const locks = makeLockManager();
+    const tabA = makeTabEnv("tabA", shared,
+      { locks }, 0);
+    expect("malformed window recovery unchecked",
+      await tabA.awaitRecoveryReconciliation(2000),
+      false);
+    expect("malformed window data untouched",
+      bothKeys(shared)(),
+      "half imported|half seeds");
+    expect("malformed window raw preserved",
+      shared.ls["radar-import-window:tabC"],
+      rawDamaged);
+    expect("malformed window snapshot row kept",
+      "__radar_import_snapshot__:" + snapId in
+        shared.rows, true);
+    expect("malformed window ordinary row kept",
+      shared.rows[KEY].value, "refused words");
+    const snapLock =
+      await tabA.recoverySnapshotForExport(
+        bothKeys(shared), 2000);
+    expect("malformed window lock export unchecked",
+      snapLock.checked, false);
+    expect("malformed window lock snapshot discarded",
+      snapLock.snapshot, null);
+    expect("malformed window lock export named",
+      snapLock.malformedImportWindow, true);
+    const tabNoLock = makeTabEnv("tabD", shared,
+      {}, 0);
+    const snapAnnounce =
+      await tabNoLock.recoverySnapshotForExport(
+        bothKeys(shared), 2000);
+    expect("malformed window announce export unchecked",
+      snapAnnounce.checked, false);
+    expect("malformed window announce export named",
+      snapAnnounce.malformedImportWindow, true);
+    let importRan = false;
+    let importRefused = null;
+    await tabA.serializeBackupImport(async () => {
+      importRan = true;
+      shared.ls[KEY] = "later imported words";
+    }).catch(err => { importRefused = err; });
+    expect("malformed window later import refused named",
+      !!(importRefused &&
+        importRefused.malformedImportWindow), true);
+    expect("malformed window later import never ran",
+      importRan, false);
+    expect("malformed window raw kept past import",
+      shared.ls["radar-import-window:tabC"],
+      rawDamaged);
+    expect("malformed window save defers",
+      tabA.safeLocalSet(KEY, "new words"), false);
+    expect("malformed window save not landed",
+      shared.ls[KEY], "half imported");
+    expect("malformed window save pending kept",
+      tabA.pendingFailedWrites[KEY], "new words");
+    await sleep(320);
+    expect("malformed window save still waiting",
+      shared.ls[KEY], "half imported");
+    const paused = JSON.parse(
+      await tabA.pausedRecoveryCopyText([]));
+    expect("paused copy carries malformed window",
+      paused.malformedImportWindows.length, 1);
+    expect("paused copy malformed raw exact",
+      paused.malformedImportWindows[0].raw,
+      rawDamaged);
+    expect("paused copy current partial stands",
+      paused.currentData[KEY], "half imported");
+    expect("paused copy snapshot row preserved",
+      paused.recoveryRows.some(r =>
+        r.key ===
+          "__radar_import_snapshot__:" + snapId),
+      true);
+    expect("paused copy leaves raw untouched",
+      shared.ls["radar-import-window:tabC"],
+      rawDamaged);
+    /* The record dealt with: the waiting save
+       lands, and Export checks whole again. */
+    delete shared.ls["radar-import-window:tabC"];
+    await sleep(700);
+    expect("waiting save lands once record gone",
+      shared.ls[KEY], "new words");
+    const snapAfter =
+      await tabA.recoverySnapshotForExport(
+        bothKeys(shared), 2000);
+    expect("export checked once record gone",
+      snapAfter.checked, true);
+    expect("export snapshot once record gone",
+      snapAfter.snapshot,
+      "new words|half seeds");
+  }
+
+  /* Malformed import window v412 controls:
+     no damaged record, recovery and Export
+     stand; a record removed before the pass
+     lets the ordinary row restore; a record
+     that parses but does not validate (tab
+     mismatch) blocks the same way. */
+  {
+    const shared = freshShared();
+    const locks = makeLockManager();
+    const tabA = makeTabEnv("tabA", shared,
+      { locks }, 0);
+    const snap =
+      await tabA.recoverySnapshotForExport(
+        () => shared.ls[KEY], 2000);
+    expect("no malformed record export checked",
+      snap.checked, true);
+    expect("no malformed record snapshot stands",
+      snap.snapshot, "old words");
+  }
+  {
+    const shared = freshShared();
+    shared.ls[KEY] = "half imported";
+    shared.ls["radar-import-window:tabC"] =
+      "not json at all";
+    shared.rows[KEY] = { key: KEY,
+      value: "refused words",
+      stamp: [Date.now(), 1, "tabB"],
+      at: Date.now() };
+    const locks = makeLockManager();
+    const tabA = makeTabEnv("tabA", shared,
+      { locks }, 0);
+    expect("damaged record blocks ordinary restore",
+      await tabA.awaitRecoveryReconciliation(2000),
+      false);
+    expect("ordinary row waits beside damaged record",
+      shared.ls[KEY], "half imported");
+    delete shared.ls["radar-import-window:tabC"];
+    expect("recovery checked once record removed",
+      await tabA.awaitRecoveryReconciliation(2000),
+      true);
+    expect("ordinary row restores once record removed",
+      shared.ls[KEY], "refused words");
+  }
+  {
+    const shared = freshShared();
+    shared.ls[KEY] = "half imported";
+    shared.ls["radar-import-window:tabC"] =
+      JSON.stringify({ id: "tabX:1:x",
+        tab: "tabX", startedAt: Date.now(),
+        phase: "running", endedAt: null });
+    const tabA = makeTabEnv("tabA", shared, {}, 0);
+    const snap =
+      await tabA.recoverySnapshotForExport(
+        () => shared.ls[KEY], 2000);
+    expect("invalid window record export unchecked",
+      snap.checked, false);
+    expect("invalid window record export named",
+      snap.malformedImportWindow, true);
+    expect("invalid window record raw preserved",
+      JSON.parse(shared.ls[
+        "radar-import-window:tabC"]).tab, "tabX");
   }
 
   /* Control: no import running, save lands now. */

@@ -1,3 +1,4 @@
+/* Malformed import window v412 (Copilot, Joshua Dec 27 2026 12:33 AM): readImportWindows silently skipped a window record it could not parse or validate, so if that record belonged to an active or interrupted import, recovery and Export could proceed without seeing the window and treat partially replaced data as complete. A malformed import-window record is now preserved raw and untouched, and blocks recovery, Export on both snapshot roads, and a later import, with a plain diagnostic naming the damaged import record; ordinary saves defer as they do inside a running import, and the raw recovery copy and the paused-recovery copy both carry the record exactly as found. Valid recovery rows do not restore while it stands, because a snapshot restore after them could erase words they held. Honest limits: a malformed window can keep recovery and Export paused until the record is dealt with; a tab older than v412 still skips such a record, so reload older tabs; clearing site data can erase recovery; exported .json remains the only guaranteed copy. BSB untouched. Cache v412. */
 /* Validate paused copy payload v411 (Copilot, Joshua Dec 27 2026 12:27 AM): v410 compared localStorage signatures before and after the paused-recovery capture, but never checked the captured currentData payload itself against that signed state. A cross-tab write sequence that changed two radar.* keys during the key-by-key capture and restored the originals before the final signature check left matching signatures around a mixed payload. The captured radar.* values are now compared directly with the signed localStorage state on both sides of the capture; any mismatch retries the capture whole, and repeated change fails closed with no copy. Honest limits: a tab older than v395 takes no lock, so its writes are caught by the payload and change checks only if they land during a capture; a write that lands after the final check is after the snapshot point and rides the next copy. Clearing site data can erase recovery; exported .json remains the only guaranteed copy. BSB untouched. Cache v411. */
 /* Consistent paused copy v410 (Copilot, Joshua Dec 27 2026 12:21 AM): the v409 paused-recovery copy read IndexedDB recovery rows first, then import windows and localStorage, with no lock and no change check, so a save or import landing between those reads left the preservation file holding recovery rows and current data from different moments. Each capture attempt now runs under the same cross-tab recovery/export lock as Export and import, and compares the whole localStorage state, the recovery-write marker, and the recovery rows before and after the capture; any change, or a recovery write still in flight, retries the capture whole, and repeated change fails closed with no copy rather than a mixed one being called preservation. Honest limits: a tab older than v395 takes no lock, so its writes are caught by the change check only if they land during a capture; a write that lands after the final check is after the snapshot point and rides the next copy. Clearing site data can erase recovery; exported .json remains the only guaranteed copy. BSB untouched. Cache v410. */
 /* No closed-tab override v409 (Copilot, Joshua Dec 27 2026 12:15 AM): v408 let the reader confirm a stale older tab was already closed, but that assertion cannot stop a merely suspended pre-v406 tab from resuming an in-flight snapshot restore and overwriting newer words. The override is removed as proof, including attestation records left by v408. Snapshot recovery stays paused until the older presence record is actually gone after reload or close, names this build or newer, or the tab acknowledges standing down. For a stale record that cannot be cleared safely, the warning offers a separate paused-recovery copy: clearly labeled not a normal backup, it preserves current data, pending words, recovery rows, and each pre-import snapshot separately, without restoring anything, ending a window, deleting a snapshot, removing presence, or marking anything backed up. Honest limits: a pre-v391 tab has no presence record or handshake listener; a crashed tab's stale record can keep recovery paused until its record is removed or it acknowledges, so the paused copy is preservation, not unpausing. Clearing site data can erase recovery; exported .json remains the only guaranteed copy. BSB untouched. Cache v409. */
@@ -3486,11 +3487,15 @@ function malformedRecoveryRawText() {
     kind: "radar-for-truth-malformed-recovery",
     version: 1,
     exportedAt: new Date().toISOString(),
-    note: "Damaged recovery records exactly as " +
+    note: "Damaged recovery records and any " +
+      "damaged import-window record exactly as " +
       "found, plus any unsaved words still " +
       "pending. Normal Export is paused while " +
       "these records stand unchecked.",
     malformedRecoveryRows,
+    malformedImportWindows:
+      typeof malformedImportWindows === "function"
+        ? malformedImportWindows() : [],
     pendingFailedWrites
   }, (k, v) => {
     if (typeof v === "bigint") return v.toString() + "n";
@@ -3532,7 +3537,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 411;
+const RADAR_BUILD = 412;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -3747,6 +3752,14 @@ async function pausedRecoveryCopyText(older) {
      A write after the final check is after
      the snapshot point and rides the next
      copy, never half-in this one.
+     Malformed import window v412 (Copilot):
+     a damaged import-window record is
+     preserved raw in this copy too, key and
+     exact stored text, since this is the
+     preservation road for state that cannot
+     clear safely; the localStorage signature
+     checks already retry if it changes
+     mid-capture.
      Validate paused copy payload v411
      (Copilot): matching before-and-after
      signatures alone do not prove the
@@ -3862,6 +3875,8 @@ async function pausedRecoveryCopyText(older) {
         Object.assign({}, pendingFailedWrites),
       malformedRecoveryRows:
         malformedRecoveryRows.slice(),
+      malformedImportWindows:
+        readImportWindowRecords().malformed,
       recoveryRows: rows
     };
     const capturedEntries = localEntries();
@@ -3905,9 +3920,11 @@ async function pausedRecoveryCopyText(older) {
         "proven it shut down. Current data may " +
         "be partly replaced by an unfinished " +
         "import. Each readable pre-import " +
-        "snapshot is kept separately below, and " +
+        "snapshot is kept separately below, " +
         "recovery rows are preserved exactly as " +
-        "found. Do not import this file as a " +
+        "found, and any damaged import-window " +
+        "record is preserved raw. Do not import " +
+        "this file as a " +
         "normal backup. Keep it until the older " +
         "tab reloads or closes, or acknowledges " +
         "standing down, and normal recovery and " +
@@ -4731,8 +4748,52 @@ let exportSnapshotBusy = false;
 let deferredImportWrites = [];
 let deferredImportTimer = null;
 let deferredImportFlushInFlight = false;
-function readImportWindows() {
-  const out = [];
+/* Malformed import window v412 (Copilot):
+   a window record that cannot be parsed or
+   validated is never silently skipped. It may
+   belong to an active or interrupted import,
+   so skipping it could let recovery, Export,
+   a later import, or an ordinary save treat
+   partially replaced data as complete. The
+   raw record is preserved exactly as found —
+   never overwritten, deleted, or repaired —
+   and every consumer below fails closed or
+   defers while it stands. Valid recovery
+   rows do not restore beside it either: a
+   later snapshot restore could erase words
+   a restored row no longer holds. Honest
+   limits: a malformed window can keep
+   recovery and Export paused until the
+   record is dealt with, and a tab older than
+   v412 still skips such a record, so reload
+   older tabs. Clearing site data can erase
+   recovery; exported .json remains the only
+   guaranteed copy. */
+function validImportWindowRecord(w, keyTab) {
+  const numOrNull = v => v === undefined ||
+    v === null ||
+    (typeof v === "number" && isFinite(v));
+  return !!(w && typeof w === "object" &&
+    !Array.isArray(w) &&
+    typeof w.id === "string" && w.id &&
+    typeof w.tab === "string" && w.tab &&
+    w.tab === keyTab &&
+    typeof w.startedAt === "number" &&
+    isFinite(w.startedAt) &&
+    numOrNull(w.heartbeatAt) &&
+    numOrNull(w.endedAt) &&
+    numOrNull(w.completedAt) &&
+    (w.phase === undefined ||
+      w.phase === "claiming" ||
+      w.phase === "running") &&
+    (w.snapshotProtocol === undefined ||
+      w.snapshotProtocol === 1) &&
+    (w.snapshotPersisted === undefined ||
+      typeof w.snapshotPersisted === "boolean"));
+}
+function readImportWindowRecords() {
+  const windows = [];
+  const malformed = [];
   try {
     for (let i = 0; i < localStorage.length; i++) {
       const k = localStorage.key(i);
@@ -4740,18 +4801,51 @@ function readImportWindows() {
           k.indexOf(IMPORT_WINDOW_PREFIX) !== 0) {
         continue;
       }
+      const keyTab =
+        k.slice(IMPORT_WINDOW_PREFIX.length);
+      let raw = null;
       try {
-        const w = JSON.parse(
-          localStorage.getItem(k) || "null");
-        if (w && typeof w.id === "string" &&
-            typeof w.tab === "string" &&
-            typeof w.startedAt === "number") {
-          out.push(w);
+        raw = localStorage.getItem(k);
+        if (raw === null) continue; /* just removed */
+        const w = JSON.parse(raw);
+        if (validImportWindowRecord(w, keyTab)) {
+          windows.push(w);
+        } else {
+          malformed.push({ key: k, tab: keyTab, raw });
         }
-      } catch (e) { /* unreadable window ignored */ }
+      } catch (e) {
+        malformed.push({ key: k, tab: keyTab, raw,
+          unreadable: raw === null });
+      }
     }
-  } catch (e) { /* treated as no import running */ }
-  return out;
+  } catch (e) {
+    /* Storage itself cannot be enumerated, so no
+       import window can be proven absent. */
+    malformed.push({ key: null, tab: null,
+      raw: null, unreadable: true });
+  }
+  return { windows, malformed };
+}
+function readImportWindows() {
+  return readImportWindowRecords().windows;
+}
+function malformedImportWindows() {
+  return readImportWindowRecords().malformed;
+}
+function showMalformedImportWindowWarning() {
+  /* The storage-failure banner carries the raw
+     copy road; reopen it even if an earlier
+     saving warning was dismissed, as the
+     malformed recovery row road does. */
+  try {
+    if (typeof storageFailureDismissed !==
+        "undefined") {
+      storageFailureDismissed = false;
+    }
+    if (typeof showStorageFailure === "function") {
+      showStorageFailure(true);
+    }
+  } catch (e) { /* warning is best-effort; gate stands */ }
 }
 function importClaimAbandoned(w, now) {
   if (!w || w.endedAt || w.phase !== "claiming") {
@@ -4850,6 +4944,19 @@ function importWindowActiveElsewhere() {
      window's import writes are done, so
      saves stop waiting on it too; recovery
      ends it and cleans its orphan snapshot. */
+  const malformed = malformedImportWindows();
+  if (malformed.length) {
+    /* Malformed import window v412: an
+       unreadable record may be a running or
+       interrupted import, so ordinary saves
+       defer exactly as inside a running
+       import instead of landing over possibly
+       partial data. Nothing is reclaimed or
+       repaired beside it. */
+    return { malformedImportWindow: true,
+      id: null, tab: malformed[0].tab,
+      startedAt: 0, heartbeatAt: Date.now() };
+  }
   reclaimAbandonedImportClaims();
   let active = null;
   readImportWindows().forEach(w => {
@@ -4877,7 +4984,7 @@ function activeImportWindowStanding() {
       !w.endedAt && !w.recoveredAt);
   } catch (e) { return false; }
 }
-function showImportWaitNotice() {
+function showImportWaitNotice(window) {
   try {
     let box = document.getElementById("importWait");
     if (!box) {
@@ -4891,7 +4998,18 @@ function showImportWaitNotice() {
       document.body.appendChild(box);
     }
     box.querySelector(".import-wait-text").textContent =
-      "A backup import is running in another tab. " +
+      (window && window.malformedImportWindow)
+      ? "Radar found a damaged import record it " +
+        "cannot read, so an earlier import may " +
+        "not have finished. This save is waiting " +
+        "instead of landing over data that may " +
+        "be partly replaced; the words are kept " +
+        "pending and in recovery, and the damaged " +
+        "record is preserved untouched. Nothing " +
+        "was restored, exported, or marked " +
+        "backed up. Keep the raw recovery copy " +
+        "from the warning for diagnosis."
+      : "A backup import is running in another tab. " +
       "This save is waiting its turn so the import " +
       "cannot overwrite it; it will land when the " +
       "import finishes, and the words also ride " +
@@ -4934,6 +5052,15 @@ function flushDeferredImportWrites() {
   const window = importWindowActiveElsewhere();
   if (!window) {
     land();
+    return;
+  }
+  if (window.malformedImportWindow) {
+    /* Malformed import window v412: waiting
+       writes never land while the record is
+       unreadable — no lock queue and no late
+       heartbeat proves that import finished.
+       They stay pending and in recovery. */
+    scheduleDeferredImportFlush();
     return;
   }
   const beat = window.heartbeatAt || window.startedAt;
@@ -5020,7 +5147,7 @@ function deferWriteDuringImport(key, value, quiet,
     o => o.key === key);
   if (at >= 0) deferredImportWrites[at] = op;
   else deferredImportWrites.push(op);
-  if (!quiet) showImportWaitNotice();
+  if (!quiet) showImportWaitNotice(window);
   scheduleDeferredImportFlush();
   return false;
 }
@@ -5302,16 +5429,18 @@ function importCrashRecoveryEligible(window) {
     IMPORT_RUNNING_ABANDONED_MS;
 }
 function readImportWindowRecord(tab) {
-  try {
-    const w = JSON.parse(localStorage.getItem(
-      IMPORT_WINDOW_PREFIX + tab) || "null");
-    if (w && typeof w.id === "string" &&
-        typeof w.tab === "string" &&
-        typeof w.startedAt === "number") {
-      return w;
-    }
-  } catch (e) { /* unreadable window ignored */ }
-  return null;
+  /* Malformed import window v412: a damaged
+     record is not an ended window. Name it,
+     so claim and recheck fail closed instead
+     of treating the import as already
+     recovered. */
+  const records = readImportWindowRecords();
+  if (records.malformed.some(m => m.tab === tab ||
+      m.unreadable)) {
+    return { malformedImportWindow: true, tab };
+  }
+  return records.windows.find(w => w.tab === tab) ||
+    null;
 }
 function readImportRecoveryClaims(window) {
   const out = [];
@@ -5412,7 +5541,10 @@ async function claimImportRecovery(window) {
   let claimedAt = null;
   for (;;) {
     const current = readImportWindowRecord(window.tab);
-    const standing = !current ? { ended: true }
+    const standing = current &&
+        current.malformedImportWindow
+      ? { malformed: true }
+      : !current ? { ended: true }
       : current.id !== window.id ? { replaced: true }
       : current.endedAt ? { ended: true }
       : !importCrashRecoveryEligible(current)
@@ -5470,6 +5602,9 @@ function recheckImportRecoveryClaim(window, claimedAt) {
      lost claim means this tab no longer owns
      recovery. */
   const current = readImportWindowRecord(window.tab);
+  if (current && current.malformedImportWindow) {
+    return { malformed: true };
+  }
   if (!current) return { ended: true };
   if (current.id !== window.id) {
     return { replaced: true };
@@ -5487,6 +5622,18 @@ function recheckImportRecoveryClaim(window, claimedAt) {
 }
 async function recoverCrashedImportsLocked(
     excludeWindowId, rowsHint) {
+  if (malformedImportWindows().length) {
+    /* Malformed import window v412: recovery
+       stands down unchecked before any restore,
+       window ending, or snapshot cleanup, and
+       the raw record is preserved untouched.
+       Ordinary recovery rows wait too, so a
+       later snapshot restore cannot erase
+       words a restored row no longer holds. */
+    showMalformedImportWindowWarning();
+    return { checked: false, recovered: 0,
+      cleared: 0, malformedImportWindow: true };
+  }
   let checked = true;
   let recovered = 0;
   let cleared = 0;
@@ -5527,6 +5674,10 @@ async function recoverCrashedImportsLocked(
        recovery that finished meanwhile is
        never replayed over a later save. */
     const claim = await claimImportRecovery(gathered);
+    if (claim.malformed) {
+      checked = false;
+      continue;
+    }
     if (claim.ended || claim.ineligible) continue;
     if (!claim.claimedAt) {
       checked = false;
@@ -5554,6 +5705,10 @@ async function recoverCrashedImportsLocked(
       }
       const recheck = recheckImportRecoveryClaim(
         gathered, claim.claimedAt);
+      if (recheck.malformed) {
+        checked = false;
+        continue;
+      }
       if (recheck.ended || recheck.ineligible) {
         continue;
       }
@@ -6073,6 +6228,13 @@ function restoreRecoveryWritesLocked() {
        was persisted, that snapshot is now
        unreachable, so fail closed instead of
        exporting possibly partial data. */
+    if (malformedImportWindows().length) {
+      /* Malformed import window v412: without a
+         recovery store the damaged record still
+         blocks; no dead window is ended past it. */
+      showMalformedImportWindowWarning();
+      return Promise.resolve(false);
+    }
     let checked = true;
     if (typeof recoverCrashedImportsLocked ===
         "function") {
@@ -6122,7 +6284,8 @@ function restoreRecoveryWritesLocked() {
           null, rows);
       }
       if (!crash.checked) {
-        if (malformedRecoveryRows.length &&
+        if ((malformedRecoveryRows.length ||
+            malformedImportWindows().length) &&
             typeof showStorageFailure === "function") {
           if (typeof storageFailureDismissed !==
               "undefined") {
@@ -6468,8 +6631,19 @@ function recoverySnapshotFallback(makeSnapshot,
       (w.endedAt || "") + ":" +
       (w.completedAt || "") + ":" +
       (importWindowReclaimedAt(w) ? "reclaimed" : ""))
+      .concat(malformedImportWindows().map(m =>
+        "malformed:" + m.key + ":" + m.raw))
       .sort().join(",");
   const attempt = async tries => {
+    if (malformedImportWindows().length) {
+      /* Malformed import window v412: Export
+         fails closed at once on this road too,
+         named as damaged, never as a running
+         import to wait out. */
+      showMalformedImportWindowWarning();
+      return { checked: false, snapshot: null,
+        malformedImportWindow: true };
+    }
     /* Import crash recovery v403: on the
        no-lock road a stale protocol running
        window is recovered from its snapshot
@@ -6526,6 +6700,11 @@ function recoverySnapshotFallback(makeSnapshot,
       new Promise(resolve =>
         setTimeout(() => resolve(result), 0))
     ).then(result => {
+      if (malformedImportWindows().length) {
+        showMalformedImportWindowWarning();
+        return { checked: false, snapshot: null,
+          malformedImportWindow: true };
+      }
       const after = recoveryWriteMarker();
       const importMoved =
         importWindowSignature() !== beforeImport;
@@ -6592,7 +6771,9 @@ function recoverySnapshotForExport(makeSnapshot,
          settles, so nothing interleaves. */
       try { if (controller) controller.abort(); }
       catch (e) { /* fail closed below */ }
-      finish({ checked: false, snapshot: null });
+      finish({ checked: false, snapshot: null,
+        malformedImportWindow:
+          malformedImportWindows().length > 0 });
     }, wait);
     withRecoveryLock(async () => {
       const restore = restoreRecoveryWritesLocked();
@@ -6604,14 +6785,26 @@ function recoverySnapshotForExport(makeSnapshot,
           setTimeout(() => res(false), remaining))
       ]);
       let snapshot = null;
-      let ok = !!checked;
+      /* Malformed import window v412: a damaged
+         record standing at the snapshot point,
+         or appearing during it, discards the
+         snapshot whole on the lock road too. */
+      let ok = !!checked &&
+        !malformedImportWindows().length;
       if (ok) {
         try { snapshot = makeSnapshot(); }
         catch (e) { ok = false; snapshot = null; }
       }
+      if (malformedImportWindows().length) {
+        ok = false;
+        snapshot = null;
+        showMalformedImportWindowWarning();
+      }
       clearTimeout(timer);
       finish({ checked: ok,
-        snapshot: ok ? snapshot : null });
+        snapshot: ok ? snapshot : null,
+        malformedImportWindow:
+          malformedImportWindows().length > 0 });
       /* Hold the lock until the pass settles even
          when it timed out, so its deletes cannot
          race the next writer or export. */
@@ -6619,7 +6812,9 @@ function recoverySnapshotForExport(makeSnapshot,
     }, controller ? controller.signal : undefined)
       .catch(() => {
         clearTimeout(timer);
-        finish({ checked: false, snapshot: null });
+        finish({ checked: false, snapshot: null,
+          malformedImportWindow:
+            malformedImportWindows().length > 0 });
       });
   });
 }
@@ -6642,6 +6837,18 @@ function recoverySnapshotForExport(makeSnapshot,
    saves and warns in the newer tab; reload it
    before importing or exporting there. */
 function serializeBackupImport(runImport) {
+  if (malformedImportWindows().length) {
+    /* Malformed import window v412: a later
+       import never starts over a damaged
+       import record, and pruning never touches
+       it or its notices. The record is
+       preserved raw; nothing is touched. */
+    showMalformedImportWindowWarning();
+    const damaged = new Error(
+      "malformed import window record");
+    damaged.malformedImportWindow = true;
+    return Promise.reject(damaged);
+  }
   /* Saves wait for import v397: announce the
      import window before queueing, heartbeat
      while it runs, and stamp its end after the
@@ -6788,6 +6995,12 @@ function serializeBackupImport(runImport) {
        import that runs first. */
     await sleep(75);
     for (;;) {
+      if (malformedImportWindows().length) {
+        const damaged = new Error(
+          "malformed import window record");
+        damaged.malformedImportWindow = true;
+        throw damaged;
+      }
       if (blocking() &&
           typeof recoverCrashedImportsLocked ===
             "function") {
@@ -6817,6 +7030,12 @@ function serializeBackupImport(runImport) {
           throw refused;
         }
         await sleep(25);
+        if (malformedImportWindows().length) {
+          const damaged = new Error(
+            "malformed import window record");
+          damaged.malformedImportWindow = true;
+          throw damaged;
+        }
         if (!others().some(
             w => w.phase !== "claiming")) {
           return;
@@ -6951,6 +7170,12 @@ function serializeBackupImport(runImport) {
           throw unchecked;
         }
       }
+      if (malformedImportWindows().length) {
+        const damaged = new Error(
+          "malformed import window record");
+        damaged.malformedImportWindow = true;
+        throw damaged;
+      }
       if (recoveryLockSupported()) {
         /* Mark running before the snapshot, and
            fail closed if that phase cannot stand:
@@ -7030,6 +7255,7 @@ function serializeBackupImport(runImport) {
       if (snapshotPersisted && snapshotData &&
           !(err && (err.importSnapshotRefused ||
             err.importWindowRefused ||
+            err.malformedImportWindow ||
             err.importCrashRecoveryUnchecked))) {
         if (restoreImportSnapshotData(snapshotData)) {
           await finishImportSnapshot();
@@ -7529,6 +7755,27 @@ function foundationsGrowth(oldV, newV) {
    success. Draft words stay in their box. */
 let storageFailureDismissed = false;
 function storageFailText() {
+  const damagedWindows =
+    typeof malformedImportWindows === "function"
+      ? malformedImportWindows() : [];
+  if (damagedWindows.length) {
+    const n = damagedWindows.length;
+    return "Radar found " + n + " damaged import " +
+      "record" + (n === 1 ? "" : "s") + " it cannot " +
+      "read safely, so an earlier import may not " +
+      "have finished and data may be partly " +
+      "replaced. " + (n === 1 ? "It is" : "They are") +
+      " kept untouched in this browser. Recovery, " +
+      "Export, and a later import are paused, and " +
+      "saves wait, so nothing is restored, " +
+      "exported, or marked backed up past " +
+      (n === 1 ? "it" : "them") + ". Tap Keep raw " +
+      "recovery copy below to save the damaged " +
+      "record exactly as found, for diagnosis. " +
+      "Clearing site data can still erase the " +
+      "original; an exported .json remains the " +
+      "only guaranteed copy.";
+  }
   if (malformedRecoveryRows.length) {
     const n = malformedRecoveryRows.length;
     return "Radar found " + n + " damaged recovery " +
@@ -7644,7 +7891,8 @@ function showStorageFailure(refresh) {
       exp.className = "btn primary storage-failure-export";
       exp.textContent = "Export (.json)";
       exp.addEventListener("click", () => {
-        if (malformedRecoveryRows.length) {
+        if (malformedRecoveryRows.length ||
+            malformedImportWindows().length) {
           downloadTextFile(
             "radar-for-truth-recovery-raw-" +
               todayStr() + ".json",
@@ -7674,7 +7922,8 @@ function showStorageFailure(refresh) {
     const expEl = box.querySelector(".storage-failure-export");
     if (expEl) {
       expEl.classList.remove("hidden");
-      expEl.textContent = malformedRecoveryRows.length
+      expEl.textContent = malformedRecoveryRows.length ||
+          malformedImportWindows().length
         ? "Keep raw recovery copy" : "Export (.json)";
     }
     if (!storageFailureDismissed) {
@@ -34783,6 +35032,19 @@ function setupBackup() {
           "for diagnosis. Nothing was marked backed up.");
         return result;
       }
+      if (result.malformedImportWindow ||
+          malformedImportWindows().length) {
+        say("Export not made \u2014 Radar found a " +
+          "damaged import record it cannot read, " +
+          "so an earlier import may not have " +
+          "finished and a backup now could catch " +
+          "your data half-replaced. The damaged " +
+          "record is kept untouched; keep the raw " +
+          "recovery copy from the warning for " +
+          "diagnosis. Nothing was exported or " +
+          "marked backed up.");
+        return result;
+      }
       if (result.importRunning) {
         say("Export not made \u2014 a backup import " +
           "is still running in another tab, so a " +
@@ -35094,6 +35356,22 @@ function setupBackup() {
       }
     }).catch(err => {
       if (pendingImport === token) {
+        if (err && err.malformedImportWindow) {
+          /* Malformed import window v412: the
+             damaged record stands preserved, and
+             this import stopped before touching
+             anything. The backup stays chosen. */
+          say("Restore could not start \u2014 Radar " +
+            "found a damaged import record it " +
+            "cannot read, so an earlier import " +
+            "may not have finished. This import " +
+            "stopped before touching anything, " +
+            "and the damaged record is kept " +
+            "untouched. Keep the raw recovery " +
+            "copy from the warning for diagnosis, " +
+            "then reload Radar.");
+          return;
+        }
         if (err && err.importWindowRefused) {
           /* Import window record v400: storage
              refused the record that tells other
@@ -35277,7 +35555,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v411";
+const OFFLINE_CACHE = "radar-reference-completion-v412";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

@@ -8620,6 +8620,105 @@ via OpenBible.info are CC BY 4.0. Full list in
     Download All unchanged, 217 files, about
     92 MB. Cache v411.
 
+225ft. Malformed import window v412
+    - readImportWindows
+      silently skipped a
+      window record it
+      could not parse or
+      validate. If that
+      record belonged to
+      an active or
+      interrupted import,
+      recovery and Export
+      could proceed
+      without seeing the
+      window and treat
+      partially replaced
+      data as complete
+      (Copilot audit).
+    - A malformed or
+      invalid import-window
+      record is now
+      preserved raw and
+      untouched — never
+      overwritten, deleted,
+      or repaired — and
+      blocks recovery,
+      Export on both the
+      lock and announcement
+      snapshot roads, and
+      a later import, each
+      with a plain
+      diagnostic naming
+      the damaged import
+      record and that
+      nothing was restored,
+      exported, or marked
+      backed up.
+    - Valid recovery rows
+      do not restore while
+      it stands: a later
+      pre-import snapshot
+      restore could erase
+      words a restored row
+      no longer holds.
+      Ordinary saves defer
+      as they do inside a
+      running import,
+      pending and in
+      recovery, and land
+      once the record is
+      dealt with.
+    - The raw recovery
+      copy and the
+      paused-recovery copy
+      both carry the
+      damaged record
+      exactly as found,
+      key and stored text,
+      so the preservation
+      road never has to
+      guess what stood.
+    - Honest limits: a
+      malformed window can
+      keep recovery and
+      Export paused until
+      the record is dealt
+      with, and a tab older
+      than v412 still skips
+      such a record, so
+      reload older tabs.
+      Clearing site data
+      can erase recovery;
+      exported .json
+      remains the only
+      guaranteed copy.
+    - Test cases:
+      malformed window
+      beside partial import
+      data and its snapshot
+      — recovery unchecked,
+      Export fails closed
+      both roads, later
+      import refused, save
+      defers and lands
+      after removal, raw
+      preserved byte-for-
+      byte in storage and
+      the paused copy,
+      data and rows
+      untouched — plus
+      no-record and
+      removed-record
+      controls and an
+      invalid-record case,
+      in
+      scripts/test-recovery-conflict.mjs
+      (443 cases).
+    BSB untouched.
+    Download All unchanged, 217 files, about
+    92 MB. Cache v412.
+
 ## Design hierarchy (for builders)
 
 Moved out of the reader Guide in v377; readers
