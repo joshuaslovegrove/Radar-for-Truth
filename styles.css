@@ -7208,9 +7208,18 @@ select:focus-visible,textarea:focus-visible,
   }
 }
 
-/* One Listen v380 (Joshua, Dec 26 2026, 9:09 PM):
-   Prev · Next row carries no Listen; the
-   chapter-title Listen is the filled primary.
-   The finished/note bar rests in print. */
-.chapter-listen-btn.primary{min-height:var(--target-primary)}
+/* Quiet Listen v381 (Meta audit, Joshua Dec 26
+   2026, 9:16 PM): no filled gold control on
+   Read at rest. The chapter-title Listen is a
+   quiet outline, same weight as Prev and Next;
+   gold fill stands only while audio is playing
+   (aria-pressed="true"), naming a live state.
+   Paused, done, and idle rest quiet. The
+   finished/note bar rests in print. */
+.chapter-listen-btn.secondary-action{
+  min-height:var(--target-secondary)}
+.chapter-listen-btn[aria-pressed="true"]{
+  background:var(--accent); color:var(--accent-text);
+  border-color:var(--accent); font-weight:bold;
+  text-decoration:underline; text-underline-offset:4px}
 @media print{.listen-bar{display:none !important}}

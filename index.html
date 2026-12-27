@@ -173,7 +173,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         <button id="settingsListenSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Listen</strong><span id="settingsListenStatus">Normal speed</span></button>
         <button id="settingsBackupSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Backup</strong><span id="settingsBackupStatus">Never backed up</span></button>
         <button id="settingsOfflineSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Offline</strong><span id="settingsOfflineStatus">Offline: checking…</span></button>
-        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v380 · licenses</span></button>
+        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v381 · licenses</span></button>
         <button id="howtoBtn" class="settings-seed-pill settings-guide-seed" type="button"
           data-guide-context="settings" aria-haspopup="dialog"
           aria-expanded="false" aria-controls="seedPopup"
@@ -306,7 +306,7 @@ What happened, or what I wish for:</textarea>
       </div>
       <div id="settingsSourcesBody" class="settings-popup-body hidden">
         <p class="study-popup-intro">Where every word and source comes from.</p>
-        <p class="aa-version">Radar for Truth — v380</p>
+        <p class="aa-version">Radar for Truth — v381</p>
         <div class="study-popup-choices">
           <button id="bsbCountsChoice" class="study-popup-choice"
             type="button" aria-haspopup="dialog"
@@ -723,8 +723,9 @@ What happened, or what I wish for:</textarea>
            9:09 PM screenshot: "Remove Listen in
            between Prev and next"): this row is
            Prev · Next only. The one Listen pill
-           stands beside the chapter title below,
-           filled as the screen primary. The
+           stands beside the chapter title below.
+           Quiet Listen v381: outline at rest,
+           gold only while audio is playing. The
            finished/note bar stands under the
            heading, never in this row. Print
            chapter (Easy only) stands after Next. -->
@@ -793,7 +794,7 @@ What happened, or what I wish for:</textarea>
 
     <div class="chapter-heading-row">
       <h2 id="chapterHeading" class="chapter-heading"></h2>
-      <button id="chapterListenBtn" class="btn primary chapter-listen-btn hidden" type="button"
+      <button id="chapterListenBtn" class="btn secondary-action chapter-listen-btn hidden" type="button"
         aria-label="Listen to this chapter read aloud" aria-pressed="false">▶ Listen</button>
     </div>
     <!-- Finished/note bar v380: stands under the

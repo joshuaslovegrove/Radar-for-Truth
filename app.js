@@ -1,4 +1,5 @@
-/* One Listen v380 (Joshua Dec 26 2026 9:09 PM screenshot): Listen removed from between Prev and Next — the chapter row is Prev · Next only, and the one Listen pill stands beside the chapter title, filled as the Read primary. The finished/note bar stands under the heading only when listening finished or a note needs saying; idle and playing it rests. BSB untouched. Cache v380. */
+/* Quiet Listen v381 (Meta audit, Joshua Dec 26 2026 9:16 PM): the chapter-title Listen stands quiet outline at rest, same weight as Prev and Next — reading is the primary, listening is another way to do the same thing. Gold fill appears only while audio is actually playing (aria-pressed true), naming a live state; paused, done, and idle rest quiet. Label and position unchanged; finished/note bar unchanged. BSB untouched. Cache v381. */
+/* One Listen v380 (Joshua Dec 26 2026 9:09 PM screenshot): Listen removed from between Prev and Next — the chapter row is Prev · Next only, and the one Listen pill stands beside the chapter title, beside the title (quiet at rest since v381). The finished/note bar stands under the heading only when listening finished or a note needs saying; idle and playing it rests. BSB untouched. Cache v380. */
 /* Meta shell v379 (Joshua Dec 26, 2026 9:05 PM): the static shell matches Read — title, one legend line (tap any word, traced shows root, untraced says so plainly), nothing else to dismiss; no About block in index.html, meta, or manifest. Full explanations live only in Guide. BSB untouched. Cache v379. */
 /* Meta next cut v378 (Joshua Dec 26, 2026 8:57 PM): About this view cut from Search, Study, and Journal too — no About pill on any tab surface. Search box, Quiet Read, and note/Save stand first; moved explanations live in Guide beside Opening a word. Read legend dismissal state untouched. BSB untouched. Cache v378. */
 /* Meta audit v377 (Joshua Dec 26, 2026 8:53 PM): About this view cut from Read entirely — Scripture first, one dismissible legend line (marks on or off) teaches tap-any-word, explanation lives in Guide. Builder hierarchy lines (size/contrast/spacing stack, diagnostic) leave the reader Guide for the README. Plain sense label names Radar's plain words beside the meaning. First-timer coach names the worry teaching (Matthew 6:25-32) behind 6:33 and offers Read the chapter. Journal exports read Keep a copy. Claims checked: tap-any-word, offline-after-download, tier sizes, and no-tracking parenthesis already qualified in meta/README/manifest. BSB untouched. Cache v377. */
@@ -31180,7 +31181,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v380";
+const OFFLINE_CACHE = "radar-reference-completion-v381";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

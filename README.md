@@ -7082,6 +7082,24 @@ via OpenBible.info are CC BY 4.0. Full list in
     Download All unchanged, 217 files, about
     92 MB. Cache v380.
 
+225eo. Quiet Listen v381
+    - Chapter-title Listen
+      quiet outline at rest,
+      same weight as Prev
+      and Next; reading is
+      the primary.
+    - Gold fill only while
+      audio is playing,
+      naming a live state;
+      paused, done, idle
+      rest quiet.
+    - Label and position
+      unchanged; finished/
+      note bar unchanged.
+    BSB untouched.
+    Download All unchanged, 217 files, about
+    92 MB. Cache v381.
+
 ## Design hierarchy (for builders)
 
 Moved out of the reader Guide in v377; readers

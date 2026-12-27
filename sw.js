@@ -1,3 +1,4 @@
+/* v381 Quiet Listen: title Listen quiet outline at rest, gold only while playing. */
 /* v380 One Listen: no Listen between Prev and Next; title Listen is the filled primary, finished/note bar under heading only. */
 /* v379 Meta shell: no About block in static shell, meta, or manifest; one legend line. */
 /* v377 Meta audit: Read About cut, legend dismissible, Guide builder lines to README. */
@@ -806,7 +807,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v380";
+const CACHE = "radar-reference-completion-v381";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
