@@ -10079,6 +10079,24 @@ via OpenBible.info are CC BY 4.0. Full list in
     stands. One nested level max; Close
     returns exact. Cache v447.
 
+225hd. Guided section pills v448
+    (Joshua Dec 27 2026, 5:07 PM screenshot,
+    Guided learn the tools popup): the
+    thirteen points no longer stand in one
+    long popup list. Six section pills stand
+    instead — Start here, Compare tiers,
+    Teacher's map word books, verse helpers,
+    original and tiers, Reference — each
+    opening its own points in a nested
+    popup, one choice at a time. Close
+    returns to the sections exact. Points
+    unchanged, only sectioned. The new-here
+    tutorial card also moves above the Plain
+    sense box (Joshua 5:10 PM), so a new
+    reader meets the teacher first; Skip and
+    place-kept behavior unchanged. Cache
+    v448.
+
 ## Design hierarchy (for builders)
 
 Moved out of the reader Guide in v377; readers

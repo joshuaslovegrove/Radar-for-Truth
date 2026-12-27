@@ -7405,6 +7405,14 @@ html[data-reader-mode="on"] #verses .word{border-bottom:none !important;text-dec
 .teacher-card{margin:14px auto 4px; width:min(420px,100%); padding:14px 16px; border:1px solid var(--border,#555); border-radius:16px}
 .teacher-head{font-weight:800; margin:0 0 8px}
 .teacher-points{margin:0 0 12px; padding-left:20px; line-height:1.55}
+/* Guided section pills v448: section pills stand
+   full-width in the learn-the-tools popup, one
+   section opens at a time. */
+.teacher-sections{display:flex;flex-direction:column;gap:4px}
+.teacher-sections-intro{margin:0 0 8px}
+.teacher-section-pill{display:block;margin:0}
+.teacher-section-pill .learn-more-pill{width:100%;min-height:52px;text-align:left}
+html[data-easy="on"] .teacher-section-pill .learn-more-pill{min-height:64px}
 .teacher-expand-btn{display:flex; align-items:center; justify-content:center; width:100%; min-height:52px; border-radius:999px; font-weight:700}
 html[data-easy="on"] .teacher-expand-btn{min-height:64px}
 .dive-mode-row .aa-third{padding-left:2px; padding-right:2px; font-size:.88em}
@@ -7421,7 +7429,7 @@ html[data-easy="on"] .teacher-expand-btn{min-height:64px}
   .level-choice-row .dive-mode-row{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 
-.guided-tutorial{margin:10px 0;padding:12px;border:1px solid var(--border,#555);border-radius:14px}
+.guided-tutorial{width:min(420px,100%);margin:10px auto;padding:12px;border:1px solid var(--border,#555);border-radius:14px}
 .guided-tutorial-title{font-weight:700;margin:0 0 6px}
 .guided-tutorial-head{font-weight:700;margin:0 0 4px}
 .guided-tutorial-body{margin:0 0 10px}

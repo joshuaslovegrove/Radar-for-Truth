@@ -1,3 +1,16 @@
+/* Guided section pills v448 (Joshua Dec 27
+   2026, 5:07 PM screenshot, Guided learn
+   the tools popup): the thirteen standing
+   points no longer list in one long popup —
+   six section pills stand instead (Start
+   here, Compare tiers, word books, verse
+   helpers, original and tiers, Reference),
+   each opening its own points in a nested
+   popup, one choice at a time. Close
+   returns to the sections exact. The
+   new-here tutorial also moves above the
+   Plain sense box (Joshua 5:10 PM), Skip
+   and place-kept unchanged. Cache v448. */
 /* Teacher pill + popup v447 (Joshua Dec 27
    2026, 4:50 PM screenshot, Guided Root):
    the Teacher points no longer stand inline
@@ -3938,7 +3951,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 447;
+const RADAR_BUILD = 448;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -25245,25 +25258,46 @@ function applyQuietPanel(node) {
     card.setAttribute("role", "note");
     card.setAttribute("aria-label",
       "Guided teacher — how to use the resources");
-    const list = document.createElement("ul");
-    list.className = "teacher-points";
-    ["Plain sense first — Radar's plain words, not Scripture.",
-     "Root — the original Hebrew or Greek word.",
-     "Branch — related verses, where the word travels.",
-     "Fruit — save a note to your Journal.",
-     "Compare tiers (tap a verse number) — BSB beside Literal, differences marked.",
-     "Teacher's map — every Reference resource, and what it is for:",
-     "Dictionaries (Easton, Smith) — who, where, and what things were. Wait in Expand.",
-     "Deep lexicons (Gesenius, Thayer, BDB) — the oldest word books. Wait in Expand, plain first.",
-     "Treasury — verses that speak to this verse. Waits in Expand.",
-     "Commentary (Jamieson-Fausset-Brown, Matthew Henry) — teachers from long ago on this verse. Waits in Expand.",
-     "Original order — the Hebrew or Greek words in their own order, grammar named. Waits in Expand.",
-     "Majority and Annotated tiers — other manuscript roads and emphasis marks. Wait in Expand.",
-     "Reference holds all of it raw and complete, whenever you are ready."
-    ].forEach(t => {
-      const li = document.createElement("li");
-      li.textContent = t;
-      list.appendChild(li);
+    /* Guided section pills v448 (Joshua Dec 27
+       2026, 5:07 PM): the learn-the-tools popup
+       carries section pills, not one long list
+       — one section opens at a time in a nested
+       popup, Close returns to the sections. */
+    const sections = document.createElement("div");
+    sections.className = "teacher-sections";
+    const intro = document.createElement("p");
+    intro.className = "note teacher-sections-intro";
+    intro.textContent = "One section at a time. Tap a pill; Close brings you back here.";
+    sections.appendChild(intro);
+    [["Start here — the first roads", [
+       "Plain sense first — Radar's plain words, not Scripture.",
+       "Root — the original Hebrew or Greek word.",
+       "Branch — related verses, where the word travels.",
+       "Fruit — save a note to your Journal."]],
+     ["Compare tiers", [
+       "Compare tiers (tap a verse number) — BSB beside Literal, differences marked."]],
+     ["Teacher's map — word books", [
+       "Teacher's map — every Reference resource, and what it is for:",
+       "Dictionaries (Easton, Smith) — who, where, and what things were. Wait in Expand.",
+       "Deep lexicons (Gesenius, Thayer, BDB) — the oldest word books. Wait in Expand, plain first."]],
+     ["Teacher's map — verse helpers", [
+       "Treasury — verses that speak to this verse. Waits in Expand.",
+       "Commentary (Jamieson-Fausset-Brown, Matthew Henry) — teachers from long ago on this verse. Waits in Expand."]],
+     ["Teacher's map — original and tiers", [
+       "Original order — the Hebrew or Greek words in their own order, grammar named. Waits in Expand.",
+       "Majority and Annotated tiers — other manuscript roads and emphasis marks. Wait in Expand."]],
+     ["Reference — the complete deep dive", [
+       "Reference holds all of it raw and complete, whenever you are ready."]]
+    ].forEach(([label, points]) => {
+      const list = document.createElement("ul");
+      list.className = "teacher-points";
+      points.forEach(t => {
+        const li = document.createElement("li");
+        li.textContent = t;
+        list.appendChild(li);
+      });
+      sections.appendChild(pointsPill(label, list,
+        "teacher-section-pill"));
     });
     const door = document.createElement("button");
     door.type = "button";
@@ -25340,12 +25374,19 @@ function applyQuietPanel(node) {
     };
     paintTut();
     /* Teacher pill v447: roads + map rest behind
-       one pill popup; tutorial flow and Expand
-       door stand. */
-    card.append(tutBox,
-      pointsPill("Guided — learn the tools", list,
+       one pill popup; Expand door stands.
+       New-here above Plain sense v448 (Joshua
+       Dec 27 2026, 5:10 PM): the tutorial card
+       stands above the Plain sense box, so a
+       new reader meets the teacher first;
+       Skip and place-kept behavior unchanged. */
+    card.append(
+      pointsPill("Guided — learn the tools", sections,
         "teacher-pill"), door);
     more.after(card);
+    if (glance && glance.parentNode)
+      glance.parentNode.insertBefore(tutBox, glance);
+    else card.prepend(tutBox);
   }
 }
 function renderPanel() {
@@ -38772,7 +38813,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v447";
+const OFFLINE_CACHE = "radar-reference-completion-v448";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
