@@ -6834,3 +6834,72 @@ html.kb-open:not([data-easy="on"]).listen-mini-on .return-bar{
   .verses{margin-inline:0}
   .search-hero,#searchResults{text-align:left}
 }
+
+/* Proximity & grouping v370 (Joshua, Dec 26 2026,
+   8:16 PM): close together reads as related.
+   Related controls group tightly (8px); unrelated
+   sections separate with clear breathing room
+   (24-32px section breaks). Cards, subtle 1px
+   dividers, and background shifts reinforce groups
+   without heavy borders. On small screens clear
+   section breaks beat many nested groups: a card
+   inside a card drops its fill for a quiet outline,
+   so groups never stack into dense blocks. Easy
+   reading steps one rung up; print keeps its own
+   layout. */
+:root{
+  --group-tight:var(--space-2);
+  --group-section:var(--space-5);
+  --group-break:var(--space-6);
+}
+/* Related controls: one tight group. */
+.chapter-nav,.search-row,.journal-filter-row,
+.journal-add-row,.panel-actions,.settings-core,
+.settings-summary-rows,.seed-pill-row,.drawer-row,
+.study-dashboard,.topics-grid,.compact-grid,
+.guide-chunks{gap:var(--group-tight)}
+/* Section heads sit close to their own group,
+   far from the group above. */
+.view h2,.view h3,.card h3,.guide-chunk h4{
+  margin-bottom:var(--group-tight);
+}
+.view > h2:not(:first-child),
+.view > h3:not(:first-child),
+.study-section + .study-section{
+  margin-top:var(--group-break);
+}
+.faq-group{margin:var(--space-4) 0}
+.guide-chunks{margin:var(--space-3) 0 var(--group-section)}
+/* Subtle dividers separate list groups. */
+.journal-entry,.search-result{
+  border-top:1px solid var(--border);
+  padding:var(--space-4) var(--space-1);
+}
+.topic-verse{
+  border-top:1px solid var(--border);
+  padding:var(--group-section) var(--space-1);
+}
+.journal-entry:first-child,.search-result:first-child,
+.topic-verse:first-child{border-top:none}
+/* Nested groups lighten: outline, not another fill. */
+.card .card,.seed-popup-card .card,
+.study-body .card .card{
+  background:transparent;
+  border:1px solid var(--border);
+  padding:var(--space-3);
+  margin-bottom:var(--space-3);
+}
+/* Easy reading: one rung up the same grouping. */
+html[data-easy="on"] .chapter-nav,
+html[data-easy="on"] .settings-core,
+html[data-easy="on"] .study-dashboard,
+html[data-easy="on"] .guide-chunks{gap:var(--space-3)}
+html[data-easy="on"] .study-section + .study-section{
+  margin-top:var(--space-7);
+}
+@media print{
+  .journal-entry,.search-result,.topic-verse{
+    border-top:1px solid #999; padding:8pt 0;
+  }
+  .card .card{border:1px solid #999; padding:8pt}
+}

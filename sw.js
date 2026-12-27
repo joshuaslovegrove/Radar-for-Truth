@@ -1,3 +1,4 @@
+/* v370 proximity & grouping: tight related groups, clear section breaks, nested cards lighten. */
 /* v369 position & alignment: top/center place, thumb-zone actions, one left column, one dock lane. */
 /* v367 typography weight: bold primary, medium controls/labels, regular supporting; caps short labels only; measure capped 72ch. */
 /* v366 color & contrast: gold sparingly, neutral secondary, WCAG AA pairs. */
@@ -797,7 +798,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v369";
+const CACHE = "radar-reference-completion-v370";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest

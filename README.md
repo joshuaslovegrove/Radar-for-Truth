@@ -6741,3 +6741,42 @@ via OpenBible.info are CC BY 4.0. Full list in
     BSB untouched.
     Download All unchanged, 217 files, about
     92 MB. Cache v369.
+
+225ed. Proximity & grouping v370
+    (Dec 26, 2026; Joshua 8:16 PM).
+    Points:
+    - Close together reads as
+      related: related controls
+      group tightly at 8px —
+      chapter nav, search and
+      journal rows, panel
+      actions, Settings groups,
+      seed rows, Study/Topics/
+      Guide grids.
+    - Unrelated sections
+      separate with clear
+      breathing room: 24-32px
+      section breaks, section
+      heads close to their own
+      group.
+    - Cards, subtle 1px
+      dividers, and background
+      shifts reinforce groups
+      without heavy borders;
+      list dividers step down
+      from 2px to 1px.
+    - Clear section breaks over
+      nested groups: a card
+      inside a card drops its
+      fill for a quiet outline,
+      so small screens never
+      stack dense blocks.
+    - Easy reading steps one
+      rung up the same
+      grouping; print keeps
+      its own layout.
+    - Guide Pills and Points
+      names the rule.
+    BSB untouched.
+    Download All unchanged, 217 files, about
+    92 MB. Cache v370.
