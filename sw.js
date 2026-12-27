@@ -1,3 +1,4 @@
+/* v429 Berean tiers (all four tiers in Compare tiers verse pill; Literal + Annotated whole early-draft public-domain shards lazy-loaded, labeled, never blended; Interlinear named; Download All 349 files, about 102 MB; build announcement 429). */
 /* v428 Gemini styles audit fixes (Fruit draft auto-expands Guided quiet panel once; range selection bar + underline; storage/range lift above Trail + Listen + return stack; Sources/Search narrow-phone clip guards; note dot target without line stretch; build announcement 428). */
 /* v427 Gemini verify audit fixes (verify.mjs false-pass guards sliced per function; verify executes test suite and audit; offline parser, absence scan, root-joined reads; reader code unchanged; build announcement 427). */
 /* v426 Gemini chunk-2 audit fixes (Kid family-trail name stays open with focus across re-renders; Gesenius citations bounded by real verse counts; compound morphology tags defensively dig by lexical number, current shards carry none; bridge confirmations keyed by stable row identity; curly preview highlights; morphology resize listener and observer cleanup; build announcement 426). */
@@ -835,7 +836,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v428";
+const CACHE = "radar-reference-completion-v429";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
@@ -881,7 +882,7 @@ self.addEventListener("activate", e => {
          claim() already fired. */
       try {
         client.postMessage({ type: "radar-build-active",
-          build: 428 });
+          build: 429 });
       } catch (e) { /* tab already gone */ }
     })).catch(() => {}));
 });
