@@ -47,7 +47,10 @@
    chunk-3 merge/unique-id/highlight
    cases, Dec 27 2:14 AM; v425 Gemini
    chunk-1 trail/listen/sleep cases,
-   Dec 27 2:21 AM).
+   Dec 27 2:21 AM; v426 Gemini
+   chunk-2 citation/morphology/bridge/
+   preview/ribbon-cleanup cases,
+   Dec 27 2:22 AM).
    Extracts compareWriteStamps and recoveryDecision
    from app.js itself, then simulates two tabs
    sharing one localStorage, one write-stamp map,
@@ -5592,6 +5595,160 @@ expect("newer presence save stands",
     sleepListen.note, "");
   expect("sleep re-arm paints cleared note",
     sleepPainted, 1);
+}
+
+
+/* v426 Gemini chunk-2 cases: Gesenius
+   citations bounded by real verse counts,
+   compound morphology tags dig by lexical
+   number (defensive; current shards carry
+   none), bridge confirmations keyed by
+   stable row identity, curly preview
+   highlights, and morphology ribbon
+   resize cleanup. */
+{
+  const { geseniusCitationInRange,
+    morphDiggableNumber,
+    morphTokenMatchesNumbers,
+    bridgeStateKey, markFormInPreview } =
+    new Function(
+      "BOOKMETA", "verseCount", "base",
+      extract("parseStrongsNumbers") + "\n" +
+      extract("geseniusCitationInRange") + "\n" +
+      extract("morphDiggableNumber") + "\n" +
+      extract("morphTokenMatchesNumbers") + "\n" +
+      extract("bridgeStateKey") + "\n" +
+      extract("markFormInPreview") +
+      "\nreturn { geseniusCitationInRange," +
+      " morphDiggableNumber," +
+      " morphTokenMatchesNumbers," +
+      " bridgeStateKey, markFormInPreview };")(
+      [{ name: "Genesis", chapters: 50 },
+       { name: "Exodus", chapters: 40 }],
+      (bi, ch) => bi === 1 && ch === 1 ? 22 : 0,
+      t => t.toLowerCase()
+        .replace(/['\u2019]s$/, "")
+        .replace(/['\u2019]$/, ""));
+  expect("gesenius citation at chapter end stands",
+    geseniusCitationInRange(1, 1, 22), true);
+  expect("gesenius citation past chapter end refused",
+    geseniusCitationInRange(1, 1, 25), false);
+  expect("gesenius citation past book refused",
+    geseniusCitationInRange(1, 41, 1), false);
+  expect("compound morph tag digs lexical number",
+    morphDiggableNumber("H9003/H7225"), "H7225");
+  expect("prefix-only morph tag shows parsing",
+    morphDiggableNumber("H9003"), "");
+  expect("plain morph tag digs itself",
+    morphDiggableNumber("H7225"), "H7225");
+  expect("compound morph token matches root",
+    morphTokenMatchesNumbers("H9003/H7225",
+      ["H7225"]), true);
+  expect("prefix morph token never matches prefix",
+    morphTokenMatchesNumbers("H9003",
+      ["H9003"]), false);
+  const flashed = {
+    dataset: { bridgeKey: "Save to Journal",
+      saveRestoreLabel: "Save to Journal" },
+    textContent: "Saved \u2713",
+    getAttribute: () => "Save this word"
+  };
+  const fresh = {
+    dataset: { bridgeKey: "Save to Journal" },
+    textContent: "Save to Journal",
+    getAttribute: () => "Save this word"
+  };
+  const other = {
+    dataset: { bridgeKey: "Save to Journal" },
+    textContent: "Save to Journal",
+    getAttribute: () => "Save another word"
+  };
+  expect("bridge key survives Saved flash",
+    bridgeStateKey(flashed), bridgeStateKey(fresh));
+  expect("bridge key separates same-label rows",
+    bridgeStateKey(fresh) === bridgeStateKey(other),
+    false);
+  const marks = [];
+  globalThis.document = {
+    createTextNode: t => ({ text: t }),
+    createElement: () => ({ set textContent(v) {
+      marks.push(v); } })
+  };
+  markFormInPreview({ appendChild() {} },
+    "the Lord\u2019s mercy endures", ["Lord's"]);
+  expect("curly apostrophe preview highlights",
+    marks[0], "Lord\u2019s");
+  delete globalThis.document;
+
+  let resizeAdded = 0, resizeRemoved = 0;
+  let resizeHandler = null;
+  let observed = 0, disconnected = 0;
+  class FakeResizeObserver {
+    observe() { observed++; }
+    disconnect() { disconnected++; }
+  }
+  const fakeWindow = {
+    addEventListener(type, fn) {
+      if (type === "resize") {
+        resizeAdded++; resizeHandler = fn;
+      }
+    },
+    removeEventListener(type, fn) {
+      if (type === "resize" && fn === resizeHandler)
+        resizeRemoved++;
+    }
+  };
+  const { wireMorphRibbon, cleanupMorphRibbon,
+    cleanupMorphRibbonsIn } = new Function(
+    "window", "ResizeObserver",
+    "requestAnimationFrame", "reducedMotion",
+    "const morphRibbonCleanups = new WeakMap();\n" +
+    extract("cleanupMorphRibbon") + "\n" +
+    extract("cleanupMorphRibbonsIn") + "\n" +
+    extract("wireMorphRibbon") +
+    "\nreturn { wireMorphRibbon," +
+    " cleanupMorphRibbon," +
+    " cleanupMorphRibbonsIn };")(
+    fakeWindow, FakeResizeObserver,
+    fn => fn(), () => false);
+  const fakeEl = () => ({
+    children: [{}, {}],
+    scrollWidth: 500, clientWidth: 200,
+    scrollLeft: 0, isConnected: true,
+    disabled: false, textContent: "",
+    listeners: {},
+    classList: { add() {}, remove() {} },
+    setAttribute() {},
+    addEventListener(type, fn) {
+      this.listeners[type] = fn;
+    },
+    scrollBy() {}, focus() {},
+    scrollIntoView() {}
+  });
+  const ribbon = fakeEl();
+  wireMorphRibbon(ribbon, fakeEl(), fakeEl(),
+    fakeEl(), false);
+  expect("morph ribbon adds one resize listener",
+    resizeAdded, 1);
+  expect("morph ribbon observes resize",
+    observed, 1);
+  ribbon.isConnected = false;
+  resizeHandler();
+  expect("discarded morph ribbon removes resize listener",
+    resizeRemoved, 1);
+  expect("discarded morph ribbon disconnects observer",
+    disconnected, 1);
+  cleanupMorphRibbon(ribbon);
+  expect("morph ribbon cleanup is idempotent",
+    resizeRemoved, 1);
+  const ribbon2 = fakeEl();
+  wireMorphRibbon(ribbon2, fakeEl(), fakeEl(),
+    fakeEl(), false);
+  cleanupMorphRibbonsIn({
+    querySelectorAll: () => [ribbon2]
+  });
+  expect("morph ribbon cleanup by root disconnects",
+    disconnected, 2);
 }
 
 console.log(failures

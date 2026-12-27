@@ -9576,6 +9576,52 @@ via OpenBible.info are CC BY 4.0. Full list in
     unchanged, 217 files,
     about 92 MB. Cache v425.
 
+225gh. Gemini chunk-2 audit
+    fixes v426 (Joshua Dec 27,
+    2026 2:22 AM): five
+    findings verified in
+    source. The compound
+    morphology-tag example
+    was not present in the
+    current shards: bereshit
+    stands as plain H7225
+    and no compound Strong's
+    tags stand in the
+    morphology data, so
+    compound handling is
+    defensive future-data
+    support, not a live-data
+    claim. The Kid family-
+    trail name box keeps its
+    open state, focus, and
+    cursor across background
+    panel re-renders and
+    resets only on a fresh
+    dive. Gesenius citation
+    pills are bounded by
+    each chapter's real
+    verse count. Bridge
+    confirmations are keyed
+    by stable row identity,
+    so a Saved flash cannot
+    hide its status from a
+    re-render. Verse previews
+    mark curly-apostrophe
+    forms. Morphology
+    ribbons remove their
+    window resize listener
+    and disconnect their
+    ResizeObserver when
+    discarded. Citation,
+    morphology, bridge,
+    preview, and ribbon-
+    cleanup cases in
+    scripts/test-recovery-conflict.mjs
+    (790 cases). BSB
+    untouched. Download All
+    unchanged, 217 files,
+    about 92 MB. Cache v426.
+
 ## Design hierarchy (for builders)
 
 Moved out of the reader Guide in v377; readers

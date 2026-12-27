@@ -1,3 +1,26 @@
+/* Gemini chunk-2 audit fixes v426 (Joshua
+   Dec 27 2026 2:22 AM): five findings
+   verified in source. The compound
+   morphology-tag example was not present
+   in the current shards — bereshit stands
+   as plain H7225 and no compound Strong's
+   tags stand in the morphology data — so
+   compound handling below is defensive
+   future-data support, not a live-data
+   claim. The Kid family-trail name box
+   keeps its open state, focus, and cursor
+   across background panel re-renders and
+   resets only on a fresh dive. Gesenius
+   citation pills are bounded by each
+   chapter's real verse count. Bridge
+   confirmations are keyed by stable row
+   identity, so a Saved flash cannot hide
+   its status from a re-render. Verse
+   previews mark curly-apostrophe forms.
+   Morphology ribbons remove their window
+   resize listener and disconnect their
+   ResizeObserver when discarded. BSB
+   untouched. Cache v426. */
 /* Gemini chunk-1 audit fixes v425 (Joshua
    Dec 27 2026 2:21 AM): all five findings
    verified in source. Saving a study trail
@@ -3657,7 +3680,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 425;
+const RADAR_BUILD = 426;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -21255,6 +21278,18 @@ function flashSaveConfirmation(btn, restoreLabel) {
   }, 2200);
   saveConfirmationTimers.set(btn, timer);
 }
+/* Gemini chunk-2 v426: bridge confirmations
+   keep a stable identity across re-renders.
+   The button label itself may temporarily
+   read Saved check, so capture and restore
+   key by the row label and aria label, never
+   by the flashing text. */
+function bridgeStateKey(btn) {
+  const label = btn.dataset.bridgeKey ||
+    btn.dataset.saveRestoreLabel || btn.textContent;
+  return label + "\u0000" +
+    (btn.getAttribute("aria-label") || "");
+}
 /* One quiet bridge row: button + plain-words confirmation.
    action() appends; the reader never moves. */
 function bridgeRow(label, aria, confirm, confirmAgain, action) {
@@ -21263,6 +21298,7 @@ function bridgeRow(label, aria, confirm, confirmAgain, action) {
   const btn = document.createElement("button");
   btn.type = "button";
   btn.className = "btn bridge-btn";
+  btn.dataset.bridgeKey = label;
   btn.textContent = label;
   btn.setAttribute("aria-label", aria);
   const status = document.createElement("p");
@@ -22890,7 +22926,10 @@ function showPanel() {
     clearTimeout(panelReturnTimer); panelReturnTimer = null;
   }
   const panelWasHidden = els.panel.classList.contains("hidden");
-  if (panelWasHidden) panelMoreOpen = false; /* v353 */
+  if (panelWasHidden) {
+    panelMoreOpen = false; /* v353 */
+    familyTrailOpen = false; /* v426 fresh dive */
+  }
   els.panel.classList.remove("hidden", "panel-deep");
   els.panelBackdrop.classList.remove("hidden");
   document.body.classList.add("sheet-open");
@@ -23573,6 +23612,12 @@ function buildJumpBar(node) {
    one sitting; showPanel resets it on a fresh
    dive. Reference/Kid/walks never quiet. */
 let panelMoreOpen = false;
+/* Gemini chunk-2 v426: the Kid family-trail
+   name box keeps its open state across
+   background panel re-renders (word index
+   landing late); showPanel resets it only
+   when a fresh dive opens. */
+let familyTrailOpen = false;
 function applyQuietPanel(node) {
   const quiet = diveMode === "light" && !walk;
   els.panel.classList.toggle("panel-quiet", quiet);
@@ -23638,9 +23683,25 @@ function renderPanel() {
     "#panelBody .bridge-row, #panelFoot .bridge-row")].forEach(row => {
     const b = row.querySelector(".bridge-btn");
     const st = row.querySelector(".bridge-status");
-    if (b) bridgeState[b.textContent] =
-      { taps: b.dataset.taps || "0", text: st ? st.textContent : "" };
+    if (!b) return;
+    const key = bridgeStateKey(b);
+    if (!bridgeState[key]) bridgeState[key] = [];
+    bridgeState[key].push(
+      { taps: b.dataset.taps || "0", text: st ? st.textContent : "" });
   });
+  const familyTrailFocus = (() => {
+    const active = document.activeElement;
+    if (!familyTrailOpen || !active ||
+        !active.classList ||
+        !active.classList.contains(
+          "family-trail-input")) return null;
+    return {
+      start: active.selectionStart,
+      end: active.selectionEnd
+    };
+  })();
+  cleanupMorphRibbonsIn(els.panelBody);
+  cleanupMorphRibbonsIn(els.panelFoot);
   els.panelBody.innerHTML = "";
   if (els.panelFoot) els.panelFoot.innerHTML = "";
   panelNoteCapture = null; /* v201: rebuilt below */
@@ -23735,7 +23796,8 @@ function renderPanel() {
     familyTrailPill = document.createElement("button");
     familyTrailPill.type = "button";
     familyTrailPill.className = "family-trail-pill";
-    familyTrailPill.setAttribute("aria-expanded", "false");
+    familyTrailPill.setAttribute("aria-expanded",
+      String(familyTrailOpen));
     familyTrailPill.setAttribute("aria-controls",
       "familyTrailName");
     const paintTrailPill = () => {
@@ -23752,11 +23814,13 @@ function renderPanel() {
           "tap to open");
     };
     const wrap = document.createElement("div");
-    wrap.className = "family-trail-name hidden";
+    wrap.className = "family-trail-name" +
+      (familyTrailOpen ? "" : " hidden");
     wrap.id = "familyTrailName";
     familyTrailWrap = wrap;
     familyTrailPill.addEventListener("click", () => {
       const open = wrap.classList.toggle("hidden") === false;
+      familyTrailOpen = open;
       familyTrailPill.setAttribute("aria-expanded",
         String(open));
       paintTrailPill();
@@ -23844,6 +23908,7 @@ function renderPanel() {
         savedTrail = saveTrailToJournal(familyName);
         saveOk = !!savedTrail;
         if (saveOk && familyNameInput) {
+          familyTrailOpen = false;
           kidFamilyTrailNameDraft = "";
           store.set("familyTrailNameDraft", "");
           familyNameInput.value = "";
@@ -24157,7 +24222,9 @@ function renderPanel() {
     "#panelBody .bridge-row, #panelFoot .bridge-row")].forEach(row => {
     const b = row.querySelector(".bridge-btn");
     const st = row.querySelector(".bridge-status");
-    const saved = b && bridgeState[b.textContent];
+    const savedList = b &&
+      bridgeState[bridgeStateKey(b)];
+    const saved = savedList && savedList.shift();
     if (!saved) return;
     b.dataset.taps = saved.taps;
     if (st && saved.text) st.textContent = saved.text;
@@ -24169,6 +24236,27 @@ function renderPanel() {
   paintPanelControls(); /* v85 stepping + mode pill state */
   applyQuietPanel(node); /* v353 quiet Guided default */
   els.panelBody.scrollTop = 0; /* sheet scrolls inside itself (v32) */
+  if (familyTrailFocus && familyTrailOpen &&
+      familyNameInput) {
+    try {
+      familyNameInput.focus({ preventScroll: true });
+    } catch (e) { familyNameInput.focus(); }
+    if (typeof familyTrailFocus.start === "number" &&
+        typeof familyTrailFocus.end === "number" &&
+        familyNameInput.setSelectionRange) {
+      try {
+        familyNameInput.setSelectionRange(
+          familyTrailFocus.start,
+          familyTrailFocus.end);
+      } catch (e) { /* cursor nicety only */ }
+    }
+    if (familyNameInput.scrollIntoView) {
+      try {
+        familyNameInput.scrollIntoView(
+          { block: "nearest" });
+      } catch (e) { /* older browser: focus stands */ }
+    }
+  }
   /* v102: the calm start holds across late re-renders
      (word index landing) until the reader toggles a
      drawer or branches — see makeDrawer/branchStudy. */
@@ -24207,7 +24295,7 @@ function markFormInPreview(parent, text, forms) {
   (forms || []).forEach(f => {
     const q = String(f).trim();
     if (!q) return;
-    const re = /[A-Za-z]+(?:'[A-Za-z]+)?/g;
+    const re = /[A-Za-z]+(?:['\u2019][A-Za-z]+)?/g;
     let m;
     while ((m = re.exec(text)) !== null) {
       if (text[m.index - 1] === "-" || text[m.index + m[0].length] === "-") continue;
@@ -26429,12 +26517,48 @@ function morphUntaggedLabel(ref) {
    card count, drag with the mouse, wheel/trackpad
    sideways, and arrow keys — Hebrew RTL and Greek
    LTR both. The scrollbar stands visible in CSS. */
+/* Gemini chunk-2 v426: compound Strong's
+   tags, if a future morphology shard carries
+   them, dig by their lexical number below
+   9000; prefix and suffix codes alone show
+   parsing. Current shards carry no compound
+   tags, so this is defensive support. */
+function morphDiggableNumber(strongs) {
+  return parseStrongsNumbers(strongs)
+    .find(num => Number(num.slice(1)) < 9000) || "";
+}
+function morphTokenMatchesNumbers(strongs, numbers) {
+  const diggable = morphDiggableNumber(strongs);
+  return !!diggable && numbers.includes(diggable);
+}
+const morphRibbonCleanups = new WeakMap();
+function cleanupMorphRibbon(ribbon) {
+  const cleanup = morphRibbonCleanups.get(ribbon);
+  if (cleanup) cleanup();
+}
+function cleanupMorphRibbonsIn(root) {
+  if (!root || !root.querySelectorAll) return;
+  root.querySelectorAll(".morph-ribbon")
+    .forEach(cleanupMorphRibbon);
+}
 function wireMorphRibbon(ribbon, prevBtn, nextBtn, status, rtl) {
   const total = ribbon.children.length;
   const maxScroll = () =>
     Math.max(0, ribbon.scrollWidth - ribbon.clientWidth);
   const pos = () => Math.abs(ribbon.scrollLeft);
-  const paint = () => {
+  let resizeObserver = null;
+  let everConnected = !!ribbon.isConnected;
+  let cleanedUp = false;
+  function cleanup() {
+    if (cleanedUp) return;
+    cleanedUp = true;
+    window.removeEventListener("resize", paint);
+    if (resizeObserver) resizeObserver.disconnect();
+    morphRibbonCleanups.delete(ribbon);
+  }
+  function paint() {
+    if (ribbon.isConnected) everConnected = true;
+    else if (everConnected) { cleanup(); return; }
     const max = maxScroll();
     const atStart = pos() <= 2;
     const atEnd = pos() >= max - 2;
@@ -26462,9 +26586,11 @@ function wireMorphRibbon(ribbon, prevBtn, nextBtn, status, rtl) {
   ribbon.addEventListener("scroll", paint,
     { passive: true });
   if (typeof ResizeObserver !== "undefined") {
-    new ResizeObserver(paint).observe(ribbon);
+    resizeObserver = new ResizeObserver(paint);
+    resizeObserver.observe(ribbon);
   }
   window.addEventListener("resize", paint);
+  morphRibbonCleanups.set(ribbon, cleanup);
   /* Wheel/trackpad: sideways where the ribbon can
      still travel; at either end the page scrolls
      on, so the ribbon never traps the reader. */
@@ -26616,6 +26742,7 @@ function appendMorphRibbon(parent, opts) {
     ", Tyndale House / STEPBible.org, CC BY 4.0.";
   body.appendChild(credit);
   const paint = () => {
+    cleanupMorphRibbonsIn(slot);
     slot.innerHTML = "";
     const wait = document.createElement("p");
     wait.className = "note";
@@ -26688,10 +26815,11 @@ function appendMorphRibbon(parent, opts) {
         const card = document.createElement("button");
         card.type = "button";
         card.className = "morph-card";
-        const diggable = /^[HG]\d+$/.test(tok.strongs) &&
-          Number(tok.strongs.slice(1)) < 9000;
+        const diggableNumber =
+          morphDiggableNumber(tok.strongs);
+        const diggable = !!diggableNumber;
         const isCurrent = selected < 0 &&
-          numbers.includes(tok.strongs);
+          morphTokenMatchesNumbers(tok.strongs, numbers);
         if (isCurrent) {
           selected = i;
           card.classList.add("morph-card-current");
@@ -26734,7 +26862,7 @@ function appendMorphRibbon(parent, opts) {
         card.addEventListener("click", () => {
           if (diggable) {
             closeAllSeedPopups(false);
-            branchToNumber(tok.strongs);
+            branchToNumber(diggableNumber);
           } else {
             ribbon.querySelectorAll(".morph-card-current")
               .forEach(el => {
@@ -26777,10 +26905,11 @@ function appendMorphRibbon(parent, opts) {
         morphStatus, meta.testament === "OT");
       if (selected >= 0) {
         const matches = tokens.filter(t =>
-          numbers.includes(t.strongs)).length;
+          morphTokenMatchesNumbers(t.strongs, numbers)).length;
         showDetail(tokens[selected],
           matches > 1
-            ? "First " + tokens[selected].strongs +
+            ? "First " +
+              morphDiggableNumber(tokens[selected].strongs) +
               " in this verse — "
             : "This occurrence — ");
         const card = ribbon.children[selected];
@@ -26802,6 +26931,7 @@ function appendMorphRibbon(parent, opts) {
     }).catch(() => {
       morphPainted = false;
       if (!slot.isConnected && !document.contains(slot)) return;
+      cleanupMorphRibbonsIn(slot);
       slot.innerHTML = "";
       const p = document.createElement("p");
       p.className = "note";
@@ -28620,6 +28750,15 @@ function lexiconWalkToggle(open, key) {
    etymologized beyond the source text. Caution row
    names the dated, short-extract limit. The full
    extract still stands below, untouched. */
+/* Gemini chunk-2 v426: a Gesenius citation
+   pill must name a verse that stands in the
+   chapter, bounded by the real verse count,
+   never a loose 200-verse ceiling. */
+function geseniusCitationInRange(bi, ch, vs) {
+  return bi >= 0 && ch >= 1 &&
+    ch <= BOOKMETA[bi].chapters &&
+    vs >= 1 && vs <= verseCount(bi, ch);
+}
 function appendGeseniusStructured(body, text, num) {
   const clean = String(text || "").trim();
   if (!clean) return;
@@ -28751,8 +28890,7 @@ function appendGeseniusStructured(body, text, num) {
     const bookName = citeMap[cm[1].replace(/\s+/g, " ")];
     const bi = BOOKMETA.findIndex(b => b.name === bookName);
     const ch = Number(cm[2]), vs = Number(cm[3]);
-    if (bi < 0 || ch < 1 || ch > BOOKMETA[bi].chapters ||
-        vs < 1 || vs > 200) continue;
+    if (!geseniusCitationInRange(bi, ch, vs)) continue;
     const label = bookName + " " + ch + ":" + vs;
     if (!cites.some(c => c.label === label)) {
       cites.push({ label, bi, ch, vs });
@@ -36654,7 +36792,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v425";
+const OFFLINE_CACHE = "radar-reference-completion-v426";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
