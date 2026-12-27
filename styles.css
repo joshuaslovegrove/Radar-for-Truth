@@ -409,11 +409,41 @@ html[data-dive-mode="kid"] .word::after{
    tappable .word wherever it stands (Read, worksheets);
    Guide .deep-example teaching examples and pill/chip
    cues stay untouched. */
+/* Word density v349 (Joshua Dec 26, 2026 7:31 PM):
+   with marks on, untraced words carry a very faint
+   dotted underline — a different shape, never color
+   alone — so the eye stops hunting for which words
+   are live. Traced stays solid; untraced is dots.
+   Marks off hides both for the calm page; every
+   word taps either way. Hover keeps the same shape
+   language (solid traced, dotted untraced). */
+.word.plain-word, .plain-example{
+  text-decoration-line:underline; text-decoration-style:dotted;
+  text-decoration-thickness:1px; text-underline-offset:4px;
+  text-decoration-color:color-mix(in srgb, currentColor 28%, transparent);
+}
+.word.plain-word:hover{
+  text-decoration-style:dotted; text-decoration-thickness:2px;
+  text-decoration-color:color-mix(in srgb, currentColor 55%, transparent);
+}
 html[data-study-marks="off"] .word.deep-word,
+html[data-study-marks="off"] .word.plain-word,
 html[data-study-marks="off"] .word:hover,
-html[data-study-marks="off"] #marksLegend .deep-example{
+html[data-study-marks="off"] #marksLegend .deep-example,
+html[data-study-marks="off"] #marksLegend .plain-example{
   text-decoration-line:none;
 }
+/* Word density v349: the untraced empty-state card —
+   one consistent dashed shape in every untraced dive. */
+.untraced-empty{
+  margin:10px 0 2px; padding:10px 14px;
+  border:2px dashed var(--border); border-radius:12px;
+}
+.untraced-empty-head{font-weight:bold; margin:0 0 4px}
+.untraced-empty-points{margin:0; padding-left:1.25em; line-height:1.55}
+.untraced-empty-points li{margin:2px 0}
+html[data-easy="on"] .untraced-empty{padding:14px 18px}
+html[data-easy="on"] .untraced-empty-points{line-height:1.65}
 textarea{
   width:100%; font:inherit; font-size:1em; padding:12px;
   border:2px solid var(--border); border-radius:10px;
@@ -6068,3 +6098,21 @@ html[data-easy="on"] .panel.panel-deep .panel-verse-text{
   display:block;
 }
 @media print{.panel-topbar{display:none !important}}
+
+/* Typography polish v350 (Joshua Dec 26, 2026 7:32 PM):
+   slightly tighter reading line-height and one consistent
+   verse/paragraph/heading spacing rhythm, so long chapters
+   feel calmer; the gold active-verse highlight softens so
+   it never fights the text color on very long verses —
+   text contrast rises in both themes, accent bar and
+   underlined number keep the shape. Easy reading keeps
+   its taller lines; print keeps its own measure. */
+.verses{line-height:1.68}
+html[data-dive-mode="kid"] .verses{line-height:1.85}
+.verses p,.bsb-block{margin:0 0 16px}
+.bsb-heading{margin:1.5em 0 .55em}
+.bsb-heading-ms{margin-top:1.8em}
+.bsb-heading-qa{margin:1.3em 0 .4em}
+#view-read .chapter-heading{margin-top:12px; margin-bottom:8px}
+html[data-theme="dark"]{--highlight:#3E3220}
+html[data-theme="light"]{--highlight:#F7EBCB}

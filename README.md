@@ -87,9 +87,14 @@ with it will anchor them. Especially in this modern world.
 - Every word tappable for a deep dive — meaning with
   certainty labeled, first mention, counts. The page
   starts clean and un-underlined; Study marks (in the
-  Settings menu) turns the deep-word underlines on.
-  Untraced roots are labeled "not yet traced,"
-  never guessed.
+  Settings menu) turns the word marks on — solid
+  underline for traced words, very faint dots for
+  not-yet-traced words, so the eye never hunts for
+  which words are live. Marks off, the page reads
+  clean and every word still taps. Untraced roots
+  are labeled "not yet traced," never guessed, and
+  every untraced dive opens the same empty-state
+  card: no root card yet, not a dead end.
 - Study trees with CLEAR back to the exact verse
 - Plain sense: a 1-2 sentence everyday-English summary above
   the exact Strong's gloss, labeled "Strong's Hebrew
@@ -6105,3 +6110,58 @@ via OpenBible.info are CC BY 4.0. Full list in
       dive.
     Download All unchanged, 217 files, about
     92 MB. Cache v348.
+
+225di. Word density v349
+    (Dec 26, 2026; Joshua 7:31 PM).
+    Points:
+    - With Study marks on, traced
+      words keep the solid dim
+      underline; not-yet-traced
+      words carry a very faint
+      dotted underline — shape,
+      never color alone — so the
+      eye stops hunting for which
+      words are live. Legend,
+      About this view, and Guide
+      name both marks.
+    - Marks off stays fully calm:
+      both marks hide, page reads
+      clean, every word still taps.
+      Hover keeps the shape
+      language (solid traced,
+      dotted untraced); print
+      carries no marks.
+    - Every untraced dive opens
+      one consistent empty-state
+      card — no root card yet,
+      not a dead end, nothing
+      guessed, roads below still
+      dig. Kid in smaller words.
+    Download All unchanged, 217 files, about
+    92 MB. Cache v349.
+
+225dj. Typography polish v350
+    (Dec 26, 2026; Joshua 7:32 PM).
+    Points:
+    - Reading line-height tightens
+      1.75 to 1.68; Kid 1.9 to
+      1.85. Easy reading keeps
+      its taller 1.95 lines.
+    - Verse paragraphs and BSB
+      blocks share one 16px
+      rhythm; editorial and day
+      headings take consistent
+      top and bottom air, so
+      long chapters read calmer.
+    - Gold active-verse highlight
+      softens in both themes so
+      it never fights the text
+      on very long verses; text
+      contrast rises (dark 8.65
+      to 9.85, light 13.14 to
+      14.04). Accent bar and
+      underlined number keep
+      the shape, never color
+      alone.
+    Download All unchanged, 217 files, about
+    92 MB. Cache v350.

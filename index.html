@@ -167,7 +167,7 @@ if(q.get('mode')==='kid')document.body.classList.add('trail-focus');}}catch(e){}
         <button id="settingsListenSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Listen</strong><span id="settingsListenStatus">Normal speed</span></button>
         <button id="settingsBackupSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Backup</strong><span id="settingsBackupStatus">Never backed up</span></button>
         <button id="settingsOfflineSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Offline</strong><span id="settingsOfflineStatus">Offline: checking…</span></button>
-        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v348 · licenses</span></button>
+        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v350 · licenses</span></button>
         <button id="howtoBtn" class="settings-seed-pill settings-guide-seed" type="button"
           data-guide-context="settings" aria-haspopup="dialog"
           aria-expanded="false" aria-controls="seedPopup"
@@ -302,7 +302,7 @@ What happened, or what I wish for:</textarea>
       </div>
       <div id="settingsSourcesBody" class="settings-popup-body hidden">
         <p class="study-popup-intro">Where every word and source comes from.</p>
-        <p class="aa-version">Radar for Truth — v348</p>
+        <p class="aa-version">Radar for Truth — v350</p>
         <div class="study-popup-choices">
           <button id="bsbCountsChoice" class="study-popup-choice"
             type="button" aria-haspopup="dialog"
@@ -771,8 +771,10 @@ What happened, or what I wish for:</textarea>
           headings are labeled, not Scripture.</p>
         <p class="note"><strong>Tap any word:</strong> traced
           words show their Hebrew or Greek root; untraced words
-          say so plainly — never guessed. Underlined words
-          carry a deep dive when Study marks stand on.</p>
+          say so plainly — never guessed. With Study marks
+          on, a solid underline means traced and faint dots
+          mean not yet traced; marks off, the page reads
+          clean and every word still taps.</p>
         <p class="note"><strong>Quiet labels:</strong> a small
           ◐ line marks Radar or source background beside the
           text. The label stays; it just speaks softer.</p>
@@ -812,7 +814,7 @@ What happened, or what I wish for:</textarea>
       <article id="contextCard" class="card context hidden" aria-label="Chapter overview"></article>
     </div>
 
-    <p class="legend" id="marksLegend"><span class="deep-example">Underlined</span> = deep dive. Every word taps; untraced words say so.</p>
+    <p class="legend" id="marksLegend"><span class="deep-example">Solid underline</span> = traced deep dive. <span class="plain-example">Faint dots</span> = not yet traced — still taps, says so plainly.</p>
 
     <h2 id="chapterHeading" class="chapter-heading"></h2>
     <!-- Deep-link landing v191: the shared verse is
@@ -1661,8 +1663,10 @@ What happened, or what I wish for:</textarea>
         <summary>Why are there no underlines on the page?</summary>
         <p class="note">Study marks start off so the page reads
           clean. Every word is tappable either way. Turn marks
-          on with the <strong>Study marks</strong> switch in Settings
-          to underline the traced words.</p>
+          on with the <strong>Study marks</strong> switch in Settings:
+          traced words take a solid underline, not-yet-traced
+          words faint dots — so your eye never hunts for
+          which words are live.</p>
       </details>
       <details class="faq-details">
         <summary>The Listen voice sounds odd — or is missing</summary>
@@ -1684,7 +1688,11 @@ What happened, or what I wish for:</textarea>
           Greek root has been verified. About 80 in 100
           content words are traced so far — most of the
           rest are names, places, or everyday connector
-          words. No meaning is ever guessed. You can
+          words. With Study marks on they carry faint dots
+          instead of the solid traced underline, and the
+          dive opens the same empty-state card every time:
+          no root card yet, not a dead end. No meaning is
+          ever guessed. You can
           still dig: first mention, search every
           occurrence, dictionary background where a
           dated dictionary truly carries that exact

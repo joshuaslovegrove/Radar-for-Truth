@@ -1,3 +1,5 @@
+/* v350 typography polish: tighter line-height, consistent verse spacing, softer highlight. */
+/* v349 word density: faint dotted untraced words with marks on, consistent untraced empty state. */
 /* v348 quieter deep-dive header: plain header words, collapse deep, return on scroll up. */
 /* v347 about this view + quiet labels: explanations behind one pill, distinction lines softer. */
 /* v346 flow continuity: next-chapter pre-fetch, tab scroll recall, universal return pill. */
@@ -785,7 +787,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v348";
+const CACHE = "radar-reference-completion-v350";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest

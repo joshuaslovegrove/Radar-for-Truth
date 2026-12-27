@@ -1,3 +1,5 @@
+/* Typography polish v350 (Joshua Dec 26, 2026 7:32 PM): reading line-height tightens 1.75 to 1.68 (Kid 1.9 to 1.85, Easy reading keeps 1.95), verse paragraphs and BSB blocks share one 16px rhythm, editorial/day headings take consistent top/bottom air, and the gold active-verse highlight softens in both themes so long verses keep text contrast (dark 8.65 to 9.85, light 13.14 to 14.04) with accent bar and underlined number unchanged. BSB untouched. Cache v350. */
+/* Word density v349 (Joshua Dec 26, 2026 7:31 PM): with Study marks on, traced words keep the solid dim underline and untraced words carry a very faint dotted underline, so the eye stops hunting for which words are live; marks off stays fully calm, every word still taps either way, hover/focus shape matches (solid traced, dotted untraced). Every untraced dive opens the same empty-state card — no root card yet, not a dead end, nothing guessed — Kid in smaller words. BSB untouched. Cache v349. */
 /* Quieter deep-dive header v348 (Joshua Dec 26, 2026 7:30 PM): one consistent quiet header inside a word dive — Saved path, back, depth, and close stand as plain words, not filled pills; scrolling deep collapses the pinned verse to its reference line and rests Saved path, scrolling back up (or to the top) brings the whole header back. Walks and an open Saved path rest the collapse; Easy reading keeps the verse text. Bottom tabs and the top Guide/place/Settings row stay as they are outside the dive. BSB untouched. Cache v348. */
 /* About this view + quiet labels v347 (Joshua Dec 26, 2026 7:28 PM): secondary explanations collapse behind one ⓘ About this view pill per main view (Read, Search, Study, Journal) opening points in place via the Learn more popup road, Close returns exact, Trail-focus rests it; Scripture-vs-editorial distinction lines stay at point of use but speak softer — smaller text with a subtle ◐ mark, full label words kept, Kid retelling label and trust bar keep full size. BSB untouched. Cache v347. */
 /* Flow continuity v346 (Joshua Dec 26, 2026 7:10 PM Gemini audit spec): silent next-chapter pre-fetch 2s after a chapter renders (small book/structure files only when uncached; large traced/morphology shards only when already kept on the device; data-saver, slow connection, offline, and Trail-focus rest it; stale work cancelled); exact Read scroll and top verse recalled across bottom-tab switches; universal round-trip return pill (Return to 3-Minute Quiet Read / Reading Plans / Topics / Personal Foundations / Follow the Doctrine) into Read or Journal, one pill, dismissible, Esc returns (dismisses while typing), exact origin scroll restored, Quiet Read popup reopened at its scroll. BSB untouched. Cache v346. */
@@ -5197,7 +5199,7 @@ function applyStudyMarks() {
   document.documentElement.dataset.studyMarks = studyMarks ? "on" : "off";
   paintSwitch(els.studyMarksToggle, studyMarks);
   els.marksLegend.innerHTML = studyMarks
-    ? '<span class="deep-example">Underlined</span> = deep dive. Every word taps; untraced words say so.'
+    ? '<span class="deep-example">Solid underline</span> = traced deep dive. <span class="plain-example">Faint dots</span> = not yet traced \u2014 still taps, says so plainly.'
     : 'Marks off for calm reading. Every word still taps.';
   store.set("studyMarks", studyMarks);
 }
@@ -10331,7 +10333,7 @@ function renderChapter() {
         const entry = entryFor(part, bookIdx);
         const b = document.createElement("button");
         b.type = "button";
-        b.className = entry ? "word deep-word" : "word";
+        b.className = entry ? "word deep-word" : "word plain-word";
         /* Repeated highlight v345: soft mark on
            every match while the repeat bar stands;
            re-renders keep it until dismissed. */
@@ -25848,6 +25850,35 @@ function appendVerseMatch(parent, word) {
     slot.appendChild(p);
   });
 }
+/* Word density v349: one consistent empty state for
+   every untraced dive — same calm card, same words,
+   so a missing root never reads as a dead end or a
+   broken page. Kid hears it in smaller words. */
+function untracedEmptyState() {
+  const box = document.createElement("div");
+  box.className = "untraced-empty";
+  const head = document.createElement("p");
+  head.className = "untraced-empty-head";
+  head.textContent = diveMode === "kid"
+    ? "No root card yet \u2014 that is okay."
+    : "No root card yet";
+  box.appendChild(head);
+  const points = diveMode === "kid"
+    ? ["Ask together about this word.",
+       "Nothing is guessed to fill the card."]
+    : ["This is the empty state \u2014 not a dead end.",
+       "Nothing is guessed to fill it.",
+       "The roads below still dig."];
+  const ul = document.createElement("ul");
+  ul.className = "untraced-empty-points";
+  points.forEach(t => {
+    const li = document.createElement("li");
+    li.textContent = t;
+    ul.appendChild(li);
+  });
+  box.appendChild(ul);
+  return box;
+}
 function renderPlainWord(word) {
   const h = document.createElement("h2"); h.textContent = word;
   const badges = document.createElement("p");
@@ -25916,6 +25947,7 @@ function renderPlainWord(word) {
     const glance = document.createElement("div");
     glance.className = "word-glance";
     glance.append(h, p);
+    glance.appendChild(untracedEmptyState());
     if (smallNote) glance.appendChild(smallNote);
     const kidReqStatus = document.createElement("p");
     kidReqStatus.className = "note";
@@ -25951,6 +25983,7 @@ function renderPlainWord(word) {
      the glance surface keeps one calm meaning
      line and the dig row. */
   glance.append(h, badgeRow, p);
+  glance.appendChild(untracedEmptyState());
   if (smallNote) glance.appendChild(smallNote);
   /* Who & Where v334: an untraced name or
      place still gets its background card
@@ -29154,7 +29187,7 @@ function appendFoundationsText(parent, text, ctx) {
           ? entryFor(part, ctx.bookIdx) : entryForAny(part);
         const b = document.createElement("button");
         b.type = "button";
-        b.className = entry ? "word deep-word" : "word";
+        b.className = entry ? "word deep-word" : "word plain-word";
         b.textContent = part;
         /* Roving v224: first word in the block is the one
            Tab stop; arrows walk the rest. */
@@ -30798,7 +30831,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v348";
+const OFFLINE_CACHE = "radar-reference-completion-v350";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
