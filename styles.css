@@ -6055,6 +6055,12 @@ html[data-easy="on"] .legend,
 html[data-easy="on"] .study-subtitle{font-size:.88em}
 @media print{.about-view-fold{display:none !important}}
 
+/* Disclaimer once v352: one-time quiet line on
+   the first word dive teaching the tiny label. */
+.label-note-once{font-size:.82em;line-height:1.5;color:var(--muted);margin:8px 0 2px}
+html[data-easy="on"] .label-note-once{font-size:.92em}
+@media print{.label-note-once{display:none !important}}
+
 /* Quieter deep-dive header v348 (Joshua Dec 26,
    2026 7:30 PM): the dive header stands as plain
    words, not filled pills — one consistent quiet

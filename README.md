@@ -6201,3 +6201,44 @@ via OpenBible.info are CC BY 4.0. Full list in
       hide it; print hides it.
     Download All unchanged, 217 files, about
     92 MB. Cache v351.
+225dl. Disclaimer once v352
+    (Dec 26, 2026; Joshua 7:38 PM).
+    Points:
+    - The Scripture-vs-Radar
+      distinction is said once,
+      clearly: Guide Pills and
+      Points names the tiny ◐
+      label, and the first word
+      dive carries one quiet line
+      teaching it. After that the
+      label carries it.
+    - Point-of-use tags shorten
+      to the tiny label: Radar
+      overview, Radar editorial
+      guidance, Radar background
+      note, Place/Person/Name
+      background with source and
+      year, Radar discussion
+      prompt, Radar kid note,
+      Radar check question, Radar
+      family prompt. Drawer notes
+      end Background. or
+      Commentary. — source, year,
+      and dated-scholarship words
+      stand.
+    - Full wording stands where
+      a reader opens on purpose:
+      Guide, Sources, About this
+      view, ? explainers, Culture
+      review. Copied and exported
+      text keeps its full label,
+      since it leaves the app.
+    - Kid honesty kept: the
+      retelling label and trust
+      bar keep full size and
+      words; Kid teaching lines
+      still say the picture word
+      and the child's own
+      retelling are not Scripture.
+    Download All unchanged, 217 files, about
+    92 MB. Cache v352.

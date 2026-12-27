@@ -1,3 +1,4 @@
+/* Disclaimer once v352 (Joshua Dec 26, 2026 7:38 PM): the Scripture-vs-Radar distinction is said once, clearly — Guide Pills and Points and a one-time quiet line on the first word dive — then tiny \u25d0 labels carry it at point of use, so the full \"not Scripture\" sentence stops repeating on every card and drawer note. Full wording stands where a reader opens on purpose (Guide, Sources, About this view, ? explainers), in copied/exported text that leaves the app, and in Kid teaching lines; the Kid retelling label and trust bar keep full size and words. BSB untouched. Cache v352. */
 /* Save/search/audio v351 (Joshua Dec 26, 2026 7:34 PM): Save to Journal confirms in the button itself — Saved \u2713 with one subtle settle, no extra UI — across the word panel, Fruit mirror, bridge rows, Journal, Guided Trail note, and Foundations reflect; storage failure never flashes. Search gains a quiet Ctrl/\u2318 K road beside the existing / shortcut, named in Guide and on the Search tab tooltip/aria-keyshortcuts, no permanent chrome. A compact Listen/Pause pill stands beside the chapter title and mirrors the chapter bar and mini-player state. BSB untouched. Cache v351. */
 /* Typography polish v350 (Joshua Dec 26, 2026 7:32 PM): reading line-height tightens 1.75 to 1.68 (Kid 1.9 to 1.85, Easy reading keeps 1.95), verse paragraphs and BSB blocks share one 16px rhythm, editorial/day headings take consistent top/bottom air, and the gold active-verse highlight softens in both themes so long verses keep text contrast (dark 8.65 to 9.85, light 13.14 to 14.04) with accent bar and underlined number unchanged. BSB untouched. Cache v350. */
 /* Word density v349 (Joshua Dec 26, 2026 7:31 PM): with Study marks on, traced words keep the solid dim underline and untraced words carry a very faint dotted underline, so the eye stops hunting for which words are live; marks off stays fully calm, every word still taps either way, hover/focus shape matches (solid traced, dotted untraced). Every untraced dive opens the same empty-state card — no root card yet, not a dead end, nothing guessed — Kid in smaller words. BSB untouched. Cache v349. */
@@ -13616,7 +13617,7 @@ function buildReadTogether() {
   const tag = document.createElement("p");
   tag.className = "note read-together-tag";
   tag.textContent =
-    "Radar discussion prompt \u00b7 not Scripture";
+    "Radar discussion prompt";
   prompts.appendChild(tag);
   ["What stands out to each of you in these exact words?",
    "Where does this meet real life this week?"]
@@ -17639,10 +17640,32 @@ function paintPanelVerse() {
       lead.textContent = "What\u2019s happening here: ";
       const tag = document.createElement("span");
       tag.className = "guided-context-tag";
-      tag.textContent = "Radar overview \u00b7 not Scripture \u00b7 " +
+      tag.textContent = "Radar overview \u00b7 " +
         ctx.scope + ".";
       box.append(lead, document.createTextNode(ctx.sentence + " "), tag);
       els.panelVerse.appendChild(box);
+    }
+  }
+  /* Disclaimer once v352: one quiet line on the
+     first word dive teaches the tiny \u25d0 label;
+     after that the label carries it and the full
+     sentence rests in the Guide. Rests in walks. */
+  if (!walk) {
+    let labelSeen = true;
+    try {
+      labelSeen = !!localStorage.getItem(
+        "radar.labelNoteSeen");
+    } catch (e) { labelSeen = true; }
+    if (!labelSeen) {
+      const note = document.createElement("p");
+      note.className = "label-note-once";
+      note.textContent = "\u25d0 marks Radar\u2019s own " +
+        "words and source background \u2014 never " +
+        "Scripture. Quoted verses are exact BSB. " +
+        "Said once here; the tiny label carries " +
+        "it after that (Guide \u2192 Pills and Points).";
+      els.panelVerse.appendChild(note);
+      safeLocalSet("radar.labelNoteSeen", "1", true);
     }
   }
   els.panelVerse.classList.remove("hidden");
@@ -21910,7 +21933,7 @@ function appendKidPictureIt(host, opts) {
   body.textContent = text;
   const tag = document.createElement("p");
   tag.className = "kid-picture-it-tag";
-  tag.textContent = "Radar kid note \u00b7 not Scripture. " +
+  tag.textContent = "Radar kid note. " +
     "A picture to help you remember \u2014 the Bible " +
     "words above are the true words.";
   card.append(head, body, tag);
@@ -21965,7 +21988,7 @@ function appendMeaningBlock(parent, opts) {
       lead.textContent = "In everyday life: ";
       const tag = document.createElement("span");
       tag.className = "everyday-tag";
-      tag.textContent = "Radar editorial guidance \u2014 not Scripture.";
+      tag.textContent = "Radar editorial guidance.";
       p.append(lead, document.createTextNode(everyday + " "), tag);
       (opts.glanceHost || parent).appendChild(p);
     }
@@ -22234,7 +22257,7 @@ function appendCultureCard(slot, label, forms, origin) {
       (plainSummary
         ? "plain summary written for Radar from "
         : "opening lines from ") +
-      sourceLabel + ", not Scripture.";
+      sourceLabel + ".";
     const list = document.createElement("ul");
     list.className = "culture-card-points";
     bullets.slice(0, 3).forEach(text => {
@@ -22332,7 +22355,7 @@ function appendDictionaryEntries(drawer, label, forms, origin, kind) {
       const note = document.createElement("p");
       note.className = "dict-note";
       note.textContent = "Public domain dictionary entry, dated " +
-        "scholarship — background, not Scripture.";
+        "scholarship — background.";
       /* Dictionary pills v119 (Joshua, Dec 24 2026,
          10:34 PM: "Thayers and Easton get pilled"):
          Easton first voice, Smith second, each
@@ -22916,7 +22939,7 @@ function appendConcretePicture(host, opts) {
   body.append(lead, document.createTextNode(text));
   const tag = document.createElement("p");
   tag.className = "concrete-picture-tag";
-  tag.textContent = "Radar background note \u00b7 not Scripture. " +
+  tag.textContent = "Radar background note. " +
     "What the thing itself looked like and how it worked.";
   card.append(head, body, tag);
   host.appendChild(card);
@@ -22955,7 +22978,7 @@ function appendWhoWhereCard(parent, label, forms) {
     tag.className = "who-where-tag";
     tag.textContent = (kind === "where" ? "Place background \u00b7 "
       : kind === "who" ? "Person background \u00b7 "
-      : "Name background \u00b7 ") + sourceLabel + ", not Scripture.";
+      : "Name background \u00b7 ") + sourceLabel + ".";
     const body = document.createElement("p");
     body.className = "who-where-text";
     const lines = bulletSentences(
@@ -22973,7 +22996,7 @@ function appendWhoWhereCard(parent, label, forms) {
     const note = document.createElement("p");
     note.className = "dict-note";
     note.textContent = "Public domain entry, dated scholarship " +
-      "\u2014 background, not Scripture.";
+      "\u2014 background.";
     full.append(fullText, note);
     const pill = document.createElement("button");
     pill.type = "button";
@@ -23547,7 +23570,7 @@ function appendGeseniusStructured(body, text, num) {
     (clean.endsWith("…")
       ? "; the extract ends mid-article (…)" : "") +
     " — dated scholarship, hold beside BDB, " +
-    "not above it. Background, not Scripture.");
+    "not above it. Background.");
   body.appendChild(wrap);
 }
 function heavyBlock(slot, label, text, note, key, opts) {
@@ -23890,7 +23913,7 @@ function appendHeavyLexicon(drawer, label, forms, strongs, origin, middleHost) {
         lines,
         "Public domain dictionary, full entry — dated " +
           "scholarship; context picks the sense in " +
-          "each verse. Background, not Scripture.",
+          "each verse. Background.",
         "strongs");
     }).catch(() => heavyLoadNote(strongSlot,
       "Strong's Dictionary"));
@@ -23984,7 +24007,7 @@ function appendHeavyLexicon(drawer, label, forms, strongs, origin, middleHost) {
               note.textContent = "Public domain dictionary, " +
                 "full article — dated scholarship; " +
                 "context picks the sense in each verse. " +
-                "Background, not Scripture.";
+                "Background.";
               pill.body.append(lead, body);
               appendAbbrevHint(pill.body, thayerFound);
               pill.body.appendChild(note);
@@ -24042,7 +24065,7 @@ function appendHeavyLexicon(drawer, label, forms, strongs, origin, middleHost) {
               "not above it.")
           : "Public domain dictionary, full article — dated " +
             "scholarship; context picks the sense in " +
-            "each verse. Background, not Scripture.",
+            "each verse. Background.",
         hebrew ? "gesenius" : "thayer",
         hebrew && GESENIUS_CHECKED.has(num)
           ? { geseniusChecked: true, num } : null);
@@ -24129,7 +24152,7 @@ function appendHeavyLexicon(drawer, label, forms, strongs, origin, middleHost) {
           : "opening of about 1,800 characters, " +
             "shortened with an ellipsis; ") +
         "3,992-headword subset, part of the work only; " +
-        "dated background, not Scripture.";
+        "dated background.";
       pill.body.appendChild(note);
       break;
     }
@@ -24149,7 +24172,7 @@ function appendHeavyLexicon(drawer, label, forms, strongs, origin, middleHost) {
             " — " + entry.cite + " (ancient context)",
           entry.line,
           "Plain summary written for this app from the public " +
-          "domain translation; background, not Scripture.",
+          "domain translation; background.",
           "context-" + entry.src.toLowerCase());
       });
     }).catch(() => heavyLoadNote(ctxSlot, "Ancient context"));
@@ -24224,9 +24247,9 @@ function appendCommentary(thread, origin) {
             : ", excerpt"),
         hit.text,
         (src.kind === "jfb"
-          ? "Commentary, not Scripture. Public domain, full " +
+          ? "Commentary. Public domain, full " +
             "note; it may cover a range of verses."
-          : "Points: commentary, not Scripture; public " +
+          : "Points: commentary; public " +
             "domain; full section; it may cover a range " +
             "of verses."),
         "commentary-" + src.kind);
@@ -24426,7 +24449,7 @@ function appendKidSpotIt(host, st, passage, shownTexts) {
   host.appendChild(head);
   items.forEach(item => {
     host.appendChild(kidRevealQuestion(
-      "Radar check question \u00b7 not Scripture: " + item.q,
+      "Radar check question: " + item.q,
       item.a,
       { show: "Show where", hide: "Hide that" }));
   });
@@ -24454,7 +24477,7 @@ function appendKidDoTogether(card, st) {
   body.classList.add("kid-do-body");
   const tag = document.createElement("p");
   tag.className = "kid-story-label";
-  tag.textContent = "Radar family prompt \u00b7 not Scripture.";
+  tag.textContent = "Radar family prompt.";
   const talk = document.createElement("p");
   talk.className = "kid-do-line";
   const talkLead = document.createElement("strong");
@@ -25818,7 +25841,7 @@ function appendUntracedDictionary(parent, word) {
       const note = document.createElement("p");
       note.className = "dict-note";
       note.textContent = "Public domain dictionary entry, dated " +
-        "scholarship — background, not Scripture. " +
+        "scholarship — background. " +
         "It describes the English entry word; this " +
         "word's root is still not traced.";
       const dictPill = seedPill(srcSlot, "dict-" + src.kind,
@@ -25894,7 +25917,7 @@ function appendVerseMatch(parent, word) {
       "promise for every match. STEPBible alignment " +
       "(CC BY 4.0), guarded unique gloss-match; " +
       "guard words let/like/one excluded. " +
-      "Background road, not Scripture.";
+      "Background road.";
     const rowEl = document.createElement("div");
     rowEl.className = "ref-list";
     const stack = studyStack.slice(), sra = studyReturnAction;
@@ -30912,7 +30935,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v351";
+const OFFLINE_CACHE = "radar-reference-completion-v352";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
