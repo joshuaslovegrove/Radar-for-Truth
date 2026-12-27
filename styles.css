@@ -3239,6 +3239,35 @@ html[data-easy="on"] .panel-listen-btn{min-height:60px}
 /* Branch natural order v309: reserved slots stand in
    process order; an empty slot takes no room. */
 .branch-slot:empty{display:none}
+/* Branch layout v451 (Joshua Dec 27 2026,
+   5:37 PM screenshot): inside the Branch popup
+   the choices stand as one full-width list —
+   same left edge, same width, card corners
+   instead of ovals, tighter rhythm — under
+   two section heads, Follow the word and For
+   this verse. Counts and arrows keep their
+   place at the row's right edge. */
+#drawer-threads .branch-section-head{
+  margin:20px 2px 2px; font-size:.92em;
+  letter-spacing:.04em; text-transform:uppercase;
+  color:var(--muted);
+}
+#drawer-threads .branch-section-head:first-child{margin-top:6px}
+#drawer-threads .seed-pill-row{
+  justify-content:stretch; margin-top:10px;
+}
+#drawer-threads .seed-pill-row .seed-pill{
+  flex:1 1 auto; width:100%; max-width:none;
+  margin-inline:0; border-radius:18px;
+  padding:12px 16px; text-align:left;
+}
+#drawer-threads .seed-pill-label{flex:1 1 auto}
+#drawer-threads .commentary-slot .note.expand-layman{
+  margin:8px 2px 0;
+}
+#drawer-threads .branch-credit-slot .note{
+  margin:14px 2px 0;
+}
 .drawer-body .seed-pill-body{padding:4px 2px 8px}
 .drawer-body .seed-pill-body > *:first-child{margin-top:6px}
 

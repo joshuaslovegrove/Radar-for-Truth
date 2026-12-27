@@ -10116,6 +10116,19 @@ via OpenBible.info are CC BY 4.0. Full list in
     an extra tap. Guide wording follows.
     Cache v450.
 
+225hg. Branch popup layout v451 (Joshua Dec 27
+    2026, 5:37 PM screenshot): "The layout here
+    could be better." The Branch popup reads as
+    two named groups — Follow the word, then
+    For this verse (Expand/Reference) — with
+    full-width rows on one left edge, card
+    corners instead of centered ovals, tighter
+    rhythm. Commentary pills name source and
+    full note/section only; the section's
+    starting verse rides in the body note.
+    Nothing removed; order unchanged.
+    Cache v451.
+
 ## Design hierarchy (for builders)
 
 Moved out of the reader Guide in v377; readers

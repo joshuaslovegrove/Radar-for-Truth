@@ -3951,7 +3951,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 450;
+const RADAR_BUILD = 451;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -31479,13 +31479,19 @@ function appendCommentary(thread, origin) {
       /* Henry full v304: every section stands complete,
          labeled full section. JFB full note likewise. */
       const henryFull = src.kind === "henry";
+      /* Branch layout v451: the pill names the
+         source and what stands inside; the
+         section's starting verse rides in the
+         body note, so the row stays one calm
+         line or two, never a four-line oval. */
       heavyBlock(srcSlot,
-        src.name + " \u2014 section starting at " +
-          refText([origin[0], origin[1], hit.v]) +
-          (src.kind === "jfb" ? ", full note"
-            : henryFull ? ", full section"
-            : ", excerpt"),
+        src.name +
+          (src.kind === "jfb" ? " \u2014 full note"
+            : henryFull ? " \u2014 full section"
+            : " \u2014 excerpt"),
         hit.text,
+        "Section starting at " +
+          refText([origin[0], origin[1], hit.v]) + ". " +
         (src.kind === "jfb"
           ? "Commentary. Public domain, full " +
             "note; it may cover a range of verses."
@@ -32958,12 +32964,28 @@ function renderEntry(e) {
     thread.appendChild(d);
     return d;
   };
+  /* Branch layout v451 (Joshua Dec 27 2026,
+     5:37 PM screenshot: "The layout here could
+     be better"): the popup reads as two named
+     groups — Follow the word, then For this
+     verse — with full-width rows (styles.css),
+     so the eye lands on a section, not a stack
+     of centered ovals. */
+  const branchHead = text => {
+    const h = document.createElement("h4");
+    h.className = "branch-section-head";
+    h.textContent = text;
+    thread.appendChild(h);
+    return h;
+  };
+  branchHead("Follow the word");
   const seeSlot = branchSlot("branch-see-slot");
   const fwdSlot = branchSlot("branch-forward-slot");
   const topicSlot = branchSlot("branch-topics-slot");
   const branchBox = document.createElement("div");
   branchBox.className = "branch-groups";
   thread.appendChild(branchBox);
+  if (diveMode !== "light") branchHead("For this verse");
   const treasurySlot = branchSlot("branch-treasury-slot");
   const commentarySlot = branchSlot("branch-commentary-slot");
   const creditSlot = branchSlot("branch-credit-slot");
@@ -38787,7 +38809,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v450";
+const OFFLINE_CACHE = "radar-reference-completion-v451";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
