@@ -11,7 +11,7 @@ A-/A+ about 12-32px, Easy reading at least 28px to
 layer, a journal that lives on your device.
 No account, no ads, no tracking built into the app
 (the GitHub Pages host logs basic visit details), no cost.
-Works offline after an offline download — Core Bible & Guided (about 11 MB) or Full Reference Library — Download All (about 92 MB) (chapters are kept
+Works offline after an offline download — Core Bible & Guided (about 11 MB) or Full Reference Library — Download All (about 102 MB) (chapters are kept
 as read before that; the Offline status line in
 Settings states what is actually kept); verse and word links open right
 at the verse (try `?book=John&chapter=3&verse=16`
@@ -145,6 +145,30 @@ with it will anchor them. Especially in this modern world.
   and 16 verses where the BSB prints no text,
   never guessed. Kid and Guided
   never load the shards
+- The four Berean tiers (v429, Joshua Dec 27, 2026,
+  "go big or go home"): tap a verse number, then
+  Compare tiers (Guided/Reference; Kid rests the
+  drafts and marks). Tier 3 Standard (BSB) is the
+  exact reading text — Read, Search, Listen, and
+  share cards quote it alone. Tier 2 Literal (BLB)
+  and Tier 4 Annotated (BAB) bundle whole as
+  labeled early-draft study layers, public domain,
+  66 books / 31,102 verses each aligned
+  verse-for-verse to the BSB (same 16 blank
+  verses), per-book shards lazy-loaded only from
+  Compare tiers, shown exact as published and
+  never blended into BSB words; Annotated marks
+  keep their own brackets as chips — (emphasis/
+  name meanings, somewhat subjective by Berean's
+  own note) {Hebrew/Greek} [alternate manuscripts]
+  \literal/ <measurements/crossrefs> you⁺ plural.
+  Tier 1 Interlinear stands as Word-by-word plus
+  the Reference Original order ribbon. Sources:
+  literalbible.com/blb.txt SHA-256
+  b67993a8231a3043b0770cb265829270cade559f495a8fbb12825693762b95bf;
+  annotatedbible.com/bab.txt SHA-256
+  ad930053ad0091e87f7643822eefb6ce0acec4b80aac6f57ced0d224184d9b25
+  (pulled Dec 27, 2026)
 - @ scripture-reference chips that tap straight to the verse
 - Reading plans: 90 / 180 / 1-year / 2-year.
   Grace, no streaks. The journey always continues.
@@ -183,8 +207,8 @@ with it will anchor them. Especially in this modern world.
   verse lists, dictionary, Treasury, Reference-mode, and Kid-story
   shards are kept once opened. A book never opened
   needs a connection the first time. The Settings menu
-  carries two tier buttons: Core Bible & Guided (about 11 MB) and Full Reference Library — Download All: all 217
-  files (66 books and every layer, about 92 MB — most
+  carries two tier buttons: Core Bible & Guided (about 11 MB) and Full Reference Library — Download All: all 349
+  files (66 books and every layer, about 102 MB — most
   of it Reference-mode word-study files, best on
   Wi-Fi) kept in one tap, with plain progress and a re-check that counts what
   the cache really holds. Either download asks the browser for
@@ -9694,6 +9718,39 @@ via OpenBible.info are CC BY 4.0. Full list in
     untouched. Download All
     unchanged, 217 files,
     about 92 MB. Cache v428.
+
+
+225gk. Berean tiers v429
+    (Joshua Dec 27, 2026
+    11:39 AM, "go big or go
+    home"): all four Berean
+    tiers stand in Compare
+    tiers in the verse pill,
+    each labeled its own
+    text, never blended.
+    Tier 3 Standard (BSB)
+    stays the exact reading
+    text. Tier 2 Literal
+    (BLB early draft) and
+    Tier 4 Annotated (BAB
+    early draft), both public
+    domain, bundle whole —
+    66 books, 31,102 verses
+    each, aligned to the BSB
+    with the same 16 blanks,
+    per-book shards lazy-
+    loaded, Guided/Reference
+    only, Kid rests them.
+    Annotated marks render
+    as bracket-keeping chips.
+    Tier 1 Interlinear named
+    over Word-by-word plus
+    Original order ribbon.
+    Guide four-tiers answer
+    and Sources entry stand.
+    BSB untouched. Download
+    All 349 files, about
+    102 MB. Cache v429.
 
 ## Design hierarchy (for builders)
 
