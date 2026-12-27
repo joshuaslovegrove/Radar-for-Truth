@@ -3951,7 +3951,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 454;
+const RADAR_BUILD = 455;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -30629,7 +30629,7 @@ function geseniusCitationInRange(bi, ch, vs) {
     ch <= BOOKMETA[bi].chapters &&
     vs >= 1 && vs <= verseCount(bi, ch);
 }
-function appendGeseniusStructured(body, text, num) {
+function appendGeseniusStructured(body, text, num, extraCaution) {
   const clean = String(text || "").trim();
   if (!clean) return;
   const wrap = document.createElement("div");
@@ -30786,11 +30786,26 @@ function appendGeseniusStructured(body, text, num) {
     });
     wrap.appendChild(citeRow);
   }
+  /* Gesenius caution pill v455 (Joshua Dec 27
+     2026, 6:16 PM screenshot: "Can this info
+     get pilled"): the caution and source facts
+     rest behind one pill popup, merged once —
+     the duplicate source note that stood below
+     the extract is gone (heavyBlock rests it
+     when this structured block stands). Public
+     domain, corrected-in-checking, and the BDB
+     (1906) year ride here so nothing is lost. */
   const ges1857 = GESENIUS_1857.has(num);
-  row("Caution",
+  const caution = document.createElement("p");
+  caution.className = "heavy-note ges-row";
+  const cautionHead = document.createElement("strong");
+  cautionHead.textContent = "Caution: ";
+  caution.append(cautionHead, document.createTextNode(
+    "Public domain dictionary. " +
     (ges1857
       ? "Gesenius (Tregelles 1857 text via the " +
-        "gesenius-hebrew-dictionary dataset, MIT " +
+        "gesenius-hebrew-dictionary dataset in " +
+        "the MIT yesudas/bible-dictionary-app " +
         "repo; exact substring of that dataset " +
         "article, homograph-trimmed where needed, " +
         "not verified against a printed 1857 page), "
@@ -30799,12 +30814,20 @@ function appendGeseniusStructured(body, text, num) {
         "intermediate text was not collated against " +
         "print here), ") +
     "short extract, checked " +
-    "against BDB senses, Strong's definition, " +
-    "lemma glosses" +
+    "against BDB (1906) senses, Strong's " +
+    "definition, and lemma glosses" +
+    (GESENIUS_CORRECTED.has(num)
+      ? "; extract corrected in checking " +
+        "(same-spelling lead trimmed or reference " +
+        "numbering aligned to the BSB)" : "") +
     (clean.endsWith("…")
       ? "; the extract ends mid-article (…)" : "") +
     " — dated scholarship, hold beside BDB, " +
-    "not above it. Background.");
+    "not above it. Background." +
+    (extraCaution ? " " + extraCaution : "")));
+  wrap.appendChild(pointsPill(
+    "Caution & source — Gesenius", caution,
+    "ges-caution-pill"));
   body.appendChild(wrap);
 }
 function heavyBlock(slot, label, text, note, key, opts) {
@@ -30841,7 +30864,10 @@ function heavyBlock(slot, label, text, note, key, opts) {
     body.textContent = text;
     pill.body.appendChild(body);
   }
-  if (note) {
+  /* v455 dedupe: a checked Gesenius extract
+     carries its caution & source in the pill
+     above; the duplicate note rests. */
+  if (note && !(opts && opts.geseniusChecked)) {
     const n = document.createElement("p");
     n.className = "heavy-note";
     n.textContent = note;
@@ -30988,8 +31014,15 @@ function renderRootPointer(slot, num, pointer) {
         }
         body.appendChild(para);
       });
-    if (isGesenius && GESENIUS_CHECKED.has(target)) {
-      appendGeseniusStructured(body, text, target);
+    const gesCheckedPointer =
+      isGesenius && GESENIUS_CHECKED.has(target);
+    if (gesCheckedPointer) {
+      /* v455 dedupe: pointer check rides in the
+         caution pill; duplicate note below rests. */
+      appendGeseniusStructured(body, text, target,
+        "Target extract and this root pointer " +
+        "checked against BDB (1906) senses, " +
+        "Strong's definition, and lemma glosses.");
     }
     const note = document.createElement("p");
     note.className = "heavy-note";
@@ -31024,7 +31057,7 @@ function renderRootPointer(slot, num, pointer) {
         "\u2014 hold it beside BDB, not above it.";
     pill.body.append(lead, body);
     if (refUxOn()) appendAbbrevHint(pill.body, found);
-    pill.body.appendChild(note);
+    if (!gesCheckedPointer) pill.body.appendChild(note);
   }).catch(() => heavyLoadNote(slot,
     isGesenius ? "Gesenius" : "F\u00fcrst"));
 }
@@ -38850,7 +38883,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v454";
+const OFFLINE_CACHE = "radar-reference-completion-v455";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

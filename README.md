@@ -10173,6 +10173,20 @@ via OpenBible.info are CC BY 4.0. Full list in
     own pill popup in the Root popup and lemma
     view (6:08 PM). Nothing removed.
     Cache v454.
+225hk. Gesenius caution pill v455 (Joshua
+    Dec 27 2026, 6:16 PM screenshot): "Can
+    this info get pilled." The Gesenius
+    caution and source facts rest behind one
+    "Caution & source — Gesenius" pill popup,
+    merged once: public domain, Tregelles
+    1857 source road, checked against BDB
+    (1906), corrected-in-checking where it
+    stands, dated-scholarship limit. The
+    duplicate source note below the extract
+    is gone, in the root-pointer road too
+    (its pointer check rides in the pill).
+    Extract, Compare, and citations stand.
+    Nothing removed. Cache v455.
 
 ## Design hierarchy (for builders)
 

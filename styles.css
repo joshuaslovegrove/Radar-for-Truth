@@ -7577,6 +7577,18 @@ html[data-easy="on"] .ref-summary-pill .learn-more-pill{min-height:64px}
   .ref-summary-pill .learn-more-body{display:block !important}
 }
 
+/* Gesenius caution pill v455 (Joshua Dec 27
+   2026, 6:16 PM: "Can this info get
+   pilled"): caution & source behind one pill
+   popup, duplicate note gone. Print reveals. */
+.ges-caution-pill{display:block;margin:10px 0 4px}
+.ges-caution-pill .learn-more-pill{min-height:52px}
+html[data-easy="on"] .ges-caution-pill .learn-more-pill{min-height:64px}
+@media print{
+  .ges-caution-pill .learn-more-pill{display:none !important}
+  .ges-caution-pill .learn-more-body{display:block !important}
+}
+
 /* Reference panel cleanup v453 (Joshua Dec 27 2026,
    5:58 PM screenshot: "This needs cleaned up"):
    the word panel reads like Branch and Root —
