@@ -6225,3 +6225,12 @@ body.dive-open .tabs{
   body.dive-open .topbar,
   body.dive-open .tabs{opacity:1; visibility:visible}
 }
+
+/* Settings density v356: one text-size control; Advanced
+   collapsed row stands with the summary rows. */
+.text-size-control{display:flex;align-items:center;gap:10px}
+.text-size-btn{min-width:56px;min-height:48px;font-weight:bold}
+.text-size-value{min-width:52px;text-align:center;font-weight:bold}
+.settings-advanced-btn{width:100%;margin-top:10px}
+.settings-advanced-body{margin-top:6px}
+html[data-easy="on"] .text-size-btn{min-width:64px;min-height:60px}

@@ -1,3 +1,4 @@
+/* Settings density v356 (Joshua Dec 26, 2026 7:56 PM): Settings groups aggressively and progressively \u2014 text size is one A\u2212 / percent / A+ control, theme one Dark toggle, deep dive one selector; Word Panel classroom and the quick switches (study marks, ? marks, journal prompts) wait in an Advanced section that starts collapsed. Listen, Backup, Offline, Sources, Guide, and Make a request keep their summary rows. BSB untouched. Cache v356. */
 /* Unify header v355 (Joshua Dec 26, 2026 7:55 PM): one chrome, not two competing modes \u2014 while a word dive stands open the top Guide / place / Settings row and the bottom tabs step back completely (fade out, inert, hidden from assistive tech) and the dive panel takes over the screen; Close brings the chrome back in the same motion the panel leaves, focus returning exact. The dive header itself stays the one quiet row from v348. BSB untouched. Cache v355. */
 /* Soften banners v354 (Joshua Dec 26, 2026 7:54 PM): the install note shows once per device \u2014 seen, dismissed, or popup closed, it and the Read Install pill retire for good and Install stands in Settings \u2192 Offline and the Guide; no seven-day rest-and-return. Dismissing the Shared passage chip (tap or Esc) is permanent on this device, early paint included; Trail-visit notes keep their own wording and never retire that way. The app feels settled, not still introducing itself. BSB untouched. Cache v354. */
 /* Quiet panel v353 (Joshua Dec 26, 2026 7:41 PM): a Guided word dive opens quiet by default — the word, its Strong's line, Plain sense, and one clear next action (Original word — Root; untraced, its first dig road) — with the pinned verse resting above. The stepper, ? lesson marks, classroom banner, context and explanatory lines, Listen/First pills, Related verses, Save & note, and Prev/Next wait behind one More ways to dig disclosure; expanding brings every road back, nothing deleted. The choice holds while stepping/branching in the sitting and resets on the next fresh dive. Reference keeps everything open, Kid keeps its shape, walks keep exact steps. BSB untouched. Cache v353. */
@@ -4734,7 +4735,7 @@ const els = {};
  "panelDepthPill",
  "panelDrag",
  "portionBar","journalRef","journalText",
- "journalList","journalStatus","themeDark","themeLight","studyMarksToggle","marksLegend","aaBtn","aaPopover","aaClose",
+ "journalList","journalStatus","themeToggle","fontSizeValue","settingsAdvancedBtn","settingsAdvancedBody","studyMarksToggle","marksLegend","aaBtn","aaPopover","aaClose",
  "readingScroll","readingPages","overviewFold","pageBar","chapterNav",
  "prevChapter","nextChapter",
  "prevPage","nextPage","pageStatus","howtoBtn","helpBtn",
@@ -5165,15 +5166,14 @@ function applyTheme() {
     easyReading
       ? (theme === "dark" ? "#000000" : "#FFFFFF")
       : (theme === "dark" ? "#141413" : "#FAF8F5"));
-  [["dark", els.themeDark, "Dark"],
-   ["light", els.themeLight, "Light"]].forEach(([value, btn, label]) => {
-    if (!btn) return;
-    const on = theme === value;
-    btn.textContent = (on ? "\u2713 " : "") + label;
-    btn.setAttribute("aria-pressed", on ? "true" : "false");
-    btn.setAttribute("aria-label", "Theme: " + label +
-      (on ? " (chosen)" : ""));
-  });
+  /* Settings density v356: theme is one simple toggle. */
+  if (els.themeToggle) {
+    const dark = theme === "dark";
+    els.themeToggle.setAttribute("aria-checked", dark ? "true" : "false");
+    els.themeToggle.classList.toggle("switch-on", dark);
+    const word = els.themeToggle.querySelector(".switch-word");
+    if (word) word.textContent = dark ? "Dark" : "Light";
+  }
   store.set("theme", theme);
 }
 function applyFont() {
@@ -5186,6 +5186,10 @@ function applyFont() {
   fontScale = Math.round(Math.min(easyReading ? 2.0 : 1.6,
     Math.max(0.6, fontScale)) * 100) / 100;
   document.documentElement.style.setProperty("--font-scale", fontScale);
+  /* Settings density v356: the one text-size control
+     shows its honest percent. */
+  if (els.fontSizeValue)
+    els.fontSizeValue.textContent = Math.round(fontScale * 100) + "%";
   store.set("fontScale", fontScale);
   /* Page flip v34: a text-size change lays the pages out
      again, keeping the verse the reader is anchored on. */
@@ -5983,8 +5987,19 @@ function setReadingMode(next) {
 }
 if (els.readingScroll) els.readingScroll.addEventListener("click", () => setReadingMode("scroll"));
 if (els.readingPages) els.readingPages.addEventListener("click", () => setReadingMode("pages"));
-if (els.themeDark) els.themeDark.addEventListener("click", () => { theme = "dark"; applyTheme(); });
-if (els.themeLight) els.themeLight.addEventListener("click", () => { theme = "light"; applyTheme(); });
+if (els.themeToggle) els.themeToggle.addEventListener("click", () => {
+  theme = theme === "dark" ? "light" : "dark"; applyTheme();
+});
+/* Settings density v356: Advanced starts collapsed;
+   classroom and quick switches open on tap, in place. */
+function setSettingsAdvanced(open) {
+  if (!els.settingsAdvancedBody) return;
+  els.settingsAdvancedBody.classList.toggle("hidden", !open);
+  if (els.settingsAdvancedBtn)
+    els.settingsAdvancedBtn.setAttribute("aria-expanded", open ? "true" : "false");
+}
+if (els.settingsAdvancedBtn) els.settingsAdvancedBtn.addEventListener("click", () =>
+  setSettingsAdvanced(els.settingsAdvancedBody.classList.contains("hidden")));
 /* Seamless journal v55: prompts off forever lives here in
    Settings; dismissing on the canvas hides one day only. */
 if (els.journalPromptToggle) {
@@ -6214,6 +6229,11 @@ function openSettingsAt(which) {
         ? els.classroomOpenBtn
         : els.classroomStarterBtn)
     : els.questionSwitch;
+  /* Settings density v356: classroom and ? marks live
+     in Advanced — a shortcut there opens it first. */
+  if (which === "classroom" || which === "question" || !which ||
+      (which !== "easy" && which !== "mode" && which !== "offline"))
+    setSettingsAdvanced(true);
   if (seedFor[which]) openSettingsSeed(seedFor[which]);
   if (target) {
     target.scrollIntoView({ block: "center" });
@@ -31017,7 +31037,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v355";
+const OFFLINE_CACHE = "radar-reference-completion-v356";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

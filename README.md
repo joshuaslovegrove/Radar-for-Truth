@@ -6323,3 +6323,25 @@ via OpenBible.info are CC BY 4.0. Full list in
       to word.
     Download All unchanged, 217 files, about
     92 MB. Cache v355.
+
+225dp. Settings density v356
+    (Dec 26, 2026; Joshua 7:56 PM).
+    Points:
+    - Fewer visible choices: text
+      size is one A− / percent / A+
+      control, theme is one Dark
+      toggle, deep dive stays one
+      selector.
+    - Word Panel classroom and the
+      quick switches (study marks,
+      ? lesson marks, journal
+      prompts) wait in an Advanced
+      section that starts collapsed;
+      Guide shortcuts there open it
+      first.
+    - Listen, Backup, Offline,
+      Sources, Guide, and Make a
+      request keep their summary
+      rows. Download All unchanged,
+      217 files, about 92 MB.
+    Cache v356.

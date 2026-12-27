@@ -103,16 +103,22 @@ if(q.get('mode')==='kid')document.body.classList.add('trail-focus');}}catch(e){}
         <span class="settings-switch-label" id="easySwitchLabel">Easy reading</span>
         <button id="easySwitch" class="settings-switch" type="button" role="switch" aria-checked="false" aria-labelledby="easySwitchLabel" ><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span><span class="switch-word">Off</span></button>
       </div>
-      <p class="aa-label" id="aaFontLabel">Text size</p>
-      <p class="aa-note">Starts at 17px. Easy reading: at least 28px.</p>
-      <div class="aa-row" role="group" aria-labelledby="aaFontLabel">
-        <button id="fontDown" class="btn aa-half" type="button" aria-label="Smaller text">A− Smaller</button>
-        <button id="fontUp" class="btn aa-half" type="button" aria-label="Larger text">A+ Larger</button>
+      <!-- Settings density v356 (Joshua, Dec 26 2026,
+           7:56 PM): fewer visible choices — text size is
+           one control, theme one toggle, deep dive one
+           selector; classroom and quick switches wait in
+           collapsed Advanced below. -->
+      <div class="settings-switch-row">
+        <span class="settings-switch-label" id="aaFontLabel">Text size</span>
+        <div class="text-size-control" role="group" aria-labelledby="aaFontLabel">
+          <button id="fontDown" class="btn text-size-btn" type="button" aria-label="Smaller text">A−</button>
+          <span id="fontSizeValue" class="text-size-value" aria-live="polite">100%</span>
+          <button id="fontUp" class="btn text-size-btn" type="button" aria-label="Larger text">A+</button>
+        </div>
       </div>
-      <p class="aa-label" id="aaThemeLabel">Theme</p>
-      <div class="aa-row segmented-pair" role="group" aria-labelledby="aaThemeLabel">
-        <button id="themeDark" class="btn aa-half" type="button" aria-pressed="true">✓ Dark</button>
-        <button id="themeLight" class="btn aa-half" type="button" aria-pressed="false">Light</button>
+      <div class="settings-switch-row">
+        <span class="settings-switch-label" id="aaThemeLabel">Dark theme</span>
+        <button id="themeToggle" class="settings-switch" type="button" role="switch" aria-checked="true" aria-labelledby="aaThemeLabel"><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span><span class="switch-word">Dark</span></button>
       </div>
       <p class="aa-label" id="aaReadingModeLabel">Reading</p>
       <div class="aa-row segmented-pair" role="group" aria-labelledby="aaReadingModeLabel">
@@ -131,6 +137,9 @@ if(q.get('mode')==='kid')document.body.classList.add('trail-focus');}}catch(e){}
         <button id="diveModeHeavy" class="btn aa-third" type="button" aria-pressed="false" aria-label="Deep dive mode: Reference">Reference</button>
       </div>
       <p class="aa-note" id="diveModeNote">Guided: Plain sense first, deeper popups on tap — the teacher classroom.</p>
+      </div>
+      <button id="settingsAdvancedBtn" class="settings-seed-pill settings-advanced-btn" type="button" aria-expanded="false" aria-controls="settingsAdvancedBody"><strong>Advanced</strong><span>Classroom · marks · prompts</span></button>
+      <div id="settingsAdvancedBody" class="settings-advanced-body hidden">
       <!-- Classroom options v214 (Joshua, Dec 25 2026,
            ~12:45 PM screenshot: "Word panel classroom
            need options"): Starter unlocks and Everything
@@ -143,7 +152,6 @@ if(q.get('mode')==='kid')document.body.classList.add('trail-focus');}}catch(e){}
         <button id="classroomOpenBtn" class="btn aa-half classroom-option" type="button" aria-pressed="true" aria-label="Word Panel classroom: Everything open (chosen)">✓ Everything open</button>
       </div>
       <p class="aa-note" id="classroomNote" role="status">Starter opens parts as curiosity reaches them. Scripture, Listen, Save, Search never lock.</p>
-      </div>
       <div class="settings-toggles" role="group" aria-label="Quick switches">
       <div class="settings-switch-row">
         <span class="settings-switch-label" id="studyMarksToggleLabel">Study marks</span>
@@ -158,6 +166,7 @@ if(q.get('mode')==='kid')document.body.classList.add('trail-focus');}}catch(e){}
         <button id="journalPromptToggle" class="settings-switch" type="button" role="switch" aria-checked="true" aria-labelledby="journalPromptToggleLabel" ><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span><span class="switch-word">On</span></button>
       </div>
       </div>
+      </div>
       <div id="backupReminder" class="backup-reminder hidden">
         <span id="backupReminderText"></span>
         <button id="backupReminderDismiss" class="btn" type="button"
@@ -167,7 +176,7 @@ if(q.get('mode')==='kid')document.body.classList.add('trail-focus');}}catch(e){}
         <button id="settingsListenSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Listen</strong><span id="settingsListenStatus">Normal speed</span></button>
         <button id="settingsBackupSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Backup</strong><span id="settingsBackupStatus">Never backed up</span></button>
         <button id="settingsOfflineSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Offline</strong><span id="settingsOfflineStatus">Offline: checking…</span></button>
-        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v355 · licenses</span></button>
+        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v356 · licenses</span></button>
         <button id="howtoBtn" class="settings-seed-pill settings-guide-seed" type="button"
           data-guide-context="settings" aria-haspopup="dialog"
           aria-expanded="false" aria-controls="seedPopup"
@@ -302,7 +311,7 @@ What happened, or what I wish for:</textarea>
       </div>
       <div id="settingsSourcesBody" class="settings-popup-body hidden">
         <p class="study-popup-intro">Where every word and source comes from.</p>
-        <p class="aa-version">Radar for Truth — v355</p>
+        <p class="aa-version">Radar for Truth — v356</p>
         <div class="study-popup-choices">
           <button id="bsbCountsChoice" class="study-popup-choice"
             type="button" aria-haspopup="dialog"
@@ -1879,7 +1888,7 @@ What happened, or what I wish for:</textarea>
           <strong>Reference</strong> depth is offered, never forced.
           Nothing is scored. Scripture, Listen, Save,
           Search, Settings, your place, and backup are
-          never locked. <strong>Settings → Word Panel
+          never locked. <strong>Settings → Advanced → Word Panel
           classroom</strong> carries two choices:
           <strong>Starter unlocks</strong> and
           <strong>Everything open</strong>.
