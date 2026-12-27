@@ -6260,3 +6260,43 @@ html[data-easy="on"] .text-size-btn{min-width:64px;min-height:60px}
 .verse-pill-btn.secondary-action,
 .range-bar-btn.secondary-action{font-weight:500}
 @media print{.btn.secondary-action{color:#000}}
+
+/* Rhythm highlight header v359 (Joshua Dec 26, 2026
+   8:02 PM): slightly tighter vertical rhythm between
+   verses, calmer active-verse highlight with a less
+   heavy background and slimmer accent bar, and a
+   thinner top header. Targets stay 48px; Easy
+   reading keeps its taller lines, roomier verse
+   spacing, high-contrast highlight, and 64px header
+   pills. Shape still carries the active verse:
+   accent bar + underlined number, never color alone. */
+.verses{line-height:1.64}
+html[data-dive-mode="kid"] .verses{line-height:1.82}
+.verses p,.bsb-block{margin:0 0 13px}
+.bsb-heading{margin:1.35em 0 .45em}
+.bsb-heading-ms{margin-top:1.6em}
+.bsb-heading-qa{margin:1.15em 0 .35em}
+html[data-theme="dark"]{--highlight:#352B1D}
+html[data-theme="light"]{--highlight:#FAF0D8}
+.verse.flash,.verse.sheet-mark,.verse.listen-current{
+  box-shadow:inset 3px 0 0 var(--accent);
+}
+@keyframes verse-focus-pulse{
+  0%,100%{outline:0 solid transparent; outline-offset:0}
+  50%{outline:2px solid var(--accent); outline-offset:2px}
+}
+html:not([data-easy="on"]) .topbar{
+  padding-top:5px; padding-bottom:5px; gap:6px;
+  border-bottom-width:1px;
+}
+html:not([data-easy="on"]) .topbar .help-btn,
+html:not([data-easy="on"]) .topbar .place-pill,
+html:not([data-easy="on"]) .topbar .aa-btn{
+  min-height:48px; padding-top:5px; padding-bottom:5px;
+}
+html:not([data-easy="on"]) .trust-bar{
+  font-size:.74em; line-height:1.25; margin-top:-2px;
+}
+@media (max-width:380px){
+  html:not([data-easy="on"]) .topbar{padding:5px 8px; gap:5px}
+}

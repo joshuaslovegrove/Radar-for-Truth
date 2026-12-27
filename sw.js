@@ -1,3 +1,4 @@
+/* v359 rhythm highlight header: tighter verses, calmer highlight, thinner top header. */
 /* v358 primary action: one filled next step per screen, rest quieter or overflow. */
 /* v357 untraced quiet: dotted mark taught once, consistent empty state. */
 /* v355 unify header: dive open steps top chrome and tabs back, panel takes over. */
@@ -791,7 +792,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v358";
+const CACHE = "radar-reference-completion-v359";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest

@@ -1,3 +1,4 @@
+/* Rhythm highlight header v359 (Joshua Dec 26, 2026 8:02 PM): slightly tighter vertical rhythm between verses, calmer active-verse highlight with a less heavy background, and a thinner top header. Targets stay 48px; Easy reading keeps its taller lines, roomier spacing, high-contrast highlight, and larger header pills. BSB untouched. Cache v359. */
 /* Primary action v358 (Joshua Dec 26, 2026 7:59 PM): one primary action per screen \u2014 each screen fills its single most important next step (Listen in the chapter row and verse pill, Next at chapter end, Save to Journal in the dive footer, Write in Journal in Quiet Read, Next stop on a trail, Merge on import, Done in recall, Next in a walk) and everything else stands quieter as a secondary action or behind overflow (\u2022\u2022\u2022, More ways to dig). Targets and labels unchanged. BSB untouched. Cache v358. */
 /* Untraced quiet v357 (Joshua Dec 26, 2026 7:58 PM): untraced words keep one subtle consistent treatment everywhere they stand \u2014 faint dotted underline with Study marks on (solid = traced), calm clean page with marks off, every word still taps into the same empty-state card. The first untraced dive carries one quiet line teaching the dotted mark, then never again (rests in walks). BSB untouched. Cache v357. */
 /* Settings density v356 (Joshua Dec 26, 2026 7:56 PM): Settings groups aggressively and progressively \u2014 text size is one A\u2212 / percent / A+ control, theme one Dark toggle, deep dive one selector; Word Panel classroom and the quick switches (study marks, ? marks, journal prompts) wait in an Advanced section that starts collapsed. Listen, Backup, Offline, Sources, Guide, and Make a request keep their summary rows. BSB untouched. Cache v356. */
@@ -31078,7 +31079,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v358";
+const OFFLINE_CACHE = "radar-reference-completion-v359";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

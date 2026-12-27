@@ -6394,3 +6394,31 @@ via OpenBible.info are CC BY 4.0. Full list in
       the rule. BSB untouched.
     Download All unchanged, 217 files, about
     92 MB. Cache v358.
+225ds. Rhythm highlight header v359
+    (Dec 26, 2026; Joshua 8:02 PM).
+    Points:
+    - Slightly tighter vertical
+      rhythm between verses:
+      line-height 1.64, verse and
+      paragraph spacing 13px,
+      heading air trimmed. Kid
+      lines 1.82.
+    - Active-verse highlight is
+      calmer, with a less heavy
+      background in both themes
+      and a slimmer accent bar.
+      The underlined verse number
+      and bar still carry the
+      shape, never color alone.
+    - Top header is thinner:
+      5px vertical padding, 1px
+      bottom border, quieter trust
+      line. Guide, place, and
+      Settings targets stay 48px.
+    - Easy reading keeps its taller
+      lines, roomier verse spacing,
+      high-contrast highlight, and
+      64px header pills. BSB
+      untouched.
+    Download All unchanged, 217 files, about
+    92 MB. Cache v359.
