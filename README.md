@@ -9438,6 +9438,50 @@ via OpenBible.info are CC BY 4.0. Full list in
     217 files, about 92 MB.
     Cache v422.
 
+225ge. Gemini audit fixes v423
+    (Joshua Dec 27, 2026
+    2:04 AM): all five
+    findings verified in
+    source before fixing.
+    Service-worker activation
+    now keeps the older-tab
+    build announcement inside
+    waitUntil, so the worker
+    cannot be stopped before
+    fencing open tabs.
+    Reclaim notices require
+    finite positive heartbeat
+    and reclaimed timestamps,
+    reclaimed not before the
+    heartbeat, and matching
+    tab identity; invalid
+    notices no longer reclaim
+    a claim. scripts/audit.js
+    now asserts RADAR_BUILD
+    and the service-worker
+    build announcement match
+    the displayed version.
+    data/structure-ot.js and
+    data/books/genesis.js,
+    the two CORE files left
+    out, join stale-while-
+    revalidate. Pre-boot
+    deep-link language now
+    follows the Strong's H/G
+    letter before falling
+    back to the book's
+    testament, so a Hebrew
+    link in a New Testament
+    chapter no longer paints
+    Greek first. Invalid
+    reclaim-notice cases in
+    scripts/test-recovery-conflict.mjs
+    (753 cases).
+    BSB untouched.
+    Download All unchanged,
+    217 files, about 92 MB.
+    Cache v423.
+
 ## Design hierarchy (for builders)
 
 Moved out of the reader Guide in v377; readers

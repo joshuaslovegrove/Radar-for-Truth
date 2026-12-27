@@ -41,7 +41,9 @@
    recheck case, Dec 27 1:39 AM; v420
    deferred replay binding case,
    Dec 27 1:44 AM; v421 quota supersede
-   warning case, Dec 27 1:49 AM).
+   warning case, Dec 27 1:49 AM; v423
+   Gemini audit invalid reclaim notice
+   case, Dec 27 2:04 AM).
    Extracts compareWriteStamps and recoveryDecision
    from app.js itself, then simulates two tabs
    sharing one localStorage, one write-stamp map,
@@ -2626,6 +2628,44 @@ expect("newer presence save stands",
       heartbeatAt: Date.now() - 31000 };
     shared.ls[wk] = JSON.stringify(win);
     expect("resumed claimant running live again",
+      tabA.importWindowReclaimedAt(win), null);
+  }
+
+  /* Gemini audit v423: a corrupted reclaim
+     notice must not reclaim a fresh claim.
+     Zero, negative, non-finite, out-of-order,
+     and wrong-tab notices are ignored. */
+  {
+    const shared = freshShared();
+    seedClaim(shared, "tabC", 1000, "claiming");
+    const tabA = makeTabEnv("tabA", shared, {}, 0);
+    const win = JSON.parse(
+      shared.ls["radar-import-window:tabC"]);
+    const beat = win.heartbeatAt;
+    const notices = [
+      ["zero reclaimedAt", { id: win.id, tab: "tabC",
+        heartbeatAt: beat, reclaimedAt: 0 }],
+      ["negative reclaimedAt", { id: win.id,
+        tab: "tabC", heartbeatAt: beat,
+        reclaimedAt: -1 }],
+      ["reclaimed before heartbeat", { id: win.id,
+        tab: "tabC", heartbeatAt: beat,
+        reclaimedAt: beat - 1 }],
+      ["wrong-tab notice", { id: win.id,
+        tab: "tabOther", heartbeatAt: beat,
+        reclaimedAt: beat + 1 }],
+    ];
+    for (const [label, notice] of notices) {
+      shared.ls["radar-import-window-reclaimed:tabC"] =
+        JSON.stringify(notice);
+      expect(label + " does not reclaim fresh claim",
+        tabA.importWindowReclaimedAt(win), null);
+    }
+    shared.ls["radar-import-window-reclaimed:tabC"] =
+      '{"id":"' + win.id + '","tab":"tabC",' +
+      '"heartbeatAt":1e999,"reclaimedAt":' +
+      (beat + 1) + "}";
+    expect("non-finite heartbeat does not reclaim",
       tabA.importWindowReclaimedAt(win), null);
   }
 

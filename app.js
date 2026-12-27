@@ -1,3 +1,15 @@
+/* Gemini audit fixes v423 (Joshua Dec 27 2026
+   2:04 AM): all five findings verified in
+   source before fixing. Service-worker
+   activation now keeps tab fencing inside
+   waitUntil; reclaim notices require finite
+   positive ordered timestamps and matching
+   tab; audit.js asserts RADAR_BUILD and the
+   service-worker build announcement; the
+   two remaining CORE files join stale-while-
+   revalidate; pre-boot deep-link language
+   follows the Strong's letter before book
+   testament. BSB untouched. Cache v423. */
 /* Sources copy current v422 (Gemini full-audit
    start, Joshua Dec 27 2026 1:55 AM): both
    copy claims verified in source. Sources &
@@ -3608,7 +3620,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 422;
+const RADAR_BUILD = 423;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -5103,8 +5115,12 @@ function readImportWindowReclaim(w) {
     const notice = JSON.parse(localStorage.getItem(
       IMPORT_WINDOW_RECLAIMED_PREFIX + w.tab) || "null");
     if (notice && notice.id === w.id &&
-        typeof notice.heartbeatAt === "number" &&
-        typeof notice.reclaimedAt === "number") {
+        notice.tab === w.tab &&
+        Number.isFinite(notice.heartbeatAt) &&
+        notice.heartbeatAt > 0 &&
+        Number.isFinite(notice.reclaimedAt) &&
+        notice.reclaimedAt > 0 &&
+        notice.reclaimedAt >= notice.heartbeatAt) {
       return notice;
     }
   } catch (e) { /* unreadable notice ignored */ }
@@ -36381,7 +36397,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v422";
+const OFFLINE_CACHE = "radar-reference-completion-v423";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

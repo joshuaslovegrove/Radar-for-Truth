@@ -15,8 +15,10 @@
      offline cache URLs;
    - the displayed app version (Settings, Sources &
      credits) matches the version in index.html, the
-     app.js offline cache name, and the sw.js cache
-     name, so offline updates trigger cleanly.
+     app.js offline cache name, RADAR_BUILD, the
+     sw.js cache name, and the sw.js build
+     announcement, so offline updates and cross-tab
+     fencing trigger cleanly.
    Prints a pass/fail summary table; exit code 1 on
    any mismatch. */
 "use strict";
@@ -140,12 +142,20 @@ const appCache = (appJs.match(
   /OFFLINE_CACHE = "radar-reference-completion-(v\d+)"/) || [])[1] || "";
 const swCache = (swJs.match(
   /const CACHE = "radar-reference-completion-(v\d+)"/) || [])[1] || "";
+const radarBuild = (appJs.match(
+  /const RADAR_BUILD = (\d+);/) || [])[1] || "";
+const swBuild = (swJs.match(
+  /type: "radar-build-active",\s*build: (\d+)/) || [])[1] || "";
+const shownBuild = shown.replace(/^v/, "");
 row("version matches HTML / app.js / sw.js",
   !!shown && shown === settingsShown &&
-  shown === appCache && shown === swCache,
+  shown === appCache && shown === swCache &&
+  shownBuild === radarBuild && shownBuild === swBuild,
   "Sources " + (shown || "?") + ", Settings " +
   (settingsShown || "?") + ", app cache " +
-  (appCache || "?") + ", sw cache " + (swCache || "?"));
+  (appCache || "?") + ", sw cache " + (swCache || "?") +
+  ", RADAR_BUILD " + (radarBuild || "?") +
+  ", sw build " + (swBuild || "?"));
 
 /* ---- summary table ---- */
 const width = Math.max(...rows.map(r => r[0].length));

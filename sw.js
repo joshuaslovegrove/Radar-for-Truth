@@ -1,3 +1,4 @@
+/* v423 Gemini audit fixes (activation fencing inside waitUntil; structure-ot and Genesis join stale-while-revalidate; build announcement 423). */
 /* v422 sources copy current (Dec 23-26 BSB audit dates named in app; 2 Cor 13:14 fold named in Sources word-matching entry). */
 /* v421 quota supersede warning (newer direct save or landed removal drops the older queued deferred replay at once, superseded discard never deletes recovery beside newer pending words, three refused flush attempts stand the storage warning again even for a quiet op, retries wake early on storage events and landed saves; flush/reload superseded rule and first-refusal banner already stood). */
 /* v420 deferred replay binding (queued deferred save carries its import window id and stamp, flush discards a replay superseded by a second import or newer save after its window ended while rollback still replays, quota-refused key stays queued with flagged recovery row restored and retries quietly with backoff; recovery row binding and reload superseded rule already stood from v397). */
@@ -829,7 +830,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v422";
+const CACHE = "radar-reference-completion-v423";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
@@ -845,7 +846,8 @@ const NETWORK_FIRST = [
   "/", "/index.html", "/styles.css", "/app.js", "/manifest.json",
   "/data/bookmeta.js", "/data/lexicon.js", "/data/contexts.js",
   "/data/starter-expanded.js", "/data/doctrine.js",
-  "/data/topics.js", "/data/foundations.js"
+  "/data/topics.js", "/data/foundations.js",
+  "/data/structure-ot.js", "/data/books/genesis.js"
 ];
 function isNetworkFirst(url) {
   if (url.origin !== self.location.origin) return false;
@@ -862,7 +864,7 @@ self.addEventListener("install", e => {
 self.addEventListener("activate", e => {
   e.waitUntil(caches.keys().then(keys =>
     Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))
-  ).then(() => self.clients.claim()))
+  ).then(() => self.clients.claim())
     .then(() => self.clients.matchAll(
       { type: "window", includeUncontrolled: true }))
     .then(clients => clients.forEach(client => {
@@ -874,9 +876,9 @@ self.addEventListener("activate", e => {
          claim() already fired. */
       try {
         client.postMessage({ type: "radar-build-active",
-          build: 422 });
+          build: 423 });
       } catch (e) { /* tab already gone */ }
-    }));
+    })).catch(() => {}));
 });
 self.addEventListener("fetch", e => {
   if (e.request.method !== "GET") return;
