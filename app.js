@@ -3894,7 +3894,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 442;
+const RADAR_BUILD = 443;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -25218,7 +25218,72 @@ function applyQuietPanel(node) {
       "layman terms, about half the information");
     door.addEventListener("click", () =>
       setDiveMode("expand", { explicit: true }));
-    card.append(head, list, door);
+    /* Guided tutorial v443 (Joshua Dec 27, 2026
+       4:13 PM): new-here walk, one step at a
+       time, skippable and resumable, never gates
+       Scripture. State rides the backup. */
+    const tutSteps = [
+      ["1. Tap a word", "Any word in the chapter taps. Traced words show their root; untraced say so plainly."],
+      ["2. Plain sense first", "Radar's plain words for the meaning — labeled, never Scripture."],
+      ["3. Root", "The original Hebrew or Greek word, and where it first shows up."],
+      ["4. Branch and Fruit", "Branch: related verses. Fruit: save a note to your Journal."],
+      ["5. Compare tiers", "Tap a verse number, then Compare tiers — BSB beside Literal, differences marked."],
+      ["6. Level up when ready", "Expand opens simple study at about half. Reference is the complete deep dive. Guided stays here whenever you want the teacher."]];
+    const tutBox = document.createElement("div");
+    tutBox.className = "guided-tutorial";
+    const paintTut = () => {
+      tutBox.innerHTML = "";
+      const done = store.get("guidedTutorialDone", false) === true;
+      let step = Number(store.get("guidedTutorialStep", 0)) || 0;
+      step = Math.max(0, Math.min(tutSteps.length - 1, step));
+      if (done) {
+        const resume = document.createElement("button");
+        resume.type = "button";
+        resume.className = "btn guided-tutorial-resume";
+        resume.textContent = step > 0 && step < tutSteps.length - 1
+          ? "Resume the new-here walk \u25b8 step " + (step + 1) + " of " + tutSteps.length
+          : "New here? Walk the tools \u25b8";
+        resume.addEventListener("click", () => {
+          store.set("guidedTutorialDone", false);
+          paintTut();
+        });
+        tutBox.appendChild(resume);
+        return;
+      }
+      const title = document.createElement("p");
+      title.className = "guided-tutorial-title";
+      title.textContent = "New here? Learn the tools — step " +
+        (step + 1) + " of " + tutSteps.length;
+      const stepHead = document.createElement("p");
+      stepHead.className = "guided-tutorial-head";
+      stepHead.textContent = tutSteps[step][0];
+      const stepBody = document.createElement("p");
+      stepBody.className = "guided-tutorial-body";
+      stepBody.textContent = tutSteps[step][1];
+      const row = document.createElement("div");
+      row.className = "guided-tutorial-row";
+      const mk = (label, fn) => {
+        const b = document.createElement("button");
+        b.type = "button"; b.className = "btn guided-tutorial-btn";
+        b.textContent = label; b.addEventListener("click", fn);
+        row.appendChild(b); return b;
+      };
+      if (step > 0) mk("\u25c0 Back", () => {
+        store.set("guidedTutorialStep", step - 1); paintTut(); });
+      if (step < tutSteps.length - 1) mk("Next \u25b8", () => {
+        store.set("guidedTutorialStep", step + 1); paintTut(); });
+      else mk("Finish \u2713", () => {
+        store.set("guidedTutorialStep", 0);
+        store.set("guidedTutorialDone", true); paintTut(); });
+      mk("Skip for now", () => {
+        store.set("guidedTutorialDone", true); paintTut(); });
+      const note = document.createElement("p");
+      note.className = "note guided-tutorial-note";
+      note.textContent = "Skip anytime — Scripture is never locked behind this walk. Your place is kept.";
+      tutBox.append(title, stepHead, stepBody, row, note);
+    };
+    paintTut();
+    card.append(head, tutBox, list, door);
     more.after(card);
   }
 }
@@ -37200,6 +37265,16 @@ function validateBackupData(data) {
   if ("readerMode" in data && typeof data.readerMode !== "boolean") {
       return bad("settings");
     }
+  if ("guidedTutorialDone" in data &&
+      typeof data.guidedTutorialDone !== "boolean") {
+      return bad("settings");
+    }
+  if ("guidedTutorialStep" in data &&
+      (!Number.isInteger(data.guidedTutorialStep) ||
+       data.guidedTutorialStep < 0 ||
+       data.guidedTutorialStep > 5)) {
+      return bad("settings");
+    }
   if ("compareTiersTipSeen" in data &&
       typeof data.compareTiersTipSeen !== "boolean") {
       return bad("settings");
@@ -38485,7 +38560,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v442";
+const OFFLINE_CACHE = "radar-reference-completion-v443";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

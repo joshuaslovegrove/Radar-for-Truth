@@ -10007,6 +10007,15 @@ via OpenBible.info are CC BY 4.0. Full list in
     word" button under the parsing does the
     jumping. BSB exact. Cache v442.
 
+225gy. Guided tutorial v443 (Joshua Dec 27
+    2026, 4:13 PM): Guided teacher card carries
+    a new-here walk — six steps teaching tap a
+    word, Plain sense, Root, Branch/Fruit,
+    Compare tiers, and leveling to Expand.
+    Skippable, resumable at the kept step,
+    never gates Scripture. State backup-carried
+    and validated. Cache v443.
+
 ## Design hierarchy (for builders)
 
 Moved out of the reader Guide in v377; readers
