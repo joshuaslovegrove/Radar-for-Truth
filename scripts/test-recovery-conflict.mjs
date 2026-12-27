@@ -27,7 +27,8 @@
    handshake case, 12:07 AM; v409
    no-closed-tab-override case, 12:15 AM;
    v410 consistent paused copy case,
-   12:21 AM).
+   12:21 AM; v411 validate paused copy
+   payload case, 12:27 AM).
    Extracts compareWriteStamps and recoveryDecision
    from app.js itself, then simulates two tabs
    sharing one localStorage, one write-stamp map,
@@ -1543,7 +1544,7 @@ expect("newer presence save stands",
     "const IMPORT_SNAPSHOT_PREFIX =" +
     " \"__radar_import_snapshot__:\";\n" +
     "const IMPORT_RUNNING_ABANDONED_MS = 30000;\n" +
-    "const RADAR_BUILD = 410;\n" +
+    "const RADAR_BUILD = 411;\n" +
     "const BUILD_PRESENCE_ACTIVE_MS = 90000;\n" +
     "let recoveryStoodDownForBuild = 0;\n" +
     "let buildChannel = null;\n" +
@@ -1686,7 +1687,10 @@ expect("newer presence save stands",
           resolve(result);
         }, delay));
     },
-    { getItem: k => (k in shared.ls ? shared.ls[k] : null),
+    { getItem: k => {
+        if (shared.onGetItem) shared.onGetItem(k);
+        return k in shared.ls ? shared.ls[k] : null;
+      },
       setItem: (k, v) => {
         if (shared.refuseImportWindow &&
             k.indexOf("radar-import-window:") === 0) {
@@ -3204,10 +3208,10 @@ expect("newer presence save stands",
           "__radar_import_snapshot__:") === 0),
       true);
     /* The older tab reloads onto this build:
-       its presence record now names v408 and
+       its presence record now names v411 and
        recovery proceeds. */
     shared.ls["radar-build-tab:tabOld"] =
-      JSON.stringify({ build: 410,
+      JSON.stringify({ build: 411,
         at: Date.now() });
     const retried = await tabA.recoverCrashedImports();
     expect("recovery after older reload checked",
@@ -3275,7 +3279,7 @@ expect("newer presence save stands",
       JSON.stringify({ build: 405,
         at: Date.now() - 91000 });
     shared.ls["radar-build-tab:tabSame"] =
-      JSON.stringify({ build: 410,
+      JSON.stringify({ build: 411,
         at: Date.now() });
     const staleAt = JSON.parse(
       shared.ls["radar-build-tab:tabOld"]).at;
@@ -3441,14 +3445,14 @@ expect("newer presence save stands",
     const tabOld = makeTabEnv("tabOld", shared, {}, 0);
     expect("older tab acknowledges shutdown",
       tabOld.acknowledgeRecoveryShutdown(
-        { build: 411, tab: "tabNew",
-          nonce: "tabNew:411:1" }), true);
+        { build: 412, tab: "tabNew",
+          nonce: "tabNew:412:1" }), true);
     const ack = JSON.parse(shared.ls[
       "radar-build-shutdown-ack:tabOld"]);
     expect("acknowledgement stood down",
       ack.state, "stood-down");
     expect("acknowledgement names newer build",
-      ack.stoodDownForBuild, 411);
+      ack.stoodDownForBuild, 412);
     const presence = JSON.parse(shared.ls[
       "radar-build-tab:tabOld"]);
     expect("presence carries stood-down",
@@ -3460,12 +3464,12 @@ expect("newer presence save stands",
       JSON.stringify({ build: 405,
         at: Date.now() - 91000,
         state: "stood-down",
-        stoodDownForBuild: 410 });
+        stoodDownForBuild: 411 });
     shared.ls["radar-build-shutdown-ack:tabOld"] =
       JSON.stringify({ build: 405, tab: "tabOld",
         state: "stood-down",
-        stoodDownForBuild: 410,
-        nonce: "tabA:410:1", at: Date.now() });
+        stoodDownForBuild: 411,
+        nonce: "tabA:411:1", at: Date.now() });
     const tabA = makeTabEnv("tabA", shared, {}, 0);
     expect("acknowledged older tab proven",
       tabA.olderActiveTabBuilds().length, 0);
@@ -3600,6 +3604,85 @@ expect("newer presence save stands",
       paused.currentData[KEY] + "|" +
         paused.currentData["radar.seeds"],
       "imported words|imported seeds");
+  }
+
+
+  /* Validate paused copy payload v411
+     (Copilot's case): a two-key
+     change-and-restore during the
+     key-by-key currentData capture leaves
+     matching before-and-after signatures
+     around a mixed payload. The captured
+     radar.* values must be compared with
+     the signed state itself; mismatch
+     retries whole. First attempt: capture
+     reads journal as transient, then both
+     keys are restored before seeds is read,
+     so the payload would be transient
+     journal beside original seeds under
+     equal signatures. The copy must retry
+     and carry the original moment whole. */
+  {
+    const shared = freshShared();
+    seedCrashedImport(shared, 31000);
+    shared.ls["radar-build-tab:tabOld"] =
+      JSON.stringify({ build: 405,
+        at: Date.now() - 91000 });
+    const tabA = makeTabEnv("tabA", shared, {}, 0);
+    let journalReads = 0;
+    let seedsReads = 0;
+    let interleaved = false;
+    shared.onGetItem = k => {
+      if (k === KEY) {
+        journalReads++;
+        if (journalReads === 2) {
+          /* Capture pass, journal read: another
+             tab changes both keys. The hook runs
+             before the value is returned, so
+             capture takes the transient journal. */
+          shared.ls[KEY] = "transient words";
+          shared.ls["radar.seeds"] =
+            "transient seeds";
+          interleaved = true;
+        }
+      } else if (k === "radar.seeds") {
+        seedsReads++;
+        if (seedsReads === 2) {
+          /* Capture pass, seeds read: originals
+             restored first, so capture takes the
+             original seeds and every surrounding
+             signature matches the original. */
+          shared.ls[KEY] = "half imported";
+          shared.ls["radar.seeds"] = "half seeds";
+        }
+      }
+    };
+    const paused = JSON.parse(
+      await tabA.pausedRecoveryCopyText(
+        tabA.olderActiveTabBuilds()));
+    shared.onGetItem = null;
+    expect("change-restore interleave ran",
+      interleaved, true);
+    expect("payload-validated copy kind",
+      paused.kind,
+      "radar-for-truth-paused-recovery");
+    expect("payload-validated copy not mixed",
+      paused.currentData[KEY] + "|" +
+        paused.currentData["radar.seeds"],
+      "half imported|half seeds");
+    expect("payload-validated snapshot separate",
+      paused.snapshots[0].preImportData[KEY],
+      "old words");
+    expect("payload-validated older tab carried",
+      paused.olderTabs.length, 1);
+    expect("payload mismatch retried capture",
+      journalReads >= 8 && seedsReads >= 8, true);
+    expect("payload-validated storage stands",
+      bothKeys(shared)(),
+      "half imported|half seeds");
+    expect("payload-validated window unended",
+      JSON.parse(shared.ls[
+        "radar-import-window:tabC"]).endedAt, null);
   }
 
   /* Control: no import running, save lands now. */

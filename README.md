@@ -8551,6 +8551,75 @@ via OpenBible.info are CC BY 4.0. Full list in
     Download All unchanged, 217 files, about
     92 MB. Cache v410.
 
+225fs. Validate paused copy payload v411
+    - v410 compared
+      localStorage
+      signatures before and
+      after the
+      paused-recovery
+      capture, but never
+      checked the captured
+      currentData payload
+      itself against that
+      signed state
+      (Copilot audit).
+    - A cross-tab write
+      sequence that changed
+      two radar.* keys
+      during the key-by-key
+      capture and restored
+      the originals before
+      the final signature
+      check left matching
+      signatures around a
+      mixed payload.
+    - The captured radar.*
+      values are now
+      compared directly
+      with the signed
+      localStorage state on
+      both sides of the
+      capture, key for key.
+    - Any mismatch retries
+      the capture whole.
+      Repeated change fails
+      closed with no copy
+      rather than a mixed
+      one being called
+      preservation.
+    - Honest limits: a tab
+      older than v395 takes
+      no lock, so its
+      writes are caught by
+      the payload and
+      change checks only if
+      they land during a
+      capture. A write after
+      the final check is
+      after the snapshot
+      point and rides the
+      next copy. Clearing
+      site data can erase
+      recovery; exported
+      .json remains the only
+      guaranteed copy.
+    - Test cases: two-key
+      change-and-restore
+      during the currentData
+      capture under matching
+      signatures retries
+      whole and carries the
+      original moment, with
+      the pre-import
+      snapshot still
+      separate and nothing
+      mutated, in
+      scripts/test-recovery-conflict.mjs
+      (409 cases).
+    BSB untouched.
+    Download All unchanged, 217 files, about
+    92 MB. Cache v411.
+
 ## Design hierarchy (for builders)
 
 Moved out of the reader Guide in v377; readers

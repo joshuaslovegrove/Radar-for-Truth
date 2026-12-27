@@ -1,3 +1,4 @@
+/* Validate paused copy payload v411 (Copilot, Joshua Dec 27 2026 12:27 AM): v410 compared localStorage signatures before and after the paused-recovery capture, but never checked the captured currentData payload itself against that signed state. A cross-tab write sequence that changed two radar.* keys during the key-by-key capture and restored the originals before the final signature check left matching signatures around a mixed payload. The captured radar.* values are now compared directly with the signed localStorage state on both sides of the capture; any mismatch retries the capture whole, and repeated change fails closed with no copy. Honest limits: a tab older than v395 takes no lock, so its writes are caught by the payload and change checks only if they land during a capture; a write that lands after the final check is after the snapshot point and rides the next copy. Clearing site data can erase recovery; exported .json remains the only guaranteed copy. BSB untouched. Cache v411. */
 /* Consistent paused copy v410 (Copilot, Joshua Dec 27 2026 12:21 AM): the v409 paused-recovery copy read IndexedDB recovery rows first, then import windows and localStorage, with no lock and no change check, so a save or import landing between those reads left the preservation file holding recovery rows and current data from different moments. Each capture attempt now runs under the same cross-tab recovery/export lock as Export and import, and compares the whole localStorage state, the recovery-write marker, and the recovery rows before and after the capture; any change, or a recovery write still in flight, retries the capture whole, and repeated change fails closed with no copy rather than a mixed one being called preservation. Honest limits: a tab older than v395 takes no lock, so its writes are caught by the change check only if they land during a capture; a write that lands after the final check is after the snapshot point and rides the next copy. Clearing site data can erase recovery; exported .json remains the only guaranteed copy. BSB untouched. Cache v410. */
 /* No closed-tab override v409 (Copilot, Joshua Dec 27 2026 12:15 AM): v408 let the reader confirm a stale older tab was already closed, but that assertion cannot stop a merely suspended pre-v406 tab from resuming an in-flight snapshot restore and overwriting newer words. The override is removed as proof, including attestation records left by v408. Snapshot recovery stays paused until the older presence record is actually gone after reload or close, names this build or newer, or the tab acknowledges standing down. For a stale record that cannot be cleared safely, the warning offers a separate paused-recovery copy: clearly labeled not a normal backup, it preserves current data, pending words, recovery rows, and each pre-import snapshot separately, without restoring anything, ending a window, deleting a snapshot, removing presence, or marking anything backed up. Honest limits: a pre-v391 tab has no presence record or handshake listener; a crashed tab's stale record can keep recovery paused until its record is removed or it acknowledges, so the paused copy is preservation, not unpausing. Clearing site data can erase recovery; exported .json remains the only guaranteed copy. BSB untouched. Cache v409. */
 /* Stale presence handshake v408 (Copilot, Joshua Dec 27 2026 12:07 AM): v407 treated an older tab's presence record as inactive after ninety seconds, but silence is not shutdown — a pre-v406 tab can hold a snapshot read in flight, go silent past the cutoff while suspended, then resume after newer recovery restored and deleted the snapshot, replaying it over newer words because its code has no claim or post-read recheck. Snapshot recovery now requires a shutdown/reload handshake: it publishes a shutdown request and stands down unchecked while any older presence record stands unproven, however stale. Proof is only the record gone (clean close/reload), the record naming this build or newer (reloaded), a stood-down acknowledgement from a tab that heard the request and fenced itself, or — in v408 only — the reader confirming that exact tab was already closed; that override was removed in v409 because it could not stop a merely suspended tab resuming. Honest limits: a pre-v391 tab has no presence record or handshake listener; clearing site data can erase recovery, exported .json remains the only guaranteed copy. BSB untouched. Cache v408. */
@@ -3531,7 +3532,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 410;
+const RADAR_BUILD = 411;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -3745,7 +3746,21 @@ async function pausedRecoveryCopyText(older) {
      what catches those landing mid-capture.
      A write after the final check is after
      the snapshot point and rides the next
-     copy, never half-in this one. */
+     copy, never half-in this one.
+     Validate paused copy payload v411
+     (Copilot): matching before-and-after
+     signatures alone do not prove the
+     payload captured between them. A
+     cross-tab sequence that changes two
+     radar.* keys during the key-by-key
+     capture and restores the originals
+     before the final check leaves the
+     signatures equal around a mixed
+     currentData. The captured radar.*
+     values are therefore compared
+     directly with the signed localStorage
+     state on both sides; a mismatch
+     retries the capture whole. */
   const deadline = Date.now() + 10000;
   const stableText = value => {
     const seen = new WeakSet();
@@ -3762,7 +3777,7 @@ async function pausedRecoveryCopyText(older) {
       });
     } catch (e) { return null; }
   };
-  const localSignature = () => {
+  const localEntries = () => {
     try {
       const entries = [];
       for (let i = 0; i < localStorage.length; i++) {
@@ -3772,8 +3787,27 @@ async function pausedRecoveryCopyText(older) {
       }
       entries.sort((a, b) =>
         a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0);
-      return stableText(entries);
+      return entries;
     } catch (e) { return null; }
+  };
+  const localSignature = entries =>
+    entries ? stableText(entries) : null;
+  /* The payload itself, not just the storage
+     around it: captured radar.* values must
+     equal the signed state's radar.* values,
+     key for key, or the capture straddled a
+     change-and-restore and is mixed. */
+  const currentDataMatches = (entries, data) => {
+    if (!entries || !data ||
+        typeof data !== "object") {
+      return false;
+    }
+    const signed = entries.filter(entry =>
+      entry[0].indexOf("radar.") === 0);
+    const captured = Object.keys(data).sort()
+      .map(k => [k, data[k]]);
+    return stableText(signed) ===
+      stableText(captured);
   };
   const rowsSignature = rows => stableText(
     rows.slice().sort((a, b) => {
@@ -3790,7 +3824,9 @@ async function pausedRecoveryCopyText(older) {
   };
   const attempt = async () => {
     if (Date.now() >= deadline) return null;
-    const beforeLocal = localSignature();
+    const beforeEntries = localEntries();
+    const beforeLocal =
+      localSignature(beforeEntries);
     const beforeMarker = recoveryWriteMarker();
     if (beforeLocal === null ||
         beforeMarker.inflight > 0) {
@@ -3828,7 +3864,9 @@ async function pausedRecoveryCopyText(older) {
         malformedRecoveryRows.slice(),
       recoveryRows: rows
     };
-    const capturedLocal = localSignature();
+    const capturedEntries = localEntries();
+    const capturedLocal =
+      localSignature(capturedEntries);
     const rowsAfter = await readRows();
     if (!rowsAfter) return null;
     /* Let a broadcast from a write that started
@@ -3836,12 +3874,18 @@ async function pausedRecoveryCopyText(older) {
        as the Export snapshot road does. */
     await new Promise(resolve =>
       setTimeout(resolve, 0));
-    const afterLocal = localSignature();
+    const afterEntries = localEntries();
+    const afterLocal =
+      localSignature(afterEntries);
     const afterMarker = recoveryWriteMarker();
     if (capturedLocal === null ||
         afterLocal === null ||
         beforeLocal !== capturedLocal ||
         capturedLocal !== afterLocal ||
+        !currentDataMatches(beforeEntries,
+          captured.currentData) ||
+        !currentDataMatches(afterEntries,
+          captured.currentData) ||
         beforeMarker.text !== afterMarker.text ||
         afterMarker.inflight > 0 ||
         rowsSignature(rows) !==
@@ -35233,7 +35277,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v410";
+const OFFLINE_CACHE = "radar-reference-completion-v411";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

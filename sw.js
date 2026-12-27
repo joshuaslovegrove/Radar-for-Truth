@@ -1,4 +1,4 @@
-/* v410 consistent paused copy (paused-recovery copy captures under the recovery/export lock with before-and-after localStorage, marker, and recovery-row change checks; a write interleaving between the IndexedDB read and data capture retries whole, repeated change fails closed with no mixed copy). */
+/* v411 validate paused copy payload (captured currentData radar.* values compared directly with the signed localStorage state on both sides of the paused-recovery capture; a two-key change-and-restore during the key-by-key read retries whole instead of passing mixed under matching signatures). */
 /* v409 no closed-tab override (reader assertion removed as shutdown proof, including v408 attestation records; recovery stays paused until older presence is removed, reloads, or acknowledges standing down, with a separate labeled paused-recovery copy for stale records). */
 /* v408 stale presence handshake (snapshot recovery requires an older tab's shutdown/reload proof — record gone, reloaded build, stood-down acknowledgement, reader-confirmation road removed in v409 — however silent that tab has been). */
 /* v407 fence pre-v406 recovery (snapshot recovery announces this build, then stands down unchecked while an active older-build tab stands, rechecked after the snapshot read; presence heartbeats so a crashed tab's record goes inactive). */
@@ -824,7 +824,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v410";
+const CACHE = "radar-reference-completion-v411";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
@@ -869,7 +869,7 @@ self.addEventListener("activate", e => {
          claim() already fired. */
       try {
         client.postMessage({ type: "radar-build-active",
-          build: 410 });
+          build: 411 });
       } catch (e) { /* tab already gone */ }
     }));
 });
