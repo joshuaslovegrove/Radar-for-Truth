@@ -1,3 +1,4 @@
+/* Save/search/audio v351 (Joshua Dec 26, 2026 7:34 PM): Save to Journal confirms in the button itself — Saved \u2713 with one subtle settle, no extra UI — across the word panel, Fruit mirror, bridge rows, Journal, Guided Trail note, and Foundations reflect; storage failure never flashes. Search gains a quiet Ctrl/\u2318 K road beside the existing / shortcut, named in Guide and on the Search tab tooltip/aria-keyshortcuts, no permanent chrome. A compact Listen/Pause pill stands beside the chapter title and mirrors the chapter bar and mini-player state. BSB untouched. Cache v351. */
 /* Typography polish v350 (Joshua Dec 26, 2026 7:32 PM): reading line-height tightens 1.75 to 1.68 (Kid 1.9 to 1.85, Easy reading keeps 1.95), verse paragraphs and BSB blocks share one 16px rhythm, editorial/day headings take consistent top/bottom air, and the gold active-verse highlight softens in both themes so long verses keep text contrast (dark 8.65 to 9.85, light 13.14 to 14.04) with accent bar and underlined number unchanged. BSB untouched. Cache v350. */
 /* Word density v349 (Joshua Dec 26, 2026 7:31 PM): with Study marks on, traced words keep the solid dim underline and untraced words carry a very faint dotted underline, so the eye stops hunting for which words are live; marks off stays fully calm, every word still taps either way, hover/focus shape matches (solid traced, dotted untraced). Every untraced dive opens the same empty-state card — no root card yet, not a dead end, nothing guessed — Kid in smaller words. BSB untouched. Cache v349. */
 /* Quieter deep-dive header v348 (Joshua Dec 26, 2026 7:30 PM): one consistent quiet header inside a word dive — Saved path, back, depth, and close stand as plain words, not filled pills; scrolling deep collapses the pinned verse to its reference line and rests Saved path, scrolling back up (or to the top) brings the whole header back. Walks and an open Saved path rest the collapse; Easy reading keeps the verse text. Bottom tabs and the top Guide/place/Settings row stay as they are outside the dive. BSB untouched. Cache v348. */
@@ -4724,7 +4725,7 @@ function applyBulletSystem() {
 const $ = id => document.getElementById(id);
 const els = {};
 ["placePillBtn","pickerPanel","pickerTitle","pickerBody","pickerQuick",
- "pickerBack","pickerCancel","pickerFilterForm","pickerFilterInput","pickerFilterStatus","bookNote","overviewToggle","contextCard","chapterHeading","verses",
+ "pickerBack","pickerCancel","pickerFilterForm","pickerFilterInput","pickerFilterStatus","bookNote","overviewToggle","contextCard","chapterHeading","chapterListenBtn","verses",
  "panel","panelBackdrop","panelBody","panelFoot","panelVerse","panelTrail","panelTrailBtn",
  "panelDepthPill",
  "panelDrag",
@@ -7650,6 +7651,7 @@ function renderGuidedTrailStop(box) {
     delete r.notes[stopIdx];
     saveGuidedTrailProgress(all);
     noteStatus.textContent = "Saved to today's Journal ✓";
+    flashSaveConfirmation(saveNote, "Save note to Journal");
   });
   card.appendChild(saveNote);
   card.appendChild(noteStatus);
@@ -10260,6 +10262,7 @@ function renderChapter() {
   const data = validBookData(meta);
   updatePickerLabels();
   els.chapterHeading.textContent = meta.name + " " + chapter;
+  if (typeof paintListen === "function") paintListen();
   const atStart = bookIdx === 0 && chapter === 1;
   const atEnd = bookIdx === BOOKMETA.length - 1 && chapter === meta.chapters;
   $("prevChapter").disabled = atStart;
@@ -12260,8 +12263,43 @@ function stepListenVerse(delta) {
   speakListenVerse(target);
   if (wasPaused && listen.mode === "playing") pauseListen("manual");
 }
+function paintChapterListenBtn() {
+  const btn = els.chapterListenBtn;
+  if (!btn) return;
+  btn.classList.toggle("hidden", !listenSupported);
+  if (!listenSupported) return;
+  const meta = BOOKMETA[bookIdx];
+  if (listen.mode === "playing") {
+    btn.textContent = "⏸ Pause";
+    btn.setAttribute("aria-label",
+      "Pause listening at " + listenRefText());
+  } else if (listen.mode === "paused") {
+    btn.textContent = "▶ Resume";
+    btn.setAttribute("aria-label",
+      "Resume listening at " + listenRefText());
+  } else if (listen.mode === "done") {
+    btn.textContent = "▶ Again";
+    btn.setAttribute("aria-label",
+      "Listen to " + BOOKMETA[listen.book].name + " " +
+      listen.chapter + " again from verse 1");
+  } else {
+    btn.textContent = "▶ Listen";
+    btn.setAttribute("aria-label",
+      "Listen to " + meta.name + " " + chapter +
+      " read aloud, from verse " + anchorVerse);
+  }
+  btn.setAttribute("aria-pressed",
+    listen.mode === "playing" ? "true" : "false");
+}
+function toggleChapterListen() {
+  if (listen.mode === "playing") pauseListen("manual");
+  else if (listen.mode === "paused") resumeListen();
+  else if (listen.mode === "done") startListen(1);
+  else startListen(anchorVerse);
+}
 function paintListen() {
   if (!els.listenBar) return;
+  paintChapterListenBtn();
   const active = listen.mode === "playing" ||
     listen.mode === "paused";
   /* v297 merge: while listening, the thumb-level
@@ -12296,7 +12334,13 @@ function paintListen() {
     }
   } else if (els.chapterHeading &&
       els.listenBar.parentNode === els.chapterNav) {
-    els.chapterHeading.after(els.listenBar);
+    const headingRow = els.chapterHeading.parentNode;
+    if (headingRow &&
+        headingRow.classList.contains("chapter-heading-row")) {
+      headingRow.after(els.listenBar);
+    } else {
+      els.chapterHeading.after(els.listenBar);
+    }
   }
   const meta = BOOKMETA[bookIdx];
   if (listen.mode === "playing") {
@@ -12759,12 +12803,12 @@ function makeVerseNum(v) {
   return num;
 }
 if (els.listenToggle) {
-  els.listenToggle.addEventListener("click", () => {
-    if (listen.mode === "playing") pauseListen("manual");
-    else if (listen.mode === "paused") resumeListen();
-    else if (listen.mode === "done") startListen(1);
-    else startListen(anchorVerse);
-  });
+  els.listenToggle.addEventListener("click",
+    toggleChapterListen);
+}
+if (els.chapterListenBtn) {
+  els.chapterListenBtn.addEventListener("click",
+    toggleChapterListen);
 }
 if (els.listenStop) {
   els.listenStop.addEventListener("click", () => stopListen());
@@ -16052,6 +16096,34 @@ function renameTrail(entryId, trailId, name) {
   trail.name = clean;
   return saveJournal(entries);
 }
+/* Save/search/audio v351: one immediate, subtle
+   confirmation in the Save button itself — Saved \u2713
+   with a gentle settle, then the button stands ready
+   again. No toast, no extra UI; the plain-words status
+   beside it still names exactly what saved. Callers
+   flash only after a true save, never on storage
+   failure. Reduced motion rests the settle in CSS. */
+const saveConfirmationTimers = new WeakMap();
+function flashSaveConfirmation(btn, restoreLabel) {
+  if (!btn) return;
+  const restore = restoreLabel ||
+    btn.dataset.saveRestoreLabel || btn.textContent;
+  btn.dataset.saveRestoreLabel = restore;
+  const oldTimer = saveConfirmationTimers.get(btn);
+  if (oldTimer) clearTimeout(oldTimer);
+  btn.textContent = "Saved \u2713";
+  btn.classList.remove("save-confirm-pop");
+  void btn.offsetWidth;
+  btn.classList.add("saved-flash", "save-confirm-pop");
+  const timer = setTimeout(() => {
+    if (btn.isConnected && btn.textContent === "Saved \u2713") {
+      btn.textContent = restore;
+    }
+    btn.classList.remove("saved-flash", "save-confirm-pop");
+    saveConfirmationTimers.delete(btn);
+  }, 2200);
+  saveConfirmationTimers.set(btn, timer);
+}
 /* One quiet bridge row: button + plain-words confirmation.
    action() appends; the reader never moves. */
 function bridgeRow(label, aria, confirm, confirmAgain, action) {
@@ -16074,6 +16146,10 @@ function bridgeRow(label, aria, confirm, confirmAgain, action) {
     const taps = Number(btn.dataset.taps || 0) + 1;
     btn.dataset.taps = String(taps);
     status.textContent = taps > 1 ? confirmAgain : confirm;
+    if (label.startsWith("Save") &&
+        btn.dataset.noSaveFlash !== "true") {
+      flashSaveConfirmation(btn, label);
+    }
   });
   row.append(btn, status);
   return row;
@@ -18481,21 +18557,14 @@ function renderPanel() {
     "Saved to Journal \u2713",
     () => {});
   const saveBtn = saveRow.querySelector(".bridge-btn");
+  saveBtn.dataset.noSaveFlash = "true";
   const saveStatus = saveRow.querySelector(".bridge-status");
   /* Minimalist cleanup v325: one tap saves; the
      button itself confirms Saved \u2713 briefly,
      then stands ready again. Add note (Fruit)
      stays optional, never required to save. */
-  const flashSaved = () => {
-    saveBtn.textContent = "Saved \u2713";
-    saveBtn.classList.add("saved-flash");
-    setTimeout(() => {
-      if (saveBtn.isConnected) {
-        saveBtn.textContent = "Save to Journal";
-        saveBtn.classList.remove("saved-flash");
-      }
-    }, 2200);
-  };
+  const flashSaved = () =>
+    flashSaveConfirmation(saveBtn, "Save to Journal");
   saveBtn.addEventListener("click", () => {
     /* One save v201: word/trail + note + tags in
        one tap. Empty note saves the word alone.
@@ -18786,12 +18855,14 @@ function renderPanel() {
       saveBtn.click();
       fruitSaveStatus.textContent =
         saveStatus.textContent || "";
-      fruitSaveBtn.textContent = saveBtn.textContent;
-      setTimeout(() => {
-        if (fruitSaveBtn.isConnected) {
-          fruitSaveBtn.textContent = "Save to Journal";
-        }
-      }, 2200);
+      if (saveBtn.textContent === "Saved \u2713") {
+        flashSaveConfirmation(fruitSaveBtn,
+          "Save to Journal");
+      } else {
+        fruitSaveBtn.textContent = "Save to Journal";
+        fruitSaveBtn.classList.remove(
+          "saved-flash", "save-confirm-pop");
+      }
     });
     fruitSaveRow.append(fruitSaveBtn, fruitSaveStatus);
     fruit.body.appendChild(fruitSaveRow);
@@ -27811,6 +27882,8 @@ function setJournalMode(mode) {
       "Saved on this device only.";
   if (els.journalSave) {
     els.journalSave.textContent = "Save";
+    els.journalSave.classList.remove(
+      "saved-flash", "save-confirm-pop");
     els.journalSave.setAttribute("aria-label",
       "Save");
   }
@@ -27873,6 +27946,7 @@ $("journalSave").addEventListener("click", () => {
     persistJournalDrafts();
     askPersistentStorage();
     els.journalStatus.textContent = "Saved in today's journal entry, under Daily check-in. Grace with setbacks — the journey always continues." + chipped + evictionSaveNote();
+    flashSaveConfirmation(els.journalSave, "Save");
     renderJournal();
     /* Zero dead ends v63: came from Doctrine, saved the
        check-in — the road back stands below the words. */
@@ -27916,6 +27990,7 @@ $("journalSave").addEventListener("click", () => {
       "Saved in today's journal entry (" +
       chapterStamp() + ")." + chipped +
       evictionSaveNote();
+    flashSaveConfirmation(els.journalSave, "Save");
     renderJournal();
     return;
   }
@@ -27940,6 +28015,7 @@ $("journalSave").addEventListener("click", () => {
   els.journalStatus.textContent =
     "Saved on this device (" + chapterStamp() + ")." +
     chipped + evictionSaveNote();
+  flashSaveConfirmation(els.journalSave, "Save");
   renderJournal();
 });
 
@@ -29667,11 +29743,16 @@ function renderFoundationsReflect(ws, text, i) {
       ref: "Foundations — " + ws.title,
       text: text + "\n" + body
     });
-    saveJournal(entries);
+    if (!saveJournal(entries)) {
+      status.textContent = storageFailText() +
+        " Your reflection stays in the box.";
+      return;
+    }
     noteWordSaved();
     saved.saved = true;
     persistReflect(true);
     status.textContent = "✓ Saved to your journal, on this device.";
+    flashSaveConfirmation(saveBtn, "Save reflect to journal");
   });
   div.append(p, area, saveBtn, status);
   return div;
@@ -30831,7 +30912,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v350";
+const OFFLINE_CACHE = "radar-reference-completion-v351";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
@@ -32551,15 +32632,35 @@ setupContinuity();
 setupCopyFilter();
 /* Quiet reliability v86: invisible keyboard shortcuts
    for desktop and tablet. Nothing shows on screen;
-   nothing hijacks typing. "/" opens Search and focuses
-   its input; Escape closes the topmost surface only
+   nothing hijacks typing. "/" or Ctrl/\u2318 K opens
+   Search and focuses its input (Ctrl/\u2318 K also works
+   from a writing box; drafts stay saved); Escape closes
+   the topmost surface only
    (verse pill, deep-dive sheet, Choose a book,
    Settings, Help); Space toggles Listen only while
    playback is active and focus is not on a button or
    link, whose own Space activation always wins.
    Arrows live in the reader handler above: word
    stepping with the sheet open, chapters otherwise. */
+function openSearchShortcut() {
+  if (trailFocus) return;
+  if (!els.panel.classList.contains("hidden")) {
+    closeSheetKeepPlace();
+  }
+  if (!els.pickerPanel.classList.contains("hidden")) {
+    closePicker();
+  }
+  closeAllSeedPopups(false);
+  showView("search");
+  if (els.searchInput) els.searchInput.focus();
+}
 document.addEventListener("keydown", e => {
+  if ((e.ctrlKey || e.metaKey) && !e.altKey &&
+      String(e.key || "").toLowerCase() === "k") {
+    e.preventDefault();
+    openSearchShortcut();
+    return;
+  }
   if (e.ctrlKey || e.metaKey || e.altKey) return;
   const t = e.target;
   const typing = t && (t.tagName === "INPUT" ||
@@ -32625,14 +32726,7 @@ document.addEventListener("keydown", e => {
   if (e.key === "/") {
     if (trailFocus) return;
     e.preventDefault();
-    if (!els.panel.classList.contains("hidden")) {
-      closeSheetKeepPlace();
-    }
-    if (!els.pickerPanel.classList.contains("hidden")) {
-      closePicker();
-    }
-    showView("search");
-    if (els.searchInput) els.searchInput.focus();
+    openSearchShortcut();
     return;
   }
   if (e.key === " " || e.key === "Spacebar") {

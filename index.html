@@ -167,7 +167,7 @@ if(q.get('mode')==='kid')document.body.classList.add('trail-focus');}}catch(e){}
         <button id="settingsListenSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Listen</strong><span id="settingsListenStatus">Normal speed</span></button>
         <button id="settingsBackupSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Backup</strong><span id="settingsBackupStatus">Never backed up</span></button>
         <button id="settingsOfflineSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Offline</strong><span id="settingsOfflineStatus">Offline: checking…</span></button>
-        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v350 · licenses</span></button>
+        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v351 · licenses</span></button>
         <button id="howtoBtn" class="settings-seed-pill settings-guide-seed" type="button"
           data-guide-context="settings" aria-haspopup="dialog"
           aria-expanded="false" aria-controls="seedPopup"
@@ -302,7 +302,7 @@ What happened, or what I wish for:</textarea>
       </div>
       <div id="settingsSourcesBody" class="settings-popup-body hidden">
         <p class="study-popup-intro">Where every word and source comes from.</p>
-        <p class="aa-version">Radar for Truth — v350</p>
+        <p class="aa-version">Radar for Truth — v351</p>
         <div class="study-popup-choices">
           <button id="bsbCountsChoice" class="study-popup-choice"
             type="button" aria-haspopup="dialog"
@@ -816,7 +816,11 @@ What happened, or what I wish for:</textarea>
 
     <p class="legend" id="marksLegend"><span class="deep-example">Solid underline</span> = traced deep dive. <span class="plain-example">Faint dots</span> = not yet traced — still taps, says so plainly.</p>
 
-    <h2 id="chapterHeading" class="chapter-heading"></h2>
+    <div class="chapter-heading-row">
+      <h2 id="chapterHeading" class="chapter-heading"></h2>
+      <button id="chapterListenBtn" class="btn chapter-listen-btn hidden" type="button"
+        aria-label="Listen to this chapter read aloud" aria-pressed="false">▶ Listen</button>
+    </div>
     <!-- Deep-link landing v191: the shared verse is
          the first context a friend meets. This quiet
          hint stands with the chapter, dismissible,
@@ -1625,7 +1629,7 @@ What happened, or what I wish for:</textarea>
         <li><strong>Tab</strong> into the chapter lands on one word — the whole chapter is one stop, never hundreds. Then <strong>←</strong> and <strong>→</strong> walk word to word, <strong>↑</strong> and <strong>↓</strong> jump verse to verse, <strong>Home</strong> and <strong>End</strong> go to the start or end of the verse, and <strong>Enter</strong> opens the word. Verse numbers work the same way with the arrow keys. Screen readers hear each word named traced or not yet traced, with its reference.</li>
         <li><strong>Tab</strong> moves through buttons and links; the focused one shows a clear outline ring.</li>
         <li><strong>←</strong> and <strong>→</strong> away from the words — previous or next chapter while reading; previous or next word while a word panel is open. Tab cycles inside an open panel or popup, and closing returns focus to the word you opened.</li>
-        <li><strong>/</strong> — open Search and put the cursor in the search box. It never fires while you are typing.</li>
+        <li><strong>/</strong> — open Search and put the cursor in the search box. <strong>Ctrl/⌘ K</strong> does the same. <strong>/</strong> never fires while you are typing; <strong>Ctrl/⌘ K</strong> works even from a writing box, and your draft stays saved.</li>
         <li><strong>?</strong> — open this shortcut list. It never fires while you are typing, and it is separate from the small <strong>?</strong> lesson marks in the word panel.</li>
         <li><strong>Space</strong> — pause or resume Listen while it is playing, unless a button is focused (then Space presses that button, as usual).</li>
         <li><strong>Esc</strong> — close the topmost open thing: a popup, the word panel, the book picker, Settings, or this Guide. With a <strong>← Return to …</strong> pill standing and nothing above it, Esc returns to that tool; while typing, Esc only dismisses the pill.</li>
@@ -2188,7 +2192,9 @@ What happened, or what I wish for:</textarea>
 </div>
 <nav class="tabs" aria-label="Main">
   <button class="tab active" data-view="read" type="button">Read</button>
-  <button class="tab" data-view="search" type="button">Search</button>
+  <button class="tab" data-view="search" type="button"
+    title="Search — press / or Ctrl/⌘ K"
+    aria-keyshortcuts="/ Control+K Meta+K">Search</button>
   <button class="tab" data-view="study" type="button">Study</button>
   <button class="tab" data-view="journal" type="button">Journal</button>
 </nav>

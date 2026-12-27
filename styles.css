@@ -6116,3 +6116,32 @@ html[data-dive-mode="kid"] .verses{line-height:1.85}
 #view-read .chapter-heading{margin-top:12px; margin-bottom:8px}
 html[data-theme="dark"]{--highlight:#3E3220}
 html[data-theme="light"]{--highlight:#F7EBCB}
+
+/* Save/search/audio v351 (Joshua Dec 26, 2026 7:34 PM):
+   Save confirms in the button itself with one subtle
+   settle; a compact Listen/Pause pill stands beside
+   the chapter title. Shape and words carry the state,
+   never color alone; reduced motion rests the settle;
+   print carries neither pill nor flash. */
+.chapter-heading-row{display:flex;align-items:center;
+  flex-wrap:wrap;gap:10px 12px;margin:12px 6px 8px}
+#view-read .chapter-heading-row .chapter-heading{
+  margin:0;min-width:0;overflow-wrap:anywhere}
+.chapter-listen-btn{flex:none;margin-left:auto;
+  min-height:48px;border-radius:999px;
+  padding:8px 16px;font-weight:bold;white-space:nowrap}
+.chapter-listen-btn.hidden{display:none}
+.chapter-listen-btn[aria-pressed="true"]{
+  text-decoration:underline;text-underline-offset:4px}
+html[data-easy="on"] .chapter-listen-btn{
+  min-height:60px;padding:10px 20px}
+.save-confirm-pop{animation:saveConfirmPop .45s ease-out}
+@keyframes saveConfirmPop{
+  0%{transform:scale(1)}
+  35%{transform:scale(1.035)}
+  100%{transform:scale(1)}
+}
+@media (prefers-reduced-motion: reduce){
+  .save-confirm-pop{animation:none}
+}
+@media print{.chapter-listen-btn{display:none !important}}

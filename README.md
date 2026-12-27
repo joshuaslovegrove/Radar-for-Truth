@@ -6165,3 +6165,39 @@ via OpenBible.info are CC BY 4.0. Full list in
       alone.
     Download All unchanged, 217 files, about
     92 MB. Cache v350.
+
+225dk. Save/search/audio v351
+    (Dec 26, 2026; Joshua 7:34 PM).
+    Points:
+    - Save to Journal confirms in
+      the button itself: Saved ✓
+      with one subtle settle, then
+      ready again. No toast, no
+      extra UI; the status line
+      still names what saved.
+      Word panel, Fruit mirror,
+      bridge rows, Journal,
+      Guided Trail note, and
+      Foundations reflect share
+      it; storage failure never
+      flashes. Reduced motion
+      rests the settle.
+    - Quiet search road: / or
+      Ctrl/⌘ K opens Search with
+      the cursor in the box.
+      Ctrl/⌘ K works from a
+      writing box too, draft
+      saved. Guide names it; the
+      Search tab carries the
+      tooltip and aria-keyshortcuts.
+      No permanent chrome.
+    - Compact Listen/Pause pill
+      beside the chapter title,
+      mirroring the chapter bar
+      and mini-player: Listen,
+      Pause, Resume, Again, with
+      the exact reference in its
+      label. Unsupported browsers
+      hide it; print hides it.
+    Download All unchanged, 217 files, about
+    92 MB. Cache v351.
