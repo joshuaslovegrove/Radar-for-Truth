@@ -1,3 +1,11 @@
+/* Morphology points pill + popup v446 (Joshua
+   Dec 27 2026, 4:42 PM screenshot, Joshua
+   24:1 Original order): the five how-to-read
+   points no longer stand inline above the
+   cards — a "How to read these cards" pill
+   opens them in the shared seed popup, one
+   nested level max, Close returns exact.
+   Cache v446. */
 /* Read full entry pill + popup v445 (Joshua
    Dec 27 2026, 4:39 PM screenshot, Expand,
    Joshua 24:1 Person background): the Who &
@@ -3915,7 +3923,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 445;
+const RADAR_BUILD = 446;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -14240,6 +14248,13 @@ function makeLearnMore(label, body, extraClass, id) {
   body.classList.add("learn-more-body", "hidden");
   wrap.append(pill, body);
   return wrap;
+}
+/* Points pill v446: a standing multi-point
+   explainer rests behind one pill popup. */
+function pointsPill(label, node, extraClass) {
+  const body = document.createElement("div");
+  body.appendChild(node);
+  return makeLearnMore(label, body, extraClass || "");
 }
 function setupLearnMorePopups() {
   document.querySelectorAll("details.honesty-fold")
@@ -28384,7 +28399,12 @@ function appendMorphRibbon(parent, opts) {
       "a card to see its parsing here. [Brackets] mark " +
       "words supplied in English; <angle brackets> " +
       "mark Greek best left untranslated.";
-  body.appendChild(intro);
+  /* v446 (Joshua Dec 27, 2026 4:42 PM): the five
+     how-to-read points stand behind a pill popup,
+     never inline above the cards. */
+  body.appendChild(pointsPill(
+    "How to read these cards", intro,
+    "morph-intro-more"));
   const slot = document.createElement("div");
   slot.className = "morph-slot";
   const loading = document.createElement("p");
@@ -28815,7 +28835,8 @@ function appendBranchTopics(slot, e) {
     "standing in a verse the topic carries. " +
     "Scripture quoted in a topic is exact BSB; " +
     "the selection is Radar's.";
-  pill.body.appendChild(intro);
+  pill.body.appendChild(pointsPill(
+    "How these links work", intro));
   links.forEach(link => {
     const t = link.topic;
     const sub = seedPill(pill.body, "threads-topic-" + t.id,
@@ -30462,7 +30483,8 @@ function appendTreasury(thread, origin, forms) {
       "votes (top ten per verse at most); more stand in " +
       "the full Treasury. A range preview shows its first " +
       "verse; verse text is exact BSB.";
-    tskPill.body.appendChild(note);
+    tskPill.body.appendChild(pointsPill(
+      "About these cross-references", note));
     const list = document.createElement("div");
     list.className = "ref-preview-list";
     /* Seed explainers v102 scroll cut: three see-also
@@ -32107,7 +32129,8 @@ function appendSenses(parent, numbers, opts) {
         (hebrew ? " — Qal, Piel, Hiphil and kin are Hebrew " +
           "verb stems, shapes of the verb" : "") +
         ". Context picks the sense in each verse.";
-      body.appendChild(note);
+      body.appendChild(pointsPill(
+        "About these senses", note));
       /* Sense spectrum v323 (Guided, Root Senses
          popup): how STEPBible glosses this same
          lemma across verses, from the bundled
@@ -34282,7 +34305,8 @@ function renderLemma(num, entry, hint) {
       "\u201cOriginal order \u00b7 morphology.\u201d This list " +
       "holds every occurrence, so no single parsing " +
       "badge stands here.";
-    facts.appendChild(limits);
+    facts.appendChild(pointsPill(
+      "About this list", limits));
   }
   const glossCounts = {};
   occRefs.forEach(o => { glossCounts[o.gloss] = (glossCounts[o.gloss] || 0) + 1; });
@@ -34388,7 +34412,8 @@ function renderLemma(num, entry, hint) {
   /* Natural order v309: Root picture after the lexicon
      stack, then the gloss filter and its note, then
      every verse last. */
-  body.append(lemmaRootHost, spreadBox, note);
+  body.append(lemmaRootHost, spreadBox,
+    pointsPill("About these glosses", note));
 
   const verseBox = document.createElement("div");
   verseBox.className = "lemma-verses";
@@ -38712,7 +38737,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v445";
+const OFFLINE_CACHE = "radar-reference-completion-v446";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

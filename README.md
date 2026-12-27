@@ -10042,6 +10042,22 @@ via OpenBible.info are CC BY 4.0. Full list in
     nested level max; Close returns exact.
     Cache v445.
 
+225hb. Morphology points pill + popup v446
+    (Joshua Dec 27 2026, 4:42 PM screenshot,
+    Joshua 24:1 Original order): the five
+    how-to-read points no longer stand inline
+    above the cards — a "How to read these
+    cards" pill opens them in the shared seed
+    popup. Sweep (Joshua 4:43 PM, "Find
+    other places like that too"): Real-life
+    topics intro, Treasury cross-reference
+    note, Senses note, lemma limits, and
+    lemma gloss note fold behind pill popups
+    the same way. Compare-tiers intro and
+    STEPBible credit stay standing (anchor
+    honesty, license). One nested level
+    max; Close returns exact. Cache v446.
+
 ## Design hierarchy (for builders)
 
 Moved out of the reader Guide in v377; readers
