@@ -9268,6 +9268,78 @@ via OpenBible.info are CC BY 4.0. Full list in
     Download All unchanged, 217 files, about
     92 MB. Cache v419.
 
+225gb. Deferred replay binding v420
+    - Fact-check first: the
+      recovery row already
+      carried deferredImportId
+      since v397, and reload
+      already discarded a
+      waiting write superseded
+      by a save newer than its
+      window's end. A rollback
+      must not discard it: the
+      waiting save is newer
+      than the pre-import
+      state rollback restores,
+      so it lands after it. A
+      post-import digest would
+      block the intended
+      replay over the imported
+      key, so none was added.
+    - The real gaps were in
+      memory. The queued op
+      carried no window id or
+      stamp, so a flush after
+      a second import started
+      and ended between polls
+      replayed the stale save
+      over that import, unlike
+      reload. And a quota-
+      refused flush dropped
+      the op from the queue
+      while the failure path
+      overwrote its flagged
+      recovery row unflagged.
+    - The op now carries its
+      window id and stamp.
+      Flush applies reload's
+      superseded rule before
+      replaying; a refused key
+      stays queued, its flagged
+      row restored, retrying
+      quietly with backoff. A
+      refused attempt's own
+      commit envelope never
+      supersedes itself, in
+      flush or on reload. Keys
+      that landed stay landed:
+      each key holds
+      independent words, and
+      rolling landed keys back
+      could lose them and
+      itself fail on quota.
+    - Honest limits: a tab
+      older than v420 flushes
+      unbound, so reload older
+      tabs. Clearing site data
+      can erase recovery;
+      exported .json remains
+      the only guaranteed copy.
+    - Test cases: second
+      import superseding a
+      stale replay, rollback
+      control still landing,
+      quota partial flush with
+      landed key standing,
+      refused key pending and
+      flagged then retrying
+      whole, in
+      scripts/test-recovery-conflict.mjs
+      (732 cases).
+    BSB untouched.
+    Download All unchanged, 217 files, about
+    92 MB. Cache v420.
+
 ## Design hierarchy (for builders)
 
 Moved out of the reader Guide in v377; readers

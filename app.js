@@ -1,3 +1,28 @@
+/* Deferred replay binding v420 (Gemini audit,
+   Joshua Dec 27 2026 1:44 AM): fact-check first —
+   the recovery row already carried deferredImportId
+   since v397 and reload already discarded a waiting
+   write superseded by a save newer than its window's
+   end, and a rollback must not discard it either,
+   since the save is newer than the pre-import state
+   rollback restores. The real gaps were in memory:
+   the queued op carried no window id or stamp, so a
+   flush after a second import had started and ended
+   between polls replayed the stale save over that
+   import, unlike reload; and a quota-refused flush
+   dropped the op from the queue while the failure
+   path overwrote its flagged recovery row unflagged.
+   The op now carries its window id and stamp, flush
+   applies the same superseded rule as reload, and a
+   refused key stays queued with its flagged row
+   restored, retrying quietly with backoff. Keys that
+   landed stay landed: each key holds independent
+   words, and rolling landed keys back could lose
+   them and itself fail on quota. Honest limits: a
+   tab older than v420 flushes unbound, so reload
+   older tabs; clearing site data can erase
+   recovery; exported .json remains the only
+   guaranteed copy. BSB untouched. Cache v420. */
 /* Save/import race recheck v419 (locks audit, Joshua Dec 27 2026 1:39 AM): fact-check first — the import already holds the exclusive Web Lock (radar-recovery-export, v395/v396) across crash recovery, consistent capture, digest, snapshot persistence verified by read-back (v403), the import mutation, and rollback, so wrapping it again would change nothing. The real remaining gap was the ordinary-save TOCTOU: safeLocalSet/safeLocalRemove checked for an import window, then wrote, so a tab suspended between check and write could land mid-import and be overwritten by the import (or overwrite it), with pending cleared and recovery deleted. Ordinary saves are synchronous and cannot queue on a Web Lock, so the write now rechecks for any import window that started since the check — ended or not, since the import may have finished while this tab was suspended — and converts the save into a deferred save (pending plus flagged recovery) that replays after the import. The deferred flush rechecks the same way. Honest limits: a tab older than v419 does not recheck, so reload older tabs; a save whose import window record was pruned or overwritten by a later import from the same tab before the recheck can still be missed, though a later import record also started since the check and is caught; clearing site data can erase recovery; exported .json remains the only guaranteed copy. BSB untouched. Cache v419. */
 /* Consistent snapshot capture v418 (Copilot, Joshua Dec 27 2026 1:10 AM): captureImportSnapshotData read localStorage key by key, so the v417 digest could faithfully bind a mixed object if a cross-tab write landed midway through capture. Capture now proves one consistent state before hashing: the exact radar.* key/value set is read before, captured, and read after, and the captured payload itself must match both surrounding sets key for key, so a two-key change-and-restore during capture mismatches and retries whole. If the state never stands still across bounded attempts, the import stops before hashing, persisting, or touching data, with a plain message and the backup still chosen. Honest limits: a tab older than v418 still captures unchecked, so reload older tabs; a write after the final comparison is after the snapshot point and is an ordinary later save the import window defers or rollback preserves; clearing site data can erase recovery; exported .json remains the only guaranteed copy. BSB untouched. Cache v418. */
 /* Snapshot content integrity v417 (Copilot, Joshua Dec 27 2026 12:58 AM): parseImportSnapshotRow accepted any radar.* keys with string values, so a valid-looking but incomplete or altered pre-import snapshot could pass identity and shape checks and be restored over partial import data. The exact snapshot contents are now bound by a SHA-256 digest over a canonical manifest naming the window and every sorted key and value. The digest is written to the import window before the snapshot is persisted and is carried by the snapshot payload and stored row; recovery recomputes it and any missing key, extra key, changed value, or digest mismatch is damaged, preserved untouched, never restored, never deleted, with recovery and Export failing closed. Honest limits: a pre-v417 persisted snapshot has no window-bound digest and now fails closed until dealt with; a tab older than v417 still accepts altered contents, so reload older tabs; clearing site data can erase recovery; exported .json remains the only guaranteed copy. BSB untouched. Cache v417. */
@@ -3542,7 +3567,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 419;
+const RADAR_BUILD = 420;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -5260,7 +5285,7 @@ function hideImportWaitNotice() {
     if (box) box.classList.add("hidden");
   } catch (e) { /* best-effort */ }
 }
-function scheduleDeferredImportFlush() {
+function scheduleDeferredImportFlush(delay) {
   if (!deferredImportWrites.length ||
       deferredImportTimer) {
     return;
@@ -5268,7 +5293,52 @@ function scheduleDeferredImportFlush() {
   deferredImportTimer = setTimeout(() => {
     deferredImportTimer = null;
     flushDeferredImportWrites();
-  }, 250);
+  }, delay || 250);
+}
+/* Deferred replay binding v420: the same
+   superseded rule reload applies to a flagged
+   recovery row, now applied to the in-memory
+   op before it replays. The import it waited
+   out — completion, rollback, or crash
+   recovery, all inside its window — never
+   supersedes it. A write stamped after that
+   window ended does: a second import that
+   started and ended between flush polls, or
+   a newer ordinary save, is genuinely newer
+   than the waiting words and must not be
+   overwritten by their replay. A window
+   record gone entirely means a later import
+   from that tab replaced it, so any newer
+   standing stamp supersedes, as on reload. */
+function deferredWriteSuperseded(op) {
+  if (!op.deferredImportId || !op.stamp) {
+    return false;
+  }
+  const win = readImportWindows().find(
+    w => w.id === op.deferredImportId);
+  const reclaimedAt = win
+    ? importWindowReclaimedAt(win) : null;
+  if (win && !win.endedAt && !reclaimedAt) {
+    return false;
+  }
+  const commit = readWriteCommit(op.key);
+  const standing = commit ? commit.stamp : null;
+  /* A refused flush attempt recorded its stamp
+     and committed words before the value write
+     was refused, so the standing commit can be
+     this op's own attempt. That never
+     supersedes it; the retry must still land. */
+  if (commit && commit.envelope &&
+      (op.removed ? commit.removed
+        : commit.value === op.value)) {
+    return false;
+  }
+  const windowEnd = win
+    ? (win.endedAt || reclaimedAt) : null;
+  return !!(standing &&
+    compareWriteStamps(standing, op.stamp) > 0 &&
+    (windowEnd === null ||
+      standing[0] > windowEnd));
 }
 function flushDeferredImportWrites() {
   if (!deferredImportWrites.length ||
@@ -5280,7 +5350,24 @@ function flushDeferredImportWrites() {
       importWindowSignaturesElsewhere();
     const queue = deferredImportWrites;
     deferredImportWrites = [];
+    let retryDelay = 0;
     queue.forEach(op => {
+      /* Deferred replay binding v420: a second
+         import, or a newer save, that landed
+         after this op's window ended supersedes
+         the waiting words. Discard the replay
+         instead of overwriting newer state;
+         pending and recovery clear only where
+         they still hold this op's words. */
+      if (deferredWriteSuperseded(op)) {
+        if (pendingFailedWrites[op.key] ===
+            op.value) {
+          delete pendingFailedWrites[op.key];
+          delete pendingWriteStamps[op.key];
+        }
+        recoveryDelete(op.key);
+        return;
+      }
       const landed = op.removed
         ? safeLocalRemoveNow(op.key)
         : safeLocalSetNow(op.key, op.value, op.quiet);
@@ -5296,10 +5383,34 @@ function flushDeferredImportWrites() {
           deferWriteDuringImport(op.key, op.value,
             op.quiet, op.removed, raced);
         }
+      } else {
+        /* Deferred replay binding v420: a
+           quota-refused key is not dropped from
+           the queue and its flagged recovery row
+           is restored — the failure path above
+           rewrote that row unflagged. Keys that
+           landed stay landed; this key retries
+           quietly with backoff, words pending
+           and in recovery meanwhile. */
+        op.attempts = (op.attempts || 0) + 1;
+        op.quiet = true;
+        recoveryPut(op.key,
+          op.removed ? "" : op.value, op.stamp,
+          { deferredImportId: op.deferredImportId,
+            removed: !!op.removed });
+        const at = deferredImportWrites.findIndex(
+          o => o.key === op.key);
+        if (at < 0) deferredImportWrites.push(op);
+        retryDelay = Math.max(retryDelay,
+          Math.min(30000,
+            250 * Math.pow(2, op.attempts)));
       }
     });
     if (!deferredImportWrites.length) {
       hideImportWaitNotice();
+    } else if (retryDelay) {
+      hideImportWaitNotice();
+      scheduleDeferredImportFlush(retryDelay);
     }
   };
   const window = importWindowActiveElsewhere();
@@ -5395,7 +5506,8 @@ function deferWriteDuringImport(key, value, quiet,
     { deferredImportId: window.id,
       removed: !!removed });
   const op = { key, value, quiet,
-    removed: !!removed };
+    removed: !!removed,
+    deferredImportId: window.id, stamp };
   const at = deferredImportWrites.findIndex(
     o => o.key === key);
   if (at >= 0) deferredImportWrites[at] = op;
@@ -6859,7 +6971,9 @@ function restoreRecoveryWritesLocked() {
             }
             const op = { key: row.key,
               value: row.value, quiet: true,
-              removed: !!row.removed };
+              removed: !!row.removed,
+              deferredImportId: row.deferredImportId,
+              stamp: rowStamp };
             const at = deferredImportWrites.findIndex(
               o => o.key === row.key);
             if (at >= 0) deferredImportWrites[at] = op;
@@ -6871,10 +6985,23 @@ function restoreRecoveryWritesLocked() {
             scheduleDeferredImportFlush();
             return;
           }
-          const standing = readWriteStamp(row.key);
+          const commit = readWriteCommit(row.key);
+          const standing = commit
+            ? commit.stamp : null;
           const windowEnd = win
             ? (win.endedAt || reclaimedAt) : null;
-          const superseded = standing &&
+          /* Deferred replay binding v420: a
+             refused flush attempt's own commit
+             envelope carries these exact words
+             under a stamp newer than the window;
+             that is this row's attempt, not a
+             newer save superseding it. */
+          const ownAttempt = commit &&
+            commit.envelope &&
+            (row.removed ? commit.removed
+              : commit.value === row.value);
+          const superseded = !ownAttempt &&
+            standing &&
             compareWriteStamps(standing, rowStamp) > 0 &&
             (windowEnd === null ||
               standing[0] > windowEnd);
@@ -36130,7 +36257,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v419";
+const OFFLINE_CACHE = "radar-reference-completion-v420";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

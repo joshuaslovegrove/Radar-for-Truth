@@ -38,7 +38,9 @@
    content integrity case, 12:58 AM; v418
    consistent snapshot capture case,
    Dec 27 1:10 AM; v419 save/import race
-   recheck case, Dec 27 1:39 AM).
+   recheck case, Dec 27 1:39 AM; v420
+   deferred replay binding case,
+   Dec 27 1:44 AM).
    Extracts compareWriteStamps and recoveryDecision
    from app.js itself, then simulates two tabs
    sharing one localStorage, one write-stamp map,
@@ -361,6 +363,7 @@ const KEY = "radar.journal";
     extract("showImportWaitNotice") + "\n" +
     extract("hideImportWaitNotice") + "\n" +
     extract("scheduleDeferredImportFlush") + "\n" +
+    extract("deferredWriteSuperseded") + "\n" +
     extract("flushDeferredImportWrites") + "\n" +
     extract("deferWriteDuringImport") + "\n" +
     extract("safeLocalSet") + "\n" +
@@ -517,6 +520,7 @@ const KEY = "radar.journal";
     extract("showImportWaitNotice") + "\n" +
     extract("hideImportWaitNotice") + "\n" +
     extract("scheduleDeferredImportFlush") + "\n" +
+    extract("deferredWriteSuperseded") + "\n" +
     extract("flushDeferredImportWrites") + "\n" +
     extract("deferWriteDuringImport") + "\n" +
     extract("safeLocalSet") + "\n" +
@@ -843,6 +847,7 @@ const KEY = "radar.journal";
     extract("showImportWaitNotice") + "\n" +
     extract("hideImportWaitNotice") + "\n" +
     extract("scheduleDeferredImportFlush") + "\n" +
+    extract("deferredWriteSuperseded") + "\n" +
     extract("flushDeferredImportWrites") + "\n" +
     extract("deferWriteDuringImport") + "\n" +
     extract("safeLocalSet") + "\n" +
@@ -1008,6 +1013,7 @@ const KEY = "radar.journal";
     extract("showImportWaitNotice") + "\n" +
     extract("hideImportWaitNotice") + "\n" +
     extract("scheduleDeferredImportFlush") + "\n" +
+    extract("deferredWriteSuperseded") + "\n" +
     extract("flushDeferredImportWrites") + "\n" +
     extract("deferWriteDuringImport") + "\n" +
     extract("safeLocalSet") + "\n" +
@@ -1658,6 +1664,7 @@ expect("newer presence save stands",
     extract("showImportWaitNotice") + "\n" +
     extract("hideImportWaitNotice") + "\n" +
     extract("scheduleDeferredImportFlush") + "\n" +
+    extract("deferredWriteSuperseded") + "\n" +
     extract("flushDeferredImportWrites") + "\n" +
     extract("deferWriteDuringImport") + "\n" +
     extract("recoveryPutNow") + "\n" +
@@ -1771,6 +1778,10 @@ expect("newer presence save stands",
             shared.refuseCompletedWindowOnce = false;
             throw new Error("storage refused");
           }
+        }
+        if (shared.refuseValueKeys &&
+            shared.refuseValueKeys.has(k)) {
+          throw new Error("quota at value");
         }
         if (shared.refuseRecoveryClaim &&
             k.indexOf(
@@ -5118,6 +5129,117 @@ expect("newer presence save stands",
       tabA.safeLocalSet(KEY, "plain words"), true);
     expect("save beside ended window value stands",
       shared.ls[KEY], "plain words");
+  }
+
+
+  /* Deferred replay binding v420: the queued
+     op carries its window id and stamp, flush
+     applies reload's superseded rule, and a
+     quota-refused key stays queued and flagged
+     instead of dropping. */
+  const seedRunningWindow = (shared, tab, id) => {
+    const now = Date.now();
+    shared.ls["radar-import-window:" + tab] =
+      JSON.stringify({
+        id, tab, startedAt: now,
+        heartbeatAt: now, phase: "running",
+        snapshotProtocol: 1,
+        snapshotPersisted: false,
+        snapshotDigest: null, completedAt: null,
+        build: 420, endedAt: null });
+    return now;
+  };
+  const endWindow = (shared, tab, completed) => {
+    const win = JSON.parse(shared.ls[
+      "radar-import-window:" + tab]);
+    win.completedAt = completed ? Date.now() : null;
+    win.endedAt = Date.now();
+    shared.ls["radar-import-window:" + tab] =
+      JSON.stringify(win);
+  };
+  {
+    /* Second import supersedes: save waits out
+       import one, import two starts and ends
+       between flush polls and replaces the
+       window record. The stale replay must not
+       overwrite import two, as on reload. */
+    const shared = freshShared();
+    const locks = makeLockManager();
+    const tabA = makeTabEnv("tabA", shared,
+      { locks }, 0);
+    const tabB = makeTabEnv("tabB", shared,
+      { locks }, 0);
+    seedRunningWindow(shared, "tabB", "tabB:imp1");
+    expect("deferred save waits out import one",
+      tabA.safeLocalSet(KEY, "waiting words"),
+      false);
+    tabB.safeLocalSet(KEY, "imported one");
+    endWindow(shared, "tabB", true);
+    await sleep(5);
+    seedRunningWindow(shared, "tabB", "tabB:imp2");
+    tabB.safeLocalSet(KEY, "imported two");
+    endWindow(shared, "tabB", true);
+    await sleep(500);
+    expect("stale replay does not overwrite import two",
+      shared.ls[KEY], "imported two");
+    expect("superseded replay pending cleared",
+      KEY in tabA.pendingFailedWrites, false);
+    expect("superseded replay recovery cleared",
+      KEY in shared.rows, false);
+  }
+  {
+    /* Rollback control: the waiting save is
+       newer than the pre-import state rollback
+       restores, so it still lands after it —
+       discarding on rollback would lose words. */
+    const shared = freshShared();
+    const locks = makeLockManager();
+    const tabA = makeTabEnv("tabA", shared,
+      { locks }, 0);
+    const tabB = makeTabEnv("tabB", shared,
+      { locks }, 0);
+    seedRunningWindow(shared, "tabB", "tabB:imp1");
+    tabA.safeLocalSet(KEY, "waiting words");
+    tabB.safeLocalSet(KEY, "pre-import restored");
+    endWindow(shared, "tabB", false);
+    await sleep(500);
+    expect("deferred save lands after rollback",
+      shared.ls[KEY], "waiting words");
+  }
+  {
+    /* Quota partial flush: journal lands, seeds
+       is refused. The refused key stays pending
+       with its flagged recovery row bound to
+       the import it waited out, then retries
+       and lands once space stands. */
+    const shared = freshShared();
+    shared.ls["radar.seeds"] = "imported seeds";
+    const locks = makeLockManager();
+    const tabA = makeTabEnv("tabA", shared,
+      { locks }, 0);
+    seedRunningWindow(shared, "tabB", "tabB:imp1");
+    tabA.safeLocalSet(KEY, "waiting words");
+    tabA.safeLocalSet("radar.seeds", "waiting seeds");
+    endWindow(shared, "tabB", true);
+    shared.refuseValueKeys = new Set(["radar.seeds"]);
+    await sleep(600);
+    expect("partial flush landed key stands",
+      shared.ls[KEY], "waiting words");
+    expect("partial flush refused key not landed",
+      shared.ls["radar.seeds"], "imported seeds");
+    expect("partial flush refused key pending kept",
+      tabA.pendingFailedWrites["radar.seeds"],
+      "waiting seeds");
+    expect("partial flush recovery row stays flagged",
+      shared.rows["radar.seeds"] &&
+        shared.rows["radar.seeds"].deferredImportId,
+      "tabB:imp1");
+    shared.refuseValueKeys = null;
+    await sleep(1200);
+    expect("refused key retries and lands",
+      shared.ls["radar.seeds"], "waiting seeds");
+    expect("retried key recovery cleared",
+      "radar.seeds" in shared.rows, false);
   }
 
   /* Control: no import running, save lands now. */
