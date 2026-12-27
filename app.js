@@ -3951,7 +3951,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 453;
+const RADAR_BUILD = 454;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -29111,14 +29111,21 @@ function appendMeaningBlock(parent, opts) {
        capped at six — Heavy only, never in a walk;
        Guided's Root popup stands as it was. */
     if (refUxOn()) {
-      drawer.appendChild(buildRefSummaryCard({
-        orig: opts.orig, lang: opts.lang,
-        strongs: opts.strongs, meaning: opts.meaning,
-        forms: opts.forms,
-        englishCount: opts.englishCount,
-        englishScope: opts.englishScope,
-        origin: opts.origin
-      }));
+      /* Reference summary pill v454 (Joshua Dec 27
+         2026, 6:08 PM screenshot: "Reference
+         summary needs pilled"): the summary card
+         rests behind one pill popup in the Root
+         popup; source bar stands after it. */
+      drawer.appendChild(pointsPill(
+        "Reference summary",
+        buildRefSummaryCard({
+          orig: opts.orig, lang: opts.lang,
+          strongs: opts.strongs, meaning: opts.meaning,
+          forms: opts.forms,
+          englishCount: opts.englishCount,
+          englishScope: opts.englishScope,
+          origin: opts.origin
+        }), "ref-summary-pill"));
       drawer.appendChild(buildRefSourceBar(drawer));
       capRefPillChain(drawer, "sources");
     }
@@ -29127,8 +29134,8 @@ function appendMeaningBlock(parent, opts) {
        teacher"): the Root popup taught in order,
        in layman words, before the scholar labels.
        The long count-basis paragraph folds behind
-       one tap in Guided; Expand/Reference keep it
-       standing. Nothing removed. */
+       one tap in Guided (v454: a pill popup in
+       every level). Nothing removed. */
     const guidedRoot = diveMode === "light" && !walk;
     if (guidedRoot) {
       const teach = document.createElement("div");
@@ -29158,23 +29165,19 @@ function appendMeaningBlock(parent, opts) {
     }
     if (opts.badges) drawer.appendChild(opts.badges);
     if (opts.countLine) drawer.appendChild(opts.countLine);
-    if (opts.facts && guidedRoot) {
-      const whyBtn = document.createElement("button");
-      whyBtn.type = "button";
-      whyBtn.className = "btn chip root-count-why";
-      whyBtn.textContent = "Why this count? Teacher explains \u25be";
-      whyBtn.setAttribute("aria-expanded", "false");
-      opts.facts.hidden = true;
-      whyBtn.addEventListener("click", () => {
-        const open = opts.facts.hidden;
-        opts.facts.hidden = !open;
-        whyBtn.setAttribute("aria-expanded", String(open));
-        whyBtn.textContent = open
-          ? "Why this count? \u25b4"
-          : "Why this count? Teacher explains \u25be";
-      });
-      drawer.append(whyBtn, opts.facts);
-    } else if (opts.facts) drawer.appendChild(opts.facts);
+    if (opts.facts) {
+      /* Count paragraph pill v454 (Joshua Dec 27
+         2026, 6:05 PM screenshot: "This paragraph
+         can get pilled"): the count basis rests
+         behind one pill popup in Guided, Expand,
+         and Reference alike; badges and the count
+         itself stand first. */
+      drawer.appendChild(pointsPill(
+        guidedRoot
+          ? "Why this count? Teacher explains"
+          : "Why this count?",
+        opts.facts, "count-basis-pill"));
+    }
     if (guidedRoot) {
       /* v447 (Joshua 4:52 PM): the Senses list and
          Strong's gloss do not belong standing in
@@ -32922,7 +32925,12 @@ function renderEntry(e) {
   els.panelBody.appendChild(glance);
   if (heavy) {
     facts.classList.add("heavy-facts");
-    els.panelBody.append(badges, countLine, facts);
+    /* Count paragraph pill v454: Reference panel
+       keeps badges + count standing; the basis
+       paragraph opens in its pill popup. */
+    els.panelBody.append(badges, countLine,
+      pointsPill("Why this count?", facts,
+        "count-basis-pill"));
   }
   if (e.first) {
     /* v204: First mention pill beside Listen in
@@ -33575,14 +33583,21 @@ function renderPlainWord(word) {
       "words. The \u2605 first mention in the box above " +
       "is the first of those mentions; its root is " +
       "still not traced.";
-    els.panelBody.appendChild(facts);
+    /* Count paragraph pill v454 sweep: the
+       untraced count basis folds the same way;
+       the number rides on the pill label. */
+    els.panelBody.appendChild(pointsPill(
+      "Why this count? \u00b7 " +
+        Number(wi[0]).toLocaleString("en-US") + "x",
+      facts, "count-basis-pill"));
   } else if (wordIndex) {
     const note = document.createElement("p");
     note.className = "note";
     note.textContent = "No standalone mention in the BSB text — this word " +
       "appears only inside hyphenated words, or not in the Bible text. " +
       "A word inside a hyphenated compound is not counted as a mention.";
-    els.panelBody.appendChild(note);
+    els.panelBody.appendChild(pointsPill(
+      "Why this count?", note, "count-basis-pill"));
   } else if (wordIndexFailed) {
     const note = document.createElement("p");
     note.className = "note";
@@ -34356,7 +34371,12 @@ function renderLemma(num, entry, hint) {
       "never guessed. 2 Cor 13:14 folds into 13:13 " +
       "in this list's numbering; the Reference " +
       "ribbon tags it under BSB numbering.";
-    facts.appendChild(excluded);
+    /* Count paragraph pill v454 sweep: Greek
+       lemma exclusion basis rests behind a pill;
+       counts and first mention stand. */
+    facts.appendChild(pointsPill(
+      "About excluded occurrences", excluded,
+      "count-basis-pill"));
   }
   if (diveMode === "heavy" && !refUxOn()) {
     /* Reference lemma upgrades v261 (Heavy only;
@@ -34425,8 +34445,11 @@ function renderLemma(num, entry, hint) {
   });
   if (refUxOn()) {
     /* Reference UX summary card: same card as the
-       Root popup, lemma stats already in hand. */
-    body.appendChild(buildRefSummaryCard({
+       Root popup, lemma stats already in hand.
+       Pill popup v454 sweep: same fold here. */
+    body.appendChild(pointsPill(
+      "Reference summary",
+      buildRefSummaryCard({
       orig: hint.orig || entry.o,
       lang: hebrew ? "hebrew" : "greek",
       strongs: num,
@@ -34446,8 +34469,8 @@ function renderLemma(num, entry, hint) {
       lemmaStats: {
         occ: occRefs.length, verses: verses.length,
         topBooks: refTopBooks(occRefs)
-      }
-    }));
+        }
+      }), "ref-summary-pill"));
   }
   body.appendChild(meaningBlock);
   /* Gloss spread as a horizontal pill row (v33):
@@ -38827,7 +38850,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v453";
+const OFFLINE_CACHE = "radar-reference-completion-v454";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

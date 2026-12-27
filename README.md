@@ -10154,6 +10154,25 @@ via OpenBible.info are CC BY 4.0. Full list in
     See it in the Bible (5:59 PM: "Verse
     shows twice"). Nothing removed;
     order unchanged. Cache v453.
+225hj. Count paragraph pill v454 (Joshua
+    Dec 27 2026, 6:05 PM screenshot): "This
+    paragraph can get pilled." The count-basis
+    paragraph rests behind a "Why this count?"
+    pill popup in Guided (Teacher explains),
+    Expand, and Reference; badges and the count
+    stand first. Sweep: the untraced-word count
+    basis (number on the pill label), its
+    no-standalone-mention note, and the Greek
+    lemma excluded-occurrences note fold the
+    same way. Counts, first mention, source
+    honesty, and attribution stay standing.
+    Add note — Fruit stands at the true center
+    (6:07 PM), seed and drawer rows aligned the
+    same way; Branch and Root keep full-width
+    rows. Reference summary rests behind its
+    own pill popup in the Root popup and lemma
+    view (6:08 PM). Nothing removed.
+    Cache v454.
 
 ## Design hierarchy (for builders)
 

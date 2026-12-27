@@ -7521,6 +7521,62 @@ html[data-easy="on"] .teacher-pill .learn-more-pill{min-height:64px}
 .root-count-why{min-height:52px;margin:6px 0}
 @media print{.root-teacher{display:none !important}}
 
+/* Count paragraph pill v454 (Joshua Dec 27 2026,
+   6:05 PM: "This paragraph can get pilled"):
+   count basis behind one pill popup; badges and
+   the count stand first. Print reveals the basis. */
+.count-basis-pill{display:block;margin:6px 0 10px}
+.count-basis-pill .learn-more-pill{min-height:52px}
+html[data-easy="on"] .count-basis-pill .learn-more-pill{min-height:64px}
+.panel.panel-quiet:not(.panel-expanded) #panelBody > .count-basis-pill{display:none !important}
+@media print{
+  .count-basis-pill .learn-more-pill{display:none !important}
+  .count-basis-pill .learn-more-body{display:block !important}
+}
+
+/* Add note centered v454 (Joshua Dec 27 2026,
+   6:07 PM screenshot: "Add note can be
+   centered"): panel seed and drawer rows use
+   equal side tracks, so the pill stands at the
+   true center and the ? keeps the left edge
+   without shifting it. Branch and Root keep
+   their full-width list rows. */
+.seed-pill-row,.drawer-row{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+  align-items:center;
+}
+.seed-pill-row > .seed-pill,
+.drawer-row > .drawer-head{
+  grid-column:2; justify-self:center;
+  width:min(320px,100%); margin-inline:0;
+}
+.seed-pill-row > .micro-tip-wrap,
+.drawer-row > .micro-tip-wrap{
+  grid-column:1; justify-self:start;
+}
+.seed-pill-row:has(> .micro-tip-wrap > .micro-tip:not(.hidden)) > .micro-tip-wrap,
+.drawer-row:has(> .micro-tip-wrap > .micro-tip:not(.hidden)) > .micro-tip-wrap{
+  grid-column:1 / -1; grid-row:2; justify-self:stretch;
+}
+#drawer-threads .seed-pill-row,
+#drawer-meaning .seed-pill-row{display:flex}
+
+/* Reference summary pill v454 (Joshua Dec 27
+   2026, 6:08 PM: "Reference summary needs
+   pilled"): full-width row like the Root
+   sources; card opens in the pill popup. */
+.ref-summary-pill{display:block;margin:10px 0}
+.ref-summary-pill .learn-more-pill{
+  width:100%; min-height:52px; text-align:left;
+  border-radius:18px; padding:12px 16px;
+}
+html[data-easy="on"] .ref-summary-pill .learn-more-pill{min-height:64px}
+@media print{
+  .ref-summary-pill .learn-more-pill{display:none !important}
+  .ref-summary-pill .learn-more-body{display:block !important}
+}
+
 /* Reference panel cleanup v453 (Joshua Dec 27 2026,
    5:58 PM screenshot: "This needs cleaned up"):
    the word panel reads like Branch and Root —
