@@ -176,7 +176,7 @@ if(q.get('mode')==='kid')document.body.classList.add('trail-focus');}}catch(e){}
         <button id="settingsListenSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Listen</strong><span id="settingsListenStatus">Normal speed</span></button>
         <button id="settingsBackupSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Backup</strong><span id="settingsBackupStatus">Never backed up</span></button>
         <button id="settingsOfflineSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Offline</strong><span id="settingsOfflineStatus">Offline: checking…</span></button>
-        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v360 · licenses</span></button>
+        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v361 · licenses</span></button>
         <button id="howtoBtn" class="settings-seed-pill settings-guide-seed" type="button"
           data-guide-context="settings" aria-haspopup="dialog"
           aria-expanded="false" aria-controls="seedPopup"
@@ -311,7 +311,7 @@ What happened, or what I wish for:</textarea>
       </div>
       <div id="settingsSourcesBody" class="settings-popup-body hidden">
         <p class="study-popup-intro">Where every word and source comes from.</p>
-        <p class="aa-version">Radar for Truth — v360</p>
+        <p class="aa-version">Radar for Truth — v361</p>
         <div class="study-popup-choices">
           <button id="bsbCountsChoice" class="study-popup-choice"
             type="button" aria-haspopup="dialog"
@@ -1458,7 +1458,7 @@ What happened, or what I wish for:</textarea>
         </ul>
         <button id="guideMissionPill" class="btn guide-mission-pill"
           type="button" aria-haspopup="dialog"
-          aria-expanded="false"><strong>Mission &amp; why the BSB</strong><span>Why Radar exists · 3 answers →</span></button>
+          aria-expanded="false"><strong>Mission &amp; why the BSB</strong><span>3 answers →</span></button>
       </section>
       <!-- Mode walks v72 (Joshua, Dec 24 2026, 11:54 AM:
            "I would like the modes in help menu. And each
@@ -1482,6 +1482,12 @@ What happened, or what I wish for:</textarea>
            the Guide — Easy reading, mode, ? marks,
            and classroom live in Settings only. One
            quiet link stands here. -->
+      <!-- Guide orientation v361 (Joshua Dec 26, 2026
+           8:05 PM): mission + principles lead; walks,
+           Trail, Settings, chips, and topics stand one
+           level deeper so Guide orients, not competes. -->
+      <details class="guide-more">
+        <summary>More — Word Walks · Trail · Settings</summary>
       <div class="help-settings-links" role="group"
         aria-label="Settings">
         <button class="btn help-settings-link guide-open-settings" type="button"
@@ -1512,7 +1518,8 @@ What happened, or what I wish for:</textarea>
            into centered popups, choices inside, one
            nested answer level. Search stands above
            the seeds and answers as matching pills. -->
-      <h3>Common questions</h3>
+      </details>
+      <h3>Find an answer</h3>
       <div class="guide-search">
         <label for="guideFilter"><strong>Search the Guide</strong></label>
         <div class="journal-filter-row">
@@ -1523,6 +1530,8 @@ What happened, or what I wish for:</textarea>
             type="button" aria-label="Clear the Guide filter and show all questions">✕</button>
         </div>
         <p id="guideFilterStatus" class="note" role="status"></p>
+        <details class="guide-jump">
+          <summary>Jump to an answer</summary>
         <div class="guide-chips" role="group" aria-label="Jump to a Guide answer">
           <button class="btn guide-chip" type="button" data-guide-anchor="guide-mission">Our mission</button>
           <button class="btn guide-chip" type="button" data-guide-anchor="guide-why-bsb">Why the BSB?</button>
@@ -1533,8 +1542,11 @@ What happened, or what I wish for:</textarea>
           <button class="btn guide-chip" type="button" data-guide-anchor="guide-install">Install app</button>
           <button class="btn guide-chip" type="button" data-guide-anchor="guide-request">Make a request</button>
         </div>
+        </details>
       </div>
       <div id="guideSearchResults" class="guide-search-results hidden" role="group" aria-label="Matching Guide answers"></div>
+      <details class="guide-topics">
+        <summary>All Guide topics</summary>
       <div class="settings-seeds guide-seeds guide-accordion-rows" role="group" aria-label="Guide sections">
         <button id="guideMissionSeed" class="settings-seed-pill guide-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Mission &amp; why the BSB</strong><span>Why Radar exists · 3 answers</span></button>
         <button id="guideQuickSeed" class="settings-seed-pill guide-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Quick reference</strong><span>7 steps in order</span></button>
@@ -1544,6 +1556,7 @@ What happened, or what I wish for:</textarea>
         <button id="guideOfflineSeed" class="settings-seed-pill guide-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Backups &amp; Offline</strong><span>5 questions · requests</span></button>
         <button id="guideShortcutsSeed" class="settings-seed-pill guide-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Keyboard shortcuts</strong><span>Keys that help</span></button>
       </div>
+      </details>
       <div class="guide-popup-bodies">
       <div id="guideMissionBody" class="guide-popup-body hidden">
         <p class="study-popup-intro">Why Radar exists — and why it studies with the BSB.</p>

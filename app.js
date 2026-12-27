@@ -1,3 +1,4 @@
+/* Guide orientation v361 (Joshua Dec 26, 2026 8:05 PM): mission + principles lead the Guide; Word Walks, Trail, Settings, jump chips, and all topics stand one level deeper behind quiet folds; search stays. BSB untouched. Cache v361. */
 /* Cut/demote v360 (Joshua Dec 26, 2026 8:03 PM): repeated Radar labels shrink to tiny \u25d0 tags (said once in Guide/first dive, full wording in Guide/Sources/copied text, Kid retelling unchanged), section explanatory paragraphs demote smaller and muted, ? lesson marks sit fainter until hover/focus and rest in Reference, the Guided context line reads Context and waits behind More ways to dig, and the Reference stepper drops its sublabels and path ? so one quiet row stands. BSB untouched. Cache v360. */
 /* Rhythm highlight header v359 (Joshua Dec 26, 2026 8:02 PM): slightly tighter vertical rhythm between verses, calmer active-verse highlight with a less heavy background, and a thinner top header. Targets stay 48px; Easy reading keeps its taller lines, roomier spacing, high-contrast highlight, and larger header pills. BSB untouched. Cache v359. */
 /* Primary action v358 (Joshua Dec 26, 2026 7:59 PM): one primary action per screen \u2014 each screen fills its single most important next step (Listen in the chapter row and verse pill, Next at chapter end, Save to Journal in the dive footer, Write in Journal in Quiet Read, Next stop on a trail, Merge on import, Done in recall, Next in a walk) and everything else stands quieter as a secondary action or behind overflow (\u2022\u2022\u2022, More ways to dig). Targets and labels unchanged. BSB untouched. Cache v358. */
@@ -31085,7 +31086,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v360";
+const OFFLINE_CACHE = "radar-reference-completion-v361";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
@@ -32350,6 +32351,13 @@ function openGuideSeed(key, opener) {
   const seed = document.getElementById(row[1]);
   const body = document.getElementById(row[2]);
   if (!seed || !body) return false;
+  /* Guide orientation v361: a seed reached by
+     shortcut/search stands inside a closed topics
+     fold — open the fold so Close returns exact
+     to a visible row. */
+  const fold = seed.closest(
+    "details.guide-topics,details.guide-more");
+  if (fold) fold.open = true;
   const anchor = opener || seed;
   anchor.setAttribute("aria-expanded", "true");
   anchor.classList.add("open");

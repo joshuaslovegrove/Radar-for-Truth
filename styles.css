@@ -6318,3 +6318,14 @@ html[data-easy="on"] .seed-line{font-size:1em}
 .panel.panel-reference .flow-node{min-height:48px; padding:4px}
 .panel.panel-reference .flow-bar{padding:4px 2px}
 html[data-easy="on"] .panel.panel-reference .flow-node{min-height:56px}
+
+/* Guide orientation v361: mission leads, rest deeper. */
+.guide-mission{padding:12px 16px;margin-bottom:10px}
+.guide-mission-pill{flex-direction:row;justify-content:space-between;min-height:48px;margin-top:10px;padding:8px 16px;background:transparent;font-weight:normal}
+html[data-easy="on"] .guide-mission-pill{min-height:56px}
+.guide-more,.guide-topics,.guide-jump{margin:8px 0}
+.guide-more>summary,.guide-topics>summary,.guide-jump>summary{display:flex;align-items:center;min-height:48px;padding:8px 16px;border:1px solid var(--border);border-radius:999px;color:var(--muted);cursor:pointer;list-style:none}
+.guide-more>summary::-webkit-details-marker,.guide-topics>summary::-webkit-details-marker,.guide-jump>summary::-webkit-details-marker{display:none}
+.guide-more[open]>summary,.guide-topics[open]>summary,.guide-jump[open]>summary{margin-bottom:8px}
+html[data-easy="on"] .guide-more>summary,html[data-easy="on"] .guide-topics>summary,html[data-easy="on"] .guide-jump>summary{min-height:56px}
+.guide-accordion-rows .settings-seed-pill{min-height:48px;padding:8px 14px}

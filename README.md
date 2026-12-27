@@ -6451,3 +6451,24 @@ via OpenBible.info are CC BY 4.0. Full list in
       untouched.
     Download All unchanged, 217 files, about
     92 MB. Cache v360.
+225du. Guide orientation v361
+    (Dec 26, 2026; Joshua 8:05 PM).
+    Points:
+    - Mission and its principles
+      lead the Guide, clear and
+      strong, mission pill quieter.
+    - Word Walks, Adventure Bible
+      Trail, and Open Settings
+      stand one level deeper
+      behind More.
+    - Jump chips and all Guide
+      topics fold behind quiet
+      summaries; Guide search
+      stays on the surface.
+    - A seed reached by shortcut
+      opens its fold first, so
+      Close returns exact. Guide
+      orients; it is not a second
+      home screen. BSB untouched.
+    Download All unchanged, 217 files, about
+    92 MB. Cache v361.
