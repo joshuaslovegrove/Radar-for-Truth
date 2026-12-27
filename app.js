@@ -1,3 +1,4 @@
+/* Layering & depth v371 (Joshua Dec 26 2026 8:17 PM): depth is quiet structure — four levels only (page, surface, raised card, overlay), near-flat, with background lightness doing the lifting in dark mode instead of heavy shadows. Cards and the mission sit one level up with a whisper of shadow; popups, the word panel, and floating docks sit highest with one soft shadow; ordinary controls stay flat and only the filled primary carries a slight lift. Easy reading keeps its stronger contrast and borders, print stays flat. Guide Pills and Points names it. BSB untouched. Cache v371. */
 /* Proximity & grouping v370 (Joshua Dec 26 2026 8:16 PM): close together reads as related — related controls group tightly, unrelated sections separate with clear breathing room, cards/subtle dividers/background shifts reinforce groups without heavy borders, and nested cards lighten to a quiet outline so small screens get clear section breaks over dense nested groups. Guide Pills and Points names it. BSB untouched. Cache v370. */
 /* Position & alignment v369 (Joshua Dec 26 2026 8:15 PM): position is priority — place pill and chapter title stand top/center, frequent actions stand in the bottom thumb zone (tabs, panel Save, Journal Save dock, return/listen/range docks), and one consistent left edge carries the reading column across Read, Search, Study, Journal, Guide, and the word panel. Center stays reserved for place, chapter navigation, tabs, and dock primaries. Sticky/floating chrome shares one bottom dock lane: when tabs slide away or the keyboard opens, docks step down instead of stacking a second bar over the reading area; Easy reading keeps its chrome standing. Guide Pills and Points names it. BSB untouched. Cache v369. */
 /* Spacing & whitespace v368 (Joshua Dec 26 2026 8:15 PM): whitespace is active structure — vertical rhythm rides one 4pt grid (steps 4/8/12/16/24/32/48) on the structural surfaces. Tight grouping signals relatedness (points and control groups 8px), generous space signals separation and importance (cards 16px apart, mission and Plain sense 24px of air, page foot 48px), verse rhythm on the grid at 12px. Pill gaps keep the verified 10px; the grid governs vertical rhythm first. Easy reading steps one rung up the same grid. Guide Pills and Points names it. BSB untouched. Cache v368. */
@@ -31164,7 +31165,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v370";
+const OFFLINE_CACHE = "radar-reference-completion-v371";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

@@ -6780,3 +6780,41 @@ via OpenBible.info are CC BY 4.0. Full list in
     BSB untouched.
     Download All unchanged, 217 files, about
     92 MB. Cache v370.
+
+225ee. Layering & depth v371
+    (Dec 26, 2026; Joshua 8:17 PM).
+    Points:
+    - Four levels only, kept
+      near-flat: page, surface,
+      raised card, overlay.
+    - Dark mode lifts by
+      background lightness —
+      each level one step
+      lighter — instead of
+      heavy shadows; light mode
+      lifts toward white with
+      one soft shadow.
+    - Cards, mission, Guide
+      chunks, and Study cards
+      sit raised with a whisper
+      of shadow; nested cards
+      stay flat outlines (v370).
+    - Popups, the word panel,
+      and floating docks sit
+      highest: lightest ground,
+      one soft overlay shadow.
+    - Ordinary controls stay
+      flat; only the filled
+      primary carries a slight
+      lift, so elevation names
+      the next step too.
+    - Writing boxes rest
+      recessed on the page
+      level; Easy reading keeps
+      stronger contrast and
+      borders; print flat.
+    - Guide Pills and Points
+      names the rule.
+    BSB untouched.
+    Download All unchanged, 217 files, about
+    92 MB. Cache v371.

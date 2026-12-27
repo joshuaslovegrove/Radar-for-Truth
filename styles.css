@@ -6903,3 +6903,97 @@ html[data-easy="on"] .study-section + .study-section{
   }
   .card .card{border:1px solid #999; padding:8pt}
 }
+
+/* Layering & depth v371 (Joshua, Dec 26 2026,
+   8:17 PM): subtle depth creates hierarchy
+   without visual noise. Four levels only, kept
+   near-flat: page, surface, raised card, and
+   overlay. In dark mode background lightness
+   does the lifting — each level one step
+   lighter — instead of heavy shadows; light
+   mode lifts toward white with one soft shadow.
+   Ordinary controls stay flat; only the filled
+   primary carries a slight lift, so elevation
+   itself names the next step. Easy reading
+   keeps its stronger contrast and borders with
+   the same quiet levels; print stays flat. */
+html[data-theme="dark"]{
+  --level-page:#141413;
+  --level-surface:#1C1B19;
+  --level-raised:#262420;
+  --level-overlay:#2E2B26;
+  --shadow-card:0 1px 3px rgba(0,0,0,.28);
+  --shadow-overlay:0 10px 32px rgba(0,0,0,.38);
+  --shadow-primary:0 2px 8px rgba(0,0,0,.32);
+}
+html[data-theme="light"]{
+  --level-page:#FAF8F5;
+  --level-surface:#FFFDF9;
+  --level-raised:#FFFFFF;
+  --level-overlay:#FFFFFF;
+  --shadow-card:0 1px 4px rgba(60,48,28,.10);
+  --shadow-overlay:0 12px 34px rgba(60,48,28,.16);
+  --shadow-primary:0 2px 8px rgba(60,48,28,.18);
+}
+html[data-easy="on"][data-theme="dark"]{
+  --level-page:#000000;
+  --level-surface:#0A0A0A;
+  --level-raised:#161616;
+  --level-overlay:#1E1E1E;
+  --shadow-card:none;
+  --shadow-overlay:0 10px 30px rgba(0,0,0,.55);
+  --shadow-primary:none;
+}
+html[data-easy="on"][data-theme="light"]{
+  --level-page:#FFFFFF;
+  --level-surface:#FFFFFF;
+  --level-raised:#FFFFFF;
+  --level-overlay:#FFFFFF;
+  --shadow-card:none;
+  --shadow-overlay:0 12px 32px rgba(0,0,0,.20);
+  --shadow-primary:none;
+}
+/* Level 0-1: page and its standing surfaces. */
+body{background:var(--level-page)}
+.view,.topbar,.tabs{background:var(--level-surface)}
+#view-read{background:transparent}
+/* Level 2: raised cards — one lightness step,
+   one whisper of shadow, no heavy border. */
+.card,.guide-mission,.guide-chunk,.study-card,
+.walk-card,.surrounding-panel{
+  background:var(--level-raised);
+  box-shadow:var(--shadow-card);
+}
+/* Nested groups stay flat (v370): outline only. */
+.card .card,.seed-popup-card .card,
+.study-body .card .card{
+  background:transparent;
+  box-shadow:none;
+}
+/* Level 3: overlays and floating docks — the
+   lightest ground and the one soft shadow. */
+.panel,.seed-popup-card,.aa-popover,.verse-pill,
+.listen-bar.listen-active,.listen-mini,.backup-nudge,
+.whisper,.walk-coach,.range-bar,.storage-failure,
+.journal-overflow-menu{
+  background:var(--level-overlay);
+  box-shadow:var(--shadow-overlay);
+}
+.return-bar #returnBtn,.return-bar .return-dismiss{
+  background:var(--level-overlay);
+  box-shadow:var(--shadow-overlay);
+}
+/* Controls flat; the one filled primary lifts. */
+.btn,.chip,.pill,.pick-btn,.topic-pill,
+.study-popup-choice,.settings-seed-pill{
+  box-shadow:none;
+}
+.btn.primary{box-shadow:var(--shadow-primary)}
+/* Writing boxes rest recessed on the page level. */
+input,textarea,select{background:var(--level-page)}
+@media print{
+  .card,.guide-mission,.guide-chunk,.study-card,
+  .walk-card,.panel,.seed-popup-card,.aa-popover,
+  .btn.primary{box-shadow:none}
+}
+
