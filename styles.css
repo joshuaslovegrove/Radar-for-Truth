@@ -7348,3 +7348,8 @@ html[data-easy="on"] .note-dot{
 .tier-pane{margin-top:8px}
 .tier-verse{font-size:1.05em;line-height:1.65;margin:8px 0}
 .tier-mark{border:1px solid var(--border);border-radius:6px;padding:0 4px;white-space:nowrap;font-size:.92em}
+
+/* Reader's view v430: exact BSB words, verse
+   numbers and editorial headings rested. */
+html[data-readers-view="on"] #verses .verse-num,
+html[data-readers-view="on"] #verses .bsb-heading{display:none}

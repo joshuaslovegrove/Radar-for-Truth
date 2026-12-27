@@ -11,7 +11,7 @@ A-/A+ about 12-32px, Easy reading at least 28px to
 layer, a journal that lives on your device.
 No account, no ads, no tracking built into the app
 (the GitHub Pages host logs basic visit details), no cost.
-Works offline after an offline download — Core Bible & Guided (about 11 MB) or Full Reference Library — Download All (about 102 MB) (chapters are kept
+Works offline after an offline download — Core Bible & Guided (about 11 MB) or Full Reference Library — Download All (about 106 MB) (chapters are kept
 as read before that; the Offline status line in
 Settings states what is actually kept); verse and word links open right
 at the verse (try `?book=John&chapter=3&verse=16`
@@ -169,6 +169,22 @@ with it will anchor them. Especially in this modern world.
   annotatedbible.com/bab.txt SHA-256
   ad930053ad0091e87f7643822eefb6ce0acec4b80aac6f57ced0d224184d9b25
   (pulled Dec 27, 2026)
+- Companion editions (v430, Joshua Dec 27, 2026):
+  Majority Standard Bible (MSB) stands beside the
+  tiers in Compare tiers, whole and public domain
+  (majoritybible.com/msb.txt SHA-256
+  99ca452c23fb901a0f5a814b16d9a52fd61015e2e80987d9bf26dfb2ea850d24,
+  pulled Dec 27, 2026, never retyped): Old
+  Testament identical to the BSB verse-for-verse
+  (23,145), New Testament from the Byzantine
+  Majority Text (1,545 verses differ; 12 BSB-blank
+  verses carry words; 4 blank in both; Romans
+  doxology at 14:24–26, labeled where the BSB
+  numbers it 16:25–27). Reader's view (Settings
+  Advanced) is the Berean Reader's Bible
+  presentation on Radar's exact BSB words: verse
+  numbers and editorial headings rest, every word
+  still taps, no second text bundled.
 - @ scripture-reference chips that tap straight to the verse
 - Reading plans: 90 / 180 / 1-year / 2-year.
   Grace, no streaks. The journey always continues.
@@ -207,8 +223,8 @@ with it will anchor them. Especially in this modern world.
   verse lists, dictionary, Treasury, Reference-mode, and Kid-story
   shards are kept once opened. A book never opened
   needs a connection the first time. The Settings menu
-  carries two tier buttons: Core Bible & Guided (about 11 MB) and Full Reference Library — Download All: all 349
-  files (66 books and every layer, about 102 MB — most
+  carries two tier buttons: Core Bible & Guided (about 11 MB) and Full Reference Library — Download All: all 415
+  files (66 books and every layer, about 106 MB — most
   of it Reference-mode word-study files, best on
   Wi-Fi) kept in one tap, with plain progress and a re-check that counts what
   the cache really holds. Either download asks the browser for
@@ -9751,6 +9767,17 @@ via OpenBible.info are CC BY 4.0. Full list in
     BSB untouched. Download
     All 349 files, about
     102 MB. Cache v429.
+
+225gl. Companion editions v430 (Joshua Dec 27,
+    2026, 11:58 AM): Majority Standard Bible whole
+    in Compare tiers (public domain, msb.txt
+    SHA-256 99ca452c...0d24; OT identical to BSB,
+    NT Byzantine Majority, 1,545 verses differ,
+    Romans doxology placed 14:24–26 and labeled);
+    Reader's view toggle in Settings Advanced
+    rests verse numbers and editorial headings on
+    exact BSB words. Download All 415 files, about
+    106 MB. Cache v430.
 
 ## Design hierarchy (for builders)
 

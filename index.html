@@ -11,22 +11,22 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Radar">
 <title>Radar for Truth — Free BSB Bible Study with Hebrew &amp; Greek Word Roots</title>
-<meta name="description" content="Free Bible study in the Berean Standard Bible (BSB): all 66 books in adjustable large text, tap any word — traced words show their Hebrew or Greek root and meaning, untraced words say so plainly; honest labels, a journal on your device. No account, no ads, works offline after an offline download (Core Bible & Guided about 11 MB, or Full Reference Library about 102 MB).">
+<meta name="description" content="Free Bible study in the Berean Standard Bible (BSB): all 66 books in adjustable large text, tap any word — traced words show their Hebrew or Greek root and meaning, untraced words say so plainly; honest labels, a journal on your device. No account, no ads, works offline after an offline download (Core Bible & Guided about 11 MB, or Full Reference Library about 106 MB).">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://joshuaslovegrove.github.io/Radar-for-Truth/">
 <meta property="og:site_name" content="Radar for Truth">
 <meta property="og:title" content="Radar for Truth — Free BSB Bible Study with Hebrew &amp; Greek Word Roots">
-<meta property="og:description" content="Tap any word in the BSB Bible — traced words show their Hebrew or Greek root, untraced words say so plainly. Free, no account, no ads, adjustable large text, works offline after an offline download (Core Bible & Guided about 11 MB, or Full Reference Library about 102 MB).">
+<meta property="og:description" content="Tap any word in the BSB Bible — traced words show their Hebrew or Greek root, untraced words say so plainly. Free, no account, no ads, adjustable large text, works offline after an offline download (Core Bible & Guided about 11 MB, or Full Reference Library about 106 MB).">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://joshuaslovegrove.github.io/Radar-for-Truth/">
 <meta property="og:image" content="https://joshuaslovegrove.github.io/Radar-for-Truth/icon-512.png">
 <meta property="og:image:alt" content="Radar for Truth app icon">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Radar for Truth — Free BSB Bible Study">
-<meta name="twitter:description" content="Tap any word in the BSB Bible — traced words show their Hebrew or Greek root, untraced words say so plainly. Free, no account, no ads, works offline after an offline download (Core Bible & Guided about 11 MB, or Full Reference Library about 102 MB).">
+<meta name="twitter:description" content="Tap any word in the BSB Bible — traced words show their Hebrew or Greek root, untraced words say so plainly. Free, no account, no ads, works offline after an offline download (Core Bible & Guided about 11 MB, or Full Reference Library about 106 MB).">
 <meta name="twitter:image" content="https://joshuaslovegrove.github.io/Radar-for-Truth/icon-512.png">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"Radar for Truth","url":"https://joshuaslovegrove.github.io/Radar-for-Truth/","description":"Free BSB Bible study: all 66 books in adjustable large text, tap any word — traced words show their Hebrew or Greek root and meaning, untraced words say so plainly; honest labels, journal on your device. No account, no ads, works offline after an offline download (Core Bible & Guided about 11 MB, or Full Reference Library about 102 MB).","applicationCategory":"EducationalApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires JavaScript","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Joshua Lovegrove"}}
+{"@context":"https://schema.org","@type":"WebApplication","name":"Radar for Truth","url":"https://joshuaslovegrove.github.io/Radar-for-Truth/","description":"Free BSB Bible study: all 66 books in adjustable large text, tap any word — traced words show their Hebrew or Greek root and meaning, untraced words say so plainly; honest labels, journal on your device. No account, no ads, works offline after an offline download (Core Bible & Guided about 11 MB, or Full Reference Library about 106 MB).","applicationCategory":"EducationalApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires JavaScript","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Joshua Lovegrove"}}
 </script>
 <!-- Deep links v176: GitHub Pages serves this one
      page for every verse/word link, so search
@@ -130,7 +130,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
       </div>
       <p class="aa-note settings-session-note hidden" id="diveModeNote" role="status"></p>
       </div>
-      <button id="settingsAdvancedBtn" class="settings-seed-pill settings-advanced-btn" type="button" aria-expanded="false" aria-controls="settingsAdvancedBody"><strong>Advanced</strong><span>Easy reading · classroom · marks</span></button>
+      <button id="settingsAdvancedBtn" class="settings-seed-pill settings-advanced-btn" type="button" aria-expanded="false" aria-controls="settingsAdvancedBody"><strong>Advanced</strong><span>Easy reading · classroom · marks · Reader's view</span></button>
       <div id="settingsAdvancedBody" class="settings-advanced-body hidden">
       <div class="settings-switch-row">
         <span class="settings-switch-label" id="easySwitchLabel">Easy reading</span>
@@ -154,6 +154,10 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         <button id="studyMarksToggle" class="settings-switch" type="button" role="switch" aria-checked="false" aria-labelledby="studyMarksToggleLabel" ><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span><span class="switch-word">Off</span></button>
       </div>
       <div class="settings-switch-row">
+        <span class="settings-switch-label" id="readersViewToggleLabel">Reader's view — no verse numbers or headings</span>
+        <button id="readersViewToggle" class="settings-switch" type="button" role="switch" aria-checked="false" aria-labelledby="readersViewToggleLabel" ><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span><span class="switch-word">Off</span></button>
+      </div>
+      <div class="settings-switch-row">
         <span class="settings-switch-label" id="questionSwitchLabel">? lesson marks</span>
         <button id="questionSwitch" class="settings-switch" type="button" role="switch" aria-checked="true" aria-labelledby="questionSwitchLabel" ><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span><span class="switch-word">On</span></button>
       </div>
@@ -172,7 +176,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         <button id="settingsListenSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Listen</strong><span id="settingsListenStatus">Normal speed</span></button>
         <button id="settingsBackupSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Backup</strong><span id="settingsBackupStatus">Never backed up</span></button>
         <button id="settingsOfflineSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Offline</strong><span id="settingsOfflineStatus">Offline: checking…</span></button>
-        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v429 · licenses</span></button>
+        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v430 · licenses</span></button>
         <button id="howtoBtn" class="settings-seed-pill settings-guide-seed" type="button"
           data-guide-context="settings" aria-haspopup="dialog"
           aria-expanded="false" aria-controls="seedPopup"
@@ -251,7 +255,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
       <div class="offline-actions">
         <p id="offlineStatusLine" class="note offline-status-line" role="status">Offline: checking…</p>
         <button id="downloadCoreBtn" class="btn primary" type="button">Core Bible &amp; Guided (about 11 MB)</button>
-        <button id="downloadAllBtn" class="btn secondary-action" type="button">Full Reference Library — Download All (about 102 MB)</button>
+        <button id="downloadAllBtn" class="btn secondary-action" type="button">Full Reference Library — Download All (about 106 MB)</button>
         <!-- Offline honesty v147, layered v156 (Joshua,
              Dec 25 2026, 4:54 AM): one quiet line where
              the promise stands; the why folds one tap
@@ -305,7 +309,7 @@ What happened, or what I wish for:</textarea>
       </div>
       <div id="settingsSourcesBody" class="settings-popup-body hidden">
         <p class="study-popup-intro">Where every word and source comes from.</p>
-        <p class="aa-version">Radar for Truth — v429</p>
+        <p class="aa-version">Radar for Truth — v430</p>
         <div class="study-popup-choices">
           <button id="bsbCountsChoice" class="study-popup-choice"
             type="button" aria-haspopup="dialog"
@@ -474,6 +478,25 @@ What happened, or what I wish for:</textarea>
             plus the Reference Original order ribbon
             (STEPBible, below); Tier 3 Standard is the
             BSB above.</li>
+          <li><strong>Companion editions — Majority &amp;
+            Reader's:</strong> Majority Standard Bible
+            (MSB), public domain, bundled programmatically
+            Dec 27, 2026 from majoritybible.com/msb.txt
+            (SHA-256
+            <code>99ca452c23fb901a0f5a814b16d9a52fd61015e2e80987d9bf26dfb2ea850d24</code>),
+            never retyped. Counted against the BSB bundle:
+            Old Testament identical verse-for-verse
+            (23,145 verses); New Testament from the
+            Byzantine Majority Text — 1,545 verses differ,
+            12 verses blank in the BSB carry words, 4
+            verses blank in both, and the Romans doxology
+            stands at 14:24–26 (labeled where the BSB
+            numbers it 16:25–27). Study layer in Compare
+            tiers, never the reading text. Reader's view
+            is the Berean Reader's Bible presentation on
+            Radar's exact BSB words — verse numbers and
+            editorial headings rested, no second text
+            bundled, nothing altered.</li>
           <li><strong>Lexicons &amp; Meanings:</strong> Strong's
             Hebrew (1894) &amp; Greek (1890) Dictionaries, public
             domain — full entries in Reference mode (Hebrew
@@ -711,7 +734,7 @@ What happened, or what I wish for:</textarea>
             Radar has no lock or PIN: anyone who opens it on this
             device, in this same browser, can read the journal.
             Files are kept once opened, or all
-            at once with Core Bible &amp; Guided (about 11 MB) or Full Reference Library — Download All (about 102 MB) in Settings → Offline, which asks the
+            at once with Core Bible &amp; Guided (about 11 MB) or Full Reference Library — Download All (about 106 MB) in Settings → Offline, which asks the
             browser to keep them. Kept is not
             permanent: browsers (Safari especially) may clear
             kept files if space runs low or Radar sits unopened
@@ -1611,12 +1634,14 @@ What happened, or what I wish for:</textarea>
           readable and the digging stays honest.</p>
       </details>
       <details class="faq-details">
-        <summary id="guide-berean-tiers">What are the four Berean tiers?</summary>
+        <summary id="guide-berean-tiers">What are the four Berean tiers and companions?</summary>
         <p class="note" data-bulletized="1">The Berean Bible is built in four tiers. Radar carries all four, each labeled as its own text, never blended. Tap a verse number, then <strong>Compare tiers</strong> (Guided and Reference; Kid mode rests the drafts and marks).</p>
         <p class="note" data-bulletized="1">• <strong>Tier 3 · Standard (BSB).</strong> The readable modern translation — Radar's reading text, exact. Read, Search, Listen, and share cards quote this tier and no other.</p>
         <p class="note" data-bulletized="1">• <strong>Tier 2 · Literal (BLB).</strong> Strict word-for-word, brackets marking supplied words, you⁺ marking plural you. An early draft, public domain — a study layer beside the BSB, not the reading text.</p>
         <p class="note" data-bulletized="1">• <strong>Tier 4 · Annotated (BAB).</strong> The BSB with over 50,000 emphasis points: (emphasis and name meanings — name meanings can be somewhat subjective) {Hebrew/Greek} [alternate manuscripts] \literal translation/ &lt;measurements and cross-references&gt;. Also an early draft, shown exact as published; its base wording can differ in small punctuation from the current BSB.</p>
         <p class="note" data-bulletized="1">• <strong>Tier 1 · Interlinear.</strong> Word-by-word: each English word with the Hebrew or Greek behind it. In Reference, a word dive's <strong>Original order · morphology</strong> shows the verse in original word order with each word's grammar. Untraced words say so plainly — nothing guessed.</p>
+        <p class="note" data-bulletized="1">• <strong>Companion · Majority (MSB).</strong> Beside the tiers in Compare tiers: the Old Testament is the BSB word for word; the New Testament follows the Byzantine Majority Text instead of the modern critical text. Verses the BSB leaves blank may carry words here, and the Romans doxology stands at 14:24–26 — labeled with its own place, never blended.</p>
+        <p class="note" data-bulletized="1">• <strong>Companion · Reader's view.</strong> The Berean Reader's Bible idea on Radar's exact BSB words: Settings → Advanced → Reader's view rests verse numbers and editorial headings for clean reading. Every word still taps; turn it off to bring the numbers back.</p>
       </details>
       <details class="faq-details">
         <summary>What will Radar never do?</summary>
@@ -2052,7 +2077,7 @@ What happened, or what I wish for:</textarea>
           <strong>Settings → Offline</strong>:
           <strong>Core Bible &amp; Guided (about 11 MB)</strong>
           keeps all 66 books, Kid stories, and Guided study;
-          <strong>Full Reference Library (about 102 MB)</strong>
+          <strong>Full Reference Library (about 106 MB)</strong>
           keeps every Reference shelf too (best on Wi-Fi).
           Kept for now rather than permanent. Before either
           download, chapters are kept as you read them;
@@ -2076,7 +2101,7 @@ What happened, or what I wish for:</textarea>
           as you read. <strong>Core Bible &amp; Guided
           (about 11 MB)</strong> in Settings keeps the Bible
           and Guided study for now;
-          <strong>Full Reference Library (about 102 MB)</strong>
+          <strong>Full Reference Library (about 106 MB)</strong>
           keeps the whole app, best on Wi-Fi, so everything
           works with no connection.
           Kept is not permanent: browsers (Safari especially) may
@@ -2122,7 +2147,7 @@ What happened, or what I wish for:</textarea>
         <summary>The app refreshed, or looks old</summary>
         <p class="note">Updates apply on their own and your place
           and journal are kept. An update refreshes the files kept
-          for offline use, so tap <strong>Core Bible &amp; Guided (about 11 MB)</strong> or <strong>Full Reference Library — Download All (about 102 MB)</strong>
+          for offline use, so tap <strong>Core Bible &amp; Guided (about 11 MB)</strong> or <strong>Full Reference Library — Download All (about 106 MB)</strong>
           in Settings again before travel or a place with no
           connection. If it ever looks old, close and reopen
           Radar; the version line sits in

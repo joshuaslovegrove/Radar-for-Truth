@@ -1,3 +1,4 @@
+/* v430 companion editions (Majority Standard Bible whole public-domain shards in Compare tiers, OT identical to BSB, NT Byzantine Majority, Romans doxology labeled at its Majority place; Reader's view toggle rests verse numbers/headings on exact BSB words; Download All 415 files, about 106 MB; build announcement 430). */
 /* v429 Berean tiers (all four tiers in Compare tiers verse pill; Literal + Annotated whole early-draft public-domain shards lazy-loaded, labeled, never blended; Interlinear named; Download All 349 files, about 102 MB; build announcement 429). */
 /* v428 Gemini styles audit fixes (Fruit draft auto-expands Guided quiet panel once; range selection bar + underline; storage/range lift above Trail + Listen + return stack; Sources/Search narrow-phone clip guards; note dot target without line stretch; build announcement 428). */
 /* v427 Gemini verify audit fixes (verify.mjs false-pass guards sliced per function; verify executes test suite and audit; offline parser, absence scan, root-joined reads; reader code unchanged; build announcement 427). */
@@ -836,7 +837,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v429";
+const CACHE = "radar-reference-completion-v430";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
@@ -882,7 +883,7 @@ self.addEventListener("activate", e => {
          claim() already fired. */
       try {
         client.postMessage({ type: "radar-build-active",
-          build: 429 });
+          build: 430 });
       } catch (e) { /* tab already gone */ }
     })).catch(() => {}));
 });

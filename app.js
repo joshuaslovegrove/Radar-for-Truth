@@ -1,3 +1,19 @@
+/* Companion editions v430 (Joshua Dec 27 2026
+   11:58 AM): Majority Standard Bible (MSB,
+   public domain, majoritybible.com/msb.txt
+   SHA-256 99ca452c...0d24) bundles whole beside
+   the four tiers in Compare tiers — OT identical
+   to the BSB verse-for-verse (23,145), NT from
+   the Byzantine Majority Text (1,545 verses
+   differ, 12 BSB-blank verses carry text, 4
+   blank in both, Romans doxology placed at
+   14:24-26 and labeled where BSB numbers it
+   16:25-27). Reader's view (Settings Advanced)
+   is the Berean Reader's Bible idea on Radar's
+   exact BSB words: verse numbers and editorial
+   headings rest for clean reading, words still
+   tap. Download All 415 files, about 106 MB.
+   BSB untouched. Cache v430. */
 /* Berean tiers v429 (Joshua Dec 27 2026
    11:39 AM, "go big or go home"): all four
    Berean tiers stand in Radar, each labeled
@@ -20,7 +36,7 @@
    panel, Guide, and Sources. Annotated
    marks render as labeled chips keeping
    their own brackets. Download All grows
-   to 349 files, about 102 MB. BSB
+   to 349 files, about 106 MB. BSB
    untouched. Cache v429. */
 /* Gemini styles audit fixes v428 (Joshua
    Dec 27 2026 2:40 AM): all five findings
@@ -275,7 +291,7 @@
 /* Integrity copy fixes v340 (Joshua Dec 26, 2026 4:46 PM "Ok fix"): offline seed title carries tier+size, tap-any-word copy qualified (traced show root, untraced say so plainly), mission offline qualified, first-timer comment version corrected to v338. BSB untouched. Cache v340. */
 /* Mission pill v339 (Joshua screenshot Dec 26, 2026 4:37 PM: "Give Our Mission a pill right there"): Guide mission card carries its own Mission & why the BSB pill opening in place, Close returns exact; return pill overlap fixed — floating bar is flex, dismiss stands beside the button, never on its text. BSB untouched. Cache v339. */
 /* First-timer landing v338 (Joshua Dec 26, 2026 4:26 PM: "When a first timer land on app I want it to open to Matthew 6:33"): brand-new readers (no saved radar.* state) open at Matthew 6:33 highlighted, first-chapter lesson taps "kingdom" there; returning saved place and deep links unchanged. BSB untouched. Cache v338. */
-/* Tier-label naming v336 (Joshua Dec 26, 2026 4:00 PM, Meta ledger naming risk): every user-visible Download All mention now carries its tier — Core Bible & Guided (about 11 MB) or Full Reference Library — Download All (about 102 MB) — button resets, status lines, Guide, meta descriptions, README current sections. Historical changelog entries keep shipped wording. BSB untouched. Cache v336. */
+/* Tier-label naming v336 (Joshua Dec 26, 2026 4:00 PM, Meta ledger naming risk): every user-visible Download All mention now carries its tier — Core Bible & Guided (about 11 MB) or Full Reference Library — Download All (about 106 MB) — button resets, status lines, Guide, meta descriptions, README current sections. Historical changelog entries keep shipped wording. BSB untouched. Cache v336. */
 /* Vivid + useful v334 (Joshua Dec 26, 2026 3:44 PM Gemini audit spec): Concrete picture card in Root for Kid/Guided concrete objects, trades, customs — hand table by Strong's number, verified physical meanings only, labeled Radar background note not Scripture, debated roots never pictured; Who & Where instant name/place card at the top of the Word Panel from exact Easton/Smith headwords (ISBE where its shard already stands loaded), source/year labeled, full-entry pill, untraced names included, no entry = no card; Right now life-moment chips atop Topics (Anxious, Grieving, Need Wisdom, Forgiving, Tempted, Grateful, Tired) opening a focused Radar selection exact-BSB card, 2-3 anchor verses, one traced word to dig, Write in Journal; Show surrounding paragraph toggle on Search results, Topics and Doctrine verse cards, and verse peeks (before/after exact BSB, chapter edges named). BSB untouched. Cache v334. */
 /* Doc sync + storage resilience v333 (Joshua Dec 26, 2026 2:52 PM Gemini audit spec): Guide copy synced to current depth pill, one-row footer, Core ~11 MB / Full ~92 MB tiers; every localStorage write through safeLocalSet catching quota/private-mode refusal, calm notice with direct Export (.json) carrying the unsaved words; offline cache check one keys() pass resolving promptly to exact tier. No new UI clutter. BSB untouched. Cache v333. */
 /* Engagement v332 (Joshua Dec 26, 2026 2:42 PM Gemini audit spec): gentle Tap-to-Peek verse recall (Hide some/most/all, tap a blank to reveal the exact BSB word, zero scores/timers/streaks) from the verse pill and the Word Panel pinned verse; 3-Minute Quiet Read atop Study (next plan portion opening or a curated Gospel/Psalms passage, Radar selection exact BSB, dig one traced word, reflect into Journal, no streak/guilt); Save image card in the Word Panel share menu (client-side canvas PNG, exact BSB verse + reference, traced lemma/transliteration where traced, Radar for Truth Exact BSB footer, theme-aware, native share or download); Read with someone toggle in Topics and Guided Trails (larger exact BSB text, two labeled Radar discussion prompts). BSB untouched. Cache v332. */
@@ -3739,7 +3755,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 429;
+const RADAR_BUILD = 430;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -9566,7 +9582,14 @@ let fontScale = store.get("fontScale", 0.85);
 if (typeof fontScale !== "number" || !isFinite(fontScale)) fontScale = 0.85;
 fontScale = Math.min(1.6, Math.max(0.6, fontScale));
 let theme = store.get("theme", "dark") === "light" ? "light" : "dark";
-let studyMarks = store.get("studyMarks", false) === true; /* v38: off on first launch; a saved choice wins */
+let studyMarks = store.get("studyMarks", false) === true;
+/* Reader's view v430 (Joshua Dec 27 2026 11:58 AM):
+   the Berean Reader's Bible idea — exact BSB words
+   with verse numbers and editorial headings rested
+   for clean reading. Words still tap; turn it off
+   in Settings Advanced to bring numbers back.
+   Remembered under radar.readersView. */
+let readersView = store.get("readersView", false) === true; /* v38: off on first launch; a saved choice wins */
 let readingMode = store.get("readingMode", "scroll") === "pages" ? "pages" : "scroll";
 /* Dive modes v68: Kid / Light / Heavy depth gating.
    Default Light — new readers and existing readers
@@ -9768,7 +9791,7 @@ const els = {};
  "panelDepthPill",
  "panelDrag",
  "portionBar","journalRef","journalText",
- "journalList","journalStatus","themeToggle","fontSizeValue","settingsAdvancedBtn","settingsAdvancedBody","studyMarksToggle","marksLegend","aaBtn","aaPopover","aaClose",
+ "journalList","journalStatus","themeToggle","fontSizeValue","settingsAdvancedBtn","settingsAdvancedBody","studyMarksToggle","readersViewToggle","marksLegend","aaBtn","aaPopover","aaClose",
  "readingScroll","readingPages","overviewFold","pageBar","chapterNav",
  "prevChapter","nextChapter",
  "prevPage","nextPage","pageStatus","howtoBtn","helpBtn",
@@ -10241,6 +10264,19 @@ function applyStudyMarks() {
   store.set("studyMarks", studyMarks);
 }
 els.studyMarksToggle.addEventListener("click", () => { studyMarks = !studyMarks; applyStudyMarks(); });
+function applyReadersView() {
+  document.documentElement.dataset.readersView =
+    readersView ? "on" : "off";
+  if (els.readersViewToggle) {
+    paintSwitch(els.readersViewToggle, readersView);
+  }
+  store.set("readersView", readersView);
+}
+if (els.readersViewToggle) {
+  els.readersViewToggle.addEventListener("click", () => {
+    readersView = !readersView; applyReadersView();
+  });
+}
 const marksLegendDismissBtn = document.getElementById("marksLegendDismiss");
 if (marksLegendDismissBtn) marksLegendDismissBtn.addEventListener("click", () => {
   store.set("legendDismissed", true);
@@ -11378,7 +11414,7 @@ const SETTINGS_SEEDS = [
   ["backup", "settingsBackupSeed", "settingsBackupBody",
    "Backup — export and import"],
   ["offline", "settingsOfflineSeed", "settingsOfflineBody",
-   "Offline — Core (about 11 MB) / Full (about 102 MB) and install"],
+   "Offline — Core (about 11 MB) / Full (about 106 MB) and install"],
   ["sources", "settingsSourcesSeed", "settingsSourcesBody",
    "Sources & credits"],
   ["request", "settingsRequestSeed", "settingsRequestBody",
@@ -18147,10 +18183,12 @@ function closeVersePill() {
    grown-up depth, Scripture never gated. */
 window.RADAR_LITERAL = window.RADAR_LITERAL || {};
 window.RADAR_ANNOTATED = window.RADAR_ANNOTATED || {};
+window.RADAR_MAJORITY = window.RADAR_MAJORITY || {};
 function ensureTier(tier, bookIdx) {
   const meta = BOOKMETA[bookIdx];
   const storeObj = tier === "literal"
-    ? window.RADAR_LITERAL : window.RADAR_ANNOTATED;
+    ? window.RADAR_LITERAL : tier === "majority"
+    ? window.RADAR_MAJORITY : window.RADAR_ANNOTATED;
   const ok = () => {
     const d = storeObj[meta.name];
     return d && Array.isArray(d.chapters) &&
@@ -18171,7 +18209,8 @@ function ensureTier(tier, bookIdx) {
 }
 function tierTextAt(tier, b, c, v) {
   const storeObj = tier === "literal"
-    ? window.RADAR_LITERAL : window.RADAR_ANNOTATED;
+    ? window.RADAR_LITERAL : tier === "majority"
+    ? window.RADAR_MAJORITY : window.RADAR_ANNOTATED;
   const d = storeObj[BOOKMETA[b].name];
   if (!d || !d.chapters[c - 1]) return null;
   const t = d.chapters[c - 1][v - 1];
@@ -18211,10 +18250,11 @@ function openCompareTiers(pill, b, c, v, ref, btn) {
   box.className = "compare-tiers";
   const intro = document.createElement("p");
   intro.className = "note";
-  intro.textContent = "The four Berean tiers, each its own " +
-    "text, labeled. Tier 3 Standard (BSB) is the reading " +
-    "text and never changes. Literal and Annotated are " +
-    "Berean early drafts — study layers beside the BSB, " +
+  intro.textContent = "The four Berean tiers plus the " +
+    "Majority companion, each its own text, labeled. " +
+    "Tier 3 Standard (BSB) is the reading text and " +
+    "never changes. Literal and Annotated are Berean " +
+    "early drafts — study layers beside the BSB, " +
     "never blended into its words.";
   box.appendChild(intro);
   const row = document.createElement("div");
@@ -18227,6 +18267,7 @@ function openCompareTiers(pill, b, c, v, ref, btn) {
   box.appendChild(pane);
   const tiers = [
     ["standard", "Tier 3 · Standard"],
+    ["majority", "Majority (MSB)"],
     ["literal", "Tier 2 · Literal"],
     ["annotated", "Tier 4 · Annotated"],
     ["interlinear", "Tier 1 · Interlinear"]
@@ -18325,6 +18366,48 @@ function openCompareTiers(pill, b, c, v, ref, btn) {
         list.appendChild(rowEl);
       });
       pane.appendChild(list);
+      return;
+    }
+    if (tier === "majority") {
+      note("Majority Standard Bible (MSB) — companion " +
+        "edition, public domain. Its Old Testament is " +
+        "the BSB word for word; its New Testament is " +
+        "translated from the Byzantine Majority Text " +
+        "instead of the modern critical text, so some " +
+        "verses the BSB leaves blank carry words here, " +
+        "and the Romans doxology stands at 14:24–26. " +
+        "A study layer beside the BSB, never blended.");
+      const loadingM = note("Loading Majority…");
+      ensureTier("majority", b).then(() => {
+        if (!pane.isConnected) return;
+        loadingM.remove();
+        let text = tierTextAt("majority", b, c, v);
+        let placedRef = "";
+        if (!text && BOOKMETA[b].name === "Romans" &&
+            c === 16 && v >= 25 && v <= 27) {
+          const d = window.RADAR_MAJORITY.Romans;
+          text = d && d.placed
+            ? d.placed["14:" + (v - 1)] : null;
+          placedRef = "Romans 14:" + (v - 1);
+          if (text) note("In the Majority text this " +
+            "stands at " + placedRef + ", not " + ref +
+            " — shown exact, labeled with its own place.");
+        }
+        if (text === null) {
+          note("Majority could not be read for " + ref +
+            ". Nothing guessed — try again.");
+          return;
+        }
+        versePara(text, false);
+        if (text) copyBtn("Copy Majority verse",
+          '"' + text + '" — ' + (placedRef || ref) +
+          " (MSB)");
+      }).catch(() => {
+        if (!pane.isConnected) return;
+        loadingM.textContent = "Could not load Majority — " +
+          "check connection, then tap Majority again. " +
+          "The BSB reading text is untouched.";
+      });
       return;
     }
     const isLiteral = tier === "literal";
@@ -18486,7 +18569,7 @@ function openVersePill(v, numEl) {
     btn.after(box);
   });
   if (typeof diveMode === "undefined" || diveMode !== "kid") {
-    mk("Compare tiers", "Compare the four Berean tiers for " +
+    mk("Compare tiers", "Compare the four Berean tiers and the Majority companion for " +
       ref, btn => openCompareTiers(pill, b, c, v, ref, btn));
   }
   const bmBtn = mk("", "", btn => {
@@ -35878,7 +35961,10 @@ function validateBackupData(data) {
        data.fontScale < 0.5 || data.fontScale > 3)) {
     return bad("text size");
   }
-  if ("studyMarks" in data && typeof data.studyMarks !== "boolean") {
+  if ("readersView" in data && typeof data.readersView !== "boolean") {
+      return bad("settings");
+    }
+    if ("studyMarks" in data && typeof data.studyMarks !== "boolean") {
     return bad("settings");
   }
   if ("readingMode" in data && data.readingMode !== "scroll" &&
@@ -37137,7 +37223,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v429";
+const OFFLINE_CACHE = "radar-reference-completion-v430";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
@@ -37195,6 +37281,8 @@ function offlineFileList() {
   /* Berean tiers v429 shards, Compare tiers only */
   BOOKMETA.forEach(b => files.push("data/literal/" + b.slug + ".js"));
   BOOKMETA.forEach(b => files.push("data/annotated/" + b.slug + ".js"));
+  /* Majority companion v430 shards, Compare tiers only */
+  BOOKMETA.forEach(b => files.push("data/majority/" + b.slug + ".js"));
   return files;
 }
 /* Offline status v175 (Joshua, Dec 25 2026,
@@ -37251,7 +37339,7 @@ function offlineStatusText(kept, total, downloaded,
   }
   return kid
     ? "Offline: not downloaded yet"
-    : "Offline: not downloaded yet — Core Bible & Guided keeps about 11 MB; Full Reference Library keeps about 102 MB";
+    : "Offline: not downloaded yet — Core Bible & Guided keeps about 11 MB; Full Reference Library keeps about 106 MB";
 }
 let offlineKeptLast = null;
 function offlineShortText() {
@@ -37488,7 +37576,7 @@ function setupDownloadAll() {
         (when ? " Downloaded " + when + "." : "") +
         await persistedNote());
     } else if (kept > 0) {
-      btn.textContent = "Full Reference Library — Download All (about 102 MB)";
+      btn.textContent = "Full Reference Library — Download All (about 106 MB)";
       const wasDownloaded = !!store.get("offlineDownloadedAt", "") ||
         !!store.get("offlineCoreDownloadedAt", "");
       say((wasDownloaded && kept < offlineCoreFileList().length
@@ -37496,14 +37584,14 @@ function setupDownloadAll() {
           : "") +
         kept + " of " + total + " files are already kept " +
         "on this device. One tap keeps the rest — about " +
-        "102 MB in all \u2014 most of it Reference-mode " +
+        "106 MB in all \u2014 most of it Reference-mode " +
         "word-study files. Wi-Fi is best. After an app update, " +
         "tap Full Reference Library — Download All again — the update refreshes " +
         "the files kept for offline use.");
     } else {
-      btn.textContent = "Full Reference Library — Download All (about 102 MB)";
+      btn.textContent = "Full Reference Library — Download All (about 106 MB)";
       say("One tap keeps all " + total + " files — about " +
-        "102 MB in all \u2014 most of it Reference-mode " +
+        "106 MB in all \u2014 most of it Reference-mode " +
         "word-study files. Wi-Fi is best. After an app update, " +
         "tap Full Reference Library — Download All again — the update refreshes " +
         "the files kept for offline use.");
@@ -37594,7 +37682,7 @@ function setupDownloadAll() {
         "app works offline. Downloaded " + doneDate() + "." +
         persistNote(persistGranted));
     } else {
-      btn.textContent = "Try again — Full Reference Library — Download All (about 102 MB)";
+      btn.textContent = "Try again — Full Reference Library — Download All (about 106 MB)";
       say("Not finished: " + failed.length + " of " + total +
         " files did not download (" + failed.slice(0, 3).join(", ") +
         (failed.length > 3 ? ", and more" : "") +
@@ -39128,6 +39216,7 @@ applyEasyReading();
 applyQuestionMarks();
 applyFont();
 applyStudyMarks();
+applyReadersView();
 applyReadingMode();
 applyDiveMode();
 updatePickerLabels();
