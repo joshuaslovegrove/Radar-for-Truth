@@ -8317,45 +8317,40 @@ via OpenBible.info are CC BY 4.0. Full list in
       itself, and carries
       stood-down in its
       presence record.
-    - A crashed tab's stale
-      leftover is escaped
-      only by the reader
+    - In v408 only, a
+      crashed tab's stale
+      leftover could be
+      escaped by the reader
       confirming that exact
-      tab is already
-      closed; a fresh
-      record is never
-      confirmable, and a
-      resumed tab
-      refreshing its
-      presence invalidates
-      the confirmation.
+      tab was already
+      closed. That override
+      was removed in v409:
+      an assertion cannot
+      stop a merely
+      suspended tab from
+      resuming an in-flight
+      replay.
     - The warning says
       plainly that silence
-      is not proof and to
-      confirm only a tab
-      already closed.
+      is not proof.
     - Honest limits: a
       pre-v391 tab has no
       presence record or
-      handshake listener,
-      and a confirmation
-      given for a merely
-      suspended tab cannot
-      stop its in-flight
-      replay. Clearing site
+      handshake listener.
+      Clearing site
       data can erase
       recovery; exported
       .json remains the only
       guaranteed copy.
-    - Test cases: stale
-      older presence blocks
-      then reader-confirmed
-      closed tab recovers,
+    - Test cases as then
+      built: stale older
+      presence blocks then
+      reader-confirmed
+      closed tab recovers
+      (superseded in v409),
       suspended older tab
       resuming past the
-      cutoff blocks again
-      and fresh record is
-      not confirmable,
+      cutoff blocks again,
       stood-down
       acknowledgement proof
       and active presence
@@ -8366,6 +8361,112 @@ via OpenBible.info are CC BY 4.0. Full list in
     BSB untouched.
     Download All unchanged, 217 files, about
     92 MB. Cache v408.
+
+225fq. No closed-tab override v409
+    - v408 recorded the
+      reader's assertion
+      that a stale older
+      tab was already
+      closed and treated it
+      as shutdown proof.
+      That cannot stop a
+      merely suspended
+      pre-v406 tab from
+      resuming an in-flight
+      snapshot restore and
+      overwriting newer
+      words (Copilot
+      audit).
+    - The override button
+      and proof road are
+      removed. Attestation
+      records left by v408
+      are deliberately
+      ignored.
+    - Snapshot recovery
+      stays paused until
+      the older presence
+      record is actually
+      gone after reload or
+      close, names this
+      build or newer, or
+      the tab acknowledges
+      standing down and
+      carries that state in
+      its presence record.
+    - For a stale record
+      that cannot be
+      cleared safely, the
+      warning offers a
+      separate
+      paused-recovery copy.
+      It is clearly labeled
+      not a normal backup
+      and does not unpause
+      recovery.
+    - That copy preserves
+      current data, pending
+      words, malformed and
+      ordinary recovery
+      rows exactly as
+      found, import
+      windows, older-tab
+      records, and each
+      readable pre-import
+      snapshot separately.
+      If the recovery store
+      cannot be read, no
+      partial copy is made.
+    - Making the copy
+      restores nothing,
+      ends no import
+      window, deletes no
+      snapshot, removes no
+      presence record, and
+      marks nothing backed
+      up. Normal import
+      rejects its kind, so
+      it cannot be mistaken
+      for a restore file.
+    - Honest limits: a
+      pre-v391 tab has no
+      presence record or
+      handshake listener,
+      and a crashed tab's
+      stale record can keep
+      recovery paused until
+      it is removed or the
+      tab acknowledges; the
+      paused copy preserves
+      the state but does
+      not unpause it.
+      Clearing site data
+      can erase recovery;
+      exported .json
+      remains the only
+      guaranteed copy.
+    - Test cases: exact
+      legacy attestation
+      still blocks, paused
+      copy kind/state/note,
+      current and pending
+      words, separate
+      pre-import snapshot,
+      recovery rows, no
+      restore/window-end/
+      presence-removal
+      mutation, recovery
+      only after actual
+      removal, suspended
+      resume still blocks,
+      and stood-down
+      acknowledgement proof
+      in
+      scripts/test-recovery-conflict.mjs
+      (388 cases).
+    BSB untouched.
+    Download All unchanged, 217 files, about
+    92 MB. Cache v409.
 
 ## Design hierarchy (for builders)
 

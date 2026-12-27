@@ -259,8 +259,6 @@ const KEY = "radar.journal";
     " \"radar-recovery-shutdown-request\";\n" +
     "const BUILD_SHUTDOWN_ACK_PREFIX =" +
     " \"radar-build-shutdown-ack:\";\n" +
-    "const BUILD_SHUTDOWN_ATTESTED_PREFIX =" +
-    " \"radar-build-shutdown-attested:\";\n" +
     "const RECOVERY_GENERATION_KEY =" +
     " \"radar-recovery-generation\";\n" +
     "const RECOVERY_INFLIGHT_PREFIX =" +
@@ -418,8 +416,6 @@ const KEY = "radar.journal";
     " \"radar-recovery-shutdown-request\";\n" +
     "const BUILD_SHUTDOWN_ACK_PREFIX =" +
     " \"radar-build-shutdown-ack:\";\n" +
-    "const BUILD_SHUTDOWN_ATTESTED_PREFIX =" +
-    " \"radar-build-shutdown-attested:\";\n" +
     "const RECOVERY_GENERATION_KEY =" +
     " \"radar-recovery-generation\";\n" +
     "const RECOVERY_INFLIGHT_PREFIX =" +
@@ -615,8 +611,6 @@ const KEY = "radar.journal";
     " \"radar-recovery-shutdown-request\";\n" +
     "const BUILD_SHUTDOWN_ACK_PREFIX =" +
     " \"radar-build-shutdown-ack:\";\n" +
-    "const BUILD_SHUTDOWN_ATTESTED_PREFIX =" +
-    " \"radar-build-shutdown-attested:\";\n" +
     "const RECOVERY_GENERATION_KEY =" +
     " \"radar-recovery-generation\";\n" +
     "const RECOVERY_INFLIGHT_PREFIX =" +
@@ -742,8 +736,6 @@ const KEY = "radar.journal";
     " \"radar-recovery-shutdown-request\";\n" +
     "const BUILD_SHUTDOWN_ACK_PREFIX =" +
     " \"radar-build-shutdown-ack:\";\n" +
-    "const BUILD_SHUTDOWN_ATTESTED_PREFIX =" +
-    " \"radar-build-shutdown-attested:\";\n" +
     "const RECOVERY_GENERATION_KEY =" +
     " \"radar-recovery-generation\";\n" +
     "const RECOVERY_INFLIGHT_PREFIX =" +
@@ -903,8 +895,6 @@ const KEY = "radar.journal";
     " \"radar-recovery-shutdown-request\";\n" +
     "const BUILD_SHUTDOWN_ACK_PREFIX =" +
     " \"radar-build-shutdown-ack:\";\n" +
-    "const BUILD_SHUTDOWN_ATTESTED_PREFIX =" +
-    " \"radar-build-shutdown-attested:\";\n" +
     "const RECOVERY_GENERATION_KEY =" +
     " \"radar-recovery-generation\";\n" +
     "const RECOVERY_INFLIGHT_PREFIX =" +
@@ -1538,8 +1528,6 @@ expect("newer presence save stands",
     " \"radar-recovery-shutdown-request\";\n" +
     "const BUILD_SHUTDOWN_ACK_PREFIX =" +
     " \"radar-build-shutdown-ack:\";\n" +
-    "const BUILD_SHUTDOWN_ATTESTED_PREFIX =" +
-    " \"radar-build-shutdown-attested:\";\n" +
     "const IMPORT_WINDOW_PREFIX =" +
     " \"radar-import-window:\";\n" +
     "const IMPORT_WINDOW_RECLAIMED_PREFIX =" +
@@ -1552,7 +1540,7 @@ expect("newer presence save stands",
     "const IMPORT_SNAPSHOT_PREFIX =" +
     " \"__radar_import_snapshot__:\";\n" +
     "const IMPORT_RUNNING_ABANDONED_MS = 30000;\n" +
-    "const RADAR_BUILD = 408;\n" +
+    "const RADAR_BUILD = 409;\n" +
     "const BUILD_PRESENCE_ACTIVE_MS = 90000;\n" +
     "let recoveryStoodDownForBuild = 0;\n" +
     "let buildChannel = null;\n" +
@@ -1576,7 +1564,7 @@ expect("newer presence save stands",
     extract("olderActiveTabBuilds") + "\n" +
     extract("requestOlderTabShutdown") + "\n" +
     extract("acknowledgeRecoveryShutdown") + "\n" +
-    extract("attestOlderTabClosed") + "\n" +
+    extract("pausedRecoveryCopyText") + "\n" +
     extract("recoveryBlockedByOlderTab") + "\n" +
     extract("makeWriteStamp") + "\n" +
     extract("compareWriteStamps") + "\n" +
@@ -1647,7 +1635,7 @@ expect("newer presence save stands",
     " importClaimAbandoned, importWindowReclaimedAt," +
     " reclaimAbandonedImportClaims," +
     " recoverCrashedImports, olderActiveTabBuilds," +
-    " attestOlderTabClosed," +
+    " pausedRecoveryCopyText," +
     " acknowledgeRecoveryShutdown," +
     " requestOlderTabShutdown," +
     " pendingFailedWrites };")(
@@ -3216,7 +3204,7 @@ expect("newer presence save stands",
        its presence record now names v408 and
        recovery proceeds. */
     shared.ls["radar-build-tab:tabOld"] =
-      JSON.stringify({ build: 408,
+      JSON.stringify({ build: 409,
         at: Date.now() });
     const retried = await tabA.recoverCrashedImports();
     expect("recovery after older reload checked",
@@ -3266,14 +3254,17 @@ expect("newer presence save stands",
       shared.ls[KEY], "after recovery words");
   }
 
-  /* Stale presence handshake v408: silence
-     past ninety seconds is not shutdown. A
-     stale older record still blocks recovery
-     until the reader confirms that exact
-     tab is already closed; then the crashed
-     leftover stops blocking and recovery
-     runs whole. A same-build tab never
-     blocks. */
+  /* No closed-tab override v409: silence
+     past ninety seconds is not shutdown, and
+     neither is a v408 attestation record for
+     the exact stale presence. Recovery stays
+     paused. The separate paused-recovery
+     copy preserves current data, pending
+     words, recovery rows, and the pre-import
+     snapshot without mutating or unpausing
+     anything. Only actual presence removal
+     lets recovery run. A same-build tab
+     never blocks. */
   {
     const shared = freshShared();
     seedCrashedImport(shared, 31000);
@@ -3281,9 +3272,18 @@ expect("newer presence save stands",
       JSON.stringify({ build: 405,
         at: Date.now() - 91000 });
     shared.ls["radar-build-tab:tabSame"] =
-      JSON.stringify({ build: 408,
+      JSON.stringify({ build: 409,
         at: Date.now() });
+    const staleAt = JSON.parse(
+      shared.ls["radar-build-tab:tabOld"]).at;
+    shared.ls[
+      "radar-build-shutdown-attested:tabOld"] =
+      JSON.stringify({ build: 405,
+        tab: "tabOld", presenceAt: staleAt,
+        attestedAt: Date.now(), by: "tabA" });
     const tabA = makeTabEnv("tabA", shared, {}, 0);
+    tabA.pendingFailedWrites[KEY] =
+      "pending paused words";
     const unproven = tabA.olderActiveTabBuilds();
     expect("stale older presence unproven",
       unproven.length, 1);
@@ -3310,14 +3310,57 @@ expect("newer presence save stands",
       !!JSON.parse(shared.ls[
         "radar-recovery-shutdown-request"]).nonce,
       true);
-    expect("reader confirms closed tab",
-      tabA.attestOlderTabClosed(unproven), 1);
+    expect("closed-tab override removed",
+      typeof tabA.attestOlderTabClosed,
+      "undefined");
+    const pausedText =
+      await tabA.pausedRecoveryCopyText(unproven);
+    const paused = JSON.parse(pausedText);
+    expect("paused copy kind labeled",
+      paused.kind,
+      "radar-for-truth-paused-recovery");
+    expect("paused copy state labeled",
+      paused.state, "recovery-paused");
+    expect("paused copy not normal backup",
+      paused.note.includes(
+        "not a normal backup"), true);
+    expect("paused copy older tab carried",
+      paused.olderTabs.length, 1);
+    expect("paused copy current data carried",
+      paused.currentData[KEY], "half imported");
+    expect("paused copy pending words carried",
+      paused.pendingFailedWrites[KEY],
+      "pending paused words");
+    expect("paused copy snapshot readable",
+      paused.snapshots[0].snapshotReadable, true);
+    expect("paused copy pre-import separate",
+      paused.snapshots[0].preImportData[KEY],
+      "old words");
+    expect("paused copy recovery rows carried",
+      paused.recoveryRows.some(r =>
+        r.key.indexOf(
+          "__radar_import_snapshot__:") === 0),
+      true);
+    expect("paused copy does not restore",
+      bothKeys(shared)(), "half imported|half seeds");
+    expect("paused copy does not end window",
+      JSON.parse(shared.ls[
+        "radar-import-window:tabC"]).endedAt, null);
+    expect("paused copy does not remove presence",
+      tabA.olderActiveTabBuilds().length, 1);
+    const stillBlocked =
+      await tabA.recoverCrashedImports();
+    expect("legacy attestation still unchecked",
+      stillBlocked.checked, false);
+    expect("legacy attestation restores nothing",
+      stillBlocked.recovered, 0);
+    delete shared.ls["radar-build-tab:tabOld"];
     const result = await tabA.recoverCrashedImports();
-    expect("attested stale presence checked",
+    expect("removal after paused copy checked",
       result.checked, true);
-    expect("attested stale presence recovered",
+    expect("removal after paused copy recovered",
       result.recovered, 1);
-    expect("attested stale state restored",
+    expect("removal after paused copy restored",
       bothKeys(shared)(), "old words|old seeds");
   }
 
@@ -3325,10 +3368,11 @@ expect("newer presence save stands",
      ninety-second cutoff (Copilot's case):
      its snapshot read was in flight while it
      went silent. Recovery must not proceed
-     on stale presence, a reader confirmation
-     for the exact stale record is invalidated
-     when the tab resumes and refreshes its
-     presence, and only its reload or close
+     on stale presence or a legacy v408
+     attestation for the exact stale record.
+     Resuming and refreshing presence also
+     keeps the block; only reload, actual
+     close, or stood-down acknowledgement
      lets recovery run — after which a save
      stands with no replay over it. */
   {
@@ -3341,8 +3385,13 @@ expect("newer presence save stands",
     const stale = tabA.olderActiveTabBuilds();
     expect("suspended older tab unproven",
       stale.length, 1);
-    expect("confirmation recorded for stale record",
-      tabA.attestOlderTabClosed(stale), 1);
+    shared.ls[
+      "radar-build-shutdown-attested:tabOld"] =
+      JSON.stringify({ build: 405,
+        tab: "tabOld", presenceAt: stale[0].at,
+        attestedAt: Date.now(), by: "tabA" });
+    expect("legacy attestation does not prove",
+      tabA.olderActiveTabBuilds().length, 1);
     /* The suspended tab resumes before any
        recovery ran and refreshes presence. */
     shared.ls["radar-build-tab:tabOld"] =
@@ -3357,9 +3406,9 @@ expect("newer presence save stands",
       blocked.recovered, 0);
     expect("resumed older data untouched",
       bothKeys(shared)(), "half imported|half seeds");
-    expect("fresh record not confirmable",
-      tabA.attestOlderTabClosed(
-        tabA.olderActiveTabBuilds()), 0);
+    expect("fresh record has no override",
+      typeof tabA.attestOlderTabClosed,
+      "undefined");
     /* It finally closes: presence record gone
        is shutdown proof, recovery runs, and a
        save after it stands. */
@@ -3389,14 +3438,14 @@ expect("newer presence save stands",
     const tabOld = makeTabEnv("tabOld", shared, {}, 0);
     expect("older tab acknowledges shutdown",
       tabOld.acknowledgeRecoveryShutdown(
-        { build: 409, tab: "tabNew",
-          nonce: "tabNew:409:1" }), true);
+        { build: 410, tab: "tabNew",
+          nonce: "tabNew:410:1" }), true);
     const ack = JSON.parse(shared.ls[
       "radar-build-shutdown-ack:tabOld"]);
     expect("acknowledgement stood down",
       ack.state, "stood-down");
     expect("acknowledgement names newer build",
-      ack.stoodDownForBuild, 409);
+      ack.stoodDownForBuild, 410);
     const presence = JSON.parse(shared.ls[
       "radar-build-tab:tabOld"]);
     expect("presence carries stood-down",
@@ -3408,12 +3457,12 @@ expect("newer presence save stands",
       JSON.stringify({ build: 405,
         at: Date.now() - 91000,
         state: "stood-down",
-        stoodDownForBuild: 408 });
+        stoodDownForBuild: 409 });
     shared.ls["radar-build-shutdown-ack:tabOld"] =
       JSON.stringify({ build: 405, tab: "tabOld",
         state: "stood-down",
-        stoodDownForBuild: 408,
-        nonce: "tabA:408:1", at: Date.now() });
+        stoodDownForBuild: 409,
+        nonce: "tabA:409:1", at: Date.now() });
     const tabA = makeTabEnv("tabA", shared, {}, 0);
     expect("acknowledged older tab proven",
       tabA.olderActiveTabBuilds().length, 0);

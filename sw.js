@@ -1,4 +1,5 @@
-/* v408 stale presence handshake (snapshot recovery requires an older tab's shutdown/reload proof — record gone, reloaded build, stood-down acknowledgement, or reader confirmation of a stale record — however silent that tab has been). */
+/* v409 no closed-tab override (reader assertion removed as shutdown proof, including v408 attestation records; recovery stays paused until older presence is removed, reloads, or acknowledges standing down, with a separate labeled paused-recovery copy for stale records). */
+/* v408 stale presence handshake (snapshot recovery requires an older tab's shutdown/reload proof — record gone, reloaded build, stood-down acknowledgement, reader-confirmation road removed in v409 — however silent that tab has been). */
 /* v407 fence pre-v406 recovery (snapshot recovery announces this build, then stands down unchecked while an active older-build tab stands, rechecked after the snapshot read; presence heartbeats so a crashed tab's record goes inactive). */
 /* v406 serialize crash recovery (recovery of a crashed import is claimed per window before the snapshot read and rechecked after it, so two tabs without Web Locks cannot both restore the same snapshot or replay it over a later save). */
 /* v405 completion marker (a finished import persists completedAt on its window record before deleting its pre-import snapshot; recovery recognizes the completed import, leaves imported state standing, ends the window, and cleans the orphan snapshot). */
@@ -822,7 +823,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v408";
+const CACHE = "radar-reference-completion-v409";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
@@ -867,7 +868,7 @@ self.addEventListener("activate", e => {
          claim() already fired. */
       try {
         client.postMessage({ type: "radar-build-active",
-          build: 408 });
+          build: 409 });
       } catch (e) { /* tab already gone */ }
     }));
 });

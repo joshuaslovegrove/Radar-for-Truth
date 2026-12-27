@@ -1,4 +1,5 @@
-/* Stale presence handshake v408 (Copilot, Joshua Dec 27 2026 12:07 AM): v407 treated an older tab's presence record as inactive after ninety seconds, but silence is not shutdown — a pre-v406 tab can hold a snapshot read in flight, go silent past the cutoff while suspended, then resume after newer recovery restored and deleted the snapshot, replaying it over newer words because its code has no claim or post-read recheck. Snapshot recovery now requires a shutdown/reload handshake: it publishes a shutdown request and stands down unchecked while any older presence record stands unproven, however stale. Proof is only the record gone (clean close/reload), the record naming this build or newer (reloaded), a stood-down acknowledgement from a tab that heard the request and fenced itself, or — for a stale record only — the reader confirming that exact tab is already closed. A resumed tab refreshing its presence invalidates that confirmation. Honest limits: a pre-v391 tab has no presence record or handshake listener; a reader confirmation given for a tab that is merely suspended cannot stop that tab's in-flight replay, so the warning says confirm only a tab already closed; clearing site data can erase recovery, exported .json remains the only guaranteed copy. BSB untouched. Cache v408. */
+/* No closed-tab override v409 (Copilot, Joshua Dec 27 2026 12:15 AM): v408 let the reader confirm a stale older tab was already closed, but that assertion cannot stop a merely suspended pre-v406 tab from resuming an in-flight snapshot restore and overwriting newer words. The override is removed as proof, including attestation records left by v408. Snapshot recovery stays paused until the older presence record is actually gone after reload or close, names this build or newer, or the tab acknowledges standing down. For a stale record that cannot be cleared safely, the warning offers a separate paused-recovery copy: clearly labeled not a normal backup, it preserves current data, pending words, recovery rows, and each pre-import snapshot separately, without restoring anything, ending a window, deleting a snapshot, removing presence, or marking anything backed up. Honest limits: a pre-v391 tab has no presence record or handshake listener; a crashed tab's stale record can keep recovery paused until its record is removed or it acknowledges, so the paused copy is preservation, not unpausing. Clearing site data can erase recovery; exported .json remains the only guaranteed copy. BSB untouched. Cache v409. */
+/* Stale presence handshake v408 (Copilot, Joshua Dec 27 2026 12:07 AM): v407 treated an older tab's presence record as inactive after ninety seconds, but silence is not shutdown — a pre-v406 tab can hold a snapshot read in flight, go silent past the cutoff while suspended, then resume after newer recovery restored and deleted the snapshot, replaying it over newer words because its code has no claim or post-read recheck. Snapshot recovery now requires a shutdown/reload handshake: it publishes a shutdown request and stands down unchecked while any older presence record stands unproven, however stale. Proof is only the record gone (clean close/reload), the record naming this build or newer (reloaded), a stood-down acknowledgement from a tab that heard the request and fenced itself, or — in v408 only — the reader confirming that exact tab was already closed; that override was removed in v409 because it could not stop a merely suspended tab resuming. Honest limits: a pre-v391 tab has no presence record or handshake listener; clearing site data can erase recovery, exported .json remains the only guaranteed copy. BSB untouched. Cache v408. */
 /* Fence pre-v406 recovery v407 (Copilot, Joshua Dec 27 2026 12:01 AM): v406 made recovery claims, but a tab running earlier code takes no claim and could still restore a snapshot without claiming it while newer recovery was underway, leaving the replay-over-a-newer-save race the claim was meant to prevent. Snapshot recovery now announces this build first, fencing older tabs' normal saves, then checks presence records: an active tab running an older build must reload or close before recovery proceeds, and the check repeats after the snapshot read so an older tab appearing mid-recovery stands this pass down unchecked instead of racing it. Presence heartbeats every fifteen seconds from v407, so active means announced within ninety seconds; a crashed tab's record goes inactive instead of blocking recovery forever. A tab that itself hears a newer build likewise stands down from recovery. Honest limit: a pre-v391 tab has no presence record or handshake listener, and an older tab idle in the background past the active window cannot be proven active from here; if it later acts, the ended window and deleted snapshot are what it meets, and the reload warning stands. Clearing site data can erase recovery; exported .json remains the only guaranteed copy. BSB untouched. Cache v407. */
 /* Serialize crash recovery v406 (Copilot, Joshua Dec 26 2026 11:54 PM): recoverCrashedImportsLocked gathered eligible windows, then awaited the snapshot read before restoring. Without Web Locks another tab could recover that same window and end it during the wait, while this pass still held its earlier list and could replay the snapshot afterward, overwriting a save made after the first recovery ended. Recovery is now claimed per window before the read — per-claimant records, earliest fresh claim wins after a settle, heartbeat while awaiting — and the window and claim are rechecked synchronously after the read, before any restore: an ended window is never replayed, a resumed importer is left alone, a completed import is cleaned up from its current record, and a lost claim fails closed. A claim abandoned past thirty seconds can be taken over, and the suspended tab's recheck is what stops its replay. Honest limit: a tab older than v406 takes no recovery claim and can still replay; the v391 fence stops its normal saves and warns in the newer tab — reload it. Clearing site data can erase recovery; exported .json remains the only guaranteed copy. BSB untouched. Cache v406. */
 /* Completion marker v405 (Copilot, Joshua Dec 26 2026 11:47 PM): on success the import deleted its pre-import snapshot and only ended its window later, so a crash in between left snapshotPersisted true with no row and v404 correctly failed closed, blocking future work even though the import had completed. The window now carries a completedAt marker, persisted and read back before the snapshot is deleted; recovery recognizes a completed window, leaves the imported state standing, ends the window, and cleans up the orphan snapshot row. If the marker itself is refused the snapshot is kept, never deleted unmarked. Honest limit: a pre-v405 finished import that crashed before its window ended still blocks under v404, because its window cannot prove completion; clearing site data can erase recovery, exported .json remains the only guaranteed copy. BSB untouched. Cache v405. */
@@ -3529,7 +3530,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 408;
+const RADAR_BUILD = 409;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -3541,7 +3542,8 @@ function unfencedTabDecision(ownBuild, presenceBuild) {
     ? "warn" : "ignore";
 }
 /* Fence pre-v406 recovery v407 (Copilot),
-   stale presence handshake v408 (Copilot):
+   stale presence handshake v408 (Copilot),
+   no closed-tab override v409 (Copilot):
    presence records name each tab's build and
    heartbeat every fifteen seconds from v407.
    Silence past ninety seconds only marks a
@@ -3554,17 +3556,16 @@ function unfencedTabDecision(ownBuild, presenceBuild) {
    build or newer after a reload, a
    stood-down acknowledgement from a tab
    that heard the shutdown request below
-   and fenced itself, or the reader
-   confirming a stale record's exact tab is
-   already closed. Anything else blocks,
-   however old the record is. */
+   and fenced itself. A reader assertion
+   that a stale tab is closed is not proof
+   and no longer unpauses recovery.
+   Anything else blocks, however old the
+   record is. */
 const BUILD_PRESENCE_ACTIVE_MS = 90000;
 const BUILD_SHUTDOWN_REQUEST_KEY =
   "radar-recovery-shutdown-request";
 const BUILD_SHUTDOWN_ACK_PREFIX =
   "radar-build-shutdown-ack:";
-const BUILD_SHUTDOWN_ATTESTED_PREFIX =
-  "radar-build-shutdown-attested:";
 let recoveryStoodDownForBuild = 0;
 function readBuildShutdownRecord(key) {
   try {
@@ -3577,33 +3578,28 @@ function olderTabShutdownProven(tab, presence) {
   /* A tab that heard the shutdown request
      fenced itself, stood down from recovery,
      and acknowledged it; its presence record
-     carries that state through heartbeats. */
+     carries that state through heartbeats.
+     No closed-tab override v409: an assertion
+     recorded by v408 for a stale record is
+     deliberately ignored here. It cannot stop
+     a suspended tab resuming an in-flight
+     restore, so only actual removal, reload
+     to this build or newer, or this stood-down
+     acknowledgement proves shutdown. */
   const ack = readBuildShutdownRecord(
     BUILD_SHUTDOWN_ACK_PREFIX + tab);
-  if (ack && ack.build === presence.build &&
-      ack.state === "stood-down" &&
-      typeof ack.stoodDownForBuild === "number" &&
-      ack.stoodDownForBuild >= RADAR_BUILD &&
-      presence.state === "stood-down") {
-    return true;
-  }
-  /* Reader confirmation covers one exact
-     stale record. If that tab resumes and
-     refreshes its presence, the time no
-     longer matches and the block stands
-     again. */
-  const attested = readBuildShutdownRecord(
-    BUILD_SHUTDOWN_ATTESTED_PREFIX + tab);
-  return !!(attested &&
-    attested.build === presence.build &&
-    typeof presence.at === "number" &&
-    attested.presenceAt === presence.at);
+  return !!(ack && ack.build === presence.build &&
+    ack.state === "stood-down" &&
+    typeof ack.stoodDownForBuild === "number" &&
+    ack.stoodDownForBuild >= RADAR_BUILD &&
+    presence.state === "stood-down");
 }
 function olderActiveTabBuilds() {
   /* Name kept from v407; the list is now
      older tabs whose shutdown is unproven,
      at any age. Stale is reported only to
-     offer the reader-confirmation road. */
+     offer the separate paused-recovery copy;
+     it never proves the tab closed. */
   const out = [];
   const now = Date.now();
   try {
@@ -3638,9 +3634,10 @@ function requestOlderTabShutdown(older) {
      and BroadcastChannel. An older tab that
      understands it fences itself and
      acknowledges; one that cannot answer
-     keeps blocking until it reloads,
-     closes, or the reader confirms a stale
-     record's tab is already closed. */
+     keeps blocking until its presence is
+     actually removed by reload or close, it
+     reloads to this build or newer, or it
+     acknowledges standing down. */
   try {
     const tabs = (older || [])
       .map(o => o.tab).sort();
@@ -3706,44 +3703,82 @@ function acknowledgeRecoveryShutdown(request) {
   return !!(ack &&
     ack.stoodDownForBuild === request.build);
 }
-function attestOlderTabClosed(older) {
-  /* Crashed-tab escape, reader-confirmed:
-     only a stale record, only the exact
-     build and time still standing. A fresh
-     record is never confirmable here; that
-     tab must reload or close. */
-  let attested = 0;
-  const now = Date.now();
-  (older || []).forEach(entry => {
-    if (!entry || typeof entry.at !== "number" ||
-        now - entry.at <= BUILD_PRESENCE_ACTIVE_MS) {
-      return;
-    }
-    let presence = null;
-    try {
-      presence = JSON.parse(localStorage.getItem(
-        BUILD_TAB_PREFIX + entry.tab) || "null");
-    } catch (e) { presence = null; }
-    if (!presence ||
-        presence.build !== entry.build ||
-        presence.at !== entry.at) {
-      return;
-    }
-    try {
-      localStorage.setItem(
-        BUILD_SHUTDOWN_ATTESTED_PREFIX + entry.tab,
-        JSON.stringify({ build: entry.build,
-          tab: entry.tab, presenceAt: entry.at,
-          attestedAt: now, by: writeTabId }));
-    } catch (e) { return; }
-    const stored = readBuildShutdownRecord(
-      BUILD_SHUTDOWN_ATTESTED_PREFIX + entry.tab);
-    if (stored && stored.build === entry.build &&
-        stored.presenceAt === entry.at) {
-      attested++;
-    }
+async function pausedRecoveryCopyText(older) {
+  /* No closed-tab override v409 (Copilot):
+     separate preservation road for a stale
+     older record that cannot be cleared
+     safely. This copy is not a normal backup
+     and does not unpause recovery. It keeps
+     current data, pending words, every
+     recovery row, and each readable
+     pre-import snapshot separately labeled,
+     so nothing is silently declared
+     consistent. Making it restores nothing,
+     ends no import window, deletes no
+     snapshot, removes no presence record,
+     and marks nothing backed up. If the
+     recovery store cannot be read, no copy
+     is made rather than a partial one being
+     called complete. */
+  let rows;
+  try {
+    rows = await recoveryTx("readonly",
+      store => store.getAll());
+  } catch (e) { return null; }
+  if (!Array.isArray(rows)) return null;
+  const windows = readImportWindows()
+    .filter(w => !w.endedAt);
+  const snapshots = windows.map(window => {
+    const row = rows.find(r => r &&
+      r.key === importSnapshotKey(window.id));
+    const parsed = row
+      ? parseImportSnapshotRow(row, window)
+      : null;
+    return {
+      window,
+      snapshotPresent: !!row,
+      snapshotReadable: !!parsed,
+      preImportData: parsed ? parsed.data : null
+    };
   });
-  return attested;
+  const seen = new WeakSet();
+  return JSON.stringify({
+    app: "Radar for Truth",
+    kind: "radar-for-truth-paused-recovery",
+    version: 1,
+    state: "recovery-paused",
+    exportedAt: new Date().toISOString(),
+    build: RADAR_BUILD,
+    note: "Paused-recovery copy — not a normal " +
+      "backup. Snapshot recovery is paused " +
+      "because an older Radar tab has not " +
+      "proven it shut down. Current data may " +
+      "be partly replaced by an unfinished " +
+      "import. Each readable pre-import " +
+      "snapshot is kept separately below, and " +
+      "recovery rows are preserved exactly as " +
+      "found. Do not import this file as a " +
+      "normal backup. Keep it until the older " +
+      "tab reloads or closes, or acknowledges " +
+      "standing down, and normal recovery and " +
+      "Export can run. Making this copy did " +
+      "not restore, delete, or mark anything " +
+      "backed up.",
+    olderTabs: older || olderActiveTabBuilds(),
+    importWindows: windows,
+    snapshots,
+    currentData: captureImportSnapshotData(),
+    pendingFailedWrites,
+    malformedRecoveryRows,
+    recoveryRows: rows
+  }, (k, v) => {
+    if (typeof v === "bigint") return v.toString() + "n";
+    if (v && typeof v === "object") {
+      if (seen.has(v)) return "[circular]";
+      seen.add(v);
+    }
+    return v;
+  }, 2);
 }
 let olderTabRecoveryWarnedAt = 0;
 let lastOlderTabRecoveryList = [];
@@ -3763,20 +3798,32 @@ function showOlderTabRecoveryWarning(older) {
       box.setAttribute("role", "alert");
       const text = document.createElement("span");
       text.className = "older-tab-recovery-text";
-      const attest = document.createElement("button");
-      attest.type = "button";
-      attest.className =
-        "btn primary older-tab-closed-btn";
-      attest.textContent = "Older tab is closed";
-      attest.addEventListener("click", () => {
-        if (attestOlderTabClosed(
-              lastOlderTabRecoveryList)) {
-          box.classList.add("hidden");
-          olderTabRecoveryWarnedAt = 0;
-          if (typeof restoreRecoveryWrites ===
-              "function") {
-            restoreRecoveryWrites();
-          }
+      const paused = document.createElement("button");
+      paused.type = "button";
+      paused.className =
+        "btn primary paused-recovery-copy-btn";
+      paused.textContent =
+        "Keep paused-recovery copy";
+      paused.addEventListener("click", async () => {
+        paused.disabled = true;
+        try {
+          const text =
+            await pausedRecoveryCopyText(
+              lastOlderTabRecoveryList);
+          const made = !!text &&
+            downloadTextFile(
+              "radar-for-truth-paused-recovery-" +
+                new Date().toISOString()
+                  .slice(0, 10) + ".json",
+              text, "application/json");
+          paused.textContent = made
+            ? "Paused-recovery copy made"
+            : "Paused copy could not be made";
+        } catch (e) {
+          paused.textContent =
+            "Paused copy could not be made";
+        } finally {
+          paused.disabled = false;
         }
       });
       const btn = document.createElement("button");
@@ -3787,7 +3834,7 @@ function showOlderTabRecoveryWarning(older) {
         "Dismiss the older tab recovery warning");
       btn.addEventListener("click", () =>
         box.classList.add("hidden"));
-      box.append(text, attest, btn);
+      box.append(text, paused, btn);
       document.body.appendChild(box);
     }
     const builds = (older || [])
@@ -3807,13 +3854,23 @@ function showOlderTabRecoveryWarning(older) {
       "marked backed up yet. Reload or close " +
       "the older tab, then try again here." +
       (anyStale
-        ? " If that older tab is already " +
-          "closed, confirm it below."
+        ? " If that stale record cannot be " +
+          "cleared safely, keep a separate " +
+          "paused-recovery copy below. It is " +
+          "not a normal backup and does not " +
+          "unpause recovery; it preserves " +
+          "current data, pending words, " +
+          "recovery rows, and the pre-import " +
+          "snapshot separately."
         : "");
-    const attestBtn = box.querySelector(
-      ".older-tab-closed-btn");
-    if (attestBtn) {
-      attestBtn.classList.toggle("hidden", !anyStale);
+    const pausedBtn = box.querySelector(
+      ".paused-recovery-copy-btn");
+    if (pausedBtn) {
+      pausedBtn.classList.toggle("hidden", !anyStale);
+      if (anyStale) {
+        pausedBtn.textContent =
+          "Keep paused-recovery copy";
+      }
     }
     box.classList.remove("hidden");
   } catch (e) { /* warning is best-effort; gate stands */ }
@@ -5314,7 +5371,7 @@ async function recoverCrashedImportsLocked(
       if (recheck.ended || recheck.ineligible) {
         continue;
       }
-      /* Stale presence handshake v408: an older
+      /* Stale presence handshake v408, no closed-tab override v409: an older
          tab that became unproven during the
          snapshot read could restore unclaimed
          beside this pass. Stand down unchecked
@@ -5465,7 +5522,6 @@ function safeLocalSetNow(key, value, quiet) {
       key.indexOf(BUILD_TAB_PREFIX) === 0 ||
       key === BUILD_SHUTDOWN_REQUEST_KEY ||
       key.indexOf(BUILD_SHUTDOWN_ACK_PREFIX) === 0 ||
-      key.indexOf(BUILD_SHUTDOWN_ATTESTED_PREFIX) === 0 ||
       key === RECOVERY_GENERATION_KEY ||
       key.indexOf(RECOVERY_INFLIGHT_PREFIX) === 0 ||
       key.indexOf(IMPORT_WINDOW_PREFIX) === 0 ||
@@ -5568,7 +5624,6 @@ function safeLocalRemoveNow(key) {
       key.indexOf(BUILD_TAB_PREFIX) === 0 ||
       key === BUILD_SHUTDOWN_REQUEST_KEY ||
       key.indexOf(BUILD_SHUTDOWN_ACK_PREFIX) === 0 ||
-      key.indexOf(BUILD_SHUTDOWN_ATTESTED_PREFIX) === 0 ||
       key === RECOVERY_GENERATION_KEY ||
       key.indexOf(RECOVERY_INFLIGHT_PREFIX) === 0 ||
       key.indexOf(IMPORT_WINDOW_PREFIX) === 0 ||
@@ -5670,7 +5725,8 @@ window.addEventListener("storage", e => {
   }
   if (e.key.indexOf(BUILD_SHUTDOWN_ACK_PREFIX) === 0 ||
       e.key.indexOf(
-        BUILD_SHUTDOWN_ATTESTED_PREFIX) === 0) {
+        "radar-build-shutdown-attested:") === 0) {
+    /* v409: legacy attestation is ignored as proof. */
     return;
   }
   if (e.key === BUILD_FENCE_KEY ||
@@ -5834,7 +5890,7 @@ function restoreRecoveryWritesLocked() {
     let checked = true;
     if (typeof recoverCrashedImportsLocked ===
         "function") {
-      /* Stale presence handshake v408: ending a
+      /* Stale presence handshake v408, no closed-tab override v409: ending a
          dead window here is recovery too, so an
          unproven older tab blocks it the same way
          instead of racing an unclaimed restore. */
@@ -35035,7 +35091,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v408";
+const OFFLINE_CACHE = "radar-reference-completion-v409";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
