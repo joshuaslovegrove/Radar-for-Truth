@@ -9,7 +9,8 @@
    v392 export-waits-for-recovery case,
    10:36 PM; v393 preserve-restore case,
    10:39 PM; v394 malformed-recovery case,
-   10:42 PM).
+   10:42 PM; v395 serialize-recovery case,
+   10:47 PM).
    Extracts compareWriteStamps and recoveryDecision
    from app.js itself, then simulates two tabs
    sharing one localStorage, one write-stamp map,
@@ -236,6 +237,10 @@ const KEY = "radar.journal";
     "const WRITE_STAMP_PREFIX = \"radar-write-stamp:\";\n" +
     "const BUILD_FENCE_KEY = \"radar-build-fence\";\n" +
     "const BUILD_TAB_PREFIX = \"radar-build-tab:\";\n" +
+    "const RECOVERY_GENERATION_KEY =" +
+    " \"radar-recovery-generation\";\n" +
+    "const RECOVERY_INFLIGHT_PREFIX =" +
+    " \"radar-recovery-inflight:\";\n" +
     "let fencedByNewerBuild = 0;\n" +
     "function showBuildFenceWarning() {}\n" +
     "const writeTabId = \"tabB\";\n" +
@@ -347,6 +352,10 @@ const KEY = "radar.journal";
     "const WRITE_STAMP_PREFIX = \"radar-write-stamp:\";\n" +
     "const BUILD_FENCE_KEY = \"radar-build-fence\";\n" +
     "const BUILD_TAB_PREFIX = \"radar-build-tab:\";\n" +
+    "const RECOVERY_GENERATION_KEY =" +
+    " \"radar-recovery-generation\";\n" +
+    "const RECOVERY_INFLIGHT_PREFIX =" +
+    " \"radar-recovery-inflight:\";\n" +
     "let fencedByNewerBuild = 0;\n" +
     "function showBuildFenceWarning() {}\n" +
     "const writeTabId = \"tabA\";\n" +
@@ -505,6 +514,10 @@ const KEY = "radar.journal";
     "const WRITE_STAMP_PREFIX = \"radar-write-stamp:\";\n" +
     "const BUILD_FENCE_KEY = \"radar-build-fence\";\n" +
     "const BUILD_TAB_PREFIX = \"radar-build-tab:\";\n" +
+    "const RECOVERY_GENERATION_KEY =" +
+    " \"radar-recovery-generation\";\n" +
+    "const RECOVERY_INFLIGHT_PREFIX =" +
+    " \"radar-recovery-inflight:\";\n" +
     "let fencedByNewerBuild = 0;\n" +
     "function showBuildFenceWarning() {}\n" +
     "const writeTabId = \"" + id + "\";\n" +
@@ -606,6 +619,10 @@ const KEY = "radar.journal";
     "const WRITE_STAMP_PREFIX = \"radar-write-stamp:\";\n" +
     "const BUILD_FENCE_KEY = \"radar-build-fence\";\n" +
     "const BUILD_TAB_PREFIX = \"radar-build-tab:\";\n" +
+    "const RECOVERY_GENERATION_KEY =" +
+    " \"radar-recovery-generation\";\n" +
+    "const RECOVERY_INFLIGHT_PREFIX =" +
+    " \"radar-recovery-inflight:\";\n" +
     "let fencedByNewerBuild = 0;\n" +
     "function showBuildFenceWarning() {}\n" +
     "const writeTabId = \"" + id + "\";\n" +
@@ -728,6 +745,10 @@ const KEY = "radar.journal";
       "const WRITE_STAMP_PREFIX = \"radar-write-stamp:\";\n" +
     "const BUILD_FENCE_KEY = \"radar-build-fence\";\n" +
     "const BUILD_TAB_PREFIX = \"radar-build-tab:\";\n" +
+    "const RECOVERY_GENERATION_KEY =" +
+    " \"radar-recovery-generation\";\n" +
+    "const RECOVERY_INFLIGHT_PREFIX =" +
+    " \"radar-recovery-inflight:\";\n" +
     "let fencedByNewerBuild = 0;\n" +
     "function showBuildFenceWarning() {}\n" +
       "const writeTabId = \"" + id + "\";\n" +
@@ -923,7 +944,7 @@ expect("newer presence save stands",
     const calls = { tx: 0, deleted: [] };
     const env = new Function(
       "recoveryTx", "localStorage", "calls",
-      "recordBehavior", "pendingSeed",
+      "recordBehavior", "pendingSeed", "navigator",
       "const pendingFailedWrites =" +
       " Object.assign({}, pendingSeed);\n" +
       "const pendingWriteStamps = {};\n" +
@@ -931,8 +952,19 @@ expect("newer presence save stands",
       "let recoveryDurable = null;\n" +
       "let malformedRecoveryRows = [];\n" +
       "let recoveryReconcilePromise = null;\n" +
+      "const RECOVERY_LOCK_NAME =" +
+      " \"radar-recovery-export\";\n" +
+      "const RECOVERY_GENERATION_KEY =" +
+      " \"radar-recovery-generation\";\n" +
+      "const RECOVERY_INFLIGHT_PREFIX =" +
+      " \"radar-recovery-inflight:\";\n" +
+      "let recoveryLockTail = Promise.resolve();\n" +
+      "let recoveryInflightCount = 0;\n" +
+      "let recoveryBroadcastSeq = 0;\n" +
+      "let recoveryChannel = null;\n" +
+      "const writeTabId = \"tabTest\";\n" +
       "function reconcileWriteCommits() { return 0; }\n" +
-      "function recoveryDelete(key) {" +
+      "function recoveryDeleteNow(key) {" +
       " calls.deleted.push(key);" +
       " return Promise.resolve(true); }\n" +
       "function readWriteStamp() { return null; }\n" +
@@ -943,10 +975,20 @@ expect("newer presence save stands",
       extract("compareWriteStamps") + "\n" +
       extract("recoveryDecision") + "\n" +
       extract("malformedRecoveryRawText") + "\n" +
+      extract("recoveryLockSupported") + "\n" +
+      extract("withRecoveryLock") + "\n" +
+      extract("announceRecoveryWrite") + "\n" +
+      extract("beginRecoveryWrite") + "\n" +
+      extract("endRecoveryWrite") + "\n" +
+      extract("recoveryWriteMarker") + "\n" +
+      extract("restoreRecoveryWritesLocked") + "\n" +
       extract("restoreRecoveryWrites") + "\n" +
       extract("awaitRecoveryReconciliation") + "\n" +
+      extract("recoverySnapshotFallback") + "\n" +
+      extract("recoverySnapshotForExport") + "\n" +
       "return { restoreRecoveryWrites," +
       " awaitRecoveryReconciliation," +
+      " recoverySnapshotForExport," +
       " malformedRecoveryRawText," +
       " malformed: () => malformedRecoveryRows," +
       " pendingFailedWrites," +
@@ -958,10 +1000,14 @@ expect("newer presence save stands",
         return rows;
       },
       { getItem: k => (k in lsData ? lsData[k] : null),
-        setItem: (k, v) => { lsData[k] = String(v); } },
+        setItem: (k, v) => { lsData[k] = String(v); },
+        removeItem: k => { delete lsData[k]; },
+        get length() { return Object.keys(lsData).length; },
+        key: i => Object.keys(lsData)[i] ?? null },
       calls,
       options.record || (() => true),
-      options.pending || {});
+      options.pending || {},
+      options.navigator || {});
     return { env, calls };
   };
   const delayed = (rows, ms) =>
@@ -1219,6 +1265,190 @@ expect("newer presence save stands",
       true);
     expect("malformed list clears on clean pass",
       env.malformed().length, 0);
+  }
+}
+
+
+/* Serialize recovery v395: another tab's refused
+   save starts after Export's recovery read but
+   before its snapshot. Recovery writes and the
+   snapshot section must serialize, so a write
+   that started first rides the file; a write
+   that starts after the snapshot point lands
+   after it and rides the next export. Without
+   Web Locks the announcement road retries. Runs
+   the real recoveryPut, restore, and snapshot
+   functions extracted from app.js in two tab
+   environments sharing one store and lock. */
+{
+  const makeLockManager = () => {
+    let tail = Promise.resolve();
+    return {
+      request(name, opts, cb) {
+        const result = tail.then(cb, cb);
+        tail = result.then(() => {}, () => {});
+        return result;
+      },
+    };
+  };
+  const makeTabEnv = (tabId, shared, navigatorStub,
+      putDelay) => new Function(
+    "recoveryTx", "localStorage", "navigator",
+    "const pendingFailedWrites = {};\n" +
+    "const pendingWriteStamps = {};\n" +
+    "const recoveryKeysKnown = new Set();\n" +
+    "let recoveryDurable = null;\n" +
+    "let malformedRecoveryRows = [];\n" +
+    "let recoveryReconcilePromise = null;\n" +
+    "const RECOVERY_LOCK_NAME =" +
+    " \"radar-recovery-export\";\n" +
+    "const RECOVERY_GENERATION_KEY =" +
+    " \"radar-recovery-generation\";\n" +
+    "const RECOVERY_INFLIGHT_PREFIX =" +
+    " \"radar-recovery-inflight:\";\n" +
+    "let recoveryLockTail = Promise.resolve();\n" +
+    "let recoveryInflightCount = 0;\n" +
+    "let recoveryBroadcastSeq = 0;\n" +
+    "let recoveryChannel = null;\n" +
+    "const writeTabId = " + JSON.stringify(tabId) +
+    ";\n" +
+    "function reconcileWriteCommits() { return 0; }\n" +
+    "function readWriteStamp() { return null; }\n" +
+    "function recordWriteStamp() { return true; }\n" +
+    extract("compareWriteStamps") + "\n" +
+    extract("recoveryDecision") + "\n" +
+    extract("recoveryLockSupported") + "\n" +
+    extract("withRecoveryLock") + "\n" +
+    extract("announceRecoveryWrite") + "\n" +
+    extract("beginRecoveryWrite") + "\n" +
+    extract("endRecoveryWrite") + "\n" +
+    extract("recoveryWriteMarker") + "\n" +
+    extract("recoveryPutNow") + "\n" +
+    extract("recoveryPut") + "\n" +
+    extract("recoveryDeleteNow") + "\n" +
+    extract("recoveryDelete") + "\n" +
+    extract("restoreRecoveryWritesLocked") + "\n" +
+    extract("restoreRecoveryWrites") + "\n" +
+    extract("awaitRecoveryReconciliation") + "\n" +
+    extract("recoverySnapshotFallback") + "\n" +
+    extract("recoverySnapshotForExport") + "\n" +
+    "return { recoveryPut, recoveryDelete," +
+    " recoverySnapshotForExport," +
+    " pendingFailedWrites };")(
+    (mode, run) => {
+      let apply = null;
+      const store = {
+        put: row => {
+          apply = () => { shared.rows[row.key] = row; };
+          return row;
+        },
+        delete: key => {
+          apply = () => { delete shared.rows[key]; };
+          return true;
+        },
+        getAll: () => Object.values(shared.rows),
+      };
+      const result = run(store);
+      const delay = mode === "readwrite"
+        ? putDelay : (shared.getDelay || 0);
+      return new Promise(resolve =>
+        setTimeout(() => {
+          if (apply) apply();
+          resolve(result);
+        }, delay));
+    },
+    { getItem: k => (k in shared.ls ? shared.ls[k] : null),
+      setItem: (k, v) => { shared.ls[k] = String(v); },
+      removeItem: k => { delete shared.ls[k]; },
+      get length() { return Object.keys(shared.ls).length; },
+      key: i => Object.keys(shared.ls)[i] ?? null },
+    navigatorStub);
+  const freshShared = () => ({
+    ls: { [KEY]: "old words" }, rows: {}, getDelay: 0,
+  });
+
+  /* Writer first: tab B's refused save starts
+     (put in flight 30ms), then tab A exports.
+     The snapshot must wait and carry B's words. */
+  {
+    const shared = freshShared();
+    const locks = makeLockManager();
+    const tabB = makeTabEnv("tabB", shared,
+      { locks }, 30);
+    const tabA = makeTabEnv("tabA", shared,
+      { locks }, 0);
+    const putting = tabB.recoveryPut(KEY,
+      "B refused words", [1000, 1, "tabB"]);
+    const snap = await tabA.recoverySnapshotForExport(
+      () => shared.ls[KEY], 2000);
+    expect("writer-first export checked",
+      snap.checked, true);
+    expect("writer-first snapshot carries refused words",
+      snap.snapshot, "B refused words");
+    expect("writer-first put landed durable",
+      await putting, true);
+  }
+
+  /* Export first: tab A holds the section while
+     its recovery read is delayed; tab B's write
+     starts after the snapshot point, lands after
+     the file, and rides the next export. */
+  {
+    const shared = freshShared();
+    shared.getDelay = 25;
+    const locks = makeLockManager();
+    const tabA = makeTabEnv("tabA", shared,
+      { locks }, 0);
+    const tabB = makeTabEnv("tabB", shared,
+      { locks }, 5);
+    const exporting = tabA.recoverySnapshotForExport(
+      () => shared.ls[KEY], 2000);
+    const putting = tabB.recoveryPut(KEY,
+      "B after words", [2000, 1, "tabB"]);
+    const snap = await exporting;
+    expect("export-first snapshot is the snapshot point",
+      snap.snapshot, "old words");
+    await putting;
+    shared.getDelay = 0;
+    const next = await tabA.recoverySnapshotForExport(
+      () => shared.ls[KEY], 2000);
+    expect("next export carries the later write",
+      next.snapshot, "B after words");
+  }
+
+  /* Announcement road (no Web Locks): writer
+     announces in-flight, put lands 30ms later;
+     Export detects it, retries, and carries the
+     refused words instead of missing them. */
+  {
+    const shared = freshShared();
+    const tabB = makeTabEnv("tabB", shared, {}, 30);
+    const tabA = makeTabEnv("tabA", shared, {}, 0);
+    const putting = tabB.recoveryPut(KEY,
+      "B announced words", [3000, 1, "tabB"]);
+    const snap = await tabA.recoverySnapshotForExport(
+      () => shared.ls[KEY], 2000);
+    expect("announcement-road export checked",
+      snap.checked, true);
+    expect("announcement-road retry carries words",
+      snap.snapshot, "B announced words");
+    await putting;
+  }
+
+  /* Announcement road fail-closed: a fresh
+     in-flight marker that never finishes blocks
+     the snapshot instead of passing incomplete. */
+  {
+    const shared = freshShared();
+    shared.ls["radar-recovery-inflight:tabB"] =
+      String(Date.now());
+    const tabA = makeTabEnv("tabA", shared, {}, 0);
+    const snap = await tabA.recoverySnapshotForExport(
+      () => shared.ls[KEY], 220);
+    expect("stuck in-flight write fails export closed",
+      snap.checked, false);
+    expect("stuck in-flight snapshot discarded",
+      snap.snapshot, null);
   }
 }
 

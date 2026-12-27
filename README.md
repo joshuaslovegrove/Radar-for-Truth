@@ -7509,6 +7509,55 @@ via OpenBible.info are CC BY 4.0. Full list in
     Download All unchanged, 217 files, about
     92 MB. Cache v394.
 
+225fc. Serialize recovery v395
+    - A refused save in another
+      tab could start after Export
+      read recovery but before its
+      snapshot, and its async
+      recovery put could land too
+      late for the file (Copilot
+      audit).
+    - Recovery puts/deletes,
+      reconciliation, and the
+      Export/Share/journal snapshot
+      now serialize on one
+      cross-tab Web Lock: a write
+      that started first lands
+      before the snapshot reads;
+      one that starts after is
+      plainly after the snapshot
+      point.
+    - Download/share dispatch
+      runs after the section, so
+      the lock is never held over
+      a share sheet.
+    - Without Web Locks, writes
+      announce in-flight (marker,
+      generation, broadcast) and
+      Export retries its snapshot
+      when one is detected,
+      failing closed if writes
+      keep landing.
+    - Honest limits: a tab older
+      than v395 takes no lock
+      (the v391 fence stops its
+      normal saves and warns;
+      export from that tab or
+      reload it), and on the
+      announcement road a refused
+      marker plus a lost broadcast
+      can still hide a write.
+    - Test cases: writer-first
+      included, export-first
+      snapshot point, next export
+      includes, announcement-road
+      retry, in-flight fail-closed
+      in
+      scripts/test-recovery-conflict.mjs.
+    BSB untouched.
+    Download All unchanged, 217 files, about
+    92 MB. Cache v395.
+
 ## Design hierarchy (for builders)
 
 Moved out of the reader Guide in v377; readers

@@ -1,3 +1,4 @@
+/* v395 serialize recovery (recovery writes, reconciliation, and Export snapshot serialize across tabs on one Web Lock; announcement retry without locks, fail closed). */
 /* v394 malformed recovery (damaged recovery rows preserved untouched, reconciliation fails closed, raw-copy road; Export paused while they stand). */
 /* v393 preserve restore (storage-refused restore commit keeps recovery row + pending words; reconciliation fails closed; only proven-stale rows discard). */
 /* v392 export waits for recovery (reconciliation awaited before Export/Share/journal export; unchecked recovery blocks the file plainly). */
@@ -812,7 +813,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v394";
+const CACHE = "radar-reference-completion-v395";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
@@ -857,7 +858,7 @@ self.addEventListener("activate", e => {
          claim() already fired. */
       try {
         client.postMessage({ type: "radar-build-active",
-          build: 394 });
+          build: 395 });
       } catch (e) { /* tab already gone */ }
     }));
 });

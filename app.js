@@ -1,3 +1,4 @@
+/* Serialize recovery v395 (Copilot, Joshua Dec 26 2026 10:47 PM): a refused save in another tab could start after Export read recovery but before its snapshot, and its asynchronous recovery put could land too late for the file. Recovery puts/deletes, reconciliation, and the Export/Share/journal snapshot now serialize on one cross-tab Web Lock, so a write that started first lands before the snapshot reads, and a write that starts after the snapshot is plainly after it. Browsers without Web Locks announce in-flight recovery writes and Export retries its snapshot if one is detected, failing closed if writes keep landing. BSB untouched. Cache v395. */
 /* Malformed recovery v394 (Copilot, Joshua Dec 26 2026 10:42 PM): a recovery row without a string key and value was silently skipped while reconciliation could still report checked, letting Export proceed past unchecked recovery data. Malformed rows are now an explicit reconciliation failure: preserved untouched in IndexedDB, held raw in memory, named in a plain warning with a Keep raw recovery copy road for diagnosis, and Export fails closed while they stand. Valid rows beside them still restore. BSB untouched. Cache v394. */
 /* Preserve restore v393 (Copilot, Joshua Dec 26 2026 10:39 PM): committing a recovery restore can fail two ways — a newer commit made the row stale, or storage refused the stamp itself. recordWriteStamp now names which; only a proven-stale row is discarded. A storage-refused restore keeps its IndexedDB row and pending words, and reconciliation resolves unchecked so Export fails closed instead of proceeding without those words. BSB untouched. Cache v393. */
 /* Export waits for recovery v392 (Copilot, Joshua Dec 26 2026 10:36 PM): startup recovery reconciliation is asynchronous, so Export (.json), Share, and journal export now await a fresh reconciliation pass before reading localStorage/pending words — a backup made immediately after opening Radar can no longer miss recovery-only rows still in IndexedDB. Concurrent exports share one pass; if recovery cannot be checked (read failure or timeout), no file is made and the status says so plainly instead of declaring an incomplete export complete. BSB untouched. Cache v392. */
@@ -3447,7 +3448,14 @@ const pendingFailedWrites = {};
    IndexedDB, is held raw here for diagnosis,
    and reconciliation fails closed, so Export
    cannot pass it by. The warning banner
-   offers a raw copy exactly as found. */
+   offers a raw copy exactly as found.
+   Serialize recovery v395 (Copilot): recovery
+   puts/deletes, reconciliation, and the
+   backup snapshot share one cross-tab lock,
+   so another tab's in-flight refused save
+   cannot slip between Export's recovery read
+   and its snapshot. Without Web Locks, writes
+   announce themselves and Export retries. */
 let recoveryDurable = null; /* null trying, true kept, false refused */
 const recoveryKeysKnown = new Set();
 let malformedRecoveryRows = [];
@@ -3508,7 +3516,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 394;
+const RADAR_BUILD = 395;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -3907,7 +3915,133 @@ function recoveryTx(mode, run) {
     });
   }).catch(() => false);
 }
-function recoveryPut(key, value, stamp) {
+/* Serialize recovery v395 (Copilot): recovery
+   writes and backup snapshots serialize across
+   tabs on one Web Lock. A refused save calls
+   recoveryPut synchronously, so its lock request
+   is queued in start order: if it started before
+   Export's snapshot section, the put lands before
+   reconciliation reads; if it starts after Export
+   holds the lock, it is a save after the snapshot
+   point and lands after the file is made, never
+   half-in. Browsers without Web Locks get the
+   announcement road below: a write announces
+   in-flight before its put and again when it
+   lands, and Export retries its snapshot when it
+   detects one, failing closed if writes keep
+   landing. Honest limits: a tab older than v395
+   takes no lock (the v391 fence stops its normal
+   saves and warns here; export from that tab or
+   reload it), and on the announcement road a
+   marker refused by full storage plus a lost
+   broadcast can still hide a write. */
+const RECOVERY_LOCK_NAME = "radar-recovery-export";
+const RECOVERY_GENERATION_KEY =
+  "radar-recovery-generation";
+const RECOVERY_INFLIGHT_PREFIX =
+  "radar-recovery-inflight:";
+let recoveryLockTail = Promise.resolve();
+let recoveryInflightCount = 0;
+let recoveryBroadcastSeq = 0;
+let recoveryChannel = null;
+try {
+  if (typeof BroadcastChannel !== "undefined") {
+    recoveryChannel =
+      new BroadcastChannel("radar-recovery");
+    recoveryChannel.onmessage = e => {
+      const d = e && e.data;
+      if (d && d.type === "recovery-write" &&
+          d.tab !== writeTabId) {
+        recoveryBroadcastSeq++;
+      }
+    };
+  }
+} catch (e) { recoveryChannel = null; }
+function recoveryLockSupported() {
+  try {
+    return !!(typeof navigator !== "undefined" &&
+      navigator.locks && navigator.locks.request);
+  } catch (e) { return false; }
+}
+function withRecoveryLock(run, signal) {
+  if (recoveryLockSupported()) {
+    try {
+      const opts = { mode: "exclusive" };
+      if (signal) opts.signal = signal;
+      return navigator.locks.request(
+        RECOVERY_LOCK_NAME, opts, run);
+    } catch (e) { return Promise.reject(e); }
+  }
+  /* Same-tab queue; cross-tab order on this road
+     is the announcement check in the snapshot. */
+  const result = recoveryLockTail.then(run, run);
+  recoveryLockTail = result.then(() => {}, () => {});
+  return result;
+}
+function announceRecoveryWrite(phase) {
+  if (recoveryLockSupported()) return;
+  try {
+    localStorage.setItem(RECOVERY_GENERATION_KEY,
+      Date.now() + ":" + writeTabId + ":" + phase +
+      ":" + Math.random().toString(36).slice(2, 8));
+  } catch (e) { /* broadcast road still stands */ }
+  try {
+    if (recoveryInflightCount > 0) {
+      localStorage.setItem(
+        RECOVERY_INFLIGHT_PREFIX + writeTabId,
+        String(Date.now()));
+    } else {
+      localStorage.removeItem(
+        RECOVERY_INFLIGHT_PREFIX + writeTabId);
+    }
+  } catch (e) { /* broadcast road still stands */ }
+  try {
+    if (recoveryChannel) {
+      recoveryChannel.postMessage(
+        { type: "recovery-write", phase,
+          tab: writeTabId });
+    }
+  } catch (e) { /* marker road still stands */ }
+}
+function beginRecoveryWrite() {
+  recoveryInflightCount++;
+  announceRecoveryWrite("start");
+}
+function endRecoveryWrite() {
+  recoveryInflightCount =
+    Math.max(0, recoveryInflightCount - 1);
+  announceRecoveryWrite("finish");
+}
+/* What Export compares before/after a snapshot
+   on the announcement road: the generation
+   token, any fresh in-flight marker (a crashed
+   tab's stale marker, older than 30 seconds, is
+   ignored so Export is never blocked forever),
+   and broadcasts heard from other tabs. */
+function recoveryWriteMarker() {
+  let generation = "";
+  const inflight = [];
+  try {
+    generation = localStorage.getItem(
+      RECOVERY_GENERATION_KEY) || "";
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (!k ||
+          k.indexOf(RECOVERY_INFLIGHT_PREFIX) !== 0) {
+        continue;
+      }
+      const at = Number(localStorage.getItem(k));
+      if (at && Date.now() - at < 30000) {
+        inflight.push(k);
+      }
+    }
+  } catch (e) { /* broadcast count still stands */ }
+  return { text: generation + "|" +
+      inflight.sort().join(",") + "|" +
+      recoveryBroadcastSeq,
+    inflight: inflight.length };
+}
+function recoveryPutNow(key, value, stamp) {
   recoveryKeysKnown.add(key);
   return recoveryTx("readwrite", store =>
     store.put({ key, value, stamp,
@@ -3921,17 +4055,44 @@ function recoveryPut(key, value, stamp) {
       return recoveryDurable;
     });
 }
-function recoveryDelete(key) {
-  if (!recoveryKeysKnown.has(key)) return Promise.resolve(false);
+function recoveryPut(key, value, stamp) {
+  recoveryKeysKnown.add(key);
+  beginRecoveryWrite();
+  return withRecoveryLock(() =>
+    recoveryPutNow(key, value, stamp))
+    .then(ok => { endRecoveryWrite(); return ok; },
+      () => {
+        endRecoveryWrite();
+        recoveryDurable = false;
+        if (typeof showStorageFailure === "function" &&
+            Object.keys(pendingFailedWrites).length) {
+          showStorageFailure(true);
+        }
+        return false;
+      });
+}
+function recoveryDeleteNow(key) {
   recoveryKeysKnown.delete(key);
   return recoveryTx("readwrite", store =>
     store.delete(key));
+}
+function recoveryDelete(key) {
+  if (!recoveryKeysKnown.has(key)) {
+    return Promise.resolve(false);
+  }
+  recoveryKeysKnown.delete(key);
+  beginRecoveryWrite();
+  return withRecoveryLock(() => recoveryDeleteNow(key))
+    .then(ok => { endRecoveryWrite(); return ok; },
+      () => { endRecoveryWrite(); return false; });
 }
 function safeLocalSet(key, value, quiet) {
   if (key === WRITE_STAMPS_KEY ||
       key.indexOf(WRITE_STAMP_PREFIX) === 0 ||
       key === BUILD_FENCE_KEY ||
-      key.indexOf(BUILD_TAB_PREFIX) === 0) {
+      key.indexOf(BUILD_TAB_PREFIX) === 0 ||
+      key === RECOVERY_GENERATION_KEY ||
+      key.indexOf(RECOVERY_INFLIGHT_PREFIX) === 0) {
     /* Stamp storage itself is never stamped. */
     try { localStorage.setItem(key, value); return true; }
     catch (e) { return false; }
@@ -4004,7 +4165,9 @@ function safeLocalRemove(key) {
   if (key === WRITE_STAMPS_KEY ||
       key.indexOf(WRITE_STAMP_PREFIX) === 0 ||
       key === BUILD_FENCE_KEY ||
-      key.indexOf(BUILD_TAB_PREFIX) === 0) {
+      key.indexOf(BUILD_TAB_PREFIX) === 0 ||
+      key === RECOVERY_GENERATION_KEY ||
+      key.indexOf(RECOVERY_INFLIGHT_PREFIX) === 0) {
     try { localStorage.removeItem(key); return true; }
     catch (e) { return false; }
   }
@@ -4206,7 +4369,14 @@ function reconcileWriteCommits() {
   return fixed;
 }
 let recoveryReconcilePromise = null;
-function restoreRecoveryWrites() {
+/* Serialize recovery v395: the reconciliation
+   pass itself assumes the recovery lock is held
+   (or the announcement road is retrying around
+   it), so its deletes go through the unlocked
+   road and can never deadlock against Export
+   holding the lock around reconciliation plus
+   snapshot. */
+function restoreRecoveryWritesLocked() {
   /* Export waits v392 (Copilot): concurrent
      callers (startup, Export, Share) share one
      reconciliation pass. The promise clears
@@ -4223,9 +4393,6 @@ function restoreRecoveryWrites() {
      string key and value — is likewise an
      explicit failure (Malformed recovery v394):
      preserved untouched, never skipped past. */
-  if (recoveryReconcilePromise) {
-    return recoveryReconcilePromise;
-  }
   if (typeof window !== "undefined" &&
       !window.indexedDB) {
     /* No recovery store exists in this browser,
@@ -4233,7 +4400,7 @@ function restoreRecoveryWrites() {
        words still ride Export from memory. */
     return Promise.resolve(true);
   }
-  const run = recoveryTx("readonly", store => store.getAll())
+  return recoveryTx("readonly", store => store.getAll())
     .then(rows => {
       if (!Array.isArray(rows)) return false;
       malformedRecoveryRows = [];
@@ -4284,7 +4451,7 @@ function restoreRecoveryWrites() {
             delete pendingFailedWrites[row.key];
             delete pendingWriteStamps[row.key];
           }
-          recoveryDelete(row.key);
+          recoveryDeleteNow(row.key);
           return;
         }
         /* Commit envelope first v390, preserve
@@ -4305,7 +4472,7 @@ function restoreRecoveryWrites() {
               delete pendingFailedWrites[row.key];
               delete pendingWriteStamps[row.key];
             }
-            recoveryDelete(row.key);
+            recoveryDeleteNow(row.key);
           } else {
             pendingFailedWrites[row.key] = row.value;
             pendingWriteStamps[row.key] = rowStamp;
@@ -4318,7 +4485,7 @@ function restoreRecoveryWrites() {
           localStorage.setItem(row.key, row.value);
           delete pendingFailedWrites[row.key];
           delete pendingWriteStamps[row.key];
-          recoveryDelete(row.key);
+          recoveryDeleteNow(row.key);
           restored++;
         } catch (e) {
           pendingFailedWrites[row.key] = row.value;
@@ -4353,6 +4520,19 @@ function restoreRecoveryWrites() {
       }
       return checked;
     }).catch(() => false);
+}
+function restoreRecoveryWrites() {
+  /* Concurrent callers share one pass; the pass
+     runs under the recovery lock, so it cannot
+     interleave another tab's recovery write or
+     an Export snapshot section. The promise
+     clears when it settles, so the next caller
+     checks recovery fresh. */
+  if (recoveryReconcilePromise) {
+    return recoveryReconcilePromise;
+  }
+  const run = withRecoveryLock(() =>
+    restoreRecoveryWritesLocked()).catch(() => false);
   recoveryReconcilePromise = run;
   run.then(() => {
     if (recoveryReconcilePromise === run) {
@@ -4374,6 +4554,134 @@ function awaitRecoveryReconciliation(timeoutMs) {
     new Promise(resolve =>
       setTimeout(() => resolve(false), wait))
   ]);
+}
+/* Serialize recovery v395 (Copilot): Export's
+   reconciliation and its snapshot are one
+   serialized section, never two steps another
+   tab's refused save can slip between. On the
+   Web Lock road the lock is held across both;
+   a recovery write queued before Export lands
+   first and rides the file, one queued after
+   is after the snapshot point. On the
+   announcement road the snapshot is retried
+   whenever an in-flight write is detected, and
+   fails closed if writes keep landing or the
+   deadline passes — an unchecked or possibly
+   incomplete file is never declared complete.
+   The snapshot maker runs inside the section;
+   download/share dispatch runs after it, so
+   the lock is never held over a share sheet. */
+function recoverySnapshotFallback(makeSnapshot,
+    deadline) {
+  const attempt = tries => {
+    const before = recoveryWriteMarker();
+    return withRecoveryLock(async () => {
+      const restore = restoreRecoveryWritesLocked();
+      const remaining =
+        Math.max(0, deadline - Date.now());
+      const checked = await Promise.race([
+        restore,
+        new Promise(resolve =>
+          setTimeout(() => resolve(false), remaining))
+      ]);
+      let snapshot = null;
+      if (checked) {
+        try { snapshot = makeSnapshot(); }
+        catch (e) {
+          await restore.catch(() => false);
+          return { checked: false, snapshot: null,
+            retry: false };
+        }
+      }
+      await restore.catch(() => false);
+      return { checked: !!checked, snapshot,
+        retry: true };
+    }).catch(() => ({ checked: false, snapshot: null,
+      retry: false })).then(result =>
+      /* Let a broadcast from a write that started
+         during the snapshot arrive before judging. */
+      new Promise(resolve =>
+        setTimeout(() => resolve(result), 0))
+    ).then(result => {
+      const after = recoveryWriteMarker();
+      const moved = before.inflight > 0 ||
+        after.inflight > 0 ||
+        after.text !== before.text;
+      if (!moved || !result.retry) {
+        return { checked: result.checked,
+          snapshot: result.checked
+            ? result.snapshot : null };
+      }
+      if (tries >= 5 || Date.now() >= deadline) {
+        return { checked: false, snapshot: null };
+      }
+      return new Promise(resolve =>
+        setTimeout(resolve, 50))
+        .then(() => attempt(tries + 1));
+    });
+  };
+  return attempt(1);
+}
+function recoverySnapshotForExport(makeSnapshot,
+    timeoutMs) {
+  const wait = typeof timeoutMs === "number" &&
+    timeoutMs > 0 ? timeoutMs : 10000;
+  const deadline = Date.now() + wait;
+  if (!recoveryLockSupported()) {
+    return recoverySnapshotFallback(makeSnapshot,
+      deadline);
+  }
+  return new Promise(resolve => {
+    let settled = false;
+    const finish = value => {
+      if (!settled) { settled = true; resolve(value); }
+    };
+    let controller = null;
+    try {
+      if (typeof AbortController !== "undefined") {
+        controller = new AbortController();
+      }
+    } catch (e) { controller = null; }
+    const timer = setTimeout(() => {
+      /* Queued too long behind another tab's
+         recovery work: cancel the request and
+         fail closed rather than snapshot late
+         or unchecked. If the lock already
+         granted, abort is a no-op and the section
+         below still holds it until its pass
+         settles, so nothing interleaves. */
+      try { if (controller) controller.abort(); }
+      catch (e) { /* fail closed below */ }
+      finish({ checked: false, snapshot: null });
+    }, wait);
+    withRecoveryLock(async () => {
+      const restore = restoreRecoveryWritesLocked();
+      const remaining =
+        Math.max(0, deadline - Date.now());
+      const checked = await Promise.race([
+        restore,
+        new Promise(res =>
+          setTimeout(() => res(false), remaining))
+      ]);
+      let snapshot = null;
+      let ok = !!checked;
+      if (ok) {
+        try { snapshot = makeSnapshot(); }
+        catch (e) { ok = false; snapshot = null; }
+      }
+      clearTimeout(timer);
+      finish({ checked: ok,
+        snapshot: ok ? snapshot : null });
+      /* Hold the lock until the pass settles even
+         when it timed out, so its deletes cannot
+         race the next writer or export. */
+      await restore.catch(() => false);
+    }, controller ? controller.signal : undefined)
+      .catch(() => {
+        clearTimeout(timer);
+        finish({ checked: false, snapshot: null });
+      });
+  });
 }
 
 /* Quiet reliability v86: count real activity since the
@@ -32026,17 +32334,22 @@ function setupBackup() {
   }
   const status = $("backupStatus");
   const say = msg => { status.textContent = msg; };
-  /* Export waits v392 (Copilot): no export road
-     reads stored/pending words until recovery
-     reconciliation has finished, so recovery-
-     only rows are restored or pending first.
+  /* Export waits v392, serialize recovery v395
+     (Copilot): no export road reads stored or
+     pending words until recovery reconciliation
+     has finished, and reconciliation plus the
+     snapshot are one serialized section, so
+     another tab's in-flight refused save cannot
+     slip between the recovery read and the file.
      If recovery cannot be checked, no file is
      made — an unchecked backup is never
      declared complete. One export at a time. */
   let exportBusy = false;
-  const recoveryCheckedForExport = async () => {
+  const recoverySnapshotChecked = async makeSnapshot => {
     say("Checking recovery before export\u2026");
-    const checked = await awaitRecoveryReconciliation();
+    const result =
+      await recoverySnapshotForExport(makeSnapshot);
+    const checked = result.checked;
     if (!checked) {
       if (malformedRecoveryRows.length) {
         say("Export not made \u2014 Radar found damaged " +
@@ -32045,7 +32358,7 @@ function setupBackup() {
           "there. The damaged data is kept untouched; " +
           "keep the raw recovery copy from the warning " +
           "for diagnosis. Nothing was marked backed up.");
-        return checked;
+        return result;
       }
       say("Export not made \u2014 Radar could not check " +
         "recovery, so a backup now might miss words " +
@@ -32053,7 +32366,7 @@ function setupBackup() {
         "backed up. Try Export again, or reload " +
         "Radar and export then.");
     }
-    return checked;
+    return result;
   };
   const backupName = () => "radar-for-truth-backup-" + todayStr() + ".json";
   const journalName = () => "radar-for-truth-journal-" + todayStr() + ".md";
@@ -32063,8 +32376,10 @@ function setupBackup() {
     if (exportBusy) return;
     exportBusy = true;
     try {
-    if (!await recoveryCheckedForExport()) return;
-    const env = backupEnvelope();
+    const snap = await recoverySnapshotChecked(
+      () => backupEnvelope());
+    if (!snap.checked) return;
+    const env = snap.snapshot;
     /* The file itself carries rested counters;
        local reminders rest only after the download
        is dispatched (audit fixes v153). */
@@ -32102,16 +32417,20 @@ function setupBackup() {
     if (exportBusy) return;
     exportBusy = true;
     try {
-    if (!await recoveryCheckedForExport()) return;
-    if (!downloadTextFile(journalName(), journalMarkdown(),
+    const snap = await recoverySnapshotChecked(() => ({
+      text: journalMarkdown(),
+      count: journalEntries().length
+    }));
+    if (!snap.checked) return;
+    if (!downloadTextFile(journalName(), snap.snapshot.text,
         "text/markdown")) {
       say("The journal download was blocked. Use Share " +
         "if it shows, or open Radar in your browser " +
         "and export there.");
       return;
     }
-    say("Journal file made: " + journalEntries().length +
-      (journalEntries().length === 1 ? " entry" : " entries") +
+    say("Journal file made: " + snap.snapshot.count +
+      (snap.snapshot.count === 1 ? " entry" : " entries") +
       ", dated and readable. Check your Downloads.");
     } finally { exportBusy = false; }
   });
@@ -32122,8 +32441,10 @@ function setupBackup() {
       if (exportBusy) return;
       exportBusy = true;
       try {
-      if (!await recoveryCheckedForExport()) return;
-      const env = backupEnvelope();
+      const snap = await recoverySnapshotChecked(
+        () => backupEnvelope());
+      if (!snap.checked) return;
+      const env = snap.snapshot;
       if (env.data.firstBackupPrompt) {
         env.data.firstBackupPrompt =
           { done: true, shown: true };
@@ -32151,8 +32472,10 @@ function setupBackup() {
       if (exportBusy) return;
       exportBusy = true;
       try {
-      if (!await recoveryCheckedForExport()) return;
-      await shareTextFile(journalName(), journalMarkdown(),
+      const snap = await recoverySnapshotChecked(
+        () => journalMarkdown());
+      if (!snap.checked) return;
+      await shareTextFile(journalName(), snap.snapshot,
         "text/markdown")
         .then(() => say("Journal shared."))
         .catch(() => {
@@ -32406,7 +32729,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v394";
+const OFFLINE_CACHE = "radar-reference-completion-v395";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
