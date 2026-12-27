@@ -249,6 +249,10 @@ const KEY = "radar.journal";
     " \"radar-import-window:\";\n" +
     "let deferredImportWrites = [];\n" +
     "let deferredImportTimer = null;\n" +
+    "let deferredImportFlushInFlight = false;\n" +
+    "function recoveryLockSupported() { return false; }\n" +
+    "function withRecoveryLock(run) {" +
+    " return Promise.resolve().then(run); }\n" +
     "function showBuildFenceWarning() {}\n" +
     "const writeTabId = \"tabB\";\n" +
     "let writeSeq = 0;\n" +
@@ -377,6 +381,10 @@ const KEY = "radar.journal";
     " \"radar-import-window:\";\n" +
     "let deferredImportWrites = [];\n" +
     "let deferredImportTimer = null;\n" +
+    "let deferredImportFlushInFlight = false;\n" +
+    "function recoveryLockSupported() { return false; }\n" +
+    "function withRecoveryLock(run) {" +
+    " return Promise.resolve().then(run); }\n" +
     "function showBuildFenceWarning() {}\n" +
     "const writeTabId = \"tabA\";\n" +
     "let writeSeq = 0;\n" +
@@ -553,6 +561,10 @@ const KEY = "radar.journal";
     " \"radar-import-window:\";\n" +
     "let deferredImportWrites = [];\n" +
     "let deferredImportTimer = null;\n" +
+    "let deferredImportFlushInFlight = false;\n" +
+    "function recoveryLockSupported() { return false; }\n" +
+    "function withRecoveryLock(run) {" +
+    " return Promise.resolve().then(run); }\n" +
     "function showBuildFenceWarning() {}\n" +
     "const writeTabId = \"" + id + "\";\n" +
     extract("compareWriteStamps") + "\n" +
@@ -663,6 +675,10 @@ const KEY = "radar.journal";
     " \"radar-import-window:\";\n" +
     "let deferredImportWrites = [];\n" +
     "let deferredImportTimer = null;\n" +
+    "let deferredImportFlushInFlight = false;\n" +
+    "function recoveryLockSupported() { return false; }\n" +
+    "function withRecoveryLock(run) {" +
+    " return Promise.resolve().then(run); }\n" +
     "function showBuildFenceWarning() {}\n" +
     "const writeTabId = \"" + id + "\";\n" +
     "let writeSeq = 0;\n" +
@@ -803,6 +819,10 @@ const KEY = "radar.journal";
     " \"radar-import-window:\";\n" +
     "let deferredImportWrites = [];\n" +
     "let deferredImportTimer = null;\n" +
+    "let deferredImportFlushInFlight = false;\n" +
+    "function recoveryLockSupported() { return false; }\n" +
+    "function withRecoveryLock(run) {" +
+    " return Promise.resolve().then(run); }\n" +
     "function showBuildFenceWarning() {}\n" +
       "const writeTabId = \"" + id + "\";\n" +
       "let writeSeq = 0;\n" +
@@ -1028,6 +1048,11 @@ expect("newer presence save stands",
       "let writeSeq = 0;\n" +
       "const IMPORT_WINDOW_PREFIX =" +
       " \"radar-import-window:\";\n" +
+      "let deferredImportWrites = [];\n" +
+      "let deferredImportTimer = null;\n" +
+      "let deferredImportFlushInFlight = false;\n" +
+      "function scheduleDeferredImportFlush() {}\n" +
+      "function showImportWaitNotice() {}\n" +
       "function reconcileWriteCommits() { return 0; }\n" +
       "function recoveryDeleteNow(key) {" +
       " calls.deleted.push(key);" +
@@ -1393,6 +1418,10 @@ expect("newer presence save stands",
     " \"radar-import-window:\";\n" +
     "let deferredImportWrites = [];\n" +
     "let deferredImportTimer = null;\n" +
+    "let deferredImportFlushInFlight = false;\n" +
+    "function recoveryLockSupported() { return false; }\n" +
+    "function withRecoveryLock(run) {" +
+    " return Promise.resolve().then(run); }\n" +
     "function reconcileWriteCommits() { return 0; }\n" +
     extract("makeWriteStamp") + "\n" +
     extract("compareWriteStamps") + "\n" +
@@ -1812,6 +1841,106 @@ expect("newer presence save stands",
     await reopened.awaitRecoveryReconciliation(2000);
     expect("newer post-import save not overwritten",
       shared.ls[KEY], "C newer words");
+  }
+
+  /* Delayed heartbeat v398: a live import
+     whose heartbeat is delayed past the old
+     fifteen-second cutoff (backgrounded or
+     suspended tab) is not finished. A
+     concurrent save must still wait, queue on
+     the lock the import holds, and survive
+     rollback. */
+  const backdateImportHeartbeat = (shared, tab) => {
+    const k = "radar-import-window:" + tab;
+    const w = JSON.parse(shared.ls[k]);
+    w.heartbeatAt = Date.now() - 20000;
+    shared.ls[k] = JSON.stringify(w);
+  };
+  const slowFailingImport = tab =>
+    tab.serializeBackupImport(async () => {
+      const snapshot = shared0.ls[KEY];
+      tab.safeLocalSet(KEY, "half imported", true);
+      await sleep(700);
+      tab.safeLocalSet(KEY, snapshot, true);
+    });
+  {
+    const shared = freshShared();
+    shared0 = shared;
+    const locks = makeLockManager();
+    const tabB = makeTabEnv("tabB", shared,
+      { locks }, 0);
+    const tabA = makeTabEnv("tabA", shared,
+      { locks }, 0);
+    const importing = slowFailingImport(tabB);
+    await sleep(15);
+    expect("save waits during live import",
+      tabA.safeLocalSet(KEY, "A concurrent words"),
+      false);
+    backdateImportHeartbeat(shared, "tabB");
+    await sleep(450);
+    expect("late heartbeat does not release save",
+      shared.ls[KEY], "half imported");
+    await importing;
+    await sleep(150);
+    expect("waiting save lands after delayed import",
+      shared.ls[KEY], "A concurrent words");
+    expect("delayed-import pending cleared",
+      KEY in tabA.pendingFailedWrites, false);
+  }
+
+  /* Delayed heartbeat without Web Locks: an
+     unended window keeps the save waiting
+     however late the heartbeat, until the
+     import stamps its end. */
+  {
+    const shared = freshShared();
+    shared0 = shared;
+    const tabB = makeTabEnv("tabB", shared, {}, 0);
+    const tabA = makeTabEnv("tabA", shared, {}, 0);
+    const importing = slowFailingImport(tabB);
+    await sleep(15);
+    expect("no-lock save waits during import",
+      tabA.safeLocalSet(KEY, "A concurrent words"),
+      false);
+    backdateImportHeartbeat(shared, "tabB");
+    await sleep(450);
+    expect("no-lock late heartbeat still waits",
+      shared.ls[KEY], "half imported");
+    await importing;
+    await sleep(450);
+    expect("no-lock waiting save lands after end",
+      shared.ls[KEY], "A concurrent words");
+  }
+
+  /* Reload beside an unended, late-heartbeat
+     window: the flagged row is not restored
+     inside the window or discarded; it queues
+     and lands once the lock decides. */
+  {
+    const shared = freshShared();
+    const locks = makeLockManager();
+    const old = Date.now() - 20000;
+    shared.ls["radar-import-window:tabB"] =
+      JSON.stringify({ id: "tabB:1:late",
+        tab: "tabB", startedAt: old,
+        heartbeatAt: old, endedAt: null });
+    shared.rows[KEY] = { key: KEY,
+      value: "A waiting words",
+      stamp: [old + 1000, 1, "tabA"],
+      at: old + 1000,
+      deferredImportId: "tabB:1:late" };
+    const reopened = makeTabEnv("tabA2", shared,
+      { locks }, 0);
+    expect("unended-window reconciliation checked",
+      await reopened.awaitRecoveryReconciliation(2000),
+      true);
+    expect("flagged row not restored inside window",
+      shared.ls[KEY], "old words");
+    expect("flagged row preserved beside window",
+      KEY in shared.rows, true);
+    await sleep(450);
+    expect("flagged row lands after lock decides",
+      shared.ls[KEY], "A waiting words");
   }
 
   /* Control: no import running, save lands now. */

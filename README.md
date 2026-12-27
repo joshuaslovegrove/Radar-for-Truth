@@ -7659,6 +7659,63 @@ via OpenBible.info are CC BY 4.0. Full list in
     Download All unchanged, 217 files, about
     92 MB. Cache v397.
 
+225ff. Delayed heartbeat v398
+    - A backgrounded or suspended
+      importing tab can miss its
+      five-second heartbeat while
+      the import is still running.
+      The old fifteen-second stale
+      cutoff then let another tab
+      save inside the import, where
+      rollback could erase it
+      (Copilot audit).
+    - An unended import window now
+      stays active however late its
+      heartbeat is; only its end
+      stamp proves the import
+      finished.
+    - Once the heartbeat is late,
+      waiting writes queue on the
+      same cross-tab lock the
+      import holds. They land only
+      after the import releases it,
+      or before its snapshot if it
+      crashed before taking the
+      lock, so rollback preserves
+      them either way.
+    - A reload beside an unended
+      window keeps the flagged
+      recovery row and queues the
+      write instead of restoring
+      inside the import.
+    - Honest limit: without Web
+      Locks there is no lock queue
+      to decide liveness, so an
+      unended window keeps writes
+      waiting, pending plus flagged
+      recovery riding Export, until
+      the import stamps its end. A
+      crashed import tab on that
+      road can leave saves waiting;
+      the words are preserved, not
+      landed. A tab older than
+      v397 still announces no
+      window and defers nothing.
+    - Test cases: live import with
+      heartbeat delayed past the
+      old cutoff, concurrent save
+      still waits and survives
+      rollback; same without Web
+      Locks; reload beside an
+      unended late-heartbeat window
+      preserves and queues the
+      flagged row, in
+      scripts/test-recovery-conflict.mjs
+      (154 cases).
+    BSB untouched.
+    Download All unchanged, 217 files, about
+    92 MB. Cache v398.
+
 ## Design hierarchy (for builders)
 
 Moved out of the reader Guide in v377; readers

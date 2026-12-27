@@ -1,3 +1,4 @@
+/* Delayed heartbeat v398 (Copilot, Joshua Dec 26 2026 11:03 PM): a backgrounded or suspended importing tab can miss its five-second heartbeat while the import is still running, and the old fifteen-second stale cutoff then let another tab save inside the import, where rollback could erase it. An unended import window now stays active however late its heartbeat is; when the heartbeat is late, waiting writes queue on the same cross-tab lock the import holds, so they land only after the import truly releases it (or before its snapshot if it never took the lock). Without Web Locks an unended window keeps writes waiting, pending plus flagged recovery, and a reload restores them. BSB untouched. Cache v398. */
 /* Saves wait for import v397 (Copilot, Joshua Dec 26 2026 10:57 PM): ordinary saves and removals in another tab waited for nothing while an import held the lock, so a save landing mid-import could be erased by a failing import's rollback restoring its earlier snapshot. An import now announces its window (per-tab record, heartbeat, broadcast) before queueing; an ordinary save or removal that sees a fresh import window from another tab waits its turn — pending plus a flagged recovery copy — and lands with a fresh stamp when the import finishes, so rollback can never erase it. A reload mid-wait restores the flagged row unless a genuinely newer save superseded it. BSB untouched. Cache v397. */
 /* Serialize import v396 (Copilot, Joshua Dec 26 2026 10:53 PM): backup import replaces or merges through a sequence of removes and writes, so another tab exporting partway through could snapshot a mixed backup. The whole import — merge computed inside, snapshot, writes, and rollback — now holds the same cross-tab recovery/export lock, and exports wait for it; recovery writes the import starts drain before the lock releases, so a refused rollback word cannot land after an export that queued during the import. Without Web Locks the import announces in-flight and Export retries around it. BSB untouched. Cache v396. */
 /* Serialize recovery v395 (Copilot, Joshua Dec 26 2026 10:47 PM): a refused save in another tab could start after Export read recovery but before its snapshot, and its asynchronous recovery put could land too late for the file. Recovery puts/deletes, reconciliation, and the Export/Share/journal snapshot now serialize on one cross-tab Web Lock, so a write that started first lands before the snapshot reads, and a write that starts after the snapshot is plainly after it. Browsers without Web Locks announce in-flight recovery writes and Export retries its snapshot if one is detected, failing closed if writes keep landing. BSB untouched. Cache v395. */
@@ -3518,7 +3519,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 397;
+const RADAR_BUILD = 398;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -4070,16 +4071,28 @@ function recoveryWriteMarker() {
    lands with a fresh stamp when the window
    ends; a reload mid-wait restores the flagged
    row unless a genuinely newer save after the
-   import superseded it. A crashed import tab
-   stops heartbeating, so its window goes stale
-   and waiting writes land anyway. Honest
-   limit: a tab older than v397 announces no
-   window and defers nothing — the v391 fence
+   import superseded it. Delayed heartbeat
+   v398: a late heartbeat never proves the
+   import finished — a backgrounded tab can
+   miss it while still running — so an unended
+   window stays active, and once the heartbeat
+   is late the waiting writes queue on the
+   same cross-tab lock the import holds. They
+   land only after the import releases it, or
+   before its snapshot if it crashed before
+   taking the lock. Without Web Locks an
+   unended window keeps writes waiting
+   (pending plus flagged recovery riding
+   Export) rather than guessing the import
+   is gone. Honest limit: a tab
+   older than v397 announces no window
+   and defers nothing — the v391 fence
    stops its normal saves when a newer build
    stands, and warns in the newer tab. */
 const IMPORT_WINDOW_PREFIX = "radar-import-window:";
 let deferredImportWrites = [];
 let deferredImportTimer = null;
+let deferredImportFlushInFlight = false;
 function readImportWindows() {
   const out = [];
   try {
@@ -4103,11 +4116,15 @@ function readImportWindows() {
   return out;
 }
 function importWindowActiveElsewhere() {
+  /* Delayed heartbeat v398: no stale cutoff.
+     An unended window is active however late
+     its heartbeat is; only endedAt proves the
+     import finished. Liveness past a late
+     heartbeat is decided by the lock queue in
+     flushDeferredImportWrites, not by age. */
   let active = null;
   readImportWindows().forEach(w => {
     if (w.tab === writeTabId || w.endedAt) return;
-    const beat = w.heartbeatAt || w.startedAt;
-    if (Date.now() - beat > 15000) return;
     if (!active || w.startedAt > active.startedAt) {
       active = w;
     }
@@ -4153,20 +4170,62 @@ function scheduleDeferredImportFlush() {
   }, 250);
 }
 function flushDeferredImportWrites() {
-  if (!deferredImportWrites.length) return;
-  if (importWindowActiveElsewhere()) {
+  if (!deferredImportWrites.length ||
+      deferredImportFlushInFlight) {
+    return;
+  }
+  const land = () => {
+    const queue = deferredImportWrites;
+    deferredImportWrites = [];
+    queue.forEach(op => {
+      if (op.removed) safeLocalRemoveNow(op.key);
+      else safeLocalSetNow(op.key, op.value, op.quiet);
+    });
+    if (!deferredImportWrites.length) {
+      hideImportWaitNotice();
+    }
+  };
+  const window = importWindowActiveElsewhere();
+  if (!window) {
+    land();
+    return;
+  }
+  const beat = window.heartbeatAt || window.startedAt;
+  if (Date.now() - beat <= 15000 ||
+      !recoveryLockSupported()) {
+    /* Fresh heartbeat: the import is plainly
+       running or queueing, so keep waiting.
+       No Web Locks: a late heartbeat still does
+       not prove the import finished, so an
+       unended window keeps writes waiting —
+       pending plus flagged recovery, restored
+       on reload — instead of guessing. */
     scheduleDeferredImportFlush();
     return;
   }
-  const queue = deferredImportWrites;
-  deferredImportWrites = [];
-  queue.forEach(op => {
-    if (op.removed) safeLocalRemoveNow(op.key);
-    else safeLocalSetNow(op.key, op.value, op.quiet);
-  });
-  if (!deferredImportWrites.length) {
-    hideImportWaitNotice();
-  }
+  /* Delayed heartbeat v398: the heartbeat is
+     late, which proves nothing — the importing
+     tab may be backgrounded or suspended with
+     its import still running. Queue on the
+     same cross-tab lock the import holds. If
+     the import is running or queued ahead,
+     this waits behind it and lands after its
+     rollback. If it crashed before taking the
+     lock, or is queued behind this flush,
+     landing now is before its snapshot, so
+     rollback preserves the save either way. */
+  deferredImportFlushInFlight = true;
+  withRecoveryLock(() => { land(); }).then(
+    () => {
+      deferredImportFlushInFlight = false;
+      if (deferredImportWrites.length) {
+        scheduleDeferredImportFlush();
+      }
+    },
+    () => {
+      deferredImportFlushInFlight = false;
+      scheduleDeferredImportFlush();
+    });
 }
 function deferWriteDuringImport(key, value, quiet,
     removed, window) {
@@ -4641,12 +4700,37 @@ function restoreRecoveryWritesLocked() {
              included. */
           const win = readImportWindows().find(
             w => w.id === row.deferredImportId);
+          if (win && !win.endedAt) {
+            /* Delayed heartbeat v398: the import
+               window is still unended, however
+               late its heartbeat. Do not restore
+               inside it, where rollback could
+               erase the words and the recovery
+               row with them. Keep the row, hold
+               the words pending, and queue the
+               write to land when the import
+               truly finishes. */
+            if (!row.removed) {
+              pendingFailedWrites[row.key] =
+                row.value;
+              pendingWriteStamps[row.key] = rowStamp;
+            }
+            const op = { key: row.key,
+              value: row.value, quiet: true,
+              removed: !!row.removed };
+            const at = deferredImportWrites.findIndex(
+              o => o.key === row.key);
+            if (at >= 0) deferredImportWrites[at] = op;
+            else deferredImportWrites.push(op);
+            if (typeof showImportWaitNotice ===
+                "function") {
+              showImportWaitNotice();
+            }
+            scheduleDeferredImportFlush();
+            return;
+          }
           const standing = readWriteStamp(row.key);
-          const windowEnd = win
-            ? (win.endedAt ||
-              (win.heartbeatAt || win.startedAt) +
-                15000)
-            : null;
+          const windowEnd = win ? win.endedAt : null;
           const superseded = standing &&
             compareWriteStamps(standing, rowStamp) > 0 &&
             (windowEnd === null ||
@@ -33121,7 +33205,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v397";
+const OFFLINE_CACHE = "radar-reference-completion-v398";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
