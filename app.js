@@ -1,3 +1,4 @@
+/* No-lock export import window v399 (Copilot, Joshua Dec 26 2026 11:09 PM): on the announcement road (no Web Locks) Export retried on recovery-write markers, but an in-flight marker goes stale after thirty seconds while an import heartbeat updates a separate window record, so a long import could outlast the marker and Export could snapshot partially replaced data. The fallback now checks for an unended import window in another tab before snapshotting and waits for it to end, rechecks the window signature after the snapshot so an import that started (or started and ended) during it retries, and fails closed with a plain wait-and-retry message if the import does not end by the deadline. Honest limit: a tab older than v397 announces no window, and a window record refused by full storage can still hide an import on this road. BSB untouched. Cache v399. */
 /* Delayed heartbeat v398 (Copilot, Joshua Dec 26 2026 11:03 PM): a backgrounded or suspended importing tab can miss its five-second heartbeat while the import is still running, and the old fifteen-second stale cutoff then let another tab save inside the import, where rollback could erase it. An unended import window now stays active however late its heartbeat is; when the heartbeat is late, waiting writes queue on the same cross-tab lock the import holds, so they land only after the import truly releases it (or before its snapshot if it never took the lock). Without Web Locks an unended window keeps writes waiting, pending plus flagged recovery, and a reload restores them. BSB untouched. Cache v398. */
 /* Saves wait for import v397 (Copilot, Joshua Dec 26 2026 10:57 PM): ordinary saves and removals in another tab waited for nothing while an import held the lock, so a save landing mid-import could be erased by a failing import's rollback restoring its earlier snapshot. An import now announces its window (per-tab record, heartbeat, broadcast) before queueing; an ordinary save or removal that sees a fresh import window from another tab waits its turn — pending plus a flagged recovery copy — and lands with a fresh stamp when the import finishes, so rollback can never erase it. A reload mid-wait restores the flagged row unless a genuinely newer save superseded it. BSB untouched. Cache v397. */
 /* Serialize import v396 (Copilot, Joshua Dec 26 2026 10:53 PM): backup import replaces or merges through a sequence of removes and writes, so another tab exporting partway through could snapshot a mixed backup. The whole import — merge computed inside, snapshot, writes, and rollback — now holds the same cross-tab recovery/export lock, and exports wait for it; recovery writes the import starts drain before the lock releases, so a refused rollback word cannot land after an export that queued during the import. Without Web Locks the import announces in-flight and Export retries around it. BSB untouched. Cache v396. */
@@ -3519,7 +3520,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 398;
+const RADAR_BUILD = 399;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -4923,7 +4924,45 @@ function awaitRecoveryReconciliation(timeoutMs) {
    the lock is never held over a share sheet. */
 function recoverySnapshotFallback(makeSnapshot,
     deadline) {
+  /* No-lock export import window v399 (Copilot):
+     the in-flight marker goes stale after thirty
+     seconds, but an import window stays unended
+     however long the import runs, so check the
+     window itself, not only the marker. Wait for
+     an unended import in another tab to finish
+     before snapshotting; if it does not end by
+     the deadline, fail closed and name the wait
+     instead of capturing partially replaced data.
+     The window signature is compared after the
+     snapshot too, so an import that started, or
+     started and ended, during the snapshot
+     retries rather than passing half-done. An
+     import in this tab needs no check here: the
+     same-tab queue serializes this section after
+     it. Honest limit: a tab older than v397
+     announces no window, and a window record
+     refused by full storage can still hide an
+     import on this road. */
+  const importWindowsElsewhere = () =>
+    readImportWindows().filter(
+      w => w.tab !== writeTabId);
+  const importRunningElsewhere = () =>
+    importWindowsElsewhere().some(w => !w.endedAt);
+  const importWindowSignature = () =>
+    importWindowsElsewhere().map(w =>
+      w.id + ":" + (w.endedAt || "")).sort().join(",");
   const attempt = tries => {
+    if (importRunningElsewhere()) {
+      if (Date.now() >= deadline) {
+        return Promise.resolve({ checked: false,
+          snapshot: null, importRunning: true });
+      }
+      return new Promise(resolve => setTimeout(
+        resolve, Math.min(50,
+          Math.max(0, deadline - Date.now()))))
+        .then(() => attempt(tries));
+    }
+    const beforeImport = importWindowSignature();
     const before = recoveryWriteMarker();
     return withRecoveryLock(async () => {
       const restore = restoreRecoveryWritesLocked();
@@ -4954,16 +4993,21 @@ function recoverySnapshotFallback(makeSnapshot,
         setTimeout(() => resolve(result), 0))
     ).then(result => {
       const after = recoveryWriteMarker();
+      const importMoved =
+        importWindowSignature() !== beforeImport;
+      const importRunning = importRunningElsewhere();
       const moved = before.inflight > 0 ||
         after.inflight > 0 ||
-        after.text !== before.text;
+        after.text !== before.text ||
+        importMoved || importRunning;
       if (!moved || !result.retry) {
         return { checked: result.checked,
           snapshot: result.checked
             ? result.snapshot : null };
       }
       if (tries >= 5 || Date.now() >= deadline) {
-        return { checked: false, snapshot: null };
+        return { checked: false, snapshot: null,
+          importRunning: importRunning || importMoved };
       }
       return new Promise(resolve =>
         setTimeout(resolve, 50))
@@ -32801,6 +32845,15 @@ function setupBackup() {
           "for diagnosis. Nothing was marked backed up.");
         return result;
       }
+      if (result.importRunning) {
+        say("Export not made \u2014 a backup import " +
+          "is still running in another tab, so a " +
+          "backup now could catch your data " +
+          "half-replaced. Wait for the import to " +
+          "finish, then try Export again. Nothing " +
+          "was marked backed up.");
+        return result;
+      }
       say("Export not made \u2014 Radar could not check " +
         "recovery, so a backup now might miss words " +
         "held only in recovery. Nothing was marked " +
@@ -33205,7 +33258,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v398";
+const OFFLINE_CACHE = "radar-reference-completion-v399";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

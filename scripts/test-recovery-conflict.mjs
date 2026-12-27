@@ -12,7 +12,9 @@
    10:42 PM; v395 serialize-recovery case,
    10:47 PM; v396 serialize-import case,
    10:53 PM; v397 saves-wait-for-import case,
-   10:57 PM).
+   10:57 PM; v398 delayed-heartbeat case,
+   11:03 PM; v399 no-lock export import
+   window case, 11:09 PM).
    Extracts compareWriteStamps and recoveryDecision
    from app.js itself, then simulates two tabs
    sharing one localStorage, one write-stamp map,
@@ -1941,6 +1943,109 @@ expect("newer presence save stands",
     await sleep(450);
     expect("flagged row lands after lock decides",
       shared.ls[KEY], "A waiting words");
+  }
+
+  /* No-lock export import window v399: the
+     in-flight marker goes stale after thirty
+     seconds, but the import window stays
+     unended. Export on the announcement road
+     must wait for the window to end instead of
+     snapshotting partially replaced data. */
+  {
+    const shared = freshShared();
+    shared.ls["radar.seeds"] = "old seeds";
+    const tabB = makeTabEnv("tabB", shared, {}, 0);
+    const tabA = makeTabEnv("tabA", shared, {}, 0);
+    const importing = tabB.serializeBackupImport(
+      async () => {
+        shared.ls[KEY] = "imported journal";
+        await sleep(150);
+        shared.ls["radar.seeds"] = "imported seeds";
+      });
+    await sleep(15);
+    /* Import now looks thirty-one seconds old:
+       marker stale, heartbeat late, window
+       still unended, data half-replaced. */
+    const old = Date.now() - 31000;
+    shared.ls["radar-recovery-inflight:tabB"] =
+      String(old);
+    const wk = "radar-import-window:tabB";
+    const win = JSON.parse(shared.ls[wk]);
+    win.startedAt = old;
+    win.heartbeatAt = old;
+    shared.ls[wk] = JSON.stringify(win);
+    const snap = await tabA.recoverySnapshotForExport(
+      bothKeys(shared), 2000);
+    expect("long no-lock import export checked",
+      snap.checked, true);
+    expect("long import snapshot complete, never half",
+      snap.snapshot, "imported journal|imported seeds");
+    await importing;
+  }
+
+  /* Import that does not end by the deadline:
+     Export fails closed naming the import,
+     even with marker and heartbeat past thirty
+     seconds; once the window ends, Export
+     stands again. */
+  {
+    const shared = freshShared();
+    const old = Date.now() - 31000;
+    shared.ls[KEY] = "half imported";
+    shared.ls["radar-recovery-inflight:tabB"] =
+      String(old);
+    shared.ls["radar-import-window:tabB"] =
+      JSON.stringify({ id: "tabB:1:long",
+        tab: "tabB", startedAt: old,
+        heartbeatAt: old, endedAt: null });
+    const tabA = makeTabEnv("tabA", shared, {}, 0);
+    const snap = await tabA.recoverySnapshotForExport(
+      () => shared.ls[KEY], 220);
+    expect("unended import past deadline unchecked",
+      snap.checked, false);
+    expect("unended import snapshot discarded",
+      snap.snapshot, null);
+    expect("unended import named for wait message",
+      snap.importRunning, true);
+    const wk = "radar-import-window:tabB";
+    const win = JSON.parse(shared.ls[wk]);
+    win.endedAt = Date.now();
+    shared.ls[wk] = JSON.stringify(win);
+    shared.ls[KEY] = "imported words";
+    const next = await tabA.recoverySnapshotForExport(
+      () => shared.ls[KEY], 2000);
+    expect("export after import ends checked",
+      next.checked, true);
+    expect("export after import ends carries state",
+      next.snapshot, "imported words");
+  }
+
+  /* Import starts during the snapshot itself:
+     the window signature changes, so the
+     half-done snapshot retries, waits on the
+     unended window, and fails closed at the
+     deadline instead of passing. */
+  {
+    const shared = freshShared();
+    const tabA = makeTabEnv("tabA", shared, {}, 0);
+    let started = false;
+    const snap = await tabA.recoverySnapshotForExport(
+      () => {
+        if (!started) {
+          started = true;
+          shared.ls[KEY] = "half imported";
+          shared.ls["radar-import-window:tabB"] =
+            JSON.stringify({ id: "tabB:2:mid",
+              tab: "tabB", startedAt: Date.now(),
+              heartbeatAt: Date.now(),
+              endedAt: null });
+        }
+        return shared.ls[KEY];
+      }, 300);
+    expect("import starting mid-snapshot unchecked",
+      snap.checked, false);
+    expect("mid-snapshot import named for wait",
+      snap.importRunning, true);
   }
 
   /* Control: no import running, save lands now. */

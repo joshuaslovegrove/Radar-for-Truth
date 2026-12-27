@@ -1,4 +1,4 @@
-/* v398 delayed heartbeat (unended import window stays active however late its heartbeat; waiting writes queue on the import lock and land only after it releases; no-lock unended window keeps waiting). */
+/* v399 no-lock export import window (announcement-road Export waits for an unended import window in another tab, rechecks its signature after the snapshot, and fails closed with a wait-and-retry message instead of capturing partially replaced data). */
 /* v397 saves wait for import (ordinary saves and removals in another tab wait out an import window, pending plus flagged recovery, land fresh-stamped after; rollback cannot erase a concurrent save). */
 /* v396 serialize import (backup import and rollback hold the same cross-tab lock as the Export snapshot; exports wait, recovery writes drain before release, announcement retry without locks). */
 /* v394 malformed recovery (damaged recovery rows preserved untouched, reconciliation fails closed, raw-copy road; Export paused while they stand). */
@@ -815,7 +815,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v398";
+const CACHE = "radar-reference-completion-v399";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
@@ -860,7 +860,7 @@ self.addEventListener("activate", e => {
          claim() already fired. */
       try {
         client.postMessage({ type: "radar-build-active",
-          build: 398 });
+          build: 399 });
       } catch (e) { /* tab already gone */ }
     }));
 });

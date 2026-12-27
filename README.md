@@ -7716,6 +7716,57 @@ via OpenBible.info are CC BY 4.0. Full list in
     Download All unchanged, 217 files, about
     92 MB. Cache v398.
 
+225fg. No-lock export import window v399
+    - On the announcement road (no
+      Web Locks), Export retried on
+      recovery-write markers, but an
+      in-flight marker goes stale
+      after thirty seconds while an
+      import heartbeat updates a
+      separate window record. A long
+      import could outlast the marker
+      and Export could snapshot
+      partially replaced data
+      (Copilot audit).
+    - The fallback now checks for an
+      unended import window in
+      another tab before
+      snapshotting and waits for it
+      to end, however old the marker
+      and heartbeat are.
+    - The window signature is
+      rechecked after the snapshot,
+      so an import that started, or
+      started and ended, during the
+      snapshot retries instead of
+      passing half-done.
+    - If the import does not end by
+      the deadline, Export fails
+      closed with a plain message:
+      an import is still running in
+      another tab, wait for it to
+      finish and try Export again;
+      nothing is marked backed up.
+    - Honest limit: a tab older than
+      v397 announces no window, and
+      a window record refused by
+      full storage can still hide an
+      import on this road.
+    - Test cases: export during an
+      import running past the
+      thirty-second marker waits and
+      snapshots complete; unended
+      import past the deadline fails
+      closed named, then exports
+      once ended; import starting
+      mid-snapshot retries and fails
+      closed, in
+      scripts/test-recovery-conflict.mjs
+      (163 cases).
+    BSB untouched.
+    Download All unchanged, 217 files, about
+    92 MB. Cache v399.
+
 ## Design hierarchy (for builders)
 
 Moved out of the reader Guide in v377; readers
