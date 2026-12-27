@@ -6973,3 +6973,95 @@ via OpenBible.info are CC BY 4.0. Full list in
     BSB untouched.
     Download All unchanged, 217 files, about
     92 MB. Cache v376.
+
+225ek. Meta audit v377
+    (Dec 26, 2026; Joshua 8:53 PM).
+    Points:
+    - About this view cut
+      from Read entirely;
+      Scripture stands first,
+      one legend line teaches
+      tap-any-word marks on
+      or off, dismissible
+      for good on the device.
+      Explanation lives in
+      Guide (Opening a word).
+    - Builder hierarchy
+      language leaves the
+      reader Guide: size,
+      contrast, spacing,
+      position, typography,
+      proximity, layering,
+      motion, visual weight,
+      hierarchy stack, and
+      diagnostic questions
+      stand below for
+      builders, not readers.
+    - Plain sense label
+      names Radar's plain
+      words beside the
+      meaning, as visible
+      as Strong's year.
+    - First-timer coach
+      names the worry
+      teaching (Matthew
+      6:25-32) behind 6:33;
+      Read the chapter
+      stands as a choice.
+    - Journal exports read
+      Keep a copy —
+      readable (.md) /
+      restore (.json).
+    - Claims checked true
+      already: tap-any-word
+      qualified traced/
+      untraced, works
+      offline after an
+      offline download with
+      tier sizes, Download
+      All tier-named with
+      size, no-tracking
+      parenthesis stands in
+      README and Sources.
+    BSB untouched.
+    Download All unchanged, 217 files, about
+    92 MB. Cache v377.
+
+## Design hierarchy (for builders)
+
+Moved out of the reader Guide in v377; readers
+meet Pills and Points, not this stack.
+
+- Hierarchy stack, order of strength: Size →
+  Contrast / Color → Spacing → Position →
+  Weight / Typography → Grouping → Elevation →
+  Motion. Most fixes live in the first three
+  or four; motion last, never alone.
+- Size & scale: bigger means more important;
+  four sizes only, clear jumps.
+- Color & contrast: gold marks the one next
+  step and key states only; quiet neutral ink
+  elsewhere, AA both themes.
+- Spacing: related close, important gets air,
+  one 4pt rhythm.
+- Position: place/title top, frequent actions
+  thumb zone, one left reading edge.
+- Typography: bold main, medium controls,
+  regular supporting; caps short labels only.
+- Proximity: groups close, sections breathe.
+- Layering: near-flat, dark depth by
+  lightness, one soft shadow.
+- Motion & focus: settle gently, never
+  bounce; reduced motion rests movement.
+- Progressive disclosure: essential first,
+  detail behind pills/folds/bottom sheets.
+- Visual weight: Scripture and Plain sense
+  heaviest; labels and secondary lighter.
+- Quick diagnostic: single most important
+  thing? Eye lands in 1-2 seconds? Secondary
+  quieter? Breathing room? Thumb reach?
+  Calm, not competitive? Screen answers:
+  Read Scripture and Listen; Search the box;
+  Study Quiet Read; Journal note and Save;
+  Guide mission; Settings four controls;
+  dive word, Plain sense, Root, Save.

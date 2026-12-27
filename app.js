@@ -1,3 +1,4 @@
+/* Meta audit v377 (Joshua Dec 26, 2026 8:53 PM): About this view cut from Read entirely — Scripture first, one dismissible legend line (marks on or off) teaches tap-any-word, explanation lives in Guide. Builder hierarchy lines (size/contrast/spacing stack, diagnostic) leave the reader Guide for the README. Plain sense label names Radar's plain words beside the meaning. First-timer coach names the worry teaching (Matthew 6:25-32) behind 6:33 and offers Read the chapter. Journal exports read Keep a copy. Claims checked: tap-any-word, offline-after-download, tier sizes, and no-tracking parenthesis already qualified in meta/README/manifest. BSB untouched. Cache v377. */
 /* Diagnostic questions v376 (Joshua Dec 26, 2026 8:20 PM): every screen audited against six questions — single most important thing, eye lands in 1-2 seconds, secondary quieter, breathing room, thumb reach, calm not competitive. Search box and Study Quiet Read now stand before About this view so the eye lands on the work first; Guide Pills and Points names the questions and each screen answer. BSB untouched. Cache v376. */
 /* Hierarchy stack v375 (Joshua Dec 26, 2026 8:20 PM): Guide Pills and Points now audits hierarchy in order of strength — Size, Contrast / Color, Spacing, Position, Weight / Typography, Grouping, Elevation, Motion — with the Guide lines reordered to match and the stack named plainly: when order feels weak, check in that order, most fixes live in the first three or four, and motion comes last and never carries the order alone. No visual change beyond Guide order; BSB untouched. Cache v375. */
 /* Motion & focus v374 (Joshua Dec 26 2026 8:19 PM): motion only guides attention — deep-dive panel, seed sheets, drawers, page turns, and chrome settle on one short ease, with no bounce or attention-grabbing loops; welcome and verse pulses soften to a brief cue. Keyboard focus keeps one clear ring, pressed words and controls answer immediately, and selected states still read by shape and underline. Reduced-motion preference rests CSS and JS animation and smooth scrolling, including keyboard-focus scrolling, while hierarchy still works without movement. Guide Pills and Points names it. BSB untouched. Cache v374. */
@@ -4873,9 +4874,10 @@ function firstChapterText() {
   if (firstChapter.step === 1) {
     return kid
       ? "Step 1 of 3 \u2014 Tap \u201ckingdom\u201d in Matthew 6:33."
-      : "Step 1 of 3 \u2014 Your first chapter: tap " +
-        "\u201ckingdom\u201d in Matthew 6:33. Every word opens " +
-        "like this.";
+      : "Step 1 of 3 \u2014 Jesus has been teaching " +
+        "about worry (verses 25\u201332); verse 33 is where " +
+        "it lands. Tap \u201ckingdom\u201d in Matthew 6:33. " +
+        "Every word opens like this.";
   }
   if (firstChapter.step === 2) {
     return kid
@@ -5227,12 +5229,20 @@ function applyFont() {
 function applyStudyMarks() {
   document.documentElement.dataset.studyMarks = studyMarks ? "on" : "off";
   paintSwitch(els.studyMarksToggle, studyMarks);
-  els.marksLegend.innerHTML = studyMarks
+  const legendText = document.getElementById("marksLegendText");
+  if (legendText) legendText.innerHTML = studyMarks
     ? '<span class="deep-example">Solid underline</span> = traced deep dive. <span class="plain-example">Faint dots</span> = not yet traced \u2014 still taps, says so plainly.'
-    : 'Marks off for calm reading. Every word still taps.';
+    : 'Tap any word \u2014 traced words show their root, untraced say so plainly. Study marks (Settings \u2192 Advanced) underline traced words.';
+  document.body.classList.toggle("legend-dismissed",
+    store.get("legendDismissed", false) === true);
   store.set("studyMarks", studyMarks);
 }
 els.studyMarksToggle.addEventListener("click", () => { studyMarks = !studyMarks; applyStudyMarks(); });
+const marksLegendDismissBtn = document.getElementById("marksLegendDismiss");
+if (marksLegendDismissBtn) marksLegendDismissBtn.addEventListener("click", () => {
+  store.set("legendDismissed", true);
+  document.body.classList.add("legend-dismissed");
+});
 
 /* Page flip v34 (Joshua, Dec 24 2026, 3:00 AM): optional
    pagination. "Reading: Scroll | Pages" beside Study marks;
@@ -22088,7 +22098,7 @@ function appendMeaningBlock(parent, opts) {
      short sentence; the full Plain sense stays Light's
      and Heavy's. Nothing is reworded — the first
      sentence stands as written. */
-  label.textContent = opts.kid ? "What it means" : "Plain sense";
+  label.textContent = opts.kid ? "What it means" : "Plain sense \u2014 Radar\u2019s plain words";
   /* Seed explainers v102: ? beside the meaning label */
   const labelRow = document.createElement("div");
   labelRow.className = "plain-label-row";
@@ -31170,7 +31180,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v376";
+const OFFLINE_CACHE = "radar-reference-completion-v377";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

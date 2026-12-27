@@ -45,7 +45,8 @@
    the first frame — no flash of tabs/Settings before app.js. */
 try{var q=new URLSearchParams(location.search);
 if(q.get('from')==='trail'){document.body.classList.add('trail-return-on');
-if(q.get('mode')==='kid')document.body.classList.add('trail-focus');}}catch(e){}</script>
+if(q.get('mode')==='kid')document.body.classList.add('trail-focus');}}catch(e){}
+try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.classList.add('legend-dismissed');}catch(e){}</script>
 <!-- Minimal reader v38 (Joshua, Dec 24 2026, 4:05 AM):
      the top bar holds only the book/chapter pill and one
      compact Aa settings button. Text size, Study marks,
@@ -172,7 +173,7 @@ if(q.get('mode')==='kid')document.body.classList.add('trail-focus');}}catch(e){}
         <button id="settingsListenSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Listen</strong><span id="settingsListenStatus">Normal speed</span></button>
         <button id="settingsBackupSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Backup</strong><span id="settingsBackupStatus">Never backed up</span></button>
         <button id="settingsOfflineSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Offline</strong><span id="settingsOfflineStatus">Offline: checking…</span></button>
-        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v376 · licenses</span></button>
+        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v377 · licenses</span></button>
         <button id="howtoBtn" class="settings-seed-pill settings-guide-seed" type="button"
           data-guide-context="settings" aria-haspopup="dialog"
           aria-expanded="false" aria-controls="seedPopup"
@@ -305,7 +306,7 @@ What happened, or what I wish for:</textarea>
       </div>
       <div id="settingsSourcesBody" class="settings-popup-body hidden">
         <p class="study-popup-intro">Where every word and source comes from.</p>
-        <p class="aa-version">Radar for Truth — v376</p>
+        <p class="aa-version">Radar for Truth — v377</p>
         <div class="study-popup-choices">
           <button id="bsbCountsChoice" class="study-popup-choice"
             type="button" aria-haspopup="dialog"
@@ -767,23 +768,8 @@ What happened, or what I wish for:</textarea>
            true story match carry a plain Read story
            button up top; no match, no button. -->
       <div id="kidReadStory" class="kid-read-story hidden"></div>
-      <details class="honesty-fold about-view-fold">
-        <summary>ⓘ About this view</summary>
-        <p class="note"><strong>Scripture:</strong> the chapter
-          stands in exact BSB words, never rewritten. Editorial
-          headings are labeled, not Scripture.</p>
-        <p class="note"><strong>Tap any word:</strong> traced
-          words show their Hebrew or Greek root; untraced words
-          say so plainly — never guessed. With Study marks
-          on, a solid underline means traced and faint dots
-          mean not yet traced; marks off, the page reads
-          clean and every word still taps.</p>
-        <p class="note"><strong>Quiet labels:</strong> a small
-          ◐ line marks Radar or source background beside the
-          text. The label stays; it just speaks softer.</p>
-        <p class="note"><strong>More:</strong> Overview &amp; key
-          words above, or the Guide at the top.</p>
-      </details>
+      <!-- Meta audit v377: About this view cut from Read;
+           explanation lives in Guide, one legend line stands. -->
     </div>
 
     <div id="pickerPanel" class="picker-panel hidden" role="dialog" aria-modal="true" aria-label="Choose book and chapter">
@@ -817,7 +803,7 @@ What happened, or what I wish for:</textarea>
       <article id="contextCard" class="card context hidden" aria-label="Chapter overview"></article>
     </div>
 
-    <p class="legend" id="marksLegend"><span class="deep-example">Solid underline</span> = traced deep dive. <span class="plain-example">Faint dots</span> = not yet traced — still taps, says so plainly.</p>
+    <p class="legend" id="marksLegend"><span id="marksLegendText">Tap any word — traced words show their root, untraced say so plainly. Study marks (Settings → Advanced) underline traced words.</span><button id="marksLegendDismiss" class="legend-dismiss" type="button" aria-label="Dismiss — do not show this line again on this device">✕</button></p>
 
     <div class="chapter-heading-row">
       <h2 id="chapterHeading" class="chapter-heading"></h2>
@@ -1335,9 +1321,9 @@ What happened, or what I wish for:</textarea>
             aria-label="Journal export and more">•••</button>
           <div id="journalOverflowMenu" class="journal-overflow-menu hidden" role="menu"
             aria-label="Journal export">
-            <button id="journalExportMd" class="btn secondary-action" type="button" role="menuitem">Export journal (.md)</button>
+            <button id="journalExportMd" class="btn secondary-action" type="button" role="menuitem">Keep a copy — readable (.md)</button>
             <button id="journalShareMd" class="btn secondary-action hidden" type="button" role="menuitem">Share journal</button>
-            <button id="journalExportBackup" class="btn secondary-action" type="button" role="menuitem">Export backup (.json)</button>
+            <button id="journalExportBackup" class="btn secondary-action" type="button" role="menuitem">Keep a copy — restore on a new phone (.json)</button>
           </div>
         </div>
       </div>
@@ -1632,26 +1618,15 @@ What happened, or what I wish for:</textarea>
           <p><strong>Pills:</strong> tap one choice at a time. Close returns exact.</p>
           <p><strong>Points:</strong> one idea per bullet. Best point first, then the rest.</p>
           <p><strong>One primary action:</strong> each screen fills one next step. The rest stand quieter, or behind <strong>•••</strong> / More ways to dig.</p>
-          <p><strong>Size &amp; scale:</strong> bigger means more important. Titles and the one next step stand largest; reading text next; notes and labels smallest. Four sizes only, clear jumps.</p>
-          <p><strong>Color &amp; contrast:</strong> gold marks the one next step and key states only. Everything else stands in quiet neutral ink, still easy to read in bright light or low light.</p>
-          <p><strong>Spacing:</strong> related things sit close together. Important things get more air around them. One steady rhythm down the page, so nothing crowds.</p>
-          <p><strong>Position:</strong> the place and title stand at the top. Frequent actions wait near your thumb at the bottom. Reading text keeps one calm left edge, so your eye always knows where the next line begins.</p>
-          <p><strong>Typography:</strong> bold for the main thing, medium for controls and labels, regular for supporting words. Capitals stay on short labels only. Lines stay a comfortable length, in fonts already on your device.</p>
-          <p><strong>Proximity:</strong> things that belong together sit close together. Separate sections get clear breathing room, so groups read at a glance without heavy boxes.</p>
-          <p><strong>Layering:</strong> cards and popups lift just a little above the page — a slightly lighter ground and one soft shadow — so what is on top reads at a glance without heavy boxes.</p>
-          <p><strong>Motion &amp; focus:</strong> panels and sheets settle gently, never bounce or grab attention. A clear ring shows keyboard focus, and a pressed word or button answers at once. If your device asks for reduced motion, Radar rests the movement and the order still reads by size, weight, and shape.</p>
-          <p><strong>Progressive disclosure:</strong> the essential thing stands first. Deeper detail waits behind a pill, a fold, <strong>More ways to dig</strong>, or <strong>Advanced</strong> — and complex secondary content opens as a bottom sheet on a phone, centered on a wide screen. Close returns exact.</p>
-          <p><strong>Visual weight:</strong> Scripture and the plain meaning stand heaviest, with room to breathe. Labels, notes, and quieter buttons stand lighter. Reading screens stay airy; tool screens stay tighter.</p>
-          <p><strong>Hierarchy stack:</strong> when order feels weak, Radar checks in this order — <strong>Size → Contrast / Color → Spacing → Position → Weight / Typography → Grouping → Elevation → Motion</strong>. Most fixes live in the first three or four; motion comes last and never carries the order alone.</p>
-          <p><strong>Quick diagnostic:</strong> on every screen Radar asks — What is the single most important thing here? Does the eye land there within 1–2 seconds? Are secondary elements clearly quieter? Is there enough breathing room between groups? Are primary actions easy to reach with the thumb? Does the screen feel calm, not competitive?</p>
-          <p><strong>Screen answers:</strong> Read — Scripture and Listen. Search — the search box. Study — 3-Minute Quiet Read. Journal — today's note and Save. Guide — mission and principles. Settings — four calm controls. Word dive — the word, Plain sense, Root, then Save.</p>
           <p>Less clutter. Scripture and source words stay whole.</p>
-          <p><strong>◐ Quiet labels — said once, clearly:</strong> a small ◐ line marks Radar's own words or source background, never Scripture; quoted verses are exact BSB. After that the tiny label carries it, so the full sentence does not repeat on every card. <strong>ⓘ About this view</strong> gathers each screen's explanations behind one pill.</p></section>
+          <p><strong>◐ Quiet labels — said once, clearly:</strong> a small ◐ line marks Radar's own words or source background, never Scripture; quoted verses are exact BSB. After that the tiny label carries it, so the full sentence does not repeat on every card. Search, Study, and Journal gather their explanations behind <strong>ⓘ About this view</strong>; Read keeps one legend line, dismissible for good, so Scripture stands first.</p></section>
         <section class="guide-chunk"><h4>2 · Listen &amp; Search</h4>
           <p>Find or hear the passage first. Tap <strong>▶ Listen</strong> to hear the chapter. Tap a verse number to start there.</p>
           <p>Search a word, phrase, reference, or Strong's number like H2617.</p></section>
         <section class="guide-chunk"><h4>3 · Opening a word</h4>
-          <p>Tap any word. The panel opens full screen, your verse pinned at the top.</p>
+          <p>Tap any word — traced words show their Hebrew or Greek root; untraced words say so plainly, never guessed. The panel opens full screen, your verse pinned at the top.</p>
+          <p>Study marks (Settings → Advanced): solid underline means traced, faint dots mean not yet traced. Marks off, the page reads clean and every word still taps.</p>
+          <p>Scripture stands in exact BSB words, never rewritten. Editorial headings are labeled, not Scripture.</p>
           <p>Kid · Guided · Reference changes depth only. BSB words never change.</p></section>
         <section class="guide-chunk"><h4>4 · Root — original word</h4>
           <p>Original word, English-form count (not original-word occurrences), then Senses, Strong's, lexicon, Easton, Smith, and labeled dictionary pieces in order.</p>
@@ -2178,7 +2153,7 @@ What happened, or what I wish for:</textarea>
 <div id="firstChapterCoach" class="walk-coach first-chapter-coach hidden" role="status" aria-live="polite">
   <p id="firstChapterText"></p>
   <div id="firstChapterChoices" class="first-chapter-choices hidden" role="group" aria-label="Start here">
-    <button id="firstChapterRead" class="btn" type="button">Read</button>
+    <button id="firstChapterRead" class="btn" type="button">Read the chapter</button>
     <button id="firstChapterListen" class="btn" type="button">▶ Listen</button>
     <button id="firstChapterTapWord" class="btn primary" type="button">Tap a word</button>
   </div>
