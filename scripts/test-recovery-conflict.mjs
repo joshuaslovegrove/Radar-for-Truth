@@ -31,7 +31,8 @@
    payload case, 12:27 AM; v412 malformed
    import window case, 12:33 AM; v413
    impossible import-window state case,
-   12:40 AM).
+   12:40 AM; v414 marker timestamps case,
+   12:44 AM).
    Extracts compareWriteStamps and recoveryDecision
    from app.js itself, then simulates two tabs
    sharing one localStorage, one write-stamp map,
@@ -2104,6 +2105,7 @@ expect("newer presence save stands",
   const backdateImportHeartbeat = (shared, tab) => {
     const k = "radar-import-window:" + tab;
     const w = JSON.parse(shared.ls[k]);
+    w.startedAt = Date.now() - 25000;
     w.heartbeatAt = Date.now() - 20000;
     shared.ls[k] = JSON.stringify(w);
   };
@@ -4133,6 +4135,130 @@ expect("newer presence save stands",
       snap.checked, true);
     expect("refused marker export snapshot stands",
       snap.snapshot, "imported words");
+  }
+
+
+  /* Marker timestamps v414 (Copilot's case):
+     finite is not plausible. Zero, negative,
+     before-start, and after-end completion,
+     recovery, and cleanup markers are
+     malformed and fail closed raw-preserved,
+     so completedAt 0 cannot read as proof an
+     import finished beside partial data. */
+  for (const [label, mutate] of [
+    ["completed zero", w => { w.completedAt = 0; }],
+    ["completed negative", w => {
+      w.completedAt = -1; }],
+    ["completed before start", w => {
+      w.completedAt = w.startedAt - 1; }],
+    ["completed after end", w => {
+      w.completedAt = w.endedAt + 1; }],
+    ["recovered zero", w => {
+      w.completedAt = null;
+      w.recoveredAt = 0;
+      w.recoveredBy = "tabA"; }],
+    ["recovered negative", w => {
+      w.completedAt = null;
+      w.recoveredAt = -1;
+      w.recoveredBy = "tabA"; }],
+    ["recovered before start", w => {
+      w.completedAt = null;
+      w.recoveredAt = w.startedAt - 1;
+      w.recoveredBy = "tabA"; }],
+    ["recovered after end", w => {
+      w.completedAt = null;
+      w.recoveredAt = w.endedAt + 1;
+      w.recoveredBy = "tabA"; }],
+    ["cleaned zero", w => {
+      w.cleanedUpAt = 0;
+      w.cleanedUpBy = "tabA"; }],
+    ["cleaned negative", w => {
+      w.cleanedUpAt = -1;
+      w.cleanedUpBy = "tabA"; }],
+    ["cleaned before completion", w => {
+      w.cleanedUpAt = w.completedAt - 1;
+      w.cleanedUpBy = "tabA"; }],
+    ["cleaned after end", w => {
+      w.cleanedUpAt = w.endedAt + 1;
+      w.cleanedUpBy = "tabA"; }],
+    ["ended before start", w => {
+      w.endedAt = w.startedAt - 1;
+      w.completedAt = w.startedAt; }],
+    ["heartbeat before start", w => {
+      w.heartbeatAt = w.startedAt - 1; }],
+    ["started zero", w => {
+      w.startedAt = 0;
+      w.heartbeatAt = 0; }],
+  ]) {
+    const shared = freshShared();
+    shared.ls[KEY] = "half imported";
+    const at = Date.now() - 10000;
+    const win = { id: "tabC:1:times", tab: "tabC",
+      startedAt: at, heartbeatAt: at + 5000,
+      phase: "running", snapshotProtocol: 1,
+      snapshotPersisted: true,
+      completedAt: at + 5000,
+      endedAt: at + 9000 };
+    mutate(win);
+    const raw = JSON.stringify(win);
+    shared.ls["radar-import-window:tabC"] = raw;
+    const locks = makeLockManager();
+    const tabA = makeTabEnv("tabA", shared,
+      { locks }, 0);
+    const snap = await tabA.recoverySnapshotForExport(
+      () => shared.ls[KEY], 2000);
+    expect(label + " export unchecked",
+      snap.checked, false);
+    expect(label + " export named malformed",
+      snap.malformedImportWindow, true);
+    expect(label + " raw preserved",
+      shared.ls["radar-import-window:tabC"], raw);
+    expect(label + " partial data untouched",
+      shared.ls[KEY], "half imported");
+  }
+
+  /* Marker timestamps v414 controls: the
+     producer writes recoveredAt and
+     cleanedUpAt in the same millisecond as
+     endedAt, and completion can share the
+     start or end millisecond. Equal boundary
+     times stand. */
+  for (const [label, extra] of [
+    ["completed at start", at => ({
+      completedAt: at, endedAt: at })],
+    ["completed at end", at => ({
+      completedAt: at + 9000,
+      endedAt: at + 9000 })],
+    ["recovered at end", at => ({
+      completedAt: null,
+      recoveredAt: at + 9000,
+      recoveredBy: "tabA",
+      endedAt: at + 9000 })],
+    ["cleaned at completion and end", at => ({
+      completedAt: at + 9000,
+      cleanedUpAt: at + 9000,
+      cleanedUpBy: "tabA",
+      endedAt: at + 9000 })],
+  ]) {
+    const shared = freshShared();
+    const at = Date.now() - 10000;
+    shared.ls["radar-import-window:tabC"] =
+      JSON.stringify(Object.assign({
+        id: "tabC:1:boundary", tab: "tabC",
+        startedAt: at, heartbeatAt: at,
+        phase: "running", snapshotProtocol: 1,
+        snapshotPersisted: true,
+        completedAt: at + 5000,
+        endedAt: at + 9000 }, extra(at)));
+    const locks = makeLockManager();
+    const tabA = makeTabEnv("tabA", shared,
+      { locks }, 0);
+    const snap = await tabA.recoverySnapshotForExport(
+      () => shared.ls[KEY], 2000);
+    expect(label + " control export checked",
+      snap.checked, true);
+    expect(label + " control snapshot stands",
+      snap.snapshot, "old words");
   }
 
   /* Control: no import running, save lands now. */

@@ -8823,6 +8823,77 @@ via OpenBible.info are CC BY 4.0. Full list in
     Download All unchanged, 217 files, about
     92 MB. Cache v413.
 
+225fv. Marker timestamps v414
+    - validImportWindowRecord
+      checked lifecycle
+      timestamps were
+      finite but not
+      plausible: a record
+      with completedAt 0
+      passed validation,
+      and recovery treated
+      any numeric
+      completedAt as proof
+      the import finished,
+      skipping its snapshot
+      restore over possibly
+      partially replaced
+      data (Copilot audit).
+    - Completion,
+      recovery, and cleanup
+      markers must now be
+      positive, stand at or
+      after startedAt, and
+      at or before endedAt
+      when an end stands;
+      cleanup cannot precede
+      completion, and
+      heartbeat and end
+      cannot precede the
+      start. Equality is
+      allowed because the
+      producer writes
+      recoveredAt and
+      cleanedUpAt in the
+      same millisecond as
+      endedAt, and a fast
+      import can complete in
+      its start millisecond.
+      Implausible times are
+      malformed and fail
+      closed through the
+      v412 road, raw record
+      preserved.
+    - Honest limits: a tab
+      older than v414 still
+      accepts such a record,
+      so reload older tabs.
+      Clearing site data can
+      erase recovery;
+      exported .json remains
+      the only guaranteed
+      copy.
+    - Test cases: zero,
+      negative, before-start,
+      and after-end
+      completion, recovery,
+      and cleanup markers
+      beside partial data,
+      plus ended-before-start,
+      heartbeat-before-start,
+      and started-zero
+      records, each failing
+      closed raw-preserved,
+      and equal-boundary
+      completion, recovery,
+      and cleanup controls
+      standing, in
+      scripts/test-recovery-conflict.mjs
+      (564 cases).
+    BSB untouched.
+    Download All unchanged, 217 files, about
+    92 MB. Cache v414.
+
 ## Design hierarchy (for builders)
 
 Moved out of the reader Guide in v377; readers
