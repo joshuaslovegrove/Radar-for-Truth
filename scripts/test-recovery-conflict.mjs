@@ -916,27 +916,35 @@ expect("newer presence save stands",
    awaitRecoveryReconciliation extracted from
    app.js with a delayed IndexedDB read. */
 {
-  const makeRecoveryEnv = (rowsOrFn, lsData) => {
-    const calls = { tx: 0 };
+  const makeRecoveryEnv = (rowsOrFn, lsData,
+      options = {}) => {
+    const calls = { tx: 0, deleted: [] };
     const env = new Function(
       "recoveryTx", "localStorage", "calls",
-      "const pendingFailedWrites = {};\n" +
+      "recordBehavior", "pendingSeed",
+      "const pendingFailedWrites =" +
+      " Object.assign({}, pendingSeed);\n" +
       "const pendingWriteStamps = {};\n" +
       "const recoveryKeysKnown = new Set();\n" +
       "let recoveryDurable = null;\n" +
       "let recoveryReconcilePromise = null;\n" +
       "function reconcileWriteCommits() { return 0; }\n" +
-      "function recoveryDelete() {" +
+      "function recoveryDelete(key) {" +
+      " calls.deleted.push(key);" +
       " return Promise.resolve(true); }\n" +
       "function readWriteStamp() { return null; }\n" +
-      "function recordWriteStamp() { return true; }\n" +
+      "function recordWriteStamp(key, stamp," +
+      " commit, detail) {" +
+      " return recordBehavior(key, stamp," +
+      " commit, detail); }\n" +
       extract("compareWriteStamps") + "\n" +
       extract("recoveryDecision") + "\n" +
       extract("restoreRecoveryWrites") + "\n" +
       extract("awaitRecoveryReconciliation") + "\n" +
       "return { restoreRecoveryWrites," +
       " awaitRecoveryReconciliation," +
-      " pendingFailedWrites };")(
+      " pendingFailedWrites," +
+      " pendingWriteStamps };")(
       (mode, run) => {
         calls.tx++;
         const rows = typeof rowsOrFn === "function"
@@ -945,7 +953,9 @@ expect("newer presence save stands",
       },
       { getItem: k => (k in lsData ? lsData[k] : null),
         setItem: (k, v) => { lsData[k] = String(v); } },
-      calls);
+      calls,
+      options.record || (() => true),
+      options.pending || {});
     return { env, calls };
   };
   const delayed = (rows, ms) =>
@@ -1005,6 +1015,126 @@ expect("newer presence save stands",
       await env.awaitRecoveryReconciliation(15),
       false);
   }
+
+  /* Preserve restore v393: committing a restore
+   can fail because the row went stale, or
+   because storage refused the stamp. Only the
+   stale row may be discarded. A storage
+   failure keeps the IndexedDB row and pending
+   words and fails reconciliation closed, so
+   Export cannot proceed without them. */
+{
+  const row = { key: KEY, value: "recovered words",
+    stamp: [1000, 1, "tabA"], at: 1000 };
+
+  /* Storage refused the stamp: row preserved,
+     words pending, reconciliation unchecked. */
+  {
+    const lsData = { [KEY]: "old words" };
+    const { env, calls } = makeRecoveryEnv(
+      () => Promise.resolve([row]), lsData, {
+        pending: { [KEY]: "recovered words" },
+        record: (key, stamp, commit, detail) => {
+          detail.reason = "storage";
+          return false;
+        },
+      });
+    expect("storage-refused restore is unchecked",
+      await env.awaitRecoveryReconciliation(1000),
+      false);
+    expect("storage-refused row not deleted",
+      calls.deleted.length, 0);
+    expect("storage-refused words stay pending",
+      env.pendingFailedWrites[KEY],
+      "recovered words");
+    expect("storage-refused pending stamp kept",
+      JSON.stringify(env.pendingWriteStamps[KEY]),
+      JSON.stringify(row.stamp));
+    expect("storage-refused restore overwrites nothing",
+      lsData[KEY], "old words");
+  }
+
+  /* Proven stale: row and matching pending copy
+     discard, reconciliation checked. */
+  {
+    const lsData = { [KEY]: "newer words" };
+    const { env, calls } = makeRecoveryEnv(
+      () => Promise.resolve([row]), lsData, {
+        pending: { [KEY]: "recovered words" },
+        record: (key, stamp, commit, detail) => {
+          detail.reason = "stale";
+          return false;
+        },
+      });
+    expect("stale restore stays checked",
+      await env.awaitRecoveryReconciliation(1000),
+      true);
+    expect("stale row deleted",
+      JSON.stringify(calls.deleted),
+      JSON.stringify([KEY]));
+    expect("stale pending copy cleared",
+      KEY in env.pendingFailedWrites, false);
+    expect("stale restore overwrites nothing",
+      lsData[KEY], "newer words");
+  }
+
+  /* Real recordWriteStamp classification: a
+     refused stamp write is "storage"; a newer
+     standing stamp is "stale". */
+  {
+    const makeRecordEnv = (data, setItem) =>
+      new Function("localStorage",
+        "const WRITE_STAMPS_KEY =" +
+        " \"radar.writeStamps\";\n" +
+        "const WRITE_STAMP_PREFIX =" +
+        " \"radar-write-stamp:\";\n" +
+        "const writeTabId = \"tabA\";\n" +
+        extract("compareWriteStamps") + "\n" +
+        extract("writeStampKey") + "\n" +
+        extract("parseWriteStamp") + "\n" +
+        extract("parseWriteCommit") + "\n" +
+        extract("writeStampKeysFor") + "\n" +
+        extract("readWriteStamp") + "\n" +
+        extract("readWriteCommit") + "\n" +
+        extract("recordWriteStamp") + "\n" +
+        "return { recordWriteStamp };")({
+          getItem: k => (k in data ? data[k] : null),
+          get length() {
+            return Object.keys(data).length;
+          },
+          key: i => Object.keys(data)[i] ?? null,
+          setItem,
+          removeItem: k => { delete data[k]; },
+        });
+
+    const refusedDetail = {};
+    const refused = makeRecordEnv({}, () => {
+      throw new Error("quota");
+    });
+    expect("refused stamp write returns false",
+      refused.recordWriteStamp(KEY,
+        [1000, 1, "tabA"],
+        { value: "recovered words" },
+        refusedDetail), false);
+    expect("refused stamp write named storage",
+      refusedDetail.reason, "storage");
+
+    const stampKey = "radar-write-stamp:" +
+      encodeURIComponent(KEY) + ":tabB";
+    const data = { [stampKey]: JSON.stringify(
+      { s: [2000, 1, "tabB"], v: "newer words" }) };
+    const staleDetail = {};
+    const stale = makeRecordEnv(data,
+      (k, v) => { data[k] = String(v); });
+    expect("newer standing stamp returns false",
+      stale.recordWriteStamp(KEY,
+        [1000, 1, "tabA"],
+        { value: "recovered words" },
+        staleDetail), false);
+    expect("newer standing stamp named stale",
+      staleDetail.reason, "stale");
+  }
+}
 }
 
 console.log(failures

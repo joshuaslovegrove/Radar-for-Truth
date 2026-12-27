@@ -1,3 +1,4 @@
+/* Preserve restore v393 (Copilot, Joshua Dec 26 2026 10:39 PM): committing a recovery restore can fail two ways — a newer commit made the row stale, or storage refused the stamp itself. recordWriteStamp now names which; only a proven-stale row is discarded. A storage-refused restore keeps its IndexedDB row and pending words, and reconciliation resolves unchecked so Export fails closed instead of proceeding without those words. BSB untouched. Cache v393. */
 /* Export waits for recovery v392 (Copilot, Joshua Dec 26 2026 10:36 PM): startup recovery reconciliation is asynchronous, so Export (.json), Share, and journal export now await a fresh reconciliation pass before reading localStorage/pending words — a backup made immediately after opening Radar can no longer miss recovery-only rows still in IndexedDB. Concurrent exports share one pass; if recovery cannot be checked (read failure or timeout), no file is made and the status says so plainly instead of declaring an incomplete export complete. BSB untouched. Cache v392. */
 /* Fence older tabs v391 (Copilot, Joshua Dec 26 2026 10:33 PM): cross-tab build handshake — a newer build announces itself by storage record, BroadcastChannel, and service-worker message; an older tab that hears it stops saving (refused whole, pending + recovery + Export) and shows a reload warning. Tabs too old to hear the handshake are reached by the service-worker controllerchange reload they already obey, and if one still saves, the newer tab warns plainly that it cannot be fenced. BSB untouched. Cache v391. */
 /* Atomic commit v390 (Copilot, Joshua Dec 26 2026 10:27 PM): stamp and value commit in one atomic envelope write on this tab's stamp key ({s, v} for a save, {s, r} for a removal), so the check-to-write race closes — a newer commit landing between verification and the value write is caught by post-write verification, the loser reapplies the winner's committed value and refuses its own write whole (pending, recovery, Export). Boot and storage-event reconciliation reapply the standing commit if a loser overwrote it. Interleave between verification and value write tested in scripts/test-recovery-conflict.mjs. BSB untouched. Cache v390. */
@@ -3433,7 +3434,12 @@ const pendingFailedWrites = {};
    words; recovery-only rows can no longer be
    missed by an immediate export, and an
    unchecked recovery blocks the file plainly
-   instead of passing as complete. */
+   instead of passing as complete.
+   Preserve restore v393 (Copilot): a restore
+   commit refused by storage is not staleness;
+   its recovery row and pending words are kept
+   and reconciliation fails closed, so Export
+   cannot proceed as if those words were safe. */
 let recoveryDurable = null; /* null trying, true kept, false refused */
 const recoveryKeysKnown = new Set();
 const savedThisVisit = new Set();
@@ -3467,7 +3473,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 392;
+const RADAR_BUILD = 393;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -3767,12 +3773,23 @@ function reapplyWriteCommit(key, commit) {
    write whole (pending, recovery, Export)
    instead of landing older words under the
    newer stamp. Equal stamp means this write
-   is already recorded (a recovery restore). */
-function recordWriteStamp(key, stamp, commit) {
+   is already recorded (a recovery restore).
+   Preserve restore v393 (Copilot): failure
+   is named in detail.reason — "stale" only
+   when a newer stamp proves this write was
+   superseded, "storage" when storage refused
+   the stamp or the stamp cannot be proven to
+   stand. Callers must not discard recovery
+   data on a storage failure. */
+function recordWriteStamp(key, stamp, commit, detail) {
+  const fail = reason => {
+    if (detail) detail.reason = reason;
+    return false;
+  };
   try {
     const standing = readWriteStamp(key);
     if (compareWriteStamps(standing, stamp) > 0) {
-      return false; /* newer stamp already stands */
+      return fail("stale"); /* newer stamp stands */
     }
     if (compareWriteStamps(standing, stamp) === 0 &&
         !commit) {
@@ -3789,14 +3806,23 @@ function recordWriteStamp(key, stamp, commit) {
     }
     localStorage.setItem(writeStampKey(key),
       JSON.stringify(envelope));
-    if (compareWriteStamps(readWriteStamp(key),
-        stamp) !== 0) {
-      /* A newer stamp landed interleaved; this
-         write is stale. Drop this tab's older
-         stamp key so stamp keys stay bounded. */
-      try { localStorage.removeItem(writeStampKey(key)); }
-      catch (e) { /* older stamp key is harmless */ }
-      return false;
+    const after = compareWriteStamps(
+      readWriteStamp(key), stamp);
+    if (after !== 0) {
+      if (after > 0) {
+        /* A newer stamp landed interleaved; this
+           write is stale. Drop this tab's older
+           stamp key so stamp keys stay bounded. */
+        try {
+          localStorage.removeItem(writeStampKey(key));
+        } catch (e) { /* older stamp key is harmless */ }
+        return fail("stale");
+      }
+      /* The stamp cannot be proven to stand, but
+         nothing proves a newer write superseded
+         it either. That is a storage failure,
+         not staleness — recovery data is kept. */
+      return fail("storage");
     }
     /* Prune older stamp keys for this data key;
        the standing stamp is this write's, so
@@ -3811,7 +3837,7 @@ function recordWriteStamp(key, stamp, commit) {
       } catch (e) { /* pruning is best-effort */ }
     });
     return true;
-  } catch (e) { return false; }
+  } catch (e) { return fail("storage"); }
 }
 let recoveryDbPromise = null;
 function openRecoveryDb() {
@@ -4153,9 +4179,12 @@ function restoreRecoveryWrites() {
      recovery fresh — including rows another
      tab refused after this tab opened.
      Resolves true only when the recovery store
-     was actually read; false on read failure,
-     so Export can fail closed instead of
-     declaring an unchecked backup complete. */
+     was actually read and every row was safely
+     restored or proven stale; false on read
+     failure or a storage-refused restore commit
+     (Preserve restore v393), so Export can fail
+     closed instead of declaring an unchecked
+     backup complete. */
   if (recoveryReconcilePromise) {
     return recoveryReconcilePromise;
   }
@@ -4177,6 +4206,7 @@ function restoreRecoveryWrites() {
         }
         return true;
       }
+      let checked = true;
       rows.forEach(row => {
         if (!row || typeof row.key !== "string" ||
             typeof row.value !== "string") return;
@@ -4204,16 +4234,31 @@ function restoreRecoveryWrites() {
           recoveryDelete(row.key);
           return;
         }
-        /* Commit envelope first v390: if a newer
-           commit landed since the decision, this
-           row is stale — discard, never overwrite. */
+        /* Commit envelope first v390, preserve
+           restore v393 (Copilot): discard only
+           when a newer commit proves this row
+           stale. If storage refused the stamp,
+           the row may hold the only copy of these
+           words — keep the IndexedDB row and the
+           pending words, and fail reconciliation
+           closed so Export cannot proceed without
+           them. */
+        const stampFailure = {};
         if (!recordWriteStamp(row.key, rowStamp,
-            { value: row.value })) {
-          if (pendingFailedWrites[row.key] === row.value) {
-            delete pendingFailedWrites[row.key];
-            delete pendingWriteStamps[row.key];
+            { value: row.value }, stampFailure)) {
+          if (stampFailure.reason === "stale") {
+            if (pendingFailedWrites[row.key] ===
+                row.value) {
+              delete pendingFailedWrites[row.key];
+              delete pendingWriteStamps[row.key];
+            }
+            recoveryDelete(row.key);
+          } else {
+            pendingFailedWrites[row.key] = row.value;
+            pendingWriteStamps[row.key] = rowStamp;
+            recoveryDurable = true;
+            checked = false;
           }
-          recoveryDelete(row.key);
           return;
         }
         try {
@@ -4242,7 +4287,7 @@ function restoreRecoveryWrites() {
           try { paintLastBackup(); } catch (e) {}
         }
       }
-      return true;
+      return checked;
     }).catch(() => false);
   recoveryReconcilePromise = run;
   run.then(() => {
@@ -32263,7 +32308,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v392";
+const OFFLINE_CACHE = "radar-reference-completion-v393";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

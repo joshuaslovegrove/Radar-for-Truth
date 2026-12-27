@@ -7444,6 +7444,38 @@ via OpenBible.info are CC BY 4.0. Full list in
     Download All unchanged, 217 files, about
     92 MB. Cache v392.
 
+225fa. Preserve restore v393
+    - Committing a recovery
+      restore can fail two ways
+      (Copilot audit): a newer
+      commit made the row stale,
+      or storage refused the
+      stamp itself.
+    - recordWriteStamp now names
+      which: "stale" only when a
+      newer stamp proves the row
+      was superseded, "storage"
+      when the stamp write was
+      refused or cannot be proven
+      to stand.
+    - Only a proven-stale row is
+      discarded. A storage-refused
+      restore keeps its IndexedDB
+      row and pending words.
+    - Reconciliation then fails
+      closed, so Export cannot
+      proceed as if those words
+      were safe or complete.
+    - Test cases: storage-refused
+      restore preserved and
+      unchecked, stale restore
+      discarded and checked, and
+      real stamp-failure naming in
+      scripts/test-recovery-conflict.mjs.
+    BSB untouched.
+    Download All unchanged, 217 files, about
+    92 MB. Cache v393.
+
 ## Design hierarchy (for builders)
 
 Moved out of the reader Guide in v377; readers
