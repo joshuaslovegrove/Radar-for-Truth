@@ -6668,3 +6668,72 @@ h3,h4,.btn,.chip,.pill,.tab,summary,
     max-width:var(--measure-wide);
   }
 }
+
+/* Spacing & whitespace v368 (Joshua, Dec 26 2026,
+   8:15 PM): whitespace is active structure, so
+   vertical rhythm rides one 4pt grid — space
+   steps 4/8/12/16/24/32/48, no in-between
+   values on the structural surfaces. Tight
+   grouping signals relatedness (points 8px
+   apart, controls in a group 8px), generous
+   space signals separation and importance
+   (cards 16px apart, the mission and Plain
+   sense get 24px of air, page foot 48px).
+   Verse rhythm lands on the grid at 12px.
+   Pill gaps keep Joshua's verified 10px —
+   the grid governs vertical rhythm first,
+   where phone space is scarcest. Easy reading
+   steps one rung up the same grid. Print
+   keeps its own measure. */
+:root{
+  --space-1:4px;
+  --space-2:8px;
+  --space-3:12px;
+  --space-4:16px;
+  --space-5:24px;
+  --space-6:32px;
+  --space-7:48px;
+}
+/* Page frame: one rhythm top, sides, foot. */
+main{padding:var(--space-3) var(--space-4) var(--space-7)}
+body.listen-mini-on main{padding-bottom:92px}
+body.has-return main{padding-bottom:84px}
+.view{padding:var(--space-4)}
+/* Separation: cards stand 16px apart. */
+.card{padding:var(--space-4); margin-bottom:var(--space-4)}
+.card > *:first-child{margin-top:0}
+.card > *:last-child{margin-bottom:0}
+/* Importance gets air: mission leads Guide. */
+.guide-mission{padding:var(--space-4); margin-bottom:var(--space-4)}
+.guide-more,.guide-topics,.guide-jump{margin:var(--space-2) 0}
+.guide-more[open]>summary,.guide-topics[open]>summary,
+.guide-jump[open]>summary{margin-bottom:var(--space-2)}
+/* Verse rhythm on the grid. */
+.verses p,.bsb-block{margin:0 0 var(--space-3)}
+#view-read .chapter-heading{
+  margin-top:var(--space-3); margin-bottom:var(--space-2);
+}
+/* Relatedness: points and groups sit tight. */
+.bullet-list li{margin-bottom:var(--space-2)}
+.settings-core{gap:var(--space-2)}
+.settings-summary-rows{gap:var(--space-2)}
+.chapter-nav{gap:var(--space-2)}
+/* Word panel: children 16px, Plain sense 24px. */
+.panel-body > *{margin-top:var(--space-4)}
+.panel-body > *:first-child{margin-top:var(--space-1)}
+.panel-body .plain-label{margin-top:var(--space-5)}
+.panel-body .drawer-body > *{margin-top:var(--space-4)}
+.panel-body .drawer-body > *:first-child{margin-top:var(--space-1)}
+/* Easy reading: one rung up the same grid. */
+html[data-easy="on"] .view{padding:var(--space-5)}
+html[data-easy="on"] .card{
+  padding:var(--space-5); margin-bottom:var(--space-5);
+}
+html[data-easy="on"] .verses p{margin-bottom:var(--space-5)}
+html[data-easy="on"] .bullet-list li{margin-bottom:var(--space-3)}
+html[data-easy="on"] .settings-core{gap:var(--space-3)}
+html[data-easy="on"] .settings-summary-rows{gap:var(--space-3)}
+@media print{
+  main{padding:0}
+  .view,.card{padding:0; margin-bottom:12pt}
+}

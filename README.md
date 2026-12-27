@@ -6662,3 +6662,36 @@ via OpenBible.info are CC BY 4.0. Full list in
     BSB untouched.
     Download All unchanged, 217 files, about
     92 MB. Cache v367.
+
+225eb. Spacing & whitespace v368
+    (Dec 26, 2026; Joshua 8:15 PM).
+    Points:
+    - Whitespace is active
+      structure: vertical rhythm
+      rides one 4pt grid — steps
+      4/8/12/16/24/32/48 on the
+      structural surfaces, no
+      in-between values.
+    - Tight grouping signals
+      relatedness: points and
+      control groups 8px apart.
+    - Generous space signals
+      separation and importance:
+      cards 16px apart, the
+      mission and Plain sense
+      get 24px of air, page
+      foot 48px.
+    - Verse rhythm lands on
+      the grid at 12px.
+    - Pill gaps keep the
+      verified 10px; the grid
+      governs vertical rhythm
+      first, where phone space
+      is scarcest.
+    - Easy reading steps one
+      rung up the same grid.
+    - Guide Pills and Points
+      names the rule.
+    BSB untouched.
+    Download All unchanged, 217 files, about
+    92 MB. Cache v368.
