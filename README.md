@@ -9403,6 +9403,41 @@ via OpenBible.info are CC BY 4.0. Full list in
     Download All unchanged, 217 files, about
     92 MB. Cache v421.
 
+225gd. Sources copy current v422
+    (Gemini full-audit start,
+    Joshua Dec 27, 2026
+    1:55 AM): both copy
+    claims verified in
+    source before fixing.
+    Sources & credits named
+    only the Dec 23 and
+    Dec 24, 2026 fresh
+    bsb.txt audit downloads;
+    this README records
+    Dec 25 and Dec 26
+    re-runs too, same source
+    SHA-256, 0 mismatches,
+    0 missing, 0 extra every
+    time, so the in-app copy
+    now names all four dates
+    and the source checksum.
+    The word-matching entry
+    named only the bracketed
+    Mark 16:9-20 and John
+    7:53-8:11 omission; it
+    now also names the
+    2 Corinthians 13:14 fold:
+    the Reference ribbon tags
+    it under BSB numbering,
+    while Strong's verse
+    lists fold it into 13:13,
+    matching the point-of-use
+    labels already standing.
+    Copy only. BSB untouched.
+    Download All unchanged,
+    217 files, about 92 MB.
+    Cache v422.
+
 ## Design hierarchy (for builders)
 
 Moved out of the reader Guide in v377; readers

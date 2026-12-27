@@ -1,3 +1,17 @@
+/* Sources copy current v422 (Gemini full-audit
+   start, Joshua Dec 27 2026 1:55 AM): both
+   copy claims verified in source. Sources &
+   credits named only the Dec 23 and Dec 24,
+   2026 fresh bsb.txt audit downloads; README
+   records Dec 25 and Dec 26 re-runs too, same
+   source SHA-256, 0 mismatches each time, so
+   the in-app copy now names all four dates.
+   The word-matching entry named only the
+   bracketed Mark/John omission; it now also
+   names the 2 Cor 13:14 fold (ribbon tags BSB
+   numbering, Strong's lists fold into 13:13),
+   matching the point-of-use labels. Copy
+   only; BSB untouched. Cache v422. */
 /* Quota supersede warning v421 (Gemini audit,
    Joshua Dec 27 2026 1:49 AM): fact-check
    first — a newer save after the window ended
@@ -3594,7 +3608,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 421;
+const RADAR_BUILD = 422;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -36367,7 +36381,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v421";
+const OFFLINE_CACHE = "radar-reference-completion-v422";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

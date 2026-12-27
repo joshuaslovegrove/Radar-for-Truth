@@ -1,3 +1,4 @@
+/* v422 sources copy current (Dec 23-26 BSB audit dates named in app; 2 Cor 13:14 fold named in Sources word-matching entry). */
 /* v421 quota supersede warning (newer direct save or landed removal drops the older queued deferred replay at once, superseded discard never deletes recovery beside newer pending words, three refused flush attempts stand the storage warning again even for a quiet op, retries wake early on storage events and landed saves; flush/reload superseded rule and first-refusal banner already stood). */
 /* v420 deferred replay binding (queued deferred save carries its import window id and stamp, flush discards a replay superseded by a second import or newer save after its window ended while rollback still replays, quota-refused key stays queued with flagged recovery row restored and retries quietly with backoff; recovery row binding and reload superseded rule already stood from v397). */
 /* v419 save/import race recheck (ordinary save or removal suspended between its import-window check and its write rechecks for any import window started since the check, ended or not, and converts to a deferred save replaying after that import instead of being overwritten by it; the import lock and verified pre-import snapshot already stood from v396/v403). */
@@ -828,7 +829,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v421";
+const CACHE = "radar-reference-completion-v422";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
@@ -873,7 +874,7 @@ self.addEventListener("activate", e => {
          claim() already fired. */
       try {
         client.postMessage({ type: "radar-build-active",
-          build: 421 });
+          build: 422 });
       } catch (e) { /* tab already gone */ }
     }));
 });

@@ -172,7 +172,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         <button id="settingsListenSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Listen</strong><span id="settingsListenStatus">Normal speed</span></button>
         <button id="settingsBackupSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Backup</strong><span id="settingsBackupStatus">Never backed up</span></button>
         <button id="settingsOfflineSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Offline</strong><span id="settingsOfflineStatus">Offline: checking…</span></button>
-        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v421 · licenses</span></button>
+        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v422 · licenses</span></button>
         <button id="howtoBtn" class="settings-seed-pill settings-guide-seed" type="button"
           data-guide-context="settings" aria-haspopup="dialog"
           aria-expanded="false" aria-controls="seedPopup"
@@ -305,7 +305,7 @@ What happened, or what I wish for:</textarea>
       </div>
       <div id="settingsSourcesBody" class="settings-popup-body hidden">
         <p class="study-popup-intro">Where every word and source comes from.</p>
-        <p class="aa-version">Radar for Truth — v421</p>
+        <p class="aa-version">Radar for Truth — v422</p>
         <div class="study-popup-choices">
           <button id="bsbCountsChoice" class="study-popup-choice"
             type="button" aria-haspopup="dialog"
@@ -417,9 +417,13 @@ What happened, or what I wish for:</textarea>
             <strong>Date pulled:</strong> the original pull
             date was not recorded either. What is on record:
             fresh copies of bsb.txt were downloaded for
-            audits on Dec 23 and Dec 24, 2026, and the full
+            audits on Dec 23, Dec 24, Dec 25, and
+            Dec 26, 2026, and the full
             verse-by-verse diff against this bundle was
-            0 mismatches, 0 missing, 0 extra both times.
+            0 mismatches, 0 missing, 0 extra every time
+            (the Dec 25 and Dec 26 downloads share source
+            SHA-256
+            <code>2ac3af1de52d4e68261cba91d85c320b7eadc6560e830d99e591767b8ff5ca96</code>).
             <strong>Normalization:</strong> words, punctuation,
             and capitalization are never altered. Only block
             types and offsets into each bundled verse are
@@ -465,7 +469,12 @@ What happened, or what I wish for:</textarea>
             tags in the Nestle-Aland reading this
             matching follows, so Strong's verse lists
             omit occurrences there and the ribbon labels
-            them untagged — never guessed.</li>
+            them untagged — never guessed. One numbering
+            fold stands apart: 2 Corinthians 13:14 is
+            tagged in the Reference ribbon under BSB
+            numbering, while Strong's verse lists fold
+            it into 13:13, so no list names 13:14
+            separately.</li>
           <li><strong>Original order &amp; morphology
             (Reference mode):</strong> STEPBible TAHOT /
             TAGNT word tagging (Tyndale House /
