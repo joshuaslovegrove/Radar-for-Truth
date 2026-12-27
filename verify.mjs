@@ -199,7 +199,9 @@ check("Download All manifest = 349 files",
   manifest.length === EXPECTED.downloadAll,
   manifest.length + " listed (" + listed.length +
   " named + " + bookmeta.length + " books + " +
-  bookmeta.length + " morphology shards)");
+  bookmeta.length + " morphology + " +
+      bookmeta.length + " literal + " +
+      bookmeta.length + " annotated shards)");
 check("Download All files exist on disk",
   missingFiles.length === 0,
   missingFiles.length + " missing" +
