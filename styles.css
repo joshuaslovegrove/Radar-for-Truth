@@ -6387,3 +6387,101 @@ html[data-easy="on"] .journal-prompt-fold > summary{min-height:60px}
    Save) stands alone. Return pill likewise. */
 .topbar .place-pill{font-weight:bold; color:var(--text)}
 .return-bar #returnBtn{color:var(--text); font-weight:bold}
+
+/* Size & scale v365 (Joshua, Dec 26 2026, 8:12 PM):
+   size is the clearest signal, so four levels only,
+   with clear jumps instead of gradual ones.
+   At the default 17px reading size: primary about
+   28px, subhead about 21px, secondary 17px (the
+   reading text itself), tertiary about 14px.
+   Everything rides the reader's text-size scale,
+   chrome caps keep large steps from crowding, and
+   Easy reading keeps its larger room. Primary
+   actions are visibly larger targets too:
+   60px primary, 52px secondary, 48px tertiary —
+   never below the 48px floor. */
+:root{
+  --type-primary:min(1.65em,44px);
+  --type-subhead:min(1.25em,34px);
+  --type-secondary:1em;
+  --type-tertiary:min(.82em,20px);
+  --target-primary:60px;
+  --target-secondary:52px;
+  --target-tertiary:48px;
+}
+/* Primary text: the one thing each screen is about. */
+.chapter-heading,
+.panel-body h2,
+.word-glance h2,
+.search-hero h2,
+#studyDashboard h2,
+.guide-mission > p:first-of-type{
+  font-size:var(--type-primary); line-height:1.2;
+}
+html:not([data-easy="on"]) .chapter-heading,
+html:not([data-easy="on"]) .search-hero h2,
+html:not([data-easy="on"]) #studyDashboard h2{
+  font-size:var(--type-primary);
+}
+/* Subheads: section names, one clear step down. */
+.context h2,
+.picker-panel h2,
+.guide-mission h3,
+.card h3,
+.plain-sense{
+  font-size:var(--type-subhead); line-height:1.35;
+}
+html[data-dive-mode="kid"] .panel-body .plain-sense{
+  font-size:var(--type-primary);
+}
+/* Secondary: reading text and ordinary controls. */
+.btn{
+  font-size:min(.94em,20px);
+  min-height:var(--target-secondary);
+}
+/* Primary action: visibly larger, not just filled. */
+.btn.primary{
+  font-size:min(1em,22px);
+  min-height:var(--target-primary);
+  padding:12px 24px;
+}
+.btn.secondary-action{min-height:var(--target-secondary)}
+.panel-foot .bridge-btn{min-height:var(--target-secondary)}
+.panel-foot .save-journal-btn{
+  min-height:var(--target-primary); padding:12px 28px;
+  font-size:min(1em,22px);
+}
+.verse-pill-btn{min-height:var(--target-tertiary)}
+.verse-pill-btn.primary,.range-bar-btn.primary{min-height:56px}
+.chapter-listen-btn{min-height:var(--target-secondary)}
+/* Tertiary: notes, labels, legends, trust line. */
+.note,.legend,.study-subtitle,.seed-line,
+.study-popup-intro,.trust-bar,.aa-version,
+.settings-summary-rows .settings-seed-pill span{
+  font-size:var(--type-tertiary);
+}
+html:not([data-easy="on"]) .trust-bar{
+  font-size:var(--type-tertiary);
+}
+.tab{font-size:var(--type-tertiary)}
+/* Easy reading: same four levels, larger room. */
+html[data-easy="on"]{
+  --target-primary:68px;
+  --target-secondary:60px;
+  --target-tertiary:56px;
+  --type-tertiary:min(.92em,24px);
+}
+html[data-easy="on"] .btn.primary{min-height:var(--target-primary)}
+html[data-easy="on"] .panel-foot .save-journal-btn{
+  min-height:var(--target-primary);
+}
+/* Primary stays visibly larger inside dense rows too. */
+html:not([data-easy="on"]) .chapter-nav .btn.primary,
+html:not([data-easy="on"]) .search-main-row .btn.primary,
+html:not([data-easy="on"]) .picker .chapter-nav .btn.primary{
+  min-height:var(--target-primary);
+}
+@media print{
+  .chapter-heading{font-size:26pt}
+  .btn.primary{min-height:0}
+}

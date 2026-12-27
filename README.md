@@ -6555,3 +6555,27 @@ via OpenBible.info are CC BY 4.0. Full list in
     BSB untouched.
     Download All unchanged, 217 files, about
     92 MB. Cache v364.
+
+225dy. Size & scale v365
+    (Dec 26, 2026; Joshua 8:12 PM).
+    Points:
+    - Four type levels only,
+      clear jumps: primary
+      about 28px at the default
+      reading size (chapter
+      title, tapped word,
+      mission statement),
+      subhead about 21px,
+      secondary 17px reading
+      text, tertiary about
+      14px notes and labels.
+    - Primary actions visibly
+      larger targets: 60px
+      primary, 52px secondary,
+      48px tertiary floor;
+      Easy reading larger.
+    - Guide Pills and Points
+      names the scale.
+    BSB untouched.
+    Download All unchanged, 217 files, about
+    92 MB. Cache v365.
