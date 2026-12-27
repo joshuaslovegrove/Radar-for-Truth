@@ -9042,6 +9042,79 @@ via OpenBible.info are CC BY 4.0. Full list in
     Download All unchanged, 217 files, about
     92 MB. Cache v416.
 
+225fy. Snapshot content integrity v417
+    - parseImportSnapshotRow
+      accepted any radar.*
+      keys with string
+      values, so a
+      valid-looking but
+      incomplete or altered
+      pre-import snapshot
+      could pass identity
+      and shape checks and
+      be restored over
+      partial import data
+      (Copilot audit).
+    - The exact snapshot
+      contents are now
+      bound by a SHA-256
+      digest over a
+      canonical manifest
+      naming the window and
+      every sorted key and
+      value. The digest is
+      written to the import
+      window before the
+      snapshot is persisted
+      and is carried by the
+      snapshot payload and
+      stored row. Recovery
+      recomputes it before
+      restoring. A missing
+      key, extra key,
+      changed value, or
+      digest mismatch is
+      damaged: preserved
+      untouched, never
+      restored, never
+      deleted, recovery and
+      Export fail closed.
+    - Honest limits: a
+      pre-v417 persisted
+      snapshot has no
+      window-bound digest
+      and now fails closed
+      until dealt with. A
+      tab older than v417
+      still accepts altered
+      contents, so reload
+      older tabs. Clearing
+      site data can erase
+      recovery; exported
+      .json remains the only
+      guaranteed copy.
+    - Test cases: missing
+      key, changed value,
+      extra key, and
+      payload, row, window,
+      and missing-window
+      digest mismatches
+      beside partial data
+      — recovery unchecked,
+      partial data stands,
+      row and window
+      preserved, Export
+      unchecked — plus a
+      producer control
+      proving the ended
+      window carries the
+      exact digest, in
+      scripts/test-recovery-conflict.mjs
+      (699 cases).
+    BSB untouched.
+    Download All unchanged, 217 files, about
+    92 MB. Cache v417.
+
 ## Design hierarchy (for builders)
 
 Moved out of the reader Guide in v377; readers

@@ -1,3 +1,4 @@
+/* Snapshot content integrity v417 (Copilot, Joshua Dec 27 2026 12:58 AM): parseImportSnapshotRow accepted any radar.* keys with string values, so a valid-looking but incomplete or altered pre-import snapshot could pass identity and shape checks and be restored over partial import data. The exact snapshot contents are now bound by a SHA-256 digest over a canonical manifest naming the window and every sorted key and value. The digest is written to the import window before the snapshot is persisted and is carried by the snapshot payload and stored row; recovery recomputes it and any missing key, extra key, changed value, or digest mismatch is damaged, preserved untouched, never restored, never deleted, with recovery and Export failing closed. Honest limits: a pre-v417 persisted snapshot has no window-bound digest and now fails closed until dealt with; a tab older than v417 still accepts altered contents, so reload older tabs; clearing site data can erase recovery; exported .json remains the only guaranteed copy. BSB untouched. Cache v417. */
 /* Snapshot identity v416 (Copilot, Joshua Dec 27 2026 12:54 AM): persistImportSnapshot stored the window tab and startedAt, but parseImportSnapshotRow checked only the snapshot key and windowId, so a snapshot with a matching ID but mismatched tab or start time was accepted and could be restored. Each pre-import snapshot is now bound to its window full identity: payload tab and startedAt plus the stored row importSnapshot, windowId, at, and stamp must all name this exact window, or the row is damaged, preserved untouched, never restored, never deleted, and recovery and Export fail closed. Persist read-back proves the same binding before an import writes. Honest limits: a tab older than v416 still accepts a mismatched snapshot, so reload older tabs; clearing site data can erase recovery; exported .json remains the only guaranteed copy. BSB untouched. Cache v416. */
 /* Marker timestamps v414 (Copilot, Joshua Dec 27 2026 12:44 AM): validImportWindowRecord checked lifecycle timestamps were finite but not plausible, so completedAt 0 could read as proof an import finished and skip snapshot recovery over partially replaced data. Completion, recovery, and cleanup markers must now be positive, stand at or after startedAt, and at or before endedAt when an end stands, with cleanup never before completion; heartbeat and end likewise cannot precede start. Equality is allowed because recovery and cleanup write their marker in the same millisecond as endedAt. Implausible times are malformed and fail closed through the v412 road, raw record preserved. Honest limits: a tab older than v414 still accepts such a record, so reload older tabs; clearing site data can erase recovery; exported .json remains the only guaranteed copy. BSB untouched. Cache v414. */
 /* Malformed import window v412 (Copilot, Joshua Dec 27 2026 12:33 AM): readImportWindows silently skipped a window record it could not parse or validate, so if that record belonged to an active or interrupted import, recovery and Export could proceed without seeing the window and treat partially replaced data as complete. A malformed import-window record is now preserved raw and untouched, and blocks recovery, Export on both snapshot roads, and a later import, with a plain diagnostic naming the damaged import record; ordinary saves defer as they do inside a running import, and the raw recovery copy and the paused-recovery copy both carry the record exactly as found. Valid recovery rows do not restore while it stands, because a snapshot restore after them could erase words they held. Honest limits: a malformed window can keep recovery and Export paused until the record is dealt with; a tab older than v412 still skips such a record, so reload older tabs; clearing site data can erase recovery; exported .json remains the only guaranteed copy. BSB untouched. Cache v412. */
@@ -3539,7 +3540,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 416;
+const RADAR_BUILD = 417;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -4802,7 +4803,12 @@ function validImportWindowRecord(w, keyTab) {
       (w.snapshotProtocol === undefined ||
         w.snapshotProtocol === 1) &&
       (w.snapshotPersisted === undefined ||
-        typeof w.snapshotPersisted === "boolean"))) {
+        typeof w.snapshotPersisted === "boolean") &&
+      (w.snapshotDigest === undefined ||
+        w.snapshotDigest === null ||
+        (typeof w.snapshotDigest === "string" &&
+          /^sha256:[0-9a-f]{64}$/.test(
+            w.snapshotDigest))))) {
     return false;
   }
   /* Impossible lifecycle state v413 (Copilot):
@@ -4893,19 +4899,33 @@ function validImportWindowRecord(w, keyTab) {
     return false;
   }
   if (w.phase === "claiming" &&
-      (w.snapshotPersisted === true || completed ||
+      (w.snapshotPersisted === true ||
+        w.snapshotDigest || completed ||
         recovered || cleaned)) {
     return false;
   }
   if (w.phase === undefined &&
       (w.snapshotProtocol !== undefined ||
         w.snapshotPersisted !== undefined ||
-        completed || recovered || cleaned)) {
+        w.snapshotDigest || completed ||
+        recovered || cleaned)) {
     return false;
   }
   if ((w.snapshotPersisted !== undefined ||
-        completed || recovered || cleaned) &&
+        w.snapshotDigest || completed ||
+        recovered || cleaned) &&
       w.snapshotProtocol !== 1) {
+    return false;
+  }
+  /* Snapshot content integrity v417 (Copilot):
+     snapshotPersisted is a claim that exact
+     pre-import contents were kept. Without the
+     window-bound digest there is no manifest
+     to prove a later row is those contents,
+     complete and unaltered, so the record is
+     contradictory and fails closed raw. */
+  if (w.snapshotPersisted === true &&
+      !w.snapshotDigest) {
     return false;
   }
   return true;
@@ -5405,15 +5425,124 @@ function captureImportSnapshotData() {
   }
   return data;
 }
-function persistImportSnapshot(windowId, tab,
+function sha256Utf16Hex(text) {
+  /* Synchronous SHA-256 over the exact UTF-16
+     code units of the canonical manifest.
+     Recovery validation is synchronous, and
+     hashing code units keeps every JavaScript
+     string distinct, including lone surrogates
+     that a UTF-8 encoder would replace. */
+  const K = [
+    0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,
+    0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+    0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,
+    0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+    0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,
+    0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+    0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,
+    0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+    0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,
+    0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+    0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,
+    0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+    0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,
+    0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+    0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,
+    0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+  const bytes = [];
+  for (let i = 0; i < text.length; i++) {
+    const code = text.charCodeAt(i);
+    bytes.push(code >>> 8, code & 255);
+  }
+  const bitLength = bytes.length * 8;
+  bytes.push(128);
+  while (bytes.length % 64 !== 56) bytes.push(0);
+  const high = Math.floor(bitLength / 4294967296);
+  const low = bitLength >>> 0;
+  for (let shift = 24; shift >= 0; shift -= 8) {
+    bytes.push((high >>> shift) & 255);
+  }
+  for (let shift = 24; shift >= 0; shift -= 8) {
+    bytes.push((low >>> shift) & 255);
+  }
+  let h = [0x6a09e667,0xbb67ae85,0x3c6ef372,
+    0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,
+    0x5be0cd19];
+  const rotr = (x, n) =>
+    (x >>> n) | (x << (32 - n));
+  for (let block = 0; block < bytes.length;
+      block += 64) {
+    const w = new Array(64);
+    for (let i = 0; i < 16; i++) {
+      const at = block + i * 4;
+      w[i] = (bytes[at] << 24) |
+        (bytes[at + 1] << 16) |
+        (bytes[at + 2] << 8) | bytes[at + 3];
+    }
+    for (let i = 16; i < 64; i++) {
+      const s0 = rotr(w[i - 15], 7) ^
+        rotr(w[i - 15], 18) ^ (w[i - 15] >>> 3);
+      const s1 = rotr(w[i - 2], 17) ^
+        rotr(w[i - 2], 19) ^ (w[i - 2] >>> 10);
+      w[i] = (w[i - 16] + s0 + w[i - 7] + s1) | 0;
+    }
+    let [a,b,c,d,e,f,g,hh] = h;
+    for (let i = 0; i < 64; i++) {
+      const s1 = rotr(e, 6) ^ rotr(e, 11) ^
+        rotr(e, 25);
+      const ch = (e & f) ^ (~e & g);
+      const temp1 = (hh + s1 + ch + K[i] +
+        w[i]) | 0;
+      const s0 = rotr(a, 2) ^ rotr(a, 13) ^
+        rotr(a, 22);
+      const maj = (a & b) ^ (a & c) ^ (b & c);
+      const temp2 = (s0 + maj) | 0;
+      hh = g; g = f; f = e;
+      e = (d + temp1) | 0;
+      d = c; c = b; b = a;
+      a = (temp1 + temp2) | 0;
+    }
+    h = [(h[0] + a) | 0, (h[1] + b) | 0,
+      (h[2] + c) | 0, (h[3] + d) | 0,
+      (h[4] + e) | 0, (h[5] + f) | 0,
+      (h[6] + g) | 0, (h[7] + hh) | 0];
+  }
+  return h.map(x =>
+    (x >>> 0).toString(16).padStart(8, "0"))
+    .join("");
+}
+function importSnapshotDigest(windowId, tab,
     startedAt, data) {
+  /* Snapshot content integrity v417 (Copilot):
+     canonical manifest of the exact contents,
+     sorted by key so storage enumeration order
+     cannot change the digest. A missing key,
+     extra key, or changed value changes it. */
+  const entries = Object.keys(data).sort()
+    .map(k => [k, data[k]]);
+  return "sha256:" + sha256Utf16Hex(
+    "radar-for-truth-import-snapshot-content-v1\n" +
+    JSON.stringify([windowId, tab, startedAt,
+      entries]));
+}
+function persistImportSnapshot(windowId, tab,
+    startedAt, data, snapshotDigest) {
+  const digest = snapshotDigest ||
+    importSnapshotDigest(windowId, tab,
+      startedAt, data);
+  if (digest !== importSnapshotDigest(windowId,
+      tab, startedAt, data)) {
+    return Promise.resolve(false);
+  }
   const key = importSnapshotKey(windowId);
   const value = JSON.stringify({
     kind: "radar-for-truth-import-snapshot",
-    version: 1, windowId, tab, startedAt, data });
+    version: 2, windowId, tab, startedAt,
+    snapshotDigest: digest, data });
   const row = { key, value,
     stamp: [startedAt, 0, tab], at: startedAt,
-    importSnapshot: true, windowId };
+    importSnapshot: true, windowId,
+    snapshotDigest: digest };
   return recoveryTx("readwrite", store =>
     store.put(row)).then(ok => {
       if (ok === false) return false;
@@ -5421,7 +5550,8 @@ function persistImportSnapshot(windowId, tab,
         store.get(key)).then(stored =>
           !!(stored && stored.value === value &&
             parseImportSnapshotRow(stored,
-              { id: windowId, tab, startedAt })));
+              { id: windowId, tab, startedAt,
+                snapshotDigest: digest })));
     }).catch(() => false);
 }
 function deleteImportSnapshot(windowId) {
@@ -5459,15 +5589,20 @@ function parseImportSnapshotRow(row, window) {
         row.stamp[0] !== window.startedAt ||
         row.stamp[1] !== 0 ||
         row.stamp[2] !== window.tab ||
+        !window.snapshotDigest ||
+        row.snapshotDigest !==
+          window.snapshotDigest ||
         typeof row.value !== "string") return null;
     const parsed = JSON.parse(row.value);
     if (!parsed ||
         parsed.kind !==
           "radar-for-truth-import-snapshot" ||
-        parsed.version !== 1 ||
+        parsed.version !== 2 ||
         parsed.windowId !== window.id ||
         parsed.tab !== window.tab ||
         parsed.startedAt !== window.startedAt ||
+        parsed.snapshotDigest !==
+          window.snapshotDigest ||
         !parsed.data ||
         typeof parsed.data !== "object" ||
         Array.isArray(parsed.data)) return null;
@@ -5475,6 +5610,18 @@ function parseImportSnapshotRow(row, window) {
     if (!keys.every(k =>
         k.indexOf("radar.") === 0 &&
         typeof parsed.data[k] === "string")) {
+      return null;
+    }
+    /* Snapshot content integrity v417 (Copilot):
+       identity and shape are not content proof.
+       Recompute the digest over the exact data
+       and compare it with the digest bound to
+       the window before the snapshot persisted.
+       An incomplete or altered payload is
+       damaged, preserved, and never restored. */
+    if (importSnapshotDigest(window.id,
+        window.tab, window.startedAt,
+        parsed.data) !== window.snapshotDigest) {
       return null;
     }
     return parsed;
@@ -7073,6 +7220,7 @@ function serializeBackupImport(runImport) {
      reload it before importing there. */
   let windowPhase = "claiming";
   let snapshotPersisted = false;
+  let snapshotDigest = null;
   let importCompletedAt = null;
   let keepWindowForRecovery = false;
   let importIncomplete = false;
@@ -7102,6 +7250,7 @@ function serializeBackupImport(runImport) {
         phase: nextPhase,
         snapshotProtocol: 1,
         snapshotPersisted,
+        snapshotDigest,
         completedAt: importCompletedAt,
         build: typeof RADAR_BUILD !== "undefined"
           ? RADAR_BUILD : 408,
@@ -7120,6 +7269,8 @@ function serializeBackupImport(runImport) {
         stored.snapshotProtocol === 1 &&
         !!stored.snapshotPersisted ===
           snapshotPersisted &&
+        (stored.snapshotDigest || null) ===
+          snapshotDigest &&
         (importCompletedAt
           ? stored.completedAt === importCompletedAt
           : !stored.completedAt) &&
@@ -7417,8 +7568,27 @@ function serializeBackupImport(runImport) {
         throw damaged;
       }
       snapshotData = captureImportSnapshotData();
+      /* Snapshot content integrity v417: bind
+         the exact contents to the window and
+         prove that record stands before the
+         snapshot row is persisted. A crash after
+         this write but before persistence has a
+         missing row with snapshotPersisted false
+         and no import writes; a crash after
+         persistence carries the digest recovery
+         needs to verify the row whole. */
+      snapshotDigest = importSnapshotDigest(
+        windowId, writeTabId, windowStartedAt,
+        snapshotData);
+      if (!writeWindow(null, "running")) {
+        const refused = new Error(
+          "import window record refused");
+        refused.importWindowRefused = true;
+        throw refused;
+      }
       if (!await persistImportSnapshot(windowId,
-          writeTabId, windowStartedAt, snapshotData)) {
+          writeTabId, windowStartedAt, snapshotData,
+          snapshotDigest)) {
         await deleteImportSnapshot(windowId);
         const refused = new Error(
           "import snapshot refused");
@@ -35786,7 +35956,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v416";
+const OFFLINE_CACHE = "radar-reference-completion-v417";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

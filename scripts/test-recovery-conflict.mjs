@@ -41,6 +41,7 @@
      node scripts/test-recovery-conflict.mjs
    Exits 1 on any failure. */
 import { readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -79,6 +80,22 @@ function expect(label, got, want) {
   console.log((ok ? "PASS" : "FAIL") + " " + label +
     (ok ? "" : " — got " + JSON.stringify(got) +
       ", want " + JSON.stringify(want)));
+}
+
+/* Independent digest oracle for seeded v417
+   snapshots: SHA-256 over the canonical
+   manifest encoded as UTF-16BE code units. */
+function snapshotDigestFor(id, tab, startedAt,
+    data) {
+  const entries = Object.keys(data).sort()
+    .map(k => [k, data[k]]);
+  const manifest =
+    "radar-for-truth-import-snapshot-content-v1\n" +
+    JSON.stringify([id, tab, startedAt, entries]);
+  const bytes = Buffer.from(manifest, "utf16le");
+  bytes.swap16();
+  return "sha256:" + createHash("sha256")
+    .update(bytes).digest("hex");
 }
 
 /* Shared device state. */
@@ -1634,6 +1651,8 @@ expect("newer presence save stands",
     extract("recoveryDelete") + "\n" +
     extract("importSnapshotKey") + "\n" +
     extract("captureImportSnapshotData") + "\n" +
+    extract("sha256Utf16Hex") + "\n" +
+    extract("importSnapshotDigest") + "\n" +
     extract("persistImportSnapshot") + "\n" +
     extract("deleteImportSnapshot") + "\n" +
     extract("parseImportSnapshotRow") + "\n" +
@@ -2235,6 +2254,15 @@ expect("newer presence save stands",
           row.windowId === win.id) {
         const v = JSON.parse(row.value);
         v.startedAt = old;
+        /* Snapshot content integrity v417: the
+           digest binds startedAt too, so a
+           genuinely old import carries the old
+           digest in window, payload, and row. */
+        const digest = snapshotDigestFor(win.id,
+          win.tab, old, v.data);
+        win.snapshotDigest = digest;
+        v.snapshotDigest = digest;
+        row.snapshotDigest = digest;
         row.value = JSON.stringify(v);
         row.at = old;
         row.stamp = [old, 0, win.tab];
@@ -2638,6 +2666,15 @@ expect("newer presence save stands",
           row.windowId === win.id) {
         const v = JSON.parse(row.value);
         v.startedAt = old;
+        /* Snapshot content integrity v417: the
+           digest binds startedAt too, so a
+           genuinely old import carries the old
+           digest in window, payload, and row. */
+        const digest = snapshotDigestFor(win.id,
+          win.tab, old, v.data);
+        win.snapshotDigest = digest;
+        v.snapshotDigest = digest;
+        row.snapshotDigest = digest;
         row.value = JSON.stringify(v);
         row.at = old;
         row.stamp = [old, 0, win.tab];
@@ -2679,21 +2716,26 @@ expect("newer presence save stands",
   const seedCrashedImport = (shared, ageMs) => {
     const at = Date.now() - ageMs;
     const id = "tabC:1:crash";
+    const data = { [KEY]: "old words",
+      "radar.seeds": "old seeds" };
+    const digest = snapshotDigestFor(id, "tabC",
+      at, data);
     shared.ls["radar-import-window:tabC"] =
       JSON.stringify({ id, tab: "tabC",
         startedAt: at, heartbeatAt: at,
         phase: "running", snapshotProtocol: 1,
-        snapshotPersisted: true, endedAt: null });
+        snapshotPersisted: true,
+        snapshotDigest: digest, endedAt: null });
     shared.rows["__radar_import_snapshot__:" + id] = {
       key: "__radar_import_snapshot__:" + id,
       value: JSON.stringify({
         kind: "radar-for-truth-import-snapshot",
-        version: 1, windowId: id, tab: "tabC",
-        startedAt: at,
-        data: { [KEY]: "old words",
-          "radar.seeds": "old seeds" } }),
+        version: 2, windowId: id, tab: "tabC",
+        startedAt: at, snapshotDigest: digest,
+        data }),
       stamp: [at, 0, "tabC"], at,
-      importSnapshot: true, windowId: id };
+      importSnapshot: true, windowId: id,
+      snapshotDigest: digest };
     shared.ls[KEY] = "half imported";
     shared.ls["radar.seeds"] = "half seeds";
     return id;
@@ -4050,10 +4092,12 @@ expect("newer presence save stands",
      snapshot persisted. */
   for (const [label, extra] of [
     ["completed", { completedAt: Date.now(),
-      snapshotPersisted: true }],
+      snapshotPersisted: true,
+      snapshotDigest: "sha256:" + "0".repeat(64) }],
     ["recovered", { recoveredAt: Date.now(),
       recoveredBy: "tabA",
-      snapshotPersisted: true }],
+      snapshotPersisted: true,
+      snapshotDigest: "sha256:" + "0".repeat(64) }],
     ["pre-snapshot", { snapshotPersisted: false }],
   ]) {
     const shared = freshShared();
@@ -4279,6 +4323,7 @@ expect("newer presence save stands",
         startedAt: at, heartbeatAt: at,
         phase: "running", snapshotProtocol: 1,
         snapshotPersisted: true,
+        snapshotDigest: "sha256:" + "0".repeat(64),
         completedAt: at + 5000,
         endedAt: at + 9000 }, extra(at)));
     const locks = makeLockManager();
@@ -4562,11 +4607,16 @@ expect("newer presence save stands",
       const shared = freshShared();
       const at = Date.now() - 60000;
       const id = "tabC:1:identity";
+      const data = { [KEY]: "old words",
+        "radar.seeds": "old seeds" };
+      const digest = snapshotDigestFor(id, "tabC",
+        at, data);
       const rawWindow = JSON.stringify({
         id, tab: "tabC", startedAt: at,
         heartbeatAt: at, phase: "running",
         snapshotProtocol: 1,
-        snapshotPersisted: true, endedAt: null });
+        snapshotPersisted: true,
+        snapshotDigest: digest, endedAt: null });
       shared.ls["radar-import-window:tabC"] =
         rawWindow;
       const row = {
@@ -4574,12 +4624,12 @@ expect("newer presence save stands",
         value: JSON.stringify({
           kind:
             "radar-for-truth-import-snapshot",
-          version: 1, windowId: id,
+          version: 2, windowId: id,
           tab: "tabC", startedAt: at,
-          data: { [KEY]: "old words",
-            "radar.seeds": "old seeds" } }),
+          snapshotDigest: digest, data }),
         stamp: [at, 0, "tabC"], at,
-        importSnapshot: true, windowId: id };
+        importSnapshot: true, windowId: id,
+        snapshotDigest: digest };
       mutate(row, at, id);
       shared.rows[row.key] = row;
       const rawRow = JSON.stringify(row);
@@ -4620,23 +4670,28 @@ expect("newer presence save stands",
     const shared = freshShared();
     const at = Date.now() - 60000;
     const id = "tabC:1:identity-ok";
+    const digest = snapshotDigestFor(id, "tabC",
+      at, { [KEY]: "old words",
+        "radar.seeds": "old seeds" });
     shared.ls["radar-import-window:tabC"] =
       JSON.stringify({ id, tab: "tabC",
         startedAt: at, heartbeatAt: at,
         phase: "running", snapshotProtocol: 1,
         snapshotPersisted: true,
+        snapshotDigest: digest,
         endedAt: null });
     shared.rows["__radar_import_snapshot__:" +
       id] = {
       key: "__radar_import_snapshot__:" + id,
       value: JSON.stringify({
         kind: "radar-for-truth-import-snapshot",
-        version: 1, windowId: id, tab: "tabC",
-        startedAt: at,
+        version: 2, windowId: id, tab: "tabC",
+        startedAt: at, snapshotDigest: digest,
         data: { [KEY]: "old words",
           "radar.seeds": "old seeds" } }),
       stamp: [at, 0, "tabC"], at,
-      importSnapshot: true, windowId: id };
+      importSnapshot: true, windowId: id,
+      snapshotDigest: digest };
     shared.ls[KEY] = "half imported";
     shared.ls["radar.seeds"] = "half seeds";
     const locks = makeLockManager();
@@ -4650,6 +4705,109 @@ expect("newer presence save stands",
     expect("snapshot identity matching row cleared",
       "__radar_import_snapshot__:" + id in
         shared.rows, false);
+  }
+
+
+  /* Snapshot content integrity v417: identity
+     and shape are not content proof. A missing
+     key, changed value, extra key, or digest
+     carried differently by window, payload,
+     and row fails closed beside partial data:
+     recovery unchecked, current data stands,
+     snapshot and window preserved undeleted,
+     Export unchecked. */
+  {
+    const alterations = [
+      ["missing key", (row, win) => {
+        const v = JSON.parse(row.value);
+        delete v.data["radar.seeds"];
+        row.value = JSON.stringify(v); }],
+      ["changed value", (row, win) => {
+        const v = JSON.parse(row.value);
+        v.data[KEY] = "altered old words";
+        row.value = JSON.stringify(v); }],
+      ["extra key", (row, win) => {
+        const v = JSON.parse(row.value);
+        v.data["radar.extra"] = "extra words";
+        row.value = JSON.stringify(v); }],
+      ["payload digest", (row, win) => {
+        const v = JSON.parse(row.value);
+        v.snapshotDigest =
+          "sha256:" + "0".repeat(64);
+        row.value = JSON.stringify(v); }],
+      ["row digest", (row, win) => {
+        row.snapshotDigest =
+          "sha256:" + "0".repeat(64); }],
+      ["window digest", (row, win) => {
+        win.snapshotDigest =
+          "sha256:" + "0".repeat(64); }],
+      ["window digest missing", (row, win) => {
+        delete win.snapshotDigest; }]
+    ];
+    for (const [name, mutate] of alterations) {
+      const shared = freshShared();
+      const id = seedCrashedImport(shared, 31000);
+      const row = shared.rows[
+        "__radar_import_snapshot__:" + id];
+      const win = JSON.parse(
+        shared.ls["radar-import-window:tabC"]);
+      mutate(row, win);
+      shared.ls["radar-import-window:tabC"] =
+        JSON.stringify(win);
+      const rawRow = JSON.stringify(row);
+      const rawWindow =
+        shared.ls["radar-import-window:tabC"];
+      const locks = makeLockManager();
+      const tabA = makeTabEnv("tabA", shared,
+        { locks }, 0);
+      expect("snapshot content " + name +
+        " recovery unchecked",
+        await tabA.awaitRecoveryReconciliation(
+          2000), false);
+      expect("snapshot content " + name +
+        " partial data preserved",
+        bothKeys(shared)(),
+        "half imported|half seeds");
+      expect("snapshot content " + name +
+        " row preserved undeleted",
+        JSON.stringify(shared.rows[row.key]),
+        rawRow);
+      expect("snapshot content " + name +
+        " window still blocking",
+        shared.ls["radar-import-window:tabC"],
+        rawWindow);
+      const snap =
+        await tabA.recoverySnapshotForExport(
+          bothKeys(shared), 2000);
+      expect("snapshot content " + name +
+        " export unchecked", snap.checked,
+        false);
+      expect("snapshot content " + name +
+        " row preserved after export",
+        JSON.stringify(shared.rows[row.key]),
+        rawRow);
+    }
+    /* Producer control: a real import binds the
+       digest to its ended window, and the exact
+       snapshot restores in the crash cases
+       above. */
+    const shared = freshShared();
+    const locks = makeLockManager();
+    const tabA = makeTabEnv("tabA", shared,
+      { locks }, 0);
+    await tabA.serializeBackupImport(async () => {
+      shared.ls[KEY] = "imported words";
+    });
+    const win = JSON.parse(
+      shared.ls["radar-import-window:tabA"]);
+    expect("snapshot content producer digest bound",
+      /^sha256:[0-9a-f]{64}$/.test(
+        win.snapshotDigest || ""), true);
+    expect("snapshot content producer digest exact",
+      win.snapshotDigest,
+      snapshotDigestFor(win.id, win.tab,
+        win.startedAt,
+        { [KEY]: "old words" }));
   }
 
   /* Control: no import running, save lands now. */
