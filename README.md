@@ -224,7 +224,7 @@ with it will anchor them. Especially in this modern world.
   verse lists, dictionary, Treasury, Reference-mode, and Kid-story
   shards are kept once opened. A book never opened
   needs a connection the first time. The Settings menu
-  carries two tier buttons: Core Bible & Guided (about 11 MB) and Full Reference Library — Download All: all 415
+  carries two tier buttons: Core Bible & Guided (about 11 MB) and Full Reference Library — Download All: all 416
   files (66 books and every layer, about 107 MB — most
   of it Reference-mode word-study files, best on
   Wi-Fi) kept in one tap, with plain progress and a re-check that counts what
@@ -10213,6 +10213,39 @@ via OpenBible.info are CC BY 4.0. Full list in
     selection named plainly — chosen by
     people, not Scripture itself. Nothing
     removed. Cache v456.
+
+225hm. Ebooks v457 (Joshua Dec 27 2026,
+    6:39 PM: "In Study tab I want to add a
+    ebook section. With The Pilgrim Progress
+    as first book. With only key words and
+    scripture references tappable."). Ebooks
+    is a Study seed, stories that teach
+    beside Scripture, never Scripture
+    itself. First book: The Pilgrim's
+    Progress, Part One complete, John
+    Bunyan (1678), public-domain text from
+    Project Gutenberg eBook #131
+    (transcription by SeeWei Toh and Alan
+    R. Light; source SHA-256 pinned in the
+    shard), lazy-loaded from Study only,
+    paged by Bunyan's section numbers with
+    the place kept on device. Only curated
+    key words (dotted underline, plain
+    meaning popup with a Concordance road)
+    and Bunyan's own bracketed Scripture
+    references (chips into the exact BSB
+    reader, return road kept) tap; every
+    other word is plain reading text.
+    Bunyan's abbreviated references (Isa.,
+    Hab., Heb.) exposed a REF_CHIP_RE grouping
+    bug — the optional period bound only to
+    the last abbreviation — fixed, which also
+    repairs abbreviated references in Journal
+    chips. Guided teaches allegory vs Scripture,
+    Expand walks plainly, Reference names
+    the source road; Kid rests it.
+    Download All 416 files, about 107 MB.
+    Cache v457.
 
 ## Design hierarchy (for builders)
 

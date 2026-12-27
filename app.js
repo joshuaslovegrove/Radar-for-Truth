@@ -3951,7 +3951,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 456;
+const RADAR_BUILD = 457;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -12052,6 +12052,7 @@ const STUDY_SEED_TITLES = {
   doctrine: "Doctrine — choose where to start",
   "topics-foundations": "Topical Index — choose a subject",
   concordance: "Concordance — follow a word",
+  ebooks: "Ebooks — stories that teach",
   plans: "Plans — choose a pace"
 };
 let studyOpenSeed = null;
@@ -12060,13 +12061,15 @@ let studyPopupChoosing = false;
 let studyPopupScrollY = 0;
 let studyPopupPrevOverflow = null;
 function paintStudySeeds() {
-  const concPill = document.querySelector(
-    '[data-study-seed="concordance"]');
-  if (concPill) concPill.classList.toggle("hidden",
-    diveMode === "kid");
-  if (diveMode === "kid" && studyOpenSeed === "concordance") {
-    studyOpenSeed = null;
-  }
+  ["concordance", "ebooks"].forEach(seedName => {
+    const pill = document.querySelector(
+      '[data-study-seed="' + seedName + '"]');
+    if (pill) pill.classList.toggle("hidden",
+      diveMode === "kid");
+    if (diveMode === "kid" && studyOpenSeed === seedName) {
+      studyOpenSeed = null;
+    }
+  });
   document.querySelectorAll("[data-study-seed]")
     .forEach(pill => {
       const seed = pill.dataset.studySeed;
@@ -12079,7 +12082,7 @@ function paintStudySeeds() {
       pill.classList.toggle("open", popupOpen || sectionOpen);
     });
   ["trails", "doctrine", "topics-foundations", "plans",
-   "concordance"]
+   "concordance", "ebooks"]
     .forEach(seed => {
       const panel = $("studySeedPanel-" + seed);
       if (panel) panel.classList.toggle("hidden",
@@ -12533,6 +12536,270 @@ function openConcordance(word) {
   paintStudySeeds();
   focusStudyTarget($("studySeedPanel-concordance"));
 }
+/* Ebooks v457 (Joshua, Dec 27 2026, 6:39 PM: "In Study
+   tab I want to add a ebook section. With The Pilgrim
+   Progress as first book. With only key words and
+   scripture references tappable."). Public-domain books
+   beside Scripture, never Scripture itself: Bunyan's
+   allegory labeled a story that teaches. Only curated
+   key words (plain meaning + Concordance road) and
+   Bunyan's own bracketed Scripture references tap;
+   every other word is plain reading text. Guided
+   teaches, Expand walks plainly, Reference names the
+   source road. Kid rests it: finished BSB only. */
+const EBOOK_KEYWORDS = {
+  pilgrim: ["a traveler on the way to a holy place — here, every believer walking toward heaven", "pilgrim"],
+  burden: ["a heavy load carried on the back — here, the weight of sin and guilt", "burden"],
+  grace: ["God's undeserved kindness and help", "grace"],
+  faith: ["trust in God and what He has promised", "faith"],
+  mercy: ["kindness shown to someone who deserves judgment", "mercy"],
+  covenant: ["a solemn promise that binds two sides together", "covenant"],
+  prayer: ["talking with God — asking, thanking, confessing", "prayer"],
+  evangelist: ["one who brings good news — here, the guide who points Christian to the gate", "evangelist"],
+  christian: ["a follower of Christ — the pilgrim's own name in this story", "Christian"],
+  cross: ["where Jesus died; here, where Christian's burden falls off", "cross"],
+  gate: ["the narrow entrance to the way of life", "gate"],
+  destruction: ["ruin and loss — the City of Destruction is the world under judgment", "destruction"],
+  despair: ["losing all hope", "despair"],
+  hope: ["confident expectation of good to come", "hope"],
+  fear: ["dread that can warn, or can paralyze", "fear"],
+  death: ["the end of earthly life — here, a river to cross, not the end of the story", "death"],
+  life: ["true life, given by God and lasting beyond death", "life"],
+  glory: ["splendor and honor — the Celestial City shines with it", "glory"],
+  sin: ["rebellion against God; missing His mark", "sin"],
+  repentance: ["turning around — away from sin, toward God", "repentance"],
+  promise: ["God's pledged word, which He keeps", "promise"],
+  temptation: ["a pull toward doing wrong", "temptation"],
+  assurance: ["settled confidence that one belongs to God", "assurance"],
+  righteousness: ["being right with God, and living rightly", "righteousness"],
+  salvation: ["being rescued from sin and judgment", "salvation"],
+  heaven: ["God's dwelling and the pilgrim's home at journey's end", "heaven"],
+  hell: ["final judgment and separation from God", "hell"],
+  judgment: ["God's righteous verdict on every life", "judgment"],
+  scripture: ["the written Word of God — the book in Christian's hand", "Scripture"],
+  narrow: ["tight and demanding — the way is narrow, not broad", "narrow"],
+  mountain: ["a high place — here, Difficulty and the Delectable Mountains test and refresh", "mountain"],
+  valley: ["a low place — humiliation and the shadow of death are walked through, not camped in", "valley"],
+  river: ["the last crossing before the Celestial City", "river"],
+  city: ["a gathered people and place — Destruction behind, the Celestial City ahead", "city"],
+  king: ["the ruler — here, the King of the Celestial City", "king"],
+  shepherd: ["one who tends and guards the flock", "shepherd"],
+  lion: ["a fierce beast — danger that roars, chained beside the way", "lion"],
+  armour: ["protective gear for battle — Bunyan's spelling of armor", "armor"],
+  armor: ["protective gear for battle", "armor"],
+  sword: ["a blade for close fighting — here, the Word in the pilgrim's hand", "sword"],
+  shield: ["what turns aside blows and fiery darts", "shield"],
+  helmet: ["head protection — salvation guards the mind", "helmet"]
+};
+const EBOOK_PAGE_SECTIONS = 8;
+let ebookPage = Math.max(0, Math.min(60,
+  Number(store.get("ebookPilgrimPage", 0)) || 0));
+function ebookKeywordPopup(btn, word) {
+  const entry = EBOOK_KEYWORDS[word];
+  if (!entry) return;
+  const body = document.createElement("div");
+  const p = document.createElement("p");
+  p.textContent = "Key word — " + word + ": " + entry[0] + ".";
+  body.appendChild(p);
+  const note = document.createElement("p");
+  note.className = "note";
+  note.textContent = diveMode === "light"
+    ? "Teacher: a key word carries the story's weight. Follow it through the Bible itself to hear how Scripture uses it."
+    : "Radar's plain words, not Scripture. Follow the word in the Bible itself:";
+  body.appendChild(note);
+  const go = document.createElement("button");
+  go.type = "button"; go.className = "btn primary ebook-keyword-go";
+  go.textContent = "Follow “" + entry[1] + "” — Concordance";
+  go.addEventListener("click", () => {
+    closeSeedPopup(false);
+    openConcordance(entry[1]);
+  });
+  body.appendChild(go);
+  openSeedPopup(btn, body, "Key word — " + word, null);
+}
+function appendEbookPlain(parent, text) {
+  const words = Object.keys(EBOOK_KEYWORDS)
+    .sort((a, b) => b.length - a.length).join("|");
+  const re = new RegExp("\\b(" + words + ")\\b", "gi");
+  let last = 0, m;
+  while ((m = re.exec(text)) !== null) {
+    if (m.index > last)
+      parent.appendChild(document.createTextNode(
+        text.slice(last, m.index)));
+    const word = m[1].toLowerCase();
+    const btn = document.createElement("button");
+    btn.type = "button"; btn.className = "ebook-keyword";
+    btn.textContent = m[1];
+    btn.setAttribute("aria-label",
+      "Key word: " + word + " — plain meaning");
+    btn.addEventListener("click", () =>
+      ebookKeywordPopup(btn, word));
+    parent.appendChild(btn);
+    last = m.index + m[1].length;
+  }
+  if (last < text.length)
+    parent.appendChild(document.createTextNode(text.slice(last)));
+}
+function appendEbookText(parent, text, page) {
+  let last = 0, m;
+  REF_CHIP_RE.lastIndex = 0;
+  while ((m = REF_CHIP_RE.exec(text)) !== null) {
+    const idx = refBookIndex(m[1]);
+    const ch = Number(m[2]), v = Number(m[3]);
+    const endV = m[4] ? Number(m[4]) : v;
+    if (!refInRange(idx, ch, v, endV)) continue;
+    if (m.index > last)
+      appendEbookPlain(parent, text.slice(last, m.index));
+    const chip = document.createElement("button");
+    chip.type = "button"; chip.className = "ref-chip ebook-ref";
+    chip.textContent = m[0].replace(/\s+/g, " ");
+    chip.setAttribute("aria-label", "Read " +
+      BOOKMETA[idx].name + " " + ch + ":" + v +
+      " in the reader, from The Pilgrim's Progress");
+    chip.addEventListener("click", () =>
+      jumpToRef([idx, ch, v], { endV,
+        returnLabel: "The Pilgrim's Progress",
+        returnAction: () => openEbooks(page),
+        originKey: "ebook-pilgrim" }));
+    parent.appendChild(chip);
+    last = m.index + m[0].length;
+  }
+  if (last < text.length)
+    appendEbookPlain(parent, text.slice(last));
+}
+function renderEbooks(page) {
+  const panel = $("studySeedPanel-ebooks");
+  if (!panel) return;
+  if (typeof page === "number") ebookPage = page;
+  panel.innerHTML = "";
+  const wrap = document.createElement("div");
+  wrap.className = "ebooks card";
+  const head = document.createElement("h3");
+  head.textContent = "Ebooks — stories that teach";
+  wrap.appendChild(head);
+  const teach = document.createElement("p");
+  teach.className = "note ebooks-teach";
+  teach.textContent = diveMode === "light"
+    ? "Teacher: this is a story, not Scripture. Bunyan wrote it as a dream-allegory — every place and person stands for something in the Christian walk. Only key words and Bunyan's own Scripture references tap; the rest is plain reading. Tap a reference to check the story against the Bible itself."
+    : diveMode === "expand"
+    ? "An allegory — a story that teaches, not Scripture itself. Key words and Bunyan's Scripture references tap; everything else reads plain."
+    : "Allegory, not Scripture. Public-domain text, source named below. Key words and bracketed references are the only tappable text.";
+  wrap.appendChild(teach);
+  const out = document.createElement("div");
+  out.className = "ebook-out";
+  out.setAttribute("role", "status");
+  out.textContent = "Opening The Pilgrim's Progress…";
+  wrap.appendChild(out);
+  panel.appendChild(wrap);
+  loadShard("data/ebook-pilgrim.js").then(() => {
+    const book = window.RADAR_EBOOK_PILGRIM;
+    if (!book || !Array.isArray(book.sections) ||
+        book.sections.length < 400) throw new Error("bad ebook");
+    const pages = Math.ceil(
+      book.sections.length / EBOOK_PAGE_SECTIONS);
+    ebookPage = Math.max(0, Math.min(pages - 1, ebookPage));
+    store.set("ebookPilgrimPage", ebookPage);
+    out.innerHTML = "";
+    const title = document.createElement("h4");
+    title.className = "ebook-title";
+    title.textContent = book.title + " — " + book.author +
+      " (" + book.year + ")";
+    out.appendChild(title);
+    const sub = document.createElement("p");
+    sub.className = "note ebook-source";
+    sub.textContent = book.subtitle + ". " + book.source +
+      ". Part One complete; section numbers are that" +
+      " transcription's.";
+    out.appendChild(sub);
+    const start = ebookPage * EBOOK_PAGE_SECTIONS;
+    const slice = book.sections.slice(
+      start, start + EBOOK_PAGE_SECTIONS);
+    const where = document.createElement("p");
+    where.className = "ebook-where";
+    where.textContent = (ebookPage === 0
+      ? "The Author's Apology, then the dream begins. "
+      : "") + "Sections " + slice[0].n + "–" +
+      slice[slice.length - 1].n + " · page " +
+      (ebookPage + 1) + " of " + pages +
+      " · your place is kept on this device.";
+    out.appendChild(where);
+    const nav = () => {
+      const row = document.createElement("div");
+      row.className = "ebook-nav";
+      const prev = document.createElement("button");
+      prev.type = "button"; prev.className = "btn ebook-prev";
+      prev.textContent = "← Prev";
+      prev.disabled = ebookPage === 0;
+      prev.addEventListener("click", () =>
+        renderEbooks(ebookPage - 1));
+      const jump = document.createElement("select");
+      jump.className = "ebook-jump";
+      jump.setAttribute("aria-label", "Jump to a page");
+      for (let i = 0; i < pages; i++) {
+        const s = book.sections[i * EBOOK_PAGE_SECTIONS];
+        const opt = document.createElement("option");
+        opt.value = i;
+        opt.textContent = "Page " + (i + 1) +
+          " · §" + s.n;
+        if (i === ebookPage) opt.selected = true;
+        jump.appendChild(opt);
+      }
+      jump.addEventListener("change", () =>
+        renderEbooks(Number(jump.value)));
+      const next = document.createElement("button");
+      next.type = "button"; next.className = "btn ebook-next";
+      next.textContent = "Next →";
+      next.disabled = ebookPage >= pages - 1;
+      next.addEventListener("click", () =>
+        renderEbooks(ebookPage + 1));
+      row.append(prev, jump, next);
+      return row;
+    };
+    out.appendChild(nav());
+    slice.forEach(sec => {
+      const secEl = document.createElement("section");
+      secEl.className = "ebook-section";
+      const secHead = document.createElement("h5");
+      secHead.className = "ebook-section-head";
+      secHead.textContent = "§" + sec.n;
+      secEl.appendChild(secHead);
+      sec.paras.forEach(text => {
+        const p = document.createElement("p");
+        const letters = text.replace(/[^A-Za-z]/g, "");
+        const caps = text.replace(/[^A-Z]/g, "").length;
+        p.className = letters.length > 40 &&
+          caps / letters.length > 0.72
+          ? "ebook-sidenote" : "ebook-para";
+        appendEbookText(p, text, ebookPage);
+        secEl.appendChild(p);
+      });
+      out.appendChild(secEl);
+    });
+    out.appendChild(nav());
+    const end = document.createElement("p");
+    end.className = "note ebook-end";
+    end.textContent = ebookPage >= pages - 1
+      ? "End of Part One. Christian is home; the dreamer wakes. Part Two — Christiana's journey — can join this shelf when Joshua calls for it."
+      : "Key words carry a dotted underline. Scripture references stand as chips. Nothing else taps — just read.";
+    out.appendChild(end);
+  }).catch(() => {
+    out.textContent = "Could not open the ebook. Check the connection and try again — once opened, it stays available offline with Download All.";
+  });
+}
+function openEbooks(page) {
+  if (diveMode === "kid") return;
+  showView("study");
+  studyOpenSection = null;
+  studyOpenSeed = "ebooks";
+  STUDY_SECTIONS.forEach(id => {
+    const sec = $("study-section-" + id);
+    if (sec) sec.classList.add("hidden");
+  });
+  if (els.studySubHead) els.studySubHead.classList.add("hidden");
+  renderEbooks(typeof page === "number" ? page : ebookPage);
+  paintStudySeeds();
+  focusStudyTarget($("studySeedPanel-ebooks"));
+}
 function buildStudyPopupBody(seed) {
   const body = document.createElement("div");
   body.className = "study-seed-popup-body";
@@ -12748,6 +13015,24 @@ function buildStudyPopupBody(seed) {
       "Original trail, labeled",
       () => openConcordance("H2617"),
       concordanceWord === "H2617"));
+    return body;
+  }
+
+  if (seed === "ebooks") {
+    intro.textContent = kid
+      ? "A grown-up story shelf — it rests in Kid mode."
+      : "Stories that teach, beside Scripture — never Scripture itself.";
+    const shelf = studyPopupGroup(body, "On the shelf");
+    shelf.appendChild(studyPopupChoice(
+      "The Pilgrim's Progress — John Bunyan (1678)",
+      "Part One complete. Only key words and Scripture references tap.",
+      "Allegory · public domain · place kept",
+      () => openEbooks(ebookPage), studyOpenSeed === "ebooks"));
+    shelf.appendChild(studyPopupChoice(
+      "Start at the beginning",
+      "The Author's Apology, then the dream begins.",
+      "Section 1",
+      () => openEbooks(0), false));
     return body;
   }
 
@@ -16836,7 +17121,7 @@ const REF_CHIP_RE = (() => {
   const abbrAlt = [...new Set(abbrevs)].sort((a, b) => b.length - a.length)
     .map(esc).join("|");
   return new RegExp(
-    "\\b(" + nameAlt + "|" + abbrAlt + "\\.?)\\s+(\\d+):(\\d+)" +
+    "\\b((?:" + nameAlt + "|" + abbrAlt + ")\\.?)\\s+(\\d+):(\\d+)" +
     "(?:\\s*[-–]\\s*(\\d+))?", "g");
 })();
 /* Smart save v43: on Journal save, typed references become
@@ -37859,6 +38144,12 @@ function validateBackupData(data) {
        data.guidedTutorialStep > 5)) {
       return bad("settings");
     }
+  if ("ebookPilgrimPage" in data &&
+      (!Number.isInteger(data.ebookPilgrimPage) ||
+       data.ebookPilgrimPage < 0 ||
+       data.ebookPilgrimPage > 60)) {
+      return bad("settings");
+    }
   if ("compareTiersTipSeen" in data &&
       typeof data.compareTiersTipSeen !== "boolean") {
       return bad("settings");
@@ -39144,7 +39435,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v456";
+const OFFLINE_CACHE = "radar-reference-completion-v457";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
@@ -39193,6 +39484,8 @@ function offlineFileList() {
     "data/strongs-g2.js",
     /* Kid stories v71 */
     "data/kid-stories.js",
+    /* Ebooks v457 shelf, Study only */
+    "data/ebook-pilgrim.js",
     /* Verse-match shards v257 */
     "data/verse-match-ot.js", "data/verse-match-nt.js"
   ];

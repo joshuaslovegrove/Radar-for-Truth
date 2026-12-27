@@ -7652,3 +7652,25 @@ html[data-easy="on"] .ges-caution-pill .learn-more-pill{min-height:64px}
   padding:10px 14px;border-radius:16px;margin:8px 0 12px;
   border:2px solid var(--control-border);
   background:var(--surface);color:var(--text)}
+/* Ebooks v457 */
+.ebooks{padding:16px}
+.ebooks-teach{margin:6px 0 12px}
+.ebook-title{margin:14px 0 4px}
+.ebook-source{margin:0 0 8px}
+.ebook-where{font-weight:bold;margin:8px 0}
+.ebook-nav{display:flex;gap:8px;align-items:center;justify-content:space-between;margin:12px 0}
+.ebook-nav .btn{min-height:52px;flex:0 0 auto}
+.ebook-jump{min-height:52px;font:inherit;flex:1 1 auto;max-width:220px;
+  padding:10px;border-radius:16px;border:2px solid var(--control-border);
+  background:var(--surface);color:var(--text)}
+.ebook-section{margin:18px 0}
+.ebook-section-head{margin:0 0 6px;color:var(--muted)}
+.ebook-para{margin:0 0 14px;line-height:1.65}
+.ebook-sidenote{margin:0 0 14px;padding:10px 14px;font-size:.92em;
+  border-left:4px solid var(--control-border);color:var(--muted)}
+.ebook-keyword{font:inherit;color:inherit;background:none;border:none;
+  padding:2px 1px;cursor:pointer;text-decoration:underline dotted;
+  text-underline-offset:4px;min-height:32px}
+.ebook-keyword:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.ebook-ref{margin:0 2px}
+.ebook-keyword-go{display:block;margin:12px auto;min-height:52px}
