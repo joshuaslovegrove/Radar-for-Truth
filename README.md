@@ -7100,6 +7100,29 @@ via OpenBible.info are CC BY 4.0. Full list in
     Download All unchanged, 217 files, about
     92 MB. Cache v381.
 
+225ep. Guide below answers v382
+    - Word Walks, Adventure
+      Bible Trail, and Open
+      Settings move below
+      Find an answer; mission,
+      principles, and help
+      lead the Guide.
+    - Static shell carries
+      Matthew 6 and exact BSB
+      6:33 before boot, so
+      crawlers meet Scripture
+      before Guide.
+    - Short claims checked:
+      meta, manifest, README
+      already qualify tap-any-
+      word and offline tiers;
+      repo description stands
+      in GitHub Settings,
+      outside the repo.
+    BSB untouched.
+    Download All unchanged, 217 files, about
+    92 MB. Cache v382.
+
 ## Design hierarchy (for builders)
 
 Moved out of the reader Guide in v377; readers

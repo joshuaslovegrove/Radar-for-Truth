@@ -173,7 +173,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         <button id="settingsListenSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Listen</strong><span id="settingsListenStatus">Normal speed</span></button>
         <button id="settingsBackupSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Backup</strong><span id="settingsBackupStatus">Never backed up</span></button>
         <button id="settingsOfflineSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Offline</strong><span id="settingsOfflineStatus">Offline: checking…</span></button>
-        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v381 · licenses</span></button>
+        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v382 · licenses</span></button>
         <button id="howtoBtn" class="settings-seed-pill settings-guide-seed" type="button"
           data-guide-context="settings" aria-haspopup="dialog"
           aria-expanded="false" aria-controls="seedPopup"
@@ -306,7 +306,7 @@ What happened, or what I wish for:</textarea>
       </div>
       <div id="settingsSourcesBody" class="settings-popup-body hidden">
         <p class="study-popup-intro">Where every word and source comes from.</p>
-        <p class="aa-version">Radar for Truth — v381</p>
+        <p class="aa-version">Radar for Truth — v382</p>
         <div class="study-popup-choices">
           <button id="bsbCountsChoice" class="study-popup-choice"
             type="button" aria-haspopup="dialog"
@@ -793,7 +793,7 @@ What happened, or what I wish for:</textarea>
     <p class="legend" id="marksLegend"><span id="marksLegendText">Tap any word — traced words show their root, untraced say so plainly.</span><button id="marksLegendDismiss" class="legend-dismiss" type="button" aria-label="Dismiss — do not show this line again on this device">✕</button></p>
 
     <div class="chapter-heading-row">
-      <h2 id="chapterHeading" class="chapter-heading"></h2>
+      <h2 id="chapterHeading" class="chapter-heading">Matthew 6</h2>
       <button id="chapterListenBtn" class="btn secondary-action chapter-listen-btn hidden" type="button"
         aria-label="Listen to this chapter read aloud" aria-pressed="false">▶ Listen</button>
     </div>
@@ -885,7 +885,7 @@ What happened, or what I wish for:</textarea>
       <span id="pageStatus" class="page-status" role="status"></span>
       <button id="nextPage" class="btn page-btn" type="button">Next page ▶</button>
     </div>
-    <div id="verses" class="verses" aria-live="off"></div>
+    <div id="verses" class="verses" aria-live="off"><p class="verse shell-verse"><span class="verse-num">33</span> But seek first the kingdom of God and His righteousness, and all these things will be added unto you.</p></div>
     <p id="printFooter" class="print-footer"></p>
 
     <div id="portionBar" class="portion-bar hidden"></div>
@@ -1443,6 +1443,33 @@ What happened, or what I wish for:</textarea>
            8:05 PM): mission + principles lead; walks,
            Trail, Settings, chips, and topics stand one
            level deeper so Guide orients, not competes. -->
+      <h3>Find an answer</h3>
+      <div class="guide-search">
+        <label for="guideFilter"><strong>Search the Guide</strong></label>
+        <div class="journal-filter-row">
+          <input id="guideFilter" type="search" autocomplete="off"
+            placeholder="Type a word — offline, backup, traced…"
+            aria-describedby="guideFilterStatus">
+          <button id="guideFilterClear" class="btn clear-btn hidden"
+            type="button" aria-label="Clear the Guide filter and show all questions">✕</button>
+        </div>
+        <p id="guideFilterStatus" class="note" role="status"></p>
+        <details class="guide-jump">
+          <summary>Jump to an answer</summary>
+        <div class="guide-chips" role="group" aria-label="Jump to a Guide answer">
+          <button class="btn guide-chip" type="button" data-guide-anchor="guide-mission">Our mission</button>
+          <button class="btn guide-chip" type="button" data-guide-anchor="guide-why-bsb">Why the BSB?</button>
+          <button class="btn guide-chip" type="button" data-guide-anchor="guide-untraced">Not yet traced</button>
+          <button class="btn guide-chip" type="button" data-guide-anchor="guide-kid">Kid mode</button>
+          <button class="btn guide-chip" type="button" data-guide-anchor="guide-backup">Backup</button>
+          <button class="btn guide-chip" type="button" data-guide-anchor="guide-offline">Offline</button>
+          <button class="btn guide-chip" type="button" data-guide-anchor="guide-install">Install app</button>
+          <button class="btn guide-chip" type="button" data-guide-anchor="guide-request">Make a request</button>
+        </div>
+        </details>
+      </div>
+      <div id="guideSearchResults" class="guide-search-results hidden" role="group" aria-label="Matching Guide answers"></div>
+      <!-- Guide Trail below answers v382 (Meta fresh audit, Joshua Dec 26 2026 9:27 PM): mission, principles, Find an answer lead; Word Walks, Trail, Settings stand below, so help comes before leaving Radar. -->
       <details class="guide-more">
         <summary>More — Word Walks · Trail · Settings</summary>
       <div class="help-settings-links" role="group"
@@ -1476,32 +1503,6 @@ What happened, or what I wish for:</textarea>
            nested answer level. Search stands above
            the seeds and answers as matching pills. -->
       </details>
-      <h3>Find an answer</h3>
-      <div class="guide-search">
-        <label for="guideFilter"><strong>Search the Guide</strong></label>
-        <div class="journal-filter-row">
-          <input id="guideFilter" type="search" autocomplete="off"
-            placeholder="Type a word — offline, backup, traced…"
-            aria-describedby="guideFilterStatus">
-          <button id="guideFilterClear" class="btn clear-btn hidden"
-            type="button" aria-label="Clear the Guide filter and show all questions">✕</button>
-        </div>
-        <p id="guideFilterStatus" class="note" role="status"></p>
-        <details class="guide-jump">
-          <summary>Jump to an answer</summary>
-        <div class="guide-chips" role="group" aria-label="Jump to a Guide answer">
-          <button class="btn guide-chip" type="button" data-guide-anchor="guide-mission">Our mission</button>
-          <button class="btn guide-chip" type="button" data-guide-anchor="guide-why-bsb">Why the BSB?</button>
-          <button class="btn guide-chip" type="button" data-guide-anchor="guide-untraced">Not yet traced</button>
-          <button class="btn guide-chip" type="button" data-guide-anchor="guide-kid">Kid mode</button>
-          <button class="btn guide-chip" type="button" data-guide-anchor="guide-backup">Backup</button>
-          <button class="btn guide-chip" type="button" data-guide-anchor="guide-offline">Offline</button>
-          <button class="btn guide-chip" type="button" data-guide-anchor="guide-install">Install app</button>
-          <button class="btn guide-chip" type="button" data-guide-anchor="guide-request">Make a request</button>
-        </div>
-        </details>
-      </div>
-      <div id="guideSearchResults" class="guide-search-results hidden" role="group" aria-label="Matching Guide answers"></div>
       <details class="guide-topics">
         <summary>All Guide topics</summary>
       <div class="settings-seeds guide-seeds guide-accordion-rows" role="group" aria-label="Guide sections">

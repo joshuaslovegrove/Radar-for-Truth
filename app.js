@@ -1,3 +1,4 @@
+/* Guide below answers v382 (Meta fresh audit, Joshua Dec 26 2026 9:27 PM): Word Walks, Adventure Bible Trail, and Open Settings move below Find an answer in Guide, so a reader who came for help is helped before a road out of Radar. Static shell carries Matthew 6 heading and exact BSB 6:33 in the verses box, replaced on boot, so crawlers and no-JS loads meet Scripture before Guide. Short claims already qualified in meta/manifest/README; repo description is a GitHub Settings field outside the repo. BSB untouched. Cache v382. */
 /* Quiet Listen v381 (Meta audit, Joshua Dec 26 2026 9:16 PM): the chapter-title Listen stands quiet outline at rest, same weight as Prev and Next — reading is the primary, listening is another way to do the same thing. Gold fill appears only while audio is actually playing (aria-pressed true), naming a live state; paused, done, and idle rest quiet. Label and position unchanged; finished/note bar unchanged. BSB untouched. Cache v381. */
 /* One Listen v380 (Joshua Dec 26 2026 9:09 PM screenshot): Listen removed from between Prev and Next — the chapter row is Prev · Next only, and the one Listen pill stands beside the chapter title, beside the title (quiet at rest since v381). The finished/note bar stands under the heading only when listening finished or a note needs saying; idle and playing it rests. BSB untouched. Cache v380. */
 /* Meta shell v379 (Joshua Dec 26, 2026 9:05 PM): the static shell matches Read — title, one legend line (tap any word, traced shows root, untraced says so plainly), nothing else to dismiss; no About block in index.html, meta, or manifest. Full explanations live only in Guide. BSB untouched. Cache v379. */
@@ -31181,7 +31182,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v381";
+const OFFLINE_CACHE = "radar-reference-completion-v382";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
