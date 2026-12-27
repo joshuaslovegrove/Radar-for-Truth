@@ -1,3 +1,4 @@
+/* Export waits for recovery v392 (Copilot, Joshua Dec 26 2026 10:36 PM): startup recovery reconciliation is asynchronous, so Export (.json), Share, and journal export now await a fresh reconciliation pass before reading localStorage/pending words — a backup made immediately after opening Radar can no longer miss recovery-only rows still in IndexedDB. Concurrent exports share one pass; if recovery cannot be checked (read failure or timeout), no file is made and the status says so plainly instead of declaring an incomplete export complete. BSB untouched. Cache v392. */
 /* Fence older tabs v391 (Copilot, Joshua Dec 26 2026 10:33 PM): cross-tab build handshake — a newer build announces itself by storage record, BroadcastChannel, and service-worker message; an older tab that hears it stops saving (refused whole, pending + recovery + Export) and shows a reload warning. Tabs too old to hear the handshake are reached by the service-worker controllerchange reload they already obey, and if one still saves, the newer tab warns plainly that it cannot be fenced. BSB untouched. Cache v391. */
 /* Atomic commit v390 (Copilot, Joshua Dec 26 2026 10:27 PM): stamp and value commit in one atomic envelope write on this tab's stamp key ({s, v} for a save, {s, r} for a removal), so the check-to-write race closes — a newer commit landing between verification and the value write is caught by post-write verification, the loser reapplies the winner's committed value and refuses its own write whole (pending, recovery, Export). Boot and storage-event reconciliation reapply the standing commit if a loser overwrote it. Interleave between verification and value write tested in scripts/test-recovery-conflict.mjs. BSB untouched. Cache v390. */
 /* Same-key fail closed v389 (Copilot, Joshua Dec 26 2026 10:24 PM): a save or removal proceeds only when the stored stamp matches its own stamp. If another tab's newer stamp already stands for the same key, the write is refused whole — pending plus recovery plus Export — instead of landing older words under the newer stamp. Stamp keys are now per tab (radar-write-stamp:<key>:<tab>), so one tab can never overwrite another tab's stamp; the standing stamp is the newest across tab stamp keys, the v388 per-key stamp, and the legacy map. Interleaved same-key save test in scripts/test-recovery-conflict.mjs. BSB untouched. Cache v389. */
@@ -3425,7 +3426,14 @@ const pendingFailedWrites = {};
    hear the handshake cannot be fenced from
    here — the service-worker update reload
    it already obeys is its road, and if it
-   saves anyway this tab warns plainly. */
+   saves anyway this tab warns plainly.
+   Export waits v392 (Copilot): reconciliation
+   is asynchronous, so every export road awaits
+   a fresh pass before reading stored/pending
+   words; recovery-only rows can no longer be
+   missed by an immediate export, and an
+   unchecked recovery blocks the file plainly
+   instead of passing as complete. */
 let recoveryDurable = null; /* null trying, true kept, false refused */
 const recoveryKeysKnown = new Set();
 const savedThisVisit = new Set();
@@ -3459,7 +3467,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 391;
+const RADAR_BUILD = 392;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -4136,16 +4144,38 @@ function reconcileWriteCommits() {
   } catch (e) { /* reconciliation is best-effort */ }
   return fixed;
 }
+let recoveryReconcilePromise = null;
 function restoreRecoveryWrites() {
-  return recoveryTx("readonly", store => store.getAll())
+  /* Export waits v392 (Copilot): concurrent
+     callers (startup, Export, Share) share one
+     reconciliation pass. The promise clears
+     when it settles, so the next export checks
+     recovery fresh — including rows another
+     tab refused after this tab opened.
+     Resolves true only when the recovery store
+     was actually read; false on read failure,
+     so Export can fail closed instead of
+     declaring an unchecked backup complete. */
+  if (recoveryReconcilePromise) {
+    return recoveryReconcilePromise;
+  }
+  if (typeof window !== "undefined" &&
+      !window.indexedDB) {
+    /* No recovery store exists in this browser,
+       so there is nothing to reconcile; pending
+       words still ride Export from memory. */
+    return Promise.resolve(true);
+  }
+  const run = recoveryTx("readonly", store => store.getAll())
     .then(rows => {
+      if (!Array.isArray(rows)) return false;
       let restored = reconcileWriteCommits();
-      if (!Array.isArray(rows) || !rows.length) {
+      if (!rows.length) {
         if (restored &&
             typeof showRecoveryRestored === "function") {
           showRecoveryRestored();
         }
-        return;
+        return true;
       }
       rows.forEach(row => {
         if (!row || typeof row.key !== "string" ||
@@ -4212,7 +4242,29 @@ function restoreRecoveryWrites() {
           try { paintLastBackup(); } catch (e) {}
         }
       }
-    }).catch(() => {});
+      return true;
+    }).catch(() => false);
+  recoveryReconcilePromise = run;
+  run.then(() => {
+    if (recoveryReconcilePromise === run) {
+      recoveryReconcilePromise = null;
+    }
+  });
+  return run;
+}
+/* Export waits v392 (Copilot): every export
+   road awaits reconciliation first, with a
+   plain timeout — a hung recovery check must
+   not hang Export forever, and must not let
+   an unchecked file pass as complete. */
+function awaitRecoveryReconciliation(timeoutMs) {
+  const wait = typeof timeoutMs === "number" &&
+    timeoutMs > 0 ? timeoutMs : 10000;
+  return Promise.race([
+    restoreRecoveryWrites(),
+    new Promise(resolve =>
+      setTimeout(() => resolve(false), wait))
+  ]);
 }
 
 /* Quiet reliability v86: count real activity since the
@@ -31840,10 +31892,35 @@ function setupBackup() {
   }
   const status = $("backupStatus");
   const say = msg => { status.textContent = msg; };
+  /* Export waits v392 (Copilot): no export road
+     reads stored/pending words until recovery
+     reconciliation has finished, so recovery-
+     only rows are restored or pending first.
+     If recovery cannot be checked, no file is
+     made — an unchecked backup is never
+     declared complete. One export at a time. */
+  let exportBusy = false;
+  const recoveryCheckedForExport = async () => {
+    say("Checking recovery before export\u2026");
+    const checked = await awaitRecoveryReconciliation();
+    if (!checked) {
+      say("Export not made \u2014 Radar could not check " +
+        "recovery, so a backup now might miss words " +
+        "held only in recovery. Nothing was marked " +
+        "backed up. Try Export again, or reload " +
+        "Radar and export then.");
+    }
+    return checked;
+  };
   const backupName = () => "radar-for-truth-backup-" + todayStr() + ".json";
   const journalName = () => "radar-for-truth-journal-" + todayStr() + ".md";
 
-  $("exportBackupBtn").addEventListener("click", () => {
+  $("exportBackupBtn").addEventListener("click",
+  async () => {
+    if (exportBusy) return;
+    exportBusy = true;
+    try {
+    if (!await recoveryCheckedForExport()) return;
     const env = backupEnvelope();
     /* The file itself carries rested counters;
        local reminders rest only after the download
@@ -31875,8 +31952,14 @@ function setupBackup() {
       ". Check your Downloads, and keep it somewhere safe. " +
       "If nothing downloaded inside the installed app, use Share " +
       "if it shows, or open Radar in your browser and export there.");
+    } finally { exportBusy = false; }
   });
-  $("exportJournalBtn").addEventListener("click", () => {
+  $("exportJournalBtn").addEventListener("click",
+  async () => {
+    if (exportBusy) return;
+    exportBusy = true;
+    try {
+    if (!await recoveryCheckedForExport()) return;
     if (!downloadTextFile(journalName(), journalMarkdown(),
         "text/markdown")) {
       say("The journal download was blocked. Use Share " +
@@ -31887,11 +31970,16 @@ function setupBackup() {
     say("Journal file made: " + journalEntries().length +
       (journalEntries().length === 1 ? " entry" : " entries") +
       ", dated and readable. Check your Downloads.");
+    } finally { exportBusy = false; }
   });
   if (canShareFiles()) {
     const sb = $("shareBackupBtn"), sj = $("shareJournalBtn");
     sb.classList.remove("hidden"); sj.classList.remove("hidden");
-    sb.addEventListener("click", () => {
+    sb.addEventListener("click", async () => {
+      if (exportBusy) return;
+      exportBusy = true;
+      try {
+      if (!await recoveryCheckedForExport()) return;
       const env = backupEnvelope();
       if (env.data.firstBackupPrompt) {
         env.data.firstBackupPrompt =
@@ -31903,18 +31991,32 @@ function setupBackup() {
           meaningfulJournalCount(journalEntriesRaw()),
         dismissedAt: null, entriesAtDismiss: 0
       };
-      shareTextFile(backupName(),
+      await shareTextFile(backupName(),
         JSON.stringify(env, null, 2), "application/json")
         .then(() => {
           resetUnbacked(); /* v86: shared backup counts too */
           say("Backup shared. Keep it somewhere safe.");
         })
-        .catch(() => {});
+        .catch(() => {
+          say("Share did not finish, so backup " +
+            "reminders stay on. Use Export (.json) " +
+            "to make the file instead.");
+        });
+      } finally { exportBusy = false; }
     });
-    sj.addEventListener("click", () => {
-      shareTextFile(journalName(), journalMarkdown(), "text/markdown")
+    sj.addEventListener("click", async () => {
+      if (exportBusy) return;
+      exportBusy = true;
+      try {
+      if (!await recoveryCheckedForExport()) return;
+      await shareTextFile(journalName(), journalMarkdown(),
+        "text/markdown")
         .then(() => say("Journal shared."))
-        .catch(() => {});
+        .catch(() => {
+          say("Share did not finish. Use the journal " +
+            "export to make the file instead.");
+        });
+      } finally { exportBusy = false; }
     });
   }
 
@@ -31960,7 +32062,7 @@ function setupBackup() {
       $("exportJournalBtn").click();
       if (els.journalStatus) {
         els.journalStatus.textContent =
-          "Journal export started \u2014 check your Downloads.";
+          "Journal export started \u2014 checking recovery first.";
       }
     });
   }
@@ -31979,7 +32081,7 @@ function setupBackup() {
       $("exportBackupBtn").click();
       if (els.journalStatus) {
         els.journalStatus.textContent =
-          "Backup export started \u2014 check your Downloads.";
+          "Backup export started \u2014 checking recovery first.";
       }
     });
   }
@@ -32161,7 +32263,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v391";
+const OFFLINE_CACHE = "radar-reference-completion-v392";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

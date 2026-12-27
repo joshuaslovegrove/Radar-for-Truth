@@ -1,3 +1,4 @@
+/* v392 export waits for recovery (reconciliation awaited before Export/Share/journal export; unchecked recovery blocks the file plainly). */
 /* v391 fence older tabs (build handshake storage/BroadcastChannel/SW message; older hearing tab stops saving + reload warning; unfenced older save warned plainly). */
 /* v390 atomic commit (stamp and value one envelope write; post-write verification, loser reapplies winner; boot/storage reconciliation). v389 same-key fail closed (newer stamp in another tab refuses the write whole; per-tab stamp keys). v388 atomic stamps per key (different-key tab saves cannot clobber each other's stamp). v387 preserve recovery on refused removal (recovery kept until durable removal). v386 fail-closed stamp (unstamped save refused whole, pending + recovery + Export). v385 conflict-safe recovery across tabs (comparable write stamps, stale recovery discarded). v384 durable recovery for refused saves (IndexedDB recovery store, restored next visit). v383 Copilot audit: Listen headings announced, surface Back entries, one coach Listen cut, Kid label named, Trail prefetch removed, curly tokenizer. */
 /* v381 Quiet Listen: title Listen quiet outline at rest, gold only while playing. */
@@ -809,7 +810,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v391";
+const CACHE = "radar-reference-completion-v392";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
@@ -854,7 +855,7 @@ self.addEventListener("activate", e => {
          claim() already fired. */
       try {
         client.postMessage({ type: "radar-build-active",
-          build: 391 });
+          build: 392 });
       } catch (e) { /* tab already gone */ }
     }));
 });

@@ -5,7 +5,9 @@
    v388 atomic per-key stamp case, 10:20 PM;
    v389 same-key fail-closed case, 10:24 PM;
    v390 atomic commit case, 10:27 PM;
-   v391 fence older tabs case, 10:33 PM).
+   v391 fence older tabs case, 10:33 PM;
+   v392 export-waits-for-recovery case,
+   10:36 PM).
    Extracts compareWriteStamps and recoveryDecision
    from app.js itself, then simulates two tabs
    sharing one localStorage, one write-stamp map,
@@ -905,6 +907,105 @@ expect("equal presence save stands",
   unfencedTabDecision(391, 391), "ignore");
 expect("newer presence save stands",
   unfencedTabDecision(391, 392), "ignore");
+
+/* Export waits v392: reconciliation is async,
+   so an immediate export must wait for the
+   recovery-only row to land before reading
+   stored words. Runs the real
+   restoreRecoveryWrites and
+   awaitRecoveryReconciliation extracted from
+   app.js with a delayed IndexedDB read. */
+{
+  const makeRecoveryEnv = (rowsOrFn, lsData) => {
+    const calls = { tx: 0 };
+    const env = new Function(
+      "recoveryTx", "localStorage", "calls",
+      "const pendingFailedWrites = {};\n" +
+      "const pendingWriteStamps = {};\n" +
+      "const recoveryKeysKnown = new Set();\n" +
+      "let recoveryDurable = null;\n" +
+      "let recoveryReconcilePromise = null;\n" +
+      "function reconcileWriteCommits() { return 0; }\n" +
+      "function recoveryDelete() {" +
+      " return Promise.resolve(true); }\n" +
+      "function readWriteStamp() { return null; }\n" +
+      "function recordWriteStamp() { return true; }\n" +
+      extract("compareWriteStamps") + "\n" +
+      extract("recoveryDecision") + "\n" +
+      extract("restoreRecoveryWrites") + "\n" +
+      extract("awaitRecoveryReconciliation") + "\n" +
+      "return { restoreRecoveryWrites," +
+      " awaitRecoveryReconciliation," +
+      " pendingFailedWrites };")(
+      (mode, run) => {
+        calls.tx++;
+        const rows = typeof rowsOrFn === "function"
+          ? rowsOrFn(calls.tx) : rowsOrFn;
+        return rows;
+      },
+      { getItem: k => (k in lsData ? lsData[k] : null),
+        setItem: (k, v) => { lsData[k] = String(v); } },
+      calls);
+    return { env, calls };
+  };
+  const delayed = (rows, ms) =>
+    new Promise(resolve =>
+      setTimeout(() => resolve(rows), ms));
+
+  /* Delayed row: export snapshot taken only
+     after the await carries the recovered
+     words; before it, they are absent. */
+  {
+    const lsData = { [KEY]: "old words" };
+    const { env, calls } = makeRecoveryEnv(
+      () => delayed([{ key: KEY,
+        value: "recovered words",
+        stamp: [1000, 1, "tabA"], at: 1000 }], 25),
+      lsData);
+    let exported = null;
+    const exporting = (async () => {
+      const checked =
+        await env.awaitRecoveryReconciliation(1000);
+      exported = checked ? lsData[KEY] : "blocked";
+    })();
+    expect("export waits, row not yet read",
+      exported, null);
+    expect("recovery-only words absent pre-check",
+      lsData[KEY], "old words");
+    /* Concurrent caller shares the same pass. */
+    const second = env.restoreRecoveryWrites();
+    await exporting;
+    expect("concurrent callers share one pass",
+      calls.tx, 1);
+    expect("shared pass resolves checked",
+      await second, true);
+    expect("export carries recovered words",
+      exported, "recovered words");
+    /* Next export rechecks fresh. */
+    await env.awaitRecoveryReconciliation(1000);
+    expect("next export rechecks recovery fresh",
+      calls.tx, 2);
+  }
+
+  /* Read failure: unchecked, export blocked. */
+  {
+    const { env } = makeRecoveryEnv(
+      () => Promise.resolve(false), {});
+    expect("recovery read failure is unchecked",
+      await env.awaitRecoveryReconciliation(1000),
+      false);
+  }
+
+  /* Timeout: hung check resolves unchecked,
+     never complete. */
+  {
+    const { env } = makeRecoveryEnv(
+      () => new Promise(() => {}), {});
+    expect("hung recovery check times out unchecked",
+      await env.awaitRecoveryReconciliation(15),
+      false);
+  }
+}
 
 console.log(failures
   ? failures + " failure(s)"

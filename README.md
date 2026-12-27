@@ -7407,6 +7407,43 @@ via OpenBible.info are CC BY 4.0. Full list in
     Download All unchanged, 217 files, about
     92 MB. Cache v391.
 
+225ez. Export waits for recovery v392
+    - Recovery reconciliation is
+      asynchronous at startup
+      (Copilot audit), so Export
+      (.json), Share, and journal
+      export now await a fresh
+      reconciliation pass before
+      reading stored or pending
+      words.
+    - A backup made immediately
+      after opening Radar can no
+      longer miss recovery-only
+      rows still in IndexedDB;
+      they are restored or pending
+      first, and ride the file.
+    - Concurrent callers share one
+      pass; the next export checks
+      fresh, including rows another
+      tab refused after this tab
+      opened.
+    - If recovery cannot be
+      checked (read failure or
+      timeout), no file is made
+      and the status says so
+      plainly — an unchecked
+      backup is never declared
+      complete, and reminders do
+      not rest.
+    - Test cases: delayed,
+      shared, fresh-recheck,
+      read-failure, and timeout
+      reconciliation in
+      scripts/test-recovery-conflict.mjs.
+    BSB untouched.
+    Download All unchanged, 217 files, about
+    92 MB. Cache v392.
+
 ## Design hierarchy (for builders)
 
 Moved out of the reader Guide in v377; readers
