@@ -3951,7 +3951,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 455;
+const RADAR_BUILD = 456;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -12050,7 +12050,8 @@ const STUDY_SEED_OF = { trails: "trails",
 const STUDY_SEED_TITLES = {
   trails: "Trails — choose a trail",
   doctrine: "Doctrine — choose where to start",
-  "topics-foundations": "Topics & Foundations — choose one",
+  "topics-foundations": "Topical Index — choose a subject",
+  concordance: "Concordance — follow a word",
   plans: "Plans — choose a pace"
 };
 let studyOpenSeed = null;
@@ -12059,6 +12060,13 @@ let studyPopupChoosing = false;
 let studyPopupScrollY = 0;
 let studyPopupPrevOverflow = null;
 function paintStudySeeds() {
+  const concPill = document.querySelector(
+    '[data-study-seed="concordance"]');
+  if (concPill) concPill.classList.toggle("hidden",
+    diveMode === "kid");
+  if (diveMode === "kid" && studyOpenSeed === "concordance") {
+    studyOpenSeed = null;
+  }
   document.querySelectorAll("[data-study-seed]")
     .forEach(pill => {
       const seed = pill.dataset.studySeed;
@@ -12070,7 +12078,8 @@ function paintStudySeeds() {
       else pill.removeAttribute("aria-current");
       pill.classList.toggle("open", popupOpen || sectionOpen);
     });
-  ["trails", "doctrine", "topics-foundations", "plans"]
+  ["trails", "doctrine", "topics-foundations", "plans",
+   "concordance"]
     .forEach(seed => {
       const panel = $("studySeedPanel-" + seed);
       if (panel) panel.classList.toggle("hidden",
@@ -12338,6 +12347,192 @@ function buildPlanPreview(def) {
     false));
   return body;
 }
+
+/* Concordance + Topical Index v456 (Joshua, Dec 27
+   2026, 6:26 PM: "Yes go ahead and do them both").
+   Concordance follows a word: every verse the exact
+   English form stands in, Bible order, first mention
+   marked, grouped by book. Original trails stay
+   separate and labeled — a Strong's number (H2617)
+   opens the lemma trail; English and original are
+   related, never blended. Guided teaches, Expand
+   walks plainly, Reference keeps trails separate.
+   Kid rests it: finished BSB only. Topical Index is
+   the Topics door renamed and grown A-Z in
+   data/topics.js, editorial selection named. */
+let concordanceWord = "";
+function concordanceRefLabel(ref) {
+  return BOOKMETA[ref[0]].name + " " + ref[1] + ":" + ref[2];
+}
+function renderConcordance(word) {
+  const panel = $("studySeedPanel-concordance");
+  if (!panel) return;
+  concordanceWord = word || concordanceWord || "";
+  panel.innerHTML = "";
+  const wrap = document.createElement("div");
+  wrap.className = "concordance card";
+  const head = document.createElement("h3");
+  head.textContent = "Concordance — follow a word";
+  wrap.appendChild(head);
+  const teach = document.createElement("p");
+  teach.className = "note concordance-teach";
+  teach.textContent = diveMode === "light"
+    ? "Teacher: a concordance follows one word through the whole Bible. Start at the first mention, then walk forward — where a word begins teaches how it travels. English and the original trail are related, not the same list."
+    : diveMode === "expand"
+    ? "Every verse this exact English form stands in, in Bible order. First mention first. A Strong's number (like H2617) follows the original word instead."
+    : "English form trail and original lemma trail stand separate and labeled. Standalone-word rule: a word inside a hyphenated compound is not a mention.";
+  wrap.appendChild(teach);
+  const form = document.createElement("form");
+  form.className = "concordance-form";
+  const input = document.createElement("input");
+  input.type = "search"; input.className = "concordance-input";
+  input.placeholder = "Word or Strong's number — grace, mercy, H2617";
+  input.setAttribute("aria-label",
+    "Concordance word or Strong's number");
+  input.value = concordanceWord;
+  const go = document.createElement("button");
+  go.type = "submit"; go.className = "btn primary";
+  go.textContent = "Follow it";
+  form.append(input, go);
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    renderConcordance(input.value.trim());
+  });
+  wrap.appendChild(form);
+  const starters = document.createElement("div");
+  starters.className = "concordance-starters";
+  starters.setAttribute("role", "group");
+  starters.setAttribute("aria-label", "Starter words");
+  ["grace", "mercy", "covenant", "prayer", "H2617", "G5485"]
+    .forEach(w => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "chip";
+      b.textContent = w;
+      b.addEventListener("click", () => renderConcordance(w));
+      starters.appendChild(b);
+    });
+  wrap.appendChild(starters);
+  const out = document.createElement("div");
+  out.className = "concordance-out";
+  out.setAttribute("role", "status");
+  wrap.appendChild(out);
+  panel.appendChild(wrap);
+  const q = concordanceWord.trim();
+  if (!q) {
+    out.textContent = "Pick a starter word, or type your own.";
+    return;
+  }
+  const strongs = parseStrongsNumbers(q.toUpperCase());
+  if (strongs.length && /^[HG]\d+$/i.test(q)) {
+    const num = strongs[0];
+    out.textContent = "Original trail — " + num +
+      ". This list is every verse tagged with that Hebrew or Greek word, whatever English word the BSB chose there.";
+    const open = document.createElement("button");
+    open.type = "button"; open.className = "btn primary concordance-open-lemma";
+    open.textContent = "See every verse of " + num;
+    open.addEventListener("click", () =>
+      openLemma(num, { returnLabel: "Concordance",
+        returnAction: () => openConcordance(num) }));
+    out.appendChild(document.createElement("br"));
+    out.appendChild(open);
+    return;
+  }
+  const cword = base(q.split(/\s+/)[0]);
+  out.textContent = "Loading the whole Bible to follow “" +
+    cword + "”…";
+  ensureAllBooks((done, total) => {
+    if (concordanceWord.trim() === q) {
+      out.textContent = "Loading books " + done + " of " +
+        total + " to follow “" + cword + "”…";
+    }
+  }).then(() => {
+    if (concordanceWord.trim() !== q) return;
+    const results = searchBible(cword);
+    out.innerHTML = "";
+    if (!results.length) {
+      out.textContent = "No standalone mention of “" + cword +
+        "” in the BSB text. Try another form, or a Strong's number.";
+      return;
+    }
+    let mentions = 0;
+    results.forEach(r => {
+      mentions += standaloneTokens(r.text)
+        .filter(t => base(t) === cword).length;
+    });
+    const first = results[0], last = results[results.length - 1];
+    const summary = document.createElement("p");
+    summary.className = "concordance-summary";
+    summary.textContent = "“" + cword + "” — " +
+      results.length.toLocaleString("en-US") + " verses · " +
+      mentions.toLocaleString("en-US") + " mentions · " +
+      "★ First mention " + concordanceRefLabel(first.ref) +
+      " · Last " + concordanceRefLabel(last.ref) +
+      ". Exact BSB, Bible order.";
+    out.appendChild(summary);
+    if (diveMode === "light") {
+      const tip = document.createElement("p");
+      tip.className = "note";
+      tip.textContent = "Teacher: open the first mention first. Then one book at a time — notice what stays the same about the word, and what grows.";
+      out.appendChild(tip);
+    }
+    const byBook = new Map();
+    results.forEach(r => {
+      if (!byBook.has(r.ref[0])) byBook.set(r.ref[0], []);
+      byBook.get(r.ref[0]).push(r);
+    });
+    byBook.forEach((rows, bi) => {
+      const details = document.createElement("details");
+      details.className = "concordance-book";
+      if (bi === first.ref[0]) details.open = true;
+      const sum = document.createElement("summary");
+      sum.textContent = BOOKMETA[bi].name + " · " +
+        rows.length + (rows.length === 1 ? " verse" : " verses");
+      details.appendChild(sum);
+      rows.forEach(r => {
+        const row = document.createElement("div");
+        row.className = "concordance-row";
+        const refBtn = document.createElement("button");
+        refBtn.type = "button"; refBtn.className = "btn concordance-ref";
+        const isFirst = r === first;
+        refBtn.textContent = (isFirst ? "★ " : "") +
+          concordanceRefLabel(r.ref) +
+          (isFirst ? " — first mention" : "");
+        refBtn.setAttribute("aria-label",
+          "Read " + concordanceRefLabel(r.ref) +
+          " in the reader, from Concordance");
+        refBtn.addEventListener("click", () =>
+          jumpToRef(r.ref, {
+            returnLabel: "Concordance — " + cword,
+            returnAction: () => openConcordance(cword),
+            originKey: "concordance"
+          }));
+        const quote = document.createElement("p");
+        quote.className = "concordance-quote";
+        highlightMatch(quote, r.text, cword);
+        row.append(refBtn, quote);
+        details.appendChild(row);
+      });
+      out.appendChild(details);
+    });
+  }).catch(() => {
+    if (concordanceWord.trim() !== q) return;
+    out.textContent = "Could not load every book. Check the connection and try again — books already opened stay available offline.";
+  });
+}
+function openConcordance(word) {
+  if (diveMode === "kid") return;
+  showView("study");
+  studyOpenSection = null;
+  studyOpenSeed = "concordance";
+  STUDY_SECTIONS.forEach(id => {
+    const sec = $("study-section-" + id);
+    if (sec) sec.classList.add("hidden");
+  });
+  if (els.studySubHead) els.studySubHead.classList.add("hidden");
+  renderConcordance(word || "");
+  paintStudySeeds();
+  focusStudyTarget($("studySeedPanel-concordance"));
+}
 function buildStudyPopupBody(seed) {
   const body = document.createElement("div");
   body.className = "study-seed-popup-body";
@@ -12464,11 +12659,12 @@ function buildStudyPopupBody(seed) {
   }
 
   if (seed === "topics-foundations") {
-    intro.textContent = "12 topics · 10 worksheets.";
+    intro.textContent = TOPICS.length +
+      " subjects A–Z · editorial selection · 10 worksheets.";
     const topics = studyPopupGroup(body, "Topics");
     topics.appendChild(studyPopupChoice(
       "All Topics",
-      "Twelve everyday questions answered with Scripture.",
+      "Subjects A–Z — gathered verses, editorial selection.",
       TOPICS.length + " topics",
       () => {
         openStudySection("topics");
@@ -12526,6 +12722,32 @@ function buildStudyPopupBody(seed) {
           ws.n + ". " + ws.title + " — preview"),
         foundationsOpenId === ws.id, { preview: true }));
     });
+    return body;
+  }
+
+  if (seed === "concordance") {
+    intro.textContent = kid
+      ? "A grown-up study tool — it rests in Kid mode."
+      : "Follow a word through the whole Bible, first mention first.";
+    const start = studyPopupGroup(body, "Start here");
+    start.appendChild(studyPopupChoice(
+      "Open the Concordance",
+      "Type a word, or a Strong's number for the original trail.",
+      "English trail · original trail, labeled",
+      () => openConcordance(concordanceWord), false));
+    const starters = studyPopupGroup(body, "Starter words");
+    ["grace", "mercy", "covenant", "prayer"].forEach(w => {
+      starters.appendChild(studyPopupChoice(
+        w, "Follow “" + w + "” from its first mention.",
+        "Exact BSB, Bible order",
+        () => openConcordance(w), concordanceWord === w));
+    });
+    starters.appendChild(studyPopupChoice(
+      "H2617 — chesed, loyal love",
+      "The original Hebrew trail, whatever English word stands there.",
+      "Original trail, labeled",
+      () => openConcordance("H2617"),
+      concordanceWord === "H2617"));
     return body;
   }
 
@@ -23554,7 +23776,8 @@ function paintStudyCardProgress() {
         (trailsStarted ? " \u00b7 " + trailsStarted +
           " in progress" : "")
       : GUIDED_TRAILS.length + " trails");
-    set("topics-foundations", topics + " topics \u00b7 " +
+    set("concordance", "Follow a word, first mention first");
+    set("topics-foundations", topics + " subjects A\u2013Z \u00b7 " +
       complete + " of " + FOUNDATIONS.length + " done");
     set("foundations", complete || questions
       ? complete + " of " + FOUNDATIONS.length +
@@ -25883,6 +26106,24 @@ function renderPanel() {
     });
     fruitSaveRow.append(fruitSaveBtn, fruitSaveStatus);
     fruit.body.appendChild(fruitSaveRow);
+  }
+  /* Concordance v456: any tapped word can open its
+     whole trail. Kid rests it. */
+  if (diveMode !== "kid" && !walk) {
+    const trailBtn = document.createElement("button");
+    trailBtn.type = "button";
+    trailBtn.className = "btn concordance-trail-btn";
+    const trailWord = node.type === "entry"
+      ? (byId[node.id] && byId[node.id].label) : node.word;
+    trailBtn.textContent = "See its whole trail — Concordance";
+    trailBtn.setAttribute("aria-label",
+      "See every verse " + trailWord +
+      " stands in, in the Concordance");
+    trailBtn.addEventListener("click", () => {
+      closePanel(false);
+      openConcordance(String(trailWord || "").toLowerCase());
+    });
+    foot.appendChild(trailBtn);
   }
   els.panelBody.appendChild(foot);
   if (panelAfterFoot) {
@@ -36570,8 +36811,27 @@ function renderTopics() {
   /* Right now v334: life-moment chips first,
      then the twelve-topic grid. */
   renderLifeMoments(els.topicsList);
-  els.topicsList.append(grid, bodies);
-  TOPICS.forEach((topic, topicIdx) => {
+  /* Topical Index v456: subjects A-Z with a search
+     door; editorial selection named plainly. */
+  const indexHead = document.createElement("p");
+  indexHead.className = "note topical-index-note";
+  indexHead.textContent = "Topical Index — " + TOPICS.length +
+    " subjects A\u2013Z. An editorial selection: verses chosen by people, not Scripture itself, and not every verse that could fit. Every quote is exact BSB.";
+  const indexSearch = document.createElement("input");
+  indexSearch.type = "search";
+  indexSearch.className = "topical-index-search";
+  indexSearch.placeholder = "Find a subject — prayer, grace, rest";
+  indexSearch.setAttribute("aria-label", "Find a subject in the Topical Index");
+  indexSearch.addEventListener("input", () => {
+    const q = indexSearch.value.trim().toLowerCase();
+    grid.querySelectorAll(".topic-pill").forEach(pill => {
+      pill.classList.toggle("hidden",
+        !!q && !pill.textContent.toLowerCase().includes(q));
+    });
+  });
+  els.topicsList.append(indexHead, indexSearch, grid, bodies);
+  [...TOPICS].sort((a, b) => a.name.localeCompare(b.name))
+    .forEach((topic, topicIdx) => {
     const wrap = document.createElement("div");
     wrap.className = "topic";
     wrap.id = "topic-" + topic.id;
@@ -36616,7 +36876,8 @@ function renderTopics() {
        foot; the twelfth ends honestly, back to Study. */
     const nextRow = document.createElement("div");
     nextRow.className = "next-item-row";
-    const nextTopic = TOPICS[topicIdx + 1];
+    const nextTopic = [...TOPICS].sort((a, b) =>
+      a.name.localeCompare(b.name))[topicIdx + 1];
     const nextBtn = document.createElement("button");
     nextBtn.type = "button";
     nextBtn.className = "btn primary next-item-btn";
@@ -38883,7 +39144,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v455";
+const OFFLINE_CACHE = "radar-reference-completion-v456";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

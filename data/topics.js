@@ -4,7 +4,10 @@
    groups 8–12 key BSB verses per subject—giving readers a
    fast way to dig into everyday life questions using the
    Read and ← Back loop").
-   Twelve everyday-life topics, 8–12 key verses each.
+   Twenty-four subjects A–Z (Topical Index v456, Joshua
+   Dec 27 2026 6:26 PM: concordance + topical index,
+   both built). Editorial selection — chosen by people,
+   not Scripture itself, not every verse that could fit.
    Scripture is stored as references only — quotes resolve
    from the bundled exact BSB text at runtime, never retyped.
    Each verse carries one plain line on why it sits here;
@@ -517,6 +520,193 @@ window.RADAR_TOPICS = [
           "even to eat — rest protected in busy ministry." },
       { book: "Hebrews", ch: 4, v: 9, endV: 10,
         why: "A Sabbath rest remains for God's people." }
+    ]
+  }
+
+  ,{
+    id: "courage", name: "Courage",
+    intro: "Courage in Scripture is rarely the absence of fear. It is God's presence spoken into it.",
+    verses: [
+      { book: "Deuteronomy", ch: 31, v: 8, why: "He goes before you; do not fear or be dismayed." },
+      { book: "Joshua", ch: 1, v: 9, why: "Strong and courageous, because God is with you." },
+      { book: "Psalm", ch: 27, v: 1, why: "The LORD is my light and salvation — whom shall I fear?" },
+      { book: "Psalm", ch: 31, v: 24, why: "Be strong, take heart, all who hope in the LORD." },
+      { book: "Isaiah", ch: 41, v: 10, why: "Do not fear, for I am with you." },
+      { book: "John", ch: 16, v: 33, why: "Take courage; I have overcome the world.",
+        context: "Spoken the night before the cross — trouble named honestly, peace given inside it." },
+      { book: "1 Corinthians", ch: 16, v: 13, why: "Stand firm in the faith; be courageous, be strong." },
+      { book: "2 Timothy", ch: 1, v: 7, why: "Not a spirit of fear, but of power, love, and self-control." }
+    ]
+  },
+  {
+    id: "faith", name: "Faith",
+    intro: "Faith as trust that acts — hearing God and moving, even before the whole road is visible.",
+    hinge: { word: "pistis", orig: "πίστις", strongs: "G4102",
+      note: "faith, trust — the word Hebrews 11 defines and then illustrates" },
+    verses: [
+      { book: "Genesis", ch: 15, v: 6, why: "Abram believed the LORD, and it was credited as righteousness." },
+      { book: "Habakkuk", ch: 2, v: 4, why: "The righteous shall live by faith." },
+      { book: "Matthew", ch: 17, v: 20, why: "Faith as small as a mustard seed." },
+      { book: "Mark", ch: 9, v: 24, why: "I do believe; help my unbelief." },
+      { book: "Romans", ch: 10, v: 17, why: "Faith comes by hearing the word of Christ." },
+      { book: "Hebrews", ch: 11, v: 1, why: "Assurance of things hoped for, conviction of things not seen." },
+      { book: "Hebrews", ch: 11, v: 6, why: "Without faith it is impossible to please God." },
+      { book: "James", ch: 2, v: 17, why: "Faith by itself, without works, is dead.",
+        context: "James is testing claimed faith by its fruit, not adding a second way to be saved." }
+    ]
+  },
+  {
+    id: "generosity", name: "Generosity",
+    intro: "Open hands: giving as worship and as family care, never as a purchase of blessing.",
+    verses: [
+      { book: "Deuteronomy", ch: 15, v: 10, why: "Give generously, without a grudging heart." },
+      { book: "Proverbs", ch: 11, v: 25, why: "A generous person will prosper; whoever refreshes others is refreshed." },
+      { book: "Proverbs", ch: 19, v: 17, why: "Kindness to the poor is lending to the LORD." },
+      { book: "Matthew", ch: 6, v: 3, endV: 4, why: "Give in secret; your Father sees." },
+      { book: "Luke", ch: 6, v: 38, why: "Give, and it will be given to you." },
+      { book: "Acts", ch: 20, v: 35, why: "More blessed to give than to receive." },
+      { book: "2 Corinthians", ch: 9, v: 7, why: "God loves a cheerful giver." },
+      { book: "1 Timothy", ch: 6, v: 18, why: "Rich in good works, generous and ready to share." }
+    ]
+  },
+  {
+    id: "grace", name: "Grace",
+    intro: "God's unearned favor — first a word for kindness shown, then the center of the good news.",
+    hinge: { word: "charis", orig: "χάρις", strongs: "G5485",
+      note: "grace, favor — the Greek word behind most New Testament grace verses" },
+    verses: [
+      { book: "Genesis", ch: 6, v: 8, why: "Noah found favor in the eyes of the LORD.",
+        context: "The BSB prints “favor” here — the Hebrew trail (chen) and the English word grace are related, not identical." },
+      { book: "Exodus", ch: 34, v: 6, why: "God names Himself compassionate and gracious." },
+      { book: "Psalm", ch: 84, v: 11, why: "The LORD bestows favor and honor." },
+      { book: "John", ch: 1, v: 14, why: "Full of grace and truth." },
+      { book: "Romans", ch: 3, v: 24, why: "Justified freely by His grace." },
+      { book: "2 Corinthians", ch: 12, v: 9, why: "My grace is sufficient for you." },
+      { book: "Ephesians", ch: 2, v: 8, endV: 9, why: "By grace you have been saved, through faith — not by works." },
+      { book: "Titus", ch: 2, v: 11, why: "The grace of God has appeared, bringing salvation." }
+    ]
+  },
+  {
+    id: "humility", name: "Humility",
+    intro: "Low before God, honest before people — the posture Scripture keeps blessing.",
+    verses: [
+      { book: "Micah", ch: 6, v: 8, why: "Walk humbly with your God." },
+      { book: "Psalm", ch: 25, v: 9, why: "He guides the humble in what is right." },
+      { book: "Proverbs", ch: 11, v: 2, why: "With humility comes wisdom." },
+      { book: "Isaiah", ch: 57, v: 15, why: "God dwells with the contrite and lowly." },
+      { book: "Matthew", ch: 5, v: 3, why: "Blessed are the poor in spirit." },
+      { book: "Matthew", ch: 23, v: 12, why: "Whoever humbles himself will be exalted." },
+      { book: "Philippians", ch: 2, v: 3, endV: 4, why: "In humility count others more significant than yourselves." },
+      { book: "James", ch: 4, v: 10, why: "Humble yourselves before the Lord, and He will exalt you." }
+    ]
+  },
+  {
+    id: "joy", name: "Joy",
+    intro: "Joy that survives circumstances — commanded, gifted, and often sung from hard places.",
+    verses: [
+      { book: "Nehemiah", ch: 8, v: 10, why: "The joy of the LORD is your strength." },
+      { book: "Psalm", ch: 16, v: 11, why: "In Your presence there is fullness of joy." },
+      { book: "Psalm", ch: 30, v: 5, why: "Weeping may stay the night; joy comes in the morning." },
+      { book: "Habakkuk", ch: 3, v: 17, endV: 18, why: "Yet I will rejoice in the LORD — with empty fields.",
+        context: "Habakkuk rejoices while the harvest has failed; this is not denial." },
+      { book: "Luke", ch: 2, v: 10, why: "Good news of great joy for all the people." },
+      { book: "John", ch: 15, v: 11, why: "That My joy may be in you, and your joy complete." },
+      { book: "Galatians", ch: 5, v: 22, why: "Joy stands in the fruit of the Spirit." },
+      { book: "Philippians", ch: 4, v: 4, why: "Rejoice in the Lord always — written from prison." }
+    ]
+  },
+  {
+    id: "kindness", name: "Kindness",
+    intro: "Kindness as strength under control — God's own character, then our family resemblance.",
+    verses: [
+      { book: "Genesis", ch: 24, v: 12, why: "Abraham's servant asks God to show kindness." },
+      { book: "Ruth", ch: 1, v: 8, why: "May the LORD show you kindness, as you have shown it." },
+      { book: "Psalm", ch: 117, v: 2, why: "Great is His loving devotion toward us." },
+      { book: "Proverbs", ch: 3, v: 3, why: "Let kindness and truth never leave you." },
+      { book: "Micah", ch: 6, v: 8, why: "Love mercy — kindness loved, not merely done." },
+      { book: "Ephesians", ch: 4, v: 32, why: "Be kind and compassionate to one another." },
+      { book: "Colossians", ch: 3, v: 12, why: "Clothe yourselves with compassion, kindness, humility." },
+      { book: "Titus", ch: 3, v: 4, endV: 5, why: "When the kindness of God our Savior appeared." }
+    ]
+  },
+  {
+    id: "love", name: "Love",
+    intro: "Love defined by God's action first, then practiced toward neighbor and enemy.",
+    hinge: { word: "agape", orig: "ἀγάπη", strongs: "G26",
+      note: "love — the word John and Paul use for God's self-giving love" },
+    verses: [
+      { book: "Deuteronomy", ch: 6, v: 5, why: "Love the LORD your God with all your heart." },
+      { book: "Leviticus", ch: 19, v: 18, why: "Love your neighbor as yourself." },
+      { book: "Psalm", ch: 136, v: 1, why: "Give thanks — His loving devotion endures forever." },
+      { book: "Matthew", ch: 5, v: 44, why: "Love your enemies and pray for those who persecute you." },
+      { book: "John", ch: 3, v: 16, why: "For God so loved the world." },
+      { book: "John", ch: 13, v: 34, endV: 35, why: "By this everyone will know you are My disciples." },
+      { book: "Romans", ch: 5, v: 8, why: "God demonstrates His love while we were still sinners." },
+      { book: "1 Corinthians", ch: 13, v: 4, endV: 7, why: "Love is patient, love is kind." },
+      { book: "1 John", ch: 4, v: 19, why: "We love because He first loved us." }
+    ]
+  },
+  {
+    id: "mercy", name: "Mercy",
+    intro: "Mercy received becomes mercy practiced — loyal love (chesed) from Genesis to Jesus.",
+    hinge: { word: "chesed", orig: "חֶסֶד", strongs: "H2617",
+      note: "loyal love, mercy, kindness — one Hebrew word the BSB renders several ways" },
+    verses: [
+      { book: "Exodus", ch: 34, v: 6, why: "Abounding in loving devotion and faithfulness." },
+      { book: "Psalm", ch: 23, v: 6, why: "Goodness and mercy shall follow me." },
+      { book: "Psalm", ch: 51, v: 1, why: "Have mercy on me, O God, according to Your loving devotion." },
+      { book: "Lamentations", ch: 3, v: 22, endV: 23, why: "His mercies never fail; new every morning." },
+      { book: "Micah", ch: 6, v: 8, why: "Act justly, love mercy, walk humbly." },
+      { book: "Matthew", ch: 5, v: 7, why: "Blessed are the merciful." },
+      { book: "Matthew", ch: 9, v: 13, why: "I desire mercy, not sacrifice." },
+      { book: "Luke", ch: 6, v: 36, why: "Be merciful, just as your Father is merciful." }
+    ]
+  },
+  {
+    id: "patience", name: "Patience",
+    intro: "Waiting without hardening — God's patience with us, and ours with each other.",
+    verses: [
+      { book: "Psalm", ch: 27, v: 14, why: "Wait for the LORD; be strong and take heart." },
+      { book: "Psalm", ch: 37, v: 7, why: "Be still before the LORD and wait patiently for Him." },
+      { book: "Isaiah", ch: 40, v: 31, why: "Those who wait on the LORD renew their strength." },
+      { book: "Romans", ch: 12, v: 12, why: "Patient in affliction, faithful in prayer." },
+      { book: "Galatians", ch: 5, v: 22, why: "Patience stands in the fruit of the Spirit." },
+      { book: "Ephesians", ch: 4, v: 2, why: "Bearing with one another in love." },
+      { book: "Colossians", ch: 3, v: 12, why: "Clothe yourselves with patience." },
+      { book: "James", ch: 5, v: 7, endV: 8, why: "Be patient, like the farmer waiting for the harvest." }
+    ]
+  },
+  {
+    id: "peace", name: "Peace",
+    intro: "Peace as wholeness given by God — not merely the absence of trouble.",
+    hinge: { word: "eirene", orig: "εἰρήνη", strongs: "G1515",
+      note: "peace — the Greek word carrying the Hebrew shalom into the New Testament" },
+    verses: [
+      { book: "Numbers", ch: 6, v: 26, why: "The LORD lift up His face to you and give you peace." },
+      { book: "Psalm", ch: 29, v: 11, why: "The LORD blesses His people with peace." },
+      { book: "Isaiah", ch: 26, v: 3, why: "Perfect peace for the mind stayed on Him." },
+      { book: "Isaiah", ch: 53, v: 5, why: "The punishment that brought us peace was on Him." },
+      { book: "John", ch: 14, v: 27, why: "Peace I leave with you; My peace I give you." },
+      { book: "Romans", ch: 5, v: 1, why: "Peace with God through our Lord Jesus Christ." },
+      { book: "Philippians", ch: 4, v: 6, endV: 7, why: "The peace of God, guarding hearts and minds." },
+      { book: "Colossians", ch: 3, v: 15, why: "Let the peace of Christ rule in your hearts." }
+    ]
+  },
+  {
+    id: "truth", name: "Truth",
+    intro: "Truth as a person to abide in and a belt to wear — never a weapon for pride.",
+    hinge: { word: "aletheia", orig: "ἀλήθεια", strongs: "G225",
+      note: "truth — reality as it actually is, the word John returns to again and again" },
+    verses: [
+      { book: "Psalm", ch: 25, v: 5, why: "Guide me in Your truth and teach me." },
+      { book: "Psalm", ch: 86, v: 11, why: "Teach me Your way; I will walk in Your truth." },
+      { book: "Proverbs", ch: 23, v: 23, why: "Buy truth and do not sell it." },
+      { book: "Zechariah", ch: 8, v: 16, why: "Speak the truth to one another." },
+      { book: "John", ch: 8, v: 31, endV: 32, why: "Abide in My word; the truth will set you free." },
+      { book: "John", ch: 14, v: 6, why: "I am the way and the truth and the life." },
+      { book: "John", ch: 17, v: 17, why: "Sanctify them by the truth; Your word is truth." },
+      { book: "Ephesians", ch: 4, v: 15, why: "Speaking the truth in love." },
+      { book: "Ephesians", ch: 6, v: 14, why: "The belt of truth buckled around your waist." }
     ]
   }
 ];

@@ -7629,3 +7629,26 @@ html[data-easy="on"] .ges-caution-pill .learn-more-pill{min-height:64px}
   border-radius:18px; padding:10px 14px;
   line-height:1.55;
 }
+
+/* Concordance + Topical Index v456 */
+.concordance{padding:16px}
+.concordance-teach{margin:6px 0 12px}
+.concordance-form{display:flex;gap:8px;flex-wrap:wrap}
+.concordance-input{flex:1 1 220px;min-height:52px;font:inherit;
+  padding:10px 14px;border-radius:16px;
+  border:2px solid var(--control-border);
+  background:var(--surface);color:var(--text)}
+.concordance-starters{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.concordance-summary{font-weight:bold}
+.concordance-book{margin:10px 0;border:2px solid var(--control-border);
+  border-radius:18px;padding:10px 14px;background:var(--chip)}
+.concordance-book summary{cursor:pointer;font-weight:bold;
+  min-height:44px;display:flex;align-items:center}
+.concordance-row{padding:10px 0;border-top:1px solid var(--control-border)}
+.concordance-ref{min-height:48px}
+.concordance-quote{margin:6px 0 0}
+.concordance-trail-btn{display:block;margin:10px auto;min-height:52px}
+.topical-index-search{width:100%;min-height:52px;font:inherit;
+  padding:10px 14px;border-radius:16px;margin:8px 0 12px;
+  border:2px solid var(--control-border);
+  background:var(--surface);color:var(--text)}

@@ -181,7 +181,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         <button id="settingsListenSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Listen</strong><span id="settingsListenStatus">Normal speed</span></button>
         <button id="settingsBackupSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Backup</strong><span id="settingsBackupStatus">Never backed up</span></button>
         <button id="settingsOfflineSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Offline</strong><span id="settingsOfflineStatus">Offline: checking…</span></button>
-        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v455 · licenses</span></button>
+        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v456 · licenses</span></button>
         <button id="howtoBtn" class="settings-seed-pill settings-guide-seed" type="button"
           data-guide-context="settings" aria-haspopup="dialog"
           aria-expanded="false" aria-controls="seedPopup"
@@ -314,7 +314,7 @@ What happened, or what I wish for:</textarea>
       </div>
       <div id="settingsSourcesBody" class="settings-popup-body hidden">
         <p class="study-popup-intro">Where every word and source comes from.</p>
-        <p class="aa-version">Radar for Truth — v455</p>
+        <p class="aa-version">Radar for Truth — v456</p>
         <div class="study-popup-choices">
           <button id="bsbCountsChoice" class="study-popup-choice"
             type="button" aria-haspopup="dialog"
@@ -1141,9 +1141,14 @@ What happened, or what I wish for:</textarea>
           <strong>Follow the Doctrine</strong>
           <span class="study-card-progress" data-study-progress="doctrine"></span>
         </button>
+        <button class="study-seed-pill" type="button" data-study-seed="concordance" aria-haspopup="dialog"
+          aria-expanded="false" aria-controls="seedPopup">
+          <strong>Concordance</strong>
+          <span class="study-card-progress" data-study-progress="concordance"></span>
+        </button>
         <button class="study-seed-pill" type="button" data-study-seed="topics-foundations" aria-haspopup="dialog"
           aria-expanded="false" aria-controls="seedPopup">
-          <strong>Topics &amp; Foundations</strong>
+          <strong>Topical Index</strong>
           <span class="study-card-progress" data-study-progress="topics-foundations"></span>
         </button>
         <button class="study-seed-pill" type="button" data-study-seed="plans" aria-haspopup="dialog"
@@ -1160,6 +1165,7 @@ What happened, or what I wish for:</textarea>
       <div class="study-seed-panel hidden" id="studySeedPanel-doctrine"></div>
       <div class="study-seed-panel hidden" id="studySeedPanel-topics-foundations"></div>
       <div class="study-seed-panel hidden" id="studySeedPanel-plans"></div>
+      <div class="study-seed-panel hidden" id="studySeedPanel-concordance"></div>
       <div id="pickupCard" class="pickup-card hidden">
         <div id="pickupBody" class="pickup-body"></div>
       </div>
@@ -1338,7 +1344,7 @@ What happened, or what I wish for:</textarea>
       <div id="studyBody-topics" class="fold-body study-body hidden">
     <div class="card">
       <h2>Topics</h2>
-      <p class="study-subtitle">Twelve everyday questions answered with Scripture.</p>
+      <p class="study-subtitle">Subjects A–Z, gathered verses — an editorial selection, exact BSB.</p>
       <p class="note">Radar selection · exact BSB.</p>
       <div id="topicsList"></div>
     </div>
@@ -1724,7 +1730,7 @@ What happened, or what I wish for:</textarea>
           <p>Write a line if you like. <strong>Save to Journal</strong> saves word + note together. References become links.</p>
           <p>Saved words grow in Study's garden. Time away costs nothing.</p></section>
         <section class="guide-chunk"><h4>7 · Study &amp; Settings</h4>
-          <p>Study: one next step, then Trails · Doctrine · Topics &amp; Foundations · Plans. Pills open choices. Garden rests last.</p>
+          <p>Study: one next step, then Trails · Doctrine · Concordance · Topical Index · Plans. Pills open choices. Garden rests last.</p>
           <p>Radar selection · Scripture quoted exactly. Settings: switches, then pills.</p></section>
       </div>
       </div>

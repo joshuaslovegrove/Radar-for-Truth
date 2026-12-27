@@ -10188,6 +10188,32 @@ via OpenBible.info are CC BY 4.0. Full list in
     Extract, Compare, and citations stand.
     Nothing removed. Cache v455.
 
+225hl. Concordance + Topical Index v456 (Joshua
+    Dec 27 2026, 6:26 PM: "Yes go ahead and
+    do them both," after the look-first
+    mockup). Concordance is a Study seed:
+    follow an exact English form through every
+    verse it stands in, Bible order, grouped
+    by book, first mention starred (grace:
+    127 verses, 136 mentions, Ezra 9:8 to
+    Revelation 22:21), exact BSB highlighted,
+    Read road per verse with return. A
+    Strong's number opens the original lemma
+    trail — English and original separate and
+    labeled, never blended. Guided teaches
+    first-mention-first, Expand walks plainly,
+    Reference keeps trails separate; Kid rests
+    it. Any tapped word carries "See its
+    whole trail — Concordance." Topical Index
+    renames the Topics door and grows it to
+    24 subjects A-Z (12 new: Courage, Faith,
+    Generosity, Grace, Humility, Joy,
+    Kindness, Love, Mercy, Patience, Peace,
+    Truth), search door atop, editorial
+    selection named plainly — chosen by
+    people, not Scripture itself. Nothing
+    removed. Cache v456.
+
 ## Design hierarchy (for builders)
 
 Moved out of the reader Guide in v377; readers
