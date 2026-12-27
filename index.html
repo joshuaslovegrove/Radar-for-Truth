@@ -167,7 +167,7 @@ if(q.get('mode')==='kid')document.body.classList.add('trail-focus');}}catch(e){}
         <button id="settingsListenSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Listen</strong><span id="settingsListenStatus">Normal speed</span></button>
         <button id="settingsBackupSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Backup</strong><span id="settingsBackupStatus">Never backed up</span></button>
         <button id="settingsOfflineSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Offline</strong><span id="settingsOfflineStatus">Offline: checking…</span></button>
-        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v346 · licenses</span></button>
+        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v347 · licenses</span></button>
         <button id="howtoBtn" class="settings-seed-pill settings-guide-seed" type="button"
           data-guide-context="settings" aria-haspopup="dialog"
           aria-expanded="false" aria-controls="seedPopup"
@@ -302,7 +302,7 @@ What happened, or what I wish for:</textarea>
       </div>
       <div id="settingsSourcesBody" class="settings-popup-body hidden">
         <p class="study-popup-intro">Where every word and source comes from.</p>
-        <p class="aa-version">Radar for Truth — v346</p>
+        <p class="aa-version">Radar for Truth — v347</p>
         <div class="study-popup-choices">
           <button id="bsbCountsChoice" class="study-popup-choice"
             type="button" aria-haspopup="dialog"
@@ -764,6 +764,21 @@ What happened, or what I wish for:</textarea>
            true story match carry a plain Read story
            button up top; no match, no button. -->
       <div id="kidReadStory" class="kid-read-story hidden"></div>
+      <details class="honesty-fold about-view-fold">
+        <summary>ⓘ About this view</summary>
+        <p class="note"><strong>Scripture:</strong> the chapter
+          stands in exact BSB words, never rewritten. Editorial
+          headings are labeled, not Scripture.</p>
+        <p class="note"><strong>Tap any word:</strong> traced
+          words show their Hebrew or Greek root; untraced words
+          say so plainly — never guessed. Underlined words
+          carry a deep dive when Study marks stand on.</p>
+        <p class="note"><strong>Quiet labels:</strong> a small
+          ◐ line marks Radar or source background beside the
+          text. The label stays; it just speaks softer.</p>
+        <p class="note"><strong>More:</strong> Overview &amp; key
+          words above, or the Guide at the top.</p>
+      </details>
     </div>
 
     <div id="pickerPanel" class="picker-panel hidden" role="dialog" aria-modal="true" aria-label="Choose book and chapter">
@@ -797,8 +812,7 @@ What happened, or what I wish for:</textarea>
       <article id="contextCard" class="card context hidden" aria-label="Chapter overview"></article>
     </div>
 
-    <p class="legend" id="marksLegend"><span class="deep-example">Underlined words</span> carry a deep dive.
-      Every word is tappable. Words without an underline say plainly if they are not yet traced.</p>
+    <p class="legend" id="marksLegend"><span class="deep-example">Underlined</span> = deep dive. Every word taps; untraced words say so.</p>
 
     <h2 id="chapterHeading" class="chapter-heading"></h2>
     <!-- Deep-link landing v191: the shared verse is
@@ -928,6 +942,20 @@ What happened, or what I wish for:</textarea>
   <section id="view-study" class="view hidden" hidden aria-hidden="true" inert>
     <div id="studyDashboard">
       <h2 id="studyHeading" tabindex="-1">Study</h2>
+      <details class="honesty-fold about-view-fold">
+        <summary>ⓘ About this view</summary>
+        <p class="note"><strong>Scripture:</strong> every verse
+          here is quoted exactly from the BSB.</p>
+        <p class="note"><strong>Radar selection:</strong> trails,
+          topics, plans, and prompts are Radar's arrangement —
+          editorial help, labeled with a quiet ◐ line, never
+          Scripture.</p>
+        <p class="note"><strong>Grace:</strong> no streaks, no
+          scores, nothing owed for time away. Saved words only
+          grow forward.</p>
+        <p class="note"><strong>More:</strong> each pill opens
+          its own choices; the Guide explains the whole road.</p>
+      </details>
       <!-- Engagement v332: one calm Quiet Read pill
            atop Study. Radar selection, exact BSB;
            no streak, no guilt if skipped. -->
@@ -1226,6 +1254,17 @@ What happened, or what I wish for:</textarea>
   <section id="view-search" class="view hidden" hidden aria-hidden="true" inert>
     <div class="search-hero">
       <h2>Search</h2>
+      <details class="honesty-fold about-view-fold">
+        <summary>ⓘ About this view</summary>
+        <p class="note"><strong>Scripture:</strong> results quote
+          exact BSB verses; tap one to read it in place.</p>
+        <p class="note"><strong>Ways in:</strong> a word, a
+          phrase, a reference like John 3:16, or a Strong's
+          number like H2617.</p>
+        <p class="note"><strong>Quiet labels:</strong> a small
+          ◐ line marks Radar selection or background beside a
+          verse — the verse itself stays exact.</p>
+      </details>
       <label class="sr-only" for="searchInput">Search the whole Bible</label>
       <div class="search-row search-main-row">
         <input id="searchInput" type="search" autocomplete="off"
@@ -1268,6 +1307,17 @@ What happened, or what I wish for:</textarea>
         <h2>Journal</h2>
         <p id="journalTodayLabel" class="journal-today-label"></p>
       </div>
+        <details class="honesty-fold about-view-fold">
+          <summary>ⓘ About this view</summary>
+          <p class="note"><strong>Yours:</strong> notes and
+            check-ins save on this device only. Radar has no
+            lock or PIN — the privacy line above says more.</p>
+          <p class="note"><strong>Scripture:</strong> @verse and
+            + Current Verse tag the exact passage; your words
+            stay yours, never blended into the text.</p>
+          <p class="note"><strong>Grace:</strong> one honest line
+            is a complete entry. No streaks, nothing owed.</p>
+        </details>
       <div class="journal-privacy-row">
         <p class="note journal-privacy-line">Saved on this device
           · no lock or PIN · <span id="journalLastBackup">Never
@@ -1535,7 +1585,8 @@ What happened, or what I wish for:</textarea>
         <section class="guide-chunk"><h4>1 · Pills and Points</h4>
           <p><strong>Pills:</strong> tap one choice at a time. Close returns exact.</p>
           <p><strong>Points:</strong> one idea per bullet. Best point first, then the rest.</p>
-          <p>Less clutter. Scripture and source words stay whole.</p></section>
+          <p>Less clutter. Scripture and source words stay whole.</p>
+          <p><strong>◐ Quiet labels:</strong> a small ◐ line marks Radar or source background beside exact Scripture. <strong>ⓘ About this view</strong> gathers each screen's explanations behind one pill.</p></section>
         <section class="guide-chunk"><h4>2 · Listen &amp; Search</h4>
           <p>Find or hear the passage first. Tap <strong>▶ Listen</strong> to hear the chapter. Tap a verse number to start there.</p>
           <p>Search a word, phrase, reference, or Strong's number like H2617.</p></section>

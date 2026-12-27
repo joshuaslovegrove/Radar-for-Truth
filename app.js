@@ -1,3 +1,4 @@
+/* About this view + quiet labels v347 (Joshua Dec 26, 2026 7:28 PM): secondary explanations collapse behind one ⓘ About this view pill per main view (Read, Search, Study, Journal) opening points in place via the Learn more popup road, Close returns exact, Trail-focus rests it; Scripture-vs-editorial distinction lines stay at point of use but speak softer — smaller text with a subtle ◐ mark, full label words kept, Kid retelling label and trust bar keep full size. BSB untouched. Cache v347. */
 /* Flow continuity v346 (Joshua Dec 26, 2026 7:10 PM Gemini audit spec): silent next-chapter pre-fetch 2s after a chapter renders (small book/structure files only when uncached; large traced/morphology shards only when already kept on the device; data-saver, slow connection, offline, and Trail-focus rest it; stale work cancelled); exact Read scroll and top verse recalled across bottom-tab switches; universal round-trip return pill (Return to 3-Minute Quiet Read / Reading Plans / Topics / Personal Foundations / Follow the Doctrine) into Read or Journal, one pill, dismissible, Esc returns (dismisses while typing), exact origin scroll restored, Quiet Read popup reopened at its scroll. BSB untouched. Cache v346. */
 /* Study habits v345 (Joshua Dec 26, 2026 7:08 PM Gemini audit spec): Quiet Read steps framed Observe / Understand / Apply; Repeated-in-this-chapter chip beneath the pinned verse (exact English form or same traced Strong's lemma, tap returns with matches softly highlighted, dismiss tap/Esc); Guide How to study \u00b7 4 Berean habits row with Try 3-Minute Quiet Read road. No streaks, scores, or timers. BSB untouched. Cache v345. */
 /* Garden pill + popup v344 (Joshua Dec 26, 2026 5:27 PM): Garden pill breaks open into a popup — filter pills, then one pill per growth stage with true counts, each stage nested with its words; Study carries no long garden scroll. BSB untouched. Cache v344. */
@@ -30769,7 +30770,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v346";
+const OFFLINE_CACHE = "radar-reference-completion-v347";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

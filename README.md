@@ -6060,3 +6060,23 @@ via OpenBible.info are CC BY 4.0. Full list in
       typing. One pill at a time.
     Download All unchanged, 217 files, about
     92 MB. Cache v346.
+
+225dg. About this view + quiet labels v347
+    (Dec 26, 2026; Joshua 7:28 PM).
+    Points:
+    - Secondary explanations collapse
+      behind one ⓘ About this view
+      pill on each main view — Read,
+      Search, Study, Journal. It opens
+      points in place; Close returns
+      exact. Trail-focus rests it.
+    - Scripture-vs-editorial lines
+      stay at point of use but speak
+      softer: smaller text with a
+      subtle ◐ mark, full label words
+      kept. Kid retelling label and
+      the trust bar keep full size.
+    - Guide Pills and Points names
+      the ◐ mark and the About pill.
+    Download All unchanged, 217 files, about
+    92 MB. Cache v347.

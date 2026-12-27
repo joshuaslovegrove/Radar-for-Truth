@@ -5980,3 +5980,47 @@ html[data-easy="on"] .repeat-bar{min-height:60px}
 .guide-habits-try{margin-top:14px;min-height:48px}
 html[data-easy="on"] .guide-habits-try{min-height:60px}
 @media print{.panel-verse-repeat,.repeat-bar{display:none !important}}
+
+/* About this view + quiet labels v347 (Joshua
+   Dec 26, 2026 7:28 PM): one quiet pill per main
+   view gathers secondary explanations; distinction
+   lines stay at point of use, smaller, with a
+   subtle ◐ mark. Full label words kept. Kid
+   retelling label (.kid-story-label) and the
+   trust bar keep full size on purpose. */
+.about-view-fold{display:inline-block;margin:2px 0 6px}
+.about-view-fold .learn-more-pill{
+  font-size:.85em;font-weight:normal;
+  text-decoration:none;padding:8px 16px;
+}
+body.trail-focus .about-view-fold{display:none}
+.guided-context-tag,.everyday-tag,.culture-card-tag,
+.concrete-picture-tag,.who-where-tag,.kid-picture-it-tag,
+.life-moment-tag,.read-together-tag,.quiet-read-tag,
+.recall-tag,.study-seeds-note,.quiet-read-entry-note{
+  font-size:.78em;line-height:1.45;color:var(--muted);
+}
+.guided-context-tag::before,.everyday-tag::before,
+.culture-card-tag::before,.concrete-picture-tag::before,
+.who-where-tag::before,.kid-picture-it-tag::before,
+.life-moment-tag::before,.read-together-tag::before,
+.quiet-read-tag::before,.recall-tag::before,
+.study-seeds-note::before,.quiet-read-entry-note::before{
+  content:"◐ " / "";
+}
+.legend,.study-subtitle{font-size:.8em}
+html[data-easy="on"] .guided-context-tag,
+html[data-easy="on"] .everyday-tag,
+html[data-easy="on"] .culture-card-tag,
+html[data-easy="on"] .concrete-picture-tag,
+html[data-easy="on"] .who-where-tag,
+html[data-easy="on"] .kid-picture-it-tag,
+html[data-easy="on"] .life-moment-tag,
+html[data-easy="on"] .read-together-tag,
+html[data-easy="on"] .quiet-read-tag,
+html[data-easy="on"] .recall-tag,
+html[data-easy="on"] .study-seeds-note,
+html[data-easy="on"] .quiet-read-entry-note,
+html[data-easy="on"] .legend,
+html[data-easy="on"] .study-subtitle{font-size:.88em}
+@media print{.about-view-fold{display:none !important}}
