@@ -1,3 +1,4 @@
+/* Meta next cut v378 (Joshua Dec 26, 2026 8:57 PM): About this view cut from Search, Study, and Journal too — no About pill on any tab surface. Search box, Quiet Read, and note/Save stand first; moved explanations live in Guide beside Opening a word. Read legend dismissal state untouched. BSB untouched. Cache v378. */
 /* Meta audit v377 (Joshua Dec 26, 2026 8:53 PM): About this view cut from Read entirely — Scripture first, one dismissible legend line (marks on or off) teaches tap-any-word, explanation lives in Guide. Builder hierarchy lines (size/contrast/spacing stack, diagnostic) leave the reader Guide for the README. Plain sense label names Radar's plain words beside the meaning. First-timer coach names the worry teaching (Matthew 6:25-32) behind 6:33 and offers Read the chapter. Journal exports read Keep a copy. Claims checked: tap-any-word, offline-after-download, tier sizes, and no-tracking parenthesis already qualified in meta/README/manifest. BSB untouched. Cache v377. */
 /* Diagnostic questions v376 (Joshua Dec 26, 2026 8:20 PM): every screen audited against six questions — single most important thing, eye lands in 1-2 seconds, secondary quieter, breathing room, thumb reach, calm not competitive. Search box and Study Quiet Read now stand before About this view so the eye lands on the work first; Guide Pills and Points names the questions and each screen answer. BSB untouched. Cache v376. */
 /* Hierarchy stack v375 (Joshua Dec 26, 2026 8:20 PM): Guide Pills and Points now audits hierarchy in order of strength — Size, Contrast / Color, Spacing, Position, Weight / Typography, Grouping, Elevation, Motion — with the Guide lines reordered to match and the stack named plainly: when order feels weak, check in that order, most fixes live in the first three or four, and motion comes last and never carries the order alone. No visual change beyond Guide order; BSB untouched. Cache v375. */
@@ -31180,7 +31181,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v377";
+const OFFLINE_CACHE = "radar-reference-completion-v378";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

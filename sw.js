@@ -1,3 +1,4 @@
+/* v378 Meta next cut: About pills cut from every tab; explanations in Guide. */
 /* v377 Meta audit: Read About cut, legend dismissible, Guide builder lines to README. */
 /* v375 hierarchy stack: Guide lines in order of strength, stack named, check first three or four first. */
 /* v374 motion & focus: gentle panel/sheet motion, clear focus and pressed states, reduced motion rests movement. */
@@ -804,7 +805,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v377";
+const CACHE = "radar-reference-completion-v378";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest

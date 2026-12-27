@@ -7027,6 +7027,24 @@ via OpenBible.info are CC BY 4.0. Full list in
     Download All unchanged, 217 files, about
     92 MB. Cache v377.
 
+225el. Meta next cut v378
+    - About this view cut
+      from Search, Study,
+      and Journal too. No
+      About pill stands on
+      any tab surface.
+    - Search box, Quiet
+      Read, and note/Save
+      stand first; moved
+      explanations live in
+      Guide beside Opening
+      a word.
+    - Read legend dismissal
+      state untouched.
+    BSB untouched.
+    Download All unchanged, 217 files, about
+    92 MB. Cache v378.
+
 ## Design hierarchy (for builders)
 
 Moved out of the reader Guide in v377; readers

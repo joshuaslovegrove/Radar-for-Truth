@@ -6019,20 +6019,14 @@ html[data-easy="on"] .repeat-bar{min-height:60px}
 html[data-easy="on"] .guide-habits-try{min-height:60px}
 @media print{.panel-verse-repeat,.repeat-bar{display:none !important}}
 
-/* About this view + quiet labels v347 (Joshua
+/* About pills + quiet labels v347 (Joshua
    Dec 26, 2026 7:28 PM): one quiet pill per main
    view gathers secondary explanations; distinction
    lines stay at point of use, smaller, with a
    subtle ◐ mark. Full label words kept. Kid
    retelling label (.kid-story-label) and the
    trust bar keep full size on purpose. */
-.about-view-fold{display:inline-block;margin:2px 0 6px}
-.about-view-fold .learn-more-pill{
-  font-size:.85em;font-weight:normal;
-  text-decoration:none;padding:8px 16px;
-}
-body.trail-focus .about-view-fold{display:none}
-.guided-context-tag,.everyday-tag,.culture-card-tag,
+body.trail-focus .guided-context-tag,.everyday-tag,.culture-card-tag,
 .concrete-picture-tag,.who-where-tag,.kid-picture-it-tag,
 .life-moment-tag,.read-together-tag,.quiet-read-tag,
 .recall-tag,.study-seeds-note,.quiet-read-entry-note{
@@ -6061,7 +6055,7 @@ html[data-easy="on"] .study-seeds-note,
 html[data-easy="on"] .quiet-read-entry-note,
 html[data-easy="on"] .legend,
 html[data-easy="on"] .study-subtitle{font-size:.88em}
-@media print{.about-view-fold{display:none !important}}
+
 
 /* Disclaimer once v352: one-time quiet line on
    the first word dive teaching the tiny label. */
@@ -6376,8 +6370,7 @@ html[data-easy="on"] .settings-summary-rows .settings-seed-pill{min-height:64px}
 .journal-canvas textarea{min-height:96px}
 .journal-past-label{font-weight:bold;color:var(--muted);margin:20px 4px 4px;letter-spacing:.02em}
 .journal-delete-btn{min-height:48px;margin-top:8px}
-#view-journal .about-view-fold{margin:18px 4px 6px}
-html[data-easy="on"] .journal-overflow-btn{min-height:60px}
+#view-journal html[data-easy="on"] .journal-overflow-btn{min-height:60px}
 html[data-easy="on"] .journal-overflow-menu .btn{min-height:60px}
 html[data-easy="on"] .journal-prompt-fold > summary{min-height:60px}
 @media print{.journal-overflow,.journal-prompt-fold{display:none !important}}
