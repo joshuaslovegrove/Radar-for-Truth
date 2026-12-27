@@ -9895,6 +9895,22 @@ via OpenBible.info are CC BY 4.0. Full list in
     word, check, and pressed, never icon or
     color alone. Cache v434.
 
+225gq. Drawer scroll v435 (Joshua Dec 27 2026,
+    1:00 PM, screenshot Joshua 24:2 in
+    Reference: "It won't let me scroll in
+    it"): the Compare tiers drawer stood
+    inline taller than the screen, and
+    scrolling the page past 160 px to read
+    it closed the verse pill. Now the
+    drawer scrolls inside itself — own
+    region capped at 68dvh, contained
+    overscroll, touch pan-y — page scroll
+    never closes a pill carrying an open
+    Compare tiers or Word-by-word box
+    (Close, outside tap, and Esc still do),
+    and opening Compare tiers brings the
+    drawer top into view. Cache v435.
+
 ## Design hierarchy (for builders)
 
 Moved out of the reader Guide in v377; readers

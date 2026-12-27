@@ -7345,7 +7345,13 @@ html[data-easy="on"] .note-dot{
 @media print{.note-dot{display:none !important}}
 
 /* Berean tiers v429: Compare tiers panel in verse pill */
-.compare-tiers{flex-basis:100%;text-align:left;margin-top:8px}
+.compare-tiers{flex-basis:100%;text-align:left;margin-top:8px;
+  /* v435 drawer scroll: own region, contained */
+  max-height:min(68dvh,720px);overflow-y:auto;
+  overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;touch-action:pan-y;
+  scroll-margin-top:76px;padding-right:4px;
+  scrollbar-gutter:stable}
 .tier-pill-row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
 .tier-pill{min-height:48px}
 .tier-pill[aria-pressed="true"]{outline:2px solid currentColor;outline-offset:2px}

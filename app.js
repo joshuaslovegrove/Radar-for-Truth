@@ -1,3 +1,15 @@
+/* Drawer scroll v435 (Joshua Dec 27 2026
+   1:00 PM, screenshot Joshua 24:2 Reference:
+   "It won't let me scroll in it"): the
+   Compare tiers drawer stood inline taller
+   than the screen, and scrolling the page
+   past 160 px to read it closed the pill.
+   Now the drawer scrolls inside itself
+   (own region, contained overscroll), page
+   scroll never closes a pill carrying an
+   open Compare tiers or Word-by-word box,
+   and opening Compare tiers brings the
+   drawer top into view. Cache v435. */
 /* Verse-number tap v434 (Joshua Dec 27 2026
    12:48 PM: "When I tap a verse number
    nothing happens"): the verse action pill
@@ -3824,7 +3836,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 434;
+const RADAR_BUILD = 435;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -19062,6 +19074,13 @@ function openCompareTiers(pill, b, c, v, ref, btn) {
   });
   btn.after(box);
   show(diveMode === "heavy" ? "stacked" : "pair");
+  /* v435: drawer top where the eye is; the
+     drawer then scrolls inside itself. */
+  box.scrollTop = 0;
+  if (box.scrollIntoView) {
+    try { box.scrollIntoView({ block: "start",
+      behavior: "auto" }); } catch (e) {}
+  }
 }
 
 function openVersePill(v, numEl) {
@@ -19319,6 +19338,12 @@ document.addEventListener("click", ev => {
 });
 window.addEventListener("scroll", () => {
   if (!versePillEl) return;
+  /* v435: an open Compare tiers drawer (or
+     Word-by-word box) is being read — page
+     scroll must never close it mid-read.
+     Close, outside tap, and Esc still do. */
+  if (versePillEl.querySelector(
+      ".compare-tiers, .word-by-word")) return;
   /* v434: opening the pill shifts layout and
      scrolls it into view — that scroll, and
      small settles after a tap, must not close
@@ -37936,7 +37961,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v434";
+const OFFLINE_CACHE = "radar-reference-completion-v435";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
