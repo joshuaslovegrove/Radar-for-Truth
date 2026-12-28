@@ -1,3 +1,17 @@
+/* Final quality v488 (Joshua Dec 28 2026
+   3:39 + 3:42 AM, ChatGPT less-visible
+   areas + seven principles, fix what's
+   real, one last pass): bare failure
+   flashes now name the next step — Copy,
+   Share, and Image failed each say tap to
+   try again. README gains the five-
+   question quality standard and the
+   deliberately-not-added record. First
+   use, contrast, focus, touch targets,
+   offline checks, encrypted-backup
+   refusal, recovery chain, and named
+   errors already stood. No new feature.
+   Know when to stop. Cache v488. */
 /* Consistency v487 (Joshua Dec 28 2026
    3:34 AM, ChatGPT app-wide list, fix
    what's real): one term for the study
@@ -4097,7 +4111,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 487;
+const RADAR_BUILD = 488;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -20173,7 +20187,7 @@ function openCompareTiers(pill, b, c, v, ref, btn) {
     cb.addEventListener("click", ev => {
       ev.stopPropagation();
       copyTextToClipboard(payload).then(ok => {
-        cb.textContent = ok ? "Copied ✓" : "Copy failed";
+        cb.textContent = ok ? "Copied ✓" : "Copy failed \u2014 tap to try again";
         setTimeout(() => {
           if (cb.isConnected) cb.textContent = label;
         }, 1800);
@@ -20682,12 +20696,12 @@ function openVersePill(v, numEl) {
     "Copy " + ref + " (BSB) with citation", btn => {
     const text = verseTextAt(b, c, v);
     if (text === null) {
-      btn.textContent = "Copy failed";
+      btn.textContent = "Copy failed \u2014 tap to try again";
       return;
     }
     const payload = '"' + text + '" — ' + ref + " (BSB)";
     copyTextToClipboard(payload).then(ok => {
-      btn.textContent = ok ? "Copied ✓" : "Copy failed";
+      btn.textContent = ok ? "Copied ✓" : "Copy failed \u2014 tap to try again";
       setTimeout(() => {
         if (btn.isConnected) btn.textContent =
           effectiveReadingTier() === "standard"
@@ -20698,7 +20712,7 @@ function openVersePill(v, numEl) {
   mkCopy("Copy with roots", "Copy " + ref +
     " with traced word roots", btn => {
     const text = verseTextAt(b, c, v);
-    if (text === null) { btn.textContent = "Copy failed"; return; }
+    if (text === null) { btn.textContent = "Copy failed \u2014 tap to try again"; return; }
     const seen = new Set(); const lines = [];
     standaloneTokens(text).forEach(tok => {
       const e = entryFor(tok, b);
@@ -20716,7 +20730,7 @@ function openVersePill(v, numEl) {
         : "No traced word roots in this verse yet — " +
           "nothing guessed.");
     copyTextToClipboard(payload).then(ok => {
-      btn.textContent = ok ? "Copied ✓" : "Copy failed";
+      btn.textContent = ok ? "Copied ✓" : "Copy failed \u2014 tap to try again";
       setTimeout(() => {
         if (btn.isConnected) btn.textContent = "Copy with roots";
       }, 1800);
@@ -20724,7 +20738,7 @@ function openVersePill(v, numEl) {
   });
   mkCopy("Copy Link", "Copy link to " + ref, btn => {
     copyTextToClipboard(deepLinkUrl(b, c, v, "")).then(ok => {
-      btn.textContent = ok ? "Link copied ✓" : "Copy failed";
+      btn.textContent = ok ? "Link copied ✓" : "Copy failed \u2014 tap to try again";
       setTimeout(() => {
         if (btn.isConnected) btn.textContent = "Copy Link";
       }, 1800);
@@ -20733,7 +20747,7 @@ function openVersePill(v, numEl) {
   mkCopy("Share", "Share " + ref, btn => {
     const text = verseTextAt(b, c, v);
     if (text === null) {
-      btn.textContent = "Share failed";
+      btn.textContent = "Share failed \u2014 tap to try again";
       return;
     }
     shareTextSnippet(
@@ -20889,10 +20903,10 @@ function paintRangeBar() {
         const t = verseTextAt(rangeSel.b, rangeSel.c, v);
         if (t && t.trim()) parts.push(t);
       }
-      if (!parts.length) { btn.textContent = "Copy failed"; return; }
+      if (!parts.length) { btn.textContent = "Copy failed \u2014 tap to try again"; return; }
       copyTextToClipboard('"' + parts.join(" ") + '" \u2014 ' +
         rangeRefText() + " (BSB)").then(ok => {
-        btn.textContent = ok ? "Copied \u2713" : "Copy failed";
+        btn.textContent = ok ? "Copied \u2713" : "Copy failed \u2014 tap to try again";
         setTimeout(() => {
           if (btn.isConnected) btn.textContent = "Copy";
         }, 1800);
@@ -21514,7 +21528,7 @@ function saveImageCard(node, btn) {
       if (btn.isConnected) btn.textContent = restore;
     }, 2200);
   };
-  if (!verse) { feedback("Image failed"); return; }
+  if (!verse) { feedback("Image failed \u2014 tap to try again"); return; }
   let lemmaLine = "";
   if (node && node.type === "entry") {
     const e = byId[node.id];
@@ -21549,7 +21563,7 @@ function saveImageCard(node, btn) {
   const canvas = document.createElement("canvas");
   canvas.width = W; canvas.height = H;
   const ctx = canvas.getContext("2d");
-  if (!ctx) { feedback("Image failed"); return; }
+  if (!ctx) { feedback("Image failed \u2014 tap to try again"); return; }
   ctx.fillStyle = dark ? "#141413" : "#FAF8F5";
   ctx.fillRect(0, 0, W, H);
   ctx.strokeStyle = dark ? "#D4A03C" : "#8A6414";
@@ -21604,7 +21618,7 @@ function saveImageCard(node, btn) {
   const filename = "radar-" +
     ref.replace(/[^A-Za-z0-9]+/g, "-") + ".png";
   const deliver = blob => {
-    if (!blob) { feedback("Image failed"); return; }
+    if (!blob) { feedback("Image failed \u2014 tap to try again"); return; }
     const file = window.File
       ? new File([blob], filename, { type: "image/png" })
       : null;
@@ -21632,10 +21646,10 @@ function saveImageCard(node, btn) {
       a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 4000);
       feedback("Saved \u2713");
-    } catch (e) { feedback("Image failed"); }
+    } catch (e) { feedback("Image failed \u2014 tap to try again"); }
   };
   if (canvas.toBlob) canvas.toBlob(deliver, "image/png");
-  else feedback("Image failed");
+  else feedback("Image failed \u2014 tap to try again");
 }
 
 /* Panel navigation ease v116: while the reader
@@ -22000,7 +22014,7 @@ function shareTextSnippet(text, btn) {
     }, 1800);
   };
   const fallback = () => copyTextToClipboard(text)
-    .then(ok => feedback(ok ? "Copied ✓" : "Share failed"));
+    .then(ok => feedback(ok ? "Copied ✓" : "Share failed \u2014 tap to try again"));
   if (navigator.share) {
     return navigator.share({ text })
       .then(() => feedback("Shared ✓"))
@@ -26759,7 +26773,7 @@ function renderPanel() {
       studyOrigin[1], studyOrigin[2],
       currentDiveStrongs())).then(ok => {
       copyLinkBtn.textContent = ok
-        ? "Link copied \u2713" : "Copy failed";
+        ? "Link copied \u2713" : "Copy failed \u2014 tap to try again";
       setTimeout(() => {
         if (copyLinkBtn.isConnected) {
           copyLinkBtn.textContent = "Copy Link";
@@ -40959,7 +40973,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v487";
+const OFFLINE_CACHE = "radar-reference-completion-v488";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library

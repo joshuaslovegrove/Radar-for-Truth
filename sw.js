@@ -1,3 +1,4 @@
+/* v488 final quality (failure flashes name next step, README quality standard + not-added record; build announcement 488). */
 /* v487 consistency (Level terminology, ref-chip concordance, empty-state next steps; build announcement 487). */
 /* v486 Study desk (place card + grouped seeds with purpose lines; build announcement 486). */
 /* v484 Guide/Settings (beginner-first Guide, forgiving search, next-action roads, Settings group heads + Level description; build announcement 484). */
@@ -858,7 +859,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v487";
+const CACHE = "radar-reference-completion-v488";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
@@ -904,7 +905,7 @@ self.addEventListener("activate", e => {
          claim() already fired. */
       try {
         client.postMessage({ type: "radar-build-active",
-          build: 487 });
+          build: 488 });
       } catch (e) { /* tab already gone */ }
     })).catch(() => {}));
 });

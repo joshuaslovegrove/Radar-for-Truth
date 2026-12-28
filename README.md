@@ -10829,6 +10829,121 @@ via OpenBible.info are CC BY 4.0. Full list in
     stood. No new feature, no new
     navigation. Cache v487.
 
+225ir. Final quality v488 (Joshua Dec 28
+    2026, 3:39 + 3:42 AM, ChatGPT
+    less-visible areas + seven
+    principles, fix what's real, one
+    last pass). Fact-checked: first use
+    (Matthew 6:33, one legend), measured
+    contrast, visible focus, 48px+
+    touch targets, prose reading,
+    offline tiers with check and pinned
+    digests, encrypted backup wrong
+    password refused, recovery chain,
+    named errors, version in Sources,
+    and verify/audit/harness regression
+    already stood. Real gap fixed: bare
+    failure flashes — Copy, Share, and
+    Image failed now each name the next
+    step, tap to try again. Below: the
+    five-question quality standard and
+    the deliberately-not-added record,
+    so future suggestions meet the
+    reasons, not just a no. No new
+    feature. Know when to stop.
+    Cache v488.
+
+## Quality standard — five questions
+
+Every screen, feature, and update must
+pass all five before it ships:
+
+1. Is it accurate? Exact BSB words,
+   sources named with year, untraced
+   labeled, nothing guessed, no
+   explanation more certain than its
+   evidence.
+2. Is it clear? Plain words first,
+   one idea per point, the next step
+   named — including when something
+   fails.
+3. Is it easy to use? One obvious
+   first action, thumb-reach pills,
+   large text, visible focus, state
+   shown by word and check, never
+   color alone.
+4. Is its evidence or limitation
+   transparent? Scripture, retelling,
+   dictionary, commentary, and Radar
+   guidance labeled apart; limits
+   named where the reader meets them,
+   not buried.
+5. Does it work reliably on the
+   devices it supports? Offline tiers
+   checked against pinned digests,
+   backups rehearsed, recovery
+   fail-closed, verify and audit green
+   before every push, real journeys
+   walked end to end — passage to word
+   to commentary to Journal and back.
+
+Reliability is part of the product:
+offline use, backups, encryption,
+recovery, and updates are trust, not
+background plumbing. And restraint is
+a feature: not every screen needs
+another improvement.
+
+## Deliberately not added
+
+Kept out on purpose, with reasons, so
+the vision holds when suggestions pull
+the other way:
+
+- Accounts, ads, tracking, cloud sync,
+  a journal server. The journal lives
+  on the reader's device; exported
+  files are the copy that travels.
+- Streaks, scores, guilt, productivity
+  dashboards. Grace, no streaks; the
+  journey always continues.
+- Guessed meanings, paraphrase dressed
+  as Scripture, commentary blended
+  into BSB words. Untraced says so.
+- Copyrighted text. Public domain
+  only, no exceptions — requests for
+  copyrighted books are declined
+  kindly, with the reason named.
+- Hiding evidence to fix density.
+  Source names, dates, and uncertainty
+  labels stand; organization carries
+  the clarity instead.
+- Another mode, settings screen, or
+  onboarding wizard. Kid, Guided,
+  Expand, Reference are depths of one
+  journey; simplicity is the default,
+  not a limitation.
+- A published personal email address
+  baked into the app. The request road
+  copies a starter; the reader sends
+  it where Radar was shared with them.
+- Nagging backup-password rehearsal.
+  Test a backup stands ready; Radar
+  will not nag.
+- Partial reset of reading
+  preferences. The states interlock;
+  each control already reverses in
+  one tap, and journal, progress, and
+  backups are never reset.
+- Moving the reading-tier choice out
+  from between Prev and Next. It
+  stands where curious readers find
+  it (Joshua, Dec 27, 2026).
+- An exhaustive Strong's occurrence
+  concordance bundle. The lemma trail
+  carries the same road without the
+  weight.
+
 ## Design hierarchy (for builders)
 
 Moved out of the reader Guide in v377; readers
