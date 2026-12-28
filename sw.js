@@ -1,3 +1,4 @@
+/* v514 Backup milestone + note focus + Read-Journal bridge (build announcement 514). */
 /* v513 Inline accordion parity (build announcement 513). */
 /* v512 Level hierarchy (build announcement 512). */
 /* v509 First hint, browser escape, pre-warm (build announcement 509). */
@@ -875,7 +876,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v513";
+const CACHE = "radar-reference-completion-v514";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
@@ -921,7 +922,7 @@ self.addEventListener("activate", e => {
          claim() already fired. */
       try {
         client.postMessage({ type: "radar-build-active",
-          build: 513 });
+          build: 514 });
       } catch (e) { /* tab already gone */ }
     })).catch(() => {}));
 });

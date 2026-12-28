@@ -1,3 +1,14 @@
+/* Backup milestone + note focus + Read-Journal
+   bridge v514 (Joshua Dec 28 2026 3:00-3:08
+   PM): Journal single-line milestone banner
+   at 3 saved notes and Never backed up,
+   Export (.json) pill beside it, dismissed
+   or exported retires it for good, no nag
+   timers; Save & note focuses in the word
+   dive and Journal check-in; quiet \u270e by
+   the verse number peeks your own note
+   inline, locked journal never leaks text.
+   Cache v514. */
 /* Inline accordion parity v513 (Joshua Dec 28 2026
    3:00 PM): Root/Branch drawers, lexicon and
    dictionary pills, Fruit, Who & Where full
@@ -4447,7 +4458,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 513;
+const RADAR_BUILD = 514;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -8988,7 +8999,8 @@ function backupSafetyState() {
   const s = store.get("backupSafety", null);
   const out = { lastExportAt: null,
     entriesAtExport: 0, dismissedAt: null,
-    entriesAtDismiss: 0, itemsAtDismiss: 0 };
+    entriesAtDismiss: 0, itemsAtDismiss: 0,
+    milestone: null };
   if (s && typeof s === "object" && !Array.isArray(s)) {
     if (typeof s.lastExportAt === "string" &&
         !isNaN(Date.parse(s.lastExportAt))) {
@@ -9009,6 +9021,10 @@ function backupSafetyState() {
     if (Number.isInteger(s.itemsAtDismiss) &&
         s.itemsAtDismiss >= 0) {
       out.itemsAtDismiss = s.itemsAtDismiss;
+    }
+    if (s.milestone === "dismissed" ||
+        s.milestone === "exported") {
+      out.milestone = s.milestone;
     }
   }
   return out;
@@ -9180,6 +9196,9 @@ function backupSafetyDue() {
 }
 function recordBackupExport() {
   const s = backupSafetyState();
+  /* Milestone v514: exported retires the
+     Journal milestone banner for good. */
+  s.milestone = "exported";
   s.lastExportAt = new Date().toISOString();
   s.entriesAtExport =
     meaningfulJournalCount(journalEntriesRaw());
@@ -9192,13 +9211,53 @@ function recordBackupExport() {
 }
 function dismissBackupSafety() {
   const s = backupSafetyState();
+  s.milestone = "dismissed";
   s.dismissedAt = new Date().toISOString();
   s.entriesAtDismiss =
     meaningfulJournalCount(journalEntriesRaw());
   s.itemsAtDismiss = savedItemsSinceExport();
   saveBackupSafety(s);
 }
-let backupPromptMode = null; /* "first" | "safety" | "nudge" */
+/* Backup milestone v514 (Joshua Dec 28 2026
+   3:05 PM): one quiet single line inside the
+   Journal only, at 3 saved notes while the
+   status is still Never backed up, with the
+   existing Export (.json) road beside it.
+   Dismissed or exported, it never shows
+   again automatically — no nag timers, no
+   guilt. An earlier safety dismiss also
+   retires it. The Settings backup dot and
+   reminder stand as quiet roads, unchanged. */
+function backupMilestoneDue() {
+  const s = backupSafetyState();
+  if (s.lastExportAt || s.milestone ||
+      s.dismissedAt) return false;
+  if (typeof journalLockedNow === "function" &&
+      journalLockedNow()) return false;
+  return meaningfulJournalCount(
+    journalEntriesRaw()) >= 3;
+}
+function paintJournalBackupMilestone() {
+  const box = document.getElementById(
+    "journalBackupMilestone");
+  if (!box) return;
+  const due = backupMilestoneDue();
+  box.classList.toggle("hidden", !due);
+  if (!due) return;
+  const text = document.getElementById(
+    "journalBackupMilestoneText");
+  if (!text) return;
+  const n = meaningfulJournalCount(
+    journalEntriesRaw());
+  const kid = typeof diveMode !== "undefined" &&
+    diveMode === "kid";
+  text.textContent = kid
+    ? "Your journal only lives here \u2014 a " +
+      "grown-up can export a quick backup?"
+    : n + " notes saved only in this browser \u2014 " +
+      "export a quick backup?";
+}
+let backupPromptMode = null; /* "first" | "nudge" */
 function paintBackupNudge() {
   const box = document.getElementById("backupPrompt");
   if (!box) return;
@@ -9208,41 +9267,13 @@ function paintBackupNudge() {
       !box.classList.contains("hidden"));
     return;
   }
-  const walkOn = typeof walk !== "undefined" && walk;
-  const firstChapterOn =
-    typeof firstChapterActive === "function" &&
-    (firstChapterActive() || firstChapterDoneShowing);
-  /* Safety net v174 stands between the first
-     prompt and the 5-save nudge — one element,
-     never stacked, resting during walks and
-     the first chapter. */
-  if (!walkOn && !firstChapterOn && backupSafetyDue()) {
-    backupPromptMode = "safety";
-    box.classList.remove("hidden");
-    const kid = typeof diveMode !== "undefined" &&
-      diveMode === "kid";
-    document.getElementById("backupPromptText").textContent =
-      kid
-      ? "Your journal only lives here. A grown-up " +
-        "can export a copy to keep it safe. " +
-        lastBackupText() + "."
-      : "You have " + savedItemsSinceExport() +
-        " notes saved only in this browser. " +
-        "Export a quick backup?";
-    document.getElementById("backupPromptDismiss")
-      .setAttribute("aria-label",
-        "Dismiss backup safety prompt");
-    document.body.classList.add("backup-nudge-on");
-    if (typeof paintBackupReminder === "function") {
-      paintBackupReminder();
-    }
-    return;
-  }
+  paintJournalBackupMilestone();
   const n = savedNoteWordCount();
   const dismissedAt =
     store.get("backupNudgeDismissedAt", 0) || 0;
   const show = backupSafetyDue() && n >= 5 &&
-    n - dismissedAt >= 5;
+    n - dismissedAt >= 5 &&
+    backupSafetyState().milestone !== "dismissed";
   if (show) {
     backupPromptMode = "nudge";
     box.classList.remove("hidden");
@@ -21626,6 +21657,14 @@ function journalVerseNotes() {
 function applyNoteDots() {
   if (!els.verses) return;
   els.verses.querySelectorAll(".note-dot").forEach(d => d.remove());
+  /* Read-Journal bridge v514: a locked
+     journal (PIN or encrypted) never leaks
+     note text into Read — no \u270e stands
+     while locked. Kid keeps the mark: the
+     Journal itself stands in Kid, and the
+     peek names it your own note. */
+  if (typeof journalLockedNow === "function" &&
+      journalLockedNow()) return;
   let map;
   try { map = journalVerseNotes(); } catch (e) { return; }
   if (!map.size) return;
@@ -21641,11 +21680,11 @@ function applyNoteDots() {
     const dot = document.createElement("button");
     dot.type = "button";
     dot.className = "note-dot";
-    dot.textContent = "\u2022";
+    dot.textContent = "\u270e";
     dot.tabIndex = -1;
     const ref = BOOKMETA[bookIdx].name + " " + chapter + ":" + v;
     dot.setAttribute("aria-label", "Your note on " + ref +
-      " — tap to peek");
+      " \u2014 tap to peek at it here");
     dot.addEventListener("click", ev => {
       ev.stopPropagation();
       openNotePeek(v, notes, dot);
@@ -21681,7 +21720,15 @@ function openNotePeek(v, notes, dotEl) {
   });
   head.append(slot, label, close);
   pill.appendChild(head);
-  notes.slice(0, 3).forEach(entry => {
+  if (typeof journalLockedNow === "function" &&
+      journalLockedNow()) {
+    const p = document.createElement("p");
+    p.className = "note note-peek-text";
+    p.textContent = "Your journal is locked " +
+      "\u2014 unlock it in Journal to see " +
+      "your note.";
+    pill.appendChild(p);
+  } else notes.slice(0, 3).forEach(entry => {
     const p = document.createElement("p");
     p.className = "note note-peek-text";
     const body = ((entry.text || "") + " " +
@@ -27143,9 +27190,21 @@ function applySimplePanel(node) {
       }
       setDoor(open);
       if (open && key === "fruit") {
+        /* Note focus v514: opening Fruit lands
+           in the note box even when its inner
+           pill stood closed — open that pill
+           first, then focus, keyboard rises. */
         const area = doorBody.querySelector(
-          ".seed-pill-body:not(.hidden) textarea");
-        if (area) area.focus({ preventScroll: true });
+          ".sheet-capture .capture-text, textarea");
+        if (area) {
+          const body = area.closest(".seed-pill-body");
+          if (body && body.classList.contains("hidden")) {
+            const head = doorBody.querySelector(
+              '[aria-controls="' + body.id + '"]');
+            if (head) head.click();
+          }
+          area.focus({ preventScroll: true });
+        }
       }
       if (open && studyStack.length) {
         touchSeed(studyStack[studyStack.length - 1],
@@ -36994,6 +37053,7 @@ function saveJournal(entries) {
         meaningfulJournalCount(entries));
       paintBackupNudge();
     }
+    if (typeof applyNoteDots === "function") applyNoteDots();
     return true;
   }
   keepDamagedJournalCopy();
@@ -37007,6 +37067,7 @@ function saveJournal(entries) {
       meaningfulJournalCount(entries));
     paintBackupNudge();
   }
+  if (typeof applyNoteDots === "function") applyNoteDots();
   return true;
 }
 /* Strict minimal v50: one filter input over past entries.
@@ -37281,6 +37342,8 @@ function closeJournalLockForm() {
   const view = document.getElementById("view-journal");
   if (view) view.classList.remove("journal-lock-form-open");
   paintJournalLock();
+  if (typeof applyNoteDots === "function") applyNoteDots();
+  paintJournalBackupMilestone();
 }
 let journalPinFails = 0, journalPinWaitUntil = 0;
 async function journalLockSubmit() {
@@ -37458,6 +37521,7 @@ function relockJournal() {
 
 function renderJournal() {
   paintJournalLock();
+  paintJournalBackupMilestone();
   if (journalLockedNow()) {
     /* v460: locked means locked — entries are not
        rendered into the page at all until unlock. */
@@ -37919,11 +37983,27 @@ function setJournalMode(mode) {
       "Save");
   }
 }
+/* Note focus v514: tapping Note or Check-in
+   lands in the writing box, keyboard rises.
+   Opening the Journal tab still never
+   autofocuses (v212) — only his tap does. */
 if (els.journalModeNote) {
-  els.journalModeNote.addEventListener("click", () => setJournalMode("note"));
+  els.journalModeNote.addEventListener("click", () => {
+    setJournalMode("note");
+    if (els.journalText) {
+      try { els.journalText.focus({ preventScroll: true }); }
+      catch (e) { els.journalText.focus(); }
+    }
+  });
 }
 if (els.journalModeCheckin) {
-  els.journalModeCheckin.addEventListener("click", () => setJournalMode("checkin"));
+  els.journalModeCheckin.addEventListener("click", () => {
+    setJournalMode("checkin");
+    if (els.journalText) {
+      try { els.journalText.focus({ preventScroll: true }); }
+      catch (e) { els.journalText.focus(); }
+    }
+  });
 }
 /* Gemini chunk-3 v424: the filter listener
    stands on its own guard, not nested inside
@@ -40940,6 +41020,23 @@ function setupBackup() {
     quickExport.addEventListener("click", () =>
       $("exportBackupBtn").click());
   }
+  const milestoneExport =
+    $("journalBackupMilestoneExport");
+  if (milestoneExport) {
+    milestoneExport.addEventListener("click", () =>
+      $("exportBackupBtn").click());
+  }
+  const milestoneDismiss =
+    $("journalBackupMilestoneDismiss");
+  if (milestoneDismiss) {
+    milestoneDismiss.addEventListener("click", () => {
+      dismissBackupSafety();
+      paintJournalBackupMilestone();
+      paintBackupNudge();
+      const more = $("journalOverflowBtn");
+      if (more) more.focus({ preventScroll: true });
+    });
+  }
   const promptExport = $("backupPromptExport");
   if (promptExport) {
     promptExport.addEventListener("click", () =>
@@ -40952,7 +41049,7 @@ function setupBackup() {
         retireFirstBackupPrompt();
         paintBackupNudge();
         paintBackupReminder();
-      } else if (backupPromptMode === "safety") {
+      } else if (backupPromptMode === "safety") { /* legacy */
         dismissBackupSafety();
         backupPromptMode = null;
         paintBackupNudge();
@@ -42047,7 +42144,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v513";
+const OFFLINE_CACHE = "radar-reference-completion-v514";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library

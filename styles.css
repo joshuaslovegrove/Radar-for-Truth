@@ -7907,3 +7907,18 @@ html[data-easy="on"] .simple-door-head{min-height:76px}
 @media (prefers-reduced-motion: reduce){
   .level-reveal{animation:none}
 }
+
+/* Backup milestone v514: quiet single line
+   inside Journal, Export pill beside it. */
+.journal-backup-milestone{
+  display:flex; align-items:center; gap:10px;
+  flex-wrap:wrap; margin:10px 0; padding:10px 12px;
+  border:2px solid var(--accent); border-radius:16px;
+  background:var(--surface); color:var(--text);
+  line-height:1.45;
+}
+.journal-backup-milestone.hidden{display:none}
+.journal-backup-milestone span{flex:1 1 220px}
+.journal-backup-milestone .btn{min-height:52px}
+html[data-easy="on"] .journal-backup-milestone .btn{min-height:64px}
+@media print{.journal-backup-milestone{display:none !important}}

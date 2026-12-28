@@ -11367,6 +11367,27 @@ via OpenBible.info are CC BY 4.0. Full list in
     the inline truth. Level accordion
     rules stand. Cache v513.
 
+225zzzzb. Backup milestone v514
+    (Joshua Dec 28 2026, 3:00-3:08 PM):
+    one quiet single line inside the
+    Journal at 3 saved notes while the
+    status is still Never backed up,
+    Export (.json) pill beside it;
+    dismissed or exported retires it
+    for good, no nag timers. Save &
+    note focuses the writing box in
+    the word dive (Fruit door opens
+    its note pill first) and on the
+    Journal Note/Check-in tap; opening
+    the Journal tab still never
+    autofocuses. A quiet pencil mark
+    by the verse number peeks your
+    own linked note or check-in inline
+    without leaving the chapter; a
+    locked journal (PIN or encrypted)
+    shows no mark and no note text.
+    Cache v514.
+
 ## Quality standard — five questions
 
 Every screen, feature, and update must

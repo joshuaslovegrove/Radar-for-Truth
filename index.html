@@ -203,7 +203,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         <button id="settingsListenSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Listen</strong><span id="settingsListenStatus">Normal speed</span></button>
         <button id="settingsBackupSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Backup</strong><span id="settingsBackupStatus">Never backed up</span></button>
         <button id="settingsOfflineSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Offline</strong><span id="settingsOfflineStatus">Offline: checking…</span></button>
-        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v513 · licenses</span></button>
+        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v514 · licenses</span></button>
         <button id="howtoBtn" class="settings-seed-pill settings-guide-seed" type="button"
           data-guide-context="settings" aria-haspopup="dialog"
           aria-expanded="false" aria-controls="seedPopup"
@@ -402,7 +402,7 @@ What happened, or what I wish for:</textarea>
       </div>
       <div id="settingsSourcesBody" class="settings-popup-body hidden">
         <p class="study-popup-intro">Where every word and source comes from.</p>
-        <p class="aa-version">Radar for Truth — v513</p>
+        <p class="aa-version">Radar for Truth — v514</p>
         <p class="note"><a class="sources-android-link" href="https://github.com/joshuaslovegrove/Radar-for-Truth/releases/latest" target="_blank" rel="noopener">Check for a newer Android app ↗</a> — only when you tap; Radar never checks on its own and sends nothing.</p>
       <div class="sources-short">
         <p class="aa-label">The short version</p>
@@ -1700,6 +1700,17 @@ What happened, or what I wish for:</textarea>
             read or import it — so store it somewhere private,
             like the journal itself.</p>
         </details>
+      </div>
+      <!-- Backup milestone v514: quiet single
+           line inside Journal at 3 saved notes
+           and Never backed up; dismissed or
+           exported retires it for good. -->
+      <div id="journalBackupMilestone" class="journal-backup-milestone hidden" role="status">
+        <span id="journalBackupMilestoneText"></span>
+        <button id="journalBackupMilestoneExport" class="btn primary" type="button"
+          aria-label="Export backup (.json) from this reminder">Export (.json)</button>
+        <button id="journalBackupMilestoneDismiss" class="btn uniform-close" type="button"
+          aria-label="Dismiss backup reminder for good">✕</button>
       </div>
       <!-- Journal process v315 (Joshua screenshot
            Dec 26, 2026, ~3:07 AM: cluttered, Save
