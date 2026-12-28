@@ -10733,6 +10733,24 @@ via OpenBible.info are CC BY 4.0. Full list in
     and uncertainty labels stand whole.
     No new mode or feature. Cache v482.
 
+225im. Modes each own job v483 (Joshua Dec 28
+    2026, 3:11 AM, ChatGPT modes list, fix
+    what's real). Kid is not smaller Reference:
+    story card names one next action (star
+    Next: Read it in the Bible, primary by
+    weight and border, named in words), Think,
+    Check, and Do together stay quieter, and
+    the family prompt is labeled for grown-ups
+    and kids together, apart from child words.
+    Guided teacher card is labeled Radar
+    guidance, not Scripture and not a source;
+    Root pill anchored as the one next study
+    action. Expand card heads ask their one
+    question: World behind the text (what
+    background might help) and Sense spectrum
+    (what meanings are possible). No new
+    feature. Cache v483.
+
 ## Design hierarchy (for builders)
 
 Moved out of the reader Guide in v377; readers

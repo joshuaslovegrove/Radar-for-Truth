@@ -7793,3 +7793,22 @@ html[data-bold-text="off"] body{font-weight:400}
   background:var(--surface2); border-radius:0 12px 12px 0;
   line-height:1.55;
 }
+
+/* Modes each own job v483: Kid next action
+   primary by weight/border (named Next in
+   words), Guided Root anchored, teacher
+   label quiet. Never color alone. */
+.kid-story-card .chip.kid-story-read-next{
+  display:block; width:100%; min-height:56px;
+  margin-top:14px; padding:14px 18px;
+  border:2px solid var(--accent);
+  font-weight:800; font-size:1.05em;
+  text-align:center;
+}
+html[data-easy="on"] .kid-story-card .chip.kid-story-read-next{min-height:64px}
+.drawer-head.guided-next-action{
+  border:2px solid var(--accent);
+  font-weight:800;
+}
+.teacher-card-label{margin:0 0 10px; text-align:center}
+@media print{.kid-story-read-next{border-color:#000}}

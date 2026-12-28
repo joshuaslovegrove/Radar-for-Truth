@@ -1,3 +1,4 @@
+/* v483 modes each own job (Kid next action, Guided teacher label + Root anchor, Expand question heads; build announcement 483). */
 /* v482 cognitive load (nested-popup position line, Reference guide takeaways; build announcement 482). */
 /* v480 Claude screenshot (calm Offline tile, tile layout, Sources dedupe, auditor fold; build announcement 480). */
 /* v479 Claude remaining (Sources short version first, auditor detail folded, Guide repeats trimmed; build announcement 479). */
@@ -855,7 +856,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v482";
+const CACHE = "radar-reference-completion-v483";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
@@ -901,7 +902,7 @@ self.addEventListener("activate", e => {
          claim() already fired. */
       try {
         client.postMessage({ type: "radar-build-active",
-          build: 482 });
+          build: 483 });
       } catch (e) { /* tab already gone */ }
     })).catch(() => {}));
 });

@@ -1,3 +1,14 @@
+/* Modes each own job v483 (Joshua Dec 28 2026
+   3:11 AM, ChatGPT modes list, fix what's
+   real): Kid story card names one next action
+   (\u2605 Next: Read it in the Bible, primary)
+   and grown-up family prompt labeled apart
+   from child words; Guided teacher card
+   labeled Radar guidance not a source, Root
+   pill anchored as next step; Expand card
+   heads ask their one question (World behind
+   the text, Sense spectrum). No new feature.
+   Cache v483. */
 /* Cognitive load v482 (Joshua Dec 28 2026
    3:07 AM, ChatGPT list, fix what's real):
    Reference density eased without hiding
@@ -4032,7 +4043,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 482;
+const RADAR_BUILD = 483;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -26175,7 +26186,19 @@ function applyQuietPanel(node) {
        the teacher card. */
     const learnPill = pointsPill("Guided — learn the tools", sections,
       "teacher-pill");
-    card.append(door);
+    /* Modes v483: teacher guidance named apart
+       from source material on the card itself. */
+    const teacherLabel = document.createElement("p");
+    teacherLabel.className = "note teacher-card-label";
+    teacherLabel.textContent = "Teacher \u2014 Radar guidance, " +
+      "not Scripture and not a source.";
+    card.append(teacherLabel, door);
+    /* Modes v483: Root is Guided's one next
+       study action — anchored by weight and
+       border, words unchanged. */
+    const rootHead = rootRow &&
+      rootRow.querySelector(".drawer-head");
+    if (rootHead) rootHead.classList.add("guided-next-action");
     if (more) more.after(card);
     else els.panelBody.appendChild(card);
     if (glance && glance.parentNode) {
@@ -30288,7 +30311,7 @@ function appendCultureCard(slot, label, forms, origin) {
     card.className = "culture-card";
     const head = document.createElement("p");
     head.className = "culture-card-head";
-    head.textContent = "World behind the text";
+    head.textContent = "World behind the text \u2014 what background might help?";
     const tag = document.createElement("p");
     tag.className = "culture-card-tag";
     tag.textContent = "Background summary \u00b7 " +
@@ -32654,7 +32677,7 @@ function appendKidDoTogether(card, st) {
   body.classList.add("kid-do-body");
   const tag = document.createElement("p");
   tag.className = "kid-story-label";
-  tag.textContent = "\u25d0 family prompt.";
+  tag.textContent = "\u25d0 For grown-ups and kids together \u2014 family prompt, not the story.";
   const talk = document.createElement("p");
   talk.className = "kid-do-line";
   const talkLead = document.createElement("strong");
@@ -32932,12 +32955,18 @@ function appendKidStory(parent, origin, opts) {
         appendKidDoTogether(card, st);
         const range = (st.g || [])[0];
         if (range) {
+          /* Modes v483: one obvious next action
+             after the story — named Next in
+             words, primary by weight, never
+             color alone. Think, Check, and Do
+             together stay quieter beside it. */
           card.appendChild(chipButton(
-            "Read it in the Bible — " +
+            "\u2605 Next: Read it in the Bible \u2014 " +
               BOOKMETA[range[0]].name + " " + range[1],
-            "Read the story in the Bible at " +
+            "Next step: read the story in the Bible at " +
               BOOKMETA[range[0]].name + " chapter " + range[1],
-            () => refJump([range[0], range[1], 1])));
+            () => refJump([range[0], range[1], 1]),
+            "chip kid-story-read-next"));
         }
         storyBody.appendChild(card);
         /* Seed explainers v102: Story joins the flow
@@ -33153,7 +33182,7 @@ function appendSenses(parent, numbers, opts) {
           if (!rows.length) return;
           const head = document.createElement("p");
           head.className = "sense-spectrum-head";
-          head.textContent = "Sense spectrum \u2014 how this word shows up";
+          head.textContent = "Sense spectrum \u2014 what meanings are possible?";
           const intro = document.createElement("p");
           intro.className = "note sense-spectrum-note";
           intro.textContent = "STEPBible glosses this same word " +
@@ -40797,7 +40826,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v482";
+const OFFLINE_CACHE = "radar-reference-completion-v483";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
