@@ -10977,6 +10977,33 @@ via OpenBible.info are CC BY 4.0. Full list in
     moving them risks the cascade for
     no reader gain. Cache v493.
 
+225vi. Consolidation chain v494 (Joshua
+    Dec 28 2026, 5:33-5:37 AM, six
+    queued passes: navigation, component
+    optimization, accessibility, mobile,
+    technical debt, regression audit,
+    inside the consolidation & QA phase).
+    Five passes fact-checked with no
+    proven friction: tier choice stays
+    between Prev/Next, routes/history/
+    deep links untouched, IIFE setup
+    functions live, uncalled helpers
+    kept as named contracts, breakpoints
+    and guarded 100vw widths stand.
+    Accessibility fixed the one proven
+    gap: five JS-painted buttons and
+    the hidden backup file input now
+    carry static accessible names in
+    the HTML; painted names overwrite
+    when shown. Regression audit
+    harness 26/26 across reading,
+    navigation, verse selection,
+    Hebrew/Greek dives, Search, Journal,
+    Study/library, Settings/themes,
+    offline and backup roads, deep
+    links, breakpoints, accessibility.
+    Cache v494.
+
 ## Quality standard — five questions
 
 Every screen, feature, and update must

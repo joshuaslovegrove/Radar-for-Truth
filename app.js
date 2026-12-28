@@ -1,3 +1,18 @@
+/* Consolidation chain v494 (Joshua Dec 28 2026,
+   5:33-5:37 AM, six queued passes, inside the
+   consolidation & QA phase): navigation,
+   component, mobile, and technical-debt passes
+   fact-checked with no proven friction (tier
+   choice stays between Prev/Next; routes,
+   history, deep links untouched; IIFE setup
+   functions are live, uncalled helpers kept
+   as named contracts). Accessibility pass
+   fixed the one proven gap: five JS-painted
+   buttons and the hidden backup file input
+   now carry static accessible names in
+   index.html (painted names still overwrite
+   when shown). Regression audit harness
+   26/26. Cache v494. */
 /* CSS consolidation v493 (Joshua Dec 28 2026,
    5:30-5:33 AM, reuse + CSS + layout
    directives, consolidation & QA phase):
@@ -4200,7 +4215,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 493;
+const RADAR_BUILD = 494;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -41075,7 +41090,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v493";
+const OFFLINE_CACHE = "radar-reference-completion-v494";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library

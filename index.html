@@ -203,7 +203,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         <button id="settingsListenSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Listen</strong><span id="settingsListenStatus">Normal speed</span></button>
         <button id="settingsBackupSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Backup</strong><span id="settingsBackupStatus">Never backed up</span></button>
         <button id="settingsOfflineSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Offline</strong><span id="settingsOfflineStatus">Offline: checking…</span></button>
-        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v493 · licenses</span></button>
+        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v494 · licenses</span></button>
         <button id="howtoBtn" class="settings-seed-pill settings-guide-seed" type="button"
           data-guide-context="settings" aria-haspopup="dialog"
           aria-expanded="false" aria-controls="seedPopup"
@@ -279,7 +279,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
             <button id="shareJournalBtn" class="btn hidden" type="button" aria-label="Share journal file">Share</button>
           </div>
         </div>
-        <input id="importBackupFile" type="file" accept=".json,application/json" class="hidden">
+        <input id="importBackupFile" type="file" accept=".json,application/json" class="hidden" aria-label="Choose a Radar backup file to import">
         <div id="importDecrypt" class="hidden">
           <p class="note" id="importDecryptNote">This backup is encrypted. Enter its <strong>backup password</strong> — the one set when the file was made. Your journal PIN and journal passphrase will not open it. Nothing here is touched until you confirm the import after.</p>
           <div class="backup-row">
@@ -394,7 +394,7 @@ What happened, or what I wish for:</textarea>
       </div>
       <div id="settingsSourcesBody" class="settings-popup-body hidden">
         <p class="study-popup-intro">Where every word and source comes from.</p>
-        <p class="aa-version">Radar for Truth — v493</p>
+        <p class="aa-version">Radar for Truth — v494</p>
         <p class="note"><a class="sources-android-link" href="https://github.com/joshuaslovegrove/Radar-for-Truth/releases/latest" target="_blank" rel="noopener">Check for a newer Android app ↗</a> — only when you tap; Radar never checks on its own and sends nothing.</p>
         <div class="study-popup-choices">
           <button id="bsbCountsChoice" class="study-popup-choice"
@@ -944,7 +944,7 @@ What happened, or what I wish for:</textarea>
 <main>
   <section id="view-read" class="view">
     <div id="continueCard" class="continue-card hidden">
-      <button id="continueCardBtn" class="btn primary continue-card-btn" type="button"></button>
+      <button id="continueCardBtn" class="btn primary continue-card-btn" type="button" aria-label="Continue reading where you left off"></button>
       <button id="continueCardDismiss" class="btn" type="button"
         aria-label="Dismiss — stay here">✕</button>
     </div>
@@ -1259,7 +1259,7 @@ What happened, or what I wish for:</textarea>
            a daily quick-start. The old stacked lines
            merge into this one card. -->
       <div id="studyNext" class="study-next hidden">
-        <button id="studyNextBtn" class="btn secondary-action study-next-btn" type="button"></button>
+        <button id="studyNextBtn" class="btn secondary-action study-next-btn" type="button" aria-label="Next study step"></button>
         <!-- One shared Study dismiss v169: this single
              ✕ is moved to whichever quiet line stands
              (next-step card, Continue, saved return);
@@ -1268,13 +1268,13 @@ What happened, or what I wish for:</textarea>
           aria-label="Dismiss this next step">✕</button>
       </div>
       <div id="continueStudy" class="continue-study hidden">
-        <button id="continueStudyBtn" class="btn continue-study-btn" type="button"></button>
+        <button id="continueStudyBtn" class="btn continue-study-btn" type="button" aria-label="Continue where you left off"></button>
       </div>
       <!-- Gentle engagement v84: Continue (personal,
            most-used) first, then today's hinge word —
            one quiet line each, no streaks, no guilt. -->
       <div id="hingeHook" class="hinge-hook hidden">
-        <button id="hingeHookBtn" class="btn hinge-hook-btn" type="button"></button>
+        <button id="hingeHookBtn" class="btn hinge-hook-btn" type="button" aria-label="Today's hinge word — open its deep dive"></button>
       </div>
       <!-- Kid treasure v99: Word treasure + Verse to
            carry, Kid level only, one of each per week.
@@ -1294,7 +1294,7 @@ What happened, or what I wish for:</textarea>
            visible line and dismisses the quiet lines
            showing (see placeStudyDismiss in app.js). -->
       <div id="savedReturn" class="saved-return hidden">
-        <button id="savedReturnBtn" class="btn saved-return-btn" type="button"></button>
+        <button id="savedReturnBtn" class="btn saved-return-btn" type="button" aria-label="Return to a saved word or path"></button>
       </div>
       <!-- Compact Study popup choices v209 (Joshua, Dec 25 2026,
            ~12:08 PM Trails popup: choices stood as huge ovals,
