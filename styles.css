@@ -7812,3 +7812,12 @@ html[data-easy="on"] .kid-story-card .chip.kid-story-read-next{min-height:64px}
 }
 .teacher-card-label{margin:0 0 10px; text-align:center}
 @media print{.kid-story-read-next{border-color:#000}}
+
+/* Guide/Settings v484 */
+.settings-group-head{font-weight:bold;margin:14px 0 6px;color:var(--muted);letter-spacing:.02em}
+.settings-effect{display:block;font-weight:600;font-size:.85em;color:var(--muted)}
+.guide-start{border:1px solid var(--border);border-radius:16px;padding:12px 16px;margin:10px 0 14px;background:var(--surface2)}
+.guide-start h3{margin:0 0 6px}
+.guide-start ol{margin:0 0 8px;padding-left:1.4em}
+.guide-start li{margin-bottom:4px;line-height:1.5}
+.guide-next-action{margin-top:10px;min-height:52px}

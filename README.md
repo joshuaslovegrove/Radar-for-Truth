@@ -10751,6 +10751,28 @@ via OpenBible.info are CC BY 4.0. Full list in
     (what meanings are possible). No new
     feature. Cache v483.
 
+225in. Guide/Settings v484 (Joshua Dec 28
+    2026, 3:16 AM, ChatGPT Guide/Settings
+    list, fix what's real). Guide opens
+    beginner-first: 30-second first chapter
+    and the four Levels compared above Find
+    an answer. Guide search forgives ordinary
+    words ("make the words bigger" lands Easy
+    reading). Guide answers carry a direct
+    next-action road to the control they
+    describe (Easy reading, Backup, Offline).
+    Settings gains purpose group heads,
+    effect beside Easy reading, Study marks,
+    and Journal prompts, and the selected
+    Level description stands visible. Reset
+    reading preferences skipped: the reading
+    states interlock (Easy, marks, Reader
+    Mode/view, Level), and a partial reset
+    could strand a reader mid-state; each
+    control already reverses in one tap.
+    No new screen, mode, or wizard.
+    Cache v484.
+
 ## Design hierarchy (for builders)
 
 Moved out of the reader Guide in v377; readers

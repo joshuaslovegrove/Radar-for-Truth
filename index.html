@@ -100,6 +100,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
            the panel. Close returns to the seed exact;
            Settings underneath never scrolls. Every
            control keeps its id and handler. -->
+      <p class="settings-group-head">Reading &amp; study</p>
       <div id="settingsReadingBody" class="settings-reading-open settings-core" role="group" aria-label="Reading settings">
         <!-- Settings compact v362 (Joshua Dec 26 2026,
              8:06 PM): one compact group — text size,
@@ -154,7 +155,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
       <button id="settingsAdvancedBtn" class="settings-seed-pill settings-advanced-btn" type="button" aria-expanded="false" aria-controls="settingsAdvancedBody"><strong>Advanced</strong><span>Easy reading · classroom · marks · Reader Mode</span></button>
       <div id="settingsAdvancedBody" class="settings-advanced-body hidden">
       <div class="settings-switch-row">
-        <span class="settings-switch-label" id="easySwitchLabel">Easy reading</span>
+        <span class="settings-switch-label" id="easySwitchLabel">Easy reading <span class="settings-effect">bigger words &amp; buttons</span></span>
         <button id="easySwitch" class="settings-switch" type="button" role="switch" aria-checked="false" aria-labelledby="easySwitchLabel" ><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span><span class="switch-word">Off</span></button>
       </div>
       <!-- Classroom options v214 (Joshua, Dec 25 2026,
@@ -171,7 +172,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
       <p class="aa-note settings-advanced-note" id="classroomNote" role="status">Scripture never locks.</p>
       <div class="settings-toggles" role="group" aria-label="Quick switches">
       <div class="settings-switch-row">
-        <span class="settings-switch-label" id="studyMarksToggleLabel">Study marks</span>
+        <span class="settings-switch-label" id="studyMarksToggleLabel">Study marks <span class="settings-effect">underline traced · dots untraced</span></span>
         <button id="studyMarksToggle" class="settings-switch" type="button" role="switch" aria-checked="false" aria-labelledby="studyMarksToggleLabel" ><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span><span class="switch-word">Off</span></button>
       </div>
       <div class="settings-switch-row">
@@ -187,7 +188,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         <button id="questionSwitch" class="settings-switch" type="button" role="switch" aria-checked="true" aria-labelledby="questionSwitchLabel" ><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span><span class="switch-word">On</span></button>
       </div>
       <div class="settings-switch-row">
-        <span class="settings-switch-label" id="journalPromptToggleLabel">Journal prompts</span>
+        <span class="settings-switch-label" id="journalPromptToggleLabel">Journal prompts <span class="settings-effect">a question while you write</span></span>
         <button id="journalPromptToggle" class="settings-switch" type="button" role="switch" aria-checked="true" aria-labelledby="journalPromptToggleLabel" ><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span><span class="switch-word">On</span></button>
       </div>
       </div>
@@ -197,11 +198,12 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         <button id="backupReminderDismiss" class="btn" type="button"
           aria-label="Not now — dismiss this backup reminder in Settings">Not now</button>
       </div>
+      <p class="settings-group-head">Backup, offline &amp; more</p>
       <div class="settings-seeds settings-summary-rows" role="group" aria-label="Settings sections">
         <button id="settingsListenSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Listen</strong><span id="settingsListenStatus">Normal speed</span></button>
         <button id="settingsBackupSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Backup</strong><span id="settingsBackupStatus">Never backed up</span></button>
         <button id="settingsOfflineSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Offline</strong><span id="settingsOfflineStatus">Offline: checking…</span></button>
-        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v483 · licenses</span></button>
+        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v484 · licenses</span></button>
         <button id="howtoBtn" class="settings-seed-pill settings-guide-seed" type="button"
           data-guide-context="settings" aria-haspopup="dialog"
           aria-expanded="false" aria-controls="seedPopup"
@@ -392,7 +394,7 @@ What happened, or what I wish for:</textarea>
       </div>
       <div id="settingsSourcesBody" class="settings-popup-body hidden">
         <p class="study-popup-intro">Where every word and source comes from.</p>
-        <p class="aa-version">Radar for Truth — v483</p>
+        <p class="aa-version">Radar for Truth — v484</p>
         <p class="note"><a class="sources-android-link" href="https://github.com/joshuaslovegrove/Radar-for-Truth/releases/latest" target="_blank" rel="noopener">Check for a newer Android app ↗</a> — only when you tap; Radar never checks on its own and sends nothing.</p>
         <div class="study-popup-choices">
           <button id="bsbCountsChoice" class="study-popup-choice"
@@ -1758,6 +1760,15 @@ What happened, or what I wish for:</textarea>
            8:05 PM): mission + principles lead; walks,
            Trail, Settings, chips, and topics stand one
            level deeper so Guide orients, not competes. -->
+      <section class="guide-start" aria-label="New here">
+        <h3>New here? 30-second first chapter</h3>
+        <ol>
+          <li>Tap <strong>kingdom</strong> in Matthew 6:33.</li>
+          <li>Open <strong>Root — original word</strong>.</li>
+          <li><strong>Save to Journal</strong> — done. Skip anytime; Scripture is never locked.</li>
+        </ol>
+        <p class="note"><strong>Levels:</strong> Kid — story and one activity. Guided — teacher, about 10–15%. Expand — simple study, about 50%. Reference — complete deep dive. Depth changes how much shows; BSB words never change.</p>
+      </section>
       <h3>Find an answer</h3>
       <div class="guide-search">
         <label for="guideFilter"><strong>Search the Guide</strong></label>
@@ -1990,6 +2001,9 @@ What happened, or what I wish for:</textarea>
           Listen gains a Slowest speed, and a
           <strong>Print chapter</strong> button puts the chapter
           on paper in large print. One tap turns it back off.</p>
+        <button class="btn primary guide-next-action" type="button"
+            data-settings-link="easy"
+            aria-label="Open Settings — Easy reading">Open Settings → Easy reading</button>
       </details>
       <details class="faq-details">
         <summary>Why are there no underlines on the page?</summary>
@@ -2315,6 +2329,9 @@ What happened, or what I wish for:</textarea>
           browser, can
           read the journal here too.</p>
         </details>
+        <button class="btn primary guide-next-action" type="button"
+            data-settings-link="backup"
+            aria-label="Open Settings — Backup">Open Settings → Backup</button>
       </details>
       <details class="faq-details">
         <summary id="guide-offline">How big is the download? Does it work offline?</summary>
@@ -2343,6 +2360,9 @@ What happened, or what I wish for:</textarea>
           re-download before travel. Installing on your
           home screen and opening now and then help.</p>
         </details>
+        <button class="btn primary guide-next-action" type="button"
+            data-settings-link="offline"
+            aria-label="Open Settings — Offline">Open Settings → Offline</button>
       </details>
       <details class="faq-details">
         <summary id="guide-install">How do I put Radar on my home screen?</summary>

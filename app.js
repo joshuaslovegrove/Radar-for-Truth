@@ -1,3 +1,18 @@
+/* Guide/Settings v484 (Joshua Dec 28 2026
+   3:16 AM, ChatGPT Guide/Settings list, fix
+   what's real): Guide beginner-first card
+   (30-second first chapter + four Levels
+   compared) above Find an answer; Guide
+   search forgiving of ordinary words
+   ("make the words bigger" lands Easy
+   reading); Guide answers carry a direct
+   next-action road to the control (Easy,
+   Backup, Offline — delegated so cloned
+   answers keep the road). Settings purpose
+   group heads, effect beside Easy reading /
+   Study marks / Journal prompts, selected
+   Level description always visible. No new
+   screen, mode, or wizard. Cache v484. */
 /* Modes each own job v483 (Joshua Dec 28 2026
    3:11 AM, ChatGPT modes list, fix what's
    real): Kid story card names one next action
@@ -4043,7 +4058,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 483;
+const RADAR_BUILD = 484;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -10916,18 +10931,19 @@ function applyDiveMode() {
       MODE_LABELS[mode] +
       (diveMode === mode ? " (chosen)" : ""));
   });
-  /* Settings compact v362: no microcopy under the
-     mode selector; the note stands only for a link
-     visit, where saved-vs-session must be named. */
+  /* Guide/Settings v484: selected Level
+     description stands visible; a link visit
+     still names saved-vs-session after it. */
   if (els.diveModeNote) {
-    els.diveModeNote.textContent = sessionDiveMode
-      ? MODE_LABELS[diveMode] +
-        " for this visit (from a link) \u2014 your saved" +
-        " mode is unchanged. Choose a mode here" +
-        " to keep it."
-      : "";
-    els.diveModeNote.classList.toggle("hidden",
-      !sessionDiveMode);
+    els.diveModeNote.textContent =
+      DIVE_MODE_NOTES[diveMode] +
+      (sessionDiveMode
+        ? " " + MODE_LABELS[diveMode] +
+          " for this visit (from a link) \u2014 your saved" +
+          " mode is unchanged. Choose a mode here" +
+          " to keep it."
+        : "");
+    els.diveModeNote.classList.remove("hidden");
   }
   paintPanelModeSwitch();
   if (typeof paintReadingTierBtn === "function") {
@@ -11957,7 +11973,7 @@ function openSettingsAt(which) {
   /* Settings seeds v215: shortcuts land on the switch
      itself, or break the right seed popup open and
      focus the chosen control inside it. */
-  const seedFor = { offline: "offline" };
+  const seedFor = { offline: "offline", backup: "backup" };
   const target = which === "easy" ? els.easySwitch
     : which === "mode"
     ? ({ kid: els.diveModeKid, light: els.diveModeLight,
@@ -11966,6 +11982,8 @@ function openSettingsAt(which) {
     : which === "offline"
     ? (document.getElementById("installAppBtn") ||
        document.getElementById("downloadAllBtn"))
+    : which === "backup"
+    ? document.getElementById("exportBackupBtn")
     : which === "classroom"
     ? ((classroom.grandfathered ||
         classroom.openEverything)
@@ -11977,7 +11995,8 @@ function openSettingsAt(which) {
      opens it first. */
   if (which === "easy" || which === "classroom" ||
       which === "question" || !which ||
-      (which !== "mode" && which !== "offline"))
+      (which !== "mode" && which !== "offline" &&
+       which !== "backup"))
     setSettingsAdvanced(true);
   if (seedFor[which]) openSettingsSeed(seedFor[which]);
   if (target) {
@@ -11985,11 +12004,17 @@ function openSettingsAt(which) {
     target.focus({ preventScroll: true });
   }
 }
-document.querySelectorAll("[data-settings-link]").forEach(btn => {
-  btn.addEventListener("click", e => {
-    e.stopPropagation();
-    openSettingsAt(btn.dataset.settingsLink);
-  });
+/* Guide/Settings v484: delegated, so Guide
+   answers cloned into popups keep their
+   next-action road to the control. */
+document.addEventListener("click", e => {
+  const btn = e.target.closest
+    ? e.target.closest("[data-settings-link]")
+    : null;
+  if (!btn) return;
+  e.stopPropagation();
+  closeAllSeedPopups(false);
+  openSettingsAt(btn.dataset.settingsLink);
 });
 /* Guide seeds v216 (Joshua, Dec 25
    2026, ~12:50 PM): true on/off choices are toggle
@@ -40826,7 +40851,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v483";
+const OFFLINE_CACHE = "radar-reference-completion-v484";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
@@ -42697,8 +42722,36 @@ function setupGuideSearch() {
     }
     /* Title matches first, then body matches; cap
        the list so results never become a wall. */
+    /* Guide/Settings v484: ordinary words land —
+       stopwords drop, synonyms expand, so
+       "make the words bigger" finds Easy reading. */
+    const GUIDE_STOP = new Set(["make","how","do","does",
+      "i","the","a","an","to","can","my","me","is","it",
+      "what","where","why","when","please"]);
+    const GUIDE_SYN = {
+      bigger:["easy","grow","larger","small"],
+      larger:["easy","grow","bigger","small"],
+      smaller:["small","easy"],
+      tiny:["small","easy"],
+      font:["text","easy","words"],
+      eyes:["easy","reading"],
+      vision:["easy","reading"],
+      bright:["theme","dark","light"],
+      dark:["theme","dark"],
+      save:["save","journal","backup"],
+      lose:["lose","backup","journal"],
+      lost:["lose","backup"],
+      phone:["install","home","screen","android"],
+      children:["kid","children"],
+      kids:["kid","children"]
+    };
+    const qWords = q.split(/\s+/)
+      .filter(w => w && !GUIDE_STOP.has(w));
+    const terms = (qWords.length ? qWords : [q])
+      .map(w => [w].concat(GUIDE_SYN[w] || []));
     const hits = guideItems
-      .filter(item => q.split(/\s+/).every(word => item.hay.includes(word)))
+      .filter(item => terms.every(alts =>
+        alts.some(word => item.hay.includes(word))))
       .sort((a, b) =>
         (b.title.toLowerCase().includes(q) ? 1 : 0) -
         (a.title.toLowerCase().includes(q) ? 1 : 0));
