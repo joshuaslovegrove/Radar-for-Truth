@@ -11470,6 +11470,25 @@ via OpenBible.info are CC BY 4.0. Full list in
     invented family relations, no
     counterargument list (no labeled source
     carries one). Cache v518.
+225zzzzzg. Unified phases v519 (Dec 28, 2026,
+    3:44-3:45 PM): six-phase audit — protect,
+    consistency, connection foundation,
+    connected app, discovery, polish — with
+    proven fixes only. Connection jumps to a
+    topic, doctrine word, journal, or search-
+    strip road now preserve return context:
+    the return bar names the origin (Reading
+    with its verse, Search results, Study,
+    Journal) and restores exact scroll. The
+    universal search strip cap is category-
+    balanced — first chip of each kind stands
+    before seconds, so no kind is crowded
+    out. Connection graph nodes and edge rows
+    carry the same visible focus outline as
+    every other pill. No redesign, removal,
+    dependency, or schema change; audit
+    report in the workspace proactivity
+    folder. Cache v519.
 
 ## Quality standard — five questions
 

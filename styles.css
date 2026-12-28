@@ -7968,6 +7968,7 @@ button.connection-edge{cursor:pointer;min-height:48px}
 .connection-edge-title{display:block;font-weight:600}
 .connection-edge-detail{display:block;font-size:.88rem;opacity:.9;margin-top:.15rem}
 .connection-toggle{min-height:48px;margin:.4rem 0}
+.connection-node:focus-visible,button.connection-edge:focus-visible{outline:4px solid var(--accent);outline-offset:2px}
 .verse-connections{flex-basis:100%}
 .commentary-connections,.journal-connections{align-items:center;gap:.4rem;margin:.35rem 0}
 .name-profile-dict .dict-entry{line-height:1.5}

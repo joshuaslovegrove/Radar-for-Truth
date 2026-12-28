@@ -1,3 +1,15 @@
+/* Unified phases v519 (Joshua Dec 28 2026
+   3:44-3:45 PM): phase audit — architecture,
+   consistency, connection foundation,
+   connected app, discovery, polish. Proven
+   fixes only: connection jumps (topic,
+   doctrine, journal, search-strip roads)
+   preserve return context with exact scroll;
+   universal search strip cap is category-
+   balanced so no kind is crowded out;
+   connection nodes/edges carry visible
+   focus. No redesign, removal, dependency,
+   or schema change. Cache v519. */
 /* Shared connection system v518 (Joshua Dec 28
    2026 3:39 PM): one edge structure — source,
    target, type, certainty label — derived from
@@ -4499,7 +4511,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 518;
+const RADAR_BUILD = 519;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -35418,11 +35430,30 @@ function localMatchStrip(query) {
   row.className = "ref-list pill-wrap";
   const paintChips = () => {
     row.innerHTML = "";
-    chips.slice(0, 8).forEach(([text, certainty, fn]) => {
+    /* Unified phases v519: category-balanced
+       cap — first chip of each kind stands
+       before seconds, so topics cannot crowd
+       out journal, trail, or person roads. */
+    const kindOf = t => t.replace(/^\S+\s/, "")
+      .split(":")[0];
+    const firsts = [], rest = [], seenKinds =
+      new Set();
+    chips.forEach(chip => {
+      const k = kindOf(chip[0]);
+      if (seenKinds.has(k)) rest.push(chip);
+      else { seenKinds.add(k); firsts.push(chip); }
+    });
+    firsts.concat(rest).slice(0, 8)
+      .forEach(([text, certainty, fn]) => {
+      const jump = /Person \/ place|Commentary/
+          .test(text) ? fn : () => {
+        const restoreReturn = connCaptureReturn();
+        fn(); restoreReturn();
+      };
       row.appendChild(chipButton(text,
         "Open " + text + " — " +
           CONN_CERTAINTY[certainty].label,
-        fn, "chip search-local-chip"));
+        jump, "chip search-local-chip"));
     });
     div.classList.toggle("hidden", !chips.length);
   };
@@ -35529,22 +35560,45 @@ function connOpenVerse(ref, returnLabel) {
     returnAction: withScrollRestore(() =>
       showView("read")) });
 }
+/* Unified phases v519: a connection jump keeps
+   its origin — capture view + exact scroll
+   before leaving, name the return in words.
+   showView clears the return bar on non-Read
+   views, so the bar is set after the jump. */
+function connCaptureReturn() {
+  const view = currentTabView || "read";
+  const names = { read: "Reading", search:
+    "Search results", study: "Study",
+    journal: "Journal", lemma: "Word profile",
+    howto: "Guide" };
+  const label = !els.panel.classList
+      .contains("hidden")
+    ? "Reading — " + refText([bookIdx, chapter, anchorVerse || 1])
+    : (names[view] || "Reading");
+  const action = withScrollRestore(() =>
+    showView(view, true));
+  return () => setReturn(label, action);
+}
 function connOpenTopic(topic) {
+  const restoreReturn = connCaptureReturn();
   closeAllSeedPopups(false);
   if (!els.panel.classList.contains("hidden"))
     closePanel(false);
-  showView("study");
+  showView("study", true);
   openStudySection("topics");
   if (topicOpeners[topic.id])
     topicOpeners[topic.id](true, true);
   focusStudyTarget($("topic-" + topic.id));
+  restoreReturn();
 }
 function connOpenDoctrineWord(word) {
+  const restoreReturn = connCaptureReturn();
   closeAllSeedPopups(false);
   if (!els.panel.classList.contains("hidden"))
     closePanel(false);
   showView("doctrine", true);
   openDoctrineWord(word, true, true);
+  restoreReturn();
 }
 function connTopics() { return window.RADAR_TOPICS || []; }
 function connDoctrine() {
@@ -35574,10 +35628,13 @@ function connJournalEdges(source, needles) {
       connNode("journal", "notes", "Your Journal notes"),
       "your notes", "personal",
       "Your own words mention this — on this device only.",
-      () => { closeAllSeedPopups(false);
+      () => { const restoreReturn =
+          connCaptureReturn();
+        closeAllSeedPopups(false);
         if (!els.panel.classList.contains("hidden"))
           closePanel(false);
-        showView("journal"); }));
+        showView("journal", true);
+        restoreReturn(); }));
   } catch (err) {}
   return out;
 }
@@ -43787,7 +43844,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v518";
+const OFFLINE_CACHE = "radar-reference-completion-v519";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
