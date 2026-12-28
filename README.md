@@ -11233,6 +11233,25 @@ via OpenBible.info are CC BY 4.0. Full list in
     manufactured disagreement; echoes
     rule stands. Cache v504.
 
+225xvii. Curiosity kept v505
+    (Joshua Dec 28 2026, 7:54 AM,
+    "Fix what's real," last pass):
+    journal prompts gain "What did
+    you learn?", "What evidence
+    supported it?", and "What
+    questions remain — and what will
+    you investigate next?" in the
+    existing rotating invitation —
+    optional, grace, no streaks.
+    Continue Study, daily hinge
+    word, curiosity doors, skills
+    (doors opened), challenges,
+    Treasury/topics connections, and
+    contextual discovery already
+    stood — proved, not duplicated.
+    Notifications refused: zero
+    permissions stands. Cache v505.
+
 ## Quality standard — five questions
 
 Every screen, feature, and update must

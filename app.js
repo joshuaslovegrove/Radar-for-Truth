@@ -1,3 +1,13 @@
+/* Curiosity kept v505 (Joshua Dec 28 2026
+   7:54 AM, Fix what's real, last pass):
+   journal prompts gain learned / evidence
+   / questions-remain lines in the existing
+   rotating invitation. Continue Study,
+   daily hinge word, curiosity doors,
+   skills, challenges, Treasury/topics
+   connections already stood — proved,
+   not duplicated. Notifications refused:
+   zero permissions stands. Cache v505. */
 /* Study honestly v504 (Joshua Dec 28 2026
    7:48 AM, Fix what's real on Top 10):
    observation / evidence / interpretation
@@ -4334,7 +4344,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 504;
+const RADAR_BUILD = 505;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -10172,7 +10182,10 @@ const JOURNAL_PROMPTS = [
   "Where does this connect to what you read before?",
   "What are you thankful for in this chapter?",
   "What needs to change — gently, one thing?",
-  "What will you pray from this reading?"
+  "What will you pray from this reading?",
+  "What did you learn?",
+  "What evidence supported it?",
+  "What questions remain — and what will you investigate next?"
 ];
 function journalPromptDayKey(d) {
   const x = d || new Date();
@@ -41596,7 +41609,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v504";
+const OFFLINE_CACHE = "radar-reference-completion-v505";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library

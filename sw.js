@@ -1,3 +1,4 @@
+/* v505 Curiosity kept (journal prompts learned/evidence/questions remain; build announcement 505). */
 /* v504 Study honestly (observation/evidence/interpretation, misunderstandings, unknown named; build announcement 504). */
 /* v502 Word clutter (standing explainers behind click-to-reveal; build announcement 502). */
 /* v500 Goal Levels (one plain goal per Level, doors opened from classroom state; build announcement 500). */
@@ -869,7 +870,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v504";
+const CACHE = "radar-reference-completion-v505";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
@@ -915,7 +916,7 @@ self.addEventListener("activate", e => {
          claim() already fired. */
       try {
         client.postMessage({ type: "radar-build-active",
-          build: 504 });
+          build: 505 });
       } catch (e) { /* tab already gone */ }
     })).catch(() => {}));
 });
