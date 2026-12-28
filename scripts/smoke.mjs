@@ -30,4 +30,12 @@ check("offline shard paths exist (" +
 if (missing.length) console.log("missing:", missing.slice(0, 5));
 check("parallel split stands", app.includes("parallelSplit"));
 check("merge preview stands", app.includes("Merge preview"));
+check("display themes stand", css.includes('data-display="oled"') && css.includes('data-display="sepia"') && css.includes('data-display="eink"'));
+check("grammar toggle stands", idx.includes("grammarToggle") && app.includes("grammar-badge"));
+check("scrubber toggle stands", idx.includes("scrubberToggle") && app.includes("chapter-scrubber"));
+check("collections fold stands", idx.includes("collectionsFold"));
+check("storage meter stands", idx.includes("storageMeter"));
+check("archive road stands", idx.includes("archiveZipBtn") && app.includes("zipStore"));
+check("delta cache migration stands", sw.includes("Delta updates v534"));
+check("practice verse stands", app.includes("Practice verse"));
 process.exit(fails ? 1 : 0);

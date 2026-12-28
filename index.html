@@ -193,6 +193,40 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         <span class="settings-switch-label" id="journalPromptToggleLabel">Journal prompts <span class="settings-effect">one question while writing</span></span>
         <button id="journalPromptToggle" class="settings-switch" type="button" role="switch" aria-checked="true" aria-labelledby="journalPromptToggleLabel" ><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span><span class="switch-word">On</span></button>
       </div>
+      <div class="settings-switch-row">
+        <span class="settings-switch-label" id="displayThemeLabel">Display <span class="settings-effect">OLED · sepia · e-ink</span></span>
+        <div class="aa-row display-theme-row" role="group" aria-labelledby="displayThemeLabel">
+          <button class="btn display-theme-btn" type="button" data-display-theme="standard" aria-pressed="true">Standard</button>
+          <button class="btn display-theme-btn" type="button" data-display-theme="oled" aria-pressed="false">OLED</button>
+          <button class="btn display-theme-btn" type="button" data-display-theme="sepia" aria-pressed="false">Sepia</button>
+          <button class="btn display-theme-btn" type="button" data-display-theme="eink" aria-pressed="false">E-Ink</button>
+        </div>
+      </div>
+      <div class="settings-switch-row">
+        <span class="settings-switch-label" id="grammarToggleLabel">Grammar shapes <span class="settings-effect">verb shapes in ribbon</span></span>
+        <button id="grammarToggle" class="settings-switch" type="button" role="switch" aria-checked="false" aria-labelledby="grammarToggleLabel"><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span><span class="switch-word">Off</span></button>
+      </div>
+      <div class="settings-switch-row">
+        <span class="settings-switch-label" id="scrubberToggleLabel">Chapter scrubber <span class="settings-effect">thumb bar in Read</span></span>
+        <button id="scrubberToggle" class="settings-switch" type="button" role="switch" aria-checked="false" aria-labelledby="scrubberToggleLabel"><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span><span class="switch-word">Off</span></button>
+      </div>
+      <div class="settings-switch-row">
+        <span class="settings-switch-label" id="displayThemeLabel">Display <span class="settings-effect">OLED · sepia · e-ink</span></span>
+        <div class="aa-row display-theme-row" role="group" aria-labelledby="displayThemeLabel">
+          <button class="btn display-theme-btn" type="button" data-display-theme="standard" aria-pressed="true">Standard</button>
+          <button class="btn display-theme-btn" type="button" data-display-theme="oled" aria-pressed="false">OLED</button>
+          <button class="btn display-theme-btn" type="button" data-display-theme="sepia" aria-pressed="false">Sepia</button>
+          <button class="btn display-theme-btn" type="button" data-display-theme="eink" aria-pressed="false">E-Ink</button>
+        </div>
+      </div>
+      <div class="settings-switch-row">
+        <span class="settings-switch-label" id="grammarToggleLabel">Grammar shapes <span class="settings-effect">verb shapes in ribbon</span></span>
+        <button id="grammarToggle" class="settings-switch" type="button" role="switch" aria-checked="false" aria-labelledby="grammarToggleLabel"><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span><span class="switch-word">Off</span></button>
+      </div>
+      <div class="settings-switch-row">
+        <span class="settings-switch-label" id="scrubberToggleLabel">Chapter scrubber <span class="settings-effect">thumb bar in Read</span></span>
+        <button id="scrubberToggle" class="settings-switch" type="button" role="switch" aria-checked="false" aria-labelledby="scrubberToggleLabel"><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span><span class="switch-word">Off</span></button>
+      </div>
       </div>
       </div>
       <div id="backupReminder" class="backup-reminder hidden">
@@ -205,7 +239,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         <button id="settingsListenSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Listen</strong><span id="settingsListenStatus">Normal speed</span></button>
         <button id="settingsBackupSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Backup</strong><span id="settingsBackupStatus">Never backed up</span></button>
         <button id="settingsOfflineSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Offline</strong><span id="settingsOfflineStatus">Offline: checking…</span></button>
-        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v533 · licenses</span></button>
+        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v534 · licenses</span></button>
         <button id="howtoBtn" class="settings-seed-pill settings-guide-seed" type="button"
           data-guide-context="settings" aria-haspopup="dialog"
           aria-expanded="false" aria-controls="seedPopup"
@@ -296,6 +330,18 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
             <button id="exportJournalBtn" class="btn" type="button" aria-label="Export journal (.md)">Export (.md)</button>
             <button id="shareJournalBtn" class="btn hidden" type="button" aria-label="Share journal file">Share</button>
           </div>
+          <div class="backup-row">
+            <span class="backup-row-label">Forever copies:</span>
+            <button id="archiveZipBtn" class="btn secondary-action" type="button">Download portable archive (.zip)</button>
+            <button id="dualBackupBtn" class="btn secondary-action" type="button">Backup + readable copy</button>
+            <span class="note" id="archiveStatus" role="status"></span>
+          </div>
+          <div class="backup-row">
+            <span class="backup-row-label">Forever copies:</span>
+            <button id="archiveZipBtn" class="btn secondary-action" type="button">Download portable archive (.zip)</button>
+            <button id="dualBackupBtn" class="btn secondary-action" type="button">Backup + readable copy</button>
+            <span class="note" id="archiveStatus" role="status"></span>
+          </div>
         </div>
         <input id="importBackupFile" type="file" accept=".json,application/json" class="hidden" aria-label="Choose a Radar backup file to import">
         <div id="importDecrypt" class="hidden">
@@ -352,7 +398,11 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         <!-- Quiet reliability v86 (Joshua, Dec 24 2026,
              2:07 PM): one quiet cache status line, true
              to what the cache really holds. -->
-        <p id="offlineCacheLine" class="note offline-cache-line" role="status"></p>
+        <p class="note offline-cache-line" role="status"></p>
+        <div id="storageMeter" class="storage-meter" role="status" aria-label="Storage meter">
+          <div class="storage-meter-bar"><span id="storageMeterFill"></span></div>
+          <p class="note" id="storageMeterText">Storage: checking…</p>
+        </div>
       </div>
       <p class="aa-label">Install</p>
       <button id="installAppBtn" class="btn aa-full install-open" type="button"
@@ -425,7 +475,7 @@ What happened, or what I wish for:</textarea>
       </div>
       <div id="settingsSourcesBody" class="settings-popup-body hidden">
         <p class="study-popup-intro">Sources labeled · never guessed.</p>
-        <p class="aa-version">Radar for Truth — v533</p>
+        <p class="aa-version">Radar for Truth — v534</p>
         <p class="note"><button class="btn check-android-update" type="button">Check for a newer Android app</button> — tap only; nothing sent.</p>
         <p class="note check-android-status" role="status"></p>
       <div class="sources-short">
@@ -727,7 +777,7 @@ What happened, or what I wish for:</textarea>
             it into 13:13, so no list names 13:14
             separately. <strong>Coverage denominator:</strong>
             traced rates (Old Testament 79.8%, 194,508 of
-            243,710; New Testament 81.0%, 58,608 of 72,352)
+            243,678; New Testament 81.1%, 58,608 of 72,308)
             count content-word occurrences in the running
             text, occurrence by occurrence; parts of
             compound words count, small connector words
@@ -1323,6 +1373,10 @@ What happened, or what I wish for:</textarea>
           <button class="btn study-place-road" type="button" data-study-place="reflect">Reflect in Journal</button>
         </div>
       </div>
+      <details class="collections-fold" id="collectionsFold">
+        <summary>My collections · Worth revisiting</summary>
+        <div id="collectionsBody"></div>
+      </details>
       <!-- Simple Study v501 (Joshua Dec 28 2026,
            6:55-6:56 AM: "I would like to reduce
            complexity in the study tab"): place card,

@@ -1,3 +1,4 @@
+/* v534 number-movers 2 (build announcement 534). */
 /* v533 number-movers (build announcement 533). */
 /* v530 Next phase (build announcement 530). */
 /* v527 Deep-link arrival (build announcement 527). */
@@ -887,7 +888,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v533";
+const CACHE = "radar-reference-completion-v534";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
@@ -919,9 +920,28 @@ self.addEventListener("install", e => {
   );
 });
 self.addEventListener("activate", e => {
-  e.waitUntil(caches.keys().then(keys =>
-    Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))
-  ).then(() => self.clients.claim())
+  /* Delta updates v534: data shards migrate from
+     the old cache into the new one before it is
+     deleted, so a UI update never forces a
+     117 MB library re-download. Shell files
+     refresh; library files stand. */
+  e.waitUntil(caches.keys().then(async keys => {
+    const fresh = await caches.open(CACHE);
+    for (const key of keys) {
+      if (key === CACHE) continue;
+      try {
+        const old = await caches.open(key);
+        for (const req of await old.keys()) {
+          if (!new URL(req.url).pathname
+              .includes("/data/")) continue;
+          if (await fresh.match(req)) continue;
+          const hit = await old.match(req);
+          if (hit) await fresh.put(req, hit);
+        }
+      } catch (err) { /* old cache unreadable */ }
+      await caches.delete(key);
+    }
+  }).then(() => self.clients.claim())
     .then(() => self.clients.matchAll(
       { type: "window", includeUncontrolled: true }))
     .then(clients => clients.forEach(client => {
@@ -933,7 +953,7 @@ self.addEventListener("activate", e => {
          claim() already fired. */
       try {
         client.postMessage({ type: "radar-build-active",
-          build: 533 });
+          build: 534 });
       } catch (e) { /* tab already gone */ }
     })).catch(() => {}));
 });

@@ -1,3 +1,12 @@
+/* Number-movers 2 v534 (Joshua Dec 28 2026
+   6:29-6:35 PM): map/timeline chips,
+   collections, delta cache migration +
+   storage meter, grammar shapes, scrubber,
+   memory fade, OLED/sepia/e-ink, archive
+   zip + dual backup; denominators,
+   spotlight, iOS banner, voice sort, Jonh
+   anagram fixed. Default calm, toggles.
+   Cache v534. */
 /* Number-movers v533 (Joshua Dec 28 2026
    6:22-6:28 PM): distribution metadata +
    Obtainium road named, Play money gate;
@@ -4699,7 +4708,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 533;
+const RADAR_BUILD = 534;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -9537,11 +9546,16 @@ function paintJournalBackupMilestone() {
     journalEntriesRaw());
   const kid = typeof diveMode !== "undefined" &&
     diveMode === "kid";
+  const ios = /iPhone|iPad|iPod/.test(
+    navigator.userAgent || "");
   text.textContent = kid
     ? "Your journal only lives here \u2014 a " +
       "grown-up can export a quick backup?"
-    : n + " notes saved only in this browser \u2014 " +
-      "export a quick backup?";
+    : ios
+      ? n + " notes saved only on this device " +
+        "\u2014 tap Share a backup to Files or iCloud?"
+      : n + " notes saved only in this browser \u2014 " +
+        "export a quick backup?";
 }
 let backupPromptMode = null; /* "first" | "nudge" */
 function paintBackupNudge() {
@@ -11055,11 +11069,10 @@ function firstChapterText() {
   if (firstChapter.step === 1) {
     return kid
       ? "Step 1 of 3 \u2014 Tap \u201ckingdom\u201d in Matthew 6:33."
-      : "Step 1 of 3 \u2014 Read a verse. Jesus has " +
-        "been teaching about worry (verses 25\u201332); " +
-        "verse 33 is where it lands. Step 2: tap " +
-        "\u201ckingdom\u201d in Matthew 6:33. " +
-        "Every word opens like this.";
+      : "Step 1 of 3 \u2014 Read a verse: Matthew " +
+        "6:33, where Jesus lands His teaching on " +
+        "worry. Then tap \u201ckingdom\u201d \u2014 every " +
+        "word opens like this.";
   }
   if (firstChapter.step === 2) {
     return kid
@@ -18453,7 +18466,11 @@ function bookSuggestion(raw, ch, v) {
     }
   });
   if (!cands.length) return -1;
-  cands.sort((a, b) => a.d - b.d);
+  const anagram = i =>
+    foldBookKey(BOOKMETA[i].name).split("").sort()
+      .join("") === key.split("").sort().join("");
+  cands.sort((a, b) => a.d - b.d ||
+    (anagram(b.i) ? 1 : 0) - (anagram(a.i) ? 1 : 0));
   /* "Jonh 3:16": Jonah is one letter closer, but
      Jonah 3 has no verse 16 and John 3 does — when
      a chapter/verse stands in the ask, a book where
@@ -19781,7 +19798,16 @@ if (typeof listenVoice !== "string") listenVoice = "";
 function listenVoices() {
   try {
     return (window.speechSynthesis.getVoices() || [])
-      .filter(v => v && v.name);
+      .filter(v => v && v.name)
+      .sort((a, b) => {
+        const score = v =>
+          (/enhanced|natural|neural|premium/i
+            .test(v.name) ? 0 : 2) +
+          (v.localService ? 0 : 1) +
+          (/^en/i.test(v.lang || "") ? 0 : 1);
+        return score(a) - score(b) ||
+          a.name.localeCompare(b.name);
+      });
   } catch (e) { return []; }
 }
 function applyListenVoice(utt) {
@@ -29911,7 +29937,7 @@ const PANEL_EXPLAINERS = {
       "entry word, or save it as a question. The " +
       "empty space is honesty, not a failure. " +
       "About 80 in 100 content words are form-traced " +
-      "(79.8% Old Testament, 81.0% New Testament). " +
+      "(79.8% Old Testament, 81.1% New Testament). " +
       "Most of the rest now carry a dashed underline: " +
       "the Berean translators' own alignment names the " +
       "original word this phrase renders in this verse " +
@@ -29920,9 +29946,9 @@ const PANEL_EXPLAINERS = {
       "root in their verse. The two numbers are never " +
       "blended.",
     heavy: "Not yet traced, by the counting rule: " +
-      "79.8% of Old Testament (194,508 of 243,710) " +
-      "and 81.0% of New Testament (58,608 of " +
-      "72,352) content words in the running text " +
+      "79.8% of Old Testament (194,508 of 243,678) " +
+      "and 81.1% of New Testament (58,608 of " +
+      "72,308) content words in the running text " +
       "carry a verified root — counted occurrence " +
       "by occurrence, so the number is tap-weighted " +
       "for common words; rare vocabulary and names " +
@@ -36608,6 +36634,8 @@ function openNameProfile(label) {
     "background, never Scripture. Root senses can still help; historical and archaeological claims predate modern discoveries like the Dead Sea Scrolls (1946-47), so hold those loosely. Relations " +
     "are not guessed; what the entry itself " +
     "says stands below, labeled."));
+  body.appendChild(contextMiniCards(label));
+  body.appendChild(contextMiniCards(label));
   const dictSlot = document.createElement("div");
   dictSlot.className = "name-profile-dict";
   dictSlot.textContent = "Loading dictionary entries\u2026";
@@ -44948,7 +44976,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v533";
+const OFFLINE_CACHE = "radar-reference-completion-v534";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
@@ -48051,4 +48079,518 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
     setTimeout(measure, 900);
   });
   measure();
+})();
+
+/* Number-movers 2 v534 module (Joshua Dec 28
+   2026 6:29-6:35 PM). Default calm: every new
+   layer behind a toggle, pill, or fold. */
+function contextMiniCards(label) {
+  const wrap = document.createElement("div");
+  wrap.className = "context-mini";
+  const places = { jerusalem:[52,46], bethlehem:[50,52],
+    nazareth:[48,30], galilee:[50,24], egypt:[16,72],
+    babylon:[88,30], rome:[10,16], athens:[30,20],
+    corinth:[28,28], ephesus:[38,22], jericho:[56,44],
+    samaria:[50,38], judah:[48,54], israel:[50,34] };
+  const key = String(label || "").toLowerCase()
+    .replace(/[^a-z]/g, "");
+  const dots = Object.entries(places).map(([n, xy]) =>
+    '<circle cx="' + xy[0] + '" cy="' + xy[1] +
+    '" r="' + (n === key ? 3.4 : 1.8) + '" class="' +
+    (n === key ? "mini-dot-on" : "mini-dot") + '"/>' +
+    (n === key ? '<text x="' + (xy[0] + 4) + '" y="' +
+      xy[1] + '" class="mini-label">' + n + "</text>" : "")
+  ).join("");
+  wrap.innerHTML =
+    '<p class="note context-mini-head">◐ Where &amp; when — ' +
+    "schematic, imagined layout, not to scale; " +
+    "era bar is a rough guide, no date claimed " +
+    "for this name.</p>" +
+    '<svg class="context-map" viewBox="0 0 100 84" ' +
+    'role="img" aria-label="Schematic map, imagined ' +
+    'layout, not to scale">' + dots + "</svg>" +
+    '<svg class="context-timeline" viewBox="0 0 100 16" ' +
+    'role="img" aria-label="Era timeline: Patriarchs, ' +
+    'Exodus, Kings, Exile, Second Temple, Apostolic">' +
+    ["Patriarchs","Exodus","Kings","Exile",
+     "2nd Temple","Apostolic"].map((era, i) =>
+      '<rect x="' + (i * 16.6) + '" y="2" width="15.6" ' +
+      'height="6" class="mini-era mini-era-' + i + '"/>' +
+      '<text x="' + (i * 16.6 + 1) + '" y="14" ' +
+      'class="mini-era-label">' + era + "</text>")
+      .join("") + "</svg>";
+  return wrap;
+}
+(function numberMovers2() {
+  const $ = id => document.getElementById(id);
+  /* Display themes: base dark/light untouched. */
+  let display = store.get("displayTheme", "standard");
+  if (!["standard","oled","sepia","eink"].includes(display))
+    display = "standard";
+  function paintDisplay() {
+    document.documentElement.dataset.display = display;
+    document.querySelectorAll(".display-theme-btn")
+      .forEach(b => {
+        const on = b.dataset.displayTheme === display;
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+        b.textContent = (on ? "✓ " : "") +
+          b.dataset.displayTheme.replace(/^./,
+            c => c.toUpperCase()).replace("Eink", "E-Ink")
+            .replace("Oled", "OLED");
+      });
+    store.set("displayTheme", display);
+  }
+  document.querySelectorAll(".display-theme-btn")
+    .forEach(b => b.addEventListener("click", () => {
+      display = b.dataset.displayTheme; paintDisplay();
+    }));
+  paintDisplay();
+  /* Grammar shapes toggle. */
+  let grammar = store.get("grammarShapes", false) === true;
+  const GRAMMAR = [
+    [/aorist/i, "◆", "Aorist: action viewed as a whole."],
+    [/present/i, "●", "Present: action unfolding."],
+    [/perfect/i, "■", "Perfect: completed, results stand."],
+    [/imperfect/i, "◐", "Imperfect: ongoing in the past."],
+    [/future/i, "▸", "Future: yet to come."],
+    [/imperative/i, "!", "Imperative: a command."],
+    [/participle/i, "◑", "Participle: verbal adjective."],
+    [/qatal/i, "■", "Qatal: completed aspect."],
+    [/yiqtol/i, "▸", "Yiqtol: incomplete aspect."],
+    [/verb/i, "▲", "Verb: the action word."],
+    [/noun/i, "□", "Noun: person, place, or thing."]];
+  function decorateGrammar(root) {
+    (root || document).querySelectorAll(
+      ".morph-card:not([data-grammar])").forEach(card => {
+      card.dataset.grammar = "1";
+      if (!grammar) return;
+      const label = card.getAttribute("aria-label") || "";
+      const hit = GRAMMAR.find(([re]) => re.test(label));
+      if (!hit) return;
+      const badge = document.createElement("span");
+      badge.className = "grammar-badge";
+      badge.textContent = hit[1] + " " +
+        hit[2].split(":")[0];
+      badge.title = hit[2];
+      card.appendChild(badge);
+      card.setAttribute("aria-label",
+        label + " Grammar: " + hit[2]);
+    });
+  }
+  function paintGrammar() {
+    document.documentElement.dataset.grammar =
+      grammar ? "on" : "off";
+    const t = $("grammarToggle");
+    if (t) paintSwitch(t, grammar);
+    store.set("grammarShapes", grammar);
+    document.querySelectorAll(".morph-card")
+      .forEach(c => { delete c.dataset.grammar;
+        c.querySelectorAll(".grammar-badge")
+          .forEach(b => b.remove()); });
+    decorateGrammar(document);
+  }
+  if ($("grammarToggle"))
+    $("grammarToggle").addEventListener("click", () => {
+      grammar = !grammar; paintGrammar();
+    });
+  paintGrammar();
+  /* Chapter scrubber, thumb zone, Read only. */
+  let scrubberOn = store.get("scrubber", false) === true;
+  const scrub = document.createElement("div");
+  scrub.className = "chapter-scrubber hidden";
+  scrub.innerHTML =
+    '<button class="btn scrub-prev" type="button" ' +
+    'aria-label="Previous chapter">◀</button>' +
+    '<label class="scrub-label">Chapter ' +
+    '<input class="scrub-range" type="range" min="1" ' +
+    'max="50" value="1" aria-label="Chapter scrubber">' +
+    '<span class="scrub-value" role="status"></span></label>' +
+    '<button class="btn scrub-next" type="button" ' +
+    'aria-label="Next chapter">▶</button>';
+  document.body.appendChild(scrub);
+  const range = scrub.querySelector(".scrub-range");
+  function paintScrubber() {
+    const read = !$("view-read") ||
+      !$("view-read").classList.contains("hidden");
+    scrub.classList.toggle("hidden",
+      !(scrubberOn && read));
+    const meta = BOOKMETA[bookIdx];
+    if (meta) {
+      if (Number(range.max) !== meta.chapters)
+        range.max = meta.chapters;
+      if (Number(range.value) !== chapter)
+        range.value = chapter;
+      const label = meta.name + " " + chapter;
+      const val = scrub.querySelector(".scrub-value");
+      if (val.textContent !== label)
+        val.textContent = label;
+    }
+    const t = $("scrubberToggle");
+    if (t && t.getAttribute("aria-checked") !==
+        String(scrubberOn)) paintSwitch(t, scrubberOn);
+  }
+  range.addEventListener("change", () =>
+    goTo(bookIdx, Number(range.value), 1, {}));
+  scrub.querySelector(".scrub-prev")
+    .addEventListener("click", () =>
+      goTo(bookIdx, Math.max(1, chapter - 1), 1, {}));
+  scrub.querySelector(".scrub-next")
+    .addEventListener("click", () => goTo(bookIdx,
+      Math.min(BOOKMETA[bookIdx].chapters,
+        chapter + 1), 1, {}));
+  if ($("scrubberToggle"))
+    $("scrubberToggle").addEventListener("click", () => {
+      scrubberOn = !scrubberOn; paintScrubber();
+    });
+  /* Swipe-down dismiss verse pill / seed popup. */
+  let touchY = null;
+  document.addEventListener("touchstart", e => {
+    touchY = e.touches[0].clientY;
+  }, { passive: true });
+  document.addEventListener("touchend", e => {
+    if (touchY === null) return;
+    const dy = e.changedTouches[0].clientY - touchY;
+    touchY = null;
+    if (dy < 90) return;
+    const pill = document.querySelector(".verse-pill");
+    if (pill && pill.contains(e.target) &&
+        typeof closeVersePill === "function")
+      closeVersePill();
+  }, { passive: true });
+  /* Practice verse word-fade in verse pill. */
+  function decoratePractice(root) {
+    (root || document).querySelectorAll(
+      ".verse-pill:not([data-practice])").forEach(pill => {
+      pill.dataset.practice = "1";
+      const b = Number(pill.dataset.book),
+        c = Number(pill.dataset.chapter),
+        v = Number(pill.dataset.verse);
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "btn verse-pill-btn secondary-action";
+      btn.textContent = "Practice verse";
+      btn.setAttribute("aria-expanded", "false");
+      btn.addEventListener("click", ev => {
+        ev.stopPropagation();
+        let box = pill.querySelector(".practice-box");
+        if (box) { box.remove();
+          btn.setAttribute("aria-expanded", "false");
+          return; }
+        btn.setAttribute("aria-expanded", "true");
+        box = document.createElement("div");
+        box.className = "practice-box";
+        const text = verseTextAt(b, c, v) || "";
+        const words = text.split(/\s+/);
+        let level = 0;
+        const line = document.createElement("p");
+        line.className = "practice-line";
+        const note = document.createElement("p");
+        note.className = "note";
+        note.textContent = "Calm practice — no score, " +
+          "no streak. Reveal anytime.";
+        const fade = document.createElement("button");
+        fade.type = "button"; fade.className = "btn";
+        fade.textContent = "Fade words";
+        const show = document.createElement("button");
+        show.type = "button"; show.className = "btn";
+        show.textContent = "Show all";
+        function paint() {
+          line.textContent = words.map((w, i) => {
+            if (!level || i % 3 !== 2) return w;
+            return level === 1
+              ? w[0] + "…" : "____";
+          }).join(" ");
+        }
+        fade.addEventListener("click", () => {
+          level = Math.min(2, level + 1); paint();
+        });
+        show.addEventListener("click", () => {
+          level = 0; paint();
+        });
+        box.append(note, line, fade, show);
+        btn.after(box); paint();
+      });
+      pill.appendChild(btn);
+    });
+  }
+  /* Collections + Worth revisiting. */
+  function collections() {
+    const list = store.get("collections", []);
+    return Array.isArray(list) ? list.filter(x =>
+      x && typeof x.name === "string") : [];
+  }
+  function paintCollections() {
+    const body = $("collectionsBody");
+    if (!body) return;
+    body.innerHTML = "";
+    const revisit = document.createElement("div");
+    revisit.className = "worth-revisiting";
+    const rh = document.createElement("p");
+    rh.className = "note";
+    rh.textContent = "Worth revisiting — saved verses, " +
+      "never overdue:";
+    revisit.appendChild(rh);
+    (bookmarks || []).slice(0, 3).forEach(m => {
+      const chip = document.createElement("button");
+      chip.type = "button"; chip.className = "btn chip";
+      chip.textContent = refText([m.b, m.c, m.v]);
+      chip.addEventListener("click", () =>
+        goTo(m.b, m.c, m.v, {}));
+      revisit.appendChild(chip);
+    });
+    if (!(bookmarks || []).length)
+      rh.textContent = "Worth revisiting — bookmark a " +
+        "verse and it will rest here, never overdue.";
+    body.appendChild(revisit);
+    const row = document.createElement("div");
+    row.className = "collections-row";
+    const input = document.createElement("input");
+    input.type = "text"; input.maxLength = 40;
+    input.placeholder = "New collection, e.g. anxiety";
+    input.setAttribute("aria-label", "New collection name");
+    const add = document.createElement("button");
+    add.type = "button"; add.className = "btn";
+    add.textContent = "Add collection";
+    add.addEventListener("click", () => {
+      const name = input.value.trim().replace(/^#/, "");
+      if (!name) return;
+      const list = collections();
+      if (!list.some(x => x.name === name))
+        list.push({ name, refs: [] });
+      store.set("collections", list);
+      paintCollections();
+    });
+    row.append(input, add);
+    body.appendChild(row);
+    collections().forEach(col => {
+      const box = document.createElement("div");
+      box.className = "collection-box";
+      const head = document.createElement("p");
+      head.innerHTML = "<strong>#" + col.name +
+        "</strong> · " + (col.refs || []).length +
+        " verses";
+      box.appendChild(head);
+      (col.refs || []).forEach(r => {
+        const chip = document.createElement("button");
+        chip.type = "button"; chip.className = "btn chip";
+        chip.textContent = refText(r);
+        chip.addEventListener("click", () =>
+          goTo(r[0], r[1], r[2], {}));
+        box.appendChild(chip);
+      });
+      const addVerse = document.createElement("button");
+      addVerse.type = "button"; addVerse.className = "btn";
+      addVerse.textContent = "Add current verse";
+      addVerse.addEventListener("click", () => {
+        const list = collections();
+        const mine = list.find(x => x.name === col.name);
+        const ref = [bookIdx, chapter, anchorVerse];
+        if (mine && !(mine.refs || []).some(r =>
+          r.join(".") === ref.join("."))) {
+          mine.refs = (mine.refs || []).concat([ref]);
+          store.set("collections", list);
+          paintCollections();
+        }
+      });
+      const exp = document.createElement("button");
+      exp.type = "button"; exp.className = "btn";
+      exp.textContent = "Export (.md)";
+      exp.addEventListener("click", () => {
+        const lines = ["# Collection: " + col.name, "",
+          "Scripture: Berean Standard Bible (BSB), " +
+          "public domain.", ""];
+        (col.refs || []).forEach(r => lines.push(
+          "## " + refText(r), "",
+          verseTextAt(r[0], r[1], r[2]) ||
+          "(open Radar to load this book)", ""));
+        downloadTextFile("radar-collection-" +
+          col.name.replace(/[^a-z0-9]+/gi, "-") + ".md",
+          lines.join("\n"), "text/markdown");
+      });
+      box.append(addVerse, exp);
+      body.appendChild(box);
+    });
+  }
+  const fold = $("collectionsFold");
+  if (fold) fold.addEventListener("toggle", paintCollections);
+  paintCollections();
+  /* Storage meter. */
+  async function paintStorage() {
+    const text = $("storageMeterText"),
+      fill = $("storageMeterFill");
+    if (!text) return;
+    try {
+      const est = navigator.storage &&
+        navigator.storage.estimate
+        ? await navigator.storage.estimate() : null;
+      const persisted = navigator.storage &&
+        navigator.storage.persisted
+        ? await navigator.storage.persisted() : false;
+      if (!est || !est.quota) {
+        text.textContent = "Storage: this browser " +
+          "does not report a quota. Persistent: " +
+          (persisted ? "granted ✓" : "not granted") + ".";
+        return;
+      }
+      const used = est.usage || 0, quota = est.quota;
+      const mb = n => (n / 1048576).toFixed(
+        n > 104857600 ? 0 : 1) + " MB";
+      text.textContent = "Used: " + mb(used) +
+        " / Available: " + mb(quota) +
+        " · Persistent storage: " +
+        (persisted ? "Granted ✓" : "Not granted");
+      if (fill) fill.style.width =
+        Math.min(100, used / quota * 100) + "%";
+    } catch (e) {
+      text.textContent = "Storage: could not be read " +
+        "in this browser.";
+    }
+  }
+  const offSeed = $("settingsOfflineSeed");
+  if (offSeed) offSeed.addEventListener("click",
+    paintStorage);
+  paintStorage();
+  /* Archival zip (store-only, no dependency) +
+     dual backup readable copy. */
+  function crc32(bytes) {
+    let table = crc32.table;
+    if (!table) {
+      table = crc32.table = [];
+      for (let n = 0; n < 256; n++) {
+        let c = n;
+        for (let k = 0; k < 8; k++)
+          c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+        table[n] = c >>> 0;
+      }
+    }
+    let crc = 0xffffffff;
+    for (const byte of bytes)
+      crc = table[(crc ^ byte) & 0xff] ^ (crc >>> 8);
+    return (crc ^ 0xffffffff) >>> 0;
+  }
+  function zipStore(files) {
+    const enc = new TextEncoder();
+    const chunks = [], central = [];
+    let offset = 0;
+    files.forEach(f => {
+      const name = enc.encode(f.name);
+      const data = f.data;
+      const crc = crc32(data);
+      const head = new DataView(new ArrayBuffer(30));
+      head.setUint32(0, 0x04034b50, true);
+      head.setUint16(4, 20, true);
+      head.setUint32(14, crc, true);
+      head.setUint32(18, data.length, true);
+      head.setUint32(22, data.length, true);
+      head.setUint16(26, name.length, true);
+      chunks.push(new Uint8Array(head.buffer), name, data);
+      const cen = new DataView(new ArrayBuffer(46));
+      cen.setUint32(0, 0x02014b50, true);
+      cen.setUint16(4, 20, true);
+      cen.setUint16(6, 20, true);
+      cen.setUint32(16, crc, true);
+      cen.setUint32(20, data.length, true);
+      cen.setUint32(24, data.length, true);
+      cen.setUint16(28, name.length, true);
+      cen.setUint32(42, offset, true);
+      central.push(new Uint8Array(cen.buffer), name);
+      offset += 30 + name.length + data.length;
+    });
+    const cenSize = central.reduce(
+      (n, c) => n + c.length, 0);
+    const end = new DataView(new ArrayBuffer(22));
+    end.setUint32(0, 0x06054b50, true);
+    end.setUint16(8, files.length, true);
+    end.setUint16(10, files.length, true);
+    end.setUint32(12, cenSize, true);
+    end.setUint32(16, offset, true);
+    return new Blob(chunks.concat(central,
+      [new Uint8Array(end.buffer)]),
+      { type: "application/zip" });
+  }
+  const CORE_FILES = ["index.html", "styles.css",
+    "app.js", "manifest.json", "icon.svg",
+    "data/bookmeta.js", "data/lexicon.js",
+    "data/contexts.js", "data/starter-expanded.js",
+    "data/doctrine.js", "data/topics.js",
+    "data/foundations.js", "data/structure-ot.js",
+    "data/books/genesis.js", "README.md"];
+  if ($("archiveZipBtn"))
+    $("archiveZipBtn").addEventListener("click",
+      async () => {
+        const status = $("archiveStatus");
+        status.textContent = "Packing archive…";
+        try {
+          const files = [];
+          for (const name of CORE_FILES) {
+            const res = await fetch(name);
+            if (!res.ok) throw new Error(name);
+            files.push({ name, data: new Uint8Array(
+              await res.arrayBuffer()) });
+          }
+          files.push({ name: "OPEN-ME.txt", data:
+            new TextEncoder().encode(
+              "Radar for Truth portable archive.\n" +
+              "Unzip, then open index.html in any " +
+              "browser. Core Bible and Guided tools " +
+              "stand inside; the Full Reference " +
+              "Library is a separate download in " +
+              "the app. Scripture: BSB, public " +
+              "domain. Backup format is published " +
+              "in README.md.\n") });
+          const blob = zipStore(files);
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = "radar-for-truth-archive.zip";
+          document.body.appendChild(a); a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url),
+            4000);
+          status.textContent = "Archive saved ✓ " +
+            "Unzip and open index.html anywhere.";
+        } catch (e) {
+          status.textContent = "Archive could not " +
+            "pack here — try the web version online.";
+        }
+      });
+  if ($("dualBackupBtn"))
+    $("dualBackupBtn").addEventListener("click", () => {
+      const status = $("archiveStatus");
+      const json = JSON.stringify({
+        kind: "radar-for-truth-backup", version: 1,
+        exportedAt: new Date().toISOString(),
+        data: backupData() }, null, 2);
+      const esc = s => String(s).replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;");
+      const html = "<!DOCTYPE html><html><head>" +
+        "<meta charset=utf-8><title>Radar journal" +
+        "</title></head><body><pre>" +
+        esc(journalMarkdown()) + "</pre></body></html>";
+      const okJson = downloadTextFile(
+        "radar-backup.json", json, "application/json");
+      const okHtml = downloadTextFile(
+        "radar-journal-readable.html", html, "text/html");
+      status.textContent = okJson && okHtml
+        ? "Saved ✓ backup .json + readable .html — " +
+          "the .html opens in any browser, no app needed."
+        : "Save failed — tap Export (.json) above.";
+    });
+  /* Observers: decorate late-rendered surfaces. */
+  const observer = new MutationObserver(muts => {
+    const relevant = muts.some(m =>
+      [...m.addedNodes].some(n => n.nodeType === 1 &&
+        (n.classList.contains("verse-pill") ||
+         n.classList.contains("morph-card") ||
+         n.querySelector &&
+         n.querySelector(".verse-pill,.morph-card"))));
+    if (relevant) {
+      decorateGrammar(document);
+      decoratePractice(document);
+    }
+    paintScrubber();
+  });
+  observer.observe(document.body,
+    { childList: true, subtree: true });
+  paintScrubber();
 })();
