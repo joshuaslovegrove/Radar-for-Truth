@@ -1,3 +1,27 @@
+/* CSS consolidation v493 (Joshua Dec 28 2026,
+   5:30-5:33 AM, reuse + CSS + layout
+   directives, consolidation & QA phase):
+   tokens one home — final --tabbar-h,
+   --highlight, --muted, --verse-num values
+   moved into the first theme blocks and
+   later redefinition layers removed, values
+   unchanged in both themes and Easy.
+   Exact duplicate rules removed keeping the
+   last position (.return-bar.hidden x3 to
+   x1, .btn.primary border, .panel-foot,
+   .step-word). Dead .panel more-button styles
+   removed (class absent from app, verify
+   already asserted it). Bold Text on now
+   truly semibold: the v367 regular-weight
+   body layer had overridden the base 600
+   and only the Off rule stood, so On/Off
+   computed the same; On rule added.
+   Builders already reused (openSeedPopup,
+   pointsPill, seedPill, refChips);
+   remaining pills are distinct controls.
+   .panel rule gathering skipped: moving
+   73 rules risks cascade for no reader
+   gain. Cache v493. */
 /* Manifest truth v492 (Joshua Dec 28 2026,
    5:29 AM, codebase audit fix what's
    real, consolidation & QA phase):
@@ -4176,7 +4200,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 492;
+const RADAR_BUILD = 493;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -41051,7 +41075,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v492";
+const OFFLINE_CACHE = "radar-reference-completion-v493";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library

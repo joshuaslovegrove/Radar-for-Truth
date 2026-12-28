@@ -1,3 +1,4 @@
+/* CSS consolidation v493: tokens one home, exact duplicates and dead panel more-button styles removed, Bold Text on semibold proven. Values unchanged. */
 /* Cantillation restore v464: no style change; marker for verify. */
 :root{
   --font-scale:1;
@@ -7,7 +8,7 @@
   --font-serif:"Literata","Charter","Bitstream Charter",Georgia,"Times New Roman",serif;
   --font-ui:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   --header-h:0px; /* measured in app.js for anchor landings */
-  --tabbar-h:76px; /* fixed bottom tab bar (v38) */
+  --tabbar-h:62px; /* fixed bottom tab bar; Easy keeps 76px */
 }
 html{scroll-padding-top:calc(var(--header-h) + 16px);
   scroll-padding-bottom:calc(var(--tabbar-h) + 96px)}
@@ -19,10 +20,10 @@ html{scroll-padding-top:calc(var(--header-h) + 16px);
    underline, shape ride with it). */
 html[data-theme="dark"]{
   --bg:#141413; --surface:#1C1B19; --surface2:#242220;
-  --text:#E8E4DC; --muted:#CFC8BA; --border:#2A2927;
+  --text:#E8E4DC; --muted:#C9C9C4; --border:#2A2927;
   --control-border:#8A7F6E;
   --accent:#D4A359; --accent-text:#1F1E1C; --link:#9CC8F0;
-  --verse-num:#D4A359; --highlight:#4A3A1E; --chip:#2A2721;
+  --verse-num:#C9C9C4; --highlight:#352B1D; --chip:#2A2721;
 }
 /* Bible paper light v473 (Joshua, Dec 27 2026,
    11:28 PM): the old near-white light theme was
@@ -35,7 +36,7 @@ html[data-theme="light"]{
   --text:#2B2118; --muted:#574631; --border:#D6C29E;
   --control-border:#7C6647;
   --accent:#6B4200; --accent-text:#FFF8EA; --link:#0B4F8A;
-  --verse-num:#6B4200; --highlight:#EBD29B; --chip:#EBDCBC;
+  --verse-num:#574631; --highlight:#EBD29B; --chip:#EBDCBC;
 }
 *{box-sizing:border-box}
 body{
@@ -595,7 +596,6 @@ footer{max-width:900px; margin:0 auto; padding:0 16px 36px; color:var(--muted); 
   transition:top .28s ease;
 }
 body.header-hidden .return-bar{top:0}
-.return-bar.hidden{display:none}
 .return-bar .btn{
   min-height:52px; font-size:1.02em; font-weight:bold;
   padding:10px 16px; text-align:center;
@@ -1271,7 +1271,6 @@ main{padding:12px 10px 40px}
 .segmented, .plan-row, .plan-row-main{
   border-color:var(--control-border);
 }
-.btn.primary{border-color:var(--accent)}
 /* Star first-mention marker rides the accent, with bold +
    underline so it is never color alone. */
 .first-ref{color:var(--accent)}
@@ -3195,7 +3194,6 @@ html[data-easy="on"] .panel-top-return{min-height:60px}
    on the buttons, Prev left and Next right. */
 .panel-subbar{justify-content:space-between}
 .panel-step-btn{min-width:96px; padding:10px 14px}
-.panel-step-btn .step-word{display:inline}
 
 /* Panel Listen centered v117 (Joshua, Dec 24
    2026, 10:16 PM: "Listen can go in between
@@ -3244,7 +3242,6 @@ html[data-easy="on"] .panel-listen-btn{min-height:60px}
   display:block; width:fit-content; max-width:100%;
   margin-inline:auto;
 }
-.panel-foot{justify-content:center}
 
 /* Threads pills v118 (Joshua, Dec 24 2026,
    10:31 PM: "Echoes, Thread Forward and Treasury
@@ -3424,7 +3421,6 @@ html[data-easy="on"] .seed-popup-slot{line-height:1.8}
    every slim rule hangs off :not(easy). Largest
    steps stay large print: Scripture still grows
    with the scale, only chrome caps. */
-:root{--tabbar-h:62px}
 html:not([data-easy="on"]) .topbar{padding:8px 10px; gap:8px}
 html:not([data-easy="on"]) .help-btn,
 html:not([data-easy="on"]) .aa-btn{
@@ -3483,7 +3479,6 @@ html[data-easy="on"]{--tabbar-h:76px}
 .picker-head{margin:2px 0 10px}
 .picker-head .uniform-title{margin:0; font-size:1.15em}
 .return-bar.uniform-head{display:grid}
-.return-bar.hidden{display:none}
 .return-bar #returnBtn{flex:none}
 .return-bar .uniform-title{font-weight:bold; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
 .panel-topbar.uniform-head{display:grid; flex-wrap:nowrap}
@@ -6230,8 +6225,6 @@ html[data-dive-mode="kid"] .verses{line-height:1.85}
 .bsb-heading-ms{margin-top:1.8em}
 .bsb-heading-qa{margin:1.3em 0 .4em}
 #view-read .chapter-heading{margin-top:12px; margin-bottom:8px}
-html[data-theme="dark"]{--highlight:#3E3220}
-html[data-theme="light"]{--highlight:#EBD29B}
 
 /* Save/search/audio v351 (Joshua Dec 26, 2026 7:34 PM):
    Save confirms in the button itself with one subtle
@@ -6267,8 +6260,6 @@ html[data-easy="on"] .chapter-listen-btn{
    Secondary chrome waits behind More ways to dig;
    expanding restores every road. Reference, Kid,
    and walks never carry panel-quiet. */
-.panel-more-btn{display:flex; align-items:center; justify-content:center; width:min(420px,100%); min-height:52px; margin:14px auto 4px; padding:12px 18px; border-radius:999px; font-weight:700}
-html[data-easy="on"] .panel-more-btn{min-height:64px}
 .panel.panel-quiet:not(.panel-expanded) .flow-bar,
 .panel.panel-quiet:not(.panel-expanded) .classroom-banner,
 .panel.panel-quiet:not(.panel-expanded) .classroom-hide-row,
@@ -6303,7 +6294,6 @@ html[data-easy="on"] .panel-more-btn{min-height:64px}
 .panel.panel-quiet:not(.panel-expanded) .verse-match-slot,
 .panel.panel-quiet:not(.panel-expanded) #panelBody > .dive-facts{display:none !important}
 .panel.panel-quiet .panel-verse{padding-top:6px; padding-bottom:6px}
-@media print{.panel-more-btn{display:none !important}}
 
 /* Unify header v355 (Joshua Dec 26, 2026 7:55 PM):
    one chrome at a time. While a word dive stands
@@ -6380,8 +6370,6 @@ html[data-dive-mode="kid"] .verses{line-height:1.82}
 .bsb-heading{margin:1.35em 0 .45em}
 .bsb-heading-ms{margin-top:1.6em}
 .bsb-heading-qa{margin:1.15em 0 .35em}
-html[data-theme="dark"]{--highlight:#352B1D}
-html[data-theme="light"]{--highlight:#EBD29B}
 .verse.flash,.verse.sheet-mark,.verse.listen-current{
   box-shadow:inset 3px 0 0 var(--accent);
 }
@@ -6615,22 +6603,10 @@ html:not([data-easy="on"]) .picker .chapter-nav .btn.primary{
    high-contrast palette untouched. Shape,
    bold, and underline still ride with color —
    never color alone (Joshua is colorblind). */
-html[data-theme="dark"]{
-  --muted:#C9C9C4; --tertiary:#A8A8A2;
-  --verse-num:#C9C9C4;
-}
-html[data-theme="light"]{
-  --muted:#574631; --tertiary:#67543D;
-  --verse-num:#574631;
-}
-html[data-easy="on"][data-theme="dark"]{
-  --muted:#E8E4DC; --tertiary:#CFC8BA;
-  --verse-num:#FFC766;
-}
-html[data-easy="on"][data-theme="light"]{
-  --muted:#26221C; --tertiary:#4A453C;
-  --verse-num:#5A3400;
-}
+html[data-theme="dark"]{--tertiary:#A8A8A2}
+html[data-theme="light"]{--tertiary:#67543D}
+html[data-easy="on"][data-theme="dark"]{--tertiary:#CFC8BA}
+html[data-easy="on"][data-theme="light"]{--tertiary:#4A453C}
 /* Tertiary: notes, labels, legends, trust line. */
 .note,.legend,.trust-bar,.aa-version,.seed-line,
 .study-subtitle,.study-popup-intro,
@@ -7745,6 +7721,7 @@ html[data-easy="on"] .ges-caution-pill .learn-more-pill{min-height:64px}
 /* Bold text v475: Off returns regular weight;
    On keeps the semibold base. Headings stay
    heavier either way, so hierarchy holds. */
+html[data-bold-text="on"] body{font-weight:600}
 html[data-bold-text="off"] body{font-weight:400}
 
 /* Claude screenshot v480: Settings tiles stack

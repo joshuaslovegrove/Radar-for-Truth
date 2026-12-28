@@ -10949,6 +10949,34 @@ via OpenBible.info are CC BY 4.0. Full list in
     module split wait for real readers.
     Cache v492.
 
+225v. CSS consolidation v493 (Joshua
+    Dec 28 2026, 5:30-5:33 AM, reuse
+    existing components + optimize CSS
+    + Scripture-first layout, inside
+    the consolidation & QA phase).
+    Tokens one home: final --tabbar-h
+    (62px, Easy 76px), --highlight,
+    --muted, and --verse-num values
+    moved into the first theme blocks;
+    later redefinition layers removed.
+    Computed values unchanged in both
+    themes and Easy reading, harness-
+    proven before/after. Exact duplicate
+    rules removed keeping the last
+    position; dead .panel more-button
+    styles removed (class absent from
+    the app). Bold Text On now truly
+    semibold — the regular-weight body
+    layer had overridden the base, so
+    On and Off computed the same; the
+    On rule stands beside Off. Pill and
+    popup builders were already reused;
+    remaining pills are distinct
+    controls, not copies. Gathering the
+    scattered .panel rules was skipped:
+    moving them risks the cascade for
+    no reader gain. Cache v493.
+
 ## Quality standard — five questions
 
 Every screen, feature, and update must

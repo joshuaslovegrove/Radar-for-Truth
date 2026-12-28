@@ -1,3 +1,4 @@
+/* v493 CSS consolidation (tokens one home values unchanged, exact duplicates + dead styles removed, Bold Text on semibold; build announcement 493). */
 /* v492 manifest truth (Full Library about 117 MB pinned in verify; version homes derived and asserted equal; build announcement 492). */
 /* v491 reading primary (prominent Continue Reading; build announcement 491). */
 /* v488 final quality (failure flashes name next step, README quality standard + not-added record; build announcement 488). */
@@ -861,7 +862,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v492";
+const CACHE = "radar-reference-completion-v493";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
@@ -907,7 +908,7 @@ self.addEventListener("activate", e => {
          claim() already fired. */
       try {
         client.postMessage({ type: "radar-build-active",
-          build: 492 });
+          build: 493 });
       } catch (e) { /* tab already gone */ }
     })).catch(() => {}));
 });
