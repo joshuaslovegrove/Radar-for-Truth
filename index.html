@@ -205,7 +205,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         <button id="settingsListenSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Listen</strong><span id="settingsListenStatus">Normal speed</span></button>
         <button id="settingsBackupSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Backup</strong><span id="settingsBackupStatus">Never backed up</span></button>
         <button id="settingsOfflineSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Offline</strong><span id="settingsOfflineStatus">Offline: checking…</span></button>
-        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v532 · licenses</span></button>
+        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v533 · licenses</span></button>
         <button id="howtoBtn" class="settings-seed-pill settings-guide-seed" type="button"
           data-guide-context="settings" aria-haspopup="dialog"
           aria-expanded="false" aria-controls="seedPopup"
@@ -425,7 +425,7 @@ What happened, or what I wish for:</textarea>
       </div>
       <div id="settingsSourcesBody" class="settings-popup-body hidden">
         <p class="study-popup-intro">Sources labeled · never guessed.</p>
-        <p class="aa-version">Radar for Truth — v532</p>
+        <p class="aa-version">Radar for Truth — v533</p>
         <p class="note"><button class="btn check-android-update" type="button">Check for a newer Android app</button> — tap only; nothing sent.</p>
         <p class="note check-android-status" role="status"></p>
       <div class="sources-short">
@@ -1047,6 +1047,8 @@ What happened, or what I wish for:</textarea>
              stays clean for everyone else. -->
         <button id="printChapterBtn" class="btn secondary-action hidden" type="button"
           aria-label="Print this chapter in large print">Print chapter</button>
+        <button id="printSheetBtn" class="btn secondary-action" type="button"
+          aria-label="Print a study sheet for this chapter">Print study sheet</button>
         <!-- Reader eye toggle v434 (Joshua Dec 27 2026
              12:52 PM): one tap Study <-> Reader beside
              Print chapter, labeled, never icon-only. -->
@@ -1057,6 +1059,9 @@ What happened, or what I wish for:</textarea>
       <div id="readingTierPanel" class="reading-tier-panel hidden" role="group"
         aria-label="Choose the reading tier">
         <p class="note">Read this chapter in — BSB is the anchor; Literal and Annotated are early drafts.</p>
+        <div class="reading-tier-row">
+          <button id="parallelToggle" class="btn secondary-action" type="button" aria-pressed="false">Side by side (wide screens)</button>
+        </div>
         <div class="reading-tier-row">
           <button class="btn secondary-action reading-tier-choice" type="button" data-reading-tier="standard" aria-pressed="true">Tier 3 · BSB ✓</button>
           <button class="btn secondary-action reading-tier-choice" type="button" data-reading-tier="literal" aria-pressed="false">Tier 2 · Literal</button>
@@ -1236,6 +1241,7 @@ What happened, or what I wish for:</textarea>
     if(b&&c>=1){var ref=b+' '+c+(v>=1?':'+v:'');var h=document.getElementById('chapterHeading');if(h)h.textContent=b+' '+c;
     var vs=document.getElementById('verses');if(vs)vs.innerHTML='<p class="verse shell-verse">Opening '+ref+' \u2014 exact BSB\u2026</p>';
     var pp=document.getElementById('placePillBtn');if(pp){pp.textContent=b+' '+c+' \u25be';pp.setAttribute('aria-label','Now reading '+b+' chapter '+c+'. Tap to choose a book and chapter.');}}}catch(e){}</script>
+    <div id="printSheet" class="print-sheet" aria-hidden="true"></div>
     <p id="printFooter" class="print-footer"></p>
 
     <div id="portionBar" class="portion-bar hidden"></div>
@@ -1807,6 +1813,7 @@ What happened, or what I wish for:</textarea>
       <div id="journalStarters" class="sentence-starters"></div>
       </details>
       <textarea id="journalText" rows="3" placeholder="Write a note…"></textarea>
+      <div id="journalRefSuggest" class="journal-ref-suggest hidden" role="group" aria-label="Verse reference suggestions"></div>
       <div class="journal-add-row">
         <button id="journalRefInsert" class="btn secondary-action ref-insert-btn" type="button"
           aria-label="Insert reference to where you are reading">@verse</button>
@@ -2609,7 +2616,11 @@ What happened, or what I wish for:</textarea>
           turning that allowance back off. Updating is the same
           download installed over the top; never uninstall first, so
           your journal and place stay. iPhone and iPad use Add to
-          Home Screen instead.</p>
+          Home Screen instead. Prefer automatic updates without a
+          store account? <strong>Obtainium</strong> can watch the
+          GitHub releases and update Radar for you. F-Droid listing
+          metadata stands in the repository; Google Play comes when
+          funds allow — no account or tracking either way.</p>
         <p class="apk-update-callout"><strong>Update, don't uninstall</strong> — install over the old app so your journal and place stay.</p>
         <a class="btn primary request-link" href="https://github.com/joshuaslovegrove/Radar-for-Truth/releases/latest/download/Radar-for-Truth.apk" download>⬇ Download the Android app (.apk)</a>
       </details>

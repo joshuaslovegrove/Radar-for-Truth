@@ -8017,3 +8017,17 @@ button.connection-edge{cursor:pointer;min-height:48px}
    Scripture, not the chrome. */
 .skip-link{position:absolute;left:-9999px;top:0;z-index:200;padding:12px 18px;background:var(--surface-raised,#222);color:var(--text,#fff);font-weight:700;border-radius:0 0 12px 0}
 .skip-link:focus{left:0}
+
+/* Number-movers v533 */
+.parallel-row{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.parallel-bsb{border-right:1px solid var(--border);padding-right:16px}
+.journal-ref-suggest{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.print-sheet{display:none}
+@media print{
+  body.printing-sheet section.view,body.printing-sheet .topbar,
+  body.printing-sheet .tabs{display:none !important}
+  body.printing-sheet .print-sheet{display:block;color:#000;font-size:14pt;line-height:1.9}
+  .sheet-verse{margin:0 0 10pt}
+  .sheet-line{border-bottom:1px solid #999;height:28pt}
+  .sheet-draw{border:2px solid #000;height:220pt}
+}

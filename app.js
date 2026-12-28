@@ -1,3 +1,15 @@
+/* Number-movers v533 (Joshua Dec 28 2026
+   6:22-6:28 PM): distribution metadata +
+   Obtainium road named, Play money gate;
+   spotlight/iOS persist/milestone already
+   stood; merge diff preview counts new
+   vs already-here; parallel BSB|tier split
+   on wide screens with diff marks; voice
+   quality tip; lemma root chip + fuzzy
+   name rescue; CI smoke workflow; journal
+   @ book autocomplete (peek already stood);
+   printable study sheet + Kid handout.
+   Cache v533. */
 /* Cut UI copy v532 (Joshua Dec 28 2026
    6:21 PM): standing Settings/Backup/
    Guide prose 628 -> 350 words (-44%),
@@ -4687,7 +4699,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 532;
+const RADAR_BUILD = 533;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -10955,7 +10967,7 @@ const els = {};
  "questionSwitch","questionNote",
  
  "deepLinkGrownUpExit","deepLinkGrownUpConfirm",
- "printChapterBtn","readersViewEyeBtn","printFooter","listenMini","listenMiniToggle","listenMiniBack","listenMiniNext","listenMiniRepeat","listenMiniSpeed","listenMiniFollow","listenMiniStop","listenMiniRef","backupPrompt","backupPromptText","backupPromptExport","backupPromptDismiss"
+ "printChapterBtn","printSheetBtn","printSheet","parallelToggle","journalRefSuggest","readersViewEyeBtn","printFooter","listenMini","listenMiniToggle","listenMiniBack","listenMiniNext","listenMiniRepeat","listenMiniSpeed","listenMiniFollow","listenMiniStop","listenMiniRef","backupPrompt","backupPromptText","backupPromptExport","backupPromptDismiss"
 ].forEach(id => { els[id] = $(id); });
 
 function savePlace() {
@@ -11595,6 +11607,30 @@ function setReadingTier(tier) {
   readingTier = tier;
   store.set("readingTier", readingTier);
   paintReadingTierBtn();
+/* Parallel split v533: wide screens only —
+   BSB left, chosen tier right, diff marks
+   active. Stored choice; narrow screens
+   keep the single column whole. */
+let parallelSplit = store.get("parallelSplit", false) === true;
+function paintParallelToggle() {
+  if (!els.parallelToggle) return;
+  els.parallelToggle.setAttribute("aria-pressed",
+    parallelSplit ? "true" : "false");
+  els.parallelToggle.textContent =
+    (parallelSplit ? "\u2713 " : "") +
+    "Side by side (wide screens)";
+}
+if (els.parallelToggle) {
+  els.parallelToggle.addEventListener("click", () => {
+    parallelSplit = !parallelSplit;
+    store.set("parallelSplit", parallelSplit);
+    paintParallelToggle();
+    if (effectiveReadingTier() === "standard" &&
+        parallelSplit) setReadingTier("literal");
+    else renderChapter();
+  });
+  paintParallelToggle();
+}
   if (els.readingTierPanel) {
     els.readingTierPanel.classList.add("hidden");
   }
@@ -17880,7 +17916,35 @@ function renderTierChapter(tier, meta, bsbTexts) {
       pn.textContent = placedNote;
       p.appendChild(pn);
     }
-    els.verses.appendChild(p);
+    /* Parallel split v533: BSB anchor left,
+       tier right with diff marks, one row per
+       verse so scrolling stays in step. */
+    if (parallelSplit && tier !== "annotated" &&
+        window.innerWidth > 900) {
+      const row = document.createElement("div");
+      row.className = "parallel-row";
+      const left = document.createElement("p");
+      left.className = "verse parallel-bsb";
+      const ln = document.createElement("span");
+      ln.className = "verse-num";
+      ln.textContent = v;
+      left.appendChild(ln);
+      left.appendChild(document.createTextNode(
+        bsbTexts[v - 1] || "(blank in the BSB)"));
+      p.classList.add("parallel-tier");
+      if (text) {
+        const diffHost = document.createElement("span");
+        renderTierDiff(bsbTexts[v - 1] || "", text,
+          diffHost, null);
+        p.innerHTML = "";
+        p.appendChild(makeVerseNum(v));
+        p.appendChild(diffHost);
+      }
+      row.append(left, p);
+      els.verses.appendChild(row);
+    } else {
+      els.verses.appendChild(p);
+    }
   }
   els.journalRef.textContent = "Reading: " + meta.name +
     " " + chapter + " (" + label + "). Tap @verse, " +
@@ -19745,9 +19809,15 @@ function paintListenVoices() {
     (v.name + "|" + (v.lang || "")) === listenVoice)
     ? listenVoice : "";
   const note = document.getElementById("listenVoiceNote");
+  const enhanced = voices.some(v =>
+    /enhanced|natural|neural|premium/i.test(v.name));
   if (note) note.textContent = voices.length
     ? "Voices come from this device, so quality varies. " +
-      "Your choice is remembered on this device."
+      "Your choice is remembered on this device." +
+      (enhanced ? "" :
+        " Tip: your device's free Enhanced or Natural " +
+        "voice pack (system Settings, speech/text-to-" +
+        "speech) usually reads far better offline.")
     : "No voice list from this browser — Listen uses " +
       "the device default voice.";
 }
@@ -38144,6 +38214,36 @@ function runSearch() {
               .sort((a, b) => wordIndex[b][0] - wordIndex[a][0])
               .forEach(push);
           }
+          /* Fuzzy names v533: hard-to-spell names
+             (Nebuchadnezzar, Melchizedek) get
+             edit-distance suggestions verified
+             against the word index — a suggestion
+             chip, never a silent substitution. */
+          if (forms.length < 4 && q.length >= 5) {
+            const dist = (a, b) => {
+              const dp = Array.from({length: b.length + 1},
+                (_, i) => i);
+              for (let i = 1; i <= a.length; i++) {
+                let prev = dp[0]; dp[0] = i;
+                for (let j = 1; j <= b.length; j++) {
+                  const cur = dp[j];
+                  dp[j] = Math.min(dp[j] + 1, dp[j-1] + 1,
+                    prev + (a[i-1] === b[j-1] ? 0 : 1));
+                  prev = cur;
+                }
+              }
+              return dp[b.length];
+            };
+            Object.keys(wordIndex)
+              .filter(k => Math.abs(k.length - q.length) <= 2 &&
+                k[0] === q[0])
+              .map(k => [dist(q, k), k])
+              .filter(([d]) => d >= 1 && d <= 2)
+              .sort((a, b) => a[0] - b[0] ||
+                wordIndex[b[1]][0] - wordIndex[a[1]][0])
+              .slice(0, 4)
+              .forEach(([, k]) => push(k));
+          }
           rescue(forms);
         }).catch(() => {});
       }
@@ -38226,6 +38326,30 @@ function runSearch() {
             () => showView("search"));
         });
         diveDiv.appendChild(diveBtn);
+        /* Lemma-grouped search v533: one tap from
+           the English form to every verse of its
+           root, including where BSB renders that
+           root with another English word. Root is
+           the first-mention entry's Strong's —
+           labeled, never guessed across roots. */
+        const rootEntry = entryFor(query.trim(),
+          firstRef[0]);
+        if (rootEntry && rootEntry.strongs) {
+          const rootBtn = document.createElement("button");
+          rootBtn.type = "button";
+          rootBtn.className = "chip search-lemma-root";
+          rootBtn.textContent = "Every verse of root " +
+            rootEntry.strongs + " (all renderings)";
+          rootBtn.setAttribute("aria-label",
+            "See every verse tagged " +
+            rootEntry.strongs +
+            ", including other English renderings");
+          rootBtn.addEventListener("click", () =>
+            openLemma(rootEntry.strongs, {
+              returnLabel: "Search",
+              returnAction: () => showView("search") }));
+          diveDiv.appendChild(rootBtn);
+        }
         els.searchResults.appendChild(diveDiv);
       }
       const strip = localMatchStrip(query);
@@ -40254,6 +40378,7 @@ if (els.journalText) {
   els.journalText.addEventListener("input", () => {
     journalDrafts[journalMode] = els.journalText.value;
     persistJournalDrafts();
+    paintJournalRefSuggest();
   });
 }
 /* Journal top tightened v212: ? beside Today's
@@ -40266,6 +40391,137 @@ if (els.journalRefHelp && els.journalRef) {
       open ? "true" : "false");
     els.journalRefHelp.classList.toggle("open", open);
   });
+}
+/* Journal @ autocomplete v533: typing @ plus
+   a book prefix offers book chips; one tap
+   inserts @Book and the reader adds chapter
+   and verse. Saved chips already peek the
+   exact BSB verse inline (v518 road), so
+   writing flow never leaves the draft. */
+function paintJournalRefSuggest() {
+  const host = els.journalRefSuggest;
+  if (!host || !els.journalText) return;
+  const upto = els.journalText.value.slice(0,
+    els.journalText.selectionStart ||
+    els.journalText.value.length);
+  const m = /@([A-Za-z][A-Za-z ]{1,20})$/.exec(upto);
+  host.innerHTML = "";
+  if (!m) { host.classList.add("hidden"); return; }
+  const q = m[1].trim().toLowerCase();
+  const hits = BOOKMETA.filter(b =>
+    b.name.toLowerCase().startsWith(q)).slice(0, 5);
+  if (!hits.length) { host.classList.add("hidden"); return; }
+  hits.forEach(b => {
+    const chip = document.createElement("button");
+    chip.type = "button";
+    chip.className = "chip journal-ref-chip";
+    chip.textContent = "@" + b.name;
+    chip.setAttribute("aria-label",
+      "Insert reference to " + b.name);
+    chip.addEventListener("click", () => {
+      const ta = els.journalText;
+      const pos = ta.selectionStart || ta.value.length;
+      const before = ta.value.slice(0, pos)
+        .replace(/@[A-Za-z][A-Za-z ]{1,20}$/,
+          "@" + b.name + " ");
+      ta.value = before + ta.value.slice(pos);
+      journalDrafts[journalMode] = ta.value;
+      persistJournalDrafts();
+      host.classList.add("hidden");
+      ta.focus();
+      ta.setSelectionRange(before.length, before.length);
+    });
+    host.appendChild(chip);
+  });
+  host.classList.remove("hidden");
+}
+/* Printable study sheet v533: exact BSB
+   passage, key roots, reflection lines —
+   ink-friendly, wide spacing for pencil.
+   Kid level gets the family handout shape:
+   retelling label stands, check question,
+   drawing space. Nothing generated beyond
+   labeled Radar prompts. */
+function printStudySheet() {
+  const host = els.printSheet;
+  if (!host) return;
+  const meta = BOOKMETA[bookIdx];
+  const data = validBookData(meta);
+  const texts = data ? (data.chapters[chapter - 1] || []) : [];
+  const kid = diveMode === "kid";
+  host.innerHTML = "";
+  const h = document.createElement("h1");
+  h.textContent = (kid ? "Family handout — " :
+    "Study sheet — ") + meta.name + " " + chapter;
+  host.appendChild(h);
+  const sub = document.createElement("p");
+  sub.textContent = "Exact BSB text · Sources labeled · " +
+    "Radar for Truth";
+  host.appendChild(sub);
+  texts.forEach((text, i) => {
+    const p = document.createElement("p");
+    p.className = "sheet-verse";
+    p.textContent = (i + 1) + "  " + text;
+    host.appendChild(p);
+  });
+  if (!kid) {
+    const seen = new Set(); const roots = [];
+    texts.join(" ").split(/[^A-Za-z']+/).forEach(w => {
+      const e = w && entryFor(w, bookIdx);
+      if (e && e.strongs && !seen.has(e.strongs) &&
+          roots.length < 8) {
+        seen.add(e.strongs);
+        roots.push(w.toLowerCase() + " · " + e.strongs);
+      }
+    });
+    if (roots.length) {
+      const rh = document.createElement("h2");
+      rh.textContent = "Key roots in this chapter";
+      host.appendChild(rh);
+      const rp = document.createElement("p");
+      rp.textContent = roots.join("   ·   ");
+      host.appendChild(rp);
+    }
+  }
+  const qh = document.createElement("h2");
+  qh.textContent = kid
+    ? "Check it in Scripture — what did you notice?"
+    : "Understand and apply it";
+  host.appendChild(qh);
+  ["What does the passage actually say?",
+   "What evidence supported it?",
+   "What will you do with it this week?"]
+    .forEach(q => {
+      const qp = document.createElement("p");
+      qp.className = "sheet-question";
+      qp.textContent = q;
+      host.appendChild(qp);
+      for (let i = 0; i < 3; i++) {
+        const line = document.createElement("div");
+        line.className = "sheet-line";
+        host.appendChild(line);
+      }
+    });
+  if (kid) {
+    const dh = document.createElement("h2");
+    dh.textContent = "Draw what you heard";
+    host.appendChild(dh);
+    const box = document.createElement("div");
+    box.className = "sheet-draw";
+    host.appendChild(box);
+  }
+  if (els.printFooter) els.printFooter.textContent =
+    meta.name + " " + chapter +
+    " — Berean Standard Bible (BSB), public domain. " +
+    "Printed from Radar for Truth.";
+  document.body.classList.add("printing-sheet");
+  window.print();
+  setTimeout(() =>
+    document.body.classList.remove("printing-sheet"), 500);
+}
+if (els.printSheetBtn) {
+  els.printSheetBtn.addEventListener("click",
+    printStudySheet);
 }
 function setJournalMode(mode) {
   if (mode !== journalMode) {
@@ -44508,6 +44764,39 @@ function setupBackup() {
       "secondary-action", canMerge);
     $("importRestoreBtn").textContent =
       canMerge ? "Replace all" : "Restore backup";
+    /* Merge diff preview v533: name what Merge
+       actually adds — new journal entries and
+       saved words — beside what already stands
+       here, so passing files between devices
+       never surprises. Identity matches the
+       v523 dedupe rule. */
+    let mergeDiff = "";
+    if (canMerge) {
+      const ident = e => [e && e.id, e && e.date,
+        e && e.ref, e && e.text, e && e.checkin]
+        .map(v => String(v == null ? "" : v))
+        .join("\u0001");
+      const hereIds = new Set((Array.isArray(hereNow.journal)
+        ? hereNow.journal : []).map(ident));
+      const incomingJournal = Array.isArray(env.data.journal)
+        ? env.data.journal : [];
+      const newNotes = incomingJournal
+        .filter(e => e && !hereIds.has(ident(e))).length;
+      const hereSeeds = hereNow.seeds &&
+        typeof hereNow.seeds === "object"
+        ? hereNow.seeds : {};
+      const newWords = env.data.seeds &&
+        typeof env.data.seeds === "object"
+        ? Object.keys(env.data.seeds)
+            .filter(k => !hereSeeds[k]).length : 0;
+      mergeDiff = " Merge preview: " + newNotes +
+        (newNotes === 1 ? " new journal entry" :
+          " new journal entries") + " and " + newWords +
+        (newWords === 1 ? " new saved word" :
+          " new saved words") + " will be added; " +
+        (incomingJournal.length - newNotes) +
+        " already here will not duplicate.";
+    }
     $("importConfirmText").textContent =
       "This backup was made " + when + ". It holds " +
       countsInWords(backupCounts(env.data)) + ". " +
@@ -44521,7 +44810,7 @@ function setupBackup() {
       "What is here now: " +
       countsInWords(backupCounts(hereNow)) + ". " +
       "A backup carries settings too, not journal " +
-      "only — reading choices ride along." +
+      "only — reading choices ride along." + mergeDiff +
       (oldCheckins
         ? " This is an older backup: its " + oldCheckins +
           (oldCheckins === 1 ? " check-in" : " check-ins") +
@@ -44659,7 +44948,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v532";
+const OFFLINE_CACHE = "radar-reference-completion-v533";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
