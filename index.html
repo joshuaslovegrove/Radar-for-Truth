@@ -203,7 +203,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         <button id="settingsListenSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Listen</strong><span id="settingsListenStatus">Normal speed</span></button>
         <button id="settingsBackupSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Backup</strong><span id="settingsBackupStatus">Never backed up</span></button>
         <button id="settingsOfflineSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Offline</strong><span id="settingsOfflineStatus">Offline: checking…</span></button>
-        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v529 · licenses</span></button>
+        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v530 · licenses</span></button>
         <button id="howtoBtn" class="settings-seed-pill settings-guide-seed" type="button"
           data-guide-context="settings" aria-haspopup="dialog"
           aria-expanded="false" aria-controls="seedPopup"
@@ -243,7 +243,8 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
              sentence; detail stands in Learn more. -->
         <p class="note"><strong>★ Which button keeps my notes safe? Export (.json)</strong> — Keep that copy outside the browser.</p>
         <button id="quickExportBackupBtn" class="btn primary hidden" type="button">Quick Export Backup (.json)</button>
-        <p class="note" id="settingsLastBackup">Never backed up</p>
+        <p class="note" id="settingsLastBackup" role="status">◐ Backup health: never backed up · restore not tested yet</p>
+        <button id="backupRemindersToggle" class="btn secondary-action" type="button" aria-pressed="true">Reminders on ✓</button>
         <details class="honesty-fold">
           <summary>Learn more — about this backup file</summary>
           <p class="note">One file holds your place, journal,
@@ -424,7 +425,7 @@ What happened, or what I wish for:</textarea>
       </div>
       <div id="settingsSourcesBody" class="settings-popup-body hidden">
         <p class="study-popup-intro">Where every word and source comes from.</p>
-        <p class="aa-version">Radar for Truth — v529</p>
+        <p class="aa-version">Radar for Truth — v530</p>
         <p class="note"><button class="btn check-android-update" type="button">Check for a newer Android app</button> — only when you tap; Radar never checks on its own and sends nothing about you.</p>
         <p class="note check-android-status" role="status"></p>
       <div class="sources-short">

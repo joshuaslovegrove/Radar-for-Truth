@@ -11602,6 +11602,7 @@ via OpenBible.info are CC BY 4.0. Full list in
     status honest, limitations and
     corrections); Auditor specs separate.
     Cache v529.
+- v530 Next phase: backup health indicator (shape + words, items since export, last restore test recorded on Test a backup pass), optional reminders toggle (off silences dot/nudge/milestone; health line stands), first-five-minutes/advanced-navigation/independent-verification harness and report; real-device unverified. Cache v530.
 225zzzzp. Translator alignment v528
     (Dec 28 2026, 5:24 PM): the ~20%
     untraced gap closed honestly.

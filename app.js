@@ -1,3 +1,12 @@
+/* Next phase v530 (Joshua Dec 28 2026
+   5:35-5:40 PM): backup health indicator
+   (shape + words, items since export,
+   last restore test), optional reminders
+   toggle (off silences dot/nudge/milestone,
+   health line stands), Test a backup pass
+   recorded. First-five-minutes + advanced
+   navigation + independent verification
+   harness/report. Cache v530. */
 /* Rating gaps v529 (Joshua Dec 28 2026
    5:30-5:34 PM): three-step onboarding
    named Read/Tap/Understand-and-apply in
@@ -4662,7 +4671,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 529;
+const RADAR_BUILD = 530;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -9204,7 +9213,8 @@ function backupSafetyState() {
   const out = { lastExportAt: null,
     entriesAtExport: 0, dismissedAt: null,
     entriesAtDismiss: 0, itemsAtDismiss: 0,
-    milestone: null };
+    milestone: null, lastTestAt: null,
+    reminders: true };
   if (s && typeof s === "object" && !Array.isArray(s)) {
     if (typeof s.lastExportAt === "string" &&
         !isNaN(Date.parse(s.lastExportAt))) {
@@ -9226,6 +9236,11 @@ function backupSafetyState() {
         s.itemsAtDismiss >= 0) {
       out.itemsAtDismiss = s.itemsAtDismiss;
     }
+    if (typeof s.lastTestAt === "string" &&
+        !isNaN(Date.parse(s.lastTestAt))) {
+      out.lastTestAt = s.lastTestAt;
+    }
+    if (s.reminders === false) out.reminders = false;
     if (s.milestone === "dismissed" ||
         s.milestone === "exported") {
       out.milestone = s.milestone;
@@ -9350,13 +9365,50 @@ function lastBackupText() {
   if (days === 1) return "Last backup: yesterday";
   return "Last backup: " + days + " days ago";
 }
+function backupHealthText() {
+  const s = backupSafetyState();
+  const items = savedItemsSinceExport();
+  const test = s.lastTestAt
+    ? " \u00b7 restore tested " +
+      new Date(s.lastTestAt).toLocaleDateString(
+        undefined, { month: "short", day: "numeric" })
+    : " \u00b7 restore not tested yet";
+  if (!s.lastExportAt) {
+    return "\u25d0 Backup health: never backed up" +
+      (items ? " \u00b7 " + items +
+        " saved item" + (items === 1 ? "" : "s") +
+        " only here" : "") + test;
+  }
+  const stale = Date.now() -
+    Date.parse(s.lastExportAt) >= 30 * 86400000;
+  if (stale && items >= 1) {
+    return "\u25d0 Backup health: " + lastBackupText()
+      .replace("Last backup: ", "last backup ") +
+      " \u00b7 " + items + " new since" + test;
+  }
+  return "\u2713 Backup health: " + lastBackupText()
+    .replace("Last backup: ", "backed up ") +
+    (items ? " \u00b7 " + items + " new since" : "") + test;
+}
 function paintLastBackup() {
   const text = lastBackupText();
-  ["settingsLastBackup", "journalLastBackup"]
-    .forEach(id => {
-      const el = document.getElementById(id);
-      if (el) el.textContent = text;
-    });
+  const health = backupHealthText();
+  const set = (id, t) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = t;
+  };
+  set("settingsLastBackup", health);
+  set("journalLastBackup", text);
+  set("settingsBackupStatus", health);
+  const tog = document.getElementById(
+    "backupRemindersToggle");
+  if (tog) {
+    const on = backupSafetyState().reminders;
+    tog.textContent = on
+      ? "Reminders on \u2713" : "Reminders off";
+    tog.setAttribute("aria-pressed",
+      on ? "true" : "false");
+  }
 }
 function savedItemsSinceExport() {
   const s = backupSafetyState();
@@ -9366,6 +9418,7 @@ function savedItemsSinceExport() {
   return journalNew + savedNoteWordCount();
 }
 function backupSafetyDue() {
+  if (!backupSafetyState().reminders) return false;
   /* v199: >=5 saved items (journal entries and
      saved notes/words since export) and never
      backed up or 30+ days since the last export.
@@ -9434,6 +9487,7 @@ function dismissBackupSafety() {
    reminder stand as quiet roads, unchanged. */
 function backupMilestoneDue() {
   const s = backupSafetyState();
+  if (!s.reminders) return false;
   if (s.lastExportAt || s.milestone ||
       s.dismissedAt) return false;
   if (typeof journalLockedNow === "function" &&
@@ -42855,14 +42909,16 @@ function validateBackupData(data) {
   if ("backupSafety" in data) {
     const s = data.backupSafety;
     if (!plain(s) ||
-        ["lastExportAt", "dismissedAt"].some(k =>
+        ["lastExportAt", "dismissedAt", "lastTestAt"].some(k =>
           k in s && s[k] !== null &&
           (typeof s[k] !== "string" ||
            isNaN(Date.parse(s[k])))) ||
         ["entriesAtExport", "entriesAtDismiss",
           "itemsAtDismiss"].some(k =>
           k in s && (!Number.isInteger(s[k]) ||
-            s[k] < 0))) {
+            s[k] < 0)) ||
+        ("reminders" in s &&
+          typeof s.reminders !== "boolean")) {
       return bad("settings");
     }
   }
@@ -43242,7 +43298,8 @@ function paintBackupReminder() {
     const st = backupSafetyState();
     const stale = !st.lastExportAt ||
       Date.now() - Date.parse(st.lastExportAt) >= 30 * 86400000;
-    const due = stale && savedItemsSinceExport() >= 5;
+    const due = st.reminders && stale &&
+      savedItemsSinceExport() >= 5;
     const dot = document.getElementById("settingsBackupDot");
     if (dot) dot.classList.toggle("hidden", !due);
     const aa = document.getElementById("aaBtn");
@@ -44361,6 +44418,9 @@ function setupBackup() {
       ? new Date(env.exportedAt).toLocaleDateString(
           undefined, { year: "numeric", month: "long",
             day: "numeric" }) : "an unknown date";
+    const bs = backupSafetyState();
+    bs.lastTestAt = new Date().toISOString();
+    saveBackupSafety(bs); paintLastBackup();
     say("Test passed \u2713 This backup opens and would " +
       "restore. Made " + when + ". It holds " +
       countsInWords(backupCounts(env.data)) + "." +
@@ -44370,6 +44430,18 @@ function setupBackup() {
         : "") +
       " Nothing here was touched — this was only a test.");
   };
+  const remTog = $("backupRemindersToggle");
+  if (remTog) remTog.addEventListener("click", () => {
+    const bs = backupSafetyState();
+    bs.reminders = !bs.reminders;
+    saveBackupSafety(bs);
+    paintLastBackup(); paintBackupNudge();
+    paintBackupReminder();
+    say(bs.reminders
+      ? "Backup reminders on — quiet, only at milestones."
+      : "Backup reminders off. The health line above " +
+        "still tells the truth whenever you look.");
+  });
   const testBtn = $("testBackupBtn");
   if (testBtn) testBtn.addEventListener("click", () => {
     backupTestMode = true;
@@ -44571,7 +44643,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v529";
+const OFFLINE_CACHE = "radar-reference-completion-v530";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
