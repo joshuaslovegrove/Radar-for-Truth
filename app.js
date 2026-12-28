@@ -3951,7 +3951,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 466;
+const RADAR_BUILD = 467;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -19686,10 +19686,20 @@ function renderTierDiff(bsbText, tierText, host, precomputed) {
       return;
     }
     const mark = document.createElement("mark");
-    mark.className = "tier-diff";
-    mark.title = "Differs from the BSB";
+    /* Meta ranked v467 diff severity: supplied
+       [words] are a rendering aid, marked lighter
+       (dotted, not bold); other marks are different
+       wording. Never color alone. */
+    const supplied = part.text.includes("[");
+    mark.className = supplied
+      ? "tier-diff tier-diff-supplied" : "tier-diff";
+    mark.title = supplied
+      ? "Supplied by the translators, not in the BSB wording"
+      : "Different wording from the BSB";
     mark.setAttribute("aria-label",
-      part.text.trim() + " (differs from the BSB)");
+      part.text.trim() + (supplied
+        ? " (supplied word, lighter mark)"
+        : " (different wording from the BSB)"));
     mark.textContent = part.text;
     host.appendChild(mark);
   });
@@ -19821,7 +19831,10 @@ function openCompareTiers(pill, b, c, v, ref, btn) {
       legend.textContent = "\u2713 Same wording as the BSB.";
     } else {
       legend.textContent = "Bold underlined words " +
-        "differ from the BSB — " + result.diffCount +
+        "are different wording from the BSB; " +
+        "dotted [bracketed] words are supplied by " +
+        "the translators, a lighter mark — " +
+        result.diffCount +
         (result.diffCount === 1 ? " word" : " words") +
         " marked" +
         (result.missingCount
@@ -35737,7 +35750,8 @@ function paintJournalLock() {
         "Your entries are encrypted in this browser's " +
         "storage and open only with it. Without the " +
         "passphrase nobody can open the journal, not " +
-        "even Radar — export an encrypted backup first " +
+        "even Radar. There is no reset road — export " +
+        "an encrypted backup first " +
         "and keep the passphrase safe. Drafts and " +
         "settings are not encrypted.";
       go.textContent = "Encrypt journal";
@@ -35745,7 +35759,9 @@ function paintJournalLock() {
       cancel.classList.remove("hidden");
     } else if (journalLockMode === "set") {
       title.textContent = "Set a journal PIN";
-      note.textContent = "Choose 4 to 8 numbers. " + honesty;
+      note.textContent = "Choose 4 to 8 numbers. " +
+        "There is no reset road for a forgotten PIN; " +
+        "your exported backup is the way back. " + honesty;
       go.textContent = "Set PIN";
       confirmRow.classList.remove("hidden");
       cancel.classList.remove("hidden");
@@ -36088,6 +36104,25 @@ function renderJournal() {
     const p = document.createElement("p");
     p.className = "note"; p.textContent = "No entries yet.";
     els.journalList.appendChild(p);
+    /* Meta ranked v467 (Joshua Dec 27 2026 9:12 PM): backup conversation
+       before the first entry, not after weeks
+       of journaling. */
+    const bp = document.createElement("p");
+    bp.className = "note";
+    bp.textContent = "Before your first entry: this " +
+      "journal lives only on this device, with no " +
+      "account and no reset road. Export a backup " +
+      "copy now and keep it somewhere private, so " +
+      "a cleared browser or lost phone cannot take " +
+      "your words.";
+    const bb = document.createElement("button");
+    bb.type = "button"; bb.className = "btn";
+    bb.textContent = "Export a backup copy";
+    bb.addEventListener("click", () => {
+      const exp = document.getElementById("exportBackupBtn");
+      if (exp) exp.click();
+    });
+    els.journalList.append(bp, bb);
     return;
   }
   if (!entries.length) {
@@ -40336,7 +40371,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v466";
+const OFFLINE_CACHE = "radar-reference-completion-v467";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
@@ -42727,6 +42762,13 @@ setupFirstChapter();
         "Radar for Truth request",
         "Kind: idea / problem / question",
         "Verse or word: " + verse,
+        "Level: " + (typeof diveMode !== "undefined"
+          ? diveMode : "") +
+          " · Reading text: " +
+          (typeof readingTier !== "undefined"
+            ? readingTier : "standard") +
+          " · " + (window.RadarAndroid
+            ? "Android app" : "browser"),
         "Phone or computer: " +
           (navigator.userAgent || "").replace(/[^\x20-\x7E]/g, "").slice(0, 90),
         "App version: v" + RADAR_BUILD,

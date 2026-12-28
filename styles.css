@@ -7704,3 +7704,6 @@ html[data-easy="on"] .ges-caution-pill .learn-more-pill{min-height:64px}
 
 /* Gemini polish v466: show-passphrase row keeps the lock card rhythm. */
 .journal-lock-row { flex-wrap: wrap; }
+.tier-diff-supplied{font-weight:400;text-decoration-style:dotted;background:transparent}
+
+/* Meta ranked v467: supplied-word diff mark lighter. */

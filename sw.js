@@ -1,3 +1,4 @@
+/* v467 Meta ranked friction (backup before first entry, no-reset wording, diff severity, diagnostic email; build announcement 467). */
 /* v466 Gemini polish (plain-export reminder, show passphrase, wider in-app detection, concise mailto; build announcement 466). v465 Gemini three friction (in-app banner, mailto request, journal encryption; build announcement 465). v464 cantillation restore (TAHOT accents restored per occurrence in OT morphology shards; Download All 416 files, about 117 MB; build announcement 464). */
 /* v455 Gesenius caution pill (caution & source behind one pill popup, duplicate source note deduped in extract and root pointer; Download All 415 files, about 107 MB; build announcement 455). */
 /* v450 no disclosure gate (Teacher roads / More ways to dig removed; roads stand as their own pills in Guided and Expand; Download All 415 files, about 107 MB; build announcement 450). */
@@ -848,7 +849,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v466";
+const CACHE = "radar-reference-completion-v467";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
@@ -894,7 +895,7 @@ self.addEventListener("activate", e => {
          claim() already fired. */
       try {
         client.postMessage({ type: "radar-build-active",
-          build: 466 });
+          build: 467 });
       } catch (e) { /* tab already gone */ }
     })).catch(() => {}));
 });

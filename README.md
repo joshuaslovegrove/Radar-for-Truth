@@ -10414,6 +10414,19 @@ via OpenBible.info are CC BY 4.0. Full list in
     kept concise and plain-ASCII so older
     mail apps open it clean. Cache v466.
 
+225hw. Meta ranked friction v467 (Joshua
+    Dec 27 2026, 9:12 PM). Backup conversation
+    before the first journal entry, with an
+    Export button in the empty journal; no-reset
+    wording at PIN and passphrase creation.
+    Diff severity: supplied [bracketed] words
+    marked lighter (dotted, not bold) than
+    different wording, legend names both.
+    Diagnostic email pre-fills level, reading
+    text, and app-or-browser beside version
+    and verse, all visible to the sender.
+    Cache v467.
+
 ## Design hierarchy (for builders)
 
 Moved out of the reader Guide in v377; readers
