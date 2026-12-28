@@ -203,7 +203,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         <button id="settingsListenSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Listen</strong><span id="settingsListenStatus">Normal speed</span></button>
         <button id="settingsBackupSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Backup</strong><span id="settingsBackupStatus">Never backed up</span></button>
         <button id="settingsOfflineSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Offline</strong><span id="settingsOfflineStatus">Offline: checking…</span></button>
-        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v500 · licenses</span></button>
+        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v501 · licenses</span></button>
         <button id="howtoBtn" class="settings-seed-pill settings-guide-seed" type="button"
           data-guide-context="settings" aria-haspopup="dialog"
           aria-expanded="false" aria-controls="seedPopup"
@@ -394,7 +394,7 @@ What happened, or what I wish for:</textarea>
       </div>
       <div id="settingsSourcesBody" class="settings-popup-body hidden">
         <p class="study-popup-intro">Where every word and source comes from.</p>
-        <p class="aa-version">Radar for Truth — v500</p>
+        <p class="aa-version">Radar for Truth — v501</p>
         <p class="note"><a class="sources-android-link" href="https://github.com/joshuaslovegrove/Radar-for-Truth/releases/latest" target="_blank" rel="noopener">Check for a newer Android app ↗</a> — only when you tap; Radar never checks on its own and sends nothing.</p>
         <div class="study-popup-choices">
           <button id="bsbCountsChoice" class="study-popup-choice"
@@ -1244,6 +1244,21 @@ What happened, or what I wish for:</textarea>
           <button class="btn study-place-road" type="button" data-study-place="reflect">Reflect in Journal</button>
         </div>
       </div>
+      <!-- Simple Study v501 (Joshua Dec 28 2026,
+           6:55-6:56 AM: "I would like to reduce
+           complexity in the study tab"): place card,
+           then four doors only. Every seed waits
+           whole inside its door; summary on the
+           face, aria-expanded, nothing removed. -->
+      <div class="study-doors" role="group" aria-label="Study doors">
+      <section class="study-door" data-study-door="begin">
+        <button class="study-door-head" type="button" data-study-door-btn="begin"
+          aria-expanded="false" aria-controls="studyDoor-begin">
+          <strong>Begin with Scripture</strong>
+          <span class="study-door-summary">Quiet Read, Guided Trails, Reading Plans — start or continue</span>
+          <span class="study-door-state">Open ▸</span>
+        </button>
+        <div id="studyDoor-begin" class="study-door-body hidden">
       <!-- Engagement v332: one calm Quiet Read pill
            atop Study. Radar selection, exact BSB;
            no streak, no guilt if skipped. -->
@@ -1283,48 +1298,7 @@ What happened, or what I wish for:</textarea>
            never Scripture, and the verse is exact BSB
            resolved from the bundled text. -->
       <div id="kidStudyCards" class="kid-study-cards hidden"></div>
-      <!-- Thought weaving v87: a saved word or trail
-           returns gently, rotating by date, dismissible
-           for the day. No streaks, nothing owed. -->
-      <!-- Clean polish v95: one ✕ only beneath Study.
-           The Continue and saved-word lines each had
-           their own dismiss, stacked at the right edge
-           like a duplicate; now the single
-           shared studyDismiss button rides the topmost
-           visible line and dismisses the quiet lines
-           showing (see placeStudyDismiss in app.js). -->
-      <div id="savedReturn" class="saved-return hidden">
-        <button id="savedReturnBtn" class="btn saved-return-btn" type="button" aria-label="Return to a saved word or path"></button>
-      </div>
-      <!-- Compact Study popup choices v209 (Joshua, Dec 25 2026,
-           ~12:08 PM Trails popup: choices stood as huge ovals,
-           fourth cut off, popup scrolling. Choices now compact
-           rounded rectangles, title + short status only;
-           descriptions in nested preview intros; popup intro
-           one short line. -->
-      <!-- Compact Study seeds v208 (Joshua, Dec 25 2026,
-           ~12:04 PM screenshot: seed pills stood as huge
-           ovals, Topics text spilling the bottom edge, and
-           the fixed Guide pill covered Recent chapters.
-           Seeds now carry title + short progress only in a
-           calm 2x2 grid; descriptions live in the popup
-           intros. Guide pill is sticky in-flow, reserving
-           its own space above the tab bar. Built on
-           Study seed popups v207 (Joshua, Dec 25
-           2026, ~11:56 AM: "I think the pilled popup
-           system could work here in Study. Each popup
-           would have choices within"): next step
-           first, then four centered seed pills —
-           Trails, Doctrine, Topics & Foundations,
-           Plans. A seed breaks open into the centered
-           popup with choices inside; choosing opens
-           that exact section or item in the panel
-           below the pills. Close returns to the seed,
-           Study untouched underneath. Pickup and the
-           garden rest after the seeds, garden last. -->
-      <p class="study-seeds-note" id="studySeedsNote">Tap a word in Read — Root, Branch, Fruit. Treasury &amp; commentary stand in Branch (Expand &amp; Reference).</p>
-      <div class="study-seeds" role="group" aria-label="Study sections">
-        <h3 class="study-group-head">Begin with Scripture</h3>
+        <div class="study-seeds" role="group" aria-label="Begin with Scripture seeds">
         <button class="study-seed-pill" type="button" data-study-seed="trails" aria-haspopup="dialog"
           aria-expanded="false" aria-controls="seedPopup">
           <strong>Guided Trails</strong>
@@ -1337,7 +1311,19 @@ What happened, or what I wish for:</textarea>
           <span class="study-seed-purpose">Continue at your own pace · no streaks</span>
           <span class="study-card-progress" data-study-progress="plans"></span>
         </button>
-        <h3 class="study-group-head">Discover what Scripture says</h3>
+        </div>
+        </div>
+      </section>
+      <section class="study-door" data-study-door="discover">
+        <button class="study-door-head" type="button" data-study-door-btn="discover"
+          aria-expanded="false" aria-controls="studyDoor-discover">
+          <strong>Discover what Scripture says</strong>
+          <span class="study-door-summary">Concordance, Topical Index, Follow the Doctrine — trace words and subjects</span>
+          <span class="study-door-state">Open ▸</span>
+        </button>
+        <div id="studyDoor-discover" class="study-door-body hidden">
+      <p class="study-seeds-note" id="studySeedsNote">Tap a word in Read — Root, Branch, Fruit. Treasury &amp; commentary stand in Branch (Expand &amp; Reference).</p>
+        <div class="study-seeds" role="group" aria-label="Discover what Scripture says seeds">
         <button class="study-seed-pill" type="button" data-study-seed="concordance" aria-haspopup="dialog"
           aria-expanded="false" aria-controls="seedPopup">
           <strong>Concordance</strong>
@@ -1356,18 +1342,57 @@ What happened, or what I wish for:</textarea>
           <span class="study-seed-purpose">Examine five core truths against their verses</span>
           <span class="study-card-progress" data-study-progress="doctrine"></span>
         </button>
-        <h3 class="study-group-head">Think it through</h3>
+        </div>
+        </div>
+      </section>
+      <section class="study-door" data-study-door="think">
+        <button class="study-door-head" type="button" data-study-door-btn="think"
+          aria-expanded="false" aria-controls="studyDoor-think">
+          <strong>Think it through</strong>
+          <span class="study-door-summary">Your saved words and seed garden — pick up where you left off</span>
+          <span class="study-door-state">Open ▸</span>
+        </button>
+        <div id="studyDoor-think" class="study-door-body hidden">
+      <!-- Thought weaving v87: a saved word or trail
+           returns gently, rotating by date, dismissible
+           for the day. No streaks, nothing owed. -->
+      <!-- Clean polish v95: one ✕ only beneath Study.
+           The Continue and saved-word lines each had
+           their own dismiss, stacked at the right edge
+           like a duplicate; now the single
+           shared studyDismiss button rides the topmost
+           visible line and dismisses the quiet lines
+           showing (see placeStudyDismiss in app.js). -->
+      <div id="savedReturn" class="saved-return hidden">
+        <button id="savedReturnBtn" class="btn saved-return-btn" type="button" aria-label="Return to a saved word or path"></button>
+      </div>
+      <div id="pickupCard" class="pickup-card hidden">
+        <div id="pickupBody" class="pickup-body"></div>
+      </div>
         <div class="study-garden-card">
           <p id="gardenPreview" class="garden-preview study-card-subtitle" role="status"></p>
           <div id="seedGarden" class="seed-garden"></div>
         </div>
-        <h3 class="study-group-head" data-study-group="library">Library</h3>
+        </div>
+      </section>
+      <section class="study-door" data-study-door="library" data-study-group="library">
+        <button class="study-door-head" type="button" data-study-door-btn="library"
+          aria-expanded="false" aria-controls="studyDoor-library">
+          <strong>Library</strong>
+          <span class="study-door-summary">Ebooks — stories that teach, beside Scripture</span>
+          <span class="study-door-state">Open ▸</span>
+        </button>
+        <div id="studyDoor-library" class="study-door-body hidden">
+        <div class="study-seeds" role="group" aria-label="Library seeds">
         <button class="study-seed-pill" type="button" data-study-seed="ebooks" aria-haspopup="dialog"
           aria-expanded="false" aria-controls="seedPopup">
           <strong>Ebooks</strong>
           <span class="study-seed-purpose">Stories that teach, beside Scripture</span>
           <span class="study-card-progress" data-study-progress="ebooks"></span>
         </button>
+        </div>
+        </div>
+      </section>
       </div>
       <div class="study-seed-panel hidden" id="studySeedPanel-trails"></div>
       <div class="study-seed-panel hidden" id="studySeedPanel-doctrine"></div>
@@ -1375,9 +1400,6 @@ What happened, or what I wish for:</textarea>
       <div class="study-seed-panel hidden" id="studySeedPanel-plans"></div>
       <div class="study-seed-panel hidden" id="studySeedPanel-concordance"></div>
       <div class="study-seed-panel hidden" id="studySeedPanel-ebooks"></div>
-      <div id="pickupCard" class="pickup-card hidden">
-        <div id="pickupBody" class="pickup-body"></div>
-      </div>
       <!-- Seed garden v106, below the studies since v123:
            every word dive plants a seed here; return,
            branch, save, and note grow it. Seeds never

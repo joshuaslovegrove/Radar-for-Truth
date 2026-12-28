@@ -1,3 +1,10 @@
+/* Simple Study v501 (Joshua Dec 28 2026
+   6:55-6:56 AM): Study opens at the place
+   card, then four doors only — Begin,
+   Discover, Think it through, Library.
+   Every seed waits whole inside its door;
+   summary on the face, aria-expanded,
+   nothing removed. Cache v501. */
 /* Goal Levels v500 (Joshua Dec 28 2026
    6:51-6:53 AM, approved mockup): each
    Level carries one plain goal — Kid
@@ -4301,7 +4308,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 500;
+const RADAR_BUILD = 501;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -12600,6 +12607,47 @@ const STUDY_SEED_TITLES = {
 };
 let studyOpenSeed = null;
 let studyPopupSeed = null;
+/* Simple Study v501 (Joshua Dec 28 2026,
+   6:55-6:56 AM): four doors only after the
+   place card. Every seed waits whole inside
+   its door; opening a section opens its door
+   so return context stands. Session state
+   only — no new saved keys. */
+const STUDY_DOOR_OF_SEED = { trails: "begin",
+  plans: "begin", concordance: "discover",
+  "topics-foundations": "discover",
+  doctrine: "discover", ebooks: "library" };
+const studyDoorsOpen = new Set();
+let studyDoorSeedSeen = null;
+function paintStudyDoors() {
+  document.querySelectorAll("[data-study-door-btn]")
+    .forEach(btn => {
+      const name = btn.dataset.studyDoorBtn;
+      const open = studyDoorsOpen.has(name);
+      btn.setAttribute("aria-expanded",
+        open ? "true" : "false");
+      btn.classList.toggle("open", open);
+      const state = btn.querySelector(
+        ".study-door-state");
+      if (state) state.textContent =
+        open ? "Close \u25be" : "Open \u25b8";
+      const body = $("studyDoor-" + name);
+      if (body) body.classList.toggle("hidden", !open);
+    });
+}
+function setupStudyDoors() {
+  document.querySelectorAll("[data-study-door-btn]")
+    .forEach(btn => {
+      btn.addEventListener("click", () => {
+        const name = btn.dataset.studyDoorBtn;
+        if (studyDoorsOpen.has(name)) {
+          studyDoorsOpen.delete(name);
+        } else studyDoorsOpen.add(name);
+        paintStudyDoors();
+      });
+    });
+  paintStudyDoors();
+}
 let studyPopupChoosing = false;
 let studyPopupScrollY = 0;
 let studyPopupPrevOverflow = null;
@@ -12637,6 +12685,19 @@ function paintStudySeeds() {
     '[data-study-group="library"]');
   if (libraryHead) libraryHead.classList.toggle(
     "hidden", diveMode === "kid");
+  const beginSummary = document.querySelector(
+    '[data-study-door-btn="begin"] .study-door-summary');
+  if (beginSummary) beginSummary.textContent =
+    diveMode === "kid"
+      ? "Word treasure, Guided Trails, Reading Plans \u2014 start or continue"
+      : "Quiet Read, Guided Trails, Reading Plans \u2014 start or continue";
+  if (studyOpenSeed &&
+      studyOpenSeed !== studyDoorSeedSeen) {
+    const door = STUDY_DOOR_OF_SEED[studyOpenSeed];
+    if (door) studyDoorsOpen.add(door);
+  }
+  studyDoorSeedSeen = studyOpenSeed;
+  paintStudyDoors();
   const seedsNote = $("studySeedsNote");
   if (seedsNote) seedsNote.textContent =
     diveMode === "kid"
@@ -13766,6 +13827,7 @@ function setupStudySeeds() {
       panel.appendChild(sec);
     }
   });
+  setupStudyDoors();
   document.querySelectorAll("[data-study-seed]")
     .forEach(pill => {
       pill.setAttribute("aria-haspopup", "dialog");
@@ -41459,7 +41521,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v500";
+const OFFLINE_CACHE = "radar-reference-completion-v501";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library

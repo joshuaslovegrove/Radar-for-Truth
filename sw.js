@@ -1,3 +1,4 @@
+/* v501 Simple Study (four doors after the place card, every seed inside its door; build announcement 501). */
 /* v500 Goal Levels (one plain goal per Level, doors opened from classroom state; build announcement 500). */
 /* v497 Scripture-first chain (focus reading rests chrome on Read; build announcement 497). */
 /* v496 deep-link tests + final URL audit (control-character book params named unreadable; build announcement 496). */
@@ -867,7 +868,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v500";
+const CACHE = "radar-reference-completion-v501";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
@@ -913,7 +914,7 @@ self.addEventListener("activate", e => {
          claim() already fired. */
       try {
         client.postMessage({ type: "radar-build-active",
-          build: 500 });
+          build: 501 });
       } catch (e) { /* tab already gone */ }
     })).catch(() => {}));
 });

@@ -11146,6 +11146,27 @@ via OpenBible.info are CC BY 4.0. Full list in
     the existing Ready door. Guide search
     answers goal/goals. Cache v500.
 
+225xiii. Simple Study v501
+    (Joshua Dec 28 2026, 6:55-6:56 AM:
+    "I would like to reduce complexity
+    in the study tab"): Study opens at
+    Your place in Scripture, then four
+    doors only — Begin with Scripture,
+    Discover what Scripture says, Think
+    it through, Library. Summary on each
+    door face, aria-expanded, state by
+    word and arrow. Every seed waits
+    whole inside its door (Quiet Read,
+    trails, plans, concordance, topical,
+    doctrine, saved words and garden,
+    ebooks); purpose lines inside.
+    Opening a section opens its door so
+    return context stands. Kid scope
+    unchanged: Library and concordance
+    rest, treasure named on Begin face.
+    Standing Study buttons 10 to 7.
+    Cache v501.
+
 ## Quality standard — five questions
 
 Every screen, feature, and update must

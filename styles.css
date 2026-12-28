@@ -4398,6 +4398,31 @@ html[data-easy="on"] .glance-action-row .glance-first-pill{
 .study-place-roads{display:flex; flex-wrap:wrap; gap:8px; justify-content:center}
 .study-place-road{min-height:52px; padding:10px 16px; border-radius:999px}
 html[data-easy="on"] .study-place-road{min-height:64px}
+/* Simple Study v501: four doors only after the
+   place card; summary on the face, state by word
+   and arrow, never color alone. */
+.study-doors{display:grid; gap:10px; margin:0 auto 6px; max-width:560px}
+.study-door-head{
+  width:100%; min-height:72px; padding:14px 16px;
+  border-radius:24px; border:2px solid var(--control-border);
+  background:var(--chip); color:var(--text);
+  font:inherit; cursor:pointer; text-align:left;
+  display:flex; flex-direction:column; gap:2px; line-height:1.35;
+}
+.study-door-head strong{font-size:1.08em}
+.study-door-summary{color:var(--muted); font-size:.9em}
+.study-door-state{font-weight:bold; font-size:.88em}
+.study-door-head:hover{border-color:var(--accent)}
+.study-door-head:focus-visible{
+  outline:4px solid var(--accent); outline-offset:2px;
+}
+.study-door-head.open{border-color:var(--accent); background:var(--surface)}
+.study-door-head.open strong{
+  text-decoration:underline; text-underline-offset:4px;
+}
+html[data-easy="on"] .study-door-head{min-height:88px; padding:16px 18px}
+.study-door-body{padding:10px 2px 4px}
+@media (max-width:480px){ .study-doors{max-width:100%} }
 .study-group-head{
   grid-column:1 / -1; margin:10px 0 0; text-align:center;
   font-size:1em; line-height:1.3;
