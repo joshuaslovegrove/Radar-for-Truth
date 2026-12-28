@@ -11080,6 +11080,29 @@ via OpenBible.info are CC BY 4.0. Full list in
     Reader Mode, so no exit is stranded.
     Cache v497.
 
+225x. Top-10 take v498
+    (Joshua Dec 28 2026, 6:30 AM,
+    inside the consolidation & QA phase):
+    take as much as fits without breaking
+    a rule. Most already stood — simple
+    default Read, Levels carrying depth,
+    four tabs, verse pill, expandable
+    popups, skippable coach and Guided
+    tutorial, Settings groups. Taken:
+    plain-first terms (word structure
+    (morphology), word books (lexicon),
+    original-word (lemma) trail) with
+    academic terms retained second and
+    Guide synonyms both ways; verse
+    secondary actions behind one More
+    pill; Settings heads naming
+    appearance and privacy/about,
+    controls unmoved. Refused by rule:
+    parallel Read/Study/Research levels,
+    a Home duplicate destination, an
+    onboarding wizard. Five-person test
+    unverified. Cache v498.
+
 ## Quality standard — five questions
 
 Every screen, feature, and update must

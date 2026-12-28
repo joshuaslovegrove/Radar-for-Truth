@@ -1,3 +1,19 @@
+/* Top-10 take v498 (Joshua Dec 28 2026
+   6:30 AM, consolidation & QA): take as
+   much as fits without breaking a rule.
+   Plain-first terms: word structure
+   (morphology), word books (lexicon),
+   original-word (lemma) trail; Guide
+   synonyms for old and plain terms.
+   Verse secondary actions (Select range,
+   Practice remembering) rest behind one
+   More pill, Copy / Share pattern.
+   Settings heads name appearance and
+   privacy/about, controls unmoved.
+   Levels and four tabs stand — no
+   parallel Read/Study/Research system,
+   no Home duplicate, no wizard.
+   Cache v498. */
 /* Scripture-first chain v497 (Joshua Dec 28
    2026, 5:50-5:55 AM, consolidation & QA):
    read-only interface audit first (report
@@ -4260,7 +4276,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 497;
+const RADAR_BUILD = 498;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -12913,7 +12929,7 @@ function renderConcordance(word) {
     ? "Teacher: a concordance follows one word through the whole Bible. Start at the first mention, then walk forward — where a word begins teaches how it travels. English and the original trail are related, not the same list."
     : diveMode === "expand"
     ? "Every verse this exact English form stands in, in Bible order. First mention first. A Strong's number (like H2617) follows the original word instead."
-    : "English form trail and original lemma trail stand separate and labeled. Standalone-word rule: a word inside a hyphenated compound is not a mention.";
+    : "English form trail and original-word (lemma) trail stand separate and labeled. Standalone-word rule: a word inside a hyphenated compound is not a mention.";
   /* UI trim v462: Guided teacher stands; other
      levels keep one short line, detail pilled. */
   if (diveMode === "light") wrap.appendChild(teach);
@@ -15759,7 +15775,7 @@ const WALK_DEFS = {
     }
   },
   heavy: {
-    title: "Reference Walk — Lexicon and the ? Lesson",
+    title: "Reference Walk — Word books (lexicon) and the ? Lesson",
     shortName: "Reference walk",
     stepsShort: "devotion · BDB senses · ? lesson",
     desc: "Start in <strong>Exodus 34:6</strong>. Tap " +
@@ -20531,7 +20547,7 @@ function openCompareTiers(pill, b, c, v, ref, btn) {
         "the Hebrew or Greek word behind it, English order " +
         "as the BSB prints it. For original word order " +
         "with each word's grammar, open a word dive in " +
-        "Reference and tap “Original order · morphology.” " +
+        "Reference and tap “Original order · word structure (morphology).” " +
         "Untraced words say so plainly; nothing guessed.", host);
       const text = verseTextAt(b, c, v) || "";
       const list = document.createElement("div");
@@ -20742,7 +20758,7 @@ function openVersePill(v, numEl) {
       : "English order, as the BSB prints it. " +
         "Original order and grammar: word dive " +
         "in Reference, \u201cOriginal order " +
-        "\u00b7 morphology.\u201d";
+        "\u00b7 word structure (morphology).\u201d";
     box.appendChild(note);
     const text = verseTextAt(b, c, v) || "";
     const list = document.createElement("div");
@@ -20828,12 +20844,36 @@ function openVersePill(v, numEl) {
     try { els.journalText.focus({ preventScroll: true }); }
     catch (e) { els.journalText.focus(); }
   }, !listenSupported);
-  mk("Select range", "Select a verse range starting at " + ref +
+  /* Top-10 take v498 (Joshua Dec 28 2026
+     6:30 AM): secondary verse actions rest
+     behind one More pill, same fold pattern
+     as Copy / Share — primary actions stand,
+     nothing removed. */
+  const moreGroup = [];
+  const moreToggle = mk("More \u25be",
+    "More actions for " + ref, btn => {
+      const open = moreGroup.some(
+        x => !x.classList.contains("hidden"));
+      moreGroup.forEach(x =>
+        x.classList.toggle("hidden", open));
+      btn.setAttribute("aria-expanded",
+        open ? "false" : "true");
+      btn.textContent = open
+        ? "More \u25be" : "More \u25b4";
+    });
+  moreToggle.setAttribute("aria-expanded", "false");
+  const mkMore = (text, aria, onTap) => {
+    const btn = mk(text, aria, onTap);
+    btn.classList.add("hidden");
+    moreGroup.push(btn);
+    return btn;
+  };
+  mkMore("Select range", "Select a verse range starting at " + ref +
     " — then tap another verse number", () => {
     closeVersePill();
     startRangeSelection(b, c, v);
   });
-  mk("Practice remembering",
+  mkMore("Practice remembering",
     "Practice remembering " + ref +
     " — hide words and tap blanks to peek", btn => {
     openRecall([b, c, v], btn);
@@ -26377,7 +26417,7 @@ function applyQuietPanel(node) {
      ["Teacher's map — word books", [
        "Teacher's map — every Reference resource, and what it is for:",
        "Dictionaries (Easton, Smith) — who, where, and what things were. Wait in Expand.",
-       "Deep lexicons (Gesenius, Thayer, BDB) — the oldest word books. Wait in Expand, plain first."]],
+       "Deep word books (lexicons: Gesenius, Thayer, BDB) — the oldest of them. Wait in Expand, plain first."]],
      ["Teacher's map — verse helpers", [
        "Treasury — verses that speak to this verse. Waits in Expand.",
        "Commentary (Jamieson-Fausset-Brown, Matthew Henry) — teachers from long ago on this verse. Waits in Expand."]],
@@ -28118,7 +28158,7 @@ const PANEL_EXPLAINERS = {
       "(transliteration), Strong's number, and English-" +
       "form mention count by the counting rule stated " +
       "(not a lemma occurrence count) " +
-      "in the Root popup (Original word — Root & Lexicon). The number is the shared " +
+      "in the Root popup (Original word — Root & word books (lexicon)). The number is the shared " +
       "key: search it for every verse with this word. " +
       "The English-to-original-word match comes from " +
       "STEPBible TAHOT/TAGNT word matching, not a " +
@@ -28142,12 +28182,12 @@ const PANEL_EXPLAINERS = {
       "is Radar editorial guidance in modern terms, " +
       "labeled as such; traced-only words carry none. " +
       "The exact dictionary wording waits in " +
-      "the Root popup (Original word — Root & Lexicon), labeled with its year.",
+      "the Root popup (Original word — Root & word books (lexicon)), labeled with its year.",
     heavy: "Plain sense: original summary wording, " +
       "1-2 sentences, generated from the Strong's " +
       "meaning at its core and checked against it. The dictionary wording " +
       "itself, senses, and dictionaries stand labeled " +
-      "in the Root popup (Original word — Root & Lexicon)."
+      "in the Root popup (Original word — Root & word books (lexicon))."
   },
   first: {
     kid: "The star pill beside Listen shows the " +
@@ -28169,7 +28209,7 @@ const PANEL_EXPLAINERS = {
   },
   root: {
     kid: "The word's roots — where it came from.",
-    light: "Original word — Root & Lexicon: the deeper word study, " +
+    light: "Original word — Root & word books (lexicon): the deeper word study, " +
       "in order — certainty labels, how the count is " +
       "figured, numbered senses from BDB (1906) or " +
       "Abbott-Smith (1922), the exact Strong's " +
@@ -28181,7 +28221,7 @@ const PANEL_EXPLAINERS = {
       "it breaks open into its own popup; dictionary " +
       "pills inside open one nested popup, and Close " +
       "returns you exact — the panel never scrolls.",
-    heavy: "Original word — Root & Lexicon breaks open into its popup in Reference: " +
+    heavy: "Original word — Root & word books (lexicon) breaks open into its popup in Reference: " +
       "summary card and source bar first, then " +
       "BDB/Abbott-Smith senses with Greek Old Testament " +
       "(Septuagint) links, exact Strong's dictionary " +
@@ -28781,7 +28821,7 @@ function buildRefSummaryCard(opts) {
       ? "loading this occurrence's grammar…"
       : "per occurrence, in the verse ribbon — open " +
         "this word in reading (Reference) and tap " +
-        "“Original order · morphology.” This list " +
+        "“Original order · word structure (morphology).” This list " +
         "view holds every occurrence, so no single " +
         "parsing stands here.");
   appendMicroTip(parseRow,
@@ -29584,7 +29624,7 @@ function appendMorphRibbon(parent, opts) {
   const numbers = parseStrongsNumbers(opts.strongs || "");
   let morphPainted = false;
   const pill = seedPill(parent, "morph-ribbon", "●",
-    "Original order · morphology — " + refText(ref),
+    "Original order · word structure (morphology) — " + refText(ref),
     { freshClosed: true, popup: true,
       explainerKey: "morph-ribbon",
       /* Ribbon paints on first open; the Reference
@@ -29802,7 +29842,7 @@ function appendMorphRibbon(parent, opts) {
       prevBtn.className = "morph-nav-btn";
       prevBtn.textContent = "\u25c0";
       prevBtn.setAttribute("aria-label",
-        "Scroll morphology cards left");
+        "Scroll word-structure cards left");
       const morphStatus = document.createElement("span");
       morphStatus.className = "morph-nav-status";
       morphStatus.setAttribute("role", "status");
@@ -29811,7 +29851,7 @@ function appendMorphRibbon(parent, opts) {
       nextBtn.className = "morph-nav-btn";
       nextBtn.textContent = "\u25b6";
       nextBtn.setAttribute("aria-label",
-        "Scroll morphology cards right");
+        "Scroll word-structure cards right");
       nav.append(prevBtn, morphStatus, nextBtn);
       ribbon.tabIndex = 0;
       wrap.append(nav, ribbon);
@@ -30293,7 +30333,7 @@ function appendMeaningBlock(parent, opts) {
        sheet (renderPanel). */
     if (opts.bridge) parent.appendChild(opts.bridge);
     const drawer = makeDrawer(parent, "meaning",
-      "Original word — Root & Lexicon",
+      "Original word — Root & word books (lexicon)",
       ["facts", "strongs", "root", "senses"], "root");
     /* Reference UX: summary card first, sticky
        source jump bar under it, source pill chain
@@ -35685,10 +35725,10 @@ function renderLemma(num, entry, hint) {
     const limits = document.createElement("p");
     limits.className = "note lemma-limits";
     limits.textContent =
-      "Morphology and original word order: per " +
+      "Word structure (morphology) and original word order: per " +
       "occurrence, in the verse itself — open a verse " +
       "in reading, dig a word in Reference, and tap " +
-      "\u201cOriginal order \u00b7 morphology.\u201d This list " +
+      "\u201cOriginal order \u00b7 word structure (morphology).\u201d This list " +
       "holds every occurrence, so no single parsing " +
       "badge stands here.";
     facts.appendChild(pointsPill(
@@ -41144,7 +41184,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v497";
+const OFFLINE_CACHE = "radar-reference-completion-v498";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
@@ -43060,7 +43100,12 @@ function setupGuideSearch() {
       kids:["kid","children"],
       mode:["level","mode"],
       modes:["level","mode"],
-      depth:["level"]
+      depth:["level"],
+      morphology:["morphology","structure","grammar"],
+      grammar:["grammar","morphology","structure"],
+      structure:["structure","morphology","grammar"],
+      lexicon:["lexicon","word","books","dictionary"],
+      dictionary:["dictionary","lexicon","word","books"]
     };
     const qWords = q.split(/\s+/)
       .filter(w => w && !GUIDE_STOP.has(w));
