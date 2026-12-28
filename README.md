@@ -11298,6 +11298,20 @@ via OpenBible.info are CC BY 4.0. Full list in
     chapter word data pre-warmed idle
     into a small cache. Cache v509.
 
+225zz. Snappy study v510
+    (Joshua Dec 28 2026, 1:50-1:57 PM):
+    stepping skips untraced connectors
+    (direct tap still works), verse peeks
+    morph inline with aria-expanded,
+    Fruit note focuses on open, picker
+    and Settings swipe-down, space
+    references gen 1 1 / jn 3 16 with
+    Search type-ahead top result, prev
+    and next chapter prefetch, scroll
+    reset before paint, 150ms ease-out
+    transitions, tab scroll kept.
+    Cache v510.
+
 ## Quality standard — five questions
 
 Every screen, feature, and update must

@@ -1,3 +1,13 @@
+/* Snappy study v510 (Joshua Dec 28 2026
+   1:50-1:57 PM): stepping skips untraced
+   connectors, verse peeks morph inline
+   with aria-expanded, Fruit note focuses
+   on open, picker/Settings swipe-down,
+   space references (gen 1 1, jn 3 16)
+   with Search type-ahead, prev+next
+   prefetch, scroll reset before paint,
+   150ms transitions, tab scroll kept.
+   Cache v510. */
 /* First hint + browser escape + pre-warm v509
    (Joshua Dec 28 2026 1:46-1:50 PM): dotted
    underline on kingdom first visit, fades on
@@ -4407,7 +4417,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 509;
+const RADAR_BUILD = 510;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -14752,9 +14762,11 @@ function scheduleNextChapterPrefetch() {
   }
   if (!validBookData(BOOKMETA[bookIdx])) return;
   const next = nextChapterPlace();
-  if (!next) return;
+  const prev = prevChapterPlace();
+  if (!next && !prev) return;
   const key = bookIdx + ":" + chapter + "->" +
-    next.b + ":" + next.c + ":" + diveMode;
+    (next ? next.b + ":" + next.c : "-") + "/" +
+    (prev ? prev.b + ":" + prev.c : "-") + ":" + diveMode;
   if (key === prefetchDoneKey || key === prefetchKey) {
     return; /* already readied or already counting */
   }
@@ -14763,7 +14775,7 @@ function scheduleNextChapterPrefetch() {
   const token = prefetchToken;
   prefetchTimer = setTimeout(() => {
     prefetchTimer = null;
-    runNextChapterPrefetch(next, key, token);
+    runNextChapterPrefetch([prev, next].filter(Boolean), key, token);
   }, 2000);
 }
 function prefetchCacheHas(url) {
@@ -14807,7 +14819,17 @@ function prefetchShard(url, load, small, token) {
       .catch(() => null); /* offline: silence */
   }).catch(() => null);
 }
-function runNextChapterPrefetch(next, key, token) {
+function prevChapterPlace() {
+  if (chapter > 1) return { b: bookIdx, c: chapter - 1 };
+  if (bookIdx > 0) return { b: bookIdx - 1,
+    c: BOOKMETA[bookIdx - 1].chapters };
+  return null;
+}
+function runNextChapterPrefetch(places, key, token) {
+  const list = Array.isArray(places) ? places : [places];
+  list.forEach(next => runOneChapterPrefetch(next, key, token));
+}
+function runOneChapterPrefetch(next, key, token) {
   if (token !== prefetchToken || trailFocus) return;
   const readView = $("view-read");
   if (!readView || readView.classList.contains("hidden")) {
@@ -14915,8 +14937,13 @@ function setOriginReturn(label, action, key) {
   return true;
 }
 
+const tabScrollMemory = {};
+let currentTabView = "read";
 function showView(view, keepReturn, opts) {
   opts = opts || {};
+  if (opts.tabNav) {
+    tabScrollMemory[currentTabView] = window.scrollY || 0;
+  }
   const wasRead = !$("view-read").classList.contains("hidden");
   if (trailFocus && view !== "read") view = "read";
   if (wasRead && view !== "read") {
@@ -15000,6 +15027,16 @@ function showView(view, keepReturn, opts) {
     restoreReadScroll();
   }
   if (view === "read") scheduleNextChapterPrefetch();
+  currentTabView = shown;
+  if (opts.tabNav && shown !== "read" &&
+      tabScrollMemory[shown] != null) {
+    const y = tabScrollMemory[shown];
+    window.scrollTo({ top: y, behavior: "auto" });
+    if (typeof requestAnimationFrame === "function") {
+      requestAnimationFrame(() =>
+        window.scrollTo({ top: y, behavior: "auto" }));
+    }
+  }
   if (shown === "study") {
     /* Study seed popups v207: a named section
        (bridge, Back bar, deep link) opens directly
@@ -15089,7 +15126,7 @@ function paintFold(btn, body, label, open, animate) {
         transform: "scaleY(0.99)" },
       { height: h + "px", opacity: 1,
         transform: "scaleY(1)" }
-    ], { duration: 180, easing: "ease-out" });
+    ], { duration: 150, easing: "ease-out" });
     anim.onfinish = () => { body.style.overflow = ""; };
     anim.oncancel = () => { body.style.overflow = ""; };
   } else if (!body.classList.contains("hidden")) {
@@ -15098,7 +15135,7 @@ function paintFold(btn, body, label, open, animate) {
     const anim = body.animate([
       { height: h + "px", opacity: 1 },
       { height: "0px", opacity: 0 }
-    ], { duration: 180, easing: "ease-out" });
+    ], { duration: 150, easing: "ease-out" });
     anim.onfinish = () => {
       body.classList.add("hidden");
       body.style.overflow = "";
@@ -15512,7 +15549,7 @@ function openSeedPopup(head, body, label, onClose, opts) {
     card.animate([
       { opacity: 0, transform: "scale(0.985) translateY(6px)" },
       { opacity: 1, transform: "scale(1) translateY(0)" }
-    ], { duration: 180, easing: "ease-out" });
+    ], { duration: 150, easing: "ease-out" });
   }
   try {
     overlay.querySelector(".seed-popup-close")
@@ -15845,7 +15882,7 @@ function seedPill(parent, key, glyph, label, opts) {
           transform: "scaleY(0.99)" },
         { height: h + "px", opacity: 1,
           transform: "scaleY(1)" }
-      ], { duration: 180, easing: "ease-out" });
+      ], { duration: 150, easing: "ease-out" });
       anim.onfinish = () => { body.style.overflow = ""; };
       anim.oncancel = () => { body.style.overflow = ""; };
     } else if (!body.classList.contains("hidden")) {
@@ -15854,7 +15891,7 @@ function seedPill(parent, key, glyph, label, opts) {
       const anim = body.animate([
         { height: h + "px", opacity: 1 },
         { height: "0px", opacity: 0 }
-      ], { duration: 180, easing: "ease-out" });
+      ], { duration: 150, easing: "ease-out" });
       anim.onfinish = () => {
         body.classList.add("hidden");
         body.style.overflow = "";
@@ -15862,7 +15899,13 @@ function seedPill(parent, key, glyph, label, opts) {
       anim.oncancel = () => { body.style.overflow = ""; };
     }
   };
-  head.addEventListener("click", () => set(!open));
+  head.addEventListener("click", () => {
+    set(!open);
+    if (open && key === "fruit") {
+      const area = body.querySelector("textarea");
+      if (area) area.focus({ preventScroll: true });
+    }
+  });
   const setInlineAll = v => {
     inlineAll = !!v;
     if (inlineAll) {
@@ -16725,6 +16768,35 @@ els.placePillBtn.addEventListener("click", () => {
 });
 els.pickerBack.addEventListener("click", () => openBookPicker(true));
 els.pickerCancel.addEventListener("click", () => closePicker());
+/* Swipe-down dismiss v510: picker and Settings
+   heads answer a deliberate downward pull;
+   buttons/inputs keep their own gestures,
+   body scroll never dismisses. */
+function wireSwipeDown(head, closeFn) {
+  if (!head) return;
+  let start = null;
+  head.addEventListener("touchstart", e => {
+    if (e.target.closest &&
+        e.target.closest("button, input, textarea, select, a")) {
+      start = null; return;
+    }
+    const t = e.changedTouches && e.changedTouches[0];
+    start = t ? { x: t.clientX, y: t.clientY, t: Date.now() } : null;
+  }, { passive: true });
+  head.addEventListener("touchend", e => {
+    if (!start) return;
+    const t = e.changedTouches && e.changedTouches[0];
+    const dx = t ? t.clientX - start.x : 0;
+    const dy = t ? t.clientY - start.y : 0;
+    const dt = Date.now() - start.t;
+    start = null;
+    if (dy > 72 && dy > Math.abs(dx) * 1.6 && dt < 900) closeFn();
+  }, { passive: true });
+}
+wireSwipeDown(document.querySelector(".picker-head"),
+  () => closePicker());
+wireSwipeDown(document.querySelector(".aa-head"),
+  () => setAaOpen(false));
 els.pickerPanel.addEventListener("click", e => {
   if (e.target === els.pickerPanel) closePicker();
 });
@@ -16879,6 +16951,7 @@ function goTo(b, ch, verse, opts) {
     if (opts.scrollTop) window.scrollTo({ top: 0, behavior: "auto" });
     else if (anchorVerse > 1 || highlight) scrollToVerse(anchorVerse, true);
   };
+  if (opts.scrollTop) window.scrollTo({ top: 0, behavior: "auto" });
   if (validBookData(meta)) {
     /* render immediately with whatever is already loaded */
     renderChapter();
@@ -17680,7 +17753,7 @@ const ABBREV = {
   dan: "Daniel", hos: "Hosea", jol: "Joel", amo: "Amos", obad: "Obadiah", oba: "Obadiah",
   jon: "Jonah", mic: "Micah", nah: "Nahum", hab: "Habakkuk", zeph: "Zephaniah", zep: "Zephaniah",
   hag: "Haggai", zech: "Zechariah", zec: "Zechariah", mal: "Malachi",
-  matt: "Matthew", mat: "Matthew", mrk: "Mark", luk: "Luke", jhn: "John",
+  matt: "Matthew", mat: "Matthew", mrk: "Mark", luk: "Luke", jhn: "John", jn: "John",
   act: "Acts", rom: "Romans",
   "1cor": "1 Corinthians", "1co": "1 Corinthians", "2cor": "2 Corinthians", "2co": "2 Corinthians",
   gal: "Galatians", eph: "Ephesians", phil: "Philippians", php: "Philippians", col: "Colossians",
@@ -17884,7 +17957,7 @@ function parseReference(input) {
        of falling through to a word search. Huge digit
        strings cap at a sentinel — never Infinity in
        the reader's face. */
-    const m = rest.match(/^(-?\d+)(?::(-?\d+))?(?:\s*[-–]\s*(?:(-?\d+):)?(-?\d+))?$/);
+    const m = rest.match(/^(-?\d+)(?:[:\s](-?\d+))?(?:\s*[-–]\s*(?:(-?\d+):)?(-?\d+))?$/);
     if (!m) continue;
     const cap = n => Math.max(-999999,
       Math.min(999999, Number(n) || 0));
@@ -22325,13 +22398,24 @@ function versePeekCard(r, endV, openFn) {
   });
   return card;
 }
-function togglePeek(host, r, endV, openFn) {
+function togglePeek(host, r, endV, openFn, btn) {
   const existing = host.querySelector(
     '.verse-peek[data-ref="' + r.join(".") + '"]');
-  if (existing) { existing.remove(); return; }
+  const paintBtn = open => {
+    host.querySelectorAll("[data-peek-btn]").forEach(b => {
+      const on = open && b === btn;
+      b.setAttribute("aria-expanded", on ? "true" : "false");
+      b.classList.toggle("peek-open", on);
+    });
+  };
+  if (existing) { existing.remove(); paintBtn(false); return; }
   host.querySelectorAll(".verse-peek")
     .forEach(p => p.remove());
-  host.appendChild(versePeekCard(r, endV, openFn));
+  const card = versePeekCard(r, endV, openFn);
+  const row = btn && btn.closest(".ref-list");
+  if (row && row.parentNode === host) row.after(card);
+  else host.appendChild(card);
+  paintBtn(true);
   /* Starter unlock v135: peeking at a cross-
      reference is Branch explored, and Fruit
      opens — deferred render so the peek the
@@ -25350,18 +25434,18 @@ function paintPanelControls() {
   if (next) next.classList.toggle("hidden", !show);
   if (!show || !prev || !next) return;
   const ref = refText([bookIdx, chapter, sheetMark.v]);
-  prev.disabled = sheetMark.occ <= 0;
-  next.disabled = sheetMark.occ >= words.length - 1;
+  const prevOcc = stepTargetOcc(words, sheetMark.occ, -1);
+  const nextOcc = stepTargetOcc(words, sheetMark.occ, 1);
+  prev.disabled = prevOcc < 0;
+  next.disabled = nextOcc < 0;
   prev.setAttribute("aria-label", prev.disabled
-    ? "Previous word — " + words[sheetMark.occ].textContent +
-      " is the first word of " + ref
+    ? "Previous word — no earlier study word in " + ref
     : "Previous word in " + ref + ": " +
-      words[sheetMark.occ - 1].textContent);
+      words[prevOcc].textContent);
   next.setAttribute("aria-label", next.disabled
-    ? "Next word — " + words[sheetMark.occ].textContent +
-      " is the last word of " + ref
+    ? "Next word — no later study word in " + ref
     : "Next word in " + ref + ": " +
-      words[sheetMark.occ + 1].textContent);
+      words[nextOcc].textContent);
 }
 /* Tappable pinned verse v130: every word in the
    ◎ On your radar strip jumps straight to that
@@ -25402,12 +25486,23 @@ function jumpToPinnedWord(ref, occ, part) {
     }
   });
 }
+const STEP_SKIP_CONNECTORS = new Set(["the","and","of","a","an","in","to","for","with","by","on","at","from","as","is","was","are","were","be","it","its","he","she","they","we","you","i","his","her","their","our","your","my","that","this","but","or","if","then","so","into","upon","over","under","before","after","through","between","among","against","about"]);
+function stepTargetOcc(words, from, delta) {
+  let occ = from + delta;
+  while (occ >= 0 && occ < words.length) {
+    const w = words[occ].textContent;
+    if (!(STEP_SKIP_CONNECTORS.has(w.toLowerCase()) &&
+        !entryFor(w, bookIdx))) return occ;
+    occ += delta;
+  }
+  return -1;
+}
 function stepWord(delta) {
   if (!sheetMark || sheetMark.book !== bookIdx ||
       sheetMark.chapter !== chapter || !studyStack.length) return;
   const words = verseWordEls(sheetMark.v);
-  const occ = sheetMark.occ + delta;
-  if (occ < 0 || occ >= words.length) return;
+  const occ = stepTargetOcc(words, sheetMark.occ, delta);
+  if (occ < 0) return;
   jumpToPinnedWord([bookIdx, chapter, sheetMark.v],
     occ, words[occ].textContent);
 }
@@ -26900,6 +26995,11 @@ function applySimplePanel(node) {
       chev.textContent = open ? "\u25be" : "\u25b8";
       head.setAttribute("aria-label", name + " — " + sub +
         ". " + summary + (open ? " Tap to close." : " Tap to open."));
+      if (open && key === "fruit") {
+        const area = doorBody.querySelector(
+          ".seed-pill-body:not(.hidden) textarea");
+        if (area) area.focus({ preventScroll: true });
+      }
       if (open && studyStack.length) {
         touchSeed(studyStack[studyStack.length - 1],
           "explore:" + key);
@@ -27750,11 +27850,14 @@ function refPreviewItem(r, forms) {
   item.className = "ref-preview-item";
   /* Quiet polish v75: tap peeks at the full verse right
      here; Open in Read inside the peek keeps the jump. */
-  item.appendChild(chipButton(refText(r),
+  const peekBtn = chipButton(refText(r),
     "Preview " + refText(r), () => {
       const endV = Number(item.dataset.endV) || r[2];
-      togglePeek(item, r, endV, () => refJump(r));
-    }));
+      togglePeek(item, r, endV, () => refJump(r), peekBtn);
+    });
+  peekBtn.dataset.peekBtn = "1";
+  peekBtn.setAttribute("aria-expanded", "false");
+  item.appendChild(peekBtn);
   const p = document.createElement("p");
   p.className = "ref-preview";
   p.textContent = "Loading verse\u2026";
@@ -27851,9 +27954,14 @@ function refChips(refs, limit, forms, previewCap, opts) {
     const pills = document.createElement("div");
     pills.className = "ref-list pill-wrap";
     const rest = shown.slice(cap);
-    const addPill = r => pills.appendChild(chipButton(refText(r),
-      "Preview " + refText(r), () =>
-        togglePeek(wrap, r, r[2], () => refJump(r))));
+    const addPill = r => {
+      const b = chipButton(refText(r),
+        "Preview " + refText(r), () =>
+          togglePeek(wrap, r, r[2], () => refJump(r), b));
+      b.dataset.peekBtn = "1";
+      b.setAttribute("aria-expanded", "false");
+      pills.appendChild(b);
+    };
     rest.slice(0, 4).forEach(addPill);
     if (rest.length > 4) {
       const moreBtn = chipButton(
@@ -35872,7 +35980,26 @@ document.querySelectorAll(".search-example").forEach(chip => {
   });
 });
 els.searchInput.addEventListener("keydown", e => { if (e.key === "Enter") runSearch(); });
-els.searchInput.addEventListener("input", paintSearchClear);
+els.searchInput.addEventListener("input", () => {
+  paintSearchClear();
+  const q = els.searchInput.value.trim();
+  const ref = q ? parseReference(q) : null;
+  if (ref && !refProblem(ref)) {
+    els.searchStatus.textContent =
+      "Top result: " + refInWords(ref) +
+      " — tap Open or press Enter.";
+    els.searchResults.innerHTML = "";
+    const div = document.createElement("div");
+    div.className = "search-result search-typeahead";
+    const head = document.createElement("button");
+    head.type = "button"; head.className = "chip";
+    head.textContent = "Open " + refInWords(ref);
+    head.setAttribute("aria-label", "Go to " + refInWords(ref));
+    head.addEventListener("click", () => runSearch());
+    div.appendChild(head);
+    els.searchResults.appendChild(div);
+  }
+});
 if (els.searchClear) {
   els.searchClear.addEventListener("click", () => {
     els.searchInput.value = "";
@@ -41750,7 +41877,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v509";
+const OFFLINE_CACHE = "radar-reference-completion-v510";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
