@@ -3951,7 +3951,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 463;
+const RADAR_BUILD = 464;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -11788,7 +11788,7 @@ const SETTINGS_SEEDS = [
   ["backup", "settingsBackupSeed", "settingsBackupBody",
    "Backup — export and import"],
   ["offline", "settingsOfflineSeed", "settingsOfflineBody",
-   "Offline — Core (about 11 MB) / Full (about 107 MB) and install"],
+   "Offline — Core (about 11 MB) / Full (about 117 MB) and install"],
   ["sources", "settingsSourcesSeed", "settingsSourcesBody",
    "Sources & credits"],
   ["request", "settingsRequestSeed", "settingsRequestBody",
@@ -28469,8 +28469,11 @@ function buildRefSourceBar(drawerBody) {
    STEPBible's English (NT glosses BSB-based,
    adapted by STEPBible) — labeled as glosses,
    never claimed as the BSB's exact word.
-   Hebrew cantillation marks are not carried;
-   vowel points stand. Psalm titles fold into
+   Hebrew cantillation marks and vowel
+   points stand (restored v464 from TAHOT;
+   239,818 of 305,634 OT words carry a mark,
+   the rest carry none in the source or stand
+   in 50 verses whose rows differ upstream). Psalm titles fold into
    verse 1, where the BSB prints them. */
 function ensureMorph(bookIdx) {
   const meta = BOOKMETA[bookIdx];
@@ -29011,7 +29014,7 @@ function appendMorphRibbon(parent, opts) {
   credit.className = "note morph-credit";
   credit.textContent = "STEPBible " +
     (meta.testament === "OT"
-      ? "TAHOT (Qere reading; cantillation not carried, vowel points kept)"
+      ? "TAHOT (Qere reading; cantillation and vowel points kept)"
       : "TAGNT (Nestle-Aland reading)") +
     " · Tyndale House, CC BY 4.0.";
   body.appendChild(credit);
@@ -39994,7 +39997,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v463";
+const OFFLINE_CACHE = "radar-reference-completion-v464";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
@@ -40112,7 +40115,7 @@ function offlineStatusText(kept, total, downloaded,
   }
   return kid
     ? "Offline: not downloaded yet"
-    : "Offline: not downloaded yet — Core Bible & Guided keeps about 11 MB; Full Reference Library keeps about 107 MB";
+    : "Offline: not downloaded yet — Core Bible & Guided keeps about 11 MB; Full Reference Library keeps about 117 MB";
 }
 let offlineKeptLast = null;
 function offlineShortText() {
@@ -40358,7 +40361,7 @@ function setupDownloadAll() {
         (when ? " Downloaded " + when + "." : "") +
         await persistedNote());
     } else if (kept > 0) {
-      btn.textContent = "Full Reference Library — Download All (about 107 MB)";
+      btn.textContent = "Full Reference Library — Download All (about 117 MB)";
       const wasDownloaded = !!store.get("offlineDownloadedAt", "") ||
         !!store.get("offlineCoreDownloadedAt", "");
       say((wasDownloaded && kept < offlineCoreFileList().length
@@ -40366,14 +40369,14 @@ function setupDownloadAll() {
           : "") +
         kept + " of " + total + " files are already kept " +
         "on this device. One tap keeps the rest — about " +
-        "107 MB in all \u2014 most of it Reference-mode " +
+        "117 MB in all \u2014 most of it Reference-mode " +
         "word-study files. Wi-Fi is best. After an app update, " +
         "tap Full Reference Library — Download All again — the update refreshes " +
         "the files kept for offline use.");
     } else {
-      btn.textContent = "Full Reference Library — Download All (about 107 MB)";
+      btn.textContent = "Full Reference Library — Download All (about 117 MB)";
       say("One tap keeps all " + total + " files — about " +
-        "107 MB in all \u2014 most of it Reference-mode " +
+        "117 MB in all \u2014 most of it Reference-mode " +
         "word-study files. Wi-Fi is best. After an app update, " +
         "tap Full Reference Library — Download All again — the update refreshes " +
         "the files kept for offline use.");
@@ -40464,7 +40467,7 @@ function setupDownloadAll() {
         "app works offline. Downloaded " + doneDate() + "." +
         persistNote(persistGranted));
     } else {
-      btn.textContent = "Try again — Full Reference Library — Download All (about 107 MB)";
+      btn.textContent = "Try again — Full Reference Library — Download All (about 117 MB)";
       say("Not finished: " + failed.length + " of " + total +
         " files did not download (" + failed.slice(0, 3).join(", ") +
         (failed.length > 3 ? ", and more" : "") +

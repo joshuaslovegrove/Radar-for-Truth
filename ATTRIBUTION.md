@@ -88,8 +88,10 @@
   plain English in the app. Changes made: NT rows
   selected to the Nestle-Aland reading (so
   Mark 16:9-20 and John 7:53-8:11 stand untagged);
-  Hebrew cantillation marks stripped, vowel points
-  kept; prefix/suffix slashes removed; Psalm titles
+  Hebrew cantillation marks and vowel points
+  kept (accents restored v464 per occurrence
+  from TAHOT; 239,818 of 305,634 OT words carry
+  a mark); prefix/suffix slashes removed; Psalm titles
   folded into verse 1; 3 John 1:15, Revelation 12:18,
   and 2 Corinthians 13:13-14 remapped to BSB verse
   numbering; Acts 19:41 carried from the source's

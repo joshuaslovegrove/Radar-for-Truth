@@ -11,7 +11,7 @@ A-/A+ about 12-32px, Easy reading at least 28px to
 layer, a journal that lives on your device.
 No account, no ads, no tracking built into the app
 (the GitHub Pages host logs basic visit details), no cost.
-Works offline after an offline download — Core Bible & Guided (about 11 MB) or Full Reference Library — Download All (about 107 MB) (chapters are kept
+Works offline after an offline download — Core Bible & Guided (about 11 MB) or Full Reference Library — Download All (about 117 MB) (chapters are kept
 as read before that; the Offline status line in
 Settings states what is actually kept); verse and word links open right
 at the verse (try `?book=John&chapter=3&verse=16`
@@ -225,7 +225,7 @@ with it will anchor them. Especially in this modern world.
   shards are kept once opened. A book never opened
   needs a connection the first time. The Settings menu
   carries two tier buttons: Core Bible & Guided (about 11 MB) and Full Reference Library — Download All: all 416
-  files (66 books and every layer, about 107 MB — most
+  files (66 books and every layer, about 117 MB — most
   of it Reference-mode word-study files, best on
   Wi-Fi) kept in one tap, with plain progress and a re-check that counts what
   the cache really holds. Either download asks the browser for
@@ -10347,6 +10347,29 @@ via OpenBible.info are CC BY 4.0. Full list in
     update over the top never uninstall,
     iPhone road named. Inside the APK the
     road rests. Cache v463.
+
+225ht. Cantillation restore v464 (Joshua
+    Dec 27 2026, 8:29 PM, "Go ahead" after
+    Gemini v463 remaining cons). TAHOT
+    re-downloaded from STEPBible-Data and
+    aligned per occurrence against the
+    bundled OT morphology shards: 239,818
+    of 305,634 OT words now carry their
+    cantillation mark, 65,616 carry none in
+    the source (maqef chains and the like),
+    198 words in 50 verses whose upstream
+    rows differ keep the standing form, and
+    2 inverted-nun forms keep theirs. Every
+    restored form verified: stripped of
+    accents it equals the standing form
+    exactly; transliteration, gloss,
+    Strong's, morphology, and verse order
+    untouched. Dictionary entries now key
+    per cantillated form, so OT shards grew
+    about 10 MB; Full Reference Library
+    named about 117 MB. Credit lines now
+    say cantillation and vowel points kept.
+    Cache v464.
 
 ## Design hierarchy (for builders)
 
