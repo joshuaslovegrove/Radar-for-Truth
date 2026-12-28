@@ -7936,3 +7936,10 @@ html[data-reader-mode="on"] .studied-mark{display:none !important}
 .plan-next-pill{min-height:48px}
 .journal-tags{margin:.35rem 0}
 .garden-actions{margin:.3rem 0 .5rem}
+
+/* Flow chain v517: return word outline soft fade,
+   shape never color alone; reduced motion rests. */
+.word.sheet-word{transition:outline-color .3s ease-out, background-color .3s ease-out}
+@media (prefers-reduced-motion: reduce){
+  .word.sheet-word{transition:none}
+}

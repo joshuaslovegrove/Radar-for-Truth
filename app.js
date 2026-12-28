@@ -1,3 +1,17 @@
+/* Flow chain v517 (Joshua Dec 28 2026
+   3:20-3:22 PM): exact scroll restored
+   across tabs and panel/picker close with
+   last-tapped word outlined 1s soft fade
+   (shape, reduced-motion rests); prev+next
+   chapter pre-cache already stood v510;
+   Search query/filter/accordion state lives
+   in the DOM, Return to Search results
+   restores exact scroll; Esc peels one
+   layer — inline peek/drawer, then panel/
+   picker, then Return pill dismiss; verse
+   number tap/long-press inline bar Listen
+   from here / Compare tiers / Copy / + Note
+   (Kid rests Compare). Cache v517. */
 /* Guardrails v516 (Joshua Dec 28 2026
    3:16-3:19 PM): zero new chrome, local
    data only; Reader's view / Reader Mode
@@ -4475,7 +4489,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 516;
+const RADAR_BUILD = 517;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -15068,6 +15082,14 @@ function restoreReadScroll() {
   }
   anchorVerse = mem.verse;
   updatePickerLabels();
+  if (typeof paintReturnHighlight === "function" &&
+      typeof sheetMark !== "undefined" && sheetMark &&
+      sheetMark.book === bookIdx &&
+      sheetMark.chapter === chapter) {
+    paintReturnHighlight(
+      [sheetMark.book, sheetMark.chapter, sheetMark.v],
+      sheetMark); /* v517 last-tapped word */
+  }
   const y = mem.y;
   const apply = () => {
     window.scrollTo({ top: y, behavior: "auto" });
@@ -16559,6 +16581,14 @@ function closePicker(restorePlace, fromBack) {
        lands where the reader picked instead. */
     window.scrollTo({ top: pickerReturnScroll,
       behavior: "auto" });
+    if (typeof paintReturnHighlight === "function" &&
+        typeof sheetMark !== "undefined" && sheetMark &&
+        sheetMark.book === bookIdx &&
+        sheetMark.chapter === chapter) {
+      paintReturnHighlight(
+        [sheetMark.book, sheetMark.chapter, sheetMark.v],
+        sheetMark); /* v517 last-tapped word */
+    }
     if (els.placePillBtn.focus) {
       els.placePillBtn.focus({ preventScroll: true });
     }
@@ -20336,6 +20366,13 @@ function makeVerseNum(v) {
         rangeTapVerse(v, num)) return;
     openVersePill(v, num);
   });
+  /* v517: long-press opens the same inline bar,
+     no browser menu over Scripture. */
+  num.addEventListener("contextmenu", ev => {
+    ev.preventDefault();
+    ev.stopPropagation();
+    openVersePill(v, num);
+  });
   return num;
 }
 if (els.listenToggle) {
@@ -21356,7 +21393,7 @@ function openVersePill(v, numEl) {
     return btn;
   };
   if (listenSupported) {
-    mk("▶ Listen", "Listen from " + ref, () => {
+    mk("▶ Listen from here", "Listen from " + ref, () => {
       closeVersePill();
       startListen(v);
     }, true);
@@ -21448,7 +21485,22 @@ function openVersePill(v, numEl) {
       (on ? "Remove bookmark from " : "Bookmark ") + ref);
   }
   paintBmBtn();
-  mk("✎ Note", "Write a journal note on " + ref, () => {
+  mk("Copy", "Copy " + ref + " (BSB) with citation", btn => {
+    const text = verseTextAt(b, c, v);
+    if (text === null) {
+      btn.textContent = "Copy failed \u2014 tap to try again";
+      return;
+    }
+    copyTextToClipboard('"' + text + '" — ' + ref + " (BSB)")
+      .then(ok => {
+        btn.textContent = ok ? "Copied ✓"
+          : "Copy failed \u2014 tap to try again";
+        setTimeout(() => {
+          if (btn.isConnected) btn.textContent = "Copy";
+        }, 1800);
+      });
+  });
+  mk("✎ + Note", "Write a journal note on " + ref, () => {
     closeVersePill();
     showView("journal");
     setJournalMode("note");
@@ -26327,7 +26379,7 @@ function paintReturnHighlight(ref, mark) {
       panelReturnTimer = setTimeout(fadeReturnMark, 800);
     }
   };
-  panelReturnTimer = setTimeout(fadeReturnMark, 3200);
+  panelReturnTimer = setTimeout(fadeReturnMark, 1000); /* v517: 1s soft fade */
 }
 /* Unify header v355: while the dive stands open the
    page chrome steps back \u2014 topbar and tabs fade,
@@ -42694,7 +42746,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v516";
+const OFFLINE_CACHE = "radar-reference-completion-v517";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
@@ -44969,6 +45021,28 @@ setupCopyFilter();
    link, whose own Space activation always wins.
    Arrows live in the reader handler above: word
    stepping with the sheet open, chapters otherwise. */
+function collapseInlineLayer() {
+  const peek = els.panelBody &&
+    els.panelBody.querySelector(".verse-peek");
+  if (peek) {
+    const close = peek.querySelector(".verse-peek-close");
+    if (close) close.click(); else peek.remove();
+    return true;
+  }
+  const openPill = (typeof panelSeedPills !== "undefined")
+    ? [...panelSeedPills].reverse().find(p => p.open)
+    : null;
+  if (openPill && openPill.set) {
+    openPill.set(false, true);
+    return true;
+  }
+  const doorHead = els.panelBody &&
+    [...els.panelBody.querySelectorAll(
+      ".simple-door-head")].reverse().find(h =>
+        h.getAttribute("aria-expanded") === "true");
+  if (doorHead) { doorHead.click(); return true; }
+  return false;
+}
 function openSearchShortcut() {
   if (trailFocus) return;
   if (!els.panel.classList.contains("hidden")) {
@@ -44994,7 +45068,18 @@ document.addEventListener("keydown", e => {
     t.tagName === "TEXTAREA" || t.tagName === "SELECT" ||
     t.isContentEditable);
   if (e.key === "Escape") {
-    if (versePillEl) { closeVersePill(); return; }
+    /* v517 Esc hierarchy, one layer each:
+       1 collapse inline peek/drawer,
+       2 close panel/picker,
+       3 dismiss Return pill. */
+    if (versePillEl) {
+      const drawer = versePillEl.querySelector(
+        ".compare-tiers, .word-by-word");
+      if (drawer) { drawer.remove(); return; }
+      closeVersePill(); return;
+    }
+    if (!els.panel.classList.contains("hidden") &&
+        collapseInlineLayer()) return;
     if (rangeSel) { clearRangeSelection(); return; }
     if (repeatHighlight &&
         els.panel.classList.contains("hidden")) {
@@ -45021,8 +45106,7 @@ document.addEventListener("keydown", e => {
        tool; while typing it only dismisses the
        pill, so writing is never yanked away. */
     if (returnIsUniversal && returnAction) {
-      if (typing) clearReturn();
-      else els.returnBtn.click();
+      clearReturn(); /* v517: Esc dismisses the pill */
       return;
     }
     /* Shared arrival v331: Escape dismisses the

@@ -11418,6 +11418,25 @@ via OpenBible.info are CC BY 4.0. Full list in
     marking a plan portion done reveals a
     Next portion pill beside it, grace with
     no streaks. Cache v516.
+225zzzzze. Flow chain v517 (Dec 28, 2026,
+    3:20-3:22 PM): exact scroll restored
+    across tabs and panel/picker close, the
+    last-tapped word outlined for 1 second
+    with a soft fade (shape, never color
+    alone; reduced motion rests); previous
+    and next chapters pre-cache quietly
+    (stood since v510, data-saver honesty
+    kept, no single-frame claim); Search
+    query, filter, and accordion state live
+    in the page, Return to Search results
+    restores the exact scroll; Escape peels
+    one layer at a time — inline peek or
+    drawer, then Word Panel or Book Picker,
+    then the Return pill dismisses; verse
+    number tap or long-press opens the
+    inline bar under the verse — Listen from
+    here, Compare tiers, Copy, + Note (Kid
+    rests Compare tiers). Cache v517.
 
 ## Quality standard — five questions
 
