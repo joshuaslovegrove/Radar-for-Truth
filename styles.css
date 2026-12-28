@@ -7697,3 +7697,7 @@ html[data-easy="on"] .ges-caution-pill .learn-more-pill{min-height:64px}
 .backup-row input[type="password"]{flex:2 1 180px; min-width:0; min-height:52px; padding:10px 16px; border-radius:999px}
 
 /* UI trim v462: pilled explainers reuse learn-more pill styles. */
+
+/* Gemini three friction v465: in-app browser banner stands at top, journal passphrase field full width. */
+.inapp-banner{border:2px solid var(--accent,#b8860b)}
+.journal-lock-pin{max-width:100%}

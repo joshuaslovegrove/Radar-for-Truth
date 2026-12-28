@@ -3951,7 +3951,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 464;
+const RADAR_BUILD = 465;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -8520,10 +8520,80 @@ function backupSafetyState() {
 function saveBackupSafety(state) {
   store.set("backupSafety", state);
 }
+/* Journal encryption v465 (Gemini three
+   friction, Joshua Dec 27 2026 8:38 PM):
+   optional passphrase encryption of the live
+   journal at rest, same PBKDF2/AES-GCM road
+   as encrypted backups. radar.journal holds
+   only ciphertext; decrypted entries and the
+   derived key live in memory for the unlocked
+   session and are cleared on relock. Saves
+   queue encrypted writes in order. Without
+   the passphrase the journal cannot be opened,
+   not even by Radar — export an encrypted
+   backup first. Drafts and settings are not
+   encrypted; entries are. Cache v465. */
+let journalCryptoCache = null;
+let journalCryptoQueue = Promise.resolve();
+function journalEnvelopeOf(raw) {
+  try {
+    const v = JSON.parse(raw || "null");
+    if (v && v.kind === "radar-journal-encrypted" &&
+        v.version === 1 && v.kdf && v.cipher) return v;
+  } catch (e) { /* plain or damaged */ }
+  return null;
+}
+function journalEncryptionOn() {
+  try {
+    return !!journalEnvelopeOf(
+      localStorage.getItem("radar.journal"));
+  } catch (e) { return false; }
+}
+async function encryptJournalWithKey(entries, key, salt, iterations) {
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const cipher = await crypto.subtle.encrypt(
+    { name: "AES-GCM", iv }, key,
+    new TextEncoder().encode(JSON.stringify(entries)));
+  return JSON.stringify({
+    kind: "radar-journal-encrypted", version: 1,
+    kdf: { name: "PBKDF2", hash: "SHA-256",
+      iterations, salt: b64FromBytes(salt) },
+    cipher: { name: "AES-GCM", iv: b64FromBytes(iv),
+      data: b64FromBytes(new Uint8Array(cipher)) }
+  });
+}
+function queueJournalCryptoWrite() {
+  const cache = journalCryptoCache;
+  if (!cache) return;
+  const entries = cache.entries;
+  journalCryptoQueue = journalCryptoQueue.then(async () => {
+    if (journalCryptoCache !== cache) return;
+    const sealed = await encryptJournalWithKey(
+      entries, cache.key, cache.salt, cache.iterations);
+    if (!safeLocalSet("radar.journal", sealed, true) &&
+        els.journalStatus) {
+      els.journalStatus.textContent =
+        "This browser refused to save the encrypted " +
+        "journal. Your words stand in this session — " +
+        "export a backup before closing Radar.";
+    }
+  }).catch(() => {
+    if (els.journalStatus) {
+      els.journalStatus.textContent =
+        "Encryption did not finish saving. Your words " +
+        "stand in this session — export a backup " +
+        "before closing Radar.";
+    }
+  });
+}
 function journalEntriesRaw() {
   try {
-    const v = JSON.parse(
-      localStorage.getItem("radar.journal") || "[]");
+    const raw = localStorage.getItem("radar.journal");
+    if (journalEnvelopeOf(raw)) {
+      return journalCryptoCache
+        ? journalCryptoCache.entries : [];
+    }
+    const v = JSON.parse(raw || "[]");
     return Array.isArray(v) ? v : [];
   } catch (e) { return []; }
 }
@@ -35393,6 +35463,18 @@ function normalizeJournalEntry(e) {
 function journalState() {
   const raw = journalRawText();
   if (raw === null) return { entries: [], damaged: false };
+  if (journalEnvelopeOf(raw)) {
+    if (!journalCryptoCache) {
+      return { entries: [], damaged: false,
+        encrypted: true, locked: true };
+    }
+    const entries = [];
+    journalCryptoCache.entries.forEach(e => {
+      const clean = normalizeJournalEntry(e);
+      if (clean) entries.push(clean);
+    });
+    return { entries, damaged: false, encrypted: true };
+  }
   let parsed = null;
   try { parsed = JSON.parse(raw); } catch (e) { /* damaged */ }
   if (!Array.isArray(parsed)) return { entries: [], damaged: true };
@@ -35447,6 +35529,17 @@ function uniqueEntryId(entries) {
 }
 function saveJournal(entries) {
   const beforeWeight = journalWeight(journalEntries());
+  if (journalEncryptionOn()) {
+    if (!journalCryptoCache) return false;
+    journalCryptoCache.entries = entries;
+    queueJournalCryptoWrite();
+    if (journalWeight(entries) > beforeWeight) {
+      maybeShowFirstBackupPrompt("journal",
+        meaningfulJournalCount(entries));
+      paintBackupNudge();
+    }
+    return true;
+  }
   keepDamagedJournalCopy();
   if (!store.set("journal", entries)) return false;
   /* First-backup prompt v142: writing growth
@@ -35558,6 +35651,8 @@ async function journalPinHash(salt, pin) {
   return "fnv" + h1.toString(16) + h2.toString(16);
 }
 function journalLockedNow() {
+  if (journalEncryptionOn() && !journalCryptoCache)
+    return true;
   return !!journalLockRecord() && !journalUnlocked;
 }
 function paintJournalLock() {
@@ -35571,10 +35666,18 @@ function paintJournalLock() {
     journalLockMode === "unlock");
   const state = document.getElementById("journalLockState");
   if (state) {
-    state.textContent = rec
-      ? "journal PIN lock on"
+    state.textContent = journalEncryptionOn()
+      ? "journal encrypted on this device"
+      : rec ? "journal PIN lock on"
       : "no journal lock set";
   }
+  const encSet = document.getElementById("journalEncryptSet");
+  const encRemove =
+    document.getElementById("journalEncryptRemove");
+  if (encSet) encSet.classList.toggle("hidden",
+    journalEncryptionOn());
+  if (encRemove) encRemove.classList.toggle("hidden",
+    !journalEncryptionOn() || !journalCryptoCache);
   const setBtn = document.getElementById("journalLockSet");
   const nowBtn = document.getElementById("journalLockNow");
   const removeBtn = document.getElementById("journalLockRemove");
@@ -35597,7 +35700,46 @@ function paintJournalLock() {
       "an exported backup stays plain readable. " +
       "The PIN is never carried in a backup, so " +
       "restoring a backup never locks you out.";
-    if (journalLockMode === "set") {
+    const pinInput = document.getElementById("journalLockPin");
+    const pinLabel =
+      document.getElementById("journalLockPinLabel");
+    const confirmLabel =
+      document.getElementById("journalLockConfirmLabel");
+    const confirmInput =
+      document.getElementById("journalLockConfirm");
+    const passphraseMode =
+      journalLockMode === "encrypt-set" ||
+      (journalLockMode === "unlock" &&
+       journalEncryptionOn());
+    if (pinInput) {
+      pinInput.inputMode = passphraseMode ? "text" : "numeric";
+      pinInput.maxLength = passphraseMode ? 128 : 8;
+      pinInput.setAttribute("aria-label",
+        passphraseMode ? "Journal passphrase" : "Journal PIN");
+    }
+    if (confirmInput) {
+      confirmInput.inputMode =
+        passphraseMode ? "text" : "numeric";
+      confirmInput.maxLength = passphraseMode ? 128 : 8;
+    }
+    if (pinLabel) pinLabel.textContent =
+      passphraseMode ? "Passphrase" : "PIN";
+    if (confirmLabel) confirmLabel.textContent =
+      passphraseMode ? "Passphrase, again" : "New PIN, again";
+    if (journalLockMode === "encrypt-set") {
+      title.textContent = "Encrypt journal on this device";
+      note.textContent =
+        "Choose a passphrase of at least 8 characters. " +
+        "Your entries are encrypted in this browser's " +
+        "storage and open only with it. Without the " +
+        "passphrase nobody can open the journal, not " +
+        "even Radar — export an encrypted backup first " +
+        "and keep the passphrase safe. Drafts and " +
+        "settings are not encrypted.";
+      go.textContent = "Encrypt journal";
+      confirmRow.classList.remove("hidden");
+      cancel.classList.remove("hidden");
+    } else if (journalLockMode === "set") {
       title.textContent = "Set a journal PIN";
       note.textContent = "Choose 4 to 8 numbers. " + honesty;
       go.textContent = "Set PIN";
@@ -35617,6 +35759,16 @@ function paintJournalLock() {
       go.textContent = "Remove lock";
       confirmRow.classList.add("hidden");
       cancel.classList.remove("hidden");
+    } else if (journalEncryptionOn()) {
+      title.textContent = "Journal encrypted";
+      note.textContent =
+        "Enter your passphrase to open the journal. " +
+        "Forgot it? The encrypted journal cannot be " +
+        "opened without it — restore your exported " +
+        "backup on a fresh start instead.";
+      go.textContent = "Unlock";
+      confirmRow.classList.add("hidden");
+      cancel.classList.add("hidden");
     } else {
       title.textContent = "Journal locked";
       note.textContent =
@@ -35658,6 +35810,75 @@ async function journalLockSubmit() {
   const sayLock = t => { if (status) status.textContent = t; };
   const rec = journalLockRecord();
   const validPin = p => /^[0-9]{4,8}$/.test(p);
+  if (journalLockMode === "encrypt-set") {
+    const pass = pinEl.value || "";
+    if (pass.length < 8) {
+      sayLock("Use a passphrase of at least 8 characters.");
+      return;
+    }
+    if (pass !== (confirmEl.value || "")) {
+      sayLock("The two passphrases do not match. Try again.");
+      return;
+    }
+    if (!window.crypto || !crypto.subtle) {
+      sayLock("This browser cannot encrypt here. " +
+        "The journal is unchanged.");
+      return;
+    }
+    try {
+      const entries = journalEntries();
+      const salt = crypto.getRandomValues(new Uint8Array(16));
+      const iterations = 310000;
+      const key = await backupKey(pass, salt, iterations);
+      const sealed = await encryptJournalWithKey(
+        entries, key, salt, iterations);
+      if (!safeLocalSet("radar.journal", sealed, true)) {
+        sayLock("This browser refused to save the " +
+          "encrypted journal. Nothing was changed.");
+        return;
+      }
+      journalCryptoCache = { key, salt, iterations, entries };
+      journalUnlocked = true;
+      closeJournalLockForm();
+      renderJournal();
+      if (els.journalStatus) {
+        els.journalStatus.textContent =
+          "Journal encrypted on this device. Leaving " +
+          "the Journal tab locks it again.";
+      }
+    } catch (e) {
+      sayLock("Encryption did not finish. " +
+        "The journal is unchanged.");
+    }
+    return;
+  }
+  if (journalLockMode === "unlock" &&
+      journalEncryptionOn() && !journalCryptoCache) {
+    try {
+      const env = journalEnvelopeOf(journalRawText());
+      const iterations = Number(env.kdf.iterations);
+      if (!(iterations >= 100000 && iterations <= 2000000))
+        throw new Error("bad kdf");
+      const salt = bytesFromB64(env.kdf.salt);
+      const key = await backupKey(
+        pinEl.value || "", salt, iterations);
+      const plain = await crypto.subtle.decrypt(
+        { name: "AES-GCM", iv: bytesFromB64(env.cipher.iv) },
+        key, bytesFromB64(env.cipher.data));
+      const entries = JSON.parse(
+        new TextDecoder().decode(plain));
+      if (!Array.isArray(entries)) throw new Error("shape");
+      journalCryptoCache = { key, salt, iterations, entries };
+      journalUnlocked = true;
+      closeJournalLockForm();
+      renderJournal();
+    } catch (e) {
+      sayLock("That passphrase does not open this journal. " +
+        "Try again.");
+      pinEl.value = "";
+    }
+    return;
+  }
   if (journalLockMode === "set") {
     if (!validPin(pin)) {
       sayLock("Use 4 to 8 numbers for the PIN."); return;
@@ -35728,6 +35949,7 @@ async function journalLockSubmit() {
   }
 }
 function relockJournal() {
+  journalCryptoCache = null;
   if (journalLockRecord()) journalUnlocked = false;
   journalLockMode = "unlock";
   const view = document.getElementById("view-journal");
@@ -38097,6 +38319,14 @@ function backupData() {
     try { data[k.slice(6)] = JSON.parse(raw); }
     catch (e) { data[k.slice(6)] = raw; }
   });
+  /* v465: an unlocked encrypted journal rides the
+     backup as its entries (the encrypted-backup
+     road protects the file); a locked one blocks
+     export in recoverySnapshotChecked instead of
+     making an incomplete file. */
+  if (journalEncryptionOn() && journalCryptoCache) {
+    data.journal = journalCryptoCache.entries;
+  }
   return data;
 }
 function backupEnvelope() {
@@ -39207,6 +39437,13 @@ function setupBackup() {
      declared complete. One export at a time. */
   let exportBusy = false;
   const recoverySnapshotChecked = async makeSnapshot => {
+    if (journalEncryptionOn() && !journalCryptoCache) {
+      say("Export not made — the journal is encrypted " +
+        "and locked, so a backup now would miss it. " +
+        "Unlock the journal in the Journal tab first, " +
+        "then export. Nothing was marked backed up.");
+      return { checked: false, snapshot: null };
+    }
     say("Checking recovery before export\u2026");
     const result =
       await recoverySnapshotForExport(makeSnapshot);
@@ -39553,6 +39790,49 @@ function setupBackup() {
     journalLockRemoveBtn.addEventListener("click", () => {
       closeJournalOverflow();
       openJournalLockForm("remove");
+    });
+  }
+  const journalEncryptSetBtn = $("journalEncryptSet");
+  if (journalEncryptSetBtn) {
+    journalEncryptSetBtn.addEventListener("click", () => {
+      closeJournalOverflow();
+      openJournalLockForm("encrypt-set");
+    });
+  }
+  const journalEncryptRemoveBtn = $("journalEncryptRemove");
+  if (journalEncryptRemoveBtn) {
+    let armed = false;
+    journalEncryptRemoveBtn.addEventListener("click", () => {
+      if (!journalCryptoCache) return;
+      if (!armed) {
+        armed = true;
+        journalEncryptRemoveBtn.textContent =
+          "Tap again to remove encryption";
+        return;
+      }
+      armed = false;
+      journalEncryptRemoveBtn.textContent =
+        "Remove journal encryption";
+      const entries = journalCryptoCache.entries;
+      journalCryptoCache = null;
+      closeJournalOverflow();
+      if (!store.set("journal", entries)) {
+        if (els.journalStatus) {
+          els.journalStatus.textContent =
+            "This browser refused to save, so the " +
+            "journal stays encrypted. Unlock it again " +
+            "to keep reading.";
+        }
+        paintJournalLock();
+        return;
+      }
+      paintJournalLock();
+      renderJournal();
+      if (els.journalStatus) {
+        els.journalStatus.textContent =
+          "Journal encryption removed. Entries stand " +
+          "in this browser's storage again.";
+      }
     });
   }
   const journalLockGoBtn = $("journalLockGo");
@@ -39997,7 +40277,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v464";
+const OFFLINE_CACHE = "radar-reference-completion-v465";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
@@ -42294,6 +42574,24 @@ setupFirstChapter();
     if (whisper) whisper.classList.add("hidden");
     if (pill) pill.classList.add("hidden");
   });
+  /* In-app browser banner v465 (Gemini three
+     friction): Facebook/Messenger/Instagram
+     webviews isolate storage and block install,
+     so the road out stands at once, dismissible,
+     instead of buried in Settings. */
+  const inAppBanner = document.getElementById("inAppBanner");
+  if (inApp && inAppBanner &&
+      !store.get("inAppBannerDismissed", false) &&
+      !(typeof trailFocus !== "undefined" && trailFocus)) {
+    inAppBanner.classList.remove("hidden");
+    const dismissBanner =
+      document.getElementById("inAppBannerDismiss");
+    if (dismissBanner) dismissBanner.addEventListener(
+      "click", () => {
+        store.set("inAppBannerDismissed", true);
+        inAppBanner.classList.add("hidden");
+      });
+  }
   paintPill();
   /* First-visit note: waits for a quiet moment — no
      coach, welcome, panel, or popup standing — then
@@ -42333,6 +42631,13 @@ setupFirstChapter();
   }
   setTimeout(() => maybeWhisper(0), 6000);
 })();
+/* Mailto request road v465 (Gemini three
+   friction): one tap opens the reader's own
+   mail app with starter, version, current
+   verse, and device filled in. No address is
+   published in the app; the sender adds
+   Joshua's where he shared Radar. Radar sends
+   nothing itself. Cache v465. */
 /* Request roads v319 (Joshua Dec 26, 2026 ~12:20 PM:
    people want to make a request — how can he address
    them): Settings -> Make a request + Guide answer.
@@ -42345,6 +42650,30 @@ setupFirstChapter();
   const btn = document.getElementById("requestCopyBtn");
   const box = document.getElementById("requestStarter");
   const status = document.getElementById("requestCopyStatus");
+  const mailBtn = document.getElementById("requestMailBtn");
+  if (mailBtn) {
+    mailBtn.addEventListener("click", () => {
+      let verse = "";
+      try {
+        verse = BOOKMETA[bookIdx].name + " " + chapter +
+          (anchorVerse ? ":" + anchorVerse : "");
+      } catch (e) { /* place unknown: leave blank */ }
+      const body = [
+        "Radar for Truth request",
+        "Kind: idea / problem / question",
+        "Verse or word: " + verse,
+        "Phone or computer: " +
+          (navigator.userAgent || "").slice(0, 140),
+        "App version: v" + RADAR_BUILD,
+        "What happened, or what I wish for:",
+        "",
+        "(Please do not attach your journal or backup file.)"
+      ].join("\n");
+      mailBtn.href = "mailto:?subject=" +
+        encodeURIComponent("Radar for Truth request") +
+        "&body=" + encodeURIComponent(body);
+    });
+  }
   if (!btn || !box) return;
   btn.addEventListener("click", async () => {
     try {

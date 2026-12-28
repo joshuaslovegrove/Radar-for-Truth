@@ -10371,6 +10371,31 @@ via OpenBible.info are CC BY 4.0. Full list in
     say cantillation and vowel points kept.
     Cache v464.
 
+225hu. Gemini three friction v465 (Joshua
+    Dec 27 2026, 8:38 PM). In-app browser
+    banner: Facebook/Messenger/Instagram
+    webview visitors meet the Open in
+    browser road at once, dismissible,
+    instead of buried in Settings.
+    Mailto request road: one tap opens the
+    reader's own mail app with starter,
+    version, current verse, and device
+    filled in; no address is published in
+    the app and Radar sends nothing itself.
+    Journal encryption: optional passphrase
+    encryption of the live journal at rest
+    (PBKDF2/AES-GCM, same road as encrypted
+    backups); radar.journal holds only
+    ciphertext, decrypted entries live in
+    memory until relock, saves queue
+    encrypted writes, export refuses while
+    locked instead of making an incomplete
+    backup, and an unlocked journal rides
+    backups as its entries. Without the
+    passphrase the journal cannot be opened,
+    not even by Radar. Drafts and settings
+    are not encrypted. Cache v465.
+
 ## Design hierarchy (for builders)
 
 Moved out of the reader Guide in v377; readers
