@@ -10810,6 +10810,25 @@ via OpenBible.info are CC BY 4.0. Full list in
     no dashboard, no external art.
     Cache v486.
 
+225iq. Consistency v487 (Joshua Dec 28
+    2026, 3:34 AM, ChatGPT app-wide
+    list, fix what's real). One term
+    for the study level: user-facing
+    mode/depth for Kid, Guided, Expand,
+    and Reference now reads Level
+    everywhere (Reader Mode and ?mode=
+    links unchanged; Guide search still
+    answers mode and depth). Concordance
+    references carry the standard
+    ref-chip treatment. Bare empty
+    states name the next step — Journal
+    first entry, Branch scope tap All.
+    Three-layer honesty labels, sense
+    of place, pressed/check feedback,
+    and named empty states already
+    stood. No new feature, no new
+    navigation. Cache v487.
+
 ## Design hierarchy (for builders)
 
 Moved out of the reader Guide in v377; readers

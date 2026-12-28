@@ -203,11 +203,11 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         <button id="settingsListenSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Listen</strong><span id="settingsListenStatus">Normal speed</span></button>
         <button id="settingsBackupSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Backup</strong><span id="settingsBackupStatus">Never backed up</span></button>
         <button id="settingsOfflineSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Offline</strong><span id="settingsOfflineStatus">Offline: checking…</span></button>
-        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v486 · licenses</span></button>
+        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v487 · licenses</span></button>
         <button id="howtoBtn" class="settings-seed-pill settings-guide-seed" type="button"
           data-guide-context="settings" aria-haspopup="dialog"
           aria-expanded="false" aria-controls="seedPopup"
-          aria-label="Guide — modes and guided walks, opens popup"><strong>Guide</strong><span>Pills and Points · walks</span></button>
+          aria-label="Guide — levels and guided walks, opens popup"><strong>Guide</strong><span>Pills and Points · walks</span></button>
         <button id="settingsRequestSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Make a request</strong><span>Ideas · problems · questions</span></button>
       </div>
       <div id="aaSettingsOffline" class="settings-popup-bodies">
@@ -394,7 +394,7 @@ What happened, or what I wish for:</textarea>
       </div>
       <div id="settingsSourcesBody" class="settings-popup-body hidden">
         <p class="study-popup-intro">Where every word and source comes from.</p>
-        <p class="aa-version">Radar for Truth — v486</p>
+        <p class="aa-version">Radar for Truth — v487</p>
         <p class="note"><a class="sources-android-link" href="https://github.com/joshuaslovegrove/Radar-for-Truth/releases/latest" target="_blank" rel="noopener">Check for a newer Android app ↗</a> — only when you tap; Radar never checks on its own and sends nothing.</p>
         <div class="study-popup-choices">
           <button id="bsbCountsChoice" class="study-popup-choice"
@@ -650,7 +650,7 @@ What happened, or what I wish for:</textarea>
             bundled, nothing altered.</li>
           <li><strong>Lexicons &amp; Meanings:</strong> Strong's
             Hebrew (1894) &amp; Greek (1890) Dictionaries, public
-            domain — full entries in Reference mode (Hebrew
+            domain — full entries in Reference level (Hebrew
             8,513 of 8,513 reachable numbers; Greek 5,309 of
             5,379, the rest STEPBible extended numbers with no
             Strong's entry; the panel says so where the entry would stand); Brown-Driver-Briggs (BDB, 1906) via Open Scriptures
@@ -688,7 +688,7 @@ What happened, or what I wish for:</textarea>
             words and names cluster in the untraced rest.
             A distinct-vocabulary rate is not claimed.</li>
           <li><strong>Original order &amp; morphology
-            (Reference mode):</strong> STEPBible TAHOT /
+            (Reference level):</strong> STEPBible TAHOT /
             TAGNT word tagging (Tyndale House /
             STEPBible.org, CC BY 4.0), reformatted into
             per-book shards loaded only in Reference
@@ -714,7 +714,7 @@ What happened, or what I wish for:</textarea>
             public domain) via OpenBible.info (CC BY 4.0),
             top ten references per verse. Dictionary entries are
             dated scholarship, not Scripture.</li>
-          <li><strong>Reference mode sources:</strong> Gesenius
+          <li><strong>Reference level sources:</strong> Gesenius
             Hebrew Lexicon, Tregelles translation, public
             domain — one 1857 text through two labeled
             intermediate sources (edition label corrected
@@ -782,7 +782,7 @@ What happened, or what I wish for:</textarea>
             as openings, part of the work only,
             dated scholarship; Josephus (Whiston, 1737) and
             Philo (Yonge, 1854–55) context summaries. Untraced words may carry a labeled <strong>Verse match — not traced</strong> pill: a guarded unique STEPBible gloss-match in that verse (16,126 rows), never a verified trace and no meaning claimed. Plain words: the English word and the original gloss line up in that one verse \u2014 a likely match, not verified. Checked sample: 118 of 120 right, 1 unsure, 1 wrong \u2014 a sample, not a promise for every match.</li>
-          <li><strong>Kid mode stories:</strong> Elsie E.
+          <li><strong>Kid level stories:</strong> Elsie E.
             Egermeier, <em>Bible-Story Book</em> (1922, US public
             domain) — 232 story cards: titles, references, and
             shortened openings cleaned from the scan (217 printed;
@@ -964,7 +964,7 @@ What happened, or what I wish for:</textarea>
              between Prev Next"): the chapter reader can
              read Tier 3 BSB (default), Tier 2 Literal,
              Majority, or Tier 4 Annotated, each labeled
-             at the top of the chapter. Kid mode rests
+             at the top of the chapter. Kid level rests
              the button whole. -->
         <button id="readingTierBtn" class="btn secondary-action" type="button"
           aria-haspopup="true" aria-expanded="false"
@@ -1007,7 +1007,7 @@ What happened, or what I wish for:</textarea>
           aria-haspopup="dialog" aria-controls="seedPopup" aria-expanded="false"
           aria-label="Install Radar on your home screen — opens the steps for this device">⬇ Install app</button>
       </div>
-      <!-- Guided walks v128: Kid mode chapters with a
+      <!-- Guided walks v128: Kid level chapters with a
            true story match carry a plain Read story
            button up top; no match, no button. -->
       <div id="kidReadStory" class="kid-read-story hidden"></div>
@@ -1120,7 +1120,7 @@ What happened, or what I wish for:</textarea>
         if (plainShared) return;
         document.getElementById("deepLinkHintText").textContent =
           q.get("from") === "trail" && q.get("mode") === "kid"
-          ? "Kid mode for this visit \u2014 your saved mode is unchanged. " +
+          ? "Kid level for this visit \u2014 your saved level is unchanged. " +
             "Tap any word — traced words show their " + language + " root, untraced words say so plainly. The Back to " +
             "Adventure Trail pill stands at the bottom and returns to " +
             "your milestone \u2014 no scrolling up. Focus guard on for " +
@@ -1133,8 +1133,8 @@ What happened, or what I wish for:</textarea>
               " \u00b7 Tap any word to dig." +
               (modeLabels[modeParam]
                 ? " " + modeLabels[modeParam] +
-                  " mode for this visit \u2014 your " +
-                  "saved mode is unchanged."
+                  " level for this visit \u2014 your " +
+                  "saved level is unchanged."
                 : "")
             : "Tap any word — traced words show their " + language + " root, untraced words say so plainly.";
         /* Soften banners v354: a dismissed
@@ -1170,7 +1170,7 @@ What happened, or what I wish for:</textarea>
          hinge word or a Foundations link. -->
     <div id="chapterBridge" class="chapter-bridge hidden"></div>
 
-    <!-- Kid digging v98: Find it word hunt, Kid mode
+    <!-- Kid digging v98: Find it word hunt, Kid level
          only. One quiet chapter-end card; while a hunt
          runs it sticks above the tab bar so the prompt
          and its kind words stay in sight. Dismissible,
@@ -1275,7 +1275,7 @@ What happened, or what I wish for:</textarea>
         <button id="hingeHookBtn" class="btn hinge-hook-btn" type="button"></button>
       </div>
       <!-- Kid treasure v99: Word treasure + Verse to
-           carry, Kid mode only, one of each per week.
+           carry, Kid level only, one of each per week.
            Quiet cards, big targets, no score, no streak;
            the picture word is labeled a remembering help,
            never Scripture, and the verse is exact BSB
@@ -1765,7 +1765,7 @@ What happened, or what I wish for:</textarea>
            Heavy switcher lives here at the top of Help,
            one state with Settings (radar.diveMode) — the
            two controls can never disagree. Each mode has
-           its own guided walk; the current mode's walk is
+           its own guided walk; the current level's walk is
            offered first, the other two quiet beneath. -->
       <!-- Easy reading v96: the same switch as Settings,
            one state (radar.easyReading) — older readers
@@ -1811,7 +1811,7 @@ What happened, or what I wish for:</textarea>
           <button class="btn guide-chip" type="button" data-guide-anchor="guide-mission">Our mission</button>
           <button class="btn guide-chip" type="button" data-guide-anchor="guide-why-bsb">Why the BSB?</button>
           <button class="btn guide-chip" type="button" data-guide-anchor="guide-untraced">Not yet traced</button>
-          <button class="btn guide-chip" type="button" data-guide-anchor="guide-kid">Kid mode</button>
+          <button class="btn guide-chip" type="button" data-guide-anchor="guide-kid">Kid level</button>
           <button class="btn guide-chip" type="button" data-guide-anchor="guide-backup">Backup</button>
           <button class="btn guide-chip" type="button" data-guide-anchor="guide-offline">Offline</button>
           <button class="btn guide-chip" type="button" data-guide-anchor="guide-install">Install app</button>
@@ -1833,7 +1833,7 @@ What happened, or what I wish for:</textarea>
            ~12:59 PM screenshot): the tall walk card
            folds into one Word Walks seed pill breaking
            open into a popup — compact walk choices,
-           current mode Start primary, completed badges
+           current level Start primary, completed badges
            on the status lines, Replay last. -->
       <div class="settings-seeds guide-walk-seeds" role="group"
         aria-label="Guided walks">
@@ -2279,7 +2279,7 @@ What happened, or what I wish for:</textarea>
           entry. Trail progress rides your backup.</p>
       </details>
       <details class="faq-details">
-        <summary id="guide-kid">Kid mode: why is there no story here?</summary>
+        <summary id="guide-kid">Kid level: why is there no story here?</summary>
         <p class="note">The 1922 story book covers about a third
           of chapters (345 of 1,189). Where no story stands,
           nothing is made up: the other 844 chapters carry a
@@ -2618,7 +2618,7 @@ What happened, or what I wish for:</textarea>
   <!-- Unified panel header v159-v160 (Joshua, Dec 25
        2026, 5:28-5:32 AM): one calm row — Saved path
        left, small Guided/Reference switch center, ✕
-       right. Kid stays in Settings/Help; in Kid mode
+       right. Kid stays in Settings/Help; in Kid level
        the switch rests hidden. Everything below
        untouched. -->
   <div class="panel-topbar panel-unified-head">

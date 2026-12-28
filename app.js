@@ -1,3 +1,19 @@
+/* Consistency v487 (Joshua Dec 28 2026
+   3:34 AM, ChatGPT app-wide list, fix
+   what's real): one term for the study
+   level — user-facing "mode/depth" for
+   Kid/Guided/Expand/Reference now reads
+   Level (Reader Mode and ?mode= links
+   unchanged; Guide search still answers
+   mode/depth). Concordance references
+   carry the standard ref-chip treatment.
+   Bare empty states explain the next
+   step (Journal first entry, Branch
+   scope All). Three-layer honesty
+   labels, position line, pressed/check
+   feedback, and named empty states
+   already stood. No new feature, no
+   new nav. BSB untouched. Cache v487. */
 /* Study desk v486 (Joshua Dec 28 2026
    3:27 + 3:30 AM, ChatGPT Study lists,
    fix what's real): Study opens at the
@@ -185,14 +201,14 @@
    Treasury now stand there with plain intros);
    Reference is the complete raw deep dive.
    Cache v444. */
-/* Guided teacher + Expand mode v440 (Joshua
+/* Guided teacher + Expand level v440 (Joshua
    Dec 27 2026 3:42 PM): Guided is the teacher
    holding about 10-15% of the information and
    teaching how to use the resources (Plain
    sense, one next road, teacher card naming
    Root/Branch/Fruit/Compare, classroom hints
    and locks, Literal-only Compare/reading
-   choice); new Expand mode leans into simple
+   choice); new Expand level leans into simple
    layman study at about 50% (context, everyday
    life, culture, spectrum, dictionaries,
    application chips, all Compare tiers on
@@ -239,7 +255,7 @@
    labeled at the top. Word taps rest outside
    the BSB (roots are tied to BSB words);
    Listen, Search, and share still quote the
-   BSB, said plainly in the banner. Kid mode
+   BSB, said plainly in the banner. Kid level
    rests the button whole and reads finished
    BSB only. Remembered under radar.readingTier.
    Cache v437. */
@@ -320,7 +336,7 @@
    Kid/Guided/Reference depth is untouched and
    returns whole when Reader Mode turns off;
    walks keep their exact steps. Tier 4
-   Annotated belongs to Reference mode
+   Annotated belongs to Reference level
    (Joshua 12:09 PM): its Compare tiers pill
    rests in Guided. BSB untouched.
    Cache v431. */
@@ -592,7 +608,7 @@
 /* Size & scale v365 (Joshua Dec 26, 2026 8:12 PM): four type levels only — primary about 28px at the default reading size, subhead about 21px, secondary 17px reading text, tertiary about 14px notes and labels — clear jumps, no gradual steps. Primary actions are visibly larger targets (60px primary, 52px secondary, 48px tertiary floor; Easy reading larger still). Guide Pills and Points names the scale. BSB untouched. Cache v365. */
 /* Global chrome v364 (Joshua Dec 26, 2026 8:09 PM): top Guide/place/Settings and bottom tabs stay, and no third header stacks in a dive \u2014 chrome steps back (v355) so the panel header stands alone. Install and promotional banners carry a hard don\u2019t-show-again: install once and Shared passage permanent (v354), and now the Journal recall and saved-word return lines dismiss for good on this device instead of resting a session or a day. One dominant action per state: the place pill and return pill stand quiet (navigation, not the next step), Core offline download fills while Full stands secondary, and Quick Export is the filled Backup step only while it stands. BSB untouched. Cache v364. */
 /* Journal minimal v363 (Joshua Dec 26, 2026 8:08 PM): Journal leads with the quick note and the clean saved list — step labels cut, prompt and starters behind one quiet fold, About this view demoted below the entries, one \u2022\u2022\u2022 overflow carries Export journal / Share / Export backup, saved-study wording replaces path language in entries, empty state and placeholders plain. Privacy line, Save dock, filters, and every road stand. BSB untouched. Cache v363. */
-/* Settings compact v362 (Joshua Dec 26 2026 8:06 PM): Settings keeps four compact controls on the surface \u2014 text size, theme, reading style, deep dive mode \u2014 grouped with no supporting microcopy under the options (the dive-mode note stands only for a link visit, naming that the saved mode is unchanged). Easy reading demotes into collapsed Advanced beside the Word Panel classroom and quick switches, because text size alone does not cover its bigger targets, spacing, contrast, header, and print; Guide shortcuts open Advanced first. Summary rows stand as compact two-column tiles. BSB untouched. Cache v362. */
+/* Settings compact v362 (Joshua Dec 26 2026 8:06 PM): Settings keeps four compact controls on the surface \u2014 text size, theme, reading style, deep dive mode \u2014 grouped with no supporting microcopy under the options (the dive-mode note stands only for a link visit, naming that the saved level is unchanged). Easy reading demotes into collapsed Advanced beside the Word Panel classroom and quick switches, because text size alone does not cover its bigger targets, spacing, contrast, header, and print; Guide shortcuts open Advanced first. Summary rows stand as compact two-column tiles. BSB untouched. Cache v362. */
 /* Guide orientation v361 (Joshua Dec 26, 2026 8:05 PM): mission + principles lead the Guide; Word Walks, Trail, Settings, jump chips, and all topics stand one level deeper behind quiet folds; search stays. BSB untouched. Cache v361. */
 /* Cut/demote v360 (Joshua Dec 26, 2026 8:03 PM): repeated Radar labels shrink to tiny \u25d0 tags (said once in Guide/first dive, full wording in Guide/Sources/copied text, Kid retelling unchanged), section explanatory paragraphs demote smaller and muted, ? lesson marks sit fainter until hover/focus and rest in Reference, the Guided context line reads Context and waits behind More ways to dig, and the Reference stepper drops its sublabels and path ? so one quiet row stands. BSB untouched. Cache v360. */
 /* Rhythm highlight header v359 (Joshua Dec 26, 2026 8:02 PM): slightly tighter vertical rhythm between verses, calmer active-verse highlight with a less heavy background, and a thinner top header. Targets stay 48px; Easy reading keeps its taller lines, roomier spacing, high-contrast highlight, and larger header pills. BSB untouched. Cache v359. */
@@ -642,7 +658,7 @@
 /* Overview Culture pill v310 (Joshua Dec 26, 2026 ~2:45-2:46 AM): Setting, Author, Culture, Watch, Keywords pills in process order, one points panel; Culture opens review popup, points with sources labeled by scope. Culture audit: 62 hand chapter notes, 1,127 chapters book-level background labeled, all 66 books carry a culture line. Cache v310. */
 /* Natural-process popup standard v309 (Joshua Dec 26, 2026: reorder as a natural process, like steps — R1-R12 audit): Branch See it, Thread forward, Echoes & related, OT-NT, Treasury, Commentary, credit/CLEAR, See every verse; verse pill Listen, Word-by-word, Bookmark, Note, Copy, Copy roots, Copy Link, Share; Root/Lemma senses, Strong's, lexicon, Easton, Smith, ISBE, ancient, Root picture; Fruit tags after note/actions; untraced and Doctrine check-in last roads; Garden Seed to Fruiting; Guide seeds/chips/headings/keyboard/Reading; Search scope; chapter Save before Export; trail finish; Journal chips. Scripture/source text untouched. Cache v309. */
 /* Quick reference steps v308 (Joshua screenshot Dec 26, 2026 ~2:22 AM: reorder as a natural process, like steps): 1 Pills and Points, 2 Listen & Search, 3 Opening a word, 4 Root, 5 Related verses, 6 Save & note, 7 Study & Settings. Find/hear first, then dig, save, and keep growing. Cache v308. */
-/* Word Walks reorder v307 (Joshua screenshot Dec 26, 2026 ~2:20 AM: reorder): Kid, Guided, Reference, Replay — best first to least, fixed order every time; current mode still stands clear with Start, filled primary pill, and current mode in its status line. Cache v307. */
+/* Word Walks reorder v307 (Joshua screenshot Dec 26, 2026 ~2:20 AM: reorder): Kid, Guided, Reference, Replay — best first to least, fixed order every time; current level still stands clear with Start, filled primary pill, and current level in its status line. Cache v307. */
 /* Picker testament pills v306 (Joshua screenshots Dec 26, 2026 ~2:14 AM: Old and New Testament become pills): All / Old / New stand as separate rounded pills with gaps, never a joined segmented bar; long book names (1/2 Thessalonians) shrink a step and stay on one line. Cache v306. */
 /* Morphology overlap fix v305 (Joshua screenshot Dec 26, 2026 ~2:10 AM, Luke 1:3): long Greek/Hebrew words shrink a step and wrap inside their ribbon card; no spill over neighbors. Cache v305. */
 /* ISBE fuller + Henry full v304 (Joshua Dec 26, 2026 ~1:46 AM: ISBE fuller openings, Henry full next, pills and points): ISBE openings 600->1,800 chars, 3,050 of 3,992 entries complete, 942 labeled openings; Henry 4,249 full sections in 19 small shards, zero excerpts. Download All 217 files, about 92 MB. Cache v304. */
@@ -1368,7 +1384,7 @@
 /* Kid focus guard v245 (Joshua, Dec 25 2026,
    ~4:31 PM: keep kids from wandering off in
    Radar, keep them focused): a Trail arrival
-   in Kid mode rests the wandering roads for
+   in Kid level rests the wandering roads for
    this visit — tabs, Guide, Settings, book
    picker, offline pill, chapter note, panel
    Save/Share/Copy/Compare/Tell. Verse, chapter
@@ -1377,7 +1393,7 @@
    is never trapped: chapter roads stay open,
    and a grown-up exit (hold the pill, then
    confirm) lifts the guard for the visit.
-   Session-only; saved mode unchanged.
+   Session-only; saved level unchanged.
    Download All stays 126. */
 /* Trail return road v244 (Joshua, Dec 25 2026,
    ~4:28 PM): Verse opened Radar with no way
@@ -1392,12 +1408,12 @@
    (Adventure-Bible-Trail-); Study Trails popup and
    Guide carry a pill to the game, new tab, so
    reading place stays put. Trail Verse seeds link
-   back here in Kid mode (v242). Download All 126. */
+   back here in Kid level (v242). Download All 126. */
 /* Trail Kid link v242 (Joshua, Dec 25 2026,
    ~3:32 PM): Adventure Bible Trail Verse seeds
-   link ?mode=kid so Radar opens in Kid mode
+   link ?mode=kid so Radar opens in Kid level
    automatically. Session-only: the reader's
-   saved mode is never overwritten by a link;
+   saved level is never overwritten by a link;
    choosing a mode in Settings keeps it.
    guided/reference (light/heavy) also read.
    Download All stays 126. */
@@ -1681,7 +1697,7 @@
    other-walk pills — folds into one Word Walks
    seed pill. It breaks open into the shared
    centered popup: one short line, then compact
-   choice pills — current mode first as the filled
+   choice pills — current level first as the filled
    Start primary, the other walks naming their
    mode switch honestly, Replay first chapter last.
    Completed badges ride the seed status and each
@@ -2014,7 +2030,7 @@
    to Use. Visible references naming that
    pill/place rename with it (Settings Guide
    label, Guide — how … links, Settings or
-   Guide, mode in Guide); generic help
+   Guide, level in Guide); generic help
    wording and ? lesson marks untouched.
    No new files; Download All 126. */
 /* Picker Continue fix v165 (Joshua screenshot,
@@ -2068,7 +2084,7 @@
 /* Small Guided/Reference switch v160 (Joshua, Dec
    25 2026, 5:31 AM): unified header center, small
    visual, 48px targets; Kid stays elsewhere and
-   the switch rests hidden in Kid mode; walks
+   the switch rests hidden in Kid level; walks
    disable it. Header only. Download All 126. */
 /* Unified panel header v159 (Joshua, Dec 25 2026,
    5:28 AM): Saved path left, Back and ? beside it,
@@ -2333,7 +2349,7 @@
    search in place; a running search folds the
    examples and hinge pill away so results own
    the screen, and Clear restores the starters
-   closed. Kid mode shows words only, no Strong's
+   closed. Kid level shows words only, no Strong's
    machinery. Doctrine data is bundled, so it
    works offline. No new files; Download All
    stays 126 files, about 25 MB. */
@@ -2779,7 +2795,7 @@
    Download All stays 126 files, about 25 MB.) */
 /* Kid digging v100 (Joshua, Dec 24 2026, 2:40 PM:
    "Yes to all kid digging" — stage 3 of 3, the
-   v100 gate). Kid mode gains Who/Where cards:
+   v100 gate). Kid level gains Who/Where cards:
    when a Kid dive word is a person or place in a
    kid-plain subset and Easton's Bible Dictionary
    (1897) truly carries that headword, a quiet
@@ -2801,14 +2817,14 @@
    at this v100 gate.) */
 /* Kid treasure v99 (Joshua, Dec 24 2026, 2:40 PM:
    "Yes to all kid digging" — stage 2 of 3 toward
-   v100. Study in Kid mode gains Word treasure (one
+   v100. Study in Kid level gains Word treasure (one
    doctrine hinge word a week in kid words, with a
    picture-word line labeled a remembering help,
    never Scripture; tap opens the word's Kid dive)
    and Verse to carry (one short exact-BSB verse a
    week in big print, references stored and text
    resolved from the bundled BSB, Listen repeat in
-   the reader's own voice). The Journal in Kid mode
+   the reader's own voice). The Journal in Kid level
    gains Draw or tell — draw what you heard on paper
    and write what you drew, or tell the story back
    with Speak note where supported; it saves like
@@ -2949,7 +2965,7 @@
    beneath, switching mode when tapped. Mid-walk Help
    exit and place restore preserved. No new data. */
 /* Kid stories v71 (Joshua, Dec 24 2026, 11:18 AM
-   modes, stage 4 of 4): Kid mode gains a story card
+   modes, stage 4 of 4): Kid level gains a story card
    for the chapter being read — Elsie E. Egermeier,
    Bible-Story Book (Gospel Trumpet Co., Anderson
    Indiana, 1922; US public domain; later revised
@@ -2968,7 +2984,7 @@
    missing pages); Dore engravings (1866) deferred:
    binary images cannot ride the UTF-8 snapshot
    push, hotlinking breaks offline, and many plates
-   are frightening for Kid mode. Download All grows
+   are frightening for Kid level. Download All grows
    to 125 files, about 25 MB. */
 /* Heavy enrich v70 (Joshua, Dec 24 2026, 11:18 AM
    modes, stage 3 of 4): public-domain depth for
@@ -3008,10 +3024,10 @@
    attested in the BSB text and split into lazy
    shards by initial letter / book range; a label
    with no entry shows nothing — a miss is honest,
-   never padded. Kid mode shows none of this.
+   never padded. Kid level shows none of this.
    Download All grows to 107 files, about 18 MB. */
 /* Dive modes v68 (Joshua, Dec 24 2026, 11:18 AM: "add
-   modes to the deep dives. Kid mode. Light thinker
+   modes to the deep dives. Kid level. Light thinker
    mode, heavy thinker mode"). Stage 1 of 4: the mode
    switch + depth gating, no new data. Settings ->
    Display -> Deep dive mode: Kid / Light / Heavy,
@@ -4081,7 +4097,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 486;
+const RADAR_BUILD = 487;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -10044,7 +10060,7 @@ let readingMode = store.get("readingMode", "scroll") === "pages" ? "pages" : "sc
 let diveMode = ["kid", "light", "expand", "heavy"].includes(store.get("diveMode", "light"))
   ? store.get("diveMode", "light") : "light";
 /* Trail Kid link v242: a ?mode= link sets the
-   mode for this visit only. sessionDiveMode
+   level for this visit only. sessionDiveMode
    stands while it does; applyDiveMode does not
    persist it, so the saved preference survives.
    An explicit Settings/panel choice clears it
@@ -10059,7 +10075,7 @@ let walk = null;
    to return to ("" when none named). */
 let trailReturn = null;
 /* Kid focus guard v245: true only for a Trail
-   arrival in Kid mode, this visit only. Never
+   arrival in Kid level, this visit only. Never
    stored; a grown-up exit or leaving by the
    Back pill ends it. */
 let trailFocus = false;
@@ -10963,7 +10979,7 @@ function applyDiveMode() {
       (sessionDiveMode
         ? " " + MODE_LABELS[diveMode] +
           " for this visit (from a link) \u2014 your saved" +
-          " mode is unchanged. Choose a mode here" +
+          " level is unchanged. Choose a level here" +
           " to keep it."
         : "");
     els.diveModeNote.classList.remove("hidden");
@@ -11024,13 +11040,13 @@ function setDiveMode(mode, opts) {
   paintReadingTierBtn();
   /* Kid digging v98: the Find it card belongs to Kid
      mode alone — it stands or falls with the switch,
-     and a running hunt ends outside Kid mode. */
+     and a running hunt ends outside Kid level. */
   if (typeof paintKidFindIt === "function") {
     paintKidFindIt(currentChapterTexts());
   }
   /* Kid treasure v99: Word treasure, Verse to carry,
-     and Draw or tell belong to Kid mode alone; the
-     daily hinge line stands down in Kid mode so the
+     and Draw or tell belong to Kid level alone; the
+     daily hinge line stands down in Kid level so the
      weekly treasure is the one word card. */
   if (typeof paintHingeHook === "function") paintHingeHook();
   if (typeof paintSearchHinge === "function") {
@@ -11183,7 +11199,7 @@ function applyEasyReading() {
     ? "Easy reading is on: bigger words and buttons, " +
       "and the top bar stays put." +
       (diveMode === "light" ? "" :
-        " Tip: Guided depth keeps the word panel " +
+        " Tip: Guided level keeps the word panel " +
         "simplest — your choice, switch anytime.")
     : "For older eyes and hands: bigger words and " +
       "buttons, and the top bar stays put.";
@@ -12837,7 +12853,7 @@ function renderConcordance(word) {
         const row = document.createElement("div");
         row.className = "concordance-row";
         const refBtn = document.createElement("button");
-        refBtn.type = "button"; refBtn.className = "btn concordance-ref";
+        refBtn.type = "button"; refBtn.className = "btn ref-chip concordance-ref";
         const isFirst = r === first;
         refBtn.textContent = (isFirst ? "★ " : "") +
           concordanceRefLabel(r.ref) +
@@ -13361,7 +13377,7 @@ function buildStudyPopupBody(seed) {
 
   if (seed === "concordance") {
     intro.textContent = kid
-      ? "A grown-up study tool — it rests in Kid mode."
+      ? "A grown-up study tool — it rests in Kid level."
       : "Follow a word through the whole Bible, first mention first.";
     const start = studyPopupGroup(body, "Start here");
     start.appendChild(studyPopupChoice(
@@ -13387,7 +13403,7 @@ function buildStudyPopupBody(seed) {
 
   if (seed === "ebooks") {
     intro.textContent = kid
-      ? "A grown-up story shelf — it rests in Kid mode."
+      ? "A grown-up story shelf — it rests in Kid level."
       : "Stories that teach, beside Scripture — never Scripture itself. Shelf rule: a requested book must be public domain, or it cannot be added.";
     const shelf = studyPopupGroup(body, "On the shelf");
     shelf.appendChild(studyPopupChoice(
@@ -15479,7 +15495,7 @@ function setupHowtoFolds() {
    Heavy: everything open at once, labeled sources
    taught (Gesenius/Thayer/commentary are background,
    never Scripture), the see-all lemma list, Save.
-   Help offers the current mode's walk first; the
+   Help offers the current level's walk first; the
    other two stand quiet beneath and switch mode when
    tapped. A quiet coach names the current step; Exit
    is always there and the reader's place is restored
@@ -15554,7 +15570,7 @@ const WALK_DEFS = {
       2: "Step 2 of 4 — Tap Root — original word in the path up top. Senses and dictionaries wait behind their pills — open only what you need.",
       3: "Step 3 of 4 — Tap Branch — related verses in the path up top. See where the word travels, one peek at a time.",
       4: "Step 4 of 4 — Tap Save to Journal, pinned at the foot of the panel. Simple study, kept.",
-      5: "Walk complete \u2713 Word, original word, related verses, save. Expand is your simple-study depth; Reference holds the complete deep dive whenever you want it."
+      5: "Walk complete \u2713 Word, original word, related verses, save. Expand is your simple-study level; Reference holds the complete deep dive whenever you want it."
     }
   },
   heavy: {
@@ -15577,7 +15593,7 @@ const WALK_DEFS = {
       2: "Step 2 of 4 — Open the Senses — BDB (1906) pill. Brown-Driver-Briggs (BDB) is the dictionary here; a checked Gesenius (Tregelles 1857 text) extract for H2617 also stands in Root. Labeled background, never Scripture.",
       3: "Step 3 of 4 — Close the popup with ✕, up top on the right. Your place in the panel is kept.",
       4: "Step 4 of 4 — Tap a ? lesson mark, small circle on the left. It explains its part right where it stands — that is the lesson.",
-      5: "Walk complete ✓ Dictionary opened, popup closed, ? lesson learned. Your ✓ Completed badge stands on the Word Walks pill in the Guide. Close returns you to your exact place in reading; depth is chosen in Settings, so the panel itself stays quiet."
+      5: "Walk complete ✓ Dictionary opened, popup closed, ? lesson learned. Your ✓ Completed badge stands on the Word Walks pill in the Guide. Close returns you to your exact place in reading; level is chosen in Settings, so the panel itself stays quiet."
     }
   }
 };
@@ -15663,7 +15679,7 @@ function exitWalk() {
   showView("howto");
 }
 /* Mode walks v72: Help's walk card follows the mode —
-   current mode's walk offered, other two quiet beneath.
+   current level's walk offered, other two quiet beneath.
    Called from applyDiveMode, so Settings, Help, and
    the card always agree. */
 function openGuideWalkSeed() {
@@ -15696,7 +15712,7 @@ function paintHelpModes() {
   /* Fixed order, best first to least (v307):
      Kid, Guided, Reference, then Replay below.
      Current mode still stands clear wherever it
-     sits: filled Start primary + current mode in
+     sits: filled Start primary + current level in
      its status line; the other walks name their
      mode switch before the tap — never a surprise.
      Choosing closes the popup first (the shared
@@ -15705,7 +15721,7 @@ function paintHelpModes() {
     const def = WALK_DEFS[mode];
     const current = mode === diveMode;
     const state = def.stepsShort +
-      (current ? " \u00b7 current mode"
+      (current ? " \u00b7 current level"
         : " \u00b7 switches to " + MODE_LABELS[mode]) +
       (badges[mode] ? " \u00b7 \u2713 completed" : "");
     els.walkChoices.appendChild(studyPopupChoice(
@@ -19654,7 +19670,7 @@ function closeVersePill() {
    the BSB, never blended into its words.
    Tier 1 Interlinear is Radar's Word-by-word
    list here plus Original order morphology
-   in a Reference word dive. Kid mode rests
+   in a Reference word dive. Kid level rests
    the whole panel: marks and drafts are
    grown-up depth, Scripture never gated. */
 /* Canonical IDs v432 (Joshua Dec 27 2026
@@ -22019,7 +22035,7 @@ function hingeStrongs(item) {
 function paintHingeHook() {
   const box = $("hingeHook"), btn = $("hingeHookBtn");
   if (!box || !btn) return;
-  /* Kid treasure v99: in Kid mode the weekly Word
+  /* Kid treasure v99: in Kid level the weekly Word
      treasure card is the hinge-word card, so this
      daily line stands down. Light/Heavy unchanged. */
   if (diveMode === "kid") {
@@ -22670,7 +22686,7 @@ function paintChapterBridge(texts) {
   btn.type = "button";
   btn.className = "btn chapter-bridge-btn";
   if (target.kind === "hinge") {
-    /* Kid mode carries no Strong's machinery. */
+    /* Kid level carries no Strong's machinery. */
     const sid = diveMode === "kid" ? "" : target.sid;
     btn.textContent = "Dig deeper: " + target.item.word +
       (sid ? " (" + sid + ")" : "") + " →";
@@ -22695,7 +22711,7 @@ function paintChapterBridge(texts) {
 }
 
 /* Kid treasure v99: Word treasure + Verse to carry
-   on Study, Draw or tell in the Journal — Kid mode
+   on Study, Draw or tell in the Journal — Kid level
    only. One hinge word and one short verse a week,
    chosen by the calendar week (Monday start), the
    same for every reader that week: no score, no
@@ -22869,7 +22885,7 @@ function speakKidCarryVerse(text, status) {
   }
 }
 /* Guided walks v128: Kid Read-view story button.
-   Shows only in Kid mode where a story truly
+   Shows only in Kid level where a story truly
    matches this chapter; opens the labeled
    retelling card in a popup. No match, no button,
    nothing invented. */
@@ -22879,7 +22895,7 @@ function paintKidReadStory() {
   if (!box) return;
   const token = ++kidReadStoryToken;
   box.innerHTML = "";
-  /* v248: reserve the story pill's space in Kid mode
+  /* v248: reserve the story pill's space in Kid level
      so its async arrival never pushes verses down. */
   box.classList.toggle("hidden", diveMode !== "kid");
   box.classList.toggle("kid-story-reserved", diveMode === "kid");
@@ -23573,7 +23589,7 @@ function trailStepRecord(node) {
 function saveTrailToJournal(chosenName) {
   const entries = journalEntries();
   const steps = studyStack.map(trailStepRecord);
-  /* Kid treasure v99: in Kid mode the kid may name
+  /* Kid treasure v99: in Kid level the kid may name
      the family trail; blank keeps the word names.
      The family flag rides in the record (and so in
      the backup) so the journal can call it ours. */
@@ -23683,7 +23699,7 @@ function trailBridgeRow(trail) {
     more.className = "note trail-bridge-more";
     more.textContent = "and " + (bridges.length - cap) +
       " more woven trail" + (bridges.length - cap === 1 ? "" : "s") +
-      (diveMode === "heavy" ? "." : " — Reference mode shows more.");
+      (diveMode === "heavy" ? "." : " — Reference level shows more.");
     wrap.appendChild(more);
   }
   return wrap;
@@ -26201,7 +26217,7 @@ function applyQuietPanel(node) {
     door.className = "btn teacher-expand-btn";
     door.textContent = "Ready for simple study? Expand \u25b8";
     door.setAttribute("aria-label",
-      "Switch to Expand mode — simple study in " +
+      "Switch to Expand level — simple study in " +
       "layman terms, about half the information");
     door.addEventListener("click", () =>
       setDiveMode("expand", { explicit: true }));
@@ -27088,7 +27104,8 @@ function refChips(refs, limit, forms, previewCap, opts) {
         const p = document.createElement("p");
         p.className = "note branch-scope-empty";
         p.textContent = "No verses in this scope " +
-          "in the list shown here.";
+          "in the list shown here \u2014 tap All above " +
+          "to see the whole list.";
         host.appendChild(p);
         return;
       }
@@ -28492,7 +28509,7 @@ function buildRefSummaryCard(opts) {
   title.textContent = "Reference summary";
   head.appendChild(title);
   appendMicroTip(head, "What this summary card is",
-    "The word at a glance, Reference depth: the " +
+    "The word at a glance, Reference level: the " +
     "original word (lemma) and how it sounds, its " +
     "Strong's number, the Plain sense, and two " +
     "counts that must not be mixed — lemma " +
@@ -30184,7 +30201,7 @@ function appendMeaningBlock(parent, opts) {
       door.className = "btn teacher-expand-btn";
       door.textContent = "See the lists in Expand \u25b8";
       door.setAttribute("aria-label",
-        "Switch to Expand mode — Senses and Strong's " +
+        "Switch to Expand level — Senses and Strong's " +
         "in layman terms");
       door.addEventListener("click", () =>
         setDiveMode("expand", { explicit: true }));
@@ -30564,7 +30581,7 @@ function appendDictionaryEntries(drawer, label, forms, origin, kind) {
 }
 /* Kid digging v100 (Joshua, Dec 24 2026, 2:40 PM:
    "Yes to all kid digging" — stage 3 of 3, the
-   v100 gate). Who/Where cards in Kid mode: when a
+   v100 gate). Who/Where cards in Kid level: when a
    Kid dive word is a person or place in the
    kid-plain subset below AND Easton's Bible
    Dictionary (1897) truly carries an entry under
@@ -32970,7 +32987,7 @@ function appendKidStory(parent, origin, opts) {
   slot.className = "kid-story-slot";
   parent.appendChild(slot);
   /* Seed pills v105: the story folds behind a seed
-     pill in Kid mode — compact until tapped open.
+     pill in Kid level — compact until tapped open.
      A guided Kid walk stands it open, steps exact. */
   const storyPill = seedPill(slot, "kid-story", "\u25cf",
     "Story for this chapter",
@@ -34846,14 +34863,14 @@ function runSearch() {
   const strongsMatch = /^\s*(?:strong'?s\s*)?([hg])\s*0*(\d{1,6})\s*$/i.exec(normalizeDigits(query));
   if (strongsMatch && diveMode === "kid") {
     /* Kid gating v78 (Dec 24 audit): a Strong's-number
-       search in Kid mode used to open the full adult
-       lemma view. Kid mode now answers in kid words and
+       search in Kid level used to open the full adult
+       lemma view. Kid level now answers in kid words and
        stays in Kid depth; a grown-up can switch the
        Deep dive mode in Help. */
     els.searchStatus.textContent = "Strong's numbers are a " +
-      "grown-up study tool. In Kid mode, search a word like " +
+      "grown-up study tool. In Kid level, search a word like " +
       "\u201clove\u201d — or ask a grown-up to switch Deep dive " +
-      "mode in Guide.";
+      "level in Guide.";
     return;
   }
   if (strongsMatch) {
@@ -35281,12 +35298,12 @@ function openLemma(num, opts) {
   opts = opts || {};
   if (diveMode === "kid") {
     /* Kid gating v78: no road into the adult lemma view
-       stands open in Kid mode. */
+       stands open in Kid level. */
     showView("search");
     els.searchStatus.textContent = "Strong's numbers are a " +
-      "grown-up study tool. In Kid mode, search a word like " +
+      "grown-up study tool. In Kid level, search a word like " +
       "\u201clove\u201d — or ask a grown-up to switch Deep dive " +
-      "mode in Guide.";
+      "level in Guide.";
     return;
   }
   const originReturn = withScrollRestore(opts.returnAction || (() => showView("read")));
@@ -36428,7 +36445,7 @@ function renderJournal() {
   }
   paintJournalPrompt();
   /* Kid treasure v99: Draw or tell stands with the
-     canvas in Kid mode only. */
+     canvas in Kid level only. */
   if (typeof paintKidDrawTell === "function") paintKidDrawTell();
   els.journalRef.textContent = "Reading: " + BOOKMETA[bookIdx].name + " " + chapter +
     " (entries note the chapter). Tap @verse, or type @ or a reference like Rom 8:4 — saving turns it into a tappable verse link.";
@@ -36526,7 +36543,9 @@ function renderJournal() {
   }
   if (!allEntries.length) {
     const p = document.createElement("p");
-    p.className = "note"; p.textContent = "No entries yet.";
+    p.className = "note"; p.textContent = "No entries yet \u2014 " +
+      "your first note will stand here. Write above, " +
+      "then tap Save.";
     els.journalList.appendChild(p);
     /* Meta ranked v467 (Joshua Dec 27 2026 9:12 PM): backup conversation
        before the first entry, not after weeks
@@ -40940,7 +40959,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v486";
+const OFFLINE_CACHE = "radar-reference-completion-v487";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
@@ -41532,14 +41551,14 @@ function setupDownloadAll() {
           : "") +
         kept + " of " + total + " files are already kept " +
         "on this device. One tap keeps the rest — about " +
-        "117 MB in all \u2014 most of it Reference-mode " +
+        "117 MB in all \u2014 most of it Reference-level " +
         "word-study files. Wi-Fi is best. After an app update, " +
         "tap Full Reference Library — Download All again — the update refreshes " +
         "the files kept for offline use.");
     } else {
       btn.textContent = "Full Reference Library — Download All (about 117 MB)";
       say("One tap keeps all " + total + " files — about " +
-        "117 MB in all \u2014 most of it Reference-mode " +
+        "117 MB in all \u2014 most of it Reference-level " +
         "word-study files. Wi-Fi is best. After an app update, " +
         "tap Full Reference Library — Download All again — the update refreshes " +
         "the files kept for offline use.");
@@ -42278,7 +42297,7 @@ function deepLinkHintText(link) {
        first-run legend teaches word taps.
        The note stands only when the link
        changes something the reader should
-       know: a mode for this visit. The
+       know: a level for this visit. The
        classroom standing open is a benefit,
        not a warning, and needs no chip. */
     if (!link.mode)
@@ -42290,8 +42309,8 @@ function deepLinkHintText(link) {
       " \u00b7 Tap any word to dig." +
       (link.mode
         ? " " + MODE_LABELS[link.mode] +
-          " mode for this visit \u2014 your saved " +
-          "mode is unchanged."
+          " level for this visit \u2014 your saved " +
+          "level is unchanged."
         : "") +
       (deepLinkSessionOpen
         ? " Everything stands open for this visit."
@@ -42304,7 +42323,7 @@ function deepLinkHintText(link) {
         ? "Greek" : "Hebrew");
   return (link.mode
       ? MODE_LABELS[link.mode] +
-        " mode for this visit — your saved mode" +
+        " level for this visit — your saved level" +
         " is unchanged. "
       : "") +
     "Tap any word — traced words show their " + language +
@@ -42832,7 +42851,10 @@ function setupGuideSearch() {
       lost:["lose","backup"],
       phone:["install","home","screen","android"],
       children:["kid","children"],
-      kids:["kid","children"]
+      kids:["kid","children"],
+      mode:["level","mode"],
+      modes:["level","mode"],
+      depth:["level"]
     };
     const qWords = q.split(/\s+/)
       .filter(w => w && !GUIDE_STOP.has(w));
