@@ -203,7 +203,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         <button id="settingsListenSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Listen</strong><span id="settingsListenStatus">Normal speed</span></button>
         <button id="settingsBackupSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Backup</strong><span id="settingsBackupStatus">Never backed up</span></button>
         <button id="settingsOfflineSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Offline</strong><span id="settingsOfflineStatus">Offline: checking…</span></button>
-        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v485 · licenses</span></button>
+        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v486 · licenses</span></button>
         <button id="howtoBtn" class="settings-seed-pill settings-guide-seed" type="button"
           data-guide-context="settings" aria-haspopup="dialog"
           aria-expanded="false" aria-controls="seedPopup"
@@ -394,7 +394,7 @@ What happened, or what I wish for:</textarea>
       </div>
       <div id="settingsSourcesBody" class="settings-popup-body hidden">
         <p class="study-popup-intro">Where every word and source comes from.</p>
-        <p class="aa-version">Radar for Truth — v485</p>
+        <p class="aa-version">Radar for Truth — v486</p>
         <p class="note"><a class="sources-android-link" href="https://github.com/joshuaslovegrove/Radar-for-Truth/releases/latest" target="_blank" rel="noopener">Check for a newer Android app ↗</a> — only when you tap; Radar never checks on its own and sends nothing.</p>
         <div class="study-popup-choices">
           <button id="bsbCountsChoice" class="study-popup-choice"
@@ -1227,6 +1227,21 @@ What happened, or what I wish for:</textarea>
   <section id="view-study" class="view hidden" hidden aria-hidden="true" inert>
     <div id="studyDashboard">
       <h2 id="studyHeading" tabindex="-1">Study</h2>
+      <!-- Study desk v486 (Joshua Dec 28 2026, ChatGPT
+           Study lists): Study opens at the reader's
+           place in Scripture, exact reference named,
+           roads Read / dig a word / reflect. Pathway
+           quiet: Scripture, Understanding, Response. -->
+      <div id="studyPlace" class="study-place">
+        <p class="study-place-label">Your place in Scripture</p>
+        <p class="study-place-ref" id="studyPlaceRef">Matthew 6:33</p>
+        <p class="study-place-path">Scripture → Understanding → Response</p>
+        <div class="study-place-roads">
+          <button class="btn study-place-road" type="button" data-study-place="read">Read it</button>
+          <button class="btn study-place-road" type="button" data-study-place="dig">Dig a word in Read</button>
+          <button class="btn study-place-road" type="button" data-study-place="reflect">Reflect in Journal</button>
+        </div>
+      </div>
       <!-- Engagement v332: one calm Quiet Read pill
            atop Study. Radar selection, exact BSB;
            no streak, no guilt if skipped. -->
@@ -1307,40 +1322,50 @@ What happened, or what I wish for:</textarea>
            garden rest after the seeds, garden last. -->
       <p class="study-seeds-note" id="studySeedsNote">Tap a word in Read — Root, Branch, Fruit. Treasury &amp; commentary stand in Branch (Expand &amp; Reference).</p>
       <div class="study-seeds" role="group" aria-label="Study sections">
+        <h3 class="study-group-head">Begin with Scripture</h3>
         <button class="study-seed-pill" type="button" data-study-seed="trails" aria-haspopup="dialog"
           aria-expanded="false" aria-controls="seedPopup">
           <strong>Guided Trails</strong>
+          <span class="study-seed-purpose">Follow a path through passages</span>
           <span class="study-card-progress" data-study-progress="trails"></span>
-        </button>
-        <button class="study-seed-pill" type="button" data-study-seed="doctrine" aria-haspopup="dialog"
-          aria-expanded="false" aria-controls="seedPopup">
-          <strong>Follow the Doctrine</strong>
-          <span class="study-card-progress" data-study-progress="doctrine"></span>
-        </button>
-        <button class="study-seed-pill" type="button" data-study-seed="concordance" aria-haspopup="dialog"
-          aria-expanded="false" aria-controls="seedPopup">
-          <strong>Concordance</strong>
-          <span class="study-card-progress" data-study-progress="concordance"></span>
-        </button>
-        <button class="study-seed-pill" type="button" data-study-seed="ebooks" aria-haspopup="dialog"
-          aria-expanded="false" aria-controls="seedPopup">
-          <strong>Ebooks</strong>
-          <span class="study-card-progress" data-study-progress="ebooks"></span>
-        </button>
-        <button class="study-seed-pill" type="button" data-study-seed="topics-foundations" aria-haspopup="dialog"
-          aria-expanded="false" aria-controls="seedPopup">
-          <strong>Topical Index</strong>
-          <span class="study-card-progress" data-study-progress="topics-foundations"></span>
         </button>
         <button class="study-seed-pill" type="button" data-study-seed="plans" aria-haspopup="dialog"
           aria-expanded="false" aria-controls="seedPopup">
           <strong>Reading Plans</strong>
+          <span class="study-seed-purpose">Continue at your own pace · no streaks</span>
           <span class="study-card-progress" data-study-progress="plans"></span>
         </button>
+        <h3 class="study-group-head">Discover what Scripture says</h3>
+        <button class="study-seed-pill" type="button" data-study-seed="concordance" aria-haspopup="dialog"
+          aria-expanded="false" aria-controls="seedPopup">
+          <strong>Concordance</strong>
+          <span class="study-seed-purpose">Trace a word through the Bible</span>
+          <span class="study-card-progress" data-study-progress="concordance"></span>
+        </button>
+        <button class="study-seed-pill" type="button" data-study-seed="topics-foundations" aria-haspopup="dialog"
+          aria-expanded="false" aria-controls="seedPopup">
+          <strong>Topical Index</strong>
+          <span class="study-seed-purpose">Follow a subject across Scripture</span>
+          <span class="study-card-progress" data-study-progress="topics-foundations"></span>
+        </button>
+        <button class="study-seed-pill" type="button" data-study-seed="doctrine" aria-haspopup="dialog"
+          aria-expanded="false" aria-controls="seedPopup">
+          <strong>Follow the Doctrine</strong>
+          <span class="study-seed-purpose">Examine five core truths against their verses</span>
+          <span class="study-card-progress" data-study-progress="doctrine"></span>
+        </button>
+        <h3 class="study-group-head">Think it through</h3>
         <div class="study-garden-card">
           <p id="gardenPreview" class="garden-preview study-card-subtitle" role="status"></p>
           <div id="seedGarden" class="seed-garden"></div>
         </div>
+        <h3 class="study-group-head" data-study-group="library">Library</h3>
+        <button class="study-seed-pill" type="button" data-study-seed="ebooks" aria-haspopup="dialog"
+          aria-expanded="false" aria-controls="seedPopup">
+          <strong>Ebooks</strong>
+          <span class="study-seed-purpose">Stories that teach, beside Scripture</span>
+          <span class="study-card-progress" data-study-progress="ebooks"></span>
+        </button>
       </div>
       <div class="study-seed-panel hidden" id="studySeedPanel-trails"></div>
       <div class="study-seed-panel hidden" id="studySeedPanel-doctrine"></div>

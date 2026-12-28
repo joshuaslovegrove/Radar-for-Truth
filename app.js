@@ -1,3 +1,15 @@
+/* Study desk v486 (Joshua Dec 28 2026
+   3:27 + 3:30 AM, ChatGPT Study lists,
+   fix what's real): Study opens at the
+   reader's place in Scripture with roads
+   Read / dig a word / reflect and the quiet
+   pathway Scripture, Understanding,
+   Response. Seeds grouped Begin with
+   Scripture / Discover / Think it through
+   / Library, purpose line in each pill,
+   Concordance-vs-Topical distinction in
+   the map note. No new feature, no
+   dashboard, no external art. Cache v486. */
 /* Connection flow v485 (Joshua Dec 28 2026
    3:22 AM, ChatGPT connection list, fix
    what's real): Concordance entered from a
@@ -4069,7 +4081,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 485;
+const RADAR_BUILD = 486;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -12338,6 +12350,21 @@ function paintStudySeeds() {
      wait, so Treasury/commentary are findable
      without hunting; Kid wording names only
      the seeds Kid actually sees. */
+  /* Study desk v486: place card names the
+     reader's exact reference; Library head
+     rests in Kid with its seed. */
+  const placeRef = $("studyPlaceRef");
+  if (placeRef) {
+    try {
+      placeRef.textContent =
+        BOOKMETA[bookIdx].name + " " + chapter +
+        ":" + anchorVerse;
+    } catch (e) { /* place stands as painted */ }
+  }
+  const libraryHead = document.querySelector(
+    '[data-study-group="library"]');
+  if (libraryHead) libraryHead.classList.toggle(
+    "hidden", diveMode === "kid");
   const seedsNote = $("studySeedsNote");
   if (seedsNote) seedsNote.textContent =
     diveMode === "kid"
@@ -12345,7 +12372,9 @@ function paintStudySeeds() {
         "below open trails, topics & plans."
       : "Tap a word in Read \u2014 Root, Branch, " +
         "Fruit. Treasury & commentary stand " +
-        "in Branch (Expand & Reference).";
+        "in Branch (Expand & Reference). " +
+        "Concordance starts with a word; " +
+        "Topical Index starts with a subject.";
   ["concordance", "ebooks"].forEach(seedName => {
     const pill = document.querySelector(
       '[data-study-seed="' + seedName + '"]');
@@ -12391,6 +12420,18 @@ function paintStudySeeds() {
       resting || !hasPickup);
   }
 }
+/* Study desk v486: place roads — Read and
+   Dig land in Read at the saved place (word
+   taps live there); Reflect lands in Journal.
+   Delegated once, so repainting never stacks. */
+document.addEventListener("click", event => {
+  const road = event.target.closest &&
+    event.target.closest("[data-study-place]");
+  if (!road) return;
+  const where = road.dataset.studyPlace;
+  if (where === "reflect") showView("journal");
+  else showView("read");
+});
 function studyPopupChoice(title, detail, state, action, selected, opts) {
   opts = opts || {};
   const btn = document.createElement("button");
@@ -40899,7 +40940,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v485";
+const OFFLINE_CACHE = "radar-reference-completion-v486";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library

@@ -1,4 +1,4 @@
-/* v485 Connection flow (Concordance Back road to originating verse/word or ebook page; build announcement 485). */
+/* v486 Study desk (place card + grouped seeds with purpose lines; build announcement 486). */
 /* v484 Guide/Settings (beginner-first Guide, forgiving search, next-action roads, Settings group heads + Level description; build announcement 484). */
 /* v482 cognitive load (nested-popup position line, Reference guide takeaways; build announcement 482). */
 /* v480 Claude screenshot (calm Offline tile, tile layout, Sources dedupe, auditor fold; build announcement 480). */
@@ -857,7 +857,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v485";
+const CACHE = "radar-reference-completion-v486";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
@@ -903,7 +903,7 @@ self.addEventListener("activate", e => {
          claim() already fired. */
       try {
         client.postMessage({ type: "radar-build-active",
-          build: 485 });
+          build: 486 });
       } catch (e) { /* tab already gone */ }
     })).catch(() => {}));
 });

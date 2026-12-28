@@ -10789,6 +10789,27 @@ via OpenBible.info are CC BY 4.0. Full list in
     only; no maze, no new feature.
     Cache v485.
 
+225ip. Study desk v486 (Joshua Dec 28
+    2026, 3:27 + 3:30 AM, ChatGPT Study
+    lists, fix what's real, one pass).
+    Study opens at the reader's place in
+    Scripture — exact reference named,
+    roads Read it / Dig a word in Read /
+    Reflect in Journal, quiet pathway
+    Scripture, Understanding, Response.
+    Seeds grouped Begin with Scripture
+    (Guided Trails, Reading Plans),
+    Discover what Scripture says
+    (Concordance, Topical Index, Follow
+    the Doctrine), Think it through
+    (garden), Library (Ebooks, rests in
+    Kid with its seed). Purpose line in
+    each pill; map note names Concordance
+    starts with a word, Topical Index
+    starts with a subject. No new feature,
+    no dashboard, no external art.
+    Cache v486.
+
 ## Design hierarchy (for builders)
 
 Moved out of the reader Guide in v377; readers
