@@ -1,3 +1,17 @@
+/* ChatGPT review v481 (Joshua Dec 28 2026
+   2:02 AM, fix what's real; 9/10, stop
+   expanding): scholarly terms in plain words
+   where a new reader first meets them —
+   Guided Start here and Root teacher name the
+   Strong's number as a catalog label and
+   Senses vs gloss in one line each; Expand
+   labels say dictionary list / short old
+   gloss at point of use. Journal menu labels
+   carry the distinction: PIN (screen lock)
+   vs Encrypt (protects the words). First-run
+   legend rests while the first-chapter coach
+   stands, one first step. No new features.
+   Cache v481. */
 /* Claude screenshot v480 (Joshua Dec 28 2026
    1:46 AM, fix what's real): Offline tile
    reads calm with counts kept, Settings
@@ -4006,7 +4020,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 480;
+const RADAR_BUILD = 481;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -10303,6 +10317,11 @@ function firstChapterText() {
     "word for you.";
 }
 function paintFirstChapter() {
+  /* ChatGPT v481: one first step — the marks
+     legend rests while the coach stands. */
+  document.body.classList.toggle(
+    "first-chapter-active",
+    firstChapterActive() || firstChapterDoneShowing);
   if (!els.firstChapterCoach) return;
   const show = (firstChapterActive() ||
     firstChapterDoneShowing) && !walk &&
@@ -25999,7 +26018,8 @@ function applyQuietPanel(node) {
     sections.appendChild(intro);
     [["Start here — the first roads", [
        "Plain sense first — Radar's plain words, not Scripture.",
-       "Root — the original Hebrew or Greek word.",
+       "Root — the original Hebrew or Greek word. Its number (like H2617) is just a catalog label — same word, same number, in every study tool.",
+       "Senses = dictionary list of uses. Strong's gloss = short old starting point. Plain sense says it in today's words.",
        "Branch — related verses, where the word travels.",
        "Fruit — save a note to your Journal."]],
      ["Compare tiers", [
@@ -26043,7 +26063,7 @@ function applyQuietPanel(node) {
     const tutSteps = [
       ["1. Tap a word", "Any word in the chapter taps. Traced words show their root; untraced say so plainly."],
       ["2. Plain sense first", "Radar's plain words for the meaning — labeled, never Scripture."],
-      ["3. Root", "The original Hebrew or Greek word, and where it first shows up."],
+      ["3. Root", "The original Hebrew or Greek word, and where it first shows up. Its number (like H2617) is just a catalog label for that word."],
       ["4. Branch and Fruit", "Branch: related verses. Fruit: save a note to your Journal."],
       ["5. Compare tiers", "Tap a verse number, then Compare tiers — BSB beside Literal, differences marked."],
       ["6. Level up when ready", "Expand opens simple study at about half. Reference is the complete deep dive. Guided stays here whenever you want the teacher."]];
@@ -29939,6 +29959,7 @@ function appendMeaningBlock(parent, opts) {
       ["This popup answers one question: what did the original word mean?",
        "The small labels tell how sure the trace is. Uncertain means hold it loosely.",
        "The count tells how often this English form stands in the Bible.",
+       "The number (like H2617) is just a catalog label — it names the word, it is not the meaning.",
        "Senses is the dictionary list of ways the word is used. The verse picks which one fits.",
        "Strong's is a short old gloss — a starting point, not the whole meaning.",
        "For today, Plain sense is enough. The rest waits in Expand and Reference."
@@ -30011,9 +30032,11 @@ function appendMeaningBlock(parent, opts) {
       const hebrew = /^H/.test(String(opts.strongs || "H"));
       const glossLabel = document.createElement("p");
       glossLabel.className = "strongs-label muted-gloss-label";
-      glossLabel.textContent = hebrew
+      glossLabel.textContent = (hebrew
         ? "Strong's Hebrew Dictionary (1894)"
-        : "Strong's Greek Dictionary (1890)";
+        : "Strong's Greek Dictionary (1890)") +
+        (diveMode === "expand"
+          ? " — short old gloss, a starting point" : "");
       const meaning = document.createElement("p");
       meaning.className = "meaning muted-gloss";
       appendRichText(meaning, opts.meaning, opts.returnLabel, opts.returnAction);
@@ -32954,7 +32977,9 @@ function appendSenses(parent, numbers, opts) {
       }
       const hebrew = num[0] === "H";
       const label = "Senses" + (numbers.length > 1 ? " " + num : "") +
-        (hebrew ? " — BDB (1906)" : " — Abbott-Smith (1922)");
+        (hebrew ? " — BDB (1906)" : " — Abbott-Smith (1922)") +
+        (diveMode === "expand"
+          ? " — dictionary list of uses" : "");
       /* Scroll sweep v120: inline senses fold
          behind their own seed pill too — closed
          fresh, walks open to teach, count honest.
@@ -35839,8 +35864,8 @@ function paintJournalLock() {
   const nowBtn = document.getElementById("journalLockNow");
   const removeBtn = document.getElementById("journalLockRemove");
   if (setBtn) setBtn.textContent = rec
-    ? "Optional journal PIN — change"
-    : "Optional journal PIN — set";
+    ? "Optional journal PIN — change (screen lock)"
+    : "Optional journal PIN — set (screen lock)";
   if (nowBtn) nowBtn.classList.toggle("hidden", !rec);
   if (removeBtn) removeBtn.classList.toggle("hidden", !rec);
   if (locked || journalLockMode !== "unlock") {
@@ -40687,7 +40712,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v480";
+const OFFLINE_CACHE = "radar-reference-completion-v481";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library

@@ -1,3 +1,4 @@
+/* v481 ChatGPT review (plain-words terms, PIN vs encryption menu labels, first-run legend rest; build announcement 481). */
 /* v480 Claude screenshot (calm Offline tile, tile layout, Sources dedupe, auditor fold; build announcement 480). */
 /* v479 Claude remaining (Sources short version first, auditor detail folded, Guide repeats trimmed; build announcement 479). */
 /* v477 Grok remaining (plain shared passage lands clean, Study verse-tool map; build announcement 477). */
@@ -854,7 +855,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v480";
+const CACHE = "radar-reference-completion-v481";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
@@ -900,7 +901,7 @@ self.addEventListener("activate", e => {
          claim() already fired. */
       try {
         client.postMessage({ type: "radar-build-active",
-          build: 480 });
+          build: 481 });
       } catch (e) { /* tab already gone */ }
     })).catch(() => {}));
 });

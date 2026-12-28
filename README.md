@@ -10691,6 +10691,32 @@ via OpenBible.info are CC BY 4.0. Full list in
     reachable. Honesty labels,
     checksums, and auditor facts stand
     whole. Cache v480.
+225ik. ChatGPT review v481 (Joshua Dec 28
+    2026, 2:02 AM, fix what's real; 9/10,
+    stop expanding, make existing easier to
+    understand). No new features. Scholarly
+    terms in plain words where a new reader
+    first meets them: Guided Start here and
+    the Root teacher name the Strong's number
+    as just a catalog label (same word, same
+    number, every study tool; it names the
+    word, it is not the meaning) and Senses
+    vs Strong's gloss in one line each;
+    Expand labels say dictionary list of uses
+    and short old gloss, a starting point, at
+    point of use. Journal menu labels carry
+    the distinction at the moment of choice:
+    Optional journal PIN (screen lock) vs
+    Encrypt journal on this device (protects
+    the words); the Learn more fold and set
+    screens keep the full honest limits.
+    First run: the marks legend rests while
+    the first-chapter coach stands — one
+    first step, tap kingdom; legend returns
+    after. Mobile Reference checked: sticky
+    source bar, wrapped chips, 52px targets
+    already stand, no redesign. Honesty
+    labels stand whole. Cache v481.
 
 ## Design hierarchy (for builders)
 
