@@ -1,3 +1,14 @@
+/* Simple panel v499 (Joshua Dec 28 2026
+   6:48 AM, approved mockup): the panel
+   answers one question at a time — word,
+   pinned verse, Plain sense, one teacher
+   line in Guided, three big doors Root /
+   Branch / Fruit, each one short summary
+   with everything deeper inside behind
+   existing pills and popups, moved whole.
+   Level changes depth inside doors, never
+   door count. Kid, Reader Mode, and walks
+   keep their shapes. Cache v499. */
 /* Top-10 take v498 (Joshua Dec 28 2026
    6:30 AM, consolidation & QA): take as
    much as fits without breaking a rule.
@@ -4276,7 +4287,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 498;
+const RADAR_BUILD = 499;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -26547,6 +26558,220 @@ function applyQuietPanel(node) {
     } else card.prepend(tutBox, learnPill);
   }
 }
+/* Simple panel v499 (Joshua Dec 28 2026 6:48 AM,
+   approved mockup): one question at a time.
+   Standing panel is the word, its pinned verse,
+   Plain sense, one teacher line in Guided, and
+   three big doors — Root (where the word comes
+   from), Branch (where the word goes), Fruit
+   (what it asks of me). Each door carries one
+   short summary on its face; everything deeper
+   stands inside the door behind the existing
+   pills and popups, moved whole, handlers and
+   labels untouched. Level changes depth inside
+   the doors, never the number of doors. Kid
+   keeps its own shape, Reader Mode keeps Plain
+   sense only, walks keep exact steps. */
+function applySimplePanel(node) {
+  if (walk || readerModeOn() || diveMode === "kid") return;
+  const body = els.panelBody;
+  if (!body || body.querySelector(".simple-doors")) return;
+  const glance = body.querySelector(":scope > .word-glance");
+  if (!glance) return;
+  els.panel.classList.add("simple-panel");
+  const untraced = glance.classList.contains("untraced-glance");
+  const move = (host, el) => { if (el) host.appendChild(el); };
+  const seedRowAndBody = head => {
+    if (!head) return [];
+    const row = head.closest(".seed-pill-row") || head;
+    const sib = row.nextElementSibling;
+    return [row, sib && sib.classList.contains("seed-pill-body")
+      ? sib : null].filter(Boolean);
+  };
+  const drawerParts = layer => {
+    const d = sheetDrawers.find(x => x.layer === layer);
+    if (!d || !d.head) return [];
+    const row = d.head.closest(".drawer-row") || d.head;
+    const drawerBody = document.getElementById("drawer-" + layer);
+    return [row, drawerBody].filter(Boolean);
+  };
+  const makeDoor = (key, name, sub, summary) => {
+    const section = document.createElement("section");
+    section.className = "simple-door simple-door-" + key;
+    const head = document.createElement("button");
+    head.type = "button";
+    head.className = "simple-door-head";
+    head.setAttribute("aria-expanded", "false");
+    head.setAttribute("aria-controls", "simple-door-" + key);
+    head.setAttribute("aria-label", name + " — " + sub +
+      ". " + summary + " Tap to open.");
+    const nameEl = document.createElement("span");
+    nameEl.className = "simple-door-name";
+    nameEl.textContent = name;
+    const subEl = document.createElement("span");
+    subEl.className = "simple-door-sub";
+    subEl.textContent = sub;
+    const sumEl = document.createElement("span");
+    sumEl.className = "simple-door-summary";
+    sumEl.textContent = summary;
+    const chev = document.createElement("span");
+    chev.className = "simple-door-chev";
+    chev.setAttribute("aria-hidden", "true");
+    chev.textContent = "\u25b8";
+    head.append(nameEl, subEl, sumEl, chev);
+    const doorBody = document.createElement("div");
+    doorBody.className = "simple-door-body hidden";
+    doorBody.id = "simple-door-" + key;
+    head.addEventListener("click", () => {
+      const open = doorBody.classList.toggle("hidden") === false;
+      head.setAttribute("aria-expanded", String(open));
+      chev.textContent = open ? "\u25be" : "\u25b8";
+      head.setAttribute("aria-label", name + " — " + sub +
+        ". " + summary + (open ? " Tap to close." : " Tap to open."));
+      if (open && studyStack.length) {
+        touchSeed(studyStack[studyStack.length - 1],
+          "explore:" + key);
+        paintStageDots();
+        if (key === "root") firstChapterAdvance(2);
+      }
+    });
+    section.append(head, doorBody);
+    return { section, head, body: doorBody };
+  };
+  const root = makeDoor("root", "Root",
+    "Where the word comes from",
+    untraced
+      ? "Not traced yet — no meaning is guessed. Why, and how to dig anyway, wait inside."
+      : "The original Hebrew or Greek word, its number, and the word books wait inside.");
+  const branch = makeDoor("branch", "Branch",
+    "Where the word goes",
+    "Related verses, cross-references, and commentary wait inside.");
+  const fruit = makeDoor("fruit", "Fruit",
+    "What it asks of me",
+    "One good question and a note for your Journal wait inside.");
+  /* Glance keeps word, original line, Plain sense.
+     Everything else in the glance (Listen, First
+     mention, hinge, why, who/where, everyday,
+     untraced dig roads) rests inside Root. */
+  [...glance.children].forEach(child => {
+    const keep = child.tagName === "H2" ||
+      child.classList.contains("dive-meta") ||
+      child.classList.contains("hebrew") ||
+      child.classList.contains("plain-label-row") ||
+      child.classList.contains("plain-sense") ||
+      (untraced && (child.classList.contains("untraced-badge-row") ||
+        child.classList.contains("meaning")));
+    if (!keep) move(root.body, child);
+  });
+  /* Reference badges, count, and count basis. */
+  [...body.querySelectorAll(
+    ":scope > .badges, :scope > .count-line, " +
+    ":scope > .count-basis-pill")].forEach(el =>
+      move(root.body, el));
+  /* Original order ribbon pill (Expand/Reference). */
+  seedRowAndBody(body.querySelector(".seed-pill-morph-ribbon"))
+    .forEach(el => move(root.body, el));
+  /* Root drawer whole; teacher card to the teacher fold. */
+  drawerParts("meaning").forEach(el => move(root.body, el));
+  /* Untraced count pill / word-index note standing loose. */
+  [...body.children].forEach(child => {
+    if (child !== glance &&
+        (child.classList.contains("count-basis-pill") ||
+         child.classList.contains("dive-facts"))) {
+      move(root.body, child);
+    }
+  });
+  /* Branch drawer or its locked seed, Concordance
+     trail, and the compare-words card. */
+  drawerParts("threads").forEach(el => move(branch.body, el));
+  move(branch.body, body.querySelector(".locked-seed-branch"));
+  move(branch.body, body.querySelector(".concordance-trail-btn"));
+  move(branch.body, body.querySelector(".compare-card"));
+  /* Fruit seed pill or its locked seed. */
+  seedRowAndBody(body.querySelector(".seed-pill-fruit"))
+    .forEach(el => move(fruit.body, el));
+  move(fruit.body, body.querySelector(".locked-seed-fruit"));
+  /* Teacher fold (Guided): one line stands, the
+     tutorial, learn-the-tools map, and teacher
+     card rest behind one fold button. */
+  let teacherLine = null;
+  if (diveMode === "light") {
+    teacherLine = document.createElement("div");
+    teacherLine.className = "simple-teacher";
+    const line = document.createElement("p");
+    line.className = "simple-teacher-line";
+    line.textContent = "Teacher: start with Root. " +
+      "The rest waits. Radar guidance, not " +
+      "Scripture and not a source.";
+    const foldBtn = document.createElement("button");
+    foldBtn.type = "button";
+    foldBtn.className = "btn simple-teacher-btn";
+    foldBtn.textContent = "Learn the tools \u25b8";
+    foldBtn.setAttribute("aria-expanded", "false");
+    foldBtn.setAttribute("aria-controls", "simpleTeacherFold");
+    const fold = document.createElement("div");
+    fold.className = "simple-teacher-fold hidden";
+    fold.id = "simpleTeacherFold";
+    move(fold, body.querySelector(".guided-tutorial"));
+    move(fold, body.querySelector(".teacher-pill"));
+    move(fold, body.querySelector(".teacher-card"));
+    foldBtn.addEventListener("click", () => {
+      const open = fold.classList.toggle("hidden") === false;
+      foldBtn.setAttribute("aria-expanded", String(open));
+      foldBtn.textContent = open
+        ? "Learn the tools \u25be" : "Learn the tools \u25b8";
+    });
+    teacherLine.append(line, foldBtn, fold);
+  }
+  /* Everything else standing secondary — word
+     path, seed line, met-before, classroom
+     banner/offer/whisper — rests in one More
+     fold below the doors, reachable whole. */
+  const moreBits = [".jump-bar", ".seed-line", ".met-before",
+    ".classroom-banner", ".classroom-hide-row",
+    ".classroom-heavy-offer", ".dive-whisper"]
+    .map(sel => body.querySelector(":scope > " + sel))
+    .filter(Boolean);
+  let moreFold = null;
+  if (moreBits.length) {
+    moreFold = document.createElement("div");
+    moreFold.className = "simple-more";
+    const moreBtn = document.createElement("button");
+    moreBtn.type = "button";
+    moreBtn.className = "btn simple-more-btn";
+    moreBtn.textContent = "More about this dive \u25b8";
+    moreBtn.setAttribute("aria-expanded", "false");
+    moreBtn.setAttribute("aria-controls", "simpleMoreFold");
+    const fold = document.createElement("div");
+    fold.className = "simple-more-fold hidden";
+    fold.id = "simpleMoreFold";
+    moreBits.forEach(el => move(fold, el));
+    moreBtn.addEventListener("click", () => {
+      const open = fold.classList.toggle("hidden") === false;
+      moreBtn.setAttribute("aria-expanded", String(open));
+      moreBtn.textContent = open
+        ? "More about this dive \u25be"
+        : "More about this dive \u25b8";
+    });
+    moreFold.append(moreBtn, fold);
+  }
+  const doors = document.createElement("div");
+  doors.className = "simple-doors";
+  doors.setAttribute("role", "group");
+  doors.setAttribute("aria-label",
+    "Three doors: Root, Branch, Fruit");
+  doors.append(root.section, branch.section, fruit.section);
+  glance.after(doors);
+  if (teacherLine) glance.after(teacherLine);
+  if (moreFold) doors.after(moreFold);
+  /* Empty shells left behind rest. */
+  [...body.querySelectorAll(":scope > .panel-bridges, " +
+      ":scope > div")].forEach(el => {
+    if (!el.children.length && !el.textContent.trim()) {
+      el.classList.add("hidden");
+    }
+  });
+}
 function renderPanel() {
   const node = studyStack[studyStack.length - 1];
   if (!node) return;
@@ -27156,6 +27381,7 @@ function renderPanel() {
   paintWalkCoach();
   paintPanelControls(); /* v85 stepping + mode pill state */
   applyQuietPanel(node); /* v353 quiet Guided default */
+  applySimplePanel(node); /* v499 simple panel */
   els.panelBody.scrollTop = 0; /* sheet scrolls inside itself (v32) */
   if (familyTrailFocus && familyTrailOpen &&
       familyNameInput) {
@@ -41184,7 +41410,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v498";
+const OFFLINE_CACHE = "radar-reference-completion-v499";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library

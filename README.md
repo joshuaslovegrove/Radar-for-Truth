@@ -11103,6 +11103,30 @@ via OpenBible.info are CC BY 4.0. Full list in
     onboarding wizard. Five-person test
     unverified. Cache v498.
 
+225xi. Simple panel v499
+    (Joshua Dec 28 2026, 6:48 AM,
+    approved mockup): the word panel
+    answers one question at a time.
+    Standing: the word, its pinned
+    verse, Plain sense labeled Radar's
+    plain words, one teacher line in
+    Guided, and three big doors — Root
+    (where the word comes from), Branch
+    (where the word goes), Fruit (what
+    it asks of me) — each one short
+    summary, everything deeper inside
+    behind existing pills and popups,
+    moved whole. Teacher tutorial and
+    map rest behind Learn the tools;
+    word path and secondary notes rest
+    behind More about this dive. Level
+    changes depth inside doors, never
+    door count. Kid, Reader Mode, and
+    walks keep their shapes. Standing
+    visible buttons: Guided 23 to 7,
+    Expand 22 to 6, Reference 24 to 7
+    (harness-counted). Cache v499.
+
 ## Quality standard — five questions
 
 Every screen, feature, and update must

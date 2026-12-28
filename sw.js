@@ -1,4 +1,4 @@
-/* v498 Top-10 take (plain-first terms, verse More fold, Settings heads; build announcement 498). */
+/* v499 Simple panel (three doors Root/Branch/Fruit, one teacher line; build announcement 499). */
 /* v497 Scripture-first chain (focus reading rests chrome on Read; build announcement 497). */
 /* v496 deep-link tests + final URL audit (control-character book params named unreadable; build announcement 496). */
 /* v495 URL/navigation chain (Expand mode URL fixed, param names case-insensitive; build announcement 495). */
@@ -867,7 +867,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v498";
+const CACHE = "radar-reference-completion-v499";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
@@ -913,7 +913,7 @@ self.addEventListener("activate", e => {
          claim() already fired. */
       try {
         client.postMessage({ type: "radar-build-active",
-          build: 498 });
+          build: 499 });
       } catch (e) { /* tab already gone */ }
     })).catch(() => {}));
 });
