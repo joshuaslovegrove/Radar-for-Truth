@@ -242,7 +242,12 @@ Verified text first; honest labels where tracing is not done.
 ## Scope
 
 This is the solo edition. Family lane, Kids Trail, and the
-Library live in the household version.
+Library live in the household version. Reading texts are
+English renderings (BSB, Berean tiers, Majority) of the
+Hebrew and Greek — a deliberate boundary, not an unfinished
+promise; other languages are out of scope. The journal is
+yours to write, search, and export — no history, no streaks,
+no sync.
 
 ## Build order
 
@@ -3563,6 +3568,34 @@ file's SHA-256 and file date, so a future BSB
 revision showing mismatches is distinguishable
 from this bundle drifting. This diff is what
 proves correctness against the source.
+
+## Backup file format (published)
+
+A plain backup is one JSON file: an envelope naming the app
+and export date, with `data` holding the `radar.*` keys
+(place, journal, plans, settings — settings ride along, not
+journal only). Anyone can read it; store it privately.
+
+An encrypted backup is the same envelope encrypted, format
+version 1, so it stays openable even if Radar disappears:
+
+- File: JSON `{kind:"radar-for-truth-backup-encrypted",
+  version:1, exportedAt, kdf:{...}, cipher:{...}}`
+- Key: PBKDF2-HMAC-SHA256, password as UTF-8, 16-byte random
+  salt (base64 in `kdf.salt`), `kdf.iterations` rounds
+  (310,000 as shipped), 32-byte key
+- Cipher: AES-256-GCM, 12-byte random IV (base64 in
+  `cipher.iv`); `cipher.data` is base64 ciphertext with the
+  16-byte GCM authentication tag appended (WebCrypto layout)
+- Plaintext: UTF-8 JSON of the plain backup envelope
+
+Standalone decryptor, no dependencies (Node 18+):
+`RADAR_BACKUP_PASSWORD=... node scripts/decrypt-backup.mjs
+backup.json out.json`. Standard tools that speak PBKDF2 and
+AES-GCM can do the same from the parameters above. Without
+the password the file cannot be opened, not even by Radar —
+test it now and then (Settings → Backup → Test a backup) so
+the password stays yours; Radar will not nag you to rehearse.
 
 ## Text
 
@@ -10450,6 +10483,31 @@ via OpenBible.info are CC BY 4.0. Full list in
     Sources carries a manual check-for-newer
     road; Radar never checks on its own.
     Cache v468.
+225hy. Meta decay friction v469 (Joshua
+    Dec 27 2026, 9:26 PM). Published backup
+    format: README names the plain and
+    encrypted (PBKDF2-HMAC-SHA256 into
+    AES-256-GCM, tag appended) file formats,
+    with a standalone no-dependency decryptor
+    (scripts/decrypt-backup.mjs, round-trip
+    verified) so a journal stays recoverable
+    without Radar; rehearsal tradeoff named,
+    no nagging. Prose reading moved out of
+    Advanced into the core reading settings
+    and onto the first-run legend. Offline
+    library self-check verifies kept files
+    against the manifest on ask and names
+    missing counts; re-download fetches only
+    what failed. Coverage denominator
+    construction named in Sources (compound
+    parts count, small connectors out, names
+    in). BSB errata road and English scope
+    named in Sources; APK signing certificate
+    fingerprint published there. PIN creation
+    names the household delay. Restore confirm
+    names settings riding along. Journal shape
+    stated: write, search, export — no
+    history, streaks, or sync. Cache v469.
 
 ## Design hierarchy (for builders)
 

@@ -137,6 +137,11 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         </div>
       </div>
       <p class="aa-note settings-session-note hidden" id="diveModeNote" role="status"></p>
+      <!-- Meta decay v469: prose reading is a reading setting, not Advanced. -->
+      <div class="settings-switch-row">
+        <span class="settings-switch-label" id="proseModeToggleLabel">Prose reading — screen readers</span>
+        <button id="proseModeToggle" class="settings-switch" type="button" role="switch" aria-checked="false" aria-labelledby="proseModeToggleLabel" ><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span><span class="switch-word">Off</span></button>
+      </div>
       </div>
       <button id="settingsAdvancedBtn" class="settings-seed-pill settings-advanced-btn" type="button" aria-expanded="false" aria-controls="settingsAdvancedBody"><strong>Advanced</strong><span>Easy reading · classroom · marks · Reader Mode</span></button>
       <div id="settingsAdvancedBody" class="settings-advanced-body hidden">
@@ -170,10 +175,6 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         <button id="readersViewToggle" class="settings-switch" type="button" role="switch" aria-checked="false" aria-labelledby="readersViewToggleLabel" ><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span><span class="switch-word">Off</span></button>
       </div>
       <div class="settings-switch-row">
-        <span class="settings-switch-label" id="proseModeToggleLabel">Prose reading — screen readers</span>
-        <button id="proseModeToggle" class="settings-switch" type="button" role="switch" aria-checked="false" aria-labelledby="proseModeToggleLabel" ><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span><span class="switch-word">Off</span></button>
-      </div>
-      <div class="settings-switch-row">
         <span class="settings-switch-label" id="questionSwitchLabel">? lesson marks</span>
         <button id="questionSwitch" class="settings-switch" type="button" role="switch" aria-checked="true" aria-labelledby="questionSwitchLabel" ><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span><span class="switch-word">On</span></button>
       </div>
@@ -192,7 +193,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         <button id="settingsListenSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Listen</strong><span id="settingsListenStatus">Normal speed</span></button>
         <button id="settingsBackupSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Backup</strong><span id="settingsBackupStatus">Never backed up</span></button>
         <button id="settingsOfflineSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Offline</strong><span id="settingsOfflineStatus">Offline: checking…</span></button>
-        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v468 · licenses</span></button>
+        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v469 · licenses</span></button>
         <button id="howtoBtn" class="settings-seed-pill settings-guide-seed" type="button"
           data-guide-context="settings" aria-haspopup="dialog"
           aria-expanded="false" aria-controls="seedPopup"
@@ -245,7 +246,13 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
             the journal on screen; it is a screen lock, not
             encryption, so anyone with this device's browser
             storage could still reach the words. Anyone who opens Radar on this device, in this
-            same browser, can read the journal.</p>
+            same browser, can read the journal. The encrypted
+            backup format is published in the project README
+            (standard PBKDF2 + AES-GCM, with a standalone
+            decryptor), so the file stays openable even if
+            Radar itself disappears. Radar will not nag you
+            to rehearse your backup password — use Test a
+            backup now and then so the password stays yours.</p>
         </details>
         <div class="backup-actions">
           <div class="backup-row">
@@ -311,6 +318,8 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
             these kept files, and the backup is the only copy a
             browser cannot clear.</p>
         </details>
+        <button id="offlineCheckBtn" class="btn secondary-action" type="button">Check offline library</button>
+        <p id="offlineCheckStatus" class="note" role="status"></p>
         <p id="downloadAllStatus" class="note" role="status"></p>
         <!-- Quiet reliability v86 (Joshua, Dec 24 2026,
              2:07 PM): one quiet cache status line, true
@@ -373,8 +382,8 @@ What happened, or what I wish for:</textarea>
       </div>
       <div id="settingsSourcesBody" class="settings-popup-body hidden">
         <p class="study-popup-intro">Where every word and source comes from.</p>
-        <p class="aa-version">Radar for Truth — v468</p>
-        <p class="note">You are running v468. <a href="https://github.com/joshuaslovegrove/Radar-for-Truth/releases/latest" target="_blank" rel="noopener">Check for a newer Android app</a> — only when you tap; Radar never checks on its own and sends nothing.</p>
+        <p class="aa-version">Radar for Truth — v469</p>
+        <p class="note">You are running v469. <a href="https://github.com/joshuaslovegrove/Radar-for-Truth/releases/latest" target="_blank" rel="noopener">Check for a newer Android app</a> — only when you tap; Radar never checks on its own and sends nothing.</p>
         <div class="study-popup-choices">
           <button id="bsbCountsChoice" class="study-popup-choice"
             type="button" aria-haspopup="dialog"
@@ -513,7 +522,22 @@ What happened, or what I wish for:</textarea>
             <strong>Completeness:</strong> 66 books, 1,189
             chapters, 31,102 verses counted from the bundle
             itself; the per-book count stands behind the
-            choice pill at the top of Sources.</li>
+            choice pill at the top of Sources.
+            <strong>Errata road:</strong> if a word here ever
+            differs from your BSB copy, report it from that
+            verse (verse pill → Copy / Share, or Settings →
+            Make a request — the verse rides along); any
+            correction will be named in the README changelog
+            by version, never silently swapped.
+            <strong>Scope:</strong> reading texts are English
+            renderings (BSB, Berean tiers, Majority) of the
+            Hebrew and Greek — a deliberate boundary, not an
+            unfinished promise; other languages are out of
+            scope. <strong>Android app signing certificate</strong>
+            SHA-256 fingerprint:
+            <code>00:e8:9f:5a:a8:87:c1:d6:41:21:39:f0:2b:e0:b3:39:1b:57:cf:62:ed:39:62:ee:14:08:49:7e:08:40:ff:56</code>
+            — a careful reader can check an installed APK
+            against it.</li>
           <li><strong>Berean tiers — Literal &amp; Annotated
             (Compare tiers):</strong> Berean Literal Bible
             (BLB, Tier 2) and Berean Annotated Bible (BAB,
@@ -595,7 +619,16 @@ What happened, or what I wish for:</textarea>
             tagged in the Reference ribbon under BSB
             numbering, while Strong's verse lists fold
             it into 13:13, so no list names 13:14
-            separately.</li>
+            separately. <strong>Coverage denominator:</strong>
+            traced rates (Old Testament 79.8%, 194,508 of
+            243,710; New Testament 81.0%, 58,608 of 72,352)
+            count content-word occurrences in the running
+            text, occurrence by occurrence; parts of
+            compound words count, small connector words
+            (the, and, of, in, to, a…) are left out of both
+            sides, and names and places stay in — so rare
+            words and names cluster in the untraced rest.
+            A distinct-vocabulary rate is not claimed.</li>
           <li><strong>Original order &amp; morphology
             (Reference mode):</strong> STEPBible TAHOT /
             TAGNT word tagging (Tyndale House /
@@ -946,7 +979,7 @@ What happened, or what I wish for:</textarea>
       <article id="contextCard" class="card context hidden" aria-label="Chapter overview"></article>
     </div>
 
-    <p class="legend" id="marksLegend"><span id="marksLegendText">Tap any word — traced words show their root, untraced say so plainly.</span><button id="marksLegendDismiss" class="legend-dismiss" type="button" aria-label="Dismiss — do not show this line again on this device">✕</button></p>
+    <p class="legend" id="marksLegend"><span id="marksLegendText">Tap any word — traced words show their root, untraced say so plainly.</span><button id="legendProseBtn" class="legend-prose" type="button" aria-pressed="false">Prose reading</button><button id="marksLegendDismiss" class="legend-dismiss" type="button" aria-label="Dismiss — do not show this line again on this device">✕</button></p>
 
     <div class="chapter-heading-row">
       <h2 id="chapterHeading" class="chapter-heading">Matthew 6</h2>

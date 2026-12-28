@@ -3951,7 +3951,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 468;
+const RADAR_BUILD = 469;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -9874,7 +9874,7 @@ let readersView = store.get("readersView", false) === true; /* v38: off on first
    Plain sense alone. Remembered under
    radar.readerMode; depth mode untouched. */
 let readerMode = store.get("readerMode", false) === true;
-/* Prose reading v468 (Meta second-order, Joshua Dec 27 2026 9:19 PM): screen-reader traversal — words render as plain prose, not thirty button stops a verse. Word mode returns by switching off. */
+/* Prose reading v469 (Meta second-order, Joshua Dec 27 2026 9:19 PM): screen-reader traversal — words render as plain prose, not thirty button stops a verse. Word mode returns by switching off. */
 let proseMode = store.get("proseMode", false) === true;
 function readerModeOn() { return readerMode && !walk; }
 /* Reading tier choice v437: which tier reads the
@@ -10638,12 +10638,35 @@ function applyProseMode() {
   if (els.proseModeToggle) {
     paintSwitch(els.proseModeToggle, proseMode);
   }
+  /* Meta decay v469: prose choice on the first-run
+     legend too — not buried in Advanced. */
+  const legendProse =
+    document.getElementById("legendProseBtn");
+  if (legendProse) {
+    legendProse.textContent = proseMode
+      ? "Prose reading \u2713" : "Prose reading";
+    legendProse.setAttribute("aria-pressed",
+      proseMode ? "true" : "false");
+    legendProse.setAttribute("aria-label",
+      proseMode
+        ? "Prose reading on — plain text for screen " +
+          "readers. Tap for word-by-word reading"
+        : "Prose reading — plain text for screen " +
+          "readers, no button stop per word");
+  }
   store.set("proseMode", proseMode);
   if (typeof renderChapter === "function" &&
       chapterDataReady) renderChapter();
 }
 if (els.proseModeToggle) {
   els.proseModeToggle.addEventListener("click", () => {
+    proseMode = !proseMode; applyProseMode();
+  });
+}
+const legendProseBtnEl =
+  document.getElementById("legendProseBtn");
+if (legendProseBtnEl) {
+  legendProseBtnEl.addEventListener("click", () => {
     proseMode = !proseMode; applyProseMode();
   });
 }
@@ -35794,7 +35817,9 @@ function paintJournalLock() {
       title.textContent = "Set a journal PIN";
       note.textContent = "Choose 4 to 8 numbers. " +
         "There is no reset road for a forgotten PIN; " +
-        "your exported backup is the way back. " + honesty;
+        "your exported backup is the way back. Wrong " +
+        "tries wait longer each time — someone else " +
+        "failing your PIN delays you too. " + honesty;
       go.textContent = "Set PIN";
       confirmRow.classList.remove("hidden");
       cancel.classList.remove("hidden");
@@ -35873,7 +35898,7 @@ async function journalLockSubmit() {
   const sayLock = t => { if (status) status.textContent = t; };
   const rec = journalLockRecord();
   const validPin = p => /^[0-9]{4,8}$/.test(p);
-  /* PIN attempt delay v468: a short PIN with
+  /* PIN attempt delay v469: a short PIN with
      unlimited tries is a speed bump. Wrong tries
      wait longer each time, on this device only. */
   if (rec && journalLockMode !== "set" &&
@@ -36165,7 +36190,9 @@ function renderJournal() {
       "account and no reset road. Export a backup " +
       "copy now and keep it somewhere private, so " +
       "a cleared browser or lost phone cannot take " +
-      "your words.";
+      "your words. The journal is yours to write, " +
+      "search, and export \u2014 Radar adds no history, " +
+      "no streaks, and no sync.";
     const bb = document.createElement("button");
     bb.type = "button"; bb.className = "btn";
     bb.textContent = "Export a backup copy";
@@ -40268,7 +40295,7 @@ function setupBackup() {
     }, "Merged — both kept");
   });
   let pendingEncrypted = null;
-  /* Restore rehearsal v468 (Meta ranked): test a
+  /* Restore rehearsal v469 (Meta ranked): test a
      backup opens and report what it holds, without
      touching the live journal. */
   let backupTestMode = false;
@@ -40365,7 +40392,9 @@ function setupBackup() {
         : "Restoring replaces everything on this " +
           "device with the backup. ") +
       "What is here now: " +
-      countsInWords(backupCounts(hereNow)) + "." +
+      countsInWords(backupCounts(hereNow)) + ". " +
+      "A backup carries settings too, not journal " +
+      "only — reading choices ride along." +
       (oldCheckins
         ? " This is an older backup: its " + oldCheckins +
           (oldCheckins === 1 ? " check-in" : " check-ins") +
@@ -40489,7 +40518,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v468";
+const OFFLINE_CACHE = "radar-reference-completion-v469";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
@@ -40968,6 +40997,54 @@ function setupDownloadAll() {
         persistNote(persistGranted));
     }
   });
+  /* Meta decay v469: offline library self-check —
+     verify kept files against the manifest on ask,
+     plain pass/damaged, re-download only what failed
+     (the download workers already skip kept files). */
+  const checkBtn = $("offlineCheckBtn");
+  const checkStatus = $("offlineCheckStatus");
+  if (checkBtn && checkStatus) {
+    checkBtn.addEventListener("click", async () => {
+      if (inApk) {
+        checkStatus.textContent = "Built into this app " +
+          "\u2713 \u2014 no kept files to check.";
+        return;
+      }
+      if (!("caches" in window)) {
+        checkStatus.textContent = "Offline keeping is " +
+          "not available in this browser copy.";
+        return;
+      }
+      checkBtn.disabled = true;
+      checkStatus.textContent = "Checking kept files\u2026";
+      try {
+        const cache = await caches.open(OFFLINE_CACHE);
+        const missing = [];
+        for (const f of files) {
+          const hit = await cache.match(f,
+            { ignoreSearch: true });
+          if (!hit) missing.push(f);
+        }
+        const coreMissing = offlineCoreFileList()
+          .filter(f => missing.includes(f));
+        checkStatus.textContent = !missing.length
+          ? "Check passed \u2713 \u2014 all " + total +
+            " files kept and present."
+          : "Check found " + missing.length + " of " +
+            total + " files missing" +
+            (coreMissing.length
+              ? " (" + coreMissing.length +
+                " in Core Bible & Guided)" : "") +
+            " \u2014 tap a download above; only the " +
+            "missing files fetch again.";
+      } catch (e) {
+        checkStatus.textContent = "The check could not " +
+          "read the kept files \u2014 re-download " +
+          "before travel to be sure.";
+      }
+      checkBtn.disabled = false;
+    });
+  }
   paint();
   if (navigator.serviceWorker) {
     navigator.serviceWorker.addEventListener(
