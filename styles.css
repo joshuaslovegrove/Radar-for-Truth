@@ -7980,6 +7980,11 @@ button.connection-edge{cursor:pointer;min-height:48px}
 }
 @media print{.connection-graph{display:none}}
 
+/* Update callout + webview escape v523 */
+.apk-update-callout{border:2px solid currentColor;border-radius:12px;padding:12px 14px;font-weight:700;margin:12px 0}
+.inapp-ios-arrow{font-size:28px;font-weight:800;line-height:1}
+.recovery-confirm{display:flex;gap:10px;align-items:flex-start}
+.recovery-confirm input{width:24px;height:24px;flex:0 0 auto}
 /* Source & Audit badge v522 */
 .source-audit{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}
 .source-audit-badge,.source-audit-details{font-size:.88em}

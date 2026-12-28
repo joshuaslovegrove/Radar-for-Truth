@@ -2,7 +2,8 @@
 /* Standalone Radar for Truth encrypted-backup decryptor.
    Published format v1 (see README "Backup file format"):
    JSON envelope {kind:"radar-for-truth-backup-encrypted",
-   version:1, exportedAt, kdf:{name:"PBKDF2",hash:"SHA-256",
+   version:1, exportedAt, journalEntries, passwordHint? (plain,
+   visible to anyone with the file), kdf:{name:"PBKDF2",hash:"SHA-256",
    iterations,salt(base64,16 bytes)}, cipher:{name:"AES-GCM",
    iv(base64,12 bytes), data(base64)}}. Key = PBKDF2-HMAC-SHA256
    (password UTF-8, salt, iterations) -> 32-byte AES-256 key.
@@ -31,6 +32,9 @@ if (env.kind !== "radar-for-truth-backup-encrypted" ||
   console.error("Not a Radar encrypted backup (format v1).");
   process.exit(1);
 }
+if (typeof env.passwordHint === "string" && env.passwordHint)
+  console.error("Password hint (plain in the file): " +
+    env.passwordHint);
 const iterations = Number(env.kdf.iterations);
 if (!(iterations >= 100000 && iterations <= 2000000)) {
   console.error("Refusing implausible iteration count.");

@@ -1,3 +1,17 @@
+/* Update/device/recovery v523 (Joshua Dec 28 2026
+   4:13-4:17 PM): tap-only version.json Android
+   check, bold update-don't-uninstall callout;
+   webview Open in Chrome intent + iOS arrow,
+   copy fallback stands; merge dedupes journal
+   by identity, Send to another device rides
+   Share/Export + Merge (WebRTC/STUN and QR
+   delta not built — third-party network and
+   capacity/dependency limits named in README);
+   recovery-sheet confirm + optional plain hint
+   in encrypted header; non-66-book search card;
+   Egermeier damaged titles listed in README,
+   Hurlbut/Foster verified candidates not yet
+   added. Cache v523. */
 /* Caveat/storage v522 (Joshua Dec 28 2026
    4:11-4:12 PM): one-line Source & Audit
    badge at point of use linking Auditor &
@@ -1055,6 +1069,46 @@
 /* Guided context/spectrum/culture/application v323 (Joshua Dec 26, 2026 1:36 PM spec): Guided only — What's happening here context line under pinned verse from chapter/book overview labeled Radar overview not Scripture; sense spectrum in Root Senses from STEPBible lemma glosses (named as STEPBible's, never claimed as BSB rendering) with tappable exact-BSB verse peeks; World behind the text culture card opening lines Easton/Smith/ISBE-held/Josephus/Philo labeled source/year with Reference road; Fruit application chips + Pin to today's Check-in (local, backup-carried, no streaks). Cache v323. */
 /* Real-life topics v322 (Joshua Dec 26, 2026): Branch popup topic pill, 12 topics, honest mapping hinge/hand/verse bases named. Cache v322. */
 /* Everyday life v321 (Joshua Dec 26, 2026 1:29 PM proposal): Guided only, one hand-written labeled editorial sentence beneath Plain sense, before Root/Strong's/Gesenius; 200 roots = every starter/expanded keyword root + all 20 hinge concepts both testaments; traced-only words and names carry none, never generated. Cache v321. */
+/* Android update check v523: tap-only fetch of
+   the tiny static version.json on GitHub Pages.
+   Zero background network; nothing about the
+   reader is sent. */
+(function setupAndroidUpdateCheck() {
+  document.querySelectorAll(".check-android-update")
+    .forEach(btn => btn.addEventListener("click",
+    async () => {
+      const status = btn.parentElement &&
+        btn.parentElement.querySelector(
+          ".check-android-status") ||
+        document.querySelector(".check-android-status");
+      const sayAll = msg => document
+        .querySelectorAll(".check-android-status")
+        .forEach(el => { el.textContent = msg; });
+      sayAll("Checking\u2026");
+      try {
+        const res = await fetch("version.json",
+          { cache: "no-store" });
+        if (!res.ok) throw new Error("bad");
+        const v = await res.json();
+        const ver = String(v.androidVersion || "");
+        const web = Number(v.androidWebVersion) || 0;
+        if (!ver) throw new Error("bad");
+        sayAll("Latest Android app: " + ver +
+          (web ? " (carries web v" + web + ")" : "") +
+          ". If yours is older, download it above and " +
+          "install over the top — update, don't " +
+          "uninstall, so your journal and place stay. " +
+          "If yours already says " + ver +
+          ", you are current.");
+      } catch (e) {
+        sayAll("Could not check just now — no " +
+          "connection, or the version file did not " +
+          "answer. The download above always carries " +
+          "the latest app; install over the top, " +
+          "never uninstall first.");
+      }
+    }));
+})();
 /* Install ease v317 (Joshua Dec 26, 2026 ~11:44 AM: not all people know how to navigate Chrome and Safari): Install pill Read/Settings/Guide/first-visit note; detects prompt/device/in-app browser; one-tap native install or plain numbered steps popup; Not now dismisses for good, popup close rests seven days; installed/Trail-focus never see it. Cache v317. */
 /* Guide bar off v316 (Joshua Dec 26, 2026 ~3:08 AM: Guide bar can go off): tab Guide dock pills removed from Study/Search/Journal; top Guide opens full Guide direct; Settings Guide seed popup stands. Cache v317. */
 /* Journal process v315 (Joshua screenshot Dec 26, 2026 ~3:07 AM: cluttered, Save hidden): Journal reorganized as natural steps — 1 Choose (Note/Check-in separate pills), 2 Write (prompt, starters, note box), 3 Add (@verse, + Current Verse, Speak one pill row), 4 Save (sticky dock in keyboard range, always visible). Guide bar off v316, never covering Save. Past entries below. Cache v315. */
@@ -4538,7 +4592,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 522;
+const RADAR_BUILD = 523;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -37500,6 +37554,42 @@ function runSearch() {
       : "Word, phrase, reference, or Strong's number. First word search loads about 4 MB, then stays on this device.";
     return;
   }
+  /* Non-66 search card v523: deuterocanonical
+     books and Psalm numbering get a neutral
+     explanation, not a bare no-results. */
+  const nonCanon = /^(tobit|judith|wisdom( of solomon)?|sirach|ecclesiasticus|baruch|1\s*maccabees|2\s*maccabees|maccabees|1\s*esdras|2\s*esdras|esdras|prayer of manasseh|psalm\s*151|susanna|bel and the dragon|additions to (esther|daniel))\b/i
+    .exec(query.trim());
+  const psalmNumbering = /\b(lxx|septuagint|vulgate)\b/i
+    .test(query) && /psalm/i.test(query);
+  if (nonCanon || psalmNumbering) {
+    els.searchStatus.textContent = psalmNumbering
+      ? "Psalm numbering differs between traditions."
+      : "That book stands outside Radar's canon.";
+    const div = document.createElement("div");
+    div.className = "search-result search-noncanon";
+    const note = document.createElement("p");
+    note.className = "note";
+    note.textContent = psalmNumbering
+      ? "Radar reads the Psalms in the numbering " +
+        "of the Berean Standard Bible (the Hebrew/" +
+        "English numbering, Psalms 1\u2013150). The " +
+        "Septuagint and Vulgate number many psalms " +
+        "one lower after Psalm 9, so a psalm cited " +
+        "from those traditions may stand one number " +
+        "higher here. Search the psalm number you " +
+        "mean, or a word from it."
+      : "\u201c" + query.trim() + "\u201d is part of " +
+        "the deuterocanonical books read in Catholic " +
+        "and Orthodox traditions. Radar follows the " +
+        "66-book Protestant canon of the Berean " +
+        "Standard Bible, so that book is not in " +
+        "Radar \u2014 nothing is hidden, it was never " +
+        "added. Words and people from it can still " +
+        "be searched where the 66 books name them.";
+    div.appendChild(note);
+    els.searchResults.appendChild(div);
+    return;
+  }
   const strongsMatch = /^\s*(?:strong'?s\s*)?([hg])\s*0*(\d{1,6})\s*$/i.exec(normalizeDigits(query));
   if (strongsMatch && diveMode === "kid") {
     /* Kid gating v78 (Dec 24 audit): a Strong's-number
@@ -41797,7 +41887,10 @@ function backupExportTextProblem(text) {
         typeof env.kdf.salt !== "string" || !env.kdf.salt ||
         typeof env.cipher.iv !== "string" || !env.cipher.iv ||
         typeof env.cipher.data !== "string" ||
-        env.cipher.data.length < 16)
+        env.cipher.data.length < 16 ||
+        (env.passwordHint != null &&
+          (typeof env.passwordHint !== "string" ||
+            env.passwordHint.length > 120)))
       return "encrypted header incomplete";
     return null;
   }
@@ -42429,7 +42522,30 @@ function mergeBackupData(local, incoming) {
   };
   if (Array.isArray(local.journal) ||
       Array.isArray(incoming.journal)) {
-    out.journal = union(local.journal, incoming.journal)
+    /* Merge dedupe v523: same note passed between
+       devices (AirDrop, Nearby Share, email) is
+       counted once by identity — id + date + ref +
+       words — even if a tag was added on one side.
+       The richer copy stands, tags unioned. */
+    const byIdentity = new Map();
+    const identity = e => [e && e.id, e && e.date,
+      e && e.ref, e && e.text, e && e.checkin]
+      .map(v => String(v == null ? "" : v)).join("\u0001");
+    [].concat(Array.isArray(local.journal)
+        ? local.journal : [],
+      Array.isArray(incoming.journal)
+        ? incoming.journal : []).forEach(entry => {
+      if (!entry || typeof entry !== "object") return;
+      const key = identity(entry);
+      const stood = byIdentity.get(key);
+      if (!stood) { byIdentity.set(key, entry); return; }
+      const tags = union(stood.tags, entry.tags);
+      const richer = Object.keys(entry).length >
+        Object.keys(stood).length ? entry : stood;
+      byIdentity.set(key, tags.length
+        ? Object.assign({}, richer, { tags }) : richer);
+    });
+    out.journal = Array.from(byIdentity.values())
       .sort((x, y) => (Number(x && x.id) || 0) -
         (Number(y && y.id) || 0));
   }
@@ -42741,7 +42857,7 @@ async function backupKey(password, salt, iterations) {
     base, { name: "AES-GCM", length: 256 },
     false, ["encrypt", "decrypt"]);
 }
-async function encryptBackupEnvelope(env, password) {
+async function encryptBackupEnvelope(env, password, hint) {
   const salt = crypto.getRandomValues(new Uint8Array(16));
   const iv = crypto.getRandomValues(new Uint8Array(12));
   const iterations = 310000;
@@ -42760,6 +42876,11 @@ async function encryptBackupEnvelope(env, password) {
        already leak roughly this much. */
     journalEntries: env.data && Array.isArray(env.data.journal)
       ? env.data.journal.length : 0,
+    /* Optional plain hint v523: readable by anyone
+       with the file, labeled so at entry and on
+       import. Never the password itself. */
+    ...(hint ? { passwordHint:
+      String(hint).trim().slice(0, 120) } : {}),
     kdf: { name: "PBKDF2", hash: "SHA-256",
       iterations, salt: b64FromBytes(salt) },
     cipher: { name: "AES-GCM", iv: b64FromBytes(iv),
@@ -42871,6 +42992,43 @@ function setupBackup() {
   }
   const status = $("backupStatus");
   const say = msg => { status.textContent = msg; };
+  /* Recovery confirm v523: encrypted export/share
+     waits until the reader confirms the recovery
+     sheet is saved/printed or the password lives
+     in a manager. Hint rides plain in the header. */
+  const recoveryConfirmed = () => {
+    const box = $("recoverySheetConfirm");
+    if (box && box.checked) return true;
+    say("Before encrypting: make the Recovery sheet " +
+      "above, save or print it, then tick the box " +
+      "confirming it — or keep the password in a " +
+      "password manager and tick the box. Without " +
+      "the password, nobody can open the file.");
+    if (box) box.focus({ preventScroll: true });
+    return false;
+  };
+  const backupHint = () => {
+    const el = $("backupPasswordHint");
+    return el ? el.value.trim().slice(0, 120) : "";
+  };
+  const sendDeviceBtn = $("sendDeviceBtn");
+  if (sendDeviceBtn) sendDeviceBtn.addEventListener(
+    "click", () => {
+      const shareBtn = $("shareBackupBtn");
+      if (canShareFiles() && shareBtn &&
+          !shareBtn.classList.contains("hidden")) {
+        shareBtn.click();
+      } else {
+        $("exportBackupBtn").click();
+      }
+      say("Send that backup file to your other " +
+        "device (AirDrop, Nearby Share, email, or " +
+        "Drive), then there: Settings \u2192 Backup " +
+        "\u2192 Import \u2192 Merge (keep both). " +
+        "Matching notes are counted once, never " +
+        "duplicated. No account, no cloud copy " +
+        "kept by Radar.");
+    });
   try {
     const importNotice =
       sessionStorage.getItem("radarImportNotice");
@@ -43025,6 +43183,7 @@ function setupBackup() {
           "plain file somewhere private.");
         return;
       }
+      if (!recoveryConfirmed()) return;
       exportBusy = true;
       try {
         const snap = await recoverySnapshotChecked(
@@ -43047,7 +43206,7 @@ function setupBackup() {
           itemsAtDismiss: 0
         };
         const sealed =
-          await encryptBackupEnvelope(env, password);
+          await encryptBackupEnvelope(env, password, backupHint());
         const name = "radar-for-truth-backup-encrypted-" +
           todayStr() + ".json";
         const sealedText = JSON.stringify(sealed, null, 2);
@@ -43171,6 +43330,7 @@ function setupBackup() {
           "plain file somewhere private.");
         return;
       }
+      if (!recoveryConfirmed()) return;
       exportBusy = true;
       try {
         const snap = await recoverySnapshotChecked(
@@ -43188,7 +43348,7 @@ function setupBackup() {
           dismissedAt: null, entriesAtDismiss: 0
         };
         const sealed =
-          await encryptBackupEnvelope(env, password);
+          await encryptBackupEnvelope(env, password, backupHint());
         const name = "radar-for-truth-backup-encrypted-" +
           todayStr() + ".json";
         const sealedShareText =
@@ -43896,6 +44056,20 @@ function setupBackup() {
         confirmBox.classList.add("hidden");
         const box = $("importDecrypt");
         if (box) box.classList.remove("hidden");
+        const hintNote = $("importDecryptNote");
+        if (hintNote) hintNote.textContent =
+          "This backup is encrypted. Enter its " +
+          "backup password — the one set when the " +
+          "file was made. Your journal PIN and " +
+          "journal passphrase will not open it. " +
+          "Nothing here is touched until you " +
+          "confirm the import after." +
+          (typeof env.passwordHint === "string" &&
+            env.passwordHint
+            ? " Password hint (plain in the file, " +
+              "visible to anyone with it): \u201c" +
+              env.passwordHint + "\u201d"
+            : "");
         say(backupTestMode
           ? "This backup is encrypted. Enter its backup " +
             "password above — not your journal PIN or " +
@@ -43936,7 +44110,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v522";
+const OFFLINE_CACHE = "radar-reference-completion-v523";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
@@ -46679,6 +46853,29 @@ setupFirstChapter();
     /* Browser escape v509: one button copies the
        link for the real browser; failure says the
        menu road plain. */
+    /* Webview escape v523: Android intent road
+       to Chrome, iOS visual arrow to the browser
+       menu; copy link stands as fallback. */
+    const chromeBtn =
+      document.getElementById("inAppChromeBtn");
+    if (chromeBtn && isAndroid) {
+      chromeBtn.href = "intent://" + location.host +
+        location.pathname + location.search +
+        "#Intent;scheme=https;" +
+        "package=com.android.chrome;end";
+      chromeBtn.classList.remove("hidden");
+    }
+    const iosArrow =
+      document.getElementById("inAppIosArrow");
+    if (iosArrow && isIOS) {
+      iosArrow.classList.remove("hidden");
+      const label = inAppBanner.querySelector("span");
+      if (label) label.innerHTML =
+        "<strong>Opened inside another app.</strong> " +
+        "Tap \u22ef or Share, then " +
+        "<strong>Open in Browser / Safari</strong> " +
+        "so saves stick.";
+    }
     const copyBtnEl =
       document.getElementById("inAppBannerBtn");
     if (copyBtnEl) copyBtnEl.addEventListener(

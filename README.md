@@ -3580,7 +3580,10 @@ An encrypted backup is the same envelope encrypted, format
 version 1, so it stays openable even if Radar disappears:
 
 - File: JSON `{kind:"radar-for-truth-backup-encrypted",
-  version:1, exportedAt, kdf:{...}, cipher:{...}}`
+  version:1, exportedAt, journalEntries,
+  passwordHint? (optional, plain — visible to
+  anyone with the file, labeled so in the app),
+  kdf:{...}, cipher:{...}}`
 - Key: PBKDF2-HMAC-SHA256, password as UTF-8, 16-byte random
   salt (base64 in `kdf.salt`), `kdf.iterations` rounds
   (310,000 as shipped), 32-byte key
@@ -11529,6 +11532,73 @@ via OpenBible.info are CC BY 4.0. Full list in
     where offered, Export download
     otherwise; dismissed rests, no guilt.
     Cache v522.
+
+225zzzzk. Update/device/recovery v523 (Dec 28, 2026,
+    4:13-4:17 PM): tap-only version.json Android
+    check (latest 1.0.14, web v502 named plain;
+    zero background network, file never cached),
+    bold Update-don't-uninstall callout above
+    download buttons. Webview escape gains an
+    Android Open in Chrome intent road and an
+    iOS visual arrow; copy link stands. Send to
+    another device rides Share/Export + Import
+    Merge; merge dedupes journal notes by
+    identity (id/date/ref/words, tags unioned)
+    so passing files between devices never
+    duplicates a note. WebRTC/STUN not built:
+    a STUN server is a third party seeing the
+    connection, and manual signaling is heavy
+    machinery for a road Share already walks.
+    QR journal delta not built: a scannable code
+    holds only a few KB and Radar carries no
+    dependencies to draw one. Encrypted export
+    now waits for recovery-sheet confirmation;
+    optional plain password hint rides the
+    encrypted header, labeled visible to anyone
+    with the file, shown on import and by the
+    standalone decryptor; old files without a
+    hint open unchanged. Deuterocanonical and
+    Psalm-numbering searches get a neutral
+    66-book BSB canon card. Kid story sources
+    checked Dec 28, 2026: Hurlbut, Story of
+    the Bible (1904, US public domain, 168
+    stories, archive scan stands) and Foster,
+    Story of the Bible (1873; 1911 edition
+    scan weaker, missing pages — skipped
+    before) are verified public-domain
+    candidates; neither text added yet —
+    openings must be extracted and checked
+    story by story under the same Retelling ·
+    Not Scripture labels, never bulk-OCR'd in.
+    Cache v523.
+
+## Good first issues — Egermeier scan-damaged openings
+
+15 of the 232 Kid story cards (Egermeier,
+Bible-Story Book, 1922) stand as title +
+reference only because their openings were
+too scan-damaged to print cleanly. Volunteers
+with access to a physical 1922 copy (or a
+cleaner scan) can transcribe an opening and
+open an issue or request with the title and
+the transcribed first paragraph. Retelling
+labels stay; nothing is guessed. The 15:
+
+  - Why Jacob’s Name Was Changed to Israel — Genesis 32 —35
+  - How the Child Moses Came to Live in the King’s Palace — Exod. 1:1—2:10
+  - Forty Years in the Wilderness — Numbers 20; Deut. 2:1-15
+  - How the Israelites Crossed Over a Dangerous River — Josh. 3:1—5:1
+  - The Tall Man Whom God Chose to Become Israel's First King — 1 Samuel 9, 10
+  - How the Faith of a Brave Young Prince Brought a Great Victory — 1 Sam. 14:1-46
+  - How Jonathan and Michal Saved David’s Life — 1 Sam. 19:1—20:2
+  - David’s Sin and His Punishment — 2 Sam. 11:1—12:26
+  - King Asa Cleared Away Idols — 1 Kings 15:8-24; 2 Chron. 14:1—16:14
+  - Four Brave Boys Who Stood Before a Great King — Daniel 1
+  - How the New Temple Was Built in Jerusalem — Ezra 3:7 —6:22; Haggai 1, 2
+  - The King’s Cupbearer and His Story — Neh. 1:1—2:18
+  - The Sermon on the Mountain-Side — Matthew 5 —7; Luke 6:17-49
+  - A Boy’s Lunch-Basket, and a Great Miracle — Matt. 14:13-23; Mark 6:31-46; Luke 9:7-17; John 6:1-15
+  - The Stranger on the Road to Emmaus; Doubting Thomas — Luke 24:13-48; John 20:19-31
 
 ## Quality standard — five questions
 

@@ -203,7 +203,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         <button id="settingsListenSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Listen</strong><span id="settingsListenStatus">Normal speed</span></button>
         <button id="settingsBackupSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Backup</strong><span id="settingsBackupStatus">Never backed up</span></button>
         <button id="settingsOfflineSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Offline</strong><span id="settingsOfflineStatus">Offline: checking…</span></button>
-        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v522 · licenses</span></button>
+        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v523 · licenses</span></button>
         <button id="howtoBtn" class="settings-seed-pill settings-guide-seed" type="button"
           data-guide-context="settings" aria-haspopup="dialog"
           aria-expanded="false" aria-controls="seedPopup"
@@ -278,6 +278,12 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
             <button id="backupPasswordShow" class="btn secondary-action" type="button" aria-pressed="false">Show</button>
             <button id="exportEncryptedBtn" class="btn" type="button" aria-label="Export password-encrypted app backup">Export encrypted</button>
             <button id="shareEncryptedBtn" class="btn hidden" type="button" aria-label="Share password-encrypted app backup file">Share encrypted</button>
+            <input id="backupPasswordHint" type="text" maxlength="120" autocomplete="off" placeholder="Optional password hint (visible to anyone with the file)" aria-label="Optional backup password hint, visible to anyone with the file">
+            <label class="note recovery-confirm"><input id="recoverySheetConfirm" type="checkbox"> I saved or printed the recovery sheet (or keep the password in a password manager) — without the password this file cannot be opened.</label>
+          </div>
+          <div class="backup-row">
+            <span class="backup-row-label">Send to another device — share the backup file, then Import → Merge (keep both) there; matching notes are counted once, never duplicated:</span>
+            <button id="sendDeviceBtn" class="btn" type="button">Send to another device</button>
           </div>
           <div class="backup-row">
             <span class="backup-row-label">Readable journal copy only — does not restore the app:</span>
@@ -363,7 +369,10 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         reach them. Everything works offline from first open — no
         download tiers to choose, no browser clearing what it kept.</p>
       </details>
+      <p class="apk-update-callout"><strong>Update, don't uninstall.</strong> Install the new app over the old one so Android keeps your journal, place, and settings.</p>
       <a class="btn primary aa-full" href="https://github.com/joshuaslovegrove/Radar-for-Truth/releases/latest/download/Radar-for-Truth.apk" download>⬇ Download the Android app (.apk)</a>
+      <button class="btn aa-full check-android-update" type="button">Check for a newer Android app</button>
+      <p class="note check-android-status" role="status"></p>
       <details class="install-steps-details">
         <summary>Android app install steps</summary>
         <p class="note">1. Tap Download above and keep the .apk ending.
@@ -406,8 +415,9 @@ What happened, or what I wish for:</textarea>
       </div>
       <div id="settingsSourcesBody" class="settings-popup-body hidden">
         <p class="study-popup-intro">Where every word and source comes from.</p>
-        <p class="aa-version">Radar for Truth — v522</p>
-        <p class="note"><a class="sources-android-link" href="https://github.com/joshuaslovegrove/Radar-for-Truth/releases/latest" target="_blank" rel="noopener">Check for a newer Android app ↗</a> — only when you tap; Radar never checks on its own and sends nothing.</p>
+        <p class="aa-version">Radar for Truth — v523</p>
+        <p class="note"><button class="btn check-android-update" type="button">Check for a newer Android app</button> — only when you tap; Radar never checks on its own and sends nothing about you.</p>
+        <p class="note check-android-status" role="status"></p>
       <div class="sources-short">
         <p class="aa-label">The short version</p>
         <ul class="bullet-list">
@@ -2541,6 +2551,7 @@ What happened, or what I wish for:</textarea>
           download installed over the top; never uninstall first, so
           your journal and place stay. iPhone and iPad use Add to
           Home Screen instead.</p>
+        <p class="apk-update-callout"><strong>Update, don't uninstall.</strong> Install over the old app so your journal and place stay.</p>
         <a class="btn primary request-link" href="https://github.com/joshuaslovegrove/Radar-for-Truth/releases/latest/download/Radar-for-Truth.apk" download>⬇ Download the Android app (.apk)</a>
       </details>
       <details class="faq-details">
@@ -2607,6 +2618,8 @@ What happened, or what I wish for:</textarea>
 <div id="inAppBanner" class="whisper inapp-banner hidden" role="note">
   <span><strong>Opened inside another app.</strong>
   Open in your browser so saves stick.</span>
+  <a id="inAppChromeBtn" class="btn primary hidden" href="#">Open in Chrome</a>
+  <span id="inAppIosArrow" class="inapp-ios-arrow hidden" aria-hidden="true">↗</span>
   <button id="inAppBannerBtn" class="btn primary" type="button">Copy link to open in browser</button>
   <button id="inAppBannerDismiss" class="whisper-dismiss" type="button"
     aria-label="Dismiss this in-app browser note">Not now</button>

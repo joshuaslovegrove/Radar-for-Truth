@@ -1,3 +1,4 @@
+/* v523 Update check, webview escape, merge dedupe, recovery confirm (build announcement 523). */
 /* v522 Caveat/storage (build announcement 522). */
 /* v520 Guide phrase sync (build announcement 520). */
 /* v519 Unified phases (build announcement 519). */
@@ -881,7 +882,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v522";
+const CACHE = "radar-reference-completion-v523";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
@@ -927,7 +928,7 @@ self.addEventListener("activate", e => {
          claim() already fired. */
       try {
         client.postMessage({ type: "radar-build-active",
-          build: 522 });
+          build: 523 });
       } catch (e) { /* tab already gone */ }
     })).catch(() => {}));
 });
@@ -935,6 +936,9 @@ self.addEventListener("fetch", e => {
   if (e.request.method !== "GET") return;
   const url = new URL(e.request.url);
   if (url.origin !== self.location.origin) return;
+  /* v523: version.json is tap-only and never cached,
+     so an update check always reads the live file. */
+  if (url.pathname.endsWith("/version.json")) return;
   if (e.request.mode === "navigate") {
     /* Verse popup return v250: serve the cached shell
        instantly and refresh only the navigation behind it.
