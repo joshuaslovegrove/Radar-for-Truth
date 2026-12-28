@@ -1,3 +1,12 @@
+/* Rating gaps v529 (Joshua Dec 28 2026
+   5:30-5:34 PM): three-step onboarding
+   named Read/Tap/Understand-and-apply in
+   coach + Guide; Scripture prominence
+   raised, Read secondary controls quieted;
+   one contextual discoverability suggestion
+   in the panel, dismissible for good;
+   concise methodology fold in Sources,
+   Auditor specs separate. Cache v529. */
 /* Deep-link arrival v527 (Joshua Dec 28
    2026 4:58 PM): shared verse is the
    arrival, Guide the overlay — shell
@@ -4653,7 +4662,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 528;
+const RADAR_BUILD = 529;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -10964,21 +10973,23 @@ function firstChapterText() {
   if (firstChapter.step === 1) {
     return kid
       ? "Step 1 of 3 \u2014 Tap \u201ckingdom\u201d in Matthew 6:33."
-      : "Step 1 of 3 \u2014 Jesus has been teaching " +
-        "about worry (verses 25\u201332); verse 33 is where " +
-        "it lands. Tap \u201ckingdom\u201d in Matthew 6:33. " +
+      : "Step 1 of 3 \u2014 Read a verse. Jesus has " +
+        "been teaching about worry (verses 25\u201332); " +
+        "verse 33 is where it lands. Step 2: tap " +
+        "\u201ckingdom\u201d in Matthew 6:33. " +
         "Every word opens like this.";
   }
   if (firstChapter.step === 2) {
     return kid
       ? "Step 2 of 3 \u2014 Tap First, in the path up " +
         "top. See where this word first shows up."
-      : "Step 2 of 3 \u2014 Tap Root \u2014 original word, " +
-        "in the path up top. That is where the word " +
-        "came from.";
+      : "Step 2 of 3 \u2014 Tap a word, done \u2713. " +
+        "Now tap Root \u2014 original word. That is " +
+        "where the word came from.";
   }
-  return "Step 3 of 3 \u2014 Tap Save to Journal, at " +
-    "the foot of the panel. Saving keeps this " +
+  return "Step 3 of 3 \u2014 Understand and apply " +
+    "it: Plain sense first, then Save to Journal " +
+    "at the foot of the panel. Saving keeps this " +
     "word for you.";
 }
 function paintFirstChapter() {
@@ -27839,6 +27850,41 @@ function applySimplePanel(node) {
     "Three doors: Root, Branch, Fruit");
   doors.append(root.section, branch.section, fruit.section);
   glance.after(doors);
+  /* Discoverability v529: one contextual
+     suggestion at a time, only after the
+     first chapter, dismissible for good,
+     never stacked with the teacher line's
+     own road in Guided first dives. */
+  if (!hints.discover && !firstChapterActive() &&
+      (classroom.dives || 0) >= 2) {
+    const tips = [
+      ["branch", "When you are ready: Branch holds cross-references and commentary for this word."],
+      ["root", "When you are ready: Root holds the original word, its structure, and the dated word books, labeled."],
+      ["branch", "When you are ready: verse Connections (tap a verse number) maps topics, doctrines, and your notes."]
+    ];
+    const tip = tips[(classroom.dives || 0) % tips.length];
+    const row = document.createElement("div");
+    row.className = "discover-tip";
+    const txt = document.createElement("span");
+    txt.textContent = tip[1];
+    const go = document.createElement("button");
+    go.type = "button"; go.className = "btn discover-go";
+    go.textContent = "Show me";
+    go.addEventListener("click", () => {
+      const d = doorRegistry.find(x => x.key === tip[0]);
+      if (d) { d.setDoor(true); d.head.focus(); }
+      dismissHint("discover"); row.remove();
+    });
+    const no = document.createElement("button");
+    no.type = "button"; no.className = "whisper-dismiss";
+    no.textContent = "\u2715";
+    no.setAttribute("aria-label", "Dismiss this suggestion for good");
+    no.addEventListener("click", () => {
+      dismissHint("discover"); row.remove();
+    });
+    row.append(txt, go, no);
+    doors.after(row);
+  }
   if (teacherLine) glance.after(teacherLine);
   if (moreFold) doors.after(moreFold);
   /* Empty shells left behind rest. */
@@ -44525,7 +44571,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v528";
+const OFFLINE_CACHE = "radar-reference-completion-v529";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library

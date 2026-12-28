@@ -11583,6 +11583,25 @@ via OpenBible.info are CC BY 4.0. Full list in
     Expand quiet offer now also after 7 Guided
     dives, once, Stay in Guided equal road.
     Cache v526.
+225zzzzq. Rating gaps v529 (Dec 28 2026,
+    5:30-5:34 PM): information overload,
+    visual hierarchy, discoverability,
+    trust. Three-step onboarding named
+    Read a verse / Tap a word / Understand
+    and apply it in coach and Guide;
+    advanced resources wait behind doors.
+    Scripture a step larger and airier on
+    Read, secondary controls quieter,
+    primary Next full weight. One
+    contextual discoverability suggestion
+    in the word panel after two dives,
+    dismissible for good, no nag.
+    Concise methodology fold in Sources
+    (verification, comparison, original-
+    language limits, independent review
+    status honest, limitations and
+    corrections); Auditor specs separate.
+    Cache v529.
 225zzzzp. Translator alignment v528
     (Dec 28 2026, 5:24 PM): the ~20%
     untraced gap closed honestly.
