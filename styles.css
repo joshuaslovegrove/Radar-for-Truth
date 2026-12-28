@@ -7979,3 +7979,9 @@ button.connection-edge{cursor:pointer;min-height:48px}
   .connection-node{max-width:36%;font-size:.76rem;padding:.3rem .35rem}
 }
 @media print{.connection-graph{display:none}}
+
+/* Source & Audit badge v522 */
+.source-audit{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}
+.source-audit-badge,.source-audit-details{font-size:.88em}
+.source-audit-body{flex-basis:100%}
+.source-audit-badge:focus-visible,.source-audit-details:focus-visible{outline:2px solid var(--accent);outline-offset:2px}

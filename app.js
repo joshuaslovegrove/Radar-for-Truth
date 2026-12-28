@@ -1,3 +1,14 @@
+/* Caveat/storage v522 (Joshua Dec 28 2026
+   4:11-4:12 PM): one-line Source & Audit
+   badge at point of use linking Auditor &
+   Legal Specs; long caveats behind a
+   Details toggle, auditors inspect all;
+   storage.persist already stood on offline
+   download and journal save; milestone
+   banner prefers Share (Files/iCloud)
+   where the browser offers it, Export
+   download otherwise, dismissed rests.
+   Cache v522. */
 /* Backup prose trim v521 (Joshua Dec 28 2026
    4:03 PM): Settings Backup Learn more two
    repeating paragraphs merged into one tight
@@ -4527,7 +4538,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 521;
+const RADAR_BUILD = 522;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -32528,6 +32539,50 @@ function appendConcretePicture(host, opts) {
    labeled, full entry behind its pill.
    Quirinius and any name with no exact
    entry show no card — never invented. */
+/* Source & Audit badge v522: one line at
+   point of use, long caveat behind Details,
+   badge road to Auditor & Legal Specs.
+   Honesty label stands in the line itself. */
+function sourceAuditBadge(line, detail) {
+  const wrap = document.createElement("div");
+  wrap.className = "source-audit";
+  const badge = document.createElement("button");
+  badge.type = "button";
+  badge.className = "pill source-audit-badge";
+  badge.textContent = "\u25d0 " + line +
+    " \u00b7 Source & Audit \u25b8";
+  badge.setAttribute("aria-label", line +
+    " — open Auditor & Legal Specs");
+  badge.addEventListener("click", () => {
+    closeAllSeedPopups(false);
+    if (typeof closePanel === "function") {
+      closePanel(false);
+    }
+    openSettingsSeed("auditor");
+  });
+  wrap.appendChild(badge);
+  if (detail) {
+    const toggle = document.createElement("button");
+    toggle.type = "button";
+    toggle.className = "pill source-audit-details";
+    toggle.textContent = "Details \u25be";
+    toggle.setAttribute("aria-expanded", "false");
+    const body = document.createElement("p");
+    body.className = "dict-note source-audit-body hidden";
+    body.textContent = detail;
+    toggle.addEventListener("click", () => {
+      const open = body.classList.toggle("hidden") ===
+        false;
+      toggle.setAttribute("aria-expanded",
+        String(open));
+      toggle.textContent = open
+        ? "Details \u25b4" : "Details \u25be";
+    });
+    wrap.append(toggle, body);
+  }
+  return wrap;
+}
+
 function appendWhoWhereCard(parent, label, forms) {
   const exact = new Set([label].concat(forms || [])
     .map(x => dictNormalize(String(x || "")
@@ -32566,11 +32621,12 @@ function appendWhoWhereCard(parent, label, forms) {
     const fullText = document.createElement("p");
     fullText.className = "dict-entry";
     fullText.textContent = text;
-    const note = document.createElement("p");
-    note.className = "dict-note";
-    note.textContent = "Public domain entry, dated scholarship " +
-      "\u2014 background.";
-    full.append(fullText, note);
+    full.append(fullText, sourceAuditBadge(
+      sourceLabel + " \u00b7 Dated scholarship",
+      "Public domain entry, dated scholarship " +
+      "\u2014 background, never Scripture. " +
+      "Full caveats stand in Auditor & " +
+      "Legal Specs."));
     const pill = document.createElement("button");
     pill.type = "button";
     /* Inline accordion parity v513: the full
@@ -36173,11 +36229,13 @@ function openNameProfile(label) {
   const tag = document.createElement("p");
   tag.className = "note name-profile-tag";
   tag.textContent = "\u25b2 Person / place profile — " +
-    "historical reference. Dictionary entries are " +
-    "dated scholarship, background, never Scripture. " +
-    "Relations are not guessed; what the entry " +
-    "itself says stands below, labeled.";
-  body.append(head, tag);
+    "historical reference, never Scripture.";
+  body.append(head, tag, sourceAuditBadge(
+    "Easton 1897 / Smith 1884 \u00b7 Dated scholarship",
+    "Dictionary entries are dated scholarship, " +
+    "background, never Scripture. Relations " +
+    "are not guessed; what the entry itself " +
+    "says stands below, labeled."));
   const dictSlot = document.createElement("div");
   dictSlot.className = "name-profile-dict";
   dictSlot.textContent = "Loading dictionary entries\u2026";
@@ -36822,12 +36880,12 @@ function appendUntracedDictionary(parent, word) {
       } else {
         body.textContent = hit.text;
       }
-      const note = document.createElement("p");
-      note.className = "dict-note";
-      note.textContent = "Public domain dictionary entry, dated " +
+      const note = sourceAuditBadge(
+        src.name + " \u00b7 Dated scholarship",
+        "Public domain dictionary entry, dated " +
         "scholarship — background. " +
         "It describes the English entry word; this " +
-        "word's root is still not traced.";
+        "word's root is still not traced.");
       const dictPill = seedPill(srcSlot, "dict-" + src.kind,
         "\u25cf",
         src.name + (src.kind === "smith"
@@ -36891,9 +36949,9 @@ function appendVerseMatch(parent, word) {
       "match only, checked by gloss, not a verified " +
       "trace. No meaning is claimed from it, and " +
       "this word stays not yet traced.";
-    const note = document.createElement("p");
-    note.className = "dict-note";
-    note.textContent = "Plain words: the English " +
+    const note = sourceAuditBadge(
+      "STEPBible alignment \u00b7 Verse match, not traced",
+      "Plain words: the English " +
       "word and the original word's gloss line up " +
       "in this one verse, so this is a likely match " +
       "\u2014 not a verified trace. In a checked " +
@@ -36902,7 +36960,7 @@ function appendVerseMatch(parent, word) {
       "promise for every match. STEPBible alignment " +
       "(CC BY 4.0), guarded unique gloss-match; " +
       "guard words let/like/one excluded. " +
-      "Background road.";
+      "Background road.");
     const rowEl = document.createElement("div");
     rowEl.className = "ref-list";
     const stack = studyStack.slice(), sra = studyReturnAction;
@@ -42739,8 +42797,26 @@ function setupBackup() {
   const milestoneExport =
     $("journalBackupMilestoneExport");
   if (milestoneExport) {
-    milestoneExport.addEventListener("click", () =>
-      $("exportBackupBtn").click());
+    /* Milestone share v522: where the browser
+       offers file share, one tap opens Files /
+       iCloud / Drive; otherwise the Export
+       download road stands. Dismissed rests. */
+    if (canShareFiles()) {
+      milestoneExport.textContent =
+        "Save backup file";
+      milestoneExport.setAttribute("aria-label",
+        "Save a backup file — share to Files, " +
+        "iCloud Drive, or Drive");
+    }
+    milestoneExport.addEventListener("click", () => {
+      const shareBtn = $("shareBackupBtn");
+      if (canShareFiles() && shareBtn &&
+          !shareBtn.classList.contains("hidden")) {
+        shareBtn.click();
+      } else {
+        $("exportBackupBtn").click();
+      }
+    });
   }
   const milestoneDismiss =
     $("journalBackupMilestoneDismiss");
@@ -43860,7 +43936,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v521";
+const OFFLINE_CACHE = "radar-reference-completion-v522";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library

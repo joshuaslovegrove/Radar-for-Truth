@@ -11515,6 +11515,21 @@ via OpenBible.info are CC BY 4.0. Full list in
     behavior, data, or saved-key change.
     Cache v521.
 
+225zzzzj. Caveat/storage v522 (Dec 28, 2026,
+    4:11-4:12 PM): one-line Source & Audit
+    badge at point of use (name, year, dated
+    scholarship) linking Auditor & Legal
+    Specs; long caveats behind a Details
+    toggle, auditors inspect all, honesty
+    labels stand in the line. Storage
+    persistence already stood — persist()
+    on offline download and journal save,
+    status named plainly. Journal milestone
+    banner prefers Share to Files/iCloud
+    where offered, Export download
+    otherwise; dismissed rests, no guilt.
+    Cache v522.
+
 ## Quality standard — five questions
 
 Every screen, feature, and update must
