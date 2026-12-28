@@ -188,7 +188,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         <button id="settingsListenSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Listen</strong><span id="settingsListenStatus">Normal speed</span></button>
         <button id="settingsBackupSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Backup</strong><span id="settingsBackupStatus">Never backed up</span></button>
         <button id="settingsOfflineSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Offline</strong><span id="settingsOfflineStatus">Offline: checking…</span></button>
-        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v460 · licenses</span></button>
+        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v461 · licenses</span></button>
         <button id="howtoBtn" class="settings-seed-pill settings-guide-seed" type="button"
           data-guide-context="settings" aria-haspopup="dialog"
           aria-expanded="false" aria-controls="seedPopup"
@@ -234,7 +234,10 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
             your place, journal, plans, and settings. The .json file
             is plain readable — anyone who has it can read your
             journal or import it — so treat it like the journal
-            itself and store it somewhere private. An optional journal PIN lock (Journal menu) can hide
+            itself and store it somewhere private. Or export an
+            encrypted backup with a password only you know;
+            without that password the file cannot be opened,
+            not even by Radar, so keep the password safe. An optional journal PIN lock (Journal menu) can hide
             the journal on screen; it is a screen lock, not
             encryption, so anyone with this device's browser
             storage could still reach the words. Anyone who opens Radar on this device, in this
@@ -248,12 +251,25 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
             <button id="importBackupBtn" class="btn" type="button" aria-label="Import app backup">Import</button>
           </div>
           <div class="backup-row">
+            <span class="backup-row-label">Encrypted:</span>
+            <input id="backupPassword" type="password" autocomplete="new-password" placeholder="Backup password (8+ characters)" aria-label="Backup password, at least 8 characters">
+            <button id="exportEncryptedBtn" class="btn" type="button" aria-label="Export password-encrypted app backup">Export encrypted</button>
+          </div>
+          <div class="backup-row">
             <span class="backup-row-label">Journal:</span>
             <button id="exportJournalBtn" class="btn" type="button" aria-label="Export journal (.md)">Export (.md)</button>
             <button id="shareJournalBtn" class="btn hidden" type="button" aria-label="Share journal file">Share</button>
           </div>
         </div>
         <input id="importBackupFile" type="file" accept=".json,application/json" class="hidden">
+        <div id="importDecrypt" class="hidden">
+          <p class="note">This backup is encrypted. Enter its password to open it. Nothing here is touched until you confirm the import after.</p>
+          <div class="backup-row">
+            <input id="importPassword" type="password" autocomplete="current-password" placeholder="Backup password" aria-label="Encrypted backup password">
+            <button id="importUnlockBtn" class="btn primary" type="button">Unlock backup</button>
+            <button id="importDecryptCancelBtn" class="btn" type="button">Cancel</button>
+          </div>
+        </div>
         <div id="importConfirm" class="hidden">
           <p id="importConfirmText" class="note"></p>
           <div class="backup-actions">
@@ -324,7 +340,7 @@ What happened, or what I wish for:</textarea>
       </div>
       <div id="settingsSourcesBody" class="settings-popup-body hidden">
         <p class="study-popup-intro">Where every word and source comes from.</p>
-        <p class="aa-version">Radar for Truth — v460</p>
+        <p class="aa-version">Radar for Truth — v461</p>
         <div class="study-popup-choices">
           <button id="bsbCountsChoice" class="study-popup-choice"
             type="button" aria-haspopup="dialog"

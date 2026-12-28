@@ -3951,7 +3951,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 460;
+const RADAR_BUILD = 461;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -9682,14 +9682,14 @@ function buildLockedSeed(kind) {
   const line = document.createElement("p");
   line.className = "locked-seed-line";
   line.textContent = kind === "branch"
-    ? "Locked for now. It opens when you tap " +
+    ? "Waiting for now. It opens when you tap " +
       "Root — original word and look around."
-    : "Locked for now. It opens when you peek at a " +
+    : "Waiting for now. It opens when you peek at a " +
       "cross-reference, save a word, or write a note.";
   const openBtn = document.createElement("button");
   openBtn.type = "button";
   openBtn.className = "btn locked-seed-open";
-  openBtn.textContent = "Open everything";
+  openBtn.textContent = "Open everything now";
   openBtn.setAttribute("aria-label",
     "Open everything in the Word Panel now");
   openBtn.addEventListener("click", () =>
@@ -39037,6 +39037,72 @@ function resetUnbacked() {
   paintBackupReminder();
   paintBackupNudge();
 }
+
+/* Encrypted backup v461 (Gemini 20 cons,
+   Joshua Dec 27 2026 7:44 PM): plain .json
+   backups stay available, and an optional
+   password-encrypted backup now stands beside
+   them — PBKDF2-SHA256 (310,000 rounds) into
+   AES-GCM-256 via WebCrypto, random salt and
+   IV per file. The password never leaves the
+   device and is never stored; without it the
+   file cannot be opened, not even by Radar.
+   Journal PIN remains a screen lock, named so. */
+function b64FromBytes(bytes) {
+  let bin = "";
+  bytes.forEach(b => { bin += String.fromCharCode(b); });
+  return btoa(bin);
+}
+function bytesFromB64(text) {
+  const bin = atob(String(text || ""));
+  const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++)
+    out[i] = bin.charCodeAt(i);
+  return out;
+}
+async function backupKey(password, salt, iterations) {
+  const base = await crypto.subtle.importKey(
+    "raw", new TextEncoder().encode(password),
+    "PBKDF2", false, ["deriveKey"]);
+  return crypto.subtle.deriveKey(
+    { name: "PBKDF2", salt, iterations,
+      hash: "SHA-256" },
+    base, { name: "AES-GCM", length: 256 },
+    false, ["encrypt", "decrypt"]);
+}
+async function encryptBackupEnvelope(env, password) {
+  const salt = crypto.getRandomValues(new Uint8Array(16));
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const iterations = 310000;
+  const key = await backupKey(password, salt, iterations);
+  const cipher = await crypto.subtle.encrypt(
+    { name: "AES-GCM", iv }, key,
+    new TextEncoder().encode(JSON.stringify(env)));
+  return {
+    kind: "radar-for-truth-backup-encrypted",
+    version: 1,
+    exportedAt: env.exportedAt || new Date().toISOString(),
+    kdf: { name: "PBKDF2", hash: "SHA-256",
+      iterations, salt: b64FromBytes(salt) },
+    cipher: { name: "AES-GCM", iv: b64FromBytes(iv),
+      data: b64FromBytes(new Uint8Array(cipher)) }
+  };
+}
+async function decryptBackupEnvelope(env, password) {
+  const iterations = env && env.kdf &&
+    Number(env.kdf.iterations);
+  if (!env || env.kind !==
+        "radar-for-truth-backup-encrypted" ||
+      env.version !== 1 || !env.kdf || !env.cipher ||
+      !(iterations >= 100000 && iterations <= 2000000))
+    throw new Error("not encrypted backup");
+  const key = await backupKey(password,
+    bytesFromB64(env.kdf.salt), iterations);
+  const plain = await crypto.subtle.decrypt(
+    { name: "AES-GCM", iv: bytesFromB64(env.cipher.iv) },
+    key, bytesFromB64(env.cipher.data));
+  return JSON.parse(new TextDecoder().decode(plain));
+}
 function setupBackup() {
   /* v296: Backup body stands direct in its popup —
      no inner fold to open before Export. */
@@ -39200,6 +39266,72 @@ function setupBackup() {
       "if it shows, or open Radar in your browser and export there.");
     } finally { exportBusy = false; }
   });
+  const exportEncryptedBtn = $("exportEncryptedBtn");
+  if (exportEncryptedBtn) {
+    exportEncryptedBtn.addEventListener("click",
+    async () => {
+      if (exportBusy) return;
+      const pwEl = $("backupPassword");
+      const password = pwEl ? pwEl.value : "";
+      if (!password || password.length < 8) {
+        say("Type a backup password of at least 8 " +
+          "characters first, then tap Export encrypted. " +
+          "Keep that password safe — without it, the " +
+          "encrypted backup cannot be opened.");
+        if (pwEl) pwEl.focus({ preventScroll: true });
+        return;
+      }
+      if (!window.crypto || !crypto.subtle) {
+        say("This browser cannot encrypt here. " +
+          "Export (.json) still works; store that " +
+          "plain file somewhere private.");
+        return;
+      }
+      exportBusy = true;
+      try {
+        const snap = await recoverySnapshotChecked(
+          () => backupEnvelope());
+        if (!snap.checked) return;
+        const env = snap.snapshot;
+        env.data.unbackedChanges = 0;
+        env.data.savedNotesWords = 0;
+        env.data.backupReminderDismissedAt = 0;
+        env.data.backupNudgeDismissedAt = 0;
+        if (env.data.firstBackupPrompt) {
+          env.data.firstBackupPrompt =
+            { done: true, shown: true };
+        }
+        env.data.backupSafety = {
+          lastExportAt: new Date().toISOString(),
+          entriesAtExport:
+            meaningfulJournalCount(journalEntriesRaw()),
+          dismissedAt: null, entriesAtDismiss: 0,
+          itemsAtDismiss: 0
+        };
+        const sealed =
+          await encryptBackupEnvelope(env, password);
+        const name = "radar-for-truth-backup-encrypted-" +
+          todayStr() + ".json";
+        const dispatched = downloadTextFile(name,
+          JSON.stringify(sealed, null, 2),
+          "application/json");
+        if (!dispatched) {
+          say("The encrypted backup download was " +
+            "blocked, so backup reminders stay on.");
+          return;
+        }
+        if (pwEl) pwEl.value = "";
+        resetUnbacked();
+        say("Encrypted backup file made: " +
+          countsInWords(backupCounts(env.data)) +
+          ". It opens only with your password — " +
+          "Radar cannot recover a lost password.");
+      } catch (e) {
+        say("Encryption did not finish, so no file " +
+          "was made and nothing was marked backed up.");
+      } finally { exportBusy = false; }
+    });
+  }
   $("exportJournalBtn").addEventListener("click",
   async () => {
     if (exportBusy) return;
@@ -39614,6 +39746,110 @@ function setupBackup() {
       return merged;
     }, "Merged — both kept");
   });
+  let pendingEncrypted = null;
+  const processImportEnv = env => {
+    const valid = env && env.kind === "radar-for-truth-backup" &&
+      env.version === 1 && env.data &&
+      typeof env.data === "object" && !Array.isArray(env.data) &&
+      Object.keys(env.data).every(k => /^[A-Za-z0-9_-]+$/.test(k));
+    if (!valid) {
+      pendingImport = null;
+      confirmBox.classList.add("hidden");
+      say("That is not a Radar for Truth backup file. " +
+        "Nothing here was touched.");
+      return;
+    }
+    const problem = validateBackupData(env.data);
+    if (problem) {
+      pendingImport = null;
+      confirmBox.classList.add("hidden");
+      say(problem);
+      return;
+    }
+    pendingImport = env;
+    const exportedDate = env.exportedAt
+      ? new Date(env.exportedAt) : null;
+    const when = exportedDate && !isNaN(exportedDate)
+      ? exportedDate.toLocaleDateString(undefined,
+          { year: "numeric", month: "long", day: "numeric" })
+      : "an unknown date";
+    const oldCheckins = Array.isArray(env.data.checkins)
+      ? env.data.checkins.length : 0;
+    const hereNow = backupData();
+    const canMerge = localWorkStands(hereNow);
+    const mergeBtnEl = $("importMergeBtn");
+    if (mergeBtnEl)
+      mergeBtnEl.classList.toggle("hidden", !canMerge);
+    /* Primary action v358: Merge (keep both) is
+       the one filled step; Replace stands quieter.
+       Restore alone keeps the filled step. */
+    $("importRestoreBtn").classList.toggle(
+      "primary", !canMerge);
+    $("importRestoreBtn").classList.toggle(
+      "secondary-action", canMerge);
+    $("importRestoreBtn").textContent =
+      canMerge ? "Replace all" : "Restore backup";
+    $("importConfirmText").textContent =
+      "This backup was made " + when + ". It holds " +
+      countsInWords(backupCounts(env.data)) + ". " +
+      (canMerge
+        ? "Merge (keep both) combines the backup with " +
+          "what is here — journal, saved words, and " +
+          "plan progress all kept. Replace all " +
+          "overwrites this device with the backup. "
+        : "Restoring replaces everything on this " +
+          "device with the backup. ") +
+      "What is here now: " +
+      countsInWords(backupCounts(hereNow)) + "." +
+      (oldCheckins
+        ? " This is an older backup: its " + oldCheckins +
+          (oldCheckins === 1 ? " check-in" : " check-ins") +
+          " will fold into the Journal by date, nothing lost."
+        : "");
+    confirmBox.classList.remove("hidden");
+    say(canMerge
+      ? "Read the counts above, then tap Merge (keep both), Replace all — or Cancel."
+      : "Read the counts above, then tap Restore — or Cancel.");
+  };
+  const importUnlockBtn = $("importUnlockBtn");
+  if (importUnlockBtn) {
+    importUnlockBtn.addEventListener("click", async () => {
+      if (!pendingEncrypted) return;
+      const pwEl = $("importPassword");
+      const password = pwEl ? pwEl.value : "";
+      if (!password) {
+        say("Type the backup password first.");
+        return;
+      }
+      try {
+        const env = await decryptBackupEnvelope(
+          pendingEncrypted, password);
+        pendingEncrypted = null;
+        if (pwEl) pwEl.value = "";
+        const box = $("importDecrypt");
+        if (box) box.classList.add("hidden");
+        fileInput.value = "";
+        processImportEnv(env);
+      } catch (e) {
+        say("That password did not open this backup. " +
+          "Nothing here was touched — check the " +
+          "password and try again, or Cancel.");
+      }
+    });
+  }
+  const importDecryptCancelBtn =
+    $("importDecryptCancelBtn");
+  if (importDecryptCancelBtn) {
+    importDecryptCancelBtn.addEventListener("click", () => {
+      pendingEncrypted = null;
+      const box = $("importDecrypt");
+      if (box) box.classList.add("hidden");
+      const pwEl = $("importPassword");
+      if (pwEl) pwEl.value = "";
+      fileInput.value = "";
+      say("Import cancelled. Nothing here was touched.");
+    });
+  }
   fileInput.addEventListener("change", () => {
     const file = fileInput.files && fileInput.files[0];
     if (!file) return;
@@ -39633,68 +39869,21 @@ function setupBackup() {
     reader.onload = () => {
       let env = null;
       try { env = JSON.parse(String(reader.result || "")); } catch (e) {}
-      const valid = env && env.kind === "radar-for-truth-backup" &&
-        env.version === 1 && env.data &&
-        typeof env.data === "object" && !Array.isArray(env.data) &&
-        Object.keys(env.data).every(k => /^[A-Za-z0-9_-]+$/.test(k));
-      if (!valid) {
+      if (env && env.kind ===
+          "radar-for-truth-backup-encrypted") {
+        pendingEncrypted = env;
         pendingImport = null;
         confirmBox.classList.add("hidden");
-        say("That is not a Radar for Truth backup file. " +
-          "Nothing here was touched.");
+        const box = $("importDecrypt");
+        if (box) box.classList.remove("hidden");
+        say("This backup is encrypted. Enter its " +
+          "password above to open it. Nothing here " +
+          "was touched.");
+        const pw = $("importPassword");
+        if (pw) pw.focus({ preventScroll: true });
         return;
       }
-      const problem = validateBackupData(env.data);
-      if (problem) {
-        pendingImport = null;
-        confirmBox.classList.add("hidden");
-        say(problem);
-        return;
-      }
-      pendingImport = env;
-      const exportedDate = env.exportedAt
-        ? new Date(env.exportedAt) : null;
-      const when = exportedDate && !isNaN(exportedDate)
-        ? exportedDate.toLocaleDateString(undefined,
-            { year: "numeric", month: "long", day: "numeric" })
-        : "an unknown date";
-      const oldCheckins = Array.isArray(env.data.checkins)
-        ? env.data.checkins.length : 0;
-      const hereNow = backupData();
-      const canMerge = localWorkStands(hereNow);
-      const mergeBtnEl = $("importMergeBtn");
-      if (mergeBtnEl)
-        mergeBtnEl.classList.toggle("hidden", !canMerge);
-      /* Primary action v358: Merge (keep both) is
-         the one filled step; Replace stands quieter.
-         Restore alone keeps the filled step. */
-      $("importRestoreBtn").classList.toggle(
-        "primary", !canMerge);
-      $("importRestoreBtn").classList.toggle(
-        "secondary-action", canMerge);
-      $("importRestoreBtn").textContent =
-        canMerge ? "Replace all" : "Restore backup";
-      $("importConfirmText").textContent =
-        "This backup was made " + when + ". It holds " +
-        countsInWords(backupCounts(env.data)) + ". " +
-        (canMerge
-          ? "Merge (keep both) combines the backup with " +
-            "what is here — journal, saved words, and " +
-            "plan progress all kept. Replace all " +
-            "overwrites this device with the backup. "
-          : "Restoring replaces everything on this " +
-            "device with the backup. ") +
-        "What is here now: " +
-        countsInWords(backupCounts(hereNow)) + "." +
-        (oldCheckins
-          ? " This is an older backup: its " + oldCheckins +
-            (oldCheckins === 1 ? " check-in" : " check-ins") +
-            " will fold into the Journal by date, nothing lost."
-          : "");
-      confirmBox.classList.remove("hidden");
-      say(canMerge
-        ? "Read the counts above, then tap Merge (keep both), Replace all — or Cancel."
-        : "Read the counts above, then tap Restore — or Cancel.");
+      processImportEnv(env);
     };
     reader.readAsText(file);
   });
@@ -39715,7 +39904,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v460";
+const OFFLINE_CACHE = "radar-reference-completion-v461";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

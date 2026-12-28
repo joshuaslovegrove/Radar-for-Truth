@@ -7691,3 +7691,6 @@ html[data-easy="on"] .ges-caution-pill .learn-more-pill{min-height:64px}
 .journal-lock-row { display: flex; gap: .75rem;
   margin-top: 1rem; flex-wrap: wrap; }
 .journal-lock-row .btn { min-height: 52px; }
+
+/* Encrypted backup v461 */
+.backup-row input[type="password"]{flex:2 1 180px; min-width:0; min-height:52px; padding:10px 16px; border-radius:999px}

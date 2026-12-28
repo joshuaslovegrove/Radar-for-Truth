@@ -10291,6 +10291,21 @@ via OpenBible.info are CC BY 4.0. Full list in
     without JavaScript see the shell, not
     a per-verse page. Cache v460.
 
+225hq. Encrypted backup v461
+    (Joshua Dec 27 2026, 7:44 PM, Gemini
+    20-cons review). Optional password-
+    encrypted backup beside the plain .json:
+    PBKDF2-SHA256 310,000 rounds into
+    AES-GCM-256, random salt and IV per
+    file, password never stored or sent;
+    import unlocks into the same counts /
+    Merge / Replace confirm road. Without
+    the password the file cannot be opened,
+    not even by Radar — named in the UI.
+    Classroom locked seeds now say
+    "Waiting for now" with "Open everything
+    now" one tap. Cache v461.
+
 ## Design hierarchy (for builders)
 
 Moved out of the reader Guide in v377; readers
