@@ -1,3 +1,11 @@
+/* One-sentence warnings v525 (Joshua
+   Dec 28 2026 4:35 PM): Settings, Backup,
+   and Offline visible warnings stand as one
+   calm action sentence; edge cases move
+   behind Learn more folds, nothing deleted.
+   Warnings at the moment of action (recovery
+   confirm, encrypted import) stand whole.
+   Cache v525. */
 /* Modern/request/autosave/image v524 (Joshua
    Dec 28 2026 4:18-4:22 PM): MACULA Hebrew/
    Greek + SBLGNT text/apparatus verified
@@ -4605,7 +4613,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 524;
+const RADAR_BUILD = 525;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -38918,10 +38926,9 @@ async function writeAutoSaveFile() {
         { mode: "readwrite" });
     }
     if (perm !== "granted") {
-      paintAutoSave("Auto-save paused \u2014 browser " +
-        "permission needs re-asking. Tap Pick " +
-        "auto-save file to allow it again; " +
-        "nothing was written silently.");
+      paintAutoSave("Auto-save paused \u2014 tap Pick " +
+        "auto-save file to allow it again; nothing " +
+        "was written silently.");
       return false;
     }
     const env = backupEnvelope();
@@ -38938,8 +38945,7 @@ async function writeAutoSaveFile() {
     await writable.close();
     paintAutoSave("Auto-saved \u2713 " +
       (autoSaveHandle.name || "backup file") +
-      " updated. Plain file \u2014 anyone with " +
-      "it can read your journal; keep it private.");
+      " updated \u2014 plain file, so keep it private.");
     return true;
   } catch (e) {
     paintAutoSave("Auto-save did not finish \u2014 " +
@@ -43007,9 +43013,8 @@ function paintBackupReminder() {
   if (show) {
     document.getElementById("backupReminderText")
       .textContent = "You've added " + n +
-        " updates since your last backup. " +
-        "Export (.json) stands in the Backup " +
-        "pill, right below.";
+        " updates since your last backup \u2014 " +
+        "Export (.json) stands in Backup below.";
   }
 }
 function resetUnbacked() {
@@ -44308,7 +44313,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v524";
+const OFFLINE_CACHE = "radar-reference-completion-v525";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
@@ -44887,30 +44892,23 @@ function setupDownloadAll() {
     if (kept >= total) {
       btn.textContent = "All kept for now ✓ — tap to re-check";
       const when = doneDate();
-      say("All " + total + " files kept for now — the whole " +
-        "app works offline." +
-        (when ? " Downloaded " + when + "." : "") +
+      say("All " + total + " files kept for now" +
+        (when ? " (downloaded " + when + ")" : "") +
+        " \u2014 re-download before travel" +
         await persistedNote());
     } else if (kept > 0) {
       btn.textContent = "Full Reference Library — Download All (about 117 MB)";
       const wasDownloaded = !!store.get("offlineDownloadedAt", "") ||
         !!store.get("offlineCoreDownloadedAt", "");
       say((wasDownloaded && kept < offlineCoreFileList().length
-          ? "Partially cleared by browser \u2014 tap to refresh. "
-          : "") +
-        kept + " of " + total + " files are already kept " +
-        "on this device. One tap keeps the rest — about " +
-        "117 MB in all \u2014 most of it Reference-level " +
-        "word-study files. Wi-Fi is best. After an app update, " +
-        "tap Full Reference Library — Download All again — the update refreshes " +
-        "the files kept for offline use.");
+          ? "Partially cleared by browser \u2014 "
+          : "") + kept + " of " + total +
+        " files kept; one tap keeps the rest " +
+        "(about 117 MB, Wi-Fi best).");
     } else {
       btn.textContent = "Full Reference Library — Download All (about 117 MB)";
-      say("One tap keeps all " + total + " files — about " +
-        "117 MB in all \u2014 most of it Reference-level " +
-        "word-study files. Wi-Fi is best. After an app update, " +
-        "tap Full Reference Library — Download All again — the update refreshes " +
-        "the files kept for offline use.");
+      say("One tap keeps all " + total + " files " +
+        "(about 117 MB, Wi-Fi best).");
     }
   }
   /* Hardened v49: ask the browser to keep the offline files
@@ -44939,21 +44937,15 @@ function setupDownloadAll() {
     return null;
   }
   function persistNote(granted) {
-    if (inApk) return "";
+    if (inApk) return ".";
     if (granted === true) {
-      return " The browser agreed to keep these files " +
-        "even when space runs low, though clearing " +
+      return "; browser agreed to keep them, though clearing " +
         "browser data still removes them.";
     }
     if (granted === false) {
-      return " The browser did not promise to keep these " +
-        "files, and may clear " +
-        "them if space runs low or Radar sits unopened for " +
-        "weeks. Re-download before travel.";
+      return "; browser made no promise to keep them.";
     }
-    return " This browser does not say whether it will " +
-      "keep these files, so treat them as kept for now — " +
-      "re-download before travel.";
+    return "; browser does not say whether it will keep them.";
   }
   btn.addEventListener("click", async () => {
     if (running) return;
@@ -44994,16 +44986,15 @@ function setupDownloadAll() {
     if (!failed.length) {
       store.set("offlineDownloadedAt", new Date().toISOString());
       btn.textContent = "All kept for now ✓ — tap to re-check";
-      say("All " + total + " files kept for now — the whole " +
-        "app works offline. Downloaded " + doneDate() + "." +
+      say("All " + total + " files kept for now " +
+        "(downloaded " + doneDate() + ") \u2014 " +
+        "re-download before travel" +
         persistNote(persistGranted));
     } else {
       btn.textContent = "Try again — Full Reference Library — Download All (about 117 MB)";
       say("Not finished: " + failed.length + " of " + total +
-        " files did not download (" + failed.slice(0, 3).join(", ") +
-        (failed.length > 3 ? ", and more" : "") +
-        "). Check the connection and tap Try again — files " +
-        "already kept stay kept for now." +
+        " files did not download \u2014 check the " +
+        "connection and tap Try again" +
         persistNote(persistGranted));
     }
   });
@@ -45068,8 +45059,7 @@ function setupDownloadAll() {
           .filter(f => gone.includes(f));
         checkStatus.textContent = !gone.length
           ? "Check passed \u2713 \u2014 all " + total +
-            " files kept, and every data file matches " +
-            "its pinned SHA-256 digest."
+            " files kept and matching."
           : "Check found " + missing.length + " missing" +
             (damaged.length
               ? " and " + damaged.length +
@@ -45152,16 +45142,13 @@ function setupDownloadAll() {
       if (!failed.length) {
         store.set("offlineCoreDownloadedAt",
           new Date().toISOString());
-        say("Core kept for now \u2713 \u2014 all 66 books, Kid " +
-          "stories, and Guided study work offline. " +
-          "Reference shelves download when opened, or " +
-          "keep them all with Full Reference Library." +
+        say("Core kept for now \u2713 \u2014 Bible, Kid " +
+          "stories, and Guided work offline" +
           persistNote(persistGranted));
       } else {
         say("Core not finished: " + failed.length + " of " +
-          coreFiles.length + " files did not download. " +
-          "Check the connection and tap again \u2014 files " +
-          "already kept stay kept for now." +
+          coreFiles.length + " files did not download " +
+          "\u2014 check the connection and tap again" +
           persistNote(persistGranted));
       }
     });

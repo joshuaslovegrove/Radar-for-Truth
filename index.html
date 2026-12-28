@@ -203,7 +203,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         <button id="settingsListenSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Listen</strong><span id="settingsListenStatus">Normal speed</span></button>
         <button id="settingsBackupSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Backup</strong><span id="settingsBackupStatus">Never backed up</span></button>
         <button id="settingsOfflineSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Offline</strong><span id="settingsOfflineStatus">Offline: checking…</span></button>
-        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v524 · licenses</span></button>
+        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v525 · licenses</span></button>
         <button id="howtoBtn" class="settings-seed-pill settings-guide-seed" type="button"
           data-guide-context="settings" aria-haspopup="dialog"
           aria-expanded="false" aria-controls="seedPopup"
@@ -261,7 +261,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
             browser on this device can read the journal. The
             encrypted format is published in the README with a
             standalone decryptor. Radar will not nag you to
-            rehearse the password — Test a backup now and then.</p>
+            rehearse the password — Test a backup now and then. Send to another device shares this file, then Import → Merge (keep both) there; matching notes are counted once, never duplicated. Auto-save (Chrome/Edge/Android where offered) picks one .json file once and overwrites it after journal saves, only with your tap and permission; iPhone/iPad use Share/Export.</p>
         </details>
         <div class="backup-actions">
           <div class="backup-row">
@@ -282,11 +282,11 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
             <label class="note recovery-confirm"><input id="recoverySheetConfirm" type="checkbox"> I saved or printed the recovery sheet (or keep the password in a password manager) — without the password this file cannot be opened.</label>
           </div>
           <div class="backup-row">
-            <span class="backup-row-label">Send to another device — share the backup file, then Import → Merge (keep both) there; matching notes are counted once, never duplicated:</span>
+            <span class="backup-row-label">Send to another device:</span>
             <button id="sendDeviceBtn" class="btn" type="button">Send to another device</button>
           </div>
           <div class="backup-row" id="autoSaveRow">
-            <span class="backup-row-label">Auto-save backup file (Chrome/Edge/Android where offered): pick one .json file once, Radar overwrites it after journal saves — only with your tap and permission. iPhone/iPad: use Share/Export above.</span>
+            <span class="backup-row-label">Auto-save backup file:</span>
             <button id="autoSavePickBtn" class="btn" type="button">Pick auto-save file</button>
             <button id="autoSaveOffBtn" class="btn secondary-action hidden" type="button">Turn auto-save off</button>
             <span class="note" id="autoSaveStatus" role="status"></span>
@@ -326,10 +326,9 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
              Dec 25 2026, 4:54 AM): one quiet line where
              the promise stands; the why folds one tap
              deeper. No truth removed, only depth moved. -->
-        <p id="offlineHonesty" class="note offline-honesty">Kept
-          for now, not permanent — re-download before travel.</p>
+        <p id="offlineHonesty" class="note offline-honesty">Kept files can be cleared by your browser if storage runs low — re-download before travel.</p>
         <details class="honesty-fold" id="offlineHonestyFold">
-          <summary>Learn more — why kept is not permanent</summary>
+          <summary>Why? — iPhone/Safari details</summary>
           <p class="note" id="offlineHonestyDetail">Kept by this
             browser on this device — not permanent. Browsers (Safari
             especially) may clear kept files if space runs low or
@@ -345,7 +344,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
             storage pressure, and Radar cannot ask permission
             to prevent it. On iPhone the backup file matters
             more, and the large Full Library is what an
-            operating system evicts first.</p>
+            operating system evicts first. After an app update, tap a download again — the update refreshes the files kept for offline use. Most of the Full Library is Reference-level word-study files, so Wi-Fi is best for that download.</p>
         </details>
         <button id="offlineCheckBtn" class="btn secondary-action" type="button">Check offline library</button>
         <p id="offlineCheckStatus" class="note" role="status"></p>
@@ -375,7 +374,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         reach them. Everything works offline from first open — no
         download tiers to choose, no browser clearing what it kept.</p>
       </details>
-      <p class="apk-update-callout"><strong>Update, don't uninstall.</strong> Install the new app over the old one so Android keeps your journal, place, and settings.</p>
+      <p class="apk-update-callout"><strong>Update, don't uninstall</strong> — install over the old app so Android keeps your journal, place, and settings.</p>
       <a class="btn primary aa-full" href="https://github.com/joshuaslovegrove/Radar-for-Truth/releases/latest/download/Radar-for-Truth.apk" download>⬇ Download the Android app (.apk)</a>
       <button class="btn aa-full check-android-update" type="button">Check for a newer Android app</button>
       <p class="note check-android-status" role="status"></p>
@@ -398,7 +397,11 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         <p class="note"><strong>1 · No account:</strong> copy the starter, fill it in, paste it where Joshua shared Radar.</p>
         <p class="note"><strong>2 · GitHub:</strong> open a request form — free account first, requests are public.</p>
         <p class="note">Name the verse or word and your phone — never post your journal, backup file, or private details.</p>
-        <p class="note">This road is for app problems, ideas, and questions. Joshua is one person, not a pastor or counselor on call — if you are in crisis, please reach a trusted person near you or your local emergency number first; that road is faster than any inbox.</p>
+        <p class="note">In crisis, reach a trusted person near you or your local emergency number first — Joshua is one person, not a pastor or counselor on call.</p>
+        <details class="honesty-fold">
+          <summary>Learn more — what this road is for</summary>
+          <p class="note">This road is for app problems, ideas, and questions. In a crisis that road is slower than any inbox — a trusted person near you or your local emergency number comes first.</p>
+        </details>
         <details class="honesty-fold">
           <summary>Requesting an ebook? Shelf rule</summary>
           <p class="note"><strong>Requesting an ebook?</strong> Shelf rule: the book must be public domain, or it cannot be added — no exceptions, even for a beloved book. A public-domain book can still be declined if it does not fit the shelf; Joshua decides, and says why. Name the book and author; Radar checks the rights before anything is shelved.</p>
@@ -422,7 +425,7 @@ What happened, or what I wish for:</textarea>
       </div>
       <div id="settingsSourcesBody" class="settings-popup-body hidden">
         <p class="study-popup-intro">Where every word and source comes from.</p>
-        <p class="aa-version">Radar for Truth — v524</p>
+        <p class="aa-version">Radar for Truth — v525</p>
         <p class="note"><button class="btn check-android-update" type="button">Check for a newer Android app</button> — only when you tap; Radar never checks on its own and sends nothing about you.</p>
         <p class="note check-android-status" role="status"></p>
       <div class="sources-short">
@@ -2561,7 +2564,7 @@ What happened, or what I wish for:</textarea>
           download installed over the top; never uninstall first, so
           your journal and place stay. iPhone and iPad use Add to
           Home Screen instead.</p>
-        <p class="apk-update-callout"><strong>Update, don't uninstall.</strong> Install over the old app so your journal and place stay.</p>
+        <p class="apk-update-callout"><strong>Update, don't uninstall</strong> — install over the old app so your journal and place stay.</p>
         <a class="btn primary request-link" href="https://github.com/joshuaslovegrove/Radar-for-Truth/releases/latest/download/Radar-for-Truth.apk" download>⬇ Download the Android app (.apk)</a>
       </details>
       <details class="faq-details">

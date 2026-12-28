@@ -1,3 +1,4 @@
+/* v525 One-sentence warnings (build announcement 525). */
 /* v524 Modern/request/autosave/image (build announcement 524). */
 /* v523 Update check, webview escape, merge dedupe, recovery confirm (build announcement 523). */
 /* v522 Caveat/storage (build announcement 522). */
@@ -883,7 +884,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v524";
+const CACHE = "radar-reference-completion-v525";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
@@ -929,7 +930,7 @@ self.addEventListener("activate", e => {
          claim() already fired. */
       try {
         client.postMessage({ type: "radar-build-active",
-          build: 524 });
+          build: 525 });
       } catch (e) { /* tab already gone */ }
     })).catch(() => {}));
 });

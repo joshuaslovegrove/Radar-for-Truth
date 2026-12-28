@@ -11550,6 +11550,18 @@ via OpenBible.info are CC BY 4.0. Full list in
     re-ask honest, manual fallback. Image
     card takeaway labeled yours.
     Cache v524.
+225zzzzm. One-sentence warnings v525
+    (Dec 28 2026, 4:35 PM): Settings,
+    Backup, and Offline visible warnings
+    stand as one calm action sentence;
+    edge cases move behind Learn more
+    folds, nothing deleted. Offline line:
+    kept files can be cleared if storage
+    runs low, re-download before travel,
+    Why? fold carries iPhone/Safari detail.
+    Warnings at the moment of action
+    (recovery confirm, encrypted import)
+    stand whole. Cache v525.
 225zzzzk. Update/device/recovery v523 (Dec 28, 2026,
     4:13-4:17 PM): tap-only version.json Android
     check (latest 1.0.14, web v502 named plain;
