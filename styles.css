@@ -7922,3 +7922,11 @@ html[data-easy="on"] .simple-door-head{min-height:76px}
 .journal-backup-milestone .btn{min-height:52px}
 html[data-easy="on"] .journal-backup-milestone .btn{min-height:64px}
 @media print{.journal-backup-milestone{display:none !important}}
+
+/* Connections v515 */
+.branch-connections{margin:.35rem 0}
+.crumb-pill{max-width:46vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.82rem}
+.studied-mark{font-size:.82em;font-weight:600}
+.search-local-strip .note{margin-bottom:.25rem}
+.journal-tags{margin:.35rem 0}
+.garden-actions{margin:.3rem 0 .5rem}

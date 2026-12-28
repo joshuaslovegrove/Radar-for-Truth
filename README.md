@@ -11387,6 +11387,23 @@ via OpenBible.info are CC BY 4.0. Full list in
     locked journal (PIN or encrypted)
     shows no mark and no note text.
     Cache v514.
+225zzzzc. Connections v515 (Dec 28, 2026,
+    3:09-3:14 PM): Branch carries a quiet
+    hinge/trail pill (exact Strong's match),
+    Journal Strong's numbers open word dives,
+    a session breadcrumb pill steps back
+    through the train of thought, journal
+    saves from Plan/Trail/Foundation carry a
+    removable context tag, studied words are
+    marked shape-plus-words in Search and
+    Concordance, Garden filters are All /
+    Sprouted / Rooted / Fruited / Has Note
+    with Re-open Dive / Jump to Verse actions,
+    Search shows a local-match strip (Topics,
+    Trails, Ebooks, Journal notes; locked
+    journal contributes nothing), and a
+    Strong's search offers Open Word Dive
+    beside See every verse. Cache v515.
 
 ## Quality standard — five questions
 

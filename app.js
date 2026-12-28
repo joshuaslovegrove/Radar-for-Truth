@@ -1,3 +1,10 @@
+/* Connections v515 (Joshua Dec 28 2026
+   3:09-3:14 PM): Branch hinge/trail pill,
+   Journal Strong's links, breadcrumb pill,
+   auto-tagged journal saves, studied marks,
+   Garden stage filters + actions, Search
+   local-match strip, Strong's dive pill.
+   Cache v515. */
 /* Backup milestone + note focus + Read-Journal
    bridge v514 (Joshua Dec 28 2026 3:00-3:08
    PM): Journal single-line milestone banner
@@ -2276,6 +2283,7 @@
    already shipped (v36/v86); completed with a
    universal focus-visible ring and a plain Guide
    shortcut list. */
+
 /* Why this meaning v180 (Joshua, Dec 25
    2026, 7:02 AM): source row + request word. */
 /* Editorial labels v179: Study card lines. */
@@ -4458,7 +4466,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 514;
+const RADAR_BUILD = 515;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -13402,6 +13410,8 @@ function renderConcordance(word) {
       "★ First mention " + concordanceRefLabel(first.ref) +
       " · Last " + concordanceRefLabel(last.ref) +
       ". Exact BSB, Bible order.";
+    const cMark = studiedMarkEl(cword);
+    if (cMark) summary.appendChild(cMark);
     out.appendChild(summary);
     if (diveMode === "light") {
       const tip = document.createElement("p");
@@ -15122,6 +15132,12 @@ function showView(view, keepReturn, opts) {
       els.checkinReturnLink.classList.add("hidden");
     }
   }
+  if (view === "journal" &&
+      typeof crumbPush === "function" &&
+      typeof crumbStack !== "undefined" &&
+      crumbStack.length >= 1) {
+    crumbPush("Journal", () => showView("journal"));
+  }
   const studySection = STUDY_SECTIONS.includes(view) ? view : null;
   const shown = studySection ? "study" : view;
   document.body.dataset.view = shown; /* v497 focus chrome scopes to Read */
@@ -16469,7 +16485,10 @@ els.returnBtn.addEventListener("click", () => {
 /* Zero dead ends v63: ✕ dismisses the banner and stays —
    the origin is forgotten, the verse is not. */
 if (els.returnDismiss) {
-  els.returnDismiss.addEventListener("click", () => clearReturn());
+  els.returnDismiss.addEventListener("click", () => {
+    clearReturn();
+    if (typeof crumbClear === "function") crumbClear();
+  });
 }
 
 /* ---------- picker: two-step big-button list (book, then chapter) ----------
@@ -18489,6 +18508,61 @@ function makeSpeakButton(area, status) {
 }
 
 function appendRichText(parent, text, returnLabel, returnAction, peekFirst) {
+  /* Journal Strong's links v515: a valid H/G
+     number in a note opens its word dive.
+     Range-checked, word-boundary only, so
+     plain numbers never link. */
+  if (peekFirst) {
+    const strongsRe = /\b([HG])(\d{1,5})\b/g;
+    const events = [];
+    REF_CHIP_RE.lastIndex = 0;
+    let rm;
+    while ((rm = REF_CHIP_RE.exec(text)) !== null) {
+      events.push({ at: rm.index, len: rm[0].length,
+        ref: rm });
+    }
+    let sm;
+    while ((sm = strongsRe.exec(text)) !== null) {
+      const n = Number(sm[2]);
+      const max = sm[1] === "H" ? 8674 : 7530;
+      if (n < 1 || n > max) continue;
+      if (events.some(ev => sm.index >= ev.at &&
+          sm.index < ev.at + ev.len)) continue;
+      events.push({ at: sm.index, len: sm[0].length,
+        num: sm[1] + n });
+    }
+    if (events.some(ev => ev.num)) {
+      events.sort((a, b) => a.at - b.at);
+      let pos = 0;
+      events.forEach(ev => {
+        if (ev.at > pos) {
+          appendRichText(parent, text.slice(pos, ev.at),
+            returnLabel, returnAction, false);
+        }
+        if (ev.num) {
+          const chip = document.createElement("button");
+          chip.type = "button";
+          chip.className = "ref-chip strongs-chip";
+          chip.textContent = ev.num;
+          chip.setAttribute("aria-label",
+            "Open the " + ev.num + " word dive");
+          chip.addEventListener("click", () =>
+            openDiveByNumber(ev.num, "Journal"));
+          parent.appendChild(chip);
+        } else {
+          appendRichText(parent,
+            text.slice(ev.at, ev.at + ev.len),
+            returnLabel, returnAction, true);
+        }
+        pos = ev.at + ev.len;
+      });
+      if (pos < text.length) {
+        appendRichText(parent, text.slice(pos),
+          returnLabel, returnAction, false);
+      }
+      return;
+    }
+  }
   let last = 0, m;
   REF_CHIP_RE.lastIndex = 0;
   while ((m = REF_CHIP_RE.exec(text)) !== null) {
@@ -18509,6 +18583,10 @@ function appendRichText(parent, text, returnLabel, returnAction, peekFirst) {
     chip.setAttribute("aria-label", (peekFirst ? "Preview " : "Go to ") + name + " " + ch + ":" + v);
     chip.addEventListener("click", () => {
       const doJump = () => {
+        if (typeof crumbPush === "function") {
+          crumbPush(name + " " + ch + ":" + v, () =>
+            jumpToRef([idx, ch, v], { endV }));
+        }
         const stack = studyStack.slice(), origin = studyOrigin, sra = studyReturnAction;
         jumpToRef([idx, ch, v], {
           endV, returnLabel,
@@ -18579,6 +18657,8 @@ function ensureTodayEntry(entries) {
 function jotToJournal(line) {
   const entries = journalEntries();
   const entry = ensureTodayEntry(entries);
+  if (typeof addContextTag === "function")
+    addContextTag(entry);
   entry.text = entry.text ? entry.text + "\n" + line : line;
   if (!saveJournal(entries)) return null;
   /* Today's entry opens on the next Journal visit, so the
@@ -25297,6 +25377,18 @@ function gardenFilterMatch(rec) {
       (Array.isArray(rec.meetings) &&
         rec.meetings.some(m => m && inBook(m.ref)));
   }
+  if (gardenFilter === "sprouted") {
+    return seedStage(rec) === "sprout";
+  }
+  if (gardenFilter === "rooted") {
+    return seedStage(rec) === "rooted";
+  }
+  if (gardenFilter === "fruited") {
+    return seedStage(rec) === "fruiting";
+  }
+  if (gardenFilter === "has-note") {
+    return !!rec.noted;
+  }
   if (gardenFilter === "needs-note") {
     return !!rec.saved && !rec.noted;
   }
@@ -25343,9 +25435,11 @@ function renderGardenBody(gbody, entries) {
   const savedFilter = gardenFilter;
   const filterDefs = [
     ["all", "All"],
-    ["book", "Current Book (" + BOOKMETA[bookIdx].name + ")"],
-    ["needs-note", "Needs Note"],
-    ["fruiting", "Saved+noted (Fruiting)"]
+    ["sprouted", "Sprouted"],
+    ["rooted", "Rooted"],
+    ["fruited", "Fruited"],
+    ["has-note", "Has Note"],
+    ["book", "Current Book (" + BOOKMETA[bookIdx].name + ")"]
   ];
   filterDefs.forEach(([key, label]) => {
     gardenFilter = key;
@@ -25398,17 +25492,47 @@ function renderGardenBody(gbody, entries) {
       const chip = chipButton(
         stage.glyph + " " + rec.label +
           (rec.strongs ? " \u00b7 " + rec.strongs : ""),
-        "Dig again: " + rec.label + " — " +
-          stage.plain + " (" + stage.key + ")",
+        rec.label + " — " + stage.plain +
+          ". Tap for actions.",
         () => {
+          const old = row.querySelector(
+            ".garden-actions");
+          if (old) { old.remove(); return; }
+          const actions = document.createElement("div");
+          actions.className =
+            "ref-list pill-wrap garden-actions";
           const node = key.indexOf("w:") === 0
             ? { type: "word", word: rec.label }
             : { type: "entry", id: key };
-          if (node.type === "entry" && !byId[key]) return;
-          closeAllSeedPopups(false);
-          openStudy(node,
-            rec.first || [bookIdx, chapter, anchorVerse],
-            null, null);
+          actions.appendChild(chipButton(
+            "Re-open Word Dive",
+            "Re-open the " + rec.label + " word dive",
+            () => {
+              if (node.type === "entry" &&
+                  !byId[key]) return;
+              closeAllSeedPopups(false);
+              openStudy(node,
+                rec.first ||
+                  [bookIdx, chapter, anchorVerse],
+                null, null);
+            }, "chip garden-action-dive"));
+          const verseRef = rec.first ||
+            (Array.isArray(rec.meetings) &&
+             rec.meetings[0] && rec.meetings[0].ref);
+          if (verseRef) {
+            actions.appendChild(chipButton(
+              "Jump to Verse",
+              "Jump to " + refText(verseRef) +
+                " in Read",
+              () => {
+                closeAllSeedPopups(false);
+                jumpToRef(verseRef, {
+                  returnLabel: "Saved Words Garden",
+                  returnAction: () => showView("study")
+                });
+              }, "chip garden-action-verse"));
+          }
+          chip.after(actions);
         }, "chip seed-chip");
       row.appendChild(chip);
     });
@@ -34773,6 +34897,251 @@ function buildHingeBadge(e) {
   return btn;
 }
 
+/* Connections v515: quiet roads between tools.
+   Every link is exact-match only — hinge by
+   Strong's root, trail by stop Strong's,
+   Strong's chips by valid number range — so
+   nothing here guesses a connection. */
+function openDiveByNumber(num, returnLabel) {
+  if (diveMode === "kid") return;
+  const testament = num[0] === "H" ? "OT" : "NT";
+  ensureLexicon(testament).then(() => {
+    const target = entryForNumber(num);
+    if (target) {
+      openStudy({ type: "entry", id: target.id },
+        target.first || [bookIdx, chapter, anchorVerse],
+        () => showView(returnLabel === "Journal"
+          ? "journal" : "search"));
+      return;
+    }
+    openLemma(num, { returnLabel: returnLabel || "Search",
+      returnAction: () => showView(
+        returnLabel === "Journal" ? "journal" : "search") });
+  }).catch(() => openLemma(num, {
+    returnLabel: returnLabel || "Search",
+    returnAction: () => showView(
+      returnLabel === "Journal" ? "journal" : "search") }));
+}
+function trailForNumbers(nums) {
+  for (const trail of GUIDED_TRAILS) {
+    const idx = trail.stops.findIndex(
+      st => nums.includes(st.strongs));
+    if (idx >= 0) return { trail, idx };
+  }
+  return null;
+}
+function appendBranchConnections(slot, e) {
+  if (!slot || diveMode === "kid" || walk) return;
+  const nums = parseStrongsNumbers(e.strongs);
+  if (!nums.length) return;
+  const row = document.createElement("div");
+  row.className = "ref-list pill-wrap branch-connections";
+  const hinge = hingeForEntry(e);
+  if (hinge) {
+    const b = chipButton(
+      "\u25d0 Hinge word \u00b7 Follow the Doctrine",
+      "Hinge word " + hinge.word +
+        " \u2014 open Follow the Doctrine",
+      () => {
+        crumbPush("Doctrine", () => {
+          showView("doctrine", true);
+          openDoctrineWord(hinge.word, true, true);
+        });
+        closeSeedPopup(false);
+        finishSheetClose();
+        document.body.classList.remove("sheet-open");
+        showView("doctrine", true);
+        openDoctrineWord(hinge.word, true, true);
+        setReturn("Word Panel \u2014 " + e.label, () =>
+          showPanel());
+      }, "chip branch-connection-pill");
+    row.appendChild(b);
+  }
+  const hit = trailForNumbers(nums);
+  if (hit) {
+    const b = chipButton(
+      "\u25d0 Used in Trail: " + hit.trail.name,
+      "Used in Guided Trail " + hit.trail.name +
+        ", stop " + (hit.idx + 1) + " \u2014 open it",
+      () => {
+        crumbPush(hit.trail.name, () =>
+          openGuidedTrailStop(hit.trail.id, hit.idx));
+        closeSeedPopup(false);
+        finishSheetClose();
+        document.body.classList.remove("sheet-open");
+        openGuidedTrailStop(hit.trail.id, hit.idx);
+        setReturn("Word Panel \u2014 " + e.label, () =>
+          showPanel());
+      }, "chip branch-connection-pill");
+    row.appendChild(b);
+  }
+  if (row.children.length) slot.appendChild(row);
+}
+/* Breadcrumb v515: session-only train of
+   thought. Shows only at depth 2+, tap steps
+   back one place, dismiss clears the train. */
+let crumbStack = [];
+function crumbPush(label, action) {
+  if (!label) return;
+  const last = crumbStack[crumbStack.length - 1];
+  if (last && last.label === label) return;
+  crumbStack.push({ label, action });
+  if (crumbStack.length > 5) crumbStack.shift();
+  paintCrumb();
+}
+function paintCrumb() {
+  let pill = document.getElementById("crumbPill");
+  if (crumbStack.length < 2) {
+    if (pill) pill.remove();
+    return;
+  }
+  if (!pill) {
+    pill = document.createElement("button");
+    pill.type = "button";
+    pill.id = "crumbPill";
+    pill.className = "btn crumb-pill";
+    pill.addEventListener("click", () => {
+      crumbStack.pop();
+      const prev = crumbStack[crumbStack.length - 1];
+      paintCrumb();
+      if (prev && prev.action) prev.action();
+    });
+    const bar = els.returnBar;
+    if (bar) bar.insertBefore(pill, els.returnDismiss);
+  }
+  const labels = crumbStack.map(c => c.label).join(" \u2192 ");
+  pill.textContent = labels;
+  pill.setAttribute("aria-label",
+    "Your path: " + labels +
+    ". Tap to step back one place.");
+  if (els.returnBar) {
+    els.returnBar.classList.remove("hidden");
+    document.body.classList.add("has-return");
+  }
+}
+function crumbClear() {
+  crumbStack = [];
+  paintCrumb();
+}
+/* Auto-tag v515: context tag from where the
+   note was written. Additive entry.tags,
+   visible and removable in Journal. */
+function journalContextTag() {
+  try {
+    if (typeof guidedTrailOpen !== "undefined" &&
+        guidedTrailOpen) {
+      const t = guidedTrailById(guidedTrailOpen.id);
+      if (t) return "#Trail: " + t.name;
+    }
+    if (typeof foundationsOpenId !== "undefined" &&
+        foundationsOpenId) return "#Foundations";
+    if (returnOriginKey === "personal-foundations")
+      return "#Foundations";
+    if (returnOriginKey === "reading-plans" ||
+        (typeof planContext !== "undefined" &&
+         planContext && returnAction))
+      return "#ReadingPlan";
+    if (returnOriginKey === "follow-the-doctrine" ||
+        (typeof checkinFromDoctrine !== "undefined" &&
+         checkinFromDoctrine)) return "#Doctrine";
+    if (returnOriginKey === "topics") return "#Topic";
+  } catch (err) {}
+  return "";
+}
+function addContextTag(entry) {
+  const tag = journalContextTag();
+  if (!tag || !entry) return;
+  if (!Array.isArray(entry.tags)) entry.tags = [];
+  if (!entry.tags.includes(tag)) entry.tags.push(tag);
+}
+/* Studied mark v515: shape + words, never
+   color alone. */
+function studiedMark(word) {
+  try {
+    const seeds = seedStore();
+    const q = base(String(word || "").split(/\s+/)[0]);
+    if (!q) return null;
+    for (const rec of Object.values(seeds)) {
+      if (!rec || typeof rec.label !== "string") continue;
+      if (base(rec.label) === q) {
+        const stage = seedStage(rec);
+        const meta = SEED_STAGES.find(
+          x => x.key === stage);
+        return meta ? { glyph: meta.glyph,
+          plain: meta.plain, stage } : null;
+      }
+    }
+  } catch (err) {}
+  return null;
+}
+function studiedMarkEl(word) {
+  const mark = studiedMark(word);
+  if (!mark) return null;
+  const span = document.createElement("span");
+  span.className = "studied-mark";
+  span.textContent = " " + mark.glyph + " " + mark.plain;
+  span.setAttribute("aria-label",
+    "You have studied this word \u2014 " + mark.plain);
+  return span;
+}
+/* Search local strip v515: Topics, Trails,
+   Ebooks, Journal notes mentioning the word.
+   Locked journal contributes nothing. */
+function localMatchStrip(query) {
+  const q = query.trim().toLowerCase();
+  if (!q || q.length < 3) return null;
+  const chips = [];
+  (window.RADAR_TOPICS || []).forEach(t => {
+    if ((t.name + " " + (t.intro || ""))
+        .toLowerCase().includes(q)) {
+      chips.push(["Topic: " + t.name, () => {
+        showView("study");
+        openStudySection("topics");
+        if (topicOpeners[t.id])
+          topicOpeners[t.id](true, true);
+        focusStudyTarget($("topic-" + t.id));
+      }]);
+    }
+  });
+  GUIDED_TRAILS.forEach(trail => {
+    const hit = (trail.name + " " + trail.sub)
+      .toLowerCase().includes(q) ||
+      trail.stops.some(st =>
+        st.word.toLowerCase() === q);
+    if (hit) chips.push(["Trail: " + trail.name,
+      () => openGuidedTrailStop(trail.id, 0)]);
+  });
+  if (typeof EBOOK_KEYWORDS !== "undefined" &&
+      EBOOK_KEYWORDS[q]) {
+    chips.push(["Ebook: The Pilgrim's Progress",
+      () => openEbooks(ebookPage)]);
+  }
+  if (!journalLockedNow()) {
+    try {
+      const hit = journalEntries().some(en =>
+        ((en.text || "") + " " + (en.checkin || ""))
+          .toLowerCase().includes(q));
+      if (hit) chips.push(["Your Journal notes",
+        () => showView("journal")]);
+    } catch (err) {}
+  }
+  if (!chips.length) return null;
+  const div = document.createElement("div");
+  div.className = "search-result search-local-strip";
+  const label = document.createElement("p");
+  label.className = "note";
+  label.textContent = "Also here:";
+  div.appendChild(label);
+  const row = document.createElement("div");
+  row.className = "ref-list pill-wrap";
+  chips.slice(0, 6).forEach(([text, fn]) => {
+    row.appendChild(chipButton(text, "Open " + text,
+      fn, "chip search-local-chip"));
+  });
+  div.appendChild(row);
+  return div;
+}
+
 /* Why this meaning v180 (Joshua, Dec 25 2026,
    7:02 AM): one compact row in the glance —
    source, Strong's, original word, and the
@@ -35150,6 +35519,7 @@ function renderEntry(e) {
   const seeSlot = branchSlot("branch-see-slot");
   const fwdSlot = branchSlot("branch-forward-slot");
   const topicSlot = branchSlot("branch-topics-slot");
+  const connectSlot = branchSlot("branch-connect-slot");
   const branchBox = document.createElement("div");
   branchBox.className = "branch-groups";
   thread.appendChild(branchBox);
@@ -35251,6 +35621,7 @@ function renderEntry(e) {
     fwdPill.body.appendChild(p);
   }
   if (diveMode !== "light") appendBranchTopics(topicSlot, e);
+  appendBranchConnections(connectSlot, e);
   const note = document.createElement("p");
   note.className = "note";
   note.textContent = "CLEAR returns to " + refText(studyOrigin) + ", the exact verse you started from.";
@@ -35960,8 +36331,27 @@ function runSearch() {
     els.searchStatus.textContent = "Strong's " + num +
       " — every verse tagged with that exact " +
       (num[0] === "H" ? "Hebrew" : "Greek") + " word.";
-    openLemma(num, { returnLabel: "Search",
-      returnAction: () => showView("search") });
+    const div = document.createElement("div");
+    div.className = "search-result search-strongs-top";
+    const dive = document.createElement("button");
+    dive.type = "button";
+    dive.className = "chip search-strongs-dive";
+    dive.textContent = "Open " + num + " Word Dive \u2192";
+    dive.setAttribute("aria-label",
+      "Open the " + num + " word dive");
+    dive.addEventListener("click", () =>
+      openDiveByNumber(num, "Search"));
+    const every = document.createElement("button");
+    every.type = "button";
+    every.className = "chip search-strongs-every";
+    every.textContent = "See every verse of " + num;
+    every.setAttribute("aria-label",
+      "See every verse tagged " + num);
+    every.addEventListener("click", () =>
+      openLemma(num, { returnLabel: "Search",
+        returnAction: () => showView("search") }));
+    div.append(dive, every);
+    els.searchResults.appendChild(div);
     return;
   }
   const ref = parseReference(query);
@@ -36143,6 +36533,8 @@ function runSearch() {
         toolbar.appendChild(btn);
       });
       els.searchResults.appendChild(toolbar);
+      const strip = localMatchStrip(query);
+      if (strip) els.searchResults.appendChild(strip);
       const paintStatus = () => {
         els.searchStatus.textContent = capped.length +
           (capped.length === 1 ? " verse" : " verses") +
@@ -36166,6 +36558,8 @@ function runSearch() {
           head.textContent = (first ? "\u2605 " : "") + refText(r.ref) +
             (first ? " \u2014 first mention" : "");
           head.setAttribute("aria-label", "Go to " + refText(r.ref));
+          const mark = studiedMarkEl(query);
+          if (mark) head.appendChild(mark);
           head.addEventListener("click", () => {
             jumpToRef(r.ref, { returnLabel: "Search results",
               returnAction: withScrollRestore(() => showView("search")) });
@@ -37800,6 +38194,29 @@ function renderJournal() {
       });
       body.appendChild(trailsWrap);
     }
+    if (Array.isArray(entry.tags) && entry.tags.length) {
+      const tagRow = document.createElement("div");
+      tagRow.className = "ref-list pill-wrap journal-tags";
+      entry.tags.forEach(tag => {
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "chip journal-tag-chip";
+        chip.textContent = tag + " \u00d7";
+        chip.setAttribute("aria-label",
+          "Remove tag " + tag + " from this entry");
+        chip.addEventListener("click", () => {
+          const all = journalEntries();
+          const mine = all.find(x => x.id === entry.id);
+          if (mine && Array.isArray(mine.tags)) {
+            mine.tags = mine.tags.filter(t => t !== tag);
+            if (!mine.tags.length) delete mine.tags;
+            if (saveJournal(all)) renderJournal();
+          }
+        });
+        tagRow.appendChild(chip);
+      });
+      body.appendChild(tagRow);
+    }
     const del = document.createElement("button");
     del.type = "button"; del.className = "btn secondary-action journal-delete-btn"; del.textContent = "Delete entry";
     let delArmed = false;
@@ -38045,6 +38462,7 @@ $("journalSave").addEventListener("click", () => {
   if (journalMode === "checkin") {
     const entries = journalEntries();
     const entry = ensureTodayEntry(entries);
+    addContextTag(entry);
     entry.checkin = entry.checkin ? entry.checkin + "\n" + text : text;
     if (!saveJournal(entries)) {
       els.journalStatus.textContent = storageFailText();
@@ -38081,6 +38499,7 @@ $("journalSave").addEventListener("click", () => {
      entry's heading already names the chapter. */
   const todayEntry = todayJournalEntry(entries);
   if (todayEntry) {
+    addContextTag(todayEntry);
     const stamp = chapterStamp();
     const line = todayEntry.text && todayEntry.ref !== stamp
       ? stamp + " — " + text : text;
@@ -38108,12 +38527,14 @@ $("journalSave").addEventListener("click", () => {
     renderJournal();
     return;
   }
-  entries.push({
+  const newEntry = {
     id: uniqueEntryId(entries),
     date: todayLabel(),
     ref: chapterStamp(),
     text
-  });
+  };
+  addContextTag(newEntry);
+  entries.push(newEntry);
   if (!saveJournal(entries)) {
     els.journalStatus.textContent = storageFailText();
     return;
@@ -40115,6 +40536,10 @@ function validateBackupData(data) {
       }
       if ("id" in e && typeof e.id !== "number" &&
           typeof e.id !== "string") return bad("journal");
+      if ("tags" in e &&
+          (!Array.isArray(e.tags) ||
+           e.tags.some(t => typeof t !== "string" ||
+             t.length > 80))) return bad("journal");
       if ("trails" in e) {
         if (!Array.isArray(e.trails)) return bad("journal");
         for (const t of e.trails) {
@@ -42144,7 +42569,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v514";
+const OFFLINE_CACHE = "radar-reference-completion-v515";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
