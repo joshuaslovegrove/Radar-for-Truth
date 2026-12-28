@@ -10853,6 +10853,33 @@ via OpenBible.info are CC BY 4.0. Full list in
     feature. Know when to stop.
     Cache v488.
 
+225is. Backup calm + Kid math v489
+    (Joshua Dec 28 2026, 4:01 AM, v488
+    audit, fix what's real). Settings
+    Backup now answers "Which button
+    keeps my notes safe?" up front:
+    Export (.json) starred as the
+    recommended path, encrypted named
+    the same backup password-locked,
+    journal .md named a readable copy
+    only that does not restore the app.
+    Nothing hidden — Import, Test a
+    backup, and Recovery sheet stand;
+    backup password vs journal PIN vs
+    journal passphrase distinctions
+    untouched. Kid story math clarified
+    where stated (Guide and Sources):
+    232 story cards cover 345 chapters
+    because many stories span several
+    chapters; the other 844 chapters
+    carry Chapter Treasure;
+    345 + 844 = 1,189. Egermeier
+    coverage gap, lexicon print
+    collation, and abridged ISBE /
+    dictionary openings remain named
+    limits — no invented retellings.
+    Cache v489.
+
 ## Quality standard — five questions
 
 Every screen, feature, and update must

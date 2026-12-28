@@ -1,3 +1,4 @@
+/* v489 backup calm + Kid math (recommended Export path, 232 cards cover 345 chapters; build announcement 489). */
 /* v488 final quality (failure flashes name next step, README quality standard + not-added record; build announcement 488). */
 /* v487 consistency (Level terminology, ref-chip concordance, empty-state next steps; build announcement 487). */
 /* v486 Study desk (place card + grouped seeds with purpose lines; build announcement 486). */
@@ -859,7 +860,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v488";
+const CACHE = "radar-reference-completion-v489";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
@@ -905,7 +906,7 @@ self.addEventListener("activate", e => {
          claim() already fired. */
       try {
         client.postMessage({ type: "radar-build-active",
-          build: 488 });
+          build: 489 });
       } catch (e) { /* tab already gone */ }
     })).catch(() => {}));
 });

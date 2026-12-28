@@ -203,7 +203,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         <button id="settingsListenSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Listen</strong><span id="settingsListenStatus">Normal speed</span></button>
         <button id="settingsBackupSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Backup</strong><span id="settingsBackupStatus">Never backed up</span></button>
         <button id="settingsOfflineSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Offline</strong><span id="settingsOfflineStatus">Offline: checking…</span></button>
-        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v488 · licenses</span></button>
+        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v489 · licenses</span></button>
         <button id="howtoBtn" class="settings-seed-pill settings-guide-seed" type="button"
           data-guide-context="settings" aria-haspopup="dialog"
           aria-expanded="false" aria-controls="seedPopup"
@@ -240,7 +240,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
       <div id="settingsBackupBody" class="settings-popup-body hidden">
         <!-- Minimalist cleanup v325: one calm
              sentence; detail stands in Learn more. -->
-        <p class="note">Saved on this device — export a .json backup to keep a permanent copy. <strong>Keep that copy outside the browser:</strong> store the file in Downloads, Drive, or Files, where clearing browser data cannot touch it. Share sends it straight there, or to your own email.</p>
+        <p class="note"><strong>★ Which button keeps my notes safe? Export (.json)</strong> — the recommended path below: one file with your place, journal, plans, and settings, restorable on a new phone. Everything else here is a variation, named in plain words. Saved on this device — export a .json backup to keep a permanent copy. <strong>Keep that copy outside the browser:</strong> store the file in Downloads, Drive, or Files, where clearing browser data cannot touch it. Share sends it straight there, or to your own email.</p>
         <button id="quickExportBackupBtn" class="btn primary hidden" type="button">Quick Export Backup (.json)</button>
         <p class="note" id="settingsLastBackup">Never backed up</p>
         <details class="honesty-fold">
@@ -259,7 +259,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         </details>
         <div class="backup-actions">
           <div class="backup-row">
-            <span class="backup-row-label">App backup:</span>
+            <span class="backup-row-label">★ Recommended — app backup (restores everything):</span>
             <button id="exportBackupBtn" class="btn primary" type="button" aria-label="Export app backup (.json)">Export (.json)</button>
             <button id="shareBackupBtn" class="btn hidden" type="button" aria-label="Share app backup file">Share</button>
             <button id="importBackupBtn" class="btn" type="button" aria-label="Import app backup">Import</button>
@@ -267,14 +267,14 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
             <button id="testBackupBtn" class="btn secondary-action" type="button" aria-label="Test a backup file without restoring">Test a backup</button>
           </div>
           <div class="backup-row">
-            <span class="backup-row-label">Encrypted:</span>
+            <span class="backup-row-label">Same backup, password-locked (backup password):</span>
             <input id="backupPassword" type="password" autocomplete="new-password" placeholder="Backup password (8+ characters)" aria-label="Backup password, at least 8 characters">
             <button id="backupPasswordShow" class="btn secondary-action" type="button" aria-pressed="false">Show</button>
             <button id="exportEncryptedBtn" class="btn" type="button" aria-label="Export password-encrypted app backup">Export encrypted</button>
             <button id="shareEncryptedBtn" class="btn hidden" type="button" aria-label="Share password-encrypted app backup file">Share encrypted</button>
           </div>
           <div class="backup-row">
-            <span class="backup-row-label">Journal:</span>
+            <span class="backup-row-label">Readable journal copy only — does not restore the app:</span>
             <button id="exportJournalBtn" class="btn" type="button" aria-label="Export journal (.md)">Export (.md)</button>
             <button id="shareJournalBtn" class="btn hidden" type="button" aria-label="Share journal file">Share</button>
           </div>
@@ -394,7 +394,7 @@ What happened, or what I wish for:</textarea>
       </div>
       <div id="settingsSourcesBody" class="settings-popup-body hidden">
         <p class="study-popup-intro">Where every word and source comes from.</p>
-        <p class="aa-version">Radar for Truth — v488</p>
+        <p class="aa-version">Radar for Truth — v489</p>
         <p class="note"><a class="sources-android-link" href="https://github.com/joshuaslovegrove/Radar-for-Truth/releases/latest" target="_blank" rel="noopener">Check for a newer Android app ↗</a> — only when you tap; Radar never checks on its own and sends nothing.</p>
         <div class="study-popup-choices">
           <button id="bsbCountsChoice" class="study-popup-choice"
@@ -800,8 +800,10 @@ What happened, or what I wish for:</textarea>
             their source. <strong>Spot it</strong> check questions
             and the <strong>Do together</strong> family pill are
             Radar prompts drawn from the opening and the exact
-            BSB verses shown, labeled not Scripture. The 844
-            chapters without a story carry a Chapter Treasure
+            BSB verses shown, labeled not Scripture. Those 232 cards cover 345 chapters — many
+            stories span several chapters, so cards are
+            fewer than chapters covered. The other 844
+            chapters (345 + 844 = 1,189) carry a Chapter Treasure
             card — a Radar-selected exact BSB verse, never an
             invented retelling. Picture it lines are Radar kid
             notes from treasure picture-words, established root
@@ -2280,9 +2282,12 @@ What happened, or what I wish for:</textarea>
       </details>
       <details class="faq-details">
         <summary id="guide-kid">Kid level: why is there no story here?</summary>
-        <p class="note">The 1922 story book covers about a third
-          of chapters (345 of 1,189). Where no story stands,
-          nothing is made up: the other 844 chapters carry a
+        <p class="note">The 1922 story book's 232 story cards
+          cover 345 chapters of 1,189 — many stories span
+          several chapters, so cards are fewer than chapters
+          covered. Where no story stands,
+          nothing is made up: the other 844 chapters
+          (345 + 844 = 1,189) carry a
           <strong>Chapter Treasure</strong> card instead — one
           Radar-selected exact BSB verse, a word to dig, and
           an Adventure Bible Trail badge where a milestone
