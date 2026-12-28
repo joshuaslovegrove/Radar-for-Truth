@@ -1,3 +1,12 @@
+/* Grok friction v476 (Joshua Dec 28 2026
+   12:54 AM, fix what's real): install note
+   waits for a return visit and never stacks
+   with other banners; Guided waiting seeds
+   say (waiting), not (locked); journal with
+   no PIN reads open on this device, PIN named
+   optional; offline short status carries the
+   kept count. Rest of Grok's cons are rules
+   by design or already built. Cache v476. */
 /* Guided section pills v448 (Joshua Dec 27
    2026, 5:07 PM screenshot, Guided learn
    the tools popup): the thirteen standing
@@ -3951,7 +3960,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 475;
+const RADAR_BUILD = 476;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -9741,8 +9750,8 @@ function buildLockedSeed(kind) {
   const head = document.createElement("span");
   head.className = "seed-pill locked-seed-head";
   head.textContent = kind === "branch"
-    ? "\u25b2 Related verses — Branch (locked)"
-    : "\u25ce Save & note — Fruit (locked)";
+    ? "\u25b2 Related verses — Branch (waiting)"
+    : "\u25ce Save & note — Fruit (waiting)";
   row.appendChild(head);
   appendExplainer(row,
     kind === "branch" ? "threads" : "question",
@@ -35757,8 +35766,8 @@ function paintJournalLock() {
   if (state) {
     state.textContent = journalEncryptionOn()
       ? "journal encrypted on this device"
-      : rec ? "journal PIN lock on"
-      : "no journal lock set";
+      : rec ? "optional journal PIN lock on"
+      : "journal open on this device";
   }
   const encSet = document.getElementById("journalEncryptSet");
   const encRemove =
@@ -35771,8 +35780,8 @@ function paintJournalLock() {
   const nowBtn = document.getElementById("journalLockNow");
   const removeBtn = document.getElementById("journalLockRemove");
   if (setBtn) setBtn.textContent = rec
-    ? "Journal lock — change PIN"
-    : "Journal lock — set a PIN";
+    ? "Optional journal PIN — change"
+    : "Optional journal PIN — set";
   if (nowBtn) nowBtn.classList.toggle("hidden", !rec);
   if (removeBtn) removeBtn.classList.toggle("hidden", !rec);
   if (locked || journalLockMode !== "unlock") {
@@ -40619,7 +40628,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v475";
+const OFFLINE_CACHE = "radar-reference-completion-v476";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
@@ -40968,9 +40977,11 @@ function offlineShortText() {
         offlineCoreFileList().length) {
     return "Core Bible & Guided ready \u2713";
   }
-  if (store.get("offlineDownloadedAt", "")) return "Offline: re-download needed";
-  if (offlineKeptLast > 0) return "Offline: partly kept";
-  return "Offline: not kept yet";
+  if (store.get("offlineDownloadedAt", "")) return "Offline: re-download needed — " +
+    offlineKeptLast + " of " + total + " files kept";
+  if (offlineKeptLast > 0) return "Offline: partly kept — " +
+    offlineKeptLast + " of " + total + " files";
+  return "Offline: not downloaded yet — choose Core or Full";
 }
 /* Editorial labels v179 (Joshua, Dec 25 2026,
    7:01 AM): short label at point of use on
@@ -43249,8 +43260,24 @@ setupFirstChapter();
      offers once. Soften banners v354: once shown it
      never shows again on this device, dismissed or
      not; Trail visits never see it. */
+  /* Grok friction v476 (Joshua Dec 28 2026
+     12:54 AM): banners felt frequent. The
+     install note now waits for a return visit
+     — first visit is Scripture first, the quiet
+     Install pill stands — and never stacks
+     with the in-app or update notes. Visit
+     count lives outside the backup prefix. */
+  let installVisits = 1;
+  try {
+    installVisits =
+      (Number(localStorage.getItem(
+        "radar-install-visits")) || 0) + 1;
+    localStorage.setItem("radar-install-visits",
+      String(Math.min(installVisits, 99)));
+  } catch (e) { /* storage blocked: pill stands */ }
   function maybeWhisper(tries) {
     if (!whisper) return;
+    if (installVisits < 2) return;
     if (store.get("installHintDismissed", false)) return;
     if (store.get("installHintSeen", false)) return;
     if (store.get("radarInstalled", false)) return;
@@ -43266,6 +43293,10 @@ setupFirstChapter();
       !document.getElementById("readWhisper")
         .classList.contains("hidden") ||
       !document.getElementById("backupPrompt")
+        .classList.contains("hidden") ||
+      !document.getElementById("inAppBanner")
+        .classList.contains("hidden") ||
+      !document.getElementById("updateNote")
         .classList.contains("hidden");
     if (busy) {
       if (tries < 40) setTimeout(() =>

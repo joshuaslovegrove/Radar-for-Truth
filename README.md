@@ -10587,6 +10587,25 @@ via OpenBible.info are CC BY 4.0. Full list in
     radar.boldText, carried in backup.
     Cache v475.
 
+225if. Grok friction v476 (Joshua
+    Dec 28 2026, 12:54 AM, fix what's
+    real). Grok's cons checked: most are
+    rules by design (no account/cloud,
+    BSB anchor) or already built (tiers,
+    concordance, Treasury, commentary,
+    plans, encrypted backup, APK road).
+    Real friction fixed: install note
+    waits for a return visit and never
+    stacks with in-app/update banners
+    (first visit Scripture first, quiet
+    Install pill stands); Guided waiting
+    seeds say (waiting), not (locked);
+    journal with no PIN reads open on
+    this device and the PIN is named
+    optional; offline short status
+    carries the kept-file count instead
+    of bare partly kept. Cache v476.
+
 ## Design hierarchy (for builders)
 
 Moved out of the reader Guide in v377; readers
