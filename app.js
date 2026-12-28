@@ -1,3 +1,18 @@
+/* URL/navigation chain v495 (Joshua Dec 28
+   2026, 5:43-5:46 AM, consolidation & QA):
+   read-only audit first (report in
+   proactivity), then two proven defects
+   fixed smallest: Expand level wrote
+   mode=undefined into synced URLs (map had
+   no expand entry; refresh lost Expand),
+   and parameter-name capitalization
+   (?Book=Genesis) was silently ignored,
+   landing on saved place with no note.
+   Param names now read case-insensitively,
+   exact lowercase wins. All other matrix
+   cases passed: formats, encoding, ranges,
+   invalid noted nearest-true, history
+   Back/Forward restore. Cache v495. */
 /* Consolidation chain v494 (Joshua Dec 28 2026,
    5:33-5:37 AM, six queued passes, inside the
    consolidation & QA phase): navigation,
@@ -4215,7 +4230,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 494;
+const RADAR_BUILD = 495;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -41090,7 +41105,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v494";
+const OFFLINE_CACHE = "radar-reference-completion-v495";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
@@ -41988,6 +42003,7 @@ function deepLinkUrl(b, c, v, strongs) {
   if (strongs) q.set("strongs", strongs);
   if (sessionDiveMode) {
     q.set("mode", { kid: "kid", light: "guided",
+      expand: "expand",
       heavy: "reference" }[sessionDiveMode]);
   }
   if (trailReturn) {
@@ -42090,25 +42106,35 @@ function parseDeepLink(search) {
     strongs: "", mode: "", invalid: false,
     any: false, problems: [], suggestion: -1,
     fromTrail: false, milestone: "", popup: "" };
-  const has = k => q.has(k);
-  const bookRaw = (q.get("book") || "").trim();
-  const chRaw = normalizeDigits(q.get("chapter") || "").trim();
-  const vRaw = normalizeDigits(q.get("verse") || "").trim();
-  const sRaw = normalizeDigits(q.get("strongs") || "").trim();
+  /* URL chain v495: parameter names read
+     case-insensitively (?Book=Genesis works);
+     the exact lowercase name wins when both
+     stand, so shared links never change. */
+  const param = k => {
+    if (q.has(k)) return q.get(k);
+    for (const [key, value] of q.entries())
+      if (key.toLowerCase() === k) return value;
+    return null;
+  };
+  const has = k => param(k) !== null;
+  const bookRaw = (param("book") || "").trim();
+  const chRaw = normalizeDigits(param("chapter") || "").trim();
+  const vRaw = normalizeDigits(param("verse") || "").trim();
+  const sRaw = normalizeDigits(param("strongs") || "").trim();
   if (has("book") || has("chapter") || has("verse") ||
       has("strongs") || has("mode")) out.any = true;
-  if ((q.get("from") || "").trim().toLowerCase() ===
+  if ((param("from") || "").trim().toLowerCase() ===
       "trail") {
     out.fromTrail = true;
     const ms = normalizeDigits(
-      q.get("milestone") || "").trim();
+      param("milestone") || "").trim();
     if (/^\d+$/.test(ms))
       out.milestone = Math.min(9999, Number(ms));
-    if ((q.get("popup") || "").trim().toLowerCase() ===
+    if ((param("popup") || "").trim().toLowerCase() ===
         "verse") out.popup = "verse";
   }
   if (has("mode")) {
-    const mRaw = (q.get("mode") || "").trim()
+    const mRaw = (param("mode") || "").trim()
       .toLowerCase();
     const modes = { kid: "kid", guided: "light",
       light: "light", expand: "expand",

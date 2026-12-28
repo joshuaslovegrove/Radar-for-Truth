@@ -11004,6 +11004,33 @@ via OpenBible.info are CC BY 4.0. Full list in
     links, breakpoints, accessibility.
     Cache v494.
 
+225vii. URL/navigation chain v495 (Joshua
+    Dec 28 2026, 5:43-5:46 AM, inside
+    the consolidation & QA phase).
+    Read-only URL/navigation audit first:
+    parsing, query params, book/chapter/
+    verse identification, history, direct
+    loading, refresh, shared links, with
+    exact files/functions and a repair
+    plan. Matrix probed fresh-load:
+    ?book=Genesis with chapter/verse,
+    capitalization of book values, URL
+    encoding, Psalms, ranges, unknown
+    book, missing book, invalid/negative/
+    non-numeric chapter and verse — all
+    noted plainly, nearest true place
+    named, valid parts preserved, never
+    a silent substitution. History Next/
+    Back/Forward restores place. Two
+    proven defects fixed smallest:
+    Expand level wrote mode=undefined
+    into synced URLs (refresh lost
+    Expand), and parameter-name
+    capitalization (?Book=Genesis) was
+    silently ignored. Param names now
+    read case-insensitively, exact
+    lowercase wins. Cache v495.
+
 ## Quality standard — five questions
 
 Every screen, feature, and update must
