@@ -24,12 +24,18 @@ html[data-theme="dark"]{
   --accent:#D4A359; --accent-text:#1F1E1C; --link:#9CC8F0;
   --verse-num:#D4A359; --highlight:#4A3A1E; --chip:#2A2721;
 }
+/* Bible paper light v473 (Joshua, Dec 27 2026,
+   11:28 PM): the old near-white light theme was
+   too bright. Warm cream page, softer raised
+   paper, brown ink — like a printed Bible page,
+   never glaring white. Easy reading light keeps
+   its stronger high-contrast white untouched. */
 html[data-theme="light"]{
-  --bg:#FAF8F5; --surface:#FFFDF9; --surface2:#F3EFE6;
-  --text:#1F1E1C; --muted:#4A453C; --border:#E6E1D6;
-  --control-border:#8A7B63;
-  --accent:#6B4200; --accent-text:#FFFFFF; --link:#0B4F8A;
-  --verse-num:#6B4200; --highlight:#F5E3B8; --chip:#F0EAD9;
+  --bg:#F1E6CF; --surface:#F6ECD8; --surface2:#EADFC6;
+  --text:#2B2118; --muted:#574631; --border:#D6C29E;
+  --control-border:#7C6647;
+  --accent:#6B4200; --accent-text:#FFF8EA; --link:#0B4F8A;
+  --verse-num:#6B4200; --highlight:#EBD29B; --chip:#EBDCBC;
 }
 *{box-sizing:border-box}
 body{
@@ -6200,7 +6206,7 @@ html[data-dive-mode="kid"] .verses{line-height:1.85}
 .bsb-heading-qa{margin:1.3em 0 .4em}
 #view-read .chapter-heading{margin-top:12px; margin-bottom:8px}
 html[data-theme="dark"]{--highlight:#3E3220}
-html[data-theme="light"]{--highlight:#F7EBCB}
+html[data-theme="light"]{--highlight:#EBD29B}
 
 /* Save/search/audio v351 (Joshua Dec 26, 2026 7:34 PM):
    Save confirms in the button itself with one subtle
@@ -6350,7 +6356,7 @@ html[data-dive-mode="kid"] .verses{line-height:1.82}
 .bsb-heading-ms{margin-top:1.6em}
 .bsb-heading-qa{margin:1.15em 0 .35em}
 html[data-theme="dark"]{--highlight:#352B1D}
-html[data-theme="light"]{--highlight:#FAF0D8}
+html[data-theme="light"]{--highlight:#EBD29B}
 .verse.flash,.verse.sheet-mark,.verse.listen-current{
   box-shadow:inset 3px 0 0 var(--accent);
 }
@@ -6589,8 +6595,8 @@ html[data-theme="dark"]{
   --verse-num:#C9C9C4;
 }
 html[data-theme="light"]{
-  --muted:#55534E; --tertiary:#6B6862;
-  --verse-num:#55534E;
+  --muted:#574631; --tertiary:#67543D;
+  --verse-num:#574631;
 }
 html[data-easy="on"][data-theme="dark"]{
   --muted:#E8E4DC; --tertiary:#CFC8BA;
@@ -6999,10 +7005,10 @@ html[data-theme="dark"]{
   --shadow-primary:0 2px 8px rgba(0,0,0,.32);
 }
 html[data-theme="light"]{
-  --level-page:#FAF8F5;
-  --level-surface:#FFFDF9;
-  --level-raised:#FFFFFF;
-  --level-overlay:#FFFFFF;
+  --level-page:#F1E6CF;
+  --level-surface:#F6ECD8;
+  --level-raised:#FAF2DF;
+  --level-overlay:#FCF7EA;
   --shadow-card:0 1px 4px rgba(60,48,28,.10);
   --shadow-overlay:0 12px 34px rgba(60,48,28,.16);
   --shadow-primary:0 2px 8px rgba(60,48,28,.18);

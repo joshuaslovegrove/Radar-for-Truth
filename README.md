@@ -10566,6 +10566,14 @@ via OpenBible.info are CC BY 4.0. Full list in
     37 MB to about 40 MB (APK 1.0.13 is
     40,095,973 bytes). Cache v472.
 
+225ic. Bible paper light v473 (Joshua
+    Dec 27 2026, 11:28 PM). Light theme was
+    too bright near-white; now warm cream
+    Bible paper (#F1E6CF page, softer raised
+    paper, brown ink), browser chrome follows.
+    Easy reading light keeps high-contrast
+    white. Cache v473.
+
 ## Design hierarchy (for builders)
 
 Moved out of the reader Guide in v377; readers
