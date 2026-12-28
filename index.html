@@ -102,7 +102,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
            the panel. Close returns to the seed exact;
            Settings underneath never scrolls. Every
            control keeps its id and handler. -->
-      <p class="settings-group-head">Appearance, reading &amp; study</p>
+      <p class="settings-group-head">Reading</p>
       <div id="settingsReadingBody" class="settings-reading-open settings-core" role="group" aria-label="Reading settings">
         <!-- Settings compact v362 (Joshua Dec 26 2026,
              8:06 PM): one compact group — text size,
@@ -154,10 +154,10 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         <button id="proseModeToggle" class="settings-switch" type="button" role="switch" aria-checked="false" aria-labelledby="proseModeToggleLabel" ><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span><span class="switch-word">Off</span></button>
       </div>
       </div>
-      <button id="settingsAdvancedBtn" class="settings-seed-pill settings-advanced-btn" type="button" aria-expanded="false" aria-controls="settingsAdvancedBody"><strong>Advanced</strong><span>Easy reading · classroom · marks · Reader Mode</span></button>
+      <button id="settingsAdvancedBtn" class="settings-seed-pill settings-advanced-btn" type="button" aria-expanded="false" aria-controls="settingsAdvancedBody"><strong>Advanced</strong><span>More switches</span></button>
       <div id="settingsAdvancedBody" class="settings-advanced-body hidden">
       <div class="settings-switch-row">
-        <span class="settings-switch-label" id="easySwitchLabel">Easy reading <span class="settings-effect">bigger words &amp; buttons</span></span>
+        <span class="settings-switch-label" id="easySwitchLabel">Easy reading <span class="settings-effect">bigger words, buttons</span></span>
         <button id="easySwitch" class="settings-switch" type="button" role="switch" aria-checked="false" aria-labelledby="easySwitchLabel" ><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span><span class="switch-word">Off</span></button>
       </div>
       <!-- Classroom options v214 (Joshua, Dec 25 2026,
@@ -166,7 +166,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
            open stand as two real choices. Choosing Starter
            resets only classroom unlocks; saved words,
            journal, and progress stay. Scripture never locks. -->
-      <p class="aa-label" id="aaClassroomLabel">Word Panel classroom</p>
+      <p class="aa-label" id="aaClassroomLabel">Classroom</p>
       <div class="aa-row classroom-row" role="group" aria-labelledby="aaClassroomLabel">
         <button id="classroomStarterBtn" class="btn aa-half classroom-option" type="button" aria-pressed="false" aria-label="Word Panel classroom: Starter unlocks">Starter unlocks</button>
         <button id="classroomOpenBtn" class="btn aa-half classroom-option" type="button" aria-pressed="true" aria-label="Word Panel classroom: Everything open (chosen)">✓ Everything open</button>
@@ -174,7 +174,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
       <p class="aa-note settings-advanced-note" id="classroomNote" role="status">Scripture never locks.</p>
       <div class="settings-toggles" role="group" aria-label="Quick switches">
       <div class="settings-switch-row">
-        <span class="settings-switch-label" id="studyMarksToggleLabel">Study marks <span class="settings-effect">underline traced · dots untraced</span></span>
+        <span class="settings-switch-label" id="studyMarksToggleLabel">Study marks <span class="settings-effect">traced underlined, untraced dotted</span></span>
         <button id="studyMarksToggle" class="settings-switch" type="button" role="switch" aria-checked="false" aria-labelledby="studyMarksToggleLabel" ><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span><span class="switch-word">Off</span></button>
       </div>
       <div class="settings-switch-row">
@@ -190,7 +190,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         <button id="questionSwitch" class="settings-switch" type="button" role="switch" aria-checked="true" aria-labelledby="questionSwitchLabel" ><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span><span class="switch-word">On</span></button>
       </div>
       <div class="settings-switch-row">
-        <span class="settings-switch-label" id="journalPromptToggleLabel">Journal prompts <span class="settings-effect">a question while you write</span></span>
+        <span class="settings-switch-label" id="journalPromptToggleLabel">Journal prompts <span class="settings-effect">one question while writing</span></span>
         <button id="journalPromptToggle" class="settings-switch" type="button" role="switch" aria-checked="true" aria-labelledby="journalPromptToggleLabel" ><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span><span class="switch-word">On</span></button>
       </div>
       </div>
@@ -200,18 +200,18 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         <button id="backupReminderDismiss" class="btn" type="button"
           aria-label="Not now — dismiss this backup reminder in Settings">Not now</button>
       </div>
-      <p class="settings-group-head">Backup, offline, privacy &amp; about</p>
+      <p class="settings-group-head">Backup &amp; more</p>
       <div class="settings-seeds settings-summary-rows" role="group" aria-label="Settings sections">
         <button id="settingsListenSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Listen</strong><span id="settingsListenStatus">Normal speed</span></button>
         <button id="settingsBackupSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Backup</strong><span id="settingsBackupStatus">Never backed up</span></button>
         <button id="settingsOfflineSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Offline</strong><span id="settingsOfflineStatus">Offline: checking…</span></button>
-        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v531 · licenses</span></button>
+        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v532 · licenses</span></button>
         <button id="howtoBtn" class="settings-seed-pill settings-guide-seed" type="button"
           data-guide-context="settings" aria-haspopup="dialog"
           aria-expanded="false" aria-controls="seedPopup"
-          aria-label="Guide — levels and guided walks, opens popup"><strong>Guide</strong><span>Pills and Points · walks</span></button>
-        <button id="settingsRequestSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Make a request</strong><span>Ideas · problems · questions</span></button>
-        <button id="settingsAuditorSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Auditor &amp; Legal Specs</strong><span>Checksums · licenses · caveats</span></button>
+          aria-label="Guide — levels and guided walks, opens popup"><strong>Guide</strong><span>Walks · answers</span></button>
+        <button id="settingsRequestSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Make a request</strong><span>Ideas · problems</span></button>
+        <button id="settingsAuditorSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Auditor &amp; Legal Specs</strong><span>Technical details</span></button>
       </div>
       <div id="aaSettingsOffline" class="settings-popup-bodies">
       <div id="settingsListenBody" class="settings-popup-body hidden">
@@ -220,7 +220,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         <option value="">Device default voice</option>
       </select>
       <button id="listenVoiceTest" class="btn aa-full" type="button">Test voice</button>
-      <p class="aa-note settings-advanced-note" id="listenVoiceNote">No list means device default.</p>
+      <p class="aa-note settings-advanced-note" id="listenVoiceNote">Device default if none listed.</p>
       <p class="aa-note" id="listenVoiceTestStatus" role="status"></p>
       <p class="aa-label" id="aaSpeedLabel">Listening speed</p>
       <div class="aa-row settings-speed-row" role="group" aria-labelledby="aaSpeedLabel">
@@ -243,12 +243,12 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
       <div id="settingsBackupBody" class="settings-popup-body hidden">
         <!-- Minimalist cleanup v325: one calm
              sentence; detail stands in Learn more. -->
-        <p class="note"><strong>★ Which button keeps my notes safe? Export (.json)</strong> — Keep that copy outside the browser.</p>
+        <p class="note"><strong>★ Export (.json)</strong> — unencrypted; store private, outside browser.</p>
         <button id="quickExportBackupBtn" class="btn primary hidden" type="button">Quick Export Backup (.json)</button>
-        <p class="note" id="settingsLastBackup" role="status">◐ Backup health: never backed up · restore not tested yet</p>
+        <p class="note" id="settingsLastBackup" role="status">◐ Never backed up · restore untested</p>
         <button id="backupRemindersToggle" class="btn secondary-action" type="button" aria-pressed="true">Reminders on ✓</button>
         <details class="honesty-fold">
-          <summary>Learn more — about this backup file</summary>
+          <summary>Why?</summary>
           <p class="note">One file holds your place, journal,
             plans, and settings, restorable on a new phone.
             Store it in Downloads, Drive, or Files, where
@@ -267,7 +267,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         </details>
         <div class="backup-actions">
           <div class="backup-row">
-            <span class="backup-row-label">★ Recommended — app backup (restores everything):</span>
+            <span class="backup-row-label">★ App backup — restores everything:</span>
             <button id="exportBackupBtn" class="btn primary" type="button" aria-label="Export app backup (.json)">Export (.json)</button>
             <button id="shareBackupBtn" class="btn hidden" type="button" aria-label="Share app backup file">Share</button>
             <button id="importBackupBtn" class="btn" type="button" aria-label="Import app backup">Import</button>
@@ -275,7 +275,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
             <button id="testBackupBtn" class="btn secondary-action" type="button" aria-label="Test a backup file without restoring">Test a backup</button>
           </div>
           <div class="backup-row">
-            <span class="backup-row-label">Same backup, password-locked (backup password):</span>
+            <span class="backup-row-label">Password-locked backup:</span>
             <input id="backupPassword" type="password" autocomplete="new-password" placeholder="Backup password (8+ characters)" aria-label="Backup password, at least 8 characters">
             <button id="backupPasswordShow" class="btn secondary-action" type="button" aria-pressed="false">Show</button>
             <button id="exportEncryptedBtn" class="btn" type="button" aria-label="Export password-encrypted app backup">Export encrypted</button>
@@ -284,17 +284,15 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
             <label class="note recovery-confirm"><input id="recoverySheetConfirm" type="checkbox"> I saved or printed the recovery sheet (or keep the password in a password manager) — without the password this file cannot be opened.</label>
           </div>
           <div class="backup-row">
-            <span class="backup-row-label">Send to another device:</span>
             <button id="sendDeviceBtn" class="btn" type="button">Send to another device</button>
           </div>
           <div class="backup-row" id="autoSaveRow">
-            <span class="backup-row-label">Auto-save backup file:</span>
             <button id="autoSavePickBtn" class="btn" type="button">Pick auto-save file</button>
             <button id="autoSaveOffBtn" class="btn secondary-action hidden" type="button">Turn auto-save off</button>
             <span class="note" id="autoSaveStatus" role="status"></span>
           </div>
           <div class="backup-row">
-            <span class="backup-row-label">Readable journal copy only — does not restore the app:</span>
+            <span class="backup-row-label">Journal copy only — no restore:</span>
             <button id="exportJournalBtn" class="btn" type="button" aria-label="Export journal (.md)">Export (.md)</button>
             <button id="shareJournalBtn" class="btn hidden" type="button" aria-label="Share journal file">Share</button>
           </div>
@@ -328,7 +326,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
              Dec 25 2026, 4:54 AM): one quiet line where
              the promise stands; the why folds one tap
              deeper. No truth removed, only depth moved. -->
-        <p id="offlineHonesty" class="note offline-honesty">Kept files can be cleared by your browser if storage runs low — re-download before travel.</p>
+        <p id="offlineHonesty" class="note offline-honesty">Browser may clear kept files — re-download before travel.</p>
         <details class="honesty-fold" id="offlineHonestyFold">
           <summary>Why? — iPhone/Safari details</summary>
           <p class="note" id="offlineHonestyDetail">Kept by this
@@ -356,7 +354,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
              to what the cache really holds. -->
         <p id="offlineCacheLine" class="note offline-cache-line" role="status"></p>
       </div>
-      <p class="aa-label">Install on this device</p>
+      <p class="aa-label">Install</p>
       <button id="installAppBtn" class="btn aa-full install-open" type="button"
         aria-haspopup="dialog" aria-controls="seedPopup" aria-expanded="false">⬇ Install Radar on this device</button>
       <details class="install-steps-details" id="installSteps">
@@ -367,8 +365,8 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
           same storage, nothing copied.</p>
       </details>
       <div id="androidApkRoad">
-      <p class="aa-label">Android app — stored on the phone, not the browser</p>
-      <p class="note">The Android app (about 40 MB) is the steadiest home for Radar — free, no account, zero permissions.</p>
+      <p class="aa-label">Android app</p>
+      <p class="note">About 40 MB · zero permissions.</p><details class="honesty-fold"><summary>Why?</summary><p class="note">The Android app is the steadiest home for Radar — free, no account, stored on the phone, not the browser.</p></details>
       <details class="honesty-fold">
         <summary>Why the app is steadier</summary>
         <p class="note">Download it here — nobody has to send it to you. Your journal and library live in the app's own
@@ -376,7 +374,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         reach them. Everything works offline from first open — no
         download tiers to choose, no browser clearing what it kept.</p>
       </details>
-      <p class="apk-update-callout"><strong>Update, don't uninstall</strong> — install over the old app so Android keeps your journal, place, and settings.</p>
+      <p class="apk-update-callout"><strong>Update, don't uninstall</strong> — keeps journal and place.</p>
       <a class="btn primary aa-full" href="https://github.com/joshuaslovegrove/Radar-for-Truth/releases/latest/download/Radar-for-Truth.apk" download>⬇ Download the Android app (.apk)</a>
       <button class="btn aa-full check-android-update" type="button">Check for a newer Android app</button>
       <p class="note check-android-status" role="status"></p>
@@ -396,10 +394,10 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
       </div>
       </div>
       <div id="settingsRequestBody" class="settings-popup-body hidden">
-        <p class="note"><strong>1 · No account:</strong> copy the starter, fill it in, paste it where Joshua shared Radar.</p>
-        <p class="note"><strong>2 · GitHub:</strong> open a request form — free account first, requests are public.</p>
-        <p class="note">Name the verse or word and your phone — never post your journal, backup file, or private details.</p>
-        <p class="note">In crisis, reach a trusted person near you or your local emergency number first — Joshua is one person, not a pastor or counselor on call.</p>
+        <p class="note"><strong>1 · No account:</strong> copy, fill, paste where shared.</p>
+        <p class="note"><strong>2 · GitHub:</strong> public form, free account.</p>
+        <p class="note">Name verse and phone. Never post journal or backup.</p>
+        <p class="note">In crisis, trusted person or emergency number first.</p>
         <details class="honesty-fold">
           <summary>Learn more — what this road is for</summary>
           <p class="note">This road is for app problems, ideas, and questions. In a crisis that road is slower than any inbox — a trusted person near you or your local emergency number comes first.</p>
@@ -408,7 +406,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
           <summary>Requesting an ebook? Shelf rule</summary>
           <p class="note"><strong>Requesting an ebook?</strong> Shelf rule: the book must be public domain, or it cannot be added — no exceptions, even for a beloved book. A public-domain book can still be declined if it does not fit the shelf; Joshua decides, and says why. Name the book and author; Radar checks the rights before anything is shelved.</p>
         </details>
-        <label class="aa-label" for="requestStarter">Request starter — copy and fill in</label>
+        <label class="aa-label" for="requestStarter">Request starter</label>
         <textarea id="requestStarter" class="request-starter" rows="7" readonly>Radar for Truth request
 Kind: idea / problem / question
 Verse or word:
@@ -426,12 +424,12 @@ What happened, or what I wish for:</textarea>
         <a class="btn aa-full request-link" href="https://github.com/joshuaslovegrove/Adventure-Bible-Trail-/issues/new/choose" target="_blank" rel="noopener">Adventure Bible Trail requests</a>
       </div>
       <div id="settingsSourcesBody" class="settings-popup-body hidden">
-        <p class="study-popup-intro">Where every word and source comes from.</p>
-        <p class="aa-version">Radar for Truth — v531</p>
-        <p class="note"><button class="btn check-android-update" type="button">Check for a newer Android app</button> — only when you tap; Radar never checks on its own and sends nothing about you.</p>
+        <p class="study-popup-intro">Sources labeled · never guessed.</p>
+        <p class="aa-version">Radar for Truth — v532</p>
+        <p class="note"><button class="btn check-android-update" type="button">Check for a newer Android app</button> — tap only; nothing sent.</p>
         <p class="note check-android-status" role="status"></p>
       <div class="sources-short">
-        <p class="aa-label">The short version</p>
+        <details class="honesty-fold"><summary>Technical details</summary>
         <ul class="bullet-list">
           <li>Scripture is the exact BSB — 66 books,
             1,189 chapters, 31,102 verses, public domain.</li>
@@ -443,7 +441,7 @@ What happened, or what I wish for:</textarea>
             never guessed.</li>
           <li>Literal and Annotated tiers are early drafts,
             labeled wherever they stand.</li>
-        </ul>
+        </ul></details>
         <details class="honesty-fold methodology-fold">
           <summary>How Radar checks its work — methodology</summary>
           <ul class="bullet-list">
@@ -1851,9 +1849,10 @@ What happened, or what I wish for:</textarea>
            stated mission stands where a reader lands in the Guide;
            full points in the Mission & why the BSB seed below. -->
       <section class="guide-mission" aria-label="Our mission">
-        <h3>Our mission</h3>
+        <h3>Mission</h3>
         <p><strong>Help everyday readers know what the Bible
           actually says — and live it.</strong></p>
+        <details class="honesty-fold"><summary>Why?</summary>
         <ul>
           <li><strong>Scripture first:</strong> exact BSB words,
             never rewritten.</li>
@@ -1864,7 +1863,7 @@ What happened, or what I wish for:</textarea>
             offline download.</li>
           <li><strong>Anchored, not overwhelmed:</strong>
             complex underneath, simple for a reader.</li>
-        </ul>
+        </ul></details>
         <button id="guideMissionPill" class="btn guide-mission-pill"
           type="button" aria-haspopup="dialog"
           aria-expanded="false"><strong>Mission &amp; why the BSB</strong><span>4 answers →</span></button>
@@ -1898,9 +1897,9 @@ What happened, or what I wish for:</textarea>
       <section class="guide-start" id="guideStart" aria-label="New here">
         <h3>New here? Three steps, 30 seconds</h3>
         <ol>
-          <li><strong>Read a verse</strong> — Matthew 6:33 stands open.</li>
-          <li><strong>Tap a word</strong> — try <strong>kingdom</strong>; its root opens.</li>
-          <li><strong>Understand and apply it</strong> — Plain sense first, then <strong>Save to Journal</strong>. Skip anytime; Scripture is never locked, and advanced resources wait behind their doors.</li>
+          <li><strong>Read a verse</strong> — Matthew 6:33.</li>
+          <li><strong>Tap a word</strong> — try <strong>kingdom</strong>.</li>
+          <li><strong>Understand and apply it</strong> — Plain sense, Save.</li>
         </ol>
         <details class="honesty-fold">
           <summary>Levels — one goal each</summary>
@@ -1909,10 +1908,10 @@ What happened, or what I wish for:</textarea>
       </section>
       <h3>Find an answer</h3>
       <div class="guide-search">
-        <label for="guideFilter"><strong>Search the Guide</strong></label>
+        <label for="guideFilter"><strong>Search</strong></label>
         <div class="journal-filter-row">
           <input id="guideFilter" type="search" autocomplete="off"
-            placeholder="Type a word — offline, backup, traced…"
+            placeholder="offline, backup, traced…"
             aria-describedby="guideFilterStatus">
           <button id="guideFilterClear" class="btn clear-btn hidden"
             type="button" aria-label="Clear the Guide filter and show all questions">✕</button>
@@ -1935,7 +1934,7 @@ What happened, or what I wish for:</textarea>
       <div id="guideSearchResults" class="guide-search-results hidden" role="group" aria-label="Matching Guide answers"></div>
       <!-- Guide Trail below answers v382 (Meta fresh audit, Joshua Dec 26 2026 9:27 PM): mission, principles, Find an answer lead; Word Walks, Trail, Settings stand below, so help comes before leaving Radar. -->
       <details class="guide-more">
-        <summary>More — Word Walks · Trail · Settings</summary>
+        <summary>More</summary>
       <div class="help-settings-links" role="group"
         aria-label="Settings">
         <button class="btn help-settings-link guide-open-settings" type="button"
@@ -1968,7 +1967,7 @@ What happened, or what I wish for:</textarea>
            the seeds and answers as matching pills. -->
       </details>
       <details class="guide-topics">
-        <summary>All Guide topics</summary>
+        <summary>Topics</summary>
       <div class="settings-seeds guide-seeds guide-accordion-rows" role="group" aria-label="Guide sections">
         <button id="guideMissionSeed" class="settings-seed-pill guide-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Mission &amp; why the BSB</strong><span>Why Radar exists · 4 answers</span></button>
         <button id="guideQuickSeed" class="settings-seed-pill guide-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Quick reference</strong><span>7 steps in order</span></button>

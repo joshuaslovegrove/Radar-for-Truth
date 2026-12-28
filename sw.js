@@ -1,4 +1,4 @@
-/* v531 87/100 review (build announcement 531). */
+/* v532 cut UI copy (build announcement 532). */
 /* v530 Next phase (build announcement 530). */
 /* v527 Deep-link arrival (build announcement 527). */
 /* v526 Repetition/share/contrast/roots (build announcement 526). */
@@ -887,7 +887,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v531";
+const CACHE = "radar-reference-completion-v532";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
@@ -933,7 +933,7 @@ self.addEventListener("activate", e => {
          claim() already fired. */
       try {
         client.postMessage({ type: "radar-build-active",
-          build: 531 });
+          build: 532 });
       } catch (e) { /* tab already gone */ }
     })).catch(() => {}));
 });
