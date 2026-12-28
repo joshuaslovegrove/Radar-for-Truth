@@ -7674,3 +7674,20 @@ html[data-easy="on"] .ges-caution-pill .learn-more-pill{min-height:64px}
 .ebook-keyword:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .ebook-ref{margin:0 2px}
 .ebook-keyword-go{display:block;margin:12px auto;min-height:52px}
+
+/* Journal lock v459: locked Journal shows only the
+   lock card; the form-open state swaps the canvas
+   for the PIN form the same way. */
+#view-journal.journal-locked > *:not(#journalLock),
+#view-journal.journal-lock-form-open > *:not(#journalLock) {
+  display: none;
+}
+.journal-lock { max-width: 34rem; margin: 1rem auto; }
+.journal-lock-label { display: block; margin-top: 1rem;
+  font-weight: 700; }
+.journal-lock-pin { display: block; width: 100%;
+  min-height: 52px; font-size: 1.25rem; letter-spacing: .35em;
+  padding: .5rem .75rem; margin-top: .35rem; }
+.journal-lock-row { display: flex; gap: .75rem;
+  margin-top: 1rem; flex-wrap: wrap; }
+.journal-lock-row .btn { min-height: 52px; }

@@ -10258,6 +10258,24 @@ via OpenBible.info are CC BY 4.0. Full list in
     added; rights are checked before
     anything is shelved. Cache v458.
 
+225ho. Journal lock + backup reminder v459
+    (Joshua Dec 27 2026, 7:26 PM, review
+    friction points). Optional journal PIN
+    lock in the Journal menu: set, change,
+    lock now, remove; leaving the Journal
+    tab relocks; entries are not rendered
+    while locked. Honest limits named in
+    the UI: a screen lock, not encryption;
+    only a salted hash is kept; the record
+    sits outside the radar.* backup prefix,
+    so a backup never carries the PIN and
+    restoring never locks anyone out.
+    Backup reminder now covers small
+    journals: any new saved item 30+ days
+    after the last backup, or 3+ items never
+    backed up, earns the same gentle,
+    dismissible reminder. Cache v459.
+
 ## Design hierarchy (for builders)
 
 Moved out of the reader Guide in v377; readers

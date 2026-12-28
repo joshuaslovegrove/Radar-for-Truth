@@ -3951,7 +3951,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 458;
+const RADAR_BUILD = 459;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -8578,15 +8578,24 @@ function backupSafetyDue() {
   /* v199: >=5 saved items (journal entries and
      saved notes/words since export) and never
      backed up or 30+ days since the last export.
-     Dismiss rests until 5 more items or 30 days. */
+     Dismiss rests until 5 more items or 30 days.
+     v459 (review friction, Joshua Dec 27 2026
+     7:26 PM): small journals count too — any
+     new saved item 30+ days after the last
+     backup, or 3+ items never backed up, is
+     due the same gentle reminder, so clearing
+     browser storage cannot quietly take a
+     small journal that never reached five. */
   const items = savedItemsSinceExport();
-  if (items < 5) return false;
   const s = backupSafetyState();
   const now = Date.now();
-  if (s.lastExportAt &&
-      now - Date.parse(s.lastExportAt) < 30 * 86400000) {
-    return false;
-  }
+  const stale = !s.lastExportAt ||
+    now - Date.parse(s.lastExportAt) >= 30 * 86400000;
+  if (!stale) return false;
+  if (items >= 5) { /* standing v199 road */ }
+  else if (s.lastExportAt && items >= 1) { /* v459 */ }
+  else if (!s.lastExportAt && items >= 3) { /* v459 */ }
+  else return false;
   if (s.dismissedAt) {
     const base = s.itemsAtDismiss ||
       s.entriesAtDismiss || 0;
@@ -14133,6 +14142,10 @@ function showView(view, keepReturn, opts) {
   /* Zero dead ends v63: leaving the Journal by tab retires
      a Doctrine check-in origin, so a later check-in typed
      on his own never grows a return link it did not earn. */
+  if (view !== "journal" &&
+      typeof relockJournal === "function") {
+    relockJournal(); /* v459: leaving Journal relocks */
+  }
   if (view !== "journal" && checkinFromDoctrine) {
     checkinFromDoctrine = false;
     if (els.checkinReturnLink) {
@@ -35477,7 +35490,237 @@ if (els.journalFilterClear) {
     els.journalFilter.focus();
   });
 }
+
+/* Journal lock v459 (review friction, Joshua
+   Dec 27 2026 7:26 PM): an optional PIN screen
+   lock for shared devices. Honest limits named
+   in the UI: this hides the journal on screen,
+   it is not encryption — the words still live
+   in this browser's storage, and an exported
+   backup is plain readable. The lock record
+   sits outside the radar.* backup prefix, so a
+   backup never carries the PIN and restoring a
+   backup never locks anyone out. Only a salted
+   hash is kept, never the PIN itself. Leaving
+   the Journal tab relocks. Cache v459. */
+const JOURNAL_LOCK_KEY = "radar-journal-lock";
+let journalUnlocked = false;
+let journalLockMode = "unlock"; /* unlock|set|change|remove */
+function journalLockRecord() {
+  try {
+    const raw = localStorage.getItem(JOURNAL_LOCK_KEY);
+    if (!raw) return null;
+    const rec = JSON.parse(raw);
+    if (rec && typeof rec.salt === "string" &&
+        typeof rec.hash === "string") return rec;
+  } catch (e) { /* unreadable record: no lock */ }
+  return null;
+}
+async function journalPinHash(salt, pin) {
+  const text = salt + ":" + pin;
+  try {
+    if (crypto && crypto.subtle && crypto.subtle.digest) {
+      const buf = await crypto.subtle.digest("SHA-256",
+        new TextEncoder().encode(text));
+      return Array.from(new Uint8Array(buf))
+        .map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+  } catch (e) { /* fall through to the plain road */ }
+  let h1 = 0x811c9dc5, h2 = 0x01000193;
+  for (let round = 0; round < 4096; round++) {
+    for (let i = 0; i < text.length; i++) {
+      h1 = Math.imul(h1 ^ text.charCodeAt(i), 0x01000193) >>> 0;
+      h2 = Math.imul(h2 ^ (text.charCodeAt(i) + round), 0x85ebca6b) >>> 0;
+    }
+  }
+  return "fnv" + h1.toString(16) + h2.toString(16);
+}
+function journalLockedNow() {
+  return !!journalLockRecord() && !journalUnlocked;
+}
+function paintJournalLock() {
+  const view = document.getElementById("view-journal");
+  const box = document.getElementById("journalLock");
+  if (!view || !box) return;
+  const rec = journalLockRecord();
+  const locked = journalLockedNow();
+  view.classList.toggle("journal-locked", locked);
+  box.classList.toggle("hidden", !locked &&
+    journalLockMode === "unlock");
+  const state = document.getElementById("journalLockState");
+  if (state) {
+    state.textContent = rec
+      ? "journal PIN lock on"
+      : "no journal lock set";
+  }
+  const setBtn = document.getElementById("journalLockSet");
+  const nowBtn = document.getElementById("journalLockNow");
+  const removeBtn = document.getElementById("journalLockRemove");
+  if (setBtn) setBtn.textContent = rec
+    ? "Journal lock — change PIN"
+    : "Journal lock — set a PIN";
+  if (nowBtn) nowBtn.classList.toggle("hidden", !rec);
+  if (removeBtn) removeBtn.classList.toggle("hidden", !rec);
+  if (locked || journalLockMode !== "unlock") {
+    const title = document.getElementById("journalLockTitle");
+    const note = document.getElementById("journalLockNote");
+    const go = document.getElementById("journalLockGo");
+    const cancel = document.getElementById("journalLockCancel");
+    const confirmRow =
+      document.getElementById("journalLockConfirmRow");
+    const honesty =
+      "This is a screen lock, not encryption: " +
+      "it hides the journal here, while the words " +
+      "still live in this browser's storage and " +
+      "an exported backup stays plain readable. " +
+      "The PIN is never carried in a backup, so " +
+      "restoring a backup never locks you out.";
+    if (journalLockMode === "set") {
+      title.textContent = "Set a journal PIN";
+      note.textContent = "Choose 4 to 8 numbers. " + honesty;
+      go.textContent = "Set PIN";
+      confirmRow.classList.remove("hidden");
+      cancel.classList.remove("hidden");
+    } else if (journalLockMode === "change") {
+      title.textContent = "Change journal PIN";
+      note.textContent =
+        "Enter the current PIN, then the new one. " + honesty;
+      go.textContent = "Change PIN";
+      confirmRow.classList.remove("hidden");
+      cancel.classList.remove("hidden");
+    } else if (journalLockMode === "remove") {
+      title.textContent = "Remove journal lock";
+      note.textContent =
+        "Enter the PIN to remove the lock. " + honesty;
+      go.textContent = "Remove lock";
+      confirmRow.classList.add("hidden");
+      cancel.classList.remove("hidden");
+    } else {
+      title.textContent = "Journal locked";
+      note.textContent =
+        "Enter your PIN to open the journal. " +
+        "Forgot it? The lock only guards this " +
+        "screen — restoring your exported backup " +
+        "on a fresh start brings the journal back " +
+        "without a PIN.";
+      go.textContent = "Unlock";
+      confirmRow.classList.add("hidden");
+      cancel.classList.add("hidden");
+    }
+  }
+}
+function openJournalLockForm(mode) {
+  journalLockMode = mode;
+  const view = document.getElementById("view-journal");
+  if (view) view.classList.add("journal-lock-form-open");
+  paintJournalLock();
+  const pin = document.getElementById("journalLockPin");
+  if (pin) { pin.value = ""; pin.focus({ preventScroll: true }); }
+  const confirm = document.getElementById("journalLockConfirm");
+  if (confirm) confirm.value = "";
+  const status = document.getElementById("journalLockStatus");
+  if (status) status.textContent = "";
+}
+function closeJournalLockForm() {
+  journalLockMode = "unlock";
+  const view = document.getElementById("view-journal");
+  if (view) view.classList.remove("journal-lock-form-open");
+  paintJournalLock();
+}
+async function journalLockSubmit() {
+  const pinEl = document.getElementById("journalLockPin");
+  const confirmEl =
+    document.getElementById("journalLockConfirm");
+  const status = document.getElementById("journalLockStatus");
+  const pin = (pinEl.value || "").trim();
+  const sayLock = t => { if (status) status.textContent = t; };
+  const rec = journalLockRecord();
+  const validPin = p => /^[0-9]{4,8}$/.test(p);
+  if (journalLockMode === "set") {
+    if (!validPin(pin)) {
+      sayLock("Use 4 to 8 numbers for the PIN."); return;
+    }
+    if (pin !== (confirmEl.value || "").trim()) {
+      sayLock("The two PINs do not match. Try again.");
+      return;
+    }
+    const salt = Array.from(
+      crypto.getRandomValues(new Uint8Array(12)))
+      .map(b => b.toString(16).padStart(2, "0")).join("");
+    const hash = await journalPinHash(salt, pin);
+    if (!safeLocalSet(JOURNAL_LOCK_KEY,
+        JSON.stringify({ salt, hash }), true)) {
+      sayLock("This browser refused to save the lock. " +
+        "The journal is unchanged."); return;
+    }
+    journalUnlocked = true;
+    closeJournalLockForm();
+    if (els.journalStatus) {
+      els.journalStatus.textContent =
+        "Journal PIN lock set. Leaving the Journal " +
+        "tab locks it again.";
+    }
+    return;
+  }
+  if (!rec) { closeJournalLockForm(); return; }
+  const hash = await journalPinHash(rec.salt, pin);
+  if (hash !== rec.hash) {
+    sayLock("That PIN does not match. Try again.");
+    pinEl.value = "";
+    return;
+  }
+  if (journalLockMode === "unlock") {
+    journalUnlocked = true;
+    closeJournalLockForm();
+    renderJournal();
+    return;
+  }
+  if (journalLockMode === "remove") {
+    safeLocalRemove(JOURNAL_LOCK_KEY);
+    journalUnlocked = false;
+    closeJournalLockForm();
+    if (els.journalStatus) {
+      els.journalStatus.textContent = "Journal lock removed.";
+    }
+    return;
+  }
+  if (journalLockMode === "change") {
+    const next = (confirmEl.value || "").trim();
+    if (!validPin(next)) {
+      sayLock("The new PIN needs 4 to 8 numbers."); return;
+    }
+    const salt = Array.from(
+      crypto.getRandomValues(new Uint8Array(12)))
+      .map(b => b.toString(16).padStart(2, "0")).join("");
+    const nextHash = await journalPinHash(salt, next);
+    if (!safeLocalSet(JOURNAL_LOCK_KEY,
+        JSON.stringify({ salt, hash: nextHash }), true)) {
+      sayLock("This browser refused to save the new PIN.");
+      return;
+    }
+    journalUnlocked = true;
+    closeJournalLockForm();
+    if (els.journalStatus) {
+      els.journalStatus.textContent = "Journal PIN changed.";
+    }
+  }
+}
+function relockJournal() {
+  if (journalLockRecord()) journalUnlocked = false;
+  journalLockMode = "unlock";
+  const view = document.getElementById("view-journal");
+  if (view) view.classList.remove("journal-lock-form-open");
+  paintJournalLock();
+}
+
 function renderJournal() {
+  paintJournalLock();
+  if (journalLockedNow()) {
+    /* v459: locked means locked — entries are not
+       rendered into the page at all until unlock. */
+    els.journalList.innerHTML = "";
+    return;
+  }
   paintJournalFilterClear();
   if (typeof paintJournalAutoChips === "function") {
     paintJournalAutoChips();
@@ -39066,6 +39309,43 @@ function setupBackup() {
       }
     });
   }
+  const journalLockSetBtn = $("journalLockSet");
+  if (journalLockSetBtn) {
+    journalLockSetBtn.addEventListener("click", () => {
+      closeJournalOverflow();
+      openJournalLockForm(journalLockRecord() ? "change" : "set");
+    });
+  }
+  const journalLockNowBtn = $("journalLockNow");
+  if (journalLockNowBtn) {
+    journalLockNowBtn.addEventListener("click", () => {
+      closeJournalOverflow();
+      relockJournal();
+    });
+  }
+  const journalLockRemoveBtn = $("journalLockRemove");
+  if (journalLockRemoveBtn) {
+    journalLockRemoveBtn.addEventListener("click", () => {
+      closeJournalOverflow();
+      openJournalLockForm("remove");
+    });
+  }
+  const journalLockGoBtn = $("journalLockGo");
+  if (journalLockGoBtn) {
+    journalLockGoBtn.addEventListener("click", journalLockSubmit);
+  }
+  const journalLockCancelBtn = $("journalLockCancel");
+  if (journalLockCancelBtn) {
+    journalLockCancelBtn.addEventListener("click",
+      closeJournalLockForm);
+  }
+  ["journalLockPin", "journalLockConfirm"].forEach(id => {
+    const el = $(id);
+    if (el) el.addEventListener("keydown", e => {
+      if (e.key === "Enter") journalLockSubmit();
+    });
+  });
+  paintJournalLock();
   const journalMenuExport = $("journalExportMd");
   if (journalMenuExport) {
     journalMenuExport.addEventListener("click", () => {
@@ -39435,7 +39715,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v458";
+const OFFLINE_CACHE = "radar-reference-completion-v459";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
