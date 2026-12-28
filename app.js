@@ -1,3 +1,17 @@
+/* Goal Levels v500 (Joshua Dec 28 2026
+   6:51-6:53 AM, approved mockup): each
+   Level carries one plain goal — Kid
+   Retell the story, Guided Learn the
+   tools, Expand Study one word whole,
+   Reference Trace the evidence yourself.
+   Goal stands where Level is chosen
+   (Settings note, panel chooser, Guide);
+   doors opened read from existing
+   classroom state, shown plain in
+   Settings and the Guided teacher fold.
+   No streaks, no guilt, nothing withers;
+   level up stays the reader's call.
+   Cache v500. */
 /* Simple panel v499 (Joshua Dec 28 2026
    6:48 AM, approved mockup): the panel
    answers one question at a time — word,
@@ -4287,7 +4301,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 499;
+const RADAR_BUILD = 500;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -11153,6 +11167,33 @@ const DIVE_MODE_NOTES = {
   expand: "Expand: simple study in layman terms — about 50% of the information.",
   heavy: "Reference: the complete deep dive — every source one pill away."
 };
+/* Goal Levels v500: one plain goal per Level,
+   standing where the Level is chosen. Doors
+   opened read the existing classroom state
+   (sectionOpens + explored flags) — additive
+   nothing, backup shape unchanged. Check mark
+   plus words, never color alone. */
+const LEVEL_GOALS = {
+  kid: "Goal: Retell the story — read it, " +
+    "say it back in your own words, then " +
+    "Check it in Scripture.",
+  light: "Goal: Learn the tools.",
+  expand: "Goal: Study one word whole — " +
+    "Root, Branch, and Fruit.",
+  heavy: "Goal: Trace the evidence yourself."
+};
+function doorsOpenedLine() {
+  const o = classroom.sectionOpens || {};
+  const mark = k => ((o[k] || 0) > 0 ||
+    (k === "branch" && classroom.exploredBranch) ||
+    (k === "fruit" && classroom.exploredFruit))
+    ? " ✓" : "";
+  return "Doors opened: Root" + mark("root") +
+    " · Branch" + mark("branch") +
+    " · Fruit" + mark("fruit") +
+    ". No streaks, no guilt — level up " +
+    "when it feels done, your call.";
+}
 function applyDiveMode() {
   document.documentElement.dataset.diveMode = diveMode;
   /* Mode walks v72: Settings and Help paint from the
@@ -11173,7 +11214,10 @@ function applyDiveMode() {
      still names saved-vs-session after it. */
   if (els.diveModeNote) {
     els.diveModeNote.textContent =
-      DIVE_MODE_NOTES[diveMode] +
+      DIVE_MODE_NOTES[diveMode] + " " +
+      LEVEL_GOALS[diveMode] +
+      (diveMode === "kid" ? ""
+        : " " + doorsOpenedLine()) +
       (sessionDiveMode
         ? " " + MODE_LABELS[diveMode] +
           " for this visit (from a link) \u2014 your saved" +
@@ -11321,7 +11365,8 @@ if (els.panelDepthPill) {
      ["expand", "Expand"],
      ["heavy", "Reference"]].forEach(([mode, label]) => {
       list.appendChild(studyPopupChoice(label, null,
-        DIVE_MODE_NOTES[mode],
+        DIVE_MODE_NOTES[mode] + " " +
+        LEVEL_GOALS[mode],
         () => setDiveMode(mode, { explicit: true }),
         diveMode === mode));
     });
@@ -26467,7 +26512,7 @@ function applyQuietPanel(node) {
       ["3. Root", "The original Hebrew or Greek word, and where it first shows up. Its number (like H2617) is just a catalog label for that word."],
       ["4. Branch and Fruit", "Branch: related verses. Fruit: save a note to your Journal."],
       ["5. Compare tiers", "Tap a verse number, then Compare tiers — BSB beside Literal, differences marked."],
-      ["6. Level up when ready", "Expand opens simple study at about half. Reference is the complete deep dive. Guided stays here whenever you want the teacher."]];
+      ["6. Level up when ready", "Each Level has one goal: Guided learn the tools, Expand study one word whole, Reference trace the evidence yourself. Level up when it feels done \u2014 your call, no streaks. Guided stays here whenever you want the teacher."]];
     const tutBox = document.createElement("div");
     tutBox.className = "guided-tutorial";
     const paintTut = () => {
@@ -26543,7 +26588,11 @@ function applyQuietPanel(node) {
     teacherLabel.className = "note teacher-card-label";
     teacherLabel.textContent = "Teacher \u2014 Radar guidance, " +
       "not Scripture and not a source.";
-    card.append(teacherLabel, door);
+    const goalLine = document.createElement("p");
+    goalLine.className = "note teacher-goal-line";
+    goalLine.textContent = LEVEL_GOALS.light +
+      " " + doorsOpenedLine();
+    card.append(teacherLabel, goalLine, door);
     /* Modes v483: Root is Guided's one next
        study action — anchored by weight and
        border, words unchanged. */
@@ -41410,7 +41459,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v499";
+const OFFLINE_CACHE = "radar-reference-completion-v500";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
@@ -43331,7 +43380,9 @@ function setupGuideSearch() {
       grammar:["grammar","morphology","structure"],
       structure:["structure","morphology","grammar"],
       lexicon:["lexicon","word","books","dictionary"],
-      dictionary:["dictionary","lexicon","word","books"]
+      dictionary:["dictionary","lexicon","word","books"],
+      goal:["goal","level","guided","expand","reference","kid"],
+      goals:["goal","level","guided","expand","reference","kid"]
     };
     const qWords = q.split(/\s+/)
       .filter(w => w && !GUIDE_STOP.has(w));

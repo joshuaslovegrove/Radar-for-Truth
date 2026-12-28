@@ -11127,6 +11127,25 @@ via OpenBible.info are CC BY 4.0. Full list in
     Expand 22 to 6, Reference 24 to 7
     (harness-counted). Cache v499.
 
+225xii. Goal Levels v500
+    (Joshua Dec 28 2026, 6:51-6:53 AM,
+    approved mockup): each Level carries
+    one plain goal — Kid Retell the story
+    (then Check it in Scripture), Guided
+    Learn the tools, Expand Study one
+    word whole, Reference Trace the
+    evidence yourself. Goal stands where
+    Level is chosen: Settings note, panel
+    Level chooser, Guide Levels lines,
+    Guided teacher fold. Doors opened
+    (Root/Branch/Fruit, check plus words)
+    read existing classroom state; no new
+    saved keys, backup shape unchanged.
+    No streaks, no guilt, nothing withers;
+    level up stays the reader's call with
+    the existing Ready door. Guide search
+    answers goal/goals. Cache v500.
+
 ## Quality standard — five questions
 
 Every screen, feature, and update must
