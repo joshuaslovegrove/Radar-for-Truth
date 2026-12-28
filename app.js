@@ -1,3 +1,9 @@
+/* First hint + browser escape + pre-warm v509
+   (Joshua Dec 28 2026 1:46-1:50 PM): dotted
+   underline on kingdom first visit, fades on
+   tap; one Copy Link button in webviews;
+   chapter word cache pre-warmed idle.
+   Cache v509. */
 /* Reader/Auditor split + two layers + backup
    banner + export self-check v508 (Joshua
    Dec 28 2026 1:41-1:45 PM): Auditor & Legal
@@ -4061,15 +4067,47 @@ function resolveIn(maps, tok) {
   if (maps.exact[bare]) return maps.exact[bare];
   return maps.form[base(tok)] || null;
 }
+/* Pre-warm v509: chapter words resolve once into
+   a small cache (idle, after render) so a tap
+   reads a ready mapping — no spinner, no shift.
+   Cache clears when a lexicon shard lands, so a
+   pre-lexicon miss never sticks. */
+const chapterWordCache = new Map();
 function entryFor(tok, bookIdx) {
   const meta = BOOKMETA[bookIdx];
   if (!meta) return null;
+  const key = meta.name + "|" + tok;
+  if (chapterWordCache.has(key))
+    return chapterWordCache.get(key);
+  let entry;
   if (meta.name === "Genesis") {
-    return resolveIn(starterMaps, tok) || resolveIn(expandedMaps.OT, tok) ||
+    entry = resolveIn(starterMaps, tok) ||
+      resolveIn(expandedMaps.OT, tok) ||
       resolveIn(lexiconMaps.OT, tok);
+  } else {
+    entry = resolveIn(expandedMaps[meta.testament], tok) ||
+      resolveIn(lexiconMaps[meta.testament], tok);
   }
-  return resolveIn(expandedMaps[meta.testament], tok) ||
-    resolveIn(lexiconMaps[meta.testament], tok);
+  if (lexiconLoaded[meta.testament] || entry)
+    chapterWordCache.set(key, entry);
+  return entry;
+}
+function prewarmChapterWords(texts, atBook) {
+  const run = () => {
+    const seen = new Set();
+    (texts || []).forEach(text => {
+      String(text).split(/[^A-Za-z'\u2019]+/)
+        .forEach(tok => {
+          if (tok && !seen.has(tok)) {
+            seen.add(tok);
+            entryFor(tok, atBook);
+          }
+        });
+    });
+  };
+  if (window.requestIdleCallback)
+    requestIdleCallback(run, { timeout: 800 });
+  else setTimeout(run, 50);
 }
 
 /* ---------- lazy loading ---------- */
@@ -4150,6 +4188,7 @@ function ensureLexicon(testament) {
       byId[e.id] = e;
     });
     lexiconMaps[testament] = buildMaps(entries);
+    chapterWordCache.clear();
     lexiconLoaded[testament] = true;
     lexiconFailed[testament] = false;
   });
@@ -4368,7 +4407,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 508;
+const RADAR_BUILD = 509;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -17582,8 +17621,8 @@ function renderChapter() {
       els.verses.appendChild(p);
     });
   }
-  els.journalRef.textContent = "Reading: " + meta.name + " " + chapter +
-    " (entries note the chapter). Tap @verse, or type @ or a reference like Rom 8:4 — saving turns it into a tappable verse link.";
+  els.journalRef.textContent = "Reading: " +
+    meta.name + " " + chapter + ".";
   if (typeof updateDocumentTitle === "function") {
     updateDocumentTitle();
   }
@@ -17605,6 +17644,7 @@ function renderChapter() {
   if (typeof applySheetMark === "function") applySheetMark();
   if (typeof applyWalkTarget === "function") applyWalkTarget();
   if (typeof applyWelcomePulse === "function") applyWelcomePulse();
+  prewarmChapterWords(texts, bookIdx);
   if (typeof applyListenMark === "function") applyListenMark();
   if (typeof applyBookmarkMarks === "function") applyBookmarkMarks();
   if (typeof applyNoteDots === "function") applyNoteDots();
@@ -41710,7 +41750,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v508";
+const OFFLINE_CACHE = "radar-reference-completion-v509";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
@@ -44417,6 +44457,20 @@ setupFirstChapter();
       !store.get("inAppBannerDismissed", false) &&
       !(typeof trailFocus !== "undefined" && trailFocus)) {
     inAppBanner.classList.remove("hidden");
+    /* Browser escape v509: one button copies the
+       link for the real browser; failure says the
+       menu road plain. */
+    const copyBtnEl =
+      document.getElementById("inAppBannerBtn");
+    if (copyBtnEl) copyBtnEl.addEventListener(
+      "click", () => {
+        copyTextToClipboard(location.href)
+          .then(ok => {
+            copyBtnEl.textContent = ok
+              ? "Copied \u2713 Paste in your browser"
+              : "Copy failed \u2014 tap \u22ef, Open in browser";
+          });
+      });
     const dismissBanner =
       document.getElementById("inAppBannerDismiss");
     if (dismissBanner) dismissBanner.addEventListener(

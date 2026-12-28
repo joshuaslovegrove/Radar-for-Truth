@@ -11290,6 +11290,14 @@ via OpenBible.info are CC BY 4.0. Full list in
     refuses plainly, nothing marked
     backed up. Cache v508.
 
+225yy. First hint v509
+    (Joshua Dec 28 2026, 1:46-1:50 PM):
+    dotted underline on kingdom first
+    visit only, fades on tap; one Copy
+    link button inside webviews;
+    chapter word data pre-warmed idle
+    into a small cache. Cache v509.
+
 ## Quality standard — five questions
 
 Every screen, feature, and update must
