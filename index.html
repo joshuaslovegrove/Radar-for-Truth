@@ -201,7 +201,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         <button id="settingsListenSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Listen</strong><span id="settingsListenStatus">Normal speed</span></button>
         <button id="settingsBackupSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Backup</strong><span id="settingsBackupStatus">Never backed up</span></button>
         <button id="settingsOfflineSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Offline</strong><span id="settingsOfflineStatus">Offline: checking…</span></button>
-        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v479 · licenses</span></button>
+        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v480 · licenses</span></button>
         <button id="howtoBtn" class="settings-seed-pill settings-guide-seed" type="button"
           data-guide-context="settings" aria-haspopup="dialog"
           aria-expanded="false" aria-controls="seedPopup"
@@ -392,14 +392,14 @@ What happened, or what I wish for:</textarea>
       </div>
       <div id="settingsSourcesBody" class="settings-popup-body hidden">
         <p class="study-popup-intro">Where every word and source comes from.</p>
-        <p class="aa-version">Radar for Truth — v479</p>
-        <p class="note">You are running v479. <a href="https://github.com/joshuaslovegrove/Radar-for-Truth/releases/latest" target="_blank" rel="noopener">Check for a newer Android app</a> — only when you tap; Radar never checks on its own and sends nothing.</p>
+        <p class="aa-version">Radar for Truth — v480</p>
+        <p class="note"><a class="sources-android-link" href="https://github.com/joshuaslovegrove/Radar-for-Truth/releases/latest" target="_blank" rel="noopener">Check for a newer Android app ↗</a> — only when you tap; Radar never checks on its own and sends nothing.</p>
         <div class="study-popup-choices">
           <button id="bsbCountsChoice" class="study-popup-choice"
             type="button" aria-haspopup="dialog"
             aria-controls="seedPopup" aria-expanded="false">
             <strong>All 66 books — verse counts</strong>
-            <span class="study-popup-state">1,189 chapters · 31,102 verses</span>
+            <span class="study-popup-state">Chapters and verses, book by book</span>
           </button>
         </div>
         <div id="bsbCountsBody" class="hidden">
@@ -501,7 +501,8 @@ What happened, or what I wish for:</textarea>
         </ul>
       </div>
       <details class="faq-details sources-auditor-fold">
-        <summary>Auditor detail — checksums, counts &amp; licenses</summary>
+        <summary>Auditor detail — checksums &amp; licenses</summary>
+        <p class="note sources-scroll-cue">Long list — keep scrolling inside this panel; an end marker stands at the bottom ↓</p>
       <div class="about-body credits-body">
         <ul class="credits-list">
           <li><strong>Scripture — the exact BSB claim, pinned:</strong>
@@ -912,6 +913,7 @@ What happened, or what I wish for:</textarea>
           say how counts are figured — English-form mentions, not lemma occurrences. Root pictures are background
           only — context gives the meaning; debated roots are
           omitted or marked uncertain.</p>
+        <p class="note sources-end-marker">End of auditor detail ✓</p>
       </div>
       </details>
       </div>

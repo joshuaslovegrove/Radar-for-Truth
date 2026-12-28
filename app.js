@@ -1,3 +1,13 @@
+/* Claude screenshot v480 (Joshua Dec 28 2026
+   1:46 AM, fix what's real): Offline tile
+   reads calm with counts kept, Settings
+   tiles stack title over subtitle so words
+   stop wrapping into columns, Sources
+   counts and version said once, Android
+   link styled, auditor fold tightened with
+   scroll cue and end marker. Honesty
+   labels and auditor facts stand whole.
+   Cache v480. */
 /* Claude remaining v479 (Joshua Dec 28 2026
    1:31 AM, fix what's real): Sources opens
    with a short version a general reader can
@@ -3996,7 +4006,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 479;
+const RADAR_BUILD = 480;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -40677,7 +40687,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v479";
+const OFFLINE_CACHE = "radar-reference-completion-v480";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
@@ -40999,14 +41009,15 @@ function offlineStatusText(kept, total, downloaded,
   if (downloaded) {
     return kid
       ? "Offline: ask a grown-up to download again"
-      : "Offline: update downloaded — re-download (" +
-        kept + " of " + total + " kept)";
+      : "Offline: " + kept + " of " + total +
+        " files kept — download again to top up " +
+        "after the update";
   }
   if (kept > 0) {
     return kid
       ? "Offline: partly downloaded"
-      : "Offline: partially downloaded — " + kept +
-        " of " + total + " kept";
+      : "Offline: " + kept + " of " + total +
+        " files kept — download more anytime";
   }
   return kid
     ? "Offline: not downloaded yet"
@@ -41026,10 +41037,12 @@ function offlineShortText() {
         offlineCoreFileList().length) {
     return "Core Bible & Guided ready \u2713";
   }
-  if (store.get("offlineDownloadedAt", "")) return "Offline: re-download needed — " +
-    offlineKeptLast + " of " + total + " files kept";
-  if (offlineKeptLast > 0) return "Offline: partly kept — " +
-    offlineKeptLast + " of " + total + " files";
+  if (store.get("offlineDownloadedAt", ""))
+    return "Offline: " + offlineKeptLast + " of " +
+      total + " files kept — tap to top up";
+  if (offlineKeptLast > 0)
+    return "Offline: " + offlineKeptLast + " of " +
+      total + " files kept";
   return "Offline: not downloaded yet — choose Core or Full";
 }
 /* Editorial labels v179 (Joshua, Dec 25 2026,

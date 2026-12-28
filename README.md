@@ -10669,6 +10669,29 @@ via OpenBible.info are CC BY 4.0. Full list in
     backup line are said once per
     surface. Cache v479.
 
+225ij. Claude screenshot v480 (Joshua
+    Dec 28 2026, 1:46 AM, fix what's
+    real). Claude's screenshot catches
+    checked in source. Real friction
+    fixed: the Settings Offline tile
+    reads calm with counts kept (tap to
+    top up, not re-download needed);
+    Settings tiles stack title over
+    subtitle so words stop wrapping
+    into three-line columns, and the
+    Advanced label keeps its gap from
+    its description; Sources counts
+    and version are said once; the
+    Android link is styled as an app
+    link with underline and arrow; the
+    auditor fold headings are tight,
+    its toggle keeps one rhythm open
+    or closed, and a scroll cue plus
+    end marker stand so the bottom is
+    reachable. Honesty labels,
+    checksums, and auditor facts stand
+    whole. Cache v480.
+
 ## Design hierarchy (for builders)
 
 Moved out of the reader Guide in v377; readers

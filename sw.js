@@ -1,3 +1,4 @@
+/* v480 Claude screenshot (calm Offline tile, tile layout, Sources dedupe, auditor fold; build announcement 480). */
 /* v479 Claude remaining (Sources short version first, auditor detail folded, Guide repeats trimmed; build announcement 479). */
 /* v477 Grok remaining (plain shared passage lands clean, Study verse-tool map; build announcement 477). */
 /* v475 Bold text toggle (reader choice, semibold default; build announcement 475). */
@@ -853,7 +854,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v479";
+const CACHE = "radar-reference-completion-v480";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
@@ -899,7 +900,7 @@ self.addEventListener("activate", e => {
          claim() already fired. */
       try {
         client.postMessage({ type: "radar-build-active",
-          build: 479 });
+          build: 480 });
       } catch (e) { /* tab already gone */ }
     })).catch(() => {}));
 });
