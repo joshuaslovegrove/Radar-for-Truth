@@ -1,3 +1,13 @@
+/* Peek polish v511 (Joshua Dec 28 2026
+   1:58-2:00 PM): opening a verse peek
+   collapses its sibling in the same
+   list; scroll-into-view guard block
+   nearest (reduced motion instant);
+   Branch pre-fetches top references'
+   books idle so taps open from memory;
+   peek expands grid-template-rows
+   0fr to 1fr, no height animation.
+   Cache v511. */
 /* Snappy study v510 (Joshua Dec 28 2026
    1:50-1:57 PM): stepping skips untraced
    connectors, verse peeks morph inline
@@ -4417,7 +4427,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 510;
+const RADAR_BUILD = 511;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -22311,7 +22321,16 @@ function versePeekCard(r, endV, openFn) {
   close.textContent = "✕";
   close.setAttribute("aria-label",
     "Close preview of " + refText(r));
-  close.addEventListener("click", () => card.remove());
+  close.addEventListener("click", () => {
+    const scope = card.closest(".ref-preview-list") ||
+      card.parentElement;
+    if (scope) scope.querySelectorAll("[data-peek-btn]")
+      .forEach(b => {
+        b.setAttribute("aria-expanded", "false");
+        b.classList.remove("peek-open");
+      });
+    card.remove();
+  });
   head.append(headSlot, title, close);
   const body = document.createElement("p");
   body.className = "verse-peek-text";
@@ -22323,7 +22342,10 @@ function versePeekCard(r, endV, openFn) {
   open.setAttribute("aria-label",
     "Open " + refText(r) + " in the reader");
   open.addEventListener("click", () => openFn());
-  card.append(head, body);
+  const inner = document.createElement("div");
+  inner.className = "verse-peek-inner";
+  inner.append(head, body);
+  card.appendChild(inner);
   /* Surrounding paragraph v334: peek context
      stands behind its toggle, calm by default. */
   const peekWrap = document.createElement("div");
@@ -22344,7 +22366,7 @@ function versePeekCard(r, endV, openFn) {
       : "Show surrounding paragraph";
   });
   peekWrap.appendChild(peekBtn);
-  card.append(peekWrap, open);
+  inner.append(peekWrap, open);
   ensureBook(r[0]).then(() => {
     const last = Math.max(r[2], endV || r[2]);
     const parts = [];
@@ -22399,23 +22421,50 @@ function versePeekCard(r, endV, openFn) {
   return card;
 }
 function togglePeek(host, r, endV, openFn, btn) {
-  const existing = host.querySelector(
+  /* Peek polish v511: one peek open per list —
+     opening Galatians 4:6 collapses Romans
+     8:15 in the same list, aria included. */
+  const scope = (btn &&
+    btn.closest(".ref-preview-list")) ||
+    host.closest(".ref-preview-list") || host;
+  const existing = scope.querySelector(
     '.verse-peek[data-ref="' + r.join(".") + '"]');
   const paintBtn = open => {
-    host.querySelectorAll("[data-peek-btn]").forEach(b => {
+    scope.querySelectorAll("[data-peek-btn]").forEach(b => {
       const on = open && b === btn;
       b.setAttribute("aria-expanded", on ? "true" : "false");
       b.classList.toggle("peek-open", on);
     });
   };
   if (existing) { existing.remove(); paintBtn(false); return; }
-  host.querySelectorAll(".verse-peek")
+  scope.querySelectorAll(".verse-peek")
     .forEach(p => p.remove());
   const card = versePeekCard(r, endV, openFn);
   const row = btn && btn.closest(".ref-list");
   if (row && row.parentNode === host) row.after(card);
   else host.appendChild(card);
   paintBtn(true);
+  /* Grid-rows expand next frame (v511), then
+     scroll guard: whole verse + action bar
+     visible, block nearest, reduced-motion
+     instant. Text load re-guards once. */
+  const reduceMotion = window.matchMedia &&
+    window.matchMedia(
+      "(prefers-reduced-motion: reduce)").matches;
+  const guard = () => {
+    if (!card.isConnected || !card.scrollIntoView) return;
+    try {
+      card.scrollIntoView({ block: "nearest",
+        behavior: reduceMotion ? "auto" : "smooth" });
+    } catch (e) { /* older browser: peek stands */ }
+  };
+  if (reduceMotion) { card.classList.add("peek-in"); guard(); }
+  else requestAnimationFrame(() => {
+    card.classList.add("peek-in");
+    setTimeout(guard, 160);
+  });
+  card.dataset.peekGuard = "1";
+  setTimeout(guard, 700);
   /* Starter unlock v135: peeking at a cross-
      reference is Branch explored, and Fruit
      opens — deferred render so the peek the
@@ -27946,6 +27995,17 @@ function refChips(refs, limit, forms, previewCap, opts) {
     return wrap;
   }
   const shown = refs.slice(0, limit);
+  /* Peek polish v511: pre-fetch top 10 visible
+     references' book shards idle on Branch
+     open, so a peek tap reads from memory.
+     Honest: first open may still wait on a
+     shard not yet landed; no timing claimed. */
+  const prefetchBooks = [...new Set(
+    shown.slice(0, 10).map(r => r[0]))];
+  const idle = window.requestIdleCallback ||
+    (fn => setTimeout(fn, 50));
+  idle(() => prefetchBooks.forEach(b =>
+    ensureBook(b).catch(() => {})));
   const list = document.createElement("div");
   list.className = "ref-preview-list";
   shown.slice(0, cap).forEach(r => list.appendChild(refPreviewItem(r, forms)));
@@ -34175,8 +34235,11 @@ function appendSenses(parent, numbers, opts) {
             b.setAttribute("aria-label",
               "Preview " + refText(r.ref) +
               ", where STEPBible glosses this word " + r.gloss);
+            b.dataset.peekBtn = "1";
+            b.setAttribute("aria-expanded", "false");
             b.addEventListener("click", () =>
-              togglePeek(peekHost, r.ref, null, () => refJump(r.ref)));
+              togglePeek(peekHost, r.ref, null,
+                () => refJump(r.ref), b));
             li.appendChild(b);
             list.appendChild(li);
           });
@@ -41877,7 +41940,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v510";
+const OFFLINE_CACHE = "radar-reference-completion-v511";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library

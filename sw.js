@@ -1,4 +1,4 @@
-/* v510 Snappy study (build announcement 510). */
+/* v511 Peek polish (build announcement 511). */
 /* v509 First hint, browser escape, pre-warm (build announcement 509). */
 /* v508 Reader/Auditor split, two layers, backup banner, export self-check (build announcement 508). */
 /* v507 Micro-copy (one short sentence standing, detail in folds; build announcement 508). */
@@ -874,7 +874,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v510";
+const CACHE = "radar-reference-completion-v511";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
@@ -920,7 +920,7 @@ self.addEventListener("activate", e => {
          claim() already fired. */
       try {
         client.postMessage({ type: "radar-build-active",
-          build: 510 });
+          build: 511 });
       } catch (e) { /* tab already gone */ }
     })).catch(() => {}));
 });

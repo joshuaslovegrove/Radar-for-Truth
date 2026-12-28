@@ -11312,6 +11312,16 @@ via OpenBible.info are CC BY 4.0. Full list in
     transitions, tab scroll kept.
     Cache v510.
 
+225zzz. Peek polish v511
+    (Joshua Dec 28 2026, 1:58-2:00 PM):
+    opening a verse peek collapses its
+    sibling in the same list; scroll
+    guard block nearest, reduced-motion
+    instant; Branch pre-fetches top 10
+    references' books idle; peek expands
+    grid-template-rows 0fr to 1fr, no
+    height animation. Cache v511.
+
 ## Quality standard — five questions
 
 Every screen, feature, and update must

@@ -7883,3 +7883,16 @@ html[data-easy="on"] .simple-door-head{min-height:76px}
 .chip.peek-open{font-weight:800;text-decoration:underline}
 @keyframes peek-open{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion: reduce){.verse-peek{animation:none}}
+
+/* Peek polish v511: grid-template-rows
+   0fr -> 1fr expand, no height:auto
+   animation, no layout thrashing;
+   reduced motion rests open instantly. */
+.verse-peek{display:grid;grid-template-rows:0fr;
+  transition:grid-template-rows 150ms ease-out;
+  animation:none;padding:0}
+.verse-peek.peek-in{grid-template-rows:1fr}
+.verse-peek-inner{min-height:0;overflow:hidden;
+  padding:12px 14px}
+@media (prefers-reduced-motion: reduce){
+  .verse-peek{transition:none;grid-template-rows:1fr}}
