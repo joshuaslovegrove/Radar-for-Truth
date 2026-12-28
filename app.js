@@ -1,3 +1,12 @@
+/* Inline accordion parity v513 (Joshua Dec 28 2026
+   3:00 PM): Root/Branch drawers, lexicon and
+   dictionary pills, Fruit, Who & Where full
+   entry, and points pills inside the panel all
+   expand inline in the one panel layer — no
+   popup, no nested popup in Root/Branch paths.
+   First mention already peeks inline. Guide and
+   explainer wording names the inline truth.
+   Cache v513. */
 /* Level hierarchy v512 (Joshua Dec 28 2026
    2:08-2:11 PM): Kid/Guided strict single-open,
    Expand collapses within Root/Branch/Fruit
@@ -4438,7 +4447,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 512;
+const RADAR_BUILD = 513;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -11306,7 +11315,7 @@ const MODE_LABELS = {
   heavy: "Reference"
 };
 const DIVE_MODE_NOTES = {
-  kid: "Kid: short meaning, story, Listen. No Root/Branch popups.",
+  kid: "Kid: short meaning, story, Listen. No Root/Branch doors.",
   light: "Guided: the teacher — about 10\u201315% of the information, teaching how to use the resources.",
   expand: "Expand: simple study in layman terms — about 50% of the information.",
   heavy: "Reference: the complete deep dive — every source one pill away."
@@ -15309,102 +15318,45 @@ function makeDrawer(parent, layer, label, legacyLayers, explainerKey) {
   const migrated = (legacyLayers || []).some(id =>
     foldIsOpen("foldDrawer", id, false));
   const isSheetDrawer = layer === "meaning" || layer === "threads";
-  /* Panel drawer popups v213 (Joshua, Dec 25 2026,
-     ~12:32 PM screenshot: "Can original word,
-     related verses and save & note get their own
-     popups"). Root and Branch pills break open
-     into the centered seed popup — content and
-     choice pills inside, Close / swipe / backdrop /
-     Escape returns to the pill exact, panel
-     underneath never scrolls. Momentary, never
-     remembered open, Guided and Reference alike;
-     Reference depth lives in the pill chains
-     inside. Guided walks keep the inline drawer
-     so their exact steps stand alone. */
-  const popupDrawer = isSheetDrawer && !walk;
-  let fold;
-  if (popupDrawer) {
-    head.setAttribute("aria-haspopup", "dialog");
-    head.setAttribute("aria-controls", "seedPopup");
-    let open = false;
-    const paint = () => {
-      head.setAttribute("aria-expanded",
-        open ? "true" : "false");
-      head.textContent = (open ? "\u25be " : "\u25b8 ") + label;
-      head.setAttribute("aria-label", label + (open
-        ? ", open popup. Close returns to this pill."
-        : ", closed \u2014 tap to open its popup"));
-    };
-    fold = {
-      set(v) {
-        const want = !!v;
-        if (want) {
-          if (open && seedPopupState &&
-              seedPopupState.body === body) return;
-          open = true; paint();
-          const ok = openSeedPopup(head, body, label,
-            () => { open = false; paint(); });
-          if (!ok) {
-            open = false; paint();
-            body.classList.add("hidden");
+  /* Inline accordion parity v513: Root and
+     Branch drawers expand inline in the panel —
+     no popup over the panel, no nested popup
+     inside. Level rules: Kid/Guided strict
+     single-open, Expand lets Root and Branch
+     stand together, Reference multi-open. */
+  const heavySheet = isSheetDrawer && diveMode === "heavy";
+  const fold = wireFold(head, body, "foldDrawer", layer, label,
+    migrated, open => {
+      if (open && isSheetDrawer &&
+          (diveMode === "light" || diveMode === "kid")) {
+        const closedAbove = sheetDrawers.some(d => d !== fold && d.open &&
+          sheetDrawers.indexOf(d) < sheetDrawers.indexOf(fold));
+        sheetDrawers.forEach(d => {
+          if (d !== fold && d.open) {
+            const above = sheetDrawers.indexOf(d) <
+              sheetDrawers.indexOf(fold);
+            d.set(false, above ? { instant: true } : undefined);
           }
-        } else if (seedPopupState &&
-            seedPopupState.body === body) {
-          closeSeedPopup(false);
-        } else {
-          open = false; paint();
-          body.classList.add("hidden");
-        }
-      },
-      get open() { return open; }
-    };
-    head.addEventListener("click", () => fold.set(!open));
-    body.classList.add("hidden");
-    paint();
-  } else {
-    const heavySheet = isSheetDrawer && diveMode === "heavy";
-    fold = wireFold(head, body, "foldDrawer", layer, label,
-      migrated, open => {
-        /* Dive modes v68: exclusive drawers are Light's
-           calm; Heavy lets both stand open together. */
-        if (open && isSheetDrawer && diveMode !== "heavy") {
-          const closedAbove = sheetDrawers.some(d => d !== fold && d.open &&
-            sheetDrawers.indexOf(d) < sheetDrawers.indexOf(fold));
-          sheetDrawers.forEach(d => {
-            if (d !== fold && d.open) {
-              const above = sheetDrawers.indexOf(d) <
-                sheetDrawers.indexOf(fold);
-              d.set(false, above ? { instant: true } : undefined);
-            }
-          });
-          /* Dive fine tune v65: switching drawers closes the
-             one above, so this head jumps up the sheet and the
-             scroll spot lands mid-body. Anchor the tapped head
-             near the top of the sheet body instead — the reader
-             keeps their place in the flow. Instant, never
-             animated, so reduced motion is honored by shape. */
-          if (closedAbove && els.panelBody) {
-            const bodyRect = els.panelBody.getBoundingClientRect();
-            const headRect = head.getBoundingClientRect();
-            if (bodyRect.height && headRect.height) {
-              els.panelBody.scrollTop += headRect.top - bodyRect.top - 8;
-            }
+        });
+        if (closedAbove && els.panelBody) {
+          const bodyRect = els.panelBody.getBoundingClientRect();
+          const headRect = head.getBoundingClientRect();
+          if (bodyRect.height && headRect.height) {
+            els.panelBody.scrollTop += headRect.top - bodyRect.top - 8;
           }
         }
-      }, heavySheet,
-      /* Seed explainers v102: fresh Light dive, calm start */
-      isSheetDrawer && (diveMode === "light" ||
-        diveMode === "expand") && sheetFreshDive);
-  }
+      }
+    }, heavySheet,
+    isSheetDrawer && (diveMode === "light" ||
+      diveMode === "expand") && sheetFreshDive);
   if (isSheetDrawer) {
     fold.head = head;
     fold.layer = layer;
     sheetDrawers.push(fold);
-    /* Both-open memory from before v64 resolves to the
-       first drawer; single-open memory is kept.
-       Popup drawers start closed, so nothing to
-       resolve there. */
-    if (!popupDrawer && diveMode !== "heavy" && fold.open &&
+    /* Both-open memory resolves to the first
+       drawer in strict single-open Levels. */
+    if ((diveMode === "light" || diveMode === "kid") &&
+        fold.open &&
         sheetDrawers.some(d => d !== fold && d.open)) {
       fold.set(false, { instant: true });
     }
@@ -15426,14 +15378,10 @@ function makeDrawer(parent, layer, label, legacyLayers, explainerKey) {
          next seed. Root looked around -> Branch;
          Branch expanded -> explored toward Heavy. */
       if (layer === "meaning") {
-        /* v213: Root stands in its popup — unlock
-           refreshes the locked seed in place, never
-           re-renders the panel under the popup. */
         classroomUnlock("branch",
           "\u25b2 Related verses opened — Branch: " +
           "you tapped Root " +
-          "and looked around.",
-          popupDrawer ? { deferRender: true } : undefined);
+          "and looked around.");
       } else {
         classroomExplored("branch");
       }
@@ -15804,11 +15752,12 @@ function setupLearnMorePopups() {
     if (!body) return;
     const title = pill.dataset.learnTitle ||
       pill.textContent.trim();
-    /* Two layers max v508: inside a popup, points
-       expand inline as an accordion — no third
-       modal layer over the Word Panel. */
-    if (seedPopupState &&
-        seedPopupState.body.contains(pill)) {
+    /* Inline accordion parity v513: inside the
+       Word Panel (or a popup), points expand
+       inline — no modal layer over the panel. */
+    if ((seedPopupState &&
+        seedPopupState.body.contains(pill)) ||
+        pill.closest("#panelBody")) {
       const openNow = body.classList.contains("hidden");
       body.classList.toggle("hidden", !openNow);
       pill.setAttribute("aria-expanded",
@@ -15915,19 +15864,24 @@ function seedPill(parent, key, glyph, label, opts) {
   body.className = "seed-pill-body";
   body.id = "seed-pill-" + key;
   head.setAttribute("aria-controls", body.id);
-  if (opts.popup) {
+  /* Inline accordion parity v513: every seed
+     pill in the Word Panel — Root lexicon,
+     Branch threads, Fruit — expands inline in
+     the one panel layer. Popup pills outside
+     the panel (Garden, hinge) keep their popup. */
+  const panelInline = /^(fruit|morph-ribbon|threads-|strongs|concrete-picture|dict-|senses-|gesenius|fuerst|thayer|isbe|verse-match|commentary-|context-|heavy-block)/.test(key);
+  if (opts.popup && !panelInline) {
     head.setAttribute("aria-haspopup", "dialog");
   }
-  /* Seed popups v121: popup pills always start
-     closed (momentary, never remembered open);
-     guided walks keep them inline open to teach. */
-  const popupMode = !!opts.popup && !opts.inlineOpen &&
+  const popupMode = !!opts.popup && !panelInline &&
+    !opts.inlineOpen &&
     (!walk || walk.mode === "heavy");
   const expandable = isExpandablePillKey(key);
   let inlineAll = expandable && heavyExpandAll &&
     diveMode === "heavy" && !walk;
   let open = inlineAll || opts.inlineOpen ? true
-    : popupMode ? false
+    : popupMode || (opts.popup && panelInline &&
+        !opts.forceOpen) ? false
     : opts.alwaysClosed ? false
     : opts.forceOpen ? true
     : (opts.freshClosed && sheetFreshDive) ? false
@@ -16177,7 +16131,7 @@ const WALK_DEFS = {
     place: [0, 1, 1],
     steps: {
       1: "Step 1 of 4 — Tap “created” in Genesis 1:1. The panel opens full screen, the verse pinned at the top — ◎ On your radar, your word marked.",
-      2: "Step 2 of 4 — Tap Root — original word in the path up top. It opens the Root popup, where the word came from. Any ? explains its part in place.",
+      2: "Step 2 of 4 — Tap Root — original word in the path up top. It opens Root inline, where the word came from. Any ? explains its part in place.",
       3: "Step 3 of 4 — Tap Branch — related verses in the path up top. It opens related verses, where the word travels.",
       4: "Step 4 of 4 — Tap Save to Journal, pinned at the foot of the panel. Saving keeps this word in Saved words on Study.",
       5: "Walk complete ✓ Word, original word, related verses, save. Your ✓ Completed badge stands on the Word Walks pill in the Guide. Swipe the panel left or right to step word to word; Close returns you to your exact place in reading."
@@ -26787,19 +26741,13 @@ function buildJumpBar(node) {
         (isRoot
           ? "Original word (Root): senses and lexicon"
           : "Related verses (Branch): Scripture Threads and echoes") +
-          (walk ? " — jump there and open it"
-                : " — tap to open its popup"),
+          " — jump there and open it",
         () => {
           if (d.head.getAttribute("aria-expanded") !== "true") {
             d.head.click();
           }
-          /* v213: popup drawer — panel underneath
-             never scrolls. Walk drawer jumps as
-             before. */
-          if (!d.head.hasAttribute("aria-haspopup")) {
-            jumpToPanelTarget(
-              d.head.closest(".drawer-row") || d.head);
-          }
+          jumpToPanelTarget(
+            d.head.closest(".drawer-row") || d.head);
         }, d.head.closest(".drawer-row") || d.head);
     });
     const lockedBranch = els.panelBody.querySelector(
@@ -28982,7 +28930,7 @@ const PANEL_EXPLAINERS = {
       "(transliteration), Strong's number, and English-" +
       "form mention count by the counting rule stated " +
       "(not a lemma occurrence count) " +
-      "in the Root popup (Original word — Root & word books (lexicon)). The number is the shared " +
+      "in Root (Original word — Root & word books (lexicon)). The number is the shared " +
       "key: search it for every verse with this word. " +
       "The English-to-original-word match comes from " +
       "STEPBible TAHOT/TAGNT word matching, not a " +
@@ -29006,12 +28954,12 @@ const PANEL_EXPLAINERS = {
       "is Radar editorial guidance in modern terms, " +
       "labeled as such; traced-only words carry none. " +
       "The exact dictionary wording waits in " +
-      "the Root popup (Original word — Root & word books (lexicon)), labeled with its year.",
+      "Root (Original word — Root & word books (lexicon)), labeled with its year.",
     heavy: "Plain sense: original summary wording, " +
       "1-2 sentences, generated from the Strong's " +
       "meaning at its core and checked against it. The dictionary wording " +
       "itself, senses, and dictionaries stand labeled " +
-      "in the Root popup (Original word — Root & word books (lexicon))."
+      "in Root (Original word — Root & word books (lexicon))."
   },
   first: {
     kid: "The star pill beside Listen shows the " +
@@ -29042,18 +28990,18 @@ const PANEL_EXPLAINERS = {
       "own pills, closed until needed, and the Root " +
       "picture last. All background " +
       "help, never Scripture. Tap the Root pill and " +
-      "it breaks open into its own popup; dictionary " +
-      "pills inside open one nested popup, and Close " +
-      "returns you exact — the panel never scrolls.",
-    heavy: "Original word — Root & word books (lexicon) breaks open into its popup in Reference: " +
+      "it expands right here in the panel; dictionary " +
+      "pills inside expand inline too — no popup, " +
+      "your place never moves.",
+    heavy: "Original word — Root & word books (lexicon) expands inline in Reference: " +
       "summary card and source bar first, then " +
       "BDB/Abbott-Smith senses with Greek Old Testament " +
       "(Septuagint) links, exact Strong's dictionary " +
       "wording and full entry, Gesenius or Thayer, " +
       "Easton, Smith, the ISBE encyclopedia, and " +
       "Josephus/Philo context as choice pills inside, " +
-      "root picture with its guard last — tap one for its " +
-      "nested popup, or Expand all inside the popup " +
+      "root picture with its guard last — tap one and it " +
+      "expands inline, or Expand all " +
       "to compare in one scroll. Every source " +
       "labeled; dated scholarship, not proof."
   },
@@ -29065,14 +29013,14 @@ const PANEL_EXPLAINERS = {
       "related words, the OT \u2194 NT link, and " +
       "Treasury cross-references for your verse, " +
       "with See every verse last. " +
-      "Tap the Branch pill and it breaks open into " +
-      "its own popup; See it, Thread forward, Echoes, " +
+      "Tap the Branch pill and it expands right " +
+      "here in the panel; See it, Thread forward, Echoes, " +
       "and Treasury stand as choice pills inside, each " +
-      "opening one nested popup. " +
+      "expanding inline. " +
       "Patterns are echoes to trace, never " +
       "fulfillment claims. Tap a verse to peek; " +
       "Open in Read travels there.",
-    heavy: "Related verses — Branch · Scripture Threads breaks open into its popup in Reference, in order: " +
+    heavy: "Related verses — Branch · Scripture Threads expands inline in Reference, in order: " +
       "See it in the Bible, Thread forward, Echoes & " +
       "related words, OT \u2194 NT Greek Old Testament " +
       "(Septuagint) links, Treasury, JFB full " +
@@ -29080,8 +29028,8 @@ const PANEL_EXPLAINERS = {
       "sections labeled as commentary, then the " +
       "See every verse pill last. See it, Thread " +
       "forward, Echoes, Treasury, and commentary stand " +
-      "as choice pills inside — nested popups, one " +
-      "level, Close returns to Branch exact. " +
+      "as choice pills inside — each expands inline " +
+      "in the panel. " +
       "Echoes, never claims."
   },
   question: {
@@ -29103,14 +29051,14 @@ const PANEL_EXPLAINERS = {
       "your note together, and you stay right here.",
     light: "Note: capture without leaving. There " +
       "is one save only — Save to Journal, in this " +
-      "popup and pinned below, saves the word and " +
+      "panel and pinned below, saves the word and " +
       "your note together, stamped with this verse. " +
       "Typed references like John 3:16 become " +
       "tappable verse links. Drafts keep on this " +
       "device until saved. Tag chips are optional.",
     heavy: "Note: in-sheet capture, verse-stamped. " +
       "One save only: Save to Journal — in this " +
-      "popup and pinned below, one handler — " +
+      "panel and pinned below, one handler — " +
       "appends word/trail + note + tags together. " +
       "@verse inserts the reference; drafts persist " +
       "per trail until saved or cleared."
@@ -29147,16 +29095,15 @@ const PANEL_EXPLAINERS = {
       "and note is where it lands in your life — " +
       "one good question, a note, Save to Journal. " +
       "Tap Root, Branch, or Fruit and that part " +
-      "breaks open into its own popup; Close " +
-      "returns you exact. " +
+      "expands right here in the panel. " +
       "A filled dot on a step means you have " +
       "explored that part for this word.",
     heavy: "Word path navigation: Word/Seed (Plain " +
       "sense, Listen and First mention pills), Root — " +
-      "original word (lexicon popup, pill chains " +
+      "original word (lexicon accordions " +
       "inside), Branch — related verses " +
-      "(Scripture Threads popup, echoes, commentary " +
-      "pills), Fruit — save and note popup (question, " +
+      "(Scripture Threads accordions, echoes, commentary " +
+      "pills), Fruit — save and note (question, " +
       "note, Save). The " +
       "current step carries a ring and underline; " +
       "a filled stage dot marks explored parts — " +
@@ -29812,8 +29759,7 @@ function buildRefSourceBar(drawerBody) {
     "own pill below — senses, dictionaries, " +
     "lexicon, encyclopedia, context, each labeled " +
     "with its year. Tap a chip here to open that " +
-    "source in one nested popup; Close returns " +
-    "here exact. Expand all stands every source " +
+    "source inline below. Expand all stands every source " +
     "open in one scroll to compare — chips then " +
     "jump within the scroll — and Collapse all " +
     "folds them back behind their pills. Six " +
@@ -32267,51 +32213,19 @@ function appendWhoWhereCard(parent, label, forms) {
     full.append(fullText, note);
     const pill = document.createElement("button");
     pill.type = "button";
-    /* v445: a true pill opening a popup, never
-       an inline expansion inside the card. */
+    /* Inline accordion parity v513: the full
+       entry expands inline in the card — no
+       popup over the panel. */
     pill.className = "pill who-where-pill";
     pill.textContent = "Read full entry \u2192";
-    pill.setAttribute("aria-haspopup", "dialog");
-    pill.setAttribute("aria-controls", "seedPopup");
     pill.setAttribute("aria-expanded", "false");
     pill.setAttribute("aria-label",
-      "Read the full " + sourceLabel + " entry for " + label +
-      " in a popup");
+      "Read the full " + sourceLabel + " entry for " + label);
     pill.addEventListener("click", () => {
-      const title = label + " \u2014 " + sourceLabel +
-        " full entry";
-      pill.setAttribute("aria-expanded", "true");
-      const done = () =>
-        pill.setAttribute("aria-expanded", "false");
-      if (seedPopupStack.length >= 2) {
-        /* One nested level max: swap the top popup
-           for the entry; Close reopens it exact,
-           scroll kept (Learn more pattern). */
-        const top = seedPopupState;
-        const slot = document.querySelector(
-          "#seedPopup .seed-popup-slot");
-        const topScroll = slot ? slot.scrollTop : 0;
-        closeSeedPopup(false);
-        const ok = openSeedPopup(pill, full, title, () => {
-          done();
-          openSeedPopup(top.head, top.body, top.label,
-            top.onClose, { nested: true });
-          if (top.head && top.head.setAttribute &&
-              top.head.hasAttribute("aria-expanded"))
-            top.head.setAttribute("aria-expanded", "true");
-          const slot2 = document.querySelector(
-            "#seedPopup .seed-popup-slot");
-          if (slot2) slot2.scrollTop = topScroll;
-        }, { nested: true });
-        if (!ok) {
-          done();
-          openSeedPopup(top.head, top.body, top.label,
-            top.onClose, { nested: true });
-        }
-        return;
-      }
-      openSeedPopup(pill, full, title, done,
-        seedPopupState ? { nested: true } : undefined);
+      const open = full.classList.toggle("hidden") === false;
+      pill.setAttribute("aria-expanded", String(open));
+      pill.textContent = open
+        ? "Hide full entry \u2191" : "Read full entry \u2192";
     });
     card.append(head, tag, body, pill, full);
     slot.appendChild(card);
@@ -42133,7 +42047,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v512";
+const OFFLINE_CACHE = "radar-reference-completion-v513";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library

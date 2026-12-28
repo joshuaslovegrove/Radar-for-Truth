@@ -11354,6 +11354,19 @@ via OpenBible.info are CC BY 4.0. Full list in
     scroll; new pills fade in below.
     Cache v512.
 
+225zzzza. Inline accordion parity v513
+    (Joshua Dec 28 2026, 3:00 PM): Root
+    and Branch drawers, lexicon and
+    dictionary pills, Fruit, Who & Where
+    full entry, and points pills inside
+    the panel all expand inline in the
+    one panel layer — no popup and no
+    nested popup in Root/Branch paths;
+    First mention already peeked inline.
+    Guide and explainer wording names
+    the inline truth. Level accordion
+    rules stand. Cache v513.
+
 ## Quality standard — five questions
 
 Every screen, feature, and update must

@@ -7897,6 +7897,8 @@ html[data-easy="on"] .simple-door-head{min-height:76px}
 @media (prefers-reduced-motion: reduce){
   .verse-peek{transition:none;grid-template-rows:1fr}}
 
+/* Inline accordion parity v513: panel accordions
+   stand in the one panel layer. */
 /* Level hierarchy v512: newly revealed pills
    fade in below on a level switch; reduced
    motion rests. */
