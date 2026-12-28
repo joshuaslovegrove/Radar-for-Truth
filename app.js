@@ -1,3 +1,18 @@
+/* Deep-link tests + final URL audit v496
+   (Joshua Dec 28 2026, 5:47-5:48 AM,
+   consolidation & QA): comprehensive matrix
+   harness url-deeplink-matrix-dec28.js — all
+   66 books direct-loaded book-only with exact
+   BSB 1:1 compared to shards, parse matrix
+   first/last chapter+verse (330 links),
+   representative last-verse direct loads,
+   invalid/encoded/special, Back/Forward,
+   refresh, URL sync. One proven defect fixed
+   smallest: control characters in the book
+   parameter (Genesis%00) folded away and
+   silently accepted; now named unreadable.
+   Report radar-url-final-audit-dec28.md.
+   Cache v496. */
 /* URL/navigation chain v495 (Joshua Dec 28
    2026, 5:43-5:46 AM, consolidation & QA):
    read-only audit first (report in
@@ -4230,7 +4245,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 495;
+const RADAR_BUILD = 496;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -41105,7 +41120,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v495";
+const OFFLINE_CACHE = "radar-reference-completion-v496";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
@@ -42152,6 +42167,15 @@ function parseDeepLink(search) {
     out.invalid = true;
     out.problems.push("the link named no book");
   } else if (bookRaw) {
+    /* Deep-link matrix v496: control characters
+       (e.g. ?book=Genesis%00) were folded away
+       and silently accepted as the book. Name
+       them unreadable instead; forgiving folding
+       of case/spaces/abbreviations stands. */
+    if (/[\u0000-\u001f\u007f]/.test(bookRaw)) {
+      out.invalid = true;
+      out.problems.push("the book name could not be read");
+    } else {
     const key = foldBookKey(bookRaw);
     let i = BOOKMETA.findIndex(b =>
       foldBookKey(b.name) === key);
@@ -42168,6 +42192,7 @@ function parseDeepLink(search) {
             BOOKMETA[out.suggestion].name + "?"
           : ""));
     } else out.bookIdx = i;
+    }
   }
   let chParsed = false, vParsed = false;
   if (has("chapter")) {

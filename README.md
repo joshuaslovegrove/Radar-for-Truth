@@ -11031,6 +11031,31 @@ via OpenBible.info are CC BY 4.0. Full list in
     read case-insensitively, exact
     lowercase wins. Cache v495.
 
+225viii. Deep-link tests + final URL audit v496
+    (Joshua Dec 28 2026, 5:47-5:48 AM,
+    inside the consolidation & QA phase).
+    Comprehensive automated matrix reusing
+    the existing harness: all 66 books
+    direct-loaded book-only, displayed 1:1
+    compared word-for-word against the
+    bundled BSB shards; parse matrix first/
+    last chapter and verse for every book
+    (330 links); representative last-chapter
+    last-verse direct loads with exact text
+    and flash; chapter-only, single-verse,
+    invalid, encoded and special-character
+    references; Back/Forward, refresh, URL
+    sync, fresh-session deep links. One
+    proven defect fixed smallest: control
+    characters in the book parameter
+    (?book=Genesis%00) were folded away and
+    silently accepted; now named unreadable,
+    forgiving case/space/abbreviation folding
+    unchanged. Cross-device/browser real-
+    device checks named unverified in the
+    final audit report; no device-specific
+    routing. Cache v496.
+
 ## Quality standard — five questions
 
 Every screen, feature, and update must
