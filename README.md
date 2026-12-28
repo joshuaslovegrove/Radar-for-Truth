@@ -3597,6 +3597,26 @@ the password the file cannot be opened, not even by Radar —
 test it now and then (Settings → Backup → Test a backup) so
 the password stays yours; Radar will not nag you to rehearse.
 
+Recovery sheet (Settings → Backup) prints a plain-language
+paper page for family: what the file is, where it is kept,
+no reset road, keep sheet and file apart, legacy named.
+If maintenance ever stops, the last version stays
+downloadable, this format stays published, and nobody
+will ever ask for your passphrase — anyone offering
+password recovery help is not Radar.
+
+Offline library manifest digest v470: SHA-256 over sorted
+"path sha256" lines for the 408 data files in the offline
+library (shell files excluded; app.js cannot pin itself):
+`e238c980044f5c68d773d13bdbd65d78c29326ec8702ccee946c569d735931df`. Digests are pinned in app.js
+(OFFLINE_DATA_DIGESTS); Check offline library hashes kept
+bytes against them and removes damaged files so only they
+fetch again. Canon boundary: 66 books, Protestant canon
+the BSB carries, deliberate scope; deuterocanonical books
+and other traditions' numbering are out of scope.
+iPhone/iPad storage is less durable than the Android app
+and is named so in the app.
+
 ## Text
 
 Scripture text: Berean Standard Bible (BSB), public domain.
@@ -10508,6 +10528,20 @@ via OpenBible.info are CC BY 4.0. Full list in
     names settings riding along. Journal shape
     stated: write, search, export — no
     history, streaks, or sync. Cache v469.
+225hz. Meta who/how-long friction v470 (Joshua
+    Dec 27 2026, 9:32 PM). Recovery sheet for
+    family (printable, halves kept apart,
+    legacy named at PIN/passphrase creation);
+    iPhone/iPad storage asymmetry stated
+    plainly in Offline and the empty journal;
+    pinned SHA-256 digests for all 408 offline
+    data files with manifest digest published
+    in README and Sources, Check offline
+    library hashes content and removes damaged
+    files; canon boundary stated; plain-export
+    consequence named; search no-hit names
+    exact-form-only; maintainer continuity and
+    never-ask-passphrase named. Cache v470.
 
 ## Design hierarchy (for builders)
 

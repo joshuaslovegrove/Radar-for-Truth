@@ -193,7 +193,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         <button id="settingsListenSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Listen</strong><span id="settingsListenStatus">Normal speed</span></button>
         <button id="settingsBackupSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Backup</strong><span id="settingsBackupStatus">Never backed up</span></button>
         <button id="settingsOfflineSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Offline</strong><span id="settingsOfflineStatus">Offline: checking…</span></button>
-        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v469 · licenses</span></button>
+        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v470 · licenses</span></button>
         <button id="howtoBtn" class="settings-seed-pill settings-guide-seed" type="button"
           data-guide-context="settings" aria-haspopup="dialog"
           aria-expanded="false" aria-controls="seedPopup"
@@ -260,6 +260,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
             <button id="exportBackupBtn" class="btn primary" type="button" aria-label="Export app backup (.json)">Export (.json)</button>
             <button id="shareBackupBtn" class="btn hidden" type="button" aria-label="Share app backup file">Share</button>
             <button id="importBackupBtn" class="btn" type="button" aria-label="Import app backup">Import</button>
+            <button id="recoverySheetBtn" class="btn secondary-action" type="button" aria-label="Make a printable recovery sheet">Recovery sheet</button>
             <button id="testBackupBtn" class="btn secondary-action" type="button" aria-label="Test a backup file without restoring">Test a backup</button>
           </div>
           <div class="backup-row">
@@ -316,7 +317,14 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
             home screen, open it now and then, and export a .json
             backup in Settings → Backup — your journal and place are separate from
             these kept files, and the backup is the only copy a
-            browser cannot clear.</p>
+            browser cannot clear. <strong>iPhone and iPad,
+            plainly:</strong> Safari storage is less durable
+            than the Android app — iOS may reclaim kept files
+            and unbacked-up data after non-use or under
+            storage pressure, and Radar cannot ask permission
+            to prevent it. On iPhone the backup file matters
+            more, and the large Full Library is what an
+            operating system evicts first.</p>
         </details>
         <button id="offlineCheckBtn" class="btn secondary-action" type="button">Check offline library</button>
         <p id="offlineCheckStatus" class="note" role="status"></p>
@@ -382,8 +390,8 @@ What happened, or what I wish for:</textarea>
       </div>
       <div id="settingsSourcesBody" class="settings-popup-body hidden">
         <p class="study-popup-intro">Where every word and source comes from.</p>
-        <p class="aa-version">Radar for Truth — v469</p>
-        <p class="note">You are running v469. <a href="https://github.com/joshuaslovegrove/Radar-for-Truth/releases/latest" target="_blank" rel="noopener">Check for a newer Android app</a> — only when you tap; Radar never checks on its own and sends nothing.</p>
+        <p class="aa-version">Radar for Truth — v470</p>
+        <p class="note">You are running v470. <a href="https://github.com/joshuaslovegrove/Radar-for-Truth/releases/latest" target="_blank" rel="noopener">Check for a newer Android app</a> — only when you tap; Radar never checks on its own and sends nothing.</p>
         <div class="study-popup-choices">
           <button id="bsbCountsChoice" class="study-popup-choice"
             type="button" aria-haspopup="dialog"
@@ -533,7 +541,26 @@ What happened, or what I wish for:</textarea>
             renderings (BSB, Berean tiers, Majority) of the
             Hebrew and Greek — a deliberate boundary, not an
             unfinished promise; other languages are out of
-            scope. <strong>Android app signing certificate</strong>
+            scope. <strong>Canon boundary:</strong> 66 books —
+            the Protestant canon the BSB carries — is a
+            deliberate scope, not a missing-books bug.
+            Deuterocanonical books, differing Psalm
+            numbering, and other traditions' verse
+            divisions are out of scope; a reference
+            brought from another tradition may land a
+            verse off, and that limit is named, not
+            hidden. <strong>Offline library digest:</strong>
+            Check offline library hashes every kept data
+            file against SHA-256 digests pinned in the
+            installed app; manifest digest (sorted
+            "path sha256" lines, 408 data files)
+            <code>e238c980044f5c68d773d13bdbd65d78c29326ec8702ccee946c569d735931df</code>.
+            <strong>Maintainer continuity:</strong> if
+            maintenance ever stops, the last version
+            stays downloadable, the backup format stays
+            published, and nobody will ever ask for your
+            passphrase — anyone offering recovery help
+            for a password is not Radar. <strong>Android app signing certificate</strong>
             SHA-256 fingerprint:
             <code>00:e8:9f:5a:a8:87:c1:d6:41:21:39:f0:2b:e0:b3:39:1b:57:cf:62:ed:39:62:ee:14:08:49:7e:08:40:ff:56</code>
             — a careful reader can check an installed APK
