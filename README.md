@@ -10573,6 +10573,12 @@ via OpenBible.info are CC BY 4.0. Full list in
     paper, brown ink), browser chrome follows.
     Easy reading light keeps high-contrast
     white. Cache v473.
+225id. Bolder letters v474 (Joshua
+    Dec 27 2026, 11:37 PM). Bible paper
+    looked right; letters were too thin.
+    Base text semibold (600) both themes,
+    headings 800, quiet supporting text
+    lifted from normal to 600. Cache v474.
 
 ## Design hierarchy (for builders)
 

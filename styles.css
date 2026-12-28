@@ -40,6 +40,12 @@ html[data-theme="light"]{
 *{box-sizing:border-box}
 body{
   margin:0; background:var(--bg); color:var(--text);
+  /* Bolder letters v474 (Joshua, Dec 27 2026,
+     11:37 PM): Bible paper looked right but the
+     letters were too thin. Base text is semibold
+     in both themes; headings step heavier still,
+     so hierarchy stays by weight, never color. */
+  font-weight:600;
   font-family:var(--font-ui);
   font-size:calc(20px * var(--font-scale)); line-height:1.6;
   /* room for the fixed bottom tab bar (v38) */
@@ -66,6 +72,7 @@ body.header-hidden .topbar{
   pointer-events:none;
 }
 h1{font-size:1.35em; margin:0}
+h1,h2,h3{font-weight:800}
 /* Minimal reader v38: only the pill and Aa in the top bar.
    Every reading control lives in the Aa popover. */
 .topbar .place-pill{
@@ -4935,7 +4942,7 @@ body.trail-return-on .trail-return-dock{transition:none}
 .heavy-slot .absence-row,.senses-slot .absence-row{margin-top:14px}
 .seed-pill-absence{
   cursor:default; border-style:dashed;
-  background:transparent; font-weight:normal;
+  background:transparent; font-weight:600;
 }
 .seed-pill-absence .seed-pill-label{line-height:1.45}
 
@@ -6044,7 +6051,7 @@ html[data-easy="on"] .surrounding-line{line-height:1.85}
    is flex (the old uniform-head grid rule outranked
    it, landing the dismiss circle on the button). */
 .guide-mission-pill{display:flex;flex-direction:column;align-items:center;gap:2px;width:100%;min-height:56px;margin-top:12px;border-radius:999px;font-weight:bold}
-.guide-mission-pill span{font-weight:normal;font-size:.85em;color:var(--muted)}
+.guide-mission-pill span{font-weight:600;font-size:.85em;color:var(--muted)}
 html[data-easy="on"] .guide-mission-pill{min-height:64px}
 .return-bar.uniform-head{display:flex}
 .return-bar #returnBtn{text-align:center;padding-inline:18px}
@@ -6158,7 +6165,7 @@ html[data-easy="on"] .label-note-once{font-size:.92em}
    stay 48px and up. */
 .panel-topbar .panel-top-btn{
   background:transparent; border-color:transparent;
-  color:var(--muted); font-weight:normal;
+  color:var(--muted); font-weight:600;
 }
 .panel-topbar .panel-trail-btn{
   border-color:transparent; text-decoration:underline;
@@ -6331,13 +6338,13 @@ html[data-easy="on"] .text-size-btn{min-width:64px;min-height:60px}
 .btn.secondary-action{
   background:transparent; color:var(--muted);
   border-color:var(--control-border);
-  font-weight:500; box-shadow:none;
+  font-weight:600; box-shadow:none;
 }
 .btn.secondary-action:hover,
 .btn.secondary-action:focus-visible{color:var(--text)}
 .panel-foot .secondary-action{flex:0 1 auto}
 .verse-pill-btn.secondary-action,
-.range-bar-btn.secondary-action{font-weight:500}
+.range-bar-btn.secondary-action{font-weight:600}
 @media print{.btn.secondary-action{color:#000}}
 
 /* Rhythm highlight header v359 (Joshua Dec 26, 2026
@@ -6400,7 +6407,7 @@ html[data-easy="on"] .panel.panel-reference .flow-node{min-height:56px}
 
 /* Guide orientation v361: mission leads, rest deeper. */
 .guide-mission{padding:12px 16px;margin-bottom:10px}
-.guide-mission-pill{flex-direction:row;justify-content:space-between;min-height:48px;margin-top:10px;padding:8px 16px;background:transparent;font-weight:normal}
+.guide-mission-pill{flex-direction:row;justify-content:space-between;min-height:48px;margin-top:10px;padding:8px 16px;background:transparent;font-weight:600}
 html[data-easy="on"] .guide-mission-pill{min-height:56px}
 .guide-more,.guide-topics,.guide-jump{margin:8px 0}
 .guide-more>summary,.guide-topics>summary,.guide-jump>summary{display:flex;align-items:center;min-height:48px;padding:8px 16px;border:1px solid var(--border);border-radius:999px;color:var(--muted);cursor:pointer;list-style:none}
@@ -7711,7 +7718,7 @@ html[data-easy="on"] .ges-caution-pill .learn-more-pill{min-height:64px}
 
 /* Gemini polish v466: show-passphrase row keeps the lock card rhythm. */
 .journal-lock-row { flex-wrap: wrap; }
-.tier-diff-supplied{font-weight:400;text-decoration-style:dotted;background:transparent}
+.tier-diff-supplied{font-weight:500;text-decoration-style:dotted;background:transparent}
 
 /* Meta ranked v467: supplied-word diff mark lighter. */
 
