@@ -1,3 +1,12 @@
+/* Cons checked v506 (Joshua Dec 28 2026
+   1:32 PM, 20 cons, Fix what's real):
+   iOS journal save note names reclaim
+   after non-use; Journal overflow button
+   reads \u2022\u2022\u2022 More plain. Other cons are
+   named rules/limits or already stand
+   (in-app banner, modal cap, classroom
+   Open everything now, update roads).
+   Cache v506. */
 /* Curiosity kept v505 (Joshua Dec 28 2026
    7:54 AM, Fix what's real, last pass):
    journal prompts gain learned / evidence
@@ -4344,7 +4353,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 505;
+const RADAR_BUILD = 506;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -8997,11 +9006,16 @@ function evictionSaveNote() {
   const stale = !s.lastExportAt ||
     Date.now() - Date.parse(s.lastExportAt) >=
       30 * 86400000;
-  return stale
-    ? " Clearing this browser's site data would " +
-      "erase it \u2014 export a backup " +
-      "(Settings \u2192 Backup) to keep a copy."
-    : "";
+  if (!stale) return "";
+  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent);
+  return (ios
+    ? " On iPhone and iPad, iOS may reclaim " +
+      "unbacked-up data if space runs low or Radar " +
+      "sits unopened \u2014 "
+    : " Clearing this browser's site data would " +
+      "erase it \u2014 ") +
+    "export a backup (Settings \u2192 Backup) " +
+    "to keep a copy.";
 }
 let persistAsked = false;
 function askPersistentStorage() {
@@ -41609,7 +41623,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v505";
+const OFFLINE_CACHE = "radar-reference-completion-v506";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library

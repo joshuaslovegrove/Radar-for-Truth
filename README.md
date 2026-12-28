@@ -11252,6 +11252,16 @@ via OpenBible.info are CC BY 4.0. Full list in
     Notifications refused: zero
     permissions stands. Cache v505.
 
+225xviii. Cons checked v506
+    (Joshua Dec 28 2026, 1:32 PM,
+    20 cons, "Fix what's real"):
+    iOS journal save note names
+    reclaim after non-use; Journal
+    overflow button reads plain
+    More. Remaining cons are named
+    rules/limits or already stand.
+    Cache v506.
+
 ## Quality standard — five questions
 
 Every screen, feature, and update must
