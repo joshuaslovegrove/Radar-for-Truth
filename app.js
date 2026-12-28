@@ -1,3 +1,15 @@
+/* Cognitive load v482 (Joshua Dec 28 2026
+   3:07 AM, ChatGPT list, fix what's real):
+   Reference density eased without hiding
+   evidence — nested popups name where you
+   are (parent \u2192 current, Close returns
+   exact), and long lexicon/commentary/
+   dictionary sections in Reference open
+   with one \u25d0 Guide takeaway line, labeled
+   guide not source, before the source text.
+   Verse + marked word already pinned;
+   source names/dates/uncertainty stand
+   whole. No new mode or feature. Cache v482. */
 /* ChatGPT review v481 (Joshua Dec 28 2026
    2:02 AM, fix what's real; 9/10, stop
    expanding): scholarly terms in plain words
@@ -4020,7 +4032,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 481;
+const RADAR_BUILD = 482;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -14801,9 +14813,11 @@ function ensureSeedPopup() {
   headSlot.appendChild(handle);
   title.classList.add("uniform-title");
   headRow.append(headSlot, title, closeBtn);
+  const path = document.createElement("p");
+  path.className = "seed-popup-path hidden";
   const slot = document.createElement("div");
   slot.className = "seed-popup-slot";
-  card.append(headRow, slot);
+  card.append(headRow, path, slot);
   overlay.appendChild(card);
   document.body.appendChild(overlay);
   overlay.addEventListener("click", e => {
@@ -14870,6 +14884,31 @@ function paintSeedPopupHead() {
     "aria-label", seedPopupStack.length > 1
       ? "Close this preview and return to the previous popup"
       : "Close this popup and return to the seed");
+  /* Position v482: a nested popup names where
+     the reader stands — parent, then this
+     layer — so Close returning exact is
+     visible before it is needed. Short names
+     only; the full title stands above. */
+  const path = overlay.querySelector(".seed-popup-path");
+  if (path) {
+    if (seedPopupStack.length > 1) {
+      const short = label => String(label || "")
+        .split(" \u2014 ")[0].trim().slice(0, 44);
+      const parent = seedPopupStack[
+        seedPopupStack.length - 2];
+      path.textContent = short(parent.label) +
+        " \u2192 " + short(seedPopupState.label);
+      path.setAttribute("aria-label",
+        "You are here: " + short(parent.label) +
+        ", then " + short(seedPopupState.label) +
+        ". Close returns to " + short(parent.label) + ".");
+      path.classList.remove("hidden");
+    } else {
+      path.textContent = "";
+      path.removeAttribute("aria-label");
+      path.classList.add("hidden");
+    }
+  }
 }
 function openSeedPopup(head, body, label, onClose, opts) {
   opts = opts || {};
@@ -30370,6 +30409,10 @@ function appendDictionaryEntries(drawer, label, forms, origin, kind) {
         { freshClosed: true, popup: true,
       forceOpen: !!walk && walk.mode !== "heavy",
       onToggle: lexiconWalkToggle });
+      if (diveMode === "heavy") {
+        dictPill.body.appendChild(refGuideLine(
+          REF_GUIDE_LINES["dict-" + src.kind]));
+      }
       dictPill.body.appendChild(body);
       appendAbbrevHint(dictPill.body, dictFound);
       dictPill.body.appendChild(note);
@@ -31640,6 +31683,36 @@ function appendGeseniusStructured(body, text, num, extraCaution) {
     "ges-caution-pill"));
   body.appendChild(wrap);
 }
+/* Guide takeaway v482: one plain line before
+   a long Reference section saying what stands
+   inside, labeled guide — never source text,
+   never a summary of its claims. */
+function refGuideLine(text) {
+  const p = document.createElement("p");
+  p.className = "note ref-guide-line";
+  p.textContent = "\u25d0 Guide: " + text;
+  return p;
+}
+const REF_GUIDE_LINES = {
+  strongs: "the old catalog entry for this " +
+    "number — derivation, definition, renderings.",
+  gesenius: "an old Hebrew word book on this " +
+    "root — forms, uses, and cited verses.",
+  thayer: "an old Greek word book on this " +
+    "word — uses and cited verses.",
+  fuerst: "a second old Hebrew word book on " +
+    "this root, beside Gesenius.",
+  isbe: "an old Bible encyclopedia entry — " +
+    "background on the person, place, or thing.",
+  "dict-easton": "an old Bible dictionary " +
+    "entry — who, where, or what this was.",
+  "dict-smith": "a second old Bible dictionary " +
+    "entry, beside Easton.",
+  "commentary-jfb": "teachers from long ago " +
+    "explaining this verse — never Scripture itself.",
+  "commentary-henry": "a teacher from long ago " +
+    "explaining this passage — never Scripture itself."
+};
 function heavyBlock(slot, label, text, note, key, opts) {
   /* Dictionary pills v119: every Heavy background
      section — Gesenius, Thayer, ISBE, ancient
@@ -31650,6 +31723,14 @@ function heavyBlock(slot, label, text, note, key, opts) {
   const pill = seedPill(slot, key || "heavy-block",
     "\u25cf", label,
     { freshClosed: true, popup: true, forceOpen: !!walk });
+  if (diveMode === "heavy" && REF_GUIDE_LINES[key]) {
+    pill.body.appendChild(refGuideLine(REF_GUIDE_LINES[key]));
+  } else if (diveMode === "heavy" &&
+      String(key || "").indexOf("context-") === 0) {
+    pill.body.appendChild(refGuideLine(
+      "an ancient writer's world beside this " +
+      "word — background, in a plain summary."));
+  }
   if (refUxOn()) {
     /* Readable lexicon: spaced paragraphs (its own
        line breaks kept, wording untouched), short
@@ -32170,6 +32251,10 @@ function appendHeavyLexicon(drawer, label, forms, strongs, origin, middleHost) {
         appendAbbrevText(body, data[k], isbeFound);
       } else {
         body.textContent = data[k];
+      }
+      if (diveMode === "heavy") {
+        pill.body.appendChild(
+          refGuideLine(REF_GUIDE_LINES.isbe));
       }
       pill.body.appendChild(body);
       appendAbbrevHint(pill.body, isbeFound);
@@ -40712,7 +40797,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v481";
+const OFFLINE_CACHE = "radar-reference-completion-v482";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library

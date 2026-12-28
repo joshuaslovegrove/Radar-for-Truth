@@ -10718,6 +10718,21 @@ via OpenBible.info are CC BY 4.0. Full list in
     already stand, no redesign. Honesty
     labels stand whole. Cache v481.
 
+225il. Cognitive load v482 (Joshua Dec 28
+    2026, 3:07 AM, ChatGPT list, fix what's
+    real). Reference density eased without
+    hiding evidence: nested popups name
+    where the reader stands (parent, then
+    this layer; Close returns exact), and
+    long lexicon, commentary, dictionary,
+    ISBE, and ancient-context sections in
+    Reference open with one guide takeaway
+    line, labeled guide not source, before
+    the source text. Verse and marked word
+    already pinned; source names, dates,
+    and uncertainty labels stand whole.
+    No new mode or feature. Cache v482.
+
 ## Design hierarchy (for builders)
 
 Moved out of the reader Guide in v377; readers

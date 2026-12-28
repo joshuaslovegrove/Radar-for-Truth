@@ -7777,3 +7777,19 @@ html[data-bold-text="off"] body{font-weight:400}
   font-weight:700; text-align:center;
 }
 .seed-popup-slot{padding-bottom:24px}
+
+/* Cognitive load v482: nested-popup position
+   line and Reference guide takeaway — quiet,
+   words carry it, never color alone. */
+.seed-popup-path{
+  flex:none; margin:0; padding:6px 18px 0;
+  font-size:.85em; font-weight:bold;
+  color:var(--muted); line-height:1.4;
+}
+.seed-popup-path.hidden{display:none}
+.ref-guide-line{
+  margin:6px 0 10px; padding:8px 12px;
+  border-left:4px solid var(--accent);
+  background:var(--surface2); border-radius:0 12px 12px 0;
+  line-height:1.55;
+}
