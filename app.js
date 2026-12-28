@@ -1,3 +1,14 @@
+/* Connection flow v485 (Joshua Dec 28 2026
+   3:22 AM, ChatGPT connection list, fix
+   what's real): Concordance entered from a
+   word dive or an ebook key word keeps a
+   Back road to the exact originating verse
+   and word (or ebook page), surviving verse
+   jumps and the Strong's lemma hop; same
+   word/verse context, no re-search. Return
+   routes, journal verse chips, Guide roads
+   already stood. No maze, no new feature.
+   Cache v485. */
 /* Guide/Settings v484 (Joshua Dec 28 2026
    3:16 AM, ChatGPT Guide/Settings list, fix
    what's real): Guide beginner-first card
@@ -4058,7 +4069,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 484;
+const RADAR_BUILD = 485;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -12638,6 +12649,10 @@ function buildPlanPreview(def) {
    the Topics door renamed and grown A-Z in
    data/topics.js, editorial selection named. */
 let concordanceWord = "";
+/* Connection flow v485: where Concordance was
+   entered from (dive verse+word, ebook page),
+   so Back returns exact. Null on a fresh entry. */
+let concordanceReturn = null;
 function concordanceRefLabel(ref) {
   return BOOKMETA[ref[0]].name + " " + ref[1] + ":" + ref[2];
 }
@@ -12720,7 +12735,8 @@ function renderConcordance(word) {
     open.textContent = "See every verse of " + num;
     open.addEventListener("click", () =>
       openLemma(num, { returnLabel: "Concordance",
-        returnAction: () => openConcordance(num) }));
+        returnAction: () =>
+          openConcordance(num, { keepReturn: true }) }));
     out.appendChild(document.createElement("br"));
     out.appendChild(open);
     return;
@@ -12791,7 +12807,8 @@ function renderConcordance(word) {
         refBtn.addEventListener("click", () =>
           jumpToRef(r.ref, {
             returnLabel: "Concordance — " + cword,
-            returnAction: () => openConcordance(cword),
+            returnAction: () =>
+              openConcordance(cword, { keepReturn: true }),
             originKey: "concordance"
           }));
         const quote = document.createElement("p");
@@ -12807,9 +12824,14 @@ function renderConcordance(word) {
     out.textContent = "Could not load every book. Check the connection and try again — books already opened stay available offline.";
   });
 }
-function openConcordance(word) {
+function openConcordance(word, opts) {
   if (diveMode === "kid") return;
-  showView("study");
+  opts = opts || {};
+  if (opts.returnAction) {
+    concordanceReturn = { label: opts.returnLabel,
+      action: opts.returnAction };
+  } else if (!opts.keepReturn) concordanceReturn = null;
+  showView("study", !!concordanceReturn);
   studyOpenSection = null;
   studyOpenSeed = "concordance";
   STUDY_SECTIONS.forEach(id => {
@@ -12819,6 +12841,13 @@ function openConcordance(word) {
   if (els.studySubHead) els.studySubHead.classList.add("hidden");
   renderConcordance(word || "");
   paintStudySeeds();
+  if (concordanceReturn) {
+    const back = concordanceReturn;
+    setReturn(back.label, () => {
+      concordanceReturn = null;
+      back.action();
+    });
+  }
   focusStudyTarget($("studySeedPanel-concordance"));
 }
 /* Ebooks v457 (Joshua, Dec 27 2026, 6:39 PM: "In Study
@@ -12897,7 +12926,11 @@ function ebookKeywordPopup(btn, word) {
   go.textContent = "Follow “" + entry[1] + "” — Concordance";
   go.addEventListener("click", () => {
     closeSeedPopup(false);
-    openConcordance(entry[1]);
+    const page = ebookPage;
+    openConcordance(entry[1], {
+      returnLabel: "The Pilgrim's Progress",
+      returnAction: () => openEbooks(page)
+    });
   });
   body.appendChild(go);
   openSeedPopup(btn, body, "Key word — " + word, null);
@@ -26766,8 +26799,23 @@ function renderPanel() {
       "See every verse " + trailWord +
       " stands in, in the Concordance");
     trailBtn.addEventListener("click", () => {
+      /* Connection flow v485: keep the dive's exact
+         verse and word as the Back road. */
+      const stack = studyStack.slice(),
+        origin = studyOrigin ? studyOrigin.slice() : null,
+        sra = studyReturnAction, mark = sheetMark;
       closePanel(false);
-      openConcordance(String(trailWord || "").toLowerCase());
+      openConcordance(String(trailWord || "").toLowerCase(), {
+        returnLabel: origin
+          ? refText(origin) + " \u2014 \u201c" + trailWord + "\u201d"
+          : "your verse",
+        returnAction: () => {
+          showView("read", true);
+          studyStack = stack; studyOrigin = origin;
+          studyReturnAction = sra; sheetMark = mark;
+          showPanel();
+        }
+      });
     });
     foot.appendChild(trailBtn);
   }
@@ -40851,7 +40899,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v484";
+const OFFLINE_CACHE = "radar-reference-completion-v485";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library

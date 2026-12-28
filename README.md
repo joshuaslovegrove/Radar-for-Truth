@@ -10772,6 +10772,22 @@ via OpenBible.info are CC BY 4.0. Full list in
     control already reverses in one tap.
     No new screen, mode, or wizard.
     Cache v484.
+225io. Connection flow v485 (Joshua Dec 28
+    2026, 3:22 AM, ChatGPT connection list,
+    fix what's real). Concordance entered
+    from a word dive keeps a Back road to
+    the exact originating verse and word;
+    from an ebook key word, back to that
+    Pilgrim's Progress page. The road
+    survives verse jumps and the Strong's
+    lemma hop, so the same word and verse
+    context carries without re-searching.
+    Return routes from study panels,
+    journal verse chips, and Guide
+    next-action roads already stood.
+    Connect to the next most useful thing
+    only; no maze, no new feature.
+    Cache v485.
 
 ## Design hierarchy (for builders)
 
