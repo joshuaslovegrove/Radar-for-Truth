@@ -1,5 +1,12 @@
+/* Levels teach v503 (Joshua Dec 28 2026
+   7:42 AM, Fix what's real): curiosity
+   doors between Levels, plain first-
+   appearance lines for lexicon, word
+   structure, and tiers, and Level named
+   depth of digging, never spiritual
+   maturity or intelligence. Simple panel
+   standing count unchanged. Cache v503. */
 /* Word clutter v502 (Joshua Dec 28 2026
-   7:08 AM): standing explainer words rest
    behind click-to-reveal pills/folds —
    Guide Levels, Backup intro detail,
    Android-app why, Request ebook/email
@@ -4318,7 +4325,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 502;
+const RADAR_BUILD = 503;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -11372,7 +11379,10 @@ if (els.panelDepthPill) {
     const intro = document.createElement("p");
     intro.className = "study-popup-intro";
     intro.textContent =
-      "Level changes how much shows — BSB words never change.";
+      "Level changes how much shows — BSB words never change. " +
+      "Level is depth of digging, never spiritual " +
+      "maturity or intelligence — move between " +
+      "Levels freely, any time.";
     body.appendChild(intro);
     const list = document.createElement("div");
     list.className = "study-popup-choices";
@@ -26555,11 +26565,11 @@ function applyQuietPanel(node) {
        "Branch — related verses, where the word travels.",
        "Fruit — save a note to your Journal."]],
      ["Compare tiers", [
-       "Compare tiers (tap a verse number) — BSB beside Literal, differences marked."]],
+       "Compare tiers (tap a verse number) — a tier is one published wording of the same verse; BSB stays the anchor, Literal (early draft) stands beside it, differences marked."]],
      ["Teacher's map — word books", [
        "Teacher's map — every Reference resource, and what it is for:",
        "Dictionaries (Easton, Smith) — who, where, and what things were. Wait in Expand.",
-       "Deep word books (lexicons: Gesenius, Thayer, BDB) — the oldest of them. Wait in Expand, plain first."]],
+       "Deep word books (lexicons: Gesenius, Thayer, BDB) — dictionaries of the original words, the oldest of them. Wait in Expand, plain first."]],
      ["Teacher's map — verse helpers", [
        "Treasury — verses that speak to this verse. Waits in Expand.",
        "Commentary (Jamieson-Fausset-Brown, Matthew Henry) — teachers from long ago on this verse. Waits in Expand."]],
@@ -26582,7 +26592,8 @@ function applyQuietPanel(node) {
     const door = document.createElement("button");
     door.type = "button";
     door.className = "btn teacher-expand-btn";
-    door.textContent = "Ready for simple study? Expand \u25b8";
+    door.textContent = "Wonder what the original word " +
+      "carries? Expand \u25b8";
     door.setAttribute("aria-label",
       "Switch to Expand level — simple study in " +
       "layman terms, about half the information");
@@ -26598,7 +26609,7 @@ function applyQuietPanel(node) {
       ["3. Root", "The original Hebrew or Greek word, and where it first shows up. Its number (like H2617) is just a catalog label for that word."],
       ["4. Branch and Fruit", "Branch: related verses. Fruit: save a note to your Journal."],
       ["5. Compare tiers", "Tap a verse number, then Compare tiers — BSB beside Literal, differences marked."],
-      ["6. Level up when ready", "Each Level has one goal: Guided learn the tools, Expand study one word whole, Reference trace the evidence yourself. Level up when it feels done \u2014 your call, no streaks. Guided stays here whenever you want the teacher."]];
+      ["6. Level up when ready", "Each Level has one goal: Guided learn the tools, Expand study one word whole, Reference trace the evidence yourself. Level up when it feels done \u2014 your call, no streaks. Level is depth of digging, never spiritual maturity — move freely. Guided stays here whenever you want the teacher."]];
     const tutBox = document.createElement("div");
     tutBox.className = "guided-tutorial";
     const paintTut = () => {
@@ -26777,6 +26788,8 @@ function applySimplePanel(node) {
     "Where the word comes from",
     untraced
       ? "Not traced yet — no meaning is guessed. Why, and how to dig anyway, wait inside."
+      : diveMode === "expand"
+      ? "The original word and word books wait inside. Want the raw evidence? Reference holds it."
       : "The original Hebrew or Greek word, its number, and the word books wait inside.");
   const branch = makeDoor("branch", "Branch",
     "Where the word goes",
@@ -26836,8 +26849,9 @@ function applySimplePanel(node) {
     const line = document.createElement("p");
     line.className = "simple-teacher-line";
     line.textContent = "Teacher: start with Root. " +
-      "The rest waits. Radar guidance, not " +
-      "Scripture and not a source.";
+      "Wonder what the original word carries? " +
+      "Expand opens that road. Radar guidance, " +
+      "not Scripture and not a source.";
     const foldBtn = document.createElement("button");
     foldBtn.type = "button";
     foldBtn.className = "btn simple-teacher-btn";
@@ -30011,7 +30025,10 @@ function appendMorphRibbon(parent, opts) {
       "English gloss, Strong's number and grammar " +
       "code. Tap a card to see its parsing here. [Brackets] " +
       "mark words supplied in English; <angle " +
-      "brackets> mark Hebrew best left untranslated."
+      "brackets> mark Hebrew best left untranslated. " +
+      "Word structure (morphology) is how each " +
+      "original word is built — its form helps " +
+      "tell who acts and how words relate."
     : "Reverse interlinear: the Greek words of " +
       refText(ref) + " in their own order, left to " +
       "right. Each card: Greek, how it sounds, " +
@@ -30022,7 +30039,10 @@ function appendMorphRibbon(parent, opts) {
       "keys for the rest. Tap " +
       "a card to see its parsing here. [Brackets] mark " +
       "words supplied in English; <angle brackets> " +
-      "mark Greek best left untranslated.";
+      "mark Greek best left untranslated. " +
+      "Word structure (morphology) is how each " +
+      "original word is built — its form helps " +
+      "tell who acts and how words relate.";
   /* v446 (Joshua Dec 27, 2026 4:42 PM): the five
      how-to-read points stand behind a pill popup,
      never inline above the cards. */
@@ -41553,7 +41573,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v502";
+const OFFLINE_CACHE = "radar-reference-completion-v503";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library

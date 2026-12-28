@@ -11188,6 +11188,27 @@ via OpenBible.info are CC BY 4.0. Full list in
     goal progress stand as before.
     Cache v502.
 
+225xv. Levels teach v503
+    (Joshua Dec 28 2026, 7:42 AM,
+    "Fix what's real" on the Levels
+    educational-progression review):
+    curiosity doors between Levels —
+    Guided teacher line and Expand door
+    ask what the original word carries,
+    Expand Root summary names Reference
+    raw evidence; plain first-appearance
+    lines for lexicon (dictionaries of
+    the original words), word structure
+    (how each original word is built),
+    and tiers (one published wording,
+    BSB anchor); Level named depth of
+    digging, never spiritual maturity
+    or intelligence, move freely — in
+    Guide, panel chooser, and tutorial.
+    Simple panel standing count
+    unchanged; nothing removed.
+    Cache v503.
+
 ## Quality standard — five questions
 
 Every screen, feature, and update must
