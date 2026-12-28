@@ -203,7 +203,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         <button id="settingsListenSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Listen</strong><span id="settingsListenStatus">Normal speed</span></button>
         <button id="settingsBackupSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Backup</strong><span id="settingsBackupStatus">Never backed up</span></button>
         <button id="settingsOfflineSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Offline</strong><span id="settingsOfflineStatus">Offline: checking…</span></button>
-        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v523 · licenses</span></button>
+        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v524 · licenses</span></button>
         <button id="howtoBtn" class="settings-seed-pill settings-guide-seed" type="button"
           data-guide-context="settings" aria-haspopup="dialog"
           aria-expanded="false" aria-controls="seedPopup"
@@ -284,6 +284,12 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
           <div class="backup-row">
             <span class="backup-row-label">Send to another device — share the backup file, then Import → Merge (keep both) there; matching notes are counted once, never duplicated:</span>
             <button id="sendDeviceBtn" class="btn" type="button">Send to another device</button>
+          </div>
+          <div class="backup-row" id="autoSaveRow">
+            <span class="backup-row-label">Auto-save backup file (Chrome/Edge/Android where offered): pick one .json file once, Radar overwrites it after journal saves — only with your tap and permission. iPhone/iPad: use Share/Export above.</span>
+            <button id="autoSavePickBtn" class="btn" type="button">Pick auto-save file</button>
+            <button id="autoSaveOffBtn" class="btn secondary-action hidden" type="button">Turn auto-save off</button>
+            <span class="note" id="autoSaveStatus" role="status"></span>
           </div>
           <div class="backup-row">
             <span class="backup-row-label">Readable journal copy only — does not restore the app:</span>
@@ -404,18 +410,19 @@ Verse or word:
 Phone or computer:
 What happened, or what I wish for:</textarea>
         <button id="requestCopyBtn" class="btn primary aa-full" type="button">Copy request starter</button>
+        <button id="diagnosticCopyBtn" class="btn aa-full" type="button">Copy diagnostic bundle (3 lines, no journal)</button>
         <a id="requestMailBtn" class="btn aa-full request-link" href="mailto:?subject=Radar%20for%20Truth%20request">✉ Email it instead — starter filled in</a>
         <details class="honesty-fold">
           <summary>About Email it instead</summary>
           <p class="note">Email opens your own mail app with the starter, app version, and current verse filled in. Add Joshua's address where he shared Radar, fill in your words, and send. Nothing is sent by Radar itself.</p>
         </details>
         <p class="note" id="requestCopyStatus" role="status"></p>
-        <a class="btn aa-full request-link" href="https://github.com/joshuaslovegrove/Radar-for-Truth/issues/new/choose" target="_blank" rel="noopener">Open Radar request forms on GitHub</a>
+        <a id="requestGithubBtn" class="btn aa-full request-link" href="https://github.com/joshuaslovegrove/Radar-for-Truth/issues/new/choose" target="_blank" rel="noopener">Open Radar request forms on GitHub (details pre-filled)</a>
         <a class="btn aa-full request-link" href="https://github.com/joshuaslovegrove/Adventure-Bible-Trail-/issues/new/choose" target="_blank" rel="noopener">Adventure Bible Trail requests</a>
       </div>
       <div id="settingsSourcesBody" class="settings-popup-body hidden">
         <p class="study-popup-intro">Where every word and source comes from.</p>
-        <p class="aa-version">Radar for Truth — v523</p>
+        <p class="aa-version">Radar for Truth — v524</p>
         <p class="note"><button class="btn check-android-update" type="button">Check for a newer Android app</button> — only when you tap; Radar never checks on its own and sends nothing about you.</p>
         <p class="note check-android-status" role="status"></p>
       <div class="sources-short">
@@ -738,7 +745,10 @@ What happened, or what I wish for:</textarea>
             Scripture Knowledge cross-references (c. 1830,
             public domain) via OpenBible.info (CC BY 4.0),
             top ten references per verse. Dictionary entries are
-            dated scholarship, not Scripture.</li>
+            dated scholarship, not Scripture. Root senses can
+            still help; historical and archaeological claims
+            predate modern discoveries like the Dead Sea
+            Scrolls (1946–47), so hold those loosely.</li>
           <li><strong>Reference level sources:</strong> Gesenius
             Hebrew Lexicon, Tregelles translation, public
             domain — one 1857 text through two labeled
@@ -2568,7 +2578,7 @@ What happened, or what I wish for:</textarea>
           or private details. Requesting an ebook? Shelf rule:
           the book must be public domain, or it cannot be
           added.</p>
-        <a class="btn primary request-link" href="https://github.com/joshuaslovegrove/Radar-for-Truth/issues/new/choose" target="_blank" rel="noopener">Open Radar request forms</a>
+        <a id="guideGithubBtn" class="btn primary request-link" href="https://github.com/joshuaslovegrove/Radar-for-Truth/issues/new/choose" target="_blank" rel="noopener">Open Radar request forms</a>
       </details>
       <details class="faq-details">
         <summary>The app refreshed, or looks old</summary>

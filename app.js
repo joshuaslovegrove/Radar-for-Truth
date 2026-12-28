@@ -1,3 +1,16 @@
+/* Modern/request/autosave/image v524 (Joshua
+   Dec 28 2026 4:18-4:22 PM): MACULA Hebrew/
+   Greek + SBLGNT text/apparatus verified
+   CC BY 4.0, not added — syntactic trees
+   duplicate STEPBible morphology at large
+   size, alignment to BSB unverified; dated
+   1800s dictionary note names Dead Sea
+   Scrolls. GitHub issue prefill + 3-line
+   diagnostic copy, no journal/seed data.
+   Opt-in File System Access auto-save file,
+   consent + permission re-ask honest, manual
+   fallback stands. Image card gains personal
+   takeaway line labeled yours. Cache v524. */
 /* Update/device/recovery v523 (Joshua Dec 28 2026
    4:13-4:17 PM): tap-only version.json Android
    check, bold update-don't-uninstall callout;
@@ -4592,7 +4605,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 523;
+const RADAR_BUILD = 524;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -19252,7 +19265,13 @@ function buildSheetCapture() {
       return (open || noteDirty || pinOn) &&
         !!(beyondChip() || tags.length || pinOn);
     },
-    save: saveNote
+    save: saveNote,
+    takeaway() {
+      if (!beyondChip()) return "";
+      return area.value.trim()
+        .replace(prefillChip.trim(), "").trim()
+        .slice(0, 280);
+    }
   };
   const saveHint = document.createElement("p");
   saveHint.className = "note capture-save-hint";
@@ -22620,6 +22639,20 @@ function saveImageCard(node, btn) {
         ctx.font = "40px Georgia, serif";
         ctx.fillText(line, W / 2, y);
         y += 54;
+      });
+  }
+  const takeaway = (panelNoteCapture &&
+    panelNoteCapture.takeaway)
+    ? panelNoteCapture.takeaway() : "";
+  if (takeaway) {
+    y += 30;
+    ctx.fillStyle = dark ? "#F5EFE2" : "#1C1A16";
+    wrap("Your takeaway: " + takeaway,
+      "italic 38px Georgia, serif", W - pad * 2)
+      .slice(0, 4).forEach(line => {
+        ctx.font = "italic 38px Georgia, serif";
+        ctx.fillText(line, W / 2, y);
+        y += 50;
       });
   }
   ctx.fillStyle = dark ? "#A99F88" : "#6B6250";
@@ -32678,7 +32711,7 @@ function appendWhoWhereCard(parent, label, forms) {
     full.append(fullText, sourceAuditBadge(
       sourceLabel + " \u00b7 Dated scholarship",
       "Public domain entry, dated scholarship " +
-      "\u2014 background, never Scripture. " +
+      "\u2014 background, never Scripture. Root senses can still help; historical and archaeological claims predate modern discoveries like the Dead Sea Scrolls (1946-47), so hold those loosely. " +
       "Full caveats stand in Auditor & " +
       "Legal Specs."));
     const pill = document.createElement("button");
@@ -36287,7 +36320,7 @@ function openNameProfile(label) {
   body.append(head, tag, sourceAuditBadge(
     "Easton 1897 / Smith 1884 \u00b7 Dated scholarship",
     "Dictionary entries are dated scholarship, " +
-    "background, never Scripture. Relations " +
+    "background, never Scripture. Root senses can still help; historical and archaeological claims predate modern discoveries like the Dead Sea Scrolls (1946-47), so hold those loosely. Relations " +
     "are not guessed; what the entry itself " +
     "says stands below, labeled."));
   const dictSlot = document.createElement("div");
@@ -36937,7 +36970,7 @@ function appendUntracedDictionary(parent, word) {
       const note = sourceAuditBadge(
         src.name + " \u00b7 Dated scholarship",
         "Public domain dictionary entry, dated " +
-        "scholarship — background. " +
+        "scholarship — background. Root senses can still help; historical and archaeological claims predate modern discoveries like the Dead Sea Scrolls (1946-47), so hold those loosely. " +
         "It describes the English entry word; this " +
         "word's root is still not traced.");
       const dictPill = seedPill(srcSlot, "dict-" + src.kind,
@@ -38782,6 +38815,7 @@ function saveJournal(entries) {
       paintBackupNudge();
     }
     if (typeof applyNoteDots === "function") applyNoteDots();
+    queueAutoSave();
     return true;
   }
   keepDamagedJournalCopy();
@@ -38796,8 +38830,172 @@ function saveJournal(entries) {
     paintBackupNudge();
   }
   if (typeof applyNoteDots === "function") applyNoteDots();
+  queueAutoSave();
   return true;
 }
+
+/* Auto-save backup file v524 (Joshua Dec 28
+   2026 4:21 PM): File System Access API,
+   opt-in only. Reader picks one .json file;
+   after journal saves Radar overwrites that
+   exact file with the plain backup envelope.
+   Handle kept in IndexedDB (never in backup,
+   never sent anywhere). Permission may need
+   re-asking after reload — named plainly,
+   never silent without consent. Unsupported
+   browsers (iOS Safari) keep Share/Export. */
+let autoSaveHandle = null;
+let autoSaveBusy = false;
+let autoSaveQueued = false;
+function autoSaveSupported() {
+  return typeof window.showSaveFilePicker === "function";
+}
+function autoSaveIdb(mode, value) {
+  return new Promise(resolve => {
+    try {
+      const req = indexedDB.open("radar-autosave", 1);
+      req.onupgradeneeded = () => {
+        try { req.result.createObjectStore("handles"); }
+        catch (e) {}
+      };
+      req.onerror = () => resolve(null);
+      req.onsuccess = () => {
+        try {
+          const tx = req.result.transaction(
+            "handles", mode === "get" ? "readonly"
+              : "readwrite");
+          const store = tx.objectStore("handles");
+          const op = mode === "get"
+            ? store.get("backupFile")
+            : mode === "put"
+              ? store.put(value, "backupFile")
+              : store.delete("backupFile");
+          op.onsuccess = () =>
+            resolve(mode === "get" ? op.result : true);
+          op.onerror = () => resolve(null);
+        } catch (e) { resolve(null); }
+      };
+    } catch (e) { resolve(null); }
+  });
+}
+function paintAutoSave(msg) {
+  const status = document.getElementById(
+    "autoSaveStatus");
+  const pick = document.getElementById(
+    "autoSavePickBtn");
+  const off = document.getElementById(
+    "autoSaveOffBtn");
+  if (!status || !pick) return;
+  if (!autoSaveSupported()) {
+    pick.disabled = true;
+    pick.textContent = "Auto-save not offered here";
+    status.textContent = "This browser does not " +
+      "offer file auto-save \u2014 Share/Export " +
+      "above is the road.";
+    return;
+  }
+  pick.disabled = false;
+  pick.textContent = autoSaveHandle
+    ? "Change auto-save file"
+    : "Pick auto-save file";
+  if (off) off.classList.toggle("hidden",
+    !autoSaveHandle);
+  status.textContent = msg || (autoSaveHandle
+    ? "Auto-save on: " + (autoSaveHandle.name ||
+        "chosen file") + " updates after journal saves."
+    : "");
+}
+async function writeAutoSaveFile() {
+  if (!autoSaveHandle || autoSaveBusy) {
+    if (autoSaveHandle) autoSaveQueued = true;
+    return false;
+  }
+  autoSaveBusy = true;
+  try {
+    let perm = "granted";
+    if (autoSaveHandle.queryPermission) {
+      perm = await autoSaveHandle.queryPermission(
+        { mode: "readwrite" });
+    }
+    if (perm !== "granted") {
+      paintAutoSave("Auto-save paused \u2014 browser " +
+        "permission needs re-asking. Tap Pick " +
+        "auto-save file to allow it again; " +
+        "nothing was written silently.");
+      return false;
+    }
+    const env = backupEnvelope();
+    env.data.unbackedChanges = 0;
+    const text = JSON.stringify(env, null, 2);
+    if (backupExportTextProblem(text)) {
+      paintAutoSave("Auto-save skipped \u2014 backup " +
+        "did not pass its own check.");
+      return false;
+    }
+    const writable = await autoSaveHandle
+      .createWritable();
+    await writable.write(text);
+    await writable.close();
+    paintAutoSave("Auto-saved \u2713 " +
+      (autoSaveHandle.name || "backup file") +
+      " updated. Plain file \u2014 anyone with " +
+      "it can read your journal; keep it private.");
+    return true;
+  } catch (e) {
+    paintAutoSave("Auto-save did not finish \u2014 " +
+      "use Export (.json) above; your journal " +
+      "here is unchanged.");
+    return false;
+  } finally {
+    autoSaveBusy = false;
+    if (autoSaveQueued) {
+      autoSaveQueued = false;
+      writeAutoSaveFile();
+    }
+  }
+}
+function queueAutoSave() {
+  if (autoSaveHandle) writeAutoSaveFile();
+}
+(function setupAutoSave() {
+  const pick = document.getElementById(
+    "autoSavePickBtn");
+  const off = document.getElementById(
+    "autoSaveOffBtn");
+  if (!pick) return;
+  autoSaveIdb("get").then(handle => {
+    if (handle && handle.createWritable) {
+      autoSaveHandle = handle;
+    }
+    paintAutoSave();
+  });
+  pick.addEventListener("click", async () => {
+    if (!autoSaveSupported()) { paintAutoSave(); return; }
+    try {
+      const handle = await window.showSaveFilePicker({
+        suggestedName: "radar-for-truth-backup.json",
+        types: [{ description: "Radar backup",
+          accept: { "application/json": [".json"] } }]
+      });
+      autoSaveHandle = handle;
+      await autoSaveIdb("put", handle);
+      paintAutoSave();
+      await writeAutoSaveFile();
+    } catch (e) {
+      if (e && e.name === "AbortError") return;
+      paintAutoSave("No file was picked \u2014 " +
+        "auto-save stays off; Export still works.");
+    }
+  });
+  if (off) off.addEventListener("click", async () => {
+    autoSaveHandle = null;
+    await autoSaveIdb("delete");
+    paintAutoSave("Auto-save off. The file itself " +
+      "was not deleted.");
+  });
+  paintAutoSave();
+})();
+
 /* Strict minimal v50: one filter input over past entries.
    Keyword matches text, check-in, reference, and date words;
    #checkin keeps entries with a Daily check-in section;
@@ -44110,7 +44308,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v523";
+const OFFLINE_CACHE = "radar-reference-completion-v524";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
@@ -47000,6 +47198,60 @@ setupFirstChapter();
       ].join("\n");
       return body;
   };
+  const levelName = () => ({ kid: "Kid", light: "Guided",
+    expand: "Expand", heavy: "Reference" })[
+    typeof diveMode !== "undefined" ? diveMode : ""] ||
+    (typeof diveMode !== "undefined" ? diveMode : "");
+  const placeName = () => {
+    try { return BOOKMETA[bookIdx].name + " " + chapter +
+      (anchorVerse ? ":" + anchorVerse : ""); }
+    catch (e) { return ""; }
+  };
+  const deviceName = () =>
+    (navigator.userAgent || "")
+      .replace(/[^\x20-\x7E]/g, "").slice(0, 90);
+  /* Diagnostic bundle v524: three lines only,
+     version/place/level/device — never journal,
+     seeds, notes, or backup data. */
+  const diagnosticBundle = () => [
+    "Radar for Truth v" + RADAR_BUILD,
+    (placeName() || "place not named") + " | " +
+      levelName() + " | " +
+      (window.RadarAndroid ? "Android app" : "browser"),
+    deviceName()
+  ].join("\n");
+  const diagBtn = document.getElementById(
+    "diagnosticCopyBtn");
+  if (diagBtn) diagBtn.addEventListener("click",
+    async () => {
+      try {
+        await navigator.clipboard.writeText(
+          diagnosticBundle());
+        if (status) status.textContent =
+          "Diagnostic bundle copied \u2713 \u2014 " +
+          "3 lines, no journal or seed data.";
+      } catch (e) {
+        if (box) { box.value = diagnosticBundle();
+          box.focus(); box.select(); }
+        if (status) status.textContent =
+          "The diagnostic bundle is selected \u2014 copy it.";
+      }
+    });
+  /* GitHub prefill v524: title/body query params
+     carry version, verse/word, level, device.
+     Forms chooser stays the fallback href. */
+  ["requestGithubBtn", "guideGithubBtn"].forEach(id => {
+    const a = document.getElementById(id);
+    if (!a) return;
+    a.addEventListener("click", () => {
+      const title = "Radar v" + RADAR_BUILD + " request" +
+        (placeName() ? " \u2014 " + placeName() : "");
+      a.href = "https://github.com/joshuaslovegrove/" +
+        "Radar-for-Truth/issues/new?title=" +
+        encodeURIComponent(title) + "&body=" +
+        encodeURIComponent(requestBody());
+    });
+  });
   if (mailBtn) {
     mailBtn.addEventListener("click", () => {
       mailBtn.href = "mailto:?subject=" +

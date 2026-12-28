@@ -11533,6 +11533,23 @@ via OpenBible.info are CC BY 4.0. Full list in
     otherwise; dismissed rests, no guilt.
     Cache v522.
 
+225zzzzl. Modern/request/autosave/image
+    v524 (Dec 28 2026, 4:18-4:22 PM):
+    MACULA Hebrew/Greek and SBLGNT text/
+    apparatus verified CC BY 4.0, not
+    added — syntactic trees duplicate
+    STEPBible morphology at large size and
+    BSB alignment is unverified, so no
+    bundle bloat or guessed mapping.
+    Dated 1800s dictionary note: root
+    senses can help, historical claims
+    predate Dead Sea Scrolls. GitHub issue
+    prefill + 3-line diagnostic copy, no
+    journal/seed data. Opt-in File System
+    Access auto-save file, permission
+    re-ask honest, manual fallback. Image
+    card takeaway labeled yours.
+    Cache v524.
 225zzzzk. Update/device/recovery v523 (Dec 28, 2026,
     4:13-4:17 PM): tap-only version.json Android
     check (latest 1.0.14, web v502 named plain;
@@ -11647,6 +11664,12 @@ Kept out on purpose, with reasons, so
 the vision holds when suggestions pull
 the other way:
 
+- MACULA syntactic trees / SBLGNT
+  apparatus as bundled data (verified
+  CC BY 4.0 Dec 28 2026): trees duplicate
+  STEPBible morphology at large size and
+  BSB alignment is unverified; revisit
+  only with a small, checked extract.
 - Accounts, ads, tracking, cloud sync,
   a journal server. The journal lives
   on the reader's device; exported
