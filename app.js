@@ -1,3 +1,18 @@
+/* Consolidation v490 (Joshua Dec 28 2026,
+   4:12 AM, ChatGPT consolidation ideas,
+   inside consolidation & QA phase):
+   fact-checked — Study four areas,
+   Settings group heads, one Level
+   explanation with short reminders, nav
+   labels, and saved-info labels already
+   stood. Proven inconsistency fixed:
+   five user-facing strings still said
+   mode/depth for the Level (Guide Levels
+   line, Guide Kid line, Settings road
+   aria-label, panel chooser intro, walk
+   pill title) — now Level everywhere.
+   No depth removed, no new feature.
+   Cache v490. */
 /* Backup calm + Kid math v489 (Joshua Dec 28
    2026, 4:01 AM, v488 audit, fix what's
    real): Settings Backup answers "Which
@@ -4128,7 +4143,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 489;
+const RADAR_BUILD = 490;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -11132,7 +11147,7 @@ function paintPanelModeSwitch() {
     (walk ? " — switch rests during the walk"
           : " — tap to choose Kid, Guided, Expand, or Reference"));
   pill.title = walk
-    ? "Mode switch rests during the walk"
+    ? "Level switch rests during the walk"
     : "Level: " + MODE_LABELS[diveMode];
 }
 if (els.panelDepthPill) {
@@ -11144,7 +11159,7 @@ if (els.panelDepthPill) {
     const intro = document.createElement("p");
     intro.className = "study-popup-intro";
     intro.textContent =
-      "Depth changes how much shows — BSB words never change.";
+      "Level changes how much shows — BSB words never change.";
     body.appendChild(intro);
     const list = document.createElement("div");
     list.className = "study-popup-choices";
@@ -40990,7 +41005,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v489";
+const OFFLINE_CACHE = "radar-reference-completion-v490";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library

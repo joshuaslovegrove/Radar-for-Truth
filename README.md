@@ -10880,6 +10880,27 @@ via OpenBible.info are CC BY 4.0. Full list in
     limits — no invented retellings.
     Cache v489.
 
+225it. Consolidation v490 (Joshua
+    Dec 28 2026, 4:12 AM, ChatGPT
+    consolidation ideas, inside the
+    consolidation & QA phase opened
+    4:10 AM). Fact-checked first: Study
+    four areas, Settings group heads,
+    one Level explanation with short
+    reminders, Back-to/Close nav labels,
+    and saved-info labels already stood;
+    repeated Guide intros are the same
+    words on purpose, one per section.
+    Proven inconsistency fixed: five
+    user-facing strings still said mode
+    or depth for the Level (Guide Levels
+    line, Guide Kid line, Settings road
+    aria-label, panel chooser intro,
+    walk pill title) — Level everywhere
+    now, completing the v487 sweep.
+    No depth removed, no new feature.
+    Cache v490.
+
 ## Quality standard — five questions
 
 Every screen, feature, and update must
