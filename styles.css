@@ -7701,3 +7701,6 @@ html[data-easy="on"] .ges-caution-pill .learn-more-pill{min-height:64px}
 /* Gemini three friction v465: in-app browser banner stands at top, journal passphrase field full width. */
 .inapp-banner{border:2px solid var(--accent,#b8860b)}
 .journal-lock-pin{max-width:100%}
+
+/* Gemini polish v466: show-passphrase row keeps the lock card rhythm. */
+.journal-lock-row { flex-wrap: wrap; }

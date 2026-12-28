@@ -188,7 +188,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         <button id="settingsListenSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Listen</strong><span id="settingsListenStatus">Normal speed</span></button>
         <button id="settingsBackupSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Backup</strong><span id="settingsBackupStatus">Never backed up</span></button>
         <button id="settingsOfflineSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Offline</strong><span id="settingsOfflineStatus">Offline: checking…</span></button>
-        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v465 · licenses</span></button>
+        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v466 · licenses</span></button>
         <button id="howtoBtn" class="settings-seed-pill settings-guide-seed" type="button"
           data-guide-context="settings" aria-haspopup="dialog"
           aria-expanded="false" aria-controls="seedPopup"
@@ -253,6 +253,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
           <div class="backup-row">
             <span class="backup-row-label">Encrypted:</span>
             <input id="backupPassword" type="password" autocomplete="new-password" placeholder="Backup password (8+ characters)" aria-label="Backup password, at least 8 characters">
+            <button id="backupPasswordShow" class="btn secondary-action" type="button" aria-pressed="false">Show</button>
             <button id="exportEncryptedBtn" class="btn" type="button" aria-label="Export password-encrypted app backup">Export encrypted</button>
             <button id="shareEncryptedBtn" class="btn hidden" type="button" aria-label="Share password-encrypted app backup file">Share encrypted</button>
           </div>
@@ -367,7 +368,7 @@ What happened, or what I wish for:</textarea>
       </div>
       <div id="settingsSourcesBody" class="settings-popup-body hidden">
         <p class="study-popup-intro">Where every word and source comes from.</p>
-        <p class="aa-version">Radar for Truth — v465</p>
+        <p class="aa-version">Radar for Truth — v466</p>
         <div class="study-popup-choices">
           <button id="bsbCountsChoice" class="study-popup-choice"
             type="button" aria-haspopup="dialog"
@@ -1463,6 +1464,9 @@ What happened, or what I wish for:</textarea>
         <input id="journalLockConfirm" class="journal-lock-pin" type="password"
           inputmode="numeric" autocomplete="off" maxlength="8"
           aria-label="Confirm journal PIN">
+      </div>
+      <div class="journal-lock-row">
+        <button id="journalLockShow" class="btn secondary-action hidden" type="button" aria-pressed="false">Show passphrase</button>
       </div>
       <div class="journal-lock-row">
         <button id="journalLockGo" class="btn primary" type="button">Unlock</button>

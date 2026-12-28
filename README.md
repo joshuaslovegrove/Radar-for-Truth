@@ -10396,6 +10396,24 @@ via OpenBible.info are CC BY 4.0. Full list in
     not even by Radar. Drafts and settings
     are not encrypted. Cache v465.
 
+225hv. Gemini polish v466 (Joshua Dec 27
+    2026, 8:53 PM). Plain export while the
+    encrypted journal stands unlocked now
+    names the readable-text result and the
+    Export encrypted road at the moment of
+    export (backup, journal, and both Share
+    roads). Show passphrase toggle joins the
+    confirm field against typo lockout, and
+    the backup password gets a Show toggle
+    too. In-app browser banner widens beyond
+    Meta webviews to WhatsApp, Telegram,
+    TikTok, X, Gmail, and the generic Android
+    WebView token; the APK is told apart by
+    its bridge, and a generic WebView no
+    longer counts as installed. Mailto body
+    kept concise and plain-ASCII so older
+    mail apps open it clean. Cache v466.
+
 ## Design hierarchy (for builders)
 
 Moved out of the reader Guide in v377; readers

@@ -3951,7 +3951,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 465;
+const RADAR_BUILD = 466;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -35722,6 +35722,10 @@ function paintJournalLock() {
         passphraseMode ? "text" : "numeric";
       confirmInput.maxLength = passphraseMode ? 128 : 8;
     }
+    const showBtn =
+      document.getElementById("journalLockShow");
+    if (showBtn) showBtn.classList.toggle("hidden",
+      !passphraseMode);
     if (pinLabel) pinLabel.textContent =
       passphraseMode ? "Passphrase" : "PIN";
     if (confirmLabel) confirmLabel.textContent =
@@ -35794,6 +35798,15 @@ function openJournalLockForm(mode) {
   if (confirm) confirm.value = "";
   const status = document.getElementById("journalLockStatus");
   if (status) status.textContent = "";
+  ["journalLockPin", "journalLockConfirm"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.type = "password";
+  });
+  const showBtn = document.getElementById("journalLockShow");
+  if (showBtn) {
+    showBtn.textContent = "Show passphrase";
+    showBtn.setAttribute("aria-pressed", "false");
+  }
 }
 function closeJournalLockForm() {
   journalLockMode = "unlock";
@@ -39490,6 +39503,16 @@ function setupBackup() {
   };
   const backupName = () => "radar-for-truth-backup-" + todayStr() + ".json";
   const journalName = () => "radar-for-truth-journal-" + todayStr() + ".md";
+  /* Gemini polish v466: a plain file made while
+     the encrypted journal stands unlocked carries
+     readable entries — say so at the moment of
+     export, and name the encrypted road. */
+  const plainExportNote = () =>
+    journalEncryptionOn() && journalCryptoCache
+      ? " Note: your journal is unlocked, so this " +
+        "file saves as readable text — use Export " +
+        "encrypted to keep it locked."
+      : "";
 
   $("exportBackupBtn").addEventListener("click",
   async () => {
@@ -39529,7 +39552,8 @@ function setupBackup() {
     say("Backup file made: " + countsInWords(backupCounts(env.data)) +
       ". Check your Downloads, and keep it somewhere safe. " +
       "If nothing downloaded inside the installed app, use Share " +
-      "if it shows, or open Radar in your browser and export there.");
+      "if it shows, or open Radar in your browser and export there." +
+      plainExportNote());
     } finally { exportBusy = false; }
   });
   const exportEncryptedBtn = $("exportEncryptedBtn");
@@ -39681,7 +39705,8 @@ function setupBackup() {
     }
     say("Journal file made: " + snap.snapshot.count +
       (snap.snapshot.count === 1 ? " entry" : " entries") +
-      ", dated and readable. Check your Downloads.");
+      ", dated and readable. Check your Downloads." +
+      plainExportNote());
     } finally { exportBusy = false; }
   });
   if (canShareFiles()) {
@@ -39709,7 +39734,8 @@ function setupBackup() {
         JSON.stringify(env, null, 2), "application/json")
         .then(() => {
           resetUnbacked(); /* v86: shared backup counts too */
-          say("Backup shared. Keep it somewhere safe.");
+          say("Backup shared. Keep it somewhere safe." +
+            plainExportNote());
         })
         .catch(() => {
           say("Share did not finish, so backup " +
@@ -39727,7 +39753,8 @@ function setupBackup() {
       if (!snap.checked) return;
       await shareTextFile(journalName(), snap.snapshot,
         "text/markdown")
-        .then(() => say("Journal shared."))
+        .then(() => say("Journal shared." +
+            plainExportNote()))
         .catch(() => {
           say("Share did not finish. Use the journal " +
             "export to make the file instead.");
@@ -39833,6 +39860,38 @@ function setupBackup() {
           "Journal encryption removed. Entries stand " +
           "in this browser's storage again.";
       }
+    });
+  }
+  /* Gemini polish v466: show-passphrase toggle
+     against typo lockout (confirm field already
+     stood); backup password gets the same road. */
+  const journalLockShowBtn = $("journalLockShow");
+  if (journalLockShowBtn) {
+    journalLockShowBtn.addEventListener("click", () => {
+      const show =
+        journalLockShowBtn.getAttribute("aria-pressed") !== "true";
+      ["journalLockPin", "journalLockConfirm"].forEach(id => {
+        const el = $(id);
+        if (el) el.type = show ? "text" : "password";
+      });
+      journalLockShowBtn.textContent =
+        show ? "Hide passphrase" : "Show passphrase";
+      journalLockShowBtn.setAttribute("aria-pressed",
+        show ? "true" : "false");
+    });
+  }
+  const backupPasswordShowBtn = $("backupPasswordShow");
+  if (backupPasswordShowBtn) {
+    backupPasswordShowBtn.addEventListener("click", () => {
+      const pw = $("backupPassword");
+      if (!pw) return;
+      const show = pw.type === "password";
+      pw.type = show ? "text" : "password";
+      backupPasswordShowBtn.textContent =
+        show ? "Hide" : "Show";
+      backupPasswordShowBtn.setAttribute("aria-pressed",
+        show ? "true" : "false");
+      pw.focus({ preventScroll: true });
     });
   }
   const journalLockGoBtn = $("journalLockGo");
@@ -40277,7 +40336,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v465";
+const OFFLINE_CACHE = "radar-reference-completion-v466";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
@@ -42320,7 +42379,13 @@ setupFirstChapter();
   const settingsBtn = document.getElementById("installAppBtn");
   if (!body) return;
   const ua = navigator.userAgent || "";
-  const inApp = /FBAN|FBAV|FB_IAB|Instagram|Messenger|Line\/|Twitter|MicroMessenger|Snapchat/i.test(ua);
+  /* Gemini polish v466: beyond Meta webviews —
+     WhatsApp, Telegram, TikTok, X, Gmail and the
+     generic Android WebView token all trap saves
+     in isolated storage. The APK is told apart
+     by its bridge below, never by the wv token. */
+  const inApp = /FBAN|FBAV|FB_IAB|Instagram|Messenger|Line\/|Twitter|MicroMessenger|Snapchat|WhatsApp|Telegram|TikTok|musical_ly|Bytedance|GSA\/|;\s*wv\)/i.test(ua) &&
+    !window.RadarAndroid;
   const webView = /;\s*wv\)/.test(ua) && !inApp;
   const isIOS = /iPhone|iPad|iPod/i.test(ua) ||
     (navigator.platform === "MacIntel" &&
@@ -42342,7 +42407,7 @@ setupFirstChapter();
      browser tab in case Radar was uninstalled. */
   const inApk = !!window.RadarAndroid;
   const remembered = !!store.get("radarInstalled", false);
-  const installed = standalone || webView || inApk;
+  const installed = standalone || inApk;
   if (installed) store.set("radarInstalled", true);
   let deferred = null;
   function showInstalled(text) {
@@ -42663,7 +42728,7 @@ setupFirstChapter();
         "Kind: idea / problem / question",
         "Verse or word: " + verse,
         "Phone or computer: " +
-          (navigator.userAgent || "").slice(0, 140),
+          (navigator.userAgent || "").replace(/[^\x20-\x7E]/g, "").slice(0, 90),
         "App version: v" + RADAR_BUILD,
         "What happened, or what I wish for:",
         "",
