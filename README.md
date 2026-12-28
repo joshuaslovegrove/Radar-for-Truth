@@ -10306,6 +10306,26 @@ via OpenBible.info are CC BY 4.0. Full list in
     "Waiting for now" with "Open everything
     now" one tap. Cache v461.
 
+225hr. Cantillation check + UI trim v462
+    (Joshua Dec 27 2026, 7:55 PM, Gemini
+    remaining-cons review). Cantillation
+    checked: STEPBible TAHOT upstream carries
+    full pointing and cantillation, but the
+    bundled morphology shards stripped the
+    accents at build time and dedupe word
+    forms, so restoring them means rebuilding
+    every OT shard per occurrence and
+    re-verifying all 443,260 alignments — a
+    separate heavy build, scoped not rushed.
+    The absence stays named in the ribbon
+    credit. UI trim: concordance, ebook
+    shelf, Guided Trails, Topical Index, and
+    sense-spectrum explainers rest behind
+    pills with one short honesty line
+    standing (Guided teacher lines stand);
+    morphology credit and Expand plain-words
+    lines shortened. Cache v462.
+
 ## Design hierarchy (for builders)
 
 Moved out of the reader Guide in v377; readers

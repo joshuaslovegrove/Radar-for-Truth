@@ -3951,7 +3951,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 461;
+const RADAR_BUILD = 462;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -12393,7 +12393,18 @@ function renderConcordance(word) {
     : diveMode === "expand"
     ? "Every verse this exact English form stands in, in Bible order. First mention first. A Strong's number (like H2617) follows the original word instead."
     : "English form trail and original lemma trail stand separate and labeled. Standalone-word rule: a word inside a hyphenated compound is not a mention.";
-  wrap.appendChild(teach);
+  /* UI trim v462: Guided teacher stands; other
+     levels keep one short line, detail pilled. */
+  if (diveMode === "light") wrap.appendChild(teach);
+  else {
+    const short = document.createElement("p");
+    short.className = "note concordance-teach";
+    short.textContent = diveMode === "expand"
+      ? "Every verse this exact form stands in, Bible order, first mention first."
+      : "English and original trails separate and labeled.";
+    wrap.append(short, pointsPill(
+      "How a concordance works", teach));
+  }
   const form = document.createElement("form");
   form.className = "concordance-form";
   const input = document.createElement("input");
@@ -12693,7 +12704,15 @@ function renderEbooks(page) {
     : diveMode === "expand"
     ? "An allegory — a story that teaches, not Scripture itself. Key words and Bunyan's Scripture references tap; everything else reads plain."
     : "Allegory, not Scripture. Public-domain text, source named below. Key words and bracketed references are the only tappable text. Shelf rule: a requested book must be public domain, or it cannot be added.";
-  wrap.appendChild(teach);
+  if (diveMode === "light") wrap.appendChild(teach);
+  else {
+    const short = document.createElement("p");
+    short.className = "note ebooks-teach";
+    short.textContent = "A story that teaches — not Scripture. " +
+      "Public domain only.";
+    wrap.append(short, pointsPill(
+      "About this shelf", teach));
+  }
   const out = document.createElement("div");
   out.className = "ebook-out";
   out.setAttribute("role", "status");
@@ -13434,7 +13453,12 @@ function renderGuidedTrailList(box) {
     "for Radar: the choice of which stops are chosen — and left out — is " +
     "human curation. Quoted Scripture is exact BSB. Leave " +
     "anytime and resume where you left; nothing is owed.";
-  card.append(h, sub, note);
+  const trailShort = document.createElement("p");
+  trailShort.className = "note";
+  trailShort.textContent =
+    "Editorial selection · exact BSB quotes · nothing owed.";
+  card.append(h, sub, trailShort,
+    pointsPill("About these trails", note));
   const list = document.createElement("div");
   list.className = "guided-trail-list";
   for (const trail of GUIDED_TRAILS) {
@@ -28985,13 +29009,11 @@ function appendMorphRibbon(parent, opts) {
   body.appendChild(slot);
   const credit = document.createElement("p");
   credit.className = "note morph-credit";
-  credit.textContent = "Word order, glosses, and grammar: " +
-    "STEPBible " + (meta.testament === "OT"
-      ? "TAHOT — the reading translators use (Qere, " +
-        "the read form, over Ketiv, the written form); " +
-        "cantillation marks not carried, vowel points kept"
-      : "TAGNT — Nestle-Aland reading") +
-    ", Tyndale House / STEPBible.org, CC BY 4.0.";
+  credit.textContent = "STEPBible " +
+    (meta.testament === "OT"
+      ? "TAHOT (Qere reading; cantillation not carried, vowel points kept)"
+      : "TAGNT (Nestle-Aland reading)") +
+    " · Tyndale House, CC BY 4.0.";
   body.appendChild(credit);
   const paint = () => {
     cleanupMorphRibbonsIn(slot);
@@ -29794,12 +29816,8 @@ function appendMeaningBlock(parent, opts) {
         if (diveMode === "expand") {
           const lay = document.createElement("p");
           lay.className = "note expand-layman";
-          lay.textContent = "In plain words: the deep word " +
-            "books below (Gesenius, Thayer, and kin) are " +
-            "the oldest dictionaries of the original " +
-            "words, and ISBE is an old Bible encyclopedia. " +
-            "Background, never Scripture — open only " +
-            "what you need.";
+          lay.textContent = "In plain words: old dictionaries " +
+            "of the original words. Background, never Scripture.";
           drawer.appendChild(lay);
         }
         appendHeavyLexicon(drawer, opts.label,
@@ -32016,9 +32034,9 @@ function appendCommentary(thread, origin) {
   if (diveMode === "expand") {
     const lay = document.createElement("p");
     lay.className = "note expand-layman";
-    lay.textContent = "In plain words: commentary is " +
-      "teachers from long ago explaining this verse. " +
-      "Helpful background, never Scripture itself.";
+    lay.textContent = "In plain words: " +
+      "teachers from long ago explaining this verse" +
+      " — never Scripture itself.";
     slot.appendChild(lay);
   }
   const gi = JFB_GROUPS.findIndex(g => origin[0] >= g[0] && origin[0] <= g[1]);
@@ -32822,7 +32840,8 @@ function appendSenses(parent, numbers, opts) {
             li.appendChild(b);
             list.appendChild(li);
           });
-          specSlot.append(head, intro, list, peekHost);
+          specSlot.append(head, pointsPill(
+            "About this spectrum", intro), list, peekHost);
         }).catch(() => { /* senses stand; no spectrum guessed */ });
       }
       if (!opts.hideLxx && !hebrew && !Array.isArray(data) && data.x && data.x.length) {
@@ -37344,7 +37363,12 @@ function renderTopics() {
   const indexHead = document.createElement("p");
   indexHead.className = "note topical-index-note";
   indexHead.textContent = "Topical Index — " + TOPICS.length +
-    " subjects A\u2013Z. An editorial selection: verses chosen by people, not Scripture itself, and not every verse that could fit. Every quote is exact BSB.";
+    " subjects A\u2013Z · editorial selection · exact BSB quotes.";
+  const indexDetail = document.createElement("p");
+  indexDetail.className = "note";
+  indexDetail.textContent = "Verses chosen by people, not " +
+    "Scripture itself, and not every verse that could fit. " +
+    "Every quote is exact BSB.";
   const indexSearch = document.createElement("input");
   indexSearch.type = "search";
   indexSearch.className = "topical-index-search";
@@ -37357,7 +37381,9 @@ function renderTopics() {
         !!q && !pill.textContent.toLowerCase().includes(q));
     });
   });
-  els.topicsList.append(indexHead, indexSearch, grid, bodies);
+  els.topicsList.append(indexHead,
+    pointsPill("About this index", indexDetail),
+    indexSearch, grid, bodies);
   [...TOPICS].sort((a, b) => a.name.localeCompare(b.name))
     .forEach((topic, topicIdx) => {
     const wrap = document.createElement("div");
@@ -39904,7 +39930,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v461";
+const OFFLINE_CACHE = "radar-reference-completion-v462";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
