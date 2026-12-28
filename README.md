@@ -11582,6 +11582,36 @@ via OpenBible.info are CC BY 4.0. Full list in
     Expand quiet offer now also after 7 Guided
     dives, once, Stay in Guided equal road.
     Cache v526.
+225zzzzo. Deep-link arrival v527
+    (Dec 28, 2026, 4:58 PM): a shared
+    verse is the arrival, Guide the
+    overlay. Fact-checked: in-app a
+    Genesis 1:1 link already landed on
+    Genesis with Guide hidden and the
+    first-chapter coach resting; the
+    readable shell still named Matthew
+    6:33 before boot, so an inline shell
+    script now names the linked passage
+    (Opening Genesis 1:1, exact BSB) in
+    heading and verse box before app.js
+    loads — plain opening line, exact
+    words render on boot, never guessed.
+    Guide 30-second card adapts on a
+    shared-verse visit (tap any word in
+    the arrived passage) instead of
+    sending that reader to kingdom in
+    Matthew 6:33; plain first opens keep
+    the card whole. Levels copy said
+    once (duplicate lead cut); percents
+    name their whole — Guided about
+    10-15% and Expand about 50% of what
+    Reference holds for a word. Trail
+    pill in Guide quieted: no book/
+    milestone counts at the door, road
+    stands in the More fold below Find
+    an answer. Coach Go-to-Matthew
+    button fixed (it went to Genesis
+    1:1). Cache v527.
 225zzzzm. One-sentence warnings v525
     (Dec 28 2026, 4:35 PM): Settings,
     Backup, and Offline visible warnings

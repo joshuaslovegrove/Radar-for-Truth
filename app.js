@@ -1,3 +1,18 @@
+/* Deep-link arrival v527 (Joshua Dec 28
+   2026 4:58 PM): shared verse is the
+   arrival, Guide the overlay — shell
+   names the linked passage before boot,
+   Guide 30-second card adapts to the
+   arrived verse instead of sending a
+   shared-verse reader to Matthew 6:33,
+   coach already rested on link arrival.
+   Levels copy said once; percents now
+   name their whole (what Reference
+   holds for a word). Trail pill in
+   Guide quieted (no counts at the
+   door; road stands in More fold).
+   Coach Go-to-Matthew button fixed
+   (went to Genesis 1:1). Cache v527. */
 /* Repetition/share/contrast/roots v526
    (Joshua Dec 28 2026 4:36-4:40 PM):
    PIN-vs-encryption and no-streaks said
@@ -4638,7 +4653,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 526;
+const RADAR_BUILD = 527;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -11086,8 +11101,8 @@ function setupFirstChapter() {
           endFirstChapter(true);
           return;
         }
-        goTo(0, 1, 1,
-          { highlight: { from: 1, to: 1 } });
+        goTo(BOOKMETA.findIndex(b => b.name === "Matthew"), 6, 33,
+          { highlight: { from: 33, to: 33 } });
         showView("read");
         paintFirstChapter();
         pulseCreated();
@@ -11137,6 +11152,32 @@ function setupFirstChapter() {
   }
 }
 
+/* Deep-link arrival v527: Guide is the
+   overlay, not the arrival. On a shared-
+   verse visit the 30-second card speaks
+   to the verse the reader arrived at —
+   tap a word there — instead of sending
+   them to kingdom in Matthew 6:33.
+   Plain first opens keep the card whole. */
+function paintGuideStartArrival() {
+  if (!deepLinkLanding) return;
+  const sec = document.getElementById("guideStart");
+  if (!sec) return;
+  const ref = BOOKMETA[bookIdx].name + " " +
+    chapter + ":" + anchorVerse;
+  const h = sec.querySelector("h3");
+  if (h) h.textContent =
+    "New here? Start at " + ref;
+  const items = sec.querySelectorAll("ol li");
+  if (items[0]) items[0].innerHTML =
+    "Tap any word in <strong>" + ref +
+    "</strong> — the passage someone shared.";
+  if (items[1]) items[1].innerHTML =
+    "Open <strong>Root \u2014 original word</strong>.";
+  if (items[2]) items[2].innerHTML =
+    "<strong>Save to Journal</strong> \u2014 done. " +
+    "Skip anytime; Scripture is never locked.";
+}
 function paintReadWhisper() {
   if (!els.readWhisper) return;
   const readVisible = !$("view-read").classList.contains("hidden");
@@ -11538,8 +11579,8 @@ const MODE_LABELS = {
 };
 const DIVE_MODE_NOTES = {
   kid: "Kid: short meaning, story, Listen. No Root/Branch doors.",
-  light: "Guided: the teacher — about 10\u201315% of the information, teaching how to use the resources.",
-  expand: "Expand: simple study in layman terms — about 50% of the information.",
+  light: "Guided: the teacher — about 10\u201315% of what Reference holds for a word, teaching how to use the resources.",
+  expand: "Expand: simple study in layman terms — about 50% of that same whole.",
   heavy: "Reference: the complete deep dive — every source one pill away."
 };
 /* Goal Levels v500: one plain goal per Level,
@@ -44343,7 +44384,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v526";
+const OFFLINE_CACHE = "radar-reference-completion-v527";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
@@ -46806,6 +46847,7 @@ if (bootStrongs) {
   setTimeout(() => openDeepLinkDive(bootStrongs), 600);
 }
 setupFirstChapter();
+paintGuideStartArrival();
 /* Install ease v317 (Joshua Dec 26, 2026 ~11:44 AM:
    "Not all people know how to navigate chrome and
    Safari"): one Install pill (Read row, Settings,
