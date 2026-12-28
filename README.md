@@ -11262,6 +11262,17 @@ via OpenBible.info are CC BY 4.0. Full list in
     rules/limits or already stand.
     Cache v506.
 
+225xix. Micro-copy v507
+    (Joshua Dec 28 2026, 1:41 PM,
+    trim micro-copy): standing
+    Settings and help explanations
+    cut to one short sentence where
+    the label speaks; detail moved
+    whole behind existing folds,
+    nothing deleted. Warnings at
+    the moment of action stand
+    whole. Cache v507.
+
 ## Quality standard — five questions
 
 Every screen, feature, and update must

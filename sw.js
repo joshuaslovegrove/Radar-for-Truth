@@ -1,3 +1,4 @@
+/* v507 Micro-copy (one short sentence standing, detail in folds; build announcement 507). */
 /* v506 Cons checked (iOS save note, Journal More label; build announcement 506). */
 /* v504 Study honestly (observation/evidence/interpretation, misunderstandings, unknown named; build announcement 504). */
 /* v502 Word clutter (standing explainers behind click-to-reveal; build announcement 502). */
@@ -870,7 +871,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v506";
+const CACHE = "radar-reference-completion-v507";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
@@ -916,7 +917,7 @@ self.addEventListener("activate", e => {
          claim() already fired. */
       try {
         client.postMessage({ type: "radar-build-active",
-          build: 506 });
+          build: 507 });
       } catch (e) { /* tab already gone */ }
     })).catch(() => {}));
 });

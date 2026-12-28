@@ -203,7 +203,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         <button id="settingsListenSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Listen</strong><span id="settingsListenStatus">Normal speed</span></button>
         <button id="settingsBackupSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Backup</strong><span id="settingsBackupStatus">Never backed up</span></button>
         <button id="settingsOfflineSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Offline</strong><span id="settingsOfflineStatus">Offline: checking…</span></button>
-        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v506 · licenses</span></button>
+        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v507 · licenses</span></button>
         <button id="howtoBtn" class="settings-seed-pill settings-guide-seed" type="button"
           data-guide-context="settings" aria-haspopup="dialog"
           aria-expanded="false" aria-controls="seedPopup"
@@ -240,12 +240,12 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
       <div id="settingsBackupBody" class="settings-popup-body hidden">
         <!-- Minimalist cleanup v325: one calm
              sentence; detail stands in Learn more. -->
-        <p class="note"><strong>★ Which button keeps my notes safe? Export (.json)</strong> — the recommended path below: one file with your place, journal, plans, and settings, restorable on a new phone. <strong>Keep that copy outside the browser:</strong> store the file in Downloads, Drive, or Files, where clearing browser data cannot touch it.</p>
+        <p class="note"><strong>★ Which button keeps my notes safe? Export (.json)</strong> — Keep that copy outside the browser.</p>
         <button id="quickExportBackupBtn" class="btn primary hidden" type="button">Quick Export Backup (.json)</button>
         <p class="note" id="settingsLastBackup">Never backed up</p>
         <details class="honesty-fold">
           <summary>Learn more — about this backup file</summary>
-          <p class="note">Everything else here is a variation, named in plain words. Saved on this device — export a .json backup to keep a permanent copy. Share sends it straight there, or to your own email.</p>
+          <p class="note">One file with your place, journal, plans, and settings, restorable on a new phone — store it in Downloads, Drive, or Files, where clearing browser data cannot touch it. Everything else here is a variation, named in plain words. Saved on this device — export a .json backup to keep a permanent copy. Share sends it straight there, or to your own email.</p>
           <p class="note">One file holds your place, journal,
             plans, and settings. Plain .json is readable —
             anyone who has it can read or import your journal,
@@ -350,12 +350,10 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
       </details>
       <div id="androidApkRoad">
       <p class="aa-label">Android app — stored on the phone, not the browser</p>
-      <p class="note">The Android app (about 40 MB) is the steadiest
-        home for Radar. Free, no account, zero permissions.
-        Download it here — nobody has to send it to you.</p>
+      <p class="note">The Android app (about 40 MB) is the steadiest home for Radar — free, no account, zero permissions.</p>
       <details class="honesty-fold">
         <summary>Why the app is steadier</summary>
-        <p class="note">Your journal and library live in the app's own
+        <p class="note">Download it here — nobody has to send it to you. Your journal and library live in the app's own
         storage on your phone, where clearing browser data cannot
         reach them. Everything works offline from first open — no
         download tiers to choose, no browser clearing what it kept.</p>
@@ -377,10 +375,9 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
       </div>
       </div>
       <div id="settingsRequestBody" class="settings-popup-body hidden">
-        <p class="study-popup-intro">Ask for a change, report a problem, or ask a question. Two roads — pick either.</p>
-        <p class="note"><strong>1 · No account:</strong> copy the starter below, fill it in, and paste it where Joshua shared Radar — a Facebook comment or message, a text, or an email.</p>
-        <p class="note"><strong>2 · GitHub:</strong> open a request form. GitHub asks for a free account first; the form walks you through it. Requests there are public.</p>
-        <p class="note">Say the verse or word, your phone, and what happened or what you wish for. Please never post your journal, backup file, or private details.</p>
+        <p class="note"><strong>1 · No account:</strong> copy the starter, fill it in, paste it where Joshua shared Radar.</p>
+        <p class="note"><strong>2 · GitHub:</strong> open a request form — free account first, requests are public.</p>
+        <p class="note">Name the verse or word and your phone — never post your journal, backup file, or private details.</p>
         <p class="note">This road is for app problems, ideas, and questions. Joshua is one person, not a pastor or counselor on call — if you are in crisis, please reach a trusted person near you or your local emergency number first; that road is faster than any inbox.</p>
         <details class="honesty-fold">
           <summary>Requesting an ebook? Shelf rule</summary>
@@ -404,7 +401,7 @@ What happened, or what I wish for:</textarea>
       </div>
       <div id="settingsSourcesBody" class="settings-popup-body hidden">
         <p class="study-popup-intro">Where every word and source comes from.</p>
-        <p class="aa-version">Radar for Truth — v506</p>
+        <p class="aa-version">Radar for Truth — v507</p>
         <p class="note"><a class="sources-android-link" href="https://github.com/joshuaslovegrove/Radar-for-Truth/releases/latest" target="_blank" rel="noopener">Check for a newer Android app ↗</a> — only when you tap; Radar never checks on its own and sends nothing.</p>
         <div class="study-popup-choices">
           <button id="bsbCountsChoice" class="study-popup-choice"
@@ -1881,7 +1878,7 @@ What happened, or what I wish for:</textarea>
         <a class="settings-seed-pill guide-seed-pill" style="text-decoration:none" href="https://joshuaslovegrove.github.io/Adventure-Bible-Trail-/" target="_blank" rel="noopener"><strong>▲ Adventure Bible Trail</strong><span>66 books · 484 milestones · grace, no game over · new tab</span></a>
       </div>
       <div id="guideWalkBody" class="guide-popup-body hidden">
-        <p class="study-popup-intro">Four short steps each. Exit anytime; your place is restored.</p>
+        <p class="study-popup-intro">Four short steps each — exit anytime.</p>
         <div id="walkChoices" class="study-popup-choices guide-choices" role="group" aria-label="Choose a walk"></div>
       </div>
       <!-- Guide seeds v216 (Joshua, Dec 25 2026,
@@ -1908,7 +1905,7 @@ What happened, or what I wish for:</textarea>
       </details>
       <div class="guide-popup-bodies">
       <div id="guideMissionBody" class="guide-popup-body hidden">
-        <p class="study-popup-intro">Why Radar exists — and why it studies with the BSB.</p>
+        <p class="study-popup-intro">Why Radar exists.</p>
       <details class="faq-group">
         <summary>Mission &amp; why the BSB</summary>
       <details class="faq-details">
@@ -2041,7 +2038,7 @@ What happened, or what I wish for:</textarea>
       </ul>
       </div>
       <div id="guideReadingBody" class="guide-popup-body hidden">
-        <p class="study-popup-intro">Pick a question — the answer opens on its own.</p>
+        <p class="study-popup-intro">Pick a question.</p>
       <details class="faq-group">
         <summary>Reading</summary>
       <details class="faq-details">
@@ -2095,7 +2092,7 @@ What happened, or what I wish for:</textarea>
       </details>
       </div>
       <div id="guideDivesBody" class="guide-popup-body hidden">
-        <p class="study-popup-intro">Pick a question — the answer opens on its own.</p>
+        <p class="study-popup-intro">Pick a question.</p>
       <details class="faq-group">
         <summary>Word Dives &amp; Garden</summary>
       <details class="faq-details">
@@ -2407,7 +2404,7 @@ What happened, or what I wish for:</textarea>
       </details>
       </div>
       <div id="guideOfflineBody" class="guide-popup-body hidden">
-        <p class="study-popup-intro">Pick a question — the answer opens on its own.</p>
+        <p class="study-popup-intro">Pick a question.</p>
       <details class="faq-group">
         <summary>Backups &amp; Offline</summary>
       <details class="faq-details">

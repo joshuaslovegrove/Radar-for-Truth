@@ -1,3 +1,11 @@
+/* Micro-copy v507 (Joshua Dec 28 2026
+   1:41 PM, trim micro-copy): standing
+   Settings/help explanations cut to one
+   short sentence where the label speaks;
+   detail moved whole behind existing
+   folds, nothing deleted. Warnings at
+   moment of action stand whole.
+   Cache v507. */
 /* Cons checked v506 (Joshua Dec 28 2026
    1:32 PM, 20 cons, Fix what's real):
    iOS journal save note names reclaim
@@ -4353,7 +4361,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 506;
+const RADAR_BUILD = 507;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -41623,7 +41631,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v506";
+const OFFLINE_CACHE = "radar-reference-completion-v507";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
