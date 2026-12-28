@@ -1,3 +1,11 @@
+/* Guide phrase sync v520 (Joshua Dec 28 2026
+   4:03 PM): Guide Keyboard shortcuts Esc
+   bullet names an open drawer (word panel
+   is popup-free since v513; popups outside
+   the panel still named), Return pill Esc
+   dismisses per v517; Reference Walk
+   dictionary steps name inline fold, not
+   popup. Wording only. Cache v520. */
 /* Unified phases v519 (Joshua Dec 28 2026
    3:44-3:45 PM): phase audit — architecture,
    consistency, connection foundation,
@@ -4511,7 +4519,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 519;
+const RADAR_BUILD = 520;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -16273,8 +16281,8 @@ const WALK_DEFS = {
     desc: "Start in <strong>Exodus 34:6</strong>. Tap " +
       "<strong>devotion</strong> — “loving devotion” in " +
       "the BSB, steadfast love in other translations — " +
-      "open the <strong>BDB senses</strong> pill, close " +
-      "its popup with <strong>✕</strong>, then tap a " +
+      "open the <strong>BDB senses</strong> pill, tap it " +
+      "again to fold it inline, then tap a " +
       "<strong>?</strong> lesson mark. Every source is " +
       "labeled background, never Scripture. Exit " +
       "anytime; your place is restored.",
@@ -16284,9 +16292,9 @@ const WALK_DEFS = {
     steps: {
       1: "Step 1 of 4 — Tap “devotion” in Exodus 34:6 — “loving devotion” in the BSB (H2617, chesed; steadfast love in other translations). The panel opens full screen, verse pinned — ◎ On your radar.",
       2: "Step 2 of 4 — Open the Senses — BDB (1906) pill. Brown-Driver-Briggs (BDB) is the dictionary here; a checked Gesenius (Tregelles 1857 text) extract for H2617 also stands in Root. Labeled background, never Scripture.",
-      3: "Step 3 of 4 — Close the popup with ✕, up top on the right. Your place in the panel is kept.",
+      3: "Step 3 of 4 — Tap the BDB senses pill again to fold it inline. Your place in the panel is kept.",
       4: "Step 4 of 4 — Tap a ? lesson mark, small circle on the left. It explains its part right where it stands — that is the lesson.",
-      5: "Walk complete ✓ Dictionary opened, popup closed, ? lesson learned. Your ✓ Completed badge stands on the Word Walks pill in the Guide. Close returns you to your exact place in reading; level is chosen in Settings, so the panel itself stays quiet."
+      5: "Walk complete ✓ Dictionary opened and folded inline, ? lesson learned. Your ✓ Completed badge stands on the Word Walks pill in the Guide. Close returns you to your exact place in reading; level is chosen in Settings, so the panel itself stays quiet."
     }
   }
 };
@@ -43844,7 +43852,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v519";
+const OFFLINE_CACHE = "radar-reference-completion-v520";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library

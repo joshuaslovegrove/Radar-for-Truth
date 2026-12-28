@@ -11490,6 +11490,18 @@ via OpenBible.info are CC BY 4.0. Full list in
     report in the workspace proactivity
     folder. Cache v519.
 
+225zzzzzh. Guide phrase sync v520 (Dec 28, 2026,
+    4:03 PM): Guide Keyboard shortcuts Esc
+    bullet now names an open drawer — the
+    word panel is popup-free since v513 —
+    while popups outside the panel stay
+    named, and Esc on a standing Return
+    pill dismisses it (v517 truth). The
+    Reference Walk dictionary steps name
+    the inline fold instead of a popup.
+    Wording only; no behavior, data, or
+    saved-key change. Cache v520.
+
 ## Quality standard — five questions
 
 Every screen, feature, and update must
