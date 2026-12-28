@@ -1,3 +1,15 @@
+/* Claude remaining v479 (Joshua Dec 28 2026
+   1:31 AM, fix what's real): Sources opens
+   with a short version a general reader can
+   scan; checksums, digests, fingerprints,
+   and per-lexicon counts fold behind one
+   Auditor detail summary, nothing removed.
+   Guide Learn more blocks stop repeating
+   the main answer (host logging, only-copy
+   backup line said once per surface).
+   Caveats where content stands (not
+   Scripture, early draft) stay whole.
+   Cache v479. */
 /* Claude trim v478 (Joshua Dec 28 2026
    1:21 AM, fix what's real): Guide walls
    shortened — Quick reference quiet-label
@@ -3984,7 +3996,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 478;
+const RADAR_BUILD = 479;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -40665,7 +40677,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v478";
+const OFFLINE_CACHE = "radar-reference-completion-v479";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library

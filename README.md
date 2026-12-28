@@ -10644,6 +10644,31 @@ via OpenBible.info are CC BY 4.0. Full list in
     draft, not Scripture) stay whole.
     Cache v478.
 
+225ii. Claude remaining v479 (Joshua
+    Dec 28 2026, 1:31 AM, fix what's
+    real). Claude's remaining cons
+    checked: caveats where content
+    stands (not Scripture, early
+    draft) stay whole; the shared-link
+    no-JavaScript fallback naming the
+    Matthew 6:33 welcome is the honest
+    static-shell limit, already named;
+    Tier 4 symbols are the Annotated
+    text itself, keyed and tap-labeled;
+    iPhone offline reclaim is platform
+    behavior, disclosed. Real friction
+    fixed: Sources opens with a short
+    version a general reader can scan,
+    and the dense auditor detail —
+    checksums, digests, fingerprints,
+    per-lexicon counts — folds behind
+    one Auditor detail summary, nothing
+    removed. Guide Learn more blocks
+    stop repeating their main answer:
+    host logging and the only-copy
+    backup line are said once per
+    surface. Cache v479.
+
 ## Design hierarchy (for builders)
 
 Moved out of the reader Guide in v377; readers

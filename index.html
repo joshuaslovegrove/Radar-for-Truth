@@ -201,7 +201,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         <button id="settingsListenSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Listen</strong><span id="settingsListenStatus">Normal speed</span></button>
         <button id="settingsBackupSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Backup</strong><span id="settingsBackupStatus">Never backed up</span></button>
         <button id="settingsOfflineSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Offline</strong><span id="settingsOfflineStatus">Offline: checking…</span></button>
-        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v478 · licenses</span></button>
+        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v479 · licenses</span></button>
         <button id="howtoBtn" class="settings-seed-pill settings-guide-seed" type="button"
           data-guide-context="settings" aria-haspopup="dialog"
           aria-expanded="false" aria-controls="seedPopup"
@@ -392,8 +392,8 @@ What happened, or what I wish for:</textarea>
       </div>
       <div id="settingsSourcesBody" class="settings-popup-body hidden">
         <p class="study-popup-intro">Where every word and source comes from.</p>
-        <p class="aa-version">Radar for Truth — v478</p>
-        <p class="note">You are running v478. <a href="https://github.com/joshuaslovegrove/Radar-for-Truth/releases/latest" target="_blank" rel="noopener">Check for a newer Android app</a> — only when you tap; Radar never checks on its own and sends nothing.</p>
+        <p class="aa-version">Radar for Truth — v479</p>
+        <p class="note">You are running v479. <a href="https://github.com/joshuaslovegrove/Radar-for-Truth/releases/latest" target="_blank" rel="noopener">Check for a newer Android app</a> — only when you tap; Radar never checks on its own and sends nothing.</p>
         <div class="study-popup-choices">
           <button id="bsbCountsChoice" class="study-popup-choice"
             type="button" aria-haspopup="dialog"
@@ -487,6 +487,21 @@ What happened, or what I wish for:</textarea>
               <td>31,102</td></tr></tfoot>
           </table>
         </div>
+      <div class="sources-short">
+        <p class="aa-label">The short version</p>
+        <ul class="bullet-list">
+          <li>Scripture is the exact BSB — 66 books,
+            1,189 chapters, 31,102 verses, public domain.</li>
+          <li>Every other source is labeled with its name
+            and year, and never dressed as Scripture.</li>
+          <li>Traced words show their root; untraced words
+            say so plainly — meanings are never guessed.</li>
+          <li>Literal and Annotated tiers are early drafts,
+            labeled wherever they stand.</li>
+        </ul>
+      </div>
+      <details class="faq-details sources-auditor-fold">
+        <summary>Auditor detail — checksums, counts &amp; licenses</summary>
       <div class="about-body credits-body">
         <ul class="credits-list">
           <li><strong>Scripture — the exact BSB claim, pinned:</strong>
@@ -898,6 +913,7 @@ What happened, or what I wish for:</textarea>
           only — context gives the meaning; debated roots are
           omitted or marked uncertain.</p>
       </div>
+      </details>
       </div>
       </div>
     </div>
@@ -2265,15 +2281,9 @@ What happened, or what I wish for:</textarea>
           Your words stay on this device unless you start
           a backup, share, or Speak dictation.</p>
         <details class="honesty-fold"><summary>Learn more</summary>
-        <p class="note">Your journal, place,
-          plans, and settings live on this device, and Radar
-          sends none of them anywhere. Radar is hosted on
-          GitHub Pages; GitHub, like any host, logs basic
-          visit details when the site loads — IP address,
-          time, files requested. Source links in the
+        <p class="note">Source links in the
           project README open an external website; inside
-          the app, source
-          names are plain text.
+          the app, source names are plain text.
           Two things can carry your words off the device, both
           only when you start them: a backup or share, and
           🎙 Speak dictation, where the browser may send your
@@ -2291,8 +2301,7 @@ What happened, or what I wish for:</textarea>
           low (Safari especially, or after weeks unopened) can
           erase it. Your journal and place are separate from the
           files kept for offline use. <strong>Settings → Backup →
-          Export (.json)</strong> saves one file that holds
-          everything — the only copy a browser cannot clear;
+          Export (.json)</strong> saves that file;
           Import brings it back. Keep that file outside the
           browser: Downloads, Drive, or Files. <strong>Share</strong>
           sends it straight there, and an encrypted backup with
@@ -2330,9 +2339,7 @@ What happened, or what I wish for:</textarea>
           (Safari especially) may clear kept files if space
           runs low or Radar sits unopened for weeks, so
           re-download before travel. Installing on your
-          home screen and opening now and then help; an
-          exported .json backup is the only copy a browser
-          cannot clear.</p>
+          home screen and opening now and then help.</p>
         </details>
       </details>
       <details class="faq-details">
