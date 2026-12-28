@@ -1,3 +1,14 @@
+/* Level hierarchy v512 (Joshua Dec 28 2026
+   2:08-2:11 PM): Kid/Guided strict single-open,
+   Expand collapses within Root/Branch/Fruit
+   groups, Reference multi-open with one
+   Expand all toggle; Guided Short definition
+   Strong's pill stands (newest spec), See it
+   top 5; Expand Gesenius/Thayer plain, no
+   morphology ribbon or ISBE; Reference ribbon
+   and sense spectrum default open; level
+   switch preserves open drawers, scroll, and
+   fades new pills in below. Cache v512. */
 /* Peek polish v511 (Joshua Dec 28 2026
    1:58-2:00 PM): opening a verse peek
    collapses its sibling in the same
@@ -4427,7 +4438,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 511;
+const RADAR_BUILD = 512;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -11389,6 +11400,74 @@ function crossfadePanelBody(update) {
     els.panelBody.classList.remove("panel-fading");
   }, 75);
 }
+/* Seamless level switching v512: open drawers
+   stay open in the new Level, newly revealed
+   pills fade in below, scroll place kept. */
+function captureLevelPlace() {
+  if (!studyStack.length ||
+      els.panel.classList.contains("hidden")) return null;
+  const slot = document.querySelector(
+    "#seedPopup .seed-popup-slot");
+  return {
+    openKeys: panelSeedPills.filter(p => p.open)
+      .map(p => p.key),
+    knownKeys: panelSeedPills.map(p => p.key),
+    openDoors: [...els.panelBody.querySelectorAll(
+      ".simple-door")].filter(d =>
+        d.querySelector(".simple-door-head")
+          .getAttribute("aria-expanded") === "true")
+      .map(d => d.dataset.doorKey),
+    firstOpen: !!els.panelBody.querySelector(
+      ".glance-first-preview:not(.hidden)"),
+    scrollTop: els.panelBody.scrollTop,
+    popupScrollTop: slot ? slot.scrollTop : 0
+  };
+}
+function restoreLevelPlace(place) {
+  if (!place) return;
+  const deadline = Date.now() + 2500;
+  const attempt = () => {
+    place.openDoors.forEach(key => {
+      const door = els.panelBody.querySelector(
+        '.simple-door[data-door-key="' + key + '"]');
+      const head = door &&
+        door.querySelector(".simple-door-head");
+      if (head &&
+          head.getAttribute("aria-expanded") !== "true") {
+        head.click();
+      }
+    });
+    panelSeedPills.forEach(p => {
+      const row = p.head.closest(".seed-pill-row");
+      if (row && !place.knownKeys.includes(p.key)) {
+        row.classList.add("level-reveal");
+      }
+      if (place.openKeys.includes(p.key) && !p.open) {
+        p.set(true, true);
+      }
+    });
+    if (place.firstOpen) {
+      const btn = els.panelBody.querySelector(
+        ".glance-first-pill");
+      if (btn &&
+          btn.getAttribute("aria-expanded") !== "true") {
+        btn.click();
+      }
+    }
+    els.panelBody.scrollTop = place.scrollTop;
+    const slot = document.querySelector(
+      "#seedPopup .seed-popup-slot");
+    if (slot && place.popupScrollTop) {
+      slot.scrollTop = place.popupScrollTop;
+    }
+    const missing = place.openKeys.some(k =>
+      !panelSeedPills.some(p => p.key === k && p.open));
+    if (missing && Date.now() < deadline) {
+      setTimeout(attempt, 120);
+    }
+  };
+  attempt();
+}
 function setDiveMode(mode, opts) {
   /* Classroom v135: an explicit Heavy choice in
      Settings always wins — everything opens and
@@ -11444,7 +11523,13 @@ function setDiveMode(mode, opts) {
   }
   if (studyStack.length &&
       !els.panel.classList.contains("hidden")) {
-    crossfadePanelBody(() => renderPanel());
+    const place = captureLevelPlace();
+    if (typeof closeSeedPopup === "function" &&
+        seedPopupState) closeSeedPopup(false);
+    crossfadePanelBody(() => {
+      renderPanel();
+      restoreLevelPlace(place);
+    });
   }
 }
 [["kid", els.diveModeKid], ["light", els.diveModeLight],
@@ -15770,6 +15855,42 @@ function setupLearnMorePopups() {
    default. Registry resets each panel render. */
 let heavyExpandAll = false;
 let panelExpandablePills = [];
+/* Level hierarchy v512: every panel seed pill
+   registers with its door group, so accordion
+   rules follow the Level — Kid and Guided
+   strict single-open, Expand collapses within
+   its group (one Root and one Branch may stand
+   together), Reference multi-open. Walks keep
+   exact steps and rest the rule. */
+let panelSeedPills = [];
+function levelPillGroup(key) {
+  if (/^(threads-|commentary-|treasury|topics)/.test(key))
+    return "branch";
+  if (/^(fruit|kid-story)/.test(key)) return "fruit";
+  if (/^(senses-|dict-|gesenius|thayer|fuerst|strongs|isbe|context-|morph-ribbon|verse-match|concrete-picture)/.test(key))
+    return "root";
+  return null;
+}
+function collapseLevelSiblings(self) {
+  if (walk || diveMode === "heavy") return;
+  const strict = diveMode === "kid" ||
+    diveMode === "light";
+  panelSeedPills.forEach(p => {
+    if (p === self || !p.open) return;
+    if (strict || (self && p.group &&
+        p.group === self.group)) p.set(false, true);
+  });
+  if (strict) {
+    const preview = document.querySelector(
+      ".glance-first-preview");
+    const btn = document.querySelector(
+      ".glance-first-pill");
+    if (preview && !preview.classList.contains("hidden")) {
+      preview.classList.add("hidden");
+      if (btn) btn.setAttribute("aria-expanded", "false");
+    }
+  }
+}
 function isExpandablePillKey(key) {
   return /^(senses-|dict-|gesenius|thayer|strongs|isbe|context-|commentary-)/.test(key);
 }
@@ -15800,12 +15921,13 @@ function seedPill(parent, key, glyph, label, opts) {
   /* Seed popups v121: popup pills always start
      closed (momentary, never remembered open);
      guided walks keep them inline open to teach. */
-  const popupMode = !!opts.popup &&
+  const popupMode = !!opts.popup && !opts.inlineOpen &&
     (!walk || walk.mode === "heavy");
   const expandable = isExpandablePillKey(key);
   let inlineAll = expandable && heavyExpandAll &&
     diveMode === "heavy" && !walk;
-  let open = inlineAll ? true : popupMode ? false
+  let open = inlineAll || opts.inlineOpen ? true
+    : popupMode ? false
     : opts.alwaysClosed ? false
     : opts.forceOpen ? true
     : (opts.freshClosed && sheetFreshDive) ? false
@@ -15819,7 +15941,10 @@ function seedPill(parent, key, glyph, label, opts) {
     state.textContent = open ? "\u25be" : "\u25b8";
     head.classList.toggle("seed-pill-open", open);
   };
+  const levelGroup = levelPillGroup(key);
+  let selfRef = null;
   const set = (v, instant) => {
+    if (v && levelGroup) collapseLevelSiblings(selfRef);
     if (v && key === "fruit") noteSectionOpen("fruit");
     if (v && key === "fruit" &&
         typeof studyStack !== "undefined" && studyStack.length) {
@@ -15940,8 +16065,13 @@ function seedPill(parent, key, glyph, label, opts) {
   parent.append(row, body);
   paint();
   body.classList.toggle("hidden", !open);
-  return { head, body, set,
+  selfRef = { key, head, body, set, group: levelGroup,
     get open() { return open; } };
+  if (levelGroup) panelSeedPills.push(selfRef);
+  if (opts.inlineOpen && open && opts.onToggle) {
+    queueMicrotask(() => opts.onToggle(true, key));
+  }
+  return selfRef;
 }
 /* How to Use (try-it cards v28): the five cards stay visible;
    the one h3 — About & Data Sources — folds, default closed,
@@ -25633,6 +25763,11 @@ function insertFirstPill(glance, info) {
               : " — tap to peek at the verse"));
   };
   btn.addEventListener("click", () => {
+    const opening = preview.classList.contains("hidden");
+    /* Level hierarchy v512: Kid/Guided strict
+       single-open — the First peek collapses
+       any open panel pill, and they collapse it. */
+    if (opening) collapseLevelSiblings(null);
     preview.classList.toggle("hidden");
     paint();
   });
@@ -27011,9 +27146,11 @@ function applySimplePanel(node) {
     const drawerBody = document.getElementById("drawer-" + layer);
     return [row, drawerBody].filter(Boolean);
   };
+  const doorRegistry = [];
   const makeDoor = (key, name, sub, summary) => {
     const section = document.createElement("section");
     section.className = "simple-door simple-door-" + key;
+    section.dataset.doorKey = key;
     const head = document.createElement("button");
     head.type = "button";
     head.className = "simple-door-head";
@@ -27038,12 +27175,25 @@ function applySimplePanel(node) {
     const doorBody = document.createElement("div");
     doorBody.className = "simple-door-body hidden";
     doorBody.id = "simple-door-" + key;
-    head.addEventListener("click", () => {
-      const open = doorBody.classList.toggle("hidden") === false;
+    const setDoor = open => {
+      doorBody.classList.toggle("hidden", !open);
       head.setAttribute("aria-expanded", String(open));
       chev.textContent = open ? "\u25be" : "\u25b8";
       head.setAttribute("aria-label", name + " — " + sub +
         ". " + summary + (open ? " Tap to close." : " Tap to open."));
+    };
+    head.addEventListener("click", () => {
+      const open = doorBody.classList.contains("hidden");
+      /* Level hierarchy v512: Guided strict
+         single-open — one door at a time.
+         Expand/Reference doors are groups and
+         may stand together. */
+      if (open && diveMode === "light") {
+        doorRegistry.forEach(d => {
+          if (d.key !== key) d.setDoor(false);
+        });
+      }
+      setDoor(open);
       if (open && key === "fruit") {
         const area = doorBody.querySelector(
           ".seed-pill-body:not(.hidden) textarea");
@@ -27057,7 +27207,10 @@ function applySimplePanel(node) {
       }
     });
     section.append(head, doorBody);
-    return { section, head, body: doorBody };
+    const door = { section, head, body: doorBody,
+      key, setDoor };
+    doorRegistry.push(door);
+    return door;
   };
   const root = makeDoor("root", "Root",
     "Where the word comes from",
@@ -27091,9 +27244,10 @@ function applySimplePanel(node) {
     ":scope > .badges, :scope > .count-line, " +
     ":scope > .count-basis-pill")].forEach(el =>
       move(root.body, el));
-  /* Original order ribbon pill (Expand/Reference). */
+  /* Original order ribbon (Reference, default
+     open) stands at the top of the Root stack. */
   seedRowAndBody(body.querySelector(".seed-pill-morph-ribbon"))
-    .forEach(el => move(root.body, el));
+    .reverse().forEach(el => root.body.prepend(el));
   /* Root drawer whole; teacher card to the teacher fold. */
   drawerParts("meaning").forEach(el => move(root.body, el));
   /* Untraced count pill / word-index note standing loose. */
@@ -27201,6 +27355,7 @@ function renderPanel() {
   if (!node) return;
   sheetDrawers = []; /* v64 exclusive-drawer registry */
   panelExpandablePills = []; /* v130 expand-all registry */
+  panelSeedPills = []; /* v512 level accordion registry */
   renderTrail();
   paintPanelVerse(); /* v110 pinned verse */
   $("panelBack").disabled = false;
@@ -29664,25 +29819,14 @@ function buildRefSourceBar(drawerBody) {
     "folds them back behind their pills. Six " +
     "chips show first; “+N more” reveals the rest.",
     "ref-source-bar");
+  /* Level hierarchy v512: one toggle pill at
+     the top of the Root stack. */
   const expandBtn = document.createElement("button");
   expandBtn.type = "button";
   expandBtn.className = "pill ref-expand-btn";
-  expandBtn.textContent = "Expand all";
-  expandBtn.setAttribute("aria-label",
-    "Expand all lexicon and commentary inside " +
-    "this popup to compare in one scroll");
-  const collapseBtn = document.createElement("button");
-  collapseBtn.type = "button";
-  collapseBtn.className = "pill ref-collapse-btn";
-  collapseBtn.textContent = "Collapse all";
-  collapseBtn.setAttribute("aria-label",
-    "Collapse all lexicon and commentary back " +
-    "behind their pills");
   expandBtn.addEventListener("click", () =>
-    setHeavyExpandAll(true));
-  collapseBtn.addEventListener("click", () =>
-    setHeavyExpandAll(false));
-  headRow.append(expandBtn, collapseBtn);
+    setHeavyExpandAll(!heavyExpandAll));
+  headRow.append(expandBtn);
   const chips = document.createElement("div");
   chips.className = "pill-row ref-source-chips";
   chips.setAttribute("role", "group");
@@ -29695,12 +29839,16 @@ function buildRefSourceBar(drawerBody) {
   const paint = () => {
     if (bar.isConnected) everConnected = true;
     else if (everConnected) return false;
+    expandBtn.textContent = heavyExpandAll
+      ? "Collapse all" : "Expand all";
     expandBtn.setAttribute("aria-pressed",
       heavyExpandAll ? "true" : "false");
+    expandBtn.setAttribute("aria-label", heavyExpandAll
+      ? "Collapse all lexicon and commentary back " +
+        "behind their pills"
+      : "Expand all lexicon and commentary inside " +
+        "this popup to compare in one scroll");
     expandBtn.classList.toggle("selected", heavyExpandAll);
-    collapseBtn.setAttribute("aria-pressed",
-      heavyExpandAll ? "false" : "true");
-    collapseBtn.classList.toggle("selected", !heavyExpandAll);
     const heads = [...drawerBody.querySelectorAll(
       ".seed-pill-row > button.seed-pill")]
       .filter(h => !bar.contains(h));
@@ -30285,8 +30433,10 @@ function wireMorphRibbon(ribbon, prevBtn, nextBtn, status, rtl) {
   requestAnimationFrame(paint);
 }
 function appendMorphRibbon(parent, opts) {
-  if ((!refUxOn() && !(diveMode === "expand" && !walk)) ||
-      !opts || !opts.origin) return;
+  /* Level hierarchy v512: the morphology ribbon
+     is Reference evidence — Expand hides raw
+     grammar tags, Guided/Kid never load it. */
+  if (!refUxOn() || !opts || !opts.origin) return;
   const ref = opts.origin;
   const meta = BOOKMETA[ref[0]];
   if (!meta) return;
@@ -30294,7 +30444,7 @@ function appendMorphRibbon(parent, opts) {
   let morphPainted = false;
   const pill = seedPill(parent, "morph-ribbon", "●",
     "Original order · word structure (morphology) — " + refText(ref),
-    { freshClosed: true, popup: true,
+    { freshClosed: true, popup: true, inlineOpen: true,
       explainerKey: "morph-ribbon",
       /* Ribbon paints on first open; the Reference
          summary Parsing row may already have loaded
@@ -31090,18 +31240,19 @@ function appendMeaningBlock(parent, opts) {
          the lists wait in Expand/Reference. */
       const heldLists = document.createElement("p");
       heldLists.className = "note teacher-held";
-      heldLists.textContent = "Teacher: Senses is the " +
-        "dictionary list (BDB, Abbott-Smith) and " +
-        "Strong's is the short old gloss. Both lists " +
-        "wait in Expand, in plain words — Guided " +
-        "teaches what they are, Plain sense is " +
-        "enough for today.";
+      heldLists.textContent = "Teacher: Strong's " +
+        "short definition stands here as one pill. " +
+        "Senses, the dictionary list (BDB, " +
+        "Abbott-Smith), waits in Expand, in plain " +
+        "words — Guided teaches what it is, Plain " +
+        "sense is enough for today.";
       const door = document.createElement("button");
       door.type = "button";
       door.className = "btn teacher-expand-btn";
       door.textContent = "See the lists in Expand \u25b8";
       door.setAttribute("aria-label",
-        "Switch to Expand level — Senses and Strong's " +
+        "Switch to Expand level — Senses and the " +
+        "full word books " +
         "in layman terms");
       door.addEventListener("click", () =>
         setDiveMode("expand", { explicit: true }));
@@ -31110,37 +31261,56 @@ function appendMeaningBlock(parent, opts) {
     /* Concrete picture v334: Guided Root view,
        before the senses — the thing itself
        first, then the dictionary work. */
-    if (diveMode === "expand" && !walk) {
-      appendConcretePicture(drawer, opts);
-    }
-    if (!guidedRoot) appendSenses(drawer,
-      parseStrongsNumbers(opts.strongs),
-      Object.assign({}, opts, { inlineSenses: true,
-        /* Heavy shows the Septuagint links in-sheet */
-        hideLxx: diveMode === "light" }));
-    /* The exact Strong's gloss stands at the Strong
-       slot, muted, once — in Reference the full-entry
-       pill follows it inside the heavy slot. */
-    if (opts.meaning && !guidedRoot) {
+    /* Level hierarchy v512 evidence order:
+       Strong's short definition pill first in
+       every level (Guided's newest spec names
+       it; teacher line and map stand), then
+       Senses/BDB, then the deeper word books. */
+    if (opts.meaning) {
       const hebrew = /^H/.test(String(opts.strongs || "H"));
+      const glossPill = seedPill(drawer, "strongs-gloss",
+        "\u25cf",
+        diveMode === "heavy"
+          ? (hebrew ? "Strong's Hebrew Dictionary (1894)"
+                    : "Strong's Greek Dictionary (1890)") +
+            " — short gloss"
+          : "Short definition \u00b7 Strong's " +
+            (hebrew ? "Hebrew (1894)" : "Greek (1890)"),
+        { freshClosed: true, popup: true,
+          forceOpen: !!walk && walk.mode !== "heavy" });
       const glossLabel = document.createElement("p");
       glossLabel.className = "strongs-label muted-gloss-label";
       glossLabel.textContent = (hebrew
         ? "Strong's Hebrew Dictionary (1894)"
         : "Strong's Greek Dictionary (1890)") +
-        (diveMode === "expand"
+        (diveMode === "expand" || guidedRoot
           ? " — short old gloss, a starting point" : "");
       const meaning = document.createElement("p");
       meaning.className = "meaning muted-gloss";
       appendRichText(meaning, opts.meaning, opts.returnLabel, opts.returnAction);
-      drawer.append(glossLabel, meaning);
+      glossPill.body.append(glossLabel, meaning);
       if (guidedRoot) {
         const glossTeach = document.createElement("p");
         glossTeach.className = "note root-teacher-line";
         glossTeach.textContent = "Teacher: that short gloss " +
           "is Strong's starting point from the 1890s. " +
           "Plain sense above says it in today's words.";
-        drawer.appendChild(glossTeach);
+        glossPill.body.appendChild(glossTeach);
+      }
+    }
+    if (!guidedRoot) appendSenses(drawer,
+      parseStrongsNumbers(opts.strongs),
+      Object.assign({}, opts, { inlineSenses: true,
+        /* Heavy shows the Septuagint links in-sheet */
+        hideLxx: diveMode === "light" }));
+    if (diveMode === "expand" && !walk) {
+      const concreteHost = document.createElement("div");
+      if (appendConcretePicture(concreteHost, opts)) {
+        const concretePill = seedPill(drawer,
+          "concrete-picture", "\u25cf",
+          "Concrete picture — the ancient world",
+          { freshClosed: true, popup: true });
+        concretePill.body.appendChild(concreteHost);
       }
     }
     /* Easton + Smith dictionary entries for this English
@@ -31457,6 +31627,7 @@ function appendDictionaryEntries(drawer, label, forms, origin, kind) {
          info is needed; walks open to teach. */
       const dictPill = seedPill(srcSlot, "dict-" + src.kind,
         "\u25cf",
+        (diveMode === "expand" ? "Background \u00b7 " : "") +
         src.name + (src.kind === "smith"
           ? " — second voice" : "") +
           " — \u201c" + hit.key + "\u201d, full reachable entry",
@@ -33060,10 +33231,23 @@ const GESENIUS_CORRECTED = new Set(("H85 H176 H410 H505 H517 H518 H622 H875 H996
    1857 dataset extracts, labeled 1857 per entry. */
 const GESENIUS_1857 = new Set(("H853 H5921 H413 H834 H1121 H3478 H1697 H854 H8033 H802 H3548 H428 H5221 H6310 H6635 H6258 H7586 H6240 H6030 H702 H2388 H3772 H6430 H2421 H7563 H520 H2617 H3789 H899 H1242 H3467 H1241 H6235 H7812 H6666 H804 H3414 H7843 H5117 H4908 H7122 H2396 H587 H982 H3477 H1431 H7999 H7489 H2708 H1116 H3722 H123 H7097 H4422 H2491 H6588 H3742 H8255 H8002 H6419 H7896 H1168 H6311 H7819 H738 H8605 H1410 H560 H6566 H7925 H8610 H7927 H2256 H5715 H1516 H1836 H6571 H4284 H635 H3837 H1581 H1692 H2001 H6565 H5838 H6343 H3458 H6823 H7355 H817 H4904 H7181 H835 H1390 H2074 H7356 H970 H7194 H7321 H836 H7339 H8096 H914 H983 H3448 H4256 H5416 H5978 H6677 H238 H6586 H8098 H4709 H223 H335 H4912 H274 H1580 H4847 H816 H4436 H5401 H2518 H3618 H3812 H7561 H8227 H6187 H6955 H7262 H7887 H3629 H6591 H8213 H54 H543 H5126 H974 H1314 H2608 H6438 H8071 H2820 H6413 H6539 H7185 H7939 H8003 H8345 H117 H3727 H3569 H5404 H6403 H6510 H6870 H7287 H52 H1290 H3474 H4918 H5028 H6342 H7497 H8467 H8559 H60 H281 H3003 H6214 H6412 H3276 H4641 H6522 H7921 H8142 H2493 H3760 H5037 H6035 H8138 H8259 H446 H511 H772 H4039 H4321 H7027 H7666 H7800 H7834 H7926 H7936 H8133 H296 H302 H3462 H5070 H5418 H6879 H8219 H8304 H8378 H819 H2400 H4295 H6025 H7324 H7937 H1556 H1792 H3841 H5496 H7912 H8469 H8671 H26 H47 H475 H1061 H1295 H1590 H2659 H2722 H3028 H3038 H5369 H5461 H6238 H6271 H6525 H8035 H568 H931 H1137 H1425 H3018 H3312 H4441 H4911 H4983 H5018 H5283 H5377 H5391 H5731 H5816 H6021 H6717 H6722 H8008 H8201 H285 H290 H464 H607 H750 H1166 H1494 H1543 H2354 H2811 H6505 H6557 H6595 H6731 H461 H479 H1624 H1688 H2365 H2471 H2845 H3171 H3516 H4336 H5417 H5697 H5798 H6019 H6536 H7143 H7715 H1301 H1433 H1504 H1647 H3689 H3702 H4700 H5992 H7425 H8203 H30 H41 H121 H155 H994 H1156 H1271 H1420 H2078 H2147 H2605 H3792 H4249 H5383 H5399 H5663 H6034 H6759 H7412 H7836 H8036 H48 H453 H632 H910 H927 H1090 H1296 H2268 H2586 H2607 H2748 H2766 H3048 H3929 H4033 H4435 H5813 H7467 H7526 H447 H564 H653 H919 H1091 H1328 H1602 H1855 H2060 H2139 H2504 H3395 H4444 H4479 H5144 H5176 H5374 H5903 H5943 H5989 H6147 H6347 H6354 H6388 H6399 H6790 H6820 H7935 H2 H164 H467 H699 H728 H863 H1196 H1212 H1524 H1541 H1603 H1607 H1617 H2069 H2184 H3266 H3324 H3463 H3500 H3734 H3800 H5718 H6362 H6692 H7474 H7597 H7804 H7974 H8612 H221 H703 H1075 H1508 H1783 H1803 H1893 H2066 H2553 H2805 H2985 H3189 H3199 H3396 H3479 H3573 H3756 H3779 H4187 H4505 H5166 H5470 H5613 H5820 H6126 H6222 H6301 H6305 H6934 H7261 H7348 H7496 H7531 H7647 H7663 H7956 H7973 H8019 H8202 H8274 H8388 H8666 H293 H322 H494 H682 H1131 H1239 H1460 H1482 H1806 H2039 H2153 H2189 H2999 H3061 H3382 H3449 H3465 H3675 H3936 H3961 H4111 H4332 H4409 H5415 H6389 H6701 H7410 H7469 H7645 H7898 H7982 H8048 H8140 H8256 H8262 H32 H137 H345 H483 H501 H740 H757 H812 H826 H893 H902 H989 H1000 H1262 H1505 H1551 H1651 H1736 H1905 H2067 H2227 H2535 H2651 H3043 H3166 H3226 H3278 H3511 H3700 H3785 H3803 H4678 H5182 H5543 H5651 H5832 H5840 H5896 H6400 H6540 H6600 H7018 H7552 H7582 H7619 H7655 H7793 H7858 H8060 H8229 H8246 H8266 H8480 H8526 H27 H49 H50 H91 H126 H286 H299 H333 H431 H468 H500 H980 H1085 H1087 H1231 H1240 H1252 H1379 H1441 H1583 H1587 H1690 H1927 H2043 H2228 H2240 H2294 H2407 H2503 H2749 H2815 H2828 H2970 H3232 H3309 H3469 H3668 H3739 H3755 H3845 H4099 H4244 H4506 H4532 H4785 H5250 H5279 H5756 H5829 H5871 H5881 H5915 H5996 H6022 H6295 H6396 H6698 H6714 H7134 H7183 H7343 H7397 H7466 H7509 H7707 H7820 H7868 H8017 H8087 H8092 H8106 H8282 H8286 H8323 H8348 H8355 H8463 H8583 H8624 H8631 H42 H139 H198 H222 H225 H450 H581 H586 H617 H733 H877 H955 H1063 H1069 H1092 H1172 H1261 H1415 H1432 H1435 H1476 H1547 H1594 H1845 H2047 H2141 H2238 H2366 H2582 H2601 H3065 H3229 H3258 H3281 H3317 H3440 H3456 H3514 H3819 H4265 H4442 H4518 H4531 H4548 H4927 H5014 H5270 H5298 H5442 H5444 H5720 H5730 H5742 H5755 H5803 H5806 H5964 H6081 H6151 H6228 H6262 H6312 H6385 H6454 H6460 H6611 H6689 H6850 H6926 H6989 H7184 H7211 H7532 H7685 H7791 H7803 H7833 H7880 H7903 H8001 H8069 H8072 H8089 H8113 H8114 H8124 H8214 H8278 H8674 H22 H101 H163 H187 H233 H253 H254 H294 H366 H407 H417 H484 H508 H563 H714 H723 H788 H813 H818 H844 H852 H909 H966 H1138 H1195 H1209 H1229 H1279 H1294 H1335 H1501 H1559 H1561 H1609 H1611 H1633 H1694 H1699 H1898 H1943 H1981 H2115 H2140 H2155 H2291 H2302 H2333 H2443 H2537 H2538 H2650 H2939 H3008 H3037 H3168 H3194 H3310 H3337 H3359 H3402 H3404 H3437 H3447 H3643 H3646 H3718 H3723 H3914 H4017 H4105 H4121 H4164 H4184 H4281 H4287 H4396 H4439 H4462 H4855 H4898 H4977 H4982 H5161 H5241 H5294 H5305 H5309 H5316 H5376 H5378 H5400 H5407 H5660 H5717 H5740 H5837 H5860 H5894 H6042 H6063 H6107 H6121 H6142 H6150 H6331 H6369 H6391 H6411 H6444 H6506 H6537 H6741 H6819 H6855 H6902 H7001 H7055 H7228 H7304 H7395 H7515 H7678 H7680 H7687 H7702 H7792 H7844 H7928 H8000 H8061 H8189 H8206 H8294 H8344 H8402 H8472 H8540 H8616 H8630 H8633 H28 H51 H70 H110 H141 H158 H161 H189 H246 H277 H279 H304 H419 H420 H443 H448 H455 H463 H466 H474 H495 H514 H557 H566 H600 H654 H683 H684 H765 H790 H792 H806 H814 H823 H882 H891 H904 H908 H911 H917 H932 H940 H958 H967 H1066 H1074 H1110 H1114 H1150 H1163 H1213 H1227 H1287 H1292 H1359 H1424 H1437 H1444 H1449 H1502 H1506 H1510 H1515 H1542 H1554 H1557 H1560 H1572 H1592 H1701 H1721 H1876 H1883 H1901 H1917 H1985 H1999 H2068 H2099 H2124 H2125 H2190 H2241 H2246 H2264 H2301 H2387 H2390 H2410 H2411 H2412 H2437 H2446 H2458 H2468 H2469 H2507 H2510 H2592 H2632 H2700 H2709 H2756 H2791 H2797 H2813 H2817 H2818 H2870 H3042 H3047 H3094 H3142 H3177 H3183 H3223 H3227 H3228 H3294 H3300 H3304 H3356 H3358 H3360 H3376 H3388 H3398 H3433 H3435 H3438 H3460 H3466 H3507 H3509 H3523 H3620 H3633 H3677 H3703 H3710 H3720 H3743 H3763 H3818 H3846 H3959 H3980 H4014 H4089 H4091 H4117 H4188 H4220 H4232 H4250 H4257 H4271 H4308 H4312 H4322 H4337 H4366 H4378 H4429 H4433 H4482 H4590 H4707 H4737 H4778 H4824 H4854 H4859 H4895 H4901 H4957 H4967 H4980 H4986 H4990 H5052 H5073 H5170 H5171 H5199 H5335 H5384 H5419 H5494 H5517 H5533 H5540 H5581 H5589 H5607 H5618 H5624 H5653 H5657 H5698 H5733 H5734 H5741 H5781 H5793 H5808 H5893 H5897 H5902 H5933 H5935 H5942 H6043 H6055 H6067 H6164 H6179 H6188 H6226 H6245 H6278 H6281 H6339 H6348 H6364 H6373 H6404 H6406 H6431 H6464 H6513 H6514 H6538 H6545 H6590 H6596 H6606 H6613 H6650 H6657 H6768 H6769 H6815 H6929 H6995 H7011 H7026 H7163 H7166 H7177 H7188 H7274 H7278 H7285 H7338 H7380 H7490 H7498 H7575 H7630 H7664 H7705 H7739 H7764 H7777 H7809 H7867 H7913 H7932 H7938 H7940 H7975 H7977 H8004 H8006 H8014 H8037 H8044 H8097 H8174 H8187 H8197 H8216 H8221 H8270 H8301 H8310 H8340 H8349 H8387 H8413 H8427 H8465 H8490 H8506 H8531 H8567 H8576 H8608 H8657 H16 H21 H23 H31 H36 H77 H89 H111 H118 H128 H133 H135 H159 H166 H169 H177 H184 H186 H229 H245 H252 H255 H261 H267 H273 H275 H276 H282 H291 H292 H297 H301 H303 H308 H315 H316 H326 H360 H377 H401 H414 H427 H429 H449 H456 H462 H465 H470 H472 H478 H487 H493 H497 H498 H522 H532 H537 H538 H541 H593 H619 H627 H630 H641 H647 H655 H690 H691 H694 H729 H742 H743 H745 H747 H756 H764 H767 H770 H773 H777 H791 H810 H824 H828 H840 H856 H867 H869 H871 H878 H880 H903 H912 H915 H918 H920 H923 H925 H933 H941 H942 H946 H968 H973 H975 H976 H984 H991 H993 H1056 H1072 H1118 H1122 H1148 H1182 H1183 H1202 H1203 H1211 H1230 H1256 H1258 H1267 H1274 H1275 H1286 H1291 H1298 H1299 H1306 H1312 H1318 H1327 H1336 H1345 H1373 H1374 H1394 H1398 H1401 H1409 H1426 H1427 H1429 H1440 H1445 H1451 H1477 H1491 H1514 H1520 H1529 H1562 H1564 H1577 H1582 H1585 H1601 H1604 H1615 H1635 H1636 H1652 H1658 H1676 H1728 H1738 H1761 H1795 H1810 H1822 H1829 H1833 H1837 H1852 H1858 H1895 H1914 H1957 H2036 H2037 H2044 H2050 H2055 H2057 H2059 H2071 H2079 H2095 H2117 H2120 H2127 H2133 H2160 H2171 H2215 H2242 H2271 H2277 H2285 H2303 H2311 H2321 H2328 H2349 H2357 H2359 H2364 H2381 H2382 H2391 H2395 H2402 H2419 H2422 H2460 H2467 H2480 H2482 H2495 H2512 H2515 H2523 H2533 H2536 H2581 H2593 H2594 H2602 H2618 H2619 H2641 H2663 H2683 H2718 H2743 H2774 H2792 H2802 H2804 H2807 H2812 H2819 H2823 H2827 H2849 H2867 H2875 H2882 H2913 H2915 H2955 H2959 H2997 H3000 H3005 H3010 H3012 H3017 H3030 H3031 H3040 H3044 H3067 H3081 H3150 H3151 H3152 H3155 H3164 H3167 H3170 H3181 H3224 H3230 H3234 H3236 H3246 H3252 H3253 H3255 H3262 H3263 H3268 H3275 H3283 H3285 H3288 H3291 H3298 H3301 H3346 H3348 H3354 H3400 H3403 H3413 H3416 H3428 H3431 H3445 H3455 H3457 H3461 H3472 H3473 H3475 H3486 H3494 H3495 H3496 H3497 H3527 H3531 H3560 H3570 H3586 H3609 H3616 H3622 H3636 H3657 H3662 H3670 H3674 H3688 H3711 H3741 H3752 H3757 H3771 H3786 H3798 H3815 H3827 H3855 H3902 H3903 H3912 H3922 H3935 H3946 H3949 H3970 H3987 H4006 H4037 H4041 H4047 H4081 H4092 H4104 H4128 H4200 H4233 H4243 H4309 H4331 H4333 H4335 H4338 H4343 H4344 H4367 H4381 H4382 H4389 H4424 H4443 H4447 H4450 H4523 H4540 H4558 H4561 H4572 H4577 H4595 H4597 H4606 H4607 H4619 H4632 H4638 H4640 H4677 H4681 H4699 H4724 H4739 H4746 H4773 H4811 H4821 H4825 H4826 H4831 H4845 H4852 H4868 H4892 H4914 H4922 H4925 H4926 H4936 H4944 H4954 H4958 H4981 H4992 H5021 H5041 H5044 H5054 H5072 H5078 H5089 H5124 H5125 H5147 H5151 H5163 H5167 H5179 H5269 H5272 H5277 H5280 H5282 H5286 H5295 H5325 H5334 H5339 H5340 H5346 H5379 H5463 H5469 H5477 H5485 H5489 H5495 H5519 H5522 H5527 H5546 H5565 H5567 H5574 H5578 H5593 H5615 H5626 H5639 H5644 H5681 H5691 H5721 H5723 H5724 H5738 H5783 H5802 H5811 H5819 H5836 H5845 H5851 H5866 H5900 H5901 H5924 H5925 H5928 H5976 H5981 H5990 H6000 H6007 H6008 H6036 H6044 H6046 H6052 H6054 H6070 H6092 H6134 H6169 H6173 H6180 H6197 H6220 H6221 H6229 H6232 H6246 H6263 H6265 H6266 H6269 H6270 H6276 H6300 H6317 H6324 H6326 H6336 H6344 H6361 H6394 H6401 H6408 H6420 H6421 H6457 H6462 H6469 H6474 H6483 H6500 H6502 H6511 H6515 H6527 H6534 H6543 H6568 H6570 H6577 H6580 H6587 H6602 H6637 H6644 H6661 H6700 H6719 H6730 H6732 H6742 H6764 H6766 H6824 H6844 H6859 H6863 H6871 H6885 H6889 H6897 H6904 H6911 H6972 H6984 H6987 H7016 H7040 H7041 H7103 H7104 H7137 H7173 H7174 H7180 H7202 H7208 H7209 H7212 H7213 H7221 H7245 H7268 H7276 H7288 H7322 H7325 H7357 H7375 H7391 H7396 H7403 H7419 H7432 H7441 H7465 H7472 H7477 H7480 H7501 H7505 H7506 H7517 H7525 H7557 H7566 H7583 H7594 H7598 H7609 H7625 H7629 H7656 H7661 H7672 H7712 H7714 H7719 H7729 H7735 H7746 H7748 H7756 H7765 H7774 H7781 H7787 H7790 H7821 H7841 H7842 H7861 H7877 H7893 H7905 H7906 H7953 H7963 H7968 H7978 H8005 H8009 H8011 H8015 H8030 H8038 H8039 H8046 H8075 H8090 H8091 H8094 H8103 H8109 H8116 H8119 H8125 H8126 H8131 H8134 H8137 H8139 H8164 H8176 H8182 H8188 H8190 H8194 H8200 H8204 H8215 H8223 H8226 H8230 H8233 H8235 H8236 H8243 H8244 H8265 H8277 H8279 H8287 H8298 H8315 H8326 H8329 H8343 H8368 H8369 H8379 H8406 H8428 H8461 H8468 H8475 H8477 H8493 H8507 H8520 H8627 H8629 H8634 H8647 H8652 H8654 H1696 H3881 H2459 H3925 H8384 H3468 H1436 H2370 H138 H5145 H5281 H7641 H8561 H402 H1513 H1145 H833 H4307 H7922 H1354 H771 H1522 H4679 H6194 H5402 H6872 H6931 H551 H811 H5371 H5777 H7149 H173 H2452 H7145 H629 H1113 H1446 H3672 H5692 H6274 H172 H317 H851 H5673 H7888 H170 H171 H321 H1071 H2394 H2652 H3540 H5918 H7345 H289 H2295 H2597 H2678 H3362 H3370 H5481 H8007 H979 H1321 H1619 H3434 H3663 H5096 H6981 H7042 H244 H546 H754 H805 H2286 H2489 H3203 H3279 H3361 H3436 H3838 H4179 H4240 H4766 H5208 H5454 H6204 H6645 H7763 H257 H318 H545 H620 H890 H1001 H1112 H1915 H2058 H2081 H2293 H2653 H2806 H3020 H3056 H3480 H3686 H4567 H4787 H4851 H5655 H5661 H6078 H6199 H6273 H8108 H8390 H8417 H8613 H5002 H175 H3069 H7965 H727 H3097 H571 H53 H7585 H6659 H3129 H4501 H1391 H325 H550 H3390 H6372 H8032 H378 H3110 H5022 H5747 H397 H3141 H2742 H1648 H2696 H2900 H3187 H4495 H4648 H5152 H476 H795 H645 H6068 H6100 H202 H211 H531 H2101 H2544 H3452 H5700 H7910 H831 H934 H1994 H2090 H3098 H3107 H5177 H5714 H454 H7732 H154 H209 H2290 H3087 H3810 H4993 H5224 H6649 H356 H583 H746 H1492 H1756 H3877 H4812 H5907 H6834 H8450 H283 H458 H634 H4132 H4822 H5988 H8380 H8431 H207 H1941 H2929 H3111 H3114 H4162 H6686 H208 H780 H1120 H1871 H1938 H2897 H3075 H3113 H3331 H4248 H4732 H5353 H6302 H6594 H6691 H6932 H7152 H8070 H201 H338 H1094 H1599 H1799 H1955 H2473 H2676 H2800 H2808 H2984 H3156 H3630 H3896 H4199 H4764 H5303 H5812 H37 H45 H112 H242 H337 H438 H850 H1153 H1302 H1450 H1495 H1861 H1866 H1874 H2369 H2540 H2726 H2884 H2899 H3035 H3085 H3109 H3115 H3135 H3429 H3565 H3873 H4025 H4238 H4398 H4587 H4750 H4919 H5129 H5479 H5664 H5987 H6303 H6377 H6495 H6890 H6964 H7191 H7240 H7731 H7984 H8100 H8547 H115 H179 H203 H265 H287 H300 H336 H379 H496 H512 H515 H715 H807 H896 H900 H949 H964 H969 H987 H1064 H1152 H1199 H1269 H1338 H1579 H1703 H1813 H1936 H1940 H1944 H1950 H1953 H1997 H2093 H2105 H2262 H2335 H2383 H2408 H2517 H2785 H2829 H2886 H2890 H2979 H3036 H3106 H3131 H3132 H3133 H3134 H3137 H3140 H3143 H3144 H3145 H3210 H3352 H3375 H3386 H3387 H3408 H3439 H3454 H3522 H3578 H3592 H3694 H3726 H3941 H4019 H4140 H4235 H4573 H4582 H4860 H4877 H5084 H5112 H5113 H5114 H5119 H5187 H5231 H5476 H5508 H5735 H5962 H6334 H6526 H6535 H6737 H6753 H6831 H6837 H6970 H7003 H7056 H7315 H7331 H7351 H7406 H7422 H7542 H7681 H7733 H7795 H7866 H7889 H7949 H8146 H8430 H8434 H8437 H8448 H8452 H2983 H5654 H5020 H5665 H3730 H4341 H6355 H6765 H1683 H3326 H3459 H4084 H6367 H6472 H460 H3127 H4807 H4968 H5121 H6433 H4146 H88 H445 H2657 H2688 H4920 H6380 H7320 H132 H671 H692 H1083 H1228 H3506 H3731 H4351 H6397 H8067 H76 H106 H150 H243 H675 H1383 H2252 H2453 H2744 H3086 H3090 H3165 H3269 H3430 H3579 H3696 H4004 H4413 H4722 H4876 H5562 H5684 H6139 H8292 H8594 H10 H196 H284 H755 H789 H832 H848 H1385 H1453 H1723 H1737 H2014 H2033 H2539 H2615 H2647 H2967 H3024 H3033 H3149 H3163 H3178 H3184 H3185 H3241 H3347 H3450 H3517 H3597 H3973 H4098 H4368 H4369 H4440 H4741 H4835 H5109 H5242 H5616 H6254 H6574 H6849 H6861 H7303 H7427 H7831 H7840 H8023 H8024 H8062 H8237 H8249 H8418 H8436 H8440 H8530").split(" "));
 function appendHeavyLexicon(drawer, label, forms, strongs, origin, middleHost) {
-  if (diveMode !== "heavy") return;
+  /* Level hierarchy v512: Expand carries
+     Gesenius/Thayer in plain words; Strong's
+     full entry, ISBE openings, and ancient
+     context stay Reference evidence. */
+  const expandOnly = diveMode === "expand" && !walk;
+  if (diveMode !== "heavy" && !expandOnly) return;
   const slot = document.createElement("div");
   slot.className = "heavy-slot";
   drawer.appendChild(slot);
+  if (expandOnly) {
+    const lay = document.createElement("p");
+    lay.className = "note expand-layman";
+    lay.textContent = "In plain words: a deeper old " +
+      "dictionary of the original word. Background, " +
+      "never Scripture — Reference holds the rest.";
+    slot.appendChild(lay);
+  }
   if (refUxOn() && els.lemmaBody && drawer === els.lemmaBody) {
     capRefPillChain(slot, "sources");
   }
@@ -33076,7 +33260,9 @@ function appendHeavyLexicon(drawer, label, forms, strongs, origin, middleHost) {
   const lexSlot = document.createElement("div");
   const isbeSlot = document.createElement("div");
   const ctxSlot = document.createElement("div");
-  if (middleHost) {
+  if (expandOnly) {
+    slot.append(lexSlot, middleHost || document.createElement("div"));
+  } else if (middleHost) {
     slot.append(strongSlot, lexSlot, middleHost,
       isbeSlot, ctxSlot);
   } else {
@@ -33090,7 +33276,7 @@ function appendHeavyLexicon(drawer, label, forms, strongs, origin, middleHost) {
      numbers; Greek 5,309 of 5,379 (70 STEPBible
      extended numbers have no Strong's entry — honest
      absence, nothing shown). */
-  parseStrongsNumbers(strongs).forEach(num => {
+  if (!expandOnly) parseStrongsNumbers(strongs).forEach(num => {
     const hebrew = num[0] === "H";
     const n = Number(num.slice(1));
     const suffix = hebrew
@@ -33289,7 +33475,7 @@ function appendHeavyLexicon(drawer, label, forms, strongs, origin, middleHost) {
      stands in this copy (shown under the same pill,
      labeled), and named as absent when it does not
      — never a dead end (v261). */
-  ensureShardData("data/isbe.js", "RADAR_ISBE").then(data => {
+  if (!expandOnly) ensureShardData("data/isbe.js", "RADAR_ISBE").then(data => {
     for (const k of dictCandidates(label, forms)) {
       if (!data[k]) continue;
       const isbeFull = !String(data[k]).trimEnd().endsWith("\u2026");
@@ -33374,7 +33560,7 @@ function appendHeavyLexicon(drawer, label, forms, strongs, origin, middleHost) {
     }
   }).catch(() => heavyLoadNote(isbeSlot, "ISBE"));
   /* Josephus / Philo context, by label and book */
-  ensureShardData("data/heavy-context.js", "RADAR_HEAVY_CONTEXT")
+  if (!expandOnly) ensureShardData("data/heavy-context.js", "RADAR_HEAVY_CONTEXT")
     .then(lines => {
       const wanted = dictCandidates(label, forms);
       (Array.isArray(lines) ? lines : []).forEach(entry => {
@@ -34189,7 +34375,11 @@ function appendSenses(parent, numbers, opts) {
          chosen rendering, which the matching
          does not carry per occurrence. Each
          reference peeks the exact BSB verse. */
-      if (opts.inlineSenses && diveMode === "expand" && !walk) {
+      /* Level hierarchy v512: spectrum stands
+         default-open in Expand and Reference. */
+      if (opts.inlineSenses &&
+          (diveMode === "expand" || diveMode === "heavy") &&
+          !walk) {
         const specSlot = document.createElement("div");
         specSlot.className = "sense-spectrum-slot";
         body.appendChild(specSlot);
@@ -34290,6 +34480,9 @@ function appendSenses(parent, numbers, opts) {
           label + " \u00b7 " + bullets.length +
             (bullets.length === 1 ? " sense" : " senses"),
           { freshClosed: true, popup: true,
+            inlineOpen: !walk &&
+              (diveMode === "expand" ||
+               diveMode === "heavy"),
             forceOpen: !!walk && walk.mode !== "heavy",
             onToggle: lexiconWalkToggle });
         sensesPill.body.appendChild(body);
@@ -35032,7 +35225,7 @@ function renderEntry(e) {
       seePill.body.appendChild(dupNote);
     }
     seePill.body.appendChild(refChips(shownRefs,
-      diveMode === "light" ? 6 : 14, e.forms,
+      diveMode === "light" ? 5 : 14, e.forms,
       diveMode === "light" ? 2 : 4,
       { scopeFilters: true }));
     if (e.refsSampled) {
@@ -41940,7 +42133,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v511";
+const OFFLINE_CACHE = "radar-reference-completion-v512";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library

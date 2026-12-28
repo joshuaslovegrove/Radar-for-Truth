@@ -7896,3 +7896,12 @@ html[data-easy="on"] .simple-door-head{min-height:76px}
   padding:12px 14px}
 @media (prefers-reduced-motion: reduce){
   .verse-peek{transition:none;grid-template-rows:1fr}}
+
+/* Level hierarchy v512: newly revealed pills
+   fade in below on a level switch; reduced
+   motion rests. */
+@keyframes levelReveal{from{opacity:0}to{opacity:1}}
+.level-reveal{animation:levelReveal 150ms ease-out}
+@media (prefers-reduced-motion: reduce){
+  .level-reveal{animation:none}
+}

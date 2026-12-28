@@ -11322,6 +11322,38 @@ via OpenBible.info are CC BY 4.0. Full list in
     grid-template-rows 0fr to 1fr, no
     height animation. Cache v511.
 
+225zzzz. Level hierarchy v512
+    (Joshua Dec 28 2026, 2:08-2:11 PM):
+    Kid and Guided strict single-open;
+    Guided Plain sense and lemma header
+    default, First mention peek, Short
+    definition Strong's pill, See it in
+    the Bible top 5, Save & note — BDB,
+    Thayer, Gesenius, ISBE, morphology,
+    and Treasury stay hidden, teacher
+    line and map stand. Expand sense
+    spectrum, Plain sense, and everyday
+    note default; Root Strong's,
+    Gesenius/Thayer plain, Background
+    Easton/Smith, Concrete picture;
+    Branch First mention, Thread and
+    echoes, OT-NT link, Commentary;
+    morphology ribbon, raw grammar tags,
+    and ISBE openings hidden; accordion
+    collapses within each group, one
+    Root and one Branch may stand.
+    Reference morphology ribbon top and
+    sense spectrum default open, one
+    Expand all / Collapse all toggle,
+    evidence order Strong's, BDB or
+    Abbott-Smith, Gesenius/Furst or
+    Thayer, Easton/Smith/ISBE, Josephus/
+    Philo, Treasury and See every verse,
+    Commentary; multi-open. Switching
+    Level preserves open drawers and
+    scroll; new pills fade in below.
+    Cache v512.
+
 ## Quality standard — five questions
 
 Every screen, feature, and update must
