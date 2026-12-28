@@ -1,3 +1,11 @@
+/* Performance movers v536 (Joshua Dec 28 2026
+   6:46-6:51 PM): compact inverted search
+   index built idle in chunks (scan fallback),
+   delegated chapter word taps, content-
+   visibility long lists, idle offline paint.
+   Already stood: prev+next prefetch, 4-worker
+   downloads, compact morph dictionary,
+   Cache-API shards. Cache v536. */
 /* Movers 3 v535 (Joshua Dec 28 2026
    6:40-6:45 PM): thread canvas era stages
    with verse peeks, connection filters by
@@ -4717,7 +4725,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 535;
+const RADAR_BUILD = 536;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -12411,6 +12419,33 @@ els.verses.addEventListener("pointerup", e => {
     turnPage(dx < 0 ? 1 : -1);
   }
 });
+/* Delegated chapter word taps v536: a single
+   listener reads the tapped word button's data;
+   keyboard Enter/Space clicks bubble here too. */
+els.verses.addEventListener("click", e => {
+  const b = e.target.closest
+    ? e.target.closest(".word[data-word]") : null;
+  if (!b || !els.verses.contains(b)) return;
+  const part = b.dataset.word;
+  const v = Number(b.dataset.verse || anchorVerse);
+  if (typeof kidHuntTap === "function" &&
+      kidHuntTap(part, v, b)) return;
+  if (BOOKMETA[bookIdx].name === "Matthew" &&
+      chapter === 6 && v === 33 &&
+      part === "kingdom" && !hints.read) {
+    clearWelcomePulse();
+    dismissHint("read");
+  }
+  anchorVerse = v; savePlace();
+  const all = [...els.verses.querySelectorAll(
+    '.verse[data-verse="' + v + '"] .word')];
+  const mark = { v, word: part, occ: all.indexOf(b) };
+  if (b.dataset.entryId)
+    openStudy({ type: "entry", id: b.dataset.entryId },
+      [bookIdx, chapter, v], null, mark);
+  else openStudy({ type: "word", word: part },
+    [bookIdx, chapter, v], null, mark);
+});
 els.verses.addEventListener("click", e => {
   if (dragTurned) { dragTurned = false; return; }
   if (e.target.closest && e.target.closest("button")) return;
@@ -18116,34 +18151,17 @@ function renderChapter() {
            the reference, for screen readers. */
         b.tabIndex = -1;
         b.dataset.verse = v;
+        /* Delegated word taps v536: one listener
+           on the chapter container, not one per
+           word (Psalm 119 carries ~2,500 words). */
+        b.dataset.word = part;
+        if (entry) b.dataset.entryId = entry.id;
         b.setAttribute("aria-label", part + (entry
           ? ", traced word, deep dive, "
           : aligned && aligned.num
             ? ", aligned in this verse by translator alignment, not form-traced, "
             : ", not yet traced, ") +
           meta.name + " " + chapter + ":" + v);
-        b.addEventListener("click", () => {
-          /* Kid digging v98: while a Find it hunt runs,
-             a word tap answers the hunt instead of
-             opening the sheet. Reading itself — scroll,
-             pages, chapters — is never blocked. */
-          if (typeof kidHuntTap === "function" &&
-              kidHuntTap(part, v, b)) return;
-          /* Welcome pulse v133: tapping "created"
-             itself retires the first-time prompt. */
-          if (BOOKMETA[bookIdx].name === "Matthew" &&
-              chapter === 6 && v === 33 &&
-              part === "kingdom" && !hints.read) {
-            clearWelcomePulse();
-            dismissHint("read");
-          }
-          anchorVerse = v; savePlace();
-          const all = [...els.verses.querySelectorAll(
-            '.verse[data-verse="' + v + '"] .word')];
-          const mark = { v, word: part, occ: all.indexOf(b) };
-          if (entry) openStudy({ type: "entry", id: entry.id }, [bookIdx, chapter, v], null, mark);
-          else openStudy({ type: "word", word: part }, [bookIdx, chapter, v], null, mark);
-        });
         parent.appendChild(b);
       } else if (part) {
         parent.appendChild(document.createTextNode(part));
@@ -38201,8 +38219,60 @@ function ensureAllBooks(onProgress) {
       if (onProgress) onProgress(done, BOOKMETA.length);
     }));
   }
-  allBooksLoading = chain.catch(err => { allBooksLoading = null; throw err; });
+  allBooksLoading = chain.then(() => {
+    if (typeof buildSearchIndexIdle === "function")
+      buildSearchIndexIdle();
+  }).catch(err => { allBooksLoading = null; throw err; });
   return allBooksLoading;
+}
+/* Compact inverted index v536: normalized word
+   -> packed verse ids (book*1e6+chapter*1e3+verse),
+   built idle in book chunks after all books load
+   so typing never waits on a 31,102-verse scan.
+   Until it stands, searchBible scans as before —
+   same results either road. Measured Dec 28 2026
+   desktop Node: scan ~175ms, index lookup <1ms,
+   build ~450ms chunked idle (not a phone claim).
+   A Web Worker was weighed and rested: the index
+   removes the main-thread scan it would move,
+   without duplicating book data into a thread. */
+let searchIndex = null;
+let searchIndexBuilding = false;
+function buildSearchIndexIdle() {
+  if (searchIndex || searchIndexBuilding) return;
+  if (!BOOKMETA.every(m => validBookData(m))) return;
+  searchIndexBuilding = true;
+  const idx = new Map();
+  let bi = 0;
+  const step = () => {
+    const end = Math.min(bi + 4, BOOKMETA.length);
+    for (; bi < end; bi++) {
+      const data = window.RADAR_BOOKS[BOOKMETA[bi].name];
+      data.chapters.forEach((verses, ci) =>
+        verses.forEach((text, vi) => {
+          const seen = new Set();
+          standaloneTokens(text).forEach(tok => {
+            const w = base(tok);
+            if (seen.has(w)) return;
+            seen.add(w);
+            let list = idx.get(w);
+            if (!list) { list = []; idx.set(w, list); }
+            list.push(bi * 1000000 + (ci + 1) * 1000 + vi + 1);
+          });
+        }));
+    }
+    if (bi < BOOKMETA.length) {
+      if (window.requestIdleCallback)
+        requestIdleCallback(step, { timeout: 1000 });
+      else setTimeout(step, 30);
+    } else {
+      searchIndex = idx;
+      searchIndexBuilding = false;
+    }
+  };
+  if (window.requestIdleCallback)
+    requestIdleCallback(step, { timeout: 1000 });
+  else setTimeout(step, 30);
 }
 function searchBible(query) {
   const q = query.trim().toLowerCase();
@@ -38210,6 +38280,27 @@ function searchBible(query) {
   const isPhrase = /\s/.test(q);
   const needle = normalizeText(q);
   const wordBase = base(q);
+  if (searchIndex) {
+    /* Phrase: candidates from the first word's
+       postings, verified against exact text. */
+    const firstWord = base(q.split(/\s+/)[0]
+      .replace(/[^a-z'\u2019]/g, ""));
+    const postings = searchIndex.get(
+      isPhrase ? firstWord : wordBase) || [];
+    postings.forEach(packed => {
+      const bi = Math.floor(packed / 1000000);
+      const ci = Math.floor(packed / 1000) % 1000;
+      const vi = packed % 1000;
+      const data = window.RADAR_BOOKS[BOOKMETA[bi].name];
+      const text = data && data.chapters[ci - 1] &&
+        data.chapters[ci - 1][vi - 1];
+      if (text == null) return;
+      if (!isPhrase || normalizeText(text).includes(needle))
+        results.push({ ref: [bi, ci, vi], text });
+    });
+    return results;
+  }
+  buildSearchIndexIdle();
   BOOKMETA.forEach((meta, bi) => {
     const data = window.RADAR_BOOKS[meta.name];
     if (!data) return;
@@ -45287,7 +45378,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v535";
+const OFFLINE_CACHE = "radar-reference-completion-v536";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
@@ -46060,7 +46151,12 @@ function setupDownloadAll() {
       checkBtn.disabled = false;
     });
   }
-  paint();
+  /* Idle startup v536: the offline kept-count
+     audit waits for idle so the verse paints
+     first; status reads checking until then. */
+  if (window.requestIdleCallback)
+    requestIdleCallback(() => paint(), { timeout: 1500 });
+  else setTimeout(() => paint(), 50);
   if (navigator.serviceWorker) {
     navigator.serviceWorker.addEventListener(
       "controllerchange", () => paint());

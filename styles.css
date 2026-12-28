@@ -8068,3 +8068,7 @@ html[data-display="eink"] *{transition:none !important;animation:none !important
 .connection-filters{margin:.4rem 0}
 .connection-filter.selected{font-weight:700;text-decoration:underline}
 .crumb-save-path{white-space:nowrap}
+
+/* Performance v536: off-screen long-list rows
+   skip layout/paint until near the viewport. */
+.search-result,.concordance-book{content-visibility:auto;contain-intrinsic-size:auto 72px}

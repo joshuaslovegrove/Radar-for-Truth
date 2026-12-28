@@ -43,4 +43,8 @@ check("connection filters stand", app.includes("connection-filters") && app.incl
 check("save path stands", app.includes("saveStudyPath") && app.includes("crumbSavePath"));
 check("go deeper stands", app.includes("Go deeper on this chapter"));
 check("share capsule stands", app.includes("Share capsule v535") && app.includes("bootCapsuleWord"));
+check("inverted search index stands", app.includes("buildSearchIndexIdle") && app.includes("searchIndex"));
+check("delegated word taps stand", app.includes('closest(".word[data-word]")'));
+check("content-visibility stands", css.includes("content-visibility:auto"));
+check("idle startup stands", app.includes("Idle startup v536"));
 process.exit(fails ? 1 : 0);
