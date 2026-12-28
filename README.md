@@ -11502,6 +11502,19 @@ via OpenBible.info are CC BY 4.0. Full list in
     Wording only; no behavior, data, or
     saved-key change. Cache v520.
 
+225zzzzi. Backup prose trim v521 (Dec 28, 2026,
+    4:03 PM): Settings Backup Learn more
+    merged its two repeating paragraphs into
+    one tight block. Every warning stands —
+    plain .json readable, store it private;
+    encrypted backup needs the password, no
+    recovery road; journal PIN is a screen
+    lock, not encryption; encrypted format
+    published with standalone decryptor; Test
+    a backup now and then. Wording only; no
+    behavior, data, or saved-key change.
+    Cache v521.
+
 ## Quality standard — five questions
 
 Every screen, feature, and update must

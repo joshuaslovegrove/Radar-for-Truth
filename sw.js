@@ -1,3 +1,4 @@
+/* v521 Backup prose trim (build announcement 521). */
 /* v520 Guide phrase sync (build announcement 520). */
 /* v519 Unified phases (build announcement 519). */
 /* v517 Flow chain (build announcement 517). */
@@ -880,7 +881,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v520";
+const CACHE = "radar-reference-completion-v521";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
@@ -926,7 +927,7 @@ self.addEventListener("activate", e => {
          claim() already fired. */
       try {
         client.postMessage({ type: "radar-build-active",
-          build: 520 });
+          build: 521 });
       } catch (e) { /* tab already gone */ }
     })).catch(() => {}));
 });

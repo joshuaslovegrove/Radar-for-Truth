@@ -1,3 +1,11 @@
+/* Backup prose trim v521 (Joshua Dec 28 2026
+   4:03 PM): Settings Backup Learn more two
+   repeating paragraphs merged into one tight
+   block; every warning stands — plain file
+   readable/store private, encrypted password
+   no recovery, PIN screen lock not encryption,
+   published format/decryptor, Test a backup.
+   Wording only. Cache v521. */
 /* Guide phrase sync v520 (Joshua Dec 28 2026
    4:03 PM): Guide Keyboard shortcuts Esc
    bullet names an open drawer (word panel
@@ -4519,7 +4527,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 520;
+const RADAR_BUILD = 521;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -43852,7 +43860,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v520";
+const OFFLINE_CACHE = "radar-reference-completion-v521";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
