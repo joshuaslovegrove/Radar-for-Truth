@@ -203,12 +203,13 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         <button id="settingsListenSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Listen</strong><span id="settingsListenStatus">Normal speed</span></button>
         <button id="settingsBackupSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Backup</strong><span id="settingsBackupStatus">Never backed up</span></button>
         <button id="settingsOfflineSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Offline</strong><span id="settingsOfflineStatus">Offline: checking…</span></button>
-        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v507 · licenses</span></button>
+        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v508 · licenses</span></button>
         <button id="howtoBtn" class="settings-seed-pill settings-guide-seed" type="button"
           data-guide-context="settings" aria-haspopup="dialog"
           aria-expanded="false" aria-controls="seedPopup"
           aria-label="Guide — levels and guided walks, opens popup"><strong>Guide</strong><span>Pills and Points · walks</span></button>
         <button id="settingsRequestSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Make a request</strong><span>Ideas · problems · questions</span></button>
+        <button id="settingsAuditorSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Auditor &amp; Legal Specs</strong><span>Checksums · licenses · caveats</span></button>
       </div>
       <div id="aaSettingsOffline" class="settings-popup-bodies">
       <div id="settingsListenBody" class="settings-popup-body hidden">
@@ -401,8 +402,24 @@ What happened, or what I wish for:</textarea>
       </div>
       <div id="settingsSourcesBody" class="settings-popup-body hidden">
         <p class="study-popup-intro">Where every word and source comes from.</p>
-        <p class="aa-version">Radar for Truth — v507</p>
+        <p class="aa-version">Radar for Truth — v508</p>
         <p class="note"><a class="sources-android-link" href="https://github.com/joshuaslovegrove/Radar-for-Truth/releases/latest" target="_blank" rel="noopener">Check for a newer Android app ↗</a> — only when you tap; Radar never checks on its own and sends nothing.</p>
+      <div class="sources-short">
+        <p class="aa-label">The short version</p>
+        <ul class="bullet-list">
+          <li>Scripture is the exact BSB — 66 books,
+            1,189 chapters, 31,102 verses, public domain.</li>
+          <li>Every other source is labeled with its name
+            and year, and never dressed as Scripture.</li>
+          <li>Traced words show their root; untraced words
+            say so plainly — meanings are never guessed.</li>
+          <li>Literal and Annotated tiers are early drafts,
+            labeled wherever they stand.</li>
+        </ul>
+      </div>
+      </div>
+      <div id="settingsAuditorBody" class="settings-popup-body hidden">
+        <p class="study-popup-intro">Checksums, licenses, dataset caveats, and version detail — for auditors, not needed to read.</p>
         <div class="study-popup-choices">
           <button id="bsbCountsChoice" class="study-popup-choice"
             type="button" aria-haspopup="dialog"
@@ -496,21 +513,8 @@ What happened, or what I wish for:</textarea>
               <td>31,102</td></tr></tfoot>
           </table>
         </div>
-      <div class="sources-short">
-        <p class="aa-label">The short version</p>
-        <ul class="bullet-list">
-          <li>Scripture is the exact BSB — 66 books,
-            1,189 chapters, 31,102 verses, public domain.</li>
-          <li>Every other source is labeled with its name
-            and year, and never dressed as Scripture.</li>
-          <li>Traced words show their root; untraced words
-            say so plainly — meanings are never guessed.</li>
-          <li>Literal and Annotated tiers are early drafts,
-            labeled wherever they stand.</li>
-        </ul>
-      </div>
       <details class="faq-details sources-auditor-fold">
-        <summary>Auditor detail — checksums &amp; licenses</summary>
+        <summary>Auditor &amp; Legal Specs — checksums &amp; licenses</summary>
         <p class="note sources-scroll-cue">Long list — keep scrolling inside this panel; an end marker stands at the bottom ↓</p>
       <div class="about-body credits-body">
         <ul class="credits-list">
@@ -924,7 +928,7 @@ What happened, or what I wish for:</textarea>
           say how counts are figured — English-form mentions, not lemma occurrences. Root pictures are background
           only — context gives the meaning; debated roots are
           omitted or marked uncertain.</p>
-        <p class="note sources-end-marker">End of auditor detail ✓</p>
+        <p class="note sources-end-marker">End of auditor specs ✓</p>
       </div>
       </details>
       </div>

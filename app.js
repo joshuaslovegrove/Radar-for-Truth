@@ -1,3 +1,10 @@
+/* Reader/Auditor split + two layers + backup
+   banner + export self-check v508 (Joshua
+   Dec 28 2026 1:41-1:45 PM): Auditor & Legal
+   Specs pill at Settings bottom; inline
+   accordions inside popups, no third layer;
+   single-line count backup banner; export
+   .json validated before handoff. Cache v508. */
 /* Micro-copy v507 (Joshua Dec 28 2026
    1:41 PM, trim micro-copy): standing
    Settings/help explanations cut to one
@@ -4361,7 +4368,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 507;
+const RADAR_BUILD = 508;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -9140,10 +9147,9 @@ function paintBackupNudge() {
       ? "Your journal only lives here. A grown-up " +
         "can export a copy to keep it safe. " +
         lastBackupText() + "."
-      : "Your journal only lives here. Export a " +
-        "copy? " + lastBackupText() + ". No rush — " +
-        "the file is plain readable, so store it " +
-        "somewhere private.";
+      : "You have " + savedItemsSinceExport() +
+        " notes saved only in this browser. " +
+        "Export a quick backup?";
     document.getElementById("backupPromptDismiss")
       .setAttribute("aria-label",
         "Dismiss backup safety prompt");
@@ -12397,7 +12403,9 @@ const SETTINGS_SEEDS = [
   ["sources", "settingsSourcesSeed", "settingsSourcesBody",
    "Sources & credits"],
   ["request", "settingsRequestSeed", "settingsRequestBody",
-   "Make a request — ideas, problems, questions"]
+   "Make a request — ideas, problems, questions"],
+  ["auditor", "settingsAuditorSeed", "settingsAuditorBody",
+   "Auditor & Legal Specs"]
 ];
 function paintSettingsSeeds() {
   const set = (id, text) => {
@@ -15625,6 +15633,18 @@ function setupLearnMorePopups() {
     if (!body) return;
     const title = pill.dataset.learnTitle ||
       pill.textContent.trim();
+    /* Two layers max v508: inside a popup, points
+       expand inline as an accordion — no third
+       modal layer over the Word Panel. */
+    if (seedPopupState &&
+        seedPopupState.body.contains(pill)) {
+      const openNow = body.classList.contains("hidden");
+      body.classList.toggle("hidden", !openNow);
+      pill.setAttribute("aria-expanded",
+        openNow ? "true" : "false");
+      pill.removeAttribute("aria-haspopup");
+      return;
+    }
     pill.setAttribute("aria-expanded", "true");
     const done = () =>
       pill.setAttribute("aria-expanded", "false");
@@ -15736,6 +15756,14 @@ function seedPill(parent, key, glyph, label, opts) {
            direct choices stay direct. */
         const nested = !!(seedPopupState &&
           seedPopupState.body.contains(body));
+        if (nested) {
+          /* Two layers max v508: inline accordion
+             inside the popup, no third layer. */
+          body.classList.toggle("hidden", !open);
+          head.removeAttribute("aria-haspopup");
+          if (opts.onToggle) opts.onToggle(open, key);
+          return;
+        }
         const ok = openSeedPopup(head, body, label, () => {
           open = false; paint();
           if (opts.onToggle) opts.onToggle(false, key);
@@ -39566,6 +39594,31 @@ function countsInWords(c) {
   if (c.place) parts.push("saved place at " + c.place);
   return parts.join(", ");
 }
+/* Export self-check v508: validate the exact
+   .json text before download/share handoff, so
+   a corrupted file is refused plainly and never
+   marked backed up. Test a backup unchanged. */
+function backupExportTextProblem(text) {
+  let env;
+  try { env = JSON.parse(text); }
+  catch (e) { return "not readable JSON"; }
+  if (!env || typeof env !== "object") return "empty";
+  if (env.kind === "radar-for-truth-backup-encrypted") {
+    const it = env.kdf && Number(env.kdf.iterations);
+    if (env.version !== 1 || !env.kdf || !env.cipher ||
+        !(it >= 100000 && it <= 2000000) ||
+        typeof env.kdf.salt !== "string" || !env.kdf.salt ||
+        typeof env.cipher.iv !== "string" || !env.cipher.iv ||
+        typeof env.cipher.data !== "string" ||
+        env.cipher.data.length < 16)
+      return "encrypted header incomplete";
+    return null;
+  }
+  if (env.kind !== "radar-for-truth-backup" ||
+      env.version !== 1 || !env.data)
+    return "not a Radar backup";
+  return validateBackupData(env.data);
+}
 function downloadTextFile(filename, text, mime) {
   try {
     const blob = new Blob([text], { type: mime });
@@ -40702,8 +40755,15 @@ function setupBackup() {
       dismissedAt: null, entriesAtDismiss: 0,
       itemsAtDismiss: 0
     };
+    const exportText = JSON.stringify(env, null, 2);
+    if (backupExportTextProblem(exportText)) {
+      say("Export not made \u2014 the backup file did " +
+        "not pass its own check, so nothing was " +
+        "downloaded or marked backed up. Try again.");
+      return;
+    }
     const dispatched = downloadTextFile(backupName(),
-      JSON.stringify(env, null, 2), "application/json");
+      exportText, "application/json");
     if (!dispatched) {
       say("The backup download was blocked, so backup " +
         "reminders stay on. Use Share if it shows, or " +
@@ -40764,9 +40824,15 @@ function setupBackup() {
           await encryptBackupEnvelope(env, password);
         const name = "radar-for-truth-backup-encrypted-" +
           todayStr() + ".json";
+        const sealedText = JSON.stringify(sealed, null, 2);
+        if (backupExportTextProblem(sealedText)) {
+          say("Export not made \u2014 the encrypted " +
+            "backup did not pass its own check, so " +
+            "nothing was downloaded or marked backed up.");
+          return;
+        }
         const dispatched = downloadTextFile(name,
-          JSON.stringify(sealed, null, 2),
-          "application/json");
+          sealedText, "application/json");
         if (!dispatched) {
           say("The encrypted backup download was " +
             "blocked, so backup reminders stay on.");
@@ -40899,8 +40965,14 @@ function setupBackup() {
           await encryptBackupEnvelope(env, password);
         const name = "radar-for-truth-backup-encrypted-" +
           todayStr() + ".json";
-        await shareTextFile(name,
-          JSON.stringify(sealed, null, 2),
+        const sealedShareText =
+          JSON.stringify(sealed, null, 2);
+        if (backupExportTextProblem(sealedShareText)) {
+          say("Share not made \u2014 the encrypted " +
+            "backup did not pass its own check.");
+          return;
+        }
+        await shareTextFile(name, sealedShareText,
           "application/json");
         if (pwEl) pwEl.value = "";
         resetUnbacked();
@@ -40959,8 +41031,15 @@ function setupBackup() {
           meaningfulJournalCount(journalEntriesRaw()),
         dismissedAt: null, entriesAtDismiss: 0
       };
-      await shareTextFile(backupName(),
-        JSON.stringify(env, null, 2), "application/json")
+      const shareText = JSON.stringify(env, null, 2);
+      if (backupExportTextProblem(shareText)) {
+        say("Share not made \u2014 the backup did " +
+          "not pass its own check, so nothing was " +
+          "shared or marked backed up.");
+        return;
+      }
+      await shareTextFile(backupName(), shareText,
+        "application/json")
         .then(() => {
           resetUnbacked(); /* v86: shared backup counts too */
           say("Backup shared. Keep it somewhere safe." +
@@ -41631,7 +41710,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v507";
+const OFFLINE_CACHE = "radar-reference-completion-v508";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
@@ -43495,6 +43574,14 @@ function setupGuideSearch() {
       "understand apply repeated words " +
       habitsBody.textContent).toLowerCase(),
     open: btn => openGuideSeed("habits", btn)
+  });
+  /* Auditor specs v508: Guide stays reader help,
+     but search still finds the specs road. */
+  guideItems.push({
+    title: "Auditor & Legal Specs",
+    hay: "auditor legal specs checksum sha-256 licenses caveats version dataset manifest",
+    open: () => { closeAllSeedPopups(false);
+      return openSettingsSeed("auditor"); }
   });
   document.querySelectorAll(
     "#guideShortcutsBody .quick-reference li")

@@ -11273,6 +11273,23 @@ via OpenBible.info are CC BY 4.0. Full list in
     the moment of action stand
     whole. Cache v507.
 
+225xx. Reader/Auditor split v508
+    (Joshua Dec 28 2026, 1:41-1:45 PM):
+    Auditor & Legal Specs pill at the
+    very bottom of Settings carries
+    checksums, licenses, caveats, and
+    verse counts; Guide stays reader
+    help. Inside a popup, points and
+    seed pills expand inline — two
+    layers max, no third modal. Backup
+    banner is one line naming the count
+    saved only in this browser. Export
+    and Share validate the exact .json
+    (plain data or encrypted header)
+    before handoff; a failed check
+    refuses plainly, nothing marked
+    backed up. Cache v508.
+
 ## Quality standard — five questions
 
 Every screen, feature, and update must
