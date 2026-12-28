@@ -11603,6 +11603,7 @@ via OpenBible.info are CC BY 4.0. Full list in
     corrections); Auditor specs separate.
     Cache v529.
 - v530 Next phase: backup health indicator (shape + words, items since export, last restore test recorded on Test a backup pass), optional reminders toggle (off silences dot/nudge/milestone; health line stands), first-five-minutes/advanced-navigation/independent-verification harness and report; real-device unverified. Cache v530.
+- v531 87/100 review: skip-to-Scripture link, no-referrer meta, sitemap lists the 61 chapter share stubs with fresh lastmod; search examples, Settings Advanced fold, and real-browser deep links already stood; performance measured honestly in the QA report, monolith split refused as risky. Cache v531.
 225zzzzp. Translator alignment v528
     (Dec 28 2026, 5:24 PM): the ~20%
     untraced gap closed honestly.

@@ -8012,3 +8012,8 @@ button.connection-edge{cursor:pointer;min-height:48px}
 .discover-tip{display:flex;gap:8px;align-items:center;margin:10px 0;padding:10px 12px;border:1px dashed var(--border);border-radius:12px;color:var(--muted);font-size:.95em}
 .discover-tip .discover-go{flex:none;min-height:48px}
 .methodology-fold{margin-top:10px}
+
+/* Skip link v531: first Tab stop lands on
+   Scripture, not the chrome. */
+.skip-link{position:absolute;left:-9999px;top:0;z-index:200;padding:12px 18px;background:var(--surface-raised,#222);color:var(--text,#fff);font-weight:700;border-radius:0 0 12px 0}
+.skip-link:focus{left:0}

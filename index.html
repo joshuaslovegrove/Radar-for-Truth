@@ -13,6 +13,7 @@
 <title>Radar for Truth — Free BSB Bible Study with Hebrew &amp; Greek Word Roots</title>
 <meta name="description" content="Free Bible study in the Berean Standard Bible (BSB): all 66 books in adjustable large text, tap any word — traced words show their Hebrew or Greek root and meaning, untraced words say so plainly; honest labels, a journal on your device. No account, no ads, Compare Berean tiers and the Majority text, follow a word in the Concordance, works offline after a download (Core about 11 MB, Full Reference about 117 MB).">
 <meta name="robots" content="index, follow">
+<meta name="referrer" content="no-referrer">
 <link rel="canonical" href="https://joshuaslovegrove.github.io/Radar-for-Truth/">
 <meta property="og:site_name" content="Radar for Truth">
 <meta property="og:title" content="Radar for Truth — Free BSB Bible Study with Hebrew &amp; Greek Word Roots">
@@ -46,6 +47,7 @@ var u=document.querySelector('meta[property="og:url"]');if(u)u.setAttribute('con
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to Scripture</a>
 <noscript><p style="padding:16px;font-size:18px">Radar for Truth needs JavaScript to open the linked verse and tap words. The verse below, Matthew 6:33, is the standing welcome. Enable JavaScript, or open this link in a browser, to read the passage that was shared.</p></noscript>
 <script>/* Smooth switch v247: Trail arrival paints guarded from
    the first frame — no flash of tabs/Settings before app.js. */
@@ -203,7 +205,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         <button id="settingsListenSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Listen</strong><span id="settingsListenStatus">Normal speed</span></button>
         <button id="settingsBackupSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Backup</strong><span id="settingsBackupStatus">Never backed up</span></button>
         <button id="settingsOfflineSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Offline</strong><span id="settingsOfflineStatus">Offline: checking…</span></button>
-        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v530 · licenses</span></button>
+        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v531 · licenses</span></button>
         <button id="howtoBtn" class="settings-seed-pill settings-guide-seed" type="button"
           data-guide-context="settings" aria-haspopup="dialog"
           aria-expanded="false" aria-controls="seedPopup"
@@ -425,7 +427,7 @@ What happened, or what I wish for:</textarea>
       </div>
       <div id="settingsSourcesBody" class="settings-popup-body hidden">
         <p class="study-popup-intro">Where every word and source comes from.</p>
-        <p class="aa-version">Radar for Truth — v530</p>
+        <p class="aa-version">Radar for Truth — v531</p>
         <p class="note"><button class="btn check-android-update" type="button">Check for a newer Android app</button> — only when you tap; Radar never checks on its own and sends nothing about you.</p>
         <p class="note check-android-status" role="status"></p>
       <div class="sources-short">
@@ -1009,7 +1011,7 @@ What happened, or what I wish for:</textarea>
     aria-label="Dismiss the back banner and stay here">✕</button>
 </div>
 
-<main>
+<main id="main" tabindex="-1">
   <section id="view-read" class="view">
     <div id="continueCard" class="continue-card hidden">
       <button id="continueCardBtn" class="btn primary continue-card-btn" type="button" aria-label="Continue reading where you left off"></button>

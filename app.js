@@ -1,3 +1,12 @@
+/* 87/100 review v531 (Joshua Dec 28 2026
+   5:56 PM): skip-to-Scripture link for
+   keyboard/screen-reader arrival,
+   no-referrer privacy meta, sitemap now
+   lists the 61 chapter share stubs.
+   Search examples, Settings Advanced
+   fold, deep links already stood;
+   performance measured in report, no
+   risky module split. Cache v531. */
 /* Next phase v530 (Joshua Dec 28 2026
    5:35-5:40 PM): backup health indicator
    (shape + words, items since export,
@@ -4671,7 +4680,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 530;
+const RADAR_BUILD = 531;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -44643,7 +44652,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v530";
+const OFFLINE_CACHE = "radar-reference-completion-v531";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
