@@ -1,3 +1,18 @@
+/* Scripture-first chain v497 (Joshua Dec 28
+   2026, 5:50-5:55 AM, consolidation & QA):
+   read-only interface audit first (report
+   radar-scripture-first-audit-dec28.md),
+   then one proven gap fixed smallest:
+   Reader's view rested verse numbers and
+   headings but every chrome element still
+   stood around the text. Focus reading now
+   rests trust line, Guide, Overview row,
+   tier button, and bottom tabs on Read,
+   keeping place pill, Prev/Next, Listen,
+   Settings, and the eye as obvious exit.
+   Keyed on Reader's view alone, never
+   Reader Mode, so no exit is stranded.
+   Cache v497. */
 /* Deep-link tests + final URL audit v496
    (Joshua Dec 28 2026, 5:47-5:48 AM,
    consolidation & QA): comprehensive matrix
@@ -4245,7 +4260,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 496;
+const RADAR_BUILD = 497;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -10903,6 +10918,12 @@ function applyReadersView() {
      choice itself. */
   document.documentElement.dataset.readersView =
     (readersView || readerMode) ? "on" : "off";
+  /* Focus reading v497: distraction-free chrome
+     rests on Reader's view alone. Reader Mode
+     shares the clean page above but must never
+     hide Settings/tabs — its exit lives there. */
+  document.documentElement.dataset.focusReading =
+    readersView ? "on" : "off";
   if (els.readersViewToggle) {
     paintSwitch(els.readersViewToggle, readersView);
   }
@@ -10915,10 +10936,12 @@ function applyReadersView() {
       readersView ? "true" : "false");
     els.readersViewEyeBtn.setAttribute("aria-label",
       readersView
-        ? "Reader view on — clean reading, verse " +
-          "numbers and headings rested. Tap for Study view"
-        : "Study view — tap for Reader view, clean " +
-          "reading with verse numbers and headings rested");
+        ? "Reader view on — distraction-free reading, " +
+          "verse numbers, headings, and chrome rested. " +
+          "Tap to exit to Study view"
+        : "Study view — tap for Reader view, " +
+          "distraction-free clean reading with verse " +
+          "numbers, headings, and chrome rested");
   }
   store.set("readersView", readersView);
 }
@@ -14694,6 +14717,7 @@ function showView(view, keepReturn, opts) {
   }
   const studySection = STUDY_SECTIONS.includes(view) ? view : null;
   const shown = studySection ? "study" : view;
+  document.body.dataset.view = shown; /* v497 focus chrome scopes to Read */
   document.querySelectorAll(".tab").forEach(t => {
     const on = t.dataset.view === shown;
     t.classList.toggle("active", on);
@@ -41120,7 +41144,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v496";
+const OFFLINE_CACHE = "radar-reference-completion-v497";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library

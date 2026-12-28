@@ -7463,6 +7463,18 @@ html[data-easy="on"] .note-dot{
 html[data-readers-view="on"] #verses .verse-num,
 html[data-readers-view="on"] #verses .bsb-heading{display:none}
 
+/* Focus reading v497: Reader's view rests
+   nonessential chrome on Read only — trust
+   line, Guide, Overview row, tier button,
+   bottom tabs. Place pill, Prev/Next, Listen,
+   Settings, and the eye exit stand. */
+html[data-focus-reading="on"] body[data-view="read"] .trust-bar,
+html[data-focus-reading="on"] body[data-view="read"] #helpBtn,
+html[data-focus-reading="on"] body[data-view="read"] .offline-pill-row,
+html[data-focus-reading="on"] body[data-view="read"] #readingTierBtn,
+html[data-focus-reading="on"] body[data-view="read"] .tabs{display:none}
+html[data-focus-reading="on"] body[data-view="read"]{padding-bottom:env(safe-area-inset-bottom,0px)}
+
 /* Reader Mode v431: Plain sense only — clean
    page, marks rested, quiet glance card. */
 html[data-reader-mode="on"] #verses .word{border-bottom:none !important;text-decoration:none !important}

@@ -11056,6 +11056,30 @@ via OpenBible.info are CC BY 4.0. Full list in
     final audit report; no device-specific
     routing. Cache v496.
 
+225ix. Scripture-first chain v497
+    (Joshua Dec 28 2026, 5:50-5:55 AM,
+    inside the consolidation & QA phase).
+    Read-only interface audit first: every
+    screen, feature, navigation element,
+    and clutter source classified
+    Essential / Frequent / Advanced /
+    Settings-secondary, exact files named.
+    Most already stood — Scripture-primary
+    Read, progressive disclosure, verse
+    pill, grouped advanced tools, Levels
+    carrying adaptive complexity with no
+    parallel system. One proven gap fixed
+    smallest: Reader's view rested verse
+    numbers and headings but all chrome
+    still stood. Focus reading now rests
+    trust line, Guide, Overview row, tier
+    button, and bottom tabs on Read,
+    keeping place pill, Prev/Next, Listen,
+    Settings, and the eye as obvious exit.
+    Keyed on Reader's view alone, never
+    Reader Mode, so no exit is stranded.
+    Cache v497.
+
 ## Quality standard — five questions
 
 Every screen, feature, and update must
