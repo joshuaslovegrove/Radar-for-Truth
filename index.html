@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Radar">
 <title>Radar for Truth — Free BSB Bible Study with Hebrew &amp; Greek Word Roots</title>
-<meta name="description" content="Free Bible study in the Berean Standard Bible (BSB): all 66 books in adjustable large text, tap any word — traced words show their Hebrew or Greek root and meaning, untraced words say so plainly; honest labels, a journal on your device. No account, no ads, works offline after an offline download (Core Bible & Guided about 11 MB, or Full Reference Library about 107 MB).">
+<meta name="description" content="Free Bible study in the Berean Standard Bible (BSB): all 66 books in adjustable large text, tap any word — traced words show their Hebrew or Greek root and meaning, untraced words say so plainly; honest labels, a journal on your device. No account, no ads, Compare Berean tiers and the Majority text, follow a word in the Concordance, works offline after a download (Core about 11 MB, Full Reference about 107 MB).">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://joshuaslovegrove.github.io/Radar-for-Truth/">
 <meta property="og:site_name" content="Radar for Truth">
@@ -34,12 +34,19 @@
      no per-verse pages are claimed. The app
      reads ?book=&chapter=&verse=&strongs= and
      lands on the verse or word dive. -->
+<script>/* Deep-link share title v460: name the linked verse in title/meta before body paints. Crawlers without JS still see the honest static shell; no per-verse page is claimed. */
+try{var q=new URLSearchParams(location.search);var b=(q.get('book')||'').trim();var c=parseInt(q.get('chapter')||'',10);var v=parseInt(q.get('verse')||'',10);
+if(b&&c>=1&&v>=1){var ref=b.replace(/[<>&"]/g,'')+' '+c+':'+v;document.title=ref+' \u2014 Radar for Truth';
+var m=document.querySelector('meta[property="og:title"]');if(m)m.setAttribute('content',ref+' \u2014 Radar for Truth');
+var d=document.querySelector('meta[property="og:description"]');if(d)d.setAttribute('content','Read '+ref+' in the exact BSB and tap any word \u2014 traced words show their Hebrew or Greek root, untraced say so plainly. Free, no account, no ads.');
+var u=document.querySelector('meta[property="og:url"]');if(u)u.setAttribute('content',location.href);}}catch(e){}</script>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<noscript><p style="padding:16px;font-size:18px">Radar for Truth needs JavaScript to open the linked verse and tap words. The verse below, Matthew 6:33, is the standing welcome. Enable JavaScript, or open this link in a browser, to read the passage that was shared.</p></noscript>
 <script>/* Smooth switch v247: Trail arrival paints guarded from
    the first frame — no flash of tabs/Settings before app.js. */
 try{var q=new URLSearchParams(location.search);
@@ -181,7 +188,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         <button id="settingsListenSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Listen</strong><span id="settingsListenStatus">Normal speed</span></button>
         <button id="settingsBackupSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Backup</strong><span id="settingsBackupStatus">Never backed up</span></button>
         <button id="settingsOfflineSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Offline</strong><span id="settingsOfflineStatus">Offline: checking…</span></button>
-        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v459 · licenses</span></button>
+        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v460 · licenses</span></button>
         <button id="howtoBtn" class="settings-seed-pill settings-guide-seed" type="button"
           data-guide-context="settings" aria-haspopup="dialog"
           aria-expanded="false" aria-controls="seedPopup"
@@ -317,7 +324,7 @@ What happened, or what I wish for:</textarea>
       </div>
       <div id="settingsSourcesBody" class="settings-popup-body hidden">
         <p class="study-popup-intro">Where every word and source comes from.</p>
-        <p class="aa-version">Radar for Truth — v459</p>
+        <p class="aa-version">Radar for Truth — v460</p>
         <div class="study-popup-choices">
           <button id="bsbCountsChoice" class="study-popup-choice"
             type="button" aria-haspopup="dialog"

@@ -10258,7 +10258,7 @@ via OpenBible.info are CC BY 4.0. Full list in
     added; rights are checked before
     anything is shelved. Cache v458.
 
-225ho. Journal lock + backup reminder v459
+225ho. Journal lock + backup reminder v460
     (Joshua Dec 27 2026, 7:26 PM, review
     friction points). Optional journal PIN
     lock in the Journal menu: set, change,
@@ -10274,7 +10274,22 @@ via OpenBible.info are CC BY 4.0. Full list in
     journals: any new saved item 30+ days
     after the last backup, or 3+ items never
     backed up, earns the same gentle,
-    dismissible reminder. Cache v459.
+    dismissible reminder. Cache v460.
+
+225hp. Deep-link share title v460
+    (Joshua Dec 27 2026, 7:33 PM, Meta
+    review). A verse link names its verse
+    in the page title and share meta before
+    the body paints; a no-JavaScript note
+    explains the standing Matthew 6:33
+    welcome and that the shared passage
+    opens with JavaScript. Share
+    description names the Berean tiers,
+    Majority text, and Concordance.
+    Honest limit stands: GitHub Pages
+    serves one static page, so crawlers
+    without JavaScript see the shell, not
+    a per-verse page. Cache v460.
 
 ## Design hierarchy (for builders)
 

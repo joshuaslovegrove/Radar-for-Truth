@@ -3951,7 +3951,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 459;
+const RADAR_BUILD = 460;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -8579,7 +8579,7 @@ function backupSafetyDue() {
      saved notes/words since export) and never
      backed up or 30+ days since the last export.
      Dismiss rests until 5 more items or 30 days.
-     v459 (review friction, Joshua Dec 27 2026
+     v460 (review friction, Joshua Dec 27 2026
      7:26 PM): small journals count too — any
      new saved item 30+ days after the last
      backup, or 3+ items never backed up, is
@@ -8593,8 +8593,8 @@ function backupSafetyDue() {
     now - Date.parse(s.lastExportAt) >= 30 * 86400000;
   if (!stale) return false;
   if (items >= 5) { /* standing v199 road */ }
-  else if (s.lastExportAt && items >= 1) { /* v459 */ }
-  else if (!s.lastExportAt && items >= 3) { /* v459 */ }
+  else if (s.lastExportAt && items >= 1) { /* v460 */ }
+  else if (!s.lastExportAt && items >= 3) { /* v460 */ }
   else return false;
   if (s.dismissedAt) {
     const base = s.itemsAtDismiss ||
@@ -14144,7 +14144,7 @@ function showView(view, keepReturn, opts) {
      on his own never grows a return link it did not earn. */
   if (view !== "journal" &&
       typeof relockJournal === "function") {
-    relockJournal(); /* v459: leaving Journal relocks */
+    relockJournal(); /* v460: leaving Journal relocks */
   }
   if (view !== "journal" && checkinFromDoctrine) {
     checkinFromDoctrine = false;
@@ -35491,7 +35491,7 @@ if (els.journalFilterClear) {
   });
 }
 
-/* Journal lock v459 (review friction, Joshua
+/* Journal lock v460 (review friction, Joshua
    Dec 27 2026 7:26 PM): an optional PIN screen
    lock for shared devices. Honest limits named
    in the UI: this hides the journal on screen,
@@ -35502,7 +35502,7 @@ if (els.journalFilterClear) {
    backup never carries the PIN and restoring a
    backup never locks anyone out. Only a salted
    hash is kept, never the PIN itself. Leaving
-   the Journal tab relocks. Cache v459. */
+   the Journal tab relocks. Cache v460. */
 const JOURNAL_LOCK_KEY = "radar-journal-lock";
 let journalUnlocked = false;
 let journalLockMode = "unlock"; /* unlock|set|change|remove */
@@ -35716,7 +35716,7 @@ function relockJournal() {
 function renderJournal() {
   paintJournalLock();
   if (journalLockedNow()) {
-    /* v459: locked means locked — entries are not
+    /* v460: locked means locked — entries are not
        rendered into the page at all until unlock. */
     els.journalList.innerHTML = "";
     return;
@@ -39715,7 +39715,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v459";
+const OFFLINE_CACHE = "radar-reference-completion-v460";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",

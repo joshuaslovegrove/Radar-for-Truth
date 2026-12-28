@@ -7675,7 +7675,7 @@ html[data-easy="on"] .ges-caution-pill .learn-more-pill{min-height:64px}
 .ebook-ref{margin:0 2px}
 .ebook-keyword-go{display:block;margin:12px auto;min-height:52px}
 
-/* Journal lock v459: locked Journal shows only the
+/* Journal lock v460: locked Journal shows only the
    lock card; the form-open state swaps the canvas
    for the PIN form the same way. */
 #view-journal.journal-locked > *:not(#journalLock),
