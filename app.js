@@ -1,3 +1,13 @@
+/* Word clutter v502 (Joshua Dec 28 2026
+   7:08 AM): standing explainer words rest
+   behind click-to-reveal pills/folds —
+   Guide Levels, Backup intro detail,
+   Android-app why, Request ebook/email
+   notes, Study tool map, Journal backup
+   why, Compare marks explanation. Warning
+   sentences, honesty labels, and buttons
+   stand; text moved whole, nothing
+   removed. Cache v502. */
 /* Simple Study v501 (Joshua Dec 28 2026
    6:55-6:56 AM): Study opens at the place
    card, then four doors only — Begin,
@@ -4308,7 +4318,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 501;
+const RADAR_BUILD = 502;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -20463,14 +20473,13 @@ function openCompareTiers(pill, b, c, v, ref, btn) {
         result.missingCount === 0) {
       legend.textContent = "\u2713 Same wording as the BSB.";
     } else {
-      legend.textContent = "Bold underlined words " +
-        "are different wording from the BSB; " +
-        "dotted [bracketed] words are supplied by " +
-        "the translators for English sense, a lighter " +
-        "mark. Different wording can mean the same " +
-        "reading rendered differently or a different " +
-        "underlying reading — the Manuscript notes " +
-        "below say which where it is known. " +
+      /* Word clutter v502: the mark key and
+         counts stand in one short line; the
+         full explanation rests behind one
+         pill, moved whole. */
+      legend.textContent = "Bold underlined = " +
+        "different wording. Dotted [bracketed] " +
+        "= supplied words. " +
         result.diffCount +
         (result.diffCount === 1 ? " word" : " words") +
         " marked" +
@@ -20479,6 +20488,21 @@ function openCompareTiers(pill, b, c, v, ref, btn) {
             (result.missingCount === 1 ? "word does" : "words do") +
             " not stand here"
           : "") + ".";
+      const legendWhy = document.createElement("p");
+      legendWhy.className = "note";
+      legendWhy.textContent = "Bold underlined words " +
+        "are different wording from the BSB; " +
+        "dotted [bracketed] words are supplied by " +
+        "the translators for English sense, a lighter " +
+        "mark. Different wording can mean the same " +
+        "reading rendered differently or a different " +
+        "underlying reading \u2014 the Manuscript notes " +
+        "below say which where it is known.";
+      host.appendChild(legend);
+      host.appendChild(pointsPill(
+        "About the marks", legendWhy));
+      host.appendChild(p);
+      return;
     }
     host.appendChild(legend);
     host.appendChild(p);
@@ -37112,16 +37136,24 @@ function renderJournal() {
     /* Meta ranked v467 (Joshua Dec 27 2026 9:12 PM): backup conversation
        before the first entry, not after weeks
        of journaling. */
+    /* Word clutter v502 (Joshua Dec 28 2026
+       7:08 AM): the warning sentence and the
+       Export button stand; the why rests
+       behind one pill, moved whole. */
     const bp = document.createElement("p");
     bp.className = "note";
-    bp.textContent = (/iPhone|iPad|iPod/.test(navigator.userAgent) ? "iPhone and iPad note: Safari storage is less durable than the Android app \u2014 iOS may clear kept files and unbacked-up data if space runs low or Radar sits unopened, so this backup matters more here. " : "") + "Before your first entry: this " +
+    bp.textContent = "Before your first entry: this " +
       "journal lives only on this device, with no " +
-      "account and no reset road. Export a backup " +
+      "account and no reset road.";
+    const bpWhy = document.createElement("p");
+    bpWhy.className = "note";
+    bpWhy.textContent = (/iPhone|iPad|iPod/.test(navigator.userAgent) ? "iPhone and iPad note: Safari storage is less durable than the Android app \u2014 iOS may clear kept files and unbacked-up data if space runs low or Radar sits unopened, so this backup matters more here. " : "") + "Export a backup " +
       "copy now and keep it somewhere private, so " +
       "a cleared browser or lost phone cannot take " +
       "your words. The journal is yours to write, " +
       "search, and export \u2014 Radar adds no history, " +
       "no streaks, and no sync.";
+    const bpPill = pointsPill("Why back up first?", bpWhy);
     const bb = document.createElement("button");
     bb.type = "button"; bb.className = "btn";
     bb.textContent = "Export a backup copy";
@@ -37129,7 +37161,7 @@ function renderJournal() {
       const exp = document.getElementById("exportBackupBtn");
       if (exp) exp.click();
     });
-    els.journalList.append(bp, bb);
+    els.journalList.append(bp, bpPill, bb);
     return;
   }
   if (!entries.length) {
@@ -41521,7 +41553,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v501";
+const OFFLINE_CACHE = "radar-reference-completion-v502";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library

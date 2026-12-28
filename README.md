@@ -11167,6 +11167,27 @@ via OpenBible.info are CC BY 4.0. Full list in
     Standing Study buttons 10 to 7.
     Cache v501.
 
+225xiv. Word clutter v502
+    (Joshua Dec 28 2026, 7:08 AM: "look
+    for possible word clutter hide it
+    where people click to reveal info"):
+    standing explainer paragraphs rest
+    behind existing pill/fold reveals —
+    Guide Levels paragraph, Backup intro
+    detail (recommended path and keep-
+    outside-browser warning stand),
+    Android-app why, Request ebook shelf
+    rule and Email-it-instead note, Study
+    tool map, Journal backup why (warning
+    sentence and Export button stand),
+    Compare marks explanation (short mark
+    key and counts stand). Text moved
+    whole, nothing removed; honesty
+    labels, early-draft and untraced
+    lines, crisis/support boundary, and
+    goal progress stand as before.
+    Cache v502.
+
 ## Quality standard — five questions
 
 Every screen, feature, and update must
