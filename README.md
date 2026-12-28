@@ -11404,6 +11404,20 @@ via OpenBible.info are CC BY 4.0. Full list in
     journal contributes nothing), and a
     Strong's search offers Open Word Dive
     beside See every verse. Cache v515.
+225zzzzd. Guardrails v516 (Dec 28, 2026,
+    3:16-3:19 PM): zero new chrome and local
+    data only audited across the connections;
+    Reader's view and Reader Mode hide the
+    note badges, studied marks, and the
+    breadcrumb so clean reading stays pure
+    Scripture; jumping from a passage or dive
+    into Journal or a quick note pre-attaches
+    the verse chip and Strong's tag as
+    removable plain text; a single-keyword
+    search offers one top Open Word Dive pill;
+    marking a plan portion done reveals a
+    Next portion pill beside it, grace with
+    no streaks. Cache v516.
 
 ## Quality standard — five questions
 

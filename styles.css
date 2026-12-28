@@ -7928,5 +7928,11 @@ html[data-easy="on"] .journal-backup-milestone .btn{min-height:64px}
 .crumb-pill{max-width:46vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.82rem}
 .studied-mark{font-size:.82em;font-weight:600}
 .search-local-strip .note{margin-bottom:.25rem}
+/* Guardrails v516: clean reading hides badges/dots */
+html[data-readers-view="on"] .note-dot,
+html[data-reader-mode="on"] .note-dot,
+html[data-readers-view="on"] .studied-mark,
+html[data-reader-mode="on"] .studied-mark{display:none !important}
+.plan-next-pill{min-height:48px}
 .journal-tags{margin:.35rem 0}
 .garden-actions{margin:.3rem 0 .5rem}

@@ -1,3 +1,12 @@
+/* Guardrails v516 (Joshua Dec 28 2026
+   3:16-3:19 PM): zero new chrome, local
+   data only; Reader's view / Reader Mode
+   hide note badges, studied marks, and the
+   breadcrumb; smart @verse + Strong's
+   pre-fill in Journal and quick notes;
+   single-keyword Search dive pill; plan
+   Mark done reveals Next portion pill.
+   Cache v516. */
 /* Connections v515 (Joshua Dec 28 2026
    3:09-3:14 PM): Branch hinge/trail pill,
    Journal Strong's links, breadcrumb pill,
@@ -4466,7 +4475,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 515;
+const RADAR_BUILD = 516;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -11177,6 +11186,12 @@ function applyReadersView() {
           "numbers, headings, and chrome rested");
   }
   store.set("readersView", readersView);
+  /* Guardrails v516: clean reading rests the
+     note badges at once; leaving it repaints. */
+  try {
+    if (typeof applyNoteDots === "function")
+      applyNoteDots();
+  } catch (err) {}
 }
 if (els.readersViewToggle) {
   els.readersViewToggle.addEventListener("click", () => {
@@ -18308,6 +18323,29 @@ function makeCurrentVerseButton(area) {
     insertRefAtCursor(area, currentVerseRef()));
   return btn;
 }
+/* Smart pre-fill v516: jumping from a passage
+   or dive into Journal pre-attaches the verse
+   chip and Strong's tag as plain removable
+   text at the front of the note, cursor after
+   it, typing immediate. No new chrome. */
+function prefillJournalContext(ref, strongs) {
+  if (!els.journalText || !ref) return;
+  const chip = "@" + ref +
+    (strongs ? " " + strongs : "") + " ";
+  const cur = els.journalText.value || "";
+  if (!cur.includes("@" + ref)) {
+    els.journalText.value = chip + cur;
+    els.journalText.dispatchEvent(
+      new Event("input", { bubbles: true }));
+  }
+  try {
+    els.journalText.focus({ preventScroll: true });
+  } catch (e) { els.journalText.focus(); }
+  try {
+    els.journalText.setSelectionRange(
+      chip.length, chip.length);
+  } catch (e) {}
+}
 /* Journal sentence starters v141: three quiet
    chips, rotating by date like the journal
    prompt — stable all day in every note box,
@@ -18829,7 +18867,23 @@ function buildSheetCapture() {
     ", I notice… (type @ for the reference)";
   area.setAttribute("aria-label",
     "Note on this word, saved to today's journal");
-  area.value = captureDraft(key);
+  /* Smart pre-fill v516: the quick note opens
+     with its verse chip + Strong's tag already
+     attached as removable plain text. Chip-only
+     is not a draft and never saves alone. */
+  const sheetNode = studyStack[studyStack.length - 1];
+  const sheetStrongs = sheetNode &&
+      sheetNode.type === "entry"
+    ? (parseStrongsNumbers(
+        (byId[sheetNode.id] || {}).strongs)[0] || "")
+    : "";
+  const prefillChip = contextRef +
+    (sheetStrongs ? " " + sheetStrongs : "") + " ";
+  area.value = captureDraft(key) || prefillChip;
+  const beyondChip = () => {
+    const t = area.value.trim();
+    return !!t && t !== prefillChip.trim();
+  };
   label.htmlFor = "";
   area.id = "sheetNoteText";
   label.htmlFor = area.id;
@@ -18985,7 +19039,7 @@ function buildSheetCapture() {
   };
   const saveNote = () => {
     const savedTags = tags.slice();
-    if (!area.value.trim()) {
+    if (!beyondChip()) {
       if (!savedTags.length && !pinOn) {
         return { ok: false, empty: true };
       }
@@ -19007,7 +19061,10 @@ function buildSheetCapture() {
       ].filter(Boolean).join(" \u00b7 ") + " \u2713";
       return { ok: true, tagsOnly: true, tags: savedTags, pinned };
     }
-    const stamp = origin
+    /* Removable chip v516: deleting the @verse
+       chip from the note removes the verse
+       stamp too; keeping it keeps both. */
+    const stamp = origin && area.value.includes(contextRef)
       ? "@" + refText(origin) + " \u00b7 " +
         BOOKMETA[origin[0]].name + " " + origin[1]
       : chapterStamp();
@@ -19053,14 +19110,14 @@ function buildSheetCapture() {
   panelNoteCapture = {
     key,
     hasDraft() {
-      return !!(area.value.trim() || tags.length || pinOn);
+      return !!(beyondChip() || tags.length || pinOn);
     },
     pending() {
       if (!wrap.isConnected) return false;
       const body = wrap.closest(".seed-pill-body");
       const open = !body || !body.classList.contains("hidden");
       return (open || noteDirty || pinOn) &&
-        !!(area.value.trim() || tags.length || pinOn);
+        !!(beyondChip() || tags.length || pinOn);
     },
     save: saveNote
   };
@@ -19222,7 +19279,18 @@ if (els.chapterNoteToggle) {
     chapterNoteOpenKey = chapterNoteOpenKey === key ? "" : key;
     paintChapterNote();
     if (chapterNoteOpenKey === key && els.chapterNoteText) {
+      /* Smart pre-fill v516: quick note opens
+         with the active verse chip attached,
+         removable plain text, cursor after it. */
+      if (!els.chapterNoteText.value.trim()) {
+        els.chapterNoteText.value =
+          readingPlaceRef() + " ";
+      }
       els.chapterNoteText.focus();
+      const end = els.chapterNoteText.value.length;
+      try {
+        els.chapterNoteText.setSelectionRange(end, end);
+      } catch (e) {}
     }
   });
 }
@@ -19237,6 +19305,14 @@ if (els.chapterNoteText) {
 }
 if (els.chapterNoteSave) {
   els.chapterNoteSave.addEventListener("click", () => {
+    /* Chip-only v516 is not a note yet. */
+    if (els.chapterNoteText.value.trim() ===
+        readingPlaceRef()) {
+      els.chapterNoteStatus.textContent =
+        "Write something first \u2014 even one line.";
+      els.chapterNoteText.focus();
+      return;
+    }
     const stamp = chapterStamp();
     const chapterSaved = saveCaptureNote(
         els.chapterNoteText.value,
@@ -21376,15 +21452,7 @@ function openVersePill(v, numEl) {
     closeVersePill();
     showView("journal");
     setJournalMode("note");
-    const chip = "@" + ref + " ";
-    const cur = els.journalText.value || "";
-    if (!cur.includes("@" + ref)) {
-      els.journalText.value = chip + cur;
-      els.journalText.dispatchEvent(
-        new Event("input", { bubbles: true }));
-    }
-    try { els.journalText.focus({ preventScroll: true }); }
-    catch (e) { els.journalText.focus(); }
+    prefillJournalContext(ref);
   }, !listenSupported);
   /* Top-10 take v498 (Joshua Dec 28 2026
      6:30 AM): secondary verse actions rest
@@ -21679,15 +21747,7 @@ function paintRangeBar() {
       clearRangeSelection();
       showView("journal");
       setJournalMode("note");
-      const chip = "@" + ref + " ";
-      const cur = els.journalText.value || "";
-      if (!cur.includes("@" + ref)) {
-        els.journalText.value = chip + cur;
-        els.journalText.dispatchEvent(
-          new Event("input", { bubbles: true }));
-      }
-      try { els.journalText.focus({ preventScroll: true }); }
-      catch (e) { els.journalText.focus(); }
+      prefillJournalContext(ref);
     });
   }
   mkB("\u2715", "Clear verse range selection", () => {
@@ -21745,6 +21805,10 @@ function applyNoteDots() {
      peek names it your own note. */
   if (typeof journalLockedNow === "function" &&
       journalLockedNow()) return;
+  /* Guardrails v516: Reader's view / Reader
+     Mode hide the \u270e badges — pure Scripture
+     reading stays untouched. */
+  if (readersView || readerModeOn()) return;
   let map;
   try { map = journalVerseNotes(); } catch (e) { return; }
   if (!map.size) return;
@@ -34991,7 +35055,11 @@ function crumbPush(label, action) {
 }
 function paintCrumb() {
   let pill = document.getElementById("crumbPill");
-  if (crumbStack.length < 2) {
+  /* Guardrails v516: breadcrumb rides the
+     existing return bar (zero new chrome) and
+     rests in clean reading like the badges. */
+  if (crumbStack.length < 2 || readersView ||
+      readerModeOn()) {
     if (pill) pill.remove();
     return;
   }
@@ -35075,6 +35143,9 @@ function studiedMark(word) {
   return null;
 }
 function studiedMarkEl(word) {
+  /* Guardrails v516: garden dots rest in
+     Reader's view / Reader Mode. */
+  if (readersView || readerModeOn()) return null;
   const mark = studiedMark(word);
   if (!mark) return null;
   const span = document.createElement("span");
@@ -36533,6 +36604,40 @@ function runSearch() {
         toolbar.appendChild(btn);
       });
       els.searchResults.appendChild(toolbar);
+      /* Search-to-dive v516: a single keyword
+         gets one top Open Word Dive pill into
+         its first-mention dive — unambiguous
+         only (one alphabetic word, results
+         standing, never Kid). Existing results
+         list, zero new chrome. */
+      if (diveMode !== "kid" &&
+          /^[A-Za-z][A-Za-z'-]*$/.test(query.trim()) &&
+          results.length) {
+        const firstRef = results[0].ref;
+        const diveDiv = document.createElement("div");
+        diveDiv.className =
+          "search-result search-keyword-top";
+        const diveBtn = document.createElement("button");
+        diveBtn.type = "button";
+        diveBtn.className = "chip search-keyword-dive";
+        diveBtn.textContent = "Open \u201c" +
+          query.trim() + "\u201d Word Dive \u2192";
+        diveBtn.setAttribute("aria-label",
+          "Open the word dive for " + query.trim() +
+          " at its first mention, " +
+          refText(firstRef));
+        diveBtn.addEventListener("click", () => {
+          const entry = entryFor(query.trim(),
+            firstRef[0]);
+          openStudy(entry
+            ? { type: "entry", id: entry.id }
+            : { type: "word", word: query.trim() },
+            firstRef.slice(),
+            () => showView("search"));
+        });
+        diveDiv.appendChild(diveBtn);
+        els.searchResults.appendChild(diveDiv);
+      }
       const strip = localMatchStrip(query);
       if (strip) els.searchResults.appendChild(strip);
       const paintStatus = () => {
@@ -38842,10 +38947,16 @@ function portionBarTap() {
     renderPortionBar(); /* final portion: marked, and rests */
   }
 }
+/* Plan auto-advance v516: marking a portion
+   done reveals one Next portion pill beside
+   it in the schedule — grace, no streak. */
+let planJustMarked = null;
 function togglePortionDone(days, day) {
   const rec = planRecord(days);
   const i = rec.done.indexOf(day);
   if (i >= 0) rec.done.splice(i, 1); else rec.done.push(day);
+  planJustMarked = i < 0 && day < days
+    ? { days, day } : null;
   savePlans();
   const y = window.scrollY || 0;
   renderPlans();
@@ -39018,6 +39129,20 @@ function renderPlans() {
       ? "Day " + day + " is done. Tap to undo the check."
       : "Mark Day " + day + " done");
     row.append(main, toggle);
+    if (planJustMarked &&
+        planJustMarked.days === activeDef.days &&
+        planJustMarked.day === day && isDone &&
+        day < activeDef.days) {
+      const nextPill = document.createElement("button");
+      nextPill.type = "button";
+      nextPill.className = "chip plan-next-pill";
+      nextPill.textContent = "Next portion \u2192";
+      nextPill.setAttribute("aria-label",
+        "Read the next portion, Day " + (day + 1));
+      nextPill.addEventListener("click", () =>
+        openPortion(activeDef.days, day + 1));
+      row.appendChild(nextPill);
+    }
     els.planList.appendChild(row);
   }
 }
@@ -42569,7 +42694,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v515";
+const OFFLINE_CACHE = "radar-reference-completion-v516";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
