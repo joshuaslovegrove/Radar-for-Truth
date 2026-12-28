@@ -1,3 +1,12 @@
+/* Study honestly v504 (Joshua Dec 28 2026
+   7:48 AM, Fix what's real on Top 10):
+   observation / evidence / interpretation
+   taught plain in Guide and Guided teacher
+   sections, common misunderstandings and
+   what-we-don't-know named, why-it-matters
+   and what-it-cannot-tell lines inside the
+   teacher map. Standing panel unchanged.
+   Cache v504. */
 /* Levels teach v503 (Joshua Dec 28 2026
    7:42 AM, Fix what's real): curiosity
    doors between Levels, plain first-
@@ -4325,7 +4334,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 503;
+const RADAR_BUILD = 504;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -26569,13 +26578,27 @@ function applyQuietPanel(node) {
      ["Teacher's map — word books", [
        "Teacher's map — every Reference resource, and what it is for:",
        "Dictionaries (Easton, Smith) — who, where, and what things were. Wait in Expand.",
-       "Deep word books (lexicons: Gesenius, Thayer, BDB) — dictionaries of the original words, the oldest of them. Wait in Expand, plain first."]],
+       "Deep word books (lexicons: Gesenius, Thayer, BDB) — dictionaries of the original words, the oldest of them. Why they matter: they show the range of uses. What they cannot tell you: which sense this verse carries — context decides. Wait in Expand, plain first."]],
      ["Teacher's map — verse helpers", [
        "Treasury — verses that speak to this verse. Waits in Expand.",
        "Commentary (Jamieson-Fausset-Brown, Matthew Henry) — teachers from long ago on this verse. Waits in Expand."]],
      ["Teacher's map — original and tiers", [
-       "Original order — the Hebrew or Greek words in their own order, grammar named. Waits in Expand.",
+       "Original order — the Hebrew or Greek words in their own order, grammar named. Why it matters: who acts, who receives. What it cannot tell you: the whole meaning by itself. Waits in Expand.",
        "Majority and Annotated tiers — other manuscript roads and emphasis marks. Wait in Expand."]],
+     ["What the text says — and what it means", [
+       "What the text says: the exact BSB words. Scripture.",
+       "What evidence shows: the original word, where it stands elsewhere, dated sources named. Checkable.",
+       "What it means: Plain sense, commentary, your notes — interpretation, labeled, never Scripture.",
+       "Patterns between passages are echoes, not proof."]],
+     ["Common misunderstandings", [
+       "One original word rarely has exactly one English twin — the verse picks the sense.",
+       "A root does not decide every later use; context bends words.",
+       "Strong's gloss is a short old starting point, not the whole meaning.",
+       "A verse out of its chapter can be made to say what its neighbors never said — read around it."]],
+     ["What we don't know", [
+       "Untraced means no meaning is guessed — sometimes the reason is not known yet, and Radar says so.",
+       "Literal and Annotated are early drafts, labeled wherever they stand.",
+       "Some extracts were not checked against the printed page; the caution stands beside them."]],
      ["Reference — the complete deep dive", [
        "Reference holds all of it raw and complete, whenever you are ready."]]
     ].forEach(([label, points]) => {
@@ -41573,7 +41596,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v503";
+const OFFLINE_CACHE = "radar-reference-completion-v504";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
@@ -43496,7 +43519,12 @@ function setupGuideSearch() {
       lexicon:["lexicon","word","books","dictionary"],
       dictionary:["dictionary","lexicon","word","books"],
       goal:["goal","level","guided","expand","reference","kid"],
-      goals:["goal","level","guided","expand","reference","kid"]
+      goals:["goal","level","guided","expand","reference","kid"],
+      observation:["observation","text","says","evidence","means"],
+      interpretation:["interpretation","means","evidence","text"],
+      misunderstanding:["misunderstandings","root","gloss","context"],
+      misunderstandings:["misunderstandings","root","gloss","context"],
+      unknown:["unknown","know","untraced","draft"]
     };
     const qWords = q.split(/\s+/)
       .filter(w => w && !GUIDE_STOP.has(w));

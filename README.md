@@ -11209,6 +11209,30 @@ via OpenBible.info are CC BY 4.0. Full list in
     unchanged; nothing removed.
     Cache v503.
 
+225xvi. Study honestly v504
+    (Joshua Dec 28 2026, 7:48 AM,
+    "Fix what's real" on the Top 10
+    recommendations): observation,
+    evidence, and interpretation taught
+    as three separate things in Guide
+    and Guided teacher sections, with
+    labels as the examples; common
+    misunderstandings named (one English
+    twin, root decides all, gloss is
+    whole, verse out of context); what
+    we don't know said plainly (untraced
+    reasons, early drafts, uncollated
+    extracts, named gaps); why-it-matters
+    and what-it-cannot-tell lines for
+    word books and original order.
+    Research trail (word path), skills
+    (doors opened), challenges (Fruit,
+    tutorial), and reusable study
+    (Journal export) already stood —
+    proved, not duplicated. No
+    manufactured disagreement; echoes
+    rule stands. Cache v504.
+
 ## Quality standard — five questions
 
 Every screen, feature, and update must
