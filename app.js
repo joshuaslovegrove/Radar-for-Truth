@@ -1,3 +1,21 @@
+/* Manifest truth v492 (Joshua Dec 28 2026,
+   5:29 AM, codebase audit fix what's
+   real, consolidation & QA phase):
+   manifest.json still named the Full
+   Reference Library "about 92 MB" —
+   stale since v464 grew it to about
+   117 MB; index and app already said
+   117. Manifest corrected, and verify
+   now pins the manifest sizes and
+   derives every version home (Sources,
+   Settings, app cache, sw cache,
+   RADAR_BUILD, sw build) asserting
+   they all agree, so neither can
+   drift silently again. History lines
+   naming 92 MB stay as shipped.
+   Token-home consolidation, changelog
+   diet, module split wait for real
+   readers. Cache v492. */
 /* Reading primary v491 (Joshua Dec 28 2026,
    4:47 AM, consolidation & QA phase):
    Bible reading primary — Read is home,
@@ -4158,7 +4176,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 491;
+const RADAR_BUILD = 492;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -41033,7 +41051,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v491";
+const OFFLINE_CACHE = "radar-reference-completion-v492";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library

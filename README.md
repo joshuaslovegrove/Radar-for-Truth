@@ -10923,6 +10923,32 @@ via OpenBible.info are CC BY 4.0. Full list in
     Listen stays quiet beside the title;
     one legend first run. Cache v491.
 
+225iv. Manifest truth v492 (Joshua
+    Dec 28 2026, 5:29 AM, codebase
+    audit fix what's real, inside the
+    consolidation & QA phase). The
+    audit's top consolidation item:
+    manifest.json still named the Full
+    Reference Library "about 92 MB",
+    stale since v464 grew it to about
+    117 MB while index and app already
+    said 117. Manifest corrected to
+    about 117 MB; the 92 MB lines in
+    dated history stay as shipped.
+    Verify now pins the manifest sizes
+    (Core about 11 MB, Full about
+    117 MB, no 92 MB) and derives
+    every version home — Sources,
+    Settings, app cache, sw cache,
+    RADAR_BUILD, sw build — asserting
+    they all agree, closing the audit's
+    version single-source gap (audit.js
+    already checked alignment; verify
+    now derives it too). Token-home
+    consolidation, changelog diet, and
+    module split wait for real readers.
+    Cache v492.
+
 ## Quality standard — five questions
 
 Every screen, feature, and update must

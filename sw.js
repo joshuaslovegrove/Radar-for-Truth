@@ -1,3 +1,4 @@
+/* v492 manifest truth (Full Library about 117 MB pinned in verify; version homes derived and asserted equal; build announcement 492). */
 /* v491 reading primary (prominent Continue Reading; build announcement 491). */
 /* v488 final quality (failure flashes name next step, README quality standard + not-added record; build announcement 488). */
 /* v487 consistency (Level terminology, ref-chip concordance, empty-state next steps; build announcement 487). */
@@ -860,7 +861,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v491";
+const CACHE = "radar-reference-completion-v492";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
@@ -906,7 +907,7 @@ self.addEventListener("activate", e => {
          claim() already fired. */
       try {
         client.postMessage({ type: "radar-build-active",
-          build: 491 });
+          build: 492 });
       } catch (e) { /* tab already gone */ }
     })).catch(() => {}));
 });
