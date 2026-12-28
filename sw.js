@@ -1,3 +1,4 @@
+/* v478 Claude trim (Guide walls shortened, caveats said once, honesty labels stand; build announcement 478). */
 /* v477 Grok remaining (plain shared passage lands clean, Study verse-tool map; build announcement 477). */
 /* v475 Bold text toggle (reader choice, semibold default; build announcement 475). */
 /* v469 Meta second-order friction (restore rehearsal, prose reading, tap-weighted coverage, PIN delay, provenance labels; build announcement 468). */
@@ -852,7 +853,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v477";
+const CACHE = "radar-reference-completion-v478";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
@@ -898,7 +899,7 @@ self.addEventListener("activate", e => {
          claim() already fired. */
       try {
         client.postMessage({ type: "radar-build-active",
-          build: 477 });
+          build: 478 });
       } catch (e) { /* tab already gone */ }
     })).catch(() => {}));
 });

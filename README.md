@@ -10623,6 +10623,27 @@ via OpenBible.info are CC BY 4.0. Full list in
     in Branch — so advanced tools are
     findable without hunting. Cache v477.
 
+225ih. Claude trim v478 (Joshua
+    Dec 28 2026, 1:21 AM, fix what's
+    real). Claude's cons checked: too
+    many controls and Settings clutter
+    are already answered by Level,
+    Advanced collapsed, and summary
+    tiles; tier choice stays between
+    Prev and Next as Joshua ruled;
+    platform install friction is named
+    in the install roads. Real friction
+    fixed: Guide walls shortened —
+    Quick reference quiet-label and
+    Search/Study/Journal lines, Berean
+    tiers intro and Tier 4 note, offline
+    next-chapter note, kept-file caveat
+    said once instead of repeated, and
+    Settings backup Learn more. Honesty
+    labels where content stands (early
+    draft, not Scripture) stay whole.
+    Cache v478.
+
 ## Design hierarchy (for builders)
 
 Moved out of the reader Guide in v377; readers

@@ -201,7 +201,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         <button id="settingsListenSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Listen</strong><span id="settingsListenStatus">Normal speed</span></button>
         <button id="settingsBackupSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Backup</strong><span id="settingsBackupStatus">Never backed up</span></button>
         <button id="settingsOfflineSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Offline</strong><span id="settingsOfflineStatus">Offline: checking…</span></button>
-        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v477 · licenses</span></button>
+        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v478 · licenses</span></button>
         <button id="howtoBtn" class="settings-seed-pill settings-guide-seed" type="button"
           data-guide-context="settings" aria-haspopup="dialog"
           aria-expanded="false" aria-controls="seedPopup"
@@ -243,24 +243,17 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         <p class="note" id="settingsLastBackup">Never backed up</p>
         <details class="honesty-fold">
           <summary>Learn more — about this backup file</summary>
-          <p class="note">Saved on this device. One backup file holds
-            your place, journal, plans, and settings. The .json file
-            is plain readable — anyone who has it can read your
-            journal or import it — so treat it like the journal
-            itself and store it somewhere private. Or export an
-            encrypted backup with a password only you know;
-            without that password the file cannot be opened,
-            not even by Radar, so keep the password safe. An optional journal PIN lock (Journal menu) can hide
-            the journal on screen; it is a screen lock, not
-            encryption, so anyone with this device's browser
-            storage could still reach the words. Anyone who opens Radar on this device, in this
-            same browser, can read the journal. The encrypted
-            backup format is published in the project README
-            (standard PBKDF2 + AES-GCM, with a standalone
-            decryptor), so the file stays openable even if
-            Radar itself disappears. Radar will not nag you
-            to rehearse your backup password — use Test a
-            backup now and then so the password stays yours.</p>
+          <p class="note">One file holds your place, journal,
+            plans, and settings. Plain .json is readable —
+            anyone who has it can read or import your journal,
+            so store it private. Encrypted backup needs your
+            password; without it nobody can open the file, not
+            even Radar. The optional journal PIN is a screen
+            lock, not encryption; anyone opening Radar in this
+            browser on this device can read the journal. The
+            encrypted format is published in the README with a
+            standalone decryptor. Radar will not nag you to
+            rehearse the password — Test a backup now and then.</p>
         </details>
         <div class="backup-actions">
           <div class="backup-row">
@@ -399,8 +392,8 @@ What happened, or what I wish for:</textarea>
       </div>
       <div id="settingsSourcesBody" class="settings-popup-body hidden">
         <p class="study-popup-intro">Where every word and source comes from.</p>
-        <p class="aa-version">Radar for Truth — v477</p>
-        <p class="note">You are running v477. <a href="https://github.com/joshuaslovegrove/Radar-for-Truth/releases/latest" target="_blank" rel="noopener">Check for a newer Android app</a> — only when you tap; Radar never checks on its own and sends nothing.</p>
+        <p class="aa-version">Radar for Truth — v478</p>
+        <p class="note">You are running v478. <a href="https://github.com/joshuaslovegrove/Radar-for-Truth/releases/latest" target="_blank" rel="noopener">Check for a newer Android app</a> — only when you tap; Radar never checks on its own and sends nothing.</p>
         <div class="study-popup-choices">
           <button id="bsbCountsChoice" class="study-popup-choice"
             type="button" aria-haspopup="dialog"
@@ -1876,10 +1869,10 @@ What happened, or what I wish for:</textarea>
       </details>
       <details class="faq-details">
         <summary id="guide-berean-tiers">What are the four Berean tiers and companions?</summary>
-        <p class="note" data-bulletized="1">The Berean Bible is built in four tiers. Radar carries all four, each labeled as its own text, never blended. Tap a verse number, then <strong>Compare tiers</strong>. Kid mode hides Tiers 2 and 4 and the Majority completely. The BSB stands pinned at the top of Compare tiers as the anchor, exact. The chapter itself reads the BSB unless you choose another tier with the <strong>BSB ▾</strong> button between Prev and Next — then that tier reads the chapter, labeled at the top, and BSB is one tap back. Word taps rest outside the BSB (roots are tied to BSB words); Listen, Search, and share still quote the BSB. Guided, the teacher, compares BSB + Literal only and teaches the roads. Expand, simple study in layman terms, opens with Tier 2 Literal under the anchor, Tier 4 and Tier 1 collapsed behind tap pills. Reference, the complete deep dive, expands all tiers in one vertical scroll, diff highlights on, with Original order morphology and manuscript notes. Copying Literal or Annotated appends (BLB - Early Draft) or (BAB - Early Draft). Every tier verse carries a canonical key like JDG.1.1.</p>
+        <p class="note" data-bulletized="1">All four tiers stand labeled, never blended. Tap a verse number → <strong>Compare tiers</strong>; the BSB stands pinned at top as the exact anchor, and Kid hides Tiers 2, 4, and Majority. The chapter reads BSB unless you choose another tier between Prev and Next (one tap back); word taps rest outside BSB, and Listen, Search, and share still quote BSB. Guided compares BSB + Literal; Expand opens Literal with Tier 4 and Tier 1 behind pills; Reference stacks all tiers with diffs and manuscript notes. Copying Literal or Annotated appends (BLB - Early Draft) or (BAB - Early Draft).</p>
         <p class="note" data-bulletized="1">• <strong>Tier 3 · Standard (BSB).</strong> The readable modern translation — Radar's default reading text, exact. Search, Listen, and share cards quote this tier and no other; the chapter reads it unless you choose another tier between Prev and Next.</p>
         <p class="note" data-bulletized="1">• <strong>Tier 2 · Literal (BLB).</strong> Strict word-for-word, brackets marking supplied words, you⁺ marking plural you. An early draft, public domain — a study layer beside the BSB; it reads the chapter only when you choose it between Prev and Next, labeled early draft at the top.</p>
-        <p class="note" data-bulletized="1">• <strong>Tier 4 · Annotated (BAB).</strong> The BSB with over 50,000 emphasis points: (emphasis and name meanings — name meanings can be somewhat subjective) {Hebrew/Greek} [alternate manuscripts] \literal translation/ &lt;measurements and cross-references&gt;. Also an early draft, shown exact as published; its base wording can differ in small punctuation from the current BSB. In Expand it expands on tap, not by default; Guided holds it for later; in Reference it stands in the stacked view. A symbol key stands at the top of its card, and tapping any bracketed phrase names what that bracket means in plain English.</p>
+        <p class="note" data-bulletized="1">• <strong>Tier 4 · Annotated (BAB).</strong> The BSB with over 50,000 emphasis points: (emphasis and name meanings — name meanings can be somewhat subjective) {Hebrew/Greek} [alternate manuscripts] \literal translation/ &lt;measurements and cross-references&gt;. Also an early draft, exact as published; small punctuation can differ from current BSB. A symbol key tops its card; tapping a bracket names it in plain English.</p>
         <p class="note" data-bulletized="1">• <strong>Tier 1 · Interlinear.</strong> Word-by-word: each English word with the Hebrew or Greek behind it. In Reference, a word dive's <strong>Original order · morphology</strong> shows the verse in original word order with each word's grammar. Untraced words say so plainly — nothing guessed.</p>
         <p class="note" data-bulletized="1">• <strong>Companion · Majority (MSB).</strong> Beside the tiers in Compare tiers: the Old Testament is the BSB word for word; the New Testament follows the Byzantine Majority Text instead of the modern critical text. Verses the BSB leaves blank may carry words here, and the Romans doxology stands at 14:24–26 — labeled with its own place, never blended.</p>
         <p class="note" data-bulletized="1">• <strong>Seeing the difference.</strong> In Tier 2 Literal and Majority, bold underlined words are the ones that differ from the BSB — you⁺ plurals, supplied [words], and Byzantine additions stand out at a glance. A verse the BSB leaves blank marks whole; a verse word-for-word the same says so.</p>
@@ -1907,7 +1900,7 @@ What happened, or what I wish for:</textarea>
           <p><strong>Points:</strong> one idea per bullet. Best point first, then the rest.</p>
           <p><strong>One primary action:</strong> each screen fills one next step. The rest stand quieter, or behind <strong>•••</strong>.</p>
           <p>Less clutter. Scripture and source words stay whole.</p>
-          <p><strong>◐ Quiet labels — said once, clearly:</strong> a small ◐ line marks Radar's own words or source background, never Scripture; quoted verses are exact BSB. After that the tiny label carries it, so the full sentence does not repeat on every card. Every tab puts the thing you came to do first; explanation lives here in Guide. Read keeps one legend line, dismissible for good, so Scripture stands first.</p></section>
+          <p><strong>◐ Quiet labels — said once, clearly:</strong> a small ◐ line marks Radar selection or background, never Scripture; quoted verses are exact BSB; the tiny label carries it, card to card.</p></section>
         <section class="guide-chunk"><h4>2 · Listen &amp; Search</h4>
           <p>Find or hear the passage first. Tap <strong>▶ Listen</strong> beside the chapter title to hear the chapter. Tap a verse number to start there.</p>
           <p>Search a word, phrase, reference, or Strong's number like H2617.</p></section>
@@ -1916,9 +1909,7 @@ What happened, or what I wish for:</textarea>
           <p>Study marks (Settings → Advanced): solid underline means traced, faint dots mean not yet traced. Marks off, the page reads clean and every word still taps.</p>
           <p>Scripture stands in exact BSB words, never rewritten. Editorial headings are labeled, not Scripture.</p>
           <p><strong>Kid</strong> is its own mode. <strong>Guided</strong> is the teacher — about 10–15% of the information, teaching how to use the resources. <strong>Expand</strong> is simple study in layman terms — about 50%. <strong>Reference</strong> is the complete deep dive. Depth changes how much shows; BSB words never change.</p>
-          <p><strong>Search:</strong> results quote exact BSB verses; tap one to read it in place. Ways in: a word, a phrase, a reference like John 3:16, or a Strong's number like H2617. A small ◐ line marks Radar selection or background beside a verse — the verse itself stays exact.</p>
-          <p><strong>Study:</strong> every verse is quoted exactly from the BSB. Trails, topics, plans, and prompts are Radar's arrangement — editorial help, labeled with a quiet ◐ line, never Scripture. Grace: no streaks, no scores, nothing owed for time away. Saved words only grow forward. Each pill opens its own choices.</p>
-          <p><strong>Journal:</strong> notes and check-ins save on this device only; an optional PIN lock (Journal ••• menu) hides the journal on screen — a screen lock, not encryption — or encrypt it on this device with a passphrase (same ••• menu). @verse and + Current Verse tag the exact passage; your words stay yours, never blended into the text. One honest line is a complete entry. No streaks, nothing owed.</p></section>
+          <p><strong>Search</strong> quotes exact BSB; a word, phrase, reference, or Strong's number (H2617) finds it. <strong>Study</strong> arrangements carry a quiet ◐ line; verses stay exact, no streaks or scores. <strong>Journal</strong> saves on this device only — optional PIN (screen lock, not encryption) or encrypt it on this device with a passphrase, both in Journal •••.</p></section>
         <section class="guide-chunk"><h4>4 · Root — original word</h4>
           <p>Original word, English-form count (not original-word occurrences), then Senses, Strong's, lexicon, Easton, Smith, and labeled dictionary pieces in order.</p>
           <p>Sources and years labeled. Untraced means not guessed.</p></section>
@@ -2325,37 +2316,23 @@ What happened, or what I wish for:</textarea>
           <strong>Full Reference Library (about 117 MB)</strong>
           keeps every Reference shelf too, including the
           Tier 2, Tier 4, and Majority shards (best on Wi-Fi).
-          Kept for now rather than permanent. Before either
-          download, chapters are kept as you read them;
-          offline is proven by the Offline status line in
-          Settings, not assumed.</p>
+          Before either download, chapters are kept as you
+          read them; the Offline status line proves what
+          is kept, not assumed.</p>
         <p class="note"><strong>Next chapter, readied
-          quietly:</strong> about two seconds after a
-          chapter opens, Radar readies the next chapter
-          in the background so <strong>Next</strong>
-          opens with no loading flicker. Inside the same
-          book the text already stands on the device.
-          Crossing into the next book may quietly fetch
-          that one small book file; the large traced and
-          Reference shelves are readied only when already
-          kept on this device — never silent-downloaded.
-          Data-saver, a slow connection, or no connection
-          rests the fetching, and reading never waits on
-          it.</p>
+          quietly:</strong> the next chapter is readied in
+          the background so <strong>Next</strong> opens
+          without a flicker; large shelves are never
+          silent-downloaded, and data-saver or no
+          connection rests the fetching.</p>
         <details class="honesty-fold"><summary>Learn more</summary>
-          <p class="note">The reader itself is small; chapters are kept
-          as you read. <strong>Core Bible &amp; Guided
-          (about 11 MB)</strong> in Settings keeps the Bible
-          and Guided study for now;
-          <strong>Full Reference Library (about 117 MB)</strong>
-          keeps the whole app, best on Wi-Fi, so everything
-          works with no connection.
-          Kept is not permanent: browsers (Safari especially) may
-          clear kept files if space runs low or Radar sits
-          unopened for weeks, so re-download before travel.
-          Installing Radar on your home screen and opening it now
-          and then help, and an exported .json backup is the only
-          copy a browser cannot clear.</p>
+          <p class="note">Kept is not permanent: browsers
+          (Safari especially) may clear kept files if space
+          runs low or Radar sits unopened for weeks, so
+          re-download before travel. Installing on your
+          home screen and opening now and then help; an
+          exported .json backup is the only copy a browser
+          cannot clear.</p>
         </details>
       </details>
       <details class="faq-details">

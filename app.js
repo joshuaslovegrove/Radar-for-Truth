@@ -1,3 +1,14 @@
+/* Claude trim v478 (Joshua Dec 28 2026
+   1:21 AM, fix what's real): Guide walls
+   shortened — Quick reference quiet-label
+   and Search/Study/Journal lines, Berean
+   tiers intro and Tier 4 note, offline
+   next-chapter and kept-file caveat said
+   once, Settings backup Learn more. Honesty
+   labels at point of use stand whole; no
+   control removed, Settings grouping and
+   tier choice stay as Joshua ruled.
+   Cache v478. */
 /* Grok remaining v477 (Joshua Dec 28 2026
    1:06 AM, fix what's real): a plain shared
    passage lands clean — highlighted verse and
@@ -3973,7 +3984,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 477;
+const RADAR_BUILD = 478;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -40654,7 +40665,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v477";
+const OFFLINE_CACHE = "radar-reference-completion-v478";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
