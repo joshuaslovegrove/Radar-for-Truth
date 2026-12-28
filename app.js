@@ -3951,7 +3951,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 471;
+const RADAR_BUILD = 472;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -40599,7 +40599,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v471";
+const OFFLINE_CACHE = "radar-reference-completion-v472";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
@@ -43118,7 +43118,7 @@ setupFirstChapter();
         "Install here — Chrome may offer it in one tap.</p>" +
         "<p class=\"note\">Want Radar stored on the phone " +
         "itself, not the browser? The free Android app " +
-        "(about 37 MB, zero permissions) downloads " +
+        "(about 40 MB, zero permissions) downloads " +
         "directly — install steps stand in " +
         "<strong>Settings → Offline</strong>.</p>" +
         "<a class=\"btn primary install-native-btn\" " +

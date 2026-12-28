@@ -193,7 +193,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         <button id="settingsListenSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Listen</strong><span id="settingsListenStatus">Normal speed</span></button>
         <button id="settingsBackupSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Backup</strong><span id="settingsBackupStatus">Never backed up</span></button>
         <button id="settingsOfflineSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Offline</strong><span id="settingsOfflineStatus">Offline: checking…</span></button>
-        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v471 · licenses</span></button>
+        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v472 · licenses</span></button>
         <button id="howtoBtn" class="settings-seed-pill settings-guide-seed" type="button"
           data-guide-context="settings" aria-haspopup="dialog"
           aria-expanded="false" aria-controls="seedPopup"
@@ -346,7 +346,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
       </details>
       <div id="androidApkRoad">
       <p class="aa-label">Android app — stored on the phone, not the browser</p>
-      <p class="note">The Android app (about 37 MB) is the steadiest
+      <p class="note">The Android app (about 40 MB) is the steadiest
         home for Radar. Your journal and library live in the app's own
         storage on your phone, where clearing browser data cannot
         reach them. Everything works offline from first open — no
@@ -391,8 +391,8 @@ What happened, or what I wish for:</textarea>
       </div>
       <div id="settingsSourcesBody" class="settings-popup-body hidden">
         <p class="study-popup-intro">Where every word and source comes from.</p>
-        <p class="aa-version">Radar for Truth — v471</p>
-        <p class="note">You are running v471. <a href="https://github.com/joshuaslovegrove/Radar-for-Truth/releases/latest" target="_blank" rel="noopener">Check for a newer Android app</a> — only when you tap; Radar never checks on its own and sends nothing.</p>
+        <p class="aa-version">Radar for Truth — v472</p>
+        <p class="note">You are running v472. <a href="https://github.com/joshuaslovegrove/Radar-for-Truth/releases/latest" target="_blank" rel="noopener">Check for a newer Android app</a> — only when you tap; Radar never checks on its own and sends nothing.</p>
         <div class="study-popup-choices">
           <button id="bsbCountsChoice" class="study-popup-choice"
             type="button" aria-haspopup="dialog"
@@ -878,7 +878,7 @@ What happened, or what I wish for:</textarea>
             you start carries what you chose to send. The .json
             backup is plain readable — anyone with the file can
             read or import it — so store it somewhere private.
-            An optional journal PIN lock can hide the journal on screen (a screen lock, not encryption): anyone who opens it on this
+            An optional journal PIN lock can hide the journal on screen (a screen lock, not encryption), or the journal can be encrypted on this device with a passphrase: without the passphrase, anyone who opens it on this
             device, in this same browser, can read the journal.
             Files are kept once opened, or all
             at once with Core Bible &amp; Guided (about 11 MB) or Full Reference Library — Download All (about 117 MB) in Settings → Offline, which asks the
@@ -1590,8 +1590,8 @@ What happened, or what I wish for:</textarea>
             (the ••• menu above) hides the journal on screen;
             it is a screen lock, not encryption — anyone with
             this device's browser storage could still reach
-            the words, and anyone who opens Radar on this device or in this
-            same browser can read this journal. If you tap
+            the words. Encrypt journal on this device (same menu)
+            protects the words themselves with a passphrase. If you tap
             🎙 Speak, the browser's dictation may send your voice
             to the browser maker's service to make text; Radar
             stores no audio, and you can type instead. An exported
@@ -1893,7 +1893,7 @@ What happened, or what I wish for:</textarea>
           <p><strong>Kid</strong> is its own mode. <strong>Guided</strong> is the teacher — about 10–15% of the information, teaching how to use the resources. <strong>Expand</strong> is simple study in layman terms — about 50%. <strong>Reference</strong> is the complete deep dive. Depth changes how much shows; BSB words never change.</p>
           <p><strong>Search:</strong> results quote exact BSB verses; tap one to read it in place. Ways in: a word, a phrase, a reference like John 3:16, or a Strong's number like H2617. A small ◐ line marks Radar selection or background beside a verse — the verse itself stays exact.</p>
           <p><strong>Study:</strong> every verse is quoted exactly from the BSB. Trails, topics, plans, and prompts are Radar's arrangement — editorial help, labeled with a quiet ◐ line, never Scripture. Grace: no streaks, no scores, nothing owed for time away. Saved words only grow forward. Each pill opens its own choices.</p>
-          <p><strong>Journal:</strong> notes and check-ins save on this device only; an optional PIN lock (Journal ••• menu) hides the journal on screen — a screen lock, not encryption. @verse and + Current Verse tag the exact passage; your words stay yours, never blended into the text. One honest line is a complete entry. No streaks, nothing owed.</p></section>
+          <p><strong>Journal:</strong> notes and check-ins save on this device only; an optional PIN lock (Journal ••• menu) hides the journal on screen — a screen lock, not encryption — or encrypt it on this device with a passphrase (same ••• menu). @verse and + Current Verse tag the exact passage; your words stay yours, never blended into the text. One honest line is a complete entry. No streaks, nothing owed.</p></section>
         <section class="guide-chunk"><h4>4 · Root — original word</h4>
           <p>Original word, English-form count (not original-word occurrences), then Senses, Strong's, lexicon, Easton, Smith, and labeled dictionary pieces in order.</p>
           <p>Sources and years labeled. Untraced means not guessed.</p></section>
@@ -2353,7 +2353,7 @@ What happened, or what I wish for:</textarea>
       <details class="faq-details">
         <summary id="guide-android-app">Is there an Android app I can download?</summary>
         <p class="note">Yes — and it is the steadiest home for Radar.
-          Free, no account, zero permissions, about 37 MB, fully
+          Free, no account, zero permissions, about 40 MB, fully
           offline from first open. Your journal and library live in
           the app's own phone storage, where clearing browser data
           cannot reach them, and there are no download tiers to

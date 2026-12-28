@@ -10557,6 +10557,14 @@ via OpenBible.info are CC BY 4.0. Full list in
     support boundary beside the request road.
     Thumbs test remains the next witness: five
     readers, no instructions. Cache v471.
+225ib. Gemini copy alignment v472 (Joshua
+    Dec 27 2026, 10:01 PM). Guide journal
+    line now names the Encrypt journal on
+    this device passphrase option beside the
+    PIN screen lock; privacy folds aligned;
+    Android app size copy corrected about
+    37 MB to about 40 MB (APK 1.0.13 is
+    40,095,973 bytes). Cache v472.
 
 ## Design hierarchy (for builders)
 
