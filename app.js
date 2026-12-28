@@ -1,3 +1,13 @@
+/* Shared connection system v518 (Joshua Dec 28
+   2026 3:39 PM): one edge structure — source,
+   target, type, certainty label — derived from
+   local data only; universal search strip,
+   connected word profiles, verse relationship
+   network in the verse bar, people/place
+   profiles from Easton/Smith, clickable
+   relationship graph with labeled edge list;
+   topic/doctrine/commentary/plan/journal
+   connections where data supports. Cache v518. */
 /* Flow chain v517 (Joshua Dec 28 2026
    3:20-3:22 PM): exact scroll restored
    across tabs and panel/picker close with
@@ -4489,7 +4499,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 517;
+const RADAR_BUILD = 518;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -21464,6 +21474,28 @@ function openVersePill(v, numEl) {
       pill.appendChild(tip);
     }
   }
+  if (typeof diveMode === "undefined" ||
+      diveMode !== "kid") {
+    mk("\u25d0 Connections",
+      "Connections for " + ref +
+        " — words, topics, doctrine, commentary, " +
+        "related passages, each labeled by certainty",
+      btn => {
+        let box = pill.querySelector(
+          ".verse-connections");
+        if (box) { box.remove();
+          btn.setAttribute("aria-expanded", "false");
+          return; }
+        btn.setAttribute("aria-expanded", "true");
+        box = document.createElement("div");
+        box.className = "verse-connections";
+        box.appendChild(renderConnectionMap(
+          connNode("verse", [b, c, v].join("."), ref),
+          connectionsForVerse([b, c, v],
+            verseTextAt(b, c, v) || "")));
+        btn.after(box);
+      });
+  }
   const bmBtn = mk("", "", btn => {
     if (isBookmarked(b, c, v)) {
       bookmarks = bookmarks.filter(m =>
@@ -21663,7 +21695,8 @@ window.addEventListener("scroll", () => {
      scroll must never close it mid-read.
      Close, outside tap, and Esc still do. */
   if (versePillEl.querySelector(
-      ".compare-tiers, .word-by-word")) return;
+      ".compare-tiers, .word-by-word, " +
+      ".verse-connections")) return;
   /* v434: opening the pill shifts layout and
      scrolls it into view — that scroll, and
      small settles after a tap, must not close
@@ -32526,7 +32559,17 @@ function appendWhoWhereCard(parent, label, forms) {
       pill.textContent = open
         ? "Hide full entry \u2191" : "Read full entry \u2192";
     });
-    card.append(head, tag, body, pill, full);
+    const profile = document.createElement("button");
+    profile.type = "button";
+    profile.className = "pill who-where-profile";
+    profile.textContent =
+      "\u25b2 Profile & connections \u2192";
+    profile.setAttribute("aria-label",
+      "Open the person / place profile and " +
+      "connection map for " + label);
+    profile.addEventListener("click", () =>
+      openNameProfile(label));
+    card.append(head, tag, body, pill, profile, full);
     slot.appendChild(card);
   };
   Promise.all([
@@ -33830,6 +33873,50 @@ function appendCommentary(thread, origin) {
       " — never Scripture itself.";
     slot.appendChild(lay);
   }
+  /* Commentary connections v518: words in this
+     verse and named people/places stand as roads
+     out of the commentary, labeled. */
+  try {
+    const cText = verseTextAt(origin[0], origin[1],
+      origin[2]) || "";
+    const cNums = [];
+    const cNames = [];
+    standaloneTokens(cText).forEach(tok => {
+      const ce = entryFor(tok, origin[0]);
+      if (ce && ce.strongs &&
+          !cNums.includes(ce.strongs) &&
+          cNums.length < 4) cNums.push(ce.strongs);
+      if (/^[A-Z][a-z]+$/.test(tok) &&
+          !cNames.includes(tok) &&
+          cNames.length < 3) cNames.push(tok);
+    });
+    if (cNums.length || cNames.length) {
+      const crow = document.createElement("div");
+      crow.className =
+        "ref-list pill-wrap commentary-connections";
+      const clab = document.createElement("span");
+      clab.className = "note";
+      clab.textContent = "Connected:";
+      crow.appendChild(clab);
+      cNums.forEach(num => {
+        crow.appendChild(chipButton(
+          "\u25cf " + num,
+          "Open the " + num + " word dive — " +
+            "original-language match",
+          () => openDiveByNumber(num, "Search"),
+          "chip commentary-connection-chip"));
+      });
+      cNames.forEach(name => {
+        crow.appendChild(chipButton(
+          "\u25b2 " + name,
+          "Person / place profile for " + name +
+            " — historical reference",
+          () => openNameProfile(name),
+          "chip commentary-connection-chip"));
+      });
+      slot.appendChild(crow);
+    }
+  } catch (err) {}
   const gi = JFB_GROUPS.findIndex(g => origin[0] >= g[0] && origin[0] <= g[1]);
   const hi = HENRY_GROUPS.findIndex(g => origin[0] >= g[0] && origin[0] <= g[1]);
   const sources = [
@@ -35092,6 +35179,16 @@ function appendBranchConnections(slot, e) {
     row.appendChild(b);
   }
   if (row.children.length) slot.appendChild(row);
+  /* Shared connection system v518: the word's
+     whole map stands in Branch, inline. */
+  slot.appendChild(connToggle("Connections map",
+    () => renderConnectionMap(
+      connNode("word",
+        parseStrongsNumbers(e.strongs).join(",") ||
+          e.label, e.label),
+      connectionsForWord(e.label, e.strongs,
+        e.refs || (e.first ? [e.first] : []),
+        e.forms || []))));
 }
 /* Breadcrumb v515: session-only train of
    thought. Shows only at depth 2+, tap steps
@@ -35207,23 +35304,45 @@ function studiedMarkEl(word) {
     "You have studied this word \u2014 " + mark.plain);
   return span;
 }
-/* Search local strip v515: Topics, Trails,
-   Ebooks, Journal notes mentioning the word.
-   Locked journal contributes nothing. */
+/* Universal search strip v518: one search finds
+   Scripture (the results below), words, Strong's
+   numbers, people and places, topics, doctrines,
+   commentary already loaded on this device, and
+   personal notes — every chip kind-labeled with
+   its certainty. Locked journal contributes
+   nothing. Commentary shards are never pulled
+   in just to search them (megabytes); only
+   commentary already standing loaded is scanned,
+   and the chip says so. */
 function localMatchStrip(query) {
   const q = query.trim().toLowerCase();
   if (!q || q.length < 3) return null;
-  const chips = [];
+  const chips = []; /* [text, certainty, fn] */
   (window.RADAR_TOPICS || []).forEach(t => {
     if ((t.name + " " + (t.intro || ""))
         .toLowerCase().includes(q)) {
-      chips.push(["Topic: " + t.name, () => {
-        showView("study");
-        openStudySection("topics");
-        if (topicOpeners[t.id])
-          topicOpeners[t.id](true, true);
-        focusStudyTarget($("topic-" + t.id));
-      }]);
+      chips.push(["\u25d0 Topic: " + t.name,
+        "editorial", () => connOpenTopic(t)]);
+    }
+  });
+  const doc = connDoctrine();
+  (doc.words || []).forEach(item => {
+    if (item.word.toLowerCase().includes(q) ||
+        (item.def || "").toLowerCase().includes(q)) {
+      chips.push(["\u25c6 Doctrine: " + item.word,
+        "editorial",
+        () => connOpenDoctrineWord(item.word)]);
+    }
+  });
+  (doc.lines || []).forEach((line, i) => {
+    if (line.line.toLowerCase().includes(q)) {
+      chips.push(["\u25c6 Doctrine line " + (i + 1),
+        "editorial", () => {
+          showView("doctrine", true);
+          const el = $("doctrine-line-" + (i + 1));
+          if (el) el.scrollIntoView(
+            { block: "start", behavior: "auto" });
+        }]);
     }
   });
   GUIDED_TRAILS.forEach(trail => {
@@ -35231,38 +35350,865 @@ function localMatchStrip(query) {
       .toLowerCase().includes(q) ||
       trail.stops.some(st =>
         st.word.toLowerCase() === q);
-    if (hit) chips.push(["Trail: " + trail.name,
+    if (hit) chips.push(["\u27a4 Trail: " + trail.name,
+      "editorial",
       () => openGuidedTrailStop(trail.id, 0)]);
   });
+  ((window.RADAR_FOUNDATIONS &&
+    window.RADAR_FOUNDATIONS.worksheets) || [])
+    .forEach(sheet => {
+      if ((sheet.title + " " + (sheet.point || ""))
+          .toLowerCase().includes(q)) {
+        chips.push(["\u25c6 Foundations: " + sheet.title,
+          "editorial", () => {
+            showView("foundations");
+            openWorksheet(sheet.id);
+          }]);
+      }
+    });
   if (typeof EBOOK_KEYWORDS !== "undefined" &&
       EBOOK_KEYWORDS[q]) {
-    chips.push(["Ebook: The Pilgrim's Progress",
-      () => openEbooks(ebookPage)]);
+    chips.push(["\u25a5 Ebook: The Pilgrim's Progress",
+      "editorial", () => openEbooks(ebookPage)]);
   }
+  /* Commentary already loaded on this device —
+     scanned in memory, never downloaded to search. */
+  const loadedCommentary = Object.keys(window)
+    .filter(k => /^RADAR_(JFB|HENRY)_\d+$/.test(k) &&
+      window[k] && typeof window[k] === "object");
+  if (loadedCommentary.length &&
+      loadedCommentary.some(k =>
+        Object.values(window[k]).some(text =>
+          String(text).toLowerCase().includes(q)))) {
+    chips.push(["\u25a4 Commentary on this device",
+      "historical", () => {
+        els.searchStatus.textContent =
+          "Commentary mentioning \u201c" + query.trim() +
+          "\u201d stands in a shard already loaded " +
+          "on this device — open a verse below, dig " +
+          "a word, and read it in Branch " +
+          "(Expand & Reference), labeled commentary.";
+      }]);
+  }
+  try {
+    const seeds = seedStore();
+    const gardenHit = Object.values(seeds).some(rec =>
+      rec && typeof rec.label === "string" &&
+      rec.label.toLowerCase().includes(q));
+    if (gardenHit) chips.push(["\u25cf Your saved words",
+      "personal", () => showView("study")]);
+  } catch (err) {}
   if (!journalLockedNow()) {
     try {
       const hit = journalEntries().some(en =>
-        ((en.text || "") + " " + (en.checkin || ""))
+        ((en.text || "") + " " + (en.checkin || "") +
+          " " + (en.tags || []).join(" "))
           .toLowerCase().includes(q));
-      if (hit) chips.push(["Your Journal notes",
-        () => showView("journal")]);
+      if (hit) chips.push(["\u270e Your Journal notes",
+        "personal", () => showView("journal")]);
     } catch (err) {}
   }
-  if (!chips.length) return null;
   const div = document.createElement("div");
   div.className = "search-result search-local-strip";
   const label = document.createElement("p");
   label.className = "note";
-  label.textContent = "Also here:";
+  label.textContent = "Also here — connected:";
   div.appendChild(label);
   const row = document.createElement("div");
   row.className = "ref-list pill-wrap";
-  chips.slice(0, 6).forEach(([text, fn]) => {
-    row.appendChild(chipButton(text, "Open " + text,
-      fn, "chip search-local-chip"));
-  });
+  const paintChips = () => {
+    row.innerHTML = "";
+    chips.slice(0, 8).forEach(([text, certainty, fn]) => {
+      row.appendChild(chipButton(text,
+        "Open " + text + " — " +
+          CONN_CERTAINTY[certainty].label,
+        fn, "chip search-local-chip"));
+    });
+    div.classList.toggle("hidden", !chips.length);
+  };
+  paintChips();
   div.appendChild(row);
+  /* People & places: exact Easton/Smith headword
+     only, checked async so search never waits. */
+  if (/^[A-Za-z][A-Za-z' -]*$/.test(query.trim()) &&
+      diveMode !== "kid") {
+    const labelText = query.trim().replace(/\b\w/g,
+      c => c.toUpperCase());
+    Promise.all([
+      ensureDictEntry("easton", query.trim(), [])
+        .catch(() => null),
+      ensureDictEntry("smith", query.trim(), [])
+        .catch(() => null)
+    ]).then(([easton, smith]) => {
+      const exact = dictNormalize(query.trim());
+      const hit = [easton, smith].some(h =>
+        h && h.key === exact);
+      if (!hit || !div.isConnected) return;
+      chips.unshift(["\u25b2 Person / place: " + labelText,
+        "historical", () => openNameProfile(labelText)]);
+      paintChips();
+    }).catch(() => {});
+  }
   return div;
+}
+
+/* Shared connection system v518 (Joshua Dec 28
+   2026 3:39 PM): one relationship structure for
+   the whole app. Every connection is an edge —
+   source node, target node, connection type,
+   and a certainty label — derived in memory
+   from data already on the device (BSB bundle,
+   lemma/topic/doctrine/trail tables, Easton/
+   Smith shards, the reader's own journal and
+   garden). No new downloads, no schema change,
+   no bundle growth. A connection never implies
+   more certainty than its evidence supports:
+   direct Scripture references, original-language
+   matches, historical references, editorial
+   associations, and the reader's own notes are
+   labeled as what they are, in words and shape,
+   never color alone. What the data cannot
+   support is not built: no invented family
+   relations, no counterargument list (no labeled
+   source carries one), commentary search covers
+   only shards already loaded on this device. */
+const CONN_CERTAINTY = {
+  scripture: { glyph: "\u25a3",
+    label: "Direct Scripture reference" },
+  original: { glyph: "\u25cf",
+    label: "Original-language match" },
+  historical: { glyph: "\u25b2",
+    label: "Historical reference" },
+  editorial: { glyph: "\u25d0",
+    label: "Editorial association" },
+  personal: { glyph: "\u270e",
+    label: "Your note" }
+};
+const CONN_KINDS = {
+  verse: "\u25ad Verse", word: "\u25cf Word / root",
+  topic: "\u25d0 Topic", doctrine: "\u25c6 Doctrine",
+  person: "\u25b2 Person / place",
+  commentary: "\u25a4 Commentary",
+  trail: "\u27a4 Guided Trail",
+  plan: "\u25a6 Reading plan",
+  journal: "\u270e Journal", ebook: "\u25a5 Ebook",
+  foundations: "\u25c6 Foundations"
+};
+function connNode(kind, id, label) {
+  return { kind, id: String(id), label };
+}
+function connEdge(source, target, type, certainty,
+    detail, action) {
+  return { source, target, type,
+    certainty: CONN_CERTAINTY[certainty]
+      ? certainty : "editorial",
+    detail: detail || "", action: action || null };
+}
+function connDedupe(edges, cap) {
+  const seen = new Set(); const out = [];
+  (edges || []).forEach(e => {
+    if (!e || !e.target) return;
+    const key = e.target.kind + "|" + e.target.id +
+      "|" + e.type;
+    if (seen.has(key)) return;
+    seen.add(key); out.push(e);
+  });
+  return out.slice(0, cap || 12);
+}
+function connRefOf(bookName, ch, v) {
+  const idx = BOOKMETA.findIndex(b => b.name === bookName);
+  return idx >= 0 ? [idx, ch, v] : null;
+}
+function connSameRef(a, b) {
+  return a && b && a[0] === b[0] && a[1] === b[1] &&
+    a[2] === b[2];
+}
+function connOpenVerse(ref, returnLabel) {
+  jumpToRef(ref.slice(), {
+    returnLabel: returnLabel || "Connections",
+    returnAction: withScrollRestore(() =>
+      showView("read")) });
+}
+function connOpenTopic(topic) {
+  closeAllSeedPopups(false);
+  if (!els.panel.classList.contains("hidden"))
+    closePanel(false);
+  showView("study");
+  openStudySection("topics");
+  if (topicOpeners[topic.id])
+    topicOpeners[topic.id](true, true);
+  focusStudyTarget($("topic-" + topic.id));
+}
+function connOpenDoctrineWord(word) {
+  closeAllSeedPopups(false);
+  if (!els.panel.classList.contains("hidden"))
+    closePanel(false);
+  showView("doctrine", true);
+  openDoctrineWord(word, true, true);
+}
+function connTopics() { return window.RADAR_TOPICS || []; }
+function connDoctrine() {
+  return window.RADAR_DOCTRINE ||
+    { lines: [], words: [] };
+}
+function connTopicEdge(source, topic, detail) {
+  return connEdge(source,
+    connNode("topic", topic.id, topic.name),
+    "topic", "editorial",
+    detail || "Radar editorial selection — verses " +
+      "chosen by people, quoted exact BSB.",
+    () => connOpenTopic(topic));
+}
+function connJournalEdges(source, needles) {
+  if (journalLockedNow()) return [];
+  const out = [];
+  try {
+    const hit = journalEntries().some(en => {
+      const hay = ((en.text || "") + " " +
+        (en.checkin || "") + " " +
+        (en.tags || []).join(" ")).toLowerCase();
+      return needles.some(n => n &&
+        hay.includes(String(n).toLowerCase()));
+    });
+    if (hit) out.push(connEdge(source,
+      connNode("journal", "notes", "Your Journal notes"),
+      "your notes", "personal",
+      "Your own words mention this — on this device only.",
+      () => { closeAllSeedPopups(false);
+        if (!els.panel.classList.contains("hidden"))
+          closePanel(false);
+        showView("journal"); }));
+  } catch (err) {}
+  return out;
+}
+/* Verse relationship network: traced words,
+   topics and doctrine carrying the verse,
+   commentary road, related passages from those
+   same labeled selections, your notes. */
+function connectionsForVerse(ref, text) {
+  const source = connNode("verse", ref.join("."),
+    refText(ref));
+  const edges = [];
+  const seenNums = new Set();
+  let firstWord = null;
+  standaloneTokens(text || "").forEach(tok => {
+    const e = entryFor(tok, ref[0]);
+    if (!e || !e.strongs || seenNums.has(e.strongs))
+      return;
+    seenNums.add(e.strongs);
+    if (!firstWord) firstWord = e;
+    if (edges.filter(x => x.type === "traced word")
+        .length < 5) {
+      edges.push(connEdge(source,
+        connNode("word", e.strongs,
+          tok.toLowerCase() + " · " + e.strongs),
+        "traced word", "original",
+        "STEPBible word matching tags this word " +
+          e.strongs + " in this verse.",
+        () => openStudy({ type: "entry", id: e.id },
+          ref.slice(), () => showView("read"))));
+    }
+  });
+  connTopics().forEach(topic => {
+    const hit = (topic.verses || []).some(v => {
+      const r = connRefOf(v.book, v.ch, v.v);
+      return r && r[0] === ref[0] && r[1] === ref[1] &&
+        ref[2] >= r[2] && ref[2] <= (v.endV || v.v);
+    });
+    if (hit) {
+      edges.push(connTopicEdge(source, topic,
+        "This verse stands in the " + topic.name +
+        " topic — editorial selection, exact BSB."));
+      (topic.verses || []).slice(0, 2).forEach(v => {
+        const r = connRefOf(v.book, v.ch, v.v);
+        if (r && !connSameRef(r, ref)) {
+          edges.push(connEdge(source,
+            connNode("verse", r.join("."), refText(r)),
+            "related passage", "editorial",
+            "Carried by the same topic (" + topic.name +
+              ") — an editorial association, not a " +
+              "cross-reference claim.",
+            () => connOpenVerse(r, "Connections")));
+        }
+      });
+    }
+  });
+  const doc = connDoctrine();
+  (doc.lines || []).forEach((line, i) => {
+    if ((line.anchors || []).some(a => {
+      const r = connRefOf(a.book, a.ch, a.v);
+      return r && r[0] === ref[0] && r[1] === ref[1] &&
+        ref[2] >= r[2] && ref[2] <= (a.endV || a.v);
+    })) {
+      edges.push(connEdge(source,
+        connNode("doctrine", "line-" + (i + 1),
+          "Doctrine line " + (i + 1)),
+        "doctrine anchor", "scripture",
+        "Anchor verse for: " + line.line,
+        () => { closeAllSeedPopups(false);
+          showView("doctrine", true); }));
+    }
+  });
+  (doc.words || []).forEach(item => {
+    [item.first, item.ot, item.nt].forEach(a => {
+      if (!a) return;
+      const r = connRefOf(a.book, a.ch, a.v);
+      if (r && connSameRef(r, ref)) {
+        edges.push(connEdge(source,
+          connNode("doctrine", "word-" + item.word,
+            "Hinge word: " + item.word),
+          "doctrine word", "editorial",
+          "An anchor verse for the hinge word " +
+            item.word + " in Follow the Doctrine.",
+          () => connOpenDoctrineWord(item.word)));
+      }
+    });
+  });
+  if (firstWord && diveMode !== "kid") {
+    edges.push(connEdge(source,
+      connNode("commentary", ref.join("."),
+        "Commentary on this verse"),
+      "commentary", "historical",
+      "Jamieson-Fausset-Brown (1871) and Matthew " +
+        "Henry (1706–1721) stand in Branch " +
+        "(Expand & Reference) — labeled commentary, " +
+        "never Scripture.",
+      () => openStudy({ type: "entry", id: firstWord.id },
+        ref.slice(), () => showView("read"))));
+  }
+  return connDedupe(edges.concat(
+    connJournalEdges(source, [refText(ref)])), 12);
+}
+/* Connected word profile: verses (first mention
+   + every-verse road), English forms, Strong's,
+   topics, doctrine, trail, your notes. */
+function connectionsForWord(label, strongs, refs, forms) {
+  const nums = parseStrongsNumbers(strongs || "");
+  const source = connNode("word",
+    nums.join(",") || label, label);
+  const edges = [];
+  nums.forEach(num => {
+    edges.push(connEdge(source,
+      connNode("word", "lemma-" + num,
+        "Every verse of " + num),
+      "every verse", "original",
+      "Every verse tagged " + num +
+        " in STEPBible word matching.",
+      () => { closeAllSeedPopups(false);
+        if (!els.panel.classList.contains("hidden"))
+          closePanel(false);
+        openLemma(num, { returnLabel: "Connections",
+          returnAction: () => showView("read") }); }));
+  });
+  (refs || []).slice(0, 1).forEach(r => {
+    edges.push(connEdge(source,
+      connNode("verse", r.join("."),
+        "★ First mention: " + refText(r)),
+      "first mention", "scripture",
+      "First place this word stands in the BSB text.",
+      () => connOpenVerse(r, "Connections")));
+  });
+  (forms || []).slice(0, 3).forEach(form => {
+    const f = String(form || "").trim();
+    if (!f || f.toLowerCase() === String(label).toLowerCase())
+      return;
+    edges.push(connEdge(source,
+      connNode("word", "form-" + f.toLowerCase(),
+        "English form: " + f),
+      "related English word", "original",
+      "An English form this root stands behind — " +
+        "Concordance follows the English form.",
+      () => { closeAllSeedPopups(false);
+        if (!els.panel.classList.contains("hidden"))
+          closePanel(false);
+        openConcordance(f); }));
+  });
+  try {
+    topicLinksFor({ strongs: nums.join(" "),
+      refs: refs || [] }).forEach(link => {
+      edges.push(connTopicEdge(source, link.topic,
+        link.detail));
+    });
+  } catch (err) {}
+  const hinge = hingeWords().find(item =>
+    parseStrongsNumbers(item.root)
+      .some(n => nums.includes(n)));
+  if (hinge) {
+    edges.push(connEdge(source,
+      connNode("doctrine", "word-" + hinge.word,
+        "Hinge word: " + hinge.word),
+      "doctrine", "editorial",
+      "One of the 20 words doctrine hangs on — " +
+        "Radar editorial selection.",
+      () => connOpenDoctrineWord(hinge.word)));
+  }
+  const hit = trailForNumbers(nums);
+  if (hit) {
+    edges.push(connEdge(source,
+      connNode("trail", hit.trail.id,
+        "Trail: " + hit.trail.name),
+      "guided trail", "editorial",
+      "Stop " + (hit.idx + 1) + " of this Guided " +
+        "Trail digs this root.",
+      () => { closeAllSeedPopups(false);
+        if (!els.panel.classList.contains("hidden"))
+          closePanel(false);
+        openGuidedTrailStop(hit.trail.id, hit.idx); }));
+  }
+  return connDedupe(edges.concat(connJournalEdges(
+    source, nums.concat([label]))), 12);
+}
+function connectionsForTopic(topic) {
+  const source = connNode("topic", topic.id, topic.name);
+  const edges = [];
+  const nums = topic.hinge
+    ? [topic.hinge.strongs] : [];
+  if (topic.hinge) {
+    edges.push(connEdge(source,
+      connNode("word", topic.hinge.strongs,
+        topic.hinge.word + " · " + topic.hinge.strongs),
+      "hinge word", "original",
+      topic.hinge.note + ".",
+      () => openDiveByNumber(topic.hinge.strongs,
+        "Search")));
+  }
+  (topic.verses || []).slice(0, 3).forEach(v => {
+    const r = connRefOf(v.book, v.ch, v.v);
+    if (r) edges.push(connEdge(source,
+      connNode("verse", r.join("."), refText(r)),
+      "topic verse", "scripture",
+      v.why || "Carried by this topic, exact BSB.",
+      () => connOpenVerse(r, "Topics — " + topic.name)));
+  });
+  connDoctrine().words.forEach(item => {
+    if (parseStrongsNumbers(item.root)
+        .some(n => nums.includes(n))) {
+      edges.push(connEdge(source,
+        connNode("doctrine", "word-" + item.word,
+          "Hinge word: " + item.word),
+        "doctrine", "editorial",
+        "Shares this topic's hinge root.",
+        () => connOpenDoctrineWord(item.word)));
+    }
+  });
+  const hit = trailForNumbers(nums);
+  if (hit) edges.push(connEdge(source,
+    connNode("trail", hit.trail.id,
+      "Trail: " + hit.trail.name),
+    "guided trail", "editorial",
+    "A Guided Trail stop digs this topic's hinge root.",
+    () => openGuidedTrailStop(hit.trail.id, hit.idx)));
+  /* Related topics share a carried verse — an
+     editorial association, named as such. */
+  const mine = new Set((topic.verses || []).map(v =>
+    v.book + "|" + v.ch + "|" + v.v));
+  connTopics().forEach(other => {
+    if (other.id === topic.id) return;
+    if ((other.verses || []).some(v =>
+        mine.has(v.book + "|" + v.ch + "|" + v.v))) {
+      edges.push(connTopicEdge(source, other,
+        "Shares a carried verse with " + topic.name +
+        " — editorial association."));
+    }
+  });
+  return connDedupe(edges.concat(connJournalEdges(
+    source, [topic.name])), 12);
+}
+function connectionsForDoctrineWord(item) {
+  const source = connNode("doctrine",
+    "word-" + item.word, item.word);
+  const edges = [];
+  parseStrongsNumbers(item.root).forEach(num => {
+    edges.push(connEdge(source,
+      connNode("word", num, "Root " + num),
+      "original root", "original",
+      item.root,
+      () => openDiveByNumber(num, "Search")));
+  });
+  [["first", "★ First mention"], ["ot", "OT anchor"],
+   ["nt", "NT anchor"]].forEach(([key, name]) => {
+    const a = item[key]; if (!a) return;
+    const r = connRefOf(a.book, a.ch, a.v);
+    if (r) edges.push(connEdge(source,
+      connNode("verse", r.join("."),
+        name + ": " + refText(r)),
+      "anchor verse", "scripture",
+      a.note || "Anchor verse, exact BSB.",
+      () => connOpenVerse(r,
+        "Follow the Doctrine — " + item.word)));
+  });
+  try {
+    const hub = hingeHubData(item);
+    hub.topics.forEach(t =>
+      edges.push(connTopicEdge(source, t,
+        "Stands on this hinge root or anchor verse.")));
+    hub.sheets.forEach(s => edges.push(connEdge(source,
+      connNode("foundations", s.id,
+        "Foundations #" + s.n + " — " + s.title),
+      "foundations", "editorial",
+      "Studies this word's anchor chapters.",
+      () => { showView("foundations");
+        openWorksheet(s.id); })));
+  } catch (err) {}
+  /* Related doctrine words share a line's key-word
+     set — editorial, and no counterargument list
+     stands: no labeled source carries one. */
+  try {
+    DOCTRINE_LINE_WORDS.forEach((words, i) => {
+      if (!words.includes(item.word)) return;
+      words.filter(w => w !== item.word)
+        .slice(0, 2).forEach(w => {
+          edges.push(connEdge(source,
+            connNode("doctrine", "word-" + w,
+              "Hinge word: " + w),
+            "related doctrine word", "editorial",
+            "Key word on the same doctrine line (" +
+              (i + 1) + ") — editorial association.",
+            () => connOpenDoctrineWord(w)));
+        });
+    });
+  } catch (err) {}
+  return connDedupe(edges.concat(connJournalEdges(
+    source, [item.word])), 12);
+}
+function connectionsForPlanPortion(days, day) {
+  const p = planPortion(days, day);
+  const source = connNode("plan", days + "-" + day,
+    "Day " + day + " · " + portionLabel(p));
+  const inPortion = (bookName, ch) => {
+    const idx = BOOKMETA.findIndex(b =>
+      b.name === bookName);
+    if (idx < 0) return false;
+    const g = CHAPTER_OFFSETS[idx] + ch;
+    return g >= p.from && g <= p.to;
+  };
+  const edges = [];
+  connTopics().forEach(topic => {
+    if ((topic.verses || []).some(v =>
+        inPortion(v.book, v.ch))) {
+      edges.push(connTopicEdge(source, topic,
+        "A verse this topic carries stands in " +
+        "today's portion."));
+    }
+  });
+  GUIDED_TRAILS.forEach(trail => {
+    const idx = trail.stops.findIndex(st =>
+      inPortion(st.book, st.ch));
+    if (idx >= 0) edges.push(connEdge(source,
+      connNode("trail", trail.id,
+        "Trail: " + trail.name),
+      "guided trail", "editorial",
+      "Stop " + (idx + 1) + " reads inside " +
+        "today's portion.",
+      () => openGuidedTrailStop(trail.id, idx)));
+  });
+  edges.push(connEdge(source,
+    connNode("journal", "prompt",
+      "Write in Journal"),
+    "journal prompt", "personal",
+    "What did you learn? What evidence supported " +
+      "it? What questions remain?",
+    () => { showView("journal");
+      setJournalMode("note"); }));
+  return connDedupe(edges, 12);
+}
+/* Visual relationship graph: center node, edge
+   nodes around it, lines between — every node a
+   real button to its actual content, kind named
+   in words and shape, never color alone. The
+   edge list under it carries type, certainty,
+   and detail for every connection, so nothing
+   depends on reading the picture. No animation,
+   so reduced-motion rests by construction. */
+function renderConnectionMap(center, edges, opts) {
+  opts = opts || {};
+  edges = connDedupe(edges, 12);
+  const wrap = document.createElement("div");
+  wrap.className = "connection-map";
+  const head = document.createElement("p");
+  head.className = "connection-map-head";
+  head.textContent = "Connections — " + center.label;
+  wrap.appendChild(head);
+  if (!edges.length) {
+    const none = document.createElement("p");
+    none.className = "note connection-map-none";
+    none.textContent = "No labeled connections stand " +
+      "here yet — nothing is guessed to fill the map.";
+    wrap.appendChild(none);
+    return wrap;
+  }
+  const legend = document.createElement("p");
+  legend.className = "note connection-legend";
+  const used = [...new Set(edges.map(e => e.certainty))];
+  legend.textContent = used.map(k =>
+    CONN_CERTAINTY[k].glyph + " " +
+    CONN_CERTAINTY[k].label).join(" · ");
+  wrap.appendChild(legend);
+  const graph = document.createElement("div");
+  graph.className = "connection-graph";
+  graph.setAttribute("role", "group");
+  graph.setAttribute("aria-label",
+    "Connection map for " + center.label +
+    ". Every node opens its content; the list " +
+    "below names each connection and its certainty.");
+  const svg = document.createElementNS(
+    "http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("class", "connection-lines");
+  svg.setAttribute("viewBox", "0 0 100 100");
+  svg.setAttribute("preserveAspectRatio", "none");
+  svg.setAttribute("aria-hidden", "true");
+  graph.appendChild(svg);
+  const shown = edges.slice(0, 8);
+  shown.forEach((edge, i) => {
+    const angle = (i / shown.length) * Math.PI * 2 -
+      Math.PI / 2;
+    const x = 50 + Math.cos(angle) * 36;
+    const y = 50 + Math.sin(angle) * 38;
+    const line = document.createElementNS(
+      "http://www.w3.org/2000/svg", "line");
+    line.setAttribute("x1", "50");
+    line.setAttribute("y1", "50");
+    line.setAttribute("x2", String(x));
+    line.setAttribute("y2", String(y));
+    line.setAttribute("class",
+      "connection-line conn-cert-" + edge.certainty);
+    svg.appendChild(line);
+    const node = document.createElement("button");
+    node.type = "button";
+    node.className = "connection-node conn-kind-" +
+      edge.target.kind;
+    node.style.left = x + "%";
+    node.style.top = y + "%";
+    const kind = document.createElement("span");
+    kind.className = "connection-node-kind";
+    kind.textContent = CONN_KINDS[edge.target.kind] ||
+      edge.target.kind;
+    const name = document.createElement("span");
+    name.className = "connection-node-name";
+    name.textContent = edge.target.label;
+    node.append(kind, name);
+    node.setAttribute("aria-label",
+      edge.target.label + " — " + edge.type + ", " +
+      CONN_CERTAINTY[edge.certainty].label +
+      ". Tap to open.");
+    if (edge.action)
+      node.addEventListener("click", edge.action);
+    else node.disabled = true;
+    graph.appendChild(node);
+  });
+  const centerBtn = document.createElement("button");
+  centerBtn.type = "button";
+  centerBtn.className =
+    "connection-node connection-center conn-kind-" +
+    center.kind;
+  centerBtn.style.left = "50%";
+  centerBtn.style.top = "50%";
+  const cKind = document.createElement("span");
+  cKind.className = "connection-node-kind";
+  cKind.textContent = CONN_KINDS[center.kind] ||
+    center.kind;
+  const cName = document.createElement("span");
+  cName.className = "connection-node-name";
+  cName.textContent = center.label;
+  centerBtn.append(cKind, cName);
+  centerBtn.setAttribute("aria-label",
+    "Center: " + center.label);
+  if (opts.centerAction)
+    centerBtn.addEventListener("click",
+      opts.centerAction);
+  else centerBtn.disabled = true;
+  graph.appendChild(centerBtn);
+  wrap.appendChild(graph);
+  if (edges.length > shown.length) {
+    const more = document.createElement("p");
+    more.className = "note connection-map-more";
+    more.textContent = "Map shows " + shown.length +
+      " of " + edges.length +
+      " connections — every one stands in the list.";
+    wrap.appendChild(more);
+  }
+  const list = document.createElement("div");
+  list.className = "connection-list";
+  edges.forEach(edge => {
+    const row = document.createElement(
+      edge.action ? "button" : "div");
+    if (edge.action) row.type = "button";
+    row.className = "connection-edge";
+    const title = document.createElement("span");
+    title.className = "connection-edge-title";
+    title.textContent =
+      CONN_CERTAINTY[edge.certainty].glyph + " " +
+      edge.target.label + " — " + edge.type +
+      " · " + CONN_CERTAINTY[edge.certainty].label;
+    row.appendChild(title);
+    if (edge.detail) {
+      const detail = document.createElement("span");
+      detail.className = "connection-edge-detail";
+      detail.textContent = edge.detail;
+      row.appendChild(detail);
+    }
+    if (edge.action) {
+      row.setAttribute("aria-label",
+        edge.target.label + " — " + edge.type + ", " +
+        CONN_CERTAINTY[edge.certainty].label +
+        ". Tap to open.");
+      row.addEventListener("click", edge.action);
+    }
+    list.appendChild(row);
+  });
+  wrap.appendChild(list);
+  return wrap;
+}
+/* One quiet toggle pill + inline map, the same
+   fold grammar everywhere — zero new chrome. */
+function connToggle(label, build) {
+  const wrap = document.createElement("div");
+  wrap.className = "connection-toggle-wrap";
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "pill connection-toggle";
+  btn.textContent = "\u25d0 " + label;
+  btn.setAttribute("aria-expanded", "false");
+  btn.setAttribute("aria-label",
+    label + " — show the connection map, each " +
+    "connection labeled by certainty");
+  const host = document.createElement("div");
+  host.className = "connection-toggle-host hidden";
+  btn.addEventListener("click", () => {
+    const open = host.classList.toggle("hidden") ===
+      false;
+    btn.setAttribute("aria-expanded", String(open));
+    if (open && !host.childElementCount) {
+      host.appendChild(build());
+    }
+  });
+  wrap.append(btn, host);
+  return wrap;
+}
+/* People & places profile: Easton/Smith entries
+   whole and labeled, verses where the exact name
+   stands (loaded on ask), topics carrying those
+   verses, and the map. Family relations are not
+   invented — the dictionary text itself is the
+   historical reference, dated and named. */
+function openNameProfile(label) {
+  const body = document.createElement("div");
+  body.className = "name-profile";
+  const head = document.createElement("h3");
+  head.className = "name-profile-head";
+  head.textContent = label;
+  const tag = document.createElement("p");
+  tag.className = "note name-profile-tag";
+  tag.textContent = "\u25b2 Person / place profile — " +
+    "historical reference. Dictionary entries are " +
+    "dated scholarship, background, never Scripture. " +
+    "Relations are not guessed; what the entry " +
+    "itself says stands below, labeled.";
+  body.append(head, tag);
+  const dictSlot = document.createElement("div");
+  dictSlot.className = "name-profile-dict";
+  dictSlot.textContent = "Loading dictionary entries\u2026";
+  body.appendChild(dictSlot);
+  const verseSlot = document.createElement("div");
+  verseSlot.className = "name-profile-verses";
+  body.appendChild(verseSlot);
+  const mapSlot = document.createElement("div");
+  body.appendChild(mapSlot);
+  openSeedPopup(null, body,
+    "Person / place — " + label);
+  Promise.all([
+    ensureDictEntry("easton", label, []).catch(() => null),
+    ensureDictEntry("smith", label, []).catch(() => null)
+  ]).then(([easton, smith]) => {
+    dictSlot.innerHTML = "";
+    const exact = dictNormalize(label);
+    [["Easton\u2019s Bible Dictionary (1897)", easton],
+     ["Smith\u2019s Bible Dictionary (1884)", smith]
+    ].forEach(([name, hit]) => {
+      if (!hit || hit.key !== exact) return;
+      const h = document.createElement("h4");
+      h.textContent = name;
+      const p = document.createElement("p");
+      p.className = "dict-entry";
+      p.textContent = hit.text;
+      dictSlot.append(h, p);
+    });
+    if (!dictSlot.childElementCount) {
+      dictSlot.textContent = "No exact Easton or Smith " +
+        "entry stands for \u201c" + label +
+        "\u201d — nothing is guessed.";
+    }
+  }).catch(() => {
+    dictSlot.textContent =
+      "Dictionary entries could not load — check " +
+      "the connection and try again.";
+  });
+  const findBtn = document.createElement("button");
+  findBtn.type = "button";
+  findBtn.className = "btn name-profile-find";
+  findBtn.textContent = "Find verses naming " + label;
+  findBtn.setAttribute("aria-label",
+    "Load the Bible text and find every verse " +
+    "naming " + label);
+  findBtn.addEventListener("click", () => {
+    findBtn.disabled = true;
+    findBtn.textContent = "Loading the whole Bible\u2026";
+    ensureAllBooks().then(() => {
+      const results = searchBible(label);
+      verseSlot.innerHTML = "";
+      const count = document.createElement("p");
+      count.className = "note";
+      count.textContent = results.length +
+        (results.length === 1 ? " verse names " :
+          " verses name ") + label +
+        " in the exact BSB text" +
+        (results.length > 12
+          ? " — first 12 stand here." : ".");
+      verseSlot.appendChild(count);
+      const row = document.createElement("div");
+      row.className = "ref-list pill-wrap";
+      results.slice(0, 12).forEach(r => {
+        row.appendChild(chipButton(refText(r.ref),
+          "Read " + refText(r.ref),
+          () => { closeAllSeedPopups(false);
+            connOpenVerse(r.ref,
+              "Person / place — " + label); },
+          "chip name-profile-verse"));
+      });
+      verseSlot.appendChild(row);
+      const center = connNode("person",
+        dictNormalize(label), label);
+      const edges = results.slice(0, 6).map(r =>
+        connEdge(center,
+          connNode("verse", r.ref.join("."),
+            refText(r.ref)),
+          "named in verse", "scripture",
+          "The exact name stands in this verse.",
+          () => { closeAllSeedPopups(false);
+            connOpenVerse(r.ref,
+              "Person / place — " + label); }));
+      const refs = new Set(results.map(r =>
+        r.ref.join(".")));
+      connTopics().forEach(topic => {
+        if ((topic.verses || []).some(v => {
+          const r = connRefOf(v.book, v.ch, v.v);
+          return r && refs.has(r.join("."));
+        })) {
+          edges.push(connTopicEdge(center, topic,
+            "Carries a verse naming " + label + "."));
+        }
+      });
+      mapSlot.innerHTML = "";
+      mapSlot.appendChild(
+        renderConnectionMap(center, edges));
+      findBtn.remove();
+    }).catch(() => {
+      findBtn.disabled = false;
+      findBtn.textContent =
+        "Could not load — tap to try again";
+    });
+  });
+  verseSlot.appendChild(findBtn);
 }
 
 /* Why this meaning v180 (Joshua, Dec 25 2026,
@@ -36582,6 +37528,8 @@ function runSearch() {
         });
         els.searchResults.appendChild(div);
       };
+      const strip0 = localMatchStrip(query);
+      if (strip0) els.searchResults.appendChild(strip0);
       if (isPhrase) {
         const longest = query.trim().toLowerCase().split(/\s+/)
           .sort((a, b) => b.length - a.length)[0];
@@ -37203,6 +38151,14 @@ function renderLemma(num, entry, hint) {
       }), "ref-summary-pill"));
   }
   body.appendChild(meaningBlock);
+  /* Connected word profile v518: the lemma view
+     is the word's home — its map stands here. */
+  body.appendChild(renderConnectionMap(
+    connNode("word", num, num +
+      (hint.label ? " — " + hint.label : "")),
+    connectionsForWord(hint.label || num, num,
+      verses.length ? [verses[0].ref] : [],
+      spread.slice(0, 4).map(([g]) => g))));
   /* Gloss spread as a horizontal pill row (v33):
      counts on each pill, row scrolls sideways.
      Guided keeps label pills — nothing to tap,
@@ -38375,6 +39331,46 @@ function renderJournal() {
       body.appendChild(tagRow);
     }
     const del = document.createElement("button");
+    /* Journal intelligence v518: a note's own
+       connections — topics and hinge words it
+       names exactly — searchable chips, personal
+       certainty. Locked journal renders no entries,
+       so nothing leaks. */
+    try {
+      const jHay = ((entry.text || "") + " " +
+        (entry.checkin || "")).toLowerCase();
+      const jChips = [];
+      connTopics().forEach(t => {
+        if (new RegExp("\\b" + t.name.toLowerCase() +
+            "\\b").test(jHay)) {
+          jChips.push(["\u25d0 Topic: " + t.name,
+            () => connOpenTopic(t)]);
+        }
+      });
+      connDoctrine().words.forEach(item => {
+        if (new RegExp("\\b" +
+            item.word.toLowerCase() + "\\b")
+            .test(jHay)) {
+          jChips.push(["\u25c6 Doctrine: " + item.word,
+            () => connOpenDoctrineWord(item.word)]);
+        }
+      });
+      if (jChips.length) {
+        const jRow = document.createElement("div");
+        jRow.className =
+          "ref-list pill-wrap journal-connections";
+        const jLab = document.createElement("span");
+        jLab.className = "note";
+        jLab.textContent = "Connected:";
+        jRow.appendChild(jLab);
+        jChips.slice(0, 6).forEach(([text, fn]) => {
+          jRow.appendChild(chipButton(text,
+            "Open " + text + " — your note names it",
+            fn, "chip journal-connection-chip"));
+        });
+        body.appendChild(jRow);
+      }
+    } catch (err) {}
     del.type = "button"; del.className = "btn secondary-action journal-delete-btn"; del.textContent = "Delete entry";
     let delArmed = false;
     del.addEventListener("click", () => {
@@ -38980,6 +39976,15 @@ function renderPortionBar() {
     ", " + portionLabel(p) + ")");
   btn.addEventListener("click", portionBarTap);
   bar.appendChild(btn);
+  bar.appendChild(connToggle(
+    "Connections — today's portion",
+    () => renderConnectionMap(
+      connNode("plan",
+        planContext.days + "-" + planContext.day,
+        "Day " + planContext.day + " \u00b7 " +
+          portionLabel(p)),
+      connectionsForPlanPortion(planContext.days,
+        planContext.day))));
   if (typeof paintChapterNote === "function") paintChapterNote();
 }
 function portionBarTap() {
@@ -39414,6 +40419,31 @@ function renderDoctrineLines() {
       "Save this doctrine line to today's check-in in your Journal",
       () => "@" + doctrineRefLabel(item.anchors[0]) + " — " + item.line +
         ": " + plainShort(item.explain)));
+    div.appendChild(connToggle(
+      "Connections — line " + (i + 1),
+      () => renderConnectionMap(
+        connNode("doctrine", "line-" + (i + 1),
+          "Line " + (i + 1) + ": " + item.line),
+        connDedupe(item.anchors.map(a => {
+          const r = connRefOf(a.book, a.ch, a.v);
+          return r ? connEdge(
+            connNode("doctrine", "line-" + (i + 1),
+              item.line),
+            connNode("verse", r.join("."), refText(r)),
+            "anchor verse", "scripture",
+            "Anchor verse for this line, exact BSB.",
+            () => connOpenVerse(r,
+              "Follow the Doctrine")) : null;
+        }).concat((DOCTRINE_LINE_WORDS[i] || [])
+          .map(w => connEdge(
+            connNode("doctrine", "line-" + (i + 1),
+              item.line),
+            connNode("doctrine", "word-" + w,
+              "Hinge word: " + w),
+            "key hinge word", "editorial",
+            "Key word for this line — editorial " +
+              "association.",
+            () => connOpenDoctrineWord(w))))))));
     els.doctrineLines.appendChild(div);
   });
 }
@@ -39634,6 +40664,12 @@ function openDoctrineWord(word, scroll, keepGridFolded) {
     nextBtn.addEventListener("click", () => showView("study"));
   }
   nextRow.appendChild(nextBtn);
+  detail.appendChild(connToggle(
+    "Connections — " + item.word,
+    () => renderConnectionMap(
+      connNode("doctrine", "word-" + item.word,
+        item.word),
+      connectionsForDoctrineWord(item))));
   detail.appendChild(nextRow);
   if (scroll) detail.scrollIntoView({ block: "start", behavior: "auto" });
 }
@@ -39862,6 +40898,11 @@ function renderTopics() {
     topic.verses.forEach(ref =>
       body.appendChild(topicVerseCard(topic, ref)));
     body.appendChild(together.prompts);
+    body.appendChild(connToggle(
+      "Connections — " + topic.name,
+      () => renderConnectionMap(
+        connNode("topic", topic.id, topic.name),
+        connectionsForTopic(topic))));
     /* Zero dead ends v63: sequential Next at the topic's
        foot; the twelfth ends honestly, back to Study. */
     const nextRow = document.createElement("div");
@@ -42746,7 +43787,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v517";
+const OFFLINE_CACHE = "radar-reference-completion-v518";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
@@ -45074,7 +46115,8 @@ document.addEventListener("keydown", e => {
        3 dismiss Return pill. */
     if (versePillEl) {
       const drawer = versePillEl.querySelector(
-        ".compare-tiers, .word-by-word");
+        ".compare-tiers, .word-by-word, " +
+        ".verse-connections");
       if (drawer) { drawer.remove(); return; }
       closeVersePill(); return;
     }

@@ -11437,6 +11437,39 @@ via OpenBible.info are CC BY 4.0. Full list in
     inline bar under the verse — Listen from
     here, Compare tiers, Copy, + Note (Kid
     rests Compare tiers). Cache v517.
+225zzzzzf. Shared connection system v518
+    (Dec 28, 2026, 3:39 PM): one shared
+    relationship structure — every connection
+    an edge with source, target, type, and a
+    certainty label (direct Scripture
+    reference, original-language match,
+    historical reference, editorial
+    association, your note) — derived in
+    memory from data already on the device,
+    no new downloads, schema change, or
+    bundle growth. Universal search: one
+    results list for Scripture, words,
+    Strong's numbers, people and places
+    (exact Easton/Smith headwords), topics,
+    doctrines, trails, foundations, ebooks,
+    saved words, and personal notes (locked
+    journal contributes nothing); commentary
+    search covers only shards already loaded,
+    and the chip says so. Connected word
+    profiles in the lemma view and Branch
+    map; verse relationship network in the
+    verse bar; people/place profiles with
+    whole labeled dictionary entries and
+    verses naming them; visual relationship
+    graph whose nodes are real buttons to
+    actual content, kind named in words and
+    shape, with a labeled edge list under it.
+    Topic, doctrine, commentary, plan, and
+    journal connections stand where the data
+    supports them. Not built, honestly: no
+    invented family relations, no
+    counterargument list (no labeled source
+    carries one). Cache v518.
 
 ## Quality standard — five questions
 

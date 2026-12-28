@@ -7943,3 +7943,36 @@ html[data-reader-mode="on"] .studied-mark{display:none !important}
 @media (prefers-reduced-motion: reduce){
   .word.sheet-word{transition:none}
 }
+
+/* Shared connection system v518: graph nodes are
+   real buttons, kind named in words and shape,
+   never color alone; no animation, so reduced
+   motion rests by construction. */
+.connection-map{margin:.6rem 0}
+.connection-map-head{font-weight:700;margin:.2rem 0}
+.connection-legend{margin:.15rem 0 .4rem}
+.connection-graph{position:relative;height:320px;max-width:560px;margin:0 auto}
+.connection-lines{position:absolute;inset:0;width:100%;height:100%}
+.connection-line{stroke:var(--border);stroke-width:.7}
+.connection-line.conn-cert-scripture{stroke:var(--accent);stroke-width:1}
+.connection-line.conn-cert-editorial{stroke-dasharray:2 2}
+.connection-line.conn-cert-personal{stroke-dasharray:.5 1.5}
+.connection-node{position:absolute;transform:translate(-50%,-50%);max-width:32%;min-height:48px;padding:.35rem .5rem;border:2px solid var(--border);border-radius:14px;background:var(--surface);color:var(--text);font:inherit;font-size:.82rem;line-height:1.25;text-align:center;cursor:pointer}
+.connection-node:disabled{cursor:default;opacity:1}
+.connection-center{border-color:var(--accent);font-weight:700;max-width:36%}
+.connection-node-kind{display:block;font-size:.72rem;font-weight:600;opacity:.85}
+.connection-node-name{display:block;overflow-wrap:anywhere}
+.connection-list{display:grid;gap:.4rem;margin-top:.6rem}
+.connection-edge{display:block;width:100%;text-align:left;padding:.55rem .7rem;border:1.5px solid var(--border);border-radius:12px;background:var(--surface);color:var(--text);font:inherit;line-height:1.35}
+button.connection-edge{cursor:pointer;min-height:48px}
+.connection-edge-title{display:block;font-weight:600}
+.connection-edge-detail{display:block;font-size:.88rem;opacity:.9;margin-top:.15rem}
+.connection-toggle{min-height:48px;margin:.4rem 0}
+.verse-connections{flex-basis:100%}
+.commentary-connections,.journal-connections{align-items:center;gap:.4rem;margin:.35rem 0}
+.name-profile-dict .dict-entry{line-height:1.5}
+@media (max-width:420px){
+  .connection-graph{height:360px}
+  .connection-node{max-width:36%;font-size:.76rem;padding:.3rem .35rem}
+}
+@media print{.connection-graph{display:none}}
