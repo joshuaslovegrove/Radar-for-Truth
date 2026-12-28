@@ -7723,3 +7723,8 @@ html[data-easy="on"] .ges-caution-pill .learn-more-pill{min-height:64px}
 /* Meta ranked v467: supplied-word diff mark lighter. */
 
 /* Meta second-order v469: prose reading rests word buttons; test-backup road quiet. */
+
+/* Bold text v475: Off returns regular weight;
+   On keeps the semibold base. Headings stay
+   heavier either way, so hierarchy holds. */
+html[data-bold-text="off"] body{font-weight:400}

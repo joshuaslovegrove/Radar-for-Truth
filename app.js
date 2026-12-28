@@ -3951,7 +3951,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 474;
+const RADAR_BUILD = 475;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -9861,6 +9861,13 @@ let fontScale = store.get("fontScale", 0.85);
 if (typeof fontScale !== "number" || !isFinite(fontScale)) fontScale = 0.85;
 fontScale = Math.min(1.6, Math.max(0.6, fontScale));
 let theme = store.get("theme", "dark") === "light" ? "light" : "dark";
+/* Bold text v475 (Joshua, Dec 27 2026, 11:59 PM):
+   bolder letters as a reader's own choice. On
+   (the default, keeping v474's semibold base)
+   reads heavier for older eyes; Off returns
+   regular weight. Remembered under radar.boldText,
+   carried in backup like theme. */
+let boldText = store.get("boldText", true) !== false;
 let studyMarks = store.get("studyMarks", false) === true;
 /* Reader's view v430 (Joshua Dec 27 2026 11:58 AM):
    the Berean Reader's Bible idea — exact BSB words
@@ -10105,7 +10112,7 @@ const els = {};
  "panelDepthPill",
  "panelDrag",
  "portionBar","journalRef","journalText",
- "journalList","journalStatus","themeToggle","fontSizeValue","settingsAdvancedBtn","settingsAdvancedBody","studyMarksToggle","readersViewToggle","readerModeToggle","proseModeToggle","marksLegend","aaBtn","aaPopover","aaClose",
+ "journalList","journalStatus","themeToggle","boldTextToggle","fontSizeValue","settingsAdvancedBtn","settingsAdvancedBody","studyMarksToggle","readersViewToggle","readerModeToggle","proseModeToggle","marksLegend","aaBtn","aaPopover","aaClose",
  "readingScroll","readingPages","overviewFold","pageBar","chapterNav",
  "prevChapter","nextChapter","readingTierBtn","readingTierPanel",
  "prevPage","nextPage","pageStatus","howtoBtn","helpBtn",
@@ -10537,6 +10544,19 @@ function applyTheme() {
     if (word) word.textContent = dark ? "Dark" : "Light";
   }
   store.set("theme", theme);
+}
+function applyBoldText() {
+  document.documentElement.dataset.boldText =
+    boldText ? "on" : "off";
+  if (els.boldTextToggle) {
+    paintSwitch(els.boldTextToggle, boldText);
+  }
+  store.set("boldText", boldText);
+}
+if (els.boldTextToggle) {
+  els.boldTextToggle.addEventListener("click", () => {
+    boldText = !boldText; applyBoldText();
+  });
 }
 function applyFont() {
   /* Easy reading v96: the cap lifts to 2.0 while On so
@@ -40599,7 +40619,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v474";
+const OFFLINE_CACHE = "radar-reference-completion-v475";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
@@ -42899,6 +42919,7 @@ if (!store.get("minimalScreensV39", false)) {
 setupLearnMorePopups();
 applyBulletSystem();
 applyTheme();
+applyBoldText();
 paintJournalPrompt();
 applyEasyReading();
 applyQuestionMarks();

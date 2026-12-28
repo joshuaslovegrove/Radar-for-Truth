@@ -120,6 +120,14 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         <span class="settings-switch-label" id="aaThemeLabel">Theme</span>
         <button id="themeToggle" class="settings-switch" type="button" role="switch" aria-checked="true" aria-labelledby="aaThemeLabel"><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span><span class="switch-word">Dark</span></button>
       </div>
+      <!-- Bold text v475 (Joshua, Dec 27 2026, 11:59 PM):
+           bolder letters as a reader's own choice. On is
+           the semibold base from v474; Off returns regular
+           weight. Remembered, carried in backup. -->
+      <div class="settings-switch-row settings-core-row">
+        <span class="settings-switch-label" id="boldTextToggleLabel">Bold text</span>
+        <button id="boldTextToggle" class="settings-switch" type="button" role="switch" aria-checked="true" aria-labelledby="boldTextToggleLabel"><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span><span class="switch-word">On</span></button>
+      </div>
       <div class="settings-core-row settings-choice-row">
         <span class="settings-switch-label" id="aaReadingModeLabel">Reading</span>
         <div class="aa-row segmented-pair settings-choice-control" role="group" aria-labelledby="aaReadingModeLabel">
@@ -193,7 +201,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         <button id="settingsListenSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Listen</strong><span id="settingsListenStatus">Normal speed</span></button>
         <button id="settingsBackupSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Backup</strong><span id="settingsBackupStatus">Never backed up</span></button>
         <button id="settingsOfflineSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Offline</strong><span id="settingsOfflineStatus">Offline: checking…</span></button>
-        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v474 · licenses</span></button>
+        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v475 · licenses</span></button>
         <button id="howtoBtn" class="settings-seed-pill settings-guide-seed" type="button"
           data-guide-context="settings" aria-haspopup="dialog"
           aria-expanded="false" aria-controls="seedPopup"
@@ -391,8 +399,8 @@ What happened, or what I wish for:</textarea>
       </div>
       <div id="settingsSourcesBody" class="settings-popup-body hidden">
         <p class="study-popup-intro">Where every word and source comes from.</p>
-        <p class="aa-version">Radar for Truth — v474</p>
-        <p class="note">You are running v474. <a href="https://github.com/joshuaslovegrove/Radar-for-Truth/releases/latest" target="_blank" rel="noopener">Check for a newer Android app</a> — only when you tap; Radar never checks on its own and sends nothing.</p>
+        <p class="aa-version">Radar for Truth — v475</p>
+        <p class="note">You are running v475. <a href="https://github.com/joshuaslovegrove/Radar-for-Truth/releases/latest" target="_blank" rel="noopener">Check for a newer Android app</a> — only when you tap; Radar never checks on its own and sends nothing.</p>
         <div class="study-popup-choices">
           <button id="bsbCountsChoice" class="study-popup-choice"
             type="button" aria-haspopup="dialog"

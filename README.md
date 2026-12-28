@@ -10579,6 +10579,13 @@ via OpenBible.info are CC BY 4.0. Full list in
     Base text semibold (600) both themes,
     headings 800, quiet supporting text
     lifted from normal to 600. Cache v474.
+225ie. Bold text toggle v475 (Joshua
+    Dec 27 2026, 11:59 PM). Settings switch
+    beside Theme: On (default) keeps the
+    semibold base for older eyes; Off returns
+    regular weight. Remembered under
+    radar.boldText, carried in backup.
+    Cache v475.
 
 ## Design hierarchy (for builders)
 
