@@ -1,3 +1,28 @@
+/* Repetition/share/contrast/roots v526
+   (Joshua Dec 28 2026 4:36-4:40 PM):
+   PIN-vs-encryption and no-streaks said
+   once complete in Guide -> Backup;
+   UI keeps one reassuring line. Chapter
+   share stubs (c/*.html, top chapters
+   only, exact BSB og:description,
+   meta-refresh to the deep link) so
+   messaging previews show real verse;
+   share links use a stub only for
+   verse 1 of a stubbed chapter, never
+   a preview that names another verse.
+   Study marks raised to WCAG non-text
+   3:1+ in dark/light/Easy (dotted was
+   1.75-2.26:1); quiet labels measured
+   AA text. Thumb zone stood (bottom
+   tabs + panel foot, safe-area pads,
+   chapter-end Prev/Next); drawer way
+   back stood (Back, Close, breadcrumb,
+   Esc peels one layer). First-open
+   micro-tour stood (kingdom pulse +
+   whisper + first-chapter coach);
+   Expand quiet offer now also after
+   7 Guided dives, once, no guilt.
+   Cache v526. */
 /* One-sentence warnings v525 (Joshua
    Dec 28 2026 4:35 PM): Settings, Backup,
    and Offline visible warnings stand as one
@@ -1078,7 +1103,7 @@
 /* Tier-label naming v336 (Joshua Dec 26, 2026 4:00 PM, Meta ledger naming risk): every user-visible Download All mention now carries its tier — Core Bible & Guided (about 11 MB) or Full Reference Library — Download All (about 106 MB) — button resets, status lines, Guide, meta descriptions, README current sections. Historical changelog entries keep shipped wording. BSB untouched. Cache v336. */
 /* Vivid + useful v334 (Joshua Dec 26, 2026 3:44 PM Gemini audit spec): Concrete picture card in Root for Kid/Guided concrete objects, trades, customs — hand table by Strong's number, verified physical meanings only, labeled Radar background note not Scripture, debated roots never pictured; Who & Where instant name/place card at the top of the Word Panel from exact Easton/Smith headwords (ISBE where its shard already stands loaded), source/year labeled, full-entry pill, untraced names included, no entry = no card; Right now life-moment chips atop Topics (Anxious, Grieving, Need Wisdom, Forgiving, Tempted, Grateful, Tired) opening a focused Radar selection exact-BSB card, 2-3 anchor verses, one traced word to dig, Write in Journal; Show surrounding paragraph toggle on Search results, Topics and Doctrine verse cards, and verse peeks (before/after exact BSB, chapter edges named). BSB untouched. Cache v334. */
 /* Doc sync + storage resilience v333 (Joshua Dec 26, 2026 2:52 PM Gemini audit spec): Guide copy synced to current depth pill, one-row footer, Core ~11 MB / Full ~92 MB tiers; every localStorage write through safeLocalSet catching quota/private-mode refusal, calm notice with direct Export (.json) carrying the unsaved words; offline cache check one keys() pass resolving promptly to exact tier. No new UI clutter. BSB untouched. Cache v333. */
-/* Engagement v332 (Joshua Dec 26, 2026 2:42 PM Gemini audit spec): gentle Tap-to-Peek verse recall (Hide some/most/all, tap a blank to reveal the exact BSB word, zero scores/timers/streaks) from the verse pill and the Word Panel pinned verse; 3-Minute Quiet Read atop Study (next plan portion opening or a curated Gospel/Psalms passage, Radar selection exact BSB, dig one traced word, reflect into Journal, no streak/guilt); Save image card in the Word Panel share menu (client-side canvas PNG, exact BSB verse + reference, traced lemma/transliteration where traced, Radar for Truth Exact BSB footer, theme-aware, native share or download); Read with someone toggle in Topics and Guided Trails (larger exact BSB text, two labeled Radar discussion prompts). BSB untouched. Cache v332. */
+/* Engagement v332 (Joshua Dec 26, 2026 2:42 PM Gemini audit spec): gentle Tap-to-Peek verse recall (Hide some/most/all, tap a blank to reveal the exact BSB word, zero scores/timers/streaks) from the verse pill and the Word Panel pinned verse; 3-Minute Quiet Read atop Study (next plan portion opening or a curated Gospel/Psalm passage, Radar selection exact BSB, dig one traced word, reflect into Journal, no streak/guilt); Save image card in the Word Panel share menu (client-side canvas PNG, exact BSB verse + reference, traced lemma/transliteration where traced, Radar for Truth Exact BSB footer, theme-aware, native share or download); Read with someone toggle in Topics and Guided Trails (larger exact BSB text, two labeled Radar discussion prompts). BSB untouched. Cache v332. */
 /* Resilience v331 (Joshua Dec 26, 2026 2:31 PM spec): shared-link verse arrival — range links (verse=1-4) highlight every verse, one dismissible Shared passage chip, Esc dismisses, no onboarding wall; backup import Merge (keep both) beside Replace all, journal/seeds/plans combined without deleting local work, invalid files refused untouched; scripts/audit.js one-command pre-release integrity audit. BSB untouched. Cache v331. */
 /* Final polish v330 (Joshua Dec 26, 2026 2:28 PM spec): multi-verse range selection Copy/Listen/Note exact BSB; personal note margin dots + journal auto-tag chips; two-tier offline Core (~11 MB) / Full Reference (~92 MB) with cache-integrity status; print-grade 65ch measure and poetry hanging indents. Cache v330. */
 /* Listen upgrades v329 (Joshua Dec 26, 2026 2:22 PM spec): verse-by-verse queue stands, now with BSB section headings spoken gently as context, spoken-only pronunciation map and poetic pauses (visible BSB never altered); exact verse stepping replaces -10s, repeat-verse loop; Media Session lock-screen verse controls + Screen Wake Lock while playing; Follow voice yields to manual scroll; Reading Plans Listen to portion plays the whole portion; gentle sleep timer Off/15m/30m in Settings Listen. Cache v329. */
@@ -4613,7 +4638,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 525;
+const RADAR_BUILD = 526;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -10265,7 +10290,8 @@ function classroomRefreshLockedSeeds() {
 function classroomHeavyOfferPending() {
   return classroomActive() &&
     !classroom.openEverything &&
-    classroom.unlocks.heavy &&
+    (classroom.unlocks.heavy ||
+      (classroom.dives || 0) >= 7) &&
     !classroom.heavyOffered &&
     diveMode === "light" && !walk;
 }
@@ -10276,7 +10302,10 @@ function buildClassroomHeavyOffer() {
   const text = document.createElement("p");
   text.className = "classroom-banner-text";
   text.textContent = "Expand is open — you " +
-    "explored Related verses and Save & note. " +
+    (classroom.exploredBranch &&
+      classroom.exploredFruit
+      ? "explored Related verses and Save & note. "
+      : "have tapped a few roots now. ") +
     "Expand is simple study in layman terms: " +
     "context, everyday life, dictionaries, and " +
     "every Compare tier on tap. Try it when you " +
@@ -10314,8 +10343,9 @@ function buildClassroomHeavyOffer() {
 function classroomMaybeHeavyOffer() {
   if (!classroomActive() || classroom.openEverything ||
       classroom.unlocks.heavy ||
-      !classroom.exploredBranch ||
-      !classroom.exploredFruit) return;
+      !((classroom.exploredBranch &&
+          classroom.exploredFruit) ||
+        (classroom.dives || 0) >= 7)) return;
   classroom.unlocks.heavy = true;
   saveClassroom();
   if (classroomHeavyOfferPending() && els.panelBody &&
@@ -21762,7 +21792,7 @@ function openVersePill(v, numEl) {
     });
   });
   mkCopy("Copy Link", "Copy link to " + ref, btn => {
-    copyTextToClipboard(deepLinkUrl(b, c, v, "")).then(ok => {
+    copyTextToClipboard(shareUrl(b, c, v, "")).then(ok => {
       btn.textContent = ok ? "Link copied ✓" : "Copy failed \u2014 tap to try again";
       setTimeout(() => {
         if (btn.isConnected) btn.textContent = "Copy Link";
@@ -21777,7 +21807,7 @@ function openVersePill(v, numEl) {
     }
     shareTextSnippet(
       '"' + text + '" — ' + ref + " (BSB)\n" +
-      deepLinkUrl(b, c, v, ""), btn);
+      shareUrl(b, c, v, ""), btn);
   });
   /* Inline, right below the block holding the verse —
      no permanent icons, nothing floats over text. */
@@ -22322,7 +22352,7 @@ function buildReadTogether() {
 
 /* 3-Minute Quiet Read v332: next unread plan
    portion opening where a plan truly stands,
-   else a curated Gospel/Psalms passage rotating
+   else a curated Gospel/Psalm passage rotating
    by date. Radar selection, exact BSB, no streak,
    no expiration, no guilt if skipped. */
 const QUIET_CURATED = [
@@ -22351,7 +22381,7 @@ function quietPassage() {
       QUIET_CURATED.length) % QUIET_CURATED.length];
   const b = BOOKMETA.findIndex(m => m.name === pick[0]);
   return { b, c: pick[1], v1: pick[2], v2: pick[3],
-    source: "a Gospel/Psalms passage picked for today" };
+    source: "a Gospel/Psalm passage picked for today" };
 }
 function quietReadReturn(trigger, slotScroll, windowY) {
   return () => {
@@ -28170,7 +28200,7 @@ function renderPanel() {
     "Share this word insight");
   shareBtn.addEventListener("click", () =>
     shareTextSnippet(wordShareText(node) + "\n" +
-      deepLinkUrl(studyOrigin[0], studyOrigin[1],
+      shareUrl(studyOrigin[0], studyOrigin[1],
         studyOrigin[2], currentDiveStrongs()),
       shareBtn));
   if (els.panelFoot) footMenuBody.appendChild(shareBtn);
@@ -28198,7 +28228,7 @@ function renderPanel() {
     (currentDiveStrongs()
       ? " and " + currentDiveStrongs() : ""));
   copyLinkBtn.addEventListener("click", () => {
-    copyTextToClipboard(deepLinkUrl(studyOrigin[0],
+    copyTextToClipboard(shareUrl(studyOrigin[0],
       studyOrigin[1], studyOrigin[2],
       currentDiveStrongs())).then(ok => {
       copyLinkBtn.textContent = ok
@@ -37611,9 +37641,9 @@ function runSearch() {
     const note = document.createElement("p");
     note.className = "note";
     note.textContent = psalmNumbering
-      ? "Radar reads the Psalms in the numbering " +
+      ? "Radar reads the Psalm in the numbering " +
         "of the Berean Standard Bible (the Hebrew/" +
-        "English numbering, Psalms 1\u2013150). The " +
+        "English numbering, Psalm 1\u2013150). The " +
         "Septuagint and Vulgate number many psalms " +
         "one lower after Psalm 9, so a psalm cited " +
         "from those traditions may stand one number " +
@@ -44313,7 +44343,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v525";
+const OFFLINE_CACHE = "radar-reference-completion-v526";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
@@ -45184,6 +45214,44 @@ function deepLinkBase() {
   }
   return "https://joshuaslovegrove.github.io/" +
     "Radar-for-Truth/";
+}
+/* Chapter share stubs v526: top chapters
+   only (scripts/build-share-stubs.mjs
+   generates c/<slug>-<chapter>.html from
+   the bundled BSB, never retyped). A stub
+   preview names verse 1, so share links
+   use it only when verse 1 is shared and
+   no Strong's rides along. */
+const SHARE_STUB_CHAPTERS = new Set((
+  "Genesis 1|Genesis 2|Genesis 3|Exodus 20|" +
+  "Joshua 1|Ruth 1|1 Samuel 17|Job 38|" +
+  "Psalm 1|Psalm 19|Psalm 23|Psalm 27|" +
+  "Psalm 46|Psalm 51|Psalm 91|Psalm 103|" +
+  "Psalm 119|Psalm 121|Psalm 139|" +
+  "Proverbs 3|Proverbs 16|Ecclesiastes 3|" +
+  "Isaiah 40|Isaiah 53|Jeremiah 29|" +
+  "Daniel 3|Micah 6|Habakkuk 3|Malachi 3|" +
+  "Matthew 5|Matthew 6|Matthew 7|Matthew 11|" +
+  "Matthew 28|Mark 10|Luke 2|Luke 15|" +
+  "John 1|John 3|John 10|John 14|John 15|" +
+  "John 17|Acts 1|Acts 2|Romans 5|Romans 8|" +
+  "Romans 12|1 Corinthians 13|1 Corinthians 15|" +
+  "Galatians 5|Ephesians 2|Ephesians 6|" +
+  "Philippians 4|Colossians 3|Hebrews 11|" +
+  "James 1|1 Peter 5|1 John 4|Revelation 21|" +
+  "Revelation 22").split("|"));
+function shareUrl(b, c, v, strongs) {
+  const name = BOOKMETA[b].name;
+  if (!strongs && (v || 1) === 1 &&
+      SHARE_STUB_CHAPTERS.has(name + " " + c) &&
+      !sessionDiveMode && !trailReturn) {
+    const slug = name.toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, "");
+    return deepLinkBase() + "c/" + slug +
+      "-" + c + ".html";
+  }
+  return deepLinkUrl(b, c, v, strongs);
 }
 function deepLinkUrl(b, c, v, strongs) {
   const q = new URLSearchParams();

@@ -11550,6 +11550,38 @@ via OpenBible.info are CC BY 4.0. Full list in
     re-ask honest, manual fallback. Image
     card takeaway labeled yours.
     Cache v524.
+225zzzzn. Repetition/share/contrast/roots v526
+    (Dec 28 2026, 4:36-4:40 PM): PIN vs
+    encryption and no-streaks/no-guilt said
+    once complete in Guide -> Backup (PIN
+    screen lock, passphrase protects words,
+    backup password locks file only, no reset
+    road, time away costs nothing); Settings,
+    Journal, Auditor, Quick reference keep one
+    reassuring line. Static title/og already
+    named the value; 61 chapter share stubs
+    (c/*.html, scripts/build-share-stubs.mjs)
+    carry exact BSB verse 1 in og:description
+    and meta-refresh to the deep link, so
+    messaging previews show real verse. Share
+    links use a stub only for verse 1 of a
+    stubbed chapter with no Strong's/mode/
+    Trail riding along, never a preview naming
+    another verse; no 31,102 files. Study marks
+    raised: dotted untraced 28% (1.75-2.26:1)
+    to 55% (>=3.4:1), solid traced 50% to 62%,
+    WCAG non-text 3:1+ dark/light/Easy; quiet
+    labels measured AA text (tertiary 5.8:1+
+    light, 7.7:1+ dark, Easy higher). Thumb
+    zone stood: bottom tabs and panel foot
+    with safe-area pads, chapter-end Prev/Next,
+    Save in pinned foot. Drawer way back stood:
+    Back, Close, breadcrumb, Esc peels one
+    layer. First-open micro-tour stood: kingdom
+    pulse, whisper, first-chapter coach.
+    Expand quiet offer now also after 7 Guided
+    dives, once, Stay in Guided equal road.
+    Cache v526.
 225zzzzm. One-sentence warnings v525
     (Dec 28 2026, 4:35 PM): Settings,
     Backup, and Offline visible warnings

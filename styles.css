@@ -424,7 +424,7 @@ html[data-dive-mode="kid"] .word::after{
 .word.deep-word, .chip.deep-word, .deep-example{
   text-decoration-line:underline; text-decoration-style:solid;
   text-decoration-thickness:2px; text-underline-offset:4px;
-  text-decoration-color:color-mix(in srgb, currentColor 50%, transparent);
+  text-decoration-color:color-mix(in srgb, currentColor 62%, transparent); /* v526: >=3:1 non-text all themes */
 }
 /* Study marks v27 (Joshua, Dec 24 2026, 2:38 AM): toggle
    beside A− A+. Off = underlines disappear for calm,
@@ -447,11 +447,11 @@ html[data-dive-mode="kid"] .word::after{
 .word.plain-word, .plain-example{
   text-decoration-line:underline; text-decoration-style:dotted;
   text-decoration-thickness:1px; text-underline-offset:4px;
-  text-decoration-color:color-mix(in srgb, currentColor 28%, transparent);
+  text-decoration-color:color-mix(in srgb, currentColor 55%, transparent); /* v526: was 28% (1.75-2.26:1), now >=3.4:1 */
 }
 .word.plain-word:hover{
   text-decoration-style:dotted; text-decoration-thickness:2px;
-  text-decoration-color:color-mix(in srgb, currentColor 55%, transparent);
+  text-decoration-color:color-mix(in srgb, currentColor 75%, transparent);
 }
 html[data-study-marks="off"] .word.deep-word,
 html[data-study-marks="off"] .word.plain-word,
