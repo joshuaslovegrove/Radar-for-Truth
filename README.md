@@ -10426,6 +10426,30 @@ via OpenBible.info are CC BY 4.0. Full list in
     text, and app-or-browser beside version
     and verse, all visible to the sender.
     Cache v467.
+225hx. Meta second-order friction v468 (Joshua
+    Dec 27 2026, 9:19 PM). Restore rehearsal:
+    Test a backup opens the file (decrypting
+    with the backup password, named distinct
+    from journal PIN/passphrase) and reports
+    counts and journal date range without
+    touching the live journal. Export messages
+    name the exact filename. PIN wrong tries
+    wait longer each time. Diff legend names
+    supplied-by-translators and rendering vs
+    underlying reading. Prose reading switch
+    (Advanced) renders words as plain prose
+    for screen-reader traversal. Request copy
+    carries the same diagnostics as email.
+    Topical Index provenance named (curated by
+    Joshua Lovegrove, revised Dec 27 2026);
+    shelf rule names no exceptions and the
+    decline road. Coverage denominator named
+    running-text, tap-weighted, with counts
+    (OT 194,508/243,710; NT 58,608/72,352);
+    distinct-vocabulary rate not claimed.
+    Sources carries a manual check-for-newer
+    road; Radar never checks on its own.
+    Cache v468.
 
 ## Design hierarchy (for builders)
 

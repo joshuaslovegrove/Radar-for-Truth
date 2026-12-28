@@ -3951,7 +3951,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 467;
+const RADAR_BUILD = 468;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -9874,6 +9874,8 @@ let readersView = store.get("readersView", false) === true; /* v38: off on first
    Plain sense alone. Remembered under
    radar.readerMode; depth mode untouched. */
 let readerMode = store.get("readerMode", false) === true;
+/* Prose reading v468 (Meta second-order, Joshua Dec 27 2026 9:19 PM): screen-reader traversal — words render as plain prose, not thirty button stops a verse. Word mode returns by switching off. */
+let proseMode = store.get("proseMode", false) === true;
 function readerModeOn() { return readerMode && !walk; }
 /* Reading tier choice v437: which tier reads the
    chapter. BSB default; Kid and guided walks
@@ -10103,7 +10105,7 @@ const els = {};
  "panelDepthPill",
  "panelDrag",
  "portionBar","journalRef","journalText",
- "journalList","journalStatus","themeToggle","fontSizeValue","settingsAdvancedBtn","settingsAdvancedBody","studyMarksToggle","readersViewToggle","readerModeToggle","marksLegend","aaBtn","aaPopover","aaClose",
+ "journalList","journalStatus","themeToggle","fontSizeValue","settingsAdvancedBtn","settingsAdvancedBody","studyMarksToggle","readersViewToggle","readerModeToggle","proseModeToggle","marksLegend","aaBtn","aaPopover","aaClose",
  "readingScroll","readingPages","overviewFold","pageBar","chapterNav",
  "prevChapter","nextChapter","readingTierBtn","readingTierPanel",
  "prevPage","nextPage","pageStatus","howtoBtn","helpBtn",
@@ -10628,6 +10630,21 @@ function applyReaderMode() {
 if (els.readerModeToggle) {
   els.readerModeToggle.addEventListener("click", () => {
     readerMode = !readerMode; applyReaderMode();
+  });
+}
+function applyProseMode() {
+  document.documentElement.dataset.proseMode =
+    proseMode ? "on" : "off";
+  if (els.proseModeToggle) {
+    paintSwitch(els.proseModeToggle, proseMode);
+  }
+  store.set("proseMode", proseMode);
+  if (typeof renderChapter === "function" &&
+      chapterDataReady) renderChapter();
+}
+if (els.proseModeToggle) {
+  els.proseModeToggle.addEventListener("click", () => {
+    proseMode = !proseMode; applyProseMode();
   });
 }
 /* Reading tier choice v437: paint + chooser. */
@@ -16696,7 +16713,9 @@ function renderChapter() {
      arrives, verses render one per line as before. */
   const appendWords = (parent, text, v) => {
     text.split(/([A-Za-z]+(?:['\u2019][A-Za-z]+)?)/g).forEach(part => {
-      if (/^[A-Za-z]/.test(part)) {
+      if (proseMode && part) {
+        parent.appendChild(document.createTextNode(part));
+      } else if (/^[A-Za-z]/.test(part)) {
         const entry = entryFor(part, bookIdx);
         const b = document.createElement("button");
         b.type = "button";
@@ -19833,7 +19852,11 @@ function openCompareTiers(pill, b, c, v, ref, btn) {
       legend.textContent = "Bold underlined words " +
         "are different wording from the BSB; " +
         "dotted [bracketed] words are supplied by " +
-        "the translators, a lighter mark — " +
+        "the translators for English sense, a lighter " +
+        "mark. Different wording can mean the same " +
+        "reading rendered differently or a different " +
+        "underlying reading — the Manuscript notes " +
+        "below say which where it is known. " +
         result.diffCount +
         (result.diffCount === 1 ? " word" : " words") +
         " marked" +
@@ -27832,15 +27855,25 @@ const PANEL_EXPLAINERS = {
       "empty space is honesty, not a failure. " +
       "Most untraced words are names, places, or " +
       "everyday connector words. About 80 in 100 " +
-      "content words are traced so far (79.8% Old " +
-      "Testament, 81.0% New Testament), and the " +
+      "content words in the running text are traced " +
+      "so far (79.8% Old Testament, 81.0% New " +
+      "Testament — counted word by word as they " +
+      "stand, so common words weigh most; a rare " +
+      "word or name you tap is likelier untraced " +
+      "than that number suggests), and the " +
       "traced set grows by verification, not by " +
       "filling blanks.",
     heavy: "Not yet traced, by the counting rule: " +
-      "79.8% of Old Testament and 81.0% of New " +
-      "Testament content words carry a " +
-      "verified root (parts of compound words " +
-      "counted, small connector words left out). Most untraced words " +
+      "79.8% of Old Testament (194,508 of 243,710) " +
+      "and 81.0% of New Testament (58,608 of " +
+      "72,352) content words in the running text " +
+      "carry a verified root — counted occurrence " +
+      "by occurrence, so the number is tap-weighted " +
+      "for common words; rare vocabulary and names " +
+      "cluster in the untraced remainder, and a " +
+      "distinct-vocabulary rate is not claimed. " +
+      "Parts of compound words counted, small " +
+      "connector words left out. Most untraced words " +
       "are names, places, or everyday connector " +
       "words, and the traced set grows by " +
       "verification, not by filling blanks. No " +
@@ -35830,6 +35863,7 @@ function closeJournalLockForm() {
   if (view) view.classList.remove("journal-lock-form-open");
   paintJournalLock();
 }
+let journalPinFails = 0, journalPinWaitUntil = 0;
 async function journalLockSubmit() {
   const pinEl = document.getElementById("journalLockPin");
   const confirmEl =
@@ -35839,6 +35873,17 @@ async function journalLockSubmit() {
   const sayLock = t => { if (status) status.textContent = t; };
   const rec = journalLockRecord();
   const validPin = p => /^[0-9]{4,8}$/.test(p);
+  /* PIN attempt delay v468: a short PIN with
+     unlimited tries is a speed bump. Wrong tries
+     wait longer each time, on this device only. */
+  if (rec && journalLockMode !== "set" &&
+      journalLockMode !== "encrypt-set" &&
+      Date.now() < journalPinWaitUntil) {
+    sayLock("Wait " + Math.ceil(
+      (journalPinWaitUntil - Date.now()) / 1000) +
+      " seconds, then try the PIN again.");
+    return;
+  }
   if (journalLockMode === "encrypt-set") {
     const pass = pinEl.value || "";
     if (pass.length < 8) {
@@ -35937,10 +35982,16 @@ async function journalLockSubmit() {
   if (!rec) { closeJournalLockForm(); return; }
   const hash = await journalPinHash(rec.salt, pin);
   if (hash !== rec.hash) {
-    sayLock("That PIN does not match. Try again.");
+    journalPinFails++;
+    const wait = Math.min(60,
+      Math.pow(2, journalPinFails - 1) * 2);
+    journalPinWaitUntil = Date.now() + wait * 1000;
+    sayLock("That PIN does not match. Wait " + wait +
+      " seconds, then try again.");
     pinEl.value = "";
     return;
   }
+  journalPinFails = 0; journalPinWaitUntil = 0;
   if (journalLockMode === "unlock") {
     journalUnlocked = true;
     closeJournalLockForm();
@@ -37641,6 +37692,9 @@ function renderTopics() {
   indexDetail.className = "note";
   indexDetail.textContent = "Verses chosen by people, not " +
     "Scripture itself, and not every verse that could fit. " +
+    "Curated for Radar for Truth by Joshua Lovegrove, " +
+    "revised December 27, 2026 — judgment, not a word " +
+    "search. The Concordance is the mechanical road. " +
     "Every quote is exact BSB.";
   const indexSearch = document.createElement("input");
   indexSearch.type = "search";
@@ -39584,7 +39638,7 @@ function setupBackup() {
       return;
     }
     resetUnbacked(); /* backup dispatched, counter rests */
-    say("Backup file made: " + countsInWords(backupCounts(env.data)) +
+    say("Backup file made: " + backupName() + " — " + countsInWords(backupCounts(env.data)) +
       ". Check your Downloads, and keep it somewhere safe. " +
       "If nothing downloaded inside the installed app, use Share " +
       "if it shows, or open Radar in your browser and export there." +
@@ -39647,7 +39701,7 @@ function setupBackup() {
         }
         if (pwEl) pwEl.value = "";
         resetUnbacked();
-        say("Encrypted backup file made: " +
+        say("Encrypted backup file made: " + name + " — " +
           countsInWords(backupCounts(env.data)) +
           ". It opens only with your password — " +
           "Radar cannot recover a lost password.");
@@ -39738,7 +39792,7 @@ function setupBackup() {
         "and export there.");
       return;
     }
-    say("Journal file made: " + snap.snapshot.count +
+    say("Journal file made: " + journalName() + " — " + snap.snapshot.count +
       (snap.snapshot.count === 1 ? " entry" : " entries") +
       ", dated and readable. Check your Downloads." +
       plainExportNote());
@@ -39977,7 +40031,7 @@ function setupBackup() {
   }
   const fileInput = $("importBackupFile");
   const confirmBox = $("importConfirm");
-  $("importBackupBtn").addEventListener("click", () => fileInput.click());
+  $("importBackupBtn").addEventListener("click", () => { backupTestMode = false; fileInput.click(); });
   $("importCancelBtn").addEventListener("click", () => {
     pendingImport = null;
     confirmBox.classList.add("hidden");
@@ -40214,6 +40268,50 @@ function setupBackup() {
     }, "Merged — both kept");
   });
   let pendingEncrypted = null;
+  /* Restore rehearsal v468 (Meta ranked): test a
+     backup opens and report what it holds, without
+     touching the live journal. */
+  let backupTestMode = false;
+  const reportBackupTest = env => {
+    const valid = env && env.kind ===
+        "radar-for-truth-backup" && env.version === 1 &&
+      env.data && typeof env.data === "object" &&
+      !Array.isArray(env.data);
+    if (!valid) {
+      say("Test result: that is not a Radar for Truth " +
+        "backup file. Nothing here was touched.");
+      return;
+    }
+    const problem = validateBackupData(env.data);
+    if (problem) {
+      say("Test result: this backup would not restore " +
+        "safely. " + problem);
+      return;
+    }
+    const dates = (Array.isArray(env.data.journal)
+      ? env.data.journal : [])
+      .map(e => e && e.date).filter(Boolean).sort();
+    const when = env.exportedAt
+      ? new Date(env.exportedAt).toLocaleDateString(
+          undefined, { year: "numeric", month: "long",
+            day: "numeric" }) : "an unknown date";
+    say("Test passed \u2713 This backup opens and would " +
+      "restore. Made " + when + ". It holds " +
+      countsInWords(backupCounts(env.data)) + "." +
+      (dates.length
+        ? " Journal entries run " + dates[0] + " to " +
+          dates[dates.length - 1] + "."
+        : "") +
+      " Nothing here was touched — this was only a test.");
+  };
+  const testBtn = $("testBackupBtn");
+  if (testBtn) testBtn.addEventListener("click", () => {
+    backupTestMode = true;
+    say("Choose the backup file to test. Radar opens " +
+      "it and reports what it holds — nothing here " +
+      "is restored or touched.");
+    fileInput.click();
+  });
   const processImportEnv = env => {
     const valid = env && env.kind === "radar-for-truth-backup" &&
       env.version === 1 && env.data &&
@@ -40296,9 +40394,16 @@ function setupBackup() {
         const box = $("importDecrypt");
         if (box) box.classList.add("hidden");
         fileInput.value = "";
+        if (backupTestMode) {
+          backupTestMode = false;
+          reportBackupTest(env);
+          return;
+        }
         processImportEnv(env);
       } catch (e) {
-        say("That password did not open this backup. " +
+        say("That backup password did not open this file. " +
+          "Your journal PIN and journal passphrase " +
+          "will not open it. " +
           "Nothing here was touched — check the " +
           "password and try again, or Cancel.");
       }
@@ -40309,6 +40414,7 @@ function setupBackup() {
   if (importDecryptCancelBtn) {
     importDecryptCancelBtn.addEventListener("click", () => {
       pendingEncrypted = null;
+      backupTestMode = false;
       const box = $("importDecrypt");
       if (box) box.classList.add("hidden");
       const pwEl = $("importPassword");
@@ -40343,11 +40449,23 @@ function setupBackup() {
         confirmBox.classList.add("hidden");
         const box = $("importDecrypt");
         if (box) box.classList.remove("hidden");
-        say("This backup is encrypted. Enter its " +
-          "password above to open it. Nothing here " +
-          "was touched.");
+        say(backupTestMode
+          ? "This backup is encrypted. Enter its backup " +
+            "password above — not your journal PIN or " +
+            "passphrase — to test that it opens. " +
+            "Nothing here was touched."
+          : "This backup is encrypted. Enter its backup " +
+            "password above — not your journal PIN or " +
+            "passphrase — to open it. Nothing here " +
+            "was touched.");
         const pw = $("importPassword");
         if (pw) pw.focus({ preventScroll: true });
+        return;
+      }
+      if (backupTestMode) {
+        backupTestMode = false;
+        reportBackupTest(env);
+        fileInput.value = "";
         return;
       }
       processImportEnv(env);
@@ -40371,7 +40489,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v467";
+const OFFLINE_CACHE = "radar-reference-completion-v468";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
@@ -42376,6 +42494,7 @@ applyQuestionMarks();
 applyFont();
 applyStudyMarks();
 applyReaderMode();
+applyProseMode();
 applyReadingMode();
 applyDiveMode();
 updatePickerLabels();
@@ -42751,8 +42870,7 @@ setupFirstChapter();
   const box = document.getElementById("requestStarter");
   const status = document.getElementById("requestCopyStatus");
   const mailBtn = document.getElementById("requestMailBtn");
-  if (mailBtn) {
-    mailBtn.addEventListener("click", () => {
+  const requestBody = () => {
       let verse = "";
       try {
         verse = BOOKMETA[bookIdx].name + " " + chapter +
@@ -42776,18 +42894,23 @@ setupFirstChapter();
         "",
         "(Please do not attach your journal or backup file.)"
       ].join("\n");
+      return body;
+  };
+  if (mailBtn) {
+    mailBtn.addEventListener("click", () => {
       mailBtn.href = "mailto:?subject=" +
         encodeURIComponent("Radar for Truth request") +
-        "&body=" + encodeURIComponent(body);
+        "&body=" + encodeURIComponent(requestBody());
     });
   }
   if (!btn || !box) return;
   btn.addEventListener("click", async () => {
     try {
-      await navigator.clipboard.writeText(box.value);
+      await navigator.clipboard.writeText(requestBody());
       if (status) status.textContent =
         "Copied \u2713 — fill it in and paste it where Joshua shared Radar.";
     } catch (e) {
+      box.value = requestBody();
       box.focus(); box.select();
       if (status) status.textContent =
         "The starter is selected — copy it, fill it in, and paste it where Joshua shared Radar.";
