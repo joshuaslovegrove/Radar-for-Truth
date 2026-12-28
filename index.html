@@ -188,7 +188,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         <button id="settingsListenSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Listen</strong><span id="settingsListenStatus">Normal speed</span></button>
         <button id="settingsBackupSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Backup</strong><span id="settingsBackupStatus">Never backed up</span></button>
         <button id="settingsOfflineSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Offline</strong><span id="settingsOfflineStatus">Offline: checking…</span></button>
-        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v462 · licenses</span></button>
+        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v463 · licenses</span></button>
         <button id="howtoBtn" class="settings-seed-pill settings-guide-seed" type="button"
           data-guide-context="settings" aria-haspopup="dialog"
           aria-expanded="false" aria-controls="seedPopup"
@@ -225,7 +225,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
       <div id="settingsBackupBody" class="settings-popup-body hidden">
         <!-- Minimalist cleanup v325: one calm
              sentence; detail stands in Learn more. -->
-        <p class="note">Saved on this device — export a .json backup to keep a permanent copy.</p>
+        <p class="note">Saved on this device — export a .json backup to keep a permanent copy. <strong>Keep that copy outside the browser:</strong> store the file in Downloads, Drive, or Files, where clearing browser data cannot touch it. Share sends it straight there, or to your own email.</p>
         <button id="quickExportBackupBtn" class="btn primary hidden" type="button">Quick Export Backup (.json)</button>
         <p class="note" id="settingsLastBackup">Never backed up</p>
         <details class="honesty-fold">
@@ -254,6 +254,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
             <span class="backup-row-label">Encrypted:</span>
             <input id="backupPassword" type="password" autocomplete="new-password" placeholder="Backup password (8+ characters)" aria-label="Backup password, at least 8 characters">
             <button id="exportEncryptedBtn" class="btn" type="button" aria-label="Export password-encrypted app backup">Export encrypted</button>
+            <button id="shareEncryptedBtn" class="btn hidden" type="button" aria-label="Share password-encrypted app backup file">Share encrypted</button>
           </div>
           <div class="backup-row">
             <span class="backup-row-label">Journal:</span>
@@ -320,6 +321,30 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
           Your place, journal, and settings carry over —
           same storage, nothing copied.</p>
       </details>
+      <div id="androidApkRoad">
+      <p class="aa-label">Android app — stored on the phone, not the browser</p>
+      <p class="note">The Android app (about 37 MB) is the steadiest
+        home for Radar. Your journal and library live in the app's own
+        storage on your phone, where clearing browser data cannot
+        reach them. Everything works offline from first open — no
+        download tiers to choose, no browser clearing what it kept.
+        Free, no account, zero permissions. Download it here —
+        nobody has to send it to you.</p>
+      <a class="btn primary aa-full" href="https://github.com/joshuaslovegrove/Radar-for-Truth/releases/latest/download/Radar-for-Truth.apk" download>⬇ Download the Android app (.apk)</a>
+      <details class="install-steps-details">
+        <summary>Android app install steps</summary>
+        <p class="note">1. Tap Download above and keep the .apk ending.
+          2. Open Files → Downloads and tap the file.
+          3. If Android blocks it, tap Settings and turn ON
+          "Allow from this source" for Files or Chrome, then go back.
+          4. Tap Install (or Update — never uninstall first; Update
+          keeps your journal and place). If Play Protect asks, tap
+          "More details," then "Install anyway."
+          5. Turn "Allow from this source" back OFF afterward.
+          Updating later is the same download, installed over the top.
+          iPhone and iPad use Add to Home Screen above instead.</p>
+      </details>
+      </div>
       </div>
       <div id="settingsRequestBody" class="settings-popup-body hidden">
         <p class="study-popup-intro">Ask for a change, report a problem, or ask a question. Two roads — pick either.</p>
@@ -340,7 +365,7 @@ What happened, or what I wish for:</textarea>
       </div>
       <div id="settingsSourcesBody" class="settings-popup-body hidden">
         <p class="study-popup-intro">Where every word and source comes from.</p>
-        <p class="aa-version">Radar for Truth — v462</p>
+        <p class="aa-version">Radar for Truth — v463</p>
         <div class="study-popup-choices">
           <button id="bsbCountsChoice" class="study-popup-choice"
             type="button" aria-haspopup="dialog"
@@ -2160,7 +2185,10 @@ What happened, or what I wish for:</textarea>
           files kept for offline use. <strong>Settings → Backup →
           Export (.json)</strong> saves one file that holds
           everything — the only copy a browser cannot clear;
-          Import brings it back. That file is plain readable:
+          Import brings it back. Keep that file outside the
+          browser: Downloads, Drive, or Files. <strong>Share</strong>
+          sends it straight there, and an encrypted backup with
+          your own password stands beside the plain file. That file is plain readable:
           anyone who has it can read your journal or import it,
           so treat it like the journal itself and store it
           somewhere private. An optional journal PIN lock hides the journal on screen (not encryption), so anyone
@@ -2229,6 +2257,23 @@ What happened, or what I wish for:</textarea>
         <button class="btn primary guide-install-btn" type="button"
             data-settings-link="offline"
             aria-label="Install app — open in Settings, Offline">Install in Settings → Offline</button>
+      </details>
+      <details class="faq-details">
+        <summary id="guide-android-app">Is there an Android app I can download?</summary>
+        <p class="note">Yes — and it is the steadiest home for Radar.
+          Free, no account, zero permissions, about 37 MB, fully
+          offline from first open. Your journal and library live in
+          the app's own phone storage, where clearing browser data
+          cannot reach them, and there are no download tiers to
+          choose — the whole library is simply there. Download it yourself in
+          <strong>Settings → Offline → Android app</strong>, or tap
+          below. Android will ask you to allow installs from your
+          browser or Files once — the steps there walk it, including
+          turning that allowance back off. Updating is the same
+          download installed over the top; never uninstall first, so
+          your journal and place stay. iPhone and iPad use Add to
+          Home Screen instead.</p>
+        <a class="btn primary request-link" href="https://github.com/joshuaslovegrove/Radar-for-Truth/releases/latest/download/Radar-for-Truth.apk" download>⬇ Download the Android app (.apk)</a>
       </details>
       <details class="faq-details">
         <summary id="guide-request">How do I make a request or report a problem?</summary>

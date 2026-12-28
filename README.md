@@ -10326,6 +10326,28 @@ via OpenBible.info are CC BY 4.0. Full list in
     morphology credit and Expand plain-words
     lines shortened. Cache v462.
 
+225hs. Backup file road + Android app
+    download v463 (Joshua Dec 27 2026,
+    7:59 PM, "Let's do the 3rd one. And
+    figure out how people can get the apk
+    download with out me sending it to
+    them"). Backup road named plainly in
+    Settings and Guide: keep a copy outside
+    the browser (Downloads, Drive, Files);
+    Share encrypted joins Share beside the
+    plain file, same password rules. Android
+    app road stands in Settings → Offline,
+    the Guide, and the Android install
+    popup: direct download of the public
+    release file
+    (releases/latest/download/Radar-for-
+    Truth.apk, stable name so the link
+    never changes), install steps with
+    allow-from-source on and back off,
+    update over the top never uninstall,
+    iPhone road named. Inside the APK the
+    road rests. Cache v463.
+
 ## Design hierarchy (for builders)
 
 Moved out of the reader Guide in v377; readers

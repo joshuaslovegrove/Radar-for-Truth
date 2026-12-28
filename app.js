@@ -3951,7 +3951,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 462;
+const RADAR_BUILD = 463;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -39358,6 +39358,70 @@ function setupBackup() {
       } finally { exportBusy = false; }
     });
   }
+  /* Backup file road v463 (Joshua Dec 27 2026
+     7:59 PM, "Let's do the 3rd one"): the copy
+     that lives outside the browser. Share sends
+     the encrypted file straight to Drive, Files,
+     or the reader's own email, same password
+     rules as Export encrypted. */
+  const shareEncryptedBtn = $("shareEncryptedBtn");
+  if (shareEncryptedBtn && canShareFiles()) {
+    shareEncryptedBtn.classList.remove("hidden");
+    shareEncryptedBtn.addEventListener("click",
+    async () => {
+      if (exportBusy) return;
+      const pwEl = $("backupPassword");
+      const password = pwEl ? pwEl.value : "";
+      if (!password || password.length < 8) {
+        say("Type a backup password of at least 8 " +
+          "characters first, then tap Share encrypted. " +
+          "Keep that password safe — without it, the " +
+          "encrypted backup cannot be opened.");
+        if (pwEl) pwEl.focus({ preventScroll: true });
+        return;
+      }
+      if (!window.crypto || !crypto.subtle) {
+        say("This browser cannot encrypt here. " +
+          "Share (.json) still works; store that " +
+          "plain file somewhere private.");
+        return;
+      }
+      exportBusy = true;
+      try {
+        const snap = await recoverySnapshotChecked(
+          () => backupEnvelope());
+        if (!snap.checked) return;
+        const env = snap.snapshot;
+        if (env.data.firstBackupPrompt) {
+          env.data.firstBackupPrompt =
+            { done: true, shown: true };
+        }
+        env.data.backupSafety = {
+          lastExportAt: new Date().toISOString(),
+          entriesAtExport:
+            meaningfulJournalCount(journalEntriesRaw()),
+          dismissedAt: null, entriesAtDismiss: 0
+        };
+        const sealed =
+          await encryptBackupEnvelope(env, password);
+        const name = "radar-for-truth-backup-encrypted-" +
+          todayStr() + ".json";
+        await shareTextFile(name,
+          JSON.stringify(sealed, null, 2),
+          "application/json");
+        if (pwEl) pwEl.value = "";
+        resetUnbacked();
+        say("Encrypted backup shared: " +
+          countsInWords(backupCounts(env.data)) +
+          ". It opens only with your password — " +
+          "Radar cannot recover a lost password.");
+      } catch (e) {
+        say("Share did not finish, so backup " +
+          "reminders stay on. Use Export encrypted " +
+          "to make the file instead.");
+      } finally { exportBusy = false; }
+    });
+  }
   $("exportJournalBtn").addEventListener("click",
   async () => {
     if (exportBusy) return;
@@ -39930,7 +39994,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v462";
+const OFFLINE_CACHE = "radar-reference-completion-v463";
 function offlineFileList() {
   const files = [
     "index.html", "styles.css", "app.js", "manifest.json",
@@ -40084,6 +40148,15 @@ function paintEditorialLabels() {
 }
 function paintOfflineStatus() {
   const inApk = !!window.RadarAndroid;
+  /* APK download road v463 (Joshua Dec 27 2026
+     7:59 PM): people get the Android app
+     themselves from the public release file —
+     nobody has to send it. Inside the app the
+     road rests; they already have it. */
+  const apkRoad =
+    document.getElementById("androidApkRoad");
+  if (apkRoad && inApk)
+    apkRoad.classList.add("hidden");
   const total = offlineFileList().length;
   const kid = typeof diveMode !== "undefined" &&
     diveMode === "kid";
@@ -42129,7 +42202,15 @@ setupFirstChapter();
         "Find <strong>Radar</strong> on your home screen and open it."]);
       extra = "<p class=\"note\">Using a different browser? " +
         "Open Radar in <strong>Chrome</strong>, then tap " +
-        "Install here — Chrome may offer it in one tap.</p>";
+        "Install here — Chrome may offer it in one tap.</p>" +
+        "<p class=\"note\">Want Radar stored on the phone " +
+        "itself, not the browser? The free Android app " +
+        "(about 37 MB, zero permissions) downloads " +
+        "directly — install steps stand in " +
+        "<strong>Settings → Offline</strong>.</p>" +
+        "<a class=\"btn primary install-native-btn\" " +
+        "href=\"https://github.com/joshuaslovegrove/Radar-for-Truth/releases/latest/download/Radar-for-Truth.apk\" download>" +
+        "⬇ Download the Android app (.apk)</a>";
     } else {
       lead = "On a computer, install through the browser menu:";
       stepsHtml = stepList([
