@@ -3951,7 +3951,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 470;
+const RADAR_BUILD = 471;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -13560,7 +13560,7 @@ function renderGuidedTrailList(box) {
   const note = document.createElement("p");
   note.className = "note";
   note.textContent = "An original editorial selection written " +
-    "for Radar: the choice of which stops are chosen — and left out — is " +
+    "for Radar by Joshua Lovegrove, revised Dec 27, 2026: the choice of which stops are chosen — and left out — is " +
     "human curation. Quoted Scripture is exact BSB. Leave " +
     "anytime and resume where you left; nothing is owed.";
   const trailShort = document.createElement("p");
@@ -39477,6 +39477,13 @@ async function encryptBackupEnvelope(env, password) {
     kind: "radar-for-truth-backup-encrypted",
     version: 1,
     exportedAt: env.exportedAt || new Date().toISOString(),
+    /* Backup identity v471 (Meta asymptote): date and
+       entry count readable before decryption, so the
+       newest backup can be told from older ones without
+       opening any. Named tradeoff: file size and date
+       already leak roughly this much. */
+    journalEntries: env.data && Array.isArray(env.data.journal)
+      ? env.data.journal.length : 0,
     kdf: { name: "PBKDF2", hash: "SHA-256",
       iterations, salt: b64FromBytes(salt) },
     cipher: { name: "AES-GCM", iv: b64FromBytes(iv),
@@ -39761,6 +39768,10 @@ function setupBackup() {
         "h1{font-size:26px}.line{border-bottom:2px solid #333;min-height:34px;margin:8px 0 20px}",
         "@media print{button{display:none}}</style></head><body>",
         "<h1>Radar for Truth — recovery sheet</h1>",
+        "<p><strong>Sheet made: " + todayStr() + ".</strong> ",
+        "If you make a newer backup or change the password, ",
+        "replace this sheet — an old sheet describes an old ",
+        "world with total confidence.</p>",
         "<p>This sheet goes with a Radar for Truth backup file. ",
         "That file holds a Bible-study journal, reading place, ",
         "plans, and settings. It was made on: ____________________</p>",
@@ -39790,7 +39801,11 @@ function setupBackup() {
         "Backup format and standalone decryptor (if Radar ever ",
         "disappears): https://github.com/joshuaslovegrove/Radar-for-Truth ",
         "— README, and scripts/decrypt-backup.mjs.</p>",
-        "<p>Print this page and keep the paper somewhere safe.</p>",
+        "<p>Print this page and keep the paper somewhere safe. ",
+        "A screenshot of this sheet is not the sheet — it puts ",
+        "the written password back on the same device as the ",
+        "file. Do not photograph the filled-in sheet ",
+        "\u201cfor safekeeping.\u201d</p>",
         "</body></html>"
       ].join("");
       const ok = downloadTextFile(
@@ -40584,7 +40599,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v470";
+const OFFLINE_CACHE = "radar-reference-completion-v471";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
@@ -41302,7 +41317,12 @@ function setupDownloadAll() {
         const cache = await caches.open(OFFLINE_CACHE);
         const missing = [];
         const damaged = [];
+        let checked = 0;
         for (const f of files) {
+          checked++;
+          if (checked % 40 === 0)
+            checkStatus.textContent = "Checking kept files\u2026 " +
+              checked + " of " + total;
           const hit = await cache.match(f,
             { ignoreSearch: true });
           if (!hit) { missing.push(f); continue; }
@@ -41319,9 +41339,15 @@ function setupDownloadAll() {
             } catch (e) { /* presence already proven */ }
           }
         }
-        for (const f of damaged) {
-          try { await cache.delete(f,
-            { ignoreSearch: true }); } catch (e) {}
+        /* v471: never strand a reader who checked offline —
+           damaged files are removed only when a re-fetch
+           can actually happen. */
+        const canRefetch = navigator.onLine !== false;
+        if (canRefetch) {
+          for (const f of damaged) {
+            try { await cache.delete(f,
+              { ignoreSearch: true }); } catch (e) {}
+          }
         }
         const gone = missing.concat(damaged);
         const coreMissing = offlineCoreFileList()
@@ -41334,8 +41360,11 @@ function setupDownloadAll() {
             (damaged.length
               ? " and " + damaged.length +
                 " damaged (bytes did not match the " +
-                "pinned digest; removed so they fetch " +
-                "fresh)" : "") +
+                "pinned digest; " +
+                (canRefetch ? "removed so they fetch fresh" :
+                  "kept for now \u2014 you appear offline; " +
+                  "re-check when connected so they can " +
+                  "fetch fresh") + ")" : "") +
             " of " + total + " files" +
             (coreMissing.length
               ? " (" + coreMissing.length +

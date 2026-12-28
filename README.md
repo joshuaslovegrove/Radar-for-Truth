@@ -10542,6 +10542,21 @@ via OpenBible.info are CC BY 4.0. Full list in
     consequence named; search no-hit names
     exact-form-only; maintainer continuity and
     never-ask-passphrase named. Cache v470.
+225ia. Meta asymptote friction v471 (Joshua
+    Dec 27 2026, 9:38 PM). Guided/editorial
+    provenance named by author and date
+    (Joshua Lovegrove, revised Dec 27 2026) in
+    Sources and Guided Trails; encrypted backup
+    header carries export date and journal entry
+    count readable before decryption (named
+    tradeoff); recovery sheet dated, replace-
+    sheet and screenshot warnings; offline check
+    shows progress and never removes damaged
+    files while offline; digest bootstrap limit
+    and collected boundaries named in Sources;
+    support boundary beside the request road.
+    Thumbs test remains the next witness: five
+    readers, no instructions. Cache v471.
 
 ## Design hierarchy (for builders)
 
