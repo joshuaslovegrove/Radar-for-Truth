@@ -10901,6 +10901,28 @@ via OpenBible.info are CC BY 4.0. Full list in
     No depth removed, no new feature.
     Cache v490.
 
+225iu. Reading primary v491 (Joshua
+    Dec 28 2026, 4:47 AM, consolidation
+    & QA phase). Bible reading primary:
+    Read is home, selected book, chapter,
+    and verse front and center, advanced
+    research tools secondary in the word
+    panel and Study, no About or clutter
+    on Read — all already stood, proven
+    by harness. Proven gap fixed: the
+    returning reader's road read quiet
+    "Resume" on Read and generic "Read
+    it" on the Study place card. Now one
+    prominent road in the same words
+    everywhere — star Continue Reading
+    naming book chapter:verse, primary
+    weight, never color alone — on Read,
+    the Study place card, and the book
+    picker. No home screen added; tier
+    choice stays between Prev and Next;
+    Listen stays quiet beside the title;
+    one legend first run. Cache v491.
+
 ## Quality standard — five questions
 
 Every screen, feature, and update must

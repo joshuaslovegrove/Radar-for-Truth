@@ -1,3 +1,18 @@
+/* Reading primary v491 (Joshua Dec 28 2026,
+   4:47 AM, consolidation & QA phase):
+   Bible reading primary — Read is home,
+   book/chapter/verse front and center,
+   advanced tools secondary in panel/Study,
+   no About/clutter on Read already stood.
+   Proven gap: the returning reader's road
+   read quiet "Resume" / generic "Read it".
+   Now one prominent road, same words
+   everywhere: star Continue Reading naming
+   book chapter:verse, primary weight (never
+   color alone) on Read, Study place card,
+   and book picker. No home screen added,
+   tier choice stays between Prev/Next,
+   Listen quiet beside title. Cache v491. */
 /* Consolidation v490 (Joshua Dec 28 2026,
    4:12 AM, ChatGPT consolidation ideas,
    inside consolidation & QA phase):
@@ -4143,7 +4158,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 490;
+const RADAR_BUILD = 491;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -12423,6 +12438,19 @@ function paintStudySeeds() {
         ":" + anchorVerse;
     } catch (e) { /* place stands as painted */ }
   }
+  const placeRoad = document.querySelector(
+    '[data-study-place="read"]');
+  if (placeRoad) {
+    try {
+      const ref = BOOKMETA[bookIdx].name + " " +
+        chapter + ":" + anchorVerse;
+      placeRoad.textContent =
+        "\u2605 Continue Reading \u2014 " + ref;
+      placeRoad.setAttribute("aria-label",
+        "Continue reading at " + ref +
+        ", where you left off");
+    } catch (e) { /* road stands as painted */ }
+  }
   const libraryHead = document.querySelector(
     '[data-study-group="library"]');
   if (libraryHead) libraryHead.classList.toggle(
@@ -16111,10 +16139,10 @@ function openBookPicker(keepScroll) {
     const cont = document.createElement("button");
     cont.type = "button";
     cont.className = "btn picker-quick-btn secondary-action";
-    cont.textContent = "Resume \u00b7 " +
+    cont.textContent = "\u2605 Continue Reading \u00b7 " +
       BOOKMETA[bookIdx].name + " " + chapter +
       (anchorVerse > 1 ? ":" + anchorVerse : "");
-    cont.setAttribute("aria-label", "Resume reading " +
+    cont.setAttribute("aria-label", "Continue reading " +
       BOOKMETA[bookIdx].name + " chapter " + chapter +
       (anchorVerse > 1 ? ", verse " + anchorVerse : "") +
       " — close the picker and keep my place");
@@ -41005,7 +41033,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v490";
+const OFFLINE_CACHE = "radar-reference-completion-v491";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
@@ -43001,11 +43029,12 @@ function paintContinuity() {
     if (show) {
       const btn = document.getElementById("continueCardBtn");
       btn.textContent = (diveMode === "kid"
-        ? "Keep reading \u00b7 " : "Resume \u00b7 ") +
+        ? "\u2605 Keep reading \u00b7 "
+        : "\u2605 Continue Reading \u00b7 ") +
         place.book + " " + place.chapter +
         (place.verse ? ":" + place.verse : "");
       btn.setAttribute("aria-label",
-        "Resume reading at " + place.book + " " +
+        "Continue reading at " + place.book + " " +
         place.chapter +
         (place.verse ? ":" + place.verse : "") +
         ", where you left off");
