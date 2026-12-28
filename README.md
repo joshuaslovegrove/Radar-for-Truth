@@ -224,7 +224,7 @@ with it will anchor them. Especially in this modern world.
   verse lists, dictionary, Treasury, Reference-mode, and Kid-story
   shards are kept once opened. A book never opened
   needs a connection the first time. The Settings menu
-  carries two tier buttons: Core Bible & Guided (about 11 MB) and Full Reference Library — Download All: all 416
+  carries two tier buttons: Core Bible & Guided (about 11 MB) and Full Reference Library — Download All: all 418
   files (66 books and every layer, about 117 MB — most
   of it Reference-mode word-study files, best on
   Wi-Fi) kept in one tap, with plain progress and a re-check that counts what
@@ -3608,10 +3608,11 @@ downloadable, this format stays published, and nobody
 will ever ask for your passphrase — anyone offering
 password recovery help is not Radar.
 
-Offline library manifest digest v470: SHA-256 over sorted
-"path sha256" lines for the 408 data files in the offline
-library (shell files excluded; app.js cannot pin itself):
-`e238c980044f5c68d773d13bdbd65d78c29326ec8702ccee946c569d735931df`. Digests are pinned in app.js
+Offline library manifest digest v470 (recomputed v528):
+SHA-256 over sorted "path sha256" lines for the 410 data
+files in the offline library (shell files excluded; app.js
+cannot pin itself):
+`e01ed2ca631e1e933a59580cfeb529d734afbdaf21199889863bec714f32f104`. Digests are pinned in app.js
 (OFFLINE_DATA_DIGESTS); Check offline library hashes kept
 bytes against them and removes damaged files so only they
 fetch again. Canon boundary: 66 books, Protestant canon
@@ -11582,6 +11583,32 @@ via OpenBible.info are CC BY 4.0. Full list in
     Expand quiet offer now also after 7 Guided
     dives, once, Stay in Guided equal road.
     Cache v526.
+225zzzzp. Translator alignment v528
+    (Dec 28 2026, 5:24 PM): the ~20%
+    untraced gap closed honestly.
+    Berean translators' own alignment
+    tables (bsb_tables.tsv, public
+    domain, SHA-256 aa2a9a0f...c60)
+    assign a Strong's number to
+    48,787 untraced OT and all 13,700
+    NT content-word occurrences in
+    their verse. Occurrence alignment,
+    phrase shown whole, dashed
+    underline, badge stays Not yet
+    traced; panel Root road opens the
+    lemma dive. Two numbers never
+    blended: form-traced 79.8% OT /
+    81.0% NT unchanged; occurrence-
+    aligned 99.8% OT / 100% NT.
+    Supplied English (371 OT) stays
+    untraced, labeled supplied; five
+    table-mismatch verses named in
+    Sources carry no alignment. Lazy
+    shards data/align-ot.js +
+    align-nt.js (about 2.2 MB raw);
+    Download All 418 files, about
+    117 MB; Core unchanged about
+    11 MB. Kid rests it. Cache v528.
 225zzzzo. Deep-link arrival v527
     (Dec 28, 2026, 4:58 PM): a shared
     verse is the arrival, Guide the

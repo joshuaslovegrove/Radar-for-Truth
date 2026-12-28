@@ -203,7 +203,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         <button id="settingsListenSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Listen</strong><span id="settingsListenStatus">Normal speed</span></button>
         <button id="settingsBackupSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Backup</strong><span id="settingsBackupStatus">Never backed up</span></button>
         <button id="settingsOfflineSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Offline</strong><span id="settingsOfflineStatus">Offline: checking…</span></button>
-        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v527 · licenses</span></button>
+        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v528 · licenses</span></button>
         <button id="howtoBtn" class="settings-seed-pill settings-guide-seed" type="button"
           data-guide-context="settings" aria-haspopup="dialog"
           aria-expanded="false" aria-controls="seedPopup"
@@ -424,7 +424,7 @@ What happened, or what I wish for:</textarea>
       </div>
       <div id="settingsSourcesBody" class="settings-popup-body hidden">
         <p class="study-popup-intro">Where every word and source comes from.</p>
-        <p class="aa-version">Radar for Truth — v527</p>
+        <p class="aa-version">Radar for Truth — v528</p>
         <p class="note"><button class="btn check-android-update" type="button">Check for a newer Android app</button> — only when you tap; Radar never checks on its own and sends nothing about you.</p>
         <p class="note check-android-status" role="status"></p>
       <div class="sources-short">
@@ -434,8 +434,10 @@ What happened, or what I wish for:</textarea>
             1,189 chapters, 31,102 verses, public domain.</li>
           <li>Every other source is labeled with its name
             and year, and never dressed as Scripture.</li>
-          <li>Traced words show their root; untraced words
-            say so plainly — meanings are never guessed.</li>
+          <li>Traced words show their root; dashed words
+            carry the translators' alignment in that verse;
+            untraced words say so plainly — meanings are
+            never guessed.</li>
           <li>Literal and Annotated tiers are early drafts,
             labeled wherever they stand.</li>
         </ul>
@@ -607,8 +609,8 @@ What happened, or what I wish for:</textarea>
             Check offline library hashes every kept data
             file against SHA-256 digests pinned in the
             installed app; manifest digest (sorted
-            "path sha256" lines, 408 data files)
-            <code>e238c980044f5c68d773d13bdbd65d78c29326ec8702ccee946c569d735931df</code>.
+            "path sha256" lines, 410 data files)
+            <code>e01ed2ca631e1e933a59580cfeb529d734afbdaf21199889863bec714f32f104</code>.
             <strong>Digest limit:</strong> the pinned digests
             protect every check after install; they cannot
             prove the very first download, which arrives
@@ -720,7 +722,24 @@ What happened, or what I wish for:</textarea>
             (the, and, of, in, to, a…) are left out of both
             sides, and names and places stay in — so rare
             words and names cluster in the untraced rest.
-            A distinct-vocabulary rate is not claimed.</li>
+            A distinct-vocabulary rate is not claimed.
+            <strong>Translator alignment:</strong> the Berean
+            translators' own alignment tables
+            (bsb_tables.tsv, public domain, SHA-256
+            aa2a9a0f004d015738cd1839c7c56c3be2549e0d4f4537090c2017268c223c60,
+            pulled Dec 28, 2026) assign a Strong's number
+            to 48,787 of the untraced OT and all 13,700 NT
+            content-word occurrences in their verse —
+            occurrence-aligned coverage 99.8% OT / 100% NT,
+            a separate claim from the form-traced rates
+            above, never blended. Phrase shown whole,
+            dashed underline, badge stays Not yet traced.
+            Supplied English with no separate original word
+            (371 OT occurrences) stays untraced, labeled
+            supplied. Five verses whose table wording
+            differs from the bundled BSB (Exodus 38:28,
+            Deuteronomy 32:43, Judges 16:14, 1 Chronicles
+            1:17, Psalm 145:13) carry no alignment.</li>
           <li><strong>Original order &amp; word structure (morphology)
             (Reference level):</strong> STEPBible TAHOT /
             TAGNT word tagging (Tyndale House /
@@ -2049,8 +2068,8 @@ What happened, or what I wish for:</textarea>
           <p>Find or hear the passage first. Tap <strong>▶ Listen</strong> beside the chapter title to hear the chapter. Tap a verse number to start there.</p>
           <p>Search a word, phrase, reference, or Strong's number like H2617.</p></section>
         <section class="guide-chunk"><h4>3 · Opening a word</h4>
-          <p>Tap any word — traced words show their Hebrew or Greek root; untraced words say so plainly, never guessed. The panel opens full screen, your verse pinned at the top.</p>
-          <p>Study marks (Settings → Advanced): solid underline means traced, faint dots mean not yet traced. Marks off, the page reads clean and every word still taps.</p>
+          <p>Tap any word — traced words show their Hebrew or Greek root; dashed words show the translators' alignment in that verse; untraced words say so plainly, never guessed. The panel opens full screen, your verse pinned at the top.</p>
+          <p>Study marks (Settings → Advanced): solid underline means traced, dashed means aligned in this verse, faint dots mean not yet traced. Marks off, the page reads clean and every word still taps.</p>
           <p>Scripture stands in exact BSB words, never rewritten. Editorial headings are labeled, not Scripture.</p>
           <p><strong>Kid</strong> is its own level — goal: retell the story, then Check it in Scripture. <strong>Guided</strong> is the teacher — goal: learn the tools, about 10–15% of what Reference holds for a word, teaching how to use the resources. <strong>Expand</strong> is simple study in layman terms, about 50% of that same whole — goal: study one word whole, Root, Branch, and Fruit. <strong>Reference</strong> is the complete deep dive, the whole those percents measure against — goal: trace the evidence yourself. Doors opened show plain in Settings. Level changes how much shows; BSB words never change.</p>
           <p><strong>Search</strong> quotes exact BSB; a word, phrase, reference, or Strong's number (H2617) finds it. <strong>Study</strong> arrangements carry a quiet ◐ line; verses stay exact, no streaks or scores. <strong>Journal</strong> saves on this device only — PIN and encryption stand in Journal ••• (Guide → Backup).</p></section>
@@ -2151,11 +2170,17 @@ What happened, or what I wish for:</textarea>
       <details class="faq-details">
         <summary id="guide-untraced">A word says “Not yet traced.” Why?</summary>
         <p class="note">Traced means a word's Hebrew or
-          Greek root has been verified. About 80 in 100
-          content words are traced so far — most of the
-          rest are names, places, or everyday connector
-          words. With Study marks on they carry faint dots
-          instead of the solid traced underline, and the
+          Greek root has been verified for that English
+          word everywhere — about 80 in 100 content words
+          (79.8% OT, 81.0% NT). Most of the rest carry a
+          dashed underline: the Berean translators' own
+          alignment names the original word this phrase
+          renders in this verse, labeled translator
+          alignment — with that road, 99.8% of OT and
+          100% of NT content words reach a root in their
+          verse. The two numbers are never blended.
+          Words with neither carry faint dots instead of
+          the solid traced underline, and the
           dive opens the same empty-state card every time:
           no root card yet, not a dead end. The first
           untraced dive says the dotted mark once,

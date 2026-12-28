@@ -4653,7 +4653,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 527;
+const RADAR_BUILD = 528;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -11356,7 +11356,7 @@ function applyStudyMarks() {
   paintSwitch(els.studyMarksToggle, studyMarks);
   const legendText = document.getElementById("marksLegendText");
   if (legendText) legendText.innerHTML = studyMarks
-    ? '<span class="deep-example">Solid underline</span> = traced deep dive. <span class="plain-example">Faint dots</span> = not yet traced \u2014 still taps, says so plainly.'
+    ? '<span class="deep-example">Solid underline</span> = traced. <span class="align-example">Dashed</span> = aligned in this verse. <span class="plain-example">Faint dots</span> = not yet traced.'
     : 'Tap any word \u2014 traced words show their root, untraced say so plainly.';
   document.body.classList.toggle("legend-dismissed",
     store.get("legendDismissed", false) === true);
@@ -17366,6 +17366,10 @@ function goTo(b, ch, verse, opts) {
     retry.addEventListener("click", () => goTo(bookIdx, chapter, anchorVerse, opts));
     els.verses.append(p, retry);
   });
+  if (diveMode !== "kid") ensureAlign(meta.testament).then(() => {
+    if (token !== renderToken) return;
+    if (validBookData(meta)) rerenderPreservingScroll();
+  }).catch(() => { /* dotted marks stay honest */ });
   ensureStructure(meta.testament).then(() => {
     if (token !== renderToken) return;
     if (validBookData(meta)) rerenderPreservingScroll(); /* v248 */
@@ -17913,15 +17917,21 @@ function renderChapter() {
      offset — words, punctuation, and casing (LORD / Lord /
      lord) are never altered. Until the structure shard
      arrives, verses render one per line as before. */
-  const appendWords = (parent, text, v) => {
+  const appendWords = (parent, text, v, baseOcc) => {
+    let occ = baseOcc || 0;
     text.split(/([A-Za-z]+(?:['\u2019][A-Za-z]+)?)/g).forEach(part => {
+      const partOcc = /^[A-Za-z]/.test(part) ? occ++ : -1;
       if (proseMode && part) {
         parent.appendChild(document.createTextNode(part));
       } else if (/^[A-Za-z]/.test(part)) {
         const entry = entryFor(part, bookIdx);
+        const aligned = !entry && diveMode !== "kid" &&
+          alignSpanAt(bookIdx, chapter, v, partOcc);
         const b = document.createElement("button");
         b.type = "button";
-        b.className = entry ? "word deep-word" : "word plain-word";
+        b.className = entry ? "word deep-word"
+          : aligned && aligned.num ? "word align-word"
+          : "word plain-word";
         /* Repeated highlight v345: soft mark on
            every match while the repeat bar stands;
            re-renders keep it until dismissed. */
@@ -17941,7 +17951,9 @@ function renderChapter() {
         b.dataset.verse = v;
         b.setAttribute("aria-label", part + (entry
           ? ", traced word, deep dive, "
-          : ", not yet traced, ") +
+          : aligned && aligned.num
+            ? ", aligned in this verse by translator alignment, not form-traced, "
+            : ", not yet traced, ") +
           meta.name + " " + chapter + ":" + v);
         b.addEventListener("click", () => {
           /* Kid digging v98: while a Find it hunt runs,
@@ -18049,7 +18061,9 @@ function renderChapter() {
         if (highlight && v >= highlight.from && v <= highlight.to) {
           span.classList.add("flash");
         }
-        appendWords(span, full.slice(start, end), v);
+        appendWords(span, full.slice(start, end), v,
+          (full.slice(0, start).match(
+            /[A-Za-z]+(?:['\u2019][A-Za-z]+)?/g) || []).length);
         if (!full) {
           const bn = document.createElement("span");
           bn.className = "blank-verse-note";
@@ -29710,16 +29724,15 @@ const PANEL_EXPLAINERS = {
       "dictionary truly carries this exact " +
       "entry word, or save it as a question. The " +
       "empty space is honesty, not a failure. " +
-      "Most untraced words are names, places, or " +
-      "everyday connector words. About 80 in 100 " +
-      "content words in the running text are traced " +
-      "so far (79.8% Old Testament, 81.0% New " +
-      "Testament — counted word by word as they " +
-      "stand, so common words weigh most; a rare " +
-      "word or name you tap is likelier untraced " +
-      "than that number suggests), and the " +
-      "traced set grows by verification, not by " +
-      "filling blanks.",
+      "About 80 in 100 content words are form-traced " +
+      "(79.8% Old Testament, 81.0% New Testament). " +
+      "Most of the rest now carry a dashed underline: " +
+      "the Berean translators' own alignment names the " +
+      "original word this phrase renders in this verse " +
+      "— with that labeled road, 99.8% of Old Testament " +
+      "and 100% of New Testament content words reach a " +
+      "root in their verse. The two numbers are never " +
+      "blended.",
     heavy: "Not yet traced, by the counting rule: " +
       "79.8% of Old Testament (194,508 of 243,710) " +
       "and 81.0% of New Testament (58,608 of " +
@@ -29730,10 +29743,17 @@ const PANEL_EXPLAINERS = {
       "cluster in the untraced remainder, and a " +
       "distinct-vocabulary rate is not claimed. " +
       "Parts of compound words counted, small " +
-      "connector words left out. Most untraced words " +
-      "are names, places, or everyday connector " +
-      "words, and the traced set grows by " +
-      "verification, not by filling blanks. No " +
+      "connector words left out. The bulk of the " +
+      "untraced rest is everyday English rendering many " +
+      "roots, which is why no single root is claimed. " +
+      "Translator alignment (Berean tables, public " +
+      "domain) now labels the original word behind " +
+      "48,787 of those OT and all 13,700 NT occurrences " +
+      "in their verse — occurrence-aligned coverage " +
+      "99.8% OT / 100% NT, a separate claim from the " +
+      "form-traced rates above, never blended. The " +
+      "residual is supplied English with no separate " +
+      "original word, labeled supplied. No " +
       "original word, senses, " +
       "or root picture is claimed here. Dictionary " +
       "pills stand only on an exact Easton (1897) " +
@@ -37072,6 +37092,124 @@ function appendUntracedDictionary(parent, word) {
   });
 }
 
+
+/* Translator alignment v528 (Joshua Dec 28 2026 5:24 PM):
+   Berean translators' own alignment tables (public domain)
+   assign a Strong's number to nearly every untraced content
+   word in its verse. Occurrence alignment, phrase shown
+   whole, labeled — never blended with the form-traced
+   layer (79.8% OT / 81.0% NT stands unchanged); aligned
+   coverage 99.8% OT / 100% NT by the same counting rule.
+   Dashed underline = aligned in this verse; solid =
+   form-traced; dots = neither. Kid rests it. */
+const alignLoaded = { OT: false, NT: false };
+function ensureAlign(testament) {
+  if (alignLoaded[testament]) return Promise.resolve();
+  return ensureShardData("data/align-" +
+    testament.toLowerCase() + ".js",
+    "RADAR_ALIGN_" + testament).then(() => {
+      alignLoaded[testament] = true;
+    });
+}
+function alignSpanAt(bookIdx, ch, v, occ) {
+  const meta = BOOKMETA[bookIdx];
+  if (!meta || !alignLoaded[meta.testament]) return null;
+  const data = window["RADAR_ALIGN_" + meta.testament];
+  const rows = data && data[bookIdx + "." + ch + "." + v];
+  if (!rows) return null;
+  const row = rows.find(r => occ >= r[0] && occ <= r[1]);
+  return row ? { start: row[0], end: row[1],
+    num: row[2], translit: row[3] } : null;
+}
+function appendAlignment(parent, word) {
+  if (diveMode === "kid" || !studyOrigin) return Promise.resolve(false);
+  const meta = BOOKMETA[studyOrigin[0]];
+  if (!meta) return Promise.resolve(false);
+  const slot = document.createElement("div");
+  slot.className = "align-slot";
+  parent.appendChild(slot);
+  const origin = studyOrigin.slice();
+  return ensureAlign(meta.testament).then(() => {
+    if (!slot.isConnected) return false;
+    const text = verseTextAt(origin[0], origin[1], origin[2]) || "";
+    const toks = [...text.matchAll(
+      /[A-Za-z]+(?:['\u2019][A-Za-z]+)?/g)].map(m => m[0]);
+    let occ = -1;
+    if (sheetMark && sheetMark.book === origin[0] &&
+        sheetMark.chapter === origin[1] &&
+        sheetMark.v === origin[2]) occ = sheetMark.occ;
+    let span = occ >= 0
+      ? alignSpanAt(origin[0], origin[1], origin[2], occ) : null;
+    if (!span) {
+      for (let i = 0; i < toks.length; i++) {
+        if (base(toks[i]) === base(word)) {
+          span = alignSpanAt(origin[0], origin[1], origin[2], i);
+          if (span) { occ = i; break; }
+        }
+      }
+    }
+    if (!span) return false;
+    const phrase = toks.slice(span.start, span.end + 1).join(" ");
+    if (!span.num) {
+      const pill = seedPill(slot, "align-supplied",
+        "\u25d0", "Supplied English \u2014 no separate original word",
+        { freshClosed: true, popup: true });
+      const body = document.createElement("p");
+      body.className = "dict-entry";
+      body.textContent = "In this verse, \u201c" + phrase +
+        "\u201d is English the Berean translators supplied \u2014 " +
+        "their alignment tables assign it no separate Hebrew " +
+        "or Greek word. It stays untraced, labeled supplied; " +
+        "nothing is guessed.";
+      pill.body.appendChild(body);
+      return true;
+    }
+    const pill = seedPill(slot, "align",
+      "\u25d0", "In this verse \u2014 translator alignment \u2014 " +
+        span.num,
+      { freshClosed: true, popup: true });
+    const body = document.createElement("p");
+    body.className = "dict-entry";
+    body.textContent = "In this verse, \u201c" + phrase +
+      "\u201d renders " + span.num +
+      (span.translit ? " " + span.translit : "") +
+      " \u2014 the Berean translators' own alignment, public " +
+      "domain. The phrase stands whole: where it spans " +
+      "several English words, they share this one original " +
+      "word. This is occurrence alignment in this verse, " +
+      "not a form-level trace \u2014 this English word can " +
+      "render other roots elsewhere, so its badge stays " +
+      "Not yet traced.";
+    const note = sourceAuditBadge(
+      "Berean alignment tables \u00b7 Public domain",
+      "Plain words: the people who translated the BSB " +
+      "published which original word each English phrase " +
+      "renders, verse by verse. Radar shows that alignment " +
+      "labeled, phrase whole. Form-traced coverage " +
+      "(79.8% OT / 81.0% NT) is a separate, stricter claim " +
+      "and stands unchanged; with alignment, 99.8% of OT " +
+      "and 100% of NT content words carry a labeled root " +
+      "road in their verse. Five verses whose table wording " +
+      "differs from the bundled BSB carry no alignment and " +
+      "stay untraced.");
+    const rowEl = document.createElement("div");
+    rowEl.className = "ref-list";
+    const stack = studyStack.slice(), sra = studyReturnAction;
+    rowEl.appendChild(chipButton(
+      span.num + " \u2014 dig this root",
+      "Open the root dive for " + span.num,
+      () => openLemma(span.num, {
+        hint: { orig: "" },
+        returnLabel: "study tree",
+        returnAction: () => {
+          studyStack = stack; studyOrigin = origin;
+          studyReturnAction = sra; showPanel();
+        }
+      }), "chip untraced-dig-chip"));
+    pill.body.append(body, note, rowEl);
+    return true;
+  }).catch(() => false);
+}
 /* Verse match v257: guarded unique gloss-match
    layer for untraced words — STEPBible tags a
    lemma glossed with this English word in this
@@ -37370,7 +37508,10 @@ function renderPlainWord(word) {
   if (/^[A-Z]/.test(word) && !walk) {
     appendWhoWhereCard(glance, bareForm(word), [word]);
   }
-  appendVerseMatch(glance, word);
+  appendAlignment(glance, word).then(found => {
+    if (!found && glance.isConnected)
+      appendVerseMatch(glance, word);
+  });
   els.panelBody.appendChild(glance);
   /* Reference ribbon stands for untraced words too:
      the verse's tagged words are real even where
@@ -44384,7 +44525,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v527";
+const OFFLINE_CACHE = "radar-reference-completion-v528";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
@@ -44392,8 +44533,9 @@ const OFFLINE_CACHE = "radar-reference-completion-v527";
    supply. Shell files (index/styles/app) are excluded — app.js
    cannot pin its own hash. Manifest digest (sorted
    "path sha256" lines) published in README and Sources. */
-const OFFLINE_MANIFEST_DIGEST = "e238c980044f5c68d773d13bdbd65d78c29326ec8702ccee946c569d735931df";
+const OFFLINE_MANIFEST_DIGEST = "e01ed2ca631e1e933a59580cfeb529d734afbdaf21199889863bec714f32f104";
 const OFFLINE_DATA_DIGESTS = {
+  "data/align-nt.js":"0a0c6e3a40f0c7008dae57287e42a52834809f061faab0d7ccc30cebd9001e89", "data/align-ot.js":"f91567b8383549890249fcdd3924e45331ec93870fcbf8135211f6b9d9fbe69a",
   "data/annotated/1-chronicles.js":"d4cc9dbf3697578ddc60a6ca31061e8023e6fabf2c83c389ccbd3f5d34a7da7b", "data/annotated/1-corinthians.js":"450279e080c991f2fefee974bd180fdfda8d14fb00c1e4fa191678e2125c09be",
   "data/annotated/1-john.js":"bcc068327f56fd7a1b6fe934e265e5fb28d0dcd10e3ea6c21223a5bd17c38c22", "data/annotated/1-kings.js":"19064ee82874e07a09a494a9c09610f4c7115819d0e0aa263efac7538ccbfdf8",
   "data/annotated/1-peter.js":"8c2b5ffdeb95b841dfd2e2b00232ff239c942004a0241773761d5ba3e391796c", "data/annotated/1-samuel.js":"5de32059080be495648abc4fa092b86b40fa6c9692ce7d85afdb2bdf4141b9de",
@@ -44651,7 +44793,9 @@ function offlineFileList() {
     /* Ebooks v457 shelf, Study only */
     "data/ebook-pilgrim.js",
     /* Verse-match shards v257 */
-    "data/verse-match-ot.js", "data/verse-match-nt.js"
+    "data/verse-match-ot.js", "data/verse-match-nt.js",
+    /* Translator alignment shards v528 */
+    "data/align-ot.js", "data/align-nt.js"
   ];
   BOOKMETA.forEach(b => files.push("data/books/" + b.slug + ".js"));
   /* Morphology ribbon v263 shards, Reference only */

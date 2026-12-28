@@ -449,11 +449,24 @@ html[data-dive-mode="kid"] .word::after{
   text-decoration-thickness:1px; text-underline-offset:4px;
   text-decoration-color:color-mix(in srgb, currentColor 55%, transparent); /* v526: was 28% (1.75-2.26:1), now >=3.4:1 */
 }
+/* Translator alignment v528: dashed = aligned in this
+   verse (Berean tables), a third shape beside solid
+   traced and dotted untraced — never color alone. */
+.word.align-word, .align-example{
+  text-decoration-line:underline; text-decoration-style:dashed;
+  text-decoration-thickness:1px; text-underline-offset:4px;
+  text-decoration-color:color-mix(in srgb, currentColor 55%, transparent);
+}
+.word.align-word:hover{
+  text-decoration-style:dashed; text-decoration-thickness:2px;
+  text-decoration-color:color-mix(in srgb, currentColor 75%, transparent);
+}
 .word.plain-word:hover{
   text-decoration-style:dotted; text-decoration-thickness:2px;
   text-decoration-color:color-mix(in srgb, currentColor 75%, transparent);
 }
 html[data-study-marks="off"] .word.deep-word,
+html[data-study-marks="off"] .word.align-word,
 html[data-study-marks="off"] .word.plain-word,
 html[data-study-marks="off"] .word:hover,
 html[data-study-marks="off"] #marksLegend .deep-example,
