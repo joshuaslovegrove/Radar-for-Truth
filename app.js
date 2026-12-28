@@ -1,3 +1,12 @@
+/* Movers 3 v535 (Joshua Dec 28 2026
+   6:40-6:45 PM): thread canvas era stages
+   with verse peeks, connection filters by
+   certainty, study-trail save-path note,
+   Go deeper plan footer (trails/topics/
+   foundations), share capsule URL
+   (verse+word+level+tier, root opens).
+   Default calm; every layer a pill/fold.
+   Cache v535. */
 /* Number-movers 2 v534 (Joshua Dec 28 2026
    6:29-6:35 PM): map/timeline chips,
    collections, delta cache migration +
@@ -4708,7 +4717,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 534;
+const RADAR_BUILD = 535;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -26169,6 +26178,19 @@ function openStudy(node, origin, returnAction, mark) {
     : null;
   recordDive(node, studyOrigin,
     mark ? mark.word : null, mark ? mark.occ : -1);
+  /* Study trail v535: verse, then root. */
+  try {
+    if (typeof crumbPush === "function" &&
+        node.type === "entry" && byId[node.id]) {
+      crumbPush(refText(studyOrigin), () =>
+        showView("read"));
+      const nums = parseStrongsNumbers(
+        byId[node.id].strongs);
+      crumbPush(byId[node.id].label +
+        (nums.length ? " (" + nums[0] + ")" : ""),
+        () => showPanel());
+    }
+  } catch (err) {}
   showPanel();
   if (typeof syncDeepLink === "function") {
     if (syncDeepLink(true)) panelHistoryDepth += 1;
@@ -28468,7 +28490,9 @@ function renderPanel() {
   shareBtn.addEventListener("click", () =>
     shareTextSnippet(wordShareText(node) + "\n" +
       shareUrl(studyOrigin[0], studyOrigin[1],
-        studyOrigin[2], currentDiveStrongs()),
+        studyOrigin[2], currentDiveStrongs(),
+        { word: byId[node.id]
+          ? byId[node.id].label : "" }),
       shareBtn));
   if (els.panelFoot) footMenuBody.appendChild(shareBtn);
   else foot.appendChild(shareBtn);
@@ -28497,7 +28521,9 @@ function renderPanel() {
   copyLinkBtn.addEventListener("click", () => {
     copyTextToClipboard(shareUrl(studyOrigin[0],
       studyOrigin[1], studyOrigin[2],
-      currentDiveStrongs())).then(ok => {
+      currentDiveStrongs(),
+      { word: byId[node.id]
+        ? byId[node.id].label : "" })).then(ok => {
       copyLinkBtn.textContent = ok
         ? "Link copied \u2713" : "Copy failed \u2014 tap to try again";
       setTimeout(() => {
@@ -35663,6 +35689,9 @@ function appendBranchConnections(slot, e) {
   if (row.children.length) slot.appendChild(row);
   /* Shared connection system v518: the word's
      whole map stands in Branch, inline. */
+  slot.appendChild(connToggle(
+    "Thread through Scripture",
+    () => renderThreadCanvas(e)));
   slot.appendChild(connToggle("Connections map",
     () => renderConnectionMap(
       connNode("word",
@@ -35692,6 +35721,9 @@ function paintCrumb() {
   if (crumbStack.length < 2 || readersView ||
       readerModeOn()) {
     if (pill) pill.remove();
+    const sp = document.getElementById(
+      "crumbSavePath");
+    if (sp) sp.remove();
     return;
   }
   if (!pill) {
@@ -35708,6 +35740,24 @@ function paintCrumb() {
     const bar = els.returnBar;
     if (bar) bar.insertBefore(pill, els.returnDismiss);
   }
+  let saveBtn = document.getElementById(
+    "crumbSavePath");
+  if (!saveBtn) {
+    saveBtn = document.createElement("button");
+    saveBtn.type = "button";
+    saveBtn.id = "crumbSavePath";
+    saveBtn.className = "btn crumb-save-path";
+    saveBtn.textContent = "\u270e Save path";
+    saveBtn.setAttribute("aria-label",
+      "Save this study path as a Journal note");
+    saveBtn.addEventListener("click", () =>
+      saveStudyPath(saveBtn));
+    const bar2 = els.returnBar;
+    if (bar2) bar2.insertBefore(saveBtn,
+      els.returnDismiss);
+  }
+  saveBtn.disabled = false;
+  saveBtn.textContent = "\u270e Save path";
   const labels = crumbStack.map(c => c.label).join(" \u2192 ");
   pill.textContent = labels;
   pill.setAttribute("aria-label",
@@ -35721,6 +35771,38 @@ function paintCrumb() {
 function crumbClear() {
   crumbStack = [];
   paintCrumb();
+}
+/* Study trail recorder v535: the breadcrumb
+   train is the session path (verse, root,
+   dictionary, journal). One tap saves the
+   whole chain as a Journal note, tagged
+   #StudyTrail. Locked journal refuses in
+   plain words; nothing is saved silently. */
+function saveStudyPath(btn) {
+  if (crumbStack.length < 2) return;
+  if (journalLockedNow()) {
+    if (btn) btn.textContent = "Journal locked";
+    return;
+  }
+  const entries = journalEntries();
+  const chain = crumbStack.map(c => c.label)
+    .join(" \u2192 ");
+  const entry = { id: uniqueEntryId(entries),
+    date: todayLabel(),
+    ref: refText([bookIdx, chapter, anchorVerse]),
+    text: "Study trail: " + chain,
+    tags: ["#StudyTrail"] };
+  entries.push(entry);
+  if (!saveJournal(entries)) {
+    if (btn) btn.textContent = "Save failed";
+    return;
+  }
+  if (btn) {
+    btn.textContent = "\u2713 Path saved";
+    btn.disabled = true;
+  }
+  if (typeof renderJournal === "function")
+    renderJournal();
 }
 /* Auto-tag v515: context tag from where the
    note was written. Additive entry.tags,
@@ -36203,6 +36285,20 @@ function connectionsForVerse(ref, text) {
       () => openStudy({ type: "entry", id: firstWord.id },
         ref.slice(), () => showView("read"))));
   }
+  if (firstWord && diveMode !== "kid") {
+    edges.push(connEdge(source,
+      connNode("commentary", "treasury-" +
+        ref.join("."),
+        "Treasury cross-references"),
+      "treasury cross-references", "historical",
+      "Treasury of Scripture Knowledge (c. 1830) " +
+        "see-also verses stand in Branch " +
+        "(Expand & Reference) — historical " +
+        "cross-references, labeled, never Scripture.",
+      () => openStudy({ type: "entry",
+        id: firstWord.id }, ref.slice(),
+        () => showView("read"))));
+  }
   return connDedupe(edges.concat(
     connJournalEdges(source, [refText(ref)])), 12);
 }
@@ -36409,26 +36505,51 @@ function connectionsForPlanPortion(days, day) {
     const g = CHAPTER_OFFSETS[idx] + ch;
     return g >= p.from && g <= p.to;
   };
+  /* Go deeper v535: 2-3 doors each kind,
+     anchored in the chapters just read. */
   const edges = [];
+  let topicCount = 0;
   connTopics().forEach(topic => {
+    if (topicCount >= 2) return;
     if ((topic.verses || []).some(v =>
         inPortion(v.book, v.ch))) {
+      topicCount++;
       edges.push(connTopicEdge(source, topic,
         "A verse this topic carries stands in " +
         "today's portion."));
     }
   });
+  let trailCount = 0;
   GUIDED_TRAILS.forEach(trail => {
+    if (trailCount >= 2) return;
     const idx = trail.stops.findIndex(st =>
       inPortion(st.book, st.ch));
-    if (idx >= 0) edges.push(connEdge(source,
+    if (idx >= 0) { trailCount++;
+      edges.push(connEdge(source,
       connNode("trail", trail.id,
         "Trail: " + trail.name),
       "guided trail", "editorial",
       "Stop " + (idx + 1) + " reads inside " +
         "today's portion.",
-      () => openGuidedTrailStop(trail.id, idx)));
+      () => openGuidedTrailStop(trail.id, idx))); }
   });
+  let foundCount = 0;
+  ((window.RADAR_FOUNDATIONS &&
+    window.RADAR_FOUNDATIONS.worksheets) || [])
+    .forEach(sheet => {
+      if (foundCount >= 2) return;
+      const hit = (sheet.questions || []).some(q =>
+        q.ref && inPortion(q.ref.book, q.ref.ch));
+      if (hit) { foundCount++;
+        edges.push(connEdge(source,
+          connNode("foundations", sheet.id,
+            "Foundations #" + sheet.n + " — " +
+              sheet.title),
+          "foundations", "editorial",
+          "Studies a verse inside today's portion.",
+          () => { showView("foundations");
+            openWorksheet(sheet.id); })); }
+    });
   edges.push(connEdge(source,
     connNode("journal", "prompt",
       "Write in Journal"),
@@ -36438,6 +36559,138 @@ function connectionsForPlanPortion(days, day) {
     () => { showView("journal");
       setJournalMode("note"); }));
   return connDedupe(edges, 12);
+}
+/* Thread canvas v535: one root traced era
+   by era from the lemma index itself —
+   first mention, Law & History, Poetry &
+   Wisdom, Prophets, Gospels, Acts & Letters.
+   Every stage node peeks its first exact BSB
+   verse inline; an empty stage says so (a
+   Hebrew root has no Greek-tagged verses —
+   no echo is guessed across languages).
+   Certainty on every node: original-language
+   match, STEPBible word matching. */
+const THREAD_STAGES = [
+  ["Law & History", 0, 16],
+  ["Poetry & Wisdom", 17, 21],
+  ["Prophets", 22, 38],
+  ["Gospels", 39, 42],
+  ["Acts & Letters", 43, 65]];
+function renderThreadCanvas(e) {
+  const wrap = document.createElement("div");
+  wrap.className = "thread-canvas";
+  const nums = parseStrongsNumbers(e.strongs);
+  const head = document.createElement("p");
+  head.className = "connection-map-head";
+  head.textContent = "Thread — " + e.label +
+    (nums.length ? " (" + nums.join(", ") + ")" : "");
+  const note = document.createElement("p");
+  note.className = "note thread-canvas-note";
+  note.textContent = "\u25cf Original-language " +
+    "match — verses tagged this root in " +
+    "STEPBible word matching, era by era. " +
+    "Tap a stage to peek its first verse.";
+  wrap.append(head, note);
+  const host = document.createElement("div");
+  host.className = "thread-stages";
+  host.textContent = "Tracing the thread\u2026";
+  wrap.appendChild(host);
+  const num = nums[0];
+  if (!num) {
+    host.textContent = "No Strong's number " +
+      "stands for this word — no thread guessed.";
+    return wrap;
+  }
+  ensureLemma(num).then(entry => {
+    host.innerHTML = "";
+    if (!entry || !entry.v) {
+      host.textContent = "No verses are tagged " +
+        num + " — nothing is guessed.";
+      return;
+    }
+    const refs = [...new Set(entry.v.split(" ")
+      .map(part => part.split(":")[0]))]
+      .map(r => r.split(".").map(Number));
+    const stageRow = (name, stageRefs, first) => {
+      const row = document.createElement("div");
+      row.className = "thread-stage";
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "btn thread-stage-btn";
+      btn.setAttribute("aria-expanded", "false");
+      btn.textContent = (first ? "\u2605 " : "") +
+        name + " \u00b7 " + stageRefs.length +
+        (stageRefs.length === 1 ? " verse" : " verses") +
+        (stageRefs.length
+          ? " \u00b7 first " + refText(stageRefs[0])
+          : "");
+      btn.setAttribute("aria-label", name + ": " +
+        stageRefs.length + " verses tagged " + num +
+        (stageRefs.length
+          ? ". Tap to peek " + refText(stageRefs[0])
+          : ". No verse tagged here"));
+      const peek = document.createElement("div");
+      peek.className = "thread-peek hidden";
+      btn.addEventListener("click", () => {
+        const open = peek.classList.toggle(
+          "hidden") === false;
+        btn.setAttribute("aria-expanded",
+          String(open));
+        if (!open || peek.childElementCount) return;
+        if (!stageRefs.length) {
+          peek.textContent = "No verse tagged " +
+            num + " stands in " + name +
+            (num[0] === "H" &&
+             (name === "Gospels" ||
+              name === "Acts & Letters")
+              ? " — the New Testament word is " +
+                "Greek, a different root; no echo " +
+                "is guessed across languages."
+              : ".");
+          return;
+        }
+        const ref = stageRefs[0];
+        const txt = document.createElement("p");
+        txt.className = "thread-peek-text";
+        txt.textContent = "Loading " +
+          refText(ref) + "\u2026";
+        const openBtn = document.createElement(
+          "button");
+        openBtn.type = "button";
+        openBtn.className = "btn thread-peek-open";
+        openBtn.textContent = "Open " + refText(ref);
+        openBtn.addEventListener("click", () =>
+          connOpenVerse(ref, "Thread — " + e.label));
+        peek.append(txt, openBtn);
+        ensureBook(ref[0]).then(() => {
+          const data = window.RADAR_BOOKS &&
+            window.RADAR_BOOKS[BOOKMETA[ref[0]].name];
+          const t = data && data.chapters &&
+            data.chapters[ref[1] - 1] &&
+            data.chapters[ref[1] - 1][ref[2] - 1];
+          txt.textContent = t
+            ? refText(ref) + " (BSB): \u201c" + t + "\u201d"
+            : "Verse text could not be loaded.";
+        }).catch(() => {
+          txt.textContent =
+            "Verse text could not be loaded.";
+        });
+      });
+      row.append(btn, peek);
+      return row;
+    };
+    host.appendChild(stageRow("First mention",
+      refs.slice(0, 1), true));
+    THREAD_STAGES.forEach(([name, lo, hi]) => {
+      host.appendChild(stageRow(name,
+        refs.filter(r => r[0] >= lo && r[0] <= hi),
+        false));
+    });
+  }).catch(() => {
+    host.textContent = "The thread could not " +
+      "load — check the connection and try again.";
+  });
+  return wrap;
 }
 /* Visual relationship graph: center node, edge
    nodes around it, lines between — every node a
@@ -36471,6 +36724,60 @@ function renderConnectionMap(center, edges, opts) {
     CONN_CERTAINTY[k].glyph + " " +
     CONN_CERTAINTY[k].label).join(" · ");
   wrap.appendChild(legend);
+  /* Filters v535: isolate one relationship
+     kind — direct Scripture, shared lemma,
+     historical/Treasury, editorial, your
+     notes. Shape + words, aria-pressed. */
+  const FILTER_LABELS = { scripture:
+      "Direct Scripture", original: "Shared lemma",
+    historical: "Historical / Treasury",
+    editorial: "Editorial", personal: "Your notes" };
+  let connFilter = "all";
+  const filterRow = document.createElement("div");
+  filterRow.className =
+    "ref-list pill-wrap connection-filters";
+  const paintFilter = () => {
+    filterRow.innerHTML = "";
+    ["all"].concat(used).forEach(k => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "chip connection-filter" +
+        (connFilter === k ? " selected" : "");
+      b.textContent = k === "all" ? "All"
+        : CONN_CERTAINTY[k].glyph + " " +
+          FILTER_LABELS[k];
+      b.setAttribute("aria-pressed",
+        String(connFilter === k));
+      b.setAttribute("aria-label",
+        "Show " + (k === "all"
+          ? "all connections"
+          : FILTER_LABELS[k] + " connections only"));
+      b.addEventListener("click", () => {
+        connFilter = k;
+        paintFilter();
+        paintMap();
+      });
+      filterRow.appendChild(b);
+    });
+  };
+  wrap.appendChild(filterRow);
+  const mapHost = document.createElement("div");
+  mapHost.className = "connection-map-host";
+  wrap.appendChild(mapHost);
+  const paintMap = () => {
+  mapHost.innerHTML = "";
+  const edgesAll = edges;
+  edges = connFilter === "all" ? edgesAll
+    : edgesAll.filter(e => e.certainty === connFilter);
+  if (!edges.length) {
+    const none2 = document.createElement("p");
+    none2.className = "note";
+    none2.textContent = "No connections of this " +
+      "kind stand here.";
+    mapHost.appendChild(none2);
+    edges = edgesAll;
+    return;
+  }
   const graph = document.createElement("div");
   graph.className = "connection-graph";
   graph.setAttribute("role", "group");
@@ -36545,14 +36852,14 @@ function renderConnectionMap(center, edges, opts) {
       opts.centerAction);
   else centerBtn.disabled = true;
   graph.appendChild(centerBtn);
-  wrap.appendChild(graph);
+  mapHost.appendChild(graph);
   if (edges.length > shown.length) {
     const more = document.createElement("p");
     more.className = "note connection-map-more";
     more.textContent = "Map shows " + shown.length +
       " of " + edges.length +
       " connections — every one stands in the list.";
-    wrap.appendChild(more);
+    mapHost.appendChild(more);
   }
   const list = document.createElement("div");
   list.className = "connection-list";
@@ -36583,7 +36890,11 @@ function renderConnectionMap(center, edges, opts) {
     }
     list.appendChild(row);
   });
-  wrap.appendChild(list);
+  mapHost.appendChild(list);
+  edges = edgesAll;
+  };
+  paintFilter();
+  paintMap();
   return wrap;
 }
 /* One quiet toggle pill + inline map, the same
@@ -41014,7 +41325,7 @@ function renderPortionBar() {
   btn.addEventListener("click", portionBarTap);
   bar.appendChild(btn);
   bar.appendChild(connToggle(
-    "Connections — today's portion",
+    "Go deeper on this chapter",
     () => renderConnectionMap(
       connNode("plan",
         planContext.days + "-" + planContext.day,
@@ -44976,7 +45287,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v534";
+const OFFLINE_CACHE = "radar-reference-completion-v535";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
@@ -45876,9 +46187,9 @@ const SHARE_STUB_CHAPTERS = new Set((
   "Philippians 4|Colossians 3|Hebrews 11|" +
   "James 1|1 Peter 5|1 John 4|Revelation 21|" +
   "Revelation 22").split("|"));
-function shareUrl(b, c, v, strongs) {
+function shareUrl(b, c, v, strongs, capsule) {
   const name = BOOKMETA[b].name;
-  if (!strongs && (v || 1) === 1 &&
+  if (!strongs && !capsule && (v || 1) === 1 &&
       SHARE_STUB_CHAPTERS.has(name + " " + c) &&
       !sessionDiveMode && !trailReturn) {
     const slug = name.toLowerCase()
@@ -45887,14 +46198,29 @@ function shareUrl(b, c, v, strongs) {
     return deepLinkBase() + "c/" + slug +
       "-" + c + ".html";
   }
-  return deepLinkUrl(b, c, v, strongs);
+  return deepLinkUrl(b, c, v, strongs, capsule);
 }
-function deepLinkUrl(b, c, v, strongs) {
+/* Share capsule v535: verse + word + level +
+   tier ride the URL, stateless. The recipient
+   opens the exact verse with the root card
+   open, at the sender's level and reading
+   tier for that visit only — saved settings
+   untouched. */
+function deepLinkUrl(b, c, v, strongs, capsule) {
   const q = new URLSearchParams();
   q.set("book", BOOKMETA[b].name);
   q.set("chapter", String(c));
   q.set("verse", String(v || 1));
   if (strongs) q.set("strongs", strongs);
+  if (capsule) {
+    if (capsule.word) q.set("word", capsule.word);
+    q.set("level", { kid: "kid", light: "guided",
+      expand: "expand",
+      heavy: "reference" }[diveMode] || "guided");
+    const tier = effectiveReadingTier();
+    if (tier && tier !== "standard")
+      q.set("tier", tier);
+  }
   if (sessionDiveMode) {
     q.set("mode", { kid: "kid", light: "guided",
       expand: "expand",
@@ -45997,7 +46323,8 @@ function parseDeepLink(search) {
   const q = new URLSearchParams(search || "");
   const out = { bookIdx: -1, chapter: 0, verse: 0,
     verseEnd: 0,
-    strongs: "", mode: "", invalid: false,
+    strongs: "", mode: "", word: "", tier: "",
+    invalid: false,
     any: false, problems: [], suggestion: -1,
     fromTrail: false, milestone: "", popup: "" };
   /* URL chain v495: parameter names read
@@ -46016,7 +46343,29 @@ function parseDeepLink(search) {
   const vRaw = normalizeDigits(param("verse") || "").trim();
   const sRaw = normalizeDigits(param("strongs") || "").trim();
   if (has("book") || has("chapter") || has("verse") ||
-      has("strongs") || has("mode")) out.any = true;
+      has("strongs") || has("mode") || has("word") ||
+      has("level") || has("tier")) out.any = true;
+  if (has("word")) {
+    const wRaw = (param("word") || "").trim();
+    if (/^[A-Za-z][A-Za-z' -]{0,40}$/.test(wRaw))
+      out.word = wRaw.toLowerCase();
+    else if (wRaw) {
+      out.invalid = true;
+      out.problems.push("the word could not be read");
+    }
+  }
+  if (has("tier")) {
+    const tRaw = (param("tier") || "").trim()
+      .toLowerCase();
+    const tiers = { standard: "standard",
+      bsb: "standard", literal: "literal",
+      majority: "majority", annotated: "annotated" };
+    if (tiers[tRaw]) out.tier = tiers[tRaw];
+    else {
+      out.invalid = true;
+      out.problems.push("the tier could not be read");
+    }
+  }
   if ((param("from") || "").trim().toLowerCase() ===
       "trail") {
     out.fromTrail = true;
@@ -46027,9 +46376,9 @@ function parseDeepLink(search) {
     if ((param("popup") || "").trim().toLowerCase() ===
         "verse") out.popup = "verse";
   }
-  if (has("mode")) {
-    const mRaw = (param("mode") || "").trim()
-      .toLowerCase();
+  if (has("mode") || has("level")) {
+    const mRaw = (param("mode") || param("level") ||
+      "").trim().toLowerCase();
     const modes = { kid: "kid", guided: "light",
       light: "light", expand: "expand",
       reference: "heavy", heavy: "heavy" };
@@ -46404,6 +46753,7 @@ function deepLinkHintText(link) {
       ? " Everything stands open for this visit."
       : "");
 }
+let bootCapsuleWord = "";
 function applyDeepLinkBoot() {
   const link = parseDeepLink(location.search);
   if (!link.any) return "";
@@ -46411,6 +46761,12 @@ function applyDeepLinkBoot() {
     sessionDiveMode = link.mode;
     diveMode = link.mode;
   }
+  if (link.tier) {
+    /* Capsule tier: this visit only, the
+       saved reading tier is untouched. */
+    readingTier = link.tier;
+  }
+  if (link.word) bootCapsuleWord = link.word;
   if (link.fromTrail)
     trailReturn = { milestone: link.milestone,
       popup: link.popup || "" };
@@ -47440,6 +47796,19 @@ paintTrailFocus();
 paintDeepLinkNote(); /* v247: dock/note paint with the chapter, no 700ms pop-in */
 if (bootStrongs) {
   setTimeout(() => openDeepLinkDive(bootStrongs), 600);
+} else if (bootCapsuleWord) {
+  /* Capsule word without a Strong's number:
+     open that word's dive at the shared verse
+     when it truly stands there; otherwise the
+     verse stands and nothing is guessed. */
+  setTimeout(() => {
+    try {
+      const e = entryFor(bootCapsuleWord, bookIdx);
+      if (e) openStudy({ type: "entry", id: e.id },
+        [bookIdx, chapter, anchorVerse],
+        () => showView("read"));
+    } catch (err) {}
+  }, 600);
 }
 setupFirstChapter();
 paintGuideStartArrival();

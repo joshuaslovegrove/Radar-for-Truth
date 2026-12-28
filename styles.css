@@ -8060,3 +8060,11 @@ html[data-display="eink"] *{transition:none !important;animation:none !important
 .mini-label{fill:var(--text);font-size:6px;font-weight:800}
 .mini-era{fill:var(--chip);stroke:var(--control-border)}
 .mini-era-label{fill:var(--text);font-size:3.4px}
+
+/* Movers 3 v535: thread canvas, filters, save path */
+.thread-stages{display:flex;flex-direction:column;gap:.4rem;margin-top:.5rem}
+.thread-stage-btn{width:100%;text-align:left}
+.thread-peek{padding:.5rem .25rem}
+.connection-filters{margin:.4rem 0}
+.connection-filter.selected{font-weight:700;text-decoration:underline}
+.crumb-save-path{white-space:nowrap}
