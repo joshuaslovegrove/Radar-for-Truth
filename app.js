@@ -1,3 +1,16 @@
+/* Grok remaining v477 (Joshua Dec 28 2026
+   1:06 AM, fix what's real): a plain shared
+   passage lands clean — highlighted verse and
+   heading name it, no chip to dismiss; the
+   note stands only when a mode rides the link,
+   on Trail visits, or when part of the link
+   could not be read. Study seeds note maps
+   the verse tools (Root/Branch/Fruit, Treasury
+   & commentary in Branch) so they are findable
+   without hunting. Rest of Grok's list is
+   rules by design (offline/backup opt-in, no
+   account) or honest limits (coverage, tiers).
+   Cache v477. */
 /* Grok friction v476 (Joshua Dec 28 2026
    12:54 AM, fix what's real): install note
    waits for a return visit and never stacks
@@ -3960,7 +3973,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 476;
+const RADAR_BUILD = 477;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -12209,6 +12222,19 @@ let studyPopupChoosing = false;
 let studyPopupScrollY = 0;
 let studyPopupPrevOverflow = null;
 function paintStudySeeds() {
+  /* Grok remaining v477: one map line above
+     the seeds names where the verse tools
+     wait, so Treasury/commentary are findable
+     without hunting; Kid wording names only
+     the seeds Kid actually sees. */
+  const seedsNote = $("studySeedsNote");
+  if (seedsNote) seedsNote.textContent =
+    diveMode === "kid"
+      ? "Tap a word in Read to dig. Seeds " +
+        "below open trails, topics & plans."
+      : "Tap a word in Read \u2014 Root, Branch, " +
+        "Fruit. Treasury & commentary stand " +
+        "in Branch (Expand & Reference).";
   ["concordance", "ebooks"].forEach(seedName => {
     const pill = document.querySelector(
       '[data-study-seed="' + seedName + '"]');
@@ -40628,7 +40654,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v476";
+const OFFLINE_CACHE = "radar-reference-completion-v477";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
@@ -41957,6 +41983,17 @@ function deepLinkHintText(link) {
      onboarding wall in front of it. Trail visits
      keep their own wording below. */
   if (link.bookIdx >= 0 && !link.fromTrail) {
+    /* Grok remaining v477: a plain shared
+       passage needs no chip — the highlighted
+       verse and heading name it, and the
+       first-run legend teaches word taps.
+       The note stands only when the link
+       changes something the reader should
+       know: a mode for this visit. The
+       classroom standing open is a benefit,
+       not a warning, and needs no chip. */
+    if (!link.mode)
+      return "";
     const ref = BOOKMETA[link.bookIdx].name + " " +
       (link.chapter || 1) + ":" + (link.verse || 1) +
       (link.verseEnd ? "\u2013" + link.verseEnd : "");
@@ -42041,7 +42078,9 @@ function applyDeepLinkBoot() {
         : "") +
       " — showing the nearest true place, " +
       BOOKMETA[bookIdx].name + " " + chapter + ":" +
-      anchorVerse + ". " + deepLinkHintText(link);
+      anchorVerse + "." +
+      (deepLinkHintText(link)
+        ? " " + deepLinkHintText(link) : "");
   }
   return link.strongs;
 }

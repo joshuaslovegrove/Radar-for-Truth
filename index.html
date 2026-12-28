@@ -201,7 +201,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         <button id="settingsListenSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Listen</strong><span id="settingsListenStatus">Normal speed</span></button>
         <button id="settingsBackupSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Backup</strong><span id="settingsBackupStatus">Never backed up</span></button>
         <button id="settingsOfflineSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Offline</strong><span id="settingsOfflineStatus">Offline: checking…</span></button>
-        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v476 · licenses</span></button>
+        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v477 · licenses</span></button>
         <button id="howtoBtn" class="settings-seed-pill settings-guide-seed" type="button"
           data-guide-context="settings" aria-haspopup="dialog"
           aria-expanded="false" aria-controls="seedPopup"
@@ -399,8 +399,8 @@ What happened, or what I wish for:</textarea>
       </div>
       <div id="settingsSourcesBody" class="settings-popup-body hidden">
         <p class="study-popup-intro">Where every word and source comes from.</p>
-        <p class="aa-version">Radar for Truth — v476</p>
-        <p class="note">You are running v476. <a href="https://github.com/joshuaslovegrove/Radar-for-Truth/releases/latest" target="_blank" rel="noopener">Check for a newer Android app</a> — only when you tap; Radar never checks on its own and sends nothing.</p>
+        <p class="aa-version">Radar for Truth — v477</p>
+        <p class="note">You are running v477. <a href="https://github.com/joshuaslovegrove/Radar-for-Truth/releases/latest" target="_blank" rel="noopener">Check for a newer Android app</a> — only when you tap; Radar never checks on its own and sends nothing.</p>
         <div class="study-popup-choices">
           <button id="bsbCountsChoice" class="study-popup-choice"
             type="button" aria-haspopup="dialog"
@@ -1093,6 +1093,18 @@ What happened, or what I wish for:</textarea>
               nt.indexOf(canonical) >= 0
             ? "Greek" : "Hebrew";
         var hint = document.getElementById("deepLinkHint");
+        /* Grok remaining v477: a plain shared
+           passage lands clean, no chip; the
+           note stands for Trail Kid visits, a
+           mode riding the link, or a word link. */
+        var modeParam = (q.get("mode") || "").toLowerCase();
+        var modeLabels = { kid: "Kid", guided: "Guided",
+          light: "Guided", expand: "Expand",
+          reference: "Reference", heavy: "Reference" };
+        var plainShared = canonical &&
+          q.get("from") !== "trail" &&
+          !modeLabels[modeParam];
+        if (plainShared) return;
         document.getElementById("deepLinkHintText").textContent =
           q.get("from") === "trail" && q.get("mode") === "kid"
           ? "Kid mode for this visit \u2014 your saved mode is unchanged. " +
@@ -1105,7 +1117,12 @@ What happened, or what I wish for:</textarea>
             ? "Shared passage: " + canonical + " " + chapter +
               ":" + verse +
               (verseEnd > verse ? "\u2013" + verseEnd : "") +
-              " \u00b7 Tap any word to dig."
+              " \u00b7 Tap any word to dig." +
+              (modeLabels[modeParam]
+                ? " " + modeLabels[modeParam] +
+                  " mode for this visit \u2014 your " +
+                  "saved mode is unchanged."
+                : "")
             : "Tap any word — traced words show their " + language + " root, untraced words say so plainly.";
         /* Soften banners v354: a dismissed
            shared-passage note stays dismissed on
@@ -1275,7 +1292,7 @@ What happened, or what I wish for:</textarea>
            below the pills. Close returns to the seed,
            Study untouched underneath. Pickup and the
            garden rest after the seeds, garden last. -->
-      <p class="study-seeds-note">Radar selection · Scripture quoted exactly.</p>
+      <p class="study-seeds-note" id="studySeedsNote">Tap a word in Read — Root, Branch, Fruit. Treasury &amp; commentary stand in Branch (Expand &amp; Reference).</p>
       <div class="study-seeds" role="group" aria-label="Study sections">
         <button class="study-seed-pill" type="button" data-study-seed="trails" aria-haspopup="dialog"
           aria-expanded="false" aria-controls="seedPopup">

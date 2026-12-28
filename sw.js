@@ -1,4 +1,4 @@
-/* v476 Grok friction (install note return-visit, waiting seeds, journal open wording, offline counts; build announcement 476). */
+/* v477 Grok remaining (plain shared passage lands clean, Study verse-tool map; build announcement 477). */
 /* v475 Bold text toggle (reader choice, semibold default; build announcement 475). */
 /* v469 Meta second-order friction (restore rehearsal, prose reading, tap-weighted coverage, PIN delay, provenance labels; build announcement 468). */
 /* v467 Meta ranked friction (backup before first entry, no-reset wording, diff severity, diagnostic email; build announcement 467). */
@@ -852,7 +852,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v476";
+const CACHE = "radar-reference-completion-v477";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
@@ -898,7 +898,7 @@ self.addEventListener("activate", e => {
          claim() already fired. */
       try {
         client.postMessage({ type: "radar-build-active",
-          build: 476 });
+          build: 477 });
       } catch (e) { /* tab already gone */ }
     })).catch(() => {}));
 });

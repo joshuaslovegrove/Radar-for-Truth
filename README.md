@@ -10605,6 +10605,23 @@ via OpenBible.info are CC BY 4.0. Full list in
     optional; offline short status
     carries the kept-file count instead
     of bare partly kept. Cache v476.
+225ig. Grok remaining v477 (Joshua
+    Dec 28 2026, 1:06 AM, fix what's
+    real). Grok's remaining cons checked:
+    offline/backup opt-in and no account
+    are rules by design; coverage and
+    early-draft tiers are honest limits,
+    named, never guessed past. Real
+    friction fixed: a plain shared
+    passage lands clean — highlighted
+    verse and heading name it, no chip
+    to dismiss (note stands for a mode
+    riding the link, Trail visits, or an
+    unreadable link part); Study seeds
+    note maps the verse tools — Root,
+    Branch, Fruit, Treasury & commentary
+    in Branch — so advanced tools are
+    findable without hunting. Cache v477.
 
 ## Design hierarchy (for builders)
 
