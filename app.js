@@ -1,3 +1,12 @@
+/* Storage shrink v542 (Joshua Dec 28 2026
+   7:24-7:25 PM): Majority delta-encoded
+   against BSB (4.04 MB -> 0.30 MB; Full
+   about 114 MB). Morphology already tuple/
+   dictionary-encoded; Literal delta gains
+   nothing (186 identical verses); gzip
+   blobs in Cache rested — breaks pinned
+   digest check for no reader gain beyond
+   delta. Cache v542. */
 /* DOM/history v541 (Joshua Dec 28 2026
    7:19-7:20 PM): shells already static,
    inner swapped; pushState router stood.
@@ -4768,7 +4777,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 541;
+const RADAR_BUILD = 542;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -13032,7 +13041,7 @@ const SETTINGS_SEEDS = [
   ["backup", "settingsBackupSeed", "settingsBackupBody",
    "Backup — export and import"],
   ["offline", "settingsOfflineSeed", "settingsOfflineBody",
-   "Offline — Core (about 11 MB) / Full (about 117 MB) and install"],
+   "Offline — Core (about 11 MB) / Full (about 114 MB) and install"],
   ["sources", "settingsSourcesSeed", "settingsSourcesBody",
    "Sources & credits"],
   ["request", "settingsRequestSeed", "settingsRequestBody",
@@ -21119,7 +21128,27 @@ function ensureTier(tier, bookIdx) {
   };
   if (ok()) return Promise.resolve();
   const src = "data/" + tier + "/" + meta.slug + ".js";
-  return loadShard(src).then(() => {
+  /* Delta tier v542: Majority shards store only
+     verses that differ from the BSB (OT identical,
+     1,548 NT differ) — expand against the BSB book
+     on load; expanded text is the exact MSB. */
+  const expandDelta = () => {
+    const d = storeObj[meta.name];
+    if (!d || !d.delta || Array.isArray(d.chapters)) return;
+    const base = window.RADAR_BOOKS[meta.name];
+    if (!base || !Array.isArray(base.chapters)) return;
+    d.chapters = base.chapters.map((ch, ci) =>
+      ch.map((t, vi) => {
+        const k = (ci + 1) + ":" + (vi + 1);
+        return Object.prototype.hasOwnProperty.call(d.delta, k)
+          ? d.delta[k] : t;
+      }));
+    delete d.delta;
+  };
+  return Promise.all([loadShard(src),
+    tier === "majority" ? ensureBook(bookIdx)
+      : Promise.resolve()]).then(() => {
+    expandDelta();
     if (!ok()) {
       delete storeObj[meta.name];
       forgetShard(src);
@@ -45521,7 +45550,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v541";
+const OFFLINE_CACHE = "radar-reference-completion-v542";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
@@ -45529,7 +45558,7 @@ const OFFLINE_CACHE = "radar-reference-completion-v541";
    supply. Shell files (index/styles/app) are excluded — app.js
    cannot pin its own hash. Manifest digest (sorted
    "path sha256" lines) published in README and Sources. */
-const OFFLINE_MANIFEST_DIGEST = "e01ed2ca631e1e933a59580cfeb529d734afbdaf21199889863bec714f32f104";
+const OFFLINE_MANIFEST_DIGEST = "c17e682200b43022772adf2b3a217f0876bd1620c4fbb167573daacf4d12a199";
 const OFFLINE_DATA_DIGESTS = {
   "data/align-nt.js":"0a0c6e3a40f0c7008dae57287e42a52834809f061faab0d7ccc30cebd9001e89", "data/align-ot.js":"f91567b8383549890249fcdd3924e45331ec93870fcbf8135211f6b9d9fbe69a",
   "data/annotated/1-chronicles.js":"d4cc9dbf3697578ddc60a6ca31061e8023e6fabf2c83c389ccbd3f5d34a7da7b", "data/annotated/1-corinthians.js":"450279e080c991f2fefee974bd180fdfda8d14fb00c1e4fa191678e2125c09be",
@@ -45656,40 +45685,40 @@ const OFFLINE_DATA_DIGESTS = {
   "data/literal/revelation.js":"1b4aa5994131d327341c8d88e5073a9ce6ca400aebe3808ad2e1e7f6037e4f14", "data/literal/romans.js":"2fab9676a2b6f9580f26bc8cad69a0c68c65b214aca612bd7e398d4f8eb862d5",
   "data/literal/ruth.js":"f7e9cb5fecc02836dbc88a0d1dfc98bc82a0f97f6f02d708ea6fe67001fb151b", "data/literal/song-of-solomon.js":"c0cd1ba322e371bddf3797184286b242ab0fdf3e3da897370c5d784d514b8416",
   "data/literal/titus.js":"09d64492c29cde8c70af44126ec63e83ae20b8b6c726ec4f9c8bf735bc243117", "data/literal/zechariah.js":"0f65dfdc2b2a4fc5188f39a542113dee16037cc2900a3283886b06fc1fed5fe2",
-  "data/literal/zephaniah.js":"49125b9780d29c0103dea2886455b8f29048ea90b0a3c8a008f9643467e3c976", "data/majority/1-chronicles.js":"9a626611894887bb9ca060547297f601775e105d8e2e9faef8ace28ef861ffa8",
-  "data/majority/1-corinthians.js":"1c39a662494c7464e833fd6a7ebdeae492cd3018effa2ba7eef963dd64678baf", "data/majority/1-john.js":"39c651a436d0b7fc715bb5ae4237a6ba05899610111f54fbf64e367b7768b7c6",
-  "data/majority/1-kings.js":"e0e4ee0bf02738ade3aeda97892a99f9e8434d491bc99e012262641c32350bdc", "data/majority/1-peter.js":"b8f979c0b9b9191b8bfcb561a7ad94be6a0344a9514491dbd35a57f9d0586bd6",
-  "data/majority/1-samuel.js":"3261e6eb166dc95be7d6bb0f6926fa3da3325da1fc6d0ae83c0a3b2365c72f6f", "data/majority/1-thessalonians.js":"ef8954f96b59e73e27a5432391fb92148c78077d6f0918ae0243a9b7009ef029",
-  "data/majority/1-timothy.js":"d8a9b6d5edf01cfd6e489a952f41d9ab3ac7700cf1854b6c5a8088bcb077f419", "data/majority/2-chronicles.js":"9d4f3c3365d126ec3c6928ee197b14d5b511141991c4a61bf57ff8a212b7591c",
-  "data/majority/2-corinthians.js":"3b5254e0bd66d3acd53ee8ca30e88b6e2d7cb4cac23354496d558b4dfc674981", "data/majority/2-john.js":"3f91cd1d6bea0ae16e073ddffa7226901d2add01da627779ac02213645e71598",
-  "data/majority/2-kings.js":"74a81e50d303131e13f013b6b979e5cacdc9ace2de624a55ecf8569130cf01ee", "data/majority/2-peter.js":"6ebde8880b2c15e9906effdd2830756792709091bf6004592a29a021ce7668b5",
-  "data/majority/2-samuel.js":"5c34423d292c1e2c6e78231d91542dcf6860fe4a1670f2e9c100d84e7e5a84a1", "data/majority/2-thessalonians.js":"9e756b13e64dcaadbbd466b6cf12cb1bedd9ec24c19d17334951628cbe210db7",
-  "data/majority/2-timothy.js":"904a3b1a974a2c857844af127339c413878627a9ff20b03735a7d9267f20e869", "data/majority/3-john.js":"6bc2bf03f53dcb73da65d0d2d0dd009ef0713758fc561eda1f035c14c7491fd0",
-  "data/majority/acts.js":"813bfa29cfd0258be2db04eeb6c932a5f2de916cafb5c0b41c09a183b4694022", "data/majority/amos.js":"d4b8bbc2138bcb652f35edf50e454576a97866c54e8a9a035a06656a6cdc86b4",
-  "data/majority/colossians.js":"abd5879953006d096d17c4a9217ff857f98a866385e910580d57851d76122f73", "data/majority/daniel.js":"8581485c9c294bd9a821905e7c6a95c97dd614730ad07bb1a952cc49bbe1d8cc",
-  "data/majority/deuteronomy.js":"17b515f3e3931a19a498f4d2e2afe31f8c2d5a2f45391fa7ecdf4b5880c2561c", "data/majority/ecclesiastes.js":"6f4b15840e766b4fba3f25a0e201e4a4304fe67481c1ded2fb25070040991dcb",
-  "data/majority/ephesians.js":"f6d834866c0942ea66104e38abc84ccfd0fb0b6da0260ea8997dc1b71752aa29", "data/majority/esther.js":"b382701030e5ac3fb51997c47fafc443e6bd71cf8cc35bce453d99b9df314989",
-  "data/majority/exodus.js":"a46995c593d08f0f6ac05ecd3aa1fdfc219ab701e26ee49424a40ac5223f017d", "data/majority/ezekiel.js":"47d2a29d0297a72b37603ecb9488e280665e744ae5086347090923b5f1f3f1cb",
-  "data/majority/ezra.js":"b9095679c4014d60e59c90184c289c05d62c17071fb7eeca939d2ed3215919ae", "data/majority/galatians.js":"10b7224d3ac107d2b644ee20da96805387048c3dc9ed1e2b02f9d278847af694",
-  "data/majority/genesis.js":"76f23de3c06335ef5d04d1ec50577af5c1cfa1e01386468f0c9a4def70e3b42b", "data/majority/habakkuk.js":"ababae4817f20594634a4d181e712a5bc46d9d8bf68efc42c5f8b763de761eb0",
-  "data/majority/haggai.js":"fcd489a32407fa7800b7bbbc64114d1e7a6fec79848957ec9cb85dd3beba6337", "data/majority/hebrews.js":"ad5c229e815603adc13346aaf24e546e12f6139c01251f2a0984001047b0b683",
-  "data/majority/hosea.js":"e1739934b6d0de82510d47096f313f8b5b4e833885b33994078a0c90d62f63a0", "data/majority/isaiah.js":"ef149167c539e1b76458a656ed4cbb2dfa3151ff9b7edc9d26337cc7b8d4088f",
-  "data/majority/james.js":"9647e6fc6ec3b1dfdda58feb06aed429263e655e3c43777223c23a6a36706570", "data/majority/jeremiah.js":"381a2b7e36bb7923e8a487f9c55b67411518098f059f76af6bf3d4b2905c9986",
-  "data/majority/job.js":"e3cd6acc7cc71f3dec0b7da8b911a1fca446a564a0498743e254ed83cc78cad1", "data/majority/joel.js":"33ad36c15bde9e2c6a102ebb7dcc2664ddb96205cb305a81db9258b38d8da75a",
-  "data/majority/john.js":"efa0069946a9b95615f8e8e85c066014edd82cd85c22dbdc706f0845fb181edf", "data/majority/jonah.js":"4674ec250eda530dce14b3d22d6dca5679835f451578e0f8f435441c113f1a15",
-  "data/majority/joshua.js":"9a53367e0f633d2f0fc4a95f522c9f4381f446c25a9d4d1784c8be00e602d2e4", "data/majority/jude.js":"2dc678a027d47824666466e373a8e3109bdad4011a8c2a487ed466faa859e4cf",
-  "data/majority/judges.js":"ca32d0dc2f670ef961c867cef81ef947cf757dd90ab15e11a759bb3cd9ae9291", "data/majority/lamentations.js":"92e649d97e8e014a3290d2d07dbabebd0c193083c6b48f47867d351ebbe3980f",
-  "data/majority/leviticus.js":"600c0f9ca32fac2ab273cc82aeeabda4903728bf21a29295d13da853cee96b68", "data/majority/luke.js":"72eb750c391d81a14aa140a97b449de02ce7b309da6755c6712876a881ca4c2e",
-  "data/majority/malachi.js":"5f31db1f468bc957e4ca398bb539aec92262c95c364aeb0e3808e2e7104f4f52", "data/majority/mark.js":"d71e6ad468da448321e8ab95dca54e32dec427201615731737bb93367a92983b",
-  "data/majority/matthew.js":"8b9f26f781460560db6ad440df4fff59ab72382de1a1a576d6dd53b25654facb", "data/majority/micah.js":"f9258809c0848f684d44401594ab75b112d2076539c6942e47cea666d751a1fc",
-  "data/majority/nahum.js":"f7845527445a92a5ed972d38fab3b5444cf274797ff44de5219c4fc0f9429864", "data/majority/nehemiah.js":"3465ea8d0d0227b44cfbf2e76da7c4db2a57894aac99fa34d015101caafddc4b",
-  "data/majority/numbers.js":"544645f941754bc30fb37a9775a61b7cabc28ef49277a397f1776e74184d3e4d", "data/majority/obadiah.js":"0e31f3fc4de105e9e2dfbb9fa260200587fd643b446578c9dee179a0e03e9977",
-  "data/majority/philemon.js":"296837f006939c41b7b76f39314f26be750eed54839a31425bec68aee5061489", "data/majority/philippians.js":"3758ea2e20a1cf92aace70087a4d10dda3b4b92e78cbf9ec87156b9942ebd1e1",
-  "data/majority/proverbs.js":"ef77465c6ec3a84e4edc5616248aea39cb8387007ab8da36e69ff7fce33d0a69", "data/majority/psalm.js":"35e30359848f4eb02ac5107e6af9e86c5a14bf644f55e96548c2b3b82e91e9d5",
-  "data/majority/revelation.js":"bb380d7935425a6dc462b534dc8446db7cae1226511f49b6a5bf45a94cc83eb3", "data/majority/romans.js":"205ee3550f1974a78a8a808f2148369b69d12de99605c9dbb0be9f8505c89951",
-  "data/majority/ruth.js":"a70330b2fb0de5e974af2bc1731c3c60c4c9d9e70c86a47356c1f139bc1920fe", "data/majority/song-of-solomon.js":"46463ac7781cba200b0058614d505d9c78e4a055c8585b8b2def2ca7420c5020",
-  "data/majority/titus.js":"0af7644e126628817762f6d6f51c825395c331c1c13b1b84e94e6b7ea26ac0a3", "data/majority/zechariah.js":"45eeff151ef72af64f34eb1d5022737ce9a0bc1c11a4ba9b6e8f48d0eacf75f4",
-  "data/majority/zephaniah.js":"477584a256a37b691ac22a0a0e611f0c08c53a776f98603fb7a64f2655439d35", "data/morph/1-chronicles.js":"79b8a0a5f378b6979cd539d64f7cc5dd26efb945de6cb1a761b604043641793f",
+  "data/literal/zephaniah.js":"49125b9780d29c0103dea2886455b8f29048ea90b0a3c8a008f9643467e3c976", "data/majority/1-chronicles.js":"317de04c7b62e82afb2b7bf7ab5e542a11ebebff45dbf72eeabf679d52992e5f",
+  "data/majority/1-corinthians.js":"6cad7458c145cea50491b5197049dffe305194ef46b8220eed33270a5cb567fd", "data/majority/1-john.js":"6ddc46527dd5ebe42b5a70b9c23062f6b11003f04d15c0263b382633d7cfc659",
+  "data/majority/1-kings.js":"1e6ee1a3386ea799ab550ca9abf349cd61fa8d88ee4f816d6069767d031d312b", "data/majority/1-peter.js":"fc42453cc22c20588fa66edbf3181a3e1e94d97c5c5d8556cd1c62b4c206a9a9",
+  "data/majority/1-samuel.js":"f79e87872fb0674c20f3b334452084997d3e545d285bd761a3e1bf203dbb4de3", "data/majority/1-thessalonians.js":"9c4c296c53387b57b865ed387f14a70b1bee5bbc39a822221a34ce9930b69fbd",
+  "data/majority/1-timothy.js":"e827c0a5c0178ab24545485b50387c2915c30222626964e5dbf68cc5bb0751f3", "data/majority/2-chronicles.js":"95acd3eef98278c469b29f302e982b66017dad93d23851d5cebcc411a06697fa",
+  "data/majority/2-corinthians.js":"48befb9c815d97d38e4000f1da67254ca5ad6124c48e4c614bc4b7d4e4d3946b", "data/majority/2-john.js":"066b0891c74f4c15d9bc51d511dc47a1fe90dd9ca872a9c36fec991a8f4098ec",
+  "data/majority/2-kings.js":"7d7f0b4690e438dce01d00a98a28684acb3fd509f1c183e0fa74d6b7655a01e5", "data/majority/2-peter.js":"222629f36c52ab3caee672450821abd3f8dceb60f41ff3e276f15a215e0a2c69",
+  "data/majority/2-samuel.js":"2ae721d7d0ead3f4242e3c2f7ff4fea93ae14019d5b1bec242ea3bebeda27ac7", "data/majority/2-thessalonians.js":"4b0caf92760db2fc45a9d6fffd1150aebc99af17a9c77175e346426e7b2aba64",
+  "data/majority/2-timothy.js":"cc14159ea46f137b480ee1e7bef1a04b419466318bc229ded2ce6ab8af823939", "data/majority/3-john.js":"9a37e64dc92c41c004b826e267c33f2083d34b6447081a134036be79e574b687",
+  "data/majority/acts.js":"39c363ca79a1f9c7c3fb60b9598e16da64a87ee4563b82f5d5ff9ea3939cc677", "data/majority/amos.js":"02665216e184be1ac548d7073b25371f803d3bf094ee70705141db8807cb392a",
+  "data/majority/colossians.js":"e2df6913ca0547c236a1caf382240c5d8c018142427505c4e2f5da29f40ae9cf", "data/majority/daniel.js":"2309bdf4b6bd8d68cd64db3dc24775f53a6f1a0f0e36328969ea32aecf1d5f70",
+  "data/majority/deuteronomy.js":"323eeb7743add9f643d9271df70a0e81250e75bc4d3e85ff66ade58dc5813e2a", "data/majority/ecclesiastes.js":"cda92c4308452177469bb9d2243e2e4b596420a625a36ffb117e90017ae19cdc",
+  "data/majority/ephesians.js":"7d877c06c4f0afa9f9d987a9a3952e8001cf85c5908c09392576c628a30ab80e", "data/majority/esther.js":"03fad38580adb266808caee8c9a13d0cd875694792965685b95bbe288869e7e9",
+  "data/majority/exodus.js":"61a44965583415a8f7db7d6e3cd79c88262d92c43d5575bff4b3e9d4cf42c426", "data/majority/ezekiel.js":"2d2dbb38958fe3745c05aaff4bc7229b5a96683578d593d3b4eded88e57e70bd",
+  "data/majority/ezra.js":"6bd9babdf23516d9d8fc0c95823030fcbabd1e13cfc916dc2dcf35669527959b", "data/majority/galatians.js":"5bbcf47ed6c4fd41d0b90e469c692322f0bb32639332957ef8c832b646114f5c",
+  "data/majority/genesis.js":"c5b6ffc95b7e9c3c30dbc1d287aabda020b7a9eef78188c6fc8a2feff06175ac", "data/majority/habakkuk.js":"97328f45a115ac98bffca78f674737581ce4ff2839424a74899027693669375d",
+  "data/majority/haggai.js":"9a1fbe03a915eb2556d3dfd52625c5d6f16d9272e4872c9dc73623716dc385f2", "data/majority/hebrews.js":"1591fabecaa8c9aa22b6bc41f9bed7aea681b4d77c644e8d3d54dfb97ac93897",
+  "data/majority/hosea.js":"657f9995e365b1cead4b3bceccd227b1de933a813e439a09c2a9648492fe1c59", "data/majority/isaiah.js":"118b18e4e281250e1964c2436789c2a4c0660da1912bf2fc8f237ffa9b81bd49",
+  "data/majority/james.js":"d28a749b7c13e1fbb8a2be9a081a9f8e9d95f882594f1b047532addb0bb28b5f", "data/majority/jeremiah.js":"ca4fcf5e843ab9a570c99df08596df9caeeda6f7aa8784ed691fc90dca404463",
+  "data/majority/job.js":"f47a63e2c3bcc73ecc30f2224e8d26c494279fafb6d1227cb3c78d3d419eec9a", "data/majority/joel.js":"8e7e407f5938c507c1c21d05e5d1eee84278340c6578c1110d454468e890e224",
+  "data/majority/john.js":"bf1a15ad2c31dd58a10b0fc6caf82123d445be0a4066c3399ea424f2421014bf", "data/majority/jonah.js":"dbbdc4b3cb878eedf185f83a88a86ceb8607b2047c4d5f947bf41a676d2f7039",
+  "data/majority/joshua.js":"ec3e55bc8665becaced9829abbe48552574a414cbdb31a9e86722bed554de845", "data/majority/jude.js":"0778720c57f6ea5bd52e77b6e557053f71412b036709afa33a82f6535985994c",
+  "data/majority/judges.js":"0e369bc72601e8d448ef66a1c5a0150a640a436fe7beae9fcc2b8a13b576c97d", "data/majority/lamentations.js":"2bbb9b03026d524a8553359420eb60baeb9f700dbeb745ce87978f7925368014",
+  "data/majority/leviticus.js":"190a6c47bbebe4a8af631a17c4a2e34a35793339b5f2d36b222f3c35911089ea", "data/majority/luke.js":"234b14cef5ed5a5eb5f40faafa393854df632b24e7413218d26e548bd8e34ed1",
+  "data/majority/malachi.js":"9042213798edc8fe1d05ab2808d5479ccbdf12fe3157aa319a28fea99995ebb9", "data/majority/mark.js":"8c62de6ac384458719a013d175af1bc20514e7f97fe5281572db63969dd981b6",
+  "data/majority/matthew.js":"abb7bd0e8d7476158f6272bfafadfda210cf5e17ebf37a67dba5242af0655742", "data/majority/micah.js":"5879bab32ceae5e41ea42556e1f2eb5385798bfc45eb7aed8dd3a72c6a925d5f",
+  "data/majority/nahum.js":"e994e3256e932228bd21790f64bce1f5f50f0f5af7ae909f59f4164ac1c2b329", "data/majority/nehemiah.js":"83356d4d556b3d31af0ee9da519dc091f03a1dd78be529160a86d98b7702df61",
+  "data/majority/numbers.js":"d8c6ecd0d888dd9e8912a217b6e4ae3efb8e195e4dbdfcce5d1f710a683f3546", "data/majority/obadiah.js":"1e0e06dae4a3d0dde3ab20dbd8255edf5cf4f4e69422eb0c065f13ddcf07a039",
+  "data/majority/philemon.js":"0dcf3888124dc58ce862f7bb39a09bce2b8281256e28c4e681b0ca0a133d2235", "data/majority/philippians.js":"507fec0f3dda219ae14630a962336763fb7eb44edadbdea1acf1038f68619c46",
+  "data/majority/proverbs.js":"7495e228394a9e578fd3a4fc91414c06d26612a78c6e9a266d7a613c01c20d85", "data/majority/psalm.js":"aa391471989185fd5726344d49f1c3498e0badd5e702875fcfa268e08766ea92",
+  "data/majority/revelation.js":"a5be49605bb4c9d4c191d964f01e82c8e20005ce346d58c8cf76115fde96e7d5", "data/majority/romans.js":"8f1501701a3dff938953d5761f8563d5bc6b0e29b958dd1b08085cc047486d1d",
+  "data/majority/ruth.js":"e271b478d1860e03d163d2f0f43f7921fe9daf44daa6c6d488f598f7b73171e0", "data/majority/song-of-solomon.js":"b3b3015f1403941c0826b0da95d1d44f8db2185c2d0521d9bfd09d92e8a43bcd",
+  "data/majority/titus.js":"355fbba22b98358d865fac21ee6569f79fde952c654d794fe59d9b1f9feaf69b", "data/majority/zechariah.js":"d63bebab4f2788fd04521554eba9e9c8d80f11c04236c92c24f59f97383c2d5c",
+  "data/majority/zephaniah.js":"20cfc896bdf1ee893d787d9f89175de32b62dc4fa3e2b291153752136075dc40", "data/morph/1-chronicles.js":"79b8a0a5f378b6979cd539d64f7cc5dd26efb945de6cb1a761b604043641793f",
   "data/morph/1-corinthians.js":"a63ba1312bb90ad935033f4d214f64954101a5272baf50c2f81d5b7eae0c247a", "data/morph/1-john.js":"3967e51df9b2599f201f0547626d658ac78a6c3f4be85d50de8fd6abdac2fdfa",
   "data/morph/1-kings.js":"53f0a40106bd0ff32b3e1f4acffed941b3aa39691cac32c92f8ef5ca9f4ee379", "data/morph/1-peter.js":"8cffe52e18206fcc6aa1b9bf5118eb963e4c8e4ac2e0558e3f693530bb762265",
   "data/morph/1-samuel.js":"c0958e9883c3949c416beed541373d8f22dfd9805c341773f171cc6aac858d6b", "data/morph/1-thessalonians.js":"c7babc7cd9f3ecb93dbcd90b17a5c7e133e5bcaafc2f19741dbb2995d986e248",
@@ -45858,7 +45887,7 @@ function offlineStatusText(kept, total, downloaded,
   }
   return kid
     ? "Offline: not downloaded yet"
-    : "Offline: not downloaded yet — Core Bible & Guided keeps about 11 MB; Full Reference Library keeps about 117 MB";
+    : "Offline: not downloaded yet — Core Bible & Guided keeps about 11 MB; Full Reference Library keeps about 114 MB";
 }
 let offlineKeptLast = null;
 function offlineShortText() {
@@ -46108,18 +46137,18 @@ function setupDownloadAll() {
         " \u2014 re-download before travel" +
         await persistedNote());
     } else if (kept > 0) {
-      btn.textContent = "Full Reference Library — Download All (about 117 MB)";
+      btn.textContent = "Full Reference Library — Download All (about 114 MB)";
       const wasDownloaded = !!store.get("offlineDownloadedAt", "") ||
         !!store.get("offlineCoreDownloadedAt", "");
       say((wasDownloaded && kept < offlineCoreFileList().length
           ? "Partially cleared by browser \u2014 "
           : "") + kept + " of " + total +
         " files kept; one tap keeps the rest " +
-        "(about 117 MB, Wi-Fi best).");
+        "(about 114 MB, Wi-Fi best).");
     } else {
-      btn.textContent = "Full Reference Library — Download All (about 117 MB)";
+      btn.textContent = "Full Reference Library — Download All (about 114 MB)";
       say("One tap keeps all " + total + " files " +
-        "(about 117 MB, Wi-Fi best).");
+        "(about 114 MB, Wi-Fi best).");
     }
   }
   /* Hardened v49: ask the browser to keep the offline files
@@ -46163,7 +46192,7 @@ function setupDownloadAll() {
     if (running) return;
     if (!("caches" in window)) { paint(); return; }
     /* Mobile movers v537: warn once on cellular /
-       Data Saver / slow link before ~117 MB;
+       Data Saver / slow link before ~114 MB;
        second tap proceeds, reader's call. */
     const conn = navigator.connection;
     const costly = conn && (conn.saveData ||
@@ -46174,7 +46203,7 @@ function setupDownloadAll() {
       btn.textContent =
         "Tap again to download on this connection";
       say("This connection looks like cellular or " +
-        "Data Saver — Full is about 117 MB. " +
+        "Data Saver — Full is about 114 MB. " +
         "Wi-Fi is best; tap again to go ahead anyway.");
       return;
     }
@@ -46219,7 +46248,7 @@ function setupDownloadAll() {
         "re-download before travel" +
         persistNote(persistGranted));
     } else {
-      btn.textContent = "Try again — Full Reference Library — Download All (about 117 MB)";
+      btn.textContent = "Try again — Full Reference Library — Download All (about 114 MB)";
       say("Not finished: " + failed.length + " of " + total +
         " files did not download \u2014 check the " +
         "connection and tap Try again" +
