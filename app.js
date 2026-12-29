@@ -1,3 +1,4 @@
+/* Panel v674 (Joshua Dec 29 2026, ChatGPT six, Job 1 of 6): marked word and focus captured before clearSheetMarkPaint on every close path (Close, backdrop, Escape, Back, CLEAR, origin pill), repainted word re-found by occurrence, place pill only true fallback. APK 1.0.18/v643. Cache v674. */
 /* Security v673 (Joshua Dec 29 2026, Meta six lowest, Job 6 of 6): three secrets separated by verb and space - Lock screen, Encrypt journal, Lock backup file - checked apart. APK 1.0.18/v643. Cache v673. */
 /* Study v672 (Joshua Dec 29 2026, Meta six lowest, Job 5 of 6): Study door order change is named on the Study tab and announced on Level switch, so muscle memory is not silently broken. APK 1.0.18/v643. Cache v672. */
 /* Panel v671 (Joshua Dec 29 2026, Meta six lowest, Job 4 of 6): More evidence count names its unit, sections, in the label, the order line, and the announcement. APK 1.0.18/v643. Cache v671. */
@@ -5071,7 +5072,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 673;
+const RADAR_BUILD = 674;
 /* Reliability v668: Guide names this copy build mid-task. */
 const guideBuildNoteEl = document.getElementById("guideBuildNote");
 if (guideBuildNoteEl && window.RadarAndroid) guideBuildNoteEl.textContent = "You are in the Android app (1.0.18, carrying Web v643). Newer Web Guide roads may not stand here yet; they arrive with the next APK. Scripture and your place are unaffected.";
@@ -28582,6 +28583,16 @@ function finishSheetClose() {
   document.body.classList.remove("sheet-open");
 }
 function closePanel(clearToOrigin, dragY, exactReturn) {
+  /* Panel v674: capture the marked word and whether
+     focus stood inside BEFORE clearSheetMarkPaint
+     removes .sheet-word - every close path (Close,
+     backdrop, Escape, Back, CLEAR, origin pill)
+     returns to that exact word, never the pill by
+     accident of ordering. */
+  const capturedMarkedWord =
+    document.querySelector(".word.sheet-word");
+  const capturedFocusInPanel =
+    els.panel.contains(document.activeElement);
   /* v355: chrome returns as the panel leaves, and
      inert lifts before any focus return lands. */
   setDiveChrome(false);
@@ -28609,14 +28620,24 @@ function closePanel(clearToOrigin, dragY, exactReturn) {
   const origin = studyOrigin;
   const returnAction = studyReturnAction;
   const mark = sheetMark;
-  /* Panel v664: every close path returns focus when it
-     stood inside the panel - marked word exact, else
-     place pill, never nowhere. */
-  const focusWasInPanel = els.panel.contains(document.activeElement);
-  const markedWord = document.querySelector(".word.sheet-word");
+  const focusWasInPanel = capturedFocusInPanel;
+  const markedWord = capturedMarkedWord;
   studyStack = [];
   studyReturnAction = null;
-  if (clearToOrigin && returnAction) { returnAction(); return; }
+  if (clearToOrigin && returnAction) {
+    returnAction();
+    if (focusWasInPanel && wasOpen) {
+      const backEl = (markedWord &&
+          document.contains(markedWord))
+        ? markedWord : els.placePillBtn;
+      if (backEl && backEl.focus) {
+        try { backEl.focus({ preventScroll: true }); }
+        catch (e) { backEl.focus(); }
+      }
+    }
+    panelHistoryDepth = 0;
+    return;
+  }
   if (clearToOrigin && origin) {
     if (exactReturn && sheetView === "read" &&
         origin[0] === bookIdx && origin[1] === chapter) {
@@ -28638,8 +28659,18 @@ function closePanel(clearToOrigin, dragY, exactReturn) {
   }
   paintWalkCoach();
   if (focusWasInPanel && wasOpen) {
-    const backEl = (markedWord && document.contains(markedWord))
-      ? markedWord : els.placePillBtn;
+    let backEl = (markedWord &&
+        document.contains(markedWord)) ? markedWord : null;
+    if (!backEl && mark && mark.book === bookIdx &&
+        mark.chapter === chapter) {
+      const words = [...els.verses.querySelectorAll(
+        '.verse[data-verse="' + mark.v + '"] .word')];
+      backEl = (words[mark.occ] &&
+          words[mark.occ].textContent === mark.word)
+        ? words[mark.occ]
+        : words.find(el => el.textContent === mark.word);
+    }
+    if (!backEl) backEl = els.placePillBtn;
     if (backEl && backEl.focus) {
       try { backEl.focus({ preventScroll: true }); }
       catch (e) { backEl.focus(); }
@@ -48982,7 +49013,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v673";
+const OFFLINE_CACHE = "radar-reference-completion-v674";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
