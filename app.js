@@ -1,3 +1,4 @@
+/* Ease v623 (Joshua Dec 29 2026, Gemini buildable ease 9.4 lowest first, Job 1 of 3): Flush auto-save now names file-write permission before the tap - opening Backup pre-checks queryPermission readwrite, Flush labels itself ready or tap to re-allow file write, a prompt-state write requests permission in the tap and otherwise pauses named; nothing written silently. APK 1.0.17/v598. Cache v623. */
 /* Reliability v622 (Joshua Dec 29 2026, Gemini buildable reliability 9.4, lowest first, Job 3 of 3): Check offline library now proves the 8 shell files present, non-empty, and the right kind (HTML only where HTML belongs, never an error page cached as code or icon) beside the 411 pinned data digests, shell health named in the result, damaged shell refetches like damaged data, service worker file honestly outside the check. APK 1.0.17/v598. Cache v622. */
 /* Study v621 (Joshua Dec 29 2026, Gemini buildable study 9.3, lowest first, Job 2 of 3): loaded ebook curated key-word glosses stand in Search as Ebook glossary (not Scripture) chips with the plain gloss on the chip, tapping opens the book and its key-word card; cold books claim nothing until Index ebooks loads them on the reader tap, Kid rests. APK 1.0.17/v598. Cache v621. */
 /* Security v620 (Joshua Dec 29 2026, Gemini buildable security 9.2, lowest first, Job 1 of 3): cross-tab encrypted auto-save ping - a journal save in another tab sends a wordless same-origin BroadcastChannel ping (journal storage event fallback) after the sealed journal lands; only the tab holding the session backup password flushes, fresh-reading and decrypting the current sealed journal first so no stale cache seals, passphrase changed elsewhere skips named, password never travels. APK 1.0.17/v598. Cache v620. */
@@ -5020,7 +5021,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 622;
+const RADAR_BUILD = 623;
 try {
   document.querySelectorAll(".aa-version")
     .forEach(el => {
@@ -13655,6 +13656,12 @@ function openSettingsSeed(key) {
   const body = document.getElementById(row[2]);
   if (!seed || !body) return false;
   paintSettingsSeeds();
+  /* Ease v623: opening Backup pre-checks auto-save
+     file-write permission so Flush labels itself
+     Ready or tap to re-allow before any tap. */
+  if (key === "backup" &&
+      typeof refreshAutoSavePerm === "function")
+    refreshAutoSavePerm();
   seed.setAttribute("aria-expanded", "true");
   seed.classList.add("open");
   const ok = openSeedPopup(seed, body, row[3], () => {
@@ -41767,6 +41774,7 @@ let autoSaveChannel = null;
 let autoSavePingSeen = "";
 let autoSavePingAt = 0;
 let autoSavePingPending = false;
+let autoSavePerm = ""; /* Ease v623: granted|prompt|denied|"" unknown */
 function broadcastAutoSavePing() {
   /* Security v620: a same-origin journal-commit
      ping carries no journal words and no password
@@ -41887,6 +41895,26 @@ function paintAutoSavePaused() {
     autoSaveEncryptWanted() && !autoSavePassword;
   box.classList.toggle("hidden", !paused);
 }
+function paintAutoSaveFlush() {
+  const flush = document.getElementById(
+    "autoSaveFlushBtn");
+  if (!flush) return;
+  flush.classList.toggle("hidden", !autoSaveHandle);
+  /* Ease v623: Flush names file-write permission
+     before the tap, never only after a failed
+     write. Ready vs tap to re-allow, words carry
+     it, never color alone. */
+  flush.textContent = !autoSaveHandle
+    ? "Flush auto-save now"
+    : autoSavePerm === "granted"
+      ? "Flush auto-save now \u2014 ready"
+      : autoSavePerm === "prompt" ||
+          autoSavePerm === "denied"
+        ? "Flush auto-save now \u2014 tap to " +
+          "re-allow file write"
+        : "Flush auto-save now \u2014 checking " +
+          "file access\u2026";
+}
 function paintAutoSave(msg) {
   const status = document.getElementById(
     "autoSaveStatus");
@@ -41910,10 +41938,7 @@ function paintAutoSave(msg) {
     : "Pick auto-save file";
   if (off) off.classList.toggle("hidden",
     !autoSaveHandle);
-  const flush = document.getElementById(
-    "autoSaveFlushBtn");
-  if (flush) flush.classList.toggle("hidden",
-    !autoSaveHandle);
+  paintAutoSaveFlush();
   status.textContent = msg || (autoSaveHandle
     ? "Auto-save on: " + (autoSaveHandle.name ||
         "chosen file") + " is overwritten after " +
@@ -41927,6 +41952,19 @@ function paintAutoSave(msg) {
         "use Export encrypted instead.");
   paintAutoSavePaused();
 }
+async function refreshAutoSavePerm() {
+  if (!autoSaveHandle) { autoSavePerm = ""; return ""; }
+  if (!autoSaveHandle.queryPermission) {
+    autoSavePerm = "granted"; paintAutoSaveFlush();
+    return autoSavePerm;
+  }
+  try {
+    autoSavePerm = await autoSaveHandle
+      .queryPermission({ mode: "readwrite" });
+  } catch (e) { autoSavePerm = ""; }
+  paintAutoSaveFlush();
+  return autoSavePerm;
+}
 async function writeAutoSaveFile() {
   if (!autoSaveHandle || autoSaveBusy) {
     if (autoSaveHandle) autoSaveQueued = true;
@@ -41939,10 +41977,21 @@ async function writeAutoSaveFile() {
       perm = await autoSaveHandle.queryPermission(
         { mode: "readwrite" });
     }
+    autoSavePerm = perm;
+    if (perm === "prompt" &&
+        autoSaveHandle.requestPermission) {
+      try {
+        perm = await autoSaveHandle
+          .requestPermission({ mode: "readwrite" });
+        autoSavePerm = perm;
+      } catch (e) { /* no gesture: named below */ }
+    }
     if (perm !== "granted") {
-      paintAutoSave("Auto-save paused \u2014 tap Pick " +
-        "auto-save file to allow it again; nothing " +
-        "was written silently.");
+      paintAutoSave("Auto-save paused \u2014 file " +
+        "write needs re-allowing: tap Flush " +
+        "auto-save now to re-allow file write, or " +
+        "Pick auto-save file again; nothing was " +
+        "written silently.");
       return false;
     }
     if (journalEncryptionOn() && !journalCryptoCache) {
@@ -42002,6 +42051,7 @@ async function writeAutoSaveFile() {
           "it private."));
     return true;
   } catch (e) {
+    refreshAutoSavePerm();
     paintAutoSave("Auto-save did not finish \u2014 " +
       "use Export (.json) above; your journal " +
       "here is unchanged.");
@@ -42068,6 +42118,7 @@ function queueAutoSave() {
         "this tab. Type it above and tick Encrypt " +
         "auto-save to resume; nothing plain was written."
       : undefined);
+    refreshAutoSavePerm();
   });
   let autoSaveArmed = false;
   pick.addEventListener("click", async () => {
@@ -42117,6 +42168,7 @@ function queueAutoSave() {
           accept: { "application/json": [".json"] } }]
       });
       autoSaveHandle = handle;
+      autoSavePerm = "granted";
       await autoSaveIdb("put", handle);
       paintAutoSave();
       await writeAutoSaveFile();
@@ -42199,6 +42251,7 @@ function queueAutoSave() {
       "autoSaveEncrypt");
     if (eb) eb.checked = false;
     autoSaveHandle = null;
+    autoSavePerm = "";
     await autoSaveIdb("delete");
     paintAutoSave("Auto-save off. The file itself " +
       "was not deleted.");
@@ -48503,7 +48556,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v622";
+const OFFLINE_CACHE = "radar-reference-completion-v623";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
