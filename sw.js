@@ -1,3 +1,4 @@
+/* First-time v689 (Joshua Dec 29 2026, ChatGPT six, Job 4 of 6): first-reader sitting names record fields and treats pauses as findings, still not called proven. APK 1.0.18/v643. Cache v689. */
 /* Accessibility v688 (Joshua Dec 29 2026, ChatGPT six, Job 3 of 6): AT real-device list covers every panel close path including drag and names result fields to record, still no pass claimed. APK 1.0.18/v643. Cache v688. */
 /* Reliability v687 (Joshua Dec 29 2026, ChatGPT six, Job 2 of 6): verify executes Radar actual encryptBackupEnvelope and decryptBackupEnvelope extracted from app.js - right password restores, wrong and tampered refused. APK 1.0.18/v643. Cache v687. */
 /* Panel v686 (Joshua Dec 29 2026, ChatGPT six, Job 1 of 6): duplicate focus restoration removed - closeSheetKeepPlace no longer refocuses a stale marked node or the place pill after closePanel restored the exact word. APK 1.0.18/v643. Cache v686. */
@@ -1011,7 +1012,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v688";
+const CACHE = "radar-reference-completion-v689";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
@@ -1091,7 +1092,7 @@ self.addEventListener("activate", e => {
          claim() already fired. */
       try {
         client.postMessage({ type: "radar-build-active",
-          build: 688 });
+          build: 689 });
       } catch (e) { /* tab already gone */ }
     })).catch(() => {})));
 });
