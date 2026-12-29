@@ -1,3 +1,4 @@
+/* Transitions v556 (Joshua Dec 28 2026 9:41 PM): topic verses stand before Read-together toggle, Export button plain backup file. Fact-checked standing: concordance grouped by book, Listen Finished named, search back exact, journal verse attached, Continue actual place, restore explicit, offline named, Foundations editorial. Cache v556. */
 /* Study tab v555 (Joshua Dec 28 2026): Topics
    seed leads Discover, collections fold rests
    below the Study doors, Library and Concordance
@@ -4877,7 +4878,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 555;
+const RADAR_BUILD = 556;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -42618,10 +42619,9 @@ function renderTopics() {
        top of the topic; prompts beneath the verses. */
     body.dataset.readTogether = "1";
     const together = buildReadTogether();
-    body.appendChild(together.toggleWrap);
     topic.verses.forEach(ref =>
       body.appendChild(topicVerseCard(topic, ref)));
-    body.appendChild(together.prompts);
+    body.append(together.toggleWrap, together.prompts);
     body.appendChild(connToggle(
       "Connections — " + topic.name,
       () => renderConnectionMap(
@@ -45671,7 +45671,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v555";
+const OFFLINE_CACHE = "radar-reference-completion-v556";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
