@@ -1,3 +1,9 @@
+/* Study v697 (Joshua Dec 29 2026, Meta six, Job 6 of 6): subtraction pass - the taxonomy sentence and Jump to label are cut, door summaries and button names carry the meaning with less copy. APK 1.0.18/v643. Cache v697. */
+/* Panel v696 (Joshua Dec 29 2026, Meta six, Job 5 of 6): the two expansion roads name their difference beside each control - unfolding sections does not unlock tools, unlocking tools does not unfold sections. APK 1.0.18/v643. Cache v696. */
+/* Ease v695 (Joshua Dec 29 2026, Meta six, Job 4 of 6): plain labels carry the load - pack becomes download on both offline buttons and tap-to-dive becomes tap to open its word study. APK 1.0.18/v643. Cache v695. */
+/* Reliability v694 (Joshua Dec 29 2026, Meta six, Job 3 of 6): one copyBuildNote pattern names this copy build with the same wording in Guide and Settings, grace wording no update nag. APK 1.0.18/v643. Cache v694. */
+/* Accessibility v693 (Joshua Dec 29 2026, Meta six, Job 2 of 6): screen-reader status carries priority so a Level announcement is never dropped by a following fold note, and the default word hit overlay grows without moving glyphs. APK 1.0.18/v643. Cache v693. */
+/* First-time v692 (Joshua Dec 29 2026, Meta six, Job 1 of 6): Done Level control says Preview only beside it so no accidental switch, and the Not yet traced note stands adjacent right after that line. APK 1.0.18/v643. Cache v692. */
 /* Evidence v691 (Joshua Dec 29 2026, ChatGPT six, Job 6 of 6): provenance register machine-checked for edition license attribution distinctions and Utley absence, original BSB pull and scholarly review still named outstanding. APK 1.0.18/v643. Cache v691. */
 /* Security v690 (Joshua Dec 29 2026, ChatGPT six, Job 5 of 6): CSP style-src drops unsafe-inline - the two inline style attributes moved to classes, no style element or generated style attribute stands. APK 1.0.18/v643. Cache v690. */
 /* First-time v689 (Joshua Dec 29 2026, ChatGPT six, Job 4 of 6): first-reader sitting names record fields and treats pauses as findings, still not called proven. APK 1.0.18/v643. Cache v689. */
@@ -5089,13 +5095,19 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 691;
+const RADAR_BUILD = 697;
 /* Reliability v668: Guide names this copy build mid-task. */
 const guideBuildNoteEl = document.getElementById("guideBuildNote");
 /* Reliability v682: Settings top names this copy build too. */
 const settingsBuildNoteEl = document.getElementById("settingsBuildNote");
-if (settingsBuildNoteEl) settingsBuildNoteEl.textContent = window.RadarAndroid ? "You are in the Android app (1.0.18, carrying Web v643). A road named in newer Web help may not stand here yet; it arrives with the next APK. Scripture and your place are unaffected." : "This copy: Web v" + RADAR_BUILD + ". Android 1.0.18 carries Web v643 — a road named in newer Web help may arrive with the next APK there. Scripture and your place are unaffected.";
-if (guideBuildNoteEl && window.RadarAndroid) guideBuildNoteEl.textContent = "You are in the Android app (1.0.18, carrying Web v643). Newer Web Guide roads may not stand here yet; they arrive with the next APK. Scripture and your place are unaffected.";
+/* Reliability v694: one build-note pattern, same wording in Guide and Settings. */
+function copyBuildNote() {
+  return window.RadarAndroid
+    ? "This copy: Android 1.0.18 carrying Web v643. A road named in newer Web help may arrive with the next APK. Scripture and your place are unaffected."
+    : "This copy: Web v" + RADAR_BUILD + ". Android 1.0.18 carries Web v643 \u2014 a road named in newer Web help may arrive with the next APK there. Scripture and your place are unaffected.";
+}
+if (settingsBuildNoteEl) settingsBuildNoteEl.textContent = copyBuildNote();
+if (guideBuildNoteEl) guideBuildNoteEl.textContent = copyBuildNote();
 try {
   document.querySelectorAll(".aa-version")
     .forEach(el => {
@@ -11260,7 +11272,7 @@ function buildLockedSeed(kind) {
   openBtn.className = "btn secondary-action locked-seed-open";
   openBtn.textContent = "Unlock all word tools"; /* Panel v684: Unlock, not Show */
   openBtn.setAttribute("aria-label",
-    "Unlock all word tools in the Word Panel now");
+    "Unlock all word tools in the Word Panel now. Unlocking opens tools; it does not unfold sections.");
   openBtn.addEventListener("click", () =>
     classroomOpenEverything());
   wrap.append(row, line, openBtn);
@@ -11803,7 +11815,7 @@ function paintFirstChapter() {
     lvl.title = "Preview Levels in Settings";
     lvl.addEventListener("click", () =>
       openSettingsAt("mode"));
-    els.firstChapterText.append(lvl, ".");
+    els.firstChapterText.append(lvl, ". Preview only \u2014 nothing changes until you tap a Level."); /* First-time v692: preview named beside the control, warning note adjacent after */
   } else {
     els.firstChapterText.textContent =
       firstChapterText();
@@ -12612,7 +12624,13 @@ function restoreLevelPlace(place) {
 }
 let announceSrTimer = null;
 let announceSrSeq = 0; /* Accessibility v681 latest-wins */
-function announceSr(msg) {
+let announceSrPriority = 0; /* Accessibility v693: Level outranks fold */
+let announceSrUntil = 0;
+function announceSr(msg, priority) {
+  const pri = priority || 0;
+  if (pri < announceSrPriority && Date.now() < announceSrUntil) return;
+  announceSrPriority = pri;
+  announceSrUntil = Date.now() + 1200;
   const el = document.getElementById("srAnnounce");
   if (!el) return;
   /* Accessibility v661: one short status at a
@@ -12639,7 +12657,7 @@ function setDiveMode(mode, opts) {
   if (diveMode === mode) { applyDiveMode(); return; }
   diveMode = mode;
   if (opts && opts.explicit) {
-    announceSr("Level: " + MODE_LABELS[mode] + ". Study doors reorder for this Level.");
+    announceSr("Level: " + MODE_LABELS[mode] + ". Study doors reorder for this Level.", 2);
   }
   /* Meta audit v438: an open verse pill (Compare
      tiers drawer inside) must not survive a mode
@@ -18969,8 +18987,8 @@ function renderContext() {
         const note = document.createElement("p");
         note.className = "overview-scope";
         note.textContent = hand
-          ? "Hand-picked key words for this chapter. Tap one to dive."
-          : "Key words counted from this chapter's traced words. Tap one to dive.";
+          ? "Hand-picked key words for this chapter. Tap one to open its word study."
+          : "Key words counted from this chapter's traced words. Tap one to open its word study.";
         panel.appendChild(note);
       } else {
         panel.appendChild(labeledPara("Keywords:",
@@ -30341,7 +30359,8 @@ function renderPanel() {
       order.textContent = "The count is sections. Inside, in panel order: " +
         "senses, commentary, branches, and echoes. " +
         "Plain sense, root, and any caution stand " +
-        "above, never folded.";
+        "above, never folded. This only unfolds " +
+        "sections already here; it does not unlock tools.";
       more.appendChild(order);
       extra.forEach(el => more.appendChild(el));
       more.addEventListener("toggle", () => {
@@ -49035,7 +49054,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v691";
+const OFFLINE_CACHE = "radar-reference-completion-v697";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library

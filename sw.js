@@ -1,3 +1,9 @@
+/* Study v697 (Joshua Dec 29 2026, Meta six, Job 6 of 6): subtraction pass - the taxonomy sentence and Jump to label are cut, door summaries and button names carry the meaning with less copy. APK 1.0.18/v643. Cache v697. */
+/* Panel v696 (Joshua Dec 29 2026, Meta six, Job 5 of 6): the two expansion roads name their difference beside each control - unfolding sections does not unlock tools, unlocking tools does not unfold sections. APK 1.0.18/v643. Cache v696. */
+/* Ease v695 (Joshua Dec 29 2026, Meta six, Job 4 of 6): plain labels carry the load - pack becomes download on both offline buttons and tap-to-dive becomes tap to open its word study. APK 1.0.18/v643. Cache v695. */
+/* Reliability v694 (Joshua Dec 29 2026, Meta six, Job 3 of 6): one copyBuildNote pattern names this copy build with the same wording in Guide and Settings, grace wording no update nag. APK 1.0.18/v643. Cache v694. */
+/* Accessibility v693 (Joshua Dec 29 2026, Meta six, Job 2 of 6): screen-reader status carries priority so a Level announcement is never dropped by a following fold note, and the default word hit overlay grows without moving glyphs. APK 1.0.18/v643. Cache v693. */
+/* First-time v692 (Joshua Dec 29 2026, Meta six, Job 1 of 6): Done Level control says Preview only beside it so no accidental switch, and the Not yet traced note stands adjacent right after that line. APK 1.0.18/v643. Cache v692. */
 /* Evidence v691 (Joshua Dec 29 2026, ChatGPT six, Job 6 of 6): provenance register machine-checked for edition license attribution distinctions and Utley absence, original BSB pull and scholarly review still named outstanding. APK 1.0.18/v643. Cache v691. */
 /* Security v690 (Joshua Dec 29 2026, ChatGPT six, Job 5 of 6): CSP style-src drops unsafe-inline - the two inline style attributes moved to classes, no style element or generated style attribute stands. APK 1.0.18/v643. Cache v690. */
 /* First-time v689 (Joshua Dec 29 2026, ChatGPT six, Job 4 of 6): first-reader sitting names record fields and treats pauses as findings, still not called proven. APK 1.0.18/v643. Cache v689. */
@@ -1014,7 +1020,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v691";
+const CACHE = "radar-reference-completion-v697";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
@@ -1094,7 +1100,7 @@ self.addEventListener("activate", e => {
          claim() already fired. */
       try {
         client.postMessage({ type: "radar-build-active",
-          build: 691 });
+          build: 697 });
       } catch (e) { /* tab already gone */ }
     })).catch(() => {})));
 });
