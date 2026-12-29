@@ -8161,3 +8161,6 @@ html[data-easy="on"] .tier-mark-btn, html[data-easy="on"] .ebook-keyword{min-hei
 .ebook-para-actions{display:flex;gap:8px;flex-wrap:wrap;margin:-6px 0 14px}
 .ebook-para-bookmark,.ebook-para-note{font-size:.85em;padding:4px 10px;min-height:36px}
 .ebook-para-marked-flash{outline:2px solid currentColor;outline-offset:3px}
+
+/* Accessibility + ease v606 prose skip toggle */
+.prose-skip{border:0;cursor:pointer;font:inherit}

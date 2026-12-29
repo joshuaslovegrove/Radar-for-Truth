@@ -1,3 +1,4 @@
+/* Accessibility + ease v606 (Joshua Dec 29 2026, Gemini strict accessibility 8.0 / ease 7.9, lowest first, Job 2 of 3): Prose reading no longer depends on catching the first-run line - a Prose reading toggle stands beside Skip to Scripture at the top of every page (visually hidden until keyboard focus, always reachable by screen reader, pressed state named), and Guide gains a searchable Screen reader entry naming the Settings road. Default stays Off by reader choice; Settings core switch and first-run legend stand. APK 1.0.17/v598. Cache v606. */
 /* Study + ease v605 (Joshua Dec 29 2026, Gemini strict study 8.4 / ease 7.9, lowest first, Job 1 of 3): ebook paragraphs gain bookmark and note parity - each paragraph carries a quiet bookmark toggle (star plus words, never color alone) kept on this device per book, a Note button prefilling Journal with book, page, section, and paragraph (locked journal never prefilled), and Go to bookmark cycles saved paragraphs. Fact-checked standing: Note this page stood, place kept, key words and Scripture chips tap, plain words answer the tap rule, public-domain-only (Utley out). APK 1.0.17/v598. Cache v605. */
 /* Accessibility + first-time v604 (Joshua Dec 29 2026, Gemini strict accessibility 7.9 / first-time 7.8, lowest first, Job 3 of 3): Prose reading already stood in core Settings before Advanced and on the first-run legend (Gemini read it as Advanced - not so) - the road now says so plainly: Settings label names no button per word, first-run button carries its screen-reader label before any script runs, Guide names the Settings road. Default stays Off by reader choice; one tap on the first line turns it on. APK 1.0.17/v598. Cache v604. */
 /* Study + ease v603 (Joshua Dec 29 2026, Gemini strict study 8.3 / ease 7.8, lowest first, Job 2 of 3): cold ebook Load & search chip now names the book file size before the tap (Pilgrim about 312 KB, All of Grace about 183 KB), the shelf pill names it while the book stands unloaded, and the loading line repeats it - no surprise download on cellular. Fact-checked standing: ebook text searched only once loaded or on the reader tap, tap rule at page top, plain words answer, Note this page stands. Public-domain-only. APK 1.0.17/v598. Cache v603. */
@@ -5003,7 +5004,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 605;
+const RADAR_BUILD = 606;
 try {
   document.querySelectorAll(".aa-version")
     .forEach(el => {
@@ -12110,12 +12111,25 @@ function applyProseMode() {
         : "Prose reading — plain text for screen " +
           "readers, no button stop per word");
   }
+  const topProse = document.getElementById("topProseBtn");
+  if (topProse) {
+    topProse.setAttribute("aria-pressed", proseMode ? "true" : "false");
+    topProse.textContent = proseMode
+      ? "Prose reading on \u2014 plain text, no button per word. Tap for word-by-word"
+      : "Prose reading \u2014 plain text for screen readers, no button per word";
+  }
   store.set("proseMode", proseMode);
   if (typeof renderChapter === "function" &&
       chapterDataReady) renderChapter();
 }
 if (els.proseModeToggle) {
   els.proseModeToggle.addEventListener("click", () => {
+    proseMode = !proseMode; applyProseMode();
+  });
+}
+const topProseBtnEl = document.getElementById("topProseBtn");
+if (topProseBtnEl) {
+  topProseBtnEl.addEventListener("click", () => {
     proseMode = !proseMode; applyProseMode();
   });
 }
@@ -47905,7 +47919,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v605";
+const OFFLINE_CACHE = "radar-reference-completion-v606";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library

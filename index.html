@@ -49,6 +49,7 @@ var u=document.querySelector('meta[property="og:url"]');if(u)u.setAttribute('con
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to Scripture</a>
+<button id="topProseBtn" class="skip-link prose-skip" type="button" aria-pressed="false">Prose reading — plain text for screen readers, no button per word</button>
 <noscript><p style="padding:16px;font-size:18px">Open this link in a browser to jump directly to your shared verse. Matthew 6:33 stands below meanwhile.</p></noscript>
 <script>/* Smooth switch v247: Trail arrival paints guarded from
    the first frame — no flash of tabs/Settings before app.js. */
@@ -231,7 +232,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         <button id="settingsListenSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Listen</strong><span id="settingsListenStatus">Normal speed</span></button>
         <button id="settingsBackupSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Backup</strong><span id="settingsBackupStatus">Your copy, your hands</span></button>
         <button id="settingsOfflineSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Offline</strong><span id="settingsOfflineStatus">Offline: checking…</span></button>
-        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">Web v605 · licenses</span></button>
+        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">Web v606 · licenses</span></button>
         <button id="howtoBtn" class="settings-seed-pill settings-guide-seed" type="button"
           data-guide-context="settings" aria-haspopup="dialog"
           aria-expanded="false" aria-controls="seedPopup"
@@ -474,7 +475,7 @@ What happened, or what I wish for:</textarea>
       </div>
       <div id="settingsSourcesBody" class="settings-popup-body hidden">
         <p class="study-popup-intro">Sources labeled · never guessed.</p>
-        <p class="aa-version">Radar for Truth — Web v605</p>
+        <p class="aa-version">Radar for Truth — Web v606</p>
         <p class="note"><button class="btn check-android-update" type="button">Check for a newer Android app</button> — tap only; nothing sent.</p>
         <p class="note check-android-status" role="status"></p>
       <div class="sources-short">
@@ -2142,6 +2143,7 @@ What happened, or what I wish for:</textarea>
           <p>Saved words grow in Study's garden. Time away costs nothing.</p></section>
         <section class="guide-chunk"><h4>7 · Study &amp; Settings</h4>
           <p>Study: one next step, then Topics · Trails · Plans · Doctrine · Concordance · Ebooks (The Pilgrim's Progress · All of Grace). Pills open choices. Garden rests last. Search finds an ebook by title or author; its text is searched only once the book stands loaded here. Long chapters: Settings → Chapter scrubber puts a thumb bar in Read. Screen readers: Prose reading stands in Settings with the reading switches (not Advanced) and on the first-run line — plain text, no button stop per word.</p>
+          <details class="faq-details"><summary id="guide-screen-reader">Screen reader? Prose reading</summary><p class="note">Prose reading turns word buttons into plain text — no button stop per word. Turn it on at the very top of the page beside Skip to Scripture, on the first-run line, or in Settings with the reading switches (not Advanced). Off returns tap-any-word reading. Your choice is kept on this device.</p></details>
           <p>Radar selection · Scripture quoted exactly. Settings: switches, then pills.</p></section>
       </div>
       </div>
