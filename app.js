@@ -1,3 +1,4 @@
+/* Security + ease v608 (Joshua Dec 29 2026, Gemini strict security 8.0 / ease 8.0, lowest first, Job 1 of 3): auto-save now warns BEFORE grant and before the first overwrite - first tap on Pick auto-save file names the plain readable backup, whole-file replacement on every journal save, cloud folders included, and the Export encrypted road; second tap opens the picker. Standing status names the plain overwrite whether auto-save stands on or off. Fact-checked standing: plain export/share warn before file (v607), locked encrypted journal auto-save skips, handle never in backup. APK 1.0.17/v598. Cache v608. */
 /* Security + ease v607 (Joshua Dec 29 2026, Gemini strict security 7.9 / ease 7.9, lowest first, Job 3 of 3): plain export while the encrypted journal stands unlocked now warns BEFORE any file is made - first tap on plain Export, Share, journal Export, or journal Share names readable text and the encrypted road, second tap proceeds; and Backup gains one plain three-secret map (PIN screen lock, passphrase seals journal on this device, backup password locks the exported file, none opens another, no reset). Fact-checked standing: plain warnings stood after export, distinct credential fields, passphrase change prompts fresh encrypted backup, PBKDF2 async WebCrypto. APK 1.0.17/v598. Cache v607. */
 /* Accessibility + ease v606 (Joshua Dec 29 2026, Gemini strict accessibility 8.0 / ease 7.9, lowest first, Job 2 of 3): Prose reading no longer depends on catching the first-run line - a Prose reading toggle stands beside Skip to Scripture at the top of every page (visually hidden until keyboard focus, always reachable by screen reader, pressed state named), and Guide gains a searchable Screen reader entry naming the Settings road. Default stays Off by reader choice; Settings core switch and first-run legend stand. APK 1.0.17/v598. Cache v606. */
 /* Study + ease v605 (Joshua Dec 29 2026, Gemini strict study 8.4 / ease 7.9, lowest first, Job 1 of 3): ebook paragraphs gain bookmark and note parity - each paragraph carries a quiet bookmark toggle (star plus words, never color alone) kept on this device per book, a Note button prefilling Journal with book, page, section, and paragraph (locked journal never prefilled), and Go to bookmark cycles saved paragraphs. Fact-checked standing: Note this page stood, place kept, key words and Scripture chips tap, plain words answer the tap rule, public-domain-only (Utley out). APK 1.0.17/v598. Cache v605. */
@@ -5005,7 +5006,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 607;
+const RADAR_BUILD = 608;
 try {
   document.querySelectorAll(".aa-version")
     .forEach(el => {
@@ -41563,8 +41564,15 @@ function paintAutoSave(msg) {
     !autoSaveHandle);
   status.textContent = msg || (autoSaveHandle
     ? "Auto-save on: " + (autoSaveHandle.name ||
-        "chosen file") + " updates after journal saves."
-    : "");
+        "chosen file") + " is overwritten after " +
+        "journal saves with a plain readable backup " +
+        "\u2014 anyone with that file can read it, " +
+        "cloud folders included. Export encrypted " +
+        "is the locked road."
+    : "Auto-save writes a plain readable backup " +
+        "and overwrites the file you pick, every " +
+        "journal save. Pick a private place, or " +
+        "use Export encrypted instead.");
 }
 async function writeAutoSaveFile() {
   if (!autoSaveHandle || autoSaveBusy) {
@@ -41643,8 +41651,31 @@ function queueAutoSave() {
     }
     paintAutoSave();
   });
+  let autoSaveArmed = false;
   pick.addEventListener("click", async () => {
     if (!autoSaveSupported()) { paintAutoSave(); return; }
+    /* Security + ease v608: warn BEFORE grant and
+       before the first overwrite — auto-save is a
+       plain readable file, replaced whole on every
+       journal save, encrypted journal included once
+       unlocked. First tap names it, second picks. */
+    if (!autoSaveArmed) {
+      autoSaveArmed = true;
+      paintAutoSave("Stop \u2014 auto-save overwrites " +
+        "the file you pick with a plain readable " +
+        "backup after every journal save. Whatever " +
+        "stands in that file now is replaced, and " +
+        "anyone with the file can read it, cloud " +
+        "folders included. Use Export encrypted to " +
+        "keep a locked copy, or tap again to pick " +
+        "the auto-save file anyway.");
+      pick.textContent = "Tap again \u2014 plain file, overwritten";
+      setTimeout(() => {
+        if (autoSaveArmed) { autoSaveArmed = false; paintAutoSave(); }
+      }, 10000);
+      return;
+    }
+    autoSaveArmed = false;
     try {
       const handle = await window.showSaveFilePicker({
         suggestedName: "radar-for-truth-backup.json",
@@ -41656,7 +41687,7 @@ function queueAutoSave() {
       paintAutoSave();
       await writeAutoSaveFile();
     } catch (e) {
-      if (e && e.name === "AbortError") return;
+      if (e && e.name === "AbortError") { paintAutoSave(); return; }
       paintAutoSave("No file was picked \u2014 " +
         "auto-save stays off; Export still works.");
     }
@@ -47948,7 +47979,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v607";
+const OFFLINE_CACHE = "radar-reference-completion-v608";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
