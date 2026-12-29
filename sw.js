@@ -1,3 +1,4 @@
+/* v566 Concurrency (build announcement 566). */
 /* v565 Canonical integrity (build announcement 565). */
 /* v564 Consistency (build announcement 564). */
 /* v563 Cross-feature (build announcement 563). */
@@ -908,7 +909,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v565";
+const CACHE = "radar-reference-completion-v566";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
@@ -973,7 +974,7 @@ self.addEventListener("activate", e => {
          claim() already fired. */
       try {
         client.postMessage({ type: "radar-build-active",
-          build: 565 });
+          build: 566 });
       } catch (e) { /* tab already gone */ }
     })).catch(() => {}));
 });

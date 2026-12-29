@@ -1,3 +1,4 @@
+/* Concurrency v566 (Joshua Dec 28 2026 10:47 PM): search carries a token so a slow earlier query (or its progress, rescue chips, or failure) can never paint over a newer search, typeahead, or Clear; encrypted journal writes merge another tab's added entries instead of overwriting them from a stale cache; STEPBible tracing credit rides word share and the print sheet. Fact-checked standing: rapid navigation render token, lazy shards sanity-checked with retry, multi-tab recovery/fence and fresh-read journal saves, PWA identity/update check, plan portions partition 1,189 chapters exactly (90/180/365/730 verified). Cache v566. */
 /* Canonical integrity v565 (Joshua Dec 28 2026 10:42 PM): one delegated outside-tap listener for ? micro-tips (per-tip permanent document listeners accumulated over a long session), Hebrew/Greek original words bidi-isolated so trailing punctuation and numbers never reorder, verify diffs the shell Matthew 6:33 quote and all 61 share-stub verse-1 quotes against the bundled canonical BSB. Fact-checked standing: plan next portion from check marks not calendar, Foundations exact-after-fold (extra or omitted words do not pass), multi-tab recovery/fence, Plain sense labeled Radar's plain words not Scripture, editorial labels with echoes never fulfillment. Cache v565. */
 /* Consistency v564 (Joshua Dec 28 2026 10:35 PM): tier shards prove exact verse counts like the BSB book, plan check marks deduped/clamped so picker and progress agree, Foundations answers fold accents, concordance count names its standalone rule at the result. Fact-checked standing: translation identity in copy/share/print/range and Romans placed label, plan next portion from check marks not calendar (date change cannot skip/duplicate, restart confirmed, other plans keep progress), Foundations case/punctuation/whitespace folded with reveal, first-mention/count basis stated in panel, portion complete creates no journal entry and collection delete keeps notes, PWA update check each load with busy note and older-tab fence. Cache v564. */
 /* Cross-feature v563 (Joshua Dec 28 2026 10:30 PM): blank BSB verses named in Copy/Share/range copy, never empty quotes or silently dropped. Fact-checked standing: tier banner + Copy BSB naming, Listen voice fallback, dictation disclosure at button, Pages anchor on resize/text-size, journal refs conservative capitalized in-range, print/share BSB identity. Cache v563. */
@@ -4894,7 +4895,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 565;
+const RADAR_BUILD = 566;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -9522,9 +9523,43 @@ function queueJournalCryptoWrite() {
   const entries = cache.entries;
   journalCryptoQueue = journalCryptoQueue.then(async () => {
     if (journalCryptoCache !== cache) return;
+    /* Concurrency v566: another tab may have saved
+       since this tab unlocked. Its added entries
+       merge in instead of being overwritten from
+       this tab's stale cache; entries this tab
+       deleted stay deleted. */
+    let toSeal = entries;
+    try {
+      const rawNow = localStorage.getItem("radar.journal");
+      const envNow = journalEnvelopeOf(rawNow);
+      if (envNow && cache.rawSeen && rawNow !== cache.rawSeen) {
+        const plain = await crypto.subtle.decrypt(
+          { name: "AES-GCM", iv: bytesFromB64(envNow.cipher.iv) },
+          cache.key, bytesFromB64(envNow.cipher.data));
+        const theirs = JSON.parse(
+          new TextDecoder().decode(plain));
+        if (Array.isArray(theirs)) {
+          const baseIds = new Set(cache.baseIds || []);
+          const mineIds = new Set(entries.map(
+            e => String(e && e.id)));
+          const added = theirs.filter(e => e &&
+            !baseIds.has(String(e.id)) &&
+            !mineIds.has(String(e.id)));
+          if (added.length) {
+            toSeal = entries.concat(added);
+            cache.entries = toSeal;
+          }
+        }
+      }
+    } catch (e) { /* unreadable other-tab copy: keep own */ }
     const sealed = await encryptJournalWithKey(
-      entries, cache.key, cache.salt, cache.iterations);
-    if (!safeLocalSet("radar.journal", sealed, true) &&
+      toSeal, cache.key, cache.salt, cache.iterations);
+    const wrote = safeLocalSet("radar.journal", sealed, true);
+    if (wrote) {
+      cache.rawSeen = sealed;
+      cache.baseIds = toSeal.map(e => String(e && e.id));
+    }
+    if (!wrote &&
         els.journalStatus) {
       els.journalStatus.textContent =
         "This browser refused to save the encrypted " +
@@ -25195,6 +25230,8 @@ function wordShareText(node) {
     (numbers.length ? " · " + numbers.join(", ") : ""));
   lines.push("Plain sense (Radar editorial, not Scripture): " +
     plainSenseText(e.meaning, e.forms, e.strongs));
+  lines.push("Word tracing: STEPBible TAHOT/TAGNT " +
+    "(CC BY 4.0); Strong's numbers public domain.");
   try {
     const saved = journalEntriesRaw().find(en =>
       en && String(en.text || "").includes("@" + ref) &&
@@ -38771,7 +38808,12 @@ function paintSearchHinge() {
   pill.body.appendChild(grid);
   paintSearchStarters();
 }
+/* Concurrency v566: only the newest search may
+   paint — a slow earlier query finishing late
+   must never overwrite newer results. */
+let searchToken = 0;
 function runSearch() {
+  const token = ++searchToken;
   paintSearchClear();
   const query = els.searchInput.value.trim();
   els.searchResults.innerHTML = "";
@@ -38938,8 +38980,10 @@ function runSearch() {
   }
   els.searchStatus.textContent = "Loading the whole Bible for search…";
   ensureAllBooks((done, total) => {
+    if (token !== searchToken) return;
     els.searchStatus.textContent = "Loading the whole Bible for search… " + done + " of " + total + " books.";
   }).then(() => {
+    if (token !== searchToken) return;
     const results = searchBible(query);
     if (!results.length) {
       /* Complaint preemption v93 (Joshua, Dec 24 2026,
@@ -38985,11 +39029,13 @@ function runSearch() {
       if (isPhrase) {
         const longest = query.trim().toLowerCase().split(/\s+/)
           .sort((a, b) => b.length - a.length)[0];
-        ensureWordIndex().then(() =>
-          rescue(wordIndex[base(longest)] ? [base(longest)] : [])
-        ).catch(() => {});
+        ensureWordIndex().then(() => {
+          if (token !== searchToken) return;
+          rescue(wordIndex[base(longest)] ? [base(longest)] : []);
+        }).catch(() => {});
       } else {
         ensureWordIndex().then(() => {
+          if (token !== searchToken) return;
           const q = base(query.trim());
           const forms = [];
           const push = f => { if (f && wordIndex[f]) forms.push(f); };
@@ -39203,6 +39249,7 @@ function runSearch() {
     };
     renderScoped();
   }).catch(() => {
+    if (token !== searchToken) return;
     els.searchStatus.textContent = "Not searched \u2014 all books could not load on this device. This is not a no-results answer. Check the connection, or download the offline library, then try again.";
   });
 }
@@ -39219,6 +39266,7 @@ els.searchInput.addEventListener("input", () => {
   const q = els.searchInput.value.trim();
   const ref = q ? parseReference(q) : null;
   if (ref && !refProblem(ref)) {
+    searchToken++;
     els.searchStatus.textContent =
       "Top result: " + refInWords(ref) +
       " — tap Open or press Enter.";
@@ -39236,6 +39284,7 @@ els.searchInput.addEventListener("input", () => {
 });
 if (els.searchClear) {
   els.searchClear.addEventListener("click", () => {
+    searchToken++;
     els.searchInput.value = "";
     els.searchResults.innerHTML = "";
     els.searchStatus.textContent = "";
@@ -40569,7 +40618,8 @@ async function journalLockSubmit() {
           "encrypted journal. Nothing was changed.");
         return;
       }
-      journalCryptoCache = { key, salt, iterations, entries };
+      journalCryptoCache = { key, salt, iterations, entries,
+        rawSeen: sealed, baseIds: entries.map(e => String(e && e.id)) };
       journalUnlocked = true;
       closeJournalLockForm();
       renderJournal();
@@ -40600,7 +40650,9 @@ async function journalLockSubmit() {
       const entries = JSON.parse(
         new TextDecoder().decode(plain));
       if (!Array.isArray(entries)) throw new Error("shape");
-      journalCryptoCache = { key, salt, iterations, entries };
+      journalCryptoCache = { key, salt, iterations, entries,
+        rawSeen: journalRawText(),
+        baseIds: entries.map(e => String(e && e.id)) };
       journalUnlocked = true;
       closeJournalLockForm();
       renderJournal();
@@ -41306,6 +41358,7 @@ function printStudySheet() {
   if (els.printFooter) els.printFooter.textContent =
     meta.name + " " + chapter +
     " — Berean Standard Bible (BSB), public domain. " +
+    "Word tracing: STEPBible TAHOT/TAGNT (CC BY 4.0). " +
     "Printed from Radar for Truth.";
   document.body.classList.add("printing-sheet");
   window.print();
@@ -45760,7 +45813,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v565";
+const OFFLINE_CACHE = "radar-reference-completion-v566";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
