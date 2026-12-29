@@ -1,3 +1,4 @@
+/* Word panel v619 (Joshua Dec 29 2026, Gemini buildable word panel 9.4, lowest first, Job 3 of 3): Fuerst (1867) extracts gain the same Compare Fuerst / BDB toggle checked Gesenius carries - direct extracts and Fuerst root pointers - labeled Fuerst, never as Gesenius, BDB senses beside it neither above the other. Fact-checked standing: drafts sealed v590, cross-tab auto-save ping and lazy DOM assessed not built this round (see post), public-domain-only. APK 1.0.17/v598. Cache v619. */
 /* First-time v618 (Joshua Dec 29 2026, Gemini buildable first-time 9.4, lowest first, Job 2 of 3): shared-verse arrival teaches the verse-number tap in the one calm shared-passage note - Compare tiers and Listen from here (Kid: Listen only, Compare rests) - dismiss retires shared notes on this device as before. Fact-checked standing: plain shared link stood highlighted with no chip, coach rests on link arrival, Guide Start here stands. APK 1.0.17/v598. Cache v618. */
 /* Ease v617 (Joshua Dec 29 2026, Gemini buildable ease 9.3, lowest first, Job 1 of 3): Flush auto-save now stands beside the auto-save controls - after a pause, re-entering the backup password and tapping Flush catches the disk file up at once, no dummy journal edit and no untick/retick dance; password stays session-only, nothing plain written without it. Fact-checked standing: drafts sealed v590 (Gemini plaintext-draft claim false), auto-save paused named v614, encrypted auto-save v612. APK 1.0.17/v598. Cache v617. */
 /* Ease v616 (Joshua Dec 29 2026, Gemini buildable ease 9.1, lowest first, Job 3 of 3): ebook plain prose now carries cursor text and text selection while dotted key words and Scripture chips carry cursor pointer, so what taps is named before the tap and never by color alone. Fact-checked standing: tap rule at page top, plain tap answers, selection rests. APK 1.0.17/v598 - sync stays Joshua order. Cache v616. */
@@ -5016,7 +5017,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 618;
+const RADAR_BUILD = 619;
 try {
   document.querySelectorAll(".aa-version")
     .forEach(el => {
@@ -34936,7 +34937,8 @@ function geseniusCitationInRange(bi, ch, vs) {
     ch <= BOOKMETA[bi].chapters &&
     vs >= 1 && vs <= verseCount(bi, ch);
 }
-function appendGeseniusStructured(body, text, num, extraCaution) {
+function appendGeseniusStructured(body, text, num, extraCaution, sourceName) {
+  const lexSource = sourceName || "Gesenius";
   const clean = String(text || "").trim();
   if (!clean) return;
   const wrap = document.createElement("div");
@@ -34995,7 +34997,7 @@ function appendGeseniusStructured(body, text, num, extraCaution) {
   const compareBtn = document.createElement("button");
   compareBtn.type = "button";
   compareBtn.className = "pill ges-compare-btn";
-  compareBtn.textContent = "Compare Gesenius / BDB";
+  compareBtn.textContent = "Compare " + lexSource + " / BDB";
   compareBtn.setAttribute("aria-expanded", "false");
   const compareBox = document.createElement("div");
   compareBox.className = "ges-compare hidden";
@@ -35109,7 +35111,12 @@ function appendGeseniusStructured(body, text, num, extraCaution) {
   cautionHead.textContent = "Caution: ";
   caution.append(cautionHead, document.createTextNode(
     "Public domain dictionary. " +
-    (ges1857
+    (lexSource !== "Gesenius"
+      ? lexSource + " (1867, public domain; short " +
+        "extract via Real Bible Translation Project " +
+        "data, CC BY 4.0; not collated against " +
+        "print here), "
+      : ges1857
       ? "Gesenius (Tregelles 1857 text via the " +
         "gesenius-hebrew-dictionary dataset in " +
         "the MIT yesudas/bible-dictionary-app " +
@@ -35123,7 +35130,8 @@ function appendGeseniusStructured(body, text, num, extraCaution) {
     "short extract, checked " +
     "against BDB (1906) senses, Strong's " +
     "definition, and lemma glosses" +
-    (GESENIUS_CORRECTED.has(num)
+    (lexSource === "Gesenius" &&
+      GESENIUS_CORRECTED.has(num)
       ? "; extract corrected in checking " +
         "(same-spelling lead trimmed or reference " +
         "numbering aligned to the BSB)" : "") +
@@ -35133,7 +35141,7 @@ function appendGeseniusStructured(body, text, num, extraCaution) {
     "not above it. Background." +
     (extraCaution ? " " + extraCaution : "")));
   wrap.appendChild(pointsPill(
-    "Caution & source — Gesenius", caution,
+    "Caution & source \u2014 " + lexSource, caution,
     "ges-caution-pill"));
   body.appendChild(wrap);
 }
@@ -35200,6 +35208,12 @@ function heavyBlock(slot, label, text, note, key, opts) {
       });
     if (opts && opts.geseniusChecked) {
       appendGeseniusStructured(body, text, opts.num);
+    } else if (opts && opts.compareSource) {
+      /* Word panel v619: Fuerst extracts gain the
+         same Compare / BDB toggle Gesenius carries,
+         labeled Fuerst, never as Gesenius. */
+      appendGeseniusStructured(body, text, opts.num,
+        "", opts.compareSource);
     }
     pill.body.appendChild(body);
     appendAbbrevHint(pill.body, found);
@@ -35368,13 +35382,16 @@ function renderRootPointer(slot, num, pointer) {
       });
     const gesCheckedPointer =
       isGesenius && GESENIUS_CHECKED.has(target);
-    if (gesCheckedPointer) {
+    if (gesCheckedPointer || !isGesenius) {
       /* v455 dedupe: pointer check rides in the
-         caution pill; duplicate note below rests. */
+         caution pill; duplicate note below rests
+         for Gesenius. Fuerst note stands for its
+         provenance; Compare toggle rides v619. */
       appendGeseniusStructured(body, text, target,
         "Target extract and this root pointer " +
         "checked against BDB (1906) senses, " +
-        "Strong's definition, and lemma glosses.");
+        "Strong's definition, and lemma glosses.",
+        isGesenius ? "" : "F\u00fcrst");
     }
     const note = document.createElement("p");
     note.className = "heavy-note";
@@ -35606,7 +35623,8 @@ function appendHeavyLexicon(drawer, label, forms, strongs, origin, middleHost) {
                 "Strong's definition, and lemma " +
                 "glosses \u2014 written before the Dead Sea Scrolls (1946-47) were found, so hold it beside BDB, " +
                 "not above it.",
-              "fuerst");
+              "fuerst",
+              { compareSource: "F\u00fcrst", num });
           }).catch(() => {});
           return;
         }
@@ -48339,7 +48357,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v618";
+const OFFLINE_CACHE = "radar-reference-completion-v619";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
