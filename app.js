@@ -1,3 +1,4 @@
+/* Word panel v599 (Joshua Dec 29 2026 2:31 AM, Gemini strict word panel 7.6 lowest first): alignment fallback no longer claims the first occurrence's root when a word stands more than once in the verse with different translator alignment and no tapped occurrence stands (search/deep-link arrival) - disagreement is named and the reader is sent to tap the exact word; unanimous matches still claim. Dated notes completed at point of use: BDB (1906)/Abbott-Smith (1922) senses, Jamieson-Fausset-Brown (1871)/Matthew Henry (1706-1721) commentary, traced Easton/Smith, ISBE (1915), and the Expand culture card now name written before the Dead Sea Scrolls (1946-47) were found like Strong's/Gesenius/Fuerst/Thayer already did, senses name the modern counterweight roads (STEPBible word matching, BSB alignment) beside them, commentary names BSB stands where wording/text differs. Fact-checked standing: form-traced 79.8% OT / 81.1% NT vs occurrence-aligned 99.8% / 100% never blended, 372 alignNone caution glance/credit/share, supplied-English and five mismatch verses labeled, no modern lexicon added (public-domain-only; MACULA/SBLGNT CC BY extract still parked, not guessed), Nestle-Aland tags + Majority companion stand. APK stays 1.0.17 carrying Web v598. Cache v599. */
 /* First-time + accessibility v598 (Joshua Dec 29 2026, Gemini strict first-time 7.7 / accessibility 7.8, lowest first, Job 3 of 3): the in-app escape banner and the first-chapter coach shared the same fixed bottom slot, coach z-index above banner, so a first visit inside Facebook/Instagram/Messenger hid the Open in Chrome / Copy link road behind Step 1 of 3 and taught Save in storage that will not stick - now coach and Read whisper rest while the escape banner stands, and dismissing it repaints the coach exact. Easy reading moves from Advanced to core Settings Reading beside Prose reading and chapter scrubber (bigger words and buttons is a reading setting, not an advanced one); Guide FAQ and Settings guide points name the new road, and the Easy shortcut no longer opens Advanced. Fact-checked standing: first lands Matthew 6:33 kingdom pulse, coach 3 steps, Start here Guide, About/APK Joshua gates untouched; iOS home-screen journal separate from Safari named before install steps with export/import road (v594), Core offline first; in-app banner Copy link / Open in Chrome intent / iOS Open in Safari road (v509/v523); Prose core Settings + first-run legend, hidden panels display:none with inactive views hidden/inert/aria-hidden, roving tabindex with PageDown/PageUp ten verses named in Guide, forced-colors, focus return/fallback, milestone announcements, Easy 48px targets. Cache v598. */
 /* Ease + security v597 (Joshua Dec 29 2026, Gemini strict 7.6/7.6 lowest first, Job 2 of 3): encryption footprint note now names Foundations answers and reflect notes and Guided Trail notes too - personal writing that stood plain beside the sealed journal unnamed; Share backup/journal and Backup + readable copy now say plain readable, anyone with the file can read it, keep it private (only Export warned so, and only the encrypted-unlocked note rode Share); journal passphrase field now offers the password-manager road (new-password on set/change, current-password on unlock, PIN stays off) like the backup password already did, against self-lockout. Fact-checked standing: three secrets named at point of use with no-reset warnings, passphrase change form and status prompt fresh encrypted backup and name older backups keeping their old password, plain Export warns readable and names Export encrypted, Study Begin door open v594, ebook tap rule top v590 and Load & search / Note this page v595, PBKDF2 310k async WebCrypto deriveKey (no main-thread freeze), CSP meta frame-src none with frame-ancestors not claimed (GitHub Pages cannot set that header), journal and drafts sealed v590. Cache v597. */
 /* Reliability + word panel v596 (Joshua Dec 29 2026 2:09 AM, Gemini strict 7.5/7.5 lowest first): storage meter now also measures the saved-words space (journal, place, settings in localStorage) against its small browser ceiling (often about 5-10 MB) and warns while there is still room to export - the origin quota it showed before can read gigabytes while the journal nears refusal. Gesenius/Fuerst/Thayer dated notes now name that they were written before the Dead Sea Scrolls (1946-47) were found, at point of use like Easton/Smith already did. Fact-checked standing: alignment dashed/legend/Root labeled, 372 alignNone caution glance/credit/share, form-traced 79.8/81.1 vs occurrence-aligned 99.8/100 never blended, Nestle-Aland tags + Majority companion counterweight the dated books, Safari eviction named, Listen watchdog/voice-change/role=status, quota refusal + recovery store, atomic PWA. APK lag is Joshua's gate, no APK. Cache v596. */
@@ -4996,7 +4997,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 598;
+const RADAR_BUILD = 599;
 try {
   document.querySelectorAll(".aa-version")
     .forEach(el => {
@@ -33437,7 +33438,11 @@ function appendCultureCard(slot, label, forms, origin) {
       (plainSummary
         ? "plain summary written for Radar from "
         : "opening lines from ") +
-      sourceLabel + ".";
+      sourceLabel +
+      (plainSummary ? "."
+        : " \u2014 dated scholarship, written before the " +
+          "Dead Sea Scrolls (1946-47) were found; hold " +
+          "historical claims loosely.");
     const list = document.createElement("ul");
     list.className = "culture-card-points";
     bullets.slice(0, 3).forEach(text => {
@@ -33535,7 +33540,10 @@ function appendDictionaryEntries(drawer, label, forms, origin, kind) {
       const note = document.createElement("p");
       note.className = "dict-note";
       note.textContent = "Public domain dictionary entry, dated " +
-        "scholarship — background.";
+        "scholarship — background. Root senses can still " +
+        "help; historical and archaeological claims " +
+        "predate modern discoveries like the Dead Sea " +
+        "Scrolls (1946-47), so hold those loosely.";
       /* Dictionary pills v119 (Joshua, Dec 24 2026,
          10:34 PM: "Thayers and Easton get pilled"):
          Easton first voice, Smith second, each
@@ -35541,7 +35549,9 @@ function appendHeavyLexicon(drawer, label, forms, strongs, origin, middleHost) {
           : "opening of about 1,800 characters, " +
             "shortened with an ellipsis; ") +
         "3,992-headword subset, part of the work only; " +
-        "dated background.";
+        "dated background, written before the Dead Sea " +
+        "Scrolls (1946-47) were found — hold historical " +
+        "claims loosely.";
       pill.body.appendChild(note);
       break;
     }
@@ -35697,10 +35707,17 @@ function appendCommentary(thread, origin) {
         (src.kind === "jfb"
           ? "Commentary \u2014 interpretation, not Scripture. " +
             "Public domain, full " +
-            "note; it may cover a range of verses."
+            "note; it may cover a range of verses. " +
+            "Dated scholarship, written before the Dead " +
+            "Sea Scrolls (1946-47) were found; where its " +
+            "wording or text differs from the BSB above, " +
+            "the BSB stands."
           : "Points: commentary, interpretation not Scripture; public " +
             "domain; full section; it may cover a range " +
-            "of verses."),
+            "of verses; dated scholarship, written long " +
+            "before the Dead Sea Scrolls (1946-47) were " +
+            "found; where its wording or text differs " +
+            "from the BSB above, the BSB stands."),
         "commentary-" + src.kind);
     }).catch(() => heavyLoadNote(srcSlot, src.name));
   });
@@ -36393,11 +36410,16 @@ function appendSenses(parent, numbers, opts) {
       const note = document.createElement("p");
       note.className = "note senses-note";
       note.textContent = "Distinct senses shortened from the full " +
-        (hebrew ? "BDB" : "Abbott-Smith") +
-        " article; shorthand expanded in plain words" +
+        (hebrew ? "BDB (1906)" : "Abbott-Smith (1922)") +
+        " article — dated scholarship, written before " +
+        "the Dead Sea Scrolls (1946-47) were found; " +
+        "shorthand expanded in plain words" +
         (hebrew ? " — Qal, Piel, Hiphil and kin are Hebrew " +
           "verb stems, shapes of the verb" : "") +
-        ". Context picks the sense in each verse.";
+        ". Context picks the sense in each verse. " +
+        "Hold it beside the modern roads in this panel — " +
+        "STEPBible word matching and the BSB translators' " +
+        "own alignment — not above them.";
       body.appendChild(pointsPill(
         "About these senses", note));
       /* Sense spectrum v323 (Guided, Root Senses
@@ -39000,11 +39022,38 @@ function appendAlignment(parent, word) {
     let span = occ >= 0
       ? alignSpanAt(origin[0], origin[1], origin[2], occ) : null;
     if (!span) {
+      /* Word panel v599: no tapped occurrence stands
+         (search/deep-link arrival) and this English
+         word stands more than once here with
+         different alignment — never claim the first
+         occurrence's root for the word. Unanimous
+         matches still claim; disagreement is named. */
+      const hits = [];
       for (let i = 0; i < toks.length; i++) {
         if (base(toks[i]) === base(word)) {
-          span = alignSpanAt(origin[0], origin[1], origin[2], i);
-          if (span) { occ = i; break; }
+          const h = alignSpanAt(origin[0], origin[1], origin[2], i);
+          if (h) hits.push({ occ: i, span: h });
         }
+      }
+      const nums = new Set(hits.map(h => h.span.num || ""));
+      if (hits.length && nums.size === 1) {
+        span = hits[0].span; occ = hits[0].occ;
+      } else if (hits.length) {
+        const pill = seedPill(slot, "align-ambiguous",
+          "\u25d0", "In this verse \u2014 this word stands " +
+            "more than once, matched differently",
+          { freshClosed: true, popup: true });
+        const body = document.createElement("p");
+        body.className = "dict-entry";
+        body.textContent = "In this verse, \u201c" + word +
+          "\u201d stands more than once and the Berean " +
+          "translators' alignment matches its occurrences " +
+          "to different original words, so no single root " +
+          "is claimed here. Tap the exact word in the " +
+          "verse above to see its own match \u2014 nothing " +
+          "is guessed.";
+        pill.body.appendChild(body);
+        return true;
       }
     }
     if (!span) return false;
@@ -47711,7 +47760,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v598";
+const OFFLINE_CACHE = "radar-reference-completion-v599";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
