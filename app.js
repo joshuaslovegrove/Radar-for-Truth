@@ -1,3 +1,4 @@
+/* Study + accessibility v609 (Joshua Dec 29 2026, Gemini strict study 8.5 / accessibility 8.2, lowest first, Job 2 of 3): ebook paragraphs gain margin note dots - a journal note written from Note paragraph stands as an ✎ Your note button beside that paragraph and peeks in place (up to three, View in Journal road), like verse note dots. Locked journal shows no dot and leaks nothing; print rests dots and peeks. Fact-checked standing: paragraph bookmark/note parity v605, verse dots locked-safe v514. APK 1.0.17/v598. Cache v609. */
 /* Security + ease v608 (Joshua Dec 29 2026, Gemini strict security 8.0 / ease 8.0, lowest first, Job 1 of 3): auto-save now warns BEFORE grant and before the first overwrite - first tap on Pick auto-save file names the plain readable backup, whole-file replacement on every journal save, cloud folders included, and the Export encrypted road; second tap opens the picker. Standing status names the plain overwrite whether auto-save stands on or off. Fact-checked standing: plain export/share warn before file (v607), locked encrypted journal auto-save skips, handle never in backup. APK 1.0.17/v598. Cache v608. */
 /* Security + ease v607 (Joshua Dec 29 2026, Gemini strict security 7.9 / ease 7.9, lowest first, Job 3 of 3): plain export while the encrypted journal stands unlocked now warns BEFORE any file is made - first tap on plain Export, Share, journal Export, or journal Share names readable text and the encrypted road, second tap proceeds; and Backup gains one plain three-secret map (PIN screen lock, passphrase seals journal on this device, backup password locks the exported file, none opens another, no reset). Fact-checked standing: plain warnings stood after export, distinct credential fields, passphrase change prompts fresh encrypted backup, PBKDF2 async WebCrypto. APK 1.0.17/v598. Cache v607. */
 /* Accessibility + ease v606 (Joshua Dec 29 2026, Gemini strict accessibility 8.0 / ease 7.9, lowest first, Job 2 of 3): Prose reading no longer depends on catching the first-run line - a Prose reading toggle stands beside Skip to Scripture at the top of every page (visually hidden until keyboard focus, always reachable by screen reader, pressed state named), and Guide gains a searchable Screen reader entry naming the Settings road. Default stays Off by reader choice; Settings core switch and first-run legend stand. APK 1.0.17/v598. Cache v606. */
@@ -5006,7 +5007,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 608;
+const RADAR_BUILD = 609;
 try {
   document.querySelectorAll(".aa-version")
     .forEach(el => {
@@ -14697,6 +14698,30 @@ function setEbookMarks(def, list) {
   next[def.id] = list;
   store.set("ebookMarks", next);
 }
+/* Study + accessibility v609: ebook margin note
+   dots - journal notes written from Note paragraph
+   (or Note this page) peek in place beside the
+   paragraph, like verse note dots. A locked
+   journal shows no dot and leaks nothing. */
+function ebookParaNotes(def) {
+  const map = new Map();
+  if (typeof journalLockedNow === "function" &&
+      journalLockedNow()) return map;
+  let entries = [];
+  try { entries = journalEntries(); } catch (e) { return map; }
+  const esc = def.title.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const paraRe = new RegExp(esc +
+    " \\u2014 page \\d+, section (\\d+), paragraph (\\d+):");
+  entries.forEach(entry => {
+    const text = (entry.text || "") + "\n" + (entry.checkin || "");
+    const m = text.match(paraRe);
+    if (!m) return;
+    const key = m[1] + "-" + (Number(m[2]) - 1);
+    if (!map.has(key)) map.set(key, []);
+    map.get(key).push(entry);
+  });
+  return map;
+}
 function renderEbooks(page, bookId) {
   const panel = $("studySeedPanel-ebooks");
   if (!panel) return;
@@ -14808,6 +14833,7 @@ function renderEbooks(page, bookId) {
     });
     out.appendChild(noteBtn);
     const marksNow = ebookMarks(def);
+    const paraNotes = ebookParaNotes(def);
     if (marksNow.length) {
       const goMark = document.createElement("button");
       goMark.type = "button";
@@ -14935,7 +14961,59 @@ function renderEbooks(page, bookId) {
           }
         });
         markRow.append(markBtn, paraNote);
-        secEl.appendChild(markRow);
+        const myNotes = paraNotes.get(paraId) || [];
+        if (myNotes.length) {
+          const dot = document.createElement("button");
+          dot.type = "button";
+          dot.className = "btn ebook-note-dot";
+          dot.textContent = "\u270e Your note (" +
+            myNotes.length + ")";
+          dot.setAttribute("aria-expanded", "false");
+          dot.setAttribute("aria-label", "Peek at your " +
+            "journal note on paragraph " + (paraIdx + 1) +
+            " of section " + sec.n + " in " + def.title);
+          const peek = document.createElement("div");
+          peek.className = "ebook-note-peek hidden";
+          peek.setAttribute("role", "group");
+          peek.setAttribute("aria-label", "Your note on " +
+            def.title + " section " + sec.n +
+            " paragraph " + (paraIdx + 1));
+          myNotes.slice(0, 3).forEach(entry => {
+            const np = document.createElement("p");
+            np.className = "note ebook-note-peek-text";
+            const body = ((entry.text || "") + " " +
+              (entry.checkin || "")).trim();
+            np.textContent = (entry.date ?
+              entry.date + " \u2014 " : "") +
+              (body.length > 220 ?
+                body.slice(0, 220) + "\u2026" : body);
+            peek.appendChild(np);
+          });
+          const viewBtn = document.createElement("button");
+          viewBtn.type = "button";
+          viewBtn.className = "btn ebook-note-view";
+          viewBtn.textContent = "View in Journal \u2192";
+          viewBtn.addEventListener("click", () => {
+            const ref = def.title + " \u2014 page";
+            if (els.journalFilter) {
+              els.journalFilter.value = ref;
+              journalFilter = ref.toLowerCase();
+            }
+            showView("journal");
+            renderJournal();
+          });
+          peek.appendChild(viewBtn);
+          dot.addEventListener("click", () => {
+            const open = peek.classList.toggle("hidden");
+            dot.setAttribute("aria-expanded",
+              open ? "false" : "true");
+          });
+          markRow.appendChild(dot);
+          secEl.appendChild(markRow);
+          secEl.appendChild(peek);
+        } else {
+          secEl.appendChild(markRow);
+        }
       });
       out.appendChild(secEl);
     });
@@ -47979,7 +48057,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v608";
+const OFFLINE_CACHE = "radar-reference-completion-v609";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library

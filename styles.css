@@ -8164,3 +8164,9 @@ html[data-easy="on"] .tier-mark-btn, html[data-easy="on"] .ebook-keyword{min-hei
 
 /* Accessibility + ease v606 prose skip toggle */
 .prose-skip{border:0;cursor:pointer;font:inherit}
+
+/* Study + accessibility v609 ebook note dots */
+.ebook-note-dot{font-size:.85em;padding:4px 10px;min-height:36px}
+.ebook-note-peek{border-left:3px solid currentColor;padding:4px 0 4px 12px;margin:-6px 0 14px}
+.ebook-note-peek-text{margin:4px 0}
+@media print{.ebook-note-dot,.ebook-note-peek{display:none !important}}
