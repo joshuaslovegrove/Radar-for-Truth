@@ -1,3 +1,13 @@
+/* Hunt fix v554 (Joshua Dec 28 2026 9:32 PM):
+   Make-a-backup and Restore stand in separate
+   rows, Import named for restoring; Guide
+   duplicate Level sentence cut. Fact-checked
+   standing: Branch caps, Journal newest-first
+   folded days, search no-match rescue chips,
+   Root plain first, Reference labels, Settings
+   Advanced folded, Offline Core/Full named,
+   Listen Pause leads, Compare BSB anchor, Kid
+   presentation only. Cache v554. */
 /* Audit targets v553 (Joshua Dec 28 2026 9:21 PM):
    search empty line shortened, Listen Pause
    leads, Strong's starting gloss named.
@@ -4857,7 +4867,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 553;
+const RADAR_BUILD = 554;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -45650,7 +45660,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v553";
+const OFFLINE_CACHE = "radar-reference-completion-v554";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library

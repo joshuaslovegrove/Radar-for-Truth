@@ -68,5 +68,6 @@ check("hierarchy v550", app.includes("Hierarchy v550") && idx.includes("Clean pa
 check("subtraction v549", app.includes("Subtraction v549") && !idx.includes('id="printSheetBtn"') && app.includes('mkMore("Print study sheet"'));
 check("freeze check v551", app.includes("Freeze check v551") && !idx.includes("firstChapterChoices") && idx.includes("Skip — just read"));
 check("panel fix v552", app.includes("Panel fix v552") && app.includes("secondary-action locked-seed-open") && app.includes("Strong's index"));
-check("audit targets v553", app.includes("Audit targets v553") && app.includes("starting gloss") && idx.includes("v553"));
+check("audit targets v553", app.includes("Audit targets v553") && app.includes("starting gloss"));
+check("hunt fix v554", app.includes("Hunt fix v554") && idx.includes("Restore from a backup file:") && idx.includes("v554"));
 process.exit(fails ? 1 : 0);

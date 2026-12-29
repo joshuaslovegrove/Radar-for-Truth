@@ -226,7 +226,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         <button id="settingsListenSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Listen</strong><span id="settingsListenStatus">Normal speed</span></button>
         <button id="settingsBackupSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Backup</strong><span id="settingsBackupStatus">Your copy, your hands</span></button>
         <button id="settingsOfflineSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Offline</strong><span id="settingsOfflineStatus">Offline: checking…</span></button>
-        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v553 · licenses</span></button>
+        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v554 · licenses</span></button>
         <button id="howtoBtn" class="settings-seed-pill settings-guide-seed" type="button"
           data-guide-context="settings" aria-haspopup="dialog"
           aria-expanded="false" aria-controls="seedPopup"
@@ -288,11 +288,14 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         </details>
         <div class="backup-actions">
           <div class="backup-row">
-            <span class="backup-row-label">★ App backup — restores everything:</span>
+            <span class="backup-row-label">★ Make a backup — one file, everything:</span>
             <button id="exportBackupBtn" class="btn primary" type="button" aria-label="Export app backup (.json)">Export (.json)</button>
             <button id="shareBackupBtn" class="btn hidden" type="button" aria-label="Share app backup file">Share</button>
-            <button id="importBackupBtn" class="btn" type="button" aria-label="Import app backup">Import</button>
             <button id="recoverySheetBtn" class="btn secondary-action" type="button" aria-label="Make a printable recovery sheet">Recovery sheet</button>
+          </div>
+          <div class="backup-row">
+            <span class="backup-row-label">Restore from a backup file:</span>
+            <button id="importBackupBtn" class="btn" type="button" aria-label="Import app backup to restore">Import to restore</button>
             <button id="testBackupBtn" class="btn secondary-action" type="button" aria-label="Test a backup file without restoring">Test a backup</button>
           </div>
           <div class="backup-row">
@@ -460,7 +463,7 @@ What happened, or what I wish for:</textarea>
       </div>
       <div id="settingsSourcesBody" class="settings-popup-body hidden">
         <p class="study-popup-intro">Sources labeled · never guessed.</p>
-        <p class="aa-version">Radar for Truth — v553</p>
+        <p class="aa-version">Radar for Truth — v554</p>
         <p class="note"><button class="btn check-android-update" type="button">Check for a newer Android app</button> — tap only; nothing sent.</p>
         <p class="note check-android-status" role="status"></p>
       <div class="sources-short">
@@ -2113,7 +2116,7 @@ What happened, or what I wish for:</textarea>
           <p>Tap any word — traced words show their Hebrew or Greek root; dashed words show the translators' alignment in that verse; untraced words say so plainly, never guessed. The panel opens full screen, your verse pinned at the top.</p>
           <p>Study marks (Settings → Advanced): solid underline means traced, dashed means aligned in this verse, faint dots mean not yet traced. Marks off, the page reads clean and every word still taps.</p>
           <p>Scripture stands in exact BSB words, never rewritten. Editorial headings are labeled, not Scripture.</p>
-          <p><strong>Kid</strong> is its own level — goal: retell the story, then Check it in Scripture. <strong>Guided</strong> is the teacher — goal: learn the tools, about 10–15% of what Reference holds for a word, teaching how to use the resources. <strong>Expand</strong> is simple study in layman terms, about 50% of that same whole — goal: study one word whole, Root, Branch, and Fruit. <strong>Reference</strong> is the complete deep dive, the whole those percents measure against — goal: trace the evidence yourself. Doors opened show plain in Settings. Level changes how much shows; BSB words never change.</p>
+          <p><strong>Kid</strong> is its own level — goal: retell the story, then Check it in Scripture. <strong>Guided</strong> is the teacher — goal: learn the tools, about 10–15% of what Reference holds for a word, teaching how to use the resources. <strong>Expand</strong> is simple study in layman terms, about 50% of that same whole — goal: study one word whole, Root, Branch, and Fruit. <strong>Reference</strong> is the complete deep dive, the whole those percents measure against — goal: trace the evidence yourself. Doors opened show plain in Settings.</p>
           <p><strong>Search</strong> quotes exact BSB; a word, phrase, reference, or Strong's number (H2617) finds it. <strong>Study</strong> arrangements carry a quiet ◐ line; verses stay exact, no streaks or scores. <strong>Journal</strong> saves on this device only — PIN and encryption stand in Journal ••• (Guide → Backup).</p></section>
         <section class="guide-chunk"><h4>4 · Root — original word</h4>
           <p>Original word, English-form count (not original-word occurrences), then Senses, Strong's, lexicon, Easton, Smith, and labeled dictionary pieces in order.</p>
