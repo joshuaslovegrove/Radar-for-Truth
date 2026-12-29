@@ -1,3 +1,4 @@
+/* Lowest first v594 (Joshua Dec 29 2026 1:57 AM: tackle the lowest first — ease 7.4, first-time 7.5): Study Begin door stands open so Quiet Read, Trails, and Plans need no extra tap; chapter scrubber row moves from Advanced to core Settings beside Prose reading; iPhone install names the separate home-screen journal before the steps, not after; install popup points first-timers to Core (about 11 MB) instead of Download All (about 114 MB). Subtraction and shorter roads only, no new chrome, default Read screen untouched. Fact-checked standing: Prose reading already core Settings and on the first-run legend; first-run banners already never stack; three secrets named at point of use; word-panel alignment/dated limits honestly labeled, not fixable by chrome. Cache v594. */
 /* Gemini round 4 v593 (Joshua Dec 29 2026 1:51 AM): ebook search chip names when the book text is not loaded here (title/author hit no longer reads as full-text searched); Guide names the chapter scrubber road (Settings, Advanced) and the ebook-search limit. Fact-checked standing: About/APK lag/sideload Joshua gates, no APK without order; passphrase-change form and status already prompt a fresh encrypted backup, older backups keep old password; unsealed footprint, quota/recovery/meter, dated scholarship, device voices/short pronunciation list, hidden display:none all named. Cache v593. */
 /* Gemini round 3 v592 (Joshua Dec 29 2026 1:43 AM): journal passphrase can change in place while unlocked — entries reseal under the new passphrase in one write, never a plaintext remove-then-set window, other tabs relock, drafts reseal, older encrypted backups keep their old password and the form says so; chapter scrubber toggle now persists (it read a saved value it never wrote); ebook search finds title and author (Spurgeon, Bunyan, Pilgrim) and, where the book shard already stands loaded, its text — opening the hit page, never downloading to search or claiming unloaded text was searched. Fact-checked standing: About/APK lag/sideload are Joshua's gates (no APK without his order, version.json names 1.0.16/v543 plainly, install steps + Obtainium/F-Droid-prepared named); unsealed footprint and dated scholarship (Dead Sea Scrolls note) named at point of use; localStorage quota refusal + recovery + storage meter stand; Listen voices device-named, short pronunciation list named in Guide; hidden panels display:none. Cache v592. */
 /* Gemini round 2 v591 (Joshua Dec 29 2026 1:37 AM): encryption note names the unsealed study footprint (saved words, trails, collections, bookmarks, plans, place, settings) beside sealed journal and drafts; a shared link landing in a non-BSB tier no longer says tap any word — word taps rest outside BSB, the word panel still opens on the exact BSB verse; Guide shortcuts name PageDown/PageUp ten-verse jumps. Fact-checked standing: NT coverage 81.1% unified in UI (81.0% only in old changelog), repo About is Joshua's GitHub tap, PBKDF2 runs in async WebCrypto, plain export warns readable at export, shard loads parallel, Compare prints labeled, ebook tap rule at page top, iOS eviction named. Cache v591. */
@@ -4991,7 +4992,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 593;
+const RADAR_BUILD = 594;
 try {
   document.querySelectorAll(".aa-version")
     .forEach(el => {
@@ -13805,7 +13806,7 @@ const STUDY_DOOR_OF_SEED = { trails: "begin",
   plans: "begin", concordance: "discover",
   "topics-foundations": "discover",
   doctrine: "discover", ebooks: "library" };
-const studyDoorsOpen = new Set();
+const studyDoorsOpen = new Set(["begin"]); /* v594 lowest first: Begin stands open */
 let studyDoorSeedSeen = null;
 function paintStudyDoors() {
   document.querySelectorAll("[data-study-door-btn]")
@@ -47632,7 +47633,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v593";
+const OFFLINE_CACHE = "radar-reference-completion-v594";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
@@ -50786,7 +50787,11 @@ paintGuideStartArrival();
     } else if (isIOS) {
       lead = "iPhone and iPad install through the Share " +
         "button. Radar cannot tap it for you — Apple keeps " +
-        "that tap yours — but it is only four taps:";
+        "that tap yours — but it is only four taps. " +
+        "First: the home-screen copy keeps its own " +
+        "journal, separate from Safari's — if you have " +
+        "notes here, export a backup before you start, " +
+        "then import it in the home-screen copy:";
       stepsHtml = stepList([
         "Tap <strong>Share</strong> — the box with an arrow pointing up, at the bottom of Safari.",
         "Scroll down the list that opens.",
@@ -50826,17 +50831,15 @@ paintGuideStartArrival();
       stepsHtml + extra +
       "<p class=\"note install-trust\">Free · no account · " +
       "no ads. " + (isIOS
-        ? "On iPhone and iPad the home-screen copy keeps " +
-          "its own journal and place, separate from " +
-          "Safari's — export a backup in Safari first, " +
-          "then import it in the home-screen copy; " +
-          "deleting that copy can delete its journal. "
+        ? "Deleting the home-screen copy can delete " +
+          "its journal. "
         : "Your place, journal, and settings carry " +
           "over — same storage, nothing copied. ") +
       "After " +
-      "installing, <strong>Settings → Offline → Download " +
-      "All</strong> keeps the whole app for no-connection " +
-      "reading.</p>";
+      "installing, <strong>Settings → Offline → Core " +
+      "Bible & Guided (about 11 MB)</strong> keeps the " +
+      "Bible for no-connection reading; the Full " +
+      "Library (about 114 MB) can wait for Wi-Fi.</p>";
     const nativeBtn =
       document.getElementById("installNativeBtn");
     if (nativeBtn) nativeBtn.addEventListener("click",

@@ -1,3 +1,4 @@
+/* v594 Lowest first (build announcement 594). */
 /* v593 Gemini round 4 (build announcement 593). */
 /* v591 Gemini round 2 (build announcement 591). */
 /* v589 Exact intersections (build announcement 589). */
@@ -922,7 +923,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v593";
+const CACHE = "radar-reference-completion-v594";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
@@ -1002,7 +1003,7 @@ self.addEventListener("activate", e => {
          claim() already fired. */
       try {
         client.postMessage({ type: "radar-build-active",
-          build: 593 });
+          build: 594 });
       } catch (e) { /* tab already gone */ }
     })).catch(() => {})));
 });
