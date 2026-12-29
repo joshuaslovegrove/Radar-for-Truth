@@ -1,3 +1,4 @@
+/* First-time v680 (Joshua Dec 29 2026, Meta six lowest, Job 1 of 6): Not yet traced note waits until Done after first success at full size and Done Level control previews Levels in Settings with nothing changing until a Level is tapped. APK 1.0.18/v643. Cache v680. */
 /* Evidence v679 (Joshua Dec 29 2026, ChatGPT six, Job 6 of 6): provenance snapshot honesty - Dec 23-26 comparisons match bundle to source on those dates, do not reconstruct the original pull; checksum identifies this copy, not an upstream release; scholarly review still outstanding. APK 1.0.18/v643. Cache v679. */
 /* Reliability v678 (Joshua Dec 29 2026, ChatGPT six, Job 5 of 6): verify itself executes the encrypted-backup round-trip (PBKDF2 310000 AES-256-GCM envelope, right password restores exact fixture, wrong password and tampered ciphertext refused), not just UI strings. APK 1.0.18/v643. Cache v678. */
 /* Security v677 (Joshua Dec 29 2026, ChatGPT six, Job 4 of 6): verify recomputes every inline shell script sha256 and matches the CSP script-src hash set exactly - stale hash or unaccounted inline script fails; style-src unsafe-inline named residual. APK 1.0.18/v643. Cache v677. */
@@ -5077,7 +5078,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 679;
+const RADAR_BUILD = 680;
 /* Reliability v668: Guide names this copy build mid-task. */
 const guideBuildNoteEl = document.getElementById("guideBuildNote");
 if (guideBuildNoteEl && window.RadarAndroid) guideBuildNoteEl.textContent = "You are in the Android app (1.0.18, carrying Web v643). Newer Web Guide roads may not stand here yet; they arrive with the next APK. Scripture and your place are unaffected.";
@@ -11733,7 +11734,11 @@ function firstChapterText() {
     "word for you.";
 }
 function firstChapterNote() {
-  if (!firstChapterActive() || firstChapter.step !== 2) return "";
+  /* First-time v680: the Not yet traced honesty
+     note waits until after the first success
+     (Done), full size, instead of standing as a
+     smaller warning before Root is opened. */
+  if (!firstChapterDoneShowing) return "";
   return diveMode === "kid"
     ? "Some words are not traced yet. That is okay. " +
       "We will not guess what they mean."
@@ -11778,8 +11783,10 @@ function paintFirstChapter() {
     lvl.textContent = MODE_LABELS[diveMode] +
       " Level \u25be";
     lvl.setAttribute("aria-label",
-      "Change Level \u2014 you are in " +
-      MODE_LABELS[diveMode] + " Level");
+      "Preview Levels \u2014 you are in " +
+      MODE_LABELS[diveMode] + " Level. Nothing " +
+      "changes until you tap a Level in Settings");
+    lvl.title = "Preview Levels in Settings";
     lvl.addEventListener("click", () =>
       openSettingsAt("mode"));
     els.firstChapterText.append(lvl, ".");
@@ -49018,7 +49025,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v679";
+const OFFLINE_CACHE = "radar-reference-completion-v680";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library

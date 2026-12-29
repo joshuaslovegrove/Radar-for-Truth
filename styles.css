@@ -1376,7 +1376,7 @@ main{padding:12px 10px 40px}
   bottom:auto; top:calc(var(--header-h) + 10px);
 }
 .walk-coach p{margin:0 0 8px; font-weight:bold; line-height:1.45}
-.coach-note{display:block; margin-top:4px; font-size:.85em; font-weight:400}
+.coach-note{display:block; margin-top:6px; font-size:1em; font-weight:400} /* First-time v680: full-size note */
 .coach-level-btn{font:inherit;font-weight:bold;background:none;border:none;color:inherit;cursor:pointer;text-decoration-line:underline;text-decoration-thickness:2px;text-underline-offset:4px;min-height:48px;padding:4px 6px}
 .walk-coach-actions{display:flex; flex-wrap:wrap; gap:8px}
 .walk-coach-actions .btn{min-height:52px; font-weight:bold}
