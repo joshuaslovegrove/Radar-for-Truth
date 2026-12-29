@@ -1,3 +1,4 @@
+/* Study v621 (Joshua Dec 29 2026, Gemini buildable study 9.3, lowest first, Job 2 of 3): loaded ebook curated key-word glosses stand in Search as Ebook glossary (not Scripture) chips with the plain gloss on the chip, tapping opens the book and its key-word card; cold books claim nothing until Index ebooks loads them on the reader tap, Kid rests. APK 1.0.17/v598. Cache v621. */
 /* Security v620 (Joshua Dec 29 2026, Gemini buildable security 9.2, lowest first, Job 1 of 3): cross-tab encrypted auto-save ping - a journal save in another tab sends a wordless same-origin BroadcastChannel ping (journal storage event fallback) after the sealed journal lands; only the tab holding the session backup password flushes, fresh-reading and decrypting the current sealed journal first so no stale cache seals, passphrase changed elsewhere skips named, password never travels. APK 1.0.17/v598. Cache v620. */
 /* Word panel v619 (Joshua Dec 29 2026, Gemini buildable word panel 9.4, lowest first, Job 3 of 3): Fuerst (1867) extracts gain the same Compare Fuerst / BDB toggle checked Gesenius carries - direct extracts and Fuerst root pointers - labeled Fuerst, never as Gesenius, BDB senses beside it neither above the other. Fact-checked standing: drafts sealed v590, cross-tab auto-save ping and lazy DOM assessed not built this round (see post), public-domain-only. APK 1.0.17/v598. Cache v619. */
 /* First-time v618 (Joshua Dec 29 2026, Gemini buildable first-time 9.4, lowest first, Job 2 of 3): shared-verse arrival teaches the verse-number tap in the one calm shared-passage note - Compare tiers and Listen from here (Kid: Listen only, Compare rests) - dismiss retires shared notes on this device as before. Fact-checked standing: plain shared link stood highlighted with no chip, coach rests on link arrival, Guide Start here stands. APK 1.0.17/v598. Cache v618. */
@@ -5018,7 +5019,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 620;
+const RADAR_BUILD = 621;
 try {
   document.querySelectorAll(".aa-version")
     .forEach(el => {
@@ -37526,6 +37527,42 @@ function localMatchStrip(query) {
       else if (hitPage >= 0) chips.push([
         "\u25a5 Ebook text loaded here: " + b.title,
         "editorial", () => openEbooks(hitPage, b.id)]);
+      /* Study v621: curated key-word glosses stand
+         in Search once the shard is loaded here,
+         labeled Ebook glossary (not Scripture) with
+         the plain gloss on the chip; tapping opens
+         the book and its key-word card. Cold books
+         claim nothing — Index ebooks loads first. */
+      if (loaded && diveMode !== "kid") {
+        Object.keys(b.keywords)
+          .filter(w => w === q || w.startsWith(q) ||
+            b.keywords[w][0].toLowerCase().includes(q))
+          .sort((a, c) => (a === q ? -1 : c === q ? 1 :
+            a.length - c.length))
+          .slice(0, 2)
+          .forEach(w => {
+            const gloss = b.keywords[w][0];
+            chips.push(["\u25a5 Ebook glossary " +
+              "(not Scripture): " + w + " \u2014 " +
+              gloss + " (" + b.title + ")",
+              "editorial", () => {
+                openEbooks(hitPage >= 0 ? hitPage :
+                  ebookPageOf(b), b.id);
+                setTimeout(() => {
+                  const btn = Array.from(document
+                    .querySelectorAll(".ebook-keyword"))
+                    .find(x => x.textContent.trim()
+                      .toLowerCase() === w);
+                  if (btn) btn.click();
+                  else if (els.searchStatus)
+                    els.searchStatus.textContent =
+                      "Ebook glossary (not Scripture) \u2014 " +
+                      w + ": " + gloss + " (" +
+                      b.title + ").";
+                }, 60);
+              }]);
+          });
+      }
     });
   }
   /* Commentary already loaded on this device —
@@ -48465,7 +48502,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v620";
+const OFFLINE_CACHE = "radar-reference-completion-v621";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
