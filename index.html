@@ -232,7 +232,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         <button id="settingsListenSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Listen</strong><span id="settingsListenStatus">Normal speed</span></button>
         <button id="settingsBackupSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Backup</strong><span id="settingsBackupStatus">Your copy, your hands</span></button>
         <button id="settingsOfflineSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Offline</strong><span id="settingsOfflineStatus">Offline: checking…</span></button>
-        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">Web v658 · licenses</span></button>
+        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">Web v659 · licenses</span></button>
         <button id="howtoBtn" class="settings-seed-pill settings-guide-seed" type="button"
           data-guide-context="settings" aria-haspopup="dialog"
           aria-expanded="false" aria-controls="seedPopup"
@@ -294,7 +294,10 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         </details>
         <div class="note three-secret-map" id="threeSecretMap">
           <strong>Three secrets, three jobs — none opens another:</strong>
-          Journal PIN = screen lock only. Journal passphrase = seals the journal on this device. Backup password = locks an exported backup file. No reset road for the passphrase or backup password — keep them in a password manager or on the recovery sheet, apart from the file.
+          <span class="secret-line"><strong>Journal PIN</strong> = screen lock only, not encryption.</span>
+          <span class="secret-line"><strong>Journal passphrase</strong> = seals the journal on this device.</span>
+          <span class="secret-line"><strong>Backup password</strong> = locks an exported backup file.</span>
+          <span class="secret-line">No reset road for the passphrase or backup password — keep them in a password manager or on the recovery sheet, apart from the file.</span>
         </div>
         <div class="backup-actions">
           <div class="backup-row">
@@ -315,6 +318,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
             <button id="exportEncryptedBtn" class="btn" type="button" aria-label="Export password-encrypted app backup">Export encrypted</button>
             <button id="shareEncryptedBtn" class="btn hidden" type="button" aria-label="Share password-encrypted app backup file">Share encrypted</button>
             <input id="backupPasswordHint" type="text" maxlength="120" autocomplete="off" placeholder="Optional password hint (visible to anyone with the file)" aria-label="Optional backup password hint, visible to anyone with the file">
+            <p class="note hint-warning hidden" id="backupHintWarning" role="status">This hint is plain in the file — anyone with the file can read it. Never put the password itself, or anything close to it, in the hint.</p>
             <label class="note recovery-confirm"><input id="recoverySheetConfirm" type="checkbox"> I saved or printed the recovery sheet (or keep the password in a password manager) — without the password this file cannot be opened.</label>
           </div>
           <div class="backup-row">
@@ -482,7 +486,7 @@ What happened, or what I wish for:</textarea>
       </div>
       <div id="settingsSourcesBody" class="settings-popup-body hidden">
         <p class="study-popup-intro">Sources labeled · never guessed.</p>
-        <p class="aa-version">Radar for Truth — Web v658</p>
+        <p class="aa-version">Radar for Truth — Web v659</p>
         <p class="note">Android 1.0.18 carries Web v643 — web fixes newer than v643 reach Android on the next APK. This copy names its own build above.</p>
         <p class="note"><button class="btn check-android-update" type="button">Check for a newer Android app</button> — tap only; nothing sent.</p>
         <p class="note check-android-status" role="status"></p>

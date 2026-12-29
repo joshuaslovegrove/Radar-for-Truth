@@ -12023,3 +12023,5 @@ included; older build order stands above.
 - v657 Panel (Joshua Dec 29 2026, Meta residual lowest buildable, Job 2 of 6): More evidence label carries its block count; first line inside names the order (senses, commentary, branches, echoes) and that Plain sense, root, and caution stand above, never folded. APK stays 1.0.18 carrying Web v643. Cache v657.
 
 - v658 Study (Joshua Dec 29 2026, Meta residual lowest buildable, Job 3 of 6): Study doors order by Level — Kid/Guided Begin first, Expand Discover first, Reference Discover then saved words. Same doors and content, nothing removed. APK stays 1.0.18 carrying Web v643. Cache v658.
+
+- v659 Security (Joshua Dec 29 2026, Meta residual lowest buildable, Job 4 of 6): hint warning stands while typing the backup hint — plain in the file, never the password itself; three secrets each stand on their own line, PIN named screen lock only, not encryption. APK stays 1.0.18 carrying Web v643. Cache v659.

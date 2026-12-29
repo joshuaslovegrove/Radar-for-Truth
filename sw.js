@@ -1,3 +1,4 @@
+/* Security v659 (Joshua Dec 29 2026, Meta residual lowest buildable, Job 4 of 6): backup password hint warning stands at the entry moment while typing - plain in the file, anyone with the file can read it, never the password itself; three secrets map separates PIN screen lock, journal passphrase, and backup password onto their own lines so screen lock never reads as encryption. APK 1.0.18/v643. Cache v659. */
 /* Study v658 (Joshua Dec 29 2026, Meta residual lowest buildable, Job 3 of 6): Study doors order by Level - Kid and Guided meet Begin with Scripture first, Expand meets Discover first, Reference meets Discover then saved words. Same four doors, same content inside, nothing removed or gated. APK 1.0.18/v643. Cache v658. */
 /* Panel v657 (Joshua Dec 29 2026, Meta residual lowest buildable, Job 2 of 6): More evidence fold label carries its block count, so a sighted reader knows if the fold holds one block or many before opening; first line inside names the order - senses, commentary, branches, echoes - and that Plain sense, root, and caution stand above never folded. APK 1.0.18/v643. Cache v657. */
 /* Ease v656 (Joshua Dec 29 2026, Meta residual lowest buildable, Job 1 of 6): Choose reading text names its object on the button between Prev and Next, so it no longer collides with text size in the reader mind; title names it too. Banned-synonym scan in verify.mjs now also reads JSON label strings (manifest and version files) with a fixture, so a banned name cannot hide in JSON copy. APK 1.0.18/v643. Cache v656. */
@@ -981,7 +982,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v658";
+const CACHE = "radar-reference-completion-v659";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
@@ -1061,7 +1062,7 @@ self.addEventListener("activate", e => {
          claim() already fired. */
       try {
         client.postMessage({ type: "radar-build-active",
-          build: 658 });
+          build: 659 });
       } catch (e) { /* tab already gone */ }
     })).catch(() => {})));
 });

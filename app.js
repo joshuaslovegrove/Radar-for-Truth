@@ -1,3 +1,4 @@
+/* Security v659 (Joshua Dec 29 2026, Meta residual lowest buildable, Job 4 of 6): backup password hint warning stands at the entry moment while typing - plain in the file, anyone with the file can read it, never the password itself; three secrets map separates PIN screen lock, journal passphrase, and backup password onto their own lines so screen lock never reads as encryption. APK 1.0.18/v643. Cache v659. */
 /* Study v658 (Joshua Dec 29 2026, Meta residual lowest buildable, Job 3 of 6): Study doors order by Level - Kid and Guided meet Begin with Scripture first, Expand meets Discover first, Reference meets Discover then saved words. Same four doors, same content inside, nothing removed or gated. APK 1.0.18/v643. Cache v658. */
 /* Panel v657 (Joshua Dec 29 2026, Meta residual lowest buildable, Job 2 of 6): More evidence fold label carries its block count, so a sighted reader knows if the fold holds one block or many before opening; first line inside names the order - senses, commentary, branches, echoes - and that Plain sense, root, and caution stand above never folded. APK 1.0.18/v643. Cache v657. */
 /* Ease v656 (Joshua Dec 29 2026, Meta residual lowest buildable, Job 1 of 6): Choose reading text names its object on the button between Prev and Next, so it no longer collides with text size in the reader mind; title names it too. Banned-synonym scan in verify.mjs now also reads JSON label strings (manifest and version files) with a fixture, so a banned name cannot hide in JSON copy. APK 1.0.18/v643. Cache v656. */
@@ -5056,7 +5057,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 658;
+const RADAR_BUILD = 659;
 try {
   document.querySelectorAll(".aa-version")
     .forEach(el => {
@@ -47554,6 +47555,19 @@ function setupBackup() {
     const el = $("backupPasswordHint");
     return el ? el.value.trim().slice(0, 120) : "";
   };
+  /* Security v659: hint warning stands at the
+     entry moment, while the hint is being typed,
+     not only in the placeholder. */
+  const hintEl = $("backupPasswordHint");
+  const hintWarn = $("backupHintWarning");
+  if (hintEl && hintWarn) {
+    const paintHintWarn = () =>
+      hintWarn.classList.toggle("hidden",
+        !hintEl.value.trim());
+    hintEl.addEventListener("input", paintHintWarn);
+    hintEl.addEventListener("focus", paintHintWarn);
+    paintHintWarn();
+  }
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) {
     const shareBtn = $("shareBackupBtn");
     if (shareBtn) {
@@ -48906,7 +48920,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v658";
+const OFFLINE_CACHE = "radar-reference-completion-v659";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
