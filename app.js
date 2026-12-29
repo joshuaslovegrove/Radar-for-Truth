@@ -1,3 +1,12 @@
+/* Review fix real v547 (Joshua Dec 28 2026 8:27 PM):
+   shell place pill matches Matthew 6 welcome (deep
+   link rewrites it), doctrine subtitle names one
+   plain summary not core truths, Topics duplicate
+   label cut, Prose label micro-copy, Backup seed
+   static line no false Never backed up before paint.
+   First coach, Settings folds, dated badges,
+   editorial labels, backup health fact-checked.
+   Cache v547. */
 /* Gemini cons v546 (Joshua Dec 28 2026 8:16 PM):
    plain no-JS banner, backup file wording, level
    percents out of picker note, offline packs behind
@@ -4806,7 +4815,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 546;
+const RADAR_BUILD = 547;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -45617,7 +45626,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v546";
+const OFFLINE_CACHE = "radar-reference-completion-v547";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library

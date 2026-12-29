@@ -79,7 +79,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
     aria-label="Guide — how to use Radar">Guide</button>
   <button id="placePillBtn" class="btn secondary-action place-pill" type="button"
     aria-haspopup="true" aria-expanded="false"
-    aria-label="Now reading Genesis chapter 1. Tap to choose a book and chapter.">Genesis 1 ▾</button>
+    aria-label="Now reading Matthew chapter 6. Tap to choose a book and chapter.">Matthew 6 ▾</button>
   <div class="aa-wrap">
     <button id="aaBtn" class="btn aa-btn" type="button"
       aria-haspopup="dialog" aria-expanded="false"
@@ -150,7 +150,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
       <p class="aa-note settings-session-note hidden" id="diveModeNote" role="status"></p>
       <!-- Meta decay v469: prose reading is a reading setting, not Advanced. -->
       <div class="settings-switch-row">
-        <span class="settings-switch-label" id="proseModeToggleLabel">Prose reading — screen readers</span>
+        <span class="settings-switch-label" id="proseModeToggleLabel">Prose reading <span class="settings-effect">for screen readers</span></span>
         <button id="proseModeToggle" class="settings-switch" type="button" role="switch" aria-checked="false" aria-labelledby="proseModeToggleLabel" ><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span><span class="switch-word">Off</span></button>
       </div>
       </div>
@@ -224,9 +224,9 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
       <p class="settings-group-head">Backup &amp; more</p>
       <div class="settings-seeds settings-summary-rows" role="group" aria-label="Settings sections">
         <button id="settingsListenSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Listen</strong><span id="settingsListenStatus">Normal speed</span></button>
-        <button id="settingsBackupSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Backup</strong><span id="settingsBackupStatus">Never backed up</span></button>
+        <button id="settingsBackupSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Backup</strong><span id="settingsBackupStatus">Your copy, your hands</span></button>
         <button id="settingsOfflineSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Offline</strong><span id="settingsOfflineStatus">Offline: checking…</span></button>
-        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v546 · licenses</span></button>
+        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v547 · licenses</span></button>
         <button id="howtoBtn" class="settings-seed-pill settings-guide-seed" type="button"
           data-guide-context="settings" aria-haspopup="dialog"
           aria-expanded="false" aria-controls="seedPopup"
@@ -460,7 +460,7 @@ What happened, or what I wish for:</textarea>
       </div>
       <div id="settingsSourcesBody" class="settings-popup-body hidden">
         <p class="study-popup-intro">Sources labeled · never guessed.</p>
-        <p class="aa-version">Radar for Truth — v546</p>
+        <p class="aa-version">Radar for Truth — v547</p>
         <p class="note"><button class="btn check-android-update" type="button">Check for a newer Android app</button> — tap only; nothing sent.</p>
         <p class="note check-android-status" role="status"></p>
       <div class="sources-short">
@@ -1620,7 +1620,7 @@ What happened, or what I wish for:</textarea>
       <div id="studyBody-doctrine" class="fold-body study-body hidden">
     <div class="card">
       <h2>Follow the Doctrine</h2>
-      <p class="study-subtitle">Five core truths and the twenty words they rest on.</p>
+      <p class="study-subtitle">Five lines, one plain summary — check each against Scripture. And the twenty words they rest on.</p>
       <!-- Doctrine lens note v143 (Joshua, Dec 25
            2026, 3:38 AM): transparent about the lens
            behind the five lines — one plain summary
@@ -1695,7 +1695,6 @@ What happened, or what I wish for:</textarea>
     <div class="card">
       <h2>Topics</h2>
       <p class="study-subtitle">Subjects A–Z, gathered verses — an editorial selection, exact BSB.</p>
-      <p class="note">Radar selection · exact BSB.</p>
       <div id="topicsList"></div>
     </div>
       </div>

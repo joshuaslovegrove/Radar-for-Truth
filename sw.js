@@ -1,4 +1,4 @@
-/* v546 Gemini cons (build announcement 546). */
+/* v547 Review fix real (build announcement 547). */
 /* v545 five weaknesses (build announcement 545). */
 /* v543 modular packs (build announcement 543). */
 /* v541 DOM/history (build announcement 541). */
@@ -895,7 +895,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v546";
+const CACHE = "radar-reference-completion-v547";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
@@ -960,7 +960,7 @@ self.addEventListener("activate", e => {
          claim() already fired. */
       try {
         client.postMessage({ type: "radar-build-active",
-          build: 546 });
+          build: 547 });
       } catch (e) { /* tab already gone */ }
     })).catch(() => {}));
 });

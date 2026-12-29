@@ -62,4 +62,5 @@ check("modular packs stand", idx.includes("downloadLanguagesBtn") && idx.include
 check("lexicon gaps stand", app.includes("Lexicon gaps v544") && app.includes("lexiconGapNote") && app.includes("EXTENDED_SENSES"));
 check("five weaknesses v545", app.includes("Five weaknesses v545") && (idx.match(/id="dualBackupBtn"/g) || []).length === 1 && (idx.match(/id="archiveZipBtn"/g) || []).length === 1 && app.includes("Share to Files / iCloud") && idx.includes("same signing key every update") && idx.includes("early drafts") && idx.includes("not collated against"));
 check("gemini cons v546", app.includes("Gemini cons v546") && idx.includes("More choices") && idx.includes("Open this link in a browser"));
+check("review fix real v547", app.includes("Review fix real v547") && idx.includes("Five lines, one plain summary") && !idx.includes("Five core truths"));
 process.exit(fails ? 1 : 0);
