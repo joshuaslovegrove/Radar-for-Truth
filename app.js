@@ -1,3 +1,13 @@
+/* Mobile movers v537 (Joshua Dec 28 2026
+   6:53-6:56 PM): instant taps + chrome
+   user-select (Scripture selectable),
+   bottom-sheet peeks on phones, gentle-buzz
+   haptics toggle, cellular/Data-Saver
+   two-tap warning before Full download.
+   Already stood: safe-area + 100dvh panel,
+   visualViewport keyboard inset + journal
+   dock, wakeLock Listen, mediaSession lock
+   controls, navigator.share files. Cache v537. */
 /* Performance movers v536 (Joshua Dec 28 2026
    6:46-6:51 PM): compact inverted search
    index built idle in chunks (scan fallback),
@@ -4725,7 +4735,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 536;
+const RADAR_BUILD = 537;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -25159,6 +25169,7 @@ function renameTrail(entryId, trailId, name) {
 const saveConfirmationTimers = new WeakMap();
 function flashSaveConfirmation(btn, restoreLabel) {
   if (!btn) return;
+  hapticTap(); /* Mobile movers v537: true save only */
   const restore = restoreLabel ||
     btn.dataset.saveRestoreLabel || btn.textContent;
   btn.dataset.saveRestoreLabel = restore;
@@ -26899,6 +26910,7 @@ function showPanel() {
     clearTimeout(panelReturnTimer); panelReturnTimer = null;
   }
   const panelWasHidden = els.panel.classList.contains("hidden");
+  if (panelWasHidden) hapticTap(); /* v537 dive open */
   if (panelWasHidden) {
     panelMoreOpen = false; /* v353 */
     panelDraftExpandedKey = ""; /* v428 fresh dive */
@@ -41457,7 +41469,8 @@ function togglePortionDone(days, day) {
   const y = window.scrollY || 0;
   renderPlans();
   window.scrollTo({ top: y, behavior: "auto" });
-  if (i < 0) maybeShowFirstBackupPrompt("portion");
+  if (i < 0) { hapticTap();
+    maybeShowFirstBackupPrompt("portion"); }
 }
 function renderPlans() {
   if (typeof paintStudyCardProgress === "function") {
@@ -45378,7 +45391,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v536";
+const OFFLINE_CACHE = "radar-reference-completion-v537";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
@@ -46015,9 +46028,26 @@ function setupDownloadAll() {
     }
     return "; browser does not say whether it will keep them.";
   }
+  let fullWarned = false;
   btn.addEventListener("click", async () => {
     if (running) return;
     if (!("caches" in window)) { paint(); return; }
+    /* Mobile movers v537: warn once on cellular /
+       Data Saver / slow link before ~117 MB;
+       second tap proceeds, reader's call. */
+    const conn = navigator.connection;
+    const costly = conn && (conn.saveData ||
+      conn.type === "cellular" ||
+      /slow-2g|2g|3g/.test(conn.effectiveType || ""));
+    if (costly && !fullWarned) {
+      fullWarned = true;
+      btn.textContent =
+        "Tap again to download on this connection";
+      say("This connection looks like cellular or " +
+        "Data Saver — Full is about 117 MB. " +
+        "Wi-Fi is best; tap again to go ahead anyway.");
+      return;
+    }
     running = true;
     const persistGranted = await requestPersistentStorage();
     btn.disabled = true;
@@ -49058,4 +49088,27 @@ function contextMiniCards(label) {
   observer.observe(document.body,
     { childList: true, subtree: true });
   paintScrubber();
+})();
+
+/* Mobile movers v537: gentle buzz. 10ms on
+   dive open, true save, portion done.
+   Android only where vibrate stands;
+   toggle in Advanced, default on. */
+function hapticTap() {
+  try {
+    if (store.get("haptics", true) === false) return;
+    if (navigator.vibrate) navigator.vibrate(10);
+  } catch (e) { /* feel is a bonus */ }
+}
+(function mobileMovers() {
+  const t = document.getElementById("hapticsToggle");
+  if (!t) return;
+  let on = store.get("haptics", true) !== false;
+  paintSwitch(t, on);
+  t.addEventListener("click", () => {
+    on = !on;
+    store.set("haptics", on);
+    paintSwitch(t, on);
+    if (on) hapticTap();
+  });
 })();

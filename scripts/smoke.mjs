@@ -47,4 +47,9 @@ check("inverted search index stands", app.includes("buildSearchIndexIdle") && ap
 check("delegated word taps stand", app.includes('closest(".word[data-word]")'));
 check("content-visibility stands", css.includes("content-visibility:auto"));
 check("idle startup stands", app.includes("Idle startup v536"));
+check("haptics toggle stands", idx.includes("hapticsToggle") && app.includes("navigator.vibrate(10)"));
+check("cellular Full warning stands", app.includes("Tap again to download on this connection"));
+check("bottom sheet peeks stand", css.includes("Mobile movers v537") && css.includes("align-items:flex-end"));
+check("chrome user-select stands", css.includes("user-select:none") && css.includes("user-select:text"));
+check("no duplicate scrubber toggle", (idx.match(/id="scrubberToggle"/g) || []).length === 1);
 process.exit(fails ? 1 : 0);

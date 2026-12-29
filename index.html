@@ -211,21 +211,8 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         <button id="scrubberToggle" class="settings-switch" type="button" role="switch" aria-checked="false" aria-labelledby="scrubberToggleLabel"><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span><span class="switch-word">Off</span></button>
       </div>
       <div class="settings-switch-row">
-        <span class="settings-switch-label" id="displayThemeLabel">Display <span class="settings-effect">OLED · sepia · e-ink</span></span>
-        <div class="aa-row display-theme-row" role="group" aria-labelledby="displayThemeLabel">
-          <button class="btn display-theme-btn" type="button" data-display-theme="standard" aria-pressed="true">Standard</button>
-          <button class="btn display-theme-btn" type="button" data-display-theme="oled" aria-pressed="false">OLED</button>
-          <button class="btn display-theme-btn" type="button" data-display-theme="sepia" aria-pressed="false">Sepia</button>
-          <button class="btn display-theme-btn" type="button" data-display-theme="eink" aria-pressed="false">E-Ink</button>
-        </div>
-      </div>
-      <div class="settings-switch-row">
-        <span class="settings-switch-label" id="grammarToggleLabel">Grammar shapes <span class="settings-effect">verb shapes in ribbon</span></span>
-        <button id="grammarToggle" class="settings-switch" type="button" role="switch" aria-checked="false" aria-labelledby="grammarToggleLabel"><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span><span class="switch-word">Off</span></button>
-      </div>
-      <div class="settings-switch-row">
-        <span class="settings-switch-label" id="scrubberToggleLabel">Chapter scrubber <span class="settings-effect">thumb bar in Read</span></span>
-        <button id="scrubberToggle" class="settings-switch" type="button" role="switch" aria-checked="false" aria-labelledby="scrubberToggleLabel"><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span><span class="switch-word">Off</span></button>
+        <span class="settings-switch-label" id="hapticsToggleLabel">Gentle buzz <span class="settings-effect">tiny tap feel, Android</span></span>
+        <button id="hapticsToggle" class="settings-switch" type="button" role="switch" aria-checked="true" aria-labelledby="hapticsToggleLabel"><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span><span class="switch-word">On</span></button>
       </div>
       </div>
       </div>
@@ -239,7 +226,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         <button id="settingsListenSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Listen</strong><span id="settingsListenStatus">Normal speed</span></button>
         <button id="settingsBackupSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Backup</strong><span id="settingsBackupStatus">Never backed up</span></button>
         <button id="settingsOfflineSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Offline</strong><span id="settingsOfflineStatus">Offline: checking…</span></button>
-        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v536 · licenses</span></button>
+        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v537 · licenses</span></button>
         <button id="howtoBtn" class="settings-seed-pill settings-guide-seed" type="button"
           data-guide-context="settings" aria-haspopup="dialog"
           aria-expanded="false" aria-controls="seedPopup"
@@ -475,7 +462,7 @@ What happened, or what I wish for:</textarea>
       </div>
       <div id="settingsSourcesBody" class="settings-popup-body hidden">
         <p class="study-popup-intro">Sources labeled · never guessed.</p>
-        <p class="aa-version">Radar for Truth — v536</p>
+        <p class="aa-version">Radar for Truth — v537</p>
         <p class="note"><button class="btn check-android-update" type="button">Check for a newer Android app</button> — tap only; nothing sent.</p>
         <p class="note check-android-status" role="status"></p>
       <div class="sources-short">
