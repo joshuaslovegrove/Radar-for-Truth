@@ -1,3 +1,4 @@
+/* Word panel v611 (Joshua Dec 29 2026, Gemini strict word panel 7.8 lowest first, Job 1 of 3): the ambiguous-alignment card is no longer a dead end - when a word stands more than once in the verse matched to different original words and no tapped occurrence stands, each occurrence now lists in order with its own aligned root chip to dig (supplied occurrences labeled supplied), beside the tap-the-exact-word road. No single root claimed, nothing guessed. Fact-checked standing: aligned inline card already stood, form-traced 79.8% OT / 81.1% NT separate from occurrence alignment, 372 alignNone caution stands. APK 1.0.17/v598. Cache v611. */
 /* Ease v610 (Joshua Dec 29 2026, Gemini strict ease 8.0, lowest first, Job 3 of 3): Study gains a Jump to shortcut row above the doors - Concordance, Topical Index, Follow the Doctrine, Saved words, and Ebooks each one tap from the top, opening their door and the tool itself instead of door-then-popup hunting. Kid rests the row whole. Fact-checked standing: doors and seeds unchanged underneath, Begin stands open. APK 1.0.17/v598. Cache v610. */
 /* Study + accessibility v609 (Joshua Dec 29 2026, Gemini strict study 8.5 / accessibility 8.2, lowest first, Job 2 of 3): ebook paragraphs gain margin note dots - a journal note written from Note paragraph stands as an ✎ Your note button beside that paragraph and peeks in place (up to three, View in Journal road), like verse note dots. Locked journal shows no dot and leaks nothing; print rests dots and peeks. Fact-checked standing: paragraph bookmark/note parity v605, verse dots locked-safe v514. APK 1.0.17/v598. Cache v609. */
 /* Security + ease v608 (Joshua Dec 29 2026, Gemini strict security 8.0 / ease 8.0, lowest first, Job 1 of 3): auto-save now warns BEFORE grant and before the first overwrite - first tap on Pick auto-save file names the plain readable backup, whole-file replacement on every journal save, cloud folders included, and the Export encrypted road; second tap opens the picker. Standing status names the plain overwrite whether auto-save stands on or off. Fact-checked standing: plain export/share warn before file (v607), locked encrypted journal auto-save skips, handle never in backup. APK 1.0.17/v598. Cache v608. */
@@ -5008,7 +5009,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 610;
+const RADAR_BUILD = 611;
 try {
   document.querySelectorAll(".aa-version")
     .forEach(el => {
@@ -39303,10 +39304,45 @@ function appendAlignment(parent, word) {
           "\u201d stands more than once and the Berean " +
           "translators' alignment matches its occurrences " +
           "to different original words, so no single root " +
-          "is claimed here. Tap the exact word in the " +
-          "verse above to see its own match \u2014 nothing " +
-          "is guessed.";
+          "is claimed here. Each occurrence stands below " +
+          "with its own match \u2014 dig the one you mean, " +
+          "or tap the exact word in the verse above. " +
+          "Nothing is guessed.";
         pill.body.appendChild(body);
+        /* Word panel v611: the ambiguous card is not
+           a dead end - every occurrence carries its
+           own aligned root chip, occurrence order
+           named, supplied occurrences labeled. */
+        const rowEl = document.createElement("div");
+        rowEl.className = "ref-list align-occurrences";
+        const stack = studyStack.slice(),
+          sra = studyReturnAction;
+        hits.forEach((h, i) => {
+          const phrase = toks.slice(h.span.start,
+            h.span.end + 1).join(" ");
+          if (!h.span.num) {
+            const tag = document.createElement("span");
+            tag.className = "chip align-supplied-tag";
+            tag.textContent = (i + 1) + ". \u201c" +
+              phrase + "\u201d \u2014 supplied English";
+            rowEl.appendChild(tag);
+            return;
+          }
+          rowEl.appendChild(chipButton(
+            (i + 1) + ". \u201c" + phrase + "\u201d \u2014 " +
+              h.span.num + " \u2014 dig this root",
+            "Open the root dive for " + h.span.num +
+              ", occurrence " + (i + 1) + " in this verse",
+            () => openLemma(h.span.num, {
+              hint: { orig: "" },
+              returnLabel: "study tree",
+              returnAction: () => {
+                studyStack = stack; studyOrigin = origin;
+                studyReturnAction = sra; showPanel();
+              }
+            }), "chip untraced-dig-chip"));
+        });
+        pill.body.appendChild(rowEl);
         return true;
       }
     }
@@ -48083,7 +48119,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v610";
+const OFFLINE_CACHE = "radar-reference-completion-v611";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
