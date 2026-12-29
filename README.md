@@ -12041,3 +12041,4 @@ included; older build order stands above.
 - v666 Reliability (Joshua Dec 29 2026, ChatGPT six buildable, Job 5 of 6): backup round-trip machine-checked via standalone decryptor (right password opens, wrong refused); diagnostic named, nothing sent. APK stays 1.0.18 carrying Web v643. Cache v666.
 
 - v667 Evidence (Joshua Dec 29 2026, ChatGPT six buildable, Job 6 of 6): provenance audit - ATTRIBUTION dates Dec 23-26 corrected, register named, PD vs CC BY/CC0 distinct, scholarly review outstanding named. APK stays 1.0.18 carrying Web v643. Cache v667.
+- v668 Reliability (Joshua Dec 29 2026, Meta six lowest, Job 1 of 6): Guide build note names Android 1.0.18/v643 mid-task. APK stays 1.0.18 carrying Web v643. Cache v668.
