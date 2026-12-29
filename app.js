@@ -1,3 +1,4 @@
+/* Reliability + first-time v601 (Joshua Dec 29 2026 2:32 AM, Gemini strict reliability 7.8 / first-time 7.8 lowest first, Job 3 of 3): the saved-words ceiling warning stood only in Settings Offline storage meter - the Journal milestone line now carries it at the same 3.5 MB mark, even after an earlier backup, dismiss rests it for the session and reminders-off silences it. Fact-checked standing: quota refusal kept for recovery, exported json only guaranteed copy, IndexedDB migration parked risky; Listen watchdog, interruption pause named, voice-change re-speak, no-voice note, fail named; sideload steps Allow from this source and Play Protect named, Obtainium road, F-Droid prepared not published, Play when funds allow; About is Joshua GitHub tap; iOS home-screen journal separate named before install steps with export/import road, Core offline first, escape banner first. APK stays 1.0.17 carrying Web v598. Cache v601. */
 /* Security + ease v600 (Joshua Dec 29 2026 2:32 AM, Gemini strict security 7.7 / ease 7.7 lowest first, Job 2 of 3): credential fields carry distinct names (radar-journal-passphrase / radar-journal-pin / radar-backup-password / import) so a password manager never files one secret over another - the same journal field serves PIN and passphrase, so its name swaps with its mode; a tap on plain ebook words answers with the tap rule instead of silence, text selection rests. Fact-checked standing: PBKDF2 310,000 async WebCrypto deriveKey, no main-thread freeze; CSP meta frame-src none, frame-ancestors not claimed, GitHub Pages sets no such header; three secrets named at point of use, passphrase change prompts fresh encrypted backup, plain share/export warn readable; Study Begin open, doors session-only by design; ebook tap rule top, Load and search, Note this page. APK stays 1.0.17 carrying Web v598. Cache v600. */
 /* Word panel v599 (Joshua Dec 29 2026 2:31 AM, Gemini strict word panel 7.6 lowest first): alignment fallback no longer claims the first occurrence's root when a word stands more than once in the verse with different translator alignment and no tapped occurrence stands (search/deep-link arrival) - disagreement is named and the reader is sent to tap the exact word; unanimous matches still claim. Dated notes completed at point of use: BDB (1906)/Abbott-Smith (1922) senses, Jamieson-Fausset-Brown (1871)/Matthew Henry (1706-1721) commentary, traced Easton/Smith, ISBE (1915), and the Expand culture card now name written before the Dead Sea Scrolls (1946-47) were found like Strong's/Gesenius/Fuerst/Thayer already did, senses name the modern counterweight roads (STEPBible word matching, BSB alignment) beside them, commentary names BSB stands where wording/text differs. Fact-checked standing: form-traced 79.8% OT / 81.1% NT vs occurrence-aligned 99.8% / 100% never blended, 372 alignNone caution glance/credit/share, supplied-English and five mismatch verses labeled, no modern lexicon added (public-domain-only; MACULA/SBLGNT CC BY extract still parked, not guessed), Nestle-Aland tags + Majority companion stand. APK stays 1.0.17 carrying Web v598. Cache v599. */
 /* First-time + accessibility v598 (Joshua Dec 29 2026, Gemini strict first-time 7.7 / accessibility 7.8, lowest first, Job 3 of 3): the in-app escape banner and the first-chapter coach shared the same fixed bottom slot, coach z-index above banner, so a first visit inside Facebook/Instagram/Messenger hid the Open in Chrome / Copy link road behind Step 1 of 3 and taught Save in storage that will not stick - now coach and Read whisper rest while the escape banner stands, and dismissing it repaints the coach exact. Easy reading moves from Advanced to core Settings Reading beside Prose reading and chapter scrubber (bigger words and buttons is a reading setting, not an advanced one); Guide FAQ and Settings guide points name the new road, and the Easy shortcut no longer opens Advanced. Fact-checked standing: first lands Matthew 6:33 kingdom pulse, coach 3 steps, Start here Guide, About/APK Joshua gates untouched; iOS home-screen journal separate from Safari named before install steps with export/import road (v594), Core offline first; in-app banner Copy link / Open in Chrome intent / iOS Open in Safari road (v509/v523); Prose core Settings + first-run legend, hidden panels display:none with inactive views hidden/inert/aria-hidden, roving tabindex with PageDown/PageUp ten verses named in Guide, forced-colors, focus return/fallback, milestone announcements, Easy 48px targets. Cache v598. */
@@ -4998,7 +4999,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 600;
+const RADAR_BUILD = 601;
 try {
   document.querySelectorAll(".aa-version")
     .forEach(el => {
@@ -10060,11 +10061,38 @@ function backupMilestoneDue() {
   return meaningfulJournalCount(
     journalEntriesRaw()) >= 3;
 }
+/* Reliability + first-time v601: the saved-words
+   ceiling warning stood only in Settings ->
+   Offline, where a heavy journaler may never
+   look. The Journal milestone line now carries
+   it too, at the same 3.5 MB mark, even after
+   an earlier backup; dismiss rests it for the
+   session, reminders-off still silences it. */
+let quotaWarnDismissed = false;
+function savedWordsMb() {
+  try {
+    let chars = 0;
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      chars += (k ? k.length : 0) +
+        (localStorage.getItem(k) || "").length;
+    }
+    return chars * 2 / 1048576;
+  } catch (e) { return 0; }
+}
+function quotaWarnDue() {
+  if (quotaWarnDismissed) return false;
+  if (!backupSafetyState().reminders) return false;
+  if (typeof journalLockedNow === "function" &&
+      journalLockedNow()) return false;
+  return savedWordsMb() >= 3.5;
+}
 function paintJournalBackupMilestone() {
   const box = document.getElementById(
     "journalBackupMilestone");
   if (!box) return;
-  const due = backupMilestoneDue();
+  const quota = quotaWarnDue();
+  const due = quota || backupMilestoneDue();
   box.classList.toggle("hidden", !due);
   if (!due) return;
   const text = document.getElementById(
@@ -10076,7 +10104,13 @@ function paintJournalBackupMilestone() {
     diveMode === "kid";
   const ios = /iPhone|iPad|iPod/.test(
     navigator.userAgent || "");
-  text.textContent = kid
+  text.textContent = quota
+    ? "Saved words are getting close to this " +
+      "browser's small ceiling (often about " +
+      "5\u201310 MB) \u2014 export a backup soon. " +
+      "A refused save is kept for recovery, but " +
+      "the backup is the sure copy."
+    : kid
     ? "Your journal only lives here \u2014 a " +
       "grown-up can export a quick backup?"
     : ios
@@ -46469,6 +46503,7 @@ function setupBackup() {
     $("journalBackupMilestoneDismiss");
   if (milestoneDismiss) {
     milestoneDismiss.addEventListener("click", () => {
+      quotaWarnDismissed = true;
       dismissBackupSafety();
       paintJournalBackupMilestone();
       paintBackupNudge();
@@ -47790,7 +47825,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v600";
+const OFFLINE_CACHE = "radar-reference-completion-v601";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library

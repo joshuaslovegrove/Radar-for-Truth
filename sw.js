@@ -1,3 +1,4 @@
+/* v601 Reliability + first-time (build announcement 601). */
 /* v600 Security + ease (build announcement 600). */
 /* v599 Word panel (build announcement 599). */
 /* v598 First-time + accessibility (build announcement 598). */
@@ -929,7 +930,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v600";
+const CACHE = "radar-reference-completion-v601";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
@@ -1009,7 +1010,7 @@ self.addEventListener("activate", e => {
          claim() already fired. */
       try {
         client.postMessage({ type: "radar-build-active",
-          build: 600 });
+          build: 601 });
       } catch (e) { /* tab already gone */ }
     })).catch(() => {})));
 });
