@@ -1,3 +1,4 @@
+/* Reliability + word panel v596 (Joshua Dec 29 2026 2:09 AM, Gemini strict 7.5/7.5 lowest first): storage meter now also measures the saved-words space (journal, place, settings in localStorage) against its small browser ceiling (often about 5-10 MB) and warns while there is still room to export - the origin quota it showed before can read gigabytes while the journal nears refusal. Gesenius/Fuerst/Thayer dated notes now name that they were written before the Dead Sea Scrolls (1946-47) were found, at point of use like Easton/Smith already did. Fact-checked standing: alignment dashed/legend/Root labeled, 372 alignNone caution glance/credit/share, form-traced 79.8/81.1 vs occurrence-aligned 99.8/100 never blended, Nestle-Aland tags + Majority companion counterweight the dated books, Safari eviction named, Listen watchdog/voice-change/role=status, quota refusal + recovery store, atomic PWA. APK lag is Joshua's gate, no APK. Cache v596. */
 /* Lowest priority v595 (Joshua Dec 29 2026 1:57 AM, queued Gemini v593; lowest first — ease/first-time): cold ebook search chip is now one tap — Load & search loads that book shard on the reader's tap, searches its text, and opens the hit page (or the kept place, named, when the words stand nowhere in it); ebook page gains Note this page into Journal, prefilled with book and page, locked journal never prefilled. Fact-checked standing: scrubber already core Settings v594, Prose core + first-run legend, footprint/secrets/quota/dated/speech named, PBKDF2 async WebCrypto, About/APK Joshua gates no APK. Cache v595. */
 /* Lowest first v594 (Joshua Dec 29 2026 1:57 AM: tackle the lowest first — ease 7.4, first-time 7.5): Study Begin door stands open so Quiet Read, Trails, and Plans need no extra tap; chapter scrubber row moves from Advanced to core Settings beside Prose reading; iPhone install names the separate home-screen journal before the steps, not after; install popup points first-timers to Core (about 11 MB) instead of Download All (about 114 MB). Subtraction and shorter roads only, no new chrome, default Read screen untouched. Fact-checked standing: Prose reading already core Settings and on the first-run legend; first-run banners already never stack; three secrets named at point of use; word-panel alignment/dated limits honestly labeled, not fixable by chrome. Cache v594. */
 /* Gemini round 4 v593 (Joshua Dec 29 2026 1:51 AM): ebook search chip names when the book text is not loaded here (title/author hit no longer reads as full-text searched); Guide names the chapter scrubber road (Settings, Advanced) and the ebook-search limit. Fact-checked standing: About/APK lag/sideload Joshua gates, no APK without order; passphrase-change form and status already prompt a fresh encrypted backup, older backups keep old password; unsealed footprint, quota/recovery/meter, dated scholarship, device voices/short pronunciation list, hidden display:none all named. Cache v593. */
@@ -4993,7 +4994,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 595;
+const RADAR_BUILD = 596;
 try {
   document.querySelectorAll(".aa-version")
     .forEach(el => {
@@ -34852,7 +34853,7 @@ function appendGeseniusStructured(body, text, num, extraCaution) {
         "numbering aligned to the BSB)" : "") +
     (clean.endsWith("…")
       ? "; the extract ends mid-article (…)" : "") +
-    " — dated scholarship, hold beside BDB, " +
+    " — dated scholarship, written before the Dead Sea Scrolls (1946-47) were found, hold beside BDB, " +
     "not above it. Background." +
     (extraCaution ? " " + extraCaution : "")));
   wrap.appendChild(pointsPill(
@@ -35118,7 +35119,7 @@ function renderRootPointer(slot, num, pointer) {
         "Target extract and this root pointer " +
         "checked against BDB (1906) senses, " +
         "Strong's definition, and lemma glosses " +
-        "\u2014 hold it beside BDB, not above it."
+        "\u2014 written before the Dead Sea Scrolls (1946-47) were found, so hold it beside BDB, not above it."
       : "Julius F\u00fcrst, Hebrew & Chaldee " +
         "Lexicon, translated by Samuel Davidson " +
         "(1867, public domain) \u2014 a different " +
@@ -35129,7 +35130,7 @@ function renderRootPointer(slot, num, pointer) {
         "Target extract and this root pointer " +
         "checked against BDB (1906) senses, " +
         "Strong's definition, and lemma glosses " +
-        "\u2014 hold it beside BDB, not above it.";
+        "\u2014 written before the Dead Sea Scrolls (1946-47) were found, so hold it beside BDB, not above it.";
     pill.body.append(lead, body);
     if (refUxOn()) appendAbbrevHint(pill.body, found);
     if (!gesCheckedPointer) pill.body.appendChild(note);
@@ -35269,7 +35270,7 @@ function appendHeavyLexicon(drawer, label, forms, strongs, origin, middleHost) {
           ") — " + num + ", full entry",
         lines,
         "Public domain dictionary, full entry — dated " +
-          "scholarship; context picks the sense in " +
+          "scholarship, written before the Dead Sea Scrolls (1946-47) were found; context picks the sense in " +
           "each verse. Background.",
         "strongs");
     }).catch(() => heavyLoadNote(strongSlot,
@@ -35327,7 +35328,7 @@ function appendHeavyLexicon(drawer, label, forms, strongs, origin, middleHost) {
                 "not collated against print here), " +
                 "checked against BDB (1906) senses, " +
                 "Strong's definition, and lemma " +
-                "glosses \u2014 hold it beside BDB, " +
+                "glosses \u2014 written before the Dead Sea Scrolls (1946-47) were found, so hold it beside BDB, " +
                 "not above it.",
               "fuerst");
           }).catch(() => {});
@@ -35371,7 +35372,7 @@ function appendHeavyLexicon(drawer, label, forms, strongs, origin, middleHost) {
               const note = document.createElement("p");
               note.className = "heavy-note";
               note.textContent = "Public domain dictionary, " +
-                "full article — dated scholarship; " +
+                "full article — dated scholarship, written before the Dead Sea Scrolls (1946-47) were found; " +
                 "context picks the sense in each verse. " +
                 "Background.";
               pill.body.append(lead, body);
@@ -35433,14 +35434,14 @@ function appendHeavyLexicon(drawer, label, forms, strongs, origin, middleHost) {
                 ? "; extract corrected in checking " +
                   "(same-spelling lead trimmed or reference " +
                   "numbering aligned to the BSB)" : "") +
-              " — hold it beside BDB, not above it."
+              " — written before the Dead Sea Scrolls (1946-47) were found, so hold it beside BDB, not above it."
             : "Public domain dictionary; short piece via Real Bible " +
               "Translation Project (CC BY 4.0), not proofread; " +
               "its references are unchecked and may follow " +
-              "Hebrew numbering — hold it beside BDB, " +
+              "Hebrew numbering — written before the Dead Sea Scrolls (1946-47) were found, so hold it beside BDB, " +
               "not above it.")
           : "Public domain dictionary, full article — dated " +
-            "scholarship; context picks the sense in " +
+            "scholarship, written before the Dead Sea Scrolls (1946-47) were found; context picks the sense in " +
             "each verse. Background.",
         hebrew ? "gesenius" : "thayer",
         hebrew && GESENIUS_CHECKED.has(num)
@@ -47686,7 +47687,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v595";
+const OFFLINE_CACHE = "radar-reference-completion-v596";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
@@ -51736,6 +51737,35 @@ function contextMiniCards(label) {
     const text = $("storageMeterText"),
       fill = $("storageMeterFill");
     if (!text) return;
+    /* Reliability v596: the origin quota below can
+       read gigabytes (kept files) while the journal
+       nears the small saved-words ceiling browsers
+       give localStorage (often about 5-10 MB).
+       Measure that space itself and warn while
+       there is still room to export a backup. */
+    let savedNote = "";
+    try {
+      let chars = 0;
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        chars += (k ? k.length : 0) +
+          (localStorage.getItem(k) || "").length;
+      }
+      const savedMb = chars * 2 / 1048576;
+      savedNote = " Saved words (journal, place, " +
+        "settings): about " +
+        (savedMb < 1 ? savedMb.toFixed(2)
+          : savedMb.toFixed(1)) +
+        " MB of this browser's small saved-words " +
+        "space (often about 5\u201310 MB, separate " +
+        "from the kept-files space)" +
+        (savedMb >= 3.5
+          ? " \u2014 getting close to that ceiling: " +
+            "export a backup soon. A refused save " +
+            "is kept for recovery, but the backup " +
+            "is the sure copy."
+          : ".");
+    } catch (e) { savedNote = ""; }
     try {
       const est = navigator.storage &&
         navigator.storage.estimate
@@ -51746,7 +51776,7 @@ function contextMiniCards(label) {
       if (!est || !est.quota) {
         text.textContent = "Storage: this browser " +
           "does not report a quota. Persistent: " +
-          (persisted ? "granted ✓" : "not granted") + ".";
+          (persisted ? "granted ✓" : "not granted") + "." + savedNote;
         return;
       }
       const used = est.usage || 0, quota = est.quota;
@@ -51759,7 +51789,7 @@ function contextMiniCards(label) {
             "then free space before saving more"
           : "") +
         " · Persistent storage: " +
-        (persisted ? "Granted ✓" : "Not granted");
+        (persisted ? "Granted ✓" : "Not granted") + "." + savedNote;
       if (fill) fill.style.width =
         Math.min(100, used / quota * 100) + "%";
     } catch (e) {
