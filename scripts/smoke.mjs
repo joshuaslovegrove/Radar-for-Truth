@@ -56,4 +56,5 @@ check("word story plain-first stands", app.includes("word-story") && app.include
 check("pronunciation pill stands", app.includes("appendPronunciationPill") && app.includes("device voice, aid only"));
 check("meta copy reader-focused", idx.includes("has not had an independent scholarly review") && !idx.includes("outside AI witness") && !idx.includes("relitigated"));
 check("perf2 idle prefetch + LRU + cap20", app.includes("Idle prefetch v540") && app.includes("CHAPTER_WORD_CACHE_CAP = 1500") && app.includes("shownCount + 20"));
+check("exact scroll history stands", app.includes("radarScroll") && app.includes('scrollRestoration = "manual"'));
 process.exit(fails ? 1 : 0);

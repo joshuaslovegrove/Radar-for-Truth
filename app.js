@@ -1,3 +1,8 @@
+/* DOM/history v541 (Joshua Dec 28 2026
+   7:19-7:20 PM): shells already static,
+   inner swapped; pushState router stood.
+   Exact scroll now rides history state,
+   restored on Back/Forward. Cache v541. */
 /* Perf 2 v540 (Joshua Dec 28 2026 7:13-7:19 PM):
    idle prefetch, bounded LRU word cache, list
    pages capped 20. Code-split/worker rested:
@@ -4763,7 +4768,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 540;
+const RADAR_BUILD = 541;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -45516,7 +45521,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v540";
+const OFFLINE_CACHE = "radar-reference-completion-v541";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
@@ -46553,17 +46558,39 @@ function syncDeepLink(push) {
     anchorVerse, strongs);
   const placeKey = currentPlaceKey();
   let pushed = false;
+  /* Exact scroll v541: the place entry carries
+     where the reader stood, so Back/Forward
+     lands on the same line, not just verse. */
+  const state = { radar: placeKey,
+    radarScroll: Math.round(window.scrollY || 0) };
   try {
     if (push && placeKey !== deepLinkLastPlace) {
-      history.pushState({ radar: placeKey }, "", url);
+      history.pushState(state, "", url);
       pushed = true;
     } else {
-      history.replaceState({ radar: placeKey }, "", url);
+      history.replaceState(state, "", url);
     }
   } catch (e) { /* history unavailable: reading stands */ }
   deepLinkLastPlace = placeKey;
   return pushed;
 }
+try { history.scrollRestoration = "manual"; }
+catch (e) { /* older browser: verse anchor stands */ }
+let radarScrollTimer = 0;
+window.addEventListener("scroll", () => {
+  if (radarScrollTimer) return;
+  radarScrollTimer = setTimeout(() => {
+    radarScrollTimer = 0;
+    try {
+      const st = history.state;
+      if (st && st.radar) {
+        history.replaceState({ radar: st.radar,
+          radarScroll: Math.round(window.scrollY || 0) },
+          "", location.href);
+      }
+    } catch (e) { /* reading stands */ }
+  }, 250);
+}, { passive: true });
 function parseDeepLink(search) {
   /* Bad-input v225: strict whole numbers only (3.5
      and 1e2 are not chapters), unicode digits read,
@@ -47230,6 +47257,12 @@ window.addEventListener("popstate", event => {
         link.verse || 1,
         { highlight: { from: link.verse || 1,
           to: link.verseEnd || link.verse || 1 } });
+    }
+    if (typeof surfState.radarScroll === "number" &&
+        surfState.radarScroll >= 0) {
+      const y = surfState.radarScroll;
+      requestAnimationFrame(() =>
+        window.scrollTo({ top: y, behavior: "auto" }));
     }
     if (link.strongs) {
       setTimeout(() => openDeepLinkDive(link.strongs),
