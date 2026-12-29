@@ -1,3 +1,4 @@
+/* Reliability v622 (Joshua Dec 29 2026, Gemini buildable reliability 9.4, lowest first, Job 3 of 3): Check offline library now proves the 8 shell files present, non-empty, and the right kind (HTML only where HTML belongs, never an error page cached as code or icon) beside the 411 pinned data digests, shell health named in the result, damaged shell refetches like damaged data, service worker file honestly outside the check. APK 1.0.17/v598. Cache v622. */
 /* Study v621 (Joshua Dec 29 2026, Gemini buildable study 9.3, lowest first, Job 2 of 3): loaded ebook curated key-word glosses stand in Search as Ebook glossary (not Scripture) chips with the plain gloss on the chip, tapping opens the book and its key-word card; cold books claim nothing until Index ebooks loads them on the reader tap, Kid rests. APK 1.0.17/v598. Cache v621. */
 /* Security v620 (Joshua Dec 29 2026, Gemini buildable security 9.2, lowest first, Job 1 of 3): cross-tab encrypted auto-save ping - a journal save in another tab sends a wordless same-origin BroadcastChannel ping (journal storage event fallback) after the sealed journal lands; only the tab holding the session backup password flushes, fresh-reading and decrypting the current sealed journal first so no stale cache seals, passphrase changed elsewhere skips named, password never travels. APK 1.0.17/v598. Cache v620. */
 /* Word panel v619 (Joshua Dec 29 2026, Gemini buildable word panel 9.4, lowest first, Job 3 of 3): Fuerst (1867) extracts gain the same Compare Fuerst / BDB toggle checked Gesenius carries - direct extracts and Fuerst root pointers - labeled Fuerst, never as Gesenius, BDB senses beside it neither above the other. Fact-checked standing: drafts sealed v590, cross-tab auto-save ping and lazy DOM assessed not built this round (see post), public-domain-only. APK 1.0.17/v598. Cache v619. */
@@ -5019,7 +5020,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 621;
+const RADAR_BUILD = 622;
 try {
   document.querySelectorAll(".aa-version")
     .forEach(el => {
@@ -48502,7 +48503,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v621";
+const OFFLINE_CACHE = "radar-reference-completion-v622";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
@@ -49397,6 +49398,16 @@ function setupDownloadAll() {
       try {
         const missing = [];
         const damaged = [];
+        /* Reliability v622: the 8 shell files carry
+           no pinned digest (app.js cannot pin itself),
+           so Check proves each kept shell file stands
+           present, non-empty, and the right kind —
+           HTML only where HTML belongs, never an
+           error page cached as code or icon. The
+           service worker file itself stands with the
+           browser, outside the kept list, named so. */
+        const shellFiles = files.slice(0, 8);
+        const shellBad = [];
         let checked = 0;
         for (const f of files) {
           checked++;
@@ -49412,6 +49423,25 @@ function setupDownloadAll() {
           const found = await keptMatch(f);
           const hit = found && found.hit;
           if (!hit) { missing.push(f); continue; }
+          if (shellFiles.includes(f)) {
+            try {
+              const buf = await hit.clone().arrayBuffer();
+              const type = (hit.headers &&
+                hit.headers.get("content-type")) || "";
+              const head = new TextDecoder()
+                .decode(buf.slice(0, 64)).toLowerCase();
+              const looksHtml =
+                /text\/html/i.test(type) ||
+                head.includes("<!doctype") ||
+                head.includes("<html");
+              const kindOk = f === "index.html"
+                ? looksHtml : !looksHtml;
+              if (!buf.byteLength || !kindOk) {
+                shellBad.push(f);
+                damaged.push({ f, cache: found.cache });
+              }
+            } catch (e) { shellBad.push(f); }
+          }
           const pinned = OFFLINE_DATA_DIGESTS[f];
           if (pinned && window.crypto && crypto.subtle) {
             try {
@@ -49441,7 +49471,15 @@ function setupDownloadAll() {
         const coreMissing = offlineCoreFileList()
           .filter(f => gone.includes(f));
         checkStatus.setAttribute("aria-live", "polite");
-        checkStatus.textContent = !gone.length
+        const shellNote = shellBad.length
+          ? " Shell health: " + shellBad.length +
+            " of 8 shell files damaged (" +
+            shellBad.join(", ") + ")."
+          : " Shell health \u2713 \u2014 8 shell files " +
+            "present, non-empty, right kind (the " +
+            "service worker file stands with the " +
+            "browser, outside this check).";
+        checkStatus.textContent = (!gone.length
           ? "Check passed \u2713 \u2014 all " + total +
             " files kept and matching."
           : "Check found " + missing.length + " missing" +
@@ -49458,7 +49496,7 @@ function setupDownloadAll() {
               ? " (" + coreMissing.length +
                 " in Core Bible & Guided)" : "") +
             " \u2014 tap a download above; only the " +
-            "missing files fetch again.";
+            "missing files fetch again.") + shellNote;
       } catch (e) {
         checkStatus.textContent = "The check could not " +
           "read the kept files \u2014 re-download " +
