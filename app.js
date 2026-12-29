@@ -1,3 +1,4 @@
+/* Study v638 (Joshua Dec 29 2026, Gemini buildable study 9.8, Job 1 of 3): Old Testament starter plan — Genesis to Malachi = 929 chapters, exactly 1 a day, exact partition none skipped/doubled, grace/no streaks, finished words name Genesis 1 through Malachi 4, backup/merge accept 929. APK 1.0.17/v598. Cache v638. */
 /* Evidence v637 (Joshua Dec 29 2026, Gemini buildable evidence 9.8, Job 3 of 3): Auditor verse-count table intro names all four fresh BSB comparisons Dec 23-26, 2026, matching Auditor specs and README. APK 1.0.17/v598. Cache v637. */
 /* Ease v636 (Joshua Dec 29 2026, Gemini buildable ease 9.8, Job 2 of 3): Guide Quick reference Study & Settings names the ? keyboard shortcut, so keyboard users find the shortcut list in the primary Quick reference path. APK 1.0.17/v598. Cache v636. */
 /* Study v635 (Joshua Dec 29 2026, Gemini buildable study 9.8, Job 1 of 3): standalone New Testament starter plan — Matthew to Revelation = 260 chapters, exactly 1 a day, exact partition none skipped/doubled, grace/no streaks, finished words name Matthew 1 through Revelation 22, backup/merge accept 260. APK 1.0.17/v598. Cache v635. */
@@ -5035,7 +5036,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 637;
+const RADAR_BUILD = 638;
 try {
   document.querySelectorAll(".aa-version")
     .forEach(el => {
@@ -43955,7 +43956,15 @@ const PLAN_DEFS = [
   { days: 260, name: "New Testament plan",
     pace: "1 chapter a day — Matthew to Revelation",
     scope: "nt",
-    range: "Matthew 1 through Revelation 22" }
+    range: "Matthew 1 through Revelation 22" },
+  /* Study v638: Old Testament track — Genesis to
+     Malachi = 929 chapters, exactly one chapter
+     a day, none skipped or doubled, grace/no
+     streaks. */
+  { days: 929, name: "Old Testament plan",
+    pace: "1 chapter a day — Genesis to Malachi",
+    scope: "ot",
+    range: "Genesis 1 through Malachi 4" }
 ];
 const TOTAL_CHAPTERS = BOOKMETA.reduce((sum, b) => sum + b.chapters, 0);
 const CHAPTER_OFFSETS = [];
@@ -43982,6 +43991,7 @@ function planSequence(days) {
     if (def.scope === "psalms-proverbs" &&
         !["Psalm", "Proverbs"].includes(b.name)) return;
     if (def.scope === "nt" && b.testament !== "NT") return;
+    if (def.scope === "ot" && b.testament !== "OT") return;
     for (let c = 1; c <= b.chapters; c++)
       seq.push(CHAPTER_OFFSETS[i] + c);
   });
@@ -46241,7 +46251,7 @@ function validateBackupData(data) {
           Object.entries(data.plans.plans)) {
         if (!plain(rec)) return bad("reading plans");
         const planDays = Number(planKey);
-        const doneMax = [90, 117, 180, 181, 260, 365, 410, 730].includes(planDays)
+        const doneMax = [90, 117, 180, 181, 260, 365, 410, 730, 929].includes(planDays)
           ? planDays : 730;
         if ("done" in rec && (!Array.isArray(rec.done) ||
             rec.done.some(n => !intIn(n, 1, doneMax)))) {
@@ -46925,7 +46935,7 @@ function mergeBackupData(local, incoming) {
         ? incoming.plans.plans[k] : null;
       if (!plain(a)) { inner[k] = b; return; }
       if (!plain(b)) { inner[k] = a; return; }
-      const days = [90, 117, 180, 181, 260, 365, 410, 730]
+      const days = [90, 117, 180, 181, 260, 365, 410, 730, 929]
         .includes(Number(k)) ? Number(k) : 730;
       inner[k] = Object.assign({}, b, a, {
         start: dateStrToUTC(a.start) !== null
@@ -48778,7 +48788,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v637";
+const OFFLINE_CACHE = "radar-reference-completion-v638";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library

@@ -192,7 +192,7 @@ with it will anchor them. Especially in this modern world.
   numbers and editorial headings rest, every word
   still taps, no second text bundled.
 - @ scripture-reference chips that tap straight to the verse
-- Reading plans: 90 / 180 / 1-year / 2-year whole Bible, plus New Testament & Psalms (410 days), Gospels & Acts (117 days), and Psalms & Proverbs (181 days), and New Testament (260 days), 1 chapter a day.
+- Reading plans: 90 / 180 / 1-year / 2-year whole Bible, plus New Testament & Psalms (410 days), Gospels & Acts (117 days), and Psalms & Proverbs (181 days), and New Testament (260 days), and Old Testament (929 days), 1 chapter a day.
   Grace, no streaks. The journey always continues.
 - Words doctrine hangs on: 20 load-bearing words,
   simple definition first, one Old Testament and one
@@ -11993,3 +11993,4 @@ included; older build order stands above.
 - v635 Study (Joshua Dec 29 2026, Gemini buildable study 9.8, Job 1 of 3): standalone New Testament starter plan — 260 chapters, exactly 1 a day, exact partition, grace/no streaks. APK stays 1.0.17 carrying Web v598. Cache v635.
 - v636 Ease (Joshua Dec 29 2026, Gemini buildable ease 9.8, Job 2 of 3): Guide Quick reference Study & Settings names the ? keyboard shortcut. APK stays 1.0.17 carrying Web v598. Cache v636.
 - v637 Evidence (Joshua Dec 29 2026, Gemini buildable evidence 9.8, Job 3 of 3): Auditor verse-count intro names Dec 23–26, 2026 BSB comparisons, matching specs and README. APK stays 1.0.17 carrying Web v598. Cache v637.
+- v638 Study (Joshua Dec 29 2026, Gemini buildable study 9.8, Job 1 of 3): Old Testament starter plan — 929 chapters, exactly 1 a day, exact partition, grace/no streaks. APK stays 1.0.17 carrying Web v598. Cache v638.

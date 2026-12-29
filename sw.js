@@ -1,3 +1,4 @@
+/* v638 /* Study v638 (Joshua Dec 29 2026, Gemini buildable study 9.8, Job 1 of 3) (build announcement 638). */
 /* v637 /* Evidence v637 (build announcement 637). */
 /* v636 /* Ease v636 (build announcement 636). */
 /* v635 /* Study v635 (build announcement 635). */
@@ -963,7 +964,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v637";
+const CACHE = "radar-reference-completion-v638";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
@@ -1043,7 +1044,7 @@ self.addEventListener("activate", e => {
          claim() already fired. */
       try {
         client.postMessage({ type: "radar-build-active",
-          build: 637 });
+          build: 638 });
       } catch (e) { /* tab already gone */ }
     })).catch(() => {})));
 });
