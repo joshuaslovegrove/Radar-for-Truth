@@ -1,3 +1,4 @@
+/* Privacy v625 (Joshua Dec 29 2026, Gemini buildable privacy 9.5, Job 3 of 3): Journal More gains Export matching entries (.md) while a search/tag filter stands - count on the button, file names its filter and count, rest of journal stays out, plain-export warning and recovery check stand, locked journal no road. APK 1.0.17/v598. Cache v625. */
 /* Word panel v624 (Joshua Dec 29 2026, Gemini buildable word panel 9.5, Job 2 of 3): Thayer (1889) gains Compare Thayer / Abbott-Smith in Reference like Gesenius/Fuerst Compare / BDB - full articles and covered-under forms, Abbott-Smith (1922) senses beside Thayer neither above the other, absence named not filled. APK 1.0.17/v598. Cache v624. */
 /* Ease v623 (Joshua Dec 29 2026, Gemini buildable ease 9.4 lowest first, Job 1 of 3): Flush auto-save now names file-write permission before the tap - opening Backup pre-checks queryPermission readwrite, Flush labels itself ready or tap to re-allow file write, a prompt-state write requests permission in the tap and otherwise pauses named; nothing written silently. APK 1.0.17/v598. Cache v623. */
 /* Reliability v622 (Joshua Dec 29 2026, Gemini buildable reliability 9.4, lowest first, Job 3 of 3): Check offline library now proves the 8 shell files present, non-empty, and the right kind (HTML only where HTML belongs, never an error page cached as code or icon) beside the 411 pinned data digests, shell health named in the result, damaged shell refetches like damaged data, service worker file honestly outside the check. APK 1.0.17/v598. Cache v622. */
@@ -5022,7 +5023,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 624;
+const RADAR_BUILD = 625;
 try {
   document.querySelectorAll(".aa-version")
     .forEach(el => {
@@ -45981,12 +45982,23 @@ function mdSafeText(s) {
 function mdSafeHeading(s) {
   return mdSafeText(s).replace(/[\r\n]+/g, " ");
 }
-function journalMarkdown() {
-  const entries = journalEntries();
+function journalMarkdown(onlyEntries, filterLabel) {
+  const entries = Array.isArray(onlyEntries)
+    ? onlyEntries : journalEntries();
   const lines = ["# Radar for Truth — Journal", "",
     "Scripture quoted from the Berean Standard Bible (BSB), public domain.", "",
     "Exported " + new Date().toLocaleDateString(undefined,
       { year: "numeric", month: "long", day: "numeric" }) + ".", ""];
+  /* Privacy v625: a filtered copy names its filter
+     and count in the file, so it never reads as
+     the whole journal. */
+  if (filterLabel) {
+    lines.push("Matching entries only \u2014 filter \u201C" +
+      mdSafeHeading(filterLabel) + "\u201D, " +
+      entries.length +
+      (entries.length === 1 ? " entry" : " entries") +
+      ". The rest of the journal is not in this file.", "");
+  }
   if (!entries.length) {
     lines.push("No entries yet.", "");
   } else {
@@ -47806,6 +47818,7 @@ function setupBackup() {
   if (journalOverflowBtn && journalOverflowMenu) {
     journalOverflowBtn.addEventListener("click", () => {
       const open = journalOverflowMenu.classList.toggle("hidden") === false;
+      if (open) paintJournalMatchingExport();
       journalOverflowBtn.setAttribute("aria-expanded",
         open ? "true" : "false");
       if (open) {
@@ -47950,6 +47963,76 @@ function setupBackup() {
     });
   });
   paintJournalLock();
+  /* Privacy v625: Export matching entries stands
+     in Journal More only while a filter stands,
+     count on the button, locked journal no road. */
+  const paintJournalMatchingExport = () => {
+    const btn = $("journalExportMatching");
+    if (!btn) return;
+    const q = (typeof journalFilter === "string"
+      ? journalFilter : "").trim();
+    const locked = (typeof journalLockedNow ===
+      "function" && journalLockedNow()) ||
+      (journalEncryptionOn() && !journalCryptoCache);
+    const count = q && !locked
+      ? journalEntries().filter(e =>
+          journalEntryMatches(e, q)).length : 0;
+    btn.classList.toggle("hidden", !q || locked);
+    btn.textContent = armedPlainExport.has(btn.id)
+      ? "Tap again \u2014 plain readable, matching " +
+        count + (count === 1 ? " entry" : " entries")
+      : "Export matching entries (.md) \u2014 " +
+        count + (count === 1 ? " entry" : " entries");
+  };
+  const journalMenuMatching = $("journalExportMatching");
+  if (journalMenuMatching) {
+    journalMenuMatching.addEventListener("click", async () => {
+      closeJournalOverflow();
+      if (exportBusy) return;
+      const q = (typeof journalFilter === "string"
+        ? journalFilter : "").trim();
+      if (!q) return;
+      if (!plainExportArmed(journalMenuMatching)) {
+        paintJournalMatchingExport();
+        return;
+      }
+      exportBusy = true;
+      try {
+        const snap = await recoverySnapshotChecked(() => {
+          const matching = journalEntries().filter(e =>
+            journalEntryMatches(e, q));
+          return { text: journalMarkdown(matching, q),
+            count: matching.length };
+        });
+        if (!snap.checked) return;
+        const name = "radar-for-truth-journal-matching-" +
+          todayStr() + ".md";
+        if (!downloadTextFile(name, snap.snapshot.text,
+            "text/markdown")) {
+          say("The matching-entries download was " +
+            "blocked. Open Radar in your browser " +
+            "and export there.");
+          return;
+        }
+        say("Matching entries file made: " + name +
+          " \u2014 " + snap.snapshot.count +
+          (snap.snapshot.count === 1
+            ? " entry" : " entries") +
+          " matching \u201C" + q + "\u201D only; the rest " +
+          "of the journal stayed out. Check your " +
+          "Downloads." + plainExportNote());
+        if (els.journalStatus) {
+          els.journalStatus.textContent =
+            "Matching entries exported \u2014 " +
+            snap.snapshot.count + " of the journal, " +
+            "filter only.";
+        }
+      } finally {
+        exportBusy = false;
+        paintJournalMatchingExport();
+      }
+    });
+  }
   const journalMenuExport = $("journalExportMd");
   if (journalMenuExport) {
     journalMenuExport.addEventListener("click", () => {
@@ -48581,7 +48664,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v624";
+const OFFLINE_CACHE = "radar-reference-completion-v625";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
