@@ -11991,3 +11991,4 @@ included; older build order stands above.
 - v633 Ease (Joshua Dec 29 2026, Gemini buildable ease 9.7, Job 2 of 3): Guide Quick reference Listen & Search names the Search shortcut (/ or Ctrl/⌘ K) beside Search. APK stays 1.0.17 carrying Web v598. Cache v633.
 - v634 First-time (Joshua Dec 29 2026, Gemini buildable first-time 9.7, Job 3 of 3): Guide 30-second answer notes shared-verse arrivals run the three steps on the arrived passage. APK stays 1.0.17 carrying Web v598. Cache v634.
 - v635 Study (Joshua Dec 29 2026, Gemini buildable study 9.8, Job 1 of 3): standalone New Testament starter plan — 260 chapters, exactly 1 a day, exact partition, grace/no streaks. APK stays 1.0.17 carrying Web v598. Cache v635.
+- v636 Ease (Joshua Dec 29 2026, Gemini buildable ease 9.8, Job 2 of 3): Guide Quick reference Study & Settings names the ? keyboard shortcut. APK stays 1.0.17 carrying Web v598. Cache v636.
