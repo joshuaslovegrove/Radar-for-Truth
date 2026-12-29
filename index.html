@@ -158,7 +158,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
       </div>
       <!-- Meta decay v469: prose reading is a reading setting, not Advanced. -->
       <div class="settings-switch-row">
-        <span class="settings-switch-label" id="proseModeToggleLabel">Prose reading <span class="settings-effect">for screen readers</span></span>
+        <span class="settings-switch-label" id="proseModeToggleLabel">Prose reading <span class="settings-effect">screen readers, no button per word</span></span>
         <button id="proseModeToggle" class="settings-switch" type="button" role="switch" aria-checked="false" aria-labelledby="proseModeToggleLabel" ><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span><span class="switch-word">Off</span></button>
       </div>
       <!-- Lowest first v595: scrubber is a reading setting, core beside Prose, not Advanced. -->
@@ -231,7 +231,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         <button id="settingsListenSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Listen</strong><span id="settingsListenStatus">Normal speed</span></button>
         <button id="settingsBackupSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Backup</strong><span id="settingsBackupStatus">Your copy, your hands</span></button>
         <button id="settingsOfflineSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Offline</strong><span id="settingsOfflineStatus">Offline: checking…</span></button>
-        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">Web v603 · licenses</span></button>
+        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">Web v604 · licenses</span></button>
         <button id="howtoBtn" class="settings-seed-pill settings-guide-seed" type="button"
           data-guide-context="settings" aria-haspopup="dialog"
           aria-expanded="false" aria-controls="seedPopup"
@@ -474,7 +474,7 @@ What happened, or what I wish for:</textarea>
       </div>
       <div id="settingsSourcesBody" class="settings-popup-body hidden">
         <p class="study-popup-intro">Sources labeled · never guessed.</p>
-        <p class="aa-version">Radar for Truth — Web v603</p>
+        <p class="aa-version">Radar for Truth — Web v604</p>
         <p class="note"><button class="btn check-android-update" type="button">Check for a newer Android app</button> — tap only; nothing sent.</p>
         <p class="note check-android-status" role="status"></p>
       <div class="sources-short">
@@ -1166,7 +1166,7 @@ What happened, or what I wish for:</textarea>
       <article id="contextCard" class="card context hidden" aria-label="Chapter overview"></article>
     </div>
 
-    <p class="legend" id="marksLegend"><span id="marksLegendText">Tap any word — traced words show their root, untraced say so plainly.</span><button id="legendProseBtn" class="legend-prose" type="button" aria-pressed="false">Prose reading</button><button id="marksLegendDismiss" class="legend-dismiss" type="button" aria-label="Dismiss — do not show this line again on this device">✕</button></p>
+    <p class="legend" id="marksLegend"><span id="marksLegendText">Tap any word — traced words show their root, untraced say so plainly.</span><button id="legendProseBtn" class="legend-prose" type="button" aria-pressed="false" aria-label="Prose reading — plain text for screen readers, no button stop per word">Prose reading</button><button id="marksLegendDismiss" class="legend-dismiss" type="button" aria-label="Dismiss — do not show this line again on this device">✕</button></p>
 
     <div class="chapter-heading-row">
       <h2 id="chapterHeading" class="chapter-heading">Matthew 6</h2>
@@ -2141,7 +2141,7 @@ What happened, or what I wish for:</textarea>
           <p>Write a line if you like. <strong>Save to Journal</strong> saves word + note together. References become links.</p>
           <p>Saved words grow in Study's garden. Time away costs nothing.</p></section>
         <section class="guide-chunk"><h4>7 · Study &amp; Settings</h4>
-          <p>Study: one next step, then Topics · Trails · Plans · Doctrine · Concordance · Ebooks (The Pilgrim's Progress · All of Grace). Pills open choices. Garden rests last. Search finds an ebook by title or author; its text is searched only once the book stands loaded here. Long chapters: Settings → Chapter scrubber puts a thumb bar in Read.</p>
+          <p>Study: one next step, then Topics · Trails · Plans · Doctrine · Concordance · Ebooks (The Pilgrim's Progress · All of Grace). Pills open choices. Garden rests last. Search finds an ebook by title or author; its text is searched only once the book stands loaded here. Long chapters: Settings → Chapter scrubber puts a thumb bar in Read. Screen readers: Prose reading stands in Settings with the reading switches (not Advanced) and on the first-run line — plain text, no button stop per word.</p>
           <p>Radar selection · Scripture quoted exactly. Settings: switches, then pills.</p></section>
       </div>
       </div>
