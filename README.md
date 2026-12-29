@@ -12011,3 +12011,5 @@ included; older build order stands above.
 - v651 Accessibility (Joshua Dec 29 2026, Meta residual lowest buildable, Job 2 of 3): banned-synonym scan explicitly reads aria-label/title/placeholder copy; Level changes and More evidence fold open/close announce through one screen-reader status road. APK stays 1.0.18 carrying Web v643. Cache v651.
 
 - v652 Reliability (Joshua Dec 29 2026, Meta residual lowest buildable, Job 3 of 3): version skew named at Sources beside this copy build, and request/diagnostic starters name the build in this copy and where it runs. APK stays 1.0.18 carrying Web v643. Cache v652.
+
+- v653 Accessibility (Joshua Dec 29 2026, ChatGPT pinned-head lowest buildable, Job 1 of 3): srAnnounce moved out of the hidden Listen mini-player to app level so Level and More evidence announcements reach assistive tech whether or not Listen shows; banned-synonym scan extended to setAttribute aria-label/title/placeholder and .title/.placeholder assignments, fixtures prove each pattern catches a banned phrase. APK stays 1.0.18 carrying Web v643. Cache v653.

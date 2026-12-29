@@ -232,7 +232,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         <button id="settingsListenSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Listen</strong><span id="settingsListenStatus">Normal speed</span></button>
         <button id="settingsBackupSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Backup</strong><span id="settingsBackupStatus">Your copy, your hands</span></button>
         <button id="settingsOfflineSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Offline</strong><span id="settingsOfflineStatus">Offline: checking…</span></button>
-        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">Web v652 · licenses</span></button>
+        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">Web v653 · licenses</span></button>
         <button id="howtoBtn" class="settings-seed-pill settings-guide-seed" type="button"
           data-guide-context="settings" aria-haspopup="dialog"
           aria-expanded="false" aria-controls="seedPopup"
@@ -481,7 +481,7 @@ What happened, or what I wish for:</textarea>
       </div>
       <div id="settingsSourcesBody" class="settings-popup-body hidden">
         <p class="study-popup-intro">Sources labeled · never guessed.</p>
-        <p class="aa-version">Radar for Truth — Web v652</p>
+        <p class="aa-version">Radar for Truth — Web v653</p>
         <p class="note">Android 1.0.18 carries Web v643 — web fixes newer than v643 reach Android on the next APK. This copy names its own build above.</p>
         <p class="note"><button class="btn check-android-update" type="button">Check for a newer Android app</button> — tap only; nothing sent.</p>
         <p class="note check-android-status" role="status"></p>
@@ -2829,6 +2829,8 @@ What happened, or what I wish for:</textarea>
   <button id="backupPromptDismiss" class="btn uniform-close" type="button"
     aria-label="Dismiss backup reminder">✕</button>
 </div>
+<!-- Accessibility v653: the one shared screen-reader announcement road stands at app level, never inside the hidden Listen mini-player, so Level and fold announcements reach assistive tech whether or not Listen is showing. -->
+<span id="srAnnounce" class="sr-only" role="status" aria-live="polite"></span>
 <div id="listenMini" class="listen-mini hidden" role="group"
   aria-label="Listening controls">
   <button id="listenMiniToggle" class="btn listen-mini-btn" type="button">⏸ Pause</button>
@@ -2845,7 +2847,6 @@ What happened, or what I wish for:</textarea>
     aria-label="Stop listening">■ Stop</button>
   <span id="listenMiniRef" class="listen-mini-ref" aria-hidden="true"></span>
   <span id="listenMiniStatus" class="sr-only" role="status"></span>
-  <span id="srAnnounce" class="sr-only" role="status" aria-live="polite"></span>
 </div>
 <!-- Trail return dock v246 (Joshua, Dec 25 2026,
      ~4:51 PM: Back to Trail should float so kids

@@ -1,3 +1,4 @@
+/* Accessibility v653 (Joshua Dec 29 2026, ChatGPT pinned-head lowest buildable, Job 1 of 3): the one shared screen-reader announcement road stands at app level outside the hidden Listen mini-player, and the banned-synonym scan now reads dynamic setAttribute and title/placeholder assignments with regression fixtures proving each pattern. APK 1.0.18/v643. Cache v653. */
 /* Reliability v652 (Joshua Dec 29 2026, Meta residual lowest buildable, Job 3 of 3): version skew named at the surfaces a reader meets it - Sources names Android 1.0.18 carrying Web v643 beside this copy build, and request/diagnostic starters name the build in this copy and where it runs, so mismatched reports name themselves. APK 1.0.18/v643. Cache v652. */
 /* Accessibility v651 (Joshua Dec 29 2026, Meta residual lowest buildable, Job 2 of 3): banned-synonym scan explicitly reads aria-label, title, and placeholder copy so spoken names cannot drift from visible names; Level changes and More evidence fold open/close announce through one screen-reader status road. APK 1.0.18/v643. Cache v651. */
 /* First-time v650 (Joshua Dec 29 2026, Meta residual lowest buildable, Job 1 of 3): coach step 2 Not yet traced warning stands as a smaller second line after the step, not competing with it; Done line names the Level only, change road lives on the Level tap. APK 1.0.18/v643. Cache v650. */
@@ -5050,7 +5051,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 652;
+const RADAR_BUILD = 653;
 try {
   document.querySelectorAll(".aa-version")
     .forEach(el => {
@@ -48867,7 +48868,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v652";
+const OFFLINE_CACHE = "radar-reference-completion-v653";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
