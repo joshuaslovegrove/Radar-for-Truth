@@ -1,3 +1,6 @@
+/* Security v690: inline styles moved to classes so CSP style-src can drop unsafe-inline. */
+.noscript-note{padding:16px;font-size:18px}
+.no-underline{text-decoration:none}
 /* Backup prose trim v521: no style change; marker for verify. */
 /* Guide phrase sync v520: no style change; marker for verify. */
 /* Consolidation chain v494: no style change; marker for verify. */
