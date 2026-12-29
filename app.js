@@ -1,3 +1,4 @@
+/* Break lifecycle v561 (Joshua Dec 28 2026 10:16 PM): offline search failure names not searched, never no results; forced-colors high-contrast support in styles. Fact-checked standing: interrupted save recovery, unique entry ids no duplicate edit, Save failed named with draft kept, atomic restore snapshot/rollback, SW install precache all-or-nothing old worker stands, quota refusal notice plus recovery, viewport scaling allowed, focus-visible/Escape. Cache v561. */
 /* Reliability v560 (Joshua Dec 28 2026 10:10 PM): version labels name Web build plainly so Android 1.0.16 carrying web v543 in version.json never reads stale, search commentary chip names partial already-loaded coverage, Easy Reading inline tier/ebook targets 48px. Fact-checked standing: offline stale/top-up and delta migration, PIN screen lock not encryption at moment, backup round-trip/Test/wrong-password, Compare draft labels and Copy always BSB, graph certainty labels and return, focus-visible/reduced-motion/Escape hierarchy. Cache v560. */
 /* Evidence audit v559 (Joshua Dec 28 2026 10:01 PM): sense spectrum counts scoped across Bible verses in STEPBible word matching, Branch Same root named same word same number and Echoes related theme not same word, morphology named grammar form not meaning verdict. Fact-checked standing: root picture guard context decides, lexicon editions BDB 1906 Abbott-Smith 1922 Strong's 1890s starting gloss, commentary author and date beside interpretation label, evidence order Plain sense then starting gloss then senses then commentary last. Cache v559. */
 /* Quality v558 (Joshua Dec 28 2026 9:54 PM): sense spectrum counts named frequency not fit here, commentary named interpretation not Scripture at point of use, export contents named on top line. Fact-checked standing: source badges name year, share leads ref and BSB, offline status counts current cache and top-up after update, settings no duplicate ids, loading one shell line, verse states shape+words, reading controls quiet. No contextual sense guessed. Cache v558. */
@@ -4882,7 +4883,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 560;
+const RADAR_BUILD = 561;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -39152,7 +39153,7 @@ function runSearch() {
     };
     renderScoped();
   }).catch(() => {
-    els.searchStatus.textContent = "Could not load all books for search. Check the connection and try again.";
+    els.searchStatus.textContent = "Not searched \u2014 all books could not load on this device. This is not a no-results answer. Check the connection, or download the offline library, then try again.";
   });
 }
 $("searchGo").addEventListener("click", runSearch);
@@ -45697,7 +45698,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v560";
+const OFFLINE_CACHE = "radar-reference-completion-v561";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library

@@ -8107,3 +8107,17 @@ html[data-display="eink"] *{transition:none !important;animation:none !important
 
 /* Reliability v560: Easy Reading inline targets */
 html[data-easy="on"] .tier-mark-btn, html[data-easy="on"] .ebook-keyword{min-height:48px;padding-top:10px;padding-bottom:10px}
+
+/* Break lifecycle v561: forced-colors (Windows
+   high contrast) — system colors carry text,
+   borders, focus; marks keep shape, never color
+   alone. */
+@media (forced-colors: active){
+  .btn,.chip,.tab,.seed-pill,.drawer-head,
+  .settings-seed-pill,select,input,textarea{
+    border:1px solid ButtonText}
+  :focus-visible{outline:3px solid Highlight;
+    outline-offset:2px}
+  .word{text-decoration-color:CanvasText}
+  a{color:LinkText}
+}
