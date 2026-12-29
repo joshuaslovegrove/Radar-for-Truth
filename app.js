@@ -1,3 +1,4 @@
+/* First-time v630 (Joshua Dec 29 2026, Gemini buildable first-time 9.6, Job 2 of 3): Guide New here step 3 names Save to Journal verbatim, matching the word panel primary footer button. APK 1.0.17/v598. Cache v630. */
 /* Accessibility v629 (Joshua Dec 29 2026, Gemini buildable accessibility 9.6, Job 1 of 3): Settings Prose reading switch names Alt+P in its label and carries aria-keyshortcuts beside the top toggle, so screen-reader users in Settings see the shortcut without visiting Guide. APK 1.0.17/v598. Cache v629. */
 /* Study v628 (Joshua Dec 29 2026, Gemini buildable study 9.5, Job 3 of 3): New Testament & Psalms starter plan — Psalms 150 then Matthew to Revelation 260 = 410 chapters, exactly 1 chapter a day, exact partition none skipped/doubled, grace/no streaks, finished words name its own range, backup/merge accept 410. APK 1.0.17/v598. Cache v628. */
 /* First-time v627 (Joshua Dec 29 2026, Gemini buildable first-time 9.5, Job 2 of 3): selected Level one-line goal/scope preview stands directly under the Settings Level pills, static in the page before script runs and repainted on every tap, aria-describedby on the pill group. APK 1.0.17/v598. Cache v627. */
@@ -5027,7 +5028,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 629;
+const RADAR_BUILD = 630;
 try {
   document.querySelectorAll(".aa-version")
     .forEach(el => {
@@ -48739,7 +48740,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v629";
+const OFFLINE_CACHE = "radar-reference-completion-v630";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
