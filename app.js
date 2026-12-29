@@ -1,3 +1,4 @@
+/* Token alignment v575 (Joshua Dec 28 2026 11:43 PM): verify now proves the anchored verse's morphology actually tags the entry's Strong's number for every aligned and first-aligned traced entry — the one miss it caught, regards G5426 anchored at Romans 14:5 where the tagged word is krinei G2919, now carries firstAlign Philippians 1:7 where feel and phroneo stand together, and the panel names the earlier form rendering a different word. A typed Hebrew or Greek word now searches the original-word headwords themselves (exact match after folding vowel points, cantillation, and Greek accents; distinct lemmas never merged, each result named with its Strong's number and STEPBible gloss) instead of only naming the road. Fact-checked standing: lemma refs 436,598 all in range across 13,892 numbers, morphology 443,260 tagged words with blank/bracketed verses labeled, shard anchors and manifest digest bound, English search and Strong's search identity named. Cache v575. */
 /* Semantic integrity v574 (Joshua Dec 28 2026 11:38 PM): every lazy reference shard also proves a semantic anchor — one known record's fingerprint — so a same-count shard with wrong records (stale release, swapped data) is refused and re-fetched fresh, not trusted for its count alone; a typed Hebrew or Greek search now names the road plainly (search matches the English BSB; tap a word or search its Strong's number) instead of a bare no-match. Fact-checked standing: manifest digest bound across app, README, and index with 410 pinned digests; tier blank/doxology/bracket labels stand; provenance editions at point of use; journal/collection/print/share attribution rides export; offline not-downloaded named; journal this-browser wording stands. Cache v574. */
 /* Shard completeness v573 (Joshua Dec 28 2026 11:30 PM): lazy reference shards prove their exact record count, morphology proves exact verse counts per chapter, and offline downloads validate the pinned SHA-256 before keeping a file — a truncated, stale-release, or HTML-error reply is refused, and a damaged kept file is removed and fetched fresh instead of skipped as ready. Fact-checked standing: manifest 418/87/178/128 with no duplicates and every data file digest-pinned, plan next portion from check marks with UTC calendar math, search not-searched named, backup snapshot serialized, Listen interruption named. Cache v573. */
 /* Runtime recovery v572 (Joshua Dec 28 2026 11:24 PM): HTML error pages with a success status are never cached as shards or core files and a poisoned kept entry reads as a miss so it heals online; cache fallback reads only retained radar- data shards, never another app on this origin or a stale shell; offline counts, check, and download-skip see retained shards, so status matches what actually serves; share stubs never overwrite the shell entry and a failed navigation falls back to the kept shell. Fact-checked standing: multi-tab update fence and busy note, HTTP errors never cached, quota refusal named with recovery, deep-link invalid parts named, long-session listeners wired once. Trail not edited. Cache v572. */
@@ -4973,7 +4974,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 574;
+const RADAR_BUILD = 575;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -39155,18 +39156,122 @@ function runSearch() {
     els.searchResults.appendChild(div);
     return;
   }
-  /* Semantic integrity v574: a typed Hebrew or
-     Greek word cannot match the English BSB text;
-     name the road instead of a bare no-match. */
+  /* Token alignment v575: a typed Hebrew or Greek
+     word searches the original-word headwords
+     themselves — exact match after folding vowel
+     points, cantillation, and Greek accents, so
+     pointed and unpointed spellings find the same
+     lemma and distinct lemmas never merge. Each
+     result is named with its Strong's number and
+     STEPBible gloss, never dressed as BSB text.
+     Kid level keeps the plain road. */
   if (/[\u0590-\u05ff\u0370-\u03ff\u1f00-\u1fff]/.test(query)) {
-    els.searchStatus.textContent = diveMode === "kid"
-      ? "That word is in the Bible's first language. " +
+    if (diveMode === "kid") {
+      els.searchStatus.textContent =
+        "That word is in the Bible's first language. " +
         "Search an English word here, or tap a word " +
-        "in a verse to see where it comes from."
-      : "Search matches the English BSB text, so a " +
-        "Hebrew or Greek word finds nothing here. " +
-        "Tap any word in a verse for its root, or " +
+        "in a verse to see where it comes from.";
+      return;
+    }
+    const hebrew = /[\u0590-\u05ff]/.test(query);
+    const foldScript = text => String(text || "")
+      .normalize("NFD")
+      .replace(/[\u0591-\u05c7\u0300-\u036f]/g, "")
+      .replace(/\u03c2/g, "\u03c3")
+      .replace(/[^\u0590-\u05ff\u0370-\u03ff\u1f00-\u1fff]/g, "")
+      .toLowerCase();
+    const wanted = foldScript(query);
+    if (!wanted) {
+      els.searchStatus.textContent =
+        "That search held only marks, no letters. " +
+        "Type the Hebrew or Greek word itself, or " +
         "search its Strong's number (like H2617).";
+      return;
+    }
+    els.searchStatus.textContent = "Searching the " +
+      (hebrew ? "Hebrew" : "Greek") + " headwords\u2026";
+    const shards = LEMMA_SHARDS.filter(sh =>
+      sh.lang === (hebrew ? "H" : "G"));
+    Promise.all(shards.map(sh =>
+      window[sh.key] ? Promise.resolve()
+        : loadShard(sh.file))).then(() => {
+      if (token !== searchToken) return;
+      const hits = [];
+      for (const sh of shards) {
+        const data = window[sh.key] || {};
+        for (const num of Object.keys(data)) {
+          const entry = data[num];
+          if (entry && entry.o &&
+              foldScript(entry.o) === wanted) {
+            hits.push([num, entry]);
+          }
+        }
+      }
+      hits.sort((a, b) =>
+        Number(a[0].slice(1)) - Number(b[0].slice(1)));
+      if (!hits.length) {
+        els.searchStatus.textContent =
+          "No " + (hebrew ? "Hebrew" : "Greek") +
+          " headword matches \u201c" + query.trim() +
+          "\u201d exactly (vowel points and accents " +
+          "folded). Check the spelling, tap a word " +
+          "in a verse for its root, or search its " +
+          "Strong's number (like H2617). Nothing " +
+          "is guessed.";
+        return;
+      }
+      els.searchStatus.textContent = hits.length +
+        (hits.length === 1 ? " original word" :
+          " original words") + " named \u201c" +
+        query.trim() + "\u201d — " +
+        (hebrew ? "Hebrew" : "Greek") +
+        " headword, Strong's number, and " +
+        "STEPBible gloss named on each.";
+      for (const [num, entry] of hits.slice(0, 12)) {
+        const div = document.createElement("div");
+        div.className = "search-result search-strongs-top";
+        const dive = document.createElement("button");
+        dive.type = "button";
+        dive.className = "chip search-strongs-dive";
+        const gloss = entry.g && entry.g[0]
+          ? " \u00b7 STEPBible gloss: " + entry.g[0]
+          : "";
+        dive.textContent = entry.o + " \u00b7 " + num +
+          gloss + " \u2014 Word Dive \u2192";
+        dive.setAttribute("aria-label",
+          "Open the " + num + " word dive for " +
+          entry.o);
+        dive.addEventListener("click", () =>
+          openDiveByNumber(num, "Search"));
+        const every = document.createElement("button");
+        every.type = "button";
+        every.className = "chip search-strongs-every";
+        every.textContent = "See every verse of " + num;
+        every.setAttribute("aria-label",
+          "See every verse tagged " + num);
+        every.addEventListener("click", () =>
+          openLemma(num, { returnLabel: "Search",
+            returnAction: () => showView("search") }));
+        div.append(dive, every);
+        els.searchResults.appendChild(div);
+      }
+      if (hits.length > 12) {
+        const more = document.createElement("p");
+        more.className = "note";
+        more.textContent = "Showing the first 12 of " +
+          hits.length + " — search a Strong's " +
+          "number to go straight to one.";
+        els.searchResults.appendChild(more);
+      }
+    }).catch(() => {
+      if (token !== searchToken) return;
+      els.searchStatus.textContent =
+        "Could not load the " +
+        (hebrew ? "Hebrew" : "Greek") +
+        " headwords. Check the connection and try " +
+        "again — English and Strong's-number " +
+        "search still stand.";
+    });
     return;
   }
   els.searchStatus.textContent = "Loading the whole Bible for search…";
@@ -46113,7 +46218,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v574";
+const OFFLINE_CACHE = "radar-reference-completion-v575";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
@@ -46121,7 +46226,7 @@ const OFFLINE_CACHE = "radar-reference-completion-v574";
    supply. Shell files (index/styles/app) are excluded — app.js
    cannot pin its own hash. Manifest digest (sorted
    "path sha256" lines) published in README and Sources. */
-const OFFLINE_MANIFEST_DIGEST = "0c5493162a230dbfcbc0776931d9f80cdfa1b00365d513d3699c66db0d7df952";
+const OFFLINE_MANIFEST_DIGEST = "e92dbcb2cf617819d5fa4b987db4e56b30ec7b27f67e5dd1e7cccf84ff50ce69";
 const OFFLINE_DATA_DIGESTS = {
   "data/align-nt.js":"0a0c6e3a40f0c7008dae57287e42a52834809f061faab0d7ccc30cebd9001e89", "data/align-ot.js":"f91567b8383549890249fcdd3924e45331ec93870fcbf8135211f6b9d9fbe69a",
   "data/annotated/1-chronicles.js":"d4cc9dbf3697578ddc60a6ca31061e8023e6fabf2c83c389ccbd3f5d34a7da7b", "data/annotated/1-corinthians.js":"450279e080c991f2fefee974bd180fdfda8d14fb00c1e4fa191678e2125c09be",
@@ -46214,7 +46319,7 @@ const OFFLINE_DATA_DIGESTS = {
   "data/kid-stories.js":"12cc7622674e0d4699eb9fefef253a30f41cf95d24be6218b6cbf8c8110caf9c", "data/lemma-nt-1.js":"d37572d377c5f30d9209a87c95b197e0fbdfafe9953e8b1d8d9bf96a3b3acf51",
   "data/lemma-nt-2.js":"14aeefc5b55987c695a2dc1ba25efa51c0278bb2b8e730f093922ba9d64f1087", "data/lemma-ot-1.js":"69994d63ad4b255cf8bef4e1cfd1dbf69c569e95e1aa50d37cc639bf9c23c870",
   "data/lemma-ot-2.js":"952d9c094f90f04a46eeb5abb34e8af2248d3199b9d75a83a829103feba7fa9e", "data/lemma-ot-3.js":"bb4f8220841ba824403229941701f48e4c013113e38481df94f90e75e6290311",
-  "data/lexicon-nt.js":"23cdd5b54cc8f56801dc615f37382d180c79d937d13cbda141ba786667c67e17", "data/lexicon-ot.js":"fba727a616802f6934e9031dc2dce56811016bc79e5cf8cd71a9742b940498f6",
+  "data/lexicon-nt.js":"149f789fd4164b38d36a5b287b80c7c99db6799160777c29508cb10c2ebcad20", "data/lexicon-ot.js":"fba727a616802f6934e9031dc2dce56811016bc79e5cf8cd71a9742b940498f6",
   "data/lexicon.js":"ef875f41bc640a47e1acfebfb5ca41b5c04a9dfd1c897fbe689fa81ee51d6d8d", "data/literal/1-chronicles.js":"9aeada623935218721ad0dea898ea6c090869b7205de36096bfd5e64de22e916",
   "data/literal/1-corinthians.js":"ce9b396f8ebeaee8a19fdb93768f458ec84820f241a7345bedfe001b8f2ab97f", "data/literal/1-john.js":"d156d1cb66a6978a46874d0d52f049e41233ef324d23ced4b5a537f35ff785c6",
   "data/literal/1-kings.js":"317f5cc327a66c894ff90f81f5ba9b7962aa569f1b28974d3bca80bfccdd1451", "data/literal/1-peter.js":"88789a0b7a8762a23f7d2f5c2ad69f089022260c208ae53e8a68172c2f3aa349",
