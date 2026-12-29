@@ -1,3 +1,4 @@
+/* Lowest priority v595 (Joshua Dec 29 2026 1:57 AM, queued Gemini v593; lowest first — ease/first-time): cold ebook search chip is now one tap — Load & search loads that book shard on the reader's tap, searches its text, and opens the hit page (or the kept place, named, when the words stand nowhere in it); ebook page gains Note this page into Journal, prefilled with book and page, locked journal never prefilled. Fact-checked standing: scrubber already core Settings v594, Prose core + first-run legend, footprint/secrets/quota/dated/speech named, PBKDF2 async WebCrypto, About/APK Joshua gates no APK. Cache v595. */
 /* Lowest first v594 (Joshua Dec 29 2026 1:57 AM: tackle the lowest first — ease 7.4, first-time 7.5): Study Begin door stands open so Quiet Read, Trails, and Plans need no extra tap; chapter scrubber row moves from Advanced to core Settings beside Prose reading; iPhone install names the separate home-screen journal before the steps, not after; install popup points first-timers to Core (about 11 MB) instead of Download All (about 114 MB). Subtraction and shorter roads only, no new chrome, default Read screen untouched. Fact-checked standing: Prose reading already core Settings and on the first-run legend; first-run banners already never stack; three secrets named at point of use; word-panel alignment/dated limits honestly labeled, not fixable by chrome. Cache v594. */
 /* Gemini round 4 v593 (Joshua Dec 29 2026 1:51 AM): ebook search chip names when the book text is not loaded here (title/author hit no longer reads as full-text searched); Guide names the chapter scrubber road (Settings, Advanced) and the ebook-search limit. Fact-checked standing: About/APK lag/sideload Joshua gates, no APK without order; passphrase-change form and status already prompt a fresh encrypted backup, older backups keep old password; unsealed footprint, quota/recovery/meter, dated scholarship, device voices/short pronunciation list, hidden display:none all named. Cache v593. */
 /* Gemini round 3 v592 (Joshua Dec 29 2026 1:43 AM): journal passphrase can change in place while unlocked — entries reseal under the new passphrase in one write, never a plaintext remove-then-set window, other tabs relock, drafts reseal, older encrypted backups keep their old password and the form says so; chapter scrubber toggle now persists (it read a saved value it never wrote); ebook search finds title and author (Spurgeon, Bunyan, Pilgrim) and, where the book shard already stands loaded, its text — opening the hit page, never downloading to search or claiming unloaded text was searched. Fact-checked standing: About/APK lag/sideload are Joshua's gates (no APK without his order, version.json names 1.0.16/v543 plainly, install steps + Obtainium/F-Droid-prepared named); unsealed footprint and dated scholarship (Dead Sea Scrolls note) named at point of use; localStorage quota refusal + recovery + storage meter stand; Listen voices device-named, short pronunciation list named in Guide; hidden panels display:none. Cache v592. */
@@ -4992,7 +4993,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 594;
+const RADAR_BUILD = 595;
 try {
   document.querySelectorAll(".aa-version")
     .forEach(el => {
@@ -14708,6 +14709,25 @@ function renderEbooks(page, bookId) {
       "underline and Scripture references stand as " +
       "chips — those tap. Nothing else taps; just read.";
     out.appendChild(tapNote);
+    /* Lowest priority v595: note this page without
+       hunting Journal; locked journal never prefilled. */
+    const noteBtn = document.createElement("button");
+    noteBtn.type = "button";
+    noteBtn.className = "btn ebook-note-page";
+    noteBtn.textContent = "\u270e Note this page";
+    noteBtn.addEventListener("click", () => {
+      const label = def.title + " \u2014 page " +
+        (ebookPage + 1) + ": ";
+      showView("journal");
+      if (!journalLockedNow() && els.journalText &&
+          !els.journalText.value.startsWith(label)) {
+        els.journalText.value = label + els.journalText.value;
+        els.journalText.dispatchEvent(
+          new Event("input", { bubbles: true }));
+        els.journalText.focus();
+      }
+    });
+    out.appendChild(noteBtn);
     const nav = () => {
       const row = document.createElement("div");
       row.className = "ebook-nav";
@@ -37150,9 +37170,42 @@ function localMatchStrip(query) {
         if (at >= 0)
           hitPage = Math.floor(at / b.pageSections);
       }
-      if (named) chips.push(["\u25a5 Ebook: " + b.title +
-        (loaded ? "" : " \u2014 text not loaded here"),
-        "editorial", () => openEbooks(ebookPageOf(b), b.id)]);
+      if (named && loaded) chips.push(["\u25a5 Ebook: " + b.title,
+        "editorial", () => openEbooks(
+          hitPage >= 0 ? hitPage : ebookPageOf(b), b.id)]);
+      else if (named) chips.push(["\u25a5 Ebook: " + b.title +
+        " \u2014 Load & search text",
+        "editorial", () => {
+          /* Lowest priority v595: one tap loads the
+             shard (reader's tap, never automatic),
+             searches it, opens the hit page. */
+          if (els.searchStatus) els.searchStatus.textContent =
+            "Loading " + b.title + " to search its text\u2026";
+          loadShard(b.file).then(() => {
+            const book = window[b.global];
+            let page = ebookPageOf(b), found = false;
+            if (book && Array.isArray(book.sections)) {
+              const at = book.sections.findIndex(sec =>
+                ((sec.heading || "") + " " +
+                  (sec.paras || []).join(" "))
+                  .toLowerCase().includes(q));
+              if (at >= 0) {
+                page = Math.floor(at / b.pageSections);
+                found = true;
+              }
+            }
+            openEbooks(page, b.id);
+            if (!found && els.searchStatus)
+              els.searchStatus.textContent =
+                "\u201c" + query.trim() + "\u201d stands " +
+                "nowhere in " + b.title + " \u2014 opened " +
+                "at your kept place.";
+          }).catch(() => {
+            if (els.searchStatus) els.searchStatus.textContent =
+              "Could not load " + b.title + " \u2014 check " +
+              "the connection and tap again.";
+          });
+        }]);
       else if (hitPage >= 0) chips.push([
         "\u25a5 Ebook text loaded here: " + b.title,
         "editorial", () => openEbooks(hitPage, b.id)]);
@@ -47633,7 +47686,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v594";
+const OFFLINE_CACHE = "radar-reference-completion-v595";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
