@@ -1,3 +1,4 @@
+/* v589 Exact intersections (build announcement 589). */
 /* v588 All of Grace (build announcement 588). */
 /* v586 Destination identity (build announcement 586). */
 /* v585 Trust paths (build announcement 585). */
@@ -919,7 +920,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v588";
+const CACHE = "radar-reference-completion-v589";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
@@ -986,7 +987,8 @@ self.addEventListener("activate", e => {
       } catch (err) { complete = false; }
       if (complete) await caches.delete(key);
     }
-  }).then(() => self.clients.claim())
+  }).catch(() => {}).finally(() =>
+    self.clients.claim()
     .then(() => self.clients.matchAll(
       { type: "window", includeUncontrolled: true }))
     .then(clients => clients.forEach(client => {
@@ -998,9 +1000,9 @@ self.addEventListener("activate", e => {
          claim() already fired. */
       try {
         client.postMessage({ type: "radar-build-active",
-          build: 588 });
+          build: 589 });
       } catch (e) { /* tab already gone */ }
-    })).catch(() => {}));
+    })).catch(() => {})));
 });
 /* Runtime recovery v572: an HTML error page
    served with a success status (captive portal,
@@ -1063,6 +1065,20 @@ self.addEventListener("fetch", e => {
   /* v523: version.json is tap-only and never cached,
      so an update check always reads the live file. */
   if (url.pathname.endsWith("/version.json")) return;
+  /* Exact intersections v589: a repair retry
+     (?r=) or explicit reload fetch goes to the
+     network first — the kept damaged copy is
+     fallback only, never the answer. */
+  if (url.searchParams.has("r") ||
+      e.request.cache === "reload") {
+    e.respondWith(fetch(e.request).then(res => {
+      if (cacheable(url, res))
+        e.waitUntil(putCurrent(e.request, res.clone()));
+      return res;
+    }).catch(() => matchCurrent(e.request,
+      { ignoreSearch: true })));
+    return;
+  }
   if (e.request.mode === "navigate") {
     /* Verse popup return v250: serve the cached shell
        instantly and refresh only the navigation behind it.
@@ -1071,26 +1087,13 @@ self.addEventListener("fetch", e => {
        Trail switch was the return hang. New builds arrive
        by cache-version bump + install precache (reload). */
     e.respondWith(
-      matchCurrent(e.request, { ignoreSearch: true }).then(hit => {
-        const refresh = fetch(e.request.url, { cache: "no-cache" })
-          .then(res => {
-            /* Only the app shell refreshes the shell
-               entry; a share stub or deep-link URL
-               never overwrites it. */
-            if (cacheable(url, res) &&
-                (url.pathname.endsWith("/") ||
-                 url.pathname.endsWith("/index.html"))) {
-              e.waitUntil(putCurrent("index.html",
-                res.clone()));
-            }
-            return res;
-          });
-        if (hit) { e.waitUntil(refresh.catch(() => {})); return hit; }
-        return refresh.then(res => res.ok ? res
-          : matchCurrent("index.html")
-              .then(shell => shell || res))
-          .catch(() => matchCurrent("index.html"));
-      })
+      matchCurrent(e.request, { ignoreSearch: true })
+        .then(hit => hit || fetch(e.request.url,
+          { cache: "no-cache" }).then(res => res.ok
+            ? res
+            : matchCurrent("index.html")
+                .then(shell => shell || res))
+          .catch(() => matchCurrent("index.html")))
     );
     return;
   }
@@ -1101,23 +1104,13 @@ self.addEventListener("fetch", e => {
      Serve cache instantly (no Trail-switch storm),
      revalidate behind it, next load is fresh. */
   if (isNetworkFirst(url)) {
-    e.respondWith(
-      matchCurrent(e.request).then(hit => {
-        const refresh = fetch(e.request.url,
-          { cache: "no-cache" }).then(res => {
-            if (cacheable(url, res)) {
-              e.waitUntil(putCurrent(e.request,
-                res.clone()));
-            }
-            return res;
-          });
-        if (hit) {
-          e.waitUntil(refresh.catch(() => {}));
-          return hit;
-        }
-        return refresh;
-      })
-    );
+    /* Exact intersections v589: shell/core serve
+       only from the versioned precache — no
+       piecemeal refresh into the current cache,
+       so builds swap atomically at activation. */
+    e.respondWith(matchCurrent(e.request)
+      .then(hit => hit || fetch(e.request.url,
+        { cache: "no-cache" })));
     return;
   }
   e.respondWith(

@@ -8145,3 +8145,14 @@ html[data-easy="on"] .tier-mark-btn, html[data-easy="on"] .ebook-keyword{min-hei
   mark{background:Highlight;color:HighlightText}
   .locked-seed{border:1px dashed ButtonText}
 }
+
+/* Exact intersections v589 */
+.parallel-head{font-weight:700;margin:0 0 8px}
+@media print{.parallel-heads{display:grid}}
+@media print{.verse-pill:has(.compare-tiers){display:block !important}.verse-pill:has(.compare-tiers)>button,.compare-tiers button{display:none !important}.compare-tiers{display:block !important}}
+
+/* Exact intersections v589: update note stands
+   above the panel; storage banner wraps/scrolls
+   at 400% zoom instead of clipping. */
+#updateNote{z-index:130;flex-wrap:wrap;max-height:80dvh;overflow:auto}
+.storage-failure{flex-wrap:wrap;max-height:80dvh;overflow:auto}

@@ -1,3 +1,4 @@
+/* Exact intersections v589 (Joshua Dec 29 2026 1:12 AM): backup roads finalize their damage check after final mutations (plain/encrypted/share/auto-save/dual round-trip again; dual and auto-save refuse a locked encrypted journal; import rechecks relock; journal ids normalized); Majority Romans doxology diffs true and stands labeled at 14:24-26 too; Annotated markup stripped at the tier boundary and nested chips parse whole; parallel columns headed, Compare prints labeled, browser print footer recomputes; capsule tier/word/range ride URL and Back/Forward, first-by-order params, Trail/mode naming true, word dive awaits its lexicon and opens the named entry; Aramaic stems, Greek indeclinables, Gesenius H3000/H6000 routing, NT coverage 81.1%, Foundations contractions; plan calendar identity/counts true; arrows rest behind popups, focus returns, update note reachable; shell/core swap atomically from precache, repair retries go network-first, activation claim in finally, update rechecks on return/reconnect. Cache v589. */
 /* All of Grace v588 (Joshua Dec 29 2026 1:04 AM): Spurgeon's All of Grace joins the Ebooks shelf beside Pilgrim — Common Weal Press modern-English edition, dedicated to the public domain under CC0 1.0, Scripture quoted from the BSB (front matter names where it keeps closer to the author's own Bible); front matter + 20 chapters exact source text, chapter per page, place kept per book, only key words and Scripture references tap, labeled teaching beside Scripture, never Scripture itself. Shelf picker keeps both books one tap apart; Kid rests the shelf. Download All 419 files, 411 pinned digests. Cache v588. */
 /* Failure recovery v587 (Joshua Dec 29 2026 1:01 AM): an import while the journal is encrypted and locked is refused plainly — Merge treated the ciphertext as an empty journal and dropped every encrypted entry under a keep-both label — and an unlocked import names that the journal stands plain after restore until encryption is turned back on; a shard kept under its retry URL (?r=) now serves offline (data matches ignore the query, as the kept counts always did); hyphenated and numeric searches verify exact text (daughter-in-law finds its verses, 153 finds John 21:11) instead of a standalone first word or nothing; Print chapter prints the whole chapter in Pages mode, hides standing fixed bars, and its footer names the reading tier on paper, never BSB over another text; the portion bar repaints after same-tab undo, switch, and restart instead of re-marking an undone portion; a locked-away journal draft stands back in the box on unlock before typing can overwrite it; iPhone home-screen storage is named separate from Safari's, with the backup road between them; library Check and downloads never run over each other, and a damaged kept file is replaced only after its fresh copy lands. Fact-checked standing: canon Prev/Next, chapter-end, swipe, Pages, and Listen all rest at Genesis 1 and Revelation 22 with destinations named; plan portions partition 1,189 chapters; share/copy exact BSB. Cache v587. */
 /* Destination identity v586 (Joshua Dec 29 2026 12:55 AM): a typed reference lands where the reader meant — spaced numbered abbreviations (1 Sam, 1 Cor, 2 Tim, 1 Pet, 1 Jn) parse like their closed forms, single-chapter books take the verse form readers actually write (Jude 5 is Jude 1:5, never a chapter that does not stand with the nearest place offered instead), a pasted reference keeps its destination through wrapping punctuation ((John 3:16), John 3:16,), and Song of Songs / Mt / Ex stand beside the other names. A collection's identity ignores letter case — Hope and hope are one collection with refs unioned, never two that look alike or one silently hiding the other's verses — and Merge validates collection refs against the real verse count. Fact-checked standing: share/copy exact BSB with citation and blank named, install/update identity with update-over-top, search status and drawer aria-expanded announced, attribution at point of use, storage quota refusal named with export road. Cache v586. */
@@ -1954,7 +1955,7 @@
    compound/name entries (bacuth shahar rishathaim
    Zeror Recah shalal baz hareseth), no NT entries;
    traced 4,520 OT / 2,631 NT; coverage Genesis
-   84.2%, OT 79.8%, NT 81.0% (exact recount
+   84.2%, OT 79.8%, NT 81.1% (exact recount
    13,073/15,520, 194,508/243,710, 58,608/72,352).
    Version/cache bump left to the batch integrator. */
 /* Reference completion batch 11 v262 (Dec 25, 2026):
@@ -4986,7 +4987,22 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 588;
+const RADAR_BUILD = 589;
+try {
+  document.querySelectorAll(".aa-version")
+    .forEach(el => {
+      const shell = /Web v(\d+)/.exec(el.textContent);
+      el.textContent = "Radar for Truth — Web v" +
+        RADAR_BUILD + (shell &&
+          Number(shell[1]) !== RADAR_BUILD
+          ? " (shell v" + shell[1] +
+            " — reload to finish updating)" : "");
+    });
+  const srcStatus = document.getElementById(
+    "settingsSourcesStatus");
+  if (srcStatus) srcStatus.textContent =
+    "Web v" + RADAR_BUILD + " · licenses";
+} catch (e) {}
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -8145,6 +8161,9 @@ window.addEventListener("storage", e => {
       if (typeof renderPortionBar === "function") {
         try { renderPortionBar(); } catch (err) {}
       }
+      if (typeof paintStudyNext === "function") {
+        try { paintStudyNext(); } catch (err) {}
+      }
     }
     return;
   }
@@ -11143,6 +11162,7 @@ const READING_TIERS = {
 let readingTier = Object.prototype.hasOwnProperty.call(
   READING_TIERS, store.get("readingTier", "standard"))
   ? store.get("readingTier", "standard") : "standard";
+const savedReadingTier = readingTier;
 function readingTierAllowed(tier) {
   /* Guided teacher v440: BSB + Literal only;
      Majority/Annotated reading waits in Expand. */
@@ -12532,9 +12552,10 @@ if (els.questionSwitch) {
 /* Easy print v97: large-print chapter on paper. The
    print stylesheet strips every control; the footer
    names the text and its public-domain standing. */
-if (els.printChapterBtn) {
-  els.printChapterBtn.addEventListener("click", () => {
-    if (els.printFooter) {
+function paintPrintFooter() {
+    if (els.printFooter &&
+        !document.body.classList
+          .contains("printing-sheet")) {
       /* Failure recovery v587: the footer names the
          text actually on paper — a reading tier
          never prints under a BSB footer. */
@@ -12549,6 +12570,15 @@ if (els.printChapterBtn) {
             ", exact as published — not the BSB. ") +
         "Printed from Radar for Truth.";
     }
+}
+/* Exact intersections v589: browser print
+   (Ctrl+P) recomputes the footer too — never a
+   stale BSB footer under a tier chapter. */
+window.addEventListener("beforeprint",
+  paintPrintFooter);
+if (els.printChapterBtn) {
+  els.printChapterBtn.addEventListener("click", () => {
+    paintPrintFooter();
     window.print();
   });
 }
@@ -12874,7 +12904,7 @@ document.addEventListener("keydown", e => {
      rove the same way with Up/Down/Left/Right. */
   const wordEl = t && t.closest ? t.closest(".word") : null;
   const numEl = t && t.closest ? t.closest(".verse-num") : null;
-  if ((wordEl || numEl) &&
+  if ((wordEl || numEl) && !seedPopupState &&
       els.panel.classList.contains("hidden") &&
       els.pickerPanel.classList.contains("hidden")) {
     const inVerses = els.verses.contains(wordEl || numEl);
@@ -12915,6 +12945,9 @@ document.addEventListener("keydown", e => {
     }
   }
   if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+  /* Exact intersections v589: arrows never act
+     behind an open popup/Settings surface. */
+  if (seedPopupState) return;
   if (!els.pickerPanel.classList.contains("hidden")) return;
   const delta = e.key === "ArrowRight" ? 1 : -1;
   /* Quiet reliability v86: with the deep-dive sheet
@@ -16583,13 +16616,23 @@ function closeSeedPopup(refocus, fromBack) {
     overlay.classList.add("hidden");
   }
   if (st.onClose) st.onClose();
-  if (refocus !== false && st.head &&
-      document.contains(st.head)) {
-    try { st.head.focus({ preventScroll: true }); }
-    catch (e) { st.head.focus(); }
+  if (refocus !== false) {
+    const target = (st.head &&
+        document.contains(st.head)) ? st.head
+      : (seedPopupState
+          ? document.querySelector(
+              "#seedPopup .seed-popup-close")
+          : (els.panel &&
+              !els.panel.classList.contains("hidden"))
+            ? $("panelClose") : els.placePillBtn);
+    if (target && target.focus) {
+      try { target.focus({ preventScroll: true }); }
+      catch (e) { target.focus(); }
+    }
   }
 }
 function closeAllSeedPopups(refocus, keepHistory) {
+  const hadPopup = !!seedPopupState;
   while (seedPopupState) {
     closeSeedPopup(false, keepHistory ? "keep" : undefined);
   }
@@ -16598,6 +16641,7 @@ function closeAllSeedPopups(refocus, keepHistory) {
      focus lands on a surviving control (panel
      Close inside the dive, the place pill outside
      it), never dropped on the page body. */
+  if (!hadPopup || refocus === false) return;
   const target = (refocus && refocus.focus &&
       document.contains(refocus)) ? refocus
     : (els.panel && !els.panel.classList.contains("hidden"))
@@ -16616,9 +16660,13 @@ document.addEventListener("keydown", e => {
   if (e.key !== "Tab" || seedPopupState) return;
   const panel = document.getElementById("panel");
   if (!panel || panel.classList.contains("hidden")) return;
+  const updateNote = document.getElementById("updateNote");
   const focusable = [...panel.querySelectorAll(
     'button, [href], input, select, textarea, ' +
-    '[tabindex]:not([tabindex="-1"])')]
+    '[tabindex]:not([tabindex="-1"])'),
+    ...(updateNote &&
+        !updateNote.classList.contains("hidden")
+      ? updateNote.querySelectorAll("button") : [])]
     .filter(el => !el.disabled &&
       !el.classList.contains("hidden") &&
       el.getClientRects().length > 0);
@@ -17474,6 +17522,15 @@ function closePicker(restorePlace, fromBack) {
   if (typeof listenResumeAfter === "function") {
     listenResumeAfter("picker");
   }
+  if (wasOpen && restorePlace === false) {
+    /* Exact intersections v589: a chosen chapter
+       lands focus on the place pill, not body. */
+    setTimeout(() => {
+      if (els.panel.classList.contains("hidden") &&
+          els.placePillBtn.focus)
+        els.placePillBtn.focus({ preventScroll: true });
+    }, 0);
+  }
 }
 function openPicker(keepScroll) {
   if (trailFocus) return;
@@ -18039,12 +18096,14 @@ function goTo(b, ch, verse, opts) {
     els.verses.innerHTML = "";
     const p = document.createElement("p");
     p.className = "note";
+    p.setAttribute("role", "alert");
     p.textContent = "Could not load " + meta.name + ". Check the connection and tap Try again — books already opened stay available offline.";
     const retry = document.createElement("button");
     retry.type = "button"; retry.className = "btn primary";
     retry.textContent = "Try again — load " + meta.name + " " + chapter;
     retry.addEventListener("click", () => goTo(bookIdx, chapter, anchorVerse, opts));
     els.verses.append(p, retry);
+    retry.focus({ preventScroll: true });
   });
   if (diveMode !== "kid") ensureAlign(meta.testament).then(() => {
     if (token !== renderToken) return;
@@ -18070,8 +18129,21 @@ function goTo(b, ch, verse, opts) {
    highlight — no smooth glide, no pulse. */
 function rerenderPreservingScroll() {
   const y = window.scrollY;
+  const active = document.activeElement;
+  const focusKey = active && els.verses.contains(active)
+    ? [active.className, active.dataset.verse || "",
+       active.dataset.occ || "",
+       active.textContent || ""].join("|") : "";
   renderChapter();
   if (window.scrollY !== y) window.scrollTo(0, y);
+  if (focusKey && document.activeElement === document.body) {
+    const match = [...els.verses.querySelectorAll(
+      "button")].find(el =>
+      [el.className, el.dataset.verse || "",
+       el.dataset.occ || "",
+       el.textContent || ""].join("|") === focusKey);
+    if (match) match.focus({ preventScroll: true });
+  }
 }
 function scrollToVerse(v, flash) {
   let el = $("verse-" + v);
@@ -18416,8 +18488,28 @@ function renderTierChapter(tier, meta, bsbTexts) {
   if (tier === "annotated") {
     els.verses.appendChild(babSymbolKeyEl());
   }
-  const count = Math.max(bsbTexts.length,
+  let count = Math.max(bsbTexts.length,
     tierTexts.length);
+  /* Exact intersections v589: Majority Romans 14
+     carries the doxology at 14:24-26 in its own
+     numbering — show it there, labeled, not only
+     under the BSB's 16:25-27. */
+  const majorityRomans14 = tier === "majority" &&
+    meta.name === "Romans" && chapter === 14;
+  if (majorityRomans14) count = Math.max(count, 26);
+  if (parallelSplit && tier !== "annotated" &&
+      window.innerWidth > 900) {
+    const heads = document.createElement("div");
+    heads.className = "parallel-row parallel-heads";
+    const lh = document.createElement("p");
+    lh.className = "parallel-head";
+    lh.textContent = "BSB — anchor, exact";
+    const rh = document.createElement("p");
+    rh.className = "parallel-head";
+    rh.textContent = label + " — not the BSB";
+    heads.append(lh, rh);
+    els.verses.appendChild(heads);
+  }
   for (let v = 1; v <= count; v++) {
     const p = document.createElement("p");
     p.className = "verse tier-reading-verse";
@@ -18435,6 +18527,15 @@ function renderTierChapter(tier, meta, bsbTexts) {
         ? d.placed["14:" + (v - 1)] : "";
       placedNote = " (Majority places this at " +
         "Romans 14:" + (v - 1) + ")";
+    }
+    if (!text && majorityRomans14 && v >= 24 &&
+        v <= 26) {
+      const d = window.RADAR_MAJORITY.Romans;
+      text = d && d.placed
+        ? d.placed["14:" + v] : "";
+      placedNote = " (Majority places this here; " +
+        "the BSB numbers it Romans 16:" +
+        (v + 1) + ")";
     }
     if (!text) {
       const bn = document.createElement("span");
@@ -18488,6 +18589,7 @@ function renderTierChapter(tier, meta, bsbTexts) {
       row.className = "parallel-row";
       const left = document.createElement("p");
       left.className = "verse parallel-bsb";
+      left.dataset.verse = v;
       const ln = document.createElement("span");
       ln.className = "verse-num";
       ln.textContent = v;
@@ -18502,6 +18604,12 @@ function renderTierChapter(tier, meta, bsbTexts) {
         p.innerHTML = "";
         p.appendChild(makeVerseNum(v));
         p.appendChild(diffHost);
+        if (placedNote) {
+          const pn = document.createElement("span");
+          pn.className = "blank-verse-note";
+          pn.textContent = placedNote;
+          p.appendChild(pn);
+        }
       }
       row.append(left, p);
       els.verses.appendChild(row);
@@ -21768,6 +21876,21 @@ function ensureTier(tier, bookIdx) {
     shardRetry.delete(src);
   });
 }
+/* Exact intersections v589: the Annotated
+   bundle carries raw HTML in 117 verses (Psalm
+   superscription verse markers, one footnote
+   span). Markup is never tier text — strip it
+   at the boundary so render, copy, and print
+   carry words, not tags. */
+function cleanTierText(tier, text) {
+  if (tier !== "annotated" ||
+      typeof text !== "string") return text;
+  return text
+    .replace(/<span class=\|reftext\|><a href=\|#\|><b>\d+<\/b><\/a>/g, "")
+    .replace(/<span class=\|fnv\|>/g, "")
+    .replace(/<\/span>/g, "")
+    .replace(/ {2,}/g, " ");
+}
 function tierTextAt(tier, b, c, v) {
   const storeObj = tier === "literal"
     ? window.RADAR_LITERAL : tier === "majority"
@@ -21775,7 +21898,8 @@ function tierTextAt(tier, b, c, v) {
   const d = storeObj[BOOKMETA[b].name];
   if (!d || !d.chapters[c - 1]) return null;
   const t = d.chapters[c - 1][v - 1];
-  return typeof t === "string" ? t : null;
+  return typeof t === "string"
+    ? cleanTierText(tier, t) : null;
 }
 /* Reading tier v437: whole-chapter texts for the
    chosen tier, or null while its shard loads. */
@@ -21787,7 +21911,8 @@ function tierChapterTexts(tier, b, c) {
   if (!d || !Array.isArray(d.chapters[c - 1])) {
     return null;
   }
-  return d.chapters[c - 1];
+  return d.chapters[c - 1].map(t =>
+    cleanTierText(tier, t));
 }
 /* Annotated marks keep their own brackets as
    chips — shape and words, never color alone:
@@ -21836,31 +21961,50 @@ const TIER_TOKEN_TYPES = {
   "<": ["crossref", 4]
 };
 function tierParseTokens(text) {
-  const re = /(\([^)]*\)|\{[^}]*\}|\[[^\]]*\]|\\[^/]*\/|\<[^>]*>|you\u207a)/g;
+  /* Exact intersections v589: nesting-aware —
+     a chip ends at its matching close, not the
+     first one, so (from whom the Philistines
+     (immigrants) came) stands whole. */
+  const closeFor = { "(": ")", "{": "}",
+    "[": "]", "<": ">", "\\": "/" };
   const tokens = [];
-  let last = 0, m;
-  while ((m = re.exec(text)) !== null) {
-    if (m.index > last) {
-      tokens.push({ type: "text",
-        text: text.slice(last, m.index) });
-    }
-    const mark = m[0];
-    if (mark.startsWith("you\u207a")) {
-      tokens.push({ type: "plural-you", text: mark,
+  let i = 0, plainStart = 0;
+  const pushPlain = end => {
+    if (end > plainStart) tokens.push({
+      type: "text",
+      text: text.slice(plainStart, end) });
+  };
+  while (i < text.length) {
+    if (text.startsWith("you\u207a", i)) {
+      pushPlain(i);
+      tokens.push({ type: "plural-you",
+        text: "you\u207a",
         label: BAB_SYMBOL_KEY[5][1],
         plain: BAB_SYMBOL_KEY[5][2] });
-    } else {
-      const [type, keyIdx] =
-        TIER_TOKEN_TYPES[mark.charAt(0)];
-      tokens.push({ type, text: mark,
-        label: BAB_SYMBOL_KEY[keyIdx][1],
-        plain: BAB_SYMBOL_KEY[keyIdx][2] });
+      i += 4; plainStart = i; continue;
     }
-    last = m.index + mark.length;
+    const open = text[i];
+    if (!closeFor[open]) { i++; continue; }
+    const close = closeFor[open];
+    let depth = 0, j = i, found = -1;
+    while (j < text.length) {
+      if (text[j] === open && open !== "\\") depth++;
+      else if (text[j] === close) {
+        depth--;
+        if (depth === 0) { found = j; break; }
+      }
+      j++;
+    }
+    if (found < 0) { i++; continue; }
+    pushPlain(i);
+    const mark = text.slice(i, found + 1);
+    const [type, keyIdx] = TIER_TOKEN_TYPES[open];
+    tokens.push({ type, text: mark,
+      label: BAB_SYMBOL_KEY[keyIdx][1],
+      plain: BAB_SYMBOL_KEY[keyIdx][2] });
+    i = found + 1; plainStart = i;
   }
-  if (last < text.length) {
-    tokens.push({ type: "text", text: text.slice(last) });
-  }
+  pushPlain(text.length);
   return tokens;
 }
 function babMarkMeaning(mark) {
@@ -22311,7 +22455,15 @@ function openCompareTiers(pill, b, c, v, ref, btn) {
           if (!section.isConnected) return;
           loadingN.remove();
           const bsbText = verseTextAt(b, c, v) || "";
-          const msbText = tierTextAt("majority", b, c, v);
+          let msbText = tierTextAt("majority", b, c, v);
+          const msbPlaced = !msbText &&
+            BOOKMETA[b].name === "Romans" &&
+            c === 16 && v >= 25 && v <= 27;
+          if (msbPlaced) {
+            const d = window.RADAR_MAJORITY.Romans;
+            msbText = d && d.placed
+              ? d.placed["14:" + (v - 1)] : null;
+          }
           const babText = tierTextAt("annotated", b, c, v);
           const points = [];
           points.push("The BSB follows the modern " +
@@ -22324,7 +22476,8 @@ function openCompareTiers(pill, b, c, v, ref, btn) {
               "carry it — and stands in the Majority " +
               "text above, marked whole.");
           } else if (bsbText && msbText !== null) {
-            const pre = tierDiffAt("majority", b, c, v);
+            const pre = msbPlaced ? null
+              : tierDiffAt("majority", b, c, v);
             const d = pre
               ? { diffCount: pre.indices.size,
                   missingCount: pre.missingCount }
@@ -22455,7 +22608,8 @@ function openCompareTiers(pill, b, c, v, ref, btn) {
             ". Nothing guessed — try again.", host);
           return;
         }
-        diffVersePara(text, host, "majority");
+        diffVersePara(text, host,
+          placedRef ? null : "majority");
         if (text) copyBtn("Copy Majority verse",
           '"' + text + '" — ' + (placedRef || ref) +
           " (MSB — Majority Standard Bible, not BSB)", host);
@@ -23400,6 +23554,8 @@ const QUIET_CURATED = [
 ];
 function quietPassage() {
   try {
+    if (typeof refreshPlanState === "function")
+      refreshPlanState();
     const rec = planState && planState.plans
       ? planState.plans[planState.active] : null;
     if (rec && Array.isArray(rec.done)) {
@@ -24440,6 +24596,8 @@ function paintSavedReturn() {
    cards and the old lines untouched. */
 function startedPlan() {
   try {
+    if (typeof refreshPlanState === "function")
+      refreshPlanState();
     let best = null;
     PLAN_DEFS.forEach(def => {
       const rec = planState.plans[def.days];
@@ -27684,6 +27842,19 @@ function restoreExactPlace(ref, mark) {
     window.scrollTo(0, panelReturnScroll);
   }
   if (sheetView === "read") paintReturnHighlight(ref, mark);
+  /* Exact intersections v589: Back/CLEAR/Close
+     focus returns to the marked word or place
+     pill — never dropped on body. */
+  setTimeout(() => {
+    if (document.activeElement &&
+        document.activeElement !== document.body)
+      return;
+    const marked = els.verses.querySelector(
+      ".word.sheet-mark, .verse.sheet-mark .word");
+    const target = marked || els.placePillBtn;
+    if (target && target.focus)
+      target.focus({ preventScroll: true });
+  }, 0);
 }
 function showPanel() {
   /* Returning from a full-view lemma list: the sheet reopens
@@ -31713,8 +31884,14 @@ function decodeHebrewSegment(seg, aramaic) {
   return "grammar code " + seg;
 }
 function decodeHebrewMorph(code) {
+  /* Exact intersections v589: TAHOT's language
+     prefix covers the whole code — later segments
+     are bare, so Aramaic stem names (Peal, Pael,
+     Haphel) must ride every segment, not only
+     the first. */
+  const aramaic = String(code || "").startsWith("A");
   return String(code || "").split("/")
-    .map(seg => decodeHebrewSegment(seg, false))
+    .map(seg => decodeHebrewSegment(seg, aramaic))
     .filter(Boolean).join(" + ");
 }
 const MORPH_CASE = { N: "nominative", G: "genitive",
@@ -31743,6 +31920,7 @@ function decodeGreekMorph(code) {
     PG: "person gentilic", C: "comparative or contracted form",
     S: "superlative", NUI: "indeclinable numeral",
     HEB: "Hebrew word", ARAM: "Aramaic word",
+    LI: "indeclinable letter",
     N: "negative", I: "interrogative" };
   const parts = whole.split("-");
   const pos = parts[0];
@@ -31793,6 +31971,10 @@ function decodeGreekMorph(code) {
     I: "interrogative pronoun", K: "correlative pronoun",
     Q: "correlative or interrogative pronoun",
     C: "reciprocal pronoun" };
+  if (kinds[pos] && parts[1] === "NUI") {
+    return finish(kinds[pos] +
+      ", indeclinable numeral");
+  }
   if (kinds[pos] && parts[1]) {
     return finish(kinds[pos] + ", " +
       morphCaseNumberGender(parts[1]));
@@ -32043,16 +32225,16 @@ function appendMorphRibbon(parent, opts) {
   const intro = document.createElement("p");
   intro.className = "note morph-intro";
   intro.textContent = meta.testament === "OT"
-    ? "Reverse interlinear: the Hebrew words of " +
-      refText(ref) + " in their own order. Hebrew " +
+    ? "Reverse interlinear: the Hebrew/Aramaic words of " +
+      refText(ref) + " in their own order. Hebrew/Aramaic " +
       "reads right to left — the first word stands " +
       "at the right; use the ◀ arrow, drag, " +
       "wheel, or arrow keys for the rest. Each " +
-      "card: Hebrew, how it sounds, STEPBible's " +
+      "card: Hebrew/Aramaic, how it sounds, STEPBible's " +
       "English gloss, Strong's number and grammar " +
       "code. Tap a card to see its parsing here. [Brackets] " +
       "mark words supplied in English; <angle " +
-      "brackets> mark Hebrew best left untranslated. " +
+      "brackets> mark Hebrew/Aramaic best left untranslated. " +
       "Word structure (morphology) is how each " +
       "original word is built — its form helps " +
       "tell who acts and how words relate. Grammar " +
@@ -32117,7 +32299,7 @@ function appendMorphRibbon(parent, opts) {
       ribbon.setAttribute("role", "group");
       ribbon.setAttribute("aria-label",
         "Words of " + refText(ref) + " in " +
-        (meta.testament === "OT" ? "Hebrew" : "Greek") +
+        (meta.testament === "OT" ? "Hebrew/Aramaic" : "Greek") +
         " order — tap a card to see its parsing");
       if (meta.testament === "OT") ribbon.dir = "rtl";
       const detail = document.createElement("div");
@@ -34718,7 +34900,7 @@ function renderRootPointer(slot, num, pointer) {
   const target = pointer[0];
   const isGesenius = pointer[1] === "G";
   const tn = Number(target.slice(1));
-  const suffix = tn <= 3000 ? "h1" : tn <= 6000 ? "h2" : "h3";
+  const suffix = tn < 3000 ? "h1" : tn < 6000 ? "h2" : "h3";
   const file = isGesenius
     ? "data/gesenius-" + suffix + ".js"
     : "data/fuerst-h.js";
@@ -34957,7 +35139,7 @@ function appendHeavyLexicon(drawer, label, forms, strongs, origin, middleHost) {
     const hebrew = num[0] === "H";
     const n = Number(num.slice(1));
     const suffix = hebrew
-      ? (n <= 3000 ? "h1" : n <= 6000 ? "h2" : "h3")
+      ? (n < 3000 ? "h1" : n < 6000 ? "h2" : "h3")
       : (n <= 3000 ? "g1" : "g2");
     const file = "data/" + (hebrew ? "gesenius-" : "thayer-") +
       suffix + ".js";
@@ -38441,9 +38623,12 @@ function renderEntry(e) {
       : "Traced layer: English form aligned to this ") +
       (e.lang === "greek" ? "Greek" : "Hebrew") + " root with STEPBible " +
       (e.scope === "NT" ? "TAGNT" : "TAHOT") + " data (CC BY 4.0)" +
-      (typeof e.share === "number"
-        ? " — this root stands behind “" + e.label + "” in about " + e.share + "% of its aligned " +
-          (e.scope === "NT" ? "New" : "Old") + " Testament occurrences"
+      (typeof e.share === "number" && !e.alignNone
+        ? " — this root stands behind “" + e.label +
+          "” in about " + e.share +
+          "% of its aligned " +
+          (e.scope === "NT" ? "New" : "Old") +
+          " Testament occurrences"
         : "") +
       ". Meaning: Strong's " + (e.lang === "greek" ? "Greek Dictionary (1890)" : "Hebrew Dictionary (1894)") +
       ", public domain.";
@@ -38569,7 +38754,7 @@ function appendUntracedDictionary(parent, word) {
    assign a Strong's number to nearly every untraced content
    word in its verse. Occurrence alignment, phrase shown
    whole, labeled — never blended with the form-traced
-   layer (79.8% OT / 81.0% NT stands unchanged); aligned
+   layer (79.8% OT / 81.1% NT stands unchanged); aligned
    coverage 99.8% OT / 100% NT by the same counting rule.
    Dashed underline = aligned in this verse; solid =
    form-traced; dots = neither. Kid rests it. */
@@ -38657,7 +38842,7 @@ function appendAlignment(parent, word) {
       "published which original word each English phrase " +
       "renders, verse by verse. Radar shows that alignment " +
       "labeled, phrase whole. Form-traced coverage " +
-      "(79.8% OT / 81.0% NT) is a separate, stricter claim " +
+      "(79.8% OT / 81.1% NT) is a separate, stricter claim " +
       "and stands unchanged; with alignment, 99.8% of OT " +
       "and 100% of NT content words carry a labeled root " +
       "road in their verse. Five verses whose table wording " +
@@ -40998,8 +41183,23 @@ async function writeAutoSaveFile() {
         "was written silently.");
       return false;
     }
-    const env = backupEnvelope();
+    if (journalEncryptionOn() && !journalCryptoCache) {
+      paintAutoSave("Auto-save skipped — the journal " +
+        "is encrypted and locked, so the file would " +
+        "miss it. Unlock the journal, then save again.");
+      return false;
+    }
+    const snap = await recoverySnapshotForExport(
+      () => backupEnvelope());
+    if (!snap.checked || !snap.snapshot) {
+      paintAutoSave("Auto-save skipped — recovery " +
+        "could not be checked, so no unchecked " +
+        "backup was written. Use Export above.");
+      return false;
+    }
+    const env = snap.snapshot;
     env.data.unbackedChanges = 0;
+    finalizeBackupEnvelope(env);
     const text = JSON.stringify(env, null, 2);
     if (backupExportTextProblem(text)) {
       paintAutoSave("Auto-save skipped \u2014 backup " +
@@ -42614,7 +42814,10 @@ function todayStr() {
 function dateStrToUTC(s) {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || "");
   if (!m) return null;
-  const utc = Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+  const base = new Date(Date.UTC(2000,
+    Number(m[2]) - 1, Number(m[3])));
+  base.setUTCFullYear(Number(m[1]));
+  const utc = base.getTime();
   /* Learning playback v583: Date.UTC rolls an
      impossible date (Feb 31) into March — an
      imported start date must be a real day or
@@ -42848,7 +43051,10 @@ function renderPlans() {
   els.planPicker.innerHTML = "";
   PLAN_DEFS.forEach(def => {
     const r = planState.plans[def.days];
-    const doneCount = r && Array.isArray(r.done) ? r.done.length : 0;
+    const doneCount = r && Array.isArray(r.done)
+      ? new Set(r.done.filter(n =>
+          Number.isInteger(n) && n >= 1 &&
+          n <= def.days)).size : 0;
     const inUse = def.days === activeDef.days;
     const b = document.createElement("button");
     b.type = "button";
@@ -42907,8 +43113,13 @@ function renderPlans() {
       (p.count === 1 ? " chapter" : " chapters");
     if (calDay < 1) {
       els.planNextNote.textContent = "This plan starts " +
-        prettyDate(rec.start) + ". The first portion is here whenever " +
-        "you are ready — starting early loses nothing either.";
+        prettyDate(rec.start) + ". " +
+        (nextDay === 1
+          ? "The first portion is here whenever " +
+            "you are ready — starting early loses nothing either."
+          : "Your next portion, Day " + nextDay +
+            ", is here whenever you are ready — " +
+            "starting early loses nothing either.");
     } else if (calDay > nextDay) {
       els.planNextNote.textContent = "The calendar is on Day " + calDay +
         ", and nothing is owed. Missed days lose nothing — this next " +
@@ -42942,6 +43153,20 @@ function renderPlans() {
      reader is mid-edit on. */
   if (document.activeElement !== els.planStartInput) {
     els.planStartInput.value = rec.start;
+  }
+  /* Exact intersections v589: a storage repaint
+     must not relabel an open restart confirm to
+     a different plan than Yes will clear. */
+  if (typeof planRestartDays !== "undefined" &&
+      planRestartDays !== null &&
+      planRestartDays !== activeDef.days &&
+      !els.planRestartConfirm.classList
+        .contains("hidden")) {
+    els.planRestartConfirm.classList.add("hidden");
+    planRestartDays = null;
+    els.planStatus.textContent = "The active plan " +
+      "changed in another tab, so that restart " +
+      "confirm was closed — nothing was cleared.";
   }
   els.planRestartText.innerHTML = "";
   const restartStrong = document.createElement("strong");
@@ -43077,6 +43302,11 @@ els.planJumpNext.addEventListener("click", () => {
   const row = $("plan-day-" + nextDay);
   if (row) row.scrollIntoView({ block: "center", behavior: "auto" });
 });
+let planStartEditDays = null;
+els.planStartInput.addEventListener("focus", () => {
+  refreshPlanState();
+  planStartEditDays = planState.active;
+});
 els.planStartBtn.addEventListener("click", () => {
   const value = els.planStartInput.value;
   if (dateStrToUTC(value) === null) {
@@ -43084,7 +43314,10 @@ els.planStartBtn.addEventListener("click", () => {
     return;
   }
   refreshPlanState();
-  const rec = planRecord(planState.active);
+  const rec = planRecord(
+    PLAN_DEFS.some(d => d.days === planStartEditDays)
+      ? planStartEditDays : planState.active);
+  planStartEditDays = null;
   rec.start = value;
   savePlans();
   renderPlans();
@@ -43827,23 +44060,21 @@ function wsDoneCount(ws, rec) {
 }
 function normalizeAnswer(s) {
   /* Consistency v564: accents fold too — a typed
-     accented letter is the same answer, not a miss. */
-  return String(s || "").normalize("NFD")
+     accented letter is the same answer, not a miss.
+     Exact intersections v589: 's is has before a
+     past participle or breath (that's breath,
+     Father's given) and is only where context
+     forces it; noun+'ll expands (Father'll);
+     modifier apostrophe and token-edge quotes
+     fold; hyphen-joined and spaced forms meet.
+     'd still never expands — would/had is a real
+     ambiguity a checker must not guess. */
+  let out = String(s || "").normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase().replace(/[’‘]/g, "'")
-    /* Learning playback v583: a contraction is
-       the same answer spelled short (don't for
-       do not, I'm for I am) — expand the common
-       ones on both sides; word order and every
-       required word still must stand. */
-    /* Semantic race v584: cannot and can not are
-       the same answer; can't joins them. 've and
-       'll expand (one meaning each); 'd never
-       expands (would/had is a real ambiguity a
-       checker must not guess), and he's/it's
-       keep the is reading the following words
-       already force ("it's possible"). */
-    .replace(/\bcan not\b/g, "cannot")
+    .toLowerCase().replace(/[’‘ʼ]/g, "'")
+    .replace(/\bcan[\s-]+not\b/g, "cannot")
+    .replace(/\b([a-z]+)'s\s+(breath|given|passed|seized|been|done|come|gone|seen|known|shown|taken|made|said|written|spoken|chosen|brought|taught|caught|bought|sought|thought|found|left|kept|held|sent|built|heard|told|grown|fallen|risen|begun|become|forgiven|forgotten|hidden|broken|driven|eaten|drunk|sung|won|lost|met|paid|stood|laid|led|fed|dealt|meant|spent|learnt|learned|burnt|burned|dwelt|knelt|leapt|leaped|dreamt|dreamed|spelt|spelled|spilt|spilled|spoilt|spoiled)\b/g,
+      "$1 has $2")
     .replace(/\b(don't|doesn't|didn't|isn't|aren't|wasn't|weren't|won't|can't|i'm|it's|that's|there's|you're|we're|they're|let's|he's|she's|i've|you've|we've|they've|i'll|you'll|he'll|she'll|we'll|they'll|it'll)\b/g,
       w => ({
         "don't": "do not", "doesn't": "does not",
@@ -43863,8 +44094,14 @@ function normalizeAnswer(s) {
         "we'll": "we will", "they'll": "they will",
         "it'll": "it will"
       })[w])
-    .replace(/[^a-z0-9' ]+/g, " ").split(/\s+/)
-    .filter(w => w && w !== "the" && w !== "a" && w !== "an").join(" ");
+    .replace(/\b([a-z]+)'ll\b/g, "$1 will")
+    .replace(/\b([a-z]+)'ve\b/g, "$1 have")
+    .replace(/-/g, " ");
+  return out.replace(/[^a-z0-9' ]+/g, " ")
+    .split(/\s+/)
+    .map(w => w.replace(/^'+|'+$/g, ""))
+    .filter(w => w && w !== "the" && w !== "a" &&
+      w !== "an").join(" ");
 }
 function blankCorrect(typed, blank) {
   const t = normalizeAnswer(typed);
@@ -44491,13 +44728,28 @@ function backupEnvelope() {
     data
   };
 }
+/* Exact intersections v589: export roads rest
+   counters and stamp backupSafety after the
+   envelope is made — recompute the damage check
+   over the final data, or every plain file
+   refuses itself and every encrypted file is
+   born "damaged" inside the seal. */
+function finalizeBackupEnvelope(env) {
+  if (env && env.data) env.dataCheck =
+    backupDataCheck(env.data);
+  return env;
+}
 function backupCounts(data) {
   const n = v => Array.isArray(v) ? v.length : 0;
   let planDays = 0, planCount = 0;
   if (data.plans && data.plans.plans) {
-    Object.values(data.plans.plans).forEach(rec => {
-      if (rec && Array.isArray(rec.done) && rec.done.length) {
-        planCount++; planDays += rec.done.length;
+    Object.entries(data.plans.plans)
+      .forEach(([key, rec]) => {
+      if (rec && Array.isArray(rec.done)) {
+        const days = Number(key) || 730;
+        const done = new Set(rec.done.filter(n =>
+          Number.isInteger(n) && n >= 1 && n <= days));
+        if (done.size) { planCount++; planDays += done.size; }
       }
     });
   }
@@ -44619,7 +44871,8 @@ function canShareFiles() {
 function mdSafeText(s) {
   return String(s == null ? "" : s)
     .replace(/[\u202A-\u202E\u2066-\u2069]/g, "")
-    .replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    .replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/([\[\]()!])/g, "\\$1");
 }
 function mdSafeHeading(s) {
   return mdSafeText(s).replace(/[\r\n]+/g, " ");
@@ -44764,7 +45017,9 @@ function validateBackupData(data) {
             rec.done.some(n => !intIn(n, 1, doneMax)))) {
           return bad("reading plans");
         }
-        if ("start" in rec && typeof rec.start !== "string") {
+        if ("start" in rec &&
+            (typeof rec.start !== "string" ||
+             dateStrToUTC(rec.start) === null)) {
           return bad("reading plans");
         }
       }
@@ -45222,6 +45477,32 @@ function validateBackupData(data) {
    is written until
    the reader chooses; the merged whole is
    validated before any write. */
+/* Exact intersections v589: journal ids must
+   stay unique or deleting one entry deletes its
+   id-twins (and every id-less entry). First
+   occurrence keeps its id; missing/later
+   duplicates get a deterministic fresh id. */
+function normalizeJournalIds(entries) {
+  const seen = new Set();
+  return (Array.isArray(entries) ? entries : [])
+    .map((entry, i) => {
+      if (!entry || typeof entry !== "object")
+        return entry;
+      const id = entry.id;
+      if ((typeof id === "number" ||
+           typeof id === "string") &&
+          String(id) !== "" && !seen.has(String(id))) {
+        seen.add(String(id));
+        return entry;
+      }
+      let fresh = "imported-" + (i + 1) + "-" +
+        backupDataCheck(entry).slice(0, 12);
+      let n = 2;
+      while (seen.has(fresh)) fresh += "-" + (n++);
+      seen.add(fresh);
+      return Object.assign({}, entry, { id: fresh });
+    });
+}
 function mergeBackupData(local, incoming) {
   const plain = v => !!v && typeof v === "object" &&
     !Array.isArray(v);
@@ -45334,9 +45615,10 @@ function mergeBackupData(local, incoming) {
           trailContent(x).localeCompare(trailContent(y)));
       byIdentity.set(key, mergedEntry);
     });
-    out.journal = Array.from(byIdentity.values())
+    out.journal = normalizeJournalIds(
+      Array.from(byIdentity.values())
       .sort((x, y) => (Number(x && x.id) || 0) -
-        (Number(y && y.id) || 0));
+        (Number(y && y.id) || 0)));
   }
   if (Array.isArray(local.checkins) ||
       Array.isArray(incoming.checkins)) {
@@ -45413,8 +45695,14 @@ function mergeBackupData(local, incoming) {
         ? incoming.plans.plans[k] : null;
       if (!plain(a)) { inner[k] = b; return; }
       if (!plain(b)) { inner[k] = a; return; }
+      const days = [90, 180, 365, 730]
+        .includes(Number(k)) ? Number(k) : 730;
       inner[k] = Object.assign({}, b, a, {
-        done: union(a.done, b.done)
+        start: dateStrToUTC(a.start) !== null
+          ? a.start : b.start,
+        done: [...new Set(union(a.done, b.done)
+          .filter(n => Number.isInteger(n) &&
+            n >= 1 && n <= days))]
           .sort((x, y) => x - y)
       });
     });
@@ -45452,13 +45740,63 @@ function mergeBackupData(local, incoming) {
         ? incoming.foundations[k] : null;
       if (!plain(a)) { found[k] = b; return; }
       if (!plain(b)) { found[k] = a; return; }
-      found[k] = Object.assign({}, b, a, {
-        q: Object.assign({}, plain(b.q) ? b.q : {},
-          plain(a.q) ? a.q : {}),
-        reflect: Object.assign({},
-          plain(b.reflect) ? b.reflect : {},
-          plain(a.reflect) ? a.reflect : {})
+      /* Exact intersections v589: same-worksheet
+         answers keep both sides — typed answers
+         union, reflections join — never a silent
+         drop where local answers stand. */
+      const q = {};
+      const qKeys = new Set([].concat(
+        Object.keys(plain(a.q) ? a.q : {}),
+        Object.keys(plain(b.q) ? b.q : {})));
+      qKeys.forEach(qk => {
+        const qa = plain(a.q) ? a.q[qk] : null;
+        const qb = plain(b.q) ? b.q[qk] : null;
+        if (!plain(qa)) { q[qk] = qb; return; }
+        if (!plain(qb)) { q[qk] = qa; return; }
+        const t = [];
+        const seenT = new Set();
+        [].concat(qa.t || [], qb.t || []).forEach((v,i) => {
+          const key = i % 1000 + ":" + String(v||"");
+          /* position-aware union below */
+          t[i] = t[i] && String(t[i]).trim() &&
+            String(v||"").trim() && t[i] !== v
+            ? t[i] : (String(v||"").trim() ? v : t[i]);
+        });
+        /* differing answers at one blank keep both,
+           joined plainly so neither is lost */
+        const blanks = Math.max(
+          (qa.t||[]).length, (qb.t||[]).length);
+        for (let i=0;i<blanks;i++) {
+          const x=String((qa.t||[])[i]||"").trim();
+          const y=String((qb.t||[])[i]||"").trim();
+          t[i]= x && y && x!==y ? x+" / "+y : (x||y);
+        }
+        q[qk] = Object.assign({}, qb, qa, {
+          t, done: !!(qa.done || qb.done),
+          opened: !!(qa.opened || qb.opened),
+          r: !!(qa.r || qb.r),
+          c: union(qa.c, qb.c),
+          w: qa.w && qb.w && qa.w!==qb.w
+            ? qa.w+"\n\n"+qb.w : (qa.w||qb.w||"")
+        });
       });
+      const reflect = {};
+      const rKeys = new Set([].concat(
+        Object.keys(plain(a.reflect) ? a.reflect : {}),
+        Object.keys(plain(b.reflect) ? b.reflect : {})));
+      rKeys.forEach(rk => {
+        const ra = plain(a.reflect) ? a.reflect[rk] : null;
+        const rb = plain(b.reflect) ? b.reflect[rk] : null;
+        if (!plain(ra)) { reflect[rk]=rb; return; }
+        if (!plain(rb)) { reflect[rk]=ra; return; }
+        const x=String(ra.text||ra.saved||"").trim();
+        const y=String(rb.text||rb.saved||"").trim();
+        reflect[rk]=Object.assign({},rb,ra,{
+          text: x&&y&&x!==y?x+"\n\n"+y:(x||y),
+          saved: !!(ra.saved||rb.saved)
+        });
+      });
+      found[k] = Object.assign({}, b, a, { q, reflect });
     });
     out.foundations = found;
   }
@@ -45993,6 +46331,7 @@ function setupBackup() {
       dismissedAt: null, entriesAtDismiss: 0,
       itemsAtDismiss: 0
     };
+    finalizeBackupEnvelope(env);
     const exportText = JSON.stringify(env, null, 2);
     if (backupExportTextProblem(exportText)) {
       say("Export not made \u2014 the backup file did " +
@@ -46059,6 +46398,7 @@ function setupBackup() {
           dismissedAt: null, entriesAtDismiss: 0,
           itemsAtDismiss: 0
         };
+        finalizeBackupEnvelope(env);
         const sealed =
           await encryptBackupEnvelope(env, password, backupHint());
         const name = "radar-for-truth-backup-encrypted-" +
@@ -46201,6 +46541,7 @@ function setupBackup() {
             meaningfulJournalCount(journalEntriesRaw()),
           dismissedAt: null, entriesAtDismiss: 0
         };
+        finalizeBackupEnvelope(env);
         const sealed =
           await encryptBackupEnvelope(env, password, backupHint());
         const name = "radar-for-truth-backup-encrypted-" +
@@ -46271,6 +46612,7 @@ function setupBackup() {
           meaningfulJournalCount(journalEntriesRaw()),
         dismissedAt: null, entriesAtDismiss: 0
       };
+      finalizeBackupEnvelope(env);
       const shareText = JSON.stringify(env, null, 2);
       if (backupExportTextProblem(shareText)) {
         say("Share not made \u2014 the backup did " +
@@ -46516,7 +46858,25 @@ function setupBackup() {
       "nothing is copied half-done…");
     serializeBackupImport(context => {
     if (pendingImport !== token) return;
-    const data = makeData();
+    /* Exact intersections v589: the confirm can
+       stand while the journal relocks (leaving
+       Journal, another tab's Lock). Recheck inside
+       the lock — Merge must never treat ciphertext
+       as an empty journal under a keep-both label. */
+    if (journalEncryptionOn() && !journalCryptoCache) {
+      pendingImport = null;
+      confirmBox.classList.add("hidden");
+      say("Import not started — the journal is " +
+        "encrypted and locked now, so Radar cannot " +
+        "combine or replace it safely. Unlock the " +
+        "journal first, then choose the backup " +
+        "again. Nothing here was touched.");
+      return;
+    }
+    let data = makeData();
+    if (data && Array.isArray(data.journal))
+      data = Object.assign({}, data, {
+        journal: normalizeJournalIds(data.journal) });
     if (!data) return;
     /* Dead ends fixed v54: snapshot first; if a write fails
        midway, put everything back exactly as it was rather
@@ -46735,7 +47095,9 @@ function setupBackup() {
     const valid = env && env.kind ===
         "radar-for-truth-backup" && env.version === 1 &&
       env.data && typeof env.data === "object" &&
-      !Array.isArray(env.data);
+      !Array.isArray(env.data) &&
+      Object.keys(env.data).every(k =>
+        /^[A-Za-z0-9_-]+$/.test(k));
     if (!valid) {
       say("Test result: that is not a Radar for Truth " +
         "backup file. Nothing here was touched.");
@@ -47024,7 +47386,10 @@ function setupBackup() {
             env.passwordHint
             ? " Password hint (plain in the file, " +
               "visible to anyone with it): \u201c" +
-              env.passwordHint + "\u201d"
+              env.passwordHint.slice(0, 120) +
+              (env.passwordHint.length > 120
+                ? "… (hint shortened here)" : "") +
+              "\u201d"
             : "");
         say(backupTestMode
           ? "This backup is encrypted. Enter its backup " +
@@ -47066,7 +47431,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v588";
+const OFFLINE_CACHE = "radar-reference-completion-v589";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
@@ -47557,6 +47922,18 @@ function paintOfflineStatus() {
 }
 window.addEventListener("online", paintOfflineStatus);
 window.addEventListener("offline", paintOfflineStatus);
+function announceGlobal(text) {
+  let el = document.getElementById("globalStatus");
+  if (!el) {
+    el = document.createElement("p");
+    el.id = "globalStatus";
+    el.className = "sr-only";
+    el.setAttribute("role", "status");
+    document.body.appendChild(el);
+  }
+  el.textContent = "";
+  setTimeout(() => { el.textContent = text; }, 30);
+}
 function setupDownloadAll() {
   const btn = $("downloadAllBtn");
   const status = $("downloadAllStatus");
@@ -47601,7 +47978,12 @@ function setupDownloadAll() {
     });
   }
   paintOfflineStatus();
-  function say(text) { status.setAttribute("aria-live", "polite"); status.textContent = text; }
+  function say(text) {
+    status.setAttribute("aria-live", "polite");
+    status.textContent = text;
+    if (!status.getClientRects().length)
+      announceGlobal(text);
+  }
   /* Learning playback v583: progress updates the
      screen every file but announces only at
      milestones — role=status read all 418 counts
@@ -48179,9 +48561,20 @@ let deepLinkHintDismissed = false;
    note); dismissing it retires it for good on
    this device. */
 let deepLinkSharedNote = false;
+/* Exact intersections v589: a capsule's tier,
+   word, and verse range ride the visit URL and
+   Back/Forward — sync must not strip them. */
+let sessionTier = "";
+let sessionWord = "";
+let sessionVerseEnd = 0;
+let sessionCapsulePlace = "";
 function deepLinkBase() {
   if (location.protocol.indexOf("http") === 0) {
-    return location.origin + location.pathname;
+    let path = location.pathname;
+    if (path.endsWith("/index.html"))
+      path = path.slice(0, -"index.html".length);
+    if (!path.endsWith("/")) path += "/";
+    return location.origin + path;
   }
   return "https://joshuaslovegrove.github.io/" +
     "Radar-for-Truth/";
@@ -48234,16 +48627,22 @@ function deepLinkUrl(b, c, v, strongs, capsule) {
   const q = new URLSearchParams();
   q.set("book", BOOKMETA[b].name);
   q.set("chapter", String(c));
-  q.set("verse", String(v || 1));
+  q.set("verse", sessionVerseEnd > (v || 1) &&
+      sessionCapsulePlace ===
+        b + "." + c + "." + (v || 1)
+    ? (v || 1) + "-" + sessionVerseEnd
+    : String(v || 1));
   if (strongs) q.set("strongs", strongs);
   if (capsule) {
     if (capsule.word) q.set("word", capsule.word);
     q.set("level", { kid: "kid", light: "guided",
       expand: "expand",
       heavy: "reference" }[diveMode] || "guided");
-    const tier = effectiveReadingTier();
-    if (tier && tier !== "standard")
-      q.set("tier", tier);
+    q.set("tier", effectiveReadingTier());
+  } else {
+    if (sessionTier) q.set("tier", sessionTier);
+    if (sessionWord && strongs)
+      q.set("word", sessionWord);
   }
   if (sessionDiveMode) {
     q.set("mode", { kid: "kid", light: "guided",
@@ -48315,7 +48714,8 @@ let suppressPopstate = 0;
 function currentPlaceKey() {
   return bookIdx + "." + chapter + "." +
     anchorVerse + "." + currentDiveStrongs() +
-    "." + sessionDiveMode;
+    "." + sessionDiveMode + "." + sessionTier +
+    "." + sessionWord + "." + sessionVerseEnd;
 }
 function syncDeepLink(push) {
   updateDocumentTitle();
@@ -48378,7 +48778,6 @@ function parseDeepLink(search) {
      the exact lowercase name wins when both
      stand, so shared links never change. */
   const param = k => {
-    if (q.has(k)) return q.get(k);
     for (const [key, value] of q.entries())
       if (key.toLowerCase() === k) return value;
     return null;
@@ -48389,7 +48788,8 @@ function parseDeepLink(search) {
      disagreeing, is named — the first value kept,
      never a silent winner. Identical repeats stand. */
   for (const k of ["book", "chapter", "verse",
-      "strongs", "mode", "level", "tier", "word"]) {
+      "strongs", "mode", "level", "tier", "word",
+      "from", "milestone", "popup"]) {
     const vals = [...q.entries()]
       .filter(([key]) => key.toLowerCase() === k)
       .map(([, value]) => value.trim());
@@ -48400,9 +48800,16 @@ function parseDeepLink(search) {
         "the first was kept");
     }
   }
+  const modeNorm = raw => ({
+    kid: "kid", guided: "light", light: "light",
+    expand: "expand", reference: "heavy",
+    heavy: "heavy" })[String(raw || "")
+      .trim().toLowerCase()] || "";
   if (has("mode") && has("level") &&
-      (param("mode") || "").trim().toLowerCase() !==
-      (param("level") || "").trim().toLowerCase()) {
+      modeNorm(param("mode")) &&
+      modeNorm(param("level")) &&
+      modeNorm(param("mode")) !==
+        modeNorm(param("level"))) {
     out.invalid = true;
     out.problems.push("the link named both a mode " +
       "and a different level — the mode was kept");
@@ -48413,7 +48820,9 @@ function parseDeepLink(search) {
   const sRaw = normalizeDigits(param("strongs") || "").trim();
   if (has("book") || has("chapter") || has("verse") ||
       has("strongs") || has("mode") || has("word") ||
-      has("level") || has("tier")) out.any = true;
+      has("level") || has("tier") ||
+      has("from") || has("milestone") ||
+      has("popup")) out.any = true;
   if (has("word")) {
     const wRaw = (param("word") || "").trim();
     if (/^[A-Za-z][A-Za-z' -]{0,40}$/.test(wRaw))
@@ -48435,26 +48844,48 @@ function parseDeepLink(search) {
       out.problems.push("the tier could not be read");
     }
   }
+  if (has("from") &&
+      (param("from") || "").trim().toLowerCase() !==
+        "trail") {
+    out.invalid = true;
+    out.problems.push("the return road could not be read");
+  }
   if ((param("from") || "").trim().toLowerCase() ===
       "trail") {
     out.fromTrail = true;
     const ms = normalizeDigits(
       param("milestone") || "").trim();
-    if (/^\d+$/.test(ms))
+    if (has("milestone") && !/^\d+$/.test(ms)) {
+      out.invalid = true;
+      out.problems.push("the milestone could not be read");
+    } else if (/^\d+$/.test(ms)) {
+      if (Number(ms) > 9999) {
+        out.invalid = true;
+        out.problems.push("the milestone was past " +
+          "the Trail's end — the nearest was kept");
+      }
       out.milestone = Math.min(9999, Number(ms));
+    }
+    if (has("popup") &&
+        (param("popup") || "").trim().toLowerCase() !==
+          "verse") {
+      out.invalid = true;
+      out.problems.push("the popup could not be read");
+    }
     if ((param("popup") || "").trim().toLowerCase() ===
         "verse") out.popup = "verse";
   }
   if (has("mode") || has("level")) {
-    const mRaw = (param("mode") || param("level") ||
-      "").trim().toLowerCase();
-    const modes = { kid: "kid", guided: "light",
-      light: "light", expand: "expand",
-      reference: "heavy", heavy: "heavy" };
-    if (modes[mRaw]) out.mode = modes[mRaw];
-    else {
+    out.mode = modeNorm(param("mode")) ||
+      modeNorm(param("level"));
+    if (!out.mode) {
       out.invalid = true;
       out.problems.push("the mode could not be read");
+    } else if (has("mode") && !modeNorm(param("mode")) &&
+        modeNorm(param("level"))) {
+      out.invalid = true;
+      out.problems.push("the mode could not be read " +
+        "— the level was kept");
     }
   }
   const whole = raw => /^-?\d+$/.test(raw)
@@ -48536,7 +48967,10 @@ function parseDeepLink(search) {
         Math.max(1, out.chapter));
     }
     if (!out.chapter) out.chapter = 1;
-    const verses = verseCount(out.bookIdx, out.chapter);
+    const verses = verseCount(out.bookIdx, out.chapter) +
+      (out.tier === "majority" &&
+       meta.name === "Romans" && out.chapter === 14
+        ? 3 : 0);
     if (vParsed && (out.verse < 1 || out.verse > verses)) {
       out.invalid = true;
       out.problems.push(meta.name + " " + out.chapter +
@@ -48567,13 +49001,31 @@ function parseDeepLink(search) {
   }
   return out;
 }
-function entryForStrongs(num) {
+function entryForStrongs(num, word) {
   const cands = Object.values(byId).filter(x =>
     parseStrongsNumbers(x.strongs).includes(num));
+  if (word) {
+    const named = cands.find(x =>
+      String(x.label || "").toLowerCase() ===
+        String(word).toLowerCase());
+    if (named) return named;
+    const byWord = typeof entryFor === "function"
+      ? entryFor(word, bookIdx) : null;
+    if (byWord &&
+        parseStrongsNumbers(byWord.strongs)
+          .includes(num)) return byWord;
+  }
   return cands.length ? cands[0] : null;
 }
-function openDeepLinkDive(strongs) {
-  const e = entryForStrongs(strongs);
+async function openDeepLinkDive(strongs, word) {
+  /* Exact intersections v589: await the lexicon
+     shard — a fixed timer on a slow first load
+     named a traced word not-found forever. */
+  try {
+    await ensureLexicon(
+      strongs.charAt(0) === "G" ? "NT" : "OT");
+  } catch (e) {}
+  const e = entryForStrongs(strongs, word);
   if (!e) {
     deepLinkNote = "That word link (" + strongs +
       ") could not be found — showing the verse.";
@@ -48779,7 +49231,7 @@ function deepLinkHintText(link) {
        know: a level for this visit. The
        classroom standing open is a benefit,
        not a warning, and needs no chip. */
-    if (!link.mode)
+    if (!link.mode && !link.tier)
       return "";
     const ref = BOOKMETA[link.bookIdx].name + " " +
       (link.chapter || 1) + ":" + (link.verse || 1) +
@@ -48790,6 +49242,11 @@ function deepLinkHintText(link) {
         ? " " + MODE_LABELS[link.mode] +
           " level for this visit \u2014 your saved " +
           "level is unchanged."
+        : "") +
+      (link.tier
+        ? " Reading " + READING_TIERS[link.tier][1] +
+          " for this visit \u2014 your saved reading " +
+          "tier is unchanged."
         : "") +
       (deepLinkSessionOpen
         ? " Everything stands open for this visit."
@@ -48831,11 +49288,32 @@ function applyDeepLinkBoot() {
     diveMode = link.mode;
   }
   if (link.tier) {
-    /* Capsule tier: this visit only, the
-       saved reading tier is untouched. */
-    readingTier = link.tier;
+    const tierRests = (link.mode === "kid" &&
+        link.tier !== "standard") ||
+      (link.mode === "light" &&
+        !["standard", "literal"].includes(link.tier));
+    if (tierRests) {
+      link.invalid = true;
+      link.problems.push("the " +
+        READING_TIERS[link.tier][1] +
+        " reading tier rests at the " +
+        MODE_LABELS[link.mode] + " level");
+      link.tier = "";
+    } else {
+      /* Capsule tier: this visit only, the
+         saved reading tier is untouched. */
+      readingTier = link.tier;
+      sessionTier = link.tier;
+    }
   }
-  if (link.word) bootCapsuleWord = link.word;
+  if (link.word) {
+    bootCapsuleWord = link.word;
+    sessionWord = link.word;
+  }
+  sessionVerseEnd = link.verseEnd || 0;
+  if (link.bookIdx >= 0)
+    sessionCapsulePlace = link.bookIdx + "." +
+      (link.chapter || 1) + "." + (link.verse || 1);
   if (link.fromTrail)
     trailReturn = { milestone: link.milestone,
       popup: link.popup || "" };
@@ -48846,7 +49324,7 @@ function applyDeepLinkBoot() {
     deepLinkSessionOpen = true;
   }
   if (link.invalid && link.bookIdx < 0 &&
-      !link.strongs && !link.mode) {
+      !link.strongs && !link.mode && !link.fromTrail) {
     deepLinkNote = "That link could not be read" +
       (link.problems.length
         ? " (" + link.problems.join("; ") + ")"
@@ -48854,7 +49332,8 @@ function applyDeepLinkBoot() {
       " — showing your saved place.";
     return "";
   }
-  if (link.bookIdx >= 0 || link.strongs || link.mode) {
+  if (link.bookIdx >= 0 || link.strongs ||
+      link.mode || link.fromTrail || link.tier) {
     deepLinkLanding = true;
     deepLinkNote = deepLinkHintText(link);
   }
@@ -49008,6 +49487,15 @@ window.addEventListener("popstate", event => {
         setDiveMode(link.mode);
       } else applyDiveMode();
     }
+    sessionTier = link.tier || "";
+    readingTier = link.tier || savedReadingTier;
+    sessionWord = link.word || "";
+    sessionVerseEnd = link.verseEnd || 0;
+    sessionCapsulePlace = link.bookIdx >= 0
+      ? link.bookIdx + "." + (link.chapter || 1) +
+        "." + (link.verse || 1) : "";
+    if (typeof paintReadingTierBtn === "function")
+      paintReadingTierBtn();
     trailReturn = link.fromTrail
       ? { milestone: link.milestone,
           popup: link.popup || "" } : null;
@@ -49056,8 +49544,15 @@ window.addEventListener("popstate", event => {
         window.scrollTo({ top: y, behavior: "auto" }));
     }
     if (link.strongs) {
-      setTimeout(() => openDeepLinkDive(link.strongs),
-        350);
+      openDeepLinkDive(link.strongs, link.word);
+    } else if (link.word) {
+      ensureLexicon(BOOKMETA[bookIdx].testament)
+        .catch(() => null).then(() => {
+          const e = entryFor(link.word, bookIdx);
+          if (e) openStudy({ type: "entry", id: e.id },
+            [bookIdx, chapter, anchorVerse], null,
+            { v: anchorVerse, word: e.label, occ: 0 });
+        });
     } else if (!els.panel.classList.contains("hidden")) {
       closePanel(false);
     }
@@ -49425,13 +49920,23 @@ function setupGuideSearch() {
         openGuideAnchor(btn.dataset.guideAnchor));
     });
   paint();
-  if (location.hash.indexOf("#guide-") === 0) {
-    openGuideAnchor(location.hash.slice(1));
+  if (location.hash.indexOf("#guide-") === 0 &&
+      !openGuideAnchor(location.hash.slice(1))) {
+    deepLinkNote = "That Guide link could not be " +
+      "read — showing your saved place. Open Guide " +
+      "and search for the topic instead.";
+    deepLinkHintDismissed = false;
+    paintDeepLinkNote();
   }
 }
 window.addEventListener("hashchange", () => {
-  if (location.hash.indexOf("#guide-") === 0) {
-    openGuideAnchor(location.hash.slice(1));
+  if (location.hash.indexOf("#guide-") === 0 &&
+      !openGuideAnchor(location.hash.slice(1))) {
+    deepLinkNote = "That Guide link could not be " +
+      "read — staying where you are. Open Guide " +
+      "and search for the topic instead.";
+    deepLinkHintDismissed = false;
+    paintDeepLinkNote();
   }
 });
 
@@ -49661,6 +50166,11 @@ document.addEventListener("keydown", e => {
 }, true);
 setupDeepLinkHint();
 const bootStrongs = applyDeepLinkBoot();
+/* Exact intersections v589: first load replaces
+   its own entry — Back leaves, never lands on
+   the same place twice. */
+try { deepLinkLastPlace = currentPlaceKey(); }
+catch (e) {}
 setupBackup();
 /* Import crash recovery v403: if reopening
    restored a crashed import's snapshot, reload
@@ -49870,20 +50380,21 @@ goTo(bookIdx, chapter, anchorVerse,
 paintTrailFocus();
 paintDeepLinkNote(); /* v247: dock/note paint with the chapter, no 700ms pop-in */
 if (bootStrongs) {
-  setTimeout(() => openDeepLinkDive(bootStrongs), 600);
+  openDeepLinkDive(bootStrongs, bootCapsuleWord);
 } else if (bootCapsuleWord) {
   /* Capsule word without a Strong's number:
      open that word's dive at the shared verse
      when it truly stands there; otherwise the
      verse stands and nothing is guessed. */
-  setTimeout(() => {
-    try {
-      const e = entryFor(bootCapsuleWord, bookIdx);
-      if (e) openStudy({ type: "entry", id: e.id },
-        [bookIdx, chapter, anchorVerse],
-        () => showView("read"));
-    } catch (err) {}
-  }, 600);
+  ensureLexicon(BOOKMETA[bookIdx].testament)
+    .catch(() => null).then(() => {
+      try {
+        const e = entryFor(bootCapsuleWord, bookIdx);
+        if (e) openStudy({ type: "entry", id: e.id },
+          [bookIdx, chapter, anchorVerse],
+          () => showView("read"));
+      } catch (err) {}
+    });
 }
 setupFirstChapter();
 paintGuideStartArrival();
@@ -50471,9 +50982,50 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
         () => note.classList.add("hidden"));
     }
   });
+  let swReg = null, lastSwCheck = 0;
+  const checkSwUpdate = () => {
+    if (!swReg || Date.now() - lastSwCheck < 60000)
+      return;
+    lastSwCheck = Date.now();
+    swReg.update().catch(() => {
+      const note = document.getElementById("updateNote");
+      if (note) {
+        note.querySelector("span").textContent =
+          "Update check could not finish — Radar " +
+          "keeps working; it will check again " +
+          "when you return or reconnect.";
+        note.classList.remove("hidden");
+      }
+    });
+  };
   navigator.serviceWorker.register("sw.js")
-    .then(reg => reg.update())
+    .then(reg => {
+      swReg = reg;
+      reg.addEventListener("updatefound", () => {
+        const worker = reg.installing;
+        if (!worker) return;
+        worker.addEventListener("statechange", () => {
+          if (worker.state === "redundant") {
+            const note = document.getElementById(
+              "updateNote");
+            if (note) {
+              note.querySelector("span").textContent =
+                "That update did not finish — Radar " +
+                "keeps working on this build and " +
+                "will check again.";
+              note.classList.remove("hidden");
+            }
+          }
+        });
+      });
+      lastSwCheck = Date.now();
+      return reg.update();
+    })
     .catch(() => {});
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) checkSwUpdate();
+  });
+  window.addEventListener("online", checkSwUpdate);
 }
 
 /* Keyboard-range pills v304: measure the part of
@@ -51057,16 +51609,43 @@ function contextMiniCards(label) {
         }
       });
   if ($("dualBackupBtn"))
-    $("dualBackupBtn").addEventListener("click", () => {
+    $("dualBackupBtn").addEventListener("click",
+    async () => {
       const status = $("archiveStatus");
-      const json = JSON.stringify(
-        backupEnvelope(), null, 2);
+      /* Exact intersections v589: the dual road
+         walks the same guards as Export — locked
+         encrypted journal refused, recovery checked,
+         self-check before either download. */
+      if (journalEncryptionOn() && !journalCryptoCache) {
+        status.textContent = "Not saved — the journal " +
+          "is encrypted and locked, so these files " +
+          "would miss it. Unlock the journal first.";
+        return;
+      }
+      status.textContent = "Checking recovery…";
+      const snap = await recoverySnapshotForExport(
+        () => ({ env: backupEnvelope(),
+          md: journalMarkdown() }));
+      if (!snap.checked || !snap.snapshot) {
+        status.textContent = "Not saved — recovery " +
+          "could not be checked, so no unchecked " +
+          "backup was made. Use Export above.";
+        return;
+      }
+      const env = finalizeBackupEnvelope(
+        snap.snapshot.env);
+      const json = JSON.stringify(env, null, 2);
+      if (backupExportTextProblem(json)) {
+        status.textContent = "Not saved — the backup " +
+          "did not pass its own check. Use Export above.";
+        return;
+      }
       const esc = s => String(s).replace(/&/g, "&amp;")
         .replace(/</g, "&lt;");
       const html = "<!DOCTYPE html><html><head>" +
         "<meta charset=utf-8><title>Radar journal" +
         "</title></head><body><pre>" +
-        esc(journalMarkdown()) + "</pre></body></html>";
+        esc(snap.snapshot.md) + "</pre></body></html>";
       const okJson = downloadTextFile(
         "radar-backup.json", json, "application/json");
       const okHtml = downloadTextFile(
