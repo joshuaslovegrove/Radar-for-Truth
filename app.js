@@ -1,3 +1,4 @@
+/* Recovery v581 (Joshua Dec 29 2026 12:20 AM): a plain backup now carries a damage check over its data, so a one-byte corruption inside journal words — still valid JSON, previously imported silently — is refused plainly before anything is touched; a backup naming a different app is refused, and a backup with no damage check (older than the check) is named so in Test and the restore confirm instead of silently trusted. Saved-trail union keeps the larger count of identical trails from either side, so a trail saved twice on purpose is not collapsed to one by merging, while repeated and reversed merges still settle. The dual backup uses the same envelope as Export (app, build, damage check) instead of a bare one. Import confirm counts and the encrypted-backup note are announced (role=status). Fact-checked standing: merge/import atomicity (snapshot, rollback, crash-recovery window), storage-loss wording (clearing site data named, exported .json only guaranteed copy), export privacy (share/request/diagnostic carry no journal), backup status role=status. Cache v581. */
 /* Merge semantics v580 (Joshua Dec 29 2026 12:14 AM): trail union is by content, not id alone — identical trails dedupe, a same-id trail with different steps is kept beside the first under a deterministic copy id instead of silently overwriting it, id-less trails from older backups no longer collapse into one, and merged trails sort deterministically so repeated and reversed merges settle on the same set (union still keeps both: a deletion on one device does not delete on merge, named in the merge confirm). Seed merge ties (same or missing planted day, different frozen numbers) break deterministically and meetings sort before the cap, so merge direction cannot change the result. A backup with a missing or unreadable build stamp is named plainly in Test and the restore confirm instead of silently treated as current. Fact-checked standing: compare tiers keep BSB anchor and own identity, saved-trail build/caution snapshot beside today's evidence, PWA update fence and retained-cache fallback, seed identity is its word key (two words may share a Strong's number). Cache v580. */
 /* Lifecycle v579 (Joshua Dec 29 2026 12:08 AM): merge and restore keep historical identity — a seed merge keeps the earlier planting's frozen Strong's number (an empty or later number never overwrites it), a journal merge unions saved-trail snapshots by trail id so the richer copy winning cannot drop the other copy's saved study, and every backup envelope (plain and encrypted outer) carries the build that made it so Test and the restore confirm name a newer-Radar backup plainly. Runtime lifecycle pins join smoke (encryption lock, quota refusal, SW migration retention, trail snapshot, seed/backup identity). Fact-checked standing: loader failure UI names could-not-load for lemma/senses/dict/Treasury, trail snapshot in journal text and record, source completeness labels (ISBE openings, JFB missing chapters, Easton full reachable), search generation bound by shard anchors. Cache v579. */
 /* Saved study v578 (Joshua Dec 28 2026 11:59 PM): every lazy reference loader now proves its shard's exact record count and anchor before trusting it — lemma, senses, Easton/Smith, Treasury, and headword search only proved non-empty, so a truncated shard could read as a false absence; saved trails carry the build and each step's alignment caution as that day's snapshot, the journal names an older saved study's outline as that day's evidence beside Reopen showing today's, and a seed's Strong's number is frozen at planting instead of silently rewritten when evidence changes. Fact-checked standing: journal jot snapshot carries ref/label/number/plain/caution, search ranking distinct lemmas sorted, partial book load named not-searched, encryption cross-tab lock/merge, exact reading place/scroll, Listen status role=status, editorial labels. Cache v578. */
@@ -4979,7 +4980,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 580;
+const RADAR_BUILD = 581;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -44029,18 +44030,62 @@ function backupData() {
   }
   return data;
 }
+/* Recovery v581: a damage check over the backup
+   data — two independent 53-bit hashes of the
+   exact JSON, so accidental corruption (a flipped
+   byte inside journal words, a truncated-then-
+   repaired file) is caught before restore. It is
+   a damage check, not a signature: anyone can
+   recompute it, and Radar never calls it proof
+   of who made the file. Encrypted backups are
+   already authenticated by AES-GCM. */
+function backupDataCheck(data) {
+  const text = JSON.stringify(data) || "";
+  const hash = seed => {
+    let h1 = 0xdeadbeef ^ seed, h2 = 0x41c6ce57 ^ seed;
+    for (let i = 0; i < text.length; i++) {
+      const ch = text.charCodeAt(i);
+      h1 = Math.imul(h1 ^ ch, 2654435761);
+      h2 = Math.imul(h2 ^ ch, 1597334677);
+    }
+    h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^
+      Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+    h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^
+      Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+    return (h2 >>> 0).toString(16).padStart(8, "0") +
+      (h1 >>> 0).toString(16).padStart(8, "0");
+  };
+  return hash(0) + hash(1);
+}
+function backupEnvelopeProblem(env) {
+  if (!env || typeof env !== "object") return "empty";
+  if ("app" in env && env.app !== "Radar for Truth")
+    return "That file names a different app, so it " +
+      "is not a Radar for Truth backup. Nothing " +
+      "here was touched.";
+  if ("dataCheck" in env &&
+      env.dataCheck !== backupDataCheck(env.data))
+    return "That backup file is damaged \u2014 its " +
+      "damage check does not match its contents, " +
+      "so restoring it could bring back altered " +
+      "words. Nothing here was touched. Use " +
+      "another copy of the backup if you have one.";
+  return null;
+}
 function backupEnvelope() {
+  const data = backupData();
   return {
     app: "Radar for Truth",
     kind: "radar-for-truth-backup",
     version: 1,
+    dataCheck: backupDataCheck(data),
     /* Lifecycle v579: the build that made the file
        rides the envelope, so a restore can name a
        newer-Radar backup instead of guessing. */
     build: typeof RADAR_BUILD !== "undefined"
       ? RADAR_BUILD : null,
     exportedAt: new Date().toISOString(),
-    data: backupData()
+    data
   };
 }
 function backupCounts(data) {
@@ -44129,7 +44174,8 @@ function backupExportTextProblem(text) {
   if (env.kind !== "radar-for-truth-backup" ||
       env.version !== 1 || !env.data)
     return "not a Radar backup";
-  return validateBackupData(env.data);
+  return backupEnvelopeProblem(env) ||
+    validateBackupData(env.data);
 }
 function downloadTextFile(filename, text, mime) {
   try {
@@ -44815,23 +44861,46 @@ function mergeBackupData(local, incoming) {
           h = ((h << 5) + h + s.charCodeAt(i)) >>> 0;
         return h.toString(36);
       };
+      /* Recovery v581: identical trails keep the
+         larger count from either side — a trail
+         saved twice on purpose stands twice after
+         merging, while the same trail passed
+         between devices still counts once and
+         repeated merges settle. */
+      const trailSides = [stood.trails, entry.trails]
+        .map(list => (Array.isArray(list) ? list : [])
+          .filter(t => t && typeof t === "object"));
+      const trailCounts = new Map();
+      trailSides.forEach(list => {
+        const sideCounts = new Map();
+        list.forEach(t => {
+          const content = trailContent(t);
+          sideCounts.set(content,
+            (sideCounts.get(content) || 0) + 1);
+          if (!trailCounts.has(content))
+            trailCounts.set(content,
+              { trail: t, count: 0 });
+        });
+        sideCounts.forEach((n, content) => {
+          const rec = trailCounts.get(content);
+          if (n > rec.count) rec.count = n;
+        });
+      });
       const trailByContent = new Map();
       const trailIds = new Set();
-      [].concat(Array.isArray(stood.trails)
-          ? stood.trails : [],
-        Array.isArray(entry.trails)
-          ? entry.trails : []).forEach(t => {
-        if (!t || typeof t !== "object") return;
-        const content = trailContent(t);
-        if (trailByContent.has(content)) return;
-        let kept = t;
-        if (t.id == null || trailIds.has(String(t.id))) {
-          kept = Object.assign({}, t, {
-            id: String(t.id == null ? "trail" : t.id) +
-              "-copy-" + trailHash(content) });
+      trailCounts.forEach((rec, content) => {
+        for (let i = 0; i < rec.count; i++) {
+          const t = rec.trail;
+          let kept = t;
+          if (t.id == null || trailIds.has(String(t.id))) {
+            kept = Object.assign({}, t, {
+              id: String(t.id == null ? "trail" : t.id) +
+                "-copy-" + trailHash(content) +
+                (i ? "-" + (i + 1) : "") });
+          }
+          trailIds.add(String(kept.id));
+          trailByContent.set(content + "\u0001" + i, kept);
         }
-        trailIds.add(String(kept.id));
-        trailByContent.set(content, kept);
       });
       const mergedEntry = Object.assign({}, richer);
       if (tags.length) mergedEntry.tags = tags;
@@ -46208,7 +46277,8 @@ function setupBackup() {
         "backup file. Nothing here was touched.");
       return;
     }
-    const problem = validateBackupData(env.data);
+    const problem = backupEnvelopeProblem(env) ||
+      validateBackupData(env.data);
     if (problem) {
       say("Test result: this backup would not restore " +
         "safely. " + problem);
@@ -46233,6 +46303,11 @@ function setupBackup() {
             : "")
         : " by a Radar that left no readable build " +
           "stamp (older than the stamp, or damaged)") +
+      ("dataCheck" in env
+        ? ". Its damage check matches its contents"
+        : ". It carries no damage check (older than " +
+          "the check), so altered words inside it " +
+          "could not be caught") +
       ". It holds " +
       countsInWords(backupCounts(env.data)) + "." +
       (dates.length
@@ -46273,7 +46348,8 @@ function setupBackup() {
         "Nothing here was touched.");
       return;
     }
-    const problem = validateBackupData(env.data);
+    const problem = backupEnvelopeProblem(env) ||
+      validateBackupData(env.data);
     if (problem) {
       pendingImport = null;
       confirmBox.classList.add("hidden");
@@ -46346,8 +46422,14 @@ function setupBackup() {
       : " It carries no readable build stamp, so " +
         "which Radar made it is unknown — older " +
         "backups predate the stamp.";
+    const backupCheckNote = "dataCheck" in env
+      ? " Its damage check matches its contents."
+      : " It carries no damage check (older than " +
+        "the check), so altered words inside it " +
+        "could not be caught.";
     $("importConfirmText").textContent =
       "This backup was made " + when + "." + backupBuildNote +
+      backupCheckNote +
       " It holds " +
       countsInWords(backupCounts(env.data)) + ". " +
       (canMerge
@@ -46500,7 +46582,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v580";
+const OFFLINE_CACHE = "radar-reference-completion-v581";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
@@ -50425,10 +50507,8 @@ function contextMiniCards(label) {
   if ($("dualBackupBtn"))
     $("dualBackupBtn").addEventListener("click", () => {
       const status = $("archiveStatus");
-      const json = JSON.stringify({
-        kind: "radar-for-truth-backup", version: 1,
-        exportedAt: new Date().toISOString(),
-        data: backupData() }, null, 2);
+      const json = JSON.stringify(
+        backupEnvelope(), null, 2);
       const esc = s => String(s).replace(/&/g, "&amp;")
         .replace(/</g, "&lt;");
       const html = "<!DOCTYPE html><html><head>" +

@@ -227,7 +227,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         <button id="settingsListenSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Listen</strong><span id="settingsListenStatus">Normal speed</span></button>
         <button id="settingsBackupSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Backup</strong><span id="settingsBackupStatus">Your copy, your hands</span></button>
         <button id="settingsOfflineSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Offline</strong><span id="settingsOfflineStatus">Offline: checking…</span></button>
-        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">Web v580 · licenses</span></button>
+        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">Web v581 · licenses</span></button>
         <button id="howtoBtn" class="settings-seed-pill settings-guide-seed" type="button"
           data-guide-context="settings" aria-haspopup="dialog"
           aria-expanded="false" aria-controls="seedPopup"
@@ -330,7 +330,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         </div>
         <input id="importBackupFile" type="file" accept=".json,application/json" class="hidden" aria-label="Choose a Radar backup file to import">
         <div id="importDecrypt" class="hidden">
-          <p class="note" id="importDecryptNote">This backup is encrypted. Enter its <strong>backup password</strong> — the one set when the file was made. Your journal PIN and journal passphrase will not open it. Nothing here is touched until you confirm the import after.</p>
+          <p class="note" id="importDecryptNote" role="status">This backup is encrypted. Enter its <strong>backup password</strong> — the one set when the file was made. Your journal PIN and journal passphrase will not open it. Nothing here is touched until you confirm the import after.</p>
           <div class="backup-row">
             <input id="importPassword" type="password" autocomplete="current-password" placeholder="Backup password" aria-label="Encrypted backup password">
             <button id="importUnlockBtn" class="btn primary" type="button">Unlock backup</button>
@@ -338,7 +338,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
           </div>
         </div>
         <div id="importConfirm" class="hidden">
-          <p id="importConfirmText" class="note"></p>
+          <p id="importConfirmText" class="note" role="status"></p>
           <div class="backup-actions">
             <button id="importMergeBtn" class="btn primary confirm-btn hidden" type="button">Merge (keep both)</button>
             <button id="importRestoreBtn" class="btn primary confirm-btn" type="button">Replace all</button>
@@ -465,7 +465,7 @@ What happened, or what I wish for:</textarea>
       </div>
       <div id="settingsSourcesBody" class="settings-popup-body hidden">
         <p class="study-popup-intro">Sources labeled · never guessed.</p>
-        <p class="aa-version">Radar for Truth — Web v580</p>
+        <p class="aa-version">Radar for Truth — Web v581</p>
         <p class="note"><button class="btn check-android-update" type="button">Check for a newer Android app</button> — tap only; nothing sent.</p>
         <p class="note check-android-status" role="status"></p>
       <div class="sources-short">
