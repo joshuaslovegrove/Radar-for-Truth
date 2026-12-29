@@ -1,3 +1,4 @@
+/* Reliability v678 (Joshua Dec 29 2026, ChatGPT six, Job 5 of 6): verify itself executes the encrypted-backup round-trip (PBKDF2 310000 AES-256-GCM envelope, right password restores exact fixture, wrong password and tampered ciphertext refused), not just UI strings. APK 1.0.18/v643. Cache v678. */
 /* Security v677 (Joshua Dec 29 2026, ChatGPT six, Job 4 of 6): verify recomputes every inline shell script sha256 and matches the CSP script-src hash set exactly - stale hash or unaccounted inline script fails; style-src unsafe-inline named residual. APK 1.0.18/v643. Cache v677. */
 /* First-time v676 (Joshua Dec 29 2026, ChatGPT six, Job 3 of 6): first-reader sitting named concretely (one new reader per Level plus shared-link arrival, read-tap-explain unaided) - journeys machine-checked, not called proven until real readers sit. APK 1.0.18/v643. Cache v676. */
 /* Accessibility v675 (Joshua Dec 29 2026, ChatGPT six, Job 2 of 6): AT check named as a real-device list (TalkBack, NVDA, VoiceOver: Level announcement, More evidence open/close, panel close focus, Prose chapter) - automated harness guards the road, no pass claimed until a person runs it. APK 1.0.18/v643. Cache v675. */
@@ -1000,7 +1001,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v677";
+const CACHE = "radar-reference-completion-v678";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
@@ -1080,7 +1081,7 @@ self.addEventListener("activate", e => {
          claim() already fired. */
       try {
         client.postMessage({ type: "radar-build-active",
-          build: 677 });
+          build: 678 });
       } catch (e) { /* tab already gone */ }
     })).catch(() => {})));
 });
