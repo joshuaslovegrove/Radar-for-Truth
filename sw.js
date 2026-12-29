@@ -1,3 +1,4 @@
+/* First-time v665 (Joshua Dec 29 2026, ChatGPT six buildable, Job 4 of 6): four-Level first journeys machine-checked - Kid Guided Expand Reference coach honesty and Done Level lines, shared-verse arrival on the arrived passage, returning readers not re-coached; real first-reader testing named still open, no fake claim. APK 1.0.18/v643. Cache v665. */
 /* Panel v664 (Joshua Dec 29 2026, ChatGPT six buildable, Job 3 of 6): long-entry focus return on every close path - Close, Back, CLEAR, and backdrop all return focus to the exact marked word when focus stood inside the panel, place pill fallback, never nowhere. APK 1.0.18/v643. Cache v664. */
 /* Security v663 (Joshua Dec 29 2026, ChatGPT six buildable, Job 2 of 6): CSP script hardening - script-src drops unsafe-inline, the five inline shell scripts are allowed by exact sha256 hash only, external scripts stay self-only, style unsafe-inline remains named for dynamic styles. APK 1.0.18/v643. Cache v663. */
 /* Accessibility v662 (Joshua Dec 29 2026, ChatGPT six buildable, Job 1 of 6): assistive-technology verification named honestly - automated harness guards the one announcement road outside hidden containers, focus return, and spoken labels, while real TalkBack NVDA VoiceOver testing is named not yet done in Guide, no fake pass claimed. APK 1.0.18/v643. Cache v662. */
@@ -987,7 +988,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v664";
+const CACHE = "radar-reference-completion-v665";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
@@ -1067,7 +1068,7 @@ self.addEventListener("activate", e => {
          claim() already fired. */
       try {
         client.postMessage({ type: "radar-build-active",
-          build: 664 });
+          build: 665 });
       } catch (e) { /* tab already gone */ }
     })).catch(() => {})));
 });

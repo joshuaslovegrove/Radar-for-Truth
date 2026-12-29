@@ -12035,3 +12035,5 @@ included; older build order stands above.
 - v663 Security (Joshua Dec 29 2026, ChatGPT six buildable, Job 2 of 6): CSP script-src drops unsafe-inline; five inline shell scripts allowed by exact sha256 hash, self-only otherwise. APK stays 1.0.18 carrying Web v643. Cache v663.
 
 - v664 Panel (Joshua Dec 29 2026, ChatGPT six buildable, Job 3 of 6): every panel close path returns focus to exact marked word (place pill fallback) when focus stood inside. APK stays 1.0.18 carrying Web v643. Cache v664.
+
+- v665 First-time (Joshua Dec 29 2026, ChatGPT six buildable, Job 4 of 6): four-Level journeys machine-checked (coach, shared arrival, returning not re-coached); real first-reader gate named open. APK stays 1.0.18 carrying Web v643. Cache v665.
