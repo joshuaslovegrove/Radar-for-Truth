@@ -226,7 +226,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         <button id="settingsListenSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Listen</strong><span id="settingsListenStatus">Normal speed</span></button>
         <button id="settingsBackupSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Backup</strong><span id="settingsBackupStatus">Never backed up</span></button>
         <button id="settingsOfflineSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Offline</strong><span id="settingsOfflineStatus">Offline: checking…</span></button>
-        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v538 · licenses</span></button>
+        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v539 · licenses</span></button>
         <button id="howtoBtn" class="settings-seed-pill settings-guide-seed" type="button"
           data-guide-context="settings" aria-haspopup="dialog"
           aria-expanded="false" aria-controls="seedPopup"
@@ -462,7 +462,7 @@ What happened, or what I wish for:</textarea>
       </div>
       <div id="settingsSourcesBody" class="settings-popup-body hidden">
         <p class="study-popup-intro">Sources labeled · never guessed.</p>
-        <p class="aa-version">Radar for Truth — v538</p>
+        <p class="aa-version">Radar for Truth — v539</p>
         <p class="note"><button class="btn check-android-update" type="button">Check for a newer Android app</button> — tap only; nothing sent.</p>
         <p class="note check-android-status" role="status"></p>
       <div class="sources-short">
@@ -482,18 +482,18 @@ What happened, or what I wish for:</textarea>
         <details class="honesty-fold methodology-fold">
           <summary>How Radar checks its work — methodology</summary>
           <ul class="bullet-list">
-            <li><strong>Source verification:</strong> Scripture and datasets are bundled programmatically from their named public-domain or openly licensed sources, never retyped; fresh-source diffs and checksums stand in Auditor &amp; Legal Specs.</li>
+            <li><strong>Source verification:</strong> Scripture and reference data come directly from their named public-domain or openly licensed sources, never retyped. Source dates and checksums are listed in Auditor &amp; Legal Specs.</li>
             <li><strong>Translation comparison:</strong> the exact BSB is the anchor; Literal, Majority, and Annotated stand beside it labeled, differences marked by shape and words, never blended into the BSB.</li>
             <li><strong>Original-language limits:</strong> form-traced roots, translator alignment, and untraced words are three different marks with three different claims; meanings are never guessed, and dated dictionaries are labeled dated.</li>
-            <li><strong>Independent review:</strong> outside AI witness reviews and Joshua's own phone checks are on record; no independent scholarly review is claimed, and real-reader testing is still the open gate.</li>
+            <li><strong>Independent review:</strong> Radar has had phone testing and outside reviews. It has not had an independent scholarly review, and wider reader testing is still ahead.</li>
             <li><strong>Known limitations &amp; corrections:</strong> limits are named where they stand; corrections ship by version and are named in the changelog, never silently swapped.</li>
           </ul>
-          <p class="note">The full technical document — checksums, licenses, caveats — stands separate in <strong>Auditor &amp; Legal Specs</strong> at the bottom of Settings.</p>
+          <p class="note">Checksums, licenses, and detailed source limits are in <strong>Auditor &amp; Legal Specs</strong> at the bottom of Settings.</p>
         </details>
       </div>
       </div>
       <div id="settingsAuditorBody" class="settings-popup-body hidden">
-        <p class="study-popup-intro">Checksums, licenses, dataset caveats, and version detail — for auditors, not needed to read.</p>
+        <p class="study-popup-intro">Checksums, licenses, source limits, and version details. You do not need this section to read or study.</p>
         <div class="study-popup-choices">
           <button id="bsbCountsChoice" class="study-popup-choice"
             type="button" aria-haspopup="dialog"
@@ -503,14 +503,15 @@ What happened, or what I wish for:</textarea>
           </button>
         </div>
         <div id="bsbCountsBody" class="hidden">
-          <p class="study-popup-intro">Counted from the bundled
-            book files on Dec 25, 2026. The 16 verses blank in
-            the BSB are counted as verse places and labeled in
-            the reader. This proves the bundle holds all 66
-            books whole; with no upstream release number
-            recorded, it cannot prove more than that — the
-            Dec 23–24 fresh-source diffs (0 mismatches) are
-            the tie to bereanbible.com.</p>
+          <p class="study-popup-intro">Counted from the book files included in Radar on
+            Dec 25, 2026. The 16 verses blank in the BSB are
+            counted as verse places and labeled in the reader.
+            These counts confirm that all 66 books are present.
+            No upstream BSB release number was recorded, so
+            this table does not identify a numbered release.
+            Fresh copies from bereanbible.com were compared
+            verse by verse on Dec 23–24, 2026, with
+            0 mismatches.</p>
           <table class="bsb-counts">
             <thead><tr><th scope="col">Book</th>
               <th scope="col">Chapters</th>
@@ -592,25 +593,24 @@ What happened, or what I wish for:</textarea>
         <p class="note sources-scroll-cue">Long list — keep scrolling inside this panel; an end marker stands at the bottom ↓</p>
       <div class="about-body credits-body">
         <ul class="credits-list">
-          <li><strong>Scripture — the exact BSB claim, pinned:</strong>
+          <li><strong>Scripture — BSB source and checks:</strong>
             Berean Standard Bible (BSB), public domain
             (bereanbible.com).
             <strong>Release/version:</strong> no upstream BSB
             release number was recorded when this copy was
-            bundled, so none is claimed — “exact” here means
-            exact to the source files named next, not to a
+            added. “Exact” means the words match the source
+            files named below; it does not identify a
             numbered release.
-            <strong>Source files:</strong> verse text bundled
-            programmatically from bereanbible.com/bsb.txt,
+            <strong>Source files:</strong> verse text taken
+            directly from bereanbible.com/bsb.txt,
             never retyped; paragraph groupings, poetic lines,
             lists, and section headings from the official
             public-domain BSB USFM (bsb_usfm.zip).
-            <strong>Date pulled:</strong> the original pull
-            date was not recorded either. What is on record:
-            fresh copies of bsb.txt were downloaded for
-            audits on Dec 23, Dec 24, Dec 25, and
-            Dec 26, 2026, and the full
-            verse-by-verse diff against this bundle was
+            <strong>Date pulled:</strong> the original download
+            date was not recorded. Fresh copies of bsb.txt
+            were compared with this copy on Dec 23, Dec 24, Dec 25, and
+            Dec 26, 2026. Each full
+            verse-by-verse comparison found
             0 mismatches, 0 missing, 0 extra every time
             (the Dec 25 and Dec 26 downloads share source
             SHA-256
@@ -620,7 +620,7 @@ What happened, or what I wish for:</textarea>
             types and offsets into each bundled verse are
             stored for structure, so rendering cannot change
             a word, punctuation mark, or capital; structure
-            reconstruction was audited at 0 mismatches.
+            reconstruction was checked at 0 mismatches.
             Section headings are BSB editorial headings, not
             Scripture text, and are labeled so. Sixteen
             verses blank in the BSB stay blank and are
@@ -634,9 +634,9 @@ What happened, or what I wish for:</textarea>
             — it pins this app's copy, not an upstream release.
             <strong>Completeness:</strong> 66 books, 1,189
             chapters, 31,102 verses counted from the bundle
-            itself; the per-book count stands behind the
-            choice pill at the top of Sources.
-            <strong>Errata road:</strong> if a word here ever
+            itself; book-by-book counts are
+            available from the button above.
+            <strong>Reporting a difference:</strong> if a word here ever
             differs from your BSB copy, report it from that
             verse (verse pill → Copy / Share, or Settings →
             Make a request — the verse rides along); any
@@ -644,17 +644,14 @@ What happened, or what I wish for:</textarea>
             by version, never silently swapped.
             <strong>Scope:</strong> reading texts are English
             renderings (BSB, Berean tiers, Majority) of the
-            Hebrew and Greek — a deliberate boundary, not an
-            unfinished promise; other languages are out of
-            scope. <strong>Canon boundary:</strong> 66 books —
-            the Protestant canon the BSB carries — is a
-            deliberate scope, not a missing-books bug.
-            Deuterocanonical books, differing Psalm
+            Hebrew and Greek. Other languages are not
+            included. <strong>Canon boundary:</strong> Radar includes the
+            66 books of the Protestant canon carried by the
+            BSB. Deuterocanonical books, differing Psalm
             numbering, and other traditions' verse
-            divisions are out of scope; a reference
+            divisions are not included, so a reference
             brought from another tradition may land a
-            verse off, and that limit is named, not
-            hidden. <strong>Offline library digest:</strong>
+            verse off. <strong>Offline library digest:</strong>
             Check offline library hashes every kept data
             file against SHA-256 digests pinned in the
             installed app; manifest digest (sorted
@@ -663,15 +660,14 @@ What happened, or what I wish for:</textarea>
             <strong>Digest limit:</strong> the pinned digests
             protect every check after install; they cannot
             prove the very first download, which arrives
-            with the app from the same place — that origin
-            limit is named, not hidden. <strong>Boundaries,
-            collected:</strong> 66-book canon, English-only
+            with the app from the same place — that first-download origin
+            cannot be checked this way. <strong>Current
+            limits:</strong> 66-book canon, English-only
             reading texts, public-domain-only ebook shelf
-            with no exceptions, journal for writing/
-            searching/exporting (no history, streaks, or
-            sync), no password recovery, no account or
-            sync — one prior yes to a design, cited
-            rather than relitigated. <strong>Maintainer continuity:</strong> if
+            with no exceptions, journal for writing,
+            searching, and exporting (no history, streaks, or
+            sync), no password recovery, and no account or
+            sync. <strong>If updates stop:</strong> if
             maintenance ever stops, the last version
             stays downloadable, the backup format stays
             published, and nobody will ever ask for your
@@ -771,7 +767,7 @@ What happened, or what I wish for:</textarea>
             (the, and, of, in, to, a…) are left out of both
             sides, and names and places stay in — so rare
             words and names cluster in the untraced rest.
-            A distinct-vocabulary rate is not claimed.
+            This is an occurrence rate, not a distinct-vocabulary rate.
             <strong>Translator alignment:</strong> the Berean
             translators' own alignment tables
             (bsb_tables.tsv, public domain, SHA-256
@@ -853,8 +849,8 @@ What happened, or what I wish for:</textarea>
             lead trimmed or reference numbering aligned
             to the BSB)
             (Hebrew numbers without one, 907 of 8,513,
-            show no separate Gesenius extract pill — a subset, never
-            claimed complete; 343 of those 907 carry a
+            show no separate Gesenius extract pill, so Gesenius
+            coverage is partial; 343 of those 907 carry a
             checked short extract from Julius Fürst,
             <em>Hebrew &amp; Chaldee Lexicon</em>,
             translated by Samuel Davidson (1867,
@@ -864,7 +860,7 @@ What happened, or what I wish for:</textarea>
             Project data, CC BY 4.0, not collated
             against print here, checked against BDB
             senses, Strong's definition, and lemma
-            glosses; 564 numbers have neither own extract, 57 of those carry a checked labeled root pointer (55 to a Gesenius article, 2 to a Fürst article) where the form is explicitly treated inside the target extract — no separate extract is claimed — and 507 have no root pointer; the cited-verses-in-exact-BSB
+            glosses; 564 numbers have neither own extract, 57 of those carry a checked labeled root pointer (55 to a Gesenius article, 2 to a Fürst article) where the form is explicitly treated inside the target extract, without a separate extract; 507 have no root pointer; the cited-verses-in-exact-BSB
             check belonged to the first verification pass
             only, 152 extracts at that time, not a fourth
             basis over all 7,606);
@@ -886,7 +882,7 @@ What happened, or what I wish for:</textarea>
             942 openings of about 1,800 characters labeled
             as openings, part of the work only,
             dated scholarship; Josephus (Whiston, 1737) and
-            Philo (Yonge, 1854–55) context summaries. Untraced words may carry a labeled <strong>Verse match — not traced</strong> pill: a guarded unique STEPBible gloss-match in that verse (16,126 rows), never a verified trace and no meaning claimed. Plain words: the English word and the original gloss line up in that one verse \u2014 a likely match, not verified. Checked sample: 118 of 120 right, 1 unsure, 1 wrong \u2014 a sample, not a promise for every match.</li>
+            Philo (Yonge, 1854–55) context summaries. Untraced words may carry a labeled <strong>Verse match — not traced</strong> pill: a guarded unique STEPBible gloss-match in that verse (16,126 rows), never a verified trace or confirmed meaning. Plain words: the English word and the original gloss line up in that one verse \u2014 a likely match, not verified. Checked sample: 118 of 120 right, 1 unsure, 1 wrong \u2014 a sample, not a promise for every match.</li>
           <li><strong>Kid level stories:</strong> Elsie E.
             Egermeier, <em>Bible-Story Book</em> (1922, US public
             domain) — 232 story cards: titles, references, and
@@ -1904,7 +1900,7 @@ What happened, or what I wish for:</textarea>
         <ul>
           <li><strong>Scripture first:</strong> exact BSB words,
             never rewritten.</li>
-          <li><strong>Roots honest:</strong> Hebrew and Greek
+          <li><strong>Roots labeled:</strong> Hebrew and Greek
             labeled by source; untraced never guessed.</li>
           <li><strong>Free for everyone:</strong> no account,
             no ads, large print, works offline after an
@@ -2079,7 +2075,7 @@ What happened, or what I wish for:</textarea>
           A translation is a doorway, not the house. Tap a
           word and Radar shows the Hebrew or Greek behind
           it, source and year labeled, so the BSB stays
-          readable and the digging stays honest.</p>
+          readable and each source stays clear.</p>
       </details>
       <details class="faq-details">
         <summary id="guide-berean-tiers">What are the four Berean tiers and companions?</summary>
@@ -2101,7 +2097,7 @@ What happened, or what I wish for:</textarea>
         <p class="note" data-bulletized="1">• <strong>▲ Historical reference</strong> — a dated dictionary or commentary (Easton 1897, Smith 1884, Jamieson-Fausset-Brown 1871, Henry 1706–1721), background, never Scripture.</p>
         <p class="note" data-bulletized="1">• <strong>◐ Editorial association</strong> — Radar chose to carry these together (a topic's verses, a hinge word). Judgment, labeled as judgment.</p>
         <p class="note" data-bulletized="1">• <strong>✎ Your note</strong> — your own Journal words mention it. On this device only; a locked journal contributes nothing.</p>
-        <p class="note" data-bulletized="1">Search is universal: Scripture, words, Strong's numbers, people and places (exact Easton/Smith headwords), topics, doctrines, trails, foundations, the ebook shelf, your saved words and notes stand in one results list, each chip labeled. Commentary search covers only commentary already loaded on this device — Radar never downloads megabytes just to search them. Family relations are never guessed, and no counterargument list stands, because no labeled source in Radar carries one.</p>
+        <p class="note" data-bulletized="1">Search is universal: Scripture, words, Strong's numbers, people and places (exact Easton/Smith headwords), topics, doctrines, trails, foundations, the ebook shelf, your saved words and notes stand in one results list, each chip labeled. Commentary search covers only commentary already loaded on this device — Radar never downloads megabytes just to search them. Family relations are never guessed. Radar does not include a counterargument list because it has no labeled source for one.</p>
       </details>
       <details class="faq-details">
         <summary>What will Radar never do?</summary>
@@ -2597,7 +2593,7 @@ What happened, or what I wish for:</textarea>
       </details>
       <details class="faq-details">
         <summary id="guide-offline">How big is the download? Does it work offline?</summary>
-        <p class="note">Two honest sizes stand in
+        <p class="note">Two download sizes are available in
           <strong>Settings → Offline</strong>:
           <strong>Core Bible &amp; Guided (about 11 MB)</strong>
           keeps all 66 books (Tier 3 BSB), Kid stories, and
@@ -2607,8 +2603,8 @@ What happened, or what I wish for:</textarea>
           keeps every Reference shelf too, including the
           Tier 2, Tier 4, and Majority shards (best on Wi-Fi).
           Before either download, chapters are kept as you
-          read them; the Offline status line proves what
-          is kept, not assumed.</p>
+          read them; the Offline status line shows what
+          is kept on this device.</p>
         <p class="note"><strong>Next chapter, readied
           quietly:</strong> the next chapter is readied in
           the background so <strong>Next</strong> opens
@@ -2659,8 +2655,8 @@ What happened, or what I wish for:</textarea>
           your journal and place stay. iPhone and iPad use Add to
           Home Screen instead. Prefer automatic updates without a
           store account? <strong>Obtainium</strong> can watch the
-          GitHub releases and update Radar for you. F-Droid listing
-          metadata stands in the repository; Google Play comes when
+          GitHub releases and update Radar for you. An F-Droid listing is
+          prepared but not yet published; Google Play is planned when
           funds allow — no account or tracking either way.</p>
         <p class="apk-update-callout"><strong>Update, don't uninstall</strong> — install over the old app so your journal and place stay.</p>
         <a class="btn primary request-link" href="https://github.com/joshuaslovegrove/Radar-for-Truth/releases/latest/download/Radar-for-Truth.apk" download>⬇ Download the Android app (.apk)</a>

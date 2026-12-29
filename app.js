@@ -1,3 +1,8 @@
+/* Meta copy cleanup v539 (Joshua Dec 28 2026
+   7:10 PM): Guide, Sources, and Auditor copy
+   reads for the reader — internal review and
+   design-history phrasing removed, facts and
+   limits kept in plain words. Cache v539. */
 /* Word story + pronunciation v538 (Joshua Dec 28 2026
    6:59-7:00 PM): Guided/Expand glance leads with
    Plain sense (existing 1-2 sentence Radar plain
@@ -4745,7 +4750,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 538;
+const RADAR_BUILD = 539;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -45485,7 +45490,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v538";
+const OFFLINE_CACHE = "radar-reference-completion-v539";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library

@@ -1,4 +1,4 @@
-/* v538 word story + pronunciation (build announcement 538). */
+/* v539 meta copy cleanup (build announcement 539). */
 /* v536 performance movers (build announcement 536). */
 /* v535 movers 3 (build announcement 535). */
 /* v534 number-movers 2 (build announcement 534). */
@@ -891,7 +891,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v538";
+const CACHE = "radar-reference-completion-v539";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
@@ -956,7 +956,7 @@ self.addEventListener("activate", e => {
          claim() already fired. */
       try {
         client.postMessage({ type: "radar-build-active",
-          build: 538 });
+          build: 539 });
       } catch (e) { /* tab already gone */ }
     })).catch(() => {}));
 });

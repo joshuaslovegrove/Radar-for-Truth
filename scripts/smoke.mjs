@@ -54,4 +54,5 @@ check("chrome user-select stands", css.includes("user-select:none") && css.inclu
 check("no duplicate scrubber toggle", (idx.match(/id="scrubberToggle"/g) || []).length === 1);
 check("word story plain-first stands", app.includes("word-story") && app.includes("plainFirst"));
 check("pronunciation pill stands", app.includes("appendPronunciationPill") && app.includes("device voice, aid only"));
+check("meta copy reader-focused", idx.includes("has not had an independent scholarly review") && !idx.includes("outside AI witness") && !idx.includes("relitigated"));
 process.exit(fails ? 1 : 0);
