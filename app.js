@@ -1,3 +1,4 @@
+/* Security v677 (Joshua Dec 29 2026, ChatGPT six, Job 4 of 6): verify recomputes every inline shell script sha256 and matches the CSP script-src hash set exactly - stale hash or unaccounted inline script fails; style-src unsafe-inline named residual. APK 1.0.18/v643. Cache v677. */
 /* First-time v676 (Joshua Dec 29 2026, ChatGPT six, Job 3 of 6): first-reader sitting named concretely (one new reader per Level plus shared-link arrival, read-tap-explain unaided) - journeys machine-checked, not called proven until real readers sit. APK 1.0.18/v643. Cache v676. */
 /* Accessibility v675 (Joshua Dec 29 2026, ChatGPT six, Job 2 of 6): AT check named as a real-device list (TalkBack, NVDA, VoiceOver: Level announcement, More evidence open/close, panel close focus, Prose chapter) - automated harness guards the road, no pass claimed until a person runs it. APK 1.0.18/v643. Cache v675. */
 /* Panel v674 (Joshua Dec 29 2026, ChatGPT six, Job 1 of 6): marked word and focus captured before clearSheetMarkPaint on every close path (Close, backdrop, Escape, Back, CLEAR, origin pill), repainted word re-found by occurrence, place pill only true fallback. APK 1.0.18/v643. Cache v674. */
@@ -5074,7 +5075,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 676;
+const RADAR_BUILD = 677;
 /* Reliability v668: Guide names this copy build mid-task. */
 const guideBuildNoteEl = document.getElementById("guideBuildNote");
 if (guideBuildNoteEl && window.RadarAndroid) guideBuildNoteEl.textContent = "You are in the Android app (1.0.18, carrying Web v643). Newer Web Guide roads may not stand here yet; they arrive with the next APK. Scripture and your place are unaffected.";
@@ -49015,7 +49016,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v676";
+const OFFLINE_CACHE = "radar-reference-completion-v677";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
