@@ -1,3 +1,4 @@
+/* Study v631 (Joshua Dec 29 2026, Gemini buildable study 9.6, Job 3 of 3): Gospels & Acts starter plan — Matthew 28 + Mark 16 + Luke 24 + John 21 + Acts 28 = 117 chapters, exactly 1 a day, exact partition none skipped/doubled, grace/no streaks, finished words name Matthew 1 through Acts 28, backup/merge accept 117. APK 1.0.17/v598. Cache v631. */
 /* First-time v630 (Joshua Dec 29 2026, Gemini buildable first-time 9.6, Job 2 of 3): Guide New here step 3 names Save to Journal verbatim, matching the word panel primary footer button. APK 1.0.17/v598. Cache v630. */
 /* Accessibility v629 (Joshua Dec 29 2026, Gemini buildable accessibility 9.6, Job 1 of 3): Settings Prose reading switch names Alt+P in its label and carries aria-keyshortcuts beside the top toggle, so screen-reader users in Settings see the shortcut without visiting Guide. APK 1.0.17/v598. Cache v629. */
 /* Study v628 (Joshua Dec 29 2026, Gemini buildable study 9.5, Job 3 of 3): New Testament & Psalms starter plan — Psalms 150 then Matthew to Revelation 260 = 410 chapters, exactly 1 chapter a day, exact partition none skipped/doubled, grace/no streaks, finished words name its own range, backup/merge accept 410. APK 1.0.17/v598. Cache v628. */
@@ -5028,7 +5029,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 630;
+const RADAR_BUILD = 631;
 try {
   document.querySelectorAll(".aa-version")
     .forEach(el => {
@@ -43924,7 +43925,15 @@ const PLAN_DEFS = [
   { days: 410, name: "New Testament & Psalms plan",
     pace: "1 chapter a day — Psalms first, then Matthew to Revelation",
     scope: "nt-psalms",
-    range: "Psalm 1 through Revelation 22 (Psalms, then the New Testament)" }
+    range: "Psalm 1 through Revelation 22 (Psalms, then the New Testament)" },
+  /* Study v631: short starter track — Matthew 28 +
+     Mark 16 + Luke 24 + John 21 + Acts 28 = 117
+     chapters, exactly one chapter a day, none
+     skipped or doubled, grace/no streaks. */
+  { days: 117, name: "Gospels & Acts plan",
+    pace: "1 chapter a day — Matthew through Acts",
+    scope: "gospels-acts",
+    range: "Matthew 1 through Acts 28" }
 ];
 const TOTAL_CHAPTERS = BOOKMETA.reduce((sum, b) => sum + b.chapters, 0);
 const CHAPTER_OFFSETS = [];
@@ -43940,10 +43949,14 @@ function chapterRef(globalChapter) {
 }
 function planSequence(days) {
   const def = PLAN_DEFS.find(d => d.days === days);
-  if (!def || def.scope !== "nt-psalms") return null;
+  if (!def || !def.scope) return null;
   const seq = [];
   BOOKMETA.forEach((b, i) => {
-    if (b.name !== "Psalm" && b.testament !== "NT") return;
+    if (def.scope === "nt-psalms" &&
+        b.name !== "Psalm" && b.testament !== "NT") return;
+    if (def.scope === "gospels-acts" &&
+        !["Matthew", "Mark", "Luke", "John", "Acts"]
+          .includes(b.name)) return;
     for (let c = 1; c <= b.chapters; c++)
       seq.push(CHAPTER_OFFSETS[i] + c);
   });
@@ -46203,7 +46216,7 @@ function validateBackupData(data) {
           Object.entries(data.plans.plans)) {
         if (!plain(rec)) return bad("reading plans");
         const planDays = Number(planKey);
-        const doneMax = [90, 180, 365, 410, 730].includes(planDays)
+        const doneMax = [90, 117, 180, 365, 410, 730].includes(planDays)
           ? planDays : 730;
         if ("done" in rec && (!Array.isArray(rec.done) ||
             rec.done.some(n => !intIn(n, 1, doneMax)))) {
@@ -46887,7 +46900,7 @@ function mergeBackupData(local, incoming) {
         ? incoming.plans.plans[k] : null;
       if (!plain(a)) { inner[k] = b; return; }
       if (!plain(b)) { inner[k] = a; return; }
-      const days = [90, 180, 365, 410, 730]
+      const days = [90, 117, 180, 365, 410, 730]
         .includes(Number(k)) ? Number(k) : 730;
       inner[k] = Object.assign({}, b, a, {
         start: dateStrToUTC(a.start) !== null
@@ -48740,7 +48753,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v630";
+const OFFLINE_CACHE = "radar-reference-completion-v631";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
