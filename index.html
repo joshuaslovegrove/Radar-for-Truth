@@ -226,7 +226,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         <button id="settingsListenSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Listen</strong><span id="settingsListenStatus">Normal speed</span></button>
         <button id="settingsBackupSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Backup</strong><span id="settingsBackupStatus">Never backed up</span></button>
         <button id="settingsOfflineSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Offline</strong><span id="settingsOfflineStatus">Offline: checking…</span></button>
-        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v544 · licenses</span></button>
+        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v545 · licenses</span></button>
         <button id="howtoBtn" class="settings-seed-pill settings-guide-seed" type="button"
           data-guide-context="settings" aria-haspopup="dialog"
           aria-expanded="false" aria-controls="seedPopup"
@@ -323,12 +323,6 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
             <button id="dualBackupBtn" class="btn secondary-action" type="button">Backup + readable copy</button>
             <span class="note" id="archiveStatus" role="status"></span>
           </div>
-          <div class="backup-row">
-            <span class="backup-row-label">Forever copies:</span>
-            <button id="archiveZipBtn" class="btn secondary-action" type="button">Download portable archive (.zip)</button>
-            <button id="dualBackupBtn" class="btn secondary-action" type="button">Backup + readable copy</button>
-            <span class="note" id="archiveStatus" role="status"></span>
-          </div>
         </div>
         <input id="importBackupFile" type="file" accept=".json,application/json" class="hidden" aria-label="Choose a Radar backup file to import">
         <div id="importDecrypt" class="hidden">
@@ -405,7 +399,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
       </details>
       <div id="androidApkRoad">
       <p class="aa-label">Android app</p>
-      <p class="note">About 40 MB · zero permissions.</p><details class="honesty-fold"><summary>Why?</summary><p class="note">The Android app is the steadiest home for Radar — free, no account, stored on the phone, not the browser.</p></details>
+      <p class="note">About 40 MB · zero permissions · same signing key every update. Obtainium can auto-update from GitHub releases; F-Droid prepared, not yet published.</p><details class="honesty-fold"><summary>Why?</summary><p class="note">The Android app is the steadiest home for Radar — free, no account, stored on the phone, not the browser.</p></details>
       <details class="honesty-fold">
         <summary>Why the app is steadier</summary>
         <p class="note">Download it here — nobody has to send it to you. Your journal and library live in the app's own
@@ -464,7 +458,7 @@ What happened, or what I wish for:</textarea>
       </div>
       <div id="settingsSourcesBody" class="settings-popup-body hidden">
         <p class="study-popup-intro">Sources labeled · never guessed.</p>
-        <p class="aa-version">Radar for Truth — v544</p>
+        <p class="aa-version">Radar for Truth — v545</p>
         <p class="note"><button class="btn check-android-update" type="button">Check for a newer Android app</button> — tap only; nothing sent.</p>
         <p class="note check-android-status" role="status"></p>
       <div class="sources-short">
