@@ -1,3 +1,4 @@
+/* v571 Cache migration (build announcement 571). */
 /* v570 Verification (build announcement 570). */
 /* v569 Privacy retention (build announcement 569). */
 /* v567 Security durability (build announcement 567). */
@@ -912,7 +913,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v570";
+const CACHE = "radar-reference-completion-v571";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
@@ -952,7 +953,19 @@ self.addEventListener("activate", e => {
   e.waitUntil(caches.keys().then(async keys => {
     const fresh = await caches.open(CACHE);
     for (const key of keys) {
-      if (key === CACHE) continue;
+      /* Namespace isolation v571: caches are
+         origin-wide and Radar shares this origin
+         with other apps (Trail). Only Radar's own
+         caches are ever migrated or retired. */
+      if (key === CACHE || !key.startsWith("radar-")) continue;
+      /* Migration failure v571: the old cache is
+         deleted only after every data shard in it
+         is proven present in the new cache. Any
+         failure (quota, unreadable entry) retains
+         the old cache whole, so offline shards
+         keep serving from it; the next update
+         retries the migration. */
+      let complete = true;
       try {
         const old = await caches.open(key);
         for (const req of await old.keys()) {
@@ -960,10 +973,12 @@ self.addEventListener("activate", e => {
               .includes("/data/")) continue;
           if (await fresh.match(req)) continue;
           const hit = await old.match(req);
-          if (hit) await fresh.put(req, hit);
+          if (!hit) { complete = false; continue; }
+          await fresh.put(req, hit);
+          if (!(await fresh.match(req))) complete = false;
         }
-      } catch (err) { /* old cache unreadable */ }
-      await caches.delete(key);
+      } catch (err) { complete = false; }
+      if (complete) await caches.delete(key);
     }
   }).then(() => self.clients.claim())
     .then(() => self.clients.matchAll(
@@ -977,10 +992,15 @@ self.addEventListener("activate", e => {
          claim() already fired. */
       try {
         client.postMessage({ type: "radar-build-active",
-          build: 570 });
+          build: 571 });
       } catch (e) { /* tab already gone */ }
     })).catch(() => {}));
 });
+async function matchCurrent(req, opts) {
+  const current = await caches.open(CACHE);
+  return (await current.match(req, opts)) ||
+    caches.match(req, opts);
+}
 self.addEventListener("fetch", e => {
   if (e.request.method !== "GET") return;
   const url = new URL(e.request.url);
@@ -996,7 +1016,7 @@ self.addEventListener("fetch", e => {
        Trail switch was the return hang. New builds arrive
        by cache-version bump + install precache (reload). */
     e.respondWith(
-      caches.match(e.request, { ignoreSearch: true }).then(hit => {
+      matchCurrent(e.request, { ignoreSearch: true }).then(hit => {
         const refresh = fetch(e.request.url, { cache: "no-cache" })
           .then(res => {
             if (res.ok) {
@@ -1006,7 +1026,7 @@ self.addEventListener("fetch", e => {
             return res;
           });
         if (hit) { e.waitUntil(refresh.catch(() => {})); return hit; }
-        return refresh.catch(() => caches.match("index.html"));
+        return refresh.catch(() => matchCurrent("index.html"));
       })
     );
     return;
@@ -1019,7 +1039,7 @@ self.addEventListener("fetch", e => {
      revalidate behind it, next load is fresh. */
   if (isNetworkFirst(url)) {
     e.respondWith(
-      caches.match(e.request).then(hit => {
+      matchCurrent(e.request).then(hit => {
         const refresh = fetch(e.request.url,
           { cache: "no-cache" }).then(res => {
             if (res.ok) {
@@ -1039,7 +1059,7 @@ self.addEventListener("fetch", e => {
     return;
   }
   e.respondWith(
-    caches.match(e.request).then(hit => hit || fetch(e.request).then(res => {
+    matchCurrent(e.request).then(hit => hit || fetch(e.request).then(res => {
       if (res.ok) {
         const copy = res.clone();
         caches.open(CACHE).then(c => c.put(e.request, copy));

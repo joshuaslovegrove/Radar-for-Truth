@@ -1,3 +1,4 @@
+/* Cache migration v571 (Joshua Dec 28 2026 11:18 PM): service-worker activation retains the old Radar cache whole when any data-shard copy fails or cannot be proven in the new cache, deleting only after complete verified migration; activation touches only radar- caches, never other apps sharing this origin. Fetch prefers the current cache, falling back to a retained old cache so offline shards keep serving. Fact-checked standing: storage persist/quota refusal named, Secure Folder portability documented v570, clearing-site-data warning named, old-backup import validated, magnification/Easy Reading, search/concordance counting rule named v564. Cache v571. */
 /* Verification v570 (Joshua Dec 28 2026 11:13 PM): Secure Folder lifecycle documented in Guide Android road (folder lock is a second lock, folder copy keeps separate journal/place, export backup before moving, update over top inside folder). Fact-checked standing: CSP meta frame-src none with frame-ancestors not claimed (GitHub Pages cannot set that header here), bidi strip removes override/isolate controls only so Hebrew/Greek stand, journal 120 cap render-only with search/export/restore over every entry, offline partial counts named with top-up, backup validate-before-touch, share titles/filenames carry no note text, canonical BSB shell/stubs byte-exact. Cache v570. */
 /* Privacy retention v569 (Joshua Dec 28 2026 11:06 PM): the 120 journal cap is render-only and now says every match stays saved, nothing pruned; locking also clears the journal recall snippet and Study saved-word return (PIN-locked plain entries surfaced there), savedWordReturns rests while locked; CSP adds frame-src none (no frames in Radar; frame-ancestors cannot ride a meta tag); markdown export strips bidi override controls so imported words cannot spoof direction in a viewer. Fact-checked standing: delete two-tap explicit and search reads fresh, share routes carry Scripture/word help only, request/diagnostic carry version place level device only with do-not-attach-journal named, journal display text nodes, CSP base-uri/form-action/object-src already stood. Cache v569. */
 /* Sensitive state v568 (Joshua Dec 28 2026 10:59 PM): locking clears sensitive DOM (entries, draft box, filter, note peek, search strip, note dots) not just CSS hiding, draft restored on unlock; word Share never carries a private journal note (it leaked even PIN-locked); encrypted multi-tab merge preserves same-entry conflicts as an other-tab copy and accepts other-tab deletions of unchanged entries instead of silently overwriting/resurrecting; CSP meta confines scripts/styles/connect to self (inline shell scripts kept); journal filter render capped at 120 entries with refine note. Fact-checked standing: search strip and note dots already respect lock, plan next portion from check marks not calendar, storage persist/quota refusal named, plain journal actions fresh-read. Cache v568. */
@@ -4899,7 +4900,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 570;
+const RADAR_BUILD = 571;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -46009,7 +46010,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v570";
+const OFFLINE_CACHE = "radar-reference-completion-v571";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
