@@ -1,3 +1,4 @@
+/* Ease v633 (Joshua Dec 29 2026, Gemini buildable ease 9.7, Job 2 of 3): Guide Quick reference Listen & Search names the Search keyboard shortcut (/ or Ctrl/⌘ K) beside Search, so keyboard users find instant search in the primary Quick reference path. APK 1.0.17/v598. Cache v633. */
 /* Study v632 (Joshua Dec 29 2026, Gemini buildable study 9.7, Job 1 of 3): Psalms & Proverbs starter plan — Psalms 150 + Proverbs 31 = 181 chapters, exactly 1 a day, exact partition none skipped/doubled, grace/no streaks, finished words name Psalm 1 through Proverbs 31, backup/merge accept 181. APK 1.0.17/v598. Cache v632. */
 /* Study v631 (Joshua Dec 29 2026, Gemini buildable study 9.6, Job 3 of 3): Gospels & Acts starter plan — Matthew 28 + Mark 16 + Luke 24 + John 21 + Acts 28 = 117 chapters, exactly 1 a day, exact partition none skipped/doubled, grace/no streaks, finished words name Matthew 1 through Acts 28, backup/merge accept 117. APK 1.0.17/v598. Cache v631. */
 /* First-time v630 (Joshua Dec 29 2026, Gemini buildable first-time 9.6, Job 2 of 3): Guide New here step 3 names Save to Journal verbatim, matching the word panel primary footer button. APK 1.0.17/v598. Cache v630. */
@@ -5030,7 +5031,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 632;
+const RADAR_BUILD = 633;
 try {
   document.querySelectorAll(".aa-version")
     .forEach(el => {
@@ -48764,7 +48765,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v632";
+const OFFLINE_CACHE = "radar-reference-completion-v633";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library

@@ -11988,3 +11988,4 @@ included; older build order stands above.
 - v630 First-time (Joshua Dec 29 2026, Gemini buildable first-time 9.6, Job 2 of 3): Guide New here step 3 names Save to Journal verbatim, matching the word panel button. APK stays 1.0.17 carrying Web v598. Cache v630.
 - v631 Study (Joshua Dec 29 2026, Gemini buildable study 9.6, Job 3 of 3): Gospels & Acts starter plan — 117 chapters, exactly 1 a day, exact partition, grace/no streaks. APK stays 1.0.17 carrying Web v598. Cache v631.
 - v632 Study (Joshua Dec 29 2026, Gemini buildable study 9.7, Job 1 of 3): Psalms & Proverbs starter plan — 181 chapters, exactly 1 a day, exact partition, grace/no streaks. APK stays 1.0.17 carrying Web v598. Cache v632.
+- v633 Ease (Joshua Dec 29 2026, Gemini buildable ease 9.7, Job 2 of 3): Guide Quick reference Listen & Search names the Search shortcut (/ or Ctrl/⌘ K) beside Search. APK stays 1.0.17 carrying Web v598. Cache v633.
