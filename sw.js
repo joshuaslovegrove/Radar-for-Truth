@@ -1,3 +1,4 @@
+/* v641 /* Ease v641 (Joshua Dec 29 2026, Gemini buildable ease 9.8, Job 1 of 3): Guide Jump to an answer gains a Prose reading chip opening Screen reader? Prose reading directly, so screen-reader and keyboard readers find Alt+P plain text without hunting. APK 1.0.17/v598. Cache v641. (build announcement 641). */
 /* v640 /* Evidence v640 (Joshua Dec 29 2026, Gemini buildable evidence 9.8, Job 3 of 3) (build announcement 640). */
 /* v639 /* Ease v639 (Joshua Dec 29 2026, Gemini buildable ease 9.8, Job 2 of 3) (build announcement 639). */
 /* v638 /* Study v638 (Joshua Dec 29 2026, Gemini buildable study 9.8, Job 1 of 3) (build announcement 638). */
@@ -966,7 +967,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v640";
+const CACHE = "radar-reference-completion-v641";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
@@ -1046,7 +1047,7 @@ self.addEventListener("activate", e => {
          claim() already fired. */
       try {
         client.postMessage({ type: "radar-build-active",
-          build: 640 });
+          build: 641 });
       } catch (e) { /* tab already gone */ }
     })).catch(() => {})));
 });
