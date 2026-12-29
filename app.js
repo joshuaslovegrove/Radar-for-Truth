@@ -1,3 +1,4 @@
+/* Study v628 (Joshua Dec 29 2026, Gemini buildable study 9.5, Job 3 of 3): New Testament & Psalms starter plan — Psalms 150 then Matthew to Revelation 260 = 410 chapters, exactly 1 chapter a day, exact partition none skipped/doubled, grace/no streaks, finished words name its own range, backup/merge accept 410. APK 1.0.17/v598. Cache v628. */
 /* First-time v627 (Joshua Dec 29 2026, Gemini buildable first-time 9.5, Job 2 of 3): selected Level one-line goal/scope preview stands directly under the Settings Level pills, static in the page before script runs and repainted on every tap, aria-describedby on the pill group. APK 1.0.17/v598. Cache v627. */
 /* Accessibility v626 (Joshua Dec 29 2026, Gemini buildable accessibility 9.5, Job 1 of 3): Alt+P toggles Prose reading mid-chapter keeping exact verse/word focus and scroll place, named in Guide Keyboard shortcuts and the Screen reader entry, aria-keyshortcuts on the top toggle; never fires while typing. APK 1.0.17/v598. Cache v626. */
 /* Privacy v625 (Joshua Dec 29 2026, Gemini buildable privacy 9.5, Job 3 of 3): Journal More gains Export matching entries (.md) while a search/tag filter stands - count on the button, file names its filter and count, rest of journal stays out, plain-export warning and recovery check stand, locked journal no road. APK 1.0.17/v598. Cache v625. */
@@ -5025,7 +5026,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 627;
+const RADAR_BUILD = 628;
 try {
   document.querySelectorAll(".aa-version")
     .forEach(el => {
@@ -14330,7 +14331,7 @@ function buildPlanPreview(def) {
   const inUse = def.days === planState.active;
   const nextDay = rec ? nextUndoneDay(rec, def.days) : 1;
   const nextText = nextDay === null
-    ? "All portions checked off — Genesis 1 through Revelation 22."
+    ? "All portions checked off — " + planRangeLabel(def.days) + "."
     : "Next portion: Day " + nextDay + " — " +
       portionLabel(planPortion(def.days, nextDay)) + ".";
   const body = studyPreviewBody(
@@ -15371,7 +15372,7 @@ function buildStudyPopupBody(seed) {
   }
 
   /* Plans */
-  intro.textContent = "Whole Bible, your pace.";
+  intro.textContent = "Your pace, no streaks.";
   const activeDef = PLAN_DEFS.find(d => d.days === planState.active) ||
     PLAN_DEFS[2];
   const activeRec = planState.plans[activeDef.days];
@@ -15385,7 +15386,7 @@ function buildStudyPopupBody(seed) {
       ? "✓ Plan finished — " + activeDef.name
       : "Next portion — Day " + nextDay + " of " + activeDef.days,
     nextDay === null
-      ? "Genesis 1 through Revelation 22, checked off."
+      ? planRangeLabel(activeDef.days) + ", checked off."
       : portionLabel(planPortion(activeDef.days, nextDay)),
     activeDone + " of " + activeDef.days + " read ✓",
     () => {
@@ -43906,10 +43907,22 @@ function migrateCheckinsToJournal() {
    Missed days lose nothing; the next portion is simply the
    next undone one. Finished portions stay checked off ✓. */
 const PLAN_DEFS = [
-  { days: 90,  name: "90-day plan",  pace: "about 13 chapters a day" },
-  { days: 180, name: "180-day plan", pace: "about 7 chapters a day" },
-  { days: 365, name: "1-year plan",  pace: "about 3–4 chapters a day" },
-  { days: 730, name: "2-year plan",  pace: "about 1–2 chapters a day" }
+  { days: 90,  name: "90-day plan",  pace: "about 13 chapters a day",
+    range: "Genesis 1 through Revelation 22" },
+  { days: 180, name: "180-day plan", pace: "about 7 chapters a day",
+    range: "Genesis 1 through Revelation 22" },
+  { days: 365, name: "1-year plan",  pace: "about 3–4 chapters a day",
+    range: "Genesis 1 through Revelation 22" },
+  { days: 730, name: "2-year plan",  pace: "about 1–2 chapters a day",
+    range: "Genesis 1 through Revelation 22" },
+  /* Study v628: starter track — Psalms (150) then
+     Matthew to Revelation (260) = 410 chapters,
+     exactly one chapter a day, none skipped or
+     doubled, grace/no streaks like every plan. */
+  { days: 410, name: "New Testament & Psalms plan",
+    pace: "1 chapter a day — Psalms first, then Matthew to Revelation",
+    scope: "nt-psalms",
+    range: "Psalm 1 through Revelation 22 (Psalms, then the New Testament)" }
 ];
 const TOTAL_CHAPTERS = BOOKMETA.reduce((sum, b) => sum + b.chapters, 0);
 const CHAPTER_OFFSETS = [];
@@ -43923,11 +43936,36 @@ function chapterRef(globalChapter) {
   }
   return [lo, globalChapter - CHAPTER_OFFSETS[lo]];
 }
+function planSequence(days) {
+  const def = PLAN_DEFS.find(d => d.days === days);
+  if (!def || def.scope !== "nt-psalms") return null;
+  const seq = [];
+  BOOKMETA.forEach((b, i) => {
+    if (b.name !== "Psalm" && b.testament !== "NT") return;
+    for (let c = 1; c <= b.chapters; c++)
+      seq.push(CHAPTER_OFFSETS[i] + c);
+  });
+  /* Psalms stand before the New Testament in the
+     book order already; sequence is exact partition
+     of 150 + 260 = 410 chapters. */
+  return seq;
+}
 function planPortion(days, day) {
+  const seq = planSequence(days);
+  if (seq) {
+    const g = seq[day - 1];
+    return { day, from: g, to: g, count: 1,
+             start: chapterRef(g), end: chapterRef(g) };
+  }
   const from = Math.floor((day - 1) * TOTAL_CHAPTERS / days) + 1;
   const to = Math.floor(day * TOTAL_CHAPTERS / days);
   return { day, from, to, count: to - from + 1,
            start: chapterRef(from), end: chapterRef(to) };
+}
+function planRangeLabel(days) {
+  const def = PLAN_DEFS.find(d => d.days === days);
+  return def && def.range ? def.range
+    : "Genesis 1 through Revelation 22";
 }
 function portionLabel(p) {
   const sb = BOOKMETA[p.start[0]].name, eb = BOOKMETA[p.end[0]].name;
@@ -43939,7 +43977,7 @@ function portionLabel(p) {
   return sb + " " + p.start[1] + " – " + eb + " " + p.end[1];
 }
 /* exposed for verification and debugging; read-only helpers */
-window.RADAR_PLANS = { PLAN_DEFS, TOTAL_CHAPTERS, planPortion, portionLabel, chapterRef };
+window.RADAR_PLANS = { PLAN_DEFS, TOTAL_CHAPTERS, planPortion, planSequence, planRangeLabel, portionLabel, chapterRef };
 
 function todayStr() {
   const d = new Date();
@@ -44067,8 +44105,9 @@ function renderPortionBar() {
     const done = document.createElement("p");
     done.className = "portion-done";
     done.setAttribute("role", "status");
-    done.textContent = "✓ Plan complete — Genesis 1 through " +
-      "Revelation 22. Grace with setbacks. " +
+    done.textContent = "✓ Plan complete — " +
+      planRangeLabel(planContext.days) +
+      ". Grace with setbacks. " +
       "The journey always continues.";
     bar.appendChild(done);
     return;
@@ -44227,8 +44266,8 @@ function renderPlans() {
   if (nextDay === null) {
     els.planNextHeading.textContent = "✓ Plan finished";
     els.planNextRange.textContent = "All " + activeDef.days +
-      " portions checked off — Genesis 1 through Revelation 22.";
-    els.planNextNote.textContent = "The journey through the whole Bible " +
+      " portions checked off — " + planRangeLabel(activeDef.days) + ".";
+    els.planNextNote.textContent = "The journey " +
       "is complete on this plan. Rest, open the full schedule below " +
       "to reread a portion, or restart the plan whenever you like. " +
       "Grace with setbacks. The journey always continues.";
@@ -46162,7 +46201,7 @@ function validateBackupData(data) {
           Object.entries(data.plans.plans)) {
         if (!plain(rec)) return bad("reading plans");
         const planDays = Number(planKey);
-        const doneMax = [90, 180, 365, 730].includes(planDays)
+        const doneMax = [90, 180, 365, 410, 730].includes(planDays)
           ? planDays : 730;
         if ("done" in rec && (!Array.isArray(rec.done) ||
             rec.done.some(n => !intIn(n, 1, doneMax)))) {
@@ -46846,7 +46885,7 @@ function mergeBackupData(local, incoming) {
         ? incoming.plans.plans[k] : null;
       if (!plain(a)) { inner[k] = b; return; }
       if (!plain(b)) { inner[k] = a; return; }
-      const days = [90, 180, 365, 730]
+      const days = [90, 180, 365, 410, 730]
         .includes(Number(k)) ? Number(k) : 730;
       inner[k] = Object.assign({}, b, a, {
         start: dateStrToUTC(a.start) !== null
@@ -48699,7 +48738,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v627";
+const OFFLINE_CACHE = "radar-reference-completion-v628";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library

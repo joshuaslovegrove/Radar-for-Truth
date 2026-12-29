@@ -192,7 +192,7 @@ with it will anchor them. Especially in this modern world.
   numbers and editorial headings rest, every word
   still taps, no second text bundled.
 - @ scripture-reference chips that tap straight to the verse
-- Reading plans: 90 / 180 / 1-year / 2-year.
+- Reading plans: 90 / 180 / 1-year / 2-year whole Bible, plus New Testament & Psalms (410 days, 1 chapter a day).
   Grace, no streaks. The journey always continues.
 - Words doctrine hangs on: 20 load-bearing words,
   simple definition first, one Old Testament and one
@@ -11983,3 +11983,4 @@ included; older build order stands above.
 - v625 Privacy (Joshua Dec 29 2026, Gemini buildable privacy 9.5, Job 3 of 3): Journal More gains Export matching entries (.md) while a search/tag filter stands — count on the button, file names its filter and count, rest of journal stays out, plain-export warning and recovery check stand, locked journal no road. APK stays 1.0.17 carrying Web v598. Cache v625.
 - v626 Accessibility (Joshua Dec 29 2026, Gemini buildable accessibility 9.5, Job 1 of 3): Alt+P toggles Prose reading mid-chapter keeping exact verse/word focus and scroll place, named in Guide Keyboard shortcuts and the Screen reader entry; never fires while typing. APK stays 1.0.17 carrying Web v598. Cache v626.
 - v627 First-time (Joshua Dec 29 2026, Gemini buildable first-time 9.5, Job 2 of 3): selected Level one-line goal/scope preview stands directly under the Settings Level pills, static before script runs, repainted on every tap. APK stays 1.0.17 carrying Web v598. Cache v627.
+- v628 Study (Joshua Dec 29 2026, Gemini buildable study 9.5, Job 3 of 3): New Testament & Psalms starter plan — Psalms 150 then Matthew to Revelation 260 = 410 chapters, exactly 1 a day, exact partition, grace/no streaks. APK stays 1.0.17 carrying Web v598. Cache v628.
