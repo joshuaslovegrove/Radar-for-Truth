@@ -1,3 +1,4 @@
+/* Evidence v691 (Joshua Dec 29 2026, ChatGPT six, Job 6 of 6): provenance register machine-checked for edition license attribution distinctions and Utley absence, original BSB pull and scholarly review still named outstanding. APK 1.0.18/v643. Cache v691. */
 /* Security v690 (Joshua Dec 29 2026, ChatGPT six, Job 5 of 6): CSP style-src drops unsafe-inline - the two inline style attributes moved to classes, no style element or generated style attribute stands. APK 1.0.18/v643. Cache v690. */
 /* First-time v689 (Joshua Dec 29 2026, ChatGPT six, Job 4 of 6): first-reader sitting names record fields and treats pauses as findings, still not called proven. APK 1.0.18/v643. Cache v689. */
 /* Accessibility v688 (Joshua Dec 29 2026, ChatGPT six, Job 3 of 6): AT real-device list covers every panel close path including drag and names result fields to record, still no pass claimed. APK 1.0.18/v643. Cache v688. */
@@ -1013,7 +1014,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v690";
+const CACHE = "radar-reference-completion-v691";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
@@ -1093,7 +1094,7 @@ self.addEventListener("activate", e => {
          claim() already fired. */
       try {
         client.postMessage({ type: "radar-build-active",
-          build: 690 });
+          build: 691 });
       } catch (e) { /* tab already gone */ }
     })).catch(() => {})));
 });
