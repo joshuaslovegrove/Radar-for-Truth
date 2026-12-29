@@ -142,14 +142,14 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
       </div>
       <div class="settings-core-row settings-choice-row level-choice-row">
         <span class="settings-switch-label" id="aaDiveModeLabel">Level <span class="settings-effect">how much shows</span></span>
-        <div class="aa-row dive-mode-row settings-choice-control" role="group" aria-labelledby="aaDiveModeLabel">
+        <div class="aa-row dive-mode-row settings-choice-control" role="group" aria-labelledby="aaDiveModeLabel" aria-describedby="diveModeNote">
           <button id="diveModeKid" class="btn aa-third" type="button" aria-pressed="false" aria-label="Level: Kid">Kid</button>
           <button id="diveModeLight" class="btn aa-third" type="button" aria-pressed="true" aria-label="Level: Guided">Guided</button>
           <button id="diveModeExpand" class="btn aa-third" type="button" aria-pressed="false" aria-label="Level: Expand">Expand</button>
           <button id="diveModeHeavy" class="btn aa-third" type="button" aria-pressed="false" aria-label="Level: Reference">Reference</button>
         </div>
       </div>
-      <p class="aa-note settings-session-note hidden" id="diveModeNote" role="status"></p>
+      <p class="aa-note settings-session-note" id="diveModeNote" role="status">Guided: the teacher — about 10–15% of what Reference holds for a word, teaching how to use the resources. Goal: Learn the tools.</p>
       <!-- First-time + accessibility v598: Easy reading
            is a reading setting, core beside Prose and
            scrubber, not buried in Advanced. -->
@@ -232,7 +232,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         <button id="settingsListenSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Listen</strong><span id="settingsListenStatus">Normal speed</span></button>
         <button id="settingsBackupSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Backup</strong><span id="settingsBackupStatus">Your copy, your hands</span></button>
         <button id="settingsOfflineSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Offline</strong><span id="settingsOfflineStatus">Offline: checking…</span></button>
-        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">Web v626 · licenses</span></button>
+        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">Web v627 · licenses</span></button>
         <button id="howtoBtn" class="settings-seed-pill settings-guide-seed" type="button"
           data-guide-context="settings" aria-haspopup="dialog"
           aria-expanded="false" aria-controls="seedPopup"
@@ -481,7 +481,7 @@ What happened, or what I wish for:</textarea>
       </div>
       <div id="settingsSourcesBody" class="settings-popup-body hidden">
         <p class="study-popup-intro">Sources labeled · never guessed.</p>
-        <p class="aa-version">Radar for Truth — Web v626</p>
+        <p class="aa-version">Radar for Truth — Web v627</p>
         <p class="note"><button class="btn check-android-update" type="button">Check for a newer Android app</button> — tap only; nothing sent.</p>
         <p class="note check-android-status" role="status"></p>
       <div class="sources-short">

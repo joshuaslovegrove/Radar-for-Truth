@@ -1,3 +1,4 @@
+/* First-time v627 (Joshua Dec 29 2026, Gemini buildable first-time 9.5, Job 2 of 3): selected Level one-line goal/scope preview stands directly under the Settings Level pills, static in the page before script runs and repainted on every tap, aria-describedby on the pill group. APK 1.0.17/v598. Cache v627. */
 /* Accessibility v626 (Joshua Dec 29 2026, Gemini buildable accessibility 9.5, Job 1 of 3): Alt+P toggles Prose reading mid-chapter keeping exact verse/word focus and scroll place, named in Guide Keyboard shortcuts and the Screen reader entry, aria-keyshortcuts on the top toggle; never fires while typing. APK 1.0.17/v598. Cache v626. */
 /* Privacy v625 (Joshua Dec 29 2026, Gemini buildable privacy 9.5, Job 3 of 3): Journal More gains Export matching entries (.md) while a search/tag filter stands - count on the button, file names its filter and count, rest of journal stays out, plain-export warning and recovery check stand, locked journal no road. APK 1.0.17/v598. Cache v625. */
 /* Word panel v624 (Joshua Dec 29 2026, Gemini buildable word panel 9.5, Job 2 of 3): Thayer (1889) gains Compare Thayer / Abbott-Smith in Reference like Gesenius/Fuerst Compare / BDB - full articles and covered-under forms, Abbott-Smith (1922) senses beside Thayer neither above the other, absence named not filled. APK 1.0.17/v598. Cache v624. */
@@ -5024,7 +5025,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 626;
+const RADAR_BUILD = 627;
 try {
   document.querySelectorAll(".aa-version")
     .forEach(el => {
@@ -12358,6 +12359,12 @@ function doorsOpenedLine() {
     ". No streaks, no guilt — level up " +
     "when it feels done, your call.";
 }
+/* First-time v627: one-line Level preview stands
+   directly under the Settings pills, static before
+   script runs, repainted on every Level tap. */
+function levelPreviewLine(mode) {
+  return DIVE_MODE_NOTES[mode] + " " + LEVEL_GOALS[mode];
+}
 function applyDiveMode() {
   document.documentElement.dataset.diveMode = diveMode;
   /* Mode walks v72: Settings and Help paint from the
@@ -12378,8 +12385,7 @@ function applyDiveMode() {
      still names saved-vs-session after it. */
   if (els.diveModeNote) {
     els.diveModeNote.textContent =
-      DIVE_MODE_NOTES[diveMode] + " " +
-      LEVEL_GOALS[diveMode] +
+      levelPreviewLine(diveMode) +
       "" +
       (sessionDiveMode
         ? " " + MODE_LABELS[diveMode] +
@@ -48693,7 +48699,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v626";
+const OFFLINE_CACHE = "radar-reference-completion-v627";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
