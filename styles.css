@@ -446,16 +446,16 @@ html[data-dive-mode="kid"] .word::after{
    language (solid traced, dotted untraced). */
 .word.plain-word, .plain-example{
   text-decoration-line:underline; text-decoration-style:dotted;
-  text-decoration-thickness:1px; text-underline-offset:4px;
-  text-decoration-color:color-mix(in srgb, currentColor 55%, transparent); /* v526: was 28% (1.75-2.26:1), now >=3.4:1 */
+  text-decoration-thickness:2px; text-underline-offset:4px;
+  text-decoration-color:color-mix(in srgb, currentColor 62%, transparent); /* v681: dot contrast floor, same 62% as solid */
 }
 /* Translator alignment v528: dashed = aligned in this
    verse (Berean tables), a third shape beside solid
    traced and dotted untraced — never color alone. */
 .word.align-word, .align-example{
   text-decoration-line:underline; text-decoration-style:dashed;
-  text-decoration-thickness:1px; text-underline-offset:4px;
-  text-decoration-color:color-mix(in srgb, currentColor 55%, transparent);
+  text-decoration-thickness:2px; text-underline-offset:4px;
+  text-decoration-color:color-mix(in srgb, currentColor 62%, transparent); /* v681 floor */
 }
 .word.align-word:hover{
   text-decoration-style:dashed; text-decoration-thickness:2px;

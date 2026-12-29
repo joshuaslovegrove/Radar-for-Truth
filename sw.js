@@ -1,3 +1,4 @@
+/* Accessibility v681 (Joshua Dec 29 2026, Meta six lowest, Job 2 of 6): dotted and dashed word marks meet a 62 percent contrast floor at 2px, screen-reader status is latest-wins by sequence so stale messages never overwrite newer ones, and the reading-text control spoken name keeps the full Choose reading text object. APK 1.0.18/v643. Cache v681. */
 /* First-time v680 (Joshua Dec 29 2026, Meta six lowest, Job 1 of 6): Not yet traced note waits until Done after first success at full size and Done Level control previews Levels in Settings with nothing changing until a Level is tapped. APK 1.0.18/v643. Cache v680. */
 /* Evidence v679 (Joshua Dec 29 2026, ChatGPT six, Job 6 of 6): provenance snapshot honesty - Dec 23-26 comparisons match bundle to source on those dates, do not reconstruct the original pull; checksum identifies this copy, not an upstream release; scholarly review still outstanding. APK 1.0.18/v643. Cache v679. */
 /* Reliability v678 (Joshua Dec 29 2026, ChatGPT six, Job 5 of 6): verify itself executes the encrypted-backup round-trip (PBKDF2 310000 AES-256-GCM envelope, right password restores exact fixture, wrong password and tampered ciphertext refused), not just UI strings. APK 1.0.18/v643. Cache v678. */
@@ -1003,7 +1004,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v680";
+const CACHE = "radar-reference-completion-v681";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
@@ -1083,7 +1084,7 @@ self.addEventListener("activate", e => {
          claim() already fired. */
       try {
         client.postMessage({ type: "radar-build-active",
-          build: 680 });
+          build: 681 });
       } catch (e) { /* tab already gone */ }
     })).catch(() => {})));
 });

@@ -1,3 +1,4 @@
+/* Accessibility v681 (Joshua Dec 29 2026, Meta six lowest, Job 2 of 6): dotted and dashed word marks meet a 62 percent contrast floor at 2px, screen-reader status is latest-wins by sequence so stale messages never overwrite newer ones, and the reading-text control spoken name keeps the full Choose reading text object. APK 1.0.18/v643. Cache v681. */
 /* First-time v680 (Joshua Dec 29 2026, Meta six lowest, Job 1 of 6): Not yet traced note waits until Done after first success at full size and Done Level control previews Levels in Settings with nothing changing until a Level is tapped. APK 1.0.18/v643. Cache v680. */
 /* Evidence v679 (Joshua Dec 29 2026, ChatGPT six, Job 6 of 6): provenance snapshot honesty - Dec 23-26 comparisons match bundle to source on those dates, do not reconstruct the original pull; checksum identifies this copy, not an upstream release; scholarly review still outstanding. APK 1.0.18/v643. Cache v679. */
 /* Reliability v678 (Joshua Dec 29 2026, ChatGPT six, Job 5 of 6): verify itself executes the encrypted-backup round-trip (PBKDF2 310000 AES-256-GCM envelope, right password restores exact fixture, wrong password and tampered ciphertext refused), not just UI strings. APK 1.0.18/v643. Cache v678. */
@@ -5078,7 +5079,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 680;
+const RADAR_BUILD = 681;
 /* Reliability v668: Guide names this copy build mid-task. */
 const guideBuildNoteEl = document.getElementById("guideBuildNote");
 if (guideBuildNoteEl && window.RadarAndroid) guideBuildNoteEl.textContent = "You are in the Android app (1.0.18, carrying Web v643). Newer Web Guide roads may not stand here yet; they arrive with the next APK. Scripture and your place are unaffected.";
@@ -12313,7 +12314,7 @@ function paintReadingTierBtn() {
   btn.textContent = "Choose reading text: " +
     READING_TIERS[standing][0] + " \u25be";
   btn.title = "Choose the reading text \u2014 not the text size";
-  btn.setAttribute("aria-label", "Reading text: " +
+  btn.setAttribute("aria-label", "Choose reading text: " +
     READING_TIERS[standing][1] +
     ". Tap to choose the reading tier" +
     (diveMode === "light"
@@ -12597,6 +12598,7 @@ function restoreLevelPlace(place) {
   attempt();
 }
 let announceSrTimer = null;
+let announceSrSeq = 0; /* Accessibility v681 latest-wins */
 function announceSr(msg) {
   const el = document.getElementById("srAnnounce");
   if (!el) return;
@@ -12604,8 +12606,10 @@ function announceSr(msg) {
      time - a newer message replaces a pending
      one instead of queueing behind it. */
   if (announceSrTimer) clearTimeout(announceSrTimer);
+  const seq = ++announceSrSeq;
   el.textContent = "";
   announceSrTimer = setTimeout(() => {
+    if (seq !== announceSrSeq) return;
     announceSrTimer = null;
     el.textContent = msg;
   }, 30);
@@ -49025,7 +49029,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v680";
+const OFFLINE_CACHE = "radar-reference-completion-v681";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
