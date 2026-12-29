@@ -1,3 +1,4 @@
+/* Uncertainty v576 (Joshua Dec 28 2026 11:49 PM): the 372 alignNone entries now carry their caution standing in the glance in every mode — Kid and Reader Mode included — instead of only behind the Why-this-count pill, the Kid why-meaning line no longer claims a checked mapping for them, the traced-layer credit and word Share name the uncertain mapping instead of calling it aligned, Hebrew final letters fold in headword search (positional forms of the same letter), and a mixed script-plus-Strong's query must match both instead of silently ignoring the number. Fact-checked standing: all 372 alignNone already certainty uncertain, untagged bracketed/blank verses labeled in Read and morphology, tier numbering/doxology labels, lexicon editions at point of use, plan portions partition 1,189 chapters, Kid retelling labels, request template carries no journal. Cache v576. */
 /* Token alignment v575 (Joshua Dec 28 2026 11:43 PM): verify now proves the anchored verse's morphology actually tags the entry's Strong's number for every aligned and first-aligned traced entry — the one miss it caught, regards G5426 anchored at Romans 14:5 where the tagged word is krinei G2919, now carries firstAlign Philippians 1:7 where feel and phroneo stand together, and the panel names the earlier form rendering a different word. A typed Hebrew or Greek word now searches the original-word headwords themselves (exact match after folding vowel points, cantillation, and Greek accents; distinct lemmas never merged, each result named with its Strong's number and STEPBible gloss) instead of only naming the road. Fact-checked standing: lemma refs 436,598 all in range across 13,892 numbers, morphology 443,260 tagged words with blank/bracketed verses labeled, shard anchors and manifest digest bound, English search and Strong's search identity named. Cache v575. */
 /* Semantic integrity v574 (Joshua Dec 28 2026 11:38 PM): every lazy reference shard also proves a semantic anchor — one known record's fingerprint — so a same-count shard with wrong records (stale release, swapped data) is refused and re-fetched fresh, not trusted for its count alone; a typed Hebrew or Greek search now names the road plainly (search matches the English BSB; tap a word or search its Strong's number) instead of a bare no-match. Fact-checked standing: manifest digest bound across app, README, and index with 410 pinned digests; tier blank/doxology/bracket labels stand; provenance editions at point of use; journal/collection/print/share attribution rides export; offline not-downloaded named; journal this-browser wording stands. Cache v574. */
 /* Shard completeness v573 (Joshua Dec 28 2026 11:30 PM): lazy reference shards prove their exact record count, morphology proves exact verse counts per chapter, and offline downloads validate the pinned SHA-256 before keeping a file — a truncated, stale-release, or HTML-error reply is refused, and a damaged kept file is removed and fetched fresh instead of skipped as ready. Fact-checked standing: manifest 418/87/178/128 with no duplicates and every data file digest-pinned, plan next portion from check marks with UTC calendar math, search not-searched named, backup snapshot serialized, Listen interruption named. Cache v573. */
@@ -4974,7 +4975,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 575;
+const RADAR_BUILD = 576;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -25406,6 +25407,12 @@ function wordShareText(node) {
     (numbers.length ? " · " + numbers.join(", ") : ""));
   lines.push("Plain sense (Radar editorial, not Scripture): " +
     plainSenseText(e.meaning, e.forms, e.strongs));
+  if (e.alignNone) {
+    lines.push("Alignment caution: no verse has " +
+      "both this English form and this original " +
+      "word tagged together — mapping uncertain, " +
+      "hold it loosely.");
+  }
   lines.push("Word tracing: STEPBible TAHOT/TAGNT " +
     "(CC BY 4.0); Strong's numbers public domain.");
   /* Sensitive state v568: a private journal note
@@ -37647,9 +37654,17 @@ function buildWhyMeaning(e) {
   const row = document.createElement("p");
   row.className = "note why-meaning";
   if (diveMode === "kid") {
-    row.textContent = "Why this meaning? A Bible " +
-      "dictionary, checked against the Bible's " +
-      "first word.";
+    /* Uncertainty v576: an alignNone mapping was
+       never proved together in a verse, so Kid
+       words must not claim it was checked. */
+    row.textContent = e.alignNone
+      ? "Why this meaning? A Bible dictionary " +
+        "gives it, but we have not proved this " +
+        "English word and this first word stand " +
+        "together in a verse — hold it loosely."
+      : "Why this meaning? A Bible " +
+        "dictionary, checked against the Bible's " +
+        "first word.";
     return row;
   }
   const source = e.lang === "greek"
@@ -37711,6 +37726,24 @@ function buildRequestWord(word, statusEl) {
     });
   });
   return btn;
+}
+/* Uncertainty v576: alignNone caution stands in
+   the glance itself, every mode, not only behind
+   the Why-this-count pill. */
+function alignNoneCaution(e) {
+  if (!e.alignNone) return null;
+  const p = document.createElement("p");
+  p.className = "note align-none-caution";
+  p.textContent = diveMode === "kid"
+    ? "Hold this one loosely: we have not proved " +
+      "this English word and this first word stand " +
+      "together in a verse."
+    : "Alignment caution: no verse has both this " +
+      "English form and this original word tagged " +
+      "together, so treat this mapping as " +
+      "uncertain — the English form may render a " +
+      "different word in a given verse.";
+  return p;
 }
 function renderEntry(e) {
   /* Two drawers v42: the sheet opens with the word, its
@@ -37859,6 +37892,8 @@ function renderEntry(e) {
     const glance = document.createElement("div");
     glance.className = "word-glance reader-mode-glance";
     glance.appendChild(h);
+    const readerCaution = alignNoneCaution(e);
+    if (readerCaution) glance.appendChild(readerCaution);
     appendMeaningBlock(glance, {
       reader: true, glanceHost: glance,
       meaning: e.meaning, forms: e.forms,
@@ -37881,6 +37916,8 @@ function renderEntry(e) {
     const glance = document.createElement("div");
     glance.className = "word-glance";
     glance.append(h, orig);
+    const kidCaution = alignNoneCaution(e);
+    if (kidCaution) glance.appendChild(kidCaution);
     const kidBlock = document.createElement("div");
     appendMeaningBlock(kidBlock, {
       kid: true, glanceHost: glance, label: e.label,
@@ -37950,6 +37987,8 @@ function renderEntry(e) {
   if (plainFirst) glance.appendChild(orig);
   const hingeBadge = buildHingeBadge(e);
   if (hingeBadge) glance.appendChild(hingeBadge);
+  const caution = alignNoneCaution(e);
+  if (caution) glance.appendChild(caution);
   glance.appendChild(buildWhyMeaning(e));
   /* Who & Where v334: name/place card at the
      top of the panel, exact headword only. */
@@ -38087,7 +38126,9 @@ function renderEntry(e) {
   if (e.layer === "traced") {
     const credit = document.createElement("p");
     credit.className = "note";
-    credit.textContent = "Traced layer: English form aligned to this " +
+    credit.textContent = (e.alignNone
+      ? "Traced layer: English form matched to this "
+      : "Traced layer: English form aligned to this ") +
       (e.lang === "greek" ? "Greek" : "Hebrew") + " root with STEPBible " +
       (e.scope === "NT" ? "TAGNT" : "TAHOT") + " data (CC BY 4.0)" +
       (typeof e.share === "number"
@@ -39174,10 +39215,20 @@ function runSearch() {
       return;
     }
     const hebrew = /[\u0590-\u05ff]/.test(query);
+    /* Uncertainty v576: a mixed script-plus-number
+       query must match both; the number is never
+       silently ignored. */
+    const mixedNum = (query.match(/\b([hg])\s*0*(\d{1,6})\b/i) || []);
+    const wantedNum = mixedNum.length
+      ? mixedNum[1].toUpperCase() + Number(mixedNum[2]) : "";
     const foldScript = text => String(text || "")
       .normalize("NFD")
       .replace(/[\u0591-\u05c7\u0300-\u036f]/g, "")
       .replace(/\u03c2/g, "\u03c3")
+      .replace(/[\u05da\u05dd\u05df\u05e3\u05e5]/g,
+        ch => ({ "\u05da": "\u05db", "\u05dd": "\u05de",
+          "\u05df": "\u05e0", "\u05e3": "\u05e4",
+          "\u05e5": "\u05e6" })[ch])
       .replace(/[^\u0590-\u05ff\u0370-\u03ff\u1f00-\u1fff]/g, "")
       .toLowerCase();
     const wanted = foldScript(query);
@@ -39206,6 +39257,20 @@ function runSearch() {
             hits.push([num, entry]);
           }
         }
+      }
+      if (wantedNum) {
+        const both = hits.filter(([num]) => num === wantedNum);
+        if (!both.length) {
+          els.searchStatus.textContent =
+            "No original word matches both \u201c" +
+            query.trim() + "\u201d — the headword " +
+            "and " + wantedNum + " do not name the " +
+            "same word here. Search either one on " +
+            "its own. Nothing is guessed.";
+          return;
+        }
+        hits.length = 0;
+        hits.push(...both);
       }
       hits.sort((a, b) =>
         Number(a[0].slice(1)) - Number(b[0].slice(1)));
@@ -46218,7 +46283,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v575";
+const OFFLINE_CACHE = "radar-reference-completion-v576";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
