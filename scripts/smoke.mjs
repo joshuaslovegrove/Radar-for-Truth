@@ -70,11 +70,12 @@ check("freeze check v551", app.includes("Freeze check v551") && !idx.includes("f
 check("panel fix v552", app.includes("Panel fix v552") && app.includes("secondary-action locked-seed-open") && app.includes("Strong's index"));
 check("audit targets v553", app.includes("Audit targets v553") && app.includes("starting gloss"));
 check("hunt fix v554", app.includes("Hunt fix v554") && idx.includes("Restore from a backup file:"));
-check("study tab v555", app.includes("Study tab v555") && idx.indexOf('data-study-seed="topics-foundations"') < idx.indexOf('data-study-seed="concordance"') && idx.includes("Web v561"));
+check("study tab v555", app.includes("Study tab v555") && idx.indexOf('data-study-seed="topics-foundations"') < idx.indexOf('data-study-seed="concordance"') && idx.includes("Web v562"));
 check("transitions v556", app.includes("Transitions v556") && idx.includes("Export backup file</button>"));
 check("context preservation v557", app.includes("Context preservation v557") && app.includes('pauseListen("interrupted")'));
 check("quality v558", app.includes("Quality v558") && app.includes("Counts show how often") && idx.includes("place, journal, plans, settings"));
 check("evidence audit v559", app.includes("Evidence audit v559") && app.includes("across Bible verses in STEPBible word") && app.includes("related theme, not same word") && app.includes("not a meaning verdict"));
-check("reliability v560", app.includes("Reliability v560") && idx.includes("Web v561") && app.includes("Commentary already loaded here") && css.includes("Reliability v560"));
+check("reliability v560", app.includes("Reliability v560") && idx.includes("Web v562") && app.includes("Commentary already loaded here") && css.includes("Reliability v560"));
 check("break lifecycle v561", app.includes("Break lifecycle v561") && app.includes("Not searched") && css.includes("forced-colors: active"));
+check("content integrity v562", app.includes("Content integrity v562") && app.includes("Remove collection") && css.includes("Content integrity v562"));
 process.exit(fails ? 1 : 0);

@@ -1,3 +1,4 @@
+/* Content integrity v562 (Joshua Dec 28 2026 10:22 PM): book validation proves every chapter's exact verse count (truncated/extra chapter refused, never rendered complete); collections sanitized (malformed imported refs dropped, name never innerHTML, Remove collection two-tap, blank verse named in export); Treasury refs range-checked and blank preview named; storage meter labels quota total and warns near full; print sheet names blank verses. Fact-checked standing: provenance editions at point of use, exact-form canonical search, deep-link token/scroll, audio verse token sync, copy/print BSB identity. Cache v562. */
 /* Break lifecycle v561 (Joshua Dec 28 2026 10:16 PM): offline search failure names not searched, never no results; forced-colors high-contrast support in styles. Fact-checked standing: interrupted save recovery, unique entry ids no duplicate edit, Save failed named with draft kept, atomic restore snapshot/rollback, SW install precache all-or-nothing old worker stands, quota refusal notice plus recovery, viewport scaling allowed, focus-visible/Escape. Cache v561. */
 /* Reliability v560 (Joshua Dec 28 2026 10:10 PM): version labels name Web build plainly so Android 1.0.16 carrying web v543 in version.json never reads stale, search commentary chip names partial already-loaded coverage, Easy Reading inline tier/ebook targets 48px. Fact-checked standing: offline stale/top-up and delta migration, PIN screen lock not encryption at moment, backup round-trip/Test/wrong-password, Compare draft labels and Copy always BSB, graph certainty labels and return, focus-visible/reduced-motion/Escape hierarchy. Cache v560. */
 /* Evidence audit v559 (Joshua Dec 28 2026 10:01 PM): sense spectrum counts scoped across Bible verses in STEPBible word matching, Branch Same root named same word same number and Echoes related theme not same word, morphology named grammar form not meaning verdict. Fact-checked standing: root picture guard context decides, lexicon editions BDB 1906 Abbott-Smith 1922 Strong's 1890s starting gloss, commentary author and date beside interpretation label, evidence order Plain sense then starting gloss then senses then commentary last. Cache v559. */
@@ -4624,8 +4625,15 @@ function validBookData(meta) {
   const data = window.RADAR_BOOKS[meta.name];
   if (!data || !Array.isArray(data.chapters) ||
       data.chapters.length !== meta.chapters) return null;
-  for (const verses of data.chapters) {
-    if (!Array.isArray(verses) || !verses.length ||
+  /* Content integrity v562: a truncated or padded
+     chapter is damaged data, never a complete
+     passage — every chapter must carry its exact
+     BSB verse count. */
+  const bookIdxOfMeta = BOOKMETA.indexOf(meta);
+  for (let ci = 0; ci < data.chapters.length; ci++) {
+    const verses = data.chapters[ci];
+    if (!Array.isArray(verses) ||
+        verses.length !== verseCount(bookIdxOfMeta, ci + 1) ||
         verses.some(t => typeof t !== "string")) return null;
   }
   return data;
@@ -4883,7 +4891,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 561;
+const RADAR_BUILD = 562;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -29091,6 +29099,7 @@ function refPreviewItem(r, forms) {
   ensureBook(r[0]).then(() => {
     const data = window.RADAR_BOOKS[BOOKMETA[r[0]].name];
     const t = data && data.chapters[r[1] - 1] && data.chapters[r[1] - 1][r[2] - 1];
+    if (t === "") { p.textContent = "(blank in the BSB)"; return; }
     if (!t) { p.textContent = "Verse text could not be loaded."; return; }
     p.innerHTML = "";
     markFormInPreview(p, previewText(t), forms);
@@ -33646,8 +33655,19 @@ function appendTreasury(thread, origin, forms) {
     });
   };
   load().then(data => {
-    const refs = data[origin[0] + "." + origin[1] + "." + origin[2]];
-    if (!refs || !refs.length) return;
+    /* Content integrity v562: only destinations that
+       stand in the BSB are shown — a damaged shard
+       row never becomes a wrong-verse link. */
+    const rawRefs = data[origin[0] + "." + origin[1] + "." + origin[2]];
+    const refs = (Array.isArray(rawRefs) ? rawRefs : [])
+      .filter(r => Array.isArray(r) &&
+        refInRange(r[0], r[1], r[2],
+          Math.max(r[2], Math.min(r[3] || r[2],
+            verseCount(r[0], r[1])))))
+      .map(r => [r[0], r[1], r[2],
+        Math.max(r[2], Math.min(r[3] || r[2],
+          verseCount(r[0], r[1])))]);
+    if (!refs.length) return;
     /* Threads pills v118: Treasury folds behind
        its own centered seed pill, count honest —
        cross-references in hand for this verse,
@@ -41203,7 +41223,8 @@ function printStudySheet() {
   texts.forEach((text, i) => {
     const p = document.createElement("p");
     p.className = "sheet-verse";
-    p.textContent = (i + 1) + "  " + text;
+    p.textContent = (i + 1) + "  " +
+      (text === "" ? "(blank in the BSB)" : text);
     host.appendChild(p);
   });
   if (!kid) {
@@ -45698,7 +45719,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v561";
+const OFFLINE_CACHE = "radar-reference-completion-v562";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
@@ -49270,9 +49291,27 @@ function contextMiniCards(label) {
   }
   /* Collections + Worth revisiting. */
   function collections() {
+    /* Content integrity v562: imported or damaged
+       rows never crash the fold or inject markup —
+       names are plain text, refs must stand in the
+       BSB, duplicates fold to one. */
     const list = store.get("collections", []);
-    return Array.isArray(list) ? list.filter(x =>
-      x && typeof x.name === "string") : [];
+    if (!Array.isArray(list)) return [];
+    const seenNames = new Set();
+    return list.filter(x => x &&
+      typeof x.name === "string" && x.name.trim() &&
+      !seenNames.has(x.name.trim()) &&
+      seenNames.add(x.name.trim()))
+      .map(x => {
+        const seenRefs = new Set();
+        const refs = (Array.isArray(x.refs) ? x.refs : [])
+          .filter(r => Array.isArray(r) &&
+            refInRange(r[0], r[1], r[2], r[2]) &&
+            !seenRefs.has(r.join(".")) &&
+            seenRefs.add(r.join(".")))
+          .map(r => [r[0], r[1], r[2]]);
+        return { name: x.name.trim().slice(0, 40), refs };
+      });
   }
   function paintCollections() {
     const body = $("collectionsBody");
@@ -49321,9 +49360,10 @@ function contextMiniCards(label) {
       const box = document.createElement("div");
       box.className = "collection-box";
       const head = document.createElement("p");
-      head.innerHTML = "<strong>#" + col.name +
-        "</strong> · " + (col.refs || []).length +
-        " verses";
+      const headName = document.createElement("strong");
+      headName.textContent = "#" + col.name;
+      head.append(headName, document.createTextNode(
+        " · " + col.refs.length + " verses"));
       box.appendChild(head);
       (col.refs || []).forEach(r => {
         const chip = document.createElement("button");
@@ -49340,9 +49380,9 @@ function contextMiniCards(label) {
         const list = collections();
         const mine = list.find(x => x.name === col.name);
         const ref = [bookIdx, chapter, anchorVerse];
-        if (mine && !(mine.refs || []).some(r =>
+        if (mine && !mine.refs.some(r =>
           r.join(".") === ref.join("."))) {
-          mine.refs = (mine.refs || []).concat([ref]);
+          mine.refs = mine.refs.concat([ref]);
           store.set("collections", list);
           paintCollections();
         }
@@ -49354,15 +49394,34 @@ function contextMiniCards(label) {
         const lines = ["# Collection: " + col.name, "",
           "Scripture: Berean Standard Bible (BSB), " +
           "public domain.", ""];
-        (col.refs || []).forEach(r => lines.push(
-          "## " + refText(r), "",
-          verseTextAt(r[0], r[1], r[2]) ||
-          "(open Radar to load this book)", ""));
+        col.refs.forEach(r => {
+          const t = verseTextAt(r[0], r[1], r[2]);
+          lines.push("## " + refText(r), "",
+            t === "" ? "(blank in the BSB)"
+              : t || "(open Radar to load this book)", "");
+        });
         downloadTextFile("radar-collection-" +
           col.name.replace(/[^a-z0-9]+/gi, "-") + ".md",
           lines.join("\n"), "text/markdown");
       });
-      box.append(addVerse, exp);
+      const remove = document.createElement("button");
+      remove.type = "button"; remove.className = "btn";
+      remove.textContent = "Remove collection";
+      remove.setAttribute("aria-label",
+        "Remove collection " + col.name +
+        " — journal notes stay");
+      remove.addEventListener("click", () => {
+        if (remove.dataset.armed !== "1") {
+          remove.dataset.armed = "1";
+          remove.textContent =
+            "Tap again to remove — notes stay";
+          return;
+        }
+        store.set("collections", collections()
+          .filter(x => x.name !== col.name));
+        paintCollections();
+      });
+      box.append(addVerse, exp, remove);
       body.appendChild(box);
     });
   }
@@ -49391,7 +49450,11 @@ function contextMiniCards(label) {
       const mb = n => (n / 1048576).toFixed(
         n > 104857600 ? 0 : 1) + " MB";
       text.textContent = "Used: " + mb(used) +
-        " / Available: " + mb(quota) +
+        " of " + mb(quota) + " total" +
+        (quota && used / quota >= 0.9
+          ? " — nearly full: export a backup, " +
+            "then free space before saving more"
+          : "") +
         " · Persistent storage: " +
         (persisted ? "Granted ✓" : "Not granted");
       if (fill) fill.style.width =

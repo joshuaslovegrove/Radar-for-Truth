@@ -8120,4 +8120,15 @@ html[data-easy="on"] .tier-mark-btn, html[data-easy="on"] .ebook-keyword{min-hei
     outline-offset:2px}
   .word{text-decoration-color:CanvasText}
   a{color:LinkText}
+  /* Content integrity v562: states survive forced
+     colors by outline/underline, never color alone. */
+  [aria-pressed="true"],.selected{
+    outline:2px solid Highlight;outline-offset:1px;
+    text-decoration:underline;text-underline-offset:3px}
+  button:disabled{color:GrayText;border-color:GrayText}
+  .verse.flash,.verse.sheet-mark,.verse.listen-current,
+  .verse.range-selected{
+    outline:2px solid Highlight;outline-offset:1px}
+  mark{background:Highlight;color:HighlightText}
+  .locked-seed{border:1px dashed ButtonText}
 }
