@@ -66,4 +66,5 @@ check("review fix real v547", app.includes("Review fix real v547") && idx.includ
 check("ease fix v548", app.includes("Ease fix v548") && idx.includes("Start here") && idx.indexOf("guide-start") < idx.indexOf("guide-mission"));
 check("hierarchy v550", app.includes("Hierarchy v550") && idx.includes("Clean page") && !idx.includes("👁 Study"));
 check("subtraction v549", app.includes("Subtraction v549") && !idx.includes('id="printSheetBtn"') && app.includes('mkMore("Print study sheet"'));
+check("freeze check v551", app.includes("Freeze check v551") && !idx.includes("firstChapterChoices") && idx.includes("Skip — just read"));
 process.exit(fails ? 1 : 0);

@@ -1,3 +1,8 @@
+/* Freeze check v551 (Joshua Dec 28 2026 9:03 PM):
+   step-1 choice row cut — coach line, kingdom
+   pulse, and Skip just read carry it; no extra
+   instruction around the first tap. Legend
+   already rests while coach stands. Cache v551. */
 /* Hierarchy v550 (Joshua Dec 28 2026 8:57 PM):
    eye toggle named Clean page, not Study
    (no clash with Study tab), quieter in nav;
@@ -4835,7 +4840,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 550;
+const RADAR_BUILD = 551;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -11242,10 +11247,6 @@ function paintFirstChapter() {
     !(firstChapterDoneShowing || offPlace));
   els.firstChapterSkip.classList.toggle("hidden",
     firstChapterDoneShowing);
-  const choices = document.getElementById(
-    "firstChapterChoices");
-  if (choices) choices.classList.toggle("hidden",
-    !(firstChapterActive() && firstChapter.step === 1));
   paintReadWhisper();
 }
 function retireFirstChapterChrome() {
@@ -11339,22 +11340,6 @@ function setupFirstChapter() {
         pulseCreated();
       });
   }
-  const readChoice = document.getElementById(
-    "firstChapterRead");
-  if (readChoice) readChoice.addEventListener("click",
-    skipFirstChapter);
-  const tapChoice = document.getElementById(
-    "firstChapterTapWord");
-  if (tapChoice) tapChoice.addEventListener("click",
-    () => {
-      if (BOOKMETA[bookIdx].name !== "Matthew" ||
-          chapter !== 6) {
-        goTo(BOOKMETA.findIndex(b => b.name === "Matthew"), 6, 33, { highlight: { from: 33, to: 33 } });
-        showView("read");
-      }
-      paintFirstChapter();
-      pulseCreated();
-    });
   if (!firstChapter) {
     if (deepLinkLanding || deepLinkSessionOpen) {
       /* Link arrival: first chapter rests this
@@ -45648,7 +45633,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v550";
+const OFFLINE_CACHE = "radar-reference-completion-v551";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
