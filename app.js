@@ -1,3 +1,4 @@
+/* Gemini round 3 v592 (Joshua Dec 29 2026 1:43 AM): journal passphrase can change in place while unlocked — entries reseal under the new passphrase in one write, never a plaintext remove-then-set window, other tabs relock, drafts reseal, older encrypted backups keep their old password and the form says so; chapter scrubber toggle now persists (it read a saved value it never wrote); ebook search finds title and author (Spurgeon, Bunyan, Pilgrim) and, where the book shard already stands loaded, its text — opening the hit page, never downloading to search or claiming unloaded text was searched. Fact-checked standing: About/APK lag/sideload are Joshua's gates (no APK without his order, version.json names 1.0.16/v543 plainly, install steps + Obtainium/F-Droid-prepared named); unsealed footprint and dated scholarship (Dead Sea Scrolls note) named at point of use; localStorage quota refusal + recovery + storage meter stand; Listen voices device-named, short pronunciation list named in Guide; hidden panels display:none. Cache v592. */
 /* Gemini round 2 v591 (Joshua Dec 29 2026 1:37 AM): encryption note names the unsealed study footprint (saved words, trails, collections, bookmarks, plans, place, settings) beside sealed journal and drafts; a shared link landing in a non-BSB tier no longer says tap any word — word taps rest outside BSB, the word panel still opens on the exact BSB verse; Guide shortcuts name PageDown/PageUp ten-verse jumps. Fact-checked standing: NT coverage 81.1% unified in UI (81.0% only in old changelog), repo About is Joshua's GitHub tap, PBKDF2 runs in async WebCrypto, plain export warns readable at export, shard loads parallel, Compare prints labeled, ebook tap rule at page top, iOS eviction named. Cache v591. */
 /* Gemini cons v590 (Joshua Dec 29 2026 1:25 AM): README current counts true (419 files, about 114 MB; NT 81.1%); ebook shelf named in Guide and README with the tap rule at the top of the page, not only the end; journal and capture drafts seal under the journal passphrase instead of standing plaintext beside an encrypted journal (plaintext draft keys purged, unlock restores, relock clears memory, backup folds memory drafts and never carries the sealed blob); PageDown/PageUp move ten verses in roving word focus. Fact-checked standing: hidden panels display:none for screen readers, security roads named at point of use, iOS storage split named v587, dictation warning at button, import text nodes, host logging named, Prose in core Settings and legend. Cache v590. */
 /* Exact intersections v589 (Joshua Dec 29 2026 1:12 AM): backup roads finalize their damage check after final mutations (plain/encrypted/share/auto-save/dual round-trip again; dual and auto-save refuse a locked encrypted journal; import rechecks relock; journal ids normalized); Majority Romans doxology diffs true and stands labeled at 14:24-26 too; Annotated markup stripped at the tier boundary and nested chips parse whole; parallel columns headed, Compare prints labeled, browser print footer recomputes; capsule tier/word/range ride URL and Back/Forward, first-by-order params, Trail/mode naming true, word dive awaits its lexicon and opens the named entry; Aramaic stems, Greek indeclinables, Gesenius H3000/H6000 routing, NT coverage 81.1%, Foundations contractions; plan calendar identity/counts true; arrows rest behind popups, focus returns, update note reachable; shell/core swap atomically from precache, repair retries go network-first, activation claim in finally, update rechecks on return/reconnect. Cache v589. */
@@ -4989,7 +4990,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 591;
+const RADAR_BUILD = 592;
 try {
   document.querySelectorAll(".aa-version")
     .forEach(el => {
@@ -37127,11 +37128,31 @@ function localMatchStrip(query) {
           }]);
       }
     });
-  if (typeof EBOOKS !== "undefined" &&
-      EBOOKS.some(b => b.keywords[q])) {
-    EBOOKS.filter(b => b.keywords[q]).forEach(b => {
-      chips.push(["\u25a5 Ebook: " + b.title,
+  if (typeof EBOOKS !== "undefined") {
+    /* Gemini round 3 v592: title and author find
+       the book (Spurgeon, Bunyan, Pilgrim); text
+       searched only where the shard already stands
+       loaded, opening the hit page — never a
+       download to search, never unloaded text
+       claimed searched. */
+    EBOOKS.forEach(b => {
+      const named = (b.title + " " + b.authorLine)
+        .toLowerCase().includes(q) || !!b.keywords[q];
+      let hitPage = -1;
+      const loaded = window[b.global];
+      if (loaded && Array.isArray(loaded.sections)) {
+        const at = loaded.sections.findIndex(sec =>
+          ((sec.heading || "") + " " +
+            (sec.paras || []).join(" "))
+            .toLowerCase().includes(q));
+        if (at >= 0)
+          hitPage = Math.floor(at / b.pageSections);
+      }
+      if (named) chips.push(["\u25a5 Ebook: " + b.title,
         "editorial", () => openEbooks(ebookPageOf(b), b.id)]);
+      else if (hitPage >= 0) chips.push([
+        "\u25a5 Ebook text loaded here: " + b.title,
+        "editorial", () => openEbooks(hitPage, b.id)]);
     });
   }
   /* Commentary already loaded on this device —
@@ -41507,9 +41528,13 @@ function paintJournalLock() {
   const encSet = document.getElementById("journalEncryptSet");
   const encRemove =
     document.getElementById("journalEncryptRemove");
+  const encChange =
+    document.getElementById("journalEncryptChange");
   if (encSet) encSet.classList.toggle("hidden",
     journalEncryptionOn());
   if (encRemove) encRemove.classList.toggle("hidden",
+    !journalEncryptionOn() || !journalCryptoCache);
+  if (encChange) encChange.classList.toggle("hidden",
     !journalEncryptionOn() || !journalCryptoCache);
   const setBtn = document.getElementById("journalLockSet");
   const nowBtn = document.getElementById("journalLockNow");
@@ -41542,6 +41567,7 @@ function paintJournalLock() {
       document.getElementById("journalLockConfirm");
     const passphraseMode =
       journalLockMode === "encrypt-set" ||
+      journalLockMode === "encrypt-change" ||
       (journalLockMode === "unlock" &&
        journalEncryptionOn());
     if (pinInput) {
@@ -41563,7 +41589,21 @@ function paintJournalLock() {
       passphraseMode ? "Passphrase" : "PIN";
     if (confirmLabel) confirmLabel.textContent =
       passphraseMode ? "Passphrase, again" : "New PIN, again";
-    if (journalLockMode === "encrypt-set") {
+    if (journalLockMode === "encrypt-change") {
+      title.textContent = "Change journal passphrase";
+      note.textContent =
+        "Choose the new passphrase (at least 8 " +
+        "characters). The journal reseals under it " +
+        "in one step \u2014 it never stands plain on " +
+        "this device, and other Radar tabs lock. " +
+        "Encrypted backups you already made keep " +
+        "the password they were made with; make a " +
+        "fresh encrypted backup after changing. " +
+        "There is still no reset road.";
+      go.textContent = "Change passphrase";
+      confirmRow.classList.remove("hidden");
+      cancel.classList.remove("hidden");
+    } else if (journalLockMode === "encrypt-set") {
       title.textContent = "Encrypt journal on this device";
       note.textContent =
         "Choose a passphrase of at least 8 characters. " +
@@ -41684,7 +41724,16 @@ async function journalLockSubmit() {
       " seconds, then try the PIN again.");
     return;
   }
-  if (journalLockMode === "encrypt-set") {
+  if (journalLockMode === "encrypt-set" ||
+      journalLockMode === "encrypt-change") {
+    const changing =
+      journalLockMode === "encrypt-change";
+    if (changing &&
+        (!journalEncryptionOn() || !journalCryptoCache)) {
+      sayLock("Unlock the journal first, then change " +
+        "the passphrase. Nothing was changed.");
+      return;
+    }
     const pass = pinEl.value || "";
     if (pass.length < 8) {
       sayLock("Use a passphrase of at least 8 characters.");
@@ -41700,7 +41749,8 @@ async function journalLockSubmit() {
       return;
     }
     try {
-      const entries = journalEntries();
+      const entries = changing
+        ? journalCryptoCache.entries : journalEntries();
       const salt = crypto.getRandomValues(new Uint8Array(16));
       const iterations = 310000;
       const key = await backupKey(pass, salt, iterations);
@@ -41716,12 +41766,21 @@ async function journalLockSubmit() {
         baseText: journalBaseText(entries) };
       journalUnlocked = true;
       sealDrafts();
+      if (changing) {
+        try {
+          localStorage.setItem("radar-journal-relock",
+            String(Date.now()) + ":" + Math.random());
+        } catch (e) { /* this tab stands changed */ }
+      }
       closeJournalLockForm();
       renderJournal();
       if (els.journalStatus) {
-        els.journalStatus.textContent =
-          "Journal encrypted on this device. Leaving " +
-          "the Journal tab locks it again.";
+        els.journalStatus.textContent = changing
+          ? "Journal passphrase changed \u2014 it never " +
+            "stood plain. Older encrypted backups " +
+            "keep their old password; make a fresh one."
+          : "Journal encrypted on this device. Leaving " +
+            "the Journal tab locks it again.";
       }
     } catch (e) {
       sayLock("Encryption did not finish. " +
@@ -46844,6 +46903,13 @@ function setupBackup() {
       openJournalLockForm("encrypt-set");
     });
   }
+  const journalEncryptChangeBtn = $("journalEncryptChange");
+  if (journalEncryptChangeBtn) {
+    journalEncryptChangeBtn.addEventListener("click", () => {
+      closeJournalOverflow();
+      openJournalLockForm("encrypt-change");
+    });
+  }
   const journalEncryptRemoveBtn = $("journalEncryptRemove");
   if (journalEncryptRemoveBtn) {
     let armed = false;
@@ -47564,7 +47630,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v591";
+const OFFLINE_CACHE = "radar-reference-completion-v592";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
@@ -51384,7 +51450,9 @@ function contextMiniCards(label) {
         chapter + 1), 1, {}));
   if ($("scrubberToggle"))
     $("scrubberToggle").addEventListener("click", () => {
-      scrubberOn = !scrubberOn; paintScrubber();
+      scrubberOn = !scrubberOn;
+      store.set("scrubber", scrubberOn);
+      paintScrubber();
     });
   /* Swipe-down dismiss verse pill / seed popup. */
   let touchY = null;
