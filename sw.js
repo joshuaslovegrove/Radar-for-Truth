@@ -1,3 +1,4 @@
+/* v559 Evidence audit (build announcement 559). */
 /* v558 Quality (build announcement 558). */
 /* v557 Context preservation (build announcement 557). */
 /* v556 Transitions (build announcement 556). */
@@ -902,7 +903,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v558";
+const CACHE = "radar-reference-completion-v559";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
@@ -967,7 +968,7 @@ self.addEventListener("activate", e => {
          claim() already fired. */
       try {
         client.postMessage({ type: "radar-build-active",
-          build: 558 });
+          build: 559 });
       } catch (e) { /* tab already gone */ }
     })).catch(() => {}));
 });
