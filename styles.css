@@ -2172,6 +2172,10 @@ html[data-easy="on"] .kid-check-q-list{line-height:1.85}
 }
 .panel-body .dive-meta .dive-meta-lemma{
   font-size:1.12em; color:var(--text);
+  /* Semantic race v584: the lemma stands isolated
+     so the translit/number/count after it never
+     reorder around Hebrew. */
+  unicode-bidi:isolate;
 }
 @media (max-width:380px){
   .panel-subbar{gap:6px}

@@ -1,3 +1,4 @@
+/* Semantic race v584 (Joshua Dec 29 2026 12:41 AM): cannot and can not check as the same Foundations answer (can't joins them, 've/'ll expand, ambiguous 'd never guessed); the plan restart confirm captures the plan it names, so another tab switching the active plan while the confirm stands open cannot redirect the restart, and a start date mid-edit is never clobbered by another tab's repaint; the Listen watchdog only calls a voice dead fast once its utterance actually started (onstart) — a slow engine that never started gets thirty seconds, not a false interrupted pause; focus never drops to the page body when a popup trigger or marked word was re-rendered away (panel Close / place pill / plan heading fallback); imported journal words strip bidi override controls on display like export already did, stored words untouched; the dive-meta lemma is lang-tagged and RTL-isolated. Fact-checked standing: plan fresh-read mutations are synchronous so competing writes cannot interleave, next portion from check marks not calendar, Pages resize and text-size reflow anchor on the verse, innerHTML sinks are static-only with user words as text nodes, Hebrew/Greek headword search and morphology ribbon already isolated. Cache v584. */
 /* Learning playback v583 (Joshua Dec 29 2026 12:34 AM): plan progress fresh-reads before every mutation and on another tab's save, so two tabs can no longer overwrite each other's check marks from a stale in-memory copy; an impossible calendar date (Feb 31 in an imported backup) is refused instead of silently rolling into March; Foundations checking expands common contractions (don't = do not) while wrong order and omitted required words still fail; a Listen voice that dies silently while the page stands visible (call, Bluetooth drop) pauses named interrupted instead of claiming Listening; download and library-check progress update the screen every file but announce only at milestones and the finish, never hundreds of queued announcements; plan toggle and picker keep keyboard focus across the re-render. Fact-checked standing: plan portions partition 1,189 chapters and next portion comes from check marks not the calendar, compare tiers keep BSB anchor and own identity with missing-shard named, offline counts read the actual cache with partially-cleared named and retry skipping verified files, Listen token/interruption sync stands. Cache v583. */
 /* Audio sync v582 (Joshua Dec 29 2026 12:26 AM): the cache-migration finding is stale — activation has retained the old Radar cache whole on any copy failure since v571, and smoke now pins that exact guard. Real gaps fixed: Listen returning from the background checks the voice is actually speaking — a silently dead utterance pauses named interrupted at its verse instead of claiming Listening over silence; changing the voice applies like changing speed (current verse re-speaks, paused resumes in the new voice); Listen state changes announce through a screen-reader status (the visible status sat in the hidden bar while the mini-player stood); download progress names failures so far instead of counting them as plain progress. Fact-checked standing: provenance labels at point of use (STEPBible TAHOT/TAGNT credit, BDB 1906, Abbott-Smith 1922, Thayer 1889, Easton/Smith dated), download completion digest-verified before kept, dictation explicit with browser-maker warning, external links labeled. Cache v582. */
 /* Recovery v581 (Joshua Dec 29 2026 12:20 AM): a plain backup now carries a damage check over its data, so a one-byte corruption inside journal words — still valid JSON, previously imported silently — is refused plainly before anything is touched; a backup naming a different app is refused, and a backup with no damage check (older than the check) is named so in Test and the restore confirm instead of silently trusted. Saved-trail union keeps the larger count of identical trails from either side, so a trail saved twice on purpose is not collapsed to one by merging, while repeated and reversed merges still settle. The dual backup uses the same envelope as Export (app, build, damage check) instead of a bare one. Import confirm counts and the encrypted-backup note are announced (role=status). Fact-checked standing: merge/import atomicity (snapshot, rollback, crash-recovery window), storage-loss wording (clearing site data named, exported .json only guaranteed copy), export privacy (share/request/diagnostic carry no journal), backup status role=status. Cache v581. */
@@ -4982,7 +4983,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 583;
+const RADAR_BUILD = 584;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -16489,9 +16490,18 @@ function closeAllSeedPopups(refocus, keepHistory) {
   while (seedPopupState) {
     closeSeedPopup(false, keepHistory ? "keep" : undefined);
   }
-  if (refocus && refocus.focus && document.contains(refocus)) {
-    try { refocus.focus({ preventScroll: true }); }
-    catch (e) { refocus.focus(); }
+  /* Semantic race v584: the trigger may have been
+     re-rendered away while the popup stood open —
+     focus lands on a surviving control (panel
+     Close inside the dive, the place pill outside
+     it), never dropped on the page body. */
+  const target = (refocus && refocus.focus &&
+      document.contains(refocus)) ? refocus
+    : (els.panel && !els.panel.classList.contains("hidden"))
+      ? $("panelClose") : els.placePillBtn;
+  if (target && target.focus) {
+    try { target.focus({ preventScroll: true }); }
+    catch (e) { target.focus(); }
   }
 }
 /* Panel focus trap v320: the full-screen dive is
@@ -19367,6 +19377,13 @@ function makeSpeakButton(area, status) {
 }
 
 function appendRichText(parent, text, returnLabel, returnAction, peekFirst) {
+  /* Semantic race v584: imported words can carry
+     bidi override controls that spoof direction
+     on screen (export already stripped them).
+     Display strips the controls; the stored
+     words themselves are never altered. */
+  text = String(text == null ? "" : text)
+    .replace(/[\u202A-\u202E\u2066-\u2069]/g, "");
   /* Journal Strong's links v515: a valid H/G
      number in a note opens its word dive.
      Range-checked, word-boundary only, so
@@ -20480,8 +20497,16 @@ setInterval(() => {
     pauseListen("interrupted");
     return;
   }
+  /* Semantic race v584: a slow voice engine can
+     sit silent well past six seconds before its
+     first sound (speaking stays false until audio
+     starts). Only an utterance that actually
+     started and then went quiet is dead fast;
+     one that never started gets thirty seconds
+     before the watchdog calls it. */
   if (synth.speaking || synth.pending ||
-      Date.now() - (listen.verseStartedAt || 0) < 6000) {
+      Date.now() - (listen.verseStartedAt || 0) <
+        (listen.verseSpoke ? 6000 : 30000)) {
     listenDeadChecks = 0;
     return;
   }
@@ -21031,6 +21056,7 @@ function speakListenVerse(v) {
   const speakVerse = () => {
     if (token !== listen.token || listen.mode !== "playing") return;
     listen.verseStartedAt = Date.now();
+    listen.verseSpoke = false;
     let utt;
     try {
       utt = new window.SpeechSynthesisUtterance(
@@ -21039,6 +21065,7 @@ function speakListenVerse(v) {
     utt.rate = LISTEN_RATES[listenSpeed];
     utt.lang = navigator.language || "en-US";
     applyListenVoice(utt);
+    utt.onstart = () => { listen.verseSpoke = true; };
     utt.onend = () => {
       if (token !== listen.token || listen.mode !== "playing") {
         return;
@@ -21102,6 +21129,7 @@ function speakListenVerse(v) {
     utt.rate = Math.max(0.5, (LISTEN_RATES[listenSpeed] || 1) * 0.92);
     utt.lang = navigator.language || "en-US";
     applyListenVoice(utt);
+    utt.onstart = () => { listen.verseSpoke = true; };
     utt.onend = speakContext;
     utt.onerror = event => {
       if (token !== listen.token) return;
@@ -27634,7 +27662,8 @@ function closeSheetKeepPlace(dragY, fromBack) {
   /* Focus return v224: back to the tapped word exact;
      a dive opened by link or search has no marked word,
      so focus lands on the place pill, never nowhere. */
-  const back = marked || els.placePillBtn;
+  const back = (marked && document.contains(marked))
+    ? marked : els.placePillBtn;
   if (back && back.focus) {
     try { back.focus({ preventScroll: true }); }
     catch (e) { back.focus(); }
@@ -37922,6 +37951,8 @@ function renderEntry(e) {
     const lemma = half ? parts.slice(half).join(" ") : e.orig;
     const lemmaSpan = document.createElement("span");
     lemmaSpan.className = "dive-meta-lemma";
+    lemmaSpan.lang = e.lang === "greek" ? "el" : "he";
+    if (e.lang !== "greek") lemmaSpan.dir = "rtl";
     lemmaSpan.textContent = lemma;
     orig.appendChild(lemmaSpan);
     orig.appendChild(document.createTextNode(
@@ -42618,6 +42649,10 @@ function togglePortionDone(days, day) {
     const again = els.planList.querySelector(
       '[data-action="toggle"][data-day="' + day + '"]');
     if (again) again.focus({ preventScroll: true });
+    else if (els.planListHeading) {
+      els.planListHeading.tabIndex = -1;
+      els.planListHeading.focus({ preventScroll: true });
+    }
   }
   if (i < 0) { hapticTap();
     maybeShowFirstBackupPrompt("portion"); }
@@ -42747,7 +42782,12 @@ function renderPlans() {
     els.planDoneBtn.onclick = () => togglePortionDone(activeDef.days, nextDay);
   }
 
-  els.planStartInput.value = rec.start;
+  /* Semantic race v584: another tab's save repaints
+     this list — never clobber a start date the
+     reader is mid-edit on. */
+  if (document.activeElement !== els.planStartInput) {
+    els.planStartInput.value = rec.start;
+  }
   els.planRestartText.innerHTML = "";
   const restartStrong = document.createElement("strong");
   restartStrong.textContent = "Restart the " + activeDef.name + "? ";
@@ -42896,7 +42936,16 @@ els.planStartBtn.addEventListener("click", () => {
   els.planStartStatus.textContent = "Start date set to " + prettyDate(value) +
     ". Your check marks are unchanged — missed days lose nothing.";
 });
+let planRestartDays = null;
 els.planRestartBtn.addEventListener("click", () => {
+  /* Semantic race v584: the confirm names one plan;
+     capture it now. Another tab switching the
+     active plan while the confirm stands open must
+     not redirect the restart onto a different plan
+     than the one the reader read and approved. */
+  refreshPlanState();
+  planRestartDays = planState.active;
+  renderPlans();
   els.planRestartConfirm.classList.remove("hidden");
   els.planRestartConfirm.scrollIntoView({ block: "center", behavior: "auto" });
 });
@@ -42906,7 +42955,10 @@ els.planRestartNo.addEventListener("click", () => {
 });
 els.planRestartYes.addEventListener("click", () => {
   refreshPlanState();
-  const rec = planRecord(planState.active);
+  const rec = planRecord(
+    PLAN_DEFS.some(d => d.days === planRestartDays)
+      ? planRestartDays : planState.active);
+  planRestartDays = null;
   rec.done = [];
   rec.start = todayStr();
   savePlans();
@@ -43628,18 +43680,32 @@ function normalizeAnswer(s) {
        do not, I'm for I am) — expand the common
        ones on both sides; word order and every
        required word still must stand. */
-    .replace(/\b(don't|doesn't|didn't|isn't|aren't|wasn't|weren't|won't|can't|cannot|i'm|it's|that's|there's|you're|we're|they're|let's|he's|she's)\b/g,
+    /* Semantic race v584: cannot and can not are
+       the same answer; can't joins them. 've and
+       'll expand (one meaning each); 'd never
+       expands (would/had is a real ambiguity a
+       checker must not guess), and he's/it's
+       keep the is reading the following words
+       already force ("it's possible"). */
+    .replace(/\bcan not\b/g, "cannot")
+    .replace(/\b(don't|doesn't|didn't|isn't|aren't|wasn't|weren't|won't|can't|i'm|it's|that's|there's|you're|we're|they're|let's|he's|she's|i've|you've|we've|they've|i'll|you'll|he'll|she'll|we'll|they'll|it'll)\b/g,
       w => ({
         "don't": "do not", "doesn't": "does not",
         "didn't": "did not", "isn't": "is not",
         "aren't": "are not", "wasn't": "was not",
         "weren't": "were not", "won't": "will not",
-        "can't": "cannot", "cannot": "cannot",
+        "can't": "cannot",
         "i'm": "i am", "it's": "it is",
         "that's": "that is", "there's": "there is",
         "you're": "you are", "we're": "we are",
         "they're": "they are", "let's": "let us",
-        "he's": "he is", "she's": "she is"
+        "he's": "he is", "she's": "she is",
+        "i've": "i have", "you've": "you have",
+        "we've": "we have", "they've": "they have",
+        "i'll": "i will", "you'll": "you will",
+        "he'll": "he will", "she'll": "she will",
+        "we'll": "we will", "they'll": "they will",
+        "it'll": "it will"
       })[w])
     .replace(/[^a-z0-9' ]+/g, " ").split(/\s+/)
     .filter(w => w && w !== "the" && w !== "a" && w !== "an").join(" ");
@@ -46763,7 +46829,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v583";
+const OFFLINE_CACHE = "radar-reference-completion-v584";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
