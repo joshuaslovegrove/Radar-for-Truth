@@ -1,3 +1,4 @@
+/* Study v703 (Joshua Dec 29 2026, ChatGPT six, Job 6 of 6): Study routes machine-checked - four doors with summaries and destinations stand for every Level order, narrow and wide. APK 1.0.20/v703. Cache v703. */
 /* Study v697 (Joshua Dec 29 2026, Meta six, Job 6 of 6): subtraction pass - the taxonomy sentence and Jump to label are cut, door summaries and button names carry the meaning with less copy. APK 1.0.18/v643. Cache v697. */
 /* Panel v696 (Joshua Dec 29 2026, Meta six, Job 5 of 6): the two expansion roads name their difference beside each control - unfolding sections does not unlock tools, unlocking tools does not unfold sections. APK 1.0.18/v643. Cache v696. */
 /* Ease v695 (Joshua Dec 29 2026, Meta six, Job 4 of 6): plain labels carry the load - pack becomes download on both offline buttons and tap-to-dive becomes tap to open its word study. APK 1.0.18/v643. Cache v695. */
@@ -1020,7 +1021,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v697";
+const CACHE = "radar-reference-completion-v703";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
@@ -1100,7 +1101,7 @@ self.addEventListener("activate", e => {
          claim() already fired. */
       try {
         client.postMessage({ type: "radar-build-active",
-          build: 697 });
+          build: 703 });
       } catch (e) { /* tab already gone */ }
     })).catch(() => {})));
 });

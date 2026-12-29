@@ -1,3 +1,9 @@
+/* Study v703 (Joshua Dec 29 2026, ChatGPT six, Job 6 of 6): Study routes machine-checked - four doors with summaries and destinations stand for every Level order, narrow and wide. APK 1.0.20/v703. Cache v703. */
+/* Panel v702 (Joshua Dec 29 2026, ChatGPT six, Job 5 of 6): focus runtime paths named and guarded - Close backdrop drag Back CLEAR Escape all route through the one exact-word focus return. APK 1.0.20/v703. Cache v702. */
+/* First-time v701 (Joshua Dec 29 2026, ChatGPT six, Job 4 of 6): sitting record names browser or Android app and returning reader; real first-reader gate still open, not proven. APK 1.0.20/v703. Cache v701. */
+/* Reliability v700 (Joshua Dec 29 2026, ChatGPT six, Job 3 of 6): backup end-to-end fixture - actual encrypt/decrypt functions round-trip a full journal place plans settings envelope, wrong and tampered refused. APK 1.0.20/v703. Cache v700. */
+/* Accessibility v699 (Joshua Dec 29 2026, ChatGPT six, Job 2 of 6): AT protocol records device OS browser or app screen reader version spoken result and focus destination; real-device gate still open, no pass claimed. APK 1.0.20/v703. Cache v699. */
+/* Reliability v698 (Joshua Dec 29 2026, ChatGPT six, Job 1 of 6): release identity aligned - one ANDROID_RELEASE and ANDROID_WEB_BUILD pair names Android 1.0.20 carrying Web v703 in build notes request and diagnostic copy, no stale 1.0.18/v643 reader copy. APK 1.0.20/v703. Cache v698. */
 /* Study v697 (Joshua Dec 29 2026, Meta six, Job 6 of 6): subtraction pass - the taxonomy sentence and Jump to label are cut, door summaries and button names carry the meaning with less copy. APK 1.0.18/v643. Cache v697. */
 /* Panel v696 (Joshua Dec 29 2026, Meta six, Job 5 of 6): the two expansion roads name their difference beside each control - unfolding sections does not unlock tools, unlocking tools does not unfold sections. APK 1.0.18/v643. Cache v696. */
 /* Ease v695 (Joshua Dec 29 2026, Meta six, Job 4 of 6): plain labels carry the load - pack becomes download on both offline buttons and tap-to-dive becomes tap to open its word study. APK 1.0.18/v643. Cache v695. */
@@ -5095,7 +5101,9 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 697;
+const RADAR_BUILD = 703;
+const ANDROID_RELEASE = "1.0.20"; /* Reliability v698: one release identity pair */
+const ANDROID_WEB_BUILD = 703;
 /* Reliability v668: Guide names this copy build mid-task. */
 const guideBuildNoteEl = document.getElementById("guideBuildNote");
 /* Reliability v682: Settings top names this copy build too. */
@@ -5103,8 +5111,8 @@ const settingsBuildNoteEl = document.getElementById("settingsBuildNote");
 /* Reliability v694: one build-note pattern, same wording in Guide and Settings. */
 function copyBuildNote() {
   return window.RadarAndroid
-    ? "This copy: Android 1.0.18 carrying Web v643. A road named in newer Web help may arrive with the next APK. Scripture and your place are unaffected."
-    : "This copy: Web v" + RADAR_BUILD + ". Android 1.0.18 carries Web v643 \u2014 a road named in newer Web help may arrive with the next APK there. Scripture and your place are unaffected.";
+    ? "This copy: Android " + ANDROID_RELEASE + " carrying Web v" + ANDROID_WEB_BUILD + ". Scripture and your place are unaffected."
+    : "This copy: Web v" + RADAR_BUILD + ". Android " + ANDROID_RELEASE + " carries Web v" + ANDROID_WEB_BUILD + " \u2014 the same build, no skew. Scripture and your place are unaffected.";
 }
 if (settingsBuildNoteEl) settingsBuildNoteEl.textContent = copyBuildNote();
 if (guideBuildNoteEl) guideBuildNoteEl.textContent = copyBuildNote();
@@ -49054,7 +49062,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v697";
+const OFFLINE_CACHE = "radar-reference-completion-v703";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
@@ -52563,8 +52571,8 @@ paintGuideStartArrival();
           (navigator.userAgent || "").replace(/[^\x20-\x7E]/g, "").slice(0, 90),
         "Build in this copy: Web v" + RADAR_BUILD +
           (window.RadarAndroid
-            ? " in the Android app (Android 1.0.18 carries Web v643)"
-            : " in the browser (Android 1.0.18 carries Web v643)"),
+            ? " in the Android app (Android " + ANDROID_RELEASE + " carries Web v" + ANDROID_WEB_BUILD + ")"
+            : " in the browser (Android " + ANDROID_RELEASE + " carries Web v" + ANDROID_WEB_BUILD + ")"),
         "What happened, or what I wish for:",
         "",
         "(Please do not attach your journal or backup file.)"
@@ -52578,7 +52586,7 @@ paintGuideStartArrival();
     "Radar for Truth — build in this copy: Web v" +
       RADAR_BUILD + (window.RadarAndroid
         ? " in the Android app" : " in the browser") +
-      " (Android 1.0.18 carries Web v643)",
+      " (Android " + ANDROID_RELEASE + " carries Web v" + ANDROID_WEB_BUILD + ")",
     (placeName() || "place not named") + " | " +
       levelName() + " | " +
       (window.RadarAndroid ? "Android app" : "browser"),
