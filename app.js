@@ -1,3 +1,4 @@
+/* Security durability v567 (Joshua Dec 28 2026 10:53 PM): Lock now and PIN set/change relock every other tab (broadcast signal, list cleared, encrypted cache dropped); check-in migration is idempotent on re-run after an interrupted fold and keeps both systems if the journal save fails, never removing check-ins unlanded; journal and collection markdown exports escape raw HTML and heading newlines so imported words cannot become markup in a viewer. Fact-checked standing: backup top line names unencrypted and plain export note names readable text when encrypted journal unlocked, journal display text nodes only, print/share textContent with BSB identity, share URL place/Strong's only, diagnostic bundle no journal, morph ribbon cleanup on re-render. Cache v567. */
 /* Concurrency v566 (Joshua Dec 28 2026 10:47 PM): search carries a token so a slow earlier query (or its progress, rescue chips, or failure) can never paint over a newer search, typeahead, or Clear; encrypted journal writes merge another tab's added entries instead of overwriting them from a stale cache; STEPBible tracing credit rides word share and the print sheet. Fact-checked standing: rapid navigation render token, lazy shards sanity-checked with retry, multi-tab recovery/fence and fresh-read journal saves, PWA identity/update check, plan portions partition 1,189 chapters exactly (90/180/365/730 verified). Cache v566. */
 /* Canonical integrity v565 (Joshua Dec 28 2026 10:42 PM): one delegated outside-tap listener for ? micro-tips (per-tip permanent document listeners accumulated over a long session), Hebrew/Greek original words bidi-isolated so trailing punctuation and numbers never reorder, verify diffs the shell Matthew 6:33 quote and all 61 share-stub verse-1 quotes against the bundled canonical BSB. Fact-checked standing: plan next portion from check marks not calendar, Foundations exact-after-fold (extra or omitted words do not pass), multi-tab recovery/fence, Plain sense labeled Radar's plain words not Scripture, editorial labels with echoes never fulfillment. Cache v565. */
 /* Consistency v564 (Joshua Dec 28 2026 10:35 PM): tier shards prove exact verse counts like the BSB book, plan check marks deduped/clamped so picker and progress agree, Foundations answers fold accents, concordance count names its standalone rule at the result. Fact-checked standing: translation identity in copy/share/print/range and Romans placed label, plan next portion from check marks not calendar (date change cannot skip/duplicate, restart confirmed, other plans keep progress), Foundations case/punctuation/whitespace folded with reveal, first-mention/count basis stated in panel, portion complete creates no journal entry and collection delete keeps notes, PWA update check each load with busy note and older-tab fence. Cache v564. */
@@ -4895,7 +4896,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 566;
+const RADAR_BUILD = 567;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -8041,6 +8042,21 @@ function safeLocalRemoveNow(key) {
    warning rests if nothing else is pending. */
 window.addEventListener("storage", e => {
   if (!e.key) return;
+  /* Security durability v567: Lock now in one
+     tab, or a PIN set/change there, relocks
+     every other tab — decrypted cache dropped
+     and the rendered list cleared, never one
+     tab locked while another shows entries. */
+  if (e.key === "radar-journal-relock" ||
+      e.key === "radar-journal-lock") {
+    if (typeof relockJournal === "function") {
+      relockJournal();
+      if (typeof renderJournal === "function") {
+        try { renderJournal(); } catch (err) {}
+      }
+    }
+    return;
+  }
   if (e.key.indexOf(IMPORT_WINDOW_PREFIX) === 0 ||
       e.key.indexOf(IMPORT_WINDOW_RECLAIMED_PREFIX) === 0) {
     scheduleDeferredImportFlush();
@@ -40738,9 +40754,15 @@ async function journalLockSubmit() {
     }
   }
 }
-function relockJournal() {
+function relockJournal(broadcast) {
   journalCryptoCache = null;
   if (journalLockRecord()) journalUnlocked = false;
+  if (broadcast) {
+    try {
+      localStorage.setItem("radar-journal-relock",
+        String(Date.now()) + ":" + Math.random());
+    } catch (e) { /* this tab still locked */ }
+  }
   journalLockMode = "unlock";
   const view = document.getElementById("view-journal");
   if (view) view.classList.remove("journal-lock-form-open");
@@ -41606,6 +41628,20 @@ function migrateCheckinsToJournal() {
   if (!Array.isArray(journal)) return null; /* keep both, untouched */
   const merged = JSON.parse(JSON.stringify(journal));
   const usedIds = new Set(merged.map(e => String(e && e.id)));
+  /* Security durability v567: a fold interrupted
+     after the journal landed but before the old
+     key was removed re-runs here — segments
+     already standing for that date are counted
+     and skipped, never appended twice. */
+  const standingSegments = {};
+  merged.forEach(e => {
+    if (!e || typeof e.checkin !== "string") return;
+    [e.checkin].concat(e.checkin.split("\n")).forEach(seg => {
+      if (!seg) return;
+      const k = (e.date || "") + "\u0000" + seg;
+      standingSegments[k] = (standingSegments[k] || 0) + 1;
+    });
+  });
   let joined = 0, created = 0, uncertain = 0;
   const movedTexts = [];
   checkins.forEach(c => {
@@ -41614,6 +41650,13 @@ function migrateCheckinsToJournal() {
     if (!text) { movedTexts.push(text); return; }
     const date = (c && typeof c.date === "string") ? c.date.trim() : "";
     const dateOk = !!date && !isNaN(Date.parse(date));
+    const segKey = (date || "Date not recorded") +
+      "\u0000" + text;
+    if (standingSegments[segKey] > 0) {
+      standingSegments[segKey]--;
+      movedTexts.push(text);
+      return;
+    }
     let target = null;
     if (dateOk) {
       for (let i = merged.length - 1; i >= 0; i--) {
@@ -41662,7 +41705,10 @@ function migrateCheckinsToJournal() {
   movedTexts.filter(Boolean).forEach(t => { wanted[t] = (wanted[t] || 0) + 1; });
   const verified = Object.keys(wanted).every(t => segmentCount(t) >= wanted[t]);
   if (!verified) return null; /* keep both systems untouched */
-  saveJournal(merged);
+  /* v567: if the merged journal does not land
+     (quota, encrypted and locked), the old
+     check-ins stay — never removed unlanded. */
+  if (!saveJournal(merged)) return null;
   safeLocalRemove("radar.checkins");
   const receipt = {
     at: new Date().toISOString(),
@@ -43568,6 +43614,19 @@ function canShareFiles() {
         { type: "application/json" })] }));
   } catch (e) { return false; }
 }
+/* Security durability v567: exported markdown
+   is opened in viewers that may honor raw
+   HTML, so user words (including imported
+   backup words) escape angle brackets and
+   heading fields lose newlines — words stay
+   words, never markup. */
+function mdSafeText(s) {
+  return String(s == null ? "" : s)
+    .replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+function mdSafeHeading(s) {
+  return mdSafeText(s).replace(/[\r\n]+/g, " ");
+}
 function journalMarkdown() {
   const entries = journalEntries();
   const lines = ["# Radar for Truth — Journal", "",
@@ -43578,10 +43637,10 @@ function journalMarkdown() {
     lines.push("No entries yet.", "");
   } else {
     entries.forEach(entry => {
-      lines.push("## " + entry.date + " · " + entry.ref, "");
-      if (entry.text) lines.push(String(entry.text), "");
+      lines.push("## " + mdSafeHeading(entry.date) + " · " + mdSafeHeading(entry.ref), "");
+      if (entry.text) lines.push(mdSafeText(entry.text), "");
       if (entry.checkin) {
-        lines.push("### Daily check-in", "", String(entry.checkin), "");
+        lines.push("### Daily check-in", "", mdSafeText(entry.checkin), "");
       }
     });
   }
@@ -45158,7 +45217,7 @@ function setupBackup() {
   if (journalLockNowBtn) {
     journalLockNowBtn.addEventListener("click", () => {
       closeJournalOverflow();
-      relockJournal();
+      relockJournal(true);
     });
   }
   const journalLockRemoveBtn = $("journalLockRemove");
@@ -45813,7 +45872,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v566";
+const OFFLINE_CACHE = "radar-reference-completion-v567";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
@@ -49485,7 +49544,7 @@ function contextMiniCards(label) {
       exp.type = "button"; exp.className = "btn";
       exp.textContent = "Export (.md)";
       exp.addEventListener("click", () => {
-        const lines = ["# Collection: " + col.name, "",
+        const lines = ["# Collection: " + mdSafeHeading(col.name), "",
           "Scripture: Berean Standard Bible (BSB), " +
           "public domain.", ""];
         col.refs.forEach(r => {
