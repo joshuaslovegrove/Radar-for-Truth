@@ -1,3 +1,9 @@
+/* Modular packs v543 (Joshua Dec 28 2026
+   7:27 PM): optional languages and
+   commentaries packs between Core and
+   Full, sizes measured; string lookup
+   already stood in morphology shards.
+   Cache v543. */
 /* Storage shrink v542 (Joshua Dec 28 2026
    7:24-7:25 PM): Majority delta-encoded
    against BSB (4.04 MB -> 0.30 MB; Full
@@ -4777,7 +4783,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 542;
+const RADAR_BUILD = 543;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -45550,7 +45556,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v542";
+const OFFLINE_CACHE = "radar-reference-completion-v543";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
@@ -45853,6 +45859,57 @@ function offlineCoreFileList() {
     "data/wordindex.js", "data/kid-stories.js"
   ];
   BOOKMETA.forEach(b => files.push("data/books/" + b.slug + ".js"));
+  return files;
+}
+/* Modular packs v543 (Joshua Dec 28 2026
+   7:27 PM): optional shelves between Core
+   and Full, measured raw kept size —
+   languages 91 files about 42 MB (about
+   14 MB over the wire compressed),
+   commentaries 41 files about 53 MB
+   (about 19 MB compressed). Each pack
+   download also keeps Core, so a pack
+   alone works offline. Core and Full
+   stand unchanged. String lookup already
+   stood: morphology shards are a word
+   dictionary plus base-36 indices. */
+function offlinePackFileList(pack) {
+  const files = offlineCoreFileList();
+  if (pack === "languages") {
+    files.push(
+      "data/lemma-ot-1.js", "data/lemma-ot-2.js",
+      "data/lemma-ot-3.js", "data/lemma-nt-1.js",
+      "data/lemma-nt-2.js",
+      "data/senses-ot-1.js", "data/senses-ot-2.js",
+      "data/senses-ot-3.js", "data/senses-nt-1.js",
+      "data/senses-nt-2.js",
+      "data/strongs-h1.js", "data/strongs-h2.js",
+      "data/strongs-h3.js", "data/strongs-g1.js",
+      "data/strongs-g2.js",
+      "data/gesenius-h1.js", "data/gesenius-h2.js",
+      "data/gesenius-h3.js", "data/fuerst-h.js",
+      "data/thayer-g1.js", "data/thayer-g2.js",
+      "data/align-ot.js", "data/align-nt.js",
+      "data/verse-match-ot.js",
+      "data/verse-match-nt.js");
+    BOOKMETA.forEach(b =>
+      files.push("data/morph/" + b.slug + ".js"));
+  } else if (pack === "commentaries") {
+    files.push(
+      "data/easton-ad.js", "data/easton-ek.js",
+      "data/easton-lr.js", "data/easton-sz.js",
+      "data/smith-ad.js", "data/smith-ek.js",
+      "data/smith-lr.js", "data/smith-sz.js",
+      "data/tsk-ot1.js", "data/tsk-ot2.js",
+      "data/tsk-nt1.js", "data/tsk-nt2.js",
+      "data/jfb-1.js", "data/jfb-2.js",
+      "data/jfb-3.js", "data/jfb-4.js",
+      "data/jfb-5.js", "data/jfb-6.js",
+      "data/jfb-7.js", "data/jfb-8.js",
+      "data/isbe.js", "data/heavy-context.js");
+    for (let i = 1; i <= 19; i++)
+      files.push("data/henry-" + i + ".js");
+  }
   return files;
 }
 let offlineCoreKeptLast = null;
@@ -46415,6 +46472,80 @@ function setupDownloadAll() {
       }
     });
   }
+  /* Modular packs v543: same calm 4-worker
+     download, pack files plus Core. */
+  [["downloadLanguagesBtn", "languages",
+    "Original languages & lexicons pack (adds about 42 MB)",
+    "Languages pack kept for now \u2713 \u2014 " +
+      "Strong's, Gesenius, Thayer, morphology, " +
+      "and alignment work offline"],
+   ["downloadCommentariesBtn", "commentaries",
+    "Classic commentaries & encyclopedias pack (adds about 53 MB)",
+    "Commentaries pack kept for now \u2713 \u2014 " +
+      "Henry, Jamieson-Fausset-Brown, ISBE, " +
+      "Easton, and Smith work offline"]]
+  .forEach(([id, pack, label, doneText]) => {
+    const packBtn = $(id);
+    if (!packBtn) return;
+    packBtn.addEventListener("click", async () => {
+      if (running) return;
+      if (!("caches" in window)) { paint(); return; }
+      running = true;
+      const persistGranted =
+        await requestPersistentStorage();
+      packBtn.disabled = true;
+      btn.disabled = true;
+      packBtn.textContent = "Downloading pack\u2026";
+      const packFiles = offlinePackFileList(pack);
+      const failed = [];
+      let done = 0;
+      try {
+        const cache = await caches.open(OFFLINE_CACHE);
+        const queue = packFiles.slice();
+        async function packWorker() {
+          while (queue.length) {
+            const f = queue.shift();
+            try {
+              const hit = await cache.match(f,
+                { ignoreSearch: true });
+              if (!hit) {
+                const res = await fetch(f,
+                  { cache: "reload" });
+                if (!res.ok)
+                  throw new Error("HTTP " + res.status);
+                await cache.put(f, res);
+              }
+            } catch (e) { failed.push(f); }
+            done++;
+            say("Downloading pack\u2026 " + done +
+              " of " + packFiles.length + " files");
+          }
+        }
+        await Promise.all([packWorker(), packWorker(),
+          packWorker(), packWorker()]);
+      } catch (e) {
+        failed.push("the offline store itself");
+      }
+      running = false;
+      packBtn.disabled = false;
+      btn.disabled = false;
+      packBtn.textContent = label;
+      offlineKeptLast = await keptCount();
+      paintOfflineStatus();
+      paintCacheLine();
+      if (!failed.length) {
+        store.set("offlineCoreDownloadedAt",
+          new Date().toISOString());
+        say(doneText + persistNote(persistGranted));
+      } else {
+        say("Pack not finished: " + failed.length +
+          " of " + packFiles.length +
+          " files did not download \u2014 check " +
+          "the connection and tap again" +
+          persistNote(persistGranted));
+      }
+    });
+  });
 }
 
 /* Deep links v176 (Joshua, Dec 25 2026, 6:58
