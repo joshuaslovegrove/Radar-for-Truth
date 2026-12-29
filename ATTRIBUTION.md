@@ -469,3 +469,23 @@
   relicensed by the MIT file.
 
 - **Verse-match layer (v257, guarded v258):** derived from STEPBible TAHOT/TAGNT alignment (Tyndale House / STEPBible.org, CC BY 4.0) by guarded unique gloss-match — 16,126 rows, labeled verse match only, never a verified trace.
+
+## Ebooks shelf
+
+Public-domain books beside Scripture, never Scripture itself.
+Shelf rule: a requested book must be public domain, or it
+cannot be added.
+
+- The Pilgrim's Progress, Part One — John Bunyan (1678).
+  Project Gutenberg eBook #131, public domain in the USA,
+  transcription by SeeWei Toh and Alan R. Light.
+- All of Grace — Charles Spurgeon (1886), modern-English
+  edition by Common Weal Press, dedicated to the public
+  domain under the Creative Commons CC0 1.0 Universal
+  Public Domain Dedication. Source:
+  https://commonwealpress.org/files/all-of-grace/all-of-grace-modern-reader.html
+  Scripture in that edition is quoted from the Berean
+  Standard Bible, kept closer to the author's own Bible
+  where his argument rests on its wording (front matter
+  in the book names this). Source file SHA-256
+  c7e9cd670b9b1cd801394e9d9d260164550021d4800208e2ed6b7e24c318a9cb.

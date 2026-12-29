@@ -7728,6 +7728,8 @@ html[data-easy="on"] .ges-caution-pill .learn-more-pill{min-height:64px}
 /* Ebooks v457 */
 .ebooks{padding:16px}
 .ebooks-teach{margin:6px 0 12px}
+.ebook-shelf{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.ebook-shelf-pill{min-height:52px;flex:1 1 220px}
 .ebook-title{margin:14px 0 4px}
 .ebook-source{margin:0 0 8px}
 .ebook-where{font-weight:bold;margin:8px 0}

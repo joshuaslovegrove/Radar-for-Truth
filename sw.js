@@ -1,4 +1,4 @@
-/* v587 Failure recovery (build announcement 587). */
+/* v588 All of Grace (build announcement 588). */
 /* v586 Destination identity (build announcement 586). */
 /* v585 Trust paths (build announcement 585). */
 /* v582 Audio sync (build announcement 582). */
@@ -919,7 +919,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v587";
+const CACHE = "radar-reference-completion-v588";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
@@ -998,7 +998,7 @@ self.addEventListener("activate", e => {
          claim() already fired. */
       try {
         client.postMessage({ type: "radar-build-active",
-          build: 587 });
+          build: 588 });
       } catch (e) { /* tab already gone */ }
     })).catch(() => {}));
 });
