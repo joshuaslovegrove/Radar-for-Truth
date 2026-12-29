@@ -1,3 +1,4 @@
+/* Sensitive state v568 (Joshua Dec 28 2026 10:59 PM): locking clears sensitive DOM (entries, draft box, filter, note peek, search strip, note dots) not just CSS hiding, draft restored on unlock; word Share never carries a private journal note (it leaked even PIN-locked); encrypted multi-tab merge preserves same-entry conflicts as an other-tab copy and accepts other-tab deletions of unchanged entries instead of silently overwriting/resurrecting; CSP meta confines scripts/styles/connect to self (inline shell scripts kept); journal filter render capped at 120 entries with refine note. Fact-checked standing: search strip and note dots already respect lock, plan next portion from check marks not calendar, storage persist/quota refusal named, plain journal actions fresh-read. Cache v568. */
 /* Security durability v567 (Joshua Dec 28 2026 10:53 PM): Lock now and PIN set/change relock every other tab (broadcast signal, list cleared, encrypted cache dropped); check-in migration is idempotent on re-run after an interrupted fold and keeps both systems if the journal save fails, never removing check-ins unlanded; journal and collection markdown exports escape raw HTML and heading newlines so imported words cannot become markup in a viewer. Fact-checked standing: backup top line names unencrypted and plain export note names readable text when encrypted journal unlocked, journal display text nodes only, print/share textContent with BSB identity, share URL place/Strong's only, diagnostic bundle no journal, morph ribbon cleanup on re-render. Cache v567. */
 /* Concurrency v566 (Joshua Dec 28 2026 10:47 PM): search carries a token so a slow earlier query (or its progress, rescue chips, or failure) can never paint over a newer search, typeahead, or Clear; encrypted journal writes merge another tab's added entries instead of overwriting them from a stale cache; STEPBible tracing credit rides word share and the print sheet. Fact-checked standing: rapid navigation render token, lazy shards sanity-checked with retry, multi-tab recovery/fence and fresh-read journal saves, PWA identity/update check, plan portions partition 1,189 chapters exactly (90/180/365/730 verified). Cache v566. */
 /* Canonical integrity v565 (Joshua Dec 28 2026 10:42 PM): one delegated outside-tap listener for ? micro-tips (per-tip permanent document listeners accumulated over a long session), Hebrew/Greek original words bidi-isolated so trailing punctuation and numbers never reorder, verify diffs the shell Matthew 6:33 quote and all 61 share-stub verse-1 quotes against the bundled canonical BSB. Fact-checked standing: plan next portion from check marks not calendar, Foundations exact-after-fold (extra or omitted words do not pass), multi-tab recovery/fence, Plain sense labeled Radar's plain words not Scripture, editorial labels with echoes never fulfillment. Cache v565. */
@@ -4896,7 +4897,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 567;
+const RADAR_BUILD = 568;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -9533,6 +9534,16 @@ async function encryptJournalWithKey(entries, key, salt, iterations) {
       data: b64FromBytes(new Uint8Array(cipher)) }
   });
 }
+function journalBaseText(entries) {
+  const map = {};
+  (entries || []).forEach(e => {
+    if (e && e.id !== undefined) {
+      try { map[String(e.id)] = JSON.stringify(e); }
+      catch (err) {}
+    }
+  });
+  return map;
+}
 function queueJournalCryptoWrite() {
   const cache = journalCryptoCache;
   if (!cache) return;
@@ -9555,16 +9566,70 @@ function queueJournalCryptoWrite() {
         const theirs = JSON.parse(
           new TextDecoder().decode(plain));
         if (Array.isArray(theirs)) {
+          /* Sensitive state v568: same-entry edits
+             in both tabs keep both — theirs stands
+             as an other-tab copy beside mine, never
+             silently overwritten. Their deletion of
+             an entry I did not change is accepted,
+             never resurrected; my deletion against
+             their edit keeps their edited copy. */
           const baseIds = new Set(cache.baseIds || []);
-          const mineIds = new Set(entries.map(
-            e => String(e && e.id)));
-          const added = theirs.filter(e => e &&
-            !baseIds.has(String(e.id)) &&
-            !mineIds.has(String(e.id)));
-          if (added.length) {
-            toSeal = entries.concat(added);
-            cache.entries = toSeal;
+          const baseText = cache.baseText || {};
+          const mineById = new Map(entries.map(
+            e => [String(e && e.id), e]));
+          const theirsById = new Map(theirs.filter(
+            e => e && e.id !== undefined).map(
+            e => [String(e.id), e]));
+          const textOf = e => {
+            try { return JSON.stringify(e); }
+            catch (err) { return ""; }
+          };
+          let merged = entries.slice();
+          let conflicts = 0;
+          theirs.forEach(e => {
+            if (!e || e.id === undefined) return;
+            const id = String(e.id);
+            if (!baseIds.has(id)) {
+              if (!mineById.has(id)) merged.push(e);
+              return;
+            }
+            const base = baseText[id];
+            if (base === undefined) return;
+            const theirsChanged = textOf(e) !== base;
+            if (!theirsChanged) return;
+            const mine = mineById.get(id);
+            if (mine && textOf(mine) === base) {
+              merged[merged.indexOf(mine)] = e;
+            } else if (!mine ||
+                textOf(mine) !== textOf(e)) {
+              const copy = Object.assign({}, e, {
+                id: uniqueEntryId(merged),
+                ref: ((e.ref || "Entry") +
+                  " (other tab copy)")
+              });
+              conflicts++;
+              if (mine) {
+                merged.splice(
+                  merged.indexOf(mine) + 1, 0, copy);
+              } else merged.push(copy);
+            }
+          });
+          baseIds.forEach(id => {
+            if (theirsById.has(id)) return;
+            const mine = mineById.get(id);
+            if (mine && baseText[id] !== undefined &&
+                textOf(mine) === baseText[id]) {
+              merged = merged.filter(x => x !== mine);
+            }
+          });
+          if (conflicts && els.journalStatus) {
+            els.journalStatus.textContent =
+              "Another tab edited the same entry — " +
+              "both copies stand in your Journal, " +
+              "the other marked (other tab copy).";
           }
+          toSeal = merged;
+          cache.entries = toSeal;
         }
       }
     } catch (e) { /* unreadable other-tab copy: keep own */ }
@@ -9574,6 +9639,7 @@ function queueJournalCryptoWrite() {
     if (wrote) {
       cache.rawSeen = sealed;
       cache.baseIds = toSeal.map(e => String(e && e.id));
+      cache.baseText = journalBaseText(toSeal);
     }
     if (!wrote &&
         els.journalStatus) {
@@ -12840,7 +12906,12 @@ if (els.journalPromptToggle) {
   els.journalPromptToggle.addEventListener("click", () => {
     journalPromptState.off = !journalPromptState.off;
     store.set("journalPrompts", journalPromptState);
-    paintJournalPrompt();
+    if (els.journalText && !els.journalText.value &&
+      typeof journalDrafts !== "undefined" &&
+      journalDrafts[journalMode]) {
+    els.journalText.value = journalDrafts[journalMode];
+  }
+  paintJournalPrompt();
   paintCheckinPins();
   });
 }
@@ -25223,8 +25294,8 @@ function kidHuntTap(word, verse, btn) {
 }
 function wordShareText(node) {
   /* Share discovery v327: clean plain text — exact
-     BSB verse first, then labeled word help, saved
-     note if one stands, link added by caller. */
+     BSB verse first, then labeled word help;
+     never a private journal note. Link by caller. */
   const ref = refText(studyOrigin);
   const verse = verseTextAt(studyOrigin[0],
     studyOrigin[1], studyOrigin[2]);
@@ -25248,16 +25319,10 @@ function wordShareText(node) {
     plainSenseText(e.meaning, e.forms, e.strongs));
   lines.push("Word tracing: STEPBible TAHOT/TAGNT " +
     "(CC BY 4.0); Strong's numbers public domain.");
-  try {
-    const saved = journalEntriesRaw().find(en =>
-      en && String(en.text || "").includes("@" + ref) &&
-      (String(en.text).includes(e.label) ||
-       numbers.some(n => String(en.text).includes(n))));
-    if (saved && String(saved.text).trim()) {
-      lines.push("", "My note: " +
-        String(saved.text).trim().slice(0, 500));
-    }
-  } catch (err) {}
+  /* Sensitive state v568: a private journal note
+     never rides a word Share — clipboard and
+     share carry Scripture and labeled word help
+     only, locked or not. */
   return lines.join("\n");
 }
 
@@ -40635,7 +40700,8 @@ async function journalLockSubmit() {
         return;
       }
       journalCryptoCache = { key, salt, iterations, entries,
-        rawSeen: sealed, baseIds: entries.map(e => String(e && e.id)) };
+        rawSeen: sealed, baseIds: entries.map(e => String(e && e.id)),
+        baseText: journalBaseText(entries) };
       journalUnlocked = true;
       closeJournalLockForm();
       renderJournal();
@@ -40668,7 +40734,8 @@ async function journalLockSubmit() {
       if (!Array.isArray(entries)) throw new Error("shape");
       journalCryptoCache = { key, salt, iterations, entries,
         rawSeen: journalRawText(),
-        baseIds: entries.map(e => String(e && e.id)) };
+        baseIds: entries.map(e => String(e && e.id)),
+        baseText: journalBaseText(entries) };
       journalUnlocked = true;
       closeJournalLockForm();
       renderJournal();
@@ -40757,6 +40824,35 @@ async function journalLockSubmit() {
 function relockJournal(broadcast) {
   journalCryptoCache = null;
   if (journalLockRecord()) journalUnlocked = false;
+  /* Sensitive state v568: locking clears the
+     sensitive DOM itself, not just CSS hiding —
+     rendered entries, the draft box (draft kept
+     in journalDrafts, restored on unlock), the
+     filter, a note peek, the search strip's
+     journal chip, and note dots. */
+  if (journalLockedNow()) {
+    if (els.journalList) els.journalList.innerHTML = "";
+    if (els.journalText) els.journalText.value = "";
+    if (els.journalFilter) els.journalFilter.value = "";
+    try { journalFilter = ""; } catch (err) {}
+    if (els.journalFilterStatus) {
+      els.journalFilterStatus.textContent = "";
+    }
+    const chips = document.getElementById(
+      "journalFilterChips");
+    if (chips) chips.innerHTML = "";
+    document.querySelectorAll(".search-local-strip")
+      .forEach(el => el.remove());
+    if (typeof closeVersePill === "function" &&
+        typeof versePillEl !== "undefined" &&
+        versePillEl &&
+        versePillEl.classList.contains("note-peek")) {
+      closeVersePill();
+    }
+    if (typeof applyNoteDots === "function") {
+      try { applyNoteDots(); } catch (err) {}
+    }
+  }
   if (broadcast) {
     try {
       localStorage.setItem("radar-journal-relock",
@@ -40935,7 +41031,11 @@ function renderJournal() {
      The writing canvas above always stays visible. */
   /* Day seeds v210 replace the v120 More cap: folded
      days are the cap, and every day is one tap away. */
-  const orderedEntries = entries.slice().reverse();
+  /* Sensitive state v568: a filter matching a
+     huge journal renders the newest 120 only,
+     named below — never thousands of rows. */
+  const orderedEntries = entries.slice().reverse()
+    .slice(0, journalFilter ? 120 : undefined);
   const renderEntryRow = (entry, container, direct) => {
     const div = document.createElement("div");
     div.className = "journal-entry";
@@ -41217,6 +41317,14 @@ function renderJournal() {
     wrap.append(head, body);
     els.journalList.appendChild(wrap);
   });
+  if (journalFilter && entries.length > 120) {
+    const capNote = document.createElement("p");
+    capNote.className = "note";
+    capNote.textContent = "Showing the newest 120 of " +
+      entries.length + " matches — add a word to " +
+      "the filter to narrow it.";
+    els.journalList.appendChild(capNote);
+  }
 }
 /* Minimal screens v39: one writing canvas. Note and Check-in
    share the single text box behind a segmented toggle; each
@@ -45872,7 +45980,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v567";
+const OFFLINE_CACHE = "radar-reference-completion-v568";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
