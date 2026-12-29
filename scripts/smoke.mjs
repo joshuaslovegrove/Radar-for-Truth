@@ -55,4 +55,5 @@ check("no duplicate scrubber toggle", (idx.match(/id="scrubberToggle"/g) || []).
 check("word story plain-first stands", app.includes("word-story") && app.includes("plainFirst"));
 check("pronunciation pill stands", app.includes("appendPronunciationPill") && app.includes("device voice, aid only"));
 check("meta copy reader-focused", idx.includes("has not had an independent scholarly review") && !idx.includes("outside AI witness") && !idx.includes("relitigated"));
+check("perf2 idle prefetch + LRU + cap20", app.includes("Idle prefetch v540") && app.includes("CHAPTER_WORD_CACHE_CAP = 1500") && app.includes("shownCount + 20"));
 process.exit(fails ? 1 : 0);

@@ -1,8 +1,12 @@
+/* Perf 2 v540 (Joshua Dec 28 2026 7:13-7:19 PM):
+   idle prefetch, bounded LRU word cache, list
+   pages capped 20. Code-split/worker rested:
+   index removed scan, split risks panels. */
 /* Meta copy cleanup v539 (Joshua Dec 28 2026
    7:10 PM): Guide, Sources, and Auditor copy
    reads for the reader — internal review and
    design-history phrasing removed, facts and
-   limits kept in plain words. Cache v539. */
+   limits kept in plain words. Cache v540. */
 /* Word story + pronunciation v538 (Joshua Dec 28 2026
    6:59-7:00 PM): Guided/Expand glance leads with
    Plain sense (existing 1-2 sentence Radar plain
@@ -4416,12 +4420,17 @@ function resolveIn(maps, tok) {
    Cache clears when a lexicon shard lands, so a
    pre-lexicon miss never sticks. */
 const chapterWordCache = new Map();
+const CHAPTER_WORD_CACHE_CAP = 1500; /* LRU v540 */
 function entryFor(tok, bookIdx) {
   const meta = BOOKMETA[bookIdx];
   if (!meta) return null;
   const key = meta.name + "|" + tok;
-  if (chapterWordCache.has(key))
-    return chapterWordCache.get(key);
+  if (chapterWordCache.has(key)) {
+    const hit = chapterWordCache.get(key);
+    chapterWordCache.delete(key);
+    chapterWordCache.set(key, hit); /* LRU touch */
+    return hit;
+  }
   let entry;
   if (meta.name === "Genesis") {
     entry = resolveIn(starterMaps, tok) ||
@@ -4431,8 +4440,12 @@ function entryFor(tok, bookIdx) {
     entry = resolveIn(expandedMaps[meta.testament], tok) ||
       resolveIn(lexiconMaps[meta.testament], tok);
   }
-  if (lexiconLoaded[meta.testament] || entry)
+  if (lexiconLoaded[meta.testament] || entry) {
     chapterWordCache.set(key, entry);
+    while (chapterWordCache.size > CHAPTER_WORD_CACHE_CAP)
+      chapterWordCache.delete(
+        chapterWordCache.keys().next().value);
+  }
   return entry;
 }
 function prewarmChapterWords(texts, atBook) {
@@ -4750,7 +4763,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 539;
+const RADAR_BUILD = 540;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -15297,6 +15310,7 @@ function finishGuidedTrail(trail) {
    the device cache simply stays kept, like
    any chapter already read. */
 let prefetchTimer = null;
+let prefetchIdle = null;
 let prefetchKey = "";
 let prefetchDoneKey = "";
 let prefetchToken = 0;
@@ -15315,6 +15329,9 @@ function nextChapterPlace() {
 function cancelNextChapterPrefetch() {
   if (prefetchTimer) clearTimeout(prefetchTimer);
   prefetchTimer = null;
+  if (prefetchIdle && window.cancelIdleCallback)
+    cancelIdleCallback(prefetchIdle);
+  prefetchIdle = null;
   prefetchToken++;
   prefetchAborts.forEach(a => {
     try { a.abort(); } catch (e) {}
@@ -15341,9 +15358,18 @@ function scheduleNextChapterPrefetch() {
   cancelNextChapterPrefetch();
   prefetchKey = key;
   const token = prefetchToken;
+  /* Idle prefetch v540: wait, then idle slot
+     (setTimeout fallback Safari) so warming
+     never competes with tap/scroll. */
   prefetchTimer = setTimeout(() => {
     prefetchTimer = null;
-    runNextChapterPrefetch([prev, next].filter(Boolean), key, token);
+    const run = () => { prefetchIdle = null;
+      runNextChapterPrefetch(
+        [prev, next].filter(Boolean), key, token); };
+    if (window.requestIdleCallback)
+      prefetchIdle = requestIdleCallback(run,
+        { timeout: 3000 });
+    else prefetchTimer = setTimeout(run, 50);
   }, 2000);
 }
 function prefetchCacheHas(url) {
@@ -38906,7 +38932,7 @@ function runSearch() {
             : "");
       };
       const addResults = () => {
-        const next = capped.slice(shownCount, shownCount + 25);
+        const next = capped.slice(shownCount, shownCount + 20); /* cap 20 v540 */
         next.forEach((r, j) => {
           const i = shownCount + j;
           const first = searchScope === "all" && i === 0;
@@ -39477,12 +39503,12 @@ function renderLemma(num, entry, hint) {
     verseBox.innerHTML = "";
     if (listVerses.length <= GROUP_AT) {
       /* Scroll sweep v120: verse rows cap behind an
-         honest More button — 30 at a time. */
+         honest More button — 20 at a time (v540). */
       let lemmaShown = 0;
       const addLemmaRows = () => {
-        listVerses.slice(lemmaShown, lemmaShown + 30)
+        listVerses.slice(lemmaShown, lemmaShown + 20)
           .forEach(v => verseBox.appendChild(lemmaVerseRow(v)));
-        lemmaShown = Math.min(listVerses.length, lemmaShown + 30);
+        lemmaShown = Math.min(listVerses.length, lemmaShown + 20);
         const old = verseBox.querySelector(".lemma-more");
         if (old) old.remove();
         if (lemmaShown < listVerses.length) {
@@ -45490,7 +45516,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v539";
+const OFFLINE_CACHE = "radar-reference-completion-v540";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
