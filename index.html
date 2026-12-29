@@ -232,7 +232,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         <button id="settingsListenSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Listen</strong><span id="settingsListenStatus">Normal speed</span></button>
         <button id="settingsBackupSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Backup</strong><span id="settingsBackupStatus">Your copy, your hands</span></button>
         <button id="settingsOfflineSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Offline</strong><span id="settingsOfflineStatus">Offline: checking…</span></button>
-        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">Web v606 · licenses</span></button>
+        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">Web v607 · licenses</span></button>
         <button id="howtoBtn" class="settings-seed-pill settings-guide-seed" type="button"
           data-guide-context="settings" aria-haspopup="dialog"
           aria-expanded="false" aria-controls="seedPopup"
@@ -292,6 +292,10 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
             standalone decryptor. Radar will not nag you to
             rehearse the password — Test a backup now and then. Send to another device shares this file, then Import → Merge (keep both) there; matching notes are counted once, never duplicated. Auto-save (Chrome/Edge/Android where offered) picks one .json file once and overwrites it after journal saves, only with your tap and permission; iPhone/iPad use Share/Export.</p>
         </details>
+        <div class="note three-secret-map" id="threeSecretMap">
+          <strong>Three secrets, three jobs — none opens another:</strong>
+          Journal PIN = screen lock only. Journal passphrase = seals the journal on this device. Backup password = locks an exported backup file. No reset road for the passphrase or backup password — keep them in a password manager or on the recovery sheet, apart from the file.
+        </div>
         <div class="backup-actions">
           <div class="backup-row">
             <span class="backup-row-label">★ Make a backup — one file, everything:</span>
@@ -475,7 +479,7 @@ What happened, or what I wish for:</textarea>
       </div>
       <div id="settingsSourcesBody" class="settings-popup-body hidden">
         <p class="study-popup-intro">Sources labeled · never guessed.</p>
-        <p class="aa-version">Radar for Truth — Web v606</p>
+        <p class="aa-version">Radar for Truth — Web v607</p>
         <p class="note"><button class="btn check-android-update" type="button">Check for a newer Android app</button> — tap only; nothing sent.</p>
         <p class="note check-android-status" role="status"></p>
       <div class="sources-short">
