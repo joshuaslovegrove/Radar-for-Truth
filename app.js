@@ -1,3 +1,4 @@
+/* Security + ease v600 (Joshua Dec 29 2026 2:32 AM, Gemini strict security 7.7 / ease 7.7 lowest first, Job 2 of 3): credential fields carry distinct names (radar-journal-passphrase / radar-journal-pin / radar-backup-password / import) so a password manager never files one secret over another - the same journal field serves PIN and passphrase, so its name swaps with its mode; a tap on plain ebook words answers with the tap rule instead of silence, text selection rests. Fact-checked standing: PBKDF2 310,000 async WebCrypto deriveKey, no main-thread freeze; CSP meta frame-src none, frame-ancestors not claimed, GitHub Pages sets no such header; three secrets named at point of use, passphrase change prompts fresh encrypted backup, plain share/export warn readable; Study Begin open, doors session-only by design; ebook tap rule top, Load and search, Note this page. APK stays 1.0.17 carrying Web v598. Cache v600. */
 /* Word panel v599 (Joshua Dec 29 2026 2:31 AM, Gemini strict word panel 7.6 lowest first): alignment fallback no longer claims the first occurrence's root when a word stands more than once in the verse with different translator alignment and no tapped occurrence stands (search/deep-link arrival) - disagreement is named and the reader is sent to tap the exact word; unanimous matches still claim. Dated notes completed at point of use: BDB (1906)/Abbott-Smith (1922) senses, Jamieson-Fausset-Brown (1871)/Matthew Henry (1706-1721) commentary, traced Easton/Smith, ISBE (1915), and the Expand culture card now name written before the Dead Sea Scrolls (1946-47) were found like Strong's/Gesenius/Fuerst/Thayer already did, senses name the modern counterweight roads (STEPBible word matching, BSB alignment) beside them, commentary names BSB stands where wording/text differs. Fact-checked standing: form-traced 79.8% OT / 81.1% NT vs occurrence-aligned 99.8% / 100% never blended, 372 alignNone caution glance/credit/share, supplied-English and five mismatch verses labeled, no modern lexicon added (public-domain-only; MACULA/SBLGNT CC BY extract still parked, not guessed), Nestle-Aland tags + Majority companion stand. APK stays 1.0.17 carrying Web v598. Cache v599. */
 /* First-time + accessibility v598 (Joshua Dec 29 2026, Gemini strict first-time 7.7 / accessibility 7.8, lowest first, Job 3 of 3): the in-app escape banner and the first-chapter coach shared the same fixed bottom slot, coach z-index above banner, so a first visit inside Facebook/Instagram/Messenger hid the Open in Chrome / Copy link road behind Step 1 of 3 and taught Save in storage that will not stick - now coach and Read whisper rest while the escape banner stands, and dismissing it repaints the coach exact. Easy reading moves from Advanced to core Settings Reading beside Prose reading and chapter scrubber (bigger words and buttons is a reading setting, not an advanced one); Guide FAQ and Settings guide points name the new road, and the Easy shortcut no longer opens Advanced. Fact-checked standing: first lands Matthew 6:33 kingdom pulse, coach 3 steps, Start here Guide, About/APK Joshua gates untouched; iOS home-screen journal separate from Safari named before install steps with export/import road (v594), Core offline first; in-app banner Copy link / Open in Chrome intent / iOS Open in Safari road (v509/v523); Prose core Settings + first-run legend, hidden panels display:none with inactive views hidden/inert/aria-hidden, roving tabindex with PageDown/PageUp ten verses named in Guide, forced-colors, focus return/fallback, milestone announcements, Easy 48px targets. Cache v598. */
 /* Ease + security v597 (Joshua Dec 29 2026, Gemini strict 7.6/7.6 lowest first, Job 2 of 3): encryption footprint note now names Foundations answers and reflect notes and Guided Trail notes too - personal writing that stood plain beside the sealed journal unnamed; Share backup/journal and Backup + readable copy now say plain readable, anyone with the file can read it, keep it private (only Export warned so, and only the encrypted-unlocked note rode Share); journal passphrase field now offers the password-manager road (new-password on set/change, current-password on unlock, PIN stays off) like the backup password already did, against self-lockout. Fact-checked standing: three secrets named at point of use with no-reset warnings, passphrase change form and status prompt fresh encrypted backup and name older backups keeping their old password, plain Export warns readable and names Export encrypted, Study Begin door open v594, ebook tap rule top v590 and Load & search / Note this page v595, PBKDF2 310k async WebCrypto deriveKey (no main-thread freeze), CSP meta frame-src none with frame-ancestors not claimed (GitHub Pages cannot set that header), journal and drafts sealed v590. Cache v597. */
@@ -4997,7 +4998,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 599;
+const RADAR_BUILD = 600;
 try {
   document.querySelectorAll(".aa-version")
     .forEach(el => {
@@ -14715,6 +14716,7 @@ function renderEbooks(page, bookId) {
     out.appendChild(where);
     const tapNote = document.createElement("p");
     tapNote.className = "note ebook-tap-note";
+    tapNote.setAttribute("role", "status");
     tapNote.textContent = "Key words carry a dotted " +
       "underline and Scripture references stand as " +
       "chips — those tap. Nothing else taps; just read.";
@@ -14772,6 +14774,24 @@ function renderEbooks(page, bookId) {
       return row;
     };
     out.appendChild(nav());
+    /* Security + ease v600: a tap on plain ebook
+       words answers instead of silence — the tap
+       rule stands at the top, and the tap itself
+       now names it. Text selection rests. */
+    out.addEventListener("click", ev => {
+      if (ev.target.closest("button, a, select, input"))
+        return;
+      const sel = window.getSelection &&
+        window.getSelection();
+      if (sel && String(sel).trim()) return;
+      if (!ev.target.closest(".ebook-para, " +
+          ".ebook-sidenote, .ebook-section-head"))
+        return;
+      tapNote.textContent = "That word does not " +
+        "tap here \u2014 only dotted key words and " +
+        "Scripture chips tap. The rest is plain " +
+        "reading.";
+    });
     slice.forEach(sec => {
       const secEl = document.createElement("section");
       secEl.className = "ebook-section";
@@ -41694,6 +41714,13 @@ function paintJournalLock() {
         ? (journalLockMode === "unlock"
           ? "current-password" : "new-password")
         : "off";
+      /* Security + ease v600: distinct field names
+         so a password manager never files the
+         journal passphrase over the backup
+         password, or the PIN over either. */
+      pinInput.name = passphraseMode
+        ? "radar-journal-passphrase"
+        : "radar-journal-pin";
       pinInput.setAttribute("aria-label",
         passphraseMode ? "Journal passphrase" : "Journal PIN");
     }
@@ -41703,6 +41730,9 @@ function paintJournalLock() {
       confirmInput.maxLength = passphraseMode ? 128 : 8;
       confirmInput.autocomplete = passphraseMode
         ? "new-password" : "off";
+      confirmInput.name = passphraseMode
+        ? "radar-journal-passphrase-confirm"
+        : "radar-journal-pin-confirm";
     }
     const showBtn =
       document.getElementById("journalLockShow");
@@ -47760,7 +47790,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v599";
+const OFFLINE_CACHE = "radar-reference-completion-v600";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library

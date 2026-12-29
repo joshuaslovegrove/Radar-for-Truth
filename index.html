@@ -231,7 +231,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         <button id="settingsListenSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Listen</strong><span id="settingsListenStatus">Normal speed</span></button>
         <button id="settingsBackupSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Backup</strong><span id="settingsBackupStatus">Your copy, your hands</span></button>
         <button id="settingsOfflineSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Offline</strong><span id="settingsOfflineStatus">Offline: checking…</span></button>
-        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">Web v599 · licenses</span></button>
+        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">Web v600 · licenses</span></button>
         <button id="howtoBtn" class="settings-seed-pill settings-guide-seed" type="button"
           data-guide-context="settings" aria-haspopup="dialog"
           aria-expanded="false" aria-controls="seedPopup"
@@ -305,7 +305,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
           </div>
           <div class="backup-row">
             <span class="backup-row-label">Password-locked backup:</span>
-            <input id="backupPassword" type="password" autocomplete="new-password" placeholder="Backup password (8+ characters)" aria-label="Backup password, at least 8 characters">
+            <input id="backupPassword" name="radar-backup-password" type="password" autocomplete="new-password" placeholder="Backup password (8+ characters)" aria-label="Backup password, at least 8 characters">
             <button id="backupPasswordShow" class="btn secondary-action" type="button" aria-pressed="false">Show</button>
             <button id="exportEncryptedBtn" class="btn" type="button" aria-label="Export password-encrypted app backup">Export encrypted</button>
             <button id="shareEncryptedBtn" class="btn hidden" type="button" aria-label="Share password-encrypted app backup file">Share encrypted</button>
@@ -336,7 +336,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         <div id="importDecrypt" class="hidden">
           <p class="note" id="importDecryptNote" role="status">This backup is encrypted. Enter its <strong>backup password</strong> — the one set when the file was made. Your journal PIN and journal passphrase will not open it. Nothing here is touched until you confirm the import after.</p>
           <div class="backup-row">
-            <input id="importPassword" type="password" autocomplete="current-password" placeholder="Backup password" aria-label="Encrypted backup password">
+            <input id="importPassword" name="radar-backup-password-import" type="password" autocomplete="current-password" placeholder="Backup password" aria-label="Encrypted backup password">
             <button id="importUnlockBtn" class="btn primary" type="button">Unlock backup</button>
             <button id="importDecryptCancelBtn" class="btn" type="button">Cancel</button>
           </div>
@@ -474,7 +474,7 @@ What happened, or what I wish for:</textarea>
       </div>
       <div id="settingsSourcesBody" class="settings-popup-body hidden">
         <p class="study-popup-intro">Sources labeled · never guessed.</p>
-        <p class="aa-version">Radar for Truth — Web v599</p>
+        <p class="aa-version">Radar for Truth — Web v600</p>
         <p class="note"><button class="btn check-android-update" type="button">Check for a newer Android app</button> — tap only; nothing sent.</p>
         <p class="note check-android-status" role="status"></p>
       <div class="sources-short">
@@ -1757,12 +1757,12 @@ What happened, or what I wish for:</textarea>
       <h2 id="journalLockTitle">Journal</h2>
       <p id="journalLockNote" class="note"></p>
       <label class="journal-lock-label" id="journalLockPinLabel" for="journalLockPin">PIN</label>
-      <input id="journalLockPin" class="journal-lock-pin" type="password"
+      <input id="journalLockPin" name="radar-journal-pin" class="journal-lock-pin" type="password"
         inputmode="numeric" autocomplete="off" maxlength="8"
         aria-label="Journal PIN">
       <div id="journalLockConfirmRow" class="hidden">
         <label class="journal-lock-label" id="journalLockConfirmLabel" for="journalLockConfirm">New PIN, again</label>
-        <input id="journalLockConfirm" class="journal-lock-pin" type="password"
+        <input id="journalLockConfirm" name="radar-journal-pin-confirm" class="journal-lock-pin" type="password"
           inputmode="numeric" autocomplete="off" maxlength="8"
           aria-label="Confirm journal PIN">
       </div>
