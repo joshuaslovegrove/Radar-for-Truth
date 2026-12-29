@@ -1,3 +1,4 @@
+/* Ease + security v597 (Joshua Dec 29 2026, Gemini strict 7.6/7.6 lowest first, Job 2 of 3): encryption footprint note now names Foundations answers and reflect notes and Guided Trail notes too - personal writing that stood plain beside the sealed journal unnamed; Share backup/journal and Backup + readable copy now say plain readable, anyone with the file can read it, keep it private (only Export warned so, and only the encrypted-unlocked note rode Share); journal passphrase field now offers the password-manager road (new-password on set/change, current-password on unlock, PIN stays off) like the backup password already did, against self-lockout. Fact-checked standing: three secrets named at point of use with no-reset warnings, passphrase change form and status prompt fresh encrypted backup and name older backups keeping their old password, plain Export warns readable and names Export encrypted, Study Begin door open v594, ebook tap rule top v590 and Load & search / Note this page v595, PBKDF2 310k async WebCrypto deriveKey (no main-thread freeze), CSP meta frame-src none with frame-ancestors not claimed (GitHub Pages cannot set that header), journal and drafts sealed v590. Cache v597. */
 /* Reliability + word panel v596 (Joshua Dec 29 2026 2:09 AM, Gemini strict 7.5/7.5 lowest first): storage meter now also measures the saved-words space (journal, place, settings in localStorage) against its small browser ceiling (often about 5-10 MB) and warns while there is still room to export - the origin quota it showed before can read gigabytes while the journal nears refusal. Gesenius/Fuerst/Thayer dated notes now name that they were written before the Dead Sea Scrolls (1946-47) were found, at point of use like Easton/Smith already did. Fact-checked standing: alignment dashed/legend/Root labeled, 372 alignNone caution glance/credit/share, form-traced 79.8/81.1 vs occurrence-aligned 99.8/100 never blended, Nestle-Aland tags + Majority companion counterweight the dated books, Safari eviction named, Listen watchdog/voice-change/role=status, quota refusal + recovery store, atomic PWA. APK lag is Joshua's gate, no APK. Cache v596. */
 /* Lowest priority v595 (Joshua Dec 29 2026 1:57 AM, queued Gemini v593; lowest first — ease/first-time): cold ebook search chip is now one tap — Load & search loads that book shard on the reader's tap, searches its text, and opens the hit page (or the kept place, named, when the words stand nowhere in it); ebook page gains Note this page into Journal, prefilled with book and page, locked journal never prefilled. Fact-checked standing: scrubber already core Settings v594, Prose core + first-run legend, footprint/secrets/quota/dated/speech named, PBKDF2 async WebCrypto, About/APK Joshua gates no APK. Cache v595. */
 /* Lowest first v594 (Joshua Dec 29 2026 1:57 AM: tackle the lowest first — ease 7.4, first-time 7.5): Study Begin door stands open so Quiet Read, Trails, and Plans need no extra tap; chapter scrubber row moves from Advanced to core Settings beside Prose reading; iPhone install names the separate home-screen journal before the steps, not after; install popup points first-timers to Core (about 11 MB) instead of Download All (about 114 MB). Subtraction and shorter roads only, no new chrome, default Read screen untouched. Fact-checked standing: Prose reading already core Settings and on the first-run legend; first-run banners already never stack; three secrets named at point of use; word-panel alignment/dated limits honestly labeled, not fixable by chrome. Cache v594. */
@@ -4994,7 +4995,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 596;
+const RADAR_BUILD = 597;
 try {
   document.querySelectorAll(".aa-version")
     .forEach(el => {
@@ -41630,6 +41631,13 @@ function paintJournalLock() {
     if (pinInput) {
       pinInput.inputMode = passphraseMode ? "text" : "numeric";
       pinInput.maxLength = passphraseMode ? 128 : 8;
+      /* Ease + security v597: passphrase gets the
+         password-manager road the backup password
+         already had; the PIN stays off. */
+      pinInput.autocomplete = passphraseMode
+        ? (journalLockMode === "unlock"
+          ? "current-password" : "new-password")
+        : "off";
       pinInput.setAttribute("aria-label",
         passphraseMode ? "Journal passphrase" : "Journal PIN");
     }
@@ -41637,6 +41645,8 @@ function paintJournalLock() {
       confirmInput.inputMode =
         passphraseMode ? "text" : "numeric";
       confirmInput.maxLength = passphraseMode ? 128 : 8;
+      confirmInput.autocomplete = passphraseMode
+        ? "new-password" : "off";
     }
     const showBtn =
       document.getElementById("journalLockShow");
@@ -41675,9 +41685,11 @@ function paintJournalLock() {
         "the journal stays locked for good \u2014 chosen " +
         "privacy, or plan otherwise with the recovery " +
         "sheet in Settings \u2192 Backup. Drafts seal " +
-        "with the journal. Saved words, study trails, " +
-        "collections, bookmarks, plan progress, your " +
-        "place, and settings are not encrypted.";
+        "with the journal. Saved words, study trails " +
+        "and their notes, Foundations answers and " +
+        "reflect notes, collections, bookmarks, plan " +
+        "progress, your place, and settings are not " +
+        "encrypted.";
       go.textContent = "Encrypt journal";
       confirmRow.classList.remove("hidden");
       cancel.classList.remove("hidden");
@@ -46868,7 +46880,10 @@ function setupBackup() {
         "application/json")
         .then(() => {
           resetUnbacked(); /* v86: shared backup counts too */
-          say("Backup shared. Keep it somewhere safe." +
+          say("Backup shared. That file is plain " +
+            "readable \u2014 anyone with it can read your " +
+            "journal, so keep it somewhere private. " +
+            "Share encrypted keeps it locked." +
             plainExportNote());
         })
         .catch(() => {
@@ -46887,7 +46902,9 @@ function setupBackup() {
       if (!snap.checked) return;
       await shareTextFile(journalName(), snap.snapshot,
         "text/markdown")
-        .then(() => say("Journal shared." +
+        .then(() => say("Journal shared. That copy " +
+            "is plain readable \u2014 anyone with it can " +
+            "read it, so keep it somewhere private." +
             plainExportNote()))
         .catch(() => {
           say("Share did not finish. Use the journal " +
@@ -47687,7 +47704,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v596";
+const OFFLINE_CACHE = "radar-reference-completion-v597";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
@@ -51949,7 +51966,9 @@ function contextMiniCards(label) {
         "radar-journal-readable.html", html, "text/html");
       status.textContent = okJson && okHtml
         ? "Saved ✓ backup .json + readable .html — " +
-          "the .html opens in any browser, no app needed."
+          "both plain readable, anyone with them can " +
+          "read your journal, so keep them private. " +
+          "The .html opens in any browser, no app needed."
         : "Save failed — tap Export (.json) above.";
     });
   /* Observers: decorate late-rendered surfaces. */
