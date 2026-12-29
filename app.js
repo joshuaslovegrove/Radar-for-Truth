@@ -1,3 +1,4 @@
+/* Study + ease v603 (Joshua Dec 29 2026, Gemini strict study 8.3 / ease 7.8, lowest first, Job 2 of 3): cold ebook Load & search chip now names the book file size before the tap (Pilgrim about 312 KB, All of Grace about 183 KB), the shelf pill names it while the book stands unloaded, and the loading line repeats it - no surprise download on cellular. Fact-checked standing: ebook text searched only once loaded or on the reader tap, tap rule at page top, plain words answer, Note this page stands. Public-domain-only. APK 1.0.17/v598. Cache v603. */
 /* Evidence + honesty v602 (Joshua Dec 29 2026, Gemini strict evidence 9.0 docked, lowest first, Job 1 of 3): README changelog v590-v601 stood buried out of order under Design hierarchy - recent releases now under their own Changelog heading sorted oldest first with a top pointer; 411 data files / 419 total with 8 shell files named the same in README and Auditor specs. Fact-checked standing: PBKDF2 async WebCrypto deriveKey, passphrase change prompts fresh encrypted backup, Prose core Settings not Advanced, public-domain-only (Utley out). About Joshua tap. APK 1.0.17/v598. Cache v602. */
 /* Reliability + first-time v601 (Joshua Dec 29 2026 2:32 AM, Gemini strict reliability 7.8 / first-time 7.8 lowest first, Job 3 of 3): the saved-words ceiling warning stood only in Settings Offline storage meter - the Journal milestone line now carries it at the same 3.5 MB mark, even after an earlier backup, dismiss rests it for the session and reminders-off silences it. Fact-checked standing: quota refusal kept for recovery, exported json only guaranteed copy, IndexedDB migration parked risky; Listen watchdog, interruption pause named, voice-change re-speak, no-voice note, fail named; sideload steps Allow from this source and Play Protect named, Obtainium road, F-Droid prepared not published, Play when funds allow; About is Joshua GitHub tap; iOS home-screen journal separate named before install steps with export/import road, Core offline first, escape banner first. APK stays 1.0.17 carrying Web v598. Cache v601. */
 /* Security + ease v600 (Joshua Dec 29 2026 2:32 AM, Gemini strict security 7.7 / ease 7.7 lowest first, Job 2 of 3): credential fields carry distinct names (radar-journal-passphrase / radar-journal-pin / radar-backup-password / import) so a password manager never files one secret over another - the same journal field serves PIN and passphrase, so its name swaps with its mode; a tap on plain ebook words answers with the tap rule instead of silence, text selection rests. Fact-checked standing: PBKDF2 310,000 async WebCrypto deriveKey, no main-thread freeze; CSP meta frame-src none, frame-ancestors not claimed, GitHub Pages sets no such header; three secrets named at point of use, passphrase change prompts fresh encrypted backup, plain share/export warn readable; Study Begin open, doors session-only by design; ebook tap rule top, Load and search, Note this page. APK stays 1.0.17 carrying Web v598. Cache v600. */
@@ -5000,7 +5001,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 602;
+const RADAR_BUILD = 603;
 try {
   document.querySelectorAll(".aa-version")
     .forEach(el => {
@@ -14553,7 +14554,7 @@ const EBOOK_GRACE_KEYWORDS = {
 const EBOOKS = [
   { id: "pilgrim", title: "The Pilgrim's Progress",
     authorLine: "John Bunyan (1678)",
-    file: "data/ebook-pilgrim.js", global: "RADAR_EBOOK_PILGRIM",
+    file: "data/ebook-pilgrim.js", global: "RADAR_EBOOK_PILGRIM", sizeLabel: "about 312 KB",
     pageKey: "ebookPilgrimPage", maxPage: 60, pageSections: 8,
     minSections: 400, keywords: EBOOK_KEYWORDS,
     kind: "Allegory · public domain · place kept",
@@ -14565,7 +14566,7 @@ const EBOOKS = [
     endText: "End of Part One. Christian is home; the dreamer wakes. Part Two — Christiana's journey — can join this shelf when Joshua calls for it." },
   { id: "grace", title: "All of Grace",
     authorLine: "Charles Spurgeon (1886)",
-    file: "data/ebook-grace.js", global: "RADAR_EBOOK_GRACE",
+    file: "data/ebook-grace.js", global: "RADAR_EBOOK_GRACE", sizeLabel: "about 183 KB",
     pageKey: "ebookGracePage", maxPage: 20, pageSections: 1,
     minSections: 21, keywords: EBOOK_GRACE_KEYWORDS,
     kind: "Teaching · CC0 public domain · place kept",
@@ -14690,7 +14691,8 @@ function renderEbooks(page, bookId) {
       (b.id === def.id ? " primary" : "");
     pill.setAttribute("aria-pressed",
       b.id === def.id ? "true" : "false");
-    pill.textContent = b.title + " — " + b.authorLine;
+    pill.textContent = b.title + " — " + b.authorLine +
+      (window[b.global] ? "" : " · " + b.sizeLabel);
     pill.addEventListener("click", () =>
       renderEbooks(ebookPageOf(b), b.id));
     shelf.appendChild(pill);
@@ -37260,13 +37262,15 @@ function localMatchStrip(query) {
         "editorial", () => openEbooks(
           hitPage >= 0 ? hitPage : ebookPageOf(b), b.id)]);
       else if (named) chips.push(["\u25a5 Ebook: " + b.title +
-        " \u2014 Load & search text",
+        " \u2014 Load & search text (" +
+        b.sizeLabel + ")",
         "editorial", () => {
           /* Lowest priority v595: one tap loads the
              shard (reader's tap, never automatic),
              searches it, opens the hit page. */
           if (els.searchStatus) els.searchStatus.textContent =
-            "Loading " + b.title + " to search its text\u2026";
+            "Loading " + b.title + " (" + b.sizeLabel +
+            ") to search its text\u2026";
           loadShard(b.file).then(() => {
             const book = window[b.global];
             let page = ebookPageOf(b), found = false;
@@ -47826,7 +47830,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v602";
+const OFFLINE_CACHE = "radar-reference-completion-v603";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
