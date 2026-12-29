@@ -1,3 +1,4 @@
+/* Accessibility v675 (Joshua Dec 29 2026, ChatGPT six, Job 2 of 6): AT check named as a real-device list (TalkBack, NVDA, VoiceOver: Level announcement, More evidence open/close, panel close focus, Prose chapter) - automated harness guards the road, no pass claimed until a person runs it. APK 1.0.18/v643. Cache v675. */
 /* Panel v674 (Joshua Dec 29 2026, ChatGPT six, Job 1 of 6): marked word and focus captured before clearSheetMarkPaint on every close path (Close, backdrop, Escape, Back, CLEAR, origin pill), repainted word re-found by occurrence, place pill only true fallback. APK 1.0.18/v643. Cache v674. */
 /* Security v673 (Joshua Dec 29 2026, Meta six lowest, Job 6 of 6): three secrets separated by verb and space - Lock screen, Encrypt journal, Lock backup file - checked apart. APK 1.0.18/v643. Cache v673. */
 /* Study v672 (Joshua Dec 29 2026, Meta six lowest, Job 5 of 6): Study door order change is named on the Study tab and announced on Level switch, so muscle memory is not silently broken. APK 1.0.18/v643. Cache v672. */
@@ -5072,7 +5073,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 674;
+const RADAR_BUILD = 675;
 /* Reliability v668: Guide names this copy build mid-task. */
 const guideBuildNoteEl = document.getElementById("guideBuildNote");
 if (guideBuildNoteEl && window.RadarAndroid) guideBuildNoteEl.textContent = "You are in the Android app (1.0.18, carrying Web v643). Newer Web Guide roads may not stand here yet; they arrive with the next APK. Scripture and your place are unaffected.";
@@ -49013,7 +49014,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v674";
+const OFFLINE_CACHE = "radar-reference-completion-v675";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library

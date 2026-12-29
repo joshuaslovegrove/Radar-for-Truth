@@ -1,3 +1,4 @@
+/* Accessibility v675 (Joshua Dec 29 2026, ChatGPT six, Job 2 of 6): AT check named as a real-device list (TalkBack, NVDA, VoiceOver: Level announcement, More evidence open/close, panel close focus, Prose chapter) - automated harness guards the road, no pass claimed until a person runs it. APK 1.0.18/v643. Cache v675. */
 /* Panel v674 (Joshua Dec 29 2026, ChatGPT six, Job 1 of 6): marked word and focus captured before clearSheetMarkPaint on every close path (Close, backdrop, Escape, Back, CLEAR, origin pill), repainted word re-found by occurrence, place pill only true fallback. APK 1.0.18/v643. Cache v674. */
 /* Security v673 (Joshua Dec 29 2026, Meta six lowest, Job 6 of 6): three secrets separated by verb and space - Lock screen, Encrypt journal, Lock backup file - checked apart. APK 1.0.18/v643. Cache v673. */
 /* Study v672 (Joshua Dec 29 2026, Meta six lowest, Job 5 of 6): Study door order change is named on the Study tab and announced on Level switch, so muscle memory is not silently broken. APK 1.0.18/v643. Cache v672. */
@@ -997,7 +998,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v674";
+const CACHE = "radar-reference-completion-v675";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
@@ -1077,7 +1078,7 @@ self.addEventListener("activate", e => {
          claim() already fired. */
       try {
         client.postMessage({ type: "radar-build-active",
-          build: 674 });
+          build: 675 });
       } catch (e) { /* tab already gone */ }
     })).catch(() => {})));
 });
