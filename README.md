@@ -12037,3 +12037,5 @@ included; older build order stands above.
 - v664 Panel (Joshua Dec 29 2026, ChatGPT six buildable, Job 3 of 6): every panel close path returns focus to exact marked word (place pill fallback) when focus stood inside. APK stays 1.0.18 carrying Web v643. Cache v664.
 
 - v665 First-time (Joshua Dec 29 2026, ChatGPT six buildable, Job 4 of 6): four-Level journeys machine-checked (coach, shared arrival, returning not re-coached); real first-reader gate named open. APK stays 1.0.18 carrying Web v643. Cache v665.
+
+- v666 Reliability (Joshua Dec 29 2026, ChatGPT six buildable, Job 5 of 6): backup round-trip machine-checked via standalone decryptor (right password opens, wrong refused); diagnostic named, nothing sent. APK stays 1.0.18 carrying Web v643. Cache v666.
