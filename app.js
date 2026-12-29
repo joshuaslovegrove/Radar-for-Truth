@@ -1,3 +1,4 @@
+/* Evidence v669 (Joshua Dec 29 2026, Meta six lowest, Job 2 of 6): Plain sense heading carries the certainty word only where the mapping is uncertain, no label inflation elsewhere. APK 1.0.18/v643. Cache v669. */
 /* Reliability v668 (Joshua Dec 29 2026, Meta six lowest, Job 1 of 6): Guide names the Android copy build mid-task, so a v643 reader following newer Web Guide roads knows why a surface may be missing. APK 1.0.18/v643. Cache v668. */
 /* Evidence v667 (Joshua Dec 29 2026, ChatGPT six buildable, Job 6 of 6): source provenance audit - ATTRIBUTION BSB audit dates corrected to Dec 23-26 2026 matching Auditor specs, Technical details names the provenance register, public-domain versus CC BY/CC0 never conflated, independent scholarly review named outstanding. APK 1.0.18/v643. Cache v667. */
 /* Reliability v666 (Joshua Dec 29 2026, ChatGPT six buildable, Job 5 of 6): backup and diagnostic round-trip machine-checked - encrypted backup in the published format decrypts with its password through the standalone decryptor, wrong password refused, diagnostic fields named before copying and nothing sent. APK 1.0.18/v643. Cache v666. */
@@ -5066,7 +5067,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 668;
+const RADAR_BUILD = 669;
 /* Reliability v668: Guide names this copy build mid-task. */
 const guideBuildNoteEl = document.getElementById("guideBuildNote");
 if (guideBuildNoteEl && window.RadarAndroid) guideBuildNoteEl.textContent = "You are in the Android app (1.0.18, carrying Web v643). Newer Web Guide roads may not stand here yet; they arrive with the next APK. Scripture and your place are unaffected.";
@@ -33499,7 +33500,7 @@ function appendMeaningBlock(parent, opts) {
      short sentence; the full Plain sense stays Light's
      and Heavy's. Nothing is reworded — the first
      sentence stands as written. */
-  label.textContent = opts.kid ? "What it means \u2014 Radar\u2019s plain words" : "Plain sense \u2014 Radar\u2019s plain words";
+  label.textContent = (opts.kid ? "What it means \u2014 Radar\u2019s plain words" : "Plain sense \u2014 Radar\u2019s plain words") + (opts.uncertain ? (opts.kid ? " \u00b7 not sure yet" : " \u00b7 uncertain mapping") : "");
   /* Seed explainers v102: ? beside the meaning label */
   const labelRow = document.createElement("div");
   labelRow.className = "plain-label-row";
@@ -39235,7 +39236,7 @@ function renderEntry(e) {
     appendMeaningBlock(glance, {
       reader: true, glanceHost: glance,
       meaning: e.meaning, forms: e.forms,
-      strongs: e.strongs
+      strongs: e.strongs, uncertain: !!e.alignNone
     });
     els.panelBody.appendChild(glance);
     return;
@@ -39259,7 +39260,7 @@ function renderEntry(e) {
     const kidBlock = document.createElement("div");
     appendMeaningBlock(kidBlock, {
       kid: true, glanceHost: glance, label: e.label,
-      meaning: e.meaning, forms: e.forms, strongs: e.strongs
+      meaning: e.meaning, forms: e.forms, strongs: e.strongs, uncertain: !!e.alignNone
     });
     glance.appendChild(buildWhyMeaning(e));
     els.panelBody.append(glance, kidBlock);
@@ -39305,7 +39306,7 @@ function renderEntry(e) {
     orig: e.orig, lang: e.lang,
     englishCount: e.count, englishScope: scopeName,
     meaning: e.meaning, forms: e.forms, strongs: e.strongs,
-    kind: e.kind,
+    uncertain: !!e.alignNone, kind: e.kind,
     /* Heavy: badges + count basis stand visible above
        the drawers instead of inside Root & Lexicon */
     facts: heavy ? null : facts,
@@ -48975,7 +48976,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v668";
+const OFFLINE_CACHE = "radar-reference-completion-v669";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
