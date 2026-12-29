@@ -1,3 +1,4 @@
+/* Exact evidence v577 (Joshua Dec 28 2026 11:55 PM): a mixed script query must match every part — English gloss words beside a Hebrew or Greek headword are checked against the STEPBible gloss instead of silently ignored, Hebrew-plus-Greek and two original words are named instead of one part dropped or concatenated into a false headword, and the status names which parts matched; alignNone caution rides Copy with roots, the print sheet key roots, and journal jot/trail lines, not only the panel and word Share; headword search results announce language, headword, Strong's number, and gloss as distinct fields with the headword bidi-isolated and lang-tagged; a deep link naming the same parameter twice with different values (or mode and level disagreeing) is named instead of the first silently winning. Fact-checked standing: Hebrew final letters fold all five pairs with displayed headword unchanged, Listen token sync and spoken-only pronunciation aids, print/share BSB identity, deep-link clamps named, manifest identity and Web version in Sources. Cache v577. */
 /* Uncertainty v576 (Joshua Dec 28 2026 11:49 PM): the 372 alignNone entries now carry their caution standing in the glance in every mode — Kid and Reader Mode included — instead of only behind the Why-this-count pill, the Kid why-meaning line no longer claims a checked mapping for them, the traced-layer credit and word Share name the uncertain mapping instead of calling it aligned, Hebrew final letters fold in headword search (positional forms of the same letter), and a mixed script-plus-Strong's query must match both instead of silently ignoring the number. Fact-checked standing: all 372 alignNone already certainty uncertain, untagged bracketed/blank verses labeled in Read and morphology, tier numbering/doxology labels, lexicon editions at point of use, plan portions partition 1,189 chapters, Kid retelling labels, request template carries no journal. Cache v576. */
 /* Token alignment v575 (Joshua Dec 28 2026 11:43 PM): verify now proves the anchored verse's morphology actually tags the entry's Strong's number for every aligned and first-aligned traced entry — the one miss it caught, regards G5426 anchored at Romans 14:5 where the tagged word is krinei G2919, now carries firstAlign Philippians 1:7 where feel and phroneo stand together, and the panel names the earlier form rendering a different word. A typed Hebrew or Greek word now searches the original-word headwords themselves (exact match after folding vowel points, cantillation, and Greek accents; distinct lemmas never merged, each result named with its Strong's number and STEPBible gloss) instead of only naming the road. Fact-checked standing: lemma refs 436,598 all in range across 13,892 numbers, morphology 443,260 tagged words with blank/bracketed verses labeled, shard anchors and manifest digest bound, English search and Strong's search identity named. Cache v575. */
 /* Semantic integrity v574 (Joshua Dec 28 2026 11:38 PM): every lazy reference shard also proves a semantic anchor — one known record's fingerprint — so a same-count shard with wrong records (stale release, swapped data) is refused and re-fetched fresh, not trusted for its count alone; a typed Hebrew or Greek search now names the road plainly (search matches the English BSB; tap a word or search its Strong's number) instead of a bare no-match. Fact-checked standing: manifest digest bound across app, README, and index with 410 pinned digests; tier blank/doxology/bracket labels stand; provenance editions at point of use; journal/collection/print/share attribution rides export; offline not-downloaded named; journal this-browser wording stands. Cache v574. */
@@ -4975,7 +4976,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 576;
+const RADAR_BUILD = 577;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -22529,7 +22530,10 @@ function openVersePill(v, numEl) {
       const lemma = e.orig ? e.orig.split(" ").slice(
         Math.floor(e.orig.split(" ").length / 2)).join(" ") : "";
       lines.push("- " + tok.toLowerCase() + " — " + e.strongs +
-        (lemma ? " · original word (lemma) " + lemma : ""));
+        (lemma ? " · original word (lemma) " + lemma : "") +
+        (e.alignNone
+          ? " · mapping uncertain — hold it loosely"
+          : ""));
     });
     const payload = ref + " — " +
       (text === "" ? "(blank in the BSB)" : text) +
@@ -25438,7 +25442,9 @@ function entryJotLine(e) {
   const plain = plainShort(plainSenseText(e.meaning, e.forms, e.strongs));
   return "@" + refText(studyOrigin) + " — " + e.label +
     (numbers.length ? " (" + numbers.join(", ") + ")" : "") +
-    (plain ? ": " + plain : "");
+    (plain ? ": " + plain : "") +
+    (e.alignNone
+      ? " (mapping uncertain — hold it loosely)" : "");
 }
 /* Trail flow v41: Save trail appends a clean indented
    bullet outline — origin verse first, then each step
@@ -25468,7 +25474,10 @@ function trailJotLine(familyName) {
     lines.push(indent + "- " + e.label +
       (numbers.length ? " (" + numbers.join(", ") + ")" : "") +
       (e.first && !e.compoundOnly
-        ? " — first mention @" + refText(e.first) : ""));
+        ? " — first mention @" + refText(e.first) : "") +
+      (e.alignNone
+        ? " (mapping uncertain — hold it loosely)"
+        : ""));
   });
   return lines.join("\n");
 }
@@ -39221,6 +39230,34 @@ function runSearch() {
     const mixedNum = (query.match(/\b([hg])\s*0*(\d{1,6})\b/i) || []);
     const wantedNum = mixedNum.length
       ? mixedNum[1].toUpperCase() + Number(mixedNum[2]) : "";
+    /* Exact evidence v577: every part of a mixed
+       query must match. English words beside the
+       headword are gloss words to prove, never
+       silently ignored; Hebrew and Greek together,
+       or two original words, are named plainly
+       instead of one part dropped or the two
+       concatenated into a false headword. */
+    const scriptTokens = query.trim().split(/\s+/)
+      .filter(t => /[\u0590-\u05ff\u0370-\u03ff\u1f00-\u1fff]/.test(t));
+    const glossWords = query.trim().toLowerCase()
+      .split(/[^a-z']+/)
+      .filter(w => w && !/^[hg]\d+$/.test(w));
+    if (/[\u0590-\u05ff]/.test(query) &&
+        /[\u0370-\u03ff\u1f00-\u1fff]/.test(query)) {
+      els.searchStatus.textContent =
+        "That search holds both Hebrew and Greek. " +
+        "Search one original word at a time — " +
+        "nothing is guessed.";
+      return;
+    }
+    if (scriptTokens.length > 1) {
+      els.searchStatus.textContent =
+        "That search holds more than one original " +
+        "word. Headword search matches one word " +
+        "exactly — search each on its own. " +
+        "Nothing is guessed.";
+      return;
+    }
     const foldScript = text => String(text || "")
       .normalize("NFD")
       .replace(/[\u0591-\u05c7\u0300-\u036f]/g, "")
@@ -39272,6 +39309,30 @@ function runSearch() {
         hits.length = 0;
         hits.push(...both);
       }
+      if (glossWords.length) {
+        const glossHit = entry => {
+          const glosses = (entry.g || []).join(" ")
+            .toLowerCase();
+          return glossWords.every(w =>
+            new RegExp("\\b" + w.replace(/'/g, "\\'") +
+              "\\b").test(glosses));
+        };
+        const both = hits.filter(([, entry]) =>
+          glossHit(entry));
+        if (!both.length) {
+          els.searchStatus.textContent =
+            "No original word matches both \u201c" +
+            query.trim() + "\u201d — the headword " +
+            "stands, but \u201c" +
+            glossWords.join(" ") + "\u201d is not " +
+            "in its STEPBible gloss here. Search " +
+            "either part on its own. Nothing is " +
+            "guessed.";
+          return;
+        }
+        hits.length = 0;
+        hits.push(...both);
+      }
       hits.sort((a, b) =>
         Number(a[0].slice(1)) - Number(b[0].slice(1)));
       if (!hits.length) {
@@ -39291,7 +39352,15 @@ function runSearch() {
         query.trim() + "\u201d — " +
         (hebrew ? "Hebrew" : "Greek") +
         " headword, Strong's number, and " +
-        "STEPBible gloss named on each.";
+        "STEPBible gloss named on each." +
+        (wantedNum || glossWords.length
+          ? " Every part matched: headword" +
+            (wantedNum ? " and " + wantedNum : "") +
+            (glossWords.length
+              ? " and gloss \u201c" +
+                glossWords.join(" ") + "\u201d" : "") +
+            "."
+          : "");
       for (const [num, entry] of hits.slice(0, 12)) {
         const div = document.createElement("div");
         div.className = "search-result search-strongs-top";
@@ -39301,11 +39370,25 @@ function runSearch() {
         const gloss = entry.g && entry.g[0]
           ? " \u00b7 STEPBible gloss: " + entry.g[0]
           : "";
-        dive.textContent = entry.o + " \u00b7 " + num +
-          gloss + " \u2014 Word Dive \u2192";
+        /* Exact evidence v577: headword stands
+           bidi-isolated and lang-tagged so RTL
+           never scrambles the English labels, and
+           the aria-label names language, headword,
+           number, and gloss as distinct fields. */
+        const hw = document.createElement("span");
+        hw.className = "lemma-orig";
+        hw.lang = hebrew ? "he" : "el";
+        hw.dir = hebrew ? "rtl" : "ltr";
+        hw.textContent = entry.o;
+        dive.append(hw, document.createTextNode(
+          " \u00b7 " + num + gloss +
+          " \u2014 Word Dive \u2192"));
         dive.setAttribute("aria-label",
-          "Open the " + num + " word dive for " +
-          entry.o);
+          "Open word dive: " +
+          (hebrew ? "Hebrew" : "Greek") +
+          " headword " + entry.o + ", Strong's " +
+          num + (entry.g && entry.g[0]
+            ? ", STEPBible gloss " + entry.g[0] : ""));
         dive.addEventListener("click", () =>
           openDiveByNumber(num, "Search"));
         const every = document.createElement("button");
@@ -41748,7 +41831,9 @@ function printStudySheet() {
       if (e && e.strongs && !seen.has(e.strongs) &&
           roots.length < 8) {
         seen.add(e.strongs);
-        roots.push(w.toLowerCase() + " · " + e.strongs);
+        roots.push(w.toLowerCase() + " · " + e.strongs +
+          (e.alignNone
+            ? " (mapping uncertain)" : ""));
       }
     });
     if (roots.length) {
@@ -46283,7 +46368,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v576";
+const OFFLINE_CACHE = "radar-reference-completion-v577";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
@@ -47549,6 +47634,29 @@ function parseDeepLink(search) {
     return null;
   };
   const has = k => param(k) !== null;
+  /* Exact evidence v577: the same parameter named
+     twice with different values, or mode and level
+     disagreeing, is named — the first value kept,
+     never a silent winner. Identical repeats stand. */
+  for (const k of ["book", "chapter", "verse",
+      "strongs", "mode", "level", "tier", "word"]) {
+    const vals = [...q.entries()]
+      .filter(([key]) => key.toLowerCase() === k)
+      .map(([, value]) => value.trim());
+    if (new Set(vals).size > 1) {
+      out.invalid = true;
+      out.problems.push("the link named " + k +
+        " more than once with different values — " +
+        "the first was kept");
+    }
+  }
+  if (has("mode") && has("level") &&
+      (param("mode") || "").trim().toLowerCase() !==
+      (param("level") || "").trim().toLowerCase()) {
+    out.invalid = true;
+    out.problems.push("the link named both a mode " +
+      "and a different level — the mode was kept");
+  }
   const bookRaw = (param("book") || "").trim();
   const chRaw = normalizeDigits(param("chapter") || "").trim();
   const vRaw = normalizeDigits(param("verse") || "").trim();
