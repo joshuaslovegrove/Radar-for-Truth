@@ -1,3 +1,9 @@
+/* Evidence v709 (Joshua Dec 29 2026, Meta six, Job 6 of 6): uncertain split by type - mapping uncertain named apart from meaning, meaning never guessed; Plain sense author and review status named at point of use. APK 1.0.21/v709. Cache v709. */
+/* Study v708 (Joshua Dec 29 2026, Meta six, Job 5 of 6): Study door task success joins the first-reader sitting - one task per door, no tracking, cut or merge only what readers fail. APK 1.0.21/v709. Cache v708. */
+/* Panel v707 (Joshua Dec 29 2026, Meta six, Job 4 of 6): Unlock renamed Open all word tools - free, no account named on the control so it cannot read as a paywall; Guided locks stay. APK 1.0.21/v709. Cache v707. */
+/* Ease v706 (Joshua Dec 29 2026, Meta six, Job 3 of 6): noun subtraction - dive merged into word study in reader copy, scan-enforced, one less noun to learn. APK 1.0.21/v709. Cache v706. */
+/* Accessibility v705 (Joshua Dec 29 2026, Meta six, Job 2 of 6): one full journey per screen reader named - Read to word study to Journal and back, pass and fix list published; real-device gate still open. APK 1.0.21/v709. Cache v705. */
+/* First-time v704 (Joshua Dec 29 2026, Meta six, Job 1 of 6): five first readers timed to first word study and first not-yet-traced tap, no prompting, fix only observed failures; gate still open, not proven. APK 1.0.21/v709. Cache v704. */
 /* Study v703 (Joshua Dec 29 2026, ChatGPT six, Job 6 of 6): Study routes machine-checked - four doors with summaries and destinations stand for every Level order, narrow and wide. APK 1.0.20/v703. Cache v703. */
 /* Panel v702 (Joshua Dec 29 2026, ChatGPT six, Job 5 of 6): focus runtime paths named and guarded - Close backdrop drag Back CLEAR Escape all route through the one exact-word focus return. APK 1.0.20/v703. Cache v702. */
 /* First-time v701 (Joshua Dec 29 2026, ChatGPT six, Job 4 of 6): sitting record names browser or Android app and returning reader; real first-reader gate still open, not proven. APK 1.0.20/v703. Cache v701. */
@@ -1466,7 +1472,7 @@
 /* Save/search/audio v351 (Joshua Dec 26, 2026 7:34 PM): Save to Journal confirms in the button itself — Saved \u2713 with one subtle settle, no extra UI — across the word panel, Fruit mirror, bridge rows, Journal, Guided Trail note, and Foundations reflect; storage failure never flashes. Search gains a quiet Ctrl/\u2318 K road beside the existing / shortcut, named in Guide and on the Search tab tooltip/aria-keyshortcuts, no permanent chrome. A compact Listen/Pause pill stands beside the chapter title and mirrors the chapter bar and mini-player state. BSB untouched. Cache v351. */
 /* Typography polish v350 (Joshua Dec 26, 2026 7:32 PM): reading line-height tightens 1.75 to 1.68 (Kid 1.9 to 1.85, Easy reading keeps 1.95), verse paragraphs and BSB blocks share one 16px rhythm, editorial/day headings take consistent top/bottom air, and the gold active-verse highlight softens in both themes so long verses keep text contrast (dark 8.65 to 9.85, light 13.14 to 14.04) with accent bar and underlined number unchanged. BSB untouched. Cache v350. */
 /* Word density v349 (Joshua Dec 26, 2026 7:31 PM): with Study marks on, traced words keep the solid dim underline and untraced words carry a very faint dotted underline, so the eye stops hunting for which words are live; marks off stays fully calm, every word still taps either way, hover/focus shape matches (solid traced, dotted untraced). Every untraced dive opens the same empty-state card — no root card yet, not a dead end, nothing guessed — Kid in smaller words. BSB untouched. Cache v349. */
-/* Quieter deep-dive header v348 (Joshua Dec 26, 2026 7:30 PM): one consistent quiet header inside a word dive — Saved path, back, depth, and close stand as plain words, not filled pills; scrolling deep collapses the pinned verse to its reference line and rests Saved path, scrolling back up (or to the top) brings the whole header back. Walks and an open Saved path rest the collapse; Easy reading keeps the verse text. Bottom tabs and the top Guide/place/Settings row stay as they are outside the dive. BSB untouched. Cache v348. */
+/* Quieter deep-dive header v348 (Joshua Dec 26, 2026 7:30 PM): one consistent quiet header inside a word study — Saved path, back, depth, and close stand as plain words, not filled pills; scrolling deep collapses the pinned verse to its reference line and rests Saved path, scrolling back up (or to the top) brings the whole header back. Walks and an open Saved path rest the collapse; Easy reading keeps the verse text. Bottom tabs and the top Guide/place/Settings row stay as they are outside the dive. BSB untouched. Cache v348. */
 /* About this view + quiet labels v347 (Joshua Dec 26, 2026 7:28 PM): secondary explanations collapse behind one ⓘ About this view pill per main view (Read, Search, Study, Journal) opening points in place via the Learn more popup road, Close returns exact, Trail-focus rests it; Scripture-vs-editorial distinction lines stay at point of use but speak softer — smaller text with a subtle ◐ mark, full label words kept, Kid retelling label and trust bar keep full size. BSB untouched. Cache v347. */
 /* Flow continuity v346 (Joshua Dec 26, 2026 7:10 PM Gemini audit spec): silent next-chapter pre-fetch 2s after a chapter renders (small book/structure files only when uncached; large traced/morphology shards only when already kept on the device; data-saver, slow connection, offline, and Trail-focus rest it; stale work cancelled); exact Read scroll and top verse recalled across bottom-tab switches; universal round-trip return pill (Return to 3-Minute Quiet Read / Reading Plans / Topics / Personal Foundations / Follow the Doctrine) into Read or Journal, one pill, dismissible, Esc returns (dismisses while typing), exact origin scroll restored, Quiet Read popup reopened at its scroll. BSB untouched. Cache v346. */
 /* Study habits v345 (Joshua Dec 26, 2026 7:08 PM Gemini audit spec): Quiet Read steps framed Observe / Understand / Apply; Repeated-in-this-chapter chip beneath the pinned verse (exact English form or same traced Strong's lemma, tap returns with matches softly highlighted, dismiss tap/Esc); Guide How to study \u00b7 4 Berean habits row with Try 3-Minute Quiet Read road. No streaks, scores, or timers. BSB untouched. Cache v345. */
@@ -1484,7 +1490,7 @@
 /* Resilience v331 (Joshua Dec 26, 2026 2:31 PM spec): shared-link verse arrival — range links (verse=1-4) highlight every verse, one dismissible Shared passage chip, Esc dismisses, no onboarding wall; backup import Merge (keep both) beside Replace all, journal/seeds/plans combined without deleting local work, invalid files refused untouched; scripts/audit.js one-command pre-release integrity audit. BSB untouched. Cache v331. */
 /* Final polish v330 (Joshua Dec 26, 2026 2:28 PM spec): multi-verse range selection Copy/Listen/Note exact BSB; personal note margin dots + journal auto-tag chips; two-tier offline Core (~11 MB) / Full Reference (~92 MB) with cache-integrity status; print-grade 65ch measure and poetry hanging indents. Cache v330. */
 /* Listen upgrades v329 (Joshua Dec 26, 2026 2:22 PM spec): verse-by-verse queue stands, now with BSB section headings spoken gently as context, spoken-only pronunciation map and poetic pauses (visible BSB never altered); exact verse stepping replaces -10s, repeat-verse loop; Media Session lock-screen verse controls + Screen Wake Lock while playing; Follow voice yields to manual scroll; Reading Plans Listen to portion plays the whole portion; gentle sleep timer Off/15m/30m in Settings Listen. Cache v329. */
-/* Declutter v328 (Joshua Dec 26, 2026 2:19 PM spec): Read canvas quiet (auto-hide stands, Easy fixed; offline pill only when connectivity is lost; first-visit banners retire permanently once dismissed); Guide lookup accordion (one Open Settings link, no duplicate switches; Quick reference, questions, shortcuts as one-line rows); Settings Text & Display + Deep dive mode open at top, Listen/Backup/Offline/Sources/Guide/Request as one-line summary rows; Word Panel footer one bar Prev / Save / menu (Share, Copy Link, Compare) / Next; zero-entry source pills omitted (absence counts stand in Sources); Study five clean cards. BSB, labels, shortcuts, backup untouched. Cache v328. */
+/* Declutter v328 (Joshua Dec 26, 2026 2:19 PM spec): Read canvas quiet (auto-hide stands, Easy fixed; offline pill only when connectivity is lost; first-visit banners retire permanently once dismissed); Guide lookup accordion (one Open Settings link, no duplicate switches; Quick reference, questions, shortcuts as one-line rows); Settings Text & Display + Deep word study mode open at top, Listen/Backup/Offline/Sources/Guide/Request as one-line summary rows; Word Panel footer one bar Prev / Save / menu (Share, Copy Link, Compare) / Next; zero-entry source pills omitted (absence counts stand in Sources); Study five clean cards. BSB, labels, shortcuts, backup untouched. Cache v328. */
 /* Everyday capabilities v327 (Joshua Dec 26, 2026 2:13 PM spec): verse pill leads Listen/Copy verse/Note with quoted exact-BSB copy; Share discovery clean plain text (exact verse, lemma/transliteration, plain sense labeled, saved note, link); Search scope All/Old Testament/New Testament/Current Book with counts; Follow voice toggle on Listen mini-player (highlight always, scroll/page only when on, remembered); amber Settings dot + Quick Export in Backup only at 5+ saved items and no export in 30 days; print/journal BSB attribution kept. BSB untouched. Cache v327. */
 /* Navigation upgrades v326 (Joshua Dec 26, 2026 2:07 PM): return road is one floating pill in thumb range naming its origin, dismiss beside it, lifting above Listen mini-player/Trail dock/keyboard; shorthand resume — Continue card and picker quick pill read Resume with exact place, picker jump box shows shorthand examples (gen 1, ps 23:1); book flow strip at chapter end steps book to book with chapter-of-book standing; Pages swipe gains mouse/trackpad drag and swipe anywhere on the reading surface with a gentle page-turn settle, buttons/edge taps/keys unchanged. BSB and labels untouched. Cache v326. */
 /* Minimalist cleanup v325 (Joshua Dec 26, 2026 2:00 PM spec): Guide Easy switch removed (link to Settings Reading Text & Display, Easy + A-/A+ grouped); Install tucked in Settings Offline once Read note dismissed, Guide install road points there; panel header one quiet depth pill opening Kid/Guided/Reference chooser; footer Save one-tap Saved check state, Add note Fruit optional secondary; ? marks and starter nudges auto-retire after Word/Root/Branch/Fruit each opened 3 times unless reader chose otherwise, Settings switch restores; Backup/Offline one-sentence summaries, detail in Learn more. BSB, labels, shortcuts, backup shape preserved. Cache v325. */
@@ -2303,7 +2309,7 @@
    Download All stays 126. */
 /* Guide pill dock v241 (Joshua screenshot Dec 25,
    2026 ~3:14 PM, Study): the sticky Guide pill
-   covered Recent word dives scrolling beneath
+   covered Recent word studies scrolling beneath
    it. An opaque dock band now stands behind the
    pill on Search/Study/Journal, growing with
    the mini-player/backup/storage lifts, footer
@@ -3400,7 +3406,7 @@
    files; Download All stays 126 files, about
    25 MB. */
 /* Streamlined Help v127 (Joshua, Dec 25 2026,
-   1:26 AM): Easy reading, Deep dive mode, and ?
+   1:26 AM): Easy reading, Deep word study mode, and ?
    lesson marks live only in Settings; How to Use
    keeps simple action links opening Settings at
    the right control, guided walks still switch
@@ -3620,7 +3626,7 @@
    No new files; Download All stays 126 files,
    about 25 MB.) */
 /* Seed garden v106 (Joshua, Dec 24 2026, 7:48 PM:
-   stage 3 of 3). Every dive plants a seed
+   stage 3 of 3). Every word study plants a seed
    (radar.seeds, backup-carried, validated); return
    days and branches sprout, save/note roots, saved
    and noted fruits. Garden on Study grouped by
@@ -3772,7 +3778,7 @@
    offline cache status line, invisible keyboard
    shortcuts, plain-language Help copy. No new files;
    Download All stays 126 files, about 25 MB.) */
-/* Smooth deep dive v85 (Joshua, Dec 24 2026, 1:58 PM:
+/* Smooth deep word study v85 (Joshua, Dec 24 2026, 1:58 PM:
    drag handle + real swipe-down dismiss, 240ms ease-out
    sheet entry/exit with backdrop fade, Prev/Next word
    stepping across the verse (highlight follows, scroll
@@ -3915,7 +3921,7 @@
    modes to the deep dives. Kid level. Light thinker
    mode, heavy thinker mode"). Stage 1 of 4: the mode
    switch + depth gating, no new data. Settings ->
-   Display -> Deep dive mode: Kid / Light / Heavy,
+   Display -> Deep word study mode: Kid / Light / Heavy,
    remembered under radar.diveMode, carried in backup,
    validated on import. Light is the default; existing
    readers keep the current depth until they choose.
@@ -3939,7 +3945,7 @@
    rhythm, sheet scroll contained, narrow-phone header
    fit, softer sheet shadow, drawer aria-controls. No
    redesign, no features; BSB text byte-true. */
-/* Focused deep dive v64 (Joshua, Dec 24 2026, 7:11 AM):
+/* Focused deep word study v64 (Joshua, Dec 24 2026, 7:11 AM):
    clean initial sheet — word, Hebrew/Greek lemma and
    transliteration where the data carries it, Strong's
    number, quiet First line, Plain sense — then two
@@ -4395,7 +4401,7 @@
    tappable to show every verse in the BSB translated from
    that exact Hebrew or Greek lemma, regardless of which
    English word the BSB translators chose"): the Strong's
-   number in every deep dive (and Doctrine hinge words) is
+   number in every deep word study (and Doctrine hinge words) is
    a big chip opening every verse tagged with that lemma
    in STEPBible TAHOT/TAGNT alignment — counts in verses
    and occurrences, first mention starred, English gloss
@@ -4415,7 +4421,7 @@
    → Offline, rewritten as short one-idea bullets,
    folding kept; the How to Use tab sits first in the
    row and the app still opens on Read, saved place.
-   Deep dive stack v20 (Joshua, Dec 24 2026, 2:05 AM:
+   Deep word study stack v20 (Joshua, Dec 24 2026, 2:05 AM:
    "Never show everything at once when a user taps a word.
    Stack the deep dive from simplest to deepest so a casual
    reader gets what they need in 2 seconds, while a digger
@@ -4429,7 +4435,7 @@
    deleted; untraced words stay plain, no empty drawers.
    Journal bridges v21 (Joshua, Dec 24 2026, 2:10 AM:
    "One-Tap Bridges to Journal & Check-in"): a quiet
-   "Jot in Journal" button in the deep dive (visible
+   "Jot in Journal" button in the deep word study (visible
    without opening drawers), "Save trail" at the top of
    the Study Tree, and "Jot in check-in" on Doctrine
    lines and hinge words. One tap appends a pre-formatted
@@ -5101,9 +5107,9 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 703;
-const ANDROID_RELEASE = "1.0.20"; /* Reliability v698: one release identity pair */
-const ANDROID_WEB_BUILD = 703;
+const RADAR_BUILD = 709;
+const ANDROID_RELEASE = "1.0.21"; /* Reliability v698: one release identity pair */
+const ANDROID_WEB_BUILD = 709;
 /* Reliability v668: Guide names this copy build mid-task. */
 const guideBuildNoteEl = document.getElementById("guideBuildNote");
 /* Reliability v682: Settings top names this copy build too. */
@@ -10935,7 +10941,7 @@ function classroomSectionHint(key, body) {
   saveClassroom();
   body.prepend(buildClassroomHint(key));
 }
-/* A hint shown this dive survives the unlock
+/* A hint shown this word study survives the unlock
    re-render that follows it (Root opens Branch):
    seen-once in storage, still readable on screen
    until dismissed or the dive ends. */
@@ -11278,9 +11284,9 @@ function buildLockedSeed(kind) {
   const openBtn = document.createElement("button");
   openBtn.type = "button";
   openBtn.className = "btn secondary-action locked-seed-open";
-  openBtn.textContent = "Unlock all word tools"; /* Panel v684: Unlock, not Show */
+  openBtn.textContent = "Open all word tools \u2014 free, no account"; /* Panel v707: Open, not Unlock - no paywall read */
   openBtn.setAttribute("aria-label",
-    "Unlock all word tools in the Word Panel now. Unlocking opens tools; it does not unfold sections.");
+    "Open all word tools in the Word Panel now. Free, no account, no paywall. Opening tools does not unfold sections.");
   openBtn.addEventListener("click", () =>
     classroomOpenEverything());
   wrap.append(row, line, openBtn);
@@ -12467,7 +12473,7 @@ const DIVE_MODE_NOTES = {
   kid: "Kid: short meaning, story, Listen. No Root/Branch doors.",
   light: "Guided: the teacher — about 10\u201315% of what Reference holds for a word, teaching how to use the resources.",
   expand: "Expand: simple study in layman terms — about 50% of that same whole.",
-  heavy: "Reference: the complete deep dive — every source one pill away."
+  heavy: "Reference: the complete deep word study — every source one pill away."
 };
 /* Goal Levels v500: one plain goal per Level,
    standing where the Level is chosen. Doors
@@ -17814,7 +17820,7 @@ const WALK_DEFS = {
       2: "Step 2 of 4 — Tap Root — original word in the path up top. Senses and dictionaries wait behind their pills — open only what you need.",
       3: "Step 3 of 4 — Tap Branch — related verses in the path up top. See where the word travels, one peek at a time.",
       4: "Step 4 of 4 — Tap Save to Journal, pinned at the foot of the panel. Simple study, kept.",
-      5: "Walk complete \u2713 Word, original word, related verses, save. Expand is your simple-study level; Reference holds the complete deep dive whenever you want it."
+      5: "Walk complete \u2713 Word, original word, related verses, save. Expand is your simple-study level; Reference holds the complete deep word study whenever you want it."
     }
   },
   heavy: {
@@ -18769,7 +18775,7 @@ function goTo(b, ch, verse, opts) {
   }).catch(() => {
     if (token !== renderToken) return;
     lexiconFailed[meta.testament] = true;
-    els.bookNote.textContent = "The traced layer did not load, so deep dives are paused. Reading still works — tap the book/chapter pill above to choose.";
+    els.bookNote.textContent = "The traced layer did not load, so deep word studies are paused. Reading still works — tap the book/chapter pill above to choose.";
   });
 }
 /* Still landing v248 (Joshua, Dec 25 2026, ~5:07 PM:
@@ -18867,7 +18873,7 @@ function keywordChips(entries, showLabel) {
     const b = document.createElement("button");
     b.type = "button"; b.className = "chip deep-word";
     b.textContent = e.label;
-    b.setAttribute("aria-label", "Deep dive: " + e.label);
+    b.setAttribute("aria-label", "Deep word study: " + e.label);
     b.addEventListener("click", () => openStudy({ type: "entry", id: e.id }, [bookIdx, chapter, anchorVerse]));
     chips.appendChild(b);
   });
@@ -19339,7 +19345,7 @@ function renderChapter() {
   els.bookNote.textContent = lexiconLoaded[meta.testament]
     ? ""
     : lexiconFailed[meta.testament]
-      ? "The traced layer did not load, so deep dives are paused. Reading still works — tap the book/chapter pill above to choose."
+      ? "The traced layer did not load, so deep word studies are paused. Reading still works — tap the book/chapter pill above to choose."
       : trailFocus ? ""
       : "Loading the traced layer for the " + (meta.testament === "OT" ? "Old" : "New") + " Testament… reading works meanwhile.";
   const untaggedHere = untaggedPassageHere();
@@ -19421,7 +19427,7 @@ function renderChapter() {
         b.dataset.word = part;
         if (entry) b.dataset.entryId = entry.id;
         b.setAttribute("aria-label", part + (entry
-          ? ", traced word, deep dive, "
+          ? ", traced word, deep word study, "
           : aligned && aligned.num
             ? ", aligned in this verse by translator alignment, not form-traced, "
             : ", not yet traced, ") +
@@ -20305,7 +20311,7 @@ function appendRichText(parent, text, returnLabel, returnAction, peekFirst) {
           chip.className = "ref-chip strongs-chip";
           chip.textContent = ev.num;
           chip.setAttribute("aria-label",
-            "Open the " + ev.num + " word dive");
+            "Open the " + ev.num + " word study");
           chip.addEventListener("click", () =>
             openDiveByNumber(ev.num, "Journal"));
           parent.appendChild(chip);
@@ -20373,7 +20379,7 @@ function appendRichText(parent, text, returnLabel, returnAction, peekFirst) {
 
 /* ---------- journal bridges (v21) ----------
    Joshua, Dec 24 2026, 2:10 AM: "Put a subtle 'Jot in
-   Journal' or 'Save trail' button inside the deep dive and
+   Journal' or 'Save trail' button inside the deep word study and
    at the top of the Study Tree. Tapping it appends a
    pre-formatted @ verse chip and Strong's reference
    straight into today's entry without leaving their
@@ -23192,7 +23198,7 @@ function openCompareTiers(pill, b, c, v, ref, btn) {
       note("Tier 1 · Interlinear — each English word with " +
         "the Hebrew or Greek word behind it, English order " +
         "as the BSB prints it. For original word order " +
-        "with each word's grammar, open a word dive in " +
+        "with each word's grammar, open a word study in " +
         "Reference and tap “Original order · word structure (morphology).” " +
         "Untraced words say so plainly; nothing guessed.", host);
       const text = verseTextAt(b, c, v) || "";
@@ -23403,7 +23409,7 @@ function openVersePill(v, numEl) {
     note.textContent = untagged
       ? "Tracing note: " + untagged + " carries no root tags in the app's data, so words below may stand untraced. Nothing is guessed."
       : "English order, as the BSB prints it. " +
-        "Original order and grammar: word dive " +
+        "Original order and grammar: word study " +
         "in Reference, \u201cOriginal order " +
         "\u00b7 word structure (morphology).\u201d";
     box.appendChild(note);
@@ -25041,7 +25047,7 @@ function paintHingeHook() {
   btn.textContent = "Today's hinge word: " + item.word +
     (sid ? " (" + sid + ")" : "") + " — " + item.def + " →";
   btn.setAttribute("aria-label", "Today's hinge word: " +
-    item.word + " — " + item.def + ". Open its deep dive.");
+    item.word + " — " + item.def + ". Open its deep word study.");
   btn.onclick = () => openHingeDive(item);
 }
 function openHingeDive(item, origin) {
@@ -25689,7 +25695,7 @@ function paintChapterBridge(texts) {
       (sid ? " (" + sid + ")" : "") + " →";
     btn.setAttribute("aria-label", "Dig deeper: " +
       target.item.word + ", a hinge word in this chapter" +
-      " at verse " + target.verse + ". Open its deep dive.");
+      " at verse " + target.verse + ". Open its deep word study.");
     const origin = [bookIdx, chapter, target.verse];
     btn.addEventListener("click", () =>
       openHingeDive(target.item, origin));
@@ -27439,7 +27445,7 @@ function buildMetBeforeNote(node) {
       refText(ref);
   btn.setAttribute("aria-label", btn.textContent +
     ". Tap to peek at that verse; Open in Read " +
-    "returns exact to this dive.");
+    "returns exact to this word study.");
   btn.addEventListener("click", () => {
     togglePeek(wrap, ref, null, () => {
       const snap = {
@@ -27695,7 +27701,7 @@ function renderGardenBody(gbody, entries) {
             : { type: "entry", id: key };
           actions.appendChild(chipButton(
             "Re-open Word Dive",
-            "Re-open the " + rec.label + " word dive",
+            "Re-open the " + rec.label + " word study",
             () => {
               if (node.type === "entry" &&
                   !byId[key]) return;
@@ -28969,7 +28975,7 @@ function renderTrail() {
     const head = document.createElement("p");
     head.className = "trail-history-head";
     head.textContent = diveMode === "kid"
-      ? "Words we dug before" : "Recent dives";
+      ? "Words we dug before" : "Recent word studies";
     box.appendChild(head);
     const list = document.createElement("div");
     list.className = "trail-history-list";
@@ -29354,7 +29360,7 @@ function applyQuietPanel(node) {
        "Untraced means no meaning is guessed — sometimes the reason is not known yet, and Radar says so.",
        "Literal and Annotated are early drafts, labeled wherever they stand.",
        "Some extracts were not checked against the printed page; the caution stands beside them."]],
-     ["Reference — the complete deep dive", [
+     ["Reference — the complete deep word study", [
        "Reference holds all of it raw and complete, whenever you are ready."]]
     ].forEach(([label, points]) => {
       const list = document.createElement("ul");
@@ -29703,7 +29709,7 @@ function applySimplePanel(node) {
     const moreBtn = document.createElement("button");
     moreBtn.type = "button";
     moreBtn.className = "btn simple-more-btn";
-    moreBtn.textContent = "More about this dive \u25b8";
+    moreBtn.textContent = "More about this word study \u25b8";
     moreBtn.setAttribute("aria-expanded", "false");
     moreBtn.setAttribute("aria-controls", "simpleMoreFold");
     const fold = document.createElement("div");
@@ -29714,8 +29720,8 @@ function applySimplePanel(node) {
       const open = fold.classList.toggle("hidden") === false;
       moreBtn.setAttribute("aria-expanded", String(open));
       moreBtn.textContent = open
-        ? "More about this dive \u25be"
-        : "More about this dive \u25b8";
+        ? "More about this word study \u25be"
+        : "More about this word study \u25b8";
     });
     moreFold.append(moreBtn, fold);
   }
@@ -30368,7 +30374,7 @@ function renderPanel() {
         "senses, commentary, branches, and echoes. " +
         "Plain sense, root, and any caution stand " +
         "above, never folded. This only unfolds " +
-        "sections already here; it does not unlock tools.";
+        "sections already here; it does not open tools.";
       more.appendChild(order);
       extra.forEach(el => more.appendChild(el));
       more.addEventListener("toggle", () => {
@@ -31650,7 +31656,7 @@ const PANEL_EXPLAINERS = {
       "Your " +
       "garden is on Study, last — tap the " +
       "Saved words pill to open it.",
-    light: "Every dive keeps the word in Saved " +
+    light: "Every word study keeps the word in Saved " +
       "words on this device — the seed picture. " +
       "Returning another day or following related " +
       "verses sprouts it; saving or noting roots " +
@@ -31685,7 +31691,7 @@ const PANEL_EXPLAINERS = {
       "never duplicate the word. Share sends the " +
       "exact snippet; Compare pins a " +
       "snapshot (label, Strong's, Plain sense, " +
-      "first mention) beside the next dive."
+      "first mention) beside the next word study."
   },
   /* Untraced clarity v144: the ? beside the
      Not yet traced badge — what traced means,
@@ -33206,7 +33212,7 @@ function appendMorphRibbon(parent, opts) {
         p.className = "note morph-detail-prompt";
         p.textContent = "Tap a card to see its parsing " +
           "here; the Dig button under it opens that " +
-          "word's full dive.";
+          "word's full word study.";
         detail.appendChild(p);
       }
     }).catch(() => {
@@ -33586,7 +33592,7 @@ function appendMeaningBlock(parent, opts) {
      short sentence; the full Plain sense stays Light's
      and Heavy's. Nothing is reworded — the first
      sentence stands as written. */
-  label.textContent = (opts.kid ? "What it means \u2014 Radar\u2019s plain words" : "Plain sense \u2014 Radar\u2019s plain words") + (opts.uncertain ? (opts.kid ? " \u00b7 not sure yet" : " \u00b7 uncertain mapping") : "");
+  label.textContent = (opts.kid ? "What it means \u2014 Radar\u2019s plain words" : "Plain sense \u2014 Radar\u2019s plain words") + (opts.uncertain ? (opts.kid ? " \u00b7 not sure which word yet \u2014 we will not guess" : " \u00b7 mapping uncertain, meaning not guessed") : "");
   /* Seed explainers v102: ? beside the meaning label */
   const labelRow = document.createElement("div");
   labelRow.className = "plain-label-row";
@@ -33613,6 +33619,13 @@ function appendMeaningBlock(parent, opts) {
      the word header card when one stands; the
      drawer below stays folded as before. */
   (opts.glanceHost || parent).append(labelRow, plain);
+  /* Evidence v709: Plain sense author/review status at point of use */
+  const plainStatus = document.createElement("p");
+  plainStatus.className = "plain-status note";
+  plainStatus.textContent = opts.kid
+    ? "Radar wrote these plain words. A grown-up Bible-language checker has not checked them yet."
+    : "Plain sense is Radar\u2019s own plain wording, written for this app \u2014 not Scripture, and not yet reviewed by an outside Hebrew/Greek scholar.";
+  (opts.glanceHost || parent).appendChild(plainStatus);
   /* Reader Mode v431: Plain sense only — the
      label and the plain words stand alone. */
   if (opts.reader) return;
@@ -36268,7 +36281,7 @@ function appendCommentary(thread, origin) {
       cNums.forEach(num => {
         crow.appendChild(chipButton(
           "\u25cf " + num,
-          "Open the " + num + " word dive — " +
+          "Open the " + num + " word study — " +
             "original-language match",
           () => openDiveByNumber(num, "Search"),
           "chip commentary-connection-chip"));
@@ -37284,7 +37297,7 @@ function appendBranchGroups(box, e, threadBody) {
   if (related.length) {
     related.forEach(x => {
       echoes.list.appendChild(chipButton(x.label,
-        "Deep dive: " + x.label + " — an echo to trace",
+        "Deep word study: " + x.label + " — an echo to trace",
         () => branchStudy({ type: "entry", id: x.id }),
         "chip deep-word"));
     });
@@ -37322,7 +37335,7 @@ function appendBranchGroups(box, e, threadBody) {
           .find(n => numbers.includes(n));
         sameRoot.list.appendChild(chipButton(
           x.label + " · " + num,
-          "Deep dive: " + x.label + " — same root, " + num,
+          "Deep word study: " + x.label + " — same root, " + num,
           () => branchStudy({ type: "entry", id: x.id }),
           "chip deep-word"));
       });
@@ -37355,7 +37368,7 @@ function appendBranchGroups(box, e, threadBody) {
             bridge.list.appendChild(chipButton(
               heb + " · " + hnum,
               "OT ↔ NT link: in the Septuagint, " + num +
-                " renders Hebrew " + hnum + " — deep dive",
+                " renders Hebrew " + hnum + " — deep word study",
               () => branchToNumber(hnum), "chip deep-word"));
           });
           if (data.x.length) bridge.show();
@@ -37384,7 +37397,7 @@ function appendBranchGroups(box, e, threadBody) {
             bridge.list.appendChild(chipButton(
               (target ? target.label + " \u00b7 " : "") + g,
               "OT \u2194 NT link: in the Septuagint, Greek " + g +
-                " renders this Hebrew word \u2014 deep dive",
+                " renders this Hebrew word \u2014 deep word study",
               () => branchToNumber(g), "chip deep-word"));
           };
           greek.slice(0, 6).forEach(addGreek);
@@ -37449,7 +37462,7 @@ function buildHingeBadge(e) {
     "Doctrine: " + item.word + " \u2192";
   btn.setAttribute("aria-label",
     e.label + " is a hinge word. Open " + item.word +
-    " in Follow the Doctrine. Back returns to this dive.");
+    " in Follow the Doctrine. Back returns to this word study.");
   btn.addEventListener("click", () => {
     /* Exact return: snapshot the whole dive. */
     const snap = {
@@ -39784,7 +39797,7 @@ function appendAlignment(parent, word) {
           rowEl.appendChild(chipButton(
             (i + 1) + ". \u201c" + phrase + "\u201d \u2014 " +
               h.span.num + " \u2014 dig this root",
-            "Open the root dive for " + h.span.num +
+            "Open the root study for " + h.span.num +
               ", occurrence " + (i + 1) + " in this verse",
             () => openLemma(h.span.num, {
               hint: { orig: "" },
@@ -39848,7 +39861,7 @@ function appendAlignment(parent, word) {
     const stack = studyStack.slice(), sra = studyReturnAction;
     rowEl.appendChild(chipButton(
       span.num + " \u2014 dig this root",
-      "Open the root dive for " + span.num,
+      "Open the root study for " + span.num,
       () => openLemma(span.num, {
         hint: { orig: "" },
         returnLabel: "study tree",
@@ -40597,7 +40610,7 @@ function runSearch() {
        Deep dive mode in Help. */
     els.searchStatus.textContent = "Strong's numbers are a " +
       "grown-up study tool. In Kid level, search a word like " +
-      "\u201clove\u201d — or ask a grown-up to switch Deep dive " +
+      "\u201clove\u201d — or ask a grown-up to switch Deep word study " +
       "level in Guide.";
     return;
   }
@@ -40626,7 +40639,7 @@ function runSearch() {
     dive.className = "chip search-strongs-dive";
     dive.textContent = "Open " + num + " Word Dive \u2192";
     dive.setAttribute("aria-label",
-      "Open the " + num + " word dive");
+      "Open the " + num + " word study");
     dive.addEventListener("click", () =>
       openDiveByNumber(num, "Search"));
     const every = document.createElement("button");
@@ -40892,7 +40905,7 @@ function runSearch() {
           " \u00b7 " + num + gloss +
           " \u2014 Word Dive \u2192"));
         dive.setAttribute("aria-label",
-          "Open word dive: " +
+          "Open word study: " +
           (hebrew ? "Hebrew" : "Greek") +
           " headword " + entry.o + ", Strong's " +
           num + (entry.g && entry.g[0]
@@ -41103,7 +41116,7 @@ function runSearch() {
         diveBtn.textContent = "Open \u201c" +
           query.trim() + "\u201d Word Dive \u2192";
         diveBtn.setAttribute("aria-label",
-          "Open the word dive for " + query.trim() +
+          "Open the word study for " + query.trim() +
           " at its first mention, " +
           refText(firstRef));
         diveBtn.addEventListener("click", () => {
@@ -41398,7 +41411,7 @@ function openLemma(num, opts) {
     showView("search");
     els.searchStatus.textContent = "Strong's numbers are a " +
       "grown-up study tool. In Kid level, search a word like " +
-      "\u201clove\u201d — or ask a grown-up to switch Deep dive " +
+      "\u201clove\u201d — or ask a grown-up to switch Deep word study " +
       "level in Guide.";
     return;
   }
@@ -45627,7 +45640,7 @@ function appendFoundationsText(parent, text, ctx) {
            Tab stop; arrows walk the rest. */
         b.tabIndex = parent.querySelector(".word") ? -1 : 0;
         b.setAttribute("aria-label", part + (entry
-          ? ", traced word, deep dive"
+          ? ", traced word, deep word study"
           : ", not yet traced"));
         b.addEventListener("click", () => {
           const origin = ctx.originRef || [bookIdx, chapter, anchorVerse];
@@ -46845,7 +46858,7 @@ function validateBackupData(data) {
            typeof h.node.id !== "string") ||
           ("word" in h.node &&
            typeof h.node.word !== "string"))))) {
-      return bad("dive history");
+      return bad("word-study history");
     }
   }
   /* First chapter v173: coach state rides the
@@ -49062,7 +49075,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v703";
+const OFFLINE_CACHE = "radar-reference-completion-v709";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
@@ -51697,7 +51710,7 @@ function paintContinuity() {
       });
       return b;
     }));
-  row(diveMode === "kid" ? "Words we dug" : "Recent word dives",
+  row(diveMode === "kid" ? "Words we dug" : "Recent word studies",
     dives.map(h => {
       const b = document.createElement("button");
       b.type = "button"; b.className = "btn pickup-pill";

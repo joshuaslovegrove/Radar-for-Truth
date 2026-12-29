@@ -12077,3 +12077,9 @@ included; older build order stands above.
 - v701 First-time (Joshua Dec 29 2026, ChatGPT six, Job 4 of 6): sitting record names browser or Android app and shared-link or returning arrival; first-reader gate still open. APK 1.0.20/v703. Cache v701.
 - v702 Panel (Joshua Dec 29 2026, ChatGPT six, Job 5 of 6): focus close paths Close/backdrop/drag/Back/CLEAR/Escape guarded on the one exact-word return road. APK 1.0.20/v703. Cache v702.
 - v703 Study (Joshua Dec 29 2026, ChatGPT six, Job 6 of 6): four Study doors with summaries and destinations machine-checked for every Level order. APK 1.0.20/v703. Cache v703.
+- v704 First-time (Joshua Dec 29 2026, Meta six, Job 1 of 6): five first readers timed to first word study and first not-yet-traced tap, no prompting, fix only observed failures; gate still open. APK 1.0.21/v709. Cache v704.
+- v705 Accessibility (Joshua Dec 29 2026, Meta six, Job 2 of 6): one full journey per screen reader — Read to word study to Journal and back — pass/fix list published; real-device gate still open. APK 1.0.21/v709. Cache v705.
+- v706 Ease (Joshua Dec 29 2026, Meta six, Job 3 of 6): noun subtraction — dive merged into word study in reader copy, scan-enforced. APK 1.0.21/v709. Cache v706.
+- v707 Panel (Joshua Dec 29 2026, Meta six, Job 4 of 6): Unlock renamed Open all word tools — free, no account on the control, no paywall read; Guided locks stay. APK 1.0.21/v709. Cache v707.
+- v708 Study (Joshua Dec 29 2026, Meta six, Job 5 of 6): Study door task success in the first-reader sitting, no tracking, cut/merge only observed failures. APK 1.0.21/v709. Cache v708.
+- v709 Evidence (Joshua Dec 29 2026, Meta six, Job 6 of 6): uncertain split by type — mapping uncertain, meaning not guessed; Plain sense author/review status at point of use. APK 1.0.21/v709. Cache v709.
