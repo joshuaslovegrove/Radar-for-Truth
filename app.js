@@ -1,3 +1,11 @@
+/* Subtraction v549 (Joshua Dec 28 2026 8:48 PM):
+   Print study sheet rests from chapter nav into
+   verse-tap More; Guide Mission Why fold cut
+   (Mission pill carries it); doctrine seed plain
+   summary; Library door summary trimmed; Level
+   note one short line. Word plain-first and
+   Level chosen mark fact-checked standing.
+   Cache v549. */
 /* Ease fix v548 (Joshua Dec 28 2026 8:40 PM):
    Start here pill opens Guide, New here three
    steps lead Guide before Mission, coach step 1
@@ -4821,7 +4829,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 548;
+const RADAR_BUILD = 549;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -11873,8 +11881,7 @@ function applyDiveMode() {
     els.diveModeNote.textContent =
       DIVE_MODE_NOTES[diveMode] + " " +
       LEVEL_GOALS[diveMode] +
-      (diveMode === "kid" ? ""
-        : " " + doorsOpenedLine()) +
+      "" +
       (sessionDiveMode
         ? " " + MODE_LABELS[diveMode] +
           " for this visit (from a link) \u2014 your saved" +
@@ -22173,6 +22180,11 @@ function openVersePill(v, numEl) {
     " — then tap another verse number", () => {
     closeVersePill();
     startRangeSelection(b, c, v);
+  });
+  mkMore("Print study sheet",
+    "Print a study sheet for this chapter", () => {
+    closeVersePill();
+    printStudySheet();
   });
   mkMore("Practice remembering",
     "Practice remembering " + ref +
@@ -45630,7 +45642,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v548";
+const OFFLINE_CACHE = "radar-reference-completion-v549";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library

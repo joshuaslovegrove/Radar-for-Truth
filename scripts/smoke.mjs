@@ -64,4 +64,5 @@ check("five weaknesses v545", app.includes("Five weaknesses v545") && (idx.match
 check("gemini cons v546", app.includes("Gemini cons v546") && idx.includes("More choices") && idx.includes("Open this link in a browser"));
 check("review fix real v547", app.includes("Review fix real v547") && idx.includes("Five lines, one plain summary") && !idx.includes("Five core truths"));
 check("ease fix v548", app.includes("Ease fix v548") && idx.includes("Start here") && idx.indexOf("guide-start") < idx.indexOf("guide-mission"));
+check("subtraction v549", app.includes("Subtraction v549") && !idx.includes('id="printSheetBtn"') && app.includes('mkMore("Print study sheet"'));
 process.exit(fails ? 1 : 0);

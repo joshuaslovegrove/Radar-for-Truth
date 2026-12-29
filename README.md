@@ -11892,3 +11892,4 @@ meet Pills and Points, not this stack.
   Guide mission; Settings four controls;
   dive word, Plain sense, Root, Save.
 - v548 ease fix: top Guide pill now Start here (30-second introduction), New here three steps lead the Guide before Mission, first coach step shortened to one line, Settings Level label names how much shows. Fact-checked standing: coach stands on first open with kingdom pulse and Skip, Settings compact core with Advanced folded, backup/offline deferred behind seed pills, defaults read immediately. Cache v548.
+- v549 subtraction: Print study sheet rests from chapter nav into verse-tap More, Guide Mission Why fold cut (Mission pill carries it), doctrine seed names five lines to check against Scripture, Library door summary trimmed, Level note shortened. Fact-checked standing: word plain-first Guided/Expand, Level chosen border+underline+note, Guide three steps no intro repeat. Cache v549.

@@ -1,3 +1,4 @@
+/* v549 Subtraction (build announcement 549). */
 /* v548 Ease fix (build announcement 548). */
 /* v545 five weaknesses (build announcement 545). */
 /* v543 modular packs (build announcement 543). */
@@ -895,7 +896,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v548";
+const CACHE = "radar-reference-completion-v549";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
@@ -960,7 +961,7 @@ self.addEventListener("activate", e => {
          claim() already fired. */
       try {
         client.postMessage({ type: "radar-build-active",
-          build: 548 });
+          build: 549 });
       } catch (e) { /* tab already gone */ }
     })).catch(() => {}));
 });
