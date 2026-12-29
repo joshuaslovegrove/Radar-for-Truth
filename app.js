@@ -1,3 +1,4 @@
+/* Gemini round 2 v591 (Joshua Dec 29 2026 1:37 AM): encryption note names the unsealed study footprint (saved words, trails, collections, bookmarks, plans, place, settings) beside sealed journal and drafts; a shared link landing in a non-BSB tier no longer says tap any word — word taps rest outside BSB, the word panel still opens on the exact BSB verse; Guide shortcuts name PageDown/PageUp ten-verse jumps. Fact-checked standing: NT coverage 81.1% unified in UI (81.0% only in old changelog), repo About is Joshua's GitHub tap, PBKDF2 runs in async WebCrypto, plain export warns readable at export, shard loads parallel, Compare prints labeled, ebook tap rule at page top, iOS eviction named. Cache v591. */
 /* Gemini cons v590 (Joshua Dec 29 2026 1:25 AM): README current counts true (419 files, about 114 MB; NT 81.1%); ebook shelf named in Guide and README with the tap rule at the top of the page, not only the end; journal and capture drafts seal under the journal passphrase instead of standing plaintext beside an encrypted journal (plaintext draft keys purged, unlock restores, relock clears memory, backup folds memory drafts and never carries the sealed blob); PageDown/PageUp move ten verses in roving word focus. Fact-checked standing: hidden panels display:none for screen readers, security roads named at point of use, iOS storage split named v587, dictation warning at button, import text nodes, host logging named, Prose in core Settings and legend. Cache v590. */
 /* Exact intersections v589 (Joshua Dec 29 2026 1:12 AM): backup roads finalize their damage check after final mutations (plain/encrypted/share/auto-save/dual round-trip again; dual and auto-save refuse a locked encrypted journal; import rechecks relock; journal ids normalized); Majority Romans doxology diffs true and stands labeled at 14:24-26 too; Annotated markup stripped at the tier boundary and nested chips parse whole; parallel columns headed, Compare prints labeled, browser print footer recomputes; capsule tier/word/range ride URL and Back/Forward, first-by-order params, Trail/mode naming true, word dive awaits its lexicon and opens the named entry; Aramaic stems, Greek indeclinables, Gesenius H3000/H6000 routing, NT coverage 81.1%, Foundations contractions; plan calendar identity/counts true; arrows rest behind popups, focus returns, update note reachable; shell/core swap atomically from precache, repair retries go network-first, activation claim in finally, update rechecks on return/reconnect. Cache v589. */
 /* All of Grace v588 (Joshua Dec 29 2026 1:04 AM): Spurgeon's All of Grace joins the Ebooks shelf beside Pilgrim — Common Weal Press modern-English edition, dedicated to the public domain under CC0 1.0, Scripture quoted from the BSB (front matter names where it keeps closer to the author's own Bible); front matter + 20 chapters exact source text, chapter per page, place kept per book, only key words and Scripture references tap, labeled teaching beside Scripture, never Scripture itself. Shelf picker keeps both books one tap apart; Kid rests the shelf. Download All 419 files, 411 pinned digests. Cache v588. */
@@ -4988,7 +4989,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 590;
+const RADAR_BUILD = 591;
 try {
   document.querySelectorAll(".aa-version")
     .forEach(el => {
@@ -41577,7 +41578,9 @@ function paintJournalLock() {
         "the journal stays locked for good \u2014 chosen " +
         "privacy, or plan otherwise with the recovery " +
         "sheet in Settings \u2192 Backup. Drafts seal " +
-        "with the journal; settings are not encrypted.";
+        "with the journal. Saved words, study trails, " +
+        "collections, bookmarks, plan progress, your " +
+        "place, and settings are not encrypted.";
       go.textContent = "Encrypt journal";
       confirmRow.classList.remove("hidden");
       cancel.classList.remove("hidden");
@@ -47561,7 +47564,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v590";
+const OFFLINE_CACHE = "radar-reference-completion-v591";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
@@ -49367,7 +49370,11 @@ function deepLinkHintText(link) {
       (link.chapter || 1) + ":" + (link.verse || 1) +
       (link.verseEnd ? "\u2013" + link.verseEnd : "");
     return "Shared passage: " + ref +
-      " \u00b7 Tap any word to dig." +
+      (link.tier && link.tier !== "standard"
+        ? " \u00b7 Word taps rest outside the BSB " +
+          "text; the word panel opens on the exact " +
+          "BSB verse."
+        : " \u00b7 Tap any word to dig.") +
       (link.mode
         ? " " + MODE_LABELS[link.mode] +
           " level for this visit \u2014 your saved " +
@@ -49392,8 +49399,12 @@ function deepLinkHintText(link) {
         " level for this visit — your saved level" +
         " is unchanged. "
       : "") +
-    "Tap any word — traced words show their " + language +
-      " root, untraced words say so plainly." +
+    (link.tier && link.tier !== "standard"
+      ? "Word taps rest outside the BSB text; " +
+        "the word panel opens on the exact BSB verse."
+      : "Tap any word — traced words show their " +
+        language + " root, untraced words say so " +
+        "plainly.") +
     (link.fromTrail
       ? " The Back to Adventure Trail pill" +
         " stands at the bottom and returns to" +
