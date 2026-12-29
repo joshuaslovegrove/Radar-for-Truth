@@ -1,3 +1,4 @@
+/* First-time v650 (Joshua Dec 29 2026, Meta residual lowest buildable, Job 1 of 3): coach step 2 Not yet traced warning stands as a smaller second line after the step, not competing with it; Done line names the Level only, change road lives on the Level tap. APK 1.0.18/v643. Cache v650. */
 /* Panel v649 (Joshua Dec 29 2026, Meta residual lowest buildable, Job 3 of 3): Guided budget counts Plain sense, root, and alignment caution as non-foldable - caution stays in the glance through the simple panel instead of moving into the closed Root door, budget fold exempts glance and caution blocks, only senses commentary branches echoes fold; More evidence named show the rest of this panel, apart from Show all word tools unlocking classroom tools. APK 1.0.18/v643. Cache v649. */
 /* Ease v648 (Joshua Dec 29 2026, Meta residual lowest buildable, Job 2 of 3): one name per thing machine-checked - verify.mjs carries a banned-synonym list over comment-stripped app and page copy (Open everything, smaller packs, Word (Seed)) so the plain-verb audit cannot regress silently; tier choice between Prev and Next now reads Choose text, one plain verb. APK 1.0.18/v643. Cache v648. */
 /* First-time v647 (Joshua Dec 29 2026, Meta residual lowest buildable, Job 1 of 3): coach step 2 pre-warns Not yet traced plainly - honest, not a failure, no meaning guessed - so the second tap does not feel like failure after kingdom; Done line teaches one thing only, the Level you are in and where to change it. APK 1.0.18/v643. Cache v647. */
@@ -5047,7 +5048,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 649;
+const RADAR_BUILD = 650;
 try {
   document.querySelectorAll(".aa-version")
     .forEach(el => {
@@ -11678,9 +11679,7 @@ function firstChapterText() {
         "Saved words on Study."
       : "Done \u2713 You saved \u201ckingdom.\u201d " +
         "You are in " + MODE_LABELS[diveMode] +
-        " Level \u2014 change how much shows any time " +
-        "from the Level pill in a word panel or in " +
-        "Settings.";
+        " Level.";
   }
   if (!firstChapterActive()) return "";
   if (firstChapter.step === 1) {
@@ -11691,18 +11690,21 @@ function firstChapterText() {
   }
   if (firstChapter.step === 2) {
     return kid
-      ? "Step 2 of 3 \u2014 Tap First, in the path up " +
-        "top. Some words are not traced yet \u2014 " +
-        "Radar says so plainly."
+      ? "Step 2 of 3 \u2014 Tap First, in the path up top."
       : "Step 2 of 3 \u2014 Tap a word, done \u2713. " +
-        "Now tap Root \u2014 original word. Some " +
-        "words say Not yet traced \u2014 that is " +
-        "honest, not a failure; no meaning is guessed.";
+        "Now tap Root \u2014 original word.";
   }
   return "Step 3 of 3 \u2014 Understand and apply " +
     "it: Plain sense first, then Save to Journal " +
     "at the foot of the panel. Saving keeps this " +
     "word for you.";
+}
+function firstChapterNote() {
+  if (!firstChapterActive() || firstChapter.step !== 2) return "";
+  return diveMode === "kid"
+    ? "Some words are not traced yet \u2014 Radar says so plainly."
+    : "Some words say Not yet traced \u2014 that is " +
+      "honest, not a failure; no meaning is guessed.";
 }
 function inAppBannerStanding() {
   const b = document.getElementById("inAppBanner");
@@ -11727,6 +11729,13 @@ function paintFirstChapter() {
     firstChapterDoneShowing ||
       (firstChapter && firstChapter.step >= 2));
   els.firstChapterText.textContent = firstChapterText();
+  const coachNote = firstChapterNote();
+  if (coachNote) {
+    const note = document.createElement("span");
+    note.className = "coach-note";
+    note.textContent = coachNote;
+    els.firstChapterText.appendChild(note);
+  }
   const offPlace = firstChapterActive() &&
     firstChapter.step === 1 &&
     (BOOKMETA[bookIdx].name !== "Matthew" ||
@@ -48840,7 +48849,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v649";
+const OFFLINE_CACHE = "radar-reference-completion-v650";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library

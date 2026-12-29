@@ -1376,6 +1376,7 @@ main{padding:12px 10px 40px}
   bottom:auto; top:calc(var(--header-h) + 10px);
 }
 .walk-coach p{margin:0 0 8px; font-weight:bold; line-height:1.45}
+.coach-note{display:block; margin-top:4px; font-size:.85em; font-weight:400}
 .walk-coach-actions{display:flex; flex-wrap:wrap; gap:8px}
 .walk-coach-actions .btn{min-height:52px; font-weight:bold}
 .word.walk-target{
