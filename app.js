@@ -1,3 +1,4 @@
+/* Consistency v564 (Joshua Dec 28 2026 10:35 PM): tier shards prove exact verse counts like the BSB book, plan check marks deduped/clamped so picker and progress agree, Foundations answers fold accents, concordance count names its standalone rule at the result. Fact-checked standing: translation identity in copy/share/print/range and Romans placed label, plan next portion from check marks not calendar (date change cannot skip/duplicate, restart confirmed, other plans keep progress), Foundations case/punctuation/whitespace folded with reveal, first-mention/count basis stated in panel, portion complete creates no journal entry and collection delete keeps notes, PWA update check each load with busy note and older-tab fence. Cache v564. */
 /* Cross-feature v563 (Joshua Dec 28 2026 10:30 PM): blank BSB verses named in Copy/Share/range copy, never empty quotes or silently dropped. Fact-checked standing: tier banner + Copy BSB naming, Listen voice fallback, dictation disclosure at button, Pages anchor on resize/text-size, journal refs conservative capitalized in-range, print/share BSB identity. Cache v563. */
 /* Content integrity v562 (Joshua Dec 28 2026 10:22 PM): book validation proves every chapter's exact verse count (truncated/extra chapter refused, never rendered complete); collections sanitized (malformed imported refs dropped, name never innerHTML, Remove collection two-tap, blank verse named in export); Treasury refs range-checked and blank preview named; storage meter labels quota total and warns near full; print sheet names blank verses. Fact-checked standing: provenance editions at point of use, exact-form canonical search, deep-link token/scroll, audio verse token sync, copy/print BSB identity. Cache v562. */
 /* Break lifecycle v561 (Joshua Dec 28 2026 10:16 PM): offline search failure names not searched, never no results; forced-colors high-contrast support in styles. Fact-checked standing: interrupted save recovery, unique entry ids no duplicate edit, Save failed named with draft kept, atomic restore snapshot/rollback, SW install precache all-or-nothing old worker stands, quota refusal notice plus recovery, viewport scaling allowed, focus-visible/Escape. Cache v561. */
@@ -4892,7 +4893,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 563;
+const RADAR_BUILD = 564;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -13951,7 +13952,9 @@ function renderConcordance(word) {
       mentions.toLocaleString("en-US") + " mentions · " +
       "★ First mention " + concordanceRefLabel(first.ref) +
       " · Last " + concordanceRefLabel(last.ref) +
-      ". Exact BSB, Bible order.";
+      ". Exact BSB, Bible order. Standalone word " +
+      "only — a form inside a hyphenated compound " +
+      "is not a mention; possessives count.";
     const cMark = studiedMarkEl(cword);
     if (cMark) summary.appendChild(cMark);
     out.appendChild(summary);
@@ -21237,9 +21240,14 @@ function ensureTier(tier, bookIdx) {
     ? window.RADAR_MAJORITY : window.RADAR_ANNOTATED;
   const ok = () => {
     const d = storeObj[meta.name];
+    /* Consistency v564: a tier shard proves the same
+       exact verse counts the BSB book does (v562) —
+       a truncated tier chapter is damaged data,
+       never blank verses presented as complete. */
     return d && Array.isArray(d.chapters) &&
       d.chapters.length === meta.chapters &&
-      d.chapters.every(ch => Array.isArray(ch) &&
+      d.chapters.every((ch, ci) => Array.isArray(ch) &&
+        ch.length === verseCount(bookIdx, ci + 1) &&
         ch.every(t => typeof t === "string"));
   };
   if (ok()) return Promise.resolve();
@@ -41674,6 +41682,13 @@ function planRecord(days) {
   }
   const rec = planState.plans[days];
   if (!Array.isArray(rec.done)) rec.done = [];
+  /* Consistency v564: check marks are a set, never a
+     tally — duplicates or out-of-range days (an
+     imported backup can carry them) would inflate
+     the picker count past the progress count. */
+  rec.done = [...new Set(rec.done.filter(
+    d => Number.isInteger(d) && d >= 1 && d <= days))]
+    .sort((a, b) => a - b);
   if (dateStrToUTC(rec.start) === null) rec.start = todayStr();
   return rec;
 }
@@ -42793,7 +42808,11 @@ function wsDoneCount(ws, rec) {
     sum + (rec.q[i + 1] && rec.q[i + 1].done ? 1 : 0), 0);
 }
 function normalizeAnswer(s) {
-  return String(s || "").toLowerCase().replace(/[’‘]/g, "'")
+  /* Consistency v564: accents fold too — a typed
+     accented letter is the same answer, not a miss. */
+  return String(s || "").normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase().replace(/[’‘]/g, "'")
     .replace(/[^a-z0-9' ]+/g, " ").split(/\s+/)
     .filter(w => w && w !== "the" && w !== "a" && w !== "an").join(" ");
 }
@@ -45730,7 +45749,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v563";
+const OFFLINE_CACHE = "radar-reference-completion-v564";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
