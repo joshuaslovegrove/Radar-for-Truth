@@ -1,3 +1,4 @@
+/* Ease v648 (Joshua Dec 29 2026, Meta residual lowest buildable, Job 2 of 3): one name per thing machine-checked - verify.mjs carries a banned-synonym list over comment-stripped app and page copy (Open everything, smaller packs, Word (Seed)) so the plain-verb audit cannot regress silently; tier choice between Prev and Next now reads Choose text, one plain verb. APK 1.0.18/v643. Cache v648. */
 /* First-time v647 (Joshua Dec 29 2026, Meta residual lowest buildable, Job 1 of 3): coach step 2 pre-warns Not yet traced plainly - honest, not a failure, no meaning guessed - so the second tap does not feel like failure after kingdom; Done line teaches one thing only, the Level you are in and where to change it. APK 1.0.18/v643. Cache v647. */
 /* Panel v646 (Joshua Dec 29 2026, Meta audit lowest buildable, Job 3 of 3): Guided panel budget - Plain sense glance plus two blocks stand first, further evidence waits behind one More evidence fold, Root Branch Fruit doors and Save foot always stand, Expand and Reference unchanged. APK 1.0.18/v643. Cache v646. */
 /* Ease v645 (Joshua Dec 29 2026, Meta audit lowest buildable, Job 2 of 3): plain-verb audit - one name per thing: Show all word tools replaces Open everything now, Study and Library choices replace seeds in labels, saved words replace seeds in privacy copy, smaller downloads replace smaller packs, Word replaces Word (Seed). APK 1.0.18/v643. Cache v645. */
@@ -5045,7 +5046,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 647;
+const RADAR_BUILD = 648;
 try {
   document.querySelectorAll(".aa-version")
     .forEach(el => {
@@ -12234,7 +12235,7 @@ function paintReadingTierBtn() {
      (Joshua 1:14 + 1:38 PM); "Text:" prefix
      makes its job plain at a glance. */
   const standing = effectiveReadingTier();
-  btn.textContent = "Text: " +
+  btn.textContent = "Choose text: " +
     READING_TIERS[standing][0] + " \u25be";
   btn.setAttribute("aria-label", "Reading text: " +
     READING_TIERS[standing][1] +
@@ -28940,7 +28941,7 @@ function buildJumpBar(node) {
   /* Seed: the word itself and what it means */
   addFlowNode("seed", "\u25cf",
     diveMode === "kid" ? "Seed" : "Word", nodeLabel(node),
-    (diveMode === "kid" ? "Seed: " : "Word (Seed): ") +
+    (diveMode === "kid" ? "Seed: " : "Word: ") +
       nodeLabel(node) + " — jump to " +
       (diveMode === "kid" ? "What it means" : "Plain sense"),
     () => {
@@ -31393,7 +31394,7 @@ const PANEL_EXPLAINERS = {
       "First is where it first shows up. Story " +
       "retells the chapter. Tell is where you say " +
       "what you noticed. Tap any step to jump there.",
-    light: "The word path: Word (Seed) is the word " +
+    light: "The word path: Word is the word " +
       "and its Plain sense. Root — original word " +
       "digs to the lexicon; the \u2605 First mention " +
       "pill beside Listen peeks at where the word " +
@@ -48824,7 +48825,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v647";
+const OFFLINE_CACHE = "radar-reference-completion-v648";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library

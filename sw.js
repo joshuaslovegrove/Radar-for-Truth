@@ -1,3 +1,4 @@
+/* Ease v648 (Joshua Dec 29 2026, Meta residual lowest buildable, Job 2 of 3): one name per thing machine-checked - verify.mjs carries a banned-synonym list over comment-stripped app and page copy (Open everything, smaller packs, Word (Seed)) so the plain-verb audit cannot regress silently; tier choice between Prev and Next now reads Choose text, one plain verb. APK 1.0.18/v643. Cache v648. */
 /* First-time v647 (Joshua Dec 29 2026, Meta residual lowest buildable, Job 1 of 3): coach step 2 pre-warns Not yet traced plainly - honest, not a failure, no meaning guessed - so the second tap does not feel like failure after kingdom; Done line teaches one thing only, the Level you are in and where to change it. APK 1.0.18/v643. Cache v647. */
 /* First-time v644 (Joshua Dec 29 2026, Meta audit lowest buildable, Job 1 of 3): Level naming waits until after the first dive - the panel Level pill rests while the 30-second coach runs, and the Done line names the Level you are in and where to change it. APK 1.0.18/v643. Cache v644. */
 /* Ease v645 (Joshua Dec 29 2026, Meta audit lowest buildable, Job 2 of 3): plain-verb audit - one name per thing: Show all word tools replaces Open everything now, Study and Library choices replace seeds in labels, saved words replace seeds in privacy copy, smaller downloads replace smaller packs, Word replaces Word (Seed). APK 1.0.18/v643. Cache v645. */
@@ -970,7 +971,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v647";
+const CACHE = "radar-reference-completion-v648";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
@@ -1050,7 +1051,7 @@ self.addEventListener("activate", e => {
          claim() already fired. */
       try {
         client.postMessage({ type: "radar-build-active",
-          build: 647 });
+          build: 648 });
       } catch (e) { /* tab already gone */ }
     })).catch(() => {})));
 });
