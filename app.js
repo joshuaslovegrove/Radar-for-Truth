@@ -1,3 +1,4 @@
+/* Saved study v578 (Joshua Dec 28 2026 11:59 PM): every lazy reference loader now proves its shard's exact record count and anchor before trusting it — lemma, senses, Easton/Smith, Treasury, and headword search only proved non-empty, so a truncated shard could read as a false absence; saved trails carry the build and each step's alignment caution as that day's snapshot, the journal names an older saved study's outline as that day's evidence beside Reopen showing today's, and a seed's Strong's number is frozen at planting instead of silently rewritten when evidence changes. Fact-checked standing: journal jot snapshot carries ref/label/number/plain/caution, search ranking distinct lemmas sorted, partial book load named not-searched, encryption cross-tab lock/merge, exact reading place/scroll, Listen status role=status, editorial labels. Cache v578. */
 /* Exact evidence v577 (Joshua Dec 28 2026 11:55 PM): a mixed script query must match every part — English gloss words beside a Hebrew or Greek headword are checked against the STEPBible gloss instead of silently ignored, Hebrew-plus-Greek and two original words are named instead of one part dropped or concatenated into a false headword, and the status names which parts matched; alignNone caution rides Copy with roots, the print sheet key roots, and journal jot/trail lines, not only the panel and word Share; headword search results announce language, headword, Strong's number, and gloss as distinct fields with the headword bidi-isolated and lang-tagged; a deep link naming the same parameter twice with different values (or mode and level disagreeing) is named instead of the first silently winning. Fact-checked standing: Hebrew final letters fold all five pairs with displayed headword unchanged, Listen token sync and spoken-only pronunciation aids, print/share BSB identity, deep-link clamps named, manifest identity and Web version in Sources. Cache v577. */
 /* Uncertainty v576 (Joshua Dec 28 2026 11:49 PM): the 372 alignNone entries now carry their caution standing in the glance in every mode — Kid and Reader Mode included — instead of only behind the Why-this-count pill, the Kid why-meaning line no longer claims a checked mapping for them, the traced-layer credit and word Share name the uncertain mapping instead of calling it aligned, Hebrew final letters fold in headword search (positional forms of the same letter), and a mixed script-plus-Strong's query must match both instead of silently ignoring the number. Fact-checked standing: all 372 alignNone already certainty uncertain, untagged bracketed/blank verses labeled in Read and morphology, tier numbering/doxology labels, lexicon editions at point of use, plan portions partition 1,189 chapters, Kid retelling labels, request template carries no journal. Cache v576. */
 /* Token alignment v575 (Joshua Dec 28 2026 11:43 PM): verify now proves the anchored verse's morphology actually tags the entry's Strong's number for every aligned and first-aligned traced entry — the one miss it caught, regards G5426 anchored at Romans 14:5 where the tagged word is krinei G2919, now carries firstAlign Philippians 1:7 where feel and phroneo stand together, and the panel names the earlier form rendering a different word. A typed Hebrew or Greek word now searches the original-word headwords themselves (exact match after folding vowel points, cantillation, and Greek accents; distinct lemmas never merged, each result named with its Strong's number and STEPBible gloss) instead of only naming the road. Fact-checked standing: lemma refs 436,598 all in range across 13,892 numbers, morphology 443,260 tagged words with blank/bracketed verses labeled, shard anchors and manifest digest bound, English search and Strong's search identity named. Cache v575. */
@@ -4976,7 +4977,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 577;
+const RADAR_BUILD = 578;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -25503,6 +25504,10 @@ function trailStepRecord(node) {
   return {
     type: "entry", id: node.id, word: e.label, label: e.label,
     strongs: parseStrongsNumbers(e.strongs),
+    /* Saved study v578: the step keeps that day's
+       alignment caution as a snapshot; reopening
+       shows today's evidence, never rewrites this. */
+    alignNone: !!e.alignNone,
     anchor: (e.first && !e.compoundOnly) ? e.first.slice()
       : studyOrigin.slice()
   };
@@ -25523,6 +25528,8 @@ function saveTrailToJournal(chosenName) {
       : steps[0].label + " \u2192 " +
         steps[steps.length - 1].label),
     date: todayLabel(),
+    build: typeof RADAR_BUILD !== "undefined"
+      ? RADAR_BUILD : null,
     origin: studyOrigin.slice(),
     steps
   };
@@ -26150,7 +26157,14 @@ function touchSeed(node, action, ref) {
      that verse pass a ref — branching and keyword
      chips never invent a meeting place. */
   const entryNow = node.type === "entry" ? byId[node.id] : null;
-  if (entryNow && entryNow.strongs) rec.strongs = entryNow.strongs;
+  /* Saved study v578: a seed is the reader's
+     historical record — its Strong's number is
+     frozen at planting (filled only if missing),
+     never silently rewritten when evidence
+     changes; the panel shows today's evidence. */
+  if (entryNow && entryNow.strongs && !rec.strongs) {
+    rec.strongs = entryNow.strongs;
+  }
   if (action === "dive" && Array.isArray(ref) &&
       ref.length === 3 && Number.isInteger(ref[0]) &&
       ref[0] >= 0 && ref[0] < BOOKMETA.length &&
@@ -32742,13 +32756,15 @@ function ensureDictEntry(kind, label, forms) {
     const file = "data/" + kind + "-" + suffix + ".js";
     const key = varBase + "_" + suffix.toUpperCase();
     const held = window[key];
-    if (held && typeof held === "object" && Object.keys(held).length) {
+    if (held && typeof held === "object" &&
+        shardRecordCountOk(file, held)) {
       return Promise.resolve(held);
     }
     if (held) delete window[key];
     return loadShard(file).then(() => {
       const data = window[key];
-      if (!data || typeof data !== "object" || !Object.keys(data).length) {
+      if (!data || typeof data !== "object" ||
+          !shardRecordCountOk(file, data)) {
         delete window[key];
         forgetShard(file);
         throw new Error("empty or damaged dictionary file: " + file);
@@ -33896,13 +33912,15 @@ function appendTreasury(thread, origin, forms) {
   const key = "RADAR_TSK_" + shard.suffix.toUpperCase();
   const load = () => {
     const held = window[key];
-    if (held && typeof held === "object" && Object.keys(held).length) {
+    if (held && typeof held === "object" &&
+        shardRecordCountOk(file, held)) {
       return Promise.resolve(held);
     }
     if (held) delete window[key];
     return loadShard(file).then(() => {
       const data = window[key];
-      if (!data || typeof data !== "object" || !Object.keys(data).length) {
+      if (!data || typeof data !== "object" ||
+          !shardRecordCountOk(file, data)) {
         delete window[key];
         forgetShard(file);
         throw new Error("empty or damaged cross-reference file: " + file);
@@ -35642,13 +35660,15 @@ function ensureSenses(num) {
   const shard = SENSES_SHARDS.find(s => s.lang === lang && n >= s.lo && n <= s.hi);
   if (!shard) return Promise.resolve(null);
   const held = window[shard.key];
-  if (held && typeof held === "object" && Object.keys(held).length) {
+  if (held && typeof held === "object" &&
+      shardRecordCountOk(shard.file, held)) {
     return Promise.resolve(held[num] || null);
   }
   if (held) delete window[shard.key];
   return loadShard(shard.file).then(() => {
     const data = window[shard.key];
-    if (!data || typeof data !== "object" || !Object.keys(data).length) {
+    if (!data || typeof data !== "object" ||
+        !shardRecordCountOk(shard.file, data)) {
       delete window[shard.key];
       forgetShard(shard.file);
       throw new Error("empty or damaged senses file: " + shard.file);
@@ -39280,9 +39300,20 @@ function runSearch() {
       (hebrew ? "Hebrew" : "Greek") + " headwords\u2026";
     const shards = LEMMA_SHARDS.filter(sh =>
       sh.lang === (hebrew ? "H" : "G"));
-    Promise.all(shards.map(sh =>
-      window[sh.key] ? Promise.resolve()
-        : loadShard(sh.file))).then(() => {
+    Promise.all(shards.map(sh => {
+      const held = window[sh.key];
+      if (held && shardRecordCountOk(sh.file, held)) {
+        return Promise.resolve();
+      }
+      if (held) delete window[sh.key];
+      return loadShard(sh.file).then(() => {
+        if (!shardRecordCountOk(sh.file, window[sh.key])) {
+          delete window[sh.key];
+          forgetShard(sh.file);
+          throw new Error("damaged headword file: " + sh.file);
+        }
+      });
+    })).then(() => {
       if (token !== searchToken) return;
       const hits = [];
       for (const sh of shards) {
@@ -39774,7 +39805,8 @@ function ensureLemma(num) {
   const shard = lemmaShardFor(num);
   if (!shard) return Promise.resolve(null);
   const held = window[shard.key];
-  if (held && typeof held === "object" && Object.keys(held).length) {
+  if (held && typeof held === "object" &&
+      shardRecordCountOk(shard.file, held)) {
     const entry = held[num] || null;
     if (entry && typeof entry.v !== "string") {
       return Promise.reject(new Error("damaged original-word entry: " + num));
@@ -39784,7 +39816,8 @@ function ensureLemma(num) {
   if (held) delete window[shard.key];
   return loadShard(shard.file).then(() => {
     const data = window[shard.key];
-    if (!data || typeof data !== "object" || !Object.keys(data).length) {
+    if (!data || typeof data !== "object" ||
+        !shardRecordCountOk(shard.file, data)) {
       delete window[shard.key];
       forgetShard(shard.file);
       throw new Error("empty or damaged original-word file: " + shard.file);
@@ -41472,7 +41505,13 @@ function renderJournal() {
            mode, so parent and kid find it together. */
         name.textContent = (trail.family
           ? "Family study: " : "Saved study: ") +
-          (trail.name || "Saved study");
+          (trail.name || "Saved study") +
+          (Number.isInteger(trail.build) &&
+              trail.build < RADAR_BUILD
+            ? " \u00b7 saved in Radar v" + trail.build +
+              " \u2014 the outline above is that day's " +
+              "evidence; Reopen shows today's"
+            : "");
         const reopen = document.createElement("button");
         reopen.type = "button";
         reopen.className = "btn trail-reopen-btn";
@@ -46368,7 +46407,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v577";
+const OFFLINE_CACHE = "radar-reference-completion-v578";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
