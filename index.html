@@ -232,7 +232,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         <button id="settingsListenSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Listen</strong><span id="settingsListenStatus">Normal speed</span></button>
         <button id="settingsBackupSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Backup</strong><span id="settingsBackupStatus">Your copy, your hands</span></button>
         <button id="settingsOfflineSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Offline</strong><span id="settingsOfflineStatus">Offline: checking…</span></button>
-        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">Web v609 · licenses</span></button>
+        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">Web v610 · licenses</span></button>
         <button id="howtoBtn" class="settings-seed-pill settings-guide-seed" type="button"
           data-guide-context="settings" aria-haspopup="dialog"
           aria-expanded="false" aria-controls="seedPopup"
@@ -479,7 +479,7 @@ What happened, or what I wish for:</textarea>
       </div>
       <div id="settingsSourcesBody" class="settings-popup-body hidden">
         <p class="study-popup-intro">Sources labeled · never guessed.</p>
-        <p class="aa-version">Radar for Truth — Web v609</p>
+        <p class="aa-version">Radar for Truth — Web v610</p>
         <p class="note"><button class="btn check-android-update" type="button">Check for a newer Android app</button> — tap only; nothing sent.</p>
         <p class="note check-android-status" role="status"></p>
       <div class="sources-short">
@@ -1380,6 +1380,16 @@ What happened, or what I wish for:</textarea>
            then four doors only. Every seed waits
            whole inside its door; summary on the
            face, aria-expanded, nothing removed. -->
+            <!-- Ease v610: one-tap Study shortcuts - the
+           deep tools without door hunting. -->
+      <div class="study-jumps" id="studyJumps" role="group" aria-label="Study shortcuts">
+        <span class="study-jumps-label">Jump to:</span>
+        <button class="btn study-jump" type="button" data-study-jump="concordance">Concordance</button>
+        <button class="btn study-jump" type="button" data-study-jump="topics-foundations">Topical Index</button>
+        <button class="btn study-jump" type="button" data-study-jump="doctrine">Follow the Doctrine</button>
+        <button class="btn study-jump" type="button" data-study-jump="saved">Saved words</button>
+        <button class="btn study-jump" type="button" data-study-jump="ebooks">Ebooks</button>
+      </div>
       <div class="study-doors" role="group" aria-label="Study doors">
       <section class="study-door" data-study-door="begin">
         <button class="study-door-head" type="button" data-study-door-btn="begin"

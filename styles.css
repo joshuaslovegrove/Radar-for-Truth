@@ -8170,3 +8170,10 @@ html[data-easy="on"] .tier-mark-btn, html[data-easy="on"] .ebook-keyword{min-hei
 .ebook-note-peek{border-left:3px solid currentColor;padding:4px 0 4px 12px;margin:-6px 0 14px}
 .ebook-note-peek-text{margin:4px 0}
 @media print{.ebook-note-dot,.ebook-note-peek{display:none !important}}
+
+/* Ease v610 Study shortcuts */
+.study-jumps{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 auto 10px;max-width:560px}
+.study-jumps-label{font-weight:700}
+.study-jump{font-size:.9em;padding:6px 12px;min-height:40px}
+html[data-easy="on"] .study-jump{min-height:48px}
+@media (max-width:480px){.study-jumps{max-width:100%}}

@@ -1,3 +1,4 @@
+/* Ease v610 (Joshua Dec 29 2026, Gemini strict ease 8.0, lowest first, Job 3 of 3): Study gains a Jump to shortcut row above the doors - Concordance, Topical Index, Follow the Doctrine, Saved words, and Ebooks each one tap from the top, opening their door and the tool itself instead of door-then-popup hunting. Kid rests the row whole. Fact-checked standing: doors and seeds unchanged underneath, Begin stands open. APK 1.0.17/v598. Cache v610. */
 /* Study + accessibility v609 (Joshua Dec 29 2026, Gemini strict study 8.5 / accessibility 8.2, lowest first, Job 2 of 3): ebook paragraphs gain margin note dots - a journal note written from Note paragraph stands as an ✎ Your note button beside that paragraph and peeks in place (up to three, View in Journal road), like verse note dots. Locked journal shows no dot and leaks nothing; print rests dots and peeks. Fact-checked standing: paragraph bookmark/note parity v605, verse dots locked-safe v514. APK 1.0.17/v598. Cache v609. */
 /* Security + ease v608 (Joshua Dec 29 2026, Gemini strict security 8.0 / ease 8.0, lowest first, Job 1 of 3): auto-save now warns BEFORE grant and before the first overwrite - first tap on Pick auto-save file names the plain readable backup, whole-file replacement on every journal save, cloud folders included, and the Export encrypted road; second tap opens the picker. Standing status names the plain overwrite whether auto-save stands on or off. Fact-checked standing: plain export/share warn before file (v607), locked encrypted journal auto-save skips, handle never in backup. APK 1.0.17/v598. Cache v608. */
 /* Security + ease v607 (Joshua Dec 29 2026, Gemini strict security 7.9 / ease 7.9, lowest first, Job 3 of 3): plain export while the encrypted journal stands unlocked now warns BEFORE any file is made - first tap on plain Export, Share, journal Export, or journal Share names readable text and the encrypted road, second tap proceeds; and Backup gains one plain three-secret map (PIN screen lock, passphrase seals journal on this device, backup password locks the exported file, none opens another, no reset). Fact-checked standing: plain warnings stood after export, distinct credential fields, passphrase change prompts fresh encrypted backup, PBKDF2 async WebCrypto. APK 1.0.17/v598. Cache v607. */
@@ -5007,7 +5008,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 609;
+const RADAR_BUILD = 610;
 try {
   document.querySelectorAll(".aa-version")
     .forEach(el => {
@@ -13902,6 +13903,28 @@ function setupStudyDoors() {
         paintStudyDoors();
       });
     });
+  /* Ease v610: Study shortcuts - one tap opens
+     the door and the tool itself, no hunting. */
+  document.querySelectorAll("[data-study-jump]")
+    .forEach(btn => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.studyJump;
+        if (target === "saved") {
+          studyDoorsOpen.add("think");
+          paintStudyDoors();
+          const garden = $("seedGarden");
+          if (garden) garden.scrollIntoView(
+            { block: "center" });
+          return;
+        }
+        const door = STUDY_DOOR_OF_SEED[target];
+        if (door) studyDoorsOpen.add(door);
+        paintStudyDoors();
+        const pill = document.querySelector(
+          '[data-study-seed="' + target + '"]');
+        if (pill) pill.click();
+      });
+    });
   paintStudyDoors();
 }
 let studyPopupChoosing = false;
@@ -13937,6 +13960,9 @@ function paintStudySeeds() {
         ", where you left off");
     } catch (e) { /* road stands as painted */ }
   }
+  const jumps = $("studyJumps");
+  if (jumps) jumps.classList.toggle("hidden",
+    diveMode === "kid");
   const libraryHead = document.querySelector(
     '[data-study-group="library"]');
   if (libraryHead) libraryHead.classList.toggle(
@@ -48057,7 +48083,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v609";
+const OFFLINE_CACHE = "radar-reference-completion-v610";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
