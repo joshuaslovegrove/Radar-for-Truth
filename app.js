@@ -1,3 +1,4 @@
+/* Privacy retention v569 (Joshua Dec 28 2026 11:06 PM): the 120 journal cap is render-only and now says every match stays saved, nothing pruned; locking also clears the journal recall snippet and Study saved-word return (PIN-locked plain entries surfaced there), savedWordReturns rests while locked; CSP adds frame-src none (no frames in Radar; frame-ancestors cannot ride a meta tag); markdown export strips bidi override controls so imported words cannot spoof direction in a viewer. Fact-checked standing: delete two-tap explicit and search reads fresh, share routes carry Scripture/word help only, request/diagnostic carry version place level device only with do-not-attach-journal named, journal display text nodes, CSP base-uri/form-action/object-src already stood. Cache v569. */
 /* Sensitive state v568 (Joshua Dec 28 2026 10:59 PM): locking clears sensitive DOM (entries, draft box, filter, note peek, search strip, note dots) not just CSS hiding, draft restored on unlock; word Share never carries a private journal note (it leaked even PIN-locked); encrypted multi-tab merge preserves same-entry conflicts as an other-tab copy and accepts other-tab deletions of unchanged entries instead of silently overwriting/resurrecting; CSP meta confines scripts/styles/connect to self (inline shell scripts kept); journal filter render capped at 120 entries with refine note. Fact-checked standing: search strip and note dots already respect lock, plan next portion from check marks not calendar, storage persist/quota refusal named, plain journal actions fresh-read. Cache v568. */
 /* Security durability v567 (Joshua Dec 28 2026 10:53 PM): Lock now and PIN set/change relock every other tab (broadcast signal, list cleared, encrypted cache dropped); check-in migration is idempotent on re-run after an interrupted fold and keeps both systems if the journal save fails, never removing check-ins unlanded; journal and collection markdown exports escape raw HTML and heading newlines so imported words cannot become markup in a viewer. Fact-checked standing: backup top line names unencrypted and plain export note names readable text when encrypted journal unlocked, journal display text nodes only, print/share textContent with BSB identity, share URL place/Strong's only, diagnostic bundle no journal, morph ribbon cleanup on re-render. Cache v567. */
 /* Concurrency v566 (Joshua Dec 28 2026 10:47 PM): search carries a token so a slow earlier query (or its progress, rescue chips, or failure) can never paint over a newer search, typeahead, or Clear; encrypted journal writes merge another tab's added entries instead of overwriting them from a stale cache; STEPBible tracing credit rides word share and the print sheet. Fact-checked standing: rapid navigation render token, lazy shards sanity-checked with retry, multi-tab recovery/fence and fresh-read journal saves, PWA identity/update check, plan portions partition 1,189 chapters exactly (90/180/365/730 verified). Cache v566. */
@@ -4897,7 +4898,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 568;
+const RADAR_BUILD = 569;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -24002,6 +24003,10 @@ function paintJournalRecall(allEntries) {
    Dismissing rests the line for that day only; the
    choice rides radar.savedWordReturn in the backup. */
 function savedWordReturns() {
+  /* Privacy retention v569: locked journal words
+     never resurface on Study, PIN or encrypted. */
+  if (typeof journalLockedNow === "function" &&
+      journalLockedNow()) return [];
   const out = [];
   let entries = [];
   try { entries = journalEntries(); } catch (e) { entries = []; }
@@ -40843,6 +40848,27 @@ function relockJournal(broadcast) {
     if (chips) chips.innerHTML = "";
     document.querySelectorAll(".search-local-strip")
       .forEach(el => el.remove());
+    /* Privacy retention v569: secondary surfaces
+       too — the recall snippet and Study saved-word
+       return carried journal words past a lock. */
+    const recall = document.getElementById(
+      "journalRecall");
+    if (recall) {
+      recall.innerHTML = "";
+      recall.classList.add("hidden");
+    }
+    ["savedReturn", "studyNext"].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.classList.add("hidden");
+    });
+    ["savedReturnBtn", "studyNextBtn"].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.textContent = "";
+        el.removeAttribute("aria-label");
+        el.onclick = null;
+      }
+    });
     if (typeof closeVersePill === "function" &&
         typeof versePillEl !== "undefined" &&
         versePillEl &&
@@ -41321,8 +41347,9 @@ function renderJournal() {
     const capNote = document.createElement("p");
     capNote.className = "note";
     capNote.textContent = "Showing the newest 120 of " +
-      entries.length + " matches — add a word to " +
-      "the filter to narrow it.";
+      entries.length + " matches — every match " +
+      "stays saved, nothing is removed; add a word " +
+      "to the filter to narrow it.";
     els.journalList.appendChild(capNote);
   }
 }
@@ -43730,6 +43757,7 @@ function canShareFiles() {
    words, never markup. */
 function mdSafeText(s) {
   return String(s == null ? "" : s)
+    .replace(/[\u202A-\u202E\u2066-\u2069]/g, "")
     .replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 function mdSafeHeading(s) {
@@ -45980,7 +46008,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v568";
+const OFFLINE_CACHE = "radar-reference-completion-v569";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
