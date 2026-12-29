@@ -12021,3 +12021,5 @@ included; older build order stands above.
 - v656 Ease (Joshua Dec 29 2026, Meta residual lowest buildable, Job 1 of 6): the tier button between Prev and Next now reads Choose reading text, naming its object so it stops colliding with text size; title says not the text size. The banned-synonym scan also reads JSON label strings from manifest and version files, fixture-proven. APK stays 1.0.18 carrying Web v643. Cache v656.
 
 - v657 Panel (Joshua Dec 29 2026, Meta residual lowest buildable, Job 2 of 6): More evidence label carries its block count; first line inside names the order (senses, commentary, branches, echoes) and that Plain sense, root, and caution stand above, never folded. APK stays 1.0.18 carrying Web v643. Cache v657.
+
+- v658 Study (Joshua Dec 29 2026, Meta residual lowest buildable, Job 3 of 6): Study doors order by Level — Kid/Guided Begin first, Expand Discover first, Reference Discover then saved words. Same doors and content, nothing removed. APK stays 1.0.18 carrying Web v643. Cache v658.
