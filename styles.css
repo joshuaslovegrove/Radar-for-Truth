@@ -8099,3 +8099,8 @@ html[data-display="eink"] *{transition:none !important;animation:none !important
    controls quieter, contrast kept. */
 #view-read #readingTierBtn,#view-read #readersViewEyeBtn{font-size:.88em;color:var(--muted);border-color:transparent;background:transparent}
 #view-read #readersViewEyeBtn[aria-pressed="true"]{color:var(--text);border-color:var(--border)}
+
+/* Audit targets v553: Listen Pause leads; secondary controls quieter, targets kept. */
+.listen-mini-btn{font-weight:400;color:var(--muted);border-color:transparent;background:transparent;font-size:.92em}
+#listenMiniToggle{font-weight:bold;color:var(--text);border-color:var(--control-border);background:var(--surface)}
+.listen-mini-btn[aria-pressed="true"]{color:var(--text);border-color:var(--border)}

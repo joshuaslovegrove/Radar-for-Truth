@@ -1,3 +1,11 @@
+/* Audit targets v553 (Joshua Dec 28 2026 9:21 PM):
+   search empty line shortened, Listen Pause
+   leads, Strong's starting gloss named.
+   Fact-checked standing: reference search jumps
+   exact BSB, Root/Branch caps, Fruit immediate
+   save, Settings Advanced folded, Compare BSB
+   anchor, Open everything reveals collapsed
+   sections. Cache v553. */
 /* Panel fix v552 (Joshua Dec 28 2026 9:10 PM):
    Open everything quieter (secondary, still one
    tap, locks by design); Reference labels plain-
@@ -4849,7 +4857,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 552;
+const RADAR_BUILD = 553;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -32248,7 +32256,7 @@ function appendMeaningBlock(parent, opts) {
         diveMode === "heavy"
           ? (hebrew ? "Strong's index \u00b7 Hebrew Dictionary (1894)"
                     : "Strong's index \u00b7 Greek Dictionary (1890)") +
-            " — short gloss, starting point"
+            " — starting gloss, not the whole meaning"
           : "Short definition \u00b7 Strong's " +
             (hebrew ? "Hebrew (1894)" : "Greek (1890)"),
         { freshClosed: true, popup: true,
@@ -38675,7 +38683,7 @@ function runSearch() {
   if (!query) {
     els.searchStatus.textContent = diveMode === "kid"
       ? "Type a word, or a reference like John 3:16."
-      : "Word, phrase, reference, or Strong's number. First word search loads about 4 MB, then stays on this device.";
+      : "First word search loads about 4 MB, then stays on this device.";
     return;
   }
   /* Non-66 search card v523: deuterocanonical
@@ -45642,7 +45650,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v552";
+const OFFLINE_CACHE = "radar-reference-completion-v553";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
