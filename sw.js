@@ -1,3 +1,4 @@
+/* Panel v649 (Joshua Dec 29 2026, Meta residual lowest buildable, Job 3 of 3): Guided budget counts Plain sense, root, and alignment caution as non-foldable - caution stays in the glance through the simple panel instead of moving into the closed Root door, budget fold exempts glance and caution blocks, only senses commentary branches echoes fold; More evidence named show the rest of this panel, apart from Show all word tools unlocking classroom tools. APK 1.0.18/v643. Cache v649. */
 /* Ease v648 (Joshua Dec 29 2026, Meta residual lowest buildable, Job 2 of 3): one name per thing machine-checked - verify.mjs carries a banned-synonym list over comment-stripped app and page copy (Open everything, smaller packs, Word (Seed)) so the plain-verb audit cannot regress silently; tier choice between Prev and Next now reads Choose text, one plain verb. APK 1.0.18/v643. Cache v648. */
 /* First-time v647 (Joshua Dec 29 2026, Meta residual lowest buildable, Job 1 of 3): coach step 2 pre-warns Not yet traced plainly - honest, not a failure, no meaning guessed - so the second tap does not feel like failure after kingdom; Done line teaches one thing only, the Level you are in and where to change it. APK 1.0.18/v643. Cache v647. */
 /* First-time v644 (Joshua Dec 29 2026, Meta audit lowest buildable, Job 1 of 3): Level naming waits until after the first dive - the panel Level pill rests while the 30-second coach runs, and the Done line names the Level you are in and where to change it. APK 1.0.18/v643. Cache v644. */
@@ -971,7 +972,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v648";
+const CACHE = "radar-reference-completion-v649";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
@@ -1051,7 +1052,7 @@ self.addEventListener("activate", e => {
          claim() already fired. */
       try {
         client.postMessage({ type: "radar-build-active",
-          build: 648 });
+          build: 649 });
       } catch (e) { /* tab already gone */ }
     })).catch(() => {})));
 });

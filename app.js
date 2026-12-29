@@ -1,3 +1,4 @@
+/* Panel v649 (Joshua Dec 29 2026, Meta residual lowest buildable, Job 3 of 3): Guided budget counts Plain sense, root, and alignment caution as non-foldable - caution stays in the glance through the simple panel instead of moving into the closed Root door, budget fold exempts glance and caution blocks, only senses commentary branches echoes fold; More evidence named show the rest of this panel, apart from Show all word tools unlocking classroom tools. APK 1.0.18/v643. Cache v649. */
 /* Ease v648 (Joshua Dec 29 2026, Meta residual lowest buildable, Job 2 of 3): one name per thing machine-checked - verify.mjs carries a banned-synonym list over comment-stripped app and page copy (Open everything, smaller packs, Word (Seed)) so the plain-verb audit cannot regress silently; tier choice between Prev and Next now reads Choose text, one plain verb. APK 1.0.18/v643. Cache v648. */
 /* First-time v647 (Joshua Dec 29 2026, Meta residual lowest buildable, Job 1 of 3): coach step 2 pre-warns Not yet traced plainly - honest, not a failure, no meaning guessed - so the second tap does not feel like failure after kingdom; Done line teaches one thing only, the Level you are in and where to change it. APK 1.0.18/v643. Cache v647. */
 /* Panel v646 (Joshua Dec 29 2026, Meta audit lowest buildable, Job 3 of 3): Guided panel budget - Plain sense glance plus two blocks stand first, further evidence waits behind one More evidence fold, Root Branch Fruit doors and Save foot always stand, Expand and Reference unchanged. APK 1.0.18/v643. Cache v646. */
@@ -5046,7 +5047,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 648;
+const RADAR_BUILD = 649;
 try {
   document.querySelectorAll(".aa-version")
     .forEach(el => {
@@ -29423,6 +29424,7 @@ function applySimplePanel(node) {
       child.classList.contains("hebrew") ||
       child.classList.contains("plain-label-row") ||
       child.classList.contains("plain-sense") ||
+      child.classList.contains("align-none-caution") ||
       (untraced && (child.classList.contains("untraced-badge-row") ||
         child.classList.contains("meaning")));
     if (!keep) move(root.body, child);
@@ -30136,20 +30138,33 @@ function renderPanel() {
   if (panelAfterFoot) {
     els.panelBody.appendChild(panelAfterFoot);
   }
-  /* Panel budget v646: Guided shows Plain sense
-     glance plus two blocks, then one More evidence
-     fold - doors and Save foot always stand. */
+  /* Panel budget v646, caution v649: Guided shows
+     Plain sense glance plus two blocks, then one
+     More evidence fold - doors and Save foot always
+     stand. Plain sense, root, and the alignment
+     caution are non-foldable: certainty stands at
+     point of use, never behind the fold. Only
+     senses, commentary, branches, and echoes fold.
+     More evidence shows the rest of this panel;
+     Show all word tools unlocks classroom tools -
+     two different roads, named apart. */
   if (diveMode === "light" && !walk) {
     const chrome = ".dive-whisper, .classroom-banner, " +
       ".classroom-hide-row, .panel-bridges";
+    const nonFoldable = el =>
+      el.classList.contains("word-glance") ||
+      el.classList.contains("align-none-caution") ||
+      !!el.querySelector(".align-none-caution");
     const blocks = [...els.panelBody.children]
       .filter(el => !el.matches(chrome));
-    const extra = blocks.slice(3);
+    const extra = blocks.slice(3)
+      .filter(el => !nonFoldable(el));
     if (extra.length) {
       const more = document.createElement("details");
       more.className = "more-evidence-fold honesty-fold";
       const sum = document.createElement("summary");
-      sum.textContent = "More evidence";
+      sum.textContent =
+        "More evidence — show the rest of this panel";
       more.appendChild(sum);
       extra.forEach(el => more.appendChild(el));
       foot.before(more);
@@ -48825,7 +48840,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v648";
+const OFFLINE_CACHE = "radar-reference-completion-v649";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
