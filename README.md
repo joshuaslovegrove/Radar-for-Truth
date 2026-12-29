@@ -389,8 +389,9 @@ no sync.
    BDB/Abbott-Smith semantic branches, distinct senses
    only as short bullets in a collapsible, Septuagint
    links): 8,535 Hebrew + 5,352 Greek Strong's numbers
-   then (now 8,339 Hebrew + 5,203 Greek = 13,542 of
-   13,892 lemma numbers after the v80 prune; 350 have
+   then (now 8,339 Hebrew + 5,242 Greek = 13,581 of
+   13,892 lemma numbers after the v80 prune and v544
+   extended senses; 311 have
    no senses entry and show a labeled absence row, v260,
    its reason named truly v261), Septuagint links
    tappable on 2,952 Greek words, text-only on 9 more
@@ -3612,7 +3613,7 @@ Offline library manifest digest v470 (recomputed v528):
 SHA-256 over sorted "path sha256" lines for the 410 data
 files in the offline library (shell files excluded; app.js
 cannot pin itself):
-`c17e682200b43022772adf2b3a217f0876bd1620c4fbb167573daacf4d12a199`. Digests are pinned in app.js
+`0c5493162a230dbfcbc0776931d9f80cdfa1b00365d513d3699c66db0d7df952`. Digests are pinned in app.js
 (OFFLINE_DATA_DIGESTS); Check offline library hashes kept
 bytes against them and removes damaged files so only they
 fetch again. Canon boundary: 66 books, Protestant canon
@@ -11608,6 +11609,7 @@ via OpenBible.info are CC BY 4.0. Full list in
 - v537 mobile movers: instant taps (touch-action on words/roles) and chrome user-select none with Scripture text still selectable; bottom-sheet peeks on phones (seed popups anchor to the thumb zone, safe-area padded, swipe-down head dismiss already stood); gentle-buzz haptics toggle in Advanced (10ms on dive open, true save, portion done; Android vibrate only, default on); cellular/Data-Saver/slow-link two-tap warning before the ~117 MB Full download. Already stood, fact-checked: safe-area insets + 100dvh full-screen panel, visualViewport keyboard inset lifting the journal save dock, wakeLock during Listen, mediaSession lock-screen controls, navigator.share with backup files. Duplicate Display/Grammar/Scrubber settings rows from v534 removed. Cache v537.
 - v539 meta copy cleanup: Guide, Sources, and Auditor & Legal Specs now speak directly to the reader. Internal review history and design-decision phrasing were removed; source facts, checksums, dates, coverage limits, and the lack of independent scholarly review remain stated plainly. Cache v539.
 - v538 word story + pronunciation: Guided and Expand word dives now lead with Plain sense — Radar's existing 1–2 sentence plain words — before the Strong's/transliteration catalog line; no per-word story is invented, and the full Strong's, BDB, and Gesenius entries wait in the Root drawer underneath as before. Reference keeps the catalog line first. Who & Where cards (adult and Kid) gain a 🔊 Hear it pill only where a pronunciation aid truly stands in the Listen pronunciation map (Mahershalalhashbaz added), showing the sounds-like spelling and naming it a device-voice aid only. For apk time, noted not built: Android background TTS foreground media service so Listen survives screen-off/app-switch, and Android App Links intent-filter so shared Radar links open in the installed app — both need a new APK build on Joshua's order, same signing key, install over the top. Cache v538.
+- v544 lexicon gaps: counts fact-checked in the shards — 564 Hebrew numbers have neither Gesenius nor Fürst extract (57 labeled root pointers, 507 neither; BDB senses cover 537 of the 564, Strong's all), 18 classic Greek numbers covered under a Thayer base article, 70 STEPBible extended numbers with no Thayer article. Fill: 39 of the 70 extended numbers gain Abbott-Smith (1922, public domain) senses by exact headword match in the TEI edition already used, checked against STEPBible glosses; 31 have neither Thayer nor Abbott-Smith. Remaining gaps now named at the word in the lexicon slot instead of silence, never guessed. Cache v544.
 - v543 modular packs: optional Original languages & lexicons pack (91 files, adds about 42 MB kept, about 14 MB compressed over the wire) and Classic commentaries & encyclopedias pack (41 files, adds about 53 MB kept, about 19 MB compressed) between Core (about 11 MB) and Full (about 114 MB); each pack download also keeps Core so a pack alone works offline. String lookup fact-checked: morphology shards already carry a word dictionary with base-36 indices. Cache v543.
 - v542 storage shrink: Majority (MSB) shards delta-encoded against the BSB — only the 1,548 differing NT verses stored, OT identical verses read from the BSB book on load; majority 4.04 MB → 0.30 MB, Full Reference about 114 MB. Fact-checked: morphology already dictionary/tuple-encoded (443,260 words as base-36 indices into pipe tuples); Literal delta gains nothing (186 of 31,102 verses identical), Annotated moderate (8,818 identical) rested; gzip blobs in Cache Storage rested — would break the pinned-digest offline check for no gain beyond delta. Expanded MSB text byte-identical, Romans placed doxology kept. Cache v542.
 - v541 DOM/history: word panel and chapter shells already static in the page with inner content swapped (delegated taps v536), and the pushState router already stood (deep-link place entries, layered Back for surfaces/panel, hash only for Guide anchors — no re-parse). Real gap fixed: exact scroll position now rides each place history entry (kept current on scroll, throttled), scrollRestoration is manual, and Back/Forward restores the same line instead of only the verse anchor. Cache v541.

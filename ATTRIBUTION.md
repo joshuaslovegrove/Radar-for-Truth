@@ -125,7 +125,7 @@
   name the Hebrew words each Greek word renders; chips tap
   to that Hebrew lemma where the Strong's number is given
   in the source. Coverage after the v80 reachable-depth prune: senses stand
-  for 13,542 of 13,892 lemma numbers (350 numbers have no
+  for 13,581 of 13,892 lemma numbers (311 numbers have no
   senses entry and show honest absence);
   Septuagint links tap through on 2,952 Greek words, with
   9 more carrying text-only links (11 forms; 31 words
@@ -379,7 +379,14 @@
   treated inside a base article, named in the app, and the
   pill opens that article); the 70 STEPBible extended
   numbers have no Thayer article at all, and the panel
-  says so where the pill would stand (v260).
+  says so where the pill would stand (v260). Of those
+  70, 39 carry Abbott-Smith (1922, public domain)
+  senses added v544 by exact headword match in the
+  TEI edition named above, checked against STEPBible
+  glosses; 31 have neither. Hebrew side: 564 numbers
+  have neither Gesenius nor Fürst extract (57 root
+  pointers, 507 neither); the panel names the gap at
+  the word (v544), BDB senses and Strong's standing.
 - **Commentary (v70):** Jamieson-Fausset-Brown, *Commentary
   Critical and Explanatory on the Whole Bible* (1871), public
   domain; Matthew Henry, *Complete Commentary* (1706–1721),

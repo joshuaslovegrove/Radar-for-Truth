@@ -59,4 +59,5 @@ check("perf2 idle prefetch + LRU + cap20", app.includes("Idle prefetch v540") &&
 check("exact scroll history stands", app.includes("radarScroll") && app.includes('scrollRestoration = "manual"'));
 check("majority delta stands", app.includes("expandDelta") && app.includes("Storage shrink v542"));
 check("modular packs stand", idx.includes("downloadLanguagesBtn") && idx.includes("downloadCommentariesBtn") && app.includes("offlinePackFileList") && app.includes("Modular packs v543"));
+check("lexicon gaps stand", app.includes("Lexicon gaps v544") && app.includes("lexiconGapNote") && app.includes("EXTENDED_SENSES"));
 process.exit(fails ? 1 : 0);

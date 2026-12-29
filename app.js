@@ -1,3 +1,12 @@
+/* Lexicon gaps v544 (Joshua Dec 28 2026
+   8:04 PM): 564 Hebrew numbers have neither
+   Gesenius nor Fuerst extract (57 root
+   pointers, 507 none) and 70 extended Greek
+   numbers have no Thayer article — counts
+   fact-checked in the shards. 39 extended
+   numbers gain Abbott-Smith senses; the
+   remaining gaps are named at the word,
+   never guessed. Cache v544. */
 /* Modular packs v543 (Joshua Dec 28 2026
    7:27 PM): optional languages and
    commentaries packs between Core and
@@ -4783,7 +4792,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 543;
+const RADAR_BUILD = 544;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -33953,6 +33962,13 @@ function absenceRow(slot, label) {
      label argument is kept for callers. */
   void slot; void label;
 }
+function lexiconGapNote(slot, text) {
+  const p = document.createElement("p");
+  p.className = "heavy-note";
+  p.textContent = text;
+  slot.appendChild(p);
+}
+const EXTENDED_SENSES = new Set(("G6000 G6001 G6003 G6007 G6011 G6013 G6015 G6020 G6022 G6031 G6032 G6033 G6041 G6043 G6044 G6045 G6051 G6052 G6055 G6058 G6059 G6061 G6064 G6066 G6067 G6068 G6069 G6071 G6073 G6075 G6077 G6078 G6079 G6080 G6084 G6085 G6090 G6094 G6897").split(" "));
 function heavyLoadNote(slot, name) {
   const p = document.createElement("p");
   p.className = "note";
@@ -34290,6 +34306,15 @@ function appendHeavyLexicon(drawer, label, forms, strongs, origin, middleHost) {
               const pointer = ROOT_POINTER[num];
               if (pointer) {
                 renderRootPointer(lexSlot, num, pointer);
+              } else {
+                lexiconGapNote(lexSlot,
+                  "No Gesenius or F\u00fcrst extract " +
+                  "stands for " + num + " in this " +
+                  "copy \u2014 one of 507 Hebrew " +
+                  "numbers with neither. BDB senses " +
+                  "and Strong's in this panel are " +
+                  "the deep entries here; the gap " +
+                  "is named, not guessed.");
               }
               return;
             }
@@ -34365,13 +34390,23 @@ function appendHeavyLexicon(drawer, label, forms, strongs, origin, middleHost) {
               " — covered under " + base[0]));
           return;
         }
-        absenceRow(lexSlot, n >= 6000
-          ? "No article in Thayer's Greek Lexicon " +
-            "(1889) for " + num + " — STEPBible added " +
-            "this number later, so the old book " +
-            "never had it"
-          : "No article in Thayer's Greek Lexicon " +
+        if (n >= 6000) {
+          lexiconGapNote(lexSlot,
+            "No article in Thayer's Greek " +
+            "Lexicon (1889) for " + num +
+            " \u2014 STEPBible added this number " +
+            "later, so the old book never had " +
+            "it. " + (EXTENDED_SENSES.has(num)
+              ? "Abbott-Smith (1922) senses " +
+                "stand in this panel instead."
+              : "No Abbott-Smith entry stands " +
+                "either; the STEPBible gloss " +
+                "above is what this copy holds."));
+        } else {
+          absenceRow(lexSlot,
+            "No article in Thayer's Greek Lexicon " +
             "(1889) for " + num + " in this copy");
+        }
         return;
       }
       const ges1857 = hebrew && GESENIUS_1857.has(num);
@@ -45556,7 +45591,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v543";
+const OFFLINE_CACHE = "radar-reference-completion-v544";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
@@ -45564,7 +45599,7 @@ const OFFLINE_CACHE = "radar-reference-completion-v543";
    supply. Shell files (index/styles/app) are excluded — app.js
    cannot pin its own hash. Manifest digest (sorted
    "path sha256" lines) published in README and Sources. */
-const OFFLINE_MANIFEST_DIGEST = "c17e682200b43022772adf2b3a217f0876bd1620c4fbb167573daacf4d12a199";
+const OFFLINE_MANIFEST_DIGEST = "0c5493162a230dbfcbc0776931d9f80cdfa1b00365d513d3699c66db0d7df952";
 const OFFLINE_DATA_DIGESTS = {
   "data/align-nt.js":"0a0c6e3a40f0c7008dae57287e42a52834809f061faab0d7ccc30cebd9001e89", "data/align-ot.js":"f91567b8383549890249fcdd3924e45331ec93870fcbf8135211f6b9d9fbe69a",
   "data/annotated/1-chronicles.js":"d4cc9dbf3697578ddc60a6ca31061e8023e6fabf2c83c389ccbd3f5d34a7da7b", "data/annotated/1-corinthians.js":"450279e080c991f2fefee974bd180fdfda8d14fb00c1e4fa191678e2125c09be",
@@ -45758,7 +45793,7 @@ const OFFLINE_DATA_DIGESTS = {
   "data/morph/ruth.js":"cf85eab1e7a839b82df8155a9fc28f8cb2eb6bb7426b2444fe21b6a6d6497df3", "data/morph/song-of-solomon.js":"e2125f4769debf99b9d2de2dca6587dfddcaa69330ac10167cc880d5c0454e76",
   "data/morph/titus.js":"add43c8d18a556d6ee66e0b83c49fde50097d50c62056e4dc1ccf2861f490bcb", "data/morph/zechariah.js":"3761453ab119c1911b662e4f353638ff6996720f464054e260f066f02925a5b9",
   "data/morph/zephaniah.js":"68ce41b69055c89f1d2d7d32b7384ca2c72c1e0bd4ab11e62255439dec2abdd3", "data/senses-nt-1.js":"ed1f5b12be83bcb1272461eeb6276df899bab963eb7290bc0f1a47aa3a3942ff",
-  "data/senses-nt-2.js":"2861840f96bc54bd2f7ad833bdcc38de3d9e544dfca6b2690c507a43f222e821", "data/senses-ot-1.js":"f29b06dde69168169a686a7dbdd94b854a8a226b081232f76a8a86248e80b572",
+  "data/senses-nt-2.js":"2c364a7a0c8359f73528a3ca120ebbfaa008369c8946223b7835fc935cce1913", "data/senses-ot-1.js":"f29b06dde69168169a686a7dbdd94b854a8a226b081232f76a8a86248e80b572",
   "data/senses-ot-2.js":"8bcc81535ee7241856cf9acde8add68e27bb28c297607b2ca41a515e9a9968c5", "data/senses-ot-3.js":"a2a7478dcfbdc3846493293ebb2ad9c301d09d5df100606a61283f89a5d163c1",
   "data/smith-ad.js":"a25299bc84ea7dd8f52a3295697f2484b8467a859a5c0639d0ff1a9c201ab4aa", "data/smith-ek.js":"87f4a2a6643f38927c253503927fb137dd7e78dd93cf809b99102ef62a4feb5b",
   "data/smith-lr.js":"32b0ec947f0e0c89a58eeeeeae5a03918fdea9777da8fe4c8c940d819c41e57d", "data/smith-sz.js":"4e859e62035c0b3402b83002efb32cdaa8744a02e09be721ada44fd1535b60ab",
