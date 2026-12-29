@@ -1,3 +1,13 @@
+/* Word story + pronunciation v538 (Joshua Dec 28 2026
+   6:59-7:00 PM): Guided/Expand glance leads with
+   Plain sense (existing 1-2 sentence Radar plain
+   words, no invented story per word) before the
+   Strong's/transliteration catalog line; lexicon
+   drawers unchanged underneath. Who & Where cards
+   gain a Hear-it pill only where a pronunciation
+   aid truly stands, labeled device voice.
+   APK background TTS + App Links noted for apk
+   time in README, no APK build. Cache v538. */
 /* Mobile movers v537 (Joshua Dec 28 2026
    6:53-6:56 PM): instant taps + chrome
    user-select (Scripture selectable),
@@ -4735,7 +4745,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 537;
+const RADAR_BUILD = 538;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -20066,7 +20076,8 @@ const LISTEN_PRONUNCIATION = {
   Habakkuk: "huh-BAK-uk",
   Zephaniah: "zef-uh-NY-uh",
   Haggai: "HAG-ee-eye",
-  Malachi: "MAL-uh-ky"
+  Malachi: "MAL-uh-ky",
+  Mahershalalhashbaz: "muh-HER-shuh-lal-HASH-baz"
 };
 function listenSpokenText(text, poetic) {
   let spoken = String(text || "");
@@ -20087,6 +20098,76 @@ function listenSpokenText(text, poetic) {
    bundled structure shard where it stands loaded;
    poetic verses named by their block type. Editorial
    headings are context, never Scripture. */
+/* Pronunciation pill v538: Hear-it in Who &
+   Where, only where LISTEN_PRONUNCIATION carries
+   the exact name — aid labeled, device voice,
+   visible spelling never altered. */
+function pronunciationAidFor(label) {
+  const name = String(label || "").trim();
+  return LISTEN_PRONUNCIATION[name] || "";
+}
+function speakPronunciation(label, status) {
+  const aid = pronunciationAidFor(label);
+  if (!aid || !listenSupported) return;
+  if (typeof listen !== "undefined" &&
+      (listen.mode === "playing" ||
+       listen.mode === "paused")) stopListen();
+  let utt;
+  try {
+    utt = new window.SpeechSynthesisUtterance(aid);
+  } catch (e) {
+    if (status) status.textContent =
+      "Voice could not start here — the sounds-like " +
+      "spelling above still helps.";
+    return;
+  }
+  utt.rate = 0.8;
+  utt.lang = navigator.language || "en-US";
+  applyListenVoice(utt);
+  utt.onerror = event => {
+    const err = event && event.error;
+    if (err === "interrupted" || err === "canceled") return;
+    if (status) status.textContent =
+      "Voice could not play here — the sounds-like " +
+      "spelling above still helps.";
+  };
+  try {
+    window.speechSynthesis.cancel();
+    window.speechSynthesis.speak(utt);
+    if (status) status.textContent =
+      "Hearing " + label + " in your device voice\u2026";
+  } catch (e) {
+    if (status) status.textContent =
+      "Voice could not start here — the sounds-like " +
+      "spelling above still helps.";
+  }
+}
+function appendPronunciationPill(card, label) {
+  const aid = pronunciationAidFor(label);
+  if (!aid) return false;
+  const row = document.createElement("p");
+  row.className = "pronunciation-row";
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "pill pronunciation-pill";
+  btn.textContent = "\uD83D\uDD0A Hear it";
+  btn.disabled = !listenSupported;
+  btn.setAttribute("aria-label",
+    "Hear how " + label + " sounds, in your device " +
+    "voice. Pronunciation aid: " + aid + ".");
+  const note = document.createElement("span");
+  note.className = "pronunciation-note";
+  note.textContent = "Sounds like " + aid +
+    " \u00b7 device voice, aid only";
+  const status = document.createElement("span");
+  status.className = "pronunciation-status";
+  status.setAttribute("role", "status");
+  btn.addEventListener("click", () =>
+    speakPronunciation(label, status));
+  row.append(btn, note, status);
+  card.appendChild(row);
+  return true;
+}
 function listenChapterShape() {
   const headings = {}, poetic = new Set();
   const all = window.RADAR_STRUCTURE || {};
@@ -32820,6 +32901,7 @@ function appendKidWhoWhere(parent, label, forms, strongs) {
       "Bible Dictionary (1897), shortened into kid words. " +
       "Not Scripture.";
     card.append(head, body, note);
+    appendPronunciationPill(card, label);
     slot.appendChild(card);
     if (info.story === false) return;
     /* Story road: only where a story title truly names
@@ -33107,7 +33189,9 @@ function appendWhoWhereCard(parent, label, forms) {
       "connection map for " + label);
     profile.addEventListener("click", () =>
       openNameProfile(label));
-    card.append(head, tag, body, pill, profile, full);
+    card.append(head, tag, body);
+    appendPronunciationPill(card, label);
+    card.append(pill, profile, full);
     slot.appendChild(card);
   };
   Promise.all([
@@ -37358,7 +37442,16 @@ function renderEntry(e) {
      clean card under the pinned verse. */
   const glance = document.createElement("div");
   glance.className = "word-glance";
-  glance.append(h, orig);
+  /* Word story v538: Guided/Expand lead with
+     Plain sense — the existing 1-2 sentence Radar
+     plain words — before the Strong's catalog
+     line; Reference keeps meta first. No new
+     story invented per word. */
+  const plainFirst = diveMode === "light" ||
+    diveMode === "expand";
+  if (plainFirst) glance.classList.add("word-story");
+  glance.append(h);
+  if (!plainFirst) glance.appendChild(orig);
   const meaningBlock = document.createElement("div");
   appendMeaningBlock(meaningBlock, {
     sheet: true, glanceHost: glance,
@@ -37383,6 +37476,7 @@ function renderEntry(e) {
       studyReturnAction = lemmaSra; showPanel();
     }
   });
+  if (plainFirst) glance.appendChild(orig);
   const hingeBadge = buildHingeBadge(e);
   if (hingeBadge) glance.appendChild(hingeBadge);
   glance.appendChild(buildWhyMeaning(e));
@@ -45391,7 +45485,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v537";
+const OFFLINE_CACHE = "radar-reference-completion-v538";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library

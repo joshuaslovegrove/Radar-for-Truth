@@ -52,4 +52,6 @@ check("cellular Full warning stands", app.includes("Tap again to download on thi
 check("bottom sheet peeks stand", css.includes("Mobile movers v537") && css.includes("align-items:flex-end"));
 check("chrome user-select stands", css.includes("user-select:none") && css.includes("user-select:text"));
 check("no duplicate scrubber toggle", (idx.match(/id="scrubberToggle"/g) || []).length === 1);
+check("word story plain-first stands", app.includes("word-story") && app.includes("plainFirst"));
+check("pronunciation pill stands", app.includes("appendPronunciationPill") && app.includes("device voice, aid only"));
 process.exit(fails ? 1 : 0);

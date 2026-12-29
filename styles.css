@@ -8091,3 +8091,9 @@ html[data-display="eink"] *{transition:none !important;animation:none !important
     border-radius:22px 22px 0 0;border-bottom:none;
     padding-bottom:env(safe-area-inset-bottom,0px)}
 }
+
+/* Word story + pronunciation v538 */
+.word-glance.word-story .plain-sense{font-size:1.06em;line-height:1.55}
+.pronunciation-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.pronunciation-note{font-size:.9em;opacity:.85}
+.pronunciation-status{font-size:.9em}
