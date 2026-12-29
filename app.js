@@ -1,3 +1,4 @@
+/* Security + ease v613 (Joshua Dec 29 2026, lowest first, Job 3 of 3): locking the journal also forgets the encrypted auto-save password held for this tab (box unticks, status names it, auto-save skips rather than write plain), and Guide gains searchable Auto-save file and word-stands-more-than-once entries so both roads are findable without hunting. Fact-checked standing: session-only password v612, occurrence chips v611. APK 1.0.17/v598 - sync stays Joshua's order. Cache v613. */
 /* Security v612 (Joshua Dec 29 2026, Gemini strict security 8.0, lowest first, Job 2 of 3): encrypted auto-save - tick Encrypt auto-save with a backup password typed above and the auto-save file seals with that password (same PBKDF2/AES-GCM envelope as Export encrypted) after every journal save. Password stands only in this tab's memory, never stored; closing the tab forgets it and auto-save then skips named rather than write plain. Plain auto-save two-tap warning stands when encryption is off. APK 1.0.17/v598. Cache v612. */
 /* Word panel v611 (Joshua Dec 29 2026, Gemini strict word panel 7.8 lowest first, Job 1 of 3): the ambiguous-alignment card is no longer a dead end - when a word stands more than once in the verse matched to different original words and no tapped occurrence stands, each occurrence now lists in order with its own aligned root chip to dig (supplied occurrences labeled supplied), beside the tap-the-exact-word road. No single root claimed, nothing guessed. Fact-checked standing: aligned inline card already stood, form-traced 79.8% OT / 81.1% NT separate from occurrence alignment, 372 alignNone caution stands. APK 1.0.17/v598. Cache v611. */
 /* Ease v610 (Joshua Dec 29 2026, Gemini strict ease 8.0, lowest first, Job 3 of 3): Study gains a Jump to shortcut row above the doors - Concordance, Topical Index, Follow the Doctrine, Saved words, and Ebooks each one tap from the top, opening their door and the tool itself instead of door-then-popup hunting. Kid rests the row whole. Fact-checked standing: doors and seeds unchanged underneath, Begin stands open. APK 1.0.17/v598. Cache v610. */
@@ -5010,7 +5011,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 612;
+const RADAR_BUILD = 613;
 try {
   document.querySelectorAll(".aa-version")
     .forEach(el => {
@@ -42430,6 +42431,24 @@ async function journalLockSubmit() {
 function relockJournal(broadcast) {
   const wasEncrypted = journalEncryptionOn();
   journalCryptoCache = null;
+  /* Security + ease v613: locking also forgets
+     the encrypted auto-save password held for
+     this tab - auto-save then skips named
+     rather than write plain. */
+  try {
+    if (autoSavePassword) {
+      autoSavePassword = null;
+      const eb = document.getElementById(
+        "autoSaveEncrypt");
+      if (eb) eb.checked = false;
+      if (typeof paintAutoSave === "function")
+        paintAutoSave("Journal locked \u2014 the " +
+          "encrypted auto-save password is " +
+          "forgotten in this tab. Tick Encrypt " +
+          "auto-save again after unlocking; " +
+          "nothing plain was written.");
+    }
+  } catch (err) {}
   if (wasEncrypted) clearDraftMemory();
   if (journalLockRecord()) journalUnlocked = false;
   /* Sensitive state v568: locking clears the
@@ -48197,7 +48216,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v612";
+const OFFLINE_CACHE = "radar-reference-completion-v613";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
