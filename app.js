@@ -1,3 +1,4 @@
+/* Panel v646 (Joshua Dec 29 2026, Meta audit lowest buildable, Job 3 of 3): Guided panel budget - Plain sense glance plus two blocks stand first, further evidence waits behind one More evidence fold, Root Branch Fruit doors and Save foot always stand, Expand and Reference unchanged. APK 1.0.18/v643. Cache v646. */
 /* Ease v645 (Joshua Dec 29 2026, Meta audit lowest buildable, Job 2 of 3): plain-verb audit - one name per thing: Show all word tools replaces Open everything now, Study and Library choices replace seeds in labels, saved words replace seeds in privacy copy, smaller downloads replace smaller packs, Word replaces Word (Seed). APK 1.0.18/v643. Cache v645. */
 /* First-time v644 (Joshua Dec 29 2026, Meta audit lowest buildable, Job 1 of 3): Level naming waits until after the first dive - the panel Level pill rests while the 30-second coach runs, and the Done line names the Level you are in and where to change it. APK 1.0.18/v643. Cache v644. */
 /* Study v643 (Joshua Dec 29 2026, Gemini buildable study 9.8, Job 3 of 3): Reading Plans subtitle names whole-Bible 90 / 180 / 365 / 730-day lengths beside the five partial starter plans before opening Choose a plan. APK 1.0.17/v598. Cache v643. */
@@ -5043,7 +5044,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 645;
+const RADAR_BUILD = 646;
 try {
   document.querySelectorAll(".aa-version")
     .forEach(el => {
@@ -30133,6 +30134,25 @@ function renderPanel() {
   if (panelAfterFoot) {
     els.panelBody.appendChild(panelAfterFoot);
   }
+  /* Panel budget v646: Guided shows Plain sense
+     glance plus two blocks, then one More evidence
+     fold - doors and Save foot always stand. */
+  if (diveMode === "light" && !walk) {
+    const chrome = ".dive-whisper, .classroom-banner, " +
+      ".classroom-hide-row, .panel-bridges";
+    const blocks = [...els.panelBody.children]
+      .filter(el => !el.matches(chrome));
+    const extra = blocks.slice(3);
+    if (extra.length) {
+      const more = document.createElement("details");
+      more.className = "more-evidence-fold honesty-fold";
+      const sum = document.createElement("summary");
+      sum.textContent = "More evidence";
+      more.appendChild(sum);
+      extra.forEach(el => more.appendChild(el));
+      foot.before(more);
+    }
+  }
   /* Seed explainers v102: sticky jump bar at the top */
   const jumpBar = buildJumpBar(node);
   if (jumpBar) {
@@ -48803,7 +48823,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v645";
+const OFFLINE_CACHE = "radar-reference-completion-v646";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library

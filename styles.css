@@ -8184,3 +8184,7 @@ html[data-easy="on"] .study-jump{min-height:48px}
    never color alone (dotted underline stands). */
 .ebook-para,.ebook-sidenote,.ebook-section-head{cursor:text;user-select:text}
 .ebook-keyword,.ebook-ref{cursor:pointer}
+
+/* Panel budget v646 */
+.more-evidence-fold{margin:8px 0}
+.more-evidence-fold>summary{cursor:pointer;font-weight:700;padding:10px 4px;min-height:44px}
