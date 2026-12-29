@@ -1,3 +1,4 @@
+/* Accessibility v651 (Joshua Dec 29 2026, Meta residual lowest buildable, Job 2 of 3): banned-synonym scan explicitly reads aria-label, title, and placeholder copy so spoken names cannot drift from visible names; Level changes and More evidence fold open/close announce through one screen-reader status road. APK 1.0.18/v643. Cache v651. */
 /* First-time v650 (Joshua Dec 29 2026, Meta residual lowest buildable, Job 1 of 3): coach step 2 Not yet traced warning stands as a smaller second line after the step, not competing with it; Done line names the Level only, change road lives on the Level tap. APK 1.0.18/v643. Cache v650. */
 /* Panel v649 (Joshua Dec 29 2026, Meta residual lowest buildable, Job 3 of 3): Guided budget counts Plain sense, root, and alignment caution as non-foldable - caution stays in the glance through the simple panel instead of moving into the closed Root door, budget fold exempts glance and caution blocks, only senses commentary branches echoes fold; More evidence named show the rest of this panel, apart from Show all word tools unlocking classroom tools. APK 1.0.18/v643. Cache v649. */
 /* Ease v648 (Joshua Dec 29 2026, Meta residual lowest buildable, Job 2 of 3): one name per thing machine-checked - verify.mjs carries a banned-synonym list over comment-stripped app and page copy (Open everything, smaller packs, Word (Seed)) so the plain-verb audit cannot regress silently; tier choice between Prev and Next now reads Choose text, one plain verb. APK 1.0.18/v643. Cache v648. */
@@ -973,7 +974,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v650";
+const CACHE = "radar-reference-completion-v651";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
@@ -1053,7 +1054,7 @@ self.addEventListener("activate", e => {
          claim() already fired. */
       try {
         client.postMessage({ type: "radar-build-active",
-          build: 650 });
+          build: 651 });
       } catch (e) { /* tab already gone */ }
     })).catch(() => {})));
 });
