@@ -226,7 +226,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         <button id="settingsListenSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Listen</strong><span id="settingsListenStatus">Normal speed</span></button>
         <button id="settingsBackupSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Backup</strong><span id="settingsBackupStatus">Your copy, your hands</span></button>
         <button id="settingsOfflineSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Offline</strong><span id="settingsOfflineStatus">Offline: checking…</span></button>
-        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v554 · licenses</span></button>
+        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v555 · licenses</span></button>
         <button id="howtoBtn" class="settings-seed-pill settings-guide-seed" type="button"
           data-guide-context="settings" aria-haspopup="dialog"
           aria-expanded="false" aria-controls="seedPopup"
@@ -463,7 +463,7 @@ What happened, or what I wish for:</textarea>
       </div>
       <div id="settingsSourcesBody" class="settings-popup-body hidden">
         <p class="study-popup-intro">Sources labeled · never guessed.</p>
-        <p class="aa-version">Radar for Truth — v554</p>
+        <p class="aa-version">Radar for Truth — v555</p>
         <p class="note"><button class="btn check-android-update" type="button">Check for a newer Android app</button> — tap only; nothing sent.</p>
         <p class="note check-android-status" role="status"></p>
       <div class="sources-short">
@@ -1357,10 +1357,6 @@ What happened, or what I wish for:</textarea>
           <button class="btn study-place-road" type="button" data-study-place="reflect">Reflect in Journal</button>
         </div>
       </div>
-      <details class="collections-fold" id="collectionsFold">
-        <summary>My collections · Worth revisiting</summary>
-        <div id="collectionsBody"></div>
-      </details>
       <!-- Simple Study v501 (Joshua Dec 28 2026,
            6:55-6:56 AM: "I would like to reduce
            complexity in the study tab"): place card,
@@ -1435,7 +1431,7 @@ What happened, or what I wish for:</textarea>
         <button class="study-door-head" type="button" data-study-door-btn="discover"
           aria-expanded="false" aria-controls="studyDoor-discover">
           <strong>Discover what Scripture says</strong>
-          <span class="study-door-summary">Concordance, Topical Index, Follow the Doctrine — trace words and subjects</span>
+          <span class="study-door-summary">Topics, Concordance, Follow the Doctrine — subjects and words</span>
           <span class="study-door-state">Open ▸</span>
         </button>
         <div id="studyDoor-discover" class="study-door-body hidden">
@@ -1444,17 +1440,17 @@ What happened, or what I wish for:</textarea>
         <p class="study-seeds-note" id="studySeedsNote">Tap a word in Read — Root, Branch, Fruit. Treasury &amp; commentary stand in Branch (Expand &amp; Reference).</p>
       </details>
         <div class="study-seeds" role="group" aria-label="Discover what Scripture says seeds">
-        <button class="study-seed-pill" type="button" data-study-seed="concordance" aria-haspopup="dialog"
-          aria-expanded="false" aria-controls="seedPopup">
-          <strong>Concordance</strong>
-          <span class="study-seed-purpose">Trace a word through the Bible</span>
-          <span class="study-card-progress" data-study-progress="concordance"></span>
-        </button>
         <button class="study-seed-pill" type="button" data-study-seed="topics-foundations" aria-haspopup="dialog"
           aria-expanded="false" aria-controls="seedPopup">
           <strong>Topical Index</strong>
-          <span class="study-seed-purpose">Follow a subject across Scripture</span>
+          <span class="study-seed-purpose">Explore a subject through Scripture</span>
           <span class="study-card-progress" data-study-progress="topics-foundations"></span>
+        </button>
+        <button class="study-seed-pill" type="button" data-study-seed="concordance" aria-haspopup="dialog"
+          aria-expanded="false" aria-controls="seedPopup">
+          <strong>Concordance</strong>
+          <span class="study-seed-purpose">Find where a word appears</span>
+          <span class="study-card-progress" data-study-progress="concordance"></span>
         </button>
         <button class="study-seed-pill" type="button" data-study-seed="doctrine" aria-haspopup="dialog"
           aria-expanded="false" aria-controls="seedPopup">
@@ -1499,7 +1495,7 @@ What happened, or what I wish for:</textarea>
         <button class="study-door-head" type="button" data-study-door-btn="library"
           aria-expanded="false" aria-controls="studyDoor-library">
           <strong>Library</strong>
-          <span class="study-door-summary">Ebooks beside Scripture</span>
+          <span class="study-door-summary">Books beside Scripture — never Scripture itself</span>
           <span class="study-door-state">Open ▸</span>
         </button>
         <div id="studyDoor-library" class="study-door-body hidden">
@@ -1507,13 +1503,17 @@ What happened, or what I wish for:</textarea>
         <button class="study-seed-pill" type="button" data-study-seed="ebooks" aria-haspopup="dialog"
           aria-expanded="false" aria-controls="seedPopup">
           <strong>Ebooks</strong>
-          <span class="study-seed-purpose">Stories that teach, beside Scripture</span>
+          <span class="study-seed-purpose">Public-domain stories that teach</span>
           <span class="study-card-progress" data-study-progress="ebooks"></span>
         </button>
         </div>
         </div>
       </section>
       </div>
+      <details class="collections-fold" id="collectionsFold">
+        <summary>My collections · Worth revisiting</summary>
+        <div id="collectionsBody"></div>
+      </details>
       <div class="study-seed-panel hidden" id="studySeedPanel-trails"></div>
       <div class="study-seed-panel hidden" id="studySeedPanel-doctrine"></div>
       <div class="study-seed-panel hidden" id="studySeedPanel-topics-foundations"></div>
@@ -2128,7 +2128,7 @@ What happened, or what I wish for:</textarea>
           <p>Write a line if you like. <strong>Save to Journal</strong> saves word + note together. References become links.</p>
           <p>Saved words grow in Study's garden. Time away costs nothing.</p></section>
         <section class="guide-chunk"><h4>7 · Study &amp; Settings</h4>
-          <p>Study: one next step, then Trails · Doctrine · Concordance · Ebooks · Topical Index · Plans. Pills open choices. Garden rests last.</p>
+          <p>Study: one next step, then Topics · Trails · Plans · Doctrine · Concordance · Ebooks. Pills open choices. Garden rests last.</p>
           <p>Radar selection · Scripture quoted exactly. Settings: switches, then pills.</p></section>
       </div>
       </div>

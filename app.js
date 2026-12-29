@@ -1,3 +1,13 @@
+/* Study tab v555 (Joshua Dec 28 2026): Topics
+   seed leads Discover, collections fold rests
+   below the Study doors, Library and Concordance
+   labels plain, Word Walks names its job, Listen
+   mini-player names paused. Fact-checked
+   standing: simple Study doors, Continue Reading
+   aria names where you left off, restore confirm
+   names what Replace overwrites, Journal empty
+   invitation, chapter Prev/Next predictable.
+   Cache v555. */
 /* Hunt fix v554 (Joshua Dec 28 2026 9:32 PM):
    Make-a-backup and Restore stand in separate
    rows, Import named for restoring; Guide
@@ -4867,7 +4877,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 554;
+const RADAR_BUILD = 555;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -16876,7 +16886,7 @@ function paintHelpModes() {
   const badges = walkBadges();
   if (els.walkSeedStatus) {
     els.walkSeedStatus.textContent =
-      MODE_LABELS[diveMode] + " \u00b7 4 steps" +
+      MODE_LABELS[diveMode] + " \u00b7 4 steps \u00b7 learn the panel" +
       (badges[diveMode] ? " \u00b7 \u2713 completed" : "");
   }
   if (!els.walkChoices) return;
@@ -20344,7 +20354,8 @@ function paintListenMini(active) {
   if (els.listenMiniRef) {
     els.listenMiniRef.textContent = listenRefText() +
       (listen.portion ? " \u00b7 portion" : "") +
-      (listen.repeatVerse ? " \u00b7 repeating" : "");
+      (listen.repeatVerse ? " \u00b7 repeating" : "") +
+      (listen.mode === "paused" ? " \u00b7 paused" : "");
   }
   if (els.listenMiniRepeat) {
     els.listenMiniRepeat.setAttribute("aria-pressed",
@@ -45660,7 +45671,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v554";
+const OFFLINE_CACHE = "radar-reference-completion-v555";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library

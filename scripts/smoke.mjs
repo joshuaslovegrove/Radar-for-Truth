@@ -69,5 +69,6 @@ check("subtraction v549", app.includes("Subtraction v549") && !idx.includes('id=
 check("freeze check v551", app.includes("Freeze check v551") && !idx.includes("firstChapterChoices") && idx.includes("Skip — just read"));
 check("panel fix v552", app.includes("Panel fix v552") && app.includes("secondary-action locked-seed-open") && app.includes("Strong's index"));
 check("audit targets v553", app.includes("Audit targets v553") && app.includes("starting gloss"));
-check("hunt fix v554", app.includes("Hunt fix v554") && idx.includes("Restore from a backup file:") && idx.includes("v554"));
+check("hunt fix v554", app.includes("Hunt fix v554") && idx.includes("Restore from a backup file:"));
+check("study tab v555", app.includes("Study tab v555") && idx.indexOf('data-study-seed="topics-foundations"') < idx.indexOf('data-study-seed="concordance"') && idx.includes("v555"));
 process.exit(fails ? 1 : 0);
