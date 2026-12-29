@@ -1,3 +1,4 @@
+/* Quality v558 (Joshua Dec 28 2026 9:54 PM): sense spectrum counts named frequency not fit here, commentary named interpretation not Scripture at point of use, export contents named on top line. Fact-checked standing: source badges name year, share leads ref and BSB, offline status counts current cache and top-up after update, settings no duplicate ids, loading one shell line, verse states shape+words, reading controls quiet. No contextual sense guessed. Cache v558. */
 /* Context preservation v557 (Joshua Dec 28 2026 9:48 PM): external Listen interruption pauses at the verse instead of stuck playing; Resume re-speaks it. Fact-checked standing: topic/branch/search back with scroll, root context, chapter clamps, journal drafts/delete two-tap, export filename confirmation, offline unavailable named, compare BSB untouched, kid switch place, invalid links named nearest-true, empty note refused, invalid restore refused. Cache v557. */
 /* Transitions v556 (Joshua Dec 28 2026 9:41 PM): topic verses stand before Read-together toggle, Export button plain backup file. Fact-checked standing: concordance grouped by book, Listen Finished named, search back exact, journal verse attached, Continue actual place, restore explicit, offline named, Foundations editorial. Cache v556. */
 /* Study tab v555 (Joshua Dec 28 2026): Topics
@@ -4879,7 +4880,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 557;
+const RADAR_BUILD = 558;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -34782,9 +34783,10 @@ function appendCommentary(thread, origin) {
         "Section starting at " +
           refText([origin[0], origin[1], hit.v]) + ". " +
         (src.kind === "jfb"
-          ? "Commentary. Public domain, full " +
+          ? "Commentary \u2014 interpretation, not Scripture. " +
+            "Public domain, full " +
             "note; it may cover a range of verses."
-          : "Points: commentary; public " +
+          : "Points: commentary, interpretation not Scripture; public " +
             "domain; full section; it may cover a range " +
             "of verses."),
         "commentary-" + src.kind);
@@ -35526,7 +35528,9 @@ function appendSenses(parent, numbers, opts) {
           intro.className = "note sense-spectrum-note";
           intro.textContent = "STEPBible glosses this same word " +
             rows.map(r => "\u201c" + r.gloss + "\u201d").join(", ") +
-            " in different verses. The gloss is STEPBible\u2019s " +
+            " in different verses. Counts show how often, " +
+            "not which fits this verse \u2014 Plain sense above " +
+            "is this verse. The gloss is STEPBible\u2019s " +
             "English, not a claim about the BSB\u2019s chosen word " +
             "\u2014 tap a reference to read the exact BSB verse.";
           const list = document.createElement("ul");
@@ -45688,7 +45692,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v557";
+const OFFLINE_CACHE = "radar-reference-completion-v558";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library

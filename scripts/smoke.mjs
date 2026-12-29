@@ -70,7 +70,8 @@ check("freeze check v551", app.includes("Freeze check v551") && !idx.includes("f
 check("panel fix v552", app.includes("Panel fix v552") && app.includes("secondary-action locked-seed-open") && app.includes("Strong's index"));
 check("audit targets v553", app.includes("Audit targets v553") && app.includes("starting gloss"));
 check("hunt fix v554", app.includes("Hunt fix v554") && idx.includes("Restore from a backup file:"));
-check("study tab v555", app.includes("Study tab v555") && idx.indexOf('data-study-seed="topics-foundations"') < idx.indexOf('data-study-seed="concordance"') && idx.includes("v557"));
+check("study tab v555", app.includes("Study tab v555") && idx.indexOf('data-study-seed="topics-foundations"') < idx.indexOf('data-study-seed="concordance"') && idx.includes("v558"));
 check("transitions v556", app.includes("Transitions v556") && idx.includes("Export backup file</button>"));
 check("context preservation v557", app.includes("Context preservation v557") && app.includes('pauseListen("interrupted")'));
+check("quality v558", app.includes("Quality v558") && app.includes("Counts show how often") && idx.includes("place, journal, plans, settings"));
 process.exit(fails ? 1 : 0);
