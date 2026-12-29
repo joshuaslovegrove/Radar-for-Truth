@@ -1,3 +1,4 @@
+/* Accessibility v626 (Joshua Dec 29 2026, Gemini buildable accessibility 9.5, Job 1 of 3): Alt+P toggles Prose reading mid-chapter keeping exact verse/word focus and scroll place, named in Guide Keyboard shortcuts and the Screen reader entry, aria-keyshortcuts on the top toggle; never fires while typing. APK 1.0.17/v598. Cache v626. */
 /* Privacy v625 (Joshua Dec 29 2026, Gemini buildable privacy 9.5, Job 3 of 3): Journal More gains Export matching entries (.md) while a search/tag filter stands - count on the button, file names its filter and count, rest of journal stays out, plain-export warning and recovery check stand, locked journal no road. APK 1.0.17/v598. Cache v625. */
 /* Word panel v624 (Joshua Dec 29 2026, Gemini buildable word panel 9.5, Job 2 of 3): Thayer (1889) gains Compare Thayer / Abbott-Smith in Reference like Gesenius/Fuerst Compare / BDB - full articles and covered-under forms, Abbott-Smith (1922) senses beside Thayer neither above the other, absence named not filled. APK 1.0.17/v598. Cache v624. */
 /* Ease v623 (Joshua Dec 29 2026, Gemini buildable ease 9.4 lowest first, Job 1 of 3): Flush auto-save now names file-write permission before the tap - opening Backup pre-checks queryPermission readwrite, Flush labels itself ready or tap to re-allow file write, a prompt-state write requests permission in the tap and otherwise pauses named; nothing written silently. APK 1.0.17/v598. Cache v623. */
@@ -5023,7 +5024,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 625;
+const RADAR_BUILD = 626;
 try {
   document.querySelectorAll(".aa-version")
     .forEach(el => {
@@ -12163,6 +12164,34 @@ if (legendProseBtnEl) {
   legendProseBtnEl.addEventListener("click", () => {
     proseMode = !proseMode; applyProseMode();
   });
+}
+/* Accessibility v626: Alt+P toggles Prose reading
+   mid-chapter, keeping the exact verse (and word,
+   when word buttons return) and scroll place. */
+function toggleProseModeKeepingPlace() {
+  const active = document.activeElement;
+  const inVerses = active && els.verses &&
+    els.verses.contains(active);
+  const verse = inVerses && active.dataset
+    ? Number(active.dataset.verse || 0) : 0;
+  const words = verse ? [...els.verses.querySelectorAll(
+    '.verse[data-verse="' + verse + '"] .word')] : [];
+  const wordIndex = inVerses && active.classList &&
+    active.classList.contains("word")
+    ? words.indexOf(active) : -1;
+  const y = window.scrollY || 0;
+  if (verse) anchorVerse = verse;
+  proseMode = !proseMode;
+  applyProseMode();
+  if (window.scrollY !== y) window.scrollTo(0, y);
+  if (!verse || !els.verses) return;
+  const target = proseMode
+    ? els.verses.querySelector(
+        '.verse-num[data-verse="' + verse + '"]')
+    : [...els.verses.querySelectorAll(
+        '.verse[data-verse="' + verse + '"] .word')]
+        [Math.max(0, wordIndex)];
+  if (target) target.focus({ preventScroll: true });
 }
 /* Reading tier choice v437: paint + chooser. */
 function paintReadingTierBtn() {
@@ -48664,7 +48693,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v625";
+const OFFLINE_CACHE = "radar-reference-completion-v626";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
@@ -51539,6 +51568,17 @@ document.addEventListener("keydown", e => {
       String(e.key || "").toLowerCase() === "k") {
     e.preventDefault();
     openSearchShortcut();
+    return;
+  }
+  if (e.altKey && !e.ctrlKey && !e.metaKey &&
+      String(e.key || "").toLowerCase() === "p") {
+    const t0 = e.target;
+    const typing0 = t0 && (t0.tagName === "INPUT" ||
+      t0.tagName === "TEXTAREA" || t0.tagName === "SELECT" ||
+      t0.isContentEditable);
+    if (typing0 || trailFocus) return;
+    e.preventDefault();
+    toggleProseModeKeepingPlace();
     return;
   }
   if (e.ctrlKey || e.metaKey || e.altKey) return;
