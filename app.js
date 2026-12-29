@@ -1,3 +1,4 @@
+/* Panel v686 (Joshua Dec 29 2026, ChatGPT six, Job 1 of 6): duplicate focus restoration removed - closeSheetKeepPlace no longer refocuses a stale marked node or the place pill after closePanel restored the exact word. APK 1.0.18/v643. Cache v686. */
 /* Study v685 (Joshua Dec 29 2026, Meta six lowest, Job 6 of 6): Study order note names the taxonomy in one line Topics subject Doctrine five lines Plans in order Library beside Scripture so overlapping doors read apart. APK 1.0.18/v643. Cache v685. */
 /* Panel v684 (Joshua Dec 29 2026, Meta six lowest, Job 5 of 6): two expansion roads carry different verbs Show the rest of this panel for folded sections and Unlock all word tools for classroom tools so they are not learned as one concept. APK 1.0.18/v643. Cache v684. */
 /* Ease v683 (Joshua Dec 29 2026, Meta six lowest, Job 4 of 6): narrow phones keep Choose reading text object whole between Prev and Next with Prev and Next giving room first and no truncation. APK 1.0.18/v643. Cache v683. */
@@ -5083,7 +5084,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 685;
+const RADAR_BUILD = 686;
 /* Reliability v668: Guide names this copy build mid-task. */
 const guideBuildNoteEl = document.getElementById("guideBuildNote");
 /* Reliability v682: Settings top names this copy build too. */
@@ -28560,7 +28561,6 @@ function clearSheetMarkPaint() {
    sheet, keep the exact place, highlight fades. CLEAR is
    the one that travels back to the origin verse. */
 function closeSheetKeepPlace(dragY, fromBack) {
-  const marked = document.querySelector(".word.sheet-word");
   const depth = panelHistoryDepth;
   closePanel(false,
     typeof dragY === "number" ? dragY : null, true);
@@ -28576,15 +28576,10 @@ function closeSheetKeepPlace(dragY, fromBack) {
       suppressPopstate = Math.max(0, suppressPopstate - 1);
     }
   }
-  /* Focus return v224: back to the tapped word exact;
-     a dive opened by link or search has no marked word,
-     so focus lands on the place pill, never nowhere. */
-  const back = (marked && document.contains(marked))
-    ? marked : els.placePillBtn;
-  if (back && back.focus) {
-    try { back.focus({ preventScroll: true }); }
-    catch (e) { back.focus(); }
-  }
+  /* Panel v686: no second focus operation here.
+     closePanel captured and restored the exact word;
+     a stale marked node must never override it with
+     the place pill after a chapter repaint. */
 }
 /* Smooth deep dive v85: exit glides 240ms ease-out with
    the backdrop fading; logic (stack, origin, Listen
@@ -49035,7 +49030,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v685";
+const OFFLINE_CACHE = "radar-reference-completion-v686";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
