@@ -12031,3 +12031,5 @@ included; older build order stands above.
 - v661 Accessibility (Joshua Dec 29 2026, Meta residual lowest buildable, Job 6 of 6): word tap overlay grows base and Easy, Easy chapter nav breathes around Choose reading text, status announcements short and single (newer replaces pending). APK stays 1.0.18 carrying Web v643. Cache v661.
 
 - v662 Accessibility (Joshua Dec 29 2026, ChatGPT six buildable, Job 1 of 6): AT verification honest - automated checks guard announcement road/focus/labels; real TalkBack/NVDA/VoiceOver not yet done, named in Guide, no fake pass. APK stays 1.0.18 carrying Web v643. Cache v662.
+
+- v663 Security (Joshua Dec 29 2026, ChatGPT six buildable, Job 2 of 6): CSP script-src drops unsafe-inline; five inline shell scripts allowed by exact sha256 hash, self-only otherwise. APK stays 1.0.18 carrying Web v643. Cache v663.

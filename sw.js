@@ -1,3 +1,4 @@
+/* Security v663 (Joshua Dec 29 2026, ChatGPT six buildable, Job 2 of 6): CSP script hardening - script-src drops unsafe-inline, the five inline shell scripts are allowed by exact sha256 hash only, external scripts stay self-only, style unsafe-inline remains named for dynamic styles. APK 1.0.18/v643. Cache v663. */
 /* Accessibility v662 (Joshua Dec 29 2026, ChatGPT six buildable, Job 1 of 6): assistive-technology verification named honestly - automated harness guards the one announcement road outside hidden containers, focus return, and spoken labels, while real TalkBack NVDA VoiceOver testing is named not yet done in Guide, no fake pass claimed. APK 1.0.18/v643. Cache v662. */
 /* Accessibility v661 (Joshua Dec 29 2026, Meta residual lowest buildable, Job 6 of 6): word tap overlay grows (base and Easy reading) without moving glyphs or lines, Easy chapter nav breathes so Choose reading text never crowds Prev and Next, and screen-reader status stays short and single - newer message replaces pending, Level and fold announcements one short line each. APK 1.0.18/v643. Cache v661. */
 /* First-time v660 (Joshua Dec 29 2026, Meta residual lowest buildable, Job 5 of 6): Level name in the coach Done line stands as a control - underline, chevron, 48px target, tap opens Settings at the Level pills - so the change road is discoverable, not plain text. APK 1.0.18/v643. Cache v660. */
@@ -985,7 +986,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v662";
+const CACHE = "radar-reference-completion-v663";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
@@ -1065,7 +1066,7 @@ self.addEventListener("activate", e => {
          claim() already fired. */
       try {
         client.postMessage({ type: "radar-build-active",
-          build: 662 });
+          build: 663 });
       } catch (e) { /* tab already gone */ }
     })).catch(() => {})));
 });
