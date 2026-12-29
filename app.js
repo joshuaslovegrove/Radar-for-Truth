@@ -1,3 +1,4 @@
+/* Learning playback v583 (Joshua Dec 29 2026 12:34 AM): plan progress fresh-reads before every mutation and on another tab's save, so two tabs can no longer overwrite each other's check marks from a stale in-memory copy; an impossible calendar date (Feb 31 in an imported backup) is refused instead of silently rolling into March; Foundations checking expands common contractions (don't = do not) while wrong order and omitted required words still fail; a Listen voice that dies silently while the page stands visible (call, Bluetooth drop) pauses named interrupted instead of claiming Listening; download and library-check progress update the screen every file but announce only at milestones and the finish, never hundreds of queued announcements; plan toggle and picker keep keyboard focus across the re-render. Fact-checked standing: plan portions partition 1,189 chapters and next portion comes from check marks not the calendar, compare tiers keep BSB anchor and own identity with missing-shard named, offline counts read the actual cache with partially-cleared named and retry skipping verified files, Listen token/interruption sync stands. Cache v583. */
 /* Audio sync v582 (Joshua Dec 29 2026 12:26 AM): the cache-migration finding is stale — activation has retained the old Radar cache whole on any copy failure since v571, and smoke now pins that exact guard. Real gaps fixed: Listen returning from the background checks the voice is actually speaking — a silently dead utterance pauses named interrupted at its verse instead of claiming Listening over silence; changing the voice applies like changing speed (current verse re-speaks, paused resumes in the new voice); Listen state changes announce through a screen-reader status (the visible status sat in the hidden bar while the mini-player stood); download progress names failures so far instead of counting them as plain progress. Fact-checked standing: provenance labels at point of use (STEPBible TAHOT/TAGNT credit, BDB 1906, Abbott-Smith 1922, Thayer 1889, Easton/Smith dated), download completion digest-verified before kept, dictation explicit with browser-maker warning, external links labeled. Cache v582. */
 /* Recovery v581 (Joshua Dec 29 2026 12:20 AM): a plain backup now carries a damage check over its data, so a one-byte corruption inside journal words — still valid JSON, previously imported silently — is refused plainly before anything is touched; a backup naming a different app is refused, and a backup with no damage check (older than the check) is named so in Test and the restore confirm instead of silently trusted. Saved-trail union keeps the larger count of identical trails from either side, so a trail saved twice on purpose is not collapsed to one by merging, while repeated and reversed merges still settle. The dual backup uses the same envelope as Export (app, build, damage check) instead of a bare one. Import confirm counts and the encrypted-backup note are announced (role=status). Fact-checked standing: merge/import atomicity (snapshot, rollback, crash-recovery window), storage-loss wording (clearing site data named, exported .json only guaranteed copy), export privacy (share/request/diagnostic carry no journal), backup status role=status. Cache v581. */
 /* Merge semantics v580 (Joshua Dec 29 2026 12:14 AM): trail union is by content, not id alone — identical trails dedupe, a same-id trail with different steps is kept beside the first under a deterministic copy id instead of silently overwriting it, id-less trails from older backups no longer collapse into one, and merged trails sort deterministically so repeated and reversed merges settle on the same set (union still keeps both: a deletion on one device does not delete on merge, named in the merge confirm). Seed merge ties (same or missing planted day, different frozen numbers) break deterministically and meetings sort before the cap, so merge direction cannot change the result. A backup with a missing or unreadable build stamp is named plainly in Test and the restore confirm instead of silently treated as current. Fact-checked standing: compare tiers keep BSB anchor and own identity, saved-trail build/caution snapshot beside today's evidence, PWA update fence and retained-cache fallback, seed identity is its word key (two words may share a Strong's number). Cache v580. */
@@ -4981,7 +4982,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 582;
+const RADAR_BUILD = 583;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -8127,6 +8128,22 @@ function safeLocalRemoveNow(key) {
    warning rests if nothing else is pending. */
 window.addEventListener("storage", e => {
   if (!e.key) return;
+  /* Learning playback v583: another tab saved
+     plan progress — take it in and repaint, so
+     this tab never shows or saves stale marks. */
+  if (e.key === "radar.plans") {
+    if (typeof refreshPlanState === "function") {
+      try { refreshPlanState(); } catch (err) { return; }
+      if (typeof renderPlans === "function" &&
+          document.getElementById("planList")) {
+        try { renderPlans(); } catch (err) {}
+      }
+      if (typeof renderPortionBar === "function") {
+        try { renderPortionBar(); } catch (err) {}
+      }
+    }
+    return;
+  }
   /* Security durability v567: Lock now in one
      tab, or a PIN set/change there, relocks
      every other tab — decrypted cache dropped
@@ -13973,6 +13990,7 @@ function buildWorksheetPreview(ws, doneCount) {
   return body;
 }
 function choosePlanLength(def, viewSchedule) {
+  refreshPlanState();
   planState.active = def.days;
   planRecord(def.days);
   savePlans();
@@ -20439,6 +20457,40 @@ document.addEventListener("visibilitychange", () => {
     }
   }, 900);
 });
+/* Learning playback v583: the same silent death
+   can happen with the page standing visible —
+   a call or Bluetooth drop kills the utterance
+   with no end and no error. A quiet watchdog
+   checks while playing: system-paused, or two
+   straight checks with nothing speaking or
+   pending well into a verse, pauses named
+   interrupted; Resume re-speaks the verse. */
+let listenDeadChecks = 0;
+setInterval(() => {
+  if (listen.mode !== "playing" ||
+      document.visibilityState !== "visible") {
+    listenDeadChecks = 0;
+    return;
+  }
+  const synth = window.speechSynthesis;
+  if (!synth) return;
+  if (synth.paused) {
+    listenDeadChecks = 0;
+    listen.restartOnResume = true;
+    pauseListen("interrupted");
+    return;
+  }
+  if (synth.speaking || synth.pending ||
+      Date.now() - (listen.verseStartedAt || 0) < 6000) {
+    listenDeadChecks = 0;
+    return;
+  }
+  if (++listenDeadChecks >= 2) {
+    listenDeadChecks = 0;
+    listen.restartOnResume = true;
+    pauseListen("interrupted");
+  }
+}, 4000);
 /* Spoken-only pronunciation v329: the visible BSB text
    is never altered; only the string handed to the voice
    swaps hard names for a sound-alike spelling. */
@@ -42377,7 +42429,16 @@ function todayStr() {
 }
 function dateStrToUTC(s) {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || "");
-  return m ? Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])) : null;
+  if (!m) return null;
+  const utc = Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+  /* Learning playback v583: Date.UTC rolls an
+     impossible date (Feb 31) into March — an
+     imported start date must be a real day or
+     be refused, never silently moved. */
+  const d = new Date(utc);
+  return d.getUTCFullYear() === Number(m[1]) &&
+    d.getUTCMonth() === Number(m[2]) - 1 &&
+    d.getUTCDate() === Number(m[3]) ? utc : null;
 }
 function prettyDate(s) {
   const utc = dateStrToUTC(s);
@@ -42407,6 +42468,21 @@ function planRecord(days) {
   return rec;
 }
 function savePlans() { store.set("plans", planState); }
+/* Learning playback v583: planState loaded once
+   at boot, so a second tab's check marks were
+   overwritten whole by this tab's next save.
+   Fresh-read the stored state before every
+   mutation (and when another tab saves), the
+   same road Foundations persist already walks. */
+function refreshPlanState() {
+  const stored = store.get("plans", null);
+  if (!stored || typeof stored !== "object" ||
+      !stored.plans || typeof stored.plans !== "object" ||
+      Array.isArray(stored.plans)) return;
+  planState = stored;
+  if (!PLAN_DEFS.some(d => d.days === planState.active))
+    planState.active = 365;
+}
 function calendarDay(rec) {
   /* which plan day the calendar calls today; may be <1 or >days */
   const start = dateStrToUTC(rec.start), today = dateStrToUTC(todayStr());
@@ -42501,6 +42577,7 @@ function renderPortionBar() {
 }
 function portionBarTap() {
   if (!planContext) return;
+  refreshPlanState();
   const rec = planRecord(planContext.days);
   if (!rec.done.includes(planContext.day)) {
     rec.done.push(planContext.day);
@@ -42521,6 +42598,7 @@ function portionBarTap() {
    it in the schedule — grace, no streak. */
 let planJustMarked = null;
 function togglePortionDone(days, day) {
+  refreshPlanState();
   const rec = planRecord(days);
   const i = rec.done.indexOf(day);
   if (i >= 0) rec.done.splice(i, 1); else rec.done.push(day);
@@ -42528,12 +42606,24 @@ function togglePortionDone(days, day) {
     ? { days, day } : null;
   savePlans();
   const y = window.scrollY || 0;
+  const hadFocus = document.activeElement &&
+    document.activeElement.dataset &&
+    document.activeElement.dataset.action === "toggle";
   renderPlans();
   window.scrollTo({ top: y, behavior: "auto" });
+  /* Learning playback v583: the re-render rebuilt
+     the toggle that held focus — put focus back
+     on the same day's toggle, never drop it. */
+  if (hadFocus) {
+    const again = els.planList.querySelector(
+      '[data-action="toggle"][data-day="' + day + '"]');
+    if (again) again.focus({ preventScroll: true });
+  }
   if (i < 0) { hapticTap();
     maybeShowFirstBackupPrompt("portion"); }
 }
 function renderPlans() {
+  refreshPlanState();
   if (typeof paintStudyCardProgress === "function") {
     paintStudyCardProgress();
   }
@@ -42583,12 +42673,16 @@ function renderPlans() {
     b.setAttribute("aria-label", "Use the " + def.name +
       (inUse ? " (in use)" : ""));
     b.addEventListener("click", () => {
+      refreshPlanState();
       planState.active = def.days;
       planRecord(def.days);
       savePlans();
       els.planRestartConfirm.classList.add("hidden");
       els.planStartStatus.textContent = "";
       renderPlans();
+      const again = els.planPicker.querySelector(
+        ".plan-btn.selected");
+      if (again) again.focus({ preventScroll: true });
     });
     els.planPicker.appendChild(b);
   });
@@ -42794,6 +42888,7 @@ els.planStartBtn.addEventListener("click", () => {
     els.planStartStatus.textContent = "Pick a date first, then tap Set start date.";
     return;
   }
+  refreshPlanState();
   const rec = planRecord(planState.active);
   rec.start = value;
   savePlans();
@@ -42810,6 +42905,7 @@ els.planRestartNo.addEventListener("click", () => {
   els.planStatus.textContent = "Progress kept. Nothing was cleared.";
 });
 els.planRestartYes.addEventListener("click", () => {
+  refreshPlanState();
   const rec = planRecord(planState.active);
   rec.done = [];
   rec.start = todayStr();
@@ -43527,6 +43623,24 @@ function normalizeAnswer(s) {
   return String(s || "").normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase().replace(/[’‘]/g, "'")
+    /* Learning playback v583: a contraction is
+       the same answer spelled short (don't for
+       do not, I'm for I am) — expand the common
+       ones on both sides; word order and every
+       required word still must stand. */
+    .replace(/\b(don't|doesn't|didn't|isn't|aren't|wasn't|weren't|won't|can't|cannot|i'm|it's|that's|there's|you're|we're|they're|let's|he's|she's)\b/g,
+      w => ({
+        "don't": "do not", "doesn't": "does not",
+        "didn't": "did not", "isn't": "is not",
+        "aren't": "are not", "wasn't": "was not",
+        "weren't": "were not", "won't": "will not",
+        "can't": "cannot", "cannot": "cannot",
+        "i'm": "i am", "it's": "it is",
+        "that's": "that is", "there's": "there is",
+        "you're": "you are", "we're": "we are",
+        "they're": "they are", "let's": "let us",
+        "he's": "he is", "she's": "she is"
+      })[w])
     .replace(/[^a-z0-9' ]+/g, " ").split(/\s+/)
     .filter(w => w && w !== "the" && w !== "a" && w !== "an").join(" ");
 }
@@ -46649,7 +46763,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v582";
+const OFFLINE_CACHE = "radar-reference-completion-v583";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
@@ -47183,7 +47297,25 @@ function setupDownloadAll() {
     });
   }
   paintOfflineStatus();
-  function say(text) { status.textContent = text; }
+  function say(text) { status.setAttribute("aria-live", "polite"); status.textContent = text; }
+  /* Learning playback v583: progress updates the
+     screen every file but announces only at
+     milestones — role=status read all 418 counts
+     aloud, burying the finish and any failure. */
+  let progressAnnounced = -1;
+  function sayProgress(text, done, totalFiles, failedCount) {
+    const pct = totalFiles
+      ? Math.floor(done * 10 / totalFiles) : 10;
+    if (pct !== progressAnnounced || done >= totalFiles) {
+      progressAnnounced = pct;
+      status.setAttribute("aria-live", "polite");
+      status.textContent = text;
+    } else {
+      status.setAttribute("aria-live", "off");
+      status.textContent = text;
+    }
+    if (done >= totalFiles) progressAnnounced = -1;
+  }
   function doneDate() {
     const iso = store.get("offlineDownloadedAt", "");
     if (!iso) return "";
@@ -47439,9 +47571,10 @@ function setupDownloadAll() {
           try { await fetchAndKeep(f, cache); }
           catch (e) { failed.push(f); }
           done++;
-          say("Downloading… " + done + " of " + total + " files" +
+          sayProgress("Downloading… " + done + " of " + total + " files" +
             (failed.length ? " (" + failed.length +
-              " did not download yet)" : ""));
+              " did not download yet)" : ""),
+            done, total, failed.length);
         }
       }
       await Promise.all([worker(), worker(), worker(), worker()]);
@@ -47494,9 +47627,15 @@ function setupDownloadAll() {
         let checked = 0;
         for (const f of files) {
           checked++;
-          if (checked % 40 === 0)
+          if (checked % 40 === 0) {
+            /* v583: screen updates, announcement
+               only each quarter of the check. */
+            checkStatus.setAttribute("aria-live",
+              checked % Math.max(40, Math.floor(total / 4)) < 40
+                ? "polite" : "off");
             checkStatus.textContent = "Checking kept files\u2026 " +
               checked + " of " + total;
+          }
           const found = await keptMatch(f);
           const hit = found && found.hit;
           if (!hit) { missing.push(f); continue; }
@@ -47528,6 +47667,7 @@ function setupDownloadAll() {
           damaged.map(d => d.f));
         const coreMissing = offlineCoreFileList()
           .filter(f => gone.includes(f));
+        checkStatus.setAttribute("aria-live", "polite");
         checkStatus.textContent = !gone.length
           ? "Check passed \u2713 \u2014 all " + total +
             " files kept and matching."
@@ -47591,10 +47731,11 @@ function setupDownloadAll() {
             try { await fetchAndKeep(f, cache); }
             catch (e) { failed.push(f); }
             done++;
-            say("Downloading core\u2026 " + done + " of " +
+            sayProgress("Downloading core\u2026 " + done + " of " +
               coreFiles.length + " files" +
               (failed.length ? " (" + failed.length +
-                " did not download yet)" : ""));
+                " did not download yet)" : ""),
+              done, coreFiles.length, failed.length);
           }
         }
         await Promise.all([coreWorker(), coreWorker(),
@@ -47660,10 +47801,11 @@ function setupDownloadAll() {
             try { await fetchAndKeep(f, cache); }
             catch (e) { failed.push(f); }
             done++;
-            say("Downloading pack\u2026 " + done +
+            sayProgress("Downloading pack\u2026 " + done +
               " of " + packFiles.length + " files" +
               (failed.length ? " (" + failed.length +
-                " did not download yet)" : ""));
+                " did not download yet)" : ""),
+              done, packFiles.length, failed.length);
           }
         }
         await Promise.all([packWorker(), packWorker(),
