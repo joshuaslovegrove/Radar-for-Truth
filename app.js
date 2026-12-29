@@ -1,3 +1,4 @@
+/* Panel v671 (Joshua Dec 29 2026, Meta six lowest, Job 4 of 6): More evidence count names its unit, sections, in the label, the order line, and the announcement. APK 1.0.18/v643. Cache v671. */
 /* Ease v670 (Joshua Dec 29 2026, Meta six lowest, Job 3 of 6): narrow phones keep Choose reading text whole instead of truncating, and the banned-synonym scan reads concatenated string literals. APK 1.0.18/v643. Cache v670. */
 /* Evidence v669 (Joshua Dec 29 2026, Meta six lowest, Job 2 of 6): Plain sense heading carries the certainty word only where the mapping is uncertain, no label inflation elsewhere. APK 1.0.18/v643. Cache v669. */
 /* Reliability v668 (Joshua Dec 29 2026, Meta six lowest, Job 1 of 6): Guide names the Android copy build mid-task, so a v643 reader following newer Web Guide roads knows why a surface may be missing. APK 1.0.18/v643. Cache v668. */
@@ -5068,7 +5069,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 670;
+const RADAR_BUILD = 671;
 /* Reliability v668: Guide names this copy build mid-task. */
 const guideBuildNoteEl = document.getElementById("guideBuildNote");
 if (guideBuildNoteEl && window.RadarAndroid) guideBuildNoteEl.textContent = "You are in the Android app (1.0.18, carrying Web v643). Newer Web Guide roads may not stand here yet; they arrive with the next APK. Scripture and your place are unaffected.";
@@ -30275,12 +30276,12 @@ function renderPanel() {
       more.className = "more-evidence-fold honesty-fold";
       const sum = document.createElement("summary");
       sum.textContent = "More evidence (" +
-        extra.length + ") \u2014 show the rest of " +
+        extra.length + " sections) \u2014 show the rest of " +
         "this panel";
       more.appendChild(sum);
       const order = document.createElement("p");
       order.className = "more-evidence-order note";
-      order.textContent = "Inside, in panel order: " +
+      order.textContent = "The count is sections. Inside, in panel order: " +
         "senses, commentary, branches, and echoes. " +
         "Plain sense, root, and any caution stand " +
         "above, never folded.";
@@ -30288,7 +30289,7 @@ function renderPanel() {
       extra.forEach(el => more.appendChild(el));
       more.addEventListener("toggle", () => {
         announceSr(more.open
-          ? "More evidence open (" + extra.length + ")."
+          ? "More evidence open (" + extra.length + " sections)."
           : "More evidence closed.");
       });
       foot.before(more);
@@ -48977,7 +48978,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v670";
+const OFFLINE_CACHE = "radar-reference-completion-v671";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library

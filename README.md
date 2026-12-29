@@ -12044,3 +12044,4 @@ included; older build order stands above.
 - v668 Reliability (Joshua Dec 29 2026, Meta six lowest, Job 1 of 6): Guide build note names Android 1.0.18/v643 mid-task. APK stays 1.0.18 carrying Web v643. Cache v668.
 - v669 Evidence (Joshua Dec 29 2026, Meta six lowest, Job 2 of 6): Plain sense heading uncertain mapping only where alignNone. APK stays 1.0.18 carrying Web v643. Cache v669.
 - v670 Ease (Joshua Dec 29 2026, Meta six lowest, Job 3 of 6): narrow label whole, concat scan. APK stays 1.0.18 carrying Web v643. Cache v670.
+- v671 Panel (Joshua Dec 29 2026, Meta six lowest, Job 4 of 6): More evidence count unit sections. APK stays 1.0.18 carrying Web v643. Cache v671.
