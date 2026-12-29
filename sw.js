@@ -1,3 +1,4 @@
+/* Panel v684 (Joshua Dec 29 2026, Meta six lowest, Job 5 of 6): two expansion roads carry different verbs Show the rest of this panel for folded sections and Unlock all word tools for classroom tools so they are not learned as one concept. APK 1.0.18/v643. Cache v684. */
 /* Ease v683 (Joshua Dec 29 2026, Meta six lowest, Job 4 of 6): narrow phones keep Choose reading text object whole between Prev and Next with Prev and Next giving room first and no truncation. APK 1.0.18/v643. Cache v683. */
 /* Reliability v682 (Joshua Dec 29 2026, Meta six lowest, Job 3 of 6): Settings top names this copy build beside Guide so an Android reader checking for a missing road sees the skew where they look, grace wording no update nag. APK 1.0.18/v643. Cache v682. */
 /* Accessibility v681 (Joshua Dec 29 2026, Meta six lowest, Job 2 of 6): dotted and dashed word marks meet a 62 percent contrast floor at 2px, screen-reader status is latest-wins by sequence so stale messages never overwrite newer ones, and the reading-text control spoken name keeps the full Choose reading text object. APK 1.0.18/v643. Cache v681. */
@@ -1006,7 +1007,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v683";
+const CACHE = "radar-reference-completion-v684";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
@@ -1086,7 +1087,7 @@ self.addEventListener("activate", e => {
          claim() already fired. */
       try {
         client.postMessage({ type: "radar-build-active",
-          build: 683 });
+          build: 684 });
       } catch (e) { /* tab already gone */ }
     })).catch(() => {})));
 });

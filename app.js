@@ -1,3 +1,4 @@
+/* Panel v684 (Joshua Dec 29 2026, Meta six lowest, Job 5 of 6): two expansion roads carry different verbs Show the rest of this panel for folded sections and Unlock all word tools for classroom tools so they are not learned as one concept. APK 1.0.18/v643. Cache v684. */
 /* Ease v683 (Joshua Dec 29 2026, Meta six lowest, Job 4 of 6): narrow phones keep Choose reading text object whole between Prev and Next with Prev and Next giving room first and no truncation. APK 1.0.18/v643. Cache v683. */
 /* Reliability v682 (Joshua Dec 29 2026, Meta six lowest, Job 3 of 6): Settings top names this copy build beside Guide so an Android reader checking for a missing road sees the skew where they look, grace wording no update nag. APK 1.0.18/v643. Cache v682. */
 /* Accessibility v681 (Joshua Dec 29 2026, Meta six lowest, Job 2 of 6): dotted and dashed word marks meet a 62 percent contrast floor at 2px, screen-reader status is latest-wins by sequence so stale messages never overwrite newer ones, and the reading-text control spoken name keeps the full Choose reading text object. APK 1.0.18/v643. Cache v681. */
@@ -5081,7 +5082,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 683;
+const RADAR_BUILD = 684;
 /* Reliability v668: Guide names this copy build mid-task. */
 const guideBuildNoteEl = document.getElementById("guideBuildNote");
 /* Reliability v682: Settings top names this copy build too. */
@@ -11250,9 +11251,9 @@ function buildLockedSeed(kind) {
   const openBtn = document.createElement("button");
   openBtn.type = "button";
   openBtn.className = "btn secondary-action locked-seed-open";
-  openBtn.textContent = "Show all word tools";
+  openBtn.textContent = "Unlock all word tools"; /* Panel v684: Unlock, not Show */
   openBtn.setAttribute("aria-label",
-    "Show all word tools in the Word Panel now");
+    "Unlock all word tools in the Word Panel now");
   openBtn.addEventListener("click", () =>
     classroomOpenEverything());
   wrap.append(row, line, openBtn);
@@ -30331,9 +30332,8 @@ function renderPanel() {
       const more = document.createElement("details");
       more.className = "more-evidence-fold honesty-fold";
       const sum = document.createElement("summary");
-      sum.textContent = "More evidence (" +
-        extra.length + " sections) \u2014 show the rest of " +
-        "this panel";
+      sum.textContent = "Show the rest of this panel (" +
+        extra.length + " sections)"; /* Panel v684 */
       more.appendChild(sum);
       const order = document.createElement("p");
       order.className = "more-evidence-order note";
@@ -30345,8 +30345,8 @@ function renderPanel() {
       extra.forEach(el => more.appendChild(el));
       more.addEventListener("toggle", () => {
         announceSr(more.open
-          ? "More evidence open (" + extra.length + " sections)."
-          : "More evidence closed.");
+          ? "Rest of panel open (" + extra.length + " sections)."
+          : "Rest of panel closed.");
       });
       foot.before(more);
     }
@@ -49034,7 +49034,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v683";
+const OFFLINE_CACHE = "radar-reference-completion-v684";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
