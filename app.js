@@ -1,3 +1,4 @@
+/* Security v614 (Joshua Dec 29 2026, Gemini buildable security 8.9, lowest first, Job 1 of 3): encrypted auto-save paused is named in Journal with an Open Backup road - encrypted intent remembered as a plain yes/no (never the password), so reload or journal lock no longer leaves the disk backup silently behind; password stays session-only, auto-save still skips rather than write plain. Fact-checked standing: single aligned card already stands inline as a pill with root chip, not an empty shell; privacy seal of study state assessed high-risk migration, not built. APK 1.0.17/v598 - sync stays Joshua order. Cache v614. */
 /* Security + ease v613 (Joshua Dec 29 2026, lowest first, Job 3 of 3): locking the journal also forgets the encrypted auto-save password held for this tab (box unticks, status names it, auto-save skips rather than write plain), and Guide gains searchable Auto-save file and word-stands-more-than-once entries so both roads are findable without hunting. Fact-checked standing: session-only password v612, occurrence chips v611. APK 1.0.17/v598 - sync stays Joshua's order. Cache v613. */
 /* Security v612 (Joshua Dec 29 2026, Gemini strict security 8.0, lowest first, Job 2 of 3): encrypted auto-save - tick Encrypt auto-save with a backup password typed above and the auto-save file seals with that password (same PBKDF2/AES-GCM envelope as Export encrypted) after every journal save. Password stands only in this tab's memory, never stored; closing the tab forgets it and auto-save then skips named rather than write plain. Plain auto-save two-tap warning stands when encryption is off. APK 1.0.17/v598. Cache v612. */
 /* Word panel v611 (Joshua Dec 29 2026, Gemini strict word panel 7.8 lowest first, Job 1 of 3): the ambiguous-alignment card is no longer a dead end - when a word stands more than once in the verse matched to different original words and no tapped occurrence stands, each occurrence now lists in order with its own aligned root chip to dig (supplied occurrences labeled supplied), beside the tap-the-exact-word road. No single root claimed, nothing guessed. Fact-checked standing: aligned inline card already stood, form-traced 79.8% OT / 81.1% NT separate from occurrence alignment, 372 alignNone caution stands. APK 1.0.17/v598. Cache v611. */
@@ -5011,7 +5012,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 613;
+const RADAR_BUILD = 614;
 try {
   document.querySelectorAll(".aa-version")
     .forEach(el => {
@@ -41683,6 +41684,23 @@ function autoSaveIdb(mode, value) {
     } catch (e) { resolve(null); }
   });
 }
+/* Security v614: encrypted intent is remembered
+   (a plain yes/no, never the password) so a reload
+   or journal lock can name auto-save paused in
+   Journal instead of silently leaving the disk
+   backup behind. Password stays session-only. */
+function autoSaveEncryptWanted() {
+  try { return !!store.get("autoSaveEncryptWanted", false); }
+  catch (e) { return false; }
+}
+function paintAutoSavePaused() {
+  const box = document.getElementById(
+    "journalAutoSavePaused");
+  if (!box) return;
+  const paused = !!autoSaveHandle &&
+    autoSaveEncryptWanted() && !autoSavePassword;
+  box.classList.toggle("hidden", !paused);
+}
 function paintAutoSave(msg) {
   const status = document.getElementById(
     "autoSaveStatus");
@@ -41697,6 +41715,7 @@ function paintAutoSave(msg) {
     status.textContent = "This browser does not " +
       "offer file auto-save \u2014 Share/Export " +
       "above is the road.";
+    paintAutoSavePaused();
     return;
   }
   pick.disabled = false;
@@ -41716,6 +41735,7 @@ function paintAutoSave(msg) {
         "and overwrites the file you pick, every " +
         "journal save. Pick a private place, or " +
         "use Export encrypted instead.");
+  paintAutoSavePaused();
 }
 async function writeAutoSaveFile() {
   if (!autoSaveHandle || autoSaveBusy) {
@@ -41813,11 +41833,25 @@ function queueAutoSave() {
   const off = document.getElementById(
     "autoSaveOffBtn");
   if (!pick) return;
+  const pausedOpen = document.getElementById(
+    "journalAutoSavePausedOpen");
+  if (pausedOpen) pausedOpen.addEventListener(
+    "click", () => openSettingsAt("backup"));
   autoSaveIdb("get").then(handle => {
     if (handle && handle.createWritable) {
       autoSaveHandle = handle;
     }
-    paintAutoSave();
+    const eb0 = document.getElementById(
+      "autoSaveEncrypt");
+    if (eb0 && autoSaveEncryptWanted())
+      eb0.checked = true;
+    paintAutoSave(autoSaveHandle &&
+      autoSaveEncryptWanted() && !autoSavePassword
+      ? "Auto-save paused \u2014 encrypted auto-save " +
+        "is on but no backup password stands in " +
+        "this tab. Type it above and tick Encrypt " +
+        "auto-save to resume; nothing plain was written."
+      : undefined);
   });
   let autoSaveArmed = false;
   pick.addEventListener("click", async () => {
@@ -41881,6 +41915,7 @@ function queueAutoSave() {
   if (encBox) encBox.addEventListener("change", () => {
     if (!encBox.checked) {
       autoSavePassword = null;
+      store.set("autoSaveEncryptWanted", false);
       paintAutoSave("Encrypted auto-save off \u2014 " +
         "the password is forgotten in this tab. " +
         "Auto-save writes plain again, warned above.");
@@ -41899,6 +41934,7 @@ function queueAutoSave() {
       return;
     }
     autoSavePassword = pw;
+    store.set("autoSaveEncryptWanted", true);
     paintAutoSave("Encrypted auto-save on \u2014 " +
       "the file seals with your backup password " +
       "after every journal save. The password " +
@@ -41909,6 +41945,7 @@ function queueAutoSave() {
   });
   if (off) off.addEventListener("click", async () => {
     autoSavePassword = null;
+    store.set("autoSaveEncryptWanted", false);
     const eb = document.getElementById(
       "autoSaveEncrypt");
     if (eb) eb.checked = false;
@@ -42440,13 +42477,14 @@ function relockJournal(broadcast) {
       autoSavePassword = null;
       const eb = document.getElementById(
         "autoSaveEncrypt");
-      if (eb) eb.checked = false;
+      if (eb) eb.checked = true; /* v614 intent stands */
       if (typeof paintAutoSave === "function")
         paintAutoSave("Journal locked \u2014 the " +
           "encrypted auto-save password is " +
           "forgotten in this tab. Tick Encrypt " +
           "auto-save again after unlocking; " +
-          "nothing plain was written.");
+          "nothing plain was written. Journal " +
+          "names auto-save paused until then.");
     }
   } catch (err) {}
   if (wasEncrypted) clearDraftMemory();
@@ -48216,7 +48254,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v613";
+const OFFLINE_CACHE = "radar-reference-completion-v614";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
