@@ -1,3 +1,4 @@
+/* Ease v656 (Joshua Dec 29 2026, Meta residual lowest buildable, Job 1 of 6): Choose reading text names its object on the button between Prev and Next, so it no longer collides with text size in the reader mind; title names it too. Banned-synonym scan in verify.mjs now also reads JSON label strings (manifest and version files) with a fixture, so a banned name cannot hide in JSON copy. APK 1.0.18/v643. Cache v656. */
 /* Reliability v655 (Joshua Dec 29 2026, ChatGPT pinned-head lowest buildable, Job 3 of 3): request starter names the human Level and reading text (Guided, BSB) instead of internal stored values, and the diagnostic bundle fields are explained beside the button before copying - build, verse, Level, device line, nothing sent. APK 1.0.18/v643. Cache v655. */
 /* First-time v654 (Joshua Dec 29 2026, ChatGPT pinned-head lowest buildable, Job 2 of 3): Kid coach brought into line - step 2 note says some words are not traced yet, that is okay, we will not guess what they mean; Done names the Level for every Level, Kid included, Saved words lesson stands in tutorial and Study. APK 1.0.18/v643. Cache v654. */
 /* Accessibility v653 (Joshua Dec 29 2026, ChatGPT pinned-head lowest buildable, Job 1 of 3): the one shared screen-reader announcement road stands at app level outside the hidden Listen mini-player, and the banned-synonym scan now reads dynamic setAttribute and title/placeholder assignments with regression fixtures proving each pattern. APK 1.0.18/v643. Cache v653. */
@@ -5053,7 +5054,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 655;
+const RADAR_BUILD = 656;
 try {
   document.querySelectorAll(".aa-version")
     .forEach(el => {
@@ -12252,8 +12253,9 @@ function paintReadingTierBtn() {
      (Joshua 1:14 + 1:38 PM); "Text:" prefix
      makes its job plain at a glance. */
   const standing = effectiveReadingTier();
-  btn.textContent = "Choose text: " +
+  btn.textContent = "Choose reading text: " +
     READING_TIERS[standing][0] + " \u25be";
+  btn.title = "Choose the reading text \u2014 not the text size";
   btn.setAttribute("aria-label", "Reading text: " +
     READING_TIERS[standing][1] +
     ". Tap to choose the reading tier" +
@@ -48872,7 +48874,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v655";
+const OFFLINE_CACHE = "radar-reference-completion-v656";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library

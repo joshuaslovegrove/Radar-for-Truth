@@ -12017,3 +12017,5 @@ included; older build order stands above.
 - v654 First-time (Joshua Dec 29 2026, ChatGPT pinned-head lowest buildable, Job 2 of 3): Kid step 2 note now equally honest in child words (not traced yet, that is okay, we will not guess what they mean) and Done names Kid Level like every other Level; Saved words teaching stands in the tutorial and on Study. APK stays 1.0.18 carrying Web v643. Cache v654.
 
 - v655 Reliability (Joshua Dec 29 2026, ChatGPT pinned-head lowest buildable, Job 3 of 3): request starter uses human Level and reading-text names (Guided, BSB) via levelName/tierName, never internal light/standard; diagnostic bundle fields explained beside the copy button before copying, nothing sent, reader chooses where to paste. APK stays 1.0.18 carrying Web v643. Cache v655.
+
+- v656 Ease (Joshua Dec 29 2026, Meta residual lowest buildable, Job 1 of 6): the tier button between Prev and Next now reads Choose reading text, naming its object so it stops colliding with text size; title says not the text size. The banned-synonym scan also reads JSON label strings from manifest and version files, fixture-proven. APK stays 1.0.18 carrying Web v643. Cache v656.

@@ -1,3 +1,4 @@
+/* Ease v656 (Joshua Dec 29 2026, Meta residual lowest buildable, Job 1 of 6): Choose reading text names its object on the button between Prev and Next, so it no longer collides with text size in the reader mind; title names it too. Banned-synonym scan in verify.mjs now also reads JSON label strings (manifest and version files) with a fixture, so a banned name cannot hide in JSON copy. APK 1.0.18/v643. Cache v656. */
 /* Reliability v655 (Joshua Dec 29 2026, ChatGPT pinned-head lowest buildable, Job 3 of 3): request starter names the human Level and reading text (Guided, BSB) instead of internal stored values, and the diagnostic bundle fields are explained beside the button before copying - build, verse, Level, device line, nothing sent. APK 1.0.18/v643. Cache v655. */
 /* First-time v654 (Joshua Dec 29 2026, ChatGPT pinned-head lowest buildable, Job 2 of 3): Kid coach brought into line - step 2 note says some words are not traced yet, that is okay, we will not guess what they mean; Done names the Level for every Level, Kid included, Saved words lesson stands in tutorial and Study. APK 1.0.18/v643. Cache v654. */
 /* Accessibility v653 (Joshua Dec 29 2026, ChatGPT pinned-head lowest buildable, Job 1 of 3): the one shared screen-reader announcement road stands at app level outside the hidden Listen mini-player, and the banned-synonym scan now reads dynamic setAttribute and title/placeholder assignments with regression fixtures proving each pattern. APK 1.0.18/v643. Cache v653. */
@@ -978,7 +979,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v655";
+const CACHE = "radar-reference-completion-v656";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
@@ -1058,7 +1059,7 @@ self.addEventListener("activate", e => {
          claim() already fired. */
       try {
         client.postMessage({ type: "radar-build-active",
-          build: 655 });
+          build: 656 });
       } catch (e) { /* tab already gone */ }
     })).catch(() => {})));
 });
