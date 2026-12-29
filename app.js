@@ -1,3 +1,4 @@
+/* Reliability v682 (Joshua Dec 29 2026, Meta six lowest, Job 3 of 6): Settings top names this copy build beside Guide so an Android reader checking for a missing road sees the skew where they look, grace wording no update nag. APK 1.0.18/v643. Cache v682. */
 /* Accessibility v681 (Joshua Dec 29 2026, Meta six lowest, Job 2 of 6): dotted and dashed word marks meet a 62 percent contrast floor at 2px, screen-reader status is latest-wins by sequence so stale messages never overwrite newer ones, and the reading-text control spoken name keeps the full Choose reading text object. APK 1.0.18/v643. Cache v681. */
 /* First-time v680 (Joshua Dec 29 2026, Meta six lowest, Job 1 of 6): Not yet traced note waits until Done after first success at full size and Done Level control previews Levels in Settings with nothing changing until a Level is tapped. APK 1.0.18/v643. Cache v680. */
 /* Evidence v679 (Joshua Dec 29 2026, ChatGPT six, Job 6 of 6): provenance snapshot honesty - Dec 23-26 comparisons match bundle to source on those dates, do not reconstruct the original pull; checksum identifies this copy, not an upstream release; scholarly review still outstanding. APK 1.0.18/v643. Cache v679. */
@@ -5079,9 +5080,12 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 681;
+const RADAR_BUILD = 682;
 /* Reliability v668: Guide names this copy build mid-task. */
 const guideBuildNoteEl = document.getElementById("guideBuildNote");
+/* Reliability v682: Settings top names this copy build too. */
+const settingsBuildNoteEl = document.getElementById("settingsBuildNote");
+if (settingsBuildNoteEl) settingsBuildNoteEl.textContent = window.RadarAndroid ? "You are in the Android app (1.0.18, carrying Web v643). A road named in newer Web help may not stand here yet; it arrives with the next APK. Scripture and your place are unaffected." : "This copy: Web v" + RADAR_BUILD + ". Android 1.0.18 carries Web v643 — a road named in newer Web help may arrive with the next APK there. Scripture and your place are unaffected.";
 if (guideBuildNoteEl && window.RadarAndroid) guideBuildNoteEl.textContent = "You are in the Android app (1.0.18, carrying Web v643). Newer Web Guide roads may not stand here yet; they arrive with the next APK. Scripture and your place are unaffected.";
 try {
   document.querySelectorAll(".aa-version")
@@ -49029,7 +49033,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v681";
+const OFFLINE_CACHE = "radar-reference-completion-v682";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
