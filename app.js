@@ -1,3 +1,9 @@
+/* Hierarchy v550 (Joshua Dec 28 2026 8:57 PM):
+   eye toggle named Clean page, not Study
+   (no clash with Study tab), quieter in nav;
+   coach step 1 verse-first one line. Verse
+   tap pulse + legend fact-checked standing.
+   Cache v550. */
 /* Subtraction v549 (Joshua Dec 28 2026 8:48 PM):
    Print study sheet rests from chapter nav into
    verse-tap More; Guide Mission Why fold cut
@@ -4829,7 +4835,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 549;
+const RADAR_BUILD = 550;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -11190,8 +11196,8 @@ function firstChapterText() {
   if (firstChapter.step === 1) {
     return kid
       ? "Step 1 of 3 \u2014 Tap \u201ckingdom\u201d in Matthew 6:33."
-      : "Start here \u2014 Step 1 of 3: Read " +
-        "Matthew 6:33, then tap \u201ckingdom.\u201d";
+      : "Step 1 of 3 \u2014 Matthew 6:33: tap " +
+        "\u201ckingdom.\u201d";
   }
   if (firstChapter.step === 2) {
     return kid
@@ -11607,17 +11613,17 @@ function applyReadersView() {
      and pressed — never color or icon alone. */
   if (els.readersViewEyeBtn) {
     els.readersViewEyeBtn.textContent = readersView
-      ? "\u{1F441} Reader \u2713" : "\u{1F441} Study";
+      ? "\u{1F441} Clean page \u2713" : "\u{1F441} Clean page";
     els.readersViewEyeBtn.setAttribute("aria-pressed",
       readersView ? "true" : "false");
     els.readersViewEyeBtn.setAttribute("aria-label",
       readersView
-        ? "Reader view on — distraction-free reading, " +
+        ? "Clean page on — distraction-free reading, " +
           "verse numbers, headings, and chrome rested. " +
-          "Tap to exit to Study view"
-        : "Study view — tap for Reader view, " +
-          "distraction-free clean reading with verse " +
-          "numbers, headings, and chrome rested");
+          "Tap to bring them back"
+        : "Clean page — tap for distraction-free " +
+          "reading with verse numbers, headings, " +
+          "and chrome rested");
   }
   store.set("readersView", readersView);
   /* Guardrails v516: clean reading rests the
@@ -45642,7 +45648,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v549";
+const OFFLINE_CACHE = "radar-reference-completion-v550";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
