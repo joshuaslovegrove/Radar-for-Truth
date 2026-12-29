@@ -1,3 +1,9 @@
+/* Gemini cons v546 (Joshua Dec 28 2026 8:16 PM):
+   plain no-JS banner, backup file wording, level
+   percents out of picker note, offline packs behind
+   More choices, dashed label matched to this verse.
+   Plain pills, fuzzy, badges, folds fact-checked.
+   Cache v546. */
 /* Five weaknesses v545 (Joshua Dec 28 2026
    8:05-8:08 PM): duplicate Forever row removed;
    Kid Trail badge map restored (463 chapters,
@@ -4800,7 +4806,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 545;
+const RADAR_BUILD = 546;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -37932,7 +37938,7 @@ function appendAlignment(parent, word) {
       return true;
     }
     const pill = seedPill(slot, "align",
-      "\u25d0", "In this verse \u2014 translator alignment \u2014 " +
+      "\u25d0", "In this verse \u2014 matched to this verse (translator alignment) \u2014 " +
         span.num,
       { freshClosed: true, popup: true });
     const body = document.createElement("p");
@@ -45611,7 +45617,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v545";
+const OFFLINE_CACHE = "radar-reference-completion-v546";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library

@@ -61,4 +61,5 @@ check("majority delta stands", app.includes("expandDelta") && app.includes("Stor
 check("modular packs stand", idx.includes("downloadLanguagesBtn") && idx.includes("downloadCommentariesBtn") && app.includes("offlinePackFileList") && app.includes("Modular packs v543"));
 check("lexicon gaps stand", app.includes("Lexicon gaps v544") && app.includes("lexiconGapNote") && app.includes("EXTENDED_SENSES"));
 check("five weaknesses v545", app.includes("Five weaknesses v545") && (idx.match(/id="dualBackupBtn"/g) || []).length === 1 && (idx.match(/id="archiveZipBtn"/g) || []).length === 1 && app.includes("Share to Files / iCloud") && idx.includes("same signing key every update") && idx.includes("early drafts") && idx.includes("not collated against"));
+check("gemini cons v546", app.includes("Gemini cons v546") && idx.includes("More choices") && idx.includes("Open this link in a browser"));
 process.exit(fails ? 1 : 0);

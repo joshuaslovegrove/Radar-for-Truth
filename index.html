@@ -48,7 +48,7 @@ var u=document.querySelector('meta[property="og:url"]');if(u)u.setAttribute('con
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to Scripture</a>
-<noscript><p style="padding:16px;font-size:18px">Radar for Truth needs JavaScript to open the linked verse and tap words. The verse below, Matthew 6:33, is the standing welcome. Enable JavaScript, or open this link in a browser, to read the passage that was shared.</p></noscript>
+<noscript><p style="padding:16px;font-size:18px">Open this link in a browser to jump directly to your shared verse. Matthew 6:33 stands below meanwhile.</p></noscript>
 <script>/* Smooth switch v247: Trail arrival paints guarded from
    the first frame — no flash of tabs/Settings before app.js. */
 try{var q=new URLSearchParams(location.search);
@@ -226,7 +226,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         <button id="settingsListenSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Listen</strong><span id="settingsListenStatus">Normal speed</span></button>
         <button id="settingsBackupSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Backup</strong><span id="settingsBackupStatus">Never backed up</span></button>
         <button id="settingsOfflineSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Offline</strong><span id="settingsOfflineStatus">Offline: checking…</span></button>
-        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v545 · licenses</span></button>
+        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v546 · licenses</span></button>
         <button id="howtoBtn" class="settings-seed-pill settings-guide-seed" type="button"
           data-guide-context="settings" aria-haspopup="dialog"
           aria-expanded="false" aria-controls="seedPopup"
@@ -264,7 +264,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
       <div id="settingsBackupBody" class="settings-popup-body hidden">
         <!-- Minimalist cleanup v325: one calm
              sentence; detail stands in Learn more. -->
-        <p class="note"><strong>★ Export (.json)</strong> — unencrypted; store private, outside browser.</p>
+        <p class="note"><strong>★ Export backup file</strong> — unencrypted; store private, outside browser.</p>
         <button id="quickExportBackupBtn" class="btn primary hidden" type="button">Quick Export Backup (.json)</button>
         <p class="note" id="settingsLastBackup" role="status">◐ Never backed up · restore untested</p>
         <button id="backupRemindersToggle" class="btn secondary-action" type="button" aria-pressed="true">Reminders on ✓</button>
@@ -349,8 +349,10 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         <p id="offlineStatusLine" class="note offline-status-line" role="status">Offline: checking…</p>
         <button id="downloadCoreBtn" class="btn primary" type="button">Core Bible &amp; Guided (about 11 MB)</button>
         <button id="downloadAllBtn" class="btn secondary-action" type="button">Full Reference Library — Download All (about 114 MB)</button>
+        <details class="honesty-fold"><summary>More choices — smaller packs</summary>
         <button id="downloadLanguagesBtn" class="btn secondary-action" type="button">Original languages &amp; lexicons pack (adds about 42 MB)</button>
         <button id="downloadCommentariesBtn" class="btn secondary-action" type="button">Classic commentaries &amp; encyclopedias pack (adds about 53 MB)</button>
+        </details>
         <!-- Offline honesty v147, layered v156 (Joshua,
              Dec 25 2026, 4:54 AM): one quiet line where
              the promise stands; the why folds one tap
@@ -458,7 +460,7 @@ What happened, or what I wish for:</textarea>
       </div>
       <div id="settingsSourcesBody" class="settings-popup-body hidden">
         <p class="study-popup-intro">Sources labeled · never guessed.</p>
-        <p class="aa-version">Radar for Truth — v545</p>
+        <p class="aa-version">Radar for Truth — v546</p>
         <p class="note"><button class="btn check-android-update" type="button">Check for a newer Android app</button> — tap only; nothing sent.</p>
         <p class="note check-android-status" role="status"></p>
       <div class="sources-short">
@@ -1945,7 +1947,7 @@ What happened, or what I wish for:</textarea>
         </ol>
         <details class="honesty-fold">
           <summary>Levels — one goal each</summary>
-          <p class="note">Kid — retell the story. Guided — learn the tools (teacher, about 10–15% of what Reference holds for a word). Expand — study one word whole (simple study, about 50% of that same whole). Reference — trace the evidence yourself (complete deep dive, the whole the percents measure against). No streaks, no guilt; level up when it feels done, your call. Level changes how much shows; BSB words never change. Level is depth of digging, never spiritual maturity or intelligence — move between Levels freely, any time.</p>
+          <p class="note">Kid — retell the story. Guided — learn the tools with a teacher. Expand — study one word whole in plain words. Reference — trace the evidence yourself, complete deep dive. No streaks, no guilt; level up when it feels done, your call. Level changes how much shows; BSB words never change. Level is depth of digging, never spiritual maturity or intelligence — move between Levels freely, any time.</p>
         </details>
       </section>
       <h3>Find an answer</h3>
