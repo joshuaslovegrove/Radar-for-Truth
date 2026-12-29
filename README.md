@@ -12009,3 +12009,5 @@ included; older build order stands above.
 - v650 First-time (Joshua Dec 29 2026, Meta residual lowest buildable, Job 1 of 3): coach step 2 Not yet traced warning stands as a smaller second line after the step; Done line names the Level only, change road on the Level tap. APK stays 1.0.18 carrying Web v643. Cache v650.
 
 - v651 Accessibility (Joshua Dec 29 2026, Meta residual lowest buildable, Job 2 of 3): banned-synonym scan explicitly reads aria-label/title/placeholder copy; Level changes and More evidence fold open/close announce through one screen-reader status road. APK stays 1.0.18 carrying Web v643. Cache v651.
+
+- v652 Reliability (Joshua Dec 29 2026, Meta residual lowest buildable, Job 3 of 3): version skew named at Sources beside this copy build, and request/diagnostic starters name the build in this copy and where it runs. APK stays 1.0.18 carrying Web v643. Cache v652.

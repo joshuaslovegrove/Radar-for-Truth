@@ -1,3 +1,4 @@
+/* Reliability v652 (Joshua Dec 29 2026, Meta residual lowest buildable, Job 3 of 3): version skew named at the surfaces a reader meets it - Sources names Android 1.0.18 carrying Web v643 beside this copy build, and request/diagnostic starters name the build in this copy and where it runs, so mismatched reports name themselves. APK 1.0.18/v643. Cache v652. */
 /* Accessibility v651 (Joshua Dec 29 2026, Meta residual lowest buildable, Job 2 of 3): banned-synonym scan explicitly reads aria-label, title, and placeholder copy so spoken names cannot drift from visible names; Level changes and More evidence fold open/close announce through one screen-reader status road. APK 1.0.18/v643. Cache v651. */
 /* First-time v650 (Joshua Dec 29 2026, Meta residual lowest buildable, Job 1 of 3): coach step 2 Not yet traced warning stands as a smaller second line after the step, not competing with it; Done line names the Level only, change road lives on the Level tap. APK 1.0.18/v643. Cache v650. */
 /* Panel v649 (Joshua Dec 29 2026, Meta residual lowest buildable, Job 3 of 3): Guided budget counts Plain sense, root, and alignment caution as non-foldable - caution stays in the glance through the simple panel instead of moving into the closed Root door, budget fold exempts glance and caution blocks, only senses commentary branches echoes fold; More evidence named show the rest of this panel, apart from Show all word tools unlocking classroom tools. APK 1.0.18/v643. Cache v649. */
@@ -974,7 +975,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v651";
+const CACHE = "radar-reference-completion-v652";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
@@ -1054,7 +1055,7 @@ self.addEventListener("activate", e => {
          claim() already fired. */
       try {
         client.postMessage({ type: "radar-build-active",
-          build: 651 });
+          build: 652 });
       } catch (e) { /* tab already gone */ }
     })).catch(() => {})));
 });

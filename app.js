@@ -1,3 +1,4 @@
+/* Reliability v652 (Joshua Dec 29 2026, Meta residual lowest buildable, Job 3 of 3): version skew named at the surfaces a reader meets it - Sources names Android 1.0.18 carrying Web v643 beside this copy build, and request/diagnostic starters name the build in this copy and where it runs, so mismatched reports name themselves. APK 1.0.18/v643. Cache v652. */
 /* Accessibility v651 (Joshua Dec 29 2026, Meta residual lowest buildable, Job 2 of 3): banned-synonym scan explicitly reads aria-label, title, and placeholder copy so spoken names cannot drift from visible names; Level changes and More evidence fold open/close announce through one screen-reader status road. APK 1.0.18/v643. Cache v651. */
 /* First-time v650 (Joshua Dec 29 2026, Meta residual lowest buildable, Job 1 of 3): coach step 2 Not yet traced warning stands as a smaller second line after the step, not competing with it; Done line names the Level only, change road lives on the Level tap. APK 1.0.18/v643. Cache v650. */
 /* Panel v649 (Joshua Dec 29 2026, Meta residual lowest buildable, Job 3 of 3): Guided budget counts Plain sense, root, and alignment caution as non-foldable - caution stays in the glance through the simple panel instead of moving into the closed Root door, budget fold exempts glance and caution blocks, only senses commentary branches echoes fold; More evidence named show the rest of this panel, apart from Show all word tools unlocking classroom tools. APK 1.0.18/v643. Cache v649. */
@@ -5049,7 +5050,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 651;
+const RADAR_BUILD = 652;
 try {
   document.querySelectorAll(".aa-version")
     .forEach(el => {
@@ -48866,7 +48867,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v651";
+const OFFLINE_CACHE = "radar-reference-completion-v652";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
@@ -52355,7 +52356,10 @@ paintGuideStartArrival();
             ? "Android app" : "browser"),
         "Phone or computer: " +
           (navigator.userAgent || "").replace(/[^\x20-\x7E]/g, "").slice(0, 90),
-        "App version: v" + RADAR_BUILD,
+        "Build in this copy: Web v" + RADAR_BUILD +
+          (window.RadarAndroid
+            ? " in the Android app (Android 1.0.18 carries Web v643)"
+            : " in the browser (Android 1.0.18 carries Web v643)"),
         "What happened, or what I wish for:",
         "",
         "(Please do not attach your journal or backup file.)"
@@ -52378,7 +52382,10 @@ paintGuideStartArrival();
      version/place/level/device — never journal,
      seeds, notes, or backup data. */
   const diagnosticBundle = () => [
-    "Radar for Truth v" + RADAR_BUILD,
+    "Radar for Truth — build in this copy: Web v" +
+      RADAR_BUILD + (window.RadarAndroid
+        ? " in the Android app" : " in the browser") +
+      " (Android 1.0.18 carries Web v643)",
     (placeName() || "place not named") + " | " +
       levelName() + " | " +
       (window.RadarAndroid ? "Android app" : "browser"),
