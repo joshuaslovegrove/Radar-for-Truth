@@ -1,3 +1,4 @@
+/* First-time v618 (Joshua Dec 29 2026, Gemini buildable first-time 9.4, lowest first, Job 2 of 3): shared-verse arrival teaches the verse-number tap in the one calm shared-passage note - Compare tiers and Listen from here (Kid: Listen only, Compare rests) - dismiss retires shared notes on this device as before. Fact-checked standing: plain shared link stood highlighted with no chip, coach rests on link arrival, Guide Start here stands. APK 1.0.17/v598. Cache v618. */
 /* Ease v617 (Joshua Dec 29 2026, Gemini buildable ease 9.3, lowest first, Job 1 of 3): Flush auto-save now stands beside the auto-save controls - after a pause, re-entering the backup password and tapping Flush catches the disk file up at once, no dummy journal edit and no untick/retick dance; password stays session-only, nothing plain written without it. Fact-checked standing: drafts sealed v590 (Gemini plaintext-draft claim false), auto-save paused named v614, encrypted auto-save v612. APK 1.0.17/v598. Cache v617. */
 /* Ease v616 (Joshua Dec 29 2026, Gemini buildable ease 9.1, lowest first, Job 3 of 3): ebook plain prose now carries cursor text and text selection while dotted key words and Scripture chips carry cursor pointer, so what taps is named before the tap and never by color alone. Fact-checked standing: tap rule at page top, plain tap answers, selection rests. APK 1.0.17/v598 - sync stays Joshua order. Cache v616. */
 /* Study v615 (Joshua Dec 29 2026, Gemini buildable study 9.0, lowest first, Job 2 of 3): Search gains one-tap Index ebooks for Search - cold ebook shards load only on the reader tap with total size named first (about 495 KB both books), then the same search runs again with text standing loaded; failure names nothing claimed searched. Fact-checked standing: title/author and loaded-text search stood, Load and search per book stood. Public-domain-only. APK 1.0.17/v598. Cache v615. */
@@ -5015,7 +5016,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 617;
+const RADAR_BUILD = 618;
 try {
   document.querySelectorAll(".aa-version")
     .forEach(el => {
@@ -48338,7 +48339,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v617";
+const OFFLINE_CACHE = "radar-reference-completion-v618";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
@@ -50138,8 +50139,15 @@ function deepLinkHintText(link) {
        know: a level for this visit. The
        classroom standing open is a benefit,
        not a warning, and needs no chip. */
+    /* First-time v618: plain shared arrival now
+       teaches the verse-number tap once (dismiss
+       retires shared notes on this device). */
+    const verseTapHint = link.mode === "kid"
+      ? " Tap the verse number for Listen from here."
+      : " Tap the verse number for Compare tiers " +
+        "and Listen from here.";
     if (!link.mode && !link.tier)
-      return "";
+      return "Shared passage." + verseTapHint;
     const ref = BOOKMETA[link.bookIdx].name + " " +
       (link.chapter || 1) + ":" + (link.verse || 1) +
       (link.verseEnd ? "\u2013" + link.verseEnd : "");
@@ -50161,7 +50169,7 @@ function deepLinkHintText(link) {
         : "") +
       (deepLinkSessionOpen
         ? " Everything stands open for this visit."
-        : "");
+        : "") + verseTapHint;
   }
   const language = link.strongs
     ? (link.strongs.charAt(0) === "G" ? "Greek" : "Hebrew")
