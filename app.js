@@ -1,3 +1,4 @@
+/* Ease v616 (Joshua Dec 29 2026, Gemini buildable ease 9.1, lowest first, Job 3 of 3): ebook plain prose now carries cursor text and text selection while dotted key words and Scripture chips carry cursor pointer, so what taps is named before the tap and never by color alone. Fact-checked standing: tap rule at page top, plain tap answers, selection rests. APK 1.0.17/v598 - sync stays Joshua order. Cache v616. */
 /* Study v615 (Joshua Dec 29 2026, Gemini buildable study 9.0, lowest first, Job 2 of 3): Search gains one-tap Index ebooks for Search - cold ebook shards load only on the reader tap with total size named first (about 495 KB both books), then the same search runs again with text standing loaded; failure names nothing claimed searched. Fact-checked standing: title/author and loaded-text search stood, Load and search per book stood. Public-domain-only. APK 1.0.17/v598. Cache v615. */
 /* Security v614 (Joshua Dec 29 2026, Gemini buildable security 8.9, lowest first, Job 1 of 3): encrypted auto-save paused is named in Journal with an Open Backup road - encrypted intent remembered as a plain yes/no (never the password), so reload or journal lock no longer leaves the disk backup silently behind; password stays session-only, auto-save still skips rather than write plain. Fact-checked standing: single aligned card already stands inline as a pill with root chip, not an empty shell; privacy seal of study state assessed high-risk migration, not built. APK 1.0.17/v598 - sync stays Joshua order. Cache v614. */
 /* Security + ease v613 (Joshua Dec 29 2026, lowest first, Job 3 of 3): locking the journal also forgets the encrypted auto-save password held for this tab (box unticks, status names it, auto-save skips rather than write plain), and Guide gains searchable Auto-save file and word-stands-more-than-once entries so both roads are findable without hunting. Fact-checked standing: session-only password v612, occurrence chips v611. APK 1.0.17/v598 - sync stays Joshua's order. Cache v613. */
@@ -5013,7 +5014,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 615;
+const RADAR_BUILD = 616;
 try {
   document.querySelectorAll(".aa-version")
     .forEach(el => {
@@ -48299,7 +48300,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v615";
+const OFFLINE_CACHE = "radar-reference-completion-v616";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library

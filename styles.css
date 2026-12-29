@@ -8177,3 +8177,10 @@ html[data-easy="on"] .tier-mark-btn, html[data-easy="on"] .ebook-keyword{min-hei
 .study-jump{font-size:.9em;padding:6px 12px;min-height:40px}
 html[data-easy="on"] .study-jump{min-height:48px}
 @media (max-width:480px){.study-jumps{max-width:100%}}
+
+/* Ease v616: ebook prose reads as text, curated
+   key words and Scripture chips read as taps -
+   cursor and selection name it before the tap,
+   never color alone (dotted underline stands). */
+.ebook-para,.ebook-sidenote,.ebook-section-head{cursor:text;user-select:text}
+.ebook-keyword,.ebook-ref{cursor:pointer}
