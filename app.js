@@ -1,3 +1,12 @@
+/* Panel fix v552 (Joshua Dec 28 2026 9:10 PM):
+   Open everything quieter (secondary, still one
+   tap, locks by design); Reference labels plain-
+   first — Word form, Strong's index starting
+   point. Fact-checked standing: one Plain sense
+   per panel, Fruit saves to Journal, exact
+   return scroll, backup/offline status, search
+   labels, Compare BSB anchor, Kid BSB unchanged.
+   Cache v552. */
 /* Freeze check v551 (Joshua Dec 28 2026 9:03 PM):
    step-1 choice row cut — coach line, kingdom
    pulse, and Skip just read carry it; no extra
@@ -4840,7 +4849,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 551;
+const RADAR_BUILD = 552;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -10726,7 +10735,7 @@ function buildLockedSeed(kind) {
       "cross-reference, save a word, or write a note.";
   const openBtn = document.createElement("button");
   openBtn.type = "button";
-  openBtn.className = "btn locked-seed-open";
+  openBtn.className = "btn secondary-action locked-seed-open";
   openBtn.textContent = "Open everything now";
   openBtn.setAttribute("aria-label",
     "Open everything in the Word Panel now");
@@ -31409,7 +31418,7 @@ function appendMorphRibbon(parent, opts) {
   const numbers = parseStrongsNumbers(opts.strongs || "");
   let morphPainted = false;
   const pill = seedPill(parent, "morph-ribbon", "●",
-    "Original order · word structure (morphology) — " + refText(ref),
+    "Word form \u00b7 original order (morphology) — " + refText(ref),
     { freshClosed: true, popup: true, inlineOpen: true,
       explainerKey: "morph-ribbon",
       /* Ribbon paints on first open; the Reference
@@ -32237,9 +32246,9 @@ function appendMeaningBlock(parent, opts) {
       const glossPill = seedPill(drawer, "strongs-gloss",
         "\u25cf",
         diveMode === "heavy"
-          ? (hebrew ? "Strong's Hebrew Dictionary (1894)"
-                    : "Strong's Greek Dictionary (1890)") +
-            " — short gloss"
+          ? (hebrew ? "Strong's index \u00b7 Hebrew Dictionary (1894)"
+                    : "Strong's index \u00b7 Greek Dictionary (1890)") +
+            " — short gloss, starting point"
           : "Short definition \u00b7 Strong's " +
             (hebrew ? "Hebrew (1894)" : "Greek (1890)"),
         { freshClosed: true, popup: true,
@@ -45633,7 +45642,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v551";
+const OFFLINE_CACHE = "radar-reference-completion-v552";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
