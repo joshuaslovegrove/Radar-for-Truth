@@ -1,3 +1,4 @@
+/* Ease v683 (Joshua Dec 29 2026, Meta six lowest, Job 4 of 6): narrow phones keep Choose reading text object whole between Prev and Next with Prev and Next giving room first and no truncation. APK 1.0.18/v643. Cache v683. */
 /* Reliability v682 (Joshua Dec 29 2026, Meta six lowest, Job 3 of 6): Settings top names this copy build beside Guide so an Android reader checking for a missing road sees the skew where they look, grace wording no update nag. APK 1.0.18/v643. Cache v682. */
 /* Accessibility v681 (Joshua Dec 29 2026, Meta six lowest, Job 2 of 6): dotted and dashed word marks meet a 62 percent contrast floor at 2px, screen-reader status is latest-wins by sequence so stale messages never overwrite newer ones, and the reading-text control spoken name keeps the full Choose reading text object. APK 1.0.18/v643. Cache v681. */
 /* First-time v680 (Joshua Dec 29 2026, Meta six lowest, Job 1 of 6): Not yet traced note waits until Done after first success at full size and Done Level control previews Levels in Settings with nothing changing until a Level is tapped. APK 1.0.18/v643. Cache v680. */
@@ -5080,7 +5081,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 682;
+const RADAR_BUILD = 683;
 /* Reliability v668: Guide names this copy build mid-task. */
 const guideBuildNoteEl = document.getElementById("guideBuildNote");
 /* Reliability v682: Settings top names this copy build too. */
@@ -49033,7 +49034,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v682";
+const OFFLINE_CACHE = "radar-reference-completion-v683";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library

@@ -8200,3 +8200,6 @@ html[data-easy="on"] .study-jump{min-height:48px}
 
 /* Security v673: three secrets separated by verb and space. */
 .three-secret-map .secret-line{display:block;margin-top:8px;padding-top:8px;border-top:1px solid var(--border)}
+
+/* Ease v683: narrow chapter nav keeps the object whole - Prev and Next give room first, the reading-text choice wraps never truncates, spoken name already full. */
+@media (max-width:480px){#chapterNav{flex-wrap:nowrap}#prevChapter,#nextChapter{flex:0 1 auto;padding-left:6px;padding-right:6px}#readingTierBtn{flex:1 1 auto;min-width:0;overflow-wrap:anywhere;text-overflow:clip}}
