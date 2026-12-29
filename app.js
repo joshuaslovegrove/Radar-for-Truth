@@ -1,3 +1,4 @@
+/* Accessibility v688 (Joshua Dec 29 2026, ChatGPT six, Job 3 of 6): AT real-device list covers every panel close path including drag and names result fields to record, still no pass claimed. APK 1.0.18/v643. Cache v688. */
 /* Reliability v687 (Joshua Dec 29 2026, ChatGPT six, Job 2 of 6): verify executes Radar actual encryptBackupEnvelope and decryptBackupEnvelope extracted from app.js - right password restores, wrong and tampered refused. APK 1.0.18/v643. Cache v687. */
 /* Panel v686 (Joshua Dec 29 2026, ChatGPT six, Job 1 of 6): duplicate focus restoration removed - closeSheetKeepPlace no longer refocuses a stale marked node or the place pill after closePanel restored the exact word. APK 1.0.18/v643. Cache v686. */
 /* Study v685 (Joshua Dec 29 2026, Meta six lowest, Job 6 of 6): Study order note names the taxonomy in one line Topics subject Doctrine five lines Plans in order Library beside Scripture so overlapping doors read apart. APK 1.0.18/v643. Cache v685. */
@@ -5085,7 +5086,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 687;
+const RADAR_BUILD = 688;
 /* Reliability v668: Guide names this copy build mid-task. */
 const guideBuildNoteEl = document.getElementById("guideBuildNote");
 /* Reliability v682: Settings top names this copy build too. */
@@ -49031,7 +49032,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v687";
+const OFFLINE_CACHE = "radar-reference-completion-v688";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
