@@ -8194,3 +8194,6 @@ html[data-easy="on"] .study-jump{min-height:48px}
 /* Panel budget v646 */
 .more-evidence-fold{margin:8px 0}
 .more-evidence-fold>summary{cursor:pointer;font-weight:700;padding:10px 4px;min-height:44px}
+
+/* Ease v670: narrow phones keep Choose reading text whole between Prev and Next. */
+@media (max-width:480px){#readingTierBtn{font-size:.8em;padding-left:4px;padding-right:4px;white-space:normal;line-height:1.15}}

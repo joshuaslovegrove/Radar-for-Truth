@@ -1,3 +1,4 @@
+/* Ease v670 (Joshua Dec 29 2026, Meta six lowest, Job 3 of 6): narrow phones keep Choose reading text whole instead of truncating, and the banned-synonym scan reads concatenated string literals. APK 1.0.18/v643. Cache v670. */
 /* Evidence v669 (Joshua Dec 29 2026, Meta six lowest, Job 2 of 6): Plain sense heading carries the certainty word only where the mapping is uncertain, no label inflation elsewhere. APK 1.0.18/v643. Cache v669. */
 /* Reliability v668 (Joshua Dec 29 2026, Meta six lowest, Job 1 of 6): Guide names the Android copy build mid-task, so a v643 reader following newer Web Guide roads knows why a surface may be missing. APK 1.0.18/v643. Cache v668. */
 /* Evidence v667 (Joshua Dec 29 2026, ChatGPT six buildable, Job 6 of 6): source provenance audit - ATTRIBUTION BSB audit dates corrected to Dec 23-26 2026 matching Auditor specs, Technical details names the provenance register, public-domain versus CC BY/CC0 never conflated, independent scholarly review named outstanding. APK 1.0.18/v643. Cache v667. */
@@ -5067,7 +5068,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 669;
+const RADAR_BUILD = 670;
 /* Reliability v668: Guide names this copy build mid-task. */
 const guideBuildNoteEl = document.getElementById("guideBuildNote");
 if (guideBuildNoteEl && window.RadarAndroid) guideBuildNoteEl.textContent = "You are in the Android app (1.0.18, carrying Web v643). Newer Web Guide roads may not stand here yet; they arrive with the next APK. Scripture and your place are unaffected.";
@@ -48976,7 +48977,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v669";
+const OFFLINE_CACHE = "radar-reference-completion-v670";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library

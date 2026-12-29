@@ -1,3 +1,4 @@
+/* Ease v670 (Joshua Dec 29 2026, Meta six lowest, Job 3 of 6): narrow phones keep Choose reading text whole instead of truncating, and the banned-synonym scan reads concatenated string literals. APK 1.0.18/v643. Cache v670. */
 /* Evidence v669 (Joshua Dec 29 2026, Meta six lowest, Job 2 of 6): Plain sense heading carries the certainty word only where the mapping is uncertain, no label inflation elsewhere. APK 1.0.18/v643. Cache v669. */
 /* Reliability v668 (Joshua Dec 29 2026, Meta six lowest, Job 1 of 6): Guide names the Android copy build mid-task, so a v643 reader following newer Web Guide roads knows why a surface may be missing. APK 1.0.18/v643. Cache v668. */
 /* Evidence v667 (Joshua Dec 29 2026, ChatGPT six buildable, Job 6 of 6): source provenance audit - ATTRIBUTION BSB audit dates corrected to Dec 23-26 2026 matching Auditor specs, Technical details names the provenance register, public-domain versus CC BY/CC0 never conflated, independent scholarly review named outstanding. APK 1.0.18/v643. Cache v667. */
@@ -992,7 +993,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v669";
+const CACHE = "radar-reference-completion-v670";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
@@ -1072,7 +1073,7 @@ self.addEventListener("activate", e => {
          claim() already fired. */
       try {
         client.postMessage({ type: "radar-build-active",
-          build: 669 });
+          build: 670 });
       } catch (e) { /* tab already gone */ }
     })).catch(() => {})));
 });
