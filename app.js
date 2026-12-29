@@ -1,3 +1,4 @@
+/* Evidence v667 (Joshua Dec 29 2026, ChatGPT six buildable, Job 6 of 6): source provenance audit - ATTRIBUTION BSB audit dates corrected to Dec 23-26 2026 matching Auditor specs, Technical details names the provenance register, public-domain versus CC BY/CC0 never conflated, independent scholarly review named outstanding. APK 1.0.18/v643. Cache v667. */
 /* Reliability v666 (Joshua Dec 29 2026, ChatGPT six buildable, Job 5 of 6): backup and diagnostic round-trip machine-checked - encrypted backup in the published format decrypts with its password through the standalone decryptor, wrong password refused, diagnostic fields named before copying and nothing sent. APK 1.0.18/v643. Cache v666. */
 /* First-time v665 (Joshua Dec 29 2026, ChatGPT six buildable, Job 4 of 6): four-Level first journeys machine-checked - Kid Guided Expand Reference coach honesty and Done Level lines, shared-verse arrival on the arrived passage, returning readers not re-coached; real first-reader testing named still open, no fake claim. APK 1.0.18/v643. Cache v665. */
 /* Panel v664 (Joshua Dec 29 2026, ChatGPT six buildable, Job 3 of 6): long-entry focus return on every close path - Close, Back, CLEAR, and backdrop all return focus to the exact marked word when focus stood inside the panel, place pill fallback, never nowhere. APK 1.0.18/v643. Cache v664. */
@@ -5064,7 +5065,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 666;
+const RADAR_BUILD = 667;
 try {
   document.querySelectorAll(".aa-version")
     .forEach(el => {
@@ -48970,7 +48971,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v666";
+const OFFLINE_CACHE = "radar-reference-completion-v667";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library

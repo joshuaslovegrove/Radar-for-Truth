@@ -12039,3 +12039,5 @@ included; older build order stands above.
 - v665 First-time (Joshua Dec 29 2026, ChatGPT six buildable, Job 4 of 6): four-Level journeys machine-checked (coach, shared arrival, returning not re-coached); real first-reader gate named open. APK stays 1.0.18 carrying Web v643. Cache v665.
 
 - v666 Reliability (Joshua Dec 29 2026, ChatGPT six buildable, Job 5 of 6): backup round-trip machine-checked via standalone decryptor (right password opens, wrong refused); diagnostic named, nothing sent. APK stays 1.0.18 carrying Web v643. Cache v666.
+
+- v667 Evidence (Joshua Dec 29 2026, ChatGPT six buildable, Job 6 of 6): provenance audit - ATTRIBUTION dates Dec 23-26 corrected, register named, PD vs CC BY/CC0 distinct, scholarly review outstanding named. APK stays 1.0.18 carrying Web v643. Cache v667.
