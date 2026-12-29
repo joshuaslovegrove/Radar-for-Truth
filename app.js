@@ -1,3 +1,4 @@
+/* First-time v644 (Joshua Dec 29 2026, Meta audit lowest buildable, Job 1 of 3): Level naming waits until after the first dive - the panel Level pill rests while the 30-second coach runs, and the Done line names the Level you are in and where to change it. APK 1.0.18/v643. Cache v644. */
 /* Study v643 (Joshua Dec 29 2026, Gemini buildable study 9.8, Job 3 of 3): Reading Plans subtitle names whole-Bible 90 / 180 / 365 / 730-day lengths beside the five partial starter plans before opening Choose a plan. APK 1.0.17/v598. Cache v643. */
 /* Evidence v642 (Joshua Dec 29 2026, Gemini buildable evidence 9.8, Job 2 of 3): Sources Technical details names Reader's view and Reader Mode presenting the exact same BSB text, no second Bible bundled. APK 1.0.17/v598. Cache v642. */
 /* Ease v641 (Joshua Dec 29 2026, Gemini buildable ease 9.8, Job 1 of 3): Guide Jump to an answer gains a Prose reading chip opening Screen reader? Prose reading directly, so screen-reader and keyboard readers find Alt+P plain text without hunting. APK 1.0.17/v598. Cache v641. */
@@ -5041,7 +5042,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 643;
+const RADAR_BUILD = 644;
 try {
   document.querySelectorAll(".aa-version")
     .forEach(el => {
@@ -11672,8 +11673,11 @@ function firstChapterText() {
         "Saved words on Study."
       : "Done \u2713 You saved \u201ckingdom.\u201d It now stands " +
         "in Saved words \u2014 your garden \u2014 on Study. " +
-        "Everything else in Radar will introduce " +
-        "itself when you need it.";
+        "You are in " + MODE_LABELS[diveMode] +
+        " Level \u2014 change how much shows any time " +
+        "from the Level pill in a word panel or in " +
+        "Settings. Everything else in Radar will " +
+        "introduce itself when you need it.";
   }
   if (!firstChapterActive()) return "";
   if (firstChapter.step === 1) {
@@ -11730,6 +11734,9 @@ function paintFirstChapter() {
     !(firstChapterDoneShowing || offPlace));
   els.firstChapterSkip.classList.toggle("hidden",
     firstChapterDoneShowing);
+  if (typeof paintPanelModeSwitch === "function") {
+    paintPanelModeSwitch();
+  }
   paintReadWhisper();
 }
 function retireFirstChapterChrome() {
@@ -12593,7 +12600,9 @@ function paintPanelModeSwitch() {
   const pill = els.panelDepthPill;
   if (!pill) return;
   const guarded = (typeof trailFocus !== "undefined" &&
-    trailFocus) || readerModeOn();
+    trailFocus) || readerModeOn() ||
+    (typeof firstChapterActive === "function" &&
+     firstChapterActive());
   pill.classList.toggle("hidden", !!guarded);
   pill.disabled = !!walk;
   pill.textContent = MODE_LABELS[diveMode] + " \u25be";
@@ -48793,7 +48802,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v643";
+const OFFLINE_CACHE = "radar-reference-completion-v644";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
