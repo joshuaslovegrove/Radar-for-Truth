@@ -1,3 +1,4 @@
+/* Audio sync v582 (Joshua Dec 29 2026 12:26 AM): the cache-migration finding is stale — activation has retained the old Radar cache whole on any copy failure since v571, and smoke now pins that exact guard. Real gaps fixed: Listen returning from the background checks the voice is actually speaking — a silently dead utterance pauses named interrupted at its verse instead of claiming Listening over silence; changing the voice applies like changing speed (current verse re-speaks, paused resumes in the new voice); Listen state changes announce through a screen-reader status (the visible status sat in the hidden bar while the mini-player stood); download progress names failures so far instead of counting them as plain progress. Fact-checked standing: provenance labels at point of use (STEPBible TAHOT/TAGNT credit, BDB 1906, Abbott-Smith 1922, Thayer 1889, Easton/Smith dated), download completion digest-verified before kept, dictation explicit with browser-maker warning, external links labeled. Cache v582. */
 /* Recovery v581 (Joshua Dec 29 2026 12:20 AM): a plain backup now carries a damage check over its data, so a one-byte corruption inside journal words — still valid JSON, previously imported silently — is refused plainly before anything is touched; a backup naming a different app is refused, and a backup with no damage check (older than the check) is named so in Test and the restore confirm instead of silently trusted. Saved-trail union keeps the larger count of identical trails from either side, so a trail saved twice on purpose is not collapsed to one by merging, while repeated and reversed merges still settle. The dual backup uses the same envelope as Export (app, build, damage check) instead of a bare one. Import confirm counts and the encrypted-backup note are announced (role=status). Fact-checked standing: merge/import atomicity (snapshot, rollback, crash-recovery window), storage-loss wording (clearing site data named, exported .json only guaranteed copy), export privacy (share/request/diagnostic carry no journal), backup status role=status. Cache v581. */
 /* Merge semantics v580 (Joshua Dec 29 2026 12:14 AM): trail union is by content, not id alone — identical trails dedupe, a same-id trail with different steps is kept beside the first under a deterministic copy id instead of silently overwriting it, id-less trails from older backups no longer collapse into one, and merged trails sort deterministically so repeated and reversed merges settle on the same set (union still keeps both: a deletion on one device does not delete on merge, named in the merge confirm). Seed merge ties (same or missing planted day, different frozen numbers) break deterministically and meetings sort before the cap, so merge direction cannot change the result. A backup with a missing or unreadable build stamp is named plainly in Test and the restore confirm instead of silently treated as current. Fact-checked standing: compare tiers keep BSB anchor and own identity, saved-trail build/caution snapshot beside today's evidence, PWA update fence and retained-cache fallback, seed identity is its word key (two words may share a Strong's number). Cache v580. */
 /* Lifecycle v579 (Joshua Dec 29 2026 12:08 AM): merge and restore keep historical identity — a seed merge keeps the earlier planting's frozen Strong's number (an empty or later number never overwrites it), a journal merge unions saved-trail snapshots by trail id so the richer copy winning cannot drop the other copy's saved study, and every backup envelope (plain and encrypted outer) carries the build that made it so Test and the restore confirm name a newer-Radar backup plainly. Runtime lifecycle pins join smoke (encryption lock, quota refusal, SW migration retention, trail snapshot, seed/backup identity). Fact-checked standing: loader failure UI names could-not-load for lemma/senses/dict/Treasury, trail snapshot in journal text and record, source completeness labels (ISBE openings, JFB missing chapters, Easton full reachable), search generation bound by shard anchors. Cache v579. */
@@ -4980,7 +4981,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 581;
+const RADAR_BUILD = 582;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -11367,7 +11368,7 @@ const els = {};
  "questionSwitch","questionNote",
  
  "deepLinkGrownUpExit","deepLinkGrownUpConfirm",
- "printChapterBtn","printSheetBtn","printSheet","parallelToggle","journalRefSuggest","readersViewEyeBtn","printFooter","listenMini","listenMiniToggle","listenMiniBack","listenMiniNext","listenMiniRepeat","listenMiniSpeed","listenMiniFollow","listenMiniStop","listenMiniRef","backupPrompt","backupPromptText","backupPromptExport","backupPromptDismiss"
+ "printChapterBtn","printSheetBtn","printSheet","parallelToggle","journalRefSuggest","readersViewEyeBtn","printFooter","listenMini","listenMiniToggle","listenMiniBack","listenMiniNext","listenMiniRepeat","listenMiniSpeed","listenMiniFollow","listenMiniStop","listenMiniRef","listenMiniStatus","backupPrompt","backupPromptText","backupPromptExport","backupPromptDismiss"
 ].forEach(id => { els[id] = $(id); });
 
 function savePlace() {
@@ -20260,6 +20261,20 @@ function setupListenVoice() {
   sel.addEventListener("change", () => {
     listenVoice = sel.value;
     store.set("listenVoice", listenVoice);
+    /* Audio sync v582: a voice change applies
+       like a speed change — the current verse
+       re-speaks in the new voice, a paused verse
+       resumes in it — never half a chapter in
+       the old voice with no word said. */
+    if (typeof listen !== "undefined" &&
+        listen.mode === "playing") {
+      listen.token++;
+      try { window.speechSynthesis.cancel(); } catch (e) {}
+      speakListenVerse(listen.verse);
+    } else if (typeof listen !== "undefined" &&
+        listen.mode === "paused") {
+      listen.restartOnResume = true;
+    }
   });
   const testBtn = document.getElementById("listenVoiceTest");
   const testStatus = document.getElementById(
@@ -20400,8 +20415,29 @@ function releaseListenWakeLock() {
   if (lock) { try { lock.release(); } catch (e) {} }
 }
 document.addEventListener("visibilitychange", () => {
-  if (document.visibilityState === "visible" &&
-      listen.mode === "playing") requestListenWakeLock();
+  if (document.visibilityState !== "visible" ||
+      listen.mode !== "playing") return;
+  requestListenWakeLock();
+  /* Audio sync v582: some browsers quietly kill
+     the utterance while backgrounded — no end,
+     no error — leaving Listen claiming to play
+     over silence with the highlight stuck. On
+     return, give the voice a grace moment (the
+     between-verse gap is synchronous, so a live
+     reading is speaking or pending), then pause
+     named interrupted at this verse; Resume
+     re-speaks it whole. */
+  const token = listen.token;
+  setTimeout(() => {
+    if (token !== listen.token ||
+        listen.mode !== "playing" ||
+        document.visibilityState !== "visible") return;
+    const synth = window.speechSynthesis;
+    if (synth && !synth.speaking && !synth.pending) {
+      listen.restartOnResume = true;
+      pauseListen("interrupted");
+    }
+  }, 900);
 });
 /* Spoken-only pronunciation v329: the visible BSB text
    is never altered; only the string handed to the voice
@@ -20705,6 +20741,36 @@ function toggleChapterListen() {
   else if (listen.mode === "done") startListen(1);
   else startListen(anchorVerse);
 }
+/* Audio sync v582: state changes announce to
+   assistive tech — the visible status stands in
+   the bar that rests while the mini-player is
+   up, so a pause (manual or interrupted) was
+   silent to a screen reader. Mode transitions
+   only; verse-by-verse stays quiet. */
+let listenAnnounced = "";
+function announceListenState() {
+  if (!els.listenMiniStatus) return;
+  let key = listen.mode, text = "";
+  if (listen.mode === "playing") {
+    text = "Listening — " + listenRefText();
+  } else if (listen.mode === "paused") {
+    key += ":" + (listen.pauseReason || "");
+    text = "Paused — " + listenRefText() +
+      (listen.pauseReason === "interrupted"
+        ? ". Listening was interrupted; Resume " +
+          "re-speaks this verse."
+        : "");
+  } else if (listen.mode === "done") {
+    text = "Finished " + BOOKMETA[listen.book].name +
+      " " + listen.chapter + ".";
+  } else {
+    key += ":" + (listen.note || "");
+    text = listen.note || "";
+  }
+  if (key === listenAnnounced) return;
+  listenAnnounced = key;
+  els.listenMiniStatus.textContent = text;
+}
 function paintListen() {
   if (!els.listenBar) return;
   paintChapterListenBtn();
@@ -20769,6 +20835,7 @@ function paintListen() {
   }
   els.listenStop.classList.add("hidden");
   paintListenMini(active);
+  announceListenState();
   if (focusWasInBar && active && els.listenMiniToggle) {
     els.listenMiniToggle.focus({ preventScroll: true });
   } else if (focusWasInBar && !showBar &&
@@ -46582,7 +46649,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v581";
+const OFFLINE_CACHE = "radar-reference-completion-v582";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
@@ -47372,7 +47439,9 @@ function setupDownloadAll() {
           try { await fetchAndKeep(f, cache); }
           catch (e) { failed.push(f); }
           done++;
-          say("Downloading… " + done + " of " + total + " files");
+          say("Downloading… " + done + " of " + total + " files" +
+            (failed.length ? " (" + failed.length +
+              " did not download yet)" : ""));
         }
       }
       await Promise.all([worker(), worker(), worker(), worker()]);
@@ -47523,7 +47592,9 @@ function setupDownloadAll() {
             catch (e) { failed.push(f); }
             done++;
             say("Downloading core\u2026 " + done + " of " +
-              coreFiles.length + " files");
+              coreFiles.length + " files" +
+              (failed.length ? " (" + failed.length +
+                " did not download yet)" : ""));
           }
         }
         await Promise.all([coreWorker(), coreWorker(),
@@ -47590,7 +47661,9 @@ function setupDownloadAll() {
             catch (e) { failed.push(f); }
             done++;
             say("Downloading pack\u2026 " + done +
-              " of " + packFiles.length + " files");
+              " of " + packFiles.length + " files" +
+              (failed.length ? " (" + failed.length +
+                " did not download yet)" : ""));
           }
         }
         await Promise.all([packWorker(), packWorker(),
