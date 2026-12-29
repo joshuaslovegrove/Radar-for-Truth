@@ -12046,3 +12046,4 @@ included; older build order stands above.
 - v670 Ease (Joshua Dec 29 2026, Meta six lowest, Job 3 of 6): narrow label whole, concat scan. APK stays 1.0.18 carrying Web v643. Cache v670.
 - v671 Panel (Joshua Dec 29 2026, Meta six lowest, Job 4 of 6): More evidence count unit sections. APK stays 1.0.18 carrying Web v643. Cache v671.
 - v672 Study (Joshua Dec 29 2026, Meta six lowest, Job 5 of 6): Study order note and announcement. APK stays 1.0.18 carrying Web v643. Cache v672.
+- v673 Security (Joshua Dec 29 2026, Meta six lowest, Job 6 of 6): security verbs separated. APK stays 1.0.18 carrying Web v643. Cache v673.

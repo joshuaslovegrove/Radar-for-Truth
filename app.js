@@ -1,3 +1,4 @@
+/* Security v673 (Joshua Dec 29 2026, Meta six lowest, Job 6 of 6): three secrets separated by verb and space - Lock screen, Encrypt journal, Lock backup file - checked apart. APK 1.0.18/v643. Cache v673. */
 /* Study v672 (Joshua Dec 29 2026, Meta six lowest, Job 5 of 6): Study door order change is named on the Study tab and announced on Level switch, so muscle memory is not silently broken. APK 1.0.18/v643. Cache v672. */
 /* Panel v671 (Joshua Dec 29 2026, Meta six lowest, Job 4 of 6): More evidence count names its unit, sections, in the label, the order line, and the announcement. APK 1.0.18/v643. Cache v671. */
 /* Ease v670 (Joshua Dec 29 2026, Meta six lowest, Job 3 of 6): narrow phones keep Choose reading text whole instead of truncating, and the banned-synonym scan reads concatenated string literals. APK 1.0.18/v643. Cache v670. */
@@ -5070,7 +5071,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 672;
+const RADAR_BUILD = 673;
 /* Reliability v668: Guide names this copy build mid-task. */
 const guideBuildNoteEl = document.getElementById("guideBuildNote");
 if (guideBuildNoteEl && window.RadarAndroid) guideBuildNoteEl.textContent = "You are in the Android app (1.0.18, carrying Web v643). Newer Web Guide roads may not stand here yet; they arrive with the next APK. Scripture and your place are unaffected.";
@@ -42644,8 +42645,8 @@ function paintJournalLock() {
   const nowBtn = document.getElementById("journalLockNow");
   const removeBtn = document.getElementById("journalLockRemove");
   if (setBtn) setBtn.textContent = rec
-    ? "Optional journal PIN — change (screen lock)"
-    : "Optional journal PIN — set (screen lock)";
+    ? "Lock screen with a PIN — change"
+    : "Lock screen with a PIN — set";
   if (nowBtn) nowBtn.classList.toggle("hidden", !rec);
   if (removeBtn) removeBtn.classList.toggle("hidden", !rec);
   if (locked || journalLockMode !== "unlock") {
@@ -48981,7 +48982,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v672";
+const OFFLINE_CACHE = "radar-reference-completion-v673";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library

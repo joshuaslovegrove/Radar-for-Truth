@@ -232,7 +232,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         <button id="settingsListenSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Listen</strong><span id="settingsListenStatus">Normal speed</span></button>
         <button id="settingsBackupSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Backup</strong><span id="settingsBackupStatus">Your copy, your hands</span></button>
         <button id="settingsOfflineSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Offline</strong><span id="settingsOfflineStatus">Offline: checking…</span></button>
-        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">Web v672 · licenses</span></button>
+        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">Web v673 · licenses</span></button>
         <button id="howtoBtn" class="settings-seed-pill settings-guide-seed" type="button"
           data-guide-context="settings" aria-haspopup="dialog"
           aria-expanded="false" aria-controls="seedPopup"
@@ -294,9 +294,9 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         </details>
         <div class="note three-secret-map" id="threeSecretMap">
           <strong>Three secrets, three jobs — none opens another:</strong>
-          <span class="secret-line"><strong>Journal PIN</strong> = screen lock only, not encryption.</span>
-          <span class="secret-line"><strong>Journal passphrase</strong> = seals the journal on this device.</span>
-          <span class="secret-line"><strong>Backup password</strong> = locks an exported backup file.</span>
+          <span class="secret-line"><strong>Lock screen</strong> with a PIN — screen lock only, not encryption.</span>
+          <span class="secret-line"><strong>Encrypt journal</strong> with a passphrase — seals the words on this device.</span>
+          <span class="secret-line"><strong>Lock backup file</strong> with a password — for the exported file only.</span>
           <span class="secret-line">No reset road for the passphrase or backup password — keep them in a password manager or on the recovery sheet, apart from the file.</span>
         </div>
         <div class="backup-actions">
@@ -486,7 +486,7 @@ What happened, or what I wish for:</textarea>
       </div>
       <div id="settingsSourcesBody" class="settings-popup-body hidden">
         <p class="study-popup-intro">Sources labeled · never guessed.</p>
-        <p class="aa-version">Radar for Truth — Web v672</p>
+        <p class="aa-version">Radar for Truth — Web v673</p>
         <p class="note">Android 1.0.18 carries Web v643 — web fixes newer than v643 reach Android on the next APK. This copy names its own build above.</p>
         <p class="note"><button class="btn check-android-update" type="button">Check for a newer Android app</button> — tap only; nothing sent.</p>
         <p class="note check-android-status" role="status"></p>
@@ -1826,9 +1826,9 @@ What happened, or what I wish for:</textarea>
             <button id="journalExportMatching" class="btn secondary-action hidden" type="button" role="menuitem">Export matching entries (.md)</button>
             <button id="journalShareMd" class="btn secondary-action hidden" type="button" role="menuitem">Share journal</button>
             <button id="journalExportBackup" class="btn secondary-action" type="button" role="menuitem">Keep a copy — restore on a new phone (.json)</button>
-            <button id="journalLockSet" class="btn secondary-action" type="button" role="menuitem">Optional journal PIN — set (screen lock)</button>
-            <button id="journalLockNow" class="btn secondary-action hidden" type="button" role="menuitem">Optional journal PIN — lock now (screen lock)</button>
-            <button id="journalLockRemove" class="btn secondary-action hidden" type="button" role="menuitem">Optional journal PIN — remove (screen lock)</button>
+            <button id="journalLockSet" class="btn secondary-action" type="button" role="menuitem">Lock screen with a PIN — set</button>
+            <button id="journalLockNow" class="btn secondary-action hidden" type="button" role="menuitem">Lock screen now (PIN)</button>
+            <button id="journalLockRemove" class="btn secondary-action hidden" type="button" role="menuitem">Remove screen-lock PIN</button>
             <button id="journalEncryptSet" class="btn secondary-action" type="button" role="menuitem">Encrypt journal on this device (protects the words)</button>
             <button id="journalEncryptChange" class="btn secondary-action hidden" type="button" role="menuitem">Change journal passphrase</button>
             <button id="journalEncryptRemove" class="btn secondary-action hidden" type="button" role="menuitem">Remove journal encryption</button>
