@@ -1,3 +1,4 @@
+/* First-time + accessibility v598 (Joshua Dec 29 2026, Gemini strict first-time 7.7 / accessibility 7.8, lowest first, Job 3 of 3): the in-app escape banner and the first-chapter coach shared the same fixed bottom slot, coach z-index above banner, so a first visit inside Facebook/Instagram/Messenger hid the Open in Chrome / Copy link road behind Step 1 of 3 and taught Save in storage that will not stick - now coach and Read whisper rest while the escape banner stands, and dismissing it repaints the coach exact. Easy reading moves from Advanced to core Settings Reading beside Prose reading and chapter scrubber (bigger words and buttons is a reading setting, not an advanced one); Guide FAQ and Settings guide points name the new road, and the Easy shortcut no longer opens Advanced. Fact-checked standing: first lands Matthew 6:33 kingdom pulse, coach 3 steps, Start here Guide, About/APK Joshua gates untouched; iOS home-screen journal separate from Safari named before install steps with export/import road (v594), Core offline first; in-app banner Copy link / Open in Chrome intent / iOS Open in Safari road (v509/v523); Prose core Settings + first-run legend, hidden panels display:none with inactive views hidden/inert/aria-hidden, roving tabindex with PageDown/PageUp ten verses named in Guide, forced-colors, focus return/fallback, milestone announcements, Easy 48px targets. Cache v598. */
 /* Ease + security v597 (Joshua Dec 29 2026, Gemini strict 7.6/7.6 lowest first, Job 2 of 3): encryption footprint note now names Foundations answers and reflect notes and Guided Trail notes too - personal writing that stood plain beside the sealed journal unnamed; Share backup/journal and Backup + readable copy now say plain readable, anyone with the file can read it, keep it private (only Export warned so, and only the encrypted-unlocked note rode Share); journal passphrase field now offers the password-manager road (new-password on set/change, current-password on unlock, PIN stays off) like the backup password already did, against self-lockout. Fact-checked standing: three secrets named at point of use with no-reset warnings, passphrase change form and status prompt fresh encrypted backup and name older backups keeping their old password, plain Export warns readable and names Export encrypted, Study Begin door open v594, ebook tap rule top v590 and Load & search / Note this page v595, PBKDF2 310k async WebCrypto deriveKey (no main-thread freeze), CSP meta frame-src none with frame-ancestors not claimed (GitHub Pages cannot set that header), journal and drafts sealed v590. Cache v597. */
 /* Reliability + word panel v596 (Joshua Dec 29 2026 2:09 AM, Gemini strict 7.5/7.5 lowest first): storage meter now also measures the saved-words space (journal, place, settings in localStorage) against its small browser ceiling (often about 5-10 MB) and warns while there is still room to export - the origin quota it showed before can read gigabytes while the journal nears refusal. Gesenius/Fuerst/Thayer dated notes now name that they were written before the Dead Sea Scrolls (1946-47) were found, at point of use like Easton/Smith already did. Fact-checked standing: alignment dashed/legend/Root labeled, 372 alignNone caution glance/credit/share, form-traced 79.8/81.1 vs occurrence-aligned 99.8/100 never blended, Nestle-Aland tags + Majority companion counterweight the dated books, Safari eviction named, Listen watchdog/voice-change/role=status, quota refusal + recovery store, atomic PWA. APK lag is Joshua's gate, no APK. Cache v596. */
 /* Lowest priority v595 (Joshua Dec 29 2026 1:57 AM, queued Gemini v593; lowest first — ease/first-time): cold ebook search chip is now one tap — Load & search loads that book shard on the reader's tap, searches its text, and opens the hit page (or the kept place, named, when the words stand nowhere in it); ebook page gains Note this page into Journal, prefilled with book and page, locked journal never prefilled. Fact-checked standing: scrubber already core Settings v594, Prose core + first-run legend, footprint/secrets/quota/dated/speech named, PBKDF2 async WebCrypto, About/APK Joshua gates no APK. Cache v595. */
@@ -4995,7 +4996,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 597;
+const RADAR_BUILD = 598;
 try {
   document.querySelectorAll(".aa-version")
     .forEach(el => {
@@ -11611,6 +11612,10 @@ function firstChapterText() {
     "at the foot of the panel. Saving keeps this " +
     "word for you.";
 }
+function inAppBannerStanding() {
+  const b = document.getElementById("inAppBanner");
+  return !!(b && !b.classList.contains("hidden"));
+}
 function paintFirstChapter() {
   /* ChatGPT v481: one first step — the marks
      legend rests while the coach stands. */
@@ -11620,6 +11625,7 @@ function paintFirstChapter() {
   if (!els.firstChapterCoach) return;
   const show = (firstChapterActive() ||
     firstChapterDoneShowing) && !walk &&
+    !inAppBannerStanding() &&
     !(typeof deepLinkLanding !== "undefined" &&
       deepLinkLanding);
   els.firstChapterCoach.classList.toggle("hidden", !show);
@@ -11795,6 +11801,7 @@ function paintReadWhisper() {
      guided walk runs — coach and pulse never fight. */
   els.readWhisper.classList.toggle("hidden",
     !!hints.read || !readVisible || !!walk ||
+    inAppBannerStanding() ||
     firstChapterActive() || firstChapterDoneShowing ||
     (typeof deepLinkLanding !== "undefined" &&
       deepLinkLanding));
@@ -13345,8 +13352,8 @@ const GUIDE_POPUPS = {
   settings: {
     title: "Guide — Settings",
     points: [
-      "First: text size, theme, reading, level.",
-      "Advanced next: Easy reading, classroom, marks.",
+      "First: text size, theme, bold, reading, level, Easy reading, Prose, scrubber.",
+      "Advanced next: classroom, marks, Reader modes.",
       "Tiles last: Listen, Backup, Offline, Sources, Guide, request.",
       "Tap a seed: choices open in a popup.",
       "Close returns exact — nothing moves underneath."
@@ -13469,13 +13476,13 @@ function openSettingsAt(which) {
         ? els.classroomOpenBtn
         : els.classroomStarterBtn)
     : els.questionSwitch;
-  /* Settings compact v362: Easy reading, classroom,
-     and ? marks live in Advanced — a shortcut there
-     opens it first. */
-  if (which === "easy" || which === "classroom" ||
+  /* Settings compact v362: classroom and ? marks
+     live in Advanced — a shortcut there opens it
+     first. Easy reading is core since v598. */
+  if (which === "classroom" ||
       which === "question" || !which ||
       (which !== "mode" && which !== "offline" &&
-       which !== "backup"))
+       which !== "backup" && which !== "easy"))
     setSettingsAdvanced(true);
   if (seedFor[which]) openSettingsSeed(seedFor[which]);
   if (target) {
@@ -47704,7 +47711,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v597";
+const OFFLINE_CACHE = "radar-reference-completion-v598";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
@@ -50985,6 +50992,12 @@ paintGuideStartArrival();
       !store.get("inAppBannerDismissed", false) &&
       !(typeof trailFocus !== "undefined" && trailFocus)) {
     inAppBanner.classList.remove("hidden");
+    /* v598: escape first - coach/whisper rest
+       while this banner stands (same bottom slot). */
+    if (typeof paintFirstChapter === "function")
+      paintFirstChapter();
+    if (typeof paintReadWhisper === "function")
+      paintReadWhisper();
     /* Browser escape v509: one button copies the
        link for the real browser; failure says the
        menu road plain. */
@@ -51028,6 +51041,10 @@ paintGuideStartArrival();
       "click", () => {
         store.set("inAppBannerDismissed", true);
         inAppBanner.classList.add("hidden");
+        if (typeof paintFirstChapter === "function")
+          paintFirstChapter();
+        if (typeof paintReadWhisper === "function")
+          paintReadWhisper();
       });
   }
   paintPill();

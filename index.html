@@ -109,8 +109,8 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
              8:06 PM): one compact group — text size,
              theme, reading style, deep dive mode.
              No supporting microcopy under the options.
-             Easy reading waits in Advanced below: text
-             size alone does not cover its bigger
+             Easy reading stands core below since v598:
+             text size alone does not cover its bigger
              targets, spacing, contrast, and print. -->
       <div class="settings-switch-row settings-core-row">
         <span class="settings-switch-label" id="aaFontLabel">Text size</span>
@@ -149,6 +149,13 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         </div>
       </div>
       <p class="aa-note settings-session-note hidden" id="diveModeNote" role="status"></p>
+      <!-- First-time + accessibility v598: Easy reading
+           is a reading setting, core beside Prose and
+           scrubber, not buried in Advanced. -->
+      <div class="settings-switch-row">
+        <span class="settings-switch-label" id="easySwitchLabel">Easy reading <span class="settings-effect">bigger words, buttons</span></span>
+        <button id="easySwitch" class="settings-switch" type="button" role="switch" aria-checked="false" aria-labelledby="easySwitchLabel" ><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span><span class="switch-word">Off</span></button>
+      </div>
       <!-- Meta decay v469: prose reading is a reading setting, not Advanced. -->
       <div class="settings-switch-row">
         <span class="settings-switch-label" id="proseModeToggleLabel">Prose reading <span class="settings-effect">for screen readers</span></span>
@@ -162,10 +169,6 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
       </div>
       <button id="settingsAdvancedBtn" class="settings-seed-pill settings-advanced-btn" type="button" aria-expanded="false" aria-controls="settingsAdvancedBody"><strong>Advanced</strong><span>More switches</span></button>
       <div id="settingsAdvancedBody" class="settings-advanced-body hidden">
-      <div class="settings-switch-row">
-        <span class="settings-switch-label" id="easySwitchLabel">Easy reading <span class="settings-effect">bigger words, buttons</span></span>
-        <button id="easySwitch" class="settings-switch" type="button" role="switch" aria-checked="false" aria-labelledby="easySwitchLabel" ><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span><span class="switch-word">Off</span></button>
-      </div>
       <!-- Classroom options v214 (Joshua, Dec 25 2026,
            ~12:45 PM screenshot: "Word panel classroom
            need options"): Starter unlocks and Everything
@@ -228,7 +231,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         <button id="settingsListenSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Listen</strong><span id="settingsListenStatus">Normal speed</span></button>
         <button id="settingsBackupSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Backup</strong><span id="settingsBackupStatus">Your copy, your hands</span></button>
         <button id="settingsOfflineSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Offline</strong><span id="settingsOfflineStatus">Offline: checking…</span></button>
-        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">Web v597 · licenses</span></button>
+        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">Web v598 · licenses</span></button>
         <button id="howtoBtn" class="settings-seed-pill settings-guide-seed" type="button"
           data-guide-context="settings" aria-haspopup="dialog"
           aria-expanded="false" aria-controls="seedPopup"
@@ -471,7 +474,7 @@ What happened, or what I wish for:</textarea>
       </div>
       <div id="settingsSourcesBody" class="settings-popup-body hidden">
         <p class="study-popup-intro">Sources labeled · never guessed.</p>
-        <p class="aa-version">Radar for Truth — Web v597</p>
+        <p class="aa-version">Radar for Truth — Web v598</p>
         <p class="note"><button class="btn check-android-update" type="button">Check for a newer Android app</button> — tap only; nothing sent.</p>
         <p class="note check-android-status" role="status"></p>
       <div class="sources-short">
@@ -2181,7 +2184,7 @@ What happened, or what I wish for:</textarea>
       <details class="faq-details">
         <summary>Words or buttons too small?</summary>
         <p class="note">Turn on <strong>Easy reading</strong> in
-          <strong>Settings → Advanced</strong>. Words and buttons
+          <strong>Settings</strong> (Reading, at the top). Words and buttons
           grow (reading text starts at 17px; A− / A+ run about
           12–32px, Easy reading lifts to at least 28px and
           allows 40px, before browser zoom or phone font size),
