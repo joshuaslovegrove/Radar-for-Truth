@@ -11994,3 +11994,4 @@ included; older build order stands above.
 - v636 Ease (Joshua Dec 29 2026, Gemini buildable ease 9.8, Job 2 of 3): Guide Quick reference Study & Settings names the ? keyboard shortcut. APK stays 1.0.17 carrying Web v598. Cache v636.
 - v637 Evidence (Joshua Dec 29 2026, Gemini buildable evidence 9.8, Job 3 of 3): Auditor verse-count intro names Dec 23–26, 2026 BSB comparisons, matching specs and README. APK stays 1.0.17 carrying Web v598. Cache v637.
 - v638 Study (Joshua Dec 29 2026, Gemini buildable study 9.8, Job 1 of 3): Old Testament starter plan — 929 chapters, exactly 1 a day, exact partition, grace/no streaks. APK stays 1.0.17 carrying Web v598. Cache v638.
+- v639 Ease (Joshua Dec 29 2026, Gemini buildable ease 9.8, Job 2 of 3): Guide Jump to an answer gains a Shortcuts chip opening Keyboard shortcuts directly. APK stays 1.0.17 carrying Web v598. Cache v639.
