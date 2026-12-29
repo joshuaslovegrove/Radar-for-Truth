@@ -7,7 +7,12 @@
   pull date was recorded when bundled, so none is claimed;
   fresh bsb.txt copies downloaded for audits Dec 23, 24,
   25, and 26, 2026 diffed against the bundle at 0 mismatches,
-  0 missing, 0 extra. Words, punctuation, and capitalization
+  0 missing, 0 extra. Those later comparisons prove the
+  bundle matches the source as downloaded on those dates;
+  they do not reconstruct the original pull, and no
+  original snapshot date is claimed. The pinned bundle
+  checksum identifies this copy, not an upstream release.
+  Words, punctuation, and capitalization
   are never altered. Bundle checksum and per-book
   chapter/verse counts (66 books, 1,189 chapters, 31,102
   verses) are pinned in README "Text" and in the app under
