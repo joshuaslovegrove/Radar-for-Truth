@@ -1,3 +1,4 @@
+/* Study + ease v605 (Joshua Dec 29 2026, Gemini strict study 8.4 / ease 7.9, lowest first, Job 1 of 3): ebook paragraphs gain bookmark and note parity - each paragraph carries a quiet bookmark toggle (star plus words, never color alone) kept on this device per book, a Note button prefilling Journal with book, page, section, and paragraph (locked journal never prefilled), and Go to bookmark cycles saved paragraphs. Fact-checked standing: Note this page stood, place kept, key words and Scripture chips tap, plain words answer the tap rule, public-domain-only (Utley out). APK 1.0.17/v598. Cache v605. */
 /* Accessibility + first-time v604 (Joshua Dec 29 2026, Gemini strict accessibility 7.9 / first-time 7.8, lowest first, Job 3 of 3): Prose reading already stood in core Settings before Advanced and on the first-run legend (Gemini read it as Advanced - not so) - the road now says so plainly: Settings label names no button per word, first-run button carries its screen-reader label before any script runs, Guide names the Settings road. Default stays Off by reader choice; one tap on the first line turns it on. APK 1.0.17/v598. Cache v604. */
 /* Study + ease v603 (Joshua Dec 29 2026, Gemini strict study 8.3 / ease 7.8, lowest first, Job 2 of 3): cold ebook Load & search chip now names the book file size before the tap (Pilgrim about 312 KB, All of Grace about 183 KB), the shelf pill names it while the book stands unloaded, and the loading line repeats it - no surprise download on cellular. Fact-checked standing: ebook text searched only once loaded or on the reader tap, tap rule at page top, plain words answer, Note this page stands. Public-domain-only. APK 1.0.17/v598. Cache v603. */
 /* Evidence + honesty v602 (Joshua Dec 29 2026, Gemini strict evidence 9.0 docked, lowest first, Job 1 of 3): README changelog v590-v601 stood buried out of order under Design hierarchy - recent releases now under their own Changelog heading sorted oldest first with a top pointer; 411 data files / 419 total with 8 shell files named the same in README and Auditor specs. Fact-checked standing: PBKDF2 async WebCrypto deriveKey, passphrase change prompts fresh encrypted backup, Prose core Settings not Advanced, public-domain-only (Utley out). About Joshua tap. APK 1.0.17/v598. Cache v602. */
@@ -5002,7 +5003,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 604;
+const RADAR_BUILD = 605;
 try {
   document.querySelectorAll(".aa-version")
     .forEach(el => {
@@ -14668,6 +14669,18 @@ function appendEbookText(parent, text, page, def) {
   if (last < text.length)
     appendEbookPlain(parent, text.slice(last), def);
 }
+/* Study + ease v605: ebook paragraph marks. */
+function ebookMarks(def) {
+  const all = store.get("ebookMarks", {});
+  const list = all && Array.isArray(all[def.id]) ? all[def.id] : [];
+  return list.filter(x => typeof x === "string");
+}
+function setEbookMarks(def, list) {
+  const all = store.get("ebookMarks", {});
+  const next = all && typeof all === "object" ? { ...all } : {};
+  next[def.id] = list;
+  store.set("ebookMarks", next);
+}
 function renderEbooks(page, bookId) {
   const panel = $("studySeedPanel-ebooks");
   if (!panel) return;
@@ -14778,6 +14791,31 @@ function renderEbooks(page, bookId) {
       }
     });
     out.appendChild(noteBtn);
+    const marksNow = ebookMarks(def);
+    if (marksNow.length) {
+      const goMark = document.createElement("button");
+      goMark.type = "button";
+      goMark.className = "btn ebook-go-bookmark";
+      goMark.textContent = "\u2605 Go to bookmark (" +
+        marksNow.length + ")";
+      goMark.addEventListener("click", () => {
+        const cur = ebookMarks(def);
+        if (!cur.length) return;
+        const idx = Number(store.get("ebookMarkCursor", 0)) || 0;
+        const target = cur[idx % cur.length];
+        store.set("ebookMarkCursor", idx + 1);
+        const secN = Number(target.split("-")[0]);
+        const secIdx = book.sections.findIndex(x => x.n === secN);
+        if (secIdx < 0) return;
+        renderEbooks(Math.floor(secIdx / def.pageSections), def.id);
+        setTimeout(() => {
+          const el = document.getElementById("ebook-para-" + target);
+          if (el) { el.scrollIntoView({ block: "center" });
+            el.classList.add("ebook-para-marked-flash"); }
+        }, 350);
+      });
+      out.appendChild(goMark);
+    }
     const nav = () => {
       const row = document.createElement("div");
       row.className = "ebook-nav";
@@ -14837,8 +14875,10 @@ function renderEbooks(page, bookId) {
       secHead.className = "ebook-section-head";
       secHead.textContent = sec.heading || "§" + sec.n;
       secEl.appendChild(secHead);
-      sec.paras.forEach(text => {
+      sec.paras.forEach((text, paraIdx) => {
+        const paraId = sec.n + "-" + paraIdx;
         const p = document.createElement("p");
+        p.id = "ebook-para-" + paraId;
         const letters = text.replace(/[^A-Za-z]/g, "");
         const caps = text.replace(/[^A-Z]/g, "").length;
         p.className = letters.length > 40 &&
@@ -14846,6 +14886,40 @@ function renderEbooks(page, bookId) {
           ? "ebook-sidenote" : "ebook-para";
         appendEbookText(p, text, ebookPage, def);
         secEl.appendChild(p);
+        const markRow = document.createElement("div");
+        markRow.className = "ebook-para-actions";
+        const marked = ebookMarks(def).includes(paraId);
+        const markBtn = document.createElement("button");
+        markBtn.type = "button";
+        markBtn.className = "btn ebook-para-bookmark";
+        markBtn.setAttribute("aria-pressed", marked ? "true" : "false");
+        markBtn.textContent = marked ? "\u2605 Bookmarked" : "\u2606 Bookmark paragraph";
+        markBtn.setAttribute("aria-label", (marked ? "Remove bookmark from" : "Bookmark") +
+          " paragraph " + (paraIdx + 1) + " of section " + sec.n +
+          " in " + def.title);
+        markBtn.addEventListener("click", () => {
+          const list = ebookMarks(def);
+          setEbookMarks(def, list.includes(paraId)
+            ? list.filter(x => x !== paraId) : [...list, paraId]);
+          renderEbooks(ebookPage, def.id);
+        });
+        const paraNote = document.createElement("button");
+        paraNote.type = "button";
+        paraNote.className = "btn ebook-para-note";
+        paraNote.textContent = "\u270e Note paragraph";
+        paraNote.addEventListener("click", () => {
+          const label = def.title + " \u2014 page " + (ebookPage + 1) +
+            ", section " + sec.n + ", paragraph " + (paraIdx + 1) + ": ";
+          showView("journal");
+          if (!journalLockedNow() && els.journalText &&
+              !els.journalText.value.startsWith(label)) {
+            els.journalText.value = label + els.journalText.value;
+            els.journalText.dispatchEvent(new Event("input", { bubbles: true }));
+            els.journalText.focus();
+          }
+        });
+        markRow.append(markBtn, paraNote);
+        secEl.appendChild(markRow);
       });
       out.appendChild(secEl);
     });
@@ -47831,7 +47905,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v604";
+const OFFLINE_CACHE = "radar-reference-completion-v605";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library

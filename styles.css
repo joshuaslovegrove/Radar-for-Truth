@@ -8156,3 +8156,8 @@ html[data-easy="on"] .tier-mark-btn, html[data-easy="on"] .ebook-keyword{min-hei
    at 400% zoom instead of clipping. */
 #updateNote{z-index:130;flex-wrap:wrap;max-height:80dvh;overflow:auto}
 .storage-failure{flex-wrap:wrap;max-height:80dvh;overflow:auto}
+
+/* Study + ease v605 ebook paragraph marks */
+.ebook-para-actions{display:flex;gap:8px;flex-wrap:wrap;margin:-6px 0 14px}
+.ebook-para-bookmark,.ebook-para-note{font-size:.85em;padding:4px 10px;min-height:36px}
+.ebook-para-marked-flash{outline:2px solid currentColor;outline-offset:3px}
