@@ -1,3 +1,4 @@
+/* Ease v645 (Joshua Dec 29 2026, Meta audit lowest buildable, Job 2 of 3): plain-verb audit - one name per thing: Show all word tools replaces Open everything now, Study and Library choices replace seeds in labels, saved words replace seeds in privacy copy, smaller downloads replace smaller packs, Word replaces Word (Seed). APK 1.0.18/v643. Cache v645. */
 /* First-time v644 (Joshua Dec 29 2026, Meta audit lowest buildable, Job 1 of 3): Level naming waits until after the first dive - the panel Level pill rests while the 30-second coach runs, and the Done line names the Level you are in and where to change it. APK 1.0.18/v643. Cache v644. */
 /* Study v643 (Joshua Dec 29 2026, Gemini buildable study 9.8, Job 3 of 3): Reading Plans subtitle names whole-Bible 90 / 180 / 365 / 730-day lengths beside the five partial starter plans before opening Choose a plan. APK 1.0.17/v598. Cache v643. */
 /* Evidence v642 (Joshua Dec 29 2026, Gemini buildable evidence 9.8, Job 2 of 3): Sources Technical details names Reader's view and Reader Mode presenting the exact same BSB text, no second Bible bundled. APK 1.0.17/v598. Cache v642. */
@@ -5042,7 +5043,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 644;
+const RADAR_BUILD = 645;
 try {
   document.querySelectorAll(".aa-version")
     .forEach(el => {
@@ -11205,9 +11206,9 @@ function buildLockedSeed(kind) {
   const openBtn = document.createElement("button");
   openBtn.type = "button";
   openBtn.className = "btn secondary-action locked-seed-open";
-  openBtn.textContent = "Open everything now";
+  openBtn.textContent = "Show all word tools";
   openBtn.setAttribute("aria-label",
-    "Open everything in the Word Panel now");
+    "Show all word tools in the Word Panel now");
   openBtn.addEventListener("click", () =>
     classroomOpenEverything());
   wrap.append(row, line, openBtn);
@@ -48802,7 +48803,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v644";
+const OFFLINE_CACHE = "radar-reference-completion-v645";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library

@@ -1,5 +1,5 @@
 /* First-time v644 (Joshua Dec 29 2026, Meta audit lowest buildable, Job 1 of 3): Level naming waits until after the first dive - the panel Level pill rests while the 30-second coach runs, and the Done line names the Level you are in and where to change it. APK 1.0.18/v643. Cache v644. */
-/* v642 /* Evidence v642 (Joshua Dec 29 2026, Gemini buildable evidence 9.8, Job 2 of 3): Sources Technical details names Reader's view and Reader Mode presenting the exact same BSB text, no second Bible bundled. APK 1.0.17/v598. Cache v642. (build announcement 642). */
+/* Ease v645 (Joshua Dec 29 2026, Meta audit lowest buildable, Job 2 of 3): plain-verb audit - one name per thing: Show all word tools replaces Open everything now, Study and Library choices replace seeds in labels, saved words replace seeds in privacy copy, smaller downloads replace smaller packs, Word replaces Word (Seed). APK 1.0.18/v643. Cache v645. */
 /* v641 /* Ease v641 (Joshua Dec 29 2026, Gemini buildable ease 9.8, Job 1 of 3): Guide Jump to an answer gains a Prose reading chip opening Screen reader? Prose reading directly, so screen-reader and keyboard readers find Alt+P plain text without hunting. APK 1.0.17/v598. Cache v641. (build announcement 641). */
 /* v640 /* Evidence v640 (Joshua Dec 29 2026, Gemini buildable evidence 9.8, Job 3 of 3) (build announcement 640). */
 /* v639 /* Ease v639 (Joshua Dec 29 2026, Gemini buildable ease 9.8, Job 2 of 3) (build announcement 639). */
@@ -969,7 +969,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v644";
+const CACHE = "radar-reference-completion-v645";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
@@ -1049,7 +1049,7 @@ self.addEventListener("activate", e => {
          claim() already fired. */
       try {
         client.postMessage({ type: "radar-build-active",
-          build: 644 });
+          build: 645 });
       } catch (e) { /* tab already gone */ }
     })).catch(() => {})));
 });
