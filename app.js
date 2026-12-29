@@ -1,3 +1,4 @@
+/* Destination identity v586 (Joshua Dec 29 2026 12:55 AM): a typed reference lands where the reader meant — spaced numbered abbreviations (1 Sam, 1 Cor, 2 Tim, 1 Pet, 1 Jn) parse like their closed forms, single-chapter books take the verse form readers actually write (Jude 5 is Jude 1:5, never a chapter that does not stand with the nearest place offered instead), a pasted reference keeps its destination through wrapping punctuation ((John 3:16), John 3:16,), and Song of Songs / Mt / Ex stand beside the other names. A collection's identity ignores letter case — Hope and hope are one collection with refs unioned, never two that look alike or one silently hiding the other's verses — and Merge validates collection refs against the real verse count. Fact-checked standing: share/copy exact BSB with citation and blank named, install/update identity with update-over-top, search status and drawer aria-expanded announced, attribution at point of use, storage quota refusal named with export road. Cache v586. */
 /* Trust paths v585 (Joshua Dec 29 2026 12:49 AM): phrase search through the inverted index now agrees with the scan — compound parts (daughter-in-law) are indexed as phrase candidates and verified against exact normalized text, single-word results still prove a standalone token so the standalone rule stands, and a phrase whose first word is hyphenated or numeric finds its candidates instead of none; collections survive Merge (union by name, refs unioned) instead of the local copy silently winning whole, backup counts name collections, and collections/bookmarks alone count as work worth offering Merge for. Fact-checked standing: backup damage check and atomic restore, older-tab fence, Compare BSB anchor and tier identity, saved-trail build/caution snapshot, offline partial named, Listen token sync. Cache v585. */
 /* Learning playback v583 (Joshua Dec 29 2026 12:34 AM): plan progress fresh-reads before every mutation and on another tab's save, so two tabs can no longer overwrite each other's check marks from a stale in-memory copy; an impossible calendar date (Feb 31 in an imported backup) is refused instead of silently rolling into March; Foundations checking expands common contractions (don't = do not) while wrong order and omitted required words still fail; a Listen voice that dies silently while the page stands visible (call, Bluetooth drop) pauses named interrupted instead of claiming Listening; download and library-check progress update the screen every file but announce only at milestones and the finish, never hundreds of queued announcements; plan toggle and picker keep keyboard focus across the re-render. Fact-checked standing: plan portions partition 1,189 chapters and next portion comes from check marks not the calendar, compare tiers keep BSB anchor and own identity with missing-shard named, offline counts read the actual cache with partially-cleared named and retry skipping verified files, Listen token/interruption sync stands. Cache v583. */
 /* Audio sync v582 (Joshua Dec 29 2026 12:26 AM): the cache-migration finding is stale — activation has retained the old Radar cache whole on any copy failure since v571, and smoke now pins that exact guard. Real gaps fixed: Listen returning from the background checks the voice is actually speaking — a silently dead utterance pauses named interrupted at its verse instead of claiming Listening over silence; changing the voice applies like changing speed (current verse re-speaks, paused resumes in the new voice); Listen state changes announce through a screen-reader status (the visible status sat in the hidden bar while the mini-player stood); download progress names failures so far instead of counting them as plain progress. Fact-checked standing: provenance labels at point of use (STEPBible TAHOT/TAGNT credit, BDB 1906, Abbott-Smith 1922, Thayer 1889, Easton/Smith dated), download completion digest-verified before kept, dictation explicit with browser-maker warning, external links labeled. Cache v582. */
@@ -4983,7 +4984,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 585;
+const RADAR_BUILD = 586;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -18726,7 +18727,7 @@ function renderChapter() {
 
 /* ---------- @ reference chips in plain text ---------- */
 const ABBREV = {
-  gen: "Genesis", exod: "Exodus", exo: "Exodus", lev: "Leviticus", num: "Numbers",
+  gen: "Genesis", exod: "Exodus", exo: "Exodus", ex: "Exodus", lev: "Leviticus", num: "Numbers",
   deut: "Deuteronomy", deu: "Deuteronomy", josh: "Joshua", jos: "Joshua",
   judg: "Judges", jdg: "Judges", rut: "Ruth",
   "1sam": "1 Samuel", "1sa": "1 Samuel", "2sam": "2 Samuel", "2sa": "2 Samuel",
@@ -18735,11 +18736,12 @@ const ABBREV = {
   ezr: "Ezra", neh: "Nehemiah", esth: "Esther", est: "Esther",
   ps: "Psalm", psa: "Psalm", psalms: "Psalm", prov: "Proverbs", pro: "Proverbs",
   eccl: "Ecclesiastes", ecc: "Ecclesiastes", song: "Song of Solomon", sng: "Song of Solomon",
+  "song of songs": "Song of Solomon", canticles: "Song of Solomon",
   isa: "Isaiah", jer: "Jeremiah", lam: "Lamentations", ezek: "Ezekiel", eze: "Ezekiel",
   dan: "Daniel", hos: "Hosea", jol: "Joel", amo: "Amos", obad: "Obadiah", oba: "Obadiah",
   jon: "Jonah", mic: "Micah", nah: "Nahum", hab: "Habakkuk", zeph: "Zephaniah", zep: "Zephaniah",
   hag: "Haggai", zech: "Zechariah", zec: "Zechariah", mal: "Malachi",
-  matt: "Matthew", mat: "Matthew", mrk: "Mark", luk: "Luke", jhn: "John", jn: "John",
+  matt: "Matthew", mat: "Matthew", mt: "Matthew", mrk: "Mark", luk: "Luke", jhn: "John", jn: "John",
   act: "Acts", rom: "Romans",
   "1cor": "1 Corinthians", "1co": "1 Corinthians", "2cor": "2 Corinthians", "2co": "2 Corinthians",
   gal: "Galatians", eph: "Ephesians", phil: "Philippians", php: "Philippians", col: "Colossians",
@@ -18755,7 +18757,13 @@ BOOKMETA.forEach((meta, i) => {
   BOOK_KEYS.push({ key: meta.name.toLowerCase().replace(/\s+/g, ""), idx: i });
 });
 Object.entries(ABBREV).forEach(([abbr, name]) => {
-  BOOK_KEYS.push({ key: abbr, idx: BOOKMETA.findIndex(b => b.name === name) });
+  const idx = BOOKMETA.findIndex(b => b.name === name);
+  BOOK_KEYS.push({ key: abbr, idx });
+  /* Destination identity v586: the spaced form
+     readers write — "1 Sam", "1 Cor", "2 Tim" —
+     lands on the same book as "1Sam". */
+  if (/^\d/.test(abbr))
+    BOOK_KEYS.push({ key: abbr[0] + " " + abbr.slice(1), idx });
 });
 BOOK_KEYS.sort((a, b) => b.key.length - a.key.length);
 
@@ -18935,7 +18943,12 @@ function suggestedReference(input, requireVerse) {
 function parseReference(input) {
   const s = " " + normalizeDigits(input).toLowerCase()
     .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
-    .replace(/\./g, "").replace(/\s+/g, " ").trim() + " ";
+    .replace(/\./g, "").replace(/\s+/g, " ").trim()
+    /* Destination identity v586: a pasted reference
+       keeps its destination through the punctuation
+       it arrived in — "(John 3:16)", "John 3:16,". */
+    .replace(/^[([\{"'\u201c\u2018]+/, "")
+    .replace(/[)\]}.,;:!?'\"\u201d\u2019]+$/, "") + " ";
   for (const { key, idx } of BOOK_KEYS) {
     const pos = s.indexOf(" " + key + " ");
     let at = -1, keyLen = 0;
@@ -18951,12 +18964,23 @@ function parseReference(input) {
     if (!m) continue;
     const cap = n => Math.max(-999999,
       Math.min(999999, Number(n) || 0));
-    const ch = cap(m[1]);
-    const v = m[2] ? cap(m[2]) : 1;
+    let ch = cap(m[1]);
+    let v = m[2] ? cap(m[2]) : 1;
     let endCh = ch, endV = v;
     if (m[4]) {
       if (m[3]) { endCh = cap(m[3]); endV = cap(m[4]); }
       else endV = cap(m[4]);
+    }
+    /* Destination identity v586: a one-chapter book
+       takes the verse form readers write — "Jude 5"
+       is Jude 1:5, "Jude 5-7" the range — never a
+       chapter that does not stand. An out-of-range
+       verse still gets the plain range answer. */
+    if (!m[2] && !m[3] && BOOKMETA[idx].chapters === 1 &&
+        ch > 1) {
+      v = ch; ch = 1;
+      endCh = 1;
+      if (!m[4]) endV = v;
     }
     return { bookIdx: idx, ch, v, endCh, endV };
   }
@@ -45428,9 +45452,11 @@ function mergeBackupData(local, incoming) {
       if (!col || typeof col.name !== "string") return;
       const name = col.name.trim().slice(0, 40);
       if (!name) return;
-      let kept = byName.get(name);
+      /* Destination identity v586: case is not
+         identity — "Hope" merges into "hope". */
+      let kept = byName.get(name.toLowerCase());
       if (!kept) { kept = { name, refs: [] };
-        byName.set(name, kept); }
+        byName.set(name.toLowerCase(), kept); }
       (Array.isArray(col.refs) ? col.refs : [])
         .forEach(r => {
           if (!Array.isArray(r) || r.length < 3) return;
@@ -45439,7 +45465,8 @@ function mergeBackupData(local, incoming) {
           const meta = BOOKMETA[ref[0]];
           if (!meta || ref[1] < 1 ||
               ref[1] > meta.chapters ||
-              ref[2] < 1 || ref[2] > 200) return;
+              ref[2] < 1 ||
+              ref[2] > verseCount(ref[0], ref[1])) return;
           if (!kept.refs.some(x =>
               x.join(".") === ref.join(".")))
             kept.refs.push(ref);
@@ -46889,7 +46916,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v585";
+const OFFLINE_CACHE = "radar-reference-completion-v586";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
@@ -50570,21 +50597,29 @@ function contextMiniCards(label) {
        BSB, duplicates fold to one. */
     const list = store.get("collections", []);
     if (!Array.isArray(list)) return [];
-    const seenNames = new Set();
-    return list.filter(x => x &&
-      typeof x.name === "string" && x.name.trim() &&
-      !seenNames.has(x.name.trim()) &&
-      seenNames.add(x.name.trim()))
-      .map(x => {
-        const seenRefs = new Set();
-        const refs = (Array.isArray(x.refs) ? x.refs : [])
-          .filter(r => Array.isArray(r) &&
+    /* Destination identity v586: a collection's
+       identity ignores letter case — "Hope" and
+       "hope" are one collection, refs unioned,
+       never two that look alike or one silently
+       hiding the other's verses. */
+    const byName = new Map();
+    list.forEach(x => {
+      if (!x || typeof x.name !== "string" ||
+          !x.name.trim()) return;
+      const name = x.name.trim().slice(0, 40);
+      const key = name.toLowerCase();
+      let kept = byName.get(key);
+      if (!kept) { kept = { name, refs: [] };
+        byName.set(key, kept); }
+      (Array.isArray(x.refs) ? x.refs : []).forEach(r => {
+        if (Array.isArray(r) &&
             refInRange(r[0], r[1], r[2], r[2]) &&
-            !seenRefs.has(r.join(".")) &&
-            seenRefs.add(r.join(".")))
-          .map(r => [r[0], r[1], r[2]]);
-        return { name: x.name.trim().slice(0, 40), refs };
+            !kept.refs.some(y =>
+              y.join(".") === r.slice(0, 3).join(".")))
+          kept.refs.push([r[0], r[1], r[2]]);
       });
+    });
+    return Array.from(byName.values());
   }
   function paintCollections() {
     const body = $("collectionsBody");
@@ -50622,7 +50657,8 @@ function contextMiniCards(label) {
       const name = input.value.trim().replace(/^#/, "");
       if (!name) return;
       const list = collections();
-      if (!list.some(x => x.name === name))
+      if (!list.some(x => x.name.toLowerCase() ===
+          name.toLowerCase()))
         list.push({ name, refs: [] });
       store.set("collections", list);
       paintCollections();
