@@ -1,3 +1,4 @@
+/* Evidence v640 (Joshua Dec 29 2026, Gemini buildable evidence 9.8, Job 3 of 3): Sources Technical details names Majority (MSB) Byzantine companion alongside BSB, Literal and Annotated early drafts labeled — matching methodology and Auditor specs. APK 1.0.17/v598. Cache v640. */
 /* Ease v639 (Joshua Dec 29 2026, Gemini buildable ease 9.8, Job 2 of 3): Guide Jump to an answer gains a Shortcuts chip at the end opening Keyboard shortcuts directly, so / Ctrl/Cmd K Alt+P ? are discoverable in the primary jump path. APK 1.0.17/v598. Cache v639. */
 /* Study v638 (Joshua Dec 29 2026, Gemini buildable study 9.8, Job 1 of 3): Old Testament starter plan — Genesis to Malachi = 929 chapters, exactly 1 a day, exact partition none skipped/doubled, grace/no streaks, finished words name Genesis 1 through Malachi 4, backup/merge accept 929. APK 1.0.17/v598. Cache v638. */
 /* Evidence v637 (Joshua Dec 29 2026, Gemini buildable evidence 9.8, Job 3 of 3): Auditor verse-count table intro names all four fresh BSB comparisons Dec 23-26, 2026, matching Auditor specs and README. APK 1.0.17/v598. Cache v637. */
@@ -5037,7 +5038,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 639;
+const RADAR_BUILD = 640;
 try {
   document.querySelectorAll(".aa-version")
     .forEach(el => {
@@ -48789,7 +48790,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v639";
+const OFFLINE_CACHE = "radar-reference-completion-v640";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
