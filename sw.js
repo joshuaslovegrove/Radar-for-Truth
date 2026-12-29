@@ -1,3 +1,4 @@
+/* v557 Context preservation (build announcement 557). */
 /* v556 Transitions (build announcement 556). */
 /* v555 Study tab (build announcement 555). */
 /* v552 Panel fix (build announcement 552). */
@@ -900,7 +901,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v556";
+const CACHE = "radar-reference-completion-v557";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
@@ -965,7 +966,7 @@ self.addEventListener("activate", e => {
          claim() already fired. */
       try {
         client.postMessage({ type: "radar-build-active",
-          build: 556 });
+          build: 557 });
       } catch (e) { /* tab already gone */ }
     })).catch(() => {}));
 });

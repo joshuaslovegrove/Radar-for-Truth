@@ -1,3 +1,4 @@
+/* Context preservation v557 (Joshua Dec 28 2026 9:48 PM): external Listen interruption pauses at the verse instead of stuck playing; Resume re-speaks it. Fact-checked standing: topic/branch/search back with scroll, root context, chapter clamps, journal drafts/delete two-tap, export filename confirmation, offline unavailable named, compare BSB untouched, kid switch place, invalid links named nearest-true, empty note refused, invalid restore refused. Cache v557. */
 /* Transitions v556 (Joshua Dec 28 2026 9:41 PM): topic verses stand before Read-together toggle, Export button plain backup file. Fact-checked standing: concordance grouped by book, Listen Finished named, search back exact, journal verse attached, Continue actual place, restore explicit, offline named, Foundations editorial. Cache v556. */
 /* Study tab v555 (Joshua Dec 28 2026): Topics
    seed leads Discover, collections fold rests
@@ -4878,7 +4879,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 556;
+const RADAR_BUILD = 557;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -20704,9 +20705,19 @@ function speakListenVerse(v) {
     utt.onerror = event => {
       if (token !== listen.token) return;
       const err = event && event.error;
-      /* Our own cancel (stop, jump, speed change) reports
-         as interrupted/canceled — not a failure. */
-      if (err === "interrupted" || err === "canceled") return;
+      /* Our own cancel (stop, jump, speed change) bumps
+         the token first, so interrupted/canceled with the
+         current token is an outside interruption (call,
+         app switch): pause at this verse, named paused,
+         Resume re-speaks it whole — never stuck playing
+         silence. Context preservation v557. */
+      if (err === "interrupted" || err === "canceled") {
+        if (listen.mode === "playing") {
+          listen.restartOnResume = true;
+          pauseListen("interrupted");
+        }
+        return;
+      }
       failListen();
     };
     try {
@@ -20746,7 +20757,13 @@ function speakListenVerse(v) {
     utt.onerror = event => {
       if (token !== listen.token) return;
       const err = event && event.error;
-      if (err === "interrupted" || err === "canceled") return;
+      if (err === "interrupted" || err === "canceled") {
+        if (listen.mode === "playing") {
+          listen.restartOnResume = true;
+          pauseListen("interrupted");
+        }
+        return;
+      }
       speakContext();
     };
     try {
@@ -45671,7 +45688,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v556";
+const OFFLINE_CACHE = "radar-reference-completion-v557";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
