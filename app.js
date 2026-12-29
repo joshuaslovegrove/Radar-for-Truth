@@ -1,3 +1,9 @@
+/* Ease fix v548 (Joshua Dec 28 2026 8:40 PM):
+   Start here pill opens Guide, New here three
+   steps lead Guide before Mission, coach step 1
+   shortened, Level label names how much shows.
+   Coach discoverable first open, Settings/backup
+   deferred fact-checked standing. Cache v548. */
 /* Review fix real v547 (Joshua Dec 28 2026 8:27 PM):
    shell place pill matches Matthew 6 welcome (deep
    link rewrites it), doctrine subtitle names one
@@ -4815,7 +4821,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 547;
+const RADAR_BUILD = 548;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -11176,10 +11182,8 @@ function firstChapterText() {
   if (firstChapter.step === 1) {
     return kid
       ? "Step 1 of 3 \u2014 Tap \u201ckingdom\u201d in Matthew 6:33."
-      : "Step 1 of 3 \u2014 Read a verse: Matthew " +
-        "6:33, where Jesus lands His teaching on " +
-        "worry. Then tap \u201ckingdom\u201d \u2014 every " +
-        "word opens like this.";
+      : "Start here \u2014 Step 1 of 3: Read " +
+        "Matthew 6:33, then tap \u201ckingdom.\u201d";
   }
   if (firstChapter.step === 2) {
     return kid
@@ -45626,7 +45630,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v547";
+const OFFLINE_CACHE = "radar-reference-completion-v548";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library

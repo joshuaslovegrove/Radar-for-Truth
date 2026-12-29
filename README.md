@@ -11891,3 +11891,4 @@ meet Pills and Points, not this stack.
   Study Quiet Read; Journal note and Save;
   Guide mission; Settings four controls;
   dive word, Plain sense, Root, Save.
+- v548 ease fix: top Guide pill now Start here (30-second introduction), New here three steps lead the Guide before Mission, first coach step shortened to one line, Settings Level label names how much shows. Fact-checked standing: coach stands on first open with kingdom pulse and Skip, Settings compact core with Advanced folded, backup/offline deferred behind seed pills, defaults read immediately. Cache v548.

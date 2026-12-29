@@ -76,7 +76,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
        Opens How to Use directly; Back returns exact place. -->
   <div class="trust-bar"><span>Exact BSB text · Sources labeled · No guessed meanings · No account</span></div>
   <button id="helpBtn" class="btn help-btn" type="button"
-    aria-label="Guide — how to use Radar">Guide</button>
+    aria-label="Start here — Guide, 30-second introduction">Start here</button>
   <button id="placePillBtn" class="btn secondary-action place-pill" type="button"
     aria-haspopup="true" aria-expanded="false"
     aria-label="Now reading Matthew chapter 6. Tap to choose a book and chapter.">Matthew 6 ▾</button>
@@ -139,7 +139,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         </div>
       </div>
       <div class="settings-core-row settings-choice-row level-choice-row">
-        <span class="settings-switch-label" id="aaDiveModeLabel">Level</span>
+        <span class="settings-switch-label" id="aaDiveModeLabel">Level <span class="settings-effect">how much shows</span></span>
         <div class="aa-row dive-mode-row settings-choice-control" role="group" aria-labelledby="aaDiveModeLabel">
           <button id="diveModeKid" class="btn aa-third" type="button" aria-pressed="false" aria-label="Level: Kid">Kid</button>
           <button id="diveModeLight" class="btn aa-third" type="button" aria-pressed="true" aria-label="Level: Guided">Guided</button>
@@ -226,7 +226,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         <button id="settingsListenSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Listen</strong><span id="settingsListenStatus">Normal speed</span></button>
         <button id="settingsBackupSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Backup</strong><span id="settingsBackupStatus">Your copy, your hands</span></button>
         <button id="settingsOfflineSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Offline</strong><span id="settingsOfflineStatus">Offline: checking…</span></button>
-        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v547 · licenses</span></button>
+        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">v548 · licenses</span></button>
         <button id="howtoBtn" class="settings-seed-pill settings-guide-seed" type="button"
           data-guide-context="settings" aria-haspopup="dialog"
           aria-expanded="false" aria-controls="seedPopup"
@@ -460,7 +460,7 @@ What happened, or what I wish for:</textarea>
       </div>
       <div id="settingsSourcesBody" class="settings-popup-body hidden">
         <p class="study-popup-intro">Sources labeled · never guessed.</p>
-        <p class="aa-version">Radar for Truth — v547</p>
+        <p class="aa-version">Radar for Truth — v548</p>
         <p class="note"><button class="btn check-android-update" type="button">Check for a newer Android app</button> — tap only; nothing sent.</p>
         <p class="note check-android-status" role="status"></p>
       <div class="sources-short">
@@ -1891,6 +1891,18 @@ What happened, or what I wish for:</textarea>
       <!-- Mission + why BSB v337; mission pill v339 (Joshua Dec 26, 2026 4:15 PM):
            stated mission stands where a reader lands in the Guide;
            full points in the Mission & why the BSB seed below. -->
+      <section class="guide-start" id="guideStart" aria-label="New here">
+        <h3>New here? Three steps, 30 seconds</h3>
+        <ol>
+          <li><strong>Read a verse</strong> — Matthew 6:33.</li>
+          <li><strong>Tap a word</strong> — try <strong>kingdom</strong>.</li>
+          <li><strong>Understand and apply it</strong> — Plain sense, Save.</li>
+        </ol>
+        <details class="honesty-fold">
+          <summary>Levels — one goal each</summary>
+          <p class="note">Kid — retell the story. Guided — learn the tools with a teacher. Expand — study one word whole in plain words. Reference — trace the evidence yourself, complete deep dive. No streaks, no guilt; level up when it feels done, your call. Level changes how much shows; BSB words never change. Level is depth of digging, never spiritual maturity or intelligence — move between Levels freely, any time.</p>
+        </details>
+      </section>
       <section class="guide-mission" aria-label="Our mission">
         <h3>Mission</h3>
         <p><strong>Help everyday readers know what the Bible
@@ -1937,18 +1949,6 @@ What happened, or what I wish for:</textarea>
            8:05 PM): mission + principles lead; walks,
            Trail, Settings, chips, and topics stand one
            level deeper so Guide orients, not competes. -->
-      <section class="guide-start" id="guideStart" aria-label="New here">
-        <h3>New here? Three steps, 30 seconds</h3>
-        <ol>
-          <li><strong>Read a verse</strong> — Matthew 6:33.</li>
-          <li><strong>Tap a word</strong> — try <strong>kingdom</strong>.</li>
-          <li><strong>Understand and apply it</strong> — Plain sense, Save.</li>
-        </ol>
-        <details class="honesty-fold">
-          <summary>Levels — one goal each</summary>
-          <p class="note">Kid — retell the story. Guided — learn the tools with a teacher. Expand — study one word whole in plain words. Reference — trace the evidence yourself, complete deep dive. No streaks, no guilt; level up when it feels done, your call. Level changes how much shows; BSB words never change. Level is depth of digging, never spiritual maturity or intelligence — move between Levels freely, any time.</p>
-        </details>
-      </section>
       <h3>Find an answer</h3>
       <div class="guide-search">
         <label for="guideFilter"><strong>Search</strong></label>
