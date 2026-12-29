@@ -1,3 +1,4 @@
+/* Runtime recovery v572 (Joshua Dec 28 2026 11:24 PM): HTML error pages with a success status are never cached as shards or core files and a poisoned kept entry reads as a miss so it heals online; cache fallback reads only retained radar- data shards, never another app on this origin or a stale shell; offline counts, check, and download-skip see retained shards, so status matches what actually serves; share stubs never overwrite the shell entry and a failed navigation falls back to the kept shell. Fact-checked standing: multi-tab update fence and busy note, HTTP errors never cached, quota refusal named with recovery, deep-link invalid parts named, long-session listeners wired once. Trail not edited. Cache v572. */
 /* Cache migration v571 (Joshua Dec 28 2026 11:18 PM): service-worker activation retains the old Radar cache whole when any data-shard copy fails or cannot be proven in the new cache, deleting only after complete verified migration; activation touches only radar- caches, never other apps sharing this origin. Fetch prefers the current cache, falling back to a retained old cache so offline shards keep serving. Fact-checked standing: storage persist/quota refusal named, Secure Folder portability documented v570, clearing-site-data warning named, old-backup import validated, magnification/Easy Reading, search/concordance counting rule named v564. Cache v571. */
 /* Verification v570 (Joshua Dec 28 2026 11:13 PM): Secure Folder lifecycle documented in Guide Android road (folder lock is a second lock, folder copy keeps separate journal/place, export backup before moving, update over top inside folder). Fact-checked standing: CSP meta frame-src none with frame-ancestors not claimed (GitHub Pages cannot set that header here), bidi strip removes override/isolate controls only so Hebrew/Greek stand, journal 120 cap render-only with search/export/restore over every entry, offline partial counts named with top-up, backup validate-before-touch, share titles/filenames carry no note text, canonical BSB shell/stubs byte-exact. Cache v570. */
 /* Privacy retention v569 (Joshua Dec 28 2026 11:06 PM): the 120 journal cap is render-only and now says every match stays saved, nothing pruned; locking also clears the journal recall snippet and Study saved-word return (PIN-locked plain entries surfaced there), savedWordReturns rests while locked; CSP adds frame-src none (no frames in Radar; frame-ancestors cannot ride a meta tag); markdown export strips bidi override controls so imported words cannot spoof direction in a viewer. Fact-checked standing: delete two-tap explicit and search reads fresh, share routes carry Scripture/word help only, request/diagnostic carry version place level device only with do-not-attach-journal named, journal display text nodes, CSP base-uri/form-action/object-src already stood. Cache v569. */
@@ -4900,7 +4901,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 571;
+const RADAR_BUILD = 572;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -15611,8 +15612,16 @@ function prefetchCacheHas(url) {
   if (!window.caches || !window.caches.match) {
     return Promise.resolve(false);
   }
-  return window.caches.match(url)
-    .then(hit => !!hit)
+  /* Runtime recovery v572: only Radar's own
+     caches count as kept — never another app
+     sharing this origin. */
+  return window.caches.keys().then(names =>
+    Promise.all(names
+      .filter(n => n.startsWith("radar-"))
+      .map(n => window.caches.open(n)
+        .then(c => c.match(url))
+        .catch(() => null))))
+    .then(hits => hits.some(Boolean))
     .catch(() => false);
 }
 function prefetchShard(url, load, small, token) {
@@ -46010,7 +46019,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v571";
+const OFFLINE_CACHE = "radar-reference-completion-v572";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
@@ -46553,27 +46562,57 @@ function setupDownloadAll() {
     return d.toLocaleDateString(undefined,
       { year: "numeric", month: "long", day: "numeric" });
   }
-  async function keptCount() {
-    /* v333: one keys() pass counts both tiers —
-       resolves promptly instead of 217 sequential
-       match() calls lingering on checking. */
-    if (!("caches" in window)) return 0;
-    try {
-      const cache = await caches.open(OFFLINE_CACHE);
+  /* Runtime recovery v572: shards retained in an
+     older radar- cache after a failed migration
+     still serve offline, so counts, the library
+     check, and download-skip all read the union
+     of Radar's caches — status matches what the
+     reader can actually open, and a top-up never
+     re-downloads what already stands kept. */
+  let radarCachesPromise = null;
+  function radarCaches() {
+    if (!radarCachesPromise) {
+      radarCachesPromise = caches.keys().then(names =>
+        Promise.all([OFFLINE_CACHE, ...names.filter(n =>
+          n.startsWith("radar-") && n !== OFFLINE_CACHE)]
+          .map(n => caches.open(n).catch(() => null))))
+        .then(list => list.filter(Boolean))
+        .catch(() => []);
+    }
+    return radarCachesPromise;
+  }
+  async function keptMatch(f) {
+    for (const cache of await radarCaches()) {
+      const hit = await cache.match(f,
+        { ignoreSearch: true }).catch(() => null);
+      if (hit) return { cache, hit };
+    }
+    return null;
+  }
+  async function keptSet() {
+    const have = new Set();
+    for (const cache of await radarCaches()) {
       const keys = await Promise.race([
         cache.keys(),
         new Promise((_, reject) =>
           setTimeout(() => reject(new Error("slow")),
             1800))
       ]);
-      const have = new Set(keys.map(req => {
+      keys.forEach(req => {
         try {
-          return decodeURIComponent(
+          have.add(decodeURIComponent(
             new URL(req.url).pathname)
             .replace(/^.*Radar-for-Truth\//, "")
-            .replace(/^\//, "");
-        } catch (e) { return ""; }
-      }));
+            .replace(/^\//, ""));
+        } catch (e) { /* unreadable key: not kept */ }
+      });
+    }
+    return have;
+  }
+  async function keptCount() {
+    if (!("caches" in window)) return 0;
+    try {
+      const have = await keptSet();
       offlineCoreKeptLast = offlineCoreFileList()
         .filter(f => have.has(f)).length;
       return files.filter(f => have.has(f)).length;
@@ -46581,14 +46620,13 @@ function setupDownloadAll() {
       /* Honest fallback: sequential count, still
          exact, only if keys() refused or stalled. */
       try {
-        const cache = await caches.open(OFFLINE_CACHE);
         const hits = await Promise.all(files.map(f =>
-          cache.match(f, { ignoreSearch: true })
-            .then(h => !!h).catch(() => false)));
+          keptMatch(f).then(h => !!h)
+            .catch(() => false)));
         const coreHits = await Promise.all(
           offlineCoreFileList().map(f =>
-            cache.match(f, { ignoreSearch: true })
-              .then(h => !!h).catch(() => false)));
+            keptMatch(f).then(h => !!h)
+              .catch(() => false)));
         offlineCoreKeptLast =
           coreHits.filter(Boolean).length;
         return hits.filter(Boolean).length;
@@ -46609,12 +46647,10 @@ function setupDownloadAll() {
     }
     let books = 0;
     try {
-      const cache = await caches.open(OFFLINE_CACHE);
+      const have = await keptSet();
       for (const b of BOOKMETA) {
-        try {
-          if (await cache.match("data/books/" + b.slug + ".js",
-              { ignoreSearch: true })) books++;
-        } catch (e) {}
+        if (have.has("data/books/" + b.slug + ".js"))
+          books++;
       }
     } catch (e) { books = 0; }
     cacheLine.textContent = books >= BOOKMETA.length
@@ -46731,7 +46767,7 @@ function setupDownloadAll() {
         while (queue.length) {
           const f = queue.shift();
           try {
-            const hit = await cache.match(f, { ignoreSearch: true });
+            const hit = await keptMatch(f);
             if (!hit) {
               const res = await fetch(f, { cache: "reload" });
               if (!res.ok) throw new Error("HTTP " + res.status);
@@ -46787,7 +46823,6 @@ function setupDownloadAll() {
       checkBtn.disabled = true;
       checkStatus.textContent = "Checking kept files\u2026";
       try {
-        const cache = await caches.open(OFFLINE_CACHE);
         const missing = [];
         const damaged = [];
         let checked = 0;
@@ -46796,8 +46831,8 @@ function setupDownloadAll() {
           if (checked % 40 === 0)
             checkStatus.textContent = "Checking kept files\u2026 " +
               checked + " of " + total;
-          const hit = await cache.match(f,
-            { ignoreSearch: true });
+          const found = await keptMatch(f);
+          const hit = found && found.hit;
           if (!hit) { missing.push(f); continue; }
           const pinned = OFFLINE_DATA_DIGESTS[f];
           if (pinned && window.crypto && crypto.subtle) {
@@ -46808,7 +46843,8 @@ function setupDownloadAll() {
               const hex = Array.from(new Uint8Array(hash))
                 .map(b => b.toString(16).padStart(2, "0"))
                 .join("");
-              if (hex !== pinned) damaged.push(f);
+              if (hex !== pinned)
+                damaged.push({ f, cache: found.cache });
             } catch (e) { /* presence already proven */ }
           }
         }
@@ -46817,12 +46853,13 @@ function setupDownloadAll() {
            can actually happen. */
         const canRefetch = navigator.onLine !== false;
         if (canRefetch) {
-          for (const f of damaged) {
-            try { await cache.delete(f,
+          for (const d of damaged) {
+            try { await d.cache.delete(d.f,
               { ignoreSearch: true }); } catch (e) {}
           }
         }
-        const gone = missing.concat(damaged);
+        const gone = missing.concat(
+          damaged.map(d => d.f));
         const coreMissing = offlineCoreFileList()
           .filter(f => gone.includes(f));
         checkStatus.textContent = !gone.length
@@ -46886,8 +46923,7 @@ function setupDownloadAll() {
           while (queue.length) {
             const f = queue.shift();
             try {
-              const hit = await cache.match(f,
-                { ignoreSearch: true });
+              const hit = await keptMatch(f);
               if (!hit) {
                 const res = await fetch(f, { cache: "reload" });
                 if (!res.ok) throw new Error("HTTP " + res.status);
@@ -46960,8 +46996,7 @@ function setupDownloadAll() {
           while (queue.length) {
             const f = queue.shift();
             try {
-              const hit = await cache.match(f,
-                { ignoreSearch: true });
+              const hit = await keptMatch(f);
               if (!hit) {
                 const res = await fetch(f,
                   { cache: "reload" });

@@ -1,3 +1,4 @@
+/* v572 Runtime recovery (build announcement 572). */
 /* v571 Cache migration (build announcement 571). */
 /* v570 Verification (build announcement 570). */
 /* v569 Privacy retention (build announcement 569). */
@@ -913,7 +914,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v571";
+const CACHE = "radar-reference-completion-v572";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
@@ -992,14 +993,56 @@ self.addEventListener("activate", e => {
          claim() already fired. */
       try {
         client.postMessage({ type: "radar-build-active",
-          build: 571 });
+          build: 572 });
       } catch (e) { /* tab already gone */ }
     })).catch(() => {}));
 });
+/* Runtime recovery v572: an HTML error page
+   served with a success status (captive portal,
+   SPA fallback) must never be cached as a
+   Scripture shard or core file, and a poisoned
+   entry already kept is treated as a miss so
+   the next online load heals it. Fallback
+   reads only retained radar- caches and only
+   for data shards — never another app sharing
+   this origin, and never a stale shell beside
+   a new app.js. */
+function isHtmlResponse(res) {
+  const ct = res && res.headers && res.headers.get
+    ? res.headers.get("content-type") || "" : "";
+  return /text\/html/i.test(ct);
+}
+function cacheable(url, res) {
+  return !!(res && res.ok &&
+    (url.pathname.endsWith(".html") ||
+     url.pathname.endsWith("/") ||
+     !isHtmlResponse(res)));
+}
 async function matchCurrent(req, opts) {
+  const url = new URL(
+    typeof req === "string" ? req : req.url,
+    self.location.href);
+  const poisoned = hit => hit &&
+    !url.pathname.endsWith(".html") &&
+    !url.pathname.endsWith("/") &&
+    isHtmlResponse(hit);
   const current = await caches.open(CACHE);
-  return (await current.match(req, opts)) ||
-    caches.match(req, opts);
+  const hit = await current.match(req, opts);
+  if (hit && !poisoned(hit)) return hit;
+  if (!url.pathname.includes("/data/")) return undefined;
+  for (const key of await caches.keys()) {
+    if (key === CACHE || !key.startsWith("radar-")) continue;
+    const kept = await (await caches.open(key))
+      .match(req, opts);
+    if (kept && !poisoned(kept)) return kept;
+  }
+  return undefined;
+}
+async function putCurrent(req, res) {
+  try {
+    const cache = await caches.open(CACHE);
+    await cache.put(req, res);
+  } catch (e) { /* quota: response still serves */ }
 }
 self.addEventListener("fetch", e => {
   if (e.request.method !== "GET") return;
@@ -1019,14 +1062,22 @@ self.addEventListener("fetch", e => {
       matchCurrent(e.request, { ignoreSearch: true }).then(hit => {
         const refresh = fetch(e.request.url, { cache: "no-cache" })
           .then(res => {
-            if (res.ok) {
-              const copy = res.clone();
-              caches.open(CACHE).then(c => c.put(e.request, copy));
+            /* Only the app shell refreshes the shell
+               entry; a share stub or deep-link URL
+               never overwrites it. */
+            if (cacheable(url, res) &&
+                (url.pathname.endsWith("/") ||
+                 url.pathname.endsWith("/index.html"))) {
+              e.waitUntil(putCurrent("index.html",
+                res.clone()));
             }
             return res;
           });
         if (hit) { e.waitUntil(refresh.catch(() => {})); return hit; }
-        return refresh.catch(() => matchCurrent("index.html"));
+        return refresh.then(res => res.ok ? res
+          : matchCurrent("index.html")
+              .then(shell => shell || res))
+          .catch(() => matchCurrent("index.html"));
       })
     );
     return;
@@ -1042,10 +1093,9 @@ self.addEventListener("fetch", e => {
       matchCurrent(e.request).then(hit => {
         const refresh = fetch(e.request.url,
           { cache: "no-cache" }).then(res => {
-            if (res.ok) {
-              const copy = res.clone();
-              caches.open(CACHE).then(c =>
-                c.put(e.request, copy));
+            if (cacheable(url, res)) {
+              e.waitUntil(putCurrent(e.request,
+                res.clone()));
             }
             return res;
           });
@@ -1060,9 +1110,8 @@ self.addEventListener("fetch", e => {
   }
   e.respondWith(
     matchCurrent(e.request).then(hit => hit || fetch(e.request).then(res => {
-      if (res.ok) {
-        const copy = res.clone();
-        caches.open(CACHE).then(c => c.put(e.request, copy));
+      if (cacheable(url, res)) {
+        e.waitUntil(putCurrent(e.request, res.clone()));
       }
       return res;
     }))
