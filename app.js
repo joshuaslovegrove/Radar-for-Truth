@@ -1,3 +1,4 @@
+/* Canonical integrity v565 (Joshua Dec 28 2026 10:42 PM): one delegated outside-tap listener for ? micro-tips (per-tip permanent document listeners accumulated over a long session), Hebrew/Greek original words bidi-isolated so trailing punctuation and numbers never reorder, verify diffs the shell Matthew 6:33 quote and all 61 share-stub verse-1 quotes against the bundled canonical BSB. Fact-checked standing: plan next portion from check marks not calendar, Foundations exact-after-fold (extra or omitted words do not pass), multi-tab recovery/fence, Plain sense labeled Radar's plain words not Scripture, editorial labels with echoes never fulfillment. Cache v565. */
 /* Consistency v564 (Joshua Dec 28 2026 10:35 PM): tier shards prove exact verse counts like the BSB book, plan check marks deduped/clamped so picker and progress agree, Foundations answers fold accents, concordance count names its standalone rule at the result. Fact-checked standing: translation identity in copy/share/print/range and Romans placed label, plan next portion from check marks not calendar (date change cannot skip/duplicate, restart confirmed, other plans keep progress), Foundations case/punctuation/whitespace folded with reveal, first-mention/count basis stated in panel, portion complete creates no journal entry and collection delete keeps notes, PWA update check each load with busy note and older-tab fence. Cache v564. */
 /* Cross-feature v563 (Joshua Dec 28 2026 10:30 PM): blank BSB verses named in Copy/Share/range copy, never empty quotes or silently dropped. Fact-checked standing: tier banner + Copy BSB naming, Listen voice fallback, dictation disclosure at button, Pages anchor on resize/text-size, journal refs conservative capitalized in-range, print/share BSB identity. Cache v563. */
 /* Content integrity v562 (Joshua Dec 28 2026 10:22 PM): book validation proves every chapter's exact verse count (truncated/extra chapter refused, never rendered complete); collections sanitized (malformed imported refs dropped, name never innerHTML, Remove collection two-tap, blank verse named in export); Treasury refs range-checked and blank preview named; storage meter labels quota total and warns near full; print sheet names blank verses. Fact-checked standing: provenance editions at point of use, exact-form canonical search, deep-link token/scroll, audio verse token sync, copy/print BSB identity. Cache v562. */
@@ -4893,7 +4894,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 564;
+const RADAR_BUILD = 565;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -29847,6 +29848,22 @@ function firstMentionPreview(ref, forms) {
    in context, beside the label they explain. Quiet button,
    plain-words popover, closes on ✕, a second tap, or an
    outside tap. Words and shape, never color alone. */
+/* Canonical integrity v565: one delegated outside-tap
+   listener for every ? micro-tip. Before, each rendered
+   tip added its own permanent document click listener,
+   so a long session accumulated hundreds that only
+   checked isConnected and returned. */
+document.addEventListener("click", e => {
+  document.querySelectorAll(
+    ".micro-tip-wrap .micro-tip:not(.hidden)").forEach(tip => {
+    const wrap = tip.closest(".micro-tip-wrap");
+    if (wrap && !wrap.contains(e.target)) {
+      tip.classList.add("hidden");
+      const btn = wrap.querySelector(".micro-tip-btn");
+      if (btn) btn.setAttribute("aria-expanded", "false");
+    }
+  });
+});
 function appendMicroTip(parent, label, text, key) {
   const wrap = document.createElement("span");
   wrap.className = "micro-tip-wrap";
@@ -29966,12 +29983,6 @@ function appendMicroTip(parent, label, text, key) {
     e.stopPropagation();
     setOpen(false);
     btn.focus();
-  });
-  document.addEventListener("click", e => {
-    if (!wrap.isConnected) return;
-    if (!tip.classList.contains("hidden") && !wrap.contains(e.target)) {
-      setOpen(false);
-    }
   });
   tip.append(body, close, hideThis, hideAll, confirm);
   wrap.append(btn, tip);
@@ -45749,7 +45760,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v564";
+const OFFLINE_CACHE = "radar-reference-completion-v565";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library

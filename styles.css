@@ -583,7 +583,8 @@ textarea{
 .bridge-status{margin:0; font-weight:bold}
 .panel-actions{display:flex; gap:8px}
 .panel-body h2{margin:12px 0 4px; font-size:1.45em}
-.panel-body .hebrew{font-size:1.05em; color:var(--muted)}
+/* Canonical integrity v565: original words bidi-isolated */
+.panel-body .hebrew{font-size:1.05em; color:var(--muted); unicode-bidi:isolate}
 .badge{
   display:inline-block; border:2px solid var(--accent); border-radius:999px;
   padding:2px 12px; font-size:.75em; font-weight:bold; margin:6px 6px 6px 0;
@@ -811,7 +812,7 @@ input[type="date"]:focus-visible{outline:4px solid var(--accent); outline-offset
   text-decoration:underline; text-underline-offset:5px;
 }
 .lemma-title{font-size:1.5em; margin:8px 0 4px}
-.lemma-orig{font-size:1.05em; color:var(--muted); margin:4px 0}
+.lemma-orig{font-size:1.05em; color:var(--muted); margin:4px 0; unicode-bidi:isolate}
 .lemma-counts{font-weight:bold; margin:10px 0}
 .lemma-spread{margin:10px 0; line-height:1.6}
 .lemma-verse{border-top:2px solid var(--border); padding:14px 4px}
