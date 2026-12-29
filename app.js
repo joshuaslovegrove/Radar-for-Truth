@@ -1,3 +1,4 @@
+/* Shard completeness v573 (Joshua Dec 28 2026 11:30 PM): lazy reference shards prove their exact record count, morphology proves exact verse counts per chapter, and offline downloads validate the pinned SHA-256 before keeping a file — a truncated, stale-release, or HTML-error reply is refused, and a damaged kept file is removed and fetched fresh instead of skipped as ready. Fact-checked standing: manifest 418/87/178/128 with no duplicates and every data file digest-pinned, plan next portion from check marks with UTC calendar math, search not-searched named, backup snapshot serialized, Listen interruption named. Cache v573. */
 /* Runtime recovery v572 (Joshua Dec 28 2026 11:24 PM): HTML error pages with a success status are never cached as shards or core files and a poisoned kept entry reads as a miss so it heals online; cache fallback reads only retained radar- data shards, never another app on this origin or a stale shell; offline counts, check, and download-skip see retained shards, so status matches what actually serves; share stubs never overwrite the shell entry and a failed navigation falls back to the kept shell. Fact-checked standing: multi-tab update fence and busy note, HTTP errors never cached, quota refusal named with recovery, deep-link invalid parts named, long-session listeners wired once. Trail not edited. Cache v572. */
 /* Cache migration v571 (Joshua Dec 28 2026 11:18 PM): service-worker activation retains the old Radar cache whole when any data-shard copy fails or cannot be proven in the new cache, deleting only after complete verified migration; activation touches only radar- caches, never other apps sharing this origin. Fetch prefers the current cache, falling back to a retained old cache so offline shards keep serving. Fact-checked standing: storage persist/quota refusal named, Secure Folder portability documented v570, clearing-site-data warning named, old-backup import validated, magnification/Easy Reading, search/concordance counting rule named v564. Cache v571. */
 /* Verification v570 (Joshua Dec 28 2026 11:13 PM): Secure Folder lifecycle documented in Guide Android road (folder lock is a second lock, folder copy keeps separate journal/place, export backup before moving, update over top inside folder). Fact-checked standing: CSP meta frame-src none with frame-ancestors not claimed (GitHub Pages cannot set that header here), bidi strip removes override/isolate controls only so Hebrew/Greek stand, journal 120 cap render-only with search/export/restore over every entry, offline partial counts named with top-up, backup validate-before-touch, share titles/filenames carry no note text, canonical BSB shell/stubs byte-exact. Cache v570. */
@@ -4619,6 +4620,54 @@ function loadScript(src) {
    existing "Could not load… Try again" paths answer.
    The retry re-fetches with a fresh query so a corrupt
    cached copy cannot answer twice. */
+/* Shard completeness v573: exact record counts
+   for every lazy reference shard, measured from
+   the bundled files. A valid-looking but truncated
+   or wrong-release shard (missing records) is
+   damaged data, never a complete shelf. */
+const SHARD_RECORD_COUNTS = {
+  "data/heavy-context.js": 24, "data/isbe.js": 3992,
+  "data/kid-stories.js": 232, "data/align-ot.js": 18949,
+  "data/align-nt.js": 6222, "data/wordindex.js": 13774,
+  "data/lexicon-ot.js": 4520, "data/lexicon-nt.js": 2631,
+  "data/senses-ot-1.js": 2221, "data/senses-ot-2.js": 2919,
+  "data/senses-ot-3.js": 3199, "data/senses-nt-1.js": 2506,
+  "data/senses-nt-2.js": 2736, "data/lemma-ot-1.js": 2271,
+  "data/lemma-ot-2.js": 2968, "data/lemma-ot-3.js": 3274,
+  "data/lemma-nt-1.js": 2561, "data/lemma-nt-2.js": 2818,
+  "data/strongs-h1.js": 2271, "data/strongs-h2.js": 2968,
+  "data/strongs-h3.js": 3274, "data/strongs-g1.js": 2561,
+  "data/strongs-g2.js": 2748, "data/gesenius-h1.js": 2582,
+  "data/gesenius-h2.js": 2653, "data/gesenius-h3.js": 2371,
+  "data/fuerst-h.js": 343, "data/thayer-g1.js": 2883,
+  "data/thayer-g2.js": 2409, "data/easton-ad.js": 508,
+  "data/easton-ek.js": 556, "data/easton-lr.js": 466,
+  "data/easton-sz.js": 385, "data/smith-ad.js": 455,
+  "data/smith-ek.js": 550, "data/smith-lr.js": 458,
+  "data/smith-sz.js": 360, "data/tsk-ot1.js": 11502,
+  "data/tsk-ot2.js": 10056, "data/tsk-nt1.js": 6316,
+  "data/tsk-nt2.js": 1446, "data/verse-match-ot.js": 8623,
+  "data/verse-match-nt.js": 3401, "data/jfb-1.js": 1788,
+  "data/jfb-2.js": 1207, "data/jfb-3.js": 997,
+  "data/jfb-4.js": 3215, "data/jfb-5.js": 4657,
+  "data/jfb-6.js": 2075, "data/jfb-7.js": 1807,
+  "data/jfb-8.js": 1088, "data/henry-1.js": 375,
+  "data/henry-2.js": 296, "data/henry-3.js": 158,
+  "data/henry-4.js": 252, "data/henry-5.js": 231,
+  "data/henry-6.js": 79, "data/henry-7.js": 134,
+  "data/henry-8.js": 445, "data/henry-9.js": 604,
+  "data/henry-10.js": 354, "data/henry-11.js": 173,
+  "data/henry-12.js": 76, "data/henry-13.js": 43,
+  "data/henry-14.js": 48, "data/henry-15.js": 200,
+  "data/henry-16.js": 205, "data/henry-17.js": 109,
+  "data/henry-18.js": 225, "data/henry-19.js": 242
+};
+function shardRecordCountOk(file, data) {
+  const want = SHARD_RECORD_COUNTS[file];
+  if (!want) return true;
+  if (!data || typeof data !== "object") return false;
+  return Object.keys(data).length === want;
+}
 const shardRetry = new Set();
 function loadShard(src) {
   const url = shardRetry.has(src) ? src + "?r=" + Date.now() : src;
@@ -4667,7 +4716,8 @@ function ensureLexicon(testament) {
   const src = "data/lexicon-" + testament.toLowerCase() + ".js";
   return loadShard(src).then(() => {
     const entries = window["RADAR_LEXICON_" + testament];
-    if (!Array.isArray(entries) || !entries.length ||
+    if (!Array.isArray(entries) ||
+        !shardRecordCountOk(src, entries) ||
         entries.some(e => !e || !Array.isArray(e.forms))) {
       delete window["RADAR_LEXICON_" + testament];
       forgetShard(src);
@@ -4693,7 +4743,9 @@ function ensureStructure(testament) {
   const src = "data/structure-" + testament.toLowerCase() + ".js";
   return loadShard(src).then(() => {
     const all = window.RADAR_STRUCTURE;
-    if (!all || typeof all !== "object" || !Object.keys(all).length) {
+    if (!all || typeof all !== "object" ||
+        BOOKMETA.some(b => b.testament === testament &&
+          !all[b.name])) {
       forgetShard(src);
       throw new Error("empty or damaged structure file: " + src);
     }
@@ -4712,7 +4764,8 @@ function ensureWordIndex() {
   if (wordIndex) return Promise.resolve();
   return loadShard("data/wordindex.js").then(() => {
     const idx = window.RADAR_WORDINDEX;
-    if (!idx || typeof idx !== "object" || !Object.keys(idx).length) {
+    if (!idx || typeof idx !== "object" ||
+        !shardRecordCountOk("data/wordindex.js", idx)) {
       forgetShard("data/wordindex.js");
       throw new Error("empty or damaged word index file");
     }
@@ -4901,7 +4954,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 572;
+const RADAR_BUILD = 573;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -31163,7 +31216,11 @@ function ensureMorph(bookIdx) {
   const held = window.RADAR_MORPH &&
     window.RADAR_MORPH[meta.slug];
   const valid = d => d && Array.isArray(d.v) &&
-    Array.isArray(d.c) && d.c.length === meta.chapters;
+    d.v.length > 0 && Array.isArray(d.c) &&
+    d.c.length === meta.chapters &&
+    d.c.every((ch, ci) => Array.isArray(ch) &&
+      ch.length === verseCount(bookIdx, ci + 1) &&
+      ch.every(t => typeof t === "string"));
   if (valid(held)) return Promise.resolve(held);
   if (held) delete window.RADAR_MORPH[meta.slug];
   return loadShard(file).then(() => {
@@ -33900,13 +33957,17 @@ function appendTreasury(thread, origin, forms) {
    lazy-shard loader for every Heavy source. */
 function ensureShardData(file, key) {
   const held = window[key];
-  if (held && typeof held === "object" && Object.keys(held).length) {
+  if (held && typeof held === "object" &&
+      Object.keys(held).length &&
+      shardRecordCountOk(file, held)) {
     return Promise.resolve(held);
   }
   if (held) delete window[key];
   return loadShard(file).then(() => {
     const data = window[key];
-    if (!data || typeof data !== "object" || !Object.keys(data).length) {
+    if (!data || typeof data !== "object" ||
+        !Object.keys(data).length ||
+        !shardRecordCountOk(file, data)) {
       delete window[key];
       forgetShard(file);
       throw new Error("empty or damaged part of the app: " + file);
@@ -46019,7 +46080,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v572";
+const OFFLINE_CACHE = "radar-reference-completion-v573";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
@@ -46589,6 +46650,46 @@ function setupDownloadAll() {
     }
     return null;
   }
+  /* Shard completeness v573: a download is kept
+     only when its bytes match the pinned digest
+     (data files) and never when an HTML error
+     page answers for a non-HTML file. A kept
+     file that fails is removed and fetched
+     fresh — download-skip never calls damaged
+     bytes ready. Without SubtleCrypto the
+     digest cannot run; presence stands, as in
+     the library check. */
+  async function keptBytesOk(f, res) {
+    const type = (res.headers &&
+      res.headers.get("content-type")) || "";
+    if (f !== "index.html" &&
+        type.indexOf("text/html") >= 0) return false;
+    const pinned = OFFLINE_DATA_DIGESTS[f];
+    if (!pinned || !window.crypto || !crypto.subtle)
+      return true;
+    try {
+      const buf = await res.clone().arrayBuffer();
+      const hash = await crypto.subtle.digest(
+        "SHA-256", buf);
+      const hex = Array.from(new Uint8Array(hash))
+        .map(b => b.toString(16).padStart(2, "0"))
+        .join("");
+      return hex === pinned;
+    } catch (e) { return false; }
+  }
+  async function fetchAndKeep(f, cache) {
+    const found = await keptMatch(f);
+    if (found) {
+      if (await keptBytesOk(f, found.hit)) return;
+      try { await found.cache.delete(f,
+        { ignoreSearch: true }); } catch (e) {}
+    }
+    const res = await fetch(f, { cache: "reload" });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    if (!await keptBytesOk(f, res))
+      throw new Error("damaged download: " + f);
+    await cache.put(f, res);
+  }
   async function keptSet() {
     const have = new Set();
     for (const cache of await radarCaches()) {
@@ -46766,14 +46867,8 @@ function setupDownloadAll() {
       async function worker() {
         while (queue.length) {
           const f = queue.shift();
-          try {
-            const hit = await keptMatch(f);
-            if (!hit) {
-              const res = await fetch(f, { cache: "reload" });
-              if (!res.ok) throw new Error("HTTP " + res.status);
-              await cache.put(f, res);
-            }
-          } catch (e) { failed.push(f); }
+          try { await fetchAndKeep(f, cache); }
+          catch (e) { failed.push(f); }
           done++;
           say("Downloading… " + done + " of " + total + " files");
         }
@@ -46922,14 +47017,8 @@ function setupDownloadAll() {
         async function coreWorker() {
           while (queue.length) {
             const f = queue.shift();
-            try {
-              const hit = await keptMatch(f);
-              if (!hit) {
-                const res = await fetch(f, { cache: "reload" });
-                if (!res.ok) throw new Error("HTTP " + res.status);
-                await cache.put(f, res);
-              }
-            } catch (e) { failed.push(f); }
+            try { await fetchAndKeep(f, cache); }
+            catch (e) { failed.push(f); }
             done++;
             say("Downloading core\u2026 " + done + " of " +
               coreFiles.length + " files");
@@ -46995,16 +47084,8 @@ function setupDownloadAll() {
         async function packWorker() {
           while (queue.length) {
             const f = queue.shift();
-            try {
-              const hit = await keptMatch(f);
-              if (!hit) {
-                const res = await fetch(f,
-                  { cache: "reload" });
-                if (!res.ok)
-                  throw new Error("HTTP " + res.status);
-                await cache.put(f, res);
-              }
-            } catch (e) { failed.push(f); }
+            try { await fetchAndKeep(f, cache); }
+            catch (e) { failed.push(f); }
             done++;
             say("Downloading pack\u2026 " + done +
               " of " + packFiles.length + " files");
