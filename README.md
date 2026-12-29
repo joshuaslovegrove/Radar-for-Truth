@@ -11997,3 +11997,4 @@ included; older build order stands above.
 - v639 Ease (Joshua Dec 29 2026, Gemini buildable ease 9.8, Job 2 of 3): Guide Jump to an answer gains a Shortcuts chip opening Keyboard shortcuts directly. APK stays 1.0.17 carrying Web v598. Cache v639.
 - v640 Evidence (Joshua Dec 29 2026, Gemini buildable evidence 9.8, Job 3 of 3): Sources Technical details names Majority (MSB) Byzantine companion alongside BSB, Literal/Annotated early drafts labeled. APK stays 1.0.17 carrying Web v598. Cache v640.
 - v641 Ease (Joshua Dec 29 2026, Gemini buildable ease 9.8, Job 1 of 3): Guide Jump to an answer gains a Prose reading chip opening Screen reader? Prose reading directly. APK stays 1.0.17 carrying Web v598. Cache v641.
+- v642 Evidence (Joshua Dec 29 2026, Gemini buildable evidence 9.8, Job 2 of 3): Sources Technical details notes Reader's view and Reader Mode present the exact same BSB text, no second edition bundled. APK stays 1.0.17 carrying Web v598. Cache v642.
