@@ -1,3 +1,4 @@
+/* Cross-feature v563 (Joshua Dec 28 2026 10:30 PM): blank BSB verses named in Copy/Share/range copy, never empty quotes or silently dropped. Fact-checked standing: tier banner + Copy BSB naming, Listen voice fallback, dictation disclosure at button, Pages anchor on resize/text-size, journal refs conservative capitalized in-range, print/share BSB identity. Cache v563. */
 /* Content integrity v562 (Joshua Dec 28 2026 10:22 PM): book validation proves every chapter's exact verse count (truncated/extra chapter refused, never rendered complete); collections sanitized (malformed imported refs dropped, name never innerHTML, Remove collection two-tap, blank verse named in export); Treasury refs range-checked and blank preview named; storage meter labels quota total and warns near full; print sheet names blank verses. Fact-checked standing: provenance editions at point of use, exact-form canonical search, deep-link token/scroll, audio verse token sync, copy/print BSB identity. Cache v562. */
 /* Break lifecycle v561 (Joshua Dec 28 2026 10:16 PM): offline search failure names not searched, never no results; forced-colors high-contrast support in styles. Fact-checked standing: interrupted save recovery, unique entry ids no duplicate edit, Save failed named with draft kept, atomic restore snapshot/rollback, SW install precache all-or-nothing old worker stands, quota refusal notice plus recovery, viewport scaling allowed, focus-visible/Escape. Cache v561. */
 /* Reliability v560 (Joshua Dec 28 2026 10:10 PM): version labels name Web build plainly so Android 1.0.16 carrying web v543 in version.json never reads stale, search commentary chip names partial already-loaded coverage, Easy Reading inline tier/ebook targets 48px. Fact-checked standing: offline stale/top-up and delta migration, PIN screen lock not encryption at moment, backup round-trip/Test/wrong-password, Compare draft labels and Copy always BSB, graph certainty labels and return, focus-visible/reduced-motion/Escape hierarchy. Cache v560. */
@@ -4891,7 +4892,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 562;
+const RADAR_BUILD = 563;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -21153,6 +21154,13 @@ function verseTextAt(b, c, v) {
     data.chapters[c - 1][v - 1];
   return typeof t === "string" ? t : null;
 }
+/* Cross-feature v563: a blank BSB verse copies/shares
+   named, never as empty quotes. */
+function quoteBsbVerse(text, ref) {
+  return text === ""
+    ? "(blank in the BSB) \u2014 " + ref + " (BSB)"
+    : '"' + text + '" \u2014 ' + ref + " (BSB)";
+}
 let versePillEl = null;
 function closeVersePill() {
   if (versePillEl) {
@@ -22196,7 +22204,7 @@ function openVersePill(v, numEl) {
       btn.textContent = "Copy failed \u2014 tap to try again";
       return;
     }
-    copyTextToClipboard('"' + text + '" — ' + ref + " (BSB)")
+    copyTextToClipboard(quoteBsbVerse(text, ref))
       .then(ok => {
         btn.textContent = ok ? "Copied ✓"
           : "Copy failed \u2014 tap to try again";
@@ -22282,7 +22290,7 @@ function openVersePill(v, numEl) {
       btn.textContent = "Copy failed \u2014 tap to try again";
       return;
     }
-    const payload = '"' + text + '" — ' + ref + " (BSB)";
+    const payload = quoteBsbVerse(text, ref);
     copyTextToClipboard(payload).then(ok => {
       btn.textContent = ok ? "Copied ✓" : "Copy failed \u2014 tap to try again";
       setTimeout(() => {
@@ -22306,7 +22314,9 @@ function openVersePill(v, numEl) {
       lines.push("- " + tok.toLowerCase() + " — " + e.strongs +
         (lemma ? " · original word (lemma) " + lemma : ""));
     });
-    const payload = ref + " — " + text + " (BSB)\n" +
+    const payload = ref + " — " +
+      (text === "" ? "(blank in the BSB)" : text) +
+      " (BSB)\n" +
       (lines.length
         ? "Traced word roots (dictionary labels, not Scripture):\n" +
           lines.join("\n")
@@ -22334,7 +22344,7 @@ function openVersePill(v, numEl) {
       return;
     }
     shareTextSnippet(
-      '"' + text + '" — ' + ref + " (BSB)\n" +
+      quoteBsbVerse(text, ref) + "\n" +
       shareUrl(b, c, v, ""), btn);
   });
   /* Inline, right below the block holding the verse —
@@ -22485,7 +22495,8 @@ function paintRangeBar() {
       const parts = [];
       for (let v = rangeSel.from; v <= rangeSel.to; v++) {
         const t = verseTextAt(rangeSel.b, rangeSel.c, v);
-        if (t && t.trim()) parts.push(t);
+        if (t === "") parts.push("(blank in the BSB)");
+        else if (t && t.trim()) parts.push(t);
       }
       if (!parts.length) { btn.textContent = "Copy failed \u2014 tap to try again"; return; }
       copyTextToClipboard('"' + parts.join(" ") + '" \u2014 ' +
@@ -45719,7 +45730,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v562";
+const OFFLINE_CACHE = "radar-reference-completion-v563";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
