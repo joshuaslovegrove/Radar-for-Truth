@@ -1,3 +1,4 @@
+/* Security v620 (Joshua Dec 29 2026, Gemini buildable security 9.2, lowest first, Job 1 of 3): cross-tab encrypted auto-save ping - a journal save in another tab sends a wordless same-origin BroadcastChannel ping (journal storage event fallback) after the sealed journal lands; only the tab holding the session backup password flushes, fresh-reading and decrypting the current sealed journal first so no stale cache seals, passphrase changed elsewhere skips named, password never travels. APK 1.0.17/v598. Cache v620. */
 /* Word panel v619 (Joshua Dec 29 2026, Gemini buildable word panel 9.4, lowest first, Job 3 of 3): Fuerst (1867) extracts gain the same Compare Fuerst / BDB toggle checked Gesenius carries - direct extracts and Fuerst root pointers - labeled Fuerst, never as Gesenius, BDB senses beside it neither above the other. Fact-checked standing: drafts sealed v590, cross-tab auto-save ping and lazy DOM assessed not built this round (see post), public-domain-only. APK 1.0.17/v598. Cache v619. */
 /* First-time v618 (Joshua Dec 29 2026, Gemini buildable first-time 9.4, lowest first, Job 2 of 3): shared-verse arrival teaches the verse-number tap in the one calm shared-passage note - Compare tiers and Listen from here (Kid: Listen only, Compare rests) - dismiss retires shared notes on this device as before. Fact-checked standing: plain shared link stood highlighted with no chip, coach rests on link arrival, Guide Start here stands. APK 1.0.17/v598. Cache v618. */
 /* Ease v617 (Joshua Dec 29 2026, Gemini buildable ease 9.3, lowest first, Job 1 of 3): Flush auto-save now stands beside the auto-save controls - after a pause, re-entering the backup password and tapping Flush catches the disk file up at once, no dummy journal edit and no untick/retick dance; password stays session-only, nothing plain written without it. Fact-checked standing: drafts sealed v590 (Gemini plaintext-draft claim false), auto-save paused named v614, encrypted auto-save v612. APK 1.0.17/v598. Cache v617. */
@@ -5017,7 +5018,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 619;
+const RADAR_BUILD = 620;
 try {
   document.querySelectorAll(".aa-version")
     .forEach(el => {
@@ -9881,6 +9882,11 @@ function queueJournalCryptoWrite() {
       toSeal, cache.key, cache.salt, cache.iterations);
     const wrote = safeLocalSet("radar.journal", sealed, true);
     if (wrote) {
+      /* Security v620: ping other tabs only after
+         the sealed journal lands, so the tab holding
+         the auto-save password fresh-reads this save. */
+      if (typeof broadcastAutoSavePing === "function")
+        broadcastAutoSavePing();
       cache.rawSeen = sealed;
       cache.baseIds = toSeal.map(e => String(e && e.id));
       cache.baseText = journalBaseText(toSeal);
@@ -41719,6 +41725,82 @@ let autoSaveHandle = null;
 let autoSaveBusy = false;
 let autoSaveQueued = false;
 let autoSavePassword = null; /* v612 session only, never stored */
+let autoSaveChannel = null;
+let autoSavePingSeen = "";
+let autoSavePingAt = 0;
+let autoSavePingPending = false;
+function broadcastAutoSavePing() {
+  /* Security v620: a same-origin journal-commit
+     ping carries no journal words and no password
+     — only a nonce — so another tab holding the
+     session backup password can flush encrypted
+     auto-save. The journal storage event below is
+     the fallback where BroadcastChannel rests. */
+  const nonce = Date.now() + ":" +
+    Math.random().toString(36).slice(2);
+  autoSavePingSeen = nonce;
+  try {
+    if (autoSaveChannel)
+      autoSaveChannel.postMessage(
+        { type: "journal-committed", nonce });
+  } catch (e) { /* storage event still stands */ }
+}
+async function refreshJournalCacheForAutoSave() {
+  /* Fresh-read the sealed journal another tab just
+     wrote; backupData() rides this tab's cache, so
+     flushing without this could seal stale entries.
+     A passphrase changed elsewhere fails decrypt
+     and the flush skips rather than overwrite. */
+  if (!journalEncryptionOn()) return true;
+  if (!journalCryptoCache) return false;
+  try { await journalCryptoQueue; } catch (e) {}
+  const cache = journalCryptoCache;
+  if (!cache) return false;
+  let raw = null;
+  try { raw = localStorage.getItem("radar.journal"); }
+  catch (e) { return false; }
+  if (!raw || raw === cache.rawSeen) return true;
+  const env = journalEnvelopeOf(raw);
+  if (!env) return false;
+  try {
+    const plain = await crypto.subtle.decrypt(
+      { name: "AES-GCM", iv: bytesFromB64(env.cipher.iv) },
+      cache.key, bytesFromB64(env.cipher.data));
+    const entries = JSON.parse(
+      new TextDecoder().decode(plain));
+    if (!Array.isArray(entries)) return false;
+    if (journalCryptoCache !== cache) return false;
+    cache.entries = entries;
+    cache.rawSeen = raw;
+    cache.baseIds = entries.map(e => String(e && e.id));
+    cache.baseText = journalBaseText(entries);
+    return true;
+  } catch (e) { return false; }
+}
+async function handleAutoSavePing(nonce) {
+  if (nonce && nonce === autoSavePingSeen) return;
+  /* BroadcastChannel and the storage fallback can
+     both report one commit; one flush stands. */
+  if (!nonce && Date.now() - autoSavePingAt < 1500)
+    return;
+  if (nonce) autoSavePingSeen = nonce;
+  autoSavePingAt = Date.now();
+  if (!autoSavePassword || !autoSaveEncryptWanted())
+    return;
+  if (!autoSaveHandle) {
+    autoSavePingPending = true;
+    return;
+  }
+  if (!(await refreshJournalCacheForAutoSave())) {
+    paintAutoSave("Auto-save skipped \u2014 another " +
+      "tab saved, but this tab could not fresh-read " +
+      "the sealed journal (the passphrase may have " +
+      "changed there). Nothing plain was written; " +
+      "unlock here, then Flush auto-save now.");
+    return;
+  }
+  writeAutoSaveFile();
+}
 function autoSaveSupported() {
   return typeof window.showSaveFilePicker === "function";
 }
@@ -41895,6 +41977,10 @@ async function writeAutoSaveFile() {
   }
 }
 function queueAutoSave() {
+  /* Plain saves stand committed already; encrypted
+     saves ping from queueJournalCryptoWrite once
+     the sealed journal lands (v620). */
+  if (!journalEncryptionOn()) broadcastAutoSavePing();
   if (autoSaveHandle) writeAutoSaveFile();
 }
 (function setupAutoSave() {
@@ -41903,6 +41989,24 @@ function queueAutoSave() {
   const off = document.getElementById(
     "autoSaveOffBtn");
   if (!pick) return;
+  /* Security v620: hear journal commits from other
+     tabs. Only the tab holding the session backup
+     password flushes; the password never travels. */
+  try {
+    if (typeof BroadcastChannel !== "undefined") {
+      autoSaveChannel =
+        new BroadcastChannel("radar-autosave");
+      autoSaveChannel.onmessage = e => {
+        const d = e && e.data;
+        if (d && d.type === "journal-committed")
+          handleAutoSavePing(d.nonce || "");
+      };
+    }
+  } catch (e) { autoSaveChannel = null; }
+  window.addEventListener("storage", e => {
+    if (e && e.key === "radar.journal")
+      handleAutoSavePing("");
+  });
   const pausedOpen = document.getElementById(
     "journalAutoSavePausedOpen");
   if (pausedOpen) pausedOpen.addEventListener(
@@ -41910,6 +42014,10 @@ function queueAutoSave() {
   autoSaveIdb("get").then(handle => {
     if (handle && handle.createWritable) {
       autoSaveHandle = handle;
+    }
+    if (autoSavePingPending) {
+      autoSavePingPending = false;
+      handleAutoSavePing("");
     }
     const eb0 = document.getElementById(
       "autoSaveEncrypt");
@@ -48357,7 +48465,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v619";
+const OFFLINE_CACHE = "radar-reference-completion-v620";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
