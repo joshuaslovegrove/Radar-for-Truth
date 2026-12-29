@@ -1,3 +1,4 @@
+/* First-time v647 (Joshua Dec 29 2026, Meta residual lowest buildable, Job 1 of 3): coach step 2 pre-warns Not yet traced plainly - honest, not a failure, no meaning guessed - so the second tap does not feel like failure after kingdom; Done line teaches one thing only, the Level you are in and where to change it. APK 1.0.18/v643. Cache v647. */
 /* Panel v646 (Joshua Dec 29 2026, Meta audit lowest buildable, Job 3 of 3): Guided panel budget - Plain sense glance plus two blocks stand first, further evidence waits behind one More evidence fold, Root Branch Fruit doors and Save foot always stand, Expand and Reference unchanged. APK 1.0.18/v643. Cache v646. */
 /* Ease v645 (Joshua Dec 29 2026, Meta audit lowest buildable, Job 2 of 3): plain-verb audit - one name per thing: Show all word tools replaces Open everything now, Study and Library choices replace seeds in labels, saved words replace seeds in privacy copy, smaller downloads replace smaller packs, Word replaces Word (Seed). APK 1.0.18/v643. Cache v645. */
 /* First-time v644 (Joshua Dec 29 2026, Meta audit lowest buildable, Job 1 of 3): Level naming waits until after the first dive - the panel Level pill rests while the 30-second coach runs, and the Done line names the Level you are in and where to change it. APK 1.0.18/v643. Cache v644. */
@@ -5044,7 +5045,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 646;
+const RADAR_BUILD = 647;
 try {
   document.querySelectorAll(".aa-version")
     .forEach(el => {
@@ -11673,13 +11674,11 @@ function firstChapterText() {
     return kid
       ? "Done \u2713 You saved \u201ckingdom.\u201d Find it in " +
         "Saved words on Study."
-      : "Done \u2713 You saved \u201ckingdom.\u201d It now stands " +
-        "in Saved words \u2014 your garden \u2014 on Study. " +
+      : "Done \u2713 You saved \u201ckingdom.\u201d " +
         "You are in " + MODE_LABELS[diveMode] +
         " Level \u2014 change how much shows any time " +
         "from the Level pill in a word panel or in " +
-        "Settings. Everything else in Radar will " +
-        "introduce itself when you need it.";
+        "Settings.";
   }
   if (!firstChapterActive()) return "";
   if (firstChapter.step === 1) {
@@ -11691,10 +11690,12 @@ function firstChapterText() {
   if (firstChapter.step === 2) {
     return kid
       ? "Step 2 of 3 \u2014 Tap First, in the path up " +
-        "top. See where this word first shows up."
+        "top. Some words are not traced yet \u2014 " +
+        "Radar says so plainly."
       : "Step 2 of 3 \u2014 Tap a word, done \u2713. " +
-        "Now tap Root \u2014 original word. That is " +
-        "where the word came from.";
+        "Now tap Root \u2014 original word. Some " +
+        "words say Not yet traced \u2014 that is " +
+        "honest, not a failure; no meaning is guessed.";
   }
   return "Step 3 of 3 \u2014 Understand and apply " +
     "it: Plain sense first, then Save to Journal " +
@@ -48823,7 +48824,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v646";
+const OFFLINE_CACHE = "radar-reference-completion-v647";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
