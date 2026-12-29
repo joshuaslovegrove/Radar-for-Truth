@@ -12025,3 +12025,5 @@ included; older build order stands above.
 - v658 Study (Joshua Dec 29 2026, Meta residual lowest buildable, Job 3 of 6): Study doors order by Level — Kid/Guided Begin first, Expand Discover first, Reference Discover then saved words. Same doors and content, nothing removed. APK stays 1.0.18 carrying Web v643. Cache v658.
 
 - v659 Security (Joshua Dec 29 2026, Meta residual lowest buildable, Job 4 of 6): hint warning stands while typing the backup hint — plain in the file, never the password itself; three secrets each stand on their own line, PIN named screen lock only, not encryption. APK stays 1.0.18 carrying Web v643. Cache v659.
+
+- v660 First-time (Joshua Dec 29 2026, Meta residual lowest buildable, Job 5 of 6): Done-line Level name is a real control — underline, chevron, 48px, tap opens Settings at the Level pills. APK stays 1.0.18 carrying Web v643. Cache v660.

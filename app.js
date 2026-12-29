@@ -1,3 +1,4 @@
+/* First-time v660 (Joshua Dec 29 2026, Meta residual lowest buildable, Job 5 of 6): Level name in the coach Done line stands as a control - underline, chevron, 48px target, tap opens Settings at the Level pills - so the change road is discoverable, not plain text. APK 1.0.18/v643. Cache v660. */
 /* Security v659 (Joshua Dec 29 2026, Meta residual lowest buildable, Job 4 of 6): backup password hint warning stands at the entry moment while typing - plain in the file, anyone with the file can read it, never the password itself; three secrets map separates PIN screen lock, journal passphrase, and backup password onto their own lines so screen lock never reads as encryption. APK 1.0.18/v643. Cache v659. */
 /* Study v658 (Joshua Dec 29 2026, Meta residual lowest buildable, Job 3 of 6): Study doors order by Level - Kid and Guided meet Begin with Scripture first, Expand meets Discover first, Reference meets Discover then saved words. Same four doors, same content inside, nothing removed or gated. APK 1.0.18/v643. Cache v658. */
 /* Panel v657 (Joshua Dec 29 2026, Meta residual lowest buildable, Job 2 of 6): More evidence fold label carries its block count, so a sighted reader knows if the fold holds one block or many before opening; first line inside names the order - senses, commentary, branches, echoes - and that Plain sense, root, and caution stand above never folded. APK 1.0.18/v643. Cache v657. */
@@ -5057,7 +5058,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 659;
+const RADAR_BUILD = 660;
 try {
   document.querySelectorAll(".aa-version")
     .forEach(el => {
@@ -11739,7 +11740,31 @@ function paintFirstChapter() {
     "walk-coach-top",
     firstChapterDoneShowing ||
       (firstChapter && firstChapter.step >= 2));
-  els.firstChapterText.textContent = firstChapterText();
+  if (firstChapterDoneShowing) {
+    /* First-time v660: the Level name in the Done
+       line stands as a control - underline and
+       chevron, tap opens Settings at the Level
+       pills - not plain text a reader must guess
+       is tappable. */
+    els.firstChapterText.textContent = "";
+    els.firstChapterText.append(
+      "Done \u2713 You saved \u201ckingdom.\u201d " +
+      "You are in ");
+    const lvl = document.createElement("button");
+    lvl.type = "button";
+    lvl.className = "coach-level-btn";
+    lvl.textContent = MODE_LABELS[diveMode] +
+      " Level \u25be";
+    lvl.setAttribute("aria-label",
+      "Change Level \u2014 you are in " +
+      MODE_LABELS[diveMode] + " Level");
+    lvl.addEventListener("click", () =>
+      openSettingsAt("mode"));
+    els.firstChapterText.append(lvl, ".");
+  } else {
+    els.firstChapterText.textContent =
+      firstChapterText();
+  }
   const coachNote = firstChapterNote();
   if (coachNote) {
     const note = document.createElement("span");
@@ -48920,7 +48945,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v659";
+const OFFLINE_CACHE = "radar-reference-completion-v660";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
