@@ -9,6 +9,9 @@ All 66 books in adjustable large text (starts 17px,
 A-/A+ about 12-32px, Easy reading at least 28px to
 40px, before browser zoom), honest labels on every
 layer, a journal that lives on your device.
+Ebooks shelf beside Scripture: The Pilgrim's
+Progress and Spurgeon's All of Grace, public
+domain only, labeled teaching never Scripture.
 No account, no ads, no tracking built into the app
 (the GitHub Pages host logs basic visit details), no cost.
 Works offline after an offline download — Core Bible & Guided (about 11 MB) or Full Reference Library — Download All (about 114 MB) (chapters are kept
@@ -262,8 +265,9 @@ no sync.
 3. All 66 books + search + @ references — done (Dec 23, 2026):
    66 books / 1,189 chapters / 31,102 verses exact BSB, loaded book
    by book; traced layer Bible-wide (Hebrew roots OT, Greek roots NT,
-   name meanings) covering 79.8% of Old Testament and 81.0% of
-   New Testament content words, the rest labeled not yet traced;
+   name meanings) covering 79.8% of Old Testament and 81.1% of
+   New Testament content words (exact recount
+   58,608 of 72,308), the rest labeled not yet traced;
    word/phrase search
    with first mention starred, reference search, @ reference chips.
    Picker fix v2 (Dec 23, 2026): a phone could be stranded on a
@@ -3513,7 +3517,7 @@ books/chapters/verses (66 / 1,189 / 31,102), diffs
 the per-book table below against the bundle,
 recomputes the bundle checksum published below,
 checks the Full Reference Library — Download All
-manifest (217 files, about 92 MB, every one present
+manifest (419 files, about 114 MB, every one present
 on disk), counts the traced entries
 (4,520 OT / 2,631 NT), recounts the morphology
 shards (443,260 tagged words, 31,062 tagged
@@ -3667,7 +3671,7 @@ The exact BSB claim, pinned (v223):
   Prove it yourself (Node 18+, developed on Node 24):
   `node verify.mjs` for counts, this checksum,
   Full Reference Library — Download All manifest
-  (about 92 MB), and traced counts;
+  (419 files, about 114 MB), and traced counts;
   `node verify.mjs path/to/bsb.txt` with a fresh
   bereanbible.com download for the verse-by-verse
   diff. The per-book table below matching this
@@ -11933,3 +11937,4 @@ meet Pills and Points, not this stack.
 - v585 trust paths: phrase search through the inverted index agrees with the scan — hyphenated compound parts (daughter-in-law) are phrase candidates verified against exact normalized text, single-word results still prove a standalone token, and a phrase opening with a hyphenated or numeric word finds its candidates instead of none. Collections survive Merge, unioned by name with refs unioned, instead of the local copy silently winning whole; backup counts name collections, and collections or bookmarks alone count as work worth offering Merge for. Fact-checked standing: backup damage check and atomic restore, older-tab fence, Compare BSB anchor and tier identity, saved-trail build and caution snapshot, offline partial named, Listen token sync. Cache v585.
 - v569 privacy retention: the 120 journal cap is render-only and now says every match stays saved, nothing pruned; locking also clears the journal recall snippet and Study saved-word return, and saved-word returns rest while locked (PIN or encrypted); CSP adds frame-src none (Radar has no frames; frame-ancestors cannot ride a meta tag); markdown export strips bidi override controls. Fact-checked standing: delete is two-tap explicit and search reads fresh, share routes carry Scripture and labeled word help only, request and diagnostic carry version, place, level, and device only with do-not-attach-journal named, journal display is text nodes, CSP base-uri, form-action, and object-src already stood. Cache v569.
 - v568 sensitive state: locking clears sensitive DOM itself (entries, draft box with draft restored on unlock, filter, note peek, search strip, note dots), not just CSS hiding; word Share never carries a private journal note (it could leak even PIN-locked); encrypted multi-tab merge preserves same-entry conflicts as an (other tab copy) and accepts other-tab deletions of unchanged entries instead of silently overwriting or resurrecting; CSP meta confines script/style/connect/worker to self with inline shell scripts kept, object-src none; journal filter renders newest 120 matches with a refine note. Fact-checked standing: search strip and note dots already respect lock, plan next portion from check marks not calendar, storage persist/quota refusal named, plain journal actions fresh-read. Cache v568.
+- v590 Gemini cons: README current counts true (Download All 419 files, about 114 MB; NT form-traced 81.1%, 58,608 of 72,308 — older changelog counts stand as shipped then); the Ebooks shelf is named in the Guide and README intro and the tap rule (dotted key words and reference chips tap, nothing else) stands at the top of every ebook page, not only the end; journal and capture drafts seal under the journal passphrase instead of standing plaintext beside an encrypted journal — plaintext draft keys purged, unlock restores drafts, relock clears them from memory, backup folds the memory drafts and never carries the sealed blob; PageDown/PageUp move ten verses in roving word focus. Fact-checked standing: hidden panels are display:none so screen readers meet only standing controls, the three security roads are named at point of use, iPhone home-screen storage split named v587, dictation warning stands at the Speak button, imported words render as text nodes, host visit logging named, Prose reading stands in core Settings and on the first-run legend. Repo About text still names three modes — that line is Joshua's to edit in GitHub settings; suggested: Free BSB Bible study — tap any word; traced words show their Hebrew or Greek root, untraced say so plainly. Kid, Guided, Expand, and Reference Levels. No account, no ads, works offline after a download (Core about 11 MB, Full about 114 MB). Cache v590.

@@ -1,3 +1,4 @@
+/* v590 Gemini cons (build announcement 590). */
 /* v589 Exact intersections (build announcement 589). */
 /* v588 All of Grace (build announcement 588). */
 /* v586 Destination identity (build announcement 586). */
@@ -920,7 +921,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v589";
+const CACHE = "radar-reference-completion-v590";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
@@ -1000,7 +1001,7 @@ self.addEventListener("activate", e => {
          claim() already fired. */
       try {
         client.postMessage({ type: "radar-build-active",
-          build: 589 });
+          build: 590 });
       } catch (e) { /* tab already gone */ }
     })).catch(() => {})));
 });

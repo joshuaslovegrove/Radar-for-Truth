@@ -1,3 +1,4 @@
+/* Gemini cons v590 (Joshua Dec 29 2026 1:25 AM): README current counts true (419 files, about 114 MB; NT 81.1%); ebook shelf named in Guide and README with the tap rule at the top of the page, not only the end; journal and capture drafts seal under the journal passphrase instead of standing plaintext beside an encrypted journal (plaintext draft keys purged, unlock restores, relock clears memory, backup folds memory drafts and never carries the sealed blob); PageDown/PageUp move ten verses in roving word focus. Fact-checked standing: hidden panels display:none for screen readers, security roads named at point of use, iOS storage split named v587, dictation warning at button, import text nodes, host logging named, Prose in core Settings and legend. Cache v590. */
 /* Exact intersections v589 (Joshua Dec 29 2026 1:12 AM): backup roads finalize their damage check after final mutations (plain/encrypted/share/auto-save/dual round-trip again; dual and auto-save refuse a locked encrypted journal; import rechecks relock; journal ids normalized); Majority Romans doxology diffs true and stands labeled at 14:24-26 too; Annotated markup stripped at the tier boundary and nested chips parse whole; parallel columns headed, Compare prints labeled, browser print footer recomputes; capsule tier/word/range ride URL and Back/Forward, first-by-order params, Trail/mode naming true, word dive awaits its lexicon and opens the named entry; Aramaic stems, Greek indeclinables, Gesenius H3000/H6000 routing, NT coverage 81.1%, Foundations contractions; plan calendar identity/counts true; arrows rest behind popups, focus returns, update note reachable; shell/core swap atomically from precache, repair retries go network-first, activation claim in finally, update rechecks on return/reconnect. Cache v589. */
 /* All of Grace v588 (Joshua Dec 29 2026 1:04 AM): Spurgeon's All of Grace joins the Ebooks shelf beside Pilgrim — Common Weal Press modern-English edition, dedicated to the public domain under CC0 1.0, Scripture quoted from the BSB (front matter names where it keeps closer to the author's own Bible); front matter + 20 chapters exact source text, chapter per page, place kept per book, only key words and Scripture references tap, labeled teaching beside Scripture, never Scripture itself. Shelf picker keeps both books one tap apart; Kid rests the shelf. Download All 419 files, 411 pinned digests. Cache v588. */
 /* Failure recovery v587 (Joshua Dec 29 2026 1:01 AM): an import while the journal is encrypted and locked is refused plainly — Merge treated the ciphertext as an empty journal and dropped every encrypted entry under a keep-both label — and an unlocked import names that the journal stands plain after restore until encryption is turned back on; a shard kept under its retry URL (?r=) now serves offline (data matches ignore the query, as the kept counts always did); hyphenated and numeric searches verify exact text (daughter-in-law finds its verses, 153 finds John 21:11) instead of a standalone first word or nothing; Print chapter prints the whole chapter in Pages mode, hides standing fixed bars, and its footer names the reading tier on paper, never BSB over another text; the portion bar repaints after same-tab undo, switch, and restart instead of re-marking an undone portion; a locked-away journal draft stands back in the box on unlock before typing can overwrite it; iPhone home-screen storage is named separate from Safari's, with the backup road between them; library Check and downloads never run over each other, and a damaged kept file is replaced only after its fresh copy lands. Fact-checked standing: canon Prev/Next, chapter-end, swipe, Pages, and Listen all rest at Genesis 1 and Revelation 22 with destinations named; plan portions partition 1,189 chapters; share/copy exact BSB. Cache v587. */
@@ -4987,7 +4988,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 589;
+const RADAR_BUILD = 590;
 try {
   document.querySelectorAll(".aa-version")
     .forEach(el => {
@@ -9645,6 +9646,96 @@ function journalEncryptionOn() {
       localStorage.getItem("radar.journal"));
   } catch (e) { return false; }
 }
+/* Gemini cons v590: drafts seal with the journal.
+   Unsaved journal/capture words used to stand
+   plaintext in localStorage beside ciphertext
+   entries. Now, while encryption is on, drafts
+   live in memory and in one sealed blob under
+   the same key; plaintext draft keys are purged.
+   Unlock restores them; relock clears memory. */
+let draftsSealQueue = Promise.resolve();
+function purgePlainDraftKeys() {
+  try {
+    localStorage.removeItem("radar.journalDrafts");
+    localStorage.removeItem("radar.captureDrafts");
+  } catch (e) { /* sealed road still stands */ }
+}
+function draftsSnapshot() {
+  return {
+    journalDrafts: typeof journalDrafts !== "undefined"
+      ? { note: journalDrafts.note || "",
+          checkin: journalDrafts.checkin || "" }
+      : { note: "", checkin: "" },
+    captureDrafts: typeof captureDrafts !== "undefined"
+      && captureDrafts && typeof captureDrafts === "object"
+      ? Object.assign({}, captureDrafts) : {}
+  };
+}
+function sealDrafts() {
+  if (!journalEncryptionOn()) return;
+  purgePlainDraftKeys();
+  const cache = journalCryptoCache;
+  if (!cache) return;
+  const snap = draftsSnapshot();
+  draftsSealQueue = draftsSealQueue.then(async () => {
+    if (journalCryptoCache !== cache) return;
+    try {
+      const iv = crypto.getRandomValues(new Uint8Array(12));
+      const cipher = await crypto.subtle.encrypt(
+        { name: "AES-GCM", iv }, cache.key,
+        new TextEncoder().encode(JSON.stringify(snap)));
+      if (journalCryptoCache !== cache) return;
+      safeLocalSet("radar.draftsEncrypted", JSON.stringify({
+        kind: "radar-drafts-encrypted", version: 1,
+        cipher: { name: "AES-GCM", iv: b64FromBytes(iv),
+          data: b64FromBytes(new Uint8Array(cipher)) }
+      }), true);
+    } catch (e) { /* memory copy stands this session */ }
+  });
+}
+async function unsealDrafts() {
+  const cache = journalCryptoCache;
+  if (!cache) return;
+  purgePlainDraftKeys();
+  let raw = null;
+  try { raw = localStorage.getItem("radar.draftsEncrypted"); }
+  catch (e) { return; }
+  if (!raw) { sealDrafts(); return; }
+  try {
+    const env = JSON.parse(raw);
+    if (!env || env.kind !== "radar-drafts-encrypted" ||
+        !env.cipher) return;
+    const plain = await crypto.subtle.decrypt(
+      { name: "AES-GCM", iv: bytesFromB64(env.cipher.iv) },
+      cache.key, bytesFromB64(env.cipher.data));
+    const snap = JSON.parse(new TextDecoder().decode(plain));
+    if (journalCryptoCache !== cache || !snap) return;
+    if (snap.journalDrafts &&
+        typeof journalDrafts !== "undefined") {
+      if (!journalDrafts.note)
+        journalDrafts.note = snap.journalDrafts.note || "";
+      if (!journalDrafts.checkin)
+        journalDrafts.checkin =
+          snap.journalDrafts.checkin || "";
+    }
+    if (snap.captureDrafts &&
+        typeof captureDrafts !== "undefined") {
+      Object.keys(snap.captureDrafts).forEach(k => {
+        if (!(k in captureDrafts))
+          captureDrafts[k] = snap.captureDrafts[k];
+      });
+    }
+    sealDrafts();
+  } catch (e) { /* damaged seal: memory drafts stand */ }
+}
+function clearDraftMemory() {
+  if (typeof journalDrafts !== "undefined") {
+    journalDrafts.note = ""; journalDrafts.checkin = "";
+  }
+  if (typeof captureDrafts !== "undefined" && captureDrafts)
+    Object.keys(captureDrafts).forEach(k =>
+      delete captureDrafts[k]);
+}
 async function encryptJournalWithKey(entries, key, salt, iterations) {
   const iv = crypto.getRandomValues(new Uint8Array(12));
   const cipher = await crypto.subtle.encrypt(
@@ -12927,13 +13018,30 @@ document.addEventListener("keydown", e => {
       }
     } else if (numEl && (e.key === "ArrowDown" || e.key === "ArrowUp")) {
       target = group[i + (e.key === "ArrowDown" ? 1 : -1)];
+    } else if (e.key === "PageDown" || e.key === "PageUp") {
+      /* Gemini cons v590: ten-verse jumps, so a long
+         chapter is not hundreds of arrow presses. */
+      const step = (e.key === "PageDown" ? 10 : -10);
+      if (wordEl) {
+        const v = Number(cur.dataset.verse || 0) + step;
+        const verses = [...new Set(group.map(w =>
+          Number(w.dataset.verse)))].sort((a, b) => a - b);
+        const nv = step > 0
+          ? verses.find(x => x >= v) : [...verses].reverse()
+            .find(x => x <= v);
+        if (nv !== undefined)
+          target = group.find(w => Number(w.dataset.verse) === nv);
+      } else {
+        target = group[Math.max(0, Math.min(
+          group.length - 1, i + step))];
+      }
     } else if (wordEl && (e.key === "Home" || e.key === "End")) {
       const same = group.filter(w =>
         w.dataset.verse === cur.dataset.verse);
       target = e.key === "Home" ? same[0] : same[same.length - 1];
     }
     if (target || ["ArrowRight","ArrowLeft","ArrowDown",
-        "ArrowUp","Home","End"].includes(e.key)) {
+        "ArrowUp","Home","End","PageDown","PageUp"].includes(e.key)) {
       e.preventDefault();
       if (target) {
         group.forEach(w => { w.tabIndex = w === target ? 0 : -1; });
@@ -14590,6 +14698,12 @@ function renderEbooks(page, bookId) {
       "page " + (ebookPage + 1) + " of " + pages +
       " · your place is kept on this device.";
     out.appendChild(where);
+    const tapNote = document.createElement("p");
+    tapNote.className = "note ebook-tap-note";
+    tapNote.textContent = "Key words carry a dotted " +
+      "underline and Scripture references stand as " +
+      "chips — those tap. Nothing else taps; just read.";
+    out.appendChild(tapNote);
     const nav = () => {
       const row = document.createElement("div");
       row.className = "ebook-nav";
@@ -19796,7 +19910,8 @@ function jotToCheckin(line) {
 function chapterStamp() {
   return BOOKMETA[bookIdx].name + " " + chapter;
 }
-let captureDrafts = store.get("captureDrafts", {});
+let captureDrafts = journalEncryptionOn() ? {} : store.get("captureDrafts", {});
+if (journalEncryptionOn()) purgePlainDraftKeys();
 if (!captureDrafts || typeof captureDrafts !== "object" ||
     Array.isArray(captureDrafts)) captureDrafts = {};
 function captureDraft(key) {
@@ -19806,7 +19921,8 @@ function captureDraft(key) {
 function setCaptureDraft(key, text) {
   if (text) captureDrafts[key] = text;
   else delete captureDrafts[key];
-  store.set("captureDrafts", captureDrafts);
+  if (journalEncryptionOn()) sealDrafts();
+  else store.set("captureDrafts", captureDrafts);
 }
 /* Fruit quick tags v132: optional one-tap tags on
    the panel note — draft state rides captureDrafts
@@ -41460,8 +41576,8 @@ function paintJournalLock() {
         "yourself and nobody else knows the passphrase, " +
         "the journal stays locked for good \u2014 chosen " +
         "privacy, or plan otherwise with the recovery " +
-        "sheet in Settings \u2192 Backup. Drafts and " +
-        "settings are not encrypted.";
+        "sheet in Settings \u2192 Backup. Drafts seal " +
+        "with the journal; settings are not encrypted.";
       go.textContent = "Encrypt journal";
       confirmRow.classList.remove("hidden");
       cancel.classList.remove("hidden");
@@ -41596,6 +41712,7 @@ async function journalLockSubmit() {
         rawSeen: sealed, baseIds: entries.map(e => String(e && e.id)),
         baseText: journalBaseText(entries) };
       journalUnlocked = true;
+      sealDrafts();
       closeJournalLockForm();
       renderJournal();
       if (els.journalStatus) {
@@ -41630,6 +41747,7 @@ async function journalLockSubmit() {
         baseIds: entries.map(e => String(e && e.id)),
         baseText: journalBaseText(entries) };
       journalUnlocked = true;
+      await unsealDrafts();
       closeJournalLockForm();
       renderJournal();
     } catch (e) {
@@ -41715,7 +41833,9 @@ async function journalLockSubmit() {
   }
 }
 function relockJournal(broadcast) {
+  const wasEncrypted = journalEncryptionOn();
   journalCryptoCache = null;
+  if (wasEncrypted) clearDraftMemory();
   if (journalLockRecord()) journalUnlocked = false;
   /* Sensitive state v568: locking clears the
      sensitive DOM itself, not just CSS hiding —
@@ -42266,7 +42386,7 @@ let journalMode = "note";
 /* Seamless journal v55: canvas drafts persist on device
    (radar.journalDrafts, carried in backup), each mode its
    own — leaving mid-thought never loses the words. */
-const savedJournalDrafts = store.get("journalDrafts", {});
+const savedJournalDrafts = journalEncryptionOn() ? {} : store.get("journalDrafts", {});
 const journalDrafts = {
   note: savedJournalDrafts && typeof savedJournalDrafts.note === "string"
     ? savedJournalDrafts.note : "",
@@ -42275,7 +42395,8 @@ const journalDrafts = {
     ? savedJournalDrafts.checkin : ""
 };
 function persistJournalDrafts() {
-  store.set("journalDrafts", journalDrafts);
+  if (journalEncryptionOn()) sealDrafts();
+  else store.set("journalDrafts", journalDrafts);
 }
 if (els.journalText) {
   els.journalText.value = journalDrafts.note;
@@ -44667,7 +44788,11 @@ function backupData() {
      making an incomplete file. */
   if (journalEncryptionOn() && journalCryptoCache) {
     data.journal = journalCryptoCache.entries;
+    const snap = draftsSnapshot();
+    data.journalDrafts = snap.journalDrafts;
+    data.captureDrafts = snap.captureDrafts;
   }
+  delete data.draftsEncrypted;
   return data;
 }
 /* Recovery v581: a damage check over the backup
@@ -46743,6 +46868,11 @@ function setupBackup() {
         paintJournalLock();
         return;
       }
+      try {
+        localStorage.removeItem("radar.draftsEncrypted");
+      } catch (e) {}
+      persistJournalDrafts();
+      store.set("captureDrafts", captureDrafts);
       paintJournalLock();
       renderJournal();
       if (els.journalStatus) {
@@ -47431,7 +47561,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v589";
+const OFFLINE_CACHE = "radar-reference-completion-v590";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
