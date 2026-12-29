@@ -1,4 +1,4 @@
-/* Semantic race v584 (Joshua Dec 29 2026 12:41 AM): cannot and can not check as the same Foundations answer (can't joins them, 've/'ll expand, ambiguous 'd never guessed); the plan restart confirm captures the plan it names, so another tab switching the active plan while the confirm stands open cannot redirect the restart, and a start date mid-edit is never clobbered by another tab's repaint; the Listen watchdog only calls a voice dead fast once its utterance actually started (onstart) — a slow engine that never started gets thirty seconds, not a false interrupted pause; focus never drops to the page body when a popup trigger or marked word was re-rendered away (panel Close / place pill / plan heading fallback); imported journal words strip bidi override controls on display like export already did, stored words untouched; the dive-meta lemma is lang-tagged and RTL-isolated. Fact-checked standing: plan fresh-read mutations are synchronous so competing writes cannot interleave, next portion from check marks not calendar, Pages resize and text-size reflow anchor on the verse, innerHTML sinks are static-only with user words as text nodes, Hebrew/Greek headword search and morphology ribbon already isolated. Cache v584. */
+/* Trust paths v585 (Joshua Dec 29 2026 12:49 AM): phrase search through the inverted index now agrees with the scan — compound parts (daughter-in-law) are indexed as phrase candidates and verified against exact normalized text, single-word results still prove a standalone token so the standalone rule stands, and a phrase whose first word is hyphenated or numeric finds its candidates instead of none; collections survive Merge (union by name, refs unioned) instead of the local copy silently winning whole, backup counts name collections, and collections/bookmarks alone count as work worth offering Merge for. Fact-checked standing: backup damage check and atomic restore, older-tab fence, Compare BSB anchor and tier identity, saved-trail build/caution snapshot, offline partial named, Listen token sync. Cache v585. */
 /* Learning playback v583 (Joshua Dec 29 2026 12:34 AM): plan progress fresh-reads before every mutation and on another tab's save, so two tabs can no longer overwrite each other's check marks from a stale in-memory copy; an impossible calendar date (Feb 31 in an imported backup) is refused instead of silently rolling into March; Foundations checking expands common contractions (don't = do not) while wrong order and omitted required words still fail; a Listen voice that dies silently while the page stands visible (call, Bluetooth drop) pauses named interrupted instead of claiming Listening; download and library-check progress update the screen every file but announce only at milestones and the finish, never hundreds of queued announcements; plan toggle and picker keep keyboard focus across the re-render. Fact-checked standing: plan portions partition 1,189 chapters and next portion comes from check marks not the calendar, compare tiers keep BSB anchor and own identity with missing-shard named, offline counts read the actual cache with partially-cleared named and retry skipping verified files, Listen token/interruption sync stands. Cache v583. */
 /* Audio sync v582 (Joshua Dec 29 2026 12:26 AM): the cache-migration finding is stale — activation has retained the old Radar cache whole on any copy failure since v571, and smoke now pins that exact guard. Real gaps fixed: Listen returning from the background checks the voice is actually speaking — a silently dead utterance pauses named interrupted at its verse instead of claiming Listening over silence; changing the voice applies like changing speed (current verse re-speaks, paused resumes in the new voice); Listen state changes announce through a screen-reader status (the visible status sat in the hidden bar while the mini-player stood); download progress names failures so far instead of counting them as plain progress. Fact-checked standing: provenance labels at point of use (STEPBible TAHOT/TAGNT credit, BDB 1906, Abbott-Smith 1922, Thayer 1889, Easton/Smith dated), download completion digest-verified before kept, dictation explicit with browser-maker warning, external links labeled. Cache v582. */
 /* Recovery v581 (Joshua Dec 29 2026 12:20 AM): a plain backup now carries a damage check over its data, so a one-byte corruption inside journal words — still valid JSON, previously imported silently — is refused plainly before anything is touched; a backup naming a different app is refused, and a backup with no damage check (older than the check) is named so in Test and the restore confirm instead of silently trusted. Saved-trail union keeps the larger count of identical trails from either side, so a trail saved twice on purpose is not collapsed to one by merging, while repeated and reversed merges still settle. The dual backup uses the same envelope as Export (app, build, damage check) instead of a bare one. Import confirm counts and the encrypted-backup note are announced (role=status). Fact-checked standing: merge/import atomicity (snapshot, rollback, crash-recovery window), storage-loss wording (clearing site data named, exported .json only guaranteed copy), export privacy (share/request/diagnostic carry no journal), backup status role=status. Cache v581. */
@@ -4983,7 +4983,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 584;
+const RADAR_BUILD = 585;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -39051,7 +39051,11 @@ function buildSearchIndexIdle() {
       data.chapters.forEach((verses, ci) =>
         verses.forEach((text, vi) => {
           const seen = new Set();
-          standaloneTokens(text).forEach(tok => {
+          /* Trust paths v585: index compound parts
+             too — phrase candidates verified exact,
+             single-word verified standalone below. */
+          (text.match(/[A-Za-z]+(?:['\u2019][A-Za-z]+)?/g) || [])
+            .forEach(tok => {
             const w = base(tok);
             if (seen.has(w)) return;
             seen.add(w);
@@ -39079,14 +39083,19 @@ function searchBible(query) {
   const results = [];
   const isPhrase = /\s/.test(q);
   const needle = normalizeText(q);
-  const wordBase = base(q);
-  if (searchIndex) {
+  const alphaTokens = q.match(
+    /[a-z]+(?:['\u2019][a-z]+)?/g) || [];
+  const wordBase = alphaTokens.length
+    ? base(alphaTokens[0]) : base(q);
+  if (searchIndex && alphaTokens.length) {
     /* Phrase: candidates from the first word's
-       postings, verified against exact text. */
-    const firstWord = base(q.split(/\s+/)[0]
-      .replace(/[^a-z'\u2019]/g, ""));
-    const postings = searchIndex.get(
-      isPhrase ? firstWord : wordBase) || [];
+       postings, verified against exact text.
+       Trust paths v585: the first alpha token
+       anywhere in the phrase names candidates,
+       so a hyphenated or numeric opening word
+       no longer strands the search at none. */
+    const firstWord = base(alphaTokens[0]);
+    const postings = searchIndex.get(firstWord) || [];
     postings.forEach(packed => {
       const bi = Math.floor(packed / 1000000);
       const ci = Math.floor(packed / 1000) % 1000;
@@ -39095,7 +39104,10 @@ function searchBible(query) {
       const text = data && data.chapters[ci - 1] &&
         data.chapters[ci - 1][vi - 1];
       if (text == null) return;
-      if (!isPhrase || normalizeText(text).includes(needle))
+      if (isPhrase
+          ? normalizeText(text).includes(needle)
+          : standaloneTokens(text).some(
+              tok => base(tok) === wordBase))
         results.push({ ref: [bi, ci, vi], text });
     });
     return results;
@@ -44373,6 +44385,10 @@ function backupCounts(data) {
     checkins: checkinSections + n(data.checkins),
     planDays, planCount, wsCount,
     bookmarks: n(data.bookmarks),
+    collections: Array.isArray(data.collections)
+      ? data.collections.filter(c => c &&
+          typeof c.name === "string" && c.name.trim()).length
+      : 0,
     place: (data.place && data.place.book)
       ? data.place.book + " " + (data.place.chapter || 1) : null
   };
@@ -44390,6 +44406,8 @@ function countsInWords(c) {
     " with answers");
   if (c.bookmarks) parts.push(c.bookmarks +
     (c.bookmarks === 1 ? " bookmark" : " bookmarks"));
+  if (c.collections) parts.push(c.collections +
+    (c.collections === 1 ? " collection" : " collections"));
   if (c.seeds) parts.push(c.seeds +
     (c.seeds === 1 ? " planted seed" : " planted seeds"));
   if (c.place) parts.push("saved place at " + c.place);
@@ -44561,6 +44579,10 @@ function validateBackupData(data) {
         }
       }
     }
+  }
+  if ("collections" in data &&
+      !Array.isArray(data.collections)) {
+    return bad("collections");
   }
   if ("checkins" in data) {
     if (!Array.isArray(data.checkins)) return bad("check-ins");
@@ -45388,12 +45410,50 @@ function mergeBackupData(local, incoming) {
       local.familyTrailNameDraft,
       incoming.familyTrailNameDraft, " / ");
   }
+  /* Trust paths v585: collections are personal
+     work like bookmarks — Merge unions them by
+     name with refs unioned, instead of the local
+     copy winning whole and the backup's
+     collections vanishing. Malformed rows fold
+     out the same way the collections fold reads
+     them; deletion on one device does not delete
+     on merge, as with trails. */
+  if (Array.isArray(local.collections) ||
+      Array.isArray(incoming.collections)) {
+    const byName = new Map();
+    [].concat(Array.isArray(local.collections)
+        ? local.collections : [],
+      Array.isArray(incoming.collections)
+        ? incoming.collections : []).forEach(col => {
+      if (!col || typeof col.name !== "string") return;
+      const name = col.name.trim().slice(0, 40);
+      if (!name) return;
+      let kept = byName.get(name);
+      if (!kept) { kept = { name, refs: [] };
+        byName.set(name, kept); }
+      (Array.isArray(col.refs) ? col.refs : [])
+        .forEach(r => {
+          if (!Array.isArray(r) || r.length < 3) return;
+          const ref = [r[0], r[1], r[2]];
+          if (!ref.every(Number.isInteger)) return;
+          const meta = BOOKMETA[ref[0]];
+          if (!meta || ref[1] < 1 ||
+              ref[1] > meta.chapters ||
+              ref[2] < 1 || ref[2] > 200) return;
+          if (!kept.refs.some(x =>
+              x.join(".") === ref.join(".")))
+            kept.refs.push(ref);
+        });
+    });
+    out.collections = Array.from(byName.values());
+  }
   return out;
 }
 function localWorkStands(data) {
   const c = backupCounts(data);
   return c.journal > 0 || c.seeds > 0 ||
-    c.planDays > 0 || c.checkins > 0;
+    c.planDays > 0 || c.checkins > 0 ||
+    c.bookmarks > 0 || c.collections > 0;
 }
 
 let pendingImport = null;
@@ -46829,7 +46889,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v584";
+const OFFLINE_CACHE = "radar-reference-completion-v585";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
