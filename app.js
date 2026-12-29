@@ -1,3 +1,4 @@
+/* Reliability v560 (Joshua Dec 28 2026 10:10 PM): version labels name Web build plainly so Android 1.0.16 carrying web v543 in version.json never reads stale, search commentary chip names partial already-loaded coverage, Easy Reading inline tier/ebook targets 48px. Fact-checked standing: offline stale/top-up and delta migration, PIN screen lock not encryption at moment, backup round-trip/Test/wrong-password, Compare draft labels and Copy always BSB, graph certainty labels and return, focus-visible/reduced-motion/Escape hierarchy. Cache v560. */
 /* Evidence audit v559 (Joshua Dec 28 2026 10:01 PM): sense spectrum counts scoped across Bible verses in STEPBible word matching, Branch Same root named same word same number and Echoes related theme not same word, morphology named grammar form not meaning verdict. Fact-checked standing: root picture guard context decides, lexicon editions BDB 1906 Abbott-Smith 1922 Strong's 1890s starting gloss, commentary author and date beside interpretation label, evidence order Plain sense then starting gloss then senses then commentary last. Cache v559. */
 /* Quality v558 (Joshua Dec 28 2026 9:54 PM): sense spectrum counts named frequency not fit here, commentary named interpretation not Scripture at point of use, export contents named on top line. Fact-checked standing: source badges name year, share leads ref and BSB, offline status counts current cache and top-up after update, settings no duplicate ids, loading one shell line, verse states shape+words, reading controls quiet. No contextual sense guessed. Cache v558. */
 /* Context preservation v557 (Joshua Dec 28 2026 9:48 PM): external Listen interruption pauses at the verse instead of stuck playing; Resume re-speaks it. Fact-checked standing: topic/branch/search back with scroll, root context, chapter clamps, journal drafts/delete two-tap, export filename confirmation, offline unavailable named, compare BSB untouched, kid switch place, invalid links named nearest-true, empty note refused, invalid restore refused. Cache v557. */
@@ -4881,7 +4882,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 559;
+const RADAR_BUILD = 560;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -36262,7 +36263,7 @@ function localMatchStrip(query) {
       loadedCommentary.some(k =>
         Object.values(window[k]).some(text =>
           String(text).toLowerCase().includes(q)))) {
-    chips.push(["\u25a4 Commentary on this device",
+    chips.push(["\u25a4 Commentary already loaded here \u2014 partial",
       "historical", () => {
         els.searchStatus.textContent =
           "Commentary mentioning \u201c" + query.trim() +
@@ -45696,7 +45697,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v559";
+const OFFLINE_CACHE = "radar-reference-completion-v560";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library

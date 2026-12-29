@@ -138,9 +138,9 @@ if (!coreFiles) {
 
 /* ---- version alignment ---- */
 const shown = (idxHtml.match(
-  /Radar for Truth — (v\d+)/) || [])[1] || "";
+  /Radar for Truth — Web (v\d+)/) || [])[1] || "";
 const settingsShown = (idxHtml.match(
-  /id="settingsSourcesStatus">(v\d+)/) || [])[1] || "";
+  /id="settingsSourcesStatus">Web (v\d+)/) || [])[1] || "";
 const appCache = (appJs.match(
   /OFFLINE_CACHE = "radar-reference-completion-(v\d+)"/) || [])[1] || "";
 const swCache = (swJs.match(
