@@ -1,3 +1,4 @@
+/* Word panel v624 (Joshua Dec 29 2026, Gemini buildable word panel 9.5, Job 2 of 3): Thayer (1889) gains Compare Thayer / Abbott-Smith in Reference like Gesenius/Fuerst Compare / BDB - full articles and covered-under forms, Abbott-Smith (1922) senses beside Thayer neither above the other, absence named not filled. APK 1.0.17/v598. Cache v624. */
 /* Ease v623 (Joshua Dec 29 2026, Gemini buildable ease 9.4 lowest first, Job 1 of 3): Flush auto-save now names file-write permission before the tap - opening Backup pre-checks queryPermission readwrite, Flush labels itself ready or tap to re-allow file write, a prompt-state write requests permission in the tap and otherwise pauses named; nothing written silently. APK 1.0.17/v598. Cache v623. */
 /* Reliability v622 (Joshua Dec 29 2026, Gemini buildable reliability 9.4, lowest first, Job 3 of 3): Check offline library now proves the 8 shell files present, non-empty, and the right kind (HTML only where HTML belongs, never an error page cached as code or icon) beside the 411 pinned data digests, shell health named in the result, damaged shell refetches like damaged data, service worker file honestly outside the check. APK 1.0.17/v598. Cache v622. */
 /* Study v621 (Joshua Dec 29 2026, Gemini buildable study 9.3, lowest first, Job 2 of 3): loaded ebook curated key-word glosses stand in Search as Ebook glossary (not Scripture) chips with the plain gloss on the chip, tapping opens the book and its key-word card; cold books claim nothing until Index ebooks loads them on the reader tap, Kid rests. APK 1.0.17/v598. Cache v621. */
@@ -5021,7 +5022,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 623;
+const RADAR_BUILD = 624;
 try {
   document.querySelectorAll(".aa-version")
     .forEach(el => {
@@ -35002,8 +35003,16 @@ function appendGeseniusStructured(body, text, num, extraCaution, sourceName) {
   const badge = document.createElement("button");
   badge.type = "button";
   badge.className = "pill ges-badge";
-  badge.textContent = "\u2713 Checked extract \u00b7 " +
-    "jump to BDB senses";
+  const greekLex = String(num).charAt(0) === "G";
+  const sensesBook = greekLex
+    ? "Abbott-Smith" : "BDB";
+  const sensesBookFull = greekLex
+    ? "Abbott-Smith (1922)" : "BDB (1906)";
+  badge.textContent = greekLex
+    ? "\u2713 Full article \u00b7 jump to " +
+      "Abbott-Smith senses"
+    : "\u2713 Checked extract \u00b7 " +
+      "jump to BDB senses";
   badge.addEventListener("click", () => {
     const head = document.querySelector(
       ".seed-pill-senses-" + num);
@@ -35012,7 +35021,8 @@ function appendGeseniusStructured(body, text, num, extraCaution, sourceName) {
   const compareBtn = document.createElement("button");
   compareBtn.type = "button";
   compareBtn.className = "pill ges-compare-btn";
-  compareBtn.textContent = "Compare " + lexSource + " / BDB";
+  compareBtn.textContent = "Compare " + lexSource +
+    " / " + sensesBook;
   compareBtn.setAttribute("aria-expanded", "false");
   const compareBox = document.createElement("div");
   compareBox.className = "ges-compare hidden";
@@ -35022,21 +35032,28 @@ function appendGeseniusStructured(body, text, num, extraCaution, sourceName) {
       open ? "false" : "true");
     if (open || compareBox.childNodes.length) return;
     const n = Number(String(num).slice(1));
-    const shard = n <= 2323
-      ? ["data/senses-ot-1.js", "RADAR_SENSES_OT_1"]
-      : n <= 5352
-        ? ["data/senses-ot-2.js", "RADAR_SENSES_OT_2"]
-        : ["data/senses-ot-3.js", "RADAR_SENSES_OT_3"];
+    /* Word panel v624: Greek compares against
+       Abbott-Smith senses, Hebrew against BDB. */
+    const shard = greekLex
+      ? (n <= 2663
+        ? ["data/senses-nt-1.js", "RADAR_SENSES_NT_1"]
+        : ["data/senses-nt-2.js", "RADAR_SENSES_NT_2"])
+      : n <= 2323
+        ? ["data/senses-ot-1.js", "RADAR_SENSES_OT_1"]
+        : n <= 5352
+          ? ["data/senses-ot-2.js", "RADAR_SENSES_OT_2"]
+          : ["data/senses-ot-3.js", "RADAR_SENSES_OT_3"];
     ensureShardData(shard[0], shard[1]).then(data => {
       const senses = data[num];
       const head = document.createElement("p");
       head.className = "heavy-note ges-row";
       head.textContent = senses
-        ? "BDB (1906) senses for " + num +
-          " \u2014 compare beside Gesenius above; " +
-          "neither stands above the other."
-        : "BDB (1906) has no senses entry for " +
-          num + " in this copy \u2014 named, not filled.";
+        ? sensesBookFull + " senses for " + num +
+          " \u2014 compare beside " + lexSource +
+          " above; neither stands above the other."
+        : sensesBookFull + " has no senses entry " +
+          "for " + num + " in this copy \u2014 " +
+          "named, not filled.";
       compareBox.appendChild(head);
       if (Array.isArray(senses)) {
         const ul = document.createElement("ul");
@@ -35050,8 +35067,8 @@ function appendGeseniusStructured(body, text, num, extraCaution, sourceName) {
       }
     }).catch(() => {
       compareBox.textContent =
-        "BDB senses could not load \u2014 check " +
-        "the connection.";
+        sensesBook + " senses could not load " +
+        "\u2014 check the connection.";
     });
   });
   badgeRow.append(badge, compareBtn);
@@ -35687,6 +35704,11 @@ function appendHeavyLexicon(drawer, label, forms, strongs, origin, middleHost) {
               pill.body.append(lead, body);
               appendAbbrevHint(pill.body, thayerFound);
               pill.body.appendChild(note);
+              /* Word panel v624: covered-under forms
+                 compare too, senses for this number. */
+              if (refUxOn())
+                appendGeseniusStructured(pill.body,
+                  bdata[base[0]], num, "", "Thayer");
             })
             .catch(() => absenceRow(lexSlot,
               "Thayer's Greek Lexicon (1889) has no " +
@@ -35754,7 +35776,10 @@ function appendHeavyLexicon(drawer, label, forms, strongs, origin, middleHost) {
             "each verse. Background.",
         hebrew ? "gesenius" : "thayer",
         hebrew && GESENIUS_CHECKED.has(num)
-          ? { geseniusChecked: true, num } : null);
+          ? { geseniusChecked: true, num }
+          : !hebrew
+            ? { compareSource: "Thayer", num }
+            : null);
     }).catch(() => heavyLoadNote(lexSlot,
       hebrew ? "Gesenius" : "Thayer"));
   });
@@ -48556,7 +48581,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v623";
+const OFFLINE_CACHE = "radar-reference-completion-v624";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
