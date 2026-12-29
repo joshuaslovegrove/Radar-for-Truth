@@ -1,3 +1,4 @@
+/* Accessibility v661 (Joshua Dec 29 2026, Meta residual lowest buildable, Job 6 of 6): word tap overlay grows (base and Easy reading) without moving glyphs or lines, Easy chapter nav breathes so Choose reading text never crowds Prev and Next, and screen-reader status stays short and single - newer message replaces pending, Level and fold announcements one short line each. APK 1.0.18/v643. Cache v661. */
 /* First-time v660 (Joshua Dec 29 2026, Meta residual lowest buildable, Job 5 of 6): Level name in the coach Done line stands as a control - underline, chevron, 48px target, tap opens Settings at the Level pills - so the change road is discoverable, not plain text. APK 1.0.18/v643. Cache v660. */
 /* Security v659 (Joshua Dec 29 2026, Meta residual lowest buildable, Job 4 of 6): backup password hint warning stands at the entry moment while typing - plain in the file, anyone with the file can read it, never the password itself; three secrets map separates PIN screen lock, journal passphrase, and backup password onto their own lines so screen lock never reads as encryption. APK 1.0.18/v643. Cache v659. */
 /* Study v658 (Joshua Dec 29 2026, Meta residual lowest buildable, Job 3 of 6): Study doors order by Level - Kid and Guided meet Begin with Scripture first, Expand meets Discover first, Reference meets Discover then saved words. Same four doors, same content inside, nothing removed or gated. APK 1.0.18/v643. Cache v658. */
@@ -983,7 +984,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v660";
+const CACHE = "radar-reference-completion-v661";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
@@ -1063,7 +1064,7 @@ self.addEventListener("activate", e => {
          claim() already fired. */
       try {
         client.postMessage({ type: "radar-build-active",
-          build: 660 });
+          build: 661 });
       } catch (e) { /* tab already gone */ }
     })).catch(() => {})));
 });

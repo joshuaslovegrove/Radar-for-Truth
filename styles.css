@@ -404,8 +404,8 @@ button.verse-num:focus-visible{
    without changing line spacing or the reading flow. The
    overlay is invisible; the word itself does not move. */
 .word::after{
-  content:""; position:absolute; left:-5px; right:-5px;
-  top:-10px; bottom:-10px;
+  content:""; position:absolute; left:-6px; right:-6px;
+  top:-12px; bottom:-12px;
 }
 /* Small-word targets v226: the invisible hit overlay
    reaches into the spaces beside in/the/and and
@@ -2278,7 +2278,9 @@ html[data-easy="on"] .tab{min-height:64px}
 html[data-easy="on"] .topbar .place-pill{min-height:64px}
 html[data-easy="on"] .help-btn,html[data-easy="on"] .aa-btn{min-height:60px; min-width:60px}
 html[data-easy="on"] .word{padding:4px 2px}
-html[data-easy="on"] .word::after{left:-7px; right:-7px; top:-14px; bottom:-14px}
+html[data-easy="on"] .word::after{left:-8px; right:-8px; top:-16px; bottom:-16px}
+html[data-easy="on"] .chapter-nav{gap:12px}
+html[data-easy="on"] #readingTierBtn{flex:1 1 180px}
 html[data-easy="on"] body.header-hidden .topbar{
   transform:none; pointer-events:auto}
 html[data-easy="on"] body.tabs-hidden .tabs{

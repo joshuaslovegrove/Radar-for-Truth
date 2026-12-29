@@ -1,3 +1,4 @@
+/* Accessibility v661 (Joshua Dec 29 2026, Meta residual lowest buildable, Job 6 of 6): word tap overlay grows (base and Easy reading) without moving glyphs or lines, Easy chapter nav breathes so Choose reading text never crowds Prev and Next, and screen-reader status stays short and single - newer message replaces pending, Level and fold announcements one short line each. APK 1.0.18/v643. Cache v661. */
 /* First-time v660 (Joshua Dec 29 2026, Meta residual lowest buildable, Job 5 of 6): Level name in the coach Done line stands as a control - underline, chevron, 48px target, tap opens Settings at the Level pills - so the change road is discoverable, not plain text. APK 1.0.18/v643. Cache v660. */
 /* Security v659 (Joshua Dec 29 2026, Meta residual lowest buildable, Job 4 of 6): backup password hint warning stands at the entry moment while typing - plain in the file, anyone with the file can read it, never the password itself; three secrets map separates PIN screen lock, journal passphrase, and backup password onto their own lines so screen lock never reads as encryption. APK 1.0.18/v643. Cache v659. */
 /* Study v658 (Joshua Dec 29 2026, Meta residual lowest buildable, Job 3 of 6): Study doors order by Level - Kid and Guided meet Begin with Scripture first, Expand meets Discover first, Reference meets Discover then saved words. Same four doors, same content inside, nothing removed or gated. APK 1.0.18/v643. Cache v658. */
@@ -5058,7 +5059,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 660;
+const RADAR_BUILD = 661;
 try {
   document.querySelectorAll(".aa-version")
     .forEach(el => {
@@ -12567,11 +12568,19 @@ function restoreLevelPlace(place) {
   };
   attempt();
 }
+let announceSrTimer = null;
 function announceSr(msg) {
   const el = document.getElementById("srAnnounce");
   if (!el) return;
+  /* Accessibility v661: one short status at a
+     time - a newer message replaces a pending
+     one instead of queueing behind it. */
+  if (announceSrTimer) clearTimeout(announceSrTimer);
   el.textContent = "";
-  setTimeout(() => { el.textContent = msg; }, 30);
+  announceSrTimer = setTimeout(() => {
+    announceSrTimer = null;
+    el.textContent = msg;
+  }, 30);
 }
 function setDiveMode(mode, opts) {
   /* Classroom v135: an explicit Heavy choice in
@@ -12585,8 +12594,7 @@ function setDiveMode(mode, opts) {
   if (diveMode === mode) { applyDiveMode(); return; }
   diveMode = mode;
   if (opts && opts.explicit) {
-    announceSr("Level: " + MODE_LABELS[mode] +
-      " \u2014 how much shows changed, BSB words unchanged.");
+    announceSr("Level: " + MODE_LABELS[mode] + ".");
   }
   /* Meta audit v438: an open verse pill (Compare
      tiers drawer inside) must not survive a mode
@@ -30255,8 +30263,7 @@ function renderPanel() {
       extra.forEach(el => more.appendChild(el));
       more.addEventListener("toggle", () => {
         announceSr(more.open
-          ? "More evidence open \u2014 " + extra.length +
-            " more blocks shown."
+          ? "More evidence open (" + extra.length + ")."
           : "More evidence closed.");
       });
       foot.before(more);
@@ -48945,7 +48952,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v660";
+const OFFLINE_CACHE = "radar-reference-completion-v661";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
