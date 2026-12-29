@@ -1,3 +1,4 @@
+/* Study v672 (Joshua Dec 29 2026, Meta six lowest, Job 5 of 6): Study door order change is named on the Study tab and announced on Level switch, so muscle memory is not silently broken. APK 1.0.18/v643. Cache v672. */
 /* Panel v671 (Joshua Dec 29 2026, Meta six lowest, Job 4 of 6): More evidence count names its unit, sections, in the label, the order line, and the announcement. APK 1.0.18/v643. Cache v671. */
 /* Ease v670 (Joshua Dec 29 2026, Meta six lowest, Job 3 of 6): narrow phones keep Choose reading text whole instead of truncating, and the banned-synonym scan reads concatenated string literals. APK 1.0.18/v643. Cache v670. */
 /* Evidence v669 (Joshua Dec 29 2026, Meta six lowest, Job 2 of 6): Plain sense heading carries the certainty word only where the mapping is uncertain, no label inflation elsewhere. APK 1.0.18/v643. Cache v669. */
@@ -5069,7 +5070,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 671;
+const RADAR_BUILD = 672;
 /* Reliability v668: Guide names this copy build mid-task. */
 const guideBuildNoteEl = document.getElementById("guideBuildNote");
 if (guideBuildNoteEl && window.RadarAndroid) guideBuildNoteEl.textContent = "You are in the Android app (1.0.18, carrying Web v643). Newer Web Guide roads may not stand here yet; they arrive with the next APK. Scripture and your place are unaffected.";
@@ -12607,7 +12608,7 @@ function setDiveMode(mode, opts) {
   if (diveMode === mode) { applyDiveMode(); return; }
   diveMode = mode;
   if (opts && opts.explicit) {
-    announceSr("Level: " + MODE_LABELS[mode] + ".");
+    announceSr("Level: " + MODE_LABELS[mode] + ". Study doors reorder for this Level.");
   }
   /* Meta audit v438: an open verse pill (Compare
      tiers drawer inside) must not survive a mode
@@ -14067,6 +14068,8 @@ function orderStudyDoors() {
 }
 function paintStudyDoors() {
   orderStudyDoors();
+  const orderNote = document.getElementById("studyOrderNote");
+  if (orderNote) orderNote.textContent = "Doors are ordered for " + MODE_LABELS[diveMode] + " Level — the order changes with Level, same doors.";
   document.querySelectorAll("[data-study-door-btn]")
     .forEach(btn => {
       const name = btn.dataset.studyDoorBtn;
@@ -48978,7 +48981,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v671";
+const OFFLINE_CACHE = "radar-reference-completion-v672";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library

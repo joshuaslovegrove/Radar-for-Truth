@@ -1,3 +1,4 @@
+/* Study v672 (Joshua Dec 29 2026, Meta six lowest, Job 5 of 6): Study door order change is named on the Study tab and announced on Level switch, so muscle memory is not silently broken. APK 1.0.18/v643. Cache v672. */
 /* Panel v671 (Joshua Dec 29 2026, Meta six lowest, Job 4 of 6): More evidence count names its unit, sections, in the label, the order line, and the announcement. APK 1.0.18/v643. Cache v671. */
 /* Ease v670 (Joshua Dec 29 2026, Meta six lowest, Job 3 of 6): narrow phones keep Choose reading text whole instead of truncating, and the banned-synonym scan reads concatenated string literals. APK 1.0.18/v643. Cache v670. */
 /* Evidence v669 (Joshua Dec 29 2026, Meta six lowest, Job 2 of 6): Plain sense heading carries the certainty word only where the mapping is uncertain, no label inflation elsewhere. APK 1.0.18/v643. Cache v669. */
@@ -994,7 +995,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v671";
+const CACHE = "radar-reference-completion-v672";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
@@ -1074,7 +1075,7 @@ self.addEventListener("activate", e => {
          claim() already fired. */
       try {
         client.postMessage({ type: "radar-build-active",
-          build: 671 });
+          build: 672 });
       } catch (e) { /* tab already gone */ }
     })).catch(() => {})));
 });
