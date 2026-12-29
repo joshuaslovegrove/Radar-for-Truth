@@ -1,3 +1,4 @@
+/* Panel v664 (Joshua Dec 29 2026, ChatGPT six buildable, Job 3 of 6): long-entry focus return on every close path - Close, Back, CLEAR, and backdrop all return focus to the exact marked word when focus stood inside the panel, place pill fallback, never nowhere. APK 1.0.18/v643. Cache v664. */
 /* Security v663 (Joshua Dec 29 2026, ChatGPT six buildable, Job 2 of 6): CSP script hardening - script-src drops unsafe-inline, the five inline shell scripts are allowed by exact sha256 hash only, external scripts stay self-only, style unsafe-inline remains named for dynamic styles. APK 1.0.18/v643. Cache v663. */
 /* Accessibility v662 (Joshua Dec 29 2026, ChatGPT six buildable, Job 1 of 6): assistive-technology verification named honestly - automated harness guards the one announcement road outside hidden containers, focus return, and spoken labels, while real TalkBack NVDA VoiceOver testing is named not yet done in Guide, no fake pass claimed. APK 1.0.18/v643. Cache v662. */
 /* Accessibility v661 (Joshua Dec 29 2026, Meta residual lowest buildable, Job 6 of 6): word tap overlay grows (base and Easy reading) without moving glyphs or lines, Easy chapter nav breathes so Choose reading text never crowds Prev and Next, and screen-reader status stays short and single - newer message replaces pending, Level and fold announcements one short line each. APK 1.0.18/v643. Cache v661. */
@@ -5061,7 +5062,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 663;
+const RADAR_BUILD = 664;
 try {
   document.querySelectorAll(".aa-version")
     .forEach(el => {
@@ -28594,6 +28595,11 @@ function closePanel(clearToOrigin, dragY, exactReturn) {
   const origin = studyOrigin;
   const returnAction = studyReturnAction;
   const mark = sheetMark;
+  /* Panel v664: every close path returns focus when it
+     stood inside the panel - marked word exact, else
+     place pill, never nowhere. */
+  const focusWasInPanel = els.panel.contains(document.activeElement);
+  const markedWord = document.querySelector(".word.sheet-word");
   studyStack = [];
   studyReturnAction = null;
   if (clearToOrigin && returnAction) { returnAction(); return; }
@@ -28617,6 +28623,14 @@ function closePanel(clearToOrigin, dragY, exactReturn) {
       mark ? [mark.book, mark.chapter, mark.v] : origin, mark);
   }
   paintWalkCoach();
+  if (focusWasInPanel && wasOpen) {
+    const backEl = (markedWord && document.contains(markedWord))
+      ? markedWord : els.placePillBtn;
+    if (backEl && backEl.focus) {
+      try { backEl.focus({ preventScroll: true }); }
+      catch (e) { backEl.focus(); }
+    }
+  }
   panelHistoryDepth = 0;
   if (typeof syncDeepLink === "function") {
     syncDeepLink(false);
@@ -48954,7 +48968,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v663";
+const OFFLINE_CACHE = "radar-reference-completion-v664";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
