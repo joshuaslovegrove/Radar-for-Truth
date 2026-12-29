@@ -1,3 +1,4 @@
+/* Reliability v655 (Joshua Dec 29 2026, ChatGPT pinned-head lowest buildable, Job 3 of 3): request starter names the human Level and reading text (Guided, BSB) instead of internal stored values, and the diagnostic bundle fields are explained beside the button before copying - build, verse, Level, device line, nothing sent. APK 1.0.18/v643. Cache v655. */
 /* First-time v654 (Joshua Dec 29 2026, ChatGPT pinned-head lowest buildable, Job 2 of 3): Kid coach brought into line - step 2 note says some words are not traced yet, that is okay, we will not guess what they mean; Done names the Level for every Level, Kid included, Saved words lesson stands in tutorial and Study. APK 1.0.18/v643. Cache v654. */
 /* Accessibility v653 (Joshua Dec 29 2026, ChatGPT pinned-head lowest buildable, Job 1 of 3): the one shared screen-reader announcement road stands at app level outside the hidden Listen mini-player, and the banned-synonym scan now reads dynamic setAttribute and title/placeholder assignments with regression fixtures proving each pattern. APK 1.0.18/v643. Cache v653. */
 /* Reliability v652 (Joshua Dec 29 2026, Meta residual lowest buildable, Job 3 of 3): version skew named at the surfaces a reader meets it - Sources names Android 1.0.18 carrying Web v643 beside this copy build, and request/diagnostic starters name the build in this copy and where it runs, so mismatched reports name themselves. APK 1.0.18/v643. Cache v652. */
@@ -5052,7 +5053,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 654;
+const RADAR_BUILD = 655;
 try {
   document.querySelectorAll(".aa-version")
     .forEach(el => {
@@ -48871,7 +48872,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v654";
+const OFFLINE_CACHE = "radar-reference-completion-v655";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
@@ -52341,6 +52342,27 @@ paintGuideStartArrival();
   const box = document.getElementById("requestStarter");
   const status = document.getElementById("requestCopyStatus");
   const mailBtn = document.getElementById("requestMailBtn");
+  const levelName = () => ({ kid: "Kid", light: "Guided",
+    expand: "Expand", heavy: "Reference" })[
+    typeof diveMode !== "undefined" ? diveMode : ""] ||
+    (typeof diveMode !== "undefined" ? diveMode : "");
+  const placeName = () => {
+    try { return BOOKMETA[bookIdx].name + " " + chapter +
+      (anchorVerse ? ":" + anchorVerse : ""); }
+    catch (e) { return ""; }
+  };
+  const deviceName = () =>
+    (navigator.userAgent || "")
+      .replace(/[^\x20-\x7E]/g, "").slice(0, 90);
+  /* Reliability v655: request and diagnostic name
+     the human Level and reading text (Guided, BSB),
+     never the internal stored values (light,
+     standard) a reader never sees. */
+  const tierName = () =>
+    (typeof READING_TIERS !== "undefined" &&
+     typeof readingTier !== "undefined" &&
+     READING_TIERS[readingTier])
+      ? READING_TIERS[readingTier][0] : "BSB";
   const requestBody = () => {
       let verse = "";
       try {
@@ -52351,11 +52373,8 @@ paintGuideStartArrival();
         "Radar for Truth request",
         "Kind: idea / problem / question",
         "Verse or word: " + verse,
-        "Level: " + (typeof diveMode !== "undefined"
-          ? diveMode : "") +
-          " · Reading text: " +
-          (typeof readingTier !== "undefined"
-            ? readingTier : "standard") +
+        "Level: " + levelName() +
+          " · Reading text: " + tierName() +
           " · " + (window.RadarAndroid
             ? "Android app" : "browser"),
         "Phone or computer: " +
@@ -52370,18 +52389,6 @@ paintGuideStartArrival();
       ].join("\n");
       return body;
   };
-  const levelName = () => ({ kid: "Kid", light: "Guided",
-    expand: "Expand", heavy: "Reference" })[
-    typeof diveMode !== "undefined" ? diveMode : ""] ||
-    (typeof diveMode !== "undefined" ? diveMode : "");
-  const placeName = () => {
-    try { return BOOKMETA[bookIdx].name + " " + chapter +
-      (anchorVerse ? ":" + anchorVerse : ""); }
-    catch (e) { return ""; }
-  };
-  const deviceName = () =>
-    (navigator.userAgent || "")
-      .replace(/[^\x20-\x7E]/g, "").slice(0, 90);
   /* Diagnostic bundle v524: three lines only,
      version/place/level/device — never journal,
      seeds, notes, or backup data. */
@@ -52404,7 +52411,8 @@ paintGuideStartArrival();
           diagnosticBundle());
         if (status) status.textContent =
           "Diagnostic bundle copied \u2713 \u2014 " +
-          "3 lines, no journal or seed data.";
+          "build, verse, Level, device line; " +
+          "no journal or saved words.";
       } catch (e) {
         if (box) { box.value = diagnosticBundle();
           box.focus(); box.select(); }
