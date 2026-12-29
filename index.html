@@ -227,7 +227,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         <button id="settingsListenSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Listen</strong><span id="settingsListenStatus">Normal speed</span></button>
         <button id="settingsBackupSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Backup</strong><span id="settingsBackupStatus">Your copy, your hands</span></button>
         <button id="settingsOfflineSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Offline</strong><span id="settingsOfflineStatus">Offline: checking…</span></button>
-        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">Web v586 · licenses</span></button>
+        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">Web v587 · licenses</span></button>
         <button id="howtoBtn" class="settings-seed-pill settings-guide-seed" type="button"
           data-guide-context="settings" aria-haspopup="dialog"
           aria-expanded="false" aria-controls="seedPopup"
@@ -400,8 +400,13 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         <summary>Manual install steps</summary>
         <p class="note" id="installNote">Tap Install above — Radar
           checks your phone and shows the exact taps for it.
-          Your place, journal, and settings carry over —
-          same storage, nothing copied.</p>
+          On Android and computer your place, journal, and
+          settings carry over — same storage. On iPhone and
+          iPad the home-screen copy keeps its own journal
+          and place, separate from Safari's: export a backup
+          in Safari first, then import it in the home-screen
+          copy, and deleting that copy can delete its
+          journal.</p>
       </details>
       <div id="androidApkRoad">
       <p class="aa-label">Android app</p>
@@ -465,7 +470,7 @@ What happened, or what I wish for:</textarea>
       </div>
       <div id="settingsSourcesBody" class="settings-popup-body hidden">
         <p class="study-popup-intro">Sources labeled · never guessed.</p>
-        <p class="aa-version">Radar for Truth — Web v586</p>
+        <p class="aa-version">Radar for Truth — Web v587</p>
         <p class="note"><button class="btn check-android-update" type="button">Check for a newer Android app</button> — tap only; nothing sent.</p>
         <p class="note check-android-status" role="status"></p>
       <div class="sources-short">
@@ -2621,8 +2626,11 @@ What happened, or what I wish for:</textarea>
           your phone first, then shows
           only the taps your phone needs — one tap when your
           browser offers it, plain numbered steps when it does not.
-          It is free, asks for no account, and your place and
-          journal carry over. If you opened Radar inside Facebook
+          It is free and asks for no account. On Android and
+          computer your place and journal carry over; on iPhone
+          and iPad the home-screen copy keeps its own, separate
+          from Safari's — export a backup in Safari first, then
+          import it there. If you opened Radar inside Facebook
           or another app, install cannot happen in there: the steps
           show how to open Radar in Chrome or Safari first.</p>
         <button class="btn primary guide-install-btn" type="button"

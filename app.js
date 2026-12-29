@@ -1,3 +1,4 @@
+/* Failure recovery v587 (Joshua Dec 29 2026 1:01 AM): an import while the journal is encrypted and locked is refused plainly — Merge treated the ciphertext as an empty journal and dropped every encrypted entry under a keep-both label — and an unlocked import names that the journal stands plain after restore until encryption is turned back on; a shard kept under its retry URL (?r=) now serves offline (data matches ignore the query, as the kept counts always did); hyphenated and numeric searches verify exact text (daughter-in-law finds its verses, 153 finds John 21:11) instead of a standalone first word or nothing; Print chapter prints the whole chapter in Pages mode, hides standing fixed bars, and its footer names the reading tier on paper, never BSB over another text; the portion bar repaints after same-tab undo, switch, and restart instead of re-marking an undone portion; a locked-away journal draft stands back in the box on unlock before typing can overwrite it; iPhone home-screen storage is named separate from Safari's, with the backup road between them; library Check and downloads never run over each other, and a damaged kept file is replaced only after its fresh copy lands. Fact-checked standing: canon Prev/Next, chapter-end, swipe, Pages, and Listen all rest at Genesis 1 and Revelation 22 with destinations named; plan portions partition 1,189 chapters; share/copy exact BSB. Cache v587. */
 /* Destination identity v586 (Joshua Dec 29 2026 12:55 AM): a typed reference lands where the reader meant — spaced numbered abbreviations (1 Sam, 1 Cor, 2 Tim, 1 Pet, 1 Jn) parse like their closed forms, single-chapter books take the verse form readers actually write (Jude 5 is Jude 1:5, never a chapter that does not stand with the nearest place offered instead), a pasted reference keeps its destination through wrapping punctuation ((John 3:16), John 3:16,), and Song of Songs / Mt / Ex stand beside the other names. A collection's identity ignores letter case — Hope and hope are one collection with refs unioned, never two that look alike or one silently hiding the other's verses — and Merge validates collection refs against the real verse count. Fact-checked standing: share/copy exact BSB with citation and blank named, install/update identity with update-over-top, search status and drawer aria-expanded announced, attribution at point of use, storage quota refusal named with export road. Cache v586. */
 /* Trust paths v585 (Joshua Dec 29 2026 12:49 AM): phrase search through the inverted index now agrees with the scan — compound parts (daughter-in-law) are indexed as phrase candidates and verified against exact normalized text, single-word results still prove a standalone token so the standalone rule stands, and a phrase whose first word is hyphenated or numeric finds its candidates instead of none; collections survive Merge (union by name, refs unioned) instead of the local copy silently winning whole, backup counts name collections, and collections/bookmarks alone count as work worth offering Merge for. Fact-checked standing: backup damage check and atomic restore, older-tab fence, Compare BSB anchor and tier identity, saved-trail build/caution snapshot, offline partial named, Listen token sync. Cache v585. */
 /* Learning playback v583 (Joshua Dec 29 2026 12:34 AM): plan progress fresh-reads before every mutation and on another tab's save, so two tabs can no longer overwrite each other's check marks from a stale in-memory copy; an impossible calendar date (Feb 31 in an imported backup) is refused instead of silently rolling into March; Foundations checking expands common contractions (don't = do not) while wrong order and omitted required words still fail; a Listen voice that dies silently while the page stands visible (call, Bluetooth drop) pauses named interrupted instead of claiming Listening; download and library-check progress update the screen every file but announce only at milestones and the finish, never hundreds of queued announcements; plan toggle and picker keep keyboard focus across the re-render. Fact-checked standing: plan portions partition 1,189 chapters and next portion comes from check marks not the calendar, compare tiers keep BSB anchor and own identity with missing-shard named, offline counts read the actual cache with partially-cleared named and retry skipping verified files, Listen token/interruption sync stands. Cache v583. */
@@ -4984,7 +4985,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 586;
+const RADAR_BUILD = 587;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -12533,9 +12534,18 @@ if (els.questionSwitch) {
 if (els.printChapterBtn) {
   els.printChapterBtn.addEventListener("click", () => {
     if (els.printFooter) {
+      /* Failure recovery v587: the footer names the
+         text actually on paper — a reading tier
+         never prints under a BSB footer. */
+      const tier = typeof effectiveReadingTier === "function"
+        ? effectiveReadingTier() : "standard";
       els.printFooter.textContent =
-        BOOKMETA[bookIdx].name + " " + chapter +
-        " — Berean Standard Bible (BSB), public domain. " +
+        BOOKMETA[bookIdx].name + " " + chapter + " — " +
+        (tier === "standard"
+          ? "Berean Standard Bible (BSB), public domain. "
+          : READING_TIERS[tier][1] +
+            (tier === "majority" ? "" : " (early draft)") +
+            ", exact as published — not the BSB. ") +
         "Printed from Radar for Truth.";
     }
     window.print();
@@ -39105,7 +39115,11 @@ function buildSearchIndexIdle() {
 function searchBible(query) {
   const q = query.trim().toLowerCase();
   const results = [];
-  const isPhrase = /\s/.test(q);
+  /* Failure recovery v587: a hyphenated or numeric
+     query verifies exact text like a phrase —
+     daughter-in-law is not standalone daughter,
+     and 153 stands in John 21:11. */
+  const isPhrase = /\s/.test(q) || /[-0-9]/.test(q);
   const needle = normalizeText(q);
   const alphaTokens = q.match(
     /[a-z]+(?:['\u2019][a-z]+)?/g) || [];
@@ -39151,7 +39165,7 @@ function searchBible(query) {
 }
 function highlightMatch(parent, text, query) {
   const q = query.trim();
-  const isPhrase = /\s/.test(q);
+  const isPhrase = /\s/.test(q) || /[-0-9]/.test(q);
   let idx = -1, len = 0;
   if (isPhrase) {
     idx = text.toLowerCase().indexOf(q.toLowerCase());
@@ -41474,6 +41488,15 @@ function relockJournal(broadcast) {
 function renderJournal() {
   paintJournalLock();
   paintJournalBackupMilestone();
+  /* Failure recovery v587: locking cleared the box
+     but kept the draft; unlocking stands it back
+     before a keystroke can overwrite it. */
+  if (!journalLockedNow() && els.journalText &&
+      !els.journalText.value &&
+      typeof journalDrafts !== "undefined" &&
+      journalDrafts[journalMode]) {
+    els.journalText.value = journalDrafts[journalMode];
+  }
   if (journalLockedNow()) {
     /* v460: locked means locked — entries are not
        rendered into the page at all until unlock. */
@@ -42677,6 +42700,7 @@ function togglePortionDone(days, day) {
     document.activeElement.dataset &&
     document.activeElement.dataset.action === "toggle";
   renderPlans();
+  renderPortionBar();
   window.scrollTo({ top: y, behavior: "auto" });
   /* Learning playback v583: the re-render rebuilt
      the toggle that held focus — put focus back
@@ -42751,6 +42775,7 @@ function renderPlans() {
       els.planRestartConfirm.classList.add("hidden");
       els.planStartStatus.textContent = "";
       renderPlans();
+      renderPortionBar();
       const again = els.planPicker.querySelector(
         ".plan-btn.selected");
       if (again) again.focus({ preventScroll: true });
@@ -43000,6 +43025,7 @@ els.planRestartYes.addEventListener("click", () => {
   savePlans();
   els.planRestartConfirm.classList.add("hidden");
   renderPlans();
+  renderPortionBar();
   els.planStatus.textContent = "Plan restarted from today, Day 1. " +
     "Grace with setbacks. The journey always continues.";
 });
@@ -46690,6 +46716,20 @@ function setupBackup() {
       say(problem);
       return;
     }
+    /* Failure recovery v587: importing while the
+       journal is encrypted and locked treated the
+       ciphertext as an empty journal — Merge dropped
+       every encrypted entry under a keep-both label.
+       Refuse plainly; unlock first, like Export. */
+    if (journalEncryptionOn() && !journalCryptoCache) {
+      pendingImport = null;
+      confirmBox.classList.add("hidden");
+      say("Import not started — the journal is encrypted " +
+        "and locked, so Radar cannot combine or replace " +
+        "it safely. Unlock the journal in the Journal " +
+        "tab first, then import. Nothing here was touched.");
+      return;
+    }
     pendingImport = env;
     const exportedDate = env.exportedAt
       ? new Date(env.exportedAt) : null;
@@ -46778,7 +46818,13 @@ function setupBackup() {
       "What is here now: " +
       countsInWords(backupCounts(hereNow)) + ". " +
       "A backup carries settings too, not journal " +
-      "only — reading choices ride along." + mergeDiff +
+      "only — reading choices ride along." +
+      (journalEncryptionOn()
+        ? " Your journal is encrypted now; after this " +
+          "restore it stands plain on this device until " +
+          "you turn journal encryption back on in the " +
+          "Journal tab."
+        : "") + mergeDiff +
       (oldCheckins
         ? " This is an older backup: its " + oldCheckins +
           (oldCheckins === 1 ? " check-in" : " check-ins") +
@@ -46916,7 +46962,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v586";
+const OFFLINE_CACHE = "radar-reference-completion-v587";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
@@ -47442,6 +47488,7 @@ function setupDownloadAll() {
   const files = offlineFileList();
   const total = files.length;
   let running = false;
+  let checkRunning = false;
   const pill = $("offlinePill");
   if (pill) {
     pill.addEventListener("click", e => {
@@ -47533,16 +47580,21 @@ function setupDownloadAll() {
   }
   async function fetchAndKeep(f, cache) {
     const found = await keptMatch(f);
-    if (found) {
-      if (await keptBytesOk(f, found.hit)) return;
-      try { await found.cache.delete(f,
-        { ignoreSearch: true }); } catch (e) {}
-    }
+    if (found && await keptBytesOk(f, found.hit)) return;
+    /* Failure recovery v587: a damaged kept copy is
+       removed only after its fresh replacement has
+       landed — a dropped connection or full storage
+       mid-repair never strands the reader with less
+       than they had. */
     const res = await fetch(f, { cache: "reload" });
     if (!res.ok) throw new Error("HTTP " + res.status);
     if (!await keptBytesOk(f, res))
       throw new Error("damaged download: " + f);
     await cache.put(f, res);
+    if (found && found.cache !== cache) {
+      try { await found.cache.delete(f,
+        { ignoreSearch: true }); } catch (e) {}
+    }
   }
   async function keptSet() {
     const have = new Set();
@@ -47691,7 +47743,7 @@ function setupDownloadAll() {
   }
   let fullWarned = false;
   btn.addEventListener("click", async () => {
-    if (running) return;
+    if (running || checkRunning) return;
     if (!("caches" in window)) { paint(); return; }
     /* Mobile movers v537: warn once on cellular /
        Data Saver / slow link before ~114 MB;
@@ -47762,6 +47814,16 @@ function setupDownloadAll() {
   const checkStatus = $("offlineCheckStatus");
   if (checkBtn && checkStatus) {
     checkBtn.addEventListener("click", async () => {
+      /* Failure recovery v587: Check and a download
+         never run over each other — Check's deferred
+         damaged-delete could remove a file a download
+         had just repaired, under an all-kept claim. */
+      if (running || checkRunning) {
+        checkStatus.textContent = "A download or check " +
+          "is already running — wait for it to finish, " +
+          "then tap Check again.";
+        return;
+      }
       if (inApk) {
         checkStatus.textContent = "Built into this app " +
           "\u2713 \u2014 no kept files to check.";
@@ -47772,6 +47834,7 @@ function setupDownloadAll() {
           "not available in this browser copy.";
         return;
       }
+      checkRunning = true;
       checkBtn.disabled = true;
       checkStatus.textContent = "Checking kept files\u2026";
       try {
@@ -47845,6 +47908,7 @@ function setupDownloadAll() {
           "before travel to be sure.";
       }
       checkBtn.disabled = false;
+      checkRunning = false;
     });
   }
   /* Idle startup v536: the offline kept-count
@@ -47865,7 +47929,7 @@ function setupDownloadAll() {
   const coreBtn = $("downloadCoreBtn");
   if (coreBtn) {
     coreBtn.addEventListener("click", async () => {
-      if (running) return;
+      if (running || checkRunning) return;
       if (!("caches" in window)) { paint(); return; }
       running = true;
       const persistGranted = await requestPersistentStorage();
@@ -47934,7 +47998,7 @@ function setupDownloadAll() {
     const packBtn = $(id);
     if (!packBtn) return;
     packBtn.addEventListener("click", async () => {
-      if (running) return;
+      if (running || checkRunning) return;
       if (!("caches" in window)) { paint(); return; }
       running = true;
       const persistGranted =
@@ -49937,8 +50001,15 @@ paintGuideStartArrival();
       "<p class=\"study-popup-intro\">" + lead + "</p>" +
       stepsHtml + extra +
       "<p class=\"note install-trust\">Free · no account · " +
-      "no ads. Your place, journal, and settings carry " +
-      "over — same storage, nothing copied. After " +
+      "no ads. " + (isIOS
+        ? "On iPhone and iPad the home-screen copy keeps " +
+          "its own journal and place, separate from " +
+          "Safari's — export a backup in Safari first, " +
+          "then import it in the home-screen copy; " +
+          "deleting that copy can delete its journal. "
+        : "Your place, journal, and settings carry " +
+          "over — same storage, nothing copied. ") +
+      "After " +
       "installing, <strong>Settings → Offline → Download " +
       "All</strong> keeps the whole app for no-connection " +
       "reading.</p>";

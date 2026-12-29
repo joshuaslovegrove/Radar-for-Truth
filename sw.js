@@ -1,3 +1,4 @@
+/* v587 Failure recovery (build announcement 587). */
 /* v586 Destination identity (build announcement 586). */
 /* v585 Trust paths (build announcement 585). */
 /* v582 Audio sync (build announcement 582). */
@@ -918,7 +919,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v586";
+const CACHE = "radar-reference-completion-v587";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
@@ -997,7 +998,7 @@ self.addEventListener("activate", e => {
          claim() already fired. */
       try {
         client.postMessage({ type: "radar-build-active",
-          build: 586 });
+          build: 587 });
       } catch (e) { /* tab already gone */ }
     })).catch(() => {}));
 });
@@ -1034,10 +1035,17 @@ async function matchCurrent(req, opts) {
   const hit = await current.match(req, opts);
   if (hit && !poisoned(hit)) return hit;
   if (!url.pathname.includes("/data/")) return undefined;
+  /* Failure recovery v587: a shard kept under its
+     retry URL (?r=) counts as kept everywhere, so
+     it must also serve offline — data matches
+     ignore the query, shell matches never do. */
+  const retryHit = await current.match(req,
+    { ignoreSearch: true });
+  if (retryHit && !poisoned(retryHit)) return retryHit;
   for (const key of await caches.keys()) {
     if (key === CACHE || !key.startsWith("radar-")) continue;
     const kept = await (await caches.open(key))
-      .match(req, opts);
+      .match(req, { ignoreSearch: true });
     if (kept && !poisoned(kept)) return kept;
   }
   return undefined;

@@ -2321,7 +2321,13 @@ html[data-easy="on"] .listen-speed{gap:12px}
   .topbar,.tabs,.chapter-nav,.picker,.overview-fold,
   .legend,.page-bar,.portion-bar,.chapter-bridge,
   .kid-find,.capture-note,.return-bar,.aa-popover,.walk-coach,
+  .range-bar,.chapter-scrubber,.whisper,.storage-failure,.install-pill,.offline-pill,
   #panel,#panelBackdrop,#pickerPanel{display:none !important}
+  /* Failure recovery v587: Print chapter means the
+     whole chapter — Pages mode hiding rests on paper. */
+  .verse.page-hidden,.bsb-block.page-hidden,
+  .bsb-heading.page-hidden,.bsb-blank.page-hidden{
+    display:block !important}
   section.view:not(#view-read){display:none !important}
   .chapter-heading{font-size:26pt; margin:0 0 14pt; color:#000000}
   .verses{font-size:20pt; line-height:1.7; max-width:none;
