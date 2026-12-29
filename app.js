@@ -1,3 +1,4 @@
+/* Panel v657 (Joshua Dec 29 2026, Meta residual lowest buildable, Job 2 of 6): More evidence fold label carries its block count, so a sighted reader knows if the fold holds one block or many before opening; first line inside names the order - senses, commentary, branches, echoes - and that Plain sense, root, and caution stand above never folded. APK 1.0.18/v643. Cache v657. */
 /* Ease v656 (Joshua Dec 29 2026, Meta residual lowest buildable, Job 1 of 6): Choose reading text names its object on the button between Prev and Next, so it no longer collides with text size in the reader mind; title names it too. Banned-synonym scan in verify.mjs now also reads JSON label strings (manifest and version files) with a fixture, so a banned name cannot hide in JSON copy. APK 1.0.18/v643. Cache v656. */
 /* Reliability v655 (Joshua Dec 29 2026, ChatGPT pinned-head lowest buildable, Job 3 of 3): request starter names the human Level and reading text (Guided, BSB) instead of internal stored values, and the diagnostic bundle fields are explained beside the button before copying - build, verse, Level, device line, nothing sent. APK 1.0.18/v643. Cache v655. */
 /* First-time v654 (Joshua Dec 29 2026, ChatGPT pinned-head lowest buildable, Job 2 of 3): Kid coach brought into line - step 2 note says some words are not traced yet, that is okay, we will not guess what they mean; Done names the Level for every Level, Kid included, Saved words lesson stands in tutorial and Study. APK 1.0.18/v643. Cache v654. */
@@ -5054,7 +5055,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 656;
+const RADAR_BUILD = 657;
 try {
   document.querySelectorAll(".aa-version")
     .forEach(el => {
@@ -30191,9 +30192,17 @@ function renderPanel() {
       const more = document.createElement("details");
       more.className = "more-evidence-fold honesty-fold";
       const sum = document.createElement("summary");
-      sum.textContent =
-        "More evidence — show the rest of this panel";
+      sum.textContent = "More evidence (" +
+        extra.length + ") \u2014 show the rest of " +
+        "this panel";
       more.appendChild(sum);
+      const order = document.createElement("p");
+      order.className = "more-evidence-order note";
+      order.textContent = "Inside, in panel order: " +
+        "senses, commentary, branches, and echoes. " +
+        "Plain sense, root, and any caution stand " +
+        "above, never folded.";
+      more.appendChild(order);
       extra.forEach(el => more.appendChild(el));
       more.addEventListener("toggle", () => {
         announceSr(more.open
@@ -48874,7 +48883,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v656";
+const OFFLINE_CACHE = "radar-reference-completion-v657";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
