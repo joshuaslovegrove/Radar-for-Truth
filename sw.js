@@ -1,4 +1,4 @@
-/* v573 Shard completeness (build announcement 573). */
+/* v574 Semantic integrity (build announcement 574). */
 /* v571 Cache migration (build announcement 571). */
 /* v570 Verification (build announcement 570). */
 /* v569 Privacy retention (build announcement 569). */
@@ -914,7 +914,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v573";
+const CACHE = "radar-reference-completion-v574";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
@@ -993,7 +993,7 @@ self.addEventListener("activate", e => {
          claim() already fired. */
       try {
         client.postMessage({ type: "radar-build-active",
-          build: 573 });
+          build: 574 });
       } catch (e) { /* tab already gone */ }
     })).catch(() => {}));
 });

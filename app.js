@@ -1,3 +1,4 @@
+/* Semantic integrity v574 (Joshua Dec 28 2026 11:38 PM): every lazy reference shard also proves a semantic anchor — one known record's fingerprint — so a same-count shard with wrong records (stale release, swapped data) is refused and re-fetched fresh, not trusted for its count alone; a typed Hebrew or Greek search now names the road plainly (search matches the English BSB; tap a word or search its Strong's number) instead of a bare no-match. Fact-checked standing: manifest digest bound across app, README, and index with 410 pinned digests; tier blank/doxology/bracket labels stand; provenance editions at point of use; journal/collection/print/share attribution rides export; offline not-downloaded named; journal this-browser wording stands. Cache v574. */
 /* Shard completeness v573 (Joshua Dec 28 2026 11:30 PM): lazy reference shards prove their exact record count, morphology proves exact verse counts per chapter, and offline downloads validate the pinned SHA-256 before keeping a file — a truncated, stale-release, or HTML-error reply is refused, and a damaged kept file is removed and fetched fresh instead of skipped as ready. Fact-checked standing: manifest 418/87/178/128 with no duplicates and every data file digest-pinned, plan next portion from check marks with UTC calendar math, search not-searched named, backup snapshot serialized, Listen interruption named. Cache v573. */
 /* Runtime recovery v572 (Joshua Dec 28 2026 11:24 PM): HTML error pages with a success status are never cached as shards or core files and a poisoned kept entry reads as a miss so it heals online; cache fallback reads only retained radar- data shards, never another app on this origin or a stale shell; offline counts, check, and download-skip see retained shards, so status matches what actually serves; share stubs never overwrite the shell entry and a failed navigation falls back to the kept shell. Fact-checked standing: multi-tab update fence and busy note, HTTP errors never cached, quota refusal named with recovery, deep-link invalid parts named, long-session listeners wired once. Trail not edited. Cache v572. */
 /* Cache migration v571 (Joshua Dec 28 2026 11:18 PM): service-worker activation retains the old Radar cache whole when any data-shard copy fails or cannot be proven in the new cache, deleting only after complete verified migration; activation touches only radar- caches, never other apps sharing this origin. Fetch prefers the current cache, falling back to a retained old cache so offline shards keep serving. Fact-checked standing: storage persist/quota refusal named, Secure Folder portability documented v570, clearing-site-data warning named, old-backup import validated, magnification/Easy Reading, search/concordance counting rule named v564. Cache v571. */
@@ -4662,11 +4663,29 @@ const SHARD_RECORD_COUNTS = {
   "data/henry-16.js": 205, "data/henry-17.js": 109,
   "data/henry-18.js": 225, "data/henry-19.js": 242
 };
+/* Semantic integrity v574: count alone cannot
+   prove meaning — a same-count shard from another
+   release could carry wrong records. Each shard
+   also proves one known record's fingerprint. */
+const SHARD_ANCHORS = {"data/heavy-context.js":["0","0f1cdc40"],"data/isbe.js":["aaron","36c3b3a2"],"data/kid-stories.js":["0","3ef720b9"],"data/align-ot.js":["0.1.3","13a8dd1f"],"data/align-nt.js":["39.1.1","5166d3f0"],"data/wordindex.js":["a","bb659b29"],"data/lexicon-ot.js":["0","bd5f3f25"],"data/lexicon-nt.js":["0","7dda24ab"],"data/senses-ot-1.js":["H1","00b3e5bb"],"data/senses-ot-2.js":["H2324","c1c11347"],"data/senses-ot-3.js":["H5353","5133d0f6"],"data/senses-nt-1.js":["G1","31cb1570"],"data/senses-nt-2.js":["G2664","a620cb0b"],"data/lemma-ot-1.js":["H1","c06cdd1b"],"data/lemma-ot-2.js":["H2324","039b6e52"],"data/lemma-ot-3.js":["H5353","cd801f72"],"data/lemma-nt-1.js":["G1","4b6d7a2a"],"data/lemma-nt-2.js":["G2664","3d16d8f4"],"data/strongs-h1.js":["H1","e983ff97"],"data/strongs-h2.js":["H2324","b20b6034"],"data/strongs-h3.js":["H5353","cdeddbb0"],"data/strongs-g1.js":["G1","059e6ad2"],"data/strongs-g2.js":["G2664","a527c0f2"],"data/gesenius-h1.js":["H3","5db50de7"],"data/gesenius-h2.js":["H5872","29c79b0a"],"data/gesenius-h3.js":["H6059","61436c39"],"data/fuerst-h.js":["H13","f079db93"],"data/thayer-g1.js":["G1","df31cd3a"],"data/thayer-g2.js":["G3001","89c1488c"],"data/easton-ad.js":["aaron","4ea2481c"],"data/easton-ek.js":["eagle","e05fdca5"],"data/easton-lr.js":["laban","2c1b24d2"],"data/easton-sz.js":["sabbath","98303c76"],"data/smith-ad.js":["aaron","c7d29708"],"data/smith-ek.js":["eagle","acc63980"],"data/smith-lr.js":["laban","16bb4603"],"data/smith-sz.js":["sabbath","ed56f148"],"data/tsk-ot1.js":["0.1.1","4994a51d"],"data/tsk-ot2.js":["17.1.1","7f028d19"],"data/tsk-nt1.js":["39.1.1","f2ed4128"],"data/tsk-nt2.js":["52.1.1","81e379fa"],"data/verse-match-ot.js":["0.1.7","7ca73925"],"data/verse-match-nt.js":["39.1.1","ab153316"],"data/jfb-1.js":["0.1.2","ae4bdc53"],"data/jfb-2.js":["5.1.1","8e8974e5"],"data/jfb-3.js":["11.1.1","22c8c643"],"data/jfb-4.js":["17.1.3","5fe656a7"],"data/jfb-5.js":["22.1.2","bc32ca21"],"data/jfb-6.js":["39.1.2","5dce0742"],"data/jfb-7.js":["44.1.2","f50a7a09"],"data/jfb-8.js":["57.1.2","2713b098"],"data/henry-1.js":["0.1.1","2259febe"],"data/henry-2.js":["2.1.1","494d57e8"],"data/henry-3.js":["5.1.1","46900de8"],"data/henry-4.js":["8.1.1","d8eb73f8"],"data/henry-5.js":["11.1.1","4fa152a2"],"data/henry-6.js":["14.1.1","5a7f2e30"],"data/henry-7.js":["17.1.1","6590ec9d"],"data/henry-8.js":["18.1.1","993259e9"],"data/henry-9.js":["19.1.1","040a62b9"],"data/henry-10.js":["22.1.1","07c4929c"],"data/henry-11.js":["25.1.1","308ac427"],"data/henry-12.js":["27.1.1","41f20c9e"],"data/henry-13.js":["32.1.1","b84791d6"],"data/henry-14.js":["36.1.1","9f477ea2"],"data/henry-15.js":["39.1.1","133cf88c"],"data/henry-16.js":["41.1.1","f03a39b8"],"data/henry-17.js":["43.1.1","8cf0d988"],"data/henry-18.js":["44.1.1","57db2890"],"data/henry-19.js":["51.1.1","f23f611b"]};
+function shardAnchorHash(value) {
+  const s = JSON.stringify(value);
+  if (typeof s !== "string") return "";
+  let h = 0x811c9dc5;
+  for (let k = 0; k < s.length; k++) {
+    h ^= s.charCodeAt(k);
+    h = Math.imul(h, 0x01000193) >>> 0;
+  }
+  return h.toString(16).padStart(8, "0");
+}
 function shardRecordCountOk(file, data) {
   const want = SHARD_RECORD_COUNTS[file];
   if (!want) return true;
   if (!data || typeof data !== "object") return false;
-  return Object.keys(data).length === want;
+  if (Object.keys(data).length !== want) return false;
+  const anchor = SHARD_ANCHORS[file];
+  if (!anchor) return true;
+  return shardAnchorHash(data[anchor[0]]) === anchor[1];
 }
 const shardRetry = new Set();
 function loadShard(src) {
@@ -4954,7 +4973,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 573;
+const RADAR_BUILD = 574;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -39136,6 +39155,20 @@ function runSearch() {
     els.searchResults.appendChild(div);
     return;
   }
+  /* Semantic integrity v574: a typed Hebrew or
+     Greek word cannot match the English BSB text;
+     name the road instead of a bare no-match. */
+  if (/[\u0590-\u05ff\u0370-\u03ff\u1f00-\u1fff]/.test(query)) {
+    els.searchStatus.textContent = diveMode === "kid"
+      ? "That word is in the Bible's first language. " +
+        "Search an English word here, or tap a word " +
+        "in a verse to see where it comes from."
+      : "Search matches the English BSB text, so a " +
+        "Hebrew or Greek word finds nothing here. " +
+        "Tap any word in a verse for its root, or " +
+        "search its Strong's number (like H2617).";
+    return;
+  }
   els.searchStatus.textContent = "Loading the whole Bible for search…";
   ensureAllBooks((done, total) => {
     if (token !== searchToken) return;
@@ -46080,7 +46113,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v573";
+const OFFLINE_CACHE = "radar-reference-completion-v574";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
