@@ -1,3 +1,4 @@
+/* First-time v654 (Joshua Dec 29 2026, ChatGPT pinned-head lowest buildable, Job 2 of 3): Kid coach brought into line - step 2 note says some words are not traced yet, that is okay, we will not guess what they mean; Done names the Level for every Level, Kid included, Saved words lesson stands in tutorial and Study. APK 1.0.18/v643. Cache v654. */
 /* Accessibility v653 (Joshua Dec 29 2026, ChatGPT pinned-head lowest buildable, Job 1 of 3): the one shared screen-reader announcement road stands at app level outside the hidden Listen mini-player, and the banned-synonym scan now reads dynamic setAttribute and title/placeholder assignments with regression fixtures proving each pattern. APK 1.0.18/v643. Cache v653. */
 /* Reliability v652 (Joshua Dec 29 2026, Meta residual lowest buildable, Job 3 of 3): version skew named at the surfaces a reader meets it - Sources names Android 1.0.18 carrying Web v643 beside this copy build, and request/diagnostic starters name the build in this copy and where it runs, so mismatched reports name themselves. APK 1.0.18/v643. Cache v652. */
 /* Accessibility v651 (Joshua Dec 29 2026, Meta residual lowest buildable, Job 2 of 3): banned-synonym scan explicitly reads aria-label, title, and placeholder copy so spoken names cannot drift from visible names; Level changes and More evidence fold open/close announce through one screen-reader status road. APK 1.0.18/v643. Cache v651. */
@@ -5051,7 +5052,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 653;
+const RADAR_BUILD = 654;
 try {
   document.querySelectorAll(".aa-version")
     .forEach(el => {
@@ -11677,12 +11678,13 @@ function firstChapterActive() {
 function firstChapterText() {
   const kid = diveMode === "kid";
   if (firstChapterDoneShowing) {
-    return kid
-      ? "Done \u2713 You saved \u201ckingdom.\u201d Find it in " +
-        "Saved words on Study."
-      : "Done \u2713 You saved \u201ckingdom.\u201d " +
-        "You are in " + MODE_LABELS[diveMode] +
-        " Level.";
+    /* First-time v654: every Level finishes the
+       same way - Done names the Level you are in,
+       Kid included; the Saved words lesson stands
+       in the tutorial and on Study, not here. */
+    return "Done \u2713 You saved \u201ckingdom.\u201d " +
+      "You are in " + MODE_LABELS[diveMode] +
+      " Level.";
   }
   if (!firstChapterActive()) return "";
   if (firstChapter.step === 1) {
@@ -11705,7 +11707,8 @@ function firstChapterText() {
 function firstChapterNote() {
   if (!firstChapterActive() || firstChapter.step !== 2) return "";
   return diveMode === "kid"
-    ? "Some words are not traced yet \u2014 Radar says so plainly."
+    ? "Some words are not traced yet. That is okay. " +
+      "We will not guess what they mean."
     : "Some words say Not yet traced \u2014 that is " +
       "honest, not a failure; no meaning is guessed.";
 }
@@ -48868,7 +48871,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v653";
+const OFFLINE_CACHE = "radar-reference-completion-v654";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library

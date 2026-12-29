@@ -12013,3 +12013,5 @@ included; older build order stands above.
 - v652 Reliability (Joshua Dec 29 2026, Meta residual lowest buildable, Job 3 of 3): version skew named at Sources beside this copy build, and request/diagnostic starters name the build in this copy and where it runs. APK stays 1.0.18 carrying Web v643. Cache v652.
 
 - v653 Accessibility (Joshua Dec 29 2026, ChatGPT pinned-head lowest buildable, Job 1 of 3): srAnnounce moved out of the hidden Listen mini-player to app level so Level and More evidence announcements reach assistive tech whether or not Listen shows; banned-synonym scan extended to setAttribute aria-label/title/placeholder and .title/.placeholder assignments, fixtures prove each pattern catches a banned phrase. APK stays 1.0.18 carrying Web v643. Cache v653.
+
+- v654 First-time (Joshua Dec 29 2026, ChatGPT pinned-head lowest buildable, Job 2 of 3): Kid step 2 note now equally honest in child words (not traced yet, that is okay, we will not guess what they mean) and Done names Kid Level like every other Level; Saved words teaching stands in the tutorial and on Study. APK stays 1.0.18 carrying Web v643. Cache v654.
