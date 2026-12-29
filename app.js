@@ -1,3 +1,4 @@
+/* Merge semantics v580 (Joshua Dec 29 2026 12:14 AM): trail union is by content, not id alone — identical trails dedupe, a same-id trail with different steps is kept beside the first under a deterministic copy id instead of silently overwriting it, id-less trails from older backups no longer collapse into one, and merged trails sort deterministically so repeated and reversed merges settle on the same set (union still keeps both: a deletion on one device does not delete on merge, named in the merge confirm). Seed merge ties (same or missing planted day, different frozen numbers) break deterministically and meetings sort before the cap, so merge direction cannot change the result. A backup with a missing or unreadable build stamp is named plainly in Test and the restore confirm instead of silently treated as current. Fact-checked standing: compare tiers keep BSB anchor and own identity, saved-trail build/caution snapshot beside today's evidence, PWA update fence and retained-cache fallback, seed identity is its word key (two words may share a Strong's number). Cache v580. */
 /* Lifecycle v579 (Joshua Dec 29 2026 12:08 AM): merge and restore keep historical identity — a seed merge keeps the earlier planting's frozen Strong's number (an empty or later number never overwrites it), a journal merge unions saved-trail snapshots by trail id so the richer copy winning cannot drop the other copy's saved study, and every backup envelope (plain and encrypted outer) carries the build that made it so Test and the restore confirm name a newer-Radar backup plainly. Runtime lifecycle pins join smoke (encryption lock, quota refusal, SW migration retention, trail snapshot, seed/backup identity). Fact-checked standing: loader failure UI names could-not-load for lemma/senses/dict/Treasury, trail snapshot in journal text and record, source completeness labels (ISBE openings, JFB missing chapters, Easton full reachable), search generation bound by shard anchors. Cache v579. */
 /* Saved study v578 (Joshua Dec 28 2026 11:59 PM): every lazy reference loader now proves its shard's exact record count and anchor before trusting it — lemma, senses, Easton/Smith, Treasury, and headword search only proved non-empty, so a truncated shard could read as a false absence; saved trails carry the build and each step's alignment caution as that day's snapshot, the journal names an older saved study's outline as that day's evidence beside Reopen showing today's, and a seed's Strong's number is frozen at planting instead of silently rewritten when evidence changes. Fact-checked standing: journal jot snapshot carries ref/label/number/plain/caution, search ranking distinct lemmas sorted, partial book load named not-searched, encryption cross-tab lock/merge, exact reading place/scroll, Listen status role=status, editorial labels. Cache v578. */
 /* Exact evidence v577 (Joshua Dec 28 2026 11:55 PM): a mixed script query must match every part — English gloss words beside a Hebrew or Greek headword are checked against the STEPBible gloss instead of silently ignored, Hebrew-plus-Greek and two original words are named instead of one part dropped or concatenated into a false headword, and the status names which parts matched; alignNone caution rides Copy with roots, the print sheet key roots, and journal jot/trail lines, not only the panel and word Share; headword search results announce language, headword, Strong's number, and gloss as distinct fields with the headword bidi-isolated and lang-tagged; a deep link naming the same parameter twice with different values (or mode and level disagreeing) is named instead of the first silently winning. Fact-checked standing: Hebrew final letters fold all five pairs with displayed headword unchanged, Listen token sync and spoken-only pronunciation aids, print/share BSB identity, deep-link clamps named, manifest identity and Web version in Sources. Cache v577. */
@@ -4978,7 +4979,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 579;
+const RADAR_BUILD = 580;
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
 let fencedByNewerBuild = 0;
@@ -44789,21 +44790,56 @@ function mergeBackupData(local, incoming) {
       const tags = union(stood.tags, entry.tags);
       const richer = Object.keys(entry).length >
         Object.keys(stood).length ? entry : stood;
-      /* Lifecycle v579: saved-trail snapshots union
-         by trail id — the richer copy winning must
-         never drop the other copy's saved study. */
-      const trailById = new Map();
+      /* Merge semantics v580: saved-trail snapshots
+         union by content — identical trails dedupe,
+         a same-id trail with different steps stands
+         beside the first under a deterministic copy
+         id (never a silent overwrite), and id-less
+         trails from older backups each stand instead
+         of collapsing into one. Sorted by id then
+         content, so repeated and reversed merges
+         settle on the same set. Union keeps both:
+         deleting on one device does not delete on
+         merge. */
+      const trailContent = t => {
+        const c = Object.assign({}, t);
+        delete c.id;
+        const s = JSON.stringify(c);
+        /* A bare trail carrying nothing but an id
+           is told apart by that id alone. */
+        return s === "{}" ? "{id:" + String(t.id) + "}" : s;
+      };
+      const trailHash = s => {
+        let h = 5381;
+        for (let i = 0; i < s.length; i++)
+          h = ((h << 5) + h + s.charCodeAt(i)) >>> 0;
+        return h.toString(36);
+      };
+      const trailByContent = new Map();
+      const trailIds = new Set();
       [].concat(Array.isArray(stood.trails)
           ? stood.trails : [],
         Array.isArray(entry.trails)
           ? entry.trails : []).forEach(t => {
-        if (t && typeof t === "object")
-          trailById.set(String(t.id), t);
+        if (!t || typeof t !== "object") return;
+        const content = trailContent(t);
+        if (trailByContent.has(content)) return;
+        let kept = t;
+        if (t.id == null || trailIds.has(String(t.id))) {
+          kept = Object.assign({}, t, {
+            id: String(t.id == null ? "trail" : t.id) +
+              "-copy-" + trailHash(content) });
+        }
+        trailIds.add(String(kept.id));
+        trailByContent.set(content, kept);
       });
       const mergedEntry = Object.assign({}, richer);
       if (tags.length) mergedEntry.tags = tags;
-      if (trailById.size)
-        mergedEntry.trails = Array.from(trailById.values());
+      if (trailByContent.size)
+        mergedEntry.trails = Array.from(
+          trailByContent.values()).sort((x, y) =>
+          String(x.id).localeCompare(String(y.id)) ||
+          trailContent(x).localeCompare(trailContent(y)));
       byIdentity.set(key, mergedEntry);
     });
     out.journal = Array.from(byIdentity.values())
@@ -44835,9 +44871,15 @@ function mergeBackupData(local, incoming) {
       /* Lifecycle v579: the frozen Strong's number
          belongs to the earlier planting — an empty
          or later number never overwrites it. */
+      /* Merge semantics v580: a planted-day tie
+         breaks on the number itself, so merging
+         either direction keeps the same frozen
+         number instead of whichever side was local. */
       const earlier = [a, b].filter(r => r.strongs)
         .sort((x, y) => String(x.planted || "9999")
-          .localeCompare(String(y.planted || "9999")))[0];
+          .localeCompare(String(y.planted || "9999")) ||
+          String(x.strongs).localeCompare(
+            String(y.strongs)))[0];
       rec.strongs = earlier ? earlier.strongs : "";
       rec.saved = !!(a.saved || b.saved);
       rec.noted = !!(a.noted || b.noted);
@@ -44852,6 +44894,8 @@ function mergeBackupData(local, incoming) {
         plain(b.explored) ? b.explored : {},
         plain(a.explored) ? a.explored : {});
       rec.meetings = union(a.meetings, b.meetings)
+        .sort((x, y) => JSON.stringify(x)
+          .localeCompare(JSON.stringify(y)))
         .slice(0, 24);
       seeds[k] = rec;
     });
@@ -46182,12 +46226,13 @@ function setupBackup() {
     saveBackupSafety(bs); paintLastBackup();
     say("Test passed \u2713 This backup opens and would " +
       "restore. Made " + when +
-      (Number.isInteger(env.build)
+      (Number.isInteger(env.build) && env.build > 0
         ? " by Radar v" + env.build +
           (env.build > RADAR_BUILD
             ? " (newer than this Radar v" + RADAR_BUILD + ")"
             : "")
-        : "") +
+        : " by a Radar that left no readable build " +
+          "stamp (older than the stamp, or damaged)") +
       ". It holds " +
       countsInWords(backupCounts(env.data)) + "." +
       (dates.length
@@ -46291,13 +46336,16 @@ function setupBackup() {
         (incomingJournal.length - newNotes) +
         " already here will not duplicate.";
     }
-    const backupBuildNote = Number.isInteger(env.build)
+    const backupBuildNote =
+      Number.isInteger(env.build) && env.build > 0
       ? (env.build > RADAR_BUILD
         ? " It was made by a newer Radar (v" + env.build +
           ") than this one (v" + RADAR_BUILD +
           ") — updating Radar first is the safest restore."
         : " Made by Radar v" + env.build + ".")
-      : "";
+      : " It carries no readable build stamp, so " +
+        "which Radar made it is unknown — older " +
+        "backups predate the stamp.";
     $("importConfirmText").textContent =
       "This backup was made " + when + "." + backupBuildNote +
       " It holds " +
@@ -46305,7 +46353,9 @@ function setupBackup() {
       (canMerge
         ? "Merge (keep both) combines the backup with " +
           "what is here — journal, saved words, and " +
-          "plan progress all kept. Replace all " +
+          "plan progress all kept, and anything " +
+          "deleted on one device but still in the " +
+          "backup comes back. Replace all " +
           "overwrites this device with the backup. "
         : "Restoring replaces everything on this " +
           "device with the backup. ") +
@@ -46450,7 +46500,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v579";
+const OFFLINE_CACHE = "radar-reference-completion-v580";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
