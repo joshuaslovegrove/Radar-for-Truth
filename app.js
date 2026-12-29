@@ -1,3 +1,4 @@
+/* Study v635 (Joshua Dec 29 2026, Gemini buildable study 9.8, Job 1 of 3): standalone New Testament starter plan — Matthew to Revelation = 260 chapters, exactly 1 a day, exact partition none skipped/doubled, grace/no streaks, finished words name Matthew 1 through Revelation 22, backup/merge accept 260. APK 1.0.17/v598. Cache v635. */
 /* First-time v634 (Joshua Dec 29 2026, Gemini buildable first-time 9.7, Job 3 of 3): Guide 30-second first chapter answer notes a shared-verse arrival runs the same three steps on the arrived passage instead of jumping away to Matthew 6:33. APK 1.0.17/v598. Cache v634. */
 /* Ease v633 (Joshua Dec 29 2026, Gemini buildable ease 9.7, Job 2 of 3): Guide Quick reference Listen & Search names the Search keyboard shortcut (/ or Ctrl/⌘ K) beside Search, so keyboard users find instant search in the primary Quick reference path. APK 1.0.17/v598. Cache v633. */
 /* Study v632 (Joshua Dec 29 2026, Gemini buildable study 9.7, Job 1 of 3): Psalms & Proverbs starter plan — Psalms 150 + Proverbs 31 = 181 chapters, exactly 1 a day, exact partition none skipped/doubled, grace/no streaks, finished words name Psalm 1 through Proverbs 31, backup/merge accept 181. APK 1.0.17/v598. Cache v632. */
@@ -5032,7 +5033,7 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 634;
+const RADAR_BUILD = 635;
 try {
   document.querySelectorAll(".aa-version")
     .forEach(el => {
@@ -43944,7 +43945,15 @@ const PLAN_DEFS = [
   { days: 181, name: "Psalms & Proverbs plan",
     pace: "1 chapter a day — Psalms, then Proverbs",
     scope: "psalms-proverbs",
-    range: "Psalm 1 through Proverbs 31" }
+    range: "Psalm 1 through Proverbs 31" },
+  /* Study v635: standalone New Testament track —
+     Matthew to Revelation = 260 chapters, exactly
+     one chapter a day, none skipped or doubled,
+     grace/no streaks. */
+  { days: 260, name: "New Testament plan",
+    pace: "1 chapter a day — Matthew to Revelation",
+    scope: "nt",
+    range: "Matthew 1 through Revelation 22" }
 ];
 const TOTAL_CHAPTERS = BOOKMETA.reduce((sum, b) => sum + b.chapters, 0);
 const CHAPTER_OFFSETS = [];
@@ -43970,6 +43979,7 @@ function planSequence(days) {
           .includes(b.name)) return;
     if (def.scope === "psalms-proverbs" &&
         !["Psalm", "Proverbs"].includes(b.name)) return;
+    if (def.scope === "nt" && b.testament !== "NT") return;
     for (let c = 1; c <= b.chapters; c++)
       seq.push(CHAPTER_OFFSETS[i] + c);
   });
@@ -46229,7 +46239,7 @@ function validateBackupData(data) {
           Object.entries(data.plans.plans)) {
         if (!plain(rec)) return bad("reading plans");
         const planDays = Number(planKey);
-        const doneMax = [90, 117, 180, 181, 365, 410, 730].includes(planDays)
+        const doneMax = [90, 117, 180, 181, 260, 365, 410, 730].includes(planDays)
           ? planDays : 730;
         if ("done" in rec && (!Array.isArray(rec.done) ||
             rec.done.some(n => !intIn(n, 1, doneMax)))) {
@@ -46913,7 +46923,7 @@ function mergeBackupData(local, incoming) {
         ? incoming.plans.plans[k] : null;
       if (!plain(a)) { inner[k] = b; return; }
       if (!plain(b)) { inner[k] = a; return; }
-      const days = [90, 117, 180, 181, 365, 410, 730]
+      const days = [90, 117, 180, 181, 260, 365, 410, 730]
         .includes(Number(k)) ? Number(k) : 730;
       inner[k] = Object.assign({}, b, a, {
         start: dateStrToUTC(a.start) !== null
@@ -48766,7 +48776,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v634";
+const OFFLINE_CACHE = "radar-reference-completion-v635";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
