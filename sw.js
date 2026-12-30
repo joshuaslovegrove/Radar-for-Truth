@@ -1,4 +1,4 @@
-/* Radar Web v739 panel cognitive six: Kid action verbs, expansion wording, breadcrumb one glance, sticky stack, Open in Journal, Wrong word visible. Cache v739. */
+/* Radar Web v745 Meta panel subtraction six: label budget, one Guided road, sticky collapse, previous only, neighbours on signal, Save one tap. Cache v745. */
 /* Radar Web v721 Meta six: privacy exits, stratified readers, AT surfaces, update road, root heading, always free. Cache v721. */
 /* Study v703 (Joshua Dec 29 2026, ChatGPT six, Job 6 of 6): Study routes machine-checked - four doors with summaries and destinations stand for every Level order, narrow and wide. APK 1.0.20/v703. Cache v703. */
 /* Study v697 (Joshua Dec 29 2026, Meta six, Job 6 of 6): subtraction pass - the taxonomy sentence and Jump to label are cut, door summaries and button names carry the meaning with less copy. APK 1.0.18/v643. Cache v697. */
@@ -1023,7 +1023,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v739";
+const CACHE = "radar-reference-completion-v745";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
@@ -1103,7 +1103,7 @@ self.addEventListener("activate", e => {
          claim() already fired. */
       try {
         client.postMessage({ type: "radar-build-active",
-          build: 739 });
+          build: 745 });
       } catch (e) { /* tab already gone */ }
     })).catch(() => {})));
 });

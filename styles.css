@@ -8216,3 +8216,5 @@ html[data-easy="on"] .study-jump{min-height:48px}
 .panel-sticky-line{color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
 .jump-bar{top:44px} /* Panel v737: clears the 44px sticky head exactly */
 .expansion-state-note{margin:6px 2px}
+
+/* Panel v742 */ .panel-sticky-head.word-only{height:32px} .panel-sticky-head.word-only .panel-sticky-line{display:none}

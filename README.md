@@ -12113,3 +12113,9 @@ included; older build order stands above.
 - v737 Panel (Joshua Dec 29 2026, panel cognitive six, Job 4 of 6): sticky stack aligned 44/44, Plain sense clause cut. APK 1.0.26/v739. Cache v737.
 - v738 Panel (Joshua Dec 29 2026, panel cognitive six, Job 5 of 6): Saved button Open in Journal, locked Unlock in Journal. APK 1.0.26/v739. Cache v738.
 - v739 Panel (Joshua Dec 29 2026, panel cognitive six, Job 6 of 6): Wrong word visible on neighbour chips. APK 1.0.26/v739. Cache v739.
+- v740 Panel (Joshua Dec 29 2026, Meta panel subtraction six, Job 1 of 6): panel label budget capped per Level in verify, expansion note deleted. APK 1.0.27/v745. Cache v740.
+- v741 Panel (Joshua Dec 29 2026, Meta panel subtraction six, Job 2 of 6): Guided one expansion road, Show the rest holds Open all, locks stay. APK 1.0.27/v745. Cache v741.
+- v742 Panel (Joshua Dec 29 2026, Meta panel subtraction six, Job 3 of 6): sticky header collapses to word only after Plain sense read. APK 1.0.27/v745. Cache v742.
+- v743 Panel (Joshua Dec 29 2026, Meta panel subtraction six, Job 4 of 6): breadcrumb previous word only, full trail behind tap. APK 1.0.27/v745. Cache v743.
+- v744 Panel (Joshua Dec 29 2026, Meta panel subtraction six, Job 5 of 6): neighbours only on mistap signal. APK 1.0.27/v745. Cache v744.
+- v745 Panel (Joshua Dec 29 2026, Meta panel subtraction six, Job 6 of 6): Save one tap, state icon plus word. APK 1.0.27/v745. Cache v745.

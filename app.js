@@ -1,3 +1,9 @@
+/* Panel v745 (Joshua Dec 29 2026, Meta panel subtraction six, Job 6 of 6): Save is one tap - state icon plus word only, other roads inside Journal. APK 1.0.27/v745. Cache v745. */
+/* Panel v744 (Joshua Dec 29 2026, Meta panel subtraction six, Job 5 of 6): Wrong-word neighbours stand only on a mistap signal, not standing chrome. APK 1.0.27/v745. Cache v744. */
+/* Panel v743 (Joshua Dec 29 2026, Meta panel subtraction six, Job 4 of 6): breadcrumb shows previous word only, full trail behind tap. APK 1.0.27/v745. Cache v743. */
+/* Panel v742 (Joshua Dec 29 2026, Meta panel subtraction six, Job 3 of 6): sticky header collapses to word only after Plain sense read. APK 1.0.27/v745. Cache v742. */
+/* Panel v741 (Joshua Dec 29 2026, Meta panel subtraction six, Job 2 of 6): Guided one expansion road - Show the rest holds Open all, locks stay. APK 1.0.27/v745. Cache v741. */
+/* Panel v740 (Joshua Dec 29 2026, Meta panel subtraction six, Job 1 of 6): panel label budget capped per Level in verify, expansion note deleted. APK 1.0.27/v745. Cache v740. */
 /* Panel v739 (Joshua Dec 29 2026, panel cognitive six, Job 6 of 6): Wrong word? stands visible on the neighbour chips themselves, not only in a title. APK 1.0.26/v739. Cache v739. */
 /* Panel v738 (Joshua Dec 29 2026, panel cognitive six, Job 5 of 6): saved-state button reads Open in Journal, locked reads Unlock in Journal - the next tap named before it happens. APK 1.0.26/v739. Cache v738. */
 /* Panel v737 (Joshua Dec 29 2026, panel cognitive six, Job 4 of 6): sticky stack aligned - head top 0 height 44, jump bar top 44; Plain sense line cuts at a clause end, never mid-thought. APK 1.0.26/v739. Cache v737. */
@@ -5137,9 +5143,9 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 739;
-const ANDROID_RELEASE = "1.0.26"; /* Reliability v698: one release identity pair */
-const ANDROID_WEB_BUILD = 739;
+const RADAR_BUILD = 745;
+const ANDROID_RELEASE = "1.0.27"; /* Reliability v698: one release identity pair */
+const ANDROID_WEB_BUILD = 745;
 /* Reliability v668: Guide names this copy build mid-task. */
 const guideBuildNoteEl = document.getElementById("guideBuildNote");
 /* Reliability v682: Settings top names this copy build too. */
@@ -27954,6 +27960,14 @@ function verseWordEls(v) {
   return [...els.verses.querySelectorAll(
     '.verse[data-verse="' + v + '"] .word')];
 }
+/* Panel v744: neighbours on mistap signal only. */
+let panelOpenedAt = 0, panelClosedAt = 0, neighbourSignal = false;
+document.addEventListener("contextmenu", e => {
+  if (e.target.closest && e.target.closest(".word")) {
+    neighbourSignal = true;
+    if (typeof paintPanelControls === "function") paintPanelControls();
+  }
+});
 function paintPanelControls() {
   const topBtn = $("panelTopBtn");
   if (topBtn && els.panelBody &&
@@ -27966,8 +27980,8 @@ function paintPanelControls() {
   const words = (sheetMark && sheetMark.book === bookIdx &&
       sheetMark.chapter === chapter && studyStack.length)
     ? verseWordEls(sheetMark.v) : [];
-  const show = !walk && words.length > 1 &&
-    sheetMark.occ >= 0 && sheetMark.occ < words.length;
+  const show = neighbourSignal && !walk && words.length > 1 &&
+    sheetMark.occ >= 0 && sheetMark.occ < words.length; /* Panel v744 */
   /* v203: Listen stands as a pill inside the
      Plain sense box. It reads the pinned verse's
      chapter aloud from that verse, so it stands
@@ -28598,6 +28612,10 @@ function showPanel() {
     clearTimeout(panelReturnTimer); panelReturnTimer = null;
   }
   const panelWasHidden = els.panel.classList.contains("hidden");
+  if (panelWasHidden) {
+    neighbourSignal = Date.now() - panelClosedAt < 4000; /* Panel v744 rapid reopen */
+    panelOpenedAt = Date.now();
+  }
   if (panelWasHidden) hapticTap(); /* v537 dive open */
   if (panelWasHidden) {
     panelMoreOpen = false; /* v353 */
@@ -28701,6 +28719,7 @@ function finishSheetClose() {
   document.body.classList.remove("sheet-open");
 }
 function closePanel(clearToOrigin, dragY, exactReturn) {
+  panelClosedAt = Date.now(); /* Panel v744 */
   /* Panel v674: capture the marked word and whether
      focus stood inside BEFORE clearSheetMarkPaint
      removes .sheet-word - every close path (Close,
@@ -28965,10 +28984,10 @@ function renderTrail() {
     /* Dive modes v68: Kid walks a star path, not a trail */
     const kidPath = diveMode === "kid";
     /* Panel v736: one glance - where you are, no chain to parse. */
+    /* Panel v743: previous word only. */
     els.panelTrailBtn.textContent = studyStack.length === 1
       ? (kidPath ? "Path" : "Saved path")
-      : (kidPath ? "Path \u00b7 step " : "Saved path \u00b7 step ") +
-        studyStack.length;
+      : "\u2190 " + nodeLabel(studyStack[studyStack.length - 2]);
     els.panelTrailBtn.setAttribute("aria-expanded",
       trailListOpen ? "true" : "false");
     els.panelTrailBtn.setAttribute("aria-label",
@@ -29817,15 +29836,7 @@ function applySimplePanel(node) {
     "Three doors: Root, Branch, Fruit");
   doors.append(root.section, branch.section, fruit.section);
   glance.after(doors);
-  /* Panel v733: expansion state rule named. */
-  const expansionNote = document.createElement("p");
-  expansionNote.className = "note expansion-state-note";
-  /* Panel v735: access stays on, sections reset -
-     said apart so it cannot read as stays expanded. */
-  expansionNote.textContent = "Sections start closed " +
-    "for each new word. Open all word tools: access " +
-    "stays on for this sitting.";
-  doors.after(expansionNote);
+  /* Panel v740: expansion note deleted - label budget. Rule stands in Guide. */
   /* Discoverability v529: one contextual
      suggestion at a time, only after the
      first chapter, dismissible for good,
@@ -29902,6 +29913,18 @@ function applySimplePanel(node) {
         remaining.length + " sections)";
       const fresh = evFold.cloneNode(true);
       evFold.replaceWith(fresh);
+      /* Panel v741: one Guided expansion road. */
+      if (diveMode === "light" && typeof classroomActive === "function" && classroomActive() && !classroom.openEverything) {
+        const openBtn = document.createElement("button");
+        openBtn.type = "button";
+        openBtn.className = "btn secondary-action locked-seed-open guided-one-road-open";
+        openBtn.textContent = "Open all word tools \u2014 always free, no account";
+        openBtn.setAttribute("aria-label", "Open all word tools now. Free, no account. Locks stay until this tap.");
+        openBtn.addEventListener("click", () => classroomOpenEverything());
+        const orderEl = fresh.querySelector(".more-evidence-order");
+        if (orderEl) orderEl.after(openBtn); else fresh.appendChild(openBtn);
+        body.querySelectorAll(".locked-seed-open:not(.guided-one-road-open)").forEach(el => el.classList.add("hidden"));
+      }
       fresh.addEventListener("toggle", () => {
         announceSr(fresh.open
           ? "Rest of panel open (" + remaining.length +
@@ -30160,7 +30183,7 @@ function renderPanel() {
   /* Panel v738: the button names its next tap. */
   if (typeof journalLockedNow === "function" && journalLockedNow()) {
     saveBtn.textContent = "Unlock in Journal";
-    saveStatus.textContent = "Journal is locked \u2014 your place here is kept.";
+    saveStatus.textContent = "\u25cb Locked"; /* Panel v745 */
   } else if ([...panelSavedKeys].some(k => k.startsWith(saveStateKeyPrefix))) {
     saveBtn.textContent = "Open in Journal";
     saveStatus.textContent = "Saved \u2713";
@@ -30174,7 +30197,7 @@ function renderPanel() {
   saveBtn.addEventListener("click", () => {
     /* Panel v732: locked journal names its unlock road. */
     if (typeof journalLockedNow === "function" && journalLockedNow()) {
-      saveStatus.textContent = "Journal is locked \u2014 unlock it there; your word and place are kept.";
+      saveStatus.textContent = "\u25cb Locked"; /* Panel v745 */
       closePanel(true, null, true);
       showView("journal");
       return;
@@ -30199,8 +30222,7 @@ function renderPanel() {
       panelNoteCapture.pending());
     if (alreadySaved && !notePending) {
       /* Panel v732: Saved tap opens the entry road. */
-      saveStatus.textContent =
-        "Saved \u2713 \u2014 opening Journal.";
+saveStatus.textContent = "Saved \u2713"; /* Panel v745 */
       closePanel(true, null, true);
       showView("journal");
       return;
@@ -30267,28 +30289,7 @@ function renderPanel() {
       ? " Tagged: " + noteResult.tags.join(", ") + "."
       : "") + (noteResult && noteResult.pinned
       ? " Pinned to today\u2019s Check-in." : "");
-    if (wordSaved && noteResult && noteResult.note) {
-      saveStatus.textContent = savedTrail && savedTrail.family
-        ? "Saved our family trail \u201c" + savedTrail.name +
-          "\u201d + note \u2713" + tagText
-        : trail
-        ? "Saved trail + note to Journal \u2713" + tagText
-        : "Saved word + note to Journal \u2713" + tagText;
-    } else if (wordSaved) {
-      saveStatus.textContent = savedTrail && savedTrail.family
-        ? "Saved our family trail \u201c" + savedTrail.name +
-          "\u201d \u2713" + tagText
-        : "Saved to Journal \u2713" + tagText;
-    } else if (noteResult && noteResult.note) {
-      saveStatus.textContent =
-        "Note saved to Journal \u2713 \u2014 word already saved." +
-        tagText;
-    } else {
-      saveStatus.textContent =
-        (noteResult && noteResult.pinned && !tagText.includes("Tagged")
-          ? "Pinned \u2713 \u2014 word already saved."
-          : "Tagged \u2713 \u2014 word already saved.") + tagText;
-    }
+    saveStatus.textContent = "Saved \u2713"; /* Panel v745 */
     flashSaved();
     if (node.type === "entry" &&
         (node.id === "hand-kingdom-nt" ||
@@ -30628,7 +30629,13 @@ function renderPanel() {
   applySimplePanel(node); /* v499 simple panel */
   /* Panel v729: sticky anchor stands first. */
   const stickyHead = buildPanelStickyHead(node);
-  if (stickyHead) els.panelBody.prepend(stickyHead);
+  if (stickyHead) {
+    els.panelBody.prepend(stickyHead);
+    /* Panel v742: collapse to word only. */
+    els.panelBody.onscroll = () => {
+      stickyHead.classList.toggle("word-only", els.panelBody.scrollTop > 240);
+    };
+  }
   els.panelBody.scrollTop = 0; /* sheet scrolls inside itself (v32) */
   if (familyTrailFocus && familyTrailOpen &&
       familyNameInput) {
@@ -49269,7 +49276,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v739";
+const OFFLINE_CACHE = "radar-reference-completion-v745";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
