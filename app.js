@@ -1,3 +1,4 @@
+/* KJV compare v822 (Joshua Dec 30 2026: "Build it: BSB home, KJV compare only" — variety kept being flagged in ratings/reviews, keep things simple): exact BSB is home always; Literal, Annotated, Majority tiers and Choose reading text are gone; one Compare KJV seed in the verse bar shows BSB anchor beside King James Version, Close back exact; Kid rests it; word-by-word stays original-language work. Legacy tier links/settings land on BSB named plain. APK 1.0.56/v822. Cache v822. */
 /* Settings + Backup + Sources v821 (Joshua Dec 30 2026, Fix what's real): daily controls stay top; lower Settings stand as named seeds with live badges and backup status visible; Three Secrets is a 3-row card, guided export chooses scope/protection in seeds, iOS warning only where iOS stands, restore preview names counts/dates/build; MSB/Literal/Annotated carry provenance seeds to Auditor attribution/checksums, Back exact; request troubleshooting behind Show troubleshooting. APK 1.0.55/v821. Cache v821. */
 /* Guide v820 (Joshua Dec 30 2026 1:57 AM EST screenshot: Guide card changed to Acts 17:11, put Or Matthew 6:33, give them a choice): Guide first card offers Start at Acts 17:11 first and Or Matthew 6:33, each tappable to that exact verse highlighted in Read, Back road to the place left; three steps work for either choice; a shared passage is still named and never lost. First-time landing stays Matthew 6:33. APK 1.0.55/v821. Cache v820. */
 /* Panel v819 (Joshua Dec 30 2026 screenshot: Branch in Expand, at the end here, needs a link offering more branches in Reference): Expand Branch ends with one link onward - More branches in Reference - tap it and the same word stands in Reference Branch, seed list first. Expand only; Guided keeps its teacher road, Reference is already there. APK 1.0.55/v821. Cache v819. */
@@ -225,7 +226,7 @@
 /* Ease + security v597 (Joshua Dec 29 2026, Gemini strict 7.6/7.6 lowest first, Job 2 of 3): encryption footprint note now names Foundations answers and reflect notes and Guided Trail notes too - personal writing that stood plain beside the sealed journal unnamed; Share backup/journal and Backup + readable copy now say plain readable, anyone with the file can read it, keep it private (only Export warned so, and only the encrypted-unlocked note rode Share); journal passphrase field now offers the password-manager road (new-password on set/change, current-password on unlock, PIN stays off) like the backup password already did, against self-lockout. Fact-checked standing: three secrets named at point of use with no-reset warnings, passphrase change form and status prompt fresh encrypted backup and name older backups keeping their old password, plain Export warns readable and names Export encrypted, Study Begin door open v594, ebook tap rule top v590 and Load & search / Note this page v595, PBKDF2 310k async WebCrypto deriveKey (no main-thread freeze), CSP meta frame-src none with frame-ancestors not claimed (GitHub Pages cannot set that header), journal and drafts sealed v590. Cache v597. */
 /* Reliability + word panel v596 (Joshua Dec 29 2026 2:09 AM, Gemini strict 7.5/7.5 lowest first): storage meter now also measures the saved-words space (journal, place, settings in localStorage) against its small browser ceiling (often about 5-10 MB) and warns while there is still room to export - the origin quota it showed before can read gigabytes while the journal nears refusal. Gesenius/Fuerst/Thayer dated notes now name that they were written before the Dead Sea Scrolls (1946-47) were found, at point of use like Easton/Smith already did. Fact-checked standing: alignment dashed/legend/Root labeled, 372 alignNone caution glance/credit/share, form-traced 79.8/81.1 vs occurrence-aligned 99.8/100 never blended, Nestle-Aland tags + Majority companion counterweight the dated books, Safari eviction named, Listen watchdog/voice-change/role=status, quota refusal + recovery store, atomic PWA. APK lag is Joshua's gate, no APK. Cache v596. */
 /* Lowest priority v595 (Joshua Dec 29 2026 1:57 AM, queued Gemini v593; lowest first — ease/first-time): cold ebook search chip is now one tap — Load & search loads that book shard on the reader's tap, searches its text, and opens the hit page (or the kept place, named, when the words stand nowhere in it); ebook page gains Note this page into Journal, prefilled with book and page, locked journal never prefilled. Fact-checked standing: scrubber already core Settings v594, Prose core + first-run legend, footprint/secrets/quota/dated/speech named, PBKDF2 async WebCrypto, About/APK Joshua gates no APK. Cache v595. */
-/* Lowest first v594 (Joshua Dec 29 2026 1:57 AM: tackle the lowest first — ease 7.4, first-time 7.5): Study Begin door stands open so Quiet Read, Trails, and Plans need no extra tap; chapter scrubber row moves from Advanced to core Settings beside Prose reading; iPhone install names the separate home-screen journal before the steps, not after; install popup points first-timers to Core (about 11 MB) instead of Download All (about 114 MB). Subtraction and shorter roads only, no new chrome, default Read screen untouched. Fact-checked standing: Prose reading already core Settings and on the first-run legend; first-run banners already never stack; three secrets named at point of use; word-panel alignment/dated limits honestly labeled, not fixable by chrome. Cache v594. */
+/* Lowest first v594 (Joshua Dec 29 2026 1:57 AM: tackle the lowest first — ease 7.4, first-time 7.5): Study Begin door stands open so Quiet Read, Trails, and Plans need no extra tap; chapter scrubber row moves from Advanced to core Settings beside Prose reading; iPhone install names the separate home-screen journal before the steps, not after; install popup points first-timers to Core (about 11 MB) instead of Download All (about 111 MB). Subtraction and shorter roads only, no new chrome, default Read screen untouched. Fact-checked standing: Prose reading already core Settings and on the first-run legend; first-run banners already never stack; three secrets named at point of use; word-panel alignment/dated limits honestly labeled, not fixable by chrome. Cache v594. */
 /* Gemini round 4 v593 (Joshua Dec 29 2026 1:51 AM): ebook search chip names when the book text is not loaded here (title/author hit no longer reads as full-text searched); Guide names the chapter scrubber road (Settings, Advanced) and the ebook-search limit. Fact-checked standing: About/APK lag/sideload Joshua gates, no APK without order; passphrase-change form and status already prompt a fresh encrypted backup, older backups keep old password; unsealed footprint, quota/recovery/meter, dated scholarship, device voices/short pronunciation list, hidden display:none all named. Cache v593. */
 /* Gemini round 3 v592 (Joshua Dec 29 2026 1:43 AM): journal passphrase can change in place while unlocked — entries reseal under the new passphrase in one write, never a plaintext remove-then-set window, other tabs relock, drafts reseal, older encrypted backups keep their old password and the form says so; chapter scrubber toggle now persists (it read a saved value it never wrote); ebook search finds title and author (Spurgeon, Bunyan, Pilgrim) and, where the book shard already stands loaded, its text — opening the hit page, never downloading to search or claiming unloaded text was searched. Fact-checked standing: About/APK lag/sideload are Joshua's gates (no APK without his order, version.json names 1.0.16/v543 plainly, install steps + Obtainium/F-Droid-prepared named); unsealed footprint and dated scholarship (Dead Sea Scrolls note) named at point of use; localStorage quota refusal + recovery + storage meter stand; Listen voices device-named, short pronunciation list named in Guide; hidden panels display:none. Cache v592. */
 /* Gemini round 2 v591 (Joshua Dec 29 2026 1:37 AM): encryption note names the unsealed study footprint (saved words, trails, collections, bookmarks, plans, place, settings) beside sealed journal and drafts; a shared link landing in a non-BSB tier no longer says tap any word — word taps rest outside BSB, the word panel still opens on the exact BSB verse; Guide shortcuts name PageDown/PageUp ten-verse jumps. Fact-checked standing: NT coverage 81.1% unified in UI (81.0% only in old changelog), repo About is Joshua's GitHub tap, PBKDF2 runs in async WebCrypto, plain export warns readable at export, shard loads parallel, Compare prints labeled, ebook tap rule at page top, iOS eviction named. Cache v591. */
@@ -5219,9 +5220,9 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 821;
-const ANDROID_RELEASE = "1.0.55"; /* Reliability v698: one release identity pair */
-const ANDROID_WEB_BUILD = 821;
+const RADAR_BUILD = 822;
+const ANDROID_RELEASE = "1.0.56"; /* Reliability v698: one release identity pair */
+const ANDROID_WEB_BUILD = 822;
 /* Reliability v668: Guide names this copy build mid-task. */
 const guideBuildNoteEl = document.getElementById("guideBuildNote");
 /* Reliability v682: Settings top names this copy build too. */
@@ -11284,7 +11285,7 @@ function buildClassroomHeavyOffer() {
       : "have tapped a few roots now. ") +
     "Expand is simple study in layman terms: " +
     "context, everyday life, dictionaries, and " +
-    "every Compare tier on tap. Try it when you " +
+    "Compare KJV on a verse. Try it when you " +
     "are ready, or stay in Guided; switch " +
     "anytime in Settings.";
   const actions = document.createElement("div");
@@ -11579,30 +11580,19 @@ let readerMode = store.get("readerMode", false) === true;
 /* Prose reading v469 (Meta second-order, Joshua Dec 27 2026 9:19 PM): screen-reader traversal — words render as plain prose, not thirty button stops a verse. Word mode returns by switching off. */
 let proseMode = store.get("proseMode", false) === true;
 function readerModeOn() { return readerMode && !walk; }
-/* Reading tier choice v437: which tier reads the
-   chapter. BSB default; Kid and guided walks
-   always read finished BSB. */
-const READING_TIERS = {
-  standard: ["BSB", "Tier 3 \u00b7 Standard (BSB)"],
-  literal: ["Literal", "Tier 2 \u00b7 Literal (BLB)"],
-  majority: ["Majority", "Majority (MSB)"],
-  annotated: ["Annotated", "Tier 4 \u00b7 Annotated (BAB)"]
-};
-let readingTier = Object.prototype.hasOwnProperty.call(
-  READING_TIERS, store.get("readingTier", "standard"))
-  ? store.get("readingTier", "standard") : "standard";
-const savedReadingTier = readingTier;
-function readingTierAllowed(tier) {
-  /* Guided teacher v440: BSB + Literal only;
-     Majority/Annotated reading waits in Expand. */
-  return diveMode !== "light" ||
-    tier === "standard" || tier === "literal";
-}
-function effectiveReadingTier() {
-  return (diveMode === "kid" || walk ||
-    !readingTierAllowed(readingTier)) ? "standard"
-    : readingTier;
-}
+/* BSB home v822: the chapter always reads the
+   exact BSB. A saved reading-tier choice from an
+   older copy migrates to BSB here, named in the
+   Guide; saved place and journal never move. */
+const READING_TIERS = { standard: ["BSB", "BSB"] };
+let readingTier = "standard";
+const savedReadingTier = "standard";
+if (store.get("readingTier", "standard") !== "standard")
+  store.set("readingTier", "standard");
+if (store.get("parallelSplit", false) === true)
+  store.set("parallelSplit", false);
+function readingTierAllowed(tier) { return tier === "standard"; }
+function effectiveReadingTier() { return "standard"; }
 let readingMode = store.get("readingMode", "scroll") === "pages" ? "pages" : "scroll";
 /* Dive modes v68: Kid / Light / Heavy depth gating.
    Default Light — new readers and existing readers
@@ -11810,7 +11800,7 @@ const els = {};
  "portionBar","journalRef","journalText",
  "journalList","journalStatus","themeToggle","boldTextToggle","fontSizeValue","settingsAdvancedBtn","settingsAdvancedBody","studyMarksToggle","readersViewToggle","readerModeToggle","proseModeToggle","marksLegend","aaBtn","aaPopover","aaClose",
  "readingScroll","readingPages","overviewFold","pageBar","chapterNav",
- "prevChapter","nextChapter","readingTierBtn","readingTierPanel",
+ "prevChapter","nextChapter",
  "prevPage","nextPage","pageStatus","howtoBtn","helpBtn",
  "searchInput","searchStatus","searchClear","searchHinge",
  "searchResults","returnBar","returnBtn","returnDismiss",
@@ -12543,102 +12533,10 @@ function toggleProseModeKeepingPlace() {
         [Math.max(0, wordIndex)];
   if (target) target.focus({ preventScroll: true });
 }
-/* Reading tier choice v437: paint + chooser. */
-function paintReadingTierBtn() {
-  const btn = els.readingTierBtn;
-  if (!btn) return;
-  const kid = diveMode === "kid";
-  btn.classList.toggle("hidden", kid);
-  if (kid && els.readingTierPanel) {
-    els.readingTierPanel.classList.add("hidden");
-    btn.setAttribute("aria-expanded", "false");
-  }
-  /* v438/v818: "Choose reading text" names its
-     job plain; since v818 it stands left of
-     Overview, Clean page right of it, and the
-     Prev/Next arrows stay in their own row. */
-  const standing = effectiveReadingTier();
-  btn.textContent = "Choose reading text: " +
-    READING_TIERS[standing][0] + " \u25be";
-  btn.title = "Choose the reading text \u2014 not the text size";
-  btn.setAttribute("aria-label", "Choose reading text: " +
-    READING_TIERS[standing][1] +
-    ". Tap to choose the reading tier" +
-    (diveMode === "light"
-      ? " — Guided offers BSB and Literal; " +
-        "Expand opens Majority and Annotated"
-      : ""));
-  document.querySelectorAll(".reading-tier-choice")
-    .forEach(choice => {
-      choice.classList.toggle("hidden",
-        !readingTierAllowed(choice.dataset.readingTier));
-      const on = choice.dataset.readingTier ===
-        standing;
-      choice.setAttribute("aria-pressed",
-        on ? "true" : "false");
-      choice.textContent =
-        READING_TIERS[choice.dataset.readingTier][1]
-          .replace(" (BSB)", " \u00b7 BSB")
-          .replace(" (BLB)", "")
-          .replace(" (BAB)", "") +
-        (on ? " \u2713" : "");
-    });
-}
-function setReadingTier(tier) {
-  if (!READING_TIERS[tier] ||
-      !readingTierAllowed(tier)) return;
-  readingTier = tier;
-  store.set("readingTier", readingTier);
-  paintReadingTierBtn();
-/* Parallel split v533: wide screens only —
-   BSB left, chosen tier right, diff marks
-   active. Stored choice; narrow screens
-   keep the single column whole. */
-let parallelSplit = store.get("parallelSplit", false) === true;
-function paintParallelToggle() {
-  if (!els.parallelToggle) return;
-  els.parallelToggle.setAttribute("aria-pressed",
-    parallelSplit ? "true" : "false");
-  els.parallelToggle.textContent =
-    (parallelSplit ? "\u2713 " : "") +
-    "Side by side (wide screens)";
-}
-if (els.parallelToggle) {
-  els.parallelToggle.addEventListener("click", () => {
-    parallelSplit = !parallelSplit;
-    store.set("parallelSplit", parallelSplit);
-    paintParallelToggle();
-    if (effectiveReadingTier() === "standard" &&
-        parallelSplit) setReadingTier("literal");
-    else renderChapter();
-  });
-  paintParallelToggle();
-}
-  if (els.readingTierPanel) {
-    els.readingTierPanel.classList.add("hidden");
-  }
-  if (els.readingTierBtn) {
-    els.readingTierBtn.setAttribute(
-      "aria-expanded", "false");
-  }
-  closeVersePill();
-  renderChapter();
-}
-if (els.readingTierBtn) {
-  els.readingTierBtn.addEventListener("click", () => {
-    const panel = els.readingTierPanel;
-    if (!panel) return;
-    const open = panel.classList.toggle("hidden");
-    els.readingTierBtn.setAttribute(
-      "aria-expanded", open ? "false" : "true");
-  });
-}
-document.querySelectorAll(".reading-tier-choice")
-  .forEach(choice => {
-    choice.addEventListener("click", () =>
-      setReadingTier(choice.dataset.readingTier));
-  });
-paintReadingTierBtn();
+/* BSB home v822: no reading-text chooser stands;
+   these stay as quiet no-ops for older callers. */
+function paintReadingTierBtn() {}
+function setReadingTier() { readingTier = "standard"; }
 const marksLegendDismissBtn = document.getElementById("marksLegendDismiss");
 if (marksLegendDismissBtn) marksLegendDismissBtn.addEventListener("click", () => {
   store.set("legendDismissed", true);
@@ -12893,7 +12791,6 @@ function setDiveMode(mode, opts) {
   /* Reading tier v437: Kid reads BSB only, so a
      mode switch re-reads the chapter in the
      tier that now stands. */
-  if (readingTier !== "standard") renderChapter();
   paintReadingTierBtn();
   /* Kid digging v98: the Find it card belongs to Kid
      mode alone — it stands or falls with the switch,
@@ -13154,18 +13051,9 @@ function paintPrintFooter() {
     if (els.printFooter &&
         !document.body.classList
           .contains("printing-sheet")) {
-      /* Failure recovery v587: the footer names the
-         text actually on paper — a reading tier
-         never prints under a BSB footer. */
-      const tier = typeof effectiveReadingTier === "function"
-        ? effectiveReadingTier() : "standard";
       els.printFooter.textContent =
-        BOOKMETA[bookIdx].name + " " + chapter + " — " +
-        (tier === "standard"
-          ? "Berean Standard Bible (BSB), public domain. "
-          : READING_TIERS[tier][1] +
-            (tier === "majority" ? "" : " (early draft)") +
-            ", exact as published — not the BSB. ") +
+        BOOKMETA[bookIdx].name + " " + chapter + " \u2014 " +
+        "Berean Standard Bible (BSB), public domain. " +
         "Printed from Radar for Truth.";
     }
 }
@@ -13658,7 +13546,7 @@ if (els.themeToggle) els.themeToggle.addEventListener("click", () => {
    Text size, Bold text, Level, Easy reading, Prose reading - so updates
    stop moving muscle memory; verify pins the order. One-line change note
    shows only when this copy is newer than the last one seen here. */
-const CHANGE_NOTE = "New in this copy: Settings seeds show live badges and backup status; Backup choices and the Three Secrets card are plainer; MSB, Literal, and Annotated carry provenance seeds to their source notes."; /* Settings v821 */ /* Settings v775: one combined status line */
+const CHANGE_NOTE = "New in this copy: simpler — the BSB is home, and one Compare KJV seed on a verse shows the King James Version beside it. The old tier texts and Choose reading text are gone."; /* KJV compare v822 */ /* Settings v775: one combined status line */
 (function paintChangeNote(){
   try {
     const seen = Number(localStorage.getItem("radar.seenBuild") || 0);
@@ -14121,7 +14009,7 @@ const SETTINGS_SEEDS = [
   ["backup", "settingsBackupSeed", "settingsBackupBody",
    "Backup & Portability — export and import"],
   ["offline", "settingsOfflineSeed", "settingsOfflineBody",
-   "Offline Library & Install — Core (about 11 MB) / Full (about 114 MB)"],
+   "Offline Library & Install — Core (about 11 MB) / Full (about 111 MB)"],
   ["sources", "settingsSourcesSeed", "settingsSourcesBody",
    "Sources, Audit & Requests"],
   ["request", "settingsRequestSeed", "settingsRequestBody",
@@ -19773,233 +19661,6 @@ function untaggedPassageHere() {
   }
   return "";
 }
-/* Reading tier chapter v437: banner names the
-   tier (early draft where true); verses render
-   exact, verse numbers still open their pill
-   (Compare tiers, Copy BSB verse); words do not
-   tap — roots are tied to BSB words, and the
-   banner says so. Annotated keeps its symbol
-   key and bracket tap labels. Majority Romans:
-   doxology stands at 14:24-26 in its own text
-   and is named where the BSB numbers 16:25-27. */
-function renderTierChapter(tier, meta, bsbTexts) {
-  const label = READING_TIERS[tier][1];
-  const banner = document.createElement("div");
-  banner.className = "reading-tier-banner";
-  const head = document.createElement("p");
-  head.innerHTML = "";
-  const strong = document.createElement("strong");
-  strong.textContent = "Reading " + label +
-    (tier === "majority" ? "" : " \u2014 early draft");
-  head.appendChild(strong);
-  banner.appendChild(head);
-  const note = document.createElement("p");
-  note.className = "note";
-  note.textContent = "Exact as published, never " +
-    "blended into the BSB. Word taps rest here " +
-    "\u2014 roots are tied to BSB words. Listen, " +
-    "Search, and share still quote the BSB. Tap " +
-    READING_TIERS[tier][0] + " \u25be between Prev " +
-    "and Next to choose BSB again.";
-  banner.appendChild(note);
-  const prov = tierProvenanceSeed(tier);
-  if (prov) banner.appendChild(prov);
-  els.verses.appendChild(banner);
-  const tierTexts = tierChapterTexts(tier, bookIdx,
-    chapter);
-  if (!tierTexts) {
-    const loading = document.createElement("p");
-    loading.className = "note";
-    loading.setAttribute("role", "status");
-    loading.textContent = "Loading " + label + "\u2026";
-    els.verses.appendChild(loading);
-    const atBook = bookIdx, atChapter = chapter;
-    ensureTier(tier, bookIdx).then(() => {
-      if (bookIdx === atBook && chapter === atChapter &&
-          effectiveReadingTier() === tier) {
-        renderChapter();
-      }
-    }).catch(() => {
-      if (bookIdx !== atBook ||
-          chapter !== atChapter) return;
-      loading.textContent = label + " did not load " +
-        "\u2014 it rides in the Full Reference " +
-        "Library download, or needs a connection " +
-        "once. The BSB still reads: choose BSB " +
-        "beside Overview, left of it.";
-    });
-    chapterDataReady = false;
-    paintChapterNote();
-    return;
-  }
-  if (tier === "annotated") {
-    els.verses.appendChild(babSymbolKeyEl());
-  }
-  let count = Math.max(bsbTexts.length,
-    tierTexts.length);
-  /* Exact intersections v589: Majority Romans 14
-     carries the doxology at 14:24-26 in its own
-     numbering — show it there, labeled, not only
-     under the BSB's 16:25-27. */
-  const majorityRomans14 = tier === "majority" &&
-    meta.name === "Romans" && chapter === 14;
-  if (majorityRomans14) count = Math.max(count, 26);
-  if (parallelSplit && tier !== "annotated" &&
-      window.innerWidth > 900) {
-    const heads = document.createElement("div");
-    heads.className = "parallel-row parallel-heads";
-    const lh = document.createElement("p");
-    lh.className = "parallel-head";
-    lh.textContent = "BSB — anchor, exact";
-    const rh = document.createElement("p");
-    rh.className = "parallel-head";
-    rh.textContent = label + " — not the BSB";
-    heads.append(lh, rh);
-    els.verses.appendChild(heads);
-  }
-  for (let v = 1; v <= count; v++) {
-    const p = document.createElement("p");
-    p.className = "verse tier-reading-verse";
-    p.id = "verse-" + v; p.dataset.verse = v;
-    if (highlight && v >= highlight.from &&
-        v <= highlight.to) p.classList.add("flash");
-    p.appendChild(makeVerseNum(v));
-    let text = tierTexts[v - 1];
-    let placedNote = "";
-    if (!text && tier === "majority" &&
-        meta.name === "Romans" && chapter === 16 &&
-        v >= 25 && v <= 27) {
-      const d = window.RADAR_MAJORITY.Romans;
-      text = d && d.placed
-        ? d.placed["14:" + (v - 1)] : "";
-      placedNote = " (Majority places this at " +
-        "Romans 14:" + (v - 1) + ")";
-    }
-    if (!text && majorityRomans14 && v >= 24 &&
-        v <= 26) {
-      const d = window.RADAR_MAJORITY.Romans;
-      text = d && d.placed
-        ? d.placed["14:" + v] : "";
-      placedNote = " (Majority places this here; " +
-        "the BSB numbers it Romans 16:" +
-        (v + 1) + ")";
-    }
-    if (!text) {
-      const bn = document.createElement("span");
-      bn.className = "blank-verse-note";
-      bn.textContent = "(blank in this tier" +
-        (bsbTexts[v - 1] ? "" : ", as in the BSB") +
-        ")";
-      p.appendChild(bn);
-    } else if (tier === "annotated") {
-      const labelLine = document.createElement("span");
-      labelLine.className = "note tier-mark-label";
-      labelLine.setAttribute("aria-live", "polite");
-      labelLine.hidden = true;
-      let openChip = null;
-      renderAnnotated(text, p,
-        (chip, mark, meaning) => {
-          const wasOpen = openChip === chip &&
-            !labelLine.hidden;
-          p.querySelectorAll(".tier-mark-btn")
-            .forEach(el => el.setAttribute(
-              "aria-pressed", "false"));
-          if (wasOpen) {
-            labelLine.hidden = true;
-            openChip = null;
-            return;
-          }
-          chip.setAttribute("aria-pressed", "true");
-          openChip = chip;
-          labelLine.textContent = " " + mark +
-            " \u2014 " + (meaning
-              ? meaning[1] + ": " + meaning[2] + "."
-              : "an Annotated mark.");
-          labelLine.hidden = false;
-        });
-      p.appendChild(labelLine);
-    } else {
-      p.appendChild(document.createTextNode(text));
-    }
-    if (placedNote) {
-      const pn = document.createElement("span");
-      pn.className = "blank-verse-note";
-      pn.textContent = placedNote;
-      p.appendChild(pn);
-    }
-    /* Parallel split v533: BSB anchor left,
-       tier right with diff marks, one row per
-       verse so scrolling stays in step. */
-    if (parallelSplit && tier !== "annotated" &&
-        window.innerWidth > 900) {
-      const row = document.createElement("div");
-      row.className = "parallel-row";
-      const left = document.createElement("p");
-      left.className = "verse parallel-bsb";
-      left.dataset.verse = v;
-      const ln = document.createElement("span");
-      ln.className = "verse-num";
-      ln.textContent = v;
-      left.appendChild(ln);
-      left.appendChild(document.createTextNode(
-        bsbTexts[v - 1] || "(blank in the BSB)"));
-      p.classList.add("parallel-tier");
-      if (text) {
-        const diffHost = document.createElement("span");
-        renderTierDiff(bsbTexts[v - 1] || "", text,
-          diffHost, null);
-        p.innerHTML = "";
-        p.appendChild(makeVerseNum(v));
-        p.appendChild(diffHost);
-        if (placedNote) {
-          const pn = document.createElement("span");
-          pn.className = "blank-verse-note";
-          pn.textContent = placedNote;
-          p.appendChild(pn);
-        }
-      }
-      row.append(left, p);
-      els.verses.appendChild(row);
-    } else {
-      els.verses.appendChild(p);
-    }
-  }
-  els.journalRef.textContent = "Reading: " + meta.name +
-    " " + chapter + " (" + label + "). Tap @verse, " +
-    "or type @ or a reference like Rom 8:4 \u2014 " +
-    "saving turns it into a tappable verse link.";
-  if (typeof updateDocumentTitle === "function") {
-    updateDocumentTitle();
-  }
-  chapterDataReady = true;
-  renderPortionBar();
-  if (typeof paintChapterBridge === "function") {
-    paintChapterBridge(null);
-  }
-  if (typeof paintKidFindIt === "function") {
-    paintKidFindIt(null);
-  }
-  applyPagination(tierTexts);
-  paintChapterNote();
-  if (typeof applyBookmarkMarks === "function") {
-    applyBookmarkMarks();
-  }
-  if (typeof applyNoteDots === "function") {
-    applyNoteDots();
-  }
-  if (typeof paintRangeSelection === "function") {
-    paintRangeSelection();
-  }
-  const allNums = [...els.verses.querySelectorAll(
-    ".verse-num")];
-  const anchorNum = allNums.find(n =>
-    Number(n.dataset.verse) === anchorVerse) ||
-    allNums[0];
-  allNums.forEach(n => {
-    n.tabIndex = n === anchorNum ? 0 : -1;
-  });
-  scheduleNextChapterPrefetch();
-}
 function renderChapter() {
   const meta = BOOKMETA[bookIdx];
   const data = validBookData(meta);
@@ -20067,13 +19728,6 @@ function renderChapter() {
     return;
   }
   const texts = data.chapters[chapter - 1] || [];
-  /* Reading tier v437: a chosen tier reads the
-     chapter exact as published, labeled. */
-  if (effectiveReadingTier() !== "standard") {
-    renderTierChapter(effectiveReadingTier(), meta,
-      texts);
-    return;
-  }
   /* BSB structure v45: render the BSB's own paragraph
      groupings, poetic lines, lists, and editorial section
      headings. Segments slice the bundled verse text by
@@ -23133,28 +22787,13 @@ function closeVersePill() {
   }
 }
 
-/* ---------- Berean tiers v429 ----------
-   Compare tiers in the verse pill. Tier 3
-   Standard (BSB) is the reading text and
-   never changes. Tier 2 Literal and Tier 4
-   Annotated are Berean early drafts, public
-   domain, shown exact as published under
-   their own labels — study layers beside
-   the BSB, never blended into its words.
-   Tier 1 Interlinear is Radar's Word-by-word
-   list here plus Original order morphology
-   in a Reference word dive. Kid level rests
-   the whole panel: marks and drafts are
-   grown-up depth, Scripture never gated. */
-/* Canonical IDs v432 (Joshua Dec 27 2026
-   12:23 PM): every tier verse is keyed by
-   canonical ID (USFM book code.chapter.verse,
-   e.g. JDG.1.1) over the existing per-book
-   shards — lazy-load and the offline
-   manifest stand unchanged. The physical
-   re-key of shard files to per-book JSON
-   is a separate build; this layer is the
-   addressing contract it will keep. */
+/* ---------- Compare KJV v822 ----------
+   BSB home, KJV compare only (Joshua Dec 30
+   2026). The exact BSB is the reading text and
+   the anchor; the King James Version stands
+   beside it in one compare box, labeled, never
+   blended. KJV shards lazy-load per book only
+   when Compare KJV opens. Kid rests it. */
 const USFM_BOOK_CODES = ("GEN EXO LEV NUM DEU JOS JDG RUT " +
   "1SA 2SA 1KI 2KI 1CH 2CH EZR NEH EST JOB PSA PRO ECC " +
   "SNG ISA JER LAM EZK DAN HOS JOL AMO OBA JON MIC NAM " +
@@ -23172,412 +22811,55 @@ function parseCanonicalId(id) {
   if (b < 0) return null;
   return { b, c: Number(m[2]), v: Number(m[3]) };
 }
-function tierTextById(tier, id) {
-  const at = parseCanonicalId(id);
-  if (!at) return Promise.resolve(null);
-  return ensureTier(tier, at.b).then(() => {
-    let text = tierTextAt(tier, at.b, at.c, at.v);
-    if (!text && tier === "majority" &&
-        BOOKMETA[at.b].name === "Romans" &&
-        at.c === 16 && at.v >= 25 && at.v <= 27) {
-      const d = window.RADAR_MAJORITY.Romans;
-      text = d && d.placed
-        ? d.placed["14:" + (at.v - 1)] : null;
-    }
-    return text;
-  });
-}
-window.RADAR_LITERAL = window.RADAR_LITERAL || {};
-window.RADAR_ANNOTATED = window.RADAR_ANNOTATED || {};
-window.RADAR_MAJORITY = window.RADAR_MAJORITY || {};
-function ensureTier(tier, bookIdx) {
+window.RADAR_KJV = window.RADAR_KJV || {};
+function ensureKJV(bookIdx) {
   const meta = BOOKMETA[bookIdx];
-  const storeObj = tier === "literal"
-    ? window.RADAR_LITERAL : tier === "majority"
-    ? window.RADAR_MAJORITY : window.RADAR_ANNOTATED;
   const ok = () => {
-    const d = storeObj[meta.name];
-    /* Consistency v564: a tier shard proves the same
-       exact verse counts the BSB book does (v562) —
-       a truncated tier chapter is damaged data,
-       never blank verses presented as complete. */
+    const d = window.RADAR_KJV[meta.name];
     return d && Array.isArray(d.chapters) &&
       d.chapters.length === meta.chapters &&
       d.chapters.every((ch, ci) => Array.isArray(ch) &&
         ch.length === verseCount(bookIdx, ci + 1) &&
-        ch.every(t => typeof t === "string"));
+        ch.every(t => typeof t === "string" && t.length));
   };
   if (ok()) return Promise.resolve();
-  const src = "data/" + tier + "/" + meta.slug + ".js";
-  /* Delta tier v542: Majority shards store only
-     verses that differ from the BSB (OT identical,
-     1,548 NT differ) — expand against the BSB book
-     on load; expanded text is the exact MSB. */
-  const expandDelta = () => {
-    const d = storeObj[meta.name];
-    if (!d || !d.delta || Array.isArray(d.chapters)) return;
-    const base = window.RADAR_BOOKS[meta.name];
-    if (!base || !Array.isArray(base.chapters)) return;
-    d.chapters = base.chapters.map((ch, ci) =>
-      ch.map((t, vi) => {
-        const k = (ci + 1) + ":" + (vi + 1);
-        return Object.prototype.hasOwnProperty.call(d.delta, k)
-          ? d.delta[k] : t;
-      }));
-    delete d.delta;
-  };
-  return Promise.all([loadShard(src),
-    tier === "majority" ? ensureBook(bookIdx)
-      : Promise.resolve()]).then(() => {
-    expandDelta();
+  const src = "data/kjv/" + meta.slug + ".js";
+  return loadShard(src).then(() => {
     if (!ok()) {
-      delete storeObj[meta.name];
+      delete window.RADAR_KJV[meta.name];
       forgetShard(src);
-      throw new Error("empty or damaged tier file: " + src);
+      throw new Error("empty or damaged KJV file: " + src);
     }
     shardRetry.delete(src);
   });
 }
-/* Exact intersections v589: the Annotated
-   bundle carries raw HTML in 117 verses (Psalm
-   superscription verse markers, one footnote
-   span). Markup is never tier text — strip it
-   at the boundary so render, copy, and print
-   carry words, not tags. */
-function cleanTierText(tier, text) {
-  if (tier !== "annotated" ||
-      typeof text !== "string") return text;
-  return text
-    .replace(/<span class=\|reftext\|><a href=\|#\|><b>\d+<\/b><\/a>/g, "")
-    .replace(/<span class=\|fnv\|>/g, "")
-    .replace(/<\/span>/g, "")
-    .replace(/ {2,}/g, " ");
-}
-function tierTextAt(tier, b, c, v) {
-  const storeObj = tier === "literal"
-    ? window.RADAR_LITERAL : tier === "majority"
-    ? window.RADAR_MAJORITY : window.RADAR_ANNOTATED;
-  const d = storeObj[BOOKMETA[b].name];
+function kjvTextAt(b, c, v) {
+  const d = window.RADAR_KJV[BOOKMETA[b].name];
   if (!d || !d.chapters[c - 1]) return null;
   const t = d.chapters[c - 1][v - 1];
-  return typeof t === "string"
-    ? cleanTierText(tier, t) : null;
+  return typeof t === "string" && t.length ? t : null;
 }
-/* Reading tier v437: whole-chapter texts for the
-   chosen tier, or null while its shard loads. */
-function tierChapterTexts(tier, b, c) {
-  const storeObj = tier === "literal"
-    ? window.RADAR_LITERAL : tier === "majority"
-    ? window.RADAR_MAJORITY : window.RADAR_ANNOTATED;
-  const d = storeObj[BOOKMETA[b].name];
-  if (!d || !Array.isArray(d.chapters[c - 1])) {
-    return null;
-  }
-  return d.chapters[c - 1].map(t =>
-    cleanTierText(tier, t));
+function kjvTitleAt(b, c) {
+  const d = window.RADAR_KJV[BOOKMETA[b].name];
+  return d && d.titles ? (d.titles[String(c)] || "") : "";
 }
-/* Annotated marks keep their own brackets as
-   chips — shape and words, never color alone:
-   (emphasis/name) {original} [alternate]
-   \literal/ <measurement/crossref>.
-   Symbol key + tap labels v432 (Joshua Dec 27
-   2026 12:18 PM): a compact collapsible key
-   stands at the top of the Tier 4 card, and
-   tapping any bracketed phrase names in
-   plain English what that bracket means. */
-const BAB_SYMBOL_KEY = [
-  ["( … )", "Name meaning or emphasis",
-    "Berean's note beside a name or word — " +
-    "name meanings can be somewhat subjective"],
-  ["{ … }", "Hebrew or Greek",
-    "the original-language word behind the English"],
-  ["[ … ]", "Alternate reading",
-    "wording found in alternate manuscripts"],
-  ["\\ … /", "Literal translation",
-    "the original wording rendered word-for-word"],
-  ["< … >", "Measurement or cross-reference",
-    "a size, weight, or a pointer to another passage"],
-  ["you\u207a", "Plural you",
-    "you spoken to more than one person"]
-];
-/* Delimiter AST v432 (Joshua Dec 27 2026
-   12:23 PM): raw tier delimiters parse into
-   lightweight semantic tokens — text,
-   name-emphasis (…), original {…},
-   alternate […], literal \…/, crossref
-   <…>, plural-you you⁺ — each span token
-   carrying its plain-English label for the
-   tap legend. Tokens round-trip: joining
-   token text reproduces the exact published
-   tier verse, verified over every Annotated
-   verse in verify.mjs. Parsing stands at
-   render time in this build (no separate
-   build step exists to move it into); the
-   token shape is the contract a build-step
-   parser would emit. */
-const TIER_TOKEN_TYPES = {
-  "(": ["name-emphasis", 0],
-  "{": ["original", 1],
-  "[": ["alternate", 2],
-  "\\": ["literal", 3],
-  "<": ["crossref", 4]
-};
-function tierParseTokens(text) {
-  /* Exact intersections v589: nesting-aware —
-     a chip ends at its matching close, not the
-     first one, so (from whom the Philistines
-     (immigrants) came) stands whole. */
-  const closeFor = { "(": ")", "{": "}",
-    "[": "]", "<": ">", "\\": "/" };
-  const tokens = [];
-  let i = 0, plainStart = 0;
-  const pushPlain = end => {
-    if (end > plainStart) tokens.push({
-      type: "text",
-      text: text.slice(plainStart, end) });
-  };
-  while (i < text.length) {
-    if (text.startsWith("you\u207a", i)) {
-      pushPlain(i);
-      tokens.push({ type: "plural-you",
-        text: "you\u207a",
-        label: BAB_SYMBOL_KEY[5][1],
-        plain: BAB_SYMBOL_KEY[5][2] });
-      i += 4; plainStart = i; continue;
-    }
-    const open = text[i];
-    if (!closeFor[open]) { i++; continue; }
-    const close = closeFor[open];
-    let depth = 0, j = i, found = -1;
-    while (j < text.length) {
-      if (text[j] === open && open !== "\\") depth++;
-      else if (text[j] === close) {
-        depth--;
-        if (depth === 0) { found = j; break; }
-      }
-      j++;
-    }
-    if (found < 0) { i++; continue; }
-    pushPlain(i);
-    const mark = text.slice(i, found + 1);
-    const [type, keyIdx] = TIER_TOKEN_TYPES[open];
-    tokens.push({ type, text: mark,
-      label: BAB_SYMBOL_KEY[keyIdx][1],
-      plain: BAB_SYMBOL_KEY[keyIdx][2] });
-    i = found + 1; plainStart = i;
-  }
-  pushPlain(text.length);
-  return tokens;
-}
-function babMarkMeaning(mark) {
-  const first = mark.charAt(0);
-  if (mark.startsWith("you\u207a")) return BAB_SYMBOL_KEY[5];
-  if (first === "(") return BAB_SYMBOL_KEY[0];
-  if (first === "{") return BAB_SYMBOL_KEY[1];
-  if (first === "[") return BAB_SYMBOL_KEY[2];
-  if (first === "\\") return BAB_SYMBOL_KEY[3];
-  if (first === "<") return BAB_SYMBOL_KEY[4];
-  return null;
-}
-function renderAnnotated(text, host, onMarkTap) {
-  tierParseTokens(text).forEach(token => {
-    if (token.type === "text") {
-      host.appendChild(document.createTextNode(token.text));
-      return;
-    }
-    const meaning = [null, token.label, token.plain];
-    const chip = document.createElement(
-      onMarkTap ? "button" : "span");
-    chip.className = "tier-mark" +
-      (onMarkTap ? " tier-mark-btn" : "");
-    chip.dataset.tokenType = token.type;
-    if (onMarkTap) {
-      chip.type = "button";
-      chip.setAttribute("aria-pressed", "false");
-      chip.setAttribute("aria-label", token.text + " — " +
-        token.label + ": " + token.plain +
-        ". Tap for what this bracket means.");
-      chip.addEventListener("click", ev => {
-        ev.stopPropagation();
-        onMarkTap(chip, token.text, meaning);
-      });
-    }
-    chip.textContent = token.text;
-    host.appendChild(chip);
-  });
-}
-function babSymbolKeyEl() {
-  const details = document.createElement("details");
-  details.className = "tier-symbol-key";
-  const summary = document.createElement("summary");
-  summary.textContent = "Symbol key — what the " +
-    "brackets mean (or tap any bracketed phrase)";
-  details.appendChild(summary);
-  const list = document.createElement("ul");
-  list.className = "tier-symbol-list";
-  BAB_SYMBOL_KEY.forEach(([symbol, label, plain]) => {
-    const li = document.createElement("li");
-    const sym = document.createElement("strong");
-    sym.textContent = symbol + " ";
-    li.appendChild(sym);
-    li.appendChild(document.createTextNode(
-      label + " — " + plain + "."));
-    list.appendChild(li);
-  });
-  details.appendChild(list);
-  return details;
-}
-/* Visual diffs v432 (Joshua Dec 27 2026
-   12:17 PM): word-level diff of a tier verse
-   against the exact BSB verse. Matching is
-   case- and punctuation-blind so only real
-   word differences light up; you⁺ stays
-   distinct from you, and supplied [words]
-   keep their brackets in the render. The
-   tier text renders exact — marks wrap
-   words, never change them. */
-function tierDiffNorm(word) {
-  return word.toLowerCase()
-    .replace(/[\u2019]/g, "'")
-    .replace(/^[^a-z0-9\u207a']+|[^a-z0-9\u207a']+$/g, "");
-}
-function tierDiffParts(bsbText, tierText) {
-  const parts = (tierText || "").match(/\S+|\s+/g) || [];
-  const tierWords = [];
-  parts.forEach((part, i) => {
-    if (/\S/.test(part)) tierWords.push(i);
-  });
-  const bsbWords = (bsbText || "").match(/\S+/g) || [];
-  const a = bsbWords.map(tierDiffNorm);
-  const b = tierWords.map(i => tierDiffNorm(parts[i]));
-  const dp = Array.from({ length: a.length + 1 },
-    () => new Array(b.length + 1).fill(0));
-  for (let i = a.length - 1; i >= 0; i--) {
-    for (let j = b.length - 1; j >= 0; j--) {
-      dp[i][j] = a[i] === b[j]
-        ? dp[i + 1][j + 1] + 1
-        : Math.max(dp[i + 1][j], dp[i][j + 1]);
-    }
-  }
-  const matched = new Set();
-  let i = 0, j = 0, matchedBsb = 0;
-  while (i < a.length && j < b.length) {
-    if (a[i] === b[j]) {
-      matched.add(tierWords[j]);
-      matchedBsb++; i++; j++;
-    } else if (dp[i + 1][j] >= dp[i][j + 1]) {
-      i++;
-    } else {
-      j++;
-    }
-  }
-  let diffCount = 0;
-  const out = parts.map((part, idx) => {
-    /* Supplied [words] always mark: the bracket
-       itself is the tier difference, even when
-       the word stands in the BSB too. */
-    const diff = /\S/.test(part) &&
-      (!matched.has(idx) || part.includes("["));
-    if (diff) diffCount++;
-    return { text: part, diff };
-  });
-  return { parts: out, diffCount,
-    missingCount: a.length - matchedBsb,
-    tierWordCount: b.length };
-}
-/* Precomputed diff indices v432 (Joshua Dec 27
-   2026 12:24 PM): scripts/build-tier-diffs.mjs
-   embeds word-level diff indices in the BLB/MSB
-   shards at build time; visual diffs read them
-   here. Runtime LCS stands only as fallback for
-   a shard without indices. */
-function tierDiffAt(tier, b, c, v) {
-  const storeObj = tier === "literal"
-    ? window.RADAR_LITERAL : window.RADAR_MAJORITY;
-  const d = storeObj[BOOKMETA[b].name];
-  if (!d || !Array.isArray(d.diff) ||
-      typeof d.diff[c - 1] !== "string") return null;
-  const entry = d.diff[c - 1].split(";")[v - 1];
-  if (entry === undefined) return null;
-  if (!entry) return { indices: new Set(), missingCount: 0 };
-  const [idxPart, missPart] = entry.split("|");
-  return {
-    indices: new Set(idxPart
-      ? idxPart.split(",").map(Number) : []),
-    missingCount: Number(missPart || 0)
-  };
-}
-function renderTierDiff(bsbText, tierText, host, precomputed) {
-  let result;
-  if (precomputed) {
-    const parts = (tierText || "").match(/\S+|\s+/g) || [];
-    let wordIdx = -1, diffCount = 0;
-    result = {
-      parts: parts.map(part => {
-        let diff = false;
-        if (/\S/.test(part)) {
-          wordIdx++;
-          diff = precomputed.indices.has(wordIdx);
-          if (diff) diffCount++;
-        }
-        return { text: part, diff };
-      }),
-      diffCount,
-      missingCount: precomputed.missingCount
-    };
-  } else {
-    result = tierDiffParts(bsbText, tierText);
-  }
-  result.parts.forEach(part => {
-    if (!part.diff) {
-      host.appendChild(document.createTextNode(part.text));
-      return;
-    }
-    const mark = document.createElement("mark");
-    /* Meta ranked v467 diff severity: supplied
-       [words] are a rendering aid, marked lighter
-       (dotted, not bold); other marks are different
-       wording. Never color alone. */
-    const supplied = part.text.includes("[");
-    mark.className = supplied
-      ? "tier-diff tier-diff-supplied" : "tier-diff";
-    mark.title = supplied
-      ? "Supplied by the translators, not in the BSB wording"
-      : "Different wording from the BSB";
-    mark.setAttribute("aria-label",
-      part.text.trim() + (supplied
-        ? " (supplied word, lighter mark)"
-        : " (different wording from the BSB)"));
-    mark.textContent = part.text;
-    host.appendChild(mark);
-  });
-  return result;
-}
-/* Sources v821 provenance seed: compact label on
-   every non-BSB tier view; tap opens Auditor
-   attribution/checksums at that tier, Close/Back
-   returns exact to the seed. */
-const TIER_PROVENANCE = {
-  majority: ["MSB \u00b7 Companion", "auditorMajority"],
-  literal: ["Literal \u00b7 Early draft", "auditorLiteral"],
-  annotated: ["Annotated \u00b7 Early draft", "auditorAnnotated"]
-};
-function tierProvenanceSeed(tier) {
-  const info = TIER_PROVENANCE[tier];
-  if (!info) return null;
+/* KJV provenance seed v822: compact label on the
+   compare box; tap opens Auditor attribution and
+   checksum at the KJV entry, Close returns exact. */
+function kjvProvenanceSeed() {
   const btn = document.createElement("button");
   btn.type = "button";
   btn.className = "btn secondary-action tier-provenance-seed";
-  btn.dataset.tierProvenance = tier;
+  btn.dataset.kjvProvenance = "kjv";
   btn.setAttribute("aria-haspopup", "dialog");
   btn.setAttribute("aria-expanded", "false");
-  btn.textContent = info[0] + " \u00b7 Source";
+  btn.textContent = "KJV \u00b7 Source";
   btn.addEventListener("click", ev => {
     ev.stopPropagation();
     openSettingsSeed("auditor", btn, body => {
       const fold = body.querySelector(".sources-auditor-fold");
       if (fold) fold.open = true;
-      const anchor = document.getElementById(info[1]);
+      const anchor = document.getElementById("auditorKJV");
       if (anchor) {
         anchor.classList.add("auditor-anchor-hit");
         anchor.scrollIntoView({ block: "start" });
@@ -23588,8 +22870,8 @@ function tierProvenanceSeed(tier) {
   });
   return btn;
 }
-function openCompareTiers(pill, b, c, v, ref, btn) {
-  let box = pill.querySelector(".compare-tiers");
+function openCompareKJV(pill, b, c, v, ref, btn) {
+  let box = pill.querySelector(".compare-kjv");
   if (box) {
     box.remove();
     btn.setAttribute("aria-expanded", "false");
@@ -23597,482 +22879,101 @@ function openCompareTiers(pill, b, c, v, ref, btn) {
   }
   btn.setAttribute("aria-expanded", "true");
   box = document.createElement("div");
-  box.className = "compare-tiers";
+  box.className = "compare-tiers compare-kjv";
+  box.setAttribute("role", "group");
+  box.setAttribute("aria-label",
+    "Compare KJV for " + ref);
   const intro = document.createElement("p");
   intro.className = "note";
-  /* Simplify v437: one short line; labels on
-     each tier card carry the rest. */
-  intro.textContent = diveMode === "light"
-    ? "Guided compares two texts: BSB anchor " +
-      "beside Literal (early draft). Bold " +
-      "underlined words differ. Majority, " +
-      "Annotated, and Interlinear wait in " +
-      "Expand. " + canonicalId(b, c, v)
-    : "Each tier its own text, labeled. BSB " +
-      "is the anchor; Literal and Annotated " +
-      "are early drafts." +
-      (diveMode === "heavy" ? ""
-        : " Annotated opens on tap.") +
-      " Bold underlined words differ from " +
-      "the BSB. " + canonicalId(b, c, v);
+  intro.textContent = "Two texts, each labeled, " +
+    "never blended. The BSB is home; the King " +
+    "James Version stands beside it. " +
+    canonicalId(b, c, v);
   box.appendChild(intro);
-  const row = document.createElement("div");
-  row.className = "tier-pill-row";
-  row.setAttribute("role", "group");
-  row.setAttribute("aria-label", "Berean tiers for " + ref);
-  box.appendChild(row);
-  const pane = document.createElement("div");
-  pane.className = "tier-pane";
-  box.appendChild(pane);
-  /* Tier 4 ruling updated v432 (Joshua Dec 27
-     2026 12:21 PM, "Let Guided expand
-     Annotated on tap," superseding the 12:09
-     PM Reference-only ruling): Annotated
-     stands as a tap-to-open pill in Guided
-     (never default-open there) and stacked
-     in Reference; Kid rests Compare tiers
-     whole. */
-  const tiers = diveMode === "light"
-    ? [["pair", "BSB + Literal"],
-       ["standard", "Tier 3 · Standard"],
-       ["literal", "Tier 2 · Literal"]]
-    : [
-    ...(diveMode === "heavy"
-      ? [["stacked", "All tiers stacked"]]
-      : [["pair", "BSB + Literal"]]),
-    ["standard", "Tier 3 · Standard"],
-    ["majority", "Majority (MSB)"],
-    ["literal", "Tier 2 · Literal"],
-    ["annotated", "Tier 4 · Annotated"],
-    ["interlinear", "Tier 1 · Interlinear"]
-  ];
-  const buttons = {};
-  function note(text, host) {
-    host = host || pane;
-    const p = document.createElement("p");
-    p.className = "note";
-    p.textContent = text;
-    host.appendChild(p);
-    return p;
+  const bsbText = verseTextAt(b, c, v) || "";
+  const anchor = document.createElement("section");
+  anchor.className = "tier-stack-section tier-anchor";
+  const aHead = document.createElement("h4");
+  aHead.className = "tier-stack-head";
+  aHead.textContent = "BSB \u2014 home, exact";
+  anchor.appendChild(aHead);
+  const aVerse = document.createElement("p");
+  aVerse.className = "tier-verse";
+  aVerse.textContent = bsbText || "(blank in the BSB)";
+  anchor.appendChild(aVerse);
+  if (!bsbText) {
+    const blankNote = document.createElement("p");
+    blankNote.className = "note";
+    blankNote.textContent = "The BSB leaves this " +
+      "verse blank \u2014 the earliest manuscripts " +
+      "do not carry it. The KJV below carries it.";
+    anchor.appendChild(blankNote);
   }
-  function versePara(text, annotated, host) {
-    host = host || pane;
-    const p = document.createElement("p");
-    p.className = "tier-verse";
-    if (!text) {
-      p.textContent = "(blank in this tier, as in the BSB)";
-    } else if (annotated) {
-      const label = document.createElement("p");
-      label.className = "note tier-mark-label";
-      label.setAttribute("aria-live", "polite");
-      label.hidden = true;
-      let openChip = null;
-      renderAnnotated(text, p, (chip, mark, meaning) => {
-        const wasOpen = openChip === chip && !label.hidden;
-        p.querySelectorAll(".tier-mark-btn").forEach(el =>
-          el.setAttribute("aria-pressed", "false"));
-        if (wasOpen) {
-          label.hidden = true;
-          openChip = null;
-          return;
-        }
-        chip.setAttribute("aria-pressed", "true");
-        openChip = chip;
-        label.textContent = mark + " — " +
-          (meaning ? meaning[1] + ": " + meaning[2] + "."
-                   : "an Annotated mark.");
-        label.hidden = false;
-      });
-      host.appendChild(p);
-      host.appendChild(label);
-      return p;
-    } else {
-      p.textContent = text;
+  box.appendChild(anchor);
+  const section = document.createElement("section");
+  section.className = "tier-stack-section";
+  const head = document.createElement("h4");
+  head.className = "tier-stack-head";
+  head.textContent = "King James Version (KJV)";
+  section.appendChild(head);
+  section.appendChild(kjvProvenanceSeed());
+  const loading = document.createElement("p");
+  loading.className = "note";
+  loading.setAttribute("role", "status");
+  loading.textContent = "Loading KJV\u2026";
+  section.appendChild(loading);
+  box.appendChild(section);
+  btn.after(box);
+  ensureKJV(b).then(() => {
+    if (!box.isConnected) return;
+    loading.remove();
+    const title = v === 1 ? kjvTitleAt(b, c) : "";
+    if (title) {
+      const t = document.createElement("p");
+      t.className = "note kjv-psalm-title";
+      t.textContent = "Psalm title in the KJV, " +
+        "standing above verse 1: " + title;
+      section.appendChild(t);
     }
-    host.appendChild(p);
-    return p;
-  }
-  /* Visual diffs v432: Literal and Majority
-     render exact, with only the words that
-     differ from the BSB marked. */
-  function diffVersePara(text, host, tier) {
-    host = host || pane;
-    const bsbText = verseTextAt(b, c, v) || "";
-    if (!text) { versePara(text, false, host); return; }
-    const p = document.createElement("p");
-    p.className = "tier-verse";
-    const result = renderTierDiff(bsbText, text, p,
-      tier ? tierDiffAt(tier, b, c, v) : null);
-    const legend = document.createElement("p");
-    legend.className = "note tier-diff-legend";
-    if (!bsbText) {
-      legend.textContent = "The BSB leaves this verse " +
-        "blank — every word here stands in this text " +
-        "only, so all of it is marked.";
-    } else if (result.diffCount === 0 &&
-        result.missingCount === 0) {
-      legend.textContent = "\u2713 Same wording as the BSB.";
-    } else {
-      /* Word clutter v502: the mark key and
-         counts stand in one short line; the
-         full explanation rests behind one
-         pill, moved whole. */
-      legend.textContent = "Bold underlined = " +
-        "different wording. Dotted [bracketed] " +
-        "= supplied words. " +
-        result.diffCount +
-        (result.diffCount === 1 ? " word" : " words") +
-        " marked" +
-        (result.missingCount
-          ? "; " + result.missingCount + " BSB " +
-            (result.missingCount === 1 ? "word does" : "words do") +
-            " not stand here"
-          : "") + ".";
-      const legendWhy = document.createElement("p");
-      legendWhy.className = "note";
-      legendWhy.textContent = "Bold underlined words " +
-        "are different wording from the BSB; " +
-        "dotted [bracketed] words are supplied by " +
-        "the translators for English sense, a lighter " +
-        "mark. Different wording can mean the same " +
-        "reading rendered differently or a different " +
-        "underlying reading \u2014 the Manuscript notes " +
-        "below say which where it is known.";
-      host.appendChild(legend);
-      host.appendChild(pointsPill(
-        "About the marks", legendWhy));
-      host.appendChild(p);
+    const text = kjvTextAt(b, c, v);
+    if (text === null) {
+      const miss = document.createElement("p");
+      miss.className = "note";
+      miss.textContent = "The KJV could not be read " +
+        "for " + ref + ". Nothing guessed \u2014 " +
+        "try again.";
+      section.appendChild(miss);
       return;
     }
-    host.appendChild(legend);
-    host.appendChild(p);
-  }
-  function copyBtn(label, payload, host) {
-    host = host || pane;
+    const p = document.createElement("p");
+    p.className = "tier-verse kjv-verse";
+    p.textContent = text;
+    section.appendChild(p);
     const cb = document.createElement("button");
     cb.type = "button";
     cb.className = "btn verse-pill-btn secondary-action";
-    cb.textContent = label;
+    cb.textContent = "Copy KJV verse";
     cb.addEventListener("click", ev => {
       ev.stopPropagation();
-      copyTextToClipboard(payload).then(ok => {
-        cb.textContent = ok ? "Copied ✓" : "Copy failed \u2014 tap to try again";
-        setTimeout(() => {
-          if (cb.isConnected) cb.textContent = label;
-        }, 1800);
-      });
-    });
-    host.appendChild(cb);
-  }
-  function show(tier, host) {
-    const single = !host;
-    host = host || pane;
-    if (single) {
-      Object.entries(buttons).forEach(([k, el]) => {
-        el.setAttribute("aria-pressed",
-          k === tier ? "true" : "false");
-        el.classList.toggle("primary", k === tier);
-      });
-      pane.textContent = "";
-    }
-    /* Drawer anchor v433: BSB exact pinned top;
-       a single draft view never stands alone. */
-    if (single && tier !== "standard" &&
-        tier !== "pair" && tier !== "stacked") {
-      const anchor = document.createElement("section");
-      anchor.className = "tier-stack-section tier-anchor";
-      const aHead = document.createElement("h4");
-      aHead.className = "tier-stack-head";
-      aHead.textContent =
-        "Tier 3 · Standard (BSB) — anchor, exact";
-      anchor.appendChild(aHead);
-      const aVerse = document.createElement("p");
-      aVerse.className = "tier-verse";
-      aVerse.textContent = verseTextAt(b, c, v) ||
-        "(blank in the BSB)";
-      anchor.appendChild(aVerse);
-      host.appendChild(anchor);
-      const tierSection = document.createElement("section");
-      tierSection.className = "tier-stack-section";
-      host.appendChild(tierSection);
-      host = tierSection;
-    }
-    /* Tier visibility v432 (Joshua Dec 27 2026
-       12:20 PM): Kid rests Compare tiers whole
-       (no button stands in Kid — Tiers 2, 4,
-       and Majority hidden completely). Guided
-       opens clean on BSB + Literal together,
-       Tier 1 taps standing in the drawer and
-       in word dives; Tier 4 stays Reference
-       only per Joshua's 12:09 PM ruling (the
-       Guided-Annotated expansion is held for
-       his decision). Reference opens all
-       tiers stacked, with Original order
-       morphology and manuscript notes. */
-    if (tier === "pair" || tier === "stacked") {
-      const keys = tier === "pair"
-        ? [["standard", "Tier 3 · Standard (BSB)"],
-           ["literal", "Tier 2 · Literal (BLB)"]]
-        : [["standard", "Tier 3 · Standard (BSB)"],
-           ["majority", "Majority (MSB)"],
-           ["literal", "Tier 2 · Literal (BLB)"],
-           ["annotated", "Tier 4 · Annotated (BAB)"],
-           ["interlinear", "Tier 1 · Interlinear"]];
-      keys.forEach(([key, label]) => {
-        const section = document.createElement("section");
-        section.className = "tier-stack-section" +
-          (key === "standard" ? " tier-anchor" : "");
-        const head = document.createElement("h4");
-        head.className = "tier-stack-head";
-        head.textContent = label +
-          (key === "standard" ? " — anchor, exact" : "");
-        section.appendChild(head);
-        host.appendChild(section);
-        show(key, section);
-        if (key === "interlinear" &&
-            typeof appendMorphRibbon === "function") {
-          appendMorphRibbon(section,
-            { origin: [b, c, v], strongs: "" });
-        }
-      });
-      if (tier === "stacked") {
-        const section = document.createElement("section");
-        section.className = "tier-stack-section";
-        const head = document.createElement("h4");
-        head.className = "tier-stack-head";
-        head.textContent = "Manuscript notes";
-        section.appendChild(head);
-        host.appendChild(section);
-        const loadingN = note("Gathering manuscript notes…",
-          section);
-        Promise.allSettled([
-          ensureTier("majority", b),
-          ensureTier("annotated", b)
-        ]).then(() => {
-          if (!section.isConnected) return;
-          loadingN.remove();
-          const bsbText = verseTextAt(b, c, v) || "";
-          let msbText = tierTextAt("majority", b, c, v);
-          const msbPlaced = !msbText &&
-            BOOKMETA[b].name === "Romans" &&
-            c === 16 && v >= 25 && v <= 27;
-          if (msbPlaced) {
-            const d = window.RADAR_MAJORITY.Romans;
-            msbText = d && d.placed
-              ? d.placed["14:" + (v - 1)] : null;
-          }
-          const babText = tierTextAt("annotated", b, c, v);
-          const points = [];
-          points.push("The BSB follows the modern " +
-            "critical Greek text; the Majority " +
-            "follows the Byzantine Majority Text. " +
-            "The Old Testament stands identical.");
-          if (!bsbText && msbText) {
-            points.push("This verse is blank in the " +
-              "BSB — the earliest manuscripts do not " +
-              "carry it — and stands in the Majority " +
-              "text above, marked whole.");
-          } else if (bsbText && msbText !== null) {
-            const pre = msbPlaced ? null
-              : tierDiffAt("majority", b, c, v);
-            const d = pre
-              ? { diffCount: pre.indices.size,
-                  missingCount: pre.missingCount }
-              : tierDiffParts(bsbText, msbText);
-            points.push(d.diffCount === 0 &&
-              d.missingCount === 0
-              ? "Majority and BSB agree word for " +
-                "word in this verse."
-              : "Majority differs from the BSB in " +
-                d.diffCount + " marked " +
-                (d.diffCount === 1 ? "word" : "words") +
-                (d.missingCount
-                  ? ", with " + d.missingCount + " BSB " +
-                    (d.missingCount === 1
-                      ? "word" : "words") +
-                    " not standing there"
-                  : "") + ".");
-          }
-          if (BOOKMETA[b].name === "Romans" &&
-              c === 16 && v >= 25 && v <= 27) {
-            points.push("The Romans doxology stands " +
-              "at 14:24–26 in the Majority text, " +
-              "labeled with its own place above.");
-          }
-          if (babText) {
-            const alt = (babText.match(/\[[^\]]*\]/g) ||
-              []).length;
-            points.push(alt
-              ? "Tier 4 marks " + alt + " alternate-" +
-                "manuscript " +
-                (alt === 1 ? "reading" : "readings") +
-                " in [brackets] in this verse — tap " +
-                "one for its label."
-              : "Tier 4 marks no alternate-manuscript " +
-                "[bracket] readings in this verse.");
-          }
-          const list = document.createElement("ul");
-          list.className = "tier-symbol-list";
-          points.forEach(point => {
-            const li = document.createElement("li");
-            li.textContent = point;
-            list.appendChild(li);
-          });
-          section.appendChild(list);
+      copyTextToClipboard(
+        '"' + text + '" \u2014 ' + ref +
+        " (KJV \u2014 King James Version, not BSB)")
+        .then(ok => {
+          cb.textContent = ok ? "Copied \u2713"
+            : "Copy failed \u2014 tap to try again";
+          setTimeout(() => {
+            if (cb.isConnected)
+              cb.textContent = "Copy KJV verse";
+          }, 1800);
         });
-      }
-      return;
-    }
-    if (tier === "standard") {
-      note("Tier 3 · Berean Standard Bible (BSB) — the " +
-        "reading text, exact. This is what Read, Search, " +
-        "Listen, and share cards quote.", host);
-      const text = verseTextAt(b, c, v) || "";
-      versePara(text, false, host);
-      if (text) copyBtn("Copy BSB verse",
-        '"' + text + '" — ' + ref + " (BSB)", host);
-      return;
-    }
-    if (tier === "interlinear") {
-      note("Tier 1 · Interlinear — each English word with " +
-        "the Hebrew or Greek word behind it, English order " +
-        "as the BSB prints it. For original word order " +
-        "with each word's grammar, open a word study in " +
-        "Reference and tap “Original order · word structure (morphology).” " +
-        "Untraced words say so plainly; nothing guessed.", host);
-      const text = verseTextAt(b, c, v) || "";
-      const list = document.createElement("div");
-      list.className = "wbw-list";
-      standaloneTokens(text).forEach(tok => {
-        const rowEl = document.createElement("div");
-        rowEl.className = "wbw-row";
-        const en = document.createElement("strong");
-        en.textContent = tok;
-        rowEl.appendChild(en);
-        const detail = document.createElement("span");
-        const e = entryFor(tok, b);
-        if (e && e.strongs) {
-          const parts = e.orig ? e.orig.split(" ") : [];
-          const half = Math.floor(parts.length / 2);
-          const translit = half ? parts.slice(0, half).join(" ") : "";
-          const lemma = half ? parts.slice(half).join(" ") : (e.orig || "");
-          detail.textContent = " → " +
-            (lemma ? lemma + " " : "") +
-            (translit ? "(" + translit + ") " : "") +
-            e.strongs + " · " +
-            (e.layer === "traced"
-              ? "traced, STEPBible word matching"
-              : "starter, hand-traced") +
-            (e.certainty ? " · certainty: " + e.certainty : "");
-        } else {
-          detail.textContent =
-            " → not yet traced — no meaning guessed";
-          rowEl.classList.add("wbw-untraced");
-        }
-        rowEl.appendChild(detail);
-        list.appendChild(rowEl);
-      });
-      host.appendChild(list);
-      return;
-    }
-    const provSeed = tierProvenanceSeed(tier);
-    if (provSeed) host.appendChild(provSeed);
-    if (tier === "majority") {
-      note("Majority Standard Bible (MSB) — companion " +
-        "edition, public domain. Its Old Testament is " +
-        "the BSB word for word; its New Testament is " +
-        "translated from the Byzantine Majority Text " +
-        "instead of the modern critical text, so some " +
-        "verses the BSB leaves blank carry words here, " +
-        "and the Romans doxology stands at 14:24–26. " +
-        "A study layer beside the BSB, never blended.", host);
-      const loadingM = note("Loading Majority…", host);
-      ensureTier("majority", b).then(() => {
-        if (!host.isConnected) return;
-        loadingM.remove();
-        let text = tierTextAt("majority", b, c, v);
-        let placedRef = "";
-        if (!text && BOOKMETA[b].name === "Romans" &&
-            c === 16 && v >= 25 && v <= 27) {
-          const d = window.RADAR_MAJORITY.Romans;
-          text = d && d.placed
-            ? d.placed["14:" + (v - 1)] : null;
-          placedRef = "Romans 14:" + (v - 1);
-          if (text) note("In the Majority text this " +
-            "stands at " + placedRef + ", not " + ref +
-            " — shown exact, labeled with its own place.", host);
-        }
-        if (text === null) {
-          note("Majority could not be read for " + ref +
-            ". Nothing guessed — try again.", host);
-          return;
-        }
-        diffVersePara(text, host,
-          placedRef ? null : "majority");
-        if (text) copyBtn("Copy Majority verse",
-          '"' + text + '" — ' + (placedRef || ref) +
-          " (MSB — Majority Standard Bible, not BSB)", host);
-      }).catch(() => {
-        if (!host.isConnected) return;
-        loadingM.textContent = "Could not load Majority — " +
-          "check connection, then tap Majority again. " +
-          "The BSB reading text is untouched.";
-      });
-      return;
-    }
-    const isLiteral = tier === "literal";
-    note(isLiteral
-      ? "Tier 2 · Berean Literal Bible (BLB) — early " +
-        "draft, word-for-word, public domain. Brackets " +
-        "mark supplied words; you⁺ marks plural you. " +
-        "A study layer, not the reading text."
-      : "Tier 4 · Berean Annotated Bible (BAB) — early " +
-        "draft, public domain: the BSB with over 50,000 " +
-        "emphasis points. Its base wording can differ " +
-        "in small punctuation from the current BSB; " +
-        "shown exact as published, never blended.", host);
-    if (!isLiteral) host.appendChild(babSymbolKeyEl());
-    const loading = note("Loading this tier…", host);
-    ensureTier(tier, b).then(() => {
-      if (!host.isConnected) return;
-      loading.remove();
-      const text = tierTextAt(tier, b, c, v);
-      if (text === null) {
-        note("This tier could not be read for " + ref +
-          ". Nothing guessed — try again.", host);
-        return;
-      }
-      if (isLiteral) diffVersePara(text, host, "literal");
-      else versePara(text, true, host);
-      if (text) copyBtn(
-        isLiteral ? "Copy Literal verse" : "Copy Annotated verse",
-        '"' + text + '" — ' + ref +
-        (isLiteral ? " (BLB - Early Draft, not BSB)"
-                   : " (BAB - Early Draft, not BSB)"), host);
-    }).catch(() => {
-      if (!host.isConnected) return;
-      loading.textContent = "Could not load this tier — " +
-        "check connection, then tap the tier again. " +
-        "The BSB reading text is untouched.";
     });
-  }
-  tiers.forEach(([key, label]) => {
-    const tb = document.createElement("button");
-    tb.type = "button";
-    tb.className = "btn verse-pill-btn secondary-action tier-pill";
-    tb.textContent = label;
-    tb.setAttribute("aria-pressed", "false");
-    tb.addEventListener("click", ev => {
-      ev.stopPropagation();
-      show(key);
-    });
-    buttons[key] = tb;
-    row.appendChild(tb);
+    section.appendChild(cb);
+  }).catch(() => {
+    if (!box.isConnected) return;
+    loading.textContent = "Could not load the KJV " +
+      "\u2014 check connection, then tap Compare " +
+      "KJV again. The BSB reading text is untouched.";
   });
-  btn.after(box);
-  show(diveMode === "heavy" ? "stacked" : "pair");
-  /* v435: drawer top where the eye is; the
-     drawer then scrolls inside itself. */
   box.scrollTop = 0;
   if (box.scrollIntoView) {
     try { box.scrollIntoView({ block: "start",
@@ -24187,19 +23088,19 @@ function openVersePill(v, numEl) {
     btn.after(box);
   });
   if (typeof diveMode === "undefined" || diveMode !== "kid") {
-    mk("Compare tiers", "Compare the four Berean tiers and the Majority companion for " +
-      ref, btn => openCompareTiers(pill, b, c, v, ref, btn));
+    mk("Compare KJV", "Compare the King James Version beside the BSB for " +
+      ref, btn => openCompareKJV(pill, b, c, v, ref, btn));
     /* One-time onboarding v434 (Joshua Dec 27
        2026 12:50 PM): first verse-number tap
        carries one quiet line pointing at
-       Compare tiers — once only, then never
+       Compare KJV — once only, then never
        again. No permanent clutter. */
     if (store.get("compareTiersTipSeen", false) !== true) {
       store.set("compareTiersTipSeen", true);
       const tip = document.createElement("p");
       tip.className = "note compare-tiers-tip";
-      tip.textContent = "Tap Compare tiers to see " +
-        "literal wording & original order";
+      tip.textContent = "Tap Compare KJV to see " +
+        "the King James Version beside the BSB";
       pill.appendChild(tip);
     }
   }
@@ -24330,8 +23231,7 @@ function openVersePill(v, numEl) {
     copyGroup.push(btn);
     return btn;
   };
-  mkCopy(effectiveReadingTier() === "standard"
-      ? "Copy verse" : "Copy BSB verse",
+  mkCopy("Copy verse",
     "Copy " + ref + " (BSB) with citation", btn => {
     const text = verseTextAt(b, c, v);
     if (text === null) {
@@ -24343,8 +23243,7 @@ function openVersePill(v, numEl) {
       btn.textContent = ok ? "Copied ✓" : "Copy failed \u2014 tap to try again";
       setTimeout(() => {
         if (btn.isConnected) btn.textContent =
-          effectiveReadingTier() === "standard"
-            ? "Copy verse" : "Copy BSB verse";
+          "Copy verse";
       }, 1800);
     });
   });
@@ -24434,7 +23333,7 @@ window.addEventListener("scroll", () => {
      scroll must never close it mid-read.
      Close, outside tap, and Esc still do. */
   if (versePillEl.querySelector(
-      ".compare-tiers, .word-by-word, " +
+      ".compare-kjv, .word-by-word, " +
       ".verse-connections")) return;
   /* v434: opening the pill shifts layout and
      scrolls it into view — that scroll, and
@@ -30173,8 +29072,8 @@ function applyQuietPanel(node) {
        "Senses = dictionary list of uses. Strong's gloss = short old starting point. Plain sense says it in today's words.",
        "Branch — related verses, where the word travels.",
        "Fruit — save a note to your Journal."]],
-     ["Compare tiers", [
-       "Compare tiers (tap a verse number) — a tier is one published wording of the same verse; BSB stays the anchor, Literal (early draft) stands beside it, differences marked."]],
+     ["Compare KJV", [
+       "Compare KJV (tap a verse number) — the BSB stays home, and the King James Version stands beside it, each labeled, never blended."]],
      ["Teacher's map — word books", [
        "Teacher's map — every Reference resource, and what it is for:",
        "Dictionaries (Easton, Smith) — who, where, and what things were. Wait in Expand.",
@@ -30182,9 +29081,9 @@ function applyQuietPanel(node) {
      ["Teacher's map — verse helpers", [
        "Treasury — verses that speak to this verse. Waits in Expand.",
        "Commentary (Jamieson-Fausset-Brown, Matthew Henry) — teachers from long ago on this verse. Waits in Expand."]],
-     ["Teacher's map — original and tiers", [
+     ["Teacher's map — original words", [
        "Original order — the Hebrew or Greek words in their own order, grammar named. Why it matters: who acts, who receives. What it cannot tell you: the whole meaning by itself. Waits in Expand.",
-       "Majority and Annotated tiers — other manuscript roads and emphasis marks. Wait in Expand."]],
+       "Compare KJV — a second familiar voice beside the BSB."]],
      ["What the text says — and what it means", [
        "What the text says: the exact BSB words. Scripture.",
        "What evidence shows: the original word, where it stands elsewhere, dated sources named. Checkable.",
@@ -30197,7 +29096,7 @@ function applyQuietPanel(node) {
        "A verse out of its chapter can be made to say what its neighbors never said — read around it."]],
      ["What we don't know", [
        "Untraced means no meaning is guessed — sometimes the reason is not known yet, and Radar says so.",
-       "Literal and Annotated are early drafts, labeled wherever they stand.",
+       "The BSB is home; the KJV stands beside it labeled, never blended.",
        "Some extracts were not checked against the printed page; the caution stands beside them."]],
      ["Reference — the complete deep word study", [
        "Reference holds all of it raw and complete, whenever you are ready."]]
@@ -30231,7 +29130,7 @@ function applyQuietPanel(node) {
       ["2. Plain sense first", "Radar's plain words for the meaning — labeled, never Scripture."],
       ["3. Root", "The original Hebrew or Greek word, and where it first shows up. Its number (like H2617) is just a catalog label for that word."],
       ["4. Branch and Fruit", "Branch: related verses. Fruit: save a note to your Journal."],
-      ["5. Compare tiers", "Tap a verse number, then Compare tiers — BSB beside Literal, differences marked."],
+      ["5. Compare KJV", "Tap a verse number, then Compare KJV — BSB home, King James beside it."],
       ["6. Level up when ready", "Each Level has one goal: Guided learn the tools, Expand study one word whole, Reference trace the evidence yourself. Level up when it feels done \u2014 your call, no streaks. Level is depth of digging, never spiritual maturity — move freely. Guided stays here whenever you want the teacher."]];
     const tutBox = document.createElement("div");
     tutBox.className = "guided-tutorial";
@@ -50635,7 +49534,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v821";
+const OFFLINE_CACHE = "radar-reference-completion-v822";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
@@ -50643,213 +49542,148 @@ const OFFLINE_CACHE = "radar-reference-completion-v821";
    supply. Shell files (index/styles/app) are excluded — app.js
    cannot pin its own hash. Manifest digest (sorted
    "path sha256" lines) published in README and Sources. */
-const OFFLINE_MANIFEST_DIGEST = "2a4b5e2382066dfe62becf6d1b1c9fd69a40dc7582977ce69cdd7fc6316e5148";
+const OFFLINE_MANIFEST_DIGEST = "47c0b81df42d4515085d2a5ec08906b348cdf101deba98c8f588795aa918ccbe";
 const OFFLINE_DATA_DIGESTS = {
-  "data/align-nt.js":"0a0c6e3a40f0c7008dae57287e42a52834809f061faab0d7ccc30cebd9001e89", "data/align-ot.js":"f91567b8383549890249fcdd3924e45331ec93870fcbf8135211f6b9d9fbe69a",
-  "data/annotated/1-chronicles.js":"d4cc9dbf3697578ddc60a6ca31061e8023e6fabf2c83c389ccbd3f5d34a7da7b", "data/annotated/1-corinthians.js":"450279e080c991f2fefee974bd180fdfda8d14fb00c1e4fa191678e2125c09be",
-  "data/annotated/1-john.js":"bcc068327f56fd7a1b6fe934e265e5fb28d0dcd10e3ea6c21223a5bd17c38c22", "data/annotated/1-kings.js":"19064ee82874e07a09a494a9c09610f4c7115819d0e0aa263efac7538ccbfdf8",
-  "data/annotated/1-peter.js":"8c2b5ffdeb95b841dfd2e2b00232ff239c942004a0241773761d5ba3e391796c", "data/annotated/1-samuel.js":"5de32059080be495648abc4fa092b86b40fa6c9692ce7d85afdb2bdf4141b9de",
-  "data/annotated/1-thessalonians.js":"9e639e08863e704c48f8ed1113ef4fa443869ae6b71089f1808a71862043f6cc", "data/annotated/1-timothy.js":"b538a28374729cc6d52c2c8b0edd995c32b0811625e5d4fab0fbc6dc8f2e1b4a",
-  "data/annotated/2-chronicles.js":"c524e31c349e1a8910b2042aec2489aa41dbd94a21a005daa42609701e596bb5", "data/annotated/2-corinthians.js":"b952b585b3d9ac6dcf9bf0be0029cdb9e5a09d7890ea08e2e6b8746cbaf58f92",
-  "data/annotated/2-john.js":"789d40d13ded731316ab90a83bb3c7c902d973bc1038209c9f78e4c9a60f823d", "data/annotated/2-kings.js":"74cc67e29e5812efa86dd12334d6907c1830e2a0e60d5aa1ff204651b9ef8386",
-  "data/annotated/2-peter.js":"9fe36f4f340d3137659313ebb0aaae6d6a39952a3e74ab650df8c898ae2cde2b", "data/annotated/2-samuel.js":"be6f822548b8974a4fb7d0be705e5b90b0ddac77723edaea9a5c8f946226c987",
-  "data/annotated/2-thessalonians.js":"3c68d99e06d8399ddff22721fa2e93cc105a22c0cc2b775c75bd179d377c17e2", "data/annotated/2-timothy.js":"1fb78c1a0a1da986a86f6cac08032911de8fb6c5ed40399f36683bbc8a0a64cc",
-  "data/annotated/3-john.js":"052fa74502b593443dfec6e9f5925afc9ccd1dae2302cd46dce1f111d1550c72", "data/annotated/acts.js":"fc6798c5701be920fec26364809daba3fdfea885318f0f5c97ba81e90f171781",
-  "data/annotated/amos.js":"2da86e5fbda7f2df5d998342126fe71592fda81c466636f72d7291cf5525d061", "data/annotated/colossians.js":"f7d7397d041c9c59100ac5a6f1314afa988e42df38d6dcf2a91c96eef218a8d4",
-  "data/annotated/daniel.js":"8c3582dc27caacc362be0e5877da95a981cd589769fea91ba40a4bc81eff2361", "data/annotated/deuteronomy.js":"79e0c09a7f4eafebe891511422220a18173b1e9a0b0eaced65cb9a65bcdf8ec6",
-  "data/annotated/ecclesiastes.js":"6e8b8f77a9caa1762512df867f84663affc4be0b93efb903ab921178fd4c4a96", "data/annotated/ephesians.js":"e588ba57e1a2a10869c14813d0a2478361c0abbac5e82bbb61341e52522742f0",
-  "data/annotated/esther.js":"98f4afcd633a55af25e4e17b3774d5ea70263581592d00eed8bd2f4ca1c39b19", "data/annotated/exodus.js":"91a522a62d1b2110571ab6c89467904c740e5efac927ca2181776702672a2222",
-  "data/annotated/ezekiel.js":"4af8d9ef81d08daa9a380c7fb65dde8a172afb25baa48ec9edb1e45e87294c32", "data/annotated/ezra.js":"7373c945bcdec0426a3ea0b48dd1dba13f27d83047cc658d0b52768d08fddd87",
-  "data/annotated/galatians.js":"8fe1410a066a2e978442355f93ff8f5921c0da679c8ff6a9b8080cbe0904db4e", "data/annotated/genesis.js":"5874359236f580b9e6e665f2bb39e31ab88d70ace6fcdf6de3980e13195aa827",
-  "data/annotated/habakkuk.js":"9198d35d690e69f5f4452610797e9a1a4fa9d5ddaf602ff1ee7f4acbf5484f72", "data/annotated/haggai.js":"3db223bc9be6dc46321d01f9f00ba19b7978f1fae5bfb7fc2664f24a5ee7265f",
-  "data/annotated/hebrews.js":"e1603a158143a49fd247115d7b84c0c12240350cd60ef46ecc3e6c8051c4bf31", "data/annotated/hosea.js":"5920353d0a867d49c726bc08ca75a1c98307da56d2aaedeccdb46567bb36c425",
-  "data/annotated/isaiah.js":"d0c3b52ebe5067895c277a4997e7494b2e98175aba2216cf047842c8d77a1a68", "data/annotated/james.js":"44e7af07bff0b12565ea42ab63baee6c20eb4f5e58fe95b89adc00ec58d18b0e",
-  "data/annotated/jeremiah.js":"78c218715d18aacfcc8637b59d8cb65df2125a40a22e4f5761dfef4d58884fcc", "data/annotated/job.js":"7c7663440cd3ffcd7d64106f1795e74b8946c7f7f6347993ed6740399a4badf0",
-  "data/annotated/joel.js":"7d9bfa6568e48d1bfc285003cfa1d2c58b722712caabd736c47bca0cd29dd1ae", "data/annotated/john.js":"4d23653fcc443a5cedf517fafa56f93933c97023353144bff17125fd5b71a3f3",
-  "data/annotated/jonah.js":"30c5c2d7c20ac75e2be78ef047bffdaf6251f3d76eefd8c28648fd9ea51adc2c", "data/annotated/joshua.js":"188f5217c226c7a699024b28e8a05a9bf673ddd1156b58d38762c80d1b7d4e8b",
-  "data/annotated/jude.js":"fa0f064c73fb92cf9428b491189f3d2f591db25b8c6e6e527c158d3087143b28", "data/annotated/judges.js":"4640bc726b43c3d173087728acdda1d7194ab521d36304c99f0ea993bf4b0488",
-  "data/annotated/lamentations.js":"fc766b721c5dc5ebd4d1fb8934ec1308daf019c62a18b8f940702244fa0d8c5d", "data/annotated/leviticus.js":"fab1e57f0401765d5786b5988e01fb191c57974ea4a126c3cf28b00031ba8168",
-  "data/annotated/luke.js":"a855461fbd917eb6561f12a465fd4f89a79b180dc4b1e57b158d2935522a342f", "data/annotated/malachi.js":"e180a7449d7ba05ed8021d2cf11a3ac856c98f80080b1d9107572cd12a32eb0e",
-  "data/annotated/mark.js":"249dc05735e52ff24e4a118211c3f49b301c7acf4d59a302feeb476a10d611bc", "data/annotated/matthew.js":"0c26bc68a070a3d8d69ea76fc8808a0a70b06cbe19aa99e8834e0acb13d9799c",
-  "data/annotated/micah.js":"2250e15a0e3f3e976c265aec5e5e6c7e5259e4949734f5e3f36d564d6da637e5", "data/annotated/nahum.js":"c1b64502806fc8d5fd565287ccf3d6814c4765c6947efff8d0c18a0171c7e05b",
-  "data/annotated/nehemiah.js":"14ecba2a25eda4aaaf4ec01510732f65e47dfede825000e3459e88f3b36a21dc", "data/annotated/numbers.js":"2c52fb52c24d6c99d25e5ee666cb4b688a203c85106bd91d9f6c52689b210e02",
-  "data/annotated/obadiah.js":"305f6758f1c01c148f444095089befb3e1ee4e17f7fbae9f015362c9da2852cf", "data/annotated/philemon.js":"b2326b08116d4304cb596ab9648f8ffec5a848630347cb3680fadbe97a891ac4",
-  "data/annotated/philippians.js":"eb9e1d23f980aec91ae68b1f38facfb6eaebdc4eaa69c9a0c730f1341a0cea75", "data/annotated/proverbs.js":"87854b6819b551632ea51a06b12a56cbefe0526ece9e344015a82eaa01240523",
-  "data/annotated/psalm.js":"181d02be0a5ab1e653f6d76c0c46b4b4f550668723bfd2b6646acbd572f2b987", "data/annotated/revelation.js":"9468d9ff987f291c976477757763e5bd233688cdc69a0b4a8019712f44b8226d",
-  "data/annotated/romans.js":"88d67a282ec3f3965e49c70033f59014317cd40629f6d3fe9784843661142c65", "data/annotated/ruth.js":"97b976e4d4f5deba99cd2ce3f981dba7fe8ed8f4465efd9bd077d0ca981f6621",
-  "data/annotated/song-of-solomon.js":"34c86af939c7cb5bd7302245b690928857c7ac09dcd125d8ddcf272662f60210", "data/annotated/titus.js":"a5765bbd832bd070625c06506c914cb2ef395b39cebbe55652029f9f08af274a",
-  "data/annotated/zechariah.js":"87ed340a22559b6bc2e7f79053a0ad7e18e14548214d311d222e1a46d449163c", "data/annotated/zephaniah.js":"7180111fdebebe5d13b996e97fade3e33f5e164629d3d719fb491194fcc69bf6",
-  "data/bookmeta.js":"d5b28a0695899eddcb061063e1c9e9fed4fa3dabd9fafe217b7df58174c85f13", "data/books/1-chronicles.js":"46b2276ffb343a48ecec933237e0477a3c9659c707b57ef58c742931c35e50c1",
-  "data/books/1-corinthians.js":"ab47de1baa2319602c3d00425c97fdea24c08a436ef59241c38f4c3e9bb8e79d", "data/books/1-john.js":"a915a26f9d8f1bac2850fecbd9f85ef9d72d15311afcd56574b2c34e880eb4a3",
-  "data/books/1-kings.js":"7015526eab63d68819734d909a3cf56095b040b2fb02897d805aa28ddfc2d679", "data/books/1-peter.js":"f74af6c5686c36cd7ac01b6dcca5af5fc733a9b840e679f36bfc375779c4ae32",
-  "data/books/1-samuel.js":"2fa07570f9c1f1d3c5002d71758644e2b5ec21d9780776dacdae8a9fdb450af6", "data/books/1-thessalonians.js":"d3ddd5eef3e83c038357c7b01ec4788d58cf5d9bfa24bde34faf96ea41fdbdd4",
-  "data/books/1-timothy.js":"8a0d9c1eae4782e8a379420991f8edb0da914fb793eb144b3273c740d954b438", "data/books/2-chronicles.js":"836fbb7dcf8c5c879b3f47eb4b1a95dc1225653ad8929e9e5f021a9e471cdb4c",
-  "data/books/2-corinthians.js":"bdd6140e46c799235b22bbf8cb2049186116b573c2067ba2baaf8e6cdaa07022", "data/books/2-john.js":"be975d4cd6a872c25805c1c9012d13a93ab4ec287e88cb7f10f71854e2f1f297",
-  "data/books/2-kings.js":"1d5faf07b306aed0ea9b0d0859d3951ccac5ae3d80ef5a886a642298b76cba13", "data/books/2-peter.js":"cd681f438f6b91103aeb2aa8af60b84076b60f4f3aa4e43667126376e4e4b7a3",
-  "data/books/2-samuel.js":"9dbcde0c0c7fc1e7f587e932ac3d5f00e3e2d511e999b8ac6eed9bf378719197", "data/books/2-thessalonians.js":"0b097017355aa42dfa779c29ff86910638d6e016530905730947794060b9f898",
-  "data/books/2-timothy.js":"729b8ce2ea1cb895451f3df5efab7e3db336a5fbce9b825db1b800e5824801dd", "data/books/3-john.js":"c11a046f3d3ac46bf68fb77a92dbfe7993d47505a3ab5f3987c8d58e2428fb74",
-  "data/books/acts.js":"88e46860cdf72b8de1c4004b4b881d0af483653e4bfbd5da96ab88b7f5ecf4c9", "data/books/amos.js":"80f63514acce17554bd9d066d2c6815fff0e270bda85ecd1d531df94bb96a93c",
-  "data/books/colossians.js":"63c0ac6a4b3612ff5c9a8253aaa4d63efecb141c7d6460ddcc5cfc2fdd70f574", "data/books/daniel.js":"f40ff60e55c3b9b9e4bb1deb7f3bf4d92abc29c4963310522fb4b343fe219318",
-  "data/books/deuteronomy.js":"7dc7ec6fc5f1171407a198948622bfb733be00ab06d21213177ae1e21e6569d4", "data/books/ecclesiastes.js":"b2b559dc82c1842d5ab9eccaa25307deb338fca064a6db468bd5f7ae18ea4eb0",
-  "data/books/ephesians.js":"707500d6c1c0ac127789ed885fac1ad7c1bfbddb22da9b6201be737526d81f83", "data/books/esther.js":"e08d5e389a34811dab98fe81c2ee5fa83f4634a146c146e13273a2e70246dea2",
-  "data/books/exodus.js":"4b83c516094eb8399ce4de2ca102703f2129a8a97614f94621583fadc94595ef", "data/books/ezekiel.js":"f9828141c22682a2c6b2a933bccd19768baeb47fc488e88072b68d75d0222ea1",
-  "data/books/ezra.js":"49c5c715c6ad7cfa7cde2a7de2b08f2ed7f3065d12d08697cb5584197e74336e", "data/books/galatians.js":"ad20cb358cbfb54090b75c6de8e0b0c5e80ff1d0aafc872ffbc350debcca08bc",
-  "data/books/genesis.js":"55682e94286dfd5b19a9f5f3c168fdfec2ae690fb01d6a1de9eceb667aa6e12b", "data/books/habakkuk.js":"d3d42556f62b33281b15389ed80a4e26f42ced345724c546583d177474835aed",
-  "data/books/haggai.js":"a27177124fc365a72772e5d022bac7c1236417fca8447aabb18be68ff6132a6f", "data/books/hebrews.js":"a42c082568b2b140404b775aacc2972b8aef35cc221834e0f4451c9ed4f12f4a",
-  "data/books/hosea.js":"e3725524360c8925d8cd9a4ac2db82ecbe8ded5c6ffc1154429c10d483303df2", "data/books/isaiah.js":"d06b5bd5573a471e9a808ad85c01c46e4dc277f62b3a41b1807f0136106f7a16",
-  "data/books/james.js":"84783523e6d3d7ccce8ca8fed0f5af6da1dc27a1ff0d57a7d4d2e2010864d337", "data/books/jeremiah.js":"6d157e0ccdc55022b93e67956d3d0e756c3e01c150e440616c303115ba2e567a",
-  "data/books/job.js":"8fd9e0e447e811d17d9680c20a7c35f0ca0634fa20bdbc8b7c849b90688701b1", "data/books/joel.js":"ab27b5025d516bfcc51dd194bce863ca020fc8e83ea4854df56663b3b892dbd2",
-  "data/books/john.js":"f9e1ab3ae52efc8ac90243af395bae9d49e294b9b886667b117dece447211609", "data/books/jonah.js":"4e4b7f9c986759c3d142cd76b8972cb3f53bb37ad4cb4da7df55823b3b22cc04",
-  "data/books/joshua.js":"c3ead05664066ebcd1e4325b6680118220da1ab8f82a8e888080c3af5993d6c2", "data/books/jude.js":"8ccdd8ca3be2cdf41c44585e8411a147bf2b4f36d35a73116a851810355e386a",
-  "data/books/judges.js":"0b439839634d808cc97e94507221f6e2a75b23956d48597280e2296efcfe1e7f", "data/books/lamentations.js":"bb8df1bdc1b7b0d2a5e85f1166fdf04efddadbda59fab644ba46c4df6076755a",
-  "data/books/leviticus.js":"cf4ac9267bee96036fbe2c907f1fa80924524b38b5136de2dc8afb5eb6f7d079", "data/books/luke.js":"66b29ba3291962979eb999f66d56eb66fa189b6eba93041fb9973238175ee686",
-  "data/books/malachi.js":"44791978b184771e8fa1dcf04888ebed0c124bf3dc17c87d3eefaca71f426b91", "data/books/mark.js":"88bf05fadab18b8bf35c20aae4c74ae7f1f15b92cc297414d7b2cc5a517e90be",
-  "data/books/matthew.js":"b0555078f83144f4eba13a90b5b1df251765a64467c55c0301e0702e339b642a", "data/books/micah.js":"96c73e97867702665f7e78a27ca7c004ee9839247972c02788489423eb111227",
-  "data/books/nahum.js":"deaf66c76cabc2f0eeb88f4514c8c7289f3e68ecf4f8ed5dc968b98ec1b02d99", "data/books/nehemiah.js":"2903dab569ad31c9bdff44378813003d6d06112c8aa0d21351270f11d4cd9ec1",
-  "data/books/numbers.js":"c2b10c78c477d14b4b36f50e22934f50e3f7176fd9be9a5ad1a7354107b888e1", "data/books/obadiah.js":"4be031fdccb06aa6d6e56b3b8ecb770b42ec4e2dabfba57657e7432e9289f8df",
-  "data/books/philemon.js":"8ee496d3f0549ce96702919e623d6e25431bfa805316c59f2486d5a1d2e75416", "data/books/philippians.js":"8a899b9251903c517291841d0e2637ee246ea54f3d23a3cebb185a09e91d77a3",
-  "data/books/proverbs.js":"3f4b77ac7f610836cb55a9850f516e6198aa4a97caed58fafb767b421d7f900b", "data/books/psalm.js":"a5afc49fff9e4c84f71f57978212a6358e0c16320ecd370d1b14894d55a4b908",
-  "data/books/revelation.js":"d9e4e65840a1f5064d29cc3d535cc03c057e0bec255f7676880b43ce8e935612", "data/books/romans.js":"6080377ca1b45860676d993880e6718f8975aa8f5164513ede9dc9cf4d090aea",
-  "data/books/ruth.js":"11402a4fa60e4a5032935b9cbab53917aa16988968de0a07cf6994713b9ed613", "data/books/song-of-solomon.js":"fb0772d603090c6a939da0aff940abcac42cef6266a32863bb257ab46ae35f44",
-  "data/books/titus.js":"0b8288549b88b328733eec9710df23b438a8d5ad304c8dd8e0bb90eaa86d561c", "data/books/zechariah.js":"efdb1741b357600fbbf1863c6fe87d34cd58894ae599a1640da5cbbafbae5f64",
-  "data/books/zephaniah.js":"091cec177bc97d96ef99e5cc9532d0106bd649cd7c2a21a95f36a3d9e8ad96fc", "data/contexts.js":"044c75924bd52f40df598603900e2474b4ce2b66d83c2266e3efad92946da4dd",
-  "data/doctrine.js":"3299131d2d47a7a0c190961be7b53f1f7bb5e1718d53dcb446f6686bdda48dce", "data/easton-ad.js":"663dcd50e7279d2c702e0685bca8885989514c520289aa230c041592f7799c95",
-  "data/easton-ek.js":"0dfc099baf07f086c06c69385a0395f19c199c7ce9eba0a33010ed0c1c2f88bb", "data/easton-lr.js":"0aeffe96a56329ebb0594b6c5d2d34abaddd0ef8f4498af39e71ccbdb9927c03",
-  "data/easton-sz.js":"88dc4db2d3a2bf454341d3c115215be52c20fb4d997a8ddf86b4d5ec87cc949e", "data/ebook-pilgrim.js":"df41d7beec9f4f329a457fe065275d70f9a1aaeee1e83377db37d258fa46dc30", "data/ebook-grace.js":"9b1ead8f10d09a364143e6c6b90517a693b0ec506d2808f734835fd5c171a4db",
-  "data/foundations.js":"5fe1871c70a4c85008754a5f19aa4b289ab21b8a615d9dcec34e3f34128ab238", "data/fuerst-h.js":"7e9eda485e8d671624007dcb62f54dc839222653a0593b278708562c249277af",
-  "data/gesenius-h1.js":"2db94257655b445b8f633b7e85a69c5fabad220d3cf60ab6d3ebdf43ef7a6677", "data/gesenius-h2.js":"998f8f713c6aba37cb49ec312f6d6cdb53219cf7012fc443e04953e6b9e3630b",
-  "data/gesenius-h3.js":"5d6f500f26357edcbcfc7cf5220a4167fb4c896f9ef0b216fe56f1e96e8cc750", "data/heavy-context.js":"ded1d49fb3fd47563c51b1d5debcea6a00d27b5f537fa8fe1d03299cf576bc37",
-  "data/henry-1.js":"40c04fa6b1a4727d415238b848a5ab187c00da2299335505c1b3fdc027e34a84", "data/henry-10.js":"8526bc2065d7dca5d3de1553b3631538bcd6f0fbf96546e0b8707af3f35bda63",
-  "data/henry-11.js":"bac3efb17609b9e9e0d2878de9122541238a9ce37eade1c550e4d0eb59b12fbb", "data/henry-12.js":"48cf8064bca4f6a77a9fa6edfd10bcc10f33ea91bf280697a2b01973b5180a00",
-  "data/henry-13.js":"878692212b5aa8e3f9f286a11c85714439ecf7b2f929bf6622d17b7390dc3a3f", "data/henry-14.js":"defe6a5b363d9e1482e3a7c21b70a78307897343da6e6ca31949456a5a186138",
-  "data/henry-15.js":"3ea67742a90bc0867442d200a9fc8ae6cba83c22b05facc514f6625785b72435", "data/henry-16.js":"915c06969ad4b693f5d1b2008dec48411512fd3a90ce6d0fd882263615fda211",
-  "data/henry-17.js":"619366de25a6fea4d8164eddb2da41c05f1e62249f0c0d8e5d88de3dbdf0029f", "data/henry-18.js":"c5ca7e31dd6731d67a58c977b3cbd9e573700b3e01e5949ba891911cfc7cbee7",
-  "data/henry-19.js":"b8d8fd5b7553c9612aec6d46cf4f540d2b0d75ecfafbe54f3b16de474da4a5d0", "data/henry-2.js":"13f1ac4654b505b573d681beb7f1a63a7fc307cfd0262964014456eab5e2d3dc",
-  "data/henry-3.js":"cb498e1abe3e9a96d973cf2141135c11b6b375814328843b94453f24d68d5dda", "data/henry-4.js":"8769ce4cc5be3a649a803e338f06c0d6a4cc35cd3990060215b2f55c96a78a38",
-  "data/henry-5.js":"1cebc2db1fa1a5f43629dd69faa80066e8b9ae58caed84db4fb5278d6b02e437", "data/henry-6.js":"43c2cdf93cd9a590c41b53ffe4be59033f7476ad750135dd03dc53dad84c36fe",
-  "data/henry-7.js":"20c73194953ceb421289e316b6a53a1419c2ba9501b0dbe464ffb8b3d1af4ade", "data/henry-8.js":"af44a688019cbb41a453d2ad6aac3d242f2598554ffdb836c0254bbe7a11dda9",
-  "data/henry-9.js":"5630030ead33bb87256933c575684c245c91fdd53a4f6cb03075d8583cb6f7d7", "data/isbe.js":"36da99b81e684019c6757195d69791f4e08d709134bb1f78c7e9090bfb25ddfd",
-  "data/jfb-1.js":"8ac7ebde9f59358bda77d260f98856cab0983416fb86b9967e8cb8352dc0ddf8", "data/jfb-2.js":"e998d1d8d9e6d027bcd19382ae1c94bd367439103b0d046595d825c61641173d",
-  "data/jfb-3.js":"e61a5e1f9bc363d5e30a1572a35a270af7cd7219a46e3f6eb10da9a7d419dd0f", "data/jfb-4.js":"0241ccad35a4a67d393103519b5a564c8a5fc9759cc10e3a6391ce895f7146b2",
-  "data/jfb-5.js":"bc0b90fd0047400774205dbf44456e951a9d7d29f50a83f12ca84354a5e8bc6b", "data/jfb-6.js":"1b5e828a5e6897e64a6389f964fa5083aa07861f3724bcac9192ebe0b1edc0c2",
-  "data/jfb-7.js":"218a774f3acc16730a19abad14bb1cd6a1a688762df12f4172f783a6dab3439d", "data/jfb-8.js":"cc6abff36803b0df550c21d3cf44f3b58ac3cf2c8ff60f888e639af7f43fbdae",
-  "data/kid-stories.js":"12cc7622674e0d4699eb9fefef253a30f41cf95d24be6218b6cbf8c8110caf9c", "data/lemma-nt-1.js":"d37572d377c5f30d9209a87c95b197e0fbdfafe9953e8b1d8d9bf96a3b3acf51",
-  "data/lemma-nt-2.js":"14aeefc5b55987c695a2dc1ba25efa51c0278bb2b8e730f093922ba9d64f1087", "data/lemma-ot-1.js":"69994d63ad4b255cf8bef4e1cfd1dbf69c569e95e1aa50d37cc639bf9c23c870",
-  "data/lemma-ot-2.js":"952d9c094f90f04a46eeb5abb34e8af2248d3199b9d75a83a829103feba7fa9e", "data/lemma-ot-3.js":"bb4f8220841ba824403229941701f48e4c013113e38481df94f90e75e6290311",
-  "data/lexicon-nt.js":"149f789fd4164b38d36a5b287b80c7c99db6799160777c29508cb10c2ebcad20", "data/lexicon-ot.js":"fba727a616802f6934e9031dc2dce56811016bc79e5cf8cd71a9742b940498f6",
-  "data/lexicon.js":"ef875f41bc640a47e1acfebfb5ca41b5c04a9dfd1c897fbe689fa81ee51d6d8d", "data/literal/1-chronicles.js":"9aeada623935218721ad0dea898ea6c090869b7205de36096bfd5e64de22e916",
-  "data/literal/1-corinthians.js":"ce9b396f8ebeaee8a19fdb93768f458ec84820f241a7345bedfe001b8f2ab97f", "data/literal/1-john.js":"d156d1cb66a6978a46874d0d52f049e41233ef324d23ced4b5a537f35ff785c6",
-  "data/literal/1-kings.js":"317f5cc327a66c894ff90f81f5ba9b7962aa569f1b28974d3bca80bfccdd1451", "data/literal/1-peter.js":"88789a0b7a8762a23f7d2f5c2ad69f089022260c208ae53e8a68172c2f3aa349",
-  "data/literal/1-samuel.js":"651589a5dca51efa2e7b314cdba8d6ae3a6a9bce48039f3daac5e40f021deece", "data/literal/1-thessalonians.js":"b27673e162c657fa263585a52ac13c8c09726d4efa5f15e2601c7d1b5f659f4f",
-  "data/literal/1-timothy.js":"bdbf4c4f3761020cd8c1655130d488127dafb9d58f21c5641da4a9e0ea7653ee", "data/literal/2-chronicles.js":"6af5f10b604a5a006603b78a99c846d22f4d3aff89004c0c99e14944bdd71f86",
-  "data/literal/2-corinthians.js":"8bcc1831dc74ef543c69e7d5701f1aba5178003a6c23d34656bfb64a79852808", "data/literal/2-john.js":"53afc51e9beddd4d471ed4fb163f367c1de74e780c7d5b9571fc3bc96f919be1",
-  "data/literal/2-kings.js":"4c1e20f264a300055e1948636ab2c0bbc7951c3b6a5c322efa64ea06f3defbe1", "data/literal/2-peter.js":"b703ef7cd28cc1d686eb9326e324dd59f0a017f31d91d12079b64922a80b02a3",
-  "data/literal/2-samuel.js":"f541046a0156aec01dc899c40ffd3ec7d962514184464e3aef0da5e8b6d775e4", "data/literal/2-thessalonians.js":"30db93bf958de9bd71cfc75fdd116524978be5dc99a91b9560d9fc8d81c61976",
-  "data/literal/2-timothy.js":"b8a547394525ffd75ad8c0bd92cab85bad8dcea9a6b49a4b880f596f58def77c", "data/literal/3-john.js":"c10e15efcd7706a439767463990e684882746f12630a74cad3b35b19d6ef8d93",
-  "data/literal/acts.js":"c6ab6aa7f29d9aff170716b4d2c07293d404e3de653c779339ca1dae5207c070", "data/literal/amos.js":"3edb8715320b65c2f9e478a7bdef9e040ae047a66818932c1836a9c3f7511eae",
-  "data/literal/colossians.js":"561f09298f2f0ec4176f861e59a049144de92c05d579ba21025314eac7c8d5bf", "data/literal/daniel.js":"ab0ceb7a48541771f1517ec4eabab434b512e1008476622a2ed80c8346553cb8",
-  "data/literal/deuteronomy.js":"6c31f163776cbd3a56d832f73d48a20bae8f857d0f1047c876553ee88f718a4a", "data/literal/ecclesiastes.js":"43c369efd4609e0eb389f2d4890474bf4aa69cf3332b5753ae284ce3e22c961b",
-  "data/literal/ephesians.js":"cfe692d23d227b657c60566046ee9595bac3d9d1f0788c01868581542aa9da15", "data/literal/esther.js":"b904338745ece580923dc62d7cd84ea99717caad24c52097eeacba3bbe3082cc",
-  "data/literal/exodus.js":"a2a18e8c3d835b669ba3595ee8a6782127d715ba903fcbd3a6777e1909ed6785", "data/literal/ezekiel.js":"e1f9f4567623173277b6eaf31c9637e0e6f9ba421d60e8accaaadadb83b8050f",
-  "data/literal/ezra.js":"ecece4d3e748b783c0f1335f676df63c30610de43089229283eafeb1ae0d54dd", "data/literal/galatians.js":"4c5857d2d44c19ea9e4697b257e074db79c7878a980738bab57239a708f7d521",
-  "data/literal/genesis.js":"bb13c3eda3f1b9751829a81e12418cffbc1962dc5d81376058b27de7a47d9360", "data/literal/habakkuk.js":"1c4daa0f44ec9fb504c1ce0cf606e45d62fa33aed5f1a1e05dc8082c3d0b026d",
-  "data/literal/haggai.js":"9cd57ed975d52dd9a7e6ab1eb61a15a21945e4ae6bec2231faff05c2252a42f8", "data/literal/hebrews.js":"4336c84f2f5911db9cadcdb143d36473be696cf3b4582e1c29e69b0e74b91908",
-  "data/literal/hosea.js":"1589ac32ef9a6bfad5c225a4f27a8fa0f905910e046cf6829f2256d48a992db8", "data/literal/isaiah.js":"2bc4f3ae76aa6c087a972d77b321ee94fcb991f51e786f13bf966f2ebd223026",
-  "data/literal/james.js":"50636ddf1b2f44694ea9d31b302f5ddc52cf93803b51fa54b8a7bf840d0cd364", "data/literal/jeremiah.js":"075f0762bb616db7276c21bee701fcc44499f2a5778bd29fe65b61e6974aeba8",
-  "data/literal/job.js":"7606ea3a874f2cbd72d58cedbd2e0a56154ba4cb9ab497ac14091f0da860e963", "data/literal/joel.js":"eacdba0850a9ff1935c9b358433c23293c8fe7f069a702026e2f34c62c3e3eba",
-  "data/literal/john.js":"0de1333373f12c9c62e91b55ef3bb149be57471169922e96bfac6b4d9bb54501", "data/literal/jonah.js":"7a9e48e4e239022941a95570d07cb9603d652d9db812fb819270755975c1d393",
-  "data/literal/joshua.js":"9eca065c36fa78ec3d401990cd26f5c3f490d9f1f08506497ae6a6d468aa113a", "data/literal/jude.js":"02a0fd7b37629706a9371e532cb7ea48ccbd7580023cb19e51d7682a746032b9",
-  "data/literal/judges.js":"112596ccc30197babe1b2d80013d3c7f1bbf2af1c38438d6ffa1829f5bf60e24", "data/literal/lamentations.js":"c454f0c6f61ca4bdd7ae19105f71c1fe39f989ad62d7df0c81756ff7c8e1c78a",
-  "data/literal/leviticus.js":"e5351a06b8a7bd70e36fc51fb8ff35065f31da595549293647da9eba382d0862", "data/literal/luke.js":"80fa38c1c9fe18a3c1acb69ce703201bef2db0db584703c082799c4cbd4472ab",
-  "data/literal/malachi.js":"211d96f87a658b9cba9686cb191b66837e3ac3dfbc2f1750bae169f1f272ee05", "data/literal/mark.js":"b2a7708e9f68b24e04d2139c0a61067359978276d8b41095639302ccf9846d45",
-  "data/literal/matthew.js":"14decd24da46294586006343f4cdb53962309aa906060eea3286364e27b56cdb", "data/literal/micah.js":"33d807a3f2b2ed9092e0496e605390b748d0ca6e098a22207741c08f2694dd74",
-  "data/literal/nahum.js":"79154743331613c02b77e5d5389d572c1d340c2238cbc4df49e50b39f0d66a07", "data/literal/nehemiah.js":"51f32ca7498826e388ba7db6ad9a634be2e9984dcf62b2c4c8df1d60f00fc68e",
-  "data/literal/numbers.js":"3b3945e62deefc859d4b75d9695ae89a795653b7abb7023440c415d0e354bd9a", "data/literal/obadiah.js":"cdf707b102765c05a6ceba81023403e63981d04ddc6d70a26b405da2a31684b7",
-  "data/literal/philemon.js":"aa2fa5f713b8689dd24e46a2d46b188ef132657ce55afe6eb32cd912475394b3", "data/literal/philippians.js":"a05377d345644b1601fe548bc144221ec8c9bbf3b265ef9ba44bd05d35def559",
-  "data/literal/proverbs.js":"b3897db4165de7512c126653c765afa2843b3889c93536b368b15e0c2274a3c2", "data/literal/psalm.js":"9b3acdf1be98ef11ff1e349653095c6d01a7293b3cb2c9be685ec1657b538015",
-  "data/literal/revelation.js":"1b4aa5994131d327341c8d88e5073a9ce6ca400aebe3808ad2e1e7f6037e4f14", "data/literal/romans.js":"2fab9676a2b6f9580f26bc8cad69a0c68c65b214aca612bd7e398d4f8eb862d5",
-  "data/literal/ruth.js":"f7e9cb5fecc02836dbc88a0d1dfc98bc82a0f97f6f02d708ea6fe67001fb151b", "data/literal/song-of-solomon.js":"c0cd1ba322e371bddf3797184286b242ab0fdf3e3da897370c5d784d514b8416",
-  "data/literal/titus.js":"09d64492c29cde8c70af44126ec63e83ae20b8b6c726ec4f9c8bf735bc243117", "data/literal/zechariah.js":"0f65dfdc2b2a4fc5188f39a542113dee16037cc2900a3283886b06fc1fed5fe2",
-  "data/literal/zephaniah.js":"49125b9780d29c0103dea2886455b8f29048ea90b0a3c8a008f9643467e3c976", "data/majority/1-chronicles.js":"317de04c7b62e82afb2b7bf7ab5e542a11ebebff45dbf72eeabf679d52992e5f",
-  "data/majority/1-corinthians.js":"6cad7458c145cea50491b5197049dffe305194ef46b8220eed33270a5cb567fd", "data/majority/1-john.js":"6ddc46527dd5ebe42b5a70b9c23062f6b11003f04d15c0263b382633d7cfc659",
-  "data/majority/1-kings.js":"1e6ee1a3386ea799ab550ca9abf349cd61fa8d88ee4f816d6069767d031d312b", "data/majority/1-peter.js":"fc42453cc22c20588fa66edbf3181a3e1e94d97c5c5d8556cd1c62b4c206a9a9",
-  "data/majority/1-samuel.js":"f79e87872fb0674c20f3b334452084997d3e545d285bd761a3e1bf203dbb4de3", "data/majority/1-thessalonians.js":"9c4c296c53387b57b865ed387f14a70b1bee5bbc39a822221a34ce9930b69fbd",
-  "data/majority/1-timothy.js":"e827c0a5c0178ab24545485b50387c2915c30222626964e5dbf68cc5bb0751f3", "data/majority/2-chronicles.js":"95acd3eef98278c469b29f302e982b66017dad93d23851d5cebcc411a06697fa",
-  "data/majority/2-corinthians.js":"48befb9c815d97d38e4000f1da67254ca5ad6124c48e4c614bc4b7d4e4d3946b", "data/majority/2-john.js":"066b0891c74f4c15d9bc51d511dc47a1fe90dd9ca872a9c36fec991a8f4098ec",
-  "data/majority/2-kings.js":"7d7f0b4690e438dce01d00a98a28684acb3fd509f1c183e0fa74d6b7655a01e5", "data/majority/2-peter.js":"222629f36c52ab3caee672450821abd3f8dceb60f41ff3e276f15a215e0a2c69",
-  "data/majority/2-samuel.js":"2ae721d7d0ead3f4242e3c2f7ff4fea93ae14019d5b1bec242ea3bebeda27ac7", "data/majority/2-thessalonians.js":"4b0caf92760db2fc45a9d6fffd1150aebc99af17a9c77175e346426e7b2aba64",
-  "data/majority/2-timothy.js":"cc14159ea46f137b480ee1e7bef1a04b419466318bc229ded2ce6ab8af823939", "data/majority/3-john.js":"9a37e64dc92c41c004b826e267c33f2083d34b6447081a134036be79e574b687",
-  "data/majority/acts.js":"39c363ca79a1f9c7c3fb60b9598e16da64a87ee4563b82f5d5ff9ea3939cc677", "data/majority/amos.js":"02665216e184be1ac548d7073b25371f803d3bf094ee70705141db8807cb392a",
-  "data/majority/colossians.js":"e2df6913ca0547c236a1caf382240c5d8c018142427505c4e2f5da29f40ae9cf", "data/majority/daniel.js":"2309bdf4b6bd8d68cd64db3dc24775f53a6f1a0f0e36328969ea32aecf1d5f70",
-  "data/majority/deuteronomy.js":"323eeb7743add9f643d9271df70a0e81250e75bc4d3e85ff66ade58dc5813e2a", "data/majority/ecclesiastes.js":"cda92c4308452177469bb9d2243e2e4b596420a625a36ffb117e90017ae19cdc",
-  "data/majority/ephesians.js":"7d877c06c4f0afa9f9d987a9a3952e8001cf85c5908c09392576c628a30ab80e", "data/majority/esther.js":"03fad38580adb266808caee8c9a13d0cd875694792965685b95bbe288869e7e9",
-  "data/majority/exodus.js":"61a44965583415a8f7db7d6e3cd79c88262d92c43d5575bff4b3e9d4cf42c426", "data/majority/ezekiel.js":"2d2dbb38958fe3745c05aaff4bc7229b5a96683578d593d3b4eded88e57e70bd",
-  "data/majority/ezra.js":"6bd9babdf23516d9d8fc0c95823030fcbabd1e13cfc916dc2dcf35669527959b", "data/majority/galatians.js":"5bbcf47ed6c4fd41d0b90e469c692322f0bb32639332957ef8c832b646114f5c",
-  "data/majority/genesis.js":"c5b6ffc95b7e9c3c30dbc1d287aabda020b7a9eef78188c6fc8a2feff06175ac", "data/majority/habakkuk.js":"97328f45a115ac98bffca78f674737581ce4ff2839424a74899027693669375d",
-  "data/majority/haggai.js":"9a1fbe03a915eb2556d3dfd52625c5d6f16d9272e4872c9dc73623716dc385f2", "data/majority/hebrews.js":"1591fabecaa8c9aa22b6bc41f9bed7aea681b4d77c644e8d3d54dfb97ac93897",
-  "data/majority/hosea.js":"657f9995e365b1cead4b3bceccd227b1de933a813e439a09c2a9648492fe1c59", "data/majority/isaiah.js":"118b18e4e281250e1964c2436789c2a4c0660da1912bf2fc8f237ffa9b81bd49",
-  "data/majority/james.js":"d28a749b7c13e1fbb8a2be9a081a9f8e9d95f882594f1b047532addb0bb28b5f", "data/majority/jeremiah.js":"ca4fcf5e843ab9a570c99df08596df9caeeda6f7aa8784ed691fc90dca404463",
-  "data/majority/job.js":"f47a63e2c3bcc73ecc30f2224e8d26c494279fafb6d1227cb3c78d3d419eec9a", "data/majority/joel.js":"8e7e407f5938c507c1c21d05e5d1eee84278340c6578c1110d454468e890e224",
-  "data/majority/john.js":"bf1a15ad2c31dd58a10b0fc6caf82123d445be0a4066c3399ea424f2421014bf", "data/majority/jonah.js":"dbbdc4b3cb878eedf185f83a88a86ceb8607b2047c4d5f947bf41a676d2f7039",
-  "data/majority/joshua.js":"ec3e55bc8665becaced9829abbe48552574a414cbdb31a9e86722bed554de845", "data/majority/jude.js":"0778720c57f6ea5bd52e77b6e557053f71412b036709afa33a82f6535985994c",
-  "data/majority/judges.js":"0e369bc72601e8d448ef66a1c5a0150a640a436fe7beae9fcc2b8a13b576c97d", "data/majority/lamentations.js":"2bbb9b03026d524a8553359420eb60baeb9f700dbeb745ce87978f7925368014",
-  "data/majority/leviticus.js":"190a6c47bbebe4a8af631a17c4a2e34a35793339b5f2d36b222f3c35911089ea", "data/majority/luke.js":"234b14cef5ed5a5eb5f40faafa393854df632b24e7413218d26e548bd8e34ed1",
-  "data/majority/malachi.js":"9042213798edc8fe1d05ab2808d5479ccbdf12fe3157aa319a28fea99995ebb9", "data/majority/mark.js":"8c62de6ac384458719a013d175af1bc20514e7f97fe5281572db63969dd981b6",
-  "data/majority/matthew.js":"abb7bd0e8d7476158f6272bfafadfda210cf5e17ebf37a67dba5242af0655742", "data/majority/micah.js":"5879bab32ceae5e41ea42556e1f2eb5385798bfc45eb7aed8dd3a72c6a925d5f",
-  "data/majority/nahum.js":"e994e3256e932228bd21790f64bce1f5f50f0f5af7ae909f59f4164ac1c2b329", "data/majority/nehemiah.js":"83356d4d556b3d31af0ee9da519dc091f03a1dd78be529160a86d98b7702df61",
-  "data/majority/numbers.js":"d8c6ecd0d888dd9e8912a217b6e4ae3efb8e195e4dbdfcce5d1f710a683f3546", "data/majority/obadiah.js":"1e0e06dae4a3d0dde3ab20dbd8255edf5cf4f4e69422eb0c065f13ddcf07a039",
-  "data/majority/philemon.js":"0dcf3888124dc58ce862f7bb39a09bce2b8281256e28c4e681b0ca0a133d2235", "data/majority/philippians.js":"507fec0f3dda219ae14630a962336763fb7eb44edadbdea1acf1038f68619c46",
-  "data/majority/proverbs.js":"7495e228394a9e578fd3a4fc91414c06d26612a78c6e9a266d7a613c01c20d85", "data/majority/psalm.js":"aa391471989185fd5726344d49f1c3498e0badd5e702875fcfa268e08766ea92",
-  "data/majority/revelation.js":"a5be49605bb4c9d4c191d964f01e82c8e20005ce346d58c8cf76115fde96e7d5", "data/majority/romans.js":"8f1501701a3dff938953d5761f8563d5bc6b0e29b958dd1b08085cc047486d1d",
-  "data/majority/ruth.js":"e271b478d1860e03d163d2f0f43f7921fe9daf44daa6c6d488f598f7b73171e0", "data/majority/song-of-solomon.js":"b3b3015f1403941c0826b0da95d1d44f8db2185c2d0521d9bfd09d92e8a43bcd",
-  "data/majority/titus.js":"355fbba22b98358d865fac21ee6569f79fde952c654d794fe59d9b1f9feaf69b", "data/majority/zechariah.js":"d63bebab4f2788fd04521554eba9e9c8d80f11c04236c92c24f59f97383c2d5c",
-  "data/majority/zephaniah.js":"20cfc896bdf1ee893d787d9f89175de32b62dc4fa3e2b291153752136075dc40", "data/morph/1-chronicles.js":"79b8a0a5f378b6979cd539d64f7cc5dd26efb945de6cb1a761b604043641793f",
-  "data/morph/1-corinthians.js":"a63ba1312bb90ad935033f4d214f64954101a5272baf50c2f81d5b7eae0c247a", "data/morph/1-john.js":"3967e51df9b2599f201f0547626d658ac78a6c3f4be85d50de8fd6abdac2fdfa",
-  "data/morph/1-kings.js":"53f0a40106bd0ff32b3e1f4acffed941b3aa39691cac32c92f8ef5ca9f4ee379", "data/morph/1-peter.js":"8cffe52e18206fcc6aa1b9bf5118eb963e4c8e4ac2e0558e3f693530bb762265",
-  "data/morph/1-samuel.js":"c0958e9883c3949c416beed541373d8f22dfd9805c341773f171cc6aac858d6b", "data/morph/1-thessalonians.js":"c7babc7cd9f3ecb93dbcd90b17a5c7e133e5bcaafc2f19741dbb2995d986e248",
-  "data/morph/1-timothy.js":"69839899aac38dfa88ffc54b0e19104b2c39a7665178ca57273d7b103796bf92", "data/morph/2-chronicles.js":"87f6909711a23e86302e1dae19dee0637d8ac2e344faf8ee025485c5f8e263ce",
-  "data/morph/2-corinthians.js":"c61554cb3750c38e8421bac5a8cc603d4f46a1389295ee395c8840a790317797", "data/morph/2-john.js":"4a873437b84053b1c1e2e161e52c3d9b5baa9f7a4e541ab6b79eb94f226c2910",
-  "data/morph/2-kings.js":"b9f8909b78766176aa6f0ce8b3aeacf381df1dd2fc7f6743663f2f4f6524ce6c", "data/morph/2-peter.js":"1913dd32bea7bb5e47aa43a2181ea502ab9a5904c8d45e3a1de525b9593c6a62",
-  "data/morph/2-samuel.js":"0ebfa81f14237ba41712732e0b56a3d007de2ac7c8f29a846837b23fc5bef909", "data/morph/2-thessalonians.js":"7312cefa28fccc98693b9438fd2843f16a052a895a57cd06b552f2799ac0d104",
-  "data/morph/2-timothy.js":"8d65cae75a8111304c542804b1fd69b9971aaea818f2d98058911ca914a4d70f", "data/morph/3-john.js":"2b3784dc172749d86886df3ff095730f65b2ace24e483d152ff404f95f9543dd",
-  "data/morph/acts.js":"a5f33041356f6ff6c8bf7f14c904203326328dea00efd579097d2a14ed8985c9", "data/morph/amos.js":"0e94bf79c51de6624412e88e6aa2c944f5270ee5828bc85623724de16e32c3dc",
-  "data/morph/colossians.js":"bf8e5b2a481e1ee0de0b175d2ca8d5918f738ee03e024780138218f2a54eb31d", "data/morph/daniel.js":"7bb2f9e4d46d918d851dbc6db72360c0638399fe088e95e09b0bbeaaec3a076e",
-  "data/morph/deuteronomy.js":"d4884e710013b696bed6088c61a2ccd8754041fb996aafae71589d2424b2d454", "data/morph/ecclesiastes.js":"d19c081a15a0934b20ed2655314afd045d3405e0f06271011309cfaa6ce71ae7",
-  "data/morph/ephesians.js":"e291907f15e749e0baede26f6d402ab9187e1054757e498b2fed980cd943fbc8", "data/morph/esther.js":"86d6e4a450b2c8bdddae418c33a07a7b363f02481a72d0b2772cf1bb6316c4c7",
-  "data/morph/exodus.js":"3a5138d77e58d3c66b5e73996b4157a4ee09eb38c228c6d62cd42e82c18eaf7d", "data/morph/ezekiel.js":"a1bb6631b209b55cb016f23ab7ba2c44328fa8a03ed19f26fa9a73bf74686ed8",
-  "data/morph/ezra.js":"4c5eb54da2493aaaf657733450a98723857904c3a953103da06c3e015ba69f11", "data/morph/galatians.js":"3a23ee1a614993824bee3237438bce431fea6a2411d77dbf4aee5d84ecc29a2f",
-  "data/morph/genesis.js":"219da108bb24a536d14ae00328e6e8444258bb9b37c96852de6890df928533ea", "data/morph/habakkuk.js":"b6c4180b8614b1a7a0699025ba9d2415871d0400080f447df9adec4621647d10",
-  "data/morph/haggai.js":"7a65351326971b1e0c2290761f2561bff37dbd270a75b41eaccfebf884f2c9bf", "data/morph/hebrews.js":"5e4a92b648265b2c88f4e8ec781e5a0d9dc605be7a625ec4efbaddf5bf80177c",
-  "data/morph/hosea.js":"2a9d6f6adcf13e9a999d50837919b70b1c09be344fd26e54d65d497cb754efb3", "data/morph/isaiah.js":"2b306144a75145c791359959aa875615666e5d5961b8e6db5c7c39fbcfa8385f",
-  "data/morph/james.js":"bd300203ca29bec8bb33e566c8fd58cd8bbbacd92c004bb3337b94e5f41cce52", "data/morph/jeremiah.js":"e30d4aa0adfee5aa9a425f62472b37fc2de41cc31ee202e3d0469461e694fed5",
-  "data/morph/job.js":"d48fb45af011e30ad8fbe429571cc3c4f72b4525e4e2f6207cba46eb42ae04c1", "data/morph/joel.js":"82c3f7b28b97c279d43e3d9d22c7f74f2e028b8d740b601c3151d7832e98f5ed",
-  "data/morph/john.js":"0f3c7580493abef9eec184e8f0731e4f1a1971518c866cc12b742746a28008b2", "data/morph/jonah.js":"03f30ebb958a2304f3083db1767a1c4bc015a75f727f9d6aed5ed8719784d34d",
-  "data/morph/joshua.js":"93a4546f37a9e7cce49835a6e653ccbb73d12a3301e50576f20f2f19119dba89", "data/morph/jude.js":"134c134233f6d3b42cdd10cef98a27002a033ac0820a10c0f4a8286eae1fdec7",
-  "data/morph/judges.js":"d655440d15af904e9130be7128bf24c6bb7b89a8be9a8bcec1bc129045eb6499", "data/morph/lamentations.js":"44a14167450e6b0b55fe8859779fc13da6e6c4dc9da8e28bd5c6dd6eddb62733",
-  "data/morph/leviticus.js":"a00edc1df721046f1bab30584ec91f921975b496d491f12ae957cee04f7b9244", "data/morph/luke.js":"932e90a7a2d51415ac7ab89cc23583bd0372d270219bb5c0fb0a4613f6b6fa67",
-  "data/morph/malachi.js":"615bff9ecbb10225c511cfe485aa7d70bb0c3c5c02cb7688bbdcd0722110efd1", "data/morph/mark.js":"6be65bf2084f5798c4c75314644582ecf1c9fac1a095993e35e4c1d91aac601e",
-  "data/morph/matthew.js":"f3051a3a5126ec23a988b2213d1ba8460f69e5a98e17d5cc44de0c2d50f72641", "data/morph/micah.js":"f473f06a1c3a6982710d8f8a743b4421d46b7ddd6f978c8a4d0db73f7bbc40fe",
-  "data/morph/nahum.js":"bc77f9be67780a3c99e8a8d6286bf9237df959bb33b1f47ec8e37316493dd478", "data/morph/nehemiah.js":"c513e65789d4dcaaa7464d3f94370ac88b6341fb14e9dba59bfecbd1379bb64c",
-  "data/morph/numbers.js":"e6ca5e0d2c3a8a45fd48234efd6616fe2333ce08a00b5f3c1a36ec602c2a3ada", "data/morph/obadiah.js":"2ecf9af0219e698d464c5a0b09f82b6c7be900ddc1953816a5d13a9f77e296dd",
-  "data/morph/philemon.js":"cd3217cc80dea415c4844f824f9d1ec6a43de62c158078e465c215ccf23cb4fb", "data/morph/philippians.js":"d5c7f6365fbdbb94e50e5234a361bbf79dc3a36f5a57d21425dfd15e0155b3bc",
-  "data/morph/proverbs.js":"6fff879f7fc54e7ca8169d755b4bc5a21183ddbc17b9ee243907120f347a5821", "data/morph/psalm.js":"0c403365f375f51c528a51081a3c45b4b65abe4e7c2e5b5e09737c8e3aaf51a0",
-  "data/morph/revelation.js":"842d341dfecc34737b7bd8dd0c8c5e266b88765598bd680537e16c7cb52396e4", "data/morph/romans.js":"cd062cdfd353335955da47370ce8ffafa6ddf2a9b7b0d0b545fc445e6649475c",
-  "data/morph/ruth.js":"cf85eab1e7a839b82df8155a9fc28f8cb2eb6bb7426b2444fe21b6a6d6497df3", "data/morph/song-of-solomon.js":"e2125f4769debf99b9d2de2dca6587dfddcaa69330ac10167cc880d5c0454e76",
-  "data/morph/titus.js":"add43c8d18a556d6ee66e0b83c49fde50097d50c62056e4dc1ccf2861f490bcb", "data/morph/zechariah.js":"3761453ab119c1911b662e4f353638ff6996720f464054e260f066f02925a5b9",
-  "data/morph/zephaniah.js":"68ce41b69055c89f1d2d7d32b7384ca2c72c1e0bd4ab11e62255439dec2abdd3", "data/senses-nt-1.js":"ed1f5b12be83bcb1272461eeb6276df899bab963eb7290bc0f1a47aa3a3942ff",
-  "data/senses-nt-2.js":"2c364a7a0c8359f73528a3ca120ebbfaa008369c8946223b7835fc935cce1913", "data/senses-ot-1.js":"f29b06dde69168169a686a7dbdd94b854a8a226b081232f76a8a86248e80b572",
-  "data/senses-ot-2.js":"8bcc81535ee7241856cf9acde8add68e27bb28c297607b2ca41a515e9a9968c5", "data/senses-ot-3.js":"a2a7478dcfbdc3846493293ebb2ad9c301d09d5df100606a61283f89a5d163c1",
-  "data/smith-ad.js":"a25299bc84ea7dd8f52a3295697f2484b8467a859a5c0639d0ff1a9c201ab4aa", "data/smith-ek.js":"87f4a2a6643f38927c253503927fb137dd7e78dd93cf809b99102ef62a4feb5b",
-  "data/smith-lr.js":"32b0ec947f0e0c89a58eeeeeae5a03918fdea9777da8fe4c8c940d819c41e57d", "data/smith-sz.js":"4e859e62035c0b3402b83002efb32cdaa8744a02e09be721ada44fd1535b60ab",
-  "data/starter-expanded.js":"8f8bf40e496413b88a8e59b94c7fb09039347442059ef4f95b729fb68c060839", "data/strongs-g1.js":"fb64cb548d74be671aa6f89b19533b7b9086cfac8530f069681348ea6b1b4a58",
-  "data/strongs-g2.js":"f6f36d999232fc083a943f6d0609b19ce560a3d734de2a6353396d0622ab5226", "data/strongs-h1.js":"24cd4ab9b2a8de17a20510a585aab71e3480329154354cc2d9c6e5e7d9065032",
-  "data/strongs-h2.js":"5a31e07ab16f0629db579895b3d07d2d32bd4f7c465b16d84f8c082cb0df3ffb", "data/strongs-h3.js":"d11a6f22ceacd20334e097e8dac856d942ab7b459ab259a2b97553be780cdf53",
-  "data/structure-nt.js":"7304a22e9b0b58a6608f6e5f81070c9b9fc6b2f4962caff12c7d6079a95c2628", "data/structure-ot.js":"e8a41988d27f8f4b95d6eac66a3346c3b2b6a69bc2b73f944ddc54b9841cf18d",
-  "data/thayer-g1.js":"608641eb0fda0caddfa9dcd104a2d271d35122bcb896787c734510412139fe68", "data/thayer-g2.js":"6ac4236664a61f0d7b8b9df43a58d82b948edbd1c8b17a7b8d4631d15d69a7e6",
-  "data/topics.js":"b99fd6a14563a38b8c6172e5511da5a1c097810f934c9b91328703564518cc65", "data/tsk-nt1.js":"4e5812db8b1623dfd02be527ff32b3571b2c5dde7d22576831fca1f5c9338e52",
-  "data/tsk-nt2.js":"59419994750374b6177c5cf66bf69bd2b6082ead91147d09d1a109c91056cdeb", "data/tsk-ot1.js":"ac130566abfd4738becec75a8bd0c097dfd7b2398596b223fd0fd05beb613933",
-  "data/tsk-ot2.js":"4e7d3a06ffc19f7ca489c2166efa845ef9d58873c36ceb29082566598da27359", "data/verse-match-nt.js":"44d4b70ba450d08cad2b4245edd22f5bc1a4a701aad3b5edfa5499186c6a21c0",
-  "data/verse-match-ot.js":"ccff3faaca31dd4c954b586c9c377bf7815a712e2592a2201df1245a98c9a297", "data/wordindex.js":"b33dec2656dfd8a6fdbd2c99b22162deb7f5120cbbf11ca1fb39ec5b280d1f00",
+  "data/align-nt.js":"0a0c6e3a40f0c7008dae57287e42a52834809f061faab0d7ccc30cebd9001e89",   "data/align-ot.js":"f91567b8383549890249fcdd3924e45331ec93870fcbf8135211f6b9d9fbe69a",
+  "data/bookmeta.js":"d5b28a0695899eddcb061063e1c9e9fed4fa3dabd9fafe217b7df58174c85f13",   "data/books/1-chronicles.js":"46b2276ffb343a48ecec933237e0477a3c9659c707b57ef58c742931c35e50c1",
+  "data/books/1-corinthians.js":"ab47de1baa2319602c3d00425c97fdea24c08a436ef59241c38f4c3e9bb8e79d",   "data/books/1-john.js":"a915a26f9d8f1bac2850fecbd9f85ef9d72d15311afcd56574b2c34e880eb4a3",
+  "data/books/1-kings.js":"7015526eab63d68819734d909a3cf56095b040b2fb02897d805aa28ddfc2d679",   "data/books/1-peter.js":"f74af6c5686c36cd7ac01b6dcca5af5fc733a9b840e679f36bfc375779c4ae32",
+  "data/books/1-samuel.js":"2fa07570f9c1f1d3c5002d71758644e2b5ec21d9780776dacdae8a9fdb450af6",   "data/books/1-thessalonians.js":"d3ddd5eef3e83c038357c7b01ec4788d58cf5d9bfa24bde34faf96ea41fdbdd4",
+  "data/books/1-timothy.js":"8a0d9c1eae4782e8a379420991f8edb0da914fb793eb144b3273c740d954b438",   "data/books/2-chronicles.js":"836fbb7dcf8c5c879b3f47eb4b1a95dc1225653ad8929e9e5f021a9e471cdb4c",
+  "data/books/2-corinthians.js":"bdd6140e46c799235b22bbf8cb2049186116b573c2067ba2baaf8e6cdaa07022",   "data/books/2-john.js":"be975d4cd6a872c25805c1c9012d13a93ab4ec287e88cb7f10f71854e2f1f297",
+  "data/books/2-kings.js":"1d5faf07b306aed0ea9b0d0859d3951ccac5ae3d80ef5a886a642298b76cba13",   "data/books/2-peter.js":"cd681f438f6b91103aeb2aa8af60b84076b60f4f3aa4e43667126376e4e4b7a3",
+  "data/books/2-samuel.js":"9dbcde0c0c7fc1e7f587e932ac3d5f00e3e2d511e999b8ac6eed9bf378719197",   "data/books/2-thessalonians.js":"0b097017355aa42dfa779c29ff86910638d6e016530905730947794060b9f898",
+  "data/books/2-timothy.js":"729b8ce2ea1cb895451f3df5efab7e3db336a5fbce9b825db1b800e5824801dd",   "data/books/3-john.js":"c11a046f3d3ac46bf68fb77a92dbfe7993d47505a3ab5f3987c8d58e2428fb74",
+  "data/books/acts.js":"88e46860cdf72b8de1c4004b4b881d0af483653e4bfbd5da96ab88b7f5ecf4c9",   "data/books/amos.js":"80f63514acce17554bd9d066d2c6815fff0e270bda85ecd1d531df94bb96a93c",
+  "data/books/colossians.js":"63c0ac6a4b3612ff5c9a8253aaa4d63efecb141c7d6460ddcc5cfc2fdd70f574",   "data/books/daniel.js":"f40ff60e55c3b9b9e4bb1deb7f3bf4d92abc29c4963310522fb4b343fe219318",
+  "data/books/deuteronomy.js":"7dc7ec6fc5f1171407a198948622bfb733be00ab06d21213177ae1e21e6569d4",   "data/books/ecclesiastes.js":"b2b559dc82c1842d5ab9eccaa25307deb338fca064a6db468bd5f7ae18ea4eb0",
+  "data/books/ephesians.js":"707500d6c1c0ac127789ed885fac1ad7c1bfbddb22da9b6201be737526d81f83",   "data/books/esther.js":"e08d5e389a34811dab98fe81c2ee5fa83f4634a146c146e13273a2e70246dea2",
+  "data/books/exodus.js":"4b83c516094eb8399ce4de2ca102703f2129a8a97614f94621583fadc94595ef",   "data/books/ezekiel.js":"f9828141c22682a2c6b2a933bccd19768baeb47fc488e88072b68d75d0222ea1",
+  "data/books/ezra.js":"49c5c715c6ad7cfa7cde2a7de2b08f2ed7f3065d12d08697cb5584197e74336e",   "data/books/galatians.js":"ad20cb358cbfb54090b75c6de8e0b0c5e80ff1d0aafc872ffbc350debcca08bc",
+  "data/books/genesis.js":"55682e94286dfd5b19a9f5f3c168fdfec2ae690fb01d6a1de9eceb667aa6e12b",   "data/books/habakkuk.js":"d3d42556f62b33281b15389ed80a4e26f42ced345724c546583d177474835aed",
+  "data/books/haggai.js":"a27177124fc365a72772e5d022bac7c1236417fca8447aabb18be68ff6132a6f",   "data/books/hebrews.js":"a42c082568b2b140404b775aacc2972b8aef35cc221834e0f4451c9ed4f12f4a",
+  "data/books/hosea.js":"e3725524360c8925d8cd9a4ac2db82ecbe8ded5c6ffc1154429c10d483303df2",   "data/books/isaiah.js":"d06b5bd5573a471e9a808ad85c01c46e4dc277f62b3a41b1807f0136106f7a16",
+  "data/books/james.js":"84783523e6d3d7ccce8ca8fed0f5af6da1dc27a1ff0d57a7d4d2e2010864d337",   "data/books/jeremiah.js":"6d157e0ccdc55022b93e67956d3d0e756c3e01c150e440616c303115ba2e567a",
+  "data/books/job.js":"8fd9e0e447e811d17d9680c20a7c35f0ca0634fa20bdbc8b7c849b90688701b1",   "data/books/joel.js":"ab27b5025d516bfcc51dd194bce863ca020fc8e83ea4854df56663b3b892dbd2",
+  "data/books/john.js":"f9e1ab3ae52efc8ac90243af395bae9d49e294b9b886667b117dece447211609",   "data/books/jonah.js":"4e4b7f9c986759c3d142cd76b8972cb3f53bb37ad4cb4da7df55823b3b22cc04",
+  "data/books/joshua.js":"c3ead05664066ebcd1e4325b6680118220da1ab8f82a8e888080c3af5993d6c2",   "data/books/jude.js":"8ccdd8ca3be2cdf41c44585e8411a147bf2b4f36d35a73116a851810355e386a",
+  "data/books/judges.js":"0b439839634d808cc97e94507221f6e2a75b23956d48597280e2296efcfe1e7f",   "data/books/lamentations.js":"bb8df1bdc1b7b0d2a5e85f1166fdf04efddadbda59fab644ba46c4df6076755a",
+  "data/books/leviticus.js":"cf4ac9267bee96036fbe2c907f1fa80924524b38b5136de2dc8afb5eb6f7d079",   "data/books/luke.js":"66b29ba3291962979eb999f66d56eb66fa189b6eba93041fb9973238175ee686",
+  "data/books/malachi.js":"44791978b184771e8fa1dcf04888ebed0c124bf3dc17c87d3eefaca71f426b91",   "data/books/mark.js":"88bf05fadab18b8bf35c20aae4c74ae7f1f15b92cc297414d7b2cc5a517e90be",
+  "data/books/matthew.js":"b0555078f83144f4eba13a90b5b1df251765a64467c55c0301e0702e339b642a",   "data/books/micah.js":"96c73e97867702665f7e78a27ca7c004ee9839247972c02788489423eb111227",
+  "data/books/nahum.js":"deaf66c76cabc2f0eeb88f4514c8c7289f3e68ecf4f8ed5dc968b98ec1b02d99",   "data/books/nehemiah.js":"2903dab569ad31c9bdff44378813003d6d06112c8aa0d21351270f11d4cd9ec1",
+  "data/books/numbers.js":"c2b10c78c477d14b4b36f50e22934f50e3f7176fd9be9a5ad1a7354107b888e1",   "data/books/obadiah.js":"4be031fdccb06aa6d6e56b3b8ecb770b42ec4e2dabfba57657e7432e9289f8df",
+  "data/books/philemon.js":"8ee496d3f0549ce96702919e623d6e25431bfa805316c59f2486d5a1d2e75416",   "data/books/philippians.js":"8a899b9251903c517291841d0e2637ee246ea54f3d23a3cebb185a09e91d77a3",
+  "data/books/proverbs.js":"3f4b77ac7f610836cb55a9850f516e6198aa4a97caed58fafb767b421d7f900b",   "data/books/psalm.js":"a5afc49fff9e4c84f71f57978212a6358e0c16320ecd370d1b14894d55a4b908",
+  "data/books/revelation.js":"d9e4e65840a1f5064d29cc3d535cc03c057e0bec255f7676880b43ce8e935612",   "data/books/romans.js":"6080377ca1b45860676d993880e6718f8975aa8f5164513ede9dc9cf4d090aea",
+  "data/books/ruth.js":"11402a4fa60e4a5032935b9cbab53917aa16988968de0a07cf6994713b9ed613",   "data/books/song-of-solomon.js":"fb0772d603090c6a939da0aff940abcac42cef6266a32863bb257ab46ae35f44",
+  "data/books/titus.js":"0b8288549b88b328733eec9710df23b438a8d5ad304c8dd8e0bb90eaa86d561c",   "data/books/zechariah.js":"efdb1741b357600fbbf1863c6fe87d34cd58894ae599a1640da5cbbafbae5f64",
+  "data/books/zephaniah.js":"091cec177bc97d96ef99e5cc9532d0106bd649cd7c2a21a95f36a3d9e8ad96fc",   "data/contexts.js":"044c75924bd52f40df598603900e2474b4ce2b66d83c2266e3efad92946da4dd",
+  "data/doctrine.js":"3299131d2d47a7a0c190961be7b53f1f7bb5e1718d53dcb446f6686bdda48dce",   "data/easton-ad.js":"663dcd50e7279d2c702e0685bca8885989514c520289aa230c041592f7799c95",
+  "data/easton-ek.js":"0dfc099baf07f086c06c69385a0395f19c199c7ce9eba0a33010ed0c1c2f88bb",   "data/easton-lr.js":"0aeffe96a56329ebb0594b6c5d2d34abaddd0ef8f4498af39e71ccbdb9927c03",
+  "data/easton-sz.js":"88dc4db2d3a2bf454341d3c115215be52c20fb4d997a8ddf86b4d5ec87cc949e",   "data/ebook-grace.js":"9b1ead8f10d09a364143e6c6b90517a693b0ec506d2808f734835fd5c171a4db",
+  "data/ebook-pilgrim.js":"df41d7beec9f4f329a457fe065275d70f9a1aaeee1e83377db37d258fa46dc30",   "data/foundations.js":"5fe1871c70a4c85008754a5f19aa4b289ab21b8a615d9dcec34e3f34128ab238",
+  "data/fuerst-h.js":"7e9eda485e8d671624007dcb62f54dc839222653a0593b278708562c249277af",   "data/gesenius-h1.js":"2db94257655b445b8f633b7e85a69c5fabad220d3cf60ab6d3ebdf43ef7a6677",
+  "data/gesenius-h2.js":"998f8f713c6aba37cb49ec312f6d6cdb53219cf7012fc443e04953e6b9e3630b",   "data/gesenius-h3.js":"5d6f500f26357edcbcfc7cf5220a4167fb4c896f9ef0b216fe56f1e96e8cc750",
+  "data/heavy-context.js":"ded1d49fb3fd47563c51b1d5debcea6a00d27b5f537fa8fe1d03299cf576bc37",   "data/henry-1.js":"40c04fa6b1a4727d415238b848a5ab187c00da2299335505c1b3fdc027e34a84",
+  "data/henry-10.js":"8526bc2065d7dca5d3de1553b3631538bcd6f0fbf96546e0b8707af3f35bda63",   "data/henry-11.js":"bac3efb17609b9e9e0d2878de9122541238a9ce37eade1c550e4d0eb59b12fbb",
+  "data/henry-12.js":"48cf8064bca4f6a77a9fa6edfd10bcc10f33ea91bf280697a2b01973b5180a00",   "data/henry-13.js":"878692212b5aa8e3f9f286a11c85714439ecf7b2f929bf6622d17b7390dc3a3f",
+  "data/henry-14.js":"defe6a5b363d9e1482e3a7c21b70a78307897343da6e6ca31949456a5a186138",   "data/henry-15.js":"3ea67742a90bc0867442d200a9fc8ae6cba83c22b05facc514f6625785b72435",
+  "data/henry-16.js":"915c06969ad4b693f5d1b2008dec48411512fd3a90ce6d0fd882263615fda211",   "data/henry-17.js":"619366de25a6fea4d8164eddb2da41c05f1e62249f0c0d8e5d88de3dbdf0029f",
+  "data/henry-18.js":"c5ca7e31dd6731d67a58c977b3cbd9e573700b3e01e5949ba891911cfc7cbee7",   "data/henry-19.js":"b8d8fd5b7553c9612aec6d46cf4f540d2b0d75ecfafbe54f3b16de474da4a5d0",
+  "data/henry-2.js":"13f1ac4654b505b573d681beb7f1a63a7fc307cfd0262964014456eab5e2d3dc",   "data/henry-3.js":"cb498e1abe3e9a96d973cf2141135c11b6b375814328843b94453f24d68d5dda",
+  "data/henry-4.js":"8769ce4cc5be3a649a803e338f06c0d6a4cc35cd3990060215b2f55c96a78a38",   "data/henry-5.js":"1cebc2db1fa1a5f43629dd69faa80066e8b9ae58caed84db4fb5278d6b02e437",
+  "data/henry-6.js":"43c2cdf93cd9a590c41b53ffe4be59033f7476ad750135dd03dc53dad84c36fe",   "data/henry-7.js":"20c73194953ceb421289e316b6a53a1419c2ba9501b0dbe464ffb8b3d1af4ade",
+  "data/henry-8.js":"af44a688019cbb41a453d2ad6aac3d242f2598554ffdb836c0254bbe7a11dda9",   "data/henry-9.js":"5630030ead33bb87256933c575684c245c91fdd53a4f6cb03075d8583cb6f7d7",
+  "data/isbe.js":"36da99b81e684019c6757195d69791f4e08d709134bb1f78c7e9090bfb25ddfd",   "data/jfb-1.js":"8ac7ebde9f59358bda77d260f98856cab0983416fb86b9967e8cb8352dc0ddf8",
+  "data/jfb-2.js":"e998d1d8d9e6d027bcd19382ae1c94bd367439103b0d046595d825c61641173d",   "data/jfb-3.js":"e61a5e1f9bc363d5e30a1572a35a270af7cd7219a46e3f6eb10da9a7d419dd0f",
+  "data/jfb-4.js":"0241ccad35a4a67d393103519b5a564c8a5fc9759cc10e3a6391ce895f7146b2",   "data/jfb-5.js":"bc0b90fd0047400774205dbf44456e951a9d7d29f50a83f12ca84354a5e8bc6b",
+  "data/jfb-6.js":"1b5e828a5e6897e64a6389f964fa5083aa07861f3724bcac9192ebe0b1edc0c2",   "data/jfb-7.js":"218a774f3acc16730a19abad14bb1cd6a1a688762df12f4172f783a6dab3439d",
+  "data/jfb-8.js":"cc6abff36803b0df550c21d3cf44f3b58ac3cf2c8ff60f888e639af7f43fbdae",   "data/kid-stories.js":"12cc7622674e0d4699eb9fefef253a30f41cf95d24be6218b6cbf8c8110caf9c",
+  "data/kjv/1-chronicles.js":"b0edf9f64adb6072e9e45c6d2d274ebb71901da0203fcff69df0568bf0dd3a02",   "data/kjv/1-corinthians.js":"6c3d5d0efde30f9eda9442e0abe2e9eb6448bfc6770c13e54e72b6bf37737be6",
+  "data/kjv/1-john.js":"5bd148c7e1de8919841607d22c5ff96e318a7d2ccd636afff4774d342d3f6582",   "data/kjv/1-kings.js":"e17de512e81640a66dc31aba194098f2d317d4cf74f7694884ce1563eaac3d23",
+  "data/kjv/1-peter.js":"f9ec1cd898218e3f14a8d382c2702ecb852ddc7da5b10ecdc05c72e8c32c6176",   "data/kjv/1-samuel.js":"72ce760000fb58458004da2ab27057949b70676cb089d5c1c79634dfb12ef2b2",
+  "data/kjv/1-thessalonians.js":"e0f64ba4a27a6d15c4f3d6f90c8a45a57b7875534b4aa3ccd0ca8201da2bbd29",   "data/kjv/1-timothy.js":"46cd5a1750df8f8ddcc684921395dc4feeb8972aeba8d2d02473d29138f5de84",
+  "data/kjv/2-chronicles.js":"beaf24d6ec7c47f9e6a565aedd7754158cf9514925b0eb110602c4b3038e5efc",   "data/kjv/2-corinthians.js":"aa1c79b79ff807892635f1bde7036099acdb6efe9d0e2b0e932a770d819f3d3e",
+  "data/kjv/2-john.js":"51376d304a9551b83ccd250dd8b93a99d1fdf151dec9caada0490d12c5cccb0a",   "data/kjv/2-kings.js":"143adc01dbd727ea4da8d3e394ec37e4d18f59b2332328faaec1f80a25c4ecec",
+  "data/kjv/2-peter.js":"4dc0b61931b5b1e50628898f74832bbb6e2dd57363ca0bcc8a241db4f1ce4366",   "data/kjv/2-samuel.js":"a21c13304a580372d73a8ebb6aa0105ee95c9f75cd1adaa9bd77593103c6279f",
+  "data/kjv/2-thessalonians.js":"16b93fcf72311e603e53b802dd340d2bcffebd99d422e79f2152b637b4fe347b",   "data/kjv/2-timothy.js":"69abbc15b9a694171892650faaf0497c961fc7aa14e8ecf416aed69bbd186be3",
+  "data/kjv/3-john.js":"21e2fa613cea3cc7da5fbdf25dae790d2835fe3e19ee37d72480a119b5425b92",   "data/kjv/acts.js":"a3ce416fdea2b3b6e4f2e68ddc27abe374c3a368331db90fc653cb907429223c",
+  "data/kjv/amos.js":"3e86b688850edd854a3093b81c2a00fb5beddf8e38a919fcf5b91829c3f38c77",   "data/kjv/colossians.js":"1c81c3640be8ac16c74082461c7e155b900e8d0e9a59970a20b9924862d8050f",
+  "data/kjv/daniel.js":"6445ad1c6070130200097a1cdb99f5d0bbdd1d58a732983c2fea8b03b49560e2",   "data/kjv/deuteronomy.js":"16e6120930077c4e7a19d6f381795813185019c57b2081ce22c905117c94c1a0",
+  "data/kjv/ecclesiastes.js":"fc342e30f132258f88ecef75962db2bad4739a31403663398c3f1474d465aaab",   "data/kjv/ephesians.js":"d95486fa7045c96a8e785e3ea5dd1a40c2de3edf297b1eb51dc678a55dd972a4",
+  "data/kjv/esther.js":"b2cce44f8a18b523e1ed2f54049a22bb0aa5d9f008818c4853bbbdaae068f259",   "data/kjv/exodus.js":"170c4b0509d2012d4863b65fd11b3713d84466d86ea576d0cf2bb0a98926af52",
+  "data/kjv/ezekiel.js":"463aa993c5994209794d06f6dd11fd671eedd29b78b675206fa23a74672caf88",   "data/kjv/ezra.js":"a20b8e1659b8040864b384e5a194339babe1b3c196988a6c720de82a81475c8c",
+  "data/kjv/galatians.js":"f34c461f29e564ae41f8e02716fd619747487902d598977326bfe0d6b01fe906",   "data/kjv/genesis.js":"a1251876873dd7ffe1db2bb7e89df49848f56f16cce746128747fdc5b336372b",
+  "data/kjv/habakkuk.js":"d6075d72d794bb4c0296c04c7843fc3fbfa851ae08cb83f32517ea73cf698529",   "data/kjv/haggai.js":"5a33d55e797ce3aa778f2ee7c0808b2f647649d2814f524a719c325a86860de3",
+  "data/kjv/hebrews.js":"e55b2427424e367916812472a6f89de00c8ceef0f85cd60309b66db55f514591",   "data/kjv/hosea.js":"b90934ad32bd0fa6d46aec27eee9644ee67b9881cb1da9fbcc8d154b0e6a0487",
+  "data/kjv/isaiah.js":"bbc2535962525ae2ef6f93c9deb0d317ab7cd127185c45eef04a16e6266eff6c",   "data/kjv/james.js":"a9658e3f79eea6f25c5055b12129968898834d53f25a9974ae2562b7b3e89249",
+  "data/kjv/jeremiah.js":"ab0dd6577367b2f8f3444af33acf5f4153b063eb21b8226538068f9db679d2fe",   "data/kjv/job.js":"a5491e5e39cd1f6c1196ac0a3e21da7b0dee7556e28b89b02aed5a87d1ae530a",
+  "data/kjv/joel.js":"80a010b88bfbc6d8caa01b403a845e0df5ce70a90e7a5353a2e265873cba8677",   "data/kjv/john.js":"11583e3f095a32608b5b87e5a1cc8acdde361f32b778dac01aa1b7dd00afc2ad",
+  "data/kjv/jonah.js":"5eed596d553514b67cfd0c3bcc8f38e58f7f34e0ec7812089af6f4b48457783f",   "data/kjv/joshua.js":"0a590f8fa79330ef34e7c83f2c8026643da98b1e703c23f9710420f51ef3865c",
+  "data/kjv/jude.js":"a8722c1061d0c2e1b780c764105342748a7934868757d71ef63444fdd6a43b57",   "data/kjv/judges.js":"04be3bc2f7271cbedfe1111b2a6f3cd5d5bd66fa2a4b513697771f24bf993429",
+  "data/kjv/lamentations.js":"823b94e67e5526971672ce324e3f537cb927a19278b6be27fda61b1d7943a8f3",   "data/kjv/leviticus.js":"363eb47ceeb725a8d0a5b91ac2d214d8f5a214e01661f461b00d8875beb82438",
+  "data/kjv/luke.js":"42dd4f7788fbd29f9e48673dafff7d0b9aa33f73d03ca25a26cfc94205d27546",   "data/kjv/malachi.js":"87fee8a5f3dd809d81712c0bcaa794c5fcd2d51deb4e778f6cf62d28b45be345",
+  "data/kjv/mark.js":"607654b77593beccc998189889238574ba5a876ef09bc9c22d140945dc367c7c",   "data/kjv/matthew.js":"f4b21a78b101ad7e9d11e7e8919255749d28d62c4ffb46d7c92026dce4d25562",
+  "data/kjv/micah.js":"dbbbd3953bc2943ad3b79381faf7d77d4d8ceb124bcb39eb265285a2d3c00486",   "data/kjv/nahum.js":"42e9a6e51e03d6b87e92c61e06001493731121de45cf642f186941563d81cb86",
+  "data/kjv/nehemiah.js":"1aeb323a9a1812a9c81cd8fa6b5d8e2081f80d68c7509a05db3d163ff2a9ba30",   "data/kjv/numbers.js":"c8ac865d1822d7a3bc93264949e8e1d86a30fc58119f0a94e11bc99b8be62786",
+  "data/kjv/obadiah.js":"9bab11dd104a159b4e7686a50d170bac0e9bb920a8c5713afc9535173dffa777",   "data/kjv/philemon.js":"a9b0b9d4601340e4b25d8951dc59a8239a33f113abf5b308422202a8659c223b",
+  "data/kjv/philippians.js":"d86561087758a7f1b090b571b8a419f5eb3fbc7cffc47cff7e29aba8229ef04e",   "data/kjv/proverbs.js":"7d782684b2bb441ace06ebebf6eebefb2afd826f0b23042a02584358c1997714",
+  "data/kjv/psalm.js":"a500faa466ad48f50cf9dfaa4fe822d93bc8be3e7e0d52f898df8310a52e8958",   "data/kjv/revelation.js":"d0f9de094587ab115c37235092bd200bbd4c947a0a30913d3625734152e18f25",
+  "data/kjv/romans.js":"b2440fad565b2fb39c135a41cf51cd76e02ab2c02a60885f68b829d1aca4d185",   "data/kjv/ruth.js":"943981db3f6022b718b5da27630848e05e53dfed4c54df2261492db29c1a2601",
+  "data/kjv/song-of-solomon.js":"4c367b8e900ed406a76e67c31ac5a6e327117e0ccd551ad1783cf73abfd46f7a",   "data/kjv/titus.js":"9200d3a0b9b745a26c4c72c2f56591743fc50f783728a252a06657a42126b63d",
+  "data/kjv/zechariah.js":"a175b5cf80a23ccd2a2a014054b212b19cee2478a670d076d6c34e9ec9c6e85c",   "data/kjv/zephaniah.js":"8c9f12f5fff97698a6c02009869a843182d9df29f0eb55e8b2673671b00fa294",
+  "data/lemma-nt-1.js":"d37572d377c5f30d9209a87c95b197e0fbdfafe9953e8b1d8d9bf96a3b3acf51",   "data/lemma-nt-2.js":"14aeefc5b55987c695a2dc1ba25efa51c0278bb2b8e730f093922ba9d64f1087",
+  "data/lemma-ot-1.js":"69994d63ad4b255cf8bef4e1cfd1dbf69c569e95e1aa50d37cc639bf9c23c870",   "data/lemma-ot-2.js":"952d9c094f90f04a46eeb5abb34e8af2248d3199b9d75a83a829103feba7fa9e",
+  "data/lemma-ot-3.js":"bb4f8220841ba824403229941701f48e4c013113e38481df94f90e75e6290311",   "data/lexicon-nt.js":"149f789fd4164b38d36a5b287b80c7c99db6799160777c29508cb10c2ebcad20",
+  "data/lexicon-ot.js":"fba727a616802f6934e9031dc2dce56811016bc79e5cf8cd71a9742b940498f6",   "data/lexicon.js":"ef875f41bc640a47e1acfebfb5ca41b5c04a9dfd1c897fbe689fa81ee51d6d8d",
+  "data/morph/1-chronicles.js":"79b8a0a5f378b6979cd539d64f7cc5dd26efb945de6cb1a761b604043641793f",   "data/morph/1-corinthians.js":"a63ba1312bb90ad935033f4d214f64954101a5272baf50c2f81d5b7eae0c247a",
+  "data/morph/1-john.js":"3967e51df9b2599f201f0547626d658ac78a6c3f4be85d50de8fd6abdac2fdfa",   "data/morph/1-kings.js":"53f0a40106bd0ff32b3e1f4acffed941b3aa39691cac32c92f8ef5ca9f4ee379",
+  "data/morph/1-peter.js":"8cffe52e18206fcc6aa1b9bf5118eb963e4c8e4ac2e0558e3f693530bb762265",   "data/morph/1-samuel.js":"c0958e9883c3949c416beed541373d8f22dfd9805c341773f171cc6aac858d6b",
+  "data/morph/1-thessalonians.js":"c7babc7cd9f3ecb93dbcd90b17a5c7e133e5bcaafc2f19741dbb2995d986e248",   "data/morph/1-timothy.js":"69839899aac38dfa88ffc54b0e19104b2c39a7665178ca57273d7b103796bf92",
+  "data/morph/2-chronicles.js":"87f6909711a23e86302e1dae19dee0637d8ac2e344faf8ee025485c5f8e263ce",   "data/morph/2-corinthians.js":"c61554cb3750c38e8421bac5a8cc603d4f46a1389295ee395c8840a790317797",
+  "data/morph/2-john.js":"4a873437b84053b1c1e2e161e52c3d9b5baa9f7a4e541ab6b79eb94f226c2910",   "data/morph/2-kings.js":"b9f8909b78766176aa6f0ce8b3aeacf381df1dd2fc7f6743663f2f4f6524ce6c",
+  "data/morph/2-peter.js":"1913dd32bea7bb5e47aa43a2181ea502ab9a5904c8d45e3a1de525b9593c6a62",   "data/morph/2-samuel.js":"0ebfa81f14237ba41712732e0b56a3d007de2ac7c8f29a846837b23fc5bef909",
+  "data/morph/2-thessalonians.js":"7312cefa28fccc98693b9438fd2843f16a052a895a57cd06b552f2799ac0d104",   "data/morph/2-timothy.js":"8d65cae75a8111304c542804b1fd69b9971aaea818f2d98058911ca914a4d70f",
+  "data/morph/3-john.js":"2b3784dc172749d86886df3ff095730f65b2ace24e483d152ff404f95f9543dd",   "data/morph/acts.js":"a5f33041356f6ff6c8bf7f14c904203326328dea00efd579097d2a14ed8985c9",
+  "data/morph/amos.js":"0e94bf79c51de6624412e88e6aa2c944f5270ee5828bc85623724de16e32c3dc",   "data/morph/colossians.js":"bf8e5b2a481e1ee0de0b175d2ca8d5918f738ee03e024780138218f2a54eb31d",
+  "data/morph/daniel.js":"7bb2f9e4d46d918d851dbc6db72360c0638399fe088e95e09b0bbeaaec3a076e",   "data/morph/deuteronomy.js":"d4884e710013b696bed6088c61a2ccd8754041fb996aafae71589d2424b2d454",
+  "data/morph/ecclesiastes.js":"d19c081a15a0934b20ed2655314afd045d3405e0f06271011309cfaa6ce71ae7",   "data/morph/ephesians.js":"e291907f15e749e0baede26f6d402ab9187e1054757e498b2fed980cd943fbc8",
+  "data/morph/esther.js":"86d6e4a450b2c8bdddae418c33a07a7b363f02481a72d0b2772cf1bb6316c4c7",   "data/morph/exodus.js":"3a5138d77e58d3c66b5e73996b4157a4ee09eb38c228c6d62cd42e82c18eaf7d",
+  "data/morph/ezekiel.js":"a1bb6631b209b55cb016f23ab7ba2c44328fa8a03ed19f26fa9a73bf74686ed8",   "data/morph/ezra.js":"4c5eb54da2493aaaf657733450a98723857904c3a953103da06c3e015ba69f11",
+  "data/morph/galatians.js":"3a23ee1a614993824bee3237438bce431fea6a2411d77dbf4aee5d84ecc29a2f",   "data/morph/genesis.js":"219da108bb24a536d14ae00328e6e8444258bb9b37c96852de6890df928533ea",
+  "data/morph/habakkuk.js":"b6c4180b8614b1a7a0699025ba9d2415871d0400080f447df9adec4621647d10",   "data/morph/haggai.js":"7a65351326971b1e0c2290761f2561bff37dbd270a75b41eaccfebf884f2c9bf",
+  "data/morph/hebrews.js":"5e4a92b648265b2c88f4e8ec781e5a0d9dc605be7a625ec4efbaddf5bf80177c",   "data/morph/hosea.js":"2a9d6f6adcf13e9a999d50837919b70b1c09be344fd26e54d65d497cb754efb3",
+  "data/morph/isaiah.js":"2b306144a75145c791359959aa875615666e5d5961b8e6db5c7c39fbcfa8385f",   "data/morph/james.js":"bd300203ca29bec8bb33e566c8fd58cd8bbbacd92c004bb3337b94e5f41cce52",
+  "data/morph/jeremiah.js":"e30d4aa0adfee5aa9a425f62472b37fc2de41cc31ee202e3d0469461e694fed5",   "data/morph/job.js":"d48fb45af011e30ad8fbe429571cc3c4f72b4525e4e2f6207cba46eb42ae04c1",
+  "data/morph/joel.js":"82c3f7b28b97c279d43e3d9d22c7f74f2e028b8d740b601c3151d7832e98f5ed",   "data/morph/john.js":"0f3c7580493abef9eec184e8f0731e4f1a1971518c866cc12b742746a28008b2",
+  "data/morph/jonah.js":"03f30ebb958a2304f3083db1767a1c4bc015a75f727f9d6aed5ed8719784d34d",   "data/morph/joshua.js":"93a4546f37a9e7cce49835a6e653ccbb73d12a3301e50576f20f2f19119dba89",
+  "data/morph/jude.js":"134c134233f6d3b42cdd10cef98a27002a033ac0820a10c0f4a8286eae1fdec7",   "data/morph/judges.js":"d655440d15af904e9130be7128bf24c6bb7b89a8be9a8bcec1bc129045eb6499",
+  "data/morph/lamentations.js":"44a14167450e6b0b55fe8859779fc13da6e6c4dc9da8e28bd5c6dd6eddb62733",   "data/morph/leviticus.js":"a00edc1df721046f1bab30584ec91f921975b496d491f12ae957cee04f7b9244",
+  "data/morph/luke.js":"932e90a7a2d51415ac7ab89cc23583bd0372d270219bb5c0fb0a4613f6b6fa67",   "data/morph/malachi.js":"615bff9ecbb10225c511cfe485aa7d70bb0c3c5c02cb7688bbdcd0722110efd1",
+  "data/morph/mark.js":"6be65bf2084f5798c4c75314644582ecf1c9fac1a095993e35e4c1d91aac601e",   "data/morph/matthew.js":"f3051a3a5126ec23a988b2213d1ba8460f69e5a98e17d5cc44de0c2d50f72641",
+  "data/morph/micah.js":"f473f06a1c3a6982710d8f8a743b4421d46b7ddd6f978c8a4d0db73f7bbc40fe",   "data/morph/nahum.js":"bc77f9be67780a3c99e8a8d6286bf9237df959bb33b1f47ec8e37316493dd478",
+  "data/morph/nehemiah.js":"c513e65789d4dcaaa7464d3f94370ac88b6341fb14e9dba59bfecbd1379bb64c",   "data/morph/numbers.js":"e6ca5e0d2c3a8a45fd48234efd6616fe2333ce08a00b5f3c1a36ec602c2a3ada",
+  "data/morph/obadiah.js":"2ecf9af0219e698d464c5a0b09f82b6c7be900ddc1953816a5d13a9f77e296dd",   "data/morph/philemon.js":"cd3217cc80dea415c4844f824f9d1ec6a43de62c158078e465c215ccf23cb4fb",
+  "data/morph/philippians.js":"d5c7f6365fbdbb94e50e5234a361bbf79dc3a36f5a57d21425dfd15e0155b3bc",   "data/morph/proverbs.js":"6fff879f7fc54e7ca8169d755b4bc5a21183ddbc17b9ee243907120f347a5821",
+  "data/morph/psalm.js":"0c403365f375f51c528a51081a3c45b4b65abe4e7c2e5b5e09737c8e3aaf51a0",   "data/morph/revelation.js":"842d341dfecc34737b7bd8dd0c8c5e266b88765598bd680537e16c7cb52396e4",
+  "data/morph/romans.js":"cd062cdfd353335955da47370ce8ffafa6ddf2a9b7b0d0b545fc445e6649475c",   "data/morph/ruth.js":"cf85eab1e7a839b82df8155a9fc28f8cb2eb6bb7426b2444fe21b6a6d6497df3",
+  "data/morph/song-of-solomon.js":"e2125f4769debf99b9d2de2dca6587dfddcaa69330ac10167cc880d5c0454e76",   "data/morph/titus.js":"add43c8d18a556d6ee66e0b83c49fde50097d50c62056e4dc1ccf2861f490bcb",
+  "data/morph/zechariah.js":"3761453ab119c1911b662e4f353638ff6996720f464054e260f066f02925a5b9",   "data/morph/zephaniah.js":"68ce41b69055c89f1d2d7d32b7384ca2c72c1e0bd4ab11e62255439dec2abdd3",
+  "data/senses-nt-1.js":"ed1f5b12be83bcb1272461eeb6276df899bab963eb7290bc0f1a47aa3a3942ff",   "data/senses-nt-2.js":"2c364a7a0c8359f73528a3ca120ebbfaa008369c8946223b7835fc935cce1913",
+  "data/senses-ot-1.js":"f29b06dde69168169a686a7dbdd94b854a8a226b081232f76a8a86248e80b572",   "data/senses-ot-2.js":"8bcc81535ee7241856cf9acde8add68e27bb28c297607b2ca41a515e9a9968c5",
+  "data/senses-ot-3.js":"a2a7478dcfbdc3846493293ebb2ad9c301d09d5df100606a61283f89a5d163c1",   "data/smith-ad.js":"a25299bc84ea7dd8f52a3295697f2484b8467a859a5c0639d0ff1a9c201ab4aa",
+  "data/smith-ek.js":"87f4a2a6643f38927c253503927fb137dd7e78dd93cf809b99102ef62a4feb5b",   "data/smith-lr.js":"32b0ec947f0e0c89a58eeeeeae5a03918fdea9777da8fe4c8c940d819c41e57d",
+  "data/smith-sz.js":"4e859e62035c0b3402b83002efb32cdaa8744a02e09be721ada44fd1535b60ab",   "data/starter-expanded.js":"8f8bf40e496413b88a8e59b94c7fb09039347442059ef4f95b729fb68c060839",
+  "data/strongs-g1.js":"fb64cb548d74be671aa6f89b19533b7b9086cfac8530f069681348ea6b1b4a58",   "data/strongs-g2.js":"f6f36d999232fc083a943f6d0609b19ce560a3d734de2a6353396d0622ab5226",
+  "data/strongs-h1.js":"24cd4ab9b2a8de17a20510a585aab71e3480329154354cc2d9c6e5e7d9065032",   "data/strongs-h2.js":"5a31e07ab16f0629db579895b3d07d2d32bd4f7c465b16d84f8c082cb0df3ffb",
+  "data/strongs-h3.js":"d11a6f22ceacd20334e097e8dac856d942ab7b459ab259a2b97553be780cdf53",   "data/structure-nt.js":"7304a22e9b0b58a6608f6e5f81070c9b9fc6b2f4962caff12c7d6079a95c2628",
+  "data/structure-ot.js":"e8a41988d27f8f4b95d6eac66a3346c3b2b6a69bc2b73f944ddc54b9841cf18d",   "data/thayer-g1.js":"608641eb0fda0caddfa9dcd104a2d271d35122bcb896787c734510412139fe68",
+  "data/thayer-g2.js":"6ac4236664a61f0d7b8b9df43a58d82b948edbd1c8b17a7b8d4631d15d69a7e6",   "data/topics.js":"b99fd6a14563a38b8c6172e5511da5a1c097810f934c9b91328703564518cc65",
+  "data/tsk-nt1.js":"4e5812db8b1623dfd02be527ff32b3571b2c5dde7d22576831fca1f5c9338e52",   "data/tsk-nt2.js":"59419994750374b6177c5cf66bf69bd2b6082ead91147d09d1a109c91056cdeb",
+  "data/tsk-ot1.js":"ac130566abfd4738becec75a8bd0c097dfd7b2398596b223fd0fd05beb613933",   "data/tsk-ot2.js":"4e7d3a06ffc19f7ca489c2166efa845ef9d58873c36ceb29082566598da27359",
+  "data/verse-match-nt.js":"44d4b70ba450d08cad2b4245edd22f5bc1a4a701aad3b5edfa5499186c6a21c0",   "data/verse-match-ot.js":"ccff3faaca31dd4c954b586c9c377bf7815a712e2592a2201df1245a98c9a297",
+  "data/wordindex.js":"b33dec2656dfd8a6fdbd2c99b22162deb7f5120cbbf11ca1fb39ec5b280d1f00"
 };
 
 function offlineFileList() {
@@ -50910,11 +49744,8 @@ function offlineFileList() {
   BOOKMETA.forEach(b => files.push("data/books/" + b.slug + ".js"));
   /* Morphology ribbon v263 shards, Reference only */
   BOOKMETA.forEach(b => files.push("data/morph/" + b.slug + ".js"));
-  /* Berean tiers v429 shards, Compare tiers only */
-  BOOKMETA.forEach(b => files.push("data/literal/" + b.slug + ".js"));
-  BOOKMETA.forEach(b => files.push("data/annotated/" + b.slug + ".js"));
-  /* Majority companion v430 shards, Compare tiers only */
-  BOOKMETA.forEach(b => files.push("data/majority/" + b.slug + ".js"));
+  /* KJV compare v822 shards, Compare KJV only */
+  BOOKMETA.forEach(b => files.push("data/kjv/" + b.slug + ".js"));
   return files;
 }
 /* Offline status v175 (Joshua, Dec 25 2026,
@@ -51023,7 +49854,7 @@ function offlineStatusText(kept, total, downloaded,
   }
   return kid
     ? "Offline: not downloaded yet"
-    : "Offline: not downloaded yet — Core Bible & Guided keeps about 11 MB; Full Reference Library keeps about 114 MB";
+    : "Offline: not downloaded yet — Core Bible & Guided keeps about 11 MB; Full Reference Library keeps about 111 MB";
 }
 let offlineKeptLast = null;
 function offlineShortText() {
@@ -51381,18 +50212,18 @@ function setupDownloadAll() {
         " \u2014 re-download before travel" +
         await persistedNote());
     } else if (kept > 0) {
-      btn.textContent = "Full Reference Library — Download All (about 114 MB)";
+      btn.textContent = "Full Reference Library — Download All (about 111 MB)";
       const wasDownloaded = !!store.get("offlineDownloadedAt", "") ||
         !!store.get("offlineCoreDownloadedAt", "");
       say((wasDownloaded && kept < offlineCoreFileList().length
           ? "Partially cleared by browser \u2014 "
           : "") + kept + " of " + total +
         " files kept; one tap keeps the rest " +
-        "(about 114 MB, Wi-Fi best).");
+        "(about 111 MB, Wi-Fi best).");
     } else {
-      btn.textContent = "Full Reference Library — Download All (about 114 MB)";
+      btn.textContent = "Full Reference Library — Download All (about 111 MB)";
       say("One tap keeps all " + total + " files " +
-        "(about 114 MB, Wi-Fi best).");
+        "(about 111 MB, Wi-Fi best).");
     }
   }
   /* Hardened v49: ask the browser to keep the offline files
@@ -51436,7 +50267,7 @@ function setupDownloadAll() {
     if (running || checkRunning) return;
     if (!("caches" in window)) { paint(); return; }
     /* Mobile movers v537: warn once on cellular /
-       Data Saver / slow link before ~114 MB;
+       Data Saver / slow link before ~111 MB;
        second tap proceeds, reader's call. */
     const conn = navigator.connection;
     const costly = conn && (conn.saveData ||
@@ -51447,7 +50278,7 @@ function setupDownloadAll() {
       btn.textContent =
         "Tap again to download on this connection";
       say("This connection looks like cellular or " +
-        "Data Saver — Full is about 114 MB. " +
+        "Data Saver — Full is about 111 MB. " +
         "Wi-Fi is best; tap again to go ahead anyway.");
       return;
     }
@@ -51489,7 +50320,7 @@ function setupDownloadAll() {
         "re-download before travel" +
         persistNote(persistGranted));
     } else {
-      btn.textContent = "Try again — Full Reference Library — Download All (about 114 MB)";
+      btn.textContent = "Try again — Full Reference Library — Download All (about 111 MB)";
       say("Not finished: " + failed.length + " of " + total +
         " files did not download \u2014 check the " +
         "connection and tap Try again" +
@@ -51858,12 +50689,12 @@ function shareUrl(b, c, v, strongs, capsule) {
   }
   return deepLinkUrl(b, c, v, strongs, capsule);
 }
-/* Share capsule v535: verse + word + level +
-   tier ride the URL, stateless. The recipient
-   opens the exact verse with the root card
-   open, at the sender's level and reading
-   tier for that visit only — saved settings
-   untouched. */
+/* Share capsule v535/v822: verse + word + level
+   ride the URL, stateless. The recipient opens
+   the exact verse with the root card open, at
+   the sender's level for that visit only —
+   saved settings untouched. BSB is home; no
+   reading-text choice rides the link. */
 function deepLinkUrl(b, c, v, strongs, capsule) {
   const q = new URLSearchParams();
   q.set("book", BOOKMETA[b].name);
@@ -51879,9 +50710,7 @@ function deepLinkUrl(b, c, v, strongs, capsule) {
     q.set("level", { kid: "kid", light: "guided",
       expand: "expand",
       heavy: "reference" }[diveMode] || "guided");
-    q.set("tier", effectiveReadingTier());
   } else {
-    if (sessionTier) q.set("tier", sessionTier);
     if (sessionWord && strongs)
       q.set("word", sessionWord);
   }
@@ -52074,13 +50903,21 @@ function parseDeepLink(search) {
     }
   }
   if (has("tier")) {
+    /* Legacy tier param v822: older links named a
+       reading text Radar no longer carries. The
+       place still lands; BSB stands home, named. */
     const tRaw = (param("tier") || "").trim()
       .toLowerCase();
-    const tiers = { standard: "standard",
-      bsb: "standard", literal: "literal",
-      majority: "majority", annotated: "annotated" };
-    if (tiers[tRaw]) out.tier = tiers[tRaw];
-    else {
+    if (tRaw === "standard" || tRaw === "bsb") {
+      out.tier = "standard";
+    } else if (["literal", "majority",
+        "annotated"].includes(tRaw)) {
+      out.tier = "legacy";
+      out.problems.push("that link named an older " +
+        "reading text Radar no longer carries — " +
+        "the BSB stands home, and Compare KJV " +
+        "stands on the verse");
+    } else {
       out.invalid = true;
       out.problems.push("the tier could not be read");
     }
@@ -52212,10 +51049,7 @@ function parseDeepLink(search) {
     }
     if (!out.chapter) out.chapter = 1;
     const verses = out.placeInvalid ? 0
-      : verseCount(out.bookIdx, out.chapter) +
-      (out.tier === "majority" &&
-       meta.name === "Romans" && out.chapter === 14
-        ? 3 : 0);
+      : verseCount(out.bookIdx, out.chapter);
     if (!out.placeInvalid && vParsed &&
         (out.verse < 1 || out.verse > verses)) {
       out.invalid = true;
@@ -52484,28 +51318,25 @@ function deepLinkHintText(link) {
        retires shared notes on this device). */
     const verseTapHint = link.mode === "kid"
       ? " Tap the verse number for Listen from here."
-      : " Tap the verse number for Compare tiers " +
+      : " Tap the verse number for Compare KJV " +
         "and Listen from here.";
-    if (!link.mode && !link.tier)
+    if (!link.mode && link.tier !== "legacy")
       return "Shared passage." + verseTapHint;
     const ref = BOOKMETA[link.bookIdx].name + " " +
       (link.chapter || 1) + ":" + (link.verse || 1) +
       (link.verseEnd ? "\u2013" + link.verseEnd : "");
     return "Shared passage: " + ref +
-      (link.tier && link.tier !== "standard"
-        ? " \u00b7 Word taps rest outside the BSB " +
-          "text; the word panel opens on the exact " +
-          "BSB verse."
-        : " \u00b7 Tap any word to dig.") +
+      " \u00b7 Tap any word to dig." +
       (link.mode
         ? " " + MODE_LABELS[link.mode] +
           " level for this visit \u2014 your saved " +
           "level is unchanged."
         : "") +
-      (link.tier
-        ? " Reading " + READING_TIERS[link.tier][1] +
-          " for this visit \u2014 your saved reading " +
-          "tier is unchanged."
+      (link.tier === "legacy"
+        ? " That link named an older reading text " +
+          "Radar no longer carries \u2014 the BSB " +
+          "stands home, and Compare KJV stands " +
+          "on the verse."
         : "") +
       (deepLinkSessionOpen
         ? " Everything stands open for this visit."
@@ -52521,10 +51352,7 @@ function deepLinkHintText(link) {
         " level for this visit — your saved level" +
         " is unchanged. "
       : "") +
-    (link.tier && link.tier !== "standard"
-      ? "Word taps rest outside the BSB text; " +
-        "the word panel opens on the exact BSB verse."
-      : "Tap any word — traced words show their " +
+    ("Tap any word — traced words show their " +
         language + " root, untraced words say so " +
         "plainly.") +
     (link.fromTrail
@@ -52549,25 +51377,6 @@ function applyDeepLinkBoot() {
   if (link.mode) {
     sessionDiveMode = link.mode;
     diveMode = link.mode;
-  }
-  if (link.tier) {
-    const tierRests = (link.mode === "kid" &&
-        link.tier !== "standard") ||
-      (link.mode === "light" &&
-        !["standard", "literal"].includes(link.tier));
-    if (tierRests) {
-      link.invalid = true;
-      link.problems.push("the " +
-        READING_TIERS[link.tier][1] +
-        " reading tier rests at the " +
-        MODE_LABELS[link.mode] + " level");
-      link.tier = "";
-    } else {
-      /* Capsule tier: this visit only, the
-         saved reading tier is untouched. */
-      readingTier = link.tier;
-      sessionTier = link.tier;
-    }
   }
   if (link.word) {
     bootCapsuleWord = link.word;
@@ -52617,7 +51426,8 @@ function applyDeepLinkBoot() {
     return "";
   }
   if (link.bookIdx >= 0 || link.strongs ||
-      link.mode || link.fromTrail || link.tier) {
+      link.mode || link.fromTrail ||
+      link.tier === "legacy") {
     deepLinkLanding = true;
     deepLinkNote = deepLinkHintText(link);
   }
@@ -52781,8 +51591,8 @@ window.addEventListener("popstate", event => {
         setDiveMode(link.mode);
       } else applyDiveMode();
     }
-    sessionTier = link.tier || "";
-    readingTier = link.tier || savedReadingTier;
+    sessionTier = "";
+    readingTier = "standard";
     sessionWord = link.word || "";
     sessionVerseEnd = link.verseEnd || 0;
     sessionCapsulePlace = link.bookIdx >= 0
@@ -53569,7 +52379,7 @@ document.addEventListener("keydown", e => {
        3 dismiss Return pill. */
     if (versePillEl) {
       const drawer = versePillEl.querySelector(
-        ".compare-tiers, .word-by-word, " +
+        ".compare-kjv, .word-by-word, " +
         ".verse-connections");
       if (drawer) { drawer.remove(); return; }
       closeVersePill(); return;
@@ -53931,7 +52741,7 @@ setupGuideStartChoices();
       "installing, <strong>Settings → Offline → Core " +
       "Bible & Guided (about 11 MB)</strong> keeps the " +
       "Bible for no-connection reading; the Full " +
-      "Library (about 114 MB) can wait for Wi-Fi.</p>";
+      "Library (about 111 MB) can wait for Wi-Fi.</p>";
     const nativeBtn =
       document.getElementById("installNativeBtn");
     if (nativeBtn) nativeBtn.addEventListener("click",
@@ -54156,11 +52966,7 @@ setupGuideStartChoices();
      the human Level and reading text (Guided, BSB),
      never the internal stored values (light,
      standard) a reader never sees. */
-  const tierName = () =>
-    (typeof READING_TIERS !== "undefined" &&
-     typeof readingTier !== "undefined" &&
-     READING_TIERS[readingTier])
-      ? READING_TIERS[readingTier][0] : "BSB";
+  const tierName = () => "BSB";
   const requestBody = () => {
       let verse = "";
       try {
