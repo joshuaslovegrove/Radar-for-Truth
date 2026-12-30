@@ -1,20 +1,21 @@
-/* Panel v814 (Joshua Dec 30 2026: really I need all seeds to have popups; Thayer and ISBE organized into seeds): every seed opens its own popup at every Level - Word/Root/Branch/Fruit seeds, Kid seeds, morphology, points seeds, connection seeds; Close returns exact, nested one level, stack-full swaps top and Close reopens it exact. Long Thayer/ISBE (and Gesenius/Fuerst) articles stand as section seeds inside their popup, wording untouched, each section its own popup. Walks keep exact steps inline; Reference Expand all reader choice stands. APK 1.0.48/v814. Cache v814. */
-/* Panel v813 (Joshua Dec 30 2026: Reference Branch scrolls forever; seeds): every Branch seed in Reference opens its own popup - See it, Thread forward, Echoes, topics, Treasury, commentary, Thread through Scripture, Connections map; Close returns exact to the seed list, nested topic seed one level more. Other Levels and walks inline; Expand all reader choice stands. APK 1.0.48/v814. Cache v813. */
-/* Panel v812 (Joshua Dec 30 2026 screenshot): all the pills within the Original word pill have their own popups when tapped - each opens its own popup, Close returns exact to the pill list; nested pills one level more. Branch/Fruit/morphology inline, walks exact. APK 1.0.48/v814. Cache v812. */
-/* Panel v811 (Joshua Dec 29 2026 screenshots): each only its own, no doors under - Word shows Plain sense only, Root/Branch/Fruit each show only their own; door heads stacked under Plain sense removed, duplicate sticky info line removed (word stands in Plain sense box only). APK 1.0.48/v814. Cache v811. */
-/* Overview v810 (Joshua Dec 29 2026 screenshot): Overview & key words at the top of Read, above the verses - toggle and fold ordered before Scripture, not at chapter end. APK 1.0.48/v814. Cache v810. */
-/* Panel v809 (Joshua Dec 29 2026 screenshot): four boxes solid under On your radar - Word/Root/Branch/Fruit dock in fixed panel chrome outside the scrolling body, no floating up and down distraction. APK 1.0.48/v814. Cache v810. */
-/* Navigation v808 (Joshua Dec 29 2026 screenshot): top and bottom navigation traded places fixed - book-flow strip back at chapter end, every Read child ordered, Listen bar under heading. APK 1.0.48/v814. Cache v808. */
-/* Navigation v807 (Joshua Dec 29 2026 screenshot): bottom duplicate Prev/Next removed - chapter Prev/Next one place only, the Prev / Choose reading text / Next row; chapter end keeps Note only. APK 1.0.48/v814. Cache v807. */
-/* Sticky v806 (Joshua Dec 29 2026 screenshot): highlighted step only on sticky - Word highlighted shows word info only, Root/Branch/Fruit same; sticky stack solid under On your radar, no bleed-through. APK 1.0.48/v814. Cache v807. */
-/* Fruit v805 (Joshua Dec 29 2026): typing area unblocked - On your radar and stickys disappear while typing in Fruit note, return on blur. APK 1.0.48/v814. Cache v807. */
-/* Backup v804 (Joshua Dec 29 2026): Backup text behind information buttons - Backup info and Three secrets info open the explanations; actions and status stand clean. Warnings at the decision point stay visible. APK 1.0.48/v814. Cache v804. */
-/* Settings v803 (Joshua Dec 29 2026): build paragraph behind a Build button - Settings opens clean, tap Build for change and version info. APK 1.0.48/v814. Cache v803. */
-/* Navigation v797 (Joshua Dec 29 2026, navigation concern): Study duplicate jump row removed - doors are the one entrance. APK 1.0.48/v814. Cache v797. */
-/* Navigation v798 (Joshua Dec 29 2026, navigation concern): Guide duplicate Mission door removed - one Mission entrance. APK 1.0.48/v814. Cache v798. */
-/* Navigation v799 (Joshua Dec 29 2026, navigation concern): one road back - Back to everywhere, Return retired. APK 1.0.48/v814. Cache v799. */
-/* Navigation v800 (Joshua Dec 29 2026, navigation concern): same words - Save to Journal everywhere, Save and note retired. APK 1.0.48/v814. Cache v800. */
-/* Navigation v801 (Joshua Dec 29 2026, navigation concern): place roads use tab words - Tap a word in Read, Write in Journal. APK 1.0.48/v814. Cache v801. */
+/* Panel v815 (Joshua Dec 30 2026 screenshot: how does the short forms work, can they be organized, a lot of scrolling here): short forms stand as one seed under the entry - its popup explains how the shorthand works and names every short form in the entry, organized Hebrew verb stems / Grammar forms / Plain shorthand, plain words; the structured extract under article seeds (Opening words, each Numbered sense, Derivation words, Compare, Citations, Caution) stands as seeds too, each its own popup, Close back exact - the article popup is a seed list, not a scroll. APK 1.0.49/v815. Cache v815. */
+/* Panel v814 (Joshua Dec 30 2026: really I need all seeds to have popups; Thayer and ISBE organized into seeds): every seed opens its own popup at every Level - Word/Root/Branch/Fruit seeds, Kid seeds, morphology, points seeds, connection seeds; Close returns exact, nested one level, stack-full swaps top and Close reopens it exact. Long Thayer/ISBE (and Gesenius/Fuerst) articles stand as section seeds inside their popup, wording untouched, each section its own popup. Walks keep exact steps inline; Reference Expand all reader choice stands. APK 1.0.49/v815. Cache v814. */
+/* Panel v813 (Joshua Dec 30 2026: Reference Branch scrolls forever; seeds): every Branch seed in Reference opens its own popup - See it, Thread forward, Echoes, topics, Treasury, commentary, Thread through Scripture, Connections map; Close returns exact to the seed list, nested topic seed one level more. Other Levels and walks inline; Expand all reader choice stands. APK 1.0.49/v815. Cache v813. */
+/* Panel v812 (Joshua Dec 30 2026 screenshot): all the pills within the Original word pill have their own popups when tapped - each opens its own popup, Close returns exact to the pill list; nested pills one level more. Branch/Fruit/morphology inline, walks exact. APK 1.0.49/v815. Cache v812. */
+/* Panel v811 (Joshua Dec 29 2026 screenshots): each only its own, no doors under - Word shows Plain sense only, Root/Branch/Fruit each show only their own; door heads stacked under Plain sense removed, duplicate sticky info line removed (word stands in Plain sense box only). APK 1.0.49/v815. Cache v811. */
+/* Overview v810 (Joshua Dec 29 2026 screenshot): Overview & key words at the top of Read, above the verses - toggle and fold ordered before Scripture, not at chapter end. APK 1.0.49/v815. Cache v810. */
+/* Panel v809 (Joshua Dec 29 2026 screenshot): four boxes solid under On your radar - Word/Root/Branch/Fruit dock in fixed panel chrome outside the scrolling body, no floating up and down distraction. APK 1.0.49/v815. Cache v810. */
+/* Navigation v808 (Joshua Dec 29 2026 screenshot): top and bottom navigation traded places fixed - book-flow strip back at chapter end, every Read child ordered, Listen bar under heading. APK 1.0.49/v815. Cache v808. */
+/* Navigation v807 (Joshua Dec 29 2026 screenshot): bottom duplicate Prev/Next removed - chapter Prev/Next one place only, the Prev / Choose reading text / Next row; chapter end keeps Note only. APK 1.0.49/v815. Cache v807. */
+/* Sticky v806 (Joshua Dec 29 2026 screenshot): highlighted step only on sticky - Word highlighted shows word info only, Root/Branch/Fruit same; sticky stack solid under On your radar, no bleed-through. APK 1.0.49/v815. Cache v807. */
+/* Fruit v805 (Joshua Dec 29 2026): typing area unblocked - On your radar and stickys disappear while typing in Fruit note, return on blur. APK 1.0.49/v815. Cache v807. */
+/* Backup v804 (Joshua Dec 29 2026): Backup text behind information buttons - Backup info and Three secrets info open the explanations; actions and status stand clean. Warnings at the decision point stay visible. APK 1.0.49/v815. Cache v804. */
+/* Settings v803 (Joshua Dec 29 2026): build paragraph behind a Build button - Settings opens clean, tap Build for change and version info. APK 1.0.49/v815. Cache v803. */
+/* Navigation v797 (Joshua Dec 29 2026, navigation concern): Study duplicate jump row removed - doors are the one entrance. APK 1.0.49/v815. Cache v797. */
+/* Navigation v798 (Joshua Dec 29 2026, navigation concern): Guide duplicate Mission door removed - one Mission entrance. APK 1.0.49/v815. Cache v798. */
+/* Navigation v799 (Joshua Dec 29 2026, navigation concern): one road back - Back to everywhere, Return retired. APK 1.0.49/v815. Cache v799. */
+/* Navigation v800 (Joshua Dec 29 2026, navigation concern): same words - Save to Journal everywhere, Save and note retired. APK 1.0.49/v815. Cache v800. */
+/* Navigation v801 (Joshua Dec 29 2026, navigation concern): place roads use tab words - Tap a word in Read, Write in Journal. APK 1.0.49/v815. Cache v801. */
 /* Navigation v802 (Joshua Dec 29 2026, navigation concern): navigation audit pinned in verify - doors, back words, save words counted. APK 1.0.36/v802. Cache v802. */
 /* Panel v788 (Joshua Dec 29 2026, fresh three, ChatGPT top 3 job 1): panel budget counts every visible control instance, duplicates included - what the reader sees is what counts. APK 1.0.35/v796. Cache v788. */
 /* Panel v789 (Joshua Dec 29 2026, fresh three, ChatGPT top 3 job 2): door destinations plain action first - see the original word, see related verses, live it and save a note; metaphor second. APK 1.0.35/v796. Cache v789. */
@@ -5212,9 +5213,9 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 814;
-const ANDROID_RELEASE = "1.0.48"; /* Reliability v698: one release identity pair */
-const ANDROID_WEB_BUILD = 814;
+const RADAR_BUILD = 815;
+const ANDROID_RELEASE = "1.0.49"; /* Reliability v698: one release identity pair */
+const ANDROID_WEB_BUILD = 815;
 /* Reliability v668: Guide names this copy build mid-task. */
 const guideBuildNoteEl = document.getElementById("guideBuildNote");
 /* Reliability v682: Settings top names this copy build too. */
@@ -13605,7 +13606,7 @@ if (els.themeToggle) els.themeToggle.addEventListener("click", () => {
    Text size, Bold text, Level, Easy reading, Prose reading - so updates
    stop moving muscle memory; verify pins the order. One-line change note
    shows only when this copy is newer than the last one seen here. */
-const CHANGE_NOTE = "New in this copy: every seed opens its own popup, and long Thayer and ISBE articles stand as section seeds — Close returns you exact."; /* Panel v814 */ /* Settings v775: one combined status line */
+const CHANGE_NOTE = "New in this copy: short forms stand as one organized seed, and the extract under an article stands as seeds — less scrolling, Close returns you exact."; /* Panel v815 */ /* Settings v775: one combined status line */
 (function paintChangeNote(){
   try {
     const seen = Number(localStorage.getItem("radar.seenBuild") || 0);
@@ -32484,8 +32485,9 @@ function capRefPillChain(root, noun) {
 }
 /* Abbreviation helpers: dictionary short forms in
    plain words at the point of use — <abbr> title on
-   the term itself, a visible "Short forms here" line
-   under the entry, and a retire-able ? lesson. These
+   the term itself, and one "Short forms here" seed
+   under the entry (Panel v815) whose popup explains
+   how the shorthand works, organized in groups. These
    name what the dictionary's shorthand means; they
    are never a parsing of this verse's form, which
    this copy does not carry (honest limit stands). */
@@ -32593,29 +32595,87 @@ function appendAbbrevText(parent, text, found) {
 }
 function appendAbbrevHint(parent, found) {
   if (!refUxOn() || !found || !found.length) return;
-  const line = document.createElement("p");
-  line.className = "note ref-abbrev-hint";
-  const shown = found.slice(0, 6);
-  const text = document.createElement("span");
-  text.textContent = "Short forms here: " + shown.map(t =>
-    t + " = " + REF_ABBREV_PLAIN[t].replace(/^[^—]+— /, ""))
-    .join("; ") +
-    (found.length > shown.length
-      ? "; and " + (found.length - shown.length) +
-        " more — tap the ? for the full list here."
-      : ".");
-  line.appendChild(text);
-  appendMicroTip(line,
-    "What these dictionary short forms mean",
-    "Dictionary shorthand in plain words: " +
-    found.map(t => t + " = " + REF_ABBREV_PLAIN[t])
-      .join("; ") +
-    ". Stem names like Qal and Hiphil here describe " +
-    "the dictionary's senses. The parsing of this " +
-    "verse's exact form stands in the Reference " +
-    "summary and the original-order ribbon.",
-    "ref-abbrev");
-  parent.appendChild(line);
+  /* Panel v815 (Joshua Dec 30 2026 screenshot:
+     "How does the short forms work. And can
+     they be organized. There's a lot of
+     scrolling here"): short forms no longer
+     stand as a line under the article. They
+     stand as one seed - tap it, its own popup
+     explains how the shorthand works and
+     names every short form in this entry,
+     organized in groups, plain words. Close
+     returns exact to the seed list. */
+  const body = document.createElement("div");
+  body.className = "ref-abbrev-body";
+  const intro = document.createElement("p");
+  intro.className = "note";
+  intro.textContent = "How short forms work: the " +
+    "old word books save space with shorthand " +
+    "\u2014 cf. means compare (look at this " +
+    "alongside), fig. means figuratively (in a " +
+    "picture sense). The dotted-underlined words " +
+    "in the article are these short forms. This " +
+    "seed names every one standing in this " +
+    "entry, organized below, in plain words. " +
+    "Stem names like Qal and Hiphil describe " +
+    "the dictionary's senses; the parsing of " +
+    "this verse's exact form stands in the " +
+    "Reference summary and the original-order " +
+    "ribbon.";
+  body.appendChild(intro);
+  const groups = [
+    ["Hebrew verb stems",
+     ["Qal", "Niphal", "Niph.", "Piel", "Pual",
+      "Hiphil", "Hiph.", "Hophal", "Hoph.",
+      "Hithpael", "Hithp."]],
+    ["Grammar forms",
+     ["ptcp.", "part.", "inf.", "impf.", "perf.",
+      "aor.", "fut.", "pres.", "subj.", "opt.",
+      "indic.", "imperat.", "act.", "pass.",
+      "mid.", "dep.", "nom.", "gen.", "dat.",
+      "acc.", "voc.", "sing.", "pl.", "masc.",
+      "fem.", "neut.", "pron.", "prep.", "adj.",
+      "adv.", "subst.", "trans.", "intrans.",
+      "causat.", "intens.", "emph.", "cstr.",
+      "absol."]],
+    ["Plain shorthand", null]
+  ];
+  const placed = new Set();
+  groups.forEach(([name, terms]) => {
+    const mine = found.filter(t =>
+      terms ? terms.includes(t) : !placed.has(t));
+    mine.forEach(t => placed.add(t));
+    if (!mine.length) return;
+    const head = document.createElement("p");
+    head.className = "ref-abbrev-group";
+    const strong = document.createElement("strong");
+    strong.textContent = name;
+    head.appendChild(strong);
+    body.appendChild(head);
+    const ul = document.createElement("ul");
+    ul.className = "ref-abbrev-list";
+    mine.forEach(t => {
+      const li = document.createElement("li");
+      const b = document.createElement("strong");
+      b.textContent = t;
+      const plain = REF_ABBREV_PLAIN[t] || "";
+      const bare = t.replace(/\.$/, "");
+      const rest = plain.startsWith(bare)
+        ? plain.replace(/^[^\u2014]+\u2014 /, "")
+        : plain;
+      li.append(b, document.createTextNode(
+        " \u2014 " + rest));
+      ul.appendChild(li);
+    });
+    body.appendChild(ul);
+  });
+  const row = document.createElement("div");
+  row.className = "seed-pill-row ref-abbrev-row";
+  row.appendChild(pointsPill(
+    "Short forms here (" + found.length + ") " +
+    "\u2014 dictionary shorthand in plain words",
+    body, "ref-abbrev-seed"));
+  parent.appendChild(row);
 }
 /* Lemma / transliteration split: orig data carries
    "translit lemma" (script tokens last); the lemma
@@ -35900,28 +35960,38 @@ function appendGeseniusStructured(body, text, num, extraCaution, sourceName) {
     p.append(b, document.createTextNode(value));
     wrap.appendChild(p);
   };
+  /* Panel v815 (Joshua Dec 30 2026: a lot of
+     scrolling here): the structured extract no
+     longer stands open under the article seeds.
+     Each part is its own seed - tap, its own
+     popup, Close back exact - so the article
+     popup is a seed list, not a scroll. */
+  const seedRow = (label, value, cls) => {
+    if (!value) return;
+    const p = document.createElement("p");
+    p.className = "heavy-note ges-row";
+    p.textContent = value;
+    wrap.appendChild(pointsPill(label, p,
+      "ges-seed" + (cls ? " " + cls : "")));
+  };
   const opening = clean.split(/(?<=\.)\s+/)[0];
-  row("Opening words (verbatim)", opening);
+  seedRow("Opening words (verbatim)", opening);
   const senses = clean.split(/(?:^|\s)(?=[1-9]\.\s)/)
     .map(t => t.trim()).filter(t => /^[1-9]\.\s/.test(t));
   if (senses.length >= 2) {
-    row("Numbered senses in this extract",
-      senses.map(t => t.replace(/\s*…$/, "")).join("  "));
+    senses.forEach(t => {
+      const n = (t.match(/^([1-9])\./) || [])[1];
+      seedRow("Numbered sense " + n +
+        " in this extract",
+        t.replace(/\s*…$/, ""));
+    });
   }
   const deriv = clean.split(/(?<=\.)\s+/)
     .filter(t => /\b(from|root|derived|akin|cognate)\b/i.test(t))
     .slice(0, 2);
   if (deriv.length) {
-    const det = document.createElement("details");
-    det.className = "ges-etymology";
-    const sum = document.createElement("summary");
-    sum.textContent =
-      "Derivation words in this extract (verbatim)";
-    const dp = document.createElement("p");
-    dp.className = "heavy-note ges-row";
-    dp.textContent = deriv.join(" ");
-    det.append(sum, dp);
-    wrap.appendChild(det);
+    seedRow("Derivation words in this extract " +
+      "(verbatim)", deriv.join(" "), "ges-etymology");
   }
   /* Drawer audit badge + compare toggle v269:
      checked badge jumps to the BDB senses pill;
@@ -36004,8 +36074,11 @@ function appendGeseniusStructured(body, text, num, extraCaution, sourceName) {
     });
   });
   badgeRow.append(badge, compareBtn);
-  wrap.appendChild(badgeRow);
-  wrap.appendChild(compareBox);
+  const compareWrap = document.createElement("div");
+  compareWrap.append(badgeRow, compareBox);
+  wrap.appendChild(pointsPill(
+    "Compare " + lexSource + " / " + sensesBook,
+    compareWrap, "ges-seed ges-compare-seed"));
   const citeMap = { Gen: "Genesis", Ex: "Exodus",
     Lev: "Leviticus", Num: "Numbers",
     Deut: "Deuteronomy", Josh: "Joshua",
@@ -36057,7 +36130,10 @@ function appendGeseniusStructured(body, text, num, extraCaution, sourceName) {
         jumpToRef([c.bi, c.ch, c.vs]));
       citeRow.appendChild(b);
     });
-    wrap.appendChild(citeRow);
+    wrap.appendChild(pointsPill(
+      "Citations in this extract (" +
+      cites.length + ")", citeRow,
+      "ges-seed ges-cite-seed"));
   }
   /* Gesenius caution pill v455 (Joshua Dec 27
      2026, 6:16 PM screenshot: "Can this info
@@ -49915,7 +49991,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v814";
+const OFFLINE_CACHE = "radar-reference-completion-v815";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library

@@ -8323,3 +8323,12 @@ html[data-easy="on"] .study-jump{min-height:48px}
 /* Panel v814: article section seeds stand as seed rows inside the article popup. */
 .article-seeds-intro{margin:0 0 10px}
 .article-seed-head{max-width:100%}
+
+/* Panel v815: short forms organized seed; structured extract seeds stand as seed rows, article popup stays a seed list. */
+.ref-abbrev-row{justify-content:center}
+.ref-abbrev-seed .learn-more-pill,.ges-seed .learn-more-pill{min-height:52px}
+html[data-easy="on"] .ref-abbrev-seed .learn-more-pill,html[data-easy="on"] .ges-seed .learn-more-pill{min-height:64px}
+.ref-abbrev-group{margin:14px 0 4px}
+.ref-abbrev-list{margin:0 0 8px;padding-left:1.4em;line-height:1.65}
+.ref-abbrev-list li{margin:0 0 6px}
+.ges-structured .learn-more{display:block;text-align:center;margin:0 0 8px}
