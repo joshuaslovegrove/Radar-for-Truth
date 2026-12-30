@@ -107,7 +107,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
       <button id="settingsBuildBtn" class="btn secondary-action settings-build-btn" type="button" aria-expanded="false" aria-controls="settingsBuildInfo">Build</button>
       <div id="settingsBuildInfo" class="settings-build-info hidden">
         <p class="note hidden" id="changeNote" role="status"></p>
-        <p class="note" id="settingsBuildNote">This copy: Web v808. Android 1.0.42 carries Web v808 — the same build, no skew. Scripture and your place are unaffected.</p>
+        <p class="note" id="settingsBuildNote">This copy: Web v809. Android 1.0.43 carries Web v809 — the same build, no skew. Scripture and your place are unaffected.</p>
       </div>
       <p class="settings-group-head">Everyday reading — text size and Level first</p> <!-- Settings v790/v796 -->
       <div id="settingsReadingBody" class="settings-reading-open settings-core" role="group" aria-label="Reading settings">
@@ -2952,6 +2952,8 @@ What happened, or what I wish for:</textarea>
        Close return to the exact reading place. -->
   <p id="panelCrumb" class="panel-crumb" role="status"></p> <!-- Panel v793 breadcrumb -->
   <div id="panelVerse" class="panel-verse hidden" aria-label="Verse on your radar"></div>
+  <!-- Panel v809 (Joshua Dec 29 2026): the four boxes stand solid in this dock under On your radar, outside the scrolling body - no floating up and down. -->
+  <div id="panelJumpDock" class="panel-jump-dock"></div>
   <!-- Panel navigation ease v116 (Joshua, Dec 24
        2026, 10:09 PM: "I would say don't worry
        about having mode buttons in panel"). The

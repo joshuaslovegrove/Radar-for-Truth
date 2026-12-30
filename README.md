@@ -12217,3 +12217,6 @@ included; older build order stands above.
 
 ## v808 Navigation
 - v808 Navigation: top and bottom navigation back in their places — the book-flow strip (previous book / where you stand / next book) had no flex order and floated to the top of Read; it stands at the chapter end again. Listen bar, print sheet, and print footer ordered too, so every Read child holds a place.
+
+## v809 Panel boxes solid
+- v809 Panel: the four boxes (Word / Root / Branch / Fruit) stand solid in a dock under On your radar, in fixed panel chrome outside the scrolling body — they no longer float up and down while scrolling. The highlighted-step info line stands with them; typing in Fruit still clears the dock with On your radar.
