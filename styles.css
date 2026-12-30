@@ -8380,3 +8380,17 @@ html[data-easy="on"] .ref-abbrev-seed .learn-more-pill,html[data-easy="on"] .ges
 .auditor-anchor-hit{outline:3px solid currentColor;outline-offset:4px}
 .request-troubleshooting{margin:12px 0}
 @media print{.tier-provenance-seed,.guided-export{display:none !important}}
+
+/* Compare popup v823: Compare KJV, Word-by-word,
+   and Connections stand in the capped seed popup
+   (own scroll, header + Close always visible);
+   the verse card behind never stretches. BSB
+   anchor pins at the popup scroll top. */
+.compare-kjv{text-align:left}
+.seed-popup-slot .word-by-word{margin-top:0}
+.seed-popup-slot .verse-connections{flex-basis:auto}
+.compare-kjv-label{margin:14px 0 2px;font-weight:bold;font-size:.85em;letter-spacing:.04em;color:var(--muted)}
+.compare-kjv-label:first-child{margin-top:2px}
+.compare-kjv .tier-verse{margin:2px 0 6px}
+.compare-kjv .tier-provenance-seed{display:block;margin:10px 0 0;min-height:40px;padding:6px 14px;font-size:.9em}
+.compare-kjv-copy{display:block;margin:10px 0 2px;min-height:40px;padding:6px 14px;font-size:.9em}
