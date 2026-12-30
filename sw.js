@@ -1,4 +1,4 @@
-/* Smooth v828: Word/Root/Branch friction smoothed, visuals labeled. Cache v828. */
+/* Study seeds v829: Study doors open capped popups, less scrolling. Cache v829. */
 /* Cognitive quiet v827: Compare hierarchy, Word-by-word grouping, picker anchor. Cache v827. */
 /* Usability v825: Level micro-label, phone Word-by-word two-up. Cache v825. */
 /* Desktop frame v824: one 820px frame at >=760px, Read rows one reading column, verses 60ch, Prev/Next fixed pair. Cache v824. */
@@ -1034,7 +1034,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v828";
+const CACHE = "radar-reference-completion-v829";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
@@ -1114,7 +1114,7 @@ self.addEventListener("activate", e => {
          claim() already fired. */
       try {
         client.postMessage({ type: "radar-build-active",
-          build: 828 });
+          build: 829 });
       } catch (e) { /* tab already gone */ }
     })).catch(() => {})));
 });

@@ -1,3 +1,4 @@
+/* Study seeds v829 (Joshua Dec 30 2026: "Study tab needs the seeds and popup system. It make you do a lot of scrolling there"): four doors are seeds opening capped popups (door body moves in live, returns home hidden); seeds inside open nested popups; previews at stack-full swap top and Close reopens exact; chosen sections/concordance/ebooks present in popup with one heading, Close returns to door+seed popup exact; collections seed popup; Your place compact. Sweep folds: Compare title names surface, Backup/Three-secrets info popups. APK 1.0.63/v829. Cache v829. */
 /* Smooth v828 (Joshua Dec 30 2026, Word/Root/Branch friction, smooth it all; seed popup system settled, untouched): stage lands top, verse one line Root/Branch, Fruit anchor + typing returns verse, quiet tip/teacher, crumb names stage + flow line, duplicate labels rest, Guided Open-all Word only, untraced tip honest, Prev/Next beside Save, Kid meaning first, trace-status shape line, Branch spread, sense bars. APK 1.0.62/v828. Cache v828. Carried: Cognitive quiet v827, Usability v826, Usability v825. */
 /* Usability v825 (Joshua Dec 30 2026, Gemini usability review, "Fix what's real"): Level micro-label in Settings — "Study depth — BSB text stays exact" (Guide and panel Level popup already said it plainly); phone Word-by-word two-up for short entries below 760px, long entries span whole, order/wording intact, desktop two columns unchanged. APK 1.0.59/v825. Cache v825. */
 /* Desktop frame v824 (Joshua Dec 30 2026 Chromebook Genesis 1:31: "desktop mode / go through everything and find trouble spots"): one 820px frame at >=760px for main/topbar/tabs/footer/panel inner/docks, Read rows share one 680px reading column, verses 60ch centered, Prev/Next fixed pair, Overview + Clean page grouped, Search re-centered, Journal Save capped, topbar inset specificity fixed. Phone below 760 untouched; seed popups keep 780 cap. APK 1.0.58/v824. Cache v824. */
@@ -5224,9 +5225,9 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 828;
-const ANDROID_RELEASE = "1.0.62"; /* Reliability v698: one release identity pair */
-const ANDROID_WEB_BUILD = 828;
+const RADAR_BUILD = 829;
+const ANDROID_RELEASE = "1.0.63"; /* Reliability v698: one release identity pair */
+const ANDROID_WEB_BUILD = 829;
 /* Reliability v668: Guide names this copy build mid-task. */
 const guideBuildNoteEl = document.getElementById("guideBuildNote");
 /* Reliability v682: Settings top names this copy build too. */
@@ -5259,11 +5260,26 @@ function setBackupInfo(btnId, infoId, open) {
   info.classList.toggle("hidden", !open);
   btn.setAttribute("aria-expanded", open ? "true" : "false");
 }
-[["backupInfoBtn", "backupInfo"], ["secretsInfoBtn", "threeSecretMap"]].forEach(([btnId, infoId]) => {
+[["backupInfoBtn", "backupInfo", "Backup info"],
+ ["secretsInfoBtn", "threeSecretMap", "Three secrets info"]]
+ .forEach(([btnId, infoId, label]) => {
   const btn = document.getElementById(btnId);
   if (btn) btn.addEventListener("click", () => {
     const info = document.getElementById(infoId);
-    setBackupInfo(btnId, infoId, !!info && info.classList.contains("hidden"));
+    if (!info) return;
+    /* v829 sweep: info stands in its own popup,
+       visible at once; Close returns exact. */
+    btn.setAttribute("aria-expanded", "true");
+    btn.setAttribute("aria-haspopup", "dialog");
+    const nested = !!(seedPopupState &&
+      seedPopupState.body.contains(btn));
+    const ok = openSeedPopup(btn, info, label, () => {
+      btn.setAttribute("aria-expanded", "false");
+    }, nested ? { nested: true } : undefined);
+    if (!ok) {
+      setBackupInfo(btnId, infoId,
+        info.classList.contains("hidden"));
+    }
   });
 });
 /* Guide v776: build note one home - Settings only. */
@@ -13550,7 +13566,7 @@ if (els.themeToggle) els.themeToggle.addEventListener("click", () => {
    Text size, Bold text, Level, Easy reading, Prose reading - so updates
    stop moving muscle memory; verify pins the order. One-line change note
    shows only when this copy is newer than the last one seen here. */
-const CHANGE_NOTE = "New in this copy: Word, Root, and Branch run smoother \u2014 each stage lands at its top, the verse rests at one line in Root and Branch, and Fruit opens on the exact verse with the note ready, and seeds that take you somewhere bring you back to that same popup."; /* Smooth v828 */ /* Settings v775: one combined status line */
+const CHANGE_NOTE = "New in this copy: the Study tab runs on seeds and popups \u2014 each door opens its own popup, Root starts with the original word, and the Sources box rests, so there is far less scrolling; Close brings you back to the exact seed."; /* Study seeds v829 */ /* Settings v775: one combined status line */
 (function paintChangeNote(){
   try {
     const seen = Number(localStorage.getItem("radar.seenBuild") || 0);
@@ -14394,39 +14410,103 @@ function orderStudyDoors() {
     if (door) wrap.appendChild(door);
   });
 }
+let studyDoorPopup = null;
 function paintStudyDoors() {
   orderStudyDoors();
   const orderNote = document.getElementById("studyOrderNote");
-  if (orderNote) orderNote.textContent = "Doors are ordered for " + MODE_LABELS[diveMode] + " Level — the order changes with Level, same doors.";
+  if (orderNote) orderNote.textContent = "Doors are ordered for " + MODE_LABELS[diveMode] + " Level — tap a door, its seeds open in a popup.";
   document.querySelectorAll("[data-study-door-btn]")
     .forEach(btn => {
       const name = btn.dataset.studyDoorBtn;
-      const open = studyDoorsOpen.has(name);
+      const open = studyDoorPopup === name;
       btn.setAttribute("aria-expanded",
         open ? "true" : "false");
+      btn.setAttribute("aria-haspopup", "dialog");
+      btn.setAttribute("aria-controls", "seedPopup");
       btn.classList.toggle("open", open);
       const state = btn.querySelector(
         ".study-door-state");
       if (state) state.textContent =
-        open ? "Close \u25be" : "Open \u25b8";
+        open ? "Open \u25be" : "Open \u25b8";
       const body = $("studyDoor-" + name);
-      if (body) body.classList.toggle("hidden", !open);
+      /* v829: door body lives in its popup or rests
+         hidden at home — never inline scroll. */
+      if (body && !body.closest("#seedPopup")) {
+        body.classList.add("hidden");
+      }
     });
+}
+function openStudyDoorPopup(name, btn) {
+  const body = $("studyDoor-" + name);
+  if (!body) return;
+  paintStudySeeds();
+  if (name === "think" &&
+      typeof paintSeedGarden === "function") {
+    paintSeedGarden();
+  }
+  const titleEl = btn.querySelector("strong");
+  const title = titleEl
+    ? titleEl.textContent.trim() : "Study";
+  studyDoorPopup = name;
+  studyPopupScrollY = window.scrollY || 0;
+  if (!studyPopupPrevOverflow) {
+    studyPopupPrevOverflow = {
+      html: document.documentElement.style.overflow,
+      body: document.body.style.overflow
+    };
+  }
+  document.documentElement.style.overflow = "hidden";
+  document.body.style.overflow = "hidden";
+  paintStudyDoors();
+  const ok = openSeedPopup(btn, body, title, () => {
+    if (studyDoorPopup === name) studyDoorPopup = null;
+    if (!seedPopupState && studyPopupPrevOverflow) {
+      document.documentElement.style.overflow =
+        studyPopupPrevOverflow.html;
+      document.body.style.overflow =
+        studyPopupPrevOverflow.body;
+      studyPopupPrevOverflow = null;
+    }
+    paintStudyDoors();
+    paintStudySeeds();
+  });
+  if (!ok) {
+    studyDoorPopup = null;
+    paintStudyDoors();
+  }
 }
 function setupStudyDoors() {
   document.querySelectorAll("[data-study-door-btn]")
     .forEach(btn => {
       btn.addEventListener("click", () => {
-        const name = btn.dataset.studyDoorBtn;
-        if (studyDoorsOpen.has(name)) {
-          studyDoorsOpen.delete(name);
-        } else studyDoorsOpen.add(name);
-        paintStudyDoors();
+        openStudyDoorPopup(btn.dataset.studyDoorBtn, btn);
       });
     });
+  /* v829: collections is a seed too. */
+  const fold = $("collectionsFold");
+  if (fold && !fold.dataset.seedPopupWired) {
+    fold.dataset.seedPopupWired = "1";
+    const summary = fold.querySelector("summary");
+    if (summary) {
+      summary.setAttribute("aria-haspopup", "dialog");
+      summary.addEventListener("click", e => {
+        e.preventDefault();
+        const body = $("collectionsBody");
+        if (!body) return;
+        if (typeof paintCollections === "function") {
+          paintCollections();
+        }
+        openSeedPopup(summary, body,
+          "My collections — Worth revisiting",
+          () => { fold.open = false; });
+      });
+    }
+  }
   paintStudyDoors();
 }
 let studyPopupChoosing = false;
+let studyPopupRoad = false;
+let studyChoiceReturn = null;
 let studyPopupScrollY = 0;
 let studyPopupPrevOverflow = null;
 function paintStudySeeds() {
@@ -14469,11 +14549,6 @@ function paintStudySeeds() {
     diveMode === "kid"
       ? "Word treasure, Guided Trails, Reading Plans \u2014 start or continue"
       : "Quiet Read, Guided Trails, Reading Plans \u2014 start or continue";
-  if (studyOpenSeed &&
-      studyOpenSeed !== studyDoorSeedSeen) {
-    const door = STUDY_DOOR_OF_SEED[studyOpenSeed];
-    if (door) studyDoorsOpen.add(door);
-  }
   studyDoorSeedSeen = studyOpenSeed;
   paintStudyDoors();
   const seedsNote = $("studySeedsNote");
@@ -14577,7 +14652,13 @@ function studyPopupChoice(title, detail, state, action, selected, opts) {
     btn.addEventListener("click", () => {
       studyPopupChoosing = true;
       closeAllSeedPopups(false);
-      action();
+      /* v829: remember door+seed layers so the
+         chosen section popup Close returns there. */
+      studyChoiceReturn = seedPopupReturn;
+      studyPopupRoad = true;
+      try { action(); } finally {
+        studyPopupRoad = false;
+      }
     });
   }
   return btn;
@@ -14605,10 +14686,35 @@ function focusStudyTarget(el) {
 }
 function openNestedStudyPopup(head, body, label) {
   head.setAttribute("aria-expanded", "true");
-  const opened = openSeedPopup(head, body, label, () => {
+  const done = () =>
     head.setAttribute("aria-expanded", "false");
-  }, { nested: true });
-  if (!opened) head.setAttribute("aria-expanded", "false");
+  /* v829: door popup + seed popup fills the stack;
+     a preview swaps the seed popup out and Close
+     reopens it exact — never a maze, place kept. */
+  if (seedPopupStack.length >= 2) {
+    const top = seedPopupState;
+    const slot = document.querySelector(
+      "#seedPopup .seed-popup-slot");
+    const topScroll = slot ? slot.scrollTop : 0;
+    closeSeedPopup(false);
+    const ok = openSeedPopup(head, body, label, () => {
+      done();
+      openSeedPopup(top.head, top.body, top.label,
+        top.onClose, { nested: true });
+      const slot2 = document.querySelector(
+        "#seedPopup .seed-popup-slot");
+      if (slot2) slot2.scrollTop = topScroll;
+    }, { nested: true });
+    if (!ok) {
+      done();
+      openSeedPopup(top.head, top.body, top.label,
+        top.onClose, { nested: true });
+    }
+    return ok;
+  }
+  const opened = openSeedPopup(head, body, label, done,
+    { nested: true });
+  if (!opened) done();
   return opened;
 }
 function studyPreviewBody(introText) {
@@ -14998,6 +15104,11 @@ function openConcordance(word, opts) {
   if (els.studySubHead) els.studySubHead.classList.add("hidden");
   renderConcordance(word || "");
   paintStudySeeds();
+  if (studyPopupRoad) {
+    presentStudyInPopup($("studySeedPanel-concordance"),
+      "Concordance — follow a word",
+      studySeedHead("concordance"));
+  }
   if (concordanceReturn) {
     const back = concordanceReturn;
     setReturn(back.label, () => {
@@ -15834,6 +15945,11 @@ function openEbooks(page, bookId) {
   if (els.studySubHead) els.studySubHead.classList.add("hidden");
   renderEbooks(typeof page === "number" ? page : undefined, bookId);
   paintStudySeeds();
+  if (studyPopupRoad) {
+    presentStudyInPopup($("studySeedPanel-ebooks"),
+      "Ebooks — stories that teach",
+      studySeedHead("ebooks"));
+  }
   focusStudyTarget($("studySeedPanel-ebooks"));
 }
 function buildStudyPopupBody(seed) {
@@ -16120,22 +16236,23 @@ function buildStudyPopupBody(seed) {
   return body;
 }
 function openStudySeedPopup(seed, pill) {
-  /* No repaint underneath: popup choices read current
-     progress directly; pill progress already paints
-     when Study or a section renders. */
   const body = buildStudyPopupBody(seed);
   studyPopupSeed = seed;
   studyPopupChoosing = false;
-  studyPopupScrollY = window.scrollY || 0;
-  studyPopupPrevOverflow = {
-    html: document.documentElement.style.overflow,
-    body: document.body.style.overflow
-  };
+  const nested = !!(seedPopupState &&
+    seedPopupState.body.contains(pill));
+  if (!nested) studyPopupScrollY = window.scrollY || 0;
+  if (!studyPopupPrevOverflow) {
+    studyPopupPrevOverflow = {
+      html: document.documentElement.style.overflow,
+      body: document.body.style.overflow
+    };
+  }
   document.documentElement.style.overflow = "hidden";
   document.body.style.overflow = "hidden";
   paintStudySeeds();
   openSeedPopup(pill, body, STUDY_SEED_TITLES[seed] || "Study", () => {
-    if (studyPopupPrevOverflow) {
+    if (!seedPopupState && studyPopupPrevOverflow) {
       document.documentElement.style.overflow =
         studyPopupPrevOverflow.html;
       document.body.style.overflow =
@@ -16146,14 +16263,11 @@ function openStudySeedPopup(seed, pill) {
     studyPopupSeed = null;
     studyPopupChoosing = false;
     paintStudySeeds();
-    /* Dismissing returns to the exact Study place:
-       no scroll, no re-render underneath. Choosing
-       is the one road that travels on purpose. */
-    if (!choosing &&
+    if (!choosing && !seedPopupState &&
         Math.abs((window.scrollY || 0) - studyPopupScrollY) > 1) {
       window.scrollTo({ top: studyPopupScrollY, behavior: "auto" });
     }
-  });
+  }, nested ? { nested: true } : undefined);
 }
 function setupStudySeeds() {
   /* Move each section inside its seed panel once;
@@ -16178,6 +16292,65 @@ function setupStudySeeds() {
       });
     });
   paintStudySeeds();
+}
+
+/* Study seeds v829: a chosen Study section stands
+   in its own capped popup, one heading (the popup
+   title), fold/sub heads rest. Close returns to
+   the door+seed popup exact; navigation close
+   snapshots for the road back as v828 stands. */
+function presentStudyInPopup(node, label, head) {
+  if (!node) return false;
+  const homeParent = node.parentNode;
+  const homeNext = node.nextSibling;
+  const wrap = document.createElement("div");
+  wrap.className = "study-section-popup";
+  node.classList.remove("hidden");
+  node.classList.add("study-in-popup");
+  wrap.appendChild(node);
+  const savedReturn = studyChoiceReturn;
+  studyChoiceReturn = null;
+  if (!studyPopupPrevOverflow) {
+    studyPopupPrevOverflow = {
+      html: document.documentElement.style.overflow,
+      body: document.body.style.overflow
+    };
+  }
+  document.documentElement.style.overflow = "hidden";
+  document.body.style.overflow = "hidden";
+  const ok = openSeedPopup(head, wrap, label, () => {
+    node.classList.remove("study-in-popup");
+    node.classList.add("hidden");
+    if (homeParent) {
+      if (homeNext && homeNext.parentNode === homeParent) {
+        homeParent.insertBefore(node, homeNext);
+      } else homeParent.appendChild(node);
+    }
+    if (!seedPopupState && studyPopupPrevOverflow) {
+      document.documentElement.style.overflow =
+        studyPopupPrevOverflow.html;
+      document.body.style.overflow =
+        studyPopupPrevOverflow.body;
+      studyPopupPrevOverflow = null;
+    }
+    showStudyDashboard();
+    /* Reader Close (no navigation snapshot) returns
+       to the door+seed popup; navigation keeps its
+       own snapshot for the road back. */
+    if (!seedPopupReturn && savedReturn &&
+        savedReturn.layers && savedReturn.layers.length) {
+      restoreSeedPopupReturn(savedReturn);
+    }
+  });
+  if (!ok) {
+    node.classList.remove("study-in-popup");
+    if (homeParent) homeParent.appendChild(node);
+  }
+  return ok;
+}
+function studySeedHead(seed) {
+  return document.querySelector(
+    '[data-study-seed="' + seed + '"]');
 }
 function showStudyDashboard() {
   if (typeof setupQuietRead === "function") setupQuietRead();
@@ -16226,6 +16399,13 @@ function openStudySection(id) {
   paintStudySeeds();
   if (studyFolds[id]) studyFolds[id].set(true);
   renderStudySection(id);
+  if (studyPopupRoad && sec) {
+    if (els.studySubHead) {
+      els.studySubHead.classList.add("hidden");
+    }
+    presentStudyInPopup(sec, STUDY_LABELS[id],
+      studySeedHead(studyOpenSeed));
+  }
 }
 function setupStudyFolds() {
   const labels = STUDY_LABELS;
@@ -17283,9 +17463,12 @@ function showView(view, keepReturn, opts) {
   }
   if (view === "read") scheduleNextChapterPrefetch();
   currentTabView = shown;
-  if (opts.tabNav && shown !== "read" &&
-      tabScrollMemory[shown] != null) {
-    const y = tabScrollMemory[shown];
+  if (opts.tabNav && shown !== "read") {
+    /* v829 sweep: a tab first opens at its top,
+       never at Read's scroll (Study/Guide landed
+       mid-page); remembered tab scroll still wins. */
+    const y = tabScrollMemory[shown] != null
+      ? tabScrollMemory[shown] : 0;
     window.scrollTo({ top: y, behavior: "auto" });
     if (typeof requestAnimationFrame === "function") {
       requestAnimationFrame(() =>
@@ -23121,7 +23304,7 @@ function openCompareKJV(pill, b, c, v, ref, btn) {
   loading.setAttribute("role", "status");
   loading.textContent = "Loading KJV\u2026";
   box.appendChild(loading);
-  openSeedPopup(btn, box, ref,
+  openSeedPopup(btn, box, "Compare KJV \u2014 " + ref,
     () => btn.setAttribute("aria-expanded", "false"));
   ensureKJV(b).then(() => {
     if (!box.isConnected) return;
@@ -30047,6 +30230,33 @@ function applySimplePanel(node) {
   }
   /* Panel v763: lock line cut; button says it. */
   body.querySelectorAll(".guided-lock-line").forEach(el => el.remove());
+  /* Study seeds v829 Root/Branch simplify (Joshua:
+     too much scrolling in Root, same Branch):
+     original word first in Root, drawer seeds next,
+     glance extras after; drawer head rows rest
+     (dock names the stage); Branch spread and
+     related seeds first, extras after. Evidence
+     reachable behind the same seeds, labels stand. */
+  [root, branch].forEach(door => {
+    const drawerBody = door.body.querySelector(
+      ".drawer-body");
+    const drawerRow = door.body.querySelector(
+      ".drawer-row");
+    if (drawerRow) drawerRow.classList.add("hidden");
+    if (drawerBody) door.body.prepend(drawerBody);
+  });
+  const heb = glance.querySelector(".hebrew");
+  if (heb && !root.body.querySelector(".root-head-line")) {
+    const headLine = document.createElement("p");
+    headLine.className = "root-head-line";
+    headLine.textContent = [...heb.childNodes]
+      .filter(n => n.nodeType === 3 || !(n.classList && n.classList.contains("micro-tip-wrap")))
+      .map(n => n.textContent).join(" ").trim()
+      .replace(/\s+/g, " ").slice(0, 120);
+    headLine.setAttribute("aria-label",
+      "Original word: " + headLine.textContent);
+    root.body.prepend(headLine);
+  }
   showOnly("seed"); /* Panel v811: Plain sense only first */
   /* Empty shells left behind rest. */
   [...body.querySelectorAll(":scope > .panel-bridges, " +
@@ -32748,138 +32958,39 @@ function refSourceName(head) {
     (head.textContent || "Source").trim().slice(0, 28);
 }
 function buildRefSourceBar(drawerBody) {
+  /* Study seeds v829 (Joshua Dec 30 2026 Root
+     screenshot: "Sources box doesn't really need
+     to be there. It just creates more unnecessary
+     scrolling"): the Sources box rests. Its chips
+     duplicated the source seeds standing below;
+     Expand all was its only unique road, so one
+     quiet Expand all row stands, no box, no chips,
+     no title. Every source seed below keeps its
+     own popup and exact return. */
   const bar = document.createElement("div");
-  bar.className = "ref-source-bar";
-  bar.setAttribute("role", "group");
-  bar.setAttribute("aria-label",
-    "Reference sources — jump to a source, or " +
-    "expand or collapse all sources");
-  const headRow = document.createElement("div");
-  headRow.className = "ref-source-head";
-  const title = document.createElement("span");
-  title.className = "ref-source-title";
-  title.textContent = "Sources";
-  headRow.appendChild(title);
-  appendMicroTip(headRow,
-    "How the source jump bar works",
-    "Every source for this word stands behind its " +
-    "own pill below — senses, dictionaries, " +
-    "lexicon, encyclopedia, context, each labeled " +
-    "with its year. Tap a chip here to open that " +
-    "source inline below. Expand all stands every source " +
-    "open in one scroll to compare — chips then " +
-    "jump within the scroll — and Collapse all " +
-    "folds them back behind their pills. Six " +
-    "chips show first; “+N more” reveals the rest.",
-    "ref-source-bar");
-  /* Level hierarchy v512: one toggle pill at
-     the top of the Root stack. */
+  bar.className = "ref-source-bar ref-expand-row";
   const expandBtn = document.createElement("button");
   expandBtn.type = "button";
   expandBtn.className = "pill ref-expand-btn";
   expandBtn.addEventListener("click", () =>
     setHeavyExpandAll(!heavyExpandAll));
-  headRow.append(expandBtn);
-  const chips = document.createElement("div");
-  chips.className = "pill-row ref-source-chips";
-  chips.setAttribute("role", "group");
-  chips.setAttribute("aria-label",
-    "Jump to a source for this word");
-  bar.append(headRow, chips);
-  let chipsExpanded = false;
+  bar.appendChild(expandBtn);
   let everConnected = false;
-  let lastChipSig = null;
   const paint = () => {
     if (bar.isConnected) everConnected = true;
     else if (everConnected) return false;
     expandBtn.textContent = heavyExpandAll
-      ? "Collapse all" : "Expand all";
+      ? "Collapse all sources" : "Expand all sources";
     expandBtn.setAttribute("aria-pressed",
       heavyExpandAll ? "true" : "false");
     expandBtn.setAttribute("aria-label", heavyExpandAll
       ? "Collapse all lexicon and commentary back " +
-        "behind their pills"
-      : "Expand all lexicon and commentary inside " +
-        "this popup to compare in one scroll");
+        "behind their seeds"
+      : "Expand all lexicon and commentary to " +
+        "compare in one scroll");
     expandBtn.classList.toggle("selected", heavyExpandAll);
-    const heads = [...drawerBody.querySelectorAll(
-      ".seed-pill-row > button.seed-pill")]
-      .filter(h => !bar.contains(h));
-    const sig = heads.map(h =>
-      h.className + "|" + h.textContent).join("~") +
-      "#" + heavyExpandAll + "#" + chipsExpanded;
-    if (sig === lastChipSig) return true;
-    lastChipSig = sig;
-    chips.innerHTML = "";
-    if (!heads.length) {
-      const wait = document.createElement("span");
-      wait.className = "note ref-source-wait";
-      wait.textContent = "Sources loading…";
-      chips.appendChild(wait);
-      return true;
-    }
-    const overflow = heads.length - REF_PILL_CAP;
-    const shown = chipsExpanded || overflow <= 0
-      ? heads : heads.slice(0, REF_PILL_CAP);
-    shown.forEach(head => {
-      const chip = document.createElement("button");
-      chip.type = "button";
-      chip.className = "pill ref-source-chip";
-      chip.textContent = refSourceName(head);
-      chip.setAttribute("aria-label", heavyExpandAll
-        ? "Jump to " + refSourceName(head) +
-          " in this scroll"
-        : "Open " + refSourceName(head));
-      chip.addEventListener("click", () => {
-        if (heavyExpandAll) {
-          const slot = head.closest(".seed-popup-slot");
-          const rowEl = head.closest(".seed-pill-row") || head;
-          if (slot) {
-            slot.scrollTop +=
-              rowEl.getBoundingClientRect().top -
-              slot.getBoundingClientRect().top -
-              bar.offsetHeight - 8;
-          } else {
-            rowEl.scrollIntoView({ block: "start" });
-          }
-        } else if (head.getAttribute("aria-expanded") !==
-            "true") {
-          head.click();
-        }
-      });
-      chips.appendChild(chip);
-    });
-    if (overflow > 0) {
-      const more = document.createElement("button");
-      more.type = "button";
-      more.className = "pill ref-pill-more";
-      more.textContent = chipsExpanded
-        ? "Show fewer sources"
-        : "+" + overflow + " more sources";
-      more.setAttribute("aria-expanded",
-        chipsExpanded ? "true" : "false");
-      more.setAttribute("aria-label", chipsExpanded
-        ? "Show fewer source chips — back to the first " +
-          REF_PILL_CAP
-        : "Show " + overflow + " more source chips — " +
-          heads.length + " sources in all");
-      more.addEventListener("click", () => {
-        chipsExpanded = !chipsExpanded;
-        paint();
-      });
-      chips.appendChild(more);
-    }
     return true;
   };
-  let queued = false;
-  const observer = new MutationObserver(mutations => {
-    if (mutations.every(m => bar.contains(m.target))) return;
-    if (queued) return;
-    queued = true;
-    setTimeout(() => { queued = false; paint(); }, 0);
-  });
-  observer.observe(drawerBody,
-    { childList: true, subtree: true });
   refSourceBarPaints.push(paint);
   paint();
   return bar;
@@ -34626,8 +34737,16 @@ function appendDictionaryEntries(drawer, label, forms, origin, kind) {
         dictPill.body.appendChild(refGuideLine(
           REF_GUIDE_LINES["dict-" + src.kind]));
       }
-      dictPill.body.appendChild(body);
-      appendAbbrevHint(dictPill.body, dictFound);
+      /* Study seeds v829 (Joshua: Smith and Easton
+         both need a good seed system): long entries
+         stand as section seeds inside the capped
+         popup like Thayer/ISBE v814, wording whole;
+         short entries stand whole. */
+      if (!appendArticleSeeds(dictPill.body, hit.text,
+          src.name, "dictionary")) {
+        dictPill.body.appendChild(body);
+        appendAbbrevHint(dictPill.body, dictFound);
+      }
       dictPill.body.appendChild(note);
     }).catch(() => {
       const p = document.createElement("p");
@@ -40420,8 +40539,16 @@ function appendUntracedDictionary(parent, word) {
           ? " — second voice" : "") +
           " — \u201c" + hit.key + "\u201d, full reachable entry",
         { freshClosed: true, popup: true });
-      dictPill.body.appendChild(body);
-      appendAbbrevHint(dictPill.body, dictFound);
+      /* Study seeds v829 (Joshua: Smith and Easton
+         both need a good seed system): long entries
+         stand as section seeds inside the capped
+         popup like Thayer/ISBE v814, wording whole;
+         short entries stand whole. */
+      if (!appendArticleSeeds(dictPill.body, hit.text,
+          src.name, "dictionary")) {
+        dictPill.body.appendChild(body);
+        appendAbbrevHint(dictPill.body, dictFound);
+      }
       dictPill.body.appendChild(note);
     }).catch(() => {
       if (!srcSlot.isConnected) return;
@@ -50131,7 +50258,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v828";
+const OFFLINE_CACHE = "radar-reference-completion-v829";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
