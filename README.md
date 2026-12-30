@@ -12083,3 +12083,9 @@ included; older build order stands above.
 - v707 Panel (Joshua Dec 29 2026, Meta six, Job 4 of 6): Unlock renamed Open all word tools — free, no account on the control, no paywall read; Guided locks stay. APK 1.0.21/v709. Cache v707.
 - v708 Study (Joshua Dec 29 2026, Meta six, Job 5 of 6): Study door task success in the first-reader sitting, no tracking, cut/merge only observed failures. APK 1.0.21/v709. Cache v708.
 - v709 Evidence (Joshua Dec 29 2026, Meta six, Job 6 of 6): uncertain split by type — mapping uncertain, meaning not guessed; Plain sense author/review status at point of use. APK 1.0.21/v709. Cache v709.
+- v710 Evidence (Joshua Dec 29 2026, ChatGPT six, Job 1 of 6): uncertainty routes aligned — mapping uncertain, meaning not guessed in panel/share/jot/trail/copy/print/Kid; meaning-uncertain named apart. APK 1.0.22/v715. Cache v710.
+- v711 Accessibility (Joshua Dec 29 2026, ChatGPT six, Job 2 of 6): AT journey record fields per platform; real-device gate still open, no pass claimed. APK 1.0.22/v715. Cache v711.
+- v712 Ease (Joshua Dec 29 2026, ChatGPT six, Job 3 of 6): terminology scan broadened to dive variants across reader copy with fixtures. APK 1.0.22/v715. Cache v712.
+- v713 Panel (Joshua Dec 29 2026, ChatGPT six, Job 4 of 6): Open all word tools Starter/Everything-open states checked; free, no account, no unfold, no Level change. APK 1.0.22/v715. Cache v713.
+- v714 Study (Joshua Dec 29 2026, ChatGPT six, Job 5 of 6): Study door tasks record success/wrong turns/pauses per door; no tracking. APK 1.0.22/v715. Cache v714.
+- v715 Evidence (Joshua Dec 29 2026, ChatGPT six, Job 6 of 6): protocols honest — five-reader and AT gates open, no automated pass. APK 1.0.22/v715. Cache v715.

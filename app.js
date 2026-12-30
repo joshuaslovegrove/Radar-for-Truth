@@ -1,3 +1,9 @@
+/* Evidence v715 (Joshua Dec 29 2026, ChatGPT six, Job 6 of 6): protocols stay honest - five-reader and AT gates named open, no automated pass. APK 1.0.22/v715. Cache v715. */
+/* Study v714 (Joshua Dec 29 2026, ChatGPT six, Job 5 of 6): Study door tasks record success, wrong turns, pauses per door in the sitting; no tracking. APK 1.0.22/v715. Cache v714. */
+/* Panel v713 (Joshua Dec 29 2026, ChatGPT six, Job 4 of 6): Open all word tools states checked - Starter button names free/no account/does not unfold or change Level; Everything-open note stands. APK 1.0.22/v715. Cache v713. */
+/* Ease v712 (Joshua Dec 29 2026, ChatGPT six, Job 3 of 6): terminology scan broadened - dive variants plural/hyphenated across app, Guide, manifest, version copy with fixtures. APK 1.0.22/v715. Cache v712. */
+/* Accessibility v711 (Joshua Dec 29 2026, ChatGPT six, Job 2 of 6): AT journey record fields per platform named; real-device gate still open, no pass claimed. APK 1.0.22/v715. Cache v711. */
+/* Evidence v710 (Joshua Dec 29 2026, ChatGPT six, Job 1 of 6): uncertainty routes aligned - mapping uncertain, meaning not guessed in panel, share, jot, trail, copy, print, Kid; meaning-uncertain named apart. APK 1.0.22/v715. Cache v710. */
 /* Evidence v709 (Joshua Dec 29 2026, Meta six, Job 6 of 6): uncertain split by type - mapping uncertain named apart from meaning, meaning never guessed; Plain sense author and review status named at point of use. APK 1.0.21/v709. Cache v709. */
 /* Study v708 (Joshua Dec 29 2026, Meta six, Job 5 of 6): Study door task success joins the first-reader sitting - one task per door, no tracking, cut or merge only what readers fail. APK 1.0.21/v709. Cache v708. */
 /* Panel v707 (Joshua Dec 29 2026, Meta six, Job 4 of 6): Unlock renamed Open all word tools - free, no account named on the control so it cannot read as a paywall; Guided locks stay. APK 1.0.21/v709. Cache v707. */
@@ -2825,7 +2831,7 @@
    Copy verse with reference already shipped. */
 /* Reading continuity v183 (Joshua, Dec 25
    2026, ~7:05 AM): Continue card on launch,
-   recent chapters + recent dives, Saved path
+   recent chapters + recent word studies, Saved path
    surfaced on Study — built on recentBooks and
    diveHistory, no duplicate stacking. */
 /* Listen voice v182 (Joshua, Dec 25 2026,
@@ -3366,7 +3372,7 @@
    in the pinned verse tappable, active word
    marked, direct jump on the stepping road
    (walks rest, steps exact); Trail (X) popover
-   lists recent dives (reference + word) for
+   lists recent word studies (reference + word) for
    one-tap jump back, remembered on device and
    backup-carried; Heavy Expand all / Collapse
    all stands lexicon + commentary pills inline
@@ -3411,7 +3417,7 @@
    keeps simple action links opening Settings at
    the right control, guided walks still switch
    mode when started, and all 12 common questions
-   group into Reading, Word Dives & Garden, and
+   group into Reading, Word Studies & Garden, and
    Offline & Backups accordions. No new files;
    Download All stays 126 files, about 25 MB. */
 /* Less friction v126 (Joshua, Dec 25 2026,
@@ -5107,9 +5113,9 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 709;
-const ANDROID_RELEASE = "1.0.21"; /* Reliability v698: one release identity pair */
-const ANDROID_WEB_BUILD = 709;
+const RADAR_BUILD = 715;
+const ANDROID_RELEASE = "1.0.22"; /* Reliability v698: one release identity pair */
+const ANDROID_WEB_BUILD = 715;
 /* Reliability v668: Guide names this copy build mid-task. */
 const guideBuildNoteEl = document.getElementById("guideBuildNote");
 /* Reliability v682: Settings top names this copy build too. */
@@ -11285,8 +11291,9 @@ function buildLockedSeed(kind) {
   openBtn.type = "button";
   openBtn.className = "btn secondary-action locked-seed-open";
   openBtn.textContent = "Open all word tools \u2014 free, no account"; /* Panel v707: Open, not Unlock - no paywall read */
+  openBtn.dataset.openState = "starter"; /* Panel v713: Starter state named */
   openBtn.setAttribute("aria-label",
-    "Open all word tools in the Word Panel now. Free, no account, no paywall. Opening tools does not unfold sections.");
+    "Open all word tools in the Word Panel now. Free, no account, no paywall. Opening tools does not unfold sections and does not change your Level.");
   openBtn.addEventListener("click", () =>
     classroomOpenEverything());
   wrap.append(row, line, openBtn);
@@ -23621,7 +23628,7 @@ function openVersePill(v, numEl) {
       lines.push("- " + tok.toLowerCase() + " — " + e.strongs +
         (lemma ? " · original word (lemma) " + lemma : "") +
         (e.alignNone
-          ? " · mapping uncertain — hold it loosely"
+          ? " · mapping uncertain, meaning not guessed"
           : ""));
     });
     const payload = ref + " — " +
@@ -26508,7 +26515,7 @@ function wordShareText(node) {
     lines.push("Alignment caution: no verse has " +
       "both this English form and this original " +
       "word tagged together — mapping uncertain, " +
-      "hold it loosely.");
+      "meaning not guessed.");
   }
   lines.push("Word tracing: STEPBible TAHOT/TAGNT " +
     "(CC BY 4.0); Strong's numbers public domain.");
@@ -26537,7 +26544,7 @@ function entryJotLine(e) {
     (numbers.length ? " (" + numbers.join(", ") + ")" : "") +
     (plain ? ": " + plain : "") +
     (e.alignNone
-      ? " (mapping uncertain — hold it loosely)" : "");
+      ? " (mapping uncertain, meaning not guessed)" : "");
 }
 /* Trail flow v41: Save trail appends a clean indented
    bullet outline — origin verse first, then each step
@@ -26569,7 +26576,7 @@ function trailJotLine(familyName) {
       (e.first && !e.compoundOnly
         ? " — first mention @" + refText(e.first) : "") +
       (e.alignNone
-        ? " (mapping uncertain — hold it loosely)"
+        ? " (mapping uncertain, meaning not guessed)"
         : ""));
   });
   return lines.join("\n");
@@ -27700,7 +27707,7 @@ function renderGardenBody(gbody, entries) {
             ? { type: "word", word: rec.label }
             : { type: "entry", id: key };
           actions.appendChild(chipButton(
-            "Re-open Word Dive",
+            "Re-open Word Study",
             "Re-open the " + rec.label + " word study",
             () => {
               if (node.type === "entry" &&
@@ -27772,7 +27779,7 @@ function paintSeedGarden() {
   gbody.classList.add("seed-garden-body");
   renderGardenBody(gbody, entries);
 }
-/* Trail popover v130: recent dives remembered on
+/* Trail popover v130: recent word studies remembered on
    device (radar.diveHistory, backup-carried,
    validated) so Trail (X) can jump straight back
    to any previous word in one tap. */
@@ -28965,7 +28972,7 @@ function renderTrail() {
   clearBtn.addEventListener("click", () => closePanel(true, null, true));
   row.appendChild(clearBtn);
   trail.appendChild(row);
-  /* Trail popover v130: recent dives under the
+  /* Trail popover v130: recent word studies under the
      current trail — reference + word, one tap
      straight back. */
   const hist = diveHistory();
@@ -31421,9 +31428,9 @@ function appendMicroTip(parent, label, text, key) {
 const CERTAINTY_TIP =
   "Certainty, in plain words — text: the Bible text itself " +
   "ties the meaning or name down. Standard: the usual lexicon " +
-  "reading stands behind it. Uncertain: the evidence is less " +
+  "reading stands behind it. Meaning uncertain: the evidence is less " +
   "settled, or this English form can stand for more than one " +
-  "root — hold it loosely and let the context decide.";
+  "root — meaning uncertain here, let the context decide.";
 const ROOT_TIP =
   "Root picture guard — a root's old physical picture is " +
   "background only. It never forces the meaning in a later " +
@@ -33715,7 +33722,7 @@ function appendMeaningBlock(parent, opts) {
       const tl = document.createElement("ul");
       tl.className = "teacher-points";
       ["This popup answers one question: what did the original word mean?",
-       "The small labels tell how sure the trace is. Uncertain means hold it loosely.",
+       "The small labels tell how sure the trace is. Mapping uncertain means which original word stands here is not proved — the meaning is not guessed.",
        "The count tells how often this English form stands in the Bible.",
        "The number (like H2617) is just a catalog label — it names the word, it is not the meaning.",
        "Senses is the dictionary list of ways the word is used. The verse picks which one fits.",
@@ -39097,7 +39104,7 @@ function buildWhyMeaning(e) {
       ? "Why this meaning? A Bible dictionary " +
         "gives it, but we have not proved this " +
         "English word and this first word stand " +
-        "together in a verse — hold it loosely."
+        "together in a verse — not sure which word yet, and we will not guess what it means."
       : "Why this meaning? A Bible " +
         "dictionary, checked against the Bible's " +
         "first word.";
@@ -40637,7 +40644,7 @@ function runSearch() {
     const dive = document.createElement("button");
     dive.type = "button";
     dive.className = "chip search-strongs-dive";
-    dive.textContent = "Open " + num + " Word Dive \u2192";
+    dive.textContent = "Open " + num + " Word Study \u2192";
     dive.setAttribute("aria-label",
       "Open the " + num + " word study");
     dive.addEventListener("click", () =>
@@ -40903,7 +40910,7 @@ function runSearch() {
         hw.textContent = entry.o;
         dive.append(hw, document.createTextNode(
           " \u00b7 " + num + gloss +
-          " \u2014 Word Dive \u2192"));
+          " \u2014 Word Study \u2192"));
         dive.setAttribute("aria-label",
           "Open word study: " +
           (hebrew ? "Hebrew" : "Greek") +
@@ -41098,7 +41105,7 @@ function runSearch() {
       });
       els.searchResults.appendChild(toolbar);
       /* Search-to-dive v516: a single keyword
-         gets one top Open Word Dive pill into
+         gets one top Open Word Study pill into
          its first-mention dive — unambiguous
          only (one alphabetic word, results
          standing, never Kid). Existing results
@@ -41114,7 +41121,7 @@ function runSearch() {
         diveBtn.type = "button";
         diveBtn.className = "chip search-keyword-dive";
         diveBtn.textContent = "Open \u201c" +
-          query.trim() + "\u201d Word Dive \u2192";
+          query.trim() + "\u201d Word Study \u2192";
         diveBtn.setAttribute("aria-label",
           "Open the word study for " + query.trim() +
           " at its first mention, " +
@@ -43799,7 +43806,7 @@ function printStudySheet() {
         seen.add(e.strongs);
         roots.push(w.toLowerCase() + " · " + e.strongs +
           (e.alignNone
-            ? " (mapping uncertain)" : ""));
+            ? " (mapping uncertain, meaning not guessed)" : ""));
       }
     });
     if (roots.length) {
@@ -49075,7 +49082,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v709";
+const OFFLINE_CACHE = "radar-reference-completion-v715";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
@@ -51290,7 +51297,7 @@ const GUIDE_SEEDS = [
   ["reading", "guideReadingSeed", "guideReadingBody",
    "Reading — common questions"],
   ["dives", "guideDivesSeed", "guideDivesBody",
-   "Word Dives & Garden — common questions"],
+   "Word Studies & Garden — common questions"],
   ["offline", "guideOfflineSeed", "guideOfflineBody",
    "Backups & Offline — common questions"],
   ["shortcuts", "guideShortcutsSeed", "guideShortcutsBody",
