@@ -8394,3 +8394,260 @@ html[data-easy="on"] .ref-abbrev-seed .learn-more-pill,html[data-easy="on"] .ges
 .compare-kjv .tier-verse{margin:2px 0 6px}
 .compare-kjv .tier-provenance-seed{display:block;margin:10px 0 0;min-height:40px;padding:6px 14px;font-size:.9em}
 .compare-kjv-copy{display:block;margin:10px 0 2px;min-height:40px;padding:6px 14px;font-size:.9em}
+
+/* Desktop frame v824 (Joshua Dec 30 2026 Chromebook,
+   Genesis 1:31: "desktop mode / go through everything
+   and find trouble spots"). One calm frame at >=760px:
+   main, topbar, tabs, footer, panel inner and docks
+   share --frame; Read rows share one reading column;
+   nothing stretches edge to edge or scatters to the
+   corners. Phone layout below 760px untouched. Seed
+   popups keep their healthy 780 cap. */
+@media (min-width:760px){
+  :root{--frame:820px; --read-col:680px}
+  main,footer{max-width:var(--frame)}
+  .tabs{max-width:var(--frame)}
+  /* Topbar pills stand inside the frame. The slim
+     padding rules (html:not easy) defeated the old
+     inset by specificity; this later rule names the
+     same selector so the inset finally stands, and
+     Easy reading gets the same frame. */
+  html:not([data-easy="on"]) .topbar,
+  html[data-easy="on"] .topbar{
+    padding-inline:max(16px, calc((100% - var(--frame)) / 2));
+  }
+  /* Read: one centered reading column. Heading +
+     Listen, legend, Overview + Clean page, verses,
+     Prev/Next, chapter-end Note and book flow all
+     share its edges instead of scattering. */
+  #view-read .continue-card,
+  #view-read .chapter-heading-row,
+  #view-read .legend,
+  #view-read .read-overview-row,
+  #view-read .overview-fold,
+  #view-read .listen-bar,
+  #view-read .page-bar,
+  #view-read .picker,
+  #view-read .portion-bar,
+  #view-read .chapter-bridge,
+  #view-read .kid-find,
+  #view-read .chapter-end-nav,
+  #view-read .book-flow-strip,
+  #view-read .capture-note{
+    width:min(var(--read-col),100%);
+    max-width:var(--read-col);
+    margin-inline:auto;
+  }
+  #view-read .chapter-heading-row{padding-inline:22px}
+  #view-read .legend{padding-inline:22px}
+  /* Scripture measure: 60ch, centered as a block. */
+  .verses{
+    max-width:60ch;
+    width:min(var(--read-col),100%);
+    margin-inline:auto;
+  }
+  /* Overview + Clean page grouped adjacent. */
+  .read-overview-row{justify-content:center}
+  .read-overview-row .overview-link{flex:0 1 auto}
+  .read-overview-row #readersViewEyeBtn{flex:0 1 auto}
+  /* Prev/Next: a fixed pair side by side, never
+     giant flex-grow pills, never stacked. */
+  #view-read .chapter-nav{justify-content:center}
+  .chapter-nav #prevChapter,
+  .chapter-nav #nextChapter{flex:0 1 230px}
+  .page-bar{justify-content:center}
+  .page-bar .page-btn{flex:0 1 230px}
+  .page-bar .page-status{flex:0 1 180px}
+  /* Chapter-end Note + book flow share the column. */
+  .chapter-end-nav .chapter-end-btn{flex:0 1 320px}
+  .book-flow-strip{max-width:var(--read-col)}
+  .book-flow-btn{flex:0 1 230px}
+  /* Search re-centered in the frame. */
+  .search-hero,#searchResults{margin-inline:auto}
+  .search-scope-toolbar{
+    max-width:720px; margin-inline:auto;
+  }
+  /* Journal Save: a button, not a 900px stretch. */
+  .journal-save-dock .note-save-btn{
+    flex:0 1 320px; margin-left:auto;
+  }
+  /* Guide chunks: calm columns inside the frame. */
+  .guide-chunks{
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  }
+  /* Study seeds stand inside the frame. */
+  .study-seeds{max-width:var(--frame)}
+  /* Word panel inner joins the frame; prose 62ch. */
+  .panel-drag,.panel-topbar,.panel-verse,
+  .panel-subbar,.panel .trail,.panel-foot,
+  .panel-top-return,.panel-jump-dock .jump-bar,
+  .panel-jump-dock .panel-sticky-head{
+    width:min(var(--frame),100%);
+    margin-inline:auto;
+  }
+  .panel-body{
+    width:min(var(--frame),100%); max-width:none;
+  }
+  .panel-body p,.panel-body li,.panel-body .note{
+    max-width:62ch;
+  }
+  .flow-bar{max-width:var(--frame); margin-inline:auto}
+  /* Docks share the frame; storage failure capped. */
+  .return-bar,.listen-mini,.backup-nudge{
+    width:min(var(--frame),calc(100vw - 24px));
+    max-width:var(--frame);
+  }
+  .range-bar{max-width:min(94vw,var(--frame))}
+  .whisper,.walk-coach{max-width:var(--frame)}
+  .storage-failure{
+    left:50%; right:auto; transform:translateX(-50%);
+    width:min(var(--frame),calc(100vw - 24px));
+  }
+}
+@media (min-width:1024px){
+  /* Settings popover right edge meets the frame
+     (it stands fixed only at this width). */
+  .aa-popover{
+    right:max(16px, calc((100vw - var(--frame,820px)) / 2));
+  }
+}
+
+/* Desktop sweep v824 (live Chromebook 1302x810):
+   real overlap/clipping bugs first, cosmetics
+   second. All >=760px; phone untouched. */
+@media (min-width:760px){
+  /* Navigation simplification: header and tabs
+     never slide away with a mouse; one road back
+     always stands in the frame. */
+  body.header-hidden .topbar,
+  body.tabs-hidden .tabs{
+    transform:none; pointer-events:auto;
+  }
+  /* Return/Back-to banner: text wraps whole,
+     never clipped at both ends; page foot keeps
+     clear room so it covers no chapter-end road. */
+  .return-bar #returnBtn{
+    white-space:normal; text-align:center;
+    line-height:1.35; padding-block:10px;
+  }
+  .return-bar .uniform-title{
+    white-space:normal; overflow:visible;
+    text-overflow:clip;
+  }
+  body.has-return main{padding-bottom:170px}
+  main{padding-bottom:calc(var(--tabbar-h) + 56px)}
+  /* Sticky bars never clip headings they jump to. */
+  .chapter-heading-row,.search-hero h2,
+  .panel-body h2,.panel-body h3,
+  .guide-chunk h3,.study-door-head{
+    scroll-margin-top:calc(var(--header-h,64px) + 20px);
+  }
+  .panel-body{scroll-padding-top:28px}
+  .panel-verse{max-height:9em}
+  /* Settings sticky title stands clear of rows. */
+  .aa-popover{scroll-padding-top:76px}
+  .aa-head{top:-16px}
+  /* Verse bar: inside the reading column, buttons
+     share the row evenly, no orphan wrap. */
+  .verse-pill{justify-content:center}
+  .verse-pill-btn{flex:1 1 150px; max-width:220px}
+  /* Search filter pills wrap whole; none half-cut. */
+  .search-scope-toolbar{
+    flex-wrap:wrap; overflow-x:visible;
+  }
+  /* Backup popup: long protection labels wrap
+     inside their pills; rows never overlap the
+     Export road below. */
+  .guided-export-row{margin:8px 0}
+  .guided-export-row .aa-half,
+  .guided-export-row .aa-third{
+    min-width:0; white-space:normal;
+    line-height:1.35; padding:10px 12px;
+  }
+  #guidedExportBtn{margin-top:14px}
+  /* Word-by-word: two calm columns in the popup. */
+  .seed-popup-slot .wbw-list{
+    display:grid; grid-template-columns:1fr 1fr;
+    gap:8px;
+  }
+  /* Connections: popup title already names it;
+     the duplicate map heading rests on desktop. */
+  .seed-popup-slot .connection-map-head{display:none}
+  /* Compare KJV side by side on desktop; phone
+     stack Joshua checked stands untouched. */
+  .compare-kjv{
+    display:grid; grid-template-columns:1fr 1fr;
+    column-gap:24px; align-items:start;
+  }
+  .compare-kjv > :nth-child(1){grid-column:1; grid-row:1}
+  .compare-kjv > :nth-child(2){grid-column:1; grid-row:2}
+  .compare-kjv > :nth-child(3){grid-column:2; grid-row:1}
+  .compare-kjv > :nth-child(4){grid-column:2; grid-row:2}
+  .compare-kjv > :nth-child(5){grid-column:1; grid-row:3}
+  .compare-kjv > :nth-child(6){grid-column:1; grid-row:4}
+  /* Settings drawer: frame width, labels and
+     controls closer, scroll stands visible. */
+  .aa-popover{width:min(640px,calc(100vw - 32px))}
+  .settings-switch-row{gap:16px}
+  /* Study doors: two columns, open door whole. */
+  .study-doors{
+    max-width:var(--frame);
+    grid-template-columns:1fr 1fr;
+  }
+  .study-door:has(.study-door-head.open){
+    grid-column:1 / -1;
+  }
+  .study-group-head{grid-column:1 / -1}
+  /* Journal Note/Check-in: grouped, not 560 each. */
+  .journal-mode-pills{max-width:560px; margin-inline:auto}
+  /* Clean page on desktop rests what its own
+     intent names: hint, Overview link, offline
+     pill. Place, Listen, Prev/Next, Settings and
+     the Clean page exit stand. */
+  html[data-focus-reading="on"] body[data-view="read"] .legend,
+  html[data-focus-reading="on"] body[data-view="read"] .overview-link{
+    display:none;
+  }
+  /* Picker inside the frame; title never clipped,
+     filter pills sized, now-reading wraps whole. */
+  .picker-head,.picker-filter-form,.picker-body,
+  .picker-quick-wrap{
+    width:min(var(--frame),100%);
+  }
+  .picker-head{padding-top:10px}
+  .picker-filter{max-width:560px; margin-inline:auto}
+  .picker-grid.books .pick-btn,
+  .picker-grid.chapters .pick-btn{
+    overflow-wrap:anywhere; white-space:normal;
+  }
+  .picker-grid.books{
+    grid-template-columns:repeat(auto-fill,minmax(128px,1fr));
+  }
+  /* Overview card stands in the reading column
+     with foot room above the tabs. */
+  #view-read .overview-fold{margin-bottom:24px}
+  /* Panel foot: Save and its neighbours group
+     centered in the frame, none stranded. */
+  .panel-foot{justify-content:center}
+}
+
+/* Desktop panel tidy v824: breadcrumb joins the
+   frame, ? tips show their whole word, Save and
+   its neighbours group instead of stranding. */
+@media (min-width:760px){
+  .panel-crumb{
+    width:min(var(--frame),100%);
+    margin-inline:auto; padding-inline:18px;
+  }
+  .micro-tip-btn{
+    width:auto; min-width:48px; padding-inline:12px;
+    white-space:nowrap;
+  }
+  .micro-tip-btn::before{
+    left:0; right:0; width:auto;
+    transform:translateY(-50%);
+  }
+  .panel-jump-dock .jump-bar{overflow-x:visible}
+  .panel-foot{gap:10px}
+  .panel-foot .bridge-status{order:10}
+}
