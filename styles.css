@@ -8972,3 +8972,73 @@ html[data-easy="on"] .ref-abbrev-seed .learn-more-pill,html[data-easy="on"] .ges
 .simple-door-body .teacher-held{font-size:.9em;line-height:1.45}
 .simple-door-body .seed-pill-row .seed-pill{max-width:none}
 .simple-door-body .branch-slot .seed-pill{max-width:none}
+
+/* Settings seeds v830 (Joshua Dec 30 2026:
+   "Settings needs a simple seeds and popup
+   system. I find so much scrolling"): everyday
+   top five compact two-across, Level whole row;
+   every other section one seed in a two-column
+   grid opening its capped popup. Nothing expands
+   inline. Easy reading grows targets back. */
+#aaPopover .settings-group-head{margin:8px 0 4px;font-size:.92em}
+#settingsReadingBody{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#settingsReadingBody .settings-switch-row,
+#settingsReadingBody .settings-core-row{
+  min-height:52px;padding:6px 10px;border-radius:18px;
+  flex-direction:column;align-items:flex-start;
+  justify-content:center;gap:2px}
+#settingsReadingBody .level-choice-row,
+#settingsReadingBody .settings-session-note{grid-column:1/-1}
+#settingsReadingBody .level-choice-row{
+  flex-direction:row;align-items:center;padding:6px 10px}
+#settingsReadingBody .settings-effect{display:none}
+#settingsReadingBody .level-choice-row .settings-effect{display:inline}
+#settingsReadingBody .settings-session-note{font-size:.82em;margin:0 4px}
+.settings-seeds-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.settings-seeds-grid .settings-summary-rows{display:contents}
+.settings-seeds-grid .settings-seed-pill{
+  min-height:56px;padding:7px 10px;border-radius:18px}
+.settings-seeds-grid .settings-seed-pill strong{font-size:.95em}
+.settings-seeds-grid .settings-seed-pill span{font-size:.76em}
+.settings-seeds-grid .backup-reminder{grid-column:1/-1}
+.settings-seeds-grid .settings-advanced-body{display:none}
+.settings-group-seed{width:100%;margin:6px 0;min-height:60px}
+html[data-easy="on"] #settingsReadingBody{grid-template-columns:1fr}
+html[data-easy="on"] .settings-seeds-grid{grid-template-columns:1fr}
+html[data-easy="on"] .settings-seeds-grid .settings-seed-pill{min-height:72px}
+@media (min-width:760px){
+  .settings-seeds-grid{grid-template-columns:repeat(3,1fr)}
+}
+
+/* Settings seeds v830 compact fix: advanced seed
+   stands column like its siblings (old row rule
+   squeezed badge spans to width 0); Level label
+   over its buttons whole; Build rides head row. */
+.settings-seeds-grid .settings-advanced-btn{
+  flex-direction:column;justify-content:center;text-align:center}
+#settingsReadingBody .level-choice-row{
+  flex-direction:column;align-items:stretch;gap:4px}
+#settingsReadingBody .level-choice-row .settings-switch-label{
+  min-width:0}
+#aaPopover .settings-build-btn{min-height:48px;padding:6px 14px}
+.settings-seeds-grid .settings-seed-pill{line-height:1.25}
+
+/* Settings seeds v830 compact: six section seeds
+   plus Guide stand; request/auditor seeds inside
+   Sources; duplicate Backup seed rests. */
+.settings-seeds-grid .settings-seed-pill{padding:6px 8px;gap:1px}
+.settings-seeds-grid .settings-seed-pill strong{font-size:.92em}
+.settings-seeds-grid .settings-seed-pill span{font-size:.74em}
+.settings-sources-seeds{margin:0 0 10px}
+#aaPopover .settings-group-head{margin:6px 0 2px}
+#settingsReadingBody .settings-switch-row,
+#settingsReadingBody .settings-core-row{padding:4px 8px}
+
+/* Settings seeds v830: phone Settings uses the
+   height under the header; less scroll to seeds. */
+@media (max-width:759px){
+  .aa-popover{position:fixed;z-index:60;
+    top:calc(var(--header-h,64px) + 8px);right:12px;
+    max-height:calc(100dvh - var(--header-h,64px) - 16px)}
+}

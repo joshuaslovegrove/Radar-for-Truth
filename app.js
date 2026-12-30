@@ -1,3 +1,4 @@
+/* Settings seeds v830 (Joshua Dec 30 2026: "I think the Settings needs a simple seeds and popup system. I find so much scrolling"): everyday top five compact grid; every other section one standing seed opening capped popup (Word Panel & Marks groups are nested seeds; Theme/Reading/Scrubber homed in Reading page group); Build info popup; More inline expansion rests. APK 1.0.64/v830. Cache v830. */
 /* Study seeds v829 (Joshua Dec 30 2026: "Study tab needs the seeds and popup system. It make you do a lot of scrolling there"): four doors are seeds opening capped popups (door body moves in live, returns home hidden); seeds inside open nested popups; previews at stack-full swap top and Close reopens exact; chosen sections/concordance/ebooks present in popup with one heading, Close returns to door+seed popup exact; collections seed popup; Your place compact. Sweep folds: Compare title names surface, Backup/Three-secrets info popups. APK 1.0.63/v829. Cache v829. */
 /* Smooth v828 (Joshua Dec 30 2026, Word/Root/Branch friction, smooth it all; seed popup system settled, untouched): stage lands top, verse one line Root/Branch, Fruit anchor + typing returns verse, quiet tip/teacher, crumb names stage + flow line, duplicate labels rest, Guided Open-all Word only, untraced tip honest, Prev/Next beside Save, Kid meaning first, trace-status shape line, Branch spread, sense bars. APK 1.0.62/v828. Cache v828. Carried: Cognitive quiet v827, Usability v826, Usability v825. */
 /* Usability v825 (Joshua Dec 30 2026, Gemini usability review, "Fix what's real"): Level micro-label in Settings — "Study depth — BSB text stays exact" (Guide and panel Level popup already said it plainly); phone Word-by-word two-up for short entries below 760px, long entries span whole, order/wording intact, desktop two columns unchanged. APK 1.0.59/v825. Cache v825. */
@@ -5225,9 +5226,9 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 829;
-const ANDROID_RELEASE = "1.0.63"; /* Reliability v698: one release identity pair */
-const ANDROID_WEB_BUILD = 829;
+const RADAR_BUILD = 830;
+const ANDROID_RELEASE = "1.0.64"; /* Reliability v698: one release identity pair */
+const ANDROID_WEB_BUILD = 830;
 /* Reliability v668: Guide names this copy build mid-task. */
 const guideBuildNoteEl = document.getElementById("guideBuildNote");
 /* Reliability v682: Settings top names this copy build too. */
@@ -5239,19 +5240,36 @@ function copyBuildNote() {
     : "This copy: Web v" + RADAR_BUILD + ". Android " + ANDROID_RELEASE + " carries Web v" + ANDROID_WEB_BUILD + " \u2014 the same build, no skew. Scripture and your place are unaffected.";
 }
 if (settingsBuildNoteEl) settingsBuildNoteEl.textContent = copyBuildNote();
-/* Settings v803: Build button opens the build paragraph. */
+/* Settings v803: Build button opens the build paragraph.
+   Settings seeds v830: the paragraph stands in its
+   own capped popup; Close returns to Build exact. */
 function setSettingsBuildInfo(open) {
   const btn = document.getElementById("settingsBuildBtn");
   const info = document.getElementById("settingsBuildInfo");
   if (!btn || !info) return;
-  info.classList.toggle("hidden", !open);
-  btn.setAttribute("aria-expanded", open ? "true" : "false");
+  if (!open) {
+    btn.setAttribute("aria-expanded", "false");
+    if (typeof seedPopupState !== "undefined" &&
+        seedPopupState &&
+        seedPopupState.body === info &&
+        typeof closeSeedPopup === "function")
+      closeSeedPopup(false);
+    info.classList.add("hidden");
+    return;
+  }
+  btn.setAttribute("aria-expanded", "true");
+  const ok = typeof openSeedPopup === "function" &&
+    openSeedPopup(btn, info, "Build \u2014 this copy",
+      () => btn.setAttribute("aria-expanded", "false"),
+      (typeof seedPopupState !== "undefined" &&
+       seedPopupState) ? { nested: true } : undefined);
+  if (!ok) {
+    info.classList.remove("hidden");
+  }
 }
 const settingsBuildBtnEl = document.getElementById("settingsBuildBtn");
-if (settingsBuildBtnEl) settingsBuildBtnEl.addEventListener("click", () => {
-  const info = document.getElementById("settingsBuildInfo");
-  setSettingsBuildInfo(!!info && info.classList.contains("hidden"));
-});
+if (settingsBuildBtnEl) settingsBuildBtnEl.addEventListener("click", () =>
+  setSettingsBuildInfo(true));
 /* Backup v804: information buttons open Backup text. */
 function setBackupInfo(btnId, infoId, open) {
   const btn = document.getElementById(btnId);
@@ -13566,7 +13584,7 @@ if (els.themeToggle) els.themeToggle.addEventListener("click", () => {
    Text size, Bold text, Level, Easy reading, Prose reading - so updates
    stop moving muscle memory; verify pins the order. One-line change note
    shows only when this copy is newer than the last one seen here. */
-const CHANGE_NOTE = "New in this copy: the Study tab runs on seeds and popups \u2014 each door opens its own popup, Root starts with the original word, and the Sources box rests, so there is far less scrolling; Close brings you back to the exact seed."; /* Study seeds v829 */ /* Settings v775: one combined status line */
+const CHANGE_NOTE = "New in this copy: Settings runs on seeds and popups \u2014 everyday controls stand compact at the top, every other section is one seed opening its own popup, so there is far less scrolling; Close brings you back to the exact seed."; /* Settings seeds v830 */ /* Settings v775: one combined status line */
 (function paintChangeNote(){
   try {
     const seen = Number(localStorage.getItem("radar.seenBuild") || 0);
@@ -13608,59 +13626,123 @@ function paintSearchByLevel() {
 }
 paintSearchByLevel();
 const CONTROL_HOMES = { Level: "Settings", "Text size": "Settings", Offline: "Settings" };
+/* Settings seeds v830: top five stand compact;
+   Theme, Reading and Chapter scrubber home in the
+   Word Panel & Marks popup, Reading page group —
+   one home per control, nothing inline. */
 (function settingsTopFive(){
   const reading=document.getElementById("settingsReadingBody");
-  const more=document.getElementById("settingsMoreBody");
-  if(!reading||!more) return;
+  if(!reading) return;
   const keepIds=["aaFontLabel","boldTextToggleLabel","aaDiveModeLabel","easySwitchLabel","proseModeToggleLabel"];
   const keep=keepIds.map(id=>{const e=document.getElementById(id);return e&&e.closest(".settings-switch-row,.settings-core-row");}).filter(Boolean);
   const note=document.getElementById("diveModeNote");
-  [...reading.children].forEach(el=>{ if(!keep.includes(el)&&el!==note) more.prepend(el); });
+  const adv=document.getElementById("settingsAdvancedBody");
+  const toggles=adv&&adv.querySelector(".settings-toggles");
+  [...reading.children].forEach(el=>{
+    if(!keep.includes(el)&&el!==note&&toggles)
+      toggles.insertBefore(el,toggles.firstChild);
+  });
+  /* Theme, then Reading, then scrubber lead the
+     Reading page group in that order. */
+  ["scrubberToggleLabel","aaReadingModeLabel","aaThemeLabel"]
+    .forEach(id=>{const e=document.getElementById(id);
+      const row=e&&e.closest(".settings-switch-row,.settings-core-row");
+      if(row&&toggles) toggles.insertBefore(row,toggles.firstChild);});
   keep.forEach(el=>reading.appendChild(el));
   if(note) reading.appendChild(note);
   reading.dataset.topRows=String(keep.length);
-  let nxt=more.nextElementSibling;
-  while(nxt&&nxt.id!=="aaSettingsOffline"){const f=nxt.nextElementSibling;more.appendChild(nxt);nxt=f;}
 })();
+/* Settings seeds v830: sections stand as seeds;
+   the old inline More expansion rests. Kept as a
+   road for shortcuts: opening More lands on the
+   standing seeds grid, nothing expands. */
 function setSettingsMore(open) {
-  const body = document.getElementById("settingsMoreBody");
-  const btn = document.getElementById("settingsMoreBtn");
-  if (!body) return;
-  body.classList.toggle("hidden", !open);
-  if (btn) btn.setAttribute("aria-expanded", open ? "true" : "false");
+  const grid = document.getElementById("settingsSeedsGrid");
+  if (grid && open)
+    grid.scrollIntoView({ block: "nearest" });
 }
-const settingsMoreBtnEl = document.getElementById("settingsMoreBtn");
-if (settingsMoreBtnEl) settingsMoreBtnEl.addEventListener("click", () => {
-  const body = document.getElementById("settingsMoreBody");
-  setSettingsMore(body && body.classList.contains("hidden"));
-});
 function setSettingsAdvanced(open) {
-  if (open) setSettingsMore(true); /* Settings v752/v753 */
-  if (!els.settingsAdvancedBody) return;
-  els.settingsAdvancedBody.classList.toggle("hidden", !open);
-  if (els.settingsAdvancedBtn)
-    els.settingsAdvancedBtn.setAttribute("aria-expanded", open ? "true" : "false");
+  if (!open) return;
+  openSettingsSeed("wordpanel");
 }
-if (els.settingsAdvancedBtn) els.settingsAdvancedBtn.addEventListener("click", () =>
-  setSettingsAdvanced(els.settingsAdvancedBody.classList.contains("hidden")));
-/* Settings v760: More switches groups open one at a time. */
-(function moreSwitchGroups(){
-  const body=document.getElementById("settingsAdvancedBody"); if(!body) return;
+/* Settings seeds v830: Word Panel & Marks groups
+   are seeds inside its popup — one tap, capped
+   popup, Close returns exact. No accordion rows
+   hidden, no wall of switches standing. */
+(function settingsGroupSeeds(){
+  const body=document.getElementById("settingsAdvancedBody");
+  if(!body) return;
   const heads=[...body.querySelectorAll(":scope > .settings-group-head")];
-  heads.forEach((h,i)=>{
+  heads.forEach(h=>{
     const rows=[]; let n=h.nextElementSibling;
-    while(n && !n.classList.contains("settings-group-head")){rows.push(n);n=n.nextElementSibling;}
-    h.classList.add("settings-group-toggle"); h.setAttribute("role","button");
-    h.setAttribute("tabindex","0"); h.setAttribute("aria-expanded", i===0?"true":"false");
-    rows.forEach(r=>r.classList.toggle("hidden", i!==0));
-    const toggle=()=>{ const open=h.getAttribute("aria-expanded")==="true";
-      heads.forEach((hh,j)=>{ hh.setAttribute("aria-expanded", String(hh===h&&!open));
-        let m=hh.nextElementSibling; while(m&&!m.classList.contains("settings-group-head")){m.classList.toggle("hidden",!(hh===h&&!open));m=m.nextElementSibling;} }); };
-    h.addEventListener("click",toggle);
-    h.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();toggle();}});
+    while(n && !n.classList.contains("settings-group-head")){
+      const f=n.nextElementSibling; rows.push(n); n=f;
+    }
+    const label=h.textContent.trim();
+    const parts=label.split(" \u2014 ");
+    const seed=document.createElement("button");
+    seed.type="button";
+    seed.className="settings-seed-pill settings-group-seed";
+    seed.setAttribute("aria-haspopup","dialog");
+    seed.setAttribute("aria-expanded","false");
+    const strong=document.createElement("strong");
+    strong.textContent=parts[0];
+    seed.appendChild(strong);
+    if(parts[1]){
+      const sub=document.createElement("span");
+      sub.textContent=parts.slice(1).join(" \u2014 ");
+      seed.appendChild(sub);
+    }
+    const groupBody=document.createElement("div");
+    groupBody.className="settings-group-body hidden";
+    rows.forEach(r=>{r.classList.remove("hidden");groupBody.appendChild(r);});
+    h.replaceWith(seed);
+    seed.after(groupBody);
+    seed.addEventListener("click",()=>{
+      seed.setAttribute("aria-expanded","true");
+      const ok=openSeedPopup(seed,groupBody,label,
+        ()=>seed.setAttribute("aria-expanded","false"),
+        {nested:true});
+      if(!ok) seed.setAttribute("aria-expanded","false");
+    });
   });
-  body.dataset.switchGroups=String(heads.length);
+  body.dataset.groupSeeds=String(heads.length);
 })();
+/* Settings seeds v830: Make a request and Auditor
+   are seeds inside Sources, Audit & Requests —
+   one standing seed, seeds inside own popups,
+   Close returns exact. Backup & Portability seed
+   rests: Backup status pill is the one road to
+   that same popup, badge live. */
+(function settingsSourcesSeeds(){
+  const body=document.getElementById("settingsSourcesBody");
+  const req=document.getElementById("settingsRequestSeed");
+  const aud=document.getElementById("settingsAuditorSeed");
+  if(body&&req&&aud){
+    const grid=document.createElement("div");
+    grid.className="settings-seeds-grid settings-sources-seeds";
+    grid.setAttribute("role","group");
+    grid.setAttribute("aria-label","Guide, request and auditor");
+    grid.append(req,aud);
+    body.insertBefore(grid,body.firstChild);
+  }
+  const dup=document.getElementById("settingsBackupSeed");
+  if(dup) dup.classList.add("hidden");
+})();
+/* Settings seeds v830: a shortcut to a control
+   inside a group seed opens that seed nested, so
+   focus lands on a standing control. */
+function openSettingsGroupFor(el) {
+  const groupBody = el && el.closest
+    ? el.closest(".settings-group-body") : null;
+  if (!groupBody) return false;
+  const seed = groupBody.previousElementSibling;
+  if (seed && seed.classList.contains("settings-group-seed")) {
+    seed.click();
+    return true;
+  }
+  return false;
+}
 /* Seamless journal v55: prompts off forever lives here in
    Settings; dismissing on the canvas hides one day only. */
 if (els.journalPromptToggle) {
@@ -13844,9 +13926,9 @@ const GUIDE_POPUPS = {
   settings: {
     title: "Guide — Settings",
     points: [
-      "First: text size, theme, bold, reading, level, Easy reading, Prose, scrubber.",
-      "More switches next: classroom, marks, Reader modes.",
-      "Tiles last: Listen, Backup, Offline, Sources, Guide, request.",
+      "First: text size, bold, Level, Easy reading, Prose.",
+      "Word Panel & Marks seed next: classroom, marks, Reader modes.",
+      "Seeds last: Backup, Word Panel, Journal, Listen, Offline, Sources, Guide.",
       "Tap a seed: choices open in a popup.",
       "Close returns exact — nothing moves underneath."
     ],
@@ -13962,7 +14044,7 @@ function openSettingsAt(which) {
     ? (document.getElementById("installAppBtn") ||
        document.getElementById("downloadAllBtn"))
     : which === "build"
-    ? document.getElementById("settingsBuildBtn")
+    ? null /* Build info popup carries its own Close */
     : which === "backup"
     ? document.getElementById("exportBackupBtn")
     : which === "listen"
@@ -13974,7 +14056,7 @@ function openSettingsAt(which) {
         : els.classroomStarterBtn)
     : els.questionSwitch;
   /* Settings compact v362: classroom and ? marks
-     live in More switches — a shortcut there opens it
+     live in the Word Panel & Marks seed — a shortcut there opens it
      first. Easy reading is core since v598. */
   if (which === "classroom" ||
       which === "question" || !which ||
@@ -13985,6 +14067,8 @@ function openSettingsAt(which) {
   if (which === "listen") setSettingsMore(true);
   if (which === "build") setSettingsBuildInfo(true); /* Settings v803 */
   if (seedFor[which]) openSettingsSeed(seedFor[which]);
+  if (target && typeof openSettingsGroupFor === "function")
+    openSettingsGroupFor(target);
   if (target) {
     target.scrollIntoView({ block: "center" });
     target.focus({ preventScroll: true });
@@ -14022,6 +14106,8 @@ function paintSwitch(btn, on) {
   if (word) word.textContent = on ? "On" : "Off";
 }
 const SETTINGS_SEEDS = [
+  ["wordpanel", "settingsAdvancedBtn", "settingsAdvancedBody",
+   "Word Panel & Marks \u2014 theme, marks and writing"],
   ["journal", "settingsJournalSeed", "settingsJournalBody",
    "Journal & Locks — PIN and passphrase"],
   ["listen", "settingsListenSeed", "settingsListenBody",
@@ -14073,7 +14159,7 @@ function paintSettingsSeeds() {
   const last = document.getElementById("settingsLastBackup");
   if (last) set("settingsBackupStatus", last.textContent);
   if (typeof offlineShortText === "function") {
-    set("settingsOfflineStatus", offlineShortText());
+    set("settingsOfflineStatus", offlineShortText().replace(/^Offline: /,""));
   }
   /* Settings v821 live badges: truthful from state. */
   const levelLabel = typeof MODE_LABELS !== "undefined"
@@ -14091,16 +14177,19 @@ function paintSettingsSeeds() {
   set("settingsJournalStatus",
     "PIN " + (pinOn ? "on" : "off") + " \u00b7 " +
     (passOn
-      ? "Journal encrypted \u00b7 " +
+      ? "encrypted \u00b7 " +
         (journalOpen ? "Unlocked" : "Locked")
-      : "Journal unencrypted"));
+      : "unencrypted"));
   let autoOn = false;
   try { autoOn = !!autoSaveHandle; } catch (e) {}
   const healthEl = document.getElementById("settingsLastBackup");
   if (healthEl) {
-    set("settingsBackupStatus", healthEl.textContent +
+    const shortHealth = healthEl.textContent
+      .replace(/^\u25d0\s*/,"")
+      .replace(/ \u00b7 [Rr]estore untested/,"");
+    set("settingsBackupStatus", shortHealth +
       " \u00b7 Auto-save " + (autoOn ? "on" : "off"));
-    set("settingsBackupStatusTop", healthEl.textContent +
+    set("settingsBackupStatusTop", shortHealth +
       " \u00b7 Auto-save " + (autoOn ? "on" : "off"));
   }
   set("settingsSourcesStatus",
@@ -50258,7 +50347,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v829";
+const OFFLINE_CACHE = "radar-reference-completion-v830";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
