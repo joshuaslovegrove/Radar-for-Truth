@@ -17,26 +17,30 @@
   chapter/verse counts (66 books, 1,189 chapters, 31,102
   verses) are pinned in README "Text" and in the app under
   Settings -> Sources & credits.
-- **Berean tiers — Literal & Annotated (v429):** Berean
-  Literal Bible (BLB, Tier 2) and Berean Annotated Bible
-  (BAB, Tier 4), both early drafts dedicated to the
-  public domain. Sources pulled Dec 27, 2026:
-  https://literalbible.com/blb.txt (SHA-256
-  b67993a8231a3043b0770cb265829270cade559f495a8fbb12825693762b95bf)
-  and https://annotatedbible.com/bab.txt (SHA-256
-  ad930053ad0091e87f7643822eefb6ce0acec4b80aac6f57ced0d224184d9b25).
+- **King James Version (KJV) — Compare KJV (v822):**
+  public domain in the United States. Source pulled
+  Dec 30, 2026: eBible.org eng-kjv USFM
+  (eng-kjv_usfm.zip, SHA-256
+  c79e6b124e97010e0019f82f22cbf3e671861adf35c7d604b249934162cf1935).
   Bundled programmatically into per-book shards
-  (data/literal/, data/annotated/), never retyped:
-  66 books, 31,102 verses each, aligned verse-for-verse
-  to the BSB with the same 16 blank verses. Shown only
-  in Compare tiers (Guided/Reference) under early-draft
-  labels, exact as published, never blended into BSB
-  words and never the reading text. Annotated name
-  meanings can be somewhat subjective (Berean's own
-  note); its base wording can differ in small
-  punctuation from the current BSB. Tier 1 Interlinear
-  stands as Word-by-word plus the STEPBible Original
-  order ribbon below; Tier 3 Standard is the BSB above.
+  (data/kjv/), markup and footnotes stripped, never
+  retyped; supplied-word italics are not carried as
+  marks. Counted against the BSB bundle: 66 books,
+  1,189 chapters, 31,102 verses aligned
+  verse-for-verse to the BSB numbering, every slot
+  carrying KJV words — including the 16 verses the
+  BSB leaves blank, named plainly in Compare KJV.
+  Romans doxology stands at Romans 16:25–27 in both
+  texts; 116 Psalm titles stand labeled above verse
+  1, never counted as a verse. Shown only in Compare
+  KJV (Kid rests it), exact as bundled, never
+  blended into BSB words and never the reading text;
+  copied text names the KJV. The Literal, Annotated,
+  and Majority tiers bundled in earlier builds are
+  retired as of v822; their source checksums stand in
+  this file's history and the README changelog.
+  Word-by-word stands as original-language work plus
+  the STEPBible Original order ribbon below.
 - **BSB structure (v45):** paragraph groupings, poetic line
   breaks, lists, and section headings from the official
   public-domain BSB USFM (https://bereanbible.com/bsb_usfm.zip),

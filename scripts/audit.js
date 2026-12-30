@@ -112,9 +112,7 @@ manifestCheck("Download All manifest files exist",
   listedFiles("offlineFileList"),
   bookmeta.map(b => "data/books/" + b.slug + ".js").concat(
     bookmeta.map(b => "data/morph/" + b.slug + ".js"),
-    bookmeta.map(b => "data/literal/" + b.slug + ".js"),
-    bookmeta.map(b => "data/annotated/" + b.slug + ".js"),
-    bookmeta.map(b => "data/majority/" + b.slug + ".js")));
+    bookmeta.map(b => "data/kjv/" + b.slug + ".js")));
 manifestCheck("Core offline manifest files exist",
   listedFiles("offlineCoreFileList"),
   bookmeta.map(b => "data/books/" + b.slug + ".js"));

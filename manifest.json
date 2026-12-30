@@ -1,7 +1,7 @@
 {
   "name": "Radar for Truth",
   "short_name": "Radar",
-  "description": "Free BSB Bible study: tap any word — traced words show their Hebrew or Greek root, untraced words say so plainly. Adjustable large text, no account, no ads, works offline after an offline download (Core Bible & Guided about 11 MB, or Full Reference Library about 114 MB).",
+  "description": "Free BSB Bible study: tap any word — traced words show their Hebrew or Greek root, untraced words say so plainly. Adjustable large text, no account, no ads, works offline after an offline download (Core Bible & Guided about 11 MB, or Full Reference Library about 111 MB).",
   "id": "./",
   "start_url": "index.html",
   "scope": "./",

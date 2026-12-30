@@ -1,3 +1,4 @@
+/* KJV compare v822: BSB home, Compare KJV only; old tier shards retired from the offline library. Cache v822. */
 /* Radar Web v821 Settings + Backup + Sources: live badges, guided export, provenance seeds. Cache v821. */
 /* Radar Web v810 Overview: Overview & key words at the top of the chapter. Cache v810. */
 /* Radar Web v810 Panel: four boxes solid under On your radar, no float. Cache v810. */
@@ -1028,7 +1029,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v821";
+const CACHE = "radar-reference-completion-v822";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
@@ -1108,7 +1109,7 @@ self.addEventListener("activate", e => {
          claim() already fired. */
       try {
         client.postMessage({ type: "radar-build-active",
-          build: 821 });
+          build: 822 });
       } catch (e) { /* tab already gone */ }
     })).catch(() => {})));
 });
