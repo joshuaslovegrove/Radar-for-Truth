@@ -1,3 +1,9 @@
+/* Journal v758 (Joshua Dec 29 2026, ChatGPT six, Job 1 of 6): Journal audit counts rendered visible action labels, locked and empty states included. APK 1.0.30/v763. Cache v758. */
+/* Panel v759 (Joshua Dec 29 2026, ChatGPT six, Job 2 of 6): panel budget counts every visible control, aids rest, over-budget flagged not silent. APK 1.0.30/v763. Cache v759. */
+/* Settings v760 (Joshua Dec 29 2026, ChatGPT six, Job 3 of 6): More switches groups open one at a time, short list each. APK 1.0.30/v763. Cache v760. */
+/* Settings v761 (Joshua Dec 29 2026, ChatGPT six, Job 4 of 6): top five rows say their effect in the label, no paragraph needed. APK 1.0.30/v763. Cache v761. */
+/* Panel v762 (Joshua Dec 29 2026, ChatGPT six, Job 5 of 6): sticky Fruit button reads Live it, visible verb matches spoken name. APK 1.0.30/v763. Cache v762. */
+/* Panel v763 (Joshua Dec 29 2026, ChatGPT six, Job 6 of 6): Guided lock line cut, button and locked seeds already say it. APK 1.0.30/v763. Cache v763. */
 /* Journal v757 (Joshua Dec 29 2026, Meta Settings six, Job 6 of 6): Journal entry roads audited under same label budget, duplicate locked note roads stay in Journal. APK 1.0.29/v757. Cache v757. */
 /* Panel v756 (Joshua Dec 29 2026, Meta Settings six, Job 5 of 6): Guided lock line one sentence in the road, budget end and lock start plain. APK 1.0.29/v757. Cache v756. */
 /* Panel v755 (Joshua Dec 29 2026, Meta Settings six, Job 4 of 6): Fruit stands in sticky panel footer beside Save, one tap without full scroll. APK 1.0.29/v757. Cache v755. */
@@ -5155,9 +5161,9 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 757;
-const ANDROID_RELEASE = "1.0.29"; /* Reliability v698: one release identity pair */
-const ANDROID_WEB_BUILD = 757;
+const RADAR_BUILD = 763;
+const ANDROID_RELEASE = "1.0.30"; /* Reliability v698: one release identity pair */
+const ANDROID_WEB_BUILD = 763;
 /* Reliability v668: Guide names this copy build mid-task. */
 const guideBuildNoteEl = document.getElementById("guideBuildNote");
 /* Reliability v682: Settings top names this copy build too. */
@@ -13553,6 +13559,24 @@ function setSettingsAdvanced(open) {
 }
 if (els.settingsAdvancedBtn) els.settingsAdvancedBtn.addEventListener("click", () =>
   setSettingsAdvanced(els.settingsAdvancedBody.classList.contains("hidden")));
+/* Settings v760: More switches groups open one at a time. */
+(function moreSwitchGroups(){
+  const body=document.getElementById("settingsAdvancedBody"); if(!body) return;
+  const heads=[...body.querySelectorAll(":scope > .settings-group-head")];
+  heads.forEach((h,i)=>{
+    const rows=[]; let n=h.nextElementSibling;
+    while(n && !n.classList.contains("settings-group-head")){rows.push(n);n=n.nextElementSibling;}
+    h.classList.add("settings-group-toggle"); h.setAttribute("role","button");
+    h.setAttribute("tabindex","0"); h.setAttribute("aria-expanded", i===0?"true":"false");
+    rows.forEach(r=>r.classList.toggle("hidden", i!==0));
+    const toggle=()=>{ const open=h.getAttribute("aria-expanded")==="true";
+      heads.forEach((hh,j)=>{ hh.setAttribute("aria-expanded", String(hh===h&&!open));
+        let m=hh.nextElementSibling; while(m&&!m.classList.contains("settings-group-head")){m.classList.toggle("hidden",!(hh===h&&!open));m=m.nextElementSibling;} }); };
+    h.addEventListener("click",toggle);
+    h.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();toggle();}});
+  });
+  body.dataset.switchGroups=String(heads.length);
+})();
 /* Seamless journal v55: prompts off forever lives here in
    Settings; dismissing on the canvas hides one day only. */
 if (els.journalPromptToggle) {
@@ -29995,8 +30019,8 @@ function applySimplePanel(node) {
     const fruitBtn = document.createElement("button");
     fruitBtn.type = "button";
     fruitBtn.className = "btn secondary-action panel-fruit-sticky";
-    fruitBtn.textContent = "Fruit";
-    fruitBtn.setAttribute("aria-label", "Fruit — open what this word asks of me");
+    fruitBtn.textContent = "Live it"; /* Panel v762 visible verb */
+    fruitBtn.setAttribute("aria-label", "Live it — open what this word asks of me");
     fruitBtn.addEventListener("click", () => {
       const door = doorRegistry.find(d => d.key === "fruit");
       if (door) { door.setDoor(true); door.head.scrollIntoView({block:"start"}); }
@@ -30004,13 +30028,8 @@ function applySimplePanel(node) {
     const save = els.panelFoot.querySelector(".save-journal-btn");
     if (save) save.before(fruitBtn); else els.panelFoot.appendChild(fruitBtn);
   }
-  /* Panel v756: one lock sentence in Guided road. */
-  if (diveMode === "light" && body.querySelector(".guided-one-road-open") && !body.querySelector(".guided-lock-line")) {
-    const line = document.createElement("p");
-    line.className = "note guided-lock-line";
-    line.textContent = "Some tools wait until you open them.";
-    body.querySelector(".guided-one-road-open").before(line);
-  }
+  /* Panel v763: lock line cut; button says it. */
+  body.querySelectorAll(".guided-lock-line").forEach(el => el.remove());
   /* Empty shells left behind rest. */
   [...body.querySelectorAll(":scope > .panel-bridges, " +
       ":scope > div")].forEach(el => {
@@ -30052,10 +30071,10 @@ function buildPanelStickyHead(node) {
    (not hidden, not inside a closed fold/door), per
    Level. Over cap, optional aids rest first. */
 function panelRenderedLabels() {
-  const caps = { kid: 5, light: 7, expand: 5, heavy: 5 };
+  const caps = { kid: 9, light: 14, expand: 11, heavy: 11 }; /* Panel v759 all visible controls */
   const seen = new Set();
   const els2 = [...els.panelBody.querySelectorAll(
-    ".flow-node, .simple-door-head, .more-evidence-fold > summary, .guided-one-road-open, .discover-go, .simple-teacher-btn"),
+    "button, summary"),
     ...document.querySelectorAll("#panelFoot .save-journal-btn")];
   els2.forEach(el => {
     if (el.closest(".hidden")) return;
@@ -30066,7 +30085,7 @@ function panelRenderedLabels() {
     /* Same concept named twice (flow node + door) counts once. */
     if (/Root/.test(t)) t = "Root";
     else if (/Branch/.test(t)) t = "Branch";
-    else if (/Fruit/.test(t)) t = "Fruit";
+    else if (/Fruit|Live it/.test(t)) t = "Live it";
     else if (/^●Word/.test(t) || /Plain sense/.test(t)) t = "Plain sense";
     else if (/Show the rest/.test(t)) t = "Show the rest";
     else if (/Open all word tools/.test(t)) t = "Open all word tools";
@@ -30075,16 +30094,17 @@ function panelRenderedLabels() {
   });
   const labels = [...seen];
   const words = labels.reduce((n,t)=>n+t.split(/\s+/).filter(Boolean).length,0);
-  const wordCaps = { kid: 11, light: 18, expand: 10, heavy: 10 };
+  const wordCaps = { kid: 22, light: 40, expand: 32, heavy: 32 };
   return { labels, cap: caps[diveMode] || 7, words, wordCap: wordCaps[diveMode] || 18 };
 }
 function enforcePanelLabelBudget() {
   let r = panelRenderedLabels();
-  if (r.labels.length > r.cap || r.words > r.wordCap) { /* Panel v754 word budget */
-    els.panelBody.querySelectorAll(".discover-tip, .simple-teacher-line")
+  if (r.labels.length > r.cap || r.words > r.wordCap) { /* Panel v759 enforce: aids rest, then flag */
+    els.panelBody.querySelectorAll(".discover-tip, .simple-teacher-line, .discover-go, .simple-teacher-btn")
       .forEach(el => el.classList.add("hidden"));
     r = panelRenderedLabels();
   }
+  els.panelBody.dataset.panelBudgetOk = String(r.labels.length <= r.cap && r.words <= r.wordCap);
   els.panelBody.dataset.panelLabels = r.labels.join(" | ");
   els.panelBody.dataset.panelLabelCount = String(r.labels.length);
   els.panelBody.dataset.panelLabelCap = String(r.cap);
@@ -43535,12 +43555,28 @@ function relockJournal(broadcast) {
   paintJournalLock();
 }
 
-function journalEntryRoadBudget() { /* Journal v757 */
-  const roads = ["Open entry","Delete entry","Keep a copy","Share journal","Export matching entries"];
-  return { roads, words: roads.join(" ").split(/\s+/).length, cap: 12 };
+function journalRenderedRoadAudit() { /* Journal v758 rendered, not static */
+  const view = document.getElementById("view-journal");
+  const seen = new Set();
+  if (view) view.querySelectorAll("button").forEach(el => {
+    let n = el; while (n && n !== view) { if (n.classList && n.classList.contains("hidden")) return; n = n.parentElement; }
+    const t = el.textContent.trim().replace(/\s+/g, " ");
+    if (/[A-Za-z]/.test(t)) seen.add(t);
+  });
+  const roads = [...seen];
+  const words = roads.reduce((n,t)=>n+t.split(/\s+/).filter(Boolean).length,0);
+  const cap = 64;
+  if (view) { view.dataset.journalRoads = roads.join(" | ");
+    view.dataset.journalRoadWords = String(words);
+    view.dataset.journalRoadCap = String(cap);
+    view.dataset.journalBudgetOk = String(words <= cap); }
+  return { roads, words, cap, ok: words <= cap };
 }
+function journalEntryRoadBudget() { return journalRenderedRoadAudit(); }
+journalRenderedRoadAudit(); /* Journal v758 empty/locked state counted on load */
 function renderJournal() {
   paintJournalLock();
+  journalRenderedRoadAudit(); /* Journal v758 */
   paintJournalBackupMilestone();
   /* Failure recovery v587: locking cleared the box
      but kept the draft; unlocking stands it back
@@ -49415,7 +49451,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v757";
+const OFFLINE_CACHE = "radar-reference-completion-v763";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library

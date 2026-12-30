@@ -104,7 +104,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
            the panel. Close returns to the seed exact;
            Settings underneath never scrolls. Every
            control keeps its id and handler. -->
-      <p class="note" id="settingsBuildNote">This copy: Web v757. Android 1.0.29 carries Web v757 — the same build, no skew. Scripture and your place are unaffected.</p>
+      <p class="note" id="settingsBuildNote">This copy: Web v763. Android 1.0.30 carries Web v763 — the same build, no skew. Scripture and your place are unaffected.</p>
       <p class="settings-group-head">Reading</p>
       <div id="settingsReadingBody" class="settings-reading-open settings-core" role="group" aria-label="Reading settings">
         <!-- Settings compact v362 (Joshua Dec 26 2026,
@@ -115,7 +115,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
              text size alone does not cover its bigger
              targets, spacing, contrast, and print. -->
       <div class="settings-switch-row settings-core-row">
-        <span class="settings-switch-label" id="aaFontLabel">Text size</span>
+        <span class="settings-switch-label" id="aaFontLabel">Text size <span class="settings-effect">bigger or smaller</span></span>
         <div class="text-size-control" role="group" aria-labelledby="aaFontLabel">
           <button id="fontDown" class="btn text-size-btn" type="button" aria-label="Smaller text">A−</button>
           <span id="fontSizeValue" class="text-size-value" aria-live="polite">100%</span>
@@ -131,7 +131,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
            the semibold base from v474; Off returns regular
            weight. Remembered, carried in backup. -->
       <div class="settings-switch-row settings-core-row">
-        <span class="settings-switch-label" id="boldTextToggleLabel">Bold text</span>
+        <span class="settings-switch-label" id="boldTextToggleLabel">Bold text <span class="settings-effect">thicker letters</span></span>
         <button id="boldTextToggle" class="settings-switch" type="button" role="switch" aria-checked="true" aria-labelledby="boldTextToggleLabel"><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span><span class="switch-word">On</span></button>
       </div>
       <div class="settings-core-row settings-choice-row">
@@ -160,7 +160,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
       </div>
       <!-- Meta decay v469: prose reading is a reading setting, not More settings. -->
       <div class="settings-switch-row">
-        <span class="settings-switch-label" id="proseModeToggleLabel">Prose reading (Alt+P) <span class="settings-effect">screen readers, no button per word</span></span>
+        <span class="settings-switch-label" id="proseModeToggleLabel">Prose reading (Alt+P) <span class="settings-effect">plain text, screen readers</span></span>
         <button id="proseModeToggle" class="settings-switch" type="button" role="switch" aria-checked="false" aria-labelledby="proseModeToggleLabel" aria-keyshortcuts="Alt+P"><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span><span class="switch-word">Off</span></button>
       </div>
       <!-- Lowest first v595: scrubber is a reading setting, core beside Prose, not More settings. -->
@@ -244,7 +244,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         </div>
       <p class="settings-group-head">Help &amp; credits</p>
       <div class="settings-seeds settings-summary-rows" role="group" aria-label="Help and credits sections">
-        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">Web v757 · licenses</span></button>
+        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">Web v763 · licenses</span></button>
         <button id="howtoBtn" class="settings-seed-pill settings-guide-seed" type="button"
           data-guide-context="settings" aria-haspopup="dialog"
           aria-expanded="false" aria-controls="seedPopup"
@@ -487,8 +487,8 @@ What happened, or what I wish for:</textarea>
       </div>
       <div id="settingsSourcesBody" class="settings-popup-body hidden">
         <p class="study-popup-intro">Sources labeled · never guessed.</p>
-        <p class="aa-version">Radar for Truth — Web v757</p>
-        <p class="note">Android 1.0.29 carries Web v757 — the same build as this page. This copy names its own build above.</p>
+        <p class="aa-version">Radar for Truth — Web v763</p>
+        <p class="note">Android 1.0.30 carries Web v763 — the same build as this page. This copy names its own build above.</p>
         <p class="note"><button class="btn check-android-update" type="button">Check for a newer Android app</button> — tap only; nothing sent.</p>
         <p class="note check-android-status" role="status"></p>
       <div class="sources-short">
@@ -1948,7 +1948,8 @@ What happened, or what I wish for:</textarea>
            stated mission stands where a reader lands in the Guide;
            full points in the Mission & why the BSB seed below. -->
       <section class="guide-start" id="guideStart" aria-label="New here">
-        <p class="note" id="guideBuildNote">This Guide matches the copy you are reading. Android 1.0.29 carries Web v757 — the same build, no skew; Scripture and your place are unaffected.</p>
+        <p class="note" id="top20Honest">Honest limits: reminders stay optional, search is not yet proven with real readers, Listen voice and lock-screen play depend on your device, kept offline files can be cleared by the browser, there is no cloud sync (backup file moves your copy), and screen-reader journeys on real devices are still open.</p>
+        <p class="note" id="guideBuildNote">This Guide matches the copy you are reading. Android 1.0.30 carries Web v763 — the same build, no skew; Scripture and your place are unaffected.</p>
         <h3>New here? Three steps, 30 seconds</h3>
         <ol>
           <li><strong>Read a verse</strong> — Matthew 6:33.</li>

@@ -12135,3 +12135,12 @@ included; older build order stands above.
 - v755 Panel: Fruit in sticky footer beside Save.
 - v756 Panel: Guided lock line one sentence.
 - v757 Journal: entry roads audited under same label budget.
+
+## v758-v763 Journal, panel, Settings (ChatGPT six, Top 20)
+- v758 Journal: rendered visible action labels audited, locked/empty included, budget flag on the view.
+- v759 Panel: budget counts every visible control; optional aids rest; over-budget flagged, never silent.
+- v760 Settings: More switches groups open one at a time.
+- v761 Settings: top five rows name their effect in the label.
+- v762 Panel: sticky button reads Live it.
+- v763 Panel: Guided lock line cut.
+- Top 20 partials honest: reminders optional; search, audio/lock-screen, offline storage, manual sync, and real-device screen-reader proof remain device/reader dependent, not claimed solved.
