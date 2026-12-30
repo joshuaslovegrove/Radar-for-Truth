@@ -12214,3 +12214,6 @@ included; older build order stands above.
 
 ## v807 Navigation
 - v807 Navigation: bottom duplicate Prev/Next removed — chapter Prev/Next live in one place only, the Prev / Choose reading text / Next row (tier stays between Prev and Next); chapter end keeps Note only. Everything has a place, every place has a thing.
+
+## v808 Navigation
+- v808 Navigation: top and bottom navigation back in their places — the book-flow strip (previous book / where you stand / next book) had no flex order and floated to the top of Read; it stands at the chapter end again. Listen bar, print sheet, and print footer ordered too, so every Read child holds a place.

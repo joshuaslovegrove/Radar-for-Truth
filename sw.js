@@ -1,3 +1,4 @@
+/* Radar Web v808 Navigation: top/bottom navigation back in place, book strip at chapter end. Cache v808. */
 /* Radar Web v807 Navigation: Prev/Next one place, chapter end Note only. Cache v807. */
 /* Radar Web v807 Sticky: highlighted step only, solid under On your radar. Cache v807. */
 /* Radar Web v751 panel Settings six: rendered label budget, honest breadcrumb, neighbour reset, visible Guided unlock, sticky Plain sense end, Settings groups walls cut. Cache v751. */
@@ -1025,7 +1026,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v807";
+const CACHE = "radar-reference-completion-v808";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
@@ -1105,7 +1106,7 @@ self.addEventListener("activate", e => {
          claim() already fired. */
       try {
         client.postMessage({ type: "radar-build-active",
-          build: 807 });
+          build: 808 });
       } catch (e) { /* tab already gone */ }
     })).catch(() => {})));
 });

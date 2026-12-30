@@ -8247,6 +8247,11 @@ html[data-easy="on"] .study-jump{min-height:48px}
 #view-read .kid-find{order:12}
 #view-read .chapter-end-nav{order:13}
 #view-read .capture-note{order:14}
+/* Navigation v808 (Joshua Dec 29 2026 screenshot, top and bottom navigation traded places): every Read child holds a place - the book-flow strip (Malachi / Matthew / Mark) had no order, so flex floated the chapter-end strip to the top; Listen bar, print sheet and footer likewise. Ties break by DOM order: Listen bar after heading row, book strip after chapter-end Note. */
+#view-read .listen-bar{order:2}
+#view-read .book-flow-strip{order:13}
+#view-read .print-sheet{order:15}
+#view-read .print-footer{order:16}
 /* Panel v793 breadcrumb */
 .panel-crumb{margin:4px 16px 0;font-size:.9em;opacity:.85}
 /* Panel v794: chunked micro-cards, measure, door summary cap. */
