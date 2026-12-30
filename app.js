@@ -1,11 +1,12 @@
-/* Fruit v805 (Joshua Dec 29 2026): typing area unblocked - On your radar and stickys disappear while typing in Fruit note, return on blur. APK 1.0.39/v805. Cache v805. */
-/* Backup v804 (Joshua Dec 29 2026): Backup text behind information buttons - Backup info and Three secrets info open the explanations; actions and status stand clean. Warnings at the decision point stay visible. APK 1.0.39/v805. Cache v804. */
-/* Settings v803 (Joshua Dec 29 2026): build paragraph behind a Build button - Settings opens clean, tap Build for change and version info. APK 1.0.39/v805. Cache v803. */
-/* Navigation v797 (Joshua Dec 29 2026, navigation concern): Study duplicate jump row removed - doors are the one entrance. APK 1.0.39/v805. Cache v797. */
-/* Navigation v798 (Joshua Dec 29 2026, navigation concern): Guide duplicate Mission door removed - one Mission entrance. APK 1.0.39/v805. Cache v798. */
-/* Navigation v799 (Joshua Dec 29 2026, navigation concern): one road back - Back to everywhere, Return retired. APK 1.0.39/v805. Cache v799. */
-/* Navigation v800 (Joshua Dec 29 2026, navigation concern): same words - Save to Journal everywhere, Save and note retired. APK 1.0.39/v805. Cache v800. */
-/* Navigation v801 (Joshua Dec 29 2026, navigation concern): place roads use tab words - Tap a word in Read, Write in Journal. APK 1.0.39/v805. Cache v801. */
+/* Sticky v806 (Joshua Dec 29 2026 screenshot): highlighted step only on sticky - Word highlighted shows word info only, Root/Branch/Fruit same; sticky stack solid under On your radar, no bleed-through. APK 1.0.40/v806. Cache v806. */
+/* Fruit v805 (Joshua Dec 29 2026): typing area unblocked - On your radar and stickys disappear while typing in Fruit note, return on blur. APK 1.0.40/v806. Cache v806. */
+/* Backup v804 (Joshua Dec 29 2026): Backup text behind information buttons - Backup info and Three secrets info open the explanations; actions and status stand clean. Warnings at the decision point stay visible. APK 1.0.40/v806. Cache v804. */
+/* Settings v803 (Joshua Dec 29 2026): build paragraph behind a Build button - Settings opens clean, tap Build for change and version info. APK 1.0.40/v806. Cache v803. */
+/* Navigation v797 (Joshua Dec 29 2026, navigation concern): Study duplicate jump row removed - doors are the one entrance. APK 1.0.40/v806. Cache v797. */
+/* Navigation v798 (Joshua Dec 29 2026, navigation concern): Guide duplicate Mission door removed - one Mission entrance. APK 1.0.40/v806. Cache v798. */
+/* Navigation v799 (Joshua Dec 29 2026, navigation concern): one road back - Back to everywhere, Return retired. APK 1.0.40/v806. Cache v799. */
+/* Navigation v800 (Joshua Dec 29 2026, navigation concern): same words - Save to Journal everywhere, Save and note retired. APK 1.0.40/v806. Cache v800. */
+/* Navigation v801 (Joshua Dec 29 2026, navigation concern): place roads use tab words - Tap a word in Read, Write in Journal. APK 1.0.40/v806. Cache v801. */
 /* Navigation v802 (Joshua Dec 29 2026, navigation concern): navigation audit pinned in verify - doors, back words, save words counted. APK 1.0.36/v802. Cache v802. */
 /* Panel v788 (Joshua Dec 29 2026, fresh three, ChatGPT top 3 job 1): panel budget counts every visible control instance, duplicates included - what the reader sees is what counts. APK 1.0.35/v796. Cache v788. */
 /* Panel v789 (Joshua Dec 29 2026, fresh three, ChatGPT top 3 job 2): door destinations plain action first - see the original word, see related verses, live it and save a note; metaphor second. APK 1.0.35/v796. Cache v789. */
@@ -5203,9 +5204,9 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 805;
-const ANDROID_RELEASE = "1.0.39"; /* Reliability v698: one release identity pair */
-const ANDROID_WEB_BUILD = 805;
+const RADAR_BUILD = 806;
+const ANDROID_RELEASE = "1.0.40"; /* Reliability v698: one release identity pair */
+const ANDROID_WEB_BUILD = 806;
 /* Reliability v668: Guide names this copy build mid-task. */
 const guideBuildNoteEl = document.getElementById("guideBuildNote");
 /* Reliability v682: Settings top names this copy build too. */
@@ -13598,7 +13599,7 @@ if (els.themeToggle) els.themeToggle.addEventListener("click", () => {
    Text size, Bold text, Level, Easy reading, Prose reading - so updates
    stop moving muscle memory; verify pins the order. One-line change note
    shows only when this copy is newer than the last one seen here. */
-const CHANGE_NOTE = "New in this copy: Fruit typing area clear — On your radar and stickys rest while you type."; /* Fruit v805 */ /* Settings v775: one combined status line */
+const CHANGE_NOTE = "New in this copy: sticky bar solid under On your radar — only the highlighted step shows its info."; /* Sticky v806 */ /* Settings v775: one combined status line */
 (function paintChangeNote(){
   try {
     const seen = Number(localStorage.getItem("radar.seenBuild") || 0);
@@ -29378,6 +29379,31 @@ function jumpToPanelTarget(target) {
 function paintFlowCurrent(key) {
   const bar = currentJumpBar;
   if (!bar) return;
+  /* Sticky v806: highlighted step only — the
+     sticky head shows that step's info and
+     nothing else. Word shows the word and its
+     Plain sense line; Root/Branch/Fruit show
+     their own destination line. */
+  const sticky = els.panelBody &&
+    els.panelBody.querySelector(".panel-sticky-head");
+  if (sticky) {
+    const info = {
+      seed: [sticky.dataset.word || "",
+        sticky.dataset.plain || ""],
+      root: ["Root", "See the original word"],
+      branch: ["Branch", "See related verses"],
+      ask: ["Fruit", "Live it \u2014 save a note"],
+      fruit: ["Fruit", "Live it \u2014 save a note"],
+      first: ["Find first", "Where this word first shows up"]
+    }[key];
+    if (info) {
+      const w = sticky.querySelector(".panel-sticky-word");
+      const l = sticky.querySelector(".panel-sticky-line");
+      if (w) w.textContent = info[0];
+      if (l) l.textContent = info[1];
+      sticky.dataset.step = key;
+    }
+  }
   bar.querySelectorAll(".flow-node").forEach(n => {
     const current = n.dataset.jump === key;
     n.classList.toggle("flow-current", current);
@@ -30233,6 +30259,9 @@ function buildPanelStickyHead(node) {
       : cut.slice(0, cut.lastIndexOf(" ")) + "\u2026";
   }
   line.textContent = text;
+  head.dataset.word = nodeLabel(node); /* Sticky v806 */
+  head.dataset.plain = text;
+  head.dataset.step = "seed";
   head.append(w, line);
   return head;
 }
@@ -49664,7 +49693,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v805";
+const OFFLINE_CACHE = "radar-reference-completion-v806";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library

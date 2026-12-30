@@ -8268,3 +8268,15 @@ html[data-easy="on"] .study-jump{min-height:48px}
 
 /* Fruit v805: typing clears On your radar + stickys */
 .panel.panel-typing .panel-verse,.panel.panel-typing .panel-sticky-head,.panel.panel-typing .jump-bar,.panel.panel-typing .panel-top-return{display:none}
+
+/* Sticky v806 (Joshua screenshot): solid stack
+   under On your radar. No top padding/margin
+   gap for scrolling door heads to bleed
+   through, no shrink gap between sticky head
+   and jump bar, opaque surface throughout. */
+.panel-body{padding-top:0}
+.panel-body>.panel-sticky-head{margin-top:0;margin-left:-6px;margin-right:-6px;padding-left:10px;padding-right:10px;background:var(--surface);box-shadow:0 -8px 0 var(--surface);z-index:8}
+.panel-sticky-head.word-only{height:44px}
+.panel-body>.jump-bar{margin-top:0;margin-left:-6px;margin-right:-6px;padding-left:8px;padding-right:8px;background:var(--surface);box-shadow:0 -2px 0 var(--surface);z-index:7}
+
+.panel-sticky-head.word-only .panel-sticky-line{display:block} /* Sticky v806: highlighted info stands */

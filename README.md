@@ -12208,3 +12208,6 @@ included; older build order stands above.
 
 ## v805 Fruit typing
 - v805 Fruit: typing area unblocked — On your radar and the sticky bars disappear while typing in the Fruit note and return on blur; note scrolls clear.
+
+## v806 Sticky highlighted only
+- v806 Sticky: highlighted step only on the sticky head — Word highlighted shows the word and Plain sense line only, Root/Branch/Fruit show their own destination line; sticky stack solid under On your radar, no bleed-through gap.
