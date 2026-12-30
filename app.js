@@ -1,3 +1,9 @@
+/* Guide v782 (Joshua Dec 29 2026, ChatGPT six, Job 1 of 6): Guide first screen is the three steps; honest limits, build link, Levels, and Mission stand secondary behind More about Radar. APK 1.0.34/v787. Cache v782. */
+/* Panel v783 (Joshua Dec 29 2026, ChatGPT six, Job 2 of 6): Live it sticky rests only after a meaningful part of Fruit stands in view, never on a sliver. APK 1.0.34/v787. Cache v783. */
+/* Journal v784 (Joshua Dec 29 2026, ChatGPT six, Job 3 of 6): zero-result find says no saved entries match and gives one Clear search road. APK 1.0.34/v787. Cache v784. */
+/* Search v785 (Joshua Dec 29 2026, ChatGPT six, Job 4 of 6): Guided sees no Strong's example; familiar word and verse roads lead until Expand. APK 1.0.34/v787. Cache v785. */
+/* Settings v786 (Joshua Dec 29 2026, ChatGPT six, Job 5 of 6): More settings subtitle accurately previews all five sections. APK 1.0.34/v787. Cache v786. */
+/* Listen v787 (Joshua Dec 29 2026, ChatGPT six, Job 6 of 6): mini-player carries one Change voice in Settings route; voice selector keeps its one Settings home. APK 1.0.34/v787. Cache v787. */
 /* Guide v776 (Joshua Dec 29 2026, Meta six, Job 1 of 6): Guide wall cut - honest limits fold short, build and changes one home in Settings, Guide links there. APK 1.0.33/v781. Cache v776. */
 /* Journal v777 (Joshua Dec 29 2026, Meta six, Job 2 of 6): find scope named - status says verse, date, tag, or word search. APK 1.0.33/v781. Cache v777. */
 /* Settings v778 (Joshua Dec 29 2026, Meta six, Job 3 of 6): More settings counts its sections; restore danger group separated by space. APK 1.0.33/v781. Cache v778. */
@@ -5179,9 +5185,9 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 781;
-const ANDROID_RELEASE = "1.0.33"; /* Reliability v698: one release identity pair */
-const ANDROID_WEB_BUILD = 781;
+const RADAR_BUILD = 787;
+const ANDROID_RELEASE = "1.0.34"; /* Reliability v698: one release identity pair */
+const ANDROID_WEB_BUILD = 787;
 /* Reliability v668: Guide names this copy build mid-task. */
 const guideBuildNoteEl = document.getElementById("guideBuildNote");
 /* Reliability v682: Settings top names this copy build too. */
@@ -13546,7 +13552,7 @@ if (els.themeToggle) els.themeToggle.addEventListener("click", () => {
    Text size, Bold text, Level, Easy reading, Prose reading - so updates
    stop moving muscle memory; verify pins the order. One-line change note
    shows only when this copy is newer than the last one seen here. */
-const CHANGE_NOTE = "New in this copy: Guide opens clean, Journal find names its scope, Search fits your Level."; /* Settings v775: one combined status line */
+const CHANGE_NOTE = "New in this copy: Guide starts with three steps, Journal search clears easy, Guided Search stays plain."; /* Settings v775: one combined status line */
 (function paintChangeNote(){
   try {
     const seen = Number(localStorage.getItem("radar.seenBuild") || 0);
@@ -13572,17 +13578,18 @@ const CHANGE_NOTE = "New in this copy: Guide opens clean, Journal find names its
    one box - no new copy surface, rests while typing. */
 /* Search v773 (ChatGPT six, Job 4 of 6): one stable placeholder - the
    example buttons below teach the roads; no rotating second system. */
-/* Search v779: examples fit the Level - Kid plain,
-   Guided one road, Expand/Reference headword too. */
+/* Search v779/v785: examples fit the Level - Kid and
+   Guided plain, Expand/Reference Strong's + headword. */
 function paintSearchByLevel() {
   const input = document.getElementById("searchInput");
   if (!input) return;
-  input.placeholder = diveMode === "kid" ? "Word or verse"
-    : diveMode === "light" ? "Word, verse, or H2617"
+  input.placeholder = (diveMode === "kid" ||
+      diveMode === "light") ? "Word or verse"
     : "Word, verse, H2617, or \u05d7\u05e1\u05d3";
   document.querySelectorAll(".search-example").forEach(btn => {
     if (btn.dataset.q === "H2617")
-      btn.classList.toggle("hidden", diveMode === "kid");
+      btn.classList.toggle("hidden",
+        diveMode === "kid" || diveMode === "light");
   });
 }
 paintSearchByLevel();
@@ -13930,7 +13937,8 @@ function openSettingsAt(which) {
   /* Settings seeds v215: shortcuts land on the switch
      itself, or break the right seed popup open and
      focus the chosen control inside it. */
-  const seedFor = { offline: "offline", backup: "backup" };
+  const seedFor = { offline: "offline", backup: "backup",
+    listen: "listen" }; /* Listen v787 voice route */
   const target = which === "easy" ? els.easySwitch
     : which === "mode"
     ? ({ kid: els.diveModeKid, light: els.diveModeLight,
@@ -13943,6 +13951,8 @@ function openSettingsAt(which) {
     ? document.getElementById("settingsBuildNote")
     : which === "backup"
     ? document.getElementById("exportBackupBtn")
+    : which === "listen"
+    ? document.getElementById("listenVoice")
     : which === "classroom"
     ? ((classroom.grandfathered ||
         classroom.openEverything)
@@ -13955,8 +13965,10 @@ function openSettingsAt(which) {
   if (which === "classroom" ||
       which === "question" || !which ||
       (which !== "mode" && which !== "offline" &&
-       which !== "backup" && which !== "easy" && which !== "build"))
+       which !== "backup" && which !== "easy" &&
+       which !== "build" && which !== "listen"))
     setSettingsAdvanced(true);
+  if (which === "listen") setSettingsMore(true);
   if (seedFor[which]) openSettingsSeed(seedFor[which]);
   if (target) {
     target.scrollIntoView({ block: "center" });
@@ -13972,6 +13984,7 @@ document.addEventListener("click", e => {
     : null;
   if (!btn) return;
   e.stopPropagation();
+  e.stopImmediatePropagation(); /* Listen v787 route stays open */
   closeAllSeedPopups(false);
   openSettingsAt(btn.dataset.settingsLink);
 });
@@ -24825,6 +24838,12 @@ function paintFlowFromScroll() {
   }
   if (best) paintFlowCurrent(best);
 }
+/* Panel v783: a sliver of Fruit is not enough to hide Live it. */
+function fruitSectionMeaningfullyVisible(overlap, panelHeight, doorHeight) {
+  const threshold = Math.max(72, Math.min(160,
+    panelHeight * 0.25, doorHeight * 0.5));
+  return overlap >= threshold;
+}
 /* Top pill dock v240: the chip stands in flow
    above the pinned footer — nothing to position,
    nothing covered. */
@@ -24859,14 +24878,18 @@ function paintFlowFromScroll() {
   };
   const paint = () => {
     ticking = false;
-    /* Panel v781: Live it rests at its own section. */
+    /* Panel v781/v783: Live it rests at its own section,
+       only once a meaningful part stands in view. */
     const fruitBtn = document.querySelector(".panel-fruit-sticky");
     const fruitDoor = els.panelBody.querySelector(".simple-door-fruit");
     if (fruitBtn && fruitDoor &&
         document.activeElement !== fruitBtn) {
       const pr = els.panelBody.getBoundingClientRect();
       const fr = fruitDoor.getBoundingClientRect();
-      const inView = fr.top < pr.bottom && fr.bottom > pr.top &&
+      const overlap = Math.min(fr.bottom, pr.bottom) -
+        Math.max(fr.top, pr.top);
+      const inView = fruitSectionMeaningfullyVisible(
+        overlap, pr.height, fr.height) &&
         !fruitDoor.querySelector(".simple-door-body.hidden");
       fruitBtn.classList.toggle("hidden", inView);
     }
@@ -43756,8 +43779,11 @@ function renderJournal() {
           : "Word search: " + journalFilter;
     }
     els.journalFilterStatus.textContent = journalFilter
-      ? scope + " — " + entries.length + " of " + allEntries.length +
-        (allEntries.length === 1 ? " entry" : " entries") + " match."
+      ? entries.length
+        ? scope + " — " + entries.length + " of " + allEntries.length +
+          (allEntries.length === 1 ? " entry" : " entries") + " match."
+        : scope + " — No saved entries match. " +
+          "Clear the search to see all."
       : "";
   }
   els.journalList.innerHTML = "";
@@ -43877,8 +43903,22 @@ function renderJournal() {
   if (!entries.length) {
     const p = document.createElement("p");
     p.className = "note";
-    p.textContent = "No entries match that filter. Clear it to see all.";
-    els.journalList.appendChild(p);
+    p.textContent = "No saved entries match. " +
+      "Clear the search to see all.";
+    const clearBtn = document.createElement("button");
+    clearBtn.type = "button";
+    clearBtn.className = "btn";
+    clearBtn.id = "journalZeroClearBtn";
+    clearBtn.textContent = "Clear search";
+    clearBtn.addEventListener("click", () => {
+      if (els.journalFilter) els.journalFilter.value = "";
+      journalFilter = "";
+      paintJournalFilterClear();
+      renderJournal();
+      if (els.journalFilter) els.journalFilter.focus();
+    });
+    els.journalList.append(p, clearBtn);
+    journalRenderedRoadAudit(); /* Journal v784 zero state counted */
     return;
   }
   /* Entries fold one by one (v14); minimal screens v39 keeps
@@ -49589,7 +49629,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v781";
+const OFFLINE_CACHE = "radar-reference-completion-v787";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library

@@ -105,7 +105,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
            Settings underneath never scrolls. Every
            control keeps its id and handler. -->
       <p class="note hidden" id="changeNote" role="status"></p>
-      <p class="note" id="settingsBuildNote">This copy: Web v781. Android 1.0.33 carries Web v781 — the same build, no skew. Scripture and your place are unaffected.</p>
+      <p class="note" id="settingsBuildNote">This copy: Web v787. Android 1.0.34 carries Web v787 — the same build, no skew. Scripture and your place are unaffected.</p>
       <p class="settings-group-head">Reading</p>
       <div id="settingsReadingBody" class="settings-reading-open settings-core" role="group" aria-label="Reading settings">
         <!-- Settings compact v362 (Joshua Dec 26 2026,
@@ -170,7 +170,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         <button id="scrubberToggle" class="settings-switch" type="button" role="switch" aria-checked="false" aria-labelledby="scrubberToggleLabel"><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span><span class="switch-word">Off</span></button>
       </div>
       </div>
-      <button id="settingsMoreBtn" class="settings-seed-pill settings-more-btn" type="button" aria-expanded="false" aria-controls="settingsMoreBody"><strong>More settings (5 sections)</strong><span>Theme · Listen · Backup · Help</span></button><div id="settingsMoreBody" class="settings-more-body hidden"><button id="settingsAdvancedBtn" class="settings-seed-pill settings-advanced-btn" type="button" aria-expanded="false" aria-controls="settingsAdvancedBody"><strong>More switches</strong><span>Word panel · Reading page · Writing</span></button>
+      <button id="settingsMoreBtn" class="settings-seed-pill settings-more-btn" type="button" aria-expanded="false" aria-controls="settingsMoreBody"><strong>More settings (5 sections)</strong><span>Theme · More switches · Listen · Backup &amp; Offline · Help &amp; credits</span></button><div id="settingsMoreBody" class="settings-more-body hidden"><button id="settingsAdvancedBtn" class="settings-seed-pill settings-advanced-btn" type="button" aria-expanded="false" aria-controls="settingsAdvancedBody"><strong>More switches</strong><span>Word panel · Reading page · Writing</span></button>
       <div id="settingsAdvancedBody" class="settings-advanced-body hidden">
       <!-- Classroom options v214 (Joshua, Dec 25 2026,
            ~12:45 PM screenshot: "Word panel classroom
@@ -1757,7 +1757,7 @@ What happened, or what I wish for:</textarea>
       <label class="sr-only" for="searchInput">Search the whole Bible</label>
       <div class="search-row search-main-row">
         <input id="searchInput" type="search" autocomplete="off"
-          placeholder="Word, verse, or H2617">
+          placeholder="Word or verse">
         <button id="searchClear" class="btn clear-btn hidden" type="button"
           aria-label="Clear the search and show the starter examples">✕</button>
         <button id="searchGo" class="btn primary" type="button">Search</button>
@@ -1948,33 +1948,37 @@ What happened, or what I wish for:</textarea>
            stated mission stands where a reader lands in the Guide;
            full points in the Mission & why the BSB seed below. -->
       <section class="guide-start" id="guideStart" aria-label="New here">
-        <details class="honesty-fold" id="top20Honest"><summary>Honest limits</summary>
-          <ul class="bullet-list">
-            <li>Reminders stay optional. No cloud sync — a backup file moves your copy.</li>
-            <li>Listen voice and lock-screen play depend on your device.</li>
-            <li>Kept offline files can be cleared by the browser.</li>
-            <li>Real-reader and screen-reader journeys are still open — not called proven.</li>
-          </ul>
-        </details>
-        <p class="note"><button class="btn secondary-action" type="button" data-settings-link="build">Build and changes → Settings</button></p>
+        <!-- Guide v782: three steps first; the rest secondary. -->
         <h3>New here? Three steps, 30 seconds</h3>
         <ol>
           <li><strong>Read a verse</strong> — Matthew 6:33.</li>
           <li><strong>Tap a word</strong> — try <strong>kingdom</strong>.</li>
           <li><strong>Understand and apply it</strong> — Plain sense, Save to Journal.</li>
         </ol>
-        <details class="honesty-fold">
-          <summary>Levels — one goal each</summary>
-          <p class="note">Kid — retell the story. Guided — learn the tools with a teacher. Expand — study one word whole in plain words. Reference — trace the evidence yourself, complete deep word study. No streaks, no guilt; level up when it feels done, your call. Level changes how much shows; BSB words never change. Level is depth of digging, never spiritual maturity or intelligence — move between Levels freely, any time.</p>
+        <details class="honesty-fold" id="guideStartMore">
+          <summary>More about Radar</summary>
+          <details class="honesty-fold" id="top20Honest"><summary>Honest limits</summary>
+            <ul class="bullet-list">
+              <li>Reminders stay optional. No cloud sync — a backup file moves your copy.</li>
+              <li>Listen voice and lock-screen play depend on your device.</li>
+              <li>Kept offline files can be cleared by the browser.</li>
+              <li>Real-reader and screen-reader journeys are still open — not called proven.</li>
+            </ul>
+          </details>
+          <p class="note"><button class="btn secondary-action" type="button" data-settings-link="build">Build and changes → Settings</button></p>
+          <details class="honesty-fold">
+            <summary>Levels — one goal each</summary>
+            <p class="note">Kid — retell the story. Guided — learn the tools with a teacher. Expand — study one word whole in plain words. Reference — trace the evidence yourself, complete deep word study. No streaks, no guilt; level up when it feels done, your call. Level changes how much shows; BSB words never change. Level is depth of digging, never spiritual maturity or intelligence — move between Levels freely, any time.</p>
+          </details>
+          <section class="guide-mission" aria-label="Our mission">
+            <h3>Mission</h3>
+            <p><strong>Help everyday readers know what the Bible
+              actually says — and live it.</strong></p>
+            <button id="guideMissionPill" class="btn guide-mission-pill"
+              type="button" aria-haspopup="dialog"
+              aria-expanded="false"><strong>Mission &amp; why the BSB</strong><span>4 answers →</span></button>
+          </section>
         </details>
-      </section>
-      <section class="guide-mission" aria-label="Our mission">
-        <h3>Mission</h3>
-        <p><strong>Help everyday readers know what the Bible
-          actually says — and live it.</strong></p>
-        <button id="guideMissionPill" class="btn guide-mission-pill"
-          type="button" aria-haspopup="dialog"
-          aria-expanded="false"><strong>Mission &amp; why the BSB</strong><span>4 answers →</span></button>
       </section>
       <!-- Mode walks v72 (Joshua, Dec 24 2026, 11:54 AM:
            "I would like the modes in help menu. And each
@@ -2866,6 +2870,7 @@ What happened, or what I wish for:</textarea>
   <button id="listenMiniStop" class="btn listen-mini-btn" type="button"
     aria-label="Stop listening">■ Stop</button>
   <span id="listenMiniRef" class="listen-mini-ref"></span> <!-- Listen v772: ref + verse progress readable, not a live region -->
+  <button id="listenMiniVoiceRoute" class="btn listen-mini-btn" type="button" data-settings-link="listen">Change voice in Settings</button> <!-- Listen v787: route only, selector stays in Settings -->
   <span id="listenMiniStatus" class="sr-only" role="status"></span>
 </div>
 <!-- Trail return dock v246 (Joshua, Dec 25 2026,
