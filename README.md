@@ -12077,7 +12077,7 @@ included; older build order stands above.
 - v701 First-time (Joshua Dec 29 2026, ChatGPT six, Job 4 of 6): sitting record names browser or Android app and shared-link or returning arrival; first-reader gate still open. APK 1.0.20/v703. Cache v701.
 - v702 Panel (Joshua Dec 29 2026, ChatGPT six, Job 5 of 6): focus close paths Close/backdrop/drag/Back/CLEAR/Escape guarded on the one exact-word return road. APK 1.0.20/v703. Cache v702.
 - v703 Study (Joshua Dec 29 2026, ChatGPT six, Job 6 of 6): four Study doors with summaries and destinations machine-checked for every Level order. APK 1.0.20/v703. Cache v703.
-- v704 First-time (Joshua Dec 29 2026, Meta six, Job 1 of 6): five first readers timed to first word study and first not-yet-traced tap, no prompting, fix only observed failures; gate still open. APK 1.0.21/v709. Cache v704.
+- v704 First-time (Joshua Dec 29 2026, Meta six, Job 1 of 6): five first readers timed to first word study and first not-yet-traced tap, no prompting, fix only failures we actually observe; gate still open. APK 1.0.21/v709. Cache v704.
 - v705 Accessibility (Joshua Dec 29 2026, Meta six, Job 2 of 6): one full journey per screen reader — Read to word study to Journal and back — pass/fix list published; real-device gate still open. APK 1.0.21/v709. Cache v705.
 - v706 Ease (Joshua Dec 29 2026, Meta six, Job 3 of 6): noun subtraction — dive merged into word study in reader copy, scan-enforced. APK 1.0.21/v709. Cache v706.
 - v707 Panel (Joshua Dec 29 2026, Meta six, Job 4 of 6): Unlock renamed Open all word tools — free, no account on the control, no paywall read; Guided locks stay. APK 1.0.21/v709. Cache v707.
@@ -12091,7 +12091,7 @@ included; older build order stands above.
 - v715 Evidence (Joshua Dec 29 2026, ChatGPT six, Job 6 of 6): protocols honest — five-reader and AT gates open, no automated pass. APK 1.0.22/v715. Cache v715.
 - v716 Privacy (Joshua Dec 29 2026, Meta six, Job 1 of 6): point-of-use exit naming audited — host logs, Speak dictation warning at every entry not first only, backup/share, copied request sends nothing until reader sends it. APK 1.0.23/v721. Cache v716.
 - v717 First-time (Joshua Dec 29 2026, Meta six, Job 2 of 6): next five readers stratified — Kid with parent, Easy Reading, no Bible background; publish task failures only, never names. APK 1.0.23/v721. Cache v717.
-- v718 Accessibility (Joshua Dec 29 2026, Meta six, Job 3 of 6): AT sitting extends to Search, Compare tiers, Journal lock, offline download, at least one screen reader each; real-device gate still open. APK 1.0.23/v721. Cache v718.
+- v718 Accessibility (Joshua Dec 29 2026, Meta six, Job 3 of 6): AT sitting extends to Search, Compare tiers, Journal lock, and the offline download, at least one screen reader on each surface; real-device gate still open. APK 1.0.23/v721. Cache v718.
 - v719 Reliability (Joshua Dec 29 2026, Meta six, Job 4 of 6): update road from oldest installed copy named — install over the top, check journal and place, never uninstall if anything looks missing. APK 1.0.23/v721. Cache v719.
 - v720 Evidence (Joshua Dec 29 2026, Meta six, Job 5 of 6): Root picture heading says background, not the meaning; Plain sense review status at point of use. APK 1.0.23/v721. Cache v720.
 - v721 Panel (Joshua Dec 29 2026, Meta six, Job 6 of 6): Open all word tools — always free, no account; sitting asks Guided readers what it means before tapping. APK 1.0.23/v721. Cache v721.
@@ -12152,3 +12152,15 @@ included; older build order stands above.
 - v767 Search: rotating placeholder examples — phrase, reference, Strong's, headword.
 - v768 Listen: voice beside speed in the mini-player; progress as verse x of y.
 - v769 Panel: reader task tells Live it from Save from close; Open all comprehension in the cohort. Gate still open, no pass claimed.
+
+## v770-v775 ChatGPT six
+- v770 Guide: reader-testing protocol moved out of the Guide into these dev notes; Guide keeps one short honest line, gate still open.
+- v771 Journal: reference find matches the complete book/chapter/verse only — John 3:1 no longer matches John 3:16.
+- v772 Listen: mini-player reference and verse progress readable by screen readers, never announced per verse.
+- v773 Search: one stable placeholder; the example buttons teach the roads, no rotation.
+- v774 Settings: one-home verify counts actual rendered controls; a duplicate home fails the build.
+- v775 Settings: change note and build note combined into one status line.
+
+## Reader testing protocol (dev notes, moved from Guide v770)
+- The sitting we still owe — First readers: Five first readers in all — one new reader in each Level (Kid, Guided, Expand, Reference) plus one arriving on a shared verse link; the next five chosen on purpose, not just friendly faces: one Kid with a parent beside them, one Easy Reading reader, one with no Bible background. Each timed from first open to first word study and first not-yet-traced tap, no prompting while the clock runs; record Level, device, browser or Android app, shared-link or returning arrival, whether each step finished unaided, pauses, wrong turns — a pause is not a reader failure, and their own words for traced and not-yet-traced. one task at each Study door (Begin, Discover, Think, Library); no tracking, so the sitting is the only measure; we record task success, wrong turns, and pauses for each door; panel task tells Live it from Save from close and what Open all word tools means before tapping; a trial/temporary-offer reading fails that wording. publish task failures only, never names; fix only failures we actually observe. Until the sitting happens, first-time is not proven.
+- Screen readers: One full journey per screen reader (TalkBack, NVDA, VoiceOver) — Read a verse, open a word study, save to Journal, and come back to the exact word; The check we still owe: land back on the exact word on every close path; change Level, open/close Show the rest, close the panel by Close, backdrop, drag, Back, CLEAR, and Escape landing on the exact word; Prose chapter with no button stop per word. Extends to Search, Compare tiers, Journal lock, and the offline download, at least one screen reader on each surface. Record device, OS, browser or Android app, screen-reader version, spoken result, focus destination. publish the pass and fix list. For each platform we record device, OS, browser or Android app, screen-reader version, spoken result, and focus destination; record device, OS, browser or Android app, screen reader and version, the spoken result, and the focus destination. Until run on a real device, not passed.

@@ -1,3 +1,9 @@
+/* Guide v770 (Joshua Dec 29 2026, ChatGPT six, Job 1 of 6): reader-testing protocol out of the Guide into README dev notes; Guide keeps one short honest line, gate still open. APK 1.0.32/v775. Cache v770. */
+/* Journal v771 (Joshua Dec 29 2026, ChatGPT six, Job 2 of 6): reference find matches complete book/chapter/verse only, never substring. APK 1.0.32/v775. Cache v771. */
+/* Listen v772 (Joshua Dec 29 2026, ChatGPT six, Job 3 of 6): mini-player ref and verse progress readable by screen readers, no live announcement per verse. APK 1.0.32/v775. Cache v772. */
+/* Search v773 (Joshua Dec 29 2026, ChatGPT six, Job 4 of 6): one stable placeholder, example buttons teach the roads, no rotation. APK 1.0.32/v775. Cache v773. */
+/* Settings v774 (Joshua Dec 29 2026, ChatGPT six, Job 5 of 6): one-home verify counts actual rendered controls, duplicate homes fail. APK 1.0.32/v775. Cache v774. */
+/* Settings v775 (Joshua Dec 29 2026, ChatGPT six, Job 6 of 6): change note and build note combined into one status line. APK 1.0.32/v775. Cache v775. */
 /* Journal v764 (Joshua Dec 29 2026, Meta top-20 six, Job 1 of 6): one find box, verse reference recognized in it. APK 1.0.31/v769. Cache v764. */
 /* Settings v765 (Joshua Dec 29 2026, Meta top-20 six, Job 2 of 6): one-line change note only when newer; top-five order frozen. APK 1.0.31/v769. Cache v765. */
 /* Settings v766 (Joshua Dec 29 2026, Meta top-20 six, Job 3 of 6): one home per control, other roads links naming destination. APK 1.0.31/v769. Cache v766. */
@@ -5167,9 +5173,9 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 769;
-const ANDROID_RELEASE = "1.0.31"; /* Reliability v698: one release identity pair */
-const ANDROID_WEB_BUILD = 769;
+const RADAR_BUILD = 775;
+const ANDROID_RELEASE = "1.0.32"; /* Reliability v698: one release identity pair */
+const ANDROID_WEB_BUILD = 775;
 /* Reliability v668: Guide names this copy build mid-task. */
 const guideBuildNoteEl = document.getElementById("guideBuildNote");
 /* Reliability v682: Settings top names this copy build too. */
@@ -13533,14 +13539,18 @@ if (els.themeToggle) els.themeToggle.addEventListener("click", () => {
    Text size, Bold text, Level, Easy reading, Prose reading - so updates
    stop moving muscle memory; verify pins the order. One-line change note
    shows only when this copy is newer than the last one seen here. */
-const CHANGE_NOTE = "New in this copy: Journal find knows verse references; Listen shows voice and verse count.";
+const CHANGE_NOTE = "New in this copy: Guide is shorter, Journal find matches the exact verse, Listen progress reads aloud on request, Search examples stand still."; /* Settings v775: one combined status line */
 (function paintChangeNote(){
   try {
     const seen = Number(localStorage.getItem("radar.seenBuild") || 0);
     const el = document.getElementById("changeNote");
     if (el && seen && seen < RADAR_BUILD) {
-      el.textContent = CHANGE_NOTE;
+      /* Settings v775: change note and build note are one line -
+         the build note rests while the change note stands. */
+      el.textContent = CHANGE_NOTE + " " + copyBuildNote();
       el.classList.remove("hidden");
+      const buildNote = document.getElementById("settingsBuildNote");
+      if (buildNote) buildNote.classList.add("hidden");
     }
     safeLocalSet("radar.seenBuild", String(RADAR_BUILD));
   } catch (e) {}
@@ -13553,19 +13563,12 @@ const CHANGE_NOTE = "New in this copy: Journal find knows verse references; List
 /* Search v767 (Meta top-20 six, Job 4 of 6): rotating placeholder
    examples teach phrase, reference, Strong's, and headword roads in the
    one box - no new copy surface, rests while typing. */
-const SEARCH_PLACEHOLDERS = [
-  "Try: grace", "Try: John 3:16", "Try: H2617",
-  "Try: \u05d7\u05e1\u05d3 (chesed)", "Try: G26"];
-(function rotateSearchPlaceholder(){
+/* Search v773 (ChatGPT six, Job 4 of 6): one stable placeholder - the
+   example buttons below teach the roads; no rotating second system. */
+const SEARCH_PLACEHOLDER = "Word, verse, or H2617";
+(function stableSearchPlaceholder(){
   const input = document.getElementById("searchInput");
-  if (!input) return;
-  let i = 0;
-  input.placeholder = SEARCH_PLACEHOLDERS[0];
-  setInterval(() => {
-    if (document.activeElement === input || input.value) return;
-    i = (i + 1) % SEARCH_PLACEHOLDERS.length;
-    input.placeholder = SEARCH_PLACEHOLDERS[i];
-  }, 4000);
+  if (input) input.placeholder = SEARCH_PLACEHOLDER;
 })();
 const CONTROL_HOMES = { Level: "Settings", "Text size": "Settings", Offline: "Settings" };
 (function settingsTopFive(){
@@ -43060,12 +43063,19 @@ function journalEntryMatches(entry, q) {
   const refQ = (typeof parseReference === "function")
     ? parseReference(q.trim()) : null;
   if (refQ && !refProblem(refQ)) {
+    /* Journal v771 (ChatGPT six, Job 2 of 6): complete reference only -
+       John 3:1 must not match John 3:16, John 3 must not match John 30.
+       A range end (John 3:16-18) still counts as noting that verse. */
     const bookName = BOOKMETA[refQ.bookIdx].name.toLowerCase();
+    const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     const place = bookName + " " + refQ.ch +
       (q.includes(":") ? ":" + refQ.v : "");
     const entryPlace = ((entry.ref || "") + " " + text).toLowerCase();
-    if (entryPlace.includes(place) ||
-        entryPlace.includes("@" + place)) return true;
+    const exactRef = new RegExp("(^|[^a-z0-9])@?" + esc(place) +
+      "(?![0-9])");
+    /* A typed reference means that place exactly - no token
+       fallback, or 3:1 would substring-match 3:16 in the text. */
+    return exactRef.test(entryPlace);
   }
   return q.split(/\s+/).every(tok => {
     /* Dead ends fixed v54: "today" (and "yesterday") mean
@@ -49538,7 +49548,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v769";
+const OFFLINE_CACHE = "radar-reference-completion-v775";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
