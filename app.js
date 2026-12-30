@@ -30704,6 +30704,8 @@ saveStatus.textContent = "Saved \u2713"; /* Panel v745 */
       const stack = studyStack.slice(),
         origin = studyOrigin ? studyOrigin.slice() : null,
         sra = studyReturnAction, mark = sheetMark;
+      captureSeedPopupReturn();
+      const snap = seedPopupReturn;
       closePanel(false);
       openConcordance(String(trailWord || "").toLowerCase(), {
         returnLabel: origin
@@ -30714,6 +30716,7 @@ saveStatus.textContent = "Saved \u2713"; /* Panel v745 */
           studyStack = stack; studyOrigin = origin;
           studyReturnAction = sra; sheetMark = mark;
           showPanel();
+          if (snap) restoreSeedPopupReturn(snap);
         }
       });
     });
