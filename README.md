@@ -16,7 +16,7 @@ Progress and Spurgeon's All of Grace, public
 domain only, labeled teaching never Scripture.
 No account, no ads, no tracking built into the app
 (the GitHub Pages host logs basic visit details), no cost.
-Works offline after an offline download — Core Bible & Guided (about 11 MB) or Full Reference Library — Download All (about 114 MB) (chapters are kept
+Works offline after an offline download — Core Bible & Guided (about 11 MB) or Full Reference Library — Download All (about 111 MB) (chapters are kept
 as read before that; the Offline status line in
 Settings states what is actually kept); verse and word links open right
 at the verse (try `?book=John&chapter=3&verse=16`
@@ -150,47 +150,35 @@ with it will anchor them. Especially in this modern world.
   and 16 verses where the BSB prints no text,
   never guessed. Kid, Guided, and Expand
   never load the shards
-- The four Berean tiers (v429, Joshua Dec 27, 2026,
-  "go big or go home"): tap a verse number, then
-  Compare tiers (Guided BSB + Literal only;
-  Expand/Reference all tiers; Kid rests the
-  drafts and marks). Tier 3 Standard (BSB) is the
-  exact reading text — Read, Search, Listen, and
-  share cards quote it alone. Tier 2 Literal (BLB)
-  and Tier 4 Annotated (BAB) bundle whole as
-  labeled early-draft study layers, public domain,
-  66 books / 31,102 verses each aligned
-  verse-for-verse to the BSB (same 16 blank
-  verses), per-book shards lazy-loaded only from
-  Compare tiers, shown exact as published and
-  never blended into BSB words; Annotated marks
-  keep their own brackets as chips — (emphasis/
-  name meanings, somewhat subjective by Berean's
-  own note) {Hebrew/Greek} [alternate manuscripts]
-  \literal/ <measurements/crossrefs> you⁺ plural.
-  Tier 1 Interlinear stands as Word-by-word plus
-  the Reference Original order ribbon. Sources:
-  literalbible.com/blb.txt SHA-256
-  b67993a8231a3043b0770cb265829270cade559f495a8fbb12825693762b95bf;
-  annotatedbible.com/bab.txt SHA-256
-  ad930053ad0091e87f7643822eefb6ce0acec4b80aac6f57ced0d224184d9b25
-  (pulled Dec 27, 2026)
-- Companion editions (v430, Joshua Dec 27, 2026):
-  Majority Standard Bible (MSB) stands beside the
-  tiers in Compare tiers, whole and public domain
-  (majoritybible.com/msb.txt SHA-256
-  99ca452c23fb901a0f5a814b16d9a52fd61015e2e80987d9bf26dfb2ea850d24,
-  pulled Dec 27, 2026, never retyped): Old
-  Testament identical to the BSB verse-for-verse
-  (23,145), New Testament from the Byzantine
-  Majority Text (1,545 verses differ; 12 BSB-blank
-  verses carry words; 4 blank in both; Romans
-  doxology at 14:24–26, labeled where the BSB
-  numbers it 16:25–27). Reader's view (Settings
-  Advanced) is the Berean Reader's Bible
-  presentation on Radar's exact BSB words: verse
-  numbers and editorial headings rest, every word
-  still taps, no second text bundled.
+- BSB home, KJV compare (v822, Joshua Dec 30, 2026,
+  "Build it: BSB home, KJV compare only"): simple on
+  purpose. The chapter always reads the exact BSB —
+  Read, Search, Listen, word taps, and share cards
+  quote it alone. Tap a verse number, then Compare
+  KJV: the King James Version stands beside the BSB,
+  each labeled, never blended; Kid rests it. The
+  earlier Literal, Annotated, and Majority tiers and
+  the Choose reading text button are retired.
+  Word-by-word stands as original-language work plus
+  the Reference Original order ribbon. KJV source:
+  eBible.org eng-kjv USFM (eng-kjv_usfm.zip SHA-256
+  c79e6b124e97010e0019f82f22cbf3e671861adf35c7d604b249934162cf1935,
+  pulled Dec 30, 2026, public domain in the United
+  States, markup and footnotes stripped, never
+  retyped): 66 books / 1,189 chapters / 31,102
+  verses aligned verse-for-verse to the BSB
+  numbering, every slot carrying KJV words —
+  including the 16 verses the BSB leaves blank,
+  named plainly in Compare KJV. Romans doxology at
+  16:25–27 in both texts. Psalm titles (116) stand
+  labeled above verse 1, never counted as a verse.
+  Supplied-word italics are not carried as marks.
+  Per-book shards (data/kjv/) lazy-load only from
+  Compare KJV. Reader's view (Settings) is the
+  Berean Reader's Bible presentation on Radar's
+  exact BSB words: verse numbers and editorial
+  headings rest, every word still taps, no second
+  text bundled.
 - @ scripture-reference chips that tap straight to the verse
 - Reading plans: 90 / 180 / 1-year / 2-year whole Bible, plus New Testament & Psalms (410 days), Gospels & Acts (117 days), and Psalms & Proverbs (181 days), and New Testament (260 days), and Old Testament (929 days), 1 chapter a day.
   Grace, no streaks. The journey always continues.
@@ -229,8 +217,8 @@ with it will anchor them. Especially in this modern world.
   verse lists, dictionary, Treasury, Reference-mode, and Kid-story
   shards are kept once opened. A book never opened
   needs a connection the first time. The Settings menu
-  carries two tier buttons: Core Bible & Guided (about 11 MB) and Full Reference Library — Download All: all 419
-  files (66 books and every layer, about 114 MB — most
+  carries two download buttons: Core Bible & Guided (about 11 MB, BSB only) and Full Reference Library — Download All: all 287
+  files (66 books and every layer, about 111 MB — most
   of it Reference-mode word-study files, best on
   Wi-Fi) kept in one tap, with plain progress and a re-check that counts what
   the cache really holds. Either download asks the browser for
@@ -248,7 +236,7 @@ Verified text first; honest labels where tracing is not done.
 
 This is the solo edition. Family lane, Kids Trail, and the
 Library live in the household version. Reading texts are
-English renderings (BSB, Berean tiers, Majority) of the
+English renderings (BSB home, KJV beside it) of the
 Hebrew and Greek — a deliberate boundary, not an unfinished
 promise; other languages are out of scope. The journal is
 yours to write, search, and export — no history, no streaks,
@@ -3519,7 +3507,7 @@ books/chapters/verses (66 / 1,189 / 31,102), diffs
 the per-book table below against the bundle,
 recomputes the bundle checksum published below,
 checks the Full Reference Library — Download All
-manifest (419 files, about 114 MB, every one present
+manifest (287 files, about 111 MB, every one present
 on disk), counts the traced entries
 (4,520 OT / 2,631 NT), recounts the morphology
 shards (443,260 tagged words, 31,062 tagged
@@ -3615,11 +3603,11 @@ downloadable, this format stays published, and nobody
 will ever ask for your passphrase — anyone offering
 password recovery help is not Radar.
 
-Offline library manifest digest v470 (recomputed v588):
-SHA-256 over sorted "path sha256" lines for the 411 data
-files in the offline library (419 files total with the 8
+Offline library manifest digest v470 (recomputed v822):
+SHA-256 over sorted "path sha256" lines for the 279 data
+files in the offline library (287 files total with the 8
 shell files; shell excluded here, app.js cannot pin itself):
-`2a4b5e2382066dfe62becf6d1b1c9fd69a40dc7582977ce69cdd7fc6316e5148`. Digests are pinned in app.js
+`47c0b81df42d4515085d2a5ec08906b348cdf101deba98c8f588795aa918ccbe`. Digests are pinned in app.js
 (OFFLINE_DATA_DIGESTS); Check offline library hashes kept
 bytes against them and removes damaged files so only they
 fetch again. Canon boundary: 66 books, Protestant canon
@@ -3673,7 +3661,7 @@ The exact BSB claim, pinned (v223):
   Prove it yourself (Node 18+, developed on Node 24):
   `node verify.mjs` for counts, this checksum,
   Full Reference Library — Download All manifest
-  (419 files, about 114 MB), and traced counts;
+  (287 files, about 111 MB), and traced counts;
   `node verify.mjs path/to/bsb.txt` with a fresh
   bereanbible.com download for the verse-by-verse
   diff. The per-book table below matching this
@@ -12293,3 +12281,5 @@ at the saved place (Matthew 6:33 first-time) with a plain adjusted badge.
 Casing/duplicate cleanup uses replaceState. A shared arrival does not
 overwrite the saved place until the reader navigates. Navigation requests
 serve the cached shell ignoring the query; subresources match exact.
+
+- v822 BSB home, KJV compare only (Joshua Dec 30, 2026: "Build it: BSB home, KJV compare only"): Literal BLB, Annotated BAB, and Majority MSB tiers and the Choose reading text button retired from the reader; Overview row stands Overview & key words with Clean page. One Compare KJV action on the verse bar (Kid rests it; Guided tutorial step renamed Compare KJV): exact BSB pinned as home, King James Version beside it labeled, Close returns exact. KJV bundled programmatically from eBible.org eng-kjv USFM (zip SHA-256 c79e6b124e97010e0019f82f22cbf3e671861adf35c7d604b249934162cf1935, public domain in the US, markup/footnotes stripped, supplied-word italics not carried): 66 books / 1,189 chapters / 31,102 verses aligned to BSB numbering, all 16 BSB-blank verses carrying KJV words and named plainly, Romans doxology 16:25–27 in both, 116 Psalm titles labeled above verse 1. Legacy tier links and saved reading-tier settings land on BSB home with a plain note; saved place and journal untouched. Tier data retired from bundle and offline packs; Full Reference about 111 MB / 287 files, Core about 11 MB BSB-only; offline manifest digest recomputed. Cache v822.
