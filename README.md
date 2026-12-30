@@ -12089,3 +12089,9 @@ included; older build order stands above.
 - v713 Panel (Joshua Dec 29 2026, ChatGPT six, Job 4 of 6): Open all word tools Starter/Everything-open states checked; free, no account, no unfold, no Level change. APK 1.0.22/v715. Cache v713.
 - v714 Study (Joshua Dec 29 2026, ChatGPT six, Job 5 of 6): Study door tasks record success/wrong turns/pauses per door; no tracking. APK 1.0.22/v715. Cache v714.
 - v715 Evidence (Joshua Dec 29 2026, ChatGPT six, Job 6 of 6): protocols honest — five-reader and AT gates open, no automated pass. APK 1.0.22/v715. Cache v715.
+- v716 Privacy (Joshua Dec 29 2026, Meta six, Job 1 of 6): point-of-use exit naming audited — host logs, Speak dictation warning at every entry not first only, backup/share, copied request sends nothing until reader sends it. APK 1.0.23/v721. Cache v716.
+- v717 First-time (Joshua Dec 29 2026, Meta six, Job 2 of 6): next five readers stratified — Kid with parent, Easy Reading, no Bible background; publish task failures only, never names. APK 1.0.23/v721. Cache v717.
+- v718 Accessibility (Joshua Dec 29 2026, Meta six, Job 3 of 6): AT sitting extends to Search, Compare tiers, Journal lock, offline download, at least one screen reader each; real-device gate still open. APK 1.0.23/v721. Cache v718.
+- v719 Reliability (Joshua Dec 29 2026, Meta six, Job 4 of 6): update road from oldest installed copy named — install over the top, check journal and place, never uninstall if anything looks missing. APK 1.0.23/v721. Cache v719.
+- v720 Evidence (Joshua Dec 29 2026, Meta six, Job 5 of 6): Root picture heading says background, not the meaning; Plain sense review status at point of use. APK 1.0.23/v721. Cache v720.
+- v721 Panel (Joshua Dec 29 2026, Meta six, Job 6 of 6): Open all word tools — always free, no account; sitting asks Guided readers what it means before tapping. APK 1.0.23/v721. Cache v721.

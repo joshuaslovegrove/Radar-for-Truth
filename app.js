@@ -1,3 +1,9 @@
+/* Panel v721 (Joshua Dec 29 2026, Meta six, Job 6 of 6): Open all word tools says always free, no account, and the sitting asks Guided readers what it means before tapping; trial or temporary-offer reading fails the wording. APK 1.0.23/v721. Cache v721. */
+/* Evidence v720 (Joshua Dec 29 2026, Meta six, Job 5 of 6): Root picture heading itself says background, not the meaning, inline and drawer; Plain sense review status stands at point of use. APK 1.0.23/v721. Cache v720. */
+/* Reliability v719 (Joshua Dec 29 2026, Meta six, Job 4 of 6): update road named from oldest installed copy - install over the top, check journal and place, never uninstall if anything looks missing. APK 1.0.23/v721. Cache v719. */
+/* Accessibility v718 (Joshua Dec 29 2026, Meta six, Job 3 of 6): AT sitting extends to Search, Compare tiers, Journal lock, offline download, at least one screen reader each; real-device gate still open. APK 1.0.23/v721. Cache v718. */
+/* First-time v717 (Joshua Dec 29 2026, Meta six, Job 2 of 6): next five readers stratified - Kid with parent, Easy Reading, no Bible background; publish task failures only, never names. APK 1.0.23/v721. Cache v717. */
+/* Privacy v716 (Joshua Dec 29 2026, Meta six, Job 1 of 6): point-of-use exit naming audited - host logs, Speak dictation warning at every entry not first only, backup/share, copied request sends nothing until reader sends it. APK 1.0.23/v721. Cache v716. */
 /* Evidence v715 (Joshua Dec 29 2026, ChatGPT six, Job 6 of 6): protocols stay honest - five-reader and AT gates named open, no automated pass. APK 1.0.22/v715. Cache v715. */
 /* Study v714 (Joshua Dec 29 2026, ChatGPT six, Job 5 of 6): Study door tasks record success, wrong turns, pauses per door in the sitting; no tracking. APK 1.0.22/v715. Cache v714. */
 /* Panel v713 (Joshua Dec 29 2026, ChatGPT six, Job 4 of 6): Open all word tools states checked - Starter button names free/no account/does not unfold or change Level; Everything-open note stands. APK 1.0.22/v715. Cache v713. */
@@ -5113,9 +5119,9 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 715;
-const ANDROID_RELEASE = "1.0.22"; /* Reliability v698: one release identity pair */
-const ANDROID_WEB_BUILD = 715;
+const RADAR_BUILD = 721;
+const ANDROID_RELEASE = "1.0.23"; /* Reliability v698: one release identity pair */
+const ANDROID_WEB_BUILD = 721;
 /* Reliability v668: Guide names this copy build mid-task. */
 const guideBuildNoteEl = document.getElementById("guideBuildNote");
 /* Reliability v682: Settings top names this copy build too. */
@@ -11290,7 +11296,7 @@ function buildLockedSeed(kind) {
   const openBtn = document.createElement("button");
   openBtn.type = "button";
   openBtn.className = "btn secondary-action locked-seed-open";
-  openBtn.textContent = "Open all word tools \u2014 free, no account"; /* Panel v707: Open, not Unlock - no paywall read */
+  openBtn.textContent = "Open all word tools \u2014 always free, no account"; /* Panel v707: Open, not Unlock - no paywall read */
   openBtn.dataset.openState = "starter"; /* Panel v713: Starter state named */
   openBtn.setAttribute("aria-label",
     "Open all word tools in the Word Panel now. Free, no account, no paywall. Opening tools does not unfold sections and does not change your Level.");
@@ -20191,9 +20197,7 @@ function setupSpeakButton(btn, area, status) {
   if (!Recognition) { btn.classList.add("hidden"); return false; }
   btn.classList.remove("hidden");
   btn.title = SPEAK_PRIVACY;
-  if (status && !status.textContent) {
-    status.textContent = SPEAK_PRIVACY_SHORT;
-  }
+  if (status) status.textContent = SPEAK_PRIVACY_SHORT; /* Privacy v716: warning stands at every entry, not first only */
   ensureSpeakPrivacyFold(status);
   let recognition = null;
   let listening = false;
@@ -20209,6 +20213,7 @@ function setupSpeakButton(btn, area, status) {
     /* Panel capture status gains its parent after
        setup; stand the privacy fold by first use. */
     ensureSpeakPrivacyFold(status);
+    if (status) status.textContent = SPEAK_PRIVACY_SHORT; /* Privacy v716: named again before every dictation start */
     if (listening && recognition) {
       try { recognition.stop(); } catch (e) {}
       return;
@@ -20252,7 +20257,7 @@ function setupSpeakButton(btn, area, status) {
       recognition.start();
       listening = true; paint();
       if (status) status.textContent =
-        "Listening… speak, then tap Stop.";
+        "Listening… " + SPEAK_PRIVACY_SHORT + " Tap Stop when done.";
     } catch (e) {
       listening = false; paint();
       if (status) status.textContent =
@@ -31234,11 +31239,11 @@ function rootPictureTexts(strongs) {
   const out = [];
   parseStrongsNumbers(strongs).forEach(num => {
     if (ROOT_PICTURES[num]) {
-      out.push("Root picture: " + ROOT_PICTURES[num] +
+      out.push("Root picture (background, not the meaning): " + ROOT_PICTURES[num] +
         " (curated for this app from standard lexicography; " +
         "background only — context gives the meaning here).");
     } else if (num in ROOT_PICTURE_UNCERTAIN) {
-      out.push("Root picture: uncertain — scholars debate this root." +
+      out.push("Root picture (background, not the meaning): uncertain — scholars debate this root." +
         (ROOT_PICTURE_UNCERTAIN[num] ? " " + ROOT_PICTURE_UNCERTAIN[num] : ""));
     }
     /* else omitted — no forced picture, no empty drawer */
@@ -33901,7 +33906,7 @@ function appendMeaningBlock(parent, opts) {
   const rootTexts = rootPictureTexts(opts.strongs);
   if (rootTexts.length) {
     const drawer = makeDrawer(opts.rootHost || parent,
-      "root", "Root picture");
+      "root", "Root picture — background, not the meaning");
     rootTexts.forEach((text, i) => {
       const rp = document.createElement("p");
       rp.className = "root-picture";
@@ -49082,7 +49087,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v715";
+const OFFLINE_CACHE = "radar-reference-completion-v721";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
