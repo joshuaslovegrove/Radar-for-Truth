@@ -12211,3 +12211,6 @@ included; older build order stands above.
 
 ## v806 Sticky highlighted only
 - v806 Sticky: highlighted step only on the sticky head — Word highlighted shows the word and Plain sense line only, Root/Branch/Fruit show their own destination line; sticky stack solid under On your radar, no bleed-through gap.
+
+## v807 Navigation
+- v807 Navigation: bottom duplicate Prev/Next removed — chapter Prev/Next live in one place only, the Prev / Choose reading text / Next row (tier stays between Prev and Next); chapter end keeps Note only. Everything has a place, every place has a thing.

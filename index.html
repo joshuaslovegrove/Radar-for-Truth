@@ -107,7 +107,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
       <button id="settingsBuildBtn" class="btn secondary-action settings-build-btn" type="button" aria-expanded="false" aria-controls="settingsBuildInfo">Build</button>
       <div id="settingsBuildInfo" class="settings-build-info hidden">
         <p class="note hidden" id="changeNote" role="status"></p>
-        <p class="note" id="settingsBuildNote">This copy: Web v806. Android 1.0.40 carries Web v806 — the same build, no skew. Scripture and your place are unaffected.</p>
+        <p class="note" id="settingsBuildNote">This copy: Web v807. Android 1.0.41 carries Web v807 — the same build, no skew. Scripture and your place are unaffected.</p>
       </div>
       <p class="settings-group-head">Everyday reading — text size and Level first</p> <!-- Settings v790/v796 -->
       <div id="settingsReadingBody" class="settings-reading-open settings-core" role="group" aria-label="Reading settings">
@@ -1340,15 +1340,14 @@ What happened, or what I wish for:</textarea>
          no score, never blocks reading. -->
     <div id="kidFindIt" class="kid-find hidden"></div>
 
+    <!-- Navigation v807 (Joshua Dec 29 2026 screenshot, bottom duplicate Prev/Next): chapter Prev/Next live in one place only - the Prev / Choose reading text / Next row. Chapter end keeps Note only. -->
     <!-- Seamless journal v55: capture without leaving.
          One quiet note line at the chapter's end; saving
          appends to today's journal entry with this chapter
          stamped on the line, and the reader stays put. -->
-    <div id="chapterEndNav" class="chapter-end-nav hidden" role="group" aria-label="Chapter end">
-      <button id="chapterPrevEnd" class="btn secondary-action chapter-end-btn" type="button">← Prev</button>
+    <div id="chapterEndNav" class="chapter-end-nav hidden" role="group" aria-label="Chapter end note">
       <button id="chapterNoteToggle" class="btn secondary-action chapter-end-btn" type="button"
         aria-expanded="false" aria-controls="chapterNote">✎ Note</button>
-      <button id="chapterNextEnd" class="btn primary chapter-end-btn" type="button">Next →</button>
     </div>
     <div id="chapterNote" class="capture-note hidden">
       <label id="chapterNoteLabel" for="chapterNoteText"><strong>Note</strong></label>

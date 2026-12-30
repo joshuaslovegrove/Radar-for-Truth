@@ -5288,6 +5288,8 @@ html[data-easy="on"] .read-overview-row .overview-link{
   display:flex; flex-wrap:wrap; gap:8px;
   justify-content:center; margin:18px 0 8px;
 }
+/* Navigation v807: Note alone at chapter end, centered, not stretched full width. */
+.chapter-end-nav .chapter-end-btn{flex:0 1 320px}
 .chapter-end-btn{
   flex:1 1 30%; min-height:52px; border-radius:999px;
   font-weight:bold; padding:10px 14px;
