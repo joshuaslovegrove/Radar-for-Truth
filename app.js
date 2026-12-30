@@ -1,3 +1,4 @@
+/* Compare popup v823 (Joshua Dec 30 2026 phone screenshots: "Seems good but one window seems stretched" — Compare KJV expanded inline inside the verse card, stretching it full-height and clipping its header; Compare KJV, Word-by-word, and Connections now open as capped seed popups with their own scroll, header and Close always visible, verse bar behind untouched, Close/backdrop/Escape/Back returns exact. Practice verse already stood as a popup; More and Copy / Share are short button reveals and stay. APK 1.0.57/v823. Cache v823. */
 /* KJV compare v822 (Joshua Dec 30 2026: "Build it: BSB home, KJV compare only" — variety kept being flagged in ratings/reviews, keep things simple): exact BSB is home always; Literal, Annotated, Majority tiers and Choose reading text are gone; one Compare KJV seed in the verse bar shows BSB anchor beside King James Version, Close back exact; Kid rests it; word-by-word stays original-language work. Legacy tier links/settings land on BSB named plain. APK 1.0.56/v822. Cache v822. */
 /* Settings + Backup + Sources v821 (Joshua Dec 30 2026, Fix what's real): daily controls stay top; lower Settings stand as named seeds with live badges and backup status visible; Three Secrets is a 3-row card, guided export chooses scope/protection in seeds, iOS warning only where iOS stands, restore preview names counts/dates/build; MSB/Literal/Annotated carry provenance seeds to Auditor attribution/checksums, Back exact; request troubleshooting behind Show troubleshooting. APK 1.0.55/v821. Cache v821. */
 /* Guide v820 (Joshua Dec 30 2026 1:57 AM EST screenshot: Guide card changed to Acts 17:11, put Or Matthew 6:33, give them a choice): Guide first card offers Start at Acts 17:11 first and Or Matthew 6:33, each tappable to that exact verse highlighted in Read, Back road to the place left; three steps work for either choice; a shared passage is still named and never lost. First-time landing stays Matthew 6:33. APK 1.0.55/v821. Cache v820. */
@@ -5220,9 +5221,9 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 822;
-const ANDROID_RELEASE = "1.0.56"; /* Reliability v698: one release identity pair */
-const ANDROID_WEB_BUILD = 822;
+const RADAR_BUILD = 823;
+const ANDROID_RELEASE = "1.0.57"; /* Reliability v698: one release identity pair */
+const ANDROID_WEB_BUILD = 823;
 /* Reliability v668: Guide names this copy build mid-task. */
 const guideBuildNoteEl = document.getElementById("guideBuildNote");
 /* Reliability v682: Settings top names this copy build too. */
@@ -13546,7 +13547,7 @@ if (els.themeToggle) els.themeToggle.addEventListener("click", () => {
    Text size, Bold text, Level, Easy reading, Prose reading - so updates
    stop moving muscle memory; verify pins the order. One-line change note
    shows only when this copy is newer than the last one seen here. */
-const CHANGE_NOTE = "New in this copy: simpler — the BSB is home, and one Compare KJV seed on a verse shows the King James Version beside it. The old tier texts and Choose reading text are gone."; /* KJV compare v822 */ /* Settings v775: one combined status line */
+const CHANGE_NOTE = "New in this copy: Compare KJV opens in its own window now, so the verse card no longer stretches. Word-by-word and Connections open the same way."; /* Compare popup v823 */ /* Settings v775: one combined status line */
 (function paintChangeNote(){
   try {
     const seen = Number(localStorage.getItem("radar.seenBuild") || 0);
@@ -14102,7 +14103,7 @@ function paintIosStorageWarning() {
   const warn = document.getElementById("iosStorageWarning");
   if (warn) warn.classList.toggle("hidden", !isIosWebKit());
 }
-function openSettingsSeed(key, anchorEl, afterOpen) {
+function openSettingsSeed(key, anchorEl, afterOpen, opts) {
   const row = SETTINGS_SEEDS.find(r => r[0] === key);
   if (!row) return false;
   const seed = document.getElementById(row[1]);
@@ -14122,7 +14123,8 @@ function openSettingsSeed(key, anchorEl, afterOpen) {
     anchor.setAttribute("aria-expanded", "false");
     anchor.classList.remove("open");
     paintSettingsSeeds();
-  });
+  }, (opts && opts.nested) || seedPopupState
+    ? { nested: true } : undefined);
   if (!ok) {
     anchor.setAttribute("aria-expanded", "false");
     anchor.classList.remove("open");
@@ -22871,59 +22873,42 @@ function kjvProvenanceSeed() {
   return btn;
 }
 function openCompareKJV(pill, b, c, v, ref, btn) {
-  let box = pill.querySelector(".compare-kjv");
-  if (box) {
-    box.remove();
-    btn.setAttribute("aria-expanded", "false");
-    return;
-  }
+  /* Compare popup v823 (Joshua Dec 30 2026:
+     "one window seems stretched", then "Just
+     simplify it"): its own capped seed popup,
+     never inline in the verse card. Inside,
+     only: BSB verse, KJV verse, one small
+     KJV Source seed, one quiet Copy at the
+     bottom. Reference + Close stand in the
+     popup head. Nothing else. */
   btn.setAttribute("aria-expanded", "true");
-  box = document.createElement("div");
-  box.className = "compare-tiers compare-kjv";
+  btn.setAttribute("aria-haspopup", "dialog");
+  btn.setAttribute("aria-controls", "seedPopup");
+  const box = document.createElement("div");
+  box.className = "compare-kjv";
   box.setAttribute("role", "group");
   box.setAttribute("aria-label",
     "Compare KJV for " + ref);
-  const intro = document.createElement("p");
-  intro.className = "note";
-  intro.textContent = "Two texts, each labeled, " +
-    "never blended. The BSB is home; the King " +
-    "James Version stands beside it. " +
-    canonicalId(b, c, v);
-  box.appendChild(intro);
+  const label = text => {
+    const p = document.createElement("p");
+    p.className = "compare-kjv-label";
+    p.textContent = text;
+    return p;
+  };
   const bsbText = verseTextAt(b, c, v) || "";
-  const anchor = document.createElement("section");
-  anchor.className = "tier-stack-section tier-anchor";
-  const aHead = document.createElement("h4");
-  aHead.className = "tier-stack-head";
-  aHead.textContent = "BSB \u2014 home, exact";
-  anchor.appendChild(aHead);
+  box.appendChild(label("BSB"));
   const aVerse = document.createElement("p");
-  aVerse.className = "tier-verse";
+  aVerse.className = "tier-verse compare-kjv-bsb";
   aVerse.textContent = bsbText || "(blank in the BSB)";
-  anchor.appendChild(aVerse);
-  if (!bsbText) {
-    const blankNote = document.createElement("p");
-    blankNote.className = "note";
-    blankNote.textContent = "The BSB leaves this " +
-      "verse blank \u2014 the earliest manuscripts " +
-      "do not carry it. The KJV below carries it.";
-    anchor.appendChild(blankNote);
-  }
-  box.appendChild(anchor);
-  const section = document.createElement("section");
-  section.className = "tier-stack-section";
-  const head = document.createElement("h4");
-  head.className = "tier-stack-head";
-  head.textContent = "King James Version (KJV)";
-  section.appendChild(head);
-  section.appendChild(kjvProvenanceSeed());
+  box.appendChild(aVerse);
+  box.appendChild(label("KJV"));
   const loading = document.createElement("p");
   loading.className = "note";
   loading.setAttribute("role", "status");
   loading.textContent = "Loading KJV\u2026";
-  section.appendChild(loading);
-  box.appendChild(section);
-  btn.after(box);
+  box.appendChild(loading);
+  openSeedPopup(btn, box, ref,
+    () => btn.setAttribute("aria-expanded", "false"));
   ensureKJV(b).then(() => {
     if (!box.isConnected) return;
     loading.remove();
@@ -22931,27 +22916,26 @@ function openCompareKJV(pill, b, c, v, ref, btn) {
     if (title) {
       const t = document.createElement("p");
       t.className = "note kjv-psalm-title";
-      t.textContent = "Psalm title in the KJV, " +
-        "standing above verse 1: " + title;
-      section.appendChild(t);
+      t.textContent = "Psalm title: " + title;
+      box.appendChild(t);
     }
     const text = kjvTextAt(b, c, v);
     if (text === null) {
       const miss = document.createElement("p");
       miss.className = "note";
       miss.textContent = "The KJV could not be read " +
-        "for " + ref + ". Nothing guessed \u2014 " +
-        "try again.";
-      section.appendChild(miss);
+        "for " + ref + ". Nothing guessed.";
+      box.appendChild(miss);
       return;
     }
     const p = document.createElement("p");
     p.className = "tier-verse kjv-verse";
     p.textContent = text;
-    section.appendChild(p);
+    box.appendChild(p);
+    box.appendChild(kjvProvenanceSeed());
     const cb = document.createElement("button");
     cb.type = "button";
-    cb.className = "btn verse-pill-btn secondary-action";
+    cb.className = "btn secondary-action compare-kjv-copy";
     cb.textContent = "Copy KJV verse";
     cb.addEventListener("click", ev => {
       ev.stopPropagation();
@@ -22967,18 +22951,13 @@ function openCompareKJV(pill, b, c, v, ref, btn) {
           }, 1800);
         });
     });
-    section.appendChild(cb);
+    box.appendChild(cb);
   }).catch(() => {
     if (!box.isConnected) return;
     loading.textContent = "Could not load the KJV " +
       "\u2014 check connection, then tap Compare " +
-      "KJV again. The BSB reading text is untouched.";
+      "KJV again.";
   });
-  box.scrollTop = 0;
-  if (box.scrollIntoView) {
-    try { box.scrollIntoView({ block: "start",
-      behavior: "auto" }); } catch (e) {}
-  }
 }
 
 function openVersePill(v, numEl) {
@@ -23039,10 +23018,12 @@ function openVersePill(v, numEl) {
     }, true);
   }
   mk("Word-by-word", "Word-by-word peek for " + ref, btn => {
-    let box = pill.querySelector(".word-by-word");
-    if (box) { box.remove(); btn.setAttribute("aria-expanded","false"); return; }
+    /* Compare popup v823 sibling sweep: long
+       expansion, same capped popup treatment. */
     btn.setAttribute("aria-expanded","true");
-    box = document.createElement("div");
+    btn.setAttribute("aria-haspopup", "dialog");
+    btn.setAttribute("aria-controls", "seedPopup");
+    const box = document.createElement("div");
     box.className = "word-by-word";
     const note = document.createElement("p");
     note.className = "note";
@@ -23085,7 +23066,8 @@ function openVersePill(v, numEl) {
       list.appendChild(row);
     });
     box.appendChild(list);
-    btn.after(box);
+    openSeedPopup(btn, box, "Word-by-word \u2014 " + ref,
+      () => btn.setAttribute("aria-expanded", "false"));
   });
   if (typeof diveMode === "undefined" || diveMode !== "kid") {
     mk("Compare KJV", "Compare the King James Version beside the BSB for " +
@@ -23111,19 +23093,21 @@ function openVersePill(v, numEl) {
         " — words, topics, doctrine, commentary, " +
         "related passages, each labeled by certainty",
       btn => {
-        let box = pill.querySelector(
-          ".verse-connections");
-        if (box) { box.remove();
-          btn.setAttribute("aria-expanded", "false");
-          return; }
+        /* Compare popup v823 sibling sweep: long
+           expansion, same capped popup treatment. */
         btn.setAttribute("aria-expanded", "true");
-        box = document.createElement("div");
+        btn.setAttribute("aria-haspopup", "dialog");
+        btn.setAttribute("aria-controls", "seedPopup");
+        const box = document.createElement("div");
         box.className = "verse-connections";
         box.appendChild(renderConnectionMap(
           connNode("verse", [b, c, v].join("."), ref),
           connectionsForVerse([b, c, v],
             verseTextAt(b, c, v) || "")));
-        btn.after(box);
+        openSeedPopup(btn, box,
+          "Connections \u2014 " + ref,
+          () => btn.setAttribute(
+            "aria-expanded", "false"));
       });
   }
   const bmBtn = mk("", "", btn => {
@@ -23332,9 +23316,7 @@ window.addEventListener("scroll", () => {
      Word-by-word box) is being read — page
      scroll must never close it mid-read.
      Close, outside tap, and Esc still do. */
-  if (versePillEl.querySelector(
-      ".compare-kjv, .word-by-word, " +
-      ".verse-connections")) return;
+  if (seedPopupState) return; /* popup v823 */
   /* v434: opening the pill shifts layout and
      scrolls it into view — that scroll, and
      small settles after a tap, must not close
@@ -49534,7 +49516,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v822";
+const OFFLINE_CACHE = "radar-reference-completion-v823";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
@@ -52378,10 +52360,6 @@ document.addEventListener("keydown", e => {
        2 close panel/picker,
        3 dismiss Return pill. */
     if (versePillEl) {
-      const drawer = versePillEl.querySelector(
-        ".compare-kjv, .word-by-word, " +
-        ".verse-connections");
-      if (drawer) { drawer.remove(); return; }
       closeVersePill(); return;
     }
     if (!els.panel.classList.contains("hidden") &&
