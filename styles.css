@@ -8923,3 +8923,5 @@ html[data-easy="on"] .ref-abbrev-seed .learn-more-pill,html[data-easy="on"] .ges
 .wbw-row{font:inherit;text-align:left;width:100%;
   cursor:pointer;color:inherit}
 .picker-body{padding-top:12px}
+.thread-stage-empty{opacity:.62;font-size:.92em;
+  min-height:40px}

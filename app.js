@@ -17797,6 +17797,15 @@ function restoreSeedPopupReturn(snap) {
   const attempt = () => {
     tries++;
     if (seedPopupState) return;
+    /* Thread/Open-in-Read road: panel closed by
+       the jump; reopen the same study first. */
+    if (snap.panelOpen && els.panel &&
+        els.panel.classList.contains("hidden") &&
+        snap.stack && snap.stack.length) {
+      studyStack = snap.stack.slice();
+      if (snap.origin) studyOrigin = snap.origin;
+      showPanel();
+    }
     /* Stage first, so the seed stands visible. */
     if (snap.panelOpen && els.panel &&
         !els.panel.classList.contains("hidden") &&
@@ -39272,7 +39281,8 @@ function renderThreadCanvas(e) {
       row.className = "thread-stage";
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "btn thread-stage-btn";
+      btn.className = "btn thread-stage-btn" +
+        (stageRefs.length ? "" : " thread-stage-empty");
       btn.setAttribute("aria-expanded", "false");
       btn.textContent = (first ? "\u2605 " : "") +
         name + " \u00b7 " + stageRefs.length +
