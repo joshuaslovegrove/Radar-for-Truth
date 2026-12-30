@@ -12253,3 +12253,43 @@ included; older build order stands above.
 
 ## v820 Guide starting choice
 - v820 Guide: the first Guide card gives a starting choice (Joshua Dec 30 2026 screenshot: "Can this get Changed to Acts 17:11 and put Or Matthew 6:33. I would like to give them a choice") — **Start at Acts 17:11** stands first, **Or Matthew 6:33** second; each tap lands on that exact verse highlighted in Read with a Back road to the place left. The three steps work for either choice: tap any word in the verse you chose, open Root, Save to Journal; Scripture is never locked. A shared passage is still named on the card and Back to Read returns there. First-time landing stays Matthew 6:33, returning place and deep links unchanged.
+
+
+## Web v821 / Android 1.0.55 — Settings, Backup, Sources seeds
+
+Daily controls stay on top (Text size, Bold text, Level, Easy reading, Prose
+reading). Lower Settings stand as named seeds with live badges: Word Panel &
+Marks, Journal & Locks, Backup & Portability, Offline Library & Install, and
+Sources, Audit & Requests. Backup status stands visible in Settings and opens
+the one Backup home. Reader Mode (panel plain sense only) and Reader's view
+(page clean, no marks) stay separate switches over the exact BSB text.
+
+Backup: the Three Secrets card names Screen PIN (lock only), Journal
+passphrase (seals the journal on this device), and Backup password (locks the
+exported file) — can unlock the others? No. Guided export chooses scope
+(Full .json / Journal .md / Portable .zip) and protection in seeds; the
+password-locked road keeps the no-recovery confirmation and offers the
+Recovery Sheet before export. The iPhone/Safari storage warning stands only
+on iOS/WebKit. Restore preview names journal entries, bookmarks, saved
+words, journal dates, and build before Merge/Replace.
+
+Sources: MSB · Companion, Literal · Early draft, and Annotated · Early draft
+carry a provenance seed in reading-tier and Compare views, opening the
+Auditor & Legal Specs attribution/checksum section for that tier; Close/Back
+returns exact. Exact BSB stays the anchor; Kid finished BSB only. Request
+troubleshooting rests behind Show troubleshooting; the diagnostic bundle
+stays three lines, no journal.
+
+Three Secrets state stands plain: PIN on/off, Journal unencrypted or
+Journal encrypted · Locked/Unlocked, Never backed up or Last export date ·
+Restore untested / Restore verified. Setup screens name each job before
+saving; confirm-match gates Save/Seal/Export encrypted; passphrase setup
+carries the recovery acknowledgment and Recovery Sheet offer. No app-wide
+lock — Scripture stays open while the journal is sealed.
+
+Deep links: one parser validates book/chapter/verse against the 66-book
+BSB canon. An out-of-range link never clamps to an invented verse; it lands
+at the saved place (Matthew 6:33 first-time) with a plain adjusted badge.
+Casing/duplicate cleanup uses replaceState. A shared arrival does not
+overwrite the saved place until the reader navigates. Navigation requests
+serve the cached shell ignoring the query; subresources match exact.

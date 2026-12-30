@@ -50,7 +50,7 @@ var u=document.querySelector('meta[property="og:url"]');if(u)u.setAttribute('con
 <body>
 <a class="skip-link" href="#main">Skip to Scripture</a>
 <button id="topProseBtn" class="skip-link prose-skip" type="button" aria-pressed="false" aria-keyshortcuts="Alt+P">Prose reading — plain text for screen readers, no button per word</button>
-<noscript><p class="noscript-note">Open this link in a browser to jump directly to your shared verse. Matthew 6:33 stands below meanwhile.</p></noscript>
+<noscript><p class="noscript-note">This static page cannot read link parameters without JavaScript — GitHub Pages serves the same shell for every shared link. Matthew 6:33 (exact BSB) stands below. Chapter share pages stand in the <a href="sitemap.xml">chapter index</a>.</p></noscript>
 <script>/* Smooth switch v247: Trail arrival paints guarded from
    the first frame — no flash of tabs/Settings before app.js. */
 try{var q=new URLSearchParams(location.search);
@@ -107,7 +107,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
       <button id="settingsBuildBtn" class="btn secondary-action settings-build-btn" type="button" aria-expanded="false" aria-controls="settingsBuildInfo">Build</button>
       <div id="settingsBuildInfo" class="settings-build-info hidden">
         <p class="note hidden" id="changeNote" role="status"></p>
-        <p class="note" id="settingsBuildNote">This copy: Web v820. Android 1.0.54 carries Web v820 — the same build, no skew. Scripture and your place are unaffected.</p>
+        <p class="note" id="settingsBuildNote">This copy: Web v821. Android 1.0.55 carries Web v821 — the same build, no skew. Scripture and your place are unaffected.</p>
       </div>
       <p class="settings-group-head">Everyday reading — text size and Level first</p> <!-- Settings v790/v796 -->
       <div id="settingsReadingBody" class="settings-reading-open settings-core" role="group" aria-label="Reading settings">
@@ -173,7 +173,8 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         <button id="scrubberToggle" class="settings-switch" type="button" role="switch" aria-checked="false" aria-labelledby="scrubberToggleLabel"><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span><span class="switch-word">Off</span></button>
       </div>
       </div>
-      <button id="settingsMoreBtn" class="settings-seed-pill settings-more-btn" type="button" aria-expanded="false" aria-controls="settingsMoreBody"><strong>More settings (5 sections)</strong><span>Theme · More switches · Listen · Backup &amp; Offline · Help &amp; credits</span></button><div id="settingsMoreBody" class="settings-more-body hidden"><button id="settingsAdvancedBtn" class="settings-seed-pill settings-advanced-btn" type="button" aria-expanded="false" aria-controls="settingsAdvancedBody"><strong>More switches</strong><span>Word panel · Reading page · Writing</span></button>
+      <button id="settingsBackupStatusPill" class="settings-seed-pill settings-backup-status-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Backup status</strong><span id="settingsBackupStatusTop">Never backed up</span></button>
+      <button id="settingsMoreBtn" class="settings-seed-pill settings-more-btn" type="button" aria-expanded="false" aria-controls="settingsMoreBody"><strong>More settings (5 sections)</strong><span>Word Panel &amp; Marks · Journal &amp; Locks · Backup &amp; Portability · Offline Library &amp; Install · Sources, Audit &amp; Requests</span></button><div id="settingsMoreBody" class="settings-more-body hidden"><button id="settingsAdvancedBtn" class="settings-seed-pill settings-advanced-btn" type="button" aria-expanded="false" aria-controls="settingsAdvancedBody"><strong>Word Panel &amp; Marks</strong><span id="settingsWordPanelStatus">Guided · Marks off</span><span class="settings-seed-sub">More switches · Reading page · Writing</span></button>
       <div id="settingsAdvancedBody" class="settings-advanced-body hidden">
       <!-- Classroom options v214 (Joshua, Dec 25 2026,
            ~12:45 PM screenshot: "Word panel classroom
@@ -195,11 +196,11 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         <button id="studyMarksToggle" class="settings-switch" type="button" role="switch" aria-checked="false" aria-labelledby="studyMarksToggleLabel" ><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span><span class="switch-word">Off</span></button>
       </div>
       <div class="settings-switch-row">
-        <span class="settings-switch-label" id="readerModeToggleLabel">Reader Mode — plain sense</span>
+        <span class="settings-switch-label" id="readerModeToggleLabel">Reader Mode — panel plain sense only</span>
         <button id="readerModeToggle" class="settings-switch" type="button" role="switch" aria-checked="false" aria-labelledby="readerModeToggleLabel" ><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span><span class="switch-word">Off</span></button>
       </div>
       <div class="settings-switch-row">
-        <span class="settings-switch-label" id="readersViewToggleLabel">Reader's view — clean page</span>
+        <span class="settings-switch-label" id="readersViewToggleLabel">Reader's view — page clean, no marks</span>
         <button id="readersViewToggle" class="settings-switch" type="button" role="switch" aria-checked="false" aria-labelledby="readersViewToggleLabel" ><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span><span class="switch-word">Off</span></button>
       </div>
       <div class="settings-switch-row">
@@ -207,6 +208,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         <button id="questionSwitch" class="settings-switch" type="button" role="switch" aria-checked="true" aria-labelledby="questionSwitchLabel" ><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span><span class="switch-word">On</span></button>
       </div>
       </div>
+      <p class="aa-note">Both Reader switches show the exact BSB text — one quiets the word panel, the other quiets the page.</p>
       <p class="settings-group-head">Writing &amp; feel — prompts and display</p>
       <div class="settings-toggles" role="group" aria-label="Writing and feel switches">
       <div class="settings-switch-row">
@@ -232,6 +234,10 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
       </div>
       </div>
       </div>
+      <p class="settings-group-head">Journal &amp; Locks — PIN and passphrase</p>
+      <div class="settings-seeds settings-summary-rows" role="group" aria-label="Journal and locks section">
+        <button id="settingsJournalSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Journal &amp; Locks</strong><span id="settingsJournalStatus">PIN off · Journal unencrypted</span></button>
+      </div>
       <div id="backupReminder" class="backup-reminder hidden">
         <span id="backupReminderText"></span>
         <button id="backupReminderDismiss" class="btn" type="button"
@@ -241,14 +247,14 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
       <div class="settings-seeds settings-summary-rows" role="group" aria-label="Settings sections">
         <button id="settingsListenSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Listen</strong><span id="settingsListenStatus">Normal speed</span></button>
         </div>
-      <p class="settings-group-head">Your copy — backup and offline</p>
+      <p class="settings-group-head">Your copy — backup, offline, install</p>
       <div class="settings-seeds settings-summary-rows" role="group" aria-label="Your copy sections">
-        <button id="settingsBackupSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Backup</strong><span id="settingsBackupStatus">Your copy, your hands</span></button>
-        <button id="settingsOfflineSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Offline</strong><span id="settingsOfflineStatus">Offline: checking…</span></button>
+        <button id="settingsBackupSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Backup &amp; Portability</strong><span id="settingsBackupStatus">Never backed up · Auto-save off</span></button>
+        <button id="settingsOfflineSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Offline Library &amp; Install</strong><span id="settingsOfflineStatus">Offline: checking…</span></button>
         </div>
-      <p class="settings-group-head">Help &amp; credits — answers and sources</p>
+      <p class="settings-group-head">Sources, Audit &amp; Requests — answers and sources</p>
       <div class="settings-seeds settings-summary-rows" role="group" aria-label="Help and credits sections">
-        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">Licenses · credits</span></button>
+        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources, Audit &amp; Requests</strong><span id="settingsSourcesStatus">BSB · public domain / CC BY</span><span class="settings-seed-sub">Licenses · credits</span></button>
         <button id="howtoBtn" class="settings-seed-pill settings-guide-seed" type="button"
           data-guide-context="settings" aria-haspopup="dialog"
           aria-expanded="false" aria-controls="seedPopup"
@@ -257,6 +263,11 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         <button id="settingsAuditorSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Auditor &amp; Legal Specs</strong><span>Technical details</span></button>
       </div>
       </div><div id="aaSettingsOffline" class="settings-popup-bodies">
+      <div id="settingsJournalBody" class="settings-popup-body hidden">
+        <p class="note" id="settingsJournalLockNote">PIN is a screen lock only. A journal passphrase seals the journal on this device. Neither unlocks the other, and neither opens a backup file.</p>
+        <button id="settingsJournalOpenBtn" class="btn primary aa-full" type="button">Open Journal locks</button>
+        <p class="note">Lock controls live in Journal ••• — one home, no duplicate switches here.</p>
+      </div>
       <div id="settingsListenBody" class="settings-popup-body hidden">
       <p class="aa-label" id="aaVoiceLabel">Listen voice</p>
       <select id="listenVoice" class="btn aa-full" aria-labelledby="aaVoiceLabel">
@@ -293,6 +304,26 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
           <button id="secretsInfoBtn" class="btn secondary-action backup-info-btn" type="button" aria-expanded="false" aria-controls="threeSecretMap">Three secrets info</button>
           <button id="backupRemindersToggle" class="btn secondary-action" type="button" aria-pressed="true">Reminders on ✓</button>
         </div>
+        <div class="guided-export" id="guidedExport">
+          <p class="aa-label">Guided export — choose in seeds</p>
+          <p class="note"><strong>Step 1 · Scope</strong></p>
+          <div class="aa-row guided-export-row" role="group" aria-label="Guided export scope">
+            <button class="btn aa-third guided-scope-btn primary" type="button" data-guided-scope="full" aria-pressed="true">Full .json</button>
+            <button class="btn aa-third guided-scope-btn" type="button" data-guided-scope="journal" aria-pressed="false">Journal .md</button>
+            <button class="btn aa-third guided-scope-btn" type="button" data-guided-scope="zip" aria-pressed="false">Portable .zip</button>
+          </div>
+          <p class="note"><strong>Step 2 · Protection</strong></p>
+          <div class="aa-row guided-export-row" role="group" aria-label="Guided export protection">
+            <button class="btn aa-half guided-protection-btn primary" type="button" data-guided-protection="plain" aria-pressed="true">Unencrypted — store outside browser</button>
+            <button class="btn aa-half guided-protection-btn" type="button" data-guided-protection="locked" aria-pressed="false">Password-locked</button>
+          </div>
+          <div id="guidedExportStep3" class="guided-export-step3 hidden">
+            <p class="note"><strong>Step 3 · Password cannot be recovered.</strong> Tick the confirmation below, and take the Recovery Sheet before export if you want paper.</p>
+            <button id="guidedRecoverySheetBtn" class="btn secondary-action" type="button">Download Recovery Sheet</button>
+          </div>
+          <button id="guidedExportBtn" class="btn primary aa-full" type="button">Export with these choices</button>
+          <p class="note" id="guidedExportNote" role="status">Full backup, unencrypted — store it private, outside the browser.</p>
+        </div>
         <div id="backupInfo" class="backup-info hidden">
         <p class="note"><strong>★ Export backup file</strong> — place, journal, plans, settings; unencrypted — store private, outside browser.</p>
         <details class="honesty-fold"><summary>Why?</summary>
@@ -304,11 +335,11 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         </details>
         </div>
         <div class="note three-secret-map hidden" id="threeSecretMap">
-          <strong>Three secrets, three jobs — none opens another:</strong>
-          <span class="secret-line"><strong>Lock screen</strong> with a PIN — screen lock only, not encryption.</span>
-          <span class="secret-line"><strong>Encrypt journal</strong> with a passphrase — seals the words on this device.</span>
-          <span class="secret-line"><strong>Lock backup file</strong> with a password — for the exported file only.</span>
-          <span class="secret-line">No reset road for the passphrase or backup password — keep them in a password manager or on the recovery sheet, apart from the file.</span>
+          <strong>Three secrets, three jobs:</strong>
+          <span class="secret-row"><strong>Screen PIN</strong><span>Lock only — hides the journal on screen.</span><span>Can unlock the others? No.</span></span>
+          <span class="secret-row"><strong>Journal passphrase</strong><span>Seals the journal on this device.</span><span>Can unlock the others? No.</span></span>
+          <span class="secret-row"><strong>Backup password</strong><span>Locks the exported file only.</span><span>Can unlock the others? No.</span></span>
+          <span class="secret-line">No reset. Keep each secret apart from the file — password manager or recovery sheet.</span>
         </div>
         <div class="backup-actions">
           <div class="backup-row">
@@ -323,9 +354,10 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
             <button id="testBackupBtn" class="btn secondary-action" type="button" aria-label="Test a backup file without restoring">Test a backup</button>
           </div>
           <div class="backup-row">
-            <span class="backup-row-label">Password-locked backup:</span>
+            <span class="backup-row-label">Password-locked backup — locks the exported file only. No reset:</span>
             <input id="backupPassword" name="radar-backup-password" type="password" autocomplete="new-password" placeholder="Backup password (8+ characters)" aria-label="Backup password, at least 8 characters">
             <button id="backupPasswordShow" class="btn secondary-action" type="button" aria-pressed="false">Show</button>
+            <input id="backupPasswordConfirm" name="radar-backup-password-confirm" type="password" autocomplete="new-password" placeholder="Backup password, again" aria-label="Confirm backup password">
             <button id="exportEncryptedBtn" class="btn" type="button" aria-label="Export password-encrypted app backup">Export encrypted</button>
             <button id="shareEncryptedBtn" class="btn hidden" type="button" aria-label="Share password-encrypted app backup file">Share encrypted</button>
             <input id="backupPasswordHint" type="text" maxlength="120" autocomplete="off" placeholder="Optional password hint (visible to anyone with the file)" aria-label="Optional backup password hint, visible to anyone with the file">
@@ -377,6 +409,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
       <div id="settingsOfflineBody" class="settings-popup-body hidden">
       <div class="offline-actions">
         <p id="offlineStatusLine" class="note offline-status-line" role="status">Offline: checking…</p>
+      <p id="iosStorageWarning" class="note ios-storage-warning hidden" role="status"><strong>iPhone / Safari:</strong> iOS may reclaim kept files and unbacked-up data. <strong>Export a backup before switching to the Home Screen copy</strong> — it keeps its own journal, separate from Safari.</p>
         <button id="downloadCoreBtn" class="btn primary" type="button">Core Bible &amp; Guided (about 11 MB)</button>
         <button id="downloadAllBtn" class="btn secondary-action" type="button">Full Reference Library — Download All (about 114 MB)</button>
         <details class="honesty-fold"><summary>More choices — smaller downloads</summary>
@@ -485,6 +518,12 @@ Phone or computer:
 What happened, or what I wish for:</textarea>
         <button id="requestCopyBtn" class="btn primary aa-full" type="button">Copy request starter</button>
         <button id="diagnosticCopyBtn" class="btn aa-full" type="button">Copy diagnostic bundle (3 lines, no journal)</button>
+        <details class="honesty-fold request-troubleshooting" id="requestTroubleshooting"><summary>Show troubleshooting</summary>
+          <p class="note"><strong>Android app:</strong> update over the top — never uninstall first. If Android blocks the file, allow that source once, install, then turn it back off.</p>
+          <p class="note"><strong>iPhone / iPad:</strong> export a backup in Safari before Add to Home Screen; the home-screen copy keeps its own journal.</p>
+          <p class="note"><strong>Email:</strong> no public address is published here. Use the address where Joshua shared Radar, or copy the starter and paste it there.</p>
+          <p class="note">Never attach your journal, backup file, password, PIN, passphrase, or a child's name.</p>
+        </details>
         <p class="note">The diagnostic bundle names this build and where it runs, your current verse, your Level, and a device line — no journal, saved words, or notes. Nothing is sent; you choose where to paste it. Backup round-trip is machine-checked: an encrypted backup made to the published format opens with its password in the standalone decryptor and refuses a wrong password.</p>
         <a id="requestMailBtn" class="btn aa-full request-link" href="mailto:?subject=Radar%20for%20Truth%20request">✉ Email it instead — starter filled in</a>
         <details class="honesty-fold">
@@ -726,7 +765,7 @@ What happened, or what I wish for:</textarea>
             <code>00:e8:9f:5a:a8:87:c1:d6:41:21:39:f0:2b:e0:b3:39:1b:57:cf:62:ed:39:62:ee:14:08:49:7e:08:40:ff:56</code>
             — a careful reader can check an installed APK
             against it.</li>
-          <li><strong>Berean tiers — Literal &amp; Annotated
+          <li id="auditorLiteral"><span id="auditorAnnotated"></span><strong>Berean tiers — Literal &amp; Annotated
             (Compare tiers):</strong> Berean Literal Bible
             (BLB, Tier 2) and Berean Annotated Bible (BAB,
             Tier 4), both early drafts, public domain,
@@ -759,7 +798,7 @@ What happened, or what I wish for:</textarea>
             plus the Reference Original order ribbon
             (STEPBible, below); Tier 3 Standard is the
             BSB above.</li>
-          <li><strong>Companion editions — Majority &amp;
+          <li id="auditorMajority"><strong>Companion editions — Majority &amp;
             Reader's:</strong> Majority Standard Bible
             (MSB), public domain, bundled programmatically
             Dec 27, 2026 from majoritybible.com/msb.txt
@@ -1805,6 +1844,10 @@ What happened, or what I wish for:</textarea>
         <input id="journalLockConfirm" name="radar-journal-pin-confirm" class="journal-lock-pin" type="password"
           inputmode="numeric" autocomplete="off" maxlength="8"
           aria-label="Confirm journal PIN">
+      </div>
+      <label class="note recovery-confirm hidden" id="journalRecoveryAckRow"><input id="journalRecoveryAck" type="checkbox"> I understand there is no reset — without this passphrase the journal stays sealed. I will keep it in a password manager or on a recovery sheet, apart from this device.</label>
+      <div class="journal-lock-row">
+        <button id="journalRecoverySheetBtn" class="btn secondary-action hidden" type="button">Download Recovery Sheet</button>
       </div>
       <div class="journal-lock-row">
         <button id="journalLockShow" class="btn secondary-action hidden" type="button" aria-pressed="false">Show passphrase</button>

@@ -1,26 +1,27 @@
-/* Guide v820 (Joshua Dec 30 2026 1:57 AM EST screenshot: Guide card changed to Acts 17:11, put Or Matthew 6:33, give them a choice): Guide first card offers Start at Acts 17:11 first and Or Matthew 6:33, each tappable to that exact verse highlighted in Read, Back road to the place left; three steps work for either choice; a shared passage is still named and never lost. First-time landing stays Matthew 6:33. APK 1.0.54/v820. Cache v820. */
-/* Panel v819 (Joshua Dec 30 2026 screenshot: Branch in Expand, at the end here, needs a link offering more branches in Reference): Expand Branch ends with one link onward - More branches in Reference - tap it and the same word stands in Reference Branch, seed list first. Expand only; Guided keeps its teacher road, Reference is already there. APK 1.0.54/v820. Cache v819. */
-/* Ebooks + Read v818 (Joshua Dec 30 2026: chapters can be seeds, if no chapters then parts become seeds, introductions act as wall of text, need less scrolling; Choose text and Clean page can go one left and right of Overview, navigation arrows stay - back page, next page): a book with chapters lists chapter seeds and reads a chapter as part seeds; a book without chapters lists part seeds and reads each section as its own seed; front matter and the Author apology stand as introduction seeds - no standing wall of book text. In Read, Choose reading text stands left of Overview & key words and Clean page right of it; Prev/Next arrows stay in their row below the verses. APK 1.0.54/v820. Cache v818. */
-/* Ebooks v817 (Joshua Dec 30 2026: the Ebooks need organized better, seeds and popups where it can be utilized): the shelf organizes around the reading text, which stands plain - Contents, Key words here, References here, Bookmarks, and About this book stand as seeds, each its own popup, Close back exact; the page jump select and standing source line and Go to bookmark button retire into those seeds; each paragraph carries one Paragraph seed (bookmark, note, your note peek in its popup) instead of standing buttons under every paragraph. Key word and reference taps in the text keep their popups/roads. APK 1.0.54/v820. Cache v817. */
-/* Panel v816 (Joshua Dec 30 2026 screenshots: Jamieson-Fausset-Brown and Matthew Henry commentary need the seed system): long commentary stands as part seeds inside its popup, in order, wording untouched - tap a part, its own popup, Close back exact; numbered points in commentary are not dictionary senses, so parts are named by their opening words, never Sense. Short commentary notes stand whole. Caution note stands under the seed list, never hidden. APK 1.0.54/v820. Cache v816. */
-/* Panel v815 (Joshua Dec 30 2026 screenshot: how does the short forms work, can they be organized, a lot of scrolling here): short forms stand as one seed under the entry - its popup explains how the shorthand works and names every short form in the entry, organized Hebrew verb stems / Grammar forms / Plain shorthand, plain words; the structured extract under article seeds (Opening words, each Numbered sense, Derivation words, Compare, Citations, Caution) stands as seeds too, each its own popup, Close back exact - the article popup is a seed list, not a scroll. APK 1.0.54/v820. Cache v815. */
-/* Panel v814 (Joshua Dec 30 2026: really I need all seeds to have popups; Thayer and ISBE organized into seeds): every seed opens its own popup at every Level - Word/Root/Branch/Fruit seeds, Kid seeds, morphology, points seeds, connection seeds; Close returns exact, nested one level, stack-full swaps top and Close reopens it exact. Long Thayer/ISBE (and Gesenius/Fuerst) articles stand as section seeds inside their popup, wording untouched, each section its own popup. Walks keep exact steps inline; Reference Expand all reader choice stands. APK 1.0.54/v820. Cache v814. */
-/* Panel v813 (Joshua Dec 30 2026: Reference Branch scrolls forever; seeds): every Branch seed in Reference opens its own popup - See it, Thread forward, Echoes, topics, Treasury, commentary, Thread through Scripture, Connections map; Close returns exact to the seed list, nested topic seed one level more. Other Levels and walks inline; Expand all reader choice stands. APK 1.0.54/v820. Cache v813. */
-/* Panel v812 (Joshua Dec 30 2026 screenshot): all the pills within the Original word pill have their own popups when tapped - each opens its own popup, Close returns exact to the pill list; nested pills one level more. Branch/Fruit/morphology inline, walks exact. APK 1.0.54/v820. Cache v812. */
-/* Panel v811 (Joshua Dec 29 2026 screenshots): each only its own, no doors under - Word shows Plain sense only, Root/Branch/Fruit each show only their own; door heads stacked under Plain sense removed, duplicate sticky info line removed (word stands in Plain sense box only). APK 1.0.54/v820. Cache v811. */
-/* Overview v810 (Joshua Dec 29 2026 screenshot): Overview & key words at the top of Read, above the verses - toggle and fold ordered before Scripture, not at chapter end. APK 1.0.54/v820. Cache v810. */
-/* Panel v809 (Joshua Dec 29 2026 screenshot): four boxes solid under On your radar - Word/Root/Branch/Fruit dock in fixed panel chrome outside the scrolling body, no floating up and down distraction. APK 1.0.54/v820. Cache v810. */
-/* Navigation v808 (Joshua Dec 29 2026 screenshot): top and bottom navigation traded places fixed - book-flow strip back at chapter end, every Read child ordered, Listen bar under heading. APK 1.0.54/v820. Cache v808. */
-/* Navigation v807 (Joshua Dec 29 2026 screenshot): bottom duplicate Prev/Next removed - chapter Prev/Next one place only, the Prev / Choose reading text / Next row; chapter end keeps Note only. APK 1.0.54/v820. Cache v807. */
-/* Sticky v806 (Joshua Dec 29 2026 screenshot): highlighted step only on sticky - Word highlighted shows word info only, Root/Branch/Fruit same; sticky stack solid under On your radar, no bleed-through. APK 1.0.54/v820. Cache v807. */
-/* Fruit v805 (Joshua Dec 29 2026): typing area unblocked - On your radar and stickys disappear while typing in Fruit note, return on blur. APK 1.0.54/v820. Cache v807. */
-/* Backup v804 (Joshua Dec 29 2026): Backup text behind information buttons - Backup info and Three secrets info open the explanations; actions and status stand clean. Warnings at the decision point stay visible. APK 1.0.54/v820. Cache v804. */
-/* Settings v803 (Joshua Dec 29 2026): build paragraph behind a Build button - Settings opens clean, tap Build for change and version info. APK 1.0.54/v820. Cache v803. */
-/* Navigation v797 (Joshua Dec 29 2026, navigation concern): Study duplicate jump row removed - doors are the one entrance. APK 1.0.54/v820. Cache v797. */
-/* Navigation v798 (Joshua Dec 29 2026, navigation concern): Guide duplicate Mission door removed - one Mission entrance. APK 1.0.54/v820. Cache v798. */
-/* Navigation v799 (Joshua Dec 29 2026, navigation concern): one road back - Back to everywhere, Return retired. APK 1.0.54/v820. Cache v799. */
-/* Navigation v800 (Joshua Dec 29 2026, navigation concern): same words - Save to Journal everywhere, Save and note retired. APK 1.0.54/v820. Cache v800. */
-/* Navigation v801 (Joshua Dec 29 2026, navigation concern): place roads use tab words - Tap a word in Read, Write in Journal. APK 1.0.54/v820. Cache v801. */
+/* Settings + Backup + Sources v821 (Joshua Dec 30 2026, Fix what's real): daily controls stay top; lower Settings stand as named seeds with live badges and backup status visible; Three Secrets is a 3-row card, guided export chooses scope/protection in seeds, iOS warning only where iOS stands, restore preview names counts/dates/build; MSB/Literal/Annotated carry provenance seeds to Auditor attribution/checksums, Back exact; request troubleshooting behind Show troubleshooting. APK 1.0.55/v821. Cache v821. */
+/* Guide v820 (Joshua Dec 30 2026 1:57 AM EST screenshot: Guide card changed to Acts 17:11, put Or Matthew 6:33, give them a choice): Guide first card offers Start at Acts 17:11 first and Or Matthew 6:33, each tappable to that exact verse highlighted in Read, Back road to the place left; three steps work for either choice; a shared passage is still named and never lost. First-time landing stays Matthew 6:33. APK 1.0.55/v821. Cache v820. */
+/* Panel v819 (Joshua Dec 30 2026 screenshot: Branch in Expand, at the end here, needs a link offering more branches in Reference): Expand Branch ends with one link onward - More branches in Reference - tap it and the same word stands in Reference Branch, seed list first. Expand only; Guided keeps its teacher road, Reference is already there. APK 1.0.55/v821. Cache v819. */
+/* Ebooks + Read v818 (Joshua Dec 30 2026: chapters can be seeds, if no chapters then parts become seeds, introductions act as wall of text, need less scrolling; Choose text and Clean page can go one left and right of Overview, navigation arrows stay - back page, next page): a book with chapters lists chapter seeds and reads a chapter as part seeds; a book without chapters lists part seeds and reads each section as its own seed; front matter and the Author apology stand as introduction seeds - no standing wall of book text. In Read, Choose reading text stands left of Overview & key words and Clean page right of it; Prev/Next arrows stay in their row below the verses. APK 1.0.55/v821. Cache v818. */
+/* Ebooks v817 (Joshua Dec 30 2026: the Ebooks need organized better, seeds and popups where it can be utilized): the shelf organizes around the reading text, which stands plain - Contents, Key words here, References here, Bookmarks, and About this book stand as seeds, each its own popup, Close back exact; the page jump select and standing source line and Go to bookmark button retire into those seeds; each paragraph carries one Paragraph seed (bookmark, note, your note peek in its popup) instead of standing buttons under every paragraph. Key word and reference taps in the text keep their popups/roads. APK 1.0.55/v821. Cache v817. */
+/* Panel v816 (Joshua Dec 30 2026 screenshots: Jamieson-Fausset-Brown and Matthew Henry commentary need the seed system): long commentary stands as part seeds inside its popup, in order, wording untouched - tap a part, its own popup, Close back exact; numbered points in commentary are not dictionary senses, so parts are named by their opening words, never Sense. Short commentary notes stand whole. Caution note stands under the seed list, never hidden. APK 1.0.55/v821. Cache v816. */
+/* Panel v815 (Joshua Dec 30 2026 screenshot: how does the short forms work, can they be organized, a lot of scrolling here): short forms stand as one seed under the entry - its popup explains how the shorthand works and names every short form in the entry, organized Hebrew verb stems / Grammar forms / Plain shorthand, plain words; the structured extract under article seeds (Opening words, each Numbered sense, Derivation words, Compare, Citations, Caution) stands as seeds too, each its own popup, Close back exact - the article popup is a seed list, not a scroll. APK 1.0.55/v821. Cache v815. */
+/* Panel v814 (Joshua Dec 30 2026: really I need all seeds to have popups; Thayer and ISBE organized into seeds): every seed opens its own popup at every Level - Word/Root/Branch/Fruit seeds, Kid seeds, morphology, points seeds, connection seeds; Close returns exact, nested one level, stack-full swaps top and Close reopens it exact. Long Thayer/ISBE (and Gesenius/Fuerst) articles stand as section seeds inside their popup, wording untouched, each section its own popup. Walks keep exact steps inline; Reference Expand all reader choice stands. APK 1.0.55/v821. Cache v814. */
+/* Panel v813 (Joshua Dec 30 2026: Reference Branch scrolls forever; seeds): every Branch seed in Reference opens its own popup - See it, Thread forward, Echoes, topics, Treasury, commentary, Thread through Scripture, Connections map; Close returns exact to the seed list, nested topic seed one level more. Other Levels and walks inline; Expand all reader choice stands. APK 1.0.55/v821. Cache v813. */
+/* Panel v812 (Joshua Dec 30 2026 screenshot): all the pills within the Original word pill have their own popups when tapped - each opens its own popup, Close returns exact to the pill list; nested pills one level more. Branch/Fruit/morphology inline, walks exact. APK 1.0.55/v821. Cache v812. */
+/* Panel v811 (Joshua Dec 29 2026 screenshots): each only its own, no doors under - Word shows Plain sense only, Root/Branch/Fruit each show only their own; door heads stacked under Plain sense removed, duplicate sticky info line removed (word stands in Plain sense box only). APK 1.0.55/v821. Cache v811. */
+/* Overview v810 (Joshua Dec 29 2026 screenshot): Overview & key words at the top of Read, above the verses - toggle and fold ordered before Scripture, not at chapter end. APK 1.0.55/v821. Cache v810. */
+/* Panel v809 (Joshua Dec 29 2026 screenshot): four boxes solid under On your radar - Word/Root/Branch/Fruit dock in fixed panel chrome outside the scrolling body, no floating up and down distraction. APK 1.0.55/v821. Cache v810. */
+/* Navigation v808 (Joshua Dec 29 2026 screenshot): top and bottom navigation traded places fixed - book-flow strip back at chapter end, every Read child ordered, Listen bar under heading. APK 1.0.55/v821. Cache v808. */
+/* Navigation v807 (Joshua Dec 29 2026 screenshot): bottom duplicate Prev/Next removed - chapter Prev/Next one place only, the Prev / Choose reading text / Next row; chapter end keeps Note only. APK 1.0.55/v821. Cache v807. */
+/* Sticky v806 (Joshua Dec 29 2026 screenshot): highlighted step only on sticky - Word highlighted shows word info only, Root/Branch/Fruit same; sticky stack solid under On your radar, no bleed-through. APK 1.0.55/v821. Cache v807. */
+/* Fruit v805 (Joshua Dec 29 2026): typing area unblocked - On your radar and stickys disappear while typing in Fruit note, return on blur. APK 1.0.55/v821. Cache v807. */
+/* Backup v804 (Joshua Dec 29 2026): Backup text behind information buttons - Backup info and Three secrets info open the explanations; actions and status stand clean. Warnings at the decision point stay visible. APK 1.0.55/v821. Cache v804. */
+/* Settings v803 (Joshua Dec 29 2026): build paragraph behind a Build button - Settings opens clean, tap Build for change and version info. APK 1.0.55/v821. Cache v803. */
+/* Navigation v797 (Joshua Dec 29 2026, navigation concern): Study duplicate jump row removed - doors are the one entrance. APK 1.0.55/v821. Cache v797. */
+/* Navigation v798 (Joshua Dec 29 2026, navigation concern): Guide duplicate Mission door removed - one Mission entrance. APK 1.0.55/v821. Cache v798. */
+/* Navigation v799 (Joshua Dec 29 2026, navigation concern): one road back - Back to everywhere, Return retired. APK 1.0.55/v821. Cache v799. */
+/* Navigation v800 (Joshua Dec 29 2026, navigation concern): same words - Save to Journal everywhere, Save and note retired. APK 1.0.55/v821. Cache v800. */
+/* Navigation v801 (Joshua Dec 29 2026, navigation concern): place roads use tab words - Tap a word in Read, Write in Journal. APK 1.0.55/v821. Cache v801. */
 /* Navigation v802 (Joshua Dec 29 2026, navigation concern): navigation audit pinned in verify - doors, back words, save words counted. APK 1.0.36/v802. Cache v802. */
 /* Panel v788 (Joshua Dec 29 2026, fresh three, ChatGPT top 3 job 1): panel budget counts every visible control instance, duplicates included - what the reader sees is what counts. APK 1.0.35/v796. Cache v788. */
 /* Panel v789 (Joshua Dec 29 2026, fresh three, ChatGPT top 3 job 2): door destinations plain action first - see the original word, see related verses, live it and save a note; metaphor second. APK 1.0.35/v796. Cache v789. */
@@ -5218,9 +5219,9 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 820;
-const ANDROID_RELEASE = "1.0.54"; /* Reliability v698: one release identity pair */
-const ANDROID_WEB_BUILD = 820;
+const RADAR_BUILD = 821;
+const ANDROID_RELEASE = "1.0.55"; /* Reliability v698: one release identity pair */
+const ANDROID_WEB_BUILD = 821;
 /* Reliability v668: Guide names this copy build mid-task. */
 const guideBuildNoteEl = document.getElementById("guideBuildNote");
 /* Reliability v682: Settings top names this copy build too. */
@@ -5274,7 +5275,7 @@ try {
   const srcStatus = document.getElementById(
     "settingsSourcesStatus");
   if (srcStatus) srcStatus.textContent =
-    "Licenses · credits";
+    "BSB · public domain / CC BY";
 } catch (e) {}
 const BUILD_FENCE_KEY = "radar-build-fence";
 const BUILD_TAB_PREFIX = "radar-build-tab:";
@@ -10193,18 +10194,21 @@ function lastBackupText() {
   if (!s.lastExportAt) return "Never backed up";
   const days = Math.floor((Date.now() -
     Date.parse(s.lastExportAt)) / 86400000);
-  if (days <= 0) return "Last backup: today";
-  if (days === 1) return "Last backup: yesterday";
-  return "Last backup: " + days + " days ago";
+  const date = new Date(s.lastExportAt)
+    .toLocaleDateString(undefined,
+      { month: "short", day: "numeric", year: "numeric" });
+  if (days <= 0) return "Last export today (" + date + ")";
+  if (days === 1) return "Last export yesterday (" + date + ")";
+  return "Last export " + date + " (" + days + " days ago)";
 }
 function backupHealthText() {
   const s = backupSafetyState();
   const items = savedItemsSinceExport();
   const test = s.lastTestAt
-    ? " \u00b7 restore tested " +
+    ? " \u00b7 Restore verified " +
       new Date(s.lastTestAt).toLocaleDateString(
         undefined, { month: "short", day: "numeric" })
-    : " \u00b7 restore untested";
+    : " \u00b7 Restore untested";
   if (!s.lastExportAt) {
     return "\u25d0 Never backed up" +
       (items ? " \u00b7 " + items +
@@ -10215,11 +10219,11 @@ function backupHealthText() {
     Date.parse(s.lastExportAt) >= 30 * 86400000;
   if (stale && items >= 1) {
     return "\u25d0 " + lastBackupText()
-      .replace("Last backup: ", "last backup ") +
+      .replace("Last export ", "last export ") +
       " \u00b7 " + items + " new since" + test;
   }
   return "\u2713 " + lastBackupText()
-    .replace("Last backup: ", "backed up ") +
+    .replace("Last export ", "backed up ") +
     (items ? " \u00b7 " + items + " new since" : "") + test;
 }
 function paintLastBackup() {
@@ -10232,6 +10236,7 @@ function paintLastBackup() {
   set("settingsLastBackup", health);
   set("journalLastBackup", text);
   set("settingsBackupStatus", health);
+  set("settingsBackupStatusTop", health);
   const tog = document.getElementById(
     "backupRemindersToggle");
   if (tog) {
@@ -11539,6 +11544,7 @@ if (firstTimerLanding) {
     highlight = { from: 33, to: 33 };
   }
 }
+let deepLinkPlaceHeld = false; /* v821 shared arrival holds saved place */
 /* Default text v101 (Joshua, Dec 24 2026, 3:48 PM:
    "Probably want the text size to smallest by
    default"). New readers start at the smallest step
@@ -11836,6 +11842,7 @@ const els = {};
 ].forEach(id => { els[id] = $(id); });
 
 function savePlace() {
+  if (deepLinkPlaceHeld) return;
   store.set("place", { book: BOOKMETA[bookIdx].name, chapter,
     verse: anchorVerse, page: pageIndex + 1 });
 }
@@ -12386,6 +12393,7 @@ function applyStudyMarks() {
   document.body.classList.toggle("legend-dismissed",
     store.get("legendDismissed", false) === true);
   store.set("studyMarks", studyMarks);
+  if (typeof paintSettingsSeeds === "function") paintSettingsSeeds();
 }
 els.studyMarksToggle.addEventListener("click", () => { studyMarks = !studyMarks; applyStudyMarks(); });
 function applyReadersView() {
@@ -13650,7 +13658,7 @@ if (els.themeToggle) els.themeToggle.addEventListener("click", () => {
    Text size, Bold text, Level, Easy reading, Prose reading - so updates
    stop moving muscle memory; verify pins the order. One-line change note
    shows only when this copy is newer than the last one seen here. */
-const CHANGE_NOTE = "New in this copy: the Guide gives a starting choice — Acts 17:11 first, or Matthew 6:33. Tap either one and that verse stands highlighted in Read; Back returns to the place you left."; /* Guide v820 */ /* Settings v775: one combined status line */
+const CHANGE_NOTE = "New in this copy: Settings seeds show live badges and backup status; Backup choices and the Three Secrets card are plainer; MSB, Literal, and Annotated carry provenance seeds to their source notes."; /* Settings v821 */ /* Settings v775: one combined status line */
 (function paintChangeNote(){
   try {
     const seen = Number(localStorage.getItem("radar.seenBuild") || 0);
@@ -14106,14 +14114,16 @@ function paintSwitch(btn, on) {
   if (word) word.textContent = on ? "On" : "Off";
 }
 const SETTINGS_SEEDS = [
+  ["journal", "settingsJournalSeed", "settingsJournalBody",
+   "Journal & Locks — PIN and passphrase"],
   ["listen", "settingsListenSeed", "settingsListenBody",
    "Listen — voice and speed"],
   ["backup", "settingsBackupSeed", "settingsBackupBody",
-   "Backup — export and import"],
+   "Backup & Portability — export and import"],
   ["offline", "settingsOfflineSeed", "settingsOfflineBody",
-   "Offline — Core (about 11 MB) / Full (about 114 MB) and install"],
+   "Offline Library & Install — Core (about 11 MB) / Full (about 114 MB)"],
   ["sources", "settingsSourcesSeed", "settingsSourcesBody",
-   "Sources & credits"],
+   "Sources, Audit & Requests"],
   ["request", "settingsRequestSeed", "settingsRequestBody",
    "Make a request — ideas, problems, questions"],
   ["auditor", "settingsAuditorSeed", "settingsAuditorBody",
@@ -14157,8 +14167,54 @@ function paintSettingsSeeds() {
   if (typeof offlineShortText === "function") {
     set("settingsOfflineStatus", offlineShortText());
   }
+  /* Settings v821 live badges: truthful from state. */
+  const levelLabel = typeof MODE_LABELS !== "undefined"
+    ? MODE_LABELS[diveMode] : "";
+  set("settingsWordPanelStatus", levelLabel +
+    " \u00b7 Marks " +
+    (typeof studyMarks !== "undefined" && studyMarks
+      ? "on" : "off"));
+  const pinOn = typeof journalLockRecord === "function" &&
+    !!journalLockRecord();
+  const passOn = typeof journalEncryptionOn === "function" &&
+    journalEncryptionOn();
+  let journalOpen = false;
+  try { journalOpen = !!journalCryptoCache; } catch (e) {}
+  set("settingsJournalStatus",
+    "PIN " + (pinOn ? "on" : "off") + " \u00b7 " +
+    (passOn
+      ? "Journal encrypted \u00b7 " +
+        (journalOpen ? "Unlocked" : "Locked")
+      : "Journal unencrypted"));
+  let autoOn = false;
+  try { autoOn = !!autoSaveHandle; } catch (e) {}
+  const healthEl = document.getElementById("settingsLastBackup");
+  if (healthEl) {
+    set("settingsBackupStatus", healthEl.textContent +
+      " \u00b7 Auto-save " + (autoOn ? "on" : "off"));
+    set("settingsBackupStatusTop", healthEl.textContent +
+      " \u00b7 Auto-save " + (autoOn ? "on" : "off"));
+  }
+  set("settingsSourcesStatus",
+    "BSB \u00b7 public domain / CC BY");
+  paintIosStorageWarning();
 }
-function openSettingsSeed(key) {
+function isIosWebKit() {
+  const ua = navigator.userAgent || "";
+  const ios = /iPhone|iPad|iPod/.test(ua) ||
+    (/Macintosh/.test(ua) &&
+     navigator.maxTouchPoints > 1);
+  const standalone = navigator.standalone === true ||
+    (window.matchMedia &&
+     window.matchMedia("(display-mode: standalone)").matches);
+  return ios || (standalone && /AppleWebKit/.test(ua) &&
+    !window.RadarAndroid && /iPhone|iPad|iPod|Macintosh/.test(ua));
+}
+function paintIosStorageWarning() {
+  const warn = document.getElementById("iosStorageWarning");
+  if (warn) warn.classList.toggle("hidden", !isIosWebKit());
+}
+function openSettingsSeed(key, anchorEl, afterOpen) {
   const row = SETTINGS_SEEDS.find(r => r[0] === key);
   if (!row) return false;
   const seed = document.getElementById(row[1]);
@@ -14171,17 +14227,18 @@ function openSettingsSeed(key) {
   if (key === "backup" &&
       typeof refreshAutoSavePerm === "function")
     refreshAutoSavePerm();
-  seed.setAttribute("aria-expanded", "true");
-  seed.classList.add("open");
-  const ok = openSeedPopup(seed, body, row[3], () => {
-    seed.setAttribute("aria-expanded", "false");
-    seed.classList.remove("open");
+  const anchor = anchorEl || seed;
+  anchor.setAttribute("aria-expanded", "true");
+  anchor.classList.add("open");
+  const ok = openSeedPopup(anchor, body, row[3], () => {
+    anchor.setAttribute("aria-expanded", "false");
+    anchor.classList.remove("open");
     paintSettingsSeeds();
   });
   if (!ok) {
-    seed.setAttribute("aria-expanded", "false");
-    seed.classList.remove("open");
-  }
+    anchor.setAttribute("aria-expanded", "false");
+    anchor.classList.remove("open");
+  } else if (afterOpen) afterOpen(body);
   return ok;
 }
 SETTINGS_SEEDS.forEach(([key, seedId]) => {
@@ -14189,6 +14246,20 @@ SETTINGS_SEEDS.forEach(([key, seedId]) => {
   if (seed) seed.addEventListener("click", () =>
     openSettingsSeed(key));
 });
+const backupStatusPill =
+  document.getElementById("settingsBackupStatusPill");
+if (backupStatusPill) backupStatusPill.addEventListener(
+  "click", () => openSettingsSeed("backup", backupStatusPill));
+const journalOpenBtn =
+  document.getElementById("settingsJournalOpenBtn");
+if (journalOpenBtn) journalOpenBtn.addEventListener(
+  "click", () => {
+    closeAllSeedPopups(false);
+    setAaOpen(false);
+    if (typeof showView === "function") showView("journal");
+    const more = document.getElementById("journalOverflowBtn");
+    if (more) more.click();
+  });
 /* Exact BSB pinned v223: per-book counts stand behind
    one choice pill inside Sources, opening the shared
    popup one nested level — the table never lengthens
@@ -17630,7 +17701,7 @@ function ensureSeedPopup() {
   closeBtn.textContent = "\u2715";
   closeBtn.setAttribute("aria-label",
     "Close this popup and return to the seed");
-  closeBtn.addEventListener("click", () => closeSeedPopup());
+  closeBtn.addEventListener("click", e => { e.stopPropagation(); closeSeedPopup(); });
   const headSlot = document.createElement("span");
   headSlot.className = "uniform-head-slot";
   headSlot.appendChild(handle);
@@ -17644,7 +17715,10 @@ function ensureSeedPopup() {
   overlay.appendChild(card);
   document.body.appendChild(overlay);
   overlay.addEventListener("click", e => {
-    if (e.target === overlay) closeSeedPopup();
+    if (e.target === overlay) {
+      e.stopPropagation();
+      closeSeedPopup();
+    }
   });
   overlay.addEventListener("touchmove", e => {
     if (e.target === overlay) e.preventDefault();
@@ -19327,8 +19401,9 @@ function goTo(b, ch, verse, opts) {
      turning back across a chapter opens on its last page. */
   pendingLastPage = !!opts.pageLast;
   pendingPageAnchor = opts.pageLast ? null : anchorVerse;
+  if (!opts.boot) deepLinkPlaceHeld = false;
   savePlace();
-  recordRecentBook(); /* v164: true recent books */
+  if (!deepLinkPlaceHeld) recordRecentBook();
   if (typeof syncDeepLink === "function") {
     syncDeepLink(true);
   }
@@ -19727,6 +19802,8 @@ function renderTierChapter(tier, meta, bsbTexts) {
     READING_TIERS[tier][0] + " \u25be between Prev " +
     "and Next to choose BSB again.";
   banner.appendChild(note);
+  const prov = tierProvenanceSeed(tier);
+  if (prov) banner.appendChild(prov);
   els.verses.appendChild(banner);
   const tierTexts = tierChapterTexts(tier, bookIdx,
     chapter);
@@ -23476,6 +23553,41 @@ function renderTierDiff(bsbText, tierText, host, precomputed) {
   });
   return result;
 }
+/* Sources v821 provenance seed: compact label on
+   every non-BSB tier view; tap opens Auditor
+   attribution/checksums at that tier, Close/Back
+   returns exact to the seed. */
+const TIER_PROVENANCE = {
+  majority: ["MSB \u00b7 Companion", "auditorMajority"],
+  literal: ["Literal \u00b7 Early draft", "auditorLiteral"],
+  annotated: ["Annotated \u00b7 Early draft", "auditorAnnotated"]
+};
+function tierProvenanceSeed(tier) {
+  const info = TIER_PROVENANCE[tier];
+  if (!info) return null;
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "btn secondary-action tier-provenance-seed";
+  btn.dataset.tierProvenance = tier;
+  btn.setAttribute("aria-haspopup", "dialog");
+  btn.setAttribute("aria-expanded", "false");
+  btn.textContent = info[0] + " \u00b7 Source";
+  btn.addEventListener("click", ev => {
+    ev.stopPropagation();
+    openSettingsSeed("auditor", btn, body => {
+      const fold = body.querySelector(".sources-auditor-fold");
+      if (fold) fold.open = true;
+      const anchor = document.getElementById(info[1]);
+      if (anchor) {
+        anchor.classList.add("auditor-anchor-hit");
+        anchor.scrollIntoView({ block: "start" });
+        setTimeout(() =>
+          anchor.classList.remove("auditor-anchor-hit"), 2400);
+      }
+    });
+  });
+  return btn;
+}
 function openCompareTiers(pill, b, c, v, ref, btn) {
   let box = pill.querySelector(".compare-tiers");
   if (box) {
@@ -23863,6 +23975,8 @@ function openCompareTiers(pill, b, c, v, ref, btn) {
       host.appendChild(list);
       return;
     }
+    const provSeed = tierProvenanceSeed(tier);
+    if (provSeed) host.appendChild(provSeed);
     if (tier === "majority") {
       note("Majority Standard Bible (MSB) — companion " +
         "edition, public domain. Its Old Testament is " +
@@ -43501,10 +43615,16 @@ function paintAutoSave(msg) {
   status.textContent = msg || (autoSaveHandle
     ? "Auto-save on: " + (autoSaveHandle.name ||
         "chosen file") + " is overwritten after " +
-        "journal saves with a plain readable backup " +
-        "\u2014 anyone with that file can read it, " +
-        "cloud folders included. Export encrypted " +
-        "is the locked road."
+        "journal saves" +
+        (autoSaveEncryptWanted()
+          ? " with a password-locked backup. The " +
+            "password is not stored \u2014 this open " +
+            "tab only; after a reload or journal lock, " +
+            "type it again and Flush now."
+          : " with a plain readable backup " +
+            "\u2014 anyone with that file can read it, " +
+            "cloud folders included. Export encrypted " +
+            "is the locked road.")
     : "Auto-save writes a plain readable backup " +
         "and overwrites the file you pick, every " +
         "journal save. Pick a private place, or " +
@@ -43952,9 +44072,10 @@ function paintJournalLock() {
   const state = document.getElementById("journalLockState");
   if (state) {
     state.textContent = journalEncryptionOn()
-      ? "journal encrypted on this device"
-      : rec ? "optional journal PIN lock on"
-      : "journal open on this device";
+      ? "Journal encrypted \u00b7 " +
+        (journalCryptoCache ? "Unlocked" : "Locked")
+      : rec ? "PIN on \u00b7 Journal unencrypted"
+      : "PIN off \u00b7 Journal unencrypted";
   }
   const encSet = document.getElementById("journalEncryptSet");
   const encRemove =
@@ -44042,6 +44163,7 @@ function paintJournalLock() {
     if (journalLockMode === "encrypt-change") {
       title.textContent = "Change journal passphrase";
       note.textContent =
+        "Passphrase = seals the journal on this device. Scripture stays open. No reset. " +
         "Choose the new passphrase (at least 8 " +
         "characters). The journal reseals under it " +
         "in one step \u2014 it never stands plain on " +
@@ -44056,6 +44178,7 @@ function paintJournalLock() {
     } else if (journalLockMode === "encrypt-set") {
       title.textContent = "Encrypt journal on this device";
       note.textContent =
+        "Passphrase = seals the journal on this device. Scripture stays open. No reset. " +
         "Choose a passphrase of at least 8 characters. " +
         "Your entries are encrypted in this browser's " +
         "storage and open only with it. Without the " +
@@ -44078,7 +44201,7 @@ function paintJournalLock() {
       cancel.classList.remove("hidden");
     } else if (journalLockMode === "set") {
       title.textContent = "Set a journal PIN";
-      note.textContent = "Choose 4 to 8 numbers. " +
+      note.textContent = "PIN = screen lock only. It does not encrypt the journal or any backup. Choose 4 to 8 numbers. " +
         "There is no reset road for a forgotten PIN; " +
         "your exported backup is the way back. Wrong " +
         "tries wait longer each time — someone else " +
@@ -44124,6 +44247,57 @@ function paintJournalLock() {
       confirmRow.classList.add("hidden");
       cancel.classList.add("hidden");
     }
+    /* Three Secrets v821: confirm-match (and the
+       recovery acknowledgment for a new passphrase)
+       must pass before Save/Seal enables. */
+    const ackRow = document.getElementById(
+      "journalRecoveryAckRow");
+    const ack = document.getElementById("journalRecoveryAck");
+    const sheetBtn = document.getElementById(
+      "journalRecoverySheetBtn");
+    const needsAck = journalLockMode === "encrypt-set" ||
+      journalLockMode === "encrypt-change";
+    if (ackRow) ackRow.classList.toggle("hidden", !needsAck);
+    if (sheetBtn) sheetBtn.classList.toggle("hidden", !needsAck);
+    const gate = () => {
+      const needsConfirm =
+        !confirmRow.classList.contains("hidden");
+      const match = !needsConfirm ||
+        ((pinInput.value || "") !== "" &&
+         pinInput.value === confirmInput.value);
+      go.disabled = !match || (needsAck && !(ack && ack.checked));
+    };
+    [pinInput, confirmInput].forEach(el => {
+      if (el && !el._v821Gate) {
+        el._v821Gate = true;
+        el.addEventListener("input", () => {
+          const g = document.getElementById("journalLockGo");
+          const cr = document.getElementById(
+            "journalLockConfirmRow");
+          const a = document.getElementById("journalRecoveryAck");
+          const needsAck2 =
+            journalLockMode === "encrypt-set" ||
+            journalLockMode === "encrypt-change";
+          const match = cr.classList.contains("hidden") ||
+            ((pinInput.value || "") !== "" &&
+             pinInput.value === confirmInput.value);
+          g.disabled = !match ||
+            (needsAck2 && !(a && a.checked));
+        });
+      }
+    });
+    if (ack && !ack._v821Gate) {
+      ack._v821Gate = true;
+      ack.addEventListener("change", gate);
+    }
+    if (sheetBtn && !sheetBtn._v821) {
+      sheetBtn._v821 = true;
+      sheetBtn.addEventListener("click", () => {
+        const road = document.getElementById("recoverySheetBtn");
+        if (road) road.click();
+      });
+    }
+    gate();
   }
 }
 function openJournalLockForm(mode) {
@@ -44265,8 +44439,9 @@ async function journalLockSubmit() {
       closeJournalLockForm();
       renderJournal();
     } catch (e) {
-      sayLock("That passphrase does not open this journal. " +
-        "Try again.");
+      sayLock("That passphrase does not open this journal — " +
+        "the journal remains sealed. Your PIN and backup " +
+        "password will not open it. Try again.");
       pinEl.value = "";
     }
     return;
@@ -48990,6 +49165,92 @@ function setupBackup() {
     if (box) box.focus({ preventScroll: true });
     return false;
   };
+  /* Backup v821 guided export seeds: scope and
+     protection choices route to the existing export
+     roads; direct roads keep their taps. */
+  (function guidedExport() {
+    let scope = "full", protection = "plain";
+    const noteEl = $("guidedExportNote");
+    const step3 = $("guidedExportStep3");
+    const paint = () => {
+      document.querySelectorAll(".guided-scope-btn")
+        .forEach(b => {
+          const on = b.dataset.guidedScope === scope;
+          b.setAttribute("aria-pressed", on ? "true" : "false");
+          b.classList.toggle("primary", on);
+        });
+      document.querySelectorAll(".guided-protection-btn")
+        .forEach(b => {
+          const locked = b.dataset.guidedProtection === "locked";
+          const on = b.dataset.guidedProtection === protection;
+          b.disabled = locked && scope !== "full";
+          b.setAttribute("aria-pressed", on ? "true" : "false");
+          b.classList.toggle("primary", on);
+        });
+      if (step3) step3.classList.toggle("hidden",
+        !(scope === "full" && protection === "locked"));
+      if (noteEl) noteEl.textContent =
+        scope === "journal"
+          ? "Journal copy only (.md), plain readable — no restore road."
+          : scope === "zip"
+          ? "Portable archive (.zip), plain readable — forever copies."
+          : protection === "locked"
+          ? "Full backup, password-locked. The password cannot be recovered — no reset."
+          : "Full backup, unencrypted — store it private, outside the browser.";
+    };
+    document.querySelectorAll(".guided-scope-btn")
+      .forEach(b => b.addEventListener("click", () => {
+        scope = b.dataset.guidedScope;
+        if (scope !== "full") protection = "plain";
+        paint();
+      }));
+    document.querySelectorAll(".guided-protection-btn")
+      .forEach(b => b.addEventListener("click", () => {
+        if (b.disabled) return;
+        protection = b.dataset.guidedProtection;
+        paint();
+      }));
+    const sheet = $("guidedRecoverySheetBtn");
+    if (sheet) sheet.addEventListener("click", () => {
+      const road = $("recoverySheetBtn");
+      if (road) road.click();
+    });
+    const go = $("guidedExportBtn");
+    if (go) go.addEventListener("click", () => {
+      if (scope === "journal") { $("exportJournalBtn").click(); return; }
+      if (scope === "zip") { $("archiveZipBtn").click(); return; }
+      if (protection === "locked") {
+        const pw = $("backupPassword");
+        if (!pw || !pw.value || pw.value.length < 8) {
+          say("Type a backup password of at least 8 characters below, tick the confirmation, then export. Without the password, nobody can open the file — no reset.");
+          if (pw) { pw.scrollIntoView({ block: "center" }); pw.focus({ preventScroll: true }); }
+          return;
+        }
+        if (!recoveryConfirmed()) return;
+        $("exportEncryptedBtn").click();
+        return;
+      }
+      $("exportBackupBtn").click();
+    });
+    paint();
+  })();
+  /* Three Secrets v821: backup password confirm-match
+     gates Export/Share encrypted. */
+  (function backupConfirmGate() {
+    const pw = $("backupPassword");
+    const cf = $("backupPasswordConfirm");
+    if (!pw || !cf) return;
+    const gate = () => {
+      const ok = pw.value.length >= 8 && pw.value === cf.value;
+      ["exportEncryptedBtn", "shareEncryptedBtn"].forEach(id => {
+        const b = $(id);
+        if (b) b.disabled = !ok;
+      });
+    };
+    pw.addEventListener("input", gate);
+    cf.addEventListener("input", gate);
+    gate();
+  })();
   const backupHint = () => {
     const el = $("backupPasswordHint");
     return el ? el.value.trim().slice(0, 120) : "";
@@ -50195,8 +50456,23 @@ function setupBackup() {
       : " It carries no damage check (older than " +
         "the check), so altered words inside it " +
         "could not be caught.";
+    const incomingCounts = backupCounts(env.data);
+    const journalDates = (Array.isArray(env.data.journal)
+      ? env.data.journal : [])
+      .map(e => e && e.date).filter(Boolean).sort();
+    const restorePreview = " Dry run \u2014 nothing changed yet. Restore preview: " +
+      incomingCounts.journal +
+      (incomingCounts.journal === 1 ? " journal entry, " : " journal entries, ") +
+      incomingCounts.bookmarks +
+      (incomingCounts.bookmarks === 1 ? " bookmark, " : " bookmarks, ") +
+      incomingCounts.seeds +
+      (incomingCounts.seeds === 1 ? " saved word" : " saved words") +
+      (journalDates.length
+        ? "; journal dates " + journalDates[0] + " to " +
+          journalDates[journalDates.length - 1]
+        : "") + ".";
     $("importConfirmText").textContent =
-      "This backup was made " + when + "." + backupBuildNote +
+      "This backup was made " + when + "." + restorePreview + backupBuildNote +
       backupCheckNote +
       " It holds " +
       countsInWords(backupCounts(env.data)) + ". " +
@@ -50257,7 +50533,7 @@ function setupBackup() {
         say("That backup password did not open this file. " +
           "Your journal PIN and journal passphrase " +
           "will not open it. " +
-          "Nothing here was touched — check the " +
+          "Nothing on this device was changed — check the " +
           "password and try again, or Cancel.");
       }
     });
@@ -50359,7 +50635,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v820";
+const OFFLINE_CACHE = "radar-reference-completion-v821";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
@@ -51735,7 +52011,7 @@ function parseDeepLink(search) {
   const out = { bookIdx: -1, chapter: 0, verse: 0,
     verseEnd: 0,
     strongs: "", mode: "", word: "", tier: "",
-    invalid: false,
+    invalid: false, placeInvalid: false,
     any: false, problems: [], suggestion: -1,
     fromTrail: false, milestone: "", popup: "" };
   /* URL chain v495: parameter names read
@@ -51867,6 +52143,7 @@ function parseDeepLink(search) {
        of case/spaces/abbreviations stands. */
     if (/[\u0000-\u001f\u007f]/.test(bookRaw)) {
       out.invalid = true;
+      out.placeInvalid = true;
       out.problems.push("the book name could not be read");
     } else {
     const key = foldBookKey(bookRaw);
@@ -51892,6 +52169,7 @@ function parseDeepLink(search) {
     const n = chRaw ? whole(chRaw) : null;
     if (n === null) {
       out.invalid = true;
+      out.placeInvalid = true;
       out.problems.push("the chapter could not be read");
     } else { out.chapter = n; chParsed = true; }
   }
@@ -51903,6 +52181,7 @@ function parseDeepLink(search) {
       : (vRaw ? whole(vRaw) : null);
     if (n === null) {
       out.invalid = true;
+      out.placeInvalid = true;
       out.problems.push("the verse could not be read");
     } else {
       out.verse = n; vParsed = true;
@@ -51926,30 +52205,34 @@ function parseDeepLink(search) {
     if (chParsed && (out.chapter < 1 ||
         out.chapter > meta.chapters)) {
       out.invalid = true;
-      out.problems.push(meta.name + " has " +
-        meta.chapters + " chapters");
-      out.chapter = Math.min(meta.chapters,
-        Math.max(1, out.chapter));
+      out.placeInvalid = true;
+      out.problems.push("chapter " + out.chapter +
+        " is not in " + meta.name + " (" +
+        meta.chapters + " chapters)");
     }
     if (!out.chapter) out.chapter = 1;
-    const verses = verseCount(out.bookIdx, out.chapter) +
+    const verses = out.placeInvalid ? 0
+      : verseCount(out.bookIdx, out.chapter) +
       (out.tier === "majority" &&
        meta.name === "Romans" && out.chapter === 14
         ? 3 : 0);
-    if (vParsed && (out.verse < 1 || out.verse > verses)) {
+    if (!out.placeInvalid && vParsed &&
+        (out.verse < 1 || out.verse > verses)) {
       out.invalid = true;
-      out.problems.push(meta.name + " " + out.chapter +
-        " has " + verses + " verses");
-      out.verse = Math.min(verses, Math.max(1, out.verse));
+      out.placeInvalid = true;
+      out.problems.push("verse " + out.verse +
+        " is not in " + meta.name + " " + out.chapter +
+        " (" + verses + " verses)");
     }
     if (!out.verse) out.verse = 1;
     if (out.verseEnd) {
-      if (out.verseEnd < 1 || out.verseEnd > verses) {
+      if (!out.placeInvalid &&
+          (out.verseEnd < 1 || out.verseEnd > verses)) {
         out.invalid = true;
-        out.problems.push(meta.name + " " + out.chapter +
-          " has " + verses + " verses");
-        out.verseEnd = Math.min(verses,
-          Math.max(1, out.verseEnd));
+        out.placeInvalid = true;
+        out.problems.push("verse " + out.verseEnd +
+          " is not in " + meta.name + " " + out.chapter +
+          " (" + verses + " verses)");
       }
       if (out.verseEnd < out.verse) {
         const swap = out.verse;
@@ -52303,6 +52586,27 @@ function applyDeepLinkBoot() {
       classroomActive() && !classroom.openEverything) {
     deepLinkSessionOpen = true;
   }
+  if (link.placeInvalid && !link.strongs &&
+      !link.fromTrail) {
+    /* Deep Links v821: never clamp to an invented
+       verse — land at the saved place (or Matthew
+       6:33 first-time) with a plain adjusted badge,
+       and clean the URL by replaceState. */
+    deepLinkLanding = true;
+    deepLinkSharedNote = true;
+    deepLinkNote = "Link adjusted: " +
+      link.problems.join("; ") +
+      " — landed at " +
+      (firstTimerLanding
+        ? "Matthew 6:33"
+        : "your saved place, " + BOOKMETA[bookIdx].name +
+          " " + chapter + ":" + anchorVerse) + ".";
+    try {
+      history.replaceState({ radar: currentPlaceKey() },
+        "", deepLinkUrl(bookIdx, chapter, anchorVerse));
+    } catch (e) {}
+    return "";
+  }
   if (link.invalid && link.bookIdx < 0 &&
       !link.strongs && !link.mode && !link.fromTrail) {
     deepLinkNote = "That link could not be read" +
@@ -52323,13 +52627,23 @@ function applyDeepLinkBoot() {
     anchorVerse = link.verse || 1;
     highlight = { from: anchorVerse,
       to: link.verseEnd || anchorVerse };
+    deepLinkPlaceHeld = true;
+    /* History hygiene v821: casing/duplicate
+       normalization replaces, never pushes. */
+    try {
+      const canonical = deepLinkUrl(bookIdx, chapter,
+        anchorVerse, link.strongs);
+      if (location.href !== canonical)
+        history.replaceState(
+          { radar: currentPlaceKey() }, "", canonical);
+    } catch (e) {}
   }
   if (link.invalid) {
     deepLinkNote = "Part of that link could not be " +
       "read" + (link.problems.length
         ? " (" + link.problems.join("; ") + ")"
         : "") +
-      " — showing the nearest true place, " +
+      " — showing " +
       BOOKMETA[bookIdx].name + " " + chapter + ":" +
       anchorVerse + "." +
       (deepLinkHintText(link)
@@ -53363,7 +53677,7 @@ applyReadingMode();
 applyDiveMode();
 updatePickerLabels();
 goTo(bookIdx, chapter, anchorVerse,
-  highlight ? { highlight } : {});
+  highlight ? { highlight, boot: true } : { boot: true });
 paintTrailFocus();
 paintDeepLinkNote(); /* v247: dock/note paint with the chapter, no 700ms pop-in */
 if (bootStrongs) {
