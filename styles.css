@@ -8335,3 +8335,14 @@ html[data-easy="on"] .ref-abbrev-seed .learn-more-pill,html[data-easy="on"] .ges
 
 /* Panel v816: commentary part seeds stand as seed rows inside the commentary popup. */
 .commentary-seed-head{max-width:100%}
+
+/* Ebooks v817: seeds around the reading text */
+.ebook-seeds{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.ebook-seed{min-height:44px}
+.ebook-contents-btn{flex:1 1 auto}
+.ebook-seed-body{display:flex;flex-direction:column;gap:8px}
+.ebook-contents-seed,.ebook-keyword-seed,.ebook-bookmark-seed{display:block;width:100%;text-align:left;min-height:48px}
+.ebook-ref-seed{align-self:flex-start;min-height:44px}
+.ebook-para-seed{font-size:.85em;padding:4px 12px;min-height:36px}
+.ebook-seed-body .ebook-para-bookmark,.ebook-seed-body .ebook-para-note,.ebook-seed-body .ebook-note-dot{min-height:48px}
+@media print{.ebook-seeds,.ebook-para-actions{display:none !important}}

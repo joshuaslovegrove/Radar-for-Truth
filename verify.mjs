@@ -1345,7 +1345,7 @@ check("v302 Gesenius edition labels (corrected, carried)",
   readme.includes("2026-12-26T05:05:05Z") &&
   readme.includes(
     "2ac3af1de52d4e68261cba91d85c320b7eadc6560e830d99e591767b8ff5ca96") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "all 7,606 extracts labeled Tregelles 1857 text, " +
   "split by intermediate source (5,252 RBTP, " +
@@ -1550,7 +1550,7 @@ check("v302 simplify stage 2 (carried) (listen/offline/chapter-end/search/readin
   appJs.includes("First sense") &&
   stylesCss.includes(".study-section:not(.hidden) > .study-fold-head{display:none}") &&
   idxHtml.includes("Radar selection \u00b7 exact BSB") &&
-  offlineCache === "radar-reference-completion-v816" && swCache === offlineCache,
+  offlineCache === "radar-reference-completion-v817" && swCache === offlineCache,
   "trust verbatim; Listen mini one active surface + Settings exact; short offline pill, full truth Settings/aria, checking honest; chapter-end Prev/Note/Next, note folds unless draft; Search All/Old/New/book filter; theme toggle + segmented Reading; picker book strip; Topics two-column; Journal chips/starters wrap in full (v343); Guided first-sense preview labeled; Study fold head rests; wording cuts keep labels");
 
 /* v298 bullet order/flow pins. */
@@ -1563,7 +1563,7 @@ check("v302 bullet system (carried) (one idea per bullet; Scripture untouched)",
   appJs.includes("micro-tip-bullets") &&
   appJs.includes("Scripture, retelling, dictionary") &&
   stylesCss.includes(".bullet-list li::marker") &&
-  offlineCache === "radar-reference-completion-v816" && swCache === offlineCache,
+  offlineCache === "radar-reference-completion-v817" && swCache === offlineCache,
   "Guide answers, honesty folds, credits, Study/settings notes and ? lessons bulletize one idea per bullet; verse/story/source selectors never passed through");
 
 check("v302 polish (carried) (dynamic wording/topics/journal)",
@@ -1571,7 +1571,7 @@ check("v302 polish (carried) (dynamic wording/topics/journal)",
   appJs.includes("Starter resets locks only. Saved words stay.") &&
   appJs.includes("Solid underline</span> = traced") &&
   idxHtml.includes('id="journalText" rows="3"') &&
-  offlineCache === "radar-reference-completion-v816" && swCache === offlineCache,
+  offlineCache === "radar-reference-completion-v817" && swCache === offlineCache,
   "classroom/legend/mode wording short in painters; Topics phone-only two-column; Journal rows=3 (v363 quick note)");
 
 check("v302 points surface (carried) (bullets scan first)",
@@ -1579,7 +1579,7 @@ check("v302 points surface (carried) (bullets scan first)",
   appJs.includes("overview-bullets") &&
   appJs.includes("dynamic editorial notes") &&
   stylesCss.includes(".bullet-list li::marker{font-size:1.15em}") &&
-  offlineCache === "radar-reference-completion-v816" && swCache === offlineCache,
+  offlineCache === "radar-reference-completion-v817" && swCache === offlineCache,
   "bold lead labels, overview Setting/Culture/Author/Watch bullets, dynamic editorial notes bulletize; source text unselected");
 
 check("v302 Pills and Points (less clutter, best first)",
@@ -1593,14 +1593,14 @@ check("v302 Pills and Points (less clutter, best first)",
   appJs.includes("openBookPicker(true)") &&
   appJs.includes("BOOKMETA[b - 1].name") &&
   appJs.includes("terms.every(alts =>") &&
-  offlineCache === "radar-reference-completion-v816" && swCache === offlineCache,
+  offlineCache === "radar-reference-completion-v817" && swCache === offlineCache,
   "named system Guide/README; Sources choice folds; bullet abbreviations/semicolons; picker place/names/chapter number; Guide word search snippet; one walk finish");
 
 check("v302 bullet guard",
   readme.includes("202ck. Pills and Points guard v302") &&
   appJs.includes('["TEXTAREA","INPUT","SELECT"]') && stylesCss.includes("touch-action:manipulation") && stylesCss.includes("Ergonomics v302") &&
   !appJs.includes('".doctrine-echo, .guided-trail-note') &&
-  offlineCache === "radar-reference-completion-v816" && swCache === offlineCache,
+  offlineCache === "radar-reference-completion-v817" && swCache === offlineCache,
   "writing boxes never bulletize; attributes carry; false leads rest");
 
 check("v304 ergonomics stage 4 carried (gaps/targets/sticky)",
@@ -1609,7 +1609,7 @@ check("v304 ergonomics stage 4 carried (gaps/targets/sticky)",
   stylesCss.includes(".search-main-row,.guide-search{") &&
   stylesCss.includes("overscroll-behavior:contain") &&
   appJs.includes("Starter resets locks only. Saved words stay.") &&
-  offlineCache === "radar-reference-completion-v816" && swCache === offlineCache,
+  offlineCache === "radar-reference-completion-v817" && swCache === offlineCache,
   "10px pill gaps, 52/56px pills, sticky Settings/Search/Guide, contained scroll; source text untouched");
 
 check("v304 ISBE fuller + Henry full + keyboard pills",
@@ -1625,7 +1625,7 @@ check("v304 ISBE fuller + Henry full + keyboard pills",
   idxHtml.includes("interactive-widget=resizes-content") &&
   idxHtml.includes("about 114 MB") &&
   idxHtml.includes("3,050 entries complete") &&
-  offlineCache === "radar-reference-completion-v816" && swCache === offlineCache,
+  offlineCache === "radar-reference-completion-v817" && swCache === offlineCache,
   "ISBE 1,800-char openings 3,050 complete/942 labeled; Henry 4,249 full sections 19 shards; Download All 415 files about 114 MB; primary pills lift above keyboard, Journal Save sticks, no double-lift");
 
 check("v305 morphology overlap fix (Luke 1:3 long word)",
@@ -1638,7 +1638,7 @@ check("v305 morphology overlap fix (Luke 1:3 long word)",
   stylesCss.includes("overflow-wrap:anywhere") &&
   stylesCss.includes(".morph-card-orig-xlong{font-size:.98em") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "long originals shrink by length tier, cards widen to 216px/78vw (Easy 248px/82vw), every card line wraps inside its card; no spill over neighbors");
 
@@ -1652,7 +1652,7 @@ check("v306 picker testament pills + Thessalonians wrap",
   stylesCss.includes(".pick-name-long{") &&
   stylesCss.includes("white-space:nowrap") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "All/Old/New separate rounded pills with 10px gap, no shared edge; long book names shrink and hold one line");
 
@@ -1666,7 +1666,7 @@ check("v307 Word Walks reorder (Kid/Guided/Reference/Replay)",
   appJs.indexOf('["kid", "light", "expand", "heavy"].forEach') <
     appJs.indexOf('"Replay first chapter"') &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "fixed order Kid, Guided, Reference, Replay last; current level keeps Start, filled primary, current-mode status wherever it sits");
 
@@ -1688,7 +1688,7 @@ check("v308 Quick reference steps (natural process order)",
   idxHtml.indexOf("<h4>6 \u00b7 Save to Journal</h4>") <
     idxHtml.indexOf("<h4>7 \u00b7 Study &amp; Settings</h4>") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "numbered reader process: Pills and Points, Listen & Search, Opening a word, Root, Related verses, Save to Journal, Study & Settings");
 
@@ -1958,7 +1958,7 @@ check("v310 Overview Culture pill + audit",
   appJs.includes("openCultureReview(btn)") &&
   readme.includes("210ck. Overview Culture pill v310") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "Setting Author Culture Watch Keywords pills; Culture review popup points sources labeled; 62 chapter + 1,127 book-level culture, 1,189 chapters; cache v437 aligned");
 
@@ -1981,7 +1981,7 @@ check("v311 Guide popup process all tabs",
   idxHtml.includes("Licenses \u00b7 credits") &&
   readme.includes("211ck. Guide popup process v311") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "Settings Guide seed popup in place, top Guide full direct, tab Guide dock off, Open full Guide last; cache v437 aligned");
 
@@ -1999,7 +1999,7 @@ check("v312 Guide chase fix update landing",
   !appJs.includes("Genesis game") &&
   readme.includes("212ck. Guide chase fix v312") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "time-boxed reload guard, core SWR, Adventure 66 books 484 milestones; cache v437 aligned");
 
@@ -2013,7 +2013,7 @@ check("v313 actual Guide button direct",
   !appJs.includes("data-help-link") &&
   readme.includes("213ck. Actual Guide button v313") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "top Guide full Guide direct, tab Guide dock off; cache v437 aligned");
 
@@ -2031,7 +2031,7 @@ check("v314 learn more popup",
   idxHtml.includes("Learn more") &&
   readme.includes("214ck. Learn more popup v314") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "all Learn more folds popup points in place, swap-top leaf in nested popup, Close returns exact; cache v437 aligned");
 
@@ -2049,7 +2049,7 @@ check("v315 journal process steps",
   stylesCss.includes("Journal process v315") &&
   readme.includes("215ck. Journal process v315") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "Journal order mode pills, quick note, Add row, Save dock sticky keyboard range (step labels cut v363), Guide bar off never covering Save; cache v437 aligned");
 
@@ -2065,7 +2065,7 @@ check("v316 guide bar off",
   appJs.includes('openGuidePopup(els.howtoBtn, "settings")') &&
   readme.includes("216ck. Guide bar off v316") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "tab Guide dock removed Study Search Journal, top Guide full direct, Settings Guide seed popup; cache v437 aligned");
 
@@ -2087,7 +2087,7 @@ check("v317 install ease",
   stylesCss.includes("Install ease v317") &&
   readme.includes("217ck. Install ease v317") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "Install pill detects prompt/iOS/Android/in-app, steps popup, Guide, first-visit shown once then retired, installed/Trail hidden; cache v437 aligned");
 
@@ -2105,7 +2105,7 @@ check("v318 pill retire",
   idxHtml.includes('id="overviewToggle"') &&
   readme.includes("218ck. Pill retire v318") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "Install hides installed/APK/remembered/related-apps; Offline pill only when connectivity lost (v329), full status Settings; Overview stays; cache v437 aligned");
 
@@ -2123,7 +2123,7 @@ check("v319 request roads",
   readme.includes("219ck. Request roads v319") &&
   readme.includes("## Make a request") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "Settings Make a request, Guide answer/chip, no-account copy starter first, GitHub forms second, privacy point; cache v437 aligned");
 
@@ -2143,7 +2143,7 @@ check("v320 chromebook desktop",
   stylesCss.includes("scrollbar-width:auto") &&
   readme.includes("220ck. Chromebook/desktop v320") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "wide measure/panel, mouse navigation stands, verse sentence spacing, morphology arrows drag wheel keyboard RTL/LTR, visible scrollbars, focus traps; cache v437 aligned");
 
@@ -2162,7 +2162,7 @@ check("v321 everyday life",
   idxHtml.includes("hand-written Radar editorial guidance for 200") &&
   readme.includes("221ck. Everyday life v321") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "Guided hand-written labeled editorial sentence beneath Plain sense before Root, 200 roots starter/expanded keyword + hinge, traced-only/names none; cache v437 aligned");
 
@@ -2178,7 +2178,7 @@ check("v322 real-life topics",
   appJs.includes("a verse this topic carries") &&
   readme.includes("222ck. Real-life topics v322") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "Branch topic pill 12 topics, hinge/hand/verse bases named, 129 hand roots; cache v437 aligned");
 
@@ -2208,7 +2208,7 @@ check("v323 guided context spectrum culture application",
   stylesCss.includes(".checkin-pin-toggle") &&
   readme.includes("223ck. Guided context, spectrum, culture,") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "Guided context line scope-labeled, STEPBible-gloss spectrum with exact BSB peeks, culture card opening lines source/year with Reference road, application chips append, check-in pin local backup-carried no streaks; cache v437 aligned");
 
@@ -2234,7 +2234,7 @@ check("v324 kid picture spot do treasure",
   stylesCss.includes(".kid-treasure-chapter") &&
   readme.includes("224ck. Kid picture, spot, do, treasure v324") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "Kid Picture It labeled kid note debated roots never pictured, Spot It from shown exact BSB, Do together family pill, Chapter Treasure 844 exact BSB word dig Trail badge no invented retelling; cache v437 aligned");
 
@@ -2266,7 +2266,7 @@ check("v325 minimalist cleanup",
   stylesCss.includes(".saved-flash") &&
   readme.includes("225ck. Minimalist cleanup v325") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "Guide Easy link only, Easy in Advanced grouping, Install tucked Settings Offline after dismiss, depth pill 3-way chooser walk/Trail guarded, one-tap Saved check Add note optional, ? auto-retire 3x each section manual restore, Backup/Offline one sentence; cache v437 aligned");
 
@@ -2284,7 +2284,7 @@ check("v326 navigation upgrades",
   stylesCss.includes("pageTurnNext") &&
   readme.includes("225cl. Navigation upgrades v326") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "floating return pill naming origin, shorthand Resume + jump examples, book flow strip chapter end, pages drag-swipe with settle; cache v437 aligned");
 
@@ -2304,7 +2304,7 @@ check("v327 everyday capabilities",
   appJs.includes("Scripture quoted from the Berean Standard Bible (BSB), public domain.") &&
   readme.includes("225cm. Everyday capabilities v327") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "verse pill Listen/Copy verse/Note quoted BSB, share discovery plain text, search scope counts, follow voice toggle, backup dot+quick export 5+/30d, print/journal attribution; cache v437 aligned");
 
@@ -2328,7 +2328,7 @@ check("v328 declutter",
   appJs.includes('pillLabel = "Saved Words Garden"') &&
   readme.includes("225cn. Declutter v328") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "quiet Read canvas offline-only pill, Guide one Settings link + accordion rows, Settings reading open + summary rows, one-bar footer menu, zero-entry pills omitted, Study five cards; cache v437 aligned");
 
@@ -2358,7 +2358,7 @@ check("v329 listen upgrades",
   stylesCss.includes(".settings-sleep-btn") &&
   readme.includes("225co. Listen upgrades v329") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "heading context, spoken pronunciation/poetic pauses, exact verse stepping, repeat loop, media verse controls, wake lock, follow yield, portion play, sleep timer; cache v437 aligned");
 
@@ -2381,7 +2381,7 @@ check("v330 final polish",
   stylesCss.includes(".note-dot") &&
   readme.includes("225cp. Final polish v330") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "range Copy/Listen/Note exact BSB, note dots peek, journal auto-tags, offline Core/Full tiers integrity, 65ch typography; cache v437 aligned");
 
@@ -2401,7 +2401,7 @@ check("v331 resilience",
     .includes("1adaf2bdeaeaff96a9cb7ffefc42a67f95cc5282a5a8780f6702d3ca7edae81c") &&
   readme.includes("225cq. Resilience v331") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "shared range arrival chip Esc dismiss, merge keep both beside replace all, audit script pinned checksum; cache v437 aligned");
 
@@ -2434,7 +2434,7 @@ check("v332 engagement",
   stylesCss.includes(".read-together-toggle") &&
   readme.includes("225cr. Engagement v332") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "tap-to-peek recall hide some/most/all no score, Quiet Read plan/curated exact BSB, canvas image card share/download, Read with someone topics/trails labeled prompts; cache v437 aligned");
 
@@ -2475,7 +2475,7 @@ check("v333 doc sync storage resilience",
   appJs.includes("controllerchange") &&
   readme.includes("225cs. Doc sync + storage v333") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "Guide depth pill one-row footer tier sizes synced, safe writes quota notice Export carries unsaved, offline exact tier prompt; cache v437 aligned");
 
@@ -2505,7 +2505,7 @@ check("v334 vivid useful",
   idxHtml.includes("Who &amp; Where card") &&
   readme.includes("225ct. Vivid + useful v334") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "concrete pictures Kid/Guided labeled, Who Where exact headword source labeled, Right now chips exact BSB, surrounding paragraph toggle; cache v437 aligned");
 
@@ -2523,7 +2523,7 @@ check("v336 manifest tier-label",
   !manifestJson.includes("works offline after Download All") &&
   manifestJson.includes("Core Bible & Guided about 11 MB") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "Download All always tier+size labeled user-visible, historical changelog untouched; cache v437 aligned");
 
@@ -2542,7 +2542,7 @@ check("v342 mission why BSB",
   readme.includes("## Why study with the BSB?") &&
   readme.includes("225cw. Mission + why the BSB v337") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "stated mission atop Guide, Mission why BSB seed first 3 answers chips search, README same; cache v437 aligned");
 
@@ -2554,7 +2554,7 @@ check("v342 first-timer landing Matthew 6:33",
   idxHtml.includes("Go to Matthew 6:33") &&
   idxHtml.includes("kingdom</strong> in Matthew 6:33") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "brand-new readers open Matthew 6:33 highlighted, lesson taps kingdom; saved place and deep links unchanged; cache v437 aligned");
 
@@ -2566,7 +2566,7 @@ check("v342 mission pill return overlap",
   stylesCss.includes(".return-bar.uniform-head{display:flex}") &&
   readme.includes("225cy. Mission pill v339") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "mission card pill opens Mission why BSB in place Close returns exact; return bar flex dismiss beside button never on text; cache v437 aligned");
 
@@ -2585,7 +2585,7 @@ check("v342 integrity copy fixes",
   !appJs.includes("First-timer landing v340") &&
   readme.includes("225cz. Integrity copy fixes v340") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "offline seed tier+size, tap-any-word qualified traced/untraced, mission offline qualified, first-timer comment v338; cache v437 aligned");
 
@@ -2597,7 +2597,7 @@ check("v342 return pill highlight screenshot fix",
   appJs.includes("setTimeout(measure, 900)") &&
   readme.includes("225da. Return pill + highlight v341") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "return label wraps never truncates, stale kb inset cleared pill above tabs, highlight padding cloned number unclipped; cache v437 aligned");
 
@@ -2608,7 +2608,7 @@ check("v342 study marks off everywhere",
   appJs.includes("Study marks off everywhere v342") &&
   readme.includes("225db. Study marks off everywhere v342") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "marks off covers every tappable word incl Foundations worksheets, Guide examples untouched; cache v437 aligned");
 
@@ -2627,7 +2627,7 @@ check("v343 journal pill rows wrap",
   idxHtml.includes('aria-label="Save">Save</button>') &&
   readme.includes("225dc. Journal pill rows wrap v343") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "Add starters filter pills wrap full no clipped sideways scrollbar, filter rests in flow, plain empty state v363; cache v437 aligned");
 
@@ -2642,7 +2642,7 @@ check("v344 garden pill popup",
   stylesCss.includes(".seed-garden-body .garden-filter-row{flex-wrap:wrap; overflow:visible;") &&
   readme.includes("225dd. Garden pill + popup v344") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "Garden pill popup, filter pills, stage pills nested with words, zero-count stages omitted, Close returns exact; cache v437 aligned");
 
@@ -2666,7 +2666,7 @@ check("v345 study habits",
   stylesCss.includes(".word.repeat-word") &&
   readme.includes("225de. Study habits v345") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "Observe Understand Apply Quiet Read, repeated chip highlight dismiss, Berean habits Guide row; cache v437 aligned");
 
@@ -2703,7 +2703,7 @@ check("v346 flow continuity",
   readme.includes("225df. Flow continuity v346") &&
   idxHtml.includes("Build and changes") &&
   idxHtml.includes("Licenses \u00b7 credits") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "next chapter pre-fetched 2s after render (small files only uncached, large only kept, data-saver/offline/Trail rest, stale cancelled), exact Read scroll recalled across tabs, universal Return pill Quiet/Plans/Topics/Foundations/Doctrine into Read or Journal exact origin scroll; cache v437 aligned");
 
@@ -2723,7 +2723,7 @@ check("v347 about this view + quiet labels",
   readme.includes("225dg. About this view + quiet labels v347") &&
   idxHtml.includes("Build and changes") &&
   idxHtml.includes("Licenses \u00b7 credits") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "About this view cut every tab (Read v377, Search Study Journal v378), explanations in Guide, distinction lines smaller with quiet mark full words kept Kid retelling full size; cache v437 aligned");
 
@@ -2745,7 +2745,7 @@ check("v348 quieter deep-dive header",
   readme.includes("225dh. Quieter deep-dive header v348") &&
   idxHtml.includes("Build and changes") &&
   idxHtml.includes("Licenses \u00b7 credits") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "plain-word study header, collapse deep to back/depth/close + verse reference, scroll up restores, walks/open path/focus rest, Easy keeps verse text; cache v437 aligned");
 
@@ -2765,7 +2765,7 @@ check("v349 word density",
   readme.includes("225di. Word density v349") &&
   idxHtml.includes("Build and changes") &&
   idxHtml.includes("Licenses \u00b7 credits") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "marks on solid traced faint dotted untraced shape never color alone, marks off both hide calm every word taps, legend About Guide name both, consistent untraced empty-state card Kid smaller words; cache v437 aligned");
 
@@ -2781,7 +2781,7 @@ check("v350 typography polish",
   readme.includes("225dj. Typography polish v350") &&
   idxHtml.includes("Build and changes") &&
   idxHtml.includes("Licenses \u00b7 credits") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "line-height 1.68 Kid 1.85 Easy keeps 1.95, one 16px verse rhythm, heading air consistent, highlight softened both themes contrast up bar+underline kept; cache v437 aligned");
 
@@ -2814,7 +2814,7 @@ check("v351 save search audio",
   readme.includes("225dk. Save/search/audio v351") &&
   idxHtml.includes("Build and changes") &&
   idxHtml.includes("Licenses \u00b7 credits") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "Saved check in-button confirmation shared panel/Fruit/bridge/Journal/Trail/Foundations failure never flashes reduced motion rests, slash + Ctrl/Cmd K quiet search Guide + tab tooltip, chapter-title Listen Pause Resume Again mirrors bar/mini-player unsupported/print hide; cache v437 aligned");
 
@@ -2844,7 +2844,7 @@ check("v352 disclaimer once",
   readme.includes("225dl. Disclaimer once v352") &&
   idxHtml.includes("Build and changes") &&
   idxHtml.includes("Licenses \u00b7 credits") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "distinction said once Guide + first-dive line, tiny labels at point of use, full sentence repeats gone from tags/drawer notes, Kid retelling + explainer + export full wording kept; cache v437 aligned");
 
@@ -2865,7 +2865,7 @@ check("v353 quiet panel",
   readme.includes("225dm. Quiet panel v353") &&
   idxHtml.includes("Build and changes") &&
   idxHtml.includes("Licenses \u00b7 credits") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "Guided opens word Strong plain sense one next action, stepper marks classroom context Listen First Branch Fruit Prev Next behind More ways to dig, holds stepping branching resets fresh dive, Reference Kid walks unchanged; cache v437 aligned");
 
@@ -2884,7 +2884,7 @@ check("v354 soften banners",
   readme.includes("225dn. Soften banners v354") &&
   idxHtml.includes("Build and changes") &&
   idxHtml.includes("Licenses \u00b7 credits") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "install note once per device seen/dismissed/popup-close retires note and Read pill Settings Guide road stands, shared-passage dismiss permanent device Trail notes exempt early paint gated; cache v437 aligned");
 
@@ -2902,7 +2902,7 @@ check("v355 unify header",
   readme.includes("225do. Unify header v355") &&
   idxHtml.includes("Build and changes") &&
   idxHtml.includes("Licenses \u00b7 credits") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "dive open steps top Guide place Settings row and bottom tabs back fade inert aria-hidden panel sole header, Close returns chrome same motion focus exact; cache v437 aligned");
 
@@ -2919,7 +2919,7 @@ check("v356 settings density",
   readme.includes("225dp. Settings density v356") &&
   idxHtml.includes("Build and changes") &&
   idxHtml.includes("Licenses \u00b7 credits") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "text size one A-/percent/A+ control, theme one Dark toggle, deep word study one selector, classroom and quick switches in collapsed Advanced Guide shortcuts open it, summary rows stand; cache v437 aligned");
 
@@ -2935,7 +2935,7 @@ check("v357 untraced quiet",
   readme.includes("225dq. Untraced quiet v357") &&
   idxHtml.includes("Build and changes") &&
   idxHtml.includes("Licenses \u00b7 credits") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "untraced words one subtle consistent dotted treatment marks on calm marks off every word taps same empty-state card, first untraced dive one quiet line teaching the mark then never again rests walks; cache v437 aligned");
 
@@ -2953,7 +2953,7 @@ check("v358 primary action",
   readme.includes("225dr. Primary action v358") &&
   idxHtml.includes("Build and changes") &&
   idxHtml.includes("Licenses \u00b7 credits") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "one filled next step per screen verse pill chapter Next Save Write Next stop Merge Done walk Next Copy, chapter-title Listen quiet at rest since v381, rest secondary-action quieter or overflow targets labels unchanged; cache v437 aligned");
 
@@ -2971,7 +2971,7 @@ check("v359 rhythm highlight header",
   readme.includes("225ds. Rhythm highlight header v359") &&
   idxHtml.includes("Build and changes") &&
   idxHtml.includes("Licenses \u00b7 credits") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "tighter verse rhythm 1.64/13px Kid 1.82, calmer highlight both themes slimmer accent bar shape kept, thinner top header 5px padding 48px targets trust line quieter, Easy reading room and contrast unchanged; cache v437 aligned");
 
@@ -2994,7 +2994,7 @@ check("v360 cut demote",
   readme.includes("225dt. Cut/demote v360") &&
   idxHtml.includes("Build and changes") &&
   idxHtml.includes("Licenses \u00b7 credits") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "tiny ◐ tags said once full wording Guide/Sources/copied Kid retelling unchanged, section paragraphs demoted Easy larger, ? fainter and resting in Reference walks exact, Context behind More ways, Reference stepper sublabels/path ? dropped; cache v437 aligned");
 
@@ -3016,7 +3016,7 @@ check("v361 guide orientation",
   stylesCss.includes(".guide-more>summary") &&
   readme.includes("225du. Guide orientation v361") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "mission and principles lead Guide, walks Trail Settings chips topics one level deeper behind quiet folds, search stays, seed fold opens for exact return; cache v437 aligned");
 
@@ -3046,7 +3046,7 @@ check("v362 settings compact",
   readme.includes("225dv. Settings compact v362") &&
   idxHtml.includes("Build and changes") &&
   idxHtml.includes("Licenses \u00b7 credits") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "four compact controls surface text theme reading deep word study, no microcopy under options session note only, Easy reading core since v598 with classroom shortcuts opening Advanced, summary tiles two across; cache v437 aligned");
 
@@ -3071,7 +3071,7 @@ check("v363 journal minimal",
   readme.includes("225dw. Journal minimal v363") &&
   idxHtml.includes("Build and changes") &&
   idxHtml.includes("Licenses \u00b7 credits") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "quick note and clean list lead, step labels cut prompt starters folded About cut v378, one overflow Export Share Backup, saved-study wording, plain empty state; cache v437 aligned");
 check("v364 global chrome",
@@ -3086,7 +3086,7 @@ check("v364 global chrome",
   stylesCss.includes("body.dive-open .topbar") &&
   readme.includes("225dx. Global chrome v364") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "top/bottom chrome stay, dive steps chrome back no third header, install/shared/journal-recall/saved-return hard don't-show-again, place/return quiet Core fills Full secondary one dominant action; cache v437 aligned");
 
@@ -3104,7 +3104,7 @@ check("v365 size and scale",
   readme.includes("- Size & scale: bigger means more important;") &&
   readme.includes("225dy. Size & scale v365") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "four type levels clear jumps primary subhead secondary tertiary, primary actions visibly larger 60/52/48 targets Easy larger, README builders name scale; cache v437 aligned");
 
@@ -3123,7 +3123,7 @@ check("v366 color and contrast",
   readme.includes("- Color & contrast: gold marks the one next") &&
   readme.includes("225dz. Color & contrast v366") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "gold sparingly primary selected focus active bar, verse numbers bullets strong labels hover neutral, secondary desaturated tertiary quieter WCAG AA measured both themes, control borders 3.4:1, disabled and ? opacity raised, Easy palette untouched; cache v437 aligned");
 
@@ -3141,7 +3141,7 @@ check("v367 typography weight",
   readme.includes("225ea. Typography weight v367") &&
   idxHtml.includes("Build and changes") &&
   idxHtml.includes("Licenses \u00b7 credits") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "three weights bold primary medium controls labels regular supporting no light, caps short labels only letter-spacing eased, system stacks no webfont, measure 66/68/72ch inside 45-75, README builders name it; cache v437 aligned");
 
@@ -3160,7 +3160,7 @@ check("v368 spacing and whitespace",
   readme.includes("225eb. Spacing & whitespace v368") &&
   idxHtml.includes("Build and changes") &&
   idxHtml.includes("Licenses \u00b7 credits") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "4pt grid steps 4/8/12/16/24/32/48 vertical rhythm, tight grouping 8px points groups, generous separation cards 16 mission Plain sense 24 foot 48, verse 12, pill gaps keep 10, Easy one rung up, README builders name it; cache v437 aligned");
 
@@ -3177,7 +3177,7 @@ check("v369 position and alignment",
   readme.includes("225ec. Position & alignment v369") &&
   idxHtml.includes("Build and changes") &&
   idxHtml.includes("Licenses \u00b7 credits") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "place/title top center, frequent actions bottom thumb zone, one left reading column Read Search Study Journal Guide panel, center reserved place chapter nav tabs docks, sticky floating chrome one dock lane tabs-hidden keyboard step down Easy chrome stands, README builders name it; cache v437 aligned");
 
@@ -3194,7 +3194,7 @@ check("v370 proximity and grouping",
   readme.includes("225ed. Proximity & grouping v370") &&
   idxHtml.includes("Build and changes") &&
   idxHtml.includes("Licenses \u00b7 credits") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "related controls tight 8px, section breaks 24-32px, subtle 1px dividers, nested cards lighten to outline over dense blocks, README builders name it; cache v437 aligned");
 
@@ -3215,7 +3215,7 @@ check("v371 layering and depth",
   readme.includes("225ee. Layering & depth v371") &&
   idxHtml.includes("Build and changes") &&
   idxHtml.includes("Licenses \u00b7 credits") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "four near-flat levels page surface raised overlay, dark lightness over heavy shadow, cards whisper shadow nested flat, popups panel docks highest one soft shadow, controls flat primary lifts, writing recessed, Easy contrast print flat, README builders name it; cache v437 aligned");
 
@@ -3233,7 +3233,7 @@ check("v372 progressive disclosure",
   readme.includes("225ef. Progressive disclosure v372") &&
   idxHtml.includes("Build and changes") &&
   idxHtml.includes("Licenses \u00b7 credits") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "essential first quiet panel mission Guide compact Settings clean Journal, secondary behind pills folds More Advanced overflow, complex secondary bottom sheet phones full width thumb zone rounded top handle safe-area keyboard calm rise reduced motion, wide centered, nested same sheet Close Esc backdrop swipe exact, README builders name it; cache v437 aligned");
 
@@ -3253,7 +3253,7 @@ check("v373 visual weight and density",
   readme.includes("225eg. Visual weight & density v373") &&
   idxHtml.includes("Build and changes") &&
   idxHtml.includes("Licenses \u00b7 credits") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "primary heavier Scripture Plain sense full ink medium air, supporting lighter secondary labels disclaimers tertiary regular quieter borders, reading airier verse rhythm up, tools tighter Search Study Journal cards closer, targets floors stand, Easy larger both, print measure; cache v437 aligned");
 
@@ -3276,7 +3276,7 @@ check("v374 motion and focus",
   readme.includes("225eh. Motion & focus v374") &&
   idxHtml.includes("Build and changes") &&
   idxHtml.includes("Licenses \u00b7 credits") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "one short ease panel sheets drawers chrome page turns no bounce loops, welcome verse pulses brief steady shape remains, clear focus ring pressed words controls immediate shape not color alone, reduced motion rests CSS JS smooth scrolling hierarchy without movement, README builders name it; cache v437 aligned");
 
@@ -3294,7 +3294,7 @@ check("v375 hierarchy stack",
   readme.includes("225ei. Hierarchy stack v375") &&
   idxHtml.includes("Build and changes") &&
   idxHtml.includes("Licenses \u00b7 credits") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "hierarchy stack builder language in README not reader Guide (v377), order Size Contrast Spacing Position Weight Grouping Elevation Motion, motion last never alone; cache v437 aligned");
 
@@ -3314,7 +3314,7 @@ check("v376 diagnostic questions",
   readme.includes("225ej. Diagnostic questions v376") &&
   idxHtml.includes("Build and changes") &&
   idxHtml.includes("Licenses \u00b7 credits") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "six diagnostic questions in README builder section not reader Guide (v377) with screen answers; Search box and Quiet Read stand first, About cut v378; cache v437 aligned");
 
@@ -3339,7 +3339,7 @@ check("v377 Meta audit",
   idxHtml.includes("Keep a copy — restore on a new phone (.json)") &&
   readme.includes("225ek. Meta audit v377") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "Read About cut, legend dismissible marks on/off, builder hierarchy README not Guide, Plain sense label named, 6:33 context coach, Keep a copy exports; cache v437 aligned");
 
@@ -3358,7 +3358,7 @@ check("v378 Meta next cut",
   idxHtml.includes("radar.legendDismissed") &&
   readme.includes("225el. Meta next cut v378") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "no About this view on any tab, moved Search Study Journal text in Guide beside Opening a word, legend dismissal untouched; cache v437 aligned");
 
@@ -3376,7 +3376,7 @@ check("v379 Meta shell",
   appJs.includes('store.set("legendDismissed", true)') &&
   readme.includes("225em. Meta shell v379") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "no About this view in static shell meta or manifest, one legend line before verses, explanations only in Guide, legend dismissal untouched; cache v437 aligned");
 
@@ -3396,7 +3396,7 @@ check("v380 one Listen",
   idxHtml.includes("beside the chapter title to hear the chapter") &&
   readme.includes("225en. One Listen v380") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "Listen removed between Prev and Next row Prev Next only, one Listen beside chapter title (quiet at rest since v381), finished/note bar under heading only idle playing rests, Guide names title Listen; cache v437 aligned");
 
@@ -3414,7 +3414,7 @@ check("v381 quiet Listen",
   readme.includes("225eo. Quiet Listen v381") &&
   idxHtml.includes("Build and changes") &&
   idxHtml.includes("Licenses \u00b7 credits") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "no filled gold control on Read at rest, chapter-title Listen quiet outline same weight Prev Next, gold only while playing aria-pressed true paused done idle quiet, label position unchanged finished bar stands; cache v437 aligned");
 
@@ -3432,7 +3432,7 @@ check("v382 guide below answers",
     idxHtml.indexOf('id="view-howto"') &&
   readme.includes("225ep. Guide below answers v382") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "Trail Walks Settings below Find an answer, mission principles help lead Guide, shell Matthew 6 exact BSB 6:33 before Guide replaced on boot; cache v437 aligned");
 
@@ -3459,7 +3459,7 @@ check("v383 copilot audit",
   readme.includes("225eq. Copilot audit v383") &&
   idxHtml.includes("Build and changes") &&
   idxHtml.includes("Licenses \u00b7 credits") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "Listen headings announced pronunciation aids named exact-words claim qualified, Settings picker seed Back entries fresh visit manual close skips, coach Listen cut one title Listen, Kid label named, Trail prefetch removed, curly tokenizer dead TOKEN_RE gone; cache v437 aligned");
 
@@ -3475,7 +3475,7 @@ check("v384 durable recovery",
   appJs.includes("recovery cannot be") &&
   readme.includes("225er. Durable recovery v384") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "refused writes land in IndexedDB recovery store restored next visit reload tab-close safe, newer save wins, clearing site data limit named export only guaranteed copy; cache v437 aligned");
 
@@ -3490,7 +3490,7 @@ check("v385 conflict-safe recovery",
   readme.includes("225es. Conflict-safe recovery v385") &&
   idxHtml.includes("Build and changes") &&
   idxHtml.includes("Licenses \u00b7 credits") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "comparable write stamps normal removal recovery, stale recovery discarded over newer tab save, equal stamp restores refused write, legacy rows by time, two-tab test scripts/test-recovery-conflict.mjs; cache v437 aligned");
 
@@ -3504,7 +3504,7 @@ check("v386 fail-closed stamp",
   readme.includes("225et. Fail-closed stamp v386") &&
   idxHtml.includes("Build and changes") &&
   idxHtml.includes("Licenses \u00b7 credits") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "stamp cannot be recorded save refused whole value never lands unstamped pending recovery Export offered removal fails closed older recovery row stamp failure test; cache v437 aligned");
 
@@ -3516,7 +3516,7 @@ check("v387 preserve recovery on refused removal",
   readme.includes("225eu. Preserve recovery v387") &&
   idxHtml.includes("Build and changes") &&
   idxHtml.includes("Licenses \u00b7 credits") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "stamp-refused removal keeps recovery copy pending save survives reload restores newer words, recovery clears only durable removal tombstone plus value gone, removeItem failure re-keeps pending newer than tombstone, test pending save refused removal reload; cache v437 aligned");
 
@@ -3533,7 +3533,7 @@ check("v388 atomic stamps per key",
   readme.includes("225ev. Atomic stamps v388") &&
   idxHtml.includes("Build and changes") &&
   idxHtml.includes("Licenses \u00b7 credits") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "write stamps one key per data key atomic across tabs different keys cannot clobber, legacy map read-only fallback newer stands, stamp keys outside backup prefix, simultaneous different-key interleave test; cache v437 aligned");
 
@@ -3549,7 +3549,7 @@ check("v389 same-key fail closed",
   readme.includes("225ew. Same-key fail closed v389") &&
   idxHtml.includes("Build and changes") &&
   idxHtml.includes("Licenses \u00b7 credits") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "save removal proceed only stored stamp matches own stamp, another tab newer stamp same key refuses write whole pending recovery Export older words never land under newer stamp, per-tab stamp keys cannot overwrite, interleaved same-key save test; cache v437 aligned");
 
@@ -3569,13 +3569,13 @@ check("v390 atomic commit",
   readme.includes("225ex. Atomic commit v390") &&
   idxHtml.includes("Build and changes") &&
   idxHtml.includes("Licenses \u00b7 credits") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "stamp and value one atomic envelope write single setItem, post-write verification loser reapplies winner committed value refuses own write whole pending recovery Export, boot storage-event reconciliation, envelope second-copy quota limit and pre-v390 tab limit named, interleave between verification and value write test; cache v437 aligned");
 
 check("v391 fence older tabs",
   appJs.includes("Fence older tabs v391") &&
-  appJs.includes("const RADAR_BUILD = 816") &&
+  appJs.includes("const RADAR_BUILD = 817") &&
   appJs.includes("function buildFenceDecision(ownBuild, seenBuild)") &&
   appJs.includes("function unfencedTabDecision(ownBuild, presenceBuild)") &&
   appJs.includes('new BroadcastChannel("radar-build")') &&
@@ -3587,11 +3587,11 @@ check("v391 fence older tabs",
   appJs.includes("cannot stop that older tab") &&
   appJs.includes("if (fencedByNewerBuild)") &&
   swJs.includes("radar-build-active") &&
-  swJs.includes("build: 816") &&
+  swJs.includes("build: 817") &&
   readme.includes("225ey. Fence older tabs v391") &&
   idxHtml.includes("Build and changes") &&
   idxHtml.includes("Licenses \u00b7 credits") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "newer build announces storage BroadcastChannel service-worker message, older hearing tab stops saving refused whole pending recovery Export reload warning, unfenced older save warned plainly cannot stop, pre-v391 limit named; cache v437 aligned");
 
@@ -3609,7 +3609,7 @@ check("v392 export waits for recovery",
   readme.includes("225ez. Export waits for recovery v392") &&
   idxHtml.includes("Build and changes") &&
   idxHtml.includes("Licenses \u00b7 credits") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "Export Share journal export await fresh recovery reconciliation before reading stored pending words, recovery-only rows restored or pending first ride file, concurrent callers share one pass next export rechecks, read failure or timeout blocks file plainly unchecked backup never complete reminders rest not, delayed shared fresh failure timeout test; cache v437 aligned");
 
@@ -3624,7 +3624,7 @@ check("v393 preserve restore on stamp failure",
   readme.includes("225fa. Preserve restore v393") &&
   idxHtml.includes("Build and changes") &&
   idxHtml.includes("Licenses \u00b7 credits") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "restore commit failure distinguished stale versus storage, only proven-stale recovery row discarded, storage-refused stamp keeps IndexedDB row and pending words, reconciliation fails closed Export blocked unchecked, storage stale real naming test; cache v437 aligned");
 
@@ -3639,7 +3639,7 @@ check("v394 malformed recovery fails closed",
   readme.includes("225fb. Malformed recovery v394") &&
   idxHtml.includes("Build and changes") &&
   idxHtml.includes("Licenses \u00b7 credits") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "malformed recovery row without string key value explicit reconciliation failure preserved untouched IndexedDB held raw diagnosis, plain warning raw copy road pending words included, Export fails closed while they stand valid rows beside restore, malformed variants preserved passes clean clears raw contents test; cache v437 aligned");
 
@@ -3663,7 +3663,7 @@ check("v395 serialize recovery with export snapshot",
   readme.includes("225fc. Serialize recovery v395") &&
   idxHtml.includes("Build and changes") &&
   idxHtml.includes("Licenses \u00b7 credits") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "recovery puts deletes reconciliation and Export Share journal snapshot serialize cross-tab Web Lock writer-first rides file export-first snapshot point next export carries, announcement marker generation broadcast retry without locks fail closed stuck in-flight, dispatch after section, pre-v395 tab and refused-marker limits named, writer export announcement stuck test; cache v437 aligned");
 
@@ -3682,7 +3682,7 @@ check("v396 serialize import with export lock",
   readme.includes("225fd. Serialize import v396") &&
   idxHtml.includes("Build and changes") &&
   idxHtml.includes("Licenses \u00b7 credits") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "backup import merge computed inside snapshot removes writes rollback hold same cross-tab lock as Export snapshot exports wait never mixed backup, recovery writes drain before lock release refused rollback word lands before queued export, announcement in-flight retry without locks, cancel or new file while waiting retires import untouched, pre-v396 tab limit named, import-first export-first rollback announcement drain test; cache v437 aligned");
 
@@ -3698,7 +3698,7 @@ check("v397 saves wait for import",
   readme.includes("225fe. Saves wait for import v397") &&
   idxHtml.includes("Build and changes") &&
   idxHtml.includes("Licenses \u00b7 credits") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "ordinary saves removals another tab wait out announced import window per-tab heartbeat broadcast pending flagged recovery plain waiting notice land fresh stamp after import rollback cannot erase concurrent save, reload mid-wait flagged row restores over import stamps post-import newer save supersedes crashed window stale, pre-v397 tab limit named, concurrent save removal reload superseded control test; cache v437 aligned");
 
@@ -3713,7 +3713,7 @@ check("v398 delayed heartbeat",
   readme.includes("225ff. Delayed heartbeat v398") &&
   idxHtml.includes("Build and changes") &&
   idxHtml.includes("Licenses \u00b7 credits") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "unended import window active however late heartbeat backgrounded suspended tab not treated finished, waiting writes queue same cross-tab lock import holds land after release or before snapshot rollback preserves, no-lock unended window keeps waiting pending flagged recovery, reload beside unended window preserves queues flagged row, live delayed-heartbeat concurrent save no-lock reload test; cache v437 aligned");
 
@@ -3728,7 +3728,7 @@ check("v399 no-lock export import window",
   readme.includes("225fg. No-lock export import window v399") &&
   idxHtml.includes("Build and changes") &&
   idxHtml.includes("Licenses \u00b7 credits") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "announcement road no Web Locks Export checks unended import window another tab before snapshot waits for end signature rechecked after import started during retries, marker thirty-second expiry cannot let long import snapshot partially replaced data, deadline fails closed plain wait retry message nothing marked backed up, pre-v397 and refused window record limits named, long-import past-marker deadline import-starts-during test; cache v437 aligned");
 
@@ -3742,7 +3742,7 @@ check("v400 import window record",
   readme.includes("225fh. Import window record v400") &&
   idxHtml.includes("Build and changes") &&
   idxHtml.includes("Licenses \u00b7 credits") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "import-window start record verified by read-back before touching data, storage-refused record stops import whole plain message nothing touched backup stays chosen retry, heartbeat end ride standing unended record late heartbeat never hides import, window-key write refused test; cache v437 aligned");
 
@@ -3756,7 +3756,7 @@ check("v401 import arbitration",
   readme.includes("225fi. Import arbitration v401") &&
   idxHtml.includes("Build and changes") &&
   idxHtml.includes("Licenses \u00b7 credits") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "without Web Locks two tabs importing at once arbitrate on window records claiming then running priority startedAt then id settle recheck backoff pre-v401 no-phase window blocks, one import runs whole other waits writes rollbacks never interleave, unfinished other import stops this one untouched plain wait retry backup stays chosen, pre-v401 tab limit named, overlapping imports rollback-first test; cache v437 aligned");
 
@@ -3770,7 +3770,7 @@ check("v402 reclaim abandoned claims",
   readme.includes("than v402 does not reclaim") &&
   idxHtml.includes("Build and changes") &&
   idxHtml.includes("Licenses \u00b7 credits") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "claiming import window abandoned past thirty seconds reclaimed by separate notice keyed exact claim arbitration Export ordinary saves stop waiting waiting save restores reload, notice never overwrites claimant record resumed heartbeat or running live again waits behind running import, fresh claim holds place running and pre-v401 no-phase windows never reclaimed however late heartbeat, crash before running successful import export fresh stale running resumed waiting test; cache v437 aligned");
 
@@ -3788,7 +3788,7 @@ check("v403 import crash recovery",
   readme.includes("(260 cases)") &&
   idxHtml.includes("Build and changes") &&
   idxHtml.includes("Licenses \u00b7 credits") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "pre-import snapshot persisted read back before writes refused snapshot stops import untouched, crashed running import restores snapshot on reopen ends dead window deferred save lands after, lock-proven immediate recovery no-lock stale heartbeat resumed importer fenced, damaged snapshot preserved fails closed, crash before writes after removes some writes all writes export later import ordinary save test; cache v437 aligned");
 
@@ -3802,7 +3802,7 @@ check("v404 missing snapshot row",
   readme.includes("(272 cases)") &&
   idxHtml.includes("Build and changes") &&
   idxHtml.includes("Licenses \u00b7 credits") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "running import window snapshotPersisted true with missing snapshot row keeps window blocking recovery unchecked Export later import saves fail closed, never-persisted missing row clears, finished-import-before-window-end limit named, partial import missing row control lock test; cache v437 aligned");
 
@@ -3819,7 +3819,7 @@ check("v405 completion marker",
   readme.includes("(289 cases)") &&
   idxHtml.includes("Build and changes") &&
   idxHtml.includes("Licenses \u00b7 credits") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "finished import persists completedAt marker read back before deleting pre-import snapshot success rollback error roads, crash between marker delete window end recognized completed imported state stands window ended cleaned orphan snapshot deleted export later import stand, marker refused keeps snapshot plain message, pre-v405 finished crash limit named, hung-delete crash missing-row finished control test; cache v437 aligned");
 
@@ -3834,7 +3834,7 @@ check("v406 serialize crash recovery",
   readme.includes("(324 cases)") &&
   idxHtml.includes("Build and changes") &&
   idxHtml.includes("Licenses \u00b7 credits") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "crash recovery claimed per window before snapshot read per-claimant records earliest fresh claim wins settle heartbeat abandoned claim takeover, window and claim rechecked after read before restore ended window never replayed resumed importer left alone completed import cleaned from current record lost or refused claim fails closed, pre-v406 tab limit named, two tabs recovering same snapshot save between stale-claim takeover refused resumed completed-during-read test; cache v437 aligned");
 
@@ -3851,7 +3851,7 @@ check("v407 fence pre-v406 recovery",
   readme.includes("(345 cases)") &&
   idxHtml.includes("Build and changes") &&
   idxHtml.includes("Licenses \u00b7 credits") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "snapshot recovery announces build fencing older saves then stands down unchecked while active older-build presence stands, rechecked after snapshot read older appearing mid-recovery blocks restore, presence heartbeat fifteen seconds, fenced tab stands down itself, reload-or-close warning plain, pre-v391 limit named, older racing mid-read reload-then-recover test, ninety-second inactivity superseded by v408 handshake and v409 override removal; cache v437 aligned");
 
@@ -3869,7 +3869,7 @@ check("v408 stale presence handshake",
   readme.includes("(374 cases)") &&
   idxHtml.includes("Build and changes") &&
   idxHtml.includes("Licenses \u00b7 credits") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "snapshot recovery publishes shutdown request storage plus BroadcastChannel and stands down unchecked while any older presence stands unproven however stale, proof record gone clean close reload reloaded build stood-down acknowledgement fenced tab presence state, v408 reader-confirmation escape superseded and removed in v409, warning silence not proof, pre-v391 limit named, stale and suspended-resume blocks ack proof active defeats ack test; cache v437 aligned");
 
@@ -3890,7 +3890,7 @@ check("v409 no closed-tab override",
   readme.includes("(388 cases)") &&
   idxHtml.includes("Build and changes") &&
   idxHtml.includes("Licenses \u00b7 credits") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "closed-tab override button and proof removed legacy v408 attestation ignored recovery paused until presence actually removed reload newer build or stood-down acknowledgement, stale record separate paused-recovery copy labeled not normal backup preserves current pending recovery rows pre-import snapshot separately no restore window end snapshot delete presence removal backed-up mark, unreadable recovery store makes no partial copy, exact legacy attestation blocks paused copy non-mutating removal recovers suspended resume blocks ack proof test; cache v437 aligned");
 
@@ -3905,7 +3905,7 @@ check("v410 consistent paused copy",
   readme.includes("(401 cases)") &&
   idxHtml.includes("Build and changes") &&
   idxHtml.includes("Licenses \u00b7 credits") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "paused-recovery copy captures under recovery/export lock with whole-localStorage marker and recovery-row before-and-after change checks rows reread after local capture, write interleaving between IndexedDB read and data capture retries whole same-moment current and row, churning state fails closed no mixed copy quiet copy succeeds, import holding lock finishes whole before capture, pre-v395 no-lock limit named; cache v437 aligned");
 
@@ -3918,7 +3918,7 @@ check("v411 validate paused copy payload",
   readme.includes("(409 cases)") &&
   idxHtml.includes("Build and changes") &&
   idxHtml.includes("Licenses \u00b7 credits") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "captured currentData radar values compared directly with signed localStorage state both sides of paused-recovery capture, two-key change-and-restore during key-by-key read under matching signatures retries whole original moment carried snapshot separate older tab carried window unended, repeated change fails closed; cache v437 aligned");
 
@@ -3936,7 +3936,7 @@ check("v412 malformed import window",
   readme.includes("(443 cases)") &&
   idxHtml.includes("Build and changes") &&
   idxHtml.includes("Licenses \u00b7 credits") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "malformed or invalid import-window record preserved raw untouched blocks recovery Export lock and announcement roads and later import plain diagnostic nothing restored exported marked backed up, valid recovery rows wait beside it ordinary saves defer pending recovery land after removal, raw and paused-recovery copies carry record exactly as found, pre-v412 tab limit named, malformed beside partial import data both-roads export import save paused-copy byte-exact controls test; cache v437 aligned");
 
@@ -3950,7 +3950,7 @@ check("v413 impossible import-window state",
   readme.includes("(496 cases)") &&
   idxHtml.includes("Build and changes") &&
   idxHtml.includes("Licenses \u00b7 credits") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "contradictory import-window lifecycle combinations malformed fail closed raw preserved ended persisted snapshot needs completedAt or recoveredAt recovery cleanup markers ended only never together claiming never snapshot or completion snapshot completion fields need protocol and phase, refused completion marker carried into heartbeat ended writes snapshot never deleted unmarked, pre-v405 ended persisted no-marker limit named older tab limit named, ended-but-uncompleted beside partial data both-roads export import save paused-copy controls six contradictions refused-marker test; cache v437 aligned");
 
@@ -3965,7 +3965,7 @@ check("v414 marker timestamps",
   readme.includes("(564 cases)") &&
   idxHtml.includes("Build and changes") &&
   idxHtml.includes("Licenses \u00b7 credits") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "completion recovery cleanup markers positive at or after startedAt and at or before endedAt cleanup never before completion heartbeat and end never before start equal boundary milliseconds stand producer same-millisecond recovery cleanup, zero negative before-start after-end markers malformed fail closed raw preserved partial data untouched, older tab limit named; cache v437 aligned");
 
@@ -3980,7 +3980,7 @@ check("v415 duplicate import-window IDs",
   readme.includes("(604 cases)") &&
   idxHtml.includes("Build and changes") &&
   idxHtml.includes("Licenses \u00b7 credits") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "duplicate import-window IDs detected across full set including parseable ID on malformed twin every conflicting raw record malformed preserved untouched recovery Export both roads later import fail closed ordinary saves defer active import gaining duplicate fenced snapshot and window kept ambiguous row never deleted, older tab limit named, two-tab running collision partial data paused-copy malformed-twin ended-completed unique control active-collision test; cache v437 aligned");
 
@@ -3998,7 +3998,7 @@ check("v416 snapshot identity",
   readme.includes("(655 cases)") &&
   idxHtml.includes("Build and changes") &&
   idxHtml.includes("Licenses \u00b7 credits") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "pre-import snapshot bound to window full identity payload tab and startedAt plus stored row importSnapshot windowId at and stamp must match exact window matching ID with mismatched tab or start time damaged preserved untouched never restored never deleted recovery Export fail closed persist read-back proves binding, older tab limit named, eight identity mismatches beside partial data matching control test; cache v437 aligned");
 
@@ -4016,7 +4016,7 @@ check("v417 snapshot content integrity",
   readme.includes("(699 cases)") &&
   idxHtml.includes("Build and changes") &&
   idxHtml.includes("Licenses \u00b7 credits") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "exact pre-import snapshot contents bound by SHA-256 digest over canonical manifest naming window and every sorted radar key and value, digest written to import window before snapshot persistence and carried by payload and stored row, recovery recomputes before restoring missing extra changed contents or digest mismatch damaged preserved untouched never restored never deleted recovery Export fail closed, pre-v417 persisted snapshot no digest and older tab limits named, missing changed extra payload row window digest beside partial data producer exact digest test; cache v437 aligned");
 
@@ -4035,7 +4035,7 @@ check("v418 consistent snapshot capture",
   readme.includes("(711 cases)") &&
   idxHtml.includes("Build and changes") &&
   idxHtml.includes("Licenses \u00b7 credits") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "pre-import snapshot capture proves one consistent state before hashing exact radar set read before and after captured payload compared key for key against both two-key change-and-restore during capture retries whole state that never stands still stops import before hashing persisting or touching data plain message backup stays chosen, older tab limit named, interleave churning stable control test; cache v437 aligned");
 
@@ -4053,7 +4053,7 @@ check("v419 save/import race recheck",
   readme.includes("(721 cases)") &&
   idxHtml.includes("Build and changes") &&
   idxHtml.includes("Licenses \u00b7 credits") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "locks proposal fact-checked import lock and verified snapshot already stood v396 v403 ordinary save TOCTOU closed save signatures import windows before writing rechecks after appeared or changed lifecycle converts to deferred replay after import ended windows count flush rechecks older tab limit named raced save removal standing ended control test; cache v437 aligned");
 
@@ -4070,7 +4070,7 @@ check("v420 deferred replay binding",
   readme.includes("(732 cases)") &&
   idxHtml.includes("Build and changes") &&
   idxHtml.includes("Licenses \u00b7 credits") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "deferred replay fact-checked recovery row binding and reload superseded rule already stood v397 rollback replay kept no post-import digest queued op carries window id and stamp flush discards replay superseded by second import or newer save quota refused key stays queued flagged row restored quiet backoff retry own commit never supersedes landed keys stay landed older tab limit named second import rollback quota partial retry test; cache v437 aligned");
 
@@ -4088,7 +4088,7 @@ check("v421 quota supersede warning",
   readme.includes("(748 cases)") &&
   idxHtml.includes("Build and changes") &&
   idxHtml.includes("Licenses \u00b7 credits") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "quota supersede fact-checked flush reload superseded rule and first refusal banner already stood newer direct save or landed removal drops older queued replay at once newer refused save recovery row never deleted by stale discard three refused flush attempts stand storage warning again quiet op included retries capped backoff wake early storage event landed save older tab limit named newer landed newer refused removal quota warning test; cache v437 aligned");
 
@@ -4103,7 +4103,7 @@ check("v422 sources copy current",
   readme.includes("225gd. Sources copy current v422") &&
   idxHtml.includes("Build and changes") &&
   idxHtml.includes("Licenses \u00b7 credits") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "gemini full audit start both copy claims verified sources bsb audit dates dec 23 24 25 26 named source sha named word matching 2 cor 13 14 fold named ribbon bsb numbering strongs lists fold 13 13 copy only; cache v437 aligned");
 
@@ -4115,7 +4115,7 @@ check("v423 Gemini audit fixes",
   appJs.includes("notice.tab === w.tab") &&
   swJs.includes("v423 Gemini audit fixes") &&
   swJs.includes('"/data/structure-ot.js", "/data/books/genesis.js"') &&
-  swJs.includes("build: 816") &&
+  swJs.includes("build: 817") &&
   swJs.includes(".finally(() =>") &&
   auditJs.includes("const radarBuild") &&
   auditJs.includes("const swBuild") &&
@@ -4126,7 +4126,7 @@ check("v423 Gemini audit fixes",
   readme.includes("(753 cases)") &&
   idxHtml.includes("Build and changes") &&
   idxHtml.includes("Licenses \u00b7 credits") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "all five Gemini findings verified service worker activation fencing inside waitUntil reclaim notice finite positive ordered timestamps matching tab audit asserts RADAR_BUILD and sw build announcement remaining CORE files stale-while-revalidate pre-boot Strong letter before testament invalid reclaim notice test; cache v437 aligned");
 
@@ -4148,12 +4148,12 @@ check("v424 Gemini chunk-3 audit fixes",
   appJs.includes("dataset.updateWired") &&
   appJs.includes("const needsDownload") &&
   swJs.includes("v424 Gemini chunk-3 audit fixes") &&
-  swJs.includes("build: 816") &&
+  swJs.includes("build: 817") &&
   readme.includes("225gf. Gemini chunk-3 audit") &&
   readme.includes("(766 cases)") &&
   idxHtml.includes("Build and changes") &&
   idxHtml.includes("Licenses \u00b7 credits") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "all eight Gemini chunk-3 findings verified sessionstorage half already safe merge combines guided trails progress notes and journal capture family-name drafts both sides tag lists union journal delete rename name refused save unique entry ids past same-millisecond twins one five-segment place key curly apostrophe highlight update listeners wire once offline pill label honest when kept filter listener own guard merge unique highlight test; cache v437 aligned");
 
@@ -4170,12 +4170,12 @@ check("v425 Gemini chunk-1 audit fixes",
   v309Slice(appJs, "function renderTrail", "function jumpToPanelTarget").includes("syncDeepLink(false)") &&
   appJs.includes("a fresh timer while") &&
   swJs.includes("v425 Gemini chunk-1 audit fixes") &&
-  swJs.includes("build: 816") &&
+  swJs.includes("build: 817") &&
   readme.includes("225gg. Gemini chunk-1 audit") &&
   readme.includes("(773 cases)") &&
   idxHtml.includes("Build and changes") &&
   idxHtml.includes("Licenses \u00b7 credits") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "all five Gemini chunk-1 findings verified trail outline record one journal write tag seed pin writes checked before Tagged chips kept on refusal note tag split named listen portion waits uncached book token place guarded pinned recent jumps sync deep link sleep re-arm clears stop note trail portion sleep test; cache v437 aligned");
 
@@ -4201,12 +4201,12 @@ check("v426 Gemini chunk-2 audit fixes",
   appJs.includes("cleanupMorphRibbonsIn(els.panelBody)") &&
   appJs.includes("cleanupMorphRibbonsIn(slot)") &&
   swJs.includes("v426 Gemini chunk-2 audit fixes") &&
-  swJs.includes("build: 816") &&
+  swJs.includes("build: 817") &&
   readme.includes("225gh. Gemini chunk-2 audit") &&
   readme.includes("(790 cases)") &&
   idxHtml.includes("Build and changes") &&
   idxHtml.includes("Licenses \u00b7 credits") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "five Gemini chunk-2 findings verified compound morphology example absent current shards bereshit plain H7225 no compound tags defensive lexical-number dig only Kid family trail open focus cursor survive background rerender reset fresh dive Gesenius citations bounded real verse count bridge confirmations stable row identity Saved flash status survives curly preview highlight morphology resize listener observer cleanup citation morphology bridge preview ribbon test; cache v437 aligned");
 
@@ -4238,7 +4238,7 @@ const suitePasses = suiteRun
 check("v427 Gemini verify audit fixes",
   appJs.includes("Gemini verify audit fixes v427") &&
   swJs.includes("v427 Gemini verify audit fixes") &&
-  swJs.includes("build: 816") &&
+  swJs.includes("build: 817") &&
   readme.includes("225gi. Gemini verify audit") &&
   verifySelf.includes(
     'v309Slice(appJs, "function highlightMatch"') &&
@@ -4275,7 +4275,7 @@ check("v427 Gemini verify audit fixes",
      /9\/9 checks passed/.test(auditRun.stdout))) &&
   idxHtml.includes("Build and changes") &&
   idxHtml.includes("Licenses \u00b7 credits") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "all four Gemini verify findings verified sliced curly deep-link pins strict Date.now id block verify executes recovery suite (" +
   suitePasses + " passes counted) and audit 9/9 offline parser slices next function absence scan apostrophe hyphenated quoted words root-joined reads reader code unchanged; cache v437 aligned");
@@ -4306,13 +4306,13 @@ check("v428 Gemini styles audit fixes",
   stylesCss.includes(".search-main-row input{width:0}") &&
   stylesCss.includes(".note-dot{\n  min-width:48px; min-height:48px;") &&
   swJs.includes("v428 Gemini styles audit fixes") &&
-  swJs.includes("build: 816") &&
+  swJs.includes("build: 817") &&
   readme.includes("225gj. Gemini styles audit") &&
   (suiteRun === null ||
     (suiteRun.status === 0 && suitePasses >= 795)) &&
   idxHtml.includes("Build and changes") &&
   idxHtml.includes("Licenses \u00b7 credits") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "all five Gemini styles findings verified Fruit draft note tag pin auto-expands Guided quiet panel once hand collapse respected fresh dive resets range bar underline never color alone storage range lift above Trail Listen return stack focus tabs-hidden lanes return above Listen Sources Search narrow clip guards note dot 48px target no line stretch draft test; cache v437 aligned");
 
@@ -4330,7 +4330,7 @@ check("v429 Berean tiers surface",
   readme.includes("225gk. Berean tiers v429") &&
   stylesCss.includes(".compare-tiers") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "four tiers labeled own text never blended, BLB/BAB whole draft shards lazy, Kid rests, Guide/Sources pinned; cache v437 aligned");
 
@@ -4401,7 +4401,7 @@ check("v430 companion editions surface",
   stylesCss.includes('html[data-readers-view="on"]') &&
   readme.includes("225gl. Companion editions v430") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "MSB whole in Compare tiers labeled, Romans placed labeled, Reader's view rests numbers/headings on exact BSB, Guide/Sources pinned; cache v437 aligned");
 
@@ -4647,7 +4647,7 @@ check("v432 visual diffs + Tier 4 symbol key",
   idxHtml.includes("Seeing the difference") &&
   readme.includes("225gn. Visual diffs v432") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "Literal/Majority diff words marked vs BSB, BAB symbol key + tap labels; cache v437 aligned");
 
@@ -4660,7 +4660,7 @@ check("v433 drawer anchor + copy guardrail",
   idxHtml.includes("stands pinned at top as the exact anchor") &&
   readme.includes("225go. Drawer anchor v433") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "BSB pinned top, Guided Tier 2 open Tier 4/Tier 1 pills, Reference stacked scroll, draft copy labeled; cache v437 aligned");
 
@@ -4682,7 +4682,7 @@ check("v434 verse-number tap opens visibly",
   stylesCss.includes(".compare-tiers-tip") &&
   readme.includes("225gp. Verse-number tap v434") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "pill scrolls into view, scroll-close grace, number above word overlays, one-time Compare tiers tip; cache v437 aligned");
 
@@ -4695,7 +4695,7 @@ check("v435 drawer scrolls inside itself",
   appJs.includes("box.scrollTop = 0") &&
   readme.includes("225gq. Drawer scroll v435") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "drawer own scroll region, page scroll never closes open drawer; cache v437 aligned");
 
@@ -4715,7 +4715,7 @@ check("v436 reading tier choice between Prev and Next",
   stylesCss.includes(".reading-tier-panel") &&
   readme.includes("225gr. Reading tier choice v436") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "tier button stands between Prev and Next, chapter reads chosen tier labeled, Kid rests it; cache v437 aligned");
 
@@ -4728,7 +4728,7 @@ check("v437 simplify everything",
   idxHtml.includes("Reader's view \u2014 clean page") &&
   readme.includes("225gs. Simplify v437") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "Copy/Share grouped behind one pill, shorter intros and Reader labels, nothing removed; cache v437 aligned");
 
@@ -4743,7 +4743,7 @@ check("v438 Meta audit fact-check fixes",
   appJs.includes("different wording from the BSB)") &&
   readme.includes("225gt. Meta audit fact-check v438") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "not-BSB export identity, import after-counts, mode-switch pill close, spoken diff marks; cache v439 aligned");
 
@@ -4751,7 +4751,7 @@ check("v439 diff legend wording",
   appJs.includes("\\u2713 Same wording as the BSB.") &&
   !appJs.includes("nothing to mark") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "identical-verse legend is one complete short line, no orphan fragment; cache v444 aligned");
 
@@ -4774,7 +4774,7 @@ check("v440 Guided teacher + Expand level",
   stylesCss.includes(".teacher-card") &&
   readme.includes("225gv. Guided teacher + Expand mode v440") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "Guided teacher 10-15% teaches resources, Expand ~50% simple study, Reference complete, Kid unchanged; cache v444 aligned");
 
@@ -4789,7 +4789,7 @@ check("v441 Level rename + Settings clipping",
   stylesCss.includes("repeat(4,minmax(0,1fr))") &&
   readme.includes("225gw. Level rename + Settings clipping v441") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "Deep word study called Level; four pills stack full-width, Reference never clips; cache v444 aligned");
 
@@ -4801,7 +4801,7 @@ check("v442 morphology card tap stays in place",
   appJs.includes("Tap a card to see its parsing here") &&
   readme.includes("225gx. Morphology card tap v442") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "card tap shows parsing in place; explicit Dig button jumps; cache v444 aligned");
 
@@ -4815,7 +4815,7 @@ check("v443 Guided new-here tutorial",
   stylesCss.includes(".guided-tutorial") &&
   readme.includes("225gy. Guided tutorial v443") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "Guided tutorial step walk skippable resumable never gates; cache v444 aligned");
 
@@ -4830,7 +4830,7 @@ check("v444 teacher architecture",
   stylesCss.includes(".root-teacher") &&
   readme.includes("225gz. Teacher architecture v444") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "Guided Root popup taught in order, count folded; cache v444 aligned");
 
@@ -4841,7 +4841,7 @@ check("v445 Read full entry pill, inline since v513",
   stylesCss.includes(".who-where-pill{min-height:52px;margin-top:10px;border-radius:999px") &&
   readme.includes("225ha. Read full entry pill + popup v445") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "Who & Where Read full entry pill expands the full entry inline in the card since v513, no popup; cache v447 aligned");
 
@@ -4855,7 +4855,7 @@ check("v446 morphology points pill + popup",
   appJs.includes('"About these glosses", note') &&
   readme.includes("225hb. Morphology points pill + popup v446") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "Morphology five points plus topics/Treasury/senses/lemma explainer blocks stand behind pill popups, never inline; cache v447 aligned");
 
@@ -4868,7 +4868,7 @@ check("v447 teacher pill + popup",
   appJs.includes("See the lists in Expand") &&
   readme.includes("225hc. Teacher pill + popup v447") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "Teacher points (Guided roads/map, Root read-in-order) stand behind pill popups, never inline; cache v447 aligned");
 
@@ -4885,7 +4885,7 @@ check("v448 Guided section pills",
   stylesCss.includes(".teacher-section-pill .learn-more-pill{width:100%") &&
   readme.includes("225hd. Guided section pills v448") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "Learn-the-tools popup carries six section pills opening nested point popups, never one long list; cache v448 aligned");
 
@@ -4896,7 +4896,7 @@ check("v449 learn-the-tools under New here",
   stylesCss.includes(".teacher-pill{display:block") &&
   readme.includes("225he. Learn-the-tools under New here v449") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "Guided learn-the-tools pill stands directly under the new-here card, above Plain sense; cache v450 aligned");
 
@@ -4908,7 +4908,7 @@ check("v450 no disclosure gate",
   !idxHtml.includes("More ways to dig") &&
   readme.includes("225hf. No disclosure gate v450") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "Teacher roads / More ways to dig removed; Guided and Expand roads stand as their own pills; cache v450 aligned");
 
@@ -4923,7 +4923,7 @@ check("v451 Branch popup layout",
   stylesCss.includes("#drawer-threads .seed-pill-row .seed-pill") &&
   readme.includes("225hg. Branch popup layout v451") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "Branch popup reads as Follow the word / For this verse full-width rows; commentary section ref inside the note; cache v589 aligned");
 
@@ -4935,7 +4935,7 @@ check("v452 Root layout",
   stylesCss.includes("#drawer-meaning .seed-pill-row .seed-pill") &&
   readme.includes("225hh. Root layout v452") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "Root popup Sources grouped card, chips wrap, source rows full-width; cache v589 aligned");
 
@@ -4948,7 +4948,7 @@ check("v453 Reference panel cleanup",
   appJs.includes("not repeated here") &&
   readme.includes("225hi. Reference panel cleanup v453") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "Word panel glance rows full-width, Listen quiet, first-mention card, boxed source note; cache v589 aligned");
 
@@ -4965,7 +4965,7 @@ check("v454 count paragraph pill",
   stylesCss.includes(".ref-summary-pill .learn-more-pill") &&
   readme.includes("225hj. Count paragraph pill v454") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "Count basis and Reference summary behind pill popups; Add note centered; cache v589 aligned");
 
@@ -4978,7 +4978,7 @@ check("v455 Gesenius caution pill",
   stylesCss.includes(".ges-caution-pill .learn-more-pill") &&
   readme.includes("225hk. Gesenius caution pill v455") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "Gesenius caution & source behind one pill popup, duplicate note deduped; cache v589 aligned");
 
@@ -4993,7 +4993,7 @@ check("v456 concordance topical index",
   stylesCss.includes("Concordance + Topical Index v456") &&
   readme.includes("225hl. Concordance + Topical Index v456") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "Concordance follows a word first-mention-first, Topical Index 24 subjects A-Z editorial; cache v589 aligned");
 
@@ -5008,7 +5008,7 @@ check("v457 ebooks pilgrim progress",
   stylesCss.includes("Ebooks v457") &&
   readme.includes("225hm. Ebooks v457") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "Study Ebooks shelf, Pilgrim's Progress Part One, only key words and Scripture references tappable; cache v589 aligned");
 
@@ -5018,7 +5018,7 @@ check("v458 ebook public domain rule",
   idxHtml.includes("the book must be public domain, or it cannot be added") &&
   readme.includes("225hn. Ebook public-domain rule v458") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "Ebook shelf rule named in Ebooks section and request road; cache v589 aligned");
 
@@ -5034,7 +5034,7 @@ check("v460 journal lock backup reminder",
   stylesCss.includes("Journal lock v460") &&
   readme.includes("225ho. Journal lock + backup reminder v460") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "Optional journal PIN screen lock, hash only, never in backup; backup reminder covers small journals; cache v589 aligned");
 
@@ -5044,7 +5044,7 @@ check("v460 deep link share title",
   idxHtml.includes("Compare Berean tiers and the Majority text") &&
   readme.includes("225hp. Deep-link share title v460") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "Deep link names verse in title/meta early; no-JS note honest; cache v589 aligned");
 
@@ -5064,7 +5064,7 @@ check("v461 encrypted backup",
   stylesCss.includes("Encrypted backup v461") &&
   readme.includes("225hq. Encrypted backup v461") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "Optional password-encrypted backup PBKDF2/AES-GCM, unlock into same import confirm; cache v589 aligned");
 
@@ -5079,7 +5079,7 @@ check("v462 cantillation check + UI trim",
   stylesCss.includes("UI trim v462") &&
   readme.includes("225hr. Cantillation check + UI trim v462") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "Standing explainers pilled, honesty short lines kept; cantillation restored v464; cache v589 aligned");
 
@@ -5096,7 +5096,7 @@ check("v463 backup file road + Android app download",
   idxHtml.includes("Is there an Android app I can download?") &&
   readme.includes("225hs. Backup file road + Android app") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "Backup copy outside browser named, Share encrypted stands; Android app self-download road in Settings/Guide/install popup; cache v589 aligned");
 
@@ -5107,7 +5107,7 @@ check("v464 cantillation restore",
   readme.includes("225ht. Cantillation restore v464") &&
   idxHtml.includes("cantillation marks and vowel points") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "TAHOT accents restored per occurrence, stripped form equals standing form; Full Reference about 114 MB; cache v589 aligned");
 
@@ -5123,7 +5123,7 @@ check("v465 Gemini three friction",
   stylesCss.includes("Gemini three friction v465") &&
   readme.includes("225hu. Gemini three friction v465") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "In-app banner, mailto starter, passphrase journal encryption at rest; cache v589 aligned");
 
@@ -5140,7 +5140,7 @@ check("v466 Gemini polish",
   stylesCss.includes("Gemini polish v466") &&
   readme.includes("225hv. Gemini polish v466") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "plain-export readable reminder, show passphrase, wider in-app detection, concise mailto; cache v589 aligned");
 
@@ -5154,7 +5154,7 @@ check("v467 Meta ranked friction",
   stylesCss.includes("Meta ranked v467") &&
   readme.includes("225hw. Meta ranked friction v467") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "backup before first entry, no-reset wording, diff severity, diagnostic email; cache v589 aligned");
 
@@ -5172,7 +5172,7 @@ check("v469 Meta second-order friction",
   stylesCss.includes("Meta second-order v469") &&
   readme.includes("225hx. Meta second-order friction v468") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "restore rehearsal, prose reading, tap-weighted coverage, PIN delay, provenance; cache v589 aligned");
 
@@ -5194,7 +5194,7 @@ check("v469 Meta decay friction",
     idxHtml.indexOf("settingsAdvancedBtn") &&
   stylesCss.includes("legend-prose") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache,
   "published backup format + decryptor, prose out of Advanced, offline self-check, denominator/errata/scope/fingerprint; cache v589 aligned");
 
@@ -5226,7 +5226,7 @@ check("v470 Meta who/how-long friction", (() => {
     idxHtml.includes("If updates stop") &&
     idxHtml.includes("Build and changes") &&
     readme.includes("225hz. Meta who/how-long friction v470") &&
-    offlineCache === "radar-reference-completion-v816" &&
+    offlineCache === "radar-reference-completion-v817" &&
     swCache === offlineCache;
 })(),
   "recovery sheet + legacy, iOS asymmetry, pinned library digest hashed; cache v589 aligned");
@@ -5246,7 +5246,7 @@ check("v471 Meta asymptote friction", (() =>
   idxHtml.includes("Guided") &&
   idxHtml.includes("revised Dec 27,") &&
   readme.includes("225ia. Meta asymptote friction v471") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache)(),
   "guided provenance, backup identity, sheet staleness, boundaries; cache v589 aligned");
 
@@ -5257,7 +5257,7 @@ check("[current-state] v473 Bible paper light — warm cream page, brown ink, no
   stylesCss.includes("--level-overlay:#FCF7EA") &&
   appJs.includes('"#F1E6CF"') &&
   readme.includes("225ic. Bible paper light v473") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 
 check("[current-state] v472 Gemini copy alignment — Guide journal encryption clause, APK about 40 MB; cache v589 aligned",
@@ -5271,7 +5271,7 @@ check("[current-state] v474 Bolder letters — semibold base, headings heavier; 
   stylesCss.includes("h1,h2,h3{font-weight:800}") &&
   !stylesCss.includes("font-weight:normal") &&
   readme.includes("225id. Bolder letters v474") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 
 check("[current-state] v475 Bold text toggle — reader choice, semibold default; cache v589 aligned",
@@ -5281,7 +5281,7 @@ check("[current-state] v475 Bold text toggle — reader choice, semibold default
   appJs.includes("applyBoldText") &&
   stylesCss.includes('html[data-bold-text="off"] body{font-weight:400}') &&
   readme.includes("225ie. Bold text toggle v475") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 
 check("[current-state] v476 Grok friction — install return-visit, waiting seeds, journal open, offline counts; cache v589 aligned",
@@ -5295,7 +5295,7 @@ check("[current-state] v476 Grok friction — install return-visit, waiting seed
   idxHtml.includes('<h2 id="journalLockTitle">Journal</h2>') &&
   appJs.includes("files kept \u2014 tap to top up") &&
   readme.includes("225if. Grok friction v476") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 
 check("[current-state] v477 Grok remaining — plain shared passage clean, Study verse-tool map; cache v589 aligned",
@@ -5305,7 +5305,7 @@ check("[current-state] v477 Grok remaining — plain shared passage clean, Study
   idxHtml.includes('id="studySeedsNote"') &&
   appJs.includes("Treasury & commentary stand") &&
   readme.includes("225ig. Grok remaining v477") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 
 check("[current-state] v478 Claude trim — Guide walls shortened, caveats said once; cache v589 aligned",
@@ -5316,7 +5316,7 @@ check("[current-state] v478 Claude trim — Guide walls shortened, caveats said 
   idxHtml.includes("Kept is not permanent") &&
   idxHtml.includes("(BLB - Early Draft)") &&
   readme.includes("225ih. Claude trim v478") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 
 check("[current-state] v479 Claude remaining — Sources short version, auditor detail folded, Guide repeats trimmed; cache v589 aligned",
@@ -5327,7 +5327,7 @@ check("[current-state] v479 Claude remaining — Sources short version, auditor 
   (idxHtml.match(/only copy a browser cannot clear/g) || []).length === 1 &&
   idxHtml.includes("(BLB - Early Draft)") &&
   readme.includes("225ii. Claude remaining v479") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 
 check("[current-state] v480 Claude screenshot — calm Offline tile, tile layout, Sources dedupe, auditor fold; cache v589 aligned",
@@ -5342,7 +5342,7 @@ check("[current-state] v480 Claude screenshot — calm Offline tile, tile layout
   !idxHtml.includes("You are running v481") &&
   (idxHtml.match(/1,189 chapters/g) || []).length === 1 &&
   readme.includes("225ij. Claude screenshot v480") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 
 check("[current-state] v481 ChatGPT review — plain-words terms, PIN vs encryption labels, first-run legend rest; cache v589 aligned",
@@ -5355,7 +5355,7 @@ check("[current-state] v481 ChatGPT review — plain-words terms, PIN vs encrypt
   idxHtml.includes("Encrypt journal on this device (protects the words)") &&
   stylesCss.includes("body.first-chapter-active #marksLegend") &&
   readme.includes("225ik. ChatGPT review v481") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 
 check("[current-state] v482 cognitive load — nested-popup position line, Reference guide takeaways, evidence unhidden; cache v589 aligned",
@@ -5369,7 +5369,7 @@ check("[current-state] v482 cognitive load — nested-popup position line, Refer
   stylesCss.includes(".ref-guide-line") &&
   idxHtml.includes("Build and changes") &&
   readme.includes("225il. Cognitive load v482") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 
 check("[current-state] v483 modes each own job — Kid next action, Guided teacher label + Root anchor, Expand question heads; cache v589 aligned",
@@ -5385,7 +5385,7 @@ check("[current-state] v483 modes each own job — Kid next action, Guided teach
   stylesCss.includes(".guided-next-action") &&
   idxHtml.includes("Build and changes") &&
   readme.includes("225im. Modes each own job v483") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 
 check("[current-state] v484 Guide/Settings — beginner-first Guide, forgiving search, next-action roads, Settings group heads + Level description; cache v589 aligned",
@@ -5405,7 +5405,7 @@ check("[current-state] v484 Guide/Settings — beginner-first Guide, forgiving s
   stylesCss.includes(".settings-group-head") &&
   idxHtml.includes("Build and changes") &&
   readme.includes("225in. Guide/Settings v484") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 
 check("[current-state] v485 Connection flow — Concordance Back road to originating verse/word or ebook page; cache v589 aligned",
@@ -5415,7 +5415,7 @@ check("[current-state] v485 Connection flow — Concordance Back road to origina
   appJs.includes("returnLabel: def.title") &&
   idxHtml.includes("Build and changes") &&
   readme.includes("225io. Connection flow v485") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 
 check("[current-state] v486 Study desk — place card, grouped seeds, purpose lines; cache v589 aligned",
@@ -5430,7 +5430,7 @@ check("[current-state] v486 Study desk — place card, grouped seeds, purpose li
   appJs.includes("Concordance starts with a word") &&
   idxHtml.includes("Build and changes") &&
   readme.includes("225ip. Study desk v486") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 
 check("[current-state] v487 consistency — Level terminology, ref-chip concordance, empty-state next steps; cache v589 aligned",
@@ -5443,7 +5443,7 @@ check("[current-state] v487 consistency — Level terminology, ref-chip concorda
   appJs.includes("tap All above") &&
   idxHtml.includes("Build and changes") &&
   readme.includes("225iq. Consistency v487") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 
 check("[current-state] v488 final quality \u2014 failure flashes name next step, README five questions + not-added record; cache v589 aligned",
@@ -5458,7 +5458,7 @@ check("[current-state] v488 final quality \u2014 failure flashes name next step,
   readme.includes("Quality standard \u2014 five questions") &&
   readme.includes("Deliberately not added") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 
 check("[current-state] v489 backup calm + Kid math \u2014 recommended Export path, 232 cards cover 345 chapters; cache v589 aligned",
@@ -5471,7 +5471,7 @@ check("[current-state] v489 backup calm + Kid math \u2014 recommended Export pat
   idxHtml.includes("345 + 844 = 1,189") &&
   readme.includes("225is. Backup calm + Kid math v489") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 
 check("[current-state] v490 consolidation \u2014 Level terminology completed, no depth removed; cache v589 aligned",
@@ -5485,7 +5485,7 @@ check("[current-state] v490 consolidation \u2014 Level terminology completed, no
   !appJs.includes('"Depth changes how much shows') &&
   readme.includes("225it. Consolidation v490") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 
 check("[current-state] v491 reading primary \u2014 prominent Continue Reading naming book chapter:verse on Read, Study place card, picker; cache v589 aligned",
@@ -5497,7 +5497,7 @@ check("[current-state] v491 reading primary \u2014 prominent Continue Reading na
   !appJs.includes('? "Keep reading \\u00b7 " : "Resume \\u00b7 "') &&
   readme.includes("225iu. Reading primary v491") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 
 check("[current-state] v492 manifest truth + version single-source \u2014 Full about 114 MB pinned, every version home agrees; cache v589 aligned",
@@ -5522,7 +5522,7 @@ check("[current-state] v492 manifest truth + version single-source \u2014 Full a
         "Full Reference Library about 114 MB") &&
       !desc.includes("92 MB") &&
       idxHtml.includes("Full Reference Library about 114 MB") &&
-      !!shown && shown === "v816" &&
+      !!shown && shown === "v817" &&
       shown === settingsShown &&
       shown === appCacheVer && shown === swCacheVer &&
       shown.slice(1) === radarBuild &&
@@ -5531,7 +5531,7 @@ check("[current-state] v492 manifest truth + version single-source \u2014 Full a
   appJs.includes("Manifest truth v492") &&
   readme.includes("225iv. Manifest truth v492") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 
 check("[current-state] v493 CSS consolidation \u2014 tokens one home values unchanged, duplicates/dead styles removed, Bold Text on semibold; cache v589 aligned",
@@ -5547,7 +5547,7 @@ check("[current-state] v493 CSS consolidation \u2014 tokens one home values unch
   appJs.includes("CSS consolidation v493") &&
   readme.includes("225v. CSS consolidation v493") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 
 
@@ -5560,7 +5560,7 @@ check("[current-state] v494 consolidation chain \u2014 static accessible names, 
   appJs.includes("Consolidation chain v494") &&
   readme.includes("225vi. Consolidation chain v494") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 
 check("[current-state] v495 URL/navigation chain \u2014 Expand mode URL, param-name case; cache v589 aligned",
@@ -5570,7 +5570,7 @@ check("[current-state] v495 URL/navigation chain \u2014 Expand mode URL, param-n
   appJs.includes("URL/navigation chain v495") &&
   readme.includes("225vii. URL/navigation chain v495") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 
 check("[current-state] v496 deep-link tests + final URL audit \u2014 control-char book params named unreadable; cache v589 aligned",
@@ -5578,7 +5578,7 @@ check("[current-state] v496 deep-link tests + final URL audit \u2014 control-cha
   appJs.includes("control characters") &&
   readme.includes("225viii. Deep-link tests + final URL audit v496") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 
 check("[current-state] v497 Scripture-first chain \u2014 focus reading rests chrome on Read, Reader Mode never triggers it; cache v589 aligned",
@@ -5591,7 +5591,7 @@ check("[current-state] v497 Scripture-first chain \u2014 focus reading rests chr
   idxHtml.includes("distraction-free clean reading") &&
   readme.includes("225ix. Scripture-first chain v497") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 
 
@@ -5607,7 +5607,7 @@ check("[current-state] v498 Top-10 take \u2014 plain-first terms, verse More fol
   idxHtml.includes("Your copy") && idxHtml.includes("Help &amp; credits") &&
   readme.includes("225x. Top-10 take v498") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 
 
@@ -5623,7 +5623,7 @@ check("[current-state] v499 Simple panel \u2014 three doors Root/Branch/Fruit, o
   stylesCss.includes(".simple-door-head") &&
   readme.includes("225xi. Simple panel v499") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 
 check("[current-state] v500 Goal Levels \u2014 one goal per Level, doors opened plain, no streaks; cache v589 aligned",
@@ -5643,7 +5643,7 @@ check("[current-state] v500 Goal Levels \u2014 one goal per Level, doors opened 
   idxHtml.includes("retell the story") &&
   readme.includes("225xii. Goal Levels v500") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 
 
@@ -5661,7 +5661,7 @@ check("[current-state] v501 Simple Study \u2014 four doors after place card, eve
   stylesCss.includes(".study-doors{") &&
   readme.includes("225xiii. Simple Study v501") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 
 check("[current-state] v502 word clutter \u2014 standing explainers behind click-to-reveal, warnings stand; cache v589 aligned",
@@ -5682,7 +5682,7 @@ check("[current-state] v502 word clutter \u2014 standing explainers behind click
   appJs.includes("Bold underlined words") &&
   readme.includes("225xiv. Word clutter v502") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 
 check("[current-state] v503 Levels teach \u2014 curiosity doors, depth never maturity; cache v589 aligned",
@@ -5697,7 +5697,7 @@ check("[current-state] v503 Levels teach \u2014 curiosity doors, depth never mat
   idxHtml.includes("Depth only, never maturity") &&
   readme.includes("225xv. Levels teach v503") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 
 check("[current-state] v504 Study honestly \u2014 observation/evidence/interpretation, misunderstandings, unknown named; cache v589 aligned",
@@ -5714,7 +5714,7 @@ check("[current-state] v504 Study honestly \u2014 observation/evidence/interpret
   appJs.includes("What it cannot tell you") &&
   readme.includes("225xvi. Study honestly v504") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 
 check("[current-state] v505 Curiosity kept \u2014 journal prompts learned/evidence/questions remain; cache v589 aligned",
@@ -5725,7 +5725,7 @@ check("[current-state] v505 Curiosity kept \u2014 journal prompts learned/eviden
   appJs.includes("Continue: ") &&
   readme.includes("225xvii. Curiosity kept v505") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 
 check("[current-state] v506 Cons checked \u2014 iOS save note reclaim, Journal More label; cache v589 aligned",
@@ -5734,7 +5734,7 @@ check("[current-state] v506 Cons checked \u2014 iOS save note reclaim, Journal M
   idxHtml.includes("\u2022\u2022\u2022 More") &&
   readme.includes("225xviii. Cons checked v506") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 
 check("[current-state] v507 Micro-copy \u2014 one short sentence standing, detail in folds; cache v589 aligned",
@@ -5749,7 +5749,7 @@ check("[current-state] v507 Micro-copy \u2014 one short sentence standing, detai
   idxHtml.includes("Pick a question.</p>") &&
   readme.includes("225xix. Micro-copy v507") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 
 check("[current-state] v508 Reader/Auditor split — Auditor pill bottom Settings, two layers, backup banner count, export self-check; cache v589 aligned",
@@ -5763,7 +5763,7 @@ check("[current-state] v508 Reader/Auditor split — Auditor pill bottom Setting
   appJs.includes("did not pass its own check") &&
   readme.includes("225xx. Reader/Auditor split v508") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 check("[current-state] v509 First hint + browser escape + pre-warm — dotted kingdom, copy link button, chapter word cache; cache v589 aligned",
   appJs.includes("Pre-warm v509") &&
@@ -5773,7 +5773,7 @@ check("[current-state] v509 First hint + browser escape + pre-warm — dotted ki
   stylesCss.includes("underline dotted") &&
   readme.includes("First hint v509") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 
 check("[current-state] v510 Snappy study — connector-skip stepping, inline peek morph, Fruit focus, swipe-down, space references, prev+next prefetch, 150ms, tab scroll; cache v589 aligned",
@@ -5789,7 +5789,7 @@ check("[current-state] v510 Snappy study — connector-skip stepping, inline pee
   appJs.includes("tabScrollMemory") &&
   readme.includes("Snappy study v510") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 
 check("[current-state] v511 Peek polish — sibling collapse, scroll guard, Branch prefetch, grid-rows expand; cache v589 aligned",
@@ -5802,7 +5802,7 @@ check("[current-state] v511 Peek polish — sibling collapse, scroll guard, Bran
   stylesCss.includes("grid-template-rows:1fr") &&
   readme.includes("Peek polish v511") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 
 check("[current-state] v512 Level hierarchy \u2014 single-open Kid/Guided, Expand groups, Reference multi-open toggle, switch preserves place; cache v589 aligned",
@@ -5816,7 +5816,7 @@ check("[current-state] v512 Level hierarchy \u2014 single-open Kid/Guided, Expan
   stylesCss.includes(".level-reveal") &&
   readme.includes("Level hierarchy v512") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 
 check("[current-state] v513 Inline accordion parity \u2014 Root/Branch drawers, lexicon pills, Fruit, Who & Where expand inline, no nested popup in panel paths; cache v589 aligned",
@@ -5827,7 +5827,7 @@ check("[current-state] v513 Inline accordion parity \u2014 Root/Branch drawers, 
   idxHtml.includes("Every\n          seed opens its own popup") || idxHtml.includes("seed opens its own popup") &&
   readme.includes("Inline accordion parity v513") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 
 check("[current-state] v514 Backup milestone + note focus + Read-Journal bridge \u2014 Journal banner at 3 notes/Never backed up retires for good, Fruit/check-in focus, \u270e peek locked-safe; cache v589 aligned",
@@ -5843,7 +5843,7 @@ check("[current-state] v514 Backup milestone + note focus + Read-Journal bridge 
   appJs.includes('dot.textContent = "\\u270e"') &&
   readme.includes("Backup milestone v514") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 
 check("[current-state] v515 Connections \u2014 Branch hinge/trail pill, Journal Strong's links, breadcrumb, auto-tags, studied marks, Garden filters/actions, Search strip + Strong's dive pill; cache v589 aligned",
@@ -5861,7 +5861,7 @@ check("[current-state] v515 Connections \u2014 Branch hinge/trail pill, Journal 
   stylesCss.includes(".crumb-pill") &&
   readme.includes("Connections v515") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 
 check("[current-state] v516 Guardrails \u2014 clean reading hides badges/marks/breadcrumb, smart @verse pre-fill, keyword study pill, plan Next portion pill; cache v589 aligned",
@@ -5874,7 +5874,7 @@ check("[current-state] v516 Guardrails \u2014 clean reading hides badges/marks/b
   stylesCss.includes('html[data-readers-view="on"] .note-dot') &&
   readme.includes("Guardrails v516") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 
 check("[current-state] v517 Flow chain \u2014 exact scroll + 1s word outline, prev+next pre-cache, Search state kept, Esc one layer, verse inline bar; cache v589 aligned",
@@ -5888,7 +5888,7 @@ check("[current-state] v517 Flow chain \u2014 exact scroll + 1s word outline, pr
   stylesCss.includes(".word.sheet-word{transition") &&
   readme.includes("Flow chain v517") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 
 check("[current-state] v518 Shared connection system \u2014 one edge structure with certainty labels, universal search, word profiles, verse network, people/place profiles, clickable graph; cache v589 aligned",
@@ -5916,7 +5916,7 @@ check("[current-state] v518 Shared connection system \u2014 one edge structure w
   idxHtml.includes("How do connections work?") &&
   readme.includes("Shared connection system v518") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 
 check("[current-state] v519 Unified phases \u2014 connection jumps preserve return context, search strip category-balanced, connection focus visible; cache v589 aligned",
@@ -5926,7 +5926,7 @@ check("[current-state] v519 Unified phases \u2014 connection jumps preserve retu
   stylesCss.includes(".connection-node:focus-visible") &&
   readme.includes("Unified phases v519") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 
 check("[current-state] v520 Guide phrase sync \u2014 Esc names open drawer, Return pill dismisses, Reference Walk inline fold; cache v589 aligned",
@@ -5939,7 +5939,7 @@ check("[current-state] v520 Guide phrase sync \u2014 Esc names open drawer, Retu
   !appJs.includes("Dictionary opened, popup closed") &&
   readme.includes("Guide phrase sync v520") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 
 check("[current-state] v521 Backup prose trim \u2014 Learn more one tight block, warnings stand; cache v589 aligned",
@@ -5954,7 +5954,7 @@ check("[current-state] v521 Backup prose trim \u2014 Learn more one tight block,
   idxHtml.includes("Notes are never duplicated.") &&
   readme.includes("Backup prose trim v521") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 
 check("[current-state] v522 Caveat/storage \u2014 Source & Audit badge, Details toggle, persist stood, milestone Share; cache v589 aligned",
@@ -5968,7 +5968,7 @@ check("[current-state] v522 Caveat/storage \u2014 Source & Audit badge, Details 
   appJs.includes("canShareFiles() && shareBtn") &&
   readme.includes("Caveat/storage v522") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 check("[current-state] v523 Update/device/recovery \u2014 version.json tap check, webview intent, merge dedupe, recovery confirm + hint, non-66 card; cache v589 aligned",
   appJs.includes("Update/device/recovery v523") &&
@@ -5984,7 +5984,7 @@ check("[current-state] v523 Update/device/recovery \u2014 version.json tap check
   idxHtml.includes("sendDeviceBtn") &&
   readme.includes("Update/device/recovery v523") &&
   readme.includes("Good first issues") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 check("[current-state] v524 Modern/request/autosave/image \u2014 CC verified not added, Dead Sea note, GitHub prefill, diagnostic, auto-save file, image takeaway; cache v589 aligned",
   appJs.includes("Modern/request/autosave/image v524") &&
@@ -6000,7 +6000,7 @@ check("[current-state] v524 Modern/request/autosave/image \u2014 CC verified not
   readme.includes("Modern/request/autosave/image") &&
   readme.includes("MACULA syntactic trees") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 
 check("[current-state] v525 One-sentence warnings \u2014 Settings/Backup/Offline one calm sentence, detail in Learn more; cache v589 aligned",
@@ -6014,7 +6014,7 @@ check("[current-state] v525 One-sentence warnings \u2014 Settings/Backup/Offline
   appJs.includes("one tap keeps the rest") &&
   readme.includes("One-sentence warnings v525") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 check("[current-state] v526 Repetition/share/contrast/roots \u2014 Guide holds PIN/grace whole, 61 chapter stubs exact BSB, marks 3:1+, Expand after 7 dives; cache v589 aligned",
   appJs.includes("Repetition/share/contrast/roots v526") &&
@@ -6036,7 +6036,7 @@ check("[current-state] v526 Repetition/share/contrast/roots \u2014 Guide holds P
   appJs.includes("(classroom.dives || 0) >= 7") &&
   readme.includes("Repetition/share/contrast/roots v526") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 check("[current-state] v527 Deep-link arrival — shell names linked passage, Guide card adapts, Levels percent whole named, Trail pill quiet; cache v589 aligned",
   appJs.includes("Deep-link arrival v527") &&
@@ -6053,7 +6053,7 @@ check("[current-state] v527 Deep-link arrival — shell names linked passage, Gu
   appJs.includes('BOOKMETA.findIndex(b => b.name === "Matthew"), 6, 33') &&
   readme.includes("Deep-link arrival v527") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 check("[current-state] v528 Translator alignment — Berean tables labeled, phrase whole, dashed mark, two numbers never blended, supplied residual; cache v589 aligned",
   appJs.includes("Translator alignment v528") &&
@@ -6071,7 +6071,7 @@ check("[current-state] v528 Translator alignment — Berean tables labeled, phra
   idxHtml.includes("never blended") &&
   readme.includes("Translator alignment v528") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 check("[current-state] v529 Rating gaps — three-step onboarding, Scripture prominence, contextual discovery, methodology fold; cache v589 aligned",
   appJs.includes("Rating gaps v529") &&
@@ -6084,7 +6084,7 @@ check("[current-state] v529 Rating gaps — three-step onboarding, Scripture pro
   readFileSync(join(root, "styles.css"), "utf8").includes("#view-read .verses{font-size:1.07em") &&
   readme.includes("Rating gaps v529") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 check("[current-state] v530 Next phase — backup health, optional reminders, restore test recorded; cache v589 aligned",
   appJs.includes("Next phase v530") &&
@@ -6095,7 +6095,7 @@ check("[current-state] v530 Next phase — backup health, optional reminders, re
   idxHtml.includes("backupRemindersToggle") &&
   readme.includes("v530 Next phase") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 check("[current-state] v531 87/100 review — skip link, no-referrer, sitemap stubs; cache v589 aligned",
   appJs.includes("87/100 review v531") &&
@@ -6107,7 +6107,7 @@ check("[current-state] v531 87/100 review — skip link, no-referrer, sitemap st
   (readFileSync(join(root, "sitemap.xml"), "utf8").match(/<url>/g) || []).length === 62 &&
   readme.includes("v531 87/100 review") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 check("[current-state] v532 Cut UI copy — standing prose 628 to 350 words, caveats behind Why/Technical, action warnings stand; cache v589 aligned",
   appJs.includes("Cut UI copy v532") &&
@@ -6119,7 +6119,7 @@ check("[current-state] v532 Cut UI copy — standing prose 628 to 350 words, cav
   idxHtml.includes("Help everyday readers know what the Bible") &&
   readme.includes("v532 cut UI copy") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 check("[current-state] v533 Number-movers — distribution metadata, merge preview, parallel split, root chip, fuzzy, CI smoke, journal autocomplete, print sheet; cache v589 aligned",
   appJs.includes("Number-movers v533") &&
@@ -6131,7 +6131,7 @@ check("[current-state] v533 Number-movers — distribution metadata, merge previ
   appJs.includes("printStudySheet") &&
   idxHtml.includes("Obtainium") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 check("[current-state] v534 Number-movers 2 — map/timeline, collections, delta cache, grammar, scrubber, memory, display themes, archive; cache v589 aligned",
   appJs.includes("Number-movers 2 v534") &&
@@ -6146,7 +6146,7 @@ check("[current-state] v534 Number-movers 2 — map/timeline, collections, delta
   stylesCss.includes('data-display="eink"') &&
   swJs.includes("Delta updates v534") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 check("[current-state] v535 Movers 3 — thread canvas, connection filters, save path, go deeper, share capsule; cache v589 aligned",
   appJs.includes("Movers 3 v535") &&
@@ -6161,7 +6161,7 @@ check("[current-state] v535 Movers 3 — thread canvas, connection filters, save
   appJs.includes("bootCapsuleWord") &&
   readme.includes("v535 movers 3") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 check("[current-state] v536 Performance movers — inverted index, delegated word taps, content-visibility, idle startup; cache v589 aligned",
   appJs.includes("Performance movers v536") &&
@@ -6171,7 +6171,7 @@ check("[current-state] v536 Performance movers — inverted index, delegated wor
   stylesCss.includes("content-visibility:auto") &&
   readme.includes("v536 performance movers") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 check("[current-state] v537 Mobile movers — haptics toggle, cellular Full warning, bottom-sheet peeks, chrome user-select; cache v589 aligned",
   appJs.includes("Mobile movers v537") &&
@@ -6182,7 +6182,7 @@ check("[current-state] v537 Mobile movers — haptics toggle, cellular Full warn
   stylesCss.includes("align-items:flex-end") &&
   readme.includes("v537 mobile movers") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 check("[current-state] v538 Word story + pronunciation — plain-first Guided/Expand, Hear-it pill labeled device voice; cache v589 aligned",
   appJs.includes("Word story + pronunciation v538") &&
@@ -6194,7 +6194,7 @@ check("[current-state] v538 Word story + pronunciation — plain-first Guided/Ex
   readme.includes("v538 word story") &&
   readme.includes("Android App Links") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 check("[current-state] v539 Meta copy cleanup — reader-focused Guide/Sources/Auditor, facts and limits kept; cache v589 aligned",
   appJs.includes("Meta copy cleanup v539") &&
@@ -6206,7 +6206,7 @@ check("[current-state] v539 Meta copy cleanup — reader-focused Guide/Sources/A
   !idxHtml.includes("Maintainer continuity") &&
   readme.includes("v539 meta copy cleanup") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 check("[current-state] v540 Perf 2 — idle prefetch, bounded LRU word cache, list pages cap 20; cache v589 aligned",
   appJs.includes("Perf 2 v540") &&
@@ -6215,7 +6215,7 @@ check("[current-state] v540 Perf 2 — idle prefetch, bounded LRU word cache, li
   appJs.includes("shownCount + 20") &&
   readme.includes("v540 perf 2") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 check("[current-state] v541 DOM/history — exact scroll in history state, manual restoration; cache v589 aligned",
   appJs.includes("DOM/history v541") &&
@@ -6223,7 +6223,7 @@ check("[current-state] v541 DOM/history — exact scroll in history state, manua
   appJs.includes('history.scrollRestoration = "manual"') &&
   readme.includes("v541 DOM/history") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 check("[current-state] v542 storage shrink — Majority delta vs BSB, Full about 114 MB; cache v589 aligned",
   appJs.includes("Storage shrink v542") &&
@@ -6231,7 +6231,7 @@ check("[current-state] v542 storage shrink — Majority delta vs BSB, Full about
   readme.includes("v542 storage shrink") &&
   idxHtml.includes("about 114 MB") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 check("[current-state] v543 modular packs — languages and commentaries packs, Core/Full stand; cache v589 aligned",
   appJs.includes("Modular packs v543") &&
@@ -6240,7 +6240,7 @@ check("[current-state] v543 modular packs — languages and commentaries packs, 
   idxHtml.includes("downloadCommentariesBtn") &&
   readme.includes("v543 modular packs") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 check("[current-state] v544 lexicon gaps — 39 extended Abbott-Smith senses, gaps named at word; cache v589 aligned",
   appJs.includes("Lexicon gaps v544") &&
@@ -6249,7 +6249,7 @@ check("[current-state] v544 lexicon gaps — 39 extended Abbott-Smith senses, ga
   readme.includes("v544 lexicon gaps") &&
   idxHtml.includes("39 of those 70 carry") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 check("[current-state] v545 five weaknesses — duplicate Forever row removed, Kid Trail map restored, iOS Share named, Android trust line; cache v589 aligned",
   appJs.includes("Five weaknesses v545") &&
@@ -6261,7 +6261,7 @@ check("[current-state] v545 five weaknesses — duplicate Forever row removed, K
   idxHtml.includes("not collated against") &&
   readme.includes("v545 five weaknesses") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 check("[current-state] v546 Gemini cons — plain banner, packs fold, no picker percents; cache v589 aligned",
   appJs.includes("Gemini cons v546") &&
@@ -6271,7 +6271,7 @@ check("[current-state] v546 Gemini cons — plain banner, packs fold, no picker 
   appJs.includes("matched to this verse (translator alignment)") &&
   readme.includes("v546 Gemini cons") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 check("[current-state] v547 review fix real — shell pill Matthew 6, doctrine plain summary, Topics dup cut; cache v589 aligned",
   appJs.includes("Review fix real v547") &&
@@ -6280,7 +6280,7 @@ check("[current-state] v547 review fix real — shell pill Matthew 6, doctrine p
   idxHtml.includes("Five lines, one plain summary") &&
   readme.includes("v547 review fix real") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 check("[current-state] v548 ease fix — Start here pill, New here leads Guide, coach shortened, Level plain; cache v589 aligned",
   appJs.includes("Ease fix v548") &&
@@ -6290,7 +6290,7 @@ check("[current-state] v548 ease fix — Start here pill, New here leads Guide, 
   idxHtml.includes("how much shows") &&
   readme.includes("v548 ease fix") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 check("[current-state] v549 subtraction — print sheet in verse More, Mission Why fold cut, doctrine seed plain; cache v589 aligned",
   appJs.includes("Subtraction v549") &&
@@ -6300,7 +6300,7 @@ check("[current-state] v549 subtraction — print sheet in verse More, Mission W
   idxHtml.includes("Five lines \u2014 check each against Scripture") &&
   readme.includes("v549 subtraction") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 check("[current-state] v550 hierarchy — Clean page not Study, quieter nav, coach verse-first; cache v589 aligned",
   appJs.includes("Hierarchy v550") &&
@@ -6309,7 +6309,7 @@ check("[current-state] v550 hierarchy — Clean page not Study, quieter nav, coa
   stylesCss.includes("Hierarchy v550") &&
   readme.includes("v550 hierarchy") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 check("[current-state] v551 freeze check — step-1 choice row cut, coach+pulse+Skip carry first tap; cache v589 aligned",
   appJs.includes("Freeze check v551") &&
@@ -6319,7 +6319,7 @@ check("[current-state] v551 freeze check — step-1 choice row cut, coach+pulse+
   idxHtml.includes("Skip \u2014 just read") &&
   readme.includes("v551 freeze check") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 check("[current-state] v552 panel fix — Open everything quiet, Word form, Strong's index; cache v589 aligned",
   appJs.includes("Panel fix v552") &&
@@ -6329,7 +6329,7 @@ check("[current-state] v552 panel fix — Open everything quiet, Word form, Stro
   appJs.includes("Strong's index") &&
   readme.includes("v552 panel fix") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 check("[current-state] v553 audit targets — search line short, Listen Pause leads, starting gloss; cache v589 aligned",
   appJs.includes("Audit targets v553") &&
@@ -6337,7 +6337,7 @@ check("[current-state] v553 audit targets — search line short, Listen Pause le
   !appJs.includes("Word, phrase, reference, or Strong") &&
   readme.includes("v553 audit targets") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 check("[current-state] v554 hunt fix — backup/restore rows split, Guide duplicate cut; cache v589 aligned",
   appJs.includes("Hunt fix v554") &&
@@ -6346,7 +6346,7 @@ check("[current-state] v554 hunt fix — backup/restore rows split, Guide duplic
   (idxHtml.match(/Depth only, never maturity\./g) || []).length === 1 &&
   readme.includes("v554 hunt fix") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 check("[current-state] v555 study tab — Topics leads Discover, collections below doors, plain labels, paused named; cache v589 aligned",
   appJs.includes("Study tab v555") &&
@@ -6357,7 +6357,7 @@ check("[current-state] v555 study tab — Topics leads Discover, collections bel
   appJs.includes("\\u00b7 paused") &&
   readme.includes("v555 study tab") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 check("[current-state] v556 transitions — topic verses first, Export plain; cache v589 aligned",
   appJs.includes("Transitions v556") &&
@@ -6365,14 +6365,14 @@ check("[current-state] v556 transitions — topic verses first, Export plain; ca
   idxHtml.includes("Export backup file</button>") &&
   readme.includes("v556 transitions") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 check("[current-state] v557 context preservation — Listen interruption pauses, Resume re-speaks; cache v589 aligned",
   appJs.includes("Context preservation v557") &&
   appJs.includes('pauseListen("interrupted")') &&
   readme.includes("v557 context preservation") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 check("[current-state] v558 quality — spectrum frequency not fit, commentary interpretation, export contents; cache v589 aligned",
   appJs.includes("Quality v558") &&
@@ -6381,7 +6381,7 @@ check("[current-state] v558 quality — spectrum frequency not fit, commentary i
   idxHtml.includes("place, journal, plans, settings") &&
   readme.includes("v558 quality") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 check("[current-state] v559 evidence audit — sense corpus scoped, branch same-word vs theme, grammar not verdict; cache v589 aligned",
   appJs.includes("Evidence audit v559") &&
@@ -6392,7 +6392,7 @@ check("[current-state] v559 evidence audit — sense corpus scoped, branch same-
   appJs.includes("shows form, not a meaning verdict") &&
   readme.includes("v559 evidence audit") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 
 check("[current-state] v560 reliability — Web labels, partial commentary, Easy targets; cache v589 aligned",
@@ -6403,7 +6403,7 @@ check("[current-state] v560 reliability — Web labels, partial commentary, Easy
   stylesCss.includes("Reliability v560") &&
   readme.includes("v560 reliability") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 
 check("[current-state] v561 break lifecycle — not searched named, forced-colors; cache v589 aligned",
@@ -6413,7 +6413,7 @@ check("[current-state] v561 break lifecycle — not searched named, forced-color
   stylesCss.includes("forced-colors: active") &&
   readme.includes("v561 break lifecycle") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 
 check("[current-state] v562 content integrity — exact verse counts, collections sanitized, Treasury range-checked, forced-color states; cache v589 aligned",
@@ -6425,7 +6425,7 @@ check("[current-state] v562 content integrity — exact verse counts, collection
   stylesCss.includes("Content integrity v562") &&
   readme.includes("v562 content integrity") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 
 check("[current-state] v563 cross-feature — blank verse copy/share named; cache v589 aligned",
@@ -6434,7 +6434,7 @@ check("[current-state] v563 cross-feature — blank verse copy/share named; cach
   appJs.includes('parts.push("(blank in the BSB)")') &&
   readme.includes("v563 cross-feature") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 
 check("[current-state] v564 consistency — tier verse counts, plan marks set, accent fold, concordance rule; cache v589 aligned",
@@ -6445,7 +6445,7 @@ check("[current-state] v564 consistency — tier verse counts, plan marks set, a
   appJs.includes("Standalone word ") &&
   readme.includes("v564 consistency") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 
 
@@ -6488,7 +6488,7 @@ check("[current-state] v564 consistency — tier verse counts, plan marks set, a
     stylesCss.includes("unicode-bidi:isolate") &&
     readme.includes("v565 canonical integrity") &&
     idxHtml.includes("Build and changes") &&
-    offlineCache === "radar-reference-completion-v816" &&
+    offlineCache === "radar-reference-completion-v817" &&
     swCache === offlineCache,
     quoteMismatch + " quote mismatches, " +
     stubFiles.length + " stubs");
@@ -6503,7 +6503,7 @@ check("[current-state] v566 concurrency \u2014 search token, encrypted journal m
   appJs.includes("Word tracing: STEPBible TAHOT/TAGNT") &&
   readme.includes("v566 concurrency") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 
 check("[current-state] v567 security durability \u2014 cross-tab relock, idempotent migration, markdown escape; cache v589 aligned",
@@ -6515,7 +6515,7 @@ check("[current-state] v567 security durability \u2014 cross-tab relock, idempot
   appJs.includes("function mdSafeText") &&
   readme.includes("v567 security durability") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 
 
@@ -6528,7 +6528,7 @@ check("[current-state] v568 sensitive state \u2014 lock clears DOM, share carrie
   appJs.includes("newest 120 of") &&
   readme.includes("v568 sensitive state") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 
 check("[current-state] v569 privacy retention \u2014 render-only cap named, lock clears recall and saved-word surfaces, CSP frame-src none, markdown bidi strip; cache v589 aligned",
@@ -6539,7 +6539,7 @@ check("[current-state] v569 privacy retention \u2014 render-only cap named, lock
   idxHtml.includes("frame-src 'none'") &&
   readme.includes("v569 privacy retention") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 
 check("[current-state] v570 verification \u2014 Secure Folder lifecycle documented, CSP frame-ancestors not claimed; cache v589 aligned",
@@ -6549,7 +6549,7 @@ check("[current-state] v570 verification \u2014 Secure Folder lifecycle document
   !idxHtml.includes("frame-ancestors") &&
   readme.includes("v570 verification") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 
 check("[current-state] v571 cache migration \u2014 failed shard copy retains old cache, radar- namespace only; cache v589 aligned",
@@ -6559,7 +6559,7 @@ check("[current-state] v571 cache migration \u2014 failed shard copy retains old
   swJs.includes("matchCurrent") &&
   readme.includes("v571 cache migration") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 
 check("[current-state] v572 runtime recovery \u2014 HTML error pages never cached as shards, radar-only data fallback, offline union counts; cache v589 aligned",
@@ -6570,7 +6570,7 @@ check("[current-state] v572 runtime recovery \u2014 HTML error pages never cache
   appJs.includes("async function keptMatch(f)") &&
   readme.includes("v572 runtime recovery") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 
 check("[current-state] v573 shard completeness \u2014 exact shard record counts, morphology verse counts, digest-validated downloads; cache v589 aligned",
@@ -6581,7 +6581,7 @@ check("[current-state] v573 shard completeness \u2014 exact shard record counts,
   appJs.includes("keptBytesOk") &&
   readme.includes("v573 shard completeness") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 
 check("[current-state] v574 semantic integrity \u2014 shard anchor fingerprints refuse same-count wrong records, Hebrew/Greek search names the road; cache v589 aligned",
@@ -6591,7 +6591,7 @@ check("[current-state] v574 semantic integrity \u2014 shard anchor fingerprints 
   appJs.includes("first language") &&
   readme.includes("v574 semantic integrity") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 
 check("[current-state] v575 token alignment \u2014 anchored morphology tags the Strong's number, Hebrew/Greek headword search exact after folding; cache v589 aligned",
@@ -6600,7 +6600,7 @@ check("[current-state] v575 token alignment \u2014 anchored morphology tags the 
   appJs.includes("headwords") &&
   readme.includes("v575 token alignment") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 
 check("[current-state] v576 uncertainty \u2014 alignNone caution stands in glance every mode, final letters fold, mixed query matches both; cache v589 aligned",
@@ -6609,7 +6609,7 @@ check("[current-state] v576 uncertainty \u2014 alignNone caution stands in glanc
   appJs.includes("wantedNum") &&
   readme.includes("v576 uncertainty") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 check("[current-state] v577 exact evidence \u2014 mixed query matches every part, caution rides copy/print/journal, headword results lang-tagged, duplicate link params named; cache v589 aligned",
   appJs.includes("Exact evidence v577") &&
@@ -6620,7 +6620,7 @@ check("[current-state] v577 exact evidence \u2014 mixed query matches every part
   appJs.includes("more than once with different values") &&
   readme.includes("v577 exact evidence") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 
 check("[current-state] v578 saved study \u2014 every lazy loader proves shard count and anchor, trail snapshot build and caution, seed number frozen; cache v589 aligned",
@@ -6633,7 +6633,7 @@ check("[current-state] v578 saved study \u2014 every lazy loader proves shard co
   appJs.includes("!rec.strongs") &&
   readme.includes("v578 saved study") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 
 check("[current-state] v579 lifecycle \u2014 seed merge keeps earlier frozen number, journal merge unions trail snapshots, backup envelope carries build; cache v589 aligned",
@@ -6643,7 +6643,7 @@ check("[current-state] v579 lifecycle \u2014 seed merge keeps earlier frozen num
   appJs.includes("earlier planting") &&
   readme.includes("v579 lifecycle") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 
 
@@ -6653,7 +6653,7 @@ check("[current-state] v580 merge semantics \u2014 trail union by content, seed 
   appJs.includes("no readable build stamp") &&
   readme.includes("v580 merge semantics") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 
 check("[current-state] v581 recovery \u2014 backup damage check, trail count union, announced import confirm; cache v589 aligned",
@@ -6664,7 +6664,7 @@ check("[current-state] v581 recovery \u2014 backup damage check, trail count uni
   idxHtml.includes('id="importConfirmText" class="note" role="status"') &&
   readme.includes("v581 recovery") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 
 check("[current-state] v582 audio sync \u2014 background-dead voice pauses named, voice change applies, Listen state announced, download progress names failures; cache v589 aligned",
@@ -6674,7 +6674,7 @@ check("[current-state] v582 audio sync \u2014 background-dead voice pauses named
   idxHtml.includes('id="listenMiniStatus" class="sr-only" role="status"') &&
   readme.includes("v582 audio sync") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 
 check("[current-state] v583 learning playback \u2014 plan fresh-read two tabs, impossible date refused, contractions fold, Listen watchdog, progress announcements throttled; cache v589 aligned",
@@ -6685,7 +6685,7 @@ check("[current-state] v583 learning playback \u2014 plan fresh-read two tabs, i
   appJs.includes("sayProgress") &&
   readme.includes("v583 learning playback") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 
 check("[current-state] v584 semantic race \u2014 cannot/can not fold, restart confirm captures its plan, watchdog waits for onstart, focus fallback, bidi display strip; cache v589 aligned",
@@ -6695,7 +6695,7 @@ check("[current-state] v584 semantic race \u2014 cannot/can not fold, restart co
   appJs.includes("can[\\s-]+not") &&
   readme.includes("v584 semantic race") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 
 check("[current-state] v585 trust paths \u2014 phrase index agrees with scan on hyphenated compounds, collections union on Merge and named in counts; cache v589 aligned",
@@ -6704,7 +6704,7 @@ check("[current-state] v585 trust paths \u2014 phrase index agrees with scan on 
   appJs.includes("out.collections") &&
   readme.includes("v585 trust paths") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 
 check("[current-state] v586 destination identity \u2014 spaced numbered abbreviations, single-chapter verse form, pasted punctuation, collection case identity; cache v589 aligned",
@@ -6712,7 +6712,7 @@ check("[current-state] v586 destination identity \u2014 spaced numbered abbrevia
   appJs.includes("chapters === 1") &&
   readme.includes("v586 destination identity") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 
 check("[current-state] v587 failure recovery \u2014 import locked refused and plain-after named, retry shard serves offline, hyphen/numeric search exact, print whole chapter and tier footer, portion bar repaints, draft restored, iOS storage separate, check/download guarded; cache v589 aligned",
@@ -6725,7 +6725,7 @@ check("[current-state] v587 failure recovery \u2014 import locked refused and pl
   appJs.includes("checkRunning") &&
   readme.includes("v587 failure recovery") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 
 
@@ -6737,7 +6737,7 @@ check("[current-state] v588 All of Grace — Spurgeon CC0 shelf beside Pilgrim, 
   appJs.includes("ebookGracePage") &&
   readme.includes("v588 All of Grace") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 
 check("[current-state] v589 exact intersections — backup finalize, Majority Romans 14, Annotated markup stripped, capsule session, atomic shell, repair network-first; cache v589 aligned",
@@ -6750,7 +6750,7 @@ check("[current-state] v589 exact intersections — backup finalize, Majority Ro
   swJs.includes('searchParams.has("r")') &&
   readme.includes("v589 Exact intersections") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 
 check("[current-state] v590 Gemini cons \u2014 counts true, ebook named/tap rule top, drafts sealed, Page keys; cache v598 aligned",
@@ -6761,7 +6761,7 @@ check("[current-state] v590 Gemini cons \u2014 counts true, ebook named/tap rule
   readme.includes("v590 Gemini cons") &&
   readme.includes("manifest (419 files, about 114 MB") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 
 check("[current-state] v591 Gemini round 2 \u2014 footprint named, tier hint true, Page keys in Guide; cache v598 aligned",
@@ -6771,7 +6771,7 @@ check("[current-state] v591 Gemini round 2 \u2014 footprint named, tier hint tru
   idxHtml.includes("<strong>PageDown</strong> and <strong>PageUp</strong> jump ten verses") &&
   readme.includes("v591 Gemini round 2") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 
 check("[current-state] v592 Gemini round 3 \u2014 passphrase change in place, scrubber persists, ebook title/author/loaded-text search; cache v598 aligned",
@@ -6783,7 +6783,7 @@ check("[current-state] v592 Gemini round 3 \u2014 passphrase change in place, sc
   appJs.includes("Ebook text loaded here") &&
   readme.includes("v592 Gemini round 3") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 
 check("[current-state] v593 Gemini round 4 \u2014 ebook chip names unloaded text, Guide scrubber/ebook-search roads; cache v598 aligned",
@@ -6793,7 +6793,7 @@ check("[current-state] v593 Gemini round 4 \u2014 ebook chip names unloaded text
   idxHtml.includes("its text is searched once the book stands loaded") &&
   readme.includes("v593 Gemini round 4") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 
 check("[current-state] v594 Lowest first \u2014 Begin door open, scrubber core, iOS warning before steps, Core-first install; cache v598 aligned",
@@ -6806,7 +6806,7 @@ check("[current-state] v594 Lowest first \u2014 Begin door open, scrubber core, 
   appJs.includes("can wait for Wi-Fi") &&
   readme.includes("v594 Lowest first") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 
 check("[current-state] v595 Lowest priority \u2014 cold ebook Load & search one tap, Note this page, locked never prefilled; cache v598 aligned",
@@ -6816,7 +6816,7 @@ check("[current-state] v595 Lowest priority \u2014 cold ebook Load & search one 
   appJs.includes("!journalLockedNow() && els.journalText") &&
   readme.includes("v595 Lowest priority") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 
 check("[current-state] v596 Reliability + word panel \u2014 saved-words ceiling measured and warned, Dead Sea Scrolls named on Gesenius/Fuerst/Thayer; cache v598 aligned",
@@ -6827,7 +6827,7 @@ check("[current-state] v596 Reliability + word panel \u2014 saved-words ceiling 
   (appJs.match(/written before the Dead Sea Scrolls/g) || []).length >= 9 &&
   readme.includes("v596 Reliability + word panel") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 
 check("[current-state] v597 Ease + security \u2014 footprint names Foundations/Guided Trail notes, share/dual plain warnings, passphrase password-manager road; cache v598 aligned",
@@ -6839,7 +6839,7 @@ check("[current-state] v597 Ease + security \u2014 footprint names Foundations/G
   appJs.includes('? "current-password" : "new-password"') &&
   readme.includes("v597 Ease + security") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 
 check("[current-state] v598 First-time + accessibility \u2014 escape banner unstacks coach/whisper, Easy reading core Settings; cache v598 aligned",
@@ -6852,7 +6852,7 @@ check("[current-state] v598 First-time + accessibility \u2014 escape banner unst
     idxHtml.indexOf('id="proseModeToggle"') &&
   readme.includes("v598 First-time + accessibility") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 
 check("[current-state] v599 Word panel \u2014 alignment ambiguity named, dated notes completed; cache v604 aligned",
@@ -6862,7 +6862,7 @@ check("[current-state] v599 Word panel \u2014 alignment ambiguity named, dated n
   appJs.includes("the BSB stands") &&
   readme.includes("v599 Word panel") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 
 check("[current-state] v600 Security + ease \u2014 distinct credential names, ebook dead tap answers; cache v604 aligned",
@@ -6874,7 +6874,7 @@ check("[current-state] v600 Security + ease \u2014 distinct credential names, eb
   appJs.includes("That word does not") &&
   readme.includes("v600 Security + ease") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 
 check("[current-state] v601 Reliability + first-time \u2014 quota warning in Journal; cache v604 aligned",
@@ -6883,7 +6883,7 @@ check("[current-state] v601 Reliability + first-time \u2014 quota warning in Jou
   appJs.includes("savedWordsMb() >= 3.5") &&
   readme.includes("v601 Reliability + first-time") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 
 check("[current-state] v602 Evidence + honesty \u2014 changelog ordered, 411/419 named; cache v604 aligned",
@@ -6894,7 +6894,7 @@ check("[current-state] v602 Evidence + honesty \u2014 changelog ordered, 411/419
   readme.includes("419 files total with the 8") &&
   idxHtml.includes("419 files total with the 8 shell files") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 
 check("[current-state] v603 Study + ease \u2014 ebook size before tap; cache v604 aligned",
@@ -6904,7 +6904,7 @@ check("[current-state] v603 Study + ease \u2014 ebook size before tap; cache v60
   appJs.includes("Load & search text (") &&
   readme.includes("v603 Study + ease") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 
 check("[current-state] v604 Accessibility + first-time \u2014 Prose road named; cache v604 aligned",
@@ -6915,190 +6915,190 @@ check("[current-state] v604 Accessibility + first-time \u2014 Prose road named; 
   idxHtml.includes("Prose reading stands in Settings") &&
   readme.includes("v604 Accessibility + first-time") &&
   idxHtml.includes("Build and changes") &&
-  offlineCache === "radar-reference-completion-v816" &&
+  offlineCache === "radar-reference-completion-v817" &&
   swCache === offlineCache);
 
-check("[current-state] v605 Study + ease — ebook paragraph marks; cache v605 aligned", appJs.includes("Study + ease v605") && appJs.includes("ebook-para-bookmark") && appJs.includes("Go to bookmark") && readme.includes("v605 Study + ease") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
+check("[current-state] v605 Study + ease — ebook paragraph marks; cache v605 aligned", appJs.includes("Study + ease v605") && appJs.includes("ebook-para-bookmark") && appJs.includes("Go to bookmark") && readme.includes("v605 Study + ease") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
 
-check("[current-state] v606 Accessibility + ease — Prose toggle at top; cache v606 aligned", appJs.includes("Accessibility + ease v606") && idxHtml.includes("topProseBtn") && idxHtml.includes("guide-screen-reader") && readme.includes("v606 Accessibility + ease") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
+check("[current-state] v606 Accessibility + ease — Prose toggle at top; cache v606 aligned", appJs.includes("Accessibility + ease v606") && idxHtml.includes("topProseBtn") && idxHtml.includes("guide-screen-reader") && readme.includes("v606 Accessibility + ease") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
 
-check("[current-state] v607 Security + ease — plain export warns first, secret map; cache v607 aligned", appJs.includes("Security + ease v607") && appJs.includes("plainExportArmed") && idxHtml.includes("threeSecretMap") && readme.includes("v607 Security + ease") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
+check("[current-state] v607 Security + ease — plain export warns first, secret map; cache v607 aligned", appJs.includes("Security + ease v607") && appJs.includes("plainExportArmed") && idxHtml.includes("threeSecretMap") && readme.includes("v607 Security + ease") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
 
-check("v608 Security + ease — auto-save warns before grant; cache v608 aligned", appJs.includes("Security + ease v608") && appJs.includes("autoSaveArmed") && appJs.includes("plain file, overwritten") && readme.includes("v608 Security + ease") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v609 Study + accessibility — ebook note dots peek in place; cache v609 aligned", appJs.includes("Study + accessibility v609") && appJs.includes("ebookParaNotes") && appJs.includes("ebook-note-dot") && readme.includes("v609 Study + accessibility") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v610 Ease — Study Jump to shortcuts; cache v610 aligned", appJs.includes("Ease v610") && !idxHtml.includes("studyJumps") && readme.includes("v610 Ease") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v611 Word panel — ambiguous alignment occurrence chips; cache v611 aligned", appJs.includes("Word panel v611") && appJs.includes("align-occurrences") && readme.includes("v611 Word panel") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v612 Security — encrypted auto-save session password; cache v612 aligned", appJs.includes("Security v612") && appJs.includes("autoSavePassword") && idxHtml.includes("autoSaveEncrypt") && readme.includes("v612 Security") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v613 Security + ease — relock forgets auto-save password, Guide roads; cache v613 aligned", appJs.includes("Security + ease v613") && idxHtml.includes("guide-auto-save") && idxHtml.includes("guide-aligned-more") && readme.includes("v613 Security + ease") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v614 Security — auto-save paused named in Journal; cache v614 aligned", appJs.includes("Security v614") && appJs.includes("journalAutoSavePaused") && appJs.includes("autoSaveEncryptWanted") && idxHtml.includes("journalAutoSavePausedOpen") && readme.includes("v614 Security") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v615 Study — index ebooks for Search; cache v615 aligned", appJs.includes("Study v615") && appJs.includes("ebook-index-search") && appJs.includes("Index ebooks for") && readme.includes("v615 Study") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v616 Ease — ebook cursor names what taps; cache v616 aligned", appJs.includes("Ease v616") && stylesCss.includes(".ebook-para,.ebook-sidenote") && stylesCss.includes("cursor:text") && readme.includes("v616 Ease") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v617 Ease — flush auto-save now; cache v617 aligned", appJs.includes("Ease v617") && appJs.includes("autoSaveFlushBtn") && idxHtml.includes("Flush auto-save now") && readme.includes("v617 Ease") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v618 First-time — shared verse-number hint; cache v618 aligned", appJs.includes("First-time v618") && appJs.includes("verseTapHint") && appJs.includes("Compare tiers ") && readme.includes("v618 First-time") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v619 Word panel — Fuerst compare BDB; cache v619 aligned", appJs.includes("Word panel v619") && appJs.includes("compareSource") && appJs.includes("Compare \" + lexSource") && readme.includes("v619 Word panel") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v620 Security — cross-tab auto-save ping; cache v620 aligned", appJs.includes("Security v620") && appJs.includes("radar-autosave") && appJs.includes("refreshJournalCacheForAutoSave") && appJs.includes("password never travels") && readme.includes("v620 Security") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v621 Study — ebook glossary in Search; cache v621 aligned", appJs.includes("Study v621") && appJs.includes("Ebook glossary") && appJs.includes("(not Scripture)") && readme.includes("v621 Study") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v622 Reliability — shell health in offline check; cache v622 aligned", appJs.includes("Reliability v622") && appJs.includes("shellBad") && appJs.includes("Shell health") && readme.includes("v622 Reliability") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v623 Ease — flush names file permission; cache v623 aligned", appJs.includes("Ease v623") && appJs.includes("refreshAutoSavePerm") && appJs.includes("re-allow file write") && readme.includes("v623 Ease") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v624 Word panel — Thayer compare Abbott-Smith; cache v624 aligned", appJs.includes("Word panel v624") && appJs.includes("sensesBook") && appJs.includes("data/senses-nt-1.js") && readme.includes("v624 Word panel") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v625 Privacy — export matching entries; cache v625 aligned", appJs.includes("Privacy v625") && appJs.includes("journalExportMatching") && appJs.includes("Matching entries only") && readme.includes("v625 Privacy") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v626 Accessibility — Alt+P Prose toggle keeps verse; cache v626 aligned", appJs.includes("Accessibility v626") && appJs.includes("toggleProseModeKeepingPlace") && idxHtml.includes("Alt+P") && idxHtml.includes('aria-keyshortcuts="Alt+P"') && readme.includes("v626 Accessibility") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v627 First-time — Level preview under pills; cache v627 aligned", appJs.includes("First-time v627") && appJs.includes("levelPreviewLine") && idxHtml.includes("Goal: Learn the tools.") && idxHtml.includes('aria-describedby="diveModeNote"') && !idxHtml.includes('settings-session-note hidden" id="diveModeNote"') && readme.includes("v627 First-time") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v628 Study — NT and Psalms plan exact partition; cache v628 aligned", appJs.includes("Study v628") && appJs.includes("nt-psalms") && appJs.includes("planSequence") && appJs.includes("[90, 117, 180, 181, 260, 365, 410, 730, 929]") && idxHtml.includes("New Testament &amp; Psalms (410 chapters") && readme.includes("v628 Study") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v629 Accessibility — Alt+P named in Settings Prose switch; cache v629 aligned", appJs.includes("Accessibility v629") && idxHtml.includes("Prose reading (Alt+P)") && idxHtml.split('aria-keyshortcuts="Alt+P"').length>=3 && readme.includes("v629 Accessibility") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v630 First-time — Guide step 3 Save to Journal verbatim; cache v630 aligned", appJs.includes("First-time v630") && idxHtml.includes("Plain sense, Save to Journal.") && !idxHtml.includes("Plain sense, Save.</li>") && readme.includes("v630 First-time") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v631 Study — Gospels and Acts plan exact partition; cache v631 aligned", appJs.includes("Study v631") && appJs.includes("gospels-acts") && appJs.includes("[90, 117, 180, 181, 260, 365, 410, 730, 929]") && idxHtml.includes("Gospels &amp; Acts (117 chapters") && readme.includes("v631 Study") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v632 Study — Psalms and Proverbs plan exact partition; cache v632 aligned", appJs.includes("Study v632") && appJs.includes("psalms-proverbs") && appJs.includes("[90, 117, 180, 181, 260, 365, 410, 730, 929]") && idxHtml.includes("Psalms &amp; Proverbs (181 chapters") && readme.includes("v632 Study") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v633 Ease — Quick reference names Search shortcut; cache v633 aligned", appJs.includes("Ease v633") && idxHtml.includes("Ctrl/⌘ K</strong> to jump straight to Search") && readme.includes("v633 Ease") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v634 First-time — shared arrival runs steps on arrived passage; cache v634 aligned", appJs.includes("First-time v634") && idxHtml.includes("runs the same three") && idxHtml.includes("arrived passage, not a jump away") && readme.includes("v634 First-time") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v635 Study — New Testament plan exact partition; cache v635 aligned", appJs.includes("Study v635") && appJs.includes("scope: \"nt\"") && appJs.includes("[90, 117, 180, 181, 260, 365, 410, 730, 929]") && idxHtml.includes("New Testament (260 chapters") && readme.includes("v635 Study") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v636 Ease — Quick reference names ? shortcut; cache v636 aligned", appJs.includes("Ease v636") && idxHtml.includes("anytime outside a text box to open Keyboard shortcuts") && readme.includes("v636 Ease") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v637 Evidence — auditor dates Dec 23-26; cache v637 aligned", appJs.includes("Evidence v637") && idxHtml.includes("verse by verse on Dec 23–26, 2026") && !idxHtml.includes("verse by verse on Dec 23–24, 2026") && readme.includes("v637 Evidence") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v638 Study — Old Testament plan exact partition; cache v638 aligned", appJs.includes("Study v638") && appJs.includes("scope: \"ot\"") && appJs.includes("[90, 117, 180, 181, 260, 365, 410, 730, 929]") && idxHtml.includes("Old Testament (929 chapters") && readme.includes("v638 Study") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v639 Ease — Shortcuts jump chip; cache v639 aligned", appJs.includes("Ease v639") && idxHtml.includes('data-guide-anchor="guide-shortcuts">Shortcuts</button>') && readme.includes("v639 Ease") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v640 Evidence — Majority named in Technical details; cache v640 aligned", appJs.includes("Evidence v640") && idxHtml.includes("Majority (MSB) stands alongside the BSB") && idxHtml.includes("Byzantine Majority Text companion") && readme.includes("v640 Evidence") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v641 Ease — Prose reading jump chip; cache v641 aligned", appJs.includes("Ease v641") && idxHtml.includes("data-guide-anchor=\"guide-screen-reader\">Prose reading</button>") && idxHtml.includes("id=\"guide-screen-reader\">Screen reader? Prose reading") && readme.includes("v641 Ease") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v642 Evidence — Reader views same BSB in Technical details; cache v642 aligned", appJs.includes("Evidence v642") && idxHtml.includes("Reader's view and Reader Mode present the") && idxHtml.includes("exact same BSB text") && idxHtml.includes("no second Bible bundled") && readme.includes("v642 Evidence") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v643 Study — whole-Bible lengths in plans subtitle; cache v643 aligned", appJs.includes("Study v643") && idxHtml.includes("whole-Bible plans (90 / 180 / 365 / 730 days)") && idxHtml.includes("Old Testament (929 chapters") && readme.includes("v643 Study") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v644 First-time — cache v644 aligned", appJs.includes("First-time v644") && appJs.includes("You are in ") && appJs.includes("firstChapterActive())") && readme.includes("v644 First-time") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v645 Ease — cache v645 aligned", appJs.includes("Ease v645") && appJs.includes("Show all word tools") && idxHtml.includes("smaller downloads") && idxHtml.includes("saved words are kept") && readme.includes("v645 Ease") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v646 Panel — cache v646 aligned", appJs.includes("Panel v646") && appJs.includes("more-evidence-fold") && appJs.includes("More evidence") && stylesCss.includes(".more-evidence-fold") && readme.includes("v646 Panel") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v647 First-time — coach pre-warns untraced, Done one thing; cache v647 aligned", appJs.includes("First-time v647") && appJs.includes("honest, not a failure; no meaning is guessed") && !appJs.includes("Everything else in Radar will") && readme.includes("v647 First-time") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v648 Ease — banned synonyms machine-checked, Choose text verb; cache v648 aligned", (() => { const strip = s => s.replace(/\/\*[\s\S]*?\*\//g, "").replace(/<!--[\s\S]*?-->/g, ""); const copy = strip(appJs) + strip(idxHtml); const banned = ["Open everything", "smaller packs", "Word (Seed)"]; return appJs.includes("Ease v648") && banned.every(b => !copy.includes(b)) && appJs.includes('"Choose reading text: "') && idxHtml.includes("Choose reading text: BSB") && readme.includes("v648 Ease") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache; })());
-check("v649 Panel — caution non-foldable in glance and budget; cache v649 aligned", appJs.includes("Panel v649") && appJs.includes('child.classList.contains("align-none-caution")') && appJs.includes("nonFoldable") && appJs.includes("more-evidence-order") && readme.includes("v649 Panel") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v650 First-time — coach warning smaller second line, Done Level only; cache v650 aligned", appJs.includes("First-time v650") && appJs.includes("firstChapterNote") && appJs.includes("coach-note") && appJs.includes("honest, not a failure; no meaning is guessed") && !appJs.includes("change how much shows any time") && stylesCss.includes(".coach-note") && readme.includes("v650 First-time") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v651 Accessibility — aria copy scanned, fold and Level announce; cache v651 aligned", (() => { const strip = s => s.replace(/\/\*[\s\S]*?\*\//g, "").replace(/<!--[\s\S]*?-->/g, ""); const copy = strip(appJs) + strip(idxHtml); const attrs = [...copy.matchAll(/(?:aria-label|title|placeholder)\s*=\s*"([^"]*)"/g)].map(m => m[1]).join(" "); const banned = ["Open everything", "smaller packs", "Word (Seed)"]; return appJs.includes("Accessibility v651") && attrs.length > 500 && banned.every(b => !attrs.includes(b)) && appJs.includes("function announceSr") && appJs.includes("Rest of panel open") && appJs.includes("announceSrTimer") && idxHtml.includes('id="srAnnounce"') && readme.includes("v651 Accessibility") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache; })());
-check("v652 Reliability — skew named at Sources and request build; cache v652 aligned", appJs.includes("Reliability v652") && appJs.includes("Build in this copy: Web v") && appJs.includes("ANDROID_RELEASE") && idxHtml.includes("Android 1.0.50 carries Web v816") && readme.includes("v652 Reliability") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v653 Accessibility — announcer app-level, dynamic aria copy scanned; cache v653 aligned", (() => { const strip = s => s.replace(/\/\*[\s\S]*?\*\//g, "").replace(/<!--[\s\S]*?-->/g, ""); const copy = strip(appJs) + strip(idxHtml); const extract = src => [/(?:aria-label|title|placeholder)\s*=\s*"([^"]*)"/g, /setAttribute\(\s*"(?:aria-label|title|placeholder)"\s*,\s*"([^"]*)"/g, /\.(?:title|placeholder)\s*=\s*"([^"]*)"/g].flatMap(re => [...src.matchAll(re)].map(m => m[1])).join(" "); const attrs = extract(copy); const banned = ["Open everything", "smaller packs", "Word (Seed)"]; const fixtures = ['<button aria-label="Open everything now">', 'el.setAttribute("aria-label", "Open everything now")', 'el.title = "smaller packs";', 'el.placeholder = "Word (Seed)";']; return appJs.includes("Accessibility v653") && idxHtml.indexOf('id="srAnnounce"') < idxHtml.indexOf('id="listenMini"') && (idxHtml.match(/id="srAnnounce"/g) || []).length === 1 && attrs.length > 500 && banned.every(b => !attrs.includes(b)) && fixtures.every(f => banned.some(b => extract(f).includes(b))) && readme.includes("v653 Accessibility") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache; })());
-check("v654 First-time — Kid coach honesty and Done names Kid Level; cache v654 aligned", appJs.includes("First-time v654") && appJs.includes("Some words are not traced yet. That is okay.") && appJs.includes("We will not guess what they mean.") && appJs.includes("honest, not a failure; no meaning is guessed") && !appJs.includes("Find it in ") && appJs.includes('"You are in " + MODE_LABELS[diveMode]') && readme.includes("v654 First-time") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v655 Reliability — request human Level and reading text, diagnostic fields explained; cache v655 aligned", appJs.includes("Reliability v655") && appJs.includes('"Level: " + levelName()') && appJs.includes('" · Reading text: " + tierName()') && appJs.includes('light: "Guided"') && appJs.includes('standard: ["BSB"') && idxHtml.includes("The diagnostic bundle names this build") && idxHtml.includes("Nothing is sent; you choose where to paste it.") && readme.includes("v655 Reliability") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v656 Ease — Choose reading text names object, JSON labels scanned; cache v656 aligned", (() => { const strings = v => typeof v === "string" ? [v] : Array.isArray(v) ? v.flatMap(strings) : v && typeof v === "object" ? Object.values(v).flatMap(strings) : []; const jsonCopy = strings(JSON.parse(manifestJson)).concat(strings(JSON.parse(readFileSync(join(root, "version.json"), "utf8")))).join(" "); const banned = ["Open everything", "smaller packs", "Word (Seed)"]; const fixture = strings(JSON.parse('{"label":"smaller packs"}')).join(" "); return appJs.includes("Ease v656") && appJs.includes('"Choose reading text: "') && idxHtml.includes("Choose reading text: BSB") && idxHtml.includes("not the text size") && jsonCopy.length > 100 && banned.every(b => !jsonCopy.includes(b)) && banned.some(b => fixture.includes(b)) && readme.includes("v656 Ease") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache; })());
-check("v657 Panel — More evidence count and order line; cache v657 aligned", appJs.includes("Panel v657") && appJs.includes('"Show the rest of this panel (" +') && appJs.includes("more-evidence-order") && appJs.includes("Inside, in panel order: ") && appJs.includes("never folded") && readme.includes("v657 Panel") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v658 Study — doors order by Level; cache v658 aligned", appJs.includes("Study v658") && appJs.includes("STUDY_DOOR_ORDER") && appJs.includes('heavy: ["discover", "think", "begin", "library"]') && appJs.includes("orderStudyDoors();") && readme.includes("v658 Study") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v659 Security — hint warning at entry, secrets separated; cache v659 aligned", appJs.includes("Security v659") && appJs.includes("backupHintWarning") && appJs.includes("paintHintWarn") && idxHtml.includes("Never put the password itself") && idxHtml.includes('Lock screen</strong> with a PIN') && stylesCss.includes(".three-secret-map .secret-line") && readme.includes("v659 Security") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v660 First-time — Done Level stands as control; cache v660 aligned", appJs.includes("First-time v660") && appJs.includes("coach-level-btn") && appJs.includes('openSettingsAt("mode")') && appJs.includes("Preview Levels") && stylesCss.includes(".coach-level-btn") && stylesCss.includes("min-height:48px;padding:4px 6px") && readme.includes("v660 First-time") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v661 Accessibility — word targets grow, status short single; cache v661 aligned", appJs.includes("Accessibility v661") && appJs.includes("announceSrTimer") && appJs.includes("clearTimeout(announceSrTimer)") && appJs.includes("Study doors reorder") && stylesCss.includes("left:-6px; right:-6px") && stylesCss.includes('html[data-easy="on"] .word::after{left:-8px') && stylesCss.includes("#readingTierBtn{flex:1 1 180px}") && readme.includes("v661 Accessibility") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v662 Accessibility — cache v662 aligned", appJs.includes("Accessibility v662") && idxHtml.includes("real TalkBack, NVDA, and VoiceOver testing has not been done yet") && (idxHtml.match(/id=\"srAnnounce\"/g)||[]).length===1 && idxHtml.indexOf('id="srAnnounce"') < idxHtml.indexOf('id="listenMini"') && readme.includes("v662 Accessibility") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v663 Security — cache v663 aligned", appJs.includes("Security v663") && idxHtml.includes("script-src 'self' 'sha256-") && !idxHtml.includes("script-src 'self' 'unsafe-inline'") && readme.includes("v663 Security") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v664 Panel — cache v664 aligned", appJs.includes("Panel v664") && appJs.includes("focusWasInPanel") && appJs.includes("markedWord") && readme.includes("v664 Panel") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v665 First-time — cache v665 aligned", appJs.includes("First-time v665") && appJs.includes("Some words are not traced yet. That is okay.") && appJs.includes("honest, not a failure; no meaning is guessed") && idxHtml.includes("Returning readers keep their place and are not coached again") && idxHtml.includes("real first-reader testing is still the open gate") && readme.includes("v665 First-time") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v666 Reliability — cache v666 aligned", appJs.includes("Reliability v666") && idxHtml.includes("Backup round-trip is machine-checked") && idxHtml.includes("refuses a wrong password") && readme.includes("v666 Reliability") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v667 Evidence — cache v667 aligned", appJs.includes("Evidence v667") && idxHtml.includes("Provenance register") && idxHtml.includes("never presented as the same thing") && idxHtml.includes("independent Hebrew/Greek scholarly review is still outstanding") && readme.includes("v667 Evidence") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v668 Reliability — cache v668 aligned", appJs.includes("Reliability v668") && !idxHtml.includes("guideBuildNote") && appJs.includes("This copy: Android ") && readme.includes("v668 Reliability") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v669 Evidence — cache v669 aligned", appJs.includes("Evidence v669") && appJs.includes("mapping uncertain, meaning not guessed") && appJs.includes("uncertain: !!e.alignNone") && readme.includes("v669 Evidence") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v670 Ease — cache v670 aligned", (() => { const strip = s => s.replace(/\/\*[\s\S]*?\*\//g, ""); const copy = strip(appJs); const joined = [...copy.matchAll(/"([^"]*)"\s*\+\s*"([^"]*)"/g)].map(m => m[1] + m[2]).join(" "); const banned = ["Open everything", "smaller packs", "Word (Seed)"]; const fixture = [...'"Open every" + "thing now"'.matchAll(/"([^"]*)"\s*\+\s*"([^"]*)"/g)].map(m => m[1] + m[2]).join(" "); return appJs.includes("Ease v670") && stylesCss.includes("Ease v670") && stylesCss.includes("white-space:normal") && banned.every(b => !joined.includes(b)) && banned.some(b => fixture.includes(b)) && readme.includes("v670 Ease") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache; })());
-check("v671 Panel — cache v671 aligned", appJs.includes("Panel v671") && appJs.includes("Show the rest of this panel (") && appJs.includes("The count is sections.") && readme.includes("v671 Panel") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v672 Study — cache v672 aligned", appJs.includes("Study v672") && idxHtml.includes("studyOrderNote") && appJs.includes("Study doors reorder for this Level.") && readme.includes("v672 Study") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v673 Security — cache v673 aligned", appJs.includes("Security v673") && idxHtml.includes("Lock screen</strong> with a PIN") && idxHtml.includes("Encrypt journal</strong> with a passphrase") && idxHtml.includes("Lock backup file</strong> with a password") && !idxHtml.includes("Optional journal PIN") && stylesCss.includes("Security v673") && readme.includes("v673 Security") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v674 Panel — focus captured before clear, all paths; cache v674 aligned", appJs.includes("Panel v674") && appJs.indexOf("capturedMarkedWord") < appJs.indexOf("clearSheetMarkPaint();", appJs.indexOf("function closePanel")) && appJs.includes("capturedFocusInPanel") && readme.includes("v674 Panel") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v675 Accessibility — AT real-device list named, no fake pass; cache v675 aligned", appJs.includes("Accessibility v675") && readme.includes("The check we still owe") && readme.includes("land back on the exact word") && idxHtml.includes("we do not call it passed") && (idxHtml.match(/id="srAnnounce"/g)||[]).length===1 && readme.includes("v675 Accessibility") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v676 First-time — first-reader sitting named, not proven; cache v676 aligned", appJs.includes("First-time v676") && readme.includes("Reader testing protocol (dev notes") && readme.includes("no prompting while the clock runs") && idxHtml.includes("we do not call first-time proven yet") && appJs.includes("Some words are not traced yet. That is okay.") && readme.includes("v676 First-time") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v677 Security — CSP hashes recomputed exact; cache v677 aligned", (() => { const scripts = [...idxHtml.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g)].map(m => m[1]); const hashes = scripts.map(s => "sha256-" + createHash("sha256").update(s, "utf8").digest("base64")); const pol = (idxHtml.match(/script-src ([^;]+);/) || [])[1] || ""; const polHashes = [...pol.matchAll(/sha256-[A-Za-z0-9+/=]+/g)].map(m => m[0]); return appJs.includes("Security v677") && scripts.length === 5 && polHashes.length === scripts.length && hashes.every(h => polHashes.includes(h)) && !pol.includes("unsafe-inline") && readme.includes("v677 Security") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache; })());
-check("v678 Reliability — backup round-trip executed in verify; cache v678 aligned", (() => { const plainObj = { kind: "radar-for-truth-backup", version: 1, journal: [{ id: "t1", ref: "Matthew 6:33", text: "fixture note" }], build: 678 }; const plain = JSON.stringify(plainObj); const salt = randomBytes(16), iv = randomBytes(12); const key = pbkdf2Sync(Buffer.from("correct horse fixture", "utf8"), salt, 310000, 32, "sha256"); const cipher = createCipheriv("aes-256-gcm", key, iv); const data = Buffer.concat([cipher.update(plain, "utf8"), cipher.final(), cipher.getAuthTag()]); const env = { kind: "radar-for-truth-backup-encrypted", version: 1, kdf: { name: "PBKDF2", hash: "SHA-256", iterations: 310000, salt: salt.toString("base64") }, cipher: { name: "AES-GCM", iv: iv.toString("base64"), data: data.toString("base64") } }; const open = (e, pw) => { const k = pbkdf2Sync(Buffer.from(pw, "utf8"), Buffer.from(e.kdf.salt, "base64"), e.kdf.iterations, 32, "sha256"); const d = Buffer.from(e.cipher.data, "base64"); const dec = createDecipheriv("aes-256-gcm", k, Buffer.from(e.cipher.iv, "base64")); dec.setAuthTag(d.subarray(d.length - 16)); return Buffer.concat([dec.update(d.subarray(0, d.length - 16)), dec.final()]).toString("utf8"); }; let wrongRefused = false, tamperRefused = false; try { open(env, "wrong fixture"); } catch (e) { wrongRefused = true; } const tampered = JSON.parse(JSON.stringify(env)); const tb = Buffer.from(tampered.cipher.data, "base64"); tb[0] ^= 1; tampered.cipher.data = tb.toString("base64"); try { open(tampered, "correct horse fixture"); } catch (e) { tamperRefused = true; } return appJs.includes("Reliability v678") && open(env, "correct horse fixture") === plain && JSON.parse(open(env, "correct horse fixture")).journal[0].ref === "Matthew 6:33" && wrongRefused && tamperRefused && readme.includes("v678 Reliability") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache; })());
-check("v679 Evidence — snapshot honesty, checksum this copy; cache v679 aligned", appJs.includes("Evidence v679") && idxHtml.includes("they do not") && idxHtml.includes("reconstruct the original download") && readme.includes("v679 Evidence") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v680 First-time — Not yet traced note waits until Done after first success at full size and Done Level control previews Levels in Settings with nothing changing until a Level is tapped; cache v680 aligned", appJs.includes("First-time v680") && appJs.includes("Preview Levels") && appJs.includes("if (!firstChapterDoneShowing) return") && stylesCss.includes("First-time v680") && readme.includes("v680 First-time") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v681 Accessibility — dotted and dashed word marks meet a 62 percent contrast floor at 2px, screen-reader status is latest-wins by sequence so stale messages never overwrite newer ones, and the reading-text control spoken name keeps the full Choose reading text object; cache v681 aligned", appJs.includes("Accessibility v681") && appJs.includes("announceSrSeq") && appJs.includes("Choose reading text: ") && stylesCss.includes("v681 floor") && stylesCss.includes("currentColor 62%") && readme.includes("v681 Accessibility") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v682 Reliability — Settings top names this copy build beside Guide so an Android reader checking for a missing road sees the skew where they look, grace wording no update nag; cache v682 aligned", appJs.includes("Reliability v682") && appJs.includes("settingsBuildNote") && idxHtml.includes("settingsBuildNote") && idxHtml.indexOf("settingsBuildNote") < idxHtml.indexOf("settingsReadingBody") && readme.includes("v682 Reliability") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v683 Ease — narrow phones keep Choose reading text object whole between Prev and Next with Prev and Next giving room first and no truncation; cache v683 aligned", appJs.includes("Ease v683") && stylesCss.includes("Ease v683") && stylesCss.includes("overflow-wrap:anywhere") && appJs.includes("Choose reading text: ") && readme.includes("v683 Ease") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v684 Panel — two expansion roads carry different verbs Show the rest of this panel for folded sections and Unlock all word tools for classroom tools so they are not learned as one concept; cache v684 aligned", appJs.includes("Panel v684") && appJs.includes("Show the rest of this panel (") && appJs.includes("Open all word tools") && idxHtml.includes("Open all word tools") && readme.includes("v684 Panel") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v685 Study — Study order note names the taxonomy in one line Topics subject Doctrine five lines Plans in order Library beside Scripture so overlapping doors read apart; cache v685 aligned", appJs.includes("Study v685") && idxHtml.includes("Doors are ordered for your Level") && idxHtml.includes("aria-describedby=\"studyOrderNote\"") && readme.includes("v685 Study") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v686 Panel — duplicate focus removed; cache v686 aligned", appJs.includes("Panel v686") && !appJs.slice(appJs.indexOf("function closeSheetKeepPlace"),appJs.indexOf("function finishSheetClose")).includes("placePillBtn") && readme.includes("v686 Panel") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v687 Reliability — actual backup functions executed; cache v687 aligned", (() => { const code = "const fs=require(\"fs\");const s=fs.readFileSync(\"app.js\",\"utf8\");const a=s.indexOf(\"function b64FromBytes\");const b=s.indexOf(\"function setupBackup\");eval(s.slice(a,b));(async()=>{const env={kind:\"radar-for-truth-backup\",version:1,build:687,data:{journal:[{id:\"t\",ref:\"Matthew 6:33\"}]}};const sealed=await encryptBackupEnvelope(env,\"correct fixture\",\"hint\");const opened=await decryptBackupEnvelope(sealed,\"correct fixture\");let wrong=false,tamper=false;try{await decryptBackupEnvelope(sealed,\"wrong\")}catch(e){wrong=true}const t=JSON.parse(JSON.stringify(sealed));t.cipher.data=(t.cipher.data[0]===\"A\"?\"B\":\"A\")+t.cipher.data.slice(1);try{await decryptBackupEnvelope(t,\"correct fixture\")}catch(e){tamper=true}if(opened.data.journal[0].ref!==\"Matthew 6:33\"||!wrong||!tamper)process.exit(2)})().catch(()=>process.exit(3))"; const r = spawnSync(process.execPath, ["-e", code], { cwd: root, encoding: "utf8" }); return appJs.includes("Reliability v687") && r.status === 0 && readme.includes("v687 Reliability") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache; })());
-check("v688 Accessibility — AT list all close paths; cache v688 aligned", appJs.includes("Accessibility v688") && readme.includes("Close, backdrop, drag, Back, CLEAR, and Escape") && readme.includes("record device, OS, browser or Android app, screen reader and version") && idxHtml.includes("we do not call it passed") && readme.includes("v688 Accessibility") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v689 First-time — sitting record fields; cache v689 aligned", appJs.includes("First-time v689") && readme.includes("whether each step finished unaided") && readme.includes("not a reader failure") && idxHtml.includes("we do not call first-time proven yet") && readme.includes("v689 First-time") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v690 Security — CSP style unsafe-inline dropped; cache v690 aligned", appJs.includes("Security v690") && idxHtml.includes("style-src 'self';") && !idxHtml.includes("style-src 'self' 'unsafe-inline'") && !idxHtml.includes(" style=\"") && !appJs.includes("style=\"") && stylesCss.includes("Security v690") && readme.includes("v690 Security") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v691 Evidence — provenance register checked; cache v691 aligned", appJs.includes("Evidence v691") && attribution.includes("CC BY 4.0") && attribution.includes("CC0") && attribution.includes("public domain") && attribution.includes("checksum identifies this copy, not an upstream release") && !attribution.includes("Utley") && idxHtml.includes("independent Hebrew/Greek scholarly review is still outstanding") && readme.includes("v691 Evidence") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v692 First-time — meta six; cache v692 aligned", appJs.includes("First-time v692") && appJs.includes("Preview only") && appJs.includes("firstChapterNote") && readme.includes("v692 First-time") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v693 Accessibility — meta six; cache v693 aligned", appJs.includes("Accessibility v693") && appJs.includes("announceSrPriority") && stylesCss.includes("Accessibility v693") && readme.includes("v693 Accessibility") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v694 Reliability — meta six; cache v694 aligned", appJs.includes("Reliability v694") && appJs.includes("function copyBuildNote") && (appJs.match(/copyBuildNote\(\)/g)||[]).length >= 3 && readme.includes("v694 Reliability") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v695 Ease — meta six; cache v695 aligned", appJs.includes("Ease v695") && idxHtml.includes("lexicons download") && !idxHtml.includes("lexicons pack") && appJs.includes("open its word study") && readme.includes("v695 Ease") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v696 Panel — meta six; cache v696 aligned", appJs.includes("Panel v696") && appJs.includes("does not unlock tools") && appJs.includes("does not unfold sections") && readme.includes("v696 Panel") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v697 Study — meta six; cache v697 aligned", appJs.includes("Study v697") && idxHtml.includes("Doors are ordered for your Level") && !idxHtml.includes("Topics explores a subject") && !idxHtml.includes("study-jumps-label") && readme.includes("v697 Study") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
+check("v608 Security + ease — auto-save warns before grant; cache v608 aligned", appJs.includes("Security + ease v608") && appJs.includes("autoSaveArmed") && appJs.includes("plain file, overwritten") && readme.includes("v608 Security + ease") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v609 Study + accessibility — ebook note dots peek in place; cache v609 aligned", appJs.includes("Study + accessibility v609") && appJs.includes("ebookParaNotes") && appJs.includes("ebook-note-dot") && readme.includes("v609 Study + accessibility") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v610 Ease — Study Jump to shortcuts; cache v610 aligned", appJs.includes("Ease v610") && !idxHtml.includes("studyJumps") && readme.includes("v610 Ease") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v611 Word panel — ambiguous alignment occurrence chips; cache v611 aligned", appJs.includes("Word panel v611") && appJs.includes("align-occurrences") && readme.includes("v611 Word panel") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v612 Security — encrypted auto-save session password; cache v612 aligned", appJs.includes("Security v612") && appJs.includes("autoSavePassword") && idxHtml.includes("autoSaveEncrypt") && readme.includes("v612 Security") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v613 Security + ease — relock forgets auto-save password, Guide roads; cache v613 aligned", appJs.includes("Security + ease v613") && idxHtml.includes("guide-auto-save") && idxHtml.includes("guide-aligned-more") && readme.includes("v613 Security + ease") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v614 Security — auto-save paused named in Journal; cache v614 aligned", appJs.includes("Security v614") && appJs.includes("journalAutoSavePaused") && appJs.includes("autoSaveEncryptWanted") && idxHtml.includes("journalAutoSavePausedOpen") && readme.includes("v614 Security") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v615 Study — index ebooks for Search; cache v615 aligned", appJs.includes("Study v615") && appJs.includes("ebook-index-search") && appJs.includes("Index ebooks for") && readme.includes("v615 Study") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v616 Ease — ebook cursor names what taps; cache v616 aligned", appJs.includes("Ease v616") && stylesCss.includes(".ebook-para,.ebook-sidenote") && stylesCss.includes("cursor:text") && readme.includes("v616 Ease") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v617 Ease — flush auto-save now; cache v617 aligned", appJs.includes("Ease v617") && appJs.includes("autoSaveFlushBtn") && idxHtml.includes("Flush auto-save now") && readme.includes("v617 Ease") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v618 First-time — shared verse-number hint; cache v618 aligned", appJs.includes("First-time v618") && appJs.includes("verseTapHint") && appJs.includes("Compare tiers ") && readme.includes("v618 First-time") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v619 Word panel — Fuerst compare BDB; cache v619 aligned", appJs.includes("Word panel v619") && appJs.includes("compareSource") && appJs.includes("Compare \" + lexSource") && readme.includes("v619 Word panel") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v620 Security — cross-tab auto-save ping; cache v620 aligned", appJs.includes("Security v620") && appJs.includes("radar-autosave") && appJs.includes("refreshJournalCacheForAutoSave") && appJs.includes("password never travels") && readme.includes("v620 Security") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v621 Study — ebook glossary in Search; cache v621 aligned", appJs.includes("Study v621") && appJs.includes("Ebook glossary") && appJs.includes("(not Scripture)") && readme.includes("v621 Study") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v622 Reliability — shell health in offline check; cache v622 aligned", appJs.includes("Reliability v622") && appJs.includes("shellBad") && appJs.includes("Shell health") && readme.includes("v622 Reliability") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v623 Ease — flush names file permission; cache v623 aligned", appJs.includes("Ease v623") && appJs.includes("refreshAutoSavePerm") && appJs.includes("re-allow file write") && readme.includes("v623 Ease") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v624 Word panel — Thayer compare Abbott-Smith; cache v624 aligned", appJs.includes("Word panel v624") && appJs.includes("sensesBook") && appJs.includes("data/senses-nt-1.js") && readme.includes("v624 Word panel") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v625 Privacy — export matching entries; cache v625 aligned", appJs.includes("Privacy v625") && appJs.includes("journalExportMatching") && appJs.includes("Matching entries only") && readme.includes("v625 Privacy") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v626 Accessibility — Alt+P Prose toggle keeps verse; cache v626 aligned", appJs.includes("Accessibility v626") && appJs.includes("toggleProseModeKeepingPlace") && idxHtml.includes("Alt+P") && idxHtml.includes('aria-keyshortcuts="Alt+P"') && readme.includes("v626 Accessibility") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v627 First-time — Level preview under pills; cache v627 aligned", appJs.includes("First-time v627") && appJs.includes("levelPreviewLine") && idxHtml.includes("Goal: Learn the tools.") && idxHtml.includes('aria-describedby="diveModeNote"') && !idxHtml.includes('settings-session-note hidden" id="diveModeNote"') && readme.includes("v627 First-time") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v628 Study — NT and Psalms plan exact partition; cache v628 aligned", appJs.includes("Study v628") && appJs.includes("nt-psalms") && appJs.includes("planSequence") && appJs.includes("[90, 117, 180, 181, 260, 365, 410, 730, 929]") && idxHtml.includes("New Testament &amp; Psalms (410 chapters") && readme.includes("v628 Study") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v629 Accessibility — Alt+P named in Settings Prose switch; cache v629 aligned", appJs.includes("Accessibility v629") && idxHtml.includes("Prose reading (Alt+P)") && idxHtml.split('aria-keyshortcuts="Alt+P"').length>=3 && readme.includes("v629 Accessibility") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v630 First-time — Guide step 3 Save to Journal verbatim; cache v630 aligned", appJs.includes("First-time v630") && idxHtml.includes("Plain sense, Save to Journal.") && !idxHtml.includes("Plain sense, Save.</li>") && readme.includes("v630 First-time") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v631 Study — Gospels and Acts plan exact partition; cache v631 aligned", appJs.includes("Study v631") && appJs.includes("gospels-acts") && appJs.includes("[90, 117, 180, 181, 260, 365, 410, 730, 929]") && idxHtml.includes("Gospels &amp; Acts (117 chapters") && readme.includes("v631 Study") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v632 Study — Psalms and Proverbs plan exact partition; cache v632 aligned", appJs.includes("Study v632") && appJs.includes("psalms-proverbs") && appJs.includes("[90, 117, 180, 181, 260, 365, 410, 730, 929]") && idxHtml.includes("Psalms &amp; Proverbs (181 chapters") && readme.includes("v632 Study") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v633 Ease — Quick reference names Search shortcut; cache v633 aligned", appJs.includes("Ease v633") && idxHtml.includes("Ctrl/⌘ K</strong> to jump straight to Search") && readme.includes("v633 Ease") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v634 First-time — shared arrival runs steps on arrived passage; cache v634 aligned", appJs.includes("First-time v634") && idxHtml.includes("runs the same three") && idxHtml.includes("arrived passage, not a jump away") && readme.includes("v634 First-time") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v635 Study — New Testament plan exact partition; cache v635 aligned", appJs.includes("Study v635") && appJs.includes("scope: \"nt\"") && appJs.includes("[90, 117, 180, 181, 260, 365, 410, 730, 929]") && idxHtml.includes("New Testament (260 chapters") && readme.includes("v635 Study") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v636 Ease — Quick reference names ? shortcut; cache v636 aligned", appJs.includes("Ease v636") && idxHtml.includes("anytime outside a text box to open Keyboard shortcuts") && readme.includes("v636 Ease") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v637 Evidence — auditor dates Dec 23-26; cache v637 aligned", appJs.includes("Evidence v637") && idxHtml.includes("verse by verse on Dec 23–26, 2026") && !idxHtml.includes("verse by verse on Dec 23–24, 2026") && readme.includes("v637 Evidence") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v638 Study — Old Testament plan exact partition; cache v638 aligned", appJs.includes("Study v638") && appJs.includes("scope: \"ot\"") && appJs.includes("[90, 117, 180, 181, 260, 365, 410, 730, 929]") && idxHtml.includes("Old Testament (929 chapters") && readme.includes("v638 Study") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v639 Ease — Shortcuts jump chip; cache v639 aligned", appJs.includes("Ease v639") && idxHtml.includes('data-guide-anchor="guide-shortcuts">Shortcuts</button>') && readme.includes("v639 Ease") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v640 Evidence — Majority named in Technical details; cache v640 aligned", appJs.includes("Evidence v640") && idxHtml.includes("Majority (MSB) stands alongside the BSB") && idxHtml.includes("Byzantine Majority Text companion") && readme.includes("v640 Evidence") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v641 Ease — Prose reading jump chip; cache v641 aligned", appJs.includes("Ease v641") && idxHtml.includes("data-guide-anchor=\"guide-screen-reader\">Prose reading</button>") && idxHtml.includes("id=\"guide-screen-reader\">Screen reader? Prose reading") && readme.includes("v641 Ease") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v642 Evidence — Reader views same BSB in Technical details; cache v642 aligned", appJs.includes("Evidence v642") && idxHtml.includes("Reader's view and Reader Mode present the") && idxHtml.includes("exact same BSB text") && idxHtml.includes("no second Bible bundled") && readme.includes("v642 Evidence") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v643 Study — whole-Bible lengths in plans subtitle; cache v643 aligned", appJs.includes("Study v643") && idxHtml.includes("whole-Bible plans (90 / 180 / 365 / 730 days)") && idxHtml.includes("Old Testament (929 chapters") && readme.includes("v643 Study") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v644 First-time — cache v644 aligned", appJs.includes("First-time v644") && appJs.includes("You are in ") && appJs.includes("firstChapterActive())") && readme.includes("v644 First-time") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v645 Ease — cache v645 aligned", appJs.includes("Ease v645") && appJs.includes("Show all word tools") && idxHtml.includes("smaller downloads") && idxHtml.includes("saved words are kept") && readme.includes("v645 Ease") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v646 Panel — cache v646 aligned", appJs.includes("Panel v646") && appJs.includes("more-evidence-fold") && appJs.includes("More evidence") && stylesCss.includes(".more-evidence-fold") && readme.includes("v646 Panel") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v647 First-time — coach pre-warns untraced, Done one thing; cache v647 aligned", appJs.includes("First-time v647") && appJs.includes("honest, not a failure; no meaning is guessed") && !appJs.includes("Everything else in Radar will") && readme.includes("v647 First-time") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v648 Ease — banned synonyms machine-checked, Choose text verb; cache v648 aligned", (() => { const strip = s => s.replace(/\/\*[\s\S]*?\*\//g, "").replace(/<!--[\s\S]*?-->/g, ""); const copy = strip(appJs) + strip(idxHtml); const banned = ["Open everything", "smaller packs", "Word (Seed)"]; return appJs.includes("Ease v648") && banned.every(b => !copy.includes(b)) && appJs.includes('"Choose reading text: "') && idxHtml.includes("Choose reading text: BSB") && readme.includes("v648 Ease") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache; })());
+check("v649 Panel — caution non-foldable in glance and budget; cache v649 aligned", appJs.includes("Panel v649") && appJs.includes('child.classList.contains("align-none-caution")') && appJs.includes("nonFoldable") && appJs.includes("more-evidence-order") && readme.includes("v649 Panel") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v650 First-time — coach warning smaller second line, Done Level only; cache v650 aligned", appJs.includes("First-time v650") && appJs.includes("firstChapterNote") && appJs.includes("coach-note") && appJs.includes("honest, not a failure; no meaning is guessed") && !appJs.includes("change how much shows any time") && stylesCss.includes(".coach-note") && readme.includes("v650 First-time") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v651 Accessibility — aria copy scanned, fold and Level announce; cache v651 aligned", (() => { const strip = s => s.replace(/\/\*[\s\S]*?\*\//g, "").replace(/<!--[\s\S]*?-->/g, ""); const copy = strip(appJs) + strip(idxHtml); const attrs = [...copy.matchAll(/(?:aria-label|title|placeholder)\s*=\s*"([^"]*)"/g)].map(m => m[1]).join(" "); const banned = ["Open everything", "smaller packs", "Word (Seed)"]; return appJs.includes("Accessibility v651") && attrs.length > 500 && banned.every(b => !attrs.includes(b)) && appJs.includes("function announceSr") && appJs.includes("Rest of panel open") && appJs.includes("announceSrTimer") && idxHtml.includes('id="srAnnounce"') && readme.includes("v651 Accessibility") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache; })());
+check("v652 Reliability — skew named at Sources and request build; cache v652 aligned", appJs.includes("Reliability v652") && appJs.includes("Build in this copy: Web v") && appJs.includes("ANDROID_RELEASE") && idxHtml.includes("Android 1.0.51 carries Web v817") && readme.includes("v652 Reliability") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v653 Accessibility — announcer app-level, dynamic aria copy scanned; cache v653 aligned", (() => { const strip = s => s.replace(/\/\*[\s\S]*?\*\//g, "").replace(/<!--[\s\S]*?-->/g, ""); const copy = strip(appJs) + strip(idxHtml); const extract = src => [/(?:aria-label|title|placeholder)\s*=\s*"([^"]*)"/g, /setAttribute\(\s*"(?:aria-label|title|placeholder)"\s*,\s*"([^"]*)"/g, /\.(?:title|placeholder)\s*=\s*"([^"]*)"/g].flatMap(re => [...src.matchAll(re)].map(m => m[1])).join(" "); const attrs = extract(copy); const banned = ["Open everything", "smaller packs", "Word (Seed)"]; const fixtures = ['<button aria-label="Open everything now">', 'el.setAttribute("aria-label", "Open everything now")', 'el.title = "smaller packs";', 'el.placeholder = "Word (Seed)";']; return appJs.includes("Accessibility v653") && idxHtml.indexOf('id="srAnnounce"') < idxHtml.indexOf('id="listenMini"') && (idxHtml.match(/id="srAnnounce"/g) || []).length === 1 && attrs.length > 500 && banned.every(b => !attrs.includes(b)) && fixtures.every(f => banned.some(b => extract(f).includes(b))) && readme.includes("v653 Accessibility") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache; })());
+check("v654 First-time — Kid coach honesty and Done names Kid Level; cache v654 aligned", appJs.includes("First-time v654") && appJs.includes("Some words are not traced yet. That is okay.") && appJs.includes("We will not guess what they mean.") && appJs.includes("honest, not a failure; no meaning is guessed") && !appJs.includes("Find it in ") && appJs.includes('"You are in " + MODE_LABELS[diveMode]') && readme.includes("v654 First-time") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v655 Reliability — request human Level and reading text, diagnostic fields explained; cache v655 aligned", appJs.includes("Reliability v655") && appJs.includes('"Level: " + levelName()') && appJs.includes('" · Reading text: " + tierName()') && appJs.includes('light: "Guided"') && appJs.includes('standard: ["BSB"') && idxHtml.includes("The diagnostic bundle names this build") && idxHtml.includes("Nothing is sent; you choose where to paste it.") && readme.includes("v655 Reliability") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v656 Ease — Choose reading text names object, JSON labels scanned; cache v656 aligned", (() => { const strings = v => typeof v === "string" ? [v] : Array.isArray(v) ? v.flatMap(strings) : v && typeof v === "object" ? Object.values(v).flatMap(strings) : []; const jsonCopy = strings(JSON.parse(manifestJson)).concat(strings(JSON.parse(readFileSync(join(root, "version.json"), "utf8")))).join(" "); const banned = ["Open everything", "smaller packs", "Word (Seed)"]; const fixture = strings(JSON.parse('{"label":"smaller packs"}')).join(" "); return appJs.includes("Ease v656") && appJs.includes('"Choose reading text: "') && idxHtml.includes("Choose reading text: BSB") && idxHtml.includes("not the text size") && jsonCopy.length > 100 && banned.every(b => !jsonCopy.includes(b)) && banned.some(b => fixture.includes(b)) && readme.includes("v656 Ease") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache; })());
+check("v657 Panel — More evidence count and order line; cache v657 aligned", appJs.includes("Panel v657") && appJs.includes('"Show the rest of this panel (" +') && appJs.includes("more-evidence-order") && appJs.includes("Inside, in panel order: ") && appJs.includes("never folded") && readme.includes("v657 Panel") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v658 Study — doors order by Level; cache v658 aligned", appJs.includes("Study v658") && appJs.includes("STUDY_DOOR_ORDER") && appJs.includes('heavy: ["discover", "think", "begin", "library"]') && appJs.includes("orderStudyDoors();") && readme.includes("v658 Study") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v659 Security — hint warning at entry, secrets separated; cache v659 aligned", appJs.includes("Security v659") && appJs.includes("backupHintWarning") && appJs.includes("paintHintWarn") && idxHtml.includes("Never put the password itself") && idxHtml.includes('Lock screen</strong> with a PIN') && stylesCss.includes(".three-secret-map .secret-line") && readme.includes("v659 Security") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v660 First-time — Done Level stands as control; cache v660 aligned", appJs.includes("First-time v660") && appJs.includes("coach-level-btn") && appJs.includes('openSettingsAt("mode")') && appJs.includes("Preview Levels") && stylesCss.includes(".coach-level-btn") && stylesCss.includes("min-height:48px;padding:4px 6px") && readme.includes("v660 First-time") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v661 Accessibility — word targets grow, status short single; cache v661 aligned", appJs.includes("Accessibility v661") && appJs.includes("announceSrTimer") && appJs.includes("clearTimeout(announceSrTimer)") && appJs.includes("Study doors reorder") && stylesCss.includes("left:-6px; right:-6px") && stylesCss.includes('html[data-easy="on"] .word::after{left:-8px') && stylesCss.includes("#readingTierBtn{flex:1 1 180px}") && readme.includes("v661 Accessibility") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v662 Accessibility — cache v662 aligned", appJs.includes("Accessibility v662") && idxHtml.includes("real TalkBack, NVDA, and VoiceOver testing has not been done yet") && (idxHtml.match(/id=\"srAnnounce\"/g)||[]).length===1 && idxHtml.indexOf('id="srAnnounce"') < idxHtml.indexOf('id="listenMini"') && readme.includes("v662 Accessibility") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v663 Security — cache v663 aligned", appJs.includes("Security v663") && idxHtml.includes("script-src 'self' 'sha256-") && !idxHtml.includes("script-src 'self' 'unsafe-inline'") && readme.includes("v663 Security") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v664 Panel — cache v664 aligned", appJs.includes("Panel v664") && appJs.includes("focusWasInPanel") && appJs.includes("markedWord") && readme.includes("v664 Panel") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v665 First-time — cache v665 aligned", appJs.includes("First-time v665") && appJs.includes("Some words are not traced yet. That is okay.") && appJs.includes("honest, not a failure; no meaning is guessed") && idxHtml.includes("Returning readers keep their place and are not coached again") && idxHtml.includes("real first-reader testing is still the open gate") && readme.includes("v665 First-time") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v666 Reliability — cache v666 aligned", appJs.includes("Reliability v666") && idxHtml.includes("Backup round-trip is machine-checked") && idxHtml.includes("refuses a wrong password") && readme.includes("v666 Reliability") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v667 Evidence — cache v667 aligned", appJs.includes("Evidence v667") && idxHtml.includes("Provenance register") && idxHtml.includes("never presented as the same thing") && idxHtml.includes("independent Hebrew/Greek scholarly review is still outstanding") && readme.includes("v667 Evidence") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v668 Reliability — cache v668 aligned", appJs.includes("Reliability v668") && !idxHtml.includes("guideBuildNote") && appJs.includes("This copy: Android ") && readme.includes("v668 Reliability") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v669 Evidence — cache v669 aligned", appJs.includes("Evidence v669") && appJs.includes("mapping uncertain, meaning not guessed") && appJs.includes("uncertain: !!e.alignNone") && readme.includes("v669 Evidence") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v670 Ease — cache v670 aligned", (() => { const strip = s => s.replace(/\/\*[\s\S]*?\*\//g, ""); const copy = strip(appJs); const joined = [...copy.matchAll(/"([^"]*)"\s*\+\s*"([^"]*)"/g)].map(m => m[1] + m[2]).join(" "); const banned = ["Open everything", "smaller packs", "Word (Seed)"]; const fixture = [...'"Open every" + "thing now"'.matchAll(/"([^"]*)"\s*\+\s*"([^"]*)"/g)].map(m => m[1] + m[2]).join(" "); return appJs.includes("Ease v670") && stylesCss.includes("Ease v670") && stylesCss.includes("white-space:normal") && banned.every(b => !joined.includes(b)) && banned.some(b => fixture.includes(b)) && readme.includes("v670 Ease") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache; })());
+check("v671 Panel — cache v671 aligned", appJs.includes("Panel v671") && appJs.includes("Show the rest of this panel (") && appJs.includes("The count is sections.") && readme.includes("v671 Panel") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v672 Study — cache v672 aligned", appJs.includes("Study v672") && idxHtml.includes("studyOrderNote") && appJs.includes("Study doors reorder for this Level.") && readme.includes("v672 Study") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v673 Security — cache v673 aligned", appJs.includes("Security v673") && idxHtml.includes("Lock screen</strong> with a PIN") && idxHtml.includes("Encrypt journal</strong> with a passphrase") && idxHtml.includes("Lock backup file</strong> with a password") && !idxHtml.includes("Optional journal PIN") && stylesCss.includes("Security v673") && readme.includes("v673 Security") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v674 Panel — focus captured before clear, all paths; cache v674 aligned", appJs.includes("Panel v674") && appJs.indexOf("capturedMarkedWord") < appJs.indexOf("clearSheetMarkPaint();", appJs.indexOf("function closePanel")) && appJs.includes("capturedFocusInPanel") && readme.includes("v674 Panel") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v675 Accessibility — AT real-device list named, no fake pass; cache v675 aligned", appJs.includes("Accessibility v675") && readme.includes("The check we still owe") && readme.includes("land back on the exact word") && idxHtml.includes("we do not call it passed") && (idxHtml.match(/id="srAnnounce"/g)||[]).length===1 && readme.includes("v675 Accessibility") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v676 First-time — first-reader sitting named, not proven; cache v676 aligned", appJs.includes("First-time v676") && readme.includes("Reader testing protocol (dev notes") && readme.includes("no prompting while the clock runs") && idxHtml.includes("we do not call first-time proven yet") && appJs.includes("Some words are not traced yet. That is okay.") && readme.includes("v676 First-time") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v677 Security — CSP hashes recomputed exact; cache v677 aligned", (() => { const scripts = [...idxHtml.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g)].map(m => m[1]); const hashes = scripts.map(s => "sha256-" + createHash("sha256").update(s, "utf8").digest("base64")); const pol = (idxHtml.match(/script-src ([^;]+);/) || [])[1] || ""; const polHashes = [...pol.matchAll(/sha256-[A-Za-z0-9+/=]+/g)].map(m => m[0]); return appJs.includes("Security v677") && scripts.length === 5 && polHashes.length === scripts.length && hashes.every(h => polHashes.includes(h)) && !pol.includes("unsafe-inline") && readme.includes("v677 Security") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache; })());
+check("v678 Reliability — backup round-trip executed in verify; cache v678 aligned", (() => { const plainObj = { kind: "radar-for-truth-backup", version: 1, journal: [{ id: "t1", ref: "Matthew 6:33", text: "fixture note" }], build: 678 }; const plain = JSON.stringify(plainObj); const salt = randomBytes(16), iv = randomBytes(12); const key = pbkdf2Sync(Buffer.from("correct horse fixture", "utf8"), salt, 310000, 32, "sha256"); const cipher = createCipheriv("aes-256-gcm", key, iv); const data = Buffer.concat([cipher.update(plain, "utf8"), cipher.final(), cipher.getAuthTag()]); const env = { kind: "radar-for-truth-backup-encrypted", version: 1, kdf: { name: "PBKDF2", hash: "SHA-256", iterations: 310000, salt: salt.toString("base64") }, cipher: { name: "AES-GCM", iv: iv.toString("base64"), data: data.toString("base64") } }; const open = (e, pw) => { const k = pbkdf2Sync(Buffer.from(pw, "utf8"), Buffer.from(e.kdf.salt, "base64"), e.kdf.iterations, 32, "sha256"); const d = Buffer.from(e.cipher.data, "base64"); const dec = createDecipheriv("aes-256-gcm", k, Buffer.from(e.cipher.iv, "base64")); dec.setAuthTag(d.subarray(d.length - 16)); return Buffer.concat([dec.update(d.subarray(0, d.length - 16)), dec.final()]).toString("utf8"); }; let wrongRefused = false, tamperRefused = false; try { open(env, "wrong fixture"); } catch (e) { wrongRefused = true; } const tampered = JSON.parse(JSON.stringify(env)); const tb = Buffer.from(tampered.cipher.data, "base64"); tb[0] ^= 1; tampered.cipher.data = tb.toString("base64"); try { open(tampered, "correct horse fixture"); } catch (e) { tamperRefused = true; } return appJs.includes("Reliability v678") && open(env, "correct horse fixture") === plain && JSON.parse(open(env, "correct horse fixture")).journal[0].ref === "Matthew 6:33" && wrongRefused && tamperRefused && readme.includes("v678 Reliability") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache; })());
+check("v679 Evidence — snapshot honesty, checksum this copy; cache v679 aligned", appJs.includes("Evidence v679") && idxHtml.includes("they do not") && idxHtml.includes("reconstruct the original download") && readme.includes("v679 Evidence") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v680 First-time — Not yet traced note waits until Done after first success at full size and Done Level control previews Levels in Settings with nothing changing until a Level is tapped; cache v680 aligned", appJs.includes("First-time v680") && appJs.includes("Preview Levels") && appJs.includes("if (!firstChapterDoneShowing) return") && stylesCss.includes("First-time v680") && readme.includes("v680 First-time") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v681 Accessibility — dotted and dashed word marks meet a 62 percent contrast floor at 2px, screen-reader status is latest-wins by sequence so stale messages never overwrite newer ones, and the reading-text control spoken name keeps the full Choose reading text object; cache v681 aligned", appJs.includes("Accessibility v681") && appJs.includes("announceSrSeq") && appJs.includes("Choose reading text: ") && stylesCss.includes("v681 floor") && stylesCss.includes("currentColor 62%") && readme.includes("v681 Accessibility") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v682 Reliability — Settings top names this copy build beside Guide so an Android reader checking for a missing road sees the skew where they look, grace wording no update nag; cache v682 aligned", appJs.includes("Reliability v682") && appJs.includes("settingsBuildNote") && idxHtml.includes("settingsBuildNote") && idxHtml.indexOf("settingsBuildNote") < idxHtml.indexOf("settingsReadingBody") && readme.includes("v682 Reliability") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v683 Ease — narrow phones keep Choose reading text object whole between Prev and Next with Prev and Next giving room first and no truncation; cache v683 aligned", appJs.includes("Ease v683") && stylesCss.includes("Ease v683") && stylesCss.includes("overflow-wrap:anywhere") && appJs.includes("Choose reading text: ") && readme.includes("v683 Ease") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v684 Panel — two expansion roads carry different verbs Show the rest of this panel for folded sections and Unlock all word tools for classroom tools so they are not learned as one concept; cache v684 aligned", appJs.includes("Panel v684") && appJs.includes("Show the rest of this panel (") && appJs.includes("Open all word tools") && idxHtml.includes("Open all word tools") && readme.includes("v684 Panel") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v685 Study — Study order note names the taxonomy in one line Topics subject Doctrine five lines Plans in order Library beside Scripture so overlapping doors read apart; cache v685 aligned", appJs.includes("Study v685") && idxHtml.includes("Doors are ordered for your Level") && idxHtml.includes("aria-describedby=\"studyOrderNote\"") && readme.includes("v685 Study") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v686 Panel — duplicate focus removed; cache v686 aligned", appJs.includes("Panel v686") && !appJs.slice(appJs.indexOf("function closeSheetKeepPlace"),appJs.indexOf("function finishSheetClose")).includes("placePillBtn") && readme.includes("v686 Panel") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v687 Reliability — actual backup functions executed; cache v687 aligned", (() => { const code = "const fs=require(\"fs\");const s=fs.readFileSync(\"app.js\",\"utf8\");const a=s.indexOf(\"function b64FromBytes\");const b=s.indexOf(\"function setupBackup\");eval(s.slice(a,b));(async()=>{const env={kind:\"radar-for-truth-backup\",version:1,build:687,data:{journal:[{id:\"t\",ref:\"Matthew 6:33\"}]}};const sealed=await encryptBackupEnvelope(env,\"correct fixture\",\"hint\");const opened=await decryptBackupEnvelope(sealed,\"correct fixture\");let wrong=false,tamper=false;try{await decryptBackupEnvelope(sealed,\"wrong\")}catch(e){wrong=true}const t=JSON.parse(JSON.stringify(sealed));t.cipher.data=(t.cipher.data[0]===\"A\"?\"B\":\"A\")+t.cipher.data.slice(1);try{await decryptBackupEnvelope(t,\"correct fixture\")}catch(e){tamper=true}if(opened.data.journal[0].ref!==\"Matthew 6:33\"||!wrong||!tamper)process.exit(2)})().catch(()=>process.exit(3))"; const r = spawnSync(process.execPath, ["-e", code], { cwd: root, encoding: "utf8" }); return appJs.includes("Reliability v687") && r.status === 0 && readme.includes("v687 Reliability") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache; })());
+check("v688 Accessibility — AT list all close paths; cache v688 aligned", appJs.includes("Accessibility v688") && readme.includes("Close, backdrop, drag, Back, CLEAR, and Escape") && readme.includes("record device, OS, browser or Android app, screen reader and version") && idxHtml.includes("we do not call it passed") && readme.includes("v688 Accessibility") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v689 First-time — sitting record fields; cache v689 aligned", appJs.includes("First-time v689") && readme.includes("whether each step finished unaided") && readme.includes("not a reader failure") && idxHtml.includes("we do not call first-time proven yet") && readme.includes("v689 First-time") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v690 Security — CSP style unsafe-inline dropped; cache v690 aligned", appJs.includes("Security v690") && idxHtml.includes("style-src 'self';") && !idxHtml.includes("style-src 'self' 'unsafe-inline'") && !idxHtml.includes(" style=\"") && !appJs.includes("style=\"") && stylesCss.includes("Security v690") && readme.includes("v690 Security") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v691 Evidence — provenance register checked; cache v691 aligned", appJs.includes("Evidence v691") && attribution.includes("CC BY 4.0") && attribution.includes("CC0") && attribution.includes("public domain") && attribution.includes("checksum identifies this copy, not an upstream release") && !attribution.includes("Utley") && idxHtml.includes("independent Hebrew/Greek scholarly review is still outstanding") && readme.includes("v691 Evidence") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v692 First-time — meta six; cache v692 aligned", appJs.includes("First-time v692") && appJs.includes("Preview only") && appJs.includes("firstChapterNote") && readme.includes("v692 First-time") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v693 Accessibility — meta six; cache v693 aligned", appJs.includes("Accessibility v693") && appJs.includes("announceSrPriority") && stylesCss.includes("Accessibility v693") && readme.includes("v693 Accessibility") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v694 Reliability — meta six; cache v694 aligned", appJs.includes("Reliability v694") && appJs.includes("function copyBuildNote") && (appJs.match(/copyBuildNote\(\)/g)||[]).length >= 3 && readme.includes("v694 Reliability") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v695 Ease — meta six; cache v695 aligned", appJs.includes("Ease v695") && idxHtml.includes("lexicons download") && !idxHtml.includes("lexicons pack") && appJs.includes("open its word study") && readme.includes("v695 Ease") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v696 Panel — meta six; cache v696 aligned", appJs.includes("Panel v696") && appJs.includes("does not unlock tools") && appJs.includes("does not unfold sections") && readme.includes("v696 Panel") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v697 Study — meta six; cache v697 aligned", appJs.includes("Study v697") && idxHtml.includes("Doors are ordered for your Level") && !idxHtml.includes("Topics explores a subject") && !idxHtml.includes("study-jumps-label") && readme.includes("v697 Study") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
 
-check("v698 Reliability — release identity aligned 1.0.20/v703; cache v698 aligned", appJs.includes("Reliability v698") && appJs.includes('const ANDROID_RELEASE = "1.0.50"') && appJs.includes("const ANDROID_WEB_BUILD = 816") && !idxHtml.includes("Android 1.0.18 carries") && idxHtml.includes("Android 1.0.50 carries Web v816") && readme.includes("v698 Reliability") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v699 Accessibility — AT protocol record fields; cache v699 aligned", appJs.includes("Accessibility v699") && readme.includes("record device, OS, browser or Android app, screen reader and version, the spoken result, and the focus destination") && idxHtml.includes("we do not call it passed") && readme.includes("v699 Accessibility") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v700 Reliability — backup e2e full envelope actual functions; cache v700 aligned", (() => { const code = "const fs=require(\"fs\");const s=fs.readFileSync(\"app.js\",\"utf8\");const a=s.indexOf(\"function b64FromBytes\");const b=s.indexOf(\"function setupBackup\");eval(s.slice(a,b));(async()=>{const env={kind:\"radar-for-truth-backup\",version:1,build:703,data:{journal:[{id:\"t\",ref:\"Matthew 6:33\",text:\"note\"}],place:{book:\"Matthew\",chapter:6,verse:33},plans:{nt:{done:[1,2]}},settings:{level:\"expand\",bold:true}}};const sealed=await encryptBackupEnvelope(env,\"correct fixture\",\"hint\");const opened=await decryptBackupEnvelope(sealed,\"correct fixture\");let wrong=false,tamper=false;try{await decryptBackupEnvelope(sealed,\"wrong\")}catch(e){wrong=true}const t=JSON.parse(JSON.stringify(sealed));t.cipher.data=(t.cipher.data[0]===\"A\"?\"B\":\"A\")+t.cipher.data.slice(1);try{await decryptBackupEnvelope(t,\"correct fixture\")}catch(e){tamper=true}if(JSON.stringify(opened)!==JSON.stringify(env)||!wrong||!tamper)process.exit(2)})().catch(()=>process.exit(3))"; const r = spawnSync(process.execPath, ["-e", code], { cwd: root, encoding: "utf8" }); return appJs.includes("Reliability v700") && r.status === 0 && readme.includes("v700 Reliability") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache; })());
-check("v701 First-time — sitting record arrival kinds; cache v701 aligned", appJs.includes("First-time v701") && readme.includes("shared-link or returning arrival") && idxHtml.includes("we do not call first-time proven yet") && readme.includes("v701 First-time") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v702 Panel — focus runtime close paths one road; cache v702 aligned", appJs.includes("Panel v702") && appJs.includes("function closePanel") && appJs.includes("function closeSheetKeepPlace") && readme.includes("Close, backdrop, drag, Back, CLEAR, and Escape") && readme.includes("v702 Panel") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v703 Study — four doors summaries destinations; cache v703 aligned", appJs.includes("Study v703") && ["begin","discover","think","library"].every(d => idxHtml.includes('data-study-door="' + d + '"') && idxHtml.includes('data-study-door-btn="' + d + '"')) && idxHtml.includes("Doors are ordered for your Level") && readme.includes("v703 Study") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
+check("v698 Reliability — release identity aligned 1.0.20/v703; cache v698 aligned", appJs.includes("Reliability v698") && appJs.includes('const ANDROID_RELEASE = "1.0.51"') && appJs.includes("const ANDROID_WEB_BUILD = 817") && !idxHtml.includes("Android 1.0.18 carries") && idxHtml.includes("Android 1.0.51 carries Web v817") && readme.includes("v698 Reliability") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v699 Accessibility — AT protocol record fields; cache v699 aligned", appJs.includes("Accessibility v699") && readme.includes("record device, OS, browser or Android app, screen reader and version, the spoken result, and the focus destination") && idxHtml.includes("we do not call it passed") && readme.includes("v699 Accessibility") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v700 Reliability — backup e2e full envelope actual functions; cache v700 aligned", (() => { const code = "const fs=require(\"fs\");const s=fs.readFileSync(\"app.js\",\"utf8\");const a=s.indexOf(\"function b64FromBytes\");const b=s.indexOf(\"function setupBackup\");eval(s.slice(a,b));(async()=>{const env={kind:\"radar-for-truth-backup\",version:1,build:703,data:{journal:[{id:\"t\",ref:\"Matthew 6:33\",text:\"note\"}],place:{book:\"Matthew\",chapter:6,verse:33},plans:{nt:{done:[1,2]}},settings:{level:\"expand\",bold:true}}};const sealed=await encryptBackupEnvelope(env,\"correct fixture\",\"hint\");const opened=await decryptBackupEnvelope(sealed,\"correct fixture\");let wrong=false,tamper=false;try{await decryptBackupEnvelope(sealed,\"wrong\")}catch(e){wrong=true}const t=JSON.parse(JSON.stringify(sealed));t.cipher.data=(t.cipher.data[0]===\"A\"?\"B\":\"A\")+t.cipher.data.slice(1);try{await decryptBackupEnvelope(t,\"correct fixture\")}catch(e){tamper=true}if(JSON.stringify(opened)!==JSON.stringify(env)||!wrong||!tamper)process.exit(2)})().catch(()=>process.exit(3))"; const r = spawnSync(process.execPath, ["-e", code], { cwd: root, encoding: "utf8" }); return appJs.includes("Reliability v700") && r.status === 0 && readme.includes("v700 Reliability") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache; })());
+check("v701 First-time — sitting record arrival kinds; cache v701 aligned", appJs.includes("First-time v701") && readme.includes("shared-link or returning arrival") && idxHtml.includes("we do not call first-time proven yet") && readme.includes("v701 First-time") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v702 Panel — focus runtime close paths one road; cache v702 aligned", appJs.includes("Panel v702") && appJs.includes("function closePanel") && appJs.includes("function closeSheetKeepPlace") && readme.includes("Close, backdrop, drag, Back, CLEAR, and Escape") && readme.includes("v702 Panel") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v703 Study — four doors summaries destinations; cache v703 aligned", appJs.includes("Study v703") && ["begin","discover","think","library"].every(d => idxHtml.includes('data-study-door="' + d + '"') && idxHtml.includes('data-study-door-btn="' + d + '"')) && idxHtml.includes("Doors are ordered for your Level") && readme.includes("v703 Study") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
 
-check("v704 First-time — five readers timed, no prompting; cache v704 aligned", appJs.includes("First-time v704") && readme.includes("Five first readers in all") && readme.includes("no prompting while the clock runs") && readme.includes("fix only failures we actually observe") && idxHtml.includes("we do not call first-time proven yet") && readme.includes("v704 First-time") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v705 Accessibility — full journey per screen reader; cache v705 aligned", appJs.includes("Accessibility v705") && readme.includes("One full journey per screen reader") && readme.includes("save to Journal, and come back to the exact word") && readme.includes("publish the pass and fix list") && idxHtml.includes("we do not call it passed") && readme.includes("v705 Accessibility") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v706 Ease — dive noun subtracted from reader copy; cache v706 aligned", (() => { const strip = s => s.replace(/\/\*[\s\S]*?\*\//g, ""); const copy = strip(appJs); const idxCopy = idxHtml.replace(/<!--[\s\S]*?-->/g, ""); const banned = ["word dive", "deep dive", "root dive", "Recent dives"]; return appJs.includes("Ease v706") && banned.every(b => !copy.includes(b) && !idxCopy.includes(b)) && copy.includes("word study") && readme.includes("v706 Ease") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache; })());
-check("v707 Panel — Open not Unlock, no paywall read; cache v707 aligned", appJs.includes("Panel v707") && appJs.includes("Open all word tools") && appJs.includes("no paywall") && !appJs.replace(/\/\*[\s\S]*?\*\//g, "").includes("Unlock all word tools") && idxHtml.includes("Open all word tools — always free, no account") && readme.includes("v707 Panel") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v708 Study — door task success in sitting; cache v708 aligned", appJs.includes("Study v708") && readme.includes("one task at each Study door") && readme.includes("no tracking, so the sitting is the only measure") && readme.includes("v708 Study") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v709 Evidence — uncertain split, Plain sense status; cache v709 aligned", appJs.includes("Evidence v709") && appJs.includes("mapping uncertain, meaning not guessed") && appJs.includes("not sure which word yet") && appJs.includes("not yet reviewed by an outside Hebrew/Greek scholar") && readme.includes("v709 Evidence") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
+check("v704 First-time — five readers timed, no prompting; cache v704 aligned", appJs.includes("First-time v704") && readme.includes("Five first readers in all") && readme.includes("no prompting while the clock runs") && readme.includes("fix only failures we actually observe") && idxHtml.includes("we do not call first-time proven yet") && readme.includes("v704 First-time") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v705 Accessibility — full journey per screen reader; cache v705 aligned", appJs.includes("Accessibility v705") && readme.includes("One full journey per screen reader") && readme.includes("save to Journal, and come back to the exact word") && readme.includes("publish the pass and fix list") && idxHtml.includes("we do not call it passed") && readme.includes("v705 Accessibility") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v706 Ease — dive noun subtracted from reader copy; cache v706 aligned", (() => { const strip = s => s.replace(/\/\*[\s\S]*?\*\//g, ""); const copy = strip(appJs); const idxCopy = idxHtml.replace(/<!--[\s\S]*?-->/g, ""); const banned = ["word dive", "deep dive", "root dive", "Recent dives"]; return appJs.includes("Ease v706") && banned.every(b => !copy.includes(b) && !idxCopy.includes(b)) && copy.includes("word study") && readme.includes("v706 Ease") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache; })());
+check("v707 Panel — Open not Unlock, no paywall read; cache v707 aligned", appJs.includes("Panel v707") && appJs.includes("Open all word tools") && appJs.includes("no paywall") && !appJs.replace(/\/\*[\s\S]*?\*\//g, "").includes("Unlock all word tools") && idxHtml.includes("Open all word tools — always free, no account") && readme.includes("v707 Panel") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v708 Study — door task success in sitting; cache v708 aligned", appJs.includes("Study v708") && readme.includes("one task at each Study door") && readme.includes("no tracking, so the sitting is the only measure") && readme.includes("v708 Study") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v709 Evidence — uncertain split, Plain sense status; cache v709 aligned", appJs.includes("Evidence v709") && appJs.includes("mapping uncertain, meaning not guessed") && appJs.includes("not sure which word yet") && appJs.includes("not yet reviewed by an outside Hebrew/Greek scholar") && readme.includes("v709 Evidence") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
 
-check("v710 Evidence — uncertainty routes aligned; cache v715 aligned", (() => { const copy = appJs.replace(/\/\*[\s\S]*?\*\//g, ""); return appJs.includes("Evidence v710") && !copy.includes("mapping uncertain — hold it loosely") && !copy.includes("hold it loosely") && (copy.match(/mapping uncertain, meaning not guessed/g) || []).length >= 5 && copy.includes("Meaning uncertain:") && copy.includes("not sure which word yet, and we will not guess") && readme.includes("v710 Evidence") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache; })());
-check("v711 Accessibility — AT journey record fields; cache v715 aligned", appJs.includes("Accessibility v711") && readme.includes("For each platform we record device, OS, browser or Android app, screen-reader version, spoken result, and focus destination") && idxHtml.includes("we do not call it passed") && readme.includes("v711 Accessibility") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v712 Ease — terminology scan broadened with fixtures; cache v715 aligned", (() => { const strip = x => x.replace(/\/\*[\s\S]*?\*\//g, "").replace(/<!--[\s\S]*?-->/g, ""); const copy = strip(appJs) + strip(idxHtml) + manifestJson; const re = /\b(?:word|deep|root)[ -]dives?\b|\bRecent dives\b/gi; const fixtures = ["word dives", "deep-dive", "root-dives", "Recent dives"]; return appJs.includes("Ease v712") && !re.test(copy) && fixtures.every(f => new RegExp(re.source, "i").test(f)) && readme.includes("v712 Ease") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache; })());
-check("v713 Panel — Open control states; cache v715 aligned", appJs.includes("Panel v713") && appJs.includes('openBtn.dataset.openState = "starter"') && appJs.includes("does not change your Level") && appJs.includes("Everything is open") && appJs.includes("classroom.openEverything = true") && readme.includes("v713 Panel") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v714 Study — door task record; cache v715 aligned", appJs.includes("Study v714") && readme.includes("we record task success, wrong turns, and pauses for each door") && readme.includes("no tracking, so the sitting is the only measure") && readme.includes("v714 Study") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v715 Evidence — protocols honest, gates open; cache v715 aligned", appJs.includes("Evidence v715") && idxHtml.includes("we do not call first-time proven yet") && idxHtml.includes("we do not call it passed") && readme.includes("v715 Evidence") && idxHtml.includes("Android 1.0.50 carries Web v816") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v716 Privacy — exits named, dictation every entry; cache v721 aligned", appJs.includes("Privacy v716") && appJs.includes("warning stands at every entry") && appJs.includes("named again before every dictation start") && idxHtml.includes("Every exit is named where it stands") && idxHtml.includes("copied request or diagnostic sends nothing until you") && readme.includes("v716 Privacy") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v717 First-time — stratified next five; cache v721 aligned", appJs.includes("First-time v717") && readme.includes("one Kid with a parent beside them") && readme.includes("one Easy Reading reader") && readme.includes("no Bible background") && readme.includes("publish task failures only, never names") && readme.includes("v717 First-time") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v718 Accessibility — AT surfaces extended; cache v721 aligned", appJs.includes("Accessibility v718") && readme.includes("Search, Compare tiers, Journal lock, and the offline download") && readme.includes("at least one screen reader on each surface") && idxHtml.includes("we do not call it passed") && readme.includes("v718 Accessibility") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v719 Reliability — oldest-copy update road; cache v721 aligned", appJs.includes("Reliability v719") && idxHtml.includes("Coming from the oldest installed copy (1.0.18 or 1.0.19)") && idxHtml.includes("check your journal and place are still there") && idxHtml.includes("do not uninstall") && readme.includes("v719 Reliability") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v720 Evidence — root heading background; cache v721 aligned", appJs.includes("Evidence v720") && appJs.includes("Root picture (background, not the meaning):") && appJs.includes("Root picture — background, not the meaning") && appJs.includes("not yet reviewed by an outside Hebrew/Greek scholar") && readme.includes("v720 Evidence") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v721 Panel — always free comprehension; cache v721 aligned", appJs.includes("Panel v721") && appJs.includes("always free, no account") && idxHtml.includes("Open all word tools — always free, no account") && readme.includes("what Open all word tools means before tapping") && readme.includes("trial/temporary-offer reading fails") && readme.includes("v721 Panel") && idxHtml.includes("Android 1.0.50 carries Web v816") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v722 Panel — path opens doors; cache v727 aligned", appJs.includes("Panel v722") && appJs.includes("enclosing door first") && readme.includes("v722 Panel") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v723 Panel — evidence recount; cache v727 aligned", appJs.includes("Panel v723") && appJs.includes("more-evidence-fold") && appJs.includes("evFold.remove()") && readme.includes("v723 Panel") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v724 Panel — preserve context; cache v727 aligned", appJs.includes("Panel v724") && appJs.includes("openDoors") && appJs.includes("openDrawers") && readme.includes("v724 Panel") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v725 Panel — one-tap doors; cache v727 aligned", appJs.includes("Panel v725") && appJs.includes("one tap to first useful") && readme.includes("v725 Panel") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v726 Panel — Plain sense first; cache v727 aligned", appJs.includes("Panel v726") && appJs.includes("glance.after(tutBox)") && readme.includes("v726 Panel") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v727 Panel — jump exposed; cache v727 aligned", appJs.includes("Panel v727") && appJs.includes("glance.after(jumpBarEl)") && idxHtml.includes("Android 1.0.50 carries Web v816") && readme.includes("v727 Panel") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v728 Panel — Kid plain verbs; cache v733 aligned", appJs.includes("Panel v728") && appJs.includes("Live it — say it, then save it") && appJs.includes("Find first: where this word first shows up") && !appJs.includes('diveMode === "kid" ? "Tell"') && readme.includes("v728 Panel") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v729 Panel — sticky mini-header; cache v733 aligned", appJs.includes("Panel v729") && appJs.includes("buildPanelStickyHead") && appJs.includes("panel-sticky-head") && readme.includes("v729 Panel") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v730 Panel — breadcrumb depth; cache v733 aligned", appJs.includes("Panel v730") && appJs.includes("Back one step to ") && appJs.includes("step ") && readme.includes("v730 Panel") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v731 Panel — neighbour chips; cache v733 aligned", appJs.includes("Panel v731") && appJs.includes("Wrong word? Step to the word before") && readme.includes("v731 Panel") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v732 Panel — save state; cache v733 aligned", appJs.includes("Panel v732") && appJs.includes("Locked") && appJs.includes("Open in Journal") && readme.includes("v732 Panel") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v733 Panel — expansion rule; cache v733 aligned", appJs.includes("Panel v733") && idxHtml.includes("panel sections start closed for each new word") && idxHtml.includes("Android 1.0.50 carries Web v816") && readme.includes("v733 Panel") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v734 Panel — Kid action verbs; cache v751 aligned", appJs.includes("Panel v734") && appJs.includes("Know it") && appJs.includes("Find first") && appJs.includes("Read story") && readme.includes("v734 Panel") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v735 Panel — expansion wording apart; cache v751 aligned", appJs.includes("Panel v735") && appJs.includes("access ") && idxHtml.includes("access stays on for the sitting") && !appJs.includes("stays open for this sitting") && readme.includes("v735 Panel") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v736 Panel — breadcrumb one glance; cache v751 aligned", appJs.includes("Panel v736") && appJs.includes("previous word only") && !appJs.includes('" of " + studyStack.length + ")"') && readme.includes("v736 Panel") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v737 Panel — sticky stack aligned; cache v751 aligned", appJs.includes("Panel v737") && stylesCss.includes(".jump-bar{top:44px}") && appJs.includes("cut at a clause end") && readme.includes("v737 Panel") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v738 Panel — Open in Journal label; cache v751 aligned", appJs.includes("Panel v738") && appJs.includes("Unlock in Journal") && readme.includes("v738 Panel") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v739 Panel — Wrong word visible; cache v751 aligned", appJs.includes("Panel v739") && appJs.includes("Wrong word? \" + words[prevOcc].textContent") && idxHtml.includes("Android 1.0.50 carries Web v816") && readme.includes("v739 Panel") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
+check("v710 Evidence — uncertainty routes aligned; cache v715 aligned", (() => { const copy = appJs.replace(/\/\*[\s\S]*?\*\//g, ""); return appJs.includes("Evidence v710") && !copy.includes("mapping uncertain — hold it loosely") && !copy.includes("hold it loosely") && (copy.match(/mapping uncertain, meaning not guessed/g) || []).length >= 5 && copy.includes("Meaning uncertain:") && copy.includes("not sure which word yet, and we will not guess") && readme.includes("v710 Evidence") && idxHtml.includes("Build and changes") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache; })());
+check("v711 Accessibility — AT journey record fields; cache v715 aligned", appJs.includes("Accessibility v711") && readme.includes("For each platform we record device, OS, browser or Android app, screen-reader version, spoken result, and focus destination") && idxHtml.includes("we do not call it passed") && readme.includes("v711 Accessibility") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v712 Ease — terminology scan broadened with fixtures; cache v715 aligned", (() => { const strip = x => x.replace(/\/\*[\s\S]*?\*\//g, "").replace(/<!--[\s\S]*?-->/g, ""); const copy = strip(appJs) + strip(idxHtml) + manifestJson; const re = /\b(?:word|deep|root)[ -]dives?\b|\bRecent dives\b/gi; const fixtures = ["word dives", "deep-dive", "root-dives", "Recent dives"]; return appJs.includes("Ease v712") && !re.test(copy) && fixtures.every(f => new RegExp(re.source, "i").test(f)) && readme.includes("v712 Ease") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache; })());
+check("v713 Panel — Open control states; cache v715 aligned", appJs.includes("Panel v713") && appJs.includes('openBtn.dataset.openState = "starter"') && appJs.includes("does not change your Level") && appJs.includes("Everything is open") && appJs.includes("classroom.openEverything = true") && readme.includes("v713 Panel") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v714 Study — door task record; cache v715 aligned", appJs.includes("Study v714") && readme.includes("we record task success, wrong turns, and pauses for each door") && readme.includes("no tracking, so the sitting is the only measure") && readme.includes("v714 Study") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v715 Evidence — protocols honest, gates open; cache v715 aligned", appJs.includes("Evidence v715") && idxHtml.includes("we do not call first-time proven yet") && idxHtml.includes("we do not call it passed") && readme.includes("v715 Evidence") && idxHtml.includes("Android 1.0.51 carries Web v817") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v716 Privacy — exits named, dictation every entry; cache v721 aligned", appJs.includes("Privacy v716") && appJs.includes("warning stands at every entry") && appJs.includes("named again before every dictation start") && idxHtml.includes("Every exit is named where it stands") && idxHtml.includes("copied request or diagnostic sends nothing until you") && readme.includes("v716 Privacy") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v717 First-time — stratified next five; cache v721 aligned", appJs.includes("First-time v717") && readme.includes("one Kid with a parent beside them") && readme.includes("one Easy Reading reader") && readme.includes("no Bible background") && readme.includes("publish task failures only, never names") && readme.includes("v717 First-time") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v718 Accessibility — AT surfaces extended; cache v721 aligned", appJs.includes("Accessibility v718") && readme.includes("Search, Compare tiers, Journal lock, and the offline download") && readme.includes("at least one screen reader on each surface") && idxHtml.includes("we do not call it passed") && readme.includes("v718 Accessibility") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v719 Reliability — oldest-copy update road; cache v721 aligned", appJs.includes("Reliability v719") && idxHtml.includes("Coming from the oldest installed copy (1.0.18 or 1.0.19)") && idxHtml.includes("check your journal and place are still there") && idxHtml.includes("do not uninstall") && readme.includes("v719 Reliability") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v720 Evidence — root heading background; cache v721 aligned", appJs.includes("Evidence v720") && appJs.includes("Root picture (background, not the meaning):") && appJs.includes("Root picture — background, not the meaning") && appJs.includes("not yet reviewed by an outside Hebrew/Greek scholar") && readme.includes("v720 Evidence") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v721 Panel — always free comprehension; cache v721 aligned", appJs.includes("Panel v721") && appJs.includes("always free, no account") && idxHtml.includes("Open all word tools — always free, no account") && readme.includes("what Open all word tools means before tapping") && readme.includes("trial/temporary-offer reading fails") && readme.includes("v721 Panel") && idxHtml.includes("Android 1.0.51 carries Web v817") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v722 Panel — path opens doors; cache v727 aligned", appJs.includes("Panel v722") && appJs.includes("enclosing door first") && readme.includes("v722 Panel") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v723 Panel — evidence recount; cache v727 aligned", appJs.includes("Panel v723") && appJs.includes("more-evidence-fold") && appJs.includes("evFold.remove()") && readme.includes("v723 Panel") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v724 Panel — preserve context; cache v727 aligned", appJs.includes("Panel v724") && appJs.includes("openDoors") && appJs.includes("openDrawers") && readme.includes("v724 Panel") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v725 Panel — one-tap doors; cache v727 aligned", appJs.includes("Panel v725") && appJs.includes("one tap to first useful") && readme.includes("v725 Panel") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v726 Panel — Plain sense first; cache v727 aligned", appJs.includes("Panel v726") && appJs.includes("glance.after(tutBox)") && readme.includes("v726 Panel") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v727 Panel — jump exposed; cache v727 aligned", appJs.includes("Panel v727") && appJs.includes("glance.after(jumpBarEl)") && idxHtml.includes("Android 1.0.51 carries Web v817") && readme.includes("v727 Panel") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v728 Panel — Kid plain verbs; cache v733 aligned", appJs.includes("Panel v728") && appJs.includes("Live it — say it, then save it") && appJs.includes("Find first: where this word first shows up") && !appJs.includes('diveMode === "kid" ? "Tell"') && readme.includes("v728 Panel") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v729 Panel — sticky mini-header; cache v733 aligned", appJs.includes("Panel v729") && appJs.includes("buildPanelStickyHead") && appJs.includes("panel-sticky-head") && readme.includes("v729 Panel") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v730 Panel — breadcrumb depth; cache v733 aligned", appJs.includes("Panel v730") && appJs.includes("Back one step to ") && appJs.includes("step ") && readme.includes("v730 Panel") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v731 Panel — neighbour chips; cache v733 aligned", appJs.includes("Panel v731") && appJs.includes("Wrong word? Step to the word before") && readme.includes("v731 Panel") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v732 Panel — save state; cache v733 aligned", appJs.includes("Panel v732") && appJs.includes("Locked") && appJs.includes("Open in Journal") && readme.includes("v732 Panel") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v733 Panel — expansion rule; cache v733 aligned", appJs.includes("Panel v733") && idxHtml.includes("panel sections start closed for each new word") && idxHtml.includes("Android 1.0.51 carries Web v817") && readme.includes("v733 Panel") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v734 Panel — Kid action verbs; cache v751 aligned", appJs.includes("Panel v734") && appJs.includes("Know it") && appJs.includes("Find first") && appJs.includes("Read story") && readme.includes("v734 Panel") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v735 Panel — expansion wording apart; cache v751 aligned", appJs.includes("Panel v735") && appJs.includes("access ") && idxHtml.includes("access stays on for the sitting") && !appJs.includes("stays open for this sitting") && readme.includes("v735 Panel") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v736 Panel — breadcrumb one glance; cache v751 aligned", appJs.includes("Panel v736") && appJs.includes("previous word only") && !appJs.includes('" of " + studyStack.length + ")"') && readme.includes("v736 Panel") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v737 Panel — sticky stack aligned; cache v751 aligned", appJs.includes("Panel v737") && stylesCss.includes(".jump-bar{top:44px}") && appJs.includes("cut at a clause end") && readme.includes("v737 Panel") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v738 Panel — Open in Journal label; cache v751 aligned", appJs.includes("Panel v738") && appJs.includes("Unlock in Journal") && readme.includes("v738 Panel") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v739 Panel — Wrong word visible; cache v751 aligned", appJs.includes("Panel v739") && appJs.includes("Wrong word? \" + words[prevOcc].textContent") && idxHtml.includes("Android 1.0.51 carries Web v817") && readme.includes("v739 Panel") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
 /* Panel v740 label budget: visible labels per Level capped; a new label requires deleting one. */
 const PANEL_LABEL_BUDGET = { kid: ["Know it","Find first","Read story","Live it","Save to Journal"], guided: ["Plain sense","Root","Branch","Fruit","Show the rest","Open all word tools","Save to Journal"], expand: ["Plain sense","Root","Branch","Fruit","Save to Journal"], reference: ["Plain sense","Root","Branch","Fruit","Save to Journal"] };
 const PANEL_LABEL_CAPS = { kid: 5, guided: 7, expand: 5, reference: 5 };
-check("v740 Panel — label budget capped; cache v751 aligned", appJs.includes("Panel v740") && !appJs.includes("expansion-state-note") && Object.keys(PANEL_LABEL_BUDGET).every(k => PANEL_LABEL_BUDGET[k].length <= PANEL_LABEL_CAPS[k] && new Set(PANEL_LABEL_BUDGET[k]).size === PANEL_LABEL_BUDGET[k].length) && readme.includes("v740 Panel") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v741 Panel — Guided one expansion road; cache v751 aligned", appJs.includes("Panel v741") && appJs.includes("guided-one-road-open") && readme.includes("v741 Panel") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v742 Panel — sticky word only; cache v751 aligned", appJs.includes("Panel v742") && stylesCss.includes("word-only") && readme.includes("v742 Panel") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v743 Panel — breadcrumb previous only; cache v751 aligned", appJs.includes("Panel v743") && readme.includes("v743 Panel") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v744 Panel — neighbours on signal; cache v751 aligned", appJs.includes("Panel v744") && appJs.includes("neighbourSignal") && readme.includes("v744 Panel") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
+check("v740 Panel — label budget capped; cache v751 aligned", appJs.includes("Panel v740") && !appJs.includes("expansion-state-note") && Object.keys(PANEL_LABEL_BUDGET).every(k => PANEL_LABEL_BUDGET[k].length <= PANEL_LABEL_CAPS[k] && new Set(PANEL_LABEL_BUDGET[k]).size === PANEL_LABEL_BUDGET[k].length) && readme.includes("v740 Panel") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v741 Panel — Guided one expansion road; cache v751 aligned", appJs.includes("Panel v741") && appJs.includes("guided-one-road-open") && readme.includes("v741 Panel") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v742 Panel — sticky word only; cache v751 aligned", appJs.includes("Panel v742") && stylesCss.includes("word-only") && readme.includes("v742 Panel") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v743 Panel — breadcrumb previous only; cache v751 aligned", appJs.includes("Panel v743") && readme.includes("v743 Panel") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v744 Panel — neighbours on signal; cache v751 aligned", appJs.includes("Panel v744") && appJs.includes("neighbourSignal") && readme.includes("v744 Panel") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
 
-check("v746 Panel — rendered label budget; cache v751 aligned", appJs.includes("Panel v746") && appJs.includes("panelRenderedLabels") && appJs.includes("enforcePanelLabelBudget") && appJs.includes("panelLabelCount") && readme.includes("v746 Panel") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v747 Panel — honest breadcrumb; cache v751 aligned", appJs.includes("Panel v747") && appJs.includes("Show path") && appJs.includes("Back to ") && idxHtml.includes(">Show path</button>") && readme.includes("v747 Panel") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v748 Panel — neighbour reset; cache v751 aligned", appJs.includes("Panel v748") && appJs.includes("neighbourSignalAt") && appJs.includes("signal expires") && readme.includes("v748 Panel") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v749 Panel — Guided unlock visible; cache v751 aligned", appJs.includes("Panel v749") && appJs.includes("fresh.after(openBtn)") && readme.includes("v749 Panel") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v750 Panel — sticky Plain sense end superseded v811 duplicate sticky removed; cache v811 aligned", appJs.includes("Panel v811: duplicate sticky info line removed") && !appJs.includes("plainEl.offsetTop + plainEl.offsetHeight") && readme.includes("v750 Panel") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v751 Settings — groups walls cut; cache v751 aligned", appJs.includes("Settings v751") && idxHtml.includes("Your copy") && idxHtml.includes("Help &amp; credits") && idxHtml.includes("Writing &amp; feel") && !idxHtml.includes("Backup &amp; more") && idxHtml.includes("Guided: a little at a time. Goal: Learn the tools.") && readme.includes("v751 Settings") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
+check("v746 Panel — rendered label budget; cache v751 aligned", appJs.includes("Panel v746") && appJs.includes("panelRenderedLabels") && appJs.includes("enforcePanelLabelBudget") && appJs.includes("panelLabelCount") && readme.includes("v746 Panel") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v747 Panel — honest breadcrumb; cache v751 aligned", appJs.includes("Panel v747") && appJs.includes("Show path") && appJs.includes("Back to ") && idxHtml.includes(">Show path</button>") && readme.includes("v747 Panel") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v748 Panel — neighbour reset; cache v751 aligned", appJs.includes("Panel v748") && appJs.includes("neighbourSignalAt") && appJs.includes("signal expires") && readme.includes("v748 Panel") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v749 Panel — Guided unlock visible; cache v751 aligned", appJs.includes("Panel v749") && appJs.includes("fresh.after(openBtn)") && readme.includes("v749 Panel") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v750 Panel — sticky Plain sense end superseded v811 duplicate sticky removed; cache v811 aligned", appJs.includes("Panel v811: duplicate sticky info line removed") && !appJs.includes("plainEl.offsetTop + plainEl.offsetHeight") && readme.includes("v750 Panel") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v751 Settings — groups walls cut; cache v751 aligned", appJs.includes("Settings v751") && idxHtml.includes("Your copy") && idxHtml.includes("Help &amp; credits") && idxHtml.includes("Writing &amp; feel") && !idxHtml.includes("Backup &amp; more") && idxHtml.includes("Guided: a little at a time. Goal: Learn the tools.") && readme.includes("v751 Settings") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
 /* Settings v752 budget: top five rows + one More road. */
 const SETTINGS_TOP_ROWS = ["Text size","Bold text","Level","Easy reading","Prose reading"];
 const SETTINGS_WORD_BUDGET = SETTINGS_TOP_ROWS.join(" ").split(/\s+/).length;
-check("v752 Settings — top five rows More road; cache v757 aligned", appJs.includes("Settings v752") && idxHtml.includes('id="settingsMoreBtn"') && idxHtml.includes('id="settingsMoreBody"') && SETTINGS_TOP_ROWS.length === 5 && SETTINGS_WORD_BUDGET <= 10 && readme.includes("v752 Settings") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v753 Settings — Advanced renamed task; cache v757 aligned", appJs.includes("Settings v753") && idxHtml.includes("More switches") && idxHtml.includes("More settings") && !idxHtml.includes("<strong>Advanced</strong>") && !idxHtml.includes("Settings \u2192 Advanced") && readme.includes("v753 Settings") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
+check("v752 Settings — top five rows More road; cache v757 aligned", appJs.includes("Settings v752") && idxHtml.includes('id="settingsMoreBtn"') && idxHtml.includes('id="settingsMoreBody"') && SETTINGS_TOP_ROWS.length === 5 && SETTINGS_WORD_BUDGET <= 10 && readme.includes("v752 Settings") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v753 Settings — Advanced renamed task; cache v757 aligned", appJs.includes("Settings v753") && idxHtml.includes("More switches") && idxHtml.includes("More settings") && !idxHtml.includes("<strong>Advanced</strong>") && !idxHtml.includes("Settings \u2192 Advanced") && readme.includes("v753 Settings") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
 const PANEL_WORD_CAPS = { kid: 11, guided: 18, expand: 10, reference: 10 };
-check("v754 Panel — word budget icon ban; cache v757 aligned", appJs.includes("Panel v754") && appJs.includes("panelWordCount") && appJs.includes("icon-only panel buttons banned") && Object.keys(PANEL_LABEL_BUDGET).every(k => PANEL_LABEL_BUDGET[k].join(" ").split(/\s+/).length <= PANEL_WORD_CAPS[k] && PANEL_LABEL_BUDGET[k].every(t => /[A-Za-z]/.test(t))) && readme.includes("v754 Panel") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v755 Panel — Fruit sticky footer; cache v757 aligned", appJs.includes("Panel v755") && appJs.includes("panel-fruit-sticky") && stylesCss.includes(".panel-fruit-sticky") && readme.includes("v755 Panel") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v756 Panel — Guided lock line; cache v763 aligned", appJs.includes("Panel v756") && readme.includes("v756 Panel") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
+check("v754 Panel — word budget icon ban; cache v757 aligned", appJs.includes("Panel v754") && appJs.includes("panelWordCount") && appJs.includes("icon-only panel buttons banned") && Object.keys(PANEL_LABEL_BUDGET).every(k => PANEL_LABEL_BUDGET[k].join(" ").split(/\s+/).length <= PANEL_WORD_CAPS[k] && PANEL_LABEL_BUDGET[k].every(t => /[A-Za-z]/.test(t))) && readme.includes("v754 Panel") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v755 Panel — Fruit sticky footer; cache v757 aligned", appJs.includes("Panel v755") && appJs.includes("panel-fruit-sticky") && stylesCss.includes(".panel-fruit-sticky") && readme.includes("v755 Panel") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v756 Panel — Guided lock line; cache v763 aligned", appJs.includes("Panel v756") && readme.includes("v756 Panel") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
 const JOURNAL_ROAD_BUDGET = ["Open entry","Delete entry","Keep a copy","Share journal","Export matching entries"];
-check("v757 Journal — entry road budget; cache v763 aligned", appJs.includes("Journal v757") && appJs.includes("journalEntryRoadBudget") && readme.includes("v757 Journal") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
+check("v757 Journal — entry road budget; cache v763 aligned", appJs.includes("Journal v757") && appJs.includes("journalEntryRoadBudget") && readme.includes("v757 Journal") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
 
-check("v758 Journal — rendered audit; cache v763 aligned", appJs.includes("Journal v758") && appJs.includes("journalRenderedRoadAudit") && appJs.includes("journalBudgetOk") && readme.includes("v758 Journal") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v759 Panel — budget enforce; cache v763 aligned", appJs.includes("Panel v759") && appJs.includes("panelBudgetOk") && readme.includes("v759 Panel") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v760 Settings — groups one at a time; cache v763 aligned", appJs.includes("Settings v760") && appJs.includes("moreSwitchGroups") && stylesCss.includes("settings-group-toggle") && readme.includes("v760 Settings") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v761 Settings — rows obvious; cache v763 aligned", appJs.includes("Settings v761") && idxHtml.includes("bigger or smaller") && idxHtml.includes("thicker letters") && idxHtml.includes("plain text, screen readers") && readme.includes("v761 Settings") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v762 Panel — Live it sticky; cache v763 aligned", appJs.includes("Panel v762") && appJs.includes('fruitBtn.textContent = "Live it"') && readme.includes("v762 Panel") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v763 Panel — lock line cut, Top20 honest; cache v763 aligned", appJs.includes("Panel v763") && !appJs.replace(/\/\*[\s\S]*?\*\//g,"").includes("Some tools wait until you open them.") && idxHtml.includes("<summary>Honest limits</summary>") && idxHtml.includes("No cloud sync") && idxHtml.includes("Android 1.0.50 carries Web v816") && readme.includes("v763 Panel") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
+check("v758 Journal — rendered audit; cache v763 aligned", appJs.includes("Journal v758") && appJs.includes("journalRenderedRoadAudit") && appJs.includes("journalBudgetOk") && readme.includes("v758 Journal") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v759 Panel — budget enforce; cache v763 aligned", appJs.includes("Panel v759") && appJs.includes("panelBudgetOk") && readme.includes("v759 Panel") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v760 Settings — groups one at a time; cache v763 aligned", appJs.includes("Settings v760") && appJs.includes("moreSwitchGroups") && stylesCss.includes("settings-group-toggle") && readme.includes("v760 Settings") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v761 Settings — rows obvious; cache v763 aligned", appJs.includes("Settings v761") && idxHtml.includes("bigger or smaller") && idxHtml.includes("thicker letters") && idxHtml.includes("plain text, screen readers") && readme.includes("v761 Settings") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v762 Panel — Live it sticky; cache v763 aligned", appJs.includes("Panel v762") && appJs.includes('fruitBtn.textContent = "Live it"') && readme.includes("v762 Panel") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v763 Panel — lock line cut, Top20 honest; cache v763 aligned", appJs.includes("Panel v763") && !appJs.replace(/\/\*[\s\S]*?\*\//g,"").includes("Some tools wait until you open them.") && idxHtml.includes("<summary>Honest limits</summary>") && idxHtml.includes("No cloud sync") && idxHtml.includes("Android 1.0.51 carries Web v817") && readme.includes("v763 Panel") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
 
-check("v764 Journal — find reference; cache v781 aligned", appJs.includes("Journal v764") && appJs.includes("one find box") && idxHtml.includes("Find entries") && readme.includes("v764 Journal") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v765 Settings — change note freeze; cache v781 aligned", appJs.includes("Settings v765") && appJs.includes("CHANGE_NOTE") && appJs.includes("radar.seenBuild") && idxHtml.includes('id="changeNote"') && appJs.includes('const keepIds=["aaFontLabel","boldTextToggleLabel","aaDiveModeLabel","easySwitchLabel","proseModeToggleLabel"]') && readme.includes("v765 Settings") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v766 Settings — one home controls; cache v781 aligned", appJs.includes("Settings v766") && appJs.includes("CONTROL_HOMES") && idxHtml.includes("Open Settings \u2192 Offline") && readme.includes("v766 Settings") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v767 Search — placeholder examples; cache v781 aligned", appJs.includes("Search v767") && appJs.includes("paintSearchByLevel") && idxHtml.includes('data-q="H2617"') && readme.includes("v767 Search") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v768 Listen — voice progress; cache v781 aligned", appJs.includes("Listen v768") && !idxHtml.includes('id="listenMiniVoice"') && appJs.includes("cycleListenVoice") && appJs.includes('" of " +') && readme.includes("v768 Listen") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v769 Panel — reader tasks; cache v781 aligned", appJs.includes("Panel v769") && readme.includes("tells Live it from Save from close") && idxHtml.includes("Android 1.0.50 carries Web v816") && readme.includes("v769 Panel") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
+check("v764 Journal — find reference; cache v781 aligned", appJs.includes("Journal v764") && appJs.includes("one find box") && idxHtml.includes("Find entries") && readme.includes("v764 Journal") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v765 Settings — change note freeze; cache v781 aligned", appJs.includes("Settings v765") && appJs.includes("CHANGE_NOTE") && appJs.includes("radar.seenBuild") && idxHtml.includes('id="changeNote"') && appJs.includes('const keepIds=["aaFontLabel","boldTextToggleLabel","aaDiveModeLabel","easySwitchLabel","proseModeToggleLabel"]') && readme.includes("v765 Settings") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v766 Settings — one home controls; cache v781 aligned", appJs.includes("Settings v766") && appJs.includes("CONTROL_HOMES") && idxHtml.includes("Open Settings \u2192 Offline") && readme.includes("v766 Settings") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v767 Search — placeholder examples; cache v781 aligned", appJs.includes("Search v767") && appJs.includes("paintSearchByLevel") && idxHtml.includes('data-q="H2617"') && readme.includes("v767 Search") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v768 Listen — voice progress; cache v781 aligned", appJs.includes("Listen v768") && !idxHtml.includes('id="listenMiniVoice"') && appJs.includes("cycleListenVoice") && appJs.includes('" of " +') && readme.includes("v768 Listen") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v769 Panel — reader tasks; cache v781 aligned", appJs.includes("Panel v769") && readme.includes("tells Live it from Save from close") && idxHtml.includes("Android 1.0.51 carries Web v817") && readme.includes("v769 Panel") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
 
 /* Settings v774 (ChatGPT six, Job 5 of 6): one-home counts actual
    rendered controls in index.html - a duplicate home fails. Links
@@ -7109,53 +7109,54 @@ const CONTROL_INSTANCES = {
   "Text size": countOf(idxHtml, 'class="text-size-control"'),
   Offline: countOf(idxHtml, 'id="downloadAllBtn"')
 };
-check("v770 Guide — protocol out; cache v781 aligned", appJs.includes("Guide v770") && readme.includes("Reader testing protocol (dev notes, moved from Guide v770)") && !idxHtml.includes("The sitting we still owe") && !idxHtml.includes("record device, OS, browser or Android app, screen reader and version") && idxHtml.includes("real first-reader testing is still the open gate") && idxHtml.includes("Live it") && readme.includes("v770 Guide") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v771 Journal — exact reference; cache v781 aligned", appJs.includes("Journal v771") && appJs.includes("exactRef") && !appJs.includes("entryPlace.includes(place)") && readme.includes("v771 Journal") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v772 Listen — progress AT; cache v781 aligned", appJs.includes("Listen v772") && idxHtml.includes('<span id="listenMiniRef" class="listen-mini-ref"></span>') && !idxHtml.includes('id="listenMiniRef" class="listen-mini-ref" aria-hidden') && readme.includes("v772 Listen") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v773 Search — stable placeholder; cache v781 aligned", appJs.includes("Search v773") && appJs.includes("paintSearchByLevel") && !appJs.includes("rotateSearchPlaceholder") && !appJs.includes("SEARCH_PLACEHOLDERS") && appJs.includes("\"Word or verse\"") && readme.includes("v773 Search") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v774 Settings — one home actual; cache v781 aligned", appJs.includes("Settings v774") && Object.keys(CONTROL_INSTANCES).every(k => CONTROL_INSTANCES[k] === 1) && idxHtml.includes("Open Settings \u2192 Offline") && readme.includes("v774 Settings") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v775 Settings — change note combined; cache v781 aligned", appJs.includes("Settings v775") && appJs.includes("CHANGE_NOTE + \" \" + copyBuildNote()") && appJs.includes('buildNote.classList.add("hidden")') && idxHtml.includes("Android 1.0.50 carries Web v816") && readme.includes("v775 Settings") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
+check("v770 Guide — protocol out; cache v781 aligned", appJs.includes("Guide v770") && readme.includes("Reader testing protocol (dev notes, moved from Guide v770)") && !idxHtml.includes("The sitting we still owe") && !idxHtml.includes("record device, OS, browser or Android app, screen reader and version") && idxHtml.includes("real first-reader testing is still the open gate") && idxHtml.includes("Live it") && readme.includes("v770 Guide") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v771 Journal — exact reference; cache v781 aligned", appJs.includes("Journal v771") && appJs.includes("exactRef") && !appJs.includes("entryPlace.includes(place)") && readme.includes("v771 Journal") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v772 Listen — progress AT; cache v781 aligned", appJs.includes("Listen v772") && idxHtml.includes('<span id="listenMiniRef" class="listen-mini-ref"></span>') && !idxHtml.includes('id="listenMiniRef" class="listen-mini-ref" aria-hidden') && readme.includes("v772 Listen") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v773 Search — stable placeholder; cache v781 aligned", appJs.includes("Search v773") && appJs.includes("paintSearchByLevel") && !appJs.includes("rotateSearchPlaceholder") && !appJs.includes("SEARCH_PLACEHOLDERS") && appJs.includes("\"Word or verse\"") && readme.includes("v773 Search") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v774 Settings — one home actual; cache v781 aligned", appJs.includes("Settings v774") && Object.keys(CONTROL_INSTANCES).every(k => CONTROL_INSTANCES[k] === 1) && idxHtml.includes("Open Settings \u2192 Offline") && readme.includes("v774 Settings") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v775 Settings — change note combined; cache v781 aligned", appJs.includes("Settings v775") && appJs.includes("CHANGE_NOTE + \" \" + copyBuildNote()") && appJs.includes('buildNote.classList.add("hidden")') && idxHtml.includes("Android 1.0.51 carries Web v817") && readme.includes("v775 Settings") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
 
-check("v776 Guide — wall cut one build home; cache v781 aligned", appJs.includes("Guide v776") && idxHtml.includes('id="top20Honest"') && idxHtml.includes("<summary>Honest limits</summary>") && !idxHtml.includes('id="guideBuildNote"') && (idxHtml.split('data-settings-link="build"').length-1)===2 && (idxHtml.split('id="settingsBuildNote"').length-1)===1 && readme.includes("v776 Guide") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v777 Journal — find scope named; cache v781 aligned", appJs.includes("Journal v777") && appJs.includes("Verse search: ") && appJs.includes("Word search: ") && readme.includes("v777 Journal") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v778 Settings — More count danger space; cache v781 aligned", appJs.includes("Settings v778") && idxHtml.includes("More settings (5 sections)") && idxHtml.includes("backup-danger") && stylesCss.includes(".backup-danger{margin-top:28px") && readme.includes("v778 Settings") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v779 Search — examples by Level; cache v781 aligned", appJs.includes("Search v779") && appJs.includes("paintSearchByLevel") && appJs.includes('"Word or verse"') && readme.includes("v779 Search") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v780 Listen — voice Settings home; cache v781 aligned", appJs.includes("Listen v780") && !idxHtml.includes('id="listenMiniVoice"') && idxHtml.includes('id="listenVoice"') && idxHtml.includes('id="listenMiniRef"') && readme.includes("v780 Listen") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v781 Panel — Live it rests at Fruit; cache v781 aligned", appJs.includes("Panel v781") && appJs.includes(".simple-door-fruit") && appJs.includes("Live it rests at its own section") && idxHtml.includes("Android 1.0.50 carries Web v816") && readme.includes("v781 Panel") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v782 Guide — three steps first; cache v787 aligned", appJs.includes("Guide v782") && idxHtml.indexOf("New here? Three steps") < idxHtml.indexOf('id="guideStartMore"') && idxHtml.indexOf('id="guideStartMore"') < idxHtml.indexOf('id="top20Honest"') && idxHtml.includes("<summary>More about Radar</summary>") && readme.includes("v782 Guide") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v783 Panel — Live it threshold; cache v787 aligned", appJs.includes("Panel v783") && appJs.includes("fruitSectionMeaningfullyVisible") && appJs.includes("panelHeight * 0.25") && readme.includes("v783 Panel") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v784 Journal — zero clear; cache v787 aligned", appJs.includes("Journal v784") && appJs.includes("No saved entries match") && appJs.includes('clearBtn.textContent = "Clear search"') && readme.includes("v784 Journal") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v785 Search — Guided plain; cache v787 aligned", appJs.includes("Search v785") && appJs.includes('diveMode === "kid" ||\n      diveMode === "light"') && idxHtml.includes('placeholder="Word or verse"') && readme.includes("v785 Search") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v786 Settings — More subtitle accurate; cache v787 aligned", appJs.includes("Settings v786") && idxHtml.includes("Theme · More switches · Listen · Backup &amp; Offline · Help &amp; credits") && readme.includes("v786 Settings") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v787 Listen — voice route Settings; cache v787 aligned", appJs.includes("Listen v787") && idxHtml.includes('id="listenMiniVoiceRoute"') && idxHtml.includes("Change voice in Settings") && idxHtml.includes('data-settings-link="listen"') && (idxHtml.split('id="listenVoice"').length-1)===1 && idxHtml.includes("Android 1.0.50 carries Web v816") && readme.includes("v787 Listen") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v788 Panel — instances counted; cache v796 aligned", appJs.includes("Panel v788") && appJs.includes("panelInstances") && !appJs.includes("Same concept named twice") && readme.includes("v788 Panel") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v789 Panel — plain destinations; cache v796 aligned", appJs.includes("See the original word") && appJs.includes("See related verses") && appJs.includes("Live it — save a note") && readme.includes("v789 Panel") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v790 Settings — headings name effect; cache v796 aligned", idxHtml.includes("Word panel — what shows when you tap a word") && idxHtml.includes("Your copy — backup and offline") && readme.includes("v790 Settings") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v791 Read — verse first; cache v796 aligned", stylesCss.includes("#view-read .verses{order:5}") && stylesCss.includes("#view-read .picker{order:7}") && readme.includes("v791 Read") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v792 Guide — Level one line; cache v796 aligned", idxHtml.includes("level-lines") && idxHtml.includes("<strong>Guided</strong> — learn the tools.") && readme.includes("v792 Guide") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v793 Panel — breadcrumb exact Back; cache v796 aligned", idxHtml.includes('id="panelCrumb"') && appJs.includes("persistent breadcrumb") && readme.includes("v793 Panel") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v794 Panel — micro-cards cap; cache v796 aligned", stylesCss.includes("line-clamp:3") && stylesCss.includes("max-width:65ch") && readme.includes("v794 Panel") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v795 Read — Prev Next targets; cache v796 aligned", stylesCss.includes(".chapter-nav #prevChapter") && stylesCss.includes("min-height:48px;min-width:76px") && readme.includes("v795 Read") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v796 Settings — primary first; cache v796 aligned", idxHtml.includes("Everyday reading — text size and Level first") && idxHtml.includes("Android 1.0.50 carries Web v816") && readme.includes("v796 Settings") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
+check("v776 Guide — wall cut one build home; cache v781 aligned", appJs.includes("Guide v776") && idxHtml.includes('id="top20Honest"') && idxHtml.includes("<summary>Honest limits</summary>") && !idxHtml.includes('id="guideBuildNote"') && (idxHtml.split('data-settings-link="build"').length-1)===2 && (idxHtml.split('id="settingsBuildNote"').length-1)===1 && readme.includes("v776 Guide") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v777 Journal — find scope named; cache v781 aligned", appJs.includes("Journal v777") && appJs.includes("Verse search: ") && appJs.includes("Word search: ") && readme.includes("v777 Journal") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v778 Settings — More count danger space; cache v781 aligned", appJs.includes("Settings v778") && idxHtml.includes("More settings (5 sections)") && idxHtml.includes("backup-danger") && stylesCss.includes(".backup-danger{margin-top:28px") && readme.includes("v778 Settings") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v779 Search — examples by Level; cache v781 aligned", appJs.includes("Search v779") && appJs.includes("paintSearchByLevel") && appJs.includes('"Word or verse"') && readme.includes("v779 Search") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v780 Listen — voice Settings home; cache v781 aligned", appJs.includes("Listen v780") && !idxHtml.includes('id="listenMiniVoice"') && idxHtml.includes('id="listenVoice"') && idxHtml.includes('id="listenMiniRef"') && readme.includes("v780 Listen") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v781 Panel — Live it rests at Fruit; cache v781 aligned", appJs.includes("Panel v781") && appJs.includes(".simple-door-fruit") && appJs.includes("Live it rests at its own section") && idxHtml.includes("Android 1.0.51 carries Web v817") && readme.includes("v781 Panel") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v782 Guide — three steps first; cache v787 aligned", appJs.includes("Guide v782") && idxHtml.indexOf("New here? Three steps") < idxHtml.indexOf('id="guideStartMore"') && idxHtml.indexOf('id="guideStartMore"') < idxHtml.indexOf('id="top20Honest"') && idxHtml.includes("<summary>More about Radar</summary>") && readme.includes("v782 Guide") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v783 Panel — Live it threshold; cache v787 aligned", appJs.includes("Panel v783") && appJs.includes("fruitSectionMeaningfullyVisible") && appJs.includes("panelHeight * 0.25") && readme.includes("v783 Panel") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v784 Journal — zero clear; cache v787 aligned", appJs.includes("Journal v784") && appJs.includes("No saved entries match") && appJs.includes('clearBtn.textContent = "Clear search"') && readme.includes("v784 Journal") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v785 Search — Guided plain; cache v787 aligned", appJs.includes("Search v785") && appJs.includes('diveMode === "kid" ||\n      diveMode === "light"') && idxHtml.includes('placeholder="Word or verse"') && readme.includes("v785 Search") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v786 Settings — More subtitle accurate; cache v787 aligned", appJs.includes("Settings v786") && idxHtml.includes("Theme · More switches · Listen · Backup &amp; Offline · Help &amp; credits") && readme.includes("v786 Settings") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v787 Listen — voice route Settings; cache v787 aligned", appJs.includes("Listen v787") && idxHtml.includes('id="listenMiniVoiceRoute"') && idxHtml.includes("Change voice in Settings") && idxHtml.includes('data-settings-link="listen"') && (idxHtml.split('id="listenVoice"').length-1)===1 && idxHtml.includes("Android 1.0.51 carries Web v817") && readme.includes("v787 Listen") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v788 Panel — instances counted; cache v796 aligned", appJs.includes("Panel v788") && appJs.includes("panelInstances") && !appJs.includes("Same concept named twice") && readme.includes("v788 Panel") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v789 Panel — plain destinations; cache v796 aligned", appJs.includes("See the original word") && appJs.includes("See related verses") && appJs.includes("Live it — save a note") && readme.includes("v789 Panel") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v790 Settings — headings name effect; cache v796 aligned", idxHtml.includes("Word panel — what shows when you tap a word") && idxHtml.includes("Your copy — backup and offline") && readme.includes("v790 Settings") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v791 Read — verse first; cache v796 aligned", stylesCss.includes("#view-read .verses{order:5}") && stylesCss.includes("#view-read .picker{order:7}") && readme.includes("v791 Read") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v792 Guide — Level one line; cache v796 aligned", idxHtml.includes("level-lines") && idxHtml.includes("<strong>Guided</strong> — learn the tools.") && readme.includes("v792 Guide") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v793 Panel — breadcrumb exact Back; cache v796 aligned", idxHtml.includes('id="panelCrumb"') && appJs.includes("persistent breadcrumb") && readme.includes("v793 Panel") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v794 Panel — micro-cards cap; cache v796 aligned", stylesCss.includes("line-clamp:3") && stylesCss.includes("max-width:65ch") && readme.includes("v794 Panel") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v795 Read — Prev Next targets; cache v796 aligned", stylesCss.includes(".chapter-nav #prevChapter") && stylesCss.includes("min-height:48px;min-width:76px") && readme.includes("v795 Read") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v796 Settings — primary first; cache v796 aligned", idxHtml.includes("Everyday reading — text size and Level first") && idxHtml.includes("Android 1.0.51 carries Web v817") && readme.includes("v796 Settings") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
 
-check("v797 Navigation — Study duplicate jumps removed; cache v806 aligned", !idxHtml.includes("studyJumps") && !appJs.includes("data-study-jump") && readme.includes("v797 Navigation") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v798 Navigation — Guide one Mission door; cache v806 aligned", !idxHtml.includes("guideMissionPill") && idxHtml.includes("guideMissionSeed") && readme.includes("v798 Navigation") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v799 Navigation — one Back road; cache v806 aligned", !idxHtml.includes("Return to") && idxHtml.includes("Back to Follow the Doctrine") && readme.includes("v799 Navigation") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v800 Navigation — Save to Journal same words; cache v806 aligned", !idxHtml.includes("Save &amp; note") && idxHtml.includes("Save to Journal") && readme.includes("v800 Navigation") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v801 Navigation — place roads tab words; cache v806 aligned", idxHtml.includes("Tap a word in Read") && idxHtml.includes("Write in Journal") && readme.includes("v801 Navigation") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v802 Navigation — audit pinned doors back save; cache v806 aligned", appJs.includes("Navigation v802") && idxHtml.includes("Android 1.0.50 carries Web v816") && readme.includes("v802 Navigation") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v803 Settings — Build button opens build info; cache v806 aligned", appJs.includes("Settings v803") && idxHtml.includes('id="settingsBuildBtn"') && idxHtml.includes('>Build</button>') && idxHtml.includes('id="settingsBuildInfo" class="settings-build-info hidden"') && idxHtml.indexOf('id="settingsBuildBtn"') < idxHtml.indexOf('id="changeNote"') && appJs.includes("function setSettingsBuildInfo") && appJs.includes('setSettingsBuildInfo(true)') && stylesCss.includes(".settings-build-btn") && readme.includes("v803 Settings") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v804 Backup — information buttons open Backup text; cache v806 aligned", appJs.includes("Backup v804") && idxHtml.includes('id="backupInfoBtn"') && idxHtml.includes(">Backup info</button>") && idxHtml.includes('id="backupInfo" class="backup-info hidden"') && idxHtml.includes('id="secretsInfoBtn"') && idxHtml.includes(">Three secrets info</button>") && idxHtml.includes('class="note three-secret-map hidden" id="threeSecretMap"') && idxHtml.indexOf('id="backupInfoBtn"') < idxHtml.indexOf("★ Make a backup") && appJs.includes("function setBackupInfo") && stylesCss.includes(".backup-info-btn") && readme.includes("v804 Backup") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v806 Sticky highlighted only — solid stack under On your radar; cache v806 aligned", appJs.includes("Sticky v806") && appJs.includes("highlighted step only") && appJs.includes("sticky.dataset.step") && stylesCss.includes("Sticky v806") && stylesCss.includes(".panel-body>.panel-sticky-head{margin-top:0") && stylesCss.includes(".panel-sticky-head.word-only{height:44px}") && readme.includes("v806 Sticky") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v805 Fruit typing — On your radar and stickys disappear while typing; cache v806 aligned", appJs.includes("Fruit v805") && appJs.includes("panel-typing") && stylesCss.includes(".panel.panel-typing .panel-verse") && stylesCss.includes(".panel.panel-typing .panel-sticky-head") && stylesCss.includes(".panel.panel-typing .jump-bar") && readme.includes("v805 Fruit") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v807 Navigation — Prev Next one place; cache v807 aligned", appJs.includes("Navigation v807") && !idxHtml.includes("chapterPrevEnd") && !idxHtml.includes("chapterNextEnd") && !appJs.includes("chapterPrevEnd") && !appJs.includes("chapterNextEnd") && idxHtml.includes('id="prevChapter"') && idxHtml.includes('id="nextChapter"') && idxHtml.indexOf('id="prevChapter"') < idxHtml.indexOf('id="readingTierBtn"') && idxHtml.indexOf('id="readingTierBtn"') < idxHtml.indexOf('id="nextChapter"') && idxHtml.includes('id="chapterNoteToggle"') && readme.includes("v807 Navigation") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v808 Navigation — top bottom places; cache v808 aligned", appJs.includes("Navigation v808") && stylesCss.includes("#view-read .book-flow-strip{order:13}") && stylesCss.includes("#view-read .listen-bar{order:2}") && stylesCss.includes("#view-read .print-sheet{order:15}") && stylesCss.includes("#view-read .verses{order:5}") && stylesCss.includes("#view-read .picker{order:7}") && readme.includes("v808 Navigation") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v809 Panel boxes solid dock under On your radar; cache v810 aligned", appJs.includes("Panel v809") && idxHtml.includes('id="panelJumpDock"') && idxHtml.indexOf('id="panelVerse"') < idxHtml.indexOf('id="panelJumpDock"') && idxHtml.indexOf('id="panelJumpDock"') < idxHtml.indexOf('id="panelBody"') && stylesCss.includes(".panel-jump-dock{flex:none") && stylesCss.includes(".panel-jump-dock .jump-bar{position:static") && stylesCss.includes(".panel.panel-typing .panel-jump-dock{display:none}") && appJs.includes("els.panelJumpDock.appendChild(currentJumpBar)") && readme.includes("v809 Panel") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v810 Overview at top — toggle and fold above verses; cache v810 aligned", appJs.includes("Overview v810") && idxHtml.indexOf('id="overviewToggle"') < idxHtml.indexOf('id="overviewFold"') && idxHtml.indexOf('id="overviewFold"') < idxHtml.indexOf('id="verses"') && idxHtml.indexOf('id="overviewToggle"') > idxHtml.indexOf('id="pickerPanel"') && stylesCss.includes("#view-read .read-overview-row{order:4}") && stylesCss.includes("#view-read .overview-fold{order:4}") && stylesCss.includes("#view-read .verses{order:5}") && readme.includes("v810 Overview") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v811 Panel each only own no doors under; cache v811 aligned", appJs.includes("Panel v811") && appJs.includes("each only its own, no doors under") && appJs.includes("showOnly") && appJs.includes("panelOnlyOwn") && stylesCss.includes("Panel v811") && readme.includes("v811 Panel") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v812 Panel — Original word pills own popups; cache v812 aligned", appJs.includes("Panel v812") && appJs.includes("originalWordPill") && appJs.includes("originalWordPopup") && appJs.includes("all seeds popup") && idxHtml.includes("Every pill within Original word opens its") && idxHtml.includes("own popup when tapped") && stylesCss.includes("Panel v812") && readme.includes("v812 Panel") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v813 Panel — Reference Branch seeds own popups; cache v813 aligned", appJs.includes("Panel v813") && appJs.includes("branchSeed") && appJs.includes("branchPopup") && appJs.includes("articleSections") && idxHtml.includes("Every\n          seed opens its own popup") || idxHtml.includes("seed opens its own popup") && stylesCss.includes("Panel v813") && readme.includes("v813 Panel") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v815 Panel — all seeds popups article section seeds; cache v815 aligned", appJs.includes("Panel v815") && appJs.includes("all seeds popup") && appJs.includes("appendArticleSeeds") && appJs.includes("articleSections") && idxHtml.includes("section seeds inside") && stylesCss.includes("Panel v815") && readme.includes("v815 Panel") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v815 Panel — short forms organized seed, extract seeds less scrolling; cache v815 aligned", appJs.includes("How short forms work") && appJs.includes("Short forms here (") && appJs.includes("Hebrew verb stems") && appJs.includes("Plain shorthand") && appJs.includes("ref-abbrev-seed") && appJs.includes("ges-seed") && !appJs.includes("Short forms here: ") && idxHtml.includes("Short forms here") && stylesCss.includes("ref-abbrev-list") && readme.includes("v815 Panel short forms") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
-check("v816 Panel — JFB Henry commentary part seeds; cache v816 aligned", appJs.includes("Panel v816") && appJs.includes("commentary-jfb|commentary-henry") && appJs.includes('kind === "commentary"') && appJs.includes("commentary-seed-head") && appJs.includes("never Scripture itself. Tap one") && idxHtml.includes("part seeds in order, wording untouched") && stylesCss.includes("Panel v816") && readme.includes("v816 Panel commentary part seeds") && offlineCache === "radar-reference-completion-v816" && swCache === offlineCache);
+check("v797 Navigation — Study duplicate jumps removed; cache v806 aligned", !idxHtml.includes("studyJumps") && !appJs.includes("data-study-jump") && readme.includes("v797 Navigation") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v798 Navigation — Guide one Mission door; cache v806 aligned", !idxHtml.includes("guideMissionPill") && idxHtml.includes("guideMissionSeed") && readme.includes("v798 Navigation") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v799 Navigation — one Back road; cache v806 aligned", !idxHtml.includes("Return to") && idxHtml.includes("Back to Follow the Doctrine") && readme.includes("v799 Navigation") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v800 Navigation — Save to Journal same words; cache v806 aligned", !idxHtml.includes("Save &amp; note") && idxHtml.includes("Save to Journal") && readme.includes("v800 Navigation") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v801 Navigation — place roads tab words; cache v806 aligned", idxHtml.includes("Tap a word in Read") && idxHtml.includes("Write in Journal") && readme.includes("v801 Navigation") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v802 Navigation — audit pinned doors back save; cache v806 aligned", appJs.includes("Navigation v802") && idxHtml.includes("Android 1.0.51 carries Web v817") && readme.includes("v802 Navigation") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v803 Settings — Build button opens build info; cache v806 aligned", appJs.includes("Settings v803") && idxHtml.includes('id="settingsBuildBtn"') && idxHtml.includes('>Build</button>') && idxHtml.includes('id="settingsBuildInfo" class="settings-build-info hidden"') && idxHtml.indexOf('id="settingsBuildBtn"') < idxHtml.indexOf('id="changeNote"') && appJs.includes("function setSettingsBuildInfo") && appJs.includes('setSettingsBuildInfo(true)') && stylesCss.includes(".settings-build-btn") && readme.includes("v803 Settings") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v804 Backup — information buttons open Backup text; cache v806 aligned", appJs.includes("Backup v804") && idxHtml.includes('id="backupInfoBtn"') && idxHtml.includes(">Backup info</button>") && idxHtml.includes('id="backupInfo" class="backup-info hidden"') && idxHtml.includes('id="secretsInfoBtn"') && idxHtml.includes(">Three secrets info</button>") && idxHtml.includes('class="note three-secret-map hidden" id="threeSecretMap"') && idxHtml.indexOf('id="backupInfoBtn"') < idxHtml.indexOf("★ Make a backup") && appJs.includes("function setBackupInfo") && stylesCss.includes(".backup-info-btn") && readme.includes("v804 Backup") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v806 Sticky highlighted only — solid stack under On your radar; cache v806 aligned", appJs.includes("Sticky v806") && appJs.includes("highlighted step only") && appJs.includes("sticky.dataset.step") && stylesCss.includes("Sticky v806") && stylesCss.includes(".panel-body>.panel-sticky-head{margin-top:0") && stylesCss.includes(".panel-sticky-head.word-only{height:44px}") && readme.includes("v806 Sticky") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v805 Fruit typing — On your radar and stickys disappear while typing; cache v806 aligned", appJs.includes("Fruit v805") && appJs.includes("panel-typing") && stylesCss.includes(".panel.panel-typing .panel-verse") && stylesCss.includes(".panel.panel-typing .panel-sticky-head") && stylesCss.includes(".panel.panel-typing .jump-bar") && readme.includes("v805 Fruit") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v807 Navigation — Prev Next one place; cache v807 aligned", appJs.includes("Navigation v807") && !idxHtml.includes("chapterPrevEnd") && !idxHtml.includes("chapterNextEnd") && !appJs.includes("chapterPrevEnd") && !appJs.includes("chapterNextEnd") && idxHtml.includes('id="prevChapter"') && idxHtml.includes('id="nextChapter"') && idxHtml.indexOf('id="prevChapter"') < idxHtml.indexOf('id="readingTierBtn"') && idxHtml.indexOf('id="readingTierBtn"') < idxHtml.indexOf('id="nextChapter"') && idxHtml.includes('id="chapterNoteToggle"') && readme.includes("v807 Navigation") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v808 Navigation — top bottom places; cache v808 aligned", appJs.includes("Navigation v808") && stylesCss.includes("#view-read .book-flow-strip{order:13}") && stylesCss.includes("#view-read .listen-bar{order:2}") && stylesCss.includes("#view-read .print-sheet{order:15}") && stylesCss.includes("#view-read .verses{order:5}") && stylesCss.includes("#view-read .picker{order:7}") && readme.includes("v808 Navigation") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v809 Panel boxes solid dock under On your radar; cache v810 aligned", appJs.includes("Panel v809") && idxHtml.includes('id="panelJumpDock"') && idxHtml.indexOf('id="panelVerse"') < idxHtml.indexOf('id="panelJumpDock"') && idxHtml.indexOf('id="panelJumpDock"') < idxHtml.indexOf('id="panelBody"') && stylesCss.includes(".panel-jump-dock{flex:none") && stylesCss.includes(".panel-jump-dock .jump-bar{position:static") && stylesCss.includes(".panel.panel-typing .panel-jump-dock{display:none}") && appJs.includes("els.panelJumpDock.appendChild(currentJumpBar)") && readme.includes("v809 Panel") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v810 Overview at top — toggle and fold above verses; cache v810 aligned", appJs.includes("Overview v810") && idxHtml.indexOf('id="overviewToggle"') < idxHtml.indexOf('id="overviewFold"') && idxHtml.indexOf('id="overviewFold"') < idxHtml.indexOf('id="verses"') && idxHtml.indexOf('id="overviewToggle"') > idxHtml.indexOf('id="pickerPanel"') && stylesCss.includes("#view-read .read-overview-row{order:4}") && stylesCss.includes("#view-read .overview-fold{order:4}") && stylesCss.includes("#view-read .verses{order:5}") && readme.includes("v810 Overview") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v811 Panel each only own no doors under; cache v811 aligned", appJs.includes("Panel v811") && appJs.includes("each only its own, no doors under") && appJs.includes("showOnly") && appJs.includes("panelOnlyOwn") && stylesCss.includes("Panel v811") && readme.includes("v811 Panel") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v812 Panel — Original word pills own popups; cache v812 aligned", appJs.includes("Panel v812") && appJs.includes("originalWordPill") && appJs.includes("originalWordPopup") && appJs.includes("all seeds popup") && idxHtml.includes("Every pill within Original word opens its") && idxHtml.includes("own popup when tapped") && stylesCss.includes("Panel v812") && readme.includes("v812 Panel") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v813 Panel — Reference Branch seeds own popups; cache v813 aligned", appJs.includes("Panel v813") && appJs.includes("branchSeed") && appJs.includes("branchPopup") && appJs.includes("articleSections") && idxHtml.includes("Every\n          seed opens its own popup") || idxHtml.includes("seed opens its own popup") && stylesCss.includes("Panel v813") && readme.includes("v813 Panel") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v815 Panel — all seeds popups article section seeds; cache v815 aligned", appJs.includes("Panel v815") && appJs.includes("all seeds popup") && appJs.includes("appendArticleSeeds") && appJs.includes("articleSections") && idxHtml.includes("section seeds inside") && stylesCss.includes("Panel v815") && readme.includes("v815 Panel") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v815 Panel — short forms organized seed, extract seeds less scrolling; cache v815 aligned", appJs.includes("How short forms work") && appJs.includes("Short forms here (") && appJs.includes("Hebrew verb stems") && appJs.includes("Plain shorthand") && appJs.includes("ref-abbrev-seed") && appJs.includes("ges-seed") && !appJs.includes("Short forms here: ") && idxHtml.includes("Short forms here") && stylesCss.includes("ref-abbrev-list") && readme.includes("v815 Panel short forms") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v816 Panel — JFB Henry commentary part seeds; cache v816 aligned", appJs.includes("Panel v816") && appJs.includes("commentary-jfb|commentary-henry") && appJs.includes('kind === "commentary"') && appJs.includes("commentary-seed-head") && appJs.includes("never Scripture itself. Tap one") && idxHtml.includes("part seeds in order, wording untouched") && stylesCss.includes("Panel v816") && readme.includes("v816 Panel commentary part seeds") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
+check("v817 Ebooks — organized seeds popups around reading text; cache v817 aligned", appJs.includes("Ebooks v817") && appJs.includes("ebookSeed") && appJs.includes("ebookContentsSeed") && appJs.includes("Key words here (") && appJs.includes("References here (") && appJs.includes("About this book") && appJs.includes("ebook-para-seed") && !appJs.includes("ebook-jump") && !appJs.includes("ebook-go-bookmark") && idxHtml.includes("Contents, key words here, references here, bookmarks, and About this book stand as seeds") && stylesCss.includes("Ebooks v817") && stylesCss.includes(".ebook-seeds") && readme.includes("v817 Ebooks organized seeds") && offlineCache === "radar-reference-completion-v817" && swCache === offlineCache);
 process.exit(failures ? 1 : 0);
