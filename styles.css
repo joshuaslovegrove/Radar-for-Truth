@@ -8332,3 +8332,6 @@ html[data-easy="on"] .ref-abbrev-seed .learn-more-pill,html[data-easy="on"] .ges
 .ref-abbrev-list{margin:0 0 8px;padding-left:1.4em;line-height:1.65}
 .ref-abbrev-list li{margin:0 0 6px}
 .ges-structured .learn-more{display:block;text-align:center;margin:0 0 8px}
+
+/* Panel v816: commentary part seeds stand as seed rows inside the commentary popup. */
+.commentary-seed-head{max-width:100%}

@@ -1,21 +1,22 @@
-/* Panel v815 (Joshua Dec 30 2026 screenshot: how does the short forms work, can they be organized, a lot of scrolling here): short forms stand as one seed under the entry - its popup explains how the shorthand works and names every short form in the entry, organized Hebrew verb stems / Grammar forms / Plain shorthand, plain words; the structured extract under article seeds (Opening words, each Numbered sense, Derivation words, Compare, Citations, Caution) stands as seeds too, each its own popup, Close back exact - the article popup is a seed list, not a scroll. APK 1.0.49/v815. Cache v815. */
-/* Panel v814 (Joshua Dec 30 2026: really I need all seeds to have popups; Thayer and ISBE organized into seeds): every seed opens its own popup at every Level - Word/Root/Branch/Fruit seeds, Kid seeds, morphology, points seeds, connection seeds; Close returns exact, nested one level, stack-full swaps top and Close reopens it exact. Long Thayer/ISBE (and Gesenius/Fuerst) articles stand as section seeds inside their popup, wording untouched, each section its own popup. Walks keep exact steps inline; Reference Expand all reader choice stands. APK 1.0.49/v815. Cache v814. */
-/* Panel v813 (Joshua Dec 30 2026: Reference Branch scrolls forever; seeds): every Branch seed in Reference opens its own popup - See it, Thread forward, Echoes, topics, Treasury, commentary, Thread through Scripture, Connections map; Close returns exact to the seed list, nested topic seed one level more. Other Levels and walks inline; Expand all reader choice stands. APK 1.0.49/v815. Cache v813. */
-/* Panel v812 (Joshua Dec 30 2026 screenshot): all the pills within the Original word pill have their own popups when tapped - each opens its own popup, Close returns exact to the pill list; nested pills one level more. Branch/Fruit/morphology inline, walks exact. APK 1.0.49/v815. Cache v812. */
-/* Panel v811 (Joshua Dec 29 2026 screenshots): each only its own, no doors under - Word shows Plain sense only, Root/Branch/Fruit each show only their own; door heads stacked under Plain sense removed, duplicate sticky info line removed (word stands in Plain sense box only). APK 1.0.49/v815. Cache v811. */
-/* Overview v810 (Joshua Dec 29 2026 screenshot): Overview & key words at the top of Read, above the verses - toggle and fold ordered before Scripture, not at chapter end. APK 1.0.49/v815. Cache v810. */
-/* Panel v809 (Joshua Dec 29 2026 screenshot): four boxes solid under On your radar - Word/Root/Branch/Fruit dock in fixed panel chrome outside the scrolling body, no floating up and down distraction. APK 1.0.49/v815. Cache v810. */
-/* Navigation v808 (Joshua Dec 29 2026 screenshot): top and bottom navigation traded places fixed - book-flow strip back at chapter end, every Read child ordered, Listen bar under heading. APK 1.0.49/v815. Cache v808. */
-/* Navigation v807 (Joshua Dec 29 2026 screenshot): bottom duplicate Prev/Next removed - chapter Prev/Next one place only, the Prev / Choose reading text / Next row; chapter end keeps Note only. APK 1.0.49/v815. Cache v807. */
-/* Sticky v806 (Joshua Dec 29 2026 screenshot): highlighted step only on sticky - Word highlighted shows word info only, Root/Branch/Fruit same; sticky stack solid under On your radar, no bleed-through. APK 1.0.49/v815. Cache v807. */
-/* Fruit v805 (Joshua Dec 29 2026): typing area unblocked - On your radar and stickys disappear while typing in Fruit note, return on blur. APK 1.0.49/v815. Cache v807. */
-/* Backup v804 (Joshua Dec 29 2026): Backup text behind information buttons - Backup info and Three secrets info open the explanations; actions and status stand clean. Warnings at the decision point stay visible. APK 1.0.49/v815. Cache v804. */
-/* Settings v803 (Joshua Dec 29 2026): build paragraph behind a Build button - Settings opens clean, tap Build for change and version info. APK 1.0.49/v815. Cache v803. */
-/* Navigation v797 (Joshua Dec 29 2026, navigation concern): Study duplicate jump row removed - doors are the one entrance. APK 1.0.49/v815. Cache v797. */
-/* Navigation v798 (Joshua Dec 29 2026, navigation concern): Guide duplicate Mission door removed - one Mission entrance. APK 1.0.49/v815. Cache v798. */
-/* Navigation v799 (Joshua Dec 29 2026, navigation concern): one road back - Back to everywhere, Return retired. APK 1.0.49/v815. Cache v799. */
-/* Navigation v800 (Joshua Dec 29 2026, navigation concern): same words - Save to Journal everywhere, Save and note retired. APK 1.0.49/v815. Cache v800. */
-/* Navigation v801 (Joshua Dec 29 2026, navigation concern): place roads use tab words - Tap a word in Read, Write in Journal. APK 1.0.49/v815. Cache v801. */
+/* Panel v816 (Joshua Dec 30 2026 screenshots: Jamieson-Fausset-Brown and Matthew Henry commentary need the seed system): long commentary stands as part seeds inside its popup, in order, wording untouched - tap a part, its own popup, Close back exact; numbered points in commentary are not dictionary senses, so parts are named by their opening words, never Sense. Short commentary notes stand whole. Caution note stands under the seed list, never hidden. APK 1.0.50/v816. Cache v816. */
+/* Panel v815 (Joshua Dec 30 2026 screenshot: how does the short forms work, can they be organized, a lot of scrolling here): short forms stand as one seed under the entry - its popup explains how the shorthand works and names every short form in the entry, organized Hebrew verb stems / Grammar forms / Plain shorthand, plain words; the structured extract under article seeds (Opening words, each Numbered sense, Derivation words, Compare, Citations, Caution) stands as seeds too, each its own popup, Close back exact - the article popup is a seed list, not a scroll. APK 1.0.50/v816. Cache v815. */
+/* Panel v814 (Joshua Dec 30 2026: really I need all seeds to have popups; Thayer and ISBE organized into seeds): every seed opens its own popup at every Level - Word/Root/Branch/Fruit seeds, Kid seeds, morphology, points seeds, connection seeds; Close returns exact, nested one level, stack-full swaps top and Close reopens it exact. Long Thayer/ISBE (and Gesenius/Fuerst) articles stand as section seeds inside their popup, wording untouched, each section its own popup. Walks keep exact steps inline; Reference Expand all reader choice stands. APK 1.0.50/v816. Cache v814. */
+/* Panel v813 (Joshua Dec 30 2026: Reference Branch scrolls forever; seeds): every Branch seed in Reference opens its own popup - See it, Thread forward, Echoes, topics, Treasury, commentary, Thread through Scripture, Connections map; Close returns exact to the seed list, nested topic seed one level more. Other Levels and walks inline; Expand all reader choice stands. APK 1.0.50/v816. Cache v813. */
+/* Panel v812 (Joshua Dec 30 2026 screenshot): all the pills within the Original word pill have their own popups when tapped - each opens its own popup, Close returns exact to the pill list; nested pills one level more. Branch/Fruit/morphology inline, walks exact. APK 1.0.50/v816. Cache v812. */
+/* Panel v811 (Joshua Dec 29 2026 screenshots): each only its own, no doors under - Word shows Plain sense only, Root/Branch/Fruit each show only their own; door heads stacked under Plain sense removed, duplicate sticky info line removed (word stands in Plain sense box only). APK 1.0.50/v816. Cache v811. */
+/* Overview v810 (Joshua Dec 29 2026 screenshot): Overview & key words at the top of Read, above the verses - toggle and fold ordered before Scripture, not at chapter end. APK 1.0.50/v816. Cache v810. */
+/* Panel v809 (Joshua Dec 29 2026 screenshot): four boxes solid under On your radar - Word/Root/Branch/Fruit dock in fixed panel chrome outside the scrolling body, no floating up and down distraction. APK 1.0.50/v816. Cache v810. */
+/* Navigation v808 (Joshua Dec 29 2026 screenshot): top and bottom navigation traded places fixed - book-flow strip back at chapter end, every Read child ordered, Listen bar under heading. APK 1.0.50/v816. Cache v808. */
+/* Navigation v807 (Joshua Dec 29 2026 screenshot): bottom duplicate Prev/Next removed - chapter Prev/Next one place only, the Prev / Choose reading text / Next row; chapter end keeps Note only. APK 1.0.50/v816. Cache v807. */
+/* Sticky v806 (Joshua Dec 29 2026 screenshot): highlighted step only on sticky - Word highlighted shows word info only, Root/Branch/Fruit same; sticky stack solid under On your radar, no bleed-through. APK 1.0.50/v816. Cache v807. */
+/* Fruit v805 (Joshua Dec 29 2026): typing area unblocked - On your radar and stickys disappear while typing in Fruit note, return on blur. APK 1.0.50/v816. Cache v807. */
+/* Backup v804 (Joshua Dec 29 2026): Backup text behind information buttons - Backup info and Three secrets info open the explanations; actions and status stand clean. Warnings at the decision point stay visible. APK 1.0.50/v816. Cache v804. */
+/* Settings v803 (Joshua Dec 29 2026): build paragraph behind a Build button - Settings opens clean, tap Build for change and version info. APK 1.0.50/v816. Cache v803. */
+/* Navigation v797 (Joshua Dec 29 2026, navigation concern): Study duplicate jump row removed - doors are the one entrance. APK 1.0.50/v816. Cache v797. */
+/* Navigation v798 (Joshua Dec 29 2026, navigation concern): Guide duplicate Mission door removed - one Mission entrance. APK 1.0.50/v816. Cache v798. */
+/* Navigation v799 (Joshua Dec 29 2026, navigation concern): one road back - Back to everywhere, Return retired. APK 1.0.50/v816. Cache v799. */
+/* Navigation v800 (Joshua Dec 29 2026, navigation concern): same words - Save to Journal everywhere, Save and note retired. APK 1.0.50/v816. Cache v800. */
+/* Navigation v801 (Joshua Dec 29 2026, navigation concern): place roads use tab words - Tap a word in Read, Write in Journal. APK 1.0.50/v816. Cache v801. */
 /* Navigation v802 (Joshua Dec 29 2026, navigation concern): navigation audit pinned in verify - doors, back words, save words counted. APK 1.0.36/v802. Cache v802. */
 /* Panel v788 (Joshua Dec 29 2026, fresh three, ChatGPT top 3 job 1): panel budget counts every visible control instance, duplicates included - what the reader sees is what counts. APK 1.0.35/v796. Cache v788. */
 /* Panel v789 (Joshua Dec 29 2026, fresh three, ChatGPT top 3 job 2): door destinations plain action first - see the original word, see related verses, live it and save a note; metaphor second. APK 1.0.35/v796. Cache v789. */
@@ -5213,9 +5214,9 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 815;
-const ANDROID_RELEASE = "1.0.49"; /* Reliability v698: one release identity pair */
-const ANDROID_WEB_BUILD = 815;
+const RADAR_BUILD = 816;
+const ANDROID_RELEASE = "1.0.50"; /* Reliability v698: one release identity pair */
+const ANDROID_WEB_BUILD = 816;
 /* Reliability v668: Guide names this copy build mid-task. */
 const guideBuildNoteEl = document.getElementById("guideBuildNote");
 /* Reliability v682: Settings top names this copy build too. */
@@ -13606,7 +13607,7 @@ if (els.themeToggle) els.themeToggle.addEventListener("click", () => {
    Text size, Bold text, Level, Easy reading, Prose reading - so updates
    stop moving muscle memory; verify pins the order. One-line change note
    shows only when this copy is newer than the last one seen here. */
-const CHANGE_NOTE = "New in this copy: short forms stand as one organized seed, and the extract under an article stands as seeds — less scrolling, Close returns you exact."; /* Panel v815 */ /* Settings v775: one combined status line */
+const CHANGE_NOTE = "New in this copy: long Jamieson-Fausset-Brown and Matthew Henry commentary stands as part seeds in order — tap a part for its own popup, Close returns you exact, less scrolling."; /* Panel v816 */ /* Settings v775: one combined status line */
 (function paintChangeNote(){
   try {
     const seen = Number(localStorage.getItem("radar.seenBuild") || 0);
@@ -36224,10 +36225,21 @@ const REF_GUIDE_LINES = {
    sections join back to the whole article.
    Numbered senses keep their numbers as seed
    names; other articles chunk by paragraph and
-   sentence, named by their opening words. */
-function articleSections(text) {
+   sentence, named by their opening words.
+   Commentary v816: numbered points in JFB/Henry
+   are not dictionary senses, so commentary
+   chunks by sentence into Part seeds named by
+   their opening words, never Sense. */
+function articleSections(text, kind) {
   const clean = String(text || "").trim();
   if (clean.length < 1100) return null;
+  if (kind === "commentary") {
+    const parts = articleChunks(clean, 1100);
+    if (parts.length < 2) return null;
+    return parts.map((c, i) => ({
+      label: "Part " + (i + 1) + " \u2014 " +
+        articleSeedName(c), text: c }));
+  }
   const senseAt = [];
   const re = /(?:^|\s)([1-9]|1[0-9])\.\s+(?=[A-Z\u0370-\u03ff\u1f00-\u1fff(])/g;
   let m;
@@ -36297,15 +36309,21 @@ function articleSeedName(chunk) {
   return words.length > 52
     ? words.slice(0, 52).trimEnd() + "\u2026" : words;
 }
-function appendArticleSeeds(host, text, sourceLabel) {
-  const sections = articleSections(text);
+function appendArticleSeeds(host, text, sourceLabel, kind) {
+  const sections = articleSections(text, kind);
   if (!sections) return false;
   const intro = document.createElement("p");
   intro.className = "note article-seeds-intro";
-  intro.textContent = "This article stands in " +
-    sections.length + " section seeds, in order, " +
-    "wording untouched. Tap one — it opens in " +
-    "its own popup; Close comes back here.";
+  intro.textContent = (kind === "commentary"
+    ? "This commentary stands in " +
+      sections.length + " part seeds, in order, " +
+      "wording untouched \u2014 interpretation, " +
+      "never Scripture itself. Tap one \u2014 it " +
+      "opens in its own popup; Close comes back here."
+    : "This article stands in " +
+      sections.length + " section seeds, in order, " +
+      "wording untouched. Tap one \u2014 it opens in " +
+      "its own popup; Close comes back here.");
   host.appendChild(intro);
   const found = [];
   sections.forEach((sec, i) => {
@@ -36313,6 +36331,8 @@ function appendArticleSeeds(host, text, sourceLabel) {
       "article-seed-" + i, "\u25cf",
       sec.label, { freshClosed: true, popup: true });
     pill.head.classList.add("article-seed-head");
+    if (kind === "commentary")
+      pill.head.classList.add("commentary-seed-head");
     pill.body.classList.add("article-seed-body");
     sec.text.split(/\n+/).filter(t => t.trim())
       .forEach(chunk => {
@@ -36344,8 +36364,10 @@ function heavyBlock(slot, label, text, note, key, opts) {
       "an ancient writer's world beside this " +
       "word — background, in a plain summary."));
   }
-  if (/^(thayer|isbe|gesenius|fuerst)$/.test(key || "") &&
-      appendArticleSeeds(pill.body, text, label)) {
+  if (/^(thayer|isbe|gesenius|fuerst|commentary-jfb|commentary-henry)$/.test(key || "") &&
+      appendArticleSeeds(pill.body, text, label,
+        /^commentary-/.test(key || "")
+          ? "commentary" : "")) {
     if (opts && opts.geseniusChecked) {
       appendGeseniusStructured(pill.body, text, opts.num);
     } else if (opts && opts.compareSource) {
@@ -49991,7 +50013,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v815";
+const OFFLINE_CACHE = "radar-reference-completion-v816";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
