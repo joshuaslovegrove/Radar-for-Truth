@@ -1,3 +1,9 @@
+/* Journal v764 (Joshua Dec 29 2026, Meta top-20 six, Job 1 of 6): one find box, verse reference recognized in it. APK 1.0.31/v769. Cache v764. */
+/* Settings v765 (Joshua Dec 29 2026, Meta top-20 six, Job 2 of 6): one-line change note only when newer; top-five order frozen. APK 1.0.31/v769. Cache v765. */
+/* Settings v766 (Joshua Dec 29 2026, Meta top-20 six, Job 3 of 6): one home per control, other roads links naming destination. APK 1.0.31/v769. Cache v766. */
+/* Search v767 (Joshua Dec 29 2026, Meta top-20 six, Job 4 of 6): rotating placeholder examples Strong's headword reference. APK 1.0.31/v769. Cache v767. */
+/* Listen v768 (Joshua Dec 29 2026, Meta top-20 six, Job 5 of 6): voice and verse x of y in mini-player. APK 1.0.31/v769. Cache v768. */
+/* Panel v769 (Joshua Dec 29 2026, Meta top-20 six, Job 6 of 6): reader task Live it vs Save vs close; lock comprehension in cohort. APK 1.0.31/v769. Cache v769. */
 /* Journal v758 (Joshua Dec 29 2026, ChatGPT six, Job 1 of 6): Journal audit counts rendered visible action labels, locked and empty states included. APK 1.0.30/v763. Cache v758. */
 /* Panel v759 (Joshua Dec 29 2026, ChatGPT six, Job 2 of 6): panel budget counts every visible control, aids rest, over-budget flagged not silent. APK 1.0.30/v763. Cache v759. */
 /* Settings v760 (Joshua Dec 29 2026, ChatGPT six, Job 3 of 6): More switches groups open one at a time, short list each. APK 1.0.30/v763. Cache v760. */
@@ -5161,9 +5167,9 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 763;
-const ANDROID_RELEASE = "1.0.30"; /* Reliability v698: one release identity pair */
-const ANDROID_WEB_BUILD = 763;
+const RADAR_BUILD = 769;
+const ANDROID_RELEASE = "1.0.31"; /* Reliability v698: one release identity pair */
+const ANDROID_WEB_BUILD = 769;
 /* Reliability v668: Guide names this copy build mid-task. */
 const guideBuildNoteEl = document.getElementById("guideBuildNote");
 /* Reliability v682: Settings top names this copy build too. */
@@ -11749,7 +11755,7 @@ const els = {};
  "questionSwitch","questionNote",
  
  "deepLinkGrownUpExit","deepLinkGrownUpConfirm",
- "printChapterBtn","printSheetBtn","printSheet","parallelToggle","journalRefSuggest","readersViewEyeBtn","printFooter","listenMini","listenMiniToggle","listenMiniBack","listenMiniNext","listenMiniRepeat","listenMiniSpeed","listenMiniFollow","listenMiniStop","listenMiniRef","listenMiniStatus","backupPrompt","backupPromptText","backupPromptExport","backupPromptDismiss"
+ "printChapterBtn","printSheetBtn","printSheet","parallelToggle","journalRefSuggest","readersViewEyeBtn","printFooter","listenMini","listenMiniToggle","listenMiniVoice","listenMiniBack","listenMiniNext","listenMiniRepeat","listenMiniSpeed","listenMiniFollow","listenMiniStop","listenMiniRef","listenMiniStatus","backupPrompt","backupPromptText","backupPromptExport","backupPromptDismiss"
 ].forEach(id => { els[id] = $(id); });
 
 function savePlace() {
@@ -13523,7 +13529,45 @@ if (els.themeToggle) els.themeToggle.addEventListener("click", () => {
 });
 /* Settings density v356: Advanced starts collapsed;
    classroom and quick switches open on tap, in place. */
+/* Settings v765 (Meta top-20 six, Job 2 of 6): top-five order frozen -
+   Text size, Bold text, Level, Easy reading, Prose reading - so updates
+   stop moving muscle memory; verify pins the order. One-line change note
+   shows only when this copy is newer than the last one seen here. */
+const CHANGE_NOTE = "New in this copy: Journal find knows verse references; Listen shows voice and verse count.";
+(function paintChangeNote(){
+  try {
+    const seen = Number(localStorage.getItem("radar.seenBuild") || 0);
+    const el = document.getElementById("changeNote");
+    if (el && seen && seen < RADAR_BUILD) {
+      el.textContent = CHANGE_NOTE;
+      el.classList.remove("hidden");
+    }
+    safeLocalSet("radar.seenBuild", String(RADAR_BUILD));
+  } catch (e) {}
+})();
 /* Settings v752: top five rows only; rest behind More. */
+/* Settings v766 (Meta top-20 six, Job 3 of 6): one home per control -
+   Level, text size, and Offline live in Settings; Guide and Study roads
+   are links naming that destination, never second controls. Verify
+   counts the duplicate homes. */
+/* Search v767 (Meta top-20 six, Job 4 of 6): rotating placeholder
+   examples teach phrase, reference, Strong's, and headword roads in the
+   one box - no new copy surface, rests while typing. */
+const SEARCH_PLACEHOLDERS = [
+  "Try: grace", "Try: John 3:16", "Try: H2617",
+  "Try: \u05d7\u05e1\u05d3 (chesed)", "Try: G26"];
+(function rotateSearchPlaceholder(){
+  const input = document.getElementById("searchInput");
+  if (!input) return;
+  let i = 0;
+  input.placeholder = SEARCH_PLACEHOLDERS[0];
+  setInterval(() => {
+    if (document.activeElement === input || input.value) return;
+    i = (i + 1) % SEARCH_PLACEHOLDERS.length;
+    input.placeholder = SEARCH_PLACEHOLDERS[i];
+  }, 4000);
+})();
+const CONTROL_HOMES = { Level: "Settings", "Text size": "Settings", Offline: "Settings" };
 (function settingsTopFive(){
   const reading=document.getElementById("settingsReadingBody");
   const more=document.getElementById("settingsMoreBody");
@@ -21711,8 +21755,20 @@ function paintListenMini(active) {
       "Listening speed: " + LISTEN_SPEED_LABELS[listenSpeed] +
       ". Tap to change speed.");
   }
+  /* Listen v768 (Meta top-20 six, Job 5 of 6): voice beside speed in
+     the mini-player, progress as verse x of y in the ref line. */
+  if (els.listenMiniVoice) {
+    const vName = listenVoice ? listenVoice.split("|")[0] : "device";
+    els.listenMiniVoice.textContent = "Voice: " + vName;
+    els.listenMiniVoice.setAttribute("aria-label",
+      "Listening voice: " + vName + ". Tap to change voice.");
+  }
   if (els.listenMiniRef) {
+    const verseTotal = (typeof verseCount === "function")
+      ? verseCount(listen.book, listen.chapter) : 0;
     els.listenMiniRef.textContent = listenRefText() +
+      (verseTotal ? " \u00b7 verse " + listen.verse + " of " +
+        verseTotal : "") +
       (listen.portion ? " \u00b7 portion" : "") +
       (listen.repeatVerse ? " \u00b7 repeating" : "") +
       (listen.mode === "paused" ? " \u00b7 paused" : "");
@@ -21749,6 +21805,21 @@ function setListenSpeed(speed) {
   } else if (listen.mode === "paused") {
     listen.restartOnResume = true;
     paintListen();
+  } else paintListen();
+}
+function cycleListenVoice() {
+  const voices = listenVoices();
+  if (!voices.length) return;
+  const keys = [""].concat(voices.map(v => v.name + "|" + (v.lang || "")));
+  const i = keys.indexOf(listenVoice);
+  listenVoice = keys[(i + 1) % keys.length];
+  store.set("listenVoice", listenVoice);
+  const sel = document.getElementById("listenVoice");
+  if (sel) sel.value = listenVoice;
+  if (listen.mode === "playing") {
+    listen.token++;
+    try { window.speechSynthesis.cancel(); } catch (e) {}
+    speakListenVerse(listen.verse);
   } else paintListen();
 }
 function cycleListenSpeed() {
@@ -22470,6 +22541,9 @@ document.querySelectorAll(".settings-sleep-btn").forEach(btn => {
 paintListenSleep();
 if (els.listenMiniSpeed) {
   els.listenMiniSpeed.addEventListener("click", cycleListenSpeed);
+}
+if (els.listenMiniVoice) {
+  els.listenMiniVoice.addEventListener("click", cycleListenVoice);
 }
 if (els.listenMiniFollow) {
   els.listenMiniFollow.addEventListener("click", () => {
@@ -42980,6 +43054,19 @@ function journalEntryMatches(entry, q) {
     ? entry.trails.map(t => t.name || "").join(" ") : "";
   const hay = (entry.date + " " + (entry.ref || "") + " " + text +
     " " + trailNames).toLowerCase();
+  /* Journal v764 (Meta top-20 six, Job 1 of 6): one find box - a verse
+     reference typed in it (John 3:16, rom 8) matches entries noting that
+     place, beside word, date, and # roads. Label budget stands. */
+  const refQ = (typeof parseReference === "function")
+    ? parseReference(q.trim()) : null;
+  if (refQ && !refProblem(refQ)) {
+    const bookName = BOOKMETA[refQ.bookIdx].name.toLowerCase();
+    const place = bookName + " " + refQ.ch +
+      (q.includes(":") ? ":" + refQ.v : "");
+    const entryPlace = ((entry.ref || "") + " " + text).toLowerCase();
+    if (entryPlace.includes(place) ||
+        entryPlace.includes("@" + place)) return true;
+  }
   return q.split(/\s+/).every(tok => {
     /* Dead ends fixed v54: "today" (and "yesterday") mean
        the date, not a word to find in the text. */
@@ -49451,7 +49538,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v763";
+const OFFLINE_CACHE = "radar-reference-completion-v769";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library

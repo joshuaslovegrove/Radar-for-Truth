@@ -12144,3 +12144,11 @@ included; older build order stands above.
 - v762 Panel: sticky button reads Live it.
 - v763 Panel: Guided lock line cut.
 - Top 20 partials honest: reminders optional; search, audio/lock-screen, offline storage, manual sync, and real-device screen-reader proof remain device/reader dependent, not claimed solved.
+
+## v764-v769 Meta top-20 six
+- v764 Journal: one find box; a verse reference typed in it matches entries noting that place.
+- v765 Settings: one-line change note only when this copy is newer than last seen; top-five order frozen.
+- v766 Settings: one home per control (Level, text size, Offline in Settings); other roads are links naming the destination.
+- v767 Search: rotating placeholder examples — phrase, reference, Strong's, headword.
+- v768 Listen: voice beside speed in the mini-player; progress as verse x of y.
+- v769 Panel: reader task tells Live it from Save from close; Open all comprehension in the cohort. Gate still open, no pass claimed.
