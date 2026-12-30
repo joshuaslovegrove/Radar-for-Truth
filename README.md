@@ -12161,6 +12161,14 @@ included; older build order stands above.
 - v774 Settings: one-home verify counts actual rendered controls; a duplicate home fails the build.
 - v775 Settings: change note and build note combined into one status line.
 
+## v776-v781 Meta six
+- v776 Guide: wall cut — honest limits fold short; build and changes one home in Settings, Guide and Sources link there.
+- v777 Journal: find scope named — verse, date, tag, or word search in the status line.
+- v778 Settings: More settings counts its 5 sections; restore danger group separated by space.
+- v779 Search: placeholder and examples by Level; Kid sees no Strong's example.
+- v780 Listen: voice one home in Settings; mini-player keeps progress and controls only.
+- v781 Panel: Live it sticky rests while its own Fruit section stands in view.
+
 ## Reader testing protocol (dev notes, moved from Guide v770)
 - The sitting we still owe — First readers: Five first readers in all — one new reader in each Level (Kid, Guided, Expand, Reference) plus one arriving on a shared verse link; the next five chosen on purpose, not just friendly faces: one Kid with a parent beside them, one Easy Reading reader, one with no Bible background. Each timed from first open to first word study and first not-yet-traced tap, no prompting while the clock runs; record Level, device, browser or Android app, shared-link or returning arrival, whether each step finished unaided, pauses, wrong turns — a pause is not a reader failure, and their own words for traced and not-yet-traced. one task at each Study door (Begin, Discover, Think, Library); no tracking, so the sitting is the only measure; we record task success, wrong turns, and pauses for each door; panel task tells Live it from Save from close and what Open all word tools means before tapping; a trial/temporary-offer reading fails that wording. publish task failures only, never names; fix only failures we actually observe. Until the sitting happens, first-time is not proven.
 - Screen readers: One full journey per screen reader (TalkBack, NVDA, VoiceOver) — Read a verse, open a word study, save to Journal, and come back to the exact word; The check we still owe: land back on the exact word on every close path; change Level, open/close Show the rest, close the panel by Close, backdrop, drag, Back, CLEAR, and Escape landing on the exact word; Prose chapter with no button stop per word. Extends to Search, Compare tiers, Journal lock, and the offline download, at least one screen reader on each surface. Record device, OS, browser or Android app, screen-reader version, spoken result, focus destination. publish the pass and fix list. For each platform we record device, OS, browser or Android app, screen-reader version, spoken result, and focus destination; record device, OS, browser or Android app, screen reader and version, the spoken result, and the focus destination. Until run on a real device, not passed.

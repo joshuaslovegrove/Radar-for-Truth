@@ -8225,3 +8225,6 @@ html[data-easy="on"] .study-jump{min-height:48px}
 .settings-group-toggle{cursor:pointer}
 .settings-group-toggle::after{content:" \25b8"}
 .settings-group-toggle[aria-expanded="true"]::after{content:" \25be"}
+
+/* Settings v778: danger separated by space, not copy. */
+.backup-danger{margin-top:28px;padding-top:20px;border-top:2px solid var(--border)}

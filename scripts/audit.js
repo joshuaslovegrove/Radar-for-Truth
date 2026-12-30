@@ -137,10 +137,10 @@ if (!coreFiles) {
 }
 
 /* ---- version alignment ---- */
+/* Guide v776: build one home in Settings. */
 const shown = (idxHtml.match(
-  /Radar for Truth — Web (v\d+)/) || [])[1] || "";
-const settingsShown = (idxHtml.match(
-  /id="settingsSourcesStatus">Web (v\d+)/) || [])[1] || "";
+  /id="settingsBuildNote">This copy: Web (v\d+)/) || [])[1] || "";
+const settingsShown = shown;
 const appCache = (appJs.match(
   /OFFLINE_CACHE = "radar-reference-completion-(v\d+)"/) || [])[1] || "";
 const swCache = (swJs.match(
@@ -154,7 +154,7 @@ row("version matches HTML / app.js / sw.js",
   !!shown && shown === settingsShown &&
   shown === appCache && shown === swCache &&
   shownBuild === radarBuild && shownBuild === swBuild,
-  "Sources " + (shown || "?") + ", Settings " +
+  "Settings build " + (shown || "?") + ", one home " +
   (settingsShown || "?") + ", app cache " +
   (appCache || "?") + ", sw cache " + (swCache || "?") +
   ", RADAR_BUILD " + (radarBuild || "?") +

@@ -105,7 +105,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
            Settings underneath never scrolls. Every
            control keeps its id and handler. -->
       <p class="note hidden" id="changeNote" role="status"></p>
-      <p class="note" id="settingsBuildNote">This copy: Web v775. Android 1.0.32 carries Web v775 — the same build, no skew. Scripture and your place are unaffected.</p>
+      <p class="note" id="settingsBuildNote">This copy: Web v781. Android 1.0.33 carries Web v781 — the same build, no skew. Scripture and your place are unaffected.</p>
       <p class="settings-group-head">Reading</p>
       <div id="settingsReadingBody" class="settings-reading-open settings-core" role="group" aria-label="Reading settings">
         <!-- Settings compact v362 (Joshua Dec 26 2026,
@@ -170,7 +170,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         <button id="scrubberToggle" class="settings-switch" type="button" role="switch" aria-checked="false" aria-labelledby="scrubberToggleLabel"><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span><span class="switch-word">Off</span></button>
       </div>
       </div>
-      <button id="settingsMoreBtn" class="settings-seed-pill settings-more-btn" type="button" aria-expanded="false" aria-controls="settingsMoreBody"><strong>More settings</strong><span>Theme · Listen · Backup · Help</span></button><div id="settingsMoreBody" class="settings-more-body hidden"><button id="settingsAdvancedBtn" class="settings-seed-pill settings-advanced-btn" type="button" aria-expanded="false" aria-controls="settingsAdvancedBody"><strong>More switches</strong><span>Word panel · Reading page · Writing</span></button>
+      <button id="settingsMoreBtn" class="settings-seed-pill settings-more-btn" type="button" aria-expanded="false" aria-controls="settingsMoreBody"><strong>More settings (5 sections)</strong><span>Theme · Listen · Backup · Help</span></button><div id="settingsMoreBody" class="settings-more-body hidden"><button id="settingsAdvancedBtn" class="settings-seed-pill settings-advanced-btn" type="button" aria-expanded="false" aria-controls="settingsAdvancedBody"><strong>More switches</strong><span>Word panel · Reading page · Writing</span></button>
       <div id="settingsAdvancedBody" class="settings-advanced-body hidden">
       <!-- Classroom options v214 (Joshua, Dec 25 2026,
            ~12:45 PM screenshot: "Word panel classroom
@@ -245,7 +245,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         </div>
       <p class="settings-group-head">Help &amp; credits</p>
       <div class="settings-seeds settings-summary-rows" role="group" aria-label="Help and credits sections">
-        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">Web v775 · licenses</span></button>
+        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">Licenses · credits</span></button>
         <button id="howtoBtn" class="settings-seed-pill settings-guide-seed" type="button"
           data-guide-context="settings" aria-haspopup="dialog"
           aria-expanded="false" aria-controls="seedPopup"
@@ -308,7 +308,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
             <button id="shareBackupBtn" class="btn hidden" type="button" aria-label="Share app backup file">Share</button>
             <button id="recoverySheetBtn" class="btn secondary-action" type="button" aria-label="Make a printable recovery sheet">Recovery sheet</button>
           </div>
-          <div class="backup-row">
+          <div class="backup-row backup-danger">
             <span class="backup-row-label">Restore from a backup file:</span>
             <button id="importBackupBtn" class="btn" type="button" aria-label="Import app backup to restore">Import to restore</button>
             <button id="testBackupBtn" class="btn secondary-action" type="button" aria-label="Test a backup file without restoring">Test a backup</button>
@@ -488,8 +488,7 @@ What happened, or what I wish for:</textarea>
       </div>
       <div id="settingsSourcesBody" class="settings-popup-body hidden">
         <p class="study-popup-intro">Sources labeled · never guessed.</p>
-        <p class="aa-version">Radar for Truth — Web v775</p>
-        <p class="note">Android 1.0.32 carries Web v775 — the same build as this page. This copy names its own build above.</p>
+        <p class="note"><button class="btn secondary-action" type="button" data-settings-link="build">Build and changes → Settings</button></p>
         <p class="note"><button class="btn check-android-update" type="button">Check for a newer Android app</button> — tap only; nothing sent.</p>
         <p class="note check-android-status" role="status"></p>
       <div class="sources-short">
@@ -1949,8 +1948,15 @@ What happened, or what I wish for:</textarea>
            stated mission stands where a reader lands in the Guide;
            full points in the Mission & why the BSB seed below. -->
       <section class="guide-start" id="guideStart" aria-label="New here">
-        <p class="note" id="top20Honest">Honest limits: reminders stay optional, search is not yet proven with real readers, Listen voice and lock-screen play depend on your device, kept offline files can be cleared by the browser, there is no cloud sync (backup file moves your copy), and screen-reader journeys on real devices are still open.</p>
-        <p class="note" id="guideBuildNote">This Guide matches the copy you are reading. Android 1.0.32 carries Web v775 — the same build, no skew; Scripture and your place are unaffected.</p>
+        <details class="honesty-fold" id="top20Honest"><summary>Honest limits</summary>
+          <ul class="bullet-list">
+            <li>Reminders stay optional. No cloud sync — a backup file moves your copy.</li>
+            <li>Listen voice and lock-screen play depend on your device.</li>
+            <li>Kept offline files can be cleared by the browser.</li>
+            <li>Real-reader and screen-reader journeys are still open — not called proven.</li>
+          </ul>
+        </details>
+        <p class="note"><button class="btn secondary-action" type="button" data-settings-link="build">Build and changes → Settings</button></p>
         <h3>New here? Three steps, 30 seconds</h3>
         <ol>
           <li><strong>Read a verse</strong> — Matthew 6:33.</li>
@@ -2859,8 +2865,6 @@ What happened, or what I wish for:</textarea>
   <button id="listenMiniFollow" class="btn listen-mini-btn" type="button" aria-pressed="true">Follow voice: On</button>
   <button id="listenMiniStop" class="btn listen-mini-btn" type="button"
     aria-label="Stop listening">■ Stop</button>
-  <button id="listenMiniVoice" class="btn listen-mini-btn" type="button"
-    aria-label="Listening voice — tap to change voice">Voice</button>
   <span id="listenMiniRef" class="listen-mini-ref"></span> <!-- Listen v772: ref + verse progress readable, not a live region -->
   <span id="listenMiniStatus" class="sr-only" role="status"></span>
 </div>

@@ -1,3 +1,4 @@
+/* Radar Web v781 Meta six: Guide wall cut one build home, Journal scope, More count danger space, Search by Level, Listen voice Settings home, Live it rests at Fruit. Cache v781. */
 /* Radar Web v751 panel Settings six: rendered label budget, honest breadcrumb, neighbour reset, visible Guided unlock, sticky Plain sense end, Settings groups walls cut. Cache v751. */
 /* Radar Web v721 Meta six: privacy exits, stratified readers, AT surfaces, update road, root heading, always free. Cache v721. */
 /* Study v703 (Joshua Dec 29 2026, ChatGPT six, Job 6 of 6): Study routes machine-checked - four doors with summaries and destinations stand for every Level order, narrow and wide. APK 1.0.20/v703. Cache v703. */
@@ -1023,7 +1024,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v775";
+const CACHE = "radar-reference-completion-v781";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
@@ -1103,7 +1104,7 @@ self.addEventListener("activate", e => {
          claim() already fired. */
       try {
         client.postMessage({ type: "radar-build-active",
-          build: 775 });
+          build: 781 });
       } catch (e) { /* tab already gone */ }
     })).catch(() => {})));
 });
