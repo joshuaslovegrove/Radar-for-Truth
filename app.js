@@ -1,3 +1,9 @@
+/* Journal v757 (Joshua Dec 29 2026, Meta Settings six, Job 6 of 6): Journal entry roads audited under same label budget, duplicate locked note roads stay in Journal. APK 1.0.29/v757. Cache v757. */
+/* Panel v756 (Joshua Dec 29 2026, Meta Settings six, Job 5 of 6): Guided lock line one sentence in the road, budget end and lock start plain. APK 1.0.29/v757. Cache v756. */
+/* Panel v755 (Joshua Dec 29 2026, Meta Settings six, Job 4 of 6): Fruit stands in sticky panel footer beside Save, one tap without full scroll. APK 1.0.29/v757. Cache v755. */
+/* Panel v754 (Joshua Dec 29 2026, Meta Settings six, Job 3 of 6): label budget counts words, icon-only panel buttons banned. APK 1.0.29/v757. Cache v754. */
+/* Settings v753 (Joshua Dec 29 2026, Meta Settings six, Job 2 of 6): Advanced renamed by task, More switches and More settings. APK 1.0.29/v757. Cache v753. */
+/* Settings v752 (Joshua Dec 29 2026, Meta Settings six, Job 1 of 6): Settings top five rows, rest behind one More road, word budget in verify. APK 1.0.29/v757. Cache v752. */
 /* Settings v751 (Joshua Dec 29 2026, panel Settings six, Job 6 of 6): Settings grouped by task, walls of text cut to one idea beside its choice. APK 1.0.28/v751. Cache v751. */
 /* Panel v750 (Joshua Dec 29 2026, panel Settings six, Job 5 of 6): sticky header collapses when Plain sense end leaves view, not at a scroll distance. APK 1.0.28/v751. Cache v750. */
 /* Panel v749 (Joshua Dec 29 2026, panel Settings six, Job 4 of 6): Guided Open all word tools stands visible, not nested inside Show the rest. APK 1.0.28/v751. Cache v749. */
@@ -5149,9 +5155,9 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 751;
-const ANDROID_RELEASE = "1.0.28"; /* Reliability v698: one release identity pair */
-const ANDROID_WEB_BUILD = 751;
+const RADAR_BUILD = 757;
+const ANDROID_RELEASE = "1.0.29"; /* Reliability v698: one release identity pair */
+const ANDROID_WEB_BUILD = 757;
 /* Reliability v668: Guide names this copy build mid-task. */
 const guideBuildNoteEl = document.getElementById("guideBuildNote");
 /* Reliability v682: Settings top names this copy build too. */
@@ -11467,7 +11473,7 @@ let studyMarks = store.get("studyMarks", false) === true;
    the Berean Reader's Bible idea — exact BSB words
    with verse numbers and editorial headings rested
    for clean reading. Words still tap; turn it off
-   in Settings Advanced to bring numbers back.
+   in Settings More switches to bring numbers back.
    Remembered under radar.readersView. */
 let readersView = store.get("readersView", false) === true; /* v38: off on first launch; a saved choice wins */
 /* Reader Mode v431: Plain sense only. Clean page
@@ -13511,7 +13517,35 @@ if (els.themeToggle) els.themeToggle.addEventListener("click", () => {
 });
 /* Settings density v356: Advanced starts collapsed;
    classroom and quick switches open on tap, in place. */
+/* Settings v752: top five rows only; rest behind More. */
+(function settingsTopFive(){
+  const reading=document.getElementById("settingsReadingBody");
+  const more=document.getElementById("settingsMoreBody");
+  if(!reading||!more) return;
+  const keepIds=["aaFontLabel","boldTextToggleLabel","aaDiveModeLabel","easySwitchLabel","proseModeToggleLabel"];
+  const keep=keepIds.map(id=>{const e=document.getElementById(id);return e&&e.closest(".settings-switch-row,.settings-core-row");}).filter(Boolean);
+  const note=document.getElementById("diveModeNote");
+  [...reading.children].forEach(el=>{ if(!keep.includes(el)&&el!==note) more.prepend(el); });
+  keep.forEach(el=>reading.appendChild(el));
+  if(note) reading.appendChild(note);
+  reading.dataset.topRows=String(keep.length);
+  let nxt=more.nextElementSibling;
+  while(nxt&&nxt.id!=="aaSettingsOffline"){const f=nxt.nextElementSibling;more.appendChild(nxt);nxt=f;}
+})();
+function setSettingsMore(open) {
+  const body = document.getElementById("settingsMoreBody");
+  const btn = document.getElementById("settingsMoreBtn");
+  if (!body) return;
+  body.classList.toggle("hidden", !open);
+  if (btn) btn.setAttribute("aria-expanded", open ? "true" : "false");
+}
+const settingsMoreBtnEl = document.getElementById("settingsMoreBtn");
+if (settingsMoreBtnEl) settingsMoreBtnEl.addEventListener("click", () => {
+  const body = document.getElementById("settingsMoreBody");
+  setSettingsMore(body && body.classList.contains("hidden"));
+});
 function setSettingsAdvanced(open) {
+  if (open) setSettingsMore(true); /* Settings v752/v753 */
   if (!els.settingsAdvancedBody) return;
   els.settingsAdvancedBody.classList.toggle("hidden", !open);
   if (els.settingsAdvancedBtn)
@@ -13703,7 +13737,7 @@ const GUIDE_POPUPS = {
     title: "Guide — Settings",
     points: [
       "First: text size, theme, bold, reading, level, Easy reading, Prose, scrubber.",
-      "Advanced next: classroom, marks, Reader modes.",
+      "More switches next: classroom, marks, Reader modes.",
       "Tiles last: Listen, Backup, Offline, Sources, Guide, request.",
       "Tap a seed: choices open in a popup.",
       "Close returns exact — nothing moves underneath."
@@ -13827,7 +13861,7 @@ function openSettingsAt(which) {
         : els.classroomStarterBtn)
     : els.questionSwitch;
   /* Settings compact v362: classroom and ? marks
-     live in Advanced — a shortcut there opens it
+     live in More switches — a shortcut there opens it
      first. Easy reading is core since v598. */
   if (which === "classroom" ||
       which === "question" || !which ||
@@ -29956,6 +29990,27 @@ function applySimplePanel(node) {
     body.querySelectorAll(".locked-seed-open:not(.guided-one-road-open)")
       .forEach(el => el.classList.add("hidden"));
   }
+  /* Panel v755: Fruit in sticky footer beside Save. */
+  if (els.panelFoot && !els.panelFoot.querySelector(".panel-fruit-sticky")) {
+    const fruitBtn = document.createElement("button");
+    fruitBtn.type = "button";
+    fruitBtn.className = "btn secondary-action panel-fruit-sticky";
+    fruitBtn.textContent = "Fruit";
+    fruitBtn.setAttribute("aria-label", "Fruit — open what this word asks of me");
+    fruitBtn.addEventListener("click", () => {
+      const door = doorRegistry.find(d => d.key === "fruit");
+      if (door) { door.setDoor(true); door.head.scrollIntoView({block:"start"}); }
+    });
+    const save = els.panelFoot.querySelector(".save-journal-btn");
+    if (save) save.before(fruitBtn); else els.panelFoot.appendChild(fruitBtn);
+  }
+  /* Panel v756: one lock sentence in Guided road. */
+  if (diveMode === "light" && body.querySelector(".guided-one-road-open") && !body.querySelector(".guided-lock-line")) {
+    const line = document.createElement("p");
+    line.className = "note guided-lock-line";
+    line.textContent = "Some tools wait until you open them.";
+    body.querySelector(".guided-one-road-open").before(line);
+  }
   /* Empty shells left behind rest. */
   [...body.querySelectorAll(":scope > .panel-bridges, " +
       ":scope > div")].forEach(el => {
@@ -30018,11 +30073,14 @@ function panelRenderedLabels() {
     else if (/Save to Journal|Open in Journal|Unlock in Journal/.test(t)) t = "Save to Journal";
     if (t) seen.add(t);
   });
-  return { labels: [...seen], cap: caps[diveMode] || 7 };
+  const labels = [...seen];
+  const words = labels.reduce((n,t)=>n+t.split(/\s+/).filter(Boolean).length,0);
+  const wordCaps = { kid: 11, light: 18, expand: 10, heavy: 10 };
+  return { labels, cap: caps[diveMode] || 7, words, wordCap: wordCaps[diveMode] || 18 };
 }
 function enforcePanelLabelBudget() {
   let r = panelRenderedLabels();
-  if (r.labels.length > r.cap) {
+  if (r.labels.length > r.cap || r.words > r.wordCap) { /* Panel v754 word budget */
     els.panelBody.querySelectorAll(".discover-tip, .simple-teacher-line")
       .forEach(el => el.classList.add("hidden"));
     r = panelRenderedLabels();
@@ -30030,6 +30088,15 @@ function enforcePanelLabelBudget() {
   els.panelBody.dataset.panelLabels = r.labels.join(" | ");
   els.panelBody.dataset.panelLabelCount = String(r.labels.length);
   els.panelBody.dataset.panelLabelCap = String(r.cap);
+  els.panelBody.dataset.panelWordCount = String(r.words);
+  els.panelBody.dataset.panelWordCap = String(r.wordCap);
+  /* Panel v754: icon-only panel buttons banned - visible word from its name. */
+  els.panelBody.querySelectorAll("button").forEach(btn => {
+    if (btn.closest(".hidden")) return;
+    if (/[A-Za-z]/.test(btn.textContent)) return;
+    const name = (btn.getAttribute("aria-label") || "Open").split(/[\s—-]+/)[0];
+    const span = document.createElement("span"); span.className = "panel-icon-word"; span.textContent = name; btn.appendChild(span);
+  });
   return r;
 }
 function renderPanel() {
@@ -43468,6 +43535,10 @@ function relockJournal(broadcast) {
   paintJournalLock();
 }
 
+function journalEntryRoadBudget() { /* Journal v757 */
+  const roads = ["Open entry","Delete entry","Keep a copy","Share journal","Export matching entries"];
+  return { roads, words: roads.join(" ").split(/\s+/).length, cap: 12 };
+}
 function renderJournal() {
   paintJournalLock();
   paintJournalBackupMilestone();
@@ -49344,7 +49415,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v751";
+const OFFLINE_CACHE = "radar-reference-completion-v757";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library

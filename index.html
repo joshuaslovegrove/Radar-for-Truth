@@ -104,7 +104,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
            the panel. Close returns to the seed exact;
            Settings underneath never scrolls. Every
            control keeps its id and handler. -->
-      <p class="note" id="settingsBuildNote">This copy: Web v751. Android 1.0.28 carries Web v751 — the same build, no skew. Scripture and your place are unaffected.</p>
+      <p class="note" id="settingsBuildNote">This copy: Web v757. Android 1.0.29 carries Web v757 — the same build, no skew. Scripture and your place are unaffected.</p>
       <p class="settings-group-head">Reading</p>
       <div id="settingsReadingBody" class="settings-reading-open settings-core" role="group" aria-label="Reading settings">
         <!-- Settings compact v362 (Joshua Dec 26 2026,
@@ -153,23 +153,23 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
       <p class="aa-note settings-session-note" id="diveModeNote" role="status">Guided: a little at a time. Goal: Learn the tools.</p>
       <!-- First-time + accessibility v598: Easy reading
            is a reading setting, core beside Prose and
-           scrubber, not buried in Advanced. -->
+           scrubber, not buried in More settings. -->
       <div class="settings-switch-row">
         <span class="settings-switch-label" id="easySwitchLabel">Easy reading <span class="settings-effect">bigger words, buttons</span></span>
         <button id="easySwitch" class="settings-switch" type="button" role="switch" aria-checked="false" aria-labelledby="easySwitchLabel" ><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span><span class="switch-word">Off</span></button>
       </div>
-      <!-- Meta decay v469: prose reading is a reading setting, not Advanced. -->
+      <!-- Meta decay v469: prose reading is a reading setting, not More settings. -->
       <div class="settings-switch-row">
         <span class="settings-switch-label" id="proseModeToggleLabel">Prose reading (Alt+P) <span class="settings-effect">screen readers, no button per word</span></span>
         <button id="proseModeToggle" class="settings-switch" type="button" role="switch" aria-checked="false" aria-labelledby="proseModeToggleLabel" aria-keyshortcuts="Alt+P"><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span><span class="switch-word">Off</span></button>
       </div>
-      <!-- Lowest first v595: scrubber is a reading setting, core beside Prose, not Advanced. -->
+      <!-- Lowest first v595: scrubber is a reading setting, core beside Prose, not More settings. -->
       <div class="settings-switch-row">
         <span class="settings-switch-label" id="scrubberToggleLabel">Chapter scrubber <span class="settings-effect">thumb bar in Read</span></span>
         <button id="scrubberToggle" class="settings-switch" type="button" role="switch" aria-checked="false" aria-labelledby="scrubberToggleLabel"><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span><span class="switch-word">Off</span></button>
       </div>
       </div>
-      <button id="settingsAdvancedBtn" class="settings-seed-pill settings-advanced-btn" type="button" aria-expanded="false" aria-controls="settingsAdvancedBody"><strong>Advanced</strong><span>More switches</span></button>
+      <button id="settingsMoreBtn" class="settings-seed-pill settings-more-btn" type="button" aria-expanded="false" aria-controls="settingsMoreBody"><strong>More settings</strong><span>Theme · Listen · Backup · Help</span></button><div id="settingsMoreBody" class="settings-more-body hidden"><button id="settingsAdvancedBtn" class="settings-seed-pill settings-advanced-btn" type="button" aria-expanded="false" aria-controls="settingsAdvancedBody"><strong>More switches</strong><span>Word panel · Reading page · Writing</span></button>
       <div id="settingsAdvancedBody" class="settings-advanced-body hidden">
       <!-- Classroom options v214 (Joshua, Dec 25 2026,
            ~12:45 PM screenshot: "Word panel classroom
@@ -244,7 +244,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         </div>
       <p class="settings-group-head">Help &amp; credits</p>
       <div class="settings-seeds settings-summary-rows" role="group" aria-label="Help and credits sections">
-        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">Web v751 · licenses</span></button>
+        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">Web v757 · licenses</span></button>
         <button id="howtoBtn" class="settings-seed-pill settings-guide-seed" type="button"
           data-guide-context="settings" aria-haspopup="dialog"
           aria-expanded="false" aria-controls="seedPopup"
@@ -252,7 +252,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         <button id="settingsRequestSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Make a request</strong><span>Ideas · problems</span></button>
         <button id="settingsAuditorSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Auditor &amp; Legal Specs</strong><span>Technical details</span></button>
       </div>
-      <div id="aaSettingsOffline" class="settings-popup-bodies">
+      </div><div id="aaSettingsOffline" class="settings-popup-bodies">
       <div id="settingsListenBody" class="settings-popup-body hidden">
       <p class="aa-label" id="aaVoiceLabel">Listen voice</p>
       <select id="listenVoice" class="btn aa-full" aria-labelledby="aaVoiceLabel">
@@ -487,8 +487,8 @@ What happened, or what I wish for:</textarea>
       </div>
       <div id="settingsSourcesBody" class="settings-popup-body hidden">
         <p class="study-popup-intro">Sources labeled · never guessed.</p>
-        <p class="aa-version">Radar for Truth — Web v751</p>
-        <p class="note">Android 1.0.28 carries Web v751 — the same build as this page. This copy names its own build above.</p>
+        <p class="aa-version">Radar for Truth — Web v757</p>
+        <p class="note">Android 1.0.29 carries Web v757 — the same build as this page. This copy names its own build above.</p>
         <p class="note"><button class="btn check-android-update" type="button">Check for a newer Android app</button> — tap only; nothing sent.</p>
         <p class="note check-android-status" role="status"></p>
       <div class="sources-short">
@@ -1948,7 +1948,7 @@ What happened, or what I wish for:</textarea>
            stated mission stands where a reader lands in the Guide;
            full points in the Mission & why the BSB seed below. -->
       <section class="guide-start" id="guideStart" aria-label="New here">
-        <p class="note" id="guideBuildNote">This Guide matches the copy you are reading. Android 1.0.28 carries Web v751 — the same build, no skew; Scripture and your place are unaffected.</p>
+        <p class="note" id="guideBuildNote">This Guide matches the copy you are reading. Android 1.0.29 carries Web v757 — the same build, no skew; Scripture and your place are unaffected.</p>
         <h3>New here? Three steps, 30 seconds</h3>
         <ol>
           <li><strong>Read a verse</strong> — Matthew 6:33.</li>
@@ -2132,8 +2132,8 @@ What happened, or what I wish for:</textarea>
         <p class="note" data-bulletized="1">• <strong>Tier 1 · Interlinear.</strong> Word-by-word: each English word with the Hebrew or Greek behind it. In Reference, a word study's <strong>Original order · word structure (morphology)</strong> shows the verse in original word order with each word's grammar. Untraced words say so plainly — nothing guessed.</p>
         <p class="note" data-bulletized="1">• <strong>Companion · Majority (MSB).</strong> Beside the tiers in Compare tiers: the Old Testament is the BSB word for word; the New Testament follows the Byzantine Majority Text instead of the modern critical text. Verses the BSB leaves blank may carry words here, and the Romans doxology stands at 14:24–26 — labeled with its own place, never blended.</p>
         <p class="note" data-bulletized="1">• <strong>Seeing the difference.</strong> In Tier 2 Literal and Majority, bold underlined words are the ones that differ from the BSB — you⁺ plurals, supplied [words], and Byzantine additions stand out at a glance. A verse the BSB leaves blank marks whole; a verse word-for-word the same says so.</p>
-        <p class="note" data-bulletized="1">• <strong>Reader Mode — Plain sense only.</strong> Settings → Advanced → Reader Mode: a clean page (no verse numbers, headings, or study marks), and tapping a word shows the word and its Plain sense only — no Strong's, Root, or Save foot. Untraced words still say so plainly, never guessed. Turn it off and Kid · Guided · Expand · Reference returns whole.</p>
-        <p class="note" data-bulletized="1">• <strong>Companion · Reader's view.</strong> The Berean Reader's Bible idea on Radar's exact BSB words: Settings → Advanced → Reader's view rests verse numbers, editorial headings, and surrounding chrome for distraction-free clean reading; place, Prev/Next, Listen, Settings, and the eye exit stand. Every word still taps; tap the eye to exit and bring everything back.</p>
+        <p class="note" data-bulletized="1">• <strong>Reader Mode — Plain sense only.</strong> Settings → More settings → More switches → Reader Mode: a clean page (no verse numbers, headings, or study marks), and tapping a word shows the word and its Plain sense only — no Strong's, Root, or Save foot. Untraced words still say so plainly, never guessed. Turn it off and Kid · Guided · Expand · Reference returns whole.</p>
+        <p class="note" data-bulletized="1">• <strong>Companion · Reader's view.</strong> The Berean Reader's Bible idea on Radar's exact BSB words: Settings → More settings → More switches → Reader's view rests verse numbers, editorial headings, and surrounding chrome for distraction-free clean reading; place, Prev/Next, Listen, Settings, and the eye exit stand. Every word still taps; tap the eye to exit and bring everything back.</p>
       </details>
       <details class="faq-details">
         <summary id="guide-connections">How do connections work?</summary>
@@ -2172,7 +2172,7 @@ What happened, or what I wish for:</textarea>
           <p>Search a word, phrase, reference, or Strong's number like H2617 — or press <strong>/</strong> or <strong>Ctrl/⌘ K</strong> to jump straight to Search.</p></section>
         <section class="guide-chunk"><h4>3 · Opening a word</h4>
           <p>Tap any word — traced words show their Hebrew or Greek root; dashed words show the translators' alignment in that verse; untraced words say so plainly, never guessed. The panel opens full screen, your verse pinned at the top.</p>
-          <p>Study marks (Settings → Advanced): solid underline means traced, dashed means aligned in this verse, faint dots mean not yet traced. Marks off, the page reads clean and every word still taps.</p>
+          <p>Study marks (Settings → More settings → More switches): solid underline means traced, dashed means aligned in this verse, faint dots mean not yet traced. Marks off, the page reads clean and every word still taps.</p>
           <p>Scripture stands in exact BSB words, never rewritten. Editorial headings are labeled, not Scripture.</p>
           <p><strong>Kid</strong> is its own level — goal: retell the story, then Check it in Scripture. <strong>Guided</strong> is the teacher — goal: learn the tools, about 10–15% of what Reference holds for a word, teaching how to use the resources. <strong>Expand</strong> is simple study in layman terms, about 50% of that same whole — goal: study one word whole, Root, Branch, and Fruit. <strong>Reference</strong> is the complete deep word study, the whole those percents measure against — goal: trace the evidence yourself. Doors opened show plain in Settings.</p>
           <p><strong>Search</strong> quotes exact BSB; a word, phrase, reference, or Strong's number (H2617) finds it. <strong>Study</strong> arrangements carry a quiet ◐ line; verses stay exact, no streaks or scores. <strong>Journal</strong> saves on this device only — PIN and encryption stand in Journal ••• (Guide → Backup).</p></section>
@@ -2186,10 +2186,10 @@ What happened, or what I wish for:</textarea>
           <p>Write a line if you like. <strong>Save to Journal</strong> saves word + note together. References become links.</p>
           <p>Saved words grow in Study's garden. Time away costs nothing.</p></section>
         <section class="guide-chunk"><h4>7 · Study &amp; Settings</h4>
-          <p>Study: one next step, then Topics · Trails · Plans · Doctrine · Concordance · Ebooks (The Pilgrim's Progress · All of Grace). Pills open choices. Garden rests last. Search finds an ebook by title or author; its text is searched once the book stands loaded here, or tap Index ebooks for Search in the results (sizes named first) to load both books on your tap and search again. Once a book stands loaded, its curated key-word glosses also stand in Search, labeled Ebook glossary (not Scripture). Long chapters: Settings → Chapter scrubber puts a thumb bar in Read. Screen readers: Prose reading stands in Settings with the reading switches (not Advanced) and on the first-run line — plain text, no button stop per word.</p>
+          <p>Study: one next step, then Topics · Trails · Plans · Doctrine · Concordance · Ebooks (The Pilgrim's Progress · All of Grace). Pills open choices. Garden rests last. Search finds an ebook by title or author; its text is searched once the book stands loaded here, or tap Index ebooks for Search in the results (sizes named first) to load both books on your tap and search again. Once a book stands loaded, its curated key-word glosses also stand in Search, labeled Ebook glossary (not Scripture). Long chapters: Settings → Chapter scrubber puts a thumb bar in Read. Screen readers: Prose reading stands in Settings with the reading switches (not More settings) and on the first-run line — plain text, no button stop per word.</p>
           <details class="faq-details"><summary id="guide-auto-save">Auto-save file — plain or encrypted?</summary><p class="note">Settings → Backup → Pick auto-save file overwrites one .json file after every journal save. Plain auto-save warns before the first overwrite — anyone with that file can read it. Tick Encrypt auto-save with a backup password typed above and the file seals instead; the password stands only in this tab's memory, never stored, and locking the journal or closing the tab forgets it — auto-save then skips rather than write plain, and Journal names auto-save paused with an Open Backup road until you enter the backup password again. If another Radar tab saves the journal while this tab holds the backup password, this tab hears a wordless same-device ping, fresh-reads the sealed journal, and flushes the encrypted file — the password itself never leaves this tab.</p></details>
           <details class="faq-details"><summary id="guide-aligned-more">A word stands more than once in the verse</summary><p class="note">When the Berean translators' alignment matches a word's occurrences to different original words, Radar claims no single root. The In this verse card lists each occurrence in order with its own root to dig, or tap the exact word in the verse. Nothing is guessed.</p></details>
-          <details class="faq-details"><summary id="guide-screen-reader">Screen reader? Prose reading</summary><p class="note">Prose reading turns word buttons into plain text — no button stop per word. Turn it on at the very top of the page beside Skip to Scripture, on the first-run line, or in Settings with the reading switches (not Advanced). Off returns tap-any-word reading. <strong>Alt+P</strong> toggles it mid-chapter without losing your verse. Your choice is kept on this device. Honest limit: automated checks guard the announcement road, focus return, and labels, but real TalkBack, NVDA, and VoiceOver testing has not been done yet — reports from screen-reader users are welcome through Make a request. The check we still owe, named plainly: with TalkBack, NVDA, and VoiceOver each — change Level and hear one short announcement, open and close Show the rest of this panel and hear it named, close the word panel by Close, backdrop, drag, Back, CLEAR, and Escape and land back on the exact word each time; record device, OS, browser or Android app, screen reader and version, the spoken result, and the focus destination, and read a chapter in Prose with no button stop per word. One full journey per screen reader: Read a verse, open a word study, save to Journal, and come back to the exact word. For each platform we record device, OS, browser or Android app, screen-reader version, spoken result, and focus destination. We publish the pass and fix list from those journeys, whatever it shows. The same sitting extends to Search, Compare tiers, Journal lock, and the offline download — at least one screen reader on each surface, same record fields. Until a person runs that list on a real device, we do not call it passed.</p></details>
+          <details class="faq-details"><summary id="guide-screen-reader">Screen reader? Prose reading</summary><p class="note">Prose reading turns word buttons into plain text — no button stop per word. Turn it on at the very top of the page beside Skip to Scripture, on the first-run line, or in Settings with the reading switches (not More settings). Off returns tap-any-word reading. <strong>Alt+P</strong> toggles it mid-chapter without losing your verse. Your choice is kept on this device. Honest limit: automated checks guard the announcement road, focus return, and labels, but real TalkBack, NVDA, and VoiceOver testing has not been done yet — reports from screen-reader users are welcome through Make a request. The check we still owe, named plainly: with TalkBack, NVDA, and VoiceOver each — change Level and hear one short announcement, open and close Show the rest of this panel and hear it named, close the word panel by Close, backdrop, drag, Back, CLEAR, and Escape and land back on the exact word each time; record device, OS, browser or Android app, screen reader and version, the spoken result, and the focus destination, and read a chapter in Prose with no button stop per word. One full journey per screen reader: Read a verse, open a word study, save to Journal, and come back to the exact word. For each platform we record device, OS, browser or Android app, screen-reader version, spoken result, and focus destination. We publish the pass and fix list from those journeys, whatever it shows. The same sitting extends to Search, Compare tiers, Journal lock, and the offline download — at least one screen reader on each surface, same record fields. Until a person runs that list on a real device, we do not call it passed.</p></details>
           <p>Press <strong>?</strong> anytime outside a text box to open Keyboard shortcuts. Radar selection · Scripture quoted exactly. Settings: switches, then pills.</p></section>
       </div>
       </div>
@@ -2512,7 +2512,7 @@ What happened, or what I wish for:</textarea>
           <strong>Reference</strong> depth is offered, never forced.
           Nothing is scored. Scripture, Listen, Save,
           Search, Settings, your place, and backup are
-          never locked. <strong>Settings → Advanced → Word Panel
+          never locked. <strong>Settings → More settings → More switches → Word Panel
           classroom</strong> carries two choices:
           <strong>Starter unlocks</strong> and
           <strong>Everything open</strong>.

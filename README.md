@@ -12125,3 +12125,13 @@ included; older build order stands above.
 - v749 Panel (Joshua Dec 29 2026, panel Settings six, Job 4 of 6): Guided Open all word tools visible, not nested in Show the rest. APK 1.0.28/v751. Cache v749.
 - v750 Panel (Joshua Dec 29 2026, panel Settings six, Job 5 of 6): sticky collapses when Plain sense end leaves view. APK 1.0.28/v751. Cache v750.
 - v751 Settings (Joshua Dec 29 2026, panel Settings six, Job 6 of 6): Settings grouped by task, Backup Why split short, Level line one short line, walls cut. APK 1.0.28/v751. Cache v751.
+
+
+## v752-v757 Settings and panel subtraction
+
+- v752 Settings: top five rows, rest behind one More settings road; Settings word budget in verify.
+- v753 Settings: Advanced renamed by task to More switches / More settings.
+- v754 Panel: label budget counts words; icon-only panel buttons banned.
+- v755 Panel: Fruit in sticky footer beside Save.
+- v756 Panel: Guided lock line one sentence.
+- v757 Journal: entry roads audited under same label budget.
