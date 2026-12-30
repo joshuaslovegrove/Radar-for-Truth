@@ -1,3 +1,9 @@
+/* Panel v739 (Joshua Dec 29 2026, panel cognitive six, Job 6 of 6): Wrong word? stands visible on the neighbour chips themselves, not only in a title. APK 1.0.26/v739. Cache v739. */
+/* Panel v738 (Joshua Dec 29 2026, panel cognitive six, Job 5 of 6): saved-state button reads Open in Journal, locked reads Unlock in Journal - the next tap named before it happens. APK 1.0.26/v739. Cache v738. */
+/* Panel v737 (Joshua Dec 29 2026, panel cognitive six, Job 4 of 6): sticky stack aligned - head top 0 height 44, jump bar top 44; Plain sense line cuts at a clause end, never mid-thought. APK 1.0.26/v739. Cache v737. */
+/* Panel v736 (Joshua Dec 29 2026, panel cognitive six, Job 3 of 6): breadcrumb one glance - Saved path step N, no N-of-N, no numbered chain to parse. APK 1.0.26/v739. Cache v736. */
+/* Panel v735 (Joshua Dec 29 2026, panel cognitive six, Job 2 of 6): expansion rule said apart - sections start closed each word, Open all access stays on for the sitting. APK 1.0.26/v739. Cache v735. */
+/* Panel v734 (Joshua Dec 29 2026, panel cognitive six, Job 1 of 6): Kid path every label an action - Know it, Find first, Read story, Live it. APK 1.0.26/v739. Cache v734. */
 /* Panel v733 (Joshua Dec 29 2026, Meta panel six, Job 6 of 6): expansion state rule named and consistent - doors and folds reset for each word, Open all word tools stays open for the sitting. APK 1.0.25/v733. Cache v733. */
 /* Panel v732 (Joshua Dec 29 2026, Meta panel six, Job 5 of 6): save state named in panel - Saved stands, locked journal names unlock road and keeps panel place. APK 1.0.25/v733. Cache v732. */
 /* Panel v731 (Joshua Dec 29 2026, Meta panel six, Job 4 of 6): wrong word neighbours - Prev/Next chips name the neighbour word, tapped word stays marked in pinned verse. APK 1.0.25/v733. Cache v731. */
@@ -5131,9 +5137,9 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 733;
-const ANDROID_RELEASE = "1.0.25"; /* Reliability v698: one release identity pair */
-const ANDROID_WEB_BUILD = 733;
+const RADAR_BUILD = 739;
+const ANDROID_RELEASE = "1.0.26"; /* Reliability v698: one release identity pair */
+const ANDROID_WEB_BUILD = 739;
 /* Reliability v668: Guide names this copy build mid-task. */
 const guideBuildNoteEl = document.getElementById("guideBuildNote");
 /* Reliability v682: Settings top names this copy build too. */
@@ -28000,12 +28006,13 @@ function paintPanelControls() {
   /* Panel v731: Wrong word? neighbour chips name the word. */
   const prevWordEl = prev.querySelector(".step-word");
   const nextWordEl = next.querySelector(".step-word");
+  /* Panel v739: Wrong word? stands on the chip, not in a title. */
   if (prevWordEl) prevWordEl.textContent = prevOcc < 0
-    ? "Prev" : "Prev \u00b7 " + words[prevOcc].textContent;
+    ? "Prev" : "Wrong word? " + words[prevOcc].textContent;
   if (nextWordEl) nextWordEl.textContent = nextOcc < 0
-    ? "Next" : words[nextOcc].textContent + " \u00b7 Next";
-  prev.title = "Wrong word? Step to the word before";
-  next.title = "Wrong word? Step to the word after";
+    ? "Next" : "Wrong word? " + words[nextOcc].textContent;
+  prev.title = "Wrong word? Step to the word before it";
+  next.title = "Wrong word? Step to the word after it";
   prev.setAttribute("aria-label", prev.disabled
     ? "Previous word — no earlier study word in " + ref
     : "Previous word in " + ref + ": " +
@@ -28957,9 +28964,11 @@ function renderTrail() {
   if (els.panelTrailBtn) {
     /* Dive modes v68: Kid walks a star path, not a trail */
     const kidPath = diveMode === "kid";
-    els.panelTrailBtn.textContent =
-      (kidPath ? "Path (step " : "Saved path (step ") +
-      studyStack.length + " of " + studyStack.length + ")"; /* Panel v730: depth named */
+    /* Panel v736: one glance - where you are, no chain to parse. */
+    els.panelTrailBtn.textContent = studyStack.length === 1
+      ? (kidPath ? "Path" : "Saved path")
+      : (kidPath ? "Path \u00b7 step " : "Saved path \u00b7 step ") +
+        studyStack.length;
     els.panelTrailBtn.setAttribute("aria-expanded",
       trailListOpen ? "true" : "false");
     els.panelTrailBtn.setAttribute("aria-label",
@@ -29006,7 +29015,7 @@ function renderTrail() {
     pill.type = "button";
     const current = i === studyStack.length - 1;
     pill.className = "trail-pill" + (current ? " trail-current" : "");
-    pill.textContent = (i + 1) + ". " + nodeLabel(node) + (current ? " \u2713" : ""); /* Panel v730 depth */
+    pill.textContent = nodeLabel(node) + (current ? " \u2713" : ""); /* Panel v736: no numbering to parse */
     if (current) {
       pill.setAttribute("aria-current", "true");
       pill.setAttribute("aria-label",
@@ -29201,7 +29210,7 @@ function buildJumpBar(node) {
   bar.className = "jump-bar flow-bar";
   bar.setAttribute("role", "group");
   bar.setAttribute("aria-label", diveMode === "kid"
-    ? "Word path: word, first time, story, live it — tap a step"
+    ? "Word path: know it, find first, read the story, live it — tap a step"
     : "Word path: word, original word, related verses, save and note — tap a step");
   currentJumpBar = bar;
   const entry = node.type === "entry" ? byId[node.id] : null;
@@ -29210,8 +29219,8 @@ function buildJumpBar(node) {
     ".glance-first-pill"); /* v204: pill in the box */
   /* Seed: the word itself and what it means */
   addFlowNode("seed", "\u25cf",
-    diveMode === "kid" ? "Word" : "Word", nodeLabel(node),
-    (diveMode === "kid" ? "Word: " : "Word: ") +
+    diveMode === "kid" ? "Know it" : "Word", nodeLabel(node),
+      (diveMode === "kid" ? "Know it: " : "Word: ") +
       nodeLabel(node) + " — jump to " +
       (diveMode === "kid" ? "What it means" : "Plain sense"),
     () => {
@@ -29220,9 +29229,9 @@ function buildJumpBar(node) {
     }, meaning);
   if (diveMode === "kid") {
     if (first) {
-      addFlowNode("first", "\u2605", "First time",
+      addFlowNode("first", "\u2605", "Find first",
         entry && entry.first ? refText(entry.first) : "",
-        "First time: where this word first shows up — jump there",
+        "Find first: where this word first shows up — jump there",
         () => jumpToPanelTarget(first), first);
     }
     /* Story node joins late, only where a story stands */
@@ -29811,8 +29820,11 @@ function applySimplePanel(node) {
   /* Panel v733: expansion state rule named. */
   const expansionNote = document.createElement("p");
   expansionNote.className = "note expansion-state-note";
-  expansionNote.textContent = "Doors and folds reset for each word. " +
-    "Open all word tools stays open for this sitting.";
+  /* Panel v735: access stays on, sections reset -
+     said apart so it cannot read as stays expanded. */
+  expansionNote.textContent = "Sections start closed " +
+    "for each new word. Open all word tools: access " +
+    "stays on for this sitting.";
   doors.after(expansionNote);
   /* Discoverability v529: one contextual
      suggestion at a time, only after the
@@ -29922,7 +29934,14 @@ function buildPanelStickyHead(node) {
   const line = document.createElement("span");
   line.className = "panel-sticky-line";
   let text = plain ? plain.textContent.trim().replace(/\s+/g, " ") : "";
-  if (text.length > 110) text = text.slice(0, 107) + "\u2026";
+  /* Panel v737: cut at a clause end, never mid-thought. */
+  if (text.length > 150) {
+    const cut = text.slice(0, 150);
+    const end = Math.max(cut.lastIndexOf(". "),
+      cut.lastIndexOf("; "), cut.lastIndexOf(", "));
+    text = end > 60 ? cut.slice(0, end + 1)
+      : cut.slice(0, cut.lastIndexOf(" ")) + "\u2026";
+  }
   line.textContent = text;
   head.append(w, line);
   return head;
@@ -30138,17 +30157,20 @@ function renderPanel() {
   /* Panel v732: save state named in the panel. */
   const saveStateKeyPrefix = (studyOrigin ? studyOrigin.join(".") : "") +
     "|" + studyStack.map(n => n.type === "entry" ? n.id : "w:" + n.word).join(">") + "|";
+  /* Panel v738: the button names its next tap. */
   if (typeof journalLockedNow === "function" && journalLockedNow()) {
-    saveStatus.textContent = "Journal is locked \u2014 tap Save to open Journal and unlock; your place here is kept.";
+    saveBtn.textContent = "Unlock in Journal";
+    saveStatus.textContent = "Journal is locked \u2014 your place here is kept.";
   } else if ([...panelSavedKeys].some(k => k.startsWith(saveStateKeyPrefix))) {
-    saveStatus.textContent = "Saved \u2713 \u2014 tap Save again to open it in Journal.";
+    saveBtn.textContent = "Open in Journal";
+    saveStatus.textContent = "Saved \u2713";
   }
   /* Minimalist cleanup v325: one tap saves; the
      button itself confirms Saved \u2713 briefly,
      then stands ready again. Add note (Fruit)
      stays optional, never required to save. */
   const flashSaved = () =>
-    flashSaveConfirmation(saveBtn, "Save to Journal");
+    flashSaveConfirmation(saveBtn, "Open in Journal"); /* Panel v738: next tap named */
   saveBtn.addEventListener("click", () => {
     /* Panel v732: locked journal names its unlock road. */
     if (typeof journalLockedNow === "function" && journalLockedNow()) {
@@ -30179,7 +30201,6 @@ function renderPanel() {
       /* Panel v732: Saved tap opens the entry road. */
       saveStatus.textContent =
         "Saved \u2713 \u2014 opening Journal.";
-      flashSaved();
       closePanel(true, null, true);
       showView("journal");
       return;
@@ -31791,11 +31812,12 @@ const PANEL_EXPLAINERS = {
       "drawn only from the opening shown."
   },
   flow: {
-    kid: "The path at the top: Word is the word " +
-      "you tapped. First time is where it first " +
-      "shows up. Story retells the chapter. Live " +
-      "it is where you say what you noticed and " +
-      "do it today. Tap any step to jump there.",
+    kid: "The path at the top: Know it tells " +
+      "what the word means. Find first shows " +
+      "where it first shows up. Read story " +
+      "retells the chapter. Live it is where " +
+      "you say what you noticed and do it " +
+      "today. Tap any step to jump there.",
     light: "The word path: Word is the word " +
       "and its Plain sense. Root — original word " +
       "digs to the lexicon; the \u2605 First mention " +
@@ -37049,8 +37071,8 @@ function appendKidStory(parent, origin, opts) {
         /* Seed explainers v102: Story joins the flow
            path only where a story truly stands;
            v105: the node breaks the seed pill open. */
-        addJumpChip("story", "Story",
-          "Jump to the story for this chapter and open it",
+        addJumpChip("story", "Read story",
+          "Read the story for this chapter — jump there and open it",
           () => {
             if (!storyPill.open) storyPill.head.click();
             jumpToPanelTarget(slot);
@@ -49247,7 +49269,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v733";
+const OFFLINE_CACHE = "radar-reference-completion-v739";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library

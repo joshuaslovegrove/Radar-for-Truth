@@ -12107,3 +12107,9 @@ included; older build order stands above.
 - v731 Panel (Joshua Dec 29 2026, Meta panel six, Job 4 of 6): Wrong word neighbour chips name Prev/Next word. APK 1.0.25/v733. Cache v731.
 - v732 Panel (Joshua Dec 29 2026, Meta panel six, Job 5 of 6): save state named, Saved opens Journal, locked names unlock road. APK 1.0.25/v733. Cache v732.
 - v733 Panel (Joshua Dec 29 2026, Meta panel six, Job 6 of 6): expansion state rule doors/folds reset per word, Open all stays sitting. APK 1.0.25/v733. Cache v733.
+- v734 Panel (Joshua Dec 29 2026, panel cognitive six, Job 1 of 6): Kid path every label an action Know it/Find first/Read story/Live it. APK 1.0.26/v739. Cache v734.
+- v735 Panel (Joshua Dec 29 2026, panel cognitive six, Job 2 of 6): expansion rule said apart, sections start closed each word, access stays on sitting. APK 1.0.26/v739. Cache v735.
+- v736 Panel (Joshua Dec 29 2026, panel cognitive six, Job 3 of 6): breadcrumb one glance Saved path step N, no numbered chain. APK 1.0.26/v739. Cache v736.
+- v737 Panel (Joshua Dec 29 2026, panel cognitive six, Job 4 of 6): sticky stack aligned 44/44, Plain sense clause cut. APK 1.0.26/v739. Cache v737.
+- v738 Panel (Joshua Dec 29 2026, panel cognitive six, Job 5 of 6): Saved button Open in Journal, locked Unlock in Journal. APK 1.0.26/v739. Cache v738.
+- v739 Panel (Joshua Dec 29 2026, panel cognitive six, Job 6 of 6): Wrong word visible on neighbour chips. APK 1.0.26/v739. Cache v739.

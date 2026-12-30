@@ -8211,8 +8211,8 @@ html[data-easy="on"] .study-jump{min-height:48px}
 .word::after{left:-7px;right:-7px;top:-14px;bottom:-14px}
 
 /* Panel v729 sticky mini-header */
-.panel-sticky-head{position:sticky; top:-6px; z-index:7; display:flex; gap:8px; align-items:baseline; height:44px; overflow:hidden; padding:8px 4px; background:var(--surface); border-bottom:2px solid var(--border)}
+.panel-sticky-head{position:sticky; top:0; z-index:7; display:flex; gap:8px; align-items:baseline; height:44px; overflow:hidden; padding:8px 4px; background:var(--surface); border-bottom:2px solid var(--border)}
 .panel-sticky-word{flex:none}
 .panel-sticky-line{color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-.jump-bar{top:38px}
+.jump-bar{top:44px} /* Panel v737: clears the 44px sticky head exactly */
 .expansion-state-note{margin:6px 2px}
