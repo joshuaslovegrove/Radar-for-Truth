@@ -8709,3 +8709,8 @@ html[data-easy="on"] .ref-abbrev-seed .learn-more-pill,html[data-easy="on"] .ges
   }
   .seed-popup-slot .wbw-wide{grid-column:1 / -1}
 }
+
+/* Usability v826: Kid Compare rested line stands
+   quiet in the verse bar where Compare would be. */
+.kid-compare-rested{flex-basis:100%;margin:2px 0;
+  text-align:center;color:var(--muted)}
