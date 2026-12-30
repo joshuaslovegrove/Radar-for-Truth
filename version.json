@@ -1,7 +1,7 @@
 {
   "app": "Radar for Truth",
-  "androidVersion": "1.0.54",
-  "androidWebVersion": 820,
+  "androidVersion": "1.0.57",
+  "androidWebVersion": 823,
   "downloadUrl": "https://github.com/joshuaslovegrove/Radar-for-Truth/releases/latest/download/Radar-for-Truth.apk",
   "releaseUrl": "https://github.com/joshuaslovegrove/Radar-for-Truth/releases/latest",
   "note": "androidWebVersion is the web build bundled inside the Android app; the website may be newer. This file names the latest Android app only."
