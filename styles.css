@@ -7888,6 +7888,11 @@ html[data-easy="on"] .kid-story-card .chip.kid-story-read-next{min-height:64px}
 .guide-start h3{margin:0 0 6px}
 .guide-start ol{margin:0 0 8px;padding-left:1.4em}
 .guide-start li{margin-bottom:4px;line-height:1.5}
+/* Guide v820: starting choice - Acts first, Or Matthew */
+.guide-start-choices{display:grid;gap:8px;margin:8px 0 10px}
+.guide-start-choice{width:100%;min-height:52px;font-weight:800}
+.guide-start-shared{margin:0 0 8px}
+html[data-easy="on"] .guide-start-choice{min-height:64px}
 .guide-next-action{margin-top:10px;min-height:52px}
 
 /* Simple panel v499: three big doors */

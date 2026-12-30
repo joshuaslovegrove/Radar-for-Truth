@@ -107,7 +107,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
       <button id="settingsBuildBtn" class="btn secondary-action settings-build-btn" type="button" aria-expanded="false" aria-controls="settingsBuildInfo">Build</button>
       <div id="settingsBuildInfo" class="settings-build-info hidden">
         <p class="note hidden" id="changeNote" role="status"></p>
-        <p class="note" id="settingsBuildNote">This copy: Web v819. Android 1.0.53 carries Web v819 — the same build, no skew. Scripture and your place are unaffected.</p>
+        <p class="note" id="settingsBuildNote">This copy: Web v820. Android 1.0.54 carries Web v820 — the same build, no skew. Scripture and your place are unaffected.</p>
       </div>
       <p class="settings-group-head">Everyday reading — text size and Level first</p> <!-- Settings v790/v796 -->
       <div id="settingsReadingBody" class="settings-reading-open settings-core" role="group" aria-label="Reading settings">
@@ -1950,12 +1950,17 @@ What happened, or what I wish for:</textarea>
            stated mission stands where a reader lands in the Guide;
            full points in the Mission & why the BSB seed below. -->
       <section class="guide-start" id="guideStart" aria-label="New here">
-        <!-- Guide v782: three steps first; the rest secondary. -->
-        <h3>New here? Three steps, 30 seconds</h3>
+        <!-- Guide v782 three steps first; Guide v820 starting choice (Joshua Dec 30 2026): Acts 17:11 first, Or Matthew 6:33. -->
+        <h3>New here? Start at Acts 17:11</h3>
+        <p class="note guide-start-shared hidden" id="guideStartShared"></p>
+        <div class="guide-start-choices" role="group" aria-label="Choose a starting verse">
+          <button class="btn primary guide-start-choice" type="button" data-guide-start="acts" aria-label="Start at Acts 17:11 in Read">Start at Acts 17:11 →</button>
+          <button class="btn secondary-action guide-start-choice" type="button" data-guide-start="matthew" aria-label="Or start at Matthew 6:33 in Read">Or Matthew 6:33 →</button>
+        </div>
         <ol>
-          <li><strong>Read a verse</strong> — Matthew 6:33.</li>
-          <li><strong>Tap a word</strong> — try <strong>kingdom</strong>.</li>
-          <li><strong>Understand and apply it</strong> — Plain sense, Save to Journal.</li>
+          <li>Tap any word in <strong>the verse you chose</strong>.</li>
+          <li>Open <strong>Root — original word</strong>.</li>
+          <li><strong>Save to Journal</strong> — done. Skip anytime; Scripture is never locked.</li>
         </ol>
         <details class="honesty-fold" id="guideStartMore">
           <summary>More about Radar</summary>
@@ -2239,16 +2244,19 @@ What happened, or what I wish for:</textarea>
         <summary>Reading</summary>
       <details class="faq-details">
         <summary>New here? What is the 30-second first chapter?</summary>
-        <p class="note">Three things, done in the text itself:
-          tap <strong>kingdom</strong> in Matthew 6:33, open
-          <strong>Root — original word</strong>, then
+        <p class="note">Choose a starting verse at the top of
+          this Guide — <strong>Acts 17:11</strong> first, or
+          <strong>Matthew 6:33</strong> — then three things, done
+          in the text itself: tap any word in the verse you
+          chose, open <strong>Root — original word</strong>, then
           <strong>Save to Journal</strong>. That is the whole
           first lesson — everything else in Radar introduces
           itself when you need it, and this Guide stays here
           as the reference. Skip it anytime, or replay it
           from the Word Walks pill at the top of this Guide.
-          Arriving on a shared verse link runs the same three
-          steps on that arrived passage, not a jump away. Returning readers keep their place and are not coached again. In the word panel: <strong>Live it</strong> is what the word asks of you, <strong>Save to Journal</strong> keeps it, and <strong>Close</strong> returns to the exact word. Honest limit: these journeys are machine-checked; real first-reader testing is still the open gate, so we do not call first-time proven yet.</p>
+          Arriving on a shared verse link names that shared
+          passage on the card; Back to Read returns there, and
+          choosing a start keeps a Back road to it. Returning readers keep their place and are not coached again. In the word panel: <strong>Live it</strong> is what the word asks of you, <strong>Save to Journal</strong> keeps it, and <strong>Close</strong> returns to the exact word. Honest limit: these journeys are machine-checked; real first-reader testing is still the open gate, so we do not call first-time proven yet.</p>
       </details>
       <details class="faq-details">
         <summary>Words or buttons too small?</summary>
