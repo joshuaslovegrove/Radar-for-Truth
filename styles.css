@@ -8651,3 +8651,38 @@ html[data-easy="on"] .ref-abbrev-seed .learn-more-pill,html[data-easy="on"] .ges
   .panel-foot{gap:10px}
   .panel-foot .bridge-status{order:10}
 }
+
+/* Scroll elimination v824 (Joshua Dec 30 2026:
+   "find places to eliminate scrolling, focus on
+   usability"). Desktop grouping/columns so the
+   next useful thing stands on the same screen.
+   Necessary scroll stands: chapter text, long
+   search results, long articles behind seeds. */
+@media (min-width:760px){
+  /* Study seeds: one row family across the frame
+     instead of a tall 560px stack. */
+  .study-seeds{
+    max-width:var(--frame);
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  }
+  /* Verse bar compact: grouped buttons, less push
+     of chapter-end below the fold. */
+  .verse-pill{padding:8px 10px; margin:8px 0 10px}
+  .verse-pill-btn{min-height:48px; padding:8px 12px}
+  /* Panel stages: tighter rhythm, content starts
+     higher under the sticky dock. */
+  .panel-body > *{margin-top:12px}
+  .panel-body > *:first-child{margin-top:2px}
+  .seed-pill,.panel .drawer-head{margin-top:10px}
+  /* Journal controls compact in the frame. */
+  .journal-canvas{padding:16px}
+  /* Search empty state: hero stands compact so
+     examples and hinge seeds share the screen. */
+  .search-hero h2{margin:8px 0 12px}
+  /* Seed popups size to content; cap only when
+     truly long (slot scrolls, head stands). */
+  .seed-popup-card{height:auto}
+  .seed-popup-slot{flex:0 1 auto}
+  /* Guide chunks three across in the frame. */
+  .guide-chunks{gap:12px}
+}
